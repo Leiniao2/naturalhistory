@@ -5,6 +5,7 @@ using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.Evolution;
 using NaturalHistory.Players;
+using NaturalHistory.Progression;
 using NaturalHistory.World;
 using UnityEngine;
 
@@ -20,6 +21,11 @@ namespace NaturalHistory.Territory
     //     colonies: hexes no colony (or center) holds any more fall back to unclaimed, so a colony
     //     moving away carries the border with it.
     //   - Every player starts with one colony of a species that fits their center, placed on the core.
+    //   - An animal can settle down to found another center where it stands (Found), more than
+    //     MinCenterGap tiles from every other one, anyone's; it is gone into the new center. Each
+    //     center brings EP every turn (ProgressionManager.Income) and the player's animals on its
+    //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal on a center's
+    //     tile destroys it.
     //
     // Other players' cores are never taken. Where two players' colonies claim the same hex, whoever
     // held it keeps it; otherwise the player listed first gets it.
@@ -46,6 +52,7 @@ namespace NaturalHistory.Territory
         private readonly Dictionary<int, ColonyGroup> playerColonies = new();
         private readonly Dictionary<int, HexCell> lastColonyCell = new();
         private readonly Dictionary<int, string> lastColonySpecies = new();
+        private readonly Dictionary<HexCell, string> centerNames = new(); // kept, so a center keeps its name as others come and go
         private int lastWorldSeed;
 
         private bool rebuildPending;
@@ -112,21 +119,31 @@ namespace NaturalHistory.Territory
                 lastWorldSeed = grid.WorldSeed;
                 lastColonyCell.Clear();
                 lastColonySpecies.Clear();
+                centerNames.Clear();
             }
 
-            var taken = new HashSet<string>();
+            var all = playerManager.Players.SelectMany(p => p.Centers).Where(c => c != null).ToList();
+            foreach (var gone in centerNames.Keys.Where(c => !all.Contains(c)).ToList()) centerNames.Remove(gone);
+            var taken = new HashSet<string>(centerNames.Values);
             foreach (var player in playerManager.Players)
             {
                 var start = player.StartCell;
                 if (start == null) continue;
-                var core = new List<HexCell> { start };
-                core.AddRange(grid.GetNeighbors(start));
-
-                string name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", player.Name));
-                taken.Add(name);
-                centers.Add(new HabitatCenter(player, start, core, name));
-                labels.Add(CreateLabel(start, Loc.T(name), player.Primary));
-                EnsureColony(player, core);
+                foreach (var cell in player.Centers.Where(c => c != null))
+                {
+                    var core = CoreOf(cell);
+                    if (!centerNames.TryGetValue(cell, out var name))
+                    {
+                        centerNames[cell] = name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", player.Name));
+                        taken.Add(name);
+                    }
+                    centers.Add(new HabitatCenter(player, cell, core, name));
+                    labels.Add(CreateLabel(cell, Loc.T(name), player.Primary));
+                    // the start center has the player's ball or banner (PlayerManager); founded ones a banner
+                    if (cell != start) labels.Add(PlayerMarker.Create(player, cell.transform, cell.transform.InverseTransformPoint(cell.SurfacePosition)).gameObject);
+                }
+                // (the start's surroundings when the player has no center left)
+                EnsureColony(player, CoreOf(player.Centers.FirstOrDefault(c => c != null) ?? start));
             }
             RecomputeTerritory();
             if (focusDue) FocusOnYours();
@@ -225,26 +242,32 @@ namespace NaturalHistory.Territory
             Debug.Log($"[TerritoryManager] No species fits the habitat center of {player.Name}; it starts without a colony.");
         }
 
-        // Every player begins with the three founding protists, one from each deep branch of the
-        // eukaryotes, a group of each on the core around its habitat center (one group per niche of
-        // a tile, so on different tiles where they share a niche). False if none of them could be placed.
+        // The three founding protists, one from each deep branch of the eukaryotes: what every
+        // player begins with in the Ediacaran, a group of each on the core around its habitat
+        // center (one group per niche of a tile, so on different tiles where they share a niche).
         public static readonly string[] Starters = { "thecamonas_trahens", "telonema_subtile", "malawimonas_jakobiformis" };
 
-        // A game starting after the Ediacaran gives each player three animals of the period that
-        // stand for the trunk and great branches of the evolution tree instead (KeyStarters). Only
-        // at the very start: a player whose species have no living kin in a later period gets one
-        // species as before (EnsureColony), not three.
+        // At the very start of a game each player gets the three animals chosen on the New Game
+        // screen (StarterChoices; repeats are separate groups on separate tiles), or for a player
+        // who chose none, three of the period's options that fit their core (KeyStarters; in the
+        // Ediacaran always the founding protists). Only at the very start: a player whose species
+        // have no living kin in a later period gets one species as before (EnsureColony), not three.
+        // A chosen animal that can't live on the core goes on the nearest tile around it that it can.
+        // False if none of them could be placed.
         private bool FoundStarters(Player player, List<HexCell> cells, System.Random rng)
         {
             var evolution = EvolutionManager.Instance;
-            var ids = grid.DisplayedAge > GeologicalAge.Ediacaran && AtGameStart(player) ? KeyStarters(cells, rng) : Starters.ToList();
+            bool start = AtGameStart(player);
+            var chosen = start ? StarterChoices.Valid(player.Starters, grid.DisplayedAge) : null;
+            var ids = chosen ?? (grid.DisplayedAge > GeologicalAge.Ediacaran && start ? KeyStarters(player, cells, rng) : Starters.ToList());
             ColonyGroup first = null;
             foreach (var id in ids)
             {
                 var def = GameDataLoader.GetSpecies(id);
                 if (def == null || !colonies.IsAliveNow(def)) continue;
-                var cell = cells.FirstOrDefault(c => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player) &&
-                                                     colonies.GroupAt(c, Niches.Of(def, c)) == null && FoodWeb.HasFood(def, c, colonies, null));
+                bool Free(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player) &&
+                                        colonies.GroupAt(c, Niches.Of(def, c)) == null && FoodWeb.HasFood(def, c, colonies, null);
+                var cell = cells.FirstOrDefault(Free) ?? (chosen != null ? Nearby(cells, player, Free) : null);
                 if (cell == null) continue;
                 var group = colonies.SpawnColony(def, cell, player, rng.Next());
                 if (group == null) continue;
@@ -259,6 +282,25 @@ namespace NaturalHistory.Territory
             return first != null;
         }
 
+        // The nearest tile around a core that passes `fits`, ring by ring out to NearbyRings, not
+        // on another player's core
+        private const int NearbyRings = 6;
+        private HexCell Nearby(List<HexCell> core, Player player, Func<HexCell, bool> fits)
+        {
+            var others = new HashSet<HexCell>(playerManager.Players
+                .Where(p => p.Index != player.Index)
+                .SelectMany(p => p.Centers.Where(c => c != null).SelectMany(CoreOf)));
+            var seen = new HashSet<HexCell>(core.Where(c => c != null));
+            var ring = seen.ToList();
+            for (int r = 1; r <= NearbyRings && ring.Count > 0; r++)
+            {
+                ring = ring.SelectMany(c => grid.GetNeighbors(c)).Where(n => n != null && seen.Add(n)).ToList();
+                var cell = ring.FirstOrDefault(c => !others.Contains(c) && fits(c));
+                if (cell != null) return cell;
+            }
+            return null;
+        }
+
         // The first turn of a new game (not a later period, nor a game loaded later on), and the
         // player has nothing yet
         private bool AtGameStart(Player player)
@@ -270,61 +312,146 @@ namespace NaturalHistory.Territory
             return turns.CurrentTurn <= ages.FirstTurnOf(GameOptions.StartAge);
         }
 
-        // How many species descend from each one in the evolution tree (EvolutionData links)
-        private static Dictionary<string, HashSet<string>> descendants;
-        private static HashSet<string> DescendantsOf(string id)
-        {
-            descendants ??= new Dictionary<string, HashSet<string>>();
-            if (descendants.TryGetValue(id, out var set)) return set;
-            set = new HashSet<string>();
-            descendants[id] = set; // (guards against loops in the data)
-            foreach (var link in EvolutionData.From(id))
-                if (link.to != id && set.Add(link.to)) set.UnionWith(DescendantsOf(link.to));
-            return set;
-        }
-
-        // Three animals of the period that stand for the evolution tree's trunk and its important
-        // branching points: those with the most descendants still to evolve (and the most direct
-        // branches), from different groups
-        // and not ancestor and descendant of one another, picked at random weighted by how much
-        // of the tree lies ahead of them. Each must be able to live on the habitat center's core.
-        // In a seabed start (before the Devonian) seafloor and sea species come first, so they
-        // show in the under view the game opens on.
-        private List<string> KeyStarters(List<HexCell> cells, System.Random rng)
+        // Three of the period's starting options for the player's realm (StarterChoices) that stand
+        // for the evolution tree's trunk and its important branching points, picked at random
+        // weighted by how much of the tree lies ahead of them, from different groups and not
+        // ancestor and descendant of one another. Each must be able to live on the habitat center's
+        // core. In a seabed start (before the Devonian) seafloor and sea species come first, so they
+        // show in the under view the game opens on. Too few options fit: animals of the period
+        // (first seen in it or the two before; not microbes, which every period still has) that
+        // branch on into others make up the rest.
+        private List<string> KeyStarters(Player player, List<HexCell> cells, System.Random rng)
         {
             bool seabed = GameOptions.StartsUnderSea(grid.DisplayedAge);
             bool Fits(SpeciesDefinition d) => cells.Any(c => c != null && ColonyGroup.CanPlace(d, c) &&
                                                          colonies.GroupAt(c, Niches.Of(d, c)) == null && FoodWeb.HasFood(d, c, colonies, null));
-            // animals of the period (first seen in it or the two before; not microbes, which every
-            // period still has), that branch on into others
             int age = (int)grid.DisplayedAge;
             bool Recent(SpeciesDefinition d) => Enum.TryParse(d.firstAge, true, out GeologicalAge first) && (int)first >= age - 2;
-            int Weight(SpeciesDefinition d) => DescendantsOf(d.id).Count + 3 * EvolutionData.From(d.id).Count();
-            var pool = GameDataLoader.Species
-                .Where(d => d.playable && d.sizeCm >= 0.1f && Recent(d) && SpeciesColonies.CanTravel(d) && colonies.IsAliveNow(d) &&
-                            EvolutionData.From(d.id).Any())
-                .OrderByDescending(Weight)
-                .Where(Fits)
-                .Take(14)
-                .ToList();
+            var pool = StarterChoices.Options(grid.DisplayedAge, player.Faction?.id).Where(d => colonies.IsAliveNow(d) && Fits(d)).ToList();
+            if (pool.Count < StarterChoices.Count)
+                pool = pool.Concat(GameDataLoader.Species
+                    .Where(d => d.playable && d.sizeCm >= 0.1f && Recent(d) && SpeciesColonies.CanTravel(d) && colonies.IsAliveNow(d) &&
+                                EvolutionData.From(d.id).Any())
+                    .OrderByDescending(StarterChoices.Weight)
+                    .Where(Fits)
+                    .Take(14))
+                    .Distinct().ToList();
             if (seabed)
             {
                 var under = pool.Where(d => cells.Any(c => c != null && Niches.LayerOf(Niches.Of(d, c)) == MapLayer.Under)).ToList();
-                if (under.Count >= 3) pool = under;
+                if (under.Count >= StarterChoices.Count) pool = under;
             }
+            float Chance(SpeciesDefinition d) => Mathf.Sqrt(StarterChoices.Weight(d) + 1);
             var picked = new List<SpeciesDefinition>();
-            while (picked.Count < 3 && pool.Count > 0)
+            while (picked.Count < StarterChoices.Count && pool.Count > 0)
             {
-                float total = pool.Sum(d => Mathf.Sqrt(Weight(d)));
-                float roll = (float)rng.NextDouble() * total;
+                float roll = (float)rng.NextDouble() * pool.Sum(Chance);
                 var pick = pool[pool.Count - 1];
-                foreach (var d in pool) { roll -= Mathf.Sqrt(Weight(d)); if (roll <= 0f) { pick = d; break; } }
+                foreach (var d in pool) { roll -= Chance(d); if (roll <= 0f) { pick = d; break; } }
                 picked.Add(pick);
                 // the next ones from other groups and other lines of descent
                 pool = pool.Where(d => d != pick && d.group != pick.group &&
-                                       !DescendantsOf(pick.id).Contains(d.id) && !DescendantsOf(d.id).Contains(pick.id)).ToList();
+                                       !StarterChoices.DescendantsOf(pick.id).Contains(d.id) &&
+                                       !StarterChoices.DescendantsOf(d.id).Contains(pick.id)).ToList();
             }
             return picked.Select(d => d.id).ToList();
+        }
+
+        // ---------- Founding and losing centers ----------
+
+        public const int MinCenterGap = 3; // a new center must be more than this many tiles from every other
+
+        // A center founded or destroyed, for the human player to hear about (the message and where)
+        public static event Action<string, HexCell> Reported;
+
+        private List<HexCell> CoreOf(HexCell cell)
+        {
+            var core = new List<HexCell> { cell };
+            core.AddRange(grid.GetNeighbors(cell));
+            return core;
+        }
+
+        public HabitatCenter CenterAt(HexCell cell) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell);
+
+        // Whether `cell` is the tile of one of `player`'s centers (their animals heal twice as fast there)
+        public bool IsOwnCenter(HexCell cell, Player player) =>
+            cell != null && player != null && centers.Any(c => c.Cell == cell && c.Owner.Index == player.Index);
+
+        // The nearest center at most `within` tiles from `cell`, anyone's (not `except`), or null
+        public HabitatCenter CenterWithin(HexCell cell, int within, HexCell except = null) =>
+            cell == null ? null : centers.Where(c => c.Cell != null && c.Cell != except && Distance(c.Cell, cell) <= within)
+                                         .OrderBy(c => Distance(c.Cell, cell)).FirstOrDefault();
+
+        // Hex distance on the east–west cylinder
+        public int Distance(HexCell a, HexCell b)
+        {
+            var (col, row) = b.Coordinates.ToOffsetCoordinates();
+            int best = int.MaxValue;
+            for (int shift = -1; shift <= 1; shift++)
+                best = Mathf.Min(best, a.Coordinates.DistanceTo(HexCoordinates.FromOffsetCoordinates(col + shift * grid.Width, row)));
+            return best;
+        }
+
+        // Why `group` can't found a habitat center where it stands, or null if it can: it needs an
+        // action left, the tile must be more than MinCenterGap from every center, and it can't be
+        // the player's last animal
+        public string FoundBlocker(ColonyGroup group)
+        {
+            if (group?.Owner == null || group.Cell == null || grid == null) return Loc.T("Nothing selected");
+            if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
+            if (!group.HasActions()) return Loc.T("No actions left this turn");
+            var near = CenterWithin(group.Cell, MinCenterGap);
+            if (near != null) return Loc.F("Too close to {0}: habitat centers must be more than {1} tiles apart", Loc.T(near.Name), MinCenterGap);
+            var evolution = EvolutionManager.Instance;
+            if (evolution != null && evolution.CopiesOf(group.Owner).Count(c => c.group != null) <= 1) return Loc.T("Your last animal can't settle down");
+            return null;
+        }
+
+        // The group settles down: a new habitat center on its tile, and the group is gone into it
+        public bool Found(ColonyGroup group, out string message)
+        {
+            message = FoundBlocker(group);
+            if (message != null) return false;
+            var owner = group.Owner;
+            var cell  = group.Cell;
+            owner.Centers.Add(cell);
+            EvolutionManager.Instance?.RemoveCopy(group);
+            colonies.DespawnColony(group);
+            Rebuild(); // names it and claims its core now, for the income shown
+            var name = Loc.T(CenterAt(cell)?.Name ?? "");
+            message = owner.IsHuman ? Loc.F("{0} founded: +{1} EP a turn", name, CenterIncome) : null;
+            return true;
+        }
+
+        // EP a center brings each turn: PointsPerCenter, by difficulty, grown with the periods (as ProgressionManager.Income)
+        public static int CenterIncome =>
+            Mathf.RoundToInt((ProgressionManager.Instance != null ? ProgressionManager.Instance.PointsPerCenter : 5) * GameOptions.IncomeShare * EpCosts.Factor);
+
+        // A rival player's animal on a center's tile destroys it (wild animals don't)
+        private void CheckInvaded()
+        {
+            if (colonies == null) return;
+            foreach (var center in centers.ToList())
+            {
+                var invader = colonies.GroupsAt(center.Cell).FirstOrDefault(g => g != null && g.Owner != null && g.Owner.Index != center.Owner.Index);
+                if (invader != null) DestroyCenter(center, invader.Owner);
+            }
+        }
+
+        private void DestroyCenter(HabitatCenter center, Player by)
+        {
+            var owner = center.Owner;
+            var cell  = center.Cell;
+            owner.Centers.Remove(cell);
+            centers.Remove(center);
+            centerNames.Remove(cell);
+            foreach (Transform child in cell.transform)
+                if (child.name == "HabitatName" || child.GetComponent<PlayerMarker>() != null) Destroy(child.gameObject);
+            if (owner.IsHuman && cell == owner.StartCell) FindAnyObjectByType<PlayerBall>()?.SetVisible(false);
+            RequestRebuild();
+            var name = Loc.T(center.Name);
+            if (owner.IsHuman) Reported?.Invoke(Loc.F("{0} has been destroyed by {1}", name, Loc.T(by.Name)), cell);
+            else if (by.IsHuman) Reported?.Invoke(Loc.F("You destroyed {0} of {1}", name, Loc.T(owner.Name)), cell);
         }
 
         private void Watch(ColonyGroup group)
@@ -346,6 +473,7 @@ namespace NaturalHistory.Territory
 
         private void RecomputeTerritory()
         {
+            CheckInvaded();
             var all = colonies != null ? colonies.Groups.Where(g => g != null).ToList() : new List<ColonyGroup>();
             // re-claim whenever any of the players' colonies finishes a move
             watched.RemoveWhere(g => g == null);

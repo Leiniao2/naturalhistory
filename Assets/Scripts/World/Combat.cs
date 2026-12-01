@@ -16,14 +16,20 @@ namespace NaturalHistory.World
     //  - A hunter attacking its prey (FoodWeb.IsPrey) eats it: the prey is wiped out whatever its HP,
     //    and the hunter heals by the HP the prey had left (up to its maximum).
     //  - Otherwise the defender loses (attacker's attack / defender's defense) × the attacker's era
-    //    factor (CombatStats.Era) HP and, if it survives, the attacker takes back (defender's defense
-    //    / attacker's attack) × the defender's era factor; a group at 0 HP is wiped out.
+    //    factor (CombatStats.Era) × (attacker's size / defender's size) HP and, if it survives, the
+    //    attacker takes back (defender's defense / attacker's attack) × the defender's era factor ×
+    //    (defender's size / attacker's size); a group at 0 HP is wiped out.
     //  - A group attacks at most once a turn, and attacking uses up the rest of its actions.
     // Each turn every group gets its actions back and heals a little, or, finding no food on its tile
     // or next to it, loses HP and may starve to death (BeginTurn, Diets).
     public static class Combat
     {
         public const float MaxSizeRatio = 10f;
+
+        // Every loss and gain of HP is whole points, rounded up: blows, counterattacks, stings and
+        // spines, poison, hunger and disasters, and healing of every kind (a hair over a whole
+        // number doesn't count as the next one)
+        public static float Whole(float amount) => amount <= 0f ? 0f : Mathf.Ceil(amount - 1e-4f);
 
         public static event Action<string, HexCell> Reported; // what happened, for the toast (fights the human player's animals are in)
         public static event Action Fought;                     // any fight or loss (health changed)
@@ -71,13 +77,13 @@ namespace NaturalHistory.World
         // (CombatStats.Era: HP grows with the era too, so equals need as many blows in every period,
         // and a later species hits an earlier one all the harder)
         public static float Damage(ColonyGroup from, ColonyGroup to) =>
-            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * Difficulty(from, to);
+            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * SizeRatio(from, to) * Difficulty(from, to);
 
         // What the attacker takes back: the defender's defense / the attacker's attack × the defender's
         // era factor, so a strong attack on a weak defender costs little and a feeble one on a
         // well-defended foe costs a lot
         public static float BackDamage(ColonyGroup defender, ColonyGroup attacker) =>
-            (float)defender.Stats.defense / Mathf.Max(1, attacker.Stats.attack) * CombatStats.Era(defender.Definition) * Difficulty(defender, attacker);
+            (float)defender.Stats.defense / Mathf.Max(1, attacker.Stats.attack) * CombatStats.Era(defender.Definition) * SizeRatio(defender, attacker) * Difficulty(defender, attacker);
 
         // What an attack would do, without doing it (the hover preview, UI/AttackPreview): the same
         // reckoning as Strike, but with no chance in it, so autotomy, poisons and holds over the next
@@ -120,17 +126,18 @@ namespace NaturalHistory.World
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
                 && TerritoryManager.Instance.OwnerOf(defender.Cell) == defender.Owner) guard *= 1f - shield.homeGuard;
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
-            f.dealt = dealt * Mathf.Max(0.25f, guard);
+            f.dealt = Whole(dealt * Mathf.Max(0.25f, guard));
 
             float hurt = 0f;
             if (Abilities.Has(defender, Abilities.StingingCells)) hurt += 0.25f * f.dealt;
             if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt;
             if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp;
+            hurt = Whole(hurt);
             if (f.dealt >= defender.Hp) { f.back = hurt; return f; } // no counterattack from the dead
             f.ambush = Abilities.Has(attacker, Abilities.Ambush) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune;
-            float back = f.ambush ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
+            float back = f.ambush ? 0f : Whole(BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist));
             f.back = back + hurt;
             return f;
         }
@@ -175,7 +182,7 @@ namespace NaturalHistory.World
                 if (!Unswallowable(defender, crush))
                 {
                     float gained = Mathf.Max(0f, defender.Hp);
-                    attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + gained);
+                    attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + Whole(gained));
                     Destroy(defender);
                     if (TraitBonuses.Effects(attacker).freeHunt) { attacker.RefundHuntActions(); notes.Add(Loc.F("the {0} can still act", A)); }
                     Report(Loc.F("{0} ate the {1} (+{2} HP)", A, D, Hp(gained)) + Notes(notes) + Reward(attacker, defender), cell, mine);
@@ -211,7 +218,7 @@ namespace NaturalHistory.World
                 && TerritoryManager.Instance.OwnerOf(defender.Cell) == defender.Owner)
             { guard *= 1f - shield.homeGuard; notes.Add(Loc.F("the {0} defended its home ground", D)); }
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
-            dealt *= Mathf.Max(0.25f, guard);
+            dealt = Whole(dealt * Mathf.Max(0.25f, guard));
 
             defender.Hp -= dealt;
             if (defender.Hp <= 0f && !defender.LimbShed && Abilities.Has(defender, Abilities.Autotomy))
@@ -222,10 +229,10 @@ namespace NaturalHistory.World
             }
             if (Abilities.Has(attacker, Abilities.BloodFeeding))
             {
-                attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + 0.5f * dealt);
+                attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + Whole(0.5f * dealt));
                 notes.Add(Loc.F("the {0} fed on its blood", A));
             }
-            if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, 0.5f * dealt, notes);
+            if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, Whole(0.5f * dealt), notes);
 
             // touching the defender: what that costs the attacker, whether or not the defender survives
             float hurt = 0f;
@@ -238,6 +245,7 @@ namespace NaturalHistory.World
                 attacker.Hold();
                 notes.Add(Loc.F("the {0} was sprayed and loses its next turn", A));
             }
+            hurt = Whole(hurt);
 
             if (defender.Hp <= 0f)
             {
@@ -260,8 +268,8 @@ namespace NaturalHistory.World
 
             bool ambush = Abilities.Has(attacker, Abilities.Ambush) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune)) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
-            float back = ambush ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
+            float back = ambush ? 0f : Whole(BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist));
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));
             attacker.Hp -= back + hurt;
@@ -323,7 +331,7 @@ namespace NaturalHistory.World
         private static void KillHeal(ColonyGroup winner)
         {
             float share = TraitBonuses.Effects(winner).killHeal;
-            if (share > 0f && winner.Hp > 0f) winner.Hp = Mathf.Min(winner.MaxHp, winner.Hp + share * winner.MaxHp);
+            if (share > 0f && winner.Hp > 0f) winner.Hp = Mathf.Min(winner.MaxHp, winner.Hp + Whole(share * winner.MaxHp));
         }
 
         private static string Notes(List<string> notes) => notes.Count == 0 ? "" : " — " + string.Join("; ", notes);

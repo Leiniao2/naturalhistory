@@ -349,6 +349,7 @@ namespace NaturalHistory.World
         private void BuildUnderProps()
         {
             foreach (var go in underObjects) if (go != null) { if (Application.isPlaying) Destroy(go); else DestroyImmediate(go); }
+            plantProps.ExceptWith(underObjects);
             underObjects.Clear();
             underDirty = false;
             if (featureMaterial == null) featureMaterial = Resources.Load<Material>("Materials/MapFeatures");
@@ -401,6 +402,8 @@ namespace NaturalHistory.World
                     go.AddComponent<GeothermalSteam>().Init(cellSize, WorldSeed ^ cell.Coordinates.GetHashCode(), seeps, -1, underwater: true);
                 go.SetActive(false);
                 underObjects.Add(go);
+                if (!rock && cell.UnderFeature == UnderFeature.None && !(cell.IsWater && cell.Under == UnderKind.Cave))
+                    MarkPlantProp(cell, go, under: true); // a bed of the tile's plants (a habitat grove may stand in for it)
             }
         }
 

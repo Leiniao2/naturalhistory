@@ -95,6 +95,9 @@
                         <ui:Button name="unit-behaviors" class="unit-button" text="Behaviors" />
                         <ui:Button name="unit-reproduce" class="unit-button" text="Reproduce" />
                         <ui:Button name="unit-evolve" class="unit-button unit-evolve" text="Evolve" />
+                    </ui:VisualElement>
+                    <!-- the less used ones, below (UnitPanel adds Station and Cull after Skip) -->
+                    <ui:VisualElement class="unit-actions unit-actions-minor">
                         <!-- sit this turn out: the next animal awaiting orders comes up (UnitCycle) -->
                         <ui:Button name="unit-skip" class="unit-button unit-skip" text="Skip turn" />
                     </ui:VisualElement>
@@ -214,15 +217,17 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <!-- New game (PlayersPanel), in three pages: your realm, picked from cards, with what it
-             brings; the world (NewGameOptions) and difficulty; your competitors -->
+        <!-- New game (PlayersPanel), in four pages: your realm, picked from cards, with what it
+             brings; the world (NewGameOptions) and difficulty; your three starting animals
+             (StarterPicker); your competitors -->
         <ui:VisualElement name="setup-overlay" class="overlay hidden">
             <ui:VisualElement class="panel setup-panel">
                 <ui:Label class="panel-title" text="New Game" />
                 <ui:VisualElement class="setup-steps">
                     <ui:Button name="setup-step-0" class="setup-step" text="1 · Your realm" />
                     <ui:Button name="setup-step-1" class="setup-step" text="2 · World" />
-                    <ui:Button name="setup-step-2" class="setup-step" text="3 · Competitors" />
+                    <ui:Button name="setup-step-2" class="setup-step" text="3 · Starting animals" />
+                    <ui:Button name="setup-step-3" class="setup-step" text="4 · Competitors" />
                 </ui:VisualElement>
                 <ui:VisualElement name="setup-page-0" class="setup-page">
                     <ui:ScrollView name="setup-realms" class="setup-realms" />
@@ -237,6 +242,20 @@
                     <ui:VisualElement name="setup-options" class="setup-options" />
                 </ui:VisualElement>
                 <ui:VisualElement name="setup-page-2" class="setup-page hidden">
+                    <!-- Your three animals in slots, the starting period's options as cards (StarterPicker) -->
+                    <ui:VisualElement class="setup-count-row">
+                        <ui:Label class="setup-section" text="Your starting animals" />
+                        <ui:VisualElement class="spacer" />
+                        <ui:Button name="setup-starters-suggest" class="slot-button" text="Suggested" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="setup-starter-slots" class="setup-starter-slots" />
+                    <ui:Label name="setup-starter-note" class="setup-hint" text="" />
+                    <ui:ScrollView name="setup-starter-options" class="setup-starter-options" />
+                    <ui:ScrollView class="setup-starter-details">
+                        <ui:Label name="setup-starter-description" class="setup-starter-description" text="" />
+                    </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:VisualElement name="setup-page-3" class="setup-page hidden">
                     <ui:VisualElement class="setup-count-row">
                         <ui:Label class="setup-section setup-count-label" text="Competitors" />
                         <ui:Button name="setup-fewer" class="count-button" text="−" />
@@ -347,6 +366,11 @@
                         <ui:Label name="loading-species-meta" class="loading-species-meta" text="" picking-mode="Ignore" />
                         <ui:Label name="loading-species-text" class="loading-species-text" text="" picking-mode="Ignore" />
                     </ui:VisualElement>
+                </ui:VisualElement>
+                <!-- A tip on how the game works, changing every few seconds (LoadingScreen) -->
+                <ui:VisualElement class="loading-tip-box panel" picking-mode="Ignore">
+                    <ui:Label name="loading-tip-head" class="loading-tip-head" text="Tip" picking-mode="Ignore" />
+                    <ui:Label name="loading-tip" class="loading-tip" text="" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <!-- Continue once the world is ready (LoadingScreen) -->
                 <ui:VisualElement class="loading-actions">

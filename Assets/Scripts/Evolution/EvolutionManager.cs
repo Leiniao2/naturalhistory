@@ -237,6 +237,17 @@ namespace NaturalHistory.Evolution
             Changed?.Invoke();
         }
 
+        // A group going over to another side (a much bigger animal took its tile: SpeciesColonies.TakeOver):
+        // no longer its old player's copy, and a new copy of its new player's (none for the wild)
+        public void ChangeOwner(ColonyGroup group, Player to)
+        {
+            if (group == null) return;
+            RemoveCopy(group);
+            group.Owner = to;
+            group.Stationed = false;
+            if (to != null) RegisterFounder(to, group);
+        }
+
         // A player's first copy, founded by TerritoryManager
         public void RegisterFounder(Player player, ColonyGroup group)
         {
@@ -449,6 +460,28 @@ namespace NaturalHistory.Evolution
             return null;
         }
 
+        // ---------- Cull ----------
+
+        // Doing away with a group of your own (the unit panel's Cull, once the player has confirmed):
+        // it is gone, and its player gets back what reproducing it would cost (CullRefund)
+        public int CullRefund(OwnedCopy copy) => copy == null ? 0 : ReproduceCostFor(copy);
+
+        public bool Cull(OwnedCopy copy, out string message)
+        {
+            message = null;
+            if (copy?.group == null) return false;
+            var def = GameDataLoader.GetSpecies(copy.species);
+            int ep = CullRefund(copy);
+            var group = copy.group;
+            RemoveCopy(group);
+            SpeciesColonies.Instance?.DespawnColony(group);
+            TerritoryManager.Instance?.Refresh();
+            if (IsAi(copy)) AiPlayers.Instance.AddPoints(copy.player, ep);
+            else if (PaysEP(copy)) ProgressionManager.Instance?.AddPoints(ep);
+            message = Loc.F("The {0} group is gone (+{1} EP)", Loc.T(def != null ? def.commonName : copy.species), ep);
+            return true;
+        }
+
         // at: the tile the player chose for the young (one of ReproduceCells), or null for the first
         public bool Reproduce(OwnedCopy copy, out string message, HexCell at = null)
         {
@@ -614,7 +647,7 @@ namespace NaturalHistory.Evolution
                 var (col, row) = cell != null ? cell.Coordinates.ToOffsetCoordinates() : (-1, -1);
                 var combat = c.group != null ? c.group.CombatNow : c.combat;
                 return new CopySave { player = c.player, species = c.species, col = col, row = row, lastBred = c.lastBred, bornTurn = c.group != null ? c.group.BornTurn : c.bornTurn,
-                                      hp = combat?.hp ?? -1f, actionsLeft = combat?.actionsLeft ?? -1, attacksLeft = combat?.attacksLeft ?? -1, combatTurn = combat?.turn ?? -1, acted = combat?.acted ?? false, stationed = combat?.stationed ?? false };
+                                      hp = combat?.hp ?? -1f, actionsLeft = combat?.actionsLeft ?? -1, attacksLeft = combat?.attacksLeft ?? -1, combatTurn = combat?.turn ?? -1, acted = combat?.acted ?? false, stationed = combat?.stationed ?? false, layer = combat?.layer };
             }).ToList();
             // "player:from>to"
             data.evolved = evolved.SelectMany(kv => kv.Value.Select(key => $"{kv.Key}:{key}")).ToList();
@@ -663,7 +696,7 @@ namespace NaturalHistory.Evolution
             }
             foreach (var c in data.copies ?? new List<CopySave>())
                 copies.Add(new OwnedCopy { player = c.player, species = c.species, cell = HexGrid.Instance?.GetCell(c.col, c.row), lastBred = c.lastBred, bornTurn = c.bornTurn,
-                                           combat = c.hp >= 0f ? new CombatState { hp = c.hp, actionsLeft = c.actionsLeft, attacksLeft = c.attacksLeft, turn = c.combatTurn, acted = c.acted, stationed = c.stationed } : null });
+                                           combat = c.hp >= 0f ? new CombatState { hp = c.hp, actionsLeft = c.actionsLeft, attacksLeft = c.attacksLeft, turn = c.combatTurn, acted = c.acted, stationed = c.stationed, layer = c.layer } : null });
             // saves from before players had their own: the human's
             foreach (var e in data.evolved ?? new List<string>())
             {
@@ -719,5 +752,6 @@ namespace NaturalHistory.Evolution
         public int combatTurn = -1;     // the turn actionsLeft / attacksLeft are for
         public bool acted;              // it moved, attacked or reproduced in that turn: no healing at the next
         public bool stationed;          // staying put until ordered (heals)
+        public string layer;            // the layer it had risen or sunk to (empty: its niche's own)
     }
 }

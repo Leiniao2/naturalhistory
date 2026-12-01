@@ -9,12 +9,15 @@ namespace NaturalHistory.World
 {
     // The slots an animal group can hold on a tile. Which ones a tile has depends on the layer and
     // on whether the tile is land or water; a niche holds one group, and groups in different niches
-    // share the tile.
+    // share the tile. A group is in one layer at a time: fliers, burrowers and air-breathers of
+    // the water start in their own niche and rise or sink to the next layer (In, the unit panel's
+    // Rise / Sink), so the surface's fliers and the sky's, the land's burrowers and the
+    // underground's, the water's air-breathers and the sea surface's are separate groups.
     //  Surface: land tiles have Microbe, Herbivore, Carnivore and Scavenger, plus Pollinator from the
     //           Cretaceous on, where flowering plants grow; water tiles have the Sea surface
     //  Under:   land tiles have Underground; water tiles have Plankton, Filter feeder, Predator and
     //           Benthic, plus Grazer from the Jurassic on, where large seaweeds grow
-    //  Sky:     mountain tiles have the Summit; other tiles none
+    //  Sky:     mountain tiles have the Summit; other tiles the Air, for fliers that have taken off
     public enum Niche
     {
         Microbe,      // land animals < 1 cm
@@ -30,6 +33,7 @@ namespace NaturalHistory.World
         Benthic,      // living on the sea floor or lakebed
         Grazer,       // seaweed eaters, on tiles with large seaweeds (Jurassic on)
         Summit,       // mountain tops
+        Air,          // on the wing over a tile (fliers that have risen into the sky)
     }
 
     // Which layer the map shows (see UnderView)
@@ -92,7 +96,7 @@ namespace NaturalHistory.World
         public static MapLayer LayerOf(Niche niche) => niche switch
         {
             Niche.Underground or Niche.Plankton or Niche.FilterFeeder or Niche.Predator or Niche.Benthic or Niche.Grazer => MapLayer.Under,
-            Niche.Summit => MapLayer.Sky,
+            Niche.Summit or Niche.Air => MapLayer.Sky,
             _ => MapLayer.Surface,
         };
 
@@ -117,12 +121,41 @@ namespace NaturalHistory.World
                     yield return Niche.Underground; break;
                 case MapLayer.Sky when cell.IsMountain:
                     yield return Niche.Summit; break;
+                case MapLayer.Sky when UnderView.SurfaceOpen:
+                    yield return Niche.Air; break;
             }
         }
 
-        // ---------- Tags: animals seen in a layer other than their niche's ----------
+        // ---------- Moving between layers ----------
 
-        // Fliers (species.json tag "Flyer", or soaring/swarming, or a good flier by its genes): shown in the sky
+        // The niche a species takes on a tile in `layer`, or null if it can't be there: its own
+        // niche's layer, or one it reaches by its tags: fliers rise from the surface (or the sea
+        // surface) into the sky, air-breathers of the water come up to the sea surface, and
+        // burrowers go down into the ground under land. Nothing reaches the surface or the sky
+        // before the Silurian.
+        public static Niche? In(SpeciesDefinition def, HexCell cell, MapLayer layer)
+        {
+            var home = Of(def, cell);
+            var at = LayerOf(home);
+            if (layer == at) return home;
+            if (def == null || cell == null || (layer != MapLayer.Under && !UnderView.SurfaceOpen)) return null;
+            return layer switch
+            {
+                MapLayer.Sky when IsFlyer(def) && (at == MapLayer.Surface || In(def, cell, MapLayer.Surface) != null)
+                    => cell.IsMountain ? Niche.Summit : Niche.Air,
+                MapLayer.Surface when cell.IsWater && at == MapLayer.Under && IsSurfacer(def) => Niche.SeaSurface,
+                MapLayer.Under when !cell.IsWater && at == MapLayer.Surface && IsBurrower(def) => Niche.Underground,
+                _ => null,
+            };
+        }
+
+        // The layer above / below (null at the top / bottom)
+        public static MapLayer? Above(MapLayer layer) => layer switch { MapLayer.Under => MapLayer.Surface, MapLayer.Surface => MapLayer.Sky, _ => null };
+        public static MapLayer? Below(MapLayer layer) => layer switch { MapLayer.Sky => MapLayer.Surface, MapLayer.Surface => MapLayer.Under, _ => null };
+
+        // ---------- Tags: animals that can go into another layer than their niche's ----------
+
+        // Fliers (species.json tag "Flyer", or soaring/swarming, or a good flier by its genes): can rise into the sky
         public static bool IsFlyer(SpeciesDefinition def) =>
             HasTag(def, "Flyer") || StyleOf(def) is ColonyStyle.Soar or ColonyStyle.Swarm || Gene(def, "flight_capability") >= 0.4f;
 
@@ -230,6 +263,7 @@ namespace NaturalHistory.World
             Niche.Benthic      => "Bottom dwellers",
             Niche.Grazer       => "Grazers",
             Niche.Summit       => "Summit",
+            Niche.Air          => "Air",
             _                  => niche.ToString(),
         });
 

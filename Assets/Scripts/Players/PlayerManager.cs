@@ -10,7 +10,8 @@ using UnityEngine;
 namespace NaturalHistory.Players
 {
     // The 1–10 players of the current game. Picks spread-out start cells when the map is generated,
-    // plants each player's banner, and activates the factions' iconic animals as periods begin.
+    // plants each player's habitat center (grove and emblem, PlayerMarker), and activates the
+    // factions' iconic animals as periods begin.
     // Player 1 is the human; the others are AI seats (they don't act yet).
     public class PlayerManager : MonoBehaviour
     {
@@ -101,7 +102,7 @@ namespace NaturalHistory.Players
             var ages = AgeManager.Instance;
             ages?.ReloadAges();
             int startTurn = ages != null ? ages.FirstTurnOf(GameOptions.StartAge) : 1;
-            SetSetups(newSetups.Select(s => { var c = s.Clone(); c.startCol = c.startRow = -1; return c; }));
+            SetSetups(newSetups.Select(s => s.ForNewMap()));
             ProgressionManager.Instance?.Restore(Mathf.RoundToInt(ProgressionManager.Instance.StartingPoints * GameOptions.StartPointShare), // by difficulty
                                                  Array.Empty<string>(), Array.Empty<string>());
             TurnManager.Instance?.Restore(startTurn); // the first turn activates the starting period's iconic animals
@@ -122,7 +123,7 @@ namespace NaturalHistory.Players
         public void Restore(List<PlayerSetup> saved)
         {
             if (saved != null && saved.Count > 0) SetSetups(saved);
-            else SetSetups(setups.Select(s => { var c = s.Clone(); c.startCol = c.startRow = -1; return c; }));
+            else SetSetups(setups.Select(s => s.ForNewMap()));
         }
 
         private void SetSetups(IEnumerable<PlayerSetup> newSetups)
@@ -143,7 +144,17 @@ namespace NaturalHistory.Players
             {
                 var player = players[i];
                 player.StartCell = starts[i];
+                player.Centers.Clear();
                 if (player.StartCell == null) continue;
+                // the saved centers (none left: none), else the start cell
+                if (setups[i].hasCenters)
+                    for (int k = 0; k + 1 < (setups[i].centers?.Count ?? 0); k += 2)
+                    {
+                        var c = grid.GetCell(setups[i].centers[k], setups[i].centers[k + 1]);
+                        if (c != null && !player.Centers.Contains(c)) player.Centers.Add(c);
+                    }
+                else player.Centers.Add(player.StartCell);
+                bool home = player.Centers.Contains(player.StartCell); // its ball or banner stands only while that center does
 
                 if (player.IsHuman)
                 {
@@ -152,13 +163,10 @@ namespace NaturalHistory.Players
                     {
                         ball.SetColors(player.Primary, player.Secondary, player.Name);
                         ball.PlaceAt(player.StartCell);
+                        ball.SetVisible(home);
                     }
                 }
-                else
-                {
-                    var cell = player.StartCell.transform;
-                    PlayerMarker.Create(player, cell, cell.InverseTransformPoint(player.StartCell.SurfacePosition));
-                }
+                if (home) PlayerMarker.Create(player, player.StartCell); // grove and emblem, the same for you and the AI
             }
             PlayersChanged?.Invoke();
         }
@@ -263,13 +271,17 @@ namespace NaturalHistory.Players
             if (grid == null || territory == null) { UnderView.Set(MapLayer.Surface); return; }
             var colonies = SpeciesColonies.Instance;
             var cores = new Dictionary<Player, HashSet<HexCell>>();
-            foreach (var c in territory.Centers) cores[c.Owner] = new HashSet<HexCell>(c.Core.Where(x => x != null));
+            foreach (var c in territory.Centers)
+            {
+                if (!cores.TryGetValue(c.Owner, out var set)) cores[c.Owner] = set = new HashSet<HexCell>();
+                set.UnionWith(c.Core.Where(x => x != null));
+            }
 
             bool moved = false;
             foreach (var player in players)
             {
                 var old = player.StartCell;
-                if (old == null || !old.IsWater) continue;
+                if (old == null || !old.IsWater || !player.Centers.Contains(old)) continue; // (not once it was destroyed)
                 var occupied = new HashSet<HexCell>(colonies != null
                     ? colonies.Groups.Where(g => g != null && g.Owner?.Index == player.Index && g.Cell != null).Select(g => g.Cell)
                     : Enumerable.Empty<HexCell>());
@@ -283,21 +295,20 @@ namespace NaturalHistory.Players
                     var cell = grid.GetCell(q, r);
                     if (territory.OwnerOf(cell)?.Index != player.Index || !OpenStart(cell, false, true) || others.Contains(cell)) continue;
                     if (grid.GetNeighbors(cell).Any(others.Contains)) continue;
+                    if (territory.CenterWithin(cell, Territory.TerritoryManager.MinCenterGap, except: old) != null) continue; // as far from the other centers as a founded one
                     float score = WrappedDistance(old, cell) + (occupied.Contains(cell) ? 0f : 100f);
                     if (score < bestScore) { bestScore = score; best = cell; }
                 }
                 if (best == null) continue;
 
                 player.StartCell = best;
-                cores[player] = new HashSet<HexCell>(grid.GetNeighbors(best)) { best };
+                player.Centers[player.Centers.IndexOf(old)] = best;
+                cores[player].ExceptWith(grid.GetNeighbors(old).Append(old));
+                cores[player].UnionWith(grid.GetNeighbors(best).Append(best));
                 moved = true;
-                if (player.IsHuman)
-                    FindAnyObjectByType<PlayerBall>()?.PlaceAt(best);
-                else
-                {
-                    foreach (var banner in old.GetComponentsInChildren<PlayerMarker>()) Destroy(banner.gameObject);
-                    PlayerMarker.Create(player, best.transform, best.transform.InverseTransformPoint(best.SurfacePosition));
-                }
+                if (player.IsHuman) FindAnyObjectByType<PlayerBall>()?.PlaceAt(best);
+                foreach (var marker in old.GetComponentsInChildren<PlayerMarker>()) Destroy(marker.gameObject); // the grove goes with it
+                PlayerMarker.Create(player, best);
             }
             UnderView.Set(MapLayer.Surface);
             if (moved) PlayersChanged?.Invoke(); // TerritoryManager rebuilds the centers and their names

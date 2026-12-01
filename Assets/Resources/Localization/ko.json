@@ -26075,6 +26075,182 @@
   {
    "k": "Met {1} (+{0} EP)",
    "v": "{1}와(과) 마주쳤습니다 (+{0} EP)"
+  },
+  {
+   "k": "Tip",
+   "v": "팁"
+  },
+  {
+   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
+   "v": "주둔한 동물만 회복한다. '주둔'을 눌러 한 턴을 쉬게 하면 체력의 일부를 되찾는다."
+  },
+  {
+   "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
+   "v": "공격할 수 있는 적에 마우스를 올리면, 공격하기 전에 양쪽의 예상 피해와 전투 결과를 볼 수 있다."
+  },
+  {
+   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
+   "v": "서로 다른 진영의 동물은 한 칸을 함께 쓸 수 없다. 비슷한 크기의 적에게서 칸을 빼앗으려면 싸워야 한다."
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
+   "v": "번식에는 행동 1회, EP, 그리고 옆에 알맞은 빈칸이 필요하다. 회색 버튼에 마우스를 올리면 무엇이 부족한지 알 수 있다."
+  },
+  {
+   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
+   "v": "진화 계통수의 각 단계에는 필요한 기능과 행동이 나와 있다. 그것을 갖춘 뒤, 새 종이 살 수 있는 곳에서 진화하자."
+  },
+  {
+   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
+   "v": "새 칸으로 이동하면 발견이 생긴다. 새로운 지형, 식물, 동물마다 보상이 따른다."
+  },
+  {
+   "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
+   "v": "야생 동물은 자신을 공격한 상대에게 반격하고, 포식자는 먹이를 쫓으며, 강한 야생 동물은 곁의 약한 아군을 쫓아내기도 한다."
+  },
+  {
+   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
+   "v": "포식자는 먹이를 통째로 삼키고 먹이의 남은 체력만큼 회복한다. 다만 가시, 껍데기, 먹물이 있으면 막힌다."
+  },
+  {
+   "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
+   "v": "기후는 계속 변한다. 해수면 상승, 사막과 빙원의 확장 때문에 아군 동물이 다른 칸으로 옮겨야 할 수도 있다."
+  },
+  {
+   "k": "Press U to see under the sea or the ground, and K for the sky.",
+   "v": "U 키로 바다 밑이나 땅속을, K 키로 하늘을 볼 수 있다."
+  },
+  {
+   "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
+   "v": "Enter는 명령을 기다리는 다음 동물로 넘어가고, 없으면 턴을 끝낸다. Shift+Enter는 바로 턴을 끝낸다. Tab은 같은 칸의 다음 동물을 고른다."
+  },
+  {
+   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
+   "v": "모든 무리를 잃은 종은 진화 계통수에서 EP를 들여 되살릴 수 있다."
+  },
+  {
+   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
+   "v": "새 야생 동물은 시야 밖에서만 나타나며, 후기 시대일수록 그 수가 줄어든다."
+  },
+  {
+   "k": "Cull",
+   "v": "도태"
+  },
+  {
+   "k": "Do away with this group of {0}? It will be gone for good, and you get {1} EP back (what reproducing it costs).",
+   "v": "이 {0} 무리를 도태시킬까요? 영영 사라지며, {1} EP를 돌려받는다 (번식 비용과 같음)."
+  },
+  {
+   "k": "The {0} group is gone (+{1} EP)",
+   "v": "{0} 무리를 도태시켰다 (+{1} EP)"
+  },
+  {
+   "k": "Your {0} took the tile: the {1} there are yours now",
+   "v": "아군 {0}이(가) 칸을 차지했다: 그곳의 {1}은(는) 이제 아군이다"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they are no longer yours",
+   "v": "{0}이(가) 아군 {1}의 칸을 차지했다: 더 이상 아군이 아니다"
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "크기가 10배 넘게 차이 나는 동물끼리는 싸울 수 없다. 큰 쪽이 작은 쪽의 칸에 들어가면 그 칸을 차지하고, 그곳의 작은 동물은 그 진영에 들어간다."
+  },
+  {
+   "k": "Cancel",
+   "v": "취소"
+  },
+  {
+   "k": "Rise",
+   "v": "상승"
+  },
+  {
+   "k": "Sink",
+   "v": "하강"
+  },
+  {
+   "k": "Air",
+   "v": "공중"
+  },
+  {
+   "k": "Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.",
+   "v": "행동 1회를 써서 이 칸의 {0}(으)로 간다. 돌아갈 때까지는 이동해도 그 층에 머문다."
+  },
+  {
+   "k": "It can't go there from this tile",
+   "v": "이 칸에서는 그곳으로 갈 수 없다"
+  },
+  {
+   "k": "It is on the move",
+   "v": "이동 중이다"
+  },
+  {
+   "k": "Another group holds the {0} niche here",
+   "v": "이곳의 '{0}' 생태적 지위는 다른 무리가 차지하고 있다"
+  },
+  {
+   "k": "3 · Starting animals",
+   "v": "3 · 시작 동물"
+  },
+  {
+   "k": "4 · Competitors",
+   "v": "4 · 경쟁자"
+  },
+  {
+   "k": "Your starting animals",
+   "v": "나의 시작 동물"
+  },
+  {
+   "k": "Suggested",
+   "v": "추천"
+  },
+  {
+   "k": "From your realm",
+   "v": "나의 생물지리구 출신"
+  },
+  {
+   "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
+   "v": "{0}에는 모두가 진핵생물의 깊은 가지마다 하나씩, 세 가지 시조 원생생물로 시작합니다."
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{1}에 처음 나타나 생명의 나무 뿌리에 가장 가까운 동물 {0}종입니다. 비슷한 동물은 한 번만 보이며, 나의 생물지리구 출신이 있으면 그것을 보여 줍니다. 같은 동물을 여러 칸에 넣을 수 있습니다."
+  },
+  {
+   "k": "Found center",
+   "v": "서식 중심지 건설"
+  },
+  {
+   "k": "Found",
+   "v": "건설"
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+   "v": "이곳에 정착해 새 서식 중심지를 세웁니다(다른 모든 중심지에서 {0}칸보다 멀어야 함). 이 무리는 중심지가 되어 사라집니다. 중심지는 매 턴 {1} EP를 주고, 그 칸에 있는 내 동물은 HP를 두 배로 빠르게 회복합니다. 경쟁자의 동물이 들어오면 파괴됩니다."
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+   "v": "이 {0} 무리를 이곳에 정착시켜 새 서식 중심지를 세울까요? 무리는 사라지고, 중심지는 매 턴 {1} EP를 줍니다."
+  },
+  {
+   "k": "Too close to {0}: habitat centers must be more than {1} tiles apart",
+   "v": "{0}에 너무 가깝습니다: 서식 중심지끼리는 {1}칸보다 떨어져 있어야 합니다"
+  },
+  {
+   "k": "Your last animal can't settle down",
+   "v": "마지막 동물은 정착할 수 없습니다"
+  },
+  {
+   "k": "{0} founded: +{1} EP a turn",
+   "v": "{0} 건설: 매 턴 +{1} EP"
+  },
+  {
+   "k": "{0} has been destroyed by {1}",
+   "v": "{0}이(가) {1}에게 파괴되었습니다"
+  },
+  {
+   "k": "You destroyed {0} of {1}",
+   "v": "{1}의 {0}을(를) 파괴했습니다"
   }
  ]
 }

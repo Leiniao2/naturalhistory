@@ -4,9 +4,9 @@ namespace NaturalHistory.World
 {
     // Fliers that live on the ground or the water (avocets, flamingos, ducks, pelicans, kingfishers,
     // ladybirds: Niches.IsFlyer, but a Ground, Float or Fixed map style) walk, swim or sit in their
-    // colony, but in the sky view they are always on the wing: they take off over a second, circle
-    // over the tile (banking into the turn, wings beating) and fly in a loose V when the group moves
-    // to another tile, landing again when the view leaves the sky. The lift to the cloud deck
+    // colony, but once risen into the sky (the Air niche) they are on the wing: they take off over a
+    // second, circle over the tile (banking into the turn, wings beating) and fly in a loose V when
+    // the group moves to another tile, landing again when they sink back. The lift to the cloud deck
     // (DepthOffset, set by HexGrid.ShowGroupsForView) still comes on top.
     public partial class ColonyGroup
     {
@@ -27,7 +27,7 @@ namespace NaturalHistory.World
             }
         }
 
-        private bool WantsAir => CanFly && UnderView.Layer == MapLayer.Sky;
+        private bool WantsAir => CanFly && Niche == Niche.Air; // risen into the sky (SpeciesColonies.Shift)
 
         private void UpdateAir(float dt)
         {

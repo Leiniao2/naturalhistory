@@ -308,7 +308,8 @@ namespace NaturalHistory.World
         private static readonly int GroundFitAId = Shader.PropertyToID("_GroundFitA");
         private static readonly int GroundFitBId = Shader.PropertyToID("_GroundFitB");
 
-        private void FitPropsToSeabed(HexCell cell, Renderer rend)
+        // (also used by HabitatGrove for a habitat center's seabed grove)
+        public void FitPropsToSeabed(HexCell cell, Renderer rend)
         {
             if (seabedY == null || rend == null) return;
             System.Func<HexCell, Vector2, float> At = UnderFloorAt;

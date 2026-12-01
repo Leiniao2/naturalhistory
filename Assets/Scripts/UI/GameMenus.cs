@@ -133,6 +133,7 @@ namespace NaturalHistory.UI
             unitPanel.Message    += ShowToast;
             zoologyPanel.Message += ShowToast;
             zoologyPanel.OpenEncyclopedia += id => { CloseSidePanels(); encyclopedia.Open(id); };
+            encyclopedia.InGame          = () => mainMenu.InGame;
             encyclopedia.OpenTree         += id => { CloseSidePanels(); zoologyPanel.Open(start: id); };
             encyclopedia.OpenTraits       += (id, functions) =>
             {
@@ -141,6 +142,7 @@ namespace NaturalHistory.UI
             };
             NaturalEvents.Announced += OnPhenomenon;
             Combat.Reported += OnPhenomenon;
+            Territory.TerritoryManager.Reported += OnPhenomenon;
             // the title screen goes first, so the new period's panel can show over the new game
             playersPanel.Loading = work => loading.Run("Creating the world…", work);
             playersPanel.NewGameStarting += () => { mainMenu.InGame = true; mainMenu.Hide(); };
@@ -281,6 +283,7 @@ namespace NaturalHistory.UI
             MovePathView.MapCovered = null;
             NaturalEvents.Announced -= OnPhenomenon;
             Combat.Reported -= OnPhenomenon;
+            Territory.TerritoryManager.Reported -= OnPhenomenon;
             if (Progression != null) Progression.Changed -= OnProgressionChanged;
             if (Progression != null) Progression.Earned -= ShowToast;
             if (EvolutionManager.Instance != null) EvolutionManager.Instance.Changed -= OnProgressionChanged;
@@ -349,6 +352,7 @@ namespace NaturalHistory.UI
             unitPanel.Update();
             attackPreview.Update();
             climateNotice.Update();
+            HookTakeovers();
             unitCycle.Update(AnyModalOpen());
             animalPanel.Update();
             miniMap.Update();
@@ -363,6 +367,7 @@ namespace NaturalHistory.UI
         // Esc closes the top-most panel, or opens the pause menu if nothing is open
         private void HandleEscape()
         {
+            if (unitPanel != null && unitPanel.CullOpen) { unitPanel.CloseCull(); return; }
             if (discoveryPanel != null && discoveryPanel.IsOpen) discoveryPanel.Next();
             else if (settings.IsOpen) settings.Close();
             else if (IsOpen(slotsOverlay))  CloseSlots();
@@ -388,7 +393,7 @@ namespace NaturalHistory.UI
             if (cameraController != null) cameraController.enabled = !modal; // keep edge/WASD panning near the HUD
         }
 
-        private bool AnyModalOpen() => (loading != null && loading.IsOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
+        private bool AnyModalOpen() => (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
                                        || playersPanel.FactionOpen || playersPanel.SetupOpen;
 
         private bool PointerOverUI()
@@ -545,6 +550,26 @@ namespace NaturalHistory.UI
 
         // Messages that came while the loading screen was up, shown once it closes
         private readonly System.Collections.Generic.List<string> heldToasts = new();
+
+        // A much bigger animal took a tile and the small ones there went over to its side (SpeciesColonies.TakeOver)
+        private SpeciesColonies takeoverSource;
+        private void HookTakeovers()
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || colonies == takeoverSource) return;
+            if (takeoverSource != null) takeoverSource.TakenOver -= OnTakenOver;
+            takeoverSource = colonies;
+            colonies.TakenOver += OnTakenOver;
+        }
+
+        private void OnTakenOver(ColonyGroup big, ColonyGroup small, Player was)
+        {
+            string B = Loc.T(big.Definition.commonName), S = Loc.T(small.Definition.commonName);
+            if (big.Owner != null && big.Owner.IsHuman)
+                ShowToast(Loc.F("Your {0} took the tile: the {1} there are yours now", B, S));
+            else if (was != null && was.IsHuman)
+                ShowToast(Loc.F("A {0} took the tile of your {1}: they are no longer yours", B, S));
+        }
 
         private void ShowToast(string message) => ShowToast(message, 2.5f);
 

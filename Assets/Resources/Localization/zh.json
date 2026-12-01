@@ -26199,6 +26199,182 @@
   {
    "k": "Met {1} (+{0} EP)",
    "v": "遇到了{1}（+{0} EP）"
+  },
+  {
+   "k": "Tip",
+   "v": "提示"
+  },
+  {
+   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
+   "v": "只有停驻的动物才会回血：点“停驻”，让它原地休息一回合，就能恢复一部分生命。"
+  },
+  {
+   "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
+   "v": "把鼠标移到可以攻击的敌人上，就能在出手前看到双方的预计伤害和战斗的可能结果。"
+  },
+  {
+   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
+   "v": "不同阵营的动物不能共用一格：想从体型相近的敌人手里夺下格子，就得打一仗。"
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
+   "v": "繁殖需要一次行动、足够的 EP，以及旁边一块适合它的空地。鼠标移到变灰的按钮上，可以看到还缺什么。"
+  },
+  {
+   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
+   "v": "进化树里的每一步都列出了所需的形态和行为。先为这个物种获得它们，再到新物种能生活的地方进化。"
+  },
+  {
+   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
+   "v": "走进新的格子会带来发现：每遇到一种新的地形、植物或动物，都会得到奖励。"
+  },
+  {
+   "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
+   "v": "野生动物会报复攻击过它们的对手，猎食者会追捕猎物，强壮的野生动物还可能赶走你身边较弱的动物。"
+  },
+  {
+   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
+   "v": "猎食者会把猎物整个吞下，并回复猎物剩余的生命值；但棘刺、硬壳或墨汁能阻止它们。"
+  },
+  {
+   "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
+   "v": "气候一直在变化：海平面上升、沙漠和冰原扩张，都可能迫使你的动物迁到别的格子。"
+  },
+  {
+   "k": "Press U to see under the sea or the ground, and K for the sky.",
+   "v": "按 U 查看海底或地下，按 K 查看天空。"
+  },
+  {
+   "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
+   "v": "按 Enter 跳到下一只等待命令的动物，没有了就结束回合；Shift+Enter 直接结束回合。按 Tab 切换同一格里的下一只动物。"
+  },
+  {
+   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
+   "v": "失去了全部族群的物种，可以在进化树中花费 EP 复活。"
+  },
+  {
+   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
+   "v": "新的野生动物只会在你的视野之外出现，到了后期时代数量也会更少。"
+  },
+  {
+   "k": "Cull",
+   "v": "消亡"
+  },
+  {
+   "k": "Do away with this group of {0}? It will be gone for good, and you get {1} EP back (what reproducing it costs).",
+   "v": "确定让这群{0}消亡吗？它将永久消失，你会得到 {1} EP（与繁殖它的花费相同）。"
+  },
+  {
+   "k": "The {0} group is gone (+{1} EP)",
+   "v": "这群{0}已消亡（+{1} EP）"
+  },
+  {
+   "k": "Your {0} took the tile: the {1} there are yours now",
+   "v": "你的{0}占领了这一格：那里的{1}现在归你了"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they are no longer yours",
+   "v": "一群{0}占领了你的{1}所在的格子：它们不再归你"
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "体型相差十倍以上的动物无法互相攻击。大的一方走进小的一方所在的格子时，会占领这一格，那里的小动物也会归入它的阵营。"
+  },
+  {
+   "k": "Cancel",
+   "v": "取消"
+  },
+  {
+   "k": "Rise",
+   "v": "升空"
+  },
+  {
+   "k": "Sink",
+   "v": "下沉"
+  },
+  {
+   "k": "Air",
+   "v": "空中"
+  },
+  {
+   "k": "Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.",
+   "v": "花一次行动，到这一格的{0}去。之后移动时它会一直留在那一层，直到再回去。"
+  },
+  {
+   "k": "It can't go there from this tile",
+   "v": "在这一格去不了那里"
+  },
+  {
+   "k": "It is on the move",
+   "v": "它正在移动"
+  },
+  {
+   "k": "Another group holds the {0} niche here",
+   "v": "这里的“{0}”生态位已被别的动物占据"
+  },
+  {
+   "k": "3 · Starting animals",
+   "v": "3 · 初始动物"
+  },
+  {
+   "k": "4 · Competitors",
+   "v": "4 · 对手"
+  },
+  {
+   "k": "Your starting animals",
+   "v": "你的初始动物"
+  },
+  {
+   "k": "Suggested",
+   "v": "推荐"
+  },
+  {
+   "k": "From your realm",
+   "v": "来自你的生物地理区"
+  },
+  {
+   "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
+   "v": "在{0}，所有人都从三种始祖原生生物起步，它们分别来自真核生物的三大深层分支。"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{0}种在{1}首次出现、最接近生命之树根部的动物。相似的动物只显示一种：若有来自你的生物地理区的，就显示它。同一种动物可以占多个位置。"
+  },
+  {
+   "k": "Found center",
+   "v": "建立栖息中心"
+  },
+  {
+   "k": "Found",
+   "v": "建立"
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+   "v": "在此定居，建立新的栖息中心（须距其他任何中心超过{0}格）：这群动物将融入中心而消失。每个中心每回合提供{1} EP，你的动物在中心所在格上回复HP速度加倍。对手的动物踏入中心即会将其摧毁。"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+   "v": "让这群{0}在此定居，建立新的栖息中心？这群动物将消失；该中心每回合提供{1} EP。"
+  },
+  {
+   "k": "Too close to {0}: habitat centers must be more than {1} tiles apart",
+   "v": "离{0}太近：栖息中心之间的距离必须超过{1}格"
+  },
+  {
+   "k": "Your last animal can't settle down",
+   "v": "你的最后一群动物不能定居"
+  },
+  {
+   "k": "{0} founded: +{1} EP a turn",
+   "v": "{0}已建立：每回合+{1} EP"
+  },
+  {
+   "k": "{0} has been destroyed by {1}",
+   "v": "{0}已被{1}摧毁"
+  },
+  {
+   "k": "You destroyed {0} of {1}",
+   "v": "你摧毁了{1}的{0}"
   }
  ]
 }

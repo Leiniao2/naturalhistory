@@ -16,6 +16,7 @@ namespace NaturalHistory.World
         public bool limbShed;
         public bool acted; // moved, attacked or reproduced in that turn: no healing at the next
         public bool stationed; // staying put until ordered (the only state that heals)
+        public string layer;   // the MapLayer it had risen or sunk to (empty: its niche's own)
     }
 
     // A group's combat state for the turn (see CombatStats, Combat): its hit points, and how many
@@ -30,6 +31,9 @@ namespace NaturalHistory.World
     public partial class ColonyGroup
     {
         public const float HealPerTurn = 0.1f; // of the maximum HP (twice that with Regeneration)
+        public const float CenterHealFactor = 2f; // all healing, on the tile of one of the owner's habitat centers
+
+        public bool OnOwnCenter => Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.IsOwnCenter(Cell, Owner);
 
         // The species' stats plus what its owner's Functions and Behaviors items add (TraitBonuses),
         // worked out again when those change or the group changes hands; HP it gains comes on top
@@ -62,7 +66,9 @@ namespace NaturalHistory.World
             bonusOwner   = Owner;
             if (!first && stats.hp != before) Hp = Mathf.Clamp(Hp + (stats.hp - before), 1f, stats.hp);
         }
-        public float Hp { get; set; }
+        // Always whole points: anything that would leave a fraction is rounded up (Combat.Whole)
+        public float Hp { get => hp; set => hp = value > 0f ? Combat.Whole(value) : value; }
+        private float hp;
         public int MaxHp => Stats.hp;
         public int ActionsLeft { get; private set; }
         public int AttacksLeft { get; private set; }
@@ -116,6 +122,7 @@ namespace NaturalHistory.World
             poisonTurns = PoisonTurns, poisonPerTurn = PoisonPerTurn, heldTurns = HeldTurns, limbShed = LimbShed,
             acted = ActedThisTurn || FoughtThisTurn,
             stationed = Stationed,
+            layer = Cell != null && Layer != Niches.LayerOf(Niches.Of(Definition, Cell)) ? Layer.ToString() : null,
         };
 
         // Back to a state taken earlier (null: as new). Taken in an earlier turn: the turns since
@@ -123,10 +130,11 @@ namespace NaturalHistory.World
         public void RestoreCombat(CombatState state)
         {
             if (state == null) return;
-            Hp = Mathf.Clamp(state.hp, 0.1f, MaxHp);
+            Hp = Mathf.Clamp(Combat.Whole(state.hp), 1f, MaxHp); // whole points (older saves may hold fractions)
             PoisonTurns = state.poisonTurns; PoisonPerTurn = state.poisonPerTurn;
             HeldTurns = state.heldTurns; LimbShed = state.limbShed;
             Stationed = state.stationed;
+            if (System.Enum.TryParse(state.layer, out MapLayer layer)) SpeciesColonies.Instance?.Shift(this, layer, free: true);
             if (state.turn == CurrentTurn)
             {
                 ActionsLeft = Mathf.Clamp(state.actionsLeft, 0, MaxActions);
@@ -159,13 +167,14 @@ namespace NaturalHistory.World
             // items (TraitBonuses.Effects) heal more at rest, heal a little anyway, and soften hunger and poison
             var effects = TraitBonuses.Effects(this);
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
+            if (OnOwnCenter) heal *= CenterHealFactor;
             // hungry: dormancy sleeps it off, blubber halves the loss
             if (!fed && !Abilities.Has(this, Abilities.Dormancy))
-                Hp -= MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist);
-            else if (PoisonTurns == 0) Hp = Mathf.Min(MaxHp, Hp + MaxHp * heal);
+                Hp -= Combat.Whole(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
+            else if (PoisonTurns == 0) Hp = Mathf.Min(MaxHp, Hp + Combat.Whole(MaxHp * heal));
             if (PoisonTurns > 0)
             {
-                Hp -= PoisonPerTurn * (1f - effects.poisonResist);
+                Hp -= Combat.Whole(PoisonPerTurn * (1f - effects.poisonResist));
                 if (--PoisonTurns == 0) PoisonPerTurn = 0f;
             }
         }

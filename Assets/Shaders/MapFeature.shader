@@ -3,7 +3,7 @@
 // _Flap bends everything beyond |x| > _FlapRoot (object space) up or down about the body's long
 // axis, so a single static mesh can beat its wings or fins; _Stride swings everything below the hips
 // back and forth as legs; _Undulate / _Coil bend a straight body into a travelling wave or a
-// resting coil (snakes, eels). ColonyGroup
+// resting coil (snakes, eels); _Lash whips flagella and cilia (protists). ColonyGroup
 // drives them per renderer. _Sway rocks tall props gently back and forth, more toward the top
 // (water plants on the seabed: HexGrid.Under uses a material with it set). _Fur draws a coat of
 // hair on mammals (MapFeatureFur.cginc; World/AnimalFur sets it per renderer). Leaf clumps (vertex
@@ -26,6 +26,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _Coil ("Coiled (0..1), inner radius, ring spacing, head rise", Vector) = (0, 0.06, 0.055, 0.07)
         _Sway ("Sway: amplitude, full-sway height, speed, wavelength", Vector) = (0, 1, 1, 1)
         [HideInInspector] _Fur ("Fur: amount, strands per unit, feathers, feather rows per unit", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _Lash ("Flagella: beats per second (0 = still)", Float) = 0
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
     }
 
@@ -52,6 +53,7 @@ Shader "NaturalHistory/MapFeature"
             float4 _Coil;
             float4 _Sway;
             float4 _Fur;
+            float _Lash;
         CBUFFER_END
 
         #include "MapFeatureFlap.cginc"
@@ -79,7 +81,8 @@ Shader "NaturalHistory/MapFeature"
                 float3 normalOS   : NORMAL;
                 half4  color      : COLOR;
                 float2 band       : TEXCOORD2; // banded rock (BandColor)
-                float2 flex       : TEXCOORD3; // bending in the wind (ApplyWind)
+                float4 flex       : TEXCOORD3; // bending in the wind (ApplyWind); zw: flagella (ApplyLash)
+                float3 lashSide   : TEXCOORD0; // flagella (ApplyLash)
             };
 
             struct Varyings
@@ -102,6 +105,7 @@ Shader "NaturalHistory/MapFeature"
                 ApplyFlap(v.positionOS.xyz, v.normalOS);
                 ApplyUndulate(v.positionOS.xyz, v.normalOS);
                 ApplyStride(v.positionOS.xyz);
+                ApplyLash(v.positionOS.xyz, v.lashSide, v.flex);
                 ApplyGroundFit(v.positionOS.xyz);
                 ApplySway(v.positionOS.xyz, v.flex.x);
                 ApplyWind(v.positionOS.xyz, v.flex.x);
@@ -149,13 +153,14 @@ Shader "NaturalHistory/MapFeature"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 flex : TEXCOORD3; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; };
 
             float4 vert(Attributes v) : SV_POSITION
             {
                 ApplyFlap(v.positionOS.xyz, v.normalOS);
                 ApplyUndulate(v.positionOS.xyz, v.normalOS);
                 ApplyStride(v.positionOS.xyz);
+                ApplyLash(v.positionOS.xyz, v.lashSide, v.flex);
                 ApplyGroundFit(v.positionOS.xyz);
                 ApplySway(v.positionOS.xyz, v.flex.x);
                 ApplyWind(v.positionOS.xyz, v.flex.x);
@@ -185,7 +190,7 @@ Shader "NaturalHistory/MapFeature"
             #pragma vertex vert
             #pragma fragment frag
 
-            struct Attributes { float4 positionOS : POSITION; float2 flex : TEXCOORD3; };
+            struct Attributes { float4 positionOS : POSITION; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; };
 
             float4 vert(Attributes v) : SV_POSITION
             {
@@ -193,6 +198,7 @@ Shader "NaturalHistory/MapFeature"
                 ApplyFlap(v.positionOS.xyz, normalOS);
                 ApplyUndulate(v.positionOS.xyz, normalOS);
                 ApplyStride(v.positionOS.xyz);
+                ApplyLash(v.positionOS.xyz, v.lashSide, v.flex);
                 ApplyGroundFit(v.positionOS.xyz);
                 ApplySway(v.positionOS.xyz, v.flex.x);
                 ApplyWind(v.positionOS.xyz, v.flex.x);
@@ -228,6 +234,7 @@ Shader "NaturalHistory/MapFeature"
         float4 _Coil;
         float4 _Sway;
         float4 _Fur;
+        float _Lash;
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
         #include "MapFeatureLeaves.cginc"
@@ -255,6 +262,7 @@ Shader "NaturalHistory/MapFeature"
             ApplyFlap(v.vertex.xyz, v.normal);
             ApplyUndulate(v.vertex.xyz, v.normal);
             ApplyStride(v.vertex.xyz);
+            ApplyLash(v.vertex.xyz, v.texcoord.xyz, v.texcoord3);
             ApplyGroundFit(v.vertex.xyz);
             float flex = v.texcoord2.y > 0.5 ? 0 : v.texcoord3.x; // banded rock never bends
             ApplySway(v.vertex.xyz, flex);

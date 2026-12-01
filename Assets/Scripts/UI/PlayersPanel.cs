@@ -10,8 +10,9 @@ using UnityEngine.UIElements;
 namespace NaturalHistory.UI
 {
     // Players in the top-left HUD (colour band + name), the faction panel with each faction's
-    // iconic animals, and the new-game screen, in three pages (SetupPages): your realm (faction)
-    // picked from one set of cards, your name and colours; the world (NewGameOptions); and the competitors: how many (up to what the map size
+    // iconic animals, and the new-game screen, in four pages (SetupPages): your realm (faction)
+    // picked from one set of cards, your name and colours; the world (NewGameOptions); the three
+    // animals you start with (StarterPicker); and the competitors: how many (up to what the map size
     // holds) and each one's realm, name and colours.
     public class PlayersPanel
     {
@@ -20,6 +21,7 @@ namespace NaturalHistory.UI
         private readonly Label factionTitle, factionSubtitle, factionDescription, realmDescription, realmAnimals;
         private readonly IntegerField setupCount; // competitors; typed or stepped with − / +
         private List<PlayerSetup> draft = new();
+        private readonly StarterPicker starters;
 
         public event Action NewGameStarting; // just before the new map is made
         public event Action NewGameStarted;
@@ -29,8 +31,8 @@ namespace NaturalHistory.UI
         public bool FactionOpen => !factionOverlay.ClassListContains("hidden");
         public bool SetupOpen => !setupOverlay.ClassListContains("hidden");
 
-        // The new-game screen's pages: your realm, the world, your competitors
-        private const int SetupPages = 3;
+        // The new-game screen's pages: your realm, the world, your starting animals, your competitors
+        private const int SetupPages = 4;
         private readonly VisualElement[] pages = new VisualElement[SetupPages];
         private readonly Button[] steps = new Button[SetupPages];
         private Button nextButton, startButton;
@@ -70,6 +72,7 @@ namespace NaturalHistory.UI
             setupYou           = root.Q("setup-you");
             realmDescription   = root.Q<Label>("setup-realm-description");
             realmAnimals       = root.Q<Label>("setup-realm-animals");
+            starters           = new StarterPicker(root, () => draft.Count > 0 ? draft[0] : null);
 
             root.Q<Button>("faction-close-button").clicked += CloseFaction;
             root.Q<Button>("setup-fewer").clicked          += () => ChangeCount(-1);
@@ -100,7 +103,7 @@ namespace NaturalHistory.UI
             {
                 var chip = new VisualElement().WithClass("player-chip");
                 chip.EnableInClassList("human", player.IsHuman);
-                chip.Add(Band(player.Primary, player.Secondary));
+                chip.Add(ShowEmblem(Band(player.Primary, player.Secondary), player.Faction?.id));
                 chip.Add(new Label(ShownName(player)).WithClass("player-chip-name"));
                 if (player.IsHuman) chip.Add(new Label(Loc.T("you")).WithClass("player-chip-tag"));
                 chip.tooltip = Loc.T(player.FactionName);
@@ -118,6 +121,7 @@ namespace NaturalHistory.UI
             factionBand.Clear();
             factionBand.Add(BandHalf(player.Primary));
             factionBand.Add(BandHalf(player.Secondary));
+            ShowEmblem(factionBand, faction?.id);
             factionTitle.text = ShownName(player);
             factionSubtitle.text = faction == null ? "" :
                 (player.Name != faction.displayName ? $"{Loc.T(faction.displayName)} · " : "") + Loc.T(faction.category)
@@ -169,6 +173,7 @@ namespace NaturalHistory.UI
 
         private void StartGame()
         {
+            starters.Refresh(); // your animals fitted to the period and realm, even if their page wasn't opened
             CloseSetup();
             System.Collections.IEnumerator Start()
             {
@@ -224,6 +229,7 @@ namespace NaturalHistory.UI
             setupCount.SetValueWithoutNotify(draft.Count - 1);
             BuildRealms();
             BuildYou();
+            starters.Refresh(); // the period or your realm may have changed
 
             setupList.Clear();
             var choices = Factions.Select(f => Loc.T(f.displayName)).ToList();
@@ -345,6 +351,15 @@ namespace NaturalHistory.UI
             var band = new VisualElement().WithClass("band");
             band.Add(BandHalf(primary));
             band.Add(BandHalf(secondary));
+            return band;
+        }
+
+        // The faction's emblem (Resources/Emblems) in place of the colour band, when it has one
+        private static VisualElement ShowEmblem(VisualElement band, string factionId)
+        {
+            var emblem = Emblems.Load(factionId);
+            band.style.backgroundImage = emblem != null ? new StyleBackground(emblem) : new StyleBackground(StyleKeyword.None);
+            if (emblem != null) band.Clear();
             return band;
         }
 

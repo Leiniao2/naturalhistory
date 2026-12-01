@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.World;
@@ -17,6 +19,9 @@ namespace NaturalHistory.Players
         public bool human;
         public int startCol = -1;      // -1 = choose a start cell when the map is generated
         public int startRow = -1;
+        public List<string> starters;  // the animals chosen to start with (StarterChoices); empty = picked for the player
+        public List<int> centers;      // the player's habitat centers, column and row of each in turn (Player.Centers)
+        public bool hasCenters;        // false in saves from before more centers could be founded (the start cell is the one)
 
         public static PlayerSetup For(FactionDefinition faction, bool human) => new()
         {
@@ -27,7 +32,23 @@ namespace NaturalHistory.Players
             human          = human,
         };
 
-        public PlayerSetup Clone() => (PlayerSetup)MemberwiseClone();
+        public PlayerSetup Clone()
+        {
+            var copy = (PlayerSetup)MemberwiseClone();
+            copy.starters = starters != null ? new List<string>(starters) : null;
+            copy.centers  = centers != null ? new List<int>(centers) : null;
+            return copy;
+        }
+
+        // The same player on a map still to be made: start cell and habitat centers chosen afresh
+        public PlayerSetup ForNewMap()
+        {
+            var copy = Clone();
+            copy.startCol = copy.startRow = -1;
+            copy.centers = null;
+            copy.hasCenters = false;
+            return copy;
+        }
     }
 
     // One of the 1–10 players on the map. Comparable to a civilization in Civ: the faction gives
@@ -41,6 +62,10 @@ namespace NaturalHistory.Players
         public Color Secondary { get; }
         public bool IsHuman { get; }
         public HexCell StartCell { get; internal set; }
+        public IReadOnlyList<string> Starters { get; } // chosen on the New Game screen; empty = picked for the player
+        // Habitat centers (TerritoryManager): the start cell to begin with, more founded by the
+        // player's animals, gone when a rival's animal walks in. Set when the map is made.
+        public List<HexCell> Centers { get; } = new();
 
         public Player(int index, PlayerSetup setup)
         {
@@ -50,6 +75,7 @@ namespace NaturalHistory.Players
             Primary   = ParseColor(setup.primaryColor, Faction?.primaryColor, Color.gray);
             Secondary = ParseColor(setup.secondaryColor, Faction?.secondaryColor, Color.white);
             IsHuman   = setup.human;
+            Starters  = setup.starters?.ToList() ?? new List<string>();
         }
 
         public string FactionName => Loc.T(Faction?.displayName ?? "No faction");
@@ -71,8 +97,17 @@ namespace NaturalHistory.Players
                 primaryColor   = "#" + ColorUtility.ToHtmlStringRGB(Primary),
                 secondaryColor = "#" + ColorUtility.ToHtmlStringRGB(Secondary),
                 human          = IsHuman,
+                starters       = Starters.ToList(),
+                centers        = new List<int>(),
+                hasCenters     = true,
             };
             if (StartCell != null) (setup.startCol, setup.startRow) = StartCell.Coordinates.ToOffsetCoordinates();
+            foreach (var c in Centers.Where(c => c != null))
+            {
+                var (col, row) = c.Coordinates.ToOffsetCoordinates();
+                setup.centers.Add(col);
+                setup.centers.Add(row);
+            }
             return setup;
         }
 

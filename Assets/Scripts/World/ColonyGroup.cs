@@ -186,7 +186,9 @@ namespace NaturalHistory.World
         // anywhere but mountains: only mountain species (habitat "Mountain") go onto a mountain tile.
         // Fliers fly lower than the peaks and would pass through them, so a mountain on the way
         // stops them where they are.
-        public bool CanEnter(HexCell cell) => CanEnter(Definition, Style, cell);
+        // A burrower that has gone underground (Layer) can't get through solid bedrock either.
+        public bool CanEnter(HexCell cell) =>
+            CanEnter(Definition, Style, cell) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
 
         // Whether a group of `def` moving in `style` can go onto `cell`
         public static bool CanEnter(SpeciesDefinition def, ColonyStyle style, HexCell cell)

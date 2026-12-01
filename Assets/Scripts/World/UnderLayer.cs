@@ -73,22 +73,13 @@ namespace NaturalHistory.World
         public static void Toggle()    => Set(On  ? MapLayer.Surface : MapLayer.Under);
         public static void ToggleSky() => Set(Sky ? MapLayer.Surface : MapLayer.Sky);
 
-        // Whether a group belongs to a layer: its niche is there, or it visits it (see Niches tags)
-        //  Surface: land tiles show their niches; water tiles the sea surface and the air-breathers coming up
-        //  Under:   land tiles show the underground and the burrowers going down; water tiles their niches
-        //  Sky:     fliers everywhere, and the summits
+        // Whether a group belongs to a layer: its niche's (a group is in one layer at a time, see
+        // Niches.In), and before the Silurian the sea surface's floaters show in the layer under
+        // sea level too, since the surface can't be shown yet
         public static bool InLayer(ColonyGroup g, MapLayer layer)
         {
             if (g == null || g.Definition == null || g.Cell == null) return false;
-            var def = g.Definition;
-            var home = Niches.LayerOf(g.Niche);
-            return layer switch
-            {
-                MapLayer.Surface => home == MapLayer.Surface || (g.Cell.IsWater && Niches.IsSurfacer(def)),
-                MapLayer.Under   => home == MapLayer.Under || (!g.Cell.IsWater && Niches.IsBurrower(def))
-                                    || (g.Cell.IsWater && !SurfaceOpen), // the floaters too while the surface can't be shown
-                _                => home == MapLayer.Sky || Niches.IsFlyer(def),
-            };
+            return g.Layer == layer || (layer == MapLayer.Under && g.Cell.IsWater && !SurfaceOpen);
         }
 
         // Whether a group is drawn (and clickable) now: every group of the layer in sight

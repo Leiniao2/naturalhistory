@@ -24,8 +24,10 @@ namespace NaturalHistory.Players
     // and caution (how much a fight's risk puts them off). Each group, in turn:
     //  1. evolves if a link is ready, preferring the latest, strongest target
     //  2. attacks a neighbour (or one a few tiles off, moving there first) it can eat or beat
-    //  3. reproduces onto a free neighbouring tile
-    //  4. otherwise moves: to food if it is going hungry, else, now and then, outward to spread
+    //  3. walks onto a rival's habitat center it can reach, which destroys it (more often the more aggressive)
+    //  4. settles down into a new habitat center, now and then, once it has animals to spare
+    //  5. reproduces onto a free neighbouring tile
+    //  6. otherwise moves: to food if it is going hungry, else, now and then, outward to spread
     // Wild groups (no owner) do the same without evolving or EP: they strike back at whoever attacked
     // them, hunters go for their prey, now and then one drives off a weaker neighbour of a player's,
     // hungry groups move to food, they reproduce now and then when healthy (capped so the map doesn't
@@ -208,6 +210,18 @@ namespace NaturalHistory.Players
                         continue;
                     }
                 }
+                var raid = RaidTarget(g, mood);
+                if (raid.center != null)
+                {
+                    bool onHuman = raid.center.Owner.IsHuman;
+                    if (onHuman) { var w = WaitForCamera(); while (w.MoveNext()) yield return w.Current; }
+                    if (Colonies.Groups.Contains(g) && !g.IsBusy && Colonies.Travel(g, raid.path))
+                    {
+                        if (onHuman) { var w = Shown(g); while (w.MoveNext()) yield return w.Current; }
+                        continue;
+                    }
+                }
+                if (TryFound(copy, mood)) continue;
                 if (TryReproduce(copy, mood)) continue;
                 TryMove(g, mood.expansion);
             }
@@ -276,6 +290,32 @@ namespace NaturalHistory.Players
                 .OrderByDescending(l => Strength(GameDataLoader.GetSpecies(l.to))).FirstOrDefault();
             if (ready == null || rng.NextDouble() > 0.4 + 0.6 * mood.evolution) return false;
             return Evolution.Evolve(ready, copy, out _);
+        }
+
+        // ---------- Habitat centers ----------
+
+        // A rival's habitat center it can walk onto this turn (its tile free), now and then
+        private (HabitatCenter center, List<HexCell> path) RaidTarget(ColonyGroup g, FactionPersonality mood)
+        {
+            var territory = TerritoryManager.Instance;
+            if (territory == null || !g.CanMove || !g.HasActions() || rng.NextDouble() > 0.3 + 0.6 * mood.aggression) return default;
+            var range = MoveRange.For(g, Colonies);
+            var center = territory.Centers.Where(c => c.Owner != null && c.Owner.Index != g.Owner.Index && range.Destinations.Contains(c.Cell))
+                                          .OrderBy(c => range.StepsTo(c.Cell)).FirstOrDefault();
+            var path = center != null ? range.PathTo(center.Cell) : null;
+            return path != null && path.Count > 0 ? (center, path) : default;
+        }
+
+        // Settles a group down into a new habitat center once the player has animals to spare (two
+        // more groups than twice its centers), more often the more expansive it is
+        private bool TryFound(OwnedCopy copy, FactionPersonality mood)
+        {
+            var territory = TerritoryManager.Instance;
+            var player = copy.group?.Owner;
+            if (territory == null || player == null) return false;
+            if (Evolution.CopiesOf(player).Count(c => c.group != null) < 2 + 2 * player.Centers.Count) return false;
+            if (rng.NextDouble() > 0.1 + 0.3 * mood.expansion) return false;
+            return territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _);
         }
 
         private bool TryReproduce(OwnedCopy copy, FactionPersonality mood)

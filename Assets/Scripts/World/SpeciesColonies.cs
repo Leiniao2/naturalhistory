@@ -110,6 +110,8 @@ namespace NaturalHistory.World
         private const float SwarmFlap = 0.6f;
         private const float SwimFlap  = 0.35f;
         private static readonly int FlapRootId = Shader.PropertyToID("_FlapRoot");
+        private static readonly int LashId     = Shader.PropertyToID("_Lash");
+        private const float FlagellumBeats = 1.4f; // flagella and cilia: beats per second (FlagellaMeshes)
         private static readonly int FlapSpanId = Shader.PropertyToID("_FlapSpan");
         private static readonly int StrideLegsId = Shader.PropertyToID("_StrideLegs");
         private static readonly int StrideModeId = Shader.PropertyToID("_StrideMode");
@@ -169,11 +171,51 @@ namespace NaturalHistory.World
 
         private void Occupy(ColonyGroup group)
         {
+            Take(group, group.NicheAt(group.Cell)); // in the layer it was in, where the new tile has it
+            TakeOver(group); // much smaller groups of other sides on the tile go over to its side
+        }
+
+        private void Take(ColonyGroup group, Niche niche)
+        {
             Vacate(group);
-            var niche = Niches.Of(group.Definition, group.Cell);
             group.Niche = niche;
             occupants[(group.Cell, niche)] = group;
             slots[group] = (group.Cell, niche);
+        }
+
+        // Rise / Sink (the unit panel): the group goes up or down into `layer` on its own tile, into
+        // its niche there (Niches.In), for an action. `free`: putting back the layer a group was in
+        // before the map was rebuilt, at no cost.
+        public bool Shift(ColonyGroup group, MapLayer layer, bool free = false)
+        {
+            if (ShiftBlocker(group, layer, free) != null) return false;
+            Take(group, Niches.In(group.Definition, group.Cell, layer).Value);
+            group.Resettle();
+            if (free) return true;
+            group.SpendActions(1);
+            if (selected == group)
+            {
+                UnderView.Set(layer); // the view goes with it
+                UnderView.Focus.Show(group);
+                Select(group);        // where it can go from its new layer
+            }
+            return true;
+        }
+
+        // Why the group can't rise or sink into `layer` now, or null if it can
+        public string ShiftBlocker(ColonyGroup group, MapLayer layer, bool free = false)
+        {
+            if (group == null || group.Definition == null || group.Cell == null || group.Layer == layer) return "";
+            var niche = Niches.In(group.Definition, group.Cell, layer);
+            if (niche == null) return Loc.T("It can't go there from this tile");
+            if (!free)
+            {
+                if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
+                if (group.IsBusy) return Loc.T("It is on the move");
+                if (!group.HasActions()) return Loc.T("No actions left this turn");
+            }
+            var holder = GroupAt(group.Cell, niche.Value);
+            return holder != null && holder != group ? Loc.F("Another group holds the {0} niche here", Niches.Name(niche.Value)) : null;
         }
 
         private void Vacate(ColonyGroup group)
@@ -234,6 +276,45 @@ namespace NaturalHistory.World
 
         public static bool SameSide(Player a, Player b) => a == null ? b == null : b != null && a.Index == b.Index;
 
+        // A group of another side too small to fight `big` (more than Combat.MaxSizeRatio times
+        // smaller): when `big` comes onto its tile, the tile is big's and the small group goes over
+        // to big's side (TakeOver)
+        public static bool Takeable(ColonyGroup big, ColonyGroup small) =>
+            big != null && small != null && small != big && !SameSide(small.Owner, big.Owner)
+            && Combat.SizeRatio(big, small) > Combat.MaxSizeRatio;
+
+        // Whether `group` may go onto `cell` as far as other sides go: none there, or only ones it takes over
+        public bool OpenTo(HexCell cell, ColonyGroup group)
+        {
+            foreach (var g in GroupsAt(cell))
+                if (g != group && !SameSide(g.Owner, group.Owner) && !Takeable(group, g)) return false;
+            return true;
+        }
+
+        // Whether `group`'s niche on `cell` (in its layer, see ColonyGroup.NicheAt) is free (one group a niche, whoever it belongs to)
+        public bool NicheFreeFor(HexCell cell, ColonyGroup group)
+        {
+            var holder = GroupAt(cell, group.NicheAt(cell));
+            return holder == null || holder == group;
+        }
+
+        // A group went over to another side (big, the group, its old owner): for the messages
+        public event System.Action<ColonyGroup, ColonyGroup, Player> TakenOver;
+
+        // `big` has taken its tile: the much smaller groups of other sides there are now its side's
+        private void TakeOver(ColonyGroup big)
+        {
+            if (big == null || big.Cell == null) return;
+            foreach (var small in GroupsAt(big.Cell).Where(g => Takeable(big, g)).ToList())
+            {
+                var was = small.Owner;
+                if (Evolution.EvolutionManager.Instance != null) Evolution.EvolutionManager.Instance.ChangeOwner(small, big.Owner);
+                else small.Owner = big.Owner;
+                TakenOver?.Invoke(big, small, was);
+            }
+            Territory.TerritoryManager.Instance?.Refresh();
+        }
+
         // Every group on a tile, in niche order
         public IEnumerable<ColonyGroup> GroupsAt(HexCell cell)
         {
@@ -257,6 +338,22 @@ namespace NaturalHistory.World
             return UnderView.Focus.Current(cell);
         }
         private HexCell lastClicked;
+        // the group the clicks on this tile started with: clicking round to it again picks nothing,
+        // so the next click on another tile shows that tile instead of a move of the last pick
+        private ColonyGroup cycleStart;
+
+        // A repeated click on the tile has come round to where it started: let go of the pick
+        private bool CycledRound(bool again, ColonyGroup picked)
+        {
+            if (!again) { cycleStart = picked; return false; }
+            if (cycleStart == null) { cycleStart = picked; return false; }
+            if (picked != cycleStart) return false;
+            Select(null);
+            lastClicked = null;
+            cycleStart = null;
+            clickFrame = Time.frameCount;
+            return true;
+        }
 
         // Tab: the selected tile shows its next group; a group picked for orders there follows
         public void CycleFocus()
@@ -282,6 +379,7 @@ namespace NaturalHistory.World
             CellSelector.SelectCell(g.Cell);
             UnderView.Focus.Show(g);
             lastClicked = g.Cell;
+            cycleStart = g;
             Select(g.CanAttack && !g.IsBusy ? g : null);
         }
 
@@ -390,6 +488,7 @@ namespace NaturalHistory.World
                     return;
                 }
                 var clicked = PickAt(cell, again);
+                if (CycledRound(again, clicked)) return;
                 bool orderable = clicked != null && (SafariMode || (clicked.Owner != null && clicked.Owner.IsHuman));
                 // a tile beyond this turn's reach without an animal of yours to pick: go there over
                 // the coming turns (MoveOrders; MovePathView shows how many)
@@ -404,6 +503,7 @@ namespace NaturalHistory.World
             }
 
             var g = PickAt(cell, again);
+            if (CycledRound(again, g)) return;
             // your own animal on this tile lives in another layer (plankton under the sea surface,
             // a soil animal under the land): show that layer and pick it
             if (!again && (g == null || g.Owner == null || !g.Owner.IsHuman))
@@ -414,6 +514,7 @@ namespace NaturalHistory.World
                     UnderView.Set(UnderView.InLayer(mine, MapLayer.Surface) ? MapLayer.Surface : UnderView.InLayer(mine, MapLayer.Under) ? MapLayer.Under : MapLayer.Sky);
                     UnderView.Focus.Show(mine);
                     g = mine;
+                    cycleStart = mine;
                 }
             }
             if (g == null) return;
@@ -488,7 +589,7 @@ namespace NaturalHistory.World
             foreach (var def in order)
             {
                 if (string.IsNullOrEmpty(def.model) || !AliveIn(def, age)) continue;
-                var mesh = LoadMesh(def.model);
+                var mesh = LoadMesh(def);
                 if (mesh == null) { Debug.LogWarning($"[SpeciesColonies] No mesh at Resources/{def.model} for {def.id}."); continue; }
                 if (!System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style)) style = ColonyStyle.Drift;
                 var candidates = HabitatCells(def);
@@ -533,7 +634,7 @@ namespace NaturalHistory.World
         public ColonyGroup SpawnColony(SpeciesDefinition def, HexCell cell, Player owner, int seed)
         {
             if (material == null) material = AnimalMaterial();
-            var mesh = LoadMesh(def.model);
+            var mesh = LoadMesh(def);
             if (mesh == null) return null;
             if (!System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style)) style = ColonyStyle.Drift;
             BuildColony(cell, def, mesh, style, new System.Random(seed));
@@ -582,6 +683,13 @@ namespace NaturalHistory.World
             var model = Resources.Load<GameObject>(path);
             var filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
             return filter != null ? filter.sharedMesh : null;
+        }
+
+        // A protist's mesh with its flagella and cilia marked so they beat (FlagellaMeshes)
+        private static Mesh LoadMesh(SpeciesDefinition def)
+        {
+            var mesh = LoadMesh(def.model);
+            return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : mesh;
         }
 
         // How many wild colonies of a species to show: more per species in ages with few of them,
@@ -758,6 +866,7 @@ namespace NaturalHistory.World
                 var mr = go.AddComponent<MeshRenderer>(); // no collider: clicks reach the hex below
                 mr.sharedMaterial = material;
                 var block = new MaterialPropertyBlock();
+                if (FlagellaMeshes.Beats(mesh)) block.SetFloat(LashId, FlagellumBeats);
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));

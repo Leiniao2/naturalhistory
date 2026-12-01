@@ -1124,6 +1124,19 @@
     flex-direction: row;
 }
 
+/* the less used actions (Skip turn, Station, Cull): a second row */
+.unit-actions-minor {
+    margin-top: 6px;
+}
+
+/* every action button the same width, in both rows */
+.unit-actions .unit-button {
+    width: 136px;
+    min-width: 136px;
+    max-width: 136px;
+    -unity-text-align: middle-center;
+}
+
 .unit-button {
     height: 36px;
     min-width: 104px;
@@ -2316,6 +2329,130 @@
 
 .setup-action { width: 200px; font-size: 21px; }
 
+/* Starting animals (StarterPicker): your three in slots, the period's options as cards below */
+#setup-starters-suggest { width: auto; min-width: 150px; padding: 0 16px; }
+
+.setup-starter-slots {
+    flex-direction: row;
+    margin: 6px 0 4px 0;
+    flex-shrink: 0;
+}
+
+.setup-starter-options {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 90px;
+    margin-top: 6px;
+}
+
+/* the hovered or selected animal's description, scrolled when long, so the page keeps the
+   Back / Next buttons inside the window */
+.setup-starter-details {
+    max-height: 120px;
+    flex-shrink: 1;
+    margin-top: 6px;
+}
+
+.setup-starter-cards {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.setup-starter,
+.setup-starter-slot {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    background-image: none;
+    border-width: 2px;
+    border-color: rgba(190, 154, 88, 0.25);
+    border-radius: 5px;
+}
+
+.setup-starter {
+    width: 24%;
+    height: 86px;
+    margin: 0 6px 6px 0;
+}
+
+.setup-starter-slot {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 96px;
+    margin: 0 8px 0 0;
+}
+
+.setup-starter:hover,
+.setup-starter-slot:hover {
+    border-color: rgb(230, 230, 230);
+}
+
+/* an animal already in one of your slots */
+.setup-starter.chosen {
+    background-color: rgba(78, 70, 36, 0.6);
+}
+
+/* the slot the next card goes into */
+.setup-starter-slot.selected {
+    background-color: rgb(78, 70, 36);
+    border-color: rgb(230, 190, 80);
+}
+
+.setup-starter-number {
+    font-size: 26px;
+    -unity-font-style: bold;
+    color: rgb(240, 210, 110);
+    width: 28px;
+    -unity-text-align: middle-center;
+}
+
+.setup-starter-portrait {
+    width: 72px;
+    height: 72px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-and-crop;
+    border-radius: 4px;
+}
+
+.setup-starter-slot .setup-starter-portrait {
+    width: 80px;
+    height: 80px;
+}
+
+.setup-starter-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.setup-starter-name {
+    font-size: 18px;
+    color: rgb(240, 238, 228);
+    white-space: normal;
+}
+
+.setup-starter-group {
+    font-size: 15px;
+    color: rgb(185, 192, 178);
+    white-space: normal;
+}
+
+.setup-starter-realm {
+    font-size: 14px;
+    color: rgb(150, 190, 230);
+}
+
+.setup-starter-description {
+    font-size: 17px;
+    color: rgb(222, 224, 212);
+    white-space: normal;
+}
+
+/* every New Game page fits between the steps and the buttons, which are never squeezed */
+.setup-page { overflow: hidden; }
+.setup-actions { flex-shrink: 0; margin-top: 8px; }
+
 /* ---------- Loading screen (LoadingScreen) ---------- */
 
 .loading-overlay {
@@ -2416,6 +2553,30 @@
     font-size: 17px;
     color: rgb(228, 224, 208);
     white-space: normal;
+}
+
+/* Loading screen: a tip on how the game works (LoadingScreen) */
+.loading-tip-box {
+    width: 900px;
+    margin-top: 14px;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.loading-tip-head {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(242, 214, 130);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.loading-tip {
+    font-size: 17px;
+    color: rgb(228, 224, 208);
+    white-space: normal;
+    flex-grow: 1;
+    flex-shrink: 1;
 }
 
 /* Loading screen: Continue once ready (LoadingScreen) */

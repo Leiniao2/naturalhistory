@@ -53,11 +53,11 @@ namespace NaturalHistory.World
                 {
                     if (n == null || range.steps.ContainsKey(n) || !group.CanEnter(n)) continue;
                     if (SpeciesColonies.Attackable(group, n) != null) continue; // a foe's tile: a target, not a way through
-                    if (colonies.HeldByOther(n, group.Owner, group)) continue;   // another side's tile (one side a tile)
+                    if (!colonies.OpenTo(n, group)) continue; // another side's tile (one side a tile), unless it pushes them out
                     range.steps[n] = s + 1;
                     range.parent[n] = c;
                     frontier.Enqueue(n);
-                    if (group.CanLiveAt(n) && colonies.GroupAt(n, Niches.Of(group.Definition, n)) == null) range.Destinations.Add(n);
+                    if (group.CanLiveAt(n) && colonies.NicheFreeFor(n, group)) range.Destinations.Add(n);
                 }
             }
 
@@ -86,8 +86,7 @@ namespace NaturalHistory.World
         public static bool CanStop(ColonyGroup group, HexCell cell, SpeciesColonies colonies)
         {
             if (group == null || cell == null || colonies == null || !group.CanLiveAt(cell)) return false;
-            var holder = colonies.GroupAt(cell, Niches.Of(group.Definition, cell));
-            return (holder == null || holder == group) && !colonies.HeldByOther(cell, group.Owner, group);
+            return colonies.NicheFreeFor(cell, group) && colonies.OpenTo(cell, group);
         }
 
         // The shortest way over the whole map from the group's tile to `target` (not included its
@@ -109,7 +108,7 @@ namespace NaturalHistory.World
                 {
                     if (n == null || parent.ContainsKey(n) || !group.CanEnter(n)) continue;
                     if (SpeciesColonies.Attackable(group, n) != null) continue;
-                    if (colonies.HeldByOther(n, group.Owner, group)) continue;
+                    if (!colonies.OpenTo(n, group)) continue;
                     parent[n] = c;
                     frontier.Enqueue(n);
                 }

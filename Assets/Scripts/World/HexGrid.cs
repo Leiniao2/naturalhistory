@@ -154,6 +154,8 @@ namespace NaturalHistory.World
             foreach (var mesh in featureMeshes) DestroyMesh(mesh);
             featureMeshes.Clear();
             featureObjects.Clear(); // children of the cells destroyed above
+            plantProps.Clear();
+            groves.Clear();
             DestroyMesh(sharedHexMesh);
             sharedHexMesh = null;
             cells = null;
@@ -310,6 +312,7 @@ namespace NaturalHistory.World
         {
             foreach (var go in featureObjects)
                 if (go != null) { if (Application.isPlaying) Destroy(go); else DestroyImmediate(go); }
+            plantProps.ExceptWith(featureObjects);
             featureObjects.Clear();
             foreach (var mesh in featureMeshes) DestroyMesh(mesh);
             featureMeshes.Clear();
@@ -461,6 +464,7 @@ namespace NaturalHistory.World
                 // ridges, so they keep their orientation and colour (it varies inside the mesh)
                 if (unique) { yaw = 0f; tint = Color.white; }
                 var feature = AddFeatureObject(cell, mesh, yaw, scale, tint);
+                if (!unique) MarkPlantProp(cell, feature, under: false); // plants, reefs, details (a habitat grove may stand in for them)
                 if (cell.Feature == TerrainFeature.Volcano && Application.isPlaying)
                     feature.AddComponent<VolcanoSmoke>().Init(cellSize, WorldSeed ^ (q * 7919 + r * 104729));
                 if (cell.Feature == TerrainFeature.Geothermal && Application.isPlaying && MapFeatureMeshes.TryGetSteamVents(mesh, out var steam))
@@ -1121,6 +1125,35 @@ namespace NaturalHistory.World
             block.SetColor("_Color", tint);
             mr.SetPropertyBlock(block);
             return go;
+        }
+
+        // A habitat center grows its own grove (HabitatGrove) instead of the tile's plants: there the
+        // tile's plant props (forest stand, ground plants, reef, details on the surface; the plant bed
+        // in the under view) are hidden, while rivers, mountains and one-off landforms stay. Kept per
+        // cell, so props built later (another period, the under view's lazily built beds) hide too.
+        private readonly Dictionary<HexCell, (bool surface, bool under)> groves = new();
+        private readonly HashSet<GameObject> plantProps = new();
+
+        public void SetGrove(HexCell cell, bool surface, bool under)
+        {
+            if (cell == null) return;
+            if (surface || under) groves[cell] = (surface, under);
+            else groves.Remove(cell);
+            foreach (var go in featureObjects) HidePlantProp(go, cell, surface);
+            foreach (var go in underObjects) HidePlantProp(go, cell, under);
+        }
+
+        private void MarkPlantProp(HexCell cell, GameObject go, bool under)
+        {
+            plantProps.Add(go);
+            if (groves.TryGetValue(cell, out var g)) HidePlantProp(go, cell, under ? g.under : g.surface);
+        }
+
+        // The renderer only: the under view turns the props' objects on and off
+        private void HidePlantProp(GameObject go, HexCell cell, bool hidden)
+        {
+            if (go == null || go.transform.parent != cell.transform || !plantProps.Contains(go)) return;
+            if (go.TryGetComponent<MeshRenderer>(out var r)) r.enabled = !hidden;
         }
 
         // Inland waterfalls: a river leaving a land tile for land at least this many levels lower

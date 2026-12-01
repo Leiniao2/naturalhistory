@@ -25719,6 +25719,182 @@
   {
    "k": "Met {1} (+{0} EP)",
    "v": "Встреча: {1} (+{0} EP)"
+  },
+  {
+   "k": "Tip",
+   "v": "Совет"
+  },
+  {
+   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
+   "v": "Лечатся только животные на стоянке: нажмите «Стоянка» и дайте им отдохнуть ход, чтобы восстановить часть ОЗ."
+  },
+  {
+   "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
+   "v": "Наведите на противника, которого можно атаковать, чтобы до удара увидеть ожидаемый урон обеих сторон и исход боя."
+  },
+  {
+   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
+   "v": "Группы разных сторон никогда не делят клетку: чтобы отнять её у противника вашего размера, придётся сражаться."
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
+   "v": "Для размножения нужны действие, EP и подходящая свободная клетка рядом. Наведите на серую кнопку, чтобы увидеть, чего не хватает."
+  },
+  {
+   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
+   "v": "Каждый шаг эволюционного древа указывает нужные функции и поведение. Получите их для вида, затем эволюционируйте там, где сможет жить новый вид."
+  },
+  {
+   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
+   "v": "Новые клетки приносят открытия: за каждый новый тип местности, растение или животное дают награду."
+  },
+  {
+   "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
+   "v": "Дикие животные мстят тем, кто на них напал, хищники охотятся на добычу, а сильное дикое животное может прогнать вашего слабого соседа."
+  },
+  {
+   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
+   "v": "Хищники заглатывают добычу целиком и восстанавливают её оставшиеся ОЗ, если их не остановят шипы, раковина или чернила."
+  },
+  {
+   "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
+   "v": "Климат постоянно меняется: подъём моря, наступление пустынь и льдов могут заставить ваших животных переселиться."
+  },
+  {
+   "k": "Press U to see under the sea or the ground, and K for the sky.",
+   "v": "Нажмите U, чтобы заглянуть под море или землю, и K — чтобы увидеть небо."
+  },
+  {
+   "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
+   "v": "Enter переходит к следующему животному, ждущему приказа, или завершает ход, если таких нет; Shift+Enter сразу завершает ход. Tab выбирает следующее животное на клетке."
+  },
+  {
+   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
+   "v": "Вид, все группы которого вы потеряли, можно возродить в эволюционном древе за EP."
+  },
+  {
+   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
+   "v": "Новые дикие животные появляются только вне вашего поля зрения, и в поздние периоды их меньше."
+  },
+  {
+   "k": "Cull",
+   "v": "Устранить"
+  },
+  {
+   "k": "Do away with this group of {0}? It will be gone for good, and you get {1} EP back (what reproducing it costs).",
+   "v": "Устранить эту группу ({0})? Она исчезнет навсегда, а вы получите {1} EP (столько стоит её размножение)."
+  },
+  {
+   "k": "The {0} group is gone (+{1} EP)",
+   "v": "Группа ({0}) устранена (+{1} EP)"
+  },
+  {
+   "k": "Your {0} took the tile: the {1} there are yours now",
+   "v": "Ваш {0} занял клетку: {1} там теперь ваши"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they are no longer yours",
+   "v": "{0} занял клетку ваших {1}: они больше не ваши"
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "Животные, различающиеся по размеру более чем в десять раз, не могут сражаться. Если крупное заходит на клетку мелкого, оно занимает её, а мелкие животные там переходят на его сторону."
+  },
+  {
+   "k": "Cancel",
+   "v": "Отмена"
+  },
+  {
+   "k": "Rise",
+   "v": "Подняться"
+  },
+  {
+   "k": "Sink",
+   "v": "Опуститься"
+  },
+  {
+   "k": "Air",
+   "v": "Воздух"
+  },
+  {
+   "k": "Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.",
+   "v": "Перейти на слой «{0}» на этой клетке за одно действие. Он остаётся там и при движении, пока не вернётся."
+  },
+  {
+   "k": "It can't go there from this tile",
+   "v": "С этой клетки туда не попасть"
+  },
+  {
+   "k": "It is on the move",
+   "v": "Он в пути"
+  },
+  {
+   "k": "Another group holds the {0} niche here",
+   "v": "Нишу «{0}» здесь уже занимает другая группа"
+  },
+  {
+   "k": "3 · Starting animals",
+   "v": "3 · Стартовые животные"
+  },
+  {
+   "k": "4 · Competitors",
+   "v": "4 · Соперники"
+  },
+  {
+   "k": "Your starting animals",
+   "v": "Ваши стартовые животные"
+  },
+  {
+   "k": "Suggested",
+   "v": "Рекомендуемые"
+  },
+  {
+   "k": "From your realm",
+   "v": "Из вашего царства"
+  },
+  {
+   "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
+   "v": "В {0} все начинают с трёх простейших-основателей, по одному из каждой глубокой ветви эукариот."
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "Животных, впервые появившихся в {1} и ближайших к корню древа жизни: {0}. Похожие животные показаны один раз — тем, что из вашего царства, если такое есть. Одно и то же животное может занять несколько мест."
+  },
+  {
+   "k": "Found center",
+   "v": "Основать центр"
+  },
+  {
+   "k": "Found",
+   "v": "Основать"
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+   "v": "Осесть здесь и основать новый центр обитания — дальше {0} клеток от любого другого: группа растворится в нём. Центр приносит {1} EP за ход, а ваши животные на его клетке восстанавливают HP вдвое быстрее. Животное соперника, вошедшее в центр, уничтожает его."
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+   "v": "Поселить эту группу ({0}) здесь и основать новый центр обитания? Группа исчезнет; центр приносит {1} EP за ход."
+  },
+  {
+   "k": "Too close to {0}: habitat centers must be more than {1} tiles apart",
+   "v": "Слишком близко к {0}: центры обитания должны быть дальше {1} клеток друг от друга"
+  },
+  {
+   "k": "Your last animal can't settle down",
+   "v": "Последнее животное не может осесть"
+  },
+  {
+   "k": "{0} founded: +{1} EP a turn",
+   "v": "{0} основан: +{1} EP за ход"
+  },
+  {
+   "k": "{0} has been destroyed by {1}",
+   "v": "{0} уничтожен игроком {1}"
+  },
+  {
+   "k": "You destroyed {0} of {1}",
+   "v": "Вы уничтожили {0} игрока {1}"
   }
  ]
 }

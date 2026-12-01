@@ -156,9 +156,9 @@ namespace NaturalHistory.Progression
             var colonies = SpeciesColonies.Instance;
             var human = Human;
             if (grid == null || !grid.IsGenerated || colonies == null || human == null) return;
-            var moverLayer = Niches.LayerOf(mover.Niche);
-            bool seesSurface = moverLayer != MapLayer.Under || Niches.IsFlyer(mover.Definition) || Niches.IsSurfacer(mover.Definition);
-            bool seesUnder   = moverLayer == MapLayer.Under || Niches.IsBurrower(mover.Definition);
+            var moverLayer = mover.Layer;
+            bool seesSurface = moverLayer != MapLayer.Under;
+            bool seesUnder   = moverLayer == MapLayer.Under;
 
             var found = new List<Discovery>();
             void See(Kind kind, string key, HexCell cell, MapLayer layer, Func<Discovery> make)

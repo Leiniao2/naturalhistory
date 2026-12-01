@@ -26075,6 +26075,182 @@
   {
    "k": "Met {1} (+{0} EP)",
    "v": "{1}と遭遇した（+{0} EP）"
+  },
+  {
+   "k": "Tip",
+   "v": "ヒント"
+  },
+  {
+   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
+   "v": "待機している動物だけが回復する。「待機」を押して1ターン休ませると、HPの一部が戻る。"
+  },
+  {
+   "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
+   "v": "攻撃できる敵にカーソルを合わせると、攻撃前に双方の予想ダメージと戦いの結末が見られる。"
+  },
+  {
+   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
+   "v": "異なる陣営の動物は同じマスにいられない。同じくらいの大きさの敵からマスを奪うには、戦うしかない。"
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
+   "v": "繁殖には行動1回、EP、そして隣に適した空きマスが必要。灰色のボタンにカーソルを合わせると、何が足りないかわかる。"
+  },
+  {
+   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
+   "v": "進化系統樹の各ステップには必要な機能と行動が書かれている。それを揃えてから、新しい種が住める場所で進化しよう。"
+  },
+  {
+   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
+   "v": "新しいマスに進むと発見がある。新しい地形・植物・動物にはそれぞれ報酬がつく。"
+  },
+  {
+   "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
+   "v": "野生動物は攻撃してきた相手に反撃し、捕食者は獲物を狙い、強い野生動物はあなたの弱い動物を追い払うこともある。"
+  },
+  {
+   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
+   "v": "捕食者は獲物を丸呑みし、獲物の残りHP分回復する。ただしトゲや殻、墨があれば防がれる。"
+  },
+  {
+   "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
+   "v": "気候は変わり続ける。海面上昇や砂漠・氷床の拡大で、あなたの動物が別のマスへ移らざるを得ないこともある。"
+  },
+  {
+   "k": "Press U to see under the sea or the ground, and K for the sky.",
+   "v": "Uキーで海底や地下を、Kキーで空を見られる。"
+  },
+  {
+   "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
+   "v": "Enterで次の指示待ちの動物へ、いなければターン終了。Shift+Enterですぐにターン終了。Tabで同じマスの次の動物を選ぶ。"
+  },
+  {
+   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
+   "v": "すべての群れを失った種は、進化系統樹からEPを払って復活できる。"
+  },
+  {
+   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
+   "v": "新しい野生動物はあなたの視界の外にしか現れず、後の時代ほど少なくなる。"
+  },
+  {
+   "k": "Cull",
+   "v": "淘汰"
+  },
+  {
+   "k": "Do away with this group of {0}? It will be gone for good, and you get {1} EP back (what reproducing it costs).",
+   "v": "この{0}の群れを淘汰しますか？群れは永久に消え、{1} EP が戻る（繁殖にかかる費用と同じ）。"
+  },
+  {
+   "k": "The {0} group is gone (+{1} EP)",
+   "v": "{0}の群れを淘汰した（+{1} EP）"
+  },
+  {
+   "k": "Your {0} took the tile: the {1} there are yours now",
+   "v": "あなたの{0}がマスを占めた：そこの{1}は今やあなたのものだ"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they are no longer yours",
+   "v": "{0}があなたの{1}のマスを占めた：もうあなたのものではない"
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "大きさが10倍以上違う動物同士は戦えない。大きい方が小さい方のマスに入ると、そのマスを占め、そこの小さな動物はその陣営に加わる。"
+  },
+  {
+   "k": "Cancel",
+   "v": "キャンセル"
+  },
+  {
+   "k": "Rise",
+   "v": "上昇"
+  },
+  {
+   "k": "Sink",
+   "v": "下降"
+  },
+  {
+   "k": "Air",
+   "v": "空中"
+  },
+  {
+   "k": "Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.",
+   "v": "行動を1回使って、このマスの{0}へ移る。戻るまでは、移動してもその層にとどまる。"
+  },
+  {
+   "k": "It can't go there from this tile",
+   "v": "このマスからはそこへ行けない"
+  },
+  {
+   "k": "It is on the move",
+   "v": "移動中"
+  },
+  {
+   "k": "Another group holds the {0} niche here",
+   "v": "ここの「{0}」の生態的地位は別の群れが占めている"
+  },
+  {
+   "k": "3 · Starting animals",
+   "v": "3 · 最初の動物"
+  },
+  {
+   "k": "4 · Competitors",
+   "v": "4 · ライバル"
+  },
+  {
+   "k": "Your starting animals",
+   "v": "あなたの最初の動物"
+  },
+  {
+   "k": "Suggested",
+   "v": "おすすめ"
+  },
+  {
+   "k": "From your realm",
+   "v": "あなたの生物地理区から"
+  },
+  {
+   "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
+   "v": "{0}では、全員が真核生物の深い枝それぞれから一つずつ、三種の始祖原生生物で始めます。"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{1}に初めて現れ、生命の樹の根元に最も近い動物が{0}種。似た動物は一つにまとめ、あなたの生物地理区のものがあればそれを表示します。同じ動物を複数の枠に選べます。"
+  },
+  {
+   "k": "Found center",
+   "v": "生息地センターを築く"
+  },
+  {
+   "k": "Found",
+   "v": "築く"
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+   "v": "ここに定住して新しい生息地センターを築きます（他のどのセンターからも{0}マスより離れていること）。この群れはセンターとなって消えます。センターは毎ターン{1} EPをもたらし、そのマスにいるあなたの動物はHPの回復が2倍になります。ライバルの動物が踏み込むと破壊されます。"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+   "v": "この{0}の群れをここに定住させ、新しい生息地センターを築きますか？群れは消えます。センターは毎ターン{1} EPをもたらします。"
+  },
+  {
+   "k": "Too close to {0}: habitat centers must be more than {1} tiles apart",
+   "v": "{0}に近すぎます：生息地センター同士は{1}マスより離れていなければなりません"
+  },
+  {
+   "k": "Your last animal can't settle down",
+   "v": "最後の動物は定住できません"
+  },
+  {
+   "k": "{0} founded: +{1} EP a turn",
+   "v": "{0}を築きました：毎ターン+{1} EP"
+  },
+  {
+   "k": "{0} has been destroyed by {1}",
+   "v": "{0}が{1}に破壊されました"
+  },
+  {
+   "k": "You destroyed {0} of {1}",
+   "v": "{1}の{0}を破壊しました"
   }
  ]
 }

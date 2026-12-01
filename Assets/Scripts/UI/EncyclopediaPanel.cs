@@ -30,6 +30,7 @@ namespace NaturalHistory.UI
 
         public event Action<string> OpenTree; // the Evolution Tree from this species
         public event Action<string, bool> OpenTraits; // its Functions (true) or Behaviors tree
+        public Func<bool> InGame; // the tree buttons only once a game is loaded (before it they'd show nothing to do)
 
         public bool IsOpen => !overlay.ClassListContains("hidden");
 
@@ -77,6 +78,7 @@ namespace NaturalHistory.UI
         {
             search.textEdition.placeholder = Loc.T("Search");
             overlay.RemoveFromClassList("hidden");
+            overlay.Q(className: "encyclopedia-tree-buttons").style.display = InGame == null || InGame() ? DisplayStyle.Flex : DisplayStyle.None;
             var def = speciesId != null ? GameDataLoader.GetSpecies(speciesId) : current;
             if (!openedOnce && AgeManager.Instance != null) period = (int)AgeManager.Instance.CurrentAge;
             openedOnce = true;

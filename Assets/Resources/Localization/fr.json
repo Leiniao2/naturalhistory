@@ -25719,6 +25719,182 @@
   {
    "k": "Met {1} (+{0} EP)",
    "v": "Rencontre avec {1} (+{0} EP)"
+  },
+  {
+   "k": "Tip",
+   "v": "Astuce"
+  },
+  {
+   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
+   "v": "Seuls les animaux stationnés guérissent : appuie sur « Stationner » et laisse-le se reposer un tour pour récupérer une partie de ses PV."
+  },
+  {
+   "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
+   "v": "Pointe un adversaire que tu peux attaquer pour voir, avant de frapper, les dégâts attendus des deux côtés et l'issue du combat."
+  },
+  {
+   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
+   "v": "Des groupes de camps différents ne partagent jamais une case : pour la prendre à un adversaire de ta taille, il faut te battre."
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
+   "v": "Se reproduire demande une action, des EP et une case libre adaptée à côté. Pointe un bouton grisé pour voir ce qui manque."
+  },
+  {
+   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
+   "v": "Chaque étape de l'Arbre de l'évolution indique les Fonctions et Comportements requis. Obtiens-les pour l'espèce, puis évolue là où la nouvelle peut vivre."
+  },
+  {
+   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
+   "v": "Entrer sur de nouvelles cases apporte des découvertes : chaque nouveau sol, plante ou animal rapporte une récompense."
+  },
+  {
+   "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
+   "v": "Les animaux sauvages ripostent contre qui les a attaqués, les chasseurs poursuivent leurs proies, et un animal fort peut chasser un de tes voisins faibles."
+  },
+  {
+   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
+   "v": "Les chasseurs avalent leurs proies entières et récupèrent les PV qu'il leur restait, sauf si des épines, une coquille ou de l'encre les en empêchent."
+  },
+  {
+   "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
+   "v": "Le climat change sans cesse : la montée des mers, l'avancée des déserts et des glaces peuvent forcer tes animaux à partir."
+  },
+  {
+   "k": "Press U to see under the sea or the ground, and K for the sky.",
+   "v": "Appuie sur U pour voir sous la mer ou le sol, et sur K pour le ciel."
+  },
+  {
+   "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
+   "v": "Entrée passe à l'animal suivant qui attend des ordres, ou finit le tour s'il n'y en a plus ; Maj+Entrée le finit tout de suite. Tab choisit l'animal suivant d'une case."
+  },
+  {
+   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
+   "v": "Une espèce dont tu as perdu tous les groupes peut être ranimée depuis l'Arbre de l'évolution contre des EP."
+  },
+  {
+   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
+   "v": "Les nouveaux animaux sauvages n'apparaissent que hors de ta vue, et moins nombreux dans les périodes tardives."
+  },
+  {
+   "k": "Cull",
+   "v": "Éliminer"
+  },
+  {
+   "k": "Do away with this group of {0}? It will be gone for good, and you get {1} EP back (what reproducing it costs).",
+   "v": "Éliminer ce groupe de {0} ? Il disparaîtra pour de bon et tu récupères {1} EP (le coût de sa reproduction)."
+  },
+  {
+   "k": "The {0} group is gone (+{1} EP)",
+   "v": "Le groupe de {0} a disparu (+{1} EP)"
+  },
+  {
+   "k": "Your {0} took the tile: the {1} there are yours now",
+   "v": "Ton {0} a pris la case : les {1} qui s'y trouvaient sont à toi"
+  },
+  {
+   "k": "A {0} took the tile of your {1}: they are no longer yours",
+   "v": "Un {0} a pris la case de tes {1} : ils ne sont plus à toi"
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "Des animaux dont la taille diffère de plus de dix fois ne peuvent pas se battre. Si le plus grand entre sur la case du plus petit, il la prend et les petits animaux qui s'y trouvent rejoignent son camp."
+  },
+  {
+   "k": "Cancel",
+   "v": "Annuler"
+  },
+  {
+   "k": "Rise",
+   "v": "Monter"
+  },
+  {
+   "k": "Sink",
+   "v": "Descendre"
+  },
+  {
+   "k": "Air",
+   "v": "Air"
+  },
+  {
+   "k": "Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.",
+   "v": "Passer au niveau {0} sur cette case, pour une action. Il y reste en se déplaçant, jusqu'à ce qu'il revienne."
+  },
+  {
+   "k": "It can't go there from this tile",
+   "v": "Il ne peut pas y aller depuis cette case"
+  },
+  {
+   "k": "It is on the move",
+   "v": "Il est en mouvement"
+  },
+  {
+   "k": "Another group holds the {0} niche here",
+   "v": "Un autre groupe occupe déjà la niche « {0} » ici"
+  },
+  {
+   "k": "3 · Starting animals",
+   "v": "3 · Animaux de départ"
+  },
+  {
+   "k": "4 · Competitors",
+   "v": "4 · Adversaires"
+  },
+  {
+   "k": "Your starting animals",
+   "v": "Vos animaux de départ"
+  },
+  {
+   "k": "Suggested",
+   "v": "Suggestion"
+  },
+  {
+   "k": "From your realm",
+   "v": "De votre royaume"
+  },
+  {
+   "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
+   "v": "À l'{0}, tout le monde commence avec les trois protistes fondateurs, un de chaque grande branche des eucaryotes."
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{0} animaux apparus au {1}, les plus proches de la racine de l'arbre du vivant. Les animaux semblables ne sont proposés qu'une fois, sous la forme de celui de votre royaume s'il y en a un. Un même animal peut occuper plusieurs emplacements."
+  },
+  {
+   "k": "Found center",
+   "v": "Fonder un centre"
+  },
+  {
+   "k": "Found",
+   "v": "Fonder"
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+   "v": "S'installer ici pour fonder un nouveau centre d'habitat, à plus de {0} cases de tout autre : le groupe s'y fond et disparaît. Un centre rapporte {1} EP par tour et vos animaux sur sa case guérissent deux fois plus vite. Un animal adverse qui y entre le détruit."
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+   "v": "Installer ce groupe de {0} ici pour fonder un nouveau centre d'habitat ? Le groupe disparaîtra ; le centre rapporte {1} EP par tour."
+  },
+  {
+   "k": "Too close to {0}: habitat centers must be more than {1} tiles apart",
+   "v": "Trop près de {0} : les centres d'habitat doivent être à plus de {1} cases les uns des autres"
+  },
+  {
+   "k": "Your last animal can't settle down",
+   "v": "Votre dernier animal ne peut pas s'installer"
+  },
+  {
+   "k": "{0} founded: +{1} EP a turn",
+   "v": "{0} fondé : +{1} EP par tour"
+  },
+  {
+   "k": "{0} has been destroyed by {1}",
+   "v": "{0} a été détruit par {1}"
+  },
+  {
+   "k": "You destroyed {0} of {1}",
+   "v": "Vous avez détruit {0} de {1}"
   }
  ]
 }

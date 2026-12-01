@@ -109,6 +109,22 @@ namespace NaturalHistory.Data
         public static FactionDefinition GetFaction(string id)
             => id != null && factionById.TryGetValue(id, out var f) ? f : null;
 
+        // The factions a species belongs to by where it lived (species_regions.json, made by
+        // tools/starters/regions.py); empty when its description names no place
+        private static Dictionary<string, List<string>> regionsBySpecies;
+        public static IReadOnlyList<string> RegionsOf(string speciesId)
+        {
+            if (regionsBySpecies == null)
+            {
+                regionsBySpecies = new Dictionary<string, List<string>>();
+                var asset = Resources.Load<TextAsset>("Data/species_regions");
+                var collection = asset != null ? JsonUtility.FromJson<SpeciesRegionCollection>(asset.text) : null;
+                foreach (var r in collection?.regions ?? new List<SpeciesRegions>())
+                    if (r.species != null) regionsBySpecies[r.species] = r.factions ?? new List<string>();
+            }
+            return speciesId != null && regionsBySpecies.TryGetValue(speciesId, out var list) ? list : System.Array.Empty<string>();
+        }
+
         public static List<RealmDefinition> GetRealmsByType(string type)
             => Realms.Where(r => r.type == type).ToList();
 

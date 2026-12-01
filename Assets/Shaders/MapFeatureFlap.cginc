@@ -113,6 +113,19 @@ void ApplyUndulate(inout float3 p, inout float3 n)
     n = normalize(float3(m.x * side.x - m.z * t.x, m.y, m.x * side.y - m.z * t.y));
 }
 
+// Flagella and cilia for MapFeature.shader; needs _Lash (beats per second, 0 = still). On the
+// parts World/FlagellaMeshes marks: lash.z = how far along from the base on the cell (0..1),
+// lash.w a phase per part, side = the way it whips times its reach. A wave runs out from the
+// base to the tip, swinging more toward the tip; each animal is out of step with its neighbours.
+void ApplyLash(inout float3 p, float3 side, float4 lash)
+{
+    if (_Lash == 0 || lash.z <= 0.001) return;
+    float f     = lash.z;
+    float place = frac(sin(dot(float2(unity_ObjectToWorld._m03, unity_ObjectToWorld._m23), float2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
+    float wave  = sin(6.2831853 * (1.3 * f - _Time.y * _Lash) + lash.w + place);
+    p += side * (wave * f * (0.35 + 0.65 * f));
+}
+
 // Gentle swaying in the water for MapFeature.shader; needs _Sway (amplitude, height of full sway,
 // speed, wavelength in world units). Only vertices with flex (uv3.x, set by MapFeatureMeshes on tall,
 // slender water plants: kelp, ribbon weeds, seagrass, feathery fronds; 0 at the foot, most at the

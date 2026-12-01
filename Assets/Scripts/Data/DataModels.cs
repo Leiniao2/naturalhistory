@@ -228,6 +228,21 @@ namespace NaturalHistory.Data
         public List<SpeciesDefinition> species;
     }
 
+    // --- Where species lived (species_regions.json) ---
+
+    [Serializable]
+    public class SpeciesRegions
+    {
+        public string species;        // species id
+        public List<string> factions; // factions.json ids
+    }
+
+    [Serializable]
+    public class SpeciesRegionCollection
+    {
+        public List<SpeciesRegions> regions;
+    }
+
     // --- Factions (factions.json) ---
     // A faction is what a player plays as, like a civilization in Civ: a name, a two-colour band
     // and iconic animals that activate when the game reaches their geological period.
