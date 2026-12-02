@@ -26413,8 +26413,8 @@
    "v": "欧亚之广"
   },
   {
-   "k": "Reproducing costs 15% less EP.",
-   "v": "繁殖消耗的 EP −15%。"
+   "k": "Your groups can reproduce 1 turn sooner.",
+   "v": "你的群体繁殖冷却缩短 1 回合。"
   },
   {
    "k": "Mammoth Steppe",
@@ -26429,8 +26429,8 @@
    "v": "丝路廊道"
   },
   {
-   "k": "+1 EP a turn for every 10 tiles of territory (up to +3).",
-   "v": "领地每满 10 格，每回合 +1 EP（最多 +3）。"
+   "k": "+1 EP a turn for every 12 tiles of territory (up to +2) (EP grow with the period, like every reward).",
+   "v": "领地每满 12 格，每回合 +1 EP（最多 +2）（EP 随时期增长，与其他奖励相同）。"
   },
   {
    "k": "Bone Wars",
@@ -26529,8 +26529,8 @@
    "v": "每拥有 3 个物种，全体受到伤害 −3%（最多 −12%）。"
   },
   {
-   "k": "On shallow seabed, reproducing costs 15% less EP.",
-   "v": "在浅海床，繁殖消耗的 EP −15%。"
+   "k": "On shallow seabed, reproducing takes no action.",
+   "v": "在浅海床，繁殖不消耗行动。"
   },
   {
    "k": "Ancient Poor Soils",
@@ -26613,8 +26613,8 @@
    "v": "漂移者"
   },
   {
-   "k": "+10 EP each time a new period begins.",
-   "v": "每进入一个新时期 +10 EP。"
+   "k": "+10 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "每进入一个新时期 +10 EP（EP 随时期增长，与其他奖励相同）。"
   },
   {
    "k": "Warm and Cold",
@@ -26629,8 +26629,8 @@
    "v": "琥珀封存"
   },
   {
-   "k": "+5 EP whenever one of your groups is wiped out.",
-   "v": "你的群体每被消灭一个 +5 EP。"
+   "k": "+5 EP whenever one of your groups is wiped out (EP grow with the period, like every reward).",
+   "v": "你的群体每被消灭一个 +5 EP（EP 随时期增长，与其他奖励相同）。"
   },
   {
    "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
@@ -26689,8 +26689,8 @@
    "v": "地块拼合"
   },
   {
-   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2).",
-   "v": "每与一个其他玩家的领地接壤，每回合 +1 EP（最多 +2）。"
+   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
+   "v": "每与一个其他玩家的领地接壤，每回合 +1 EP（最多 +2）（EP 随时期增长，与其他奖励相同）。"
   },
   {
    "k": "Continental Jigsaw",
@@ -26745,8 +26745,8 @@
    "v": "复苏先锋"
   },
   {
-   "k": "For 3 turns after a new period begins, reproducing costs 40% less EP.",
-   "v": "进入新时期后的 3 回合内，繁殖消耗的 EP −40%。"
+   "k": "For 3 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
+   "v": "进入新时期后的 3 回合内，繁殖不消耗行动，且冷却缩短 1 回合。"
   },
   {
    "k": "Megamonsoon Interior",

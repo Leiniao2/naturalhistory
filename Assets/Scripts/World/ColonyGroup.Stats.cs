@@ -71,6 +71,22 @@ namespace NaturalHistory.World
         public float Hp { get => hp; set => hp = value > 0f ? Combat.Whole(value) : value; }
         private float hp;
         public int MaxHp => Stats.hp;
+
+        // A loss or gain of `amount` HP in whole points, rounded to the nearest with the rest carried
+        // over to the group's next one (keep: false only looks, for previews): so 10% less damage
+        // or 10% more healing tells over a few turns even on a group of a few HP, rather than being
+        // lost to rounding up or turning a fraction into a whole point
+        public float Loss(float amount, bool keep = true) => amount <= 0f ? 0f : Mathf.Max(0f, -Change(-amount, keep));
+        public float Gain(float amount, bool keep = true) => amount <= 0f ? 0f : Mathf.Max(0f, Change(amount, keep));
+        private float hpCarry; // in [-0.5, 0.5)
+
+        private float Change(float amount, bool keep)
+        {
+            float exact = amount + hpCarry;
+            float whole = Mathf.Floor(exact + 0.5f);
+            if (keep) hpCarry = exact - whole;
+            return whole;
+        }
         public int ActionsLeft { get; private set; }
         public int AttacksLeft { get; private set; }
         private int actionsTurn = -1; // the turn ActionsLeft / AttacksLeft (and its healing) are for
@@ -171,11 +187,11 @@ namespace NaturalHistory.World
             if (OnOwnCenter) heal *= CenterHealFactor;
             // hungry: dormancy sleeps it off, blubber halves the loss
             if (!fed && !Abilities.Has(this, Abilities.Dormancy))
-                Hp -= Combat.Whole(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
-            else if (PoisonTurns == 0) Hp = Mathf.Min(MaxHp, Hp + Combat.Whole(MaxHp * heal));
+                Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
+            else if (PoisonTurns == 0 && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
             if (PoisonTurns > 0)
             {
-                Hp -= Combat.Whole(PoisonPerTurn * (1f - effects.poisonResist));
+                Hp -= Loss(PoisonPerTurn * (1f - effects.poisonResist));
                 if (--PoisonTurns == 0) PoisonPerTurn = 0f;
             }
         }

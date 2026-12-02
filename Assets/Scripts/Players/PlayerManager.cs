@@ -24,7 +24,8 @@ namespace NaturalHistory.Players
         public IReadOnlyList<Player> Players => players;
         public Player Human => players.FirstOrDefault(p => p.IsHuman);
 
-        public event Action PlayersChanged;
+        public event Action PlayersChanged;  // a new set of players (a new game, a new map, a load): everything that hangs on them starts again
+        public event Action CentersMoved;    // the same players' habitat centers moved (GoAshore): only where they stand changed
         public event Action<Player, IconicAnimalDefinition> AnimalActivated;
 
         private readonly List<Player> players = new();
@@ -368,7 +369,7 @@ namespace NaturalHistory.Players
                 PlayerMarker.Create(player, best);
             }
             UnderView.Set(MapLayer.Surface);
-            if (moved) PlayersChanged?.Invoke(); // TerritoryManager rebuilds the centers and their names
+            if (moved) CentersMoved?.Invoke(); // TerritoryManager rebuilds the centers and their names (not PlayersChanged: that would start the AI's EP, the species and the fog over)
         }
 
         private void ActivateAnimals(GeologicalAge age)

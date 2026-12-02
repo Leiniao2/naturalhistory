@@ -26,9 +26,10 @@ namespace NaturalHistory.World
     {
         public const float MaxSizeRatio = 10f;
 
-        // Every loss and gain of HP is whole points, rounded up: blows, counterattacks, stings and
-        // spines, poison, hunger and disasters, and healing of every kind (a hair over a whole
-        // number doesn't count as the next one)
+        // Every loss and gain of HP is whole points. A group's own (blows, counterattacks, stings and
+        // spines, poison, hunger, disasters and healing of every kind) round to the nearest with the
+        // rest carried to its next one (ColonyGroup.Loss, Gain); anything else rounds up (a hair
+        // over a whole number doesn't count as the next one)
         public static float Whole(float amount) => amount <= 0f ? 0f : Mathf.Ceil(amount - 1e-4f);
 
         public static event Action<string, HexCell> Reported; // what happened, for the toast (fights the human player's animals are in)
@@ -128,19 +129,18 @@ namespace NaturalHistory.World
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
                 && TerritoryManager.Instance.OwnerOf(defender.Cell) == defender.Owner) guard *= 1f - shield.homeGuard;
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
-            f.dealt = Whole(dealt * Mathf.Max(0.25f, guard));
+            f.dealt = defender.Loss(dealt * Mathf.Max(0.25f, guard), false);
 
             float hurt = 0f;
             if (Abilities.Has(defender, Abilities.StingingCells)) hurt += 0.25f * f.dealt;
             if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt;
             if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp;
-            hurt = Whole(hurt);
-            if (f.dealt >= defender.Hp) { f.back = hurt; return f; } // no counterattack from the dead
+            if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
             f.ambush = Abilities.Has(attacker, Abilities.Ambush) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune;
-            float back = f.ambush ? 0f : Whole(BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist));
-            f.back = back + hurt;
+            float back = f.ambush ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
+            f.back = attacker.Loss(back + hurt, false);
             return f;
         }
 
@@ -184,7 +184,7 @@ namespace NaturalHistory.World
                 if (!Unswallowable(defender, crush))
                 {
                     float gained = Mathf.Max(0f, defender.Hp);
-                    attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + Whole(gained));
+                    attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + attacker.Gain(gained));
                     Destroy(defender);
                     if (TraitBonuses.Effects(attacker).freeHunt) { attacker.RefundHuntActions(); notes.Add(Loc.F("the {0} can still act", A)); }
                     Report(Loc.F("{0} ate the {1} (+{2} HP)", A, D, Hp(gained)) + Notes(notes) + Reward(attacker, defender), cell, mine);
@@ -220,7 +220,7 @@ namespace NaturalHistory.World
                 && TerritoryManager.Instance.OwnerOf(defender.Cell) == defender.Owner)
             { guard *= 1f - shield.homeGuard; notes.Add(Loc.F("the {0} defended its home ground", D)); }
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
-            dealt = Whole(dealt * Mathf.Max(0.25f, guard));
+            dealt = defender.Loss(dealt * Mathf.Max(0.25f, guard));
 
             defender.Hp -= dealt;
             if (defender.Hp <= 0f && !defender.LimbShed && Abilities.Has(defender, Abilities.Autotomy))
@@ -231,10 +231,10 @@ namespace NaturalHistory.World
             }
             if (Abilities.Has(attacker, Abilities.BloodFeeding))
             {
-                attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + Whole(0.5f * dealt));
+                attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + attacker.Gain(0.5f * dealt));
                 notes.Add(Loc.F("the {0} fed on its blood", A));
             }
-            if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, Whole(0.5f * dealt), notes);
+            if (Abilities.Has(attacker, Abilities.Trample)) Trample(attacker, defender, 0.5f * dealt, notes);
 
             // touching the defender: what that costs the attacker, whether or not the defender survives
             float hurt = 0f;
@@ -247,12 +247,11 @@ namespace NaturalHistory.World
                 attacker.Hold();
                 notes.Add(Loc.F("the {0} was sprayed and loses its next turn", A));
             }
-            hurt = Whole(hurt);
 
             if (defender.Hp <= 0f)
             {
                 Destroy(defender);
-                attacker.Hp -= hurt;
+                attacker.Hp -= attacker.Loss(hurt);
                 KillHeal(attacker);
                 string won = Loc.F("{0} attacked the {1} ({2} damage) and wiped it out", A, D, Hp(dealt)) + Reward(attacker, defender);
                 if (attacker.Hp <= 0f) { Destroy(attacker); notes.Add(Loc.F("the {0} died of its wounds", A)); }
@@ -270,11 +269,12 @@ namespace NaturalHistory.World
 
             bool ambush = Abilities.Has(attacker, Abilities.Ambush) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune)) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
-            float back = ambush ? 0f : Whole(BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist));
+            float back = ambush ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));
-            attacker.Hp -= back + hurt;
+            float lost = attacker.Loss(back + hurt);
+            attacker.Hp -= lost;
             if (attacker.Hp <= 0f)
             {
                 Destroy(attacker);
@@ -282,7 +282,7 @@ namespace NaturalHistory.World
                 Report(Loc.F("{0} attacked the {1} ({2} damage) but was wiped out by its counterattack", A, D, Hp(dealt)) + Notes(notes) + Reward(defender, attacker), cell, mine);
                 return;
             }
-            Report(Loc.F("{0} attacked the {1}: {2} damage, {3} back", A, D, Hp(dealt), Hp(back + hurt)) + Notes(notes), cell, mine);
+            Report(Loc.F("{0} attacked the {1}: {2} damage, {3} back", A, D, Hp(dealt), Hp(lost)) + Notes(notes), cell, mine);
         }
 
         // Spiny, rolled-up, shelled or ink-hidden prey can't be eaten in one go: it is fought instead.
@@ -323,6 +323,7 @@ namespace NaturalHistory.World
                 .FirstOrDefault(g => g != null && g != defender && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g));
             if (other == null) return;
             string O = Loc.T(other.Definition.commonName);
+            damage = other.Loss(damage);
             other.Hp -= damage;
             if (other.Hp > 0f) { notes.Add(Loc.F("the {0} was trampled ({1} damage)", O, Hp(damage))); return; }
             Destroy(other);
@@ -333,7 +334,7 @@ namespace NaturalHistory.World
         private static void KillHeal(ColonyGroup winner)
         {
             float share = TraitBonuses.Effects(winner).killHeal;
-            if (share > 0f && winner.Hp > 0f) winner.Hp = Mathf.Min(winner.MaxHp, winner.Hp + Whole(share * winner.MaxHp));
+            if (share > 0f && winner.Hp > 0f) winner.Hp = Mathf.Min(winner.MaxHp, winner.Hp + winner.Gain(share * winner.MaxHp));
         }
 
         private static string Notes(List<string> notes) => notes.Count == 0 ? "" : " — " + string.Join("; ", notes);

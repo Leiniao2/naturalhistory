@@ -49,7 +49,7 @@
         {
           "id": "vast_eurasia",
           "name": "Vast Eurasia",
-          "description": "Reproducing costs 15% less EP.",
+          "description": "Your groups can reproduce 1 turn sooner.",
           "early": true
         },
         {
@@ -61,7 +61,7 @@
         {
           "id": "silk_road_corridor",
           "name": "Silk Road Corridor",
-          "description": "+1 EP a turn for every 10 tiles of territory (up to +3).",
+          "description": "+1 EP a turn for every 12 tiles of territory (up to +2) (EP grow with the period, like every reward).",
           "early": true
         }
       ]
@@ -386,7 +386,7 @@
         {
           "id": "ediacara_hills",
           "name": "Ediacara Hills",
-          "description": "On shallow seabed, reproducing costs 15% less EP.",
+          "description": "On shallow seabed, reproducing takes no action.",
           "early": true
         },
         {
@@ -650,7 +650,7 @@
         {
           "id": "drifter",
           "name": "Drifter",
-          "description": "+10 EP each time a new period begins.",
+          "description": "+10 EP each time a new period begins (EP grow with the period, like every reward).",
           "early": true
         },
         {
@@ -662,7 +662,7 @@
         {
           "id": "baltic_amber",
           "name": "Baltic Amber",
-          "description": "+5 EP whenever one of your groups is wiped out.",
+          "description": "+5 EP whenever one of your groups is wiped out (EP grow with the period, like every reward).",
           "early": true
         }
       ]
@@ -860,7 +860,7 @@
         {
           "id": "terrane_assembly",
           "name": "Terrane Assembly",
-          "description": "+1 EP a turn for each other player whose territory borders yours (up to +2).",
+          "description": "+1 EP a turn for each other player whose territory borders yours (up to +2) (EP grow with the period, like every reward).",
           "early": false
         }
       ]
@@ -1046,7 +1046,7 @@
         {
           "id": "recovery_pioneers",
           "name": "Recovery Pioneers",
-          "description": "For 3 turns after a new period begins, reproducing costs 40% less EP.",
+          "description": "For 3 turns after a new period begins, reproducing takes no action and can come 1 turn sooner.",
           "early": true
         },
         {

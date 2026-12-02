@@ -82,7 +82,7 @@ namespace NaturalHistory.Territory
             grid.Generated += RequestRebuild;
             grid.Generated += () => focusDue = true;
             if (colonies != null) colonies.ColoniesPlaced += RequestRebuild;
-            if (playerManager != null) playerManager.PlayersChanged += RequestRebuild;
+            if (playerManager != null) { playerManager.PlayersChanged += RequestRebuild; playerManager.CentersMoved += RequestRebuild; }
             Loc.Changed += RequestRebuild;
             RequestRebuild();
         }
@@ -91,7 +91,7 @@ namespace NaturalHistory.Territory
         {
             if (grid != null) grid.Generated -= RequestRebuild;
             if (colonies != null) colonies.ColoniesPlaced -= RequestRebuild;
-            if (playerManager != null) playerManager.PlayersChanged -= RequestRebuild;
+            if (playerManager != null) { playerManager.PlayersChanged -= RequestRebuild; playerManager.CentersMoved -= RequestRebuild; }
             Loc.Changed -= RequestRebuild;
             TerritoryBorders.Clear();
             if (Instance == this) Instance = null;

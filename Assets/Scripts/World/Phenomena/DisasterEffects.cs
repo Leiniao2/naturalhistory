@@ -82,7 +82,7 @@ namespace NaturalHistory.World
             bool changed = false;
             foreach (var g in groups)
             {
-                float dealt = Combat.Whole(g.MaxHp * LossFor(kind, g) * (1f - TraitBonuses.Effects(g).disasterResist)); // its items may soften it (whole points, rounded up)
+                float dealt = g.Loss(g.MaxHp * LossFor(kind, g) * (1f - TraitBonuses.Effects(g).disasterResist)); // its items may soften it (whole points, ColonyGroup.Loss)
                 g.Hp -= dealt;
                 bool human = g.Owner != null && g.Owner.IsHuman;
                 if (human) humanLost++;

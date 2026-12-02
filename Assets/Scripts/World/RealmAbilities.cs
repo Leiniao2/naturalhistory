@@ -16,7 +16,7 @@ namespace NaturalHistory.World
     // water, the layer under sea level, rivers, the coast, territory), on events and on the
     // player's state, never on a species or a period, and only the player's own groups get them:
     //  - where a group stands (For): less damage taken, more healing at rest, less hunger, more
-    //    vision, cheaper births or evolving, harder blows... as TraitEffects, added to its species'
+    //    vision, sooner or free births, cheaper evolving, harder blows... as TraitEffects, added to its species'
     //    items in TraitBonuses.Effects(ColonyGroup) and held to the same caps, so they reach
     //    Combat, ColonyGroup.Stats, FogOfWar and EvolutionManager the way the items do. Harder blows
     //    (TraitEffects.attackBoost) count in Combat.Damage, with the blow on a hurt foe (AttackBoost).
@@ -34,6 +34,7 @@ namespace NaturalHistory.World
     {
         public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Heir = "heir";
         public const float InheritedStrength = 0.7f;
+        private const int SilkTiles = 12, SilkMax = 2; // silk_road_corridor: at most 40% of a habitat center's EP
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
         private const int RivalDistance = 5;   // fragment_of_gondwana: no rival's group this close
         private static readonly string[] HeirFrom = { "laurentia", "baltica", "siberia", "avalonia" };
@@ -99,7 +100,7 @@ namespace NaturalHistory.World
             switch (id)
             {
                 // Palearctic
-                case "vast_eurasia":         e.breedDiscount += 0.15f * s; return true;
+                case "vast_eurasia":         e.breedCooldown += 1; return true;
                 case "mammoth_steppe":       if (!land || Temperature(cell) >= 5f) return false;
                                              e.guard += 0.15f * s; e.starveResist += 0.3f * s; return true;
                 // Nearctic
@@ -134,7 +135,7 @@ namespace NaturalHistory.World
                 }
                 // Australasia
                 case "ediacara_hills":       if (!ShallowSeabed(cell)) return false;
-                                             e.breedDiscount += 0.15f * s; return true;
+                                             e.freeBreed = true; return true;
                 case "ancient_poor_soils":   e.starveResist += 0.3f * s; return true;
                 // Oceanian
                 case "atoll":                if (!ShallowSeabed(cell) || !Neighbors(cell).Any(n => !n.IsWater)) return false;
@@ -182,7 +183,7 @@ namespace NaturalHistory.World
                                              e.guard += 0.15f * s; e.attackBoost += 0.05f * s; return true;
                 // Pangaea
                 case "recovery_pioneers":    if (!Recovering) return false;
-                                             e.breedDiscount += 0.4f * s; return true;
+                                             e.freeBreed = true; e.breedCooldown += 1; return true;
                 case "megamonsoon_interior": if (!land || !Dry(cell)) return false;
                                              e.starveResist += 0.4f * s; e.guard += 0.1f * s; return true;
                 case "one_continent":        if (!land) return false;
@@ -380,7 +381,7 @@ namespace NaturalHistory.World
 
         // ---------- EP ----------
 
-        // EP a turn: silk_road_corridor (1 for every 10 tiles of territory, up to 3) and
+        // EP a turn: silk_road_corridor (1 for every SilkTiles tiles of territory, up to SilkMax) and
         // terrane_assembly (1 for each other player whose territory borders it, up to 2), grown with
         // the periods like the prices
         public static int Income(Player player)
@@ -390,7 +391,7 @@ namespace NaturalHistory.World
             float silk = Share(player, "silk_road_corridor"), terrane = Share(player, "terrane_assembly");
             if (silk <= 0f && terrane <= 0f) return 0;
             var (tiles, borders) = TerritoryOf(player);
-            float sum = silk * Mathf.Min(tiles / 10, 3) + terrane * Mathf.Min(borders, 2);
+            float sum = silk * Mathf.Min(tiles / SilkTiles, SilkMax) + terrane * Mathf.Min(borders, 2);
             return sum <= 0f ? 0 : Mathf.RoundToInt(sum * EpCosts.Factor);
         }
 
@@ -470,7 +471,7 @@ namespace NaturalHistory.World
             foreach (var copy in evolution.CopiesOf(player))
             {
                 var g = copy.group;
-                if (g != null && colonies.Groups.Contains(g)) g.Hp = Mathf.Min(g.MaxHp, g.Hp + Combat.Whole(share * g.MaxHp));
+                if (g != null && colonies.Groups.Contains(g)) g.Hp = Mathf.Min(g.MaxHp, g.Hp + g.Gain(share * g.MaxHp));
                 else if (copy.combat != null)
                 {
                     var def = GameDataLoader.GetSpecies(copy.species);
