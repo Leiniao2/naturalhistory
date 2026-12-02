@@ -36,7 +36,8 @@ namespace NaturalHistory.World
         public bool OnOwnCenter => Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.IsOwnCenter(Cell, Owner);
 
         // The species' stats plus what its owner's Functions and Behaviors items add (TraitBonuses),
-        // worked out again when those change or the group changes hands; HP it gains comes on top
+        // and its realm's relict_ark HP (RealmAbilities.RelictShare), worked out again when those
+        // change or the group changes hands; HP it gains comes on top
         public CombatStats Stats
         {
             get
@@ -59,7 +60,7 @@ namespace NaturalHistory.World
             {
                 attack  = baseStats.attack  + b.attack,
                 defense = baseStats.defense + b.defense,
-                hp      = baseStats.hp      + b.hp,
+                hp      = Mathf.RoundToInt((baseStats.hp + b.hp) * (1f + RealmAbilities.RelictShare(Definition, Owner))),
                 moves   = Mathf.Min(baseStats.moves + b.moves, 5),
             };
             bonusVersion = TraitBonuses.Version;
@@ -193,6 +194,12 @@ namespace NaturalHistory.World
         // Whether it can still move `tiles` tiles / attack this turn
         public bool HasActions(int tiles = 1) => !Ordered || ActionsLeft >= tiles;
         public bool CanStrike => !Ordered || (AttacksLeft > 0 && ActionsLeft > 0);
+
+        // Stopped for the rest of the turn on entering the territory of a player with wallace_line
+        // (RealmAbilities.Halts): it can't move again this turn, though it can still strike
+        public bool Halted => Ordered && haltedTurn == CurrentTurn;
+        private int haltedTurn = -1;
+        public void Halt() => haltedTurn = CurrentTurn;
 
         public void SpendActions(int n)
         {

@@ -4,7 +4,8 @@ using UnityEngine.Rendering;
 
 namespace NaturalHistory.World
 {
-    // Low-poly, flat-shaded props that sit on a hex tile's top face: mountain peaks and forest stands.
+    // Low-poly, flat-shaded props that sit on a hex tile's top face: mountain peaks and forest stands
+    // (the mountain surface itself is smooth-shaded, see CreateMassif).
     // Colors are baked into vertex colors so all props share one material (MapFeature shader).
     // Meshes are centred on the tile (y = 0 is the top face) and stay inside the hex's inner radius.
     public static partial class MapFeatureMeshes
@@ -47,7 +48,7 @@ namespace NaturalHistory.World
         // range reads as one massif rather than a grid of separate peaks.
         public static Mesh CreateMassif(System.Random rng, float size, MassifSite site)
         {
-            const int n = 20; // lattice steps along each edge of the hex (6 n² triangles)
+            const int n = 30; // lattice steps along each edge of the hex (6 n² triangles)
             var b = new Builder();
             float maxH = MassifHeight * size;
             var corners = new Vector2[6];
@@ -97,63 +98,93 @@ namespace NaturalHistory.World
             }
 
             float band = maxH * 0.12f;
-            void Face(Vector3 p0, Vector3 p1, Vector3 p2)
+            // The surface is smooth-shaded: each lattice point gets the normal of the continuous
+            // surface there (from neighbouring samples of Point, which depends only on world
+            // position, so tiles agree along their shared edges) and a colour blended from snow,
+            // forest, grass and banded rock by smooth weights. Close up, snow lines and rock bands
+            // then run as soft curves across the triangles instead of stepping from facet to facet.
+            float eps = site.Apothem / n * 0.5f;
+            Vector3 NormalAt(Vector2 p, float y)
             {
-                var c   = (p0 + p1 + p2) / 3f;
-                var at  = new Vector2(c.x, c.z);
+                float hx = Point(p + new Vector2(eps, 0f)).y - y;
+                float hz = Point(p + new Vector2(0f, eps)).y - y;
+                return new Vector3(-hx, eps, -hz).normalized;
+            }
+            Color ColorAt(Vector2 at, Vector3 c, float up)
+            {
                 float rel = c.y - site.GroundAt(at);
-                if (rel < -0.01f * size) return; // sunk under the tile surface: never seen
-                var below = c + Vector3.down * size;
-                float up  = FaceUp(p0, p1, p2, below);
                 var (snow, rockTint) = Local(at);
-                // Variation follows smooth map-wide noise rather than a random value per triangle,
-                // so neighbouring facets differ only by their lighting and the surface doesn't speckle
+                // variation follows smooth map-wide noise, never a random value per triangle
                 float detail = site.Detail(at);
                 float snowY  = maxH * (1f - snow) + maxH * 0.12f * (detail - 0.5f);
                 float shade  = 0.94f + 0.12f * detail;
-                Color color;
                 if (site.Table)
                 {
                     // the flat top: weathered caprock (snow on it only when it's cold); the walls:
                     // red, orange and cream bands of sandstone
-                    bool cap = up > 0.8f && rel > tableH * 0.8f;
                     // (one caprock colour for every mesa, not the region's rock tint, so a table's tiles match)
-                    if (cap) color = snow >= 0.55f ? Snow * (0.97f + 0.03f * detail)
-                                   : site.Lush > 0.3f ? Color.Lerp(MountainForest, MountainForestLight, detail) * shade
-                                   : Color.Lerp(Rock * 1.25f, CreamRock, 0.35f) * shade;
-                    else color = Strata(c.y + site.BaseY, size, 0f, detail * 0.8f) * shade * Mathf.Lerp(0.82f, 1.02f, up);
+                    var capColor = snow >= 0.55f ? Snow * (0.97f + 0.03f * detail)
+                                 : site.Lush > 0.3f ? Color.Lerp(MountainForest, MountainForestLight, detail) * shade
+                                 : Color.Lerp(Rock * 1.25f, CreamRock, 0.35f) * shade;
+                    var wall = Strata(c.y + site.BaseY, size, 0f, detail * 0.8f) * shade * Mathf.Lerp(0.82f, 1.02f, up);
+                    float capped = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.72f, 0.88f, up)) *
+                                   Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(tableH * 0.72f, tableH * 0.86f, rel));
+                    return Color.Lerp(wall, capColor, capped);
                 }
-                else if (rel > snowY && (up > 0.45f || rel > snowY + 0.4f * (maxH - snowY)))
-                    color = Snow * (0.97f + 0.03f * detail);
-                else if (site.Lush > 0f && rel < Mathf.Min((0.15f + 0.6f * site.Lush + 0.12f * (detail - 0.5f)) * maxH, snowY - 0.05f * maxH)
-                         && up > 0.42f - 0.12f * site.Lush)
-                    color = Color.Lerp(Foothill, Color.Lerp(MountainForest, MountainForestLight, detail), Mathf.Clamp01(site.Lush * 1.6f)) * shade;
-                else if (site.Green && rel < (0.1f + 0.08f * detail) * maxH && up > 0.55f)
-                    color = Foothill * shade;
-                else
+                // Strata: soft bands by world height, wavering with the detail noise; steep faces a touch darker
+                float strata = Mathf.Repeat((c.y + site.BaseY) / band + detail * 0.8f, 2f);
+                var color = Color.Lerp(Rock, RockDark, Mathf.SmoothStep(0f, 1f, Mathf.Abs(strata - 1f))) * rockTint
+                          * shade * Mathf.Lerp(0.8f, 1.05f, up);
+                if (site.Green) // grassy foot on gentle ground
                 {
-                    // Strata: soft bands by world height, wavering with the detail noise
-                    float strata = Mathf.Repeat((c.y + site.BaseY) / band + detail * 0.8f, 2f);
-                    var rock = Color.Lerp(Rock, RockDark, Mathf.SmoothStep(0f, 1f, Mathf.Abs(strata - 1f))) * rockTint;
-                    color = rock * shade * Mathf.Lerp(0.8f, 1.05f, up); // steep faces a touch darker
+                    float grass = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp((0.07f + 0.08f * detail) * maxH, (0.13f + 0.08f * detail) * maxH, rel)))
+                                * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.65f, up));
+                    color = Color.Lerp(color, Foothill * shade, grass);
                 }
-                b.AddTri(p0, p1, p2, color, below);
+                if (site.Lush > 0f) // forest cloaking warm, wet slopes, up to a ragged tree line
+                {
+                    float line = Mathf.Min((0.15f + 0.6f * site.Lush + 0.12f * (detail - 0.5f)) * maxH, snowY - 0.05f * maxH);
+                    float forest = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(line - 0.05f * maxH, line + 0.03f * maxH, rel)))
+                                 * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.34f - 0.12f * site.Lush, 0.5f - 0.12f * site.Lush, up));
+                    var trees = Color.Lerp(Foothill, Color.Lerp(MountainForest, MountainForestLight, detail), Mathf.Clamp01(site.Lush * 1.6f)) * shade;
+                    color = Color.Lerp(color, trees, forest);
+                }
+                // snow: lies on gentler ground above the snow line, and covers everything well above it
+                float lying = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY - 0.04f * maxH, snowY + 0.04f * maxH, rel))
+                            * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.6f, up));
+                float capping = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY + 0.3f * (maxH - snowY), snowY + 0.5f * (maxH - snowY), rel));
+                return Color.Lerp(color, Snow * (0.97f + 0.03f * detail), Mathf.Max(lying, capping));
             }
 
             // Each of the 6 triangles (centre, corner i, corner i+1) is cut into a lattice; points on
             // the hex outline are the same in both neighbouring tiles.
-            var grid = new Vector3[n + 1, n + 1];
+            var pos = new Vector3[n + 1, n + 1];
+            var nrm = new Vector3[n + 1, n + 1];
+            var col = new Color[n + 1, n + 1];
+            void Tri(int u0, int v0, int u1, int v1, int u2, int v2)
+            {
+                Vector3 p0 = pos[u0, v0], p1 = pos[u1, v1], p2 = pos[u2, v2];
+                var c = (p0 + p1 + p2) / 3f;
+                // sunk under the tile surface: never seen
+                if (c.y - site.GroundAt(new Vector2(c.x, c.z)) < -0.01f * size) return;
+                b.AddSmoothTri(p0, p1, p2, nrm[u0, v0], nrm[u1, v1], nrm[u2, v2], col[u0, v0], col[u1, v1], col[u2, v2], c + Vector3.down * size);
+            }
             for (int i = 0; i < 6; i++)
             {
                 var ca = corners[i]; var cb = corners[(i + 1) % 6];
                 for (int u = 0; u <= n; u++)
                 for (int v = 0; v <= n - u; v++)
-                    grid[u, v] = Point((ca * u + cb * v) / n);
+                {
+                    var at = (ca * u + cb * v) / n;
+                    pos[u, v] = Point(at);
+                    nrm[u, v] = NormalAt(at, pos[u, v].y);
+                    col[u, v] = ColorAt(at, pos[u, v], nrm[u, v].y);
+                }
                 for (int u = 0; u < n; u++)
                 for (int v = 0; v < n - u; v++)
                 {
-                    Face(grid[u, v], grid[u + 1, v], grid[u, v + 1]);
-                    if (u + v + 2 <= n) Face(grid[u + 1, v], grid[u + 1, v + 1], grid[u, v + 1]);
+                    Tri(u, v, u + 1, v, u, v + 1);
+                    if (u + v + 2 <= n) Tri(u + 1, v, u + 1, v + 1, u, v + 1);
                 }
             }
 

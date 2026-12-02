@@ -23,14 +23,40 @@ void ApplyFlap(inout float3 p, inout float3 n)
     n.y = nOut * s + n.y * c;
 }
 
+// Jaws for MapFeature.shader; needs _Jaw (how far open, radians; 0 = shut) and _JawBounds (the
+// mesh's bounds: min y, size y, min z, size z), set per renderer by ColonyGroup.Jaw. The models'
+// lower jaws are marked when they are built (tools/blender nh_model.mark_jaw): the vertex colour's
+// alpha is 1 - weight / 2 (weight 0..1, how much of the swing it takes) and the first UV map holds
+// the hinge as a fraction of the bounds (forward, up). The jaw swings down about the hinge (about
+// x, the models face +z); everything else (alpha 1, or a tree crown's < 0.02) stays put.
+void ApplyJaw(inout float3 p, inout float3 n, float alpha, float2 hinge)
+{
+    if (_Jaw == 0 || alpha < 0.45 || alpha > 0.995) return;
+    float w  = (1 - alpha) * 2;
+    float hz = _JawBounds.z + hinge.x * _JawBounds.w;
+    float hy = _JawBounds.x + hinge.y * _JawBounds.y;
+    float a  = _Jaw * w;
+    float c = cos(a), s = sin(a);
+    float f = p.z - hz, u = p.y - hy;
+    p.z = hz + f * c + u * s;
+    p.y = hy - f * s + u * c;
+    float nf = n.z, nu = n.y;
+    n.z = nf * c + nu * s;
+    n.y = -nf * s + nu * c;
+}
+
 // Walking legs for MapFeature.shader; needs _Stride, _StridePhase, _StrideLegs and _StrideMode.
 // The models are single static meshes, so everything below the hips (_StrideLegs.x, object space)
 // is treated as legs: it swings about the hip line by up to _Stride radians, front/back by z.
-// Legs are grouped into _StrideMode.x pairs along z (1 = biped, 2 = quadruped, 3 = insect...);
-// neighbouring pairs and the left/right legs of a pair step in opposite phase, which gives a
-// diagonal trot for four legs and a tripod gait for six. _StrideMode.y = 1 moves all legs together
-// (hoppers). _StrideMode.z blends toward a bounding gallop (running big cats): the left and right
-// legs of a pair land together and the hind pair follows the front pair. A leg swinging forward lifts its foot. _Stride = 0 leaves the mesh untouched.
+// Legs are grouped into _StrideMode.x pairs along z (1 = biped, 2 = quadruped, 3 = insect...).
+// Each foot spends _StrideMode.w of its cycle planted, sweeping back at an even pace while the
+// body passes over it, and the rest swinging forward, lifted (0 = an even sine swing). Four legs
+// walk in a four-beat lateral sequence (left hind, left fore, right hind, right fore, a quarter
+// cycle apart, so three feet are down at any time); otherwise neighbouring pairs and the left and
+// right legs of a pair step in opposite phase (a tripod gait for six). _StrideMode.y = 1 moves all
+// legs together (hoppers). _StrideMode.z blends toward a bounding gallop (running big cats): the
+// left and right legs of a pair land together and the hind pair follows the front pair.
+// _Stride = 0 leaves the mesh untouched.
 void ApplyStride(inout float3 p)
 {
     if (_Stride == 0) return;
@@ -41,17 +67,34 @@ void ApplyStride(inout float3 p)
 
     float pairs  = max(_StrideMode.x, 1);
     float zt     = saturate((p.z - _StrideLegs.z) / max(_StrideLegs.w - _StrideLegs.z, 1e-4));
-    float bucket = min(floor(zt * pairs), pairs - 1);
-    float side   = p.x >= 0 ? 0 : 1;
-    float walk   = fmod(bucket + side, 2) * 3.14159265;
-    float bound  = bucket * 3.14159265 * 0.7;
-    float phase  = _StridePhase + (_StrideMode.y > 0.5 ? 0 : lerp(walk, bound, saturate(_StrideMode.z)));
+    float bucket = min(floor(zt * pairs), pairs - 1); // 0 = hindmost
+    float side   = p.x >= 0 ? 0 : 1;                  // 1 = left
+    float walk   = abs(pairs - 2) < 0.5 ? (1 - side) * 0.5 + bucket * 0.25 : fmod(bucket + side, 2) * 0.5;
+    float bound  = bucket * 0.35;
+    float offset = _StrideMode.y > 0.5 ? 0 : lerp(walk, bound, saturate(_StrideMode.z));
 
-    float a    = _Stride * sin(phase);
+    float swing, lift;
+    float duty = _StrideMode.w;
+    if (duty <= 0 || _StrideMode.y > 0.5)
+    {
+        // hoppers' legs kick back and trail in the air (the phase is set per jump, see ColonyGroup)
+        float ph = _StridePhase + offset * 6.2831853;
+        swing = sin(ph);
+        lift  = max(0, cos(ph));
+    }
+    else
+    {
+        float u = frac(_StridePhase / 6.2831853 + offset);
+        float air = 1 - duty;
+        if (u < air) { float w = u / air; swing = -cos(w * 3.14159265); lift = sin(w * 3.14159265); }
+        else         { swing = 1 - 2 * (u - air) / duty; lift = 0; }
+    }
+
+    float a    = _Stride * swing;
     float ease = smoothstep(0, leg * 0.25, below);  // the belly just under the hips barely moves
     float foot = saturate(below / leg);
     p.z += below * sin(a) * ease;
-    p.y += below * (1 - cos(a)) * ease + leg * 0.12 * max(0, cos(phase)) * foot * foot * (_Stride / 0.5);
+    p.y += below * (1 - cos(a)) * ease + leg * 0.14 * lift * foot * foot * (_Stride / 0.5);
 }
 
 // Snakes and eels for MapFeature.shader; needs _Undulate, _UndulatePhase, _UndulateBody and _Coil.

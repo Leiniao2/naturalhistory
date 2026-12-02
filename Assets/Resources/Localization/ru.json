@@ -25895,6 +25895,42 @@
   {
    "k": "You destroyed {0} of {1}",
    "v": "Вы уничтожили {0} игрока {1}"
+  },
+  {
+   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
+   "v": "Неподходящая местность: теряет {0}% HP при входе и каждый ход здесь"
+  },
+  {
+   "k": "Your {0} lost {1} HP on ground it isn't made for",
+   "v": "Ваш {0} потерял {1} HP на неподходящей местности"
+  },
+  {
+   "k": "Your {0} died on ground it isn't made for",
+   "v": "Ваш {0} погиб на неподходящей местности"
+  },
+  {
+   "k": "Rival discovered",
+   "v": "Обнаружен соперник"
+  },
+  {
+   "k": "First encounter with {0}",
+   "v": "Первая встреча с {0}"
+  },
+  {
+   "k": "Your animals meet {0}'s for the first time: {1} ({2}). A rival for the same land and food.",
+   "v": "Ваши животные впервые встречают животных {0}: {1} ({2}). Соперник за ту же землю и пищу."
+  },
+  {
+   "k": "{0}'s habitat center",
+   "v": "Центр ареала {0}"
+  },
+  {
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
+   "v": "Вы нашли {0}, центр ареала {1}. Он каждый ход приносит им EP; ваше животное, вошедшее на него, его уничтожит."
+  },
+  {
+   "k": "no food",
+   "v": "нет пищи"
   }
  ]
 }

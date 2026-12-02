@@ -75,9 +75,11 @@ namespace NaturalHistory.World
 
         // The blow: the attacker's attack / the defender's defense × the attacker's era factor
         // (CombatStats.Era: HP grows with the era too, so equals need as many blows in every period,
-        // and a later species hits an earlier one all the harder)
+        // and a later species hits an earlier one all the harder), harder with its player's realm
+        // abilities (RealmAbilities.AttackBoost)
         public static float Damage(ColonyGroup from, ColonyGroup to) =>
-            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * SizeRatio(from, to) * Difficulty(from, to);
+            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * SizeRatio(from, to) * Difficulty(from, to)
+            * (1f + RealmAbilities.AttackBoost(from, to));
 
         // What the attacker takes back: the defender's defense / the attacker's attack × the defender's
         // era factor, so a strong attack on a weak defender costs little and a feeble one on a
@@ -298,7 +300,7 @@ namespace NaturalHistory.World
         }
 
         // Another group of g's side (of its species, for wild ones) on or next to `at`, other than `except`
-        private static bool FriendNear(ColonyGroup g, HexCell at, ColonyGroup except)
+        internal static bool FriendNear(ColonyGroup g, HexCell at, ColonyGroup except)
         {
             var colonies = SpeciesColonies.Instance;
             var grid = HexGrid.Instance;
@@ -366,8 +368,16 @@ namespace NaturalHistory.World
             if (shown) Reported?.Invoke(message, cell);
         }
 
+        // A loss outside a fight (unsuited ground, TerrainStress), for the toast if it is the human's animal
+        public static void ReportFor(ColonyGroup g, string message)
+        {
+            if (g?.Owner != null && g.Owner.IsHuman) Report(message, g.Cell);
+            else Fought?.Invoke();
+        }
+
         private static void Destroy(ColonyGroup g)
         {
+            RealmAbilities.WipedOut(g); // its player's realm may make something of it
             EvolutionManager.Instance?.RemoveCopy(g);
             SpeciesColonies.Instance?.DespawnColony(g);
             TerritoryManager.Instance?.Refresh();
@@ -438,14 +448,17 @@ namespace NaturalHistory.World
                 if (g == null) continue;
                 bool fed = !Diets.Starving(g), poisoned = g.PoisonTurns > 0;
                 g.BeginTurn(fed);
+                float unsuited = TerrainStress.LossOf(g, g.Cell); // a turn on ground it isn't made for
+                if (unsuited > 0f && g.Hp > 0f) g.Hp -= unsuited;
                 if (g.Hp > 0f) continue;
                 var name = Loc.T(g.Definition.commonName);
                 var cell = g.Cell;
                 bool yours = g.Owner != null && g.Owner.IsHuman;
                 Destroy(g);
                 if (yours) Report(fed && poisoned ? Loc.F("Your {0} died of poison", name)
-                                                  : Loc.F("Your {0} starved: no food on its tile or next to it", name), cell);
-                else Debug.Log($"[Combat] A {g.Definition.commonName} starved");
+                                : fed && unsuited > 0f ? Loc.F("Your {0} died on ground it isn't made for", name)
+                                : Loc.F("Your {0} starved: no food on its tile or next to it", name), cell);
+                else Debug.Log($"[Combat] A {g.Definition.commonName} died ({(fed ? "poison or unsuited ground" : "starved")})");
             }
         }
     }

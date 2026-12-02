@@ -26251,6 +26251,42 @@
   {
    "k": "You destroyed {0} of {1}",
    "v": "{1}의 {0}을(를) 파괴했습니다"
+  },
+  {
+   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
+   "v": "맞지 않는 지형: 들어올 때와 머무는 매 턴 HP {0}% 감소"
+  },
+  {
+   "k": "Your {0} lost {1} HP on ground it isn't made for",
+   "v": "나의 {0}이(가) 맞지 않는 지형에서 HP {1}을(를) 잃었습니다"
+  },
+  {
+   "k": "Your {0} died on ground it isn't made for",
+   "v": "나의 {0}이(가) 맞지 않는 지형에서 죽었습니다"
+  },
+  {
+   "k": "Rival discovered",
+   "v": "경쟁자 발견"
+  },
+  {
+   "k": "First encounter with {0}",
+   "v": "{0}과(와)의 첫 만남"
+  },
+  {
+   "k": "Your animals meet {0}'s for the first time: {1} ({2}). A rival for the same land and food.",
+   "v": "당신의 동물이 처음으로 {0}의 동물을 만났다: {1}({2}). 같은 땅과 먹이를 두고 다툴 경쟁자다."
+  },
+  {
+   "k": "{0}'s habitat center",
+   "v": "{0}의 서식지 중심"
+  },
+  {
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
+   "v": "{1}의 서식지 중심 {0}을(를) 찾았다. 매 턴 상대에게 EP를 준다. 당신의 동물이 그 위로 걸어가면 파괴된다."
+  },
+  {
+   "k": "no food",
+   "v": "먹이 없음"
   }
  ]
 }

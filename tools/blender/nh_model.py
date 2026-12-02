@@ -300,6 +300,107 @@ def flat_panel(outline, thickness=0.01):
     return bm
 
 
+# ---------------------------------------------------------------- jaws
+#
+# A mouth that opens on the map (the game's shader, ApplyJaw in MapFeatureFlap.cginc, swings the
+# lower jaw down about its hinge while the animal bites, calls or chews). Three steps, given the
+# jaw's hinge (the corner of the mouth, at the back of the gape), the tip of the mouth (front of
+# the gape, on the lip line) and the half-width of the jaws:
+#   cut_mouth(fused, ...)     on the fused body: slits it open along the gape, so the jaws part
+#   mouth_inside(mb, ...)     adds a dark mouth inside the head (seen once the jaws part) and a tongue
+#   mark_jaw(obj, ...)        on the finished object: marks the lower jaw and everything on it
+#                             (teeth, tusks, the tongue), and where its hinge is
+# The marks: vertex colour alpha = 1 - weight / 2 (weight 0..1, how much of the jaw's swing a
+# vertex takes; 1 = none, so other models are untouched, and the tree crowns' alpha < 0.02 stays
+# distinct), and the first UV map = the hinge as a fraction of the mesh's bounds (forward, up),
+# so the game needs no readable mesh and no units.
+
+def _gape(hinge, tip):
+    hinge, tip = Vector(hinge), Vector(tip)
+    d = tip - hinge
+    length = max(d.length, 1e-6)
+    d /= length
+    up = Vector((0.0, d.z, -d.y))  # across the gape, upward (the jaws open in the y-z plane)
+    if up.z < 0:
+        up = -up
+    return hinge, d, up, length
+
+
+def cut_mouth(fused, hinge, tip, half_width, corner=0.18, reach=1.6):
+    """Slits the fused body (a bmesh) open along the gape, from `corner` of the way along it to
+    the tip and round the front, so the lower jaw can drop. The back of the gape stays joined.
+    reach: how far past the tip (in gape lengths) the slit goes; 1 for a hooked beak, whose hook
+    belongs to the upper jaw."""
+    h, d, up, length = _gape(hinge, tip)
+    faces = []
+    for f in fused.faces:
+        c = f.calc_center_median() - h
+        along = c.dot(d) / length
+        if along > corner * 0.5 and abs(c.x) < half_width * 1.6 and abs(c.dot(up)) < length * 0.6 and along < reach:
+            faces.append(f)
+    if not faces:
+        return
+    edges = list({e for f in faces for e in f.edges})
+    verts = list({v for f in faces for v in f.verts})
+    res = bmesh.ops.bisect_plane(fused, geom=faces + edges + verts, plane_co=h, plane_no=up, dist=1e-5)
+    cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)
+           and all((v.co - h).dot(d) / length > corner for v in e.verts)]
+    if cut:
+        bmesh.ops.split_edges(fused, edges=cut)
+    fused.normal_update()
+
+
+def mouth_inside(mb, hinge, tip, half_width, gape=None, color=(0.32, 0.10, 0.10), tongue=(0.62, 0.30, 0.30)):
+    """The inside of the mouth: a dark lining just inside the jaws, and a tongue on the floor
+    (both hidden while the mouth is shut). gape: half-height of the lining."""
+    h, d, up, length = _gape(hinge, tip)
+    gape = gape if gape is not None else half_width * 0.45
+    mid = h + d * length * 0.5
+    rot = Matrix((d.cross(up), d, up)).transposed()  # columns: across, along, up
+    mb.add(ellipsoid(tuple(mid), (half_width * 0.72, length * 0.52, gape), subdivisions=2, rotation=rot), color)
+    t = h + d * length * 0.45 - up * gape * 0.45
+    mb.add(ellipsoid(tuple(t), (half_width * 0.45, length * 0.38, gape * 0.35), subdivisions=2, rotation=rot), tongue)
+
+
+def mark_jaw(obj, hinge, tip, half_width, depth=None, corner=0.18, reach=1.8):
+    """Marks the lower jaw on the finished object: everything below the gape and ahead of the
+    hinge, out to the jaws' sides, fading in from the hinge and out below the jaw's depth (so the
+    throat stretches rather than tears). depth: how far below the gape the jaw reaches; reach: how
+    far forward (in gape lengths) the lower jaw goes (1 under a hooked beak)."""
+    h, d, up, length = _gape(hinge, tip)
+    depth = depth if depth is not None else length * 0.45
+    mesh = obj.data
+    col = mesh.color_attributes.get("Col")
+    weights = []
+    for v in mesh.vertices:
+        c = v.co - h
+        along = c.dot(d) / length
+        below = -c.dot(up)
+        if below < -length * 0.02 or abs(c.x) > half_width * 1.7 or along < -0.15 or along > reach + 0.1:
+            weights.append(0.0)
+            continue
+        w = smoothstep(-0.1, corner + 0.12, along)
+        w *= 1.0 - smoothstep(depth * 0.75, depth * 1.25, below)
+        w *= 1.0 - smoothstep(half_width * 1.3, half_width * 1.7, abs(c.x))
+        w *= 1.0 - smoothstep(reach, reach + 0.1, along)
+        weights.append(w)
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            w = weights[mesh.loops[li].vertex_index]
+            if w > 0.004:
+                r, g, b, _a = col.data[li].color
+                col.data[li].color = (r, g, b, 1.0 - 0.5 * w)
+    xs = [v.co for v in mesh.vertices]
+    fwd = [-p.y for p in xs]
+    zs = [p.z for p in xs]
+    hf = (-h.y - min(fwd)) / max(max(fwd) - min(fwd), 1e-6)
+    hu = (h.z - min(zs)) / max(max(zs) - min(zs), 1e-6)
+    uv = mesh.uv_layers.new(name="Jaw")
+    for loop_uv in uv.data:
+        loop_uv.uv = (hf, hu)
+    print(f"{obj.name}: jaw hinge at {hf:.2f} forward, {hu:.2f} up; {sum(1 for w in weights if w > 0.004)} vertices on the jaw")
+
+
 def ground_to_zero(obj):
     """Shift the mesh so its lowest vertex sits at z = 0 (pivot on the ground)."""
     zmin = min(v.co.z for v in obj.data.vertices)
@@ -333,9 +434,10 @@ def _engine():
 
 
 def render_preview(obj, path, background=(0.03, 0.12, 0.16), ground=None,
-                   views=((35, 25), (-90, 8)), size=800):
+                   views=((35, 25), (-90, 8)), size=800, focus=None):
     """Renders `obj` from each (azimuth°, elevation°) view to path_<i>.png.
-    ground: optional rgb for a floor plane at z = 0. Azimuth 0 looks at the model's front (-Y)."""
+    ground: optional rgb for a floor plane at z = 0. Azimuth 0 looks at the model's front (-Y).
+    focus: optional (centre, radius) to frame instead of the whole object (a close-up)."""
     scene = bpy.context.scene
     scene.render.engine = _engine()
     scene.render.resolution_x = scene.render.resolution_y = size
@@ -361,6 +463,8 @@ def render_preview(obj, path, background=(0.03, 0.12, 0.16), ground=None,
     corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
     center = sum(corners, Vector()) / 8
     radius = max((c - center).length for c in corners)
+    if focus is not None:
+        center, radius = Vector(focus[0]), focus[1]
     cam = bpy.data.cameras.new("Cam")
     cam.lens = 50
     co = bpy.data.objects.new("Cam", cam)
@@ -377,11 +481,58 @@ def render_preview(obj, path, background=(0.03, 0.12, 0.16), ground=None,
         bpy.ops.render.render(write_still=True)
 
 
+def jaw_hinge(obj):
+    """The marked jaw's hinge (mark_jaw) as a point on the object, or None."""
+    mesh = obj.data
+    uv = mesh.uv_layers.get("Jaw")
+    if uv is None:
+        return None
+    vs = [v.co for v in mesh.vertices]
+    fwd = [-p.y for p in vs]
+    zs = [p.z for p in vs]
+    hf, hu = uv.data[0].uv
+    return Vector((0.0, -(min(fwd) + hf * (max(fwd) - min(fwd))), min(zs) + hu * (max(zs) - min(zs))))
+
+
+def open_jaw_preview(obj, angle):
+    """Swings the marked lower jaw (mark_jaw) open by `angle` radians the way the game's shader
+    does (ApplyJaw), for checking a model's mouth in a preview. Changes the object: export first."""
+    mesh = obj.data
+    col = mesh.color_attributes.get("Col")
+    uv = mesh.uv_layers.get("Jaw")
+    if col is None or uv is None:
+        return
+    vs = [v.co for v in mesh.vertices]
+    fwd = [-p.y for p in vs]
+    zs = [p.z for p in vs]
+    hf, hu = uv.data[0].uv
+    hF = min(fwd) + hf * (max(fwd) - min(fwd))
+    hz = min(zs) + hu * (max(zs) - min(zs))
+    weight = {}
+    for li, loop in enumerate(mesh.loops):
+        a = col.data[li].color[3]
+        if 0.45 < a < 0.995:
+            weight[loop.vertex_index] = (1.0 - a) * 2.0
+    for i, w in weight.items():
+        v = mesh.vertices[i]
+        f, u = -v.co.y - hF, v.co.z - hz
+        c, s_ = math.cos(angle * w), math.sin(angle * w)
+        v.co.y = -(hF + f * c + u * s_)
+        v.co.z = hz - f * s_ + u * c
+
+
 def run(build, name, **preview):
-    """Factory-reset, build() -> obj, export, and optionally render (--render out.png)."""
+    """Factory-reset, build() -> obj, export, and optionally render (--render out.png; with
+    --open <radians> the jaw is shown open, after the export)."""
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()
     export_fbx(obj, name)
+    if "--open" in argv:
+        open_jaw_preview(obj, float(argv[argv.index("--open") + 1]))
+    if "--head" in argv and jaw_hinge(obj) is not None:  # a close-up of the mouth
+        size = max(obj.dimensions)
+        preview = dict(preview, focus=(jaw_hinge(obj) + Vector((0, -size * 0.06, 0)), size * 0.12),
+                       views=((-90, 5), (-40, 15)))
     if "--render" in argv:
         render_preview(obj, argv[argv.index("--render") + 1], **preview)

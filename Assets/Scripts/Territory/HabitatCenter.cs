@@ -10,7 +10,7 @@ namespace NaturalHistory.Territory
     {
         public Player Owner { get; }
         public HexCell Cell { get; }
-        public IReadOnlyList<HexCell> Core { get; } // Cell and its neighbours
+        public IReadOnlyList<HexCell> Core { get; } // Cell and its neighbours (two rings with vast_heartland, TerritoryManager)
         public string Name { get; }
 
         public HabitatCenter(Player owner, HexCell cell, IReadOnlyList<HexCell> core, string name)

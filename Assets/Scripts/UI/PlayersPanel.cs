@@ -18,7 +18,7 @@ namespace NaturalHistory.UI
     {
         private readonly VisualElement bar, factionOverlay, factionBand, factionAnimals, setupOverlay, setupList, setupYou;
         private readonly ScrollView setupRealms;
-        private readonly Label factionTitle, factionSubtitle, factionDescription, realmDescription, realmAnimals;
+        private readonly Label factionTitle, factionSubtitle, factionDescription, realmDescription, realmAbilities, realmAnimals;
         private readonly IntegerField setupCount; // competitors; typed or stepped with − / +
         private List<PlayerSetup> draft = new();
         private readonly StarterPicker starters;
@@ -71,6 +71,7 @@ namespace NaturalHistory.UI
             setupRealms        = root.Q<ScrollView>("setup-realms");
             setupYou           = root.Q("setup-you");
             realmDescription   = root.Q<Label>("setup-realm-description");
+            realmAbilities     = root.Q<Label>("setup-realm-abilities");
             realmAnimals       = root.Q<Label>("setup-realm-animals");
             starters           = new StarterPicker(root, () => draft.Count > 0 ? draft[0] : null);
 
@@ -129,6 +130,20 @@ namespace NaturalHistory.UI
             factionDescription.text = Loc.T(faction?.description ?? "");
 
             factionAnimals.Clear();
+            if (faction?.abilities != null)
+                foreach (var ability in faction.abilities)
+                {
+                    var row = new VisualElement().WithClass("animal-row").WithClass("active");
+                    var header = new VisualElement().WithClass("animal-header");
+                    header.Add(new Label(Loc.T(ability.name)).WithClass("animal-name"));
+                    header.Add(new Label(Loc.T("Realm ability")).WithClass("animal-status"));
+                    row.Add(header);
+                    row.Add(new Label(Loc.T(ability.description)).WithClass("animal-description"));
+                    // the heir's pick, from this map's seed (World.RealmAbilities.Inherited)
+                    var heir = ability.id == World.RealmAbilities.Heir ? World.RealmAbilities.Inherited(player) : null;
+                    if (heir != null) row.Add(new Label(Loc.F("Inherited: {0} ({1})", Loc.T(heir.name), Loc.T(heir.description))).WithClass("animal-description"));
+                    factionAnimals.Add(row);
+                }
             if (faction != null)
             {
                 foreach (var animal in faction.iconicAnimals.OrderBy(a => AgeOrder(a.age)))
@@ -279,6 +294,8 @@ namespace NaturalHistory.UI
 
             var mine = GameDataLoader.GetFaction(you.faction);
             realmDescription.text = mine == null ? "" : $"{Loc.T(mine.displayName)}\n{Loc.T(mine.description)}";
+            if (realmAbilities != null) realmAbilities.text = mine?.abilities == null || mine.abilities.Count == 0 ? "" :
+                Loc.T("Realm abilities:") + "\n" + string.Join("\n", mine.abilities.Select(a => $"• {Loc.T(a.name)}: {Loc.T(a.description)}"));
             realmAnimals.text = mine == null || mine.iconicAnimals.Count == 0 ? "" :
                 Loc.F("Iconic animals: {0}", string.Join(", ", mine.iconicAnimals.OrderBy(x => AgeOrder(x.age))
                     .Select(x => $"{Loc.T(x.name)} ({Loc.T(GameDataLoader.GetAge(x.age)?.displayName ?? x.age)})")));

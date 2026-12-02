@@ -18,8 +18,9 @@ namespace NaturalHistory.World
     //    a turn). Like the base stats they grow with the era factor of the species
     //    (CombatStats.Era), so an item is worth the same share of a later species' strength.
     // Only players' groups get them (the items are a player's, EvolutionManager.TraitsOf); wild
-    // groups fight with their base stats. Version changes whenever items may have changed, and
-    // ColonyGroup.Stats works its bonus out again then.
+    // groups fight with their base stats. A group's effects also hold its player's realm abilities
+    // where it stands (RealmAbilities.For), to the same caps. Version changes whenever items may
+    // have changed, and ColonyGroup.Stats works its bonus out again then.
     public static class TraitBonuses
     {
         public static int Version { get; private set; }
@@ -34,13 +35,26 @@ namespace NaturalHistory.World
         private const float MaxHeal = 0.3f, MaxFieldHeal = 0.15f, MaxResist = 0.8f, MaxGuard = 0.5f,
                             MaxCounterBoost = 1f, MaxKillHeal = 0.5f, MaxKillEp = 1f, MaxBreedDiscount = 0.75f,
                             MaxEvolveDiscount = 0.5f;
+        public const float MaxAttackBoost = 0.5f;
         private const int MaxBreedCooldown = 2, MaxVision = 2;
 
         // What `owner`'s items of `def` do for its groups (all off for wild groups)
         public static TraitEffects Effects(SpeciesDefinition def, Players.Player owner) =>
             def == null || owner == null ? None : Effects(def, owner.Index);
 
-        public static TraitEffects Effects(ColonyGroup g) => g == null ? None : Effects(g.Definition, g.Owner);
+        // A group's: its species' items, and its player's realm abilities on its tile (RealmAbilities.For)
+        public static TraitEffects Effects(ColonyGroup g)
+        {
+            if (g == null) return None;
+            var items = Effects(g.Definition, g.Owner);
+            var realm = RealmAbilities.For(g);
+            if (realm == null) return items;
+            var sum = new TraitEffects();
+            Add(sum, items);
+            Add(sum, realm);
+            Cap(sum);
+            return sum;
+        }
 
         // player: the player's index (-1: the human's)
         public static TraitEffects Effects(SpeciesDefinition def, int player)
@@ -58,6 +72,13 @@ namespace NaturalHistory.World
                 foreach (var id in traits.functions) Add(sum, progression.Morphology.Get(id)?.effects);
                 foreach (var id in traits.behaviors) Add(sum, progression.Ethology.Get(id)?.effects);
             }
+            Cap(sum);
+            effectCache[key] = (Version, sum);
+            return sum;
+        }
+
+        private static void Cap(TraitEffects sum)
+        {
             sum.heal           = Mathf.Min(sum.heal, MaxHeal);
             sum.fieldHeal      = Mathf.Min(sum.fieldHeal, MaxFieldHeal);
             sum.poisonResist   = Mathf.Min(sum.poisonResist, MaxResist);
@@ -74,17 +95,19 @@ namespace NaturalHistory.World
             sum.evolveDiscount = Mathf.Min(sum.evolveDiscount, MaxEvolveDiscount);
             sum.breedCooldown  = Mathf.Min(sum.breedCooldown, MaxBreedCooldown);
             sum.vision         = Mathf.Min(sum.vision, MaxVision);
-            effectCache[key] = (Version, sum);
-            return sum;
+            sum.attackBoost    = Mathf.Min(sum.attackBoost, MaxAttackBoost);
         }
 
         // An EP price for `player`'s `def` after its evolution discount
         public static int Discounted(int cost, SpeciesDefinition def, int player = -1)
         {
             if (cost <= 0 || def == null) return cost;
-            float off = Effects(def, player).evolveDiscount;
-            return off <= 0f ? cost : Mathf.Max(1, Mathf.RoundToInt(cost * (1f - off)));
+            return Discounted(cost, Effects(def, player).evolveDiscount);
         }
+
+        // A price `off` (a share) less
+        public static int Discounted(int cost, float off) =>
+            cost <= 0 || off <= 0f ? cost : Mathf.Max(1, Mathf.RoundToInt(cost * (1f - off)));
 
         // EP a turn the player's species give (TraitEffects.income), grown with the periods like the prices
         public static int Income(int player, IEnumerable<string> species)
@@ -104,7 +127,7 @@ namespace NaturalHistory.World
             sum.counterResist += e.counterResist; sum.counterBoost += e.counterBoost;
             sum.killHeal += e.killHeal; sum.killEp += e.killEp;
             sum.breedDiscount += e.breedDiscount; sum.evolveDiscount += e.evolveDiscount;
-            sum.breedCooldown += e.breedCooldown; sum.vision += e.vision; sum.income += e.income;
+            sum.breedCooldown += e.breedCooldown; sum.vision += e.vision; sum.income += e.income; sum.attackBoost += e.attackBoost;
             sum.freeHunt |= e.freeHunt; sum.freeBreed |= e.freeBreed;
             sum.holdImmune |= e.holdImmune; sum.swallowImmune |= e.swallowImmune; sum.ambushImmune |= e.ambushImmune;
         }
@@ -189,7 +212,9 @@ namespace NaturalHistory.World
             sum.attack += b.attack; sum.defense += b.defense; sum.hp += b.hp; sum.moves += b.moves;
         }
 
-        // Items change when one is acquired, a copy evolves (granted items) or a game is loaded
+        // Items change when one is acquired, a copy evolves (granted items) or a game is loaded; a
+        // new date may change a realm ability's stats (RealmAbilities.RelictShare)
+        private static AgeManager hookedAges;
         private static void Hook()
         {
             var progression = ProgressionManager.Instance;
@@ -204,6 +229,13 @@ namespace NaturalHistory.World
             {
                 if (evolution != null) evolution.Changed += () => Version++;
                 hookedEvolution = evolution;
+                Version++;
+            }
+            var ages = AgeManager.Instance;
+            if (ages != hookedAges)
+            {
+                if (ages != null) ages.TimeChanged += () => Version++;
+                hookedAges = ages;
                 Version++;
             }
         }

@@ -26,6 +26,7 @@ namespace NaturalHistory.World
         private static readonly Color FarColor     = new(0.78f, 0.88f, 1f, 0.9f);   // beyond this turn
         private static readonly Color TurnEndColor = new(1f, 0.82f, 0.3f, 1f);     // where a turn ends
         private static readonly Color PlaceColor   = new(0.32f, 0.62f, 1f, 0.95f);  // a tile on offer
+        private static readonly Color HurtColor    = new(1f, 0.55f, 0.35f, 1f);     // the way costs HP (TerrainStress)
         private const float Lift = 0.04f; // above the tile surface
 
         private MoveRange range;
@@ -154,7 +155,7 @@ namespace NaturalHistory.World
             if (cam == null) return;
 
             var cell = MapCovered != null && MapCovered() ? null
-                     : Physics.Raycast(cam.ScreenPointToRay(Input.mousePosition), out var hit) ? hit.collider.GetComponent<HexCell>() : null;
+                     : CellSelector.Pick(cam.ScreenPointToRay(Input.mousePosition)); // on the cloud deck in the sky view
             if (cell == range.Group.Cell) cell = null;
             bool moved = !Mathf.Approximately(builtAtX, range.Group.Cell.transform.position.x);
             if (cell != hovered || moved) { hovered = cell; Refresh(); }
@@ -349,16 +350,21 @@ namespace NaturalHistory.World
             pathMesh.SetVertices(v); pathMesh.SetColors(c); pathMesh.SetTriangles(t, 0);
             pathMesh.RecalculateBounds();
 
-            ShowBadge(pts[^1], 1, attack ? new Color(1f, 0.75f, 0.7f) : Color.white); // within reach: this turn
+            // within reach: this turn, and the HP unsuited ground on the way costs (TerrainStress)
+            int hurt = Mathf.RoundToInt(range.HurtTo(attack ? from : target));
+            // and whether it goes hungry there (no food on the tile or next to it, Diets)
+            bool hungry = !attack && !range.Group.CanLiveAt(target);
+            var text = (hurt > 0 ? $"1  −{hurt} HP" : "1") + (hungry ? "  " + Core.Loc.T("no food") : "");
+            ShowBadge(pts[^1], text, hurt > 0 || hungry ? HurtColor : attack ? new Color(1f, 0.75f, 0.7f) : Color.white);
         }
 
-        // The number of turns over the end of the path
-        private void ShowBadge(Vector3 at, int turns, Color color)
+        // The number of turns over the end of the path (and the HP lost on the way)
+        private void ShowBadge(Vector3 at, string text, Color color)
         {
             badge.gameObject.SetActive(true);
             badge.position = at + Vector3.up * radius * 0.45f;
             badge.localScale = Vector3.one * radius * 0.24f;
-            label.text = turns.ToString();
+            label.text = text;
             label.color = color;
         }
 
@@ -397,7 +403,9 @@ namespace NaturalHistory.World
             }
             pathMesh.SetVertices(v); pathMesh.SetColors(c); pathMesh.SetTriangles(t, 0);
             pathMesh.RecalculateBounds();
-            ShowBadge(pts[^1], turns, turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
+            int hurt = 0;
+            foreach (var cell in cells) hurt += Mathf.RoundToInt(TerrainStress.LossOf(range.Group, cell));
+            ShowBadge(pts[^1], hurt > 0 ? $"{turns}  −{hurt} HP" : turns.ToString(), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
         }
 
         // A ribbon along `pts`, with an arrowhead at the end unless `head` is false

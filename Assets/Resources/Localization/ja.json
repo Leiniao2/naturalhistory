@@ -26251,6 +26251,42 @@
   {
    "k": "You destroyed {0} of {1}",
    "v": "{1}の{0}を破壊しました"
+  },
+  {
+   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
+   "v": "不向きな地形：入るとき、またここにいる毎ターンHPを{0}%失う"
+  },
+  {
+   "k": "Your {0} lost {1} HP on ground it isn't made for",
+   "v": "あなたの{0}は不向きな地形で{1} HPを失った"
+  },
+  {
+   "k": "Your {0} died on ground it isn't made for",
+   "v": "あなたの{0}は不向きな地形で死んだ"
+  },
+  {
+   "k": "Rival discovered",
+   "v": "ライバル発見"
+  },
+  {
+   "k": "First encounter with {0}",
+   "v": "{0}との初遭遇"
+  },
+  {
+   "k": "Your animals meet {0}'s for the first time: {1} ({2}). A rival for the same land and food.",
+   "v": "あなたの動物が初めて{0}の動物に出会った：{1}（{2}）。同じ土地と食べ物を奪い合うライバルだ。"
+  },
+  {
+   "k": "{0}'s habitat center",
+   "v": "{0}の生息地の中心"
+  },
+  {
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
+   "v": "{1}の生息地の中心「{0}」を見つけた。毎ターン相手にEPをもたらす。あなたの動物が踏み込めば破壊できる。"
+  },
+  {
+   "k": "no food",
+   "v": "食べ物なし"
   }
  ]
 }

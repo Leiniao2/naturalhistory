@@ -144,9 +144,12 @@ namespace NaturalHistory.Evolution
             cost += PerGrant * ((link.grantFunctions?.Count ?? 0) + (link.grantBehaviors?.Count ?? 0));
             return EpCosts.Of(cost);
         }
-        // What evolving a copy along `link` costs its player: less with the species' items (TraitEffects.evolveDiscount)
+        // What evolving a copy along `link` costs its player: less with the species' items
+        // (TraitEffects.evolveDiscount) and, for a copy on the map, its player's realm abilities where it stands
         public static int EvolveCostFor(OwnedCopy copy, EvolutionLink link) =>
-            TraitBonuses.Discounted(EvolveCostOf(link), GameDataLoader.GetSpecies(link.from), copy != null ? copy.player : -1);
+            copy?.group != null && copy.species == link.from
+                ? TraitBonuses.Discounted(EvolveCostOf(link), TraitBonuses.Effects(copy.group).evolveDiscount)
+                : TraitBonuses.Discounted(EvolveCostOf(link), GameDataLoader.GetSpecies(link.from), copy != null ? copy.player : -1);
         // Only the human player has EP; other players' copies evolve without paying
         private static bool PaysEP(OwnedCopy copy) => copy == null || (Human != null && copy.player == Human.Index);
 
@@ -400,16 +403,20 @@ namespace NaturalHistory.Evolution
         public int TurnsUntilReproduce(OwnedCopy copy) =>
             copy == null ? 0 : Mathf.Max(copy.JustBorn ? 1 : 0, copy.lastBred + Abilities.ReproduceCooldown(copy.group, ReproduceCooldown) - CurrentTurn);
 
-        // The free neighbouring tiles the species can live on, the player's own territory first
+        // The free neighbouring tiles the species can live on, the player's own territory first; with
+        // the rafting realm ability (RealmAbilities.AcrossWater) also those across a water tile, after them
         public List<HexCell> ReproduceCells(OwnedCopy copy)
         {
             if (copy?.group == null || copy.group.Cell == null) return new List<HexCell>();
             var def = GameDataLoader.GetSpecies(copy.species);
             var territory = TerritoryManager.Instance;
-            return HexGrid.Instance.GetNeighbors(copy.group.Cell)
+            var cells = HexGrid.Instance.GetNeighbors(copy.group.Cell)
                 .Where(c => IsFree(def, c, copy.group.Owner))
                 .OrderByDescending(c => territory != null && territory.OwnerOf(c)?.Index == copy.player)
                 .ToList();
+            if (RealmAbilities.Share(copy.group.Owner, RealmAbilities.Rafting) > 0f)
+                cells.AddRange(RealmAbilities.AcrossWater(copy.group.Cell).Where(c => IsFree(def, c, copy.group.Owner)));
+            return cells;
         }
 
         public HexCell ReproduceCell(OwnedCopy copy) => ReproduceCells(copy).FirstOrDefault();
@@ -417,11 +424,14 @@ namespace NaturalHistory.Evolution
         public bool CanAffordReproduce(OwnedCopy copy) =>
             !(PaysEP(copy) || IsAi(copy)) || PointsFor(copy) >= ReproduceCostFor(copy);
 
-        // The species' items can make births cheaper (TraitEffects.breedDiscount): the share saved
-        // builds up over the births, so at 25% off every fourth one is free
+        // The species' items can make births cheaper (TraitEffects.breedDiscount), and so can its
+        // player's realm abilities where the copy stands: the share saved builds up over the births,
+        // so at 25% off every fourth one is free
         private readonly Dictionary<(int player, string species), float> breedSaved = new();
         private static TraitEffects BreedEffects(OwnedCopy copy) =>
-            copy == null ? new TraitEffects() : TraitBonuses.Effects(GameDataLoader.GetSpecies(copy.species), copy.player);
+            copy == null ? new TraitEffects()
+            : copy.group != null ? TraitBonuses.Effects(copy.group)
+            : TraitBonuses.Effects(GameDataLoader.GetSpecies(copy.species), copy.player);
 
         // Whether reproducing takes the copy no action (TraitEffects.freeBreed)
         public bool BreedsFree(OwnedCopy copy) => BreedEffects(copy).freeBreed;

@@ -25895,6 +25895,42 @@
   {
    "k": "You destroyed {0} of {1}",
    "v": "Hai distrutto {0} di {1}"
+  },
+  {
+   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
+   "v": "Terreno inadatto: perde il {0}% degli HP entrando e a ogni turno qui"
+  },
+  {
+   "k": "Your {0} lost {1} HP on ground it isn't made for",
+   "v": "Il tuo {0} ha perso {1} HP su un terreno inadatto"
+  },
+  {
+   "k": "Your {0} died on ground it isn't made for",
+   "v": "Il tuo {0} è morto su un terreno inadatto"
+  },
+  {
+   "k": "Rival discovered",
+   "v": "Rivale scoperto"
+  },
+  {
+   "k": "First encounter with {0}",
+   "v": "Primo incontro con {0}"
+  },
+  {
+   "k": "Your animals meet {0}'s for the first time: {1} ({2}). A rival for the same land and food.",
+   "v": "I tuoi animali incontrano per la prima volta quelli di {0}: {1} ({2}). Un rivale per la stessa terra e lo stesso cibo."
+  },
+  {
+   "k": "{0}'s habitat center",
+   "v": "Centro dell'habitat di {0}"
+  },
+  {
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
+   "v": "Hai trovato {0}, un centro dell'habitat di {1}. Gli frutta EP ogni turno; se un tuo animale ci entra, lo distrugge."
+  },
+  {
+   "k": "no food",
+   "v": "niente cibo"
   }
  ]
 }

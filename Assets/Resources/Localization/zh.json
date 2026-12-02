@@ -26375,6 +26375,506 @@
   {
    "k": "You destroyed {0} of {1}",
    "v": "你摧毁了{1}的{0}"
+  },
+  {
+   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
+   "v": "不适宜的地形：进入时及每回合停留损失{0}% HP"
+  },
+  {
+   "k": "Your {0} lost {1} HP on ground it isn't made for",
+   "v": "你的{0}在不适宜的地形上损失了{1} HP"
+  },
+  {
+   "k": "Your {0} died on ground it isn't made for",
+   "v": "你的{0}死在了不适宜的地形上"
+  },
+  {
+   "k": "Rival discovered",
+   "v": "发现对手"
+  },
+  {
+   "k": "First encounter with {0}",
+   "v": "首次遭遇{0}"
+  },
+  {
+   "k": "Your animals meet {0}'s for the first time: {1} ({2}). A rival for the same land and food.",
+   "v": "你的动物第一次遇到{0}的动物：{1}（{2}）。它们会和你争夺同一片土地和食物。"
+  },
+  {
+   "k": "{0}'s habitat center",
+   "v": "{0}的栖息地中心"
+  },
+  {
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
+   "v": "你发现了{0}，这是{1}的一个栖息地中心。它每回合为对方带来 EP；你的动物走上去就能摧毁它。"
+  },
+  {
+   "k": "Vast Eurasia",
+   "v": "欧亚之广"
+  },
+  {
+   "k": "Reproducing costs 15% less EP.",
+   "v": "繁殖消耗的 EP −15%。"
+  },
+  {
+   "k": "Mammoth Steppe",
+   "v": "猛犸草原"
+  },
+  {
+   "k": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
+   "v": "在均温低于 5 °C 的陆地：受到伤害 −15%，饥饿损失 −30%。"
+  },
+  {
+   "k": "Silk Road Corridor",
+   "v": "丝路廊道"
+  },
+  {
+   "k": "+1 EP a turn for every 10 tiles of territory (up to +3).",
+   "v": "领地每满 10 格，每回合 +1 EP（最多 +3）。"
+  },
+  {
+   "k": "Bone Wars",
+   "v": "骨头大战"
+  },
+  {
+   "k": "40% more EP for wiping out a foe.",
+   "v": "消灭敌群获得的 EP +40%。"
+  },
+  {
+   "k": "Great Plains",
+   "v": "大平原"
+  },
+  {
+   "k": "In plain, steppe and savanna climates: +10% attack, +1 vision.",
+   "v": "在平原、草原、稀树草原气候区：攻击 +10%，视野 +1。"
+  },
+  {
+   "k": "Great Lakes",
+   "v": "五大湖"
+  },
+  {
+   "k": "On lakes and their shores: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "在湖泊及湖岸：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
+  },
+  {
+   "k": "Humid Recovery",
+   "v": "湿热恢复"
+  },
+  {
+   "k": "Every group heals 5% HP each turn, even after acting.",
+   "v": "所有群体每回合回复 5% HP，行动过也有效。"
+  },
+  {
+   "k": "Rainforest Maze",
+   "v": "雨林迷宫"
+  },
+  {
+   "k": "In rainforest and wetland climates: 15% less damage taken, can't be ambushed.",
+   "v": "在雨林和湿地气候区：受到伤害 −15%，免疫伏击。"
+  },
+  {
+   "k": "Himalaya",
+   "v": "喜马拉雅"
+  },
+  {
+   "k": "On hills and mountains: 15% less damage taken.",
+   "v": "在丘陵和山地：受到伤害 −15%。"
+  },
+  {
+   "k": "Ancient Craton",
+   "v": "古老克拉通"
+  },
+  {
+   "k": "10% less damage taken in your territory.",
+   "v": "在自己领地内受到伤害 −10%。"
+  },
+  {
+   "k": "Savanna Herds",
+   "v": "萨凡纳兽群"
+  },
+  {
+   "k": "In savanna, steppe and desert climates, next to a friendly group: 15% less damage taken, +5% attack.",
+   "v": "在稀树草原、草原、沙漠气候区且有友方相邻时：受到伤害 −15%，攻击 +5%。"
+  },
+  {
+   "k": "Sahara Pump",
+   "v": "撒哈拉泵"
+  },
+  {
+   "k": "Where desert meets other climates: +10% attack.",
+   "v": "在沙漠与其他气候的交界处：攻击 +10%。"
+  },
+  {
+   "k": "Biodiversity Hotspot",
+   "v": "多样性热点"
+  },
+  {
+   "k": "Evolving costs 10% less EP.",
+   "v": "进化消耗的 EP −10%。"
+  },
+  {
+   "k": "Amazon Rivers",
+   "v": "亚马孙水系"
+  },
+  {
+   "k": "On tiles with a river: +10% attack, 10% less damage taken.",
+   "v": "在有河流的格：攻击 +10%，受到伤害 −10%。"
+  },
+  {
+   "k": "Garden of Species",
+   "v": "物种百花园"
+  },
+  {
+   "k": "3% less damage taken for every 3 species you have (up to 12%).",
+   "v": "每拥有 3 个物种，全体受到伤害 −3%（最多 −12%）。"
+  },
+  {
+   "k": "On shallow seabed, reproducing costs 15% less EP.",
+   "v": "在浅海床，繁殖消耗的 EP −15%。"
+  },
+  {
+   "k": "Ancient Poor Soils",
+   "v": "贫瘠古土"
+  },
+  {
+   "k": "30% less HP lost to hunger everywhere.",
+   "v": "任何地方的饥饿损失 −30%。"
+  },
+  {
+   "k": "Wallace Line",
+   "v": "华莱士线"
+  },
+  {
+   "k": "Other players' groups that enter your territory can't move again that turn.",
+   "v": "其他玩家的群体进入你的领地后，当回合不能再移动。"
+  },
+  {
+   "k": "Atoll",
+   "v": "环礁"
+  },
+  {
+   "k": "On shallow seabed next to land: 15% less damage taken.",
+   "v": "在靠近陆地的浅海床：受到伤害 −15%。"
+  },
+  {
+   "k": "A reproduced copy can be placed up to 2 tiles away, across one water tile.",
+   "v": "繁殖出的副本可以放在 2 格以内，可跨越 1 个水格。"
+  },
+  {
+   "k": "Island Radiation",
+   "v": "岛屿辐射"
+  },
+  {
+   "k": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
+   "v": "在不超过 12 格的小岛上，进化消耗的 EP −15%。"
+  },
+  {
+   "k": "Southern Ocean Upwelling",
+   "v": "南大洋上升流"
+  },
+  {
+   "k": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
+   "v": "在均温低于 12 °C 的水域：饥饿损失 −40%，休息时额外回复 10% 最大 HP。"
+  },
+  {
+   "k": "Ice Fortress",
+   "v": "冰盖要塞"
+  },
+  {
+   "k": "On tiles averaging below 0 °C: 25% less damage taken.",
+   "v": "在均温低于 0 °C 的格：受到伤害 −25%。"
+  },
+  {
+   "k": "Polar Night",
+   "v": "极夜蛰伏"
+  },
+  {
+   "k": "Groups that rest heal an extra 15% of their max HP.",
+   "v": "休整（不行动）的群体额外回复 15% 最大 HP。"
+  },
+  {
+   "k": "60% more EP for first contact with each rival realm.",
+   "v": "首次接触每个对手生物区获得的 EP +60%。"
+  },
+  {
+   "k": "Great Carbonate Bank",
+   "v": "大碳酸盐岩滩"
+  },
+  {
+   "k": "On shallow seabed: 15% less damage taken.",
+   "v": "在浅海床：受到伤害 −15%。"
+  },
+  {
+   "k": "On your habitat center's 7 core tiles: 25% less damage taken.",
+   "v": "在栖息地中心的 7 个核心格：受到伤害 −25%。"
+  },
+  {
+   "k": "Drifter",
+   "v": "漂移者"
+  },
+  {
+   "k": "+10 EP each time a new period begins.",
+   "v": "每进入一个新时期 +10 EP。"
+  },
+  {
+   "k": "Warm and Cold",
+   "v": "冷暖皆宜"
+  },
+  {
+   "k": "On tiles averaging below 10 °C or above 25 °C: 10% less damage taken.",
+   "v": "在均温低于 10 °C 或高于 25 °C 的格：受到伤害 −10%。"
+  },
+  {
+   "k": "Baltic Amber",
+   "v": "琥珀封存"
+  },
+  {
+   "k": "+5 EP whenever one of your groups is wiped out.",
+   "v": "你的群体每被消灭一个 +5 EP。"
+  },
+  {
+   "k": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "在深海床：受到伤害 −15%，休息时额外回复 10% 最大 HP。"
+  },
+  {
+   "k": "Opportunist",
+   "v": "趁虚而入"
+  },
+  {
+   "k": "+20% damage against targets below half HP.",
+   "v": "攻击 HP 低于一半的目标时伤害 +20%。"
+  },
+  {
+   "k": "Caledonian Mountains",
+   "v": "加里东造山"
+  },
+  {
+   "k": "On hills and mountains: +10% attack.",
+   "v": "在丘陵和山地：攻击 +10%。"
+  },
+  {
+   "k": "Cold Hunting Grounds",
+   "v": "寒带猎场"
+  },
+  {
+   "k": "On tiles averaging below 5 °C: +10% attack.",
+   "v": "在均温低于 5 °C 的格：攻击 +10%。"
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +10% attack, 10% less damage taken.",
+   "v": "在火山、地热、热液格及其相邻格：攻击 +10%，受到伤害 −10%。"
+  },
+  {
+   "k": "Extinction Survivors",
+   "v": "大灭绝幸存者"
+  },
+  {
+   "k": "Every group heals 50% HP when a new period begins.",
+   "v": "每进入一个新时期，所有群体回复 50% HP。"
+  },
+  {
+   "k": "Evolving costs 12% less EP.",
+   "v": "进化消耗的 EP −12%。"
+  },
+  {
+   "k": "Karst",
+   "v": "喀斯特"
+  },
+  {
+   "k": "Underground in caves and rock: 20% less damage taken, can't be ambushed.",
+   "v": "在地下的洞穴和岩层：受到伤害 −20%，免疫伏击。"
+  },
+  {
+   "k": "Terrane Assembly",
+   "v": "地块拼合"
+  },
+  {
+   "k": "+1 EP a turn for each other player whose territory borders yours (up to +2).",
+   "v": "每与一个其他玩家的领地接壤，每回合 +1 EP（最多 +2）。"
+  },
+  {
+   "k": "Continental Jigsaw",
+   "v": "大陆拼图"
+  },
+  {
+   "k": "10% less damage taken next to a friendly group.",
+   "v": "有友方群体相邻时受到伤害 −10%。"
+  },
+  {
+   "k": "Vast Heartland",
+   "v": "广阔腹地"
+  },
+  {
+   "k": "Your habitat center's core grows from 7 to 19 tiles.",
+   "v": "栖息地中心的核心从 7 格扩大到 19 格。"
+  },
+  {
+   "k": "Widespread Species",
+   "v": "广布物种"
+  },
+  {
+   "k": "A species with 4 or more of your groups gets +10% attack.",
+   "v": "同一物种的己方群体不少于 4 个时，该物种攻击 +10%。"
+  },
+  {
+   "k": "Old Red Sandstone",
+   "v": "老红砂岩"
+  },
+  {
+   "k": "In fresh water and on lake beds: +10% attack.",
+   "v": "在淡水和湖床：攻击 +10%。"
+  },
+  {
+   "k": "Landfall Pioneers",
+   "v": "登陆先锋"
+  },
+  {
+   "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn and the next.",
+   "v": "首次登陆的 EP 翻倍；从水中上岸的群体在当回合及下一回合受到伤害 −30%。"
+  },
+  {
+   "k": "Coal Swamps",
+   "v": "煤炭沼泽"
+  },
+  {
+   "k": "In wetland climates: 15% less damage taken, +5% attack.",
+   "v": "在湿地气候区：受到伤害 −15%，攻击 +5%。"
+  },
+  {
+   "k": "Recovery Pioneers",
+   "v": "复苏先锋"
+  },
+  {
+   "k": "For 3 turns after a new period begins, reproducing costs 40% less EP.",
+   "v": "进入新时期后的 3 回合内，繁殖消耗的 EP −40%。"
+  },
+  {
+   "k": "Megamonsoon Interior",
+   "v": "超级季风内陆"
+  },
+  {
+   "k": "In desert and dry climates: 40% less HP lost to hunger, 10% less damage taken.",
+   "v": "在沙漠和干旱气候区：饥饿损失 −40%，受到伤害 −10%。"
+  },
+  {
+   "k": "One Continent",
+   "v": "一统大陆"
+  },
+  {
+   "k": "On land: +10% attack.",
+   "v": "在陆地上：攻击 +10%。"
+  },
+  {
+   "k": "Heir",
+   "v": "继承者"
+  },
+  {
+   "k": "At the start, inherits one early ability of Laurentia, Baltica, Siberia or Avalonia at random, at 70% strength.",
+   "v": "开局时随机继承劳伦、波罗的、西伯利亚或阿瓦隆尼亚的一项早期能力，强度为 70%。"
+  },
+  {
+   "k": "Temperate Woodland",
+   "v": "温带林地"
+  },
+  {
+   "k": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "在均温 5–20 °C 的陆地：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
+  },
+  {
+   "k": "Northern Seasons",
+   "v": "北方季节"
+  },
+  {
+   "k": "On tiles averaging below 15 °C: 30% less HP lost to hunger.",
+   "v": "在均温低于 15 °C 的格：饥饿损失 −30%。"
+  },
+  {
+   "k": "Warm Seaway",
+   "v": "暖水海道"
+  },
+  {
+   "k": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "在均温 22 °C 及以上的海域：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
+  },
+  {
+   "k": "Seaway Crossroads",
+   "v": "海道交汇"
+  },
+  {
+   "k": "In salt water, evolving costs 10% less EP.",
+   "v": "在盐水中，进化消耗的 EP −10%。"
+  },
+  {
+   "k": "Mediterranean Remnant",
+   "v": "地中海遗存"
+  },
+  {
+   "k": "On coastal land: 10% less damage taken, resting heals an extra 10% of max HP.",
+   "v": "在沿海陆地：受到伤害 −10%，休息时额外回复 10% 最大 HP。"
+  },
+  {
+   "k": "World Ocean",
+   "v": "世界之洋"
+  },
+  {
+   "k": "+1 vision in salt water.",
+   "v": "在盐水中视野 +1。"
+  },
+  {
+   "k": "Open-Ocean Hunters",
+   "v": "远洋掠食者"
+  },
+  {
+   "k": "+10% attack in salt water.",
+   "v": "在盐水中攻击 +10%。"
+  },
+  {
+   "k": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
+   "v": "在热液、海山、地热和火山格：饥饿损失 −50%，休息时额外回复 15% 最大 HP。"
+  },
+  {
+   "k": "Fragment of Gondwana",
+   "v": "冈瓦纳碎片"
+  },
+  {
+   "k": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
+   "v": "5 格内没有其他玩家的群体时：受到伤害 −10%，繁殖间隔 −1 回合。"
+  },
+  {
+   "k": "Relict Ark",
+   "v": "孑遗方舟"
+  },
+  {
+   "k": "+4% attack, defense and HP for each period a species predates the current one (up to +20%).",
+   "v": "物种的起源时期每比当前早一个，攻击、防御、HP 各 +4%（最多 +20%）。"
+  },
+  {
+   "k": "Southern Alps",
+   "v": "南阿尔卑斯"
+  },
+  {
+   "k": "On hills and mountains: resting heals an extra 15% of max HP.",
+   "v": "在丘陵和山地：休息时额外回复 15% 最大 HP。"
+  },
+  {
+   "k": "Realm ability",
+   "v": "生物区能力"
+  },
+  {
+   "k": "Realm abilities:",
+   "v": "生物区能力："
+  },
+  {
+   "k": "no food",
+   "v": "无食物"
+  },
+  {
+   "k": "{0}: +{1} EP",
+   "v": "{0}：+{1} EP"
+  },
+  {
+   "k": "Inherited: {0} ({1})",
+   "v": "继承：{0}（{1}）"
   }
  ]
 }

@@ -63,7 +63,8 @@ namespace NaturalHistory.Progression
                 var territory = TerritoryManager.Instance;
                 int centers = territory == null ? 1 : territory.Centers.Count(c => c.Owner != null && c.Owner.IsHuman);
                 return Mathf.RoundToInt(pointsPerCenter * centers * GameOptions.IncomeShare * EpCosts.Factor) // fewer on harder difficulties
-                     + (EvolutionManager.Instance != null ? World.TraitBonuses.Income(-1, EvolutionManager.Instance.HumanSpecies) : 0); // items that earn EP
+                     + (EvolutionManager.Instance != null ? World.TraitBonuses.Income(-1, EvolutionManager.Instance.HumanSpecies) : 0) // items that earn EP
+                     + World.RealmAbilities.Income(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null); // and realm abilities
             }
         }
 
@@ -156,7 +157,8 @@ namespace NaturalHistory.Progression
                                             : Loc.F("Discovered {0} new species (+{1} EP)", found.Count, ep));
         }
 
-        // Milestones are kept with the discovered species, as "#met:<player>" and "#land", so a save keeps them
+        // Milestones are kept with the discovered species, as "#met:<player>" and "#land", so a save
+        // keeps them; realm abilities may make them worth more (RealmAbilities.ContactShare, LandfallShare)
         private void CheckMilestones(SpeciesColonies colonies, Players.Player human)
         {
             foreach (var g in colonies.Groups)
@@ -165,12 +167,16 @@ namespace NaturalHistory.Progression
                 if (g.Owner == human)
                 {
                     if (!g.Cell.Terrain.IsWater && discovered.Add("#land"))
-                        Reward(LandfallReward, "Your animals set foot on land (+{0} EP)");
+                        Reward(Mathf.RoundToInt(LandfallReward * World.RealmAbilities.LandfallShare(human)), "Your animals set foot on land (+{0} EP)");
                 }
                 else if (g.Owner != null && FogOfWar.IsVisible(g.Cell) && discovered.Add("#met:" + g.Owner.Index))
-                    Reward(ContactReward, "Met {1} (+{0} EP)", g.Owner.Name);
+                    Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} (+{0} EP)", g.Owner.Name);
             }
         }
+
+        // A milestone of another kind (the AI players', World/RealmAbilities), kept the same way:
+        // true the first time `key` comes
+        public bool FirstTime(string key) => discovered.Add(key);
 
         private void Reward(int baseEp, string message, string who = null)
         {
@@ -243,6 +249,14 @@ namespace NaturalHistory.Progression
             if (amount == 0) return;
             EvolutionPoints += amount;
             Changed?.Invoke();
+        }
+
+        // Points earned with a toast saying what for (a realm ability, World/RealmAbilities)
+        public void Grant(int amount, string message)
+        {
+            if (amount <= 0) return;
+            AddPoints(amount);
+            Earned?.Invoke(message);
         }
 
         // discovered: the species seen so far (null: none, a new game or an older save)

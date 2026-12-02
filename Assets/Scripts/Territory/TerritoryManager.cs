@@ -15,7 +15,8 @@ namespace NaturalHistory.Territory
     //
     //   - A center is founded on every player's start hex and is named after a park or landmark of
     //     the player's faction that matches its surroundings (HabitatNames).
-    //   - Its 7 hexes (the center and its neighbours) always belong to the player.
+    //   - Its 7 hexes (the center and its neighbours) always belong to the player (19 with the
+    //     vast_heartland realm ability).
     //   - Every colony of the player's claims the hex it stands on and its 6 neighbours, except hexes
     //     another player holds and hexes where a wild (unowned) colony lives. Territory follows the
     //     colonies: hexes no colony (or center) holds any more fall back to unclaimed, so a colony
@@ -137,7 +138,7 @@ namespace NaturalHistory.Territory
                         centerNames[cell] = name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", player.Name));
                         taken.Add(name);
                     }
-                    centers.Add(new HabitatCenter(player, cell, core, name));
+                    centers.Add(new HabitatCenter(player, cell, Held(player, cell, core), name));
                     labels.Add(CreateLabel(cell, Loc.T(name), player.Primary));
                     // the start center has the player's ball or banner (PlayerManager); founded ones a banner
                     if (cell != start) labels.Add(PlayerMarker.Create(player, cell.transform, cell.transform.InverseTransformPoint(cell.SurfacePosition)).gameObject);
@@ -369,6 +370,19 @@ namespace NaturalHistory.Territory
             var core = new List<HexCell> { cell };
             core.AddRange(grid.GetNeighbors(cell));
             return core;
+        }
+
+        // The tiles a center always holds (HabitatCenter.Core): its core, or with the vast_heartland
+        // realm ability (RealmAbilities) the two rings around it, 19 tiles. Only the territory grows:
+        // a player's animals are still placed around a center on the 7.
+        private List<HexCell> Held(Player player, HexCell cell, List<HexCell> core)
+        {
+            if (RealmAbilities.Share(player, RealmAbilities.VastHeartland) <= 0f) return core;
+            var held = new List<HexCell>(core);
+            foreach (var c in core.Skip(1))
+                foreach (var n in grid.GetNeighbors(c))
+                    if (n != null && !held.Contains(n)) held.Add(n);
+            return held;
         }
 
         public HabitatCenter CenterAt(HexCell cell) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell);

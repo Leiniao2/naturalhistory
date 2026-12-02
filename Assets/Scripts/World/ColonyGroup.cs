@@ -100,6 +100,7 @@ namespace NaturalHistory.World
             public float runAmplitude;    // Run gait: stride at a full gallop; 0 = never gallops
             public float runBlend;        // 0 walking .. 1 galloping
             public int   legPairs;
+            public bool  sprawls;         // four-legged walkers with legs out to the sides (lizards, early synapsids): the trunk wags side to side
             public Vector3 lastPosition;
             public bool hasLastPosition;
 
@@ -134,6 +135,12 @@ namespace NaturalHistory.World
             public Color baseTint;
             public bool tintInit;
 
+            // Jaw (ColonyGroup.Jaw): a model with a marked lower jaw opens its mouth
+            public bool  hasJaw;
+            public float jawOpen;           // radians now
+            public int   jawCue;            // idle chewing or calling under way (JawCue), 0 = none
+            public float jawCueStart, nextJawCue;
+
             // Standing on sloped ground: smoothed tilt that lines the body up with the slope
             public Quaternion groundTilt = Quaternion.identity;
 
@@ -164,6 +171,7 @@ namespace NaturalHistory.World
             public float started;
             public float marchEnd;  // trip time when the last leg ends
             public bool struck, arrived;
+            public bool glide;      // a glider going down to a lower tile: airborne for the way (ColonyGroup.Flight)
         }
 
         public IReadOnlyList<Member> Members => members;
@@ -187,10 +195,13 @@ namespace NaturalHistory.World
         // Fliers fly lower than the peaks and would pass through them, so a mountain on the way
         // stops them where they are.
         // A burrower that has gone underground (Layer) can't get through solid bedrock either.
+        // Up in the sky a flier passes over any ground: water, land and summits alike
         public bool CanEnter(HexCell cell) =>
-            CanEnter(Definition, Style, cell) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
+            Layer == MapLayer.Sky ? cell?.Terrain != null
+            : CanEnter(Definition, Style, cell) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
 
-        // Whether a group of `def` moving in `style` can go onto `cell`
+        // Whether a group of `def` moving in `style` can go onto `cell`. Other terrain its habitats
+        // don't list it can enter, at a cost in HP (TerrainStress); mountains only mountain species.
         public static bool CanEnter(SpeciesDefinition def, ColonyStyle style, HexCell cell)
         {
             if (cell == null || cell.Terrain == null) return false;
@@ -203,12 +214,17 @@ namespace NaturalHistory.World
             {
                 ColonyStyle.Ground => !cell.Terrain.IsWater,
                 ColonyStyle.Swim or ColonyStyle.Float => cell.Terrain.IsWater,
-                // microbes drift in water, and on land live in the soil and damp ground their habitats list
-                ColonyStyle.Drift => cell.Terrain.IsWater || SpeciesColonies.FitsHabitat(def, cell),
+                // microbes drift in water, and those of the land live in the soil anywhere on it
+                // (ground they don't list at a cost in HP, TerrainStress)
+                ColonyStyle.Drift => cell.Terrain.IsWater || LivesOnLand(def),
                 ColonyStyle.Soar or ColonyStyle.Swarm => true,
                 _ => false,
             };
         }
+
+        // Whether `def` lists any land habitat (a microbe of the soil rather than only of the water)
+        private static bool LivesOnLand(SpeciesDefinition def) =>
+            def?.habitats != null && def.habitats.Exists(h => System.Enum.TryParse(h, out TerrainKind k) && k != TerrainKind.SaltWater && k != TerrainKind.FreshWater);
 
         // Whether a new group of `def` can be put on `cell`: its habitat, and somewhere it can move
         // (or, for colonies fixed in place, just its habitat). Every placement goes through this, so
@@ -228,10 +244,11 @@ namespace NaturalHistory.World
         public bool MoveTo(HexCell target) => MoveAlong(new[] { target });
 
         // Travels through a chain of tiles, each a neighbour of the one before it, without stopping
-        // in between. The group belongs to the last tile from the moment it sets out.
+        // in between. The group belongs to the last tile from the moment it sets out. Entering the
+        // territory of a player with wallace_line halts it for the turn (RealmAbilities.Halts).
         public bool MoveAlong(IReadOnlyList<HexCell> path)
         {
-            if (!CanMove || IsBusy || JustBorn || path == null || path.Count == 0 || !HasActions(path.Count)) return false;
+            if (!CanMove || IsBusy || JustBorn || Halted || path == null || path.Count == 0 || !HasActions(path.Count)) return false;
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight };
             var prev = Cell;
             var offset = Vector3.zero;
@@ -242,12 +259,21 @@ namespace NaturalHistory.World
                 points.Add(new Vector3(offset.x, next.SurfaceHeight, offset.z) + Spot);
                 prev = next;
             }
-            if (!CanLiveAt(prev)) return false; // passing through is fine, but it has to eat where it stops
+            // (it may stop where it finds no food: it goes hungry there, Diets)
+            float hurt = 0f; // ground it isn't made for costs HP on the way (TerrainStress); never its life
+            foreach (var next in path) hurt += TerrainStress.LossOf(this, next);
+            if (hurt >= Hp) return false;
             SpendActions(path.Count); // an action per tile
+            if (RealmAbilities.Halts(this, path)) Halt();
+            if (hurt > 0f)
+            {
+                Hp -= hurt;
+                Combat.ReportFor(this, Core.Loc.F("Your {0} lost {1} HP on ground it isn't made for", Core.Loc.T(Definition.commonName), UnityEngine.Mathf.RoundToInt(hurt)));
+            }
             tripFrom = Cell;
 
-            var t = new Trip { destination = prev };
-            t.legs.Add(MakeLeg(points, TravelSpeed()));
+            var t = new Trip { destination = prev, glide = GlidesDown(points[0].y, points[points.Count - 1].y) };
+            t.legs.Add(MakeLeg(points, t.glide ? GlideSpeed : TravelSpeed()));
             Begin(t);
             Cell = prev;
             return true;
@@ -438,6 +464,7 @@ namespace NaturalHistory.World
                 ApplyScale(m, scale);
                 if (Airborne > 0.5f && m.strideAmplitude > 0f) { m.block.SetFloat(StrideId, 0f); m.renderer.SetPropertyBlock(m.block); m.hasLastPosition = false; } // legs still in flight
                 else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) Locomote(m, dt, w);
+                if (m.hasJaw) Jaw(m, t, dt, w);
             }
         }
 
@@ -549,10 +576,12 @@ namespace NaturalHistory.World
             }
             else if (m.strideAmplitude > 0f)
             {
-                // one leg cycle per stride (each foot sweeps 2 · legLength · tan(amplitude) while
-                // planted); full stride from about one and a half leg lengths per second. Runners
-                // lengthen their stride into a gallop from about two leg lengths per second, so
-                // their legs cycle slower instead of pattering.
+                // one leg cycle per stride: each foot is planted for `duty` of the cycle, sweeping
+                // 2 · legLength · tan(amplitude) back as the body passes over it; full stride from
+                // about one and a half leg lengths per second. Walkers keep most feet down (four
+                // legs: three at a time); runners lengthen their stride into a gallop from about two
+                // leg lengths per second, so their legs cycle slower instead of pattering, and are
+                // airborne more.
                 float amplitude = m.strideAmplitude;
                 if (m.runAmplitude > 0f)
                 {
@@ -560,9 +589,10 @@ namespace NaturalHistory.World
                     float target = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.8f, 3.2f, legsPerSecond));
                     m.runBlend = Mathf.Lerp(m.runBlend, target, 1f - Mathf.Exp(-dt * 4f));
                     amplitude  = Mathf.Lerp(m.strideAmplitude, m.runAmplitude, m.runBlend);
-                    m.block.SetVector(StrideModeId, new Vector4(m.legPairs, 0f, m.runBlend, 0f));
                 }
-                float strideLength = 2f * m.legLength * Mathf.Tan(amplitude);
+                float duty = Mathf.Lerp(m.legPairs == 2 ? 0.75f : 0.6f, 0.4f, m.runBlend);
+                m.block.SetVector(StrideModeId, new Vector4(m.legPairs, 0f, m.runBlend, duty));
+                float strideLength = 2f * m.legLength * Mathf.Tan(amplitude) / duty;
                 m.stridePhase += v * dt / Mathf.Max(strideLength, 1e-4f) * Mathf.PI * 2f;
                 m.strideFactor = Mathf.Clamp01(m.gaitSpeed / Mathf.Max(m.legLength * 1.5f, 1e-4f));
                 m.block.SetFloat(StrideId, amplitude * m.strideFactor);
@@ -703,10 +733,12 @@ namespace NaturalHistory.World
                     switch (Gait)
                     {
                         case ColonyGait.Walk:
-                            // highest as the legs pass under the body
-                            lift  = Mathf.Abs(Mathf.Cos(step)) * 0.03f * k;
-                            roll  = Mathf.Sin(step) * 3f * k;
-                            pitch = Mathf.Sin(step * 2f) * 1.5f * k;
+                            // a gentle bob twice a cycle and a sway onto the planted side; low-slung
+                            // walkers swing the trunk from side to side with their steps instead
+                            lift  = Mathf.Abs(Mathf.Cos(step)) * 0.015f * k;
+                            roll  = Mathf.Sin(step) * (m.sprawls ? 1f : 2f) * k;
+                            pitch = Mathf.Sin(step * 2f) * 0.5f * k;
+                            if (m.sprawls) yaw = Mathf.Sin(step) * 7f * k;
                             break;
                         case ColonyGait.Hop:
                         {
@@ -883,7 +915,7 @@ namespace NaturalHistory.World
             float lift = 0f, roll = 0f, yaw = 0f;
             switch (Gait)
             {
-                case ColonyGait.Walk:    lift = Mathf.Abs(Mathf.Cos(step)) * 0.015f * k; roll = Mathf.Sin(step) * 2f * k; break;
+                case ColonyGait.Walk:    lift = Mathf.Abs(Mathf.Cos(step)) * 0.01f * k; roll = Mathf.Sin(step) * 1.5f * k; if (m.sprawls) yaw = Mathf.Sin(step) * 5f * k; break;
                 case ColonyGait.Hop:     if (!m.jumps) lift = Mathf.Abs(Mathf.Sin(step * 0.5f)) * 0.18f * k; break;
                 case ColonyGait.Slither: if (m.undulateAmplitude <= 0f) yaw = Mathf.Sin(step * 0.6f) * 14f; break;
             }

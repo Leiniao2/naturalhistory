@@ -11,8 +11,13 @@ using UnityEngine;
 namespace NaturalHistory.Progression
 {
     // Discoveries: the first time a new kind of ground (microbial mats, reefs, seamounts, vents,
-    // salt lakes…), a new plant or a new animal comes into the human player's sight, a card tells
-    // about it (UI/DiscoveryPanel) and brings a reward, picked at random among those that fit:
+    // salt lakes…), a notable plant or animal, or a rival comes into the human player's sight, a
+    // card tells about it (UI/DiscoveryPanel) and brings a reward. Not every new species is
+    // notable (Notable), or the later periods would bring a pile of rewards every turn: only the
+    // first of each kind (group) of plant or animal, the giants of each period and the rare
+    // colourful trees; the others become known quietly. Rivals: the first wild group ever met,
+    // the first animal of each rival player, and each rival's habitat centers. The reward is picked
+    // at random among those that fit:
     //  - EP (more for animals; grows with the periods, EpCosts)
     //  - a Function or Behavior the nearest of your species can acquire now, for free
     //  - your groups nearby healed to full HP
@@ -34,7 +39,7 @@ namespace NaturalHistory.Progression
         private const string FirstWildKey = "wild:first";
         private const float BaselineSeconds = 2f; // seen this soon after the game begins: known already
 
-        public enum Kind { Terrain, Plant, Animal }
+        public enum Kind { Terrain, Plant, Animal, Rival }
 
         public class Discovery
         {
@@ -110,9 +115,9 @@ namespace NaturalHistory.Progression
                 known.Add("under:" + cell.UnderFeature);
                 if (grid.ShowsStromatoliteFloor(cell)) known.Add("floor:stromatolites");
                 foreach (var p in cell.Plants.Concat(cell.UnderPlants))
-                    if (p != null) known.Add("plant:" + p.id);
+                    if (p != null) { known.Add("plant:" + p.id); known.Add("plants:" + p.group); }
                 foreach (var g in colonies.GroupsAt(cell))
-                    if (g?.Definition != null && g.Owner != human) known.Add("species:" + g.Definition.id);
+                    if (g?.Definition != null && g.Owner != human) { known.Add("species:" + g.Definition.id); known.Add("group:" + g.Definition.group); }
             }
         }
 
@@ -148,7 +153,9 @@ namespace NaturalHistory.Progression
         // What `mover` sees in `cells` that is new to you. What it can see depends on where it lives:
         // the surface's ground, landforms, plants and animals only from the surface or the sky, the
         // seabed's and underground's only from there (from the seabed you can't see a mesa on the
-        // shore); open water from both. If something is found in another layer than the one on view,
+        // shore); open water from both. Below sea level the seabed and the ground under land are
+        // apart: a water animal there sees only the tiles under water, a land animal underground
+        // only the tiles under land. If something is found in another layer than the one on view,
         // the view switches to it and the camera goes there.
         private void Scan(ColonyGroup mover, List<HexCell> cells)
         {
@@ -159,11 +166,13 @@ namespace NaturalHistory.Progression
             var moverLayer = mover.Layer;
             bool seesSurface = moverLayer != MapLayer.Under;
             bool seesUnder   = moverLayer == MapLayer.Under;
+            bool fromWater   = mover.Cell != null && mover.Cell.IsWater;
 
             var found = new List<Discovery>();
-            void See(Kind kind, string key, HexCell cell, MapLayer layer, Func<Discovery> make)
+            // notable: a card and a reward; otherwise it just becomes known
+            void See(Kind kind, string key, HexCell cell, MapLayer layer, Func<Discovery> make, bool notable = true)
             {
-                if (!known.Add(key)) return;
+                if (!known.Add(key) || !notable) return;
                 var d = make();
                 if (d == null) return;
                 d.kind = kind; d.key = key; d.cell = cell; d.layer = layer;
@@ -173,6 +182,7 @@ namespace NaturalHistory.Progression
             foreach (var cell in cells)
             {
                 if (cell?.Terrain == null) continue;
+                if (seesUnder && cell.IsWater != fromWater) continue; // the seabed and the underground don't see each other
                 var kind = cell.Terrain.kind;
                 bool surface = seesSurface || cell.IsWater; // open water is seen from below as well
                 var terrainLayer = seesSurface ? MapLayer.Surface : MapLayer.Under;
@@ -182,10 +192,21 @@ namespace NaturalHistory.Progression
                 if (seesUnder && grid.ShowsStromatoliteFloor(cell)) See(Kind.Terrain, "floor:stromatolites", cell, MapLayer.Under, Grounds.StromatoliteCard);
                 if (seesSurface)
                     foreach (var p in cell.Plants)
-                        if (p != null && !UnderView.IsFloor(p)) See(Kind.Plant, "plant:" + p.id, cell, MapLayer.Surface, () => PlantCard(p));
+                        if (p != null && !UnderView.IsFloor(p)) SeePlant(p, cell, MapLayer.Surface);
                 if (seesUnder)
                     foreach (var p in cell.UnderPlants)
-                        if (p != null && !UnderView.IsFloor(p)) See(Kind.Plant, "plant:" + p.id, cell, MapLayer.Under, () => PlantCard(p));
+                        if (p != null && !UnderView.IsFloor(p)) SeePlant(p, cell, MapLayer.Under);
+                // a rival's habitat center (in the layer it lies in: under water, the one under sea level)
+                var territory = Territory.TerritoryManager.Instance;
+                if (territory != null)
+                    foreach (var c in territory.Centers)
+                        if (c?.Cell == cell && c.Owner != null && c.Owner != human)
+                        {
+                            var center = c;
+                            var layer = cell.IsWater && !UnderView.SurfaceOpen ? MapLayer.Under : MapLayer.Surface;
+                            if (layer == MapLayer.Under ? seesUnder || cell.IsWater : seesSurface)
+                                See(Kind.Rival, "center:" + cell.Coordinates, cell, layer, () => CenterCard(center));
+                        }
                 foreach (var g in colonies.GroupsAt(cell))
                 {
                     if (g?.Definition == null || g.Owner == human) continue;
@@ -193,16 +214,28 @@ namespace NaturalHistory.Progression
                     if (layer == MapLayer.Under ? !seesUnder : !seesSurface) continue; // in a layer it can't see
                     var def = g.Definition;
                     string key = "species:" + def.id;
+                    if (g.Owner != null) See(Kind.Rival, "rival:" + g.Owner.Index, cell, layer, () => RivalCard(g.Owner, def)); // the first animal of a rival met
                     if (g.Owner == null && !known.Contains(FirstWildKey))
                     {
                         // the first wild group ever met: a card for the meeting itself, whatever the species
                         known.Add(key);
+                        known.Add("group:" + def.group);
                         See(Kind.Animal, FirstWildKey, cell, layer, () => FirstWildCard(def));
                         continue;
                     }
                     if (Owns(human, def.id)) { known.Add(key); continue; } // a species of yours is no discovery
-                    See(Kind.Animal, key, cell, layer, () => AnimalCard(def));
+                    bool notable = !known.Contains(key) && NotableAnimal(def);
+                    See(Kind.Animal, key, cell, layer, () => AnimalCard(def), notable);
+                    known.Add("group:" + def.group);
                 }
+            }
+
+            void SeePlant(PlantDefinition p, HexCell cell, MapLayer layer)
+            {
+                string key = "plant:" + p.id;
+                bool notable = !known.Contains(key) && NotablePlant(p);
+                See(Kind.Plant, key, cell, layer, () => PlantCard(p), notable);
+                known.Add("plants:" + p.group);
             }
             if (found.Count == 0) return;
 
@@ -220,6 +253,27 @@ namespace NaturalHistory.Progression
             }
         }
 
+        // ---------- What is notable ----------
+
+        // An animal worth a card: the first of its group met (the first trilobite, the first
+        // sauropod…), or one of the giants of its period (Giants)
+        private bool NotableAnimal(SpeciesDefinition def) =>
+            !known.Contains("group:" + def.group) || (Giants?.Contains(def.id) ?? false);
+
+        // A plant worth a card: the first of its group (the first conifer, the first flowering
+        // plant…), or one of the rare colourful trees (plants.json "rarity")
+        private bool NotablePlant(PlantDefinition p) =>
+            !known.Contains("plants:" + p.group) || p.rarity > 0f;
+
+        // The GiantsPerPeriod biggest animals to appear in each period
+        private const int GiantsPerPeriod = 4;
+        private static HashSet<string> giants;
+        private static HashSet<string> Giants => giants ??= GameDataLoader.Species == null ? null : new HashSet<string>(
+            GameDataLoader.Species
+                .GroupBy(s => s.firstAge)
+                .SelectMany(g => g.OrderByDescending(s => s.sizeCm).Take(GiantsPerPeriod))
+                .Select(s => s.id));
+
         // A species the player has (or had: its trees exist) is no discovery
         private static bool Owns(Player human, string speciesId)
         {
@@ -234,6 +288,20 @@ namespace NaturalHistory.Progression
             title   = Loc.T("First encounter with the wild"),
             text    = Loc.F("Your animals meet a wild group for the first time: {0} ({1}). Others share this world with you.", Loc.T(def.commonName), def.scientificName),
             picture = UI.SpeciesPortraits.Painting(def),
+        };
+
+        private static Discovery RivalCard(Player rival, SpeciesDefinition def) => new()
+        {
+            species = def.id,
+            title   = Loc.F("First encounter with {0}", rival.Name),
+            text    = Loc.F("Your animals meet {0}'s for the first time: {1} ({2}). A rival for the same land and food.", rival.Name, Loc.T(def.commonName), def.scientificName),
+            picture = UI.SpeciesPortraits.Painting(def),
+        };
+
+        private static Discovery CenterCard(Territory.HabitatCenter c) => new()
+        {
+            title = Loc.F("{0}'s habitat center", c.Owner.Name),
+            text  = Loc.F("You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.", c.Name, c.Owner.Name),
         };
 
         private static Discovery PlantCard(PlantDefinition p) => new()
@@ -260,6 +328,7 @@ namespace NaturalHistory.Progression
             {
                 Kind.Animal => new[] { (Gift.Points, 3), (Gift.Join, 2), (Gift.Item, 2), (Gift.Feast, 1), (Gift.SecondWind, 1) },
                 Kind.Plant  => new[] { (Gift.Points, 2), (Gift.Feast, 3), (Gift.Heal, 2), (Gift.Item, 1) },
+                Kind.Rival  => new[] { (Gift.Points, 3), (Gift.Item, 2), (Gift.SecondWind, 1) },
                 _           => new[] { (Gift.Points, 3), (Gift.Item, 2), (Gift.Heal, 2), (Gift.SecondWind, 1), (Gift.Fertile, 1) },
             };
             var bag = weights.ToList();
@@ -289,7 +358,7 @@ namespace NaturalHistory.Progression
             {
                 case Gift.Points:
                 {
-                    int ep = EpCosts.Of(d.kind == Kind.Animal ? 8 : 6);
+                    int ep = EpCosts.Of(d.kind is Kind.Animal or Kind.Rival ? 8 : 6);
                     progression?.AddPoints(ep);
                     return Loc.F("+{0} EP", ep);
                 }

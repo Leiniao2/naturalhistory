@@ -182,7 +182,8 @@ namespace NaturalHistory.Players
             int centers = territory == null ? 1 : territory.Centers.Count(c => c.Owner == p);
             var evolution = EvolutionManager.Instance;
             int items = evolution != null ? TraitBonuses.Income(p.Index, evolution.CopiesOf(p).Select(c => c.species)) : 0; // items that earn EP
-            return Mathf.RoundToInt((progression != null ? progression.PointsPerCenter : 5) * centers * EpCosts.Factor) + items; // grows with the periods, as for the human
+            return Mathf.RoundToInt((progression != null ? progression.PointsPerCenter : 5) * centers * EpCosts.Factor) + items // grows with the periods, as for the human
+                 + RealmAbilities.Income(p); // realm abilities that earn EP
         }
 
         private static FactionPersonality Personality(Player p) => p.Faction?.personality ?? new FactionPersonality();
@@ -393,6 +394,9 @@ namespace NaturalHistory.Players
             if (!hungry && rng.NextDouble() > wander * 0.5) return false;
             var range = MoveRange.For(g, Colonies);
             var options = range.Destinations.Where(c => c != g.Cell && g.CanLiveAt(c)).ToList();
+            // ground it is made for, where there is any (other ground costs HP, TerrainStress)
+            var suited = options.Where(c => TerrainStress.Of(g, c) <= 0f && range.HurtTo(c) <= 0f).ToList();
+            if (suited.Count > 0) options = suited;
             if (options.Count == 0) return false;
             HexCell to;
             if (hungry) to = options.OrderBy(c => range.StepsTo(c)).First();

@@ -52,6 +52,9 @@ namespace NaturalHistory.World
         // many members flying close together, so each can be a little smaller.
         private const float MinSpan              = 0.32f;
         private const float MinSwarmSpan         = 0.24f;
+        // Vertebrates, however small (a shrew, a small lizard, a minnow), are drawn at least this
+        // big, with fewer members on the tile for it, so their shape still reads at a glance
+        private const float MinVertebrateSpan    = 0.5f;
         private const float ReserveSpan          = 0.9f; // bigger than this: keep neighbouring tiles free
         // Each species shows several wild colonies spread over its habitat, so browsing the map shows
         // the age's diversity everywhere, not only once near the start. Ages with few species get more
@@ -98,6 +101,18 @@ namespace NaturalHistory.World
         };
         private static bool RestsStill(SpeciesDefinition def) => def != null && StillGroups.Contains(def.group ?? "");
 
+        // Four-legged walkers with legs out to the sides (lizards, salamanders, crocodiles, early
+        // synapsids and tetrapods): the trunk swings from side to side with their steps
+        private static readonly HashSet<string> SprawlingGroups = new()
+        {
+            "Lizard", "Squamate", "Rhynchocephalian", "Salamander", "Temnospondyl", "Early tetrapod",
+            "Embolomere", "Seymouriamorph", "Reptiliomorph", "Lobe-finned fish", "Early reptile",
+            "Procolophonid", "Araeoscelid reptile", "Archosauromorph", "Rhynchosaur", "Drepanosaur",
+            "Weigeltisaurid", "Kuehneosaurid", "Phytosaur", "Crocodilian", "Crocodyliform", "Thalattosuchian",
+            "Caseid synapsid", "Edaphosaurid synapsid", "Ophiacodontid synapsid", "Sphenacodont synapsid",
+            "Varanopid synapsid",
+        };
+
         private static bool IsMicrobe(SpeciesDefinition def) => def.kingdom == "Protista" || def.sizeCm < 0.1f;
         private static float MicrobeScale(GeologicalAge age) =>
             Mathf.Lerp(1f, LateMicrobeScale, Mathf.InverseLerp((float)GeologicalAge.Cambrian, (float)GeologicalAge.Devonian, (float)age));
@@ -111,7 +126,7 @@ namespace NaturalHistory.World
         private const float SwimFlap  = 0.35f;
         private static readonly int FlapRootId = Shader.PropertyToID("_FlapRoot");
         private static readonly int LashId     = Shader.PropertyToID("_Lash");
-        private const float FlagellumBeats = 1.4f; // flagella and cilia: beats per second (FlagellaMeshes)
+        private static readonly int JawBoundsId = Shader.PropertyToID("_JawBounds");
         private static readonly int FlapSpanId = Shader.PropertyToID("_FlapSpan");
         private static readonly int StrideLegsId = Shader.PropertyToID("_StrideLegs");
         private static readonly int StrideModeId = Shader.PropertyToID("_StrideMode");
@@ -685,12 +700,17 @@ namespace NaturalHistory.World
             return filter != null ? filter.sharedMesh : null;
         }
 
-        // A protist's mesh with its flagella and cilia marked so they beat (FlagellaMeshes)
+        // A protist's mesh with its flagella and cilia marked so they beat, a cephalopod's with its
+        // arms and tentacles marked so they writhe (FlagellaMeshes)
         private static Mesh LoadMesh(SpeciesDefinition def)
         {
             var mesh = LoadMesh(def.model);
-            return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : mesh;
+            return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : IsCephalopod(def) ? FlagellaMeshes.ForArms(mesh) : mesh;
         }
+
+        private static readonly string[] CephalopodGroups = { "cephalopod", "Ammonite", "ammonite", "Belemnite", "Bactritid", "Vampyropod", "Squid", "Octopus", "Cuttlefish", "Nautil" };
+        public static bool IsCephalopod(SpeciesDefinition def) =>
+            def?.group != null && System.Array.Exists(CephalopodGroups, g => def.group.Contains(g));
 
         // How many wild colonies of a species to show: more per species in ages with few of them,
         // fewer for species with little habitat.
@@ -778,6 +798,11 @@ namespace NaturalHistory.World
             memberSpan = Mathf.Min(Mathf.Max(memberSpan * microbe, sizeSpan), MaxSpan);
             if (def.mapScale > 0f) memberSpan *= def.mapScale; // per-model framing (tall perch, wide web...)
             memberSpan = Mathf.Max(memberSpan, (style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan) * microbe);
+            if (memberSpan < MinVertebrateSpan && Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate"))
+            {
+                count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(MinVertebrateSpan / memberSpan)));
+                memberSpan = MinVertebrateSpan;
+            }
             // a snake rests coiled up (see ColonyGroup), so it takes the room of its coil, not its length
             bool coiled = style == ColonyStyle.Ground && string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase);
             float footprint = coiled ? memberSpan * 0.3f : memberSpan;
@@ -866,10 +891,11 @@ namespace NaturalHistory.World
                 var mr = go.AddComponent<MeshRenderer>(); // no collider: clicks reach the hex below
                 mr.sharedMaterial = material;
                 var block = new MaterialPropertyBlock();
-                if (FlagellaMeshes.Beats(mesh)) block.SetFloat(LashId, FlagellumBeats);
+                if (FlagellaMeshes.Beats(mesh)) block.SetFloat(LashId, FlagellaMeshes.Rate(mesh));
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));
+                if (ColonyGroup.HasJaw(mesh)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(mesh)); } // its mouth opens (ColonyGroup.Jaw)
                 if (def.wingBeat > 0f && flapAmplitude > 0f)
                 {
                     block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * halfSpan);
@@ -890,7 +916,7 @@ namespace NaturalHistory.World
                     member.flightMesh       = flight;
                     member.flapRate         = (def.wingBeat > 0f ? def.wingBeat : 2.5f) * R(0.9f, 1.1f) * Mathf.PI * 2f;
                     member.flapAmplitude    = 0f;
-                    member.airFlapAmplitude = SoarFlap * 0.7f;
+                    member.airFlapAmplitude = def.mapGlide ? 0f : SoarFlap * 0.7f; // gliders hold their wings out
                 }
                 if (style == ColonyStyle.Ground && gait != ColonyGait.Slither)
                 {
@@ -900,11 +926,9 @@ namespace NaturalHistory.World
                     block.SetVector(StrideLegsId, new Vector4(hipY, hipY - b.min.y, b.min.z, b.max.z));
                     block.SetVector(StrideModeId, new Vector4(def.mapLegs > 0 ? def.mapLegs : 2, gait == ColonyGait.Hop ? 1f : 0f, 0f, 0f));
                     member.strideAmplitude = gait == ColonyGait.Hop ? HopStride : WalkStride;
-                    if (gait == ColonyGait.Run)
-                    {
-                        member.runAmplitude = RunStride;
-                        member.legPairs     = def.mapLegs > 0 ? def.mapLegs : 2;
-                    }
+                    member.legPairs        = def.mapLegs > 0 ? def.mapLegs : 2;
+                    member.sprawls         = member.legPairs == 2 && SprawlingGroups.Contains(def.group ?? "");
+                    if (gait == ColonyGait.Run) member.runAmplitude = RunStride;
                     if (gait == ColonyGait.Hop)
                     {
                         // two-legged hoppers (kangaroos) bound along with hardly a pause; frogs and

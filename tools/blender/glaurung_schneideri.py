@@ -10,9 +10,11 @@ olive-green body with black bands, wings dark green-black with a yellow-banded m
 Faces -Y, pivot at the body centre (flier).
 
 Usage:
-  blender --background --python tools/blender/glaurung_schneideri.py -- [--render out.png]
+  blender --background --python tools/blender/glaurung_schneideri.py -- [--walk] [--render out.png]
 
 Output: Assets/Resources/Models/Species/Glaurung.fbx
+--walk: GlaurungWalk.fbx, walking on the ground with the wings folded along the flanks
+(coelurosauravus_jaekeli.walk_spec / folded_wings / walk_main); pivot on the ground.
 """
 
 import dataclasses
@@ -51,7 +53,7 @@ def crisp(mb, spec):
     for k in range(9):    # a second, larger row of frill spikes
         t = k / 8
         a = math.radians(-80 + 160 * t)
-        b = V((0.045 * math.sin(a), -0.41 + 0.02 * math.cos(a), 0.03))
+        b = V((0.045 * math.sin(a), -0.41 + 0.02 * math.cos(a), 0.03 + co.LIFT))
         tip = b + V((0.075 * math.sin(a), 0.06, 0.03 + 0.012 * math.cos(a)))
         mb.add(pt.cone(b, tip, 0.008), co.FRILL, smooth=False)
 
@@ -63,4 +65,7 @@ SPEC = dataclasses.replace(
 )
 
 if __name__ == "__main__":
-    pt.main(SPEC)
+    if co.WALK:
+        co.walk_main(co.walk_spec(SPEC, "GlaurungWalk"))
+    else:
+        pt.main(SPEC)

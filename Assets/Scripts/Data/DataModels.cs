@@ -125,6 +125,7 @@ namespace NaturalHistory.Data
         public bool holdImmune;       // can't be held or stunned
         public bool swallowImmune;    // can't be swallowed whole
         public bool ambushImmune;     // can't be ambushed
+        public float attackBoost;     // harder blows (realm abilities only, World/RealmAbilities; Combat.Damage)
     }
 
     // A Functions / Behaviors item's stat bonus (tools/trees/bonuses.py): added to CombatStats
@@ -202,6 +203,7 @@ namespace NaturalHistory.Data
         public bool playable;
         public string model;          // optional Resources path of a map model, e.g. "Models/Species/ActinophrysSol"
         public string flightModel;    // optional: the same animal in flight, wings spread, for a flier that rests on the ground or water (shown when it takes off in the sky view)
+        public bool mapGlide;         // Ground fliers that only glide (Coelurosauravus, Draco-like lizards): walk on level ground and uphill, glide down to lower tiles, never beat their wings
         public string mapStyle;       // ColonyStyle name: Drift, Fixed, Float, Ground, Soar, Swarm, Swim (default Drift)
         public string mapGait;        // Ground only: Walk (default), Hop, Slither or Run (gallops when travelling)
         public int colonySize;        // individuals shown on the map; 0 = the map style's default
@@ -269,6 +271,17 @@ namespace NaturalHistory.Data
         public string description;
         public FactionPersonality personality; // how its AI plays (Players/AiPlayers)
         public List<IconicAnimalDefinition> iconicAnimals;
+        public List<RealmAbilityDefinition> abilities; // shown when choosing a realm
+    }
+
+    // One of a realm's special abilities, from its geography and history (factions.json "abilities")
+    [Serializable]
+    public class RealmAbilityDefinition
+    {
+        public string id;   // what the game does with it (World/RealmAbilities)
+        public string name;
+        public string description;
+        public bool early; // works from the first turn, on the seabed
     }
 
     // An AI player's temperament, from its faction: each 0..1

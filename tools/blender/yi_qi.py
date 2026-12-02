@@ -9,9 +9,15 @@ brown fuzz with a paler face, thin tan-brown membranes with the finger bones sho
 Built with nh_jur_flyer. Faces -Y, pivot at the body centre.
 
 Usage:
-  blender --background --python tools/blender/yi_qi.py -- [--render out.png]
+  blender --background --python tools/blender/yi_qi.py -- [--walk] [--render out.png]
 
 Output: Assets/Resources/Models/Species/YiQi.fbx
+--walk: YiQiWalk.fbx, the same animal (same body, built from the same spine rings) standing
+bipedally on its hind legs: neck raised, tail held level, arms tucked bird-like against the
+flanks (upper arm back, forearm forward) with the long third finger, the second finger and
+the styliform rod swept back alongside the body and the membrane furled between them into a
+narrow band. Pivot on the ground (feet at z = 0); only the legs reach below WALK_HIP
+(species.json mapHip).
 """
 
 import sys
@@ -21,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_jur_flyer as fl  # noqa: E402
+import nh_tri_tetrapod as tt  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 FUZZ = (0.20, 0.15, 0.12)
@@ -66,5 +73,74 @@ SPEC = fl.Spec(
     extras=extras,
 )
 
+WALK = "--walk" in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+LIFT = 0.122        # body axis height above the ground at the hips in the walking pose
+WALK_HIP = 0.068    # below this height only the legs reach: the shader's hips
+
+
+def walk_lift(y):
+    """Body axis height in the walking pose: level at the hips, the neck rising to a raised
+    head, the short tail tilted a little up."""
+    return LIFT + 0.065 * nh.smoothstep(-0.12, -0.26, y) + 0.03 * nh.smoothstep(0.05, 0.26, y)
+
+
+def walk_arm(sx):
+    """Shoulder, elbow, wrist of the tucked arm (right side for sx = 1)."""
+    return (Vector((sx * 0.03, -0.085, walk_lift(-0.085) + 0.004)), Vector((sx * 0.068, 0.0, LIFT - 0.002)),
+            Vector((sx * 0.074, -0.085, walk_lift(-0.085) + 0.012)))
+
+
+# the folded fingers / styliform rod: (length as in the glide, offset of the tip from the wrist
+# direction: outward, up), front to back of the furled wing
+FOLDED = ((0.28, 0.010, 0.022), (0.23, 0.016, 0.004), (0.235, 0.012, -0.018))
+
+
+def build_walk():
+    rows = [(x, y, z + walk_lift(y), hw, hh) for x, y, z, hw, hh in SPEC.rows]
+    spine = kit.Spine(rows, steps=4)
+    fused = [(spine.mesh(sides=16), (0.5,) * 3)]
+    claws = []
+    for sx in (1, -1):
+        # hind leg: thigh forward to the knee, shin back to the ankle, foot down to the toes
+        leg = [(sx * 0.034, 0.04, LIFT - 0.012), (sx * 0.045, -0.002, 0.072), (sx * 0.046, 0.058, 0.036),
+               (sx * 0.046, 0.032, 0.006)]
+        fused.append((kit.limb(leg, [0.022, 0.013, 0.0075, 0.0065], sides=8, steps=2), (0.5,) * 3))
+        fused.append((nh.ellipsoid(leg[1], (0.012,) * 3, subdivisions=2), (0.5,) * 3))  # knee
+        toes, cl = kit.bird_foot((sx * 0.046, 0.032, 0.006), sx, 0.028, 0.005, spread=0.45)
+        fused += [(t, (0.5,) * 3) for t in toes]
+        claws += cl
+        sh, el, wr = walk_arm(sx)
+        fused.append((kit.limb([sh, el, wr], [0.014, 0.01, 0.007], sides=8), (0.5,) * 3))
+    body = kit.fuse_parts(fused, SPEC.voxel, SPEC.max_tris, smooth=4)
+    mb = nh.MeshBuilder()
+    mb.add(body, SPEC.paint)
+    ex, ey, ez = SPEC.eye
+    kit.eyes(mb, (ex, ey, ez + walk_lift(ey)), SPEC.eye_r, iris=SPEC.eye_color)
+    kit.claws(mb, claws)
+    for sx in (1, -1):
+        b = Vector((sx * 0.01, -0.33, walk_lift(-0.33)))
+        mb.add(kit.cone(b, b + Vector((0, -0.006, -0.01)), 0.003, sides=4), kit.TOOTH, smooth=False)
+        sh, el, wr = walk_arm(sx)
+        tips = []
+        for ln, out, up in FOLDED:
+            d = Vector((sx * out, 1.0, up)).normalized()
+            tips.append(wr + d * ln)
+            mb.add(nh.tube([wr, tips[-1]], [0.005, 0.002], sides=5), BONE, smooth=False)
+        # the furled membrane: narrow pleats between the folded bones, and from the rearmost
+        # (the styliform rod) in to the flank behind the elbow
+        flank = Vector((sx * 0.05, 0.07, LIFT + 0.004))
+        pieces = [[wr, tips[0], tips[1]], [wr, tips[1], tips[2]], [el, wr, tips[2], flank]]
+        for pts in pieces:
+            mb.add(tt.panel(pts if sx > 0 else list(reversed(pts)), 0.003), SPEC.wing_color, smooth=False)
+    obj = kit.finish(mb, "YiQiWalk", pivot="none")
+    zs = [v.co.z for v in obj.data.vertices]
+    print(f"YiQiWalk: height {max(zs) - min(zs):.3f}, mapHip {(WALK_HIP - min(zs)) / (max(zs) - min(zs)):.3f}")
+    nh.ground_to_zero(obj)
+    return obj
+
+
 if __name__ == "__main__":
-    nh.run(lambda: fl.build(SPEC), "YiQi", **fl.PREVIEW)
+    if WALK:
+        nh.run(build_walk, "YiQiWalk", ground=(0.48, 0.40, 0.30), views=((35, 22), (-90, 6), (25, 65), (0, 8)))
+    else:
+        nh.run(lambda: fl.build(SPEC), "YiQi", **fl.PREVIEW)

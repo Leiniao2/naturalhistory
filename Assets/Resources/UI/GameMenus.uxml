@@ -234,6 +234,7 @@
                     <ui:VisualElement name="setup-you" class="setup-you" />
                     <ui:ScrollView class="setup-realm-details">
                         <ui:Label name="setup-realm-description" class="setup-realm-description" text="" />
+                        <ui:Label name="setup-realm-abilities" class="setup-realm-abilities" text="" />
                         <ui:Label name="setup-realm-animals" class="setup-realm-animals" text="" />
                     </ui:ScrollView>
                 </ui:VisualElement>

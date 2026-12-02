@@ -326,6 +326,8 @@ namespace NaturalHistory.UI
             var combat = Loc.F("HP {0}/{1}  ·  Attack {2}  ·  Defense {3}  ·  Actions {4}/{5}",
                 Mathf.CeilToInt(g.Hp), g.MaxHp, g.Stats.attack, g.Stats.defense, g.ActionsLeft, g.MaxActions);
             if (Diets.Starving(g)) combat += "\n" + Loc.F("No food on its tile or next to it: loses {0}% HP a turn", Mathf.RoundToInt(Diets.StarveLoss * 100f));
+            float unsuited = TerrainStress.Of(g, g.Cell);
+            if (unsuited > 0f) combat += "\n" + TerrainStress.Describe(unsuited);
             var status = Abilities.Status(g);
             if (status.Length > 0) combat += "\n" + status;
             var abilities = string.Join(", ", Abilities.Of(def).Select(a =>

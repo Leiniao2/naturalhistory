@@ -11,11 +11,17 @@ orange-brown with dark rods and dark trailing edges.
 Built with nh_per_tetra. Faces -Y, pivot at the body centre (flier).
 
 Usage:
-  blender --background --python tools/blender/coelurosauravus_jaekeli.py -- [--render out.png]
+  blender --background --python tools/blender/coelurosauravus_jaekeli.py -- [--walk] [--render out.png]
 
 Output: Assets/Resources/Models/Species/Coelurosauravus.fbx
+--walk: CoelurosauravusWalk.fbx, the same animal (same size) walking on the ground: sprawling
+lizard stance with the feet on the ground, wings folded - the rods swept back and laid along
+the flanks so the membrane forms a narrow furled band over the sides, like a Draco at rest.
+Pivot on the ground (feet at z = 0), centred on the bounds front-to-back like the gliding
+model; the belly clears the ground (see walk_spec).
 """
 
+import dataclasses
 import math
 import sys
 from pathlib import Path
@@ -31,6 +37,10 @@ EDGE = (0.30, 0.18, 0.10)
 FRILL = (0.42, 0.30, 0.18)
 RODS = 14
 
+WALK = "--walk" in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+LIFT = 0.0          # body-centre height above the ground (walk_spec sets it for the walking model)
+WALK_LIFT = 0.075
+
 
 def rod_end(sx, i):
     """Wing rods fan out from the flank, swept a little back; the wing is broadest mid-way."""
@@ -42,8 +52,44 @@ def rod_end(sx, i):
     return base, base + V((sx * ln * math.cos(ang), ln * math.sin(ang), 0.025))
 
 
-def crisp(mb, spec):
+def folded_rod(spec, sx, i, steps=4):
+    """A rod of the folded wing: as long as in the glide, but swept straight back from its
+    base and laid along the flank, following the body; the front rods lie lowest, the back
+    ones higher, so the closed fan forms a narrow band along the side and onto the tail."""
+    t = i / (RODS - 1)
+    base, tip = rod_end(sx, i)
+    ln = (tip - base).length
+    pts = []
+    for k in range(steps):
+        u = k / (steps - 1)
+        y = base.y + ln * u * 0.96
+        z, hw, hh, _x = pt.rows_at(spec.torso, y)
+        # each rod keeps its own height up the flank (the closed fan): leading rod lowest
+        phi = math.radians(12 + (-32 + 64 * t) * nh.smoothstep(0.0, 0.25, u))
+        off = 0.006 + 0.003 * (i % 2) + 0.004 * (1 - u)      # pleats, standing off the skin
+        pts.append(V((sx * (hw * math.cos(phi) + off), y, z + hh * math.sin(phi) + 0.002 * u)))
+    return pts
+
+
+def folded_wings(mb, spec):
     for sx in (1, -1):
+        rods = [folded_rod(spec, sx, i) for i in range(RODS)]
+        for a, b in zip(rods, rods[1:]):
+            n = len(a)
+            for k in range(n - 1):
+                u = (k + 0.5) / (n - 1)
+                col = nh.lerp(WING, EDGE, nh.smoothstep(0.55, 0.95, u))
+                mb.add(pt.membrane([a[k], a[k + 1], b[k + 1], b[k]], 0.003), col, smooth=False)
+        for pts in rods:
+            n = len(pts)
+            mb.add(nh.tube([p + V((0, 0, 0.002)) for p in pts],
+                           [0.0028 - 0.0015 * k / (n - 1) for k in range(n)], sides=5), ROD)
+
+
+def crisp(mb, spec):
+    if WALK:
+        folded_wings(mb, spec)
+    for sx in (1, -1) if not WALK else ():
         outline = []
         for i in range(RODS):
             outline.append(rod_end(sx, i)[1])
@@ -63,7 +109,7 @@ def crisp(mb, spec):
     for k in range(7):
         t = k / 6
         a = math.radians(-70 + 140 * t)
-        base = V((0.035 * math.sin(a), -0.42 + 0.02 * math.cos(a), 0.025))
+        base = V((0.035 * math.sin(a), -0.42 + 0.02 * math.cos(a), 0.025 + LIFT))
         tip = base + V((0.05 * math.sin(a), 0.045, 0.02 + 0.01 * math.cos(a)))
         mb.add(pt.cone(base, tip, 0.007), FRILL, smooth=False)
 
@@ -97,5 +143,45 @@ SPEC = pt.Spec(
     preview=dict(views=((35, 30), (0, 80), (-90, 8))),
 )
 
+
+
+def walk_spec(spec, name):
+    """The walking model: the glide spec raised onto grounded, sprawling legs (same body and
+    limb sizes), the tail drooping a little, the wings folded (crisp -> folded_wings)."""
+    global LIFT
+    LIFT = WALK_LIFT
+
+    def up(rows):
+        return [(r[0], r[1] + LIFT - 0.03 * nh.smoothstep(0.35, 1.0, r[0])) + tuple(r[2:]) for r in rows]
+    x, y, z, r = spec.eye
+    return dataclasses.replace(
+        spec, name=name, torso=up(spec.torso), head=up(spec.head), eye=(x, y, z + LIFT, r),
+        fore=dataclasses.replace(spec.fore, z=spec.fore.z + LIFT, grounded=True, sprawl=1.0, swing=-0.01),
+        hind=dataclasses.replace(spec.hind, z=spec.hind.z + LIFT, grounded=True, sprawl=1.0, swing=0.01),
+        max_tris=spec.max_tris - 1000,    # the folded wing costs more triangles than the spread one
+        pivot="ground", preview=dict(views=((35, 22), (-90, 6), (25, 65), (0, 8))))
+
+
+def walk_main(spec):
+    """Build / export / preview the walking model. Pivot on the ground (feet at z = 0) and,
+    since the game swaps it with the gliding model on one transform, centred front-to-back
+    and side-to-side on its bounds like the gliding model, so the bodies line up."""
+    build = pt.build_fn(spec)
+
+    def build_walk():
+        obj = build()
+        vs = obj.data.vertices
+        cx = (min(v.co.x for v in vs) + max(v.co.x for v in vs)) / 2
+        cy = (min(v.co.y for v in vs) + max(v.co.y for v in vs)) / 2
+        for v in vs:
+            v.co.x -= cx
+            v.co.y -= cy
+        return obj
+    nh.run(build_walk, spec.name, ground=(0.42, 0.36, 0.26), **spec.preview)
+
+
 if __name__ == "__main__":
-    pt.main(SPEC)
+    if WALK:
+        walk_main(walk_spec(SPEC, "CoelurosauravusWalk"))
+    else:
+        pt.main(SPEC)

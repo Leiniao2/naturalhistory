@@ -2208,7 +2208,7 @@
 }
 
 .setup-realm-details {
-    max-height: 200px;
+    max-height: 260px;
     flex-shrink: 0;
 }
 
@@ -2216,6 +2216,13 @@
     font-size: 14px;
     color: rgb(222, 224, 212);
     white-space: normal;
+}
+
+.setup-realm-abilities {
+    font-size: 13px;
+    color: rgb(232, 214, 160);
+    white-space: normal;
+    margin-top: 6px;
 }
 
 .setup-realm-animals {
@@ -2301,8 +2308,9 @@
 .setup-realm-name  { font-size: 19px; }
 .setup-realm-taken { font-size: 15px; }
 
-.setup-realm-details { max-height: 260px; }
+.setup-realm-details { max-height: 340px; }
 .setup-realm-description { font-size: 19px; }
+.setup-realm-abilities   { font-size: 18px; margin-top: 8px; }
 .setup-realm-animals     { font-size: 18px; margin-top: 8px; }
 
 .setup-options { padding: 14px 18px; }

@@ -11,28 +11,44 @@ namespace NaturalHistory.World
     // reach (uv0.xyz); the MapFeature shader (ApplyLash) runs a wave out along them while _Lash is
     // set (SpeciesColonies, for protists). Other meshes are left as they are. The models must be
     // readable (Read/Write in their import settings).
+    // The arms and tentacles of cephalopods (ForArms) are marked the same way and writhe more
+    // slowly, each in a plane of its own; there a part counts as an arm if it is long for its
+    // girth (measured from its own axis, so arms spread at any angle count, while eyes and flat
+    // fins don't).
     public static class FlagellaMeshes
     {
-        private const float MinSlenderness = 6f;  // length over half the thinnest extent
+        private const float MinSlenderness = 6f;  // flagella: length over half the thinnest extent
         private const float Reach          = 0.16f; // sideways swing at the tip, as a share of the part's length
+        private const float ArmSlenderness = 4f;  // arms: length over their greatest distance from their axis
+        private const float ArmReach       = 0.12f;
+        public const float FlagellumBeats  = 1.4f;  // beats per second (the shader's _Lash)
+        public const float ArmBeats        = 0.45f;
 
-        private static readonly Dictionary<Mesh, Mesh> cache = new();
-        private static readonly HashSet<Mesh> lashed = new();
+        private static readonly Dictionary<Mesh, Mesh> cache = new(), armCache = new();
+        private static readonly Dictionary<Mesh, float> rates = new();
 
-        public static bool Beats(Mesh mesh) => mesh != null && lashed.Contains(mesh);
+        public static bool Beats(Mesh mesh) => Rate(mesh) > 0f;
+
+        // Waves per second for the shader's _Lash, 0 for a mesh with nothing marked
+        public static float Rate(Mesh mesh) => mesh != null && rates.TryGetValue(mesh, out var r) ? r : 0f;
 
         // The mesh with its flagella marked, or the mesh itself if it has none (or can't be read)
-        public static Mesh For(Mesh source)
+        public static Mesh For(Mesh source) => Marked(source, cache, false);
+
+        // The mesh with a cephalopod's arms and tentacles marked, or the mesh itself
+        public static Mesh ForArms(Mesh source) => Marked(source, armCache, true);
+
+        private static Mesh Marked(Mesh source, Dictionary<Mesh, Mesh> done, bool arms)
         {
             if (source == null) return null;
-            if (cache.TryGetValue(source, out var done)) return done;
-            var result = Build(source) ?? source;
-            cache[source] = result;
-            if (result != source) lashed.Add(result);
+            if (done.TryGetValue(source, out var result)) return result;
+            result = Build(source, arms) ?? source;
+            done[source] = result;
+            if (result != source) rates[result] = arms ? ArmBeats : FlagellumBeats;
             return result;
         }
 
-        private static Mesh Build(Mesh source)
+        private static Mesh Build(Mesh source, bool arms)
         {
             if (!source.isReadable) { Debug.LogWarning($"[FlagellaMeshes] {source.name} isn't readable: its flagella can't beat."); return null; }
             var verts = source.vertices;
@@ -82,27 +98,53 @@ namespace NaturalHistory.World
             }
             var centre = BoundsOf(body).center;
 
-            var flex = new Vector4[n];
-            var side = new Vector3[n];
-            int found = 0;
+            // the long, thin parts: base (the end nearest the body), tip (the point farthest from it)
+            var limbs = new List<(List<int> part, int b, int tip, float length, Vector3 axis)>();
             foreach (var part in parts.Values)
             {
                 if (part == body) continue;
-                // base: the end nearest the cell; tip: the point farthest from it
                 int b = part[0];
                 foreach (var i in part) if ((verts[i] - centre).sqrMagnitude < (verts[b] - centre).sqrMagnitude) b = i;
                 int tip = b;
                 foreach (var i in part) if ((verts[i] - verts[b]).sqrMagnitude > (verts[tip] - verts[b]).sqrMagnitude) tip = i;
                 float length = (verts[tip] - verts[b]).magnitude;
-                var size = BoundsOf(part).size;
-                float thin = Mathf.Max(Mathf.Min(size.x, Mathf.Min(size.y, size.z)) * 0.5f, 1e-5f);
-                if (length < MinSlenderness * thin) continue; // a lump, a sheath, a shell: stays still
-
+                if (length < 1e-5f) continue;
                 var axis = (verts[tip] - verts[b]) / length;
+                if (arms)
+                {
+                    float girth = 1e-5f; // the farthest any of its points lies from the line base–tip
+                    foreach (var i in part) girth = Mathf.Max(girth, Vector3.Cross(verts[i] - verts[b], axis).magnitude);
+                    if (length < ArmSlenderness * girth) continue; // an eye, a fin, the mantle: stays still
+                }
+                else
+                {
+                    var size = BoundsOf(part).size;
+                    float thin = Mathf.Max(Mathf.Min(size.x, Mathf.Min(size.y, size.z)) * 0.5f, 1e-5f);
+                    if (length < MinSlenderness * thin) continue; // a lump, a sheath, a shell: stays still
+                }
+                limbs.Add((part, b, tip, length, axis));
+            }
+            if (arms)
+            {
+                // where the arms reach out together (squid, nautiloids, ammonites), a part pointing
+                // well the other way (a belemnite's guard, a spike at the back) stays still; arms
+                // spread all round (an octopus) are all kept
+                var ahead = Vector3.zero;
+                foreach (var l in limbs) ahead += (verts[l.tip] - centre).normalized;
+                if (limbs.Count > 0 && ahead.magnitude > 0.5f * limbs.Count)
+                    limbs.RemoveAll(l => Vector3.Dot((verts[l.tip] - centre).normalized, ahead.normalized) < -0.5f);
+            }
+
+            var flex = new Vector4[n];
+            var side = new Vector3[n];
+            int found = 0;
+            foreach (var (part, b, tip, length, axis) in limbs)
+            {
                 var across = Vector3.Cross(axis, Vector3.up);
                 if (across.sqrMagnitude < 0.01f) across = Vector3.Cross(axis, Vector3.right);
-                across = across.normalized * (length * Reach);
                 float phase = found * 2.39996f; // the golden angle: neighbouring parts out of step
+                if (arms) across = Quaternion.AngleAxis(phase * Mathf.Rad2Deg, axis) * across; // each arm writhes in a plane of its own
+                across = across.normalized * (length * (arms ? ArmReach : Reach));
                 foreach (var i in part)
                 {
                     flex[i] = new Vector4(0f, 0f, Mathf.Clamp01((verts[i] - verts[b]).magnitude / length), phase);
@@ -113,7 +155,7 @@ namespace NaturalHistory.World
             if (found == 0) return null;
 
             var mesh = Object.Instantiate(source);
-            mesh.name = source.name + " (beating)";
+            mesh.name = source.name + (arms ? " (writhing)" : " (beating)");
             mesh.SetUVs(0, side);
             mesh.SetUVs(3, flex); // x (wind) stays 0
             return mesh;

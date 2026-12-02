@@ -8,13 +8,28 @@ namespace NaturalHistory.World
     // second, circle over the tile (banking into the turn, wings beating) and fly in a loose V when
     // the group moves to another tile, landing again when they sink back. The lift to the cloud deck
     // (DepthOffset, set by HexGrid.ShowGroupsForView) still comes on top.
+    //
+    // Gliders (species.json mapGlide: Coelurosauravus, Icarosaurus, Volaticotherium...) live on the
+    // ground the same way and walk wherever the way is level or uphill; only when a move ends on a
+    // lower tile do they launch, wings spread, and glide down to it in a straight, falling line
+    // without a wing beat, landing as they arrive.
     public partial class ColonyGroup
     {
         private const float FlightHeight = 0.35f; // above the group's root (and so above the deck in the sky view)
         private const float TakeOffTime  = 1.1f;  // seconds to take off / land
+        private const float GlideLaunch  = 0.35f; // seconds for a glider to leap off / touch down
+        private const float GlideDrop    = 0.08f; // the destination at least this much lower (about half a terrace) to glide
+        private const float GlideSpeed   = 1.5f;  // cells per second down the glide
 
         private float air;       // 0 settled in the colony .. 1 flying
         private int canFly = -1; // -1 not worked out yet
+
+        private bool Glider => Definition != null && Definition.mapGlide && Style == ColonyStyle.Ground;
+
+        // Whether a move from surface height `from` to `to` is a glide
+        private bool GlidesDown(float from, float to) => Glider && Layer == MapLayer.Surface && to < from - GlideDrop;
+
+        private bool Gliding => trip != null && trip.glide;
 
         private bool Grounded => Style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed;
 
@@ -31,8 +46,9 @@ namespace NaturalHistory.World
 
         private void UpdateAir(float dt)
         {
-            float to = WantsAir ? 1f : 0f;
-            air = Mathf.MoveTowards(air, to, dt / TakeOffTime);
+            bool glide = Gliding;
+            float to = WantsAir || glide && !trip.arrived ? 1f : 0f;
+            air = Mathf.MoveTowards(air, to, dt / (glide ? GlideLaunch : TakeOffTime));
         }
 
         private float Airborne => Mathf.SmoothStep(0f, 1f, air);
@@ -43,6 +59,16 @@ namespace NaturalHistory.World
         {
             float k = Airborne;
             if (k <= 0.001f) return;
+            if (Gliding)
+            {
+                // just clear of the ground along the falling path (the root follows the surface
+                // heights from the start tile down to the destination), level, keeping formation
+                var glidePos = hq * m.slot;
+                glidePos.y = 0.04f + m.span * 0.12f;
+                pos = Vector3.Lerp(pos, glidePos, k);
+                rot = Quaternion.Slerp(rot, hq * Quaternion.Euler(4f, 0f, Mathf.Clamp(-turnRate * 0.2f, -20f, 20f)), k);
+                return;
+            }
             float height = FlightHeight + m.span * 0.3f + 0.05f * Mathf.Sin(m.phase * 3f);
 
             // settled: each member circles the tile on its own ring, about half of them the other way

@@ -189,19 +189,17 @@ namespace NaturalHistory.Players
             // land, nothing in the way (mountains, solid rock under water, ice). Failing that, the
             // start alone.
             bool sea = GameOptions.StartsUnderSea(AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GameOptions.StartAge);
-            var candidates = new List<HexCell>();
-            var loose = new List<HexCell>();
-            int margin = Mathf.RoundToInt(grid.Height * 0.12f); // keep away from the polar edges
-            for (int r = margin; r < grid.Height - margin; r++)
-            for (int q = 0; q < grid.Width; q++)
+            // In a sea start, seabed of the open ocean (the largest body of water, not a lake or a
+            // small enclosed sea) with room around: at least MinSeabed shallow seabed tiles joined to
+            // it. Failing that, the open ocean anywhere; failing that, any seabed.
+            var ocean = sea ? LargestWater() : null;
+            var roomy = sea ? RoomySeabed(ocean) : null;
+            List<HexCell> candidates = null;
+            foreach (var allowed in sea ? new Func<HexCell, bool>[] { roomy.Contains, ocean.Contains, _ => true } : new Func<HexCell, bool>[] { _ => true })
             {
-                var cell = grid.GetCell(q, r);
-                if (!OpenStart(cell, sea, true)) continue;
-                loose.Add(cell);
-                var around = grid.GetNeighbors(cell);
-                if (around.Count == 6 && around.All(n => OpenStart(n, sea, false))) candidates.Add(cell);
+                candidates = StartCandidates(sea, allowed);
+                if (candidates.Count > 0) break;
             }
-            if (candidates.Count == 0) candidates = loose;
             if (candidates.Count == 0) // all-water map: any non-mountain cell
                 for (int r = 0; r < grid.Height; r++)
                 for (int q = 0; q < grid.Width; q++)
@@ -223,6 +221,65 @@ namespace NaturalHistory.Players
                 result[i] = best;
                 if (best != null) chosen.Add(best);
             }
+            return result;
+        }
+
+        // Start tiles: open (OpenStart) and allowed, best with the whole core open too
+        private List<HexCell> StartCandidates(bool sea, Func<HexCell, bool> allowed)
+        {
+            var candidates = new List<HexCell>();
+            var loose = new List<HexCell>();
+            int margin = Mathf.RoundToInt(grid.Height * 0.12f); // keep away from the polar edges
+            for (int r = margin; r < grid.Height - margin; r++)
+            for (int q = 0; q < grid.Width; q++)
+            {
+                var cell = grid.GetCell(q, r);
+                if (!OpenStart(cell, sea, true) || !allowed(cell)) continue;
+                loose.Add(cell);
+                var around = grid.GetNeighbors(cell);
+                if (around.Count == 6 && around.All(n => OpenStart(n, sea, false))) candidates.Add(cell);
+            }
+            return candidates.Count > 0 ? candidates : loose;
+        }
+
+        private const int MinSeabed = 24; // shallow seabed tiles a sea start should have joined to it
+
+        // Each connected stretch of tiles passing `inside`
+        private List<HashSet<HexCell>> Regions(Func<HexCell, bool> inside)
+        {
+            var regions = new List<HashSet<HexCell>>();
+            var seen = new HashSet<HexCell>();
+            for (int r = 0; r < grid.Height; r++)
+            for (int q = 0; q < grid.Width; q++)
+            {
+                var first = grid.GetCell(q, r);
+                if (first == null || seen.Contains(first) || !inside(first)) continue;
+                var region = new HashSet<HexCell>();
+                var stack = new Stack<HexCell>();
+                stack.Push(first);
+                seen.Add(first);
+                while (stack.Count > 0)
+                {
+                    var c = stack.Pop();
+                    region.Add(c);
+                    foreach (var n in grid.GetNeighbors(c))
+                        if (n != null && !seen.Contains(n) && inside(n)) { seen.Add(n); stack.Push(n); }
+                }
+                regions.Add(region);
+            }
+            return regions;
+        }
+
+        // The world ocean: the largest stretch of connected water
+        private HashSet<HexCell> LargestWater() =>
+            Regions(c => c.IsWater).OrderByDescending(r => r.Count).FirstOrDefault() ?? new HashSet<HexCell>();
+
+        // Shallow seabed of the ocean in stretches of at least MinSeabed tiles
+        private HashSet<HexCell> RoomySeabed(HashSet<HexCell> ocean)
+        {
+            var result = new HashSet<HexCell>();
+            foreach (var region in Regions(c => ocean.Contains(c) && c.Under == UnderKind.Seabed))
+                if (region.Count >= MinSeabed) result.UnionWith(region);
             return result;
         }
 

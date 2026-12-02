@@ -7,7 +7,8 @@
 // drives them per renderer. _Sway rocks tall props gently back and forth, more toward the top
 // (water plants on the seabed: HexGrid.Under uses a material with it set). _Fur draws a coat of
 // hair on mammals (MapFeatureFur.cginc; World/AnimalFur sets it per renderer). Leaf clumps (vertex
-// colour alpha 0) get a procedural leaf texture (MapFeatureLeaves.cginc).
+// colour alpha 0) get a procedural leaf texture (MapFeatureLeaves.cginc). _Jaw swings a marked
+// lower jaw open about its hinge (ApplyJaw; ColonyGroup.Jaw drives it).
 Shader "NaturalHistory/MapFeature"
 {
     Properties
@@ -19,7 +20,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _Stride ("Leg swing (radians)", Float) = 0
         [HideInInspector] _StridePhase ("Leg cycle phase", Float) = 0
         [HideInInspector] _StrideLegs ("Hip height, leg length, leg z min, leg z max", Vector) = (0, 1, -1, 1)
-        [HideInInspector] _StrideMode ("Leg pairs, all legs together", Vector) = (2, 0, 0, 0)
+        [HideInInspector] _StrideMode ("Leg pairs, all legs together, gallop, duty", Vector) = (2, 0, 0, 0)
         [HideInInspector] _Undulate ("Body wave amplitude (fraction of length)", Float) = 0
         [HideInInspector] _UndulatePhase ("Body wave phase", Float) = 0
         [HideInInspector] _UndulateBody ("Tail z, snout z, waves along the body, growth toward the tail", Vector) = (-1, 1, 1, 0.5)
@@ -27,6 +28,8 @@ Shader "NaturalHistory/MapFeature"
         _Sway ("Sway: amplitude, full-sway height, speed, wavelength", Vector) = (0, 1, 1, 1)
         [HideInInspector] _Fur ("Fur: amount, strands per unit, feathers, feather rows per unit", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Lash ("Flagella: beats per second (0 = still)", Float) = 0
+        [HideInInspector] _Jaw ("Jaw open (radians)", Float) = 0
+        [HideInInspector] _JawBounds ("Mesh bounds: min y, size y, min z, size z", Vector) = (0, 1, 0, 1)
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
     }
 
@@ -54,6 +57,8 @@ Shader "NaturalHistory/MapFeature"
             float4 _Sway;
             float4 _Fur;
             float _Lash;
+            float _Jaw;
+            float4 _JawBounds;
         CBUFFER_END
 
         #include "MapFeatureFlap.cginc"
@@ -102,6 +107,7 @@ Shader "NaturalHistory/MapFeature"
                 Varyings o;
                 o.furPos    = v.positionOS.xyz;
                 o.furNormal = v.normalOS;
+                ApplyJaw(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide.xy);
                 ApplyFlap(v.positionOS.xyz, v.normalOS);
                 ApplyUndulate(v.positionOS.xyz, v.normalOS);
                 ApplyStride(v.positionOS.xyz);
@@ -153,10 +159,11 @@ Shader "NaturalHistory/MapFeature"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; half4 color : COLOR; };
 
             float4 vert(Attributes v) : SV_POSITION
             {
+                ApplyJaw(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide.xy);
                 ApplyFlap(v.positionOS.xyz, v.normalOS);
                 ApplyUndulate(v.positionOS.xyz, v.normalOS);
                 ApplyStride(v.positionOS.xyz);
@@ -190,11 +197,12 @@ Shader "NaturalHistory/MapFeature"
             #pragma vertex vert
             #pragma fragment frag
 
-            struct Attributes { float4 positionOS : POSITION; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; half4 color : COLOR; };
 
             float4 vert(Attributes v) : SV_POSITION
             {
                 float3 normalOS = float3(0, 1, 0);
+                ApplyJaw(v.positionOS.xyz, normalOS, v.color.a, v.lashSide.xy);
                 ApplyFlap(v.positionOS.xyz, normalOS);
                 ApplyUndulate(v.positionOS.xyz, normalOS);
                 ApplyStride(v.positionOS.xyz);
@@ -235,6 +243,8 @@ Shader "NaturalHistory/MapFeature"
         float4 _Sway;
         float4 _Fur;
         float _Lash;
+        float _Jaw;
+        float4 _JawBounds;
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
         #include "MapFeatureLeaves.cginc"
@@ -259,6 +269,7 @@ Shader "NaturalHistory/MapFeature"
             UNITY_INITIALIZE_OUTPUT(Input, o);
             o.nhFurPosBand    = float4(v.vertex.xyz, v.texcoord2.x);
             o.nhFurNormalBand = float4(v.normal, v.texcoord2.y);
+            ApplyJaw(v.vertex.xyz, v.normal, v.color.a, v.texcoord.xy);
             ApplyFlap(v.vertex.xyz, v.normal);
             ApplyUndulate(v.vertex.xyz, v.normal);
             ApplyStride(v.vertex.xyz);

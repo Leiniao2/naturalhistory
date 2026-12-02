@@ -6,9 +6,13 @@ namespace NaturalHistory.World
     // Where a selected group can go and what it can attack with the actions it has left this turn
     // (one action per tile, ColonyGroup.MoveAlong; an attack needs an action left on arrival). A
     // breadth-first search from its tile through tiles it can enter, not through a foe; a tile is a
-    // destination if the group can live there and its niche is free. A foe it can fight next to the
-    // start or to a destination is a target, struck from the nearest such tile. Fixed colonies don't
-    // move but strike their neighbours in place. Shown by MovePathView; SpeciesColonies orders it.
+    // destination if its niche there is free (with no food there the group goes hungry, Diets).
+    // Ground it isn't made for costs HP (TerrainStress): of the shortest ways the one losing least
+    // is taken, and none that would cost the group its life. A foe it can fight next to the start
+    // or to a destination is a target, struck from the nearest such tile. Fixed colonies don't
+    // move but strike their neighbours in place. Entering the territory of a player with the
+    // wallace_line realm ability ends the moves for the turn (RealmAbilities.Halts): the way goes
+    // no further than its first tile there. Shown by MovePathView; SpeciesColonies orders it.
     public sealed class MoveRange
     {
         public ColonyGroup Group { get; }
@@ -17,11 +21,14 @@ namespace NaturalHistory.World
 
         private readonly Dictionary<HexCell, int> steps = new();
         private readonly Dictionary<HexCell, HexCell> parent = new();
+        private readonly Dictionary<HexCell, float> hurt = new();
 
         private MoveRange(ColonyGroup group) => Group = group;
 
         public bool Contains(HexCell cell) => cell != null && (Destinations.Contains(cell) || AttackFrom.ContainsKey(cell));
         public int StepsTo(HexCell cell) => cell != null && steps.TryGetValue(cell, out int s) ? s : -1;
+        // HP the group loses on the way to `cell` on ground it isn't made for (TerrainStress)
+        public float HurtTo(HexCell cell) => cell != null && hurt.TryGetValue(cell, out float h) ? h : 0f;
 
         // The tiles from the group's (not included) to `cell`
         public List<HexCell> PathTo(HexCell cell)
@@ -40,24 +47,36 @@ namespace NaturalHistory.World
             if (group == null || group.Cell == null || grid == null || colonies == null || group.JustBorn) return range;
 
             int actions = group.ActionsLeft;
-            int reach = group.CanMove ? actions : 0;
+            int reach = group.CanMove && !group.Halted ? actions : 0;
             range.steps[group.Cell] = 0;
+            range.hurt[group.Cell] = 0f;
             var frontier = new Queue<HexCell>();
+            var expanded = new HashSet<HexCell>();
             frontier.Enqueue(group.Cell);
             while (frontier.Count > 0)
             {
                 var c = frontier.Dequeue();
+                expanded.Add(c);
                 int s = range.steps[c];
                 if (s >= reach) continue;
                 foreach (var n in grid.GetNeighbors(c))
                 {
-                    if (n == null || range.steps.ContainsKey(n) || !group.CanEnter(n)) continue;
+                    if (n == null || expanded.Contains(n) || !group.CanEnter(n)) continue;
+                    float h = range.hurt[c] + TerrainStress.LossOf(group, n);
+                    if (h >= group.Hp) continue; // a way that would kill it
+                    if (range.steps.TryGetValue(n, out int known))
+                    {
+                        // reached as soon another way: keep whichever loses less HP
+                        if (known == s + 1 && h < range.hurt[n]) { range.hurt[n] = h; range.parent[n] = c; }
+                        continue;
+                    }
                     if (SpeciesColonies.Attackable(group, n) != null) continue; // a foe's tile: a target, not a way through
                     if (!colonies.OpenTo(n, group)) continue; // another side's tile (one side a tile), unless it pushes them out
                     range.steps[n] = s + 1;
                     range.parent[n] = c;
-                    frontier.Enqueue(n);
-                    if (group.CanLiveAt(n) && colonies.NicheFreeFor(n, group)) range.Destinations.Add(n);
+                    range.hurt[n] = h;
+                    if (!RealmAbilities.Halts(group, c, n)) frontier.Enqueue(n); // (a halt: no further this turn)
+                    if (colonies.NicheFreeFor(n, group)) range.Destinations.Add(n); // (with no food there it goes hungry, Diets)
                 }
             }
 
@@ -82,34 +101,47 @@ namespace NaturalHistory.World
 
         // ---------- Beyond this turn (MoveOrders) ----------
 
-        // Whether the group may end a turn on `cell`: it can live there and its niche is free
+        // Whether the group may end a turn on `cell`: it can get there and its niche is free
         public static bool CanStop(ColonyGroup group, HexCell cell, SpeciesColonies colonies)
         {
-            if (group == null || cell == null || colonies == null || !group.CanLiveAt(cell)) return false;
+            if (group == null || cell == null || colonies == null || !group.CanEnter(cell)) return false;
             return colonies.NicheFreeFor(cell, group) && colonies.OpenTo(cell, group);
         }
 
         // The shortest way over the whole map from the group's tile to `target` (not included its
-        // own tile), through tiles it can enter and not through a foe; null if there is none or
-        // it can't stop there. A breadth-first search: one action per tile, as MoveAlong spends.
+        // own tile), through tiles it can enter and not through a foe, of those the one over the
+        // least unsuited ground (TerrainStress); null if there is none or it can't stop there. A
+        // breadth-first search: one action per tile, as MoveAlong spends.
         public static List<HexCell> FarPath(ColonyGroup group, HexCell target, SpeciesColonies colonies)
         {
             var grid = HexGrid.Instance;
             if (group == null || group.Cell == null || target == null || target == group.Cell || grid == null || !group.CanMove) return null;
             if (!CanStop(group, target, colonies)) return null;
             var parent = new Dictionary<HexCell, HexCell> { [group.Cell] = null };
+            var depth = new Dictionary<HexCell, int> { [group.Cell] = 0 };
+            var hurt = new Dictionary<HexCell, float> { [group.Cell] = 0f };
+            var expanded = new HashSet<HexCell>();
             var frontier = new Queue<HexCell>();
             frontier.Enqueue(group.Cell);
             while (frontier.Count > 0)
             {
                 var c = frontier.Dequeue();
+                expanded.Add(c);
                 if (c == target) break;
                 foreach (var n in grid.GetNeighbors(c))
                 {
-                    if (n == null || parent.ContainsKey(n) || !group.CanEnter(n)) continue;
+                    if (n == null || expanded.Contains(n) || !group.CanEnter(n)) continue;
+                    float h = hurt[c] + TerrainStress.Of(group, n);
+                    if (parent.ContainsKey(n))
+                    {
+                        if (depth[n] == depth[c] + 1 && h < hurt[n]) { hurt[n] = h; parent[n] = c; }
+                        continue;
+                    }
                     if (SpeciesColonies.Attackable(group, n) != null) continue;
                     if (!colonies.OpenTo(n, group)) continue;
                     parent[n] = c;
+                    depth[n] = depth[c] + 1;
+                    hurt[n] = h;
                     frontier.Enqueue(n);
                 }
             }
@@ -122,18 +154,21 @@ namespace NaturalHistory.World
 
         // How many turns walking `path` takes, this one counting as the first: the actions left
         // now, then a full turn's moves (CombatStats.moves) each turn, every turn ending on a tile
-        // it can stop on (CanStop), so a turn may fall short. `legs` gets the number of path tiles
+        // it can stop on (CanStop), so a turn may fall short, and ending on the first tile of a
+        // territory that halts it (RealmAbilities.Halts). `legs` gets the number of path tiles
         // covered by the end of each turn. -1 if it can't get there.
         public static int TurnsAlong(ColonyGroup group, List<HexCell> path, SpeciesColonies colonies, List<int> legs = null)
         {
             legs?.Clear();
             if (group == null || path == null || path.Count == 0) return path != null && path.Count == 0 ? 0 : -1;
             int perTurn = Mathf.Max(1, group.Stats.moves);
-            int actions = group.JustBorn ? 0 : group.ActionsLeft;
+            int actions = group.JustBorn || group.Halted ? 0 : group.ActionsLeft;
             int at = 0, turn = 1;
             for (int guard = 0; guard < 200; guard++)
             {
                 int to = Mathf.Min(path.Count, at + actions);
+                for (int k = at; k < to; k++)
+                    if (RealmAbilities.Halts(group, k == 0 ? group.Cell : path[k - 1], path[k])) { to = k + 1; break; }
                 while (to > at && !CanStop(group, path[to - 1], colonies)) to--;
                 if (to == at && actions >= perTurn) return -1; // a full turn can't reach a tile to stop on
                 at = to;

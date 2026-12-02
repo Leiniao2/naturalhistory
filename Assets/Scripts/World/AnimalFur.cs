@@ -23,6 +23,9 @@ namespace NaturalHistory.World
 
         private static readonly HashSet<string> vividGroups  = new() { "Parrot", "Kingfisher", "Hummingbird" };
         private static readonly HashSet<string> vividSpecies = new() { "mandarin_duck" };
+        // Birds whose loose feathers lie like hair (moa): drawn with a coat of strands, not feather rows
+        private static readonly HashSet<string> hairFeatheredGroups = new() { "Moa" };
+        private const float HairFeatherFur = 1.0f;
 
         // Groups with no or little hair (0 = none)
         private static readonly Dictionary<string, float> groupFur = new()
@@ -54,13 +57,14 @@ namespace NaturalHistory.World
 
         // Plain-coloured birds: drawn with feathers
         public static bool Feathered(SpeciesDefinition def) =>
-            def != null && !vividSpecies.Contains(def.id) && (def.group == null || !vividGroups.Contains(def.group)) &&
+            def != null && !vividSpecies.Contains(def.id) && (def.group == null || (!vividGroups.Contains(def.group) && !hairFeatheredGroups.Contains(def.group))) &&
             System.Linq.Enumerable.Contains(EvolutionData.TagsOf(def), "Bird");
 
         public static float Amount(SpeciesDefinition def)
         {
             if (def == null) return 0f;
             if (speciesFur.TryGetValue(def.id, out float f)) return f;
+            if (def.group != null && hairFeatheredGroups.Contains(def.group)) return HairFeatherFur;
             if (def.group != null && groupFur.TryGetValue(def.group, out f)) return f;
             return System.Linq.Enumerable.Contains(EvolutionData.TagsOf(def), "Mammal") ? 1f : 0f;
         }

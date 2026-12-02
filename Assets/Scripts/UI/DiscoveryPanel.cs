@@ -48,6 +48,7 @@ namespace NaturalHistory.UI
             {
                 Discoveries.Kind.Animal => "New animal discovered",
                 Discoveries.Kind.Plant  => "New plant discovered",
+                Discoveries.Kind.Rival  => "Rival discovered",
                 _                       => "New landscape discovered",
             });
             title.text  = d.title;

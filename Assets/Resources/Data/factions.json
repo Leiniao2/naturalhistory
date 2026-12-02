@@ -44,6 +44,26 @@
           "description": "Cold-adapted elephant of the Ice Age mammoth steppe.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "vast_eurasia",
+          "name": "Vast Eurasia",
+          "description": "Reproducing costs 15% less EP.",
+          "early": true
+        },
+        {
+          "id": "mammoth_steppe",
+          "name": "Mammoth Steppe",
+          "description": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
+          "early": false
+        },
+        {
+          "id": "silk_road_corridor",
+          "name": "Silk Road Corridor",
+          "description": "+1 EP a turn for every 10 tiles of territory (up to +3).",
+          "early": true
+        }
       ]
     },
     {
@@ -89,6 +109,26 @@
           "age": "Quaternary",
           "description": "Ambush predator preserved by the thousand in the La Brea tar pits.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "bone_wars",
+          "name": "Bone Wars",
+          "description": "40% more EP for wiping out a foe.",
+          "early": true
+        },
+        {
+          "id": "great_plains",
+          "name": "Great Plains",
+          "description": "In plain, steppe and savanna climates: +10% attack, +1 vision.",
+          "early": false
+        },
+        {
+          "id": "great_lakes",
+          "name": "Great Lakes",
+          "description": "On lakes and their shores: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "early": false
         }
       ]
     },
@@ -136,6 +176,26 @@
           "description": "Largest living cat, from the Indian forests to the Sunda islands.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "humid_recovery",
+          "name": "Humid Recovery",
+          "description": "Every group heals 5% HP each turn, even after acting.",
+          "early": true
+        },
+        {
+          "id": "rainforest_maze",
+          "name": "Rainforest Maze",
+          "description": "In rainforest and wetland climates: 15% less damage taken, can't be ambushed.",
+          "early": false
+        },
+        {
+          "id": "himalaya",
+          "name": "Himalaya",
+          "description": "On hills and mountains: 15% less damage taken.",
+          "early": false
+        }
       ]
     },
     {
@@ -181,6 +241,26 @@
           "age": "Quaternary",
           "description": "Largest living land animal, shaper of the savanna.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ancient_craton",
+          "name": "Ancient Craton",
+          "description": "10% less damage taken in your territory.",
+          "early": true
+        },
+        {
+          "id": "savanna_herds",
+          "name": "Savanna Herds",
+          "description": "In savanna, steppe and desert climates, next to a friendly group: 15% less damage taken, +5% attack.",
+          "early": false
+        },
+        {
+          "id": "sahara_pump",
+          "name": "Sahara Pump",
+          "description": "Where desert meets other climates: +10% attack.",
+          "early": false
         }
       ]
     },
@@ -235,6 +315,26 @@
           "description": "Elephant-sized sloth of the Pleistocene pampas.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "biodiversity_hotspot",
+          "name": "Biodiversity Hotspot",
+          "description": "Evolving costs 10% less EP.",
+          "early": true
+        },
+        {
+          "id": "amazon_rivers",
+          "name": "Amazon Rivers",
+          "description": "On tiles with a river: +10% attack, 10% less damage taken.",
+          "early": false
+        },
+        {
+          "id": "garden_of_species",
+          "name": "Garden of Species",
+          "description": "3% less damage taken for every 3 species you have (up to 12%).",
+          "early": true
+        }
       ]
     },
     {
@@ -280,6 +380,26 @@
           "age": "Quaternary",
           "description": "Rhino-sized wombat relative, the largest marsupial ever.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "ediacara_hills",
+          "name": "Ediacara Hills",
+          "description": "On shallow seabed, reproducing costs 15% less EP.",
+          "early": true
+        },
+        {
+          "id": "ancient_poor_soils",
+          "name": "Ancient Poor Soils",
+          "description": "30% less HP lost to hunger everywhere.",
+          "early": true
+        },
+        {
+          "id": "wallace_line",
+          "name": "Wallace Line",
+          "description": "Other players' groups that enter your territory can't move again that turn.",
+          "early": false
         }
       ]
     },
@@ -327,6 +447,26 @@
           "description": "Hawaiian goose, descended from Canada geese that reached the islands.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "atoll",
+          "name": "Atoll",
+          "description": "On shallow seabed next to land: 15% less damage taken.",
+          "early": true
+        },
+        {
+          "id": "rafting",
+          "name": "Rafting",
+          "description": "A reproduced copy can be placed up to 2 tiles away, across one water tile.",
+          "early": false
+        },
+        {
+          "id": "island_radiation",
+          "name": "Island Radiation",
+          "description": "On small islands (12 tiles or fewer), evolving costs 15% less EP.",
+          "early": false
+        }
       ]
     },
     {
@@ -372,6 +512,26 @@
           "age": "Quaternary",
           "description": "Breeds on sea ice through the Antarctic winter.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "southern_ocean_upwelling",
+          "name": "Southern Ocean Upwelling",
+          "description": "In water averaging below 12 °C: 40% less HP lost to hunger, resting heals an extra 10% of max HP.",
+          "early": true
+        },
+        {
+          "id": "ice_fortress",
+          "name": "Ice Fortress",
+          "description": "On tiles averaging below 0 °C: 25% less damage taken.",
+          "early": false
+        },
+        {
+          "id": "polar_night",
+          "name": "Polar Night",
+          "description": "Groups that rest heal an extra 15% of their max HP.",
+          "early": true
         }
       ]
     },
@@ -419,6 +579,26 @@
           "description": "Eurypterid of the salty lagoons of New York; its state fossil.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "burgess_shale",
+          "name": "Burgess Shale",
+          "description": "60% more EP for first contact with each rival realm.",
+          "early": true
+        },
+        {
+          "id": "great_carbonate_bank",
+          "name": "Great Carbonate Bank",
+          "description": "On shallow seabed: 15% less damage taken.",
+          "early": true
+        },
+        {
+          "id": "canadian_shield",
+          "name": "Canadian Shield",
+          "description": "On your habitat center's 7 core tiles: 25% less damage taken.",
+          "early": false
+        }
       ]
     },
     {
@@ -464,6 +644,26 @@
           "age": "Devonian",
           "description": "Lobe-finned fish from Latvia, halfway between fish and tetrapod.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "drifter",
+          "name": "Drifter",
+          "description": "+10 EP each time a new period begins.",
+          "early": true
+        },
+        {
+          "id": "warm_and_cold",
+          "name": "Warm and Cold",
+          "description": "On tiles averaging below 10 °C or above 25 °C: 10% less damage taken.",
+          "early": false
+        },
+        {
+          "id": "baltic_amber",
+          "name": "Baltic Amber",
+          "description": "+5 EP whenever one of your groups is wiped out.",
+          "early": true
         }
       ]
     },
@@ -511,6 +711,26 @@
           "description": "One of the first reptiles, found inside fossil tree stumps at Joggins, Nova Scotia.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "mistaken_point",
+          "name": "Mistaken Point",
+          "description": "On deep seabed: 15% less damage taken, resting heals an extra 10% of max HP.",
+          "early": true
+        },
+        {
+          "id": "opportunist",
+          "name": "Opportunist",
+          "description": "+20% damage against targets below half HP.",
+          "early": true
+        },
+        {
+          "id": "caledonian_mountains",
+          "name": "Caledonian Mountains",
+          "description": "On hills and mountains: +10% attack.",
+          "early": false
+        }
       ]
     },
     {
@@ -556,6 +776,26 @@
           "age": "Quaternary",
           "description": "Shaggy rhino of the Ice Age steppe.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "cold_hunting_grounds",
+          "name": "Cold Hunting Grounds",
+          "description": "On tiles averaging below 5 °C: +10% attack.",
+          "early": true
+        },
+        {
+          "id": "siberian_traps",
+          "name": "Siberian Traps",
+          "description": "On or next to volcanoes, geothermal fields and vents: +10% attack, 10% less damage taken.",
+          "early": false
+        },
+        {
+          "id": "extinction_survivors",
+          "name": "Extinction Survivors",
+          "description": "Every group heals 50% HP when a new period begins.",
+          "early": true
         }
       ]
     },
@@ -603,6 +843,26 @@
           "description": "First non-avian dinosaur found with feathers, from the Jehol biota, Liaoning.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "chengjiang",
+          "name": "Chengjiang",
+          "description": "Evolving costs 12% less EP.",
+          "early": true
+        },
+        {
+          "id": "karst",
+          "name": "Karst",
+          "description": "Underground in caves and rock: 20% less damage taken, can't be ambushed.",
+          "early": false
+        },
+        {
+          "id": "terrane_assembly",
+          "name": "Terrane Assembly",
+          "description": "+1 EP a turn for each other player whose territory borders yours (up to +2).",
+          "early": false
+        }
       ]
     },
     {
@@ -648,6 +908,26 @@
           "age": "Cretaceous",
           "description": "Sail-backed semi-aquatic predator of North African rivers.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "continental_jigsaw",
+          "name": "Continental Jigsaw",
+          "description": "10% less damage taken next to a friendly group.",
+          "early": true
+        },
+        {
+          "id": "vast_heartland",
+          "name": "Vast Heartland",
+          "description": "Your habitat center's core grows from 7 to 19 tiles.",
+          "early": true
+        },
+        {
+          "id": "widespread_species",
+          "name": "Widespread Species",
+          "description": "A species with 4 or more of your groups gets +10% attack.",
+          "early": false
         }
       ]
     },
@@ -695,6 +975,26 @@
           "description": "Griffinfly with a 70 cm wingspan, from Commentry, France.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "old_red_sandstone",
+          "name": "Old Red Sandstone",
+          "description": "In fresh water and on lake beds: +10% attack.",
+          "early": true
+        },
+        {
+          "id": "landfall_pioneers",
+          "name": "Landfall Pioneers",
+          "description": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn and the next.",
+          "early": false
+        },
+        {
+          "id": "coal_swamps",
+          "name": "Coal Swamps",
+          "description": "In wetland climates: 15% less damage taken, +5% attack.",
+          "early": false
+        }
       ]
     },
     {
@@ -740,6 +1040,26 @@
           "age": "Jurassic",
           "description": "Double-crested predator of Early Jurassic Arizona.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "recovery_pioneers",
+          "name": "Recovery Pioneers",
+          "description": "For 3 turns after a new period begins, reproducing costs 40% less EP.",
+          "early": true
+        },
+        {
+          "id": "megamonsoon_interior",
+          "name": "Megamonsoon Interior",
+          "description": "In desert and dry climates: 40% less HP lost to hunger, 10% less damage taken.",
+          "early": false
+        },
+        {
+          "id": "one_continent",
+          "name": "One Continent",
+          "description": "On land: +10% attack.",
+          "early": false
         }
       ]
     },
@@ -787,6 +1107,26 @@
           "description": "Hornless rhino of Oligocene Asia, one of the largest land mammals.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "heir",
+          "name": "Heir",
+          "description": "At the start, inherits one early ability of Laurentia, Baltica, Siberia or Avalonia at random, at 70% strength.",
+          "early": true
+        },
+        {
+          "id": "temperate_woodland",
+          "name": "Temperate Woodland",
+          "description": "On land averaging 5–20 °C: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "early": false
+        },
+        {
+          "id": "northern_seasons",
+          "name": "Northern Seasons",
+          "description": "On tiles averaging below 15 °C: 30% less HP lost to hunger.",
+          "early": true
+        }
       ]
     },
     {
@@ -832,6 +1172,26 @@
           "age": "Paleogene",
           "description": "Serpentine early whale from Wadi Al-Hitan, Egypt.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "warm_seaway",
+          "name": "Warm Seaway",
+          "description": "In sea averaging 22 °C or more: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "early": true
+        },
+        {
+          "id": "seaway_crossroads",
+          "name": "Seaway Crossroads",
+          "description": "In salt water, evolving costs 10% less EP.",
+          "early": true
+        },
+        {
+          "id": "mediterranean_remnant",
+          "name": "Mediterranean Remnant",
+          "description": "On coastal land: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "early": false
         }
       ]
     },
@@ -879,6 +1239,26 @@
           "description": "Enormous filter-feeding bony fish.",
           "bonusEvolutionPoints": 10
         }
+      ],
+      "abilities": [
+        {
+          "id": "world_ocean",
+          "name": "World Ocean",
+          "description": "+1 vision in salt water.",
+          "early": true
+        },
+        {
+          "id": "open_ocean_hunters",
+          "name": "Open-Ocean Hunters",
+          "description": "+10% attack in salt water.",
+          "early": true
+        },
+        {
+          "id": "ring_of_fire",
+          "name": "Ring of Fire",
+          "description": "On vents, seamounts, geothermal fields and volcanoes: 50% less HP lost to hunger, resting heals an extra 15% of max HP.",
+          "early": false
+        }
       ]
     },
     {
@@ -924,6 +1304,26 @@
           "age": "Quaternary",
           "description": "The largest eagle known, which hunted moa.",
           "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "fragment_of_gondwana",
+          "name": "Fragment of Gondwana",
+          "description": "With no other player's group within 5 tiles: 10% less damage taken, one turn less between births.",
+          "early": true
+        },
+        {
+          "id": "relict_ark",
+          "name": "Relict Ark",
+          "description": "+4% attack, defense and HP for each period a species predates the current one (up to +20%).",
+          "early": false
+        },
+        {
+          "id": "southern_alps",
+          "name": "Southern Alps",
+          "description": "On hills and mountains: resting heals an extra 15% of max HP.",
+          "early": false
         }
       ]
     }
