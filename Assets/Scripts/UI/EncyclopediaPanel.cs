@@ -226,6 +226,10 @@ namespace NaturalHistory.UI
             if (!string.IsNullOrEmpty(def.diet)) lines.Add(Loc.F("Diet: {0}", Loc.T(def.diet)));
             lines.Add(World.Diets.Describe(def, int.MaxValue));
             lines.AddRange(World.Diets.Enemies(def));
+            if (World.Bioworks.For(def) is World.BioworkDefinition work)
+                lines.Add(Loc.F("Builds: {0} ({1})", Loc.T(work.name), World.Bioworks.Effects(work)));
+            var wrecks = World.Bioworks.All.Where(w => World.Bioworks.Wrecks(def, w)).Select(w => Loc.T(w.name)).ToList();
+            if (wrecks.Count > 0) lines.Add(Loc.F("Wrecks: {0}", string.Join(", ", wrecks)));
             if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", AnimalPanel.FormatSize(def.sizeCm)));
             if (def.habitats is { Count: > 0 })
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(AnimalPanel.HabitatName))));

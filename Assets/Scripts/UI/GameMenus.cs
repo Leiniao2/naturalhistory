@@ -143,6 +143,7 @@ namespace NaturalHistory.UI
             NaturalEvents.Announced += OnPhenomenon;
             Combat.Reported += OnPhenomenon;
             Territory.TerritoryManager.Reported += OnPhenomenon;
+            World.Bioworks.Reported += OnPhenomenon;
             // the title screen goes first, so the new period's panel can show over the new game
             playersPanel.Loading = work => loading.Run("Creating the world…", work);
             playersPanel.NewGameStarting += () => { mainMenu.InGame = true; mainMenu.Hide(); };
@@ -284,6 +285,7 @@ namespace NaturalHistory.UI
             NaturalEvents.Announced -= OnPhenomenon;
             Combat.Reported -= OnPhenomenon;
             Territory.TerritoryManager.Reported -= OnPhenomenon;
+            World.Bioworks.Reported -= OnPhenomenon;
             if (Progression != null) Progression.Changed -= OnProgressionChanged;
             if (Progression != null) Progression.Earned -= ShowToast;
             if (EvolutionManager.Instance != null) EvolutionManager.Instance.Changed -= OnProgressionChanged;

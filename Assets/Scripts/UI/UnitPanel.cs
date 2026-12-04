@@ -13,7 +13,8 @@ namespace NaturalHistory.UI
 {
     // Bottom-centre card for the selected animal group of the human player: portrait, species,
     // and its actions: open the species' Functions / Behaviors trees, reproduce, evolve (opens the
-    // Evolution Tree panel on this copy), found a habitat center (the group settles down into it).
+    // Evolution Tree panel on this copy), found a habitat center (the group settles down into it),
+    // build its species' biowork (the group is used up in it, World/Bioworks).
     public class UnitPanel
     {
         private readonly VisualElement panel, portrait;
@@ -27,6 +28,8 @@ namespace NaturalHistory.UI
         private Action onYes; // what the confirmation's yes does other than culling (founding a center)
         private readonly Button foundButton;
         private string foundBlocker; // why founding a center is greyed out (TerritoryManager.FoundBlocker), or null
+        private readonly Button buildButton;
+        private string buildBlocker; // why building is greyed out (Bioworks.Blocker), or null
         private readonly VisualElement root;
         private string breedBlocker;   // why reproducing is greyed out (EvolutionManager.ReproduceBlocker), or null
         private bool breedTipShown;
@@ -110,6 +113,23 @@ namespace NaturalHistory.UI
             });
             foundButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
             foundButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+
+            // Build: the group builds its species' biowork where it stands and is used up in it (after a yes)
+            buildButton = new Button(AskBuild) { name = "unit-build" };
+            buildButton.AddToClassList("unit-button");
+            foundButton.parent.Insert(foundButton.parent.IndexOf(foundButton) + 1, buildButton);
+            buildButton.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                var def = Copy?.group != null ? Bioworks.For(Copy.group.Definition) : null;
+                if (def == null || buildBlocker != null) return; // greyed out: BreedTip says why
+                restTip.text = Loc.F("Build a {0} here: the group is used up in building it. {1}", Loc.T(def.name), Loc.T(def.description))
+                             + "\n" + Bioworks.Effects(def);
+                restTip.RemoveFromClassList("hidden");
+                restTip.BringToFront();
+                PlaceTip(root, e.position);
+            });
+            buildButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
+            buildButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
 
             // Rise / Sink: into the layer above or below on its tile, for those that can (fliers
             // into the sky, air-breathers of the water to the surface, burrowers into the ground);
@@ -240,6 +260,29 @@ namespace NaturalHistory.UI
             };
         }
 
+        // Building a biowork, asked first: the group is used up in it
+        private void AskBuild()
+        {
+            var copy = Copy;
+            var works = Bioworks.Instance;
+            var work = copy?.group != null ? Bioworks.For(copy.group.Definition) : null;
+            if (work == null || works == null) return;
+            var def = GameDataLoader.GetSpecies(copy.species);
+            cullText.text = Loc.F("Have this group of {0} build a {1} here? The group will be used up in it.",
+                                  Loc.T(def != null ? def.commonName : copy.species), Loc.T(work.name))
+                          + "\n" + Bioworks.Effects(work);
+            cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
+            cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Build");
+            cullConfirm.RemoveFromClassList("hidden");
+            cullConfirm.BringToFront();
+            onYes = () =>
+            {
+                if (copy.group == null) return;
+                works.Build(copy.group, out var message);
+                if (message != null) Message?.Invoke(message);
+            };
+        }
+
         private void Confirm()
         {
             var yes = onYes;
@@ -290,7 +333,7 @@ namespace NaturalHistory.UI
             {
                 var mouse = Input.mousePosition;
                 at = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(mouse.x, Screen.height - mouse.y));
-                foreach (var (button, blocker) in new[] { (reproduceButton, breedBlocker), (riseButton, riseBlocker), (sinkButton, sinkBlocker), (foundButton, foundBlocker) })
+                foreach (var (button, blocker) in new[] { (reproduceButton, breedBlocker), (riseButton, riseBlocker), (sinkButton, sinkBlocker), (foundButton, foundBlocker), (buildButton, buildBlocker) })
                     if (!string.IsNullOrEmpty(blocker) && !button.enabledSelf && button.resolvedStyle.display == DisplayStyle.Flex && button.worldBound.Contains(at))
                         why = blocker;
                 over = why != null;
@@ -339,6 +382,8 @@ namespace NaturalHistory.UI
                 Loc.T(a.name) + (Abilities.Unlocked(def, a) ? "" : " " + Loc.T("(locked)"))));
             detailLabel.text = $"{def.scientificName}  ·  {copies}\n{combat}\n{breed}  ·  {evolve}"
                              + (abilities.Length > 0 ? "\n" + Loc.F("Abilities: {0}", abilities) : "");
+            if (Bioworks.Instance?.At(Copy.group.Cell) is Biowork here && here.Owner != null && here.Owner.Index == Copy.group.Owner.Index)
+                detailLabel.text += "\n" + Loc.F("On your {0}: {1}", Loc.T(here.Definition.name), Bioworks.Effects(here.Definition));
 
             reproduceButton.SetEnabled(breedBlocker == null);
             evolveButton.EnableInClassList("ready", ready > 0);
@@ -355,6 +400,12 @@ namespace NaturalHistory.UI
             foundButton.text = Loc.T("Found center");
             foundButton.style.display = restButton.style.display;
             foundButton.SetEnabled(foundBlocker == null);
+            var work = Bioworks.For(def);
+            bool builds = work != null && Bioworks.Instance != null && group.Owner != null && group.Owner.IsHuman;
+            buildButton.style.display = builds ? DisplayStyle.Flex : DisplayStyle.None;
+            buildBlocker = builds ? Bioworks.Instance.Blocker(group) : null;
+            buildButton.text = builds ? Loc.F("Build {0}", Loc.T(work.name)) : "";
+            buildButton.SetEnabled(builds && buildBlocker == null);
             ShowShift(riseButton, group.LayerAbove, "Rise", ref riseBlocker);
             ShowShift(sinkButton, group.LayerBelow, "Sink", ref sinkBlocker);
         }
@@ -383,7 +434,7 @@ namespace NaturalHistory.UI
         }
 
         private static float HealShare(ColonyGroup g) =>
-            ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) * (g.OnOwnCenter ? ColonyGroup.CenterHealFactor : 1f);
+            ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) * (g.OnOwnCenter ? ColonyGroup.CenterHealFactor : 1f) * Bioworks.HealFactor(g);
 
         private void ShowTree(ProgressionTree tree)
         {

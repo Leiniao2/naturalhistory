@@ -27039,6 +27039,310 @@
   {
    "k": "{0} and {1} more",
    "v": "{0}等另外{1}种"
+  },
+  {
+   "k": "Tube reef",
+   "v": "管礁"
+  },
+  {
+   "k": "Sponge reef",
+   "v": "海绵礁"
+  },
+  {
+   "k": "Crinoid garden",
+   "v": "海百合园"
+  },
+  {
+   "k": "Shell bank",
+   "v": "贝壳滩"
+  },
+  {
+   "k": "Termite mound",
+   "v": "白蚁丘"
+  },
+  {
+   "k": "Ant nest",
+   "v": "蚁巢"
+  },
+  {
+   "k": "Beehive",
+   "v": "蜂巢"
+  },
+  {
+   "k": "Beaver pond",
+   "v": "河狸塘"
+  },
+  {
+   "k": "Burrow warren",
+   "v": "洞穴群"
+  },
+  {
+   "k": "Nesting ground",
+   "v": "筑巢地"
+  },
+  {
+   "k": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes.",
+   "v": "由微小矿质管组成的丛林，是埃迪卡拉纪末期海洋中最早由动物建造的礁。其中的动物藏身于管间。"
+  },
+  {
+   "k": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals.",
+   "v": "海绵与古杯动物在海底长成丘与墙。它们滤净海水，庇护小动物。"
+  },
+  {
+   "k": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders.",
+   "v": "一代代珊瑚在前辈的骨骼上建成礁，是海中最富饶之地。它的缝隙庇护动物，也养活大群啃食者和滤食者。"
+  },
+  {
+   "k": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone.",
+   "v": "海底摇曳的海百合与花边般的苔藓虫草甸。数百万年间，它们的骨骼堆积成整层石灰岩。"
+  },
+  {
+   "k": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in.",
+   "v": "双壳类层层胶结成滩和礁，就像今天的牡蛎、白垩纪暖海中的厚壳蛤那样。坚固的庇护所，也是休养的静水。"
+  },
+  {
+   "k": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites.",
+   "v": "比人还高的土塔，靠自身的通风道降温，内部的真菌园养活数百万只白蚁。"
+  },
+  {
+   "k": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life.",
+   "v": "深埋地下的巢室与隧道，还有切叶蚁的真菌园。整个蚁群以生命守护它。"
+  },
+  {
+   "k": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times.",
+   "v": "空心树中的蜡质巢脾，装满蜂蜜与花粉。它的储备让蜂群度过艰难时期。"
+  },
+  {
+   "k": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it.",
+   "v": "用木头和泥筑成的坝把山谷淹成池塘，家族的巢屋就在中央。周围长出一整片湿地。"
+  },
+  {
+   "k": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos.",
+   "v": "挖入地下的洞穴迷宫，炎热时凉爽，又能躲避捕食者：二齿兽的螺旋洞、鼹形鼠和犰狳的隧道。"
+  },
+  {
+   "k": "{0} ({1}): {2}",
+   "v": "{0}（{1}）：{2}"
+  },
+  {
+   "k": "{0} built: {1}",
+   "v": "{0}已建成：{1}"
+  },
+  {
+   "k": "+{0} EP a turn",
+   "v": "每回合 +{0} EP"
+  },
+  {
+   "k": "A {0} can't be built on this ground",
+   "v": "此处地面无法建造{0}"
+  },
+  {
+   "k": "Build {0}",
+   "v": "建造{0}"
+  },
+  {
+   "k": "Build a {0} here: the group is used up in building it. {1}",
+   "v": "在此建造{0}：建造会耗尽这群动物。{1}"
+  },
+  {
+   "k": "Build",
+   "v": "建造"
+  },
+  {
+   "k": "Builds: {0} ({1})",
+   "v": "可建造：{0}（{1}）"
+  },
+  {
+   "k": "food for {0} on it and next to it",
+   "v": "为其上及相邻地块的{0}动物提供食物"
+  },
+  {
+   "k": "Have this group of {0} build a {1} here? The group will be used up in it.",
+   "v": "让这群{0}在此建造{1}吗？这群动物将被耗尽。"
+  },
+  {
+   "k": "holds the tiles around it",
+   "v": "占据周围地块"
+  },
+  {
+   "k": "Not on a {0}",
+   "v": "不能在{0}上"
+  },
+  {
+   "k": "Not on a habitat center",
+   "v": "不能在栖息地中心上"
+  },
+  {
+   "k": "On your {0}: {1}",
+   "v": "在你的{0}上：{1}"
+  },
+  {
+   "k": "There is already a {0} here",
+   "v": "这里已有{0}"
+  },
+  {
+   "k": "This animal builds nothing",
+   "v": "这种动物不会建造"
+  },
+  {
+   "k": "You took over the {0} of {1}",
+   "v": "你夺取了{1}的{0}"
+  },
+  {
+   "k": "Your {0} has been taken over by {1}",
+   "v": "你的{0}被{1}夺取了"
+  },
+  {
+   "k": "Your {0} was lost as the land changed: only its fossils remain",
+   "v": "你的{0}随地貌改变而消失，只留下化石"
+  },
+  {
+   "k": "your animals on it heal {0}× as fast",
+   "v": "其上你的动物恢复速度 ×{0}"
+  },
+  {
+   "k": "your animals on it take {0}% less damage",
+   "v": "其上你的动物受到的伤害 -{0}%"
+  },
+  {
+   "k": "Your last animal can't build",
+   "v": "你最后一群动物不能用来建造"
+  },
+  {
+   "k": "Nummulite bank",
+   "v": "货币虫滩"
+  },
+  {
+   "k": "Brachiopod bank",
+   "v": "腕足动物滩"
+  },
+  {
+   "k": "Bioturbated seabed",
+   "v": "生物扰动海床"
+  },
+  {
+   "k": "Spider web",
+   "v": "蛛网"
+  },
+  {
+   "k": "Glowworm grotto",
+   "v": "萤火虫洞"
+  },
+  {
+   "k": "Gator hole",
+   "v": "鳄鱼坑"
+  },
+  {
+   "k": "Wallow",
+   "v": "泥塘"
+  },
+  {
+   "k": "Bat roost",
+   "v": "蝙蝠洞"
+  },
+  {
+   "k": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them.",
+   "v": "巨型单细胞有孔虫硬币大小的壳在温暖浅海中堆成滩。吉萨金字塔的石灰岩就是由它们构成的。"
+  },
+  {
+   "k": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs.",
+   "v": "密布海底的腕足动物，是古生代海洋的\"贝类\"。到了二叠纪，Leptodus 及其近亲甚至长成了礁。"
+  },
+  {
+   "k": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water.",
+   "v": "被掘穴动物翻遍的泥底——寒武纪的\"底质革命\"终结了微生物席的时代。洞穴藏住挖掘者，也把食物搅进水里。"
+  },
+  {
+   "k": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast.",
+   "v": "张在植物间的圆网，按重量算比钢还结实。撞进去的东西都会被牢牢粘住。"
+  },
+  {
+   "k": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in.",
+   "v": "潮湿的洞穴，洞顶闪烁着蕈蚊幼虫的蓝光，每只都垂下黏丝，捕捉被光吸引来的猎物。"
+  },
+  {
+   "k": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it.",
+   "v": "由鳄类挖出并维持的水坑。旱季时它是方圆数里最后的水源，整片湿地的生命都挤在它周围。"
+  },
+  {
+   "k": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone.",
+   "v": "大象用象牙和脚在干涸河床上挖出的水坑，以及河马和野牛踩出的泥塘。挖掘者离开很久之后，其他动物仍在那里饮水。"
+  },
+  {
+   "k": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds.",
+   "v": "成千上万只蝙蝠倒挂的洞穴。它们的粪便养活了由甲虫、马陆和霉菌组成的整个洞穴世界。"
+  },
+  {
+   "k": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them.",
+   "v": "一个挨一个的巢，群体在此一起产卵、抚育幼崽：蒙大拿平原上的慈母龙，今天的企鹅和火烈鸟。它们的粪便滋养着周围的水域。"
+  },
+  {
+   "k": "{0}% damage taken",
+   "v": "受到伤害 {0}%"
+  },
+  {
+   "k": "dies off above {0} °C",
+   "v": "高于 {0} °C 时死亡"
+  },
+  {
+   "k": "dies off below {0} °C",
+   "v": "低于 {0} °C 时死亡"
+  },
+  {
+   "k": "food for every diet on it and next to it",
+   "v": "为其上及相邻地块的所有食性提供食物"
+  },
+  {
+   "k": "for each of yours next to it: {0}",
+   "v": "每有一座你的同类建筑相邻：{0}"
+  },
+  {
+   "k": "lives between {0} and {1} °C",
+   "v": "适宜 {0}–{1} °C"
+  },
+  {
+   "k": "other animals entering it are held there for the turn",
+   "v": "其他动物进入后本回合被困住"
+  },
+  {
+   "k": "other animals on it and next to it lose {0}% HP a turn",
+   "v": "其上及相邻的其他动物每回合损失 {0}% HP"
+  },
+  {
+   "k": "Too cold here for a {0}",
+   "v": "这里太冷，无法建造{0}"
+  },
+  {
+   "k": "Too hot here for a {0}",
+   "v": "这里太热，无法建造{0}"
+  },
+  {
+   "k": "Wrecks: {0}",
+   "v": "会破坏：{0}"
+  },
+  {
+   "k": "You claimed a wild {0}",
+   "v": "你占据了一处野生的{0}"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too cold for it",
+   "v": "你的{0}消亡了：气候变得太冷"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too hot for it",
+   "v": "你的{0}消亡了：气候变得太热"
+  },
+  {
+   "k": "Your {0} was caught in a {1}",
+   "v": "你的{0}被{1}困死了"
+  },
+  {
+   "k": "Your {0} was wrecked by a {1}",
+   "v": "你的{0}被{1}破坏了"
+  },
+  {
+   "k": "Your {0} wrecked a {1}",
+   "v": "你的{0}破坏了{1}"
   }
  ]
 }

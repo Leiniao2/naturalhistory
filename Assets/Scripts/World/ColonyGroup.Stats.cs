@@ -185,6 +185,7 @@ namespace NaturalHistory.World
             var effects = TraitBonuses.Effects(this);
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
             if (OnOwnCenter) heal *= CenterHealFactor;
+            heal *= Bioworks.HealFactor(this); // faster on the tile of its owner's biowork
             // hungry: dormancy sleeps it off, blubber halves the loss
             if (!fed && !Abilities.Has(this, Abilities.Dormancy))
                 Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));

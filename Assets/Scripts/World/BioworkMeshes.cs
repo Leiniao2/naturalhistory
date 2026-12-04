@@ -1,0 +1,429 @@
+using System.Collections.Generic;
+using NaturalHistory.Core;
+using UnityEngine;
+
+namespace NaturalHistory.World
+{
+    // The models of bioworks (Bioworks), flat-shaded and vertex-coloured like the other map props,
+    // built round the tile's centre, `size` the tile's radius (centre to corner). Each is bigger and
+    // denser than the tile's own plants and reefs, so a work stands out as something built.
+    public static partial class MapFeatureMeshes
+    {
+        static readonly Color TubeWhite   = new(0.88f, 0.86f, 0.78f);
+        static readonly Color SpongeTan   = new(0.82f, 0.66f, 0.42f);
+        static readonly Color SpongeOchre = new(0.90f, 0.56f, 0.24f);
+        static readonly Color CrinoidRed  = new(0.72f, 0.36f, 0.30f);
+        static readonly Color Bryozoan    = new(0.86f, 0.74f, 0.52f);
+        static readonly Color ShellGrey   = new(0.70f, 0.68f, 0.64f);
+        static readonly Color ShellCream  = new(0.90f, 0.84f, 0.70f);
+        static readonly Color MoundEarth  = new(0.66f, 0.42f, 0.24f);
+        static readonly Color MoundDark   = new(0.50f, 0.32f, 0.20f);
+        static readonly Color WorkedSoil  = new(0.46f, 0.33f, 0.22f);
+        static readonly Color LeafBit     = new(0.40f, 0.62f, 0.22f);
+        static readonly Color Comb        = new(0.95f, 0.72f, 0.20f);
+        static readonly Color Hollow      = new(0.12f, 0.09f, 0.07f);
+        static readonly Color Driftwood   = new(0.48f, 0.36f, 0.24f);
+        static readonly Color Mud         = new(0.38f, 0.30f, 0.22f);
+        static readonly Color NestStraw   = new(0.72f, 0.60f, 0.36f);
+        static readonly Color EggShell    = new(0.92f, 0.88f, 0.78f);
+        static readonly Color SeabedMud   = new(0.52f, 0.46f, 0.36f);
+        static readonly Color WormCast    = new(0.62f, 0.56f, 0.44f);
+        static readonly Color ForamCoin   = new(0.90f, 0.86f, 0.74f);
+        static readonly Color LampShell   = new(0.78f, 0.70f, 0.56f);
+        static readonly Color Silk        = new(1.15f, 1.15f, 1.12f); // >1: stays bright under shading
+        static readonly Color Twig        = new(0.42f, 0.32f, 0.22f);
+        static readonly Color GrottoRock  = new(0.50f, 0.48f, 0.46f);
+        static readonly Color BatDark     = new(0.16f, 0.13f, 0.12f);
+        static readonly Color Glow        = new(0.45f, 1.30f, 1.60f); // glowworm blue, bright
+
+        // sea: on a water tile (a reef's part on the surface and on the seabed is the same model)
+        public static Mesh CreateBiowork(string id, System.Random rng, float size, GeologicalAge age, bool sea)
+        {
+            var b = new Builder();
+            switch (id)
+            {
+                case "tube_reef":      TubeReef(b, rng, size); break;
+                case "sponge_reef":    SpongeReef(b, rng, size); break;
+                case "coral_reef":     CoralReef(b, rng, size, age); break;
+                case "crinoid_garden": CrinoidGarden(b, rng, size); break;
+                case "shell_bank":     ShellBank(b, rng, size); break;
+                case "termite_mound":  TermiteMound(b, rng, size); break;
+                case "ant_nest":       AntNest(b, rng, size); break;
+                case "beehive":        Beehive(b, rng, size, age); break;
+                case "beaver_pond":    BeaverPond(b, rng, size, sea); break;
+                case "burrow_warren":  BurrowWarren(b, rng, size); break;
+                case "nesting_ground": NestingGround(b, rng, size); break;
+                case "bioturbated_seabed": BioturbatedSeabed(b, rng, size); break;
+                case "foram_bank":     ForamBank(b, rng, size); break;
+                case "brachiopod_bank": BrachiopodBank(b, rng, size); break;
+                case "spider_web":     SpiderWeb(b, rng, size); break;
+                case "gator_hole":     GatorHole(b, rng, size, sea); break;
+                case "bat_roost":      BatRoost(b, rng, size); break;
+                case "wallow":         Wallow(b, rng, size, sea); break;
+                case "glowworm_grotto": GlowwormGrotto(b, rng, size); break;
+                default: return null;
+            }
+            return b.ToMesh("Biowork_" + id);
+        }
+
+        // Clusters of thin chalky tubes, like Cloudina: stacked funnels, many leaning together
+        static void TubeReef(Builder b, System.Random rng, float size)
+        {
+            foreach (var p in Scatter(rng, 14, 0.55f * size, 0.08f * size, new List<Vector2>()))
+            {
+                var root = new Vector3(p.x, -0.02f, p.y);
+                for (int k = rng.Next(3, 7); k > 0; k--)
+                {
+                    float h = size * Range(rng, 0.07f, 0.14f);
+                    var tip = root + new Vector3(Range(rng, -0.35f, 0.35f) * h, h, Range(rng, -0.35f, 0.35f) * h);
+                    var c = Shade(rng, TubeWhite, 0.08f);
+                    AddLimb(b, root, Vector3.Lerp(root, tip, 0.5f), 0.12f * h, 0.16f * h, c);   // funnels stacked one in another
+                    AddLimb(b, Vector3.Lerp(root, tip, 0.5f), tip, 0.14f * h, 0.19f * h, c * 1.04f);
+                }
+            }
+        }
+
+        // Vase and barrel sponges round a mound of sponge rock
+        static void SpongeReef(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, new Vector3(0f, 0f, 0f), 0.32f * size, 0.35f, 1, Shade(rng, Stromatolite), true);
+            foreach (var p in Scatter(rng, 13, 0.6f * size, 0.1f * size, new List<Vector2>()))
+            {
+                float lift = Mathf.Max(0f, 0.11f * size * (1f - p.magnitude / (0.34f * size)));
+                var root = new Vector3(p.x, lift - 0.02f, p.y);
+                var color = Shade(rng, rng.NextDouble() < 0.5 ? SpongeTan : SpongeOchre);
+                float h = size * Range(rng, 0.12f, 0.24f);
+                if (rng.NextDouble() < 0.65) AddLimb(b, root, root + Vector3.up * h, 0.14f * h, 0.3f * h, color); // vase
+                else AddBlob(b, rng, root + Vector3.up * 0.3f * h, 0.4f * h, 0.8f, 0, color);                      // barrel
+            }
+        }
+
+        // The period's reef, twice over and denser, round a rocky reef crest
+        static void CoralReef(Builder b, System.Random rng, float size, GeologicalAge age)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.36f * size, 0.3f, 1, Shade(rng, Stromatolite) * 1.1f, true);
+            bool modern = age >= GeologicalAge.Triassic;
+            foreach (var p in Scatter(rng, 22, 0.66f * size, 0.08f * size, new List<Vector2>()))
+            {
+                float lift = Mathf.Max(0f, 0.1f * size * (1f - p.magnitude / (0.38f * size)));
+                var root = new Vector3(p.x, lift - 0.02f, p.y);
+                float r = size * Range(rng, 0.05f, 0.1f);
+                var color = Shade(rng, modern ? CoralColors[rng.Next(CoralColors.Length)] : PaleozoicReefColors[rng.Next(PaleozoicReefColors.Length)]);
+                switch (rng.Next(modern ? 3 : 4))
+                {
+                    case 0: AddBlob(b, rng, root + Vector3.up * r * 0.3f, r * 1.2f, 0.55f, 0, color); break; // brain / tabulate head
+                    case 1:
+                        for (int k = rng.Next(3, 6); k > 0; k--) // branching
+                            AddLimb(b, root, root + new Vector3(Range(rng, -1f, 1f) * r, Range(rng, 1.4f, 2.6f) * r, Range(rng, -1f, 1f) * r), 0.25f * r, 0.12f * r, color);
+                        break;
+                    case 2: // table coral on a stalk
+                        AddLimb(b, root, root + Vector3.up * r * 1.2f, 0.2f * r, 0.2f * r, color * 0.9f);
+                        AddBlob(b, rng, root + Vector3.up * r * 1.3f, r * 1.4f, 0.18f, 0, color);
+                        break;
+                    default: for (int k = rng.Next(2, 5); k > 0; k--) AddCup(b, rng, root, r * 1.5f, color); break; // rugose horns
+                }
+            }
+        }
+
+        // A meadow of sea lilies on long stalks, with fans of bryozoans between
+        static void CrinoidGarden(Builder b, System.Random rng, float size)
+        {
+            foreach (var p in Scatter(rng, 18, 0.65f * size, 0.09f * size, new List<Vector2>()))
+            {
+                var root = new Vector3(p.x, -0.02f, p.y);
+                if (rng.NextDouble() < 0.7) AddCrinoid(b, rng, root, size * Range(rng, 0.22f, 0.38f), Shade(rng, CrinoidRed, 0.15f));
+                else
+                {
+                    float h = size * Range(rng, 0.08f, 0.14f);
+                    var c = Shade(rng, Bryozoan);
+                    for (int k = 0; k < 4; k++) // a lacy fan
+                        AddLimb(b, root, root + new Vector3(Range(rng, -0.6f, 0.6f) * h, h * Range(rng, 0.8f, 1.1f), Range(rng, -0.15f, 0.15f) * h), 0.06f * h, 0.03f * h, c);
+                }
+            }
+        }
+
+        // Shells cemented in heaps: oysters lying flat, rudists standing like horns
+        static void ShellBank(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.4f * size, 0.18f, 1, Shade(rng, ShellGrey) * 0.85f, true);
+            foreach (var p in Scatter(rng, 28, 0.62f * size, 0.06f * size, new List<Vector2>()))
+            {
+                float lift = Mathf.Max(0f, 0.07f * size * (1f - p.magnitude / (0.42f * size)));
+                var root = new Vector3(p.x, lift - 0.01f, p.y);
+                float r = size * Range(rng, 0.035f, 0.06f);
+                var color = Shade(rng, rng.NextDouble() < 0.5 ? ShellGrey : ShellCream);
+                if (rng.NextDouble() < 0.7) AddBlob(b, rng, root + Vector3.up * r * 0.25f, r, 0.35f, 0, color, true); // flat shell
+                else AddCone(b, rng, root, r * 0.7f, r * 2.4f, color);                                               // rudist horn
+            }
+        }
+
+        // A tall mound of earth with spires, chimneys at the top, and smaller mounds round it
+        static void TermiteMound(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.24f * size, 0.45f, 1, Shade(rng, MoundDark), true);
+            AddCone(b, rng, Vector3.zero, 0.17f * size, 0.62f * size, Shade(rng, MoundEarth));
+            for (int k = rng.Next(3, 6); k > 0; k--)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0.06f, 0.14f) * size;
+                AddCone(b, rng, new Vector3(Mathf.Sin(a) * d, 0f, Mathf.Cos(a) * d), Range(rng, 0.05f, 0.09f) * size, Range(rng, 0.3f, 0.48f) * size, Shade(rng, MoundEarth));
+            }
+            foreach (var p in Scatter(rng, 4, 0.55f * size, 0.18f * size, new List<Vector2> { Vector2.zero }))
+                AddCone(b, rng, new Vector3(p.x, 0f, p.y), Range(rng, 0.06f, 0.1f) * size, Range(rng, 0.12f, 0.24f) * size, Shade(rng, MoundEarth));
+        }
+
+        // A low dome of worked soil with dark entrances, and a trail of leaf bits to it
+        static void AntNest(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.36f * size, 0.28f, 1, Shade(rng, WorkedSoil), true);
+            for (int k = 0; k < 6; k++)
+            {
+                float a = k * Mathf.PI / 3f + Range(rng, -0.3f, 0.3f), d = Range(rng, 0.12f, 0.26f) * size;
+                float y = 0.1f * size * Mathf.Sqrt(Mathf.Max(0f, 1f - (d / (0.36f * size)) * (d / (0.36f * size))));
+                var at = new Vector3(Mathf.Sin(a) * d, y, Mathf.Cos(a) * d);
+                AddBlob(b, rng, at, 0.06f * size, 0.4f, 0, Shade(rng, WorkedSoil) * 1.15f, true);  // a crater of dug-out soil
+                AddBlob(b, rng, at + Vector3.up * 0.018f * size, 0.032f * size, 0.5f, 0, Hollow, true); // its entrance
+            }
+            for (int k = 0; k < 14; k++) // leaf bits carried in
+            {
+                float t = k / 14f;
+                var at = new Vector3(0.38f * size + t * 0.25f * size, 0.005f, Mathf.Sin(t * 5f) * 0.05f * size);
+                AddBlob(b, rng, at, 0.018f * size, 0.25f, 0, Shade(rng, LeafBit, 0.2f), true);
+            }
+        }
+
+        // An old hollow tree with honeycomb hanging from its branch
+        static void Beehive(Builder b, System.Random rng, float size, GeologicalAge age)
+        {
+            var root = Vector3.zero;
+            float s = size * 0.9f;
+            AddLimb(b, root, root + Vector3.up * 0.45f * s, 0.09f * s, 0.07f * s, Shade(rng, Bark));
+            AddBlob(b, rng, root + new Vector3(0.02f * s, 0.2f * s, 0.075f * s), 0.03f * s, 1.4f, 0, Hollow, true); // the hollow
+            var branch = root + Vector3.up * 0.42f * s;
+            var arm = branch + new Vector3(0.28f * s, 0.06f * s, 0f);
+            AddLimb(b, branch, arm, 0.045f * s, 0.03f * s, Shade(rng, Bark));
+            b.Foliage = true;
+            AddBlob(b, rng, root + Vector3.up * 0.62f * s, 0.3f * s, 0.6f, 1, Shade(rng, Leaf));
+            AddBlob(b, rng, arm + Vector3.up * 0.12f * s, 0.18f * s, 0.6f, 1, Shade(rng, LeafLight));
+            b.Foliage = false;
+            for (int k = 0; k < 3; k++) // combs hanging from the branch
+            {
+                var top = Vector3.Lerp(branch, arm, 0.45f + 0.18f * k) - Vector3.up * 0.02f * s;
+                AddBlob(b, rng, top - Vector3.up * 0.09f * s, 0.07f * s, 1.5f, 0, Shade(rng, Comb, 0.08f), true);
+            }
+        }
+
+        // A pond held back by a dam of sticks, the family's lodge out in the water
+        static void BeaverPond(Builder b, System.Random rng, float size, bool sea)
+        {
+            if (!sea) AddOasisShore(b, rng, new Vector3(0f, 0.004f, 0f), 0.4f * size, size, true);
+            // the dam: logs laid across the outflow
+            for (int k = 0; k < 16; k++)
+            {
+                float t = Range(rng, -1f, 1f);
+                var mid = new Vector3(t * 0.42f * size, 0.02f * size + Range(rng, 0f, 0.04f) * size, -0.46f * size + Range(rng, -0.03f, 0.03f) * size);
+                var dir = new Vector3(Range(rng, 0.6f, 1f), Range(rng, -0.15f, 0.15f), Range(rng, -0.5f, 0.5f)).normalized * Range(rng, 0.08f, 0.14f) * size;
+                AddLimb(b, mid - dir, mid + dir, 0.012f * size, 0.01f * size, Shade(rng, Driftwood, 0.15f));
+            }
+            AddBlob(b, rng, new Vector3(0f, 0f, -0.46f * size), 0.12f * size, 0.25f, 0, Shade(rng, Mud), true);
+            // the lodge: a dome of mud and sticks
+            var lodge = new Vector3(0.08f * size, 0f, 0.06f * size);
+            AddBlob(b, rng, lodge, 0.17f * size, 0.6f, 1, Shade(rng, Mud), true);
+            for (int k = 0; k < 18; k++)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), up = Range(rng, 0.2f, 0.9f);
+                var foot = lodge + new Vector3(Mathf.Sin(a) * 0.17f * size * (1f - 0.5f * up), up * 0.09f * size, Mathf.Cos(a) * 0.17f * size * (1f - 0.5f * up));
+                var tip = foot + new Vector3(Range(rng, -1f, 1f), Range(rng, 0.2f, 0.8f), Range(rng, -1f, 1f)).normalized * 0.08f * size;
+                AddLimb(b, foot, tip, 0.008f * size, 0.006f * size, Shade(rng, Driftwood, 0.15f));
+            }
+        }
+
+        // Burrow mouths in low spoil heaps, scattered over the tile
+        static void BurrowWarren(Builder b, System.Random rng, float size)
+        {
+            foreach (var p in Scatter(rng, 9, 0.6f * size, 0.16f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, 0f, p.y);
+                float r = size * Range(rng, 0.06f, 0.09f);
+                AddBlob(b, rng, at, r * 1.4f, 0.32f, 0, Shade(rng, WorkedSoil), true);                        // the spoil heap
+                AddBlob(b, rng, at + new Vector3(0.4f * r, 0.25f * r, 0.4f * r), r * 0.42f, 0.7f, 0, Hollow, true); // the mouth
+            }
+        }
+
+        // Bowl nests of earth and plants side by side, eggs in some of them
+        static void NestingGround(Builder b, System.Random rng, float size)
+        {
+            foreach (var p in Scatter(rng, 9, 0.6f * size, 0.24f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, 0f, p.y);
+                float r = size * Range(rng, 0.1f, 0.13f);
+                AddBlob(b, rng, at, r, 0.32f, 0, Shade(rng, NestStraw), true);              // the mound of the nest
+                AddBlob(b, rng, at + Vector3.up * 0.2f * r, r * 0.62f, 0.2f, 0, Shade(rng, Mud), true); // its hollow
+                if (rng.NextDouble() < 0.75)
+                    for (int k = rng.Next(3, 7); k > 0; k--)
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0f, 0.35f) * r;
+                        AddBlob(b, rng, at + new Vector3(Mathf.Sin(a) * d, 0.32f * r, Mathf.Cos(a) * d), 0.17f * r, 1.3f, 0, Shade(rng, EggShell, 0.05f));
+                    }
+            }
+        }
+        // Mud dug through: worm-cast coils and burrow mouths, mounds of turned sediment
+        static void BioturbatedSeabed(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.5f * size, 0.08f, 1, Shade(rng, SeabedMud), true);
+            foreach (var p in Scatter(rng, 16, 0.6f * size, 0.12f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, 0.01f * size, p.y);
+                if (rng.NextDouble() < 0.5)
+                {
+                    // a coiled cast: blobs along a small spiral
+                    float a0 = Range(rng, 0f, Mathf.PI * 2f);
+                    for (int k = 0; k < 7; k++)
+                    {
+                        float t = k / 7f, a = a0 + t * 4f, r = (0.012f + 0.03f * t) * size;
+                        AddBlob(b, rng, at + new Vector3(Mathf.Sin(a) * r, 0.012f * size * (1f - t), Mathf.Cos(a) * r), 0.014f * size, 0.7f, 0, Shade(rng, WormCast), true);
+                    }
+                }
+                else
+                {
+                    AddBlob(b, rng, at, 0.045f * size, 0.35f, 0, Shade(rng, WormCast), true);           // a mound
+                    AddBlob(b, rng, at + Vector3.up * 0.012f * size, 0.018f * size, 0.5f, 0, Hollow, true); // its burrow
+                }
+            }
+        }
+
+        // Heaps of coin-shaped shells
+        static void ForamBank(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.42f * size, 0.16f, 1, Shade(rng, ForamCoin) * 0.85f, true);
+            foreach (var p in Scatter(rng, 40, 0.6f * size, 0.045f * size, new List<Vector2>()))
+            {
+                float lift = Mathf.Max(0f, 0.065f * size * (1f - p.magnitude / (0.44f * size)));
+                var at = new Vector3(p.x, lift, p.y);
+                AddBlob(b, rng, at, Range(rng, 0.02f, 0.035f) * size, 0.3f, 0, Shade(rng, ForamCoin, 0.08f), true);
+            }
+        }
+
+        // Lamp shells crowded on the bottom, ribbed spiriferids and a few on stalks
+        static void BrachiopodBank(Builder b, System.Random rng, float size)
+        {
+            foreach (var p in Scatter(rng, 26, 0.62f * size, 0.08f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, 0f, p.y);
+                float r = size * Range(rng, 0.03f, 0.05f);
+                var c = Shade(rng, LampShell);
+                if (rng.NextDouble() < 0.3) // standing on its stalk
+                {
+                    var top = at + new Vector3(Range(rng, -0.4f, 0.4f) * r, 2.2f * r, Range(rng, -0.4f, 0.4f) * r);
+                    AddLimb(b, at, top, 0.12f * r, 0.1f * r, c * 0.8f);
+                    AddBlob(b, rng, top, r, 0.55f, 0, c, true);
+                    continue;
+                }
+                AddBlob(b, rng, at + Vector3.up * 0.3f * r, r, 0.45f, 0, c, true);       // the lower valve
+                AddBlob(b, rng, at + Vector3.up * 0.65f * r, r * 0.8f, 0.4f, 0, c * 1.08f, true); // the upper
+                var wing = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)).normalized * 1.4f * r; // the spiriferid's wings
+                AddLimb(b, at + Vector3.up * 0.4f * r - wing, at + Vector3.up * 0.4f * r + wing, 0.12f * r, 0.12f * r, c * 0.95f);
+            }
+        }
+
+        // Orb webs strung between shrubs: spokes and a spiral of bright silk
+        static void SpiderWeb(Builder b, System.Random rng, float size)
+        {
+            foreach (var p in Scatter(rng, 2, 0.3f * size, 0.4f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, 0f, p.y);
+                float h = size * Range(rng, 0.22f, 0.28f), r = size * Range(rng, 0.15f, 0.18f);
+                float yaw = Range(rng, 0f, Mathf.PI);
+                var right = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
+                // the twigs it hangs from
+                var left = at - right * r * 1.15f;
+                var rightPost = at + right * r * 1.15f;
+                // the shrubs it hangs between
+                AddLimb(b, left, left + Vector3.up * h * 1.2f, 0.014f * size, 0.007f * size, Shade(rng, Twig));
+                AddLimb(b, rightPost, rightPost + Vector3.up * h * 1.1f, 0.014f * size, 0.007f * size, Shade(rng, Twig));
+                b.Foliage = true;
+                AddBlob(b, rng, left + Vector3.up * h * 1.1f, 0.09f * size, 0.9f, 0, Shade(rng, Leaf));
+                AddBlob(b, rng, rightPost + Vector3.up * h * 1.0f, 0.08f * size, 0.9f, 0, Shade(rng, LeafLight));
+                b.Foliage = false;
+                var hub = at + Vector3.up * h * 0.75f;
+                Vector3 On(float a, float d) => hub + (right * Mathf.Cos(a) + Vector3.up * Mathf.Sin(a)) * d;
+                const int spokes = 10;
+                float w = 0.0025f * size;
+                for (int k = 0; k < spokes; k++) AddLimb(b, hub, On(k * Mathf.PI * 2f / spokes, r), w, w, Silk);
+                for (int k = 0; k < spokes * 4; k++) // the spiral
+                {
+                    float a0 = k * Mathf.PI * 2f / spokes, a1 = (k + 1) * Mathf.PI * 2f / spokes;
+                    float d0 = r * (0.18f + 0.8f * k / (spokes * 4f)), d1 = r * (0.18f + 0.8f * (k + 1) / (spokes * 4f));
+                    AddLimb(b, On(a0, d0), On(a1, d1), w * 0.8f, w * 0.8f, Silk);
+                }
+                AddLimb(b, left + Vector3.up * h, On(Mathf.PI * 0.85f, r), w, w, Silk); // anchor threads
+                AddLimb(b, rightPost + Vector3.up * h, On(Mathf.PI * 0.15f, r), w, w, Silk);
+                AddBlob(b, rng, hub, 0.012f * size, 1f, 0, BatDark, true); // the spider
+            }
+        }
+
+        // A pool held open by a crocodilian, reeds round it, the croc's back breaking the water
+        static void GatorHole(Builder b, System.Random rng, float size, bool sea)
+        {
+            if (!sea) AddOasisShore(b, rng, new Vector3(0f, 0.004f, 0f), 0.36f * size, size, true);
+            foreach (var p in Scatter(rng, 14, 0.55f * size, 0.06f * size, new List<Vector2>()))
+            {
+                if (p.magnitude < 0.38f * size) continue;
+                var at = new Vector3(p.x, 0f, p.y);
+                for (int k = rng.Next(3, 6); k > 0; k--)
+                    AddLimb(b, at, at + new Vector3(Range(rng, -0.02f, 0.02f), Range(rng, 0.08f, 0.15f), Range(rng, -0.02f, 0.02f)) * size, 0.006f * size, 0.002f * size, Shade(rng, Reed));
+            }
+            // the crocodile: a low knobbly back and a snout
+            var back = new Vector3(0.04f * size, 0.005f * size, 0f);
+            for (int k = 0; k < 5; k++)
+                AddBlob(b, rng, back + new Vector3(k * 0.035f * size, 0f, 0f), 0.028f * size * (k == 4 ? 0.8f : 1f), 0.35f, 0, Shade(rng, Mud) * 0.9f, true);
+            AddBlob(b, rng, back - new Vector3(0.04f * size, 0f, 0f), 0.022f * size, 0.3f, 0, Shade(rng, Mud) * 0.85f, true);
+        }
+
+        // A rocky outcrop with a cave mouth, a cloud of bats over it
+        static void BatRoost(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.3f * size, 0.75f, 1, Shade(rng, GrottoRock), true);
+            AddBlob(b, rng, new Vector3(0.18f * size, 0f, -0.08f * size), 0.18f * size, 0.6f, 0, Shade(rng, GrottoRock) * 0.9f, true);
+            AddBlob(b, rng, new Vector3(0f, 0.07f * size, -0.26f * size), 0.09f * size, 0.9f, 0, Hollow, true); // the mouth
+            for (int k = 0; k < 26; k++)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0.05f, 0.3f) * size;
+                var at = new Vector3(Mathf.Sin(a) * d, Range(rng, 0.32f, 0.62f) * size, Mathf.Cos(a) * d - 0.12f * size);
+                var span = new Vector3(Mathf.Cos(a), Range(rng, -0.3f, 0.3f), -Mathf.Sin(a)) * 0.022f * size;
+                AddLimb(b, at - span, at + span, 0.004f * size, 0.004f * size, BatDark); // wings
+            }
+        }
+
+        // A muddy waterhole, trampled round, with deep footprints
+        static void Wallow(Builder b, System.Random rng, float size, bool sea)
+        {
+            AddBlob(b, rng, Vector3.zero, 0.42f * size, 0.06f, 1, Shade(rng, Mud), true);
+            if (!sea) AddOasisShore(b, rng, new Vector3(0f, 0.032f * size, 0f), 0.22f * size, size, false);
+            for (int k = 0; k < 22; k++)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0.27f, 0.5f) * size;
+                var at = new Vector3(Mathf.Sin(a) * d, 0.012f * size, Mathf.Cos(a) * d);
+                AddBlob(b, rng, at, 0.025f * size, 0.3f, 0, Shade(rng, Mud) * 0.7f, true); // a footprint
+            }
+        }
+
+        // A cave under an overhang, its roof hung with glowing threads
+        static void GlowwormGrotto(Builder b, System.Random rng, float size)
+        {
+            AddBlob(b, rng, new Vector3(-0.2f * size, 0f, 0.05f * size), 0.22f * size, 0.9f, 1, Shade(rng, GrottoRock) * 0.8f, true);
+            AddBlob(b, rng, new Vector3(0.2f * size, 0f, 0.05f * size), 0.22f * size, 0.9f, 1, Shade(rng, GrottoRock) * 0.8f, true);
+            AddBlob(b, rng, new Vector3(0f, 0.3f * size, 0.08f * size), 0.32f * size, 0.35f, 1, Shade(rng, GrottoRock) * 0.75f, true); // the roof
+            b.Foliage = true;
+            AddBlob(b, rng, new Vector3(0f, 0.4f * size, 0.12f * size), 0.22f * size, 0.4f, 0, Shade(rng, Leaf) * 0.8f); // moss and ferns on top
+            b.Foliage = false;
+            for (int k = 0; k < 40; k++)
+            {
+                var top = new Vector3(Range(rng, -0.2f, 0.2f) * size, Range(rng, 0.17f, 0.21f) * size, Range(rng, -0.12f, 0.16f) * size);
+                float len = Range(rng, 0.02f, 0.08f) * size;
+                AddLimb(b, top, top - Vector3.up * len, 0.0015f * size, 0.0015f * size, Silk * 0.8f);
+                AddBlob(b, rng, top - Vector3.up * len, 0.006f * size, 1f, 0, Glow, true);
+            }
+        }
+    }
+}
+

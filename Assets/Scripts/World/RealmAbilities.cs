@@ -325,9 +325,11 @@ namespace NaturalHistory.World
         // ---------- Moving and reproducing ----------
 
         // wallace_line: a group of another player's moving from `from` into the territory of a
-        // player who has it stops there for the turn (wild groups don't)
+        // player who has it stops there for the turn (wild groups don't); and anyone else's
+        // animal entering a web (Bioworks.Snares)
         public static bool Halts(ColonyGroup g, HexCell from, HexCell to)
         {
+            if (Bioworks.Snares(g, to)) return true; // a web (Bioworks) holds whoever blunders in, wild groups too
             var territory = TerritoryManager.Instance;
             if (g?.Owner == null || to == null || territory == null) return false;
             var holder = territory.OwnerOf(to);

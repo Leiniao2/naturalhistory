@@ -183,7 +183,8 @@ namespace NaturalHistory.Players
             var evolution = EvolutionManager.Instance;
             int items = evolution != null ? TraitBonuses.Income(p.Index, evolution.CopiesOf(p).Select(c => c.species)) : 0; // items that earn EP
             return Mathf.RoundToInt((progression != null ? progression.PointsPerCenter : 5) * centers * EpCosts.Factor) + items // grows with the periods, as for the human
-                 + RealmAbilities.Income(p); // realm abilities that earn EP
+                 + RealmAbilities.Income(p) // realm abilities that earn EP
+                 + Bioworks.Income(p);      // and bioworks
         }
 
         private static FactionPersonality Personality(Player p) => p.Faction?.personality ?? new FactionPersonality();
@@ -223,6 +224,7 @@ namespace NaturalHistory.Players
                         continue;
                     }
                 }
+                if (TryBuild(copy, mood)) continue;
                 if (TryFound(copy, mood)) continue;
                 if (TryReproduce(copy, mood)) continue;
                 TryMove(g, mood.expansion);
@@ -318,6 +320,24 @@ namespace NaturalHistory.Players
             if (Evolution.CopiesOf(player).Count(c => c.group != null) < 2 + 2 * player.Centers.Count) return false;
             if (rng.NextDouble() > 0.1 + 0.3 * mood.expansion) return false;
             return territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _);
+        }
+
+        // Builds the group's biowork (Bioworks) where it stands once the player has animals to
+        // spare (three groups or more), now and then: next to its own of the same kind if they
+        // help each other (clusterIncome, clusterDefense), away from them if they don't
+        private bool TryBuild(OwnedCopy copy, FactionPersonality mood)
+        {
+            var works = Bioworks.Instance;
+            var g = copy.group;
+            if (works == null || g?.Owner == null || Bioworks.For(g.Definition) == null) return false;
+            if (Evolution.CopiesOf(g.Owner).Count(c => c.group != null) < 3) return false;
+            if (rng.NextDouble() > 0.08 + 0.2 * mood.expansion) return false;
+            var def = Bioworks.For(g.Definition);
+            int mates = HexGrid.Instance.GetNeighbors(g.Cell).Count(n => works.At(n) is Biowork w && w.Definition == def && w.Owner != null && w.Owner.Index == g.Owner.Index);
+            float together = def.clusterIncome + def.clusterDefense * 10f;
+            if (mates > 0 && together < 0f) return false;
+            if (mates == 0 && together > 0f && works.Of(g.Owner).Any(w => w.Definition == def) && rng.NextDouble() < 0.5) return false; // rather by the others
+            return works.Blocker(g) == null && works.Build(g, out _);
         }
 
         private bool TryReproduce(OwnedCopy copy, FactionPersonality mood)

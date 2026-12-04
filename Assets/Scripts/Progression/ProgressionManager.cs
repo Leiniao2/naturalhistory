@@ -15,7 +15,7 @@ namespace NaturalHistory.Progression
     // species bound with BindSpecies (EvolutionManager binds the focused species). EP are shared.
     //
     // The human player's EP:
-    //  - each turn, PointsPerCenter for every habitat center they have
+    //  - each turn, PointsPerCenter for every habitat center they have, and what their bioworks bring (Bioworks)
     //  - KillReward for wiping out a foreign group (Combat), DiscoveryReward the first time a wild or
     //    other player's species comes into sight (FogOfWar; not in Safari Mode)
     //  - spent on the trees' items and on evolving, at prices that grow with the periods (EpCosts), and on reproducing
@@ -64,7 +64,8 @@ namespace NaturalHistory.Progression
                 int centers = territory == null ? 1 : territory.Centers.Count(c => c.Owner != null && c.Owner.IsHuman);
                 return Mathf.RoundToInt(pointsPerCenter * centers * GameOptions.IncomeShare * EpCosts.Factor) // fewer on harder difficulties
                      + (EvolutionManager.Instance != null ? World.TraitBonuses.Income(-1, EvolutionManager.Instance.HumanSpecies) : 0) // items that earn EP
-                     + World.RealmAbilities.Income(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null); // and realm abilities
+                     + World.RealmAbilities.Income(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null) // and realm abilities
+                     + World.Bioworks.Income(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null); // and bioworks
             }
         }
 

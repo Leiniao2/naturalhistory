@@ -13,6 +13,7 @@ namespace NaturalHistory.World
     //    with no list eats nothing, and nothing is found "all over its habitat"
     //  - omnivores manage with either (plants of their habitat, or their listed prey)
     //  - scavengers need some other animals on the tile or next to it
+    //  - a biowork feeds the diets it lists on its tile and next to it, anyone's animals (Bioworks)
     //  - parasites (blood feeders included) need a group of their host on the tile or next to it
     //    ("hosts": species ids, species groups or clade tags); they never eat it (Combat: they take
     //    a share of its HP instead)
@@ -48,6 +49,7 @@ namespace NaturalHistory.World
         {
             if (def == null || cell == null) return false;
             if (colonies == null) return true;
+            if (Bioworks.Feeds(def, cell)) return true; // a reef, pond or nest that feeds its diet, on the tile or next to it
             return SourceOf(def) switch
             {
                 FoodSource.Forage       => SpeciesColonies.FitsHabitat(def, cell),

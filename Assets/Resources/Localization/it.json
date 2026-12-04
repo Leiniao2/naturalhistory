@@ -26095,6 +26095,310 @@
   {
    "k": "{0} and {1} more",
    "v": "{0} e altri {1}"
+  },
+  {
+   "k": "Tube reef",
+   "v": "Scogliera di tubi"
+  },
+  {
+   "k": "Sponge reef",
+   "v": "Scogliera di spugne"
+  },
+  {
+   "k": "Crinoid garden",
+   "v": "Giardino di crinoidi"
+  },
+  {
+   "k": "Shell bank",
+   "v": "Banco di conchiglie"
+  },
+  {
+   "k": "Termite mound",
+   "v": "Termitaio"
+  },
+  {
+   "k": "Ant nest",
+   "v": "Formicaio"
+  },
+  {
+   "k": "Beehive",
+   "v": "Alveare"
+  },
+  {
+   "k": "Beaver pond",
+   "v": "Stagno dei castori"
+  },
+  {
+   "k": "Burrow warren",
+   "v": "Rete di tane"
+  },
+  {
+   "k": "Nesting ground",
+   "v": "Area di nidificazione"
+  },
+  {
+   "k": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes.",
+   "v": "Un intrico di minuscoli tubi minerali, le prime scogliere costruite da animali, negli ultimi mari dell'Ediacarano. I suoi animali si nascondono tra i tubi."
+  },
+  {
+   "k": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals.",
+   "v": "Spugne e archeociatidi cresciuti in cumuli e muri sul fondale. Filtrano l'acqua e danno riparo ai piccoli animali."
+  },
+  {
+   "k": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders.",
+   "v": "Generazioni di coralli costruite sugli scheletri delle precedenti: una scogliera, il luogo più ricco del mare. Le sue fessure riparano gli animali e nutre una folla di brucatori e filtratori."
+  },
+  {
+   "k": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone.",
+   "v": "Un prato di gigli di mare e briozoi simili a pizzo che ondeggiano sul fondale. In milioni di anni i loro scheletri hanno formato interi strati di calcare."
+  },
+  {
+   "k": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in.",
+   "v": "Bivalvi cementati uno sull'altro in banchi e scogliere, come fanno oggi le ostriche e facevano le rudiste nei mari caldi del Cretaceo. Riparo solido e acqua calma in cui riprendersi."
+  },
+  {
+   "k": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites.",
+   "v": "Una torre di terra più alta di una persona, rinfrescata dai suoi condotti d'aria, con giardini di funghi all'interno che nutrono milioni di termiti."
+  },
+  {
+   "k": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life.",
+   "v": "Camere e gallerie nel sottosuolo, con i giardini di funghi delle formiche tagliafoglie. La colonia lo difende con la vita."
+  },
+  {
+   "k": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times.",
+   "v": "Favi di cera in un albero cavo, pieni di miele e polline. Le sue scorte fanno superare alla colonia i tempi duri."
+  },
+  {
+   "k": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it.",
+   "v": "Una diga di tronchi e fango che allaga una valle in uno stagno, con la tana della famiglia al centro. Intorno cresce un'intera zona umida."
+  },
+  {
+   "k": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos.",
+   "v": "Un labirinto di tane scavate nel terreno, fresche nel caldo e al sicuro dai predatori: le tane a spirale di Diictodon, i tunnel di talpe senza pelo e armadilli."
+  },
+  {
+   "k": "{0} ({1}): {2}",
+   "v": "{0} ({1}): {2}"
+  },
+  {
+   "k": "{0} built: {1}",
+   "v": "Costruito: {0}. {1}"
+  },
+  {
+   "k": "+{0} EP a turn",
+   "v": "+{0} EP a turno"
+  },
+  {
+   "k": "A {0} can't be built on this ground",
+   "v": "{0}: non costruibile su questo terreno"
+  },
+  {
+   "k": "Build {0}",
+   "v": "Costruisci: {0}"
+  },
+  {
+   "k": "Build a {0} here: the group is used up in building it. {1}",
+   "v": "Costruisci qui: {0}. Il gruppo si consuma nel costruirlo. {1}"
+  },
+  {
+   "k": "Build",
+   "v": "Costruisci"
+  },
+  {
+   "k": "Builds: {0} ({1})",
+   "v": "Costruisce: {0} ({1})"
+  },
+  {
+   "k": "food for {0} on it and next to it",
+   "v": "cibo per {0} sopra e accanto"
+  },
+  {
+   "k": "Have this group of {0} build a {1} here? The group will be used up in it.",
+   "v": "Far costruire a questo gruppo di {0} qui: {1}? Il gruppo verrà consumato."
+  },
+  {
+   "k": "holds the tiles around it",
+   "v": "controlla le caselle intorno"
+  },
+  {
+   "k": "Not on a {0}",
+   "v": "Non su: {0}"
+  },
+  {
+   "k": "Not on a habitat center",
+   "v": "Non su un centro dell'habitat"
+  },
+  {
+   "k": "On your {0}: {1}",
+   "v": "Sulla tua opera ({0}): {1}"
+  },
+  {
+   "k": "There is already a {0} here",
+   "v": "Qui c'è già: {0}"
+  },
+  {
+   "k": "This animal builds nothing",
+   "v": "Questo animale non costruisce nulla"
+  },
+  {
+   "k": "You took over the {0} of {1}",
+   "v": "Hai sottratto a {1}: {0}"
+  },
+  {
+   "k": "Your {0} has been taken over by {1}",
+   "v": "{1} ti ha sottratto: {0}"
+  },
+  {
+   "k": "Your {0} was lost as the land changed: only its fossils remain",
+   "v": "Perso al mutare della terra: {0}. Ne restano solo i fossili"
+  },
+  {
+   "k": "your animals on it heal {0}× as fast",
+   "v": "i tuoi animali sopra guariscono {0}× più in fretta"
+  },
+  {
+   "k": "your animals on it take {0}% less damage",
+   "v": "i tuoi animali sopra subiscono il {0}% di danni in meno"
+  },
+  {
+   "k": "Your last animal can't build",
+   "v": "Il tuo ultimo animale non può costruire"
+  },
+  {
+   "k": "Nummulite bank",
+   "v": "Banco di nummuliti"
+  },
+  {
+   "k": "Brachiopod bank",
+   "v": "Banco di brachiopodi"
+  },
+  {
+   "k": "Bioturbated seabed",
+   "v": "Fondale bioturbato"
+  },
+  {
+   "k": "Spider web",
+   "v": "Ragnatela"
+  },
+  {
+   "k": "Glowworm grotto",
+   "v": "Grotta delle lucciole"
+  },
+  {
+   "k": "Gator hole",
+   "v": "Pozza dell'alligatore"
+  },
+  {
+   "k": "Wallow",
+   "v": "Pozza di fango"
+  },
+  {
+   "k": "Bat roost",
+   "v": "Rifugio dei pipistrelli"
+  },
+  {
+   "k": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them.",
+   "v": "Banchi di gusci grandi come monete di foraminiferi giganti unicellulari, ammassati in mari caldi e poco profondi. Il calcare delle piramidi di Giza ne è fatto."
+  },
+  {
+   "k": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs.",
+   "v": "Brachiopodi ammassati sul fondale, i molluschi dei mari del Paleozoico. Nel Permiano, Leptodus e i suoi parenti crebbero perfino in scogliere."
+  },
+  {
+   "k": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water.",
+   "v": "Fango scavato in lungo e in largo da animali scavatori: la rivoluzione del substrato del Cambriano, che pose fine all'era dei tappeti microbici. Le tane nascondono chi le ha scavate e smuovono cibo nell'acqua."
+  },
+  {
+   "k": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast.",
+   "v": "Ragnatele circolari di seta tese tra le piante, più robuste dell'acciaio a parità di peso. Ciò che vi incappa resta intrappolato."
+  },
+  {
+   "k": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in.",
+   "v": "Una grotta umida il cui soffitto brilla delle luci blu di larve di moscerino dei funghi, ognuna con fili appiccicosi per catturare ciò che la luce attira."
+  },
+  {
+   "k": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it.",
+   "v": "Una pozza scavata e tenuta aperta da un coccodrillo. Nella stagione secca è l'ultima acqua per chilometri, e tutta la vita della palude vi si accalca."
+  },
+  {
+   "k": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone.",
+   "v": "Pozze scavate nei letti asciutti dei fiumi da zanne e zampe di elefanti, e pozze di fango calpestate da ippopotami e bisonti. Altri animali vi bevono a lungo dopo che se ne sono andati."
+  },
+  {
+   "k": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds.",
+   "v": "Una grotta dove i pipistrelli pendono a migliaia. Il loro guano nutre un intero mondo di coleotteri, millepiedi e muffe."
+  },
+  {
+   "k": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them.",
+   "v": "Nidi stretti uno accanto all'altro, dove la colonia depone le uova e alleva i piccoli insieme: Maiasaura nelle pianure del Montana, oggi pinguini e fenicotteri. I loro escrementi nutrono le acque intorno."
+  },
+  {
+   "k": "{0}% damage taken",
+   "v": "{0}% di danni subiti"
+  },
+  {
+   "k": "dies off above {0} °C",
+   "v": "muore sopra i {0} °C"
+  },
+  {
+   "k": "dies off below {0} °C",
+   "v": "muore sotto i {0} °C"
+  },
+  {
+   "k": "food for every diet on it and next to it",
+   "v": "cibo per ogni dieta sopra e accanto"
+  },
+  {
+   "k": "for each of yours next to it: {0}",
+   "v": "per ognuna tua accanto: {0}"
+  },
+  {
+   "k": "lives between {0} and {1} °C",
+   "v": "vive tra {0} e {1} °C"
+  },
+  {
+   "k": "other animals entering it are held there for the turn",
+   "v": "gli altri animali che vi entrano restano bloccati per il turno"
+  },
+  {
+   "k": "other animals on it and next to it lose {0}% HP a turn",
+   "v": "gli altri animali sopra e accanto perdono il {0}% di PV a turno"
+  },
+  {
+   "k": "Too cold here for a {0}",
+   "v": "Troppo freddo qui per: {0}"
+  },
+  {
+   "k": "Too hot here for a {0}",
+   "v": "Troppo caldo qui per: {0}"
+  },
+  {
+   "k": "Wrecks: {0}",
+   "v": "Distrugge: {0}"
+  },
+  {
+   "k": "You claimed a wild {0}",
+   "v": "Hai reclamato (selvatico): {0}"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too cold for it",
+   "v": "Scomparso: {0}. Il clima è diventato troppo freddo"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too hot for it",
+   "v": "Scomparso: {0}. Il clima è diventato troppo caldo"
+  },
+  {
+   "k": "Your {0} was caught in a {1}",
+   "v": "Il tuo {0} è rimasto intrappolato: {1}"
+  },
+  {
+   "k": "Your {0} was wrecked by a {1}",
+   "v": "Distrutto da {1}: {0}"
+  },
+  {
+   "k": "Your {0} wrecked a {1}",
+   "v": "Il tuo {0} ha distrutto: {1}"
   }
  ]
 }

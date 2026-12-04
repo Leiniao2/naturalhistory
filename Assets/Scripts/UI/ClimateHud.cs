@@ -85,7 +85,7 @@ namespace NaturalHistory.UI
                 return;
             }
             var layer = UnderView.Layer;
-            var occupants = NicheLines(cell, layer);
+            var occupants = WorkLine(cell) + NicheLines(cell, layer);
             // also redraw when groups come and go, or the view switches layer
             if (cell == shownCell && occupants == shownNiches && layer == shownLayer) return;
             shownCell   = cell;
@@ -157,6 +157,15 @@ namespace NaturalHistory.UI
             tileTitle.text = $"{Loc.F("Sky over {0}", terrainName)}  ·  ({col}, {row})";
             tileZone.text  = "";
             tileStats.text = occupants.TrimStart('\n');
+        }
+
+        // The biowork on the tile (World/Bioworks), whose and what it does, once the tile is explored
+        private static string WorkLine(HexCell cell)
+        {
+            var work = Bioworks.Instance?.At(cell);
+            if (work == null || !FogOfWar.IsExplored(cell)) return "";
+            var whose = work.Owner == null ? Loc.T("Wild") : work.Owner.IsHuman ? Loc.T("yours") : Loc.T(work.Owner.Name);
+            return "\n" + Loc.F("{0} ({1}): {2}", Loc.T(work.Definition.name), whose, Bioworks.Effects(work.Definition));
         }
 
         // The tile's niches in the layer shown and the animal group holding each (Niches), then the

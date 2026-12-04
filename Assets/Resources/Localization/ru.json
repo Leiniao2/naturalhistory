@@ -26095,6 +26095,310 @@
   {
    "k": "{0} and {1} more",
    "v": "{0} и ещё {1}"
+  },
+  {
+   "k": "Tube reef",
+   "v": "Трубчатый риф"
+  },
+  {
+   "k": "Sponge reef",
+   "v": "Губковый риф"
+  },
+  {
+   "k": "Crinoid garden",
+   "v": "Сад морских лилий"
+  },
+  {
+   "k": "Shell bank",
+   "v": "Ракушечная банка"
+  },
+  {
+   "k": "Termite mound",
+   "v": "Термитник"
+  },
+  {
+   "k": "Ant nest",
+   "v": "Муравейник"
+  },
+  {
+   "k": "Beehive",
+   "v": "Улей"
+  },
+  {
+   "k": "Beaver pond",
+   "v": "Бобровый пруд"
+  },
+  {
+   "k": "Burrow warren",
+   "v": "Система нор"
+  },
+  {
+   "k": "Nesting ground",
+   "v": "Гнездовье"
+  },
+  {
+   "k": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes.",
+   "v": "Заросли крошечных минеральных трубок — первые рифы, построенные животными, в последних морях эдиакария. Его животные прячутся среди трубок."
+  },
+  {
+   "k": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals.",
+   "v": "Губки и археоциаты, выросшие на дне холмами и стенами. Они очищают воду и укрывают мелких животных."
+  },
+  {
+   "k": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders.",
+   "v": "Поколения кораллов, выросшие на скелетах предшественников, — риф, самое богатое место в море. Его расщелины укрывают животных, а сам он кормит множество пасущихся и фильтраторов."
+  },
+  {
+   "k": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone.",
+   "v": "Луг морских лилий и кружевных мшанок, колышущихся на дне. За миллионы лет их скелеты сложились в целые пласты известняка."
+  },
+  {
+   "k": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in.",
+   "v": "Двустворки, сросшиеся друг с другом в банки и рифы, как сегодня устрицы, а в тёплых морях мела — рудисты. Прочное укрытие и спокойная вода, чтобы восстановиться."
+  },
+  {
+   "k": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites.",
+   "v": "Земляная башня выше человека, охлаждаемая собственными воздуховодами, с грибными садами внутри, которые кормят миллионы термитов."
+  },
+  {
+   "k": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life.",
+   "v": "Камеры и ходы глубоко в земле, с грибными садами муравьёв-листорезов. Колония защищает его ценой жизни."
+  },
+  {
+   "k": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times.",
+   "v": "Восковые соты в дупле, полные мёда и пыльцы. Его запасы помогают семье пережить трудные времена."
+  },
+  {
+   "k": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it.",
+   "v": "Плотина из брёвен и ила, превращающая долину в пруд, с хаткой семьи посередине. Вокруг вырастает целое болото."
+  },
+  {
+   "k": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos.",
+   "v": "Лабиринт нор в земле, прохладных в жару и безопасных от хищников: спиральные норы дииктодона, ходы землекопов и броненосцев."
+  },
+  {
+   "k": "{0} ({1}): {2}",
+   "v": "{0} ({1}): {2}"
+  },
+  {
+   "k": "{0} built: {1}",
+   "v": "Построено: {0}. {1}"
+  },
+  {
+   "k": "+{0} EP a turn",
+   "v": "+{0} EP за ход"
+  },
+  {
+   "k": "A {0} can't be built on this ground",
+   "v": "{0}: нельзя построить на этой местности"
+  },
+  {
+   "k": "Build {0}",
+   "v": "Построить: {0}"
+  },
+  {
+   "k": "Build a {0} here: the group is used up in building it. {1}",
+   "v": "Построить здесь: {0}. Группа целиком уходит на постройку. {1}"
+  },
+  {
+   "k": "Build",
+   "v": "Построить"
+  },
+  {
+   "k": "Builds: {0} ({1})",
+   "v": "Строит: {0} ({1})"
+  },
+  {
+   "k": "food for {0} on it and next to it",
+   "v": "пища для {0} на ней и рядом"
+  },
+  {
+   "k": "Have this group of {0} build a {1} here? The group will be used up in it.",
+   "v": "Пусть эта группа ({0}) построит здесь: {1}? Группа целиком уйдёт на постройку."
+  },
+  {
+   "k": "holds the tiles around it",
+   "v": "удерживает клетки вокруг"
+  },
+  {
+   "k": "Not on a {0}",
+   "v": "Не на: {0}"
+  },
+  {
+   "k": "Not on a habitat center",
+   "v": "Не на центре ареала"
+  },
+  {
+   "k": "On your {0}: {1}",
+   "v": "На вашей постройке ({0}): {1}"
+  },
+  {
+   "k": "There is already a {0} here",
+   "v": "Здесь уже есть: {0}"
+  },
+  {
+   "k": "This animal builds nothing",
+   "v": "Это животное ничего не строит"
+  },
+  {
+   "k": "You took over the {0} of {1}",
+   "v": "Вы отобрали у {1}: {0}"
+  },
+  {
+   "k": "Your {0} has been taken over by {1}",
+   "v": "{1} отобрал у вас: {0}"
+  },
+  {
+   "k": "Your {0} was lost as the land changed: only its fossils remain",
+   "v": "Утрачено при смене ландшафта: {0}. Остались лишь окаменелости"
+  },
+  {
+   "k": "your animals on it heal {0}× as fast",
+   "v": "ваши животные на ней лечатся в {0} раза быстрее"
+  },
+  {
+   "k": "your animals on it take {0}% less damage",
+   "v": "ваши животные на ней получают на {0}% меньше урона"
+  },
+  {
+   "k": "Your last animal can't build",
+   "v": "Ваше последнее животное не может строить"
+  },
+  {
+   "k": "Nummulite bank",
+   "v": "Нуммулитовая банка"
+  },
+  {
+   "k": "Brachiopod bank",
+   "v": "Банка брахиопод"
+  },
+  {
+   "k": "Bioturbated seabed",
+   "v": "Биотурбированное дно"
+  },
+  {
+   "k": "Spider web",
+   "v": "Паутина"
+  },
+  {
+   "k": "Glowworm grotto",
+   "v": "Грот светлячков"
+  },
+  {
+   "k": "Gator hole",
+   "v": "Аллигаторова яма"
+  },
+  {
+   "k": "Wallow",
+   "v": "Грязевая лужа"
+  },
+  {
+   "k": "Bat roost",
+   "v": "Пещера летучих мышей"
+  },
+  {
+   "k": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them.",
+   "v": "Банки раковин размером с монету — гигантских одноклеточных фораминифер, скопившихся в тёплых мелких морях. Из них сложен известняк пирамид Гизы."
+  },
+  {
+   "k": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs.",
+   "v": "Плеченогие, теснящиеся на дне, — «ракушки» палеозойских морей. В перми лептодус и его родичи даже росли рифами."
+  },
+  {
+   "k": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water.",
+   "v": "Ил, насквозь изрытый роющими животными, — кембрийская «субстратная революция», положившая конец эпохе микробных матов. Норы прячут своих хозяев и взмучивают пищу в воду."
+  },
+  {
+   "k": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast.",
+   "v": "Ловчие сети из шёлка между растениями, на единицу веса прочнее стали. Что в них попало, то и пропало."
+  },
+  {
+   "k": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in.",
+   "v": "Сырая пещера, потолок которой мерцает голубыми огоньками личинок грибных комаров; каждая свешивает липкие нити, ловя тех, кого привлёк свет."
+  },
+  {
+   "k": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it.",
+   "v": "Яма с водой, вырытая и поддерживаемая крокодилом. В сухой сезон это последняя вода на многие километры, и вся жизнь болота теснится вокруг."
+  },
+  {
+   "k": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone.",
+   "v": "Водопои, вырытые бивнями и ногами слонов в сухих руслах, и грязевые лужи, натоптанные бегемотами и бизонами. Другие звери пьют там ещё долго после ухода копателей."
+  },
+  {
+   "k": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds.",
+   "v": "Пещера, где тысячами висят летучие мыши. Их гуано кормит целый подземный мир жуков, многоножек и плесени."
+  },
+  {
+   "k": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them.",
+   "v": "Гнёзда вплотную друг к другу, где колония вместе откладывает яйца и растит птенцов: майазавры на равнинах Монтаны, сегодня пингвины и фламинго. Их помёт удобряет воды вокруг."
+  },
+  {
+   "k": "{0}% damage taken",
+   "v": "{0}% получаемого урона"
+  },
+  {
+   "k": "dies off above {0} °C",
+   "v": "гибнет выше {0} °C"
+  },
+  {
+   "k": "dies off below {0} °C",
+   "v": "гибнет ниже {0} °C"
+  },
+  {
+   "k": "food for every diet on it and next to it",
+   "v": "пища для любого рациона на ней и рядом"
+  },
+  {
+   "k": "for each of yours next to it: {0}",
+   "v": "за каждую вашу такую же рядом: {0}"
+  },
+  {
+   "k": "lives between {0} and {1} °C",
+   "v": "живёт при {0}–{1} °C"
+  },
+  {
+   "k": "other animals entering it are held there for the turn",
+   "v": "другие животные, вошедшие на неё, застревают до конца хода"
+  },
+  {
+   "k": "other animals on it and next to it lose {0}% HP a turn",
+   "v": "другие животные на ней и рядом теряют {0}% ОЗ за ход"
+  },
+  {
+   "k": "Too cold here for a {0}",
+   "v": "Слишком холодно для: {0}"
+  },
+  {
+   "k": "Too hot here for a {0}",
+   "v": "Слишком жарко для: {0}"
+  },
+  {
+   "k": "Wrecks: {0}",
+   "v": "Разрушает: {0}"
+  },
+  {
+   "k": "You claimed a wild {0}",
+   "v": "Вы заняли дикое: {0}"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too cold for it",
+   "v": "Погибло: {0}. Климат стал слишком холодным"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too hot for it",
+   "v": "Погибло: {0}. Климат стал слишком жарким"
+  },
+  {
+   "k": "Your {0} was caught in a {1}",
+   "v": "Ваш {0} попался: {1}"
+  },
+  {
+   "k": "Your {0} was wrecked by a {1}",
+   "v": "Разрушено ({1}): {0}"
+  },
+  {
+   "k": "Your {0} wrecked a {1}",
+   "v": "Ваш {0} разрушил: {1}"
   }
  ]
 }

@@ -26451,6 +26451,310 @@
   {
    "k": "{0} and {1} more",
    "v": "{0}ほか{1}種"
+  },
+  {
+   "k": "Tube reef",
+   "v": "チューブ礁"
+  },
+  {
+   "k": "Sponge reef",
+   "v": "海綿礁"
+  },
+  {
+   "k": "Crinoid garden",
+   "v": "ウミユリの園"
+  },
+  {
+   "k": "Shell bank",
+   "v": "貝殻礁"
+  },
+  {
+   "k": "Termite mound",
+   "v": "シロアリ塚"
+  },
+  {
+   "k": "Ant nest",
+   "v": "アリの巣"
+  },
+  {
+   "k": "Beehive",
+   "v": "ミツバチの巣"
+  },
+  {
+   "k": "Beaver pond",
+   "v": "ビーバーの池"
+  },
+  {
+   "k": "Burrow warren",
+   "v": "巣穴群"
+  },
+  {
+   "k": "Nesting ground",
+   "v": "営巣地"
+  },
+  {
+   "k": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes.",
+   "v": "小さな鉱物質の管が茂みのように集まったもの。エディアカラ紀最後の海で動物が築いた最初の礁で、その動物たちは管の間に身を隠す。"
+  },
+  {
+   "k": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals.",
+   "v": "海綿と古杯類が海底で塚や壁のように育ったもの。水をこして澄ませ、小さな動物をかくまう。"
+  },
+  {
+   "k": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders.",
+   "v": "何世代ものサンゴが互いの骨格の上に築いた礁で、海で最も豊かな場所。その割れ目は動物をかくまい、多くの草食者や濾過食者を養う。"
+  },
+  {
+   "k": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone.",
+   "v": "海底に揺れるウミユリとレースのようなコケムシの草原。何百万年もかけて、その骨格は石灰岩の地層となった。"
+  },
+  {
+   "k": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in.",
+   "v": "二枚貝が積み重なって固まり、堆や礁になったもの。今日のカキや白亜紀の暖かい海の厚歯二枚貝のように。堅い隠れ家であり、傷を癒す穏やかな水でもある。"
+  },
+  {
+   "k": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites.",
+   "v": "人より高い土の塔。自らの通気孔で冷やされ、中の菌園が何百万匹ものシロアリを養う。"
+  },
+  {
+   "k": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life.",
+   "v": "地中深くの部屋とトンネル、そしてハキリアリの菌園。コロニーは命がけでそれを守る。"
+  },
+  {
+   "k": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times.",
+   "v": "木のうろの中の蜜蝋の巣板で、蜂蜜と花粉に満ちている。その蓄えがコロニーを苦難の時から救う。"
+  },
+  {
+   "k": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it.",
+   "v": "丸太と泥のダムが谷をせき止めて池にし、その中央に一家の巣がある。周りには湿地がまるごと育つ。"
+  },
+  {
+   "k": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos.",
+   "v": "地中に掘られた巣穴の迷路。暑さの中でも涼しく、捕食者からも安全だ。ディイクトドンのらせん状の巣穴、デバネズミやアルマジロのトンネル。"
+  },
+  {
+   "k": "{0} ({1}): {2}",
+   "v": "{0}（{1}）：{2}"
+  },
+  {
+   "k": "{0} built: {1}",
+   "v": "{0}を築いた：{1}"
+  },
+  {
+   "k": "+{0} EP a turn",
+   "v": "毎ターン +{0} EP"
+  },
+  {
+   "k": "A {0} can't be built on this ground",
+   "v": "この地面には{0}を築けない"
+  },
+  {
+   "k": "Build {0}",
+   "v": "{0}を築く"
+  },
+  {
+   "k": "Build a {0} here: the group is used up in building it. {1}",
+   "v": "ここに{0}を築く：築くと群れは使い尽くされる。{1}"
+  },
+  {
+   "k": "Build",
+   "v": "築く"
+  },
+  {
+   "k": "Builds: {0} ({1})",
+   "v": "築くもの：{0}（{1}）"
+  },
+  {
+   "k": "food for {0} on it and next to it",
+   "v": "その上と隣の{0}動物に食物"
+  },
+  {
+   "k": "Have this group of {0} build a {1} here? The group will be used up in it.",
+   "v": "この{0}の群れにここで{1}を築かせますか？群れは使い尽くされます。"
+  },
+  {
+   "k": "holds the tiles around it",
+   "v": "周囲のタイルを領有"
+  },
+  {
+   "k": "Not on a {0}",
+   "v": "{0}の上ではできない"
+  },
+  {
+   "k": "Not on a habitat center",
+   "v": "生息地の中心の上ではできない"
+  },
+  {
+   "k": "On your {0}: {1}",
+   "v": "あなたの{0}の上：{1}"
+  },
+  {
+   "k": "There is already a {0} here",
+   "v": "ここにはすでに{0}がある"
+  },
+  {
+   "k": "This animal builds nothing",
+   "v": "この動物は何も築かない"
+  },
+  {
+   "k": "You took over the {0} of {1}",
+   "v": "{1}の{0}を奪った"
+  },
+  {
+   "k": "Your {0} has been taken over by {1}",
+   "v": "あなたの{0}が{1}に奪われた"
+  },
+  {
+   "k": "Your {0} was lost as the land changed: only its fossils remain",
+   "v": "地形が変わり、あなたの{0}は失われた。残るのは化石だけ"
+  },
+  {
+   "k": "your animals on it heal {0}× as fast",
+   "v": "その上のあなたの動物は {0} 倍速く回復"
+  },
+  {
+   "k": "your animals on it take {0}% less damage",
+   "v": "その上のあなたの動物の被ダメージ -{0}%"
+  },
+  {
+   "k": "Your last animal can't build",
+   "v": "最後の動物では築けない"
+  },
+  {
+   "k": "Nummulite bank",
+   "v": "ヌンムリテス堆"
+  },
+  {
+   "k": "Brachiopod bank",
+   "v": "腕足動物の堆"
+  },
+  {
+   "k": "Bioturbated seabed",
+   "v": "生物撹拌された海底"
+  },
+  {
+   "k": "Spider web",
+   "v": "クモの巣"
+  },
+  {
+   "k": "Glowworm grotto",
+   "v": "ツチボタルの洞窟"
+  },
+  {
+   "k": "Gator hole",
+   "v": "ワニの池"
+  },
+  {
+   "k": "Wallow",
+   "v": "ぬた場"
+  },
+  {
+   "k": "Bat roost",
+   "v": "コウモリのねぐら"
+  },
+  {
+   "k": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them.",
+   "v": "巨大な単細胞生物、有孔虫の硬貨ほどの殻が暖かい浅海に積もった堆。ギザのピラミッドの石灰岩はこれでできている。"
+  },
+  {
+   "k": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs.",
+   "v": "海底にひしめく腕足動物は古生代の海の「貝」だった。ペルム紀にはレプトドゥスとその仲間が礁にまで育った。"
+  },
+  {
+   "k": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water.",
+   "v": "穴を掘る動物に掘り返された泥。微生物マットの時代を終わらせたカンブリア紀の「底質革命」だ。巣穴は掘り手を隠し、餌を水中に巻き上げる。"
+  },
+  {
+   "k": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast.",
+   "v": "植物の間に張られた円網。重さあたりでは鋼より強い。飛び込んだものはしっかり捕らえられる。"
+  },
+  {
+   "k": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in.",
+   "v": "湿った洞窟。天井にはキノコバエの幼虫の青い光がきらめき、それぞれが粘る糸を垂らして光に誘われたものを捕らえる。"
+  },
+  {
+   "k": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it.",
+   "v": "ワニの仲間が掘り、保ち続ける池。乾季には何キロ四方で最後の水場となり、湿地じゅうの生き物が集まる。"
+  },
+  {
+   "k": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone.",
+   "v": "ゾウが牙と足で干上がった川床に掘った水場、カバやバイソンが踏み固めたぬた場。掘り手が去った後も、ほかの動物たちがそこで水を飲む。"
+  },
+  {
+   "k": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds.",
+   "v": "何千匹ものコウモリがぶら下がる洞窟。そのグアノが甲虫やヤスデ、カビからなる洞窟世界をまるごと養う。"
+  },
+  {
+   "k": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them.",
+   "v": "ぎっしり並んだ巣で、群れがともに卵を産み子を育てる。モンタナの平原のマイアサウラ、今日のペンギンやフラミンゴ。その糞がまわりの水を肥やす。"
+  },
+  {
+   "k": "{0}% damage taken",
+   "v": "被ダメージ {0}%"
+  },
+  {
+   "k": "dies off above {0} °C",
+   "v": "{0} °C を超えると死滅"
+  },
+  {
+   "k": "dies off below {0} °C",
+   "v": "{0} °C を下回ると死滅"
+  },
+  {
+   "k": "food for every diet on it and next to it",
+   "v": "その上と隣のあらゆる食性に食物"
+  },
+  {
+   "k": "for each of yours next to it: {0}",
+   "v": "隣接する自分の同種ごとに：{0}"
+  },
+  {
+   "k": "lives between {0} and {1} °C",
+   "v": "{0}〜{1} °C で存続"
+  },
+  {
+   "k": "other animals entering it are held there for the turn",
+   "v": "入ってきた他の動物はそのターン足止めされる"
+  },
+  {
+   "k": "other animals on it and next to it lose {0}% HP a turn",
+   "v": "その上と隣の他の動物は毎ターン HP {0}% を失う"
+  },
+  {
+   "k": "Too cold here for a {0}",
+   "v": "ここは{0}には寒すぎる"
+  },
+  {
+   "k": "Too hot here for a {0}",
+   "v": "ここは{0}には暑すぎる"
+  },
+  {
+   "k": "Wrecks: {0}",
+   "v": "壊すもの：{0}"
+  },
+  {
+   "k": "You claimed a wild {0}",
+   "v": "野生の{0}を手に入れた"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too cold for it",
+   "v": "あなたの{0}が死滅した：気候が寒くなりすぎた"
+  },
+  {
+   "k": "Your {0} died off: the climate grew too hot for it",
+   "v": "あなたの{0}が死滅した：気候が暑くなりすぎた"
+  },
+  {
+   "k": "Your {0} was caught in a {1}",
+   "v": "あなたの{0}が{1}に捕らえられた"
+  },
+  {
+   "k": "Your {0} was wrecked by a {1}",
+   "v": "あなたの{0}が{1}に壊された"
+  },
+  {
+   "k": "Your {0} wrecked a {1}",
+   "v": "あなたの{0}が{1}を壊した"
   }
  ]
 }

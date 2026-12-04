@@ -113,10 +113,11 @@ namespace NaturalHistory.World
         // The blow: the attacker's attack / the defender's defense × the attacker's era factor
         // (CombatStats.Era: HP grows with the era too, so equals need as many blows in every period,
         // and a later species hits an earlier one all the harder), harder with its player's realm
-        // abilities (RealmAbilities.AttackBoost)
+        // abilities (RealmAbilities.AttackBoost), softer on the defender's own biowork (Bioworks.Shelter)
         public static float Damage(ColonyGroup from, ColonyGroup to) =>
             (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * BlowRatio(from, to) * Difficulty(from, to)
-            * (1f + RealmAbilities.AttackBoost(from, to));
+            * (1f + RealmAbilities.AttackBoost(from, to))
+            * (1f - Bioworks.Shelter(to)); // less on the tile of the defender's own biowork
 
         // What the attacker takes back: the defender's defense / the attacker's attack × the defender's
         // era factor, so a strong attack on a weak defender costs little and a feeble one on a
@@ -515,6 +516,8 @@ namespace NaturalHistory.World
                 g.BeginTurn(fed);
                 float unsuited = TerrainStress.LossOf(g, g.Cell); // a turn on ground it isn't made for
                 if (unsuited > 0f && g.Hp > 0f) g.Hp -= unsuited;
+                var (stung, by) = Bioworks.Sting(g); // a glowworm grotto's sticky threads, on its tile and next to it
+                if (stung > 0f && g.Hp > 0f) g.Hp -= Mathf.Max(1f, Mathf.Round(stung * g.MaxHp));
                 if (g.Hp > 0f) continue;
                 var name = Loc.T(g.Definition.commonName);
                 var cell = g.Cell;
@@ -522,6 +525,7 @@ namespace NaturalHistory.World
                 Destroy(g);
                 if (yours) Report(fed && poisoned ? Loc.F("Your {0} died of poison", name)
                                 : fed && unsuited > 0f ? Loc.F("Your {0} died on ground it isn't made for", name)
+                                : fed && stung > 0f && by != null ? Loc.F("Your {0} was caught in a {1}", name, Loc.T(by.Definition.name))
                                 : Loc.F("Your {0} starved: no food on its tile or next to it", name), cell);
                 else Debug.Log($"[Combat] A {g.Definition.commonName} died ({(fed ? "poison or unsuited ground" : "starved")})");
             }

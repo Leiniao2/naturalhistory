@@ -27,6 +27,7 @@ namespace NaturalHistory.Territory
     //     center brings EP every turn (ProgressionManager.Income) and the player's animals on its
     //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal on a center's
     //     tile destroys it.
+    //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours like a colony.
     //
     // Other players' cores are never taken. Where two players' colonies claim the same hex, whoever
     // held it keeps it; otherwise the player listed first gets it.
@@ -456,6 +457,7 @@ namespace NaturalHistory.Territory
             if (group?.Owner == null || group.Cell == null || grid == null) return Loc.T("Nothing selected");
             if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
             if (!group.HasActions()) return Loc.T("No actions left this turn");
+            if (Bioworks.Instance?.At(group.Cell) is Biowork work) return Loc.F("Not on a {0}", Loc.T(work.Definition.name));
             var near = CenterWithin(group.Cell, MinCenterGap);
             if (near != null) return Loc.F("Too close to {0}: habitat centers must be more than {1} tiles apart", Loc.T(near.Name), MinCenterGap);
             var evolution = EvolutionManager.Instance;
@@ -554,6 +556,17 @@ namespace NaturalHistory.Territory
                 }
                 wanted[center.Owner] = set;
             }
+            // and every tile of a player's biowork and the ones around it (not wild hexes)
+            if (Bioworks.Instance != null)
+                foreach (var work in Bioworks.Instance.Works)
+                {
+                    if (work.Cell == null || work.Owner == null) continue;
+                    var set = wanted.FirstOrDefault(kv => kv.Key.Index == work.Owner.Index).Value;
+                    if (set == null) continue;
+                    if (!wild.Contains(work.Cell)) set.Add(work.Cell);
+                    foreach (var n in grid.GetNeighbors(work.Cell))
+                        if (n != null && !wild.Contains(n)) set.Add(n);
+                }
 
             var result = new Dictionary<HexCell, Player>();
             foreach (var center in centers)                       // 1. cores
