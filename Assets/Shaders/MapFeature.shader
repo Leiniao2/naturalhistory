@@ -220,7 +220,7 @@ Shader "NaturalHistory/MapFeature"
                 }
                 half3 albedo = i.color.rgb * _Color.rgb;
                 if (i.band.y > 0.5) albedo *= BandColor(i.band);
-                albedo *= FurShade(i.furPos, i.furNormal);
+                albedo *= FurShade(i.furPos, i.furNormal, i.color.a);
                 albedo *= LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
 
                 // Lambert, or with _Fur the wrapped light and sheen of a coat (feathers scatter the

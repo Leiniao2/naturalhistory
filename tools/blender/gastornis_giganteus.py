@@ -26,7 +26,7 @@ SPEC = nb.Spec(
     name="GastornisGiganteus",
     body=(0.26, 0.42, 0.3), body_z=0.88, body_pitch=-12,
     neck_len=0.48, neck_r=0.13, neck_lean=18, head_r=0.17,
-    beak_len=0.3, beak_h=0.32, beak_w=0.15, beak_hook=0.12,
+    beak_len=0.3, beak_h=0.32, beak_w=0.15, beak_hook=0.05,  # deep and arched, hardly hooked (see above)
     leg_len=0.62, leg_r=0.075, thigh_r=0.14, toe_len=0.13,
     wing=0.08, tail=0.1,
     plumage=(0.27, 0.21, 0.15), back=(0.20, 0.15, 0.11), head_col=(0.40, 0.33, 0.25),

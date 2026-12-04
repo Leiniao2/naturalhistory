@@ -51,7 +51,7 @@ namespace NaturalHistory.UI
                 var block = new MaterialPropertyBlock();
                 block.SetVector(World.AnimalFur.FurId, World.AnimalFur.Of(species, filter != null ? filter.sharedMesh : null));
                 block.SetVector(World.SpeciesColonies.CreatureId, World.SpeciesColonies.CreatureFlags(filter != null ? filter.sharedMesh : null));
-                World.SpeciesDetail.ApplyNormalMap(block, species);
+                World.SpeciesDetail.ApplyNormalMap(block, species, World.SpeciesDetail.Strength(species));
                 r.SetPropertyBlock(block);
                 bounds.Encapsulate(r.bounds);
             }

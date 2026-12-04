@@ -12,6 +12,7 @@ Parametric birds for the Paleogene species in tools/blender/:
 import math
 from dataclasses import dataclass
 
+import bmesh
 from mathutils import Vector, noise
 
 import nh_model as nh
@@ -74,19 +75,27 @@ def build(s):
     lean = math.radians(s.neck_lean)
     n2 = n0 + Vector((0, -math.sin(lean), math.cos(lean))) * s.neck_len
     n1 = n0.lerp(n2, 0.5) + Vector((0, 0.06 * s.neck_len, 0))
-    b.add(nh.tube([tuple(n0), tuple(n1), tuple(n2)], [s.neck_r * 1.4, s.neck_r, s.neck_r * 0.9], sides=14),
+    b.add(nh.tube([tuple(n0), tuple(n1), tuple(n2)], [s.neck_r * 1.15, s.neck_r, s.neck_r * 0.9], sides=14),
           s.head_col or s.plumage)
+    # the base of the neck swells into the breast: without it the neck tube's rim stood out of the
+    # body as a collar
+    b.add(nh.ellipsoid(tuple(n0 + Vector((0, by * 0.05, -bz * 0.1))),
+                       (s.neck_r * 1.45, s.neck_r * 1.5, s.neck_r * 1.7)), s.plumage)
     hc = n2 + Vector((0, -s.head_r * 0.3, s.head_r * 0.3))
     b.add(nh.ellipsoid(tuple(hc), (s.head_r * 0.85, s.head_r * 1.1, s.head_r)), s.head_col or s.plumage)
-    # beak: deep upper mandible + lower mandible
+    # beak: one smooth horn sheath whose ridge (culmen) arches forward and down to the tip; a
+    # hooked beak curls its last part further down (no separate hook blob, which left a lump)
     bb = hc + Vector((0, -s.head_r * 0.75, -s.head_r * 0.1))
-    tip = bb + Vector((0, -s.beak_len, -s.beak_hook * s.beak_len * 0.5))
-    b.add(nh.tube([tuple(bb), tuple(bb.lerp(tip, 0.5) + Vector((0, 0, s.beak_h * 0.1))), tuple(tip)],
-                  [s.beak_h * 0.55, s.beak_h * 0.45, max(s.voxel * 1.2, s.beak_h * 0.12)], sides=12,
-                  scale_xy=(s.beak_w / s.beak_h * s.beak_flat, 1.0)), s.beak_col)
-    if s.beak_hook > 0:
-        b.add(nh.ellipsoid(tuple(tip + Vector((0, s.beak_len * 0.06, -s.beak_h * 0.25))),
-                           (s.beak_w * 0.35, s.beak_len * 0.1, s.beak_h * 0.3)), s.beak_col)
+    pts, radii = [], []
+    for k in range(7):
+        u = k / 6
+        # the centre line sinks toward the tip, so the ridge arches down to it over a straighter
+        # cutting edge below; a hooked beak curls its last part further down
+        drop = s.beak_h * 0.3 * u ** 1.6 + s.beak_hook * s.beak_len * 0.5 * u ** 2.2
+        pts.append(tuple(bb + Vector((0, -s.beak_len * u, -drop))))
+        # deep at the base, narrowing to a pointed tip: a wedge, not a cone or a muzzle
+        radii.append(max(s.voxel * 1.2, s.beak_h * 0.55 * (1 - u) ** 0.75))
+    b.add(nh.tube(pts, radii, sides=20, scale_xy=(s.beak_w / s.beak_h * s.beak_flat, 1.0)), s.beak_col)
     # folded wings along the flanks
     if s.wing > 0:
         for sx in (-1, 1):
@@ -124,9 +133,29 @@ def build(s):
                       [s.leg_r * 0.5, s.leg_r * 0.3], sides=8), s.leg_col)
     fused = b.fuse(voxel=s.voxel, smooth=4, smooth_factor=0.5, max_tris=s.max_tris)
     fused.normal_update()
+    # the beak is smooth horn: no shaggy plumage noise on it, and extra smoothing of the voxel steps
+    beak = _coloured(fused, s.beak_col)
     for v in fused.verts:
-        if v.co.z > s.leg_len * 0.75:
+        if v.co.z > s.leg_len * 0.75 and v not in beak:
             v.co += v.normal * 0.004 * s.shaggy * noise.noise(v.co * 35.0)
+    # the head-and-neck colour fades into the body's along the neck instead of stopping at a
+    # crisp collar where the neck tube met the body (it read as a seam)
+    if s.head_col and s.head_col != s.plumage:
+        col = fused.loops.layers.color["Col"]
+        z0, z1 = n0.z - s.neck_len * 0.1, n0.z + s.neck_len * 0.55
+        for v in fused.verts:
+            for l in v.link_loops:
+                c = l[col]
+                if _close(c, s.head_col, 0.03) or _close(c, s.plumage, 0.03) or _close(c, s.back or s.plumage, 0.03):
+                    t = max(0.0, min(1.0, (v.co.z - z0) / (z1 - z0)))
+                    t = t * t * (3 - 2 * t)
+                    m = nh.lerp(s.plumage, s.head_col, t)
+                    l[col] = (m[0], m[1], m[2], 1.0)
+    if beak:
+        for _ in range(8):
+            bmesh.ops.smooth_vert(fused, verts=list(beak), factor=0.5,
+                                  use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        fused.normal_update()
     mb = nh.MeshBuilder()
     mb.add(fused)
     for sx in (-1, 1):
@@ -134,10 +163,41 @@ def build(s):
         mb.add(nh.ellipsoid(tuple(e), (s.eye_r * 1.3,) * 3, subdivisions=2), EYE_RING)
         mb.add(nh.ellipsoid(tuple(e + Vector((sx * s.eye_r * 0.5, 0, 0))), (s.eye_r,) * 3, subdivisions=2), EYE)
     obj = mb.to_object(s.name)
+    mark_bare(obj, s.beak_col, s.leg_len * 0.6)
     nh.ground_to_zero(obj)
     top = max(v.co.z for v in obj.data.vertices)
     print(f"{s.name}: hip at {s.leg_len:.3f}, height {top:.3f}, mapHip ~ {(s.body_z - s.body[2] * 0.6) / top:.2f}")
     return obj
+
+
+def _close(c, ref, tol=0.05):
+    return abs(c[0] - ref[0]) < tol and abs(c[1] - ref[1]) < tol and abs(c[2] - ref[2]) < tol
+
+
+def _coloured(bm, rgb):
+    """The verts of a fused bmesh painted (about) rgb on all their corners."""
+    col = bm.loops.layers.color["Col"]
+    return {v for v in bm.verts if v.link_loops and all(_close(l[col], rgb) for l in v.link_loops)}
+
+
+BARE_ALPHA = 0.3
+
+
+def mark_bare(obj, beak_col, shank_top):
+    """Vertex colour alpha 0.3 on the bare parts, the beak (by its colour) and the scaly shanks
+    and feet (below shank_top, the model standing on z = 0): the MapFeature shader draws no
+    feathers there (MapFeatureFur.FeatherShade). Alpha 1 elsewhere; jaws use 0.5..0.995 and
+    tree crowns < 0.02, so the marks don't mix."""
+    me = obj.data
+    col = me.color_attributes["Col"]
+    n = 0
+    for li, d in enumerate(col.data):
+        c = d.color_srgb  # as painted (the specs' colours)
+        z = me.vertices[me.loops[li].vertex_index].co.z
+        if _close(c, beak_col, 0.025) or z < shank_top:
+            d.color_srgb = (c[0], c[1], c[2], BARE_ALPHA)
+            n += 1
+    print(f"{obj.name}: {n} of {len(col.data)} corners marked bare")
 
 
 def main(spec):

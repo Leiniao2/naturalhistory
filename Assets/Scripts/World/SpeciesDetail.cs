@@ -34,6 +34,10 @@ namespace NaturalHistory.World
             return map;
         }
 
+        // How strongly the baked detail shows: not on feathered birds, whose bake is wrinkled skin
+        // (nh_quality "skin"), which on top of the feathers read as stitched seams
+        public static float Strength(SpeciesDefinition def) => AnimalFur.Feathered(def) ? 0f : 1f;
+
         // Sets the detail normal map on a renderer's property block (strength 0 when there is none)
         public static void ApplyNormalMap(MaterialPropertyBlock block, SpeciesDefinition def, float strength = 1f)
         {

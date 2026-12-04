@@ -963,7 +963,7 @@ namespace NaturalHistory.World
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));
                 block.SetVector(CreatureId, CreatureFlags(mesh));
-                SpeciesDetail.ApplyNormalMap(block, def); // baked scales/wrinkles, if the species has them
+                SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def)); // baked scales/wrinkles, if the species has them
                 if (ColonyGroup.HasJaw(mesh)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(mesh)); } // its mouth opens (ColonyGroup.Jaw)
                 if (def.wingBeat > 0f && flapAmplitude > 0f)
                 {

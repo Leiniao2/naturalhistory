@@ -254,7 +254,11 @@ namespace NaturalHistory.Territory
         // Ediacaran always the founding protists). Only at the very start: a player whose species
         // have no living kin in a later period gets one species as before (EnsureColony), not three.
         // A chosen animal that can't live on the core goes on the nearest tile around it that it can.
-        // False if none of them could be placed.
+        // A hunter needs its prey on its tile or next to it (FoodWeb), and at the start there often
+        // is none near the core (a tyrannosaur's dinosaurs, a shrew's insects), which used to drop
+        // the player's pick without a word: a chosen animal with no food anywhere near is placed
+        // where it can live all the same, with a wild group of something it eats beside it
+        // (FeedStarter), so it doesn't starve in its first turns. False if none could be placed.
         private bool FoundStarters(Player player, List<HexCell> cells, System.Random rng)
         {
             var evolution = EvolutionManager.Instance;
@@ -269,9 +273,22 @@ namespace NaturalHistory.Territory
                 bool Free(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player) &&
                                         colonies.GroupAt(c, Niches.Of(def, c)) == null && FoodWeb.HasFood(def, c, colonies, null);
                 var cell = cells.FirstOrDefault(Free) ?? (chosen != null ? Nearby(cells, player, Free) : null);
-                if (cell == null) continue;
+                bool hungry = false;
+                if (cell == null && chosen != null)
+                {
+                    bool Room(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player) &&
+                                            colonies.GroupAt(c, Niches.Of(def, c)) == null;
+                    cell = cells.FirstOrDefault(Room) ?? Nearby(cells, player, Room);
+                    hungry = cell != null;
+                }
+                if (cell == null)
+                {
+                    Debug.LogWarning($"[Territory] Starter {def.commonName} found no tile near {player.Name}'s core");
+                    continue;
+                }
                 var group = colonies.SpawnColony(def, cell, player, rng.Next());
                 if (group == null) continue;
+                if (hungry) FeedStarter(def, cell, player, rng);
                 Watch(group);
                 evolution?.RegisterFounder(player, group);
                 if (first != null) continue;
@@ -281,6 +298,31 @@ namespace NaturalHistory.Territory
                 lastColonySpecies[player.Index] = def.id;
             }
             return first != null;
+        }
+
+        // A wild group of something `hunter` eats, on its tile or next to it, for a chosen starter
+        // that found no food near its core. The prey is one of the period's animals that finds its
+        // own food there (foragers first, so it lives on without hunting); the heaviest-branching
+        // such is not preferred, any fitting one will do. Nothing placed if none fits.
+        private void FeedStarter(SpeciesDefinition hunter, HexCell cell, Player player, System.Random rng)
+        {
+            var spots = new List<HexCell> { cell };
+            spots.AddRange(grid.GetNeighbors(cell).Where(n => n != null));
+            var prey = GameDataLoader.Species
+                .Where(d => d != null && d.id != hunter.id && colonies.IsAliveNow(d) && SpeciesColonies.CanTravel(d) &&
+                            (FoodWeb.IsPrey(hunter, d) || hunter.diet == "Scavenger" && d.kingdom == "Animalia"))
+                .OrderBy(FoodWeb.Stage).ThenBy(_ => rng.Next())
+                .ToList();
+            foreach (var d in prey)
+            {
+                var spot = spots.FirstOrDefault(c => ColonyGroup.CanPlace(d, c) && !colonies.HeldByOther(c, player) &&
+                                                     colonies.GroupAt(c, Niches.Of(d, c)) == null && FoodWeb.HasFood(d, c, colonies, null));
+                if (spot == null) continue;
+                if (colonies.SpawnColony(d, spot, null, rng.Next()) == null) continue;
+                Debug.Log($"[Territory] {hunter.commonName} starts with no prey nearby: a wild {d.commonName} placed beside it");
+                return;
+            }
+            Debug.LogWarning($"[Territory] {hunter.commonName} starts with no prey nearby and none could be placed: it must hunt");
         }
 
         // The nearest tile around a core that passes `fits`, ring by ring out to NearbyRings, not

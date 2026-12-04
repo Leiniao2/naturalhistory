@@ -70,7 +70,7 @@ namespace NaturalHistory.EditorTools
             block.SetVector("_StrideMode", new Vector4(pairs, 0f, 0f, pairs == 2 ? 0.75f : 0.6f));
             block.SetFloat("_Stride", WalkStride);
             block.SetVector("_Creature", NaturalHistory.World.SpeciesColonies.CreatureFlags(mesh));
-            var normalMap = Arg("-poseDetail", "1") == "0" ? null : Resources.Load<Texture2D>(path + "_N"); // SpeciesDetail.ApplyNormalMap; -poseDetail 0: without
+            var normalMap = (Arg("-poseDetail", "1") == "0" || feathers) ? null : Resources.Load<Texture2D>(path + "_N"); // SpeciesDetail.ApplyNormalMap (none on feathered birds); -poseDetail 0: without
             if (normalMap != null) block.SetTexture("_DetailNormal", normalMap);
             block.SetFloat("_DetailStrength", normalMap != null ? 1f : 0f);
 

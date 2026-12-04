@@ -39,17 +39,19 @@ float FeatherRows(float along, float lateral)
     float col = floor(lateral);
     float fl = frac(lateral) - 0.5;
     float f = frac(along) + fl * fl * 1.4;            // rounded tips: the edge curves back at the sides
-    float tip = smoothstep(0.75, 1.05, f) + smoothstep(0.75, 1.05, f - 1.0);
-    float tone = FurHash(float3(row, col, 3.7)) * 0.12;
-    float shaft = exp(-fl * fl / 0.0015) * 0.05 * (1.0 - smoothstep(0.6, 0.9, f));
-    return (0.93 + tone) * (1.0 - 0.18 * saturate(tip)) + shaft;
+    // no drawn edges (thin dark lines round every feather read as stitching): each feather has
+    // its own tone and is a little darker where it tucks under the row in front
+    float tuck = smoothstep(0.0, 0.45, f) * (1.0 - smoothstep(0.7, 1.15, f));
+    float tone = (FurHash(float3(row, col, 3.7)) - 0.5) * 0.12;
+    return 0.97 + tone + 0.05 * tuck;
 }
 
 // Shade multiplier (around 1) for feathers at object-space posOS (models face +Z: tips point back).
+// bare = 1 where the model marks a bare part (beak, scaly legs: vertex alpha 0.3, nh_pal_bird).
 // The rows sweep back from the midline in chevrons and wander (a bird's feather tracts), rather
 // than running round the body in straight hoops, which made it look knitted. Bare legs: on ground
 // walkers (_StrideLegs.x, the hips, set) the feathers end at the top of the shank.
-float FeatherShade(float3 posOS, float3 normalOS)
+float FeatherShade(float3 posOS, float3 normalOS, float bareMark)
 {
     float3 p = posOS * _Fur.w;
     float3 n = normalize(normalOS);
@@ -64,13 +66,14 @@ float FeatherShade(float3 posOS, float3 normalOS)
     float shade = lerp(top, side, w);
     float hip = _StrideLegs.x;
     float bare = hip > 0 ? 1.0 - smoothstep(hip - _StrideLegs.y * 0.45, hip - _StrideLegs.y * 0.3, posOS.y) : 0.0;
-    return lerp(1.0, shade, seen * saturate(_Fur.z) * (1.0 - bare));
+    return lerp(1.0, shade, seen * saturate(_Fur.z) * (1.0 - max(bare, bareMark)));
 }
 
 // Shade multiplier (around 1) for the coat at object-space point posOS with normal normalOS
-float FurShade(float3 posOS, float3 normalOS)
+float FurShade(float3 posOS, float3 normalOS, float alpha)
 {
-    float feathers = FeatherShade(posOS, normalOS); // birds (no fur): their feathers instead
+    float bareMark = alpha > 0.2 && alpha < 0.4 ? 1.0 : 0.0; // bare parts (nh_pal_bird.mark_bare)
+    float feathers = FeatherShade(posOS, normalOS, bareMark); // birds (no fur): their feathers instead
     float amount = saturate(_Fur.x);
     float3 p = posOS * _Fur.y;
     float3 n = normalize(normalOS);
