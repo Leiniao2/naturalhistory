@@ -22225,10 +22225,6 @@
    "v": "Reprodução"
   },
   {
-   "k": "Select a group and press Reproduce, then pick a neighbouring tile: for 1 EP a new group is born there. More groups hold more territory and earn more.",
-   "v": "Selecione um grupo, aperte “Reproduzir” e escolha um hexágono vizinho: por 1 EP, um novo grupo nasce ali. Mais grupos ocupam mais território e rendem mais."
-  },
-  {
    "k": "Functions and Behaviors",
    "v": "Funções e Comportamentos"
   },
@@ -27007,6 +27003,14 @@
   {
    "k": "Mud wallow",
    "v": "Banho de lama"
+  },
+  {
+   "k": "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
+   "v": "Selecione um grupo, pressione Reproduzir e escolha uma casa vizinha: ali nasce um novo grupo, por EP conforme a força do animal. Mais grupos ocupam mais território e rendem mais."
+  },
+  {
+   "k": "can reproduce for {0} EP",
+   "v": "pode reproduzir-se por {0} EP"
   }
  ]
 }

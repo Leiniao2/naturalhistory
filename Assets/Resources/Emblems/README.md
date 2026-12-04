@@ -14,5 +14,6 @@ One picture per faction, named after its id in `Resources/Data/factions.json`, l
   colour (PlayerMarker), and the HUD chips and faction panel show it in place of the colour band.
 - Keep the motif inside the central circle: the corners are cut off on the map.
 - A faction without a picture gets a badge drawn in the player's two colours.
-- The current set was made in Google Flow from `tools/emblems/prompts.md`; the white background
-  was keyed out to transparency and each badge cropped and centred at 1024 px.
+- The current set (minimal geometric shapes for geography, no animals) was made in Google Flow from
+  `tools/emblems/prompts.md`; the white background was keyed out to transparency
+  (`tools/emblems/key_white.py`) and each badge cropped and centred at 1024 px.

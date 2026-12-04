@@ -24,7 +24,7 @@ namespace NaturalHistory.Progression
 
         public static int Of(int baseCost) => baseCost <= 0 ? baseCost : Mathf.Max(1, Mathf.RoundToInt(baseCost * Factor));
 
-        private static int Period
+        public static int Period // the current one, Ediacaran = 0
         {
             get
             {

@@ -362,7 +362,7 @@ namespace NaturalHistory.UI
             int total = EvolutionData.From(Copy.species).Count();
             breedBlocker = Evolution.ReproduceBlocker(Copy);
             var breed = Copy.JustBorn ? Loc.T("New this turn: it can act from the next turn")
-                      : breedBlocker == null ? Loc.T("can reproduce")
+                      : breedBlocker == null ? Loc.F("can reproduce for {0} EP", Evolution.ReproduceCostFor(Copy))
                       : Loc.F("can't reproduce: {0}", breedBlocker);
             var evolve = total == 0 ? Loc.T("no known descendants")
                        : ready > 0 ? Loc.F(ready == 1 ? "{0} evolution ready" : "{0} evolutions ready", ready)

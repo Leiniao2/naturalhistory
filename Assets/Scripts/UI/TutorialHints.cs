@@ -82,8 +82,8 @@ namespace NaturalHistory.UI
                 "When your animals have used their actions, press Next Turn (or Enter). Each turn your habitat centers earn Evolution Points (EP); kills and sightings of new species earn more.",
                 () => MyGroups().Any(g => g.ActionsLeft < g.Stats.moves));
             Add("reproduce", "Reproducing",
-                "Select a group and press Reproduce, then pick a neighbouring tile: for 1 EP a new group is born there. More groups hold more territory and earn more.",
-                () => Turn() >= 2 && Points() >= EvolutionManager.ReproduceCost);
+                "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
+                () => Turn() >= 2 && MyGroups().Any(g => Points() >= EvolutionManager.ReproduceCostOf(g.Stats)));
             Add("traits", "Functions and Behaviors",
                 "Spend EP in the Functions and Behaviors trees to give a species new traits. Evolving into another species needs certain traits, so look at what the species you want to become requires.",
                 () => Turn() >= 3 && Points() >= 3);

@@ -22225,10 +22225,6 @@
    "v": "번식"
   },
   {
-   "k": "Select a group and press Reproduce, then pick a neighbouring tile: for 1 EP a new group is born there. More groups hold more territory and earn more.",
-   "v": "무리를 선택하고 ‘번식’을 누른 뒤 인접한 타일을 고르세요. 1 EP로 그곳에 새 무리가 태어납니다. 무리가 많을수록 더 넓은 영역을 차지하고 더 많이 얻습니다."
-  },
-  {
    "k": "Functions and Behaviors",
    "v": "기능과 행동"
   },
@@ -27363,6 +27359,14 @@
   {
    "k": "Mud wallow",
    "v": "진흙 목욕"
+  },
+  {
+   "k": "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
+   "v": "무리를 선택하고 '번식'을 누른 뒤 이웃한 칸을 고르면 그곳에 새 무리가 태어납니다. 드는 EP는 동물이 얼마나 강한지에 따라 다릅니다. 무리가 많을수록 영역이 넓어지고 수입도 늘어납니다."
+  },
+  {
+   "k": "can reproduce for {0} EP",
+   "v": "번식 가능 ({0} EP)"
   }
  ]
 }

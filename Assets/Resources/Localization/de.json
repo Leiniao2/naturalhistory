@@ -22225,10 +22225,6 @@
    "v": "Fortpflanzung"
   },
   {
-   "k": "Select a group and press Reproduce, then pick a neighbouring tile: for 1 EP a new group is born there. More groups hold more territory and earn more.",
-   "v": "Wähle eine Gruppe, drücke „Fortpflanzen“ und dann ein Nachbarfeld: Für 1 EP entsteht dort eine neue Gruppe. Mehr Gruppen halten mehr Gebiet und bringen mehr ein."
-  },
-  {
    "k": "Functions and Behaviors",
    "v": "Funktionen und Verhalten"
   },
@@ -27007,6 +27003,14 @@
   {
    "k": "Mud wallow",
    "v": "Schlammbad"
+  },
+  {
+   "k": "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
+   "v": "Wähle eine Gruppe, drücke „Fortpflanzen“ und wähle ein Nachbarfeld: Dort entsteht eine neue Gruppe, für EP je nachdem, wie stark das Tier ist. Mehr Gruppen halten mehr Gebiet und bringen mehr ein."
+  },
+  {
+   "k": "can reproduce for {0} EP",
+   "v": "kann sich für {0} EP fortpflanzen"
   }
  ]
 }

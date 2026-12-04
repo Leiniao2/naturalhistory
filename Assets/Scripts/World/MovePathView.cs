@@ -354,11 +354,11 @@ namespace NaturalHistory.World
             int hurt = Mathf.RoundToInt(range.HurtTo(attack ? from : target));
             // and whether it goes hungry there (no food on the tile or next to it, Diets)
             bool hungry = !attack && !range.Group.CanLiveAt(target);
-            var text = (hurt > 0 ? $"1  −{hurt} HP" : "1") + (hungry ? "  " + Core.Loc.T("no food") : "");
+            var text = "1" + (hungry ? "  " + Core.Loc.T("no food") : "");
             ShowBadge(pts[^1], text, hurt > 0 || hungry ? HurtColor : attack ? new Color(1f, 0.75f, 0.7f) : Color.white);
         }
 
-        // The number of turns over the end of the path (and the HP lost on the way)
+        // The number of turns over the end of the path (tinted when the way costs HP)
         private void ShowBadge(Vector3 at, string text, Color color)
         {
             badge.gameObject.SetActive(true);
@@ -405,7 +405,7 @@ namespace NaturalHistory.World
             pathMesh.RecalculateBounds();
             int hurt = 0;
             foreach (var cell in cells) hurt += Mathf.RoundToInt(TerrainStress.LossOf(range.Group, cell));
-            ShowBadge(pts[^1], hurt > 0 ? $"{turns}  −{hurt} HP" : turns.ToString(), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
+            ShowBadge(pts[^1], turns.ToString(), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
         }
 
         // A ribbon along `pts`, with an arrowhead at the end unless `head` is false

@@ -19,7 +19,7 @@ namespace NaturalHistory.Progression
     //  - KillReward for wiping out a foreign group (Combat), DiscoveryReward the first time a wild or
     //    other player's species comes into sight (FogOfWar; not in Safari Mode)
     //  - spent on the trees' items and on evolving, at prices that grow with the periods (EpCosts), and on reproducing
-    //    (EvolutionManager.ReproduceCost)
+    //    (EvolutionManager.ReproduceCostOf, by how strong the animal is)
     public class ProgressionManager : MonoBehaviour
     {
         public static ProgressionManager Instance { get; private set; }

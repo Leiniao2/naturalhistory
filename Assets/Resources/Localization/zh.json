@@ -22469,10 +22469,6 @@
    "v": "繁殖"
   },
   {
-   "k": "Select a group and press Reproduce, then pick a neighbouring tile: for 1 EP a new group is born there. More groups hold more territory and earn more.",
-   "v": "选中一个群并按“繁殖”，然后选择一个相邻地块：花费 1 EP，就会在那里诞生一个新群。群越多，占据的领地越大，收益也越多。"
-  },
-  {
    "k": "Functions and Behaviors",
    "v": "形态与行为"
   },
@@ -27951,6 +27947,14 @@
   {
    "k": "Mud wallow",
    "v": "泥浴"
+  },
+  {
+   "k": "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
+   "v": "选中一个群体，按“繁殖”，再选一个相邻的格子，就会在那里诞生一个新群体，花费的 EP 取决于这种动物有多强。群体越多，占的领地越多，收入也越多。"
+  },
+  {
+   "k": "can reproduce for {0} EP",
+   "v": "可繁殖，需 {0} EP"
   }
  ]
 }

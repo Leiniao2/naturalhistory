@@ -53,8 +53,8 @@ namespace NaturalHistory.Evolution
     //    never stops another from evolving the same species, so no one can cut the others off from a
     //    branch of the tree by taking its key species first.
     //  - A copy can reproduce onto a free neighbouring tile once every ReproduceCooldown turns; that
-    //    takes one of its actions for the turn (ColonyGroup.Stats) and, for the human player,
-    //    ReproduceCost EP.
+    //    takes one of its actions for the turn (ColonyGroup.Stats) and EP by how strong the animal
+    //    is (ReproduceCostOf).
     //  - The young, and a copy that has just evolved, can't act (move, attack, reproduce, evolve)
     //    until the next turn.
     //
@@ -63,7 +63,7 @@ namespace NaturalHistory.Evolution
     public class EvolutionManager : MonoBehaviour
     {
         public const int ReproduceCooldown = 3; // turns
-        public const int ReproduceCost     = 1; // EP, the human player's copies
+        public const float ReproduceShare  = 1f / 3f; // Ediacaran EP per point of attack + defense + HP + moves (an Ediacaran protist's ≈ 9: 3 EP)
 
         public static EvolutionManager Instance { get; private set; }
 
@@ -496,12 +496,36 @@ namespace NaturalHistory.Evolution
         // Whether reproducing takes the copy no action (TraitEffects.freeBreed)
         public bool BreedsFree(OwnedCopy copy) => BreedEffects(copy).freeBreed;
 
+        // A birth's price before discounts: ReproduceShare EP for each point of the animal's attack,
+        // defense, HP and moves, its items' bonuses included. Its numbers grow with their period
+        // (CombatStats.Era) and EP with the current one (EpCosts), so the sum is taken as the period's
+        // own (over CombatStats.EraAt) and priced in its EP: a strong animal costs more than a weak
+        // one of the same period, and a birth costs about the same share of the income in any period.
+        public static float ReproduceCostOf(CombatStats s)
+        {
+            int period = EpCosts.Period;
+            float points = (s.attack + s.defense + s.hp) / CombatStats.EraAt(period) + s.moves;
+            return Mathf.Max(1f, ReproduceShare * points * EpCosts.Factor);
+        }
+
+        private float BaseReproduceCost(OwnedCopy copy)
+        {
+            if (copy.group != null) return ReproduceCostOf(copy.group.Stats);
+            var def = GameDataLoader.GetSpecies(copy.species);
+            var owner = PlayerManager.Instance != null ? PlayerManager.Instance.Players.FirstOrDefault(p => p.Index == copy.player) : null;
+            var s = CombatStats.Of(def);
+            var b = TraitBonuses.For(def, owner);
+            return ReproduceCostOf(new CombatStats { attack = s.attack + b.attack, defense = s.defense + b.defense, hp = s.hp + b.hp, moves = s.moves + b.moves });
+        }
+
         public int ReproduceCostFor(OwnedCopy copy)
         {
+            if (copy == null) return 1;
+            float full = BaseReproduceCost(copy);
             float off = BreedEffects(copy).breedDiscount;
-            if (copy == null || off <= 0f) return ReproduceCost;
+            if (off <= 0f) return Mathf.Max(1, Mathf.RoundToInt(full));
             breedSaved.TryGetValue((copy.player, copy.species), out float saved);
-            return Mathf.Max(0, Mathf.CeilToInt(ReproduceCost * (1f - off) - saved - 0.0001f));
+            return Mathf.Max(0, Mathf.CeilToInt(full * (1f - off) - saved - 0.0001f));
         }
 
         private void PayForBirth(OwnedCopy copy)
@@ -512,7 +536,7 @@ namespace NaturalHistory.Evolution
             {
                 var key = (copy.player, copy.species);
                 breedSaved.TryGetValue(key, out float saved);
-                breedSaved[key] = saved + cost - ReproduceCost * (1f - off);
+                breedSaved[key] = saved + cost - BaseReproduceCost(copy) * (1f - off);
             }
             Spend(copy, cost);
         }

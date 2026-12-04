@@ -22225,10 +22225,6 @@
    "v": "繁殖"
   },
   {
-   "k": "Select a group and press Reproduce, then pick a neighbouring tile: for 1 EP a new group is born there. More groups hold more territory and earn more.",
-   "v": "群れを選択して「繁殖」を押し、隣のタイルを選びます。1 EP でそこに新しい群れが生まれます。群れが多いほど縄張りが広がり、獲得量も増えます。"
-  },
-  {
    "k": "Functions and Behaviors",
    "v": "機能と行動"
   },
@@ -27363,6 +27359,14 @@
   {
    "k": "Mud wallow",
    "v": "泥浴び"
+  },
+  {
+   "k": "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
+   "v": "群れを選んで「繁殖」を押し、隣のマスを選ぶと、そこに新しい群れが生まれます。費用の EP は動物の強さで決まります。群れが多いほど縄張りが広がり、収入も増えます。"
+  },
+  {
+   "k": "can reproduce for {0} EP",
+   "v": "繁殖できる（{0} EP）"
   }
  ]
 }

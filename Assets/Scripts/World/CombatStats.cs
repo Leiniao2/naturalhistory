@@ -108,6 +108,9 @@ namespace NaturalHistory.World
             return periodMedian.TryGetValue(age ?? "", out var m) ? m : 0f;
         }
 
+        // EraGrowth to the power of `period` (Ediacaran = 0): what a species first seen then is grown by
+        public static float EraAt(int period) => Mathf.Pow(EraGrowth, period);
+
         // EraGrowth to the power of the species' first period (Ediacaran = 0)
         public static float Era(SpeciesDefinition def) =>
             def != null && System.Enum.TryParse(def.firstAge, true, out Core.GeologicalAge age) ? Mathf.Pow(EraGrowth, (int)age) : 1f;
