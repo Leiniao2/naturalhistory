@@ -1,16 +1,15 @@
 """
-Procedural Asian longhorned tick (Haemaphysalis longicornis), an adult female questing
-on a grass blade, for map colonies.
+Procedural Asian longhorned tick (Haemaphysalis longicornis), an adult female walking on its
+eight legs, for map colonies.
 
-A tall grass blade rises from a small tuft and bends forward; the tick clings to its
-tip, nose raised, legs II-IV hooked round the blade's edges and the first pair of legs
-held out forward and up. A small, plain, reddish-brown tick with no markings and no
+(It used to be drawn questing on a grass blade, which it could not walk away from.)
+A small, plain, reddish-brown tick with no markings and no
 eyes: a slightly darker, finely pitted scutum over the front of the oval body and
 eleven festoons along the rear edge. Its mouthparts are the giveaway: short and broad,
 the palps flaring out sideways from the capitulum into pointed lateral projections
 (the "horns" of its name) around a short hypostome. Eight reddish-brown legs with paler
-joints and paired claws. The tick is scaled up from life against the blade so it reads
-on the map. Faces -Y, pivot on the ground (foot of the grass at z = 0).
+joints and paired claws. The tick is scaled up from life so it reads
+on the map. Faces -Y, pivot on the ground (feet at z = 0).
 
 Usage:
   blender --background --python tools/blender/haemaphysalis_longicornis.py -- [--render out.png]
@@ -56,9 +55,14 @@ SPEC = acari.Spec(
 
 
 def build():
-    mb = acari.questing_perch(SPEC, pitch=16)
+    # walking on its eight legs (Ground style); the questing pose on a grass blade is still
+    # available as acari.questing_perch(SPEC, pitch=16)
+    mb, info = acari.build(SPEC, pose="walk")
     obj = mb.to_object("LonghornedTick", roughness=0.45)
+    zmin = min(v.co.z for v in obj.data.vertices)
     nh.ground_to_zero(obj)
+    top = max(v.co.z for v in obj.data.vertices)
+    print(f"height {top:.3f}, hip {info['hip_z'] - zmin:.3f} -> mapHip {(info['hip_z'] - zmin) / top:.2f}")
     return obj
 
 
