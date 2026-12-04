@@ -23,6 +23,14 @@ namespace NaturalHistory.World
         public static bool Hides(HexCell cell) =>
             cell != null && blackout.TryGetValue(cell, out int until) && Turn <= until;
 
+        // Blacks a tile out until the end of turn `until` (the Ink jet action, AnimalActions)
+        public static void Cloud(HexCell cell, int until)
+        {
+            if (cell == null) return;
+            blackout[cell] = blackout.TryGetValue(cell, out int was) ? Mathf.Max(was, until) : until;
+            FogOfWar.Instance?.Refresh();
+        }
+
         // Whether `g` would slip away from `attacker` (the attack preview)
         public static bool CanEscape(ColonyGroup g, ColonyGroup attacker) => EscapeTile(g, attacker) != null;
 

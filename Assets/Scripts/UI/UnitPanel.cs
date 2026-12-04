@@ -31,6 +31,7 @@ namespace NaturalHistory.UI
         private string breedBlocker;   // why reproducing is greyed out (EvolutionManager.ReproduceBlocker), or null
         private bool breedTipShown;
         private readonly Button riseButton, sinkButton;
+        private readonly ActionButtons actionButtons; // the animal's special actions (World/AnimalActions)
         private string riseBlocker, sinkBlocker; // why rising / sinking is greyed out (SpeciesColonies.ShiftBlocker), or null
 
         public OwnedCopy Copy { get; private set; }
@@ -117,6 +118,7 @@ namespace NaturalHistory.UI
             sinkButton = ShiftButton("unit-sink", () => Copy?.group?.LayerBelow);
             skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), riseButton);
             skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), sinkButton);
+            actionButtons = new ActionButtons(root, skipButton.parent, () => Copy?.group, m => Message?.Invoke(m));
 
             // Cull: the group is done away with, for the EP reproducing it would cost (after a yes)
             cullButton = new Button(AskCull) { name = "unit-cull" };
@@ -274,6 +276,7 @@ namespace NaturalHistory.UI
             }
             if (Copy != null) Refresh();
             BreedTip();
+            actionButtons.Update();
         }
 
         // Why reproducing (or rising, sinking) is greyed out, under the pointer over the button.
@@ -330,6 +333,8 @@ namespace NaturalHistory.UI
             if (unsuited > 0f) combat += "\n" + TerrainStress.Describe(unsuited);
             var status = Abilities.Status(g);
             if (status.Length > 0) combat += "\n" + status;
+            var acting = AnimalActions.Status(g);
+            if (acting.Length > 0) combat += "\n" + acting;
             var abilities = string.Join(", ", Abilities.Of(def).Select(a =>
                 Loc.T(a.name) + (Abilities.Unlocked(def, a) ? "" : " " + Loc.T("(locked)"))));
             detailLabel.text = $"{def.scientificName}  ·  {copies}\n{combat}\n{breed}  ·  {evolve}"

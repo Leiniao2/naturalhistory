@@ -456,6 +456,7 @@ namespace NaturalHistory.World
             }
 
             UpdateDefense(t);
+            UpdateAction(t, dt);
             UpdateInk(t);
             UpdateAir(dt);
             // Everything above is game logic and runs every frame. The members' poses below are only
@@ -484,6 +485,7 @@ namespace NaturalHistory.World
                 var scale = Vector3.one;
                 StrikePose(m, t, hq, Style == ColonyStyle.Fixed ? 1f : w, ref pos, ref rot, ref scale);
                 DefensePose(m, t, ref pos, ref rot, ref scale);
+                ActionPose(m, t, ref pos, ref rot, ref scale);
                 m.coilDefense = DefenseKind == DefenseStyle.Coil ? defenseWeight : 0f;
                 if (m.jumps) Jump(m, t, poseDt, ref pos, ref rot);
                 if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);

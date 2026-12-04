@@ -1414,6 +1414,11 @@
     "MegapiranhaParanensis": {
       "detail": "scales"
     },
+    "MegapteraNovaeangliae": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
     "Megarachne": {
       "detail": "shell"
     },
@@ -1509,6 +1514,12 @@
       "detail": "scales",
       "mapSize": 1024,
       "hero": true
+    },
+    "MyxineGlutinosa": {
+      "detail": "skin"
+    },
+    "NajaNigricollis": {
+      "detail": "scales"
     },
     "NajashRionegrina": {
       "detail": "scales"
@@ -2274,6 +2285,9 @@
     },
     "ToxodonPlatensis": {
       "detail": "skin"
+    },
+    "ToxotesJaculatrix": {
+      "detail": "scales"
     },
     "Triceratops": {
       "detail": "scales",

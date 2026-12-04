@@ -103,7 +103,9 @@
    "description": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
    "unlockBehaviors": [],
    "groups": [
-    "Belemnite"
+    "Belemnite",
+    "Squid",
+    "Octopus"
    ],
    "species": [],
    "unlockFunctions": [

@@ -12926,6 +12926,20 @@
    "description": "Flatworms."
   },
   {
+   "from": "turinia_pagei",
+   "to": "myxine_glutinosa",
+   "functions": [
+    "lungs",
+    "antifreeze_proteins"
+   ],
+   "behaviors": [
+    "bubble_nests"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Vertebrates: a skull, eyes and a backbone around the nerve cord."
+  },
+  {
    "from": "kenostrychus_clementsi",
    "to": "lumbricus_terrestris",
    "functions": [
@@ -13157,6 +13171,20 @@
    ],
    "behaviors": [
     "stridulation"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Crabs, lobsters and prawns."
+  },
+  {
+   "from": "red_king_crab",
+   "to": "alpheus_heterochaelis",
+   "functions": [
+    "blood_clotting",
+    "terrestrial_legs"
+   ],
+   "behaviors": [
+    "claw_duels"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13469,6 +13497,20 @@
    "description": "Coleoids hid the shell inside the body."
   },
   {
+   "from": "mola_mola",
+   "to": "toxotes_jaculatrix",
+   "functions": [
+    "lateral_line_organ",
+    "lobe_fins"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiny-finned fish."
+  },
+  {
    "from": "mastotermes_electrodominicus",
    "to": "cathedral_termite",
    "functions": [
@@ -13593,6 +13635,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Flies and fleas."
+  },
+  {
+   "from": "seven_spot_ladybird",
+   "to": "brachinus_crepitans",
+   "functions": [
+    "toxic_skin",
+    "jointed_limbs"
+   ],
+   "behaviors": [
+    "large_societies"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Beetles."
   },
   {
    "from": "neivamyrmex_ectopus",
@@ -13736,6 +13792,20 @@
    "description": "Modern amphibians breathe partly through their skin."
   },
   {
+   "from": "saniwa_ensidens",
+   "to": "phrynosoma_cornutum",
+   "functions": [
+    "chromatophores",
+    "temperature_sex"
+   ],
+   "behaviors": [
+    "half_brain_sleep"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Squamates shed their scaly skin."
+  },
+  {
    "from": "obdurodon_dicksoni",
    "to": "platypus",
    "functions": [
@@ -13750,7 +13820,7 @@
    "description": "Monotremes still lay eggs."
   },
   {
-   "from": "saniwa_ensidens",
+   "from": "phrynosoma_cornutum",
    "to": "green_iguana",
    "functions": [
     "chromatophores",
@@ -13839,6 +13909,20 @@
    "functions": [
     "three_chambered_heart",
     "salt_glands"
+   ],
+   "behaviors": [
+    "incubation"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snakes lost their legs."
+  },
+  {
+   "from": "ophiophagus_hannah",
+   "to": "naja_nigricollis",
+   "functions": [
+    "salt_glands",
+    "temperature_sex"
    ],
    "behaviors": [
     "incubation"
@@ -14486,6 +14570,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Modern whales."
+  },
+  {
+   "from": "balaenoptera_musculus",
+   "to": "megaptera_novaeangliae",
+   "functions": [
+    "endothermy_node",
+    "prefrontal_cortex"
+   ],
+   "behaviors": [
+    "schooling"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Baleen whales filter the sea through baleen plates."
   },
   {
    "from": "livyatan_melvillei",

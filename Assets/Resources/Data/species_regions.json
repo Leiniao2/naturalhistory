@@ -971,6 +971,11 @@
     {"species": "hypsognathus_fenneri", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
     {"species": "clevosaurus_hudsoni", "factions": ["avalonia", "euramerica", "palearctic", "laurasia", "pangaea", "zealandia", "australasia", "gondwana"]},
     {"species": "lotosaurus_adentus", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
-    {"species": "riojasaurus_incertus", "factions": ["neotropic", "gondwana", "pangaea"]}
+    {"species": "riojasaurus_incertus", "factions": ["neotropic", "gondwana", "pangaea"]},
+    {"species": "naja_nigricollis", "factions": ["afrotropic", "gondwana", "pangaea"]},
+    {"species": "toxotes_jaculatrix", "factions": ["australasia", "gondwana"]},
+    {"species": "myxine_glutinosa", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea", "panthalassa", "palearctic", "tethys"]},
+    {"species": "phrynosoma_cornutum", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
+    {"species": "brachinus_crepitans", "factions": ["palearctic", "euramerica", "laurasia", "pangaea"]}
   ]
 }

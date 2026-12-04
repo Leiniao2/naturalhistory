@@ -200,6 +200,7 @@ namespace NaturalHistory.Players
                 var g = copy.group;
                 if (g == null || !Colonies.Groups.Contains(g) || g.JustBorn || g.IsBusy) continue;
                 if (TryEvolve(copy, mood)) continue;
+                AnimalActions.TryAi(g, rng); // a special action first, if a foe is next to it (World/AnimalActions)
                 var attack = ChooseAttack(g, mood);
                 if (attack.foe != null)
                 {
@@ -431,6 +432,7 @@ namespace NaturalHistory.Players
                 // 1. strikes back at whoever attacked it last turn or this one, if that is still next to it
                 //    and the fight doesn't look like suicide; 2. a hunter goes for its prey; 3. now and then
                 //    it drives off a weaker neighbour of a player's that it can beat cheaply
+                AnimalActions.TryAi(g, rng); // a special action, if a foe is next to it
                 var (foe, tile) = ChooseRevenge(g, turn);
                 if (foe == null && IsHunter(g) && rng.NextDouble() < WildHuntChance) (foe, tile) = ChooseHunt(g);
                 if (foe == null && rng.NextDouble() < WildBullyChance) (foe, tile) = ChooseBully(g);

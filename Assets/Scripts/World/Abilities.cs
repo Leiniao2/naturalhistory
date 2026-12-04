@@ -183,7 +183,7 @@ namespace NaturalHistory.World
         // What the abilities of others have done to the group: poisoned, held or stunned ("" if neither)
         // Tiles more it sees (FogOfWar.Vision)
         public static int VisionBonus(ColonyGroup g) =>
-            (Has(g, Echolocation) || Has(g, Electroreception) || Has(g, KeenEyes)) ? 1 : 0;
+            ((Has(g, Echolocation) || Has(g, Electroreception) || Has(g, KeenEyes)) ? 1 : 0) + AnimalActions.VisionBonus(g); // a sonar ping
 
         // Turns between births: one fewer for prolific breeders, and fewer with the species' items
         // (TraitEffects.breedCooldown), but at least one
