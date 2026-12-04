@@ -458,6 +458,9 @@ namespace NaturalHistory.World
             UpdateDefense(t);
             UpdateInk(t);
             UpdateAir(dt);
+            // Everything above is game logic and runs every frame. The members' poses below are only
+            // for the eye: off screen they are refreshed twice a second (ColonyGroup.Culling).
+            if (!ShouldPoseMembers(t, dt, out float poseDt)) return;
             UpdateLods(t);
             if (Style == ColonyStyle.Fixed) w = 0f; // colonies that can't move keep their places, even when striking
             var hq = Quaternion.Euler(0f, heading, 0f);
@@ -466,11 +469,11 @@ namespace NaturalHistory.World
             foreach (var m in members)
             {
                 if (m.transform == null) continue;
-                if (m.flapRate > 0f) Flap(m, t, dt, w);
+                if (m.flapRate > 0f) Flap(m, t, poseDt, w);
 
                 Vector3 pos;
                 Quaternion rot;
-                if (w < 0.999f) IdlePose(m, t, dt, out pos, out rot);
+                if (w < 0.999f) IdlePose(m, t, poseDt, out pos, out rot);
                 else { pos = m.transform.localPosition; rot = m.transform.localRotation; }
                 if (w > 0.001f)
                 {
@@ -482,16 +485,16 @@ namespace NaturalHistory.World
                 StrikePose(m, t, hq, Style == ColonyStyle.Fixed ? 1f : w, ref pos, ref rot, ref scale);
                 DefensePose(m, t, ref pos, ref rot, ref scale);
                 m.coilDefense = DefenseKind == DefenseStyle.Coil ? defenseWeight : 0f;
-                if (m.jumps) Jump(m, t, dt, ref pos, ref rot);
-                if (onGround) StandOnGround(m, grid, dt, ref pos, ref rot);
+                if (m.jumps) Jump(m, t, poseDt, ref pos, ref rot);
+                if (onGround) StandOnGround(m, grid, poseDt, ref pos, ref rot);
                 FlightPose(m, t, Style == ColonyStyle.Fixed ? 0f : w, hq, turnRate, ref pos, ref rot); // in the sky view fliers are on the wing
                 FlightModel(m, ref scale);
                 m.transform.localPosition = pos + Vector3.down * DepthOffset; // under view: down on the seabed
                 m.transform.localRotation = rot;
                 ApplyScale(m, scale);
                 if (Airborne > 0.5f && m.strideAmplitude > 0f) { m.block.SetFloat(StrideId, 0f); m.renderer.SetPropertyBlock(m.block); m.hasLastPosition = false; } // legs still in flight
-                else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) Locomote(m, dt, w);
-                if (m.hasJaw) Jaw(m, t, dt, w);
+                else if (m.strideAmplitude > 0f || m.undulateAmplitude > 0f) Locomote(m, poseDt, w);
+                if (m.hasJaw) Jaw(m, t, poseDt, w);
             }
         }
 
