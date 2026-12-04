@@ -437,6 +437,10 @@
    "v": "三葉虫の近縁で体長約4センチ。体は頭部と胴部を覆う、石灰化していない滑らかな2枚の背甲だけでできていた。長い触角と、内側にとげの並ぶ多数の脚をもち、海底の小動物や死骸を捕まえて引き裂いていたと考えられる。硬い石灰質の殻がないため、守りはほどほどである。"
   },
   {
+   "k": "A rosette of woolly leaves sending up one tall spike of yellow flowers.",
+   "v": "綿毛の葉のロゼットから黄色い花の高い穂が一本伸びる。"
+  },
+  {
    "k": "A rosette-shaped disc about 12 cm across from South Australia, about 555 million years old: a smooth central dome surrounded by rings of rounded lobes that grew larger toward the edge. First described as a jellyfish, it may instead have been a holdfast or a microbial colony. It is named after the geologist and polar explorer Douglas Mawson.",
    "v": "南オーストラリアで見つかった、差し渡し約12cmのロゼット形の円盤で、約5億5500万年前のもの。滑らかな中央のドームを、外側ほど大きくなる丸い突起の輪が取り囲んでいた。最初はクラゲとして記載されたが、固着部や微生物の群体だった可能性もある。名前は地質学者で極地探検家のダグラス・モーソンにちなむ。"
   },
@@ -861,6 +865,10 @@
    "v": "アクチノストロマ"
   },
   {
+   "k": "African torch lilies, red above and yellow below, visited by sunbirds.",
+   "v": "上が赤く下が黄色いアフリカのトーチ状の花。タイヨウチョウが訪れる。"
+  },
+  {
    "k": "Aglaspidid",
    "v": "アグラスピス類"
   },
@@ -1009,6 +1017,14 @@
    "v": "アルキメデス"
   },
   {
+   "k": "Arching golden plumes over prairies and old fields in late summer.",
+   "v": "晩夏の草原や古い畑に弓なりの金色の花穂。"
+  },
+  {
+   "k": "Arctic poppy",
+   "v": "北極ケシ"
+  },
+  {
    "k": "Arkarua",
    "v": "アルカルア"
   },
@@ -1089,6 +1105,10 @@
    "v": "ビアルモスクス"
   },
   {
+   "k": "Big golden buttercups of marshes and Arctic streams.",
+   "v": "湿地や北極の小川に咲く大きな金色のキンポウゲ。"
+  },
+  {
    "k": "Blastoid",
    "v": "ウミツボミ類"
   },
@@ -1123,6 +1143,10 @@
   {
    "k": "Brontoscorpio",
    "v": "ブロントスコルピオ"
+  },
+  {
+   "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
+   "v": "乾いた草原や丘に生える球根植物。小花が丸い花序をつくる。"
   },
   {
    "k": "Bumastus",
@@ -1309,6 +1333,10 @@
    "v": "ダイアウルフ"
   },
   {
+   "k": "Docks and sorrels: broad leaves and rusty spikes of seeds.",
+   "v": "ギシギシやスイバの仲間。幅広い葉とさび色の種の穂。"
+  },
+  {
    "k": "Dodo",
    "v": "ドードー"
   },
@@ -1319,6 +1347,10 @@
   {
    "k": "Eagle",
    "v": "ワシ"
+  },
+  {
+   "k": "Early legume herbs",
+   "v": "初期のマメ科草本"
   },
   {
    "k": "Echinochiton",
@@ -1405,6 +1437,10 @@
    "v": "エウサルカナ"
   },
   {
+   "k": "Feathery leaves under flat white flower heads; grows from steppe to tundra.",
+   "v": "羽状の葉の上に平らな白い花序。草原からツンドラまで育つ。"
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "フロリサントのツェツェバエ"
   },
@@ -1453,6 +1489,10 @@
    "v": "ギガティタン"
   },
   {
+   "k": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs.",
+   "v": "つややかな黄色い杯形の花。キンポウゲ科は最も古い草花の一つ。"
+  },
+  {
    "k": "Glyptocrinus",
    "v": "グリプトクリヌス"
   },
@@ -1465,12 +1505,20 @@
    "v": "ゴギア"
   },
   {
+   "k": "Goldenrod",
+   "v": "アキノキリンソウ"
+  },
+  {
    "k": "Goniatites",
    "v": "ゴニアティテス"
   },
   {
    "k": "Great White Shark",
    "v": "ホホジロザメ"
+  },
+  {
+   "k": "Great mullein",
+   "v": "ビロードモウズイカ"
   },
   {
    "k": "Green River Gar",
@@ -1535,6 +1583,10 @@
   {
    "k": "Hell Ant",
    "v": "ハイドミルメクス"
+  },
+  {
+   "k": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene.",
+   "v": "刺毛をもつ草。イラクサ科の種子化石は始新世から知られる。"
   },
   {
    "k": "Hiemalora",
@@ -1645,8 +1697,16 @@
    "v": "レプトドゥス"
   },
   {
+   "k": "Lily",
+   "v": "ユリ"
+  },
+  {
    "k": "Limusaurus",
    "v": "リムサウルス"
+  },
+  {
+   "k": "Lion's ear",
+   "v": "レオノティス"
   },
   {
    "k": "Lithornis",
@@ -1677,8 +1737,16 @@
    "v": "マッケンジア"
   },
   {
+   "k": "Magenta spires lining ditches, lakeshores and fens.",
+   "v": "溝や湖岸、湿原を縁どる赤紫の花穂。"
+  },
+  {
    "k": "Maiasaura",
    "v": "マイアサウラ"
+  },
+  {
+   "k": "Marsh marigold",
+   "v": "リュウキンカ"
   },
   {
    "k": "Marywadea",
@@ -1699,6 +1767,14 @@
   {
    "k": "Mayfly",
    "v": "カゲロウ類"
+  },
+  {
+   "k": "Meadow buttercup",
+   "v": "セイヨウキンポウゲ"
+  },
+  {
+   "k": "Meadow sage",
+   "v": "メドウセージ"
   },
   {
    "k": "Merycoidodon",
@@ -1739,6 +1815,10 @@
   {
    "k": "Mimipiscis",
    "v": "ミミピスキス"
+  },
+  {
+   "k": "Mint-family herb whose hinged flowers dust bees with pollen.",
+   "v": "シソ科の草。蝶番のように動く花がハチに花粉をつける。"
   },
   {
    "k": "Mitrocystites",
@@ -1985,6 +2065,10 @@
    "v": "パラプゾシア"
   },
   {
+   "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
+   "v": "根粒で土に窒素を与えるマメ科の草。"
+  },
+  {
    "k": "Pentremites",
    "v": "ペントレミテス"
   },
@@ -2117,6 +2201,10 @@
    "v": "プテロダウストロ"
   },
   {
+   "k": "Purple loosestrife",
+   "v": "エゾミソハギ"
+  },
+  {
    "k": "Pyrothere",
    "v": "火獣類"
   },
@@ -2127,6 +2215,14 @@
   {
    "k": "Rafinesquina",
    "v": "ラフィネスキナ"
+  },
+  {
+   "k": "Red clover",
+   "v": "アカツメクサ"
+  },
+  {
+   "k": "Red-hot poker",
+   "v": "トリトマ"
   },
   {
    "k": "Retiophyllia",
@@ -2229,6 +2325,10 @@
    "v": "シロフクロウ"
   },
   {
+   "k": "Sorrel",
+   "v": "スイバ"
+  },
+  {
    "k": "Spadefoot toad",
    "v": "スキアシガエル"
   },
@@ -2249,6 +2349,10 @@
    "v": "スピノアエクアリス"
   },
   {
+   "k": "Spiny daisy-family herb with purple brush flowers that feed bees and finches.",
+   "v": "とげのあるキク科の草。紫の刷毛のような花がハチやヒワを養う。"
+  },
+  {
    "k": "Squid",
    "v": "イカ"
   },
@@ -2259,6 +2363,10 @@
   {
    "k": "Steppe Bison",
    "v": "ステップバイソン"
+  },
+  {
+   "k": "Stinging nettle",
+   "v": "セイヨウイラクサ"
   },
   {
    "k": "Stirton's Thunderbird",
@@ -2295,6 +2403,18 @@
   {
    "k": "Taeniolabis",
    "v": "タエニオラビス"
+  },
+  {
+   "k": "Tall mint of African grassland with whorls of furry orange flowers.",
+   "v": "アフリカの草原の背の高いシソ科植物。毛深いオレンジの花が輪生する。"
+  },
+  {
+   "k": "Tall stems of large, spotted flowers with petals swept back.",
+   "v": "高い茎に斑点のある大きな花。花びらは後ろへ反り返る。"
+  },
+  {
+   "k": "Tall umbellifer of wet meadows and river banks.",
+   "v": "湿った草地や川岸に生える背の高いセリ科植物。"
   },
   {
    "k": "Thalattosaur",
@@ -2433,6 +2553,10 @@
    "v": "知られている最古の海牛で、始新世中期初めのジャマイカにすみ、体長約2.1m。マナティーやジュゴンと違って陸上で体を支えられる四本の脚がまだあり、カバのように沿岸の潟や川で海草や水草を食べて暮らした。重く緻密な骨は泳ぐときにバラストの役目をした。"
   },
   {
+   "k": "The pea family appears in the Paleocene and spreads through open country.",
+   "v": "マメ科は暁新世に現れ、開けた土地に広がった。"
+  },
+  {
    "k": "The plant eater that gave its name to the dicynodonts, about 1.2 metres long, from the Late Permian of South Africa, around 255 million years ago. Its name means two dog teeth: it had only a pair of tusks in the upper jaw and otherwise a sharp, horny beak for cropping plants. Stout and short-tailed, it was one of the most common plant eaters of its time.",
    "v": "ディキノドン類の名のもとになった植物食動物で、約2億5500万年前、ペルム紀後期の南アフリカにいた体長約1.2メートルの動物。名前は「2本の犬歯」という意味で、上あごに1対の牙があるほかは、植物をかみ切る鋭い角質のくちばしをもっていた。ずんぐりした短い尾の体で、当時最もありふれた植物食動物の一つだった。"
   },
@@ -2443,6 +2567,10 @@
   {
    "k": "Thectardis",
    "v": "テクタルディス"
+  },
+  {
+   "k": "Thistle",
+   "v": "アザミ"
   },
   {
    "k": "Thoracopterus",
@@ -2545,6 +2673,14 @@
    "v": "ホワイティア"
   },
   {
+   "k": "Wild angelica",
+   "v": "アンゼリカ"
+  },
+  {
+   "k": "Wild onion",
+   "v": "野生のネギ"
+  },
+  {
    "k": "Xenacanthus",
    "v": "クセナカントゥス"
   },
@@ -2555,6 +2691,14 @@
   {
    "k": "Xiushanosteus",
    "v": "シウシャノステウス"
+  },
+  {
+   "k": "Yarrow",
+   "v": "セイヨウノコギリソウ"
+  },
+  {
+   "k": "Yellow cups that turn with the sun to warm the insects inside.",
+   "v": "黄色い杯形の花が太陽を追い、中の虫を温める。"
   },
   {
    "k": "Yunnanozoon",

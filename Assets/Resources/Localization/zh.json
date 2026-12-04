@@ -437,6 +437,10 @@
    "v": "一种三叶虫的近亲，体长约 4 厘米，身体只覆盖着两块光滑、未矿化的背甲，一块盖住头部，一块盖住躯干。它有长长的触角和许多对内缘带刺的足，可能用来捕捉和撕碎海底的小动物和腐肉。由于没有坚硬的钙质外壳，它的防护只能算一般。"
   },
   {
+   "k": "A rosette of woolly leaves sending up one tall spike of yellow flowers.",
+   "v": "一圈毛茸茸的莲座叶，抽出一根高高的黄花穗。"
+  },
+  {
    "k": "A rosette-shaped disc about 12 cm across from South Australia, about 555 million years old: a smooth central dome surrounded by rings of rounded lobes that grew larger toward the edge. First described as a jellyfish, it may instead have been a holdfast or a microbial colony. It is named after the geologist and polar explorer Douglas Mawson.",
    "v": "一种玫瑰花形的圆盘，直径约12厘米，发现于南澳大利亚，生活在约5.55亿年前：光滑的中央圆顶周围环绕着一圈圈圆形瓣片，越靠外缘越大。它最初被描述为水母，但也可能是固着器或微生物群落。它的名字来自地质学家、极地探险家道格拉斯·莫森。"
   },
@@ -861,6 +865,10 @@
    "v": "放射层孔虫"
   },
   {
+   "k": "African torch lilies, red above and yellow below, visited by sunbirds.",
+   "v": "非洲的火炬状花，上红下黄，常有太阳鸟来访。"
+  },
+  {
    "k": "Aglaspidid",
    "v": "光盾虫类"
   },
@@ -1009,6 +1017,14 @@
    "v": "阿基米德苔藓虫"
   },
   {
+   "k": "Arching golden plumes over prairies and old fields in late summer.",
+   "v": "夏末在草原和荒田上弯垂的金色花序。"
+  },
+  {
+   "k": "Arctic poppy",
+   "v": "北极罂粟"
+  },
+  {
    "k": "Arkarua",
    "v": "阿卡鲁阿虫"
   },
@@ -1089,6 +1105,10 @@
    "v": "彼亚莫鳄"
   },
   {
+   "k": "Big golden buttercups of marshes and Arctic streams.",
+   "v": "沼泽与北极溪流边的大朵金黄毛茛。"
+  },
+  {
    "k": "Blastoid",
    "v": "海蕾"
   },
@@ -1123,6 +1143,10 @@
   {
    "k": "Brontoscorpio",
    "v": "雷蝎"
+  },
+  {
+   "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
+   "v": "干旱草原和丘陵上的鳞茎植物，开出由小花组成的圆球。"
   },
   {
    "k": "Bumastus",
@@ -1309,6 +1333,10 @@
    "v": "恐狼"
   },
   {
+   "k": "Docks and sorrels: broad leaves and rusty spikes of seeds.",
+   "v": "酸模类：宽大的叶子和锈红色的种子穗。"
+  },
+  {
    "k": "Dodo",
    "v": "渡渡鸟"
   },
@@ -1319,6 +1347,10 @@
   {
    "k": "Eagle",
    "v": "鹰"
+  },
+  {
+   "k": "Early legume herbs",
+   "v": "早期豆科草本"
   },
   {
    "k": "Echinochiton",
@@ -1405,6 +1437,10 @@
    "v": "真肉鲎"
   },
   {
+   "k": "Feathery leaves under flat white flower heads; grows from steppe to tundra.",
+   "v": "羽状细叶托着扁平的白色花序，从草原一直长到苔原。"
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "弗洛里森特采采蝇"
   },
@@ -1453,6 +1489,10 @@
    "v": "巨泰坦虫"
   },
   {
+   "k": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs.",
+   "v": "有光泽的黄色杯状花；毛茛科是最古老的开花草本之一。"
+  },
+  {
    "k": "Glyptocrinus",
    "v": "雕海百合"
   },
@@ -1465,12 +1505,20 @@
    "v": "戈吉亚始海百合"
   },
   {
+   "k": "Goldenrod",
+   "v": "一枝黄花"
+  },
+  {
    "k": "Goniatites",
    "v": "棱角菊石"
   },
   {
    "k": "Great White Shark",
    "v": "大白鲨"
+  },
+  {
+   "k": "Great mullein",
+   "v": "毛蕊花"
   },
   {
    "k": "Green River Gar",
@@ -1535,6 +1583,10 @@
   {
    "k": "Hell Ant",
    "v": "地狱蚁"
+  },
+  {
+   "k": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene.",
+   "v": "带刺毛的草本；荨麻科的种子化石见于始新世。"
   },
   {
    "k": "Hiemalora",
@@ -1645,8 +1697,16 @@
    "v": "蕉叶贝"
   },
   {
+   "k": "Lily",
+   "v": "百合"
+  },
+  {
    "k": "Limusaurus",
    "v": "泥潭龙"
+  },
+  {
+   "k": "Lion's ear",
+   "v": "狮耳花"
   },
   {
    "k": "Lithornis",
@@ -1677,8 +1737,16 @@
    "v": "麦肯齐虫"
   },
   {
+   "k": "Magenta spires lining ditches, lakeshores and fens.",
+   "v": "品红色花穗排满沟渠、湖岸和沼泽。"
+  },
+  {
    "k": "Maiasaura",
    "v": "慈母龙"
+  },
+  {
+   "k": "Marsh marigold",
+   "v": "驴蹄草"
   },
   {
    "k": "Marywadea",
@@ -1699,6 +1767,14 @@
   {
    "k": "Mayfly",
    "v": "蜉蝣"
+  },
+  {
+   "k": "Meadow buttercup",
+   "v": "草地毛茛"
+  },
+  {
+   "k": "Meadow sage",
+   "v": "草原鼠尾草"
   },
   {
    "k": "Merycoidodon",
@@ -1739,6 +1815,10 @@
   {
    "k": "Mimipiscis",
    "v": "米米鱼"
+  },
+  {
+   "k": "Mint-family herb whose hinged flowers dust bees with pollen.",
+   "v": "唇形科草本，铰链般的花会把花粉抹在蜜蜂身上。"
   },
   {
    "k": "Mitrocystites",
@@ -1985,6 +2065,10 @@
    "v": "帕拉普佐斯菊石"
   },
   {
+   "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
+   "v": "豆科草本，根瘤为土壤补充氮。"
+  },
+  {
    "k": "Pentremites",
    "v": "五角海蕾"
   },
@@ -2117,6 +2201,10 @@
    "v": "南方翼龙"
   },
   {
+   "k": "Purple loosestrife",
+   "v": "千屈菜"
+  },
+  {
    "k": "Pyrothere",
    "v": "火兽"
   },
@@ -2127,6 +2215,14 @@
   {
    "k": "Rafinesquina",
    "v": "拉芬贝"
+  },
+  {
+   "k": "Red clover",
+   "v": "红车轴草"
+  },
+  {
+   "k": "Red-hot poker",
+   "v": "火炬花"
   },
   {
    "k": "Retiophyllia",
@@ -2229,6 +2325,10 @@
    "v": "雪鸮"
   },
   {
+   "k": "Sorrel",
+   "v": "酸模"
+  },
+  {
    "k": "Spadefoot toad",
    "v": "锄足蟾"
   },
@@ -2249,6 +2349,10 @@
    "v": "等棘蜥"
   },
   {
+   "k": "Spiny daisy-family herb with purple brush flowers that feed bees and finches.",
+   "v": "多刺的菊科草本，紫色刷状花供养蜜蜂和雀鸟。"
+  },
+  {
    "k": "Squid",
    "v": "枪乌贼"
   },
@@ -2259,6 +2363,10 @@
   {
    "k": "Steppe Bison",
    "v": "草原野牛"
+  },
+  {
+   "k": "Stinging nettle",
+   "v": "异株荨麻"
   },
   {
    "k": "Stirton's Thunderbird",
@@ -2295,6 +2403,18 @@
   {
    "k": "Taeniolabis",
    "v": "带齿兽"
+  },
+  {
+   "k": "Tall mint of African grassland with whorls of furry orange flowers.",
+   "v": "非洲草原上高大的唇形科植物，橙色绒毛花一轮轮环绕茎秆。"
+  },
+  {
+   "k": "Tall stems of large, spotted flowers with petals swept back.",
+   "v": "高高的茎上开着带斑点的大花，花瓣向后翻卷。"
+  },
+  {
+   "k": "Tall umbellifer of wet meadows and river banks.",
+   "v": "湿草甸和河岸边高大的伞形科植物。"
   },
   {
    "k": "Thalattosaur",
@@ -2433,6 +2553,10 @@
    "v": "已知最古老的海牛，生活在始新世中期早段的牙买加，体长约2.1米。与儒艮和海牛不同，它仍有四条能在陆地上行走的腿，生活方式很像河马，在沿海潟湖和河流中吃海草和水生植物。它沉重致密的骨骼在游泳时起压舱物的作用。"
   },
   {
+   "k": "The pea family appears in the Paleocene and spreads through open country.",
+   "v": "豆科出现于古新世，并在开阔地带扩散。"
+  },
+  {
    "k": "The plant eater that gave its name to the dicynodonts, about 1.2 metres long, from the Late Permian of South Africa, around 255 million years ago. Its name means two dog teeth: it had only a pair of tusks in the upper jaw and otherwise a sharp, horny beak for cropping plants. Stout and short-tailed, it was one of the most common plant eaters of its time.",
    "v": "二齿兽类因它而得名，体长约1.2米，生活在约2.55亿年前二叠纪晚期的南非。它的名字意为“两颗犬齿”：上颌只有一对獠牙，其余是锋利的角质喙，用来切断植物。它身体粗壮、尾巴短，是当时最常见的植食动物之一。"
   },
@@ -2443,6 +2567,10 @@
   {
    "k": "Thectardis",
    "v": "锥海绵"
+  },
+  {
+   "k": "Thistle",
+   "v": "蓟"
   },
   {
    "k": "Thoracopterus",
@@ -2545,6 +2673,14 @@
    "v": "怀特腔棘鱼"
   },
   {
+   "k": "Wild angelica",
+   "v": "林当归"
+  },
+  {
+   "k": "Wild onion",
+   "v": "野葱"
+  },
+  {
    "k": "Xenacanthus",
    "v": "异刺鲨"
   },
@@ -2555,6 +2691,14 @@
   {
    "k": "Xiushanosteus",
    "v": "秀山鱼"
+  },
+  {
+   "k": "Yarrow",
+   "v": "蓍草"
+  },
+  {
+   "k": "Yellow cups that turn with the sun to warm the insects inside.",
+   "v": "黄色杯状花随太阳转动，为花中的昆虫取暖。"
   },
   {
    "k": "Yunnanozoon",

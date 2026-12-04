@@ -176,3 +176,18 @@ Steam 要求披露 AI 生成内容。按目前的做法，至少需要披露：
 - **古近纪鸟类模型**（`tools/blender/nh_pal_bird.py`）：喙是一整段楔形角质，上缘弯向尖端，没有噪声，额外平滑过；脖子根部用一个椭球过渡到胸部；头颈颜色沿脖子渐变到身体颜色。目前重新生成了冠恐鸟和石鸟，其他用这个脚本的鸟要等下次重新生成才会更新。
 - **光照**：动物身上自己投下的阴影只保留约 55% 的强度，避免出现锯齿状的黑斑。羽毛也使用柔和的包裹光照。
 - **检查工具**：`Assets/Editor/SpeciesPoseShots.cs`，用游戏场景的光照和走路参数，渲染动物在步伐四个时刻的样子。
+
+## 草本花卉（`HerbShapes.cs`，2026-12-04）
+
+`plants.json` 里 form 为 `Flower` 的草本，过去全部用同一个雏菊花头绘制（`AddFlowers`），所以后期时代满地都是向日葵、雏菊一类。现在每种草本通过 `shape` 选择自己的造型，由 `HerbShapes.cs` 程序化生成，共 34 种：
+- 穗状：羽扇豆、鼠尾草、千屈菜（Spike），毛蕊花（Mullein），火炬花（Torch），狮耳花（Tiers）
+- 钟形、杯形：毛地黄（Bells），龙胆（Trumpet），郁金香（Tulip），罂粟（Poppy），毛茛（Buttercup），百合（Lily）
+- 花序：当归的伞形花序（Umbel），蓍草的平顶花序（Corymb），三叶草（Clover），野葱（Allium），一枝黄花（Plume），蓟（Thistle），酸模（Dock）
+- 垫状、团簇：蝇子草、虎耳草（Cushion），仙女木（Mat），羊胡子草（Cotton）
+- 热带：蝎尾蕉（Heliconia），鹤望兰（Strelitzia），姜（Ginger），天南星（Arum），兰花（Orchid），凤梨（Bromeliad），大王花（Rafflesia），帝王花（Protea）
+- 食虫植物：瓶子草（Pitcher），猪笼草（Nepenthes）
+- 其他：白垩纪早期的无瓣小花（Sprig），荨麻（Nettle），混合野花（Meadow），向日葵（Sunflower）
+
+没有 shape 的仍画雏菊。`tools/flora/plants.py` 会检查每个 Flower 都有 shape。花的颜色取 `blossom`，没有就取 `tint`。花瓣是双面三角形，因为地图材质会剔除背面。
+
+同时新增 18 种草本（三叶草、蓍草、毛茛、蓟、野葱、百合、鼠尾草、毛蕊花、一枝黄花、酸模、荨麻、北极罂粟、火炬花、狮耳花、早期豆科等），其中古近纪 3 种，其余为新近纪起。9 种语言的名称和说明都已补上。

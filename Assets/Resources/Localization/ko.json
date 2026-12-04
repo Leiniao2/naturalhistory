@@ -437,6 +437,10 @@
    "v": "삼엽충의 친척으로 몸길이 약 4cm이며, 몸이 머리와 몸통을 하나씩 덮는 매끄럽고 석회화되지 않은 방패 두 장으로만 덮여 있었다. 긴 더듬이와 안쪽 가장자리에 가시가 난 여러 쌍의 다리가 있어, 해저의 작은 동물과 사체를 잡아 찢는 데 썼을 것이다. 단단한 석회질 껍데기가 없어 방어력은 보통이다."
   },
   {
+   "k": "A rosette of woolly leaves sending up one tall spike of yellow flowers.",
+   "v": "솜털 잎 로제트에서 노란 꽃이삭 하나가 높이 솟는다."
+  },
+  {
    "k": "A rosette-shaped disc about 12 cm across from South Australia, about 555 million years old: a smooth central dome surrounded by rings of rounded lobes that grew larger toward the edge. First described as a jellyfish, it may instead have been a holdfast or a microbial colony. It is named after the geologist and polar explorer Douglas Mawson.",
    "v": "남오스트레일리아에서 발견된 지름 약 12cm의 장미꽃 모양 원반으로, 약 5억 5500만 년 전의 것이다. 매끈한 가운데 돔을 바깥으로 갈수록 커지는 둥근 돌기들의 고리가 둘러쌌다. 처음에는 해파리로 기재되었지만, 고착부나 미생물 군체였을 수도 있다. 이름은 지질학자이자 극지 탐험가인 더글러스 모슨에서 따왔다."
   },
@@ -861,6 +865,10 @@
    "v": "악티노스트로마"
   },
   {
+   "k": "African torch lilies, red above and yellow below, visited by sunbirds.",
+   "v": "위는 빨갛고 아래는 노란 아프리카의 횃불 꽃. 태양새가 찾아온다."
+  },
+  {
    "k": "Aglaspidid",
    "v": "아글라스피스류"
   },
@@ -1009,6 +1017,14 @@
    "v": "아르키메데스"
   },
   {
+   "k": "Arching golden plumes over prairies and old fields in late summer.",
+   "v": "늦여름 초원과 묵은 밭 위로 휘어진 금빛 꽃차례."
+  },
+  {
+   "k": "Arctic poppy",
+   "v": "북극양귀비"
+  },
+  {
    "k": "Arkarua",
    "v": "아르카루아"
   },
@@ -1089,6 +1105,10 @@
    "v": "비아르모수쿠스"
   },
   {
+   "k": "Big golden buttercups of marshes and Arctic streams.",
+   "v": "늪과 북극 개울가에 피는 커다란 금빛 꽃."
+  },
+  {
    "k": "Blastoid",
    "v": "해뢰류"
   },
@@ -1123,6 +1143,10 @@
   {
    "k": "Brontoscorpio",
    "v": "브론토스코르피오"
+  },
+  {
+   "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
+   "v": "건조한 초원과 언덕의 알뿌리 식물. 작은 꽃이 둥근 꽃송이를 이룬다."
   },
   {
    "k": "Bumastus",
@@ -1309,6 +1333,10 @@
    "v": "다이어늑대"
   },
   {
+   "k": "Docks and sorrels: broad leaves and rusty spikes of seeds.",
+   "v": "소리쟁이와 수영 무리. 넓은 잎과 녹슨 빛 씨앗 이삭."
+  },
+  {
    "k": "Dodo",
    "v": "도도"
   },
@@ -1319,6 +1347,10 @@
   {
    "k": "Eagle",
    "v": "수리"
+  },
+  {
+   "k": "Early legume herbs",
+   "v": "초기 콩과 풀"
   },
   {
    "k": "Echinochiton",
@@ -1405,6 +1437,10 @@
    "v": "에우사르카나"
   },
   {
+   "k": "Feathery leaves under flat white flower heads; grows from steppe to tundra.",
+   "v": "깃털 같은 잎 위로 납작한 흰 꽃차례가 핀다. 초원에서 툰드라까지 자란다."
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "플로리선트 체체파리"
   },
@@ -1453,6 +1489,10 @@
    "v": "기가티탄"
   },
   {
+   "k": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs.",
+   "v": "윤기 나는 노란 잔 모양 꽃. 미나리아재비과는 가장 오래된 꽃풀 가운데 하나다."
+  },
+  {
    "k": "Glyptocrinus",
    "v": "글립토크리누스"
   },
@@ -1465,12 +1505,20 @@
    "v": "고기아"
   },
   {
+   "k": "Goldenrod",
+   "v": "미역취"
+  },
+  {
    "k": "Goniatites",
    "v": "고니아티테스"
   },
   {
    "k": "Great White Shark",
    "v": "백상아리"
+  },
+  {
+   "k": "Great mullein",
+   "v": "우단담배풀"
   },
   {
    "k": "Green River Gar",
@@ -1535,6 +1583,10 @@
   {
    "k": "Hell Ant",
    "v": "지옥개미"
+  },
+  {
+   "k": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene.",
+   "v": "쐐기털이 있는 풀. 쐐기풀과 씨앗 화석은 에오세부터 알려져 있다."
   },
   {
    "k": "Hiemalora",
@@ -1645,8 +1697,16 @@
    "v": "렙토두스"
   },
   {
+   "k": "Lily",
+   "v": "백합"
+  },
+  {
    "k": "Limusaurus",
    "v": "리무사우루스"
+  },
+  {
+   "k": "Lion's ear",
+   "v": "사자귀"
   },
   {
    "k": "Lithornis",
@@ -1677,8 +1737,16 @@
    "v": "매켄지아"
   },
   {
+   "k": "Magenta spires lining ditches, lakeshores and fens.",
+   "v": "도랑과 호숫가, 습지를 따라 늘어선 자홍색 꽃이삭."
+  },
+  {
    "k": "Maiasaura",
    "v": "마이아사우라"
+  },
+  {
+   "k": "Marsh marigold",
+   "v": "동의나물"
   },
   {
    "k": "Marywadea",
@@ -1699,6 +1767,14 @@
   {
    "k": "Mayfly",
    "v": "하루살이류"
+  },
+  {
+   "k": "Meadow buttercup",
+   "v": "미나리아재비"
+  },
+  {
+   "k": "Meadow sage",
+   "v": "초원 세이지"
   },
   {
    "k": "Merycoidodon",
@@ -1739,6 +1815,10 @@
   {
    "k": "Mimipiscis",
    "v": "미미피스키스"
+  },
+  {
+   "k": "Mint-family herb whose hinged flowers dust bees with pollen.",
+   "v": "꿀풀과 풀. 경첩처럼 움직이는 꽃이 벌에게 꽃가루를 묻힌다."
   },
   {
    "k": "Mitrocystites",
@@ -1985,6 +2065,10 @@
    "v": "파라푸조시아"
   },
   {
+   "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
+   "v": "뿌리혹으로 흙에 질소를 공급하는 콩과 풀."
+  },
+  {
    "k": "Pentremites",
    "v": "펜트레미테스"
   },
@@ -2117,6 +2201,10 @@
    "v": "프테로다우스트로"
   },
   {
+   "k": "Purple loosestrife",
+   "v": "털부처꽃"
+  },
+  {
    "k": "Pyrothere",
    "v": "피로테리움목"
   },
@@ -2127,6 +2215,14 @@
   {
    "k": "Rafinesquina",
    "v": "라피네스키나"
+  },
+  {
+   "k": "Red clover",
+   "v": "붉은토끼풀"
+  },
+  {
+   "k": "Red-hot poker",
+   "v": "니포피아"
   },
   {
    "k": "Retiophyllia",
@@ -2229,6 +2325,10 @@
    "v": "흰올빼미"
   },
   {
+   "k": "Sorrel",
+   "v": "수영"
+  },
+  {
    "k": "Spadefoot toad",
    "v": "쟁기발개구리"
   },
@@ -2249,6 +2349,10 @@
    "v": "스피노아이쿠알리스"
   },
   {
+   "k": "Spiny daisy-family herb with purple brush flowers that feed bees and finches.",
+   "v": "가시 돋친 국화과 풀. 보라색 솔 같은 꽃이 벌과 방울새를 먹인다."
+  },
+  {
    "k": "Squid",
    "v": "오징어"
   },
@@ -2259,6 +2363,10 @@
   {
    "k": "Steppe Bison",
    "v": "스텝들소"
+  },
+  {
+   "k": "Stinging nettle",
+   "v": "쐐기풀"
   },
   {
    "k": "Stirton's Thunderbird",
@@ -2295,6 +2403,18 @@
   {
    "k": "Taeniolabis",
    "v": "타이니올라비스"
+  },
+  {
+   "k": "Tall mint of African grassland with whorls of furry orange flowers.",
+   "v": "아프리카 초원의 키 큰 꿀풀과 식물. 털 많은 주황 꽃이 층층이 돌려난다."
+  },
+  {
+   "k": "Tall stems of large, spotted flowers with petals swept back.",
+   "v": "높은 줄기에 반점 있는 큰 꽃이 피고 꽃잎은 뒤로 젖혀진다."
+  },
+  {
+   "k": "Tall umbellifer of wet meadows and river banks.",
+   "v": "습한 풀밭과 강둑에 자라는 키 큰 산형과 식물."
   },
   {
    "k": "Thalattosaur",
@@ -2433,6 +2553,10 @@
    "v": "가장 오래된 바다소로, 에오세 중기 초 자메이카에 살았고 몸길이 약 2.1m였다. 매너티나 듀공과 달리 여전히 땅 위에서 몸을 지탱할 수 있는 네 다리가 있었고, 하마처럼 해안 석호와 강에서 해초와 수초를 뜯으며 살았다. 무겁고 치밀한 뼈는 헤엄칠 때 바닥짐 역할을 했다."
   },
   {
+   "k": "The pea family appears in the Paleocene and spreads through open country.",
+   "v": "콩과는 팔레오세에 나타나 탁 트인 땅으로 퍼졌다."
+  },
+  {
    "k": "The plant eater that gave its name to the dicynodonts, about 1.2 metres long, from the Late Permian of South Africa, around 255 million years ago. Its name means two dog teeth: it had only a pair of tusks in the upper jaw and otherwise a sharp, horny beak for cropping plants. Stout and short-tailed, it was one of the most common plant eaters of its time.",
    "v": "디키노돈류라는 이름의 근원이 된 초식 동물로, 약 2억 5500만 년 전 페름기 후기 남아프리카에 살았던 몸길이 약 1.2미터의 동물이다. 이름은 '두 개의 송곳니'라는 뜻으로, 위턱에 엄니 한 쌍만 있고 나머지는 식물을 끊는 날카로운 각질 부리였다. 땅딸막하고 꼬리가 짧았으며 당대 가장 흔한 초식 동물 가운데 하나였다."
   },
@@ -2443,6 +2567,10 @@
   {
    "k": "Thectardis",
    "v": "텍타르디스"
+  },
+  {
+   "k": "Thistle",
+   "v": "엉겅퀴"
   },
   {
    "k": "Thoracopterus",
@@ -2545,6 +2673,14 @@
    "v": "화이티아"
   },
   {
+   "k": "Wild angelica",
+   "v": "야생 안젤리카"
+  },
+  {
+   "k": "Wild onion",
+   "v": "야생 파"
+  },
+  {
    "k": "Xenacanthus",
    "v": "크세나칸투스"
   },
@@ -2555,6 +2691,14 @@
   {
    "k": "Xiushanosteus",
    "v": "슈산오스테우스"
+  },
+  {
+   "k": "Yarrow",
+   "v": "서양톱풀"
+  },
+  {
+   "k": "Yellow cups that turn with the sun to warm the insects inside.",
+   "v": "노란 잔 모양 꽃이 해를 따라 돌며 안의 곤충을 데운다."
   },
   {
    "k": "Yunnanozoon",

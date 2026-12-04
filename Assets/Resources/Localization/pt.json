@@ -437,6 +437,10 @@
    "v": "Um parente dos trilobitas com cerca de 4 cm, cujo corpo era coberto apenas por dois escudos lisos e não mineralizados, um sobre a cabeça e outro sobre o tronco. Tinha antenas longas e muitos pares de patas com a borda interna espinhosa, que provavelmente usava para agarrar e despedaçar pequenos animais e carniça no fundo. Sem uma concha calcária dura, é apenas moderadamente protegido."
   },
   {
+   "k": "A rosette of woolly leaves sending up one tall spike of yellow flowers.",
+   "v": "Uma roseta de folhas lanosas de onde sobe uma alta espiga de flores amarelas."
+  },
+  {
    "k": "A rosette-shaped disc about 12 cm across from South Australia, about 555 million years old: a smooth central dome surrounded by rings of rounded lobes that grew larger toward the edge. First described as a jellyfish, it may instead have been a holdfast or a microbial colony. It is named after the geologist and polar explorer Douglas Mawson.",
    "v": "Um disco em forma de roseta com cerca de 12 cm de diâmetro, do sul da Austrália, de cerca de 555 milhões de anos atrás: uma cúpula central lisa cercada por anéis de lobos arredondados que cresciam em direção à borda. Descrito primeiro como uma água-viva, talvez fosse um disco de fixação ou uma colônia microbiana. Seu nome homenageia o geólogo e explorador polar Douglas Mawson."
   },
@@ -861,6 +865,10 @@
    "v": "Actinostroma"
   },
   {
+   "k": "African torch lilies, red above and yellow below, visited by sunbirds.",
+   "v": "Lírios-tocha africanos, vermelhos em cima e amarelos embaixo, visitados por beija-flores-do-velho-mundo."
+  },
+  {
    "k": "Aglaspidid",
    "v": "Aglaspidídeo"
   },
@@ -1009,6 +1017,14 @@
    "v": "Archimedes"
   },
   {
+   "k": "Arching golden plumes over prairies and old fields in late summer.",
+   "v": "Plumas douradas arqueadas sobre pradarias e campos velhos no fim do verão."
+  },
+  {
+   "k": "Arctic poppy",
+   "v": "Papoula-ártica"
+  },
+  {
    "k": "Arkarua",
    "v": "Arkarua"
   },
@@ -1089,6 +1105,10 @@
    "v": "Biarmosuchus"
   },
   {
+   "k": "Big golden buttercups of marshes and Arctic streams.",
+   "v": "Grandes ranúnculos dourados de pântanos e riachos árticos."
+  },
+  {
    "k": "Blastoid",
    "v": "Blastoide"
   },
@@ -1123,6 +1143,10 @@
   {
    "k": "Brontoscorpio",
    "v": "Brontoscorpio"
+  },
+  {
+   "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
+   "v": "Bulbosas de estepes secas e colinas com cabeças redondas de pequenas flores."
   },
   {
    "k": "Bumastus",
@@ -1309,6 +1333,10 @@
    "v": "Lobo-terrível"
   },
   {
+   "k": "Docks and sorrels: broad leaves and rusty spikes of seeds.",
+   "v": "Labaças e azedas: folhas largas e espigas de sementes cor de ferrugem."
+  },
+  {
    "k": "Dodo",
    "v": "Dodô"
   },
@@ -1319,6 +1347,10 @@
   {
    "k": "Eagle",
    "v": "Águia"
+  },
+  {
+   "k": "Early legume herbs",
+   "v": "Primeiras leguminosas"
   },
   {
    "k": "Echinochiton",
@@ -1405,6 +1437,10 @@
    "v": "Eusarcana"
   },
   {
+   "k": "Feathery leaves under flat white flower heads; grows from steppe to tundra.",
+   "v": "Folhas plumosas sob inflorescências brancas e planas; cresce da estepe à tundra."
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "Mosca tsé-tsé de Florissant"
   },
@@ -1453,6 +1489,10 @@
    "v": "Gigatitan"
   },
   {
+   "k": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs.",
+   "v": "Taças amarelas e brilhantes; as ranunculáceas estão entre as ervas com flor mais antigas."
+  },
+  {
    "k": "Glyptocrinus",
    "v": "Glyptocrinus"
   },
@@ -1465,12 +1505,20 @@
    "v": "Gogia"
   },
   {
+   "k": "Goldenrod",
+   "v": "Vara-dourada"
+  },
+  {
    "k": "Goniatites",
    "v": "Goniatites"
   },
   {
    "k": "Great White Shark",
    "v": "Tubarão-branco"
+  },
+  {
+   "k": "Great mullein",
+   "v": "Verbasco"
   },
   {
    "k": "Green River Gar",
@@ -1535,6 +1583,10 @@
   {
    "k": "Hell Ant",
    "v": "Formiga-do-inferno"
+  },
+  {
+   "k": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene.",
+   "v": "Ervas de pelos urticantes; sementes de urticáceas são conhecidas desde o Eoceno."
   },
   {
    "k": "Hiemalora",
@@ -1645,8 +1697,16 @@
    "v": "Leptodus"
   },
   {
+   "k": "Lily",
+   "v": "Lírio"
+  },
+  {
    "k": "Limusaurus",
    "v": "Limusaurus"
+  },
+  {
+   "k": "Lion's ear",
+   "v": "Rabo-de-leão"
   },
   {
    "k": "Lithornis",
@@ -1677,8 +1737,16 @@
    "v": "Mackenzia"
   },
   {
+   "k": "Magenta spires lining ditches, lakeshores and fens.",
+   "v": "Espigas magenta ao longo de valas, margens de lagos e brejos."
+  },
+  {
    "k": "Maiasaura",
    "v": "Maiasaura"
+  },
+  {
+   "k": "Marsh marigold",
+   "v": "Malmequer-dos-brejos"
   },
   {
    "k": "Marywadea",
@@ -1699,6 +1767,14 @@
   {
    "k": "Mayfly",
    "v": "Efemérida"
+  },
+  {
+   "k": "Meadow buttercup",
+   "v": "Botão-de-ouro"
+  },
+  {
+   "k": "Meadow sage",
+   "v": "Sálvia-dos-prados"
   },
   {
    "k": "Merycoidodon",
@@ -1739,6 +1815,10 @@
   {
    "k": "Mimipiscis",
    "v": "Mimipiscis"
+  },
+  {
+   "k": "Mint-family herb whose hinged flowers dust bees with pollen.",
+   "v": "Lamiácea cujas flores articuladas cobrem as abelhas de pólen."
   },
   {
    "k": "Mitrocystites",
@@ -1985,6 +2065,10 @@
    "v": "Parapuzosia"
   },
   {
+   "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
+   "v": "Erva leguminosa cujos nódulos das raízes enriquecem o solo com nitrogênio."
+  },
+  {
    "k": "Pentremites",
    "v": "Pentremites"
   },
@@ -2117,6 +2201,10 @@
    "v": "Pterodaustro"
   },
   {
+   "k": "Purple loosestrife",
+   "v": "Salgueirinha"
+  },
+  {
    "k": "Pyrothere",
    "v": "Piroterio"
   },
@@ -2127,6 +2215,14 @@
   {
    "k": "Rafinesquina",
    "v": "Rafinesquina"
+  },
+  {
+   "k": "Red clover",
+   "v": "Trevo-vermelho"
+  },
+  {
+   "k": "Red-hot poker",
+   "v": "Tocha-de-rei"
   },
   {
    "k": "Retiophyllia",
@@ -2229,6 +2325,10 @@
    "v": "Coruja-das-neves"
   },
   {
+   "k": "Sorrel",
+   "v": "Azeda"
+  },
+  {
    "k": "Spadefoot toad",
    "v": "Sapo-de-esporas"
   },
@@ -2249,6 +2349,10 @@
    "v": "Spinoaequalis"
   },
   {
+   "k": "Spiny daisy-family herb with purple brush flowers that feed bees and finches.",
+   "v": "Asterácea espinhosa com flores roxas em pincel que alimentam abelhas e pintassilgos."
+  },
+  {
    "k": "Squid",
    "v": "Lula"
   },
@@ -2259,6 +2363,10 @@
   {
    "k": "Steppe Bison",
    "v": "Bisão-da-estepe"
+  },
+  {
+   "k": "Stinging nettle",
+   "v": "Urtiga"
   },
   {
    "k": "Stirton's Thunderbird",
@@ -2295,6 +2403,18 @@
   {
    "k": "Taeniolabis",
    "v": "Taeniolabis"
+  },
+  {
+   "k": "Tall mint of African grassland with whorls of furry orange flowers.",
+   "v": "Hortelã alta dos campos africanos com verticilos de flores laranja peludas."
+  },
+  {
+   "k": "Tall stems of large, spotted flowers with petals swept back.",
+   "v": "Hastes altas com grandes flores pintadas de pétalas recurvadas."
+  },
+  {
+   "k": "Tall umbellifer of wet meadows and river banks.",
+   "v": "Umbelífera alta de prados úmidos e margens de rios."
   },
   {
    "k": "Thalattosaur",
@@ -2433,6 +2553,10 @@
    "v": "A mais antiga vaca-marinha conhecida, do começo do Eoceno médio da Jamaica, com cerca de 2,1 m. Diferente dos peixes-boi e dugongos, ainda tinha quatro patas capazes de sustentá-la em terra, e vivia como um hipopótamo, pastando capim-marinho e plantas aquáticas em lagunas costeiras e rios. Seus ossos pesados e densos serviam de lastro ao nadar."
   },
   {
+   "k": "The pea family appears in the Paleocene and spreads through open country.",
+   "v": "A família das ervilhas surge no Paleoceno e se espalha pelos campos abertos."
+  },
+  {
    "k": "The plant eater that gave its name to the dicynodonts, about 1.2 metres long, from the Late Permian of South Africa, around 255 million years ago. Its name means two dog teeth: it had only a pair of tusks in the upper jaw and otherwise a sharp, horny beak for cropping plants. Stout and short-tailed, it was one of the most common plant eaters of its time.",
    "v": "O herbívoro que deu nome aos dicinodontes, com cerca de 1,2 metro de comprimento, do Permiano superior da África do Sul, há cerca de 255 milhões de anos. Seu nome significa dois dentes de cão: tinha apenas um par de presas na maxila superior e, no resto, um bico córneo afiado para cortar plantas. Atarracado e de cauda curta, foi um dos herbívoros mais comuns de seu tempo."
   },
@@ -2443,6 +2567,10 @@
   {
    "k": "Thectardis",
    "v": "Thectardis"
+  },
+  {
+   "k": "Thistle",
+   "v": "Cardo"
   },
   {
    "k": "Thoracopterus",
@@ -2545,6 +2673,14 @@
    "v": "Whiteia"
   },
   {
+   "k": "Wild angelica",
+   "v": "Angélica-silvestre"
+  },
+  {
+   "k": "Wild onion",
+   "v": "Cebola-selvagem"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xenacanthus"
   },
@@ -2555,6 +2691,14 @@
   {
    "k": "Xiushanosteus",
    "v": "Xiushanosteus"
+  },
+  {
+   "k": "Yarrow",
+   "v": "Mil-folhas"
+  },
+  {
+   "k": "Yellow cups that turn with the sun to warm the insects inside.",
+   "v": "Taças amarelas que seguem o sol para aquecer os insetos lá dentro."
   },
   {
    "k": "Yunnanozoon",

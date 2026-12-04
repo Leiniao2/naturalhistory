@@ -511,7 +511,7 @@ namespace NaturalHistory.World
                 case "Clubmoss":       AddClubmoss(b, rng, root, size * 0.07f * m); break;
                 case "Grass":          AddShapedGrass(b, rng, root, size * m, plant.shape); break;
                 case "Shrub":          AddShapedShrub(b, rng, root, size * 0.045f * m, plant.shape); break;
-                case "Flower":         AddFlowers(b, rng, root, size * m, plant.Tint); break;
+                case "Flower":         AddHerb(b, rng, root, size * m, plant); break; // by its shape (HerbShapes.cs)
                 case "Reed":           AddReeds(b, rng, root, size * m); break;
                 case "WaterLily":      AddWaterLilies(b, rng, root, size * m, plant.Tint); break;
                 case "Succulent":      AddSucculent(b, rng, root, size * 0.18f * m); break; // desert plants drawn big enough to read from above
@@ -520,7 +520,8 @@ namespace NaturalHistory.World
                 case "Bennettitalean": AddBennettitalean(b, rng, root, size * 0.8f * m); break;
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }
-            AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
+            if (plant.form != "Flower") // (herbs grow their own flowers)
+                AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
             MakeFlexible(b, from, root, Flexibility(plant.form), size);
             leafTint = Color.white;
         }

@@ -1748,6 +1748,7 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Sprig",
    "tint": "#FFFFFF",
    "size": 1.0,
    "description": "Small herbs among the first flowering plants."
@@ -2600,6 +2601,7 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Mat",
    "tint": "#FFFFFF",
    "size": 0.8,
    "description": "Tundra flower that gave its name to the Younger Dryas cold snap."
@@ -2637,6 +2639,7 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Cotton",
    "tint": "#FFFFFF",
    "size": 0.9,
    "description": "Sedge with cotton-white seed heads."
@@ -2655,6 +2658,7 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Cushion",
    "tint": "#F0C0F0",
    "size": 0.7,
    "description": "One of the northernmost flowering plants."
@@ -2747,6 +2751,8 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Heliconia",
+   "blossom": "#E03A28",
    "tint": "#FFD0A0",
    "size": 1.2,
    "description": "Lobster-claw flowers pollinated by hummingbirds."
@@ -2784,6 +2790,7 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Meadow",
    "tint": "#FFFFFF",
    "size": 1.0,
    "description": "Daisies, clovers and their kin in the grass."
@@ -2824,6 +2831,8 @@
    ],
    "forests": [],
    "form": "Flower",
+   "shape": "Protea",
+   "blossom": "#F2A0B8",
    "tint": "#FFC0D0",
    "size": 1.1,
    "description": "Fire-adapted fynbos shrub; Proteaceae date back to Gondwana."
@@ -11041,6 +11050,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#EEF0C8",
+   "shape": "Sprig",
    "tint": "#EEF0C8",
    "size": 0.7,
    "description": "Chloranthoid herb from Early Cretaceous Portugal with tiny, petal-less flowers."
@@ -11060,6 +11070,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F2E07A",
+   "shape": "Buttercup",
    "tint": "#F2E07A",
    "size": 0.75,
    "description": "Buttercup relative from Liaoning, among the oldest eudicots."
@@ -11078,6 +11089,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F0E8D0",
+   "shape": "Sprig",
    "tint": "#F0E8D0",
    "size": 0.7,
    "description": "Small herb with paired flower stalks, from the Yixian lakes."
@@ -11097,6 +11109,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F4EEE0",
+   "shape": "Sprig",
    "tint": "#F4EEE0",
    "size": 0.65,
    "description": "Early Cretaceous herb with tiny flowers, from Liaoning."
@@ -11116,6 +11129,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F6F2E8",
+   "shape": "Buttercup",
    "tint": "#F6F2E8",
    "size": 0.7,
    "description": "Tiny saxifrage-like flower preserved in Swedish charcoal."
@@ -11135,6 +11149,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F0D8A0",
+   "shape": "Buttercup",
    "tint": "#F0D8A0",
    "size": 0.7,
    "description": "Buttercup-order flower with a spiral of small tepals, from Portugal."
@@ -11154,6 +11169,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#E8E0B0",
+   "shape": "Sprig",
    "tint": "#E8E0B0",
    "size": 0.8,
    "description": "Small eudicot herb from the Crato limestone of Brazil."
@@ -12260,6 +12276,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#E86040",
+   "shape": "Ginger",
    "tint": "#E86040",
    "size": 1.1,
    "description": "Extinct ginger of Paleocene and Eocene tropical forests."
@@ -12281,6 +12298,7 @@
    "blossom": "#F0E8C8",
    "fruit": "#C8B040",
    "fruitForm": "Round",
+   "shape": "Arum",
    "tint": "#F0E8C8",
    "size": 1.2,
    "description": "Giant arum of river banks, found in the Paleocene rainforest of Cerrej\u00f3n."
@@ -12301,6 +12319,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#D060C0",
+   "shape": "Orchid",
    "tint": "#D060C0",
    "size": 0.6,
    "description": "The oldest fossil orchids are in Eocene amber."
@@ -13103,6 +13122,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#E02828",
+   "shape": "Tulip",
    "tint": "#E02828",
    "size": 0.7,
    "description": "Tulips come from the steppes and mountains of Central Asia."
@@ -13122,6 +13142,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#E82020",
+   "shape": "Poppy",
    "tint": "#E82020",
    "size": 0.6,
    "description": "Scarlet poppies of open, disturbed ground."
@@ -13142,6 +13163,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#6A60D0",
+   "shape": "Spike",
    "tint": "#6A60D0",
    "size": 0.8,
    "description": "Spires of blue-purple pea flowers."
@@ -13161,6 +13183,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F4C820",
+   "shape": "Sunflower",
    "tint": "#F4C820",
    "size": 1.0,
    "description": "Tall daisy of the American prairies whose heads follow the sun."
@@ -13200,6 +13223,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#2A48C8",
+   "shape": "Trumpet",
    "tint": "#2A48C8",
    "size": 0.55,
    "description": "Deep blue trumpets of mountain meadows."
@@ -13261,6 +13285,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#E870B0",
+   "shape": "Cushion",
    "tint": "#E870B0",
    "size": 0.45,
    "description": "Tight cushion of tundra covered in pink flowers."
@@ -13449,6 +13474,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#B02838",
+   "shape": "Pitcher",
    "tint": "#B02838",
    "size": 0.7,
    "description": "Carnivorous bog plant whose tall pitchers drown insects."
@@ -13468,6 +13494,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#A83838",
+   "shape": "Nepenthes",
    "tint": "#A83838",
    "size": 0.7,
    "description": "Tropical vine with hanging pitchers that trap insects."
@@ -13486,6 +13513,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#E83050",
+   "shape": "Bromeliad",
    "tint": "#E83050",
    "size": 0.6,
    "description": "Rosettes of the American tropics that hold pools of water in their leaves."
@@ -13504,6 +13532,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#B83020",
+   "shape": "Rafflesia",
    "tint": "#B83020",
    "size": 0.9,
    "description": "Leafless parasite with the world's largest single flower, smelling of rotting meat."
@@ -13523,6 +13552,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#F08020",
+   "shape": "Strelitzia",
    "tint": "#F08020",
    "size": 0.9,
    "description": "Orange and blue flowers shaped like a bird's head."
@@ -13542,6 +13572,7 @@
    "forests": [],
    "form": "Flower",
    "blossom": "#B060B0",
+   "shape": "Bells",
    "tint": "#B060B0",
    "size": 0.8,
    "description": "Tall spikes of purple bells at forest edges."
@@ -13910,6 +13941,362 @@
    "tint": "#F2F0EA",
    "size": 0.9,
    "description": "Chalk-plated plankton whose blooms whiten the sea; it appeared about 270,000 years ago."
+  },
+  {
+   "id": "trifolium",
+   "commonName": "Red clover",
+   "scientificName": "Trifolium pratense",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Hill",
+    "Steppe"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Clover",
+   "tint": "#E090B8",
+   "size": 0.7,
+   "description": "Pea-family herb whose root nodules feed the soil with nitrogen."
+  },
+  {
+   "id": "achillea",
+   "commonName": "Yarrow",
+   "scientificName": "Achillea millefolium",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Steppe",
+    "Hill",
+    "Tundra"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Corymb",
+   "tint": "#F4F0E4",
+   "size": 0.8,
+   "description": "Feathery leaves under flat white flower heads; grows from steppe to tundra."
+  },
+  {
+   "id": "angelica",
+   "commonName": "Wild angelica",
+   "scientificName": "Angelica sylvestris",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Wetland",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Umbel",
+   "tint": "#F2F0E2",
+   "size": 1.0,
+   "description": "Tall umbellifer of wet meadows and river banks."
+  },
+  {
+   "id": "ranunculus_acris",
+   "commonName": "Meadow buttercup",
+   "scientificName": "Ranunculus acris",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Hill",
+    "Wetland"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Buttercup",
+   "tint": "#F4D420",
+   "size": 0.7,
+   "description": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs."
+  },
+  {
+   "id": "caltha",
+   "commonName": "Marsh marigold",
+   "scientificName": "Caltha palustris",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Wetland",
+    "Tundra"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Buttercup",
+   "tint": "#F2C818",
+   "size": 0.8,
+   "description": "Big golden buttercups of marshes and Arctic streams."
+  },
+  {
+   "id": "cirsium",
+   "commonName": "Thistle",
+   "scientificName": "Cirsium",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Steppe",
+    "Plain",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Thistle",
+   "tint": "#A050B0",
+   "size": 0.95,
+   "description": "Spiny daisy-family herb with purple brush flowers that feed bees and finches."
+  },
+  {
+   "id": "allium",
+   "commonName": "Wild onion",
+   "scientificName": "Allium",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Steppe",
+    "Hill",
+    "Desert"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Allium",
+   "tint": "#A878D0",
+   "size": 0.7,
+   "description": "Bulbs of dry steppes and hills with round heads of small flowers."
+  },
+  {
+   "id": "lilium",
+   "commonName": "Lily",
+   "scientificName": "Lilium",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Hill",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Lily",
+   "tint": "#F07828",
+   "size": 0.9,
+   "description": "Tall stems of large, spotted flowers with petals swept back."
+  },
+  {
+   "id": "salvia",
+   "commonName": "Meadow sage",
+   "scientificName": "Salvia pratensis",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Steppe",
+    "Hill",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Spike",
+   "tint": "#6050C0",
+   "size": 0.75,
+   "description": "Mint-family herb whose hinged flowers dust bees with pollen."
+  },
+  {
+   "id": "lythrum",
+   "commonName": "Purple loosestrife",
+   "scientificName": "Lythrum salicaria",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Wetland"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Spike",
+   "tint": "#C848A8",
+   "size": 0.9,
+   "description": "Magenta spires lining ditches, lakeshores and fens."
+  },
+  {
+   "id": "verbascum",
+   "commonName": "Great mullein",
+   "scientificName": "Verbascum thapsus",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Steppe",
+    "Hill",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Mullein",
+   "tint": "#F0D030",
+   "size": 1.0,
+   "description": "A rosette of woolly leaves sending up one tall spike of yellow flowers."
+  },
+  {
+   "id": "solidago",
+   "commonName": "Goldenrod",
+   "scientificName": "Solidago",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Steppe",
+    "Wetland"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Plume",
+   "tint": "#E8C020",
+   "size": 0.9,
+   "description": "Arching golden plumes over prairies and old fields in late summer."
+  },
+  {
+   "id": "rumex",
+   "commonName": "Sorrel",
+   "scientificName": "Rumex",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Hill",
+    "Tundra",
+    "Wetland"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Dock",
+   "tint": "#A04830",
+   "size": 0.8,
+   "description": "Docks and sorrels: broad leaves and rusty spikes of seeds."
+  },
+  {
+   "id": "urtica",
+   "commonName": "Stinging nettle",
+   "scientificName": "Urtica",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Wetland",
+    "Hill",
+    "Rainforest"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Nettle",
+   "tint": "#FFFFFF",
+   "size": 0.8,
+   "description": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene."
+  },
+  {
+   "id": "papaver_radicatum",
+   "commonName": "Arctic poppy",
+   "scientificName": "Papaver radicatum",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Tundra",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Poppy",
+   "tint": "#F2D840",
+   "size": 0.55,
+   "description": "Yellow cups that turn with the sun to warm the insects inside."
+  },
+  {
+   "id": "kniphofia",
+   "commonName": "Red-hot poker",
+   "scientificName": "Kniphofia",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Savanna",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Torch",
+   "tint": "#E85020",
+   "size": 0.9,
+   "description": "African torch lilies, red above and yellow below, visited by sunbirds."
+  },
+  {
+   "id": "leonotis",
+   "commonName": "Lion's ear",
+   "scientificName": "Leonotis leonurus",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Savanna",
+    "Steppe"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Tiers",
+   "tint": "#E86A18",
+   "size": 1.0,
+   "description": "Tall mint of African grassland with whorls of furry orange flowers."
+  },
+  {
+   "id": "early_legumes",
+   "commonName": "Early legume herbs",
+   "scientificName": "Fabaceae",
+   "group": "Flowering plant",
+   "firstAge": "Paleogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Hill",
+    "Steppe",
+    "Savanna"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "shape": "Spike",
+   "tint": "#E8C848",
+   "size": 0.7,
+   "description": "The pea family appears in the Paleocene and spreads through open country."
   }
  ]
 }

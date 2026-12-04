@@ -437,6 +437,10 @@
    "v": "Родственник трилобитов длиной около 4 см, тело которого покрывали лишь два гладких неминерализованных щита: один над головой, другой над туловищем. У него были длинные усики и много пар ног с шипастыми внутренними краями, которыми он, вероятно, хватал и разрывал мелких животных и падаль на дне. Без твёрдого известкового панциря он защищён лишь умеренно."
   },
   {
+   "k": "A rosette of woolly leaves sending up one tall spike of yellow flowers.",
+   "v": "Розетка войлочных листьев, из которой поднимается высокий колос жёлтых цветков."
+  },
+  {
    "k": "A rosette-shaped disc about 12 cm across from South Australia, about 555 million years old: a smooth central dome surrounded by rings of rounded lobes that grew larger toward the edge. First described as a jellyfish, it may instead have been a holdfast or a microbial colony. It is named after the geologist and polar explorer Douglas Mawson.",
    "v": "Розетковидный диск диаметром около 12 см из Южной Австралии, возрастом около 555 миллионов лет: гладкий центральный купол, окружённый кольцами округлых лопастей, увеличивающихся к краю. Сначала его описали как медузу, но он мог быть прикрепительным диском или микробной колонией. Назван в честь геолога и полярного исследователя Дугласа Моусона."
   },
@@ -861,6 +865,10 @@
    "v": "Актинострома"
   },
   {
+   "k": "African torch lilies, red above and yellow below, visited by sunbirds.",
+   "v": "Африканские «факелы», красные сверху и жёлтые снизу; их посещают нектарницы."
+  },
+  {
    "k": "Aglaspidid",
    "v": "Агласпидида"
   },
@@ -1009,6 +1017,14 @@
    "v": "Архимедес"
   },
   {
+   "k": "Arching golden plumes over prairies and old fields in late summer.",
+   "v": "Дугообразные золотые метёлки над прериями и залежами в конце лета."
+  },
+  {
+   "k": "Arctic poppy",
+   "v": "Мак полярный"
+  },
+  {
    "k": "Arkarua",
    "v": "Аркаруа"
   },
@@ -1089,6 +1105,10 @@
    "v": "Биармозух"
   },
   {
+   "k": "Big golden buttercups of marshes and Arctic streams.",
+   "v": "Крупные золотые цветки болот и арктических ручьёв."
+  },
+  {
    "k": "Blastoid",
    "v": "Бластоидея"
   },
@@ -1123,6 +1143,10 @@
   {
    "k": "Brontoscorpio",
    "v": "Бронтоскорпио"
+  },
+  {
+   "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
+   "v": "Луковичные сухих степей и холмов с шаровидными соцветиями мелких цветков."
   },
   {
    "k": "Bumastus",
@@ -1309,6 +1333,10 @@
    "v": "Ужасный волк"
   },
   {
+   "k": "Docks and sorrels: broad leaves and rusty spikes of seeds.",
+   "v": "Щавели: широкие листья и ржаво-красные метёлки семян."
+  },
+  {
    "k": "Dodo",
    "v": "Додо"
   },
@@ -1319,6 +1347,10 @@
   {
    "k": "Eagle",
    "v": "Орёл"
+  },
+  {
+   "k": "Early legume herbs",
+   "v": "Ранние бобовые травы"
   },
   {
    "k": "Echinochiton",
@@ -1405,6 +1437,10 @@
    "v": "Эусаркана"
   },
   {
+   "k": "Feathery leaves under flat white flower heads; grows from steppe to tundra.",
+   "v": "Перистые листья под плоскими белыми соцветиями; растёт от степи до тундры."
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "Флориссантская муха цеце"
   },
@@ -1453,6 +1489,10 @@
    "v": "Гигатитан"
   },
   {
+   "k": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs.",
+   "v": "Блестящие жёлтые чашечки; лютиковые — одни из древнейших цветковых трав."
+  },
+  {
    "k": "Glyptocrinus",
    "v": "Глиптокринус"
   },
@@ -1465,12 +1505,20 @@
    "v": "Гогия"
   },
   {
+   "k": "Goldenrod",
+   "v": "Золотарник"
+  },
+  {
    "k": "Goniatites",
    "v": "Гониатитес"
   },
   {
    "k": "Great White Shark",
    "v": "Большая белая акула"
+  },
+  {
+   "k": "Great mullein",
+   "v": "Коровяк обыкновенный"
   },
   {
    "k": "Green River Gar",
@@ -1535,6 +1583,10 @@
   {
    "k": "Hell Ant",
    "v": "Адский муравей"
+  },
+  {
+   "k": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene.",
+   "v": "Травы со жгучими волосками; семена крапивных известны с эоцена."
   },
   {
    "k": "Hiemalora",
@@ -1645,8 +1697,16 @@
    "v": "Лептодус"
   },
   {
+   "k": "Lily",
+   "v": "Лилия"
+  },
+  {
    "k": "Limusaurus",
    "v": "Лимузавр"
+  },
+  {
+   "k": "Lion's ear",
+   "v": "Леонотис"
   },
   {
    "k": "Lithornis",
@@ -1677,8 +1737,16 @@
    "v": "Маккензия"
   },
   {
+   "k": "Magenta spires lining ditches, lakeshores and fens.",
+   "v": "Пурпурные свечи вдоль канав, озёрных берегов и низинных болот."
+  },
+  {
    "k": "Maiasaura",
    "v": "Майазавр"
+  },
+  {
+   "k": "Marsh marigold",
+   "v": "Калужница болотная"
   },
   {
    "k": "Marywadea",
@@ -1699,6 +1767,14 @@
   {
    "k": "Mayfly",
    "v": "Подёнка"
+  },
+  {
+   "k": "Meadow buttercup",
+   "v": "Лютик едкий"
+  },
+  {
+   "k": "Meadow sage",
+   "v": "Шалфей луговой"
   },
   {
    "k": "Merycoidodon",
@@ -1739,6 +1815,10 @@
   {
    "k": "Mimipiscis",
    "v": "Мимиписцис"
+  },
+  {
+   "k": "Mint-family herb whose hinged flowers dust bees with pollen.",
+   "v": "Губоцветная трава: её цветки с «рычагом» осыпают пчёл пыльцой."
   },
   {
    "k": "Mitrocystites",
@@ -1985,6 +2065,10 @@
    "v": "Парапузозия"
   },
   {
+   "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
+   "v": "Бобовая трава: клубеньки на её корнях обогащают почву азотом."
+  },
+  {
    "k": "Pentremites",
    "v": "Пентремитес"
   },
@@ -2117,6 +2201,10 @@
    "v": "Птеродаустро"
   },
   {
+   "k": "Purple loosestrife",
+   "v": "Дербенник иволистный"
+  },
+  {
    "k": "Pyrothere",
    "v": "Пиротерий"
   },
@@ -2127,6 +2215,14 @@
   {
    "k": "Rafinesquina",
    "v": "Рафинесквина"
+  },
+  {
+   "k": "Red clover",
+   "v": "Клевер луговой"
+  },
+  {
+   "k": "Red-hot poker",
+   "v": "Книфофия"
   },
   {
    "k": "Retiophyllia",
@@ -2229,6 +2325,10 @@
    "v": "Белая сова"
   },
   {
+   "k": "Sorrel",
+   "v": "Щавель"
+  },
+  {
    "k": "Spadefoot toad",
    "v": "Чесночница"
   },
@@ -2249,6 +2349,10 @@
    "v": "Спиноэквалис"
   },
   {
+   "k": "Spiny daisy-family herb with purple brush flowers that feed bees and finches.",
+   "v": "Колючая сложноцветная трава с пурпурными кисточками цветков, кормящими пчёл и щеглов."
+  },
+  {
    "k": "Squid",
    "v": "Кальмар"
   },
@@ -2259,6 +2363,10 @@
   {
    "k": "Steppe Bison",
    "v": "Степной бизон"
+  },
+  {
+   "k": "Stinging nettle",
+   "v": "Крапива двудомная"
   },
   {
    "k": "Stirton's Thunderbird",
@@ -2295,6 +2403,18 @@
   {
    "k": "Taeniolabis",
    "v": "Тениолабис"
+  },
+  {
+   "k": "Tall mint of African grassland with whorls of furry orange flowers.",
+   "v": "Высокая губоцветная африканских саванн с мутовками пушистых оранжевых цветков."
+  },
+  {
+   "k": "Tall stems of large, spotted flowers with petals swept back.",
+   "v": "Высокие стебли с крупными пятнистыми цветками и отогнутыми лепестками."
+  },
+  {
+   "k": "Tall umbellifer of wet meadows and river banks.",
+   "v": "Высокий зонтичный цветок сырых лугов и речных берегов."
   },
   {
    "k": "Thalattosaur",
@@ -2433,6 +2553,10 @@
    "v": "Древнейшая известная морская корова, из начала среднего эоцена Ямайки, около 2,1 м в длину. В отличие от ламантинов и дюгоней у неё ещё были четыре ноги, способные держать её на суше, и жила она как бегемот, поедая морские травы и водные растения в прибрежных лагунах и реках. Тяжёлые плотные кости служили ей балластом при плавании."
   },
   {
+   "k": "The pea family appears in the Paleocene and spreads through open country.",
+   "v": "Семейство бобовых появляется в палеоцене и расселяется по открытым местам."
+  },
+  {
    "k": "The plant eater that gave its name to the dicynodonts, about 1.2 metres long, from the Late Permian of South Africa, around 255 million years ago. Its name means two dog teeth: it had only a pair of tusks in the upper jaw and otherwise a sharp, horny beak for cropping plants. Stout and short-tailed, it was one of the most common plant eaters of its time.",
    "v": "Растительноядное животное, давшее имя дицинодонтам, длиной около 1,2 метра, из поздней перми Южной Африки, около 255 миллионов лет назад. Его название означает «два собачьих зуба»: у него была лишь пара бивней в верхней челюсти, а в остальном — острый роговой клюв для срезания растений. Коренастый и короткохвостый, он был одним из самых обычных растительноядных своего времени."
   },
@@ -2443,6 +2567,10 @@
   {
    "k": "Thectardis",
    "v": "Тектардис"
+  },
+  {
+   "k": "Thistle",
+   "v": "Бодяк"
   },
   {
    "k": "Thoracopterus",
@@ -2545,6 +2673,14 @@
    "v": "Уайтия"
   },
   {
+   "k": "Wild angelica",
+   "v": "Дудник лесной"
+  },
+  {
+   "k": "Wild onion",
+   "v": "Дикий лук"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Ксенакант"
   },
@@ -2555,6 +2691,14 @@
   {
    "k": "Xiushanosteus",
    "v": "Сюшаностеус"
+  },
+  {
+   "k": "Yarrow",
+   "v": "Тысячелистник"
+  },
+  {
+   "k": "Yellow cups that turn with the sun to warm the insects inside.",
+   "v": "Жёлтые чашечки поворачиваются за солнцем и греют насекомых внутри."
   },
   {
    "k": "Yunnanozoon",

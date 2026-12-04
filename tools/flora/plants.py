@@ -1099,6 +1099,47 @@ LOOKS = {
  "triticum_dicoccoides": {"shape": "Tall"},
  "spartina_anglica": {"shape": "Tall"},
 }
+# Herbs in flower (form "Flower"): each its own look (World/HerbShapes.cs), so meadows of different
+# periods and places aren't all the same daisy. The flower colour is the blossom, else the tint.
+P += [
+ ("trifolium","Red clover","Trifolium pratense","Flowering plant","Neo","","ground",["Plain","Hill","Steppe"],[],"Flower","#E090B8",0.7,"Pea-family herb whose root nodules feed the soil with nitrogen."),
+ ("achillea","Yarrow","Achillea millefolium","Flowering plant","Neo","","ground",["Plain","Steppe","Hill","Tundra"],[],"Flower","#F4F0E4",0.8,"Feathery leaves under flat white flower heads; grows from steppe to tundra."),
+ ("angelica","Wild angelica","Angelica sylvestris","Flowering plant","Neo","","ground",["Wetland","Plain"],[],"Flower","#F2F0E2",1.0,"Tall umbellifer of wet meadows and river banks."),
+ ("ranunculus_acris","Meadow buttercup","Ranunculus acris","Flowering plant","Pal","","ground",["Plain","Hill","Wetland"],[],"Flower","#F4D420",0.7,"Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs."),
+ ("caltha","Marsh marigold","Caltha palustris","Flowering plant","Neo","","ground",["Wetland","Tundra"],[],"Flower","#F2C818",0.8,"Big golden buttercups of marshes and Arctic streams."),
+ ("cirsium","Thistle","Cirsium","Flowering plant","Neo","","ground",["Steppe","Plain","Hill"],[],"Flower","#A050B0",0.95,"Spiny daisy-family herb with purple brush flowers that feed bees and finches."),
+ ("allium","Wild onion","Allium","Flowering plant","Neo","","ground",["Steppe","Hill","Desert"],[],"Flower","#A878D0",0.7,"Bulbs of dry steppes and hills with round heads of small flowers."),
+ ("lilium","Lily","Lilium","Flowering plant","Neo","","ground",["Hill","Plain"],[],"Flower","#F07828",0.9,"Tall stems of large, spotted flowers with petals swept back."),
+ ("salvia","Meadow sage","Salvia pratensis","Flowering plant","Neo","","ground",["Steppe","Hill","Plain"],[],"Flower","#6050C0",0.75,"Mint-family herb whose hinged flowers dust bees with pollen."),
+ ("lythrum","Purple loosestrife","Lythrum salicaria","Flowering plant","Neo","","ground",["Wetland"],[],"Flower","#C848A8",0.9,"Magenta spires lining ditches, lakeshores and fens."),
+ ("verbascum","Great mullein","Verbascum thapsus","Flowering plant","Neo","","ground",["Steppe","Hill","Plain"],[],"Flower","#F0D030",1.0,"A rosette of woolly leaves sending up one tall spike of yellow flowers."),
+ ("solidago","Goldenrod","Solidago","Flowering plant","Neo","","ground",["Plain","Steppe","Wetland"],[],"Flower","#E8C020",0.9,"Arching golden plumes over prairies and old fields in late summer."),
+ ("rumex","Sorrel","Rumex","Flowering plant","Neo","","ground",["Plain","Hill","Tundra","Wetland"],[],"Flower","#A04830",0.8,"Docks and sorrels: broad leaves and rusty spikes of seeds."),
+ ("urtica","Stinging nettle","Urtica","Flowering plant","Pal","","ground",["Plain","Wetland","Hill","Rainforest"],[],"Flower","#FFFFFF",0.8,"Herbs with stinging hairs; nettle-family seeds are known from the Eocene."),
+ ("papaver_radicatum","Arctic poppy","Papaver radicatum","Flowering plant","Neo","","ground",["Tundra","Hill"],[],"Flower","#F2D840",0.55,"Yellow cups that turn with the sun to warm the insects inside."),
+ ("kniphofia","Red-hot poker","Kniphofia","Flowering plant","Neo","","ground",["Savanna","Hill"],[],"Flower","#E85020",0.9,"African torch lilies, red above and yellow below, visited by sunbirds."),
+ ("leonotis","Lion's ear","Leonotis leonurus","Flowering plant","Neo","","ground",["Savanna","Steppe"],[],"Flower","#E86A18",1.0,"Tall mint of African grassland with whorls of furry orange flowers."),
+ ("early_legumes","Early legume herbs","Fabaceae","Flowering plant","Pal","","ground",["Plain","Hill","Steppe","Savanna"],[],"Flower","#E8C848",0.7,"The pea family appears in the Paleocene and spreads through open country."),
+]
+HERB_SHAPES = {
+ "early_flowers": "Sprig", "canrightia": "Sprig", "callianthus": "Sprig", "hyrcantha": "Sprig", "klitzschophyllites": "Sprig",
+ "leefructus": "Buttercup", "teixeiraea": "Buttercup", "silvianthemum": "Buttercup",
+ "dryas": "Mat", "eriophorum": "Cotton", "saxifraga": "Cushion", "silene_acaulis": "Cushion",
+ "heliconia": "Heliconia", "strelitzia": "Strelitzia", "zingiberopsis": "Ginger", "montrichardia": "Arum",
+ "wildflowers": "Meadow", "protea": "Protea", "orchids": "Orchid", "tulipa": "Tulip", "papaver": "Poppy",
+ "lupinus": "Spike", "helianthus": "Sunflower", "gentiana": "Trumpet", "sarracenia": "Pitcher", "nepenthes": "Nepenthes",
+ "bromeliad": "Bromeliad", "rafflesia": "Rafflesia", "digitalis": "Bells",
+ "trifolium": "Clover", "achillea": "Corymb", "angelica": "Umbel", "ranunculus_acris": "Buttercup", "caltha": "Buttercup",
+ "cirsium": "Thistle", "allium": "Allium", "lilium": "Lily", "salvia": "Spike", "lythrum": "Spike", "verbascum": "Mullein",
+ "solidago": "Plume", "rumex": "Dock", "urtica": "Nettle", "papaver_radicatum": "Poppy", "kniphofia": "Torch",
+ "leonotis": "Tiers", "early_legumes": "Spike",
+}
+for pid, shape in HERB_SHAPES.items(): LOOKS.setdefault(pid, {})["shape"] = shape
+LOOKS.setdefault("heliconia", {})["blossom"] = "#E03A28"  # red bracts (its tint is the pale leaf colour)
+LOOKS.setdefault("protea", {})["blossom"] = "#F2A0B8"  # pink bracts
+for p in P:
+    if p[9] == "Flower" and p[0] not in HERB_SHAPES: sys.exit(f"{p[0]}: a Flower without a herb shape")
+
 species_terrains = {"Plain","Hill","Mountain","Desert","Wetland","Tundra","IceSheet","Savanna","Rainforest","Steppe",
                     "Barren","MicrobialMat","Mossland","FernPrairie","CoalSwamp"}
 errs, ids = [], set()
