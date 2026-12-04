@@ -16,12 +16,34 @@ namespace NaturalHistory.Evolution
         public List<string> tags;
     }
 
+    // Items a species has from the start, by a tag or group (tools/evolution/rules.py INNATE)
+    [Serializable]
+    public class InnateRule
+    {
+        public string key;
+        public List<string> functions;
+        public List<string> behaviors;
+    }
+
+    // … and by a gene it expresses at `min` or more (GENE_INNATE); one: only the first it can have
+    [Serializable]
+    public class GeneInnateRule
+    {
+        public string gene;
+        public float min;
+        public List<string> functions;
+        public List<string> behaviors;
+        public bool one;
+    }
+
     [Serializable]
     public class TraitRulesFile
     {
         public List<TraitTagRule> groups;
         public List<TraitTagRule> functions;
         public List<TraitTagRule> behaviors;
+        public List<InnateRule> innate;
+        public List<GeneInnateRule> geneInnate;
     }
 
     // --- evolution.json: which species evolve into which ---
@@ -57,6 +79,8 @@ namespace NaturalHistory.Evolution
         private static Dictionary<string, HashSet<string>> functionTags;
         private static Dictionary<string, HashSet<string>> behaviorTags;
         private static List<EvolutionLink> links;
+        private static List<InnateRule> innate;
+        private static List<GeneInnateRule> geneInnate;
         private static readonly HashSet<string> Animal = new() { "Animal" };
 
         public static IReadOnlyList<EvolutionLink> Links { get { Load(); return links; } }
@@ -81,6 +105,49 @@ namespace NaturalHistory.Evolution
             return needed.Any(tags.Contains);
         }
 
+        // The items the species has from the start (what real members of its clade are known for:
+        // trait_rules.json "innate" by its tags and group, and "geneInnate" by its genes), among those
+        // it can acquire. Prerequisites, periods, abilities and diet are added by EvolutionManager.
+        public static (List<string> functions, List<string> behaviors) Innate(SpeciesDefinition species)
+        {
+            var f = new List<string>();
+            var b = new List<string>();
+            if (species == null) return (f, b);
+            Load();
+            var tags = TagsOf(species);
+            foreach (var r in innate ?? new List<InnateRule>())
+            {
+                if (r.key != species.group && !tags.Contains(r.key)) continue;
+                if (r.functions != null) f.AddRange(r.functions);
+                if (r.behaviors != null) b.AddRange(r.behaviors);
+            }
+            foreach (var r in geneInnate ?? new List<GeneInnateRule>())
+            {
+                float level = species.genes?.FirstOrDefault(g => g.gene == r.gene)?.expression ?? 0f;
+                if (level < r.min) continue;
+                foreach (var (ids, isFunction, into) in new[] { (r.functions, true, f), (r.behaviors, false, b) })
+                {
+                    if (ids == null) continue;
+                    foreach (var id in ids)
+                    {
+                        if (!CanHave(species, id, isFunction)) continue;
+                        into.Add(id);
+                        if (r.one) break;
+                    }
+                }
+            }
+            return (f.Distinct().ToList(), b.Distinct().ToList());
+        }
+
+        // CanAcquire by item id (only the item's tags matter)
+        private static bool CanHave(SpeciesDefinition species, string id, bool isFunction)
+        {
+            var table = isFunction ? functionTags : behaviorTags;
+            var needed = table.TryGetValue(id, out var t) ? t : Animal;
+            var tags = TagsOf(species);
+            return needed.Any(tags.Contains);
+        }
+
         // Whether a prerequisite holds `species` back: one its body plan can never have doesn't (a
         // sponge grows spicules without a chitin cuticle), so no item it can have is out of reach
         public static bool Blocks(SpeciesDefinition species, TreeNodeDefinition prerequisite, bool isFunction) =>
@@ -100,6 +167,8 @@ namespace NaturalHistory.Evolution
                 Fill(groupTags,    rules.groups,    r => r.group);
                 Fill(functionTags, rules.functions, r => r.item);
                 Fill(behaviorTags, rules.behaviors, r => r.item);
+                innate     = rules.innate ?? new List<InnateRule>();
+                geneInnate = rules.geneInnate ?? new List<GeneInnateRule>();
             }
 
             var evolution = Read<EvolutionFile>("Data/evolution");

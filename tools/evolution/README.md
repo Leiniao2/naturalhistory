@@ -19,3 +19,13 @@ Generates and checks the two data files behind evolving species (see `Assets/Scr
 ```sh
 python3 tools/evolution/rules.py && python3 tools/evolution/links.py
 ```
+
+**Innate items.** `rules.py` also writes the items a species *has* from the start, into `trait_rules.json`.
+`INNATE` gives the traits of a tag or group: hair, milk and a diaphragm for mammals; feathers and
+incubation for birds; silk traps for orb weavers. `GENE_INNATE` adds items for a strong gene, for
+example venom glands for toxin production. In the game, `EvolutionManager` gives a species these
+items when a player first has it, whether as a starting animal, by evolving or from a loaded game.
+It also adds the items that unlock the species' abilities and the foraging behaviour of its diet. It
+leaves out items it can't acquire or whose period comes after the species' first, and gives every
+other item together with its prerequisites. Unlike the `F`/`E` tag lists, these tables are narrow:
+they say what an animal has, not what it could ever evolve.

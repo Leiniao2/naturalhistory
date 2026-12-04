@@ -5987,5 +5987,1224 @@
     "Insect"
    ]
   }
+ ],
+ "innate": [
+  {
+   "key": "Bilaterian",
+   "functions": [
+    "nerve_cords",
+    "cephalisation",
+    "through_gut",
+    "muscle_bands"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Ecdysozoan",
+   "functions": [
+    "chitin_cuticle",
+    "moulting_hormone"
+   ],
+   "behaviors": [
+    "moulting_behaviour"
+   ]
+  },
+  {
+   "key": "Arthropod",
+   "functions": [
+    "segmentation",
+    "exoskeleton",
+    "jointed_limbs",
+    "compound_eyes",
+    "ganglia",
+    "open_circulation"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Terrestrial arthropod",
+   "functions": [
+    "waterproof_cuticle",
+    "terrestrial_legs"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Marine arthropod",
+   "functions": [
+    "gills",
+    "book_gills",
+    "haemocyanin"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Crustacean",
+   "functions": [
+    "gills",
+    "antennal_glands",
+    "haemocyanin",
+    "mandibles"
+   ],
+   "behaviors": [
+    "antenna_grooming"
+   ]
+  },
+  {
+   "key": "Chelicerate",
+   "functions": [
+    "haemocyanin"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Insect",
+   "functions": [
+    "tracheae",
+    "spiracles",
+    "mandibles",
+    "malpighian_tubules",
+    "juvenile_hormone"
+   ],
+   "behaviors": [
+    "antenna_grooming",
+    "pheromones"
+   ]
+  },
+  {
+   "key": "Myriapod",
+   "functions": [
+    "tracheae",
+    "spiracles",
+    "mandibles",
+    "malpighian_tubules"
+   ],
+   "behaviors": [
+    "antenna_grooming"
+   ]
+  },
+  {
+   "key": "Social insect",
+   "functions": [],
+   "behaviors": [
+    "eusociality",
+    "castes",
+    "pheromones",
+    "nest_sanitation"
+   ]
+  },
+  {
+   "key": "Mollusc",
+   "functions": [
+    "gills",
+    "nephridia",
+    "mucus_coat"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Gastropod",
+   "functions": [
+    "radula"
+   ],
+   "behaviors": [
+    "withdrawal"
+   ]
+  },
+  {
+   "key": "Bivalve",
+   "functions": [
+    "filter_apparatus"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Cephalopod",
+   "functions": [
+    "closed_circulation",
+    "three_hearts",
+    "camera_eyes",
+    "giant_axons",
+    "large_brain",
+    "haemocyanin",
+    "radula",
+    "chromatophores"
+   ],
+   "behaviors": [
+    "active_predation"
+   ]
+  },
+  {
+   "key": "Cnidarian",
+   "functions": [
+    "venom_glands",
+    "budding"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Echinoderm",
+   "functions": [
+    "regeneration_node",
+    "planktonic_larvae"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Worm",
+   "functions": [
+    "nephridia",
+    "closed_circulation",
+    "haemoglobin",
+    "segmentation"
+   ],
+   "behaviors": [
+    "burrow_systems"
+   ]
+  },
+  {
+   "key": "Brachiopod",
+   "functions": [
+    "filter_apparatus",
+    "planktonic_larvae"
+   ],
+   "behaviors": [
+    "settling"
+   ]
+  },
+  {
+   "key": "Bryozoan",
+   "functions": [
+    "filter_apparatus",
+    "colonial_living"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Hemichordate",
+   "functions": [
+    "pharyngeal_slits"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Lobopodian",
+   "functions": [
+    "segmentation"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Chordate",
+   "functions": [
+    "notochord",
+    "dorsal_nerve_cord",
+    "pharyngeal_slits",
+    "myomeres"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Vertebrate",
+   "functions": [
+    "camera_eyes",
+    "three_part_brain",
+    "vertebral_column",
+    "closed_circulation",
+    "haemoglobin",
+    "red_blood_cells",
+    "two_chambered_heart",
+    "capillaries",
+    "gill_arches",
+    "pronephros",
+    "glomerular_kidney",
+    "pituitary",
+    "pineal_clock",
+    "thyroid",
+    "stress_hormones",
+    "sex_hormones",
+    "variable_receptors",
+    "detox_liver"
+   ],
+   "behaviors": [
+    "sleep",
+    "courtship"
+   ]
+  },
+  {
+   "key": "Jawed",
+   "functions": [
+    "jaws",
+    "teeth",
+    "acid_stomach",
+    "myelin",
+    "cerebellum",
+    "hepatic_portal",
+    "blood_clotting",
+    "adaptive_immunity",
+    "antibodies",
+    "thymus",
+    "mhc",
+    "spleen",
+    "paired_fins"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Fish",
+   "functions": [
+    "gills",
+    "tail_fin",
+    "lateral_line_organ",
+    "gill_salt_cells"
+   ],
+   "behaviors": [
+    "egg_sites"
+   ]
+  },
+  {
+   "key": "Cartilaginous",
+   "functions": [
+    "placoid_scales",
+    "spiral_valve",
+    "rectal_gland",
+    "claspers",
+    "electroreceptors",
+    "internal_fertilisation",
+    "urea_cycle",
+    "tooth_replacement"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Bony fish",
+   "functions": [
+    "endochondral_bone",
+    "gill_cover",
+    "swim_bladder"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Lobe-finned",
+   "functions": [
+    "endochondral_bone",
+    "lobe_fins",
+    "lungs"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Tetrapod",
+   "functions": [
+    "digits",
+    "lungs",
+    "eardrums",
+    "larynx",
+    "weight_bearing_girdles",
+    "three_chambered_heart",
+    "urinary_bladder",
+    "lymphatic_system",
+    "bone_marrow",
+    "immune_memory",
+    "endochondral_bone"
+   ],
+   "behaviors": [
+    "scratching"
+   ]
+  },
+  {
+   "key": "Amphibian",
+   "functions": [
+    "mucus_coat",
+    "aquatic_larvae",
+    "metamorphosis_hormones",
+    "throat_pumping"
+   ],
+   "behaviors": [
+    "vocal_communication"
+   ]
+  },
+  {
+   "key": "Amniote",
+   "functions": [
+    "amniotic_egg",
+    "rib_breathing",
+    "metanephros",
+    "keratin_scales"
+   ],
+   "behaviors": [
+    "nesting"
+   ]
+  },
+  {
+   "key": "Reptile",
+   "functions": [
+    "uric_acid",
+    "temperature_sex"
+   ],
+   "behaviors": [
+    "basking",
+    "shade_seeking"
+   ]
+  },
+  {
+   "key": "Squamate",
+   "functions": [],
+   "behaviors": [
+    "skin_shedding"
+   ]
+  },
+  {
+   "key": "Turtle",
+   "functions": [
+    "beak",
+    "osteoderms"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Marine reptile",
+   "functions": [
+    "live_birth",
+    "salt_glands"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Archosaur",
+   "functions": [
+    "four_chambered_heart"
+   ],
+   "behaviors": [
+    "egg_guarding"
+   ]
+  },
+  {
+   "key": "Dinosaur",
+   "functions": [
+    "upright_stance",
+    "air_sacs",
+    "hollow_bones"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ]
+  },
+  {
+   "key": "Pterosaur",
+   "functions": [
+    "hollow_bones",
+    "air_sacs",
+    "protofeathers"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Theropod",
+   "functions": [
+    "protofeathers"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Bird",
+   "functions": [
+    "feathers",
+    "feathered_wings",
+    "beak",
+    "gizzard",
+    "syrinx",
+    "endothermy_node",
+    "hard_eggshell",
+    "loop_of_henle"
+   ],
+   "behaviors": [
+    "incubation",
+    "feeding_young",
+    "biparental_care",
+    "preening",
+    "bathing",
+    "roosting",
+    "vocal_communication",
+    "alarm_calls",
+    "pair_bonds",
+    "dreaming_sleep"
+   ]
+  },
+  {
+   "key": "Synapsid",
+   "functions": [
+    "differentiated_teeth"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Mammal",
+   "functions": [
+    "fur_and_glands",
+    "mammary_glands",
+    "diaphragm",
+    "secondary_palate",
+    "four_chambered_heart",
+    "endothermy_node",
+    "neocortex",
+    "cusped_molars",
+    "turbinates",
+    "loop_of_henle",
+    "prolactin",
+    "oxytocin_bonding",
+    "high_blood_pressure",
+    "lymph_nodes",
+    "germinal_centres",
+    "maternal_antibodies",
+    "fever"
+   ],
+   "behaviors": [
+    "feeding_young",
+    "family_groups",
+    "scent_marking",
+    "wound_licking",
+    "deep_sleep",
+    "dreaming_sleep",
+    "vocal_communication"
+   ]
+  },
+  {
+   "key": "Placental",
+   "functions": [
+    "placenta",
+    "brown_fat",
+    "sweat_glands"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Metatherian",
+   "functions": [
+    "pouch"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Marsupial",
+   "functions": [
+    "pouch"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Monotreme",
+   "functions": [
+    "electroreceptors"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Cetacean",
+   "functions": [
+    "blubber",
+    "diving_reflex",
+    "myoglobin_stores"
+   ],
+   "behaviors": [
+    "family_groups"
+   ]
+  },
+  {
+   "key": "Primate",
+   "functions": [
+    "prefrontal_cortex",
+    "long_childhood"
+   ],
+   "behaviors": [
+    "social_grooming",
+    "social_hierarchy",
+    "facial_expressions"
+   ]
+  },
+  {
+   "key": "Xenarthran",
+   "functions": [
+    "osteoderms"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Great ape",
+   "functions": [],
+   "behaviors": [
+    "tool_use",
+    "gestures",
+    "sleeping_nests",
+    "teaching"
+   ]
+  },
+  {
+   "key": "Hominin",
+   "functions": [],
+   "behaviors": [
+    "tool_use",
+    "gestures",
+    "teaching",
+    "persistence_hunting"
+   ]
+  },
+  {
+   "key": "Proboscidean",
+   "functions": [
+    "long_childhood"
+   ],
+   "behaviors": [
+    "matriarchs",
+    "infrasound",
+    "mud_wallowing",
+    "herding"
+   ]
+  },
+  {
+   "key": "Equid",
+   "functions": [
+    "hindgut_fermentation"
+   ],
+   "behaviors": [
+    "herding",
+    "social_hierarchy",
+    "grass_grazing"
+   ]
+  },
+  {
+   "key": "Bovid",
+   "functions": [
+    "rumen"
+   ],
+   "behaviors": [
+    "herding",
+    "grass_grazing",
+    "rutting_season"
+   ]
+  },
+  {
+   "key": "Deer",
+   "functions": [
+    "rumen",
+    "horns"
+   ],
+   "behaviors": [
+    "herding",
+    "antler_tournaments",
+    "rutting_season"
+   ]
+  },
+  {
+   "key": "Giraffid",
+   "functions": [
+    "rumen"
+   ],
+   "behaviors": [
+    "herding"
+   ]
+  },
+  {
+   "key": "Camelid",
+   "functions": [
+    "desert_kidneys"
+   ],
+   "behaviors": [
+    "herding"
+   ]
+  },
+  {
+   "key": "Rhinocerotoid",
+   "functions": [
+    "horns",
+    "hindgut_fermentation"
+   ],
+   "behaviors": [
+    "mud_wallowing"
+   ]
+  },
+  {
+   "key": "Hippopotamid",
+   "functions": [],
+   "behaviors": [
+    "mud_wallowing",
+    "territoriality"
+   ]
+  },
+  {
+   "key": "Canid",
+   "functions": [],
+   "behaviors": [
+    "pack_hunting",
+    "scent_marking",
+    "border_patrols",
+    "pursuit_hunting"
+   ]
+  },
+  {
+   "key": "Big cat",
+   "functions": [],
+   "behaviors": [
+    "stalking",
+    "ambush_hunting",
+    "scent_marking"
+   ]
+  },
+  {
+   "key": "Sabre-toothed cat",
+   "functions": [],
+   "behaviors": [
+    "stalking",
+    "ambush_hunting"
+   ]
+  },
+  {
+   "key": "Hyena",
+   "functions": [],
+   "behaviors": [
+    "scavenging",
+    "pack_hunting",
+    "social_hierarchy"
+   ]
+  },
+  {
+   "key": "Bear",
+   "functions": [
+    "hibernation_node"
+   ],
+   "behaviors": [
+    "winter_dens",
+    "omnivory_node"
+   ]
+  },
+  {
+   "key": "Mustelid",
+   "functions": [],
+   "behaviors": [
+    "burrow_systems"
+   ]
+  },
+  {
+   "key": "Pinniped",
+   "functions": [],
+   "behaviors": [
+    "harems",
+    "colonial_nesting"
+   ]
+  },
+  {
+   "key": "Toothed whale",
+   "functions": [
+    "echolocating_ears"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Oceanic dolphin",
+   "functions": [
+    "echolocating_ears"
+   ],
+   "behaviors": [
+    "schooling",
+    "cooperative_breeding"
+   ]
+  },
+  {
+   "key": "Baleen whale",
+   "functions": [
+    "filter_apparatus"
+   ],
+   "behaviors": [
+    "whale_song",
+    "ocean_migration"
+   ]
+  },
+  {
+   "key": "Bat",
+   "functions": [
+    "echolocating_ears"
+   ],
+   "behaviors": [
+    "hanging_roost",
+    "communal_roosts",
+    "nocturnal_refuge"
+   ]
+  },
+  {
+   "key": "Rodent",
+   "functions": [],
+   "behaviors": [
+    "burrow_systems",
+    "food_caching"
+   ]
+  },
+  {
+   "key": "Lagomorph",
+   "functions": [],
+   "behaviors": [
+    "burrow_systems",
+    "freezing"
+   ]
+  },
+  {
+   "key": "Penguin",
+   "functions": [],
+   "behaviors": [
+    "creches",
+    "colonial_nesting",
+    "huddling"
+   ]
+  },
+  {
+   "key": "Seabird",
+   "functions": [
+    "salt_glands"
+   ],
+   "behaviors": [
+    "colonial_nesting",
+    "ocean_migration"
+   ]
+  },
+  {
+   "key": "Songbird",
+   "functions": [],
+   "behaviors": [
+    "learned_song",
+    "woven_nests"
+   ]
+  },
+  {
+   "key": "Parrot",
+   "functions": [],
+   "behaviors": [
+    "learned_song",
+    "pair_bonds"
+   ]
+  },
+  {
+   "key": "Eagle",
+   "functions": [],
+   "behaviors": [
+    "pair_bonds",
+    "nest_defence"
+   ]
+  },
+  {
+   "key": "Sea eagle",
+   "functions": [],
+   "behaviors": [
+    "pair_bonds",
+    "nest_defence"
+   ]
+  },
+  {
+   "key": "Owl",
+   "functions": [],
+   "behaviors": [
+    "nocturnal_refuge",
+    "stalking"
+   ]
+  },
+  {
+   "key": "Hummingbird",
+   "functions": [
+    "torpor"
+   ],
+   "behaviors": [
+    "nectar_feeding_node"
+   ]
+  },
+  {
+   "key": "Ostrich",
+   "functions": [],
+   "behaviors": [
+    "creches",
+    "herding"
+   ]
+  },
+  {
+   "key": "Crocodilian",
+   "functions": [
+    "osteoderms"
+   ],
+   "behaviors": [
+    "basking",
+    "ambush_hunting",
+    "egg_guarding"
+   ]
+  },
+  {
+   "key": "Sea turtle",
+   "functions": [
+    "salt_glands"
+   ],
+   "behaviors": [
+    "natal_homing",
+    "magnetic_navigation",
+    "ocean_migration"
+   ]
+  },
+  {
+   "key": "Tortoise",
+   "functions": [],
+   "behaviors": [
+    "burrow_nests"
+   ]
+  },
+  {
+   "key": "Salamander",
+   "functions": [
+    "regeneration_node"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Chameleon",
+   "functions": [
+    "chromatophores"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Lizard",
+   "functions": [],
+   "behaviors": [
+    "basking"
+   ]
+  },
+  {
+   "key": "Squid",
+   "functions": [
+    "ink_cloud"
+   ],
+   "behaviors": [
+    "schooling",
+    "vertical_migration"
+   ]
+  },
+  {
+   "key": "Octopus",
+   "functions": [
+    "ink_cloud"
+   ],
+   "behaviors": [
+    "hiding"
+   ]
+  },
+  {
+   "key": "Belemnite",
+   "functions": [
+    "ink_cloud"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Stony coral",
+   "functions": [
+    "colonial_living"
+   ],
+   "behaviors": [
+    "reef_building",
+    "synchronised_spawning"
+   ]
+  },
+  {
+   "key": "Tabulate coral",
+   "functions": [
+    "colonial_living"
+   ],
+   "behaviors": [
+    "reef_building"
+   ]
+  },
+  {
+   "key": "Rugose coral",
+   "functions": [],
+   "behaviors": [
+    "reef_building"
+   ]
+  },
+  {
+   "key": "Archaeocyath",
+   "functions": [],
+   "behaviors": [
+    "reef_building"
+   ]
+  },
+  {
+   "key": "Siphonophore",
+   "functions": [
+    "colonial_living"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Graptolite",
+   "functions": [
+    "colonial_living"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Ant",
+   "functions": [],
+   "behaviors": [
+    "eusociality",
+    "castes",
+    "pheromones",
+    "nest_sanitation"
+   ]
+  },
+  {
+   "key": "Termite",
+   "functions": [],
+   "behaviors": [
+    "eusociality",
+    "castes",
+    "termite_mounds"
+   ]
+  },
+  {
+   "key": "Bee",
+   "functions": [],
+   "behaviors": [
+    "eusociality",
+    "castes",
+    "wax_combs",
+    "waggle_dance",
+    "nectar_feeding_node"
+   ]
+  },
+  {
+   "key": "Butterfly",
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": [
+    "nectar_feeding_node",
+    "seasonal_migration"
+   ]
+  },
+  {
+   "key": "Orb-weaver spider",
+   "functions": [],
+   "behaviors": [
+    "silk_traps",
+    "ballooning"
+   ]
+  },
+  {
+   "key": "Beetle",
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Fly",
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Griffinfly",
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": [
+    "pursuit_hunting"
+   ]
+  },
+  {
+   "key": "Mayfly",
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Scorpion",
+   "functions": [
+    "venom_glands",
+    "book_lungs"
+   ],
+   "behaviors": [
+    "ambush_hunting"
+   ]
+  }
+ ],
+ "geneInnate": [
+  {
+   "gene": "toxin_production",
+   "min": 0.6,
+   "functions": [
+    "venom_glands",
+    "toxic_skin"
+   ],
+   "behaviors": [],
+   "one": true
+  },
+  {
+   "gene": "echolocation",
+   "min": 0.6,
+   "functions": [
+    "echolocating_ears"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "electroreception",
+   "min": 0.6,
+   "functions": [
+    "electroreceptors"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "camouflage",
+   "min": 0.6,
+   "functions": [
+    "chromatophores"
+   ],
+   "behaviors": [
+    "hiding"
+   ],
+   "one": false
+  },
+  {
+   "gene": "burrowing",
+   "min": 0.6,
+   "functions": [],
+   "behaviors": [
+    "burrow_systems",
+    "burrowing_escape"
+   ],
+   "one": false
+  },
+  {
+   "gene": "group_defense",
+   "min": 0.6,
+   "functions": [],
+   "behaviors": [
+    "selfish_herd"
+   ],
+   "one": false
+  },
+  {
+   "gene": "parental_care",
+   "min": 0.6,
+   "functions": [],
+   "behaviors": [
+    "egg_guarding"
+   ],
+   "one": false
+  },
+  {
+   "gene": "hibernation",
+   "min": 0.6,
+   "functions": [
+    "hibernation_node",
+    "diapause"
+   ],
+   "behaviors": [],
+   "one": true
+  },
+  {
+   "gene": "regeneration",
+   "min": 0.6,
+   "functions": [
+    "regeneration_node"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "endothermy",
+   "min": 0.6,
+   "functions": [
+    "endothermy_node"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "filter_feeding",
+   "min": 0.6,
+   "functions": [
+    "filter_apparatus"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "armor_thickness",
+   "min": 0.6,
+   "functions": [
+    "dermal_armour"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "lateral_line",
+   "min": 0.6,
+   "functions": [
+    "lateral_line_organ"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "cold_tolerance",
+   "min": 0.7,
+   "functions": [
+    "antifreeze_proteins"
+   ],
+   "behaviors": [
+    "huddling"
+   ],
+   "one": false
+  },
+  {
+   "gene": "nectar_feeding",
+   "min": 0.6,
+   "functions": [],
+   "behaviors": [
+    "nectar_feeding_node"
+   ],
+   "one": false
+  },
+  {
+   "gene": "asexual_reproduction",
+   "min": 0.6,
+   "functions": [
+    "budding",
+    "parthenogenesis"
+   ],
+   "behaviors": [],
+   "one": true
+  },
+  {
+   "gene": "flight_capability",
+   "min": 0.6,
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": [],
+   "one": false
+  },
+  {
+   "gene": "climbing",
+   "min": 0.7,
+   "functions": [],
+   "behaviors": [
+    "roosting"
+   ],
+   "one": false
+  }
  ]
 }

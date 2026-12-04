@@ -124,7 +124,7 @@
     },
     {
       "id": "active_camouflage",
-      "name": "Camouflage",
+      "name": "Change colour",
       "description": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
       "groups": [
         "Octopus",
@@ -292,7 +292,7 @@
     },
     {
       "id": "wallow",
-      "name": "Wallow",
+      "name": "Mud wallow",
       "description": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
       "groups": [
         "Proboscidean",

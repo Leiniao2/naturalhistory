@@ -174,7 +174,7 @@ namespace NaturalHistory.Evolution
         {
             if (player < 0 || Human == null || player == Human.Index) return TraitsOf(speciesId);
             if (string.IsNullOrEmpty(speciesId)) return null;
-            if (aiTraits.TryGetValue((player, speciesId), out var t)) return t;
+            if (aiTraits.TryGetValue((player, speciesId), out var t)) return Innate(t, speciesId);
             t = NewTraits(speciesId);
             aiTraits[(player, speciesId)] = t;
             return t;
@@ -186,7 +186,7 @@ namespace NaturalHistory.Evolution
         public SpeciesTraits TraitsOf(string speciesId)
         {
             if (string.IsNullOrEmpty(speciesId)) return null;
-            if (traits.TryGetValue(speciesId, out var t)) return t;
+            if (traits.TryGetValue(speciesId, out var t)) return Innate(t, speciesId);
             t = NewTraits(speciesId);
             traits[speciesId] = t;
             return t;
@@ -204,7 +204,67 @@ namespace NaturalHistory.Evolution
                 foreach (var n in progression.Ethology.StartingNodes)
                     if (EvolutionData.CanAcquire(def, n, false)) t.behaviors.Add(n.id);
             }
+            return Innate(t, speciesId);
+        }
+
+        // ---------- Innate items ----------
+
+        // Items a species has from the start, as its real counterpart does (EvolutionData.Innate:
+        // hair and milk for a mammal, feathers and incubation for a bird, a silk trap for an orb
+        // weaver...), plus the items that unlock its abilities (World/Abilities) and the foraging
+        // of its diet: each with every prerequisite it can have, if its period has begun by the
+        // species' first period. Given once to each set of items, so a starting animal, an evolved
+        // one and the species of a loaded game all have them; what is bought later adds to them.
+        private static readonly HashSet<SpeciesTraits> innateGiven = new();
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetInnate() => innateGiven.Clear();
+
+        private static SpeciesTraits Innate(SpeciesTraits t, string speciesId)
+        {
+            if (t == null || innateGiven.Contains(t)) return t;
+            var def = GameDataLoader.GetSpecies(speciesId);
+            var progression = ProgressionManager.Instance;
+            if (def == null || progression == null) return t; // trees not loaded yet: try again later
+            innateGiven.Add(t);
+            var age = Enum.TryParse(def.firstAge, out GeologicalAge a) ? a : GeologicalAge.Quaternary;
+            var (functions, behaviors) = EvolutionData.Innate(def);
+            foreach (var ability in Abilities.Of(def))
+            {
+                var unlock = ability.unlockFunctions.FirstOrDefault(id => Have(progression.Morphology, def, age, id, true, null));
+                if (unlock != null) functions.Add(unlock);
+                else if (ability.unlockBehaviors.FirstOrDefault(id => Have(progression.Ethology, def, age, id, false, null)) is string b) behaviors.Add(b);
+            }
+            switch (def.diet)
+            {
+                case "Carnivore":     behaviors.Add("active_predation"); break;
+                case "Herbivore":     behaviors.Add("plant_feeding"); break;
+                case "Omnivore":      behaviors.Add("omnivory_node"); break;
+                case "Scavenger":
+                case "Detritivore":   behaviors.Add("scavenging"); break;
+                case "Filter feeder": functions.Add("filter_apparatus"); break;
+            }
+            foreach (var id in functions) Have(progression.Morphology, def, age, id, true, t.functions);
+            foreach (var id in behaviors) Have(progression.Ethology, def, age, id, false, t.behaviors);
             return t;
+        }
+
+        // Whether the species can have item `id` by `age` with its prerequisites; adds them all to
+        // `into` (null: only checks). A prerequisite its body plan can never have doesn't hold it
+        // back (EvolutionData.Blocks).
+        private static bool Have(ProgressionTree tree, SpeciesDefinition def, GeologicalAge age, string id, bool isFunction, HashSet<string> into, int depth = 0)
+        {
+            var node = tree.Get(id);
+            if (node == null || depth > 30 || !EvolutionData.CanAcquire(def, node, isFunction)) return false;
+            if (Enum.TryParse(node.age, out GeologicalAge from) && from > age) return false;
+            if (into != null && into.Contains(id)) return true;
+            foreach (var pre in node.prerequisites)
+            {
+                var p = tree.Get(pre);
+                if (p != null && EvolutionData.Blocks(def, p, isFunction) && !Have(tree, def, age, pre, isFunction, into, depth + 1)) return false;
+            }
+            into?.Add(id);
+            return true;
         }
 
         // Show this species in the Functions / Behaviors trees

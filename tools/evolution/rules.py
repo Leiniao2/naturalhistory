@@ -371,10 +371,167 @@ E = {
  "winter_dens":["Mammal"],"dreaming_sleep":["Mammal","Bird"],"rafting_rest":["Mammal","Bird"],
  "communal_roosts":["Bird","Mammal","Insect"],
 }
+
+# Items a species HAS from the start, by what it is (a tag above, or a species.json group): the
+# traits real members of the clade are known for. The game (EvolutionData.Innate) gives a species
+# these, with every prerequisite it can have, when a player first gets it (a starting animal or an
+# evolved one), as long as the item's period has begun by the species' first period. Narrower than
+# the tag lists above, which say what a species can ever acquire. GENE_INNATE adds items for a gene
+# the species expresses strongly (a list marked "one" gives only the first item it can have).
+# A species' abilities (abilities.json) bring the items that unlock them; its diet a foraging item.
+INNATE = {
+ # body plans
+ "Bilaterian":   (["nerve_cords","cephalisation","through_gut","muscle_bands"], []),
+ "Ecdysozoan":   (["chitin_cuticle","moulting_hormone"], ["moulting_behaviour"]),
+ "Arthropod":    (["segmentation","exoskeleton","jointed_limbs","compound_eyes","ganglia","open_circulation"], []),
+ "Terrestrial arthropod": (["waterproof_cuticle","terrestrial_legs"], []),
+ "Marine arthropod": (["gills","book_gills","haemocyanin"], []),
+ "Crustacean":   (["gills","antennal_glands","haemocyanin","mandibles"], ["antenna_grooming"]),
+ "Chelicerate":  (["haemocyanin"], []),
+ "Insect":       (["tracheae","spiracles","mandibles","malpighian_tubules","juvenile_hormone"], ["antenna_grooming","pheromones"]),
+ "Myriapod":     (["tracheae","spiracles","mandibles","malpighian_tubules"], ["antenna_grooming"]),
+ "Social insect":([], ["eusociality","castes","pheromones","nest_sanitation"]),
+ "Mollusc":      (["gills","nephridia","mucus_coat"], []),
+ "Gastropod":    (["radula"], ["withdrawal"]),
+ "Bivalve":      (["filter_apparatus"], []),
+ "Cephalopod":   (["closed_circulation","three_hearts","camera_eyes","giant_axons","large_brain","haemocyanin","radula","chromatophores"], ["active_predation"]),
+ "Cnidarian":    (["venom_glands","budding"], []),
+ "Echinoderm":   (["regeneration_node","planktonic_larvae"], []),
+ "Worm":         (["nephridia","closed_circulation","haemoglobin","segmentation"], ["burrow_systems"]),
+ "Brachiopod":   (["filter_apparatus","planktonic_larvae"], ["settling"]),
+ "Bryozoan":     (["filter_apparatus","colonial_living"], []),
+ "Hemichordate": (["pharyngeal_slits"], []),
+ "Lobopodian":   (["segmentation"], []),
+ # chordates
+ "Chordate":     (["notochord","dorsal_nerve_cord","pharyngeal_slits","myomeres"], []),
+ "Vertebrate":   (["camera_eyes","three_part_brain","vertebral_column","closed_circulation","haemoglobin","red_blood_cells",
+                   "two_chambered_heart","capillaries","gill_arches","pronephros","glomerular_kidney","pituitary",
+                   "pineal_clock","thyroid","stress_hormones","sex_hormones","variable_receptors","detox_liver"], ["sleep","courtship"]),
+ "Jawed":        (["jaws","teeth","acid_stomach","myelin","cerebellum","hepatic_portal","blood_clotting",
+                   "adaptive_immunity","antibodies","thymus","mhc","spleen","paired_fins"], []),
+ "Fish":         (["gills","tail_fin","lateral_line_organ","gill_salt_cells"], ["egg_sites"]),
+ "Cartilaginous":(["placoid_scales","spiral_valve","rectal_gland","claspers","electroreceptors","internal_fertilisation",
+                   "urea_cycle","tooth_replacement"], []),
+ "Bony fish":    (["endochondral_bone","gill_cover","swim_bladder"], []),
+ "Lobe-finned":  (["endochondral_bone","lobe_fins","lungs"], []),
+ "Tetrapod":     (["digits","lungs","eardrums","larynx","weight_bearing_girdles","three_chambered_heart",
+                   "urinary_bladder","lymphatic_system","bone_marrow","immune_memory","endochondral_bone"], ["scratching"]),
+ "Amphibian":    (["mucus_coat","aquatic_larvae","metamorphosis_hormones","throat_pumping"], ["vocal_communication"]),
+ "Amniote":      (["amniotic_egg","rib_breathing","metanephros","keratin_scales"], ["nesting"]),
+ "Reptile":      (["uric_acid","temperature_sex"], ["basking","shade_seeking"]),
+ "Squamate":     ([], ["skin_shedding"]),
+ "Turtle":       (["beak","osteoderms"], []),
+ "Marine reptile":(["live_birth","salt_glands"], []),
+ "Archosaur":    (["four_chambered_heart"], ["egg_guarding"]),
+ "Dinosaur":     (["upright_stance","air_sacs","hollow_bones"], ["nest_defence"]),
+ "Pterosaur":    (["hollow_bones","air_sacs","protofeathers"], []),
+ "Theropod":     (["protofeathers"], []),
+ "Bird":         (["feathers","feathered_wings","beak","gizzard","syrinx","endothermy_node","hard_eggshell","loop_of_henle"],
+                  ["incubation","feeding_young","biparental_care","preening","bathing","roosting","vocal_communication",
+                   "alarm_calls","pair_bonds","dreaming_sleep"]),
+ "Synapsid":     (["differentiated_teeth"], []),
+ "Mammal":       (["fur_and_glands","mammary_glands","diaphragm","secondary_palate","four_chambered_heart","endothermy_node",
+                   "neocortex","cusped_molars","turbinates","loop_of_henle","prolactin","oxytocin_bonding",
+                   "high_blood_pressure","lymph_nodes","germinal_centres","maternal_antibodies","fever"],
+                  ["feeding_young","family_groups","scent_marking","wound_licking","deep_sleep","dreaming_sleep","vocal_communication"]),
+ "Placental":    (["placenta","brown_fat","sweat_glands"], []),
+ "Metatherian":  (["pouch"], []),
+ "Marsupial":    (["pouch"], []),
+ "Monotreme":    (["electroreceptors"], []),
+ "Cetacean":     (["blubber","diving_reflex","myoglobin_stores"], ["family_groups"]),
+ "Primate":      (["prefrontal_cortex","long_childhood"], ["social_grooming","social_hierarchy","facial_expressions"]),
+ "Xenarthran":   (["osteoderms"], []),
+ # groups
+ "Great ape":    ([], ["tool_use","gestures","sleeping_nests","teaching"]),
+ "Hominin":      ([], ["tool_use","gestures","teaching","persistence_hunting"]),
+ "Proboscidean": (["long_childhood"], ["matriarchs","infrasound","mud_wallowing","herding"]),
+ "Equid":        (["hindgut_fermentation"], ["herding","social_hierarchy","grass_grazing"]),
+ "Bovid":        (["rumen"], ["herding","grass_grazing","rutting_season"]),
+ "Deer":         (["rumen","horns"], ["herding","antler_tournaments","rutting_season"]),
+ "Giraffid":     (["rumen"], ["herding"]),
+ "Camelid":      (["desert_kidneys"], ["herding"]),
+ "Rhinocerotoid":(["horns","hindgut_fermentation"], ["mud_wallowing"]),
+ "Hippopotamid": ([], ["mud_wallowing","territoriality"]),
+ "Canid":        ([], ["pack_hunting","scent_marking","border_patrols","pursuit_hunting"]),
+ "Big cat":      ([], ["stalking","ambush_hunting","scent_marking"]),
+ "Sabre-toothed cat": ([], ["stalking","ambush_hunting"]),
+ "Hyena":        ([], ["scavenging","pack_hunting","social_hierarchy"]),
+ "Bear":         (["hibernation_node"], ["winter_dens","omnivory_node"]),
+ "Mustelid":     ([], ["burrow_systems"]),
+ "Pinniped":     ([], ["harems","colonial_nesting"]),
+ "Toothed whale":(["echolocating_ears"], []),
+ "Oceanic dolphin": (["echolocating_ears"], ["schooling","cooperative_breeding"]),
+ "Baleen whale": (["filter_apparatus"], ["whale_song","ocean_migration"]),
+ "Bat":          (["echolocating_ears"], ["hanging_roost","communal_roosts","nocturnal_refuge"]),
+ "Rodent":       ([], ["burrow_systems","food_caching"]),
+ "Lagomorph":    ([], ["burrow_systems","freezing"]),
+ "Penguin":      ([], ["creches","colonial_nesting","huddling"]),
+ "Seabird":      (["salt_glands"], ["colonial_nesting","ocean_migration"]),
+ "Songbird":     ([], ["learned_song","woven_nests"]),
+ "Parrot":       ([], ["learned_song","pair_bonds"]),
+ "Eagle":        ([], ["pair_bonds","nest_defence"]),
+ "Sea eagle":    ([], ["pair_bonds","nest_defence"]),
+ "Owl":          ([], ["nocturnal_refuge","stalking"]),
+ "Hummingbird":  (["torpor"], ["nectar_feeding_node"]),
+ "Ostrich":      ([], ["creches","herding"]),
+ "Crocodilian":  (["osteoderms"], ["basking","ambush_hunting","egg_guarding"]),
+ "Sea turtle":   (["salt_glands"], ["natal_homing","magnetic_navigation","ocean_migration"]),
+ "Tortoise":     ([], ["burrow_nests"]),
+ "Salamander":   (["regeneration_node"], []),
+ "Chameleon":    (["chromatophores"], []),
+ "Lizard":       ([], ["basking"]),
+ "Squid":        (["ink_cloud"], ["schooling","vertical_migration"]),
+ "Octopus":      (["ink_cloud"], ["hiding"]),
+ "Belemnite":    (["ink_cloud"], []),
+ "Stony coral":  (["colonial_living"], ["reef_building","synchronised_spawning"]),
+ "Tabulate coral":(["colonial_living"], ["reef_building"]),
+ "Rugose coral": ([], ["reef_building"]),
+ "Archaeocyath": ([], ["reef_building"]),
+ "Siphonophore": (["colonial_living"], []),
+ "Graptolite":   (["colonial_living"], []),
+ "Ant":          ([], ["eusociality","castes","pheromones","nest_sanitation"]),
+ "Termite":      ([], ["eusociality","castes","termite_mounds"]),
+ "Bee":          ([], ["eusociality","castes","wax_combs","waggle_dance","nectar_feeding_node"]),
+ "Butterfly":    (["insect_wings"], ["nectar_feeding_node","seasonal_migration"]),
+ "Orb-weaver spider": ([], ["silk_traps","ballooning"]),
+ "Beetle":       (["insect_wings"], []),
+ "Fly":          (["insect_wings"], []),
+ "Griffinfly":   (["insect_wings"], ["pursuit_hunting"]),
+ "Mayfly":       (["insect_wings"], []),
+ "Scorpion":     (["venom_glands","book_lungs"], ["ambush_hunting"]),
+}
+# gene (species.json "genes") at this expression or more → items; "one": only the first it can have
+GENE_INNATE = [
+ ("toxin_production", 0.6, ["venom_glands","toxic_skin"], [], True),
+ ("echolocation",     0.6, ["echolocating_ears"], [], False),
+ ("electroreception", 0.6, ["electroreceptors"], [], False),
+ ("camouflage",       0.6, ["chromatophores"], ["hiding"], False),
+ ("burrowing",        0.6, [], ["burrow_systems","burrowing_escape"], False),
+ ("group_defense",    0.6, [], ["selfish_herd"], False),
+ ("parental_care",    0.6, [], ["egg_guarding"], False),
+ ("hibernation",      0.6, ["hibernation_node","diapause"], [], True),
+ ("regeneration",     0.6, ["regeneration_node"], [], False),
+ ("endothermy",       0.6, ["endothermy_node"], [], False),
+ ("filter_feeding",   0.6, ["filter_apparatus"], [], False),
+ ("armor_thickness",  0.6, ["dermal_armour"], [], False),
+ ("lateral_line",     0.6, ["lateral_line_organ"], [], False),
+ ("cold_tolerance",   0.7, ["antifreeze_proteins"], ["huddling"], False),
+ ("nectar_feeding",   0.6, [], ["nectar_feeding_node"], False),
+ ("asexual_reproduction", 0.6, ["budding","parthenogenesis"], [], True),
+ ("flight_capability",0.6, ["insect_wings"], [], False),
+ ("climbing",         0.7, [], ["roosting"], False),
+]
 species = json.load(open(P+"species.json"))["species"]
 missing = sorted({s["group"] for s in species} - set(groups))
 if missing: sys.exit(f"groups without tags: {missing}")
 nodes = {k: {n["id"]: n for n in json.load(open(P+f"{k}.json"))["nodes"]} for k in ["morphology","ethology"]}
+for key, (fs, bs) in INNATE.items():
+    if key not in {t for ts in groups.values() for t in ts} and key not in groups: sys.exit(f"INNATE: unknown tag or group {key}")
+    bad = [i for i in fs if i not in nodes["morphology"]] + [i for i in bs if i not in nodes["ethology"]]
+    if bad: sys.exit(f"INNATE {key}: unknown items {bad}")
+for gene, _, fs, bs, _ in GENE_INNATE:
+    bad = [i for i in fs if i not in nodes["morphology"]] + [i for i in bs if i not in nodes["ethology"]]
+    if bad: sys.exit(f"GENE_INNATE {gene}: unknown items {bad}")
 for table, k in [(F,"morphology"),(E,"ethology")]:
     bad = [i for i in table if i not in nodes[k]]
     if bad: sys.exit(f"unknown {k} ids: {bad}")
@@ -383,6 +540,8 @@ out = {
   "groups":    [{"group": g, "tags": t} for g, t in sorted(groups.items())],
   "functions": [{"item": i, "tags": t} for i, t in F.items()],
   "behaviors": [{"item": i, "tags": t} for i, t in E.items()],
+  "innate":    [{"key": k, "functions": f, "behaviors": b} for k, (f, b) in INNATE.items()],
+  "geneInnate":[{"gene": g, "min": m, "functions": f, "behaviors": b, "one": o} for g, m, f, b, o in GENE_INNATE],
 }
 json.dump(out, open(P+"trait_rules.json","w"), indent=1)
 print("ok", len(groups), "groups", len(F), "functions", len(E), "behaviors")

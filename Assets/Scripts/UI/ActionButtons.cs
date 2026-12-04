@@ -8,12 +8,13 @@ using UnityEngine.UIElements;
 namespace NaturalHistory.UI
 {
     // The selected animal's special actions (World/AnimalActions) on the unit panel: one button each,
-    // in a row of their own above the usual actions, with a gold edge. A greyed-out button counts down
+    // in a row of their own between the two rows of usual actions, laid out like them (the
+    // unit-actions class: same width, left-aligned), with gold lettering. A greyed-out button counts down
     // the turns until it is ready again; hovering one says what it does, or why it can't be used now.
     // An action aimed at a foe marks the tiles it can be aimed at; clicking one of them uses it there.
     public class ActionButtons
     {
-        private static readonly Color Edge = new(0.95f, 0.75f, 0.3f);
+        private static readonly Color Gold = new(0.98f, 0.82f, 0.45f);
 
         private readonly VisualElement root, row;
         private readonly Label tip;
@@ -29,11 +30,10 @@ namespace NaturalHistory.UI
             this.root = root;
             this.group = group;
             this.message = message;
-            row = new VisualElement { name = "unit-actions" };
-            row.style.flexDirection = FlexDirection.Row;
+            row = new VisualElement { name = "unit-special-actions" };
+            row.AddToClassList("unit-actions");
+            row.AddToClassList("unit-actions-minor"); // the row gap
             row.style.flexWrap = Wrap.Wrap;
-            row.style.justifyContent = Justify.Center;
-            row.style.marginBottom = 4;
             if (before?.parent != null) before.parent.Insert(before.parent.IndexOf(before), row);
             tip = new Label { pickingMode = PickingMode.Ignore };
             tip.AddToClassList("zoology-tip");
@@ -52,6 +52,7 @@ namespace NaturalHistory.UI
             {
                 int wait = AnimalActions.CooldownLeft(g, a);
                 button.text = wait > 0 ? $"{Loc.T(a.name)} ({wait})" : Loc.T(a.name);
+                button.style.fontSize = button.text.Length > 14 ? 12 : 15; // long names still fit the 136 px button
                 button.SetEnabled(AnimalActions.Blocker(g, a) == null);
             }
             Tip(g);
@@ -68,10 +69,7 @@ namespace NaturalHistory.UI
                 var action = a;
                 var button = new Button(() => Click(action)) { name = "unit-action-" + a.id };
                 button.AddToClassList("unit-button");
-                button.style.borderTopColor = button.style.borderBottomColor =
-                    button.style.borderLeftColor = button.style.borderRightColor = Edge;
-                button.style.borderTopWidth = button.style.borderBottomWidth =
-                    button.style.borderLeftWidth = button.style.borderRightWidth = 2;
+                button.style.color = Gold;
                 row.Add(button);
                 buttons.Add((button, a));
             }
