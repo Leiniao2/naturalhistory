@@ -73,7 +73,13 @@
 - **没有这些文件的物种保持原样**。原生生物、头足类，以及有单独飞行模型的物种不使用这些文件，因为它们的网格会在运行时被改写或替换。
 - **LOD 用的是换网格，不是 Unity 的 LODGroup**：每只动物只有一个渲染器，驱动腿、翅膀、下颌、毛发的材质参数照常生效；LODGroup 要给每只动物配 3 个渲染器，所有设置参数的地方都得改。
 - **UV 通道**：通道 0 仍然存下颌铰点（没有下颌的模型放全 0 占位），细节 UV 固定在通道 1。
-- **试点物种**：三叶虫 Flexicalymene meeki、邓氏鱼、霸王龙。单只构建耗时 3–20 秒，估计全量约 1–2 小时。
+- **覆盖范围（2026-12-03）**：所有体长超过 10 cm 的动物，共 675 种（不含原生生物、头足类和有单独飞行模型的物种）。
+  - 细节风格按类群自动分配：`scales` 给恐龙、爬行类、硬骨鱼；`shell` 给节肢动物、贝类、珊瑚、棘皮动物和披甲动物；其余用 `skin`（哺乳类、鸟类、两栖类、鲨鱼、鲸类等）。
+  - 3 m 及以上的 192 种另外生成特写模型，用 1024px 法线贴图；其余用 512px。
+  - `python3 tools/blender/assign_quality.py` 按 `species.json` 生成 `quality.json` 的设置和目标清单 `quality_targets.json`；手工调过的条目会保留。新增物种后重跑即可。
+  - `python3 tools/blender/batch_quality.py --jobs 6` 并行跑所有目标脚本，日志写到 `Build/quality-logs/`。单只 6–20 秒，全量约 20–30 分钟。
+  - 抽查确认重新构建不改变模型形状：三角面数和已提交的版本完全一致。
+- **在游戏外查看**：`blender --background --python tools/blender/export_preview.py -- <Model> [--hero]` 导出 `.usdz` 和 `.glb` 到 `Build/previews/`（不进 git）。`.usdz` 在 Finder 里选中按空格就能旋转查看。
 - **Unity 验证（2026-12-03，6000.5.10f1 批处理模式）**：C# 编译 0 错误；法线贴图按法线贴图导入；所有 LOD 和特写模型都带两套 UV 和切线，包围盒和地图模型一致；用真实着色器渲染，开法线贴图后能看到鳞片。帧率和 LOD 切换的实际观感还要在编辑器里实际玩一局确认。
 - **项目实际用的是 Built-in 渲染管线**（`GraphicsSettings` 和 `QualitySettings` 都没指定 URP 资源），所以 `MapFeature.shader` 里真正生效的是 Built-in 那个 SubShader（表面着色器）。法线贴图在两个 SubShader 里都加了；Built-in 那边的着色器目标从 3.0 提到了 3.5，因为切线空间需要更多插值器。
 - **仓库体积**：512px 的法线贴图每张约 0.4 MB，加上 LOD 和新增的 UV，全量大约增加 0.6–0.7 GB。全量生成前建议先启用 Git LFS。

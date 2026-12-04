@@ -1,0 +1,4052 @@
+[
+ {
+  "id": "dickinsonia_costata",
+  "model": "DickinsoniaCostata",
+  "script": "dickinsonia_costata.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "yorgia_waggoneri",
+  "model": "Yorgia",
+  "script": "yorgia_waggoneri.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "charnia_masoni",
+  "model": "Charnia",
+  "script": "charnia_masoni.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "anomalocaris",
+  "model": "Anomalocaris",
+  "script": "anomalocaris.py",
+  "sizeCm": 38
+ },
+ {
+  "id": "physalia_physalis",
+  "model": "PortugueseManOWar",
+  "script": "physalia_physalis.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "platypus",
+  "model": "Platypus",
+  "script": "platypus.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "wandering_albatross",
+  "model": "WanderingAlbatross",
+  "script": "wandering_albatross.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "giant_panda",
+  "model": "GiantPanda",
+  "script": "giant_panda.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "superb_lyrebird",
+  "model": "SuperbLyrebird",
+  "script": "superb_lyrebird.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "red_kangaroo",
+  "model": "Kangaroo",
+  "script": "kangaroo.py",
+  "sizeCm": 140
+ },
+ {
+  "id": "white_tailed_deer",
+  "model": "WhiteTailedDeer",
+  "script": "white_tailed_deer.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "lion",
+  "model": "Lion",
+  "script": "lion.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "olive_baboon",
+  "model": "OliveBaboon",
+  "script": "olive_baboon.py",
+  "sizeCm": 80
+ },
+ {
+  "id": "american_manatee",
+  "model": "AmericanManatee",
+  "script": "american_manatee.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "giant_otter",
+  "model": "GiantOtter",
+  "script": "giant_otter.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "mobula_alfredi",
+  "model": "MantaRay",
+  "script": "mobula_alfredi.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "mola_mola",
+  "model": "OceanSunfish",
+  "script": "mola_mola.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "ornate_butterflyfish",
+  "model": "OrnateButterflyfish",
+  "script": "ornate_butterflyfish.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "moorish_idol",
+  "model": "MoorishIdol",
+  "script": "moorish_idol.py",
+  "sizeCm": 22
+ },
+ {
+  "id": "quetzalcoatlus",
+  "model": "Quetzalcoatlus",
+  "script": "quetzalcoatlus.py",
+  "sizeCm": 1000
+ },
+ {
+  "id": "tyrannosaurus_rex",
+  "model": "TyrannosaurusRex",
+  "script": "tyrannosaurus_rex.py",
+  "sizeCm": 1230
+ },
+ {
+  "id": "table_coral",
+  "model": "TableCoral",
+  "script": "table_coral.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "brain_coral",
+  "model": "BrainCoral",
+  "script": "brain_coral.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "staghorn_coral",
+  "model": "StaghornCoral",
+  "script": "staghorn_coral.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "otodus_megalodon",
+  "model": "Megalodon",
+  "script": "otodus_megalodon.py",
+  "sizeCm": 1600
+ },
+ {
+  "id": "lumbricus_terrestris",
+  "model": "Earthworm",
+  "script": "lumbricus_terrestris.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "american_alligator",
+  "model": "AmericanAlligator",
+  "script": "american_alligator.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "green_iguana",
+  "model": "GreenIguana",
+  "script": "green_iguana.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "crotalus_mitchellii",
+  "model": "SpeckledRattlesnake",
+  "script": "crotalus_mitchellii.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "green_sea_turtle",
+  "model": "GreenSeaTurtle",
+  "script": "green_sea_turtle.py",
+  "sizeCm": 110
+ },
+ {
+  "id": "tedania_ignis",
+  "model": "FireSponge",
+  "script": "tedania_ignis.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "electrophorus_electricus",
+  "model": "ElectricEel",
+  "script": "electrophorus_electricus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "meganeura_monyi",
+  "model": "Meganeura",
+  "script": "meganeura_monyi.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "california_condor",
+  "model": "CaliforniaCondor",
+  "script": "california_condor.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "cane_toad",
+  "model": "CaneToad",
+  "script": "cane_toad.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "delphinus_delphis",
+  "model": "CommonDolphin",
+  "script": "delphinus_delphis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "equus_quagga",
+  "model": "PlainsZebra",
+  "script": "equus_quagga.py",
+  "sizeCm": 240
+ },
+ {
+  "id": "african_elephant",
+  "model": "AfricanElephant",
+  "script": "loxodonta_africana.py",
+  "sizeCm": 650
+ },
+ {
+  "id": "woolly_mammoth",
+  "model": "WoollyMammoth",
+  "script": "mammuthus_primigenius.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "brachiosaurus",
+  "model": "Brachiosaurus",
+  "script": "brachiosaurus_altithorax.py",
+  "sizeCm": 2200
+ },
+ {
+  "id": "spinosaurus_aegyptiacus",
+  "model": "Spinosaurus",
+  "script": "spinosaurus_aegyptiacus.py",
+  "sizeCm": 1400
+ },
+ {
+  "id": "triceratops_horridus",
+  "model": "Triceratops",
+  "script": "triceratops_horridus.py",
+  "sizeCm": 850
+ },
+ {
+  "id": "ankylosaurus_magniventris",
+  "model": "Ankylosaurus",
+  "script": "ankylosaurus_magniventris.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "pan_troglodytes",
+  "model": "Chimpanzee",
+  "script": "pan_troglodytes.py",
+  "sizeCm": 85
+ },
+ {
+  "id": "haliaeetus_leucocephalus",
+  "model": "BaldEagle",
+  "script": "haliaeetus_leucocephalus.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "cheilopogon_pinnatibarbatus",
+  "model": "FlyingFish",
+  "script": "cheilopogon_pinnatibarbatus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "red_king_crab",
+  "model": "RedKingCrab",
+  "script": "paralithodes_camtschaticus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "maasai_giraffe",
+  "model": "MaasaiGiraffe",
+  "script": "giraffa_tippelskirchi.py",
+  "sizeCm": 420
+ },
+ {
+  "id": "anthopleura_sola",
+  "model": "SunburstAnemone",
+  "script": "anthopleura_sola.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "lissachatina_fulica",
+  "model": "GiantAfricanSnail",
+  "script": "lissachatina_fulica.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "western_rock_lobster",
+  "model": "WesternRockLobster",
+  "script": "panulirus_cygnus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "jaguar",
+  "model": "Jaguar",
+  "script": "panthera_onca.py",
+  "sizeCm": 185
+ },
+ {
+  "id": "brown_rat",
+  "model": "BrownRat",
+  "script": "rattus_norvegicus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "metallura_tyrianthina",
+  "model": "TyrianMetaltail",
+  "script": "metallura_tyrianthina.py",
+  "sizeCm": 11
+ },
+ {
+  "id": "ara_macao",
+  "model": "ScarletMacaw",
+  "script": "ara_macao.py",
+  "sizeCm": 85
+ },
+ {
+  "id": "dunkleosteus_terrelli",
+  "model": "Dunkleosteus",
+  "script": "dunkleosteus_terrelli.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "ichthyostega",
+  "model": "Ichthyostega",
+  "script": "ichthyostega_stensioei.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "jaekelopterus_rhenaniae",
+  "model": "Jaekelopterus",
+  "script": "jaekelopterus_rhenaniae.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "tiktaalik_roseae",
+  "model": "Tiktaalik",
+  "script": "tiktaalik_roseae.py",
+  "sizeCm": 275
+ },
+ {
+  "id": "arthropleura_armata",
+  "model": "ArthropleuraArmata",
+  "script": "arthropleura_armata.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "arthropleura_cristata",
+  "model": "ArthropleuraCristata",
+  "script": "arthropleura_cristata.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "hylonomus_lyelli",
+  "model": "Hylonomus",
+  "script": "hylonomus_lyelli.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "pulmonoscorpius_kirktonensis",
+  "model": "Pulmonoscorpius",
+  "script": "pulmonoscorpius_kirktonensis.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "dimetrodon_grandis",
+  "model": "Dimetrodon",
+  "script": "dimetrodon_grandis.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "dimetrodon_borealis",
+  "model": "DimetrodonBorealis",
+  "script": "dimetrodon_borealis.py",
+  "sizeCm": 185
+ },
+ {
+  "id": "estemmenosuchus_uralensis",
+  "model": "Estemmenosuchus",
+  "script": "estemmenosuchus_uralensis.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "estemmenosuchus_mirabilis",
+  "model": "EstemmenosuchusMirabilis",
+  "script": "estemmenosuchus_mirabilis.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "anteosaurus_magnificus",
+  "model": "Anteosaurus",
+  "script": "anteosaurus_magnificus.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "inostrancevia_alexandri",
+  "model": "Inostrancevia",
+  "script": "inostrancevia_alexandri.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "inostrancevia_latifrons",
+  "model": "InostranceviaLatifrons",
+  "script": "inostrancevia_latifrons.py",
+  "sizeCm": 390
+ },
+ {
+  "id": "lystrosaurus_murrayi",
+  "model": "Lystrosaurus",
+  "script": "lystrosaurus_murrayi.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "chamaeleo_calyptratus",
+  "model": "VeiledChameleon",
+  "script": "chamaeleo_calyptratus.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "varanus_komodoensis",
+  "model": "KomodoDragon",
+  "script": "varanus_komodoensis.py",
+  "sizeCm": 280
+ },
+ {
+  "id": "myocastor_coypus",
+  "model": "Coypu",
+  "script": "myocastor_coypus.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "eoraptor_lunensis",
+  "model": "Eoraptor",
+  "script": "eoraptor_lunensis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "lagerpeton_chanarensis",
+  "model": "Lagerpeton",
+  "script": "lagerpeton_chanarensis.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "megachirella_wachtleri",
+  "model": "Megachirella",
+  "script": "megachirella_wachtleri.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "shonisaurus_popularis",
+  "model": "ShonisaurusPopularis",
+  "script": "shonisaurus_popularis.py",
+  "sizeCm": 1500
+ },
+ {
+  "id": "shonisaurus_sikanniensis",
+  "model": "ShonisaurusSikanniensis",
+  "script": "shonisaurus_sikanniensis.py",
+  "sizeCm": 2100
+ },
+ {
+  "id": "cynognathus_crateronotus",
+  "model": "Cynognathus",
+  "script": "cynognathus_crateronotus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "eudimorphodon_ranzii",
+  "model": "Eudimorphodon",
+  "script": "eudimorphodon_ranzii.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "postosuchus_kirkpatricki",
+  "model": "Postosuchus",
+  "script": "postosuchus_kirkpatricki.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "archaeopteryx_lithographica",
+  "model": "Archaeopteryx",
+  "script": "archaeopteryx_lithographica.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "pterodactylus_antiquus",
+  "model": "Pterodactylus",
+  "script": "pterodactylus_antiquus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "plesiosaurus_dolichodeirus",
+  "model": "Plesiosaurus",
+  "script": "plesiosaurus_dolichodeirus.py",
+  "sizeCm": 330
+ },
+ {
+  "id": "liopleurodon_ferox",
+  "model": "Liopleurodon",
+  "script": "liopleurodon_ferox.py",
+  "sizeCm": 650
+ },
+ {
+  "id": "ophthalmosaurus_icenicus",
+  "model": "Ophthalmosaurus",
+  "script": "ophthalmosaurus_icenicus.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "sinodelphys_szalayi",
+  "model": "Sinodelphys",
+  "script": "sinodelphys_szalayi.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "taenia_solium",
+  "model": "PorkTapeworm",
+  "script": "taenia_solium.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "taenia_saginata",
+  "model": "BeefTapeworm",
+  "script": "taenia_saginata.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "spirometra_mansoni",
+  "model": "Spirometra",
+  "script": "spirometra_mansoni.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "haliotis_discus",
+  "model": "JapaneseAbalone",
+  "script": "haliotis_discus.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "haliotis_midae",
+  "model": "PerlemoenAbalone",
+  "script": "haliotis_midae.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "tridacna_gigas",
+  "model": "GiantClam",
+  "script": "tridacna_gigas.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "tridacna_maxima",
+  "model": "SmallGiantClam",
+  "script": "tridacna_maxima.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "tridacna_tevoroa",
+  "model": "DevilClam",
+  "script": "tridacna_tevoroa.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "tridacna_crocea",
+  "model": "CrocusClam",
+  "script": "tridacna_crocea.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "eogyrinus_attheyi",
+  "model": "Eogyrinus",
+  "script": "eogyrinus_attheyi.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "palaeorhincodon_wardi",
+  "model": "Palaeorhincodon",
+  "script": "palaeorhincodon_wardi.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "rangea_schneiderhoehni",
+  "model": "Rangea",
+  "script": "rangea_schneiderhoehni.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "swartpuntia_germsi",
+  "model": "Swartpuntia",
+  "script": "swartpuntia_germsi.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "moorowipora_chamberensis",
+  "model": "Moorowipora",
+  "script": "moorowipora_chamberensis.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "hazelia_palmata",
+  "model": "HazeliaPalmata",
+  "script": "hazelia_palmata.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "halysites_catenularia",
+  "model": "HalysitesCatenularia",
+  "script": "halysites_catenularia.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "favosites_gothlandicus",
+  "model": "Favosites",
+  "script": "favosites_gothlandicus.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "isotelus_maximus",
+  "model": "IsotelusMaximus",
+  "script": "isotelus_maximus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "isotelus_rex",
+  "model": "IsotelusRex",
+  "script": "isotelus_rex.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "isotelus_gigas",
+  "model": "IsotelusGigas",
+  "script": "isotelus_gigas.py",
+  "sizeCm": 22
+ },
+ {
+  "id": "eschrichtius_robustus",
+  "model": "GreyWhale",
+  "script": "eschrichtius_robustus.py",
+  "sizeCm": 1400
+ },
+ {
+  "id": "smilodon_populator",
+  "model": "SmilodonPopulator",
+  "script": "smilodon_populator.py",
+  "sizeCm": 210
+ },
+ {
+  "id": "smilodon_gracilis",
+  "model": "SmilodonGracilis",
+  "script": "smilodon_gracilis.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "machairodus_aphanistus",
+  "model": "MachairodusAphanistus",
+  "script": "machairodus_aphanistus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "megatherium_americanum",
+  "model": "MegatheriumAmericanum",
+  "script": "megatherium_americanum.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "megatherium_tarijense",
+  "model": "MegatheriumTarijense",
+  "script": "megatherium_tarijense.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "bradypus_tridactylus",
+  "model": "ThreeToedSloth",
+  "script": "bradypus_tridactylus.py",
+  "sizeCm": 55
+ },
+ {
+  "id": "choloepus_didactylus",
+  "model": "TwoToedSloth",
+  "script": "choloepus_didactylus.py",
+  "sizeCm": 65
+ },
+ {
+  "id": "guiyu_oneiros",
+  "model": "Guiyu",
+  "script": "guiyu_oneiros.py",
+  "sizeCm": 33
+ },
+ {
+  "id": "psarolepis_romeri",
+  "model": "Psarolepis",
+  "script": "psarolepis_romeri.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "tungsenia_paradoxa",
+  "model": "Tungsenia",
+  "script": "tungsenia_paradoxa.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "leedsichthys_problematicus",
+  "model": "Leedsichthys",
+  "script": "leedsichthys_problematicus.py",
+  "sizeCm": 1200
+ },
+ {
+  "id": "rhinconichthys_taylori",
+  "model": "Rhinconichthys",
+  "script": "rhinconichthys_taylori.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "bransonella_tridentata",
+  "model": "Bransonella",
+  "script": "bransonella_tridentata.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "pteridinium_simplex",
+  "model": "Pteridinium",
+  "script": "pteridinium_simplex.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "fractofusus_misrai",
+  "model": "Fractofusus",
+  "script": "fractofusus_misrai.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "funisia_dorothea",
+  "model": "Funisia",
+  "script": "funisia_dorothea.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "arborea_arborea",
+  "model": "Arborea",
+  "script": "arborea_arborea.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "sidneyia_inexpectans",
+  "model": "Sidneyia",
+  "script": "sidneyia_inexpectans.py",
+  "sizeCm": 13
+ },
+ {
+  "id": "amplectobelua_symbrachiata",
+  "model": "Amplectobelua",
+  "script": "amplectobelua_symbrachiata.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "kerygmachela_kierkegaardi",
+  "model": "Kerygmachela",
+  "script": "kerygmachela_kierkegaardi.py",
+  "sizeCm": 17
+ },
+ {
+  "id": "megalograptus_ohioensis",
+  "model": "MegalograptusOhioensis",
+  "script": "megalograptus_ohioensis.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "pentecopterus_decorahensis",
+  "model": "PentecopterusDecorahensis",
+  "script": "pentecopterus_decorahensis.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "aegirocassis_benmoulai",
+  "model": "AegirocassisBenmoulai",
+  "script": "aegirocassis_benmoulai.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "sacabambaspis_janvieri",
+  "model": "SacabambaspisJanvieri",
+  "script": "sacabambaspis_janvieri.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "arandaspis_prionotolepis",
+  "model": "ArandaspisPrionotolepis",
+  "script": "arandaspis_prionotolepis.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "astraspis_desiderata",
+  "model": "AstraspisDesiderata",
+  "script": "astraspis_desiderata.py",
+  "sizeCm": 14
+ },
+ {
+  "id": "promissum_pulchrum",
+  "model": "PromissumPulchrum",
+  "script": "promissum_pulchrum.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "iocrinus_subcrassus",
+  "model": "IocrinusSubcrassus",
+  "script": "iocrinus_subcrassus.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "eurypterus_remipes",
+  "model": "EurypterusRemipes",
+  "script": "eurypterus_remipes.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "acutiramus_macrophthalmus",
+  "model": "AcutiramusMacrophthalmus",
+  "script": "acutiramus_macrophthalmus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "slimonia_acuminata",
+  "model": "SlimoniaAcuminata",
+  "script": "slimonia_acuminata.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "mixopterus_kiaeri",
+  "model": "MixopterusKiaeri",
+  "script": "mixopterus_kiaeri.py",
+  "sizeCm": 75
+ },
+ {
+  "id": "jamoytius_kerwoodi",
+  "model": "JamoytiusKerwoodi",
+  "script": "jamoytius_kerwoodi.py",
+  "sizeCm": 17
+ },
+ {
+  "id": "loganellia_scotica",
+  "model": "LoganelliaScotica",
+  "script": "loganellia_scotica.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "entelognathus_primordialis",
+  "model": "EntelognathusPrimordialis",
+  "script": "entelognathus_primordialis.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "qilinyu_rostrata",
+  "model": "QilinyuRostrata",
+  "script": "qilinyu_rostrata.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "megamastax_amblyodus",
+  "model": "MegamastaxAmblyodus",
+  "script": "megamastax_amblyodus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "crotalocrinites_rugosus",
+  "model": "CrotalocrinitesRugosus",
+  "script": "crotalocrinites_rugosus.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "eusthenopteron_foordi",
+  "model": "Eusthenopteron",
+  "script": "eusthenopteron_foordi.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "panderichthys_rhombolepis",
+  "model": "Panderichthys",
+  "script": "panderichthys_rhombolepis.py",
+  "sizeCm": 110
+ },
+ {
+  "id": "hyneria_lindae",
+  "model": "Hyneria",
+  "script": "hyneria_lindae.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "holoptychius_nobilissimus",
+  "model": "Holoptychius",
+  "script": "holoptychius_nobilissimus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "cheirolepis_trailli",
+  "model": "Cheirolepis",
+  "script": "cheirolepis_trailli.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "dipterus_valenciennesi",
+  "model": "Dipterus",
+  "script": "dipterus_valenciennesi.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "cladoselache_fyleri",
+  "model": "Cladoselache",
+  "script": "cladoselache_fyleri.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "coccosteus_cuspidatus",
+  "model": "Coccosteus",
+  "script": "coccosteus_cuspidatus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "materpiscis_attenboroughi",
+  "model": "Materpiscis",
+  "script": "materpiscis_attenboroughi.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "bothriolepis_canadensis",
+  "model": "Bothriolepis",
+  "script": "bothriolepis_canadensis.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "pteraspis_rostrata",
+  "model": "Pteraspis",
+  "script": "pteraspis_rostrata.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "drepanaspis_gemuendenensis",
+  "model": "Drepanaspis",
+  "script": "drepanaspis_gemuendenensis.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "cephalaspis_lyelli",
+  "model": "Cephalaspis",
+  "script": "cephalaspis_lyelli.py",
+  "sizeCm": 22
+ },
+ {
+  "id": "gemuendina_stuertzi",
+  "model": "Gemuendina",
+  "script": "gemuendina_stuertzi.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "acanthostega_gunnari",
+  "model": "Acanthostega",
+  "script": "acanthostega_gunnari.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "petrolacosaurus_kansensis",
+  "model": "Petrolacosaurus",
+  "script": "petrolacosaurus_kansensis.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "archaeothyris_florensis",
+  "model": "Archaeothyris",
+  "script": "archaeothyris_florensis.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "westlothiana_lizziae",
+  "model": "Westlothiana",
+  "script": "westlothiana_lizziae.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "crassigyrinus_scoticus",
+  "model": "Crassigyrinus",
+  "script": "crassigyrinus_scoticus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "pederpes_finneyae",
+  "model": "Pederpes",
+  "script": "pederpes_finneyae.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "proterogyrinus_scheelei",
+  "model": "Proterogyrinus",
+  "script": "proterogyrinus_scheelei.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "amphibamus_grandiceps",
+  "model": "Amphibamus",
+  "script": "amphibamus_grandiceps.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "akmonistion_zangerli",
+  "model": "Akmonistion",
+  "script": "akmonistion_zangerli.py",
+  "sizeCm": 65
+ },
+ {
+  "id": "falcatus_falcatus",
+  "model": "Falcatus",
+  "script": "falcatus_falcatus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "edestus_heinrichi",
+  "model": "Edestus",
+  "script": "edestus_heinrichi.py",
+  "sizeCm": 670
+ },
+ {
+  "id": "echinochimaera_meltoni",
+  "model": "Echinochimaera",
+  "script": "echinochimaera_meltoni.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "rhizodus_hibberti",
+  "model": "Rhizodus",
+  "script": "rhizodus_hibberti.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "megarachne_servinei",
+  "model": "Megarachne",
+  "script": "megarachne_servinei.py",
+  "sizeCm": 54
+ },
+ {
+  "id": "mazothairos_enormis",
+  "model": "Mazothairos",
+  "script": "mazothairos_enormis.py",
+  "sizeCm": 55
+ },
+ {
+  "id": "stenodictya_lobata",
+  "model": "Stenodictya",
+  "script": "stenodictya_lobata.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "tullimonstrum_gregarium",
+  "model": "Tullimonstrum",
+  "script": "tullimonstrum_gregarium.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "edaphosaurus_pogonias",
+  "model": "Edaphosaurus",
+  "script": "edaphosaurus_pogonias.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "cotylorhynchus_romeri",
+  "model": "Cotylorhynchus",
+  "script": "cotylorhynchus_romeri.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "ophiacodon_retroversus",
+  "model": "Ophiacodon",
+  "script": "ophiacodon_retroversus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "varanops_brevirostris",
+  "model": "Varanops",
+  "script": "varanops_brevirostris.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "seymouria_baylorensis",
+  "model": "Seymouria",
+  "script": "seymouria_baylorensis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "scutosaurus_karpinskii",
+  "model": "Scutosaurus",
+  "script": "scutosaurus_karpinskii.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "eryops_megacephalus",
+  "model": "Eryops",
+  "script": "eryops_megacephalus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "diplocaulus_magnicornis",
+  "model": "Diplocaulus",
+  "script": "diplocaulus_magnicornis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "moschops_capensis",
+  "model": "Moschops",
+  "script": "moschops_capensis.py",
+  "sizeCm": 270
+ },
+ {
+  "id": "diictodon_feliceps",
+  "model": "Diictodon",
+  "script": "diictodon_feliceps.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "gorgonops_torvus",
+  "model": "Gorgonops",
+  "script": "gorgonops_torvus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "mesosaurus_tenuidens",
+  "model": "Mesosaurus",
+  "script": "mesosaurus_tenuidens.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "helicoprion_bessonovi",
+  "model": "Helicoprion",
+  "script": "helicoprion_bessonovi.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "meganeuropsis_permiana",
+  "model": "Meganeuropsis",
+  "script": "meganeuropsis_permiana.py",
+  "sizeCm": 71
+ },
+ {
+  "id": "coelophysis_bauri",
+  "model": "Coelophysis",
+  "script": "coelophysis_bauri.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "herrerasaurus_ischigualastensis",
+  "model": "Herrerasaurus",
+  "script": "herrerasaurus_ischigualastensis.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "plateosaurus_engelhardti",
+  "model": "Plateosaurus",
+  "script": "plateosaurus_engelhardti.py",
+  "sizeCm": 800
+ },
+ {
+  "id": "effigia_okeeffeae",
+  "model": "Effigia",
+  "script": "effigia_okeeffeae.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "saurosuchus_galilei",
+  "model": "Saurosuchus",
+  "script": "saurosuchus_galilei.py",
+  "sizeCm": 650
+ },
+ {
+  "id": "desmatosuchus_spurensis",
+  "model": "Desmatosuchus",
+  "script": "desmatosuchus_spurensis.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "hyperodapedon_gordoni",
+  "model": "Hyperodapedon",
+  "script": "hyperodapedon_gordoni.py",
+  "sizeCm": 130
+ },
+ {
+  "id": "placerias_hesternus",
+  "model": "Placerias",
+  "script": "placerias_hesternus.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "thrinaxodon_liorhinus",
+  "model": "Thrinaxodon",
+  "script": "thrinaxodon_liorhinus.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "proganochelys_quenstedti",
+  "model": "Proganochelys",
+  "script": "proganochelys_quenstedti.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "longisquama_insignis",
+  "model": "Longisquama",
+  "script": "longisquama_insignis.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "tanystropheus_hydroides",
+  "model": "Tanystropheus",
+  "script": "tanystropheus_hydroides.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "nothosaurus_mirabilis",
+  "model": "Nothosaurus",
+  "script": "nothosaurus_mirabilis.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "placodus_gigas",
+  "model": "Placodus",
+  "script": "placodus_gigas.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "henodus_chelyops",
+  "model": "Henodus",
+  "script": "henodus_chelyops.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "atopodentatus_unicus",
+  "model": "Atopodentatus",
+  "script": "atopodentatus_unicus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "mastodonsaurus_giganteus",
+  "model": "Mastodonsaurus",
+  "script": "mastodonsaurus_giganteus.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "metoposaurus_krasiejowensis",
+  "model": "Metoposaurus",
+  "script": "metoposaurus_krasiejowensis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "mixosaurus_cornalianus",
+  "model": "Mixosaurus",
+  "script": "mixosaurus_cornalianus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "cymbospondylus_youngorum",
+  "model": "Cymbospondylus",
+  "script": "cymbospondylus_youngorum.py",
+  "sizeCm": 1700
+ },
+ {
+  "id": "allosaurus_fragilis",
+  "model": "Allosaurus",
+  "script": "allosaurus_fragilis.py",
+  "sizeCm": 850
+ },
+ {
+  "id": "ceratosaurus_nasicornis",
+  "model": "Ceratosaurus",
+  "script": "ceratosaurus_nasicornis.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "dilophosaurus_wetherilli",
+  "model": "Dilophosaurus",
+  "script": "dilophosaurus_wetherilli.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "compsognathus_longipes",
+  "model": "Compsognathus",
+  "script": "compsognathus_longipes.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "guanlong_wucaii",
+  "model": "Guanlong",
+  "script": "guanlong_wucaii.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "stegosaurus_stenops",
+  "model": "Stegosaurus",
+  "script": "stegosaurus_stenops.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "kentrosaurus_aethiopicus",
+  "model": "Kentrosaurus",
+  "script": "kentrosaurus_aethiopicus.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "scelidosaurus_harrisonii",
+  "model": "Scelidosaurus",
+  "script": "scelidosaurus_harrisonii.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "lesothosaurus_diagnosticus",
+  "model": "Lesothosaurus",
+  "script": "lesothosaurus_diagnosticus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "diplodocus_carnegii",
+  "model": "Diplodocus",
+  "script": "diplodocus_carnegii.py",
+  "sizeCm": 2500
+ },
+ {
+  "id": "mamenchisaurus_hochuanensis",
+  "model": "Mamenchisaurus",
+  "script": "mamenchisaurus_hochuanensis.py",
+  "sizeCm": 2200
+ },
+ {
+  "id": "anchiornis_huxleyi",
+  "model": "Anchiornis",
+  "script": "anchiornis_huxleyi.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "rhamphorhynchus_muensteri",
+  "model": "Rhamphorhynchus",
+  "script": "rhamphorhynchus_muensteri.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "dimorphodon_macronyx",
+  "model": "Dimorphodon",
+  "script": "dimorphodon_macronyx.py",
+  "sizeCm": 145
+ },
+ {
+  "id": "castorocauda_lutrasimilis",
+  "model": "Castorocauda",
+  "script": "castorocauda_lutrasimilis.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "cryptoclidus_eurymerus",
+  "model": "Cryptoclidus",
+  "script": "cryptoclidus_eurymerus.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "metriorhynchus_superciliosus",
+  "model": "Metriorhynchus",
+  "script": "metriorhynchus_superciliosus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "dakosaurus_maximus",
+  "model": "Dakosaurus",
+  "script": "dakosaurus_maximus.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "hybodus_hauffianus",
+  "model": "Hybodus",
+  "script": "hybodus_hauffianus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "lepidotes_gigas",
+  "model": "Lepidotes",
+  "script": "lepidotes_gigas.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "pentacrinites_fossilis",
+  "model": "Pentacrinites",
+  "script": "pentacrinites_fossilis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "mesolimulus_walchi",
+  "model": "Mesolimulus",
+  "script": "mesolimulus_walchi.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "aeger_tipularius",
+  "model": "Aeger",
+  "script": "aeger_tipularius.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "kalligramma_haeckeli",
+  "model": "Kalligramma",
+  "script": "kalligramma_haeckeli.py",
+  "sizeCm": 24
+ },
+ {
+  "id": "velociraptor_mongoliensis",
+  "model": "Velociraptor",
+  "script": "velociraptor_mongoliensis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "deinonychus_antirrhopus",
+  "model": "Deinonychus",
+  "script": "deinonychus_antirrhopus.py",
+  "sizeCm": 340
+ },
+ {
+  "id": "iguanodon_bernissartensis",
+  "model": "Iguanodon",
+  "script": "iguanodon_bernissartensis.py",
+  "sizeCm": 1000
+ },
+ {
+  "id": "parasaurolophus_walkeri",
+  "model": "Parasaurolophus",
+  "script": "parasaurolophus_walkeri.py",
+  "sizeCm": 950
+ },
+ {
+  "id": "edmontosaurus_regalis",
+  "model": "Edmontosaurus",
+  "script": "edmontosaurus_regalis.py",
+  "sizeCm": 1100
+ },
+ {
+  "id": "pachycephalosaurus_wyomingensis",
+  "model": "Pachycephalosaurus",
+  "script": "pachycephalosaurus_wyomingensis.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "argentinosaurus_huinculensis",
+  "model": "Argentinosaurus",
+  "script": "argentinosaurus_huinculensis.py",
+  "sizeCm": 3200
+ },
+ {
+  "id": "carnotaurus_sastrei",
+  "model": "Carnotaurus",
+  "script": "carnotaurus_sastrei.py",
+  "sizeCm": 780
+ },
+ {
+  "id": "giganotosaurus_carolinii",
+  "model": "Giganotosaurus",
+  "script": "giganotosaurus_carolinii.py",
+  "sizeCm": 1250
+ },
+ {
+  "id": "microraptor_gui",
+  "model": "Microraptor",
+  "script": "microraptor_gui.py",
+  "sizeCm": 80
+ },
+ {
+  "id": "sinosauropteryx_prima",
+  "model": "Sinosauropteryx",
+  "script": "sinosauropteryx_prima.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "psittacosaurus_mongoliensis",
+  "model": "Psittacosaurus",
+  "script": "psittacosaurus_mongoliensis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "protoceratops_andrewsi",
+  "model": "Protoceratops",
+  "script": "protoceratops_andrewsi.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "therizinosaurus_cheloniformis",
+  "model": "Therizinosaurus",
+  "script": "therizinosaurus_cheloniformis.py",
+  "sizeCm": 950
+ },
+ {
+  "id": "citipati_osmolskae",
+  "model": "Citipati",
+  "script": "citipati_osmolskae.py",
+  "sizeCm": 290
+ },
+ {
+  "id": "pteranodon_longiceps",
+  "model": "Pteranodon",
+  "script": "pteranodon_longiceps.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "tropeognathus_mesembrinus",
+  "model": "Tropeognathus",
+  "script": "tropeognathus_mesembrinus.py",
+  "sizeCm": 820
+ },
+ {
+  "id": "elasmosaurus_platyurus",
+  "model": "Elasmosaurus",
+  "script": "elasmosaurus_platyurus.py",
+  "sizeCm": 1030
+ },
+ {
+  "id": "mosasaurus_hoffmannii",
+  "model": "Mosasaurus",
+  "script": "mosasaurus_hoffmannii.py",
+  "sizeCm": 1200
+ },
+ {
+  "id": "tylosaurus_proriger",
+  "model": "Tylosaurus",
+  "script": "tylosaurus_proriger.py",
+  "sizeCm": 1300
+ },
+ {
+  "id": "kronosaurus_queenslandicus",
+  "model": "Kronosaurus",
+  "script": "kronosaurus_queenslandicus.py",
+  "sizeCm": 1000
+ },
+ {
+  "id": "archelon_ischyros",
+  "model": "Archelon",
+  "script": "archelon_ischyros.py",
+  "sizeCm": 460
+ },
+ {
+  "id": "xiphactinus_audax",
+  "model": "Xiphactinus",
+  "script": "xiphactinus_audax.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "cretoxyrhina_mantelli",
+  "model": "Cretoxyrhina",
+  "script": "cretoxyrhina_mantelli.py",
+  "sizeCm": 750
+ },
+ {
+  "id": "deinosuchus_riograndensis",
+  "model": "Deinosuchus",
+  "script": "deinosuchus_riograndensis.py",
+  "sizeCm": 1000
+ },
+ {
+  "id": "sarcosuchus_imperator",
+  "model": "Sarcosuchus",
+  "script": "sarcosuchus_imperator.py",
+  "sizeCm": 940
+ },
+ {
+  "id": "hesperornis_regalis",
+  "model": "Hesperornis",
+  "script": "hesperornis_regalis.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "confuciusornis_sanctus",
+  "model": "Confuciusornis",
+  "script": "confuciusornis_sanctus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "repenomamus_giganticus",
+  "model": "Repenomamus",
+  "script": "repenomamus_giganticus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "eohippus_angustidens",
+  "model": "EohippusAngustidens",
+  "script": "eohippus_angustidens.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "mesohippus_bairdi",
+  "model": "MesohippusBairdi",
+  "script": "mesohippus_bairdi.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "uintatherium_anceps",
+  "model": "UintatheriumAnceps",
+  "script": "uintatherium_anceps.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "phenacodus_primaevus",
+  "model": "PhenacodusPrimaevus",
+  "script": "phenacodus_primaevus.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "coryphodon_eocaenus",
+  "model": "CoryphodonEocaenus",
+  "script": "coryphodon_eocaenus.py",
+  "sizeCm": 225
+ },
+ {
+  "id": "barylambda_faberi",
+  "model": "BarylambdaFaberi",
+  "script": "barylambda_faberi.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "andrewsarchus_mongoliensis",
+  "model": "AndrewsarchusMongoliensis",
+  "script": "andrewsarchus_mongoliensis.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "paraceratherium_transouralicum",
+  "model": "ParaceratheriumTransouralicum",
+  "script": "paraceratherium_transouralicum.py",
+  "sizeCm": 750
+ },
+ {
+  "id": "arsinoitherium_zitteli",
+  "model": "ArsinoitheriumZitteli",
+  "script": "arsinoitherium_zitteli.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "moeritherium_lyonsi",
+  "model": "MoeritheriumLyonsi",
+  "script": "moeritherium_lyonsi.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "hyaenodon_horridus",
+  "model": "HyaenodonHorridus",
+  "script": "hyaenodon_horridus.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "archaeotherium_mortoni",
+  "model": "ArchaeotheriumMortoni",
+  "script": "archaeotherium_mortoni.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "megacerops_coloradensis",
+  "model": "MegaceropsColoradensis",
+  "script": "megacerops_coloradensis.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "indohyus_indirae",
+  "model": "IndohyusIndirae",
+  "script": "indohyus_indirae.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "pakicetus_attocki",
+  "model": "PakicetusAttocki",
+  "script": "pakicetus_attocki.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "ambulocetus_natans",
+  "model": "AmbulocetusNatans",
+  "script": "ambulocetus_natans.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "rodhocetus_kasranii",
+  "model": "RodhocetusKasranii",
+  "script": "rodhocetus_kasranii.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "basilosaurus_cetoides",
+  "model": "BasilosaurusCetoides",
+  "script": "basilosaurus_cetoides.py",
+  "sizeCm": 1700
+ },
+ {
+  "id": "dorudon_atrox",
+  "model": "DorudonAtrox",
+  "script": "dorudon_atrox.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "titanoboa_cerrejonensis",
+  "model": "TitanoboaCerrejonensis",
+  "script": "titanoboa_cerrejonensis.py",
+  "sizeCm": 1300
+ },
+ {
+  "id": "gigantophis_garstini",
+  "model": "GigantophisGarstini",
+  "script": "gigantophis_garstini.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "najash_rionegrina",
+  "model": "NajashRionegrina",
+  "script": "najash_rionegrina.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "gastornis_giganteus",
+  "model": "GastornisGiganteus",
+  "script": "gastornis_giganteus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "presbyornis_pervetus",
+  "model": "PresbyornisPervetus",
+  "script": "presbyornis_pervetus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "kumimanu_biceae",
+  "model": "KumimanuBiceae",
+  "script": "kumimanu_biceae.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "icaronycteris_index",
+  "model": "IcaronycterisIndex",
+  "script": "icaronycteris_index.py",
+  "sizeCm": 14
+ },
+ {
+  "id": "knightia_eocaena",
+  "model": "KnightiaEocaena",
+  "script": "knightia_eocaena.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "leptolepis_coryphaenoides",
+  "model": "Leptolepis",
+  "script": "leptolepis_coryphaenoides.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "leptictidium_nasutum",
+  "model": "LeptictidiumNasutum",
+  "script": "leptictidium_nasutum.py",
+  "sizeCm": 75
+ },
+ {
+  "id": "protungulatum_donnae",
+  "model": "Protungulatum",
+  "script": "protungulatum_donnae.py",
+  "sizeCm": 28
+ },
+ {
+  "id": "darwinius_masillae",
+  "model": "DarwiniusMasillae",
+  "script": "darwinius_masillae.py",
+  "sizeCm": 58
+ },
+ {
+  "id": "aegyptopithecus_zeuxis",
+  "model": "AegyptopithecusZeuxis",
+  "script": "aegyptopithecus_zeuxis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "plesiadapis_tricuspidens",
+  "model": "PlesiadapisTricuspidens",
+  "script": "plesiadapis_tricuspidens.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "purgatorius_unio",
+  "model": "Purgatorius",
+  "script": "purgatorius_unio.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "hoplophoneus_primaevus",
+  "model": "HoplophoneusPrimaevus",
+  "script": "hoplophoneus_primaevus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "miacis_parvivorus",
+  "model": "MiacisParvivorus",
+  "script": "miacis_parvivorus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "daeodon_shoshonensis",
+  "model": "DaeodonShoshonensis",
+  "script": "daeodon_shoshonensis.py",
+  "sizeCm": 360
+ },
+ {
+  "id": "deinotherium_giganteum",
+  "model": "DeinotheriumGiganteum",
+  "script": "deinotherium_giganteum.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "platybelodon_grangeri",
+  "model": "PlatybelodonGrangeri",
+  "script": "platybelodon_grangeri.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "gomphotherium_angustidens",
+  "model": "GomphotheriumAngustidens",
+  "script": "gomphotherium_angustidens.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "chalicotherium_grande",
+  "model": "ChalicotheriumGrande",
+  "script": "chalicotherium_grande.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "hipparion_mediterraneum",
+  "model": "HipparionMediterraneum",
+  "script": "hipparion_mediterraneum.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "merychippus_insignis",
+  "model": "MerychippusInsignis",
+  "script": "merychippus_insignis.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "teleoceras_major",
+  "model": "TeleocerasMajor",
+  "script": "teleoceras_major.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "aepycamelus_giraffinus",
+  "model": "AepycamelusGiraffinus",
+  "script": "aepycamelus_giraffinus.py",
+  "sizeCm": 330
+ },
+ {
+  "id": "amphicyon_ingens",
+  "model": "AmphicyonIngens",
+  "script": "amphicyon_ingens.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "sivapithecus_indicus",
+  "model": "SivapithecusIndicus",
+  "script": "sivapithecus_indicus.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "australopithecus_afarensis",
+  "model": "AustralopithecusAfarensis",
+  "script": "australopithecus_afarensis.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "ardipithecus_ramidus",
+  "model": "ArdipithecusRamidus",
+  "script": "ardipithecus_ramidus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "sivatherium_giganteum",
+  "model": "SivatheriumGiganteum",
+  "script": "sivatherium_giganteum.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "samotherium_boissieri",
+  "model": "SamotheriumBoissieri",
+  "script": "samotherium_boissieri.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "thylacosmilus_atrox",
+  "model": "ThylacosmilusAtrox",
+  "script": "thylacosmilus_atrox.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "phorusrhacos_longissimus",
+  "model": "PhorusrhacosLongissimus",
+  "script": "phorusrhacos_longissimus.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "kelenken_guillermoi",
+  "model": "KelenkenGuillermoi",
+  "script": "kelenken_guillermoi.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "argentavis_magnificens",
+  "model": "ArgentavisMagnificens",
+  "script": "argentavis_magnificens.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "pelagornis_chilensis",
+  "model": "PelagornisChilensis",
+  "script": "pelagornis_chilensis.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "livyatan_melvillei",
+  "model": "LivyatanMelvillei",
+  "script": "livyatan_melvillei.py",
+  "sizeCm": 1500
+ },
+ {
+  "id": "odobenocetops_peruvianus",
+  "model": "OdobenocetopsPeruvianus",
+  "script": "odobenocetops_peruvianus.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "thalassocnus_natans",
+  "model": "ThalassocnusNatans",
+  "script": "thalassocnus_natans.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "purussaurus_brasiliensis",
+  "model": "PurussaurusBrasiliensis",
+  "script": "purussaurus_brasiliensis.py",
+  "sizeCm": 1050
+ },
+ {
+  "id": "stupendemys_geographicus",
+  "model": "StupendemysGeographicus",
+  "script": "stupendemys_geographicus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "megapiranha_paranensis",
+  "model": "MegapiranhaParanensis",
+  "script": "megapiranha_paranensis.py",
+  "sizeCm": 80
+ },
+ {
+  "id": "desmostylus_hesperus",
+  "model": "DesmostylusHesperus",
+  "script": "desmostylus_hesperus.py",
+  "sizeCm": 280
+ },
+ {
+  "id": "dinocrocuta_gigantea",
+  "model": "DinocrocutaGigantea",
+  "script": "dinocrocuta_gigantea.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "ceratogaulus_hatcheri",
+  "model": "CeratogaulusHatcheri",
+  "script": "ceratogaulus_hatcheri.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "deinogalerix_koenigswaldi",
+  "model": "DeinogalerixKoenigswaldi",
+  "script": "deinogalerix_koenigswaldi.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "elasmotherium_sibiricum",
+  "model": "ElasmotheriumSibiricum",
+  "script": "elasmotherium_sibiricum.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "coelodonta_antiquitatis",
+  "model": "CoelodontaAntiquitatis",
+  "script": "coelodonta_antiquitatis.py",
+  "sizeCm": 380
+ },
+ {
+  "id": "megaloceros_giganteus",
+  "model": "MegalocerosGiganteus",
+  "script": "megaloceros_giganteus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "diprotodon_optatum",
+  "model": "DiprotodonOptatum",
+  "script": "diprotodon_optatum.py",
+  "sizeCm": 330
+ },
+ {
+  "id": "thylacoleo_carnifex",
+  "model": "ThylacoleoCarnifex",
+  "script": "thylacoleo_carnifex.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "glyptodon_clavipes",
+  "model": "GlyptodonClavipes",
+  "script": "glyptodon_clavipes.py",
+  "sizeCm": 330
+ },
+ {
+  "id": "dinornis_robustus",
+  "model": "DinornisRobustus",
+  "script": "dinornis_robustus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "arctodus_simus",
+  "model": "ArctodusSimus",
+  "script": "arctodus_simus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "macrauchenia_patachonica",
+  "model": "MacraucheniaPatachonica",
+  "script": "macrauchenia_patachonica.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "toxodon_platensis",
+  "model": "ToxodonPlatensis",
+  "script": "toxodon_platensis.py",
+  "sizeCm": 270
+ },
+ {
+  "id": "homo_neanderthalensis",
+  "model": "HomoNeanderthalensis",
+  "script": "homo_neanderthalensis.py",
+  "sizeCm": 165
+ },
+ {
+  "id": "pambdelurion_whiteleggei",
+  "model": "Pambdelurion",
+  "script": "pambdelurion_whiteleggei.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "titanokorys_gainesi",
+  "model": "Titanokorys",
+  "script": "titanokorys_gainesi.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "siphusauctum_gregarium",
+  "model": "Siphusauctum",
+  "script": "siphusauctum_gregarium.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "orthacanthus_compressus",
+  "model": "Orthacanthus",
+  "script": "orthacanthus_compressus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "anthracosaurus_russelli",
+  "model": "Anthracosaurus",
+  "script": "anthracosaurus_russelli.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "megalocephalus_pachycephalus",
+  "model": "Megalocephalus",
+  "script": "megalocephalus_pachycephalus.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "gigantoscorpio_willsi",
+  "model": "Gigantoscorpio",
+  "script": "gigantoscorpio_willsi.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "stethacanthus_altonensis",
+  "model": "Stethacanthus",
+  "script": "stethacanthus_altonensis.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "hibbertopterus_scouleri",
+  "model": "Hibbertopterus",
+  "script": "hibbertopterus_scouleri.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "gigantoproductus_giganteus",
+  "model": "Gigantoproductus",
+  "script": "gigantoproductus_giganteus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "desmatodon_hesperis",
+  "model": "Desmatodon",
+  "script": "desmatodon_hesperis.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "namurotypus_sippeli",
+  "model": "Namurotypus",
+  "script": "namurotypus_sippeli.py",
+  "sizeCm": 32
+ },
+ {
+  "id": "anthracodromeus_longipes",
+  "model": "Anthracodromeus",
+  "script": "anthracodromeus_longipes.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "iniopteryx_rushlaui",
+  "model": "Iniopteryx",
+  "script": "iniopteryx_rushlaui.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "mischoptera_nigra",
+  "model": "Mischoptera",
+  "script": "mischoptera_nigra.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "phlegethontia_longissima",
+  "model": "Phlegethontia",
+  "script": "phlegethontia_longissima.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "brachydectes_newberryi",
+  "model": "Brachydectes",
+  "script": "brachydectes_newberryi.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "platycrinites_laevis",
+  "model": "Platycrinites",
+  "script": "platycrinites_laevis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "essexella_asherae",
+  "model": "Essexella",
+  "script": "essexella_asherae.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "tarbosaurus_bataar",
+  "model": "Tarbosaurus",
+  "script": "tarbosaurus_bataar.py",
+  "sizeCm": 1000
+ },
+ {
+  "id": "utahraptor_ostrommaysi",
+  "model": "Utahraptor",
+  "script": "utahraptor_ostrommaysi.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "baryonyx_walkeri",
+  "model": "Baryonyx",
+  "script": "baryonyx_walkeri.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "majungasaurus_crenatissimus",
+  "model": "Majungasaurus",
+  "script": "majungasaurus_crenatissimus.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "prognathodon_saturator",
+  "model": "Prognathodon",
+  "script": "prognathodon_saturator.py",
+  "sizeCm": 1200
+ },
+ {
+  "id": "hatzegopteryx_thambema",
+  "model": "Hatzegopteryx",
+  "script": "hatzegopteryx_thambema.py",
+  "sizeCm": 1100
+ },
+ {
+  "id": "kaprosuchus_saharicus",
+  "model": "Kaprosuchus",
+  "script": "kaprosuchus_saharicus.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "euoplocephalus_tutus",
+  "model": "Euoplocephalus",
+  "script": "euoplocephalus_tutus.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "borealopelta_markmitchelli",
+  "model": "Borealopelta",
+  "script": "borealopelta_markmitchelli.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "styracosaurus_albertensis",
+  "model": "Styracosaurus",
+  "script": "styracosaurus_albertensis.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "patagotitan_mayorum",
+  "model": "Patagotitan",
+  "script": "patagotitan_mayorum.py",
+  "sizeCm": 3700
+ },
+ {
+  "id": "saltasaurus_loricatus",
+  "model": "Saltasaurus",
+  "script": "saltasaurus_loricatus.py",
+  "sizeCm": 1200
+ },
+ {
+  "id": "shantungosaurus_giganteus",
+  "model": "Shantungosaurus",
+  "script": "shantungosaurus_giganteus.py",
+  "sizeCm": 1500
+ },
+ {
+  "id": "protostega_gigas",
+  "model": "Protostega",
+  "script": "protostega_gigas.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "gallimimus_bullatus",
+  "model": "Gallimimus",
+  "script": "gallimimus_bullatus.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "dolichorhynchops_osborni",
+  "model": "Dolichorhynchops",
+  "script": "dolichorhynchops_osborni.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "ichthyornis_dispar",
+  "model": "Ichthyornis",
+  "script": "ichthyornis_dispar.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "leaellynasaura_amicagraphica",
+  "model": "Leaellynasaura",
+  "script": "leaellynasaura_amicagraphica.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "oryctodromeus_cubicularis",
+  "model": "Oryctodromeus",
+  "script": "oryctodromeus_cubicularis.py",
+  "sizeCm": 210
+ },
+ {
+  "id": "beelzebufo_ampinga",
+  "model": "Beelzebufo",
+  "script": "beelzebufo_ampinga.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "halszkaraptor_escuilliei",
+  "model": "Halszkaraptor",
+  "script": "halszkaraptor_escuilliei.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "squalicorax_falcatus",
+  "model": "Squalicorax",
+  "script": "squalicorax_falcatus.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "titanichthys_agassizi",
+  "model": "Titanichthys",
+  "script": "titanichthys_agassizi.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "mcnamaraspis_kaprios",
+  "model": "Mcnamaraspis",
+  "script": "mcnamaraspis_kaprios.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "antarctilamna_prisca",
+  "model": "Antarctilamna",
+  "script": "antarctilamna_prisca.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "onychodus_jandemarrai",
+  "model": "Onychodus",
+  "script": "onychodus_jandemarrai.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "mandageria_fairfaxi",
+  "model": "Mandageria",
+  "script": "mandageria_fairfaxi.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "griphognathus_whitei",
+  "model": "Griphognathus",
+  "script": "griphognathus_whitei.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "tulerpeton_curtum",
+  "model": "Tulerpeton",
+  "script": "tulerpeton_curtum.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "terataspis_grandis",
+  "model": "Terataspis",
+  "script": "terataspis_grandis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "stylonurus_powriensis",
+  "model": "Stylonurus",
+  "script": "stylonurus_powriensis.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "auroralumina_attenboroughii",
+  "model": "Auroralumina",
+  "script": "auroralumina_attenboroughii.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "namapoikia_rietoogensis",
+  "model": "Namapoikia",
+  "script": "namapoikia_rietoogensis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "yilingia_spiciformis",
+  "model": "Yilingia",
+  "script": "yilingia_spiciformis.py",
+  "sizeCm": 27
+ },
+ {
+  "id": "torvosaurus_tanneri",
+  "model": "Torvosaurus",
+  "script": "torvosaurus_tanneri.py",
+  "sizeCm": 1000
+ },
+ {
+  "id": "pliosaurus_funkei",
+  "model": "Pliosaurus",
+  "script": "pliosaurus_funkei.py",
+  "sizeCm": 1100
+ },
+ {
+  "id": "machimosaurus_hugii",
+  "model": "Machimosaurus",
+  "script": "machimosaurus_hugii.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "temnodontosaurus_platyodon",
+  "model": "Temnodontosaurus",
+  "script": "temnodontosaurus_platyodon.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "ischyodus_egertoni",
+  "model": "Ischyodus",
+  "script": "ischyodus_egertoni.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "gigantspinosaurus_sichuanensis",
+  "model": "Gigantspinosaurus",
+  "script": "gigantspinosaurus_sichuanensis.py",
+  "sizeCm": 420
+ },
+ {
+  "id": "gargoyleosaurus_parkpinorum",
+  "model": "Gargoyleosaurus",
+  "script": "gargoyleosaurus_parkpinorum.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "supersaurus_vivianae",
+  "model": "Supersaurus",
+  "script": "supersaurus_vivianae.py",
+  "sizeCm": 3300
+ },
+ {
+  "id": "shunosaurus_lii",
+  "model": "Shunosaurus",
+  "script": "shunosaurus_lii.py",
+  "sizeCm": 950
+ },
+ {
+  "id": "kayentachelys_aprix",
+  "model": "Kayentachelys",
+  "script": "kayentachelys_aprix.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "darwinopterus_modularis",
+  "model": "Darwinopterus",
+  "script": "darwinopterus_modularis.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "anurognathus_ammoni",
+  "model": "Anurognathus",
+  "script": "anurognathus_ammoni.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "dryosaurus_altus",
+  "model": "Dryosaurus",
+  "script": "dryosaurus_altus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "heterodontosaurus_tucki",
+  "model": "Heterodontosaurus",
+  "script": "heterodontosaurus_tucki.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "barbourofelis_fricki",
+  "model": "BarbourofelisFricki",
+  "script": "barbourofelis_fricki.py",
+  "sizeCm": 190
+ },
+ {
+  "id": "simbakubwa_kutokaafrika",
+  "model": "SimbakubwaKutokaafrika",
+  "script": "simbakubwa_kutokaafrika.py",
+  "sizeCm": 280
+ },
+ {
+  "id": "laophis_crotaloides",
+  "model": "LaophisCrotaloides",
+  "script": "laophis_crotaloides.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "pachycrocuta_brevirostris",
+  "model": "PachycrocutaBrevirostris",
+  "script": "pachycrocuta_brevirostris.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "enhydriodon_dikikae",
+  "model": "EnhydriodonDikikae",
+  "script": "enhydriodon_dikikae.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "megalochelys_atlas",
+  "model": "MegalochelysAtlas",
+  "script": "megalochelys_atlas.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "glyptotherium_texanum",
+  "model": "GlyptotheriumTexanum",
+  "script": "glyptotherium_texanum.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "peltephilus_ferox",
+  "model": "PeltephilusFerox",
+  "script": "peltephilus_ferox.py",
+  "sizeCm": 110
+ },
+ {
+  "id": "josephoartigasia_monesi",
+  "model": "JosephoartigasiaMonesi",
+  "script": "josephoartigasia_monesi.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "acinonyx_pardinensis",
+  "model": "AcinonyxPardinensis",
+  "script": "acinonyx_pardinensis.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "thoatherium_minusculum",
+  "model": "ThoatheriumMinusculum",
+  "script": "thoatherium_minusculum.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "carcharodon_hastalis",
+  "model": "CarcharodonHastalis",
+  "script": "carcharodon_hastalis.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "allodesmus_kernensis",
+  "model": "AllodesmusKernensis",
+  "script": "allodesmus_kernensis.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "andrias_matthewi",
+  "model": "AndriasMatthewi",
+  "script": "andrias_matthewi.py",
+  "sizeCm": 230
+ },
+ {
+  "id": "mourasuchus_arendsi",
+  "model": "MourasuchusArendsi",
+  "script": "mourasuchus_arendsi.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "echinognathus_clevelandi",
+  "model": "EchinognathusClevelandi",
+  "script": "echinognathus_clevelandi.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "iowagnathus_grandis",
+  "model": "IowagnathusGrandis",
+  "script": "iowagnathus_grandis.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "eriptychius_americanus",
+  "model": "EriptychiusAmericanus",
+  "script": "eriptychius_americanus.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "hungioides_bohemicus",
+  "model": "HungioidesBohemicus",
+  "script": "hungioides_bohemicus.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "physornis_fortis",
+  "model": "PhysornisFortis",
+  "script": "physornis_fortis.py",
+  "sizeCm": 230
+ },
+ {
+  "id": "sarkastodon_mongoliensis",
+  "model": "SarkastodonMongoliensis",
+  "script": "sarkastodon_mongoliensis.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "titanonarke_molini",
+  "model": "TitanonarkeMolini",
+  "script": "titanonarke_molini.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "boverisuchus_magnifrontis",
+  "model": "BoverisuchusMagnifrontis",
+  "script": "boverisuchus_magnifrontis.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "embolotherium_andrewsi",
+  "model": "EmbolotheriumAndrewsi",
+  "script": "embolotherium_andrewsi.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "perucetus_colossus",
+  "model": "PerucetusColossus",
+  "script": "perucetus_colossus.py",
+  "sizeCm": 1800
+ },
+ {
+  "id": "carbonemys_cofrinii",
+  "model": "CarbonemysCofrinii",
+  "script": "carbonemys_cofrinii.py",
+  "sizeCm": 230
+ },
+ {
+  "id": "urtinotherium_incisivum",
+  "model": "UrtinotheriumIncisivum",
+  "script": "urtinotherium_incisivum.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "dasornis_emuinus",
+  "model": "DasornisEmuinus",
+  "script": "dasornis_emuinus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "anthropornis_nordenskjoeldi",
+  "model": "AnthropornisNordenskjoeldi",
+  "script": "anthropornis_nordenskjoeldi.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "hyracodon_nebraskensis",
+  "model": "HyracodonNebraskensis",
+  "script": "hyracodon_nebraskensis.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "palaeophis_colossaeus",
+  "model": "PalaeophisColossaeus",
+  "script": "palaeophis_colossaeus.py",
+  "sizeCm": 800
+ },
+ {
+  "id": "epoicotherium_unicum",
+  "model": "EpoicotheriumUnicum",
+  "script": "epoicotherium_unicum.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "chelotriton_paradoxus",
+  "model": "ChelotritonParadoxus",
+  "script": "chelotriton_paradoxus.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "rubidgea_atrox",
+  "model": "Rubidgea",
+  "script": "rubidgea_atrox.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "lycaenops_ornatus",
+  "model": "Lycaenops",
+  "script": "lycaenops_ornatus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "titanophoneus_potens",
+  "model": "Titanophoneus",
+  "script": "titanophoneus_potens.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "euchambersia_mirabilis",
+  "model": "Euchambersia",
+  "script": "euchambersia_mirabilis.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "prionosuchus_plummeri",
+  "model": "Prionosuchus",
+  "script": "prionosuchus_plummeri.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "sarcoprion_edax",
+  "model": "Sarcoprion",
+  "script": "sarcoprion_edax.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "secodontosaurus_obtusidens",
+  "model": "Secodontosaurus",
+  "script": "secodontosaurus_obtusidens.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "elginia_mirabilis",
+  "model": "Elginia",
+  "script": "elginia_mirabilis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "bunostegos_akokanensis",
+  "model": "Bunostegos",
+  "script": "bunostegos_akokanensis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "aulacephalodon_bainii",
+  "model": "Aulacephalodon",
+  "script": "aulacephalodon_bainii.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "tapinocephalus_atherstonei",
+  "model": "Tapinocephalus",
+  "script": "tapinocephalus_atherstonei.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "cacops_aspidephorus",
+  "model": "Cacops",
+  "script": "cacops_aspidephorus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "eudibamus_cursoris",
+  "model": "Eudibamus",
+  "script": "eudibamus_cursoris.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "hovasaurus_boulei",
+  "model": "Hovasaurus",
+  "script": "hovasaurus_boulei.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "cistecephalus_microrhinus",
+  "model": "Cistecephalus",
+  "script": "cistecephalus_microrhinus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "captorhinus_aguti",
+  "model": "Captorhinus",
+  "script": "captorhinus_aguti.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "doedicurus_clavicaudatus",
+  "model": "DoedicurusClavicaudatus",
+  "script": "doedicurus_clavicaudatus.py",
+  "sizeCm": 360
+ },
+ {
+  "id": "chironex_fleckeri",
+  "model": "ChironexFleckeri",
+  "script": "chironex_fleckeri.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "conus_geographus",
+  "model": "ConusGeographus",
+  "script": "conus_geographus.py",
+  "sizeCm": 13
+ },
+ {
+  "id": "mellivora_capensis",
+  "model": "MellivoraCapensis",
+  "script": "mellivora_capensis.py",
+  "sizeCm": 75
+ },
+ {
+  "id": "antilocapra_americana",
+  "model": "AntilocapraAmericana",
+  "script": "antilocapra_americana.py",
+  "sizeCm": 140
+ },
+ {
+  "id": "smutsia_gigantea",
+  "model": "SmutsiaGigantea",
+  "script": "smutsia_gigantea.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "pterygotus_anglicus",
+  "model": "PterygotusAnglicus",
+  "script": "pterygotus_anglicus.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "carcinosoma_newlini",
+  "model": "CarcinosomaNewlini",
+  "script": "carcinosoma_newlini.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "erettopterus_bilobus",
+  "model": "ErettopterusBilobus",
+  "script": "erettopterus_bilobus.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "arctinurus_boltoni",
+  "model": "ArctinurusBoltoni",
+  "script": "arctinurus_boltoni.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "pharyngolepis_oblongus",
+  "model": "PharyngolepisOblongus",
+  "script": "pharyngolepis_oblongus.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "ceratiocaris_papilio",
+  "model": "CeratiocarisPapilio",
+  "script": "ceratiocaris_papilio.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "scyphocrinites_elegans",
+  "model": "ScyphocrinitesElegans",
+  "script": "scyphocrinites_elegans.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "smok_wawelski",
+  "model": "Smok",
+  "script": "smok_wawelski.py",
+  "sizeCm": 550
+ },
+ {
+  "id": "erythrosuchus_africanus",
+  "model": "Erythrosuchus",
+  "script": "erythrosuchus_africanus.py",
+  "sizeCm": 480
+ },
+ {
+  "id": "thalattoarchon_saurophagis",
+  "model": "Thalattoarchon",
+  "script": "thalattoarchon_saurophagis.py",
+  "sizeCm": 860
+ },
+ {
+  "id": "smilosuchus_gregorii",
+  "model": "Smilosuchus",
+  "script": "smilosuchus_gregorii.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "liliensternus_liliensterni",
+  "model": "Liliensternus",
+  "script": "liliensternus_liliensterni.py",
+  "sizeCm": 515
+ },
+ {
+  "id": "typothorax_coccinarum",
+  "model": "Typothorax",
+  "script": "typothorax_coccinarum.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "lisowicia_bojani",
+  "model": "Lisowicia",
+  "script": "lisowicia_bojani.py",
+  "sizeCm": 450
+ },
+ {
+  "id": "cyamodus_hildegardis",
+  "model": "Cyamodus",
+  "script": "cyamodus_hildegardis.py",
+  "sizeCm": 130
+ },
+ {
+  "id": "odontochelys_semitestacea",
+  "model": "Odontochelys",
+  "script": "odontochelys_semitestacea.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "austriadactylus_cristatus",
+  "model": "Austriadactylus",
+  "script": "austriadactylus_cristatus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "terrestrisuchus_gracilis",
+  "model": "Terrestrisuchus",
+  "script": "terrestrisuchus_gracilis.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "silesaurus_opolensis",
+  "model": "Silesaurus",
+  "script": "silesaurus_opolensis.py",
+  "sizeCm": 230
+ },
+ {
+  "id": "drepanosaurus_unguicaudatus",
+  "model": "Drepanosaurus",
+  "script": "drepanosaurus_unguicaudatus.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "hupehsuchus_nanchangensis",
+  "model": "Hupehsuchus",
+  "script": "hupehsuchus_nanchangensis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "gerrothorax_pulcherrimus",
+  "model": "Gerrothorax",
+  "script": "gerrothorax_pulcherrimus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "trucidocynodon_riograndensis",
+  "model": "Trucidocynodon",
+  "script": "trucidocynodon_riograndensis.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "paradoxides_davidis",
+  "model": "Paradoxides",
+  "script": "paradoxides_davidis.py",
+  "sizeCm": 37
+ },
+ {
+  "id": "hurdia_victoria",
+  "model": "Hurdia",
+  "script": "hurdia_victoria.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "cambroraster_falcatus",
+  "model": "Cambroraster",
+  "script": "cambroraster_falcatus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "fuxianhuia_protensa",
+  "model": "Fuxianhuia",
+  "script": "fuxianhuia_protensa.py",
+  "sizeCm": 11
+ },
+ {
+  "id": "odontogriphus_omalus",
+  "model": "Odontogriphus",
+  "script": "odontogriphus_omalus.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "mackenzia_costalis",
+  "model": "Mackenzia",
+  "script": "mackenzia_costalis.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "archimedes_wortheni",
+  "model": "Archimedes",
+  "script": "archimedes_wortheni.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "lithostrotion_vorticale",
+  "model": "Lithostrotion",
+  "script": "lithostrotion_vorticale.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "bojophlebia_prokopi",
+  "model": "Bojophlebia",
+  "script": "bojophlebia_prokopi.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "acantherpestes_major",
+  "model": "Acantherpestes",
+  "script": "acantherpestes_major.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "rhabdoderma_elegans",
+  "model": "Rhabdoderma",
+  "script": "rhabdoderma_elegans.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "belantsea_montana",
+  "model": "Belantsea",
+  "script": "belantsea_montana.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "elonichthys_peltigerus",
+  "model": "Elonichthys",
+  "script": "elonichthys_peltigerus.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "sagenodus_inaequalis",
+  "model": "Sagenodus",
+  "script": "sagenodus_inaequalis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "greererpeton_burkemorani",
+  "model": "Greererpeton",
+  "script": "greererpeton_burkemorani.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "dendrerpeton_acadianum",
+  "model": "Dendrerpeton",
+  "script": "dendrerpeton_acadianum.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "eucritta_melanolimnetes",
+  "model": "Eucritta",
+  "script": "eucritta_melanolimnetes.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "keraterpeton_galvani",
+  "model": "Keraterpeton",
+  "script": "keraterpeton_galvani.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "ianthasaurus_hardestiorum",
+  "model": "Ianthasaurus",
+  "script": "ianthasaurus_hardestiorum.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "spinoaequalis_schultzei",
+  "model": "Spinoaequalis",
+  "script": "spinoaequalis_schultzei.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "cochleosaurus_bohemicus",
+  "model": "Cochleosaurus",
+  "script": "cochleosaurus_bohemicus.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "hippurites_radiosus",
+  "model": "Hippurites",
+  "script": "hippurites_radiosus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "uintacrinus_socialis",
+  "model": "Uintacrinus",
+  "script": "uintacrinus_socialis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "enchodus_petrosus",
+  "model": "Enchodus",
+  "script": "enchodus_petrosus.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "onchopristis_numidus",
+  "model": "Onchopristis",
+  "script": "onchopristis_numidus.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "mawsonia_gigas",
+  "model": "Mawsonia",
+  "script": "mawsonia_gigas.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "sanajeh_indicus",
+  "model": "Sanajeh",
+  "script": "sanajeh_indicus.py",
+  "sizeCm": 350
+ },
+ {
+  "id": "simosuchus_clarki",
+  "model": "Simosuchus",
+  "script": "simosuchus_clarki.py",
+  "sizeCm": 75
+ },
+ {
+  "id": "pterodaustro_guinazui",
+  "model": "Pterodaustro",
+  "script": "pterodaustro_guinazui.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "maiasaura_peeblesorum",
+  "model": "Maiasaura",
+  "script": "maiasaura_peeblesorum.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "yutyrannus_huali",
+  "model": "Yutyrannus",
+  "script": "yutyrannus_huali.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "mononykus_olecranus",
+  "model": "Mononykus",
+  "script": "mononykus_olecranus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "deinocheirus_mirificus",
+  "model": "Deinocheirus",
+  "script": "deinocheirus_mirificus.py",
+  "sizeCm": 1100
+ },
+ {
+  "id": "nigersaurus_taqueti",
+  "model": "Nigersaurus",
+  "script": "nigersaurus_taqueti.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "asteriornis_maastrichtensis",
+  "model": "Asteriornis",
+  "script": "asteriornis_maastrichtensis.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "didelphodon_vorax",
+  "model": "Didelphodon",
+  "script": "didelphodon_vorax.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "zalambdalestes_lechei",
+  "model": "Zalambdalestes",
+  "script": "zalambdalestes_lechei.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "champsosaurus_laramiensis",
+  "model": "Champsosaurus",
+  "script": "champsosaurus_laramiensis.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "elpistostege_watsoni",
+  "model": "Elpistostege",
+  "script": "elpistostege_watsoni.py",
+  "sizeCm": 157
+ },
+ {
+  "id": "ventastega_curonica",
+  "model": "Ventastega",
+  "script": "ventastega_curonica.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "gogonasus_andrewsae",
+  "model": "Gogonasus",
+  "script": "gogonasus_andrewsae.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "miguashaia_bureaui",
+  "model": "Miguashaia",
+  "script": "miguashaia_bureaui.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "sauripterus_taylori",
+  "model": "Sauripterus",
+  "script": "sauripterus_taylori.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "mimipiscis_toombsi",
+  "model": "Mimipiscis",
+  "script": "mimipiscis_toombsi.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "cheiracanthus_murchisoni",
+  "model": "Cheiracanthus",
+  "script": "cheiracanthus_murchisoni.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "groenlandaspis_antarcticus",
+  "model": "Groenlandaspis",
+  "script": "groenlandaspis_antarcticus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "turinia_pagei",
+  "model": "Turinia",
+  "script": "turinia_pagei.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "euphanerops_longaevus",
+  "model": "Euphanerops",
+  "script": "euphanerops_longaevus.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "palaeoisopus_problematicus",
+  "model": "Palaeoisopus",
+  "script": "palaeoisopus_problematicus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "cupressocrinites_crassus",
+  "model": "Cupressocrinites",
+  "script": "cupressocrinites_crassus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "helianthaster_rhenanus",
+  "model": "Helianthaster",
+  "script": "helianthaster_rhenanus.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "actinostroma_clathratum",
+  "model": "Actinostroma",
+  "script": "actinostroma_clathratum.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "bradgatia_linfordensis",
+  "model": "Bradgatia",
+  "script": "bradgatia_linfordensis.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "primocandelabrum_hiemaloranum",
+  "model": "Primocandelabrum",
+  "script": "primocandelabrum_hiemaloranum.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "beothukis_mistakensis",
+  "model": "Beothukis",
+  "script": "beothukis_mistakensis.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "charniodiscus_procerus",
+  "model": "Charniodiscus",
+  "script": "charniodiscus_procerus.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "ventogyrus_chistyakovi",
+  "model": "Ventogyrus",
+  "script": "ventogyrus_chistyakovi.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "mawsonites_spriggi",
+  "model": "Mawsonites",
+  "script": "mawsonites_spriggi.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "thectardis_avalonensis",
+  "model": "Thectardis",
+  "script": "thectardis_avalonensis.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "megalosaurus_bucklandii",
+  "model": "Megalosaurus",
+  "script": "megalosaurus_bucklandii.py",
+  "sizeCm": 700
+ },
+ {
+  "id": "limusaurus_inextricabilis",
+  "model": "Limusaurus",
+  "script": "limusaurus_inextricabilis.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "camarasaurus_supremus",
+  "model": "Camarasaurus",
+  "script": "camarasaurus_supremus.py",
+  "sizeCm": 1800
+ },
+ {
+  "id": "camptosaurus_dispar",
+  "model": "Camptosaurus",
+  "script": "camptosaurus_dispar.py",
+  "sizeCm": 600
+ },
+ {
+  "id": "massospondylus_carinatus",
+  "model": "Massospondylus",
+  "script": "massospondylus_carinatus.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "tianyulong_confuciusi",
+  "model": "Tianyulong",
+  "script": "tianyulong_confuciusi.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "kayentatherium_wellesi",
+  "model": "Kayentatherium",
+  "script": "kayentatherium_wellesi.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "rugosodon_eurasiaticus",
+  "model": "Rugosodon",
+  "script": "rugosodon_eurasiaticus.py",
+  "sizeCm": 17
+ },
+ {
+  "id": "protosuchus_richardsoni",
+  "model": "Protosuchus",
+  "script": "protosuchus_richardsoni.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "pleurosaurus_goldfussi",
+  "model": "Pleurosaurus",
+  "script": "pleurosaurus_goldfussi.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "karaurus_sharovi",
+  "model": "Karaurus",
+  "script": "karaurus_sharovi.py",
+  "sizeCm": 19
+ },
+ {
+  "id": "ichthyosaurus_communis",
+  "model": "Ichthyosaurus",
+  "script": "ichthyosaurus_communis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "dapedium_politum",
+  "model": "Dapedium",
+  "script": "dapedium_politum.py",
+  "sizeCm": 35
+ },
+ {
+  "id": "aspidorhynchus_acutirostris",
+  "model": "Aspidorhynchus",
+  "script": "aspidorhynchus_acutirostris.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "spathobatis_bugesiacus",
+  "model": "Spathobatis",
+  "script": "spathobatis_bugesiacus.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "undina_penicillata",
+  "model": "Undina",
+  "script": "undina_penicillata.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "palaeocoma_egertoni",
+  "model": "Palaeocoma",
+  "script": "palaeocoma_egertoni.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "eryon_arctiformis",
+  "model": "Eryon",
+  "script": "eryon_arctiformis.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "thecosmilia_trichotoma",
+  "model": "Thecosmilia",
+  "script": "thecosmilia_trichotoma.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "sahelanthropus_tchadensis",
+  "model": "SahelanthropusTchadensis",
+  "script": "sahelanthropus_tchadensis.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "proconsul_africanus",
+  "model": "ProconsulAfricanus",
+  "script": "proconsul_africanus.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "mesopithecus_pentelicus",
+  "model": "MesopithecusPentelicus",
+  "script": "mesopithecus_pentelicus.py",
+  "sizeCm": 45
+ },
+ {
+  "id": "wakaleo_vanderleueri",
+  "model": "WakaleoVanderleueri",
+  "script": "wakaleo_vanderleueri.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "nimbadon_lavarackorum",
+  "model": "NimbadonLavarackorum",
+  "script": "nimbadon_lavarackorum.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "obdurodon_dicksoni",
+  "model": "ObdurodonDicksoni",
+  "script": "obdurodon_dicksoni.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "dromornis_stirtoni",
+  "model": "DromornisStirtoni",
+  "script": "dromornis_stirtoni.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "vulcanops_jennyworthyae",
+  "model": "VulcanopsJennyworthyae",
+  "script": "vulcanops_jennyworthyae.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "synthetoceras_tricornatus",
+  "model": "SynthetocerasTricornatus",
+  "script": "synthetoceras_tricornatus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "epicyon_haydeni",
+  "model": "EpicyonHaydeni",
+  "script": "epicyon_haydeni.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "nesodon_imbricatus",
+  "model": "NesodonImbricatus",
+  "script": "nesodon_imbricatus.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "squalodon_calvertensis",
+  "model": "SqualodonCalvertensis",
+  "script": "squalodon_calvertensis.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "metaxytherium_floridanum",
+  "model": "MetaxytheriumFloridanum",
+  "script": "metaxytherium_floridanum.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "acrophoca_longirostris",
+  "model": "AcrophocaLongirostris",
+  "script": "acrophoca_longirostris.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "oncorhynchus_rastrosus",
+  "model": "OncorhynchusRastrosus",
+  "script": "oncorhynchus_rastrosus.py",
+  "sizeCm": 220
+ },
+ {
+  "id": "chesapecten_jeffersonius",
+  "model": "ChesapectenJeffersonius",
+  "script": "chesapecten_jeffersonius.py",
+  "sizeCm": 17
+ },
+ {
+  "id": "clypeaster_aegyptiacus",
+  "model": "ClypeasterAegyptiacus",
+  "script": "clypeaster_aegyptiacus.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "rhamphosuchus_crassidens",
+  "model": "RhamphosuchusCrassidens",
+  "script": "rhamphosuchus_crassidens.py",
+  "sizeCm": 900
+ },
+ {
+  "id": "hoplitomeryx_matthei",
+  "model": "HoplitomeryxMatthei",
+  "script": "hoplitomeryx_matthei.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "kubanochoerus_gigas",
+  "model": "KubanochoerusGigas",
+  "script": "kubanochoerus_gigas.py",
+  "sizeCm": 220
+ },
+ {
+  "id": "spheniscus_urbinai",
+  "model": "SpheniscusUrbinai",
+  "script": "spheniscus_urbinai.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "brachiospongia_digitata",
+  "model": "BrachiospongiaDigitata",
+  "script": "brachiospongia_digitata.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "glyptocrinus_decadactylus",
+  "model": "GlyptocrinusDecadactylus",
+  "script": "glyptocrinus_decadactylus.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "onychopterella_augusti",
+  "model": "OnychopterellaAugusti",
+  "script": "onychopterella_augusti.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "columnaria_alveolata",
+  "model": "ColumnariaAlveolata",
+  "script": "columnaria_alveolata.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "porophoraspis_crenulata",
+  "model": "PorophoraspisCrenulata",
+  "script": "porophoraspis_crenulata.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "phiomia_serridens",
+  "model": "PhiomiaSerridens",
+  "script": "phiomia_serridens.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "eurotamandua_joresi",
+  "model": "EurotamanduaJoresi",
+  "script": "eurotamandua_joresi.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "ailuravus_macrurus",
+  "model": "AiluravusMacrurus",
+  "script": "ailuravus_macrurus.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "palaeolagus_haydeni",
+  "model": "PalaeolagusHaydeni",
+  "script": "palaeolagus_haydeni.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "taeniolabis_taoensis",
+  "model": "TaeniolabisTaoensis",
+  "script": "taeniolabis_taoensis.py",
+  "sizeCm": 80
+ },
+ {
+  "id": "pyrotherium_romeroi",
+  "model": "PyrotheriumRomeroi",
+  "script": "pyrotherium_romeroi.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "mesonyx_obtusidens",
+  "model": "MesonyxObtusidens",
+  "script": "mesonyx_obtusidens.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "protoceras_celer",
+  "model": "ProtocerasCeler",
+  "script": "protoceras_celer.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "merycoidodon_culbertsoni",
+  "model": "MerycoidodonCulbertsoni",
+  "script": "merycoidodon_culbertsoni.py",
+  "sizeCm": 140
+ },
+ {
+  "id": "pezosiren_portelli",
+  "model": "PezosirenPortelli",
+  "script": "pezosiren_portelli.py",
+  "sizeCm": 210
+ },
+ {
+  "id": "lithornis_celetius",
+  "model": "LithornisCeletius",
+  "script": "lithornis_celetius.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "primobucco_mcgrewi",
+  "model": "PrimobuccoMcgrewi",
+  "script": "primobucco_mcgrewi.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "saniwa_ensidens",
+  "model": "SaniwaEnsidens",
+  "script": "saniwa_ensidens.py",
+  "sizeCm": 130
+ },
+ {
+  "id": "allaeochelys_crassesculpta",
+  "model": "AllaeochelysCrassesculpta",
+  "script": "allaeochelys_crassesculpta.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "phareodus_encaustus",
+  "model": "PhareodusEncaustus",
+  "script": "phareodus_encaustus.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "atractosteus_simplex",
+  "model": "AtractosteusSimplex",
+  "script": "atractosteus_simplex.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "striatolamia_macrota",
+  "model": "StriatolamiaMacrota",
+  "script": "striatolamia_macrota.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "campanile_giganteum",
+  "model": "CampanileGiganteum",
+  "script": "campanile_giganteum.py",
+  "sizeCm": 80
+ },
+ {
+  "id": "archegosaurus_decheni",
+  "model": "Archegosaurus",
+  "script": "archegosaurus_decheni.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "xenacanthus_decheni",
+  "model": "Xenacanthus",
+  "script": "xenacanthus_decheni.py",
+  "sizeCm": 70
+ },
+ {
+  "id": "acanthodes_bronni",
+  "model": "Acanthodes",
+  "script": "acanthodes_bronni.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "gnathorhiza_serrata",
+  "model": "Gnathorhiza",
+  "script": "gnathorhiza_serrata.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "palaeoniscum_freieslebeni",
+  "model": "Palaeoniscum",
+  "script": "palaeoniscum_freieslebeni.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "janassa_bituminosa",
+  "model": "Janassa",
+  "script": "janassa_bituminosa.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "campylocephalus_permianus",
+  "model": "Campylocephalus",
+  "script": "campylocephalus_permianus.py",
+  "sizeCm": 140
+ },
+ {
+  "id": "shikamaia_akasakaensis",
+  "model": "Shikamaia",
+  "script": "shikamaia_akasakaensis.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "waagenophyllum_indicum",
+  "model": "Waagenophyllum",
+  "script": "waagenophyllum_indicum.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "gigantospongia_discoforma",
+  "model": "Gigantospongia",
+  "script": "gigantospongia_discoforma.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "diadectes_sideropelicus",
+  "model": "Diadectes",
+  "script": "diadectes_sideropelicus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "sphenacodon_ferox",
+  "model": "Sphenacodon",
+  "script": "sphenacodon_ferox.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "casea_broilii",
+  "model": "Casea",
+  "script": "casea_broilii.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "platyhystrix_rugosus",
+  "model": "Platyhystrix",
+  "script": "platyhystrix_rugosus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "biarmosuchus_tener",
+  "model": "Biarmosuchus",
+  "script": "biarmosuchus_tener.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "suminia_getmanovi",
+  "model": "Suminia",
+  "script": "suminia_getmanovi.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "dicynodon_lacerticeps",
+  "model": "Dicynodon",
+  "script": "dicynodon_lacerticeps.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "lycosuchus_vanderrieti",
+  "model": "Lycosuchus",
+  "script": "lycosuchus_vanderrieti.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "procynosuchus_delaharpeae",
+  "model": "Procynosuchus",
+  "script": "procynosuchus_delaharpeae.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "protorosaurus_speneri",
+  "model": "Protorosaurus",
+  "script": "protorosaurus_speneri.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "canis_lupus",
+  "model": "CanisLupus",
+  "script": "canis_lupus.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "aenocyon_dirus",
+  "model": "AenocyonDirus",
+  "script": "aenocyon_dirus.py",
+  "sizeCm": 170
+ },
+ {
+  "id": "ursus_maritimus",
+  "model": "UrsusMaritimus",
+  "script": "ursus_maritimus.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "hippopotamus_amphibius",
+  "model": "HippopotamusAmphibius",
+  "script": "hippopotamus_amphibius.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "bison_priscus",
+  "model": "BisonPriscus",
+  "script": "bison_priscus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "pongo_pygmaeus",
+  "model": "PongoPygmaeus",
+  "script": "pongo_pygmaeus.py",
+  "sizeCm": 140
+ },
+ {
+  "id": "thylacinus_cynocephalus",
+  "model": "ThylacinusCynocephalus",
+  "script": "thylacinus_cynocephalus.py",
+  "sizeCm": 130
+ },
+ {
+  "id": "castoroides_ohioensis",
+  "model": "CastoroidesOhioensis",
+  "script": "castoroides_ohioensis.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "struthio_camelus",
+  "model": "StruthioCamelus",
+  "script": "struthio_camelus.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "raphus_cucullatus",
+  "model": "RaphusCucullatus",
+  "script": "raphus_cucullatus.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "aptenodytes_forsteri",
+  "model": "AptenodytesForsteri",
+  "script": "aptenodytes_forsteri.py",
+  "sizeCm": 120
+ },
+ {
+  "id": "bubo_scandiacus",
+  "model": "BuboScandiacus",
+  "script": "bubo_scandiacus.py",
+  "sizeCm": 65
+ },
+ {
+  "id": "hieraaetus_moorei",
+  "model": "HieraaetusMoorei",
+  "script": "hieraaetus_moorei.py",
+  "sizeCm": 130
+ },
+ {
+  "id": "orcinus_orca",
+  "model": "OrcinusOrca",
+  "script": "orcinus_orca.py",
+  "sizeCm": 800
+ },
+ {
+  "id": "balaenoptera_musculus",
+  "model": "BalaenopteraMusculus",
+  "script": "balaenoptera_musculus.py",
+  "sizeCm": 2500
+ },
+ {
+  "id": "carcharodon_carcharias",
+  "model": "CarcharodonCarcharias",
+  "script": "carcharodon_carcharias.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "salmo_salar",
+  "model": "SalmoSalar",
+  "script": "salmo_salar.py",
+  "sizeCm": 80
+ },
+ {
+  "id": "ambystoma_mexicanum",
+  "model": "AmbystomaMexicanum",
+  "script": "ambystoma_mexicanum.py",
+  "sizeCm": 23
+ },
+ {
+  "id": "ophiophagus_hannah",
+  "model": "OphiophagusHannah",
+  "script": "ophiophagus_hannah.py",
+  "sizeCm": 400
+ },
+ {
+  "id": "chelonoidis_niger",
+  "model": "ChelonoidisNiger",
+  "script": "chelonoidis_niger.py",
+  "sizeCm": 150
+ },
+ {
+  "id": "ateleaspis_tessellata",
+  "model": "AteleaspisTessellata",
+  "script": "ateleaspis_tessellata.py",
+  "sizeCm": 20
+ },
+ {
+  "id": "eusarcana_obesa",
+  "model": "EusarcanaObesa",
+  "script": "eusarcana_obesa.py",
+  "sizeCm": 13
+ },
+ {
+  "id": "brontoscorpio_anglicus",
+  "model": "BrontoscorpioAnglicus",
+  "script": "brontoscorpio_anglicus.py",
+  "sizeCm": 90
+ },
+ {
+  "id": "trimerus_delphinocephalus",
+  "model": "TrimerusDelphinocephalus",
+  "script": "trimerus_delphinocephalus.py",
+  "sizeCm": 18
+ },
+ {
+  "id": "eucalyptocrinites_crassus",
+  "model": "EucalyptocrinitesCrassus",
+  "script": "eucalyptocrinites_crassus.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "caryocrinites_ornatus",
+  "model": "CaryocrinitesOrnatus",
+  "script": "caryocrinites_ornatus.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "lepidaster_grayi",
+  "model": "LepidasterGrayi",
+  "script": "lepidaster_grayi.py",
+  "sizeCm": 15
+ },
+ {
+  "id": "encrinus_liliiformis",
+  "model": "Encrinus",
+  "script": "encrinus_liliiformis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "retiophyllia_frechi",
+  "model": "Retiophyllia",
+  "script": "retiophyllia_frechi.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "gigatitan_vulcanicus",
+  "model": "Gigatitan",
+  "script": "gigatitan_vulcanicus.py",
+  "sizeCm": 12
+ },
+ {
+  "id": "saurichthys_curionii",
+  "model": "Saurichthys",
+  "script": "saurichthys_curionii.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "ceratodus_sturii",
+  "model": "Ceratodus",
+  "script": "ceratodus_sturii.py",
+  "sizeCm": 100
+ },
+ {
+  "id": "whiteia_woodwardi",
+  "model": "Whiteia",
+  "script": "whiteia_woodwardi.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "keichousaurus_hui",
+  "model": "Keichousaurus",
+  "script": "keichousaurus_hui.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "askeptosaurus_italicus",
+  "model": "Askeptosaurus",
+  "script": "askeptosaurus_italicus.py",
+  "sizeCm": 200
+ },
+ {
+  "id": "dinocephalosaurus_orientalis",
+  "model": "Dinocephalosaurus",
+  "script": "dinocephalosaurus_orientalis.py",
+  "sizeCm": 500
+ },
+ {
+  "id": "cartorhynchus_lenticarpus",
+  "model": "Cartorhynchus",
+  "script": "cartorhynchus_lenticarpus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "kannemeyeria_simocephalus",
+  "model": "Kannemeyeria",
+  "script": "kannemeyeria_simocephalus.py",
+  "sizeCm": 300
+ },
+ {
+  "id": "massetognathus_pascuali",
+  "model": "Massetognathus",
+  "script": "massetognathus_pascuali.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "proterosuchus_fergusi",
+  "model": "Proterosuchus",
+  "script": "proterosuchus_fergusi.py",
+  "sizeCm": 160
+ },
+ {
+  "id": "euparkeria_capensis",
+  "model": "Euparkeria",
+  "script": "euparkeria_capensis.py",
+  "sizeCm": 60
+ },
+ {
+  "id": "trilophosaurus_buettneri",
+  "model": "Trilophosaurus",
+  "script": "trilophosaurus_buettneri.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "hypsognathus_fenneri",
+  "model": "Hypsognathus",
+  "script": "hypsognathus_fenneri.py",
+  "sizeCm": 33
+ },
+ {
+  "id": "clevosaurus_hudsoni",
+  "model": "Clevosaurus",
+  "script": "clevosaurus_hudsoni.py",
+  "sizeCm": 30
+ },
+ {
+  "id": "lotosaurus_adentus",
+  "model": "Lotosaurus",
+  "script": "lotosaurus_adentus.py",
+  "sizeCm": 250
+ },
+ {
+  "id": "riojasaurus_incertus",
+  "model": "Riojasaurus",
+  "script": "riojasaurus_incertus.py",
+  "sizeCm": 650
+ }
+]

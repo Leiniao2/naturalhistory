@@ -1,9 +1,2421 @@
 {
   "_doc": "Per-model settings for nh_quality.py (--quality). detail: skin | scales | shell | none; mapSize: normal map px; hero: also export <Model>_Hero.fbx for close-ups. Models not listed use 'default'. Command-line --detail / --map-size / --hero override.",
-  "default": {"detail": "skin", "mapSize": 512, "hero": false},
+  "default": {
+    "detail": "skin",
+    "mapSize": 512,
+    "hero": false
+  },
   "models": {
-    "FlexicalymeneMeeki": {"detail": "shell"},
-    "Dunkleosteus": {"detail": "skin", "hero": true},
-    "TyrannosaurusRex": {"detail": "scales", "mapSize": 1024, "hero": true}
+    "Acantherpestes": {
+      "detail": "shell"
+    },
+    "Acanthodes": {
+      "detail": "scales"
+    },
+    "Acanthostega": {
+      "detail": "skin"
+    },
+    "AcinonyxPardinensis": {
+      "detail": "skin"
+    },
+    "AcrophocaLongirostris": {
+      "detail": "skin"
+    },
+    "Actinostroma": {
+      "detail": "shell"
+    },
+    "AcutiramusMacrophthalmus": {
+      "detail": "shell"
+    },
+    "Aeger": {
+      "detail": "shell"
+    },
+    "AegirocassisBenmoulai": {
+      "detail": "shell"
+    },
+    "AegyptopithecusZeuxis": {
+      "detail": "skin"
+    },
+    "AenocyonDirus": {
+      "detail": "skin"
+    },
+    "AepycamelusGiraffinus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AfricanElephant": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AiluravusMacrurus": {
+      "detail": "skin"
+    },
+    "Akmonistion": {
+      "detail": "skin"
+    },
+    "AllaeochelysCrassesculpta": {
+      "detail": "scales"
+    },
+    "AllodesmusKernensis": {
+      "detail": "skin"
+    },
+    "Allosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AmbulocetusNatans": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AmbystomaMexicanum": {
+      "detail": "skin"
+    },
+    "AmericanAlligator": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AmericanManatee": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Amphibamus": {
+      "detail": "skin"
+    },
+    "AmphicyonIngens": {
+      "detail": "skin"
+    },
+    "Amplectobelua": {
+      "detail": "shell"
+    },
+    "Anchiornis": {
+      "detail": "skin"
+    },
+    "AndrewsarchusMongoliensis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AndriasMatthewi": {
+      "detail": "skin"
+    },
+    "Ankylosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Anomalocaris": {
+      "detail": "shell"
+    },
+    "Antarctilamna": {
+      "detail": "skin"
+    },
+    "Anteosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Anthracodromeus": {
+      "detail": "scales"
+    },
+    "Anthracosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AnthropornisNordenskjoeldi": {
+      "detail": "skin"
+    },
+    "AntilocapraAmericana": {
+      "detail": "skin"
+    },
+    "Anurognathus": {
+      "detail": "skin"
+    },
+    "AptenodytesForsteri": {
+      "detail": "skin"
+    },
+    "ArandaspisPrionotolepis": {
+      "detail": "shell"
+    },
+    "Arborea": {
+      "detail": "skin"
+    },
+    "Archaeopteryx": {
+      "detail": "skin"
+    },
+    "ArchaeotheriumMortoni": {
+      "detail": "skin"
+    },
+    "Archaeothyris": {
+      "detail": "skin"
+    },
+    "Archegosaurus": {
+      "detail": "skin"
+    },
+    "Archelon": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Archimedes": {
+      "detail": "shell"
+    },
+    "ArctinurusBoltoni": {
+      "detail": "shell"
+    },
+    "ArctodusSimus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ArdipithecusRamidus": {
+      "detail": "skin"
+    },
+    "ArgentavisMagnificens": {
+      "detail": "skin"
+    },
+    "Argentinosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ArsinoitheriumZitteli": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ArthropleuraArmata": {
+      "detail": "shell"
+    },
+    "ArthropleuraCristata": {
+      "detail": "shell"
+    },
+    "Askeptosaurus": {
+      "detail": "scales"
+    },
+    "Aspidorhynchus": {
+      "detail": "scales"
+    },
+    "Asteriornis": {
+      "detail": "skin"
+    },
+    "AstraspisDesiderata": {
+      "detail": "shell"
+    },
+    "AteleaspisTessellata": {
+      "detail": "shell"
+    },
+    "Atopodentatus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "AtractosteusSimplex": {
+      "detail": "scales"
+    },
+    "Aulacephalodon": {
+      "detail": "skin"
+    },
+    "Auroralumina": {
+      "detail": "skin"
+    },
+    "AustralopithecusAfarensis": {
+      "detail": "skin"
+    },
+    "Austriadactylus": {
+      "detail": "skin"
+    },
+    "BalaenopteraMusculus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "BaldEagle": {
+      "detail": "skin"
+    },
+    "BarbourofelisFricki": {
+      "detail": "skin"
+    },
+    "BarylambdaFaberi": {
+      "detail": "skin"
+    },
+    "Baryonyx": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "BasilosaurusCetoides": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "BeefTapeworm": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Beelzebufo": {
+      "detail": "skin"
+    },
+    "Belantsea": {
+      "detail": "skin"
+    },
+    "Beothukis": {
+      "detail": "skin"
+    },
+    "Biarmosuchus": {
+      "detail": "skin"
+    },
+    "BisonPriscus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Bojophlebia": {
+      "detail": "shell"
+    },
+    "Borealopelta": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Bothriolepis": {
+      "detail": "shell"
+    },
+    "BoverisuchusMagnifrontis": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Brachiosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "BrachiospongiaDigitata": {
+      "detail": "shell"
+    },
+    "Brachydectes": {
+      "detail": "skin"
+    },
+    "Bradgatia": {
+      "detail": "skin"
+    },
+    "BrainCoral": {
+      "detail": "shell"
+    },
+    "Bransonella": {
+      "detail": "skin"
+    },
+    "BrontoscorpioAnglicus": {
+      "detail": "shell"
+    },
+    "BrownRat": {
+      "detail": "skin"
+    },
+    "BuboScandiacus": {
+      "detail": "skin"
+    },
+    "Bunostegos": {
+      "detail": "scales"
+    },
+    "Cacops": {
+      "detail": "skin"
+    },
+    "CaliforniaCondor": {
+      "detail": "skin"
+    },
+    "Camarasaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Cambroraster": {
+      "detail": "shell"
+    },
+    "CampanileGiganteum": {
+      "detail": "shell"
+    },
+    "Camptosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Campylocephalus": {
+      "detail": "shell"
+    },
+    "CaneToad": {
+      "detail": "skin"
+    },
+    "CanisLupus": {
+      "detail": "skin"
+    },
+    "Captorhinus": {
+      "detail": "scales"
+    },
+    "CarbonemysCofrinii": {
+      "detail": "scales"
+    },
+    "CarcharodonCarcharias": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "CarcharodonHastalis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "CarcinosomaNewlini": {
+      "detail": "shell"
+    },
+    "Carnotaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Cartorhynchus": {
+      "detail": "skin"
+    },
+    "CaryocrinitesOrnatus": {
+      "detail": "shell"
+    },
+    "Casea": {
+      "detail": "skin"
+    },
+    "Castorocauda": {
+      "detail": "skin"
+    },
+    "CastoroidesOhioensis": {
+      "detail": "skin"
+    },
+    "Cephalaspis": {
+      "detail": "shell"
+    },
+    "CeratiocarisPapilio": {
+      "detail": "shell"
+    },
+    "Ceratodus": {
+      "detail": "scales"
+    },
+    "CeratogaulusHatcheri": {
+      "detail": "skin"
+    },
+    "Ceratosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ChalicotheriumGrande": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Champsosaurus": {
+      "detail": "scales"
+    },
+    "Charnia": {
+      "detail": "skin"
+    },
+    "Charniodiscus": {
+      "detail": "skin"
+    },
+    "Cheiracanthus": {
+      "detail": "scales"
+    },
+    "Cheirolepis": {
+      "detail": "scales"
+    },
+    "ChelonoidisNiger": {
+      "detail": "scales"
+    },
+    "ChelotritonParadoxus": {
+      "detail": "skin"
+    },
+    "ChesapectenJeffersonius": {
+      "detail": "shell"
+    },
+    "Chimpanzee": {
+      "detail": "skin"
+    },
+    "ChironexFleckeri": {
+      "detail": "skin"
+    },
+    "Cistecephalus": {
+      "detail": "skin"
+    },
+    "Citipati": {
+      "detail": "scales"
+    },
+    "Cladoselache": {
+      "detail": "skin"
+    },
+    "Clevosaurus": {
+      "detail": "scales"
+    },
+    "ClypeasterAegyptiacus": {
+      "detail": "shell"
+    },
+    "Coccosteus": {
+      "detail": "shell"
+    },
+    "Cochleosaurus": {
+      "detail": "skin"
+    },
+    "CoelodontaAntiquitatis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Coelophysis": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ColumnariaAlveolata": {
+      "detail": "shell"
+    },
+    "CommonDolphin": {
+      "detail": "skin"
+    },
+    "Compsognathus": {
+      "detail": "scales"
+    },
+    "Confuciusornis": {
+      "detail": "skin"
+    },
+    "ConusGeographus": {
+      "detail": "shell"
+    },
+    "CoryphodonEocaenus": {
+      "detail": "skin"
+    },
+    "Cotylorhynchus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Coypu": {
+      "detail": "skin"
+    },
+    "Crassigyrinus": {
+      "detail": "skin"
+    },
+    "Cretoxyrhina": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "CrocusClam": {
+      "detail": "shell"
+    },
+    "CrotalocrinitesRugosus": {
+      "detail": "shell"
+    },
+    "Cryptoclidus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Cupressocrinites": {
+      "detail": "shell"
+    },
+    "Cyamodus": {
+      "detail": "scales"
+    },
+    "Cymbospondylus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Cynognathus": {
+      "detail": "skin"
+    },
+    "DaeodonShoshonensis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dakosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dapedium": {
+      "detail": "scales"
+    },
+    "DarwiniusMasillae": {
+      "detail": "skin"
+    },
+    "Darwinopterus": {
+      "detail": "skin"
+    },
+    "DasornisEmuinus": {
+      "detail": "skin"
+    },
+    "Deinocheirus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DeinogalerixKoenigswaldi": {
+      "detail": "skin"
+    },
+    "Deinonychus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Deinosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DeinotheriumGiganteum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dendrerpeton": {
+      "detail": "skin"
+    },
+    "Desmatodon": {
+      "detail": "skin"
+    },
+    "Desmatosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DesmostylusHesperus": {
+      "detail": "skin"
+    },
+    "DevilClam": {
+      "detail": "shell"
+    },
+    "Diadectes": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DickinsoniaCostata": {
+      "detail": "skin"
+    },
+    "Dicynodon": {
+      "detail": "skin"
+    },
+    "Didelphodon": {
+      "detail": "skin"
+    },
+    "Diictodon": {
+      "detail": "skin"
+    },
+    "Dilophosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dimetrodon": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DimetrodonBorealis": {
+      "detail": "skin"
+    },
+    "Dimorphodon": {
+      "detail": "skin"
+    },
+    "Dinocephalosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DinocrocutaGigantea": {
+      "detail": "skin"
+    },
+    "DinornisRobustus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Diplocaulus": {
+      "detail": "skin"
+    },
+    "Diplodocus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DiprotodonOptatum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dipterus": {
+      "detail": "scales"
+    },
+    "DoedicurusClavicaudatus": {
+      "detail": "shell",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dolichorhynchops": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "DorudonAtrox": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Drepanaspis": {
+      "detail": "shell"
+    },
+    "Drepanosaurus": {
+      "detail": "scales"
+    },
+    "DromornisStirtoni": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dryosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Dunkleosteus": {
+      "detail": "skin",
+      "hero": true
+    },
+    "Earthworm": {
+      "detail": "skin"
+    },
+    "Echinochimaera": {
+      "detail": "skin"
+    },
+    "EchinognathusClevelandi": {
+      "detail": "shell"
+    },
+    "Edaphosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Edestus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Edmontosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Effigia": {
+      "detail": "scales"
+    },
+    "Elasmosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ElasmotheriumSibiricum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ElectricEel": {
+      "detail": "scales"
+    },
+    "Elginia": {
+      "detail": "scales"
+    },
+    "Elonichthys": {
+      "detail": "scales"
+    },
+    "Elpistostege": {
+      "detail": "scales"
+    },
+    "EmbolotheriumAndrewsi": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Enchodus": {
+      "detail": "scales"
+    },
+    "Encrinus": {
+      "detail": "shell"
+    },
+    "EnhydriodonDikikae": {
+      "detail": "skin"
+    },
+    "EntelognathusPrimordialis": {
+      "detail": "shell"
+    },
+    "Eogyrinus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "EohippusAngustidens": {
+      "detail": "skin"
+    },
+    "Eoraptor": {
+      "detail": "scales"
+    },
+    "EpicyonHaydeni": {
+      "detail": "skin"
+    },
+    "EpoicotheriumUnicum": {
+      "detail": "skin"
+    },
+    "ErettopterusBilobus": {
+      "detail": "shell"
+    },
+    "EriptychiusAmericanus": {
+      "detail": "shell"
+    },
+    "Eryon": {
+      "detail": "shell"
+    },
+    "Eryops": {
+      "detail": "skin"
+    },
+    "Erythrosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Essexella": {
+      "detail": "skin"
+    },
+    "Estemmenosuchus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "EstemmenosuchusMirabilis": {
+      "detail": "skin"
+    },
+    "EucalyptocrinitesCrassus": {
+      "detail": "shell"
+    },
+    "Euchambersia": {
+      "detail": "skin"
+    },
+    "Eucritta": {
+      "detail": "skin"
+    },
+    "Eudibamus": {
+      "detail": "scales"
+    },
+    "Eudimorphodon": {
+      "detail": "skin"
+    },
+    "Euoplocephalus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Euparkeria": {
+      "detail": "scales"
+    },
+    "Euphanerops": {
+      "detail": "shell"
+    },
+    "EurotamanduaJoresi": {
+      "detail": "shell"
+    },
+    "EurypterusRemipes": {
+      "detail": "shell"
+    },
+    "EusarcanaObesa": {
+      "detail": "shell"
+    },
+    "Eusthenopteron": {
+      "detail": "scales"
+    },
+    "Falcatus": {
+      "detail": "skin"
+    },
+    "Favosites": {
+      "detail": "shell"
+    },
+    "FireSponge": {
+      "detail": "shell"
+    },
+    "FlexicalymeneMeeki": {
+      "detail": "shell"
+    },
+    "FlyingFish": {
+      "detail": "scales"
+    },
+    "Fractofusus": {
+      "detail": "skin"
+    },
+    "Funisia": {
+      "detail": "skin"
+    },
+    "Fuxianhuia": {
+      "detail": "shell"
+    },
+    "Gallimimus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Gargoyleosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "GastornisGiganteus": {
+      "detail": "skin"
+    },
+    "Gemuendina": {
+      "detail": "shell"
+    },
+    "Gerrothorax": {
+      "detail": "skin"
+    },
+    "GiantAfricanSnail": {
+      "detail": "shell"
+    },
+    "GiantClam": {
+      "detail": "shell"
+    },
+    "GiantOtter": {
+      "detail": "skin"
+    },
+    "GiantPanda": {
+      "detail": "skin"
+    },
+    "Giganotosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "GigantophisGarstini": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Gigantoproductus": {
+      "detail": "shell"
+    },
+    "Gigantoscorpio": {
+      "detail": "shell"
+    },
+    "Gigantospongia": {
+      "detail": "shell"
+    },
+    "Gigantspinosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Gigatitan": {
+      "detail": "shell"
+    },
+    "GlyptocrinusDecadactylus": {
+      "detail": "shell"
+    },
+    "GlyptodonClavipes": {
+      "detail": "shell",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "GlyptotheriumTexanum": {
+      "detail": "shell"
+    },
+    "Gnathorhiza": {
+      "detail": "scales"
+    },
+    "Gogonasus": {
+      "detail": "scales"
+    },
+    "GomphotheriumAngustidens": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Gorgonops": {
+      "detail": "skin"
+    },
+    "GreenIguana": {
+      "detail": "scales"
+    },
+    "GreenSeaTurtle": {
+      "detail": "scales"
+    },
+    "Greererpeton": {
+      "detail": "skin"
+    },
+    "GreyWhale": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Griphognathus": {
+      "detail": "scales"
+    },
+    "Groenlandaspis": {
+      "detail": "shell"
+    },
+    "Guanlong": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Guiyu": {
+      "detail": "scales"
+    },
+    "Halszkaraptor": {
+      "detail": "scales"
+    },
+    "HalysitesCatenularia": {
+      "detail": "shell"
+    },
+    "Hatzegopteryx": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "HazeliaPalmata": {
+      "detail": "shell"
+    },
+    "Helianthaster": {
+      "detail": "shell"
+    },
+    "Helicoprion": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Henodus": {
+      "detail": "scales"
+    },
+    "Herrerasaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Hesperornis": {
+      "detail": "skin"
+    },
+    "Heterodontosaurus": {
+      "detail": "scales"
+    },
+    "Hibbertopterus": {
+      "detail": "shell"
+    },
+    "HieraaetusMoorei": {
+      "detail": "skin"
+    },
+    "HipparionMediterraneum": {
+      "detail": "skin"
+    },
+    "HippopotamusAmphibius": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Hippurites": {
+      "detail": "shell"
+    },
+    "Holoptychius": {
+      "detail": "scales"
+    },
+    "HomoNeanderthalensis": {
+      "detail": "skin"
+    },
+    "HoplitomeryxMatthei": {
+      "detail": "skin"
+    },
+    "HoplophoneusPrimaevus": {
+      "detail": "skin"
+    },
+    "Hovasaurus": {
+      "detail": "scales"
+    },
+    "HungioidesBohemicus": {
+      "detail": "shell"
+    },
+    "Hupehsuchus": {
+      "detail": "skin"
+    },
+    "Hurdia": {
+      "detail": "shell"
+    },
+    "HyaenodonHorridus": {
+      "detail": "skin"
+    },
+    "Hybodus": {
+      "detail": "skin"
+    },
+    "Hylonomus": {
+      "detail": "scales"
+    },
+    "Hyneria": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Hyperodapedon": {
+      "detail": "scales"
+    },
+    "Hypsognathus": {
+      "detail": "scales"
+    },
+    "HyracodonNebraskensis": {
+      "detail": "skin"
+    },
+    "Ianthasaurus": {
+      "detail": "skin"
+    },
+    "IcaronycterisIndex": {
+      "detail": "skin"
+    },
+    "Ichthyornis": {
+      "detail": "skin"
+    },
+    "Ichthyosaurus": {
+      "detail": "skin"
+    },
+    "Ichthyostega": {
+      "detail": "skin"
+    },
+    "Iguanodon": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "IndohyusIndirae": {
+      "detail": "skin"
+    },
+    "Iniopteryx": {
+      "detail": "skin"
+    },
+    "Inostrancevia": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "InostranceviaLatifrons": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "IocrinusSubcrassus": {
+      "detail": "shell"
+    },
+    "IowagnathusGrandis": {
+      "detail": "skin"
+    },
+    "Ischyodus": {
+      "detail": "skin"
+    },
+    "IsotelusGigas": {
+      "detail": "shell"
+    },
+    "IsotelusMaximus": {
+      "detail": "shell"
+    },
+    "IsotelusRex": {
+      "detail": "shell"
+    },
+    "Jaekelopterus": {
+      "detail": "shell"
+    },
+    "Jaguar": {
+      "detail": "skin"
+    },
+    "JamoytiusKerwoodi": {
+      "detail": "shell"
+    },
+    "Janassa": {
+      "detail": "skin"
+    },
+    "JapaneseAbalone": {
+      "detail": "shell"
+    },
+    "JosephoartigasiaMonesi": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Kalligramma": {
+      "detail": "shell"
+    },
+    "Kangaroo": {
+      "detail": "skin"
+    },
+    "Kannemeyeria": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Kaprosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Karaurus": {
+      "detail": "skin"
+    },
+    "Kayentachelys": {
+      "detail": "scales"
+    },
+    "Kayentatherium": {
+      "detail": "skin"
+    },
+    "Keichousaurus": {
+      "detail": "scales"
+    },
+    "KelenkenGuillermoi": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Kentrosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Keraterpeton": {
+      "detail": "skin"
+    },
+    "Kerygmachela": {
+      "detail": "shell"
+    },
+    "KnightiaEocaena": {
+      "detail": "scales"
+    },
+    "KomodoDragon": {
+      "detail": "scales"
+    },
+    "Kronosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "KubanochoerusGigas": {
+      "detail": "skin"
+    },
+    "KumimanuBiceae": {
+      "detail": "skin"
+    },
+    "Lagerpeton": {
+      "detail": "scales"
+    },
+    "LaophisCrotaloides": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Leaellynasaura": {
+      "detail": "scales"
+    },
+    "Leedsichthys": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "LepidasterGrayi": {
+      "detail": "shell"
+    },
+    "Lepidotes": {
+      "detail": "scales"
+    },
+    "LeptictidiumNasutum": {
+      "detail": "skin"
+    },
+    "Leptolepis": {
+      "detail": "scales"
+    },
+    "Lesothosaurus": {
+      "detail": "scales"
+    },
+    "Liliensternus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Limusaurus": {
+      "detail": "scales"
+    },
+    "Lion": {
+      "detail": "skin"
+    },
+    "Liopleurodon": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Lisowicia": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "LithornisCeletius": {
+      "detail": "skin"
+    },
+    "Lithostrotion": {
+      "detail": "shell"
+    },
+    "LivyatanMelvillei": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "LoganelliaScotica": {
+      "detail": "shell"
+    },
+    "Longisquama": {
+      "detail": "scales"
+    },
+    "Lotosaurus": {
+      "detail": "scales"
+    },
+    "Lycaenops": {
+      "detail": "skin"
+    },
+    "Lycosuchus": {
+      "detail": "skin"
+    },
+    "Lystrosaurus": {
+      "detail": "skin"
+    },
+    "MaasaiGiraffe": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MachairodusAphanistus": {
+      "detail": "skin"
+    },
+    "Machimosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Mackenzia": {
+      "detail": "shell"
+    },
+    "MacraucheniaPatachonica": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Maiasaura": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Majungasaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Mamenchisaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Mandageria": {
+      "detail": "scales"
+    },
+    "MantaRay": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Massetognathus": {
+      "detail": "skin"
+    },
+    "Massospondylus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Mastodonsaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Materpiscis": {
+      "detail": "shell"
+    },
+    "Mawsonia": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Mawsonites": {
+      "detail": "skin"
+    },
+    "Mazothairos": {
+      "detail": "shell"
+    },
+    "Mcnamaraspis": {
+      "detail": "shell"
+    },
+    "MegaceropsColoradensis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Megachirella": {
+      "detail": "scales"
+    },
+    "Megalocephalus": {
+      "detail": "skin"
+    },
+    "MegalocerosGiganteus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MegalochelysAtlas": {
+      "detail": "scales"
+    },
+    "Megalodon": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MegalograptusOhioensis": {
+      "detail": "shell"
+    },
+    "Megalosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MegamastaxAmblyodus": {
+      "detail": "scales"
+    },
+    "Meganeura": {
+      "detail": "shell"
+    },
+    "Meganeuropsis": {
+      "detail": "shell"
+    },
+    "MegapiranhaParanensis": {
+      "detail": "scales"
+    },
+    "Megarachne": {
+      "detail": "shell"
+    },
+    "MegatheriumAmericanum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MegatheriumTarijense": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MellivoraCapensis": {
+      "detail": "skin"
+    },
+    "MerychippusInsignis": {
+      "detail": "skin"
+    },
+    "MerycoidodonCulbertsoni": {
+      "detail": "skin"
+    },
+    "MesohippusBairdi": {
+      "detail": "skin"
+    },
+    "Mesolimulus": {
+      "detail": "shell"
+    },
+    "MesonyxObtusidens": {
+      "detail": "skin"
+    },
+    "MesopithecusPentelicus": {
+      "detail": "skin"
+    },
+    "Mesosaurus": {
+      "detail": "scales"
+    },
+    "MetaxytheriumFloridanum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Metoposaurus": {
+      "detail": "skin"
+    },
+    "Metriorhynchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "MiacisParvivorus": {
+      "detail": "skin"
+    },
+    "Microraptor": {
+      "detail": "scales"
+    },
+    "Miguashaia": {
+      "detail": "scales"
+    },
+    "Mimipiscis": {
+      "detail": "scales"
+    },
+    "Mischoptera": {
+      "detail": "shell"
+    },
+    "MixopterusKiaeri": {
+      "detail": "shell"
+    },
+    "Mixosaurus": {
+      "detail": "skin"
+    },
+    "MoeritheriumLyonsi": {
+      "detail": "skin"
+    },
+    "Mononykus": {
+      "detail": "scales"
+    },
+    "MoorishIdol": {
+      "detail": "scales"
+    },
+    "Moorowipora": {
+      "detail": "shell"
+    },
+    "Mosasaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Moschops": {
+      "detail": "skin"
+    },
+    "MourasuchusArendsi": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "NajashRionegrina": {
+      "detail": "scales"
+    },
+    "Namapoikia": {
+      "detail": "shell"
+    },
+    "Namurotypus": {
+      "detail": "shell"
+    },
+    "NesodonImbricatus": {
+      "detail": "skin"
+    },
+    "Nigersaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "NimbadonLavarackorum": {
+      "detail": "skin"
+    },
+    "Nothosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ObdurodonDicksoni": {
+      "detail": "skin"
+    },
+    "OceanSunfish": {
+      "detail": "scales"
+    },
+    "OdobenocetopsPeruvianus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Odontochelys": {
+      "detail": "scales"
+    },
+    "Odontogriphus": {
+      "detail": "shell"
+    },
+    "OliveBaboon": {
+      "detail": "skin"
+    },
+    "Onchopristis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "OncorhynchusRastrosus": {
+      "detail": "scales"
+    },
+    "Onychodus": {
+      "detail": "scales"
+    },
+    "OnychopterellaAugusti": {
+      "detail": "shell"
+    },
+    "Ophiacodon": {
+      "detail": "skin"
+    },
+    "OphiophagusHannah": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Ophthalmosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "OrcinusOrca": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "OrnateButterflyfish": {
+      "detail": "scales"
+    },
+    "Orthacanthus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Oryctodromeus": {
+      "detail": "scales"
+    },
+    "Pachycephalosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PachycrocutaBrevirostris": {
+      "detail": "skin"
+    },
+    "PakicetusAttocki": {
+      "detail": "skin"
+    },
+    "Palaeocoma": {
+      "detail": "shell"
+    },
+    "Palaeoisopus": {
+      "detail": "shell"
+    },
+    "PalaeolagusHaydeni": {
+      "detail": "skin"
+    },
+    "Palaeoniscum": {
+      "detail": "scales"
+    },
+    "PalaeophisColossaeus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Palaeorhincodon": {
+      "detail": "skin"
+    },
+    "Pambdelurion": {
+      "detail": "shell"
+    },
+    "Panderichthys": {
+      "detail": "scales"
+    },
+    "ParaceratheriumTransouralicum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Paradoxides": {
+      "detail": "shell"
+    },
+    "Parasaurolophus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Patagotitan": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Pederpes": {
+      "detail": "skin"
+    },
+    "PelagornisChilensis": {
+      "detail": "skin"
+    },
+    "PeltephilusFerox": {
+      "detail": "shell"
+    },
+    "Pentacrinites": {
+      "detail": "shell"
+    },
+    "PentecopterusDecorahensis": {
+      "detail": "shell"
+    },
+    "PerlemoenAbalone": {
+      "detail": "shell"
+    },
+    "PerucetusColossus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Petrolacosaurus": {
+      "detail": "scales"
+    },
+    "PezosirenPortelli": {
+      "detail": "skin"
+    },
+    "PhareodusEncaustus": {
+      "detail": "scales"
+    },
+    "PharyngolepisOblongus": {
+      "detail": "shell"
+    },
+    "PhenacodusPrimaevus": {
+      "detail": "skin"
+    },
+    "PhiomiaSerridens": {
+      "detail": "skin"
+    },
+    "Phlegethontia": {
+      "detail": "skin"
+    },
+    "PhorusrhacosLongissimus": {
+      "detail": "skin"
+    },
+    "PhysornisFortis": {
+      "detail": "skin"
+    },
+    "Placerias": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Placodus": {
+      "detail": "scales"
+    },
+    "PlainsZebra": {
+      "detail": "skin"
+    },
+    "Plateosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PlatybelodonGrangeri": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Platycrinites": {
+      "detail": "shell"
+    },
+    "Platyhystrix": {
+      "detail": "skin"
+    },
+    "Platypus": {
+      "detail": "skin"
+    },
+    "PlesiadapisTricuspidens": {
+      "detail": "skin"
+    },
+    "Plesiosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Pleurosaurus": {
+      "detail": "scales"
+    },
+    "Pliosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PongoPygmaeus": {
+      "detail": "skin"
+    },
+    "PorkTapeworm": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PorophoraspisCrenulata": {
+      "detail": "shell"
+    },
+    "PortugueseManOWar": {
+      "detail": "skin"
+    },
+    "Postosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PresbyornisPervetus": {
+      "detail": "skin"
+    },
+    "PrimobuccoMcgrewi": {
+      "detail": "skin"
+    },
+    "Primocandelabrum": {
+      "detail": "skin"
+    },
+    "Prionosuchus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ProconsulAfricanus": {
+      "detail": "skin"
+    },
+    "Procynosuchus": {
+      "detail": "skin"
+    },
+    "Proganochelys": {
+      "detail": "scales"
+    },
+    "Prognathodon": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PromissumPulchrum": {
+      "detail": "skin"
+    },
+    "Proterogyrinus": {
+      "detail": "skin"
+    },
+    "Proterosuchus": {
+      "detail": "scales"
+    },
+    "ProtocerasCeler": {
+      "detail": "skin"
+    },
+    "Protoceratops": {
+      "detail": "scales"
+    },
+    "Protorosaurus": {
+      "detail": "scales"
+    },
+    "Protostega": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Protosuchus": {
+      "detail": "scales"
+    },
+    "Protungulatum": {
+      "detail": "skin"
+    },
+    "Psarolepis": {
+      "detail": "scales"
+    },
+    "Psittacosaurus": {
+      "detail": "scales"
+    },
+    "Pteranodon": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Pteraspis": {
+      "detail": "shell"
+    },
+    "Pteridinium": {
+      "detail": "skin"
+    },
+    "Pterodactylus": {
+      "detail": "skin"
+    },
+    "Pterodaustro": {
+      "detail": "skin"
+    },
+    "PterygotusAnglicus": {
+      "detail": "shell"
+    },
+    "Pulmonoscorpius": {
+      "detail": "shell"
+    },
+    "Purgatorius": {
+      "detail": "skin"
+    },
+    "PurussaurusBrasiliensis": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "PyrotheriumRomeroi": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "QilinyuRostrata": {
+      "detail": "shell"
+    },
+    "Quetzalcoatlus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Rangea": {
+      "detail": "skin"
+    },
+    "RaphusCucullatus": {
+      "detail": "skin"
+    },
+    "RedKingCrab": {
+      "detail": "shell"
+    },
+    "Repenomamus": {
+      "detail": "skin"
+    },
+    "Retiophyllia": {
+      "detail": "shell"
+    },
+    "Rhabdoderma": {
+      "detail": "scales"
+    },
+    "Rhamphorhynchus": {
+      "detail": "skin"
+    },
+    "RhamphosuchusCrassidens": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Rhinconichthys": {
+      "detail": "scales"
+    },
+    "Rhizodus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Riojasaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "RodhocetusKasranii": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Rubidgea": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Rugosodon": {
+      "detail": "skin"
+    },
+    "SacabambaspisJanvieri": {
+      "detail": "shell"
+    },
+    "Sagenodus": {
+      "detail": "scales"
+    },
+    "SahelanthropusTchadensis": {
+      "detail": "skin"
+    },
+    "SalmoSalar": {
+      "detail": "scales"
+    },
+    "Saltasaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SamotheriumBoissieri": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Sanajeh": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SaniwaEnsidens": {
+      "detail": "scales"
+    },
+    "Sarcoprion": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Sarcosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SarkastodonMongoliensis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Saurichthys": {
+      "detail": "scales"
+    },
+    "Sauripterus": {
+      "detail": "scales"
+    },
+    "Saurosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ScarletMacaw": {
+      "detail": "skin"
+    },
+    "Scelidosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Scutosaurus": {
+      "detail": "scales"
+    },
+    "ScyphocrinitesElegans": {
+      "detail": "shell"
+    },
+    "Secodontosaurus": {
+      "detail": "skin"
+    },
+    "Seymouria": {
+      "detail": "skin"
+    },
+    "Shantungosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Shikamaia": {
+      "detail": "shell"
+    },
+    "ShonisaurusPopularis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ShonisaurusSikanniensis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Shunosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Sidneyia": {
+      "detail": "shell"
+    },
+    "Silesaurus": {
+      "detail": "scales"
+    },
+    "SimbakubwaKutokaafrika": {
+      "detail": "skin"
+    },
+    "Simosuchus": {
+      "detail": "scales"
+    },
+    "Sinodelphys": {
+      "detail": "skin"
+    },
+    "Sinosauropteryx": {
+      "detail": "scales"
+    },
+    "Siphusauctum": {
+      "detail": "skin"
+    },
+    "SivapithecusIndicus": {
+      "detail": "skin"
+    },
+    "SivatheriumGiganteum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SlimoniaAcuminata": {
+      "detail": "shell"
+    },
+    "SmallGiantClam": {
+      "detail": "shell"
+    },
+    "SmilodonGracilis": {
+      "detail": "skin"
+    },
+    "SmilodonPopulator": {
+      "detail": "skin"
+    },
+    "Smilosuchus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Smok": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SmutsiaGigantea": {
+      "detail": "shell"
+    },
+    "Spathobatis": {
+      "detail": "skin"
+    },
+    "SpeckledRattlesnake": {
+      "detail": "scales"
+    },
+    "Sphenacodon": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "SpheniscusUrbinai": {
+      "detail": "skin"
+    },
+    "Spinoaequalis": {
+      "detail": "scales"
+    },
+    "Spinosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Spirometra": {
+      "detail": "skin"
+    },
+    "Squalicorax": {
+      "detail": "skin"
+    },
+    "SqualodonCalvertensis": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "StaghornCoral": {
+      "detail": "shell"
+    },
+    "Stegosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Stenodictya": {
+      "detail": "shell"
+    },
+    "Stethacanthus": {
+      "detail": "skin"
+    },
+    "StriatolamiaMacrota": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "StruthioCamelus": {
+      "detail": "skin"
+    },
+    "StupendemysGeographicus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Stylonurus": {
+      "detail": "shell"
+    },
+    "Styracosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Suminia": {
+      "detail": "skin"
+    },
+    "SunburstAnemone": {
+      "detail": "skin"
+    },
+    "SuperbLyrebird": {
+      "detail": "skin"
+    },
+    "Supersaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Swartpuntia": {
+      "detail": "skin"
+    },
+    "SynthetocerasTricornatus": {
+      "detail": "skin"
+    },
+    "TableCoral": {
+      "detail": "shell"
+    },
+    "TaeniolabisTaoensis": {
+      "detail": "skin"
+    },
+    "Tanystropheus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Tapinocephalus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Tarbosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "TeleocerasMajor": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Temnodontosaurus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Terataspis": {
+      "detail": "shell"
+    },
+    "Terrestrisuchus": {
+      "detail": "scales"
+    },
+    "ThalassocnusNatans": {
+      "detail": "skin"
+    },
+    "Thalattoarchon": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Thecosmilia": {
+      "detail": "shell"
+    },
+    "Thectardis": {
+      "detail": "shell"
+    },
+    "Therizinosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ThoatheriumMinusculum": {
+      "detail": "skin"
+    },
+    "ThreeToedSloth": {
+      "detail": "skin"
+    },
+    "Thrinaxodon": {
+      "detail": "skin"
+    },
+    "ThylacinusCynocephalus": {
+      "detail": "skin"
+    },
+    "ThylacoleoCarnifex": {
+      "detail": "skin"
+    },
+    "ThylacosmilusAtrox": {
+      "detail": "skin"
+    },
+    "Tianyulong": {
+      "detail": "scales"
+    },
+    "Tiktaalik": {
+      "detail": "scales"
+    },
+    "Titanichthys": {
+      "detail": "shell",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "TitanoboaCerrejonensis": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Titanokorys": {
+      "detail": "shell"
+    },
+    "TitanonarkeMolini": {
+      "detail": "skin"
+    },
+    "Titanophoneus": {
+      "detail": "skin"
+    },
+    "Torvosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "ToxodonPlatensis": {
+      "detail": "skin"
+    },
+    "Triceratops": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Trilophosaurus": {
+      "detail": "scales"
+    },
+    "TrimerusDelphinocephalus": {
+      "detail": "shell"
+    },
+    "Tropeognathus": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Trucidocynodon": {
+      "detail": "skin"
+    },
+    "Tulerpeton": {
+      "detail": "skin"
+    },
+    "Tullimonstrum": {
+      "detail": "skin"
+    },
+    "Tungsenia": {
+      "detail": "scales"
+    },
+    "Turinia": {
+      "detail": "shell"
+    },
+    "TwoToedSloth": {
+      "detail": "skin"
+    },
+    "Tylosaurus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Typothorax": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "TyrannosaurusRex": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "TyrianMetaltail": {
+      "detail": "skin"
+    },
+    "Uintacrinus": {
+      "detail": "shell"
+    },
+    "UintatheriumAnceps": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Undina": {
+      "detail": "scales"
+    },
+    "UrsusMaritimus": {
+      "detail": "skin"
+    },
+    "UrtinotheriumIncisivum": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Utahraptor": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Varanops": {
+      "detail": "skin"
+    },
+    "VeiledChameleon": {
+      "detail": "scales"
+    },
+    "Velociraptor": {
+      "detail": "scales"
+    },
+    "Ventastega": {
+      "detail": "skin"
+    },
+    "Ventogyrus": {
+      "detail": "skin"
+    },
+    "VulcanopsJennyworthyae": {
+      "detail": "skin"
+    },
+    "Waagenophyllum": {
+      "detail": "shell"
+    },
+    "WakaleoVanderleueri": {
+      "detail": "skin"
+    },
+    "WanderingAlbatross": {
+      "detail": "skin"
+    },
+    "WesternRockLobster": {
+      "detail": "shell"
+    },
+    "Westlothiana": {
+      "detail": "skin"
+    },
+    "WhiteTailedDeer": {
+      "detail": "skin"
+    },
+    "Whiteia": {
+      "detail": "scales"
+    },
+    "WoollyMammoth": {
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Xenacanthus": {
+      "detail": "skin"
+    },
+    "Xiphactinus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Yilingia": {
+      "detail": "skin"
+    },
+    "Yorgia": {
+      "detail": "skin"
+    },
+    "Yutyrannus": {
+      "detail": "scales",
+      "mapSize": 1024,
+      "hero": true
+    },
+    "Zalambdalestes": {
+      "detail": "skin"
+    }
   }
 }
