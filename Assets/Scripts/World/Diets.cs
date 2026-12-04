@@ -17,7 +17,8 @@ namespace NaturalHistory.World
             g != null && g.Definition != null && g.Cell != null && SpeciesColonies.Instance != null
             && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g);
 
-        public static string Describe(SpeciesDefinition def)
+        // max: how many names a list shows before "and N more" (the Encyclopedia shows them all)
+        public static string Describe(SpeciesDefinition def, int max = 6)
         {
             if (def == null) return "";
             var habitats = Habitats(def);
@@ -28,25 +29,44 @@ namespace NaturalHistory.World
                 case "Detritivore":    return Loc.F("Eats dead matter and microbes on its tile ({0})", habitats);
                 case "Photosynthetic": return Loc.T("Lives on sunlight");
                 case "Scavenger":      return Loc.T("Eats carcasses and leftovers of any animal on its tile or next to it");
-                case "Parasite":       return Loc.F("Lives on or in its host, which must share its tile: {0}", Names(def.hosts));
-                case "Omnivore":       return Loc.F("Eats the plants of its own tile ({0}) or hunts: {1}", habitats, Prey(def));
-                case "Carnivore":      return Loc.F("Hunts: {0}", Prey(def));
+                case "Parasite":       return Loc.F("Lives on or in its host, which must be on its tile or next to it: {0}", Names(def.hosts, max));
+                case "Omnivore":       return Loc.F("Eats the plants of its own tile ({0}) or hunts: {1}", habitats, Prey(def, max));
+                case "Carnivore":      return Loc.F("Hunts: {0}", Prey(def, max));
                 default:               return Loc.T(def.diet ?? "");
             }
         }
 
         // The hunter's prey as the food web sees it: its list and nothing else (FoodWeb.IsPrey)
-        private static string Prey(SpeciesDefinition def) =>
-            def.prey is { Count: > 0 } ? Loc.F("{0}, on its tile or next to it", Names(def.prey)) : Loc.T("none");
+        private static string Prey(SpeciesDefinition def, int max) =>
+            def.prey is { Count: > 0 } ? Loc.F("{0}, on its tile or next to it", Names(def.prey, max)) : Loc.T("none");
 
-        // species ids and groups, by name
-        private static string Names(IEnumerable<string> tokens)
+        // The other side of the food web, for the Encyclopedia: the species living at the same time
+        // that hunt this one (FoodWeb.IsPrey) and that live on it (FoodWeb.IsHost); empty lines left out
+        public static IEnumerable<string> Enemies(SpeciesDefinition def, int max = 12)
+        {
+            if (def == null || GameDataLoader.Species == null) yield break;
+            var mates = GameDataLoader.Species.Where(o => o != null && o.id != def.id && Overlap(o, def)).ToList();
+            var hunters = mates.Where(o => FoodWeb.IsPrey(o, def)).Select(o => o.commonName);
+            var parasites = mates.Where(o => o.diet == "Parasite" && FoodWeb.IsHost(o, def)).Select(o => o.commonName);
+            if (hunters.Any()) yield return Loc.F("Hunted by: {0}", Names(hunters, max));
+            if (parasites.Any()) yield return Loc.F("Parasites: {0}", Names(parasites, max));
+        }
+
+        private static int Age(string age, int empty) =>
+            string.IsNullOrEmpty(age) ? empty : System.Enum.TryParse(age, true, out GeologicalAge a) ? (int)a : 0;
+        private static bool Overlap(SpeciesDefinition a, SpeciesDefinition b) =>
+            Age(a.firstAge, 0) <= Age(b.lastAge, (int)GeologicalAge.Quaternary)
+            && Age(b.firstAge, 0) <= Age(a.lastAge, (int)GeologicalAge.Quaternary);
+
+        // species ids, common names and groups, by name; past max, "and N more"
+        private static string Names(IEnumerable<string> tokens, int max = 6)
         {
             var names = (tokens ?? Enumerable.Empty<string>())
                 .Select(t => GameDataLoader.GetSpecies(t) is { } s ? Loc.T(s.commonName) : Loc.T(t))
                 .Distinct().ToList();
             if (names.Count == 0) return Loc.T("none");
-            return names.Count > 6 ? string.Join(", ", names.Take(6)) + "…" : string.Join(", ", names);
+            return names.Count > max ? Loc.F("{0} and {1} more", string.Join(", ", names.Take(max)), names.Count - max)
+                                     : string.Join(", ", names);
         }
 
         private static string Habitats(SpeciesDefinition def) =>

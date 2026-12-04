@@ -22237,8 +22237,8 @@
    "v": "吃所在格或相邻格任何动物的尸体和残渣"
   },
   {
-   "k": "Lives on or in its host, which must share its tile: {0}",
-   "v": "寄生在宿主身上或体内，宿主须在同一格：{0}"
+   "k": "Lives on or in its host, which must be on its tile or next to it: {0}",
+   "v": "寄生在宿主身上或体内，宿主须在本格或相邻格：{0}"
   },
   {
    "k": "Eats the plants of its own tile ({0}) or hunts: {1}",
@@ -27023,6 +27023,22 @@
   {
    "k": "Cetacean",
    "v": "鲸类"
+  },
+  {
+   "k": "the {0} fed on its host",
+   "v": "{0}吸取了宿主的养分"
+  },
+  {
+   "k": "Hunted by: {0}",
+   "v": "天敌：{0}"
+  },
+  {
+   "k": "Parasites: {0}",
+   "v": "寄生者：{0}"
+  },
+  {
+   "k": "{0} and {1} more",
+   "v": "{0}等另外{1}种"
   }
  ]
 }

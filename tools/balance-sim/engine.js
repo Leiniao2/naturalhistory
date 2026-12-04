@@ -257,6 +257,13 @@
     return hunter.prey.some(p => tokenMatches(p, other) || (other.clades || []).includes(p.toLowerCase()));
   }
 
+  // FoodWeb.IsHost: on the parasite's host list (species id, species group or clade tag)
+  function isHost(parasite, other) {
+    if (!other || other.id === parasite.id) return false;
+    return parasite.hosts.some(h => tokenMatches(h, other) || (other.clades || []).includes(h.toLowerCase()));
+  }
+  const HOST_SHARE = 0.1; // Combat.HostShare
+
   // ---------- the map ----------
   // Hex grid, pointy tops, odd rows shifted right ("odd-r"); no wrap
   const NB_EVEN = [[1, 0], [-1, 0], [0, -1], [-1, -1], [0, 1], [-1, 1]];
@@ -336,7 +343,9 @@
     sizeRatio(a, b) { return Math.max(a.def.sizeCm, 0.0001) / Math.max(b.def.sizeCm, 0.0001); }
     sizesMatch(a, b) { const r = this.sizeRatio(a, b); return r <= P.maxSizeRatio && r >= 1 / P.maxSizeRatio; }
     overwhelms(a, b) { return this.sizeRatio(a, b) < 1 && (has(a, "swarm") || has(a, "blood_feeding")); }
-    canFight(a, b) { return this.sizesMatch(a, b) || this.overwhelms(a, b) || this.swallows(a, b); }
+    canFight(a, b) { return this.sizesMatch(a, b) || this.overwhelms(a, b) || this.swallows(a, b) || this.parasitizes(a, b); }
+    parasitizes(a, b) { return a.def.diet === "Parasite" && isHost(a.def, b.def); }
+    blowRatio(a, b) { const r = this.sizeRatio(a, b); return this.parasitizes(a, b) || this.parasitizes(b, a) ? clamp(r, 1 / P.maxSizeRatio, P.maxSizeRatio) : r; }
     isPredation(a, b) { return isPrey(a.def, b.def); }
     unswallowable(g, crush) { return !crush && (has(g, "spines") || has(g, "roll_up") || has(g, "shell_retreat")); }
     swallows(a, b) { return this.isPredation(a, b) && !this.unswallowable(b, has(a, "crushing_bite")); }
@@ -374,6 +383,9 @@
     // The biggest foreign group in the attacker's layer on the tile
     defender(attacker, i) {
       if (this.hidden(i)) return null;
+      // a parasite goes for its biggest host there, in any layer
+      const host = this.groupsAt(i).filter(g => this.foes(attacker, g) && this.parasitizes(attacker, g)).sort((x, y) => y.def.sizeCm - x.def.sizeCm)[0];
+      if (host) return host;
       const layer = this.layer(attacker);
       return this.groupsAt(i).filter(g => this.foes(attacker, g) && this.layer(g) === layer)
         .sort((x, y) => y.def.sizeCm - x.def.sizeCm)[0] || null;
@@ -383,8 +395,8 @@
         for (const o of this.groupsAt(t)) if (o !== g && o !== except && o.side === g.side) return true;
       return false;
     }
-    damage(from, to) { return from.stats.attack / Math.max(1, to.stats.defense) * era(from.def) * this.sizeRatio(from, to); }
-    backDamage(d, a) { return d.stats.defense / Math.max(1, a.stats.attack) * era(d.def) * this.sizeRatio(d, a); }
+    damage(from, to) { return from.stats.attack / Math.max(1, to.stats.defense) * era(from.def) * this.blowRatio(from, to); }
+    backDamage(d, a) { return d.stats.defense / Math.max(1, a.stats.attack) * era(d.def) * this.blowRatio(d, a); }
 
     // Combat.Predict: what an attack would do, with no chance in it. moved: it gets there by moving first
     predict(a, d, moved) {
@@ -397,6 +409,7 @@
       const acted = a.acted || moved;
       let dealt = this.damage(a, d);
       if (overwhelm) dealt = Math.max(dealt, 0.1 * d.stats.hp);
+      if (this.parasitizes(a, d)) dealt = Math.max(dealt, HOST_SHARE * d.stats.hp);
       if (has(a, "electric_shock")) dealt *= 1.5;
       if (has(a, "pack_hunting") && this.friendNear(a, d.cell, d)) dealt *= 1.5;
       if (has(a, "charge") && acted) dealt *= 1.5;
@@ -408,7 +421,7 @@
       if (has(d, "chemical_spray")) hurt += 0.1 * a.stats.hp;
       if (dealt >= d.hp) { f.kills = true; f.back = this.loss(a, hurt, false); return f; }
       f.ambush = has(a, "ambush") && !acted && !has(d, "vigilance");
-      const back = f.ambush ? 0 : this.backDamage(d, a) * (has(d, "tail_weapon") ? 2 : 1);
+      const back = f.ambush || this.parasitizes(a, d) ? 0 : this.backDamage(d, a) * (has(d, "tail_weapon") ? 2 : 1);
       f.back = this.loss(a, back + hurt, false);
       return f;
     }
@@ -459,6 +472,7 @@
       }
       let dealt = this.damage(a, d);
       if (overwhelm) dealt = Math.max(dealt, 0.1 * d.stats.hp);
+      if (this.parasitizes(a, d)) { dealt = Math.max(dealt, HOST_SHARE * d.stats.hp); notes.push("吸取宿主养分"); }
       if (has(a, "electric_shock")) dealt *= 1.5;
       if (has(a, "pack_hunting") && this.friendNear(a, d.cell, d)) { dealt *= 1.5; notes.push("群猎"); }
       if (has(a, "charge") && a.acted) { dealt *= 1.5; notes.push("冲锋"); }
@@ -494,7 +508,7 @@
 
       let ambush = has(a, "ambush") && !a.acted;
       if (ambush && has(d, "vigilance")) { ambush = false; notes.push("伏击被识破"); }
-      const back = ambush ? 0 : this.backDamage(d, a) * (has(d, "tail_weapon") ? 2 : 1);
+      const back = ambush || this.parasitizes(a, d) ? 0 : this.backDamage(d, a) * (has(d, "tail_weapon") ? 2 : 1);
       if (ambush) notes.push("伏击：无反击");
       else if (has(d, "tail_weapon")) notes.push("尾锤反击");
       const lost = this.loss(a, back + hurt);
@@ -575,6 +589,8 @@
       const out = [];
       for (const n of this.nb[from]) {
         if (this.hidden(n)) continue;
+        const host = this.groupsAt(n).filter(o => this.foes(g, o) && this.parasitizes(g, o)).sort((x, y) => y.def.sizeCm - x.def.sizeCm)[0];
+        if (host) { out.push({ tile: n, def: host }); continue; }
         const d = this.groupsAt(n).filter(o => this.foes(g, o) && this.layer(o) === layer).sort((x, y) => y.def.sizeCm - x.def.sizeCm)[0];
         if (d) out.push({ tile: n, def: d });
       }
@@ -591,7 +607,7 @@
         case "ForageOrPrey": return fits || near(d => isPrey(g.def, d));
         case "Prey": return near(d => isPrey(g.def, d));
         case "Carrion": return near(isAnimal);
-        case "Host": return this.groupsAt(g.cell).some(o => o !== g && g.def.hosts.some(h => tokenMatches(h, o.def)));
+        case "Host": return near(d => isHost(g.def, d));
       }
       return true;
     }
@@ -718,7 +734,7 @@
       // fight it from a neighbour in the same layer
       for (const n of game.nb[o.cell]) {
         if (!canEnter(g.def, game.cells[n], game.age)) continue;
-        if (layerOfNiche(nicheOf(g.def, game.cells[n], game.age)) !== game.layer(o)) continue;
+        if (!game.parasitizes(g, o) && layerOfNiche(nicheOf(g.def, game.cells[n], game.age)) !== game.layer(o)) continue;
         if (!dist.has(n)) { dist.set(n, 0); queue.push(n); }
       }
     }
@@ -753,7 +769,8 @@
       if (isWaterKind(ka) !== isWaterKind(kb)) continue;
       const ca = { kind: ka }, cb = { kind: kb };
       if (!canPlace(a, ca, age) || !canPlace(b, cb, age)) continue;
-      if (layerOfNiche(nicheOf(a, ca, age)) !== layerOfNiche(nicheOf(b, cb, age))) continue;
+      const hosts = (a.diet === "Parasite" && isHost(a, b)) || (b.diet === "Parasite" && isHost(b, a));
+      if (!hosts && layerOfNiche(nicheOf(a, ca, age)) !== layerOfNiche(nicheOf(b, cb, age))) continue;
       const cost = (a.habitats.includes(ka) ? 0 : 2) + (b.habitats.includes(kb) ? 0 : 2) + (ka === kb ? 0 : 0.1);
       if (!best || cost < best.cost) best = { ka, kb, cost };
     }
@@ -814,7 +831,7 @@
     setOverrides(o) { overrides = o || {}; invalidate(); },
     getOverrides: () => overrides,
     invalidate, roundHE, era, power, raw, statsOf, abilitiesOf, medianOf, balancedPower,
-    nicheOf, layerOfNiche, canEnter, canPlace, fitsHabitat, stressOf, foodSource, isPrey, isWaterKind, styleOf,
+    nicheOf, layerOfNiche, isHost, canEnter, canPlace, fitsHabitat, stressOf, foodSource, isPrey, isWaterKind, styleOf,
     Game, aiPhase, autoPlay, duel, matchup, meetingGround, has,
   };
 })(typeof window !== "undefined" ? window : globalThis);

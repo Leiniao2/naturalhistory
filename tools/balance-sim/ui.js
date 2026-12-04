@@ -15,7 +15,7 @@
   const NICHE_ZH = { Microbe: "微生物（<1 cm）", Herbivore: "植食者", Carnivore: "肉食者", Scavenger: "食腐者", Pollinator: "传粉者", SeaSurface: "水面",
     Underground: "地下", Plankton: "浮游（<1 cm）", FilterFeeder: "滤食者", Predator: "捕食者", Benthic: "底栖", Grazer: "藻食者", Summit: "山顶", Air: "空中" };
   const LAYER_ZH = { surface: "地表层", under: "水下/地下层", sky: "天空层" };
-  const FOOD_ZH = { Forage: "觅食（需栖息地）", Prey: "捕猎（需猎物在本格或相邻）", ForageOrPrey: "觅食或捕猎", Carrion: "食腐（需附近有动物）", Host: "寄生（宿主需同格）" };
+  const FOOD_ZH = { Forage: "觅食（需栖息地）", Prey: "捕猎（需猎物在本格或相邻）", ForageOrPrey: "觅食或捕猎", Carrion: "食腐（需附近有动物）", Host: "寄生（宿主需在本格或相邻）" };
   const dietZh = d => D.zh[d] || d;
   const groupZh = new Map(D.species.map(s => [s.group.toLowerCase(), s.groupZh]));
   const tokenZh = t => (N.byId.get(t)?.zh) || groupZh.get(t.toLowerCase()) || D.zh[t] || t;
@@ -325,8 +325,9 @@
     let best = null;
     for (const [from, r] of reachCache) {
       if (r.passOnly || r.steps >= g.actions || !game.nb[from].includes(i)) continue;
-      const layer = N.layerOfNiche(N.nicheOf(g.def, game.cells[from], game.age));
-      const d = game.groupsAt(i).filter(o => game.foes(g, o) && game.layer(o) === layer).sort((a, b) => b.def.sizeCm - a.def.sizeCm)[0];
+      const save = [g.cell, g.niche]; g.cell = from; g.niche = N.nicheOf(g.def, game.cells[from], game.age);
+      const d = game.defender(g, i);
+      [g.cell, g.niche] = save;
       if (!d || !game.canFight(g, d)) continue;
       const cost = r.steps * 10 + r.hurt;
       if (!best || cost < best.cost) best = { from, cost };
@@ -494,6 +495,12 @@
         <div>食性</div><div>${esc(dietZh(def.diet))}${def.mainDiet ? "（主要：" + esc(dietZh(def.mainDiet)) + "）" : ""} · ${FOOD_ZH[N.foodSource(def)]}</div>
         ${def.prey.length ? `<div>猎物</div><div>${def.prey.map(p => `<span class="tag">${esc(tokenZh(p))}</span>`).join("")}</div>` : (["Prey", "ForageOrPrey"].includes(N.foodSource(def)) ? `<div>猎物</div><div><span class="tag red">无（只能按清单取食）</span></div>` : "")}
         ${def.hosts.length ? `<div>宿主</div><div>${def.hosts.map(p => `<span class="tag">${esc(tokenZh(p))}</span>`).join("")}</div>` : ""}
+        ${(() => {
+          const mates = D.species.filter(o => o.id !== def.id && o.age <= def.lastAge && def.age <= o.lastAge);
+          const tags = l => l.map(o => `<span class="tag">${esc(o.zh)}</span>`).join("");
+          const hunters = mates.filter(o => N.isPrey(o, def)), parasites = mates.filter(o => o.diet === "Parasite" && N.isHost(o, def));
+          return (hunters.length ? `<div>天敌</div><div>${tags(hunters)}</div>` : "") + (parasites.length ? `<div>寄生者</div><div>${tags(parasites)}</div>` : "");
+        })()}
         <div>移动方式</div><div>${STYLE_ZH[def.style] || def.style}</div>
         <div>生态位</div><div>${NICHE_ZH[niche]} · ${LAYER_ZH[N.layerOfNiche(niche)]}</div>
         <div>栖息地</div><div>${def.habitats.map(h => `<span class="tag" style="border-left:8px solid ${T(h)?.color}">${esc(T(h)?.zh || h)}</span>`).join("")}</div>

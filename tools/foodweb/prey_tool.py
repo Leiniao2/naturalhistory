@@ -97,6 +97,16 @@ def check(strict=False, lists=None, only=None):
     for h in sp:
         if only is not None and h["id"] not in only:
             continue
+        if h["diet"] == "Parasite":
+            hosts = h.get("hosts") or []
+            if not hosts:
+                print(f"NO HOSTS: {h['id']}"); problems += 1; continue
+            for a in range(age(h, "firstAge"), age(h, "lastAge") + 1):
+                alive = [s for s in sp if s["id"] != h["id"] and age(s, "firstAge") <= a <= age(s, "lastAge")
+                         and any(matches(t, s, tags) for t in hosts)]
+                if not alive:
+                    print(f"NO HOST ALIVE: {h['id']} in {AGES[a]} (hosts {hosts})"); problems += 1
+            continue
         if h["diet"] not in HUNTERS:
             if h.get("prey"):
                 print(f"NOT A HUNTER but has prey: {h['id']} ({h['diet']})"); problems += 1

@@ -13,7 +13,9 @@ namespace NaturalHistory.World
     //    with no list eats nothing, and nothing is found "all over its habitat"
     //  - omnivores manage with either (plants of their habitat, or their listed prey)
     //  - scavengers need some other animals on the tile or next to it
-    //  - parasites need their host on the same tile
+    //  - parasites (blood feeders included) need a group of their host on the tile or next to it
+    //    ("hosts": species ids, species groups or clade tags); they never eat it (Combat: they take
+    //    a share of its HP instead)
     public static class FoodWeb
     {
         public enum FoodSource { Forage, Prey, ForageOrPrey, Carrion, Host }
@@ -52,7 +54,7 @@ namespace NaturalHistory.World
                 FoodSource.ForageOrPrey => SpeciesColonies.FitsHabitat(def, cell) || AnyNear(cell, colonies, self, other => IsPrey(def, other)),
                 FoodSource.Prey         => AnyNear(cell, colonies, self, other => IsPrey(def, other)),
                 FoodSource.Carrion      => AnyNear(cell, colonies, self, IsAnimal),
-                FoodSource.Host         => System.Linq.Enumerable.Any(colonies.GroupsAt(cell), g => IsHost(def, g, self)),
+                FoodSource.Host         => AnyNear(cell, colonies, self, other => IsHost(def, other)),
                 _                       => true,
             };
         }
@@ -73,11 +75,12 @@ namespace NaturalHistory.World
             return false;
         }
 
-        private static bool IsHost(SpeciesDefinition parasite, ColonyGroup group, ColonyGroup self)
+        // Whether `other` is on the parasite's host list (species ids, species groups or clade tags)
+        public static bool IsHost(SpeciesDefinition parasite, SpeciesDefinition other)
         {
-            if (group == null || group == self || parasite.hosts == null) return false;
+            if (parasite?.hosts == null || other == null || other.id == parasite.id) return false;
             foreach (var h in parasite.hosts)
-                if (Matches(h, group.Definition)) return true;
+                if (Matches(h, other) || HasTag(other, h)) return true;
             return false;
         }
 

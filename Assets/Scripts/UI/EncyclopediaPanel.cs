@@ -224,7 +224,8 @@ namespace NaturalHistory.UI
 
             var lines = new List<string> { Loc.T(def.group), Span(def) };
             if (!string.IsNullOrEmpty(def.diet)) lines.Add(Loc.F("Diet: {0}", Loc.T(def.diet)));
-            lines.Add(World.Diets.Describe(def));
+            lines.Add(World.Diets.Describe(def, int.MaxValue));
+            lines.AddRange(World.Diets.Enemies(def));
             if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", AnimalPanel.FormatSize(def.sizeCm)));
             if (def.habitats is { Count: > 0 })
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(AnimalPanel.HabitatName))));

@@ -17,6 +17,11 @@ namespace NaturalHistory.World
     //  - An animal attacking something on its prey list (FoodWeb.IsPrey; whatever the two eat or
     //    how big they are) eats it: the prey is wiped out whatever its HP, and the hunter heals by
     //    the HP the prey had left (up to its maximum).
+    //  - A parasite (diet "Parasite", blood feeders included) attacking a tile goes for the biggest
+    //    of its hosts there (FoodWeb.IsHost), in any layer and whatever its size, and never eats
+    //    it: the host loses a share of its HP (at least HostShare of its maximum) and cannot
+    //    strike back at the parasite feeding on it; a host attacking its parasite does so as if
+    //    the two were no more than MaxSizeRatio apart.
     //  - A defender with an ink cloud (once a turn) slips away to a free neighbouring tile instead,
     //    and the tile it left is blacked out (Ink: nobody sees into it or attacks it) until the end
     //    of the next turn.
@@ -30,6 +35,7 @@ namespace NaturalHistory.World
     public static class Combat
     {
         public const float MaxSizeRatio = 10f;
+        public const float HostShare = 0.1f; // of the host's maximum HP, at least, when a parasite strikes it
 
         // Every loss and gain of HP is whole points. A group's own (blows, counterattacks, stings and
         // spines, poison, hunger, disasters and healing of every kind) round to the nearest with the
@@ -62,6 +68,11 @@ namespace NaturalHistory.World
         {
             var colonies = SpeciesColonies.Instance;
             if (attacker == null || cell == null || colonies == null || Ink.Hides(cell)) return null;
+            var host = colonies.GroupsAt(cell)
+                .Where(g => g != null && g.Definition != null && Foes(attacker, g) && Parasitizes(attacker, g))
+                .OrderByDescending(Size)
+                .FirstOrDefault();
+            if (host != null) return host; // a parasite goes for its biggest host there, in any layer
             return colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g))
                 .OrderByDescending(Size)
@@ -71,7 +82,21 @@ namespace NaturalHistory.World
         // Sizes close enough to fight, a swarm or blood feeder going for something bigger (Abilities),
         // or the attacker's prey, whatever its size, if it can be swallowed whole (Unswallowable)
         public static bool CanFight(ColonyGroup attacker, ColonyGroup defender) =>
-            SizesMatch(attacker, defender) || Overwhelms(attacker, defender) || Swallows(attacker, defender);
+            SizesMatch(attacker, defender) || Overwhelms(attacker, defender) || Swallows(attacker, defender)
+            || Parasitizes(attacker, defender);
+
+        // A parasite attacking one of its hosts (FoodWeb.IsHost): any size, any layer, never eaten
+        public static bool Parasitizes(ColonyGroup attacker, ColonyGroup defender) =>
+            attacker?.Definition != null && defender?.Definition != null && attacker.Definition.diet == "Parasite"
+            && FoodWeb.IsHost(attacker.Definition, defender.Definition);
+
+        // Size ratio for the blow between `from` and `to`: a parasite and its host count as no more
+        // than MaxSizeRatio apart either way (a flea neither fells nor is felled by a whale's bulk)
+        private static float BlowRatio(ColonyGroup from, ColonyGroup to)
+        {
+            float r = SizeRatio(from, to);
+            return Parasitizes(from, to) || Parasitizes(to, from) ? Mathf.Clamp(r, 1f / MaxSizeRatio, MaxSizeRatio) : r;
+        }
 
         // The attacker eats the defender whole: its prey, and not spiny, rolled up or shelled against it
         public static bool Swallows(ColonyGroup attacker, ColonyGroup defender) =>
@@ -90,14 +115,14 @@ namespace NaturalHistory.World
         // and a later species hits an earlier one all the harder), harder with its player's realm
         // abilities (RealmAbilities.AttackBoost)
         public static float Damage(ColonyGroup from, ColonyGroup to) =>
-            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * SizeRatio(from, to) * Difficulty(from, to)
+            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * BlowRatio(from, to) * Difficulty(from, to)
             * (1f + RealmAbilities.AttackBoost(from, to));
 
         // What the attacker takes back: the defender's defense / the attacker's attack × the defender's
         // era factor, so a strong attack on a weak defender costs little and a feeble one on a
         // well-defended foe costs a lot
         public static float BackDamage(ColonyGroup defender, ColonyGroup attacker) =>
-            (float)defender.Stats.defense / Mathf.Max(1, attacker.Stats.attack) * CombatStats.Era(defender.Definition) * SizeRatio(defender, attacker) * Difficulty(defender, attacker);
+            (float)defender.Stats.defense / Mathf.Max(1, attacker.Stats.attack) * CombatStats.Era(defender.Definition) * BlowRatio(defender, attacker) * Difficulty(defender, attacker);
 
         // What an attack would do, without doing it (the hover preview, UI/AttackPreview): the same
         // reckoning as Strike, but with no chance in it, so autotomy, poisons and holds over the next
@@ -124,6 +149,7 @@ namespace NaturalHistory.World
             bool acted = attacker.ActedThisTurn || moved;
             float dealt = Damage(attacker, defender);
             if (overwhelm) dealt = Mathf.Max(dealt, 0.1f * defender.MaxHp);
+            if (Parasitizes(attacker, defender)) dealt = Mathf.Max(dealt, HostShare * defender.MaxHp);
             if (Abilities.Has(attacker, Abilities.ElectricShock)) dealt *= 1.5f;
             if (Abilities.Has(attacker, Abilities.PackHunting) && FriendNear(attacker, defender.Cell, defender)) dealt *= 1.5f;
             if (Abilities.Has(attacker, Abilities.Charge) && acted) dealt *= 1.5f;
@@ -148,7 +174,7 @@ namespace NaturalHistory.World
             if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
             f.ambush = Abilities.Has(attacker, Abilities.Ambush) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune;
-            float back = f.ambush ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+            float back = f.ambush || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                          * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
             f.back = attacker.Loss(back + hurt, false);
             return f;
@@ -211,6 +237,7 @@ namespace NaturalHistory.World
 
             float dealt = Damage(attacker, defender);
             if (overwhelm) dealt = Mathf.Max(dealt, 0.1f * defender.MaxHp); // many small bites still add up
+            if (Parasitizes(attacker, defender)) { dealt = Mathf.Max(dealt, HostShare * defender.MaxHp); notes.Add(Loc.F("the {0} fed on its host", A)); }
             if (Abilities.Has(attacker, Abilities.ElectricShock)) dealt *= 1.5f; // through half the defense, about
             if (Abilities.Has(attacker, Abilities.PackHunting) && FriendNear(attacker, defender.Cell, defender)) { dealt *= 1.5f; notes.Add(Loc.T("a pack attack")); }
             if (Abilities.Has(attacker, Abilities.Charge) && attacker.ActedThisTurn) { dealt *= 1.5f; notes.Add(Loc.F("the {0} charged", A)); }
@@ -284,7 +311,7 @@ namespace NaturalHistory.World
 
             bool ambush = Abilities.Has(attacker, Abilities.Ambush) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune)) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
-            float back = ambush ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+            float back = ambush || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                        * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));

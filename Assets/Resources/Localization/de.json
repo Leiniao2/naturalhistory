@@ -21977,8 +21977,8 @@
    "v": "Frisst Aas und Reste jedes Tieres auf dem eigenen oder einem Nachbarfeld"
   },
   {
-   "k": "Lives on or in its host, which must share its tile: {0}",
-   "v": "Lebt auf oder in seinem Wirt, der auf demselben Feld sein muss: {0}"
+   "k": "Lives on or in its host, which must be on its tile or next to it: {0}",
+   "v": "Lebt auf oder in seinem Wirt, der auf seinem Feld oder einem Nachbarfeld sein muss: {0}"
   },
   {
    "k": "Eats the plants of its own tile ({0}) or hunts: {1}",
@@ -26079,6 +26079,22 @@
   {
    "k": "Cetacean",
    "v": "Wale"
+  },
+  {
+   "k": "the {0} fed on its host",
+   "v": "{0} zehrte von seinem Wirt"
+  },
+  {
+   "k": "Hunted by: {0}",
+   "v": "Gejagt von: {0}"
+  },
+  {
+   "k": "Parasites: {0}",
+   "v": "Parasiten: {0}"
+  },
+  {
+   "k": "{0} and {1} more",
+   "v": "{0} und {1} weitere"
   }
  ]
 }

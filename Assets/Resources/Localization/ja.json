@@ -21977,8 +21977,8 @@
    "v": "自分のマスか隣のマスにいる動物の死骸や食べ残しを食べる"
   },
   {
-   "k": "Lives on or in its host, which must share its tile: {0}",
-   "v": "宿主の体表や体内で暮らし、宿主は同じマスにいなければならない：{0}"
+   "k": "Lives on or in its host, which must be on its tile or next to it: {0}",
+   "v": "宿主の体表や体内で暮らし、宿主は同じマスか隣のマスにいなければならない：{0}"
   },
   {
    "k": "Eats the plants of its own tile ({0}) or hunts: {1}",
@@ -26435,6 +26435,22 @@
   {
    "k": "Cetacean",
    "v": "クジラ類"
+  },
+  {
+   "k": "the {0} fed on its host",
+   "v": "{0}は宿主から栄養を奪った"
+  },
+  {
+   "k": "Hunted by: {0}",
+   "v": "天敵：{0}"
+  },
+  {
+   "k": "Parasites: {0}",
+   "v": "寄生者：{0}"
+  },
+  {
+   "k": "{0} and {1} more",
+   "v": "{0}ほか{1}種"
   }
  ]
 }

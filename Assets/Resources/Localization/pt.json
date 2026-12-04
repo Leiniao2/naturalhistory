@@ -21977,8 +21977,8 @@
    "v": "Come carcaças e restos de qualquer animal na sua casa ou numa vizinha"
   },
   {
-   "k": "Lives on or in its host, which must share its tile: {0}",
-   "v": "Vive sobre ou dentro do hospedeiro, que deve partilhar a sua casa: {0}"
+   "k": "Lives on or in its host, which must be on its tile or next to it: {0}",
+   "v": "Vive sobre ou dentro do hospedeiro, que deve estar na sua casa ou numa vizinha: {0}"
   },
   {
    "k": "Eats the plants of its own tile ({0}) or hunts: {1}",
@@ -26079,6 +26079,22 @@
   {
    "k": "Cetacean",
    "v": "Cetáceos"
+  },
+  {
+   "k": "the {0} fed on its host",
+   "v": "{0} alimentou-se do hospedeiro"
+  },
+  {
+   "k": "Hunted by: {0}",
+   "v": "Caçado por: {0}"
+  },
+  {
+   "k": "Parasites: {0}",
+   "v": "Parasitas: {0}"
+  },
+  {
+   "k": "{0} and {1} more",
+   "v": "{0} e mais {1}"
   }
  ]
 }

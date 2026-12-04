@@ -369,9 +369,10 @@ namespace NaturalHistory.Players
         {
             if (Ink.CanEscape(foe, g)) return 0f; // it would only slip away
             bool predation = Combat.Swallows(g, foe);
-            float dealt = Combat.Damage(g, foe);
+            var forecast = Combat.Parasitizes(g, foe) ? Combat.Predict(g, foe, false) : default; // a share of its host's HP
+            float dealt = forecast.canFight ? forecast.dealt : Combat.Damage(g, foe);
             bool kills = predation || dealt >= foe.Hp;
-            float back = kills ? 0f : Combat.BackDamage(foe, g);
+            float back = kills ? 0f : forecast.canFight ? forecast.back : Combat.BackDamage(foe, g);
             float risk = back / Mathf.Max(0.1f, g.Hp); // 1 = the counterattack would kill it
             if (risk >= 1f) return 0f;
             float gain = predation ? 1.5f : kills ? 1.2f : dealt / Mathf.Max(1f, foe.MaxHp);

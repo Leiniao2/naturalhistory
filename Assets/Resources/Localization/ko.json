@@ -21977,8 +21977,8 @@
    "v": "자기 칸이나 이웃 칸에 있는 동물의 사체와 찌꺼기를 먹음"
   },
   {
-   "k": "Lives on or in its host, which must share its tile: {0}",
-   "v": "숙주의 몸 위나 안에서 살며, 숙주가 같은 칸에 있어야 함: {0}"
+   "k": "Lives on or in its host, which must be on its tile or next to it: {0}",
+   "v": "숙주의 몸 위나 안에서 살며, 숙주는 같은 칸이나 이웃 칸에 있어야 한다: {0}"
   },
   {
    "k": "Eats the plants of its own tile ({0}) or hunts: {1}",
@@ -26435,6 +26435,22 @@
   {
    "k": "Cetacean",
    "v": "고래류"
+  },
+  {
+   "k": "the {0} fed on its host",
+   "v": "{0}이(가) 숙주에게서 영양을 빼앗았다"
+  },
+  {
+   "k": "Hunted by: {0}",
+   "v": "천적: {0}"
+  },
+  {
+   "k": "Parasites: {0}",
+   "v": "기생자: {0}"
+  },
+  {
+   "k": "{0} and {1} more",
+   "v": "{0} 외 {1}종"
   }
  ]
 }
