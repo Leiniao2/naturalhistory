@@ -255,7 +255,7 @@ namespace NaturalHistory.World
             {
                 case TerrainKind.Rainforest when f > Cover(0.8f):                    return TerrainFeature.Jungle;
                 case TerrainKind.Wetland    when temp > TropicalTemp && f > Cover(0.45f): return TerrainFeature.Jungle;
-                case TerrainKind.FreshWater when temp > 0.6f && f > 0.55f:           return TerrainFeature.Reef;
+                // no natural reefs on the map: reefs are built by players (World/Bioworks)
                 case TerrainKind.Desert     when f > 0.93f:                          return TerrainFeature.Oasis;
                 case TerrainKind.Mountain   when f > 1f - 0.06f * c.volcanism:       return TerrainFeature.Volcano;
             }
