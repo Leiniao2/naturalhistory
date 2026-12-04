@@ -710,6 +710,13 @@
       return;
     }
     if (styleOf(g.def) === "Fixed") return;
+    // going hungry (AiPlayers.TryMove): the nearest tile with food
+    const fedAt = i => { const save = [g.cell, g.niche]; g.cell = i; g.niche = nicheOf(g.def, game.cells[i], game.age); const f = game.hasFood(g); [g.cell, g.niche] = save; return f; };
+    if (P.starvation && !game.hasFood(g)) {
+      let food = null;
+      for (const [i, r] of reach) if (!r.passOnly && i !== g.cell && fedAt(i) && (!food || r.steps + r.hurt < food.cost)) food = { i, cost: r.steps + r.hurt };
+      if (food) { game.move(g, food.i, reach); return; }
+    }
     // badly hurt: rest
     if (g.hp < g.stats.hp * 0.35 && !opts.reckless) return;
     // close in: distance over the whole map to the nearest foe it could fight
@@ -719,7 +726,7 @@
       if (r.passOnly || i === g.cell) continue;
       const d = dist.get(i);
       if (d === undefined) continue;
-      const score = d * 10 + r.hurt * 2 + r.steps * 0.1;
+      const score = d * 10 + r.hurt * 2 + r.steps * 0.1 + (P.starvation && !fedAt(i) ? 15 : 0); // keep to tiles with food
       if (!target || score < target.score) target = { i, score };
     }
     const here = dist.get(g.cell);
