@@ -98,14 +98,14 @@
 | 着色器参数 | 作用 | 用在 |
 |---|---|---|
 | `_Stride` | 髋部以下的顶点前后摆动，当作腿；支持对角步态、四拍步态、跳跃、奔跑 | 地面行走的动物（`mapGait`：Walk、Hop、Slither、Run） |
-| `_Undulate` / `_Coil` | 让笔直的身体变成行进的波浪，或者盘起来 | 蛇、鳗鱼、蠕虫 |
-| `_Flap` | 身体两侧超过某个宽度的部分上下拍动 | 翅膀、鳍 |
+| `_Undulate` / `_Coil` / `_UndulatePlane` | 让笔直的身体变成行进的波浪，或者盘起来；鱼类的波幅集中在尾部（`_UndulateBody.w` > 1），鲸和海牛的尾鳍上下摆（`_UndulatePlane` = 1） | 蛇、鳗鱼、蠕虫；靠尾巴游泳的鱼、鲨、鱼龙、沧龙、鲸（`SpeciesColonies.TailSwimmerGroups` / `FlukeSwimmerGroups`） |
+| `_Flap` / `_FlapZone` | 身体两侧超过某个宽度（`wingRoot`）的部分上下拍动；`finZone` 可以只让身体前后某一段拍动（避开眼柄、步足） | 翅膀；鳐、企鹅、海龟、蛇颈龙、奇虾类、广翅鲎的鳍/鳍肢/桨足（`species.json`：`wingBeat`、`wingRoot`、`wingFlap`、`finZone`） |
 | `_Lash` | 鞭毛、纤毛摆动 | 原生生物 |
 | `_Jaw` | 张开预先标记好的下颌 | 攻击时咬合 |
 | `_Sway` | 越往上摆得越多 | 海床植物 |
 | `_Fur` | 程序化毛发和羽毛 | 哺乳动物、鸟类（`World/AnimalFur`） |
 
-整体动作（沿路径移动、转身、攻击、防御、受击）由 C# 直接移动整个模型完成。每种动物的攻击和防御动作在 `species.json` 里用 `mapAttack` 和 `mapDefense` 配置。
+整体动作（沿路径移动、转身、攻击、防御、受击）由 C# 直接移动整个模型完成。大型动物（地图上 ≥ 0.9 格）休息时多半原地站着，不会不停地换位置走动（`ColonyGroup.BigRestSpan`）。每种动物的攻击和防御动作在 `species.json` 里用 `mapAttack` 和 `mapDefense` 配置。
 
 ---
 

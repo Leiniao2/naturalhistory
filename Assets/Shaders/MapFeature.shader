@@ -17,6 +17,7 @@ Shader "NaturalHistory/MapFeature"
         _Flap ("Wing angle (radians)", Float) = 0
         _FlapRoot ("Wing root (half body width)", Float) = 0
         _FlapSpan ("Wing tip (half span)", Float) = 1
+        [HideInInspector] _FlapZone ("Wing zone: z from, z to, fade, on", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Stride ("Leg swing (radians)", Float) = 0
         [HideInInspector] _StridePhase ("Leg cycle phase", Float) = 0
         [HideInInspector] _StrideLegs ("Hip height, leg length, leg z min, leg z max", Vector) = (0, 1, -1, 1)
@@ -49,6 +50,7 @@ Shader "NaturalHistory/MapFeature"
             float _Flap;
             float _FlapRoot;
             float _FlapSpan;
+            float4 _FlapZone;
             float _Stride;
             float _StridePhase;
             float4 _StrideLegs;
@@ -261,6 +263,7 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float,  _Flap)
             UNITY_DEFINE_INSTANCED_PROP(float,  _FlapRoot)
             UNITY_DEFINE_INSTANCED_PROP(float,  _FlapSpan)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _FlapZone)
             UNITY_DEFINE_INSTANCED_PROP(float,  _Stride)
             UNITY_DEFINE_INSTANCED_PROP(float,  _StridePhase)
             UNITY_DEFINE_INSTANCED_PROP(float4, _StrideLegs)
@@ -283,6 +286,7 @@ Shader "NaturalHistory/MapFeature"
         #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
         #define _FlapRoot       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapRoot)
         #define _FlapSpan       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapSpan)
+        #define _FlapZone       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapZone)
         #define _Stride         UNITY_ACCESS_INSTANCED_PROP(NHProps, _Stride)
         #define _StridePhase    UNITY_ACCESS_INSTANCED_PROP(NHProps, _StridePhase)
         #define _StrideLegs     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideLegs)

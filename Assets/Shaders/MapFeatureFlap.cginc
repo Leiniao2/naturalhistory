@@ -1,7 +1,10 @@
 // Wing/fin beat for MapFeature.shader; needs _Flap, _FlapRoot and _FlapSpan declared first.
 // Rotates everything outboard of |x| = _FlapRoot about the body's long (z) axis, easing in over the
 // first part of the wing so the shoulder doesn't crease, and bending the tips a little further.
-// Inside the root the angle is 0, so the body is untouched.
+// Inside the root the angle is 0, so the body is untouched. _FlapZone (z from, z to, fade, on)
+// limits the beat to a stretch of the body (object space z), fading out at its ends: sea
+// scorpions' swimming paddles but not the walking legs ahead of them, radiodonts' flaps but not
+// their stalked eyes.
 #ifndef MAP_FEATURE_FLAP_INCLUDED
 #define MAP_FEATURE_FLAP_INCLUDED
 
@@ -11,6 +14,8 @@ void ApplyFlap(inout float3 p, inout float3 n)
     float d     = abs(p.x) - _FlapRoot; // distance out along the wing
     float reach = max(_FlapSpan - _FlapRoot, 1e-4);
     float a     = _Flap * (saturate(d / (reach * 0.25)) + 0.35 * saturate(d / reach));
+    if (_FlapZone.w > 0.5)
+        a *= smoothstep(_FlapZone.x, _FlapZone.x + _FlapZone.z, p.z) * (1 - smoothstep(_FlapZone.y - _FlapZone.z, _FlapZone.y, p.z));
     float c = cos(a), s = sin(a);
 
     // rotate (outward, up) by a, so positive angles lift the tips on both sides

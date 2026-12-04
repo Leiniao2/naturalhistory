@@ -806,7 +806,7 @@ namespace NaturalHistory.World
                         pos += forward * (pulse * 0.02f * m.span);
                         rot = hq * Quaternion.Euler(pulse * 2f, 180f, 0f);
                     }
-                    else if (m.undulateAmplitude > 0f) // eels swim with the body wave (Locomote), not a wag
+                    else if (m.undulateAmplitude > 0f || m.flapRate > 0f) // body wave (Locomote) or fin beat (Flap) instead of a wag
                         rot = hq;
                     else // attacks are made head first; a backward swimmer then backs off, still facing the target
                         rot = hq * Quaternion.Euler(0f, Mathf.Sin(t * 7f + p * 3f) * 10f, 0f);
@@ -873,7 +873,7 @@ namespace NaturalHistory.World
                     pos = new Vector3(Mathf.Cos(a) * m.radius, m.basePosition.y + Mathf.Sin(t * 0.9f + m.phase) * 0.008f, Mathf.Sin(a) * m.radius);
                     rot = Backward
                         ? Quaternion.LookRotation(-ahead) * Quaternion.Euler(Mathf.Sin(t * 2f + m.phase) * 2f, 0f, 0f)
-                        : Quaternion.LookRotation(ahead) * Quaternion.Euler(0f, m.undulateAmplitude > 0f ? 0f : Mathf.Sin(t * 3f + m.phase * 3f) * 6f, 0f);
+                        : Quaternion.LookRotation(ahead) * Quaternion.Euler(0f, m.undulateAmplitude > 0f || m.flapRate > 0f ? 0f : Mathf.Sin(t * 3f + m.phase * 3f) * 6f, 0f);
                     break;
                 }
                 case ColonyStyle.Swarm:
