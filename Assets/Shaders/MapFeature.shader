@@ -246,7 +246,7 @@ Shader "NaturalHistory/MapFeature"
 
         CGPROGRAM
         #pragma surface surf Fur fullforwardshadows addshadow vertex:vert
-        #pragma target 3.0
+        #pragma target 3.5 // the detail normal map's tangent space needs more interpolators than 3.0 has
 
         fixed4 _Color;
         float _Flap;
@@ -265,6 +265,8 @@ Shader "NaturalHistory/MapFeature"
         float _Lash;
         float _Jaw;
         float4 _JawBounds;
+        sampler2D _DetailNormal;
+        float _DetailStrength;
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
         #include "MapFeatureLeaves.cginc"
@@ -272,6 +274,7 @@ Shader "NaturalHistory/MapFeature"
         struct Input
         {
             float4 color : COLOR;
+            float2 uv2_DetailNormal; // second UV channel: species detail normal map (nh_quality.py bake)
             // object-space position and normal before any bending (MapFeatureFur), with the banded
             // rock coordinates (BandColor) in w, packed to stay within shader model 3's interpolators
             float4 nhFurPosBand;
@@ -309,6 +312,10 @@ Shader "NaturalHistory/MapFeature"
             o.Albedo *= LeafShade(IN.nhFurPosBand.xyz, IN.nhFurNormalBand.xyz, IN.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
             o.Gloss  = _Fur.x;
             o.Alpha  = 1;
+            // baked scales, wrinkles, growth lines (World/SpeciesDetail); strength 0 = flat
+            half3 detail = UnpackNormal(tex2D(_DetailNormal, IN.uv2_DetailNormal));
+            detail.xy *= _DetailStrength;
+            o.Normal = normalize(detail);
         }
         ENDCG
     }
