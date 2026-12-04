@@ -31,3 +31,6 @@ steam_appid.txt
 # Concept editor save backups
 tools/concept-editor/backups/
 __pycache__/
+
+# Suno WAV masters (kept locally; the game uses the OGG copies in Assets/Resources/Music)
+audio-src/**/*.wav
