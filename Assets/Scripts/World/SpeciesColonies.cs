@@ -184,6 +184,14 @@ namespace NaturalHistory.World
             return true;
         }
 
+        // Slips away to a neighbouring tile out of turn (Ink) and takes its niche there
+        public bool Flee(ColonyGroup group, HexCell to)
+        {
+            if (group == null || !group.FleeTo(to)) return false;
+            Occupy(group);
+            return true;
+        }
+
         private void Occupy(ColonyGroup group)
         {
             Take(group, group.NicheAt(group.Cell)); // in the layer it was in, where the new tile has it
@@ -895,6 +903,7 @@ namespace NaturalHistory.World
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));
+                SpeciesDetail.ApplyNormalMap(block, def); // baked scales/wrinkles, if the species has them
                 if (ColonyGroup.HasJaw(mesh)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(mesh)); } // its mouth opens (ColonyGroup.Jaw)
                 if (def.wingBeat > 0f && flapAmplitude > 0f)
                 {
@@ -962,6 +971,7 @@ namespace NaturalHistory.World
                 member.renderer  = mr;
                 member.filter    = filter;
                 member.block     = block;
+                member.lodMeshes = SpeciesDetail.Lods(def, mesh);
                 group.AddMember(member);
             }
             return footprint;

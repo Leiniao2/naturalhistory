@@ -2917,8 +2917,8 @@
    "v": "Чернильное облако"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "Выпускает чернила и ускользает: при атаке получает вдвое меньше урона, и его нельзя проглотить целиком."
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "Выпускает чернила и ускользает: при нападении вместо этого уходит на свободную соседнюю клетку (раз за ход), а покинутая клетка скрыта чернилами до конца следующего хода."
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "атака стаей"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "{0} скрылся в облаке чернил"
   },
   {
    "k": "the {0} rolled up",
@@ -21997,14 +21993,6 @@
    "v": "{0} — на своей или соседней клетке"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "мелкие животные, не показанные на карте (насекомые, черви, планктон…), есть повсюду в его среде обитания"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "любое животное поменьше на своей или соседней клетке"
-  },
-  {
    "k": "; and ",
    "v": "; а также "
   },
@@ -25931,6 +25919,166 @@
   {
    "k": "no food",
    "v": "нет пищи"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0} напал на {1}, но тот выпустил чернила и ускользнул"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0} выпустит чернила и ускользнёт"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "Ожидается: никто не получит урона"
+  },
+  {
+   "k": "Crustacean",
+   "v": "Ракообразные"
+  },
+  {
+   "k": "Fish",
+   "v": "Рыбы"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "Головоногие"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "Морские членистоногие"
+  },
+  {
+   "k": "Insect",
+   "v": "Насекомые"
+  },
+  {
+   "k": "Bivalve",
+   "v": "Двустворчатые"
+  },
+  {
+   "k": "Mammal",
+   "v": "Млекопитающие"
+  },
+  {
+   "k": "Bird",
+   "v": "Птицы"
+  },
+  {
+   "k": "Reptile",
+   "v": "Рептилии"
+  },
+  {
+   "k": "Amphibian",
+   "v": "Земноводные"
+  },
+  {
+   "k": "Gastropod",
+   "v": "Брюхоногие"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "Медузы"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "Ранние метатерии"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "Усатые киты"
+  },
+  {
+   "k": "Turtle",
+   "v": "Черепахи"
+  },
+  {
+   "k": "Early teleost",
+   "v": "Ранние костистые рыбы"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "Древесные ленивцы"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "Акантоды"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "Палеоспондилиды"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "Ксенакантовые акулы"
+  },
+  {
+   "k": "Squamate",
+   "v": "Чешуйчатые"
+  },
+  {
+   "k": "Early beetle",
+   "v": "Ранние жуки"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "Ранние двустворчатые"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "Галеаспиды"
+  },
+  {
+   "k": "Bactritid",
+   "v": "Бактритиды"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "Плеченогие"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "Ранние птицетазовые"
+  },
+  {
+   "k": "Mollusc",
+   "v": "Моллюски"
+  },
+  {
+   "k": "Raoellid",
+   "v": "Раоеллиды"
+  },
+  {
+   "k": "Condylarth",
+   "v": "Кондиляртры"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "Ранние билатерии"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "Парванкориноморфы"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "Проартикуляты"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "Ругозы"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "Стрекающие"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "Протолягушки"
+  },
+  {
+   "k": "Cetacean",
+   "v": "Китообразные"
   }
  ]
 }

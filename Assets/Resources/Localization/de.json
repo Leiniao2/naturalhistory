@@ -2917,8 +2917,8 @@
    "v": "Tintenwolke"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "Spritzt Tinte und entwischt: Es erleidet bei Angriffen halben Schaden und kann nicht im Ganzen verschluckt werden."
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "Stößt Tinte aus und entwischt: Wird es angegriffen, flieht es stattdessen auf ein freies Nachbarfeld (einmal pro Runde), und das verlassene Feld bleibt bis zum Ende der nächsten Runde in Tinte gehüllt."
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "ein Rudelangriff"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "{0} versteckte sich in einer Tintenwolke"
   },
   {
    "k": "the {0} rolled up",
@@ -21997,14 +21993,6 @@
    "v": "{0}, auf dem eigenen oder einem Nachbarfeld"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "kleine Tiere, die die Karte nicht zeigt (Insekten, Würmer, Plankton …), überall in seinem Lebensraum"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "jedes kleinere Tier auf dem eigenen oder einem Nachbarfeld"
-  },
-  {
    "k": "; and ",
    "v": "; und "
   },
@@ -25931,6 +25919,166 @@
   {
    "k": "no food",
    "v": "kein Futter"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0} griff {1} an, das Tinte ausstieß und entwischte"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0} wird Tinte ausstoßen und entwischen"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "Erwartet: kein Schaden auf beiden Seiten"
+  },
+  {
+   "k": "Crustacean",
+   "v": "Krebstiere"
+  },
+  {
+   "k": "Fish",
+   "v": "Fische"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "Kopffüßer"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "Meeresgliederfüßer"
+  },
+  {
+   "k": "Insect",
+   "v": "Insekten"
+  },
+  {
+   "k": "Bivalve",
+   "v": "Muscheln"
+  },
+  {
+   "k": "Mammal",
+   "v": "Säugetiere"
+  },
+  {
+   "k": "Bird",
+   "v": "Vögel"
+  },
+  {
+   "k": "Reptile",
+   "v": "Reptilien"
+  },
+  {
+   "k": "Amphibian",
+   "v": "Amphibien"
+  },
+  {
+   "k": "Gastropod",
+   "v": "Schnecken"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "Quallen"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "Frühe Metatheria"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "Bartenwale"
+  },
+  {
+   "k": "Turtle",
+   "v": "Schildkröten"
+  },
+  {
+   "k": "Early teleost",
+   "v": "Frühe Echte Knochenfische"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "Faultiere"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "Acanthodier"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "Palaeospondyliden"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "Xenacanthiden-Haie"
+  },
+  {
+   "k": "Squamate",
+   "v": "Schuppenkriechtiere"
+  },
+  {
+   "k": "Early beetle",
+   "v": "Frühe Käfer"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "Frühe Muscheln"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "Galeaspiden"
+  },
+  {
+   "k": "Bactritid",
+   "v": "Bactritiden"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "Armfüßer"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "Frühe Vogelbeckensaurier"
+  },
+  {
+   "k": "Mollusc",
+   "v": "Weichtiere"
+  },
+  {
+   "k": "Raoellid",
+   "v": "Raoelliden"
+  },
+  {
+   "k": "Condylarth",
+   "v": "Urhuftiere"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "Frühe Bilateria"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "Parvancorinomorphe"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "Proarticulata"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "Runzelkorallen"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "Nesseltiere"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "Urfrösche"
+  },
+  {
+   "k": "Cetacean",
+   "v": "Wale"
   }
  ]
 }

@@ -2917,8 +2917,8 @@
    "v": "Nube d'inchiostro"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "Spruzza inchiostro e sguscia via: subisce metà del danno quando viene attaccato e non può essere inghiottito intero."
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "Spruzza inchiostro e sguscia via: quando viene attaccato fugge invece in una casella vicina libera (una volta per turno), e la casella che lascia resta oscurata dall'inchiostro fino alla fine del turno successivo."
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "un attacco di branco"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "il {0} si è nascosto in una nube d'inchiostro"
   },
   {
    "k": "the {0} rolled up",
@@ -21997,14 +21993,6 @@
    "v": "{0}, nella propria casella o in una vicina"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "piccoli animali non mostrati sulla mappa (insetti, vermi, plancton…), presenti ovunque nel suo habitat"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "qualsiasi animale più piccolo nella propria casella o in una vicina"
-  },
-  {
    "k": "; and ",
    "v": "; e "
   },
@@ -25931,6 +25919,166 @@
   {
    "k": "no food",
    "v": "niente cibo"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0} ha attaccato {1}, che ha spruzzato inchiostro ed è sgusciato via"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0} spruzzerà inchiostro e sguscerà via"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "Previsto: nessun danno per nessuno"
+  },
+  {
+   "k": "Crustacean",
+   "v": "Crostacei"
+  },
+  {
+   "k": "Fish",
+   "v": "Pesci"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "Cefalopodi"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "Artropodi marini"
+  },
+  {
+   "k": "Insect",
+   "v": "Insetti"
+  },
+  {
+   "k": "Bivalve",
+   "v": "Bivalvi"
+  },
+  {
+   "k": "Mammal",
+   "v": "Mammiferi"
+  },
+  {
+   "k": "Bird",
+   "v": "Uccelli"
+  },
+  {
+   "k": "Reptile",
+   "v": "Rettili"
+  },
+  {
+   "k": "Amphibian",
+   "v": "Anfibi"
+  },
+  {
+   "k": "Gastropod",
+   "v": "Gasteropodi"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "Meduse"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "Metateri primitivi"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "Misticeti"
+  },
+  {
+   "k": "Turtle",
+   "v": "Tartarughe"
+  },
+  {
+   "k": "Early teleost",
+   "v": "Teleostei primitivi"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "Bradipi arboricoli"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "Acantodi"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "Paleospondilidi"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "Squali xenacantidi"
+  },
+  {
+   "k": "Squamate",
+   "v": "Squamati"
+  },
+  {
+   "k": "Early beetle",
+   "v": "Coleotteri primitivi"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "Bivalvi primitivi"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "Galeaspidi"
+  },
+  {
+   "k": "Bactritid",
+   "v": "Bactritidi"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "Brachiopodi"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "Ornitischi primitivi"
+  },
+  {
+   "k": "Mollusc",
+   "v": "Molluschi"
+  },
+  {
+   "k": "Raoellid",
+   "v": "Raoellidi"
+  },
+  {
+   "k": "Condylarth",
+   "v": "Condilartri"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "Bilateri primitivi"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "Parvancorinomorfi"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "Proarticolati"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "Coralli rugosi"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "Cnidari"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "Proto-rane"
+  },
+  {
+   "k": "Cetacean",
+   "v": "Cetacei"
   }
  ]
 }

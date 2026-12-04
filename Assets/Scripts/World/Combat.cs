@@ -12,9 +12,14 @@ namespace NaturalHistory.World
     // Fights between groups (see CombatStats, ColonyGroup.Stats):
     //  - Moving at a tile that holds a wild group or another player's in the same layer is an attack.
     //    The tile's biggest such group defends first; the next only once it has been wiped out.
-    //  - Animals more than MaxSizeRatio times apart in size can't fight: the attack can't be made.
-    //  - A hunter attacking its prey (FoodWeb.IsPrey) eats it: the prey is wiped out whatever its HP,
-    //    and the hunter heals by the HP the prey had left (up to its maximum).
+    //  - Animals more than MaxSizeRatio times apart in size can't fight: the attack can't be made,
+    //    unless the defender is on the attacker's prey list.
+    //  - An animal attacking something on its prey list (FoodWeb.IsPrey; whatever the two eat or
+    //    how big they are) eats it: the prey is wiped out whatever its HP, and the hunter heals by
+    //    the HP the prey had left (up to its maximum).
+    //  - A defender with an ink cloud (once a turn) slips away to a free neighbouring tile instead,
+    //    and the tile it left is blacked out (Ink: nobody sees into it or attacks it) until the end
+    //    of the next turn.
     //  - Otherwise the defender loses (attacker's attack / defender's defense) × the attacker's era
     //    factor (CombatStats.Era) × (attacker's size / defender's size) HP and, if it survives, the
     //    attacker takes back (defender's defense / attacker's attack) × the defender's era factor ×
@@ -52,26 +57,32 @@ namespace NaturalHistory.World
             Niches.LayerOf(a.Niche) == Niches.LayerOf(b.Niche);
 
         // Who defends `cell` against `attacker`: the biggest foreign group in its layer there, or null
+        // (null too while the tile is blacked out by ink)
         public static ColonyGroup Defender(ColonyGroup attacker, HexCell cell)
         {
             var colonies = SpeciesColonies.Instance;
-            if (attacker == null || cell == null || colonies == null) return null;
+            if (attacker == null || cell == null || colonies == null || Ink.Hides(cell)) return null;
             return colonies.GroupsAt(cell)
                 .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g))
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
 
-        // Sizes close enough to fight, or a swarm or blood feeder going for something bigger (Abilities)
+        // Sizes close enough to fight, a swarm or blood feeder going for something bigger (Abilities),
+        // or the attacker's prey, whatever its size, if it can be swallowed whole (Unswallowable)
         public static bool CanFight(ColonyGroup attacker, ColonyGroup defender) =>
-            SizesMatch(attacker, defender) || Overwhelms(attacker, defender);
+            SizesMatch(attacker, defender) || Overwhelms(attacker, defender) || Swallows(attacker, defender);
+
+        // The attacker eats the defender whole: its prey, and not spiny, rolled up or shelled against it
+        public static bool Swallows(ColonyGroup attacker, ColonyGroup defender) =>
+            IsPredation(attacker, defender) && !Unswallowable(defender, Abilities.Has(attacker, Abilities.CrushingBite));
 
         private static bool Overwhelms(ColonyGroup attacker, ColonyGroup defender) =>
             SizeRatio(attacker, defender) < 1f && (Abilities.Has(attacker, Abilities.Swarm) || Abilities.Has(attacker, Abilities.BloodFeeding));
 
+        // The defender is on the attacker's prey list (the list alone decides: FoodWeb.IsPrey)
         public static bool IsPredation(ColonyGroup attacker, ColonyGroup defender) =>
-            attacker.Definition != null && defender.Definition != null
-            && FoodWeb.SourceOf(attacker.Definition) is FoodWeb.FoodSource.Prey or FoodWeb.FoodSource.ForageOrPrey
+            attacker?.Definition != null && defender?.Definition != null
             && FoodWeb.IsPrey(attacker.Definition, defender.Definition);
 
         // The blow: the attacker's attack / the defender's defense × the attacker's era factor
@@ -94,9 +105,9 @@ namespace NaturalHistory.World
         // Keep in step with Strike.
         public struct Forecast
         {
-            public bool canFight, eats, ambush;
+            public bool canFight, eats, ambush, flees;
             public float dealt, back; // HP the defender loses; HP the attacker loses (counterattack and touching it)
-            public bool Kills(ColonyGroup defender) => eats || dealt >= defender.Hp;
+            public bool Kills(ColonyGroup defender) => !flees && (eats || dealt >= defender.Hp);
         }
 
         public static Forecast Predict(ColonyGroup attacker, ColonyGroup defender, bool moved)
@@ -104,11 +115,11 @@ namespace NaturalHistory.World
             var f = new Forecast();
             if (attacker == null || defender == null) return f;
             bool overwhelm = !SizesMatch(attacker, defender) && Overwhelms(attacker, defender);
-            f.canFight = SizesMatch(attacker, defender) || overwhelm;
+            f.canFight = CanFight(attacker, defender);
             if (!f.canFight) return f;
+            if (Ink.CanEscape(defender, attacker)) { f.flees = true; return f; }
             bool crush = Abilities.Has(attacker, Abilities.CrushingBite);
-            bool predation = IsPredation(attacker, defender);
-            if (predation && !Unswallowable(defender, crush)) { f.eats = true; f.dealt = Mathf.Max(0f, defender.Hp); return f; }
+            if (Swallows(attacker, defender)) { f.eats = true; f.dealt = Mathf.Max(0f, defender.Hp); return f; }
 
             bool acted = attacker.ActedThisTurn || moved;
             float dealt = Damage(attacker, defender);
@@ -118,7 +129,6 @@ namespace NaturalHistory.World
             if (Abilities.Has(attacker, Abilities.Charge) && acted) dealt *= 1.5f;
             bool senses = Abilities.Has(attacker, Abilities.Echolocation) || Abilities.Has(attacker, Abilities.Electroreception);
             float guard = 1f;
-            if (Abilities.Has(defender, Abilities.InkCloud)) guard *= 0.5f;
             if (Abilities.Has(defender, Abilities.Camouflage) && !senses) guard *= 0.7f;
             if (Abilities.Has(defender, Abilities.Burrow) && !Abilities.Has(attacker, Abilities.Electroreception)) guard *= 0.5f;
             if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) guard *= 0.5f;
@@ -149,9 +159,10 @@ namespace NaturalHistory.World
             to.Owner != null && to.Owner.IsHuman && from.Owner != to.Owner ? GameOptions.FoeDamageShare : 1f;
 
         // Called when the attacker's blow lands on `cell`. Abilities (see Abilities) change the fight:
-        //  - swallowing whole: spines, rolling up, a shell or ink stop it (a crushing bite gets through
-        //    all but ink); poison only hurts attackers that don't eat the defender
-        //  - damage: a pack, a charge or a shock add to it; ink, camouflage, a burrow, a shell, rolling
+        //  - an ink cloud: the defender slips away before anything else happens (Ink)
+        //  - swallowing whole: spines, rolling up or a shell stop it (a crushing bite gets through);
+        //    poison only hurts attackers that don't eat the defender
+        //  - damage: a pack, a charge or a shock add to it; camouflage, a burrow, a shell, rolling
         //    up or a herd or school take from it (to no less than a quarter)
         //  - the hit poisons, infects, stuns or holds the survivor, blood feeding heals the attacker,
         //    trampling hurts a second group; touching a poisonous, stinging, spiny or spraying defender
@@ -169,16 +180,21 @@ namespace NaturalHistory.World
             defender.LastAttackedTurn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
             string A = Loc.T(attacker.Definition.commonName), D = Loc.T(defender.Definition.commonName);
             bool mine = (attacker.Owner != null && attacker.Owner.IsHuman) || (defender.Owner != null && defender.Owner.IsHuman); // others' fights: no message
+            bool predation = IsPredation(attacker, defender);
             bool overwhelm = !SizesMatch(attacker, defender) && Overwhelms(attacker, defender);
-            if (!SizesMatch(attacker, defender) && !overwhelm)
+            if (!CanFight(attacker, defender))
             {
                 Report(Loc.F("{0} and {1} are too different in size to fight", A, D), cell, mine);
+                return;
+            }
+            if (Ink.Escape(defender, attacker))
+            {
+                Report(Loc.F("{0} attacked the {1}, which squirted ink and slipped away", A, D), cell, mine);
                 return;
             }
             var notes = new List<string>();
             bool crush = Abilities.Has(attacker, Abilities.CrushingBite);
 
-            bool predation = IsPredation(attacker, defender);
             if (predation)
             {
                 if (!Unswallowable(defender, crush))
@@ -201,7 +217,6 @@ namespace NaturalHistory.World
 
             bool senses = Abilities.Has(attacker, Abilities.Echolocation) || Abilities.Has(attacker, Abilities.Electroreception);
             float guard = 1f;
-            if (Abilities.Has(defender, Abilities.InkCloud)) { guard *= 0.5f; notes.Add(Loc.F("the {0} hid in a cloud of ink", D)); }
             if (Abilities.Has(defender, Abilities.Camouflage) && !senses) { guard *= 0.7f; notes.Add(Loc.F("the {0} was hard to see", D)); }
             if (Abilities.Has(defender, Abilities.Burrow) && !Abilities.Has(attacker, Abilities.Electroreception)) { guard *= 0.5f; notes.Add(Loc.F("the {0} dived into its burrow", D)); }
             if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) { guard *= 0.5f; notes.Add(Loc.F("the {0} pulled into its shell", D)); }
@@ -285,11 +300,11 @@ namespace NaturalHistory.World
             Report(Loc.F("{0} attacked the {1}: {2} damage, {3} back", A, D, Hp(dealt), Hp(lost)) + Notes(notes), cell, mine);
         }
 
-        // Spiny, rolled-up, shelled or ink-hidden prey can't be eaten in one go: it is fought instead.
-        // A crushing bite gets through all but ink.
-        // Items can make it unswallowable too (TraitEffects.swallowImmune: spines, quills, warning colours...).
+        // Spiny, rolled-up or shelled prey can't be eaten in one go: it is fought instead. A crushing
+        // bite gets through. Items can make it unswallowable too (TraitEffects.swallowImmune: spines,
+        // quills, warning colours...).
         private static bool Unswallowable(ColonyGroup g, bool crush) =>
-            Abilities.Has(g, Abilities.InkCloud) || TraitBonuses.Effects(g).swallowImmune ||
+            TraitBonuses.Effects(g).swallowImmune ||
             (!crush && (Abilities.Has(g, Abilities.Spines) || Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat)));
 
         // Venom or a poisonous bite: a fifth of the victim's HP a turn for 2 turns

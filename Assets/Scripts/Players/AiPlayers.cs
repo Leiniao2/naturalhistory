@@ -341,7 +341,7 @@ namespace NaturalHistory.Players
             foreach (var kv in range.AttackFrom)
             {
                 var foe = Combat.Defender(g, kv.Key);
-                if (foe == null || !Combat.SizesMatch(g, foe)) continue;
+                if (foe == null || !Combat.CanFight(g, foe)) continue;
                 float score = AttackScore(g, foe, mood);
                 if (score > bestScore) { bestScore = score; best = foe; bestTile = kv.Key; bestFrom = kv.Value; }
             }
@@ -367,7 +367,8 @@ namespace NaturalHistory.Players
         // by the damage dealt against the counterattack to come, weighed by the personality
         private static float AttackScore(ColonyGroup g, ColonyGroup foe, FactionPersonality mood)
         {
-            bool predation = Combat.IsPredation(g, foe);
+            if (Ink.CanEscape(foe, g)) return 0f; // it would only slip away
+            bool predation = Combat.Swallows(g, foe);
             float dealt = Combat.Damage(g, foe);
             bool kills = predation || dealt >= foe.Hp;
             float back = kills ? 0f : Combat.BackDamage(foe, g);
@@ -499,7 +500,7 @@ namespace NaturalHistory.Players
             foreach (var n in HexGrid.Instance.GetNeighbors(g.Cell))
             {
                 var foe = Combat.Defender(g, n);
-                if (foe == null || !Combat.SizesMatch(g, foe) || !Combat.IsPredation(g, foe)) continue;
+                if (foe == null || !Combat.Swallows(g, foe) || Ink.CanEscape(foe, g)) continue;
                 if (g.CanMove && !g.CanEnter(n)) continue;
                 return (foe, n);
             }

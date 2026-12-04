@@ -31,6 +31,8 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _Jaw ("Jaw open (radians)", Float) = 0
         [HideInInspector] _JawBounds ("Mesh bounds: min y, size y, min z, size z", Vector) = (0, 1, 0, 1)
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
+        [HideInInspector] [Normal] _DetailNormal ("Detail normal map (species <Model>_N, UV channel 1)", 2D) = "bump" {}
+        [HideInInspector] _DetailStrength ("Detail normal strength (0 = off)", Float) = 0
     }
 
     SubShader
@@ -59,7 +61,10 @@ Shader "NaturalHistory/MapFeature"
             float _Lash;
             float _Jaw;
             float4 _JawBounds;
+            float _DetailStrength;
         CBUFFER_END
+        TEXTURE2D(_DetailNormal);
+        SAMPLER(sampler_DetailNormal);
 
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
@@ -88,6 +93,8 @@ Shader "NaturalHistory/MapFeature"
                 float2 band       : TEXCOORD2; // banded rock (BandColor)
                 float4 flex       : TEXCOORD3; // bending in the wind (ApplyWind); zw: flagella (ApplyLash)
                 float3 lashSide   : TEXCOORD0; // flagella (ApplyLash)
+                float2 detailUV   : TEXCOORD1; // species detail normal map (nh_quality.py bake)
+                float4 tangentOS  : TANGENT;
             };
 
             struct Varyings
@@ -100,6 +107,8 @@ Shader "NaturalHistory/MapFeature"
                 float2 band       : TEXCOORD3;
                 float3 furPos     : TEXCOORD4; // object space before any bending (MapFeatureFur)
                 float3 furNormal  : TEXCOORD5;
+                float4 tangentWS  : TEXCOORD6;
+                float2 detailUV   : TEXCOORD7;
             };
 
             Varyings vert(Attributes v)
@@ -122,12 +131,23 @@ Shader "NaturalHistory/MapFeature"
                 o.color      = v.color;
                 o.fogFactor  = ComputeFogFactor(pos.positionCS.z);
                 o.band       = v.band;
+                // The bending above turns the normal but not the tangent; frag re-squares them
+                o.tangentWS  = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
+                o.detailUV   = v.detailUV;
                 return o;
             }
 
             half4 frag(Varyings i) : SV_Target
             {
                 float3 n      = normalize(i.normalWS);
+                if (_DetailStrength > 0)
+                {
+                    // baked scales, wrinkles, growth lines (tools/blender/nh_quality.py)
+                    float3 t  = normalize(i.tangentWS.xyz - n * dot(i.tangentWS.xyz, n));
+                    float3 b  = cross(n, t) * i.tangentWS.w;
+                    half3 dn  = UnpackNormalScale(SAMPLE_TEXTURE2D(_DetailNormal, sampler_DetailNormal, i.detailUV), _DetailStrength);
+                    n = normalize(dn.x * t + dn.y * b + dn.z * n);
+                }
                 half3  albedo = i.color.rgb * _Color.rgb;
                 if (i.band.y > 0.5) albedo *= BandColor(i.band);
                 albedo *= FurShade(i.furPos, i.furNormal);

@@ -100,7 +100,7 @@
   {
    "id": "ink_cloud",
    "name": "Ink cloud",
-   "description": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
+   "description": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
    "unlockBehaviors": [],
    "groups": [
     "Belemnite"

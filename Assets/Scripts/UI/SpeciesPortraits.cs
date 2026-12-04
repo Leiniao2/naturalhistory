@@ -33,7 +33,8 @@ namespace NaturalHistory.UI
             if (species == null || string.IsNullOrEmpty(species.model)) return null;
             if (cache.TryGetValue(species.id, out var cached) && cached != null) return cached;
 
-            var prefab = Resources.Load<GameObject>(species.model);
+            var prefab = World.SpeciesDetail.Hero(species); // the smoother close-up model, if there is one
+            if (prefab == null) prefab = Resources.Load<GameObject>(species.model);
             if (prefab == null) return null;
             if (material == null) material = Resources.Load<Material>("Materials/MapFeatures");
 
@@ -49,6 +50,7 @@ namespace NaturalHistory.UI
                 var filter = r.GetComponent<MeshFilter>();
                 var block = new MaterialPropertyBlock();
                 block.SetVector(World.AnimalFur.FurId, World.AnimalFur.Of(species, filter != null ? filter.sharedMesh : null));
+                World.SpeciesDetail.ApplyNormalMap(block, species);
                 r.SetPropertyBlock(block);
                 bounds.Encapsulate(r.bounds);
             }

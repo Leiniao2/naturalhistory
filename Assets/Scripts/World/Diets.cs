@@ -35,17 +35,9 @@ namespace NaturalHistory.World
             }
         }
 
-        // The hunter's prey as the food web sees it
-        private static string Prey(SpeciesDefinition def)
-        {
-            var listed = (def.prey ?? new List<string>()).Where(p => !Same(p, FoodWeb.SmallAnimals)).ToList();
-            bool small = def.prey != null && def.prey.Any(p => Same(p, FoodWeb.SmallAnimals));
-            var parts = new List<string>();
-            if (listed.Count > 0) parts.Add(Loc.F("{0}, on its tile or next to it", Names(listed)));
-            if (small) parts.Add(Loc.T("small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat"));
-            if (parts.Count == 0) parts.Add(Loc.T("any smaller animal on its tile or next to it"));
-            return string.Join(Loc.T("; and "), parts);
-        }
+        // The hunter's prey as the food web sees it: its list and nothing else (FoodWeb.IsPrey)
+        private static string Prey(SpeciesDefinition def) =>
+            def.prey is { Count: > 0 } ? Loc.F("{0}, on its tile or next to it", Names(def.prey)) : Loc.T("none");
 
         // species ids and groups, by name
         private static string Names(IEnumerable<string> tokens)
@@ -62,6 +54,5 @@ namespace NaturalHistory.World
                 ? string.Join(", ", def.habitats.Select(h => System.Enum.TryParse(h, out TerrainKind k) ? EraFlora.DisplayName(k) : h))
                 : Loc.T("a suitable tile");
 
-        private static bool Same(string a, string b) => string.Equals(a, b, System.StringComparison.OrdinalIgnoreCase);
     }
 }

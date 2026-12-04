@@ -2917,8 +2917,8 @@
    "v": "Nuage d'encre"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "Projette de l'encre et s'esquive : il subit la moitié des dégâts quand on l'attaque et ne peut pas être avalé tout entier."
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "Projette de l'encre et s'échappe : attaqué, il fuit plutôt vers une case voisine libre (une fois par tour), et la case qu'il quitte reste masquée par l'encre jusqu'à la fin du tour suivant."
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "une attaque de meute"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "le {0} s'est caché dans un nuage d'encre"
   },
   {
    "k": "the {0} rolled up",
@@ -21997,14 +21993,6 @@
    "v": "{0}, sur sa case ou une case voisine"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "petits animaux non affichés sur la carte (insectes, vers, plancton…), présents partout dans son habitat"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "tout animal plus petit sur sa case ou une case voisine"
-  },
-  {
    "k": "; and ",
    "v": "; et "
   },
@@ -25931,6 +25919,166 @@
   {
    "k": "no food",
    "v": "pas de nourriture"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0} a attaqué {1}, qui a projeté de l'encre et s'est échappé"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0} va projeter de l'encre et s'échapper"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "Prévu : aucun dégât de part et d'autre"
+  },
+  {
+   "k": "Crustacean",
+   "v": "Crustacés"
+  },
+  {
+   "k": "Fish",
+   "v": "Poissons"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "Céphalopodes"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "Arthropodes marins"
+  },
+  {
+   "k": "Insect",
+   "v": "Insectes"
+  },
+  {
+   "k": "Bivalve",
+   "v": "Bivalves"
+  },
+  {
+   "k": "Mammal",
+   "v": "Mammifères"
+  },
+  {
+   "k": "Bird",
+   "v": "Oiseaux"
+  },
+  {
+   "k": "Reptile",
+   "v": "Reptiles"
+  },
+  {
+   "k": "Amphibian",
+   "v": "Amphibiens"
+  },
+  {
+   "k": "Gastropod",
+   "v": "Gastéropodes"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "Méduses"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "Métathériens primitifs"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "Baleines à fanons"
+  },
+  {
+   "k": "Turtle",
+   "v": "Tortues"
+  },
+  {
+   "k": "Early teleost",
+   "v": "Téléostéens primitifs"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "Paresseux arboricoles"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "Acanthodiens"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "Palaeospondylidés"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "Requins xénacanthes"
+  },
+  {
+   "k": "Squamate",
+   "v": "Squamates"
+  },
+  {
+   "k": "Early beetle",
+   "v": "Coléoptères primitifs"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "Bivalves primitifs"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "Galéaspides"
+  },
+  {
+   "k": "Bactritid",
+   "v": "Bactritidés"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "Brachiopodes"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "Ornithischiens primitifs"
+  },
+  {
+   "k": "Mollusc",
+   "v": "Mollusques"
+  },
+  {
+   "k": "Raoellid",
+   "v": "Raoellidés"
+  },
+  {
+   "k": "Condylarth",
+   "v": "Condylarthres"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "Bilatériens primitifs"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "Parvancorinomorphes"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "Proarticulés"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "Coraux rugueux"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "Cnidaires"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "Proto-grenouilles"
+  },
+  {
+   "k": "Cetacean",
+   "v": "Cétacés"
   }
  ]
 }

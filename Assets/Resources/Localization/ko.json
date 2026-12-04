@@ -2917,8 +2917,8 @@
    "v": "먹물 구름"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "먹물을 뿜고 달아난다: 공격받을 때 피해를 절반만 받으며 통째로 삼킬 수 없다."
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "먹물을 뿜고 달아난다: 공격받으면 대신 인접한 빈 타일로 도망치며(턴당 1회), 떠난 타일은 다음 턴이 끝날 때까지 먹물로 가려진다."
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "무리 공격"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "{0}은(는) 먹물 구름 속에 숨었다"
   },
   {
    "k": "the {0} rolled up",
@@ -21997,14 +21993,6 @@
    "v": "{0} (자기 칸이나 이웃 칸)"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "지도에 표시되지 않는 작은 동물(곤충, 벌레, 플랑크톤 등)로, 서식지 어디에나 있음"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "자기 칸이나 이웃 칸의 자기보다 작은 모든 동물"
-  },
-  {
    "k": "; and ",
    "v": "; 그리고 "
   },
@@ -26287,6 +26275,166 @@
   {
    "k": "no food",
    "v": "먹이 없음"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0}이(가) {1}을(를) 공격했지만, 상대는 먹물을 뿜고 달아났다"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0}은(는) 먹물을 뿜고 달아날 것이다"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "예상: 양쪽 모두 피해 없음"
+  },
+  {
+   "k": "Crustacean",
+   "v": "갑각류"
+  },
+  {
+   "k": "Fish",
+   "v": "어류"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "두족류"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "해양 절지동물"
+  },
+  {
+   "k": "Insect",
+   "v": "곤충"
+  },
+  {
+   "k": "Bivalve",
+   "v": "이매패류"
+  },
+  {
+   "k": "Mammal",
+   "v": "포유류"
+  },
+  {
+   "k": "Bird",
+   "v": "조류"
+  },
+  {
+   "k": "Reptile",
+   "v": "파충류"
+  },
+  {
+   "k": "Amphibian",
+   "v": "양서류"
+  },
+  {
+   "k": "Gastropod",
+   "v": "복족류"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "해파리"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "초기 후수류"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "수염고래"
+  },
+  {
+   "k": "Turtle",
+   "v": "거북"
+  },
+  {
+   "k": "Early teleost",
+   "v": "초기 진골어류"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "나무늘보"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "극어류"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "팔레오스폰딜루스류"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "크세나칸투스상어"
+  },
+  {
+   "k": "Squamate",
+   "v": "유린류"
+  },
+  {
+   "k": "Early beetle",
+   "v": "초기 딱정벌레"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "초기 이매패류"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "갈레아스피스류"
+  },
+  {
+   "k": "Bactritid",
+   "v": "박트리테스류"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "완족동물"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "초기 조반류"
+  },
+  {
+   "k": "Mollusc",
+   "v": "연체동물"
+  },
+  {
+   "k": "Raoellid",
+   "v": "라오엘라과"
+  },
+  {
+   "k": "Condylarth",
+   "v": "과절류"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "초기 좌우대칭동물"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "파르반코리나류"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "원체절동물"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "사방산호"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "자포동물"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "원시 개구리"
+  },
+  {
+   "k": "Cetacean",
+   "v": "고래류"
   }
  ]
 }

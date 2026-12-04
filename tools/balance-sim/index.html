@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Natural History · 平衡模拟器</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #f4f2ed; --panel: #ffffff; --ink: #1f2328; --muted: #6b6f76; --line: #e2ded6;
+  --accent: #2f6f4f; --accent-soft: #e3efe8;
+  --red: #c8453b; --blue: #2f68c4; --green: #2e9a5a; --gold: #c99a1c;
+  --warn: #b7791f; --bad: #c8453b; --good: #2e8a57;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 13px; color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+header { display: flex; align-items: center; gap: 18px; padding: 8px 16px; background: #1e2a24; color: #fff; }
+header h1 { font-size: 15px; margin: 0; font-weight: 600; letter-spacing: .5px; }
+header h1 small { font-weight: 400; opacity: .6; margin-left: 6px; }
+nav { display: flex; gap: 2px; }
+nav button { background: transparent; color: #cfd8d3; border: 0; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+nav button.on { background: #ffffff1f; color: #fff; }
+header .grow { flex: 1; }
+header label { font-size: 12px; opacity: .85; }
+header select { background: #ffffff18; color: #fff; border: 1px solid #ffffff30; border-radius: 6px; padding: 4px 6px; }
+header select option { color: #000; }
+main { flex: 1; min-height: 0; display: flex; }
+.view { flex: 1; min-height: 0; display: none; }
+.view.on { display: flex; }
+aside { width: 300px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+aside.right { width: 360px; border-right: 0; border-left: 1px solid var(--line); overflow-y: auto; }
+.sec { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.sec h3 { margin: 0 0 8px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+button.b, select, input[type=text], input[type=number] {
+  font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 9px; color: var(--ink);
+}
+button.b { cursor: pointer; }
+button.b:hover { border-color: #bdb6a8; }
+button.b.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.b.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+button.b:disabled { opacity: .45; cursor: default; }
+input[type=number] { width: 70px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; background: #fff; padding: 5px 10px; cursor: pointer; font: inherit; border-right: 1px solid var(--line); }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: #fff; }
+.swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.sw { height: 26px; border-radius: 4px; cursor: pointer; border: 2px solid transparent; position: relative; }
+.sw.on { border-color: #000; }
+.sw:hover::after { content: attr(data-name); position: absolute; left: 50%; top: -22px; transform: translateX(-50%); background: #000; color: #fff; padding: 2px 6px; border-radius: 4px; white-space: nowrap; font-size: 11px; z-index: 5; }
+.side-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.list { flex: 1; overflow-y: auto; min-height: 0; }
+.sp { display: flex; gap: 8px; align-items: center; padding: 5px 12px; cursor: pointer; border-bottom: 1px solid #f1eee8; }
+.sp:hover { background: #faf8f4; }
+.sp.on { background: var(--accent-soft); }
+.sp img, .thumb { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #ddd; flex: none; }
+.sp .nm { flex: 1; min-width: 0; }
+.sp .nm b { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp .nm span { color: var(--muted); font-size: 11px; }
+.stat3 { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; }
+.center { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.toolbar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.turninfo { font-weight: 600; }
+.mapwrap { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; }
+svg.map { width: 100%; height: 100%; user-select: none; }
+.hex { stroke: #00000030; stroke-width: 1; cursor: pointer; }
+.hex:hover { stroke: #000; stroke-width: 2; }
+.hex.sel { stroke: #111; stroke-width: 3; }
+.reach { fill: #ffffff; opacity: .28; pointer-events: none; }
+.atk { fill: none; stroke: #ff2a2a; stroke-width: 3; stroke-dasharray: 5 3; pointer-events: none; }
+.coord { font-size: 9px; fill: #00000055; pointer-events: none; }
+.unit { cursor: pointer; }
+.logbox { height: 150px; overflow-y: auto; background: #fbfaf7; border-top: 1px solid var(--line); padding: 6px 12px; font-size: 12px; line-height: 1.6; }
+.logbox .kill { color: var(--bad); }
+.logbox .t { color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.tip { position: fixed; pointer-events: none; background: #1f2328ee; color: #fff; padding: 7px 10px; border-radius: 6px; font-size: 12px; line-height: 1.5; z-index: 50; max-width: 320px; display: none; }
+.info-head { display: flex; gap: 12px; align-items: center; }
+.info-head img { width: 96px; height: 96px; border-radius: 10px; object-fit: cover; background: #ddd; }
+.info-head h2 { margin: 0; font-size: 17px; }
+.info-head .sub { color: var(--muted); font-size: 12px; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 3px 8px; font-size: 12px; }
+.kv div:nth-child(odd) { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+.stats div { background: #f6f4ef; border-radius: 6px; padding: 6px 2px; }
+.stats b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 11px; color: var(--muted); }
+.ab { margin: 4px 0; font-size: 12px; line-height: 1.5; }
+.ab b { color: var(--accent); }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 10px; background: #eee9df; font-size: 11px; margin: 1px 2px 1px 0; }
+.tag.red { background: #f7e0dd; color: var(--bad); }
+.tag.green { background: #ddf0e4; color: var(--good); }
+.hpbar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+.hpbar i { display: block; height: 100%; background: var(--good); }
+.desc { color: #444; line-height: 1.6; font-size: 12px; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); padding: 30px 16px; text-align: center; line-height: 1.8; }
+.page { flex: 1; overflow-y: auto; padding: 16px 20px; }
+.cards { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; min-width: 130px; }
+.card b { display: block; font-size: 20px; }
+.card span { color: var(--muted); font-size: 12px; }
+table.t { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+table.t th, table.t td { padding: 5px 8px; border-bottom: 1px solid #f0ece4; text-align: left; font-variant-numeric: tabular-nums; }
+table.t th { background: #f6f4ef; font-weight: 600; font-size: 12px; color: var(--muted); position: sticky; top: 0; cursor: pointer; }
+table.t tr:hover td { background: #faf8f4; }
+.bar { height: 8px; border-radius: 4px; background: #eee; width: 120px; display: inline-block; vertical-align: middle; overflow: hidden; }
+.bar i { display: block; height: 100%; }
+.grid2 { display: grid; grid-template-columns: minmax(420px, 1fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.panel h3 { margin: 0 0 10px; font-size: 14px; }
+.progress { height: 6px; background: #e6e2da; border-radius: 3px; overflow: hidden; width: 220px; display: inline-block; vertical-align: middle; }
+.progress i { display: block; height: 100%; background: var(--accent); width: 0; }
+canvas.heat { image-rendering: pixelated; border: 1px solid var(--line); background: #fff; cursor: crosshair; max-width: 100%; }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.legend .grad { width: 160px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #2f68c4, #f2efe8, #c8453b); }
+.form { display: grid; grid-template-columns: 1fr 90px auto; gap: 6px 10px; align-items: center; max-width: 620px; }
+.form .hint { color: var(--muted); font-size: 11px; }
+.team { display: inline-flex; gap: 2px; }
+.team img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #ddd; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1f2328; color: #fff; padding: 8px 16px; border-radius: 8px; z-index: 60; display: none; }
+.modal { position: fixed; inset: 0; background: #0006; display: none; align-items: center; justify-content: center; z-index: 40; }
+.modal .box { background: #fff; border-radius: 10px; padding: 16px 20px; width: 640px; max-height: 80vh; overflow-y: auto; }
+.vs { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.vs img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Natural History · 平衡模拟器<small>离线 · 数值与游戏同源</small></h1>
+  <nav id="tabs">
+    <button data-v="sandbox" class="on">战棋沙盒</button>
+    <button data-v="matrix">时代对阵矩阵</button>
+    <button data-v="tourney">组合锦标赛</button>
+    <button data-v="params">参数与数值</button>
+  </nav>
+  <div class="grow"></div>
+  <label>时代 <select id="age"></select></label>
+</header>
+<main>
+  <!-- ================= Sandbox ================= -->
+  <section class="view on" id="v-sandbox">
+    <aside>
+      <div class="sec">
+        <h3>地图</h3>
+        <div class="row">
+          <select id="mapSize"><option>5</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select>
+          <select id="mapPreset">
+            <option value="land">陆地混合</option><option value="sea">全海洋</option><option value="coast">海陆混合</option>
+            <option value="plain">全平原</option><option value="random">完全随机</option>
+          </select>
+          <button class="b" id="genMap">生成</button>
+        </div>
+        <div class="row">
+          <div class="seg" id="mode">
+            <button data-m="select" class="on">选择/操作</button><button data-m="paint">刷地形</button><button data-m="place">放置</button><button data-m="erase">移除</button>
+          </div>
+        </div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div class="sec">
+        <h3>放置阵营</h3>
+        <div class="seg" id="sidePick">
+          <button data-s="0" class="on"><span class="side-dot" style="background:var(--red)"></span> 红方</button>
+          <button data-s="1"><span class="side-dot" style="background:var(--blue)"></span> 蓝方</button>
+        </div>
+      </div>
+      <div class="sec" style="padding-bottom:6px">
+        <h3>物种库</h3>
+        <div class="row">
+          <input type="text" id="spSearch" placeholder="搜索中文/英文/学名/类群" style="flex:1">
+        </div>
+        <div class="row">
+          <select id="spScope"><option value="now">仅本时代起源</option><option value="alive">本时代存活</option><option value="upto">本时代及以前</option><option value="all">全部时代</option></select>
+          <select id="spEnv"><option value="">全部环境</option><option value="water">水生</option><option value="land">陆生</option><option value="fly">飞行/群飞</option><option value="fixed">固着</option></select>
+        </div>
+        <div class="muted" id="spCount" style="font-size:11px"></div>
+      </div>
+      <div class="list" id="spList"></div>
+    </aside>
+    <div class="center">
+      <div class="toolbar">
+        <span class="turninfo" id="turnInfo"></span>
+        <button class="b" id="btnEnd">结束本方回合</button>
+        <button class="b" id="btnAiPhase">AI 代打本方</button>
+        <button class="b primary" id="btnAuto">自动对战至结束</button>
+        <button class="b" id="btnReset">重置到布阵</button>
+        <button class="b" id="btnClear">清空单位</button>
+        <span style="flex:1"></span>
+        <label class="muted">批量 <input type="number" id="batchN" value="100" min="2" max="5000"></label>
+        <label class="muted"><input type="checkbox" id="batchRand" checked> 随机布阵</label>
+        <button class="b" id="btnBatch">批量模拟</button>
+      </div>
+      <div class="mapwrap" id="mapwrap"><svg class="map" id="map"></svg></div>
+      <div class="logbox" id="log"></div>
+    </div>
+    <aside class="right" id="info"></aside>
+  </section>
+
+  <!-- ================= Matrix ================= -->
+  <section class="view" id="v-matrix">
+    <div class="page">
+      <div class="row">
+        <select id="mxScope"><option value="now">本时代起源的物种</option><option value="alive">本时代存活的物种</option><option value="prev">本时代 + 上一时代</option></select>
+        <select id="mxEnv"><option value="">全部环境</option><option value="water">水生</option><option value="land">陆生</option></select>
+        <label class="muted"><input type="checkbox" id="mxPlayable" checked> 仅可玩物种</label>
+        <button class="b primary" id="mxRun">计算对阵矩阵</button>
+        <span class="progress"><i id="mxProg"></i></span>
+        <span class="muted" id="mxStatus"></span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;line-height:1.6">每对物种在各自可生存的相邻地块上 1v1 决斗（双方轮流先手各一次，最多 30 回合，无食物与地形惩罚），胜=1、平=0.5、负=0。
+        体型差超过上限或处在不同生态层（如水中鱼 vs 陆地兽）的不计入。平均胜率 &gt; 80% 标为 <span class="tag red">过强</span>，&lt; 20% 标为 <span class="tag">过弱</span>。</p>
+      <div class="cards" id="mxCards"></div>
+      <div class="grid2">
+        <div class="panel"><h3>强度排行</h3><div id="mxRank" style="max-height:70vh;overflow-y:auto"></div></div>
+        <div class="panel">
+          <h3>胜率热力图 <span class="muted" style="font-weight:400;font-size:12px">（行 vs 列，按排行排序，点击格子查看战斗过程）</span></h3>
+          <div class="legend"><span>行负</span><span class="grad"></span><span>行胜</span><span style="margin-left:10px">灰=无法交战</span></div>
+          <canvas class="heat" id="mxHeat" width="10" height="10"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Tournament ================= -->
+  <section class="view" id="v-tourney">
+    <div class="page">
+      <div class="row">
+        <label>每队物种数 <input type="number" id="tnK" value="3" min="1" max="6"></label>
+        <label>队伍数 <input type="number" id="tnM" value="30" min="4" max="120"></label>
+        <label>每组对局 <input type="number" id="tnG" value="2" min="2" max="20"></label>
+        <label>地图 <select id="tnSize"><option>6</option><option selected>8</option><option>10</option></select></label>
+        <select id="tnPreset"><option value="land">陆地混合</option><option value="sea">全海洋</option><option value="coast">海陆混合</option></select>
+        <select id="tnScope"><option value="now">本时代起源</option><option value="alive">本时代存活</option></select>
+        <label class="muted"><input type="checkbox" id="tnPlayable" checked> 仅可玩物种</label>
+        <button class="b primary" id="tnRun">开始锦标赛</button>
+        <span class="progress"><i id="tnProg"></i></span>
+        <span class="muted" id="tnStatus"></span>
+      </div>
+      <p class="muted" style="margin:4px 0 10px;line-height:1.6">从物种池随机组成若干支队伍，两两在随机地图上由 AI 对战（完整规则：移动、地形伤害、饥饿、能力），先手轮换。
+        每个物种的“出场胜率”= 含有它的队伍的平均胜率，高出整体很多说明它让任何组合都变强。</p>
+      <div class="cards" id="tnCards"></div>
+      <div class="grid2">
+        <div class="panel"><h3>物种出场胜率</h3><div id="tnSpecies" style="max-height:70vh;overflow-y:auto"></div></div>
+        <div class="panel"><h3>队伍排行 <span class="muted" style="font-weight:400;font-size:12px">（点击“载入”在沙盒里对战）</span></h3><div id="tnTeams" style="max-height:70vh;overflow-y:auto"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Params ================= -->
+  <section class="view" id="v-params">
+    <div class="page">
+      <div class="grid2">
+        <div class="panel">
+          <h3>全局常量 <span class="muted" style="font-weight:400;font-size:12px">（默认值 = 游戏代码中的常量）</span></h3>
+          <div class="form" id="pForm"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="b primary" id="pApply">应用</button>
+            <button class="b" id="pReset">恢复默认</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>单物种数值覆盖 <span class="muted" style="font-weight:400;font-size:12px">（对应 species.json 的 attack/defense/hp/moves，时代系数之前的值）</span></h3>
+          <div class="row"><input type="text" id="oSearch" placeholder="搜索物种" style="flex:1"></div>
+          <div id="oResults" style="max-height:180px;overflow-y:auto;border:1px solid var(--line);border-radius:6px"></div>
+          <div id="oEdit" style="margin-top:10px"></div>
+          <h3 style="margin-top:16px">已修改的物种</h3>
+          <div id="oList"></div>
+          <div class="row" style="margin-top:8px">
+            <button class="b" id="oExport">导出 JSON</button>
+            <button class="b" id="oImport">导入 JSON</button>
+            <button class="b" id="oClear">清除全部覆盖</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>各时代强度概览 <span class="muted" style="font-weight:400;font-size:12px">（强度 = HP × (攻击+防御)/2，平衡后）</span></h3>
+        <div id="ageTable"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

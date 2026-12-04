@@ -109,6 +109,15 @@ namespace NaturalHistory.UI
                 back.text = ""; outcome.text = "";
                 return;
             }
+            if (f.flees)
+            {
+                dealt.text = Loc.F("The {0} will squirt ink and slip away", nameD.text);
+                dealt.style.color = Bad;
+                back.text = "";
+                outcome.text = Loc.T("Expected: no damage either way");
+                outcome.style.color = Dim;
+                return;
+            }
             if (f.eats)
             {
                 dealt.text = Loc.F("Eats it whole (+{0} HP)", Hp(Mathf.Min(f.dealt, a.MaxHp - a.Hp)));

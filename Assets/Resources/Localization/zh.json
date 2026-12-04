@@ -2917,8 +2917,8 @@
    "v": "墨云"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "喷出墨汁并溜走：受到攻击时只受一半伤害，且无法被整个吞下。"
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "喷出墨汁趁机逃走：被攻击时改为逃到相邻的空地块（每回合一次），离开的地块被墨汁遮蔽，直到下一回合结束。"
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "群体攻击"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "{0}躲进了墨云"
   },
   {
    "k": "the {0} rolled up",
@@ -22257,14 +22253,6 @@
    "v": "{0}（须在所在格或相邻格）"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "地图上不显示的小型动物（昆虫、蠕虫、浮游生物等），在其栖息地内到处都有"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "所在格或相邻格任何比它小的动物"
-  },
-  {
    "k": "; and ",
    "v": "；以及"
   },
@@ -26875,6 +26863,166 @@
   {
    "k": "Inherited: {0} ({1})",
    "v": "继承：{0}（{1}）"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0}攻击了{1}，对方喷出墨汁逃走了"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0}会喷出墨汁逃走"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "预计：双方都不受伤害"
+  },
+  {
+   "k": "Crustacean",
+   "v": "甲壳动物"
+  },
+  {
+   "k": "Fish",
+   "v": "鱼类"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "头足类"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "海洋节肢动物"
+  },
+  {
+   "k": "Insect",
+   "v": "昆虫"
+  },
+  {
+   "k": "Bivalve",
+   "v": "双壳类"
+  },
+  {
+   "k": "Mammal",
+   "v": "哺乳动物"
+  },
+  {
+   "k": "Bird",
+   "v": "鸟类"
+  },
+  {
+   "k": "Reptile",
+   "v": "爬行动物"
+  },
+  {
+   "k": "Amphibian",
+   "v": "两栖动物"
+  },
+  {
+   "k": "Gastropod",
+   "v": "腹足类"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "水母"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "早期后兽类"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "须鲸"
+  },
+  {
+   "k": "Turtle",
+   "v": "龟鳖类"
+  },
+  {
+   "k": "Early teleost",
+   "v": "早期真骨鱼"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "树懒"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "棘鱼类"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "古脊椎鱼类"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "异棘鲨"
+  },
+  {
+   "k": "Squamate",
+   "v": "有鳞类"
+  },
+  {
+   "k": "Early beetle",
+   "v": "早期甲虫"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "早期双壳类"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "盔甲鱼类"
+  },
+  {
+   "k": "Bactritid",
+   "v": "杆石类"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "腕足动物"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "早期鸟臀类"
+  },
+  {
+   "k": "Mollusc",
+   "v": "软体动物"
+  },
+  {
+   "k": "Raoellid",
+   "v": "印多霍斯兽类"
+  },
+  {
+   "k": "Condylarth",
+   "v": "踝节类"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "早期两侧对称动物"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "帕文克尼亚类"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "原节动物"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "四射珊瑚"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "刺胞动物"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "原蛙类"
+  },
+  {
+   "k": "Cetacean",
+   "v": "鲸类"
   }
  ]
 }

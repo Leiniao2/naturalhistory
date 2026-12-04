@@ -172,7 +172,7 @@ namespace NaturalHistory.World
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
             {
-                bool v = next[q, r];
+                bool v = next[q, r] && !Ink.Hides(grid.GetCell(q, r)); // ink blacks a tile out
                 if (v != visible[q, r]) { visible[q, r] = v; changed = true; }
                 if (v && !explored[q, r]) { explored[q, r] = true; changed = true; }
             }

@@ -1,0 +1,9 @@
+{
+  "_doc": "Per-model settings for nh_quality.py (--quality). detail: skin | scales | shell | none; mapSize: normal map px; hero: also export <Model>_Hero.fbx for close-ups. Models not listed use 'default'. Command-line --detail / --map-size / --hero override.",
+  "default": {"detail": "skin", "mapSize": 512, "hero": false},
+  "models": {
+    "FlexicalymeneMeeki": {"detail": "shell"},
+    "Dunkleosteus": {"detail": "skin", "hero": true},
+    "TyrannosaurusRex": {"detail": "scales", "mapSize": 1024, "hero": true}
+  }
+}

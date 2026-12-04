@@ -87,6 +87,8 @@ namespace NaturalHistory.World
             public float airFlapAmplitude; // fliers on the ground or water: the beat in the sky view (ColonyGroup.Flight)
             public MeshFilter filter;
             public Mesh restMesh, flightMesh; // flightMesh: wings spread, swapped in on take-off (null = none)
+            public Mesh[] lodMeshes;    // { LOD0, LOD1, LOD2 } swapped by screen size (ColonyGroup.Lod); null = no LODs
+            public int lodLevel;
             public bool showingFlight;
             public float flapPhase;     // accumulated, so the beat can speed up without a jump
 
@@ -279,6 +281,24 @@ namespace NaturalHistory.World
             return true;
         }
 
+        // Slips away to a neighbouring tile at once, out of turn and for no action (Ink): the way a
+        // move goes, but nothing stops it but the ground itself. Ground it isn't made for still costs HP.
+        public bool FleeTo(HexCell target)
+        {
+            if (!CanMove || IsBusy || target == null || target == Cell || !CanEnter(target) || !AreNeighbors(Cell, target)) return false;
+            float hurt = TerrainStress.LossOf(this, target);
+            if (hurt >= Hp) return false;
+            if (hurt > 0f) Hp -= hurt;
+            var offset = GridStep(Cell, target);
+            var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight, new Vector3(offset.x, target.SurfaceHeight, offset.z) + Spot };
+            tripFrom = Cell;
+            var t = new Trip { destination = target };
+            t.legs.Add(MakeLeg(points, TravelSpeed() * 1.6f));
+            Begin(t);
+            Cell = target;
+            return true;
+        }
+
         // Attacks a neighbouring tile in the species' style (AttackKind): closes in toward the border,
         // strikes, and backs off home still facing it. Fixed colonies strike in place. Struck fires at
         // the moment of the strike, so combat can resolve there; a group on the target tile plays its
@@ -432,6 +452,7 @@ namespace NaturalHistory.World
             UpdateDefense(t);
             UpdateInk(t);
             UpdateAir(dt);
+            UpdateLods(t);
             if (Style == ColonyStyle.Fixed) w = 0f; // colonies that can't move keep their places, even when striking
             var hq = Quaternion.Euler(0f, heading, 0f);
             var grid = HexGrid.Instance;

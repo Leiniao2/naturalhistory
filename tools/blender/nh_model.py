@@ -410,9 +410,38 @@ def ground_to_zero(obj):
 
 # ---------------------------------------------------------------- export / preview
 
-def export_fbx(obj, name):
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUT_DIR / f"{name}.fbx"
+def _argv():
+    return sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+
+
+def export_fbx(obj, name, out_dir=None, extras=True):
+    """Writes <name>.fbx. Every species script exports through here, so the command-line flags
+    of nh_quality.py apply to all of them: --lods, --bake, --hero, --quality (all three),
+    --detail <style>, --map-size <px>, --compare <png>, and --out <dir> to write elsewhere."""
+    argv = _argv()
+    if out_dir is None and "--out" in argv:
+        out_dir = argv[argv.index("--out") + 1]
+    quality = None
+    if extras:
+        import nh_quality
+        quality = nh_quality.Options(argv, name)
+        if quality.any:
+            nh_quality.prepare(obj, quality)
+    tris = _write_fbx(obj, name, Path(out_dir) if out_dir else OUT_DIR)
+    if quality is not None and quality.any:
+        import nh_quality
+        variants = nh_quality.extras(obj, name, Path(out_dir) if out_dir else OUT_DIR, quality,
+                                     lambda o, n, d: _write_fbx(o, n, Path(d)))
+        if quality.compare:
+            nh_quality.compare(obj, variants, quality.compare, render_preview)
+        for o in variants.values():
+            o.hide_render = True
+    return tris
+
+
+def _write_fbx(obj, name, out_dir):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{name}.fbx"
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
@@ -523,7 +552,7 @@ def open_jaw_preview(obj, angle):
 
 def run(build, name, **preview):
     """Factory-reset, build() -> obj, export, and optionally render (--render out.png; with
-    --open <radians> the jaw is shown open, after the export)."""
+    --open <radians> the jaw is shown open, after the export). Quality flags: see export_fbx."""
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()

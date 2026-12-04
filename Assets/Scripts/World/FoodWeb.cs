@@ -8,23 +8,21 @@ namespace NaturalHistory.World
     // around it (species.json "diet", "prey" and "hosts").
     //  - plant, fungus, plankton and detritus eaters need a tile whose type fits (their habitats),
     //    since that is where their food grows: a zebra can't go into the desert or tundra
-    //  - hunters need a group of their prey on the tile or next to it
-    //  - omnivores manage with either
+    //  - hunters need a group of their prey on the tile or next to it: only what their "prey" list
+    //    names (species ids, species groups or clade tags such as Insect or Cephalopod); a hunter
+    //    with no list eats nothing, and nothing is found "all over its habitat"
+    //  - omnivores manage with either (plants of their habitat, or their listed prey)
     //  - scavengers need some other animals on the tile or next to it
     //  - parasites need their host on the same tile
     public static class FoodWeb
     {
         public enum FoodSource { Forage, Prey, ForageOrPrey, Carrion, Host }
 
-        // In "prey": insects, worms, plankton, small fish and the like, which the map doesn't show
-        // as groups but which live all over the hunter's habitat.
-        public const string SmallAnimals = "Small animals";
-
         public static FoodSource SourceOf(SpeciesDefinition def)
         {
             switch (def.diet)
             {
-                case "Carnivore": return HasToken(def.prey, SmallAnimals) ? FoodSource.ForageOrPrey : FoodSource.Prey;
+                case "Carnivore": return FoodSource.Prey;
                 case "Omnivore":  return FoodSource.ForageOrPrey;
                 case "Scavenger": return FoodSource.Carrion;
                 case "Parasite":  return FoodSource.Host;
@@ -59,19 +57,20 @@ namespace NaturalHistory.World
             };
         }
 
-        // Listed prey (species ids or groups). With none listed, any smaller animal.
+        // Whether `other` is on the hunter's prey list (species ids, species groups or clade tags,
+        // EvolutionData.TagsOf), whatever the two animals' diets and sizes. Nothing else is prey.
         public static bool IsPrey(SpeciesDefinition hunter, SpeciesDefinition other)
         {
-            if (other == null || other.id == hunter.id || !IsAnimal(other)) return false;
-            bool listed = false;
-            if (hunter.prey != null)
-                foreach (var p in hunter.prey)
-                {
-                    if (Same(p, SmallAnimals)) continue;
-                    listed = true;
-                    if (Matches(p, other)) return true;
-                }
-            return !listed && other.sizeCm < hunter.sizeCm;
+            if (hunter?.prey == null || other == null || other.id == hunter.id || !IsAnimal(other)) return false;
+            foreach (var p in hunter.prey)
+                if (Matches(p, other) || HasTag(other, p)) return true;
+            return false;
+        }
+
+        private static bool HasTag(SpeciesDefinition def, string tag)
+        {
+            foreach (var t in Evolution.EvolutionData.TagsOf(def)) if (Same(t, tag)) return true;
+            return false;
         }
 
         private static bool IsHost(SpeciesDefinition parasite, ColonyGroup group, ColonyGroup self)
@@ -99,8 +98,6 @@ namespace NaturalHistory.World
         private static bool IsAnimal(SpeciesDefinition def) => def.kingdom is "Animalia" or "Protista";
 
         private static bool Matches(string token, SpeciesDefinition def) => Same(token, def.id) || Same(token, def.group);
-
-        private static bool HasToken(List<string> list, string token) => list != null && list.Exists(t => Same(t, token));
 
         private static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
     }

@@ -2917,8 +2917,8 @@
    "v": "墨の雲"
   },
   {
-   "k": "Squirts ink and slips away: it takes half damage when attacked and can't be swallowed whole.",
-   "v": "墨を吐いて逃げる：攻撃されたときのダメージが半分になり、丸呑みされない。"
+   "k": "Squirts ink and slips away: when attacked it escapes to a free neighbouring tile instead (once a turn), and the tile it left is blacked out until the end of the next turn.",
+   "v": "墨を吐いて逃げる：攻撃されると代わりに隣の空いたタイルへ逃げ（1ターンに1回）、元いたタイルは次のターンの終わりまで墨で見えなくなる。"
   },
   {
    "k": "Chemical spray",
@@ -3011,10 +3011,6 @@
   {
    "k": "a pack attack",
    "v": "群れの攻撃"
-  },
-  {
-   "k": "the {0} hid in a cloud of ink",
-   "v": "{0}は墨の雲に隠れた"
   },
   {
    "k": "the {0} rolled up",
@@ -21997,14 +21993,6 @@
    "v": "{0}（自分のマスか隣のマス）"
   },
   {
-   "k": "small animals not shown on the map (insects, worms, plankton…), found anywhere in its habitat",
-   "v": "地図に表示されない小動物（昆虫、ミミズ、プランクトンなど）で、生息地のどこにでもいる"
-  },
-  {
-   "k": "any smaller animal on its tile or next to it",
-   "v": "自分のマスか隣のマスにいる、自分より小さい動物"
-  },
-  {
    "k": "; and ",
    "v": "、さらに"
   },
@@ -26287,6 +26275,166 @@
   {
    "k": "no food",
    "v": "食べ物なし"
+  },
+  {
+   "k": "{0} attacked the {1}, which squirted ink and slipped away",
+   "v": "{0}が{1}を攻撃したが、{1}は墨を吐いて逃げた"
+  },
+  {
+   "k": "The {0} will squirt ink and slip away",
+   "v": "{0}は墨を吐いて逃げる"
+  },
+  {
+   "k": "Expected: no damage either way",
+   "v": "予想：どちらもダメージなし"
+  },
+  {
+   "k": "Crustacean",
+   "v": "甲殻類"
+  },
+  {
+   "k": "Fish",
+   "v": "魚類"
+  },
+  {
+   "k": "Cephalopod",
+   "v": "頭足類"
+  },
+  {
+   "k": "Marine arthropod",
+   "v": "海生節足動物"
+  },
+  {
+   "k": "Insect",
+   "v": "昆虫"
+  },
+  {
+   "k": "Bivalve",
+   "v": "二枚貝"
+  },
+  {
+   "k": "Mammal",
+   "v": "哺乳類"
+  },
+  {
+   "k": "Bird",
+   "v": "鳥類"
+  },
+  {
+   "k": "Reptile",
+   "v": "爬虫類"
+  },
+  {
+   "k": "Amphibian",
+   "v": "両生類"
+  },
+  {
+   "k": "Gastropod",
+   "v": "腹足類"
+  },
+  {
+   "k": "Jellyfish",
+   "v": "クラゲ"
+  },
+  {
+   "k": "Early metatherian",
+   "v": "初期の後獣類"
+  },
+  {
+   "k": "Baleen whale",
+   "v": "ヒゲクジラ"
+  },
+  {
+   "k": "Turtle",
+   "v": "カメ"
+  },
+  {
+   "k": "Early teleost",
+   "v": "初期の真骨魚類"
+  },
+  {
+   "k": "Tree sloth",
+   "v": "ナマケモノ"
+  },
+  {
+   "k": "Acanthodian",
+   "v": "棘魚類"
+  },
+  {
+   "k": "Palaeospondylid",
+   "v": "パレオスポンディルス類"
+  },
+  {
+   "k": "Xenacanth shark",
+   "v": "クセナカントゥス類"
+  },
+  {
+   "k": "Squamate",
+   "v": "有鱗類"
+  },
+  {
+   "k": "Early beetle",
+   "v": "初期の甲虫"
+  },
+  {
+   "k": "Early bivalve",
+   "v": "初期の二枚貝"
+  },
+  {
+   "k": "Galeaspid",
+   "v": "ガレアスピス類"
+  },
+  {
+   "k": "Bactritid",
+   "v": "バクトリテス類"
+  },
+  {
+   "k": "Brachiopod",
+   "v": "腕足動物"
+  },
+  {
+   "k": "Early ornithischian",
+   "v": "初期の鳥盤類"
+  },
+  {
+   "k": "Mollusc",
+   "v": "軟体動物"
+  },
+  {
+   "k": "Raoellid",
+   "v": "ラオエラ科"
+  },
+  {
+   "k": "Condylarth",
+   "v": "顆節類"
+  },
+  {
+   "k": "Early bilaterian",
+   "v": "初期の左右相称動物"
+  },
+  {
+   "k": "Parvancorinomorph",
+   "v": "パルヴァンコリナ類"
+  },
+  {
+   "k": "Proarticulate",
+   "v": "プロアーティキュラータ"
+  },
+  {
+   "k": "Rugose coral",
+   "v": "四射サンゴ"
+  },
+  {
+   "k": "Cnidarian",
+   "v": "刺胞動物"
+  },
+  {
+   "k": "Proto-frog",
+   "v": "原始的なカエル"
+  },
+  {
+   "k": "Cetacean",
+   "v": "クジラ類"
   }
  ]
 }
