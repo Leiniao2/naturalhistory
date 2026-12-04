@@ -202,6 +202,18 @@ namespace NaturalHistory.World
             }
         }
 
+        static readonly int TilingId = Shader.PropertyToID("_Tiling");
+        // World tiling of that texture (its material's), so a neighbour blending toward it draws it
+        // at the same size as this tile does and the two meet without a seam
+        public float BlendTiling
+        {
+            get
+            {
+                var mat = meshRenderer != null && meshRenderer.sharedMaterial != null ? meshRenderer.sharedMaterial : Terrain?.material;
+                return mat != null && mat.HasProperty(TilingId) ? mat.GetFloat(TilingId) : 0f;
+            }
+        }
+
         // Draw the tile with another terrain's skin without changing what the cell is (Terrain).
         // Mountain tiles use the land around them, so a massif rises straight out of that ground.
         // Reset by the next SetTerrain.
@@ -219,14 +231,18 @@ namespace NaturalHistory.World
         };
 
         // Neighbour terrain for each of the 6 edges, read by the terrain shader to blend across borders.
-        // Edge e faces the direction 60e + 30 degrees clockwise from +Z. tint.a = 0 disables blending on that edge.
-        public void SetEdgeBlends(Texture[] textures, Vector4[] tints)
+        // Edge e faces the direction 60e + 30 degrees clockwise from +Z. tint.a = 0 disables blending on that edge;
+        // scales[e] is that texture's world tiling (0 = this tile's), recolors[e] that tile's ground
+        // recolour (SetGroundLook), so its sand or gravel shows here in the colour it has there.
+        public void SetEdgeBlends(Texture[] textures, Vector4[] tints, float[] scales, Vector4[] recolors)
         {
             if (meshRenderer == null) return;
             meshRenderer.GetPropertyBlock(propBlock);
             for (int e = 0; e < 6; e++)
                 propBlock.SetTexture(EdgeTexIds[e], textures[e] != null ? textures[e] : Texture2D.whiteTexture);
             propBlock.SetVectorArray(EdgeTintsId, tints);
+            propBlock.SetFloatArray(EdgeScaleId, scales);
+            propBlock.SetVectorArray(EdgeRecolorId, recolors);
             meshRenderer.SetPropertyBlock(propBlock);
         }
 
@@ -321,10 +337,11 @@ namespace NaturalHistory.World
         }
 
         static readonly int EdgeScaleId  = Shader.PropertyToID("_EdgeScale");
+        static readonly int EdgeRecolorId = Shader.PropertyToID("_EdgeRecolor");
         static readonly int CellBlendId  = Shader.PropertyToID("_CellBlend");
 
-        // Blend this surface tile into its neighbours across its edges (the built-in terrain shader
-        // only does it where asked: deserts and the land round them, see HexGrid.Desert)
+        // Marks a tile for blending into its neighbours (HexGrid.Desert). No longer read: since the
+        // move to URP (2026-12-03) the terrain shader blends every tile into its neighbours.
         public void SetCellBlend(bool on)
         {
             if (meshRenderer == null) return;
@@ -382,6 +399,9 @@ namespace NaturalHistory.World
             if (highlighted) color = Color.Lerp(color, Color.white, 0.4f);
             meshRenderer.GetPropertyBlock(propBlock);
             propBlock.SetColor("_Color", color);
+            // the colour without highlights: the water shader blends it with the neighbours' and puts
+            // the highlight (_Color minus this) back on top
+            propBlock.SetColor("_BaseTint", ShowingUnder ? underTint : baseColor * tintVariation);
             meshRenderer.SetPropertyBlock(propBlock);
         }
 

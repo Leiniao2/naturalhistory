@@ -1,57 +1,29 @@
-// Fog of war over the map camera's image (FogOfWarEffect, FogOfWar). Each pixel's ground point
-// comes from the depth buffer; the pointy-top hex under it (odd rows shifted right, the map
-// wrapping east–west) is looked up in _NHFogTex: R in sight, G explored. Seven taps around the
-// point soften the tile edges. Unexplored: drifting cloud with a pale rim where it meets explored
-// land; explored but out of sight: dimmed, greyed colours; in sight: untouched.
+// Fog of war over the map camera's image (FogOfWarFeature, on cameras with FogOfWarEffect on;
+// FogOfWar). Each pixel's ground point comes from the depth buffer; the pointy-top hex under it (odd
+// rows shifted right, the map wrapping east–west) is looked up in _NHFogTex: R in sight, G explored.
+// Seven taps around the point soften the tile edges. Unexplored: drifting cloud with a pale rim
+// where it meets explored land; explored but out of sight: dimmed, greyed colours; in sight: untouched.
 Shader "Hidden/NH/FogOfWar"
 {
-    Properties
-    {
-        _MainTex ("Source", 2D) = "white" {}
-    }
     SubShader
     {
+        Tags { "RenderPipeline" = "UniversalPipeline" }
         Cull Off ZWrite Off ZTest Always
 
         Pass
         {
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #pragma target 3.0
-            #include "UnityCG.cginc"
+            Name "FogOfWar"
 
-            sampler2D _MainTex;
-            float4 _MainTex_TexelSize;
-            UNITY_DECLARE_DEPTH_TEXTURE(_CameraDepthTexture);
-            sampler2D _NHFogTex;
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
+
+            TEXTURE2D(_NHFogTex); SAMPLER(sampler_NHFogTex); // wraps east–west (repeat)
             float4 _NHFogParams;  // on, cell size, width, height
             float4 _NHFogOrigin;  // grid origin x, z
-            float4x4 _FrustumCorners; // rows: bottom-left, bottom-right, top-left, top-right
-
-            struct v2f
-            {
-                float4 pos : SV_POSITION;
-                float2 uv : TEXCOORD0;
-                float2 uvDepth : TEXCOORD1;
-                float3 ray : TEXCOORD2;
-            };
-
-            v2f vert(appdata_img v)
-            {
-                v2f o;
-                o.pos = UnityObjectToClipPos(v.vertex);
-                o.uv = v.texcoord;
-                o.uvDepth = v.texcoord;
-                #if UNITY_UV_STARTS_AT_TOP
-                if (_MainTex_TexelSize.y < 0) o.uvDepth.y = 1 - o.uvDepth.y;
-                #endif
-                float2 s = o.uvDepth;
-                float3 bottom = lerp(_FrustumCorners[0].xyz, _FrustumCorners[1].xyz, s.x);
-                float3 top    = lerp(_FrustumCorners[2].xyz, _FrustumCorners[3].xyz, s.x);
-                o.ray = lerp(bottom, top, s.y);
-                return o;
-            }
 
             // Fog state (in sight, explored) of the tile under a ground point
             float2 TileState(float2 xz)
@@ -70,7 +42,7 @@ Shader "Hidden/NH/FogOfWar"
                 float col = rc.x + floor(row * 0.5);
                 if (row < 0 || row >= _NHFogParams.w) return float2(0, 0); // past the poles
                 float2 uv = float2((col + 0.5) / _NHFogParams.z, (row + 0.5) / _NHFogParams.w);
-                return tex2Dlod(_NHFogTex, float4(uv, 0, 0)).rg; // wraps east–west (repeat)
+                return SAMPLE_TEXTURE2D_LOD(_NHFogTex, sampler_NHFogTex, uv, 0).rg; // wraps east–west (repeat)
             }
 
             float hash(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
@@ -87,14 +59,17 @@ Shader "Hidden/NH/FogOfWar"
                 return v;
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            half4 frag(Varyings i) : SV_Target
             {
-                fixed4 col = tex2D(_MainTex, i.uv);
+                float2 uv = i.texcoord;
+                half4 col = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_LinearClamp, uv);
                 if (_NHFogParams.x < 0.5) return col;
 
-                float raw = SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture, i.uvDepth);
-                float depth = LinearEyeDepth(raw);
-                float3 world = _WorldSpaceCameraPos + i.ray * depth;
+                float raw = SampleSceneDepth(uv);
+            #if !UNITY_REVERSED_Z
+                raw = lerp(UNITY_NEAR_CLIP_VALUE, 1, raw);
+            #endif
+                float3 world = ComputeWorldSpacePosition(uv, raw, UNITY_MATRIX_I_VP);
                 float size = _NHFogParams.y;
 
                 // soft tile edges: the tile under the point and six around it
@@ -125,9 +100,9 @@ Shader "Hidden/NH/FogOfWar"
                 // ragged edge: the cloud reaches a little into explored land where it is thick
                 float cover = saturate((1.0 - known) * 1.6 + (n - 0.5) * 0.9 * edge);
                 c = lerp(c, cloud, smoothstep(0.25, 0.75, cover));
-                return fixed4(c, col.a);
+                return half4(c, col.a);
             }
-            ENDCG
+            ENDHLSL
         }
     }
     Fallback Off

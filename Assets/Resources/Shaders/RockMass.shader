@@ -18,51 +18,139 @@ Shader "NaturalHistory/RockMass"
 
     SubShader
     {
-        Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
+        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
 
-        CGPROGRAM
-        #pragma surface surf Lambert fullforwardshadows addshadow vertex:vert
-        #pragma target 3.5
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        CBUFFER_START(UnityPerMaterial)
+            float _Tiling;
+            half4 _Tint;
+        CBUFFER_END
+        ENDHLSL
 
-        sampler2D _SkinA, _SkinB, _SkinC, _SkinD;
-        float _Tiling;
-        fixed4 _Tint;
-
-        struct Input
+        Pass
         {
-            float4 color : COLOR;
-            float3 mapPos;
-            float3 mapNormal;
-        };
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
 
-        void vert(inout appdata_full v, out Input o)
-        {
-            UNITY_INITIALIZE_OUTPUT(Input, o);
-            o.mapPos = float3(v.texcoord.x, v.texcoord1.x, v.texcoord.y);
-            o.mapNormal = v.normal;
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            #pragma multi_compile_fog
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "../../Shaders/NHLighting.hlsl"
+
+            TEXTURE2D(_SkinA); SAMPLER(sampler_SkinA);
+            TEXTURE2D(_SkinB); TEXTURE2D(_SkinC); TEXTURE2D(_SkinD);
+
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS   : NORMAL;
+                half4  color      : COLOR;
+                float2 uv0        : TEXCOORD0;
+                float2 uv1        : TEXCOORD1;
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+                float3 normalWS   : TEXCOORD1;
+                float3 mapPos     : TEXCOORD2;
+                float3 mapNormal  : TEXCOORD3;
+                half4  color      : COLOR;
+                float  fogFactor  : TEXCOORD4;
+            };
+
+            Varyings vert(Attributes v)
+            {
+                Varyings o;
+                VertexPositionInputs pos = GetVertexPositionInputs(v.positionOS.xyz);
+                o.positionCS = pos.positionCS;
+                o.positionWS = pos.positionWS;
+                o.normalWS   = TransformObjectToWorldNormal(v.normalOS);
+                o.mapPos     = float3(v.uv0.x, v.uv1.x, v.uv0.y);
+                o.mapNormal  = v.normalOS;
+                o.color      = v.color;
+                o.fogFactor  = ComputeFogFactor(pos.positionCS.z);
+                return o;
+            }
+
+            #define NH_TRI(tex, p, w) (SAMPLE_TEXTURE2D(tex, sampler_SkinA, p.xz).rgb * w.y + SAMPLE_TEXTURE2D(tex, sampler_SkinA, p.zy).rgb * w.x + SAMPLE_TEXTURE2D(tex, sampler_SkinA, p.xy).rgb * w.z)
+
+            half4 frag(Varyings i) : SV_Target
+            {
+                float3 w = pow(abs(normalize(i.mapNormal)), 4);
+                w /= w.x + w.y + w.z;
+                float3 p = i.mapPos * _Tiling;
+                float4 k = i.color / max(dot(i.color, 1), 1e-4);
+                half3 c = 0;
+                if (k.r > 0.01) c += NH_TRI(_SkinA, p, w) * k.r;
+                if (k.g > 0.01) c += NH_TRI(_SkinB, p, w) * k.g;
+                if (k.b > 0.01) c += NH_TRI(_SkinC, p, w) * k.b;
+                if (k.a > 0.01) c += NH_TRI(_SkinD, p, w) * k.a;
+                half3 color = c * _Tint.rgb * NHLambertLight(i.positionWS, normalize(i.normalWS), NHOcclusion(i.positionCS));
+                return half4(MixFog(color, i.fogFactor), 1);
+            }
+            ENDHLSL
         }
 
-        fixed3 Tri(sampler2D tex, float3 p, float3 w)
+        Pass
         {
-            return tex2D(tex, p.xz).rgb * w.y + tex2D(tex, p.zy).rgb * w.x + tex2D(tex, p.xy).rgb * w.z;
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ColorMask 0
+
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+            float3 _LightDirection;
+            float3 _LightPosition;
+
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
+
+            float4 vert(Attributes v) : SV_POSITION
+            {
+                float3 posWS    = TransformObjectToWorld(v.positionOS.xyz);
+                float3 normalWS = TransformObjectToWorldNormal(v.normalOS);
+            #if _CASTING_PUNCTUAL_LIGHT_SHADOW
+                float3 lightDir = normalize(_LightPosition - posWS);
+            #else
+                float3 lightDir = _LightDirection;
+            #endif
+                return ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(posWS, normalWS, lightDir)));
+            }
+
+            half4 frag() : SV_Target { return 0; }
+            ENDHLSL
         }
 
-        void surf(Input IN, inout SurfaceOutput o)
+        Pass
         {
-            float3 w = pow(abs(normalize(IN.mapNormal)), 4);
-            w /= w.x + w.y + w.z;
-            float3 p = IN.mapPos * _Tiling;
-            float4 k = IN.color / max(dot(IN.color, 1), 1e-4);
-            fixed3 c = 0;
-            if (k.r > 0.01) c += Tri(_SkinA, p, w) * k.r;
-            if (k.g > 0.01) c += Tri(_SkinB, p, w) * k.g;
-            if (k.b > 0.01) c += Tri(_SkinC, p, w) * k.b;
-            if (k.a > 0.01) c += Tri(_SkinD, p, w) * k.a;
-            o.Albedo = c * _Tint.rgb;
-            o.Alpha = 1;
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
+
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            float4 vert(float4 positionOS : POSITION) : SV_POSITION { return TransformObjectToHClip(positionOS.xyz); }
+            half4 frag() : SV_Target { return 0; }
+            ENDHLSL
         }
-        ENDCG
     }
 
-    FallBack "Diffuse"
+    FallBack "Hidden/Universal Render Pipeline/FallbackError"
 }

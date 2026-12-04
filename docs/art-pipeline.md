@@ -81,7 +81,18 @@
   - 抽查确认重新构建不改变模型形状：三角面数和已提交的版本完全一致。
 - **在游戏外查看**：`blender --background --python tools/blender/export_preview.py -- <Model> [--hero]` 导出 `.usdz` 和 `.glb` 到 `Build/previews/`（不进 git）。`.usdz` 在 Finder 里选中按空格就能旋转查看。
 - **Unity 验证（2026-12-03，6000.5.10f1 批处理模式）**：C# 编译 0 错误；法线贴图按法线贴图导入；所有 LOD 和特写模型都带两套 UV 和切线，包围盒和地图模型一致；用真实着色器渲染，开法线贴图后能看到鳞片。帧率和 LOD 切换的实际观感还要在编辑器里实际玩一局确认。
-- **项目实际用的是 Built-in 渲染管线**（`GraphicsSettings` 和 `QualitySettings` 都没指定 URP 资源），所以 `MapFeature.shader` 里真正生效的是 Built-in 那个 SubShader（表面着色器）。法线贴图在两个 SubShader 里都加了；Built-in 那边的着色器目标从 3.0 提到了 3.5，因为切线空间需要更多插值器。
+- **渲染管线（2026-12-03 起为 URP 17.5）**：之前用的是 Built-in，已整体迁移到 URP，所有着色器只保留 URP 一套写法。
+  - 管线资源在 `Assets/Settings/URP/`，由 `Assets/Editor/UrpSetup.cs` 生成；调参数改这个脚本再运行（菜单 Natural History → Set Up URP），不要直接在 Inspector 里改。
+  - 受光照的着色器共用 `Assets/Shaders/NHLighting.hlsl`：Lambert 光照（主光源加阴影、点光源、环境光），和 Built-in 时的观感一致。
+  - SSAO 由各着色器自己采样（不用 After Opaque 模式）。地面着色器在格子边缘把它淡掉，否则格子之间的缝会变成黑色描边。
+  - 后处理：对比度 +8、饱和度 -6、轻微暗角；不开色调映射，因为项目是 Gamma 色彩空间，开了只会让画面发灰。
+  - 战争迷雾由渲染功能 `FogOfWarFeature` 绘制，只作用于挂着并启用了 `FogOfWarEffect` 的相机。
+- **地表（`HexTerrain.shader`，2026-12-03）**：
+  - 所有格子都和相邻格子在边缘混合（陆地和陆地、水和水），以前只有荒漠和地下视图才混合。混合宽度由 `HexGrid.TileBlendWidth` 控制。
+  - 按高度混合：用每张贴图相对自身平均亮度的明暗当作高度，交界跟着贴图纹理走。参数 `_BlendHeight`（0.7）、`_BlendSoft`（0.15）。数值调高，交界更碎；但像碎石这种"底子浅、石头深"的贴图，浅色底子会渗到邻居里形成白点。
+  - 邻居贴图按邻居自己的平铺尺度和重新着色绘制（`_EdgeScale`、`_EdgeRecolor`，由 `HexGrid.UpdateEdgeBlendsSteps` 设置）。
+  - 浮雕：把贴图明暗当作高度算出法线（`_Relief`，0.025 个世界单位），让贴图上的凹凸随太阳方向变化。
+- **画面对比截图**：`Assets/Editor/LookDevShots.cs`（菜单 Natural History → Look-dev Shots，或批处理），固定种子和镜头，拍 4 个时期 × 山脉、森林、开阔地、海岸、荒漠，输出到 `Build/lookdev/`；加 `-lookdevBefore <目录>` 生成前后对比图。
 - **仓库体积**：512px 的法线贴图每张约 0.4 MB，加上 LOD 和新增的 UV，全量大约增加 0.6–0.7 GB。全量生成前建议先启用 Git LFS。
 
 ### 2.4 美术方向（2026-12-03 定）
@@ -148,3 +159,19 @@ Steam 要求披露 AI 生成内容。按目前的做法，至少需要披露：
 - [Quad Remesher – License types and pricing](https://exoside.com/quadremesher/quadremesher-buy/)
 - [Auto-Rig Pro – Blender Market](https://blendermarket.com/products/auto-rig-pro)
 - [ahujasid/blender-mcp](https://github.com/ahujasid/blender-mcp)
+
+## 海面（`Water.shader`，2026-12-03）
+
+- **适用范围**：海（SaltWater）和湖（FreshWater）两种材质都用这个着色器，由 `UrpSetup.ConfigureWater` 设置。调参请改着色器里的默认值，`UrpSetup` 会把材质上保存的数值重置成这些默认值。
+- **颜色**：每个格子的深浅色（`HexGrid.TileTint` 传进 `_BaseTint`）和六个邻格的颜色按距离平滑混合，所以整片海是连续的浅滩、大陆架和深海，而不是一块块拼起来的。
+- **波浪**：同一张波浪贴图叠两层，大小、角度和漂移方向都不同，因此看不出重复，海面也在缓慢移动。贴图明暗被当作法线，用来做光照和太阳反光。
+- **海底和泡沫**：浅水里能隐约看到海底（`_Seabed`：海用海床贴图，湖用湖床贴图）。靠陆地的边上有一圈会动的泡沫，由 `_EdgeTint.a = -1` 标出哪些边是陆地。
+- **格子形状**：海的格子是满尺寸、没有倒角的平面，连成一整片，格子之间只画一条很淡的线（`_GridLine`）。湖仍是带倒角的小板块。
+
+## 动物模型（`MapFeature.shader`，2026-12-03）
+
+- **缺失的顶点通道**：`MapFeature` 会读取 uv2（岩石条纹）和 uv3（风吹弯曲）。物种模型只有 uv0 和 uv1（细节法线贴图的 UV）。在 Metal 上，缺失的通道不是零，而是读到了 uv1 的内容，于是带细节法线的物种（约 680 个）身上出现成块的黑斑，并被当成植物受风弯曲。`SpeciesColonies.CreatureFlags` 通过 `_Creature.y/z` 告诉着色器网格缺哪个通道，`NHMissingChannels` 会忽略缺失的通道。以后新增读取顶点通道的效果，也要考虑这个问题。
+- **腿部摆动**（`MapFeatureFlap.cginc` 中的 `ApplyStride`）：左右腿的摆动在身体中线附近平滑过渡，过渡范围是腿长的 ±8%；前后两对腿之间也一样平滑过渡。这样臀部和肚皮不会被撕开。
+- **羽毛**（`FeatherShade`）：羽毛排从中线向后呈人字形，并加了噪声扰动，不再是一圈圈竖直的环。地面行走的鸟，羽毛在胫部以上结束，腿部不画羽毛。
+- **光照**：动物身上自己投下的阴影只保留约 55% 的强度，避免出现锯齿状的黑斑。羽毛也使用柔和的包裹光照。
+- **检查工具**：`Assets/Editor/SpeciesPoseShots.cs`，用游戏场景的光照和走路参数，渲染动物在步伐四个时刻的样子。

@@ -131,6 +131,15 @@ namespace NaturalHistory.World
         private static readonly int FlapZoneId = Shader.PropertyToID("_FlapZone");
         private static readonly int StrideLegsId = Shader.PropertyToID("_StrideLegs");
         private static readonly int StrideModeId = Shader.PropertyToID("_StrideMode");
+        public static readonly int CreatureId    = Shader.PropertyToID("_Creature");
+
+        // MapFeature's _Creature for an animal's mesh: x 1 (its own shadow is softened), y / z 1 when
+        // the mesh has no uv2 / uv3, which the shader must then ignore (see MapFeature.NHMissingChannels)
+        public static Vector4 CreatureFlags(Mesh mesh) => new(
+            1f,
+            mesh != null && !mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord2) ? 1f : 0f,
+            mesh != null && !mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord3) ? 1f : 0f,
+            0f);
         private static readonly int UndulateBodyId = Shader.PropertyToID("_UndulateBody");
         private static readonly int CoilId         = Shader.PropertyToID("_Coil");
 
@@ -953,6 +962,7 @@ namespace NaturalHistory.World
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));
+                block.SetVector(CreatureId, CreatureFlags(mesh));
                 SpeciesDetail.ApplyNormalMap(block, def); // baked scales/wrinkles, if the species has them
                 if (ColonyGroup.HasJaw(mesh)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(mesh)); } // its mouth opens (ColonyGroup.Jaw)
                 if (def.wingBeat > 0f && flapAmplitude > 0f)

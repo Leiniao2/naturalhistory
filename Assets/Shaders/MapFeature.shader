@@ -28,6 +28,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _UndulatePlane ("Body wave plane (0 = side to side, 1 = up and down)", Float) = 0
         [HideInInspector] _Coil ("Coiled (0..1), inner radius, ring spacing, head rise", Vector) = (0, 0.06, 0.055, 0.07)
         _Sway ("Sway: amplitude, full-sway height, speed, wavelength", Vector) = (0, 1, 1, 1)
+        [HideInInspector] _Creature ("Animal: softer own shadow, mesh has no uv2, no uv3", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Fur ("Fur: amount, strands per unit, feathers, feather rows per unit", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Lash ("Flagella: beats per second (0 = still)", Float) = 0
         [HideInInspector] _Jaw ("Jaw open (radians)", Float) = 0
@@ -40,39 +41,99 @@ Shader "NaturalHistory/MapFeature"
     SubShader
     {
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry" }
-        Stencil { Ref [_StencilRef] Comp Always Pass Replace } // see the built-in SubShader
+        // animals write 1 (SpeciesColonies), everything else 0: territory borders skip the 1s
+        Stencil { Ref [_StencilRef] Comp Always Pass Replace }
 
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-        CBUFFER_START(UnityPerMaterial)
-            half4 _Color;
-            float _Flap;
-            float _FlapRoot;
-            float _FlapSpan;
-            float4 _FlapZone;
-            float _Stride;
-            float _StridePhase;
-            float4 _StrideLegs;
-            float4 _StrideMode;
-            float _Undulate;
-            float _UndulatePhase;
-            float4 _UndulateBody;
-            float _UndulatePlane;
-            float4 _Coil;
-            float4 _Sway;
-            float4 _Fur;
-            float _Lash;
-            float _Jaw;
-            float4 _JawBounds;
-            float _DetailStrength;
-        CBUFFER_END
+        // GPU instancing: the animals of one species (same mesh, same material) draw in one call even
+        // though each has its own pose. Everything ColonyGroup and SpeciesColonies set per renderer
+        // through a MaterialPropertyBlock is a per-instance property below; the #defines after the
+        // buffer let the shared .cginc code keep using the plain names. The texture (_DetailNormal)
+        // can't be per instance, but every member of a species uses the same one. (Per-renderer
+        // property blocks keep these draws off the SRP Batcher either way, so there is no
+        // UnityPerMaterial buffer.)
+        UNITY_INSTANCING_BUFFER_START(NHProps)
+            UNITY_DEFINE_INSTANCED_PROP(half4,  _Color)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Flap)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _FlapRoot)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _FlapSpan)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _FlapZone)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Stride)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _StridePhase)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideLegs)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideMode)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Undulate)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePhase)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _UndulateBody)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePlane)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Coil)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Sway)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Fur)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Lash)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Jaw)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _JawBounds)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _DetailStrength)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Creature)   // animals (SpeciesColonies.CreatureFlags): see NHAnimate, frag
+            UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitA) // seabed props (HexGrid.Seabed)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitB)
+        UNITY_INSTANCING_BUFFER_END(NHProps)
+        #define _Color          UNITY_ACCESS_INSTANCED_PROP(NHProps, _Color)
+        #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
+        #define _FlapRoot       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapRoot)
+        #define _FlapSpan       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapSpan)
+        #define _FlapZone       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapZone)
+        #define _Stride         UNITY_ACCESS_INSTANCED_PROP(NHProps, _Stride)
+        #define _StridePhase    UNITY_ACCESS_INSTANCED_PROP(NHProps, _StridePhase)
+        #define _StrideLegs     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideLegs)
+        #define _StrideMode     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideMode)
+        #define _Undulate       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Undulate)
+        #define _UndulatePhase  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePhase)
+        #define _UndulateBody   UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulateBody)
+        #define _UndulatePlane  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePlane)
+        #define _Coil           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Coil)
+        #define _Sway           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Sway)
+        #define _Fur            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Fur)
+        #define _Lash           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Lash)
+        #define _Jaw            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Jaw)
+        #define _JawBounds      UNITY_ACCESS_INSTANCED_PROP(NHProps, _JawBounds)
+        #define _DetailStrength UNITY_ACCESS_INSTANCED_PROP(NHProps, _DetailStrength)
+        #define _Creature       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Creature)
+        #define _GroundFitA     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitA)
+        #define _GroundFitB     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitB)
+        #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
         TEXTURE2D(_DetailNormal);
         SAMPLER(sampler_DetailNormal);
 
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
         #include "MapFeatureLeaves.cginc"
+
+        // All the vertex animation, in object space. band.y > 0.5: banded rock, which never bends.
+        // A mesh without the uv2 (band) or uv3 (flex) channel doesn't read zeros there on every
+        // graphics API: on Metal the species models (which have only uv0 and the detail map's uv1)
+        // read their detail UVs as rock bands, which blacked out patches of the animal, and as
+        // wind bending. _Creature.y / .z say the channel is missing: ignore it.
+        void NHMissingChannels(inout float4 flex, inout float2 band)
+        {
+            if (_Creature.y > 0.5) band = 0;
+            if (_Creature.z > 0.5) flex = 0;
+        }
+
+        void NHAnimate(inout float3 positionOS, inout float3 normalOS, half alpha, float3 lashSide, float4 flex, float2 band)
+        {
+            NHMissingChannels(flex, band);
+            ApplyJaw(positionOS, normalOS, alpha, lashSide.xy);
+            ApplyFlap(positionOS, normalOS);
+            ApplyUndulate(positionOS, normalOS);
+            ApplyStride(positionOS);
+            ApplyLash(positionOS, lashSide, flex);
+            ApplyGroundFit(positionOS);
+            float bend = band.y > 0.5 ? 0 : flex.x;
+            ApplySway(positionOS, bend);
+            ApplyWind(positionOS, bend);
+        }
         ENDHLSL
 
         Pass
@@ -83,22 +144,27 @@ Shader "NaturalHistory/MapFeature"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma multi_compile_fog
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "NHLighting.hlsl"
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
                 half4  color      : COLOR;
+                float3 lashSide   : TEXCOORD0; // flagella (ApplyLash); xy: jaw hinge (ApplyJaw)
+                float2 detailUV   : TEXCOORD1; // species detail normal map (nh_quality.py bake)
                 float2 band       : TEXCOORD2; // banded rock (BandColor)
                 float4 flex       : TEXCOORD3; // bending in the wind (ApplyWind); zw: flagella (ApplyLash)
-                float3 lashSide   : TEXCOORD0; // flagella (ApplyLash)
-                float2 detailUV   : TEXCOORD1; // species detail normal map (nh_quality.py bake)
                 float4 tangentOS  : TANGENT;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct Varyings
@@ -113,28 +179,27 @@ Shader "NaturalHistory/MapFeature"
                 float3 furNormal  : TEXCOORD5;
                 float4 tangentWS  : TEXCOORD6;
                 float2 detailUV   : TEXCOORD7;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             Varyings vert(Attributes v)
             {
                 Varyings o;
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_TRANSFER_INSTANCE_ID(v, o);
                 o.furPos    = v.positionOS.xyz;
                 o.furNormal = v.normalOS;
-                ApplyJaw(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide.xy);
-                ApplyFlap(v.positionOS.xyz, v.normalOS);
-                ApplyUndulate(v.positionOS.xyz, v.normalOS);
-                ApplyStride(v.positionOS.xyz);
-                ApplyLash(v.positionOS.xyz, v.lashSide, v.flex);
-                ApplyGroundFit(v.positionOS.xyz);
-                ApplySway(v.positionOS.xyz, v.flex.x);
-                ApplyWind(v.positionOS.xyz, v.flex.x);
+                NHAnimate(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide, v.flex, v.band);
                 VertexPositionInputs pos = GetVertexPositionInputs(v.positionOS.xyz);
                 o.positionCS = pos.positionCS;
                 o.positionWS = pos.positionWS;
                 o.normalWS   = TransformObjectToWorldNormal(v.normalOS);
                 o.color      = v.color;
                 o.fogFactor  = ComputeFogFactor(pos.positionCS.z);
-                o.band       = v.band;
+                float4 flex  = v.flex;
+                float2 band  = v.band;
+                NHMissingChannels(flex, band);
+                o.band       = band;
                 // The bending above turns the normal but not the tangent; frag re-squares them
                 o.tangentWS  = float4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
                 o.detailUV   = v.detailUV;
@@ -143,25 +208,33 @@ Shader "NaturalHistory/MapFeature"
 
             half4 frag(Varyings i) : SV_Target
             {
-                float3 n      = normalize(i.normalWS);
+                UNITY_SETUP_INSTANCE_ID(i);
+                float3 n = normalize(i.normalWS);
                 if (_DetailStrength > 0)
                 {
-                    // baked scales, wrinkles, growth lines (tools/blender/nh_quality.py)
+                    // baked scales, wrinkles, growth lines (World/SpeciesDetail, tools/blender/nh_quality.py)
                     float3 t  = normalize(i.tangentWS.xyz - n * dot(i.tangentWS.xyz, n));
                     float3 b  = cross(n, t) * i.tangentWS.w;
                     half3 dn  = UnpackNormalScale(SAMPLE_TEXTURE2D(_DetailNormal, sampler_DetailNormal, i.detailUV), _DetailStrength);
                     n = normalize(dn.x * t + dn.y * b + dn.z * n);
                 }
-                half3  albedo = i.color.rgb * _Color.rgb;
+                half3 albedo = i.color.rgb * _Color.rgb;
                 if (i.band.y > 0.5) albedo *= BandColor(i.band);
                 albedo *= FurShade(i.furPos, i.furNormal);
                 albedo *= LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
 
-                Light mainLight = GetMainLight(TransformWorldToShadowCoord(i.positionWS));
-                half3 viewDir   = GetWorldSpaceNormalizeViewDir(i.positionWS);
-                half3 direct    = FurLight(albedo, n, mainLight.direction, viewDir, _Fur.x) * mainLight.color * mainLight.shadowAttenuation;
-
-                return half4(MixFog(direct + albedo * SampleSH(n), i.fogFactor), 1);
+                // Lambert, or with _Fur the wrapped light and sheen of a coat (feathers scatter the
+                // light much as fur does: a softer version of it)
+                Light main   = NHMainLight(i.positionWS);
+                half3 view   = GetWorldSpaceNormalizeViewDir(i.positionWS);
+                half2 ao     = NHOcclusion(i.positionCS);
+                // An animal is a few centimetres on screen and the shadow map's texels are coarse
+                // next to it: its own shadow (the body over the legs, the head over the neck) came
+                // out as jagged black blots. On animals the shadow takes only part of the sun.
+                half  shadow = lerp(main.shadowAttenuation, 1.0, 0.45 * saturate(_Creature.x));
+                half3 direct = FurLight(albedo, n, main.direction, view, max(_Fur.x, _Fur.z * 0.6)) * main.color * (shadow * ao.x);
+                half3 other  = albedo * (NHAdditionalLambert(i.positionWS, n) * ao.x + SampleSH(n) * ao.y);
+                return half4(MixFog(direct + other, i.fogFactor), 1);
             }
             ENDHLSL
         }
@@ -176,6 +249,7 @@ Shader "NaturalHistory/MapFeature"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
@@ -183,18 +257,21 @@ Shader "NaturalHistory/MapFeature"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; half4 color : COLOR; };
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                float3 normalOS   : NORMAL;
+                half4  color      : COLOR;
+                float3 lashSide   : TEXCOORD0;
+                float2 band       : TEXCOORD2;
+                float4 flex       : TEXCOORD3;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
 
             float4 vert(Attributes v) : SV_POSITION
             {
-                ApplyJaw(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide.xy);
-                ApplyFlap(v.positionOS.xyz, v.normalOS);
-                ApplyUndulate(v.positionOS.xyz, v.normalOS);
-                ApplyStride(v.positionOS.xyz);
-                ApplyLash(v.positionOS.xyz, v.lashSide, v.flex);
-                ApplyGroundFit(v.positionOS.xyz);
-                ApplySway(v.positionOS.xyz, v.flex.x);
-                ApplyWind(v.positionOS.xyz, v.flex.x);
+                UNITY_SETUP_INSTANCE_ID(v);
+                NHAnimate(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide, v.flex, v.band);
                 float3 posWS    = TransformObjectToWorld(v.positionOS.xyz);
                 float3 normalWS = TransformObjectToWorldNormal(v.normalOS);
             #if _CASTING_PUNCTUAL_LIGHT_SHADOW
@@ -220,20 +297,23 @@ Shader "NaturalHistory/MapFeature"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_instancing
 
-            struct Attributes { float4 positionOS : POSITION; float4 flex : TEXCOORD3; float3 lashSide : TEXCOORD0; half4 color : COLOR; };
+            struct Attributes
+            {
+                float4 positionOS : POSITION;
+                half4  color      : COLOR;
+                float3 lashSide   : TEXCOORD0;
+                float2 band       : TEXCOORD2;
+                float4 flex       : TEXCOORD3;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
 
             float4 vert(Attributes v) : SV_POSITION
             {
+                UNITY_SETUP_INSTANCE_ID(v);
                 float3 normalOS = float3(0, 1, 0);
-                ApplyJaw(v.positionOS.xyz, normalOS, v.color.a, v.lashSide.xy);
-                ApplyFlap(v.positionOS.xyz, normalOS);
-                ApplyUndulate(v.positionOS.xyz, normalOS);
-                ApplyStride(v.positionOS.xyz);
-                ApplyLash(v.positionOS.xyz, v.lashSide, v.flex);
-                ApplyGroundFit(v.positionOS.xyz);
-                ApplySway(v.positionOS.xyz, v.flex.x);
-                ApplyWind(v.positionOS.xyz, v.flex.x);
+                NHAnimate(v.positionOS.xyz, normalOS, v.color.a, v.lashSide, v.flex, v.band);
                 return TransformObjectToHClip(v.positionOS.xyz);
             }
             half4 frag() : SV_Target { return 0; }
@@ -241,123 +321,5 @@ Shader "NaturalHistory/MapFeature"
         }
     }
 
-    // Built-in render pipeline (what the project currently uses), same as HexTerrain.
-    SubShader
-    {
-        Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
-        // animals write 1 (SpeciesColonies), everything else 0: territory borders skip the 1s
-        Stencil { Ref [_StencilRef] Comp Always Pass Replace }
-
-        CGPROGRAM
-        #pragma surface surf Fur fullforwardshadows addshadow vertex:vert
-        #pragma target 3.5 // the detail normal map's tangent space needs more interpolators than 3.0 has
-        // GPU instancing: the animals of one species (same mesh, same material) draw in one call even
-        // though each has its own pose. Everything ColonyGroup and SpeciesColonies set per renderer
-        // through a MaterialPropertyBlock is a per-instance property below; the #defines after the
-        // buffer let the shared .cginc code keep using the plain names. The texture (_DetailNormal)
-        // can't be per instance, but every member of a species uses the same one.
-        #pragma multi_compile_instancing
-
-        UNITY_INSTANCING_BUFFER_START(NHProps)
-            UNITY_DEFINE_INSTANCED_PROP(fixed4, _Color)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _Flap)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _FlapRoot)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _FlapSpan)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _FlapZone)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _Stride)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _StridePhase)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideLegs)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideMode)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _Undulate)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePhase)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _UndulateBody)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePlane)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _Coil)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _Sway)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _Fur)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _Lash)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _Jaw)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _JawBounds)
-            UNITY_DEFINE_INSTANCED_PROP(float,  _DetailStrength)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitA) // seabed props (HexGrid.Seabed)
-            UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitB)
-        UNITY_INSTANCING_BUFFER_END(NHProps)
-        #define _Color          UNITY_ACCESS_INSTANCED_PROP(NHProps, _Color)
-        #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
-        #define _FlapRoot       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapRoot)
-        #define _FlapSpan       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapSpan)
-        #define _FlapZone       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapZone)
-        #define _Stride         UNITY_ACCESS_INSTANCED_PROP(NHProps, _Stride)
-        #define _StridePhase    UNITY_ACCESS_INSTANCED_PROP(NHProps, _StridePhase)
-        #define _StrideLegs     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideLegs)
-        #define _StrideMode     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideMode)
-        #define _Undulate       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Undulate)
-        #define _UndulatePhase  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePhase)
-        #define _UndulateBody   UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulateBody)
-        #define _UndulatePlane  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePlane)
-        #define _Coil           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Coil)
-        #define _Sway           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Sway)
-        #define _Fur            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Fur)
-        #define _Lash           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Lash)
-        #define _Jaw            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Jaw)
-        #define _JawBounds      UNITY_ACCESS_INSTANCED_PROP(NHProps, _JawBounds)
-        #define _DetailStrength UNITY_ACCESS_INSTANCED_PROP(NHProps, _DetailStrength)
-        #define _GroundFitA     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitA)
-        #define _GroundFitB     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitB)
-        #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
-        sampler2D _DetailNormal;
-        #include "MapFeatureFlap.cginc"
-        #include "MapFeatureFur.cginc"
-        #include "MapFeatureLeaves.cginc"
-
-        struct Input
-        {
-            float4 color : COLOR;
-            float2 uv2_DetailNormal; // second UV channel: species detail normal map (nh_quality.py bake)
-            // object-space position and normal before any bending (MapFeatureFur), with the banded
-            // rock coordinates (BandColor) in w, packed to stay within shader model 3's interpolators
-            float4 nhFurPosBand;
-            float4 nhFurNormalBand;
-        };
-
-        // Lambert, or with _Fur the wrapped light and sheen of a coat (Gloss carries the amount)
-        half4 LightingFur(SurfaceOutput s, half3 lightDir, half3 viewDir, half atten)
-        {
-            return half4(FurLight(s.Albedo, s.Normal, lightDir, viewDir, s.Gloss) * _LightColor0.rgb * atten, s.Alpha);
-        }
-
-        void vert(inout appdata_full v, out Input o)
-        {
-            UNITY_INITIALIZE_OUTPUT(Input, o);
-            o.nhFurPosBand    = float4(v.vertex.xyz, v.texcoord2.x);
-            o.nhFurNormalBand = float4(v.normal, v.texcoord2.y);
-            ApplyJaw(v.vertex.xyz, v.normal, v.color.a, v.texcoord.xy);
-            ApplyFlap(v.vertex.xyz, v.normal);
-            ApplyUndulate(v.vertex.xyz, v.normal);
-            ApplyStride(v.vertex.xyz);
-            ApplyLash(v.vertex.xyz, v.texcoord.xyz, v.texcoord3);
-            ApplyGroundFit(v.vertex.xyz);
-            float flex = v.texcoord2.y > 0.5 ? 0 : v.texcoord3.x; // banded rock never bends
-            ApplySway(v.vertex.xyz, flex);
-            ApplyWind(v.vertex.xyz, flex);
-        }
-
-        void surf(Input IN, inout SurfaceOutput o)
-        {
-            o.Albedo = IN.color.rgb * _Color.rgb;
-            float2 band = float2(IN.nhFurPosBand.w, IN.nhFurNormalBand.w);
-            if (band.y > 0.5) o.Albedo *= BandColor(band);
-            o.Albedo *= FurShade(IN.nhFurPosBand.xyz, IN.nhFurNormalBand.xyz);
-            o.Albedo *= LeafShade(IN.nhFurPosBand.xyz, IN.nhFurNormalBand.xyz, IN.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
-            o.Gloss  = _Fur.x;
-            o.Alpha  = 1;
-            // baked scales, wrinkles, growth lines (World/SpeciesDetail); strength 0 = flat
-            half3 detail = UnpackNormal(tex2D(_DetailNormal, IN.uv2_DetailNormal));
-            detail.xy *= _DetailStrength;
-            o.Normal = normalize(detail);
-        }
-        ENDCG
-    }
-
-    FallBack "Diffuse"
+    FallBack "Hidden/Universal Render Pipeline/FallbackError"
 }

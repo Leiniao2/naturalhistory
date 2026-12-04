@@ -32,7 +32,7 @@ namespace NaturalHistory.Editor
             var terrain = AssetDatabase.LoadAssetAtPath<TerrainType>(terrainPath);
             if (terrain == null) { Debug.LogError("[SceneSetup] Failed to load Plain terrain asset!"); return; }
 
-            // --- Base material for cells (built-in Unlit/Color) ---
+            // --- Base material for cells (URP Lit placeholder) ---
             EnsureFolder("Assets/Materials");
             const string basMatPath = "Assets/Materials/HexBase.mat";
             AssetDatabase.DeleteAsset(basMatPath); // always rebuild with correct shader
@@ -135,11 +135,13 @@ namespace NaturalHistory.Editor
 
         private static Material FindUrpMaterial()
         {
-            // Built-in renderer — Standard shader gives per-face lighting so 3D height is visible.
-            var shader = Shader.Find("Standard");
-            if (shader == null) { Debug.LogError("[SceneSetup] Cannot find Standard shader!"); return null; }
-            var mat = new Material(shader) { color = Color.white };
-            mat.SetFloat("_Glossiness", 0.05f);
+            // URP Lit gives per-face lighting so 3D height is visible (a placeholder: cells take
+            // their terrain's material as soon as they have one)
+            var shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) { Debug.LogError("[SceneSetup] Cannot find the URP Lit shader!"); return null; }
+            var mat = new Material(shader);
+            mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Smoothness", 0.05f);
             mat.SetFloat("_Metallic",   0f);
             return mat;
         }

@@ -39,18 +39,22 @@ float FeatherRows(float along, float lateral)
     float col = floor(lateral);
     float fl = frac(lateral) - 0.5;
     float f = frac(along) + fl * fl * 1.4;            // rounded tips: the edge curves back at the sides
-    float tip = smoothstep(0.82, 1.05, f) + smoothstep(0.82, 1.05, f - 1.0);
-    float tone = FurHash(float3(row, col, 3.7)) * 0.16;
-    float shaft = exp(-fl * fl / 0.0015) * 0.07 * (1.0 - smoothstep(0.6, 0.9, f));
-    return (0.9 + tone) * (1.0 - 0.32 * saturate(tip)) + shaft;
+    float tip = smoothstep(0.75, 1.05, f) + smoothstep(0.75, 1.05, f - 1.0);
+    float tone = FurHash(float3(row, col, 3.7)) * 0.12;
+    float shaft = exp(-fl * fl / 0.0015) * 0.05 * (1.0 - smoothstep(0.6, 0.9, f));
+    return (0.93 + tone) * (1.0 - 0.18 * saturate(tip)) + shaft;
 }
 
-// Shade multiplier (around 1) for feathers at object-space posOS (models face +Z: tips point back)
+// Shade multiplier (around 1) for feathers at object-space posOS (models face +Z: tips point back).
+// The rows sweep back from the midline in chevrons and wander (a bird's feather tracts), rather
+// than running round the body in straight hoops, which made it look knitted. Bare legs: on ground
+// walkers (_StrideLegs.x, the hips, set) the feathers end at the top of the shank.
 float FeatherShade(float3 posOS, float3 normalOS)
 {
     float3 p = posOS * _Fur.w;
     float3 n = normalize(normalOS);
-    float along = -p.z + p.y * 0.25;                  // toward the tail, and a little down
+    float wander = (FurNoise(p * 0.18 + 5.3) - 0.5) * 2.2;
+    float along = -p.z + p.y * 0.25 + abs(p.x) * 0.55 + wander; // toward the tail, a little down, back from the midline
     float seen = saturate(1.6 - length(fwidth(float2(along, p.x + p.y))) * 2.4); // (derivatives before the branch)
     if (_Fur.z <= 0.0) return 1.0;
     // two lateral directions blended by the surface's facing: sides use height, back and belly width
@@ -58,7 +62,9 @@ float FeatherShade(float3 posOS, float3 normalOS)
     float top  = FeatherRows(along, p.x * 1.1);
     float w = saturate(abs(n.x) * 1.4 - 0.2);
     float shade = lerp(top, side, w);
-    return lerp(1.0, shade, seen * saturate(_Fur.z));
+    float hip = _StrideLegs.x;
+    float bare = hip > 0 ? 1.0 - smoothstep(hip - _StrideLegs.y * 0.45, hip - _StrideLegs.y * 0.3, posOS.y) : 0.0;
+    return lerp(1.0, shade, seen * saturate(_Fur.z) * (1.0 - bare));
 }
 
 // Shade multiplier (around 1) for the coat at object-space point posOS with normal normalOS

@@ -576,7 +576,6 @@ namespace NaturalHistory.World
             if (on && underDirty) BuildUnderProps();
             foreach (var go in underObjects) if (go != null) go.SetActive(on);
 
-            Shader.SetGlobalFloat("_BuiltinEdgeBlend", on ? 1f : 0f); // the built-in shader blends tile edges only down here
             ShowSeabedRelief(on);
             ShowPlateau(on);
             var textures = new Texture[6];

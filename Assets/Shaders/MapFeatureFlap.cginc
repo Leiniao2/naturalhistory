@@ -62,6 +62,32 @@ void ApplyJaw(inout float3 p, inout float3 n, float alpha, float2 hinge)
 // legs together (hoppers). _StrideMode.z blends toward a bounding gallop (running big cats): the
 // left and right legs of a pair land together and the hind pair follows the front pair.
 // _Stride = 0 leaves the mesh untouched.
+
+// Where one leg is in its cycle: x = swing (-1 back .. 1 forward), y = lift
+float2 StrideFoot(float bucket, float side, float pairs)
+{
+    float walk   = abs(pairs - 2) < 0.5 ? (1 - side) * 0.5 + bucket * 0.25 : fmod(bucket + side, 2) * 0.5;
+    float bound  = bucket * 0.35;
+    float offset = _StrideMode.y > 0.5 ? 0 : lerp(walk, bound, saturate(_StrideMode.z));
+
+    float duty = _StrideMode.w;
+    if (duty <= 0 || _StrideMode.y > 0.5)
+    {
+        // hoppers' legs kick back and trail in the air (the phase is set per jump, see ColonyGroup)
+        float ph = _StridePhase + offset * 6.2831853;
+        return float2(sin(ph), max(0, cos(ph)));
+    }
+    float u = frac(_StridePhase / 6.2831853 + offset);
+    float air = 1 - duty;
+    if (u < air) { float w = u / air; return float2(-cos(w * 3.14159265), sin(w * 3.14159265)); }
+    return float2(1 - 2 * (u - air) / duty, 0);
+}
+
+// The legs are not separate pieces: the belly between them, the crotch and the skin from one pair
+// to the next are the same surface. So the left and right legs' motions blend across the midline
+// (within _StrideLegs.y * 0.08 of it: the inside of the thighs), and neighbouring pairs' across the
+// boundary between them, instead of switching from one vertex to the next, which tore the skin
+// open; the middle of the belly, where opposite legs' swings cancel, stays put.
 void ApplyStride(inout float3 p)
 {
     if (_Stride == 0) return;
@@ -70,36 +96,22 @@ void ApplyStride(inout float3 p)
     float below = hip - p.y;
     if (below <= 0) return;
 
-    float pairs  = max(_StrideMode.x, 1);
-    float zt     = saturate((p.z - _StrideLegs.z) / max(_StrideLegs.w - _StrideLegs.z, 1e-4));
-    float bucket = min(floor(zt * pairs), pairs - 1); // 0 = hindmost
-    float side   = p.x >= 0 ? 0 : 1;                  // 1 = left
-    float walk   = abs(pairs - 2) < 0.5 ? (1 - side) * 0.5 + bucket * 0.25 : fmod(bucket + side, 2) * 0.5;
-    float bound  = bucket * 0.35;
-    float offset = _StrideMode.y > 0.5 ? 0 : lerp(walk, bound, saturate(_StrideMode.z));
+    float pairs = max(_StrideMode.x, 1);
+    float zt    = saturate((p.z - _StrideLegs.z) / max(_StrideLegs.w - _StrideLegs.z, 1e-4));
+    float f     = zt * pairs - 0.5;                            // pair centres at whole numbers
+    float b0    = clamp(floor(f), 0, pairs - 1);               // 0 = hindmost
+    float b1    = min(b0 + 1, pairs - 1);
+    float bt    = smoothstep(0.3, 0.7, saturate(f - b0));      // across the gap between two pairs
+    float lt    = smoothstep(-leg * 0.08, leg * 0.08, -p.x);   // 1 = left
 
-    float swing, lift;
-    float duty = _StrideMode.w;
-    if (duty <= 0 || _StrideMode.y > 0.5)
-    {
-        // hoppers' legs kick back and trail in the air (the phase is set per jump, see ColonyGroup)
-        float ph = _StridePhase + offset * 6.2831853;
-        swing = sin(ph);
-        lift  = max(0, cos(ph));
-    }
-    else
-    {
-        float u = frac(_StridePhase / 6.2831853 + offset);
-        float air = 1 - duty;
-        if (u < air) { float w = u / air; swing = -cos(w * 3.14159265); lift = sin(w * 3.14159265); }
-        else         { swing = 1 - 2 * (u - air) / duty; lift = 0; }
-    }
+    float2 foot = lerp(lerp(StrideFoot(b0, 0, pairs), StrideFoot(b0, 1, pairs), lt),
+                       lerp(StrideFoot(b1, 0, pairs), StrideFoot(b1, 1, pairs), lt), bt);
 
-    float a    = _Stride * swing;
-    float ease = smoothstep(0, leg * 0.25, below);  // the belly just under the hips barely moves
-    float foot = saturate(below / leg);
+    float a    = _Stride * foot.x;
+    float ease = smoothstep(0, leg * 0.3, below);   // the belly just under the hips barely moves
+    float down = saturate(below / leg);
     p.z += below * sin(a) * ease;
-    p.y += below * (1 - cos(a)) * ease + leg * 0.14 * lift * foot * foot * (_Stride / 0.5);
+    p.y += below * (1 - cos(a)) * ease + leg * 0.14 * foot.y * down * down * (_Stride / 0.5);
 }
 
 // Snakes and eels for MapFeature.shader; needs _Undulate, _UndulatePhase, _UndulateBody and _Coil.

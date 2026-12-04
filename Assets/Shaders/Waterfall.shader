@@ -13,29 +13,30 @@ Shader "NaturalHistory/Waterfall"
         _Streaks   ("Streak scale (across, along)", Vector) = (34, 6, 0, 0)
     }
 
-    // Built-in render pipeline (what the project uses; see HexTerrain.shader)
     SubShader
     {
-        Tags { "RenderType" = "Transparent" "Queue" = "Transparent-10" "IgnoreProjector" = "True" }
+        Tags { "RenderType" = "Transparent" "Queue" = "Transparent-10" "IgnoreProjector" = "True" "RenderPipeline" = "UniversalPipeline" }
 
         Pass
         {
-            Tags { "LightMode" = "ForwardBase" }
+            Tags { "LightMode" = "UniversalForward" }
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite On
             Cull Off
 
-            CGPROGRAM
+            HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_fog
-            #include "UnityCG.cginc"
-            #include "UnityLightingCommon.cginc"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-            half4  _Color;
-            half4  _FoamColor;
-            float  _Speed;
-            float4 _Streaks;
+            CBUFFER_START(UnityPerMaterial)
+                half4  _Color;
+                half4  _FoamColor;
+                float  _Speed;
+                float4 _Streaks;
+            CBUFFER_END
 
             struct appdata
             {
@@ -54,7 +55,7 @@ Shader "NaturalHistory/Waterfall"
                 float2 uv2      : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
                 float3 viewWS   : TEXCOORD3;
-                UNITY_FOG_COORDS(4)
+                float  fogFactor : TEXCOORD4;
             };
 
             float Hash(float2 p)
@@ -75,13 +76,14 @@ Shader "NaturalHistory/Waterfall"
             v2f vert(appdata v)
             {
                 v2f o;
-                o.pos      = UnityObjectToClipPos(v.vertex);
+                VertexPositionInputs p = GetVertexPositionInputs(v.vertex.xyz);
+                o.pos      = p.positionCS;
                 o.color    = v.color;
                 o.uv       = v.uv;
                 o.uv2      = v.uv2;
-                o.normalWS = UnityObjectToWorldNormal(v.normal);
-                o.viewWS   = WorldSpaceViewDir(v.vertex);
-                UNITY_TRANSFER_FOG(o, o.pos);
+                o.normalWS = TransformObjectToWorldNormal(v.normal);
+                o.viewWS   = GetWorldSpaceViewDir(p.positionWS);
+                o.fogFactor = ComputeFogFactor(p.positionCS.z);
                 return o;
             }
 
@@ -102,14 +104,15 @@ Shader "NaturalHistory/Waterfall"
                 float3 nrm = normalize(i.normalWS);
                 float3 view = normalize(i.viewWS);
                 nrm *= dot(nrm, view) < 0 ? -1.0 : 1.0;
-                half lambert = saturate(dot(nrm, normalize(_WorldSpaceLightPos0.xyz))) * 0.45 + 0.55;
-                col *= lerp(half3(1, 1, 1), lambert * _LightColor0.rgb + half3(0.12, 0.14, 0.16), 0.55);
+                Light light = GetMainLight();
+                half lambert = saturate(dot(nrm, light.direction)) * 0.45 + 0.55;
+                col *= lerp(half3(1, 1, 1), lambert * light.color + half3(0.12, 0.14, 0.16), 0.55);
                 col += pow(saturate(n + bias * 0.3), 9.0) * 0.6 * half3(0.9, 0.97, 1.0); // sparkle
 
-                UNITY_APPLY_FOG(i.fogCoord, col);
+                col = MixFog(col, i.fogFactor);
                 return half4(col, saturate(i.color.a + foam * 0.6) * _Color.a);
             }
-            ENDCG
+            ENDHLSL
         }
     }
 

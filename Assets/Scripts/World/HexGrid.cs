@@ -1018,6 +1018,8 @@ namespace NaturalHistory.World
 
             var textures = new Texture[6];
             var tints    = new Vector4[6];
+            var scales   = new float[6];
+            var recolors = new Vector4[6];
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
             {
@@ -1026,17 +1028,26 @@ namespace NaturalHistory.World
                 if (cell.Terrain == null) continue;
                 System.Array.Clear(textures, 0, 6);
                 System.Array.Clear(tints, 0, 6);
+                System.Array.Clear(scales, 0, 6);
+                System.Array.Clear(recolors, 0, 6);
 
                 var neighbors = EdgeNeighbors(cell);
                 for (int edge = 0; edge < 6; edge++)
                 {
                     var n = neighbors[edge];
-                    if (n == null || n.Terrain == null || n.IsWater != cell.IsWater) continue;
+                    if (n == null || n.Terrain == null) continue;
+                    if (n.IsWater != cell.IsWater)
+                    {
+                        if (cell.IsWater) tints[edge] = new Vector4(0f, 0f, 0f, -1f); // shore: the water shader's foam
+                        continue;
+                    }
                     var tint = n.BlendTint;
                     textures[edge] = n.BlendTexture;
                     tints[edge]    = new Vector4(tint.r, tint.g, tint.b, 1f);
+                    scales[edge]   = n.BlendTiling;
+                    recolors[edge] = n.GroundRecolor;
                 }
-                cell.SetEdgeBlends(textures, tints);
+                cell.SetEdgeBlends(textures, tints, scales, recolors);
             }
         }
 
@@ -1218,10 +1229,15 @@ namespace NaturalHistory.World
                 if (cell.IsWater)
                 {
                     cell.SetRimHeights(null);
-                    string waterKey = $"w{h}";
+                    // The sea is one level everywhere: full-size tiles with square edges, so it reads as
+                    // one surface (the water shader draws a faint line for the grid). Lakes keep the
+                    // bevelled plate with a groove.
+                    bool sea = cell.Terrain.kind == TerrainKind.SaltWater;
+                    string waterKey = sea ? $"sea{h}" : $"w{h}";
                     if (!meshCache.TryGetValue(waterKey, out mesh))
                     {
-                        mesh = HexMeshGenerator.Create(cellSize * TileRadius, h, cellSize * TileBevel);
+                        mesh = sea ? HexMeshGenerator.Create(cellSize, h)
+                                   : HexMeshGenerator.Create(cellSize * TileRadius, h, cellSize * TileBevel);
                         mesh.hideFlags = HideFlags.DontSave;
                         meshCache[waterKey] = mesh;
                     }

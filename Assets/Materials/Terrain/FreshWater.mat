@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: FreshWater
-  m_Shader: {fileID: 4800000, guid: 6dfdf86574a8433b92a54dd1358adb55, type: 3}
+  m_Shader: {fileID: 4800000, guid: f5482d0e8c8e247e0bf79fa18ddc4828, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -27,13 +27,59 @@ Material:
         m_Texture: {fileID: 2800000, guid: a838ee296a6e4fe99accaef9b733db0f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _EdgeTex0:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EdgeTex1:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EdgeTex2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EdgeTex3:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EdgeTex4:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EdgeTex5:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Seabed:
+        m_Texture: {fileID: 2800000, guid: df9a96e0237d4f19ba605a06c87ca9dc, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _BlendHeight: 0.7
+    - _BlendSoft: 0.15
+    - _Clarity: 0.45
     - _EdgeDarken: 0.25
+    - _Flood: 0
+    - _Foam: 0.9
+    - _FoamWidth: 0.28
+    - _Glint: 0.55
+    - _Gloss: 90
+    - _GridLine: 0.1
     - _Land: 0
+    - _Relief: 0.025
+    - _SeabedTiling: 0.3
     - _SideDarken: 0.35
     - _Tiling: 0.35
+    - _WaveNormal: 1.4
+    - _WaveSpeed: 0.025
+    - _WrapShift: 0
     m_Colors:
+    - _BaseTint: {r: 1, g: 1, b: 1, a: 1}
+    - _CliffTint: {r: 1, g: 0.97, b: 0.93, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Recolor: {r: 1, g: 1, b: 1, a: 0}
+    - _Shore: {r: 0.93, g: 0.8, b: 0.55, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
