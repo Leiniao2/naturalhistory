@@ -104,13 +104,19 @@ void ApplyStride(inout float3 p)
 // stretching. The heading blends between two shapes by _Coil.x:
 //   0: a sideways wave of _UndulateBody.z wavelengths running from the head to the tail as
 //      _UndulatePhase grows; _Undulate = its heading amplitude in radians; the head stays nearly
-//      straight and the swing grows toward the tail by _UndulateBody.w (0 = even, 1 = eel-like);
+//      straight and the swing grows toward the tail by _UndulateBody.w (0 = even, 1 = eel-like,
+//      above 1 = fish: the swing goes as u^w, so the front of the body stays nearly rigid and the
+//      tail does the beating);
 //   1: a flat resting coil (spiral, inner radius _Coil.y and ring spacing _Coil.z as fractions of
 //      the length) with the head held up by _Coil.w lengths above the middle of it.
 // In between the coil loosens into the wave, so a snake uncoils and sets off continuously.
+// _UndulatePlane 1 bends the body up and down instead of side to side (whales and sirenians beat
+// their flukes vertically): x and y swap roles, with the centre line through the pivot, which is
+// the body centre for swimmers (nh_model.py).
 float BodyHeading(float u) // u = 0 at the snout .. 1 at the tail tip
 {
-    float env  = smoothstep(0, 0.15, u) * (1 - _UndulateBody.w + _UndulateBody.w * u);
+    float grow = _UndulateBody.w <= 1 ? 1 - _UndulateBody.w + _UndulateBody.w * u : pow(u, _UndulateBody.w);
+    float env  = smoothstep(0, 0.15, u) * grow;
     float wave = _Undulate * env * sin(6.2831853 * _UndulateBody.z * u - _UndulatePhase);
 
     // neck: carries on curling from the inner end of the spiral, held up over the middle (rise)
@@ -125,6 +131,8 @@ float BodyHeading(float u) // u = 0 at the snout .. 1 at the tail tip
 void ApplyUndulate(inout float3 p, inout float3 n)
 {
     if (_Undulate == 0 && _Coil.x == 0) return;
+    bool vertical = _UndulatePlane > 0.5;
+    if (vertical) { p.xy = p.yx; n.xy = n.yx; }
     float len = max(_UndulateBody.y - _UndulateBody.x, 1e-4);
     float u   = saturate((_UndulateBody.y - p.z) / len);
 
@@ -154,6 +162,7 @@ void ApplyUndulate(inout float3 p, inout float3 n)
 
     float3 m = n;
     n = normalize(float3(m.x * side.x - m.z * t.x, m.y, m.x * side.y - m.z * t.y));
+    if (vertical) { p.xy = p.yx; n.xy = n.yx; }
 }
 
 // Flagella and cilia for MapFeature.shader; needs _Lash (beats per second, 0 = still). On the
@@ -190,8 +199,10 @@ void ApplySway(inout float3 p, float flex)
 // height relative to the tile centre as a quadratic in the world offset (x, z) from the object's
 // origin, y += A.x + A.y x + A.z z + A.w x² + B.x x z + B.y z². B.z = 1 turns it on. The props
 // are only turned about y and unscaled, so the lift goes straight onto object-space y.
+#ifndef NH_GROUNDFIT_DECLARED // the Built-in SubShader declares them per instance (MapFeature.shader)
 float4 _GroundFitA;
 float4 _GroundFitB;
+#endif
 void ApplyGroundFit(inout float3 p)
 {
     if (_GroundFitB.z < 0.5) return;

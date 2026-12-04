@@ -140,6 +140,27 @@ namespace NaturalHistory.World
         // A resting snake's coil (fractions of its length): inner radius, ring spacing, head held up
         private static readonly Vector4 SnakeCoil = new(1f, 0.06f, 0.055f, 0.07f);
 
+        // Swimmers driven by the tail (fish, sharks, ichthyosaurs, mosasaurs...): the same body wave,
+        // but under one wavelength long and growing steeply toward the tail (_UndulateBody.w > 1), so
+        // the front stays steady and the tail beats. Whales and sea cows beat their flukes up and
+        // down instead (_UndulatePlane). Rays, turtles, plesiosaurs, penguins and seals swim with
+        // their fins or flippers and keep the fin beat (_Flap); cephalopods jet (mapBackward).
+        private static readonly HashSet<string> TailSwimmerGroups = new()
+        {
+            "Bony fish", "Reef fish", "Early teleost", "Flying fish", "Gar", "Pachycormid", "Knifefish",
+            "Lobe-finned fish", "Lungfish", "Coelacanth", "Jawless vertebrate", "Galeaspid", "Conodont",
+            "Placoderm", "Acanthodian", "Palaeospondylid", "Chimaera", "Mackerel shark", "Carpet shark",
+            "Xenacanth shark", "Symmoriiform shark", "Eugeneodont", "Cladoselachian shark", "Hybodont shark",
+            "Ichthyosaur", "Mosasaur", "Thalattosuchian", "Vetulicolian", "Chordate",
+        };
+        private static readonly HashSet<string> FlukeSwimmerGroups = new()
+        {
+            "Archaeocete whale", "Toothed whale", "Baleen whale", "Oceanic dolphin", "Sirenian",
+        };
+        private const float FishWave  = 0.5f;  // tail-tip heading swing, radians
+        private const float FlukeWave = 0.4f;
+        private static readonly int UndulatePlaneId = Shader.PropertyToID("_UndulatePlane");
+
         // Leg swing at full stride (radians); hoppers kick both legs together, further
         private const float WalkStride = 0.42f;
         private const float HopStride  = 0.6f;
@@ -153,11 +174,27 @@ namespace NaturalHistory.World
         // The map props' material, marking the animals in the stencil buffer so territory borders
         // (TerritoryBorder shader) are drawn around them, never over them, even under water
         private static readonly int StencilRefId = Shader.PropertyToID("_StencilRef");
+        // Shadows cost a second pass over every vertex (the shadow caster runs the same leg, wing and
+        // body animation), so on the lower quality levels small animals (most of a swarm or school)
+        // cast none: their shadows are a few pixels anyway. Very Low and Low have shadows off already.
+        private const float SmallAnimalCm = 30f;
+        private const string LastShadowSavingLevel = "Medium";
+        private static int shadowSavingUpTo = int.MinValue;
+        private static bool CastsShadow(SpeciesDefinition def)
+        {
+            if (def.sizeCm >= SmallAnimalCm) return true;
+            if (shadowSavingUpTo == int.MinValue)
+                shadowSavingUpTo = System.Array.IndexOf(QualitySettings.names, LastShadowSavingLevel);
+            return QualitySettings.GetQualityLevel() > shadowSavingUpTo;
+        }
+
         private static Material AnimalMaterial()
         {
             var shared = Resources.Load<Material>("Materials/MapFeatures");
             if (shared == null) return null;
-            var m = new Material(shared) { name = "MapFeatures (animals)" };
+            // enableInstancing: the members of a species share mesh and material, so they draw in one
+            // call; their own poses travel as per-instance properties (MapFeature.shader NHProps)
+            var m = new Material(shared) { name = "MapFeatures (animals)", enableInstancing = true };
             m.SetInt(StencilRefId, 1);
             return m;
         }
@@ -898,6 +935,7 @@ namespace NaturalHistory.World
                 filter.sharedMesh = mesh;
                 var mr = go.AddComponent<MeshRenderer>(); // no collider: clicks reach the hex below
                 mr.sharedMaterial = material;
+                if (!CastsShadow(def)) mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 var block = new MaterialPropertyBlock();
                 if (FlagellaMeshes.Beats(mesh)) block.SetFloat(LashId, FlagellaMeshes.Rate(mesh));
                 float v = R(0.92f, 1.06f);
@@ -959,11 +997,26 @@ namespace NaturalHistory.World
                     member.undulateAmplitude = eel ? EelWave : SnakeWave;
                     member.undulateWaves     = eel ? 1f : 1.5f;
                     member.undulateInWater   = eel;
+                    member.undulateIdleBeat  = 0.4f;
                     member.bodyLength        = b.size.z * (span / meshSpan);
                     member.coils             = !eel;
                     member.coilShape         = SnakeCoil;
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, eel ? 0.75f : 0.2f));
                     if (member.coils) block.SetVector(CoilId, SnakeCoil);
+                }
+                else if (style == ColonyStyle.Swim && !def.mapBackward && !member.still &&
+                         (TailSwimmerGroups.Contains(def.group ?? "") || FlukeSwimmerGroups.Contains(def.group ?? "")))
+                {
+                    // the tail beats all the time, quicker for small fish; the front stays steady
+                    var b     = mesh.bounds;
+                    bool fluke = FlukeSwimmerGroups.Contains(def.group ?? "");
+                    member.undulateAmplitude = fluke ? FlukeWave : FishWave;
+                    member.undulateWaves     = fluke ? 0.6f : 0.85f;
+                    member.undulateInWater   = true;
+                    member.undulateIdleBeat  = 0.9f / Mathf.Sqrt(Mathf.Max(span, 0.25f));
+                    member.bodyLength        = b.size.z * (span / meshSpan);
+                    block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, fluke ? 2.6f : 2f));
+                    if (fluke) block.SetFloat(UndulatePlaneId, 1f);
                 }
                 mr.SetPropertyBlock(block);
 

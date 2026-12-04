@@ -3,7 +3,7 @@
 // _Flap bends everything beyond |x| > _FlapRoot (object space) up or down about the body's long
 // axis, so a single static mesh can beat its wings or fins; _Stride swings everything below the hips
 // back and forth as legs; _Undulate / _Coil bend a straight body into a travelling wave or a
-// resting coil (snakes, eels); _Lash whips flagella and cilia (protists). ColonyGroup
+// resting coil (snakes, eels), or beat a fish's tail (whales' flukes: up and down, _UndulatePlane); _Lash whips flagella and cilia (protists). ColonyGroup
 // drives them per renderer. _Sway rocks tall props gently back and forth, more toward the top
 // (water plants on the seabed: HexGrid.Under uses a material with it set). _Fur draws a coat of
 // hair on mammals (MapFeatureFur.cginc; World/AnimalFur sets it per renderer). Leaf clumps (vertex
@@ -24,6 +24,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _Undulate ("Body wave amplitude (fraction of length)", Float) = 0
         [HideInInspector] _UndulatePhase ("Body wave phase", Float) = 0
         [HideInInspector] _UndulateBody ("Tail z, snout z, waves along the body, growth toward the tail", Vector) = (-1, 1, 1, 0.5)
+        [HideInInspector] _UndulatePlane ("Body wave plane (0 = side to side, 1 = up and down)", Float) = 0
         [HideInInspector] _Coil ("Coiled (0..1), inner radius, ring spacing, head rise", Vector) = (0, 0.06, 0.055, 0.07)
         _Sway ("Sway: amplitude, full-sway height, speed, wavelength", Vector) = (0, 1, 1, 1)
         [HideInInspector] _Fur ("Fur: amount, strands per unit, feathers, feather rows per unit", Vector) = (0, 0, 0, 0)
@@ -55,6 +56,7 @@ Shader "NaturalHistory/MapFeature"
             float _Undulate;
             float _UndulatePhase;
             float4 _UndulateBody;
+            float _UndulatePlane;
             float4 _Coil;
             float4 _Sway;
             float4 _Fur;
@@ -247,26 +249,59 @@ Shader "NaturalHistory/MapFeature"
         CGPROGRAM
         #pragma surface surf Fur fullforwardshadows addshadow vertex:vert
         #pragma target 3.5 // the detail normal map's tangent space needs more interpolators than 3.0 has
+        // GPU instancing: the animals of one species (same mesh, same material) draw in one call even
+        // though each has its own pose. Everything ColonyGroup and SpeciesColonies set per renderer
+        // through a MaterialPropertyBlock is a per-instance property below; the #defines after the
+        // buffer let the shared .cginc code keep using the plain names. The texture (_DetailNormal)
+        // can't be per instance, but every member of a species uses the same one.
+        #pragma multi_compile_instancing
 
-        fixed4 _Color;
-        float _Flap;
-        float _FlapRoot;
-        float _FlapSpan;
-        float _Stride;
-        float _StridePhase;
-        float4 _StrideLegs;
-        float4 _StrideMode;
-        float _Undulate;
-        float _UndulatePhase;
-        float4 _UndulateBody;
-        float4 _Coil;
-        float4 _Sway;
-        float4 _Fur;
-        float _Lash;
-        float _Jaw;
-        float4 _JawBounds;
+        UNITY_INSTANCING_BUFFER_START(NHProps)
+            UNITY_DEFINE_INSTANCED_PROP(fixed4, _Color)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Flap)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _FlapRoot)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _FlapSpan)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Stride)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _StridePhase)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideLegs)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideMode)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Undulate)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePhase)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _UndulateBody)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePlane)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Coil)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Sway)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Fur)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Lash)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _Jaw)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _JawBounds)
+            UNITY_DEFINE_INSTANCED_PROP(float,  _DetailStrength)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitA) // seabed props (HexGrid.Seabed)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitB)
+        UNITY_INSTANCING_BUFFER_END(NHProps)
+        #define _Color          UNITY_ACCESS_INSTANCED_PROP(NHProps, _Color)
+        #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
+        #define _FlapRoot       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapRoot)
+        #define _FlapSpan       UNITY_ACCESS_INSTANCED_PROP(NHProps, _FlapSpan)
+        #define _Stride         UNITY_ACCESS_INSTANCED_PROP(NHProps, _Stride)
+        #define _StridePhase    UNITY_ACCESS_INSTANCED_PROP(NHProps, _StridePhase)
+        #define _StrideLegs     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideLegs)
+        #define _StrideMode     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideMode)
+        #define _Undulate       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Undulate)
+        #define _UndulatePhase  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePhase)
+        #define _UndulateBody   UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulateBody)
+        #define _UndulatePlane  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePlane)
+        #define _Coil           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Coil)
+        #define _Sway           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Sway)
+        #define _Fur            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Fur)
+        #define _Lash           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Lash)
+        #define _Jaw            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Jaw)
+        #define _JawBounds      UNITY_ACCESS_INSTANCED_PROP(NHProps, _JawBounds)
+        #define _DetailStrength UNITY_ACCESS_INSTANCED_PROP(NHProps, _DetailStrength)
+        #define _GroundFitA     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitA)
+        #define _GroundFitB     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitB)
+        #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
         sampler2D _DetailNormal;
-        float _DetailStrength;
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
         #include "MapFeatureLeaves.cginc"

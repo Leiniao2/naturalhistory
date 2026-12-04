@@ -30,6 +30,11 @@ namespace NaturalHistory.World
         private const float ChargeSpeed  = 1.7f;  // multiplier on the travel speed
         private const float BackOffSpeed = 0.6f;
 
+        // Big animals (this many cells long or more) mostly just stand when settled: they rest
+        // longer, and when a rest ends they often stay where they are and only shift their gaze
+        private const float BigRestSpan   = 0.9f;
+        private const float BigStayChance = 0.7f;
+
         private static readonly int FlapId        = Shader.PropertyToID("_Flap");
         private static readonly int StrideId      = Shader.PropertyToID("_Stride");
         private static readonly int StridePhaseId = Shader.PropertyToID("_StridePhase");
@@ -111,7 +116,8 @@ namespace NaturalHistory.World
             public float undulateAmplitude; // fraction of the body length; 0 = rigid body
             public float undulateWaves;     // wavelengths along the body
             public float bodyLength;        // in cells
-            public bool  undulateInWater;   // eels: the wave slips through the water and never stops
+            public bool  undulateInWater;   // eels and fish: the wave slips through the water and never stops
+            public float undulateIdleBeat;  // in water: tail beats per second while hanging in place
             public float undulatePhase;
             public bool  coils;             // snakes: rest coiled up, uncoil into the wave to travel
 
@@ -624,11 +630,11 @@ namespace NaturalHistory.World
             {
                 // A snake's wave stays put on the ground: it advances one wavelength per wavelength
                 // travelled, so every part of the body passes through the same curves, and a resting
-                // snake keeps a gentle S. An eel's wave slips back through the water faster than it
-                // swims and keeps going while it hangs in place.
+                // snake keeps a gentle S. An eel's or fish's wave slips back through the water faster
+                // than it swims and keeps going while it hangs in place (undulateIdleBeat).
                 float wavelength = Mathf.Max(m.bodyLength / m.undulateWaves, 1e-4f);
                 float effort = Mathf.Clamp01(m.gaitSpeed / Mathf.Max(m.bodyLength * 0.5f, 1e-4f));
-                float cycles = m.undulateInWater ? v * 1.4f / wavelength + 0.4f : v / wavelength;
+                float cycles = m.undulateInWater ? v * 1.4f / wavelength + m.undulateIdleBeat : v / wavelength;
                 m.undulatePhase += cycles * dt * Mathf.PI * 2f;
                 float amp = m.undulateAmplitude * (m.undulateInWater ? 0.6f + 0.4f * effort : 0.4f + 0.6f * effort);
                 m.block.SetFloat(UndulateId, amp);
@@ -729,7 +735,7 @@ namespace NaturalHistory.World
                 m.position  = m.target = hq * m.slot;
                 m.heading   = heading;
                 m.moving    = false;
-                m.restUntil = Time.time + SettleTime + (float)(motionRng.NextDouble() * 2.5);
+                m.restUntil = Time.time + SettleTime + (float)(motionRng.NextDouble() * 2.5) * (m.span >= BigRestSpan ? 3f : 1f);
             }
         }
 
@@ -901,18 +907,25 @@ namespace NaturalHistory.World
                 rot = Quaternion.Euler(0f, m.heading, 0f);
                 return;
             }
+            bool big = m.span >= BigRestSpan;
             if (!m.moving)
             {
-                if (t >= m.restUntil && !m.still) PickTarget(m); // snails stay put
+                if (t >= m.restUntil && !m.still) // snails stay put
+                {
+                    if (big && motionRng.NextDouble() < BigStayChance)
+                        m.restUntil = t + (float)(5.0 + motionRng.NextDouble() * 10.0); // keeps standing
+                    else
+                        PickTarget(m);
+                }
                 if (m.still)
                 {
                     pos = m.position;
                     rot = Quaternion.Euler(Mathf.Sin(t * 0.5f + m.phase) * 1.5f, m.heading + Mathf.Sin(t * 0.3f + m.phase) * 3f, 0f);
                     return;
                 }
-                // idle: glance around a little
+                // idle: glance around a little (big animals more slowly)
                 pos = m.position;
-                rot = Quaternion.Euler(0f, m.heading + Mathf.Sin(t * 0.4f + m.phase) * 5f, 0f);
+                rot = Quaternion.Euler(0f, m.heading + Mathf.Sin(t * (big ? 0.25f : 0.4f) + m.phase) * (big ? 3f : 5f), 0f);
                 return;
             }
 
@@ -927,7 +940,7 @@ namespace NaturalHistory.World
             if (dist < 0.005f)
             {
                 m.moving    = false;
-                m.restUntil = t + (float)(2.0 + motionRng.NextDouble() * 6.0);
+                m.restUntil = t + (float)(2.0 + motionRng.NextDouble() * 6.0) * (big ? 2f : 1f);
             }
 
             // gait: a small bob and sway while walking, bounds for hoppers, an S-wag for snakes
