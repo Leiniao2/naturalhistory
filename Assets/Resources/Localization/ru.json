@@ -27071,6 +27071,314 @@
   {
    "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
    "v": "Он появится в одном из ваших центров обитания: там он не голодает и не страдает от неподходящей местности, но водным животным всё равно нужна вода, а наземным — суша."
+  },
+  {
+   "k": "Move {0} tiles",
+   "v": "Пройти {0} клеток"
+  },
+  {
+   "k": "Tiles moved",
+   "v": "Пройдено клеток"
+  },
+  {
+   "k": "Move {0} tiles on land",
+   "v": "Пройти {0} клеток по суше"
+  },
+  {
+   "k": "Tiles moved on land",
+   "v": "Клеток по суше"
+  },
+  {
+   "k": "Move {0} tiles in water",
+   "v": "Проплыть {0} клеток в воде"
+  },
+  {
+   "k": "Tiles moved in water",
+   "v": "Клеток в воде"
+  },
+  {
+   "k": "Climb onto a hill or mountain {0} times",
+   "v": "Подняться на холм или гору {0} раз"
+  },
+  {
+   "k": "Hill and mountain tiles",
+   "v": "Холмы и горы"
+  },
+  {
+   "k": "Cross between water and land {0} times",
+   "v": "Перейти между водой и сушей {0} раз"
+  },
+  {
+   "k": "Shore crossings",
+   "v": "Выходы на берег"
+  },
+  {
+   "k": "Go to {0} different tiles",
+   "v": "Побывать на {0} разных клетках"
+  },
+  {
+   "k": "Tiles visited",
+   "v": "Посещено клеток"
+  },
+  {
+   "k": "Attack {0} times",
+   "v": "Атаковать {0} раз"
+  },
+  {
+   "k": "Attacks",
+   "v": "Атаки"
+  },
+  {
+   "k": "Wipe out {0} groups",
+   "v": "Уничтожить {0} групп"
+  },
+  {
+   "k": "Groups wiped out",
+   "v": "Уничтожено групп"
+  },
+  {
+   "k": "Eat {0} prey",
+   "v": "Съесть {0} добычи"
+  },
+  {
+   "k": "Prey eaten",
+   "v": "Съедено добычи"
+  },
+  {
+   "k": "Live through {0} attacks",
+   "v": "Пережить {0} атак"
+  },
+  {
+   "k": "Attacks lived through",
+   "v": "Пережито атак"
+  },
+  {
+   "k": "Get away from an attacker {0} times",
+   "v": "Уйти от нападающего {0} раз"
+  },
+  {
+   "k": "Escapes",
+   "v": "Побеги"
+  },
+  {
+   "k": "Poison, stun or hold a foe {0} times",
+   "v": "Отравить, оглушить или схватить врага {0} раз"
+  },
+  {
+   "k": "Foes subdued",
+   "v": "Подавлено врагов"
+  },
+  {
+   "k": "Fight an animal its own size {0} times",
+   "v": "Сразиться с животным своего размера {0} раз"
+  },
+  {
+   "k": "Fights with equals",
+   "v": "Бои с равными"
+  },
+  {
+   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
+   "v": "Потерять ОЗ и выжить, {0} раз (раны, яд, голод)"
+  },
+  {
+   "k": "Hardships lived through",
+   "v": "Пережито невзгод"
+  },
+  {
+   "k": "Live through {0} turns of poison or infection",
+   "v": "Пережить {0} ходов отравления или инфекции"
+  },
+  {
+   "k": "Turns poisoned",
+   "v": "Ходов с ядом"
+  },
+  {
+   "k": "Live {0} turns (each group counts)",
+   "v": "Прожить {0} ходов (считается каждая группа)"
+  },
+  {
+   "k": "Turns lived",
+   "v": "Прожито ходов"
+  },
+  {
+   "k": "Find food for {0} turns (each group counts)",
+   "v": "Находить пищу {0} ходов (считается каждая группа)"
+  },
+  {
+   "k": "Turns fed",
+   "v": "Ходов сытым"
+  },
+  {
+   "k": "Go hungry and live, {0} turns",
+   "v": "Голодать и выжить, {0} ходов"
+  },
+  {
+   "k": "Hungry turns",
+   "v": "Ходов голода"
+  },
+  {
+   "k": "Rest {0} turns",
+   "v": "Отдыхать {0} ходов"
+  },
+  {
+   "k": "Turns rested",
+   "v": "Ходов отдыха"
+  },
+  {
+   "k": "Spend {0} turns next to another of your groups",
+   "v": "Провести {0} ходов рядом с другой своей группой"
+  },
+  {
+   "k": "Turns side by side",
+   "v": "Ходов бок о бок"
+  },
+  {
+   "k": "Spend {0} turns in your territory",
+   "v": "Провести {0} ходов на своей территории"
+  },
+  {
+   "k": "Turns at home",
+   "v": "Ходов дома"
+  },
+  {
+   "k": "Spend {0} turns outside your territory",
+   "v": "Провести {0} ходов вне своей территории"
+  },
+  {
+   "k": "Turns away",
+   "v": "Ходов вдали"
+  },
+  {
+   "k": "Spend {0} turns in water",
+   "v": "Провести {0} ходов в воде"
+  },
+  {
+   "k": "Turns in water",
+   "v": "Ходов в воде"
+  },
+  {
+   "k": "Spend {0} turns in fresh water, a wetland or a river",
+   "v": "Провести {0} ходов в пресной воде, на болоте или в реке"
+  },
+  {
+   "k": "Turns in fresh water",
+   "v": "Ходов в пресной воде"
+  },
+  {
+   "k": "Spend {0} turns on land",
+   "v": "Провести {0} ходов на суше"
+  },
+  {
+   "k": "Turns on land",
+   "v": "Ходов на суше"
+  },
+  {
+   "k": "Spend {0} turns on tundra, ice or mountains",
+   "v": "Провести {0} ходов в тундре, на льду или в горах"
+  },
+  {
+   "k": "Turns in the cold",
+   "v": "Ходов в холоде"
+  },
+  {
+   "k": "Spend {0} turns in desert, barrens or steppe",
+   "v": "Провести {0} ходов в пустыне, пустоши или степи"
+  },
+  {
+   "k": "Turns in dry country",
+   "v": "Ходов в засушье"
+  },
+  {
+   "k": "Spend {0} turns on open plains, steppe or savanna",
+   "v": "Провести {0} ходов на открытой равнине, в степи или саванне"
+  },
+  {
+   "k": "Turns on open plains",
+   "v": "Ходов на равнине"
+  },
+  {
+   "k": "Spend {0} turns in forest or swamp",
+   "v": "Провести {0} ходов в лесу или на болоте"
+  },
+  {
+   "k": "Turns in forest",
+   "v": "Ходов в лесу"
+  },
+  {
+   "k": "Reproduce {0} times",
+   "v": "Размножиться {0} раз"
+  },
+  {
+   "k": "Births",
+   "v": "Рождения"
+  },
+  {
+   "k": "Have {0} groups of it at once",
+   "v": "Иметь {0} групп этого вида одновременно"
+  },
+  {
+   "k": "Most groups at once",
+   "v": "Макс. групп сразу"
+  },
+  {
+   "k": "Build {0} bioworks",
+   "v": "Построить {0} биопостроек"
+  },
+  {
+   "k": "Bioworks built",
+   "v": "Построено биопостроек"
+  },
+  {
+   "k": "Settle {0} habitat centers",
+   "v": "Основать {0} центров обитания"
+  },
+  {
+   "k": "Centers settled",
+   "v": "Основано центров"
+  },
+  {
+   "k": "Use its special actions {0} times",
+   "v": "Использовать особые действия {0} раз"
+  },
+  {
+   "k": "Special actions used",
+   "v": "Особых действий"
+  },
+  {
+   "k": "Task: {0}",
+   "v": "Задача: {0}"
+  },
+  {
+   "k": "From the {0}",
+   "v": "С периода: {0}"
+  },
+  {
+   "k": "New Function acquired",
+   "v": "Получена новая функция"
+  },
+  {
+   "k": "New Behavior acquired",
+   "v": "Получено новое поведение"
+  },
+  {
+   "k": "Earned by: {0}",
+   "v": "Получено за: {0}"
+  },
+  {
+   "k": "{0}  ·  From the {1}",
+   "v": "{0}  ·  С периода: {1}"
+  },
+  {
+   "k": "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
+   "v": "Вид получает функции и поведение благодаря своим действиям: у каждого признака есть задача (пройти определённое расстояние, пережить атаки, вырастить потомство, провести ходы в воде...), и после её выполнения вид получает признак. Откройте древа функций и поведения, чтобы увидеть задачи. Для эволюции в другой вид нужны определённые признаки, поэтому посмотрите, что требуется для желаемого вида."
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.",
+   "v": "Нажмите на признак, чтобы увидеть подробности. Вид сам получает признак, когда выполнил его задачу (прошёл определённое расстояние, пережил столько-то атак, вырастил столько-то потомства...) и имеет предшествующие признаки. Вкладки сверху переключают ветви. Серые признаки отсутствуют в древах этого вида."
+  },
+  {
+   "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
+   "v": "Задачи признаков этого вида на {0}% короче, а эволюция стоит на {0}% меньше EP"
   }
  ]
 }

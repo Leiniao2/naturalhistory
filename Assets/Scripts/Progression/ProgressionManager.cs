@@ -11,14 +11,15 @@ using UnityEngine;
 namespace NaturalHistory.Progression
 {
     // Owns the Functions (morphology, tech) and Behaviors (ethology, civics) trees and the Evolution
-    // Points spent on them. Each species has its own acquired items; the trees show those of the
-    // species bound with BindSpecies (EvolutionManager binds the focused species). EP are shared.
+    // Points. Each species has its own acquired items; the trees show those of the species bound
+    // with BindSpecies (EvolutionManager binds the focused species). The items aren't bought: each
+    // comes with a task its species carries out (TreeTasks). EP are spent on evolving and reproducing.
     //
     // The human player's EP:
     //  - each turn, PointsPerCenter for every habitat center they have, and what their bioworks bring (Bioworks)
     //  - KillReward for wiping out a foreign group (Combat), DiscoveryReward the first time a wild or
     //    other player's species comes into sight (FogOfWar; not in Safari Mode)
-    //  - spent on the trees' items and on evolving, at prices that grow with the periods (EpCosts), and on reproducing
+    //  - spent on evolving, at prices that grow with the periods (EpCosts), and on reproducing
     //    (EvolutionManager.ReproduceCostOf, by how strong the animal is)
     public class ProgressionManager : MonoBehaviour
     {
@@ -215,22 +216,22 @@ namespace NaturalHistory.Progression
             if (!CanAcquire(tree, node))   return Loc.F("Not in the {0}'s {1}", Loc.T(Species?.commonName ?? "species"), Loc.T(tree.DisplayName).ToLowerInvariant());
             if (!PrerequisitesMet(tree, node)) return Loc.F("Requires: {0}", string.Join(", ", MissingPrerequisites(tree, node)));
             if (!AgeAllows(node))          return Loc.F("Available from the {0}", Loc.T(node.age));
-            int cost = CostOf(node); // grows with the periods
-            if (EvolutionPoints < cost) return Loc.F("Needs {0} EP (you have {1})", cost, EvolutionPoints);
+            if (!TreeTasks.Done(node, Species, HumanIndex)) return Loc.F("Task: {0}", TreeTasks.Goal(node, Species, HumanIndex));
             return null;
         }
 
-        // An item's price for the bound species: grows with the periods (EpCosts), less with the
-        // species' items that save EP on its evolution (TraitEffects.evolveDiscount)
-        public int CostOf(TreeNodeDefinition node) => World.TraitBonuses.Discounted(EpCosts.Of(node.cost), Species);
+        // The human player's index, whose species the trees show
+        public static int HumanIndex => Players.PlayerManager.Instance != null && Players.PlayerManager.Instance.Human != null ? Players.PlayerManager.Instance.Human.Index : -1;
 
+        // Items acquired by finishing their tasks (TreeTasks): the trees and bonuses refresh
+        public void ItemsAcquired() => Changed?.Invoke();
+
+        // Acquires an item whose task is done (TreeTasks does this by itself as tasks finish); no EP
         public bool TryUnlock(ProgressionTree tree, TreeNodeDefinition node)
         {
             if (UnlockBlocker(tree, node) != null) return false;
-            int cost = CostOf(node);
-            EvolutionPoints -= cost;
             tree.MarkUnlocked(node.id);
-            Debug.Log($"[Progression] {Species?.commonName}: acquired {node.displayName} ({tree.DisplayName}, -{cost} EP)");
+            Debug.Log($"[Progression] {Species?.commonName}: acquired {node.displayName} ({tree.DisplayName})");
             NodeUnlocked?.Invoke(tree, node);
             Changed?.Invoke();
             return true;
@@ -286,7 +287,8 @@ namespace NaturalHistory.Progression
         }
 
         // Age gating only applies once an AgeManager is running the geological clock.
-        private static bool AgeAllows(TreeNodeDefinition node)
+        public bool AgeAllowsNode(TreeNodeDefinition node) => AgeAllows(node);
+        public static bool AgeAllows(TreeNodeDefinition node)
         {
             if (AgeManager.Instance == null || string.IsNullOrEmpty(node.age)) return true;
             return !Enum.TryParse<GeologicalAge>(node.age, out var required) || required <= AgeManager.Instance.CurrentAge;

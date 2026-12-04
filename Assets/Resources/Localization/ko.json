@@ -27427,6 +27427,314 @@
   {
    "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
    "v": "나의 서식지 중심 중 한 곳에 나타납니다. 그곳에서는 굶지 않고 맞지 않는 지형의 피해도 받지 않습니다. 다만 수생 동물은 물, 육상 동물은 땅이 필요합니다."
+  },
+  {
+   "k": "Move {0} tiles",
+   "v": "{0}칸 이동"
+  },
+  {
+   "k": "Tiles moved",
+   "v": "이동한 칸"
+  },
+  {
+   "k": "Move {0} tiles on land",
+   "v": "육지에서 {0}칸 이동"
+  },
+  {
+   "k": "Tiles moved on land",
+   "v": "육지 이동 칸"
+  },
+  {
+   "k": "Move {0} tiles in water",
+   "v": "물속에서 {0}칸 이동"
+  },
+  {
+   "k": "Tiles moved in water",
+   "v": "물속 이동 칸"
+  },
+  {
+   "k": "Climb onto a hill or mountain {0} times",
+   "v": "언덕이나 산에 {0}번 오르기"
+  },
+  {
+   "k": "Hill and mountain tiles",
+   "v": "언덕·산 칸"
+  },
+  {
+   "k": "Cross between water and land {0} times",
+   "v": "물과 육지 사이를 {0}번 넘나들기"
+  },
+  {
+   "k": "Shore crossings",
+   "v": "물가 횡단"
+  },
+  {
+   "k": "Go to {0} different tiles",
+   "v": "서로 다른 칸 {0}곳 방문"
+  },
+  {
+   "k": "Tiles visited",
+   "v": "방문한 칸"
+  },
+  {
+   "k": "Attack {0} times",
+   "v": "{0}번 공격"
+  },
+  {
+   "k": "Attacks",
+   "v": "공격 횟수"
+  },
+  {
+   "k": "Wipe out {0} groups",
+   "v": "무리 {0}개 전멸시키기"
+  },
+  {
+   "k": "Groups wiped out",
+   "v": "전멸시킨 무리"
+  },
+  {
+   "k": "Eat {0} prey",
+   "v": "먹이 {0}마리 먹기"
+  },
+  {
+   "k": "Prey eaten",
+   "v": "먹은 먹이"
+  },
+  {
+   "k": "Live through {0} attacks",
+   "v": "공격 {0}번 견뎌 내기"
+  },
+  {
+   "k": "Attacks lived through",
+   "v": "견뎌 낸 공격"
+  },
+  {
+   "k": "Get away from an attacker {0} times",
+   "v": "공격자에게서 {0}번 도망치기"
+  },
+  {
+   "k": "Escapes",
+   "v": "도주 횟수"
+  },
+  {
+   "k": "Poison, stun or hold a foe {0} times",
+   "v": "적을 {0}번 중독·기절·붙잡기"
+  },
+  {
+   "k": "Foes subdued",
+   "v": "제압한 적"
+  },
+  {
+   "k": "Fight an animal its own size {0} times",
+   "v": "같은 크기의 동물과 {0}번 싸우기"
+  },
+  {
+   "k": "Fights with equals",
+   "v": "대등한 싸움"
+  },
+  {
+   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
+   "v": "HP를 잃고도 살아남기 {0}번 (부상, 독, 굶주림)"
+  },
+  {
+   "k": "Hardships lived through",
+   "v": "견뎌 낸 고난"
+  },
+  {
+   "k": "Live through {0} turns of poison or infection",
+   "v": "독이나 감염 상태로 {0}턴 버티기"
+  },
+  {
+   "k": "Turns poisoned",
+   "v": "중독된 턴"
+  },
+  {
+   "k": "Live {0} turns (each group counts)",
+   "v": "{0}턴 살아남기 (무리마다 계산)"
+  },
+  {
+   "k": "Turns lived",
+   "v": "생존한 턴"
+  },
+  {
+   "k": "Find food for {0} turns (each group counts)",
+   "v": "{0}턴 동안 먹이 찾기 (무리마다 계산)"
+  },
+  {
+   "k": "Turns fed",
+   "v": "먹이를 먹은 턴"
+  },
+  {
+   "k": "Go hungry and live, {0} turns",
+   "v": "굶주린 채 {0}턴 살아남기"
+  },
+  {
+   "k": "Hungry turns",
+   "v": "굶주린 턴"
+  },
+  {
+   "k": "Rest {0} turns",
+   "v": "{0}턴 휴식"
+  },
+  {
+   "k": "Turns rested",
+   "v": "휴식한 턴"
+  },
+  {
+   "k": "Spend {0} turns next to another of your groups",
+   "v": "다른 내 무리 옆에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns side by side",
+   "v": "나란히 보낸 턴"
+  },
+  {
+   "k": "Spend {0} turns in your territory",
+   "v": "내 영역에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns at home",
+   "v": "영역 안의 턴"
+  },
+  {
+   "k": "Spend {0} turns outside your territory",
+   "v": "내 영역 밖에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns away",
+   "v": "영역 밖의 턴"
+  },
+  {
+   "k": "Spend {0} turns in water",
+   "v": "물속에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns in water",
+   "v": "물속의 턴"
+  },
+  {
+   "k": "Spend {0} turns in fresh water, a wetland or a river",
+   "v": "민물, 습지, 강에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns in fresh water",
+   "v": "민물의 턴"
+  },
+  {
+   "k": "Spend {0} turns on land",
+   "v": "육지에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns on land",
+   "v": "육지의 턴"
+  },
+  {
+   "k": "Spend {0} turns on tundra, ice or mountains",
+   "v": "툰드라, 얼음, 산에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns in the cold",
+   "v": "추운 곳의 턴"
+  },
+  {
+   "k": "Spend {0} turns in desert, barrens or steppe",
+   "v": "사막, 불모지, 스텝에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns in dry country",
+   "v": "건조지의 턴"
+  },
+  {
+   "k": "Spend {0} turns on open plains, steppe or savanna",
+   "v": "트인 평원, 스텝, 사바나에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns on open plains",
+   "v": "평원의 턴"
+  },
+  {
+   "k": "Spend {0} turns in forest or swamp",
+   "v": "숲이나 늪에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns in forest",
+   "v": "숲의 턴"
+  },
+  {
+   "k": "Reproduce {0} times",
+   "v": "{0}번 번식"
+  },
+  {
+   "k": "Births",
+   "v": "번식 횟수"
+  },
+  {
+   "k": "Have {0} groups of it at once",
+   "v": "이 종의 무리를 동시에 {0}개 보유"
+  },
+  {
+   "k": "Most groups at once",
+   "v": "최대 동시 무리"
+  },
+  {
+   "k": "Build {0} bioworks",
+   "v": "생물 건축물 {0}개 짓기"
+  },
+  {
+   "k": "Bioworks built",
+   "v": "지은 건축물"
+  },
+  {
+   "k": "Settle {0} habitat centers",
+   "v": "서식 거점 {0}곳 세우기"
+  },
+  {
+   "k": "Centers settled",
+   "v": "세운 거점"
+  },
+  {
+   "k": "Use its special actions {0} times",
+   "v": "특수 행동 {0}번 사용"
+  },
+  {
+   "k": "Special actions used",
+   "v": "특수 행동 사용"
+  },
+  {
+   "k": "Task: {0}",
+   "v": "과제: {0}"
+  },
+  {
+   "k": "From the {0}",
+   "v": "{0}부터"
+  },
+  {
+   "k": "New Function acquired",
+   "v": "새 기능 획득"
+  },
+  {
+   "k": "New Behavior acquired",
+   "v": "새 행동 획득"
+  },
+  {
+   "k": "Earned by: {0}",
+   "v": "획득 조건: {0}"
+  },
+  {
+   "k": "{0}  ·  From the {1}",
+   "v": "{0}  ·  {1}부터"
+  },
+  {
+   "k": "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
+   "v": "종은 하는 일을 통해 기능과 행동을 얻습니다. 각 형질에는 과제가 있으며(일정 거리 이동, 공격 견뎌 내기, 새끼 기르기, 물속에서 턴 보내기 등), 과제를 마치면 그 형질을 얻습니다. 기능과 행동 계통수를 열어 과제를 확인하세요. 다른 종으로 진화하려면 특정 형질이 필요하니, 되고 싶은 종의 요구 조건을 살펴보세요."
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.",
+   "v": "형질을 클릭하면 세부 정보를 볼 수 있습니다. 종은 형질의 과제(일정 거리 이동, 일정 횟수의 공격 견뎌 내기, 일정 수의 새끼 기르기 등)를 마치고 선행 형질을 갖추면 스스로 그 형질을 얻습니다. 위의 탭으로 가지를 전환합니다. 회색 형질은 이 종의 계통수에 없습니다."
+  },
+  {
+   "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
+   "v": "이 종의 형질 과제가 {0}% 짧아지고 진화 EP가 {0}% 감소"
   }
  ]
 }

@@ -28015,6 +28015,314 @@
   {
    "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
    "v": "它会出现在你的一个栖息地中心上，在那里不会挨饿，也不受不适宜地形的伤害；但水生动物仍需在水中，陆生动物仍需在陆地上。"
+  },
+  {
+   "k": "Move {0} tiles",
+   "v": "移动 {0} 格"
+  },
+  {
+   "k": "Tiles moved",
+   "v": "已移动格数"
+  },
+  {
+   "k": "Move {0} tiles on land",
+   "v": "在陆地上移动 {0} 格"
+  },
+  {
+   "k": "Tiles moved on land",
+   "v": "陆地移动格数"
+  },
+  {
+   "k": "Move {0} tiles in water",
+   "v": "在水中移动 {0} 格"
+  },
+  {
+   "k": "Tiles moved in water",
+   "v": "水中移动格数"
+  },
+  {
+   "k": "Climb onto a hill or mountain {0} times",
+   "v": "登上丘陵或山地 {0} 次"
+  },
+  {
+   "k": "Hill and mountain tiles",
+   "v": "登上丘陵山地"
+  },
+  {
+   "k": "Cross between water and land {0} times",
+   "v": "在水陆之间往来 {0} 次"
+  },
+  {
+   "k": "Shore crossings",
+   "v": "水陆往来"
+  },
+  {
+   "k": "Go to {0} different tiles",
+   "v": "到过 {0} 个不同的格子"
+  },
+  {
+   "k": "Tiles visited",
+   "v": "到过的格子"
+  },
+  {
+   "k": "Attack {0} times",
+   "v": "发起 {0} 次攻击"
+  },
+  {
+   "k": "Attacks",
+   "v": "攻击次数"
+  },
+  {
+   "k": "Wipe out {0} groups",
+   "v": "消灭 {0} 个群体"
+  },
+  {
+   "k": "Groups wiped out",
+   "v": "消灭群体"
+  },
+  {
+   "k": "Eat {0} prey",
+   "v": "吃掉 {0} 个猎物"
+  },
+  {
+   "k": "Prey eaten",
+   "v": "吃掉猎物"
+  },
+  {
+   "k": "Live through {0} attacks",
+   "v": "挺过 {0} 次攻击"
+  },
+  {
+   "k": "Attacks lived through",
+   "v": "挺过攻击"
+  },
+  {
+   "k": "Get away from an attacker {0} times",
+   "v": "从攻击者手下逃脱 {0} 次"
+  },
+  {
+   "k": "Escapes",
+   "v": "逃脱次数"
+  },
+  {
+   "k": "Poison, stun or hold a foe {0} times",
+   "v": "让敌人中毒、晕眩或被缠住 {0} 次"
+  },
+  {
+   "k": "Foes subdued",
+   "v": "制服敌人"
+  },
+  {
+   "k": "Fight an animal its own size {0} times",
+   "v": "与体型相当的动物交战 {0} 次"
+  },
+  {
+   "k": "Fights with equals",
+   "v": "势均力敌之战"
+  },
+  {
+   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
+   "v": "受伤后存活 {0} 次（创伤、中毒、饥饿）"
+  },
+  {
+   "k": "Hardships lived through",
+   "v": "熬过的磨难"
+  },
+  {
+   "k": "Live through {0} turns of poison or infection",
+   "v": "熬过 {0} 个中毒或感染的回合"
+  },
+  {
+   "k": "Turns poisoned",
+   "v": "中毒回合"
+  },
+  {
+   "k": "Live {0} turns (each group counts)",
+   "v": "存活 {0} 回合（每个群体分别计数）"
+  },
+  {
+   "k": "Turns lived",
+   "v": "存活回合"
+  },
+  {
+   "k": "Find food for {0} turns (each group counts)",
+   "v": "有食物吃的回合达到 {0} 个（每个群体分别计数）"
+  },
+  {
+   "k": "Turns fed",
+   "v": "进食回合"
+  },
+  {
+   "k": "Go hungry and live, {0} turns",
+   "v": "挨饿并活下来 {0} 回合"
+  },
+  {
+   "k": "Hungry turns",
+   "v": "挨饿回合"
+  },
+  {
+   "k": "Rest {0} turns",
+   "v": "休息 {0} 回合"
+  },
+  {
+   "k": "Turns rested",
+   "v": "休息回合"
+  },
+  {
+   "k": "Spend {0} turns next to another of your groups",
+   "v": "在你的其他群体旁度过 {0} 回合"
+  },
+  {
+   "k": "Turns side by side",
+   "v": "相伴回合"
+  },
+  {
+   "k": "Spend {0} turns in your territory",
+   "v": "在你的领地内度过 {0} 回合"
+  },
+  {
+   "k": "Turns at home",
+   "v": "领地内回合"
+  },
+  {
+   "k": "Spend {0} turns outside your territory",
+   "v": "在你的领地外度过 {0} 回合"
+  },
+  {
+   "k": "Turns away",
+   "v": "领地外回合"
+  },
+  {
+   "k": "Spend {0} turns in water",
+   "v": "在水中度过 {0} 回合"
+  },
+  {
+   "k": "Turns in water",
+   "v": "水中回合"
+  },
+  {
+   "k": "Spend {0} turns in fresh water, a wetland or a river",
+   "v": "在淡水、湿地或河流中度过 {0} 回合"
+  },
+  {
+   "k": "Turns in fresh water",
+   "v": "淡水回合"
+  },
+  {
+   "k": "Spend {0} turns on land",
+   "v": "在陆地上度过 {0} 回合"
+  },
+  {
+   "k": "Turns on land",
+   "v": "陆地回合"
+  },
+  {
+   "k": "Spend {0} turns on tundra, ice or mountains",
+   "v": "在苔原、冰原或山地度过 {0} 回合"
+  },
+  {
+   "k": "Turns in the cold",
+   "v": "寒冷地带回合"
+  },
+  {
+   "k": "Spend {0} turns in desert, barrens or steppe",
+   "v": "在沙漠、荒原或草原度过 {0} 回合"
+  },
+  {
+   "k": "Turns in dry country",
+   "v": "干旱地带回合"
+  },
+  {
+   "k": "Spend {0} turns on open plains, steppe or savanna",
+   "v": "在开阔平原、草原或稀树草原度过 {0} 回合"
+  },
+  {
+   "k": "Turns on open plains",
+   "v": "开阔平原回合"
+  },
+  {
+   "k": "Spend {0} turns in forest or swamp",
+   "v": "在森林或沼泽中度过 {0} 回合"
+  },
+  {
+   "k": "Turns in forest",
+   "v": "森林回合"
+  },
+  {
+   "k": "Reproduce {0} times",
+   "v": "繁殖 {0} 次"
+  },
+  {
+   "k": "Births",
+   "v": "繁殖次数"
+  },
+  {
+   "k": "Have {0} groups of it at once",
+   "v": "同时拥有 {0} 个该物种群体"
+  },
+  {
+   "k": "Most groups at once",
+   "v": "同时最多群体"
+  },
+  {
+   "k": "Build {0} bioworks",
+   "v": "建造 {0} 座生物建筑"
+  },
+  {
+   "k": "Bioworks built",
+   "v": "已建生物建筑"
+  },
+  {
+   "k": "Settle {0} habitat centers",
+   "v": "建立 {0} 个栖息地中心"
+  },
+  {
+   "k": "Centers settled",
+   "v": "已建栖息地中心"
+  },
+  {
+   "k": "Use its special actions {0} times",
+   "v": "使用特殊技能 {0} 次"
+  },
+  {
+   "k": "Special actions used",
+   "v": "技能使用次数"
+  },
+  {
+   "k": "Task: {0}",
+   "v": "任务：{0}"
+  },
+  {
+   "k": "From the {0}",
+   "v": "自{0}起"
+  },
+  {
+   "k": "New Function acquired",
+   "v": "获得新形态"
+  },
+  {
+   "k": "New Behavior acquired",
+   "v": "获得新行为"
+  },
+  {
+   "k": "Earned by: {0}",
+   "v": "达成：{0}"
+  },
+  {
+   "k": "{0}  ·  From the {1}",
+   "v": "{0}  ·  自{1}起"
+  },
+  {
+   "k": "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
+   "v": "物种靠自己的所作所为获得形态和行为：每一项都有一个任务（移动多远、挺过攻击、繁殖后代、在水中度过多少回合……），完成后该物种就获得这一项。打开形态树和行为树可以查看各项任务。进化成另一个物种需要特定的形态和行为，所以先看看你想进化成的物种需要什么。"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.",
+   "v": "点击一项查看详情。物种完成该项的任务（移动多远、挺过多少次攻击、繁殖多少次……）并已拥有它之前的各项后，会自动获得它。上方的标签页切换分支。灰色的项不属于该物种的树。"
+  },
+  {
+   "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
+   "v": "该物种的形态和行为任务缩短 {0}%，进化消耗的 EP 减少 {0}%"
   }
  ]
 }

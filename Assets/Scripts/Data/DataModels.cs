@@ -88,13 +88,14 @@ namespace NaturalHistory.Data
         public string branch;             // sub-tree id (TreeBranchDefinition.id); tier/row are within it
         public int tier;                  // column in the tree view (left → right)
         public int row;                   // vertical slot within the column
-        public int cost;                  // Evolution Points to unlock; 0 = unlocked from the start
+        public int cost;                  // how far along the tree it is (sets its task's size, tools/trees/tasks.py); 0 = had from the start
         public string age;                // earliest GeologicalAge it can be unlocked in
         public List<string> prerequisites;
         public List<string> unlocksGenes; // gene ids from genes.json
         public string description;
         public TraitBonus bonus;          // flat stats the player's groups of a species with it gain (World/TraitBonuses); few items have one
         public TraitEffects effects;      // what else it does for them (World/TraitBonuses.Effects); most items have one
+        public NaturalHistory.Progression.TreeTask task; // what the species has to do to acquire it (Progression/TreeTasks); null for the free roots
     }
 
     // What a Functions / Behaviors item does for its species' groups beyond flat stats
@@ -116,7 +117,7 @@ namespace NaturalHistory.Data
         public float killHeal;        // HP (of its max) back when it wipes out a foe
         public float killEp;          // more EP for wiping out a foe
         public float breedDiscount;   // less EP to reproduce
-        public float evolveDiscount;  // less EP for the species' items and for evolving it
+        public float evolveDiscount;  // shorter item tasks and less EP for evolving it
         public int breedCooldown;     // turns fewer between births
         public int vision;            // tiles further it sees
         public int income;            // EP a turn while the player has the species

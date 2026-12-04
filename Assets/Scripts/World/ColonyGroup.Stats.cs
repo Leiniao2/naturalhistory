@@ -188,10 +188,16 @@ namespace NaturalHistory.World
             heal *= Bioworks.HealFactor(this); // faster on the tile of its owner's biowork
             // hungry: dormancy sleeps it off, blubber halves the loss
             if (!fed && !Abilities.Has(this, Abilities.Dormancy))
+            {
                 Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
+                Progression.TreeTasks.Count(this, "hurt"); // hardships, for its species' item tasks (TreeTasks)
+            }
             else if (PoisonTurns == 0 && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
+            if (rested) Progression.TreeTasks.Count(this, "rest");
             if (PoisonTurns > 0)
             {
+                Progression.TreeTasks.Count(this, "poison");
+                Progression.TreeTasks.Count(this, "hurt");
                 Hp -= Loss(PoisonPerTurn * (1f - effects.poisonResist));
                 if (--PoisonTurns == 0) PoisonPerTurn = 0f;
             }

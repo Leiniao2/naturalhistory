@@ -85,8 +85,8 @@ namespace NaturalHistory.UI
                 "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
                 () => Turn() >= 2 && MyGroups().Any(g => Points() >= EvolutionManager.ReproduceCostOf(g.Stats)));
             Add("traits", "Functions and Behaviors",
-                "Spend EP in the Functions and Behaviors trees to give a species new traits. Evolving into another species needs certain traits, so look at what the species you want to become requires.",
-                () => Turn() >= 3 && Points() >= 3);
+                "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
+                () => Turn() >= 3);
             Add("evolve", "Ready to evolve",
                 "One of your groups can now evolve. Press Evolve on its card, or open the Evolution Tree to see every species it can become and what each needs. Later species are stronger: their attack, defense and health grow with each period.",
                 CanEvolveSomething);

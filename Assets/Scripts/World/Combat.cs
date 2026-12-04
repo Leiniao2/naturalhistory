@@ -218,18 +218,24 @@ namespace NaturalHistory.World
                 Report(Loc.F("{0} and {1} are too different in size to fight", A, D), cell, mine);
                 return;
             }
+            // what the fight counts for, for both sides' item tasks (Progression/TreeTasks)
+            T(attacker, "attack");
+            if (SizesMatch(attacker, defender)) { T(attacker, "rival"); T(defender, "rival"); }
             if (Ink.Escape(defender, attacker))
             {
+                T(defender, "escape");
                 Report(Loc.F("{0} attacked the {1}, which squirted ink and slipped away", A, D), cell, mine);
                 return;
             }
             if (AnimalActions.Dodges(defender))
             {
+                T(defender, "escape");
                 Report(Loc.F("{0} attacked the {1}, which leapt clear", A, D), cell, mine);
                 return;
             }
             if (AnimalActions.Ignored(defender, attacker))
             {
+                T(defender, "escape");
                 Report(Loc.F("{0} went for the {1}, which played dead: it lost interest", A, D), cell, mine);
                 return;
             }
@@ -242,6 +248,8 @@ namespace NaturalHistory.World
                 {
                     float gained = Mathf.Max(0f, defender.Hp);
                     attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + attacker.Gain(gained));
+                    T(attacker, "eat");
+                    T(attacker, "kill");
                     Destroy(defender);
                     if (TraitBonuses.Effects(attacker).freeHunt) { attacker.RefundHuntActions(); notes.Add(Loc.F("the {0} can still act", A)); }
                     Report(Loc.F("{0} ate the {1} (+{2} HP)", A, D, Hp(gained)) + Notes(notes) + Reward(attacker, defender), cell, mine);
@@ -287,6 +295,7 @@ namespace NaturalHistory.World
             {
                 defender.Hp = 1f;
                 defender.LimbShed = true;
+                T(defender, "escape");
                 notes.Add(Loc.F("the {0} shed a limb and got away", D));
             }
             if (Abilities.Has(attacker, Abilities.BloodFeeding))
@@ -311,6 +320,7 @@ namespace NaturalHistory.World
 
             if (defender.Hp <= 0f)
             {
+                T(attacker, "kill");
                 Destroy(defender);
                 attacker.Hp -= attacker.Loss(hurt);
                 KillHeal(attacker);
@@ -321,6 +331,9 @@ namespace NaturalHistory.World
             }
 
             // what the hit does to the survivor
+            T(defender, "defend");
+            if (dealt > 0f) T(defender, "hurt");
+            int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns;
             if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
             else if (Abilities.Has(attacker, Abilities.StingingCells)) { defender.Poison(0.25f * defender.MaxHp, 1); notes.Add(Loc.F("the {0} is poisoned", D)); }
             if (Abilities.Has(attacker, Abilities.Disease)) { defender.Poison(0.1f * defender.MaxHp, 3); notes.Add(Loc.F("the {0} is infected", D)); }
@@ -328,6 +341,8 @@ namespace NaturalHistory.World
             else if (Abilities.Has(attacker, Abilities.StickyWeb)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web and loses its next turn", D)); }
             else if (Abilities.Has(attacker, Abilities.Constriction)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils and loses its next turn", D)); }
             else if (roll) { defender.Hold(); notes.Add(Loc.F("the {0} is held and loses its next turn", D)); }
+
+            if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue");
 
             bool ambush = Abilities.Has(attacker, Abilities.Ambush) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
@@ -339,6 +354,7 @@ namespace NaturalHistory.World
             attacker.Hp -= lost;
             if (attacker.Hp <= 0f)
             {
+                T(defender, "kill");
                 Destroy(attacker);
                 KillHeal(defender);
                 Report(Loc.F("{0} attacked the {1} ({2} damage) but was wiped out by its counterattack", A, D, Hp(dealt)) + Notes(notes) + Reward(defender, attacker), cell, mine);
@@ -346,6 +362,8 @@ namespace NaturalHistory.World
             }
             Report(Loc.F("{0} attacked the {1}: {2} damage, {3} back", A, D, Hp(dealt), Hp(lost)) + Notes(notes), cell, mine);
         }
+
+        private static void T(ColonyGroup g, string kind) => Progression.TreeTasks.Count(g, kind);
 
         // Spiny, rolled-up or shelled prey can't be eaten in one go: it is fought instead. A crushing
         // bite gets through. Items can make it unswallowable too (TraitEffects.swallowImmune: spines,

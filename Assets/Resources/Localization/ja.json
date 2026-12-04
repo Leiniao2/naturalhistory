@@ -27427,6 +27427,314 @@
   {
    "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
    "v": "あなたの生息地の中心のどれかに現れます。そこでは飢えず、合わない地形の害も受けません。ただし水生の動物は水の上、陸生の動物は陸の上が必要です。"
+  },
+  {
+   "k": "Move {0} tiles",
+   "v": "{0}マス移動する"
+  },
+  {
+   "k": "Tiles moved",
+   "v": "移動マス数"
+  },
+  {
+   "k": "Move {0} tiles on land",
+   "v": "陸上で{0}マス移動する"
+  },
+  {
+   "k": "Tiles moved on land",
+   "v": "陸上移動マス数"
+  },
+  {
+   "k": "Move {0} tiles in water",
+   "v": "水中で{0}マス移動する"
+  },
+  {
+   "k": "Tiles moved in water",
+   "v": "水中移動マス数"
+  },
+  {
+   "k": "Climb onto a hill or mountain {0} times",
+   "v": "丘や山に{0}回登る"
+  },
+  {
+   "k": "Hill and mountain tiles",
+   "v": "丘・山マス数"
+  },
+  {
+   "k": "Cross between water and land {0} times",
+   "v": "水と陸の間を{0}回行き来する"
+  },
+  {
+   "k": "Shore crossings",
+   "v": "水陸の行き来"
+  },
+  {
+   "k": "Go to {0} different tiles",
+   "v": "{0}か所の異なるマスに行く"
+  },
+  {
+   "k": "Tiles visited",
+   "v": "訪れたマス数"
+  },
+  {
+   "k": "Attack {0} times",
+   "v": "{0}回攻撃する"
+  },
+  {
+   "k": "Attacks",
+   "v": "攻撃回数"
+  },
+  {
+   "k": "Wipe out {0} groups",
+   "v": "{0}つの群れを全滅させる"
+  },
+  {
+   "k": "Groups wiped out",
+   "v": "全滅させた群れ"
+  },
+  {
+   "k": "Eat {0} prey",
+   "v": "獲物を{0}匹食べる"
+  },
+  {
+   "k": "Prey eaten",
+   "v": "食べた獲物"
+  },
+  {
+   "k": "Live through {0} attacks",
+   "v": "{0}回の攻撃を生き延びる"
+  },
+  {
+   "k": "Attacks lived through",
+   "v": "生き延びた攻撃"
+  },
+  {
+   "k": "Get away from an attacker {0} times",
+   "v": "攻撃者から{0}回逃げ切る"
+  },
+  {
+   "k": "Escapes",
+   "v": "逃走回数"
+  },
+  {
+   "k": "Poison, stun or hold a foe {0} times",
+   "v": "敵を{0}回、毒・気絶・拘束状態にする"
+  },
+  {
+   "k": "Foes subdued",
+   "v": "制圧した敵"
+  },
+  {
+   "k": "Fight an animal its own size {0} times",
+   "v": "同じ大きさの動物と{0}回戦う"
+  },
+  {
+   "k": "Fights with equals",
+   "v": "同格との戦い"
+  },
+  {
+   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
+   "v": "HPを失っても生き延びる（{0}回、傷・毒・飢え）"
+  },
+  {
+   "k": "Hardships lived through",
+   "v": "乗り越えた苦難"
+  },
+  {
+   "k": "Live through {0} turns of poison or infection",
+   "v": "毒や感染状態で{0}ターン生き延びる"
+  },
+  {
+   "k": "Turns poisoned",
+   "v": "毒状態のターン"
+  },
+  {
+   "k": "Live {0} turns (each group counts)",
+   "v": "{0}ターン生きる（群れごとに数える）"
+  },
+  {
+   "k": "Turns lived",
+   "v": "生存ターン"
+  },
+  {
+   "k": "Find food for {0} turns (each group counts)",
+   "v": "{0}ターン食べ物を見つける（群れごとに数える）"
+  },
+  {
+   "k": "Turns fed",
+   "v": "食事ターン"
+  },
+  {
+   "k": "Go hungry and live, {0} turns",
+   "v": "飢えながら{0}ターン生き延びる"
+  },
+  {
+   "k": "Hungry turns",
+   "v": "飢えたターン"
+  },
+  {
+   "k": "Rest {0} turns",
+   "v": "{0}ターン休む"
+  },
+  {
+   "k": "Turns rested",
+   "v": "休息ターン"
+  },
+  {
+   "k": "Spend {0} turns next to another of your groups",
+   "v": "自分の別の群れの隣で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns side by side",
+   "v": "隣り合ったターン"
+  },
+  {
+   "k": "Spend {0} turns in your territory",
+   "v": "自分の縄張りで{0}ターン過ごす"
+  },
+  {
+   "k": "Turns at home",
+   "v": "縄張り内のターン"
+  },
+  {
+   "k": "Spend {0} turns outside your territory",
+   "v": "縄張りの外で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns away",
+   "v": "縄張り外のターン"
+  },
+  {
+   "k": "Spend {0} turns in water",
+   "v": "水中で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns in water",
+   "v": "水中のターン"
+  },
+  {
+   "k": "Spend {0} turns in fresh water, a wetland or a river",
+   "v": "淡水・湿地・川で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns in fresh water",
+   "v": "淡水のターン"
+  },
+  {
+   "k": "Spend {0} turns on land",
+   "v": "陸上で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns on land",
+   "v": "陸上のターン"
+  },
+  {
+   "k": "Spend {0} turns on tundra, ice or mountains",
+   "v": "ツンドラ・氷・山で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns in the cold",
+   "v": "寒冷地のターン"
+  },
+  {
+   "k": "Spend {0} turns in desert, barrens or steppe",
+   "v": "砂漠・不毛地・ステップで{0}ターン過ごす"
+  },
+  {
+   "k": "Turns in dry country",
+   "v": "乾燥地のターン"
+  },
+  {
+   "k": "Spend {0} turns on open plains, steppe or savanna",
+   "v": "開けた平原・ステップ・サバンナで{0}ターン過ごす"
+  },
+  {
+   "k": "Turns on open plains",
+   "v": "平原のターン"
+  },
+  {
+   "k": "Spend {0} turns in forest or swamp",
+   "v": "森や沼地で{0}ターン過ごす"
+  },
+  {
+   "k": "Turns in forest",
+   "v": "森のターン"
+  },
+  {
+   "k": "Reproduce {0} times",
+   "v": "{0}回繁殖する"
+  },
+  {
+   "k": "Births",
+   "v": "繁殖回数"
+  },
+  {
+   "k": "Have {0} groups of it at once",
+   "v": "この種の群れを同時に{0}つ持つ"
+  },
+  {
+   "k": "Most groups at once",
+   "v": "最大同時群れ数"
+  },
+  {
+   "k": "Build {0} bioworks",
+   "v": "生物建造物を{0}個建てる"
+  },
+  {
+   "k": "Bioworks built",
+   "v": "建てた建造物"
+  },
+  {
+   "k": "Settle {0} habitat centers",
+   "v": "生息拠点を{0}か所築く"
+  },
+  {
+   "k": "Centers settled",
+   "v": "築いた拠点"
+  },
+  {
+   "k": "Use its special actions {0} times",
+   "v": "特殊行動を{0}回使う"
+  },
+  {
+   "k": "Special actions used",
+   "v": "特殊行動の使用"
+  },
+  {
+   "k": "Task: {0}",
+   "v": "課題：{0}"
+  },
+  {
+   "k": "From the {0}",
+   "v": "{0}から"
+  },
+  {
+   "k": "New Function acquired",
+   "v": "新しい機能を獲得"
+  },
+  {
+   "k": "New Behavior acquired",
+   "v": "新しい行動を獲得"
+  },
+  {
+   "k": "Earned by: {0}",
+   "v": "獲得条件：{0}"
+  },
+  {
+   "k": "{0}  ·  From the {1}",
+   "v": "{0}  ·  {1}から"
+  },
+  {
+   "k": "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
+   "v": "種は行動によって機能と行動を獲得します。各形質には課題があり（一定距離を移動する、攻撃を生き延びる、子を育てる、水中でターンを過ごすなど）、達成するとその形質が手に入ります。課題は機能と行動の系統樹で確認できます。別の種への進化には特定の形質が必要なので、なりたい種の条件を確認しましょう。"
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.",
+   "v": "形質をクリックすると詳細が表示されます。種は形質の課題（一定距離を移動する、一定回数の攻撃を生き延びる、一定数の子を育てるなど）を達成し、その前提となる形質を持っていれば、自動的にその形質を獲得します。上のタブで系統を切り替えます。灰色の形質はこの種の系統樹にはありません。"
+  },
+  {
+   "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
+   "v": "この種の形質の課題が{0}%短くなり、進化のEPが{0}%安くなる"
   }
  ]
 }

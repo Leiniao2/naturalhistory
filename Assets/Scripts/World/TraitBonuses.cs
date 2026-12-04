@@ -151,7 +151,7 @@ namespace NaturalHistory.World
             if (e.killHeal > 0f)       lines.Add(Loc.F("Heals {0}% of its HP when it wipes out a foe", P(e.killHeal)));
             if (e.killEp > 0f)         lines.Add(Loc.F("{0}% more EP for wiping out a foe", P(e.killEp)));
             if (e.breedDiscount > 0f)  lines.Add(Loc.F("Reproducing costs {0}% less EP", P(e.breedDiscount)));
-            if (e.evolveDiscount > 0f) lines.Add(Loc.F("This species' items and evolving cost {0}% less EP", P(e.evolveDiscount)));
+            if (e.evolveDiscount > 0f) lines.Add(Loc.F("This species' item tasks are {0}% shorter and evolving it costs {0}% less EP", P(e.evolveDiscount)));
             if (e.breedCooldown > 0)   lines.Add(Loc.F(e.breedCooldown == 1 ? "Reproduces {0} turn sooner" : "Reproduces {0} turns sooner", e.breedCooldown));
             if (e.vision > 0)          lines.Add(Loc.F(e.vision == 1 ? "Sees {0} tile further" : "Sees {0} tiles further", e.vision));
             if (e.income > 0)          lines.Add(Loc.F("+{0} EP a turn while you have the species", Mathf.RoundToInt(e.income * EpCosts.Factor)));

@@ -76,6 +76,7 @@ namespace NaturalHistory.UI
 
             root.Q<Button>("tree-close-button").clicked += Close;
             evolveButton.clicked += OnEvolveClicked;
+            evolveButton.style.display = DisplayStyle.None; // items come by their tasks (TreeTasks), not bought
         }
 
         public void Open(ProgressionTree newTree)
@@ -109,7 +110,7 @@ namespace NaturalHistory.UI
         {
             if (tree == null || Progression == null) return;
             title.text   = Loc.T(tree.DisplayName);
-            epLabel.text = Loc.F("EP {0}", Progression.EvolutionPoints);
+            epLabel.text = "";
             var species = Progression.Species;
             speciesTabs.Refresh(species?.id);
             if (species != builtFor)
@@ -136,16 +137,10 @@ namespace NaturalHistory.UI
                 {
                     NodeState.Unlocked    => Loc.T("Acquired"),
                     NodeState.Unavailable => Loc.T("Not for this species"),
-                    _                     => Loc.F("{0} EP · {1}", Progression.CostOf(node), Loc.T(node.age)),
+                    _ when !Progression.AgeAllowsNode(node) => Loc.F("From the {0}", Loc.T(node.age)),
+                    _                     => TreeTasks.Short(node, Progression.Species, ProgressionManager.HumanIndex),
                 };
                 view.Q<Label>(className: "trait-node-bonus").text = BonusText(node);
-                if (view.Q<Button>(className: "zoology-icon") is { } acquire)
-                {
-                    bool can = Progression.UnlockBlocker(tree, node) == null;
-                    acquire.style.display = state == NodeState.Unlocked || state == NodeState.Unavailable ? DisplayStyle.None : DisplayStyle.Flex;
-                    acquire.EnableInClassList("ready", can);
-                    acquire.EnableInClassList("locked", !can);
-                }
             }
             lines.MarkDirtyRepaint();
             RefreshDetails();
@@ -228,20 +223,10 @@ namespace NaturalHistory.UI
                 view.Add(text);
 
                 var captured = node;
-                if (node.prerequisites.Count > 0) // the free roots are had from the start
+                Hint(view, () => AcquireTip(captured));
+                view.RegisterCallback<ClickEvent>(_ =>
                 {
-                    var acquire = new Button(() => { Progression.TryUnlock(tree, captured); selected = captured; Refresh(); }).WithClass("zoology-icon");
-                    acquire.style.backgroundImage = new StyleBackground(UiIcons.Upgrade);
-                    acquire.EnableInClassList("drawn", !UiIcons.Painted(UiIcons.Upgrade));
-                    Hint(acquire, () => AcquireTip(captured));
-                    view.Add(acquire);
-                }
-                view.RegisterCallback<ClickEvent>(e =>
-                {
-                    if (e.target is Button) return; // the card's own button
                     selected = captured;
-                    // Double-click evolves straight away
-                    if (e.clickCount == 2) Progression.TryUnlock(tree, captured);
                     Refresh();
                 });
 
@@ -313,17 +298,18 @@ namespace NaturalHistory.UI
             return string.Join(separator, parts);
         }
 
-        // What the item is, gives, costs and still needs, ticked off
+        // What the item is, gives, and still needs (its task), ticked off
         private string AcquireTip(TreeNodeDefinition node)
         {
             var lines = new List<string> { Loc.T(node.displayName), Loc.T(node.description) };
             var bonus = BonusText(node, "\n   ");
             if (bonus != "") lines.Add(Loc.F("Your groups of it: {0}", "\n   " + bonus));
             lines.Add("");
-            int cost = Progression.CostOf(node);
-            lines.Add((Progression.EvolutionPoints >= cost ? "✓  " : "✗  ") + Loc.F("Needs {0} EP (you have {1})", cost, Progression.EvolutionPoints));
+            if (tree.IsUnlocked(node.id)) { lines.Add("✓  " + Loc.T("Acquired")); return string.Join("\n", lines); }
+            var task = TreeTasks.Goal(node, Progression.Species, ProgressionManager.HumanIndex);
+            if (task != "") lines.Add((TreeTasks.Done(node, Progression.Species, ProgressionManager.HumanIndex) ? "✓  " : "✗  ") + Loc.F("Task: {0}", task));
             var blocker = Progression.UnlockBlocker(tree, node);
-            if (blocker != null && Progression.EvolutionPoints >= cost) lines.Add("✗  " + blocker);
+            if (blocker != null && blocker != Loc.F("Task: {0}", task)) lines.Add("✗  " + blocker);
             return string.Join("\n", lines);
         }
 
@@ -351,7 +337,7 @@ namespace NaturalHistory.UI
             if (selected == null)
             {
                 detailsName.text        = Loc.T("Select an item");
-                detailsDescription.text = Loc.T("Click an item to see details. Double-click to acquire it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.");
+                detailsDescription.text = Loc.T("Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.");
                 detailsMeta.text        = "";
                 evolveButton.SetEnabled(false);
                 return;
@@ -364,7 +350,9 @@ namespace NaturalHistory.UI
                 .Select(id => Loc.T(GameDataLoader.GetGene(id)?.displayName ?? id))
                 .ToList();
             var blocker = Progression.UnlockBlocker(tree, selected);
-            var meta = Loc.F("{0}  ·  Cost {1} EP  ·  From the {2}", Loc.T(tree.BranchName(selected.branch)), Progression.CostOf(selected), Loc.T(selected.age));
+            var meta = Loc.F("{0}  ·  From the {1}", Loc.T(tree.BranchName(selected.branch)), Loc.T(selected.age));
+            var task = TreeTasks.Goal(selected, Progression.Species, ProgressionManager.HumanIndex);
+            if (task != "" && !tree.IsUnlocked(selected.id)) meta += "  ·  " + Loc.F("Task: {0}", task);
             var bonusText = BonusText(selected);
             if (bonusText != "") meta += "  ·  " + bonusText;
             if (genes.Count > 0) meta += "  ·  " + Loc.F("Unlocks genes: {0}", string.Join(", ", genes));

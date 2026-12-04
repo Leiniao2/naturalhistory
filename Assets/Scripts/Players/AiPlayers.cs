@@ -195,7 +195,7 @@ namespace NaturalHistory.Players
         {
             if (Evolution == null) yield break;
             var mood = Personality(player);
-            BuyItems(player, mood);
+            // (their species' items come by their tasks, as the human player's: Progression/TreeTasks)
             foreach (var copy in Evolution.CopiesOf(player).ToList())
             {
                 var g = copy.group;
@@ -229,48 +229,6 @@ namespace NaturalHistory.Players
                 if (TryReproduce(copy, mood)) continue;
                 TryMove(g, mood.expansion);
             }
-        }
-
-        // Buys the items the player's species need for their next evolution, cheapest first,
-        // keeping back enough to evolve once everything else is in place
-        private void BuyItems(Player player, FactionPersonality mood)
-        {
-            var progression = ProgressionManager.Instance;
-            if (progression == null) return;
-            if (rng.NextDouble() > 0.35 + 0.65 * mood.evolution) return; // some turns it saves instead
-            var age = AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Ediacaran;
-            foreach (var species in Evolution.CopiesOf(player).Select(c => c.species).Distinct().ToList())
-            {
-                var def = GameDataLoader.GetSpecies(species);
-                var traits = Evolution.TraitsOf(player.Index, species);
-                if (def == null || traits == null) continue;
-                var link = BestLink(species, age);
-                if (link == null) continue;
-                var wanted = link.functions.Select(id => (progression.Morphology, id, true))
-                    .Concat(link.behaviors.Select(id => (progression.Ethology, id, false)))
-                    .Where(w => !(w.Item3 ? traits.functions : traits.behaviors).Contains(w.id))
-                    .ToList();
-                // items whose prerequisites are missing: buy those prerequisites first
-                foreach (var (tree, id, isFunction) in wanted)
-                    BuyWithPrerequisites(player, def, traits, tree, tree.Get(id), isFunction, age, 0);
-            }
-        }
-
-        private bool BuyWithPrerequisites(Player player, SpeciesDefinition def, SpeciesTraits traits, ProgressionTree tree,
-                                          TreeNodeDefinition node, bool isFunction, GeologicalAge age, int depth)
-        {
-            if (node == null || depth > 6) return false;
-            var owned = isFunction ? traits.functions : traits.behaviors;
-            if (owned.Contains(node.id)) return true;
-            if (!EvolutionData.CanAcquire(def, node, isFunction)) return false;
-            if (Enum.TryParse(node.age, true, out GeologicalAge from) && from > age) return false;
-            foreach (var pre in node.prerequisites ?? new List<string>())
-                if (EvolutionData.Blocks(def, tree.Get(pre), isFunction) && !BuyWithPrerequisites(player, def, traits, tree, tree.Get(pre), isFunction, age, depth + 1)) return false;
-            int cost = TraitBonuses.Discounted(EpCosts.Of(node.cost), def, player.Index); // grows with the periods, as for the human
-            if (Points(player.Index) < cost) return false;
-            Spend(player.Index, cost);
-            owned.Add(node.id);
-            return true;
         }
 
         // The link worth working towards: its target alive by now, the latest and strongest first

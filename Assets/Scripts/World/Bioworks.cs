@@ -333,6 +333,7 @@ namespace NaturalHistory.World
             var owner = group.Owner;
             var cell  = group.Cell;
             var (col, row) = cell.Coordinates.ToOffsetCoordinates();
+            Progression.TreeTasks.Count(group, "build"); // for its species' item tasks
             if (owner != null) EvolutionManager.Instance?.RemoveCopy(group);
             SpeciesColonies.Instance?.DespawnColony(group);
             Add(new Biowork(def, col, row) { Cell = cell, Owner = owner });

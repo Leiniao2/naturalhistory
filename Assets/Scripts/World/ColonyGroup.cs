@@ -289,6 +289,7 @@ namespace NaturalHistory.World
                 Combat.ReportFor(this, Core.Loc.F("Your {0} lost {1} HP on ground it isn't made for", Core.Loc.T(Definition.commonName), UnityEngine.Mathf.RoundToInt(hurt)));
             }
             tripFrom = Cell;
+            Progression.TreeTasks.Moved(this, Cell, path); // tiles moved, for its species' item tasks
 
             var t = new Trip { destination = prev, glide = GlidesDown(points[0].y, points[points.Count - 1].y) };
             t.legs.Add(MakeLeg(points, t.glide ? GlideSpeed : TravelSpeed()));

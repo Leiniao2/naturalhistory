@@ -472,6 +472,7 @@ namespace NaturalHistory.Territory
             if (message != null) return false;
             var owner = group.Owner;
             var cell  = group.Cell;
+            Progression.TreeTasks.Count(group, "found"); // for its species' item tasks
             owner.Centers.Add(cell);
             EvolutionManager.Instance?.RemoveCopy(group);
             colonies.DespawnColony(group);

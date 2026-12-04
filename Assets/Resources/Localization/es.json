@@ -27071,6 +27071,314 @@
   {
    "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
    "v": "Aparece en uno de tus centros de hábitat, que la mantiene alimentada y la protege del terreno inadecuado; aun así, los nadadores necesitan agua y los caminantes tierra."
+  },
+  {
+   "k": "Move {0} tiles",
+   "v": "Recorrer {0} casillas"
+  },
+  {
+   "k": "Tiles moved",
+   "v": "Casillas recorridas"
+  },
+  {
+   "k": "Move {0} tiles on land",
+   "v": "Recorrer {0} casillas en tierra"
+  },
+  {
+   "k": "Tiles moved on land",
+   "v": "Casillas en tierra"
+  },
+  {
+   "k": "Move {0} tiles in water",
+   "v": "Recorrer {0} casillas en el agua"
+  },
+  {
+   "k": "Tiles moved in water",
+   "v": "Casillas en el agua"
+  },
+  {
+   "k": "Climb onto a hill or mountain {0} times",
+   "v": "Subir a una colina o montaña {0} veces"
+  },
+  {
+   "k": "Hill and mountain tiles",
+   "v": "Casillas de colina y montaña"
+  },
+  {
+   "k": "Cross between water and land {0} times",
+   "v": "Cruzar entre agua y tierra {0} veces"
+  },
+  {
+   "k": "Shore crossings",
+   "v": "Cruces de orilla"
+  },
+  {
+   "k": "Go to {0} different tiles",
+   "v": "Visitar {0} casillas distintas"
+  },
+  {
+   "k": "Tiles visited",
+   "v": "Casillas visitadas"
+  },
+  {
+   "k": "Attack {0} times",
+   "v": "Atacar {0} veces"
+  },
+  {
+   "k": "Attacks",
+   "v": "Ataques"
+  },
+  {
+   "k": "Wipe out {0} groups",
+   "v": "Aniquilar {0} grupos"
+  },
+  {
+   "k": "Groups wiped out",
+   "v": "Grupos aniquilados"
+  },
+  {
+   "k": "Eat {0} prey",
+   "v": "Comer {0} presas"
+  },
+  {
+   "k": "Prey eaten",
+   "v": "Presas comidas"
+  },
+  {
+   "k": "Live through {0} attacks",
+   "v": "Sobrevivir a {0} ataques"
+  },
+  {
+   "k": "Attacks lived through",
+   "v": "Ataques sobrevividos"
+  },
+  {
+   "k": "Get away from an attacker {0} times",
+   "v": "Escapar de un atacante {0} veces"
+  },
+  {
+   "k": "Escapes",
+   "v": "Huidas"
+  },
+  {
+   "k": "Poison, stun or hold a foe {0} times",
+   "v": "Envenenar, aturdir o sujetar a un enemigo {0} veces"
+  },
+  {
+   "k": "Foes subdued",
+   "v": "Enemigos sometidos"
+  },
+  {
+   "k": "Fight an animal its own size {0} times",
+   "v": "Luchar contra un animal de su tamaño {0} veces"
+  },
+  {
+   "k": "Fights with equals",
+   "v": "Luchas entre iguales"
+  },
+  {
+   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
+   "v": "Perder PV y sobrevivir {0} veces (heridas, veneno, hambre)"
+  },
+  {
+   "k": "Hardships lived through",
+   "v": "Penurias superadas"
+  },
+  {
+   "k": "Live through {0} turns of poison or infection",
+   "v": "Sobrevivir {0} turnos de veneno o infección"
+  },
+  {
+   "k": "Turns poisoned",
+   "v": "Turnos envenenado"
+  },
+  {
+   "k": "Live {0} turns (each group counts)",
+   "v": "Vivir {0} turnos (cuenta cada grupo)"
+  },
+  {
+   "k": "Turns lived",
+   "v": "Turnos vividos"
+  },
+  {
+   "k": "Find food for {0} turns (each group counts)",
+   "v": "Encontrar comida durante {0} turnos (cuenta cada grupo)"
+  },
+  {
+   "k": "Turns fed",
+   "v": "Turnos alimentado"
+  },
+  {
+   "k": "Go hungry and live, {0} turns",
+   "v": "Pasar hambre y sobrevivir {0} turnos"
+  },
+  {
+   "k": "Hungry turns",
+   "v": "Turnos con hambre"
+  },
+  {
+   "k": "Rest {0} turns",
+   "v": "Descansar {0} turnos"
+  },
+  {
+   "k": "Turns rested",
+   "v": "Turnos descansados"
+  },
+  {
+   "k": "Spend {0} turns next to another of your groups",
+   "v": "Pasar {0} turnos junto a otro de tus grupos"
+  },
+  {
+   "k": "Turns side by side",
+   "v": "Turnos lado a lado"
+  },
+  {
+   "k": "Spend {0} turns in your territory",
+   "v": "Pasar {0} turnos en tu territorio"
+  },
+  {
+   "k": "Turns at home",
+   "v": "Turnos en casa"
+  },
+  {
+   "k": "Spend {0} turns outside your territory",
+   "v": "Pasar {0} turnos fuera de tu territorio"
+  },
+  {
+   "k": "Turns away",
+   "v": "Turnos fuera"
+  },
+  {
+   "k": "Spend {0} turns in water",
+   "v": "Pasar {0} turnos en el agua"
+  },
+  {
+   "k": "Turns in water",
+   "v": "Turnos en el agua"
+  },
+  {
+   "k": "Spend {0} turns in fresh water, a wetland or a river",
+   "v": "Pasar {0} turnos en agua dulce, un humedal o un río"
+  },
+  {
+   "k": "Turns in fresh water",
+   "v": "Turnos en agua dulce"
+  },
+  {
+   "k": "Spend {0} turns on land",
+   "v": "Pasar {0} turnos en tierra"
+  },
+  {
+   "k": "Turns on land",
+   "v": "Turnos en tierra"
+  },
+  {
+   "k": "Spend {0} turns on tundra, ice or mountains",
+   "v": "Pasar {0} turnos en tundra, hielo o montañas"
+  },
+  {
+   "k": "Turns in the cold",
+   "v": "Turnos en el frío"
+  },
+  {
+   "k": "Spend {0} turns in desert, barrens or steppe",
+   "v": "Pasar {0} turnos en desierto, yermo o estepa"
+  },
+  {
+   "k": "Turns in dry country",
+   "v": "Turnos en tierras secas"
+  },
+  {
+   "k": "Spend {0} turns on open plains, steppe or savanna",
+   "v": "Pasar {0} turnos en llanuras abiertas, estepa o sabana"
+  },
+  {
+   "k": "Turns on open plains",
+   "v": "Turnos en llanuras"
+  },
+  {
+   "k": "Spend {0} turns in forest or swamp",
+   "v": "Pasar {0} turnos en bosque o pantano"
+  },
+  {
+   "k": "Turns in forest",
+   "v": "Turnos en el bosque"
+  },
+  {
+   "k": "Reproduce {0} times",
+   "v": "Reproducirse {0} veces"
+  },
+  {
+   "k": "Births",
+   "v": "Nacimientos"
+  },
+  {
+   "k": "Have {0} groups of it at once",
+   "v": "Tener {0} grupos de la especie a la vez"
+  },
+  {
+   "k": "Most groups at once",
+   "v": "Máx. grupos a la vez"
+  },
+  {
+   "k": "Build {0} bioworks",
+   "v": "Construir {0} bioconstrucciones"
+  },
+  {
+   "k": "Bioworks built",
+   "v": "Bioconstrucciones"
+  },
+  {
+   "k": "Settle {0} habitat centers",
+   "v": "Fundar {0} centros de hábitat"
+  },
+  {
+   "k": "Centers settled",
+   "v": "Centros fundados"
+  },
+  {
+   "k": "Use its special actions {0} times",
+   "v": "Usar sus acciones especiales {0} veces"
+  },
+  {
+   "k": "Special actions used",
+   "v": "Acciones especiales"
+  },
+  {
+   "k": "Task: {0}",
+   "v": "Tarea: {0}"
+  },
+  {
+   "k": "From the {0}",
+   "v": "Desde el {0}"
+  },
+  {
+   "k": "New Function acquired",
+   "v": "Nueva Función adquirida"
+  },
+  {
+   "k": "New Behavior acquired",
+   "v": "Nueva Conducta adquirida"
+  },
+  {
+   "k": "Earned by: {0}",
+   "v": "Se obtiene al: {0}"
+  },
+  {
+   "k": "{0}  ·  From the {1}",
+   "v": "{0}  ·  Desde el {1}"
+  },
+  {
+   "k": "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
+   "v": "Una especie obtiene Funciones y Conductas según lo que hace: cada elemento tiene una tarea (recorrer cierta distancia, sobrevivir a ataques, criar crías, pasar turnos en el agua...), y en cuanto la cumple, la especie obtiene el elemento. Abre los árboles de Funciones y Conductas para ver las tareas. Evolucionar a otra especie requiere ciertos elementos, así que revisa lo que exige la especie en la que quieres convertirte."
+  },
+  {
+   "k": "Click an item to see details. A species acquires an item by itself once it has carried out the item's task (move so far, live through so many attacks, raise so many young...) and has the items before it. Tabs above switch between branches. Greyed-out items aren't in this species' trees.",
+   "v": "Haz clic en un elemento para ver los detalles. Una especie adquiere un elemento por sí sola cuando ha cumplido su tarea (recorrer cierta distancia, sobrevivir a tantos ataques, criar tantas crías...) y tiene los elementos previos. Las pestañas de arriba cambian entre ramas. Los elementos en gris no están en los árboles de esta especie."
+  },
+  {
+   "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
+   "v": "Las tareas de los elementos de esta especie son un {0}% más cortas y hacerla evolucionar cuesta un {0}% menos de EP"
   }
  ]
 }

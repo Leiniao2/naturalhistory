@@ -355,6 +355,7 @@ namespace NaturalHistory.World
             }
 
             lastUsed[(g, a.id)] = Turn;
+            Progression.TreeTasks.Count(g, "action"); // for its species' item tasks
             if (a.id == DeathRoll) { }                         // the attack paid for it
             else if (a.UsesAttack) g.SpendActionAttack();
             else if (a.id == PlayDead) g.SpendActions(Mathf.Max(1, g.ActionsLeft));
