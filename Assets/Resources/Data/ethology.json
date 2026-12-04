@@ -1,0 +1,3209 @@
+{
+  "branches": [
+    {
+      "id": "foraging",
+      "displayName": "Foraging Behaviour",
+      "description": "Finding, catching and eating food."
+    },
+    {
+      "id": "antipredator",
+      "displayName": "Antipredator Behaviour",
+      "description": "Hiding, fleeing, fighting back and bluffing."
+    },
+    {
+      "id": "reproductive",
+      "displayName": "Reproductive Behaviour",
+      "description": "Courtship, mating and raising the young."
+    },
+    {
+      "id": "social",
+      "displayName": "Social Behaviour",
+      "description": "Groups, colonies, hierarchies and traditions."
+    },
+    {
+      "id": "agonistic",
+      "displayName": "Agonistic Behaviour",
+      "description": "Threats, fights, submission and territory."
+    },
+    {
+      "id": "communication",
+      "displayName": "Communication Behaviour",
+      "description": "Scent, colour, sound and language."
+    },
+    {
+      "id": "migration",
+      "displayName": "Migratory Behaviour",
+      "description": "Steering, homing and long journeys."
+    },
+    {
+      "id": "nest_building",
+      "displayName": "Nest-building Behaviour",
+      "description": "Tubes, burrows, nests, cells and mounds."
+    },
+    {
+      "id": "maintenance",
+      "displayName": "Maintenance Behaviour",
+      "description": "Grooming, cleaning, keeping cool or warm, and staying healthy."
+    },
+    {
+      "id": "resting",
+      "displayName": "Resting Behaviour",
+      "description": "Sleep, shelter, dormancy and saving energy."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "foraging",
+      "displayName": "Foraging",
+      "branch": "foraging",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [
+        "filter_feeding"
+      ],
+      "description": "Searching the sea floor for food."
+    },
+    {
+      "id": "scavenging",
+      "displayName": "Scavenging",
+      "branch": "foraging",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "foraging"
+      ],
+      "unlocksGenes": [
+        "decomposition"
+      ],
+      "description": "Feeding on the dead.",
+      "effects": {
+        "starveResist": 0.25
+      }
+    },
+    {
+      "id": "active_predation",
+      "displayName": "Active Predation",
+      "branch": "foraging",
+      "tier": 1,
+      "row": 1,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "foraging"
+      ],
+      "unlocksGenes": [
+        "carnivory"
+      ],
+      "description": "Hunting other animals (Anomalocaris).",
+      "bonus": {
+        "attack": 1
+      }
+    },
+    {
+      "id": "ambush_hunting",
+      "displayName": "Ambush Hunting",
+      "branch": "foraging",
+      "tier": 2,
+      "row": 1,
+      "cost": 5,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "active_predation"
+      ],
+      "unlocksGenes": [],
+      "description": "Waiting hidden and striking at passing prey.",
+      "effects": {
+        "killHeal": 0.15
+      }
+    },
+    {
+      "id": "patch_foraging",
+      "displayName": "Patch Foraging",
+      "branch": "foraging",
+      "tier": 1,
+      "row": 2,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "foraging"
+      ],
+      "unlocksGenes": [],
+      "description": "Moving on when a food patch runs low.",
+      "effects": {
+        "starveResist": 0.15
+      }
+    },
+    {
+      "id": "pursuit_hunting",
+      "displayName": "Pursuit Hunting",
+      "branch": "foraging",
+      "tier": 2,
+      "row": 0,
+      "cost": 6,
+      "age": "Ordovician",
+      "prerequisites": [
+        "active_predation"
+      ],
+      "unlocksGenes": [],
+      "description": "Chasing prey down in open water.",
+      "bonus": {
+        "attack": 1
+      }
+    },
+    {
+      "id": "plant_feeding",
+      "displayName": "Plant Feeding",
+      "branch": "foraging",
+      "tier": 2,
+      "row": 2,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "patch_foraging"
+      ],
+      "unlocksGenes": [
+        "herbivory"
+      ],
+      "description": "Eating land plants.",
+      "effects": {
+        "starveResist": 0.2
+      }
+    },
+    {
+      "id": "silk_traps",
+      "displayName": "Silk Traps",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 0,
+      "cost": 9,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "ambush_hunting"
+      ],
+      "unlocksGenes": [],
+      "description": "Webs and trip-lines of silk.",
+      "effects": {
+        "freeHunt": true
+      }
+    },
+    {
+      "id": "omnivory_node",
+      "displayName": "Omnivory",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 2,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "scavenging",
+        "plant_feeding"
+      ],
+      "unlocksGenes": [
+        "omnivory"
+      ],
+      "description": "Eating whatever is available.",
+      "effects": {
+        "starveResist": 0.3
+      }
+    },
+    {
+      "id": "stalking",
+      "displayName": "Stalking",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 3,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "ambush_hunting"
+      ],
+      "unlocksGenes": [],
+      "description": "Creeping up on prey unseen.",
+      "effects": {
+        "freeHunt": true
+      }
+    },
+    {
+      "id": "pack_hunting",
+      "displayName": "Pack Hunting",
+      "branch": "foraging",
+      "tier": 4,
+      "row": 3,
+      "cost": 12,
+      "age": "Jurassic",
+      "prerequisites": [
+        "stalking"
+      ],
+      "unlocksGenes": [],
+      "description": "Hunting together to take bigger prey.",
+      "effects": {
+        "killEp": 0.25
+      }
+    },
+    {
+      "id": "nectar_feeding_node",
+      "displayName": "Nectar Feeding",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 4,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "plant_feeding"
+      ],
+      "unlocksGenes": [
+        "nectar_feeding"
+      ],
+      "description": "Drinking nectar and carrying pollen between flowers.",
+      "effects": {
+        "starveResist": 0.15
+      }
+    },
+    {
+      "id": "fruit_eating",
+      "displayName": "Fruit Eating",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 5,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "plant_feeding"
+      ],
+      "unlocksGenes": [],
+      "description": "Eating fruit and spreading the seeds.",
+      "effects": {
+        "starveResist": 0.2
+      }
+    },
+    {
+      "id": "food_caching",
+      "displayName": "Food Caching",
+      "branch": "foraging",
+      "tier": 2,
+      "row": 3,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "patch_foraging"
+      ],
+      "unlocksGenes": [],
+      "description": "Hiding food for later (squirrels, jays).",
+      "effects": {
+        "starveResist": 0.35
+      }
+    },
+    {
+      "id": "fungus_farming",
+      "displayName": "Fungus Farming",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 7,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "plant_feeding"
+      ],
+      "unlocksGenes": [],
+      "description": "Growing fungus gardens for food (leafcutter ants, termites).",
+      "effects": {
+        "starveResist": 0.3,
+        "income": 1
+      }
+    },
+    {
+      "id": "grass_grazing",
+      "displayName": "Grass Grazing",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 8,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "plant_feeding"
+      ],
+      "unlocksGenes": [],
+      "description": "Grazing the new grasslands in herds.",
+      "effects": {
+        "starveResist": 0.25
+      }
+    },
+    {
+      "id": "tool_use",
+      "displayName": "Tool Use",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 9,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "food_caching"
+      ],
+      "unlocksGenes": [],
+      "description": "Using objects as tools.",
+      "effects": {
+        "evolveDiscount": 0.1,
+        "killEp": 0.25
+      }
+    },
+    {
+      "id": "persistence_hunting",
+      "displayName": "Persistence Hunting",
+      "branch": "foraging",
+      "tier": 3,
+      "row": 10,
+      "cost": 14,
+      "age": "Quaternary",
+      "prerequisites": [
+        "pursuit_hunting"
+      ],
+      "unlocksGenes": [],
+      "description": "Running prey to exhaustion (humans).",
+      "effects": {
+        "counterResist": 0.25
+      }
+    },
+    {
+      "id": "withdrawal",
+      "displayName": "Withdrawal Reflex",
+      "branch": "antipredator",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Pulling back into a tube or shell when touched."
+    },
+    {
+      "id": "hiding",
+      "displayName": "Hiding",
+      "branch": "antipredator",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "withdrawal"
+      ],
+      "unlocksGenes": [
+        "camouflage"
+      ],
+      "description": "Keeping still in cover.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "burrowing_escape",
+      "displayName": "Burrowing Escape",
+      "branch": "antipredator",
+      "tier": 1,
+      "row": 1,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "withdrawal"
+      ],
+      "unlocksGenes": [
+        "burrowing"
+      ],
+      "description": "Digging into the sediment to escape.",
+      "effects": {
+        "disasterResist": 0.2
+      }
+    },
+    {
+      "id": "rolling_up",
+      "displayName": "Rolling Up",
+      "branch": "antipredator",
+      "tier": 1,
+      "row": 2,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "withdrawal"
+      ],
+      "unlocksGenes": [],
+      "description": "Curling into an armoured ball (trilobites, pill bugs).",
+      "effects": {
+        "swallowImmune": true
+      }
+    },
+    {
+      "id": "autotomy",
+      "displayName": "Autotomy",
+      "branch": "antipredator",
+      "tier": 1,
+      "row": 3,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "withdrawal"
+      ],
+      "unlocksGenes": [],
+      "description": "Dropping a limb or tail to escape.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "freezing",
+      "displayName": "Freezing",
+      "branch": "antipredator",
+      "tier": 2,
+      "row": 0,
+      "cost": 6,
+      "age": "Ordovician",
+      "prerequisites": [
+        "hiding"
+      ],
+      "unlocksGenes": [],
+      "description": "Staying motionless so predators lose interest.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "startle_escape",
+      "displayName": "Startle Escape",
+      "branch": "antipredator",
+      "tier": 1,
+      "row": 4,
+      "cost": 5,
+      "age": "Silurian",
+      "prerequisites": [
+        "withdrawal"
+      ],
+      "unlocksGenes": [],
+      "description": "A lightning-fast flick of the body away from danger (fish).",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "playing_dead",
+      "displayName": "Playing Dead",
+      "branch": "antipredator",
+      "tier": 3,
+      "row": 1,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "freezing"
+      ],
+      "unlocksGenes": [],
+      "description": "Going limp until the predator gives up.",
+      "effects": {
+        "swallowImmune": true
+      }
+    },
+    {
+      "id": "eyespot_display",
+      "displayName": "Eyespot Display",
+      "branch": "antipredator",
+      "tier": 4,
+      "row": 0,
+      "cost": 11,
+      "age": "Permian",
+      "prerequisites": [
+        "freezing"
+      ],
+      "unlocksGenes": [],
+      "description": "Flashing fake eyes to startle attackers.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "group_vigilance",
+      "displayName": "Group Vigilance",
+      "branch": "antipredator",
+      "tier": 3,
+      "row": 2,
+      "cost": 10,
+      "age": "Triassic",
+      "prerequisites": [
+        "freezing"
+      ],
+      "unlocksGenes": [],
+      "description": "Many eyes: some watch while others feed.",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "mobbing",
+      "displayName": "Mobbing",
+      "branch": "antipredator",
+      "tier": 4,
+      "row": 2,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "group_vigilance"
+      ],
+      "unlocksGenes": [],
+      "description": "Ganging up to drive a predator away.",
+      "effects": {
+        "friendGuard": 0.15,
+        "counterBoost": 0.15
+      }
+    },
+    {
+      "id": "distraction_display",
+      "displayName": "Distraction Display",
+      "branch": "antipredator",
+      "tier": 4,
+      "row": 3,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "playing_dead"
+      ],
+      "unlocksGenes": [],
+      "description": "Faking a broken wing to lure predators from the nest.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "stotting",
+      "displayName": "Stotting",
+      "branch": "antipredator",
+      "tier": 2,
+      "row": 4,
+      "cost": 12,
+      "age": "Neogene",
+      "prerequisites": [
+        "startle_escape"
+      ],
+      "unlocksGenes": [],
+      "description": "Leaping high to show predators you are too fit to chase.",
+      "effects": {
+        "guard": 0.15
+      }
+    },
+    {
+      "id": "selfish_herd",
+      "displayName": "Selfish Herd",
+      "branch": "antipredator",
+      "tier": 2,
+      "row": 2,
+      "cost": 6,
+      "age": "Ordovician",
+      "prerequisites": [
+        "hiding"
+      ],
+      "unlocksGenes": [],
+      "description": "Pushing into the middle of the group so others are on the outside.",
+      "effects": {
+        "friendGuard": 0.2
+      }
+    },
+    {
+      "id": "spawning_aggregations",
+      "displayName": "Spawning Aggregations",
+      "branch": "reproductive",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Gathering in one place to spawn."
+    },
+    {
+      "id": "synchronised_spawning",
+      "displayName": "Synchronised Spawning",
+      "branch": "reproductive",
+      "tier": 1,
+      "row": 1,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "spawning_aggregations"
+      ],
+      "unlocksGenes": [],
+      "description": "Spawning together on a cue from the moon or temperature.",
+      "effects": {
+        "breedCooldown": 1
+      }
+    },
+    {
+      "id": "egg_sites",
+      "displayName": "Choosing Egg Sites",
+      "branch": "reproductive",
+      "tier": 1,
+      "row": 2,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "spawning_aggregations"
+      ],
+      "unlocksGenes": [],
+      "description": "Laying eggs in safe places.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "mate_guarding",
+      "displayName": "Mate Guarding",
+      "branch": "reproductive",
+      "tier": 1,
+      "row": 3,
+      "cost": 5,
+      "age": "Silurian",
+      "prerequisites": [
+        "spawning_aggregations"
+      ],
+      "unlocksGenes": [],
+      "description": "Staying close to a mate to keep rivals away.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "egg_guarding",
+      "displayName": "Egg Guarding",
+      "branch": "reproductive",
+      "tier": 2,
+      "row": 2,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "egg_sites"
+      ],
+      "unlocksGenes": [],
+      "description": "Staying with the eggs to drive off egg-eaters.",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "sperm_competition",
+      "displayName": "Sperm Competition",
+      "branch": "reproductive",
+      "tier": 2,
+      "row": 3,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "mate_guarding"
+      ],
+      "unlocksGenes": [],
+      "description": "Rival males compete after mating, inside the female.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "courtship",
+      "displayName": "Courtship",
+      "branch": "reproductive",
+      "tier": 2,
+      "row": 4,
+      "cost": 8,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "mate_guarding"
+      ],
+      "unlocksGenes": [],
+      "description": "Rituals that persuade a mate.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "nuptial_gifts",
+      "displayName": "Nuptial Gifts",
+      "branch": "reproductive",
+      "tier": 3,
+      "row": 4,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "courtship"
+      ],
+      "unlocksGenes": [],
+      "description": "Offering food to a mate.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "female_choice",
+      "displayName": "Female Choice",
+      "branch": "reproductive",
+      "tier": 3,
+      "row": 3,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "courtship"
+      ],
+      "unlocksGenes": [],
+      "description": "Females choose the best-looking or best-sounding male.",
+      "effects": {
+        "evolveDiscount": 0.1
+      }
+    },
+    {
+      "id": "courtship_dance",
+      "displayName": "Courtship Dance",
+      "branch": "reproductive",
+      "tier": 3,
+      "row": 5,
+      "cost": 10,
+      "age": "Triassic",
+      "prerequisites": [
+        "courtship"
+      ],
+      "unlocksGenes": [],
+      "description": "Elaborate dances performed for a mate.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "feeding_young",
+      "displayName": "Feeding the Young",
+      "branch": "reproductive",
+      "tier": 3,
+      "row": 2,
+      "cost": 10,
+      "age": "Triassic",
+      "prerequisites": [
+        "egg_guarding"
+      ],
+      "unlocksGenes": [],
+      "description": "Bringing food to the young.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "pair_bonds",
+      "displayName": "Pair Bonds",
+      "branch": "reproductive",
+      "tier": 3,
+      "row": 6,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "courtship"
+      ],
+      "unlocksGenes": [],
+      "description": "Staying with one partner for a season or for life.",
+      "effects": {
+        "breedCooldown": 1
+      }
+    },
+    {
+      "id": "leks",
+      "displayName": "Leks",
+      "branch": "reproductive",
+      "tier": 4,
+      "row": 5,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "courtship_dance"
+      ],
+      "unlocksGenes": [],
+      "description": "Males display side by side while females choose.",
+      "effects": {
+        "evolveDiscount": 0.05,
+        "breedDiscount": 0.1
+      }
+    },
+    {
+      "id": "biparental_care",
+      "displayName": "Biparental Care",
+      "branch": "reproductive",
+      "tier": 4,
+      "row": 1,
+      "cost": 12,
+      "age": "Jurassic",
+      "prerequisites": [
+        "feeding_young"
+      ],
+      "unlocksGenes": [],
+      "description": "Both parents raise the young.",
+      "effects": {
+        "breedDiscount": 0.25
+      }
+    },
+    {
+      "id": "mouthbrooding",
+      "displayName": "Mouthbrooding",
+      "branch": "reproductive",
+      "tier": 3,
+      "row": 1,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "egg_guarding"
+      ],
+      "unlocksGenes": [],
+      "description": "Sheltering eggs and fry in the mouth (cichlids).",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "alloparenting",
+      "displayName": "Alloparenting",
+      "branch": "reproductive",
+      "tier": 5,
+      "row": 1,
+      "cost": 15,
+      "age": "Paleogene",
+      "prerequisites": [
+        "biparental_care"
+      ],
+      "unlocksGenes": [],
+      "description": "Aunts, siblings and others help raise the young.",
+      "effects": {
+        "breedCooldown": 1
+      }
+    },
+    {
+      "id": "brood_parasitism",
+      "displayName": "Brood Parasitism",
+      "branch": "reproductive",
+      "tier": 4,
+      "row": 3,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "feeding_young"
+      ],
+      "unlocksGenes": [],
+      "description": "Tricking others into raising your chicks (cuckoos).",
+      "effects": {
+        "freeBreed": true
+      }
+    },
+    {
+      "id": "teaching",
+      "displayName": "Teaching",
+      "branch": "reproductive",
+      "tier": 6,
+      "row": 1,
+      "cost": 17,
+      "age": "Neogene",
+      "prerequisites": [
+        "alloparenting"
+      ],
+      "unlocksGenes": [],
+      "description": "Showing the young how to do things on purpose.",
+      "effects": {
+        "evolveDiscount": 0.15
+      }
+    },
+    {
+      "id": "aggregation",
+      "displayName": "Aggregation",
+      "branch": "social",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Gathering where conditions are good."
+    },
+    {
+      "id": "schooling",
+      "displayName": "Schooling",
+      "branch": "social",
+      "tier": 1,
+      "row": 1,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "aggregation"
+      ],
+      "unlocksGenes": [
+        "group_defense"
+      ],
+      "description": "Swimming in coordinated groups for safety.",
+      "effects": {
+        "friendGuard": 0.15
+      }
+    },
+    {
+      "id": "kin_recognition",
+      "displayName": "Kin Recognition",
+      "branch": "social",
+      "tier": 1,
+      "row": 2,
+      "cost": 5,
+      "age": "Silurian",
+      "prerequisites": [
+        "aggregation"
+      ],
+      "unlocksGenes": [],
+      "description": "Telling relatives from strangers by smell or sight.",
+      "effects": {
+        "friendGuard": 0.1
+      }
+    },
+    {
+      "id": "family_groups",
+      "displayName": "Family Groups",
+      "branch": "social",
+      "tier": 1,
+      "row": 3,
+      "cost": 7,
+      "age": "Permian",
+      "prerequisites": [
+        "aggregation"
+      ],
+      "unlocksGenes": [],
+      "description": "Parents and young stay together.",
+      "effects": {
+        "friendGuard": 0.15
+      }
+    },
+    {
+      "id": "herding",
+      "displayName": "Herding",
+      "branch": "social",
+      "tier": 2,
+      "row": 1,
+      "cost": 9,
+      "age": "Triassic",
+      "prerequisites": [
+        "schooling"
+      ],
+      "unlocksGenes": [],
+      "description": "Moving and feeding in herds (dinosaurs).",
+      "effects": {
+        "friendGuard": 0.15
+      }
+    },
+    {
+      "id": "eusociality",
+      "displayName": "Eusociality",
+      "branch": "social",
+      "tier": 2,
+      "row": 3,
+      "cost": 10,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "family_groups"
+      ],
+      "unlocksGenes": [],
+      "description": "Sterile workers serve a breeding queen (termites, ants).",
+      "effects": {
+        "income": 1,
+        "breedCooldown": 1
+      }
+    },
+    {
+      "id": "castes",
+      "displayName": "Castes",
+      "branch": "social",
+      "tier": 3,
+      "row": 3,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "eusociality"
+      ],
+      "unlocksGenes": [],
+      "description": "Soldiers, workers and nurses, each built for its job.",
+      "effects": {
+        "counterBoost": 0.2
+      }
+    },
+    {
+      "id": "social_hierarchy",
+      "displayName": "Social Hierarchy",
+      "branch": "social",
+      "tier": 3,
+      "row": 1,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "herding"
+      ],
+      "unlocksGenes": [],
+      "description": "A pecking order settles who gets what.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "cooperative_breeding",
+      "displayName": "Cooperative Breeding",
+      "branch": "social",
+      "tier": 2,
+      "row": 2,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "family_groups"
+      ],
+      "unlocksGenes": [],
+      "description": "Helpers raise young that are not their own.",
+      "effects": {
+        "breedDiscount": 0.25
+      }
+    },
+    {
+      "id": "creches",
+      "displayName": "Crèches",
+      "branch": "social",
+      "tier": 2,
+      "row": 4,
+      "cost": 10,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "family_groups"
+      ],
+      "unlocksGenes": [],
+      "description": "Young gathered together in nurseries.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "social_grooming",
+      "displayName": "Social Grooming",
+      "branch": "social",
+      "tier": 4,
+      "row": 1,
+      "cost": 14,
+      "age": "Paleogene",
+      "prerequisites": [
+        "social_hierarchy"
+      ],
+      "unlocksGenes": [],
+      "description": "Cleaning each other to build bonds.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "superorganism",
+      "displayName": "Superorganism",
+      "branch": "social",
+      "tier": 4,
+      "row": 3,
+      "cost": 14,
+      "age": "Paleogene",
+      "prerequisites": [
+        "castes"
+      ],
+      "unlocksGenes": [],
+      "description": "A colony acting as one body (army ants).",
+      "effects": {
+        "income": 1
+      }
+    },
+    {
+      "id": "coalitions",
+      "displayName": "Coalitions",
+      "branch": "social",
+      "tier": 4,
+      "row": 0,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "social_hierarchy"
+      ],
+      "unlocksGenes": [],
+      "description": "Allies band together to rise in rank.",
+      "effects": {
+        "friendGuard": 0.15
+      }
+    },
+    {
+      "id": "fission_fusion",
+      "displayName": "Fission–fusion Groups",
+      "branch": "social",
+      "tier": 5,
+      "row": 0,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "coalitions"
+      ],
+      "unlocksGenes": [],
+      "description": "Groups split and merge day by day (chimpanzees, elephants).",
+      "effects": {
+        "starveResist": 0.2
+      }
+    },
+    {
+      "id": "reciprocal_altruism",
+      "displayName": "Reciprocal Altruism",
+      "branch": "social",
+      "tier": 5,
+      "row": 1,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "social_grooming"
+      ],
+      "unlocksGenes": [],
+      "description": "Helping those who help you (vampire bats sharing blood).",
+      "effects": {
+        "starveResist": 0.25
+      }
+    },
+    {
+      "id": "mixed_species_flocks",
+      "displayName": "Mixed-species Flocks",
+      "branch": "social",
+      "tier": 3,
+      "row": 0,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "herding"
+      ],
+      "unlocksGenes": [],
+      "description": "Different species forage together for safety.",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "matriarchs",
+      "displayName": "Matriarchs",
+      "branch": "social",
+      "tier": 6,
+      "row": 0,
+      "cost": 17,
+      "age": "Neogene",
+      "prerequisites": [
+        "fission_fusion"
+      ],
+      "unlocksGenes": [],
+      "description": "Old females lead the group with remembered knowledge.",
+      "effects": {
+        "disasterResist": 0.25
+      }
+    },
+    {
+      "id": "traditions",
+      "displayName": "Traditions",
+      "branch": "social",
+      "tier": 7,
+      "row": 0,
+      "cost": 19,
+      "age": "Quaternary",
+      "prerequisites": [
+        "matriarchs"
+      ],
+      "unlocksGenes": [],
+      "description": "Behaviour passed down the generations (whale songs, chimp tool kits).",
+      "effects": {
+        "evolveDiscount": 0.1
+      }
+    },
+    {
+      "id": "large_societies",
+      "displayName": "Large Societies",
+      "branch": "social",
+      "tier": 8,
+      "row": 0,
+      "cost": 20,
+      "age": "Quaternary",
+      "prerequisites": [
+        "traditions",
+        "reciprocal_altruism"
+      ],
+      "unlocksGenes": [],
+      "description": "Cooperation among many unrelated individuals.",
+      "effects": {
+        "income": 1
+      }
+    },
+    {
+      "id": "aggression",
+      "displayName": "Aggression",
+      "branch": "agonistic",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Pushing, nipping or chasing a rival away from food or space."
+    },
+    {
+      "id": "retreat",
+      "displayName": "Retreat",
+      "branch": "agonistic",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "aggression"
+      ],
+      "unlocksGenes": [],
+      "description": "Backing off from a stronger rival before getting hurt.",
+      "effects": {
+        "counterResist": 0.2
+      }
+    },
+    {
+      "id": "overgrowth_fights",
+      "displayName": "Overgrowth Contests",
+      "branch": "agonistic",
+      "tier": 1,
+      "row": 1,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "aggression"
+      ],
+      "unlocksGenes": [],
+      "description": "Sessile animals fight for space by overgrowing or stinging their neighbours (corals).",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "threat_display",
+      "displayName": "Threat Display",
+      "branch": "agonistic",
+      "tier": 1,
+      "row": 2,
+      "cost": 5,
+      "age": "Silurian",
+      "prerequisites": [
+        "aggression"
+      ],
+      "unlocksGenes": [],
+      "description": "Spreading fins, gaping or rearing up to look bigger instead of fighting.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "submission",
+      "displayName": "Submission Signals",
+      "branch": "agonistic",
+      "tier": 2,
+      "row": 0,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "retreat"
+      ],
+      "unlocksGenes": [],
+      "description": "Showing that you give up, so the winner stops attacking.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "claw_duels",
+      "displayName": "Claw Duels",
+      "branch": "agonistic",
+      "tier": 2,
+      "row": 2,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "threat_display"
+      ],
+      "unlocksGenes": [],
+      "description": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
+      "bonus": {
+        "attack": 1
+      }
+    },
+    {
+      "id": "territoriality",
+      "displayName": "Territoriality",
+      "branch": "agonistic",
+      "tier": 1,
+      "row": 3,
+      "cost": 6,
+      "age": "Devonian",
+      "prerequisites": [
+        "aggression"
+      ],
+      "unlocksGenes": [],
+      "description": "Claiming and defending an area.",
+      "effects": {
+        "homeGuard": 0.25
+      }
+    },
+    {
+      "id": "ritualised_fighting",
+      "displayName": "Ritualised Fighting",
+      "branch": "agonistic",
+      "tier": 2,
+      "row": 1,
+      "cost": 7,
+      "age": "Devonian",
+      "prerequisites": [
+        "threat_display"
+      ],
+      "unlocksGenes": [],
+      "description": "Contests with rules: pushing and wrestling that rarely cause injury.",
+      "effects": {
+        "counterResist": 0.2
+      }
+    },
+    {
+      "id": "rival_assessment",
+      "displayName": "Assessing Rivals",
+      "branch": "agonistic",
+      "tier": 2,
+      "row": 3,
+      "cost": 8,
+      "age": "Permian",
+      "prerequisites": [
+        "threat_display"
+      ],
+      "unlocksGenes": [],
+      "description": "Judging a rival's strength before deciding whether to fight.",
+      "effects": {
+        "counterResist": 0.15
+      }
+    },
+    {
+      "id": "winner_effect",
+      "displayName": "Winner and Loser Effects",
+      "branch": "agonistic",
+      "tier": 3,
+      "row": 0,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "submission"
+      ],
+      "unlocksGenes": [],
+      "description": "Winning makes an animal bolder; losing makes it cautious.",
+      "effects": {
+        "killHeal": 0.2
+      }
+    },
+    {
+      "id": "male_combat",
+      "displayName": "Male Combat",
+      "branch": "agonistic",
+      "tier": 3,
+      "row": 1,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "ritualised_fighting"
+      ],
+      "unlocksGenes": [],
+      "description": "Shoving, wrestling and butting rivals.",
+      "bonus": {
+        "attack": 1
+      }
+    },
+    {
+      "id": "dear_enemy",
+      "displayName": "Dear Enemy Effect",
+      "branch": "agonistic",
+      "tier": 2,
+      "row": 4,
+      "cost": 10,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "territoriality"
+      ],
+      "unlocksGenes": [],
+      "description": "Known neighbours are tolerated; fights are saved for strangers.",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "head_butting",
+      "displayName": "Head Butting",
+      "branch": "agonistic",
+      "tier": 4,
+      "row": 1,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "male_combat"
+      ],
+      "unlocksGenes": [],
+      "description": "Dome-headed clashes (pachycephalosaurs, later rams).",
+      "bonus": {
+        "attack": 1
+      }
+    },
+    {
+      "id": "siblicide",
+      "displayName": "Siblicide",
+      "branch": "agonistic",
+      "tier": 1,
+      "row": 4,
+      "cost": 9,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "aggression"
+      ],
+      "unlocksGenes": [],
+      "description": "The strongest chick kills its nestmates (eagles, boobies).",
+      "bonus": {
+        "hp": 2
+      }
+    },
+    {
+      "id": "food_stealing",
+      "displayName": "Food Stealing",
+      "branch": "agonistic",
+      "tier": 1,
+      "row": 5,
+      "cost": 9,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "aggression"
+      ],
+      "unlocksGenes": [],
+      "description": "Robbing other animals of their catch (skuas).",
+      "effects": {
+        "starveResist": 0.2
+      }
+    },
+    {
+      "id": "harems",
+      "displayName": "Harems",
+      "branch": "agonistic",
+      "tier": 4,
+      "row": 0,
+      "cost": 14,
+      "age": "Paleogene",
+      "prerequisites": [
+        "male_combat"
+      ],
+      "unlocksGenes": [],
+      "description": "One male defends a group of females.",
+      "effects": {
+        "breedCooldown": 1
+      }
+    },
+    {
+      "id": "infanticide",
+      "displayName": "Infanticide",
+      "branch": "agonistic",
+      "tier": 5,
+      "row": 0,
+      "cost": 15,
+      "age": "Paleogene",
+      "prerequisites": [
+        "harems"
+      ],
+      "unlocksGenes": [],
+      "description": "A male taking over a group kills his rival's young (lions).",
+      "effects": {
+        "killEp": 0.25
+      }
+    },
+    {
+      "id": "antler_tournaments",
+      "displayName": "Antler Tournaments",
+      "branch": "agonistic",
+      "tier": 4,
+      "row": 2,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "male_combat"
+      ],
+      "unlocksGenes": [],
+      "description": "Ritual antler fights (deer).",
+      "bonus": {
+        "attack": 1
+      }
+    },
+    {
+      "id": "rutting_season",
+      "displayName": "Rutting Season",
+      "branch": "agonistic",
+      "tier": 4,
+      "row": 3,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "male_combat"
+      ],
+      "unlocksGenes": [],
+      "description": "A short, intense mating season.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "border_patrols",
+      "displayName": "Border Patrols",
+      "branch": "agonistic",
+      "tier": 2,
+      "row": 5,
+      "cost": 12,
+      "age": "Neogene",
+      "prerequisites": [
+        "territoriality"
+      ],
+      "unlocksGenes": [],
+      "description": "Groups patrol and raid the edges of their range (chimpanzees, wolves).",
+      "effects": {
+        "homeGuard": 0.2,
+        "vision": 1
+      }
+    },
+    {
+      "id": "chemical_signals",
+      "displayName": "Chemical Signals",
+      "branch": "communication",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Leaving chemical traces for others to detect."
+    },
+    {
+      "id": "pheromones",
+      "displayName": "Pheromones",
+      "branch": "communication",
+      "tier": 1,
+      "row": 0,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "chemical_signals"
+      ],
+      "unlocksGenes": [],
+      "description": "Chemical messages to your own species.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "substrate_vibration",
+      "displayName": "Substrate Vibration",
+      "branch": "communication",
+      "tier": 1,
+      "row": 1,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "chemical_signals"
+      ],
+      "unlocksGenes": [],
+      "description": "Tapping signals through the ground or a web.",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "colour_signals",
+      "displayName": "Colour Signals",
+      "branch": "communication",
+      "tier": 1,
+      "row": 2,
+      "cost": 5,
+      "age": "Silurian",
+      "prerequisites": [
+        "chemical_signals"
+      ],
+      "unlocksGenes": [],
+      "description": "Changing or showing colours to send messages.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "light_signals",
+      "displayName": "Light Signals",
+      "branch": "communication",
+      "tier": 2,
+      "row": 2,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "colour_signals"
+      ],
+      "unlocksGenes": [],
+      "description": "Flashing light codes (deep-sea fish, later fireflies).",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "stridulation",
+      "displayName": "Stridulation",
+      "branch": "communication",
+      "tier": 2,
+      "row": 1,
+      "cost": 8,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "substrate_vibration"
+      ],
+      "unlocksGenes": [],
+      "description": "Rubbing body parts together to chirp.",
+      "effects": {
+        "breedDiscount": 0.1
+      }
+    },
+    {
+      "id": "display_postures",
+      "displayName": "Display Postures",
+      "branch": "communication",
+      "tier": 2,
+      "row": 3,
+      "cost": 8,
+      "age": "Permian",
+      "prerequisites": [
+        "colour_signals"
+      ],
+      "unlocksGenes": [],
+      "description": "Showing size and colour to settle disputes without fighting.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "scent_marking",
+      "displayName": "Scent Marking",
+      "branch": "communication",
+      "tier": 2,
+      "row": 0,
+      "cost": 9,
+      "age": "Triassic",
+      "prerequisites": [
+        "pheromones"
+      ],
+      "unlocksGenes": [],
+      "description": "Marking territory with scent.",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "vocal_communication",
+      "displayName": "Vocal Communication",
+      "branch": "communication",
+      "tier": 3,
+      "row": 1,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "stridulation"
+      ],
+      "unlocksGenes": [],
+      "description": "Calls made with the voice.",
+      "effects": {
+        "friendGuard": 0.1
+      }
+    },
+    {
+      "id": "alarm_calls",
+      "displayName": "Alarm Calls",
+      "branch": "communication",
+      "tier": 4,
+      "row": 1,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "vocal_communication"
+      ],
+      "unlocksGenes": [],
+      "description": "Warning the group that a predator is near.",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "electric_signals",
+      "displayName": "Electric Signals",
+      "branch": "communication",
+      "tier": 1,
+      "row": 3,
+      "cost": 10,
+      "age": "Paleogene",
+      "prerequisites": [
+        "chemical_signals"
+      ],
+      "unlocksGenes": [],
+      "description": "Talking with electric pulses (weakly electric fish).",
+      "effects": {
+        "friendGuard": 0.1
+      }
+    },
+    {
+      "id": "waggle_dance",
+      "displayName": "Waggle Dance",
+      "branch": "communication",
+      "tier": 2,
+      "row": 4,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "substrate_vibration"
+      ],
+      "unlocksGenes": [],
+      "description": "Dancing the direction of food to the hive (honeybees).",
+      "effects": {
+        "starveResist": 0.25
+      }
+    },
+    {
+      "id": "learned_song",
+      "displayName": "Learned Song",
+      "branch": "communication",
+      "tier": 4,
+      "row": 0,
+      "cost": 14,
+      "age": "Paleogene",
+      "prerequisites": [
+        "vocal_communication"
+      ],
+      "unlocksGenes": [],
+      "description": "Songs copied from adults (songbirds).",
+      "effects": {
+        "evolveDiscount": 0.05,
+        "breedDiscount": 0.1
+      }
+    },
+    {
+      "id": "facial_expressions",
+      "displayName": "Facial Expressions",
+      "branch": "communication",
+      "tier": 3,
+      "row": 3,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "display_postures"
+      ],
+      "unlocksGenes": [],
+      "description": "Faces that show mood (mammals).",
+      "effects": {
+        "friendGuard": 0.1
+      }
+    },
+    {
+      "id": "duets",
+      "displayName": "Duets",
+      "branch": "communication",
+      "tier": 5,
+      "row": 0,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "learned_song"
+      ],
+      "unlocksGenes": [],
+      "description": "Pairs singing together in time.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "referential_calls",
+      "displayName": "Referential Calls",
+      "branch": "communication",
+      "tier": 5,
+      "row": 1,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "alarm_calls"
+      ],
+      "unlocksGenes": [],
+      "description": "Different alarms for eagle, snake and leopard (vervet monkeys).",
+      "effects": {
+        "ambushImmune": true,
+        "vision": 1
+      }
+    },
+    {
+      "id": "infrasound",
+      "displayName": "Infrasound",
+      "branch": "communication",
+      "tier": 4,
+      "row": 2,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "vocal_communication"
+      ],
+      "unlocksGenes": [],
+      "description": "Calls too low for us to hear that carry for kilometres (elephants).",
+      "effects": {
+        "vision": 1
+      }
+    },
+    {
+      "id": "whale_song",
+      "displayName": "Whale Song",
+      "branch": "communication",
+      "tier": 5,
+      "row": 2,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "learned_song"
+      ],
+      "unlocksGenes": [],
+      "description": "Long songs that change from year to year.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "gestures",
+      "displayName": "Gestures",
+      "branch": "communication",
+      "tier": 4,
+      "row": 3,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "facial_expressions"
+      ],
+      "unlocksGenes": [],
+      "description": "Meaningful hand and body movements (great apes).",
+      "effects": {
+        "evolveDiscount": 0.05
+      }
+    },
+    {
+      "id": "language",
+      "displayName": "Language",
+      "branch": "communication",
+      "tier": 6,
+      "row": 2,
+      "cost": 18,
+      "age": "Quaternary",
+      "prerequisites": [
+        "referential_calls",
+        "gestures"
+      ],
+      "unlocksGenes": [],
+      "description": "Open-ended symbolic speech.",
+      "effects": {
+        "evolveDiscount": 0.2,
+        "income": 1
+      }
+    },
+    {
+      "id": "taxis",
+      "displayName": "Taxis",
+      "branch": "migration",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Steering toward food and away from danger by following gradients."
+    },
+    {
+      "id": "light_following",
+      "displayName": "Light Following",
+      "branch": "migration",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "taxis"
+      ],
+      "unlocksGenes": [],
+      "description": "Moving toward or away from light.",
+      "effects": {
+        "starveResist": 0.1
+      }
+    },
+    {
+      "id": "home_range",
+      "displayName": "Home Range",
+      "branch": "migration",
+      "tier": 1,
+      "row": 1,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "taxis"
+      ],
+      "unlocksGenes": [],
+      "description": "Staying in and returning to a familiar area.",
+      "effects": {
+        "homeGuard": 0.1
+      }
+    },
+    {
+      "id": "vertical_migration",
+      "displayName": "Daily Vertical Migration",
+      "branch": "migration",
+      "tier": 2,
+      "row": 0,
+      "cost": 6,
+      "age": "Ordovician",
+      "prerequisites": [
+        "light_following"
+      ],
+      "unlocksGenes": [],
+      "description": "Rising at night and sinking by day (plankton).",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "facing_current",
+      "displayName": "Facing the Current",
+      "branch": "migration",
+      "tier": 1,
+      "row": 2,
+      "cost": 5,
+      "age": "Silurian",
+      "prerequisites": [
+        "taxis"
+      ],
+      "unlocksGenes": [],
+      "description": "Holding position against flowing water.",
+      "effects": {
+        "starveResist": 0.1
+      }
+    },
+    {
+      "id": "land_excursions",
+      "displayName": "Land Excursions",
+      "branch": "migration",
+      "tier": 2,
+      "row": 1,
+      "cost": 6,
+      "age": "Silurian",
+      "prerequisites": [
+        "home_range"
+      ],
+      "unlocksGenes": [],
+      "description": "Short trips out of the water onto land.",
+      "effects": {
+        "disasterResist": 0.1
+      }
+    },
+    {
+      "id": "seasonal_migration",
+      "displayName": "Seasonal Migration",
+      "branch": "migration",
+      "tier": 2,
+      "row": 2,
+      "cost": 8,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "home_range"
+      ],
+      "unlocksGenes": [
+        "hibernation"
+      ],
+      "description": "Moving with the seasons.",
+      "bonus": {
+        "moves": 1
+      }
+    },
+    {
+      "id": "sun_compass",
+      "displayName": "Sun Compass",
+      "branch": "migration",
+      "tier": 2,
+      "row": 3,
+      "cost": 8,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "light_following"
+      ],
+      "unlocksGenes": [],
+      "description": "Navigating by the sun's position.",
+      "effects": {
+        "vision": 1
+      }
+    },
+    {
+      "id": "mass_dispersal",
+      "displayName": "Mass Dispersal Flights",
+      "branch": "migration",
+      "tier": 3,
+      "row": 1,
+      "cost": 9,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "land_excursions"
+      ],
+      "unlocksGenes": [],
+      "description": "Swarms take off together to settle new ground.",
+      "bonus": {
+        "moves": 1
+      }
+    },
+    {
+      "id": "ballooning",
+      "displayName": "Ballooning",
+      "branch": "migration",
+      "tier": 4,
+      "row": 1,
+      "cost": 11,
+      "age": "Permian",
+      "prerequisites": [
+        "mass_dispersal"
+      ],
+      "unlocksGenes": [],
+      "description": "Drifting on the wind on silk threads (spiders).",
+      "bonus": {
+        "moves": 1
+      }
+    },
+    {
+      "id": "landmark_maps",
+      "displayName": "Landmark Maps",
+      "branch": "migration",
+      "tier": 2,
+      "row": 4,
+      "cost": 9,
+      "age": "Triassic",
+      "prerequisites": [
+        "home_range"
+      ],
+      "unlocksGenes": [],
+      "description": "Learning landmarks to find the way home.",
+      "effects": {
+        "vision": 1
+      }
+    },
+    {
+      "id": "natal_homing",
+      "displayName": "Natal Homing",
+      "branch": "migration",
+      "tier": 3,
+      "row": 2,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "seasonal_migration"
+      ],
+      "unlocksGenes": [],
+      "description": "Returning to the place of birth to breed (salmon, turtles).",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "magnetic_navigation",
+      "displayName": "Magnetic Navigation",
+      "branch": "migration",
+      "tier": 4,
+      "row": 2,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "natal_homing"
+      ],
+      "unlocksGenes": [],
+      "description": "Steering by the Earth's magnetic field.",
+      "effects": {
+        "vision": 1
+      }
+    },
+    {
+      "id": "path_integration",
+      "displayName": "Path Integration",
+      "branch": "migration",
+      "tier": 3,
+      "row": 3,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "sun_compass"
+      ],
+      "unlocksGenes": [],
+      "description": "Counting steps and turns to head straight home (ants).",
+      "effects": {
+        "starveResist": 0.15
+      }
+    },
+    {
+      "id": "star_navigation",
+      "displayName": "Star Navigation",
+      "branch": "migration",
+      "tier": 3,
+      "row": 4,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "sun_compass"
+      ],
+      "unlocksGenes": [],
+      "description": "Steering by the stars (migrating birds).",
+      "effects": {
+        "vision": 1
+      }
+    },
+    {
+      "id": "ocean_migration",
+      "displayName": "Ocean Migration",
+      "branch": "migration",
+      "tier": 5,
+      "row": 2,
+      "cost": 15,
+      "age": "Paleogene",
+      "prerequisites": [
+        "magnetic_navigation"
+      ],
+      "unlocksGenes": [],
+      "description": "Journeys of thousands of kilometres every year (whales, terns).",
+      "bonus": {
+        "moves": 1
+      }
+    },
+    {
+      "id": "rafting",
+      "displayName": "Rafting",
+      "branch": "migration",
+      "tier": 3,
+      "row": 5,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "land_excursions"
+      ],
+      "unlocksGenes": [],
+      "description": "Crossing oceans on floating vegetation (monkeys to South America).",
+      "effects": {
+        "disasterResist": 0.2
+      }
+    },
+    {
+      "id": "nomadic_herds",
+      "displayName": "Nomadic Herds",
+      "branch": "migration",
+      "tier": 3,
+      "row": 6,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "seasonal_migration"
+      ],
+      "unlocksGenes": [],
+      "description": "Following the rains and the grass (wildebeest).",
+      "bonus": {
+        "moves": 1
+      }
+    },
+    {
+      "id": "altitudinal_migration",
+      "displayName": "Altitudinal Migration",
+      "branch": "migration",
+      "tier": 3,
+      "row": 7,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "seasonal_migration"
+      ],
+      "unlocksGenes": [],
+      "description": "Up the mountain in summer, down in winter.",
+      "effects": {
+        "disasterResist": 0.2
+      }
+    },
+    {
+      "id": "settling",
+      "displayName": "Settling",
+      "branch": "nest_building",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Choosing a good spot on the sea floor to settle."
+    },
+    {
+      "id": "tube_building",
+      "displayName": "Tube Building",
+      "branch": "nest_building",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "settling"
+      ],
+      "unlocksGenes": [],
+      "description": "Building a protective tube to live in.",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "burrow_systems",
+      "displayName": "Burrow Systems",
+      "branch": "nest_building",
+      "tier": 1,
+      "row": 1,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "settling"
+      ],
+      "unlocksGenes": [
+        "burrowing"
+      ],
+      "description": "Digging tunnels in the sediment.",
+      "effects": {
+        "disasterResist": 0.2,
+        "homeGuard": 0.1
+      }
+    },
+    {
+      "id": "reef_building",
+      "displayName": "Reef Building",
+      "branch": "nest_building",
+      "tier": 2,
+      "row": 0,
+      "cost": 5,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "tube_building"
+      ],
+      "unlocksGenes": [],
+      "description": "Building reefs together (archaeocyathids, later corals).",
+      "effects": {
+        "homeGuard": 0.2
+      }
+    },
+    {
+      "id": "rock_boring",
+      "displayName": "Rock Boring",
+      "branch": "nest_building",
+      "tier": 2,
+      "row": 1,
+      "cost": 6,
+      "age": "Ordovician",
+      "prerequisites": [
+        "burrow_systems"
+      ],
+      "unlocksGenes": [],
+      "description": "Drilling homes into rock and wood.",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "burrow_nests",
+      "displayName": "Burrow Nests",
+      "branch": "nest_building",
+      "tier": 2,
+      "row": 2,
+      "cost": 8,
+      "age": "Permian",
+      "prerequisites": [
+        "burrow_systems"
+      ],
+      "unlocksGenes": [],
+      "description": "Raising young underground.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "silk_shelters",
+      "displayName": "Silk Shelters",
+      "branch": "nest_building",
+      "tier": 2,
+      "row": 3,
+      "cost": 8,
+      "age": "Permian",
+      "prerequisites": [
+        "tube_building"
+      ],
+      "unlocksGenes": [],
+      "description": "Spinning silk retreats and cocoons.",
+      "effects": {
+        "disasterResist": 0.15
+      }
+    },
+    {
+      "id": "nesting",
+      "displayName": "Nesting",
+      "branch": "nest_building",
+      "tier": 3,
+      "row": 2,
+      "cost": 10,
+      "age": "Triassic",
+      "prerequisites": [
+        "burrow_nests"
+      ],
+      "unlocksGenes": [
+        "parental_care"
+      ],
+      "description": "Building a nest for eggs and young.",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "nest_defence",
+      "displayName": "Nest Defence",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 2,
+      "cost": 12,
+      "age": "Triassic",
+      "prerequisites": [
+        "nesting"
+      ],
+      "unlocksGenes": [],
+      "description": "Fighting off nest raiders.",
+      "effects": {
+        "homeGuard": 0.2
+      }
+    },
+    {
+      "id": "provisioned_cells",
+      "displayName": "Provisioned Cells",
+      "branch": "nest_building",
+      "tier": 3,
+      "row": 1,
+      "cost": 11,
+      "age": "Jurassic",
+      "prerequisites": [
+        "burrow_nests"
+      ],
+      "unlocksGenes": [],
+      "description": "Sealed cells stocked with food for the larvae (wasps).",
+      "effects": {
+        "breedDiscount": 0.25
+      }
+    },
+    {
+      "id": "incubation",
+      "displayName": "Incubation",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 1,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "nesting"
+      ],
+      "unlocksGenes": [],
+      "description": "Sitting on the eggs to keep them warm.",
+      "effects": {
+        "breedCooldown": 1
+      }
+    },
+    {
+      "id": "colonial_nesting",
+      "displayName": "Colonial Nesting",
+      "branch": "nest_building",
+      "tier": 5,
+      "row": 2,
+      "cost": 14,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "nest_defence"
+      ],
+      "unlocksGenes": [],
+      "description": "Nesting in large, defended colonies.",
+      "effects": {
+        "friendGuard": 0.15
+      }
+    },
+    {
+      "id": "woven_nests",
+      "displayName": "Woven Nests",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 3,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "nesting"
+      ],
+      "unlocksGenes": [],
+      "description": "Weaving nests from plant fibres.",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "mud_nests",
+      "displayName": "Mud Nests",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 0,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "nesting"
+      ],
+      "unlocksGenes": [],
+      "description": "Nests plastered together from pellets of mud (swallows, potter wasps).",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "paper_nests",
+      "displayName": "Paper Nests",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 4,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "provisioned_cells"
+      ],
+      "unlocksGenes": [],
+      "description": "Chewed wood pulp shaped into hanging combs (paper wasps).",
+      "effects": {
+        "homeGuard": 0.15
+      }
+    },
+    {
+      "id": "termite_mounds",
+      "displayName": "Termite Mounds",
+      "branch": "nest_building",
+      "tier": 2,
+      "row": 4,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "burrow_systems"
+      ],
+      "unlocksGenes": [],
+      "description": "Climate-controlled mound cities.",
+      "effects": {
+        "disasterResist": 0.3,
+        "income": 1
+      }
+    },
+    {
+      "id": "wax_combs",
+      "displayName": "Wax Combs",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 5,
+      "cost": 14,
+      "age": "Paleogene",
+      "prerequisites": [
+        "provisioned_cells"
+      ],
+      "unlocksGenes": [],
+      "description": "Building combs of hexagonal wax cells (bees).",
+      "effects": {
+        "starveResist": 0.25
+      }
+    },
+    {
+      "id": "bubble_nests",
+      "displayName": "Bubble Nests",
+      "branch": "nest_building",
+      "tier": 4,
+      "row": 6,
+      "cost": 14,
+      "age": "Paleogene",
+      "prerequisites": [
+        "nesting"
+      ],
+      "unlocksGenes": [],
+      "description": "Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas).",
+      "effects": {
+        "breedDiscount": 0.15
+      }
+    },
+    {
+      "id": "bowers",
+      "displayName": "Bowers",
+      "branch": "nest_building",
+      "tier": 5,
+      "row": 3,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "woven_nests"
+      ],
+      "unlocksGenes": [],
+      "description": "Decorated display structures (bowerbirds).",
+      "effects": {
+        "breedDiscount": 0.2
+      }
+    },
+    {
+      "id": "dam_building",
+      "displayName": "Dam Building",
+      "branch": "nest_building",
+      "tier": 2,
+      "row": 5,
+      "cost": 12,
+      "age": "Neogene",
+      "prerequisites": [
+        "burrow_systems"
+      ],
+      "unlocksGenes": [],
+      "description": "Engineering ponds with dams (beavers).",
+      "effects": {
+        "homeGuard": 0.15,
+        "income": 1
+      }
+    },
+    {
+      "id": "self_cleaning",
+      "displayName": "Self-cleaning",
+      "branch": "maintenance",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Wiping sediment and fouling off the body with cilia or limbs."
+    },
+    {
+      "id": "moulting_behaviour",
+      "displayName": "Moulting Behaviour",
+      "branch": "maintenance",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "self_cleaning"
+      ],
+      "unlocksGenes": [],
+      "description": "Hiding away while a new cuticle hardens.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "basking",
+      "displayName": "Basking",
+      "branch": "maintenance",
+      "tier": 1,
+      "row": 1,
+      "cost": 6,
+      "age": "Devonian",
+      "prerequisites": [
+        "self_cleaning"
+      ],
+      "unlocksGenes": [],
+      "description": "Warming up in the sun before becoming active.",
+      "effects": {
+        "fieldHeal": 0.03
+      }
+    },
+    {
+      "id": "shade_seeking",
+      "displayName": "Shade Seeking",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 1,
+      "cost": 7,
+      "age": "Devonian",
+      "prerequisites": [
+        "basking"
+      ],
+      "unlocksGenes": [],
+      "description": "Moving into shade or burrows to avoid overheating.",
+      "effects": {
+        "disasterResist": 0.15
+      }
+    },
+    {
+      "id": "antenna_grooming",
+      "displayName": "Antenna Grooming",
+      "branch": "maintenance",
+      "tier": 1,
+      "row": 2,
+      "cost": 6,
+      "age": "Devonian",
+      "prerequisites": [
+        "self_cleaning"
+      ],
+      "unlocksGenes": [],
+      "description": "Cleaning antennae and legs with special combs (insects).",
+      "effects": {
+        "poisonResist": 0.1
+      }
+    },
+    {
+      "id": "scratching",
+      "displayName": "Scratching",
+      "branch": "maintenance",
+      "tier": 1,
+      "row": 3,
+      "cost": 6,
+      "age": "Carboniferous",
+      "prerequisites": [
+        "self_cleaning"
+      ],
+      "unlocksGenes": [],
+      "description": "Scratching itchy skin with a hind foot.",
+      "effects": {
+        "poisonResist": 0.1
+      }
+    },
+    {
+      "id": "skin_rubbing",
+      "displayName": "Rubbing",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 3,
+      "cost": 8,
+      "age": "Permian",
+      "prerequisites": [
+        "scratching"
+      ],
+      "unlocksGenes": [],
+      "description": "Rubbing against rocks and trees to scrape off parasites.",
+      "effects": {
+        "poisonResist": 0.1
+      }
+    },
+    {
+      "id": "skin_shedding",
+      "displayName": "Skin Shedding",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 0,
+      "cost": 8,
+      "age": "Permian",
+      "prerequisites": [
+        "moulting_behaviour"
+      ],
+      "unlocksGenes": [],
+      "description": "Rubbing off the old skin, sometimes in one piece (snakes, lizards).",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "mud_wallowing",
+      "displayName": "Mud Wallowing",
+      "branch": "maintenance",
+      "tier": 3,
+      "row": 3,
+      "cost": 10,
+      "age": "Triassic",
+      "prerequisites": [
+        "skin_rubbing"
+      ],
+      "unlocksGenes": [],
+      "description": "Coating the skin with mud to cool off and keep insects away.",
+      "effects": {
+        "disasterResist": 0.1,
+        "poisonResist": 0.1
+      }
+    },
+    {
+      "id": "wound_licking",
+      "displayName": "Wound Licking",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 2,
+      "cost": 9,
+      "age": "Triassic",
+      "prerequisites": [
+        "scratching"
+      ],
+      "unlocksGenes": [],
+      "description": "Licking wounds clean: saliva kills bacteria.",
+      "effects": {
+        "heal": 0.1
+      }
+    },
+    {
+      "id": "panting",
+      "displayName": "Panting",
+      "branch": "maintenance",
+      "tier": 3,
+      "row": 1,
+      "cost": 10,
+      "age": "Triassic",
+      "prerequisites": [
+        "shade_seeking"
+      ],
+      "unlocksGenes": [],
+      "description": "Cooling off by breathing fast.",
+      "effects": {
+        "disasterResist": 0.15
+      }
+    },
+    {
+      "id": "preening",
+      "displayName": "Preening",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 4,
+      "cost": 10,
+      "age": "Jurassic",
+      "prerequisites": [
+        "scratching"
+      ],
+      "unlocksGenes": [],
+      "description": "Straightening and oiling feathers with the beak.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "huddling",
+      "displayName": "Huddling",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 5,
+      "cost": 10,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "basking"
+      ],
+      "unlocksGenes": [],
+      "description": "Pressing together to keep warm (penguins, mice).",
+      "effects": {
+        "disasterResist": 0.2
+      }
+    },
+    {
+      "id": "cleaning_stations",
+      "displayName": "Cleaning Stations",
+      "branch": "maintenance",
+      "tier": 1,
+      "row": 4,
+      "cost": 9,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "self_cleaning"
+      ],
+      "unlocksGenes": [],
+      "description": "Cleaner fish and shrimp service visiting 'clients'.",
+      "effects": {
+        "poisonResist": 0.15,
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "dust_bathing",
+      "displayName": "Dust Bathing",
+      "branch": "maintenance",
+      "tier": 3,
+      "row": 4,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "preening"
+      ],
+      "unlocksGenes": [],
+      "description": "Rolling in dust to remove excess oil and parasites.",
+      "effects": {
+        "poisonResist": 0.1
+      }
+    },
+    {
+      "id": "bathing",
+      "displayName": "Bathing",
+      "branch": "maintenance",
+      "tier": 3,
+      "row": 5,
+      "cost": 12,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "preening"
+      ],
+      "unlocksGenes": [],
+      "description": "Splashing in water to clean feathers or fur.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "nest_sanitation",
+      "displayName": "Nest Sanitation",
+      "branch": "maintenance",
+      "tier": 1,
+      "row": 5,
+      "cost": 9,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "self_cleaning"
+      ],
+      "unlocksGenes": [],
+      "description": "Carrying waste and dead nestmates out of the nest (bees, birds).",
+      "effects": {
+        "poisonResist": 0.15
+      }
+    },
+    {
+      "id": "anting",
+      "displayName": "Anting",
+      "branch": "maintenance",
+      "tier": 3,
+      "row": 2,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "preening"
+      ],
+      "unlocksGenes": [],
+      "description": "Rubbing ants into the feathers for their formic acid.",
+      "effects": {
+        "poisonResist": 0.15
+      }
+    },
+    {
+      "id": "latrines",
+      "displayName": "Latrines",
+      "branch": "maintenance",
+      "tier": 2,
+      "row": 6,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "nest_sanitation"
+      ],
+      "unlocksGenes": [],
+      "description": "Using fixed dung sites away from food and young.",
+      "effects": {
+        "poisonResist": 0.1
+      }
+    },
+    {
+      "id": "self_medication",
+      "displayName": "Self-medication",
+      "branch": "maintenance",
+      "tier": 3,
+      "row": 0,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "wound_licking"
+      ],
+      "unlocksGenes": [],
+      "description": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots).",
+      "effects": {
+        "poisonResist": 0.35
+      }
+    },
+    {
+      "id": "quiescence",
+      "displayName": "Quiescence",
+      "branch": "resting",
+      "tier": 0,
+      "row": 0,
+      "cost": 0,
+      "age": "Ediacaran",
+      "prerequisites": [],
+      "unlocksGenes": [],
+      "description": "Periods of stillness that save energy."
+    },
+    {
+      "id": "daily_rhythm",
+      "displayName": "Daily Rhythm",
+      "branch": "resting",
+      "tier": 1,
+      "row": 0,
+      "cost": 4,
+      "age": "Ediacaran",
+      "prerequisites": [
+        "quiescence"
+      ],
+      "unlocksGenes": [],
+      "description": "An internal clock sets the times for activity and rest.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "shelter_resting",
+      "displayName": "Resting in Shelter",
+      "branch": "resting",
+      "tier": 1,
+      "row": 1,
+      "cost": 5,
+      "age": "Ordovician",
+      "prerequisites": [
+        "quiescence"
+      ],
+      "unlocksGenes": [],
+      "description": "Resting in crevices or burrows out of sight.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "sleep",
+      "displayName": "Sleep",
+      "branch": "resting",
+      "tier": 2,
+      "row": 0,
+      "cost": 6,
+      "age": "Ordovician",
+      "prerequisites": [
+        "daily_rhythm"
+      ],
+      "unlocksGenes": [],
+      "description": "Deep, reversible rest with the senses turned down.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "mucus_cocoon",
+      "displayName": "Mucus Cocoon",
+      "branch": "resting",
+      "tier": 2,
+      "row": 1,
+      "cost": 7,
+      "age": "Devonian",
+      "prerequisites": [
+        "shelter_resting"
+      ],
+      "unlocksGenes": [],
+      "description": "Sleeping inside a bubble of mucus (parrotfish, lungfish).",
+      "effects": {
+        "poisonResist": 0.15
+      }
+    },
+    {
+      "id": "deep_sleep",
+      "displayName": "Deep Sleep",
+      "branch": "resting",
+      "tier": 3,
+      "row": 0,
+      "cost": 10,
+      "age": "Permian",
+      "prerequisites": [
+        "sleep"
+      ],
+      "unlocksGenes": [],
+      "description": "Slow-wave sleep that restores the brain.",
+      "effects": {
+        "heal": 0.1
+      }
+    },
+    {
+      "id": "nocturnal_refuge",
+      "displayName": "Nocturnal Refuge",
+      "branch": "resting",
+      "tier": 2,
+      "row": 3,
+      "cost": 9,
+      "age": "Triassic",
+      "prerequisites": [
+        "daily_rhythm"
+      ],
+      "unlocksGenes": [],
+      "description": "Active only at night (early mammals).",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "roosting",
+      "displayName": "Roosting",
+      "branch": "resting",
+      "tier": 2,
+      "row": 4,
+      "cost": 10,
+      "age": "Jurassic",
+      "prerequisites": [
+        "shelter_resting"
+      ],
+      "unlocksGenes": [],
+      "description": "Resting high off the ground, out of reach of predators.",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "dreaming_sleep",
+      "displayName": "Dreaming Sleep",
+      "branch": "resting",
+      "tier": 4,
+      "row": 0,
+      "cost": 12,
+      "age": "Jurassic",
+      "prerequisites": [
+        "deep_sleep"
+      ],
+      "unlocksGenes": [],
+      "description": "REM sleep that consolidates memories (mammals, birds).",
+      "effects": {
+        "evolveDiscount": 0.05
+      }
+    },
+    {
+      "id": "half_brain_sleep",
+      "displayName": "Half-brain Sleep",
+      "branch": "resting",
+      "tier": 4,
+      "row": 1,
+      "cost": 13,
+      "age": "Cretaceous",
+      "prerequisites": [
+        "deep_sleep"
+      ],
+      "unlocksGenes": [],
+      "description": "One half of the brain sleeps while the other keeps watch (dolphins, ducks).",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "communal_roosts",
+      "displayName": "Communal Roosts",
+      "branch": "resting",
+      "tier": 3,
+      "row": 4,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "roosting"
+      ],
+      "unlocksGenes": [],
+      "description": "Sleeping together in large numbers.",
+      "effects": {
+        "friendGuard": 0.1
+      }
+    },
+    {
+      "id": "hanging_roost",
+      "displayName": "Hanging Roost",
+      "branch": "resting",
+      "tier": 3,
+      "row": 3,
+      "cost": 12,
+      "age": "Paleogene",
+      "prerequisites": [
+        "roosting"
+      ],
+      "unlocksGenes": [],
+      "description": "Resting upside down, ready to drop into flight (bats).",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "crepuscular_activity",
+      "displayName": "Dawn and Dusk Activity",
+      "branch": "resting",
+      "tier": 2,
+      "row": 5,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "daily_rhythm"
+      ],
+      "unlocksGenes": [],
+      "description": "Active in twilight, between the day and night shifts of predators.",
+      "effects": {
+        "guard": 0.1
+      }
+    },
+    {
+      "id": "winter_dens",
+      "displayName": "Winter Dens",
+      "branch": "resting",
+      "tier": 2,
+      "row": 6,
+      "cost": 11,
+      "age": "Paleogene",
+      "prerequisites": [
+        "shelter_resting"
+      ],
+      "unlocksGenes": [],
+      "description": "Sheltering in a den through the cold months (bears).",
+      "effects": {
+        "starveResist": 0.3
+      }
+    },
+    {
+      "id": "sleeping_nests",
+      "displayName": "Sleeping Nests",
+      "branch": "resting",
+      "tier": 3,
+      "row": 5,
+      "cost": 13,
+      "age": "Neogene",
+      "prerequisites": [
+        "roosting"
+      ],
+      "unlocksGenes": [],
+      "description": "Building a fresh bed in the trees every night (great apes).",
+      "effects": {
+        "heal": 0.05
+      }
+    },
+    {
+      "id": "sleeping_on_the_wing",
+      "displayName": "Sleeping on the Wing",
+      "branch": "resting",
+      "tier": 5,
+      "row": 1,
+      "cost": 16,
+      "age": "Neogene",
+      "prerequisites": [
+        "half_brain_sleep"
+      ],
+      "unlocksGenes": [],
+      "description": "Sleeping in flight (swifts, frigatebirds).",
+      "effects": {
+        "fieldHeal": 0.05
+      }
+    },
+    {
+      "id": "sentinels",
+      "displayName": "Sentinels",
+      "branch": "resting",
+      "tier": 4,
+      "row": 4,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "communal_roosts"
+      ],
+      "unlocksGenes": [],
+      "description": "One keeps watch while the rest sleep or feed (meerkats).",
+      "effects": {
+        "ambushImmune": true
+      }
+    },
+    {
+      "id": "rafting_rest",
+      "displayName": "Resting in Rafts",
+      "branch": "resting",
+      "tier": 4,
+      "row": 3,
+      "cost": 14,
+      "age": "Neogene",
+      "prerequisites": [
+        "communal_roosts"
+      ],
+      "unlocksGenes": [],
+      "description": "Floating together, holding on to each other or to kelp (sea otters).",
+      "effects": {
+        "heal": 0.05
+      }
+    }
+  ]
+}

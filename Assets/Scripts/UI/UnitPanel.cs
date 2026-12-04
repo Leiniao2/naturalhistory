@@ -1,0 +1,411 @@
+using System;
+using System.Linq;
+using NaturalHistory.Core;
+using NaturalHistory.Data;
+using NaturalHistory.Evolution;
+using NaturalHistory.Progression;
+using NaturalHistory.Territory;
+using NaturalHistory.World;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace NaturalHistory.UI
+{
+    // Bottom-centre card for the selected animal group of the human player: portrait, species,
+    // and its actions: open the species' Functions / Behaviors trees, reproduce, evolve (opens the
+    // Evolution Tree panel on this copy), found a habitat center (the group settles down into it).
+    public class UnitPanel
+    {
+        private readonly VisualElement panel, portrait;
+        private readonly Label nameLabel, detailLabel;
+        private readonly Button reproduceButton, evolveButton, skipButton, restButton;
+        private readonly Label restTip;
+        private readonly Button cullButton;
+        private readonly VisualElement cullConfirm;
+        private readonly Label cullText;
+        private OwnedCopy cullTarget;
+        private Action onYes; // what the confirmation's yes does other than culling (founding a center)
+        private readonly Button foundButton;
+        private string foundBlocker; // why founding a center is greyed out (TerritoryManager.FoundBlocker), or null
+        private readonly VisualElement root;
+        private string breedBlocker;   // why reproducing is greyed out (EvolutionManager.ReproduceBlocker), or null
+        private bool breedTipShown;
+        private readonly Button riseButton, sinkButton;
+        private string riseBlocker, sinkBlocker; // why rising / sinking is greyed out (SpeciesColonies.ShiftBlocker), or null
+
+        public OwnedCopy Copy { get; private set; }
+
+        public event Action<ProgressionTree> OpenTree;
+        public event Action<OwnedCopy> OpenEvolve;
+        public event Action<string> Message;
+
+        private static EvolutionManager Evolution => EvolutionManager.Instance;
+
+        public UnitPanel(VisualElement root)
+        {
+            this.root       = root;
+            panel           = root.Q("unit-panel");
+            portrait        = root.Q("unit-portrait");
+            nameLabel       = root.Q<Label>("unit-name");
+            detailLabel     = root.Q<Label>("unit-detail");
+            reproduceButton = root.Q<Button>("unit-reproduce");
+            evolveButton    = root.Q<Button>("unit-evolve");
+            skipButton      = root.Q<Button>("unit-skip");
+
+            root.Q<Button>("unit-functions").clicked += () => ShowTree(ProgressionManager.Instance?.Morphology);
+            root.Q<Button>("unit-behaviors").clicked += () => ShowTree(ProgressionManager.Instance?.Ethology);
+            // in the trees' colours, glowing while this animal's species has something to acquire or become
+            bool Focused() => Copy != null && ProgressionManager.Instance?.Species?.id == Copy.species;
+            ThemedButtons.Apply(root.Q<Button>("unit-functions"), ThemedButtons.Theme.Functions, () => Focused() && ThemedButtons.TraitsReady(ProgressionManager.Instance.Morphology));
+            ThemedButtons.Apply(root.Q<Button>("unit-behaviors"), ThemedButtons.Theme.Behaviors, () => Focused() && ThemedButtons.TraitsReady(ProgressionManager.Instance.Ethology));
+            ThemedButtons.Apply(root.Q<Button>("unit-evolve"), ThemedButtons.Theme.Evolution, () => Copy != null && ThemedButtons.EvolutionReady(new[] { Copy }));
+            UiIcons.Decorate(root.Q<Button>("unit-reproduce"), UiIcons.Reproduce);
+            foreach (var name in new[] { "unit-functions", "unit-behaviors", "unit-reproduce", "unit-evolve" })
+                CentreIconAndLabel(root.Q<Button>(name));
+            reproduceButton.clicked += OnReproduce;
+            evolveButton.clicked    += () => { if (Copy != null) OpenEvolve?.Invoke(Copy); };
+            skipButton.clicked      += () => { if (Copy?.group != null) UnitCycle.Instance?.Skip(Copy.group); };
+            // Found center: the group settles down into a new habitat center on its tile (after a yes)
+            foundButton = new Button(AskFound) { name = "unit-found" };
+            foundButton.AddToClassList("unit-button");
+            evolveButton.parent.Insert(evolveButton.parent.IndexOf(evolveButton) + 1, foundButton);
+            // Station: stay put until given an order, which is the only way to heal
+            // (ColonyGroup.Stationed, BeginTurn); clicked again, it is ready for orders again
+            restButton = new Button(() =>
+            {
+                var g = Copy?.group;
+                if (g == null) return;
+                g.Stationed = !g.Stationed;
+                if (g.Stationed) UnitCycle.Instance?.Skip(g); // on to the next animal awaiting orders
+                Refresh();
+            }) { name = "unit-station" };
+            restButton.AddToClassList("unit-button");
+            skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton) + 1, restButton);
+            // what staying does, under the pointer (UI Toolkit's own tooltips only show in the Editor)
+            restTip = new Label { pickingMode = PickingMode.Ignore };
+            restTip.AddToClassList("zoology-tip");
+            restTip.AddToClassList("hidden");
+            root.Add(restTip);
+            restButton.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                var g = Copy?.group;
+                if (g == null) return;
+                restTip.text = g.Stationed
+                    ? Loc.T("Stationed. Click to give it orders again (any order also ends it).")
+                    : Loc.F("Stay here until ordered: only stationed animals heal, {0}% of their HP each turn (from the turn after they last acted).", Mathf.RoundToInt(HealShare(g) * 100f));
+                restTip.RemoveFromClassList("hidden");
+                restTip.BringToFront();
+                PlaceTip(root, e.position);
+            });
+            restButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
+            restButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+            foundButton.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                restTip.text = Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+                                     TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome);
+                restTip.RemoveFromClassList("hidden");
+                restTip.BringToFront();
+                PlaceTip(root, e.position);
+            });
+            foundButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
+            foundButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+
+            // Rise / Sink: into the layer above or below on its tile, for those that can (fliers
+            // into the sky, air-breathers of the water to the surface, burrowers into the ground);
+            // a group is in one layer at a time (Niches.In, SpeciesColonies.Shift)
+            riseButton = ShiftButton("unit-rise", () => Copy?.group?.LayerAbove);
+            sinkButton = ShiftButton("unit-sink", () => Copy?.group?.LayerBelow);
+            skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), riseButton);
+            skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), sinkButton);
+
+            // Cull: the group is done away with, for the EP reproducing it would cost (after a yes)
+            cullButton = new Button(AskCull) { name = "unit-cull" };
+            cullButton.AddToClassList("unit-button");
+            restButton.parent.Insert(restButton.parent.IndexOf(restButton) + 1, cullButton);
+            cullConfirm = new VisualElement();
+            cullConfirm.AddToClassList("overlay");
+            cullConfirm.AddToClassList("hidden");
+            var box = new VisualElement();
+            box.AddToClassList("panel");
+            box.style.width = 520;
+            box.style.paddingLeft = box.style.paddingRight = 24;
+            box.style.paddingTop = box.style.paddingBottom = 20;
+            cullText = new Label();
+            cullText.style.whiteSpace = WhiteSpace.Normal;
+            cullText.style.color = new Color(0.93f, 0.91f, 0.85f);
+            cullText.style.fontSize = 19;
+            cullText.style.marginBottom = 16;
+            box.Add(cullText);
+            var row = new VisualElement();
+            row.style.flexDirection = FlexDirection.Row;
+            row.style.justifyContent = Justify.FlexEnd;
+            var no  = new Button(() => CloseCull()) { name = "unit-cull-no" };
+            var yes = new Button(Confirm) { name = "unit-cull-yes" };
+            no.AddToClassList("menu-button");
+            yes.AddToClassList("menu-button");
+            no.style.width = yes.style.width = 160;
+            yes.style.marginLeft = 12;
+            row.Add(no); row.Add(yes);
+            box.Add(row);
+            cullConfirm.Add(box);
+            root.Add(cullConfirm);
+        }
+
+        private Button ShiftButton(string name, Func<MapLayer?> to)
+        {
+            var button = new Button(() =>
+            {
+                var g = Copy?.group;
+                if (g == null || SpeciesColonies.Instance == null || to() is not MapLayer layer) return;
+                if (SpeciesColonies.Instance.Shift(g, layer)) restTip.AddToClassList("hidden");
+                Refresh();
+            }) { name = name };
+            button.AddToClassList("unit-button");
+            button.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                if (to() is not MapLayer layer) return;
+                restTip.text = Loc.F("Go to the {0} on this tile, for an action. It stays there as it moves, until it goes back.", LayerName(layer));
+                restTip.RemoveFromClassList("hidden");
+                restTip.BringToFront();
+                PlaceTip(root, e.position);
+            });
+            button.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
+            button.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+            return button;
+        }
+
+        private static string LayerName(MapLayer layer) =>
+            Loc.T(layer switch { MapLayer.Sky => "Sky", MapLayer.Under => "Underground", _ => "Surface" });
+
+        public bool CullOpen => !cullConfirm.ClassListContains("hidden");
+
+        // The action buttons are all one width: a button's icon and label are centred together.
+        // The label is drawn centred in the content box, so padding on the left as wide as the icon
+        // and its gap moves it right by half that, and the icon sits just before it.
+        private const float IconSize = 26f, IconGap = 6f;
+        private static void CentreIconAndLabel(Button button)
+        {
+            var icon = button?.Q(className: "button-icon");
+            if (icon == null) return;
+            icon.style.position = Position.Absolute;
+            icon.style.marginRight = 0;
+            button.style.paddingLeft = IconSize + IconGap;
+            button.style.paddingRight = 0;
+            void Place()
+            {
+                var r = button.contentRect;
+                if (float.IsNaN(r.width) || r.width <= 0f) return;
+                float textW = button.MeasureTextSize(button.text ?? "", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
+                float textLeft = r.x + (r.width - textW) * 0.5f;
+                icon.style.left = textLeft - IconGap - IconSize;
+                icon.style.top  = (button.layout.height - IconSize) * 0.5f;
+            }
+            button.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            button.schedule.Execute(Place).Every(300); // the label changes with the language
+        }
+
+        private void AskCull()
+        {
+            if (Copy?.group == null || Evolution == null) return;
+            cullTarget = Copy;
+            onYes = null;
+            var def = GameDataLoader.GetSpecies(Copy.species);
+            cullText.text = Loc.F("Do away with this group of {0}? It will be gone for good, and you get {1} EP back (what reproducing it costs).",
+                                  Loc.T(def != null ? def.commonName : Copy.species), Evolution.CullRefund(Copy));
+            cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
+            cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Cull");
+            cullConfirm.RemoveFromClassList("hidden");
+            cullConfirm.BringToFront();
+        }
+
+        // Founding a center, asked first: the group is gone into it
+        private void AskFound()
+        {
+            var copy = Copy;
+            if (copy?.group == null || TerritoryManager.Instance == null) return;
+            var def = GameDataLoader.GetSpecies(copy.species);
+            cullText.text = Loc.F("Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+                                  Loc.T(def != null ? def.commonName : copy.species), TerritoryManager.CenterIncome);
+            cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
+            cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Found");
+            cullConfirm.RemoveFromClassList("hidden");
+            cullConfirm.BringToFront();
+            onYes = () =>
+            {
+                if (copy.group == null) return;
+                TerritoryManager.Instance.Found(copy.group, out var message);
+                if (message != null) Message?.Invoke(message);
+            };
+        }
+
+        private void Confirm()
+        {
+            var yes = onYes;
+            if (yes == null) { DoCull(); return; }
+            CloseCull();
+            yes();
+        }
+
+        public void CloseCull()
+        {
+            onYes = null;
+            cullTarget = null;
+            cullConfirm.AddToClassList("hidden");
+        }
+
+        private void DoCull()
+        {
+            var copy = cullTarget;
+            CloseCull();
+            if (copy?.group == null || Evolution == null) return;
+            if (Evolution.Cull(copy, out var message) && message != null) Message?.Invoke(message);
+        }
+
+        // Polled every frame: follows the group selected on the map
+        public void Update()
+        {
+            var group = SpeciesColonies.Instance != null ? SpeciesColonies.Instance.Selected : null;
+            var copy  = group != null && group.Owner != null && group.Owner.IsHuman && Evolution != null ? Evolution.CopyOf(group) : null;
+            if (copy != Copy)
+            {
+                Copy = copy;
+                panel.EnableInClassList("hidden", copy == null);
+                if (copy != null) Evolution.Focus(copy.species); // the trees follow the selected animal
+            }
+            if (Copy != null) Refresh();
+            BreedTip();
+        }
+
+        // Why reproducing (or rising, sinking) is greyed out, under the pointer over the button.
+        // Polled, because a disabled button gets no pointer events.
+        private void BreedTip()
+        {
+            bool over = false;
+            Vector2 at = default;
+            string why = null;
+            if (Copy != null && root.panel != null && !panel.ClassListContains("hidden"))
+            {
+                var mouse = Input.mousePosition;
+                at = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(mouse.x, Screen.height - mouse.y));
+                foreach (var (button, blocker) in new[] { (reproduceButton, breedBlocker), (riseButton, riseBlocker), (sinkButton, sinkBlocker), (foundButton, foundBlocker) })
+                    if (!string.IsNullOrEmpty(blocker) && !button.enabledSelf && button.resolvedStyle.display == DisplayStyle.Flex && button.worldBound.Contains(at))
+                        why = blocker;
+                over = why != null;
+            }
+            if (over)
+            {
+                restTip.text = why;
+                restTip.RemoveFromClassList("hidden");
+                restTip.BringToFront();
+                PlaceTip(root, at);
+            }
+            else if (breedTipShown) restTip.AddToClassList("hidden");
+            breedTipShown = over;
+        }
+
+        private void Refresh()
+        {
+            var def = GameDataLoader.GetSpecies(Copy.species);
+            if (def == null) return;
+            var tex = SpeciesPortraits.Get(def);
+            portrait.style.backgroundImage = tex is UnityEngine.RenderTexture rt ? Background.FromRenderTexture(rt) : new StyleBackground(StyleKeyword.None);
+            nameLabel.text = Loc.T(def.commonName);
+
+            var mine  = Evolution.CopiesOf(Copy.group.Owner).Where(c => c.species == Copy.species).ToList();
+            int ready = EvolutionData.From(Copy.species).Count(l => Evolution.CanEvolve(l, Copy));
+            int total = EvolutionData.From(Copy.species).Count();
+            breedBlocker = Evolution.ReproduceBlocker(Copy);
+            var breed = Copy.JustBorn ? Loc.T("New this turn: it can act from the next turn")
+                      : breedBlocker == null ? Loc.T("can reproduce")
+                      : Loc.F("can't reproduce: {0}", breedBlocker);
+            var evolve = total == 0 ? Loc.T("no known descendants")
+                       : ready > 0 ? Loc.F(ready == 1 ? "{0} evolution ready" : "{0} evolutions ready", ready)
+                       : Loc.F(total == 1 ? "{0} possible evolution" : "{0} possible evolutions", total);
+            var copies = Loc.F(mine.Count == 1 ? "{0} copy" : "{0} copies", mine.Count);
+            var g = Copy.group;
+            var combat = Loc.F("HP {0}/{1}  ·  Attack {2}  ·  Defense {3}  ·  Actions {4}/{5}",
+                Mathf.CeilToInt(g.Hp), g.MaxHp, g.Stats.attack, g.Stats.defense, g.ActionsLeft, g.MaxActions);
+            if (Diets.Starving(g)) combat += "\n" + Loc.F("No food on its tile or next to it: loses {0}% HP a turn", Mathf.RoundToInt(Diets.StarveLoss * 100f));
+            float unsuited = TerrainStress.Of(g, g.Cell);
+            if (unsuited > 0f) combat += "\n" + TerrainStress.Describe(unsuited);
+            var status = Abilities.Status(g);
+            if (status.Length > 0) combat += "\n" + status;
+            var abilities = string.Join(", ", Abilities.Of(def).Select(a =>
+                Loc.T(a.name) + (Abilities.Unlocked(def, a) ? "" : " " + Loc.T("(locked)"))));
+            detailLabel.text = $"{def.scientificName}  ·  {copies}\n{combat}\n{breed}  ·  {evolve}"
+                             + (abilities.Length > 0 ? "\n" + Loc.F("Abilities: {0}", abilities) : "");
+
+            reproduceButton.SetEnabled(breedBlocker == null);
+            evolveButton.EnableInClassList("ready", ready > 0);
+            evolveButton.SetEnabled(total > 0);
+            skipButton.SetEnabled(UnitCycle.Instance != null && UnitCycle.Instance.Awaits(Copy.group));
+            var group = Copy.group;
+            // Station / its undoing, for your own groups
+            restButton.style.display = group.Owner != null && group.Owner.IsHuman ? DisplayStyle.Flex : DisplayStyle.None;
+            restButton.text = group.Stationed ? Loc.T("Stationed") : Loc.T("Station");
+            cullButton.text = Loc.T("Cull");
+            cullButton.style.display = restButton.style.display;
+            restButton.EnableInClassList("selected", group.Stationed);
+            foundBlocker = TerritoryManager.Instance != null ? TerritoryManager.Instance.FoundBlocker(group) : Loc.T("Nothing selected");
+            foundButton.text = Loc.T("Found center");
+            foundButton.style.display = restButton.style.display;
+            foundButton.SetEnabled(foundBlocker == null);
+            ShowShift(riseButton, group.LayerAbove, "Rise", ref riseBlocker);
+            ShowShift(sinkButton, group.LayerBelow, "Sink", ref sinkBlocker);
+        }
+
+        // Rise / Sink only for a group that can go to that layer from its tile; greyed out while
+        // the niche there is taken or it has no action left
+        private void ShowShift(Button button, MapLayer? to, string label, ref string blocker)
+        {
+            var group = Copy.group;
+            bool can = to.HasValue && group.Owner != null && group.Owner.IsHuman && SpeciesColonies.Instance != null;
+            button.style.display = can ? DisplayStyle.Flex : DisplayStyle.None;
+            blocker = can ? SpeciesColonies.Instance.ShiftBlocker(group, to.Value) : null;
+            button.text = Loc.T(label);
+            button.SetEnabled(can && blocker == null);
+        }
+
+        // The tip above the pointer, kept inside the screen
+        private void PlaceTip(VisualElement root, Vector2 pointer)
+        {
+            var area = root.worldBound;
+            var size = restTip.layout.size;
+            float x = pointer.x + 16f, y = pointer.y - (float.IsNaN(size.y) ? 40f : size.y) - 12f;
+            if (!float.IsNaN(size.x) && x + size.x > area.xMax - 8f) x = pointer.x - size.x - 16f;
+            restTip.style.left = x - area.xMin;
+            restTip.style.top  = Mathf.Max(0f, y - area.yMin);
+        }
+
+        private static float HealShare(ColonyGroup g) =>
+            ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) * (g.OnOwnCenter ? ColonyGroup.CenterHealFactor : 1f);
+
+        private void ShowTree(ProgressionTree tree)
+        {
+            if (Copy == null || tree == null) return;
+            Evolution.Focus(Copy.species);
+            OpenTree?.Invoke(tree);
+        }
+
+        // The young go where the player says: the free neighbouring tiles are marked, and clicking
+        // one of them places them there (any other click cancels)
+        private void OnReproduce()
+        {
+            if (Copy == null || SpeciesColonies.Instance == null) return;
+            var copy  = Copy;
+            var cells = Evolution.ReproduceCells(copy);
+            if (cells.Count == 0 || Evolution.TurnsUntilReproduce(copy) > 0)
+            {
+                Evolution.Reproduce(copy, out var why); // says why not
+                if (why != null) Message?.Invoke(why);
+                return;
+            }
+            SpeciesColonies.Instance.ChooseTile(cells, cell =>
+            {
+                Evolution.Reproduce(copy, out var message, cell);
+                if (message != null) Message?.Invoke(message);
+            });
+            Message?.Invoke(Loc.T("Click a marked tile to place the young"));
+        }
+    }
+}

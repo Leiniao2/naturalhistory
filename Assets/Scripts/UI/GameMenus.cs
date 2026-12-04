@@ -1,0 +1,600 @@
+using NaturalHistory.Climate;
+using NaturalHistory.Core;
+using NaturalHistory.Data;
+using NaturalHistory.Evolution;
+using NaturalHistory.Players;
+using NaturalHistory.Progression;
+using NaturalHistory.Save;
+using NaturalHistory.World;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace NaturalHistory.UI
+{
+    // In-game UI Toolkit menus: HUD buttons, pause menu (Esc), save/load slots and the
+    // Functions / Behaviors tree panels, the selected animal's card, the Evolution Tree (ZoologyPanel) and the Encyclopedia. Layout: Resources/UI/GameMenus.uxml, styles: GameMenusStyle.uss.
+    public class GameMenus : MonoBehaviour
+    {
+        private UIDocument document;
+        private VisualElement root, pauseOverlay, slotsOverlay, slotList;
+        private Label epLabel, slotsTitle, toast;
+        private TreePanel treePanel;
+        private AgePanel agePanel;
+        private ClimateHud climateHud;
+        private PlayersPanel playersPanel;
+        private AdminPanel adminPanel;
+        private UnitPanel unitPanel;
+        private AttackPreview attackPreview;
+        private ClimateNotice climateNotice;
+        private UnitCycle unitCycle;
+        private AnimalPanel animalPanel;
+        private NewGameOptions newGameOptions;
+        private ZoologyPanel zoologyPanel;
+        private EncyclopediaPanel encyclopedia;
+        private LoadingScreen loading;
+        private DiscoveryPanel discoveryPanel;
+        private SettingsPanel settings;
+        private bool settingsFromPause; // reopen the pause menu when Settings closes
+        private MiniMap miniMap;
+        private MainMenu mainMenu;
+        private bool slotsAreForSaving;
+        private bool turnEnded;          // the turn just begun follows End Turn, not a load
+        private int autosaveFrame = -1;  // frame to autosave on, once the new turn has settled
+        // The messages on show (each until its time is up), newest last: a new one joins them rather
+        // than replacing them, so one from an order isn't lost under the next turn's (ShowToast)
+        private readonly System.Collections.Generic.List<(string text, float until)> toasts = new();
+        private const int MaxToasts = 4;
+
+        private CellSelector cellSelector;
+        private CameraController cameraController;
+
+        private static ProgressionManager Progression => ProgressionManager.Instance;
+
+        // Like PlayerBall: spawn in any scene with a map, so Game.unity doesn't need editing.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (FindAnyObjectByType<HexGrid>() == null || FindAnyObjectByType<GameMenus>() != null) return;
+
+            // Panel settings come from an asset made in the editor (Editor/PanelSettingsAsset), copied so
+            // the fonts set below don't change it: only that carries the ICU data text shaping needs,
+            // and without it a build draws no text at all. The object starts inactive so the
+            // UIDocument is fully configured before it enables.
+            var asset = Resources.Load<PanelSettings>("UI/NHPanelSettings");
+            if (asset == null) Debug.LogError("[GameMenus] Missing Resources/UI/NHPanelSettings: menu text won't show in builds");
+            var panelSettings = asset != null ? Instantiate(asset) : ScriptableObject.CreateInstance<PanelSettings>();
+            panelSettings.themeStyleSheet     = Resources.Load<ThemeStyleSheet>("UI/NHRuntimeTheme");
+            panelSettings.scaleMode           = PanelScaleMode.ScaleWithScreenSize;
+            panelSettings.referenceResolution = new Vector2Int(1920, 1080);
+            panelSettings.match               = 0.5f;
+            LocalizedUI.ApplyFonts(panelSettings);
+
+            var go = new GameObject("GameMenus");
+            go.SetActive(false);
+            var doc = go.AddComponent<UIDocument>();
+            doc.panelSettings   = panelSettings;
+            doc.visualTreeAsset = Resources.Load<VisualTreeAsset>("UI/GameMenus");
+            go.AddComponent<GameMenus>();
+            go.SetActive(true);
+        }
+
+        private void Awake() => document = GetComponent<UIDocument>();
+
+        private void Start()
+        {
+            // GameManager normally does this, but it isn't in Game.unity yet
+            if (GameDataLoader.Genes == null) GameDataLoader.Initialize();
+
+            root = document.rootVisualElement;
+            root.styleSheets.Add(Resources.Load<StyleSheet>("UI/GameMenusStyle"));
+            // Form controls (Controls.uss): on the panel's top element too, where Unity puts a
+            // dropdown's open list, outside this root
+            var controls = Resources.Load<StyleSheet>("UI/Controls");
+            if (controls != null)
+            {
+                root.styleSheets.Add(controls);
+                if (root.panel != null) root.panel.visualTree.styleSheets.Add(controls);
+                else root.RegisterCallback<AttachToPanelEvent>(e => e.destinationPanel.visualTree.styleSheets.Add(controls));
+            }
+            root.pickingMode = PickingMode.Ignore;
+            LocalizedUI.Register(root); // before the panels fill in their own text
+
+            epLabel      = root.Q<Label>("ep-label");
+            pauseOverlay = root.Q("pause-overlay");
+            slotsOverlay = root.Q("slots-overlay");
+            slotList     = root.Q("slot-list");
+            slotsTitle   = root.Q<Label>("slots-title");
+            toast        = root.Q<Label>("toast");
+            treePanel    = new TreePanel(root);
+            agePanel     = new AgePanel(root);
+            climateHud   = new ClimateHud(root);
+            playersPanel = new PlayersPanel(root);
+            adminPanel   = new AdminPanel(root);
+            unitPanel    = new UnitPanel(root);
+            attackPreview = new AttackPreview(root);
+            climateNotice = new ClimateNotice(m => ShowToast(m, 8f), () => loading != null && loading.IsOpen);
+            unitCycle    = new UnitCycle(root);
+            animalPanel  = new AnimalPanel(root);
+            newGameOptions = new NewGameOptions(root);
+            zoologyPanel = new ZoologyPanel(root);
+            loading      = new LoadingScreen(root, this);
+            loading.Closed += () => { foreach (var m in heldToasts) ShowToast(m); heldToasts.Clear(); };
+            discoveryPanel = new DiscoveryPanel(root);
+            TurnWait.Init(root, this);
+            encyclopedia = new EncyclopediaPanel(root);
+            miniMap      = new MiniMap(root);
+            mainMenu     = new MainMenu(root);
+            settings     = new SettingsPanel(root);
+            settings.Closed += () => { if (settingsFromPause) pauseOverlay.RemoveFromClassList("hidden"); settingsFromPause = false; };
+            CameraController.IsPointerOverUI = PointerOverUI;
+            MovePathView.MapCovered = () => AnyModalOpen() || PointerOverUI(); // no map hover tips through the panels
+            unitPanel.OpenTree   += tree => { CloseSidePanels(); treePanel.Open(tree); };
+            unitPanel.OpenEvolve += copy => { CloseSidePanels(); zoologyPanel.Open(copy); };
+            unitPanel.Message    += ShowToast;
+            zoologyPanel.Message += ShowToast;
+            zoologyPanel.OpenEncyclopedia += id => { CloseSidePanels(); encyclopedia.Open(id); };
+            encyclopedia.InGame          = () => mainMenu.InGame;
+            encyclopedia.OpenTree         += id => { CloseSidePanels(); zoologyPanel.Open(start: id); };
+            encyclopedia.OpenTraits       += (id, functions) =>
+            {
+                EvolutionManager.Instance?.Focus(id); // the trees show this species
+                ToggleTree(functions ? Progression?.Morphology : Progression?.Ethology);
+            };
+            NaturalEvents.Announced += OnPhenomenon;
+            Combat.Reported += OnPhenomenon;
+            Territory.TerritoryManager.Reported += OnPhenomenon;
+            // the title screen goes first, so the new period's panel can show over the new game
+            playersPanel.Loading = work => loading.Run("Creating the world…", work);
+            playersPanel.NewGameStarting += () => { mainMenu.InGame = true; mainMenu.Hide(); };
+            playersPanel.NewGameStarted += () => { RequestAutosave(); SetPauseOpen(false); ShowToast(Loc.T("New game started")); };
+            playersPanel.SetupClosed    += BackToMenu;
+            newGameOptions.Changed      += playersPanel.OnOptionsChanged;
+
+            root.Q<Button>("morphology-button").clicked += () => ToggleTree(Progression?.Morphology);
+            root.Q<Button>("ethology-button").clicked   += () => ToggleTree(Progression?.Ethology);
+            // the three trees' buttons in their colours, glowing while there is something to do there
+            ThemedButtons.Apply(root.Q<Button>("morphology-button"), ThemedButtons.Theme.Functions, () => ThemedButtons.TraitsReady(Progression?.Morphology));
+            ThemedButtons.Apply(root.Q<Button>("ethology-button"), ThemedButtons.Theme.Behaviors, () => ThemedButtons.TraitsReady(Progression?.Ethology));
+            ThemedButtons.Apply(root.Q<Button>("zoology-button"), ThemedButtons.Theme.Evolution, () => ThemedButtons.EvolutionReady(ThemedButtons.HumanCopies), UiIcons.Tree);
+            root.Q<Button>("zoology-button").clicked    += ToggleZoology;
+            layerButtons = new[]
+            {
+                (root.Q<Button>("sky-button"),     MapLayer.Sky),
+                (root.Q<Button>("surface-button"), MapLayer.Surface),
+                (root.Q<Button>("under-button"),   MapLayer.Under),
+            };
+            foreach (var (button, layer) in layerButtons) button.clicked += () => UnderView.Set(layer);
+            UnderView.Changed   += OnUnderViewChanged;
+            OnUnderViewChanged();
+            root.Q<Button>("menu-button").clicked       += () => SetPauseOpen(true);
+            root.Q<Button>("resume-button").clicked     += () => SetPauseOpen(false);
+            root.Q<Button>("encyclopedia-button").clicked += () => { SetPauseOpen(false); encyclopedia.Open(); };
+            root.Q<Button>("new-game-button").clicked   += OpenNewGame;
+            root.Q<Button>("save-button").clicked       += () => OpenSlots(saving: true);
+            root.Q<Button>("load-button").clicked       += () => OpenSlots(saving: false);
+            root.Q<Button>("quit-button").clicked       += Quit;
+            root.Q<Button>("settings-button").clicked   += () => { settingsFromPause = true; pauseOverlay.AddToClassList("hidden"); settings.Open(); };
+            root.Q<Button>("main-menu-button").clicked  += () => { SetPauseOpen(false); mainMenu.Show(); };
+            // The title screen: the same choices as the pause menu
+            // Continue: back to the game being played (left for the title screen from the pause menu), else the latest save
+            mainMenu.Continue.clicked     += () => { if (mainMenu.InGame) mainMenu.Hide(); else if (mainMenu.LatestSlot() >= 0) LoadFrom(mainMenu.LatestSlot()); };
+            mainMenu.NewGame.clicked      += () => playersPanel.OpenSetup();
+            mainMenu.LoadGame.clicked     += () => OpenSlots(saving: false);
+            mainMenu.Encyclopedia.clicked += () => encyclopedia.Open();
+            mainMenu.Quit.clicked         += Quit;
+            mainMenu.Settings.clicked     += () => { settingsFromPause = false; settings.Open(); };
+            root.Q<Button>("slots-back-button").clicked += CloseSlots;
+            root.Q<Button>("age-button").clicked        += ToggleAges;
+            Loc.Changed += OnLanguageChanged;
+
+            cellSelector     = FindAnyObjectByType<CellSelector>();
+            cameraController = FindAnyObjectByType<CameraController>();
+
+            if (Progression != null) Progression.Changed += OnProgressionChanged;
+            if (Progression != null) Progression.Earned += ShowToast;
+            if (EvolutionManager.Instance != null) EvolutionManager.Instance.Changed += OnProgressionChanged;
+            if (ClimateSystem.Instance != null) ClimateSystem.Instance.Updated += OnClimateUpdated;
+            if (AgeManager.Instance != null) AgeManager.Instance.OnAgeTransition += OnAgeTransition;
+            if (TurnManager.Instance != null)
+            {
+                TurnManager.Instance.OnTurnEnd   += OnTurnEnd;
+                TurnManager.Instance.OnTurnBegin += OnTurnBegin;
+            }
+            if (PlayerManager.Instance != null)
+            {
+                PlayerManager.Instance.PlayersChanged  += playersPanel.RefreshBar;
+                PlayerManager.Instance.AnimalActivated += OnAnimalActivated;
+            }
+            playersPanel.RefreshBar();
+            OnProgressionChanged();
+            OnClimateUpdated();
+            mainMenu.Show(); // the game opens on the title screen
+        }
+
+        // ---------- Autosave ----------
+
+        // The game is saved to the autosave at the start of every turn and of a new game. Loading a
+        // save restarts its turn too, but isn't saved over the autosave (it may be older).
+        private void OnTurnEnd(int turn) => turnEnded = true;
+
+        private void OnTurnBegin(int turn)
+        {
+            if (turnEnded) RequestAutosave();
+            turnEnded = false;
+        }
+
+        // A couple of frames later, once everything reacting to the new turn (territory, births,
+        // the clock) has run; never for the game set up behind the title screen at launch
+        private void RequestAutosave() => autosaveFrame = Time.frameCount + 2;
+
+        private void UpdateAutosave()
+        {
+            if (autosaveFrame < 0 || Time.frameCount < autosaveFrame) return;
+            autosaveFrame = -1;
+            if (!mainMenu.InGame || mainMenu.IsOpen) return;
+            if (!SaveSystem.Save(SaveSystem.AutoSlot)) ShowToast(Loc.T("Autosave failed (see Console)"));
+        }
+
+        // Back out of New Game or Load Game: to the title screen if it is up, else the pause menu
+        private void BackToMenu()
+        {
+            if (!mainMenu.IsOpen) pauseOverlay.RemoveFromClassList("hidden");
+        }
+
+        private void OnPhenomenon(string message, HexCell cell) => ShowToast(message);
+
+        // The layer switch over the minimap: sky, surface, underground; the one shown is lit
+        private (Button button, MapLayer layer)[] layerButtons;
+        private void OnUnderViewChanged()
+        {
+            foreach (var (button, layer) in layerButtons)
+            {
+                button.text = Loc.T(layer switch { MapLayer.Sky => "Sky", MapLayer.Under => "Underground", _ => "Surface" });
+                button.EnableInClassList("selected", layer == UnderView.Layer);
+                button.SetEnabled(layer == MapLayer.Under || UnderView.SurfaceOpen); // before the Silurian: under only
+            }
+        }
+
+        // ---------- Language ----------
+
+        // Everything showing text is filled in again in the new language
+        private void OnLanguageChanged()
+        {
+            LocalizedUI.ApplyFonts(document.panelSettings);
+            LocalizedUI.Apply();
+            settings.Refresh();
+            playersPanel.OnOptionsChanged(); // the New Game screen, if open
+            newGameOptions.Refresh();
+            OnUnderViewChanged();
+            playersPanel.RefreshBar();
+            OnProgressionChanged();
+            OnClimateUpdated();
+            if (IsOpen(slotsOverlay)) OpenSlots(slotsAreForSaving);
+        }
+
+        private void OnDestroy()
+        {
+            discoveryPanel?.Dispose();
+            UnderView.Changed -= OnUnderViewChanged;
+            Loc.Changed -= OnLanguageChanged;
+            miniMap?.Dispose();
+            mainMenu?.Dispose();
+            CameraController.IsPointerOverUI = null;
+            MovePathView.MapCovered = null;
+            NaturalEvents.Announced -= OnPhenomenon;
+            Combat.Reported -= OnPhenomenon;
+            Territory.TerritoryManager.Reported -= OnPhenomenon;
+            if (Progression != null) Progression.Changed -= OnProgressionChanged;
+            if (Progression != null) Progression.Earned -= ShowToast;
+            if (EvolutionManager.Instance != null) EvolutionManager.Instance.Changed -= OnProgressionChanged;
+            if (ClimateSystem.Instance != null) ClimateSystem.Instance.Updated -= OnClimateUpdated;
+            if (AgeManager.Instance != null) AgeManager.Instance.OnAgeTransition -= OnAgeTransition;
+            if (TurnManager.Instance != null)
+            {
+                TurnManager.Instance.OnTurnEnd   -= OnTurnEnd;
+                TurnManager.Instance.OnTurnBegin -= OnTurnBegin;
+            }
+            if (PlayerManager.Instance != null)
+            {
+                PlayerManager.Instance.PlayersChanged  -= playersPanel.RefreshBar;
+                PlayerManager.Instance.AnimalActivated -= OnAnimalActivated;
+            }
+        }
+
+        private void OnAnimalActivated(Player player, IconicAnimalDefinition animal)
+        {
+            if (!player.IsHuman) return;
+            var bonus = animal.bonusEvolutionPoints > 0 ? Loc.F(" (+{0} EP)", animal.bonusEvolutionPoints) : "";
+            ShowToast(Loc.F("{0}: {1} appears{2}", player.Name, Loc.T(animal.name), bonus));
+        }
+
+        // Fires after every turn (date → climate) and after loading
+        private void OnClimateUpdated()
+        {
+            climateHud.Refresh();
+            adminPanel.Refresh();
+            if (agePanel.IsOpen) agePanel.Refresh();
+        }
+
+        private void OnAgeTransition(GeologicalAge from, GeologicalAge to)
+        {
+            if (mainMenu.IsOpen) return; // the game behind the title screen setting itself up
+            treePanel.Close();
+            zoologyPanel.Close();
+            encyclopedia.Close();
+            playersPanel.CloseFaction();
+            agePanel.Open(newAge: true);
+        }
+
+        private void ToggleAges()
+        {
+            if (agePanel.IsOpen) { agePanel.Close(); return; }
+            treePanel.Close();
+            zoologyPanel.Close();
+            encyclopedia.Close();
+            playersPanel.CloseFaction();
+            agePanel.Open();
+        }
+
+        private void Update()
+        {
+            if (root == null) return;
+
+            if (loading.IsOpen) { loading.HandleKeys(); return; } // browsing species / Continue while it is up
+            if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
+            if (Input.GetKeyDown(KeyCode.BackQuote)) adminPanel.Toggle();
+            if (Input.GetKeyDown(KeyCode.U) && !AnyModalOpen()) UnderView.Toggle();    // the layer under sea level
+            if (Input.GetKeyDown(KeyCode.K) && !AnyModalOpen()) UnderView.ToggleSky(); // the sky layer
+            if (Input.GetKeyDown(KeyCode.Tab) && !AnyModalOpen()) SpeciesColonies.Instance?.CycleFocus(); // the selected tile's next animal
+            if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) && !AnyModalOpen())
+                ClimateHud.EndTurn(Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
+            climateHud.RefreshTile();
+            unitPanel.Update();
+            attackPreview.Update();
+            climateNotice.Update();
+            HookTakeovers();
+            unitCycle.Update(AnyModalOpen());
+            animalPanel.Update();
+            miniMap.Update();
+            TurnWait.Update();
+            if (discoveryPanel.IsOpen && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))) discoveryPanel.Next();
+            mainMenu.Update();
+            UpdateAutosave();
+            if (toasts.RemoveAll(t => Time.unscaledTime > t.until) > 0) RefreshToast();
+            UpdateMapInput();
+        }
+
+        // Esc closes the top-most panel, or opens the pause menu if nothing is open
+        private void HandleEscape()
+        {
+            if (unitPanel != null && unitPanel.CullOpen) { unitPanel.CloseCull(); return; }
+            if (discoveryPanel != null && discoveryPanel.IsOpen) discoveryPanel.Next();
+            else if (settings.IsOpen) settings.Close();
+            else if (IsOpen(slotsOverlay))  CloseSlots();
+            else if (playersPanel.SetupOpen) { playersPanel.CloseSetup(); BackToMenu(); }
+            else if (playersPanel.FactionOpen) playersPanel.CloseFaction();
+            else if (encyclopedia.IsOpen) encyclopedia.Close();
+            else if (zoologyPanel.IsOpen) zoologyPanel.Close();
+            else if (treePanel.IsOpen) treePanel.Close();
+            else if (agePanel.IsOpen)  agePanel.Close();
+            else if (mainMenu.IsOpen) { } // the title screen stays until a game is started or loaded
+            else SetPauseOpen(!IsOpen(pauseOverlay));
+        }
+
+        // Keep map clicks / camera input from happening through the UI. Only switched while no
+        // mouse button is held so an in-progress camera drag isn't cut off.
+        private void UpdateMapInput()
+        {
+            if (Input.GetMouseButton(0) || Input.GetMouseButton(1) || Input.GetMouseButton(2)) return;
+
+            bool modal = AnyModalOpen();
+            bool mapInput = !modal && !PointerOverUI();
+            if (cellSelector != null)     cellSelector.enabled     = mapInput;
+            if (cameraController != null) cameraController.enabled = !modal; // keep edge/WASD panning near the HUD
+        }
+
+        private bool AnyModalOpen() => (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
+                                       || playersPanel.FactionOpen || playersPanel.SetupOpen;
+
+        private bool PointerOverUI()
+        {
+            var panel = root.panel;
+            if (panel == null) return false;
+            var mouse = Input.mousePosition;
+            var panelPos = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(mouse.x, Screen.height - mouse.y));
+            return panel.Pick(panelPos) != null;
+        }
+
+        private void OnProgressionChanged()
+        {
+            if (epLabel != null && Progression != null) epLabel.text = Loc.F("EP {0} (+{1})", Progression.EvolutionPoints, Progression.Income);
+            if (treePanel != null && treePanel.IsOpen) treePanel.Refresh();
+            if (zoologyPanel != null && zoologyPanel.IsOpen) zoologyPanel.Refresh();
+        }
+
+        // ---------- Trees ----------
+
+        // Panels that replace each other in the middle of the screen
+        private void CloseSidePanels()
+        {
+            treePanel.Close();
+            agePanel.Close();
+            zoologyPanel.Close();
+            encyclopedia.Close();
+            playersPanel.CloseFaction();
+        }
+
+        private void ToggleZoology()
+        {
+            if (zoologyPanel.IsOpen) { zoologyPanel.Close(); return; }
+            CloseSidePanels();
+            zoologyPanel.Open();
+        }
+
+        private void ToggleTree(ProgressionTree tree)
+        {
+            if (tree == null) return;
+            zoologyPanel.Close();
+            encyclopedia.Close();
+            agePanel.Close();
+            playersPanel.CloseFaction();
+            if (treePanel.IsOpen && treePanel.CurrentTree == tree) treePanel.Close();
+            else treePanel.Open(tree);
+        }
+
+        // ---------- Pause menu ----------
+
+        private void SetPauseOpen(bool open)
+        {
+            if (open) CloseSidePanels();
+            pauseOverlay.EnableInClassList("hidden", !open);
+            if (!open) { slotsOverlay.AddToClassList("hidden"); playersPanel.CloseSetup(); }
+        }
+
+        private void OpenNewGame()
+        {
+            pauseOverlay.AddToClassList("hidden");
+            playersPanel.OpenSetup();
+        }
+
+        private void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        // ---------- Save / load ----------
+
+        private void OpenSlots(bool saving)
+        {
+            slotsAreForSaving = saving;
+            slotsTitle.text = Loc.T(saving ? "Save Game" : "Load Game");
+            RebuildSlots();
+            pauseOverlay.AddToClassList("hidden");
+            slotsOverlay.RemoveFromClassList("hidden");
+        }
+
+        private void CloseSlots()
+        {
+            if (!IsOpen(slotsOverlay)) return;
+            slotsOverlay.AddToClassList("hidden");
+            BackToMenu();
+        }
+
+        private void RebuildSlots()
+        {
+            slotList.Clear();
+            // Loading lists the autosave first; it can't be saved to by hand
+            for (int slot = slotsAreForSaving ? 1 : SaveSystem.AutoSlot; slot <= SaveSystem.SlotCount; slot++)
+            {
+                var data = SaveSystem.Peek(slot);
+                var row  = new VisualElement().WithClass("slot-row");
+
+                var info = new VisualElement().WithClass("slot-info");
+                info.Add(new Label(slot == SaveSystem.AutoSlot ? Loc.T("Autosave (start of the turn)") : Loc.F("Slot {0}", slot)).WithClass("slot-name"));
+                info.Add(new Label(Describe(data)).WithClass("slot-detail"));
+                row.Add(info);
+
+                int captured = slot;
+                if (slotsAreForSaving)
+                {
+                    row.Add(new Button(() => SaveTo(captured)) { text = Loc.T(data == null ? "Save" : "Overwrite") }.WithClass("slot-button"));
+                }
+                else if (data != null)
+                {
+                    row.Add(new Button(() => LoadFrom(captured)) { text = Loc.T("Load") }.WithClass("slot-button"));
+                    row.Add(new Button(() => { SaveSystem.Delete(captured); RebuildSlots(); }) { text = Loc.T("Delete") }
+                        .WithClass("slot-button").WithClass("danger"));
+                }
+                slotList.Add(row);
+            }
+        }
+
+        private static string Describe(SaveData data)
+        {
+            if (data == null) return Loc.T("Empty");
+            var when = data.SavedAt.ToString("yyyy-MM-dd HH:mm");
+            var turn = data.turn > 0 ? "  ·  " + Loc.F("Turn {0}", data.turn) : "";
+            var age  = string.IsNullOrEmpty(data.age) ? "" : $"  ·  {AgeName(data.age)}";
+            var human   = data.players?.Find(p => p.human);
+            var players = data.players is { Count: > 0 } ? "  ·  " + Loc.F("{0} + {1} AI", human?.name ?? "?", data.players.Count - 1) : "";
+            return $"{when}{turn}{age}{players}  ·  " + Loc.F("{0} EP", data.evolutionPoints);
+        }
+
+        private static string AgeName(string id) => Loc.T(GameDataLoader.GetAge(id)?.displayName ?? id);
+
+        private void SaveTo(int slot)
+        {
+            bool ok = SaveSystem.Save(slot);
+            ShowToast(ok ? Loc.F("Saved to slot {0}", slot) : Loc.T("Save failed (see Console)"));
+            if (ok) SetPauseOpen(false);
+            else RebuildSlots();
+        }
+
+        private void LoadFrom(int slot) => loading.Run("Loading the game…", () => LoadNow(slot));
+
+        private System.Collections.IEnumerator LoadNow(int slot)
+        {
+            bool fromTitle = mainMenu.IsOpen;
+            mainMenu.Hide(); // first, like a new game
+            bool ok = false;
+            var steps = SaveSystem.LoadSteps(slot, r => ok = r);
+            while (steps.MoveNext()) yield return steps.Current;
+            if (!ok && fromTitle) mainMenu.Show();
+            ShowToast(!ok ? Loc.T("Load failed (see Console)") : slot == SaveSystem.AutoSlot ? Loc.T("Loaded the autosave") : Loc.F("Loaded slot {0}", slot));
+            if (ok) { mainMenu.InGame = true; SetPauseOpen(false); }
+        }
+
+        // Messages that came while the loading screen was up, shown once it closes
+        private readonly System.Collections.Generic.List<string> heldToasts = new();
+
+        // A much bigger animal took a tile and the small ones there went over to its side (SpeciesColonies.TakeOver)
+        private SpeciesColonies takeoverSource;
+        private void HookTakeovers()
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || colonies == takeoverSource) return;
+            if (takeoverSource != null) takeoverSource.TakenOver -= OnTakenOver;
+            takeoverSource = colonies;
+            colonies.TakenOver += OnTakenOver;
+        }
+
+        private void OnTakenOver(ColonyGroup big, ColonyGroup small, Player was)
+        {
+            string B = Loc.T(big.Definition.commonName), S = Loc.T(small.Definition.commonName);
+            if (big.Owner != null && big.Owner.IsHuman)
+                ShowToast(Loc.F("Your {0} took the tile: the {1} there are yours now", B, S));
+            else if (was != null && was.IsHuman)
+                ShowToast(Loc.F("A {0} took the tile of your {1}: they are no longer yours", B, S));
+        }
+
+        private void ShowToast(string message) => ShowToast(message, 2.5f);
+
+        private void ShowToast(string message, float seconds)
+        {
+            if (loading != null && loading.IsOpen) { heldToasts.Add(message); return; } // not over the loading screen
+
+            if (string.IsNullOrEmpty(message)) return;
+            // long ones stay up long enough to read
+            if (message.Length > 70 || message.Contains('\n')) seconds = Mathf.Max(seconds, Mathf.Min(12f, 2.5f + message.Length * 0.05f));
+            toasts.Add((message, Time.unscaledTime + seconds));
+            while (toasts.Count > MaxToasts) toasts.RemoveAt(0);
+            RefreshToast();
+        }
+
+        // The messages on show, one under another; several or long ones in the middle of the screen,
+        // as tall as they need
+        private void RefreshToast()
+        {
+            if (toasts.Count == 0) { toast.AddToClassList("hidden"); return; }
+            toast.text = string.Join("\n", System.Linq.Enumerable.Select(toasts, t => t.text));
+            toast.EnableInClassList("toast-long", toast.text.Length > 70 || toasts.Count > 1 || toast.text.Contains('\n'));
+            toast.RemoveFromClassList("hidden");
+        }
+
+        private static bool IsOpen(VisualElement overlay) => !overlay.ClassListContains("hidden");
+    }
+}

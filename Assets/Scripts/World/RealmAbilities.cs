@@ -1,0 +1,560 @@
+using System.Collections.Generic;
+using System.Linq;
+using NaturalHistory.Climate;
+using NaturalHistory.Core;
+using NaturalHistory.Data;
+using NaturalHistory.Evolution;
+using NaturalHistory.Players;
+using NaturalHistory.Progression;
+using NaturalHistory.Territory;
+using UnityEngine;
+
+namespace NaturalHistory.World
+{
+    // What a player's realm abilities (factions.json "abilities", FactionDefinition.abilities) do.
+    // They hang on place (the climate biome HexCell.Biome, the tile's temperature, salt or fresh
+    // water, the layer under sea level, rivers, the coast, territory), on events and on the
+    // player's state, never on a species or a period, and only the player's own groups get them:
+    //  - where a group stands (For): less damage taken, more healing at rest, less hunger, more
+    //    vision, sooner or free births, cheaper evolving, harder blows... as TraitEffects, added to its species'
+    //    items in TraitBonuses.Effects(ColonyGroup) and held to the same caps, so they reach
+    //    Combat, ColonyGroup.Stats, FogOfWar and EvolutionManager the way the items do. Harder blows
+    //    (TraitEffects.attackBoost) count in Combat.Damage, with the blow on a hurt foe (AttackBoost).
+    //  - EP, for the human (ProgressionManager) and the AI players (AiPlayers) alike: each turn
+    //    (Income), meeting a rival and the first landfall (ContactShare, LandfallShare; AI players,
+    //    who have no such milestones, get just the extra), a new period, a group wiped out (WipedOut).
+    //    Flat amounts are Ediacaran EP, grown with the periods like every reward (EpCosts).
+    //  - rules of their own: Halts (wallace_line: MoveRange, ColonyGroup.MoveAlong), AcrossWater
+    //    (rafting: EvolutionManager.ReproduceCells), vast_heartland (TerritoryManager), RelictShare
+    //    (relict_ark's HP: ColonyGroup.Stats), healing at a new period (extinction_survivors).
+    // Laurasia's heir inherits one early ability of Laurentia, Baltica, Siberia or Avalonia
+    // (Inherited) at InheritedStrength, picked from the world seed and the player's seat, so a
+    // loaded game has the same one again.
+    public static class RealmAbilities
+    {
+        public const string WallaceLine = "wallace_line", Rafting = "rafting", VastHeartland = "vast_heartland", Heir = "heir";
+        public const float InheritedStrength = 0.7f;
+        private const int SilkTiles = 12, SilkMax = 2; // silk_road_corridor: at most 40% of a habitat center's EP
+        private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
+        private const int RivalDistance = 5;   // fragment_of_gondwana: no rival's group this close
+        private static readonly string[] HeirFrom = { "laurentia", "baltica", "siberia", "avalonia" };
+
+        // ---------- Who has what ----------
+
+        // How strongly `player` has ability `id`: 1 their realm's own, InheritedStrength inherited, else 0
+        public static float Share(Player player, string id)
+        {
+            var abilities = player?.Faction?.abilities;
+            if (abilities == null) return 0f;
+            foreach (var a in abilities) if (a.id == id) return 1f;
+            return Inherited(player)?.id == id ? InheritedStrength : 0f;
+        }
+
+        // The early ability an heir inherits (null for any other player): one of HeirFrom's, picked
+        // from the world seed and the player's seat
+        private static readonly Dictionary<int, (int seed, RealmAbilityDefinition ability)> inherited = new();
+        public static RealmAbilityDefinition Inherited(Player player)
+        {
+            var abilities = player?.Faction?.abilities;
+            if (abilities == null || !abilities.Any(a => a.id == Heir)) return null;
+            int seed = HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0;
+            if (inherited.TryGetValue(player.Index, out var known) && known.seed == seed) return known.ability;
+            var options = HeirFrom.Select(GameDataLoader.GetFaction).Where(f => f?.abilities != null)
+                                  .SelectMany(f => f.abilities.Where(a => a.early)).ToList();
+            var pick = options.Count == 0 ? null : options[new System.Random(seed ^ ((player.Index + 1) * 7919)).Next(options.Count)];
+            inherited[player.Index] = (seed, pick);
+            return pick;
+        }
+
+        private static IEnumerable<(string id, float share)> Of(Player player)
+        {
+            var abilities = player?.Faction?.abilities;
+            if (abilities == null) yield break;
+            foreach (var a in abilities) yield return (a.id, 1f);
+            var heir = Inherited(player);
+            if (heir != null) yield return (heir.id, InheritedStrength);
+        }
+
+        private static string NameOf(Player player, string id) =>
+            player?.Faction?.abilities?.FirstOrDefault(a => a.id == id)?.name ?? Inherited(player)?.name ?? id;
+
+        // ---------- Where a group stands ----------
+
+        // What the owner's abilities do for `g` on its tile (null: nothing, or a wild group)
+        public static TraitEffects For(ColonyGroup g)
+        {
+            var cell = g?.Cell;
+            if (g?.Owner?.Faction?.abilities == null || cell == null || cell.Terrain == null) return null;
+            Hook();
+            var e = new TraitEffects();
+            bool any = false;
+            foreach (var (id, share) in Of(g.Owner)) any |= Apply(id, share, g, cell, e);
+            return any ? e : null;
+        }
+
+        // Adds what ability `id` does for `g` on `cell` (at `s` of its strength) to `e`; false if nothing here
+        private static bool Apply(string id, float s, ColonyGroup g, HexCell cell, TraitEffects e)
+        {
+            var biome = cell.Biome;
+            bool land = !cell.IsWater;
+            switch (id)
+            {
+                // Palearctic
+                case "vast_eurasia":         e.breedCooldown += 1; return true;
+                case "mammoth_steppe":       if (!land || Temperature(cell) >= 5f) return false;
+                                             e.guard += 0.15f * s; e.starveResist += 0.3f * s; return true;
+                // Nearctic
+                case "bone_wars":            e.killEp += 0.4f * s; return true;
+                case "great_plains":         if (biome is not (TerrainKind.Plain or TerrainKind.Steppe or TerrainKind.Savanna)) return false;
+                                             e.attackBoost += 0.1f * s; e.vision += 1; return true;
+                case "great_lakes":          if (!ByLake(cell)) return false;
+                                             e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
+                // Oriental
+                case "humid_recovery":       e.fieldHeal += 0.05f * s; return true;
+                case "rainforest_maze":      if (biome is not (TerrainKind.Rainforest or TerrainKind.Wetland)) return false;
+                                             e.guard += 0.15f * s; e.ambushImmune = true; return true;
+                case "himalaya":             if (!Highland(cell)) return false;
+                                             e.guard += 0.15f * s; return true;
+                // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
+                case "ancient_craton":       e.homeGuard += 0.1f * s; return true;
+                case "savanna_herds":        if (biome is not (TerrainKind.Savanna or TerrainKind.Steppe or TerrainKind.Desert)) return false;
+                                             e.friendGuard += 0.15f * s;
+                                             if (Combat.FriendNear(g, cell, null)) e.attackBoost += 0.05f * s;
+                                             return true;
+                case "sahara_pump":          if (!land || !DesertEdge(cell)) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                // Neotropic
+                case "biodiversity_hotspot": e.evolveDiscount += 0.1f * s; return true;
+                case "amazon_rivers":        if (!cell.HasRiver) return false;
+                                             e.attackBoost += 0.1f * s; e.guard += 0.1f * s; return true;
+                case "garden_of_species":
+                {
+                    int threes = Mathf.Min(SpeciesOf(g.Owner) / 3, 4);
+                    if (threes <= 0) return false;
+                    e.guard += 0.03f * threes * s; return true;
+                }
+                // Australasia
+                case "ediacara_hills":       if (!ShallowSeabed(cell)) return false;
+                                             e.freeBreed = true; return true;
+                case "ancient_poor_soils":   e.starveResist += 0.3f * s; return true;
+                // Oceanian
+                case "atoll":                if (!ShallowSeabed(cell) || !Neighbors(cell).Any(n => !n.IsWater)) return false;
+                                             e.guard += 0.15f * s; return true;
+                case "island_radiation":     if (!land || LandMass(cell) > SmallIsland) return false;
+                                             e.evolveDiscount += 0.15f * s; return true;
+                // Antarctic
+                case "southern_ocean_upwelling": if (land || Temperature(cell) >= 12f) return false;
+                                             e.starveResist += 0.4f * s; e.heal += 0.1f * s; return true;
+                case "ice_fortress":         if (Temperature(cell) >= 0f) return false;
+                                             e.guard += 0.25f * s; return true;
+                case "polar_night":          e.heal += 0.15f * s; return true;
+                // Laurentia
+                case "great_carbonate_bank": if (!ShallowSeabed(cell)) return false;
+                                             e.guard += 0.15f * s; return true;
+                case "canadian_shield":      if (!OnOwnCore(g.Owner, cell)) return false;
+                                             e.guard += 0.25f * s; return true;
+                // Baltica
+                case "warm_and_cold":        { float t = Temperature(cell); if (t >= 10f && t <= 25f) return false; }
+                                             e.guard += 0.1f * s; return true;
+                // Avalonia
+                case "mistaken_point":       if (land || cell.Under != UnderKind.DeepSeabed) return false;
+                                             e.guard += 0.15f * s; e.heal += 0.1f * s; return true;
+                case "caledonian_mountains": if (!Highland(cell)) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                // Siberia
+                case "cold_hunting_grounds": if (Temperature(cell) >= 5f) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                case "siberian_traps":       if (!Hot(cell) && !Neighbors(cell).Any(Hot)) return false;
+                                             e.attackBoost += 0.1f * s; e.guard += 0.1f * s; return true;
+                // Cathaysia
+                case "chengjiang":           e.evolveDiscount += 0.12f * s; return true;
+                case "karst":                if (!land || g.Layer != MapLayer.Under || cell.Under is not (UnderKind.Cave or UnderKind.Rock)) return false;
+                                             e.guard += 0.2f * s; e.ambushImmune = true; return true;
+                // Gondwana
+                case "continental_jigsaw":   e.friendGuard += 0.1f * s; return true;
+                case "widespread_species":   if (GroupsOf(g.Owner, g.Definition) < 4) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                // Euramerica
+                case "old_red_sandstone":    if (cell.Terrain.kind != TerrainKind.FreshWater && cell.Under != UnderKind.Lakebed) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                case "landfall_pioneers":    if (!CameAshore(g)) return false;
+                                             e.guard += 0.3f * s; return true;
+                case "coal_swamps":          if (biome != TerrainKind.Wetland) return false;
+                                             e.guard += 0.15f * s; e.attackBoost += 0.05f * s; return true;
+                // Pangaea
+                case "recovery_pioneers":    if (!Recovering) return false;
+                                             e.freeBreed = true; e.breedCooldown += 1; return true;
+                case "megamonsoon_interior": if (!land || !Dry(cell)) return false;
+                                             e.starveResist += 0.4f * s; e.guard += 0.1f * s; return true;
+                case "one_continent":        if (!land) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                // Laurasia (heir: Inherited)
+                case "temperate_woodland":   { float t = Temperature(cell); if (!land || t < 5f || t > 20f) return false; }
+                                             e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
+                case "northern_seasons":     if (Temperature(cell) >= 15f) return false;
+                                             e.starveResist += 0.3f * s; return true;
+                // Tethys
+                case "warm_seaway":          if (!Salt(cell) || Temperature(cell) < 22f) return false;
+                                             e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
+                case "seaway_crossroads":    if (!Salt(cell)) return false;
+                                             e.evolveDiscount += 0.1f * s; return true;
+                case "mediterranean_remnant": if (!land || !Neighbors(cell).Any(Salt)) return false;
+                                             e.guard += 0.1f * s; e.heal += 0.1f * s; return true;
+                // Panthalassa
+                case "world_ocean":          if (!Salt(cell)) return false;
+                                             e.vision += 1; return true;
+                case "open_ocean_hunters":   if (!Salt(cell)) return false;
+                                             e.attackBoost += 0.1f * s; return true;
+                case "ring_of_fire":         if (!Hot(cell)) return false;
+                                             e.starveResist += 0.5f * s; e.heal += 0.15f * s; return true;
+                // Zealandia
+                case "fragment_of_gondwana": if (RivalNear(g, RivalDistance)) return false;
+                                             e.guard += 0.1f * s; e.breedCooldown += 1; return true;
+                case "relict_ark":
+                {
+                    // attack as harder blows, defense as less damage taken (the same as defense × 1 + r),
+                    // HP in ColonyGroup.Stats (RelictShare)
+                    float r = RelictShare(g.Definition, g.Owner);
+                    if (r <= 0f) return false;
+                    e.attackBoost += r; e.guard += 1f - 1f / (1f + r); return true;
+                }
+                case "southern_alps":        if (!Highland(cell)) return false;
+                                             e.heal += 0.15f * s; return true;
+                default: return false;
+            }
+        }
+
+        // The attacker's harder blows on `to`: its abilities where it stands, and opportunist on a
+        // foe below half its HP; to TraitBonuses.MaxAttackBoost
+        public static float AttackBoost(ColonyGroup from, ColonyGroup to)
+        {
+            if (from?.Owner == null) return 0f;
+            float boost = TraitBonuses.Effects(from).attackBoost;
+            if (to != null && to.Hp < 0.5f * to.MaxHp) boost += 0.2f * Share(from.Owner, "opportunist");
+            return Mathf.Min(boost, TraitBonuses.MaxAttackBoost);
+        }
+
+        // relict_ark: 4% more attack, defense and HP for each period the species' first one lies
+        // before the one shown, up to five
+        public static float RelictShare(SpeciesDefinition def, Player owner)
+        {
+            float s = Share(owner, "relict_ark");
+            if (s <= 0f || def == null || !System.Enum.TryParse(def.firstAge, true, out GeologicalAge first)) return 0f;
+            var grid = HexGrid.Instance;
+            var now = grid != null && grid.IsGenerated ? grid.DisplayedAge : AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : first;
+            return 0.04f * Mathf.Clamp(now - first, 0, 5) * s;
+        }
+
+        // ---------- Places ----------
+
+        private static float Temperature(HexCell cell) => ClimateSystem.Instance != null ? ClimateSystem.Instance.Get(cell).TemperatureC : 14f;
+        private static bool Salt(HexCell cell) => cell.Terrain != null && cell.Terrain.kind == TerrainKind.SaltWater;
+        private static bool ShallowSeabed(HexCell cell) => cell.IsWater && cell.Under == UnderKind.Seabed;
+        private static bool Highland(HexCell cell) => cell.Biome is TerrainKind.Hill or TerrainKind.Mountain;
+        // as HexGrid judges dry country
+        private static bool Dry(HexCell cell) => cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
+        // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
+        private static bool Hot(HexCell cell) =>
+            cell.Feature is TerrainFeature.Volcano or TerrainFeature.Geothermal || cell.UnderFeature is UnderFeature.Volcano or UnderFeature.Vents or UnderFeature.Geothermal;
+        // a lake, or land on its shore
+        private static bool ByLake(HexCell cell) =>
+            cell.Terrain.kind == TerrainKind.FreshWater || !cell.IsWater && Neighbors(cell).Any(n => n.Terrain != null && n.Terrain.kind == TerrainKind.FreshWater);
+        // land where desert meets other land
+        private static bool DesertEdge(HexCell cell)
+        {
+            bool desert = cell.Biome == TerrainKind.Desert;
+            return Neighbors(cell).Any(n => !n.IsWater && (n.Biome == TerrainKind.Desert) != desert);
+        }
+
+        private static IEnumerable<HexCell> Neighbors(HexCell cell) =>
+            HexGrid.Instance != null ? HexGrid.Instance.GetNeighbors(cell).Where(n => n != null && n.Terrain != null) : Enumerable.Empty<HexCell>();
+
+        // On one of the 7 core tiles of the player's habitat centers
+        private static bool OnOwnCore(Player player, HexCell cell)
+        {
+            var territory = TerritoryManager.Instance;
+            return territory != null && territory.Centers.Any(c => c.Owner != null && c.Owner.Index == player.Index && c.Cell != null && territory.Distance(c.Cell, cell) <= 1);
+        }
+
+        // Another player's group within `tiles` of g
+        private static bool RivalNear(ColonyGroup g, int tiles)
+        {
+            var colonies = SpeciesColonies.Instance;
+            var territory = TerritoryManager.Instance;
+            if (colonies == null || territory == null) return false;
+            foreach (var other in colonies.Groups)
+                if (other != null && other.Owner != null && other.Cell != null && other.Owner.Index != g.Owner.Index
+                    && territory.Distance(other.Cell, g.Cell) <= tiles) return true;
+            return false;
+        }
+
+        private static int SpeciesOf(Player player) =>
+            EvolutionManager.Instance != null ? EvolutionManager.Instance.CopiesOf(player).Select(c => c.species).Distinct().Count() : 0;
+
+        private static int GroupsOf(Player player, SpeciesDefinition def) =>
+            EvolutionManager.Instance != null && def != null ? EvolutionManager.Instance.CopiesOf(player).Count(c => c.species == def.id && c.group != null) : 0;
+
+        // The first 3 turns of a period after the one the game started in (recovery_pioneers)
+        private static bool Recovering
+        {
+            get
+            {
+                var ages = AgeManager.Instance;
+                return ages != null && ages.CurrentAge > GameOptions.StartAge && ages.TurnInAge <= 3;
+            }
+        }
+
+        // Tiles of the land mass `cell` is part of (island_radiation), found once a map and coastline
+        private static readonly Dictionary<HexCell, int> landMass = new();
+        private static void ForgetLand() => landMass.Clear();
+
+        private static int LandMass(HexCell cell)
+        {
+            if (landMass.TryGetValue(cell, out int known)) return known;
+            var grid = HexGrid.Instance;
+            if (grid == null) return int.MaxValue;
+            var mass = new List<HexCell> { cell };
+            var seen = new HashSet<HexCell> { cell };
+            for (int i = 0; i < mass.Count; i++)
+                foreach (var n in grid.GetNeighbors(mass[i]))
+                    if (n != null && n.Terrain != null && !n.IsWater && seen.Add(n)) mass.Add(n);
+            foreach (var c in mass) landMass[c] = mass.Count;
+            return mass.Count;
+        }
+
+        // ---------- Moving and reproducing ----------
+
+        // wallace_line: a group of another player's moving from `from` into the territory of a
+        // player who has it stops there for the turn (wild groups don't)
+        public static bool Halts(ColonyGroup g, HexCell from, HexCell to)
+        {
+            var territory = TerritoryManager.Instance;
+            if (g?.Owner == null || to == null || territory == null) return false;
+            var holder = territory.OwnerOf(to);
+            if (holder == null || holder.Index == g.Owner.Index || Share(holder, WallaceLine) <= 0f) return false;
+            var before = territory.OwnerOf(from);
+            return before == null || before.Index != holder.Index;
+        }
+
+        // Whether walking `path` from its tile takes g into such a territory
+        public static bool Halts(ColonyGroup g, IReadOnlyList<HexCell> path)
+        {
+            var prev = g?.Cell;
+            foreach (var next in path)
+            {
+                if (Halts(g, prev, next)) return true;
+                prev = next;
+            }
+            return false;
+        }
+
+        // rafting: the tiles two steps from `from` with water in between, for the young
+        public static List<HexCell> AcrossWater(HexCell from)
+        {
+            var list = new List<HexCell>();
+            var grid = HexGrid.Instance;
+            if (grid == null || from == null) return list;
+            var near = grid.GetNeighbors(from);
+            foreach (var water in near)
+            {
+                if (water == null || !water.IsWater) continue;
+                foreach (var c in grid.GetNeighbors(water))
+                    if (c != null && c != from && !near.Contains(c) && !list.Contains(c)) list.Add(c);
+            }
+            return list;
+        }
+
+        // landfall_pioneers: groups that came ashore from the water this turn or the last, and when
+        private static readonly Dictionary<ColonyGroup, int> ashore = new();
+
+        private static bool CameAshore(ColonyGroup g) => ashore.TryGetValue(g, out int turn) && turn >= CurrentTurn - 1;
+
+        private static void OnTravelled(ColonyGroup g, HexCell from)
+        {
+            if (g?.Owner == null || from == null || g.Cell == null || !from.IsWater || g.Cell.IsWater) return;
+            if (Share(g.Owner, "landfall_pioneers") <= 0f) return;
+            foreach (var old in ashore.Where(kv => kv.Key == null || kv.Value < CurrentTurn - 1).Select(kv => kv.Key).ToList()) ashore.Remove(old);
+            ashore[g] = CurrentTurn;
+        }
+
+        private static int CurrentTurn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
+
+        // ---------- EP ----------
+
+        // EP a turn: silk_road_corridor (1 for every SilkTiles tiles of territory, up to SilkMax) and
+        // terrane_assembly (1 for each other player whose territory borders it, up to 2), grown with
+        // the periods like the prices
+        public static int Income(Player player)
+        {
+            if (player?.Faction?.abilities == null) return 0;
+            Hook();
+            float silk = Share(player, "silk_road_corridor"), terrane = Share(player, "terrane_assembly");
+            if (silk <= 0f && terrane <= 0f) return 0;
+            var (tiles, borders) = TerritoryOf(player);
+            float sum = silk * Mathf.Min(tiles / SilkTiles, SilkMax) + terrane * Mathf.Min(borders, 2);
+            return sum <= 0f ? 0 : Mathf.RoundToInt(sum * EpCosts.Factor);
+        }
+
+        // What a milestone's EP are multiplied by: burgess_shale for meeting each rival, landfall_pioneers for the first landfall
+        public static float ContactShare(Player player) => 1f + 0.6f * Share(player, "burgess_shale");
+        public static float LandfallShare(Player player) => 1f + Share(player, "landfall_pioneers");
+
+        // One of the player's groups was wiped out (Combat, DisasterEffects): baltic_amber's EP
+        public static void WipedOut(ColonyGroup g)
+        {
+            float amber = Share(g?.Owner, "baltic_amber");
+            if (amber > 0f) Give(g.Owner, EpCosts.Of(Mathf.RoundToInt(5 * amber)), "baltic_amber");
+        }
+
+        // EP for `player`, with a toast for the human
+        private static void Give(Player player, int ep, string id)
+        {
+            if (ep <= 0) return;
+            if (player.IsHuman) ProgressionManager.Instance?.Grant(ep, Loc.F("{0}: +{1} EP", Loc.T(NameOf(player, id)), ep));
+            else AiPlayers.Instance?.AddPoints(player.Index, ep);
+        }
+
+        // Tiles of territory each player holds, and how many other players' territories border it
+        private static Dictionary<int, (int tiles, int borders)> territoryStats; // null: to count again
+
+        private static (int tiles, int borders) TerritoryOf(Player player)
+        {
+            var territory = TerritoryManager.Instance;
+            var grid = HexGrid.Instance;
+            if (territory == null || grid == null || !grid.IsGenerated) return default;
+            territoryStats ??= CountTerritory(territory, grid);
+            return territoryStats.TryGetValue(player.Index, out var known) ? known : default;
+        }
+
+        private static Dictionary<int, (int, int)> CountTerritory(TerritoryManager territory, HexGrid grid)
+        {
+            var tiles = new Dictionary<int, int>();
+            var touching = new Dictionary<int, HashSet<int>>();
+            for (int r = 0; r < grid.Height; r++)
+            for (int q = 0; q < grid.Width; q++)
+            {
+                var cell = grid.GetCell(q, r);
+                var owner = territory.OwnerOf(cell);
+                if (owner == null) continue;
+                tiles[owner.Index] = tiles.TryGetValue(owner.Index, out int n) ? n + 1 : 1;
+                if (!touching.TryGetValue(owner.Index, out var others)) touching[owner.Index] = others = new HashSet<int>();
+                foreach (var next in grid.GetNeighbors(cell))
+                {
+                    var other = territory.OwnerOf(next);
+                    if (other != null && other.Index != owner.Index) others.Add(other.Index);
+                }
+            }
+            return tiles.ToDictionary(kv => kv.Key, kv => (kv.Value, touching[kv.Key].Count));
+        }
+
+        // A new period: drifter's EP, extinction_survivors' healing
+        private static void OnNewPeriod(GeologicalAge from, GeologicalAge to)
+        {
+            var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players : null;
+            if (players == null) return;
+            foreach (var p in players)
+            {
+                float drift = Share(p, "drifter");
+                if (drift > 0f) Give(p, EpCosts.Of(Mathf.RoundToInt(10 * drift)), "drifter");
+                float heal = 0.5f * Share(p, "extinction_survivors");
+                if (heal > 0f) HealAll(p, heal);
+            }
+        }
+
+        // Every group of the player heals `share` of its HP: on the map, or, while the map's groups
+        // are being rebuilt, in the state it comes back with (ColonyGroup.RestoreCombat keeps it to its maximum)
+        private static void HealAll(Player player, float share)
+        {
+            var evolution = EvolutionManager.Instance;
+            var colonies = SpeciesColonies.Instance;
+            if (evolution == null || colonies == null) return;
+            foreach (var copy in evolution.CopiesOf(player))
+            {
+                var g = copy.group;
+                if (g != null && colonies.Groups.Contains(g)) g.Hp = Mathf.Min(g.MaxHp, g.Hp + g.Gain(share * g.MaxHp));
+                else if (copy.combat != null)
+                {
+                    var def = GameDataLoader.GetSpecies(copy.species);
+                    copy.combat.hp += Combat.Whole(share * (CombatStats.Of(def).hp + TraitBonuses.For(def, player).hp));
+                }
+            }
+        }
+
+        // Each turn, the AI players' milestones (the human's are ProgressionManager's): the extra EP
+        // of landfall_pioneers for their first group on land and of burgess_shale for first meeting
+        // each rival (a group of theirs within sight). Kept with the human's milestones, so a save keeps them.
+        private static void OnTurnBegin(int turn)
+        {
+            var players = PlayerManager.Instance != null ? PlayerManager.Instance.Players : null;
+            var colonies = SpeciesColonies.Instance;
+            var progression = ProgressionManager.Instance;
+            var territory = TerritoryManager.Instance;
+            if (players == null || colonies == null || progression == null || territory == null || SpeciesColonies.SafariMode) return;
+            foreach (var p in players)
+            {
+                if (p.IsHuman) continue;
+                float contact = Share(p, "burgess_shale"), landfall = Share(p, "landfall_pioneers");
+                if (contact <= 0f && landfall <= 0f) continue;
+                var mine = colonies.Groups.Where(g => g != null && g.Cell != null && g.Owner != null && g.Owner.Index == p.Index).ToList();
+                if (landfall > 0f && mine.Any(g => !g.Cell.IsWater) && progression.FirstTime($"#ai-land:{p.Index}"))
+                    Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.LandfallReward * landfall)), "landfall_pioneers");
+                if (contact <= 0f) continue;
+                foreach (var other in colonies.Groups)
+                {
+                    if (other == null || other.Cell == null || other.Owner == null || other.Owner.Index == p.Index) continue;
+                    if (!mine.Any(g => territory.Distance(g.Cell, other.Cell) < FogOfWar.Vision(g))) continue;
+                    if (progression.FirstTime($"#ai-met:{p.Index}:{other.Owner.Index}"))
+                        Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * 0.6f * contact)), "burgess_shale");
+                }
+            }
+        }
+
+        // ---------- Hooks ----------
+
+        private static TerritoryManager hookedTerritory;
+        private static HexGrid hookedGrid;
+        private static AgeManager hookedAges;
+        private static TurnManager hookedTurns;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            ColonyGroup.Travelled -= OnTravelled;
+            ColonyGroup.Travelled += OnTravelled;
+            ashore.Clear();
+            Hook();
+        }
+
+        // Whenever the managers come (or come again): the counts follow the territory and the coast,
+        // and the periods and turns bring their events
+        private static void Hook()
+        {
+            var territory = TerritoryManager.Instance;
+            if (territory != hookedTerritory)
+            {
+                if (territory != null) territory.TerritoryChanged += () => territoryStats = null;
+                hookedTerritory = territory;
+                territoryStats = null;
+            }
+            var grid = HexGrid.Instance;
+            if (grid != hookedGrid)
+            {
+                if (grid != null) { grid.Generated += ForgetLand; grid.TerrainChanged += ForgetLand; }
+                hookedGrid = grid;
+                ForgetLand();
+            }
+            var ages = AgeManager.Instance;
+            if (ages != hookedAges)
+            {
+                if (ages != null) ages.OnAgeTransition += OnNewPeriod;
+                hookedAges = ages;
+            }
+            var turns = TurnManager.Instance;
+            if (turns != hookedTurns)
+            {
+                if (turns != null) turns.OnTurnBegin += OnTurnBegin;
+                hookedTurns = turns;
+            }
+        }
+    }
+}

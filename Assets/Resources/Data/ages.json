@@ -1,0 +1,340 @@
+{
+  "source": "Period boundaries: ICS International Chronostratigraphic Chart v2023/09. Climate numbers per turn come from climate_history.json.",
+  "ages": [
+    {
+      "id": "Ediacaran",
+      "displayName": "Ediacaran",
+      "era": "Neoproterozoic",
+      "startMillionYearsAgo": 635.0,
+      "endMillionYearsAgo": 538.8,
+      "turns": 30,
+      "description": "The world thaws from the last 'snowball Earth' glaciation and the first large, complex organisms appear: the Ediacaran biota, soft-bodied fronds, discs and quilted mats living on microbial carpets on the seafloor. The land is bare rock.",
+      "keyEvents": [
+        "End of the Marinoan 'snowball Earth' glaciation (~635 Ma); cap carbonates cover the seafloor",
+        "Gaskiers glaciation (~580 Ma), a short ice age",
+        "Avalon explosion (~575 Ma): fronds like Charnia appear in the deep sea",
+        "Dickinsonia, Kimberella and Spriggina live and graze on microbial mats in the White Sea assemblage (~560–550 Ma)",
+        "Cloudina builds the first shelly reefs; the first burrows appear",
+        "Shuram carbon-isotope excursion; oxygen rises in the oceans",
+        "End-Ediacaran extinction as the Cambrian begins"
+      ],
+      "vegetation": "None on land; microbial mats and algae in the sea",
+      "environmentalConditions": {
+        "globalTemp": "Cool after the snowball glaciations, with the brief Gaskiers ice age",
+        "seaLevel": "Rising as the ice melted",
+        "oxygenLevel": "Low but rising (est. 5–15%)",
+        "landCoverage": "Rodinia's fragments assembling into Gondwana; Pannotia near the south pole"
+      },
+      "slotExpansionAmount": 0,
+      "availableTerrains": [
+        "SaltWater",
+        "FreshWater",
+        "Plain",
+        "Hill",
+        "Mountain",
+        "Desert",
+        "IceSheet"
+      ]
+    },
+    {
+      "id": "Cambrian",
+      "displayName": "Cambrian",
+      "era": "Paleozoic",
+      "startMillionYearsAgo": 538.8,
+      "endMillionYearsAgo": 486.85,
+      "turns": 30,
+      "description": "Animal life diversifies explosively in the seas: the Cambrian explosion produces nearly all modern animal phyla. The land is bare rock and microbial crust.",
+      "keyEvents": [
+        "Cambrian explosion (~539–515 Ma): most animal phyla appear in the fossil record",
+        "Burgess Shale and Chengjiang biotas preserve soft-bodied animals",
+        "Trilobites become the dominant arthropods",
+        "First chordates and jawless vertebrates (e.g. Haikouichthys)",
+        "End-Cambrian extinction pulses (biomere events) hit trilobites"
+      ],
+      "vegetation": "None on land: bare rock with microbial mats",
+      "environmentalConditions": {
+        "globalTemp": "Greenhouse; no polar ice",
+        "seaLevel": "High and rising; shallow seas flood the continents",
+        "oxygenLevel": "Below today's (est. 10–15%)",
+        "landCoverage": "Gondwana in the south; Laurentia, Baltica and Siberia as separate continents"
+      },
+      "slotExpansionAmount": 0,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Hill", "Mountain", "Desert", "Tundra"]
+    },
+    {
+      "id": "Ordovician",
+      "displayName": "Ordovician",
+      "era": "Paleozoic",
+      "startMillionYearsAgo": 486.85,
+      "endMillionYearsAgo": 443.8,
+      "turns": 25,
+      "description": "Marine life multiplies in the Great Ordovician Biodiversification Event and the first plants creep onto land. The period ends in an ice age and one of the 'Big Five' mass extinctions.",
+      "keyEvents": [
+        "Great Ordovician Biodiversification Event: marine genera roughly triple",
+        "First land plants: spores of liverwort-like plants (~470 Ma)",
+        "Early reefs built by corals, sponges and bryozoans; nautiloids are top predators",
+        "Gondwana drifts over the South Pole",
+        "Hirnantian glaciation (~445 Ma) and the Late Ordovician mass extinction (~85% of species)"
+      ],
+      "vegetation": "First non-vascular, liverwort-like plants near water",
+      "environmentalConditions": {
+        "globalTemp": "Greenhouse, then a sharp ice age at the end",
+        "seaLevel": "Among the highest in Earth history, then a ~100 m glacial drop",
+        "oxygenLevel": "Rising (est. 13–16%)",
+        "landCoverage": "Gondwana over the South Pole; small continents in the tropics"
+      },
+      "slotExpansionAmount": 1,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    },
+    {
+      "id": "Silurian",
+      "displayName": "Silurian",
+      "era": "Paleozoic",
+      "startMillionYearsAgo": 443.8,
+      "endMillionYearsAgo": 419.62,
+      "turns": 20,
+      "description": "Life recovers in warm, shallow seas. Vascular plants and the first land animals gain a foothold, and jawed fishes spread.",
+      "keyEvents": [
+        "First vascular plants such as Cooksonia (~430 Ma)",
+        "First land animals: millipedes and other arthropods",
+        "Jawed fishes (placoderms, acanthodians) diversify",
+        "Giant sea scorpions (eurypterids) and extensive coral reefs",
+        "Laurentia and Baltica collide, raising the Caledonian mountains"
+      ],
+      "vegetation": "Small vascular plants along wet lowlands",
+      "environmentalConditions": {
+        "globalTemp": "Warm; mostly ice-free after early glacial phases",
+        "seaLevel": "High",
+        "oxygenLevel": "Moderate (est. 15–17%)",
+        "landCoverage": "Euramerica (Laurussia) forms; Gondwana in the south"
+      },
+      "slotExpansionAmount": 1,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra"]
+    },
+    {
+      "id": "Devonian",
+      "displayName": "Devonian",
+      "era": "Paleozoic",
+      "startMillionYearsAgo": 419.62,
+      "endMillionYearsAgo": 358.86,
+      "turns": 30,
+      "description": "The 'Age of Fishes'. The first forests transform the land and the atmosphere, and the first four-limbed vertebrates crawl ashore. Two extinction pulses end the period.",
+      "keyEvents": [
+        "Fishes diversify: armored placoderms, early sharks and lobe-finned fishes",
+        "First trees and forests (Archaeopteris, ~385 Ma); first seed plants late in the period",
+        "Tetrapods evolve from lobe-finned fish (Tiktaalik ~375 Ma, Acanthostega ~365 Ma)",
+        "Insects appear on land",
+        "Late Devonian extinction (Kellwasser ~372 Ma, Hangenberg ~359 Ma) collapses reef ecosystems"
+      ],
+      "vegetation": "First forests and deep soils; plants spread inland",
+      "environmentalConditions": {
+        "globalTemp": "Warm, cooling toward glaciation at the end",
+        "seaLevel": "High",
+        "oxygenLevel": "Rising as forests spread (est. 17–21%)",
+        "landCoverage": "Euramerica near the equator, Gondwana to the south"
+      },
+      "slotExpansionAmount": 1,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    },
+    {
+      "id": "Carboniferous",
+      "displayName": "Carboniferous",
+      "era": "Paleozoic",
+      "startMillionYearsAgo": 358.86,
+      "endMillionYearsAgo": 298.9,
+      "turns": 30,
+      "description": "Vast swamp forests bury the carbon that becomes coal. Oxygen reaches its all-time high, arthropods grow to giant sizes, and ice sheets spread over southern Gondwana.",
+      "keyEvents": [
+        "Coal swamp forests of giant lycopsids (Lepidodendron) and tree ferns",
+        "Atmospheric oxygen peaks (est. 30–35%)",
+        "Giant arthropods: Meganeura dragonflies (~70 cm wingspan), Arthropleura millipedes",
+        "First amniotes (Hylonomus, ~312 Ma): eggs that no longer need water",
+        "Late Paleozoic Ice Age; Carboniferous Rainforest Collapse (~305 Ma)"
+      ],
+      "vegetation": "Dense swamp forests across the tropics",
+      "environmentalConditions": {
+        "globalTemp": "Cooling into a long icehouse",
+        "seaLevel": "Fluctuating with glacial cycles",
+        "oxygenLevel": "All-time peak (est. 30–35%)",
+        "landCoverage": "Pangaea assembling as Euramerica and Gondwana collide"
+      },
+      "slotExpansionAmount": 2,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    },
+    {
+      "id": "Permian",
+      "displayName": "Permian",
+      "era": "Paleozoic",
+      "startMillionYearsAgo": 298.9,
+      "endMillionYearsAgo": 251.902,
+      "turns": 25,
+      "description": "Pangaea is complete. Its interior dries out, mammal ancestors (synapsids) dominate the land, and the period ends with the largest mass extinction in Earth's history.",
+      "keyEvents": [
+        "Pangaea fully assembled, with vast arid interiors",
+        "Synapsids dominate: Dimetrodon, then therapsids (mammal ancestors)",
+        "Conifers and other seed plants replace the coal-swamp floras",
+        "The Late Paleozoic Ice Age ends in the early Permian",
+        "Siberian Traps eruptions trigger the Permian–Triassic extinction (~252 Ma): ~80% of marine species lost"
+      ],
+      "vegetation": "Conifers, cycads and seed ferns; deserts inland",
+      "environmentalConditions": {
+        "globalTemp": "Icehouse early, extreme hothouse at the end",
+        "seaLevel": "Low",
+        "oxygenLevel": "Falling from the Carboniferous peak",
+        "landCoverage": "Pangaea: one supercontinent in the Panthalassa ocean"
+      },
+      "slotExpansionAmount": 0,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    },
+    {
+      "id": "Triassic",
+      "displayName": "Triassic",
+      "era": "Mesozoic",
+      "startMillionYearsAgo": 251.902,
+      "endMillionYearsAgo": 201.4,
+      "turns": 25,
+      "description": "Life slowly recovers in a hot, dry world. Dinosaurs, pterosaurs and the first mammal relatives appear, and a mass extinction at the end clears the way for the dinosaurs.",
+      "keyEvents": [
+        "Slow recovery from the 'Great Dying'",
+        "First dinosaurs (~233–230 Ma), pterosaurs and marine reptiles such as ichthyosaurs",
+        "First mammaliaforms (~225 Ma)",
+        "Carnian Pluvial Episode (~234 Ma): a wet phase lasting about a million years",
+        "Central Atlantic Magmatic Province eruptions cause the end-Triassic extinction (~201 Ma)"
+      ],
+      "vegetation": "Conifers, cycads and ginkgoes; ferns along rivers",
+      "environmentalConditions": {
+        "globalTemp": "Hot; no polar ice",
+        "seaLevel": "Low to moderate",
+        "oxygenLevel": "Low (est. 15–20%)",
+        "landCoverage": "Pangaea begins to rift; strong 'megamonsoon' seasons"
+      },
+      "slotExpansionAmount": 2,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert"]
+    },
+    {
+      "id": "Jurassic",
+      "displayName": "Jurassic",
+      "era": "Mesozoic",
+      "startMillionYearsAgo": 201.4,
+      "endMillionYearsAgo": 145.0,
+      "turns": 30,
+      "description": "Pangaea splits apart and warm, humid conditions spread. Dinosaurs dominate the land, giant sauropods roam, and the first birds take flight.",
+      "keyEvents": [
+        "Pangaea splits into Laurasia and Gondwana; the Atlantic begins to open",
+        "Giant sauropods (Brachiosaurus, Diplodocus) and large theropods (Allosaurus)",
+        "First birds (Archaeopteryx, ~150 Ma) evolve from feathered dinosaurs",
+        "Ichthyosaurs and plesiosaurs rule the seas; ammonites flourish",
+        "Gymnosperm forests of conifers, cycads and ginkgoes"
+      ],
+      "vegetation": "Lush gymnosperm forests and fern prairies",
+      "environmentalConditions": {
+        "globalTemp": "Warm and humid; little or no polar ice",
+        "seaLevel": "Rising",
+        "oxygenLevel": "Near modern or higher (est. 20–26%)",
+        "landCoverage": "Laurasia in the north, Gondwana in the south"
+      },
+      "slotExpansionAmount": 2,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra"]
+    },
+    {
+      "id": "Cretaceous",
+      "displayName": "Cretaceous",
+      "era": "Mesozoic",
+      "startMillionYearsAgo": 145.0,
+      "endMillionYearsAgo": 66.0,
+      "turns": 35,
+      "description": "A greenhouse world with very high seas. Flowering plants appear and spread, dinosaurs reach their peak, and an asteroid impact ends the era.",
+      "keyEvents": [
+        "Flowering plants appear (~130 Ma) and spread worldwide alongside pollinating insects",
+        "Greenhouse peak in the Cenomanian–Turonian (~94 Ma); no permanent polar ice",
+        "Shallow seas flood the continents (e.g. the Western Interior Seaway)",
+        "Tyrannosaurus, Triceratops and other famous dinosaurs (Late Cretaceous)",
+        "Chicxulub asteroid impact (66 Ma): ~75% of species, including all non-avian dinosaurs, die out"
+      ],
+      "vegetation": "Flowering plants spread; first grasses late in the period",
+      "environmentalConditions": {
+        "globalTemp": "Very warm, among the warmest of the last 500 million years",
+        "seaLevel": "Very high (up to ~200 m above today)",
+        "oxygenLevel": "Near modern or higher",
+        "landCoverage": "Gondwana breaks up; the South Atlantic opens"
+      },
+      "slotExpansionAmount": 2,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra"]
+    },
+    {
+      "id": "Paleogene",
+      "displayName": "Paleogene",
+      "era": "Cenozoic",
+      "startMillionYearsAgo": 66.0,
+      "endMillionYearsAgo": 23.03,
+      "turns": 30,
+      "description": "Mammals radiate into the niches left by the dinosaurs. A hot early Paleogene gives way to cooling, and an ice sheet forms on Antarctica.",
+      "keyEvents": [
+        "Mammals diversify rapidly: early primates, horses and whales",
+        "Paleocene–Eocene Thermal Maximum (~56 Ma): rapid warming of ~5–8 °C",
+        "Early Eocene Climatic Optimum (~53–49 Ma): forests reach the poles",
+        "India collides with Asia and the Himalayas begin to rise",
+        "Eocene–Oligocene transition (~34 Ma): the Antarctic ice sheet forms"
+      ],
+      "vegetation": "Tropical forests early; open woodlands and early grasslands later",
+      "environmentalConditions": {
+        "globalTemp": "Hothouse early, cooling into an icehouse",
+        "seaLevel": "High, then falling",
+        "oxygenLevel": "Near modern (~21%)",
+        "landCoverage": "Continents near modern positions; Antarctica isolated"
+      },
+      "slotExpansionAmount": 3,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    },
+    {
+      "id": "Neogene",
+      "displayName": "Neogene",
+      "era": "Cenozoic",
+      "startMillionYearsAgo": 23.03,
+      "endMillionYearsAgo": 2.58,
+      "turns": 25,
+      "description": "The world keeps cooling and drying. Grasslands spread, grazing mammals thrive, and the first hominins appear in Africa.",
+      "keyEvents": [
+        "Grasslands expand; C4 grasses spread in the late Miocene (~8–6 Ma)",
+        "Miocene Climatic Optimum (~17–15 Ma), then renewed cooling",
+        "First hominins (Sahelanthropus, ~7 Ma); Australopithecus by ~4 Ma",
+        "Messinian salinity crisis (~6 Ma): the Mediterranean partly dries up",
+        "Isthmus of Panama closes (~3 Ma); Northern Hemisphere ice sheets begin to grow"
+      ],
+      "vegetation": "Grasslands and savannas; boreal forest and tundra appear",
+      "environmentalConditions": {
+        "globalTemp": "Cooling, with a mid-Miocene warm spell",
+        "seaLevel": "Falling",
+        "oxygenLevel": "Modern (~21%)",
+        "landCoverage": "Essentially the modern configuration"
+      },
+      "slotExpansionAmount": 3,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    },
+    {
+      "id": "Quaternary",
+      "displayName": "Quaternary",
+      "era": "Cenozoic",
+      "startMillionYearsAgo": 2.58,
+      "endMillionYearsAgo": 0,
+      "turns": 20,
+      "description": "The ice ages. Ice sheets repeatedly advance and retreat, giant mammals roam, and humans spread across the globe.",
+      "keyEvents": [
+        "Glacial–interglacial cycles: every ~41,000 years, then ~100,000 years after ~1 Ma",
+        "Ice-age megafauna: mammoths, woolly rhinos, giant ground sloths",
+        "Homo erectus (~1.9 Ma) spreads beyond Africa; Homo sapiens appears ~300,000 years ago",
+        "Last Glacial Maximum (~21,000 years ago): sea level ~120 m lower than today",
+        "Holocene (from 11,700 years ago): a warm interglacial; megafaunal extinctions"
+      ],
+      "vegetation": "Modern biomes; tundra and steppe expand in glacials",
+      "environmentalConditions": {
+        "globalTemp": "Icehouse with glacial–interglacial swings",
+        "seaLevel": "Swinging between ~120 m below today and today's level",
+        "oxygenLevel": "Modern (~21%)",
+        "landCoverage": "Modern; land bridges exposed during glacials"
+      },
+      "slotExpansionAmount": 5,
+      "availableTerrains": ["SaltWater", "FreshWater", "Plain", "Wetland", "Hill", "Mountain", "Desert", "Tundra", "IceSheet"]
+    }
+  ]
+}

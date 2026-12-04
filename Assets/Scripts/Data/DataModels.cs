@@ -1,0 +1,303 @@
+using System;
+using System.Collections.Generic;
+
+namespace NaturalHistory.Data
+{
+    // --- Realm ---
+
+    [Serializable]
+    public class RealmDefinition
+    {
+        public string id;
+        public string displayName;
+        public string type;           // "Land" | "Marine"
+        public string thermalZone;    // "Polar" | "Temperate" | "Tropical" (marine only)
+        public string description;
+        public List<string> subrealms;
+        public List<string> dominantTerrains;
+        public int startingSlots;
+        public string color;          // hex color string e.g. "#4A90D9"
+    }
+
+    [Serializable]
+    public class RealmCollection
+    {
+        public List<RealmDefinition> realms;
+    }
+
+    // --- Age ---
+
+    [Serializable]
+    public class AgeEnvironment
+    {
+        public string globalTemp;
+        public string seaLevel;
+        public string oxygenLevel;
+        public string landCoverage;
+    }
+
+    [Serializable]
+    public class AgeDefinition
+    {
+        public string id;             // GeologicalAge enum name
+        public string displayName;
+        public string era;            // Paleozoic | Mesozoic | Cenozoic
+        public float startMillionYearsAgo;
+        public float endMillionYearsAgo;
+        public int turns;             // game turns spent in this period
+        public string description;
+        public List<string> keyEvents;
+        public string vegetation;
+        public AgeEnvironment environmentalConditions;
+        public int slotExpansionAmount;
+        public List<string> availableTerrains;
+    }
+
+    [Serializable]
+    public class AgeCollection
+    {
+        public List<AgeDefinition> ages;
+    }
+
+    // --- Gene ---
+
+    [Serializable]
+    public class GeneDefinition
+    {
+        public string id;
+        public string displayName;
+        public string category;       // matches GeneCategory enum
+        public float defaultExpression;
+        public string description;
+        public string unlockAge;      // GeologicalAge enum name
+    }
+
+    [Serializable]
+    public class GeneCollection
+    {
+        public List<GeneDefinition> genes;
+    }
+
+    // --- Progression trees (Morphology = tech tree, Ethology = civics tree) ---
+
+    [Serializable]
+    public class TreeNodeDefinition
+    {
+        public string id;
+        public string displayName;
+        public string branch;             // sub-tree id (TreeBranchDefinition.id); tier/row are within it
+        public int tier;                  // column in the tree view (left → right)
+        public int row;                   // vertical slot within the column
+        public int cost;                  // Evolution Points to unlock; 0 = unlocked from the start
+        public string age;                // earliest GeologicalAge it can be unlocked in
+        public List<string> prerequisites;
+        public List<string> unlocksGenes; // gene ids from genes.json
+        public string description;
+        public TraitBonus bonus;          // flat stats the player's groups of a species with it gain (World/TraitBonuses); few items have one
+        public TraitEffects effects;      // what else it does for them (World/TraitBonuses.Effects); most items have one
+    }
+
+    // What a Functions / Behaviors item does for its species' groups beyond flat stats
+    // (tools/trees/bonuses.py, chosen from what the item is). Fractions add up over the species'
+    // items, to the caps in TraitBonuses.Effects; flags count once.
+    [Serializable]
+    public class TraitEffects
+    {
+        public float heal;            // more of the max HP healed when resting
+        public float fieldHeal;       // healed each turn even after acting
+        public float poisonResist;    // less HP lost to poison and infection
+        public float starveResist;    // less HP lost with no food
+        public float disasterResist;  // less HP lost to disasters
+        public float guard;           // less damage taken
+        public float homeGuard;       // less damage taken in its player's territory
+        public float friendGuard;     // less damage taken with a friendly group next to it
+        public float counterResist;   // less damage taken back when attacking
+        public float counterBoost;    // harder counterattacks
+        public float killHeal;        // HP (of its max) back when it wipes out a foe
+        public float killEp;          // more EP for wiping out a foe
+        public float breedDiscount;   // less EP to reproduce
+        public float evolveDiscount;  // less EP for the species' items and for evolving it
+        public int breedCooldown;     // turns fewer between births
+        public int vision;            // tiles further it sees
+        public int income;            // EP a turn while the player has the species
+        public bool freeHunt;         // eating prey doesn't end its turn
+        public bool freeBreed;        // reproducing takes no action
+        public bool holdImmune;       // can't be held or stunned
+        public bool swallowImmune;    // can't be swallowed whole
+        public bool ambushImmune;     // can't be ambushed
+        public float attackBoost;     // harder blows (realm abilities only, World/RealmAbilities; Combat.Damage)
+    }
+
+    // A Functions / Behaviors item's stat bonus (tools/trees/bonuses.py): added to CombatStats
+    // before the era factor; usually one of them is set
+    [Serializable]
+    public class TraitBonus
+    {
+        public int attack, defense, hp, moves;
+        public bool Any => attack != 0 || defense != 0 || hp != 0 || moves != 0;
+    }
+
+    [Serializable]
+    public class TreeBranchDefinition
+    {
+        public string id;
+        public string displayName;        // tab title, e.g. "Nervous System"
+        public string description;
+    }
+
+    [Serializable]
+    public class TreeNodeCollection
+    {
+        public List<TreeBranchDefinition> branches; // tab order; nodes may require nodes in other branches
+        public List<TreeNodeDefinition> nodes;
+    }
+
+    // --- Climate history (climate_history.json) ---
+
+    [Serializable]
+    public class ClimateKeyframe
+    {
+        public float ma;              // millions of years ago
+        public float temperatureC;    // global mean surface temperature
+        public float co2ppm;
+        public float o2Percent;
+        public float seaLevelM;       // relative to today
+        public float humidityOffset;  // aridity nudge, percentage points of relative humidity
+        public string note;
+    }
+
+    [Serializable]
+    public class ClimateHistoryCollection
+    {
+        public List<ClimateKeyframe> keyframes;
+        public List<string> sources;
+    }
+
+    // --- Species templates (species.json) ---
+
+    [Serializable]
+    public class GeneValue
+    {
+        public string gene;           // gene id from genes.json
+        public float expression;      // 0..1
+    }
+
+    [Serializable]
+    public class SpeciesDefinition
+    {
+        public string id;
+        public string commonName;
+        public string scientificName;
+        public string kingdom;        // matches SpeciesKingdom enum
+        public string group;          // e.g. "Arthropod", "Chordate"
+        public string firstAge;       // GeologicalAge name
+        public string lastAge;        // GeologicalAge name; empty = extant
+        public List<string> habitats; // TerrainKind names
+        public string diet;           // Herbivore, Carnivore, Omnivore, Scavenger, Parasite, Filter feeder, Detritivore, Photosynthetic (see World/FoodWeb)
+        public List<string> prey;     // hunters: species ids or groups they eat; "Small animals" = insects, plankton, small fish... found all over their habitat; none = any smaller animal
+        public List<string> hosts;    // parasites: species ids or groups they live on
+        public string mainDiet;       // omnivores: what they mostly eat, Herbivore, Carnivore or Scavenger, which picks their niche (see World/Niches)
+        public List<string> tags;     // extra layers it shows in (see World/Niches): Flyer, Surfacer, Burrower, Pollinator
+        public float sizeCm;
+        public int startingPopulation;
+        public bool playable;
+        public string model;          // optional Resources path of a map model, e.g. "Models/Species/ActinophrysSol"
+        public string flightModel;    // optional: the same animal in flight, wings spread, for a flier that rests on the ground or water (shown when it takes off in the sky view)
+        public bool mapGlide;         // Ground fliers that only glide (Coelurosauravus, Draco-like lizards): walk on level ground and uphill, glide down to lower tiles, never beat their wings
+        public string mapStyle;       // ColonyStyle name: Drift, Fixed, Float, Ground, Soar, Swarm, Swim (default Drift)
+        public string mapGait;        // Ground only: Walk (default), Hop, Slither or Run (gallops when travelling)
+        public int colonySize;        // individuals shown on the map; 0 = the map style's default
+        public float mapScale;        // size multiplier on the map (e.g. a bird modelled on a tall perch); 0 = 1
+        public float wingBeat;        // wing/fin beats per second on the map; 0 = the model doesn't flap
+        public float wingRoot;        // body half-width as a fraction of the model's half-span (what stays still); 0 = 0.15
+        public int mapLegs;           // Ground walkers/hoppers: pairs of legs (1 = biped, 2 = quadruped, 3 = insect); 0 = 2
+        public float mapHip;          // Ground walkers/hoppers: hip height as a fraction of the model's height; 0 = 0.45
+        public bool mapBackward;      // swims tail first (squid, ammonites jetting backwards)
+        public bool mapUndulate;      // swims with a body wave instead of a tail wag (eels); Slither snakes always do
+        public string mapAttack;      // AttackStyle name (Charge, Bite, Pounce, Strike, Dive, Sting, Ram, Shock, Snap, Engulf, Lash); empty = from style and diet
+        public string mapDefense;     // DefenseStyle name (Brace, Rear, Scatter, Coil, Hide, Ink, Tighten, Mob, Puff); empty = from style and size
+        public int attack;            // combat stats (World/CombatStats): 0 = worked out from diet, genes, size and how it moves
+        public int defense;
+        public int hp;
+        public int moves;             // actions per turn (move a tile, attack, reproduce)
+        public List<GeneValue> genes;
+        public string description;
+    }
+
+    [Serializable]
+    public class SpeciesCollection
+    {
+        public List<SpeciesDefinition> species;
+    }
+
+    // --- Where species lived (species_regions.json) ---
+
+    [Serializable]
+    public class SpeciesRegions
+    {
+        public string species;        // species id
+        public List<string> factions; // factions.json ids
+    }
+
+    [Serializable]
+    public class SpeciesRegionCollection
+    {
+        public List<SpeciesRegions> regions;
+    }
+
+    // --- Factions (factions.json) ---
+    // A faction is what a player plays as, like a civilization in Civ: a name, a two-colour band
+    // and iconic animals that activate when the game reaches their geological period.
+
+    [Serializable]
+    public class IconicAnimalDefinition
+    {
+        public string name;
+        public string scientificName;
+        public string age;                // GeologicalAge name; the animal activates when this period begins
+        public string description;
+        public int bonusEvolutionPoints;  // granted to the faction's player on activation
+    }
+
+    [Serializable]
+    public class FactionDefinition
+    {
+        public string id;
+        public string displayName;        // default player name; players can type their own
+        public string category;           // "Modern realm" | "Paleocontinent" | "Ancient ocean"
+        public string realm;              // optional realms.json id
+        public string primaryColor;       // hex, e.g. "#2F6DB5"
+        public string secondaryColor;
+        public string description;
+        public FactionPersonality personality; // how its AI plays (Players/AiPlayers)
+        public List<IconicAnimalDefinition> iconicAnimals;
+        public List<RealmAbilityDefinition> abilities; // shown when choosing a realm
+    }
+
+    // One of a realm's special abilities, from its geography and history (factions.json "abilities")
+    [Serializable]
+    public class RealmAbilityDefinition
+    {
+        public string id;   // what the game does with it (World/RealmAbilities)
+        public string name;
+        public string description;
+        public bool early; // works from the first turn, on the seabed
+    }
+
+    // An AI player's temperament, from its faction: each 0..1
+    [Serializable]
+    public class FactionPersonality
+    {
+        public string style = "Balanced"; // Conqueror, Predator, Expansionist, Evolver, Balanced, Cautious, Isolationist, Opportunist
+        public float aggression = 0.5f;   // how readily it attacks: other players, then wild animals
+        public float expansion  = 0.5f;   // how keen it is to reproduce and spread out
+        public float evolution  = 0.5f;   // how much it saves EP for its trees and for evolving
+        public float caution    = 0.5f;   // how much a fight's risk puts it off
+    }
+
+    [Serializable]
+    public class FactionCollection
+    {
+        public List<FactionDefinition> factions;
+    }
+}

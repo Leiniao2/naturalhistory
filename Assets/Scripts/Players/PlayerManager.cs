@@ -1,0 +1,390 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NaturalHistory.Core;
+using NaturalHistory.Data;
+using NaturalHistory.Progression;
+using NaturalHistory.World;
+using UnityEngine;
+
+namespace NaturalHistory.Players
+{
+    // The 1–10 players of the current game. Picks spread-out start cells when the map is generated,
+    // plants each player's habitat center (grove and emblem, PlayerMarker), and activates the
+    // factions' iconic animals as periods begin.
+    // Player 1 is the human; the others are AI seats (they don't act yet).
+    public class PlayerManager : MonoBehaviour
+    {
+        public const int MinPlayers = 1;
+        public const int MaxPlayers = 16; // you and up to 15 competitors, each with their own realm
+        public const int DefaultPlayerCount = 4;
+
+        public static PlayerManager Instance { get; private set; }
+
+        public IReadOnlyList<Player> Players => players;
+        public Player Human => players.FirstOrDefault(p => p.IsHuman);
+
+        public event Action PlayersChanged;  // a new set of players (a new game, a new map, a load): everything that hangs on them starts again
+        public event Action CentersMoved;    // the same players' habitat centers moved (GoAshore): only where they stand changed
+        public event Action<Player, IconicAnimalDefinition> AnimalActivated;
+
+        private readonly List<Player> players = new();
+        private List<PlayerSetup> setups = new();
+        private HexGrid grid;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (FindAnyObjectByType<HexGrid>() == null || FindAnyObjectByType<PlayerManager>() != null) return;
+            new GameObject("PlayerManager").AddComponent<PlayerManager>();
+        }
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+            Instance = this;
+            if (GameDataLoader.Factions == null) GameDataLoader.Initialize();
+            SetSetups(RandomSetup(DefaultPlayerCount, new System.Random()));
+            // The game opened straight into play: before the Devonian it begins on the seabed, so
+            // the map is built in the under view rather than showing the surface first
+            UnderView.Set(GameOptions.StartsUnderSea(GameOptions.StartAge));
+        }
+
+        private void Start()
+        {
+            grid = HexGrid.Instance;
+            if (grid != null)
+            {
+                grid.Generated += OnMapGenerated;
+                grid.TerrainChanged += UnderView.Refresh; // the surface opens in the Silurian
+                if (grid.IsGenerated) OnMapGenerated();
+            }
+            if (TurnManager.Instance != null) TurnManager.Instance.OnTurnBegin += OnTurnBegin;
+            if (AgeManager.Instance != null) AgeManager.Instance.OnAgeTransition += OnAgeTransition;
+        }
+
+        private void OnDestroy()
+        {
+            if (grid != null) grid.Generated -= OnMapGenerated;
+            if (grid != null) grid.TerrainChanged -= UnderView.Refresh;
+            if (TurnManager.Instance != null) TurnManager.Instance.OnTurnBegin -= OnTurnBegin;
+            if (AgeManager.Instance != null) AgeManager.Instance.OnAgeTransition -= OnAgeTransition;
+            if (Instance == this) Instance = null;
+        }
+
+        // ---------- Setup ----------
+
+        // count players on distinct random factions; the first one is human
+        public static List<PlayerSetup> RandomSetup(int count, System.Random rng)
+        {
+            var factions = GameDataLoader.Factions.OrderBy(_ => rng.Next()).ToList();
+            count = Mathf.Clamp(count, MinPlayers, Mathf.Min(MaxPlayers, factions.Count));
+            return factions.Take(count).Select((f, i) => PlayerSetup.For(f, human: i == 0)).ToList();
+        }
+
+        public List<PlayerSetup> CurrentSetups() => players.Select(p => p.ToSetup()).ToList();
+
+        // New game: these players on a fresh map, back to turn 1 and the starting Evolution Points.
+        // The new game's settings (GameOptions.Next: land area, game length, starting period) take
+        // effect first; the clock is set to the starting period before the map is generated, so the
+        // map is made for that period's climate and sea level. Games before the Devonian begin on the
+        // seabed (start hexes in shallow sea, the under view on), later ones on the surface.
+        public void StartNewGame(List<PlayerSetup> newSetups)
+        {
+            var steps = StartNewGameSteps(newSetups, float.PositiveInfinity);
+            while (steps.MoveNext()) { }
+        }
+
+        // The same, giving the frame back now and then while the map is made (the loading screen
+        // runs it as a coroutine)
+        public System.Collections.IEnumerator StartNewGameSteps(List<PlayerSetup> newSetups, float budget = 0.04f)
+        {
+            GameOptions.Current = GameOptions.Next;
+            var ages = AgeManager.Instance;
+            ages?.ReloadAges();
+            int startTurn = ages != null ? ages.FirstTurnOf(GameOptions.StartAge) : 1;
+            SetSetups(newSetups.Select(s => s.ForNewMap()));
+            ProgressionManager.Instance?.Restore(Mathf.RoundToInt(ProgressionManager.Instance.StartingPoints * GameOptions.StartPointShare), // by difficulty
+                                                 Array.Empty<string>(), Array.Empty<string>());
+            TurnManager.Instance?.Restore(startTurn); // the first turn activates the starting period's iconic animals
+            var size = GameOptions.MapSize(GameOptions.Current);
+            if (grid != null) // places everyone
+            {
+                var generate = grid.GenerateSteps(size.x, size.y, UnityEngine.Random.Range(1, int.MaxValue), budget);
+                while (generate.MoveNext()) yield return generate.Current;
+            }
+            UnderView.Set(GameOptions.StartsUnderSea(GameOptions.StartAge));
+            UnderView.Refresh(); // the layer buttons follow the lock before the Silurian
+        }
+
+        private static int GameStartTurn => AgeManager.Instance != null ? AgeManager.Instance.FirstTurnOf(GameOptions.StartAge) : 1;
+
+        // Loading a save: call before the map is regenerated so the saved start cells are used.
+        // Old saves without players keep the current players on new start cells.
+        public void Restore(List<PlayerSetup> saved)
+        {
+            if (saved != null && saved.Count > 0) SetSetups(saved);
+            else SetSetups(setups.Select(s => s.ForNewMap()));
+        }
+
+        private void SetSetups(IEnumerable<PlayerSetup> newSetups)
+        {
+            setups = newSetups.Take(MaxPlayers).Select(s => s.Clone()).ToList();
+            if (setups.Count > 0 && !setups.Any(s => s.human)) setups[0].human = true;
+            players.Clear();
+            for (int i = 0; i < setups.Count; i++) players.Add(new Player(i, setups[i]));
+            PlayersChanged?.Invoke();
+        }
+
+        // ---------- Map ----------
+
+        private void OnMapGenerated()
+        {
+            var starts = ChooseStartCells();
+            for (int i = 0; i < players.Count; i++)
+            {
+                var player = players[i];
+                player.StartCell = starts[i];
+                player.Centers.Clear();
+                if (player.StartCell == null) continue;
+                // the saved centers (none left: none), else the start cell
+                if (setups[i].hasCenters)
+                    for (int k = 0; k + 1 < (setups[i].centers?.Count ?? 0); k += 2)
+                    {
+                        var c = grid.GetCell(setups[i].centers[k], setups[i].centers[k + 1]);
+                        if (c != null && !player.Centers.Contains(c)) player.Centers.Add(c);
+                    }
+                else player.Centers.Add(player.StartCell);
+                bool home = player.Centers.Contains(player.StartCell); // its ball or banner stands only while that center does
+
+                if (player.IsHuman)
+                {
+                    var ball = FindAnyObjectByType<PlayerBall>();
+                    if (ball != null)
+                    {
+                        ball.SetColors(player.Primary, player.Secondary, player.Name);
+                        ball.PlaceAt(player.StartCell);
+                        ball.SetVisible(home);
+                    }
+                }
+                if (home) PlayerMarker.Create(player, player.StartCell); // grove and emblem, the same for you and the AI
+            }
+            PlayersChanged?.Invoke();
+        }
+
+        // Saved start cells where available; the rest spread out as far from each other as possible
+        // (farthest-point sampling over land, seeded by the world seed so it repeats for a map).
+        private HexCell[] ChooseStartCells()
+        {
+            var result = new HexCell[players.Count];
+            if (grid == null || !grid.IsGenerated) return result;
+
+            for (int i = 0; i < setups.Count; i++)
+            {
+                var cell = setups[i].startCol >= 0 ? grid.GetCell(setups[i].startCol, setups[i].startRow) : null;
+                if (cell != null && !cell.IsMountain) result[i] = cell;
+            }
+
+            // Life begins in the sea: before the Devonian everyone starts on shallow seabed.
+            // The whole core (the start and its 6 neighbours) has to be open: all seabed, or all
+            // land, nothing in the way (mountains, solid rock under water, ice). Failing that, the
+            // start alone.
+            bool sea = GameOptions.StartsUnderSea(AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GameOptions.StartAge);
+            // In a sea start, seabed of the open ocean (the largest body of water, not a lake or a
+            // small enclosed sea) with room around: at least MinSeabed shallow seabed tiles joined to
+            // it. Failing that, the open ocean anywhere; failing that, any seabed.
+            var ocean = sea ? LargestWater() : null;
+            var roomy = sea ? RoomySeabed(ocean) : null;
+            List<HexCell> candidates = null;
+            foreach (var allowed in sea ? new Func<HexCell, bool>[] { roomy.Contains, ocean.Contains, _ => true } : new Func<HexCell, bool>[] { _ => true })
+            {
+                candidates = StartCandidates(sea, allowed);
+                if (candidates.Count > 0) break;
+            }
+            if (candidates.Count == 0) // all-water map: any non-mountain cell
+                for (int r = 0; r < grid.Height; r++)
+                for (int q = 0; q < grid.Width; q++)
+                    if (grid.GetCell(q, r) is { IsMountain: false } c) candidates.Add(c);
+
+            var rng = new System.Random(grid.WorldSeed);
+            var chosen = result.Where(c => c != null).ToList();
+            for (int i = 0; i < result.Length; i++)
+            {
+                if (result[i] != null || candidates.Count == 0) continue;
+                HexCell best = null;
+                float bestScore = float.MinValue;
+                foreach (var cell in candidates)
+                {
+                    if (chosen.Contains(cell)) continue;
+                    float score = chosen.Count == 0 ? (float)rng.NextDouble() : chosen.Min(c => WrappedDistance(c, cell)) + (float)rng.NextDouble() * 0.5f;
+                    if (score > bestScore) { bestScore = score; best = cell; }
+                }
+                result[i] = best;
+                if (best != null) chosen.Add(best);
+            }
+            return result;
+        }
+
+        // Start tiles: open (OpenStart) and allowed, best with the whole core open too
+        private List<HexCell> StartCandidates(bool sea, Func<HexCell, bool> allowed)
+        {
+            var candidates = new List<HexCell>();
+            var loose = new List<HexCell>();
+            int margin = Mathf.RoundToInt(grid.Height * 0.12f); // keep away from the polar edges
+            for (int r = margin; r < grid.Height - margin; r++)
+            for (int q = 0; q < grid.Width; q++)
+            {
+                var cell = grid.GetCell(q, r);
+                if (!OpenStart(cell, sea, true) || !allowed(cell)) continue;
+                loose.Add(cell);
+                var around = grid.GetNeighbors(cell);
+                if (around.Count == 6 && around.All(n => OpenStart(n, sea, false))) candidates.Add(cell);
+            }
+            return candidates.Count > 0 ? candidates : loose;
+        }
+
+        private const int MinSeabed = 24; // shallow seabed tiles a sea start should have joined to it
+
+        // Each connected stretch of tiles passing `inside`
+        private List<HashSet<HexCell>> Regions(Func<HexCell, bool> inside)
+        {
+            var regions = new List<HashSet<HexCell>>();
+            var seen = new HashSet<HexCell>();
+            for (int r = 0; r < grid.Height; r++)
+            for (int q = 0; q < grid.Width; q++)
+            {
+                var first = grid.GetCell(q, r);
+                if (first == null || seen.Contains(first) || !inside(first)) continue;
+                var region = new HashSet<HexCell>();
+                var stack = new Stack<HexCell>();
+                stack.Push(first);
+                seen.Add(first);
+                while (stack.Count > 0)
+                {
+                    var c = stack.Pop();
+                    region.Add(c);
+                    foreach (var n in grid.GetNeighbors(c))
+                        if (n != null && !seen.Contains(n) && inside(n)) { seen.Add(n); stack.Push(n); }
+                }
+                regions.Add(region);
+            }
+            return regions;
+        }
+
+        // The world ocean: the largest stretch of connected water
+        private HashSet<HexCell> LargestWater() =>
+            Regions(c => c.IsWater).OrderByDescending(r => r.Count).FirstOrDefault() ?? new HashSet<HexCell>();
+
+        // Shallow seabed of the ocean in stretches of at least MinSeabed tiles
+        private HashSet<HexCell> RoomySeabed(HashSet<HexCell> ocean)
+        {
+            var result = new HashSet<HexCell>();
+            foreach (var region in Regions(c => ocean.Contains(c) && c.Under == UnderKind.Seabed))
+                if (region.Count >= MinSeabed) result.UnionWith(region);
+            return result;
+        }
+
+        // A tile a player's core can include: in a sea start shallow (or, around the start, deep) open
+        // seabed; on land, open ground that isn't ice
+        private static bool OpenStart(HexCell cell, bool sea, bool center)
+        {
+            if (cell?.Terrain == null || cell.IsMountain || UnderView.Blocks(cell.Under)) return false;
+            if (sea) return cell.IsWater && (cell.Under == UnderKind.Seabed || (!center && cell.Under == UnderKind.DeepSeabed));
+            return !cell.IsWater && cell.Terrain.kind != TerrainKind.IceSheet;
+        }
+
+        // Hex distance on the east–west cylinder
+        private int WrappedDistance(HexCell a, HexCell b)
+        {
+            var (col, row) = b.Coordinates.ToOffsetCoordinates();
+            int best = int.MaxValue;
+            for (int shift = -1; shift <= 1; shift++)
+                best = Mathf.Min(best, a.Coordinates.DistanceTo(HexCoordinates.FromOffsetCoordinates(col + shift * grid.Width, row)));
+            return best;
+        }
+
+        // ---------- Iconic animals ----------
+
+        private void OnTurnBegin(int turn)
+        {
+            // Animals of the opening period wake up with the first turn of a game (not when loading)
+            if (turn == GameStartTurn && AgeManager.Instance != null) ActivateAnimals(AgeManager.Instance.CurrentAge);
+        }
+
+        private void OnAgeTransition(GeologicalAge from, GeologicalAge to)
+        {
+            ActivateAnimals(to);
+            if (from < GeologicalAge.Devonian && to >= GeologicalAge.Devonian) GoAshore();
+        }
+
+        // ---------- Going ashore ----------
+
+        // The first turn of the Devonian shows the surface, and every habitat center still in the
+        // sea moves onto a land hex its player already holds: one of their groups stands on it if
+        // possible, else just inside their territory, nearest the old center, its core clear of
+        // the other players' cores. A player holding no land keeps their center.
+        private void GoAshore()
+        {
+            var territory = Territory.TerritoryManager.Instance;
+            if (grid == null || territory == null) { UnderView.Set(MapLayer.Surface); return; }
+            var colonies = SpeciesColonies.Instance;
+            var cores = new Dictionary<Player, HashSet<HexCell>>();
+            foreach (var c in territory.Centers)
+            {
+                if (!cores.TryGetValue(c.Owner, out var set)) cores[c.Owner] = set = new HashSet<HexCell>();
+                set.UnionWith(c.Core.Where(x => x != null));
+            }
+
+            bool moved = false;
+            foreach (var player in players)
+            {
+                var old = player.StartCell;
+                if (old == null || !old.IsWater || !player.Centers.Contains(old)) continue; // (not once it was destroyed)
+                var occupied = new HashSet<HexCell>(colonies != null
+                    ? colonies.Groups.Where(g => g != null && g.Owner?.Index == player.Index && g.Cell != null).Select(g => g.Cell)
+                    : Enumerable.Empty<HexCell>());
+                var others = new HashSet<HexCell>(cores.Where(kv => kv.Key != player).SelectMany(kv => kv.Value));
+
+                HexCell best = null;
+                float bestScore = float.MaxValue;
+                for (int r = 0; r < grid.Height; r++)
+                for (int q = 0; q < grid.Width; q++)
+                {
+                    var cell = grid.GetCell(q, r);
+                    if (territory.OwnerOf(cell)?.Index != player.Index || !OpenStart(cell, false, true) || others.Contains(cell)) continue;
+                    if (grid.GetNeighbors(cell).Any(others.Contains)) continue;
+                    if (territory.CenterWithin(cell, Territory.TerritoryManager.MinCenterGap, except: old) != null) continue; // as far from the other centers as a founded one
+                    float score = WrappedDistance(old, cell) + (occupied.Contains(cell) ? 0f : 100f);
+                    if (score < bestScore) { bestScore = score; best = cell; }
+                }
+                if (best == null) continue;
+
+                player.StartCell = best;
+                player.Centers[player.Centers.IndexOf(old)] = best;
+                cores[player].ExceptWith(grid.GetNeighbors(old).Append(old));
+                cores[player].UnionWith(grid.GetNeighbors(best).Append(best));
+                moved = true;
+                if (player.IsHuman) FindAnyObjectByType<PlayerBall>()?.PlaceAt(best);
+                foreach (var marker in old.GetComponentsInChildren<PlayerMarker>()) Destroy(marker.gameObject); // the grove goes with it
+                PlayerMarker.Create(player, best);
+            }
+            UnderView.Set(MapLayer.Surface);
+            if (moved) CentersMoved?.Invoke(); // TerritoryManager rebuilds the centers and their names (not PlayersChanged: that would start the AI's EP, the species and the fog over)
+        }
+
+        private void ActivateAnimals(GeologicalAge age)
+        {
+            foreach (var player in players)
+            {
+                if (player.Faction == null) continue;
+                foreach (var animal in player.Faction.iconicAnimals)
+                {
+                    if (!Enum.TryParse<GeologicalAge>(animal.age, out var animalAge) || animalAge != age) continue;
+                    if (player.IsHuman) ProgressionManager.Instance?.AddPoints(animal.bonusEvolutionPoints);
+                    Debug.Log($"[Players] {player.Name}: iconic animal {animal.name} ({animal.scientificName}) is now active");
+                    AnimalActivated?.Invoke(player, animal);
+                }
+            }
+        }
+    }
+}
