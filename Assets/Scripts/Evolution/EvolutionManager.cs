@@ -399,11 +399,18 @@ namespace NaturalHistory.Evolution
             return null;
         }
 
-        // ---------- Revive ----------
+        // ---------- Reappear ----------
         //
-        // A species the human player once had and has lost every group of can be brought back: a
-        // group on or near one of their habitat centers, for EP equal to the sum of its combat
-        // stats (attack + defense + HP + moves, as they stand in its period: CombatStats).
+        // The human player can bring a species back (Reappear) when they have none of it now, its
+        // period has begun, and either they once had it, or it is one of the tree's key species
+        // (EvolutionData.KeySpecies: the first of each major group, about fifteen), so a branch the
+        // game has moved past isn't closed to them for good. It comes back as one group on or near one
+        // of their habitat centers, with its own period's numbers (weaker than later animals). A
+        // species once had costs the sum of its combat stats (attack + defense + HP + moves, as they
+        // stand in its period: CombatStats); a key species never had costs ReappearBase EP and
+        // ReappearPerBranch more for each species that comes straight from it, in the period's EP (EpCosts).
+
+        public const int ReappearBase = 24, ReappearPerBranch = 4; // EP in the Ediacaran
 
         private readonly HashSet<string> everOwned = new(); // species the human player has ever had
 
@@ -412,25 +419,47 @@ namespace NaturalHistory.Evolution
             if (copy != null && Human != null && copy.player == Human.Index && !string.IsNullOrEmpty(copy.species)) everOwned.Add(copy.species);
         }
 
-        public int ReviveCost(string speciesId)
+        public bool EverOwned(string speciesId) => speciesId != null && everOwned.Contains(speciesId);
+
+        // Died out before the period the game is in (or before the present day)
+        public static bool IsExtinct(SpeciesDefinition def)
         {
-            var s = CombatStats.Of(GameDataLoader.GetSpecies(speciesId));
-            return s.attack + s.defense + s.hp + s.moves;
+            if (def == null || !Enum.TryParse(def.lastAge, true, out GeologicalAge last)) return false;
+            var ages = AgeManager.Instance;
+            return ages != null && (ages.IsPresentDay || ages.CurrentAge > last);
         }
 
-        // Once had, none left, and its period has come (a species that died out since lives on in your hands)
-        public bool CanRevive(string speciesId) =>
-            !string.IsNullOrEmpty(speciesId) && everOwned.Contains(speciesId) && !HumanOwns(speciesId)
-            && GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def);
+        public int ReappearCost(string speciesId)
+        {
+            if (EverOwned(speciesId))
+            {
+                var s = CombatStats.Of(GameDataLoader.GetSpecies(speciesId));
+                return s.attack + s.defense + s.hp + s.moves;
+            }
+            return EpCosts.Of(ReappearBase + ReappearPerBranch * EvolutionData.From(speciesId).Count());
+        }
 
-        // Where it would come back: on or around one of the human's habitat centers (2 tiles), free and fitting
-        public HexCell ReviveCell(string speciesId)
+        // None of it now, its period has come, and once had or a (playable) key species
+        public bool CanReappear(string speciesId) =>
+            GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
+            && (EverOwned(speciesId) || (EvolutionData.IsKeySpecies(speciesId) && def.playable && SpeciesColonies.CanTravel(def)));
+
+        // Where it would come back: on one of the human's habitat centers, whatever its habitat and
+        // food (the center keeps it: ColonyGroup.CanSettleOnCenter), as long as it can be there at all
+        // (water for swimmers, land for walkers) and nothing of its niche is there; else on a free
+        // tile around one (2 tiles) that suits it and has its food
+        public HexCell ReappearCell(string speciesId)
         {
             var def = GameDataLoader.GetSpecies(speciesId);
             var territory = TerritoryManager.Instance;
             var grid = HexGrid.Instance;
             if (def == null || territory == null || grid == null || Human == null) return null;
-            foreach (var center in territory.Centers.Where(c => c.Owner == Human && c.Cell != null))
+            var centers = territory.Centers.Where(c => c.Owner == Human && c.Cell != null).ToList();
+            foreach (var center in centers)
+                if (ColonyGroup.CanSettleOnCenter(def, center.Cell) && SpeciesColonies.Instance.GroupAt(center.Cell, Niches.Of(def, center.Cell)) == null
+                    && !SpeciesColonies.Instance.HeldByOther(center.Cell, Human))
+                    return center.Cell;
+            foreach (var center in centers)
                 for (int r = 0; r <= 2; r++)
                     foreach (var cell in grid.GetCellsInRange(center.Cell, r))
                         if (cell.Coordinates.DistanceTo(center.Cell.Coordinates) == r && IsFree(def, cell, Human) && FoodWeb.HasFood(def, cell, SpeciesColonies.Instance, null))
@@ -438,14 +467,14 @@ namespace NaturalHistory.Evolution
             return null;
         }
 
-        public bool Revive(string speciesId, out string message)
+        public bool Reappear(string speciesId, out string message)
         {
             message = null;
             var def = GameDataLoader.GetSpecies(speciesId);
-            if (def == null || !CanRevive(speciesId)) { message = Loc.T("Nothing to bring back"); return false; }
-            int cost = ReviveCost(speciesId), ep = PointsFor(null);
+            if (def == null || !CanReappear(speciesId)) { message = Loc.T("Nothing to bring back"); return false; }
+            int cost = ReappearCost(speciesId), ep = PointsFor(null);
             if (ep < cost) { message = Loc.F("Needs {0} EP (you have {1})", cost, ep); return false; }
-            var cell = ReviveCell(speciesId);
+            var cell = ReappearCell(speciesId);
             if (cell == null) { message = Loc.F("No free {0} on or near your habitat centers", HabitatText(def)); return false; }
             var group = SpeciesColonies.Instance.SpawnColony(def, cell, Human, Seed(Human.Index, copies.Count + 7) ^ CurrentTurn);
             if (group == null) { message = Loc.T("Couldn't place it"); return false; }
@@ -453,7 +482,7 @@ namespace NaturalHistory.Evolution
             group.BornTurn = CurrentTurn;
             RegisterFounder(Human, group);
             TerritoryManager.Instance?.Refresh();
-            message = Loc.F("The {0} is back (−{1} EP)", Loc.T(def.commonName), cost);
+            message = Loc.F("The {0} reappears (−{1} EP)", Loc.T(def.commonName), cost);
             Changed?.Invoke();
             return true;
         }
@@ -598,6 +627,7 @@ namespace NaturalHistory.Evolution
             var group = SpeciesColonies.Instance.SpawnColony(def, cell, owner, Seed(copy.player, copies.Count + 1) ^ CurrentTurn);
             if (group == null) { message = Loc.T("Couldn't place the young"); return false; }
             copy.lastBred = CurrentTurn;
+            TreeTasks.Count(copy.group, "reproduce"); // for its species' item tasks
             copy.group.SpendActions(freeBreed ? 0 : 1);
             PayForBirth(copy);
             group.BornTurn = CurrentTurn;

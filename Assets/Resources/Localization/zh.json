@@ -25589,10 +25589,6 @@
    "v": "重生（{0} EP）"
   },
   {
-   "k": "All your groups of it are gone. You can bring one back to a habitat center of yours.",
-   "v": "你的这个物种已全部消失。你可以在自己的栖息地中心让它重生一群。"
-  },
-  {
    "k": "No free tile for it on or near your habitat centers",
    "v": "你的栖息地中心及附近没有适合它的空格"
   },
@@ -25601,12 +25597,8 @@
    "v": "你的栖息地中心及附近没有空闲的{0}"
   },
   {
-   "k": "The {0} is back (−{1} EP)",
-   "v": "{0}重生了（−{1} EP）"
-  },
-  {
    "k": "Nothing to bring back",
-   "v": "没有可以重生的"
+   "v": "没有可以再现的"
   },
   {
    "k": "Couldn't place it",
@@ -25625,8 +25617,8 @@
    "v": "进化"
   },
   {
-   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow brings back a species you have lost. Click a species to see what it can become.",
-   "v": "右边的物种由左边的物种进化而来。你还没有的物种上有一个 DNA 按钮，点它就能把你的一群动物进化成这个物种：可以进化时它会发出金光，条件不够时是灰色的（鼠标指向它可以看到还缺什么）。书本按钮打开这个物种的百科；环形箭头可以让你失去的物种重生。点击一个物种，可以看它能进化成什么。"
+   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree.",
+   "v": "右边的物种由左边的物种进化而来。你还没有的物种上有一个 DNA 按钮，点它就能把你的一群动物进化成这个物种：可以进化时它会发出金光，条件不够时是灰色的（鼠标指向它可以看到还缺什么）。书本按钮打开这个物种的百科；环形箭头可以让物种再现：你失去的物种，或进化树上的关键物种。点击一个物种，可以看它能进化成什么；第一个标签页是完整进化树。"
   },
   {
    "k": "Rest (+{0}% HP)",
@@ -26319,10 +26311,6 @@
   {
    "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
    "v": "在{0}，所有人都从三种始祖原生生物起步，它们分别来自真核生物的三大深层分支。"
-  },
-  {
-   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{0}种在{1}首次出现、最接近生命之树根部的动物。相似的动物只显示一种：若有来自你的生物地理区的，就显示它。同一种动物可以占多个位置。"
   },
   {
    "k": "Found center",
@@ -27955,6 +27943,78 @@
   {
    "k": "can reproduce for {0} EP",
    "v": "可繁殖，需 {0} EP"
+  },
+  {
+   "k": "The whole tree",
+   "v": "完整进化树"
+  },
+  {
+   "k": "The whole tree: {0} species",
+   "v": "完整进化树：{0} 个物种"
+  },
+  {
+   "k": "Zoom out",
+   "v": "缩小"
+  },
+  {
+   "k": "Zoom in",
+   "v": "放大"
+  },
+  {
+   "k": "Fit",
+   "v": "全览"
+  },
+  {
+   "k": "The whole tree on screen",
+   "v": "整棵树放进屏幕"
+  },
+  {
+   "k": "Scroll to your species",
+   "v": "滚动到你的物种"
+  },
+  {
+   "k": "Click a species to open its branch · Ctrl + wheel to zoom",
+   "v": "点击物种打开它的分支 · Ctrl + 滚轮缩放"
+  },
+  {
+   "k": "Can reappear for {0} EP",
+   "v": "可再现（{0} EP）"
+  },
+  {
+   "k": "Died out in the {0}",
+   "v": "灭绝于{0}"
+  },
+  {
+   "k": "Click to open its branch",
+   "v": "点击打开它的分支"
+  },
+  {
+   "k": "Can reappear",
+   "v": "可再现"
+  },
+  {
+   "k": "Reappear",
+   "v": "再现"
+  },
+  {
+   "k": "The {0} reappears (−{1} EP)",
+   "v": "{0}再现了（−{1} EP）"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{0}种在{1}首次出现、位于各自进化分支底部的动物，能只靠栖息地独立生存的排在前面。相似的动物只显示一种：若有来自你的生物地理区的，就显示它。同一种动物可以占多个位置。"
+  },
+  {
+   "k": "You once had it, and all your groups of it are gone.",
+   "v": "你曾拥有过它，而它的种群已全部消失。"
+  },
+  {
+   "k": "A key species of the tree: the first of the {0}.",
+   "v": "进化树上的关键物种：{0}的第一个物种。"
+  },
+  {
+   "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
+   "v": "它会出现在你的一个栖息地中心上，在那里不会挨饿，也不受不适宜地形的伤害；但水生动物仍需在水中，陆生动物仍需在陆地上。"
   }
  ]
 }

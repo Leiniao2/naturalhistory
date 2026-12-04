@@ -54,7 +54,7 @@ namespace NaturalHistory.UI
             bool founders = age <= GeologicalAge.Ediacaran;
             note.text = founders
                 ? Loc.F("In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.", period)
-                : Loc.F("{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.", all.Count, period);
+                : Loc.F("{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.", all.Count, period);
 
             slots.Clear();
             for (int i = 0; i < setup.starters.Count; i++)

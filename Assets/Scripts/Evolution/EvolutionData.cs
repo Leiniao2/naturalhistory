@@ -94,6 +94,72 @@ namespace NaturalHistory.Evolution
             return species != null && species.group != null && groupTags.TryGetValue(species.group, out var tags) ? tags : Animal;
         }
 
+        // The major groups (a phylum, class... ) by the trait tag that marks them (trait_rules.json),
+        // broadest first: a species with a tag its ancestor lacks starts that group. The Evolution
+        // Tree gives each its own card (ZoologyPanel), and a species one starts from is a key species.
+        public static readonly (string tag, string name)[] Clades =
+        {
+            ("Arthropod",     "Phylum Arthropoda"),
+            ("Chelicerate",   "Subphylum Chelicerata"),
+            ("Myriapod",      "Subphylum Myriapoda"),
+            ("Insect",        "Class Insecta"),
+            ("Mollusc",       "Phylum Mollusca"),
+            ("Cephalopod",    "Class Cephalopoda"),
+            ("Chordate",      "Phylum Chordata"),
+            ("Vertebrate",    "Subphylum Vertebrata"),
+            ("Cartilaginous", "Class Chondrichthyes"),
+            ("Bony fish",     "Class Osteichthyes"),
+            ("Amphibian",     "Class Amphibia"),
+            ("Reptile",       "Class Reptilia"),
+            ("Dinosaur",      "Superorder Dinosauria"),
+            ("Bird",          "Class Aves"),
+            ("Mammal",        "Class Mammalia"),
+        };
+
+        // The first major group (index into Clades) `child` belongs to and `parent` doesn't, or -1
+        public static int NewClade(string parent, string child)
+        {
+            var had = TagsOf(GameDataLoader.GetSpecies(parent));
+            var has = TagsOf(GameDataLoader.GetSpecies(child));
+            for (int i = 0; i < Clades.Length; i++)
+                if (has.Contains(Clades[i].tag) && !had.Contains(Clades[i].tag)) return i;
+            return -1;
+        }
+
+        // The key species of the tree: the first species of each major group (Clades), the one
+        // whose descendants make most of the group where several start it. About fifteen in all;
+        // any of them can be brought back once its period has begun (EvolutionManager.Reappear).
+        private static Dictionary<string, int> keys; // species → its group (index into Clades)
+        public static IReadOnlyCollection<string> KeySpecies { get { FindKeys(); return keys.Keys; } }
+        public static bool IsKeySpecies(string id) { FindKeys(); return id != null && keys.ContainsKey(id); }
+
+        // The name of the major group a key species starts ("Class Mammalia"), or null
+        public static string KeyClade(string id) { FindKeys(); return id != null && keys.TryGetValue(id, out var i) ? Clades[i].name : null; }
+
+        private static void FindKeys()
+        {
+            if (keys != null) return;
+            keys = new Dictionary<string, int>();
+            var parent = new Dictionary<string, string>();
+            foreach (var l in Links) parent[l.to] = l.from;
+            int Descendants(string id)
+            {
+                var seen = new HashSet<string>();
+                var todo = new Stack<string>(new[] { id });
+                while (todo.Count > 0)
+                    foreach (var l in From(todo.Pop())) if (seen.Add(l.to)) todo.Push(l.to);
+                return seen.Count;
+            }
+            for (int i = 0; i < Clades.Length; i++)
+            {
+                var tag = Clades[i].tag;
+                var first = GameDataLoader.Species
+                    .Where(d => d != null && TagsOf(d).Contains(tag) && parent.TryGetValue(d.id, out var p) && !TagsOf(GameDataLoader.GetSpecies(p)).Contains(tag))
+                    .OrderByDescending(d => Descendants(d.id)).FirstOrDefault();
+                if (first != null && !keys.ContainsKey(first.id)) keys[first.id] = i;
+            }
+        }
+
         // Whether `species` can ever acquire `node` (isFunction: Function/morphology tree, else Behavior/ethology).
         public static bool CanAcquire(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
         {

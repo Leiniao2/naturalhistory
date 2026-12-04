@@ -21,14 +21,15 @@ namespace NaturalHistory.UI
     // returns to the previous view.
     //
     // Each card has icon buttons in a row on its right (UiIcons), in two slots. The first holds
-    // Revive when a species you have lost every group of can be brought back now, else Evolve on a
+    // Reappear on a species you can bring back (once yours and all lost, or a key species of the
+    // tree: EvolutionManager.Reappear), else Evolve on a
     // species you don't have (into it, along the step from the species before it), lit when it can
     // be done and grey when not, pointing at it listing what the step needs (ticked off for your
     // copies) and grants. The second is the Encyclopedia (its painting and description). Clicking a
     // card starts the tree from it.
     // Opened from the HUD (browse) or from a selected animal's Evolve button: then that copy is the
     // one that evolves. A tab per species of yours along the top starts the tree from that one.
-    public class ZoologyPanel
+    public partial class ZoologyPanel
     {
         private const float ColumnWidth = 480f; // wide enough for long names and the card's buttons
         private const float RowHeight   = 128f;
@@ -44,26 +45,7 @@ namespace NaturalHistory.UI
         private static readonly Color LineUsed    = new(0.45f, 0.75f, 0.45f);
         private static readonly Color LineOther   = new(0.36f, 0.40f, 0.36f);
 
-        // The major groups that get their own tree, by the trait tag that marks them (trait_rules.json),
-        // broadest first: a species with a tag its ancestor lacks starts that group.
-        private static readonly (string tag, string name)[] Clades =
-        {
-            ("Arthropod",     "Phylum Arthropoda"),
-            ("Chelicerate",   "Subphylum Chelicerata"),
-            ("Myriapod",      "Subphylum Myriapoda"),
-            ("Insect",        "Class Insecta"),
-            ("Mollusc",       "Phylum Mollusca"),
-            ("Cephalopod",    "Class Cephalopoda"),
-            ("Chordate",      "Phylum Chordata"),
-            ("Vertebrate",    "Subphylum Vertebrata"),
-            ("Cartilaginous", "Class Chondrichthyes"),
-            ("Bony fish",     "Class Osteichthyes"),
-            ("Amphibian",     "Class Amphibia"),
-            ("Reptile",       "Class Reptilia"),
-            ("Dinosaur",      "Superorder Dinosauria"),
-            ("Bird",          "Class Aves"),
-            ("Mammal",        "Class Mammalia"),
-        };
+        private static (string tag, string name)[] Clades => EvolutionData.Clades; // the major groups that get their own card
 
         // One card of the current view: a species, or a group standing for its founders' trees
         private sealed class Node
@@ -76,16 +58,18 @@ namespace NaturalHistory.UI
             public VisualElement view;
             public Vector2 position;
             public EvolutionLink link;       // the step into it shown on the left (null for the starting species)
-            public Button evolve, revive;
+            public Button evolve, reappear;
         }
 
         private readonly VisualElement overlay, canvas;
+        private readonly ScrollView scroll;
+        private bool full; // the whole tree (ZoologyPanel.Full) rather than a few generations from one species
         private readonly Label subtitle, tip;
         private readonly SpeciesTabs speciesTabs;
         private readonly Button backButton;
         private readonly Dictionary<string, Node> nodes = new();
         private readonly List<(string from, string to, EvolutionLink link)> edges = new();
-        private readonly Stack<(List<string> roots, string clade)> history = new();
+        private readonly Stack<(List<string> roots, string clade, bool full)> history = new();
         private List<string> roots = new();
         private string rootClade; // the group card that was opened, if any (shown in the subtitle)
         private VisualElement lines;
@@ -108,9 +92,12 @@ namespace NaturalHistory.UI
             backButton.clicked += Back;
             root.Q<Button>("zoology-close-button").clicked += Close;
             overlay.schedule.Execute(Pulse).Every(33); // the glow round Evolve buttons that can be used
-            speciesTabs = new SpeciesTabs(root.Q("zoology-species-tabs"));
+            scroll = root.Q<ScrollView>("zoology-scroll");
+            SetUpZoom();
+            speciesTabs = new SpeciesTabs(root.Q("zoology-species-tabs"), "The whole tree");
             speciesTabs.Picked += id =>
             {
+                if (id == SpeciesTabs.Leading) { ShowFull(); return; }
                 Evolution?.Focus(id); // the Functions / Behaviors trees follow
                 context = null;
                 StartFrom(id);
@@ -130,6 +117,7 @@ namespace NaturalHistory.UI
         private void StartFrom(string id)
         {
             selected = id;
+            full = false;
             history.Clear();
             roots = selected != null ? new List<string> { selected } : new List<string>();
             rootClade = null;
@@ -147,8 +135,9 @@ namespace NaturalHistory.UI
         // Start the view from other species (a clicked species, or a group's founders)
         private void Show(List<string> newRoots, string clade)
         {
-            if (newRoots.Count == 0 || (clade == rootClade && newRoots.SequenceEqual(roots))) return;
-            history.Push((roots, rootClade));
+            if (newRoots.Count == 0 || (!full && clade == rootClade && newRoots.SequenceEqual(roots))) return;
+            history.Push((roots, rootClade, full));
+            full = false;
             roots = newRoots;
             rootClade = clade;
             selected = newRoots[0];
@@ -159,7 +148,7 @@ namespace NaturalHistory.UI
         private void Back()
         {
             if (history.Count == 0) return;
-            (roots, rootClade) = history.Pop();
+            (roots, rootClade, full) = history.Pop();
             if (roots.Count > 0) selected = roots[0];
             Build();
             Refresh();
@@ -167,17 +156,7 @@ namespace NaturalHistory.UI
 
         // ---------- Groups ----------
 
-        private static HashSet<string> TagsOf(string id) => new(EvolutionData.TagsOf(GameDataLoader.GetSpecies(id)));
-
-        // The first major group `child` belongs to and `parent` doesn't, or -1
-        private static int NewClade(string parent, string child)
-        {
-            var had = TagsOf(parent);
-            var has = TagsOf(child);
-            for (int i = 0; i < Clades.Length; i++)
-                if (has.Contains(Clades[i].tag) && !had.Contains(Clades[i].tag)) return i;
-            return -1;
-        }
+        private static int NewClade(string parent, string child) => EvolutionData.NewClade(parent, child);
 
         // How many species there are in the trees of these founders (them included)
         private static int CountFrom(IEnumerable<string> founders)
@@ -199,6 +178,9 @@ namespace NaturalHistory.UI
         {
             canvas.Clear();
             backButton.SetEnabled(history.Count > 0);
+            ShowZoom(full);
+            if (full) { BuildFull(); return; }
+            canvas.style.scale = StyleKeyword.Null;
 
             // Laid out with MaxGenerations, then with one fewer each time while the tree is too tall
             // to see without dragging (down to 1: what the starting species become directly)
@@ -429,8 +411,10 @@ namespace NaturalHistory.UI
             var status = context != null
                 ? Loc.F("Evolving one {0}", Loc.T(GameDataLoader.GetSpecies(context.species)?.commonName))
                 : Loc.F(ready == 1 ? "{0} of your species  ·  {1} evolution ready" : "{0} of your species  ·  {1} evolutions ready", owned.Count, ready);
-            subtitle.text = rootClade != null ? $"{Loc.T(Clades[int.Parse(rootClade)].name)}  ·  {status}" : status;
-            speciesTabs.Refresh(roots.Count == 1 ? roots[0] : null);
+            subtitle.text = full ? $"{Loc.F("The whole tree: {0} species", fullNodes.Count)}  ·  {status}"
+                          : rootClade != null ? $"{Loc.T(Clades[int.Parse(rootClade)].name)}  ·  {status}" : status;
+            speciesTabs.Refresh(full ? SpeciesTabs.Leading : roots.Count == 1 ? roots[0] : null);
+            if (full) { RefreshFull(owned); return; }
 
             foreach (var node in nodes.Values)
             {
@@ -442,7 +426,7 @@ namespace NaturalHistory.UI
                 var def = GameDataLoader.GetSpecies(id);
                 // a direct descendant that starts a major group says so
                 int clade = node.ancestor ? -1 : EvolutionData.To(id).Where(l => roots.Contains(l.from)).Select(l => NewClade(l.from, id)).DefaultIfEmpty(-1).Max();
-                var state = Loc.T(owned.Contains(id) ? "Yours" : canBecome ? "Can evolve" : def.firstAge);
+                var state = Loc.T(owned.Contains(id) ? "Yours" : canBecome ? "Can evolve" : Evolution.CanReappear(id) ? "Can reappear" : def.firstAge);
                 node.view.Q<Label>(className: "node-cost").text = clade >= 0 ? $"{state} · {Loc.T(Clades[clade].name)}" : state;
                 RefreshActions(node, owned.Contains(id));
             }
@@ -451,7 +435,7 @@ namespace NaturalHistory.UI
 
         // ---------- The card's actions ----------
 
-        // The icon buttons in a row on the card's right: Evolve or Revive (one slot), Encyclopedia
+        // The icon buttons in a row on the card's right: Evolve or Reappear (one slot), Encyclopedia
         private void AddActions(Node node, VisualElement view)
         {
             var icons = new VisualElement().WithClass("zoology-node-icons");
@@ -466,15 +450,9 @@ namespace NaturalHistory.UI
                 Hint(node.evolve, () => EvolveTip(link));
                 icons.Add(node.evolve);
             }
-            node.revive = Icon(UiIcons.Revive, () =>
-            {
-                if (!ReviveReady(id)) return;
-                Evolution.Revive(id, out var message);
-                if (message != null) Message?.Invoke(message);
-                Refresh();
-            });
-            Hint(node.revive, () => ReviveTip(id));
-            icons.Add(node.revive);
+            node.reappear = Icon(UiIcons.Revive, () => DoReappear(id));
+            Hint(node.reappear, () => ReappearTip(id));
+            icons.Add(node.reappear);
             var book = Icon(UiIcons.Book, () => OpenEncyclopedia?.Invoke(id));
             Hint(book, () => Loc.T("Encyclopedia"));
             icons.Add(book);
@@ -521,15 +499,21 @@ namespace NaturalHistory.UI
             }
         }
 
-        // The first slot: Revive when it can be done now, else Evolve on species you don't have
-        // (lit when it can be done)
+        // The first slot: Reappear on a species that can be brought back (once yours, or a key
+        // species), lit when it can be done now, else Evolve on species you don't have (lit when it can be done)
         private void RefreshActions(Node node, bool owned)
         {
-            bool revive = node.revive != null && ReviveReady(node.species);
-            if (node.revive != null) node.revive.style.display = revive ? DisplayStyle.Flex : DisplayStyle.None;
+            bool reappear = node.reappear != null && Evolution.CanReappear(node.species);
+            if (node.reappear != null)
+            {
+                node.reappear.style.display = reappear ? DisplayStyle.Flex : DisplayStyle.None;
+                bool can = ReappearReady(node.species);
+                node.reappear.EnableInClassList("ready", can);
+                node.reappear.EnableInClassList("locked", !can);
+            }
             if (node.evolve != null)
             {
-                node.evolve.style.display = owned || revive ? DisplayStyle.None : DisplayStyle.Flex;
+                node.evolve.style.display = owned || reappear ? DisplayStyle.None : DisplayStyle.Flex;
                 var copy = CopyFor(node.link);
                 bool can = copy != null && Evolution.CanEvolve(node.link, copy);
                 node.evolve.EnableInClassList("ready", can);
@@ -548,9 +532,6 @@ namespace NaturalHistory.UI
 
         private static int Points => Progression.ProgressionManager.Instance != null ? Progression.ProgressionManager.Instance.EvolutionPoints : 0;
 
-        private bool ReviveReady(string id) =>
-            Evolution.CanRevive(id) && Points >= Evolution.ReviveCost(id) && Evolution.ReviveCell(id) != null;
-
         // What the step needs, ticked off, what it is and what it grants
         private string EvolveTip(EvolutionLink link)
         {
@@ -567,12 +548,29 @@ namespace NaturalHistory.UI
             return string.Join("\n", lines);
         }
 
-        private string ReviveTip(string id)
+        private bool ReappearReady(string id) =>
+            Evolution.CanReappear(id) && Points >= Evolution.ReappearCost(id) && Evolution.ReappearCell(id) != null;
+
+        private void DoReappear(string id)
         {
-            var lines = new List<string> { Loc.T("All your groups of it are gone. You can bring one back to a habitat center of yours.") };
-            int cost = Evolution.ReviveCost(id);
+            if (!ReappearReady(id)) return;
+            Evolution.Reappear(id, out var message);
+            if (message != null) Message?.Invoke(message);
+            Refresh();
+        }
+
+        // Why it can be brought back, what it costs and needs, ticked off
+        private string ReappearTip(string id)
+        {
+            var lines = new List<string> { Loc.T("Reappear") };
+            lines.Add(Evolution.EverOwned(id)
+                ? Loc.T("You once had it, and all your groups of it are gone.")
+                : Loc.F("A key species of the tree: the first of the {0}.", Loc.T(EvolutionData.KeyClade(id) ?? "")));
+            lines.Add(Loc.T("It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land."));
+            lines.Add("");
+            int cost = Evolution.ReappearCost(id);
             lines.Add((Points >= cost ? "✓  " : "✗  ") + Loc.F("Needs {0} EP (you have {1})", cost, Points));
-            if (Evolution.ReviveCell(id) == null) lines.Add("✗  " + Loc.T("No free tile for it on or near your habitat centers"));
+            if (Evolution.ReappearCell(id) == null) lines.Add("✗  " + Loc.T("No free tile for it on or near your habitat centers"));
             return string.Join("\n", lines);
         }
 

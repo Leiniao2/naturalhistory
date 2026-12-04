@@ -25365,20 +25365,12 @@
    "v": "Возродить ({0} EP)"
   },
   {
-   "k": "All your groups of it are gone. You can bring one back to a habitat center of yours.",
-   "v": "Все ваши группы этого вида исчезли. Вы можете вернуть одну в один из ваших центров обитания."
-  },
-  {
    "k": "No free tile for it on or near your habitat centers",
    "v": "Нет свободной клетки для него у ваших центров обитания"
   },
   {
    "k": "No free {0} on or near your habitat centers",
    "v": "Нет свободного места ({0}) у ваших центров обитания"
-  },
-  {
-   "k": "The {0} is back (−{1} EP)",
-   "v": "{0} возвращается (−{1} EP)"
   },
   {
    "k": "Nothing to bring back",
@@ -25401,8 +25393,8 @@
    "v": "Эволюционное древо"
   },
   {
-   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow brings back a species you have lost. Click a species to see what it can become.",
-   "v": "Виды справа происходят от видов слева от них. Кнопка ДНК на виде, которого у вас ещё нет, превращает в него одну из ваших групп: она светится золотом, когда это возможно, и остаётся серой, пока нельзя (наведите на неё, чтобы увидеть, чего не хватает). Книга открывает статью энциклопедии; круговая стрелка возвращает утраченный вид. Нажмите на вид, чтобы увидеть, во что он может превратиться."
+   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree.",
+   "v": "Виды справа происходят от видов слева от них. Кнопка ДНК на виде, которого у вас ещё нет, превращает в него одну из ваших групп: она светится золотом, когда это возможно, и остаётся серой, пока нельзя (наведите на неё, чтобы увидеть, чего не хватает). Книга открывает статью энциклопедии; круговая стрелка возвращает вид: утраченный вами или ключевой вид древа. Нажмите на вид, чтобы увидеть, во что он может превратиться; первая вкладка показывает всё древо."
   },
   {
    "k": "Rest (+{0}% HP)",
@@ -25839,10 +25831,6 @@
   {
    "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
    "v": "В {0} все начинают с трёх простейших-основателей, по одному из каждой глубокой ветви эукариот."
-  },
-  {
-   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "Животных, впервые появившихся в {1} и ближайших к корню древа жизни: {0}. Похожие животные показаны один раз — тем, что из вашего царства, если такое есть. Одно и то же животное может занять несколько мест."
   },
   {
    "k": "Found center",
@@ -27011,6 +26999,78 @@
   {
    "k": "can reproduce for {0} EP",
    "v": "может размножиться за {0} EP"
+  },
+  {
+   "k": "The whole tree",
+   "v": "Всё древо"
+  },
+  {
+   "k": "The whole tree: {0} species",
+   "v": "Всё древо: видов — {0}"
+  },
+  {
+   "k": "Zoom out",
+   "v": "Уменьшить"
+  },
+  {
+   "k": "Zoom in",
+   "v": "Увеличить"
+  },
+  {
+   "k": "Fit",
+   "v": "Целиком"
+  },
+  {
+   "k": "The whole tree on screen",
+   "v": "Всё древо на экране"
+  },
+  {
+   "k": "Scroll to your species",
+   "v": "К вашим видам"
+  },
+  {
+   "k": "Click a species to open its branch · Ctrl + wheel to zoom",
+   "v": "Нажмите на вид, чтобы открыть его ветвь · Ctrl + колесо — масштаб"
+  },
+  {
+   "k": "Can reappear for {0} EP",
+   "v": "Может вернуться ({0} EP)"
+  },
+  {
+   "k": "Died out in the {0}",
+   "v": "Вымер в {0}"
+  },
+  {
+   "k": "Click to open its branch",
+   "v": "Нажмите, чтобы открыть его ветвь"
+  },
+  {
+   "k": "Can reappear",
+   "v": "Может вернуться"
+  },
+  {
+   "k": "Reappear",
+   "v": "Возвращение"
+  },
+  {
+   "k": "The {0} reappears (−{1} EP)",
+   "v": "{0} возвращается из прошлого (−{1} EP)"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "Животных, впервые появившихся в {1} у основания своих ветвей древа: {0}; сначала те, кто может жить одной своей средой обитания. Похожие животные показаны один раз — тем, что из вашего царства, если такое есть. Одно и то же животное может занять несколько мест."
+  },
+  {
+   "k": "You once had it, and all your groups of it are gone.",
+   "v": "Когда-то он был у вас, но все ваши его группы исчезли."
+  },
+  {
+   "k": "A key species of the tree: the first of the {0}.",
+   "v": "Ключевой вид древа: первый из таксона «{0}»."
+  },
+  {
+   "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
+   "v": "Он появится в одном из ваших центров обитания: там он не голодает и не страдает от неподходящей местности, но водным животным всё равно нужна вода, а наземным — суша."
   }
  ]
 }

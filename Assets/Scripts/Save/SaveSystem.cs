@@ -48,7 +48,7 @@ namespace NaturalHistory.Save
         public List<WildSave> wild = new();     // wild groups born during the game (WildBirths)
         public List<string> evolved = new();    // "player:from>to" links each player has used (older saves: "from>to", the human's)
         public string focusSpecies;
-        public List<string> everOwned;          // species the human player has ever had (EvolutionManager: Revive); null in older saves
+        public List<string> everOwned;          // species the human player has ever had (EvolutionManager: Reappear); null in older saves
         public List<int> aiPoints;
         public List<string> discoveries;        // grounds, plants and animals the human player has discovered (Progression/Discoveries); null in older saves              // each AI player's EP, by player index (Players/AiPlayers); null in older saves
         public string explored;                 // tiles the human player has explored, a bit per tile (FogOfWar); null in older saves

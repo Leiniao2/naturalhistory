@@ -2928,3 +2928,77 @@
     font-size: 19px;
     -unity-text-align: middle-left;
 }
+
+/* ---------- The Evolution Tree's whole-tree tab (ZoologyPanel.Full) ----------
+   Every species as a small chip (ZoologyPanel.FullWidth / FullHeight), its left edge coloured by
+   the period it first appears in (set in code); the zoom buttons float at the top right. */
+
+.species-tab-leading .species-tab-portrait {
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(195, 232, 140);
+    border-width: 0;
+}
+
+.zoology-mini {
+    position: absolute;
+    width: 204px;
+    height: 24px;
+    padding: 0 6px;
+    justify-content: center;
+    background-color: rgb(36, 52, 40);
+    border-width: 1px;
+    border-left-width: 5px;
+    border-color: rgb(70, 106, 78);
+    border-radius: 4px;
+}
+
+.zoology-mini:hover {
+    border-top-color: rgb(230, 245, 220);
+    border-right-color: rgb(230, 245, 220);
+    border-bottom-color: rgb(230, 245, 220);
+    background-color: rgb(50, 72, 54);
+}
+
+.zoology-mini-name {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-left;
+    font-size: 14px;
+    color: rgb(215, 225, 205);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.zoology-mini.key .zoology-mini-name { -unity-font-style: bold; color: rgb(240, 245, 230); }
+.zoology-mini.owned { background-color: rgb(46, 110, 60); border-top-color: rgb(125, 205, 125); border-right-color: rgb(125, 205, 125); border-bottom-color: rgb(125, 205, 125); }
+.zoology-mini.ready { background-color: rgb(96, 84, 34); border-top-color: rgb(240, 200, 90); border-right-color: rgb(240, 200, 90); border-bottom-color: rgb(240, 200, 90); }
+.zoology-mini.extinct { opacity: 0.45; }
+.zoology-mini.reappear { border-top-color: rgb(140, 200, 245); border-right-color: rgb(140, 200, 245); border-bottom-color: rgb(140, 200, 245); border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; }
+
+.zoology-zoom {
+    position: absolute;
+    top: 8px;
+    right: 22px;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    background-color: rgba(12, 18, 14, 0.9);
+    border-width: 1px;
+    border-color: rgba(190, 154, 88, 0.6);
+    border-radius: 6px;
+}
+
+.zoology-zoom-button {
+    min-width: 36px;
+    height: 32px;
+    margin: 0 4px 0 0;
+    padding: 0 10px;
+    font-size: 16px;
+}
+
+.zoology-zoom-hint {
+    margin: 0 6px;
+    font-size: 13px;
+    color: rgb(190, 200, 180);
+}

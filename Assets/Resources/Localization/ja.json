@@ -25365,20 +25365,12 @@
    "v": "復活（{0} EP）"
   },
   {
-   "k": "All your groups of it are gone. You can bring one back to a habitat center of yours.",
-   "v": "この種のあなたの群れはすべて失われた。生息地の中心に1つ呼び戻せる。"
-  },
-  {
    "k": "No free tile for it on or near your habitat centers",
    "v": "生息地の中心やその近くに空いているマスがない"
   },
   {
    "k": "No free {0} on or near your habitat centers",
    "v": "生息地の中心やその近くに空いている{0}がない"
-  },
-  {
-   "k": "The {0} is back (−{1} EP)",
-   "v": "{0}が復活した（−{1} EP）"
   },
   {
    "k": "Nothing to bring back",
@@ -25401,8 +25393,8 @@
    "v": "進化系統樹"
   },
   {
-   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow brings back a species you have lost. Click a species to see what it can become.",
-   "v": "右側の種は、その左側の種から進化します。まだ持っていない種には DNA ボタンがあり、あなたの群れをその種へ進化させます。進化できるときは金色に光り、条件がそろうまでは灰色です（ポインターを合わせると足りないものが分かります）。本のボタンは図鑑を開き、円形の矢印は失った種を復活させます。種をクリックすると、その種が何に進化できるかが分かります。"
+   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree.",
+   "v": "右側の種は、その左側の種から進化します。まだ持っていない種には DNA ボタンがあり、あなたの群れをその種へ進化させます。進化できるときは金色に光り、条件がそろうまでは灰色です（ポインターを合わせると足りないものが分かります）。本のボタンは図鑑を開き、円形の矢印は種を再現させます：失った種か、系統樹の鍵となる種です。種をクリックすると、その種が何に進化できるかが分かります。最初のタブは系統樹全体です。"
   },
   {
    "k": "Rest (+{0}% HP)",
@@ -26195,10 +26187,6 @@
   {
    "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
    "v": "{0}では、全員が真核生物の深い枝それぞれから一つずつ、三種の始祖原生生物で始めます。"
-  },
-  {
-   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{1}に初めて現れ、生命の樹の根元に最も近い動物が{0}種。似た動物は一つにまとめ、あなたの生物地理区のものがあればそれを表示します。同じ動物を複数の枠に選べます。"
   },
   {
    "k": "Found center",
@@ -27367,6 +27355,78 @@
   {
    "k": "can reproduce for {0} EP",
    "v": "繁殖できる（{0} EP）"
+  },
+  {
+   "k": "The whole tree",
+   "v": "系統樹全体"
+  },
+  {
+   "k": "The whole tree: {0} species",
+   "v": "系統樹全体：{0} 種"
+  },
+  {
+   "k": "Zoom out",
+   "v": "縮小"
+  },
+  {
+   "k": "Zoom in",
+   "v": "拡大"
+  },
+  {
+   "k": "Fit",
+   "v": "全体表示"
+  },
+  {
+   "k": "The whole tree on screen",
+   "v": "樹全体を画面に収める"
+  },
+  {
+   "k": "Scroll to your species",
+   "v": "あなたの種へ移動"
+  },
+  {
+   "k": "Click a species to open its branch · Ctrl + wheel to zoom",
+   "v": "種をクリックでその系統を開く · Ctrl + ホイールで拡大縮小"
+  },
+  {
+   "k": "Can reappear for {0} EP",
+   "v": "再現できる（{0} EP）"
+  },
+  {
+   "k": "Died out in the {0}",
+   "v": "{0}に絶滅"
+  },
+  {
+   "k": "Click to open its branch",
+   "v": "クリックでその系統を開く"
+  },
+  {
+   "k": "Can reappear",
+   "v": "再現可能"
+  },
+  {
+   "k": "Reappear",
+   "v": "再現"
+  },
+  {
+   "k": "The {0} reappears (−{1} EP)",
+   "v": "{0}が再現した（−{1} EP）"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{1}に初めて現れ、それぞれの系統の根元にいる動物が{0}種。生息地だけで生きていけるものを先に並べます。似た動物は一つにまとめ、あなたの生物地理区のものがあればそれを表示します。同じ動物を複数の枠に選べます。"
+  },
+  {
+   "k": "You once had it, and all your groups of it are gone.",
+   "v": "かつてあなたが持っていた種で、その群れはすべて失われました。"
+  },
+  {
+   "k": "A key species of the tree: the first of the {0}.",
+   "v": "系統樹の鍵となる種：{0}の最初の種。"
+  },
+  {
+   "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
+   "v": "あなたの生息地の中心のどれかに現れます。そこでは飢えず、合わない地形の害も受けません。ただし水生の動物は水の上、陸生の動物は陸の上が必要です。"
   }
  ]
 }

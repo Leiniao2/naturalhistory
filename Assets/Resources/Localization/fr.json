@@ -25365,20 +25365,12 @@
    "v": "Faire revivre ({0} EP)"
   },
   {
-   "k": "All your groups of it are gone. You can bring one back to a habitat center of yours.",
-   "v": "Tous vos groupes de cette espèce ont disparu. Vous pouvez en faire revenir un à l'un de vos centres d'habitat."
-  },
-  {
    "k": "No free tile for it on or near your habitat centers",
    "v": "Aucune case libre pour elle sur ou près de vos centres d'habitat"
   },
   {
    "k": "No free {0} on or near your habitat centers",
    "v": "Aucun {0} libre sur ou près de vos centres d'habitat"
-  },
-  {
-   "k": "The {0} is back (−{1} EP)",
-   "v": "{0} est de retour (−{1} EP)"
   },
   {
    "k": "Nothing to bring back",
@@ -25401,8 +25393,8 @@
    "v": "L'arbre de l'évolution"
   },
   {
-   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow brings back a species you have lost. Click a species to see what it can become.",
-   "v": "Les espèces de droite descendent de celles de gauche. Le bouton ADN d'une espèce que vous n'avez pas encore fait évoluer l'un de vos groupes vers elle : il brille en or quand c'est possible et reste gris tant que ça ne l'est pas (survolez-le pour voir ce qui manque). Le livre ouvre la fiche encyclopédique de l'espèce ; la flèche circulaire fait revenir une espèce perdue. Cliquez sur une espèce pour voir ce qu'elle peut devenir."
+   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree.",
+   "v": "Les espèces de droite descendent de celles de gauche. Le bouton ADN d'une espèce que vous n'avez pas encore fait évoluer l'un de vos groupes vers elle : il brille en or quand c'est possible et reste gris tant que ça ne l'est pas (survolez-le pour voir ce qui manque). Le livre ouvre la fiche encyclopédique de l'espèce ; la flèche circulaire fait réapparaître une espèce : une que vous avez perdue, ou une espèce clé de l'arbre. Cliquez sur une espèce pour voir ce qu'elle peut devenir ; le premier onglet montre l'arbre entier."
   },
   {
    "k": "Rest (+{0}% HP)",
@@ -25839,10 +25831,6 @@
   {
    "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
    "v": "À l'{0}, tout le monde commence avec les trois protistes fondateurs, un de chaque grande branche des eucaryotes."
-  },
-  {
-   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{0} animaux apparus au {1}, les plus proches de la racine de l'arbre du vivant. Les animaux semblables ne sont proposés qu'une fois, sous la forme de celui de votre royaume s'il y en a un. Un même animal peut occuper plusieurs emplacements."
   },
   {
    "k": "Found center",
@@ -27011,6 +26999,78 @@
   {
    "k": "can reproduce for {0} EP",
    "v": "peut se reproduire pour {0} EP"
+  },
+  {
+   "k": "The whole tree",
+   "v": "L'arbre entier"
+  },
+  {
+   "k": "The whole tree: {0} species",
+   "v": "L'arbre entier : {0} espèces"
+  },
+  {
+   "k": "Zoom out",
+   "v": "Dézoomer"
+  },
+  {
+   "k": "Zoom in",
+   "v": "Zoomer"
+  },
+  {
+   "k": "Fit",
+   "v": "Ajuster"
+  },
+  {
+   "k": "The whole tree on screen",
+   "v": "Tout l'arbre à l'écran"
+  },
+  {
+   "k": "Scroll to your species",
+   "v": "Aller à vos espèces"
+  },
+  {
+   "k": "Click a species to open its branch · Ctrl + wheel to zoom",
+   "v": "Cliquez sur une espèce pour ouvrir sa branche · Ctrl + molette pour zoomer"
+  },
+  {
+   "k": "Can reappear for {0} EP",
+   "v": "Peut réapparaître ({0} EP)"
+  },
+  {
+   "k": "Died out in the {0}",
+   "v": "Éteinte au {0}"
+  },
+  {
+   "k": "Click to open its branch",
+   "v": "Cliquez pour ouvrir sa branche"
+  },
+  {
+   "k": "Can reappear",
+   "v": "Peut réapparaître"
+  },
+  {
+   "k": "Reappear",
+   "v": "Réapparaître"
+  },
+  {
+   "k": "The {0} reappears (−{1} EP)",
+   "v": "{0} réapparaît (−{1} EP)"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{0} animaux apparus au {1}, à la base de leurs branches de l'arbre, d'abord ceux qui peuvent vivre de leur seul habitat. Les animaux semblables ne sont proposés qu'une fois, sous la forme de celui de votre royaume s'il y en a un. Un même animal peut occuper plusieurs emplacements."
+  },
+  {
+   "k": "You once had it, and all your groups of it are gone.",
+   "v": "Vous l'avez déjà eue, et tous vos groupes ont disparu."
+  },
+  {
+   "k": "A key species of the tree: the first of the {0}.",
+   "v": "Une espèce clé de l'arbre : la première des {0}."
+  },
+  {
+   "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
+   "v": "Elle apparaît sur l'un de vos centres d'habitat, qui la nourrit et la protège d'un terrain inadapté ; les nageurs ont tout de même besoin d'eau et les marcheurs de terre ferme."
   }
  ]
 }

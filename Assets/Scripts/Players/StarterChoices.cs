@@ -12,27 +12,43 @@ namespace NaturalHistory.Players
     // Game screen. In the Ediacaran they are the three founding protists (TerritoryManager.Starters).
     // From the Cambrian on, the options are the playable animals that first appear in the starting
     // period and are as near the root of the evolution tree as the period allows: none of their
-    // ancestors that also first appears in it could be played. So later periods, with more new
-    // animals, offer more. Similar animals (the same group, such as the Cretaceous theropods) are
-    // offered once, as the one from the player's realm (species_regions.json) if there is one,
-    // otherwise the one with the most of the tree still ahead of it.
+    // ancestors that also first appears in it could be played. Similar animals (the same group,
+    // such as the Cretaceous theropods) are offered once, as the one from the player's realm
+    // (species_regions.json) if there is one, otherwise the one with the most of the tree still
+    // ahead of it. Of those, at most MaxOptions are offered: first the ones that can feed
+    // themselves off their habitat (SelfSufficient: grazers, filter feeders, detritivores,
+    // omnivores; not hunters, scavengers or parasites, which need other animals near them) that
+    // branch on into others, then hunters that do, then dead ends; each lot those with the most of
+    // the tree ahead of them first, the ones nearest the base of their branch.
     public static class StarterChoices
     {
         public const int Count = 3;
+        public const int MaxOptions = 6;
 
-        // The options for a game starting in `age` for a player of `faction`, the most branching first
+        // The order the options come in: those that live off their habitat and branch on into
+        // others, then other animals that branch on (hunters), then dead ends
+        private static int Tier(SpeciesDefinition d) =>
+            !EvolutionData.From(d.id).Any() ? (SelfSufficient(d) ? 2 : 3) : SelfSufficient(d) ? 0 : 1;
+
+        // Lives off its habitat alone (FoodWeb.SourceOf: foragers, and omnivores that can)
+        public static bool SelfSufficient(SpeciesDefinition d) =>
+            d != null && FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Forage or FoodWeb.FoodSource.ForageOrPrey;
+
+        // The options for a game starting in `age` for a player of `faction`: those that feed
+        // themselves first, then the most branching
         public static List<SpeciesDefinition> Options(GeologicalAge age, string faction)
         {
             if (age <= GeologicalAge.Ediacaran)
                 return Territory.TerritoryManager.Starters.Select(GameDataLoader.GetSpecies).Where(d => d != null).ToList();
             return Roots(age)
                 .GroupBy(d => d.group)
-                .Select(g => g.OrderByDescending(d => FromRealm(d, faction)).ThenByDescending(Weight).First())
-                .OrderByDescending(Weight).ThenBy(d => d.commonName)
+                .Select(g => g.OrderByDescending(d => FromRealm(d, faction)).ThenByDescending(SelfSufficient).ThenByDescending(Weight).First())
+                .OrderBy(Tier).ThenByDescending(Weight).ThenBy(d => d.commonName)
+                .Take(MaxOptions)
                 .ToList();
         }
 
-        // What the screen suggests: the three options with the most of the tree ahead of them
+        // What the screen suggests: the first three options
         public static List<string> Defaults(GeologicalAge age, string faction)
         {
             var options = Options(age, faction);

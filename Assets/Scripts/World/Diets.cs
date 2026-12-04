@@ -13,9 +13,10 @@ namespace NaturalHistory.World
     {
         public const float StarveLoss = 0.25f; // of the maximum HP, per turn without food
 
+        // (never on its own player's habitat center, which keeps whoever stands on it fed)
         public static bool Starving(ColonyGroup g) =>
             g != null && g.Definition != null && g.Cell != null && SpeciesColonies.Instance != null
-            && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g);
+            && !g.OnOwnCenter && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g);
 
         // max: how many names a list shows before "and N more" (the Encyclopedia shows them all)
         public static string Describe(SpeciesDefinition def, int max = 6)

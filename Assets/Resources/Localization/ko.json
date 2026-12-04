@@ -25365,20 +25365,12 @@
    "v": "부활 ({0} EP)"
   },
   {
-   "k": "All your groups of it are gone. You can bring one back to a habitat center of yours.",
-   "v": "이 종의 무리가 모두 사라졌습니다. 서식지 중심에 한 무리를 되살릴 수 있습니다."
-  },
-  {
    "k": "No free tile for it on or near your habitat centers",
    "v": "서식지 중심이나 그 근처에 빈 칸이 없습니다"
   },
   {
    "k": "No free {0} on or near your habitat centers",
    "v": "서식지 중심이나 그 근처에 빈 {0}이(가) 없습니다"
-  },
-  {
-   "k": "The {0} is back (−{1} EP)",
-   "v": "{0}이(가) 부활했습니다 (−{1} EP)"
   },
   {
    "k": "Nothing to bring back",
@@ -25401,8 +25393,8 @@
    "v": "진화 계통수"
   },
   {
-   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow brings back a species you have lost. Click a species to see what it can become.",
-   "v": "오른쪽의 종은 왼쪽의 종에서 진화합니다. 아직 갖지 않은 종에는 DNA 버튼이 있어, 당신의 무리를 그 종으로 진화시킵니다. 진화할 수 있으면 금빛으로 빛나고, 조건이 될 때까지는 회색입니다(포인터를 올리면 무엇이 부족한지 보입니다). 책 버튼은 백과를 열고, 원형 화살표는 잃어버린 종을 되살립니다. 종을 클릭하면 그 종이 무엇으로 진화할 수 있는지 볼 수 있습니다."
+   "k": "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree.",
+   "v": "오른쪽의 종은 왼쪽의 종에서 진화합니다. 아직 갖지 않은 종에는 DNA 버튼이 있어, 당신의 무리를 그 종으로 진화시킵니다. 진화할 수 있으면 금빛으로 빛나고, 조건이 될 때까지는 회색입니다(포인터를 올리면 무엇이 부족한지 보입니다). 책 버튼은 백과를 열고, 원형 화살표는 종을 재현합니다: 잃어버린 종이나 진화 계통수의 핵심 종입니다. 종을 클릭하면 그 종이 무엇으로 진화할 수 있는지 볼 수 있으며, 첫 탭은 전체 계통수입니다."
   },
   {
    "k": "Rest (+{0}% HP)",
@@ -26195,10 +26187,6 @@
   {
    "k": "In the {0} everyone begins with the three founding protists, one from each deep branch of the eukaryotes.",
    "v": "{0}에는 모두가 진핵생물의 깊은 가지마다 하나씩, 세 가지 시조 원생생물로 시작합니다."
-  },
-  {
-   "k": "{0} animals that first appear in the {1}, the nearest to the root of the tree of life. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{1}에 처음 나타나 생명의 나무 뿌리에 가장 가까운 동물 {0}종입니다. 비슷한 동물은 한 번만 보이며, 나의 생물지리구 출신이 있으면 그것을 보여 줍니다. 같은 동물을 여러 칸에 넣을 수 있습니다."
   },
   {
    "k": "Found center",
@@ -27367,6 +27355,78 @@
   {
    "k": "can reproduce for {0} EP",
    "v": "번식 가능 ({0} EP)"
+  },
+  {
+   "k": "The whole tree",
+   "v": "전체 진화 계통수"
+  },
+  {
+   "k": "The whole tree: {0} species",
+   "v": "전체 진화 계통수: {0}종"
+  },
+  {
+   "k": "Zoom out",
+   "v": "축소"
+  },
+  {
+   "k": "Zoom in",
+   "v": "확대"
+  },
+  {
+   "k": "Fit",
+   "v": "전체 보기"
+  },
+  {
+   "k": "The whole tree on screen",
+   "v": "계통수 전체를 화면에 맞추기"
+  },
+  {
+   "k": "Scroll to your species",
+   "v": "내 종으로 이동"
+  },
+  {
+   "k": "Click a species to open its branch · Ctrl + wheel to zoom",
+   "v": "종을 클릭하면 그 가지가 열립니다 · Ctrl + 휠로 확대/축소"
+  },
+  {
+   "k": "Can reappear for {0} EP",
+   "v": "재현 가능 ({0} EP)"
+  },
+  {
+   "k": "Died out in the {0}",
+   "v": "{0}에 멸종"
+  },
+  {
+   "k": "Click to open its branch",
+   "v": "클릭하면 그 가지가 열립니다"
+  },
+  {
+   "k": "Can reappear",
+   "v": "재현 가능"
+  },
+  {
+   "k": "Reappear",
+   "v": "재현"
+  },
+  {
+   "k": "The {0} reappears (−{1} EP)",
+   "v": "{0}이(가) 재현되었습니다 (−{1} EP)"
+  },
+  {
+   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{1}에 처음 나타나 각자 가지의 밑동에 있는 동물 {0}종입니다. 서식지만으로 살아갈 수 있는 동물이 먼저 나옵니다. 비슷한 동물은 한 번만 보이며, 나의 생물지리구 출신이 있으면 그것을 보여 줍니다. 같은 동물을 여러 칸에 넣을 수 있습니다."
+  },
+  {
+   "k": "You once had it, and all your groups of it are gone.",
+   "v": "한때 가졌던 종이며, 그 무리는 모두 사라졌습니다."
+  },
+  {
+   "k": "A key species of the tree: the first of the {0}.",
+   "v": "진화 계통수의 핵심 종: {0}의 첫 종."
+  },
+  {
+   "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
+   "v": "나의 서식지 중심 중 한 곳에 나타납니다. 그곳에서는 굶지 않고 맞지 않는 지형의 피해도 받지 않습니다. 다만 수생 동물은 물, 육상 동물은 땅이 필요합니다."
   }
  ]
 }

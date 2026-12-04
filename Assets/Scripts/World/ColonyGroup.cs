@@ -244,6 +244,16 @@ namespace NaturalHistory.World
             return style == ColonyStyle.Fixed ? UnderView.FitsBelow(def, cell) : CanEnter(def, style, cell);
         }
 
+        // Whether an animal can stand on a habitat center tile whatever its habitat: the center keeps
+        // it fed and spares it the ground's harm (Diets.Starving, TerrainStress), but a swimmer still
+        // needs water and a walker land (CanEnter: how it moves, the seabed, mountains)
+        public static bool CanSettleOnCenter(SpeciesDefinition def, HexCell cell)
+        {
+            if (def == null || cell == null) return false;
+            if (!System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style)) style = ColonyStyle.Drift;
+            return style == ColonyStyle.Fixed ? UnderView.FitsBelow(def, cell) : CanEnter(def, style, cell);
+        }
+
         // Somewhere the group can settle: it can get there and finds food there or next door (see FoodWeb).
         public bool CanLiveAt(HexCell cell) =>
             CanEnter(cell) && FoodWeb.HasFood(Definition, cell, SpeciesColonies.Instance, this);
