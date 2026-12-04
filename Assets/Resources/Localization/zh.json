@@ -27343,6 +27343,614 @@
   {
    "k": "Your {0} wrecked a {1}",
    "v": "你的{0}破坏了{1}"
+  },
+  {
+   "k": "Ink jet",
+   "v": "喷墨逃逸"
+  },
+  {
+   "k": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
+   "v": "喷出一团墨汁并急速逃离：本回合多移动一次，且所在格直到下回合结束都会被墨汁遮蔽（任何动物都无法看清或攻击它）。"
+  },
+  {
+   "k": "Electric discharge",
+   "v": "放电"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "向周围水中释放强电流：所在格及其所在层相邻格上的每个外来动物损失六分之一生命值并被击晕（下回合无法行动）。不会致死。"
+  },
+  {
+   "k": "Noxious spray",
+   "v": "刺激喷雾"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
+   "v": "向相邻的一只动物喷射灼人的化学物质：目标损失十分之一生命值，并失去下回合行动。不会致死。"
+  },
+  {
+   "k": "Tail slap",
+   "v": "拍尾"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "像虎鲸拍晕鲱鱼那样用尾巴拍击水面：相邻的动物损失八分之一生命值并被击晕（下回合无法行动）。不会致死。"
+  },
+  {
+   "k": "Threat display",
+   "v": "威吓"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed, dealing 30% less damage until the end of the next turn.",
+   "v": "咆哮、长鸣或捶胸：体型不大于它的相邻外来动物会被震慑，直到下回合结束前造成的伤害减少30%。"
+  },
+  {
+   "k": "Light burst",
+   "v": "闪光"
+  },
+  {
+   "k": "Lights up in a blinding burst of bioluminescence: foreign animals next to it are startled, dealing 30% less damage until the end of the next turn.",
+   "v": "骤然发出耀眼的生物荧光：相邻的外来动物受到惊吓，直到下回合结束前造成的伤害减少30%。"
+  },
+  {
+   "k": "Puff up",
+   "v": "鼓胀"
+  },
+  {
+   "k": "Gulps air and swells to twice its size: until the end of the next turn it takes 40% less damage and can't be swallowed whole.",
+   "v": "吞入空气，身体胀大一倍：直到下回合结束，受到的伤害减少40%，且不会被整个吞下。"
+  },
+  {
+   "k": "Play dead",
+   "v": "装死"
+  },
+  {
+   "k": "Drops on its back and lies still: until the end of the next turn predators lose interest and don't attack it. It ends its turn.",
+   "v": "仰面躺倒一动不动：直到下回合结束，掠食者会失去兴趣，不会攻击它。使用后结束其回合。"
+  },
+  {
+   "k": "Alarm call",
+   "v": "警报"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
+   "v": "发出警报：2格内的己方动物直到下回合结束都不会被伏击，且受到的伤害减少15%。"
+  },
+  {
+   "k": "Death roll",
+   "v": "死亡翻滚"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
+   "v": "攻击相邻的一只动物，咬住后翻滚：伤害提高50%，不会遭到反击，幸存者会被缠住（下回合无法行动）。算作本回合的攻击。"
+  },
+  {
+   "k": "Change colour",
+   "v": "变色"
+  },
+  {
+   "k": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
+   "v": "改变体色融入环境而消失：直到下回合结束，在它移动或攻击之前，任何动物都无法攻击或发现它。声呐探测可以找到它。"
+  },
+  {
+   "k": "Sonar ping",
+   "v": "声呐探测"
+  },
+  {
+   "k": "Sends out a burst of clicks: it sees 2 tiles further this turn, and camouflaged animals within 3 tiles are found.",
+   "v": "发出一串咔嗒声：本回合视野增加2格，并找出3格内伪装的动物。"
+  },
+  {
+   "k": "Stampede",
+   "v": "狂奔践踏"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) lose an eighth of their HP.",
+   "v": "沿直线狂奔，一次行动最多前进2格：经过的格子上及其相邻格（同一层）的外来动物损失八分之一生命值。"
+  },
+  {
+   "k": "Tail sweep",
+   "v": "横扫尾击"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes 60% of a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "将棍状或带刺的尾巴抡转一圈：每个相邻的外来动物受到普通攻击60%的伤害，且不会反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Howl",
+   "v": "嚎叫"
+  },
+  {
+   "k": "Howls to call the pack: the other animals of its side within 3 tiles get one more move this turn.",
+   "v": "嚎叫召唤同伴：3格内的其他己方动物本回合多移动一次。"
+  },
+  {
+   "k": "Stoop",
+   "v": "俯冲"
+  },
+  {
+   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "收拢双翼从空中扑向2格内的一只动物：造成普通攻击1.5倍的伤害，且不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Lunge feed",
+   "v": "突进摄食"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there a twentieth of its size or less is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "张大嘴冲过相邻的鱼群：那里所有体型不超过它二十分之一的外来动物都会被吞下，它回复其生命值的一半。算作本回合的攻击。"
+  },
+  {
+   "k": "Leap",
+   "v": "跃出"
+  },
+  {
+   "k": "Bursts out of the water and glides or porpoises up to 2 tiles in a straight line for one action, and the next attack on it before the end of the next turn misses.",
+   "v": "冲出水面，沿直线滑翔或跃进最多2格，消耗一次行动；直到下回合结束前，下一次对它的攻击会落空。"
+  },
+  {
+   "k": "Kick",
+   "v": "踢击"
+  },
+  {
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
+   "v": "向相邻的一只动物猛踢一脚：造成一次普通攻击，不会遭到反击，若有空间还会将其击退一格。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Reflex bleeding",
+   "v": "反射性出血"
+  },
+  {
+   "k": "Oozes bitter, toxic blood from its knees: the next animal to attack it before the end of the next turn is poisoned.",
+   "v": "从膝部渗出苦涩有毒的血液：直到下回合结束前，下一个攻击它的动物会中毒。"
+  },
+  {
+   "k": "Lets out a thread of silk and floats off on the wind, up to 3 tiles in a straight line for one action.",
+   "v": "吐出一缕丝线，随风飘走，一次行动沿直线最多飘行3格。"
+  },
+  {
+   "k": "Glow lure",
+   "v": "荧光诱捕"
+  },
+  {
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
+   "v": "点亮垂下的丝线：相邻的飞行动物会被吸引并被困住（下回合无法行动）。"
+  },
+  {
+   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
+   "v": "在泥中打滚：立即回复15%生命值并解除中毒。"
+  },
+  {
+   "k": "Heat ball",
+   "v": "热球围杀"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
+   "v": "蜂群围成一团包住相邻的一只动物，振翅发热直到将其烤熟：它连续2回合每回合损失八分之一生命值。"
+  },
+  {
+   "k": "Glue squirt",
+   "v": "喷胶"
+  },
+  {
+   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
+   "v": "兵蚁向相邻的一只动物喷射黏胶：目标失去下回合行动。"
+  },
+  {
+   "k": "Spit venom",
+   "v": "喷毒"
+  },
+  {
+   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
+   "v": "向2格内一只动物的眼睛喷射毒液：目标失明，失去下回合行动，且直到下回合结束前造成的伤害减少30%。不会致死。"
+  },
+  {
+   "k": "Cavitation snap",
+   "v": "空化爆响"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it loses a sixth of its HP and is stunned. It never kills.",
+   "v": "以极快速度合上大螯，破裂的气泡发出冲击波：相邻的动物损失六分之一生命值并被击晕。不会致死。"
+  },
+  {
+   "k": "Water jet",
+   "v": "水箭"
+  },
+  {
+   "k": "Shoots a jet of water at an animal up to 2 tiles off and knocks it down: it loses a little HP and its next turn. It never kills.",
+   "v": "向2格内的一只动物射出水柱并将其击落：目标损失少量生命值，并失去下回合行动。不会致死。"
+  },
+  {
+   "k": "Slime cloud",
+   "v": "黏液云"
+  },
+  {
+   "k": "Pours out a cloud of slime: until the end of the next turn whatever attacks it chokes and loses its next turn, and it can't be swallowed.",
+   "v": "喷出一团黏液：直到下回合结束，攻击它的动物会窒息并失去下回合行动，且它不会被吞下。"
+  },
+  {
+   "k": "Blood squirt",
+   "v": "眼中喷血"
+  },
+  {
+   "k": "Ready to squirt foul blood from its eyes: the next animal to attack it before the end of the next turn is poisoned and loses its next turn.",
+   "v": "准备从眼中喷射腥臭的血液：直到下回合结束前，下一个攻击它的动物会中毒并失去下回合行动。"
+  },
+  {
+   "k": "Boiling spray",
+   "v": "沸腾喷射"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
+   "v": "从尾端向相邻的一只动物喷出沸腾的化学喷雾：目标损失六分之一生命值，并失去下回合行动。不会致死。"
+  },
+  {
+   "k": "Bubble net",
+   "v": "气泡网"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal a twentieth of its size or less on that tile and the tiles beside it is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "在相邻的鱼群周围吐出一圈气泡，再从下方冲上来：该格及相邻格上所有体型不超过它二十分之一的外来动物都会被吞下，它回复其生命值的一半。算作本回合的攻击。"
+  },
+  {
+   "k": "Busy",
+   "v": "行动中"
+  },
+  {
+   "k": "Ready again next turn",
+   "v": "下回合可再次使用"
+  },
+  {
+   "k": "Ready again in {0} turns",
+   "v": "{0} 回合后可再次使用"
+  },
+  {
+   "k": "It has already attacked this turn",
+   "v": "本回合已攻击过"
+  },
+  {
+   "k": "It can't move now",
+   "v": "现在无法移动"
+  },
+  {
+   "k": "No free way to go",
+   "v": "没有可通行的路"
+  },
+  {
+   "k": "No small prey next to it",
+   "v": "相邻没有小型猎物"
+  },
+  {
+   "k": "No foe in reach",
+   "v": "范围内没有敌人"
+  },
+  {
+   "k": "It is unhurt",
+   "v": "没有受伤"
+  },
+  {
+   "k": "Nothing to aim at there",
+   "v": "那里没有可瞄准的目标"
+  },
+  {
+   "k": "The {0} squirted ink and can jet off (one more move this turn)",
+   "v": "{0}喷出墨汁，可以急速逃离（本回合多移动一次）"
+  },
+  {
+   "k": "The {0} discharged: {1} stunned",
+   "v": "{0}放电了：击晕 {1}"
+  },
+  {
+   "k": "The {0} slapped the water: the {1} is stunned",
+   "v": "{0}拍击水面：{1}被击晕"
+  },
+  {
+   "k": "The {0} glued the {1} down: it loses its next turn",
+   "v": "{0}用黏胶粘住了{1}：它失去下回合行动"
+  },
+  {
+   "k": "The {0} snapped its claw: the shock wave stunned the {1}",
+   "v": "{0}合上大螯：冲击波击晕了{1}"
+  },
+  {
+   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
+   "v": "{0}用水柱击落了{1}：它失去下回合行动"
+  },
+  {
+   "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
+   "v": "{0}震慑了{1}：直到下回合结束前伤害减少30%"
+  },
+  {
+   "k": "The {0} lit up and startled {1}: 30% less damage until the end of the next turn",
+   "v": "{0}发光惊吓了{1}：直到下回合结束前伤害减少30%"
+  },
+  {
+   "k": "The {0} is playing dead: predators leave it alone",
+   "v": "{0}正在装死：掠食者不会理会它"
+  },
+  {
+   "k": "The {0} called the alarm: {1} on guard",
+   "v": "{0}发出警报：警戒 {1}"
+  },
+  {
+   "k": "It can't attack there",
+   "v": "无法攻击那里"
+  },
+  {
+   "k": "The {0} changed colour and vanished into its surroundings",
+   "v": "{0}改变体色，消失在环境之中"
+  },
+  {
+   "k": "The {0} sent out a sonar ping: it sees 2 tiles further this turn",
+   "v": "{0}发出声呐：本回合视野增加2格"
+  },
+  {
+   "k": "The {0} sent out a sonar ping and found {1}",
+   "v": "{0}发出声呐，发现了{1}"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles",
+   "v": "{0}狂奔了{1}格"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles and trampled {2}",
+   "v": "{0}狂奔了{1}格，践踏了{2}"
+  },
+  {
+   "k": "The {0} leapt {1} tiles: the next attack on it misses",
+   "v": "{0}跃出{1}格：下一次对它的攻击会落空"
+  },
+  {
+   "k": "The {0} let out silk and drifted off on the wind, {1} tiles",
+   "v": "{0}吐出丝线，乘风飘行了{1}格"
+  },
+  {
+   "k": "The {0} swung its tail at nothing",
+   "v": "{0}甩动尾巴，但什么也没打中"
+  },
+  {
+   "k": "The {0} swept its tail round: {1} hit",
+   "v": "{0}横扫尾巴：命中 {1}"
+  },
+  {
+   "k": "The {0} howled: {1} one more move this turn",
+   "v": "{0}嚎叫：本回合多移动一次 {1}"
+  },
+  {
+   "k": "The {0} stooped on the {1} from the sky",
+   "v": "{0}从空中俯冲扑向{1}"
+  },
+  {
+   "k": "The {0} engulfed {1} (+{2} HP)",
+   "v": "{0}吞下了{1}（+{2} 生命）"
+  },
+  {
+   "k": "The {0} kicked the {1} and knocked it back",
+   "v": "{0}踢中了{1}，并将其击退"
+  },
+  {
+   "k": "The {0} kicked the {1}",
+   "v": "{0}踢中了{1}"
+  },
+  {
+   "k": "The {0} is ready to squirt blood from its eyes: the next attacker is poisoned and its next turn lost",
+   "v": "{0}准备从眼中喷血：下一个攻击者会中毒并失去下回合行动"
+  },
+  {
+   "k": "The {0} oozes bitter blood: the next attacker is poisoned",
+   "v": "{0}渗出苦涩的血液：下一个攻击者会中毒"
+  },
+  {
+   "k": "The {0} lit its lures: {1} caught in the threads",
+   "v": "{0}点亮了诱饵：困住 {1}"
+  },
+  {
+   "k": "The {0} wallowed in the mud: healed and rid of poison",
+   "v": "{0}在泥中打滚：回复了生命并解除了中毒"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
+   "v": "{0}围住{1}将其烤熟：它将连续2回合损失生命"
+  },
+  {
+   "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
+   "v": "{0}喷出一团黏液：攻击它的动物会窒息并失去下回合行动"
+  },
+  {
+   "k": "The {0} blasted the {1} with boiling spray",
+   "v": "{0}向{1}喷出沸腾的喷雾"
+  },
+  {
+   "k": "Nothing happens",
+   "v": "什么也没发生"
+  },
+  {
+   "k": "the {0} was puffed up",
+   "v": "{0}鼓起了身体"
+  },
+  {
+   "k": "the {0} choked on slime and loses its next turn",
+   "v": "{0}被黏液呛住，失去下回合行动"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood and is poisoned",
+   "v": "{0}满嘴苦血，中毒了"
+  },
+  {
+   "k": "Cowed: deals 30% less damage",
+   "v": "被震慑：造成的伤害减少30%"
+  },
+  {
+   "k": "Puffed up: takes 40% less damage",
+   "v": "鼓胀：受到的伤害减少40%"
+  },
+  {
+   "k": "Playing dead: predators leave it alone",
+   "v": "装死：掠食者不会理会它"
+  },
+  {
+   "k": "On guard: can't be ambushed",
+   "v": "警戒：不会被伏击"
+  },
+  {
+   "k": "Hidden: can't be attacked until it moves or attacks",
+   "v": "隐藏：在移动或攻击前无法被攻击"
+  },
+  {
+   "k": "Ready to dodge: the next attack misses",
+   "v": "准备闪避：下一次攻击会落空"
+  },
+  {
+   "k": "Bitter blood: its next attacker is poisoned",
+   "v": "苦血：下一个攻击者会中毒"
+  },
+  {
+   "k": "Slimed: attackers choke",
+   "v": "黏液：攻击者会窒息"
+  },
+  {
+   "k": "Sonar: sees 2 tiles further this turn",
+   "v": "声呐：本回合视野增加2格"
+  },
+  {
+   "k": "nothing",
+   "v": "无"
+  },
+  {
+   "k": " and ",
+   "v": "和"
+  },
+  {
+   "k": "{0} groups",
+   "v": "{0}个群体"
+  },
+  {
+   "k": "No foe next to it",
+   "v": "相邻没有敌人"
+  },
+  {
+   "k": "Click a marked tile to use {0}",
+   "v": "点击标记的格子以使用{0}"
+  },
+  {
+   "k": "Not now: {0}",
+   "v": "暂不可用：{0}"
+  },
+  {
+   "k": "Then ready again next turn.",
+   "v": "之后下回合可再次使用。"
+  },
+  {
+   "k": "Then ready again in {0} turns.",
+   "v": "之后 {0} 回合后可再次使用。"
+  },
+  {
+   "k": "the {0} rolled with it in its jaws",
+   "v": "{0}咬住它翻滚"
+  },
+  {
+   "k": "the {0} was cowed",
+   "v": "{0}被震慑了"
+  },
+  {
+   "k": "the {0} is held and loses its next turn",
+   "v": "{0}被缠住，失去下回合行动"
+  },
+  {
+   "k": "Black-necked Spitting Cobra",
+   "v": "黑颈射毒眼镜蛇"
+  },
+  {
+   "k": "An African cobra up to 2.2 m long that defends itself by spitting: muscles squeeze its venom glands and a fine spray shoots from forward-facing holes in its fangs, aimed at the eyes of a threat up to 2-3 m away. The venom causes intense pain and can blind. It still bites to kill, eating rodents, toads, lizards and birds, and rears and spreads a narrow hood when cornered.",
+   "v": "一种非洲眼镜蛇，体长可达2.2米，靠喷射毒液自卫：肌肉挤压毒腺，细密的毒雾从毒牙上朝前开口的小孔中射出，瞄准2-3米外威胁者的眼睛。毒液会引起剧痛，甚至致盲。它捕猎时仍靠咬噬致死，以啮齿动物、蟾蜍、蜥蜴和鸟类为食，被逼入绝境时会立起身体，张开窄窄的颈褶。"
+  },
+  {
+   "k": "Bigclaw Snapping Shrimp",
+   "v": "大螯鼓虾"
+  },
+  {
+   "k": "A pistol shrimp of the western Atlantic whose one oversized claw snaps shut so fast that it shoots out a jet of water and a collapsing bubble: the bubble bursts with a crack louder than a gunshot underwater, a flash of light and a shock wave that stuns or kills small prey. Colonies of snapping shrimp crackle loudly enough to confuse sonar.",
+   "v": "一种生活在西大西洋的鼓虾，它那只特别巨大的螯能以极快的速度合上，射出一股水流并产生一个破裂的气泡：气泡破裂时在水下发出比枪声还响的爆裂声，伴随一道闪光和一股冲击波，能击晕或杀死小型猎物。成群的鼓虾噼啪作响，声音大到足以干扰声呐。"
+  },
+  {
+   "k": "Banded Archerfish",
+   "v": "射水鱼"
+  },
+  {
+   "k": "A fish of Asian and Australian mangroves and estuaries that hunts insects above the water: pressing its tongue against a groove in the roof of its mouth, it shoots a jet of water up to 2-3 m that knocks prey off leaves and twigs, correcting for the bend of light at the surface. Young fish learn to aim by watching older ones.",
+   "v": "一种生活在亚洲和澳大利亚红树林及河口的鱼，捕食水面上方的昆虫：它把舌头抵在口腔顶部的一道沟槽上，射出一股可达2-3米的水柱，把猎物从树叶和枝条上打落，还能修正光在水面的折射。幼鱼通过观察年长的鱼学习瞄准。"
+  },
+  {
+   "k": "Atlantic Hagfish",
+   "v": "大西洋盲鳗"
+  },
+  {
+   "k": "An eel-shaped, nearly blind, jawless fish of the cold North Atlantic seabed that burrows into dead and dying animals and eats them from the inside, rasping flesh with tooth-like plates on its tongue. Seized by a predator, it floods the water from rows of glands with litres of slime that clogs the attacker's gills, then ties itself in a knot to wipe itself clean.",
+   "v": "一种生活在北大西洋寒冷海底的无颌鱼，身体像鳗鱼，几乎失明。它钻进死去或垂死的动物体内，从里往外吃，用舌头上像牙齿一样的骨板刮食血肉。被掠食者咬住时，它会从成排的腺体中向水中释放数升黏液，堵塞攻击者的鳃，然后把自己打个结，把身上的黏液擦干净。"
+  },
+  {
+   "k": "Texas Horned Lizard",
+   "v": "德州角蜥"
+  },
+  {
+   "k": "A flat, round, spiny lizard of the dry plains of North America that eats mostly harvester ants. Sand-coloured and crowned with horns, it relies on camouflage first; if a fox or coyote grabs it, it raises the blood pressure in its head until it squirts a stream of foul-tasting blood from its eyes, up to a metre or more.",
+   "v": "一种生活在北美干旱平原上的扁圆形多刺蜥蜴，主要以收获蚁为食。它体色如沙，头顶长着一圈角，首先依靠伪装保护自己；如果被狐狸或郊狼抓住，它会升高头部血压，直到从眼中喷出一股味道恶劣的血液，射程可达一米甚至更远。"
+  },
+  {
+   "k": "Bombardier Beetle",
+   "v": "放屁虫"
+  },
+  {
+   "k": "A small European ground beetle that hunts other insects at night. Attacked, it mixes hydroquinones and hydrogen peroxide with enzymes in a chamber at the tip of its abdomen; the reaction heats the mix to boiling and fires it out with an audible pop, in rapid pulses, at whatever is attacking it, swivelling the tip to aim.",
+   "v": "一种在夜间捕食其他昆虫的欧洲小型步甲。遭到攻击时，它会在腹部末端的一个腔室里把对苯二酚、过氧化氢和酶混合在一起；反应使混合物加热到沸腾，随着一声清晰可闻的“噗”，以快速的脉冲射向攻击者，它还能转动腹部末端瞄准。"
+  },
+  {
+   "k": "Humpback Whale",
+   "v": "座头鲸"
+  },
+  {
+   "k": "A baleen whale of up to 16 m with flippers a third of its length, famous for its long songs and its leaps. Groups hunt herring and krill with bubble nets: one whale blows a rising spiral of bubbles round a shoal, trapping it in a shrinking curtain, and the whales lunge up through the middle with their mouths open. Humpbacks also defend seals and other whales from orcas.",
+   "v": "一种体长可达16米的须鲸，鳍肢长达体长的三分之一，以悠长的歌声和跃身击浪闻名。鲸群用气泡网捕食鲱鱼和磷虾：一头鲸在鱼群周围吐出螺旋上升的气泡，把鱼群困在不断收缩的气泡帘中，鲸群再张大嘴从中间向上冲。座头鲸还会保护海豹和其他鲸免受虎鲸的攻击。"
+  },
+  {
+   "k": "The {0} discharged, but nothing was near",
+   "v": "{0}放电了，但附近什么也没有"
+  },
+  {
+   "k": "The {0} sprayed the {1}, which loses its next turn",
+   "v": "{0}向{1}喷射，它失去下回合行动"
+  },
+  {
+   "k": "The {0} put on a show, but nothing near was impressed",
+   "v": "{0}大肆示威，但附近没有谁被吓到"
+  },
+  {
+   "k": "The {0} puffed itself up: 40% less damage, can't be swallowed",
+   "v": "{0}鼓起了身体：受到的伤害减少40%，不会被吞下"
+  },
+  {
+   "k": "The {0} howled, but none of its pack was near",
+   "v": "{0}嚎叫了，但附近没有同伴"
+  },
+  {
+   "k": "The {0} spat venom in the eyes of the {1}: blinded, it loses its next turn and deals 30% less damage",
+   "v": "{0}向{1}的眼睛喷射毒液：它失明了，失去下回合行动，且造成的伤害减少30%"
+  },
+  {
+   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
+   "v": "{0}眼中进了血：中毒，失去下回合行动"
+  },
+  {
+   "k": "{0} attacked the {1}, which leapt clear",
+   "v": "{0}攻击了{1}，但它跃开了"
+  },
+  {
+   "k": "{0} went for the {1}, which played dead: it lost interest",
+   "v": "{0}扑向{1}，但它在装死：{0}失去了兴趣"
+  },
+  {
+   "k": "Mud wallow",
+   "v": "泥浴"
   }
  ]
 }

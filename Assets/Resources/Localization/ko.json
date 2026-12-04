@@ -26755,6 +26755,614 @@
   {
    "k": "Your {0} wrecked a {1}",
    "v": "당신의 {0}이(가) {1}을(를) 파괴했다"
+  },
+  {
+   "k": "Ink jet",
+   "v": "먹물 분사 도주"
+  },
+  {
+   "k": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
+   "v": "먹물 구름을 내뿜고 재빨리 달아난다: 이번 턴에 한 번 더 이동할 수 있으며, 있던 칸은 다음 턴이 끝날 때까지 먹물로 가려진다(아무도 안을 보거나 공격할 수 없다)."
+  },
+  {
+   "k": "Electric discharge",
+   "v": "방전"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "주변 물에 강한 전류를 흘린다: 같은 칸과 같은 층의 인접 칸에 있는 모든 외부 동물이 HP의 6분의 1을 잃고 기절한다(다음 턴 행동 불가). 죽이지는 않는다."
+  },
+  {
+   "k": "Noxious spray",
+   "v": "자극성 분사"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
+   "v": "인접한 동물에게 타는 듯한 화학물질을 뿌린다: 대상은 HP의 10분의 1과 다음 턴을 잃는다. 죽이지는 않는다."
+  },
+  {
+   "k": "Tail slap",
+   "v": "꼬리 내려치기"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "범고래가 청어를 기절시키듯 꼬리로 수면을 내려친다: 인접한 동물은 HP의 8분의 1을 잃고 기절한다(다음 턴 행동 불가). 죽이지는 않는다."
+  },
+  {
+   "k": "Threat display",
+   "v": "위협 과시"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed, dealing 30% less damage until the end of the next turn.",
+   "v": "포효하거나 울부짖거나 가슴을 두드린다: 인접한 외부 동물 중 자신보다 크지 않은 동물은 위축되어 다음 턴이 끝날 때까지 주는 피해가 30% 줄어든다."
+  },
+  {
+   "k": "Light burst",
+   "v": "섬광"
+  },
+  {
+   "k": "Lights up in a blinding burst of bioluminescence: foreign animals next to it are startled, dealing 30% less damage until the end of the next turn.",
+   "v": "눈부신 생물발광을 한꺼번에 터뜨린다: 인접한 외부 동물은 깜짝 놀라 다음 턴이 끝날 때까지 주는 피해가 30% 줄어든다."
+  },
+  {
+   "k": "Puff up",
+   "v": "몸 부풀리기"
+  },
+  {
+   "k": "Gulps air and swells to twice its size: until the end of the next turn it takes 40% less damage and can't be swallowed whole.",
+   "v": "공기를 들이마셔 몸을 두 배로 부풀린다: 다음 턴이 끝날 때까지 받는 피해가 40% 줄고 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Play dead",
+   "v": "죽은 척"
+  },
+  {
+   "k": "Drops on its back and lies still: until the end of the next turn predators lose interest and don't attack it. It ends its turn.",
+   "v": "배를 드러내고 누워 꼼짝하지 않는다: 다음 턴이 끝날 때까지 포식자가 흥미를 잃어 공격하지 않는다. 사용하면 턴이 끝난다."
+  },
+  {
+   "k": "Alarm call",
+   "v": "경계음"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
+   "v": "경보를 울린다: 2칸 이내의 아군 동물은 다음 턴이 끝날 때까지 매복당하지 않으며 받는 피해가 15% 줄어든다."
+  },
+  {
+   "k": "Death roll",
+   "v": "죽음의 회전"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
+   "v": "인접한 동물을 공격해 물고 몸을 회전시킨다: 피해 1.5배, 반격 없음. 살아남은 상대는 붙잡힌다(다음 턴 행동 불가). 이번 턴의 공격으로 간주된다."
+  },
+  {
+   "k": "Change colour",
+   "v": "변색"
+  },
+  {
+   "k": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
+   "v": "주변에 맞게 몸 색을 바꿔 자취를 감춘다: 다음 턴이 끝날 때까지, 이동하거나 공격하기 전에는 아무도 공격하거나 찾아낼 수 없다. 소나 탐지에는 발견된다."
+  },
+  {
+   "k": "Sonar ping",
+   "v": "소나 탐지"
+  },
+  {
+   "k": "Sends out a burst of clicks: it sees 2 tiles further this turn, and camouflaged animals within 3 tiles are found.",
+   "v": "딸깍 소리를 연달아 낸다: 이번 턴에 시야가 2칸 늘어나며, 3칸 이내의 위장한 동물을 찾아낸다."
+  },
+  {
+   "k": "Stampede",
+   "v": "폭주"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) lose an eighth of their HP.",
+   "v": "한 번의 행동으로 직선을 따라 최대 2칸 내달린다: 지나간 칸과 그 인접 칸(같은 층)에 있는 외부 동물은 HP의 8분의 1을 잃는다."
+  },
+  {
+   "k": "Tail sweep",
+   "v": "꼬리 휩쓸기"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes 60% of a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "곤봉이나 가시가 달린 꼬리를 한 바퀴 휘두른다: 인접한 모든 외부 동물에게 일반 공격의 60% 피해를 주며, 반격받지 않는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Howl",
+   "v": "울부짖기"
+  },
+  {
+   "k": "Howls to call the pack: the other animals of its side within 3 tiles get one more move this turn.",
+   "v": "울부짖어 무리를 부른다: 3칸 이내의 다른 아군 동물은 이번 턴에 한 번 더 이동할 수 있다."
+  },
+  {
+   "k": "Stoop",
+   "v": "급강하"
+  },
+  {
+   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "날개를 접고 하늘에서 2칸 이내의 동물에게 내리꽂힌다: 일반 공격의 1.5배 피해, 반격 없음. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Lunge feed",
+   "v": "돌진 섭식"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there a twentieth of its size or less is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "입을 벌린 채 인접한 무리 속으로 돌진한다: 그곳에 있는 자신의 20분의 1 크기 이하의 모든 외부 동물을 삼키고, 그 HP의 절반을 회복한다. 이번 턴의 공격으로 간주된다."
+  },
+  {
+   "k": "Leap",
+   "v": "도약"
+  },
+  {
+   "k": "Bursts out of the water and glides or porpoises up to 2 tiles in a straight line for one action, and the next attack on it before the end of the next turn misses.",
+   "v": "한 번의 행동으로 물 밖으로 솟구쳐 직선을 따라 최대 2칸 활공하거나 뛰어오르며 나아간다. 다음 턴이 끝나기 전에 받는 다음 공격은 빗나간다."
+  },
+  {
+   "k": "Kick",
+   "v": "발차기"
+  },
+  {
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
+   "v": "인접한 동물을 힘껏 걷어찬다: 반격 없이 일반 공격을 가하고, 공간이 있으면 1칸 밀쳐 낸다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Reflex bleeding",
+   "v": "반사 출혈"
+  },
+  {
+   "k": "Oozes bitter, toxic blood from its knees: the next animal to attack it before the end of the next turn is poisoned.",
+   "v": "무릎에서 쓰고 독한 피를 배어 나오게 한다: 다음 턴이 끝나기 전에 다음으로 공격해 오는 동물은 중독된다."
+  },
+  {
+   "k": "Lets out a thread of silk and floats off on the wind, up to 3 tiles in a straight line for one action.",
+   "v": "실을 뽑아 바람을 타고 날아간다. 한 번의 행동으로 직선을 따라 최대 3칸 이동한다."
+  },
+  {
+   "k": "Glow lure",
+   "v": "발광 유인"
+  },
+  {
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
+   "v": "늘어뜨린 실에 불을 밝힌다: 인접한 날아다니는 동물이 끌려와 붙잡힌다(다음 턴 행동 불가)."
+  },
+  {
+   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
+   "v": "진흙 속에서 뒹군다: 즉시 HP의 15%를 회복하고 독이 사라진다."
+  },
+  {
+   "k": "Heat ball",
+   "v": "열 뭉치"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
+   "v": "무리가 인접한 동물을 공처럼 에워싸고 날개를 떨어 익혀 버린다: 대상은 2턴 동안 매 턴 HP의 8분의 1을 잃는다."
+  },
+  {
+   "k": "Glue squirt",
+   "v": "접착액 분사"
+  },
+  {
+   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
+   "v": "병정이 인접한 동물에게 끈끈한 접착액을 뿜는다: 대상은 다음 턴을 잃는다."
+  },
+  {
+   "k": "Spit venom",
+   "v": "독 뱉기"
+  },
+  {
+   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
+   "v": "2칸 이내의 동물 눈에 독을 뱉는다: 눈이 먼 대상은 다음 턴을 잃고, 다음 턴이 끝날 때까지 주는 피해가 30% 줄어든다. 죽이지는 않는다."
+  },
+  {
+   "k": "Cavitation snap",
+   "v": "캐비테이션 집게"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it loses a sixth of its HP and is stunned. It never kills.",
+   "v": "큰 집게를 엄청난 속도로 닫아, 꺼지는 거품이 충격파를 내보낸다: 인접한 동물은 HP의 6분의 1을 잃고 기절한다. 죽이지는 않는다."
+  },
+  {
+   "k": "Water jet",
+   "v": "물총"
+  },
+  {
+   "k": "Shoots a jet of water at an animal up to 2 tiles off and knocks it down: it loses a little HP and its next turn. It never kills.",
+   "v": "2칸 이내의 동물에게 물줄기를 쏘아 떨어뜨린다: 대상은 HP를 조금 잃고 다음 턴을 잃는다. 죽이지는 않는다."
+  },
+  {
+   "k": "Slime cloud",
+   "v": "점액 구름"
+  },
+  {
+   "k": "Pours out a cloud of slime: until the end of the next turn whatever attacks it chokes and loses its next turn, and it can't be swallowed.",
+   "v": "점액 구름을 쏟아 낸다: 다음 턴이 끝날 때까지 공격해 오는 상대는 숨이 막혀 다음 턴을 잃으며, 자신은 삼켜지지 않는다."
+  },
+  {
+   "k": "Blood squirt",
+   "v": "피 뿜기"
+  },
+  {
+   "k": "Ready to squirt foul blood from its eyes: the next animal to attack it before the end of the next turn is poisoned and loses its next turn.",
+   "v": "눈에서 고약한 피를 뿜을 준비를 한다: 다음 턴이 끝나기 전에 다음으로 공격해 오는 동물은 중독되고 다음 턴을 잃는다."
+  },
+  {
+   "k": "Boiling spray",
+   "v": "끓는 분사"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
+   "v": "꽁무니에서 끓는 화학물질을 인접한 동물에게 뿜는다: 대상은 HP의 6분의 1과 다음 턴을 잃는다. 죽이지는 않는다."
+  },
+  {
+   "k": "Bubble net",
+   "v": "거품 그물"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal a twentieth of its size or less on that tile and the tiles beside it is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "인접한 물고기 떼 둘레에 거품 고리를 뿜고 그 속을 뚫고 솟구친다: 그 칸과 인접 칸에 있는 자신의 20분의 1 크기 이하의 모든 외부 동물을 삼키고, 그 HP의 절반을 회복한다. 이번 턴의 공격으로 간주된다."
+  },
+  {
+   "k": "Busy",
+   "v": "행동 중"
+  },
+  {
+   "k": "Ready again next turn",
+   "v": "다음 턴에 다시 사용 가능"
+  },
+  {
+   "k": "Ready again in {0} turns",
+   "v": "{0}턴 후 다시 사용 가능"
+  },
+  {
+   "k": "It has already attacked this turn",
+   "v": "이번 턴에 이미 공격했다"
+  },
+  {
+   "k": "It can't move now",
+   "v": "지금은 이동할 수 없다"
+  },
+  {
+   "k": "No free way to go",
+   "v": "갈 수 있는 길이 없다"
+  },
+  {
+   "k": "No small prey next to it",
+   "v": "인접한 작은 먹이가 없다"
+  },
+  {
+   "k": "No foe in reach",
+   "v": "닿는 곳에 적이 없다"
+  },
+  {
+   "k": "It is unhurt",
+   "v": "다치지 않았다"
+  },
+  {
+   "k": "Nothing to aim at there",
+   "v": "그곳에는 노릴 대상이 없다"
+  },
+  {
+   "k": "The {0} squirted ink and can jet off (one more move this turn)",
+   "v": "{0}이(가) 먹물을 뿜어 재빨리 달아날 수 있다(이번 턴 이동 1회 추가)"
+  },
+  {
+   "k": "The {0} discharged: {1} stunned",
+   "v": "{0}이(가) 방전했다: 기절 {1}"
+  },
+  {
+   "k": "The {0} slapped the water: the {1} is stunned",
+   "v": "{0}이(가) 수면을 내려쳤다: {1}이(가) 기절했다"
+  },
+  {
+   "k": "The {0} glued the {1} down: it loses its next turn",
+   "v": "{0}이(가) {1}을(를) 접착액으로 붙잡았다: 다음 턴을 잃는다"
+  },
+  {
+   "k": "The {0} snapped its claw: the shock wave stunned the {1}",
+   "v": "{0}이(가) 집게를 닫았다: 충격파가 {1}을(를) 기절시켰다"
+  },
+  {
+   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
+   "v": "{0}이(가) 물줄기로 {1}을(를) 떨어뜨렸다: 다음 턴을 잃는다"
+  },
+  {
+   "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
+   "v": "{0}이(가) 위협했다: 위축 {1} (다음 턴이 끝날 때까지 주는 피해 30% 감소)"
+  },
+  {
+   "k": "The {0} lit up and startled {1}: 30% less damage until the end of the next turn",
+   "v": "{0}이(가) 빛을 내 놀라게 했다: {1} (다음 턴이 끝날 때까지 주는 피해 30% 감소)"
+  },
+  {
+   "k": "The {0} is playing dead: predators leave it alone",
+   "v": "{0}이(가) 죽은 척하고 있다: 포식자가 건드리지 않는다"
+  },
+  {
+   "k": "The {0} called the alarm: {1} on guard",
+   "v": "{0}이(가) 경보를 울렸다: 경계 {1}"
+  },
+  {
+   "k": "It can't attack there",
+   "v": "그곳은 공격할 수 없다"
+  },
+  {
+   "k": "The {0} changed colour and vanished into its surroundings",
+   "v": "{0}이(가) 몸 색을 바꿔 주변 속으로 사라졌다"
+  },
+  {
+   "k": "The {0} sent out a sonar ping: it sees 2 tiles further this turn",
+   "v": "{0}이(가) 소나를 보냈다: 이번 턴에 시야가 2칸 늘어난다"
+  },
+  {
+   "k": "The {0} sent out a sonar ping and found {1}",
+   "v": "{0}이(가) 소나를 보내 {1}을(를) 찾아냈다"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles",
+   "v": "{0}이(가) {1}칸 폭주했다"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles and trampled {2}",
+   "v": "{0}이(가) {1}칸 폭주하며 {2}을(를) 짓밟았다"
+  },
+  {
+   "k": "The {0} leapt {1} tiles: the next attack on it misses",
+   "v": "{0}이(가) {1}칸 도약했다: 다음 공격은 빗나간다"
+  },
+  {
+   "k": "The {0} let out silk and drifted off on the wind, {1} tiles",
+   "v": "{0}이(가) 실을 뽑아 바람을 타고 {1}칸 날아갔다"
+  },
+  {
+   "k": "The {0} swung its tail at nothing",
+   "v": "{0}이(가) 꼬리를 휘둘렀지만 아무것도 맞히지 못했다"
+  },
+  {
+   "k": "The {0} swept its tail round: {1} hit",
+   "v": "{0}이(가) 꼬리를 휩쓸었다: 명중 {1}"
+  },
+  {
+   "k": "The {0} howled: {1} one more move this turn",
+   "v": "{0}이(가) 울부짖었다: 이번 턴 이동 1회 추가 {1}"
+  },
+  {
+   "k": "The {0} stooped on the {1} from the sky",
+   "v": "{0}이(가) 하늘에서 {1}에게 급강하했다"
+  },
+  {
+   "k": "The {0} engulfed {1} (+{2} HP)",
+   "v": "{0}이(가) {1}을(를) 삼켰다 (+{2} HP)"
+  },
+  {
+   "k": "The {0} kicked the {1} and knocked it back",
+   "v": "{0}이(가) {1}을(를) 걷어차 밀쳐 냈다"
+  },
+  {
+   "k": "The {0} kicked the {1}",
+   "v": "{0}이(가) {1}을(를) 걷어찼다"
+  },
+  {
+   "k": "The {0} is ready to squirt blood from its eyes: the next attacker is poisoned and its next turn lost",
+   "v": "{0}이(가) 눈에서 피를 뿜을 준비를 했다: 다음 공격자는 중독되고 다음 턴을 잃는다"
+  },
+  {
+   "k": "The {0} oozes bitter blood: the next attacker is poisoned",
+   "v": "{0}이(가) 쓴 피를 배어 나오게 했다: 다음 공격자는 중독된다"
+  },
+  {
+   "k": "The {0} lit its lures: {1} caught in the threads",
+   "v": "{0}이(가) 미끼에 불을 밝혔다: 실에 걸림 {1}"
+  },
+  {
+   "k": "The {0} wallowed in the mud: healed and rid of poison",
+   "v": "{0}이(가) 진흙 속에서 뒹굴었다: 회복하고 독이 사라졌다"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
+   "v": "{0}이(가) {1}을(를) 에워싸 익혔다: 2턴 동안 HP를 잃는다"
+  },
+  {
+   "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
+   "v": "{0}이(가) 점액 구름을 내뿜었다: 공격해 오는 상대는 숨이 막혀 다음 턴을 잃는다"
+  },
+  {
+   "k": "The {0} blasted the {1} with boiling spray",
+   "v": "{0}이(가) {1}에게 끓는 분사를 퍼부었다"
+  },
+  {
+   "k": "Nothing happens",
+   "v": "아무 일도 일어나지 않았다"
+  },
+  {
+   "k": "the {0} was puffed up",
+   "v": "{0}은(는) 몸을 부풀린 상태였다"
+  },
+  {
+   "k": "the {0} choked on slime and loses its next turn",
+   "v": "{0}은(는) 점액에 숨이 막혀 다음 턴을 잃는다"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood and is poisoned",
+   "v": "{0}은(는) 쓴 피를 한입 먹고 중독되었다"
+  },
+  {
+   "k": "Cowed: deals 30% less damage",
+   "v": "위축: 주는 피해 30% 감소"
+  },
+  {
+   "k": "Puffed up: takes 40% less damage",
+   "v": "부풀림: 받는 피해 40% 감소"
+  },
+  {
+   "k": "Playing dead: predators leave it alone",
+   "v": "죽은 척: 포식자가 건드리지 않음"
+  },
+  {
+   "k": "On guard: can't be ambushed",
+   "v": "경계: 매복당하지 않음"
+  },
+  {
+   "k": "Hidden: can't be attacked until it moves or attacks",
+   "v": "숨음: 이동하거나 공격하기 전까지 공격받지 않음"
+  },
+  {
+   "k": "Ready to dodge: the next attack misses",
+   "v": "회피 준비: 다음 공격이 빗나감"
+  },
+  {
+   "k": "Bitter blood: its next attacker is poisoned",
+   "v": "쓴 피: 다음 공격자가 중독됨"
+  },
+  {
+   "k": "Slimed: attackers choke",
+   "v": "점액: 공격자가 숨이 막힘"
+  },
+  {
+   "k": "Sonar: sees 2 tiles further this turn",
+   "v": "소나: 이번 턴 시야 2칸 증가"
+  },
+  {
+   "k": "nothing",
+   "v": "없음"
+  },
+  {
+   "k": " and ",
+   "v": " 및 "
+  },
+  {
+   "k": "{0} groups",
+   "v": "{0}개 그룹"
+  },
+  {
+   "k": "No foe next to it",
+   "v": "인접한 적이 없다"
+  },
+  {
+   "k": "Click a marked tile to use {0}",
+   "v": "표시된 칸을 클릭해 {0} 사용"
+  },
+  {
+   "k": "Not now: {0}",
+   "v": "지금은 불가: {0}"
+  },
+  {
+   "k": "Then ready again next turn.",
+   "v": "이후 다음 턴에 다시 사용 가능."
+  },
+  {
+   "k": "Then ready again in {0} turns.",
+   "v": "이후 {0}턴 후 다시 사용 가능."
+  },
+  {
+   "k": "the {0} rolled with it in its jaws",
+   "v": "{0}이(가) 물고서 몸을 회전시켰다"
+  },
+  {
+   "k": "the {0} was cowed",
+   "v": "{0}은(는) 위축되었다"
+  },
+  {
+   "k": "the {0} is held and loses its next turn",
+   "v": "{0}은(는) 붙잡혀 다음 턴을 잃는다"
+  },
+  {
+   "k": "Black-necked Spitting Cobra",
+   "v": "검은목스피팅코브라"
+  },
+  {
+   "k": "An African cobra up to 2.2 m long that defends itself by spitting: muscles squeeze its venom glands and a fine spray shoots from forward-facing holes in its fangs, aimed at the eyes of a threat up to 2-3 m away. The venom causes intense pain and can blind. It still bites to kill, eating rodents, toads, lizards and birds, and rears and spreads a narrow hood when cornered.",
+   "v": "몸길이 최대 2.2m의 아프리카 코브라로, 독을 뿜어 자신을 지킨다. 근육이 독샘을 쥐어짜면 송곳니의 앞쪽을 향한 구멍에서 미세한 독 안개가 뿜어져 나와 2~3m 떨어진 위협 대상의 눈을 노린다. 독은 극심한 통증을 일으키고 눈을 멀게 할 수도 있다. 사냥할 때는 여전히 물어서 죽이며, 설치류, 두꺼비, 도마뱀, 새를 먹는다. 궁지에 몰리면 몸을 세우고 좁은 후드를 펼친다."
+  },
+  {
+   "k": "Bigclaw Snapping Shrimp",
+   "v": "큰집게딱총새우"
+  },
+  {
+   "k": "A pistol shrimp of the western Atlantic whose one oversized claw snaps shut so fast that it shoots out a jet of water and a collapsing bubble: the bubble bursts with a crack louder than a gunshot underwater, a flash of light and a shock wave that stuns or kills small prey. Colonies of snapping shrimp crackle loudly enough to confuse sonar.",
+   "v": "서대서양에 사는 딱총새우로, 유난히 큰 한쪽 집게를 엄청난 속도로 닫아 물줄기와 꺼지는 거품을 쏘아 낸다. 거품은 물속에서 총소리보다 큰 굉음과 함께 터지며 섬광과 충격파를 내어 작은 먹이를 기절시키거나 죽인다. 딱총새우 무리가 내는 딱딱 소리는 소나를 교란할 만큼 크다."
+  },
+  {
+   "k": "Banded Archerfish",
+   "v": "물총고기"
+  },
+  {
+   "k": "A fish of Asian and Australian mangroves and estuaries that hunts insects above the water: pressing its tongue against a groove in the roof of its mouth, it shoots a jet of water up to 2-3 m that knocks prey off leaves and twigs, correcting for the bend of light at the surface. Young fish learn to aim by watching older ones.",
+   "v": "아시아와 오스트레일리아의 맹그로브와 하구에 살며 물 위의 곤충을 사냥하는 물고기다. 입천장의 홈에 혀를 대고 최대 2~3m까지 물줄기를 쏘아 잎과 잔가지에서 먹이를 떨어뜨리며, 수면에서 빛이 굴절되는 것까지 보정한다. 어린 물고기는 나이 든 물고기를 보며 조준하는 법을 배운다."
+  },
+  {
+   "k": "Atlantic Hagfish",
+   "v": "대서양먹장어"
+  },
+  {
+   "k": "An eel-shaped, nearly blind, jawless fish of the cold North Atlantic seabed that burrows into dead and dying animals and eats them from the inside, rasping flesh with tooth-like plates on its tongue. Seized by a predator, it floods the water from rows of glands with litres of slime that clogs the attacker's gills, then ties itself in a knot to wipe itself clean.",
+   "v": "차가운 북대서양 해저에 사는, 뱀장어 모양에 거의 앞을 보지 못하는 턱 없는 물고기다. 죽었거나 죽어 가는 동물의 몸속으로 파고들어 안쪽부터 먹으며, 혀에 있는 이빨 같은 판으로 살을 긁어 먹는다. 포식자에게 붙잡히면 줄지어 난 샘에서 몇 리터나 되는 점액을 물속에 쏟아 공격자의 아가미를 막고, 몸을 매듭지어 점액을 닦아 낸다."
+  },
+  {
+   "k": "Texas Horned Lizard",
+   "v": "텍사스뿔도마뱀"
+  },
+  {
+   "k": "A flat, round, spiny lizard of the dry plains of North America that eats mostly harvester ants. Sand-coloured and crowned with horns, it relies on camouflage first; if a fox or coyote grabs it, it raises the blood pressure in its head until it squirts a stream of foul-tasting blood from its eyes, up to a metre or more.",
+   "v": "북아메리카의 건조한 평원에 사는 납작하고 둥근 가시투성이 도마뱀으로, 주로 수확개미를 먹는다. 모래색 몸에 뿔로 된 관을 쓰고 있어 먼저 위장에 의지한다. 여우나 코요테에게 붙잡히면 머리의 혈압을 높여 눈에서 고약한 맛이 나는 피를 1m 넘게 뿜어낸다."
+  },
+  {
+   "k": "Bombardier Beetle",
+   "v": "폭탄먼지벌레"
+  },
+  {
+   "k": "A small European ground beetle that hunts other insects at night. Attacked, it mixes hydroquinones and hydrogen peroxide with enzymes in a chamber at the tip of its abdomen; the reaction heats the mix to boiling and fires it out with an audible pop, in rapid pulses, at whatever is attacking it, swivelling the tip to aim.",
+   "v": "밤에 다른 곤충을 사냥하는 유럽의 작은 딱정벌레다. 공격받으면 배 끝의 방에서 하이드로퀴논과 과산화수소를 효소와 섞는다. 반응으로 혼합물이 끓을 만큼 뜨거워지며, 들릴 만한 '퍽' 소리와 함께 빠른 연속 분사로 공격자를 향해 발사된다. 배 끝을 돌려 조준한다."
+  },
+  {
+   "k": "Humpback Whale",
+   "v": "혹등고래"
+  },
+  {
+   "k": "A baleen whale of up to 16 m with flippers a third of its length, famous for its long songs and its leaps. Groups hunt herring and krill with bubble nets: one whale blows a rising spiral of bubbles round a shoal, trapping it in a shrinking curtain, and the whales lunge up through the middle with their mouths open. Humpbacks also defend seals and other whales from orcas.",
+   "v": "몸길이 최대 16m의 수염고래로, 몸길이의 3분의 1에 이르는 가슴지느러미를 지녔으며 긴 노래와 도약으로 유명하다. 무리를 지어 거품 그물로 청어와 크릴을 사냥한다. 한 마리가 물고기 떼 둘레에 나선형으로 솟아오르는 거품을 뿜어 점점 좁아지는 거품 장막에 가두면, 고래들이 입을 벌린 채 한가운데를 뚫고 솟구친다. 혹등고래는 바다표범이나 다른 고래를 범고래로부터 지켜 주기도 한다."
+  },
+  {
+   "k": "The {0} discharged, but nothing was near",
+   "v": "{0}이(가) 방전했지만 근처에 아무것도 없었다"
+  },
+  {
+   "k": "The {0} sprayed the {1}, which loses its next turn",
+   "v": "{0}이(가) {1}에게 분사했다: {1}은(는) 다음 턴을 잃는다"
+  },
+  {
+   "k": "The {0} put on a show, but nothing near was impressed",
+   "v": "{0}이(가) 위협을 과시했지만 근처에 위축된 동물이 없었다"
+  },
+  {
+   "k": "The {0} puffed itself up: 40% less damage, can't be swallowed",
+   "v": "{0}이(가) 몸을 부풀렸다: 받는 피해 40% 감소, 삼켜지지 않음"
+  },
+  {
+   "k": "The {0} howled, but none of its pack was near",
+   "v": "{0}이(가) 울부짖었지만 근처에 무리가 없었다"
+  },
+  {
+   "k": "The {0} spat venom in the eyes of the {1}: blinded, it loses its next turn and deals 30% less damage",
+   "v": "{0}이(가) {1}의 눈에 독을 뱉었다: 눈이 멀어 다음 턴을 잃고 주는 피해가 30% 줄어든다"
+  },
+  {
+   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
+   "v": "{0}은(는) 눈에 피를 맞았다: 중독되어 다음 턴을 잃는다"
+  },
+  {
+   "k": "{0} attacked the {1}, which leapt clear",
+   "v": "{0}이(가) {1}을(를) 공격했지만 {1}은(는) 뛰어올라 피했다"
+  },
+  {
+   "k": "{0} went for the {1}, which played dead: it lost interest",
+   "v": "{0}이(가) {1}을(를) 덮쳤지만 {1}은(는) 죽은 척했다: {0}은(는) 흥미를 잃었다"
+  },
+  {
+   "k": "Mud wallow",
+   "v": "진흙 목욕"
   }
  ]
 }

@@ -26755,6 +26755,614 @@
   {
    "k": "Your {0} wrecked a {1}",
    "v": "あなたの{0}が{1}を壊した"
+  },
+  {
+   "k": "Ink jet",
+   "v": "墨を吐いて逃走"
+  },
+  {
+   "k": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
+   "v": "墨の雲を噴き出して素早く逃げる：このターンもう1回移動でき、いるマスは次のターン終了まで墨で覆われる（誰も中を見通せず、攻撃もできない）。"
+  },
+  {
+   "k": "Electric discharge",
+   "v": "放電"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "周りの水に強い電流を流す：同じマスと、同じ層の隣接マスにいる他勢力の動物すべてがHPの6分の1を失い、気絶する（次のターン行動不可）。とどめは刺さない。"
+  },
+  {
+   "k": "Noxious spray",
+   "v": "刺激物噴射"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
+   "v": "隣の動物に焼けつく化学物質を吹きかける：対象はHPの10分の1と次のターンを失う。とどめは刺さない。"
+  },
+  {
+   "k": "Tail slap",
+   "v": "尾びれ打ち"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "シャチがニシンを気絶させるように、尾で水面をたたく：隣の動物はHPの8分の1を失い、気絶する（次のターン行動不可）。とどめは刺さない。"
+  },
+  {
+   "k": "Threat display",
+   "v": "威嚇"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed, dealing 30% less damage until the end of the next turn.",
+   "v": "吠える、鳴き立てる、胸をたたく：隣にいる自分より大きくない他勢力の動物はひるみ、次のターン終了まで与えるダメージが30%減る。"
+  },
+  {
+   "k": "Light burst",
+   "v": "発光"
+  },
+  {
+   "k": "Lights up in a blinding burst of bioluminescence: foreign animals next to it are startled, dealing 30% less damage until the end of the next turn.",
+   "v": "まばゆい生物発光をいっせいに放つ：隣にいる他勢力の動物は驚き、次のターン終了まで与えるダメージが30%減る。"
+  },
+  {
+   "k": "Puff up",
+   "v": "膨らむ"
+  },
+  {
+   "k": "Gulps air and swells to twice its size: until the end of the next turn it takes 40% less damage and can't be swallowed whole.",
+   "v": "空気を飲み込んで体を2倍に膨らませる：次のターン終了まで受けるダメージが40%減り、丸呑みにされない。"
+  },
+  {
+   "k": "Play dead",
+   "v": "死んだふり"
+  },
+  {
+   "k": "Drops on its back and lies still: until the end of the next turn predators lose interest and don't attack it. It ends its turn.",
+   "v": "あおむけに倒れてじっとする：次のターン終了まで捕食者は興味を失い、攻撃してこない。使うとターンが終わる。"
+  },
+  {
+   "k": "Alarm call",
+   "v": "警戒声"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
+   "v": "警報を発する：2マス以内の味方の動物は、次のターン終了まで待ち伏せされず、受けるダメージが15%減る。"
+  },
+  {
+   "k": "Death roll",
+   "v": "デスロール"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
+   "v": "隣の動物に攻撃し、かみついて回転する：ダメージが1.5倍、反撃なし。生き残った相手は拘束される（次のターン行動不可）。このターンの攻撃として扱う。"
+  },
+  {
+   "k": "Change colour",
+   "v": "体色変化"
+  },
+  {
+   "k": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
+   "v": "体の色を周囲に合わせて姿を消す：次のターン終了まで、移動か攻撃をするまでは何者にも攻撃されず、見つけられない。ソナーには見つかる。"
+  },
+  {
+   "k": "Sonar ping",
+   "v": "ソナー"
+  },
+  {
+   "k": "Sends out a burst of clicks: it sees 2 tiles further this turn, and camouflaged animals within 3 tiles are found.",
+   "v": "クリック音を連続で発する：このターンは視界が2マス広がり、3マス以内のカモフラージュした動物を見つける。"
+  },
+  {
+   "k": "Stampede",
+   "v": "暴走"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) lose an eighth of their HP.",
+   "v": "1回の行動で直線上を最大2マス突進する：通過したマス上とその隣（同じ層）にいる他勢力の動物はHPの8分の1を失う。"
+  },
+  {
+   "k": "Tail sweep",
+   "v": "尾の薙ぎ払い"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes 60% of a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "こん棒状やトゲのある尾をぐるりと振り回す：隣にいる他勢力の動物すべてに通常の一撃の60%のダメージを与え、反撃は受けない。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Howl",
+   "v": "遠吠え"
+  },
+  {
+   "k": "Howls to call the pack: the other animals of its side within 3 tiles get one more move this turn.",
+   "v": "遠吠えで群れを呼ぶ：3マス以内にいる味方のほかの動物は、このターンもう1回移動できる。"
+  },
+  {
+   "k": "Stoop",
+   "v": "急降下"
+  },
+  {
+   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "翼をたたんで空から急降下し、2マス以内の動物を襲う：通常の一撃の1.5倍のダメージ、反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Lunge feed",
+   "v": "突進採食"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there a twentieth of its size or less is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "口を開けて隣の群れの中を突き進む：そこにいる自分の20分の1以下の大きさの他勢力の動物はすべて丸呑みにされ、そのHPの半分を回復する。このターンの攻撃として扱う。"
+  },
+  {
+   "k": "Leap",
+   "v": "跳躍"
+  },
+  {
+   "k": "Bursts out of the water and glides or porpoises up to 2 tiles in a straight line for one action, and the next attack on it before the end of the next turn misses.",
+   "v": "1回の行動で水面から飛び出し、直線上を最大2マス滑空または跳ねて進む。次のターン終了までに受ける次の攻撃は外れる。"
+  },
+  {
+   "k": "Kick",
+   "v": "キック"
+  },
+  {
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
+   "v": "隣の動物を強く蹴る：反撃なしで通常の一撃を与え、空きがあれば1マス弾き飛ばす。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Reflex bleeding",
+   "v": "反射出血"
+  },
+  {
+   "k": "Oozes bitter, toxic blood from its knees: the next animal to attack it before the end of the next turn is poisoned.",
+   "v": "ひざから苦くて有毒な血をにじませる：次のターン終了までに次に攻撃してきた動物は毒を受ける。"
+  },
+  {
+   "k": "Lets out a thread of silk and floats off on the wind, up to 3 tiles in a straight line for one action.",
+   "v": "糸を出して風に乗って漂う。1回の行動で直線上を最大3マス進む。"
+  },
+  {
+   "k": "Glow lure",
+   "v": "光のルアー"
+  },
+  {
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
+   "v": "垂れ下がった糸を光らせる：隣にいる飛ぶ動物は引き寄せられて捕まる（次のターン行動不可）。"
+  },
+  {
+   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
+   "v": "泥の中を転げ回る：すぐにHPの15%を回復し、毒が消える。"
+  },
+  {
+   "k": "Heat ball",
+   "v": "熱殺蜂球"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
+   "v": "群れが隣の動物を囲んで玉になり、羽を震わせて蒸し焼きにする：対象は2ターンの間、毎ターンHPの8分の1を失う。"
+  },
+  {
+   "k": "Glue squirt",
+   "v": "粘液噴射"
+  },
+  {
+   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
+   "v": "兵隊が隣の動物にねばねばした粘液を吹きかける：対象は次のターンを失う。"
+  },
+  {
+   "k": "Spit venom",
+   "v": "毒吹き"
+  },
+  {
+   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
+   "v": "2マス以内の動物の目に毒液を吹きかける：目が見えなくなった相手は次のターンを失い、次のターン終了まで与えるダメージが30%減る。とどめは刺さない。"
+  },
+  {
+   "k": "Cavitation snap",
+   "v": "キャビテーション"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it loses a sixth of its HP and is stunned. It never kills.",
+   "v": "大きなはさみを猛スピードで閉じ、つぶれる泡が衝撃波を放つ：隣の動物はHPの6分の1を失い、気絶する。とどめは刺さない。"
+  },
+  {
+   "k": "Water jet",
+   "v": "水鉄砲"
+  },
+  {
+   "k": "Shoots a jet of water at an animal up to 2 tiles off and knocks it down: it loses a little HP and its next turn. It never kills.",
+   "v": "2マス以内の動物に水を発射して撃ち落とす：対象はHPを少し失い、次のターンを失う。とどめは刺さない。"
+  },
+  {
+   "k": "Slime cloud",
+   "v": "粘液の雲"
+  },
+  {
+   "k": "Pours out a cloud of slime: until the end of the next turn whatever attacks it chokes and loses its next turn, and it can't be swallowed.",
+   "v": "粘液の雲を出す：次のターン終了まで、攻撃してきた相手は息が詰まって次のターンを失い、自分は丸呑みにされない。"
+  },
+  {
+   "k": "Blood squirt",
+   "v": "血液噴射"
+  },
+  {
+   "k": "Ready to squirt foul blood from its eyes: the next animal to attack it before the end of the next turn is poisoned and loses its next turn.",
+   "v": "目から悪臭のする血を噴き出す構えをとる：次のターン終了までに次に攻撃してきた動物は毒を受け、次のターンを失う。"
+  },
+  {
+   "k": "Boiling spray",
+   "v": "高温噴射"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
+   "v": "尻から沸騰した化学物質を隣の動物に噴きつける：対象はHPの6分の1と次のターンを失う。とどめは刺さない。"
+  },
+  {
+   "k": "Bubble net",
+   "v": "バブルネット"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal a twentieth of its size or less on that tile and the tiles beside it is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "隣の魚群の周りに泡の輪を吐き、その中を下から突き上げる：そのマスと隣接マスにいる自分の20分の1以下の大きさの他勢力の動物はすべて丸呑みにされ、そのHPの半分を回復する。このターンの攻撃として扱う。"
+  },
+  {
+   "k": "Busy",
+   "v": "行動中"
+  },
+  {
+   "k": "Ready again next turn",
+   "v": "次のターンに再使用可能"
+  },
+  {
+   "k": "Ready again in {0} turns",
+   "v": "{0}ターン後に再使用可能"
+  },
+  {
+   "k": "It has already attacked this turn",
+   "v": "このターンはすでに攻撃した"
+  },
+  {
+   "k": "It can't move now",
+   "v": "今は移動できない"
+  },
+  {
+   "k": "No free way to go",
+   "v": "進める道がない"
+  },
+  {
+   "k": "No small prey next to it",
+   "v": "隣に小さな獲物がいない"
+  },
+  {
+   "k": "No foe in reach",
+   "v": "届く範囲に敵がいない"
+  },
+  {
+   "k": "It is unhurt",
+   "v": "傷を負っていない"
+  },
+  {
+   "k": "Nothing to aim at there",
+   "v": "そこには狙えるものがない"
+  },
+  {
+   "k": "The {0} squirted ink and can jet off (one more move this turn)",
+   "v": "{0}は墨を吐いた。素早く逃げられる（このターンもう1回移動）"
+  },
+  {
+   "k": "The {0} discharged: {1} stunned",
+   "v": "{0}が放電した：気絶 {1}"
+  },
+  {
+   "k": "The {0} slapped the water: the {1} is stunned",
+   "v": "{0}が水面をたたいた：{1}は気絶した"
+  },
+  {
+   "k": "The {0} glued the {1} down: it loses its next turn",
+   "v": "{0}が{1}を粘液で固めた：次のターンを失う"
+  },
+  {
+   "k": "The {0} snapped its claw: the shock wave stunned the {1}",
+   "v": "{0}がはさみを鳴らした：衝撃波で{1}が気絶した"
+  },
+  {
+   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
+   "v": "{0}が水を発射して{1}を撃ち落とした：次のターンを失う"
+  },
+  {
+   "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
+   "v": "{0}が威嚇した：ひるんだ {1}（次のターン終了まで与えるダメージ30%減）"
+  },
+  {
+   "k": "The {0} lit up and startled {1}: 30% less damage until the end of the next turn",
+   "v": "{0}が発光した：驚いた {1}（次のターン終了まで与えるダメージ30%減）"
+  },
+  {
+   "k": "The {0} is playing dead: predators leave it alone",
+   "v": "{0}は死んだふりをしている：捕食者は手を出さない"
+  },
+  {
+   "k": "The {0} called the alarm: {1} on guard",
+   "v": "{0}が警報を発した：警戒 {1}"
+  },
+  {
+   "k": "It can't attack there",
+   "v": "そこは攻撃できない"
+  },
+  {
+   "k": "The {0} changed colour and vanished into its surroundings",
+   "v": "{0}は体の色を変えて周囲に溶け込んだ"
+  },
+  {
+   "k": "The {0} sent out a sonar ping: it sees 2 tiles further this turn",
+   "v": "{0}がソナーを発した：このターンは視界が2マス広がる"
+  },
+  {
+   "k": "The {0} sent out a sonar ping and found {1}",
+   "v": "{0}がソナーを発し、{1}を見つけた"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles",
+   "v": "{0}は{1}マス暴走した"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles and trampled {2}",
+   "v": "{0}は{1}マス暴走し、{2}を踏みつけた"
+  },
+  {
+   "k": "The {0} leapt {1} tiles: the next attack on it misses",
+   "v": "{0}は{1}マス跳躍した：次の攻撃は外れる"
+  },
+  {
+   "k": "The {0} let out silk and drifted off on the wind, {1} tiles",
+   "v": "{0}は糸を出して風に乗り、{1}マス漂った"
+  },
+  {
+   "k": "The {0} swung its tail at nothing",
+   "v": "{0}は尾を振り回したが、何にも当たらなかった"
+  },
+  {
+   "k": "The {0} swept its tail round: {1} hit",
+   "v": "{0}が尾を薙ぎ払った：命中 {1}"
+  },
+  {
+   "k": "The {0} howled: {1} one more move this turn",
+   "v": "{0}が遠吠えした：このターンもう1回移動 {1}"
+  },
+  {
+   "k": "The {0} stooped on the {1} from the sky",
+   "v": "{0}が空から{1}に急降下した"
+  },
+  {
+   "k": "The {0} engulfed {1} (+{2} HP)",
+   "v": "{0}が{1}を丸呑みにした（+{2} HP）"
+  },
+  {
+   "k": "The {0} kicked the {1} and knocked it back",
+   "v": "{0}が{1}を蹴り飛ばした"
+  },
+  {
+   "k": "The {0} kicked the {1}",
+   "v": "{0}が{1}を蹴った"
+  },
+  {
+   "k": "The {0} is ready to squirt blood from its eyes: the next attacker is poisoned and its next turn lost",
+   "v": "{0}は目から血を噴く構えをとった：次の攻撃者は毒を受け、次のターンを失う"
+  },
+  {
+   "k": "The {0} oozes bitter blood: the next attacker is poisoned",
+   "v": "{0}は苦い血をにじませている：次の攻撃者は毒を受ける"
+  },
+  {
+   "k": "The {0} lit its lures: {1} caught in the threads",
+   "v": "{0}がルアーを光らせた：糸に捕まった {1}"
+  },
+  {
+   "k": "The {0} wallowed in the mud: healed and rid of poison",
+   "v": "{0}は泥の中を転げ回った：回復し、毒が消えた"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
+   "v": "{0}が{1}を囲んで蒸し焼きにした：2ターンの間HPを失う"
+  },
+  {
+   "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
+   "v": "{0}は粘液の雲を出した：攻撃してきた相手は息が詰まり、次のターンを失う"
+  },
+  {
+   "k": "The {0} blasted the {1} with boiling spray",
+   "v": "{0}が{1}に高温の噴射を浴びせた"
+  },
+  {
+   "k": "Nothing happens",
+   "v": "何も起こらない"
+  },
+  {
+   "k": "the {0} was puffed up",
+   "v": "{0}は膨らんでいた"
+  },
+  {
+   "k": "the {0} choked on slime and loses its next turn",
+   "v": "{0}は粘液で息が詰まり、次のターンを失う"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood and is poisoned",
+   "v": "{0}は苦い血を口にして毒を受けた"
+  },
+  {
+   "k": "Cowed: deals 30% less damage",
+   "v": "ひるみ：与えるダメージ30%減"
+  },
+  {
+   "k": "Puffed up: takes 40% less damage",
+   "v": "膨張：受けるダメージ40%減"
+  },
+  {
+   "k": "Playing dead: predators leave it alone",
+   "v": "死んだふり：捕食者が手を出さない"
+  },
+  {
+   "k": "On guard: can't be ambushed",
+   "v": "警戒：待ち伏せされない"
+  },
+  {
+   "k": "Hidden: can't be attacked until it moves or attacks",
+   "v": "潜伏：移動か攻撃をするまで攻撃されない"
+  },
+  {
+   "k": "Ready to dodge: the next attack misses",
+   "v": "回避態勢：次の攻撃が外れる"
+  },
+  {
+   "k": "Bitter blood: its next attacker is poisoned",
+   "v": "苦い血：次の攻撃者は毒を受ける"
+  },
+  {
+   "k": "Slimed: attackers choke",
+   "v": "粘液：攻撃者は息が詰まる"
+  },
+  {
+   "k": "Sonar: sees 2 tiles further this turn",
+   "v": "ソナー：このターンは視界が2マス広がる"
+  },
+  {
+   "k": "nothing",
+   "v": "なし"
+  },
+  {
+   "k": " and ",
+   "v": "と"
+  },
+  {
+   "k": "{0} groups",
+   "v": "{0}グループ"
+  },
+  {
+   "k": "No foe next to it",
+   "v": "隣に敵がいない"
+  },
+  {
+   "k": "Click a marked tile to use {0}",
+   "v": "マークされたマスをクリックして{0}を使用"
+  },
+  {
+   "k": "Not now: {0}",
+   "v": "今は使えない：{0}"
+  },
+  {
+   "k": "Then ready again next turn.",
+   "v": "その後、次のターンに再使用可能。"
+  },
+  {
+   "k": "Then ready again in {0} turns.",
+   "v": "その後、{0}ターン後に再使用可能。"
+  },
+  {
+   "k": "the {0} rolled with it in its jaws",
+   "v": "{0}はくわえたまま回転した"
+  },
+  {
+   "k": "the {0} was cowed",
+   "v": "{0}はひるんだ"
+  },
+  {
+   "k": "the {0} is held and loses its next turn",
+   "v": "{0}は拘束され、次のターンを失う"
+  },
+  {
+   "k": "Black-necked Spitting Cobra",
+   "v": "クロクビドクフキコブラ"
+  },
+  {
+   "k": "An African cobra up to 2.2 m long that defends itself by spitting: muscles squeeze its venom glands and a fine spray shoots from forward-facing holes in its fangs, aimed at the eyes of a threat up to 2-3 m away. The venom causes intense pain and can blind. It still bites to kill, eating rodents, toads, lizards and birds, and rears and spreads a narrow hood when cornered.",
+   "v": "全長2.2メートルに達するアフリカのコブラで、毒を吹きかけて身を守る。筋肉が毒腺を締めつけると、牙の前向きの穴から細かい霧が噴き出し、2〜3メートル先の相手の目を狙う。毒は激しい痛みを引き起こし、失明させることもある。それでも獲物はかみついて仕留め、ネズミなどの齧歯類、ヒキガエル、トカゲ、鳥を食べる。追い詰められると鎌首をもたげ、細いフードを広げる。"
+  },
+  {
+   "k": "Bigclaw Snapping Shrimp",
+   "v": "ビッグクロー・テッポウエビ"
+  },
+  {
+   "k": "A pistol shrimp of the western Atlantic whose one oversized claw snaps shut so fast that it shoots out a jet of water and a collapsing bubble: the bubble bursts with a crack louder than a gunshot underwater, a flash of light and a shock wave that stuns or kills small prey. Colonies of snapping shrimp crackle loudly enough to confuse sonar.",
+   "v": "西大西洋にすむテッポウエビで、特大のはさみの片方を猛スピードで閉じ、水流とつぶれる泡を撃ち出す。泡は水中で銃声よりも大きな破裂音とともにはじけ、閃光と衝撃波を放って小さな獲物を気絶させたり殺したりする。テッポウエビの群れが立てるパチパチという音は、ソナーを混乱させるほど大きい。"
+  },
+  {
+   "k": "Banded Archerfish",
+   "v": "テッポウウオ"
+  },
+  {
+   "k": "A fish of Asian and Australian mangroves and estuaries that hunts insects above the water: pressing its tongue against a groove in the roof of its mouth, it shoots a jet of water up to 2-3 m that knocks prey off leaves and twigs, correcting for the bend of light at the surface. Young fish learn to aim by watching older ones.",
+   "v": "アジアとオーストラリアのマングローブや河口にすみ、水面の上にいる昆虫を狩る魚。口の天井にある溝に舌を押し当て、最大2〜3メートルの水鉄砲を放って葉や小枝から獲物を撃ち落とす。水面での光の屈折も補正して狙う。若い魚は年長の魚を見て狙い方を覚える。"
+  },
+  {
+   "k": "Atlantic Hagfish",
+   "v": "タイセイヨウヌタウナギ"
+  },
+  {
+   "k": "An eel-shaped, nearly blind, jawless fish of the cold North Atlantic seabed that burrows into dead and dying animals and eats them from the inside, rasping flesh with tooth-like plates on its tongue. Seized by a predator, it floods the water from rows of glands with litres of slime that clogs the attacker's gills, then ties itself in a knot to wipe itself clean.",
+   "v": "北大西洋の冷たい海底にすむ、ウナギのような形でほとんど目の見えない無顎類。死んだ動物や死にかけた動物の体に潜り込んで内側から食べ、舌にある歯のような板で肉を削り取る。捕食者にくわえられると、並んだ腺から何リットルもの粘液を水中に放ち、攻撃者のえらを詰まらせる。その後、自分の体を結び目にして粘液をぬぐい落とす。"
+  },
+  {
+   "k": "Texas Horned Lizard",
+   "v": "テキサスツノトカゲ"
+  },
+  {
+   "k": "A flat, round, spiny lizard of the dry plains of North America that eats mostly harvester ants. Sand-coloured and crowned with horns, it relies on camouflage first; if a fox or coyote grabs it, it raises the blood pressure in its head until it squirts a stream of foul-tasting blood from its eyes, up to a metre or more.",
+   "v": "北アメリカの乾いた平原にすむ、平たく丸い体にトゲのあるトカゲで、おもにシュウカクアリを食べる。砂色の体と角の冠をもち、まずはカモフラージュに頼る。キツネやコヨーテにつかまると、頭の血圧を上げて目から悪臭のする血を1メートル以上も噴き出す。"
+  },
+  {
+   "k": "Bombardier Beetle",
+   "v": "ホソクビゴミムシ"
+  },
+  {
+   "k": "A small European ground beetle that hunts other insects at night. Attacked, it mixes hydroquinones and hydrogen peroxide with enzymes in a chamber at the tip of its abdomen; the reaction heats the mix to boiling and fires it out with an audible pop, in rapid pulses, at whatever is attacking it, swivelling the tip to aim.",
+   "v": "夜にほかの昆虫を狩る、ヨーロッパの小さなオサムシの仲間。襲われると、腹の先の小部屋でヒドロキノンと過酸化水素を酵素と混ぜる。反応で混合物は沸騰するほど熱くなり、聞こえるほどの「ポン」という音とともに、すばやいパルスで攻撃者に向けて噴射される。腹の先を回して狙いを定める。"
+  },
+  {
+   "k": "Humpback Whale",
+   "v": "ザトウクジラ"
+  },
+  {
+   "k": "A baleen whale of up to 16 m with flippers a third of its length, famous for its long songs and its leaps. Groups hunt herring and krill with bubble nets: one whale blows a rising spiral of bubbles round a shoal, trapping it in a shrinking curtain, and the whales lunge up through the middle with their mouths open. Humpbacks also defend seals and other whales from orcas.",
+   "v": "体長16メートルに達するヒゲクジラで、体長の3分の1もある胸びれをもち、長い歌とジャンプで知られる。群れでバブルネットを使ってニシンやオキアミを狩る。1頭が魚群の周りに渦を巻いて上る泡を吹き出し、縮んでいく泡のカーテンに閉じ込めると、クジラたちが口を開けて中央を突き上がる。ザトウクジラはアザラシやほかのクジラをシャチから守ることもある。"
+  },
+  {
+   "k": "The {0} discharged, but nothing was near",
+   "v": "{0}が放電したが、近くには何もいなかった"
+  },
+  {
+   "k": "The {0} sprayed the {1}, which loses its next turn",
+   "v": "{0}が{1}に噴射した：{1}は次のターンを失う"
+  },
+  {
+   "k": "The {0} put on a show, but nothing near was impressed",
+   "v": "{0}は威嚇したが、近くでひるむものはいなかった"
+  },
+  {
+   "k": "The {0} puffed itself up: 40% less damage, can't be swallowed",
+   "v": "{0}は体を膨らませた：受けるダメージ40%減、丸呑みにされない"
+  },
+  {
+   "k": "The {0} howled, but none of its pack was near",
+   "v": "{0}が遠吠えしたが、近くに群れの仲間はいなかった"
+  },
+  {
+   "k": "The {0} spat venom in the eyes of the {1}: blinded, it loses its next turn and deals 30% less damage",
+   "v": "{0}が{1}の目に毒を吹きかけた：目が見えなくなり、次のターンを失い、与えるダメージが30%減る"
+  },
+  {
+   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
+   "v": "{0}は目に血を浴びた：毒を受け、次のターンを失う"
+  },
+  {
+   "k": "{0} attacked the {1}, which leapt clear",
+   "v": "{0}が{1}を攻撃したが、{1}は跳んでかわした"
+  },
+  {
+   "k": "{0} went for the {1}, which played dead: it lost interest",
+   "v": "{0}が{1}に襲いかかったが、{1}は死んだふりをした：{0}は興味を失った"
+  },
+  {
+   "k": "Mud wallow",
+   "v": "泥浴び"
   }
  ]
 }

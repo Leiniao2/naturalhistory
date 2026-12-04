@@ -26399,6 +26399,614 @@
   {
    "k": "Your {0} wrecked a {1}",
    "v": "Dein Tier ({0}) hat zerstört: {1}"
+  },
+  {
+   "k": "Ink jet",
+   "v": "Tintenstrahl"
+  },
+  {
+   "k": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
+   "v": "Stößt eine Tintenwolke aus und schießt davon: eine Bewegung mehr in dieser Runde, und sein Feld bleibt bis zum Ende der nächsten Runde in Tinte gehüllt (niemand kann hineinsehen oder es angreifen)."
+  },
+  {
+   "k": "Electric discharge",
+   "v": "Elektrische Entladung"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "Schickt eine starke Entladung durch das Wasser um sich: Jedes fremde Tier auf seinem Feld und den Nachbarfeldern seiner Ebene verliert ein Sechstel seiner LP und ist betäubt (keine Aktionen in der nächsten Runde). Tötet nie."
+  },
+  {
+   "k": "Noxious spray",
+   "v": "Ätzender Sprühstrahl"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
+   "v": "Sprüht eine brennende Chemikalie auf ein benachbartes Tier: Es verliert ein Zehntel seiner LP und seine nächste Runde. Tötet nie."
+  },
+  {
+   "k": "Tail slap",
+   "v": "Schwanzschlag"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "Schlägt mit dem Schwanz aufs Wasser, wie Orcas, um Heringe zu betäuben: Das benachbarte Tier verliert ein Achtel seiner LP und ist betäubt (keine Aktionen in der nächsten Runde). Tötet nie."
+  },
+  {
+   "k": "Threat display",
+   "v": "Drohgebärde"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed, dealing 30% less damage until the end of the next turn.",
+   "v": "Brüllt, trompetet oder trommelt sich auf die Brust: Benachbarte fremde Tiere, die nicht größer sind als es, werden eingeschüchtert und richten bis zum Ende der nächsten Runde 30 % weniger Schaden an."
+  },
+  {
+   "k": "Light burst",
+   "v": "Lichtblitz"
+  },
+  {
+   "k": "Lights up in a blinding burst of bioluminescence: foreign animals next to it are startled, dealing 30% less damage until the end of the next turn.",
+   "v": "Leuchtet in einem grellen Biolumineszenzblitz auf: Benachbarte fremde Tiere erschrecken und richten bis zum Ende der nächsten Runde 30 % weniger Schaden an."
+  },
+  {
+   "k": "Puff up",
+   "v": "Aufblähen"
+  },
+  {
+   "k": "Gulps air and swells to twice its size: until the end of the next turn it takes 40% less damage and can't be swallowed whole.",
+   "v": "Schluckt Luft und schwillt auf doppelte Größe an: Bis zum Ende der nächsten Runde erleidet es 40 % weniger Schaden und kann nicht im Ganzen verschluckt werden."
+  },
+  {
+   "k": "Play dead",
+   "v": "Totstellen"
+  },
+  {
+   "k": "Drops on its back and lies still: until the end of the next turn predators lose interest and don't attack it. It ends its turn.",
+   "v": "Lässt sich auf den Rücken fallen und bleibt reglos liegen: Bis zum Ende der nächsten Runde verlieren Raubtiere das Interesse und greifen es nicht an. Beendet seine Runde."
+  },
+  {
+   "k": "Alarm call",
+   "v": "Warnruf"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
+   "v": "Schlägt Alarm: Die Tiere seiner Seite im Umkreis von 2 Feldern können bis zum Ende der nächsten Runde nicht aus dem Hinterhalt angegriffen werden und erleiden 15 % weniger Schaden."
+  },
+  {
+   "k": "Death roll",
+   "v": "Todesrolle"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
+   "v": "Greift ein benachbartes Tier an, packt zu und dreht sich: anderthalbfacher Schaden, kein Gegenangriff, und ein Überlebender wird festgehalten (keine Aktionen in der nächsten Runde). Zählt als sein Angriff für diese Runde."
+  },
+  {
+   "k": "Change colour",
+   "v": "Farbwechsel"
+  },
+  {
+   "k": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
+   "v": "Passt seine Farbe der Umgebung an und verschwindet: Bis zum Ende der nächsten Runde kann nichts es angreifen oder ausmachen, bis es sich bewegt oder angreift. Ein Sonarimpuls spürt es auf."
+  },
+  {
+   "k": "Sonar ping",
+   "v": "Sonarimpuls"
+  },
+  {
+   "k": "Sends out a burst of clicks: it sees 2 tiles further this turn, and camouflaged animals within 3 tiles are found.",
+   "v": "Sendet eine Salve von Klicklauten aus: Es sieht in dieser Runde 2 Felder weiter, und getarnte Tiere im Umkreis von 3 Feldern werden entdeckt."
+  },
+  {
+   "k": "Stampede",
+   "v": "Ansturm"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) lose an eighth of their HP.",
+   "v": "Donnert in gerader Linie davon, bis zu 2 Felder für eine Aktion: Fremde Tiere auf und neben den überquerten Feldern (in seiner Ebene) verlieren ein Achtel ihrer LP."
+  },
+  {
+   "k": "Tail sweep",
+   "v": "Schwanzrundschlag"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes 60% of a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Schwingt seinen Keulen- oder Stachelschwanz einmal ringsum: Jedes benachbarte fremde Tier erleidet 60 % eines normalen Hiebs, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
+  },
+  {
+   "k": "Howl",
+   "v": "Heulen"
+  },
+  {
+   "k": "Howls to call the pack: the other animals of its side within 3 tiles get one more move this turn.",
+   "v": "Heult, um das Rudel zu rufen: Die anderen Tiere seiner Seite im Umkreis von 3 Feldern erhalten in dieser Runde eine Bewegung mehr."
+  },
+  {
+   "k": "Stoop",
+   "v": "Sturzflug"
+  },
+  {
+   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Legt die Flügel an und stürzt sich aus dem Himmel auf ein Tier bis zu 2 Felder entfernt: anderthalbfacher normaler Hieb, ohne Gegenangriff. Zählt als sein Angriff für diese Runde; tötet nie."
+  },
+  {
+   "k": "Lunge feed",
+   "v": "Schlingangriff"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there a twentieth of its size or less is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "Stößt mit offenem Maul durch einen benachbarten Schwarm: Jedes fremde Tier dort, das höchstens ein Zwanzigstel seiner Größe hat, wird verschluckt, und es heilt um die Hälfte ihrer LP. Zählt als sein Angriff für diese Runde."
+  },
+  {
+   "k": "Leap",
+   "v": "Sprung"
+  },
+  {
+   "k": "Bursts out of the water and glides or porpoises up to 2 tiles in a straight line for one action, and the next attack on it before the end of the next turn misses.",
+   "v": "Schießt aus dem Wasser und gleitet oder springt delfinartig bis zu 2 Felder in gerader Linie für eine Aktion, und der nächste Angriff auf es vor Ende der nächsten Runde geht daneben."
+  },
+  {
+   "k": "Kick",
+   "v": "Tritt"
+  },
+  {
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
+   "v": "Ein kräftiger Tritt gegen ein benachbartes Tier: ein normaler Hieb, ohne Gegenangriff, und es wird ein Feld zurückgestoßen, wenn Platz ist. Zählt als sein Angriff für diese Runde; tötet nie."
+  },
+  {
+   "k": "Reflex bleeding",
+   "v": "Reflexbluten"
+  },
+  {
+   "k": "Oozes bitter, toxic blood from its knees: the next animal to attack it before the end of the next turn is poisoned.",
+   "v": "Sondert bitteres, giftiges Blut aus den Knien ab: Das nächste Tier, das es vor Ende der nächsten Runde angreift, wird vergiftet."
+  },
+  {
+   "k": "Lets out a thread of silk and floats off on the wind, up to 3 tiles in a straight line for one action.",
+   "v": "Lässt einen Seidenfaden aus und schwebt mit dem Wind davon, bis zu 3 Felder in gerader Linie für eine Aktion."
+  },
+  {
+   "k": "Glow lure",
+   "v": "Leuchtköder"
+  },
+  {
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
+   "v": "Bringt seine herabhängenden Fäden zum Leuchten: Benachbarte fliegende Tiere werden angelockt und gefangen (keine Aktionen in der nächsten Runde)."
+  },
+  {
+   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
+   "v": "Wälzt sich im Schlamm: heilt sofort 15 % seiner LP und wird das Gift los."
+  },
+  {
+   "k": "Heat ball",
+   "v": "Hitzeball"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
+   "v": "Der Schwarm umhüllt ein benachbartes Tier als Kugel und summt, bis es gar ist: Es verliert 2 Runden lang pro Runde ein Achtel seiner LP."
+  },
+  {
+   "k": "Glue squirt",
+   "v": "Leimspritzer"
+  },
+  {
+   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
+   "v": "Soldaten spritzen klebrigen Leim auf ein benachbartes Tier: Es verliert seine nächste Runde."
+  },
+  {
+   "k": "Spit venom",
+   "v": "Gift spucken"
+  },
+  {
+   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
+   "v": "Spuckt Gift in die Augen eines Tieres bis zu 2 Felder entfernt: Geblendet verliert es seine nächste Runde und richtet bis zum Ende der nächsten Runde 30 % weniger Schaden an. Tötet nie."
+  },
+  {
+   "k": "Cavitation snap",
+   "v": "Kavitationsknall"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it loses a sixth of its HP and is stunned. It never kills.",
+   "v": "Lässt seine große Schere so schnell zuschnappen, dass eine zerplatzende Blase eine Druckwelle aussendet: Das benachbarte Tier verliert ein Sechstel seiner LP und ist betäubt. Tötet nie."
+  },
+  {
+   "k": "Water jet",
+   "v": "Wasserstrahl"
+  },
+  {
+   "k": "Shoots a jet of water at an animal up to 2 tiles off and knocks it down: it loses a little HP and its next turn. It never kills.",
+   "v": "Schießt einen Wasserstrahl auf ein Tier bis zu 2 Felder entfernt und wirft es um: Es verliert ein paar LP und seine nächste Runde. Tötet nie."
+  },
+  {
+   "k": "Slime cloud",
+   "v": "Schleimwolke"
+  },
+  {
+   "k": "Pours out a cloud of slime: until the end of the next turn whatever attacks it chokes and loses its next turn, and it can't be swallowed.",
+   "v": "Stößt eine Schleimwolke aus: Bis zum Ende der nächsten Runde würgt jeder Angreifer und verliert seine nächste Runde, und es kann nicht verschluckt werden."
+  },
+  {
+   "k": "Blood squirt",
+   "v": "Blutspritzer"
+  },
+  {
+   "k": "Ready to squirt foul blood from its eyes: the next animal to attack it before the end of the next turn is poisoned and loses its next turn.",
+   "v": "Bereit, übles Blut aus den Augen zu spritzen: Das nächste Tier, das es vor Ende der nächsten Runde angreift, wird vergiftet und verliert seine nächste Runde."
+  },
+  {
+   "k": "Boiling spray",
+   "v": "Kochender Strahl"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
+   "v": "Schießt einen kochend heißen Chemikalienstrahl aus dem Hinterleib auf ein benachbartes Tier: Es verliert ein Sechstel seiner LP und seine nächste Runde. Tötet nie."
+  },
+  {
+   "k": "Bubble net",
+   "v": "Blasennetz"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal a twentieth of its size or less on that tile and the tiles beside it is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "Bläst einen Blasenring um einen benachbarten Schwarm und stößt von unten hindurch: Jedes fremde Tier auf diesem Feld und den angrenzenden Feldern, das höchstens ein Zwanzigstel seiner Größe hat, wird verschluckt, und es heilt um die Hälfte ihrer LP. Zählt als sein Angriff für diese Runde."
+  },
+  {
+   "k": "Busy",
+   "v": "Beschäftigt"
+  },
+  {
+   "k": "Ready again next turn",
+   "v": "Nächste Runde wieder bereit"
+  },
+  {
+   "k": "Ready again in {0} turns",
+   "v": "In {0} Runden wieder bereit"
+  },
+  {
+   "k": "It has already attacked this turn",
+   "v": "Hat in dieser Runde schon angegriffen"
+  },
+  {
+   "k": "It can't move now",
+   "v": "Kann sich gerade nicht bewegen"
+  },
+  {
+   "k": "No free way to go",
+   "v": "Kein freier Weg"
+  },
+  {
+   "k": "No small prey next to it",
+   "v": "Keine kleine Beute daneben"
+  },
+  {
+   "k": "No foe in reach",
+   "v": "Kein Feind in Reichweite"
+  },
+  {
+   "k": "It is unhurt",
+   "v": "Es ist unverletzt"
+  },
+  {
+   "k": "Nothing to aim at there",
+   "v": "Dort gibt es kein Ziel"
+  },
+  {
+   "k": "The {0} squirted ink and can jet off (one more move this turn)",
+   "v": "{0} hat Tinte ausgestoßen und kann davonschießen (eine Bewegung mehr in dieser Runde)"
+  },
+  {
+   "k": "The {0} discharged: {1} stunned",
+   "v": "{0} hat sich entladen und {1} betäubt"
+  },
+  {
+   "k": "The {0} slapped the water: the {1} is stunned",
+   "v": "{0} hat aufs Wasser geschlagen: {1} ist betäubt"
+  },
+  {
+   "k": "The {0} glued the {1} down: it loses its next turn",
+   "v": "{0} hat {1} festgeklebt: verliert die nächste Runde"
+  },
+  {
+   "k": "The {0} snapped its claw: the shock wave stunned the {1}",
+   "v": "{0} hat die Schere zuschnappen lassen: Die Druckwelle betäubte {1}"
+  },
+  {
+   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
+   "v": "{0} hat {1} mit einem Wasserstrahl umgeworfen: verliert die nächste Runde"
+  },
+  {
+   "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
+   "v": "{0} hat {1} eingeschüchtert: 30 % weniger Schaden bis zum Ende der nächsten Runde"
+  },
+  {
+   "k": "The {0} lit up and startled {1}: 30% less damage until the end of the next turn",
+   "v": "{0} hat aufgeleuchtet und {1} erschreckt: 30 % weniger Schaden bis zum Ende der nächsten Runde"
+  },
+  {
+   "k": "The {0} is playing dead: predators leave it alone",
+   "v": "{0} stellt sich tot: Raubtiere lassen es in Ruhe"
+  },
+  {
+   "k": "The {0} called the alarm: {1} on guard",
+   "v": "{0} hat Alarm geschlagen: {1} in Alarmbereitschaft"
+  },
+  {
+   "k": "It can't attack there",
+   "v": "Dort kann es nicht angreifen"
+  },
+  {
+   "k": "The {0} changed colour and vanished into its surroundings",
+   "v": "{0} hat die Farbe gewechselt und ist mit der Umgebung verschmolzen"
+  },
+  {
+   "k": "The {0} sent out a sonar ping: it sees 2 tiles further this turn",
+   "v": "{0} hat einen Sonarimpuls ausgesandt: sieht in dieser Runde 2 Felder weiter"
+  },
+  {
+   "k": "The {0} sent out a sonar ping and found {1}",
+   "v": "{0} hat einen Sonarimpuls ausgesandt und {1} entdeckt"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles",
+   "v": "{0} ist {1} Felder weit losgestürmt"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles and trampled {2}",
+   "v": "{0} ist {1} Felder weit losgestürmt und hat {2} niedergetrampelt"
+  },
+  {
+   "k": "The {0} leapt {1} tiles: the next attack on it misses",
+   "v": "{0} ist {1} Felder gesprungen: Der nächste Angriff darauf geht daneben"
+  },
+  {
+   "k": "The {0} let out silk and drifted off on the wind, {1} tiles",
+   "v": "{0} hat Seide ausgelassen und ist mit dem Wind {1} Felder weit davongetrieben"
+  },
+  {
+   "k": "The {0} swung its tail at nothing",
+   "v": "{0} hat mit dem Schwanz ins Leere geschlagen"
+  },
+  {
+   "k": "The {0} swept its tail round: {1} hit",
+   "v": "{0} hat den Schwanz herumgeschwungen und {1} getroffen"
+  },
+  {
+   "k": "The {0} howled: {1} one more move this turn",
+   "v": "{0} hat geheult: eine Bewegung mehr in dieser Runde für {1}"
+  },
+  {
+   "k": "The {0} stooped on the {1} from the sky",
+   "v": "{0} ist im Sturzflug auf {1} herabgestoßen"
+  },
+  {
+   "k": "The {0} engulfed {1} (+{2} HP)",
+   "v": "{0} hat {1} verschlungen (+{2} LP)"
+  },
+  {
+   "k": "The {0} kicked the {1} and knocked it back",
+   "v": "{0} hat {1} getreten und zurückgestoßen"
+  },
+  {
+   "k": "The {0} kicked the {1}",
+   "v": "{0} hat {1} getreten"
+  },
+  {
+   "k": "The {0} is ready to squirt blood from its eyes: the next attacker is poisoned and its next turn lost",
+   "v": "{0} ist bereit, Blut aus den Augen zu spritzen: Der nächste Angreifer wird vergiftet und verliert seine nächste Runde"
+  },
+  {
+   "k": "The {0} oozes bitter blood: the next attacker is poisoned",
+   "v": "{0} sondert bitteres Blut ab: Der nächste Angreifer wird vergiftet"
+  },
+  {
+   "k": "The {0} lit its lures: {1} caught in the threads",
+   "v": "{0} hat seine Leuchtköder entzündet und {1} in den Fäden gefangen"
+  },
+  {
+   "k": "The {0} wallowed in the mud: healed and rid of poison",
+   "v": "{0} hat sich im Schlamm gesuhlt: geheilt und das Gift los"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
+   "v": "{0} hat {1} als Kugel umhüllt und gegart: verliert 2 Runden lang LP"
+  },
+  {
+   "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
+   "v": "{0} hat eine Schleimwolke ausgestoßen: Jeder Angreifer würgt und verliert seine nächste Runde"
+  },
+  {
+   "k": "The {0} blasted the {1} with boiling spray",
+   "v": "{0} hat {1} mit einem kochenden Strahl beschossen"
+  },
+  {
+   "k": "Nothing happens",
+   "v": "Nichts passiert"
+  },
+  {
+   "k": "the {0} was puffed up",
+   "v": "{0} war aufgebläht"
+  },
+  {
+   "k": "the {0} choked on slime and loses its next turn",
+   "v": "{0} hat an Schleim gewürgt und verliert die nächste Runde"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood and is poisoned",
+   "v": "{0} hat einen Mundvoll bitteres Blut abbekommen und ist vergiftet"
+  },
+  {
+   "k": "Cowed: deals 30% less damage",
+   "v": "Eingeschüchtert: richtet 30 % weniger Schaden an"
+  },
+  {
+   "k": "Puffed up: takes 40% less damage",
+   "v": "Aufgebläht: erleidet 40 % weniger Schaden"
+  },
+  {
+   "k": "Playing dead: predators leave it alone",
+   "v": "Totgestellt: Raubtiere lassen es in Ruhe"
+  },
+  {
+   "k": "On guard: can't be ambushed",
+   "v": "Auf der Hut: kann nicht aus dem Hinterhalt angegriffen werden"
+  },
+  {
+   "k": "Hidden: can't be attacked until it moves or attacks",
+   "v": "Versteckt: kann nicht angegriffen werden, bis es sich bewegt oder angreift"
+  },
+  {
+   "k": "Ready to dodge: the next attack misses",
+   "v": "Ausweichbereit: Der nächste Angriff geht daneben"
+  },
+  {
+   "k": "Bitter blood: its next attacker is poisoned",
+   "v": "Bitteres Blut: Sein nächster Angreifer wird vergiftet"
+  },
+  {
+   "k": "Slimed: attackers choke",
+   "v": "Verschleimt: Angreifer würgen"
+  },
+  {
+   "k": "Sonar: sees 2 tiles further this turn",
+   "v": "Sonar: sieht in dieser Runde 2 Felder weiter"
+  },
+  {
+   "k": "nothing",
+   "v": "nichts"
+  },
+  {
+   "k": " and ",
+   "v": " und "
+  },
+  {
+   "k": "{0} groups",
+   "v": "{0} Gruppen"
+  },
+  {
+   "k": "No foe next to it",
+   "v": "Kein Feind daneben"
+  },
+  {
+   "k": "Click a marked tile to use {0}",
+   "v": "Klicke auf ein markiertes Feld, um {0} einzusetzen"
+  },
+  {
+   "k": "Not now: {0}",
+   "v": "Gerade nicht: {0}"
+  },
+  {
+   "k": "Then ready again next turn.",
+   "v": "Danach in der nächsten Runde wieder bereit."
+  },
+  {
+   "k": "Then ready again in {0} turns.",
+   "v": "Danach in {0} Runden wieder bereit."
+  },
+  {
+   "k": "the {0} rolled with it in its jaws",
+   "v": "{0} hat sich mit ihm im Maul gedreht"
+  },
+  {
+   "k": "the {0} was cowed",
+   "v": "{0} wurde eingeschüchtert"
+  },
+  {
+   "k": "the {0} is held and loses its next turn",
+   "v": "{0} wird festgehalten und verliert die nächste Runde"
+  },
+  {
+   "k": "Black-necked Spitting Cobra",
+   "v": "Schwarzhals-Speikobra"
+  },
+  {
+   "k": "An African cobra up to 2.2 m long that defends itself by spitting: muscles squeeze its venom glands and a fine spray shoots from forward-facing holes in its fangs, aimed at the eyes of a threat up to 2-3 m away. The venom causes intense pain and can blind. It still bites to kill, eating rodents, toads, lizards and birds, and rears and spreads a narrow hood when cornered.",
+   "v": "Eine afrikanische Kobra von bis zu 2,2 m Länge, die sich durch Spucken verteidigt: Muskeln pressen ihre Giftdrüsen zusammen, und ein feiner Sprühnebel schießt aus nach vorn gerichteten Öffnungen in ihren Giftzähnen, gezielt auf die Augen einer Bedrohung bis zu 2–3 m entfernt. Das Gift verursacht heftige Schmerzen und kann blind machen. Zum Töten beißt sie dennoch; sie frisst Nagetiere, Kröten, Echsen und Vögel, und in die Enge getrieben richtet sie sich auf und spreizt einen schmalen Nackenschild."
+  },
+  {
+   "k": "Bigclaw Snapping Shrimp",
+   "v": "Großscheren-Knallkrebs"
+  },
+  {
+   "k": "A pistol shrimp of the western Atlantic whose one oversized claw snaps shut so fast that it shoots out a jet of water and a collapsing bubble: the bubble bursts with a crack louder than a gunshot underwater, a flash of light and a shock wave that stuns or kills small prey. Colonies of snapping shrimp crackle loudly enough to confuse sonar.",
+   "v": "Ein Knallkrebs des westlichen Atlantiks, dessen eine übergroße Schere so schnell zuschnappt, dass sie einen Wasserstrahl und eine in sich zusammenfallende Blase erzeugt: Die Blase platzt unter Wasser mit einem Knall, lauter als ein Schuss, mit einem Lichtblitz und einer Druckwelle, die kleine Beute betäubt oder tötet. Kolonien von Knallkrebsen knistern so laut, dass sie Sonar stören."
+  },
+  {
+   "k": "Banded Archerfish",
+   "v": "Schützenfisch"
+  },
+  {
+   "k": "A fish of Asian and Australian mangroves and estuaries that hunts insects above the water: pressing its tongue against a groove in the roof of its mouth, it shoots a jet of water up to 2-3 m that knocks prey off leaves and twigs, correcting for the bend of light at the surface. Young fish learn to aim by watching older ones.",
+   "v": "Ein Fisch der Mangroven und Flussmündungen Asiens und Australiens, der Insekten über dem Wasser jagt: Er presst die Zunge gegen eine Rinne im Gaumen und schießt einen Wasserstrahl bis zu 2–3 m weit, der Beute von Blättern und Zweigen holt, wobei er die Lichtbrechung an der Oberfläche ausgleicht. Jungfische lernen das Zielen, indem sie ältere beobachten."
+  },
+  {
+   "k": "Atlantic Hagfish",
+   "v": "Atlantischer Schleimaal"
+  },
+  {
+   "k": "An eel-shaped, nearly blind, jawless fish of the cold North Atlantic seabed that burrows into dead and dying animals and eats them from the inside, rasping flesh with tooth-like plates on its tongue. Seized by a predator, it floods the water from rows of glands with litres of slime that clogs the attacker's gills, then ties itself in a knot to wipe itself clean.",
+   "v": "Ein aalförmiger, fast blinder, kieferloser Fisch vom kalten Meeresgrund des Nordatlantiks, der sich in tote und sterbende Tiere bohrt und sie von innen auffrisst, wobei er das Fleisch mit zahnartigen Platten auf der Zunge abraspelt. Packt ihn ein Räuber, flutet er das Wasser aus Drüsenreihen mit literweise Schleim, der die Kiemen des Angreifers verstopft, und knotet sich dann selbst, um sich sauber abzustreifen."
+  },
+  {
+   "k": "Texas Horned Lizard",
+   "v": "Texas-Krötenechse"
+  },
+  {
+   "k": "A flat, round, spiny lizard of the dry plains of North America that eats mostly harvester ants. Sand-coloured and crowned with horns, it relies on camouflage first; if a fox or coyote grabs it, it raises the blood pressure in its head until it squirts a stream of foul-tasting blood from its eyes, up to a metre or more.",
+   "v": "Eine flache, rundliche, stachelige Echse der trockenen Ebenen Nordamerikas, die sich vor allem von Ernteameisen ernährt. Sandfarben und mit Hörnern gekrönt, verlässt sie sich zuerst auf Tarnung; packt ein Fuchs oder Kojote sie, erhöht sie den Blutdruck im Kopf, bis sie einen Strahl übel schmeckenden Blutes aus den Augen spritzt, einen Meter weit oder mehr."
+  },
+  {
+   "k": "Bombardier Beetle",
+   "v": "Bombardierkäfer"
+  },
+  {
+   "k": "A small European ground beetle that hunts other insects at night. Attacked, it mixes hydroquinones and hydrogen peroxide with enzymes in a chamber at the tip of its abdomen; the reaction heats the mix to boiling and fires it out with an audible pop, in rapid pulses, at whatever is attacking it, swivelling the tip to aim.",
+   "v": "Ein kleiner europäischer Laufkäfer, der nachts andere Insekten jagt. Wird er angegriffen, mischt er Hydrochinone und Wasserstoffperoxid mit Enzymen in einer Kammer an der Hinterleibsspitze; die Reaktion erhitzt das Gemisch bis zum Sieden und schießt es mit hörbarem Knall in schnellen Stößen auf den Angreifer, wobei er die Spitze zum Zielen dreht."
+  },
+  {
+   "k": "Humpback Whale",
+   "v": "Buckelwal"
+  },
+  {
+   "k": "A baleen whale of up to 16 m with flippers a third of its length, famous for its long songs and its leaps. Groups hunt herring and krill with bubble nets: one whale blows a rising spiral of bubbles round a shoal, trapping it in a shrinking curtain, and the whales lunge up through the middle with their mouths open. Humpbacks also defend seals and other whales from orcas.",
+   "v": "Ein Bartenwal von bis zu 16 m mit Brustflossen von einem Drittel seiner Körperlänge, berühmt für seine langen Gesänge und seine Sprünge. Gruppen jagen Heringe und Krill mit Blasennetzen: Ein Wal bläst eine aufsteigende Blasenspirale um einen Schwarm und schließt ihn in einem schrumpfenden Vorhang ein, und die Wale stoßen mit offenem Maul durch die Mitte nach oben. Buckelwale verteidigen auch Robben und andere Wale gegen Orcas."
+  },
+  {
+   "k": "The {0} discharged, but nothing was near",
+   "v": "{0} hat sich entladen, aber nichts war in der Nähe"
+  },
+  {
+   "k": "The {0} sprayed the {1}, which loses its next turn",
+   "v": "{0} hat {1} besprüht, das die nächste Runde verliert"
+  },
+  {
+   "k": "The {0} put on a show, but nothing near was impressed",
+   "v": "{0} hat sich aufgespielt, aber nichts in der Nähe war beeindruckt"
+  },
+  {
+   "k": "The {0} puffed itself up: 40% less damage, can't be swallowed",
+   "v": "{0} hat sich aufgebläht: 40 % weniger Schaden, kann nicht verschluckt werden"
+  },
+  {
+   "k": "The {0} howled, but none of its pack was near",
+   "v": "{0} hat geheult, aber niemand aus seinem Rudel war in der Nähe"
+  },
+  {
+   "k": "The {0} spat venom in the eyes of the {1}: blinded, it loses its next turn and deals 30% less damage",
+   "v": "{0} hat {1} mit Gift geblendet: verliert die nächste Runde und richtet 30 % weniger Schaden an"
+  },
+  {
+   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
+   "v": "{0} hat Blut in die Augen bekommen: vergiftet, verliert die nächste Runde"
+  },
+  {
+   "k": "{0} attacked the {1}, which leapt clear",
+   "v": "{0} griff {1} an, das davonsprang"
+  },
+  {
+   "k": "{0} went for the {1}, which played dead: it lost interest",
+   "v": "{0} ging auf {1} los, das sich totstellte, und verlor das Interesse"
+  },
+  {
+   "k": "Mud wallow",
+   "v": "Schlammbad"
   }
  ]
 }

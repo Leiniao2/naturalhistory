@@ -26399,6 +26399,614 @@
   {
    "k": "Your {0} wrecked a {1}",
    "v": "Ваш {0} разрушил: {1}"
+  },
+  {
+   "k": "Ink jet",
+   "v": "Чернильный рывок"
+  },
+  {
+   "k": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
+   "v": "Выпускает облако чернил и уносится реактивным рывком: ещё одно перемещение в этом ходу, а его клетка остаётся затемнённой до конца следующего хода (никто не видит, что в ней, и не может её атаковать)."
+  },
+  {
+   "k": "Electric discharge",
+   "v": "Электрический разряд"
+  },
+  {
+   "k": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "Пускает сильный разряд через окружающую воду: каждое чужое животное на его клетке и соседних клетках его слоя теряет шестую часть ОЗ и оглушается (нет действий на следующем ходу). Никогда не убивает."
+  },
+  {
+   "k": "Noxious spray",
+   "v": "Едкая струя"
+  },
+  {
+   "k": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
+   "v": "Брызгает жгучим веществом на соседнее животное: оно теряет десятую часть ОЗ и пропускает следующий ход. Никогда не убивает."
+  },
+  {
+   "k": "Tail slap",
+   "v": "Удар хвостом"
+  },
+  {
+   "k": "Slaps the water with its tail, as killer whales do to stun herring: the animal next to it loses an eighth of its HP and is stunned (no actions next turn). It never kills.",
+   "v": "Бьёт хвостом по воде, как косатки, оглушающие сельдь: соседнее животное теряет восьмую часть ОЗ и оглушается (нет действий на следующем ходу). Никогда не убивает."
+  },
+  {
+   "k": "Threat display",
+   "v": "Угрожающая демонстрация"
+  },
+  {
+   "k": "Roars, trumpets or beats its chest: foreign animals next to it that are no bigger than it are cowed, dealing 30% less damage until the end of the next turn.",
+   "v": "Рычит, трубит или бьёт себя в грудь: соседние чужие животные не крупнее его запуганы и наносят на 30% меньше урона до конца следующего хода."
+  },
+  {
+   "k": "Light burst",
+   "v": "Вспышка света"
+  },
+  {
+   "k": "Lights up in a blinding burst of bioluminescence: foreign animals next to it are startled, dealing 30% less damage until the end of the next turn.",
+   "v": "Вспыхивает ослепительным биолюминесцентным светом: соседние чужие животные пугаются и наносят на 30% меньше урона до конца следующего хода."
+  },
+  {
+   "k": "Puff up",
+   "v": "Раздуться"
+  },
+  {
+   "k": "Gulps air and swells to twice its size: until the end of the next turn it takes 40% less damage and can't be swallowed whole.",
+   "v": "Заглатывает воздух и раздувается вдвое: до конца следующего хода получает на 40% меньше урона, и его нельзя проглотить целиком."
+  },
+  {
+   "k": "Play dead",
+   "v": "Притвориться мёртвым"
+  },
+  {
+   "k": "Drops on its back and lies still: until the end of the next turn predators lose interest and don't attack it. It ends its turn.",
+   "v": "Падает на спину и замирает: до конца следующего хода хищники теряют к нему интерес и не нападают. Его ход заканчивается."
+  },
+  {
+   "k": "Alarm call",
+   "v": "Сигнал тревоги"
+  },
+  {
+   "k": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
+   "v": "Подаёт сигнал тревоги: животных его стороны в пределах 2 клеток нельзя застать врасплох, и они получают на 15% меньше урона до конца следующего хода."
+  },
+  {
+   "k": "Death roll",
+   "v": "Смертельное вращение"
+  },
+  {
+   "k": "Attacks an animal next to it, grips and spins: half again as much damage, no counterattack, and a survivor is held (no actions next turn). It is its attack for the turn.",
+   "v": "Атакует соседнее животное, хватает и вращается: в полтора раза больше урона, без контратаки, а выживший удерживается (нет действий на следующем ходу). Это его атака за ход."
+  },
+  {
+   "k": "Change colour",
+   "v": "Сменить окраску"
+  },
+  {
+   "k": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
+   "v": "Меняет окраску под цвет окружения и исчезает: до конца следующего хода никто не может его атаковать или заметить, пока он не переместится или не атакует. Импульс сонара его обнаруживает."
+  },
+  {
+   "k": "Sonar ping",
+   "v": "Импульс сонара"
+  },
+  {
+   "k": "Sends out a burst of clicks: it sees 2 tiles further this turn, and camouflaged animals within 3 tiles are found.",
+   "v": "Издаёт серию щелчков: в этом ходу видит на 2 клетки дальше и обнаруживает замаскированных животных в пределах 3 клеток."
+  },
+  {
+   "k": "Stampede",
+   "v": "Натиск"
+  },
+  {
+   "k": "Thunders off in a straight line, up to 2 tiles for one action: foreign animals on and next to the tiles it crosses (in its layer) lose an eighth of their HP.",
+   "v": "С грохотом несётся по прямой, до 2 клеток за одно действие: чужие животные на пересекаемых клетках и рядом с ними (в его слое) теряют восьмую часть ОЗ."
+  },
+  {
+   "k": "Tail sweep",
+   "v": "Взмах хвостом"
+  },
+  {
+   "k": "Swings its clubbed or spiked tail all the way round: every foreign animal next to it takes 60% of a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Описывает полный круг булавовидным или шипастым хвостом: каждое соседнее чужое животное получает 60% обычного удара, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Howl",
+   "v": "Вой"
+  },
+  {
+   "k": "Howls to call the pack: the other animals of its side within 3 tiles get one more move this turn.",
+   "v": "Воет, созывая стаю: другие животные его стороны в пределах 3 клеток получают ещё одно перемещение в этом ходу."
+  },
+  {
+   "k": "Stoop",
+   "v": "Пикирование"
+  },
+  {
+   "k": "Folds its wings and drops out of the sky on an animal up to 2 tiles off: half again a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Складывает крылья и падает с неба на животное в пределах 2 клеток: в полтора раза сильнее обычного удара, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Lunge feed",
+   "v": "Бросок с раскрытой пастью"
+  },
+  {
+   "k": "Lunges open-mouthed through a swarm next to it: every foreign animal there a twentieth of its size or less is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "С раскрытой пастью бросается сквозь соседний рой: каждое чужое животное там размером в двадцатую часть его или меньше проглатывается, и он восстанавливает половину их ОЗ. Это его атака за ход."
+  },
+  {
+   "k": "Leap",
+   "v": "Прыжок"
+  },
+  {
+   "k": "Bursts out of the water and glides or porpoises up to 2 tiles in a straight line for one action, and the next attack on it before the end of the next turn misses.",
+   "v": "Выпрыгивает из воды и планирует или скачет, как дельфин, до 2 клеток по прямой за одно действие, а следующая атака на него до конца следующего хода промахивается."
+  },
+  {
+   "k": "Kick",
+   "v": "Удар ногой"
+  },
+  {
+   "k": "A powerful kick at an animal next to it: a normal blow, with no counterattack, and it is knocked back a tile if there is room. It is its attack for the turn; it never kills.",
+   "v": "Мощный удар ногой по соседнему животному: обычный удар, без контратаки, и цель отбрасывается на клетку, если есть место. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Reflex bleeding",
+   "v": "Рефлекторное кровотечение"
+  },
+  {
+   "k": "Oozes bitter, toxic blood from its knees: the next animal to attack it before the end of the next turn is poisoned.",
+   "v": "Выделяет горькую ядовитую кровь из коленных суставов: следующее животное, которое нападёт на него до конца следующего хода, отравляется."
+  },
+  {
+   "k": "Lets out a thread of silk and floats off on the wind, up to 3 tiles in a straight line for one action.",
+   "v": "Выпускает шёлковую нить и улетает по ветру, до 3 клеток по прямой за одно действие."
+  },
+  {
+   "k": "Glow lure",
+   "v": "Светящаяся приманка"
+  },
+  {
+   "k": "Lights its hanging threads: flying animals next to it are drawn in and caught (no actions next turn).",
+   "v": "Зажигает свисающие нити: соседние летающие животные слетаются на свет и запутываются (нет действий на следующем ходу)."
+  },
+  {
+   "k": "Rolls in the mud: heals 15% of its HP at once and is rid of poison.",
+   "v": "Валяется в грязи: сразу восстанавливает 15% ОЗ и избавляется от яда."
+  },
+  {
+   "k": "Heat ball",
+   "v": "Тепловой шар"
+  },
+  {
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
+   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: оно теряет восьмую часть ОЗ за ход в течение 2 ходов."
+  },
+  {
+   "k": "Glue squirt",
+   "v": "Струя клея"
+  },
+  {
+   "k": "Soldiers squirt sticky glue at an animal next to it: it loses its next turn.",
+   "v": "Солдаты брызгают липким клеем на соседнее животное: оно пропускает следующий ход."
+  },
+  {
+   "k": "Spit venom",
+   "v": "Плевок ядом"
+  },
+  {
+   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
+   "v": "Плюёт ядом в глаза животному в пределах 2 клеток: ослеплённое, оно пропускает следующий ход и наносит на 30% меньше урона до конца следующего хода. Никогда не убивает."
+  },
+  {
+   "k": "Cavitation snap",
+   "v": "Кавитационный щелчок"
+  },
+  {
+   "k": "Snaps its big claw shut so fast that a collapsing bubble sends out a shock wave: the animal next to it loses a sixth of its HP and is stunned. It never kills.",
+   "v": "Захлопывает большую клешню так быстро, что схлопывающийся пузырь порождает ударную волну: соседнее животное теряет шестую часть ОЗ и оглушается. Никогда не убивает."
+  },
+  {
+   "k": "Water jet",
+   "v": "Струя воды"
+  },
+  {
+   "k": "Shoots a jet of water at an animal up to 2 tiles off and knocks it down: it loses a little HP and its next turn. It never kills.",
+   "v": "Выстреливает струёй воды в животное в пределах 2 клеток и сбивает его: оно теряет немного ОЗ и пропускает следующий ход. Никогда не убивает."
+  },
+  {
+   "k": "Slime cloud",
+   "v": "Облако слизи"
+  },
+  {
+   "k": "Pours out a cloud of slime: until the end of the next turn whatever attacks it chokes and loses its next turn, and it can't be swallowed.",
+   "v": "Выпускает облако слизи: до конца следующего хода тот, кто на него нападёт, задыхается и пропускает следующий ход, а его самого нельзя проглотить."
+  },
+  {
+   "k": "Blood squirt",
+   "v": "Струя крови"
+  },
+  {
+   "k": "Ready to squirt foul blood from its eyes: the next animal to attack it before the end of the next turn is poisoned and loses its next turn.",
+   "v": "Готов брызнуть мерзкой кровью из глаз: следующее животное, которое нападёт на него до конца следующего хода, отравляется и пропускает следующий ход."
+  },
+  {
+   "k": "Boiling spray",
+   "v": "Кипящая струя"
+  },
+  {
+   "k": "Blasts a boiling chemical spray from its rear at an animal next to it: it loses a sixth of its HP and its next turn. It never kills.",
+   "v": "Выстреливает из брюшка кипящей едкой струёй в соседнее животное: оно теряет шестую часть ОЗ и пропускает следующий ход. Никогда не убивает."
+  },
+  {
+   "k": "Bubble net",
+   "v": "Пузырьковая сеть"
+  },
+  {
+   "k": "Blows a ring of bubbles round a shoal next to it and lunges up through it: every foreign animal a twentieth of its size or less on that tile and the tiles beside it is swallowed, and it heals by half their HP. It is its attack for the turn.",
+   "v": "Выдувает кольцо пузырей вокруг соседнего косяка и бросается сквозь него вверх: каждое чужое животное размером в двадцатую часть его или меньше на этой клетке и соседних с ней проглатывается, и он восстанавливает половину их ОЗ. Это его атака за ход."
+  },
+  {
+   "k": "Busy",
+   "v": "Занят"
+  },
+  {
+   "k": "Ready again next turn",
+   "v": "Снова готово на следующем ходу"
+  },
+  {
+   "k": "Ready again in {0} turns",
+   "v": "Снова готово через {0} хода"
+  },
+  {
+   "k": "It has already attacked this turn",
+   "v": "В этом ходу он уже атаковал"
+  },
+  {
+   "k": "It can't move now",
+   "v": "Сейчас не может двигаться"
+  },
+  {
+   "k": "No free way to go",
+   "v": "Нет свободного пути"
+  },
+  {
+   "k": "No small prey next to it",
+   "v": "Рядом нет мелкой добычи"
+  },
+  {
+   "k": "No foe in reach",
+   "v": "Нет врагов в досягаемости"
+  },
+  {
+   "k": "It is unhurt",
+   "v": "Он невредим"
+  },
+  {
+   "k": "Nothing to aim at there",
+   "v": "Там не во что целиться"
+  },
+  {
+   "k": "The {0} squirted ink and can jet off (one more move this turn)",
+   "v": "{0} выпустил чернила и может уйти рывком (ещё одно перемещение в этом ходу)"
+  },
+  {
+   "k": "The {0} discharged: {1} stunned",
+   "v": "{0} дал разряд (оглушены: {1})"
+  },
+  {
+   "k": "The {0} slapped the water: the {1} is stunned",
+   "v": "{0} ударил по воде: {1} оглушён"
+  },
+  {
+   "k": "The {0} glued the {1} down: it loses its next turn",
+   "v": "{0} обрызгал клеем: {1} пропускает следующий ход"
+  },
+  {
+   "k": "The {0} snapped its claw: the shock wave stunned the {1}",
+   "v": "{0} щёлкнул клешнёй: {1} оглушён ударной волной"
+  },
+  {
+   "k": "The {0} shot the {1} down with a jet of water: it loses its next turn",
+   "v": "{0} сбил струёй воды: {1} пропускает следующий ход"
+  },
+  {
+   "k": "The {0} cowed {1}: 30% less damage until the end of the next turn",
+   "v": "{0} запугал: {1} — на 30% меньше урона до конца следующего хода"
+  },
+  {
+   "k": "The {0} lit up and startled {1}: 30% less damage until the end of the next turn",
+   "v": "{0} вспыхнул и напугал: {1} — на 30% меньше урона до конца следующего хода"
+  },
+  {
+   "k": "The {0} is playing dead: predators leave it alone",
+   "v": "{0} притворяется мёртвым: хищники его не трогают"
+  },
+  {
+   "k": "The {0} called the alarm: {1} on guard",
+   "v": "{0} подал сигнал тревоги (настороже: {1})"
+  },
+  {
+   "k": "It can't attack there",
+   "v": "Сюда атаковать нельзя"
+  },
+  {
+   "k": "The {0} changed colour and vanished into its surroundings",
+   "v": "{0} сменил окраску и слился с окружением"
+  },
+  {
+   "k": "The {0} sent out a sonar ping: it sees 2 tiles further this turn",
+   "v": "{0} подал импульс сонара: в этом ходу видит на 2 клетки дальше"
+  },
+  {
+   "k": "The {0} sent out a sonar ping and found {1}",
+   "v": "{0} подал импульс сонара и обнаружил: {1}"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles",
+   "v": "{0} промчался на {1} клетки"
+  },
+  {
+   "k": "The {0} stampeded {1} tiles and trampled {2}",
+   "v": "{0} промчался на {1} клетки и растоптал: {2}"
+  },
+  {
+   "k": "The {0} leapt {1} tiles: the next attack on it misses",
+   "v": "{0} прыгнул на {1} клетки: следующая атака на него промахнётся"
+  },
+  {
+   "k": "The {0} let out silk and drifted off on the wind, {1} tiles",
+   "v": "{0} выпустил шёлк и улетел по ветру на {1} клетки"
+  },
+  {
+   "k": "The {0} swung its tail at nothing",
+   "v": "{0} взмахнул хвостом впустую"
+  },
+  {
+   "k": "The {0} swept its tail round: {1} hit",
+   "v": "{0} описал хвостом круг (задеты: {1})"
+  },
+  {
+   "k": "The {0} howled: {1} one more move this turn",
+   "v": "{0} завыл (ещё одно перемещение в этом ходу: {1})"
+  },
+  {
+   "k": "The {0} stooped on the {1} from the sky",
+   "v": "{0} спикировал с неба на {1}"
+  },
+  {
+   "k": "The {0} engulfed {1} (+{2} HP)",
+   "v": "{0} проглотил: {1} (+{2} ОЗ)"
+  },
+  {
+   "k": "The {0} kicked the {1} and knocked it back",
+   "v": "{0} лягнул и отбросил: {1}"
+  },
+  {
+   "k": "The {0} kicked the {1}",
+   "v": "{0} лягнул: {1}"
+  },
+  {
+   "k": "The {0} is ready to squirt blood from its eyes: the next attacker is poisoned and its next turn lost",
+   "v": "{0} готов брызнуть кровью из глаз: следующий нападающий будет отравлен и пропустит ход"
+  },
+  {
+   "k": "The {0} oozes bitter blood: the next attacker is poisoned",
+   "v": "{0} выделяет горькую кровь: следующий нападающий будет отравлен"
+  },
+  {
+   "k": "The {0} lit its lures: {1} caught in the threads",
+   "v": "{0} зажёг приманки (запутались в нитях: {1})"
+  },
+  {
+   "k": "The {0} wallowed in the mud: healed and rid of poison",
+   "v": "{0} вывалялся в грязи: ОЗ восстановлены, яд выведен"
+  },
+  {
+   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
+   "v": "{0} облепил и перегрел: {1} теряет ОЗ в течение 2 ходов"
+  },
+  {
+   "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
+   "v": "{0} выпустил облако слизи: напавший задохнётся и пропустит следующий ход"
+  },
+  {
+   "k": "The {0} blasted the {1} with boiling spray",
+   "v": "{0} обдал кипящей струёй: {1}"
+  },
+  {
+   "k": "Nothing happens",
+   "v": "Ничего не происходит"
+  },
+  {
+   "k": "the {0} was puffed up",
+   "v": "{0} был раздут"
+  },
+  {
+   "k": "the {0} choked on slime and loses its next turn",
+   "v": "{0} захлебнулся слизью и пропускает следующий ход"
+  },
+  {
+   "k": "the {0} got a mouthful of bitter blood and is poisoned",
+   "v": "{0} хлебнул горькой крови и отравлен"
+  },
+  {
+   "k": "Cowed: deals 30% less damage",
+   "v": "Запуган: наносит на 30% меньше урона"
+  },
+  {
+   "k": "Puffed up: takes 40% less damage",
+   "v": "Раздут: получает на 40% меньше урона"
+  },
+  {
+   "k": "Playing dead: predators leave it alone",
+   "v": "Притворяется мёртвым: хищники его не трогают"
+  },
+  {
+   "k": "On guard: can't be ambushed",
+   "v": "Настороже: нельзя застать врасплох"
+  },
+  {
+   "k": "Hidden: can't be attacked until it moves or attacks",
+   "v": "Скрыт: нельзя атаковать, пока он не переместится или не атакует"
+  },
+  {
+   "k": "Ready to dodge: the next attack misses",
+   "v": "Готов увернуться: следующая атака промахнётся"
+  },
+  {
+   "k": "Bitter blood: its next attacker is poisoned",
+   "v": "Горькая кровь: следующий нападающий будет отравлен"
+  },
+  {
+   "k": "Slimed: attackers choke",
+   "v": "В слизи: нападающие задыхаются"
+  },
+  {
+   "k": "Sonar: sees 2 tiles further this turn",
+   "v": "Сонар: в этом ходу видит на 2 клетки дальше"
+  },
+  {
+   "k": "nothing",
+   "v": "никто"
+  },
+  {
+   "k": " and ",
+   "v": " и "
+  },
+  {
+   "k": "{0} groups",
+   "v": "групп: {0}"
+  },
+  {
+   "k": "No foe next to it",
+   "v": "Рядом нет врагов"
+  },
+  {
+   "k": "Click a marked tile to use {0}",
+   "v": "Нажмите на отмеченную клетку, чтобы применить «{0}»"
+  },
+  {
+   "k": "Not now: {0}",
+   "v": "Сейчас нельзя: {0}"
+  },
+  {
+   "k": "Then ready again next turn.",
+   "v": "Затем снова готово на следующем ходу."
+  },
+  {
+   "k": "Then ready again in {0} turns.",
+   "v": "Затем снова готово через {0} хода."
+  },
+  {
+   "k": "the {0} rolled with it in its jaws",
+   "v": "{0} закрутился, сжимая его в челюстях"
+  },
+  {
+   "k": "the {0} was cowed",
+   "v": "{0} был запуган"
+  },
+  {
+   "k": "the {0} is held and loses its next turn",
+   "v": "{0} удержан и пропускает следующий ход"
+  },
+  {
+   "k": "Black-necked Spitting Cobra",
+   "v": "Черношейная плюющаяся кобра"
+  },
+  {
+   "k": "An African cobra up to 2.2 m long that defends itself by spitting: muscles squeeze its venom glands and a fine spray shoots from forward-facing holes in its fangs, aimed at the eyes of a threat up to 2-3 m away. The venom causes intense pain and can blind. It still bites to kill, eating rodents, toads, lizards and birds, and rears and spreads a narrow hood when cornered.",
+   "v": "Африканская кобра длиной до 2,2 м, которая защищается плевками: мышцы сжимают ядовитые железы, и тонкая струйка вылетает из направленных вперёд отверстий в зубах прямо в глаза угрозе на расстоянии до 2–3 м. Яд вызывает сильную боль и может ослепить. Убивает она по-прежнему укусом, питаясь грызунами, жабами, ящерицами и птицами, а загнанная в угол поднимается и раздувает узкий капюшон."
+  },
+  {
+   "k": "Bigclaw Snapping Shrimp",
+   "v": "Большеклешнёвая креветка-щелкун"
+  },
+  {
+   "k": "A pistol shrimp of the western Atlantic whose one oversized claw snaps shut so fast that it shoots out a jet of water and a collapsing bubble: the bubble bursts with a crack louder than a gunshot underwater, a flash of light and a shock wave that stuns or kills small prey. Colonies of snapping shrimp crackle loudly enough to confuse sonar.",
+   "v": "Креветка-щелкун западной Атлантики, единственная огромная клешня которой захлопывается так быстро, что выбрасывает струю воды и схлопывающийся пузырь: под водой он лопается с треском громче выстрела, вспышкой света и ударной волной, оглушающей или убивающей мелкую добычу. Колонии креветок-щелкунов трещат так громко, что сбивают с толку сонары."
+  },
+  {
+   "k": "Banded Archerfish",
+   "v": "Обыкновенный брызгун"
+  },
+  {
+   "k": "A fish of Asian and Australian mangroves and estuaries that hunts insects above the water: pressing its tongue against a groove in the roof of its mouth, it shoots a jet of water up to 2-3 m that knocks prey off leaves and twigs, correcting for the bend of light at the surface. Young fish learn to aim by watching older ones.",
+   "v": "Рыба мангров и эстуариев Азии и Австралии, охотящаяся на насекомых над водой: прижимая язык к желобку на нёбе, она выстреливает струёй воды на 2–3 м и сбивает добычу с листьев и веток, делая поправку на преломление света на поверхности. Молодые рыбы учатся целиться, наблюдая за старшими."
+  },
+  {
+   "k": "Atlantic Hagfish",
+   "v": "Атлантическая миксина"
+  },
+  {
+   "k": "An eel-shaped, nearly blind, jawless fish of the cold North Atlantic seabed that burrows into dead and dying animals and eats them from the inside, rasping flesh with tooth-like plates on its tongue. Seized by a predator, it floods the water from rows of glands with litres of slime that clogs the attacker's gills, then ties itself in a knot to wipe itself clean.",
+   "v": "Угреобразная, почти слепая бесчелюстная рыба со дна холодной Северной Атлантики, которая забирается в мёртвых и умирающих животных и поедает их изнутри, соскребая плоть зубовидными пластинками на языке. Схваченная хищником, она выпускает из рядов желёз литры слизи, забивающей жабры нападающего, а затем завязывается узлом, чтобы счистить её с себя."
+  },
+  {
+   "k": "Texas Horned Lizard",
+   "v": "Техасская рогатая ящерица"
+  },
+  {
+   "k": "A flat, round, spiny lizard of the dry plains of North America that eats mostly harvester ants. Sand-coloured and crowned with horns, it relies on camouflage first; if a fox or coyote grabs it, it raises the blood pressure in its head until it squirts a stream of foul-tasting blood from its eyes, up to a metre or more.",
+   "v": "Плоская округлая шипастая ящерица засушливых равнин Северной Америки, питающаяся в основном муравьями-жнецами. Песочного цвета и увенчанная рогами, она полагается прежде всего на маскировку; если её схватит лиса или койот, она поднимает давление крови в голове, пока из глаз не брызнет струя мерзкой на вкус крови — на метр и дальше."
+  },
+  {
+   "k": "Bombardier Beetle",
+   "v": "Жук-бомбардир"
+  },
+  {
+   "k": "A small European ground beetle that hunts other insects at night. Attacked, it mixes hydroquinones and hydrogen peroxide with enzymes in a chamber at the tip of its abdomen; the reaction heats the mix to boiling and fires it out with an audible pop, in rapid pulses, at whatever is attacking it, swivelling the tip to aim.",
+   "v": "Небольшая европейская жужелица, охотящаяся ночью на других насекомых. При нападении она смешивает гидрохиноны и перекись водорода с ферментами в камере на конце брюшка; реакция нагревает смесь до кипения и с отчётливым хлопком выбрасывает её быстрыми импульсами в нападающего, а кончик брюшка поворачивается, прицеливаясь."
+  },
+  {
+   "k": "Humpback Whale",
+   "v": "Горбатый кит"
+  },
+  {
+   "k": "A baleen whale of up to 16 m with flippers a third of its length, famous for its long songs and its leaps. Groups hunt herring and krill with bubble nets: one whale blows a rising spiral of bubbles round a shoal, trapping it in a shrinking curtain, and the whales lunge up through the middle with their mouths open. Humpbacks also defend seals and other whales from orcas.",
+   "v": "Усатый кит длиной до 16 м с грудными плавниками в треть длины тела, знаменитый долгими песнями и прыжками. Группы охотятся на сельдь и криль с помощью пузырьковых сетей: один кит выпускает вокруг косяка восходящую спираль пузырей, запирая его в сужающейся завесе, и киты бросаются вверх через середину с раскрытыми пастями. Горбачи также защищают тюленей и других китов от косаток."
+  },
+  {
+   "k": "The {0} discharged, but nothing was near",
+   "v": "{0} дал разряд, но рядом никого не было"
+  },
+  {
+   "k": "The {0} sprayed the {1}, which loses its next turn",
+   "v": "{0} обрызгал: {1} пропускает следующий ход"
+  },
+  {
+   "k": "The {0} put on a show, but nothing near was impressed",
+   "v": "{0} устроил представление, но рядом никто не впечатлился"
+  },
+  {
+   "k": "The {0} puffed itself up: 40% less damage, can't be swallowed",
+   "v": "{0} раздулся: на 40% меньше урона, нельзя проглотить"
+  },
+  {
+   "k": "The {0} howled, but none of its pack was near",
+   "v": "{0} завыл, но рядом не было никого из стаи"
+  },
+  {
+   "k": "The {0} spat venom in the eyes of the {1}: blinded, it loses its next turn and deals 30% less damage",
+   "v": "{0} плюнул ядом в глаза: {1} ослеплён, пропускает следующий ход и наносит на 30% меньше урона"
+  },
+  {
+   "k": "the {0} got blood in its eyes: poisoned, it loses its next turn",
+   "v": "{0} получил кровь в глаза: отравлен и пропускает следующий ход"
+  },
+  {
+   "k": "{0} attacked the {1}, which leapt clear",
+   "v": "{0} напал на {1}, но тот отпрыгнул"
+  },
+  {
+   "k": "{0} went for the {1}, which played dead: it lost interest",
+   "v": "{0} бросился на {1}, но тот притворился мёртвым: интерес пропал"
+  },
+  {
+   "k": "Mud wallow",
+   "v": "Грязевая ванна"
   }
  ]
 }
