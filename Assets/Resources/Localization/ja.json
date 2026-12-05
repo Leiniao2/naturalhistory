@@ -21206,7 +21206,7 @@
   },
   {
    "k": "Salpingoeca rosetta",
-   "v": "Salpingoeca rosetta"
+   "v": "サルピンゴエカ・ロゼッタ"
   },
   {
    "k": "Lagerpeton",
@@ -25674,7 +25674,7 @@
   },
   {
    "k": "Duria Antiquior",
-   "v": "Duria Antiquior"
+   "v": "ドゥリア・アンティクィオル（太古のドーセット）"
   },
   {
    "k": "The Country of the Iguanodon",
@@ -27557,8 +27557,8 @@
    "v": "{0}が再現した（−{1} EP）"
   },
   {
-   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{1}に初めて現れ、それぞれの系統の根元にいる動物が{0}種。生息地だけで生きていけるものを先に並べます。似た動物は一つにまとめ、あなたの生物地理区のものがあればそれを表示します。同じ動物を複数の枠に選べます。"
+   "k": "{0} animals alive in the {1} that can live off their habitat alone, as near the base of the tree as possible. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{1}に生きていて、生息地だけで生きていける動物が{0}種。できるだけ系統樹の根元に近いものを選んでいます。似た動物は一つにまとめ、あなたの生物地理区のものがあればそれを表示します。同じ動物を複数の枠に選べます。"
   },
   {
    "k": "You once had it, and all your groups of it are gone.",
@@ -28023,6 +28023,814 @@
   {
    "k": "Loaded \"{0}\"",
    "v": "「{0}」をロードしました"
+  },
+  {
+   "k": "Cooksonia barrandei",
+   "v": "クックソニア・バランデイ"
+  },
+  {
+   "k": "Hedeia",
+   "v": "ヘデイア"
+  },
+  {
+   "k": "Sciadophyton",
+   "v": "スキアドフィトン"
+  },
+  {
+   "k": "Kidstonophyton",
+   "v": "キドストノフィトン"
+  },
+  {
+   "k": "Remyophyton",
+   "v": "レミオフィトン"
+  },
+  {
+   "k": "Huvenia",
+   "v": "フベニア"
+  },
+  {
+   "k": "Stockmansella",
+   "v": "ストックマンセラ"
+  },
+  {
+   "k": "Hicklingia",
+   "v": "ヒックリンギア"
+  },
+  {
+   "k": "Dawsonites",
+   "v": "ドーソニテス"
+  },
+  {
+   "k": "Eophyllophyton",
+   "v": "エオフィロフィトン"
+  },
+  {
+   "k": "Serrulacaulis",
+   "v": "セルラカウリス"
+  },
+  {
+   "k": "Discalis",
+   "v": "ディスカリス"
+  },
+  {
+   "k": "Adoketophyton",
+   "v": "アドケトフィトン"
+  },
+  {
+   "k": "Haskinsia",
+   "v": "ハスキンシア"
+  },
+  {
+   "k": "Colpodexylon",
+   "v": "コルポデキシロン"
+  },
+  {
+   "k": "Duisbergia",
+   "v": "デュイスベルギア"
+  },
+  {
+   "k": "Barinophyton",
+   "v": "バリノフィトン"
+  },
+  {
+   "k": "Iridopteris",
+   "v": "イリドプテリス"
+  },
+  {
+   "k": "Longostachys",
+   "v": "ロンゴスタキス"
+  },
+  {
+   "k": "Noeggerathia",
+   "v": "ネゲラチア"
+  },
+  {
+   "k": "Selaginellites",
+   "v": "セラギネリテス"
+  },
+  {
+   "k": "Sphenopteridium",
+   "v": "スフェノプテリジウム"
+  },
+  {
+   "k": "Rhacopteris",
+   "v": "ラコプテリス"
+  },
+  {
+   "k": "Tedelea",
+   "v": "テデレア"
+  },
+  {
+   "k": "Biological soil crust",
+   "v": "生物土壌クラスト"
+  },
+  {
+   "k": "Early sporangium plant",
+   "v": "初期の胞子嚢植物"
+  },
+  {
+   "k": "Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together.",
+   "v": "シアノバクテリアや藻類、菌類からなる黒っぽくもろい皮膜で、最初の土壌をつなぎとめていた。"
+  },
+  {
+   "k": "Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores.",
+   "v": "オマーンのオルドビス紀の小さな胞子嚢。胞子だけでなく、陸上植物そのものの体として知られる最古の化石。"
+  },
+  {
+   "k": "The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia.",
+   "v": "ボヘミアの4億3200万年前の岩石から見つかった、最古のクックソニア。"
+  },
+  {
+   "k": "Australian plant whose forked stems end in flat-topped clusters of spore sacs.",
+   "v": "二又に分かれた茎の先に、平らな胞子嚢の房をつけるオーストラリアの植物。"
+  },
+  {
+   "k": "Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland.",
+   "v": "柄のついた小さな杯。初期植物の有性世代で、ラインラントの前期デボン紀によく見られる。"
+  },
+  {
+   "k": "Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup.",
+   "v": "リニアの雄性配偶体で、先端に精子をつくる平たい杯がある。"
+  },
+  {
+   "k": "Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh.",
+   "v": "ほふく茎を伸ばしてライニーの温泉湿地に広がった繊細なリニア植物。"
+  },
+  {
+   "k": "Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks.",
+   "v": "リニアに似たラインラントの植物で、胞子嚢が短い側枝の上についていた。"
+  },
+  {
+   "k": "Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole.",
+   "v": "ベルギーの干潟をはうリニア植物で、胞子嚢がまるごと外れ落ちた。"
+  },
+  {
+   "k": "A bushy tuft of forked stems with sporangia on short stalks, from Scotland.",
+   "v": "短い柄に胞子嚢をつけた二又の茎がこんもり茂る、スコットランドの植物。"
+  },
+  {
+   "k": "Trimerophyte with drooping clusters of paired spore sacs.",
+   "v": "対になった胞子嚢の房を垂れ下げるトリメロフィトン類。"
+  },
+  {
+   "k": "Among the first plants with true leaves: tiny forked fronds, from Yunnan.",
+   "v": "本当の葉をもった最初期の植物の一つ。雲南産の、二又に分かれた小さな葉。"
+  },
+  {
+   "k": "Zosterophyll with rows of tiny teeth along its stems, from New York.",
+   "v": "茎に沿って小さな歯が並ぶゾステロフィルム類。ニューヨーク産。"
+  },
+  {
+   "k": "Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs.",
+   "v": "雲南の前期デボン紀のとげのあるゾステロフィルム類で、柄のある胞子嚢をつける。"
+  },
+  {
+   "k": "Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts.",
+   "v": "扇形の苞が集まった穂の中に胞子嚢をつける、雲南のゾステロフィルム類。"
+  },
+  {
+   "k": "Middle Devonian clubmoss with arrow-shaped leaves.",
+   "v": "矢じり形の葉をもつ中期デボン紀のヒカゲノカズラ類。"
+  },
+  {
+   "k": "Clubmoss with three-forked leaves, from the Middle Devonian of New York.",
+   "v": "三つに分かれた葉をもつヒカゲノカズラ類。ニューヨークの中期デボン紀産。"
+  },
+  {
+   "k": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves.",
+   "v": "枝分かれしない奇妙な中期デボン紀の植物。太い幹に葉がびっしりとつく。"
+  },
+  {
+   "k": "Strange zosterophyll relative with spore sacs in long double rows.",
+   "v": "胞子嚢が長い二列に並ぶ、ゾステロフィルム類の奇妙な親戚。"
+  },
+  {
+   "k": "Small plant with whorls of branchlets, akin to Ibyka.",
+   "v": "小枝が輪生する小さな植物で、イビカの仲間。"
+  },
+  {
+   "k": "Middle Devonian scale tree of South China, several metres tall.",
+   "v": "高さ数メートルになる、中国南部の中期デボン紀の鱗木。"
+  },
+  {
+   "k": "Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales.",
+   "v": "幅広い小葉からなるシダのような葉と、胞子をつける鱗片の穂をもつ謎の植物。"
+  },
+  {
+   "k": "Fossil spikemoss whose spores already came in big and small kinds.",
+   "v": "胞子がすでに大小二種類に分かれていた、化石のイワヒバ類。"
+  },
+  {
+   "k": "Early Carboniferous seed fern with finely divided fronds.",
+   "v": "細かく裂けた葉をもつ前期石炭紀のシダ種子類。"
+  },
+  {
+   "k": "Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets.",
+   "v": "扇形の小葉をもつ、前期石炭紀の高地のシダに似た葉。"
+  },
+  {
+   "k": "Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets.",
+   "v": "石炭の湿地の林床に生える背の低いシダで、小葉の裏に胞子嚢の群れをつける。"
+  },
+  {
+   "k": "Alga",
+   "v": "藻類"
+  },
+  {
+   "k": "Barinophyte",
+   "v": "バリノフィトン類"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "ベネチテス類"
+  },
+  {
+   "k": "Brown alga",
+   "v": "褐藻"
+  },
+  {
+   "k": "Cactus",
+   "v": "サボテン"
+  },
+  {
+   "k": "Calcareous alga",
+   "v": "石灰藻"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "石灰質微生物"
+  },
+  {
+   "k": "Charophyte",
+   "v": "車軸藻"
+  },
+  {
+   "k": "Chytrid fungus",
+   "v": "ツボカビ"
+  },
+  {
+   "k": "Cladoxylopsid",
+   "v": "クラドキシロン類"
+  },
+  {
+   "k": "Conifer",
+   "v": "針葉樹"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "コルダイテス類"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "シアノバクテリア"
+  },
+  {
+   "k": "Cyanobacterium",
+   "v": "シアノバクテリア"
+  },
+  {
+   "k": "Cycadophyte",
+   "v": "ソテツ類"
+  },
+  {
+   "k": "Czekanowskiale",
+   "v": "チェカノフスキア類"
+  },
+  {
+   "k": "Dasyclad",
+   "v": "カサノリ類"
+  },
+  {
+   "k": "Early land plant",
+   "v": "初期の陸上植物"
+  },
+  {
+   "k": "Euphyllophyte",
+   "v": "大葉植物"
+  },
+  {
+   "k": "Fern",
+   "v": "シダ"
+  },
+  {
+   "k": "Fern-like plant",
+   "v": "シダ様植物"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "被子植物"
+  },
+  {
+   "k": "Fungus",
+   "v": "菌類"
+  },
+  {
+   "k": "Gametophyte",
+   "v": "配偶体"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "ギガントプテリス類"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "イチョウ類"
+  },
+  {
+   "k": "Gnetophyte",
+   "v": "グネツム類"
+  },
+  {
+   "k": "Grass",
+   "v": "イネ科の草"
+  },
+  {
+   "k": "Green alga",
+   "v": "緑藻"
+  },
+  {
+   "k": "Gymnosperm",
+   "v": "裸子植物"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "ハプト藻"
+  },
+  {
+   "k": "Horneophyte",
+   "v": "ホルネオフィトン類"
+  },
+  {
+   "k": "Iridopteridale",
+   "v": "イリドプテリス類"
+  },
+  {
+   "k": "Lichen",
+   "v": "地衣類"
+  },
+  {
+   "k": "Liverwort",
+   "v": "苔類"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "ヒカゲノカズラ類"
+  },
+  {
+   "k": "Moss",
+   "v": "蘚類"
+  },
+  {
+   "k": "Nematophyte",
+   "v": "ネマトファイト"
+  },
+  {
+   "k": "Noeggerathiale",
+   "v": "ノエゲラチア類"
+  },
+  {
+   "k": "Palm",
+   "v": "ヤシ"
+  },
+  {
+   "k": "Pentoxylale",
+   "v": "ペントキシロン類"
+  },
+  {
+   "k": "Polysporangiophyte",
+   "v": "多胞子嚢植物"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "プラシノ藻"
+  },
+  {
+   "k": "Progymnosperm",
+   "v": "前裸子植物"
+  },
+  {
+   "k": "Receptaculitid",
+   "v": "レセプタクリテス類"
+  },
+  {
+   "k": "Red alga",
+   "v": "紅藻"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "リニア類"
+  },
+  {
+   "k": "Rhyniophytoid",
+   "v": "リニア様植物"
+  },
+  {
+   "k": "Seagrass",
+   "v": "海草"
+  },
+  {
+   "k": "Sedge",
+   "v": "スゲ"
+  },
+  {
+   "k": "Seed fern",
+   "v": "シダ種子植物"
+  },
+  {
+   "k": "Seed plant",
+   "v": "種子植物"
+  },
+  {
+   "k": "Seed-plant precursor",
+   "v": "種子植物の先駆け"
+  },
+  {
+   "k": "Slime mould",
+   "v": "粘菌"
+  },
+  {
+   "k": "Soil crust",
+   "v": "土壌クラスト"
+  },
+  {
+   "k": "Sulphur bacteria",
+   "v": "硫黄細菌"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "トリメロフィトン類"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "ゾステロフィルム類"
+  },
+  {
+   "k": "Abalone",
+   "v": "アワビ"
+  },
+  {
+   "k": "Afrotropical",
+   "v": "アフリカ熱帯区"
+  },
+  {
+   "k": "Amazon Rivers",
+   "v": "アマゾン水系"
+  },
+  {
+   "k": "Ancient Craton",
+   "v": "古いクラトン"
+  },
+  {
+   "k": "Ancient Poor Soils",
+   "v": "やせた古い土壌"
+  },
+  {
+   "k": "Archaeocyath",
+   "v": "古杯類"
+  },
+  {
+   "k": "Arctic Ocean",
+   "v": "北極海"
+  },
+  {
+   "k": "Atoll",
+   "v": "環礁"
+  },
+  {
+   "k": "Australasian",
+   "v": "オーストラリア区"
+  },
+  {
+   "k": "Baltic Amber",
+   "v": "バルト琥珀"
+  },
+  {
+   "k": "Biodiversity Hotspot",
+   "v": "生物多様性ホットスポット"
+  },
+  {
+   "k": "Bone Wars",
+   "v": "化石戦争"
+  },
+  {
+   "k": "Caledonian Mountains",
+   "v": "カレドニア造山帯"
+  },
+  {
+   "k": "Carpet shark",
+   "v": "テンジクザメ類"
+  },
+  {
+   "k": "Central Indo-Pacific",
+   "v": "中央インド太平洋"
+  },
+  {
+   "k": "Coal Swamps",
+   "v": "石炭の沼沢"
+  },
+  {
+   "k": "Cold Hunting Grounds",
+   "v": "寒冷の狩り場"
+  },
+  {
+   "k": "Continental Jigsaw",
+   "v": "大陸のジグソー"
+  },
+  {
+   "k": "Coral",
+   "v": "サンゴ"
+  },
+  {
+   "k": "Coralomorph",
+   "v": "サンゴ様生物"
+  },
+  {
+   "k": "Diet",
+   "v": "食性"
+  },
+  {
+   "k": "Discoidal organism",
+   "v": "円盤状生物"
+  },
+  {
+   "k": "Drifter",
+   "v": "漂流者"
+  },
+  {
+   "k": "Early cephalopod",
+   "v": "初期の頭足類"
+  },
+  {
+   "k": "Early crown bird",
+   "v": "初期の現生鳥類"
+  },
+  {
+   "k": "Early placental",
+   "v": "初期の有胎盤類"
+  },
+  {
+   "k": "Early snake",
+   "v": "初期のヘビ"
+  },
+  {
+   "k": "Eastern Indo-Pacific",
+   "v": "東インド太平洋"
+  },
+  {
+   "k": "Ediacaran",
+   "v": "エディアカラ紀"
+  },
+  {
+   "k": "Extinction Survivors",
+   "v": "大量絶滅の生き残り"
+  },
+  {
+   "k": "Flea",
+   "v": "ノミ"
+  },
+  {
+   "k": "Fragment of Gondwana",
+   "v": "ゴンドワナの欠片"
+  },
+  {
+   "k": "Garden of Species",
+   "v": "種の楽園"
+  },
+  {
+   "k": "Giant clam",
+   "v": "シャコガイ"
+  },
+  {
+   "k": "Great Carbonate Bank",
+   "v": "大炭酸塩バンク"
+  },
+  {
+   "k": "Great Lakes",
+   "v": "五大湖"
+  },
+  {
+   "k": "Great Plains",
+   "v": "グレートプレーンズ"
+  },
+  {
+   "k": "Heir",
+   "v": "継承者"
+  },
+  {
+   "k": "Himalaya",
+   "v": "ヒマラヤ"
+  },
+  {
+   "k": "Humid Recovery",
+   "v": "湿潤の回復"
+  },
+  {
+   "k": "Ice Fortress",
+   "v": "氷の要塞"
+  },
+  {
+   "k": "Island Radiation",
+   "v": "島の適応放散"
+  },
+  {
+   "k": "Karst",
+   "v": "カルスト"
+  },
+  {
+   "k": "Lagerpetid",
+   "v": "ラゲルペトン類"
+  },
+  {
+   "k": "Landfall Pioneers",
+   "v": "上陸の先駆者"
+  },
+  {
+   "k": "Locomotion",
+   "v": "移動"
+  },
+  {
+   "k": "Mammoth Steppe",
+   "v": "マンモスステップ"
+  },
+  {
+   "k": "Mediterranean Remnant",
+   "v": "地中海の名残"
+  },
+  {
+   "k": "Megamonsoon Interior",
+   "v": "巨大モンスーンの内陸"
+  },
+  {
+   "k": "Miacid",
+   "v": "ミアキス類"
+  },
+  {
+   "k": "Neotropical",
+   "v": "新熱帯区"
+  },
+  {
+   "k": "Northern Seasons",
+   "v": "北の四季"
+  },
+  {
+   "k": "Old Red Sandstone",
+   "v": "旧赤色砂岩"
+  },
+  {
+   "k": "One Continent",
+   "v": "ひとつの大陸"
+  },
+  {
+   "k": "Open-Ocean Hunters",
+   "v": "外洋の狩人"
+  },
+  {
+   "k": "Opportunist",
+   "v": "隙を突く者"
+  },
+  {
+   "k": "Pachycormid",
+   "v": "パキコルムス類"
+  },
+  {
+   "k": "Perception",
+   "v": "知覚"
+  },
+  {
+   "k": "Polar Night",
+   "v": "極夜"
+  },
+  {
+   "k": "Rainforest Maze",
+   "v": "熱帯雨林の迷宮"
+  },
+  {
+   "k": "Recovery Pioneers",
+   "v": "回復の先駆者"
+  },
+  {
+   "k": "Relict Ark",
+   "v": "遺存種の方舟"
+  },
+  {
+   "k": "Reproduction",
+   "v": "繁殖"
+  },
+  {
+   "k": "Sahara Pump",
+   "v": "サハラ・ポンプ"
+  },
+  {
+   "k": "Savanna Herds",
+   "v": "サバンナの群れ"
+  },
+  {
+   "k": "Seaway Crossroads",
+   "v": "海路の交差点"
+  },
+  {
+   "k": "Silk Road Corridor",
+   "v": "シルクロード回廊"
+  },
+  {
+   "k": "Southern Alps",
+   "v": "サザンアルプス"
+  },
+  {
+   "k": "Southern Ocean",
+   "v": "南極海"
+  },
+  {
+   "k": "Southern Ocean Upwelling",
+   "v": "南極海の湧昇"
+  },
+  {
+   "k": "Stem anthozoan",
+   "v": "花虫類の幹群"
+  },
+  {
+   "k": "Stem chelicerate",
+   "v": "鋏角類の幹群"
+  },
+  {
+   "k": "Tabulate coral",
+   "v": "床板サンゴ"
+  },
+  {
+   "k": "Temperate Australasia",
+   "v": "温帯オーストラリア区"
+  },
+  {
+   "k": "Temperate Northern Atlantic",
+   "v": "温帯北大西洋"
+  },
+  {
+   "k": "Temperate Northern Pacific",
+   "v": "温帯北太平洋"
+  },
+  {
+   "k": "Temperate South America",
+   "v": "温帯南アメリカ"
+  },
+  {
+   "k": "Temperate Southern Africa",
+   "v": "温帯南アフリカ"
+  },
+  {
+   "k": "Temperate Woodland",
+   "v": "温帯の森林"
+  },
+  {
+   "k": "Terrane Assembly",
+   "v": "テレーンの集積"
+  },
+  {
+   "k": "Thermoregulation",
+   "v": "体温調節"
+  },
+  {
+   "k": "Trilobozoan",
+   "v": "トリロボゾア"
+  },
+  {
+   "k": "Tropical Atlantic",
+   "v": "熱帯大西洋"
+  },
+  {
+   "k": "Tropical Eastern Pacific",
+   "v": "熱帯東太平洋"
+  },
+  {
+   "k": "Vast Eurasia",
+   "v": "広大なユーラシア"
+  },
+  {
+   "k": "Vast Heartland",
+   "v": "広大な内陸"
+  },
+  {
+   "k": "Wallace Line",
+   "v": "ウォーレス線"
+  },
+  {
+   "k": "Warm Seaway",
+   "v": "温かい海路"
+  },
+  {
+   "k": "Warm and Cold",
+   "v": "暑さにも寒さにも"
+  },
+  {
+   "k": "Western Indo-Pacific",
+   "v": "西インド太平洋"
+  },
+  {
+   "k": "Widespread Species",
+   "v": "広域分布種"
+  },
+  {
+   "k": "World Ocean",
+   "v": "世界の大洋"
   }
  ]
 }

@@ -12682,7 +12682,7 @@
   },
   {
    "k": "Malawimonas",
-   "v": "Malawimonas"
+   "v": "Малавимонас"
   },
   {
    "k": "Male Combat",
@@ -17810,7 +17810,7 @@
   },
   {
    "k": "Telonema",
-   "v": "Telonema"
+   "v": "Телонема"
   },
   {
    "k": "Telonemid",
@@ -18358,7 +18358,7 @@
   },
   {
    "k": "Thecamonas",
-   "v": "Thecamonas"
+   "v": "Текамонас"
   },
   {
    "k": "Therizinosaurus",
@@ -21206,7 +21206,7 @@
   },
   {
    "k": "Salpingoeca rosetta",
-   "v": "Salpingoeca rosetta"
+   "v": "Сальпингоэка розетта"
   },
   {
    "k": "Lagerpeton",
@@ -25674,7 +25674,7 @@
   },
   {
    "k": "Duria Antiquior",
-   "v": "Duria Antiquior"
+   "v": "Дурия Антиквиор (Древний Дорсет)"
   },
   {
    "k": "The Country of the Iguanodon",
@@ -27201,8 +27201,8 @@
    "v": "{0} возвращается из прошлого (−{1} EP)"
   },
   {
-   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "Животных, впервые появившихся в {1} у основания своих ветвей древа: {0}; сначала те, кто может жить одной своей средой обитания. Похожие животные показаны один раз — тем, что из вашего царства, если такое есть. Одно и то же животное может занять несколько мест."
+   "k": "{0} animals alive in the {1} that can live off their habitat alone, as near the base of the tree as possible. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "Животных, живущих в {1} и способных прожить одной своей средой обитания, как можно ближе к основанию древа: {0}. Похожие животные показаны один раз — тем, что из вашего царства, если такое есть. Одно и то же животное может занять несколько мест."
   },
   {
    "k": "You once had it, and all your groups of it are gone.",
@@ -27667,6 +27667,814 @@
   {
    "k": "Loaded \"{0}\"",
    "v": "Загружено «{0}»"
+  },
+  {
+   "k": "Cooksonia barrandei",
+   "v": "Куксония барранде"
+  },
+  {
+   "k": "Hedeia",
+   "v": "Хедейя"
+  },
+  {
+   "k": "Sciadophyton",
+   "v": "Сциадофитон"
+  },
+  {
+   "k": "Kidstonophyton",
+   "v": "Кидстонофитон"
+  },
+  {
+   "k": "Remyophyton",
+   "v": "Ремиофитон"
+  },
+  {
+   "k": "Huvenia",
+   "v": "Хувения"
+  },
+  {
+   "k": "Stockmansella",
+   "v": "Стокманселла"
+  },
+  {
+   "k": "Hicklingia",
+   "v": "Хиклингия"
+  },
+  {
+   "k": "Dawsonites",
+   "v": "Досонитес"
+  },
+  {
+   "k": "Eophyllophyton",
+   "v": "Эофиллофитон"
+  },
+  {
+   "k": "Serrulacaulis",
+   "v": "Серрулакаулис"
+  },
+  {
+   "k": "Discalis",
+   "v": "Дискалис"
+  },
+  {
+   "k": "Adoketophyton",
+   "v": "Адокетофитон"
+  },
+  {
+   "k": "Haskinsia",
+   "v": "Хаскинсия"
+  },
+  {
+   "k": "Colpodexylon",
+   "v": "Кольподексилон"
+  },
+  {
+   "k": "Duisbergia",
+   "v": "Дуйсбергия"
+  },
+  {
+   "k": "Barinophyton",
+   "v": "Баринофитон"
+  },
+  {
+   "k": "Iridopteris",
+   "v": "Иридоптерис"
+  },
+  {
+   "k": "Longostachys",
+   "v": "Лонгостахис"
+  },
+  {
+   "k": "Noeggerathia",
+   "v": "Нёггератия"
+  },
+  {
+   "k": "Selaginellites",
+   "v": "Селагинеллитес"
+  },
+  {
+   "k": "Sphenopteridium",
+   "v": "Сфеноптеридиум"
+  },
+  {
+   "k": "Rhacopteris",
+   "v": "Ракоптерис"
+  },
+  {
+   "k": "Tedelea",
+   "v": "Теделея"
+  },
+  {
+   "k": "Biological soil crust",
+   "v": "Биологическая почвенная корка"
+  },
+  {
+   "k": "Early sporangium plant",
+   "v": "Раннее спорангиевое растение"
+  },
+  {
+   "k": "Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together.",
+   "v": "Тёмные рассыпчатые плёнки из цианобактерий, водорослей и грибов, скреплявшие первые почвы."
+  },
+  {
+   "k": "Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores.",
+   "v": "Крошечные спорангии из ордовика Омана — древнейшие известные части самих наземных растений, а не только их спор."
+  },
+  {
+   "k": "The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia.",
+   "v": "Древнейшая известная куксония из пород Богемии возрастом 432 миллиона лет."
+  },
+  {
+   "k": "Australian plant whose forked stems end in flat-topped clusters of spore sacs.",
+   "v": "Австралийское растение, вильчатые стебли которого заканчиваются плоскими пучками спорангиев."
+  },
+  {
+   "k": "Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland.",
+   "v": "Маленькие чашечки на ножках — половое поколение ранних растений, обычное в нижнем девоне Рейнской области."
+  },
+  {
+   "k": "Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup.",
+   "v": "Мужской гаметофит ринии, увенчанный плоской чашей со сперматозоидами."
+  },
+  {
+   "k": "Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh.",
+   "v": "Нежное риниофитовое растение, расползавшееся побегами по болоту горячих источников Райни."
+  },
+  {
+   "k": "Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks.",
+   "v": "Похожее на ринию растение Рейнской области, спорангии которого сидели на коротких боковых ножках."
+  },
+  {
+   "k": "Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole.",
+   "v": "Стелющееся риниофитовое растение бельгийских илистых отмелей, спорангии которого отпадали целиком."
+  },
+  {
+   "k": "A bushy tuft of forked stems with sporangia on short stalks, from Scotland.",
+   "v": "Густой пучок вильчатых стеблей со спорангиями на коротких ножках, из Шотландии."
+  },
+  {
+   "k": "Trimerophyte with drooping clusters of paired spore sacs.",
+   "v": "Тримерофит с поникающими пучками парных спорангиев."
+  },
+  {
+   "k": "Among the first plants with true leaves: tiny forked fronds, from Yunnan.",
+   "v": "Одно из первых растений с настоящими листьями — крошечными вильчатыми вайями, из Юньнани."
+  },
+  {
+   "k": "Zosterophyll with rows of tiny teeth along its stems, from New York.",
+   "v": "Зостерофилл с рядами крошечных зубчиков вдоль стеблей, из Нью-Йорка."
+  },
+  {
+   "k": "Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs.",
+   "v": "Колючий зостерофилл из нижнего девона Юньнани со спорангиями на ножках."
+  },
+  {
+   "k": "Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts.",
+   "v": "Зостерофилл из Юньнани, спорангии которого собраны в шишки из веерообразных прицветников."
+  },
+  {
+   "k": "Middle Devonian clubmoss with arrow-shaped leaves.",
+   "v": "Плаун среднего девона со стреловидными листьями."
+  },
+  {
+   "k": "Clubmoss with three-forked leaves, from the Middle Devonian of New York.",
+   "v": "Плаун с трёхраздельными листьями из среднего девона Нью-Йорка."
+  },
+  {
+   "k": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves.",
+   "v": "Странное неветвящееся растение среднего девона: толстый ствол, густо усаженный листьями."
+  },
+  {
+   "k": "Strange zosterophyll relative with spore sacs in long double rows.",
+   "v": "Странный родственник зостерофиллов со спорангиями в длинных двойных рядах."
+  },
+  {
+   "k": "Small plant with whorls of branchlets, akin to Ibyka.",
+   "v": "Небольшое растение с мутовками веточек, родственное ибыке."
+  },
+  {
+   "k": "Middle Devonian scale tree of South China, several metres tall.",
+   "v": "Чешуедрево среднего девона Южного Китая высотой в несколько метров."
+  },
+  {
+   "k": "Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales.",
+   "v": "Загадочное растение с папоротниковидными вайями из широких листочков и шишками из спороносных чешуй."
+  },
+  {
+   "k": "Fossil spikemoss whose spores already came in big and small kinds.",
+   "v": "Ископаемый плаунок, споры которого уже были двух типов — крупные и мелкие."
+  },
+  {
+   "k": "Early Carboniferous seed fern with finely divided fronds.",
+   "v": "Семенной папоротник раннего карбона с тонкорассечёнными вайями."
+  },
+  {
+   "k": "Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets.",
+   "v": "Папоротниковидная листва возвышенностей раннего карбона с веерообразными листочками."
+  },
+  {
+   "k": "Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets.",
+   "v": "Низкий папоротник почвы угольных болот с группами спорангиев на нижней стороне листочков."
+  },
+  {
+   "k": "Alga",
+   "v": "Водоросль"
+  },
+  {
+   "k": "Barinophyte",
+   "v": "Баринофиты"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "Беннеттиты"
+  },
+  {
+   "k": "Brown alga",
+   "v": "Бурая водоросль"
+  },
+  {
+   "k": "Cactus",
+   "v": "Кактус"
+  },
+  {
+   "k": "Calcareous alga",
+   "v": "Известковая водоросль"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "Кальцимикроб"
+  },
+  {
+   "k": "Charophyte",
+   "v": "Харовая водоросль"
+  },
+  {
+   "k": "Chytrid fungus",
+   "v": "Хитридиевый гриб"
+  },
+  {
+   "k": "Cladoxylopsid",
+   "v": "Кладоксилеевые"
+  },
+  {
+   "k": "Conifer",
+   "v": "Хвойное"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "Кордаиты"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "Цианобактерии"
+  },
+  {
+   "k": "Cyanobacterium",
+   "v": "Цианобактерия"
+  },
+  {
+   "k": "Cycadophyte",
+   "v": "Саговниковые"
+  },
+  {
+   "k": "Czekanowskiale",
+   "v": "Чекановскиевые"
+  },
+  {
+   "k": "Dasyclad",
+   "v": "Дазикладовая водоросль"
+  },
+  {
+   "k": "Early land plant",
+   "v": "Раннее наземное растение"
+  },
+  {
+   "k": "Euphyllophyte",
+   "v": "Эуфиллофит"
+  },
+  {
+   "k": "Fern",
+   "v": "Папоротник"
+  },
+  {
+   "k": "Fern-like plant",
+   "v": "Папоротниковидное растение"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "Цветковое растение"
+  },
+  {
+   "k": "Fungus",
+   "v": "Гриб"
+  },
+  {
+   "k": "Gametophyte",
+   "v": "Гаметофит"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "Гигантоптериды"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "Гинкговые"
+  },
+  {
+   "k": "Gnetophyte",
+   "v": "Гнетовые"
+  },
+  {
+   "k": "Grass",
+   "v": "Злак"
+  },
+  {
+   "k": "Green alga",
+   "v": "Зелёная водоросль"
+  },
+  {
+   "k": "Gymnosperm",
+   "v": "Голосеменное"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "Гаптофитовая водоросль"
+  },
+  {
+   "k": "Horneophyte",
+   "v": "Хорнеофиты"
+  },
+  {
+   "k": "Iridopteridale",
+   "v": "Иридоптерисовые"
+  },
+  {
+   "k": "Lichen",
+   "v": "Лишайник"
+  },
+  {
+   "k": "Liverwort",
+   "v": "Печёночник"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "Плауновидное"
+  },
+  {
+   "k": "Moss",
+   "v": "Мох"
+  },
+  {
+   "k": "Nematophyte",
+   "v": "Нематофит"
+  },
+  {
+   "k": "Noeggerathiale",
+   "v": "Нёггератиевые"
+  },
+  {
+   "k": "Palm",
+   "v": "Пальма"
+  },
+  {
+   "k": "Pentoxylale",
+   "v": "Пентоксилеевые"
+  },
+  {
+   "k": "Polysporangiophyte",
+   "v": "Полиспорангиофит"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "Празинофит"
+  },
+  {
+   "k": "Progymnosperm",
+   "v": "Прогимносперм"
+  },
+  {
+   "k": "Receptaculitid",
+   "v": "Рецептакулитиды"
+  },
+  {
+   "k": "Red alga",
+   "v": "Красная водоросль"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "Риниофит"
+  },
+  {
+   "k": "Rhyniophytoid",
+   "v": "Риниофитоид"
+  },
+  {
+   "k": "Seagrass",
+   "v": "Морская трава"
+  },
+  {
+   "k": "Sedge",
+   "v": "Осока"
+  },
+  {
+   "k": "Seed fern",
+   "v": "Семенной папоротник"
+  },
+  {
+   "k": "Seed plant",
+   "v": "Семенное растение"
+  },
+  {
+   "k": "Seed-plant precursor",
+   "v": "Предшественник семенных растений"
+  },
+  {
+   "k": "Slime mould",
+   "v": "Слизевик"
+  },
+  {
+   "k": "Soil crust",
+   "v": "Почвенная корка"
+  },
+  {
+   "k": "Sulphur bacteria",
+   "v": "Серобактерии"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "Тримерофиты"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "Зостерофилл"
+  },
+  {
+   "k": "Abalone",
+   "v": "Морское ушко"
+  },
+  {
+   "k": "Afrotropical",
+   "v": "Афротропическая область"
+  },
+  {
+   "k": "Amazon Rivers",
+   "v": "Реки Амазонии"
+  },
+  {
+   "k": "Ancient Craton",
+   "v": "Древний кратон"
+  },
+  {
+   "k": "Ancient Poor Soils",
+   "v": "Древние бедные почвы"
+  },
+  {
+   "k": "Archaeocyath",
+   "v": "Археоциат"
+  },
+  {
+   "k": "Arctic Ocean",
+   "v": "Северный Ледовитый океан"
+  },
+  {
+   "k": "Atoll",
+   "v": "Атолл"
+  },
+  {
+   "k": "Australasian",
+   "v": "Австралазийская область"
+  },
+  {
+   "k": "Baltic Amber",
+   "v": "Балтийский янтарь"
+  },
+  {
+   "k": "Biodiversity Hotspot",
+   "v": "Очаг биоразнообразия"
+  },
+  {
+   "k": "Bone Wars",
+   "v": "Костяные войны"
+  },
+  {
+   "k": "Caledonian Mountains",
+   "v": "Каледонские горы"
+  },
+  {
+   "k": "Carpet shark",
+   "v": "Ковровая акула"
+  },
+  {
+   "k": "Central Indo-Pacific",
+   "v": "Центральная Индо-Пацифика"
+  },
+  {
+   "k": "Coal Swamps",
+   "v": "Угольные болота"
+  },
+  {
+   "k": "Cold Hunting Grounds",
+   "v": "Холодные охотничьи угодья"
+  },
+  {
+   "k": "Continental Jigsaw",
+   "v": "Континентальная мозаика"
+  },
+  {
+   "k": "Coral",
+   "v": "Коралл"
+  },
+  {
+   "k": "Coralomorph",
+   "v": "Коралломорф"
+  },
+  {
+   "k": "Diet",
+   "v": "Питание"
+  },
+  {
+   "k": "Discoidal organism",
+   "v": "Дисковидный организм"
+  },
+  {
+   "k": "Drifter",
+   "v": "Странник"
+  },
+  {
+   "k": "Early cephalopod",
+   "v": "Ранний головоногий"
+  },
+  {
+   "k": "Early crown bird",
+   "v": "Ранняя птица кроновой группы"
+  },
+  {
+   "k": "Early placental",
+   "v": "Ранний плацентарный"
+  },
+  {
+   "k": "Early snake",
+   "v": "Ранняя змея"
+  },
+  {
+   "k": "Eastern Indo-Pacific",
+   "v": "Восточная Индо-Пацифика"
+  },
+  {
+   "k": "Ediacaran",
+   "v": "Эдиакарий"
+  },
+  {
+   "k": "Extinction Survivors",
+   "v": "Пережившие вымирание"
+  },
+  {
+   "k": "Flea",
+   "v": "Блоха"
+  },
+  {
+   "k": "Fragment of Gondwana",
+   "v": "Осколок Гондваны"
+  },
+  {
+   "k": "Garden of Species",
+   "v": "Сад видов"
+  },
+  {
+   "k": "Giant clam",
+   "v": "Тридакна"
+  },
+  {
+   "k": "Great Carbonate Bank",
+   "v": "Большая карбонатная банка"
+  },
+  {
+   "k": "Great Lakes",
+   "v": "Великие озёра"
+  },
+  {
+   "k": "Great Plains",
+   "v": "Великие равнины"
+  },
+  {
+   "k": "Heir",
+   "v": "Наследник"
+  },
+  {
+   "k": "Himalaya",
+   "v": "Гималаи"
+  },
+  {
+   "k": "Humid Recovery",
+   "v": "Влажное восстановление"
+  },
+  {
+   "k": "Ice Fortress",
+   "v": "Ледяная крепость"
+  },
+  {
+   "k": "Island Radiation",
+   "v": "Островная радиация"
+  },
+  {
+   "k": "Karst",
+   "v": "Карст"
+  },
+  {
+   "k": "Lagerpetid",
+   "v": "Лагерпетид"
+  },
+  {
+   "k": "Landfall Pioneers",
+   "v": "Первопроходцы суши"
+  },
+  {
+   "k": "Locomotion",
+   "v": "Передвижение"
+  },
+  {
+   "k": "Mammoth Steppe",
+   "v": "Мамонтовая степь"
+  },
+  {
+   "k": "Mediterranean Remnant",
+   "v": "Средиземноморский реликт"
+  },
+  {
+   "k": "Megamonsoon Interior",
+   "v": "Мегамуссонная глубинка"
+  },
+  {
+   "k": "Miacid",
+   "v": "Миацид"
+  },
+  {
+   "k": "Neotropical",
+   "v": "Неотропическая область"
+  },
+  {
+   "k": "Northern Seasons",
+   "v": "Северные времена года"
+  },
+  {
+   "k": "Old Red Sandstone",
+   "v": "Древний красный песчаник"
+  },
+  {
+   "k": "One Continent",
+   "v": "Единый континент"
+  },
+  {
+   "k": "Open-Ocean Hunters",
+   "v": "Охотники открытого океана"
+  },
+  {
+   "k": "Opportunist",
+   "v": "Оппортунист"
+  },
+  {
+   "k": "Pachycormid",
+   "v": "Пахикормид"
+  },
+  {
+   "k": "Perception",
+   "v": "Восприятие"
+  },
+  {
+   "k": "Polar Night",
+   "v": "Полярная ночь"
+  },
+  {
+   "k": "Rainforest Maze",
+   "v": "Лабиринт джунглей"
+  },
+  {
+   "k": "Recovery Pioneers",
+   "v": "Первопроходцы восстановления"
+  },
+  {
+   "k": "Relict Ark",
+   "v": "Реликтовый ковчег"
+  },
+  {
+   "k": "Reproduction",
+   "v": "Размножение"
+  },
+  {
+   "k": "Sahara Pump",
+   "v": "Сахарский насос"
+  },
+  {
+   "k": "Savanna Herds",
+   "v": "Стада саванны"
+  },
+  {
+   "k": "Seaway Crossroads",
+   "v": "Перекрёсток морских путей"
+  },
+  {
+   "k": "Silk Road Corridor",
+   "v": "Коридор Шёлкового пути"
+  },
+  {
+   "k": "Southern Alps",
+   "v": "Южные Альпы"
+  },
+  {
+   "k": "Southern Ocean",
+   "v": "Южный океан"
+  },
+  {
+   "k": "Southern Ocean Upwelling",
+   "v": "Апвеллинг Южного океана"
+  },
+  {
+   "k": "Stem anthozoan",
+   "v": "Стволовой коралловый полип"
+  },
+  {
+   "k": "Stem chelicerate",
+   "v": "Стволовой хелицеровый"
+  },
+  {
+   "k": "Tabulate coral",
+   "v": "Табулята"
+  },
+  {
+   "k": "Temperate Australasia",
+   "v": "Умеренная Австралазия"
+  },
+  {
+   "k": "Temperate Northern Atlantic",
+   "v": "Умеренная Северная Атлантика"
+  },
+  {
+   "k": "Temperate Northern Pacific",
+   "v": "Умеренная северная часть Тихого океана"
+  },
+  {
+   "k": "Temperate South America",
+   "v": "Умеренная Южная Америка"
+  },
+  {
+   "k": "Temperate Southern Africa",
+   "v": "Умеренная Южная Африка"
+  },
+  {
+   "k": "Temperate Woodland",
+   "v": "Леса умеренного пояса"
+  },
+  {
+   "k": "Terrane Assembly",
+   "v": "Сборка террейнов"
+  },
+  {
+   "k": "Thermoregulation",
+   "v": "Терморегуляция"
+  },
+  {
+   "k": "Trilobozoan",
+   "v": "Трилобозоа"
+  },
+  {
+   "k": "Tropical Atlantic",
+   "v": "Тропическая Атлантика"
+  },
+  {
+   "k": "Tropical Eastern Pacific",
+   "v": "Тропическая восточная часть Тихого океана"
+  },
+  {
+   "k": "Vast Eurasia",
+   "v": "Необъятная Евразия"
+  },
+  {
+   "k": "Vast Heartland",
+   "v": "Необъятные внутренние земли"
+  },
+  {
+   "k": "Wallace Line",
+   "v": "Линия Уоллеса"
+  },
+  {
+   "k": "Warm Seaway",
+   "v": "Тёплый морской путь"
+  },
+  {
+   "k": "Warm and Cold",
+   "v": "И в жару, и в холод"
+  },
+  {
+   "k": "Western Indo-Pacific",
+   "v": "Западная Индо-Пацифика"
+  },
+  {
+   "k": "Widespread Species",
+   "v": "Широко распространённые виды"
+  },
+  {
+   "k": "World Ocean",
+   "v": "Мировой океан"
   }
  ]
 }

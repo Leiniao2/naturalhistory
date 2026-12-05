@@ -21206,7 +21206,7 @@
   },
   {
    "k": "Salpingoeca rosetta",
-   "v": "Salpingoeca rosetta"
+   "v": "살핑고에카 로제타"
   },
   {
    "k": "Lagerpeton",
@@ -25674,7 +25674,7 @@
   },
   {
    "k": "Duria Antiquior",
-   "v": "Duria Antiquior"
+   "v": "두리아 안티퀴오르(태고의 도싯)"
   },
   {
    "k": "The Country of the Iguanodon",
@@ -27557,8 +27557,8 @@
    "v": "{0}이(가) 재현되었습니다 (−{1} EP)"
   },
   {
-   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{1}에 처음 나타나 각자 가지의 밑동에 있는 동물 {0}종입니다. 서식지만으로 살아갈 수 있는 동물이 먼저 나옵니다. 비슷한 동물은 한 번만 보이며, 나의 생물지리구 출신이 있으면 그것을 보여 줍니다. 같은 동물을 여러 칸에 넣을 수 있습니다."
+   "k": "{0} animals alive in the {1} that can live off their habitat alone, as near the base of the tree as possible. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{1}에 살았고 서식지만으로 살아갈 수 있는 동물 {0}종으로, 되도록 계통수의 밑동에 가까운 것들입니다. 비슷한 동물은 한 번만 보이며, 나의 생물지리구 출신이 있으면 그것을 보여 줍니다. 같은 동물을 여러 칸에 넣을 수 있습니다."
   },
   {
    "k": "You once had it, and all your groups of it are gone.",
@@ -28023,6 +28023,814 @@
   {
    "k": "Loaded \"{0}\"",
    "v": "\"{0}\"을(를) 불러왔습니다"
+  },
+  {
+   "k": "Cooksonia barrandei",
+   "v": "쿡소니아 바란데이"
+  },
+  {
+   "k": "Hedeia",
+   "v": "헤데이아"
+  },
+  {
+   "k": "Sciadophyton",
+   "v": "스키아도피톤"
+  },
+  {
+   "k": "Kidstonophyton",
+   "v": "키드스토노피톤"
+  },
+  {
+   "k": "Remyophyton",
+   "v": "레미오피톤"
+  },
+  {
+   "k": "Huvenia",
+   "v": "후베니아"
+  },
+  {
+   "k": "Stockmansella",
+   "v": "스토크만셀라"
+  },
+  {
+   "k": "Hicklingia",
+   "v": "히클링기아"
+  },
+  {
+   "k": "Dawsonites",
+   "v": "도소니테스"
+  },
+  {
+   "k": "Eophyllophyton",
+   "v": "에오필로피톤"
+  },
+  {
+   "k": "Serrulacaulis",
+   "v": "세룰라카울리스"
+  },
+  {
+   "k": "Discalis",
+   "v": "디스칼리스"
+  },
+  {
+   "k": "Adoketophyton",
+   "v": "아도케토피톤"
+  },
+  {
+   "k": "Haskinsia",
+   "v": "하스킨시아"
+  },
+  {
+   "k": "Colpodexylon",
+   "v": "콜포덱실론"
+  },
+  {
+   "k": "Duisbergia",
+   "v": "두이스베르기아"
+  },
+  {
+   "k": "Barinophyton",
+   "v": "바리노피톤"
+  },
+  {
+   "k": "Iridopteris",
+   "v": "이리돕테리스"
+  },
+  {
+   "k": "Longostachys",
+   "v": "롱고스타키스"
+  },
+  {
+   "k": "Noeggerathia",
+   "v": "뇌게라티아"
+  },
+  {
+   "k": "Selaginellites",
+   "v": "셀라기넬리테스"
+  },
+  {
+   "k": "Sphenopteridium",
+   "v": "스페놉테리디움"
+  },
+  {
+   "k": "Rhacopteris",
+   "v": "라콥테리스"
+  },
+  {
+   "k": "Tedelea",
+   "v": "테델레아"
+  },
+  {
+   "k": "Biological soil crust",
+   "v": "생물토양피각"
+  },
+  {
+   "k": "Early sporangium plant",
+   "v": "초기 포자낭 식물"
+  },
+  {
+   "k": "Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together.",
+   "v": "남세균, 조류, 균류로 이루어진 거무스름하고 부슬부슬한 막으로, 최초의 흙을 붙잡아 두었다."
+  },
+  {
+   "k": "Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores.",
+   "v": "오만의 오르도비스기 지층에서 나온 작은 포자낭. 포자가 아닌 육상식물 몸 자체로는 가장 오래된 화석이다."
+  },
+  {
+   "k": "The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia.",
+   "v": "보헤미아의 4억 3200만 년 전 암석에서 나온, 가장 오래된 쿡소니아."
+  },
+  {
+   "k": "Australian plant whose forked stems end in flat-topped clusters of spore sacs.",
+   "v": "두 갈래로 갈라진 줄기 끝에 납작한 포자낭 다발을 단 오스트레일리아 식물."
+  },
+  {
+   "k": "Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland.",
+   "v": "자루 달린 작은 잔. 초기 식물의 유성 세대로, 라인란트의 전기 데본기에 흔하다."
+  },
+  {
+   "k": "Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup.",
+   "v": "리니아의 수배우체로, 끝에 정자를 만드는 납작한 잔이 있다."
+  },
+  {
+   "k": "Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh.",
+   "v": "기는줄기로 라이니 온천 습지에 퍼져 나간 가냘픈 리니아식물."
+  },
+  {
+   "k": "Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks.",
+   "v": "리니아를 닮은 라인란트의 식물로, 포자낭이 짧은 곁가지 위에 달려 있었다."
+  },
+  {
+   "k": "Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole.",
+   "v": "벨기에 갯벌을 기던 리니아식물로, 포자낭이 통째로 떨어져 나갔다."
+  },
+  {
+   "k": "A bushy tuft of forked stems with sporangia on short stalks, from Scotland.",
+   "v": "짧은 자루에 포자낭을 단 두 갈래 줄기가 덤불처럼 모여 난 스코틀랜드의 식물."
+  },
+  {
+   "k": "Trimerophyte with drooping clusters of paired spore sacs.",
+   "v": "짝지은 포자낭 다발을 늘어뜨린 삼지식물."
+  },
+  {
+   "k": "Among the first plants with true leaves: tiny forked fronds, from Yunnan.",
+   "v": "진짜 잎을 지닌 최초의 식물 가운데 하나. 윈난에서 나온 두 갈래의 작은 잎."
+  },
+  {
+   "k": "Zosterophyll with rows of tiny teeth along its stems, from New York.",
+   "v": "줄기를 따라 작은 톱니가 줄지어 난 조스테로필룸류. 뉴욕 산."
+  },
+  {
+   "k": "Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs.",
+   "v": "윈난 전기 데본기의 가시 돋친 조스테로필룸류로, 자루 달린 포자낭을 단다."
+  },
+  {
+   "k": "Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts.",
+   "v": "부채꼴 포엽이 모인 이삭 속에 포자낭을 단 윈난의 조스테로필룸류."
+  },
+  {
+   "k": "Middle Devonian clubmoss with arrow-shaped leaves.",
+   "v": "화살촉 모양 잎을 지닌 중기 데본기의 석송류."
+  },
+  {
+   "k": "Clubmoss with three-forked leaves, from the Middle Devonian of New York.",
+   "v": "세 갈래로 갈라진 잎을 지닌 석송류. 뉴욕의 중기 데본기 산."
+  },
+  {
+   "k": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves.",
+   "v": "가지를 치지 않는 기묘한 중기 데본기 식물. 굵은 줄기에 잎이 빽빽하게 달린다."
+  },
+  {
+   "k": "Strange zosterophyll relative with spore sacs in long double rows.",
+   "v": "포자낭이 긴 두 줄로 늘어선, 조스테로필룸류의 기묘한 친척."
+  },
+  {
+   "k": "Small plant with whorls of branchlets, akin to Ibyka.",
+   "v": "잔가지가 돌려나는 작은 식물로, 이비카의 친척."
+  },
+  {
+   "k": "Middle Devonian scale tree of South China, several metres tall.",
+   "v": "높이가 몇 미터에 이르는 중국 남부 중기 데본기의 인목."
+  },
+  {
+   "k": "Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales.",
+   "v": "넓은 작은잎으로 된 고사리 같은 잎과, 포자를 단 비늘조각 이삭을 지닌 수수께끼의 식물."
+  },
+  {
+   "k": "Fossil spikemoss whose spores already came in big and small kinds.",
+   "v": "포자가 이미 크고 작은 두 종류로 나뉘어 있던 화석 부처손류."
+  },
+  {
+   "k": "Early Carboniferous seed fern with finely divided fronds.",
+   "v": "잘게 갈라진 잎을 지닌 전기 석탄기의 종자고사리."
+  },
+  {
+   "k": "Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets.",
+   "v": "부채꼴 작은잎을 지닌, 전기 석탄기 고지대의 고사리 같은 잎."
+  },
+  {
+   "k": "Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets.",
+   "v": "석탄 습지 바닥의 키 작은 고사리로, 작은잎 뒷면에 포자낭 무리가 있다."
+  },
+  {
+   "k": "Alga",
+   "v": "조류"
+  },
+  {
+   "k": "Barinophyte",
+   "v": "바리노피톤류"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "베네티테스류"
+  },
+  {
+   "k": "Brown alga",
+   "v": "갈조류"
+  },
+  {
+   "k": "Cactus",
+   "v": "선인장"
+  },
+  {
+   "k": "Calcareous alga",
+   "v": "석회조류"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "석회질 미생물"
+  },
+  {
+   "k": "Charophyte",
+   "v": "윤조류"
+  },
+  {
+   "k": "Chytrid fungus",
+   "v": "항아리곰팡이"
+  },
+  {
+   "k": "Cladoxylopsid",
+   "v": "클라독실론류"
+  },
+  {
+   "k": "Conifer",
+   "v": "침엽수"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "코르다이테스류"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "남세균"
+  },
+  {
+   "k": "Cyanobacterium",
+   "v": "남세균"
+  },
+  {
+   "k": "Cycadophyte",
+   "v": "소철류"
+  },
+  {
+   "k": "Czekanowskiale",
+   "v": "체카노프스키아류"
+  },
+  {
+   "k": "Dasyclad",
+   "v": "삿갓말류"
+  },
+  {
+   "k": "Early land plant",
+   "v": "초기 육상식물"
+  },
+  {
+   "k": "Euphyllophyte",
+   "v": "대엽식물"
+  },
+  {
+   "k": "Fern",
+   "v": "고사리"
+  },
+  {
+   "k": "Fern-like plant",
+   "v": "고사리 비슷한 식물"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "속씨식물"
+  },
+  {
+   "k": "Fungus",
+   "v": "균류"
+  },
+  {
+   "k": "Gametophyte",
+   "v": "배우체"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "기간토프테리스류"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "은행나무류"
+  },
+  {
+   "k": "Gnetophyte",
+   "v": "마황류"
+  },
+  {
+   "k": "Grass",
+   "v": "벼과 풀"
+  },
+  {
+   "k": "Green alga",
+   "v": "녹조류"
+  },
+  {
+   "k": "Gymnosperm",
+   "v": "겉씨식물"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "착편모조류"
+  },
+  {
+   "k": "Horneophyte",
+   "v": "호르네오피톤류"
+  },
+  {
+   "k": "Iridopteridale",
+   "v": "이리도프테리스류"
+  },
+  {
+   "k": "Lichen",
+   "v": "지의류"
+  },
+  {
+   "k": "Liverwort",
+   "v": "우산이끼류"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "석송류"
+  },
+  {
+   "k": "Moss",
+   "v": "선류"
+  },
+  {
+   "k": "Nematophyte",
+   "v": "네마토피트"
+  },
+  {
+   "k": "Noeggerathiale",
+   "v": "뇌게라티아류"
+  },
+  {
+   "k": "Palm",
+   "v": "야자"
+  },
+  {
+   "k": "Pentoxylale",
+   "v": "펜톡실론류"
+  },
+  {
+   "k": "Polysporangiophyte",
+   "v": "다포자낭식물"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "프라시노조류"
+  },
+  {
+   "k": "Progymnosperm",
+   "v": "전겉씨식물"
+  },
+  {
+   "k": "Receptaculitid",
+   "v": "레셉타쿨리테스류"
+  },
+  {
+   "k": "Red alga",
+   "v": "홍조류"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "리니아류"
+  },
+  {
+   "k": "Rhyniophytoid",
+   "v": "리니아 비슷한 식물"
+  },
+  {
+   "k": "Seagrass",
+   "v": "해초"
+  },
+  {
+   "k": "Sedge",
+   "v": "사초"
+  },
+  {
+   "k": "Seed fern",
+   "v": "종자고사리"
+  },
+  {
+   "k": "Seed plant",
+   "v": "종자식물"
+  },
+  {
+   "k": "Seed-plant precursor",
+   "v": "종자식물의 선구자"
+  },
+  {
+   "k": "Slime mould",
+   "v": "점균"
+  },
+  {
+   "k": "Soil crust",
+   "v": "토양 피막"
+  },
+  {
+   "k": "Sulphur bacteria",
+   "v": "황세균"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "트리메로피톤류"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "조스테로필룸류"
+  },
+  {
+   "k": "Abalone",
+   "v": "전복"
+  },
+  {
+   "k": "Afrotropical",
+   "v": "아프리카열대구"
+  },
+  {
+   "k": "Amazon Rivers",
+   "v": "아마존 수계"
+  },
+  {
+   "k": "Ancient Craton",
+   "v": "오래된 강괴"
+  },
+  {
+   "k": "Ancient Poor Soils",
+   "v": "척박한 옛 토양"
+  },
+  {
+   "k": "Archaeocyath",
+   "v": "고배류"
+  },
+  {
+   "k": "Arctic Ocean",
+   "v": "북극해"
+  },
+  {
+   "k": "Atoll",
+   "v": "환초"
+  },
+  {
+   "k": "Australasian",
+   "v": "오스트랄라시아구"
+  },
+  {
+   "k": "Baltic Amber",
+   "v": "발트 호박"
+  },
+  {
+   "k": "Biodiversity Hotspot",
+   "v": "생물다양성 핫스폿"
+  },
+  {
+   "k": "Bone Wars",
+   "v": "화석 전쟁"
+  },
+  {
+   "k": "Caledonian Mountains",
+   "v": "칼레도니아 산맥"
+  },
+  {
+   "k": "Carpet shark",
+   "v": "수염상어류"
+  },
+  {
+   "k": "Central Indo-Pacific",
+   "v": "중앙 인도-태평양"
+  },
+  {
+   "k": "Coal Swamps",
+   "v": "석탄 늪"
+  },
+  {
+   "k": "Cold Hunting Grounds",
+   "v": "추운 사냥터"
+  },
+  {
+   "k": "Continental Jigsaw",
+   "v": "대륙 퍼즐"
+  },
+  {
+   "k": "Coral",
+   "v": "산호"
+  },
+  {
+   "k": "Coralomorph",
+   "v": "산호형 동물"
+  },
+  {
+   "k": "Diet",
+   "v": "식성"
+  },
+  {
+   "k": "Discoidal organism",
+   "v": "원반형 생물"
+  },
+  {
+   "k": "Drifter",
+   "v": "표류자"
+  },
+  {
+   "k": "Early cephalopod",
+   "v": "초기 두족류"
+  },
+  {
+   "k": "Early crown bird",
+   "v": "초기 관군 조류"
+  },
+  {
+   "k": "Early placental",
+   "v": "초기 태반류"
+  },
+  {
+   "k": "Early snake",
+   "v": "초기 뱀"
+  },
+  {
+   "k": "Eastern Indo-Pacific",
+   "v": "동부 인도-태평양"
+  },
+  {
+   "k": "Ediacaran",
+   "v": "에디아카라기"
+  },
+  {
+   "k": "Extinction Survivors",
+   "v": "대멸종 생존자"
+  },
+  {
+   "k": "Flea",
+   "v": "벼룩"
+  },
+  {
+   "k": "Fragment of Gondwana",
+   "v": "곤드와나의 조각"
+  },
+  {
+   "k": "Garden of Species",
+   "v": "종의 정원"
+  },
+  {
+   "k": "Giant clam",
+   "v": "대왕조개"
+  },
+  {
+   "k": "Great Carbonate Bank",
+   "v": "거대 탄산염 퇴적대"
+  },
+  {
+   "k": "Great Lakes",
+   "v": "오대호"
+  },
+  {
+   "k": "Great Plains",
+   "v": "대평원"
+  },
+  {
+   "k": "Heir",
+   "v": "계승자"
+  },
+  {
+   "k": "Himalaya",
+   "v": "히말라야"
+  },
+  {
+   "k": "Humid Recovery",
+   "v": "습윤한 회복"
+  },
+  {
+   "k": "Ice Fortress",
+   "v": "얼음 요새"
+  },
+  {
+   "k": "Island Radiation",
+   "v": "섬의 적응방산"
+  },
+  {
+   "k": "Karst",
+   "v": "카르스트"
+  },
+  {
+   "k": "Lagerpetid",
+   "v": "라게르페톤류"
+  },
+  {
+   "k": "Landfall Pioneers",
+   "v": "상륙 개척자"
+  },
+  {
+   "k": "Locomotion",
+   "v": "이동"
+  },
+  {
+   "k": "Mammoth Steppe",
+   "v": "매머드 스텝"
+  },
+  {
+   "k": "Mediterranean Remnant",
+   "v": "지중해의 잔재"
+  },
+  {
+   "k": "Megamonsoon Interior",
+   "v": "거대 계절풍 내륙"
+  },
+  {
+   "k": "Miacid",
+   "v": "미아키스류"
+  },
+  {
+   "k": "Neotropical",
+   "v": "신열대구"
+  },
+  {
+   "k": "Northern Seasons",
+   "v": "북쪽의 계절"
+  },
+  {
+   "k": "Old Red Sandstone",
+   "v": "구적색사암"
+  },
+  {
+   "k": "One Continent",
+   "v": "하나의 대륙"
+  },
+  {
+   "k": "Open-Ocean Hunters",
+   "v": "대양의 사냥꾼"
+  },
+  {
+   "k": "Opportunist",
+   "v": "기회주의자"
+  },
+  {
+   "k": "Pachycormid",
+   "v": "파키코르무스류"
+  },
+  {
+   "k": "Perception",
+   "v": "지각"
+  },
+  {
+   "k": "Polar Night",
+   "v": "극야"
+  },
+  {
+   "k": "Rainforest Maze",
+   "v": "열대우림 미로"
+  },
+  {
+   "k": "Recovery Pioneers",
+   "v": "회복의 개척자"
+  },
+  {
+   "k": "Relict Ark",
+   "v": "잔존종의 방주"
+  },
+  {
+   "k": "Reproduction",
+   "v": "번식"
+  },
+  {
+   "k": "Sahara Pump",
+   "v": "사하라 펌프"
+  },
+  {
+   "k": "Savanna Herds",
+   "v": "사바나의 무리"
+  },
+  {
+   "k": "Seaway Crossroads",
+   "v": "해로의 교차로"
+  },
+  {
+   "k": "Silk Road Corridor",
+   "v": "실크로드 회랑"
+  },
+  {
+   "k": "Southern Alps",
+   "v": "서던알프스"
+  },
+  {
+   "k": "Southern Ocean",
+   "v": "남극해"
+  },
+  {
+   "k": "Southern Ocean Upwelling",
+   "v": "남극해 용승"
+  },
+  {
+   "k": "Stem anthozoan",
+   "v": "산호충류 줄기군"
+  },
+  {
+   "k": "Stem chelicerate",
+   "v": "협각류 줄기군"
+  },
+  {
+   "k": "Tabulate coral",
+   "v": "판상산호"
+  },
+  {
+   "k": "Temperate Australasia",
+   "v": "온대 오스트랄라시아"
+  },
+  {
+   "k": "Temperate Northern Atlantic",
+   "v": "온대 북대서양"
+  },
+  {
+   "k": "Temperate Northern Pacific",
+   "v": "온대 북태평양"
+  },
+  {
+   "k": "Temperate South America",
+   "v": "온대 남아메리카"
+  },
+  {
+   "k": "Temperate Southern Africa",
+   "v": "온대 남아프리카"
+  },
+  {
+   "k": "Temperate Woodland",
+   "v": "온대 삼림"
+  },
+  {
+   "k": "Terrane Assembly",
+   "v": "지괴 결합"
+  },
+  {
+   "k": "Thermoregulation",
+   "v": "체온 조절"
+  },
+  {
+   "k": "Trilobozoan",
+   "v": "삼엽동물"
+  },
+  {
+   "k": "Tropical Atlantic",
+   "v": "열대 대서양"
+  },
+  {
+   "k": "Tropical Eastern Pacific",
+   "v": "열대 동태평양"
+  },
+  {
+   "k": "Vast Eurasia",
+   "v": "광활한 유라시아"
+  },
+  {
+   "k": "Vast Heartland",
+   "v": "광활한 내륙"
+  },
+  {
+   "k": "Wallace Line",
+   "v": "월리스선"
+  },
+  {
+   "k": "Warm Seaway",
+   "v": "따뜻한 해로"
+  },
+  {
+   "k": "Warm and Cold",
+   "v": "더위도 추위도"
+  },
+  {
+   "k": "Western Indo-Pacific",
+   "v": "서부 인도-태평양"
+  },
+  {
+   "k": "Widespread Species",
+   "v": "광역 분포종"
+  },
+  {
+   "k": "World Ocean",
+   "v": "세계의 대양"
   }
  ]
 }
