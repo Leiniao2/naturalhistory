@@ -9,8 +9,8 @@ namespace NaturalHistory.UI
 {
     // The selected animal's special actions (World/AnimalActions) on the unit panel: one button each,
     // in the row of the less used actions, ahead of them and like them (same width), with gold
-    // lettering. A greyed-out button counts down
-    // the turns until it is ready again; hovering one says what it does, or why it can't be used now.
+    // lettering. Each can be used once a turn (AnimalActions.UsedThisTurn); hovering one says what
+    // it does, or why it can't be used now.
     // An action aimed at a foe marks the tiles it can be aimed at; clicking one of them uses it there.
     public class ActionButtons
     {
@@ -46,8 +46,7 @@ namespace NaturalHistory.UI
             if (g != shownFor || actions.Count != shownCount) Rebuild(g, actions);
             foreach (var (button, a) in buttons)
             {
-                int wait = AnimalActions.CooldownLeft(g, a);
-                button.text = wait > 0 ? $"{Loc.T(a.name)} ({wait})" : Loc.T(a.name);
+                button.text = Loc.T(a.name);
                 button.style.fontSize = button.text.Length > 14 ? 12 : 15; // long names still fit the 136 px button
                 button.SetEnabled(AnimalActions.Blocker(g, a) == null);
             }
@@ -106,7 +105,6 @@ namespace NaturalHistory.UI
                     text = Loc.T(a.description);
                     var why = AnimalActions.Blocker(g, a);
                     if (why != null) text += "\n" + Loc.F("Not now: {0}", why);
-                    else text += "\n" + Loc.F(a.cooldown == 1 ? "Then ready again next turn." : "Then ready again in {0} turns.", a.cooldown);
                 }
             }
             if (text == null) { tip.AddToClassList("hidden"); return; }

@@ -18,7 +18,6 @@ namespace NaturalHistory.World
         public string target = "self";
         public int range = 1;
         public bool attack;                          // it is the group's attack for the turn
-        public int cooldown = 3;                     // turns before it can be used again
         public string fx;                            // the effect AnimalActionFx plays
         public bool Targeted => target is "foe" or "attack" or "reach" or "line";
         public bool UsesAttack => attack || target == "attack";
@@ -29,27 +28,27 @@ namespace NaturalHistory.World
 
     // Special actions animals take on an order of their own (Resources/Data/actions.json), each with
     // its own button on the unit panel (UI/ActionButtons) and its own effect on the map (AnimalActionFx).
-    // Unlike the passive Abilities, which work by themselves in a fight, an action is used when the
-    // player says so, takes one action (or the attack, for those marked "attack"), and then needs a
-    // few turns before it can be used again. What each does is in its description in actions.json;
+    // Unlike the passive Abilities, which work by themselves in a fight (some of them here, in the
+    // fight hooks: puffing up, playing dead, bitter blood, slime, a startling flash), an action is
+    // used when the player says so, takes one action (or the attack, for those marked "attack"),
+    // and can be used once a turn. What each does is in its description in actions.json;
     // the rules here are:
     //  - effects on others never kill (they leave at least 1 HP), except the lunge feed, which eats
     //    animals far too small to fight back, and the death roll, which is an ordinary attack
-    //  - what lasts does so until the end of the next turn (sonar: this turn only)
+    //  - what lasts does so until the end of the next turn
     //  - a dash ("line") costs one action however far it goes
-    // Wild and AI groups use them too (TryAi). Cooldowns and effects are not saved: a loaded game
+    // Wild and AI groups use them too (TryAi). What was used this turn and the effects are not saved: a loaded game
     // starts afresh.
     public static class AnimalActions
     {
         public const string InkJet = "ink_jet", ElectricDischarge = "electric_discharge", NoxiousSpray = "noxious_spray",
-                            TailSlap = "tail_slap", ThreatDisplay = "threat_display", LightBurst = "light_burst",
-                            PuffUp = "puff_up", PlayDead = "play_dead", AlarmCall = "alarm_call", DeathRoll = "death_roll",
-                            Camouflage = "active_camouflage", Sonar = "sonar_ping", Stampede = "stampede",
+                            TailSlap = "tail_slap", ThreatDisplay = "threat_display",
+                            AlarmCall = "alarm_call", DeathRoll = "death_roll", Stampede = "stampede",
                             TailSweep = "tail_sweep", Howl = "howl", Stoop = "stoop", LungeFeed = "lunge_feed",
-                            Leap = "leap", Kick = "kick", ReflexBleed = "reflex_bleed", Ballooning = "ballooning",
+                            Leap = "leap", Kick = "kick", Ballooning = "ballooning",
                             GlowLure = "glow_lure", Wallow = "wallow", HeatBall = "heat_ball", GlueSquirt = "glue_squirt",
                             VenomSpit = "venom_spit", Cavitation = "cavitation_snap", WaterJet = "water_jet",
-                            SlimeCloud = "slime_cloud", BloodSquirt = "blood_squirt", BoilingSpray = "boiling_spray",
+                            BoilingSpray = "boiling_spray",
                             BubbleNet = "bubble_net";
 
         private const float Cowed = 0.7f;      // damage dealt while cowed, startled or blinded
@@ -60,8 +59,7 @@ namespace NaturalHistory.World
         private static List<ActionDefinition> all;
         private static readonly Dictionary<(ColonyGroup, string), int> lastUsed = new();
         private static readonly Dictionary<ColonyGroup, int> cowedUntil = new(), puffedUntil = new(), feignUntil = new(),
-                                                             alertUntil = new(), dodgeUntil = new(), bleedUntil = new(),
-                                                             sonarUntil = new(), slimeUntil = new();
+                                                             alertUntil = new(), dodgeUntil = new();
         private static readonly Dictionary<ColonyGroup, (int until, HexCell at)> hidden = new();
         private static readonly HashSet<ColonyGroup> rolling = new(); // its next attack is a death roll
 
@@ -72,7 +70,7 @@ namespace NaturalHistory.World
         private static void Reset()
         {
             lastUsed.Clear(); cowedUntil.Clear(); puffedUntil.Clear(); feignUntil.Clear(); alertUntil.Clear();
-            dodgeUntil.Clear(); bleedUntil.Clear(); sonarUntil.Clear(); slimeUntil.Clear(); hidden.Clear(); rolling.Clear();
+            dodgeUntil.Clear(); feignedTurn.Clear(); hidden.Clear(); rolling.Clear();
         }
 
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
@@ -104,9 +102,10 @@ namespace NaturalHistory.World
             return list;
         }
 
-        // Turns until it can be used again; 0 = ready
-        public static int CooldownLeft(ColonyGroup g, ActionDefinition a) =>
-            lastUsed.TryGetValue((g, a.id), out int t) ? Mathf.Max(0, t + a.cooldown - Turn) : 0;
+        // No cooldowns: each action can be used every turn, but once a turn (it costs an action, and
+        // some give actions back: ink jet, howl), so it can't be repeated for free moves
+        public static bool UsedThisTurn(ColonyGroup g, ActionDefinition a) =>
+            lastUsed.TryGetValue((g, a.id), out int t) && t == Turn;
 
         // Why it can't be used now, or null
         public static string Blocker(ColonyGroup g, ActionDefinition a)
@@ -114,8 +113,7 @@ namespace NaturalHistory.World
             if (g == null || a == null || g.Cell == null) return Loc.T("Nothing selected");
             if (g.JustBorn) return Loc.T("New this turn: it can act from the next turn");
             if (g.IsBusy) return Loc.T("Busy");
-            int wait = CooldownLeft(g, a);
-            if (wait > 0) return Loc.F(wait == 1 ? "Ready again next turn" : "Ready again in {0} turns", wait);
+            if (UsedThisTurn(g, a)) return Loc.T("Already used this turn");
             if (g.HeldTurns > 0 || (g.Owner != null && g.ActionsLeft <= 0)) return Loc.T("No actions left this turn");
             if (a.UsesAttack && !g.CanStrike) return Loc.T("It has already attacked this turn");
             if (a.target == "line" && (!g.CanMove || g.Halted)) return Loc.T("It can't move now");
@@ -204,7 +202,6 @@ namespace NaturalHistory.World
                     };
                     break;
                 case ThreatDisplay:
-                case LightBurst:
                     foreach (var f in FoesAround(g, false))
                     {
                         if (a.id == ThreatDisplay && Size(f) > Size(g)) continue;
@@ -212,16 +209,7 @@ namespace NaturalHistory.World
                         hit.Add(f);
                     }
                     message = hit.Count == 0 ? Loc.F("The {0} put on a show, but nothing near was impressed", A)
-                            : a.id == ThreatDisplay ? Loc.F("The {0} cowed {1}: 30% less damage until the end of the next turn", A, Names(hit))
-                                                    : Loc.F("The {0} lit up and startled {1}: 30% less damage until the end of the next turn", A, Names(hit));
-                    break;
-                case PuffUp:
-                    puffedUntil[g] = until;
-                    message = Loc.F("The {0} puffed itself up: 40% less damage, can't be swallowed", A);
-                    break;
-                case PlayDead:
-                    feignUntil[g] = until;
-                    message = Loc.F("The {0} is playing dead: predators leave it alone", A);
+                                             : Loc.F("The {0} cowed {1}: 30% less damage until the end of the next turn", A, Names(hit));
                     break;
                 case AlarmCall:
                     foreach (var friend in FriendsWithin(g, 2)) { alertUntil[friend] = until; hit.Add(friend); }
@@ -234,17 +222,6 @@ namespace NaturalHistory.World
                     break;
 
                 // ---------- second batch ----------
-                case Camouflage:
-                    hidden[g] = (until, g.Cell);
-                    message = Loc.F("The {0} changed colour and vanished into its surroundings", A);
-                    break;
-                case Sonar:
-                    sonarUntil[g] = Turn;
-                    foreach (var f in FoesWithin(g, 3)) if (hidden.Remove(f)) hit.Add(f);
-                    FogOfWar.Instance?.Refresh();
-                    message = hit.Count == 0 ? Loc.F("The {0} sent out a sonar ping: it sees 2 tiles further this turn", A)
-                                             : Loc.F("The {0} sent out a sonar ping and found {1}", A, Names(hit));
-                    break;
                 case Stampede:
                 case Leap:
                 case Ballooning:
@@ -312,12 +289,6 @@ namespace NaturalHistory.World
                                      : Loc.F("The {0} kicked the {1}", A, Name(foe));
                     break;
                 }
-                case ReflexBleed:
-                case BloodSquirt:
-                    bleedUntil[g] = until;
-                    message = a.id == BloodSquirt ? Loc.F("The {0} is ready to squirt blood from its eyes: the next attacker is poisoned and its next turn lost", A)
-                                                  : Loc.F("The {0} oozes bitter blood: the next attacker is poisoned", A);
-                    break;
                 case GlowLure:
                     foreach (var f in FoesAround(g, false).Where(Flies)) { f.Hold(); hit.Add(f); }
                     message = Loc.F("The {0} lit its lures: {1} caught in the threads", A, Names(hit));
@@ -328,20 +299,14 @@ namespace NaturalHistory.World
                     message = Loc.F("The {0} wallowed in the mud: healed and rid of poison", A);
                     break;
                 case HeatBall:
-                    foe.Poison(0.12f * foe.MaxHp, 2);
+                    foe.Poison();
                     hit.Add(foe);
                     message = Loc.F("The {0} balled round the {1} and cooked it: it loses HP for 2 turns", A, Name(foe));
                     break;
                 case VenomSpit:
-                    Hurt(foe, 0.05f * foe.MaxHp);
-                    cowedUntil[foe] = until;
-                    foe.Hold();
+                    foe.Poison();
                     hit.Add(foe);
-                    message = Loc.F("The {0} spat venom in the eyes of the {1}: blinded, it loses its next turn and deals 30% less damage", A, Name(foe));
-                    break;
-                case SlimeCloud:
-                    slimeUntil[g] = until;
-                    message = Loc.F("The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn", A);
+                    message = Loc.F("The {0} spat venom at the {1}: it is poisoned", A, Name(foe));
                     break;
                 case BoilingSpray:
                     Hurt(foe, foe.MaxHp / 6f);
@@ -356,9 +321,9 @@ namespace NaturalHistory.World
 
             lastUsed[(g, a.id)] = Turn;
             Progression.TreeTasks.Count(g, "action"); // for its species' item tasks
+            Progression.TreeTasks.Count(g, "use:" + a.id);
             if (a.id == DeathRoll) { }                         // the attack paid for it
             else if (a.UsesAttack) g.SpendActionAttack();
-            else if (a.id == PlayDead) g.SpendActions(Mathf.Max(1, g.ActionsLeft));
             else if (!spent) g.SpendActions(1);
             if (a.id == InkJet) g.GrantActions(2);
             if (a.target != "line") g.PlayAction(a, target);
@@ -375,26 +340,35 @@ namespace NaturalHistory.World
 
         // ---------- In a fight (Combat) ----------
 
-        // Damage the attacker deals: less while cowed, startled or blinded
+        // Damage the attacker deals: less while cowed
         public static float AttackFactor(ColonyGroup attacker) => Active(cowedUntil, attacker) ? Cowed : 1f;
 
-        // Damage the defender takes: less puffed up or on guard
+        // Damage the defender takes: less puffed up (Abilities.Inflation, whenever it is attacked),
+        // when its flash startles the attacker (Abilities.Bioluminescence), or on guard after an alarm call
         public static float Guard(ColonyGroup defender, List<string> notes = null)
         {
             float f = 1f;
-            if (Active(puffedUntil, defender)) { f *= Puffed; notes?.Add(Loc.F("the {0} was puffed up", Name(defender))); }
+            if (Abilities.Has(defender, Abilities.Inflation)) { f *= Puffed; notes?.Add(Loc.F("the {0} puffed itself up", Name(defender))); }
+            if (Abilities.Has(defender, Abilities.Bioluminescence)) { f *= Cowed; notes?.Add(Loc.F("the {0} lit up and startled its attacker", Name(defender))); }
             if (Active(alertUntil, defender)) f *= Alert;
             return f;
         }
 
-        public static bool Unswallowable(ColonyGroup g) => Active(puffedUntil, g) || Active(slimeUntil, g);
+        public static bool Unswallowable(ColonyGroup g) => Abilities.Has(g, Abilities.Inflation) || Abilities.Has(g, Abilities.Slime);
 
         // Alarmed: no ambush on it
         public static bool Alerted(ColonyGroup g) => Active(alertUntil, g);
 
-        // Playing dead: a predator doesn't attack it
-        public static bool Ignored(ColonyGroup defender, ColonyGroup attacker) =>
-            Active(feignUntil, defender) && Combat.IsPredation(attacker, defender);
+        // Playing dead (Abilities.Thanatosis): the first predator to go for it in a turn loses
+        // interest; look: the preview, which doesn't use it up
+        private static readonly Dictionary<ColonyGroup, int> feignedTurn = new();
+        public static bool Ignored(ColonyGroup defender, ColonyGroup attacker, bool look = true)
+        {
+            if (!Abilities.Has(defender, Abilities.Thanatosis) || !Combat.IsPredation(attacker, defender)) return false;
+            if (feignedTurn.TryGetValue(defender, out int t) && t == Turn) return false;
+            if (!look) { feignedTurn[defender] = Turn; feignUntil[defender] = Turn; } // (and lies still for the rest of the turn)
+            return true;
+        }
 
         // Hidden by its colours: it can't be attacked or picked out (Combat.Defender) until it moves or attacks
         public static bool Hidden(ColonyGroup g)
@@ -416,28 +390,31 @@ namespace NaturalHistory.World
             return true;
         }
 
-        // Touching it costs the attacker (reflex bleeding, blood squirt, slime): what it does to the
-        // attacker, as a note for the report, or null
+        // An attack lands on it: it puffs up (the pose, for the rest of the turn)
+        public static void Struck(ColonyGroup defender)
+        {
+            if (Abilities.Has(defender, Abilities.Inflation)) puffedUntil[defender] = Turn;
+        }
+
+        // Touching it costs the attacker, every time (slime, reflex bleeding, blood squirted from the
+        // eyes): what it does to the attacker, as a note for the report, or null
         public static string Repel(ColonyGroup defender, ColonyGroup attacker)
         {
             string A = Name(attacker);
-            if (Active(slimeUntil, defender)) { attacker.Hold(); return Loc.F("the {0} choked on slime and loses its next turn", A); }
-            if (!Active(bleedUntil, defender)) return null;
-            bleedUntil.Remove(defender);
-            attacker.Poison(0.15f * attacker.MaxHp, 2);
-            if (defender.Definition != null && Of(defender).Any(a => a.id == BloodSquirt))
+            if (Abilities.Has(defender, Abilities.Slime)) { attacker.Hold(); return Loc.F("the {0} choked on slime and loses its next turn", A); }
+            if (Abilities.Has(defender, Abilities.BloodSquirt))
             {
+                attacker.Poison();
                 attacker.Hold();
                 return Loc.F("the {0} got blood in its eyes: poisoned, it loses its next turn", A);
             }
+            if (!Abilities.Has(defender, Abilities.ReflexBleeding)) return null;
+            attacker.Poison();
             return Loc.F("the {0} got a mouthful of bitter blood and is poisoned", A);
         }
 
         // The attacker's strike is a death roll: taken once, as the blow lands
         public static bool TakeRoll(ColonyGroup attacker) => attacker != null && rolling.Remove(attacker);
-
-        // Tiles more it sees this turn (FogOfWar, through Abilities.VisionBonus)
-        public static int VisionBonus(ColonyGroup g) => Active(sonarUntil, g) ? 2 : 0;
 
         // Whether the group is puffed up / playing dead / hidden now (its pose, ColonyGroup.Actions)
         public static bool IsPuffed(ColonyGroup g) => Active(puffedUntil, g);
@@ -448,14 +425,9 @@ namespace NaturalHistory.World
         {
             var parts = new List<string>();
             if (Active(cowedUntil, g)) parts.Add(Loc.T("Cowed: deals 30% less damage"));
-            if (Active(puffedUntil, g)) parts.Add(Loc.T("Puffed up: takes 40% less damage"));
-            if (Active(feignUntil, g)) parts.Add(Loc.T("Playing dead: predators leave it alone"));
             if (Active(alertUntil, g)) parts.Add(Loc.T("On guard: can't be ambushed"));
             if (Hidden(g)) parts.Add(Loc.T("Hidden: can't be attacked until it moves or attacks"));
             if (Active(dodgeUntil, g)) parts.Add(Loc.T("Ready to dodge: the next attack misses"));
-            if (Active(bleedUntil, g)) parts.Add(Loc.T("Bitter blood: its next attacker is poisoned"));
-            if (Active(slimeUntil, g)) parts.Add(Loc.T("Slimed: attackers choke"));
-            if (Active(sonarUntil, g)) parts.Add(Loc.T("Sonar: sees 2 tiles further this turn"));
             return string.Join("\n", parts);
         }
 
@@ -470,7 +442,7 @@ namespace NaturalHistory.World
             bool threatened = foes.Any(f => Size(f) >= Size(g) || Combat.IsPredation(f, g));
             foreach (var a in Of(g))
             {
-                if (a.id is DeathRoll or Sonar or Ballooning or Stampede or Leap || Blocker(g, a) != null) continue;
+                if (a.id is DeathRoll or Ballooning or Stampede or Leap || Blocker(g, a) != null) continue;
                 bool worth = a.id switch
                 {
                     LungeFeed or BubbleNet => true,
@@ -478,8 +450,7 @@ namespace NaturalHistory.World
                     Wallow => hurt || g.PoisonTurns > 0,
                     Howl => foes.Count > 0,
                     _ when foes.Count == 0 => false,
-                    InkJet or Camouflage => threatened && hurt,
-                    PuffUp or PlayDead or ReflexBleed or BloodSquirt or SlimeCloud => threatened && rng.NextDouble() < 0.6,
+                    InkJet => threatened && hurt,
                     AlarmCall => threatened,
                     ElectricDischarge => FoesAround(g, true).Count > 0,
                     ThreatDisplay => foes.Any(f => Size(f) <= Size(g)) && rng.NextDouble() < 0.7,

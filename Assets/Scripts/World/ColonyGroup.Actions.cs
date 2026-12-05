@@ -97,7 +97,6 @@ namespace NaturalHistory.World
                     scale *= 1f + 0.08f * w;
                     break;
                 case AnimalActions.Howl:
-                case AnimalActions.Sonar:
                     // head up, calling out
                     rot = Quaternion.Slerp(rot, rot * Quaternion.Euler(-30f, 0f, 0f), w);
                     break;
@@ -117,7 +116,6 @@ namespace NaturalHistory.World
                     break;
                 case AnimalActions.NoxiousSpray:
                 case AnimalActions.TailSlap:
-                case AnimalActions.LightBurst:
                 case AnimalActions.Kick:
                 case AnimalActions.GlueSquirt:
                 case AnimalActions.HeatBall:

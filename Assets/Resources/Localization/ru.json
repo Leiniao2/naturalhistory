@@ -2945,8 +2945,8 @@
    "v": "Распространяет болезни"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, losing a tenth of its HP each turn for 3 turns.",
-   "v": "Несёт заразу в укусе: пораженная группа заражается и теряет десятую часть ОЗ каждый ход в течение 3 ходов."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
+   "v": "Несёт заразу в укусе: поражённая группа заражается, и это действует как яд: она теряет пятую часть ОЗ каждый ход в течение 2 ходов."
   },
   {
    "k": "Dormancy",
@@ -3029,8 +3029,8 @@
    "v": "Стрекательные клетки"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target for a turn, and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "Покрыт стрекательными клетками: его атаки отравляют цель на один ход, а тот, кто атакует его, получает ответный ожог в четверть нанесённого урона."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "Покрыт стрекательными клетками: его атаки отравляют цель (пятая часть ОЗ каждый ход в течение 2 ходов), а тот, кто атакует его, получает ответный ожог в четверть нанесённого урона."
   },
   {
    "k": "Poisonous",
@@ -15254,7 +15254,7 @@
   },
   {
    "k": "Playing Dead",
-   "v": "Притворство мёртвым"
+   "v": "Притворная смерть"
   },
   {
    "k": "Plesiadapiform",
@@ -19734,7 +19734,7 @@
   },
   {
    "k": "hydrothermal vents",
-   "v": "гидротермальные источники"
+   "v": "гидротермальными источниками"
   },
   {
    "k": "no known descendants",
@@ -26709,8 +26709,8 @@
    "v": "Тепловой шар"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
-   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: оно теряет восьмую часть ОЗ за ход в течение 2 ходов."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
+   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: оно отравлено и теряет пятую часть ОЗ каждый ход в течение 2 ходов."
   },
   {
    "k": "Glue squirt",
@@ -26725,8 +26725,8 @@
    "v": "Плевок ядом"
   },
   {
-   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
-   "v": "Плюёт ядом в глаза животному в пределах 2 клеток: ослеплённое, оно пропускает следующий ход и наносит на 30% меньше урона до конца следующего хода. Никогда не убивает."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
+   "v": "Плюёт ядом в животное на расстоянии до 2 клеток: оно отравлено и теряет пятую часть ОЗ каждый ход в течение 2 ходов."
   },
   {
    "k": "Cavitation snap",
@@ -28475,6 +28475,2902 @@
   {
    "k": "World Ocean",
    "v": "Мировой океан"
+  },
+  {
+   "k": "All species",
+   "v": "Все виды"
+  },
+  {
+   "k": "All species: {0}",
+   "v": "Все виды: {0}"
+  },
+  {
+   "k": "Search species or groups…",
+   "v": "Искать вид или группу…"
+  },
+  {
+   "k": "Open the groups your species are in",
+   "v": "Открыть группы ваших видов"
+  },
+  {
+   "k": "Close all",
+   "v": "Свернуть всё"
+  },
+  {
+   "k": "Close every group but the kingdoms",
+   "v": "Свернуть все группы, кроме царств"
+  },
+  {
+   "k": "Kingdom",
+   "v": "Царство"
+  },
+  {
+   "k": "Phylum",
+   "v": "Тип"
+  },
+  {
+   "k": "Class",
+   "v": "Класс"
+  },
+  {
+   "k": "Order",
+   "v": "Отряд"
+  },
+  {
+   "k": "{0} yours",
+   "v": "ваших: {0}"
+  },
+  {
+   "k": "Nothing matches \"{0}\"",
+   "v": "Ничего не найдено по «{0}»"
+  },
+  {
+   "k": "Showing the first {0}: type more to narrow it down",
+   "v": "Показаны первые {0}: уточните запрос"
+  },
+  {
+   "k": "Acanthodiformes",
+   "v": "Акантодообразные"
+  },
+  {
+   "k": "Acanthodii",
+   "v": "Акантоды"
+  },
+  {
+   "k": "Acanthuriformes",
+   "v": "Акантурообразные"
+  },
+  {
+   "k": "Accipitriformes",
+   "v": "Ястребообразные"
+  },
+  {
+   "k": "Actiniaria",
+   "v": "Актинии"
+  },
+  {
+   "k": "Actinocerida",
+   "v": "Актиноцериды"
+  },
+  {
+   "k": "Actinophryida",
+   "v": "Актинофрииды"
+  },
+  {
+   "k": "Actinopterygii",
+   "v": "Лучепёрые рыбы"
+  },
+  {
+   "k": "Aetosauria",
+   "v": "Этозавры"
+  },
+  {
+   "k": "Aglaspidida",
+   "v": "Агласпидиды"
+  },
+  {
+   "k": "Agnostida",
+   "v": "Агностиды"
+  },
+  {
+   "k": "Agoniatitida",
+   "v": "Агониатиты"
+  },
+  {
+   "k": "Aistopoda",
+   "v": "Аистоподы"
+  },
+  {
+   "k": "Ajacicyathida",
+   "v": "Аякициатиды"
+  },
+  {
+   "k": "Amblypygi",
+   "v": "Фрины"
+  },
+  {
+   "k": "Ammonitida",
+   "v": "Аммониты"
+  },
+  {
+   "k": "Amoebozoa",
+   "v": "Амебозои"
+  },
+  {
+   "k": "Amphibia",
+   "v": "Земноводные"
+  },
+  {
+   "k": "Anaspida",
+   "v": "Анаспиды"
+  },
+  {
+   "k": "Anaspidacea",
+   "v": "Анаспидацеи"
+  },
+  {
+   "k": "Animalia",
+   "v": "Животные"
+  },
+  {
+   "k": "Annelida",
+   "v": "Кольчатые черви"
+  },
+  {
+   "k": "Anseriformes",
+   "v": "Гусеобразные"
+  },
+  {
+   "k": "Anthozoa",
+   "v": "Коралловые полипы"
+  },
+  {
+   "k": "Antiarchi",
+   "v": "Антиархи"
+  },
+  {
+   "k": "Anura",
+   "v": "Бесхвостые земноводные"
+  },
+  {
+   "k": "Apicomplexa",
+   "v": "Апикомплексы"
+  },
+  {
+   "k": "Apodiformes",
+   "v": "Стрижеобразные"
+  },
+  {
+   "k": "Apusomonadida",
+   "v": "Апузомонады"
+  },
+  {
+   "k": "Apusozoa",
+   "v": "Апузозои"
+  },
+  {
+   "k": "Arachnida",
+   "v": "Паукообразные"
+  },
+  {
+   "k": "Araeoscelidia",
+   "v": "Ареосцелиды"
+  },
+  {
+   "k": "Arandaspidiformes",
+   "v": "Арандаспидообразные"
+  },
+  {
+   "k": "Araneae",
+   "v": "Пауки"
+  },
+  {
+   "k": "Arcellinida",
+   "v": "Арцеллиниды"
+  },
+  {
+   "k": "Archaeocyatha",
+   "v": "Археоциаты"
+  },
+  {
+   "k": "Archaeopterygiformes",
+   "v": "Археоптериксообразные"
+  },
+  {
+   "k": "Archamoebea",
+   "v": "Архамёбы"
+  },
+  {
+   "k": "Archigregarinorida",
+   "v": "Архигрегарины"
+  },
+  {
+   "k": "Archosauriformes",
+   "v": "Архозавриформы"
+  },
+  {
+   "k": "Arhynchobdellida",
+   "v": "Бесхоботные пиявки"
+  },
+  {
+   "k": "Arthrodira",
+   "v": "Артродиры"
+  },
+  {
+   "k": "Arthropleurida",
+   "v": "Артроплевриды"
+  },
+  {
+   "k": "Arthropoda",
+   "v": "Членистоногие"
+  },
+  {
+   "k": "Artiodactyla",
+   "v": "Парнокопытные"
+  },
+  {
+   "k": "Asaphida",
+   "v": "Асафиды"
+  },
+  {
+   "k": "Aspidorhynchiformes",
+   "v": "Аспидоринхообразные"
+  },
+  {
+   "k": "Asteroidea",
+   "v": "Морские звёзды"
+  },
+  {
+   "k": "Astraspidiformes",
+   "v": "Астраспидообразные"
+  },
+  {
+   "k": "Aulacocerida",
+   "v": "Аулакоцериды"
+  },
+  {
+   "k": "Aulopiformes",
+   "v": "Аулопообразные"
+  },
+  {
+   "k": "Aves",
+   "v": "Птицы"
+  },
+  {
+   "k": "Bactritida",
+   "v": "Бактриты"
+  },
+  {
+   "k": "Baphetida",
+   "v": "Бафетиды"
+  },
+  {
+   "k": "Belemnitida",
+   "v": "Белемниты"
+  },
+  {
+   "k": "Beloniformes",
+   "v": "Сарганообразные"
+  },
+  {
+   "k": "Birkeniida",
+   "v": "Биркенииды"
+  },
+  {
+   "k": "Bivalvia",
+   "v": "Двустворчатые моллюски"
+  },
+  {
+   "k": "Blastoidea",
+   "v": "Бластоидеи"
+  },
+  {
+   "k": "Blattodea",
+   "v": "Тараканообразные"
+  },
+  {
+   "k": "Bolosauria",
+   "v": "Болозавры"
+  },
+  {
+   "k": "Brachiopoda",
+   "v": "Плеченогие"
+  },
+  {
+   "k": "Bryozoa",
+   "v": "Мшанки"
+  },
+  {
+   "k": "Caenogastropoda",
+   "v": "Ценогастроподы"
+  },
+  {
+   "k": "Calcarea",
+   "v": "Известковые губки"
+  },
+  {
+   "k": "Captorhinida",
+   "v": "Капториниды"
+  },
+  {
+   "k": "Carangiformes",
+   "v": "Ставридообразные"
+  },
+  {
+   "k": "Cariamiformes",
+   "v": "Кариамообразные"
+  },
+  {
+   "k": "Carnivora",
+   "v": "Хищные"
+  },
+  {
+   "k": "Cephalaspidiformes",
+   "v": "Цефаласпидообразные"
+  },
+  {
+   "k": "Cephalaspidomorphi",
+   "v": "Цефаласпидоморфы"
+  },
+  {
+   "k": "Cephalopoda",
+   "v": "Головоногие"
+  },
+  {
+   "k": "Ceratitida",
+   "v": "Цератиты"
+  },
+  {
+   "k": "Ceratodontiformes",
+   "v": "Рогозубообразные"
+  },
+  {
+   "k": "Cestoda",
+   "v": "Ленточные черви"
+  },
+  {
+   "k": "Chaetognatha",
+   "v": "Щетинкочелюстные"
+  },
+  {
+   "k": "Chancelloriida",
+   "v": "Канцеллорииды"
+  },
+  {
+   "k": "Characiformes",
+   "v": "Харацинообразные"
+  },
+  {
+   "k": "Charadriiformes",
+   "v": "Ржанкообразные"
+  },
+  {
+   "k": "Chasmataspidida",
+   "v": "Хасматаспидиды"
+  },
+  {
+   "k": "Chilopoda",
+   "v": "Губоногие"
+  },
+  {
+   "k": "Chimaeriformes",
+   "v": "Химерообразные"
+  },
+  {
+   "k": "Chiroptera",
+   "v": "Рукокрылые"
+  },
+  {
+   "k": "Choanoflagellatea",
+   "v": "Хоанофлагелляты"
+  },
+  {
+   "k": "Choanozoa",
+   "v": "Хоанозои"
+  },
+  {
+   "k": "Chondrichthyes",
+   "v": "Хрящевые рыбы"
+  },
+  {
+   "k": "Chordata",
+   "v": "Хордовые"
+  },
+  {
+   "k": "Choristodera",
+   "v": "Хористодеры"
+  },
+  {
+   "k": "Cidaroida",
+   "v": "Цидароиды"
+  },
+  {
+   "k": "Ciliophora",
+   "v": "Инфузории"
+  },
+  {
+   "k": "Cingulata",
+   "v": "Броненосцы"
+  },
+  {
+   "k": "Cladoselachiformes",
+   "v": "Кладоселахообразные"
+  },
+  {
+   "k": "Climatiiformes",
+   "v": "Климатиообразные"
+  },
+  {
+   "k": "Clitellata",
+   "v": "Поясковые черви"
+  },
+  {
+   "k": "Clupeiformes",
+   "v": "Сельдеобразные"
+  },
+  {
+   "k": "Clypeasteroida",
+   "v": "Плоские морские ежи"
+  },
+  {
+   "k": "Cnidaria",
+   "v": "Стрекающие"
+  },
+  {
+   "k": "Coelacanthiformes",
+   "v": "Целакантообразные"
+  },
+  {
+   "k": "Coleoptera",
+   "v": "Жесткокрылые"
+  },
+  {
+   "k": "Collembola",
+   "v": "Ногохвостки"
+  },
+  {
+   "k": "Columbiformes",
+   "v": "Голубеобразные"
+  },
+  {
+   "k": "Condylarthra",
+   "v": "Кондиляртры"
+  },
+  {
+   "k": "Confuciusornithiformes",
+   "v": "Конфуциусорнисообразные"
+  },
+  {
+   "k": "Conodonta",
+   "v": "Конодонты"
+  },
+  {
+   "k": "Conulariida",
+   "v": "Конулярииды"
+  },
+  {
+   "k": "Coraciiformes",
+   "v": "Ракшеобразные"
+  },
+  {
+   "k": "Corynexochida",
+   "v": "Коринексохиды"
+  },
+  {
+   "k": "Crinoidea",
+   "v": "Морские лилии"
+  },
+  {
+   "k": "Crocodilia",
+   "v": "Крокодилы"
+  },
+  {
+   "k": "Crocodylomorpha",
+   "v": "Крокодиломорфы"
+  },
+  {
+   "k": "Ctenophora",
+   "v": "Гребневики"
+  },
+  {
+   "k": "Cubozoa",
+   "v": "Кубомедузы"
+  },
+  {
+   "k": "Cyclophyllidea",
+   "v": "Циклофиллиды"
+  },
+  {
+   "k": "Dasyuromorphia",
+   "v": "Хищные сумчатые"
+  },
+  {
+   "k": "Decapoda",
+   "v": "Десятиногие раки"
+  },
+  {
+   "k": "Demospongiae",
+   "v": "Обыкновенные губки"
+  },
+  {
+   "k": "Desmostylia",
+   "v": "Десмостилии"
+  },
+  {
+   "k": "Diadectomorpha",
+   "v": "Диадектоморфы"
+  },
+  {
+   "k": "Dictyostelia",
+   "v": "Диктиостелиды"
+  },
+  {
+   "k": "Dinocaridida",
+   "v": "Динокаридиды"
+  },
+  {
+   "k": "Dinocerata",
+   "v": "Диноцераты"
+  },
+  {
+   "k": "Dinoflagellata",
+   "v": "Динофлагелляты"
+  },
+  {
+   "k": "Dinophyceae",
+   "v": "Динофитовые водоросли"
+  },
+  {
+   "k": "Dinornithiformes",
+   "v": "Моаобразные"
+  },
+  {
+   "k": "Diplomonadida",
+   "v": "Дипломонады"
+  },
+  {
+   "k": "Diplopoda",
+   "v": "Двупарноногие"
+  },
+  {
+   "k": "Diprotodontia",
+   "v": "Двурезцовые сумчатые"
+  },
+  {
+   "k": "Diptera",
+   "v": "Двукрылые"
+  },
+  {
+   "k": "Docodonta",
+   "v": "Докодонты"
+  },
+  {
+   "k": "Drepanosauromorpha",
+   "v": "Дрепанозавроморфы"
+  },
+  {
+   "k": "Echinodermata",
+   "v": "Иглокожие"
+  },
+  {
+   "k": "Echinoidea",
+   "v": "Морские ежи"
+  },
+  {
+   "k": "Edrioasteroidea",
+   "v": "Эдриоастероидеи"
+  },
+  {
+   "k": "Embolomeri",
+   "v": "Эмболомеры"
+  },
+  {
+   "k": "Embrithopoda",
+   "v": "Эмбритоподы"
+  },
+  {
+   "k": "Endocerida",
+   "v": "Эндоцериды"
+  },
+  {
+   "k": "Enteropneusta",
+   "v": "Кишечнодышащие"
+  },
+  {
+   "k": "Eocrinoidea",
+   "v": "Эокриноидеи"
+  },
+  {
+   "k": "Ephemeroptera",
+   "v": "Подёнки"
+  },
+  {
+   "k": "Eugeneodontida",
+   "v": "Эвгенеодонтиды"
+  },
+  {
+   "k": "Euglenoidea",
+   "v": "Эвгленовые"
+  },
+  {
+   "k": "Euglenozoa",
+   "v": "Эвгленозои"
+  },
+  {
+   "k": "Eulipotyphla",
+   "v": "Насекомоядные"
+  },
+  {
+   "k": "Euphausiacea",
+   "v": "Эвфаузиевые"
+  },
+  {
+   "k": "Eurypterida",
+   "v": "Ракоскорпионы"
+  },
+  {
+   "k": "Eutriconodonta",
+   "v": "Эутриконодонты"
+  },
+  {
+   "k": "Favositida",
+   "v": "Фавозитиды"
+  },
+  {
+   "k": "Foraminifera",
+   "v": "Фораминиферы"
+  },
+  {
+   "k": "Fusulinida",
+   "v": "Фузулиниды"
+  },
+  {
+   "k": "Galeaspida",
+   "v": "Галеаспиды"
+  },
+  {
+   "k": "Gastropoda",
+   "v": "Брюхоногие"
+  },
+  {
+   "k": "Goniatitida",
+   "v": "Гониатиты"
+  },
+  {
+   "k": "Graptoloidea",
+   "v": "Граптолиты"
+  },
+  {
+   "k": "Gymnotiformes",
+   "v": "Гимнотообразные"
+  },
+  {
+   "k": "Haemospororida",
+   "v": "Кровяные споровики"
+  },
+  {
+   "k": "Halysitida",
+   "v": "Гализитиды"
+  },
+  {
+   "k": "Helicoplacoidea",
+   "v": "Геликоплакоидеи"
+  },
+  {
+   "k": "Hemichordata",
+   "v": "Полухордовые"
+  },
+  {
+   "k": "Hesperornithiformes",
+   "v": "Гесперорнисообразные"
+  },
+  {
+   "k": "Heterolobosea",
+   "v": "Гетеролобозеи"
+  },
+  {
+   "k": "Hexactinellida",
+   "v": "Стеклянные губки"
+  },
+  {
+   "k": "Hippuritida",
+   "v": "Рудисты"
+  },
+  {
+   "k": "Hyaenodonta",
+   "v": "Гиенодоны"
+  },
+  {
+   "k": "Hybodontiformes",
+   "v": "Гибодонтообразные"
+  },
+  {
+   "k": "Hydrozoa",
+   "v": "Гидроидные"
+  },
+  {
+   "k": "Hymenoptera",
+   "v": "Перепончатокрылые"
+  },
+  {
+   "k": "Hyolitha",
+   "v": "Хиолиты"
+  },
+  {
+   "k": "Ichthyodectiformes",
+   "v": "Ихтиодектообразные"
+  },
+  {
+   "k": "Ichthyornithiformes",
+   "v": "Ихтиорнисообразные"
+  },
+  {
+   "k": "Ichthyosauria",
+   "v": "Ихтиозавры"
+  },
+  {
+   "k": "Insecta",
+   "v": "Насекомые"
+  },
+  {
+   "k": "Ixodida",
+   "v": "Иксодовые клещи"
+  },
+  {
+   "k": "Kinetoplastea",
+   "v": "Кинетопластиды"
+  },
+  {
+   "k": "Lagomorpha",
+   "v": "Зайцеобразные"
+  },
+  {
+   "k": "Lamniformes",
+   "v": "Ламнообразные"
+  },
+  {
+   "k": "Lepidoptera",
+   "v": "Чешуекрылые"
+  },
+  {
+   "k": "Lepidosauromorpha",
+   "v": "Лепидозавроморфы"
+  },
+  {
+   "k": "Lepidosireniformes",
+   "v": "Двулёгочные"
+  },
+  {
+   "k": "Lepisosteiformes",
+   "v": "Панцирникообразные"
+  },
+  {
+   "k": "Leptictida",
+   "v": "Лептиктиды"
+  },
+  {
+   "k": "Lingulata",
+   "v": "Лингулаты"
+  },
+  {
+   "k": "Lingulida",
+   "v": "Лингулиды"
+  },
+  {
+   "k": "Litopterna",
+   "v": "Литоптерны"
+  },
+  {
+   "k": "Lobopodia",
+   "v": "Лобоподы"
+  },
+  {
+   "k": "Machaeridia",
+   "v": "Махеридии"
+  },
+  {
+   "k": "Malacostraca",
+   "v": "Высшие раки"
+  },
+  {
+   "k": "Mammalia",
+   "v": "Млекопитающие"
+  },
+  {
+   "k": "Marrellomorpha",
+   "v": "Марреломорфы"
+  },
+  {
+   "k": "Megasecoptera",
+   "v": "Мегасекоптеры"
+  },
+  {
+   "k": "Merostomata",
+   "v": "Меростомовые"
+  },
+  {
+   "k": "Mesonychia",
+   "v": "Мезонихии"
+  },
+  {
+   "k": "Mesosauria",
+   "v": "Мезозавры"
+  },
+  {
+   "k": "Mesostigmata",
+   "v": "Гамазовые клещи"
+  },
+  {
+   "k": "Metamonada",
+   "v": "Метамонады"
+  },
+  {
+   "k": "Mollusca",
+   "v": "Моллюски"
+  },
+  {
+   "k": "Monotremata",
+   "v": "Однопроходные"
+  },
+  {
+   "k": "Morganucodonta",
+   "v": "Морганукодонты"
+  },
+  {
+   "k": "Multituberculata",
+   "v": "Многобугорчатые"
+  },
+  {
+   "k": "Myliobatiformes",
+   "v": "Хвостоколообразные"
+  },
+  {
+   "k": "Myxini",
+   "v": "Миксины"
+  },
+  {
+   "k": "Myxiniformes",
+   "v": "Миксинообразные"
+  },
+  {
+   "k": "Myxogastria",
+   "v": "Миксомицеты"
+  },
+  {
+   "k": "Nautilida",
+   "v": "Наутилиды"
+  },
+  {
+   "k": "Nectridea",
+   "v": "Нектридии"
+  },
+  {
+   "k": "Neogastropoda",
+   "v": "Неогастроподы"
+  },
+  {
+   "k": "Neuroptera",
+   "v": "Сетчатокрылые"
+  },
+  {
+   "k": "Nothosauroidea",
+   "v": "Нотозавры"
+  },
+  {
+   "k": "Notoungulata",
+   "v": "Нотоунгуляты"
+  },
+  {
+   "k": "Octopoda",
+   "v": "Осьминоги"
+  },
+  {
+   "k": "Oligohymenophorea",
+   "v": "Олигогименофореи"
+  },
+  {
+   "k": "Oncocerida",
+   "v": "Онкоцериды"
+  },
+  {
+   "k": "Onychophora",
+   "v": "Онихофоры"
+  },
+  {
+   "k": "Ophiuroidea",
+   "v": "Офиуры"
+  },
+  {
+   "k": "Opiliones",
+   "v": "Сенокосцы"
+  },
+  {
+   "k": "Orectolobiformes",
+   "v": "Воббегонгообразные"
+  },
+  {
+   "k": "Ornithischia",
+   "v": "Птицетазовые"
+  },
+  {
+   "k": "Orthocerida",
+   "v": "Ортоцериды"
+  },
+  {
+   "k": "Osteoglossiformes",
+   "v": "Араванообразные"
+  },
+  {
+   "k": "Osteolepiformes",
+   "v": "Остеолепидообразные"
+  },
+  {
+   "k": "Osteostraci",
+   "v": "Костнопанцирные"
+  },
+  {
+   "k": "Ostracoda",
+   "v": "Ракушковые"
+  },
+  {
+   "k": "Pachycormiformes",
+   "v": "Пахикормообразные"
+  },
+  {
+   "k": "Palaeanodonta",
+   "v": "Палеанодонты"
+  },
+  {
+   "k": "Palaeodictyoptera",
+   "v": "Палеодиктиоптеры"
+  },
+  {
+   "k": "Palaeonisciformes",
+   "v": "Палеонискообразные"
+  },
+  {
+   "k": "Pantodonta",
+   "v": "Пантодонты"
+  },
+  {
+   "k": "Pantopoda",
+   "v": "Морские пауки"
+  },
+  {
+   "k": "Parabasalia",
+   "v": "Парабазалии"
+  },
+  {
+   "k": "Passeriformes",
+   "v": "Воробьинообразные"
+  },
+  {
+   "k": "Pelecaniformes",
+   "v": "Пеликанообразные"
+  },
+  {
+   "k": "Pelycosauria",
+   "v": "Пеликозавры"
+  },
+  {
+   "k": "Percolozoa",
+   "v": "Перколозои"
+  },
+  {
+   "k": "Perissodactyla",
+   "v": "Непарнокопытные"
+  },
+  {
+   "k": "Phacopida",
+   "v": "Факопиды"
+  },
+  {
+   "k": "Phoenicopteriformes",
+   "v": "Фламингообразные"
+  },
+  {
+   "k": "Pholidota",
+   "v": "Панголины"
+  },
+  {
+   "k": "Phytosauria",
+   "v": "Фитозавры"
+  },
+  {
+   "k": "Pilosa",
+   "v": "Неполнозубые"
+  },
+  {
+   "k": "Placodermi",
+   "v": "Панцирные рыбы"
+  },
+  {
+   "k": "Placodontia",
+   "v": "Плакодонты"
+  },
+  {
+   "k": "Platyhelminthes",
+   "v": "Плоские черви"
+  },
+  {
+   "k": "Plesiosauria",
+   "v": "Плезиозавры"
+  },
+  {
+   "k": "Polychaeta",
+   "v": "Многощетинковые черви"
+  },
+  {
+   "k": "Polyplacophora",
+   "v": "Хитоны"
+  },
+  {
+   "k": "Porifera",
+   "v": "Губки"
+  },
+  {
+   "k": "Priapulida",
+   "v": "Приапулиды"
+  },
+  {
+   "k": "Primates",
+   "v": "Приматы"
+  },
+  {
+   "k": "Proarticulata",
+   "v": "Проартикуляты"
+  },
+  {
+   "k": "Proboscidea",
+   "v": "Хоботные"
+  },
+  {
+   "k": "Procellariiformes",
+   "v": "Буревестникообразные"
+  },
+  {
+   "k": "Productida",
+   "v": "Продуктиды"
+  },
+  {
+   "k": "Protista",
+   "v": "Протисты"
+  },
+  {
+   "k": "Protorosauria",
+   "v": "Проторозавры"
+  },
+  {
+   "k": "Pseudosuchia",
+   "v": "Псевдозухии"
+  },
+  {
+   "k": "Psittaciformes",
+   "v": "Попугаеобразные"
+  },
+  {
+   "k": "Pteraspidiformes",
+   "v": "Птераспидообразные"
+  },
+  {
+   "k": "Pteraspidomorphi",
+   "v": "Птераспидоморфы"
+  },
+  {
+   "k": "Pterobranchia",
+   "v": "Крыложаберные"
+  },
+  {
+   "k": "Pterosauria",
+   "v": "Птерозавры"
+  },
+  {
+   "k": "Pycnogonida",
+   "v": "Морские пауки"
+  },
+  {
+   "k": "Pyrotheria",
+   "v": "Пиротерии"
+  },
+  {
+   "k": "Radiodonta",
+   "v": "Радиодонты"
+  },
+  {
+   "k": "Radiozoa",
+   "v": "Радиолярии"
+  },
+  {
+   "k": "Rajiformes",
+   "v": "Скатообразные"
+  },
+  {
+   "k": "Rangeomorpha",
+   "v": "Рангеоморфы"
+  },
+  {
+   "k": "Redlichiida",
+   "v": "Редлихииды"
+  },
+  {
+   "k": "Reptilia",
+   "v": "Пресмыкающиеся"
+  },
+  {
+   "k": "Rhenanida",
+   "v": "Ренаниды"
+  },
+  {
+   "k": "Rhizodontida",
+   "v": "Ризодонты"
+  },
+  {
+   "k": "Rhizostomeae",
+   "v": "Корнеротые медузы"
+  },
+  {
+   "k": "Rhynchobdellida",
+   "v": "Хоботные пиявки"
+  },
+  {
+   "k": "Rhynchocephalia",
+   "v": "Клювоголовые"
+  },
+  {
+   "k": "Rhynchosauria",
+   "v": "Ринхозавры"
+  },
+  {
+   "k": "Rodentia",
+   "v": "Грызуны"
+  },
+  {
+   "k": "Rugosa",
+   "v": "Ругозы"
+  },
+  {
+   "k": "Salmoniformes",
+   "v": "Лососеобразные"
+  },
+  {
+   "k": "Sarcopterygii",
+   "v": "Лопастепёрые"
+  },
+  {
+   "k": "Sarcoptiformes",
+   "v": "Саркоптиформные клещи"
+  },
+  {
+   "k": "Saurischia",
+   "v": "Ящеротазовые"
+  },
+  {
+   "k": "Sauropterygia",
+   "v": "Завроптеригии"
+  },
+  {
+   "k": "Scleractinia",
+   "v": "Мадрепоровые кораллы"
+  },
+  {
+   "k": "Scorpiones",
+   "v": "Скорпионы"
+  },
+  {
+   "k": "Scutigeromorpha",
+   "v": "Скутигероморфы"
+  },
+  {
+   "k": "Scyphozoa",
+   "v": "Сцифоидные"
+  },
+  {
+   "k": "Seymouriamorpha",
+   "v": "Сеймуриаморфы"
+  },
+  {
+   "k": "Siphonaptera",
+   "v": "Блохи"
+  },
+  {
+   "k": "Siphonophorae",
+   "v": "Сифонофоры"
+  },
+  {
+   "k": "Sirenia",
+   "v": "Сирены"
+  },
+  {
+   "k": "Sparassodonta",
+   "v": "Спарассодонты"
+  },
+  {
+   "k": "Spatangoida",
+   "v": "Сердцевидные морские ежи"
+  },
+  {
+   "k": "Sphenacodontia",
+   "v": "Сфенакодонты"
+  },
+  {
+   "k": "Sphenisciformes",
+   "v": "Пингвинообразные"
+  },
+  {
+   "k": "Spiriferida",
+   "v": "Спирифериды"
+  },
+  {
+   "k": "Squamata",
+   "v": "Чешуйчатые"
+  },
+  {
+   "k": "Strigiformes",
+   "v": "Совообразные"
+  },
+  {
+   "k": "Stromatoporoidea",
+   "v": "Строматопороидеи"
+  },
+  {
+   "k": "Strophomenida",
+   "v": "Строфомениды"
+  },
+  {
+   "k": "Struthioniformes",
+   "v": "Страусообразные"
+  },
+  {
+   "k": "Stylommatophora",
+   "v": "Стебельчатоглазые"
+  },
+  {
+   "k": "Stylophora",
+   "v": "Стилофоры"
+  },
+  {
+   "k": "Synapsida",
+   "v": "Синапсиды"
+  },
+  {
+   "k": "Tardigrada",
+   "v": "Тихоходки"
+  },
+  {
+   "k": "Temnospondyli",
+   "v": "Темноспондильные"
+  },
+  {
+   "k": "Testudines",
+   "v": "Черепахи"
+  },
+  {
+   "k": "Tetraodontiformes",
+   "v": "Иглобрюхообразные"
+  },
+  {
+   "k": "Thalattosauria",
+   "v": "Талаттозавры"
+  },
+  {
+   "k": "Thalattosuchia",
+   "v": "Талаттозухии"
+  },
+  {
+   "k": "Thelodonti",
+   "v": "Телодонты"
+  },
+  {
+   "k": "Therapsida",
+   "v": "Терапсиды"
+  },
+  {
+   "k": "Titanoptera",
+   "v": "Титаноптеры"
+  },
+  {
+   "k": "Torpediniformes",
+   "v": "Гнюсообразные"
+  },
+  {
+   "k": "Trichomonadida",
+   "v": "Трихомонады"
+  },
+  {
+   "k": "Trigonotarbida",
+   "v": "Тригонотарбиды"
+  },
+  {
+   "k": "Trilobita",
+   "v": "Трилобиты"
+  },
+  {
+   "k": "Trilobozoa",
+   "v": "Трилобозои"
+  },
+  {
+   "k": "Trombidiformes",
+   "v": "Тромбидиформные клещи"
+  },
+  {
+   "k": "Trypanosomatida",
+   "v": "Трипаносоматиды"
+  },
+  {
+   "k": "Urodela",
+   "v": "Хвостатые земноводные"
+  },
+  {
+   "k": "Vetulicolia",
+   "v": "Ветуликолии"
+  },
+  {
+   "k": "Xenacanthiformes",
+   "v": "Ксенакантообразные"
+  },
+  {
+   "k": "Xiphosura",
+   "v": "Мечехвосты"
+  },
+  {
+   "k": "Already used this turn",
+   "v": "Уже использовано в этом ходу"
+  },
+  {
+   "k": "The {0} spat venom at the {1}: it is poisoned",
+   "v": "{0} плюнул ядом в {1}: отравлен"
+  },
+  {
+   "k": "Puffing Up",
+   "v": "Раздувание"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "v": "При нападении заглатывает воздух и раздувается: получает на 40% меньше урона, и его нельзя проглотить целиком."
+  },
+  {
+   "k": "Plays dead when a predator goes for it: the first predator to attack it in a turn loses interest.",
+   "v": "Притворяется мёртвым, когда на него нападает хищник: первый хищник, напавший на него за ход, теряет интерес."
+  },
+  {
+   "k": "Reflex Bleeding",
+   "v": "Рефлекторное кровотечение"
+  },
+  {
+   "k": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "v": "При прикосновении выделяет горькую ядовитую кровь: всякий, кто его атакует, отравлен, и его хищники тоже."
+  },
+  {
+   "k": "Blood Squirt",
+   "v": "Кровь из глаз"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "v": "При нападении брызжет зловонной кровью из глаз: нападающий отравлен и пропускает следующий ход."
+  },
+  {
+   "k": "Slime",
+   "v": "Слизь"
+  },
+  {
+   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "v": "Заливает нападающего слизью: тот задыхается и пропускает следующий ход, а его самого нельзя проглотить целиком."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "v": "При нападении вспыхивает светом: испуганный нападающий наносит на 30% меньше урона."
+  },
+  {
+   "k": "the {0} puffed itself up",
+   "v": "{0} раздулся"
+  },
+  {
+   "k": "the {0} lit up and startled its attacker",
+   "v": "{0} вспыхнул и напугал нападающего"
+  },
+  {
+   "k": "Click to open its branches",
+   "v": "Нажмите, чтобы раскрыть ветви"
+  },
+  {
+   "k": "Click to close its branches",
+   "v": "Нажмите, чтобы свернуть ветви"
+  },
+  {
+   "k": "Domain",
+   "v": "Домен"
+  },
+  {
+   "k": "Supergroup",
+   "v": "Супергруппа"
+  },
+  {
+   "k": "Subkingdom",
+   "v": "Подцарство"
+  },
+  {
+   "k": "Clade",
+   "v": "Клада"
+  },
+  {
+   "k": "Subphylum",
+   "v": "Подтип"
+  },
+  {
+   "k": "Infraphylum",
+   "v": "Инфратип"
+  },
+  {
+   "k": "Superclass",
+   "v": "Надкласс"
+  },
+  {
+   "k": "Subclass",
+   "v": "Подкласс"
+  },
+  {
+   "k": "Infraclass",
+   "v": "Инфракласс"
+  },
+  {
+   "k": "Superorder",
+   "v": "Надотряд"
+  },
+  {
+   "k": "Suborder",
+   "v": "Подотряд"
+  },
+  {
+   "k": "Family",
+   "v": "Семейство"
+  },
+  {
+   "k": "Click to see {0} species",
+   "v": "Нажмите, чтобы увидеть {0} видов"
+  },
+  {
+   "k": "Close every group",
+   "v": "Свернуть все группы"
+  },
+  {
+   "k": "via {0}",
+   "v": "через {0}"
+  },
+  {
+   "k": "Acquire {1}",
+   "v": "Получить {1}"
+  },
+  {
+   "k": "Spend {0} turns with {1} nearby, in your territory",
+   "v": "Провести {0} ходов рядом с {1} на своей территории"
+  },
+  {
+   "k": "Turns by {1}",
+   "v": "Ходы рядом с {1}"
+  },
+  {
+   "k": "Spend {0} turns near {1}, in your territory",
+   "v": "Провести {0} ходов рядом с {1} на своей территории"
+  },
+  {
+   "k": "Turns near {1}",
+   "v": "Ходы рядом с {1}"
+  },
+  {
+   "k": "Use {1} {0} times",
+   "v": "Применить {1} {0} раз"
+  },
+  {
+   "k": "Uses of {1}",
+   "v": "Применения: {1}"
+  },
+  {
+   "k": " or ",
+   "v": " или "
+  },
+  {
+   "k": "rivers",
+   "v": "реками"
+  },
+  {
+   "k": "the coast",
+   "v": "побережьем"
+  },
+  {
+   "k": "caves",
+   "v": "пещерами"
+  },
+  {
+   "k": "karst",
+   "v": "карстом"
+  },
+  {
+   "k": "mountains",
+   "v": "горами"
+  },
+  {
+   "k": "hills",
+   "v": "холмами"
+  },
+  {
+   "k": "ice sheets",
+   "v": "ледниковыми щитами"
+  },
+  {
+   "k": "deserts",
+   "v": "пустынями"
+  },
+  {
+   "k": "salt lakes",
+   "v": "солёными озёрами"
+  },
+  {
+   "k": "mesas",
+   "v": "столовыми горами"
+  },
+  {
+   "k": "canyons",
+   "v": "каньонами"
+  },
+  {
+   "k": "danxia hills",
+   "v": "холмами Данься"
+  },
+  {
+   "k": "white cliffs",
+   "v": "белыми скалами"
+  },
+  {
+   "k": "volcanoes",
+   "v": "вулканами"
+  },
+  {
+   "k": "hot springs",
+   "v": "горячими источниками"
+  },
+  {
+   "k": "the deep seabed",
+   "v": "абиссалью"
+  },
+  {
+   "k": "reefs",
+   "v": "рифами"
+  },
+  {
+   "k": "wetlands",
+   "v": "болотами"
+  },
+  {
+   "k": "coal swamps",
+   "v": "угольными болотами"
+  },
+  {
+   "k": "lakes",
+   "v": "озёрами"
+  },
+  {
+   "k": "oases",
+   "v": "оазисами"
+  },
+  {
+   "k": "forests",
+   "v": "лесами"
+  },
+  {
+   "k": "{0} more groups",
+   "v": "Ещё групп: {0}"
+  },
+  {
+   "k": "Click to see {0} more groups",
+   "v": "Нажмите, чтобы увидеть ещё групп: {0}"
+  },
+  {
+   "k": "Abelisauridae",
+   "v": "Абелизавриды"
+  },
+  {
+   "k": "Acanthodidae",
+   "v": "Акантодиды"
+  },
+  {
+   "k": "Acariformes",
+   "v": "Акариформные клещи"
+  },
+  {
+   "k": "Accipitridae",
+   "v": "Ястребиные"
+  },
+  {
+   "k": "Achatinidae",
+   "v": "Ахатиниды"
+  },
+  {
+   "k": "Actinistia",
+   "v": "Целаканты"
+  },
+  {
+   "k": "Afrotheria",
+   "v": "Афротерии"
+  },
+  {
+   "k": "Alcedinidae",
+   "v": "Зимородковые"
+  },
+  {
+   "k": "Alligatoridae",
+   "v": "Аллигаторовые"
+  },
+  {
+   "k": "Allosauridae",
+   "v": "Аллозавриды"
+  },
+  {
+   "k": "Alpheidae",
+   "v": "Альфеиды"
+  },
+  {
+   "k": "Alvarezsauridae",
+   "v": "Альваресзавриды"
+  },
+  {
+   "k": "Alveolata",
+   "v": "Альвеоляты"
+  },
+  {
+   "k": "Ambulacraria",
+   "v": "Амбулакралии"
+  },
+  {
+   "k": "Ambulocetidae",
+   "v": "Амбулоцетиды"
+  },
+  {
+   "k": "Ambystomatidae",
+   "v": "Амбистомовые"
+  },
+  {
+   "k": "Amebelodontidae",
+   "v": "Амебелодонтиды"
+  },
+  {
+   "k": "Ammonoidea",
+   "v": "Аммоноидеи"
+  },
+  {
+   "k": "Amniota",
+   "v": "Амниоты"
+  },
+  {
+   "k": "Amphicyonidae",
+   "v": "Амфиционовые"
+  },
+  {
+   "k": "Anatidae",
+   "v": "Утиные"
+  },
+  {
+   "k": "Anchiornithidae",
+   "v": "Анхиорнитиды"
+  },
+  {
+   "k": "Anhangueridae",
+   "v": "Анхангериды"
+  },
+  {
+   "k": "Ankylosauridae",
+   "v": "Анкилозавриды"
+  },
+  {
+   "k": "Anomalocarididae",
+   "v": "Аномалокаридиды"
+  },
+  {
+   "k": "Anteosauridae",
+   "v": "Антеозавриды"
+  },
+  {
+   "k": "Anthracosauridae",
+   "v": "Антракозавриды"
+  },
+  {
+   "k": "Antilocapridae",
+   "v": "Вилороговые"
+  },
+  {
+   "k": "Anurognathidae",
+   "v": "Анурогнатиды"
+  },
+  {
+   "k": "Apidae",
+   "v": "Настоящие пчёлы"
+  },
+  {
+   "k": "Archaeopterygidae",
+   "v": "Археоптериксовые"
+  },
+  {
+   "k": "Archegosauridae",
+   "v": "Архегозавриды"
+  },
+  {
+   "k": "Architeuthidae",
+   "v": "Архитеутиды"
+  },
+  {
+   "k": "Archosauria",
+   "v": "Архозавры"
+  },
+  {
+   "k": "Archosauromorpha",
+   "v": "Архозавроморфы"
+  },
+  {
+   "k": "Arsinoitheriidae",
+   "v": "Арсинойтерииды"
+  },
+  {
+   "k": "Arthropleuridae",
+   "v": "Артроплевриды"
+  },
+  {
+   "k": "Australidelphia",
+   "v": "Австралидельфии"
+  },
+  {
+   "k": "Avemetatarsalia",
+   "v": "Авеметатарзалии"
+  },
+  {
+   "k": "Azhdarchidae",
+   "v": "Аждархиды"
+  },
+  {
+   "k": "Balaenopteridae",
+   "v": "Полосатиковые"
+  },
+  {
+   "k": "Barbourofelidae",
+   "v": "Барбурофелиды"
+  },
+  {
+   "k": "Basilosauridae",
+   "v": "Базилозавриды"
+  },
+  {
+   "k": "Batoidea",
+   "v": "Скаты"
+  },
+  {
+   "k": "Belemnoidea",
+   "v": "Белемноидеи"
+  },
+  {
+   "k": "Biarmosuchidae",
+   "v": "Биармозухиды"
+  },
+  {
+   "k": "Bilateria",
+   "v": "Двусторонне-симметричные"
+  },
+  {
+   "k": "Boidae",
+   "v": "Ложноногие"
+  },
+  {
+   "k": "Boreoeutheria",
+   "v": "Бореоэутерии"
+  },
+  {
+   "k": "Bovidae",
+   "v": "Полорогие"
+  },
+  {
+   "k": "Brachiosauridae",
+   "v": "Брахиозавриды"
+  },
+  {
+   "k": "Bradypodidae",
+   "v": "Трёхпалые ленивцы"
+  },
+  {
+   "k": "Brontotheriidae",
+   "v": "Бронтотерии"
+  },
+  {
+   "k": "Bufonidae",
+   "v": "Жабы"
+  },
+  {
+   "k": "Callorhinchidae",
+   "v": "Каллоринховые"
+  },
+  {
+   "k": "Camarasauridae",
+   "v": "Камаразавриды"
+  },
+  {
+   "k": "Camelidae",
+   "v": "Верблюдовые"
+  },
+  {
+   "k": "Canidae",
+   "v": "Псовые"
+  },
+  {
+   "k": "Captorhinidae",
+   "v": "Капториниды"
+  },
+  {
+   "k": "Carabidae",
+   "v": "Жужелицы"
+  },
+  {
+   "k": "Carcharodontosauridae",
+   "v": "Кархародонтозавриды"
+  },
+  {
+   "k": "Cardiidae",
+   "v": "Сердцевидки"
+  },
+  {
+   "k": "Carettochelyidae",
+   "v": "Двухкоготные черепахи"
+  },
+  {
+   "k": "Caseidae",
+   "v": "Казеиды"
+  },
+  {
+   "k": "Castoridae",
+   "v": "Бобровые"
+  },
+  {
+   "k": "Cathartidae",
+   "v": "Американские грифы"
+  },
+  {
+   "k": "Ceratodontidae",
+   "v": "Рогозубовые"
+  },
+  {
+   "k": "Ceratopsidae",
+   "v": "Цератопсиды"
+  },
+  {
+   "k": "Ceratosauridae",
+   "v": "Цератозавриды"
+  },
+  {
+   "k": "Cercopithecidae",
+   "v": "Мартышковые"
+  },
+  {
+   "k": "Cervidae",
+   "v": "Оленевые"
+  },
+  {
+   "k": "Chaetodontidae",
+   "v": "Щетинозубые"
+  },
+  {
+   "k": "Chalicotheriidae",
+   "v": "Халикотерии"
+  },
+  {
+   "k": "Chamaeleonidae",
+   "v": "Хамелеоны"
+  },
+  {
+   "k": "Champsosauridae",
+   "v": "Хампсозавриды"
+  },
+  {
+   "k": "Chelicerata",
+   "v": "Хелицеровые"
+  },
+  {
+   "k": "Cheloniidae",
+   "v": "Морские черепахи"
+  },
+  {
+   "k": "Chrysomelidae",
+   "v": "Листоеды"
+  },
+  {
+   "k": "Chrysopidae",
+   "v": "Златоглазки"
+  },
+  {
+   "k": "Clupeidae",
+   "v": "Сельдевые"
+  },
+  {
+   "k": "Coccinellidae",
+   "v": "Божьи коровки"
+  },
+  {
+   "k": "Coelophysidae",
+   "v": "Целофизиды"
+  },
+  {
+   "k": "Coleoidea",
+   "v": "Двужаберные"
+  },
+  {
+   "k": "Columbidae",
+   "v": "Голубиные"
+  },
+  {
+   "k": "Compsognathidae",
+   "v": "Компсогнатиды"
+  },
+  {
+   "k": "Conchifera",
+   "v": "Раковинные"
+  },
+  {
+   "k": "Confuciusornithidae",
+   "v": "Конфуциусорнитиды"
+  },
+  {
+   "k": "Conidae",
+   "v": "Конусы"
+  },
+  {
+   "k": "Cryptobranchidae",
+   "v": "Скрытожаберники"
+  },
+  {
+   "k": "Ctenochasmatidae",
+   "v": "Ктенохазматиды"
+  },
+  {
+   "k": "Culicidae",
+   "v": "Комары"
+  },
+  {
+   "k": "Cyclostomi",
+   "v": "Круглоротые"
+  },
+  {
+   "k": "Cynodontia",
+   "v": "Цинодонты"
+  },
+  {
+   "k": "Cynognathidae",
+   "v": "Циногнатиды"
+  },
+  {
+   "k": "Decapodiformes",
+   "v": "Десятирукие"
+  },
+  {
+   "k": "Deinocheiridae",
+   "v": "Дейнохейриды"
+  },
+  {
+   "k": "Deinotheriidae",
+   "v": "Дейнотерии"
+  },
+  {
+   "k": "Delphinidae",
+   "v": "Дельфиновые"
+  },
+  {
+   "k": "Deuterostomia",
+   "v": "Вторичноротые"
+  },
+  {
+   "k": "Diadectidae",
+   "v": "Диадектиды"
+  },
+  {
+   "k": "Diapsida",
+   "v": "Диапсиды"
+  },
+  {
+   "k": "Dilophosauridae",
+   "v": "Дилофозавриды"
+  },
+  {
+   "k": "Dimorphodontidae",
+   "v": "Диморфодонтиды"
+  },
+  {
+   "k": "Dinomyidae",
+   "v": "Пакарановые"
+  },
+  {
+   "k": "Dinornithidae",
+   "v": "Динорнисовые"
+  },
+  {
+   "k": "Dinosauria",
+   "v": "Динозавры"
+  },
+  {
+   "k": "Diomedeidae",
+   "v": "Альбатросовые"
+  },
+  {
+   "k": "Diplodocidae",
+   "v": "Диплодоциды"
+  },
+  {
+   "k": "Dipnoi",
+   "v": "Двоякодышащие"
+  },
+  {
+   "k": "Diprotodontidae",
+   "v": "Дипротодонтиды"
+  },
+  {
+   "k": "Drepanosauridae",
+   "v": "Дрепанозавриды"
+  },
+  {
+   "k": "Dromaeosauridae",
+   "v": "Дромеозавриды"
+  },
+  {
+   "k": "Dromornithidae",
+   "v": "Дроморнитиды"
+  },
+  {
+   "k": "Dugongidae",
+   "v": "Дюгоневые"
+  },
+  {
+   "k": "Ecdysozoa",
+   "v": "Линяющие"
+  },
+  {
+   "k": "Echimyidae",
+   "v": "Щетинистые крысы"
+  },
+  {
+   "k": "Edaphosauridae",
+   "v": "Эдафозавриды"
+  },
+  {
+   "k": "Elapidae",
+   "v": "Аспидовые"
+  },
+  {
+   "k": "Elasmobranchii",
+   "v": "Пластиножаберные"
+  },
+  {
+   "k": "Elasmosauridae",
+   "v": "Эласмозавриды"
+  },
+  {
+   "k": "Elephantidae",
+   "v": "Слоновые"
+  },
+  {
+   "k": "Entelodontidae",
+   "v": "Энтелодонты"
+  },
+  {
+   "k": "Equidae",
+   "v": "Лошадиные"
+  },
+  {
+   "k": "Erinaceidae",
+   "v": "Ежовые"
+  },
+  {
+   "k": "Erythrosuchidae",
+   "v": "Эритрозухиды"
+  },
+  {
+   "k": "Eschrichtiidae",
+   "v": "Серые киты"
+  },
+  {
+   "k": "Estemmenosuchidae",
+   "v": "Эстемменозухиды"
+  },
+  {
+   "k": "Eukaryota",
+   "v": "Эукариоты"
+  },
+  {
+   "k": "Euphausiidae",
+   "v": "Эвфаузиевые"
+  },
+  {
+   "k": "Eurypygidae",
+   "v": "Солнечные цапли"
+  },
+  {
+   "k": "Eutheria",
+   "v": "Эутерии"
+  },
+  {
+   "k": "Exocoetidae",
+   "v": "Летучие рыбы"
+  },
+  {
+   "k": "Felidae",
+   "v": "Кошачьи"
+  },
+  {
+   "k": "Formicidae",
+   "v": "Муравьи"
+  },
+  {
+   "k": "Gastornithidae",
+   "v": "Гасторнисовые"
+  },
+  {
+   "k": "Gavialidae",
+   "v": "Гавиаловые"
+  },
+  {
+   "k": "Giraffidae",
+   "v": "Жирафовые"
+  },
+  {
+   "k": "Glires",
+   "v": "Грызунообразные"
+  },
+  {
+   "k": "Glossinidae",
+   "v": "Мухи цеце"
+  },
+  {
+   "k": "Gnathostomata",
+   "v": "Челюстноротые"
+  },
+  {
+   "k": "Gomphotheriidae",
+   "v": "Гомфотериевые"
+  },
+  {
+   "k": "Gorgonopsidae",
+   "v": "Горгонопсиды"
+  },
+  {
+   "k": "Graptolithina",
+   "v": "Граптолиты"
+  },
+  {
+   "k": "Gymnotidae",
+   "v": "Гимнотовые"
+  },
+  {
+   "k": "Hadrosauridae",
+   "v": "Гадрозавриды"
+  },
+  {
+   "k": "Haliotidae",
+   "v": "Морские ушки"
+  },
+  {
+   "k": "Herrerasauridae",
+   "v": "Герреразавриды"
+  },
+  {
+   "k": "Hesperornithidae",
+   "v": "Гесперорнисовые"
+  },
+  {
+   "k": "Heterodontosauridae",
+   "v": "Гетеродонтозавриды"
+  },
+  {
+   "k": "Hexacorallia",
+   "v": "Шестилучевые кораллы"
+  },
+  {
+   "k": "Hexapoda",
+   "v": "Шестиногие"
+  },
+  {
+   "k": "Hippopotamidae",
+   "v": "Бегемотовые"
+  },
+  {
+   "k": "Hirudinea",
+   "v": "Пиявки"
+  },
+  {
+   "k": "Holocephali",
+   "v": "Цельноголовые"
+  },
+  {
+   "k": "Holometabola",
+   "v": "Насекомые с полным превращением"
+  },
+  {
+   "k": "Holostei",
+   "v": "Костные ганоиды"
+  },
+  {
+   "k": "Hominidae",
+   "v": "Гоминиды"
+  },
+  {
+   "k": "Hyaenidae",
+   "v": "Гиеновые"
+  },
+  {
+   "k": "Hyaenodontidae",
+   "v": "Гиенодонтовые"
+  },
+  {
+   "k": "Ichthyosauridae",
+   "v": "Ихтиозавриды"
+  },
+  {
+   "k": "Ichthyosauromorpha",
+   "v": "Ихтиозавроморфы"
+  },
+  {
+   "k": "Iguanidae",
+   "v": "Игуановые"
+  },
+  {
+   "k": "Iguanodontidae",
+   "v": "Игуанодонтиды"
+  },
+  {
+   "k": "Ixodidae",
+   "v": "Иксодовые клещи"
+  },
+  {
+   "k": "Kannemeyeriidae",
+   "v": "Каннемейериды"
+  },
+  {
+   "k": "Lagerpetidae",
+   "v": "Лагерпетиды"
+  },
+  {
+   "k": "Lamnidae",
+   "v": "Сельдевые акулы"
+  },
+  {
+   "k": "Lampyridae",
+   "v": "Светляки"
+  },
+  {
+   "k": "Latimeriidae",
+   "v": "Латимериевые"
+  },
+  {
+   "k": "Laurasiatheria",
+   "v": "Лавразиатерии"
+  },
+  {
+   "k": "Lepidosauria",
+   "v": "Лепидозавры"
+  },
+  {
+   "k": "Lepisosteidae",
+   "v": "Панцирниковые"
+  },
+  {
+   "k": "Limulidae",
+   "v": "Мечехвостовые"
+  },
+  {
+   "k": "Lissamphibia",
+   "v": "Современные земноводные"
+  },
+  {
+   "k": "Lithodidae",
+   "v": "Литодиды"
+  },
+  {
+   "k": "Lophotrochozoa",
+   "v": "Лофотрохозои"
+  },
+  {
+   "k": "Lumbricidae",
+   "v": "Люмбрициды"
+  },
+  {
+   "k": "Macraucheniidae",
+   "v": "Макраухениевые"
+  },
+  {
+   "k": "Macropodidae",
+   "v": "Кенгуровые"
+  },
+  {
+   "k": "Madtsoiidae",
+   "v": "Мадцоииды"
+  },
+  {
+   "k": "Mamenchisauridae",
+   "v": "Маменчизавриды"
+  },
+  {
+   "k": "Mandibulata",
+   "v": "Жвалоносные"
+  },
+  {
+   "k": "Manidae",
+   "v": "Ящеровые"
+  },
+  {
+   "k": "Marsupialia",
+   "v": "Сумчатые"
+  },
+  {
+   "k": "Massospondylidae",
+   "v": "Массоспондилиды"
+  },
+  {
+   "k": "Megalosauridae",
+   "v": "Мегалозавриды"
+  },
+  {
+   "k": "Meganeuridae",
+   "v": "Меганевриды"
+  },
+  {
+   "k": "Megatheriidae",
+   "v": "Мегатериевые"
+  },
+  {
+   "k": "Menuridae",
+   "v": "Лирохвостовые"
+  },
+  {
+   "k": "Mesonychidae",
+   "v": "Мезонихиды"
+  },
+  {
+   "k": "Mesosauridae",
+   "v": "Мезозавриды"
+  },
+  {
+   "k": "Metatheria",
+   "v": "Метатерии"
+  },
+  {
+   "k": "Metazoa",
+   "v": "Многоклеточные"
+  },
+  {
+   "k": "Metoposauridae",
+   "v": "Метопозавриды"
+  },
+  {
+   "k": "Metriorhynchidae",
+   "v": "Метриоринхиды"
+  },
+  {
+   "k": "Miacidae",
+   "v": "Миациды"
+  },
+  {
+   "k": "Mobulidae",
+   "v": "Мантовые"
+  },
+  {
+   "k": "Molidae",
+   "v": "Луновые"
+  },
+  {
+   "k": "Morganucodontidae",
+   "v": "Морганукодонтиды"
+  },
+  {
+   "k": "Mosasauridae",
+   "v": "Мозазавры"
+  },
+  {
+   "k": "Muricidae",
+   "v": "Иглянки"
+  },
+  {
+   "k": "Muridae",
+   "v": "Мышиные"
+  },
+  {
+   "k": "Mustelidae",
+   "v": "Куньи"
+  },
+  {
+   "k": "Myriapoda",
+   "v": "Многоножки"
+  },
+  {
+   "k": "Myxinidae",
+   "v": "Миксиновые"
+  },
+  {
+   "k": "Nautiloidea",
+   "v": "Наутилоидеи"
+  },
+  {
+   "k": "Neognathae",
+   "v": "Новонёбные"
+  },
+  {
+   "k": "Neoptera",
+   "v": "Новокрылые"
+  },
+  {
+   "k": "Neopterygii",
+   "v": "Новопёрые"
+  },
+  {
+   "k": "Nimravidae",
+   "v": "Нимравиды"
+  },
+  {
+   "k": "Noasauridae",
+   "v": "Ноазавриды"
+  },
+  {
+   "k": "Nodosauridae",
+   "v": "Нодозавриды"
+  },
+  {
+   "k": "Nothosauridae",
+   "v": "Нотозавриды"
+  },
+  {
+   "k": "Nummulitidae",
+   "v": "Нуммулитиды"
+  },
+  {
+   "k": "Nymphalidae",
+   "v": "Нимфалиды"
+  },
+  {
+   "k": "Odontaspididae",
+   "v": "Песчаные акулы"
+  },
+  {
+   "k": "Ophiacodontidae",
+   "v": "Офиакодонтиды"
+  },
+  {
+   "k": "Ophthalmosauridae",
+   "v": "Офтальмозавриды"
+  },
+  {
+   "k": "Opisthokonta",
+   "v": "Заднежгутиковые"
+  },
+  {
+   "k": "Ornithomimidae",
+   "v": "Орнитомимиды"
+  },
+  {
+   "k": "Ornithorhynchidae",
+   "v": "Утконосовые"
+  },
+  {
+   "k": "Ostariophysi",
+   "v": "Костнопузырные"
+  },
+  {
+   "k": "Osteichthyes",
+   "v": "Костные рыбы"
+  },
+  {
+   "k": "Osteoglossidae",
+   "v": "Аравановые"
+  },
+  {
+   "k": "Oviraptoridae",
+   "v": "Овирапториды"
+  },
+  {
+   "k": "Oxyaenidae",
+   "v": "Оксиэниды"
+  },
+  {
+   "k": "Pachycephalosauridae",
+   "v": "Пахицефалозавриды"
+  },
+  {
+   "k": "Pakicetidae",
+   "v": "Пакицетиды"
+  },
+  {
+   "k": "Palaeognathae",
+   "v": "Палеогнатические"
+  },
+  {
+   "k": "Palaeoptera",
+   "v": "Древнекрылые"
+  },
+  {
+   "k": "Palinuridae",
+   "v": "Лангусты"
+  },
+  {
+   "k": "Parasitiformes",
+   "v": "Паразитиформные клещи"
+  },
+  {
+   "k": "Pareiasauridae",
+   "v": "Парейазавры"
+  },
+  {
+   "k": "Pectinidae",
+   "v": "Гребешки"
+  },
+  {
+   "k": "Pelagornithidae",
+   "v": "Пелагорнитиды"
+  },
+  {
+   "k": "Pelecanidae",
+   "v": "Пеликановые"
+  },
+  {
+   "k": "Phocidae",
+   "v": "Настоящие тюлени"
+  },
+  {
+   "k": "Phoenicopteridae",
+   "v": "Фламинговые"
+  },
+  {
+   "k": "Phorusrhacidae",
+   "v": "Форусрациды"
+  },
+  {
+   "k": "Phyllostomidae",
+   "v": "Листоносые"
+  },
+  {
+   "k": "Placentalia",
+   "v": "Плацентарные"
+  },
+  {
+   "k": "Plateosauridae",
+   "v": "Платеозавриды"
+  },
+  {
+   "k": "Plesiosauridae",
+   "v": "Плезиозавриды"
+  },
+  {
+   "k": "Pliosauridae",
+   "v": "Плиозавриды"
+  },
+  {
+   "k": "Polycotylidae",
+   "v": "Поликотилиды"
+  },
+  {
+   "k": "Proceratosauridae",
+   "v": "Процератозавриды"
+  },
+  {
+   "k": "Procolophonidae",
+   "v": "Проколофониды"
+  },
+  {
+   "k": "Proterosuchidae",
+   "v": "Протерозухиды"
+  },
+  {
+   "k": "Protoceratopsidae",
+   "v": "Протоцератопсиды"
+  },
+  {
+   "k": "Protocetidae",
+   "v": "Протоцетиды"
+  },
+  {
+   "k": "Protostegidae",
+   "v": "Протостегиды"
+  },
+  {
+   "k": "Protostomia",
+   "v": "Первичноротые"
+  },
+  {
+   "k": "Psittacidae",
+   "v": "Попугаевые"
+  },
+  {
+   "k": "Psittacosauridae",
+   "v": "Пситтакозавриды"
+  },
+  {
+   "k": "Pteranodontidae",
+   "v": "Птеранодонтиды"
+  },
+  {
+   "k": "Pterodactylidae",
+   "v": "Птеродактилиды"
+  },
+  {
+   "k": "Pterygota",
+   "v": "Крылатые насекомые"
+  },
+  {
+   "k": "Rauisuchidae",
+   "v": "Раузухиды"
+  },
+  {
+   "k": "Rebbachisauridae",
+   "v": "Реббахизавриды"
+  },
+  {
+   "k": "Recurvirostridae",
+   "v": "Шилоклювковые"
+  },
+  {
+   "k": "Rhamphorhynchidae",
+   "v": "Рамфоринхиды"
+  },
+  {
+   "k": "Rhincodontidae",
+   "v": "Китовые акулы"
+  },
+  {
+   "k": "Rhinocerotidae",
+   "v": "Носороговые"
+  },
+  {
+   "k": "Rhizaria",
+   "v": "Ризарии"
+  },
+  {
+   "k": "Rhynchosauridae",
+   "v": "Ринхозавриды"
+  },
+  {
+   "k": "Salamandridae",
+   "v": "Настоящие саламандры"
+  },
+  {
+   "k": "Salmonidae",
+   "v": "Лососёвые"
+  },
+  {
+   "k": "Saltasauridae",
+   "v": "Сальтазавриды"
+  },
+  {
+   "k": "Sauropsida",
+   "v": "Зауропсиды"
+  },
+  {
+   "k": "Scansoriopterygidae",
+   "v": "Скансориоптеригиды"
+  },
+  {
+   "k": "Selachimorpha",
+   "v": "Акулы"
+  },
+  {
+   "k": "Serrasalmidae",
+   "v": "Пираньевые"
+  },
+  {
+   "k": "Shastasauridae",
+   "v": "Шастазавриды"
+  },
+  {
+   "k": "Silesauridae",
+   "v": "Силезавриды"
+  },
+  {
+   "k": "Sphenacodontidae",
+   "v": "Сфенакодонтиды"
+  },
+  {
+   "k": "Spheniscidae",
+   "v": "Пингвиновые"
+  },
+  {
+   "k": "Spinosauridae",
+   "v": "Спинозавриды"
+  },
+  {
+   "k": "Stegocephali",
+   "v": "Стегоцефалы"
+  },
+  {
+   "k": "Stegosauridae",
+   "v": "Стегозавриды"
+  },
+  {
+   "k": "Stramenopiles",
+   "v": "Страменопилы"
+  },
+  {
+   "k": "Strigidae",
+   "v": "Совиные"
+  },
+  {
+   "k": "Struthionidae",
+   "v": "Страусовые"
+  },
+  {
+   "k": "Suidae",
+   "v": "Свиные"
+  },
+  {
+   "k": "Tabulata",
+   "v": "Табуляты"
+  },
+  {
+   "k": "Taeniidae",
+   "v": "Тенииды"
+  },
+  {
+   "k": "Tanystropheidae",
+   "v": "Танистрофеиды"
+  },
+  {
+   "k": "Tapinocephalidae",
+   "v": "Тапиноцефалиды"
+  },
+  {
+   "k": "Teleostei",
+   "v": "Костистые рыбы"
+  },
+  {
+   "k": "Teratornithidae",
+   "v": "Тераторнисовые"
+  },
+  {
+   "k": "Testudinidae",
+   "v": "Сухопутные черепахи"
+  },
+  {
+   "k": "Tetranychidae",
+   "v": "Паутинные клещи"
+  },
+  {
+   "k": "Tetrapoda",
+   "v": "Четвероногие"
+  },
+  {
+   "k": "Tetrapodomorpha",
+   "v": "Тетраподоморфы"
+  },
+  {
+   "k": "Theria",
+   "v": "Звери"
+  },
+  {
+   "k": "Therizinosauridae",
+   "v": "Теризинозавриды"
+  },
+  {
+   "k": "Theropoda",
+   "v": "Тероподы"
+  },
+  {
+   "k": "Thescelosauridae",
+   "v": "Тесцелозавриды"
+  },
+  {
+   "k": "Thylacinidae",
+   "v": "Сумчатые волки"
+  },
+  {
+   "k": "Thylacoleonidae",
+   "v": "Сумчатые львы"
+  },
+  {
+   "k": "Toxotidae",
+   "v": "Брызгуновые"
+  },
+  {
+   "k": "Trichechidae",
+   "v": "Ламантиновые"
+  },
+  {
+   "k": "Tritylodontidae",
+   "v": "Тритилодонтиды"
+  },
+  {
+   "k": "Trochilidae",
+   "v": "Колибри"
+  },
+  {
+   "k": "Trombiculidae",
+   "v": "Краснотелки"
+  },
+  {
+   "k": "Trypanosomatidae",
+   "v": "Трипаносоматиды"
+  },
+  {
+   "k": "Tyrannosauridae",
+   "v": "Тираннозавриды"
+  },
+  {
+   "k": "Ursidae",
+   "v": "Медвежьи"
+  },
+  {
+   "k": "Varanidae",
+   "v": "Варановые"
+  },
+  {
+   "k": "Vertebrata",
+   "v": "Позвоночные"
+  },
+  {
+   "k": "Viperidae",
+   "v": "Гадюковые"
+  },
+  {
+   "k": "Xenarthra",
+   "v": "Неполнозубые"
+  },
+  {
+   "k": "Coelurosauria",
+   "v": "Целурозавры"
+  },
+  {
+   "k": "Tetanurae",
+   "v": "Тетануры"
+  },
+  {
+   "k": "Neotheropoda",
+   "v": "Неотероподы"
+  },
+  {
+   "k": "Eupelycosauria",
+   "v": "Эупеликозавры"
+  },
+  {
+   "k": "Ornithodira",
+   "v": "Орнитодиры"
+  },
+  {
+   "k": "Loricata",
+   "v": "Лорикаты"
+  },
+  {
+   "k": "Neodiapsida",
+   "v": "Неодиапсиды"
+  },
+  {
+   "k": "Paraves",
+   "v": "Паравесы"
+  },
+  {
+   "k": "Maniraptora",
+   "v": "Манирапторы"
+  },
+  {
+   "k": "Maniraptoriformes",
+   "v": "Манирапториформы"
+  },
+  {
+   "k": "Mesoeucrocodylia",
+   "v": "Мезоэвкрокодилы"
+  },
+  {
+   "k": "Crocodyliformes",
+   "v": "Крокодилоформы"
+  },
+  {
+   "k": "Eureptilia",
+   "v": "Эурептилии"
+  },
+  {
+   "k": "Sauria",
+   "v": "Завры"
+  },
+  {
+   "k": "Probainognathia",
+   "v": "Пробайногнатии"
+  },
+  {
+   "k": "Eosauropterygia",
+   "v": "Эозавроптеригии"
   }
  ]
 }

@@ -2945,8 +2945,8 @@
    "v": "Überträgt Krankheit"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, losing a tenth of its HP each turn for 3 turns.",
-   "v": "Trägt Keime im Biss: Eine getroffene Gruppe wird infiziert und verliert 3 Züge lang jeden Zug ein Zehntel ihrer LP."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
+   "v": "Trägt Keime im Biss: Eine getroffene Gruppe wird infiziert, was wie Gift wirkt: Sie verliert 2 Runden lang jede Runde ein Fünftel ihrer LP."
   },
   {
    "k": "Dormancy",
@@ -3029,8 +3029,8 @@
    "v": "Nesselzellen"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target for a turn, and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "Mit Nesselzellen bedeckt: Seine Angriffe vergiften das Ziel für eine Runde, und wer es angreift, wird mit einem Viertel des angerichteten Schadens zurückgestochen."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "Mit Nesselzellen bedeckt: Seine Angriffe vergiften das Ziel (2 Runden lang jede Runde ein Fünftel seiner LP), und wer es angreift, wird mit einem Viertel des angerichteten Schadens zurückgestochen."
   },
   {
    "k": "Poisonous",
@@ -26709,8 +26709,8 @@
    "v": "Hitzeball"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
-   "v": "Der Schwarm umhüllt ein benachbartes Tier als Kugel und summt, bis es gar ist: Es verliert 2 Runden lang pro Runde ein Achtel seiner LP."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
+   "v": "Der Schwarm bildet eine Kugel um ein benachbartes Tier und summt, bis es gar ist: Es wird vergiftet und verliert 2 Runden lang jede Runde ein Fünftel seiner LP."
   },
   {
    "k": "Glue squirt",
@@ -26725,8 +26725,8 @@
    "v": "Gift spucken"
   },
   {
-   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
-   "v": "Spuckt Gift in die Augen eines Tieres bis zu 2 Felder entfernt: Geblendet verliert es seine nächste Runde und richtet bis zum Ende der nächsten Runde 30 % weniger Schaden an. Tötet nie."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
+   "v": "Spuckt Gift auf ein Tier bis zu 2 Felder entfernt: Es wird vergiftet und verliert 2 Runden lang jede Runde ein Fünftel seiner LP."
   },
   {
    "k": "Cavitation snap",
@@ -27201,8 +27201,8 @@
    "v": "{0} erscheint wieder (−{1} EP)"
   },
   {
-   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{0} Tiere, die im {1} zuerst auftreten und am Fuß ihrer Zweige des Stammbaums stehen, zuerst die, die allein von ihrem Lebensraum leben können. Ähnliche Tiere erscheinen nur einmal, als das aus deinem Reich, falls es eines gibt. Dasselbe Tier kann mehrere Plätze füllen."
+   "k": "{0} animals alive in the {1} that can live off their habitat alone, as near the base of the tree as possible. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{0} Tiere, die im {1} leben und allein von ihrem Lebensraum leben können, so nah am Fuß des Stammbaums wie möglich. Ähnliche Tiere erscheinen nur einmal, als das aus deinem Reich, falls es eines gibt. Dasselbe Tier kann mehrere Plätze füllen."
   },
   {
    "k": "You once had it, and all your groups of it are gone.",
@@ -27667,6 +27667,1994 @@
   {
    "k": "Loaded \"{0}\"",
    "v": "„{0}“ geladen"
+  },
+  {
+   "k": "Cooksonia barrandei",
+   "v": "Cooksonia barrandei"
+  },
+  {
+   "k": "Hedeia",
+   "v": "Hedeia"
+  },
+  {
+   "k": "Sciadophyton",
+   "v": "Sciadophyton"
+  },
+  {
+   "k": "Kidstonophyton",
+   "v": "Kidstonophyton"
+  },
+  {
+   "k": "Remyophyton",
+   "v": "Remyophyton"
+  },
+  {
+   "k": "Huvenia",
+   "v": "Huvenia"
+  },
+  {
+   "k": "Stockmansella",
+   "v": "Stockmansella"
+  },
+  {
+   "k": "Hicklingia",
+   "v": "Hicklingia"
+  },
+  {
+   "k": "Dawsonites",
+   "v": "Dawsonites"
+  },
+  {
+   "k": "Eophyllophyton",
+   "v": "Eophyllophyton"
+  },
+  {
+   "k": "Serrulacaulis",
+   "v": "Serrulacaulis"
+  },
+  {
+   "k": "Discalis",
+   "v": "Discalis"
+  },
+  {
+   "k": "Adoketophyton",
+   "v": "Adoketophyton"
+  },
+  {
+   "k": "Haskinsia",
+   "v": "Haskinsia"
+  },
+  {
+   "k": "Colpodexylon",
+   "v": "Colpodexylon"
+  },
+  {
+   "k": "Duisbergia",
+   "v": "Duisbergia"
+  },
+  {
+   "k": "Barinophyton",
+   "v": "Barinophyton"
+  },
+  {
+   "k": "Iridopteris",
+   "v": "Iridopteris"
+  },
+  {
+   "k": "Longostachys",
+   "v": "Longostachys"
+  },
+  {
+   "k": "Noeggerathia",
+   "v": "Noeggerathia"
+  },
+  {
+   "k": "Selaginellites",
+   "v": "Selaginellites"
+  },
+  {
+   "k": "Sphenopteridium",
+   "v": "Sphenopteridium"
+  },
+  {
+   "k": "Rhacopteris",
+   "v": "Rhacopteris"
+  },
+  {
+   "k": "Tedelea",
+   "v": "Tedelea"
+  },
+  {
+   "k": "Biological soil crust",
+   "v": "Biologische Bodenkruste"
+  },
+  {
+   "k": "Early sporangium plant",
+   "v": "Frühe Sporangienpflanze"
+  },
+  {
+   "k": "Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together.",
+   "v": "Dunkle, krümelige Häute aus Cyanobakterien, Algen und Pilzen, die die ersten Böden zusammenhielten."
+  },
+  {
+   "k": "Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores.",
+   "v": "Winzige Sporenkapseln aus dem Ordovizium Omans: die ältesten bekannten Teile von Landpflanzen selbst, nicht nur ihrer Sporen."
+  },
+  {
+   "k": "The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia.",
+   "v": "Die älteste bekannte Cooksonia, aus 432 Millionen Jahre alten Gesteinen Böhmens."
+  },
+  {
+   "k": "Australian plant whose forked stems end in flat-topped clusters of spore sacs.",
+   "v": "Australische Pflanze, deren gegabelte Stängel in flachen Büscheln von Sporensäcken enden."
+  },
+  {
+   "k": "Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland.",
+   "v": "Kleine gestielte Becher: die geschlechtliche Generation früher Pflanzen, häufig im Unterdevon des Rheinlands."
+  },
+  {
+   "k": "Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup.",
+   "v": "Männlicher Gametophyt von Rhynia, gekrönt von einem flachen, Spermien tragenden Becher."
+  },
+  {
+   "k": "Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh.",
+   "v": "Zarter Rhyniophyt, der sich mit Ausläufern durch den Thermalsumpf von Rhynie ausbreitete."
+  },
+  {
+   "k": "Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks.",
+   "v": "Rhynia-ähnliche Pflanze des Rheinlands, deren Sporensäcke auf kurzen Seitenstielen saßen."
+  },
+  {
+   "k": "Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole.",
+   "v": "Kriechender Rhyniophyt belgischer Schlickflächen, dessen Sporensäcke als Ganzes abbrachen."
+  },
+  {
+   "k": "A bushy tuft of forked stems with sporangia on short stalks, from Scotland.",
+   "v": "Ein buschiger Schopf gegabelter Stängel mit Sporangien an kurzen Stielen, aus Schottland."
+  },
+  {
+   "k": "Trimerophyte with drooping clusters of paired spore sacs.",
+   "v": "Trimerophyt mit hängenden Büscheln paariger Sporensäcke."
+  },
+  {
+   "k": "Among the first plants with true leaves: tiny forked fronds, from Yunnan.",
+   "v": "Unter den ersten Pflanzen mit echten Blättern: winzige gegabelte Wedel, aus Yunnan."
+  },
+  {
+   "k": "Zosterophyll with rows of tiny teeth along its stems, from New York.",
+   "v": "Zosterophyll mit Reihen winziger Zähnchen entlang der Stängel, aus New York."
+  },
+  {
+   "k": "Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs.",
+   "v": "Stacheliges Zosterophyll aus dem Unterdevon Yunnans mit gestielten Sporensäcken."
+  },
+  {
+   "k": "Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts.",
+   "v": "Zosterophyll aus Yunnan, dessen Sporensäcke in Zapfen aus fächerförmigen Tragblättern sitzen."
+  },
+  {
+   "k": "Middle Devonian clubmoss with arrow-shaped leaves.",
+   "v": "Bärlapp des Mitteldevons mit pfeilförmigen Blättern."
+  },
+  {
+   "k": "Clubmoss with three-forked leaves, from the Middle Devonian of New York.",
+   "v": "Bärlapp mit dreigabeligen Blättern, aus dem Mitteldevon von New York."
+  },
+  {
+   "k": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves.",
+   "v": "Seltsame unverzweigte Pflanze des Mitteldevons: ein kräftiger, dicht beblätterter Stamm."
+  },
+  {
+   "k": "Strange zosterophyll relative with spore sacs in long double rows.",
+   "v": "Seltsamer Verwandter der Zosterophylle mit Sporensäcken in langen Doppelreihen."
+  },
+  {
+   "k": "Small plant with whorls of branchlets, akin to Ibyka.",
+   "v": "Kleine Pflanze mit Quirlen aus Zweiglein, verwandt mit Ibyka."
+  },
+  {
+   "k": "Middle Devonian scale tree of South China, several metres tall.",
+   "v": "Schuppenbaum des Mitteldevons aus Südchina, mehrere Meter hoch."
+  },
+  {
+   "k": "Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales.",
+   "v": "Rätselhafte Pflanze mit farnartigen Wedeln aus breiten Fiedern und Zapfen aus sporentragenden Schuppen."
+  },
+  {
+   "k": "Fossil spikemoss whose spores already came in big and small kinds.",
+   "v": "Fossiler Moosfarn, dessen Sporen schon in großen und kleinen Sorten vorkamen."
+  },
+  {
+   "k": "Early Carboniferous seed fern with finely divided fronds.",
+   "v": "Samenfarn des Unterkarbons mit fein zerteilten Wedeln."
+  },
+  {
+   "k": "Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets.",
+   "v": "Farnartiges Laub der Hochländer des Unterkarbons mit fächerförmigen Fiedern."
+  },
+  {
+   "k": "Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets.",
+   "v": "Niedriger Farn des Kohlesumpfbodens mit Büscheln von Sporensäcken unter den Fiedern."
+  },
+  {
+   "k": "All species",
+   "v": "Alle Arten"
+  },
+  {
+   "k": "All species: {0}",
+   "v": "Alle Arten: {0}"
+  },
+  {
+   "k": "Search species or groups…",
+   "v": "Arten oder Gruppen suchen…"
+  },
+  {
+   "k": "Open the groups your species are in",
+   "v": "Die Gruppen deiner Arten öffnen"
+  },
+  {
+   "k": "Close all",
+   "v": "Alle schließen"
+  },
+  {
+   "k": "Close every group but the kingdoms",
+   "v": "Alle Gruppen außer den Reichen schließen"
+  },
+  {
+   "k": "Kingdom",
+   "v": "Reich"
+  },
+  {
+   "k": "Phylum",
+   "v": "Stamm"
+  },
+  {
+   "k": "Class",
+   "v": "Klasse"
+  },
+  {
+   "k": "Order",
+   "v": "Ordnung"
+  },
+  {
+   "k": "{0} yours",
+   "v": "{0} deine"
+  },
+  {
+   "k": "Nothing matches \"{0}\"",
+   "v": "Nichts passt zu „{0}“"
+  },
+  {
+   "k": "Showing the first {0}: type more to narrow it down",
+   "v": "Die ersten {0} werden gezeigt: tippe mehr, um einzugrenzen"
+  },
+  {
+   "k": "Acanthodii",
+   "v": "Stachelhaie"
+  },
+  {
+   "k": "Accipitriformes",
+   "v": "Greifvögel"
+  },
+  {
+   "k": "Actiniaria",
+   "v": "Seeanemonen"
+  },
+  {
+   "k": "Actinopterygii",
+   "v": "Strahlenflosser"
+  },
+  {
+   "k": "Aetosauria",
+   "v": "Aetosaurier"
+  },
+  {
+   "k": "Amblypygi",
+   "v": "Geißelspinnen"
+  },
+  {
+   "k": "Amphibia",
+   "v": "Amphibien"
+  },
+  {
+   "k": "Animalia",
+   "v": "Tiere"
+  },
+  {
+   "k": "Annelida",
+   "v": "Ringelwürmer"
+  },
+  {
+   "k": "Anseriformes",
+   "v": "Gänsevögel"
+  },
+  {
+   "k": "Anthozoa",
+   "v": "Blumentiere"
+  },
+  {
+   "k": "Anura",
+   "v": "Froschlurche"
+  },
+  {
+   "k": "Arachnida",
+   "v": "Spinnentiere"
+  },
+  {
+   "k": "Araneae",
+   "v": "Webspinnen"
+  },
+  {
+   "k": "Arthropoda",
+   "v": "Gliederfüßer"
+  },
+  {
+   "k": "Artiodactyla",
+   "v": "Paarhufer"
+  },
+  {
+   "k": "Asteroidea",
+   "v": "Seesterne"
+  },
+  {
+   "k": "Aulopiformes",
+   "v": "Eidechsenfischartige"
+  },
+  {
+   "k": "Aves",
+   "v": "Vögel"
+  },
+  {
+   "k": "Belemnitida",
+   "v": "Belemniten"
+  },
+  {
+   "k": "Beloniformes",
+   "v": "Hornhechtartige"
+  },
+  {
+   "k": "Bivalvia",
+   "v": "Muscheln"
+  },
+  {
+   "k": "Blastoidea",
+   "v": "Knospenstrahler"
+  },
+  {
+   "k": "Blattodea",
+   "v": "Schaben"
+  },
+  {
+   "k": "Brachiopoda",
+   "v": "Armfüßer"
+  },
+  {
+   "k": "Bryozoa",
+   "v": "Moostierchen"
+  },
+  {
+   "k": "Calcarea",
+   "v": "Kalkschwämme"
+  },
+  {
+   "k": "Carnivora",
+   "v": "Raubtiere"
+  },
+  {
+   "k": "Cephalopoda",
+   "v": "Kopffüßer"
+  },
+  {
+   "k": "Cestoda",
+   "v": "Bandwürmer"
+  },
+  {
+   "k": "Chaetognatha",
+   "v": "Pfeilwürmer"
+  },
+  {
+   "k": "Characiformes",
+   "v": "Salmlerartige"
+  },
+  {
+   "k": "Charadriiformes",
+   "v": "Regenpfeiferartige"
+  },
+  {
+   "k": "Chilopoda",
+   "v": "Hundertfüßer"
+  },
+  {
+   "k": "Chiroptera",
+   "v": "Fledertiere"
+  },
+  {
+   "k": "Choanoflagellatea",
+   "v": "Kragengeißeltierchen"
+  },
+  {
+   "k": "Chondrichthyes",
+   "v": "Knorpelfische"
+  },
+  {
+   "k": "Chordata",
+   "v": "Chordatiere"
+  },
+  {
+   "k": "Ciliophora",
+   "v": "Wimpertierchen"
+  },
+  {
+   "k": "Cingulata",
+   "v": "Gürteltiere"
+  },
+  {
+   "k": "Clitellata",
+   "v": "Gürtelwürmer"
+  },
+  {
+   "k": "Clupeiformes",
+   "v": "Heringsartige"
+  },
+  {
+   "k": "Clypeasteroida",
+   "v": "Sanddollars"
+  },
+  {
+   "k": "Cnidaria",
+   "v": "Nesseltiere"
+  },
+  {
+   "k": "Coelacanthiformes",
+   "v": "Quastenflosser"
+  },
+  {
+   "k": "Coleoptera",
+   "v": "Käfer"
+  },
+  {
+   "k": "Collembola",
+   "v": "Springschwänze"
+  },
+  {
+   "k": "Columbiformes",
+   "v": "Taubenvögel"
+  },
+  {
+   "k": "Conodonta",
+   "v": "Conodonten"
+  },
+  {
+   "k": "Coraciiformes",
+   "v": "Rackenvögel"
+  },
+  {
+   "k": "Crinoidea",
+   "v": "Seelilien"
+  },
+  {
+   "k": "Crocodilia",
+   "v": "Krokodile"
+  },
+  {
+   "k": "Ctenophora",
+   "v": "Rippenquallen"
+  },
+  {
+   "k": "Cubozoa",
+   "v": "Würfelquallen"
+  },
+  {
+   "k": "Dasyuromorphia",
+   "v": "Raubbeutlerartige"
+  },
+  {
+   "k": "Decapoda",
+   "v": "Zehnfußkrebse"
+  },
+  {
+   "k": "Demospongiae",
+   "v": "Hornkieselschwämme"
+  },
+  {
+   "k": "Dinoflagellata",
+   "v": "Dinoflagellaten"
+  },
+  {
+   "k": "Dinornithiformes",
+   "v": "Moas"
+  },
+  {
+   "k": "Diplopoda",
+   "v": "Doppelfüßer"
+  },
+  {
+   "k": "Diptera",
+   "v": "Zweiflügler"
+  },
+  {
+   "k": "Echinodermata",
+   "v": "Stachelhäuter"
+  },
+  {
+   "k": "Echinoidea",
+   "v": "Seeigel"
+  },
+  {
+   "k": "Enteropneusta",
+   "v": "Eichelwürmer"
+  },
+  {
+   "k": "Ephemeroptera",
+   "v": "Eintagsfliegen"
+  },
+  {
+   "k": "Euphausiacea",
+   "v": "Krill"
+  },
+  {
+   "k": "Eurypterida",
+   "v": "Seeskorpione"
+  },
+  {
+   "k": "Foraminifera",
+   "v": "Foraminiferen"
+  },
+  {
+   "k": "Gastropoda",
+   "v": "Schnecken"
+  },
+  {
+   "k": "Goniatitida",
+   "v": "Goniatiten"
+  },
+  {
+   "k": "Graptoloidea",
+   "v": "Graptolithen"
+  },
+  {
+   "k": "Gymnotiformes",
+   "v": "Neuwelt-Messerfische"
+  },
+  {
+   "k": "Hemichordata",
+   "v": "Kiemenlochtiere"
+  },
+  {
+   "k": "Hexactinellida",
+   "v": "Glasschwämme"
+  },
+  {
+   "k": "Hippuritida",
+   "v": "Rudisten"
+  },
+  {
+   "k": "Hydrozoa",
+   "v": "Hydrozoen"
+  },
+  {
+   "k": "Hymenoptera",
+   "v": "Hautflügler"
+  },
+  {
+   "k": "Hyolitha",
+   "v": "Hyolithen"
+  },
+  {
+   "k": "Ichthyosauria",
+   "v": "Ichthyosaurier"
+  },
+  {
+   "k": "Insecta",
+   "v": "Insekten"
+  },
+  {
+   "k": "Ixodida",
+   "v": "Zecken"
+  },
+  {
+   "k": "Lagomorpha",
+   "v": "Hasenartige"
+  },
+  {
+   "k": "Lamniformes",
+   "v": "Makrelenhaiartige"
+  },
+  {
+   "k": "Lepidoptera",
+   "v": "Schmetterlinge"
+  },
+  {
+   "k": "Malacostraca",
+   "v": "Höhere Krebse"
+  },
+  {
+   "k": "Mammalia",
+   "v": "Säugetiere"
+  },
+  {
+   "k": "Meganisoptera",
+   "v": "Riesenlibellen"
+  },
+  {
+   "k": "Mollusca",
+   "v": "Weichtiere"
+  },
+  {
+   "k": "Monotremata",
+   "v": "Kloakentiere"
+  },
+  {
+   "k": "Myliobatiformes",
+   "v": "Stechrochenartige"
+  },
+  {
+   "k": "Myxini",
+   "v": "Schleimaale"
+  },
+  {
+   "k": "Myxiniformes",
+   "v": "Schleimaale"
+  },
+  {
+   "k": "Myxogastria",
+   "v": "Echte Schleimpilze"
+  },
+  {
+   "k": "Neuroptera",
+   "v": "Netzflügler"
+  },
+  {
+   "k": "Octopoda",
+   "v": "Kraken"
+  },
+  {
+   "k": "Onychophora",
+   "v": "Stummelfüßer"
+  },
+  {
+   "k": "Ophiuroidea",
+   "v": "Schlangensterne"
+  },
+  {
+   "k": "Opiliones",
+   "v": "Weberknechte"
+  },
+  {
+   "k": "Orectolobiformes",
+   "v": "Ammenhaiartige"
+  },
+  {
+   "k": "Ornithischia",
+   "v": "Vogelbeckensaurier"
+  },
+  {
+   "k": "Osteoglossiformes",
+   "v": "Knochenzünglerartige"
+  },
+  {
+   "k": "Ostracoda",
+   "v": "Muschelkrebse"
+  },
+  {
+   "k": "Pantopoda",
+   "v": "Asselspinnen"
+  },
+  {
+   "k": "Passeriformes",
+   "v": "Sperlingsvögel"
+  },
+  {
+   "k": "Pelycosauria",
+   "v": "Pelycosaurier"
+  },
+  {
+   "k": "Perissodactyla",
+   "v": "Unpaarhufer"
+  },
+  {
+   "k": "Phoenicopteriformes",
+   "v": "Flamingos"
+  },
+  {
+   "k": "Pholidota",
+   "v": "Schuppentiere"
+  },
+  {
+   "k": "Phytosauria",
+   "v": "Phytosaurier"
+  },
+  {
+   "k": "Pilosa",
+   "v": "Zahnarme"
+  },
+  {
+   "k": "Placodermi",
+   "v": "Panzerfische"
+  },
+  {
+   "k": "Placodontia",
+   "v": "Placodontier"
+  },
+  {
+   "k": "Platyhelminthes",
+   "v": "Plattwürmer"
+  },
+  {
+   "k": "Plesiosauria",
+   "v": "Plesiosaurier"
+  },
+  {
+   "k": "Polychaeta",
+   "v": "Vielborster"
+  },
+  {
+   "k": "Polyplacophora",
+   "v": "Käferschnecken"
+  },
+  {
+   "k": "Porifera",
+   "v": "Schwämme"
+  },
+  {
+   "k": "Priapulida",
+   "v": "Priapswürmer"
+  },
+  {
+   "k": "Primates",
+   "v": "Primaten"
+  },
+  {
+   "k": "Proboscidea",
+   "v": "Rüsseltiere"
+  },
+  {
+   "k": "Procellariiformes",
+   "v": "Röhrennasen"
+  },
+  {
+   "k": "Protista",
+   "v": "Protisten"
+  },
+  {
+   "k": "Psittaciformes",
+   "v": "Papageien"
+  },
+  {
+   "k": "Pterobranchia",
+   "v": "Flügelkiemer"
+  },
+  {
+   "k": "Pterosauria",
+   "v": "Flugsaurier"
+  },
+  {
+   "k": "Pycnogonida",
+   "v": "Asselspinnen"
+  },
+  {
+   "k": "Rajiformes",
+   "v": "Echte Rochen"
+  },
+  {
+   "k": "Reptilia",
+   "v": "Reptilien"
+  },
+  {
+   "k": "Rhizostomeae",
+   "v": "Wurzelmundquallen"
+  },
+  {
+   "k": "Rhynchocephalia",
+   "v": "Schnabelköpfe"
+  },
+  {
+   "k": "Rhynchosauria",
+   "v": "Rhynchosaurier"
+  },
+  {
+   "k": "Rodentia",
+   "v": "Nagetiere"
+  },
+  {
+   "k": "Rugosa",
+   "v": "Runzelkorallen"
+  },
+  {
+   "k": "Salmoniformes",
+   "v": "Lachsartige"
+  },
+  {
+   "k": "Sarcopterygii",
+   "v": "Fleischflosser"
+  },
+  {
+   "k": "Saurischia",
+   "v": "Echsenbeckensaurier"
+  },
+  {
+   "k": "Scleractinia",
+   "v": "Steinkorallen"
+  },
+  {
+   "k": "Scorpiones",
+   "v": "Skorpione"
+  },
+  {
+   "k": "Scyphozoa",
+   "v": "Schirmquallen"
+  },
+  {
+   "k": "Siphonaptera",
+   "v": "Flöhe"
+  },
+  {
+   "k": "Siphonophorae",
+   "v": "Staatsquallen"
+  },
+  {
+   "k": "Sirenia",
+   "v": "Seekühe"
+  },
+  {
+   "k": "Sphenisciformes",
+   "v": "Pinguine"
+  },
+  {
+   "k": "Squamata",
+   "v": "Schuppenkriechtiere"
+  },
+  {
+   "k": "Strigiformes",
+   "v": "Eulen"
+  },
+  {
+   "k": "Stromatoporoidea",
+   "v": "Stromatoporen"
+  },
+  {
+   "k": "Struthioniformes",
+   "v": "Strauße"
+  },
+  {
+   "k": "Stylommatophora",
+   "v": "Landlungenschnecken"
+  },
+  {
+   "k": "Synapsida",
+   "v": "Synapsiden"
+  },
+  {
+   "k": "Tardigrada",
+   "v": "Bärtierchen"
+  },
+  {
+   "k": "Testudines",
+   "v": "Schildkröten"
+  },
+  {
+   "k": "Tetraodontiformes",
+   "v": "Kugelfischverwandte"
+  },
+  {
+   "k": "Therapsida",
+   "v": "Therapsiden"
+  },
+  {
+   "k": "Torpediniformes",
+   "v": "Zitterrochen"
+  },
+  {
+   "k": "Trilobita",
+   "v": "Trilobiten"
+  },
+  {
+   "k": "Urodela",
+   "v": "Schwanzlurche"
+  },
+  {
+   "k": "Xiphosura",
+   "v": "Pfeilschwanzkrebse"
+  },
+  {
+   "k": "Already used this turn",
+   "v": "Diese Runde schon eingesetzt"
+  },
+  {
+   "k": "The {0} spat venom at the {1}: it is poisoned",
+   "v": "{0} spuckte Gift auf {1}: vergiftet"
+  },
+  {
+   "k": "Puffing Up",
+   "v": "Aufblähen"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "v": "Schluckt bei einem Angriff Luft und bläht sich auf: Es nimmt 40 % weniger Schaden und kann nicht im Ganzen verschluckt werden."
+  },
+  {
+   "k": "Plays dead when a predator goes for it: the first predator to attack it in a turn loses interest.",
+   "v": "Stellt sich tot, wenn ein Räuber es angreift: Der erste Räuber, der es in einer Runde angreift, verliert das Interesse."
+  },
+  {
+   "k": "Reflex Bleeding",
+   "v": "Reflexbluten"
+  },
+  {
+   "k": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "v": "Sondert bei Berührung bitteres, giftiges Blut ab: Wer es angreift, wird vergiftet, auch seine Räuber."
+  },
+  {
+   "k": "Blood Squirt",
+   "v": "Blutspritzen"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "v": "Spritzt bei einem Angriff übelriechendes Blut aus den Augen: Der Angreifer wird vergiftet und verliert seine nächste Runde."
+  },
+  {
+   "k": "Slime",
+   "v": "Schleim"
+  },
+  {
+   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "v": "Überschwemmt den Angreifer mit Schleim: Wer es angreift, erstickt fast und verliert seine nächste Runde; es kann nicht im Ganzen verschluckt werden."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "v": "Blitzt bei einem Angriff auf: Die Hiebe des erschrockenen Angreifers richten 30 % weniger Schaden an."
+  },
+  {
+   "k": "the {0} puffed itself up",
+   "v": "{0} blähte sich auf"
+  },
+  {
+   "k": "the {0} lit up and startled its attacker",
+   "v": "{0} leuchtete auf und erschreckte den Angreifer"
+  },
+  {
+   "k": "Click to open its branches",
+   "v": "Klicken, um die Zweige zu öffnen"
+  },
+  {
+   "k": "Click to close its branches",
+   "v": "Klicken, um die Zweige zu schließen"
+  },
+  {
+   "k": "Domain",
+   "v": "Domäne"
+  },
+  {
+   "k": "Supergroup",
+   "v": "Supergruppe"
+  },
+  {
+   "k": "Subkingdom",
+   "v": "Unterreich"
+  },
+  {
+   "k": "Clade",
+   "v": "Klade"
+  },
+  {
+   "k": "Subphylum",
+   "v": "Unterstamm"
+  },
+  {
+   "k": "Infraphylum",
+   "v": "Teilstamm"
+  },
+  {
+   "k": "Superclass",
+   "v": "Überklasse"
+  },
+  {
+   "k": "Subclass",
+   "v": "Unterklasse"
+  },
+  {
+   "k": "Infraclass",
+   "v": "Teilklasse"
+  },
+  {
+   "k": "Superorder",
+   "v": "Überordnung"
+  },
+  {
+   "k": "Suborder",
+   "v": "Unterordnung"
+  },
+  {
+   "k": "Family",
+   "v": "Familie"
+  },
+  {
+   "k": "Click to see {0} species",
+   "v": "Klicken: {0} Arten zeigen"
+  },
+  {
+   "k": "Close every group",
+   "v": "Alle Gruppen schließen"
+  },
+  {
+   "k": "via {0}",
+   "v": "über {0}"
+  },
+  {
+   "k": "Acquire {1}",
+   "v": "{1} erwerben"
+  },
+  {
+   "k": "Spend {0} turns with {1} nearby, in your territory",
+   "v": "{0} Runden mit {1} in der Nähe verbringen, im eigenen Gebiet"
+  },
+  {
+   "k": "Turns by {1}",
+   "v": "Runden bei {1}"
+  },
+  {
+   "k": "Spend {0} turns near {1}, in your territory",
+   "v": "{0} Runden nahe {1} verbringen, im eigenen Gebiet"
+  },
+  {
+   "k": "Turns near {1}",
+   "v": "Runden nahe {1}"
+  },
+  {
+   "k": "Use {1} {0} times",
+   "v": "{1} {0}-mal einsetzen"
+  },
+  {
+   "k": "Uses of {1}",
+   "v": "Einsätze von {1}"
+  },
+  {
+   "k": " or ",
+   "v": " oder "
+  },
+  {
+   "k": "rivers",
+   "v": "Flüssen"
+  },
+  {
+   "k": "the coast",
+   "v": "der Küste"
+  },
+  {
+   "k": "caves",
+   "v": "Höhlen"
+  },
+  {
+   "k": "karst",
+   "v": "Karst"
+  },
+  {
+   "k": "mountains",
+   "v": "Bergen"
+  },
+  {
+   "k": "hills",
+   "v": "Hügeln"
+  },
+  {
+   "k": "ice sheets",
+   "v": "Eisschilden"
+  },
+  {
+   "k": "deserts",
+   "v": "Wüsten"
+  },
+  {
+   "k": "salt lakes",
+   "v": "Salzseen"
+  },
+  {
+   "k": "mesas",
+   "v": "Tafelbergen"
+  },
+  {
+   "k": "canyons",
+   "v": "Schluchten"
+  },
+  {
+   "k": "danxia hills",
+   "v": "Danxia-Hügeln"
+  },
+  {
+   "k": "white cliffs",
+   "v": "Kreidefelsen"
+  },
+  {
+   "k": "volcanoes",
+   "v": "Vulkanen"
+  },
+  {
+   "k": "hot springs",
+   "v": "heißen Quellen"
+  },
+  {
+   "k": "the deep seabed",
+   "v": "dem Tiefseeboden"
+  },
+  {
+   "k": "reefs",
+   "v": "Riffen"
+  },
+  {
+   "k": "wetlands",
+   "v": "Feuchtgebieten"
+  },
+  {
+   "k": "coal swamps",
+   "v": "Kohlesümpfen"
+  },
+  {
+   "k": "lakes",
+   "v": "Seen"
+  },
+  {
+   "k": "oases",
+   "v": "Oasen"
+  },
+  {
+   "k": "forests",
+   "v": "Wäldern"
+  },
+  {
+   "k": "{0} more groups",
+   "v": "{0} weitere Gruppen"
+  },
+  {
+   "k": "Click to see {0} more groups",
+   "v": "Klicken: {0} weitere Gruppen zeigen"
+  },
+  {
+   "k": "Abelisauridae",
+   "v": "Abelisauriden"
+  },
+  {
+   "k": "Accipitridae",
+   "v": "Habichtartige"
+  },
+  {
+   "k": "Achatinidae",
+   "v": "Achatschnecken"
+  },
+  {
+   "k": "Actinistia",
+   "v": "Quastenflosser"
+  },
+  {
+   "k": "Alcedinidae",
+   "v": "Eisvögel"
+  },
+  {
+   "k": "Alligatoridae",
+   "v": "Alligatoren"
+  },
+  {
+   "k": "Allosauridae",
+   "v": "Allosauriden"
+  },
+  {
+   "k": "Alpheidae",
+   "v": "Knallkrebse"
+  },
+  {
+   "k": "Alvarezsauridae",
+   "v": "Alvarezsauriden"
+  },
+  {
+   "k": "Ambystomatidae",
+   "v": "Querzahnmolche"
+  },
+  {
+   "k": "Ammonoidea",
+   "v": "Ammoniten"
+  },
+  {
+   "k": "Amniota",
+   "v": "Amnioten"
+  },
+  {
+   "k": "Anatidae",
+   "v": "Entenvögel"
+  },
+  {
+   "k": "Anchiornithidae",
+   "v": "Anchiornithiden"
+  },
+  {
+   "k": "Anhangueridae",
+   "v": "Anhangueriden"
+  },
+  {
+   "k": "Ankylosauridae",
+   "v": "Ankylosauriden"
+  },
+  {
+   "k": "Antilocapridae",
+   "v": "Gabelhornträger"
+  },
+  {
+   "k": "Anurognathidae",
+   "v": "Anurognathiden"
+  },
+  {
+   "k": "Apidae",
+   "v": "Echte Bienen"
+  },
+  {
+   "k": "Architeuthidae",
+   "v": "Riesenkalmare"
+  },
+  {
+   "k": "Archosauria",
+   "v": "Archosaurier"
+  },
+  {
+   "k": "Azhdarchidae",
+   "v": "Azhdarchiden"
+  },
+  {
+   "k": "Balaenopteridae",
+   "v": "Furchenwale"
+  },
+  {
+   "k": "Batoidea",
+   "v": "Rochen"
+  },
+  {
+   "k": "Boidae",
+   "v": "Boas"
+  },
+  {
+   "k": "Bovidae",
+   "v": "Hornträger"
+  },
+  {
+   "k": "Brachiosauridae",
+   "v": "Brachiosauriden"
+  },
+  {
+   "k": "Bradypodidae",
+   "v": "Dreifinger-Faultiere"
+  },
+  {
+   "k": "Bufonidae",
+   "v": "Kröten"
+  },
+  {
+   "k": "Callorhinchidae",
+   "v": "Pflugnasenchimären"
+  },
+  {
+   "k": "Camarasauridae",
+   "v": "Camarasauriden"
+  },
+  {
+   "k": "Camelidae",
+   "v": "Kamele"
+  },
+  {
+   "k": "Camptosauridae",
+   "v": "Camptosauriden"
+  },
+  {
+   "k": "Canidae",
+   "v": "Hunde"
+  },
+  {
+   "k": "Carabidae",
+   "v": "Laufkäfer"
+  },
+  {
+   "k": "Carcharodontosauridae",
+   "v": "Carcharodontosauriden"
+  },
+  {
+   "k": "Castoridae",
+   "v": "Biber"
+  },
+  {
+   "k": "Cathartidae",
+   "v": "Neuweltgeier"
+  },
+  {
+   "k": "Ceratophryidae",
+   "v": "Hornfrösche"
+  },
+  {
+   "k": "Ceratopsidae",
+   "v": "Ceratopsiden"
+  },
+  {
+   "k": "Ceratosauridae",
+   "v": "Ceratosauriden"
+  },
+  {
+   "k": "Cercopithecidae",
+   "v": "Meerkatzenverwandte"
+  },
+  {
+   "k": "Cervidae",
+   "v": "Hirsche"
+  },
+  {
+   "k": "Chaetodontidae",
+   "v": "Falterfische"
+  },
+  {
+   "k": "Chamaeleonidae",
+   "v": "Chamäleons"
+  },
+  {
+   "k": "Chelicerata",
+   "v": "Kieferklauenträger"
+  },
+  {
+   "k": "Cheloniidae",
+   "v": "Meeresschildkröten"
+  },
+  {
+   "k": "Choloepodidae",
+   "v": "Zweifinger-Faultiere"
+  },
+  {
+   "k": "Chrysomelidae",
+   "v": "Blattkäfer"
+  },
+  {
+   "k": "Chrysopidae",
+   "v": "Florfliegen"
+  },
+  {
+   "k": "Clupeidae",
+   "v": "Heringe"
+  },
+  {
+   "k": "Coccinellidae",
+   "v": "Marienkäfer"
+  },
+  {
+   "k": "Coelophysidae",
+   "v": "Coelophysiden"
+  },
+  {
+   "k": "Coleoidea",
+   "v": "Tintenfische"
+  },
+  {
+   "k": "Columbidae",
+   "v": "Tauben"
+  },
+  {
+   "k": "Compsognathidae",
+   "v": "Compsognathiden"
+  },
+  {
+   "k": "Conidae",
+   "v": "Kegelschnecken"
+  },
+  {
+   "k": "Cryptobranchidae",
+   "v": "Riesensalamander"
+  },
+  {
+   "k": "Ctenochasmatidae",
+   "v": "Ctenochasmatiden"
+  },
+  {
+   "k": "Culicidae",
+   "v": "Stechmücken"
+  },
+  {
+   "k": "Cyclostomi",
+   "v": "Rundmäuler"
+  },
+  {
+   "k": "Cynodontia",
+   "v": "Cynodontier"
+  },
+  {
+   "k": "Decapodiformes",
+   "v": "Zehnarmige Tintenfische"
+  },
+  {
+   "k": "Deinocheiridae",
+   "v": "Deinocheiriden"
+  },
+  {
+   "k": "Delphinidae",
+   "v": "Delfine"
+  },
+  {
+   "k": "Demodicidae",
+   "v": "Haarbalgmilben"
+  },
+  {
+   "k": "Deuterostomia",
+   "v": "Neumünder"
+  },
+  {
+   "k": "Diapsida",
+   "v": "Diapsiden"
+  },
+  {
+   "k": "Dilophosauridae",
+   "v": "Dilophosauriden"
+  },
+  {
+   "k": "Dimorphodontidae",
+   "v": "Dimorphodontiden"
+  },
+  {
+   "k": "Dinomyidae",
+   "v": "Pakaranas"
+  },
+  {
+   "k": "Dinosauria",
+   "v": "Dinosaurier"
+  },
+  {
+   "k": "Diomedeidae",
+   "v": "Albatrosse"
+  },
+  {
+   "k": "Diplodocidae",
+   "v": "Diplodociden"
+  },
+  {
+   "k": "Dipnoi",
+   "v": "Lungenfische"
+  },
+  {
+   "k": "Dromaeosauridae",
+   "v": "Dromaeosauriden"
+  },
+  {
+   "k": "Dryosauridae",
+   "v": "Dryosauriden"
+  },
+  {
+   "k": "Dugongidae",
+   "v": "Gabelschwanzseekühe"
+  },
+  {
+   "k": "Ecdysozoa",
+   "v": "Häutungstiere"
+  },
+  {
+   "k": "Elapidae",
+   "v": "Giftnattern"
+  },
+  {
+   "k": "Elasmobranchii",
+   "v": "Plattenkiemer"
+  },
+  {
+   "k": "Elephantidae",
+   "v": "Elefanten"
+  },
+  {
+   "k": "Equidae",
+   "v": "Pferde"
+  },
+  {
+   "k": "Erinaceidae",
+   "v": "Igel"
+  },
+  {
+   "k": "Eschrichtiidae",
+   "v": "Grauwale"
+  },
+  {
+   "k": "Eudimorphodontidae",
+   "v": "Eudimorphodontiden"
+  },
+  {
+   "k": "Eukaryota",
+   "v": "Eukaryoten"
+  },
+  {
+   "k": "Eurypygidae",
+   "v": "Sonnenrallen"
+  },
+  {
+   "k": "Exocoetidae",
+   "v": "Fliegende Fische"
+  },
+  {
+   "k": "Felidae",
+   "v": "Katzen"
+  },
+  {
+   "k": "Formicidae",
+   "v": "Ameisen"
+  },
+  {
+   "k": "Gavialidae",
+   "v": "Gaviale"
+  },
+  {
+   "k": "Giraffidae",
+   "v": "Giraffenartige"
+  },
+  {
+   "k": "Glossinidae",
+   "v": "Tsetsefliegen"
+  },
+  {
+   "k": "Gnathostomata",
+   "v": "Kiefermäuler"
+  },
+  {
+   "k": "Graptolithina",
+   "v": "Graptolithen"
+  },
+  {
+   "k": "Hadrosauridae",
+   "v": "Hadrosauriden"
+  },
+  {
+   "k": "Haemadipsidae",
+   "v": "Landblutegel"
+  },
+  {
+   "k": "Haliotidae",
+   "v": "Seeohren"
+  },
+  {
+   "k": "Herrerasauridae",
+   "v": "Herrerasauriden"
+  },
+  {
+   "k": "Heterodontosauridae",
+   "v": "Heterodontosauriden"
+  },
+  {
+   "k": "Hexapoda",
+   "v": "Sechsfüßer"
+  },
+  {
+   "k": "Hippopotamidae",
+   "v": "Flusspferde"
+  },
+  {
+   "k": "Hirudinea",
+   "v": "Egel"
+  },
+  {
+   "k": "Hominidae",
+   "v": "Menschenaffen"
+  },
+  {
+   "k": "Hyaenidae",
+   "v": "Hyänen"
+  },
+  {
+   "k": "Iguanidae",
+   "v": "Leguane"
+  },
+  {
+   "k": "Iguanodontidae",
+   "v": "Iguanodontiden"
+  },
+  {
+   "k": "Ixodidae",
+   "v": "Schildzecken"
+  },
+  {
+   "k": "Lamnidae",
+   "v": "Makrelenhaie"
+  },
+  {
+   "k": "Lampyridae",
+   "v": "Leuchtkäfer"
+  },
+  {
+   "k": "Lepidosauria",
+   "v": "Schuppenechsen"
+  },
+  {
+   "k": "Lepisosteidae",
+   "v": "Knochenhechte"
+  },
+  {
+   "k": "Limulidae",
+   "v": "Pfeilschwanzkrebse"
+  },
+  {
+   "k": "Lithodidae",
+   "v": "Steinkrabben"
+  },
+  {
+   "k": "Lumbricidae",
+   "v": "Regenwürmer"
+  },
+  {
+   "k": "Macropodidae",
+   "v": "Kängurus"
+  },
+  {
+   "k": "Mamenchisauridae",
+   "v": "Mamenchisauriden"
+  },
+  {
+   "k": "Mandibulata",
+   "v": "Mandibeltiere"
+  },
+  {
+   "k": "Manidae",
+   "v": "Schuppentiere"
+  },
+  {
+   "k": "Marsupialia",
+   "v": "Beutelsäuger"
+  },
+  {
+   "k": "Massospondylidae",
+   "v": "Massospondyliden"
+  },
+  {
+   "k": "Megalosauridae",
+   "v": "Megalosauriden"
+  },
+  {
+   "k": "Megatheriidae",
+   "v": "Riesenfaultiere"
+  },
+  {
+   "k": "Menuridae",
+   "v": "Leierschwänze"
+  },
+  {
+   "k": "Metazoa",
+   "v": "Vielzellige Tiere"
+  },
+  {
+   "k": "Mobulidae",
+   "v": "Teufelsrochen"
+  },
+  {
+   "k": "Molidae",
+   "v": "Mondfische"
+  },
+  {
+   "k": "Mosasauridae",
+   "v": "Mosasaurier"
+  },
+  {
+   "k": "Muricidae",
+   "v": "Stachelschnecken"
+  },
+  {
+   "k": "Muridae",
+   "v": "Langschwanzmäuse"
+  },
+  {
+   "k": "Mustelidae",
+   "v": "Marder"
+  },
+  {
+   "k": "Myriapoda",
+   "v": "Tausendfüßer"
+  },
+  {
+   "k": "Mystacinidae",
+   "v": "Neuseelandfledermäuse"
+  },
+  {
+   "k": "Myxinidae",
+   "v": "Inger"
+  },
+  {
+   "k": "Nautiloidea",
+   "v": "Nautiloideen"
+  },
+  {
+   "k": "Neognathae",
+   "v": "Neukiefervögel"
+  },
+  {
+   "k": "Neoptera",
+   "v": "Neuflügler"
+  },
+  {
+   "k": "Noasauridae",
+   "v": "Noasauriden"
+  },
+  {
+   "k": "Nodosauridae",
+   "v": "Nodosauriden"
+  },
+  {
+   "k": "Nymphalidae",
+   "v": "Edelfalter"
+  },
+  {
+   "k": "Odontaspididae",
+   "v": "Sandtigerhaie"
+  },
+  {
+   "k": "Opisthokonta",
+   "v": "Opisthokonten"
+  },
+  {
+   "k": "Ornithomimidae",
+   "v": "Ornithomimiden"
+  },
+  {
+   "k": "Ornithorhynchidae",
+   "v": "Schnabeltiere"
+  },
+  {
+   "k": "Osteichthyes",
+   "v": "Knochenfische"
+  },
+  {
+   "k": "Osteoglossidae",
+   "v": "Knochenzüngler"
+  },
+  {
+   "k": "Oviraptoridae",
+   "v": "Oviraptoriden"
+  },
+  {
+   "k": "Pachycephalosauridae",
+   "v": "Pachycephalosauriden"
+  },
+  {
+   "k": "Palaeognathae",
+   "v": "Urkiefervögel"
+  },
+  {
+   "k": "Palinuridae",
+   "v": "Langusten"
+  },
+  {
+   "k": "Pectinidae",
+   "v": "Kammmuscheln"
+  },
+  {
+   "k": "Pelecanidae",
+   "v": "Pelikane"
+  },
+  {
+   "k": "Phocidae",
+   "v": "Hundsrobben"
+  },
+  {
+   "k": "Phoenicopteridae",
+   "v": "Flamingos"
+  },
+  {
+   "k": "Phorusrhacidae",
+   "v": "Terrorvögel"
+  },
+  {
+   "k": "Phyllostomidae",
+   "v": "Blattnasen"
+  },
+  {
+   "k": "Placentalia",
+   "v": "Höhere Säugetiere"
+  },
+  {
+   "k": "Plateosauridae",
+   "v": "Plateosauriden"
+  },
+  {
+   "k": "Proceratosauridae",
+   "v": "Proceratosauriden"
+  },
+  {
+   "k": "Protoceratopsidae",
+   "v": "Protoceratopsiden"
+  },
+  {
+   "k": "Protostomia",
+   "v": "Urmünder"
+  },
+  {
+   "k": "Psittacidae",
+   "v": "Eigentliche Papageien"
+  },
+  {
+   "k": "Psittacosauridae",
+   "v": "Psittacosauriden"
+  },
+  {
+   "k": "Pteranodontidae",
+   "v": "Pteranodontiden"
+  },
+  {
+   "k": "Pterodactylidae",
+   "v": "Pterodactyliden"
+  },
+  {
+   "k": "Pterygota",
+   "v": "Fluginsekten"
+  },
+  {
+   "k": "Raeticodactylidae",
+   "v": "Raeticodactyliden"
+  },
+  {
+   "k": "Rebbachisauridae",
+   "v": "Rebbachisauriden"
+  },
+  {
+   "k": "Recurvirostridae",
+   "v": "Säbelschnäbler"
+  },
+  {
+   "k": "Rhamphorhynchidae",
+   "v": "Rhamphorhynchiden"
+  },
+  {
+   "k": "Rhincodontidae",
+   "v": "Walhaie"
+  },
+  {
+   "k": "Rhinocerotidae",
+   "v": "Nashörner"
+  },
+  {
+   "k": "Riojasauridae",
+   "v": "Riojasauriden"
+  },
+  {
+   "k": "Salamandridae",
+   "v": "Echte Salamander"
+  },
+  {
+   "k": "Salmonidae",
+   "v": "Lachsfische"
+  },
+  {
+   "k": "Saltasauridae",
+   "v": "Saltasauriden"
+  },
+  {
+   "k": "Sauropsida",
+   "v": "Sauropsiden"
+  },
+  {
+   "k": "Scansoriopterygidae",
+   "v": "Scansoriopterygiden"
+  },
+  {
+   "k": "Scelidosauridae",
+   "v": "Scelidosauriden"
+  },
+  {
+   "k": "Selachimorpha",
+   "v": "Haie"
+  },
+  {
+   "k": "Serrasalmidae",
+   "v": "Sägesalmler"
+  },
+  {
+   "k": "Silesauridae",
+   "v": "Silesauriden"
+  },
+  {
+   "k": "Spheniscidae",
+   "v": "Pinguine"
+  },
+  {
+   "k": "Spinosauridae",
+   "v": "Spinosauriden"
+  },
+  {
+   "k": "Stegosauridae",
+   "v": "Stegosauriden"
+  },
+  {
+   "k": "Stramenopiles",
+   "v": "Stramenopile"
+  },
+  {
+   "k": "Strigidae",
+   "v": "Eigentliche Eulen"
+  },
+  {
+   "k": "Struthionidae",
+   "v": "Strauße"
+  },
+  {
+   "k": "Suidae",
+   "v": "Echte Schweine"
+  },
+  {
+   "k": "Teleostei",
+   "v": "Echte Knochenfische"
+  },
+  {
+   "k": "Testudinidae",
+   "v": "Landschildkröten"
+  },
+  {
+   "k": "Tetranychidae",
+   "v": "Spinnmilben"
+  },
+  {
+   "k": "Tetrapoda",
+   "v": "Landwirbeltiere"
+  },
+  {
+   "k": "Therizinosauridae",
+   "v": "Therizinosauriden"
+  },
+  {
+   "k": "Theropoda",
+   "v": "Theropoden"
+  },
+  {
+   "k": "Thescelosauridae",
+   "v": "Thescelosauriden"
+  },
+  {
+   "k": "Thylacinidae",
+   "v": "Beutelwölfe"
+  },
+  {
+   "k": "Thylacoleonidae",
+   "v": "Beutellöwen"
+  },
+  {
+   "k": "Toxotidae",
+   "v": "Schützenfische"
+  },
+  {
+   "k": "Trichechidae",
+   "v": "Rundschwanzseekühe"
+  },
+  {
+   "k": "Trochilidae",
+   "v": "Kolibris"
+  },
+  {
+   "k": "Trombiculidae",
+   "v": "Laufmilben"
+  },
+  {
+   "k": "Tyrannosauridae",
+   "v": "Tyrannosauriden"
+  },
+  {
+   "k": "Ursidae",
+   "v": "Bären"
+  },
+  {
+   "k": "Varanidae",
+   "v": "Warane"
+  },
+  {
+   "k": "Vertebrata",
+   "v": "Wirbeltiere"
+  },
+  {
+   "k": "Viperidae",
+   "v": "Vipern"
+  },
+  {
+   "k": "Wukongopteridae",
+   "v": "Wukongopteriden"
+  },
+  {
+   "k": "Xenarthra",
+   "v": "Nebengelenktiere"
+  },
+  {
+   "k": "Zanclidae",
+   "v": "Halfterfische"
+  },
+  {
+   "k": "Coelurosauria",
+   "v": "Coelurosaurier"
   }
  ]
 }

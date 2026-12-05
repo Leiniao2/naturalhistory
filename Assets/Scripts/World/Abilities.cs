@@ -53,6 +53,13 @@ namespace NaturalHistory.World
     //  spreads disease              hits infect (HP lost each turn)
     //  dormancy, blubber            no / half HP lost when it has no food
     //  prolific breeder             reproduces every 2 turns
+    //  inflation                    puffs up when attacked: less damage taken, can't be swallowed whole
+    //  thanatosis                   plays dead: the first predator to go for it in a turn gives up
+    //  reflex bleeding              whatever attacks it is poisoned (its predators too)
+    //  blood squirt                 whatever attacks it is poisoned and loses its next turn
+    //  slime                        whatever attacks it chokes and loses its next turn; can't be swallowed whole
+    //  bioluminescence              its flash startles attackers: less damage taken
+    // (the last six in AnimalActions' fight hooks, with the actions' other lasting effects)
     // Some need a Function or Behavior first: a player's groups use them only once their species has
     // acquired it (unless the species can't acquire it at all); wild groups always have them.
     public static class Abilities
@@ -67,7 +74,9 @@ namespace NaturalHistory.World
                             Herding = "herding", Schooling = "schooling", Vigilance = "vigilance", Charge = "charge",
                             CrushingBite = "crushing_bite", Trample = "trample", Sprint = "sprint", Swarm = "swarm",
                             BloodFeeding = "blood_feeding", Disease = "disease", Dormancy = "dormancy",
-                            Blubber = "blubber", Prolific = "prolific";
+                            Blubber = "blubber", Prolific = "prolific",
+                            Inflation = "inflation", Thanatosis = "thanatosis", ReflexBleeding = "reflex_bleeding",
+                            BloodSquirt = "blood_squirt", Slime = "slime", Bioluminescence = "bioluminescence";
 
         private static List<AbilityDefinition> all;
         private static readonly Dictionary<string, List<AbilityDefinition>> bySpecies = new();
@@ -183,7 +192,7 @@ namespace NaturalHistory.World
         // What the abilities of others have done to the group: poisoned, held or stunned ("" if neither)
         // Tiles more it sees (FogOfWar.Vision)
         public static int VisionBonus(ColonyGroup g) =>
-            ((Has(g, Echolocation) || Has(g, Electroreception) || Has(g, KeenEyes)) ? 1 : 0) + AnimalActions.VisionBonus(g); // a sonar ping
+            ((Has(g, Echolocation) || Has(g, Electroreception) || Has(g, KeenEyes)) ? 1 : 0);
 
         // Turns between births: one fewer for prolific breeders, and fewer with the species' items
         // (TraitEffects.breedCooldown), but at least one

@@ -29,7 +29,7 @@
   {
    "id": "stinging_cells",
    "name": "Stinging cells",
-   "description": "Covered in stinging cells: its attacks poison the target for a turn, and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "description": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
    "groups": [
     "Jellyfish",
     "Sea anemone",
@@ -351,7 +351,8 @@
     "chromatophores"
    ],
    "groups": [
-    "Chameleon"
+    "Chameleon",
+    "Octopus"
    ],
    "gene": "camouflage",
    "minGene": 0.7,
@@ -595,7 +596,7 @@
   {
    "id": "disease",
    "name": "Spreads disease",
-   "description": "Carries germs in its bite: a group it hits is infected, losing a tenth of its HP each turn for 3 turns.",
+   "description": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
    "species": [
     "mosquito",
     "xenopsylla_cheopis",
@@ -671,6 +672,81 @@
    "species": [
     "brown_rat",
     "lissachatina_fulica"
+   ],
+   "unlockBehaviors": []
+  },
+  {
+   "id": "inflation",
+   "name": "Puffing Up",
+   "description": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "unlockFunctions": [],
+   "groups": [
+    "True toad",
+    "Horned frog",
+    "Spadefoot toad"
+   ],
+   "species": [],
+   "unlockBehaviors": []
+  },
+  {
+   "id": "thanatosis",
+   "name": "Playing Dead",
+   "description": "Plays dead when a predator goes for it: the first predator to attack it in a turn loses interest.",
+   "unlockFunctions": [],
+   "groups": [
+    "Beetle",
+    "Early beetle",
+    "Harvestman"
+   ],
+   "species": [],
+   "unlockBehaviors": []
+  },
+  {
+   "id": "reflex_bleeding",
+   "name": "Reflex Bleeding",
+   "description": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "unlockFunctions": [],
+   "groups": [],
+   "species": [
+    "seven_spot_ladybird"
+   ],
+   "unlockBehaviors": []
+  },
+  {
+   "id": "blood_squirt",
+   "name": "Blood Squirt",
+   "description": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "unlockFunctions": [],
+   "groups": [],
+   "species": [
+    "phrynosoma_cornutum"
+   ],
+   "unlockBehaviors": []
+  },
+  {
+   "id": "slime",
+   "name": "Slime",
+   "description": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "unlockFunctions": [],
+   "groups": [],
+   "species": [
+    "myxine_glutinosa"
+   ],
+   "unlockBehaviors": []
+  },
+  {
+   "id": "bioluminescence",
+   "name": "Bioluminescence",
+   "description": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "unlockFunctions": [],
+   "groups": [
+    "Dinoflagellate",
+    "Siphonophore",
+    "Vampyropod",
+    "Jellyfish"
+   ],
+   "species": [
+    "photinus_carolinus"
    ],
    "unlockBehaviors": []
   }

@@ -105,10 +105,16 @@ namespace NaturalHistory.World
         public int LastAttackedTurn { get; set; } = -99;
 
         // Poisoned: loses perTurn HP at the start of each of the next `turns` turns (the stronger dose wins)
-        public void Poison(float perTurn, int turns)
+        // Every poison is the same, whatever gave it (venom, a poisonous body, stinging cells,
+        // germs, a heat ball, bitter blood): PoisonShare of the maximum HP a turn for PoisonDuration
+        // turns. Poisoned again, it starts over rather than adding up.
+        public const float PoisonShare = 0.2f;
+        public const int PoisonDuration = 2;
+
+        public void Poison()
         {
-            PoisonPerTurn = Mathf.Max(PoisonPerTurn, perTurn);
-            PoisonTurns   = Mathf.Max(PoisonTurns, turns);
+            PoisonPerTurn = PoisonShare * MaxHp;
+            PoisonTurns   = PoisonDuration;
         }
 
         // Held (a web, coils) or stunned: no actions next turn

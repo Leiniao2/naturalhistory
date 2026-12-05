@@ -448,8 +448,13 @@
         "freeHunt": true
       },
       "task": {
-        "kind": "attack",
-        "count": 6
+        "kind": "place",
+        "count": 10,
+        "what": [
+          "Cave",
+          "Karst"
+        ],
+        "or": "attack"
       }
     },
     {
@@ -469,8 +474,14 @@
         "evolveDiscount": 0.1
       },
       "task": {
-        "kind": "together",
-        "count": 17
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "coalitions",
+          "social_hierarchy",
+          "tool_use"
+        ],
+        "or": "together"
       }
     },
     {
@@ -1293,8 +1304,13 @@
         "disasterResist": 0.25
       },
       "task": {
-        "kind": "fresh",
-        "count": 9
+        "kind": "place",
+        "count": 9,
+        "what": [
+          "Wetland",
+          "CoalSwamp"
+        ],
+        "or": "fresh"
       }
     },
     {
@@ -1370,8 +1386,17 @@
         "starveResist": 0.15
       },
       "task": {
-        "kind": "fed",
-        "count": 5
+        "kind": "plants",
+        "count": 3,
+        "what": [
+          "Green alga",
+          "Red alga",
+          "Brown alga",
+          "Alga",
+          "Calcimicrobe",
+          "Cyanobacteria"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -1543,8 +1568,16 @@
         "starveResist": 0.25
       },
       "task": {
-        "kind": "fed",
-        "count": 12
+        "kind": "plants",
+        "count": 7,
+        "what": [
+          "Seed fern",
+          "Fern",
+          "Horsetail",
+          "Cordaitale",
+          "Gigantopterid"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -1627,8 +1660,15 @@
         "starveResist": 0.2
       },
       "task": {
-        "kind": "fed",
-        "count": 11
+        "kind": "plants",
+        "count": 7,
+        "what": [
+          "Conifer",
+          "Cycad",
+          "Bennettitale",
+          "Ginkgophyte"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -1648,8 +1688,15 @@
         "killHeal": 0.1
       },
       "task": {
-        "kind": "fed",
-        "count": 14
+        "kind": "plants",
+        "count": 8,
+        "what": [
+          "Cycad",
+          "Bennettitale",
+          "Conifer",
+          "Flowering plant"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -1690,8 +1737,14 @@
         "starveResist": 0.25
       },
       "task": {
-        "kind": "fed",
-        "count": 16
+        "kind": "plants",
+        "count": 10,
+        "what": [
+          "Conifer",
+          "Flowering plant",
+          "Horsetail"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -1711,8 +1764,14 @@
         "starveResist": 0.3
       },
       "task": {
-        "kind": "hunger",
-        "count": 4
+        "kind": "plants",
+        "count": 10,
+        "what": [
+          "Grass",
+          "Sedge",
+          "Lichen"
+        ],
+        "or": "hunger"
       }
     },
     {
@@ -1933,8 +1992,14 @@
         "poisonResist": 0.35
       },
       "task": {
-        "kind": "poison",
-        "count": 2
+        "kind": "place",
+        "count": 5,
+        "what": [
+          "Vents",
+          "Geothermal",
+          "Volcano"
+        ],
+        "or": "poison"
       }
     },
     {
@@ -2081,8 +2146,13 @@
         "disasterResist": 0.2
       },
       "task": {
-        "kind": "water",
-        "count": 10
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "Coast",
+          "SaltLake"
+        ],
+        "or": "water"
       }
     },
     {
@@ -2125,8 +2195,15 @@
         "disasterResist": 0.3
       },
       "task": {
-        "kind": "dry",
-        "count": 8
+        "kind": "place",
+        "count": 10,
+        "what": [
+          "Desert",
+          "SaltLake",
+          "Mesa",
+          "Canyon"
+        ],
+        "or": "dry"
       }
     },
     {
@@ -2265,8 +2342,12 @@
         "disasterResist": 0.3
       },
       "task": {
-        "kind": "cold",
-        "count": 3
+        "kind": "place",
+        "count": 4,
+        "what": [
+          "IceSheet"
+        ],
+        "or": "cold"
       }
     },
     {
@@ -2436,8 +2517,12 @@
         "breedDiscount": 0.25
       },
       "task": {
-        "kind": "reproduce",
-        "count": 2
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "feeding_young"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -2525,8 +2610,12 @@
         "friendGuard": 0.15
       },
       "task": {
-        "kind": "together",
-        "count": 10
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "pair_bonds"
+        ],
+        "or": "together"
       }
     },
     {
@@ -3336,8 +3425,16 @@
         "moves": 1
       },
       "task": {
-        "kind": "explore",
-        "count": 12
+        "kind": "plants",
+        "count": 7,
+        "what": [
+          "Lycopsid",
+          "Horsetail",
+          "Tree fern",
+          "Cordaitale",
+          "Seed fern"
+        ],
+        "or": "explore"
       }
     },
     {
@@ -3975,8 +4072,12 @@
         "killEp": 0.25
       },
       "task": {
-        "kind": "water",
-        "count": 5
+        "kind": "place",
+        "count": 4,
+        "what": [
+          "DeepSeabed"
+        ],
+        "or": "water"
       }
     },
     {
@@ -3996,8 +4097,16 @@
         "disasterResist": 0.2
       },
       "task": {
-        "kind": "land",
-        "count": 5
+        "kind": "plants",
+        "count": 4,
+        "what": [
+          "Moss",
+          "Liverwort",
+          "Early land plant",
+          "Early vascular plant",
+          "Rhyniophyte"
+        ],
+        "or": "land"
       }
     },
     {
@@ -4153,8 +4262,12 @@
         "breedDiscount": 0.15
       },
       "task": {
-        "kind": "reproduce",
-        "count": 3
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "courtship_dance"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -4366,8 +4479,13 @@
         "counterBoost": 0.25
       },
       "task": {
-        "kind": "defend",
-        "count": 2
+        "kind": "use",
+        "count": 2,
+        "what": [
+          "tail_sweep",
+          "tail_slap"
+        ],
+        "or": "defend"
       }
     },
     {
@@ -4429,8 +4547,16 @@
         "counterResist": 0.2
       },
       "task": {
-        "kind": "move_rough",
-        "count": 6
+        "kind": "plants",
+        "count": 6,
+        "what": [
+          "Conifer",
+          "Lycopsid",
+          "Cordaitale",
+          "Seed fern",
+          "Gigantopterid"
+        ],
+        "or": "move_rough"
       }
     },
     {

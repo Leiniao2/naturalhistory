@@ -233,12 +233,13 @@ namespace NaturalHistory.World
                 Report(Loc.F("{0} attacked the {1}, which leapt clear", A, D), cell, mine);
                 return;
             }
-            if (AnimalActions.Ignored(defender, attacker))
+            if (AnimalActions.Ignored(defender, attacker, look: false))
             {
                 T(defender, "escape");
                 Report(Loc.F("{0} went for the {1}, which played dead: it lost interest", A, D), cell, mine);
                 return;
             }
+            AnimalActions.Struck(defender);
             var notes = new List<string>();
             bool crush = Abilities.Has(attacker, Abilities.CrushingBite);
 
@@ -335,8 +336,8 @@ namespace NaturalHistory.World
             if (dealt > 0f) T(defender, "hurt");
             int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns;
             if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
-            else if (Abilities.Has(attacker, Abilities.StingingCells)) { defender.Poison(0.25f * defender.MaxHp, 1); notes.Add(Loc.F("the {0} is poisoned", D)); }
-            if (Abilities.Has(attacker, Abilities.Disease)) { defender.Poison(0.1f * defender.MaxHp, 3); notes.Add(Loc.F("the {0} is infected", D)); }
+            else if (Abilities.Has(attacker, Abilities.StingingCells)) { defender.Poison(); notes.Add(Loc.F("the {0} is poisoned", D)); }
+            if (Abilities.Has(attacker, Abilities.Disease)) { defender.Poison(); notes.Add(Loc.F("the {0} is infected", D)); }
             if (Abilities.Has(attacker, Abilities.ElectricShock)) { defender.Hold(); notes.Add(Loc.F("the {0} is stunned and loses its next turn", D)); }
             else if (Abilities.Has(attacker, Abilities.StickyWeb)) { defender.Hold(); notes.Add(Loc.F("the {0} is caught in the web and loses its next turn", D)); }
             else if (Abilities.Has(attacker, Abilities.Constriction)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils and loses its next turn", D)); }
@@ -375,7 +376,7 @@ namespace NaturalHistory.World
         // Venom or a poisonous bite: a fifth of the victim's HP a turn for 2 turns
         private static void Poison(ColonyGroup g, string name, List<string> notes)
         {
-            g.Poison(0.2f * g.MaxHp, 2);
+            g.Poison();
             notes.Add(Loc.F("the {0} is poisoned", name));
         }
 

@@ -17,6 +17,8 @@ namespace NaturalHistory.Progression
     {
         public string kind;  // TreeTasks.Kinds
         public int count;    // how many
+        public List<string> what = new(); // item, plants, place, use: which (any one of them)
+        public string or;    // item, plants, place, use: the kind it gives way to if the species can't do it
     }
 
     // One player's counts for one of their species (saved)
@@ -42,6 +44,11 @@ namespace NaturalHistory.Progression
     //  - each turn, for each group: alive, fed or hungry, resting, next to a friend, at home or
     //    away, and where (water, fresh water, land, cold, dry, open plains, forest); and the most
     //    groups the species has had at once
+    //  - with what (TreeTask.what, any one of them): having an item of the other tree (a syrinx
+    //    for learned song, horns for head-butting: the one brings the other on at once); turns with
+    //    plants of some groups (grass for grazing, flowering plants for nectar) or some ground or
+    //    landform (rivers for dams, caves for roosts, volcanoes for incubating) on or next to a
+    //    group's tile, within its player's territory; using some special actions
     //
     // Once an item's task is done, its prerequisites are had and its period has begun, the species
     // has it, at once, and the items after it follow if theirs are done too. A task a species can't
@@ -101,7 +108,98 @@ namespace NaturalHistory.Progression
             ["build"]      = new("Build {0} bioworks",                               "Bioworks built",         "home",      d => Bioworks.For(d) != null),
             ["found"]      = new("Settle {0} habitat centers",                       "Centers settled",        "home"),
             ["action"]     = new("Use its special actions {0} times",                "Special actions used",   "attack",    HasActions),
+            // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
+            ["item"]       = new("Acquire {1}",                                      "{1}"),
+            ["plants"]     = new("Spend {0} turns with {1} nearby, in your territory", "Turns by {1}"),
+            ["place"]      = new("Spend {0} turns near {1}, in your territory",      "Turns near {1}"),
+            ["use"]        = new("Use {1} {0} times",                                "Uses of {1}"),
         };
+
+        // Whether `def` can do a task with `what` at all (else it gives way to TreeTask.or): acquire
+        // the item; meet the plants, which live in its time; reach the place, on land or in water
+        // as it lives; have one of the actions
+        private static bool PossibleWith(string kind, SpeciesDefinition d, List<string> what) => kind switch
+        {
+            "item"   => what.Any(id => ItemNode(id) is var (node, isFunction) && node != null && EvolutionData.CanAcquire(d, node, isFunction)),
+            "plants" => PlantCatalog.All.Any(p => what.Contains(p.group) && Overlaps(d, p)),
+            "place"  => what.Any(w => WaterPlaces.Contains(w) ? InWater(d) : OnLand(d)),
+            "use"    => AnimalActions.All.Any(a => what.Contains(a.id) && (a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
+                                     || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(ab => ab.id == a.ability)))),
+            _        => true,
+        };
+
+        private static readonly HashSet<string> WaterPlaces = new() { "SaltWater", "FreshWater", "Reef", "Seabed", "DeepSeabed", "Lakebed", "Vents" };
+
+        private static bool Overlaps(SpeciesDefinition d, PlantDefinition p)
+        {
+            if (!Enum.TryParse(d.firstAge, true, out GeologicalAge first)) return true;
+            var last = Enum.TryParse(d.lastAge, true, out GeologicalAge l) ? l : GeologicalAge.Quaternary;
+            for (var a = first; a <= last; a++) if (p.AliveIn(a)) return true;
+            return false;
+        }
+
+        // An item of either tree by id, and whether it is a Function
+        private static (TreeNodeDefinition node, bool isFunction) ItemNode(string id)
+        {
+            var progression = ProgressionManager.Instance;
+            if (progression == null) return (null, false);
+            var f = progression.Morphology.Get(id);
+            return f != null ? (f, true) : (progression.Ethology.Get(id), false);
+        }
+
+        // What a task with `what` is shown as: "grass or sedges", "a syrinx or larynx"...
+        private static string Names(string kind, List<string> what)
+        {
+            var names = what.Select(w => kind switch
+            {
+                "item"  => ItemNode(w).node is TreeNodeDefinition n ? Loc.T(n.displayName) : w,
+                "use"   => AnimalActions.Get(w) is ActionDefinition a ? Loc.T(a.name) : w,
+                "place" => Loc.T(PlaceNames.TryGetValue(w, out var name) ? name : w),
+                _       => Loc.T(w),
+            }).Distinct().ToList();
+            return string.Join(Loc.T(" or "), names);
+        }
+
+        private static readonly Dictionary<string, string> PlaceNames = new()
+        {
+            ["River"] = "rivers", ["Coast"] = "the coast", ["Cave"] = "caves", ["Karst"] = "karst", ["Mountain"] = "mountains",
+            ["Hill"] = "hills", ["IceSheet"] = "ice sheets", ["Desert"] = "deserts", ["SaltLake"] = "salt lakes",
+            ["Mesa"] = "mesas", ["Canyon"] = "canyons", ["Danxia"] = "danxia hills", ["WhiteCliffs"] = "white cliffs",
+            ["Volcano"] = "volcanoes", ["Geothermal"] = "hot springs", ["Vents"] = "hydrothermal vents",
+            ["DeepSeabed"] = "the deep seabed", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
+            ["FreshWater"] = "lakes", ["Oasis"] = "oases", ["BroadleafForest"] = "forests", ["ConiferForest"] = "forests", ["Jungle"] = "forests",
+        };
+
+        // Whether `name` is on `cell`: its ground (the period's or its climate biome), feature or landform,
+        // what lies beneath, a river, the coast
+        private static bool PlaceIs(HexCell cell, string name)
+        {
+            if (cell?.Terrain == null) return false;
+            switch (name)
+            {
+                case "River": return cell.HasRiver || cell.Floodplain;
+                case "Coast":
+                    var grid = HexGrid.Instance;
+                    return grid != null && grid.GetNeighbors(cell).Any(n => n?.Terrain != null && n.Terrain.kind == TerrainKind.SaltWater) != (cell.Terrain.kind == TerrainKind.SaltWater);
+            }
+            return cell.Terrain.kind.ToString() == name || cell.Biome.ToString() == name || cell.Feature.ToString() == name
+                || cell.Under.ToString() == name || cell.UnderFeature.ToString() == name || (name == "Mountain" && cell.IsMountain);
+        }
+
+        // The tasks with what to look for each turn (plants, place), from both trees
+        private static List<TreeTask> watched;
+        private static IEnumerable<TreeTask> Watched()
+        {
+            var progression = ProgressionManager.Instance;
+            if (watched == null && progression != null)
+                watched = progression.Morphology.Nodes.Concat(progression.Ethology.Nodes).Select(n => n.task)
+                    .Where(t => t != null && t.kind is "plants" or "place" && t.what.Count > 0)
+                    .GroupBy(Key).Select(g => g.First()).ToList();
+            return watched ?? Enumerable.Empty<TreeTask>();
+        }
+
+        // What a task's count is kept under: "plants:Grass|Sedge"; a use, under each action's own
+        private static string Key(TreeTask t) => t.kind + ":" + string.Join("|", t.what);
 
         private static bool Moves(SpeciesDefinition d) => SpeciesColonies.CanTravel(d);
         private static bool Lives(SpeciesDefinition d, params string[] kinds) => d.habitats != null && kinds.Any(d.habitats.Contains);
@@ -253,6 +351,17 @@ namespace NaturalHistory.Progression
                 bool home = territory != null && territory.OwnerOf(cell) == g.Owner;
                 Add(key, home ? "home" : "away", 1);
                 if (Combat.FriendNear(g, cell, null)) Add(key, "together", 1);
+                // plants or places on or next to its tile, within its player's territory
+                var near = new List<HexCell> { cell };
+                if (HexGrid.Instance != null) near.AddRange(HexGrid.Instance.GetNeighbors(cell).Where(c => c != null));
+                if (territory != null) near = near.Where(c => territory.OwnerOf(c) == g.Owner).ToList();
+                foreach (var t in Watched())
+                {
+                    bool found = t.kind == "plants"
+                        ? near.Any(c => c.Plants.Concat(c.UnderPlants).Any(p => p != null && t.what.Contains(p.group)))
+                        : near.Any(c => t.what.Any(w => PlaceIs(c, w)));
+                    if (found) Add(key, Key(t), 1);
+                }
             }
             foreach (var (key, n) in groups) Peak(key, "groups", n);
             Flush();
@@ -268,14 +377,42 @@ namespace NaturalHistory.Progression
         {
             if (node?.task == null || !Known(node.task.kind)) return (null, 0);
             var kind = node.task.kind;
+            if (node.task.what != null && node.task.what.Count > 0)
+            {
+                if (def == null || PossibleWith(kind, def, node.task.what))
+                    return (kind, kind == "item" ? 1 : Discounted(node.task.count, def, player));
+                kind = Known(node.task.or) ? node.task.or : "live";
+            }
             for (int i = 0; i < 6 && def != null; i++)
             {
                 var k = Kinds[kind];
                 if (k.possible == null || k.possible(def) || k.fallback == null) break;
                 kind = k.fallback;
             }
+            return (kind, Discounted(node.task.count, def, player));
+        }
+
+        private static int Discounted(int count, SpeciesDefinition def, int player)
+        {
             float discount = def != null ? TraitBonuses.Effects(def, player).evolveDiscount : 0f;
-            return (kind, Mathf.Max(1, Mathf.CeilToInt(node.task.count * (1f - discount))));
+            return Mathf.Max(1, Mathf.CeilToInt(count * (1f - discount)));
+        }
+
+        // How far `def` has come with `node`'s task, as TaskOf gives it
+        private static int Progress(TreeNodeDefinition node, SpeciesDefinition def, int player, string kind)
+        {
+            var what = node.task.what;
+            if (what == null || what.Count == 0 || kind != node.task.kind) return Have(player, def?.id, kind);
+            switch (kind)
+            {
+                case "item":
+                    var traits = EvolutionManager.Instance != null && def != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
+                    return traits != null && what.Any(id => traits.functions.Contains(id) || traits.behaviors.Contains(id)) ? 1 : 0;
+                case "use":
+                    return what.Sum(id => Have(player, def?.id, "use:" + id));
+                default:
+                    return Have(player, def?.id, Key(node.task));
+            }
         }
 
         public static int Have(int player, string species, string kind) =>
@@ -284,7 +421,7 @@ namespace NaturalHistory.Progression
         public static bool Done(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
             var (kind, need) = TaskOf(node, def, player);
-            return kind == null || Have(player, def?.id, kind) >= need;
+            return kind == null || Progress(node, def, player, kind) >= need;
         }
 
         // "Move 12 tiles (5/12)"
@@ -292,7 +429,7 @@ namespace NaturalHistory.Progression
         {
             var (kind, need) = TaskOf(node, def, player);
             if (kind == null) return "";
-            return Loc.F(Kinds[kind].goal, need) + $" ({Mathf.Min(need, Have(player, def?.id, kind))}/{need})";
+            return Loc.F(Kinds[kind].goal, need, Names(kind, node.task.what)) + $" ({Mathf.Min(need, Progress(node, def, player, kind))}/{need})";
         }
 
         // "Tiles moved 5/12"
@@ -300,7 +437,7 @@ namespace NaturalHistory.Progression
         {
             var (kind, need) = TaskOf(node, def, player);
             if (kind == null) return "";
-            return $"{Loc.T(Kinds[kind].label)} {Mathf.Min(need, Have(player, def?.id, kind))}/{need}";
+            return $"{Loc.F(Kinds[kind].label, need, Names(kind, node.task.what))} {Mathf.Min(need, Progress(node, def, player, kind))}/{need}";
         }
 
         // ---------- Acquiring ----------

@@ -2945,8 +2945,8 @@
    "v": "질병 전파"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, losing a tenth of its HP each turn for 3 turns.",
-   "v": "물린 곳에 세균을 옮김: 적중한 그룹은 감염되어 3턴 동안 매 턴 HP의 10분의 1을 잃는다."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
+   "v": "물린 곳에 세균을 옮김: 적중한 그룹은 감염되며, 중독과 같이 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Dormancy",
@@ -3029,8 +3029,8 @@
    "v": "자포"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target for a turn, and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "자포로 뒤덮여 있다: 공격은 대상을 1턴 동안 중독시키고, 공격해 온 상대는 입힌 피해의 4분의 1만큼 되쏘인다."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "자포로 뒤덮여 있다: 공격은 대상을 중독시키고(2턴 동안 매 턴 HP의 5분의 1을 잃음), 공격해 온 상대는 입힌 피해의 4분의 1만큼 되쏘인다."
   },
   {
    "k": "Poisonous",
@@ -15254,7 +15254,7 @@
   },
   {
    "k": "Playing Dead",
-   "v": "죽은 척하기"
+   "v": "죽은 척"
   },
   {
    "k": "Plesiadapiform",
@@ -27065,8 +27065,8 @@
    "v": "열 뭉치"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
-   "v": "무리가 인접한 동물을 공처럼 에워싸고 날개를 떨어 익혀 버린다: 대상은 2턴 동안 매 턴 HP의 8분의 1을 잃는다."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
+   "v": "벌 떼가 이웃한 동물을 둥글게 에워싸고 날갯짓으로 열을 내어 익혀 버린다: 대상은 중독되어 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Glue squirt",
@@ -27081,8 +27081,8 @@
    "v": "독 뱉기"
   },
   {
-   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
-   "v": "2칸 이내의 동물 눈에 독을 뱉는다: 눈이 먼 대상은 다음 턴을 잃고, 다음 턴이 끝날 때까지 주는 피해가 30% 줄어든다. 죽이지는 않는다."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
+   "v": "2칸 안의 동물에게 독액을 뿜는다: 대상은 중독되어 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Cavitation snap",
@@ -28831,6 +28831,2214 @@
   {
    "k": "World Ocean",
    "v": "세계의 대양"
+  },
+  {
+   "k": "All species",
+   "v": "모든 종"
+  },
+  {
+   "k": "All species: {0}",
+   "v": "모든 종: {0}"
+  },
+  {
+   "k": "Search species or groups…",
+   "v": "종 또는 분류군 검색…"
+  },
+  {
+   "k": "Open the groups your species are in",
+   "v": "내 종이 속한 분류군 펼치기"
+  },
+  {
+   "k": "Close all",
+   "v": "모두 접기"
+  },
+  {
+   "k": "Close every group but the kingdoms",
+   "v": "계를 제외한 모든 분류군 접기"
+  },
+  {
+   "k": "Kingdom",
+   "v": "계"
+  },
+  {
+   "k": "Phylum",
+   "v": "문"
+  },
+  {
+   "k": "Class",
+   "v": "강"
+  },
+  {
+   "k": "Order",
+   "v": "목"
+  },
+  {
+   "k": "{0} yours",
+   "v": "내 종 {0}"
+  },
+  {
+   "k": "Nothing matches \"{0}\"",
+   "v": "\"{0}\"와(과) 일치하는 항목이 없습니다"
+  },
+  {
+   "k": "Showing the first {0}: type more to narrow it down",
+   "v": "처음 {0}개만 표시: 더 입력해 범위를 좁히세요"
+  },
+  {
+   "k": "Acanthodiformes",
+   "v": "아칸토데스목"
+  },
+  {
+   "k": "Acanthodii",
+   "v": "극어강"
+  },
+  {
+   "k": "Acanthuriformes",
+   "v": "양쥐돔목"
+  },
+  {
+   "k": "Accipitriformes",
+   "v": "수리목"
+  },
+  {
+   "k": "Actiniaria",
+   "v": "해변말미잘목"
+  },
+  {
+   "k": "Actinopterygii",
+   "v": "조기어강"
+  },
+  {
+   "k": "Amblypygi",
+   "v": "채찍거미목"
+  },
+  {
+   "k": "Ammonitida",
+   "v": "암모나이트목"
+  },
+  {
+   "k": "Amoebozoa",
+   "v": "아메보조아문"
+  },
+  {
+   "k": "Amphibia",
+   "v": "양서강"
+  },
+  {
+   "k": "Animalia",
+   "v": "동물계"
+  },
+  {
+   "k": "Annelida",
+   "v": "환형동물문"
+  },
+  {
+   "k": "Anseriformes",
+   "v": "기러기목"
+  },
+  {
+   "k": "Anthozoa",
+   "v": "산호충강"
+  },
+  {
+   "k": "Anura",
+   "v": "무미목"
+  },
+  {
+   "k": "Apicomplexa",
+   "v": "정단복합체문"
+  },
+  {
+   "k": "Apodiformes",
+   "v": "칼새목"
+  },
+  {
+   "k": "Arachnida",
+   "v": "거미강"
+  },
+  {
+   "k": "Araneae",
+   "v": "거미목"
+  },
+  {
+   "k": "Archaeocyatha",
+   "v": "고배동물강"
+  },
+  {
+   "k": "Archaeopterygiformes",
+   "v": "시조새목"
+  },
+  {
+   "k": "Arhynchobdellida",
+   "v": "턱거머리목"
+  },
+  {
+   "k": "Arthropoda",
+   "v": "절지동물문"
+  },
+  {
+   "k": "Artiodactyla",
+   "v": "우제목"
+  },
+  {
+   "k": "Asteroidea",
+   "v": "불가사리강"
+  },
+  {
+   "k": "Aulopiformes",
+   "v": "홍메치목"
+  },
+  {
+   "k": "Aves",
+   "v": "조강"
+  },
+  {
+   "k": "Belemnitida",
+   "v": "벨렘나이트목"
+  },
+  {
+   "k": "Beloniformes",
+   "v": "동갈치목"
+  },
+  {
+   "k": "Bivalvia",
+   "v": "이매패강"
+  },
+  {
+   "k": "Blattodea",
+   "v": "바퀴목"
+  },
+  {
+   "k": "Brachiopoda",
+   "v": "완족동물문"
+  },
+  {
+   "k": "Bryozoa",
+   "v": "태형동물문"
+  },
+  {
+   "k": "Calcarea",
+   "v": "석회해면강"
+  },
+  {
+   "k": "Carangiformes",
+   "v": "전갱이목"
+  },
+  {
+   "k": "Cardiida",
+   "v": "새조개목"
+  },
+  {
+   "k": "Carnivora",
+   "v": "식육목"
+  },
+  {
+   "k": "Cephalopoda",
+   "v": "두족강"
+  },
+  {
+   "k": "Cestoda",
+   "v": "촌충강"
+  },
+  {
+   "k": "Chaetognatha",
+   "v": "모악동물문"
+  },
+  {
+   "k": "Characiformes",
+   "v": "카라신목"
+  },
+  {
+   "k": "Charadriiformes",
+   "v": "도요목"
+  },
+  {
+   "k": "Chilopoda",
+   "v": "순각강"
+  },
+  {
+   "k": "Chimaeriformes",
+   "v": "은상어목"
+  },
+  {
+   "k": "Chiroptera",
+   "v": "박쥐목"
+  },
+  {
+   "k": "Choanoflagellatea",
+   "v": "깃편모충강"
+  },
+  {
+   "k": "Chondrichthyes",
+   "v": "연골어강"
+  },
+  {
+   "k": "Chordata",
+   "v": "척삭동물문"
+  },
+  {
+   "k": "Ciliophora",
+   "v": "섬모충문"
+  },
+  {
+   "k": "Cingulata",
+   "v": "피갑목"
+  },
+  {
+   "k": "Clitellata",
+   "v": "환대강"
+  },
+  {
+   "k": "Clupeiformes",
+   "v": "청어목"
+  },
+  {
+   "k": "Cnidaria",
+   "v": "자포동물문"
+  },
+  {
+   "k": "Coelacanthiformes",
+   "v": "실러캔스목"
+  },
+  {
+   "k": "Coleoptera",
+   "v": "딱정벌레목"
+  },
+  {
+   "k": "Collembola",
+   "v": "톡토기강"
+  },
+  {
+   "k": "Columbiformes",
+   "v": "비둘기목"
+  },
+  {
+   "k": "Condylarthra",
+   "v": "과절목"
+  },
+  {
+   "k": "Conodonta",
+   "v": "코노돈트강"
+  },
+  {
+   "k": "Coraciiformes",
+   "v": "파랑새목"
+  },
+  {
+   "k": "Crinoidea",
+   "v": "바다나리강"
+  },
+  {
+   "k": "Crocodilia",
+   "v": "악어목"
+  },
+  {
+   "k": "Ctenophora",
+   "v": "유즐동물문"
+  },
+  {
+   "k": "Cubozoa",
+   "v": "상자해파리강"
+  },
+  {
+   "k": "Dasyuromorphia",
+   "v": "주머니고양이목"
+  },
+  {
+   "k": "Decapoda",
+   "v": "십각목"
+  },
+  {
+   "k": "Demospongiae",
+   "v": "보통해면강"
+  },
+  {
+   "k": "Dinoflagellata",
+   "v": "와편모조문"
+  },
+  {
+   "k": "Dinophyceae",
+   "v": "와편모조강"
+  },
+  {
+   "k": "Dinornithiformes",
+   "v": "모아목"
+  },
+  {
+   "k": "Diplopoda",
+   "v": "배각강"
+  },
+  {
+   "k": "Diprotodontia",
+   "v": "쌍앞니목"
+  },
+  {
+   "k": "Diptera",
+   "v": "파리목"
+  },
+  {
+   "k": "Echinodermata",
+   "v": "극피동물문"
+  },
+  {
+   "k": "Echinoidea",
+   "v": "성게강"
+  },
+  {
+   "k": "Enteropneusta",
+   "v": "장새강"
+  },
+  {
+   "k": "Ephemeroptera",
+   "v": "하루살이목"
+  },
+  {
+   "k": "Euglenales",
+   "v": "유글레나목"
+  },
+  {
+   "k": "Euglenoidea",
+   "v": "유글레나강"
+  },
+  {
+   "k": "Eulipotyphla",
+   "v": "진무맹장목"
+  },
+  {
+   "k": "Euphausiacea",
+   "v": "크릴목"
+  },
+  {
+   "k": "Foraminifera",
+   "v": "유공충문"
+  },
+  {
+   "k": "Fusulinata",
+   "v": "방추충강"
+  },
+  {
+   "k": "Fusulinida",
+   "v": "방추충목"
+  },
+  {
+   "k": "Gastropoda",
+   "v": "복족강"
+  },
+  {
+   "k": "Gymnotiformes",
+   "v": "전기뱀장어목"
+  },
+  {
+   "k": "Hemichordata",
+   "v": "반삭동물문"
+  },
+  {
+   "k": "Hexactinellida",
+   "v": "유리해면강"
+  },
+  {
+   "k": "Hydrozoa",
+   "v": "히드로충강"
+  },
+  {
+   "k": "Hymenoptera",
+   "v": "벌목"
+  },
+  {
+   "k": "Ichthyosauria",
+   "v": "어룡목"
+  },
+  {
+   "k": "Insecta",
+   "v": "곤충강"
+  },
+  {
+   "k": "Ixodida",
+   "v": "진드기목"
+  },
+  {
+   "k": "Lagomorpha",
+   "v": "토끼목"
+  },
+  {
+   "k": "Lamniformes",
+   "v": "악상어목"
+  },
+  {
+   "k": "Lepidoptera",
+   "v": "나비목"
+  },
+  {
+   "k": "Lepisosteiformes",
+   "v": "가아목"
+  },
+  {
+   "k": "Lingulida",
+   "v": "개맛목"
+  },
+  {
+   "k": "Lobopodia",
+   "v": "엽족동물문"
+  },
+  {
+   "k": "Malacostraca",
+   "v": "연갑강"
+  },
+  {
+   "k": "Mammalia",
+   "v": "포유강"
+  },
+  {
+   "k": "Mollusca",
+   "v": "연체동물문"
+  },
+  {
+   "k": "Monotremata",
+   "v": "단공목"
+  },
+  {
+   "k": "Multituberculata",
+   "v": "다구치목"
+  },
+  {
+   "k": "Myliobatiformes",
+   "v": "매가오리목"
+  },
+  {
+   "k": "Myxini",
+   "v": "먹장어강"
+  },
+  {
+   "k": "Myxiniformes",
+   "v": "먹장어목"
+  },
+  {
+   "k": "Myxogastria",
+   "v": "변형균강"
+  },
+  {
+   "k": "Nautilida",
+   "v": "앵무조개목"
+  },
+  {
+   "k": "Neogastropoda",
+   "v": "신복족목"
+  },
+  {
+   "k": "Neuroptera",
+   "v": "풀잠자리목"
+  },
+  {
+   "k": "Octopoda",
+   "v": "문어목"
+  },
+  {
+   "k": "Onychophora",
+   "v": "유조동물문"
+  },
+  {
+   "k": "Ophiuroidea",
+   "v": "거미불가사리강"
+  },
+  {
+   "k": "Opiliones",
+   "v": "통거미목"
+  },
+  {
+   "k": "Orectolobiformes",
+   "v": "수염상어목"
+  },
+  {
+   "k": "Ornithischia",
+   "v": "조반목"
+  },
+  {
+   "k": "Osteoglossiformes",
+   "v": "아로와나목"
+  },
+  {
+   "k": "Ostracoda",
+   "v": "개형충강"
+  },
+  {
+   "k": "Ostreida",
+   "v": "굴목"
+  },
+  {
+   "k": "Pantopoda",
+   "v": "바다거미목"
+  },
+  {
+   "k": "Passeriformes",
+   "v": "참새목"
+  },
+  {
+   "k": "Pelecaniformes",
+   "v": "사다새목"
+  },
+  {
+   "k": "Pelycosauria",
+   "v": "반룡목"
+  },
+  {
+   "k": "Perissodactyla",
+   "v": "기제목"
+  },
+  {
+   "k": "Phoenicopteriformes",
+   "v": "홍학목"
+  },
+  {
+   "k": "Pholidota",
+   "v": "유린목"
+  },
+  {
+   "k": "Pilosa",
+   "v": "유모목"
+  },
+  {
+   "k": "Placodermi",
+   "v": "판피어강"
+  },
+  {
+   "k": "Platyhelminthes",
+   "v": "편형동물문"
+  },
+  {
+   "k": "Plesiosauria",
+   "v": "수장룡목"
+  },
+  {
+   "k": "Polychaeta",
+   "v": "다모강"
+  },
+  {
+   "k": "Polyplacophora",
+   "v": "다판강"
+  },
+  {
+   "k": "Porifera",
+   "v": "해면동물문"
+  },
+  {
+   "k": "Priapulida",
+   "v": "새예동물문"
+  },
+  {
+   "k": "Primates",
+   "v": "영장목"
+  },
+  {
+   "k": "Problematica",
+   "v": "분류 미정 화석"
+  },
+  {
+   "k": "Proboscidea",
+   "v": "장비목"
+  },
+  {
+   "k": "Procellariiformes",
+   "v": "슴새목"
+  },
+  {
+   "k": "Protista",
+   "v": "원생생물계"
+  },
+  {
+   "k": "Psittaciformes",
+   "v": "앵무목"
+  },
+  {
+   "k": "Pterosauria",
+   "v": "익룡목"
+  },
+  {
+   "k": "Pycnogonida",
+   "v": "바다거미강"
+  },
+  {
+   "k": "Radiozoa",
+   "v": "방산충문"
+  },
+  {
+   "k": "Rajiformes",
+   "v": "홍어목"
+  },
+  {
+   "k": "Reptilia",
+   "v": "파충강"
+  },
+  {
+   "k": "Rhizostomeae",
+   "v": "근구해파리목"
+  },
+  {
+   "k": "Rhynchocephalia",
+   "v": "옛도마뱀목"
+  },
+  {
+   "k": "Rodentia",
+   "v": "쥐목"
+  },
+  {
+   "k": "Salmoniformes",
+   "v": "연어목"
+  },
+  {
+   "k": "Sarcopterygii",
+   "v": "육기어강"
+  },
+  {
+   "k": "Saurischia",
+   "v": "용반목"
+  },
+  {
+   "k": "Scleractinia",
+   "v": "돌산호목"
+  },
+  {
+   "k": "Scorpiones",
+   "v": "전갈목"
+  },
+  {
+   "k": "Scutigeromorpha",
+   "v": "그리마목"
+  },
+  {
+   "k": "Scyphozoa",
+   "v": "해파리강"
+  },
+  {
+   "k": "Siphonaptera",
+   "v": "벼룩목"
+  },
+  {
+   "k": "Siphonophorae",
+   "v": "관해파리목"
+  },
+  {
+   "k": "Sirenia",
+   "v": "바다소목"
+  },
+  {
+   "k": "Sphenisciformes",
+   "v": "펭귄목"
+  },
+  {
+   "k": "Squamata",
+   "v": "뱀목"
+  },
+  {
+   "k": "Strigiformes",
+   "v": "올빼미목"
+  },
+  {
+   "k": "Struthioniformes",
+   "v": "타조목"
+  },
+  {
+   "k": "Stylommatophora",
+   "v": "병안목"
+  },
+  {
+   "k": "Synapsida",
+   "v": "단궁강"
+  },
+  {
+   "k": "Tardigrada",
+   "v": "완보동물문"
+  },
+  {
+   "k": "Testudines",
+   "v": "거북목"
+  },
+  {
+   "k": "Tetraodontiformes",
+   "v": "복어목"
+  },
+  {
+   "k": "Therapsida",
+   "v": "수궁목"
+  },
+  {
+   "k": "Torpediniformes",
+   "v": "전기가오리목"
+  },
+  {
+   "k": "Trilobita",
+   "v": "삼엽충강"
+  },
+  {
+   "k": "Urodela",
+   "v": "유미목"
+  },
+  {
+   "k": "Xiphosura",
+   "v": "투구게목"
+  },
+  {
+   "k": "incertae sedis",
+   "v": "분류 미정"
+  },
+  {
+   "k": "Already used this turn",
+   "v": "이번 턴에 이미 사용함"
+  },
+  {
+   "k": "The {0} spat venom at the {1}: it is poisoned",
+   "v": "{0}이(가) {1}에게 독액을 뿜었다: 중독되었다"
+  },
+  {
+   "k": "Puffing Up",
+   "v": "부풀리기"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "v": "공격받으면 공기를 삼켜 몸을 부풀린다: 받는 피해가 40% 줄고 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Plays dead when a predator goes for it: the first predator to attack it in a turn loses interest.",
+   "v": "포식자가 노리면 죽은 척한다: 매 턴 처음 공격해 온 포식자는 흥미를 잃는다."
+  },
+  {
+   "k": "Reflex Bleeding",
+   "v": "반사 출혈"
+  },
+  {
+   "k": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "v": "건드리면 쓰고 독한 피를 흘린다: 공격해 온 상대는 중독된다. 포식자도 예외가 아니다."
+  },
+  {
+   "k": "Blood Squirt",
+   "v": "눈에서 피 뿜기"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "v": "공격받으면 눈에서 역한 피를 뿜는다: 공격자는 중독되고 다음 턴에 행동할 수 없다."
+  },
+  {
+   "k": "Slime",
+   "v": "점액"
+  },
+  {
+   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "v": "공격자를 점액으로 뒤덮는다: 공격해 온 상대는 질식해 다음 턴에 행동할 수 없고, 통째로 삼켜지지도 않는다."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "v": "공격받으면 번쩍 빛난다: 놀란 공격자가 주는 피해가 30% 줄어든다."
+  },
+  {
+   "k": "the {0} puffed itself up",
+   "v": "{0}이(가) 몸을 부풀렸다"
+  },
+  {
+   "k": "the {0} lit up and startled its attacker",
+   "v": "{0}이(가) 빛을 내 공격자를 놀라게 했다"
+  },
+  {
+   "k": "Click to open its branches",
+   "v": "클릭하여 가지 펼치기"
+  },
+  {
+   "k": "Click to close its branches",
+   "v": "클릭하여 가지 접기"
+  },
+  {
+   "k": "Domain",
+   "v": "역"
+  },
+  {
+   "k": "Supergroup",
+   "v": "상위군"
+  },
+  {
+   "k": "Subkingdom",
+   "v": "아계"
+  },
+  {
+   "k": "Clade",
+   "v": "분기군"
+  },
+  {
+   "k": "Subphylum",
+   "v": "아문"
+  },
+  {
+   "k": "Infraphylum",
+   "v": "하문"
+  },
+  {
+   "k": "Superclass",
+   "v": "상강"
+  },
+  {
+   "k": "Subclass",
+   "v": "아강"
+  },
+  {
+   "k": "Infraclass",
+   "v": "하강"
+  },
+  {
+   "k": "Superorder",
+   "v": "상목"
+  },
+  {
+   "k": "Suborder",
+   "v": "아목"
+  },
+  {
+   "k": "Family",
+   "v": "과"
+  },
+  {
+   "k": "Click to see {0} species",
+   "v": "클릭하여 {0}종 보기"
+  },
+  {
+   "k": "Close every group",
+   "v": "모든 분류군 접기"
+  },
+  {
+   "k": "via {0}",
+   "v": "경유: {0}"
+  },
+  {
+   "k": "Acquire {1}",
+   "v": "{1} 얻기"
+  },
+  {
+   "k": "Spend {0} turns with {1} nearby, in your territory",
+   "v": "내 영역에서 {1} 곁에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns by {1}",
+   "v": "{1} 곁의 턴"
+  },
+  {
+   "k": "Spend {0} turns near {1}, in your territory",
+   "v": "내 영역에서 {1} 근처에서 {0}턴 보내기"
+  },
+  {
+   "k": "Turns near {1}",
+   "v": "{1} 근처의 턴"
+  },
+  {
+   "k": "Use {1} {0} times",
+   "v": "{1}을(를) {0}번 쓰기"
+  },
+  {
+   "k": "Uses of {1}",
+   "v": "{1} 사용 횟수"
+  },
+  {
+   "k": " or ",
+   "v": " 또는 "
+  },
+  {
+   "k": "rivers",
+   "v": "강"
+  },
+  {
+   "k": "the coast",
+   "v": "해안"
+  },
+  {
+   "k": "caves",
+   "v": "동굴"
+  },
+  {
+   "k": "karst",
+   "v": "카르스트"
+  },
+  {
+   "k": "mountains",
+   "v": "산"
+  },
+  {
+   "k": "hills",
+   "v": "언덕"
+  },
+  {
+   "k": "ice sheets",
+   "v": "빙상"
+  },
+  {
+   "k": "deserts",
+   "v": "사막"
+  },
+  {
+   "k": "salt lakes",
+   "v": "염호"
+  },
+  {
+   "k": "mesas",
+   "v": "메사"
+  },
+  {
+   "k": "canyons",
+   "v": "협곡"
+  },
+  {
+   "k": "danxia hills",
+   "v": "단샤 지형"
+  },
+  {
+   "k": "white cliffs",
+   "v": "백악 절벽"
+  },
+  {
+   "k": "volcanoes",
+   "v": "화산"
+  },
+  {
+   "k": "hot springs",
+   "v": "온천"
+  },
+  {
+   "k": "the deep seabed",
+   "v": "심해저"
+  },
+  {
+   "k": "reefs",
+   "v": "산호초"
+  },
+  {
+   "k": "wetlands",
+   "v": "습지"
+  },
+  {
+   "k": "coal swamps",
+   "v": "석탄 늪"
+  },
+  {
+   "k": "lakes",
+   "v": "호수"
+  },
+  {
+   "k": "oases",
+   "v": "오아시스"
+  },
+  {
+   "k": "forests",
+   "v": "숲"
+  },
+  {
+   "k": "{0} more groups",
+   "v": "그 밖의 분류군 {0}개"
+  },
+  {
+   "k": "Click to see {0} more groups",
+   "v": "클릭하여 다른 분류군 {0}개 보기"
+  },
+  {
+   "k": "Abelisauridae",
+   "v": "아벨리사우루스과"
+  },
+  {
+   "k": "Acariformes",
+   "v": "진드기상목"
+  },
+  {
+   "k": "Accipitridae",
+   "v": "수리과"
+  },
+  {
+   "k": "Achatinidae",
+   "v": "아프리카왕달팽이과"
+  },
+  {
+   "k": "Actinistia",
+   "v": "실러캔스아강"
+  },
+  {
+   "k": "Afrotheria",
+   "v": "아프리카상목"
+  },
+  {
+   "k": "Alcedinidae",
+   "v": "물총새과"
+  },
+  {
+   "k": "Alligatoridae",
+   "v": "앨리게이터과"
+  },
+  {
+   "k": "Allosauridae",
+   "v": "알로사우루스과"
+  },
+  {
+   "k": "Alpheidae",
+   "v": "딱총새우과"
+  },
+  {
+   "k": "Alvarezsauridae",
+   "v": "알바레즈사우루스과"
+  },
+  {
+   "k": "Alveolata",
+   "v": "알베올라타"
+  },
+  {
+   "k": "Ambulocetidae",
+   "v": "암불로케투스과"
+  },
+  {
+   "k": "Ambystomatidae",
+   "v": "점박이도롱뇽과"
+  },
+  {
+   "k": "Ammonoidea",
+   "v": "암모나이트아강"
+  },
+  {
+   "k": "Amniota",
+   "v": "양막류"
+  },
+  {
+   "k": "Amoebidae",
+   "v": "아메바과"
+  },
+  {
+   "k": "Amphicyonidae",
+   "v": "암피시온과"
+  },
+  {
+   "k": "Anatidae",
+   "v": "오리과"
+  },
+  {
+   "k": "Anchiornithidae",
+   "v": "안키오르니스과"
+  },
+  {
+   "k": "Anhangueridae",
+   "v": "안항구에라과"
+  },
+  {
+   "k": "Ankylosauridae",
+   "v": "안킬로사우루스과"
+  },
+  {
+   "k": "Anomalocarididae",
+   "v": "아노말로카리스과"
+  },
+  {
+   "k": "Antilocapridae",
+   "v": "가지뿔영양과"
+  },
+  {
+   "k": "Anurognathidae",
+   "v": "아누로그나투스과"
+  },
+  {
+   "k": "Apidae",
+   "v": "꿀벌과"
+  },
+  {
+   "k": "Archaeopterygidae",
+   "v": "시조새과"
+  },
+  {
+   "k": "Architeuthidae",
+   "v": "대왕오징어과"
+  },
+  {
+   "k": "Archosauria",
+   "v": "지배파충류"
+  },
+  {
+   "k": "Archosauromorpha",
+   "v": "주룡형류"
+  },
+  {
+   "k": "Arthropleuridae",
+   "v": "아르트로플레우라과"
+  },
+  {
+   "k": "Avemetatarsalia",
+   "v": "조중족류"
+  },
+  {
+   "k": "Azhdarchidae",
+   "v": "아즈다르코과"
+  },
+  {
+   "k": "Balaenopteridae",
+   "v": "긴수염고래과"
+  },
+  {
+   "k": "Basilosauridae",
+   "v": "바실로사우루스과"
+  },
+  {
+   "k": "Batoidea",
+   "v": "가오리상목"
+  },
+  {
+   "k": "Belemnoidea",
+   "v": "벨렘나이트상목"
+  },
+  {
+   "k": "Bilateria",
+   "v": "좌우대칭동물"
+  },
+  {
+   "k": "Boidae",
+   "v": "보아과"
+  },
+  {
+   "k": "Boreoeutheria",
+   "v": "북방진수류"
+  },
+  {
+   "k": "Bovidae",
+   "v": "소과"
+  },
+  {
+   "k": "Brachiosauridae",
+   "v": "브라키오사우루스과"
+  },
+  {
+   "k": "Bradypodidae",
+   "v": "세발가락나무늘보과"
+  },
+  {
+   "k": "Brontotheriidae",
+   "v": "브론토테리움과"
+  },
+  {
+   "k": "Bufonidae",
+   "v": "두꺼비과"
+  },
+  {
+   "k": "Camarasauridae",
+   "v": "카마라사우루스과"
+  },
+  {
+   "k": "Camelidae",
+   "v": "낙타과"
+  },
+  {
+   "k": "Camptosauridae",
+   "v": "캄프토사우루스과"
+  },
+  {
+   "k": "Canidae",
+   "v": "개과"
+  },
+  {
+   "k": "Carabidae",
+   "v": "딱정벌레과"
+  },
+  {
+   "k": "Carcharodontosauridae",
+   "v": "카르카로돈토사우루스과"
+  },
+  {
+   "k": "Cardiidae",
+   "v": "새조개과"
+  },
+  {
+   "k": "Caseidae",
+   "v": "카세아과"
+  },
+  {
+   "k": "Castoridae",
+   "v": "비버과"
+  },
+  {
+   "k": "Cathartidae",
+   "v": "콘도르과"
+  },
+  {
+   "k": "Ceratophryidae",
+   "v": "뿔개구리과"
+  },
+  {
+   "k": "Ceratopsidae",
+   "v": "케라톱스과"
+  },
+  {
+   "k": "Ceratosauridae",
+   "v": "케라토사우루스과"
+  },
+  {
+   "k": "Cercopithecidae",
+   "v": "긴꼬리원숭이과"
+  },
+  {
+   "k": "Cervidae",
+   "v": "사슴과"
+  },
+  {
+   "k": "Chaetodontidae",
+   "v": "나비고기과"
+  },
+  {
+   "k": "Chalicotheriidae",
+   "v": "칼리코테리움과"
+  },
+  {
+   "k": "Chamaeleonidae",
+   "v": "카멜레온과"
+  },
+  {
+   "k": "Chelicerata",
+   "v": "협각아문"
+  },
+  {
+   "k": "Cheloniidae",
+   "v": "바다거북과"
+  },
+  {
+   "k": "Choloepodidae",
+   "v": "두발가락나무늘보과"
+  },
+  {
+   "k": "Chrysomelidae",
+   "v": "잎벌레과"
+  },
+  {
+   "k": "Chrysopidae",
+   "v": "풀잠자리과"
+  },
+  {
+   "k": "Clupeidae",
+   "v": "청어과"
+  },
+  {
+   "k": "Coccinellidae",
+   "v": "무당벌레과"
+  },
+  {
+   "k": "Coelophysidae",
+   "v": "코엘로피시스과"
+  },
+  {
+   "k": "Coleoidea",
+   "v": "초형아강"
+  },
+  {
+   "k": "Columbidae",
+   "v": "비둘기과"
+  },
+  {
+   "k": "Compsognathidae",
+   "v": "콤프소그나투스과"
+  },
+  {
+   "k": "Conidae",
+   "v": "청자고둥과"
+  },
+  {
+   "k": "Cryptobranchidae",
+   "v": "장수도롱뇽과"
+  },
+  {
+   "k": "Culicidae",
+   "v": "모기과"
+  },
+  {
+   "k": "Cyclostomi",
+   "v": "원구류"
+  },
+  {
+   "k": "Cynodontia",
+   "v": "견치류"
+  },
+  {
+   "k": "Cynognathidae",
+   "v": "키노그나투스과"
+  },
+  {
+   "k": "Decapodiformes",
+   "v": "십완상목"
+  },
+  {
+   "k": "Deinocheiridae",
+   "v": "데이노케이루스과"
+  },
+  {
+   "k": "Deinotheriidae",
+   "v": "데이노테리움과"
+  },
+  {
+   "k": "Delphinidae",
+   "v": "참돌고래과"
+  },
+  {
+   "k": "Demodicidae",
+   "v": "모낭충과"
+  },
+  {
+   "k": "Desmostylidae",
+   "v": "데스모스틸루스과"
+  },
+  {
+   "k": "Deuterostomia",
+   "v": "후구동물"
+  },
+  {
+   "k": "Diadectidae",
+   "v": "디아덱테스과"
+  },
+  {
+   "k": "Diapsida",
+   "v": "이궁류"
+  },
+  {
+   "k": "Dictyoptera",
+   "v": "망시상목"
+  },
+  {
+   "k": "Dicynodontidae",
+   "v": "디키노돈과"
+  },
+  {
+   "k": "Dilophosauridae",
+   "v": "딜로포사우루스과"
+  },
+  {
+   "k": "Dimorphodontidae",
+   "v": "디모르포돈과"
+  },
+  {
+   "k": "Dinomyidae",
+   "v": "파카라나과"
+  },
+  {
+   "k": "Dinornithidae",
+   "v": "모아과"
+  },
+  {
+   "k": "Dinosauria",
+   "v": "공룡"
+  },
+  {
+   "k": "Diomedeidae",
+   "v": "알바트로스과"
+  },
+  {
+   "k": "Diphyllobothriidae",
+   "v": "열두조충과"
+  },
+  {
+   "k": "Diplocaulidae",
+   "v": "디플로카울루스과"
+  },
+  {
+   "k": "Diplodocidae",
+   "v": "디플로도쿠스과"
+  },
+  {
+   "k": "Dipnoi",
+   "v": "폐어아강"
+  },
+  {
+   "k": "Diprotodontidae",
+   "v": "디프로토돈과"
+  },
+  {
+   "k": "Discoba",
+   "v": "디스코바"
+  },
+  {
+   "k": "Dromaeosauridae",
+   "v": "드로마이오사우루스과"
+  },
+  {
+   "k": "Dryosauridae",
+   "v": "드리오사우루스과"
+  },
+  {
+   "k": "Dugongidae",
+   "v": "듀공과"
+  },
+  {
+   "k": "Dunkleosteidae",
+   "v": "둔클레오스테우스과"
+  },
+  {
+   "k": "Ecdysozoa",
+   "v": "탈피동물"
+  },
+  {
+   "k": "Echimyidae",
+   "v": "가시쥐과"
+  },
+  {
+   "k": "Edaphosauridae",
+   "v": "에다포사우루스과"
+  },
+  {
+   "k": "Elapidae",
+   "v": "코브라과"
+  },
+  {
+   "k": "Elasmobranchii",
+   "v": "판새아강"
+  },
+  {
+   "k": "Elasmosauridae",
+   "v": "엘라스모사우루스과"
+  },
+  {
+   "k": "Elephantidae",
+   "v": "코끼리과"
+  },
+  {
+   "k": "Entelodontidae",
+   "v": "엔텔로돈과"
+  },
+  {
+   "k": "Equidae",
+   "v": "말과"
+  },
+  {
+   "k": "Erinaceidae",
+   "v": "고슴도치과"
+  },
+  {
+   "k": "Errantia",
+   "v": "유주아강"
+  },
+  {
+   "k": "Eryopidae",
+   "v": "에리옵스과"
+  },
+  {
+   "k": "Eschrichtiidae",
+   "v": "귀신고래과"
+  },
+  {
+   "k": "Euarchontoglires",
+   "v": "영장상목"
+  },
+  {
+   "k": "Eucarida",
+   "v": "진새우상목"
+  },
+  {
+   "k": "Euglenidae",
+   "v": "유글레나과"
+  },
+  {
+   "k": "Eukaryota",
+   "v": "진핵생물"
+  },
+  {
+   "k": "Eumalacostraca",
+   "v": "진연갑아강"
+  },
+  {
+   "k": "Euphausiidae",
+   "v": "난바다곤쟁이과"
+  },
+  {
+   "k": "Eurypygidae",
+   "v": "뱀눈새과"
+  },
+  {
+   "k": "Eutheria",
+   "v": "진수하강"
+  },
+  {
+   "k": "Exocoetidae",
+   "v": "날치과"
+  },
+  {
+   "k": "Felidae",
+   "v": "고양이과"
+  },
+  {
+   "k": "Formicidae",
+   "v": "개미과"
+  },
+  {
+   "k": "Gastornithidae",
+   "v": "가스토르니스과"
+  },
+  {
+   "k": "Gavialidae",
+   "v": "가비알과"
+  },
+  {
+   "k": "Giraffidae",
+   "v": "기린과"
+  },
+  {
+   "k": "Glossinidae",
+   "v": "체체파리과"
+  },
+  {
+   "k": "Gnathostomata",
+   "v": "유악하문"
+  },
+  {
+   "k": "Gomphotheriidae",
+   "v": "곰포테리움과"
+  },
+  {
+   "k": "Gorgonopsidae",
+   "v": "고르고놉스과"
+  },
+  {
+   "k": "Graptolithina",
+   "v": "필석아강"
+  },
+  {
+   "k": "Hadrosauridae",
+   "v": "하드로사우루스과"
+  },
+  {
+   "k": "Haliotidae",
+   "v": "전복과"
+  },
+  {
+   "k": "Hallucigeniidae",
+   "v": "할루키게니아과"
+  },
+  {
+   "k": "Helicoprionidae",
+   "v": "헬리코프리온과"
+  },
+  {
+   "k": "Herrerasauridae",
+   "v": "헤레라사우루스과"
+  },
+  {
+   "k": "Hesperornithidae",
+   "v": "헤스페로르니스과"
+  },
+  {
+   "k": "Heterodonta",
+   "v": "이치류"
+  },
+  {
+   "k": "Heterodontosauridae",
+   "v": "헤테로돈토사우루스과"
+  },
+  {
+   "k": "Hexacorallia",
+   "v": "육방산호아강"
+  },
+  {
+   "k": "Hexapoda",
+   "v": "육각아문"
+  },
+  {
+   "k": "Hippopotamidae",
+   "v": "하마과"
+  },
+  {
+   "k": "Hirudinea",
+   "v": "거머리아강"
+  },
+  {
+   "k": "Hirudinidae",
+   "v": "거머리과"
+  },
+  {
+   "k": "Holocephali",
+   "v": "전두아강"
+  },
+  {
+   "k": "Holometabola",
+   "v": "완전변태류"
+  },
+  {
+   "k": "Holostei",
+   "v": "전골하강"
+  },
+  {
+   "k": "Hominidae",
+   "v": "사람과"
+  },
+  {
+   "k": "Hyaenidae",
+   "v": "하이에나과"
+  },
+  {
+   "k": "Hyaenodontidae",
+   "v": "히아이노돈과"
+  },
+  {
+   "k": "Ichthyornithidae",
+   "v": "이크티오르니스과"
+  },
+  {
+   "k": "Ichthyosauridae",
+   "v": "이크티오사우루스과"
+  },
+  {
+   "k": "Ichthyostegidae",
+   "v": "이크티오스테가과"
+  },
+  {
+   "k": "Iguanidae",
+   "v": "이구아나과"
+  },
+  {
+   "k": "Iguanodontidae",
+   "v": "이구아노돈과"
+  },
+  {
+   "k": "Ixodidae",
+   "v": "참진드기과"
+  },
+  {
+   "k": "Lamnidae",
+   "v": "악상어과"
+  },
+  {
+   "k": "Lampyridae",
+   "v": "반딧불이과"
+  },
+  {
+   "k": "Latimeriidae",
+   "v": "라티메리아과"
+  },
+  {
+   "k": "Laurasiatheria",
+   "v": "로라시아상목"
+  },
+  {
+   "k": "Lepidosauria",
+   "v": "인룡상목"
+  },
+  {
+   "k": "Lepisosteidae",
+   "v": "가아과"
+  },
+  {
+   "k": "Limulidae",
+   "v": "투구게과"
+  },
+  {
+   "k": "Lingulidae",
+   "v": "개맛과"
+  },
+  {
+   "k": "Lissamphibia",
+   "v": "평활양서류"
+  },
+  {
+   "k": "Lithodidae",
+   "v": "왕게과"
+  },
+  {
+   "k": "Lophotrochozoa",
+   "v": "촉수담륜동물"
+  },
+  {
+   "k": "Lumbricidae",
+   "v": "낚시지렁이과"
+  },
+  {
+   "k": "Macraucheniidae",
+   "v": "마크라우케니아과"
+  },
+  {
+   "k": "Macropodidae",
+   "v": "캥거루과"
+  },
+  {
+   "k": "Mamenchisauridae",
+   "v": "마멘치사우루스과"
+  },
+  {
+   "k": "Mandibulata",
+   "v": "대악류"
+  },
+  {
+   "k": "Manidae",
+   "v": "천산갑과"
+  },
+  {
+   "k": "Marsupialia",
+   "v": "유대류"
+  },
+  {
+   "k": "Massospondylidae",
+   "v": "마소스폰딜루스과"
+  },
+  {
+   "k": "Megalosauridae",
+   "v": "메갈로사우루스과"
+  },
+  {
+   "k": "Meganeuridae",
+   "v": "메가네우라과"
+  },
+  {
+   "k": "Megatheriidae",
+   "v": "메가테리움과"
+  },
+  {
+   "k": "Menuridae",
+   "v": "금조과"
+  },
+  {
+   "k": "Mesonychidae",
+   "v": "메소닉스과"
+  },
+  {
+   "k": "Mesosauridae",
+   "v": "메소사우루스과"
+  },
+  {
+   "k": "Metatheria",
+   "v": "후수하강"
+  },
+  {
+   "k": "Metazoa",
+   "v": "후생동물"
+  },
+  {
+   "k": "Miacidae",
+   "v": "미아키스과"
+  },
+  {
+   "k": "Mobulidae",
+   "v": "쥐가오리과"
+  },
+  {
+   "k": "Molidae",
+   "v": "개복치과"
+  },
+  {
+   "k": "Mosasauridae",
+   "v": "모사사우루스과"
+  },
+  {
+   "k": "Muricidae",
+   "v": "뿔소라과"
+  },
+  {
+   "k": "Muridae",
+   "v": "쥐과"
+  },
+  {
+   "k": "Mustelidae",
+   "v": "족제비과"
+  },
+  {
+   "k": "Myriapoda",
+   "v": "다지아문"
+  },
+  {
+   "k": "Myxinidae",
+   "v": "먹장어과"
+  },
+  {
+   "k": "Nautiloidea",
+   "v": "앵무조개아강"
+  },
+  {
+   "k": "Neognathae",
+   "v": "신악상목"
+  },
+  {
+   "k": "Neoptera",
+   "v": "신시하강"
+  },
+  {
+   "k": "Neopterygii",
+   "v": "신기아강"
+  },
+  {
+   "k": "Nephilidae",
+   "v": "무당거미과"
+  },
+  {
+   "k": "Nimravidae",
+   "v": "님라부스과"
+  },
+  {
+   "k": "Noasauridae",
+   "v": "노아사우루스과"
+  },
+  {
+   "k": "Nodosauridae",
+   "v": "노도사우루스과"
+  },
+  {
+   "k": "Nothosauridae",
+   "v": "노토사우루스과"
+  },
+  {
+   "k": "Nymphalidae",
+   "v": "네발나비과"
+  },
+  {
+   "k": "Ophthalmosauridae",
+   "v": "오프탈모사우루스과"
+  },
+  {
+   "k": "Opisthokonta",
+   "v": "후편모생물"
+  },
+  {
+   "k": "Ornithomimidae",
+   "v": "오르니토미무스과"
+  },
+  {
+   "k": "Ornithorhynchidae",
+   "v": "오리너구리과"
+  },
+  {
+   "k": "Ostariophysi",
+   "v": "골표상목"
+  },
+  {
+   "k": "Osteichthyes",
+   "v": "경골어류"
+  },
+  {
+   "k": "Osteoglossidae",
+   "v": "아로와나과"
+  },
+  {
+   "k": "Oviraptoridae",
+   "v": "오비랍토르과"
+  },
+  {
+   "k": "Pachycephalosauridae",
+   "v": "파키케팔로사우루스과"
+  },
+  {
+   "k": "Pakicetidae",
+   "v": "파키케투스과"
+  },
+  {
+   "k": "Palaeognathae",
+   "v": "고악상목"
+  },
+  {
+   "k": "Palaeoptera",
+   "v": "고시하강"
+  },
+  {
+   "k": "Palinuridae",
+   "v": "닭새우과"
+  },
+  {
+   "k": "Panarthropoda",
+   "v": "범절지동물"
+  },
+  {
+   "k": "Pancrustacea",
+   "v": "범갑각류"
+  },
+  {
+   "k": "Paraceratheriidae",
+   "v": "파라케라테리움과"
+  },
+  {
+   "k": "Parameciidae",
+   "v": "짚신벌레과"
+  },
+  {
+   "k": "Pareiasauridae",
+   "v": "파레이아사우루스과"
+  },
+  {
+   "k": "Pectinidae",
+   "v": "가리비과"
+  },
+  {
+   "k": "Pelecanidae",
+   "v": "사다새과"
+  },
+  {
+   "k": "Phocidae",
+   "v": "물범과"
+  },
+  {
+   "k": "Phoenicopteridae",
+   "v": "홍학과"
+  },
+  {
+   "k": "Phorusrhacidae",
+   "v": "포루스라코스과"
+  },
+  {
+   "k": "Phyllostomidae",
+   "v": "잎코박쥐과"
+  },
+  {
+   "k": "Physaliidae",
+   "v": "고깔해파리과"
+  },
+  {
+   "k": "Phytoseiidae",
+   "v": "이리응애과"
+  },
+  {
+   "k": "Placentalia",
+   "v": "태반류"
+  },
+  {
+   "k": "Placodontidae",
+   "v": "플라코두스과"
+  },
+  {
+   "k": "Plateosauridae",
+   "v": "플라테오사우루스과"
+  },
+  {
+   "k": "Plesiosauridae",
+   "v": "플레시오사우루스과"
+  },
+  {
+   "k": "Pliosauridae",
+   "v": "플리오사우루스과"
+  },
+  {
+   "k": "Protoceratopsidae",
+   "v": "프로토케라톱스과"
+  },
+  {
+   "k": "Protostomia",
+   "v": "선구동물"
+  },
+  {
+   "k": "Psittacidae",
+   "v": "앵무과"
+  },
+  {
+   "k": "Psittacosauridae",
+   "v": "프시타코사우루스과"
+  },
+  {
+   "k": "Pteranodontidae",
+   "v": "프테라노돈과"
+  },
+  {
+   "k": "Pterodactylidae",
+   "v": "프테로닥틸루스과"
+  },
+  {
+   "k": "Pterygota",
+   "v": "유시아강"
+  },
+  {
+   "k": "Pulicidae",
+   "v": "벼룩과"
+  },
+  {
+   "k": "Rauisuchidae",
+   "v": "라우이수쿠스과"
+  },
+  {
+   "k": "Rebbachisauridae",
+   "v": "레바키사우루스과"
+  },
+  {
+   "k": "Recurvirostridae",
+   "v": "장다리물떼새과"
+  },
+  {
+   "k": "Rhamphorhynchidae",
+   "v": "람포링쿠스과"
+  },
+  {
+   "k": "Rhincodontidae",
+   "v": "고래상어과"
+  },
+  {
+   "k": "Rhinocerotidae",
+   "v": "코뿔소과"
+  },
+  {
+   "k": "Rhizaria",
+   "v": "리자리아"
+  },
+  {
+   "k": "SAR",
+   "v": "SAR 초군"
+  },
+  {
+   "k": "Salamandridae",
+   "v": "영원과"
+  },
+  {
+   "k": "Salmonidae",
+   "v": "연어과"
+  },
+  {
+   "k": "Saltasauridae",
+   "v": "살타사우루스과"
+  },
+  {
+   "k": "Sauropsida",
+   "v": "용궁류"
+  },
+  {
+   "k": "Scelidosauridae",
+   "v": "스켈리도사우루스과"
+  },
+  {
+   "k": "Selachimorpha",
+   "v": "상어상목"
+  },
+  {
+   "k": "Seymouriidae",
+   "v": "세이무리아과"
+  },
+  {
+   "k": "Spheniscidae",
+   "v": "펭귄과"
+  },
+  {
+   "k": "Spinosauridae",
+   "v": "스피노사우루스과"
+  },
+  {
+   "k": "Spiralia",
+   "v": "나선동물"
+  },
+  {
+   "k": "Stegosauridae",
+   "v": "스테고사우루스과"
+  },
+  {
+   "k": "Stramenopiles",
+   "v": "부등편모조류"
+  },
+  {
+   "k": "Strigidae",
+   "v": "올빼미과"
+  },
+  {
+   "k": "Struthionidae",
+   "v": "타조과"
+  },
+  {
+   "k": "Suidae",
+   "v": "멧돼지과"
+  },
+  {
+   "k": "Tabulata",
+   "v": "판상산호아강"
+  },
+  {
+   "k": "Taeniidae",
+   "v": "조충과"
+  },
+  {
+   "k": "Teleostei",
+   "v": "진골하강"
+  },
+  {
+   "k": "Termitidae",
+   "v": "흰개미과"
+  },
+  {
+   "k": "Testudinidae",
+   "v": "땅거북과"
+  },
+  {
+   "k": "Tetranychidae",
+   "v": "잎응애과"
+  },
+  {
+   "k": "Tetrapoda",
+   "v": "사지동물"
+  },
+  {
+   "k": "Tetrapodomorpha",
+   "v": "사지형류"
+  },
+  {
+   "k": "Theria",
+   "v": "수아강"
+  },
+  {
+   "k": "Therizinosauridae",
+   "v": "테리지노사우루스과"
+  },
+  {
+   "k": "Theropoda",
+   "v": "수각아목"
+  },
+  {
+   "k": "Thescelosauridae",
+   "v": "테스켈로사우루스과"
+  },
+  {
+   "k": "Thylacinidae",
+   "v": "주머니늑대과"
+  },
+  {
+   "k": "Thylacoleonidae",
+   "v": "주머니사자과"
+  },
+  {
+   "k": "Toxodontidae",
+   "v": "톡소돈과"
+  },
+  {
+   "k": "Toxotidae",
+   "v": "물총고기과"
+  },
+  {
+   "k": "Trichechidae",
+   "v": "매너티과"
+  },
+  {
+   "k": "Trochilidae",
+   "v": "벌새과"
+  },
+  {
+   "k": "Trombiculidae",
+   "v": "털진드기과"
+  },
+  {
+   "k": "Tyrannosauridae",
+   "v": "티라노사우루스과"
+  },
+  {
+   "k": "Uintatheriidae",
+   "v": "우인타테리움과"
+  },
+  {
+   "k": "Ursidae",
+   "v": "곰과"
+  },
+  {
+   "k": "Varanidae",
+   "v": "왕도마뱀과"
+  },
+  {
+   "k": "Vertebrata",
+   "v": "척추동물아문"
+  },
+  {
+   "k": "Viperidae",
+   "v": "살무사과"
+  },
+  {
+   "k": "Xenarthra",
+   "v": "빈치상목"
+  },
+  {
+   "k": "Coelurosauria",
+   "v": "코엘루로사우루스류"
+  },
+  {
+   "k": "Tetanurae",
+   "v": "테타누라류"
+  },
+  {
+   "k": "Paraves",
+   "v": "파라베스"
+  },
+  {
+   "k": "Maniraptora",
+   "v": "마니랍토라류"
   }
  ]
 }

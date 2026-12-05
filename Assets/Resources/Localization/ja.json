@@ -2945,8 +2945,8 @@
    "v": "病気を広める"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, losing a tenth of its HP each turn for 3 turns.",
-   "v": "噛み傷に病原菌を宿す：命中したグループは感染し、3ターンの間、毎ターンHPの10分の1を失う。"
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
+   "v": "噛み傷に病原菌を宿す：命中したグループは感染し、毒と同じく2ターンの間、毎ターンHPの5分の1を失う。"
   },
   {
    "k": "Dormancy",
@@ -3029,8 +3029,8 @@
    "v": "刺胞"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target for a turn, and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "刺胞に覆われている：攻撃は対象を1ターン毒状態にし、攻撃してきた相手は与えたダメージの4分の1を刺し返される。"
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "刺胞に覆われている：攻撃は対象を毒状態にし（2ターンの間、毎ターンHPの5分の1を失う）、攻撃してきた相手は与えたダメージの4分の1を刺し返される。"
   },
   {
    "k": "Poisonous",
@@ -15254,7 +15254,7 @@
   },
   {
    "k": "Playing Dead",
-   "v": "擬死"
+   "v": "死んだふり"
   },
   {
    "k": "Plesiadapiform",
@@ -27065,8 +27065,8 @@
    "v": "熱殺蜂球"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
-   "v": "群れが隣の動物を囲んで玉になり、羽を震わせて蒸し焼きにする：対象は2ターンの間、毎ターンHPの8分の1を失う。"
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
+   "v": "群れが隣の動物を取り囲み、羽ばたいて熱し蒸し殺す：対象は毒状態になり、2ターンの間、毎ターンHPの5分の1を失う。"
   },
   {
    "k": "Glue squirt",
@@ -27081,8 +27081,8 @@
    "v": "毒吹き"
   },
   {
-   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
-   "v": "2マス以内の動物の目に毒液を吹きかける：目が見えなくなった相手は次のターンを失い、次のターン終了まで与えるダメージが30%減る。とどめは刺さない。"
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
+   "v": "2マス以内の動物に毒液を吹きかける：相手は毒状態になり、2ターンの間、毎ターンHPの5分の1を失う。"
   },
   {
    "k": "Cavitation snap",
@@ -28831,6 +28831,3962 @@
   {
    "k": "World Ocean",
    "v": "世界の大洋"
+  },
+  {
+   "k": "All species",
+   "v": "全種"
+  },
+  {
+   "k": "All species: {0}",
+   "v": "全種：{0}"
+  },
+  {
+   "k": "Search species or groups…",
+   "v": "種やグループを検索…"
+  },
+  {
+   "k": "Open the groups your species are in",
+   "v": "あなたの種が属するグループを開く"
+  },
+  {
+   "k": "Close all",
+   "v": "すべて閉じる"
+  },
+  {
+   "k": "Close every group but the kingdoms",
+   "v": "界以外のグループをすべて閉じる"
+  },
+  {
+   "k": "Kingdom",
+   "v": "界"
+  },
+  {
+   "k": "Phylum",
+   "v": "門"
+  },
+  {
+   "k": "Class",
+   "v": "綱"
+  },
+  {
+   "k": "Order",
+   "v": "目"
+  },
+  {
+   "k": "{0} yours",
+   "v": "あなたの種 {0}"
+  },
+  {
+   "k": "Nothing matches \"{0}\"",
+   "v": "「{0}」に一致するものはありません"
+  },
+  {
+   "k": "Showing the first {0}: type more to narrow it down",
+   "v": "最初の {0} 件を表示：さらに入力して絞り込んでください"
+  },
+  {
+   "k": "Acanthodiformes",
+   "v": "アカントデス目"
+  },
+  {
+   "k": "Acanthodii",
+   "v": "棘魚綱"
+  },
+  {
+   "k": "Acanthuriformes",
+   "v": "ニザダイ目"
+  },
+  {
+   "k": "Accipitriformes",
+   "v": "タカ目"
+  },
+  {
+   "k": "Actiniaria",
+   "v": "イソギンチャク目"
+  },
+  {
+   "k": "Actinocerida",
+   "v": "アクチノケラス目"
+  },
+  {
+   "k": "Actinophryida",
+   "v": "アクチノフリス目"
+  },
+  {
+   "k": "Actinopterygii",
+   "v": "条鰭綱"
+  },
+  {
+   "k": "Aetosauria",
+   "v": "アエトサウルス目"
+  },
+  {
+   "k": "Aglaspidida",
+   "v": "アグラスピス目"
+  },
+  {
+   "k": "Agnostida",
+   "v": "アグノストゥス目"
+  },
+  {
+   "k": "Agoniatitida",
+   "v": "アゴニアタイト目"
+  },
+  {
+   "k": "Aistopoda",
+   "v": "欠脚目"
+  },
+  {
+   "k": "Allokotosauria",
+   "v": "アロコトサウルス目"
+  },
+  {
+   "k": "Amblypygi",
+   "v": "ウデムシ目"
+  },
+  {
+   "k": "Ammonitida",
+   "v": "アンモナイト目"
+  },
+  {
+   "k": "Amoebozoa",
+   "v": "アメーボゾア門"
+  },
+  {
+   "k": "Amphibia",
+   "v": "両生綱"
+  },
+  {
+   "k": "Anaspida",
+   "v": "欠甲綱"
+  },
+  {
+   "k": "Anaspidacea",
+   "v": "アナスピデス目"
+  },
+  {
+   "k": "Animalia",
+   "v": "動物界"
+  },
+  {
+   "k": "Annelida",
+   "v": "環形動物門"
+  },
+  {
+   "k": "Anseriformes",
+   "v": "カモ目"
+  },
+  {
+   "k": "Anthozoa",
+   "v": "花虫綱"
+  },
+  {
+   "k": "Antiarchi",
+   "v": "胴甲目"
+  },
+  {
+   "k": "Anura",
+   "v": "無尾目"
+  },
+  {
+   "k": "Apicomplexa",
+   "v": "アピコンプレクサ門"
+  },
+  {
+   "k": "Apodiformes",
+   "v": "アマツバメ目"
+  },
+  {
+   "k": "Apusozoa",
+   "v": "アプソゾア門"
+  },
+  {
+   "k": "Arachnida",
+   "v": "クモ綱"
+  },
+  {
+   "k": "Araeoscelidia",
+   "v": "アラエオスケリス目"
+  },
+  {
+   "k": "Arandaspidiformes",
+   "v": "アランダスピス目"
+  },
+  {
+   "k": "Araneae",
+   "v": "クモ目"
+  },
+  {
+   "k": "Arcellinida",
+   "v": "アルケラ目"
+  },
+  {
+   "k": "Archaeocyatha",
+   "v": "古杯綱"
+  },
+  {
+   "k": "Archaeocyathida",
+   "v": "古杯目"
+  },
+  {
+   "k": "Archaeopterygiformes",
+   "v": "始祖鳥目"
+  },
+  {
+   "k": "Archosauriformes",
+   "v": "主竜形目"
+  },
+  {
+   "k": "Arhynchobdellida",
+   "v": "顎ビル目"
+  },
+  {
+   "k": "Arthrodira",
+   "v": "節頸目"
+  },
+  {
+   "k": "Arthropleurida",
+   "v": "アースロプレウラ目"
+  },
+  {
+   "k": "Arthropoda",
+   "v": "節足動物門"
+  },
+  {
+   "k": "Artiodactyla",
+   "v": "偶蹄目"
+  },
+  {
+   "k": "Asaphida",
+   "v": "アサフス目"
+  },
+  {
+   "k": "Aspidorhynchiformes",
+   "v": "アスピドリンクス目"
+  },
+  {
+   "k": "Asteroidea",
+   "v": "ヒトデ綱"
+  },
+  {
+   "k": "Astraspidiformes",
+   "v": "アストラスピス目"
+  },
+  {
+   "k": "Aulopiformes",
+   "v": "ヒメ目"
+  },
+  {
+   "k": "Aves",
+   "v": "鳥綱"
+  },
+  {
+   "k": "Bactritida",
+   "v": "バクトリテス目"
+  },
+  {
+   "k": "Baphetida",
+   "v": "バフェテス目"
+  },
+  {
+   "k": "Belemnitida",
+   "v": "ベレムナイト目"
+  },
+  {
+   "k": "Beloniformes",
+   "v": "ダツ目"
+  },
+  {
+   "k": "Birkeniida",
+   "v": "ビルケニア目"
+  },
+  {
+   "k": "Bivalvia",
+   "v": "二枚貝綱"
+  },
+  {
+   "k": "Blastoidea",
+   "v": "ウミツボミ綱"
+  },
+  {
+   "k": "Blattodea",
+   "v": "ゴキブリ目"
+  },
+  {
+   "k": "Bolosauria",
+   "v": "ボロサウルス目"
+  },
+  {
+   "k": "Brachiopoda",
+   "v": "腕足動物門"
+  },
+  {
+   "k": "Bryozoa",
+   "v": "外肛動物門"
+  },
+  {
+   "k": "Caenogastropoda",
+   "v": "新生腹足目"
+  },
+  {
+   "k": "Calcarea",
+   "v": "石灰海綿綱"
+  },
+  {
+   "k": "Camarodonta",
+   "v": "ホンウニ目"
+  },
+  {
+   "k": "Captorhinida",
+   "v": "カプトリヌス目"
+  },
+  {
+   "k": "Carangiformes",
+   "v": "アジ目"
+  },
+  {
+   "k": "Cardiida",
+   "v": "ザルガイ目"
+  },
+  {
+   "k": "Cariamiformes",
+   "v": "ノガンモドキ目"
+  },
+  {
+   "k": "Carnivora",
+   "v": "食肉目"
+  },
+  {
+   "k": "Cephalaspidiformes",
+   "v": "ケファラスピス目"
+  },
+  {
+   "k": "Cephalaspidomorphi",
+   "v": "頭甲綱"
+  },
+  {
+   "k": "Cephalopoda",
+   "v": "頭足綱"
+  },
+  {
+   "k": "Ceratitida",
+   "v": "セラタイト目"
+  },
+  {
+   "k": "Ceratodontiformes",
+   "v": "ケラトドゥス目"
+  },
+  {
+   "k": "Cestoda",
+   "v": "条虫綱"
+  },
+  {
+   "k": "Chaetognatha",
+   "v": "毛顎動物門"
+  },
+  {
+   "k": "Characiformes",
+   "v": "カラシン目"
+  },
+  {
+   "k": "Charadriiformes",
+   "v": "チドリ目"
+  },
+  {
+   "k": "Cheirolepidiformes",
+   "v": "ケイロレピス目"
+  },
+  {
+   "k": "Chilopoda",
+   "v": "唇脚綱"
+  },
+  {
+   "k": "Chimaeriformes",
+   "v": "ギンザメ目"
+  },
+  {
+   "k": "Chirodropida",
+   "v": "ネッタイアンドンクラゲ目"
+  },
+  {
+   "k": "Chiroptera",
+   "v": "翼手目"
+  },
+  {
+   "k": "Choanoflagellatea",
+   "v": "襟鞭毛虫綱"
+  },
+  {
+   "k": "Choanozoa",
+   "v": "コアノゾア門"
+  },
+  {
+   "k": "Chondrichthyes",
+   "v": "軟骨魚綱"
+  },
+  {
+   "k": "Chordata",
+   "v": "脊索動物門"
+  },
+  {
+   "k": "Choristodera",
+   "v": "コリストデラ目"
+  },
+  {
+   "k": "Cidaroida",
+   "v": "オウサマウニ目"
+  },
+  {
+   "k": "Ciliophora",
+   "v": "繊毛虫門"
+  },
+  {
+   "k": "Cingulata",
+   "v": "被甲目"
+  },
+  {
+   "k": "Cladoselachiformes",
+   "v": "クラドセラケ目"
+  },
+  {
+   "k": "Climatiiformes",
+   "v": "クリマティウス目"
+  },
+  {
+   "k": "Clitellata",
+   "v": "環帯綱"
+  },
+  {
+   "k": "Clupeiformes",
+   "v": "ニシン目"
+  },
+  {
+   "k": "Clypeasteroida",
+   "v": "タコノマクラ目"
+  },
+  {
+   "k": "Cnidaria",
+   "v": "刺胞動物門"
+  },
+  {
+   "k": "Coelacanthiformes",
+   "v": "シーラカンス目"
+  },
+  {
+   "k": "Coleoptera",
+   "v": "甲虫目"
+  },
+  {
+   "k": "Collembola",
+   "v": "トビムシ綱"
+  },
+  {
+   "k": "Columbiformes",
+   "v": "ハト目"
+  },
+  {
+   "k": "Condylarthra",
+   "v": "顆節目"
+  },
+  {
+   "k": "Confuciusornithiformes",
+   "v": "コンフキウソルニス目"
+  },
+  {
+   "k": "Conodonta",
+   "v": "コノドント綱"
+  },
+  {
+   "k": "Conulariida",
+   "v": "コヌラリア目"
+  },
+  {
+   "k": "Coraciiformes",
+   "v": "ブッポウソウ目"
+  },
+  {
+   "k": "Crinoidea",
+   "v": "ウミユリ綱"
+  },
+  {
+   "k": "Crocodilia",
+   "v": "ワニ目"
+  },
+  {
+   "k": "Crocodylomorpha",
+   "v": "ワニ形目"
+  },
+  {
+   "k": "Ctenophora",
+   "v": "有櫛動物門"
+  },
+  {
+   "k": "Cubozoa",
+   "v": "箱虫綱"
+  },
+  {
+   "k": "Cycloneritida",
+   "v": "アマオブネガイ目"
+  },
+  {
+   "k": "Cyclophyllidea",
+   "v": "円葉目"
+  },
+  {
+   "k": "Dasyuromorphia",
+   "v": "フクロネコ形目"
+  },
+  {
+   "k": "Decapoda",
+   "v": "十脚目"
+  },
+  {
+   "k": "Demospongiae",
+   "v": "普通海綿綱"
+  },
+  {
+   "k": "Desmostylia",
+   "v": "束柱目"
+  },
+  {
+   "k": "Diadectomorpha",
+   "v": "ディアデクテス形目"
+  },
+  {
+   "k": "Dictyostelia",
+   "v": "タマホコリカビ綱"
+  },
+  {
+   "k": "Dictyosteliida",
+   "v": "タマホコリカビ目"
+  },
+  {
+   "k": "Dinocaridida",
+   "v": "ディノカリス綱"
+  },
+  {
+   "k": "Dinocerata",
+   "v": "恐角目"
+  },
+  {
+   "k": "Dinoflagellata",
+   "v": "渦鞭毛藻門"
+  },
+  {
+   "k": "Dinophyceae",
+   "v": "渦鞭毛藻綱"
+  },
+  {
+   "k": "Dinornithiformes",
+   "v": "モア目"
+  },
+  {
+   "k": "Diphyllobothriidea",
+   "v": "裂頭条虫目"
+  },
+  {
+   "k": "Diplomonadida",
+   "v": "ディプロモナス目"
+  },
+  {
+   "k": "Diplopoda",
+   "v": "倍脚綱"
+  },
+  {
+   "k": "Diprotodontia",
+   "v": "双前歯目"
+  },
+  {
+   "k": "Diptera",
+   "v": "双翅目"
+  },
+  {
+   "k": "Docodonta",
+   "v": "ドコドン目"
+  },
+  {
+   "k": "Dromornithiformes",
+   "v": "ドロモルニス目"
+  },
+  {
+   "k": "Echinodermata",
+   "v": "棘皮動物門"
+  },
+  {
+   "k": "Echinoidea",
+   "v": "ウニ綱"
+  },
+  {
+   "k": "Edrioasteroidea",
+   "v": "エドリオアステロイド綱"
+  },
+  {
+   "k": "Elpistostegalia",
+   "v": "エルピストステゲ目"
+  },
+  {
+   "k": "Embolomeri",
+   "v": "エンボロメリ目"
+  },
+  {
+   "k": "Embrithopoda",
+   "v": "重脚目"
+  },
+  {
+   "k": "Endocerida",
+   "v": "エンドケラス目"
+  },
+  {
+   "k": "Enteropneusta",
+   "v": "腸鰓綱"
+  },
+  {
+   "k": "Eocrinoidea",
+   "v": "エオクリノイド綱"
+  },
+  {
+   "k": "Ephemeroptera",
+   "v": "カゲロウ目"
+  },
+  {
+   "k": "Eugeneodontida",
+   "v": "エウゲネオドゥス目"
+  },
+  {
+   "k": "Euglenales",
+   "v": "ユーグレナ目"
+  },
+  {
+   "k": "Euglenoidea",
+   "v": "ユーグレナ藻綱"
+  },
+  {
+   "k": "Euglenozoa",
+   "v": "ユーグレノゾア門"
+  },
+  {
+   "k": "Eulipotyphla",
+   "v": "真無盲腸目"
+  },
+  {
+   "k": "Euphausiacea",
+   "v": "オキアミ目"
+  },
+  {
+   "k": "Eurypterida",
+   "v": "ウミサソリ目"
+  },
+  {
+   "k": "Eurypygiformes",
+   "v": "ジャノメドリ目"
+  },
+  {
+   "k": "Eutriconodonta",
+   "v": "真三錐歯目"
+  },
+  {
+   "k": "Favositida",
+   "v": "ハチノスサンゴ目"
+  },
+  {
+   "k": "Foraminifera",
+   "v": "有孔虫門"
+  },
+  {
+   "k": "Fusulinata",
+   "v": "フズリナ綱"
+  },
+  {
+   "k": "Fusulinida",
+   "v": "フズリナ目"
+  },
+  {
+   "k": "Fuxianhuiida",
+   "v": "フーシェンフイア目"
+  },
+  {
+   "k": "Galeaspida",
+   "v": "ガレアスピス綱"
+  },
+  {
+   "k": "Galloanserae",
+   "v": "キジカモ類"
+  },
+  {
+   "k": "Gastornithiformes",
+   "v": "ガストルニス目"
+  },
+  {
+   "k": "Gastropoda",
+   "v": "腹足綱"
+  },
+  {
+   "k": "Goniatitida",
+   "v": "ゴニアタイト目"
+  },
+  {
+   "k": "Graptoloidea",
+   "v": "正筆石目"
+  },
+  {
+   "k": "Gymnotiformes",
+   "v": "デンキウナギ目"
+  },
+  {
+   "k": "Haemospororida",
+   "v": "住血胞子虫目"
+  },
+  {
+   "k": "Halysitida",
+   "v": "クサリサンゴ目"
+  },
+  {
+   "k": "Hemichordata",
+   "v": "半索動物門"
+  },
+  {
+   "k": "Hesperornithiformes",
+   "v": "ヘスペロルニス目"
+  },
+  {
+   "k": "Heterolobosea",
+   "v": "ヘテロロボサ綱"
+  },
+  {
+   "k": "Hexactinellida",
+   "v": "六放海綿綱"
+  },
+  {
+   "k": "Hyaenodonta",
+   "v": "ヒアエノドン目"
+  },
+  {
+   "k": "Hybodontiformes",
+   "v": "ヒボドゥス目"
+  },
+  {
+   "k": "Hydrozoa",
+   "v": "ヒドロ虫綱"
+  },
+  {
+   "k": "Hymenoptera",
+   "v": "膜翅目"
+  },
+  {
+   "k": "Hyolitha",
+   "v": "ヒオリテス綱"
+  },
+  {
+   "k": "Hyolithida",
+   "v": "ヒオリテス目"
+  },
+  {
+   "k": "Ichthyodectiformes",
+   "v": "イクチオデクテス目"
+  },
+  {
+   "k": "Ichthyornithiformes",
+   "v": "イクチオルニス目"
+  },
+  {
+   "k": "Ichthyosauria",
+   "v": "魚竜目"
+  },
+  {
+   "k": "Ichthyosauriformes",
+   "v": "魚竜形目"
+  },
+  {
+   "k": "Ichthyostegalia",
+   "v": "イクチオステガ目"
+  },
+  {
+   "k": "Insecta",
+   "v": "昆虫綱"
+  },
+  {
+   "k": "Isocrinida",
+   "v": "ゴカクウミユリ目"
+  },
+  {
+   "k": "Ixodida",
+   "v": "マダニ目"
+  },
+  {
+   "k": "Kinetoplastea",
+   "v": "キネトプラスト綱"
+  },
+  {
+   "k": "Lagomorpha",
+   "v": "ウサギ目"
+  },
+  {
+   "k": "Lamniformes",
+   "v": "ネズミザメ目"
+  },
+  {
+   "k": "Lepidoptera",
+   "v": "鱗翅目"
+  },
+  {
+   "k": "Lepidosauromorpha",
+   "v": "鱗竜形目"
+  },
+  {
+   "k": "Lepidosireniformes",
+   "v": "レピドシレン目"
+  },
+  {
+   "k": "Lepisosteiformes",
+   "v": "ガー目"
+  },
+  {
+   "k": "Lichida",
+   "v": "リカス目"
+  },
+  {
+   "k": "Lingulata",
+   "v": "舌殻綱"
+  },
+  {
+   "k": "Lingulida",
+   "v": "舌殻目"
+  },
+  {
+   "k": "Litopterna",
+   "v": "滑距目"
+  },
+  {
+   "k": "Lobopodia",
+   "v": "葉足動物門"
+  },
+  {
+   "k": "Lucinida",
+   "v": "ツキガイ目"
+  },
+  {
+   "k": "Malacostraca",
+   "v": "軟甲綱"
+  },
+  {
+   "k": "Mammalia",
+   "v": "哺乳綱"
+  },
+  {
+   "k": "Marrellida",
+   "v": "マレラ目"
+  },
+  {
+   "k": "Meganisoptera",
+   "v": "原トンボ目"
+  },
+  {
+   "k": "Merostomata",
+   "v": "節口綱"
+  },
+  {
+   "k": "Mesonychia",
+   "v": "メソニクス目"
+  },
+  {
+   "k": "Mesosauria",
+   "v": "メソサウルス目"
+  },
+  {
+   "k": "Mesostigmata",
+   "v": "トゲダニ目"
+  },
+  {
+   "k": "Metamonada",
+   "v": "メタモナス門"
+  },
+  {
+   "k": "Mollusca",
+   "v": "軟体動物門"
+  },
+  {
+   "k": "Monotremata",
+   "v": "単孔目"
+  },
+  {
+   "k": "Morganucodonta",
+   "v": "モルガヌコドン目"
+  },
+  {
+   "k": "Multituberculata",
+   "v": "多丘歯目"
+  },
+  {
+   "k": "Myliobatiformes",
+   "v": "トビエイ目"
+  },
+  {
+   "k": "Myodocopida",
+   "v": "ウミホタル目"
+  },
+  {
+   "k": "Myxini",
+   "v": "ヌタウナギ綱"
+  },
+  {
+   "k": "Myxiniformes",
+   "v": "ヌタウナギ目"
+  },
+  {
+   "k": "Myxogastria",
+   "v": "変形菌綱"
+  },
+  {
+   "k": "Nautilida",
+   "v": "オウムガイ目"
+  },
+  {
+   "k": "Nectridea",
+   "v": "ネクトリデア目"
+  },
+  {
+   "k": "Neogastropoda",
+   "v": "新腹足目"
+  },
+  {
+   "k": "Neuroptera",
+   "v": "脈翅目"
+  },
+  {
+   "k": "Noctilucales",
+   "v": "ヤコウチュウ目"
+  },
+  {
+   "k": "Nothosauroidea",
+   "v": "ノトサウルス目"
+  },
+  {
+   "k": "Notoungulata",
+   "v": "南蹄目"
+  },
+  {
+   "k": "Octopoda",
+   "v": "タコ目"
+  },
+  {
+   "k": "Odontopterygiformes",
+   "v": "オドントプテリクス目"
+  },
+  {
+   "k": "Oegopsida",
+   "v": "開眼目"
+  },
+  {
+   "k": "Oligohymenophorea",
+   "v": "少膜綱"
+  },
+  {
+   "k": "Onychophora",
+   "v": "有爪動物門"
+  },
+  {
+   "k": "Opabiniida",
+   "v": "オパビニア目"
+  },
+  {
+   "k": "Ophiurida",
+   "v": "クモヒトデ目"
+  },
+  {
+   "k": "Ophiuroidea",
+   "v": "クモヒトデ綱"
+  },
+  {
+   "k": "Opiliones",
+   "v": "ザトウムシ目"
+  },
+  {
+   "k": "Orectolobiformes",
+   "v": "テンジクザメ目"
+  },
+  {
+   "k": "Ornithischia",
+   "v": "鳥盤目"
+  },
+  {
+   "k": "Orthida",
+   "v": "正形目"
+  },
+  {
+   "k": "Orthocerida",
+   "v": "オルトケラス目"
+  },
+  {
+   "k": "Osteoglossiformes",
+   "v": "アロワナ目"
+  },
+  {
+   "k": "Osteolepiformes",
+   "v": "オステオレピス目"
+  },
+  {
+   "k": "Osteostraci",
+   "v": "骨甲目"
+  },
+  {
+   "k": "Ostracoda",
+   "v": "貝形虫綱"
+  },
+  {
+   "k": "Ostreida",
+   "v": "カキ目"
+  },
+  {
+   "k": "Pachycormiformes",
+   "v": "パキコルムス目"
+  },
+  {
+   "k": "Palaeodictyoptera",
+   "v": "ムカシアミバネムシ目"
+  },
+  {
+   "k": "Palaeonisciformes",
+   "v": "パレオニスクス目"
+  },
+  {
+   "k": "Pantodonta",
+   "v": "汎歯目"
+  },
+  {
+   "k": "Pantopoda",
+   "v": "ウミグモ目"
+  },
+  {
+   "k": "Parabasalia",
+   "v": "パラバサリア綱"
+  },
+  {
+   "k": "Passeriformes",
+   "v": "スズメ目"
+  },
+  {
+   "k": "Pectinida",
+   "v": "イタヤガイ目"
+  },
+  {
+   "k": "Pelecaniformes",
+   "v": "ペリカン目"
+  },
+  {
+   "k": "Pelycosauria",
+   "v": "盤竜目"
+  },
+  {
+   "k": "Pentamerida",
+   "v": "五房目"
+  },
+  {
+   "k": "Perissodactyla",
+   "v": "奇蹄目"
+  },
+  {
+   "k": "Phacopida",
+   "v": "ファコプス目"
+  },
+  {
+   "k": "Phoenicopteriformes",
+   "v": "フラミンゴ目"
+  },
+  {
+   "k": "Pholidota",
+   "v": "鱗甲目"
+  },
+  {
+   "k": "Phyllodocida",
+   "v": "サシバゴカイ目"
+  },
+  {
+   "k": "Physarales",
+   "v": "モジホコリ目"
+  },
+  {
+   "k": "Phytosauria",
+   "v": "植竜目"
+  },
+  {
+   "k": "Pilosa",
+   "v": "有毛目"
+  },
+  {
+   "k": "Placodermi",
+   "v": "板皮綱"
+  },
+  {
+   "k": "Placodontia",
+   "v": "板歯目"
+  },
+  {
+   "k": "Platyhelminthes",
+   "v": "扁形動物門"
+  },
+  {
+   "k": "Plesiadapiformes",
+   "v": "プレシアダピス目"
+  },
+  {
+   "k": "Plesiosauria",
+   "v": "首長竜目"
+  },
+  {
+   "k": "Poecilosclerida",
+   "v": "多骨海綿目"
+  },
+  {
+   "k": "Polychaeta",
+   "v": "多毛綱"
+  },
+  {
+   "k": "Polyplacophora",
+   "v": "多板綱"
+  },
+  {
+   "k": "Porifera",
+   "v": "海綿動物門"
+  },
+  {
+   "k": "Priapulida",
+   "v": "鰓曳動物門"
+  },
+  {
+   "k": "Primates",
+   "v": "霊長目"
+  },
+  {
+   "k": "Problematica",
+   "v": "所属不明化石"
+  },
+  {
+   "k": "Proboscidea",
+   "v": "長鼻目"
+  },
+  {
+   "k": "Procellariiformes",
+   "v": "ミズナギドリ目"
+  },
+  {
+   "k": "Procolophonomorpha",
+   "v": "プロコロフォン形目"
+  },
+  {
+   "k": "Productida",
+   "v": "長身目"
+  },
+  {
+   "k": "Proetida",
+   "v": "プロエトゥス目"
+  },
+  {
+   "k": "Protista",
+   "v": "原生生物界"
+  },
+  {
+   "k": "Protorosauria",
+   "v": "プロトロサウルス目"
+  },
+  {
+   "k": "Pseudosuchia",
+   "v": "偽鰐目"
+  },
+  {
+   "k": "Psittaciformes",
+   "v": "オウム目"
+  },
+  {
+   "k": "Pteraspidiformes",
+   "v": "プテラスピス目"
+  },
+  {
+   "k": "Pterobranchia",
+   "v": "翼鰓綱"
+  },
+  {
+   "k": "Pterosauria",
+   "v": "翼竜目"
+  },
+  {
+   "k": "Pycnogonida",
+   "v": "ウミグモ綱"
+  },
+  {
+   "k": "Pyrotheria",
+   "v": "火獣目"
+  },
+  {
+   "k": "Radiodonta",
+   "v": "ラディオドンタ目"
+  },
+  {
+   "k": "Radiozoa",
+   "v": "放散虫門"
+  },
+  {
+   "k": "Rajiformes",
+   "v": "ガンギエイ目"
+  },
+  {
+   "k": "Raphidomonadea",
+   "v": "ラフィド藻綱"
+  },
+  {
+   "k": "Redlichiida",
+   "v": "レドリキア目"
+  },
+  {
+   "k": "Reptilia",
+   "v": "爬虫綱"
+  },
+  {
+   "k": "Rhinopristiformes",
+   "v": "ノコギリエイ目"
+  },
+  {
+   "k": "Rhizostomeae",
+   "v": "根口クラゲ目"
+  },
+  {
+   "k": "Rhynchobdellida",
+   "v": "吻蛭目"
+  },
+  {
+   "k": "Rhynchocephalia",
+   "v": "ムカシトカゲ目"
+  },
+  {
+   "k": "Rhynchosauria",
+   "v": "リンコサウルス目"
+  },
+  {
+   "k": "Rodentia",
+   "v": "齧歯目"
+  },
+  {
+   "k": "Rotaliida",
+   "v": "ロタリア目"
+  },
+  {
+   "k": "Rugosa",
+   "v": "四放サンゴ目"
+  },
+  {
+   "k": "Sagittoidea",
+   "v": "ヤムシ綱"
+  },
+  {
+   "k": "Salmoniformes",
+   "v": "サケ目"
+  },
+  {
+   "k": "Sarcopterygii",
+   "v": "肉鰭綱"
+  },
+  {
+   "k": "Sarcoptiformes",
+   "v": "ヒゼンダニ目"
+  },
+  {
+   "k": "Saurischia",
+   "v": "竜盤目"
+  },
+  {
+   "k": "Sauropterygia",
+   "v": "鰭竜目"
+  },
+  {
+   "k": "Scleractinia",
+   "v": "イシサンゴ目"
+  },
+  {
+   "k": "Scorpiones",
+   "v": "サソリ目"
+  },
+  {
+   "k": "Scutigeromorpha",
+   "v": "ゲジ目"
+  },
+  {
+   "k": "Scyphozoa",
+   "v": "鉢虫綱"
+  },
+  {
+   "k": "Seymouriamorpha",
+   "v": "シームリア形目"
+  },
+  {
+   "k": "Siphonaptera",
+   "v": "ノミ目"
+  },
+  {
+   "k": "Siphonophorae",
+   "v": "クダクラゲ目"
+  },
+  {
+   "k": "Sirenia",
+   "v": "海牛目"
+  },
+  {
+   "k": "Sparassodonta",
+   "v": "スパラッソドン目"
+  },
+  {
+   "k": "Spatangoida",
+   "v": "ブンブク目"
+  },
+  {
+   "k": "Sphenacodontia",
+   "v": "スフェナコドン目"
+  },
+  {
+   "k": "Sphenisciformes",
+   "v": "ペンギン目"
+  },
+  {
+   "k": "Spiriferida",
+   "v": "スピリファー目"
+  },
+  {
+   "k": "Squamata",
+   "v": "有鱗目"
+  },
+  {
+   "k": "Stenolaemata",
+   "v": "狭喉綱"
+  },
+  {
+   "k": "Strigiformes",
+   "v": "フクロウ目"
+  },
+  {
+   "k": "Stromatoporoidea",
+   "v": "層孔虫綱"
+  },
+  {
+   "k": "Strophomenida",
+   "v": "ストロフォメナ目"
+  },
+  {
+   "k": "Struthioniformes",
+   "v": "ダチョウ目"
+  },
+  {
+   "k": "Stylommatophora",
+   "v": "柄眼目"
+  },
+  {
+   "k": "Synapsida",
+   "v": "単弓綱"
+  },
+  {
+   "k": "Tardigrada",
+   "v": "緩歩動物門"
+  },
+  {
+   "k": "Temnospondyli",
+   "v": "分椎目"
+  },
+  {
+   "k": "Testudines",
+   "v": "カメ目"
+  },
+  {
+   "k": "Tetraodontiformes",
+   "v": "フグ目"
+  },
+  {
+   "k": "Thalattosauria",
+   "v": "タラットサウルス目"
+  },
+  {
+   "k": "Thalattosuchia",
+   "v": "タラットスクス目"
+  },
+  {
+   "k": "Thelodonti",
+   "v": "テロドゥス綱"
+  },
+  {
+   "k": "Thelodontiformes",
+   "v": "テロドゥス目"
+  },
+  {
+   "k": "Therapsida",
+   "v": "獣弓目"
+  },
+  {
+   "k": "Torpediniformes",
+   "v": "シビレエイ目"
+  },
+  {
+   "k": "Trichomonadida",
+   "v": "トリコモナス目"
+  },
+  {
+   "k": "Trilobita",
+   "v": "三葉虫綱"
+  },
+  {
+   "k": "Trombidiformes",
+   "v": "ケダニ目"
+  },
+  {
+   "k": "Trypanosomatida",
+   "v": "トリパノソーマ目"
+  },
+  {
+   "k": "Urodela",
+   "v": "有尾目"
+  },
+  {
+   "k": "Vampyropoda",
+   "v": "八腕形上目"
+  },
+  {
+   "k": "Vetulicolia",
+   "v": "古虫動物門"
+  },
+  {
+   "k": "Xenacanthiformes",
+   "v": "クセナカントゥス目"
+  },
+  {
+   "k": "Xiphosura",
+   "v": "剣尾目"
+  },
+  {
+   "k": "Younginiformes",
+   "v": "ヨンギナ目"
+  },
+  {
+   "k": "incertae sedis",
+   "v": "所属不明"
+  },
+  {
+   "k": "Already used this turn",
+   "v": "このターンはもう使った"
+  },
+  {
+   "k": "The {0} spat venom at the {1}: it is poisoned",
+   "v": "{0}が{1}に毒液を吹きかけた：毒状態になった"
+  },
+  {
+   "k": "Puffing Up",
+   "v": "膨張"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "v": "攻撃されると空気を吸い込んで膨らむ：受けるダメージが40%減り、丸呑みされない。"
+  },
+  {
+   "k": "Plays dead when a predator goes for it: the first predator to attack it in a turn loses interest.",
+   "v": "捕食者に狙われると死んだふりをする：各ターン最初に襲ってきた捕食者は興味を失う。"
+  },
+  {
+   "k": "Reflex Bleeding",
+   "v": "反射出血"
+  },
+  {
+   "k": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "v": "触れられると苦く有毒な血をにじませる：攻撃してきた相手は毒状態になる。捕食者も例外ではない。"
+  },
+  {
+   "k": "Blood Squirt",
+   "v": "目からの噴血"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "v": "攻撃されると目から悪臭のする血を噴き出す：攻撃者は毒状態になり、次のターン行動できない。"
+  },
+  {
+   "k": "Slime",
+   "v": "粘液"
+  },
+  {
+   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "v": "攻撃者を粘液で包み込む：攻撃してきた相手は窒息して次のターン行動できず、丸呑みもされない。"
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "v": "攻撃されると強く光る：驚いた攻撃者の与えるダメージが30%減る。"
+  },
+  {
+   "k": "the {0} puffed itself up",
+   "v": "{0}が体を膨らませた"
+  },
+  {
+   "k": "the {0} lit up and startled its attacker",
+   "v": "{0}が光って攻撃者を驚かせた"
+  },
+  {
+   "k": "Click to open its branches",
+   "v": "クリックで枝を開く"
+  },
+  {
+   "k": "Click to close its branches",
+   "v": "クリックで枝を閉じる"
+  },
+  {
+   "k": "Domain",
+   "v": "ドメイン"
+  },
+  {
+   "k": "Supergroup",
+   "v": "スーパーグループ"
+  },
+  {
+   "k": "Subkingdom",
+   "v": "亜界"
+  },
+  {
+   "k": "Clade",
+   "v": "クレード"
+  },
+  {
+   "k": "Subphylum",
+   "v": "亜門"
+  },
+  {
+   "k": "Infraphylum",
+   "v": "下門"
+  },
+  {
+   "k": "Superclass",
+   "v": "上綱"
+  },
+  {
+   "k": "Subclass",
+   "v": "亜綱"
+  },
+  {
+   "k": "Infraclass",
+   "v": "下綱"
+  },
+  {
+   "k": "Superorder",
+   "v": "上目"
+  },
+  {
+   "k": "Suborder",
+   "v": "亜目"
+  },
+  {
+   "k": "Family",
+   "v": "科"
+  },
+  {
+   "k": "Click to see {0} species",
+   "v": "クリックで {0} 種を表示"
+  },
+  {
+   "k": "Close every group",
+   "v": "すべてのグループを閉じる"
+  },
+  {
+   "k": "via {0}",
+   "v": "経由：{0}"
+  },
+  {
+   "k": "Acquire {1}",
+   "v": "{1}を獲得する"
+  },
+  {
+   "k": "Spend {0} turns with {1} nearby, in your territory",
+   "v": "自分の縄張りで{1}のそばで{0}ターン過ごす"
+  },
+  {
+   "k": "Turns by {1}",
+   "v": "{1}のそばのターン"
+  },
+  {
+   "k": "Spend {0} turns near {1}, in your territory",
+   "v": "自分の縄張りで{1}の近くで{0}ターン過ごす"
+  },
+  {
+   "k": "Turns near {1}",
+   "v": "{1}の近くのターン"
+  },
+  {
+   "k": "Use {1} {0} times",
+   "v": "{1}を{0}回使う"
+  },
+  {
+   "k": "Uses of {1}",
+   "v": "{1}の使用回数"
+  },
+  {
+   "k": " or ",
+   "v": "または"
+  },
+  {
+   "k": "rivers",
+   "v": "川"
+  },
+  {
+   "k": "the coast",
+   "v": "海岸"
+  },
+  {
+   "k": "caves",
+   "v": "洞窟"
+  },
+  {
+   "k": "karst",
+   "v": "カルスト"
+  },
+  {
+   "k": "mountains",
+   "v": "山"
+  },
+  {
+   "k": "hills",
+   "v": "丘陵"
+  },
+  {
+   "k": "ice sheets",
+   "v": "氷床"
+  },
+  {
+   "k": "deserts",
+   "v": "砂漠"
+  },
+  {
+   "k": "salt lakes",
+   "v": "塩湖"
+  },
+  {
+   "k": "mesas",
+   "v": "メサ"
+  },
+  {
+   "k": "canyons",
+   "v": "峡谷"
+  },
+  {
+   "k": "danxia hills",
+   "v": "丹霞地形"
+  },
+  {
+   "k": "white cliffs",
+   "v": "白亜の崖"
+  },
+  {
+   "k": "volcanoes",
+   "v": "火山"
+  },
+  {
+   "k": "hot springs",
+   "v": "温泉"
+  },
+  {
+   "k": "the deep seabed",
+   "v": "深海底"
+  },
+  {
+   "k": "reefs",
+   "v": "礁"
+  },
+  {
+   "k": "wetlands",
+   "v": "湿地"
+  },
+  {
+   "k": "coal swamps",
+   "v": "石炭湿地"
+  },
+  {
+   "k": "lakes",
+   "v": "湖"
+  },
+  {
+   "k": "oases",
+   "v": "オアシス"
+  },
+  {
+   "k": "forests",
+   "v": "森"
+  },
+  {
+   "k": "{0} more groups",
+   "v": "ほか {0} グループ"
+  },
+  {
+   "k": "Click to see {0} more groups",
+   "v": "クリックでほか {0} グループを表示"
+  },
+  {
+   "k": "Abelisauridae",
+   "v": "アベリサウルス科"
+  },
+  {
+   "k": "Acanthodidae",
+   "v": "アカントデス科"
+  },
+  {
+   "k": "Acanthostegidae",
+   "v": "アカントステガ科"
+  },
+  {
+   "k": "Acariformes",
+   "v": "ダニ上目"
+  },
+  {
+   "k": "Accipitridae",
+   "v": "タカ科"
+  },
+  {
+   "k": "Achatinidae",
+   "v": "アフリカマイマイ科"
+  },
+  {
+   "k": "Acroporidae",
+   "v": "ミドリイシ科"
+  },
+  {
+   "k": "Actiniidae",
+   "v": "ウメボシイソギンチャク科"
+  },
+  {
+   "k": "Actinistia",
+   "v": "シーラカンス亜綱"
+  },
+  {
+   "k": "Actinoceratidae",
+   "v": "アクチノケラス科"
+  },
+  {
+   "k": "Aculifera",
+   "v": "有棘類"
+  },
+  {
+   "k": "Afrotheria",
+   "v": "アフリカ獣上目"
+  },
+  {
+   "k": "Agnostidae",
+   "v": "アグノスタス科"
+  },
+  {
+   "k": "Alcedinidae",
+   "v": "カワセミ科"
+  },
+  {
+   "k": "Alligatoridae",
+   "v": "アリゲーター科"
+  },
+  {
+   "k": "Allosauridae",
+   "v": "アロサウルス科"
+  },
+  {
+   "k": "Alpheidae",
+   "v": "テッポウエビ科"
+  },
+  {
+   "k": "Alvarezsauridae",
+   "v": "アルヴァレズサウルス科"
+  },
+  {
+   "k": "Alveolata",
+   "v": "アルベオラータ"
+  },
+  {
+   "k": "Ambulacraria",
+   "v": "水腔動物"
+  },
+  {
+   "k": "Ambulocetidae",
+   "v": "アンブロケトゥス科"
+  },
+  {
+   "k": "Ambystomatidae",
+   "v": "トラフサンショウウオ科"
+  },
+  {
+   "k": "Amebelodontidae",
+   "v": "アメベロドン科"
+  },
+  {
+   "k": "Ammonoidea",
+   "v": "アンモナイト亜綱"
+  },
+  {
+   "k": "Amniota",
+   "v": "有羊膜類"
+  },
+  {
+   "k": "Amoebidae",
+   "v": "アメーバ科"
+  },
+  {
+   "k": "Amphibamidae",
+   "v": "アンフィバムス科"
+  },
+  {
+   "k": "Amphicyonidae",
+   "v": "アンフィキオン科"
+  },
+  {
+   "k": "Amplectobeluidae",
+   "v": "アンプレクトベルア科"
+  },
+  {
+   "k": "Anacoracidae",
+   "v": "アナコラックス科"
+  },
+  {
+   "k": "Anatidae",
+   "v": "カモ科"
+  },
+  {
+   "k": "Anchiornithidae",
+   "v": "アンキオルニス科"
+  },
+  {
+   "k": "Andrewsarchidae",
+   "v": "アンドリューサルクス科"
+  },
+  {
+   "k": "Anhangueridae",
+   "v": "アンハングエラ科"
+  },
+  {
+   "k": "Ankylosauridae",
+   "v": "アンキロサウルス科"
+  },
+  {
+   "k": "Anomalocarididae",
+   "v": "アノマロカリス科"
+  },
+  {
+   "k": "Anteosauridae",
+   "v": "アンテオサウルス科"
+  },
+  {
+   "k": "Anthracosauridae",
+   "v": "アントラコサウルス科"
+  },
+  {
+   "k": "Antilocapridae",
+   "v": "プロングホーン科"
+  },
+  {
+   "k": "Anurognathidae",
+   "v": "アヌログナトゥス科"
+  },
+  {
+   "k": "Apidae",
+   "v": "ミツバチ科"
+  },
+  {
+   "k": "Arandaspididae",
+   "v": "アランダスピス科"
+  },
+  {
+   "k": "Arcellidae",
+   "v": "ナベカムリ科"
+  },
+  {
+   "k": "Archaeopterygidae",
+   "v": "始祖鳥科"
+  },
+  {
+   "k": "Archegosauridae",
+   "v": "アルケゴサウルス科"
+  },
+  {
+   "k": "Architeuthidae",
+   "v": "ダイオウイカ科"
+  },
+  {
+   "k": "Archosauria",
+   "v": "主竜類"
+  },
+  {
+   "k": "Archosauromorpha",
+   "v": "主竜形類"
+  },
+  {
+   "k": "Arietitidae",
+   "v": "アリエチテス科"
+  },
+  {
+   "k": "Arsinoitheriidae",
+   "v": "アルシノイテリウム科"
+  },
+  {
+   "k": "Arthropleuridae",
+   "v": "アースロプレウラ科"
+  },
+  {
+   "k": "Articulata",
+   "v": "有関節亜綱"
+  },
+  {
+   "k": "Asaphidae",
+   "v": "アサフス科"
+  },
+  {
+   "k": "Aspidorhynchidae",
+   "v": "アスピドリンクス科"
+  },
+  {
+   "k": "Astraspididae",
+   "v": "アストラスピス科"
+  },
+  {
+   "k": "Australidelphia",
+   "v": "オーストラリア有袋上目"
+  },
+  {
+   "k": "Avemetatarsalia",
+   "v": "鳥中足類"
+  },
+  {
+   "k": "Aysheaiidae",
+   "v": "アイシェアイア科"
+  },
+  {
+   "k": "Azhdarchidae",
+   "v": "アズダルコ科"
+  },
+  {
+   "k": "Bactritidae",
+   "v": "バクトリテス科"
+  },
+  {
+   "k": "Baculitidae",
+   "v": "バキュリテス科"
+  },
+  {
+   "k": "Balaenopteridae",
+   "v": "ナガスクジラ科"
+  },
+  {
+   "k": "Baphetidae",
+   "v": "バフェテス科"
+  },
+  {
+   "k": "Barbourofelidae",
+   "v": "バルボウロフェリス科"
+  },
+  {
+   "k": "Basilosauridae",
+   "v": "バシロサウルス科"
+  },
+  {
+   "k": "Batoidea",
+   "v": "エイ上目"
+  },
+  {
+   "k": "Belemnoidea",
+   "v": "ベレムナイト上目"
+  },
+  {
+   "k": "Biarmosuchidae",
+   "v": "ビアルモスクス科"
+  },
+  {
+   "k": "Bilateria",
+   "v": "左右相称動物"
+  },
+  {
+   "k": "Birkeniidae",
+   "v": "ビルケニア科"
+  },
+  {
+   "k": "Boidae",
+   "v": "ボア科"
+  },
+  {
+   "k": "Bolosauridae",
+   "v": "ボロサウルス科"
+  },
+  {
+   "k": "Boreoeutheria",
+   "v": "北方真獣類"
+  },
+  {
+   "k": "Bothriolepididae",
+   "v": "ボスリオレピス科"
+  },
+  {
+   "k": "Bovidae",
+   "v": "ウシ科"
+  },
+  {
+   "k": "Brachiosauridae",
+   "v": "ブラキオサウルス科"
+  },
+  {
+   "k": "Bradypodidae",
+   "v": "ミユビナマケモノ科"
+  },
+  {
+   "k": "Brontotheriidae",
+   "v": "ブロントテリウム科"
+  },
+  {
+   "k": "Bufonidae",
+   "v": "ヒキガエル科"
+  },
+  {
+   "k": "Callorhinchidae",
+   "v": "ゾウギンザメ科"
+  },
+  {
+   "k": "Calymenidae",
+   "v": "カリメネ科"
+  },
+  {
+   "k": "Camarasauridae",
+   "v": "カマラサウルス科"
+  },
+  {
+   "k": "Camelidae",
+   "v": "ラクダ科"
+  },
+  {
+   "k": "Camptosauridae",
+   "v": "カンプトサウルス科"
+  },
+  {
+   "k": "Canadaspididae",
+   "v": "カナダスピス科"
+  },
+  {
+   "k": "Canidae",
+   "v": "イヌ科"
+  },
+  {
+   "k": "Captorhinidae",
+   "v": "カプトリヌス科"
+  },
+  {
+   "k": "Carabidae",
+   "v": "オサムシ科"
+  },
+  {
+   "k": "Carcharodontosauridae",
+   "v": "カルカロドントサウルス科"
+  },
+  {
+   "k": "Cardiidae",
+   "v": "ザルガイ科"
+  },
+  {
+   "k": "Carettochelyidae",
+   "v": "スッポンモドキ科"
+  },
+  {
+   "k": "Caseidae",
+   "v": "カセア科"
+  },
+  {
+   "k": "Castoridae",
+   "v": "ビーバー科"
+  },
+  {
+   "k": "Cathartidae",
+   "v": "コンドル科"
+  },
+  {
+   "k": "Cephalaspididae",
+   "v": "ケファラスピス科"
+  },
+  {
+   "k": "Ceratitidae",
+   "v": "セラタイト科"
+  },
+  {
+   "k": "Ceratodontidae",
+   "v": "ケラトドゥス科"
+  },
+  {
+   "k": "Ceratophryidae",
+   "v": "ツノガエル科"
+  },
+  {
+   "k": "Ceratopsidae",
+   "v": "ケラトプス科"
+  },
+  {
+   "k": "Ceratosauridae",
+   "v": "ケラトサウルス科"
+  },
+  {
+   "k": "Cercopithecidae",
+   "v": "オナガザル科"
+  },
+  {
+   "k": "Cervidae",
+   "v": "シカ科"
+  },
+  {
+   "k": "Chaetodontidae",
+   "v": "チョウチョウウオ科"
+  },
+  {
+   "k": "Chalicotheriidae",
+   "v": "カリコテリウム科"
+  },
+  {
+   "k": "Chamaeleonidae",
+   "v": "カメレオン科"
+  },
+  {
+   "k": "Champsosauridae",
+   "v": "チャンプソサウルス科"
+  },
+  {
+   "k": "Charniidae",
+   "v": "カルニア科"
+  },
+  {
+   "k": "Chelicerata",
+   "v": "鋏角亜門"
+  },
+  {
+   "k": "Cheloniidae",
+   "v": "ウミガメ科"
+  },
+  {
+   "k": "Choloepodidae",
+   "v": "フタユビナマケモノ科"
+  },
+  {
+   "k": "Chrysomelidae",
+   "v": "ハムシ科"
+  },
+  {
+   "k": "Chrysopidae",
+   "v": "クサカゲロウ科"
+  },
+  {
+   "k": "Cladoselachidae",
+   "v": "クラドセラケ科"
+  },
+  {
+   "k": "Cloudinidae",
+   "v": "クラウディナ科"
+  },
+  {
+   "k": "Clupeidae",
+   "v": "ニシン科"
+  },
+  {
+   "k": "Clypeasteridae",
+   "v": "タコノマクラ科"
+  },
+  {
+   "k": "Coccinellidae",
+   "v": "テントウムシ科"
+  },
+  {
+   "k": "Coccosteidae",
+   "v": "コッコステウス科"
+  },
+  {
+   "k": "Coelophysidae",
+   "v": "コエロフィシス科"
+  },
+  {
+   "k": "Coleoidea",
+   "v": "鞘形亜綱"
+  },
+  {
+   "k": "Columbidae",
+   "v": "ハト科"
+  },
+  {
+   "k": "Compsognathidae",
+   "v": "コンプソグナトゥス科"
+  },
+  {
+   "k": "Conchifera",
+   "v": "有殻類"
+  },
+  {
+   "k": "Confuciusornithidae",
+   "v": "コンフキウソルニス科"
+  },
+  {
+   "k": "Conidae",
+   "v": "イモガイ科"
+  },
+  {
+   "k": "Conulariidae",
+   "v": "コヌラリア科"
+  },
+  {
+   "k": "Coryphodontidae",
+   "v": "コリフォドン科"
+  },
+  {
+   "k": "Cretoxyrhinidae",
+   "v": "クレトキシリナ科"
+  },
+  {
+   "k": "Crinozoa",
+   "v": "ウミユリ亜門"
+  },
+  {
+   "k": "Cryptobranchidae",
+   "v": "オオサンショウウオ科"
+  },
+  {
+   "k": "Cryptoclididae",
+   "v": "クリプトクリドゥス科"
+  },
+  {
+   "k": "Ctenochasmatidae",
+   "v": "クテノカスマ科"
+  },
+  {
+   "k": "Culicidae",
+   "v": "カ科"
+  },
+  {
+   "k": "Cyamodontidae",
+   "v": "キアモドゥス科"
+  },
+  {
+   "k": "Cyclostomi",
+   "v": "円口類"
+  },
+  {
+   "k": "Cymbospondylidae",
+   "v": "キンボスポンディルス科"
+  },
+  {
+   "k": "Cynodontia",
+   "v": "キノドン類"
+  },
+  {
+   "k": "Cynognathidae",
+   "v": "キノグナトゥス科"
+  },
+  {
+   "k": "Dactylioceratidae",
+   "v": "ダクチリオセラス科"
+  },
+  {
+   "k": "Dalmanitidae",
+   "v": "ダルマニテス科"
+  },
+  {
+   "k": "Dapediidae",
+   "v": "ダペディウム科"
+  },
+  {
+   "k": "Decapodiformes",
+   "v": "十腕形上目"
+  },
+  {
+   "k": "Deinocheiridae",
+   "v": "デイノケイルス科"
+  },
+  {
+   "k": "Deinotheriidae",
+   "v": "デイノテリウム科"
+  },
+  {
+   "k": "Delphinidae",
+   "v": "マイルカ科"
+  },
+  {
+   "k": "Demodicidae",
+   "v": "ニキビダニ科"
+  },
+  {
+   "k": "Desmoceratidae",
+   "v": "デスモセラス科"
+  },
+  {
+   "k": "Desmostylidae",
+   "v": "デスモスチルス科"
+  },
+  {
+   "k": "Deuterostomia",
+   "v": "後口動物"
+  },
+  {
+   "k": "Diadectidae",
+   "v": "ディアデクテス科"
+  },
+  {
+   "k": "Diapsida",
+   "v": "双弓類"
+  },
+  {
+   "k": "Dickinsoniidae",
+   "v": "ディッキンソニア科"
+  },
+  {
+   "k": "Dictyoptera",
+   "v": "網翅上目"
+  },
+  {
+   "k": "Dictyosteliidae",
+   "v": "タマホコリカビ科"
+  },
+  {
+   "k": "Dicynodontidae",
+   "v": "ディキノドン科"
+  },
+  {
+   "k": "Dilophosauridae",
+   "v": "ディロフォサウルス科"
+  },
+  {
+   "k": "Dimorphodontidae",
+   "v": "ディモルフォドン科"
+  },
+  {
+   "k": "Dinocephalosauridae",
+   "v": "ディノケファロサウルス科"
+  },
+  {
+   "k": "Dinomyidae",
+   "v": "パカラナ科"
+  },
+  {
+   "k": "Dinornithidae",
+   "v": "モア科"
+  },
+  {
+   "k": "Dinosauria",
+   "v": "恐竜"
+  },
+  {
+   "k": "Diomedeidae",
+   "v": "アホウドリ科"
+  },
+  {
+   "k": "Diphyllobothriidae",
+   "v": "裂頭条虫科"
+  },
+  {
+   "k": "Diplocaulidae",
+   "v": "ディプロカウルス科"
+  },
+  {
+   "k": "Diplodocidae",
+   "v": "ディプロドクス科"
+  },
+  {
+   "k": "Dipnoi",
+   "v": "肺魚亜綱"
+  },
+  {
+   "k": "Diprotodontidae",
+   "v": "ディプロトドン科"
+  },
+  {
+   "k": "Dipteridae",
+   "v": "ディプテルス科"
+  },
+  {
+   "k": "Discoba",
+   "v": "ディスコバ"
+  },
+  {
+   "k": "Dissorophidae",
+   "v": "ディソロフス科"
+  },
+  {
+   "k": "Docodontidae",
+   "v": "ドコドン科"
+  },
+  {
+   "k": "Drepanaspididae",
+   "v": "ドレパナスピス科"
+  },
+  {
+   "k": "Drepanosauridae",
+   "v": "ドレパノサウルス科"
+  },
+  {
+   "k": "Dromaeosauridae",
+   "v": "ドロマエオサウルス科"
+  },
+  {
+   "k": "Dromornithidae",
+   "v": "ドロモルニス科"
+  },
+  {
+   "k": "Dryosauridae",
+   "v": "ドリオサウルス科"
+  },
+  {
+   "k": "Dugongidae",
+   "v": "ジュゴン科"
+  },
+  {
+   "k": "Dunkleosteidae",
+   "v": "ダンクルオステウス科"
+  },
+  {
+   "k": "Ecdysozoa",
+   "v": "脱皮動物"
+  },
+  {
+   "k": "Echimyidae",
+   "v": "アメリカトゲネズミ科"
+  },
+  {
+   "k": "Edaphosauridae",
+   "v": "エダフォサウルス科"
+  },
+  {
+   "k": "Edestidae",
+   "v": "エデストゥス科"
+  },
+  {
+   "k": "Elapidae",
+   "v": "コブラ科"
+  },
+  {
+   "k": "Elasmobranchii",
+   "v": "板鰓亜綱"
+  },
+  {
+   "k": "Elasmosauridae",
+   "v": "エラスモサウルス科"
+  },
+  {
+   "k": "Eldoniidae",
+   "v": "エルドニア科"
+  },
+  {
+   "k": "Elephantidae",
+   "v": "ゾウ科"
+  },
+  {
+   "k": "Eleutherozoa",
+   "v": "遊在亜門"
+  },
+  {
+   "k": "Elpistostegidae",
+   "v": "エルピストステゲ科"
+  },
+  {
+   "k": "Enchodontidae",
+   "v": "エンコドゥス科"
+  },
+  {
+   "k": "Endoceratidae",
+   "v": "エンドセラス科"
+  },
+  {
+   "k": "Entamoebidae",
+   "v": "エントアメーバ科"
+  },
+  {
+   "k": "Entelodontidae",
+   "v": "エンテロドン科"
+  },
+  {
+   "k": "Equidae",
+   "v": "ウマ科"
+  },
+  {
+   "k": "Erinaceidae",
+   "v": "ハリネズミ科"
+  },
+  {
+   "k": "Errantia",
+   "v": "遊在目"
+  },
+  {
+   "k": "Eryopidae",
+   "v": "エリオプス科"
+  },
+  {
+   "k": "Erythrosuchidae",
+   "v": "エリスロスクス科"
+  },
+  {
+   "k": "Eschrichtiidae",
+   "v": "コククジラ科"
+  },
+  {
+   "k": "Estemmenosuchidae",
+   "v": "エステメノスクス科"
+  },
+  {
+   "k": "Euarchontoglires",
+   "v": "真主齧上目"
+  },
+  {
+   "k": "Euarthropoda",
+   "v": "真節足動物"
+  },
+  {
+   "k": "Eucarida",
+   "v": "ホンエビ上目"
+  },
+  {
+   "k": "Euchelicerata",
+   "v": "真鋏角類"
+  },
+  {
+   "k": "Eudimorphodontidae",
+   "v": "エウディモルフォドン科"
+  },
+  {
+   "k": "Euechinoidea",
+   "v": "真ウニ亜綱"
+  },
+  {
+   "k": "Euglenidae",
+   "v": "ユーグレナ科"
+  },
+  {
+   "k": "Eukaryota",
+   "v": "真核生物"
+  },
+  {
+   "k": "Eumalacostraca",
+   "v": "真軟甲亜綱"
+  },
+  {
+   "k": "Euparkeriidae",
+   "v": "ユーパルケリア科"
+  },
+  {
+   "k": "Euphausiidae",
+   "v": "オキアミ科"
+  },
+  {
+   "k": "Eupulmonata",
+   "v": "真有肺上目"
+  },
+  {
+   "k": "Eurypteridae",
+   "v": "ユーリプテルス科"
+  },
+  {
+   "k": "Eurypygidae",
+   "v": "ジャノメドリ科"
+  },
+  {
+   "k": "Eutheria",
+   "v": "真獣下綱"
+  },
+  {
+   "k": "Euthyneura",
+   "v": "真直腹足下綱"
+  },
+  {
+   "k": "Exocoetidae",
+   "v": "トビウオ科"
+  },
+  {
+   "k": "Favositidae",
+   "v": "ファボシテス科"
+  },
+  {
+   "k": "Felidae",
+   "v": "ネコ科"
+  },
+  {
+   "k": "Formicidae",
+   "v": "アリ科"
+  },
+  {
+   "k": "Fusulinidae",
+   "v": "フズリナ科"
+  },
+  {
+   "k": "Fuxianhuiidae",
+   "v": "フーシェンフイア科"
+  },
+  {
+   "k": "Gastornithidae",
+   "v": "ガストルニス科"
+  },
+  {
+   "k": "Gavialidae",
+   "v": "ガビアル科"
+  },
+  {
+   "k": "Giraffidae",
+   "v": "キリン科"
+  },
+  {
+   "k": "Glires",
+   "v": "グリレス大目"
+  },
+  {
+   "k": "Globigerinidae",
+   "v": "グロビゲリナ科"
+  },
+  {
+   "k": "Glossinidae",
+   "v": "ツェツェバエ科"
+  },
+  {
+   "k": "Gnathostomata",
+   "v": "顎口上綱"
+  },
+  {
+   "k": "Gobiconodontidae",
+   "v": "ゴビコノドン科"
+  },
+  {
+   "k": "Gomphotheriidae",
+   "v": "ゴンフォテリウム科"
+  },
+  {
+   "k": "Goniatitidae",
+   "v": "ゴニアタイト科"
+  },
+  {
+   "k": "Gorgonopsidae",
+   "v": "ゴルゴノプス科"
+  },
+  {
+   "k": "Graptolithina",
+   "v": "筆石亜綱"
+  },
+  {
+   "k": "Gryphaeidae",
+   "v": "ベッコウガキ科"
+  },
+  {
+   "k": "Gymnotidae",
+   "v": "ギュムノトゥス科"
+  },
+  {
+   "k": "Hadrosauridae",
+   "v": "ハドロサウルス科"
+  },
+  {
+   "k": "Haemadipsidae",
+   "v": "ヤマビル科"
+  },
+  {
+   "k": "Haliotidae",
+   "v": "ミミガイ科"
+  },
+  {
+   "k": "Halkieriidae",
+   "v": "ハルキエリア科"
+  },
+  {
+   "k": "Hallucigeniidae",
+   "v": "ハルキゲニア科"
+  },
+  {
+   "k": "Halysitidae",
+   "v": "ハリシテス科"
+  },
+  {
+   "k": "Harrimaniidae",
+   "v": "ハリマニア科"
+  },
+  {
+   "k": "Helicoprionidae",
+   "v": "ヘリコプリオン科"
+  },
+  {
+   "k": "Herrerasauridae",
+   "v": "ヘレラサウルス科"
+  },
+  {
+   "k": "Hesperornithidae",
+   "v": "ヘスペロルニス科"
+  },
+  {
+   "k": "Heterobranchia",
+   "v": "異鰓亜綱"
+  },
+  {
+   "k": "Heteroconchia",
+   "v": "異歯亜綱"
+  },
+  {
+   "k": "Heterodonta",
+   "v": "異歯類"
+  },
+  {
+   "k": "Heterodontosauridae",
+   "v": "ヘテロドントサウルス科"
+  },
+  {
+   "k": "Hexacorallia",
+   "v": "六放サンゴ亜綱"
+  },
+  {
+   "k": "Hexapoda",
+   "v": "六脚亜門"
+  },
+  {
+   "k": "Hippopotamidae",
+   "v": "カバ科"
+  },
+  {
+   "k": "Hirudinea",
+   "v": "ヒル亜綱"
+  },
+  {
+   "k": "Hirudinidae",
+   "v": "ヒル科"
+  },
+  {
+   "k": "Holocephali",
+   "v": "全頭亜綱"
+  },
+  {
+   "k": "Holometabola",
+   "v": "完全変態類"
+  },
+  {
+   "k": "Holoptychiidae",
+   "v": "ホロプティキウス科"
+  },
+  {
+   "k": "Holostei",
+   "v": "全骨下綱"
+  },
+  {
+   "k": "Holozoa",
+   "v": "ホロゾア"
+  },
+  {
+   "k": "Hominidae",
+   "v": "ヒト科"
+  },
+  {
+   "k": "Hupehsuchidae",
+   "v": "ホペイスクス科"
+  },
+  {
+   "k": "Hurdiidae",
+   "v": "フルディア科"
+  },
+  {
+   "k": "Hyaenidae",
+   "v": "ハイエナ科"
+  },
+  {
+   "k": "Hyaenodontidae",
+   "v": "ヒアエノドン科"
+  },
+  {
+   "k": "Hyainailouridae",
+   "v": "ヒアイナイロウロス科"
+  },
+  {
+   "k": "Hybodontidae",
+   "v": "ヒボドゥス科"
+  },
+  {
+   "k": "Hyolithidae",
+   "v": "ヒオリテス科"
+  },
+  {
+   "k": "Hyracodontidae",
+   "v": "ヒラコドン科"
+  },
+  {
+   "k": "Icaronycteridae",
+   "v": "イカロニクテリス科"
+  },
+  {
+   "k": "Ichthyodectidae",
+   "v": "イクチオデクテス科"
+  },
+  {
+   "k": "Ichthyornithidae",
+   "v": "イクチオルニス科"
+  },
+  {
+   "k": "Ichthyosauridae",
+   "v": "イクチオサウルス科"
+  },
+  {
+   "k": "Ichthyosauromorpha",
+   "v": "魚竜形類"
+  },
+  {
+   "k": "Ichthyostegidae",
+   "v": "イクチオステガ科"
+  },
+  {
+   "k": "Iguanidae",
+   "v": "イグアナ科"
+  },
+  {
+   "k": "Iguanodontidae",
+   "v": "イグアノドン科"
+  },
+  {
+   "k": "Illaenidae",
+   "v": "イレヌス科"
+  },
+  {
+   "k": "Isoxyidae",
+   "v": "イソキシス科"
+  },
+  {
+   "k": "Ixodidae",
+   "v": "マダニ科"
+  },
+  {
+   "k": "Kalligrammatidae",
+   "v": "カリグラマ科"
+  },
+  {
+   "k": "Kannemeyeriidae",
+   "v": "カンネメイエリア科"
+  },
+  {
+   "k": "Keroplatidae",
+   "v": "ツノキノコバエ科"
+  },
+  {
+   "k": "Kerygmachelidae",
+   "v": "ケリグマケラ科"
+  },
+  {
+   "k": "Kuehneosauridae",
+   "v": "クエネオサウルス科"
+  },
+  {
+   "k": "Lagerpetidae",
+   "v": "ラゲルペトン科"
+  },
+  {
+   "k": "Lamnidae",
+   "v": "ネズミザメ科"
+  },
+  {
+   "k": "Lampyridae",
+   "v": "ホタル科"
+  },
+  {
+   "k": "Latimeriidae",
+   "v": "ラティメリア科"
+  },
+  {
+   "k": "Laurasiatheria",
+   "v": "ローラシア獣上目"
+  },
+  {
+   "k": "Leanchoiliidae",
+   "v": "レアンコイリア科"
+  },
+  {
+   "k": "Lepidosauria",
+   "v": "鱗竜上目"
+  },
+  {
+   "k": "Lepidotidae",
+   "v": "レピドテス科"
+  },
+  {
+   "k": "Lepisosteidae",
+   "v": "ガー科"
+  },
+  {
+   "k": "Leptolepididae",
+   "v": "レプトレピス科"
+  },
+  {
+   "k": "Limulidae",
+   "v": "カブトガニ科"
+  },
+  {
+   "k": "Lingulidae",
+   "v": "シャミセンガイ科"
+  },
+  {
+   "k": "Linguliformea",
+   "v": "舌殻亜門"
+  },
+  {
+   "k": "Lissamphibia",
+   "v": "平滑両生亜綱"
+  },
+  {
+   "k": "Lithodidae",
+   "v": "タラバガニ科"
+  },
+  {
+   "k": "Lophotrochozoa",
+   "v": "冠輪動物"
+  },
+  {
+   "k": "Lumbricidae",
+   "v": "ツリミミズ科"
+  },
+  {
+   "k": "Lystrosauridae",
+   "v": "リストロサウルス科"
+  },
+  {
+   "k": "Machimosauridae",
+   "v": "マキモサウルス科"
+  },
+  {
+   "k": "Macraucheniidae",
+   "v": "マクラウケニア科"
+  },
+  {
+   "k": "Macronyssidae",
+   "v": "オオサシダニ科"
+  },
+  {
+   "k": "Macropodidae",
+   "v": "カンガルー科"
+  },
+  {
+   "k": "Madtsoiidae",
+   "v": "マッツォイア科"
+  },
+  {
+   "k": "Mamenchisauridae",
+   "v": "マメンチサウルス科"
+  },
+  {
+   "k": "Mandibulata",
+   "v": "大顎類"
+  },
+  {
+   "k": "Manidae",
+   "v": "センザンコウ科"
+  },
+  {
+   "k": "Marrellidae",
+   "v": "マレラ科"
+  },
+  {
+   "k": "Marsupialia",
+   "v": "有袋類"
+  },
+  {
+   "k": "Massospondylidae",
+   "v": "マッソスポンディルス科"
+  },
+  {
+   "k": "Mastodonsauridae",
+   "v": "マストドンサウルス科"
+  },
+  {
+   "k": "Mastotermitidae",
+   "v": "ムカシシロアリ科"
+  },
+  {
+   "k": "Mawsoniidae",
+   "v": "マウソニア科"
+  },
+  {
+   "k": "Medusozoa",
+   "v": "メドゥーサ亜門"
+  },
+  {
+   "k": "Megalosauridae",
+   "v": "メガロサウルス科"
+  },
+  {
+   "k": "Meganeuridae",
+   "v": "メガネウラ科"
+  },
+  {
+   "k": "Megatheriidae",
+   "v": "メガテリウム科"
+  },
+  {
+   "k": "Menuridae",
+   "v": "コトドリ科"
+  },
+  {
+   "k": "Merycoidodontidae",
+   "v": "メリコイドドン科"
+  },
+  {
+   "k": "Mesonychidae",
+   "v": "メソニクス科"
+  },
+  {
+   "k": "Mesosauridae",
+   "v": "メソサウルス科"
+  },
+  {
+   "k": "Metatheria",
+   "v": "後獣下綱"
+  },
+  {
+   "k": "Metazoa",
+   "v": "後生動物"
+  },
+  {
+   "k": "Metoposauridae",
+   "v": "メトポサウルス科"
+  },
+  {
+   "k": "Metriorhynchidae",
+   "v": "メトリオリンクス科"
+  },
+  {
+   "k": "Miacidae",
+   "v": "ミアキス科"
+  },
+  {
+   "k": "Mixosauridae",
+   "v": "ミクソサウルス科"
+  },
+  {
+   "k": "Mobulidae",
+   "v": "イトマキエイ科"
+  },
+  {
+   "k": "Moeritheriidae",
+   "v": "メリテリウム科"
+  },
+  {
+   "k": "Molidae",
+   "v": "マンボウ科"
+  },
+  {
+   "k": "Morganucodontidae",
+   "v": "モルガヌコドン科"
+  },
+  {
+   "k": "Mosasauridae",
+   "v": "モササウルス科"
+  },
+  {
+   "k": "Multicrustacea",
+   "v": "多甲殻上綱"
+  },
+  {
+   "k": "Muricidae",
+   "v": "アッキガイ科"
+  },
+  {
+   "k": "Muridae",
+   "v": "ネズミ科"
+  },
+  {
+   "k": "Mussidae",
+   "v": "オオトゲサンゴ科"
+  },
+  {
+   "k": "Mustelidae",
+   "v": "イタチ科"
+  },
+  {
+   "k": "Myriapoda",
+   "v": "多足亜門"
+  },
+  {
+   "k": "Mystacinidae",
+   "v": "ツギホコウモリ科"
+  },
+  {
+   "k": "Myxinidae",
+   "v": "ヌタウナギ科"
+  },
+  {
+   "k": "Naraoiidae",
+   "v": "ナラオイア科"
+  },
+  {
+   "k": "Narkidae",
+   "v": "ウシバンキュウ科"
+  },
+  {
+   "k": "Nautiloidea",
+   "v": "オウムガイ亜綱"
+  },
+  {
+   "k": "Nectocarididae",
+   "v": "ネクトカリス科"
+  },
+  {
+   "k": "Neoaves",
+   "v": "新鳥類"
+  },
+  {
+   "k": "Neognathae",
+   "v": "新顎上目"
+  },
+  {
+   "k": "Neoptera",
+   "v": "新翅下綱"
+  },
+  {
+   "k": "Neopterygii",
+   "v": "新鰭亜綱"
+  },
+  {
+   "k": "Neoselachii",
+   "v": "新板鰓類"
+  },
+  {
+   "k": "Nephilidae",
+   "v": "ジョロウグモ科"
+  },
+  {
+   "k": "Neritimorpha",
+   "v": "アマオブネ亜綱"
+  },
+  {
+   "k": "Neuropterida",
+   "v": "脈翅上目"
+  },
+  {
+   "k": "Nimravidae",
+   "v": "ニムラブス科"
+  },
+  {
+   "k": "Noasauridae",
+   "v": "ノアサウルス科"
+  },
+  {
+   "k": "Noctilucaceae",
+   "v": "ヤコウチュウ科"
+  },
+  {
+   "k": "Nodosauridae",
+   "v": "ノドサウルス科"
+  },
+  {
+   "k": "Nostoceratidae",
+   "v": "ノストセラス科"
+  },
+  {
+   "k": "Notharctidae",
+   "v": "ノタルクトゥス科"
+  },
+  {
+   "k": "Nothosauridae",
+   "v": "ノトサウルス科"
+  },
+  {
+   "k": "Nummulitidae",
+   "v": "カヘイセキ科"
+  },
+  {
+   "k": "Nymphalidae",
+   "v": "タテハチョウ科"
+  },
+  {
+   "k": "Obazoa",
+   "v": "オバゾア"
+  },
+  {
+   "k": "Odobenocetopsidae",
+   "v": "オドベノケトプス科"
+  },
+  {
+   "k": "Odontaspididae",
+   "v": "オオワニザメ科"
+  },
+  {
+   "k": "Oligostraca",
+   "v": "貧甲殻上綱"
+  },
+  {
+   "k": "Opabiniidae",
+   "v": "オパビニア科"
+  },
+  {
+   "k": "Ophiacodontidae",
+   "v": "オフィアコドン科"
+  },
+  {
+   "k": "Ophthalmosauridae",
+   "v": "オフタルモサウルス科"
+  },
+  {
+   "k": "Opisthokonta",
+   "v": "オピストコンタ"
+  },
+  {
+   "k": "Ornithomimidae",
+   "v": "オルニトミムス科"
+  },
+  {
+   "k": "Ornithorhynchidae",
+   "v": "カモノハシ科"
+  },
+  {
+   "k": "Orthoceratidae",
+   "v": "オルソセラス科"
+  },
+  {
+   "k": "Ostariophysi",
+   "v": "骨鰾上目"
+  },
+  {
+   "k": "Osteichthyes",
+   "v": "硬骨魚類"
+  },
+  {
+   "k": "Osteoglossidae",
+   "v": "アロワナ科"
+  },
+  {
+   "k": "Osteoglossomorpha",
+   "v": "アロワナ上目"
+  },
+  {
+   "k": "Otodontidae",
+   "v": "オトドゥス科"
+  },
+  {
+   "k": "Ottoiidae",
+   "v": "オットイア科"
+  },
+  {
+   "k": "Oviraptoridae",
+   "v": "オヴィラプトル科"
+  },
+  {
+   "k": "Oxyaenidae",
+   "v": "オキシエナ科"
+  },
+  {
+   "k": "Pachycephalosauridae",
+   "v": "パキケファロサウルス科"
+  },
+  {
+   "k": "Pachycormidae",
+   "v": "パキコルムス科"
+  },
+  {
+   "k": "Pachypleurosauridae",
+   "v": "パキプレウロサウルス科"
+  },
+  {
+   "k": "Pakicetidae",
+   "v": "パキケトゥス科"
+  },
+  {
+   "k": "Palaeognathae",
+   "v": "古顎上目"
+  },
+  {
+   "k": "Palaeoniscidae",
+   "v": "パレオニスクス科"
+  },
+  {
+   "k": "Palaeoptera",
+   "v": "旧翅下綱"
+  },
+  {
+   "k": "Palinuridae",
+   "v": "イセエビ科"
+  },
+  {
+   "k": "Panarthropoda",
+   "v": "汎節足動物"
+  },
+  {
+   "k": "Pancrustacea",
+   "v": "汎甲殻類"
+  },
+  {
+   "k": "Panderichthyidae",
+   "v": "パンデリクティス科"
+  },
+  {
+   "k": "Pantestudines",
+   "v": "汎カメ類"
+  },
+  {
+   "k": "Paraceratheriidae",
+   "v": "パラケラテリウム科"
+  },
+  {
+   "k": "Paradoxididae",
+   "v": "パラドキシデス科"
+  },
+  {
+   "k": "Parameciidae",
+   "v": "ゾウリムシ科"
+  },
+  {
+   "k": "Parasitiformes",
+   "v": "胸穴ダニ上目"
+  },
+  {
+   "k": "Parasuchidae",
+   "v": "フィトサウルス科"
+  },
+  {
+   "k": "Pareiasauridae",
+   "v": "パレイアサウルス科"
+  },
+  {
+   "k": "Pectinidae",
+   "v": "イタヤガイ科"
+  },
+  {
+   "k": "Pelagornithidae",
+   "v": "ペラゴルニス科"
+  },
+  {
+   "k": "Pelecanidae",
+   "v": "ペリカン科"
+  },
+  {
+   "k": "Pentremitidae",
+   "v": "ペントレマイト科"
+  },
+  {
+   "k": "Petrolacosauridae",
+   "v": "ペトロラコサウルス科"
+  },
+  {
+   "k": "Phacopidae",
+   "v": "ファコプス科"
+  },
+  {
+   "k": "Phenacodontidae",
+   "v": "フェナコドゥス科"
+  },
+  {
+   "k": "Phiomiidae",
+   "v": "フィオミア科"
+  },
+  {
+   "k": "Phocidae",
+   "v": "アザラシ科"
+  },
+  {
+   "k": "Phoenicopteridae",
+   "v": "フラミンゴ科"
+  },
+  {
+   "k": "Pholidosauridae",
+   "v": "フォリドサウルス科"
+  },
+  {
+   "k": "Phorusrhacidae",
+   "v": "フォルスラコス科"
+  },
+  {
+   "k": "Phrynosomatidae",
+   "v": "ツノトカゲ科"
+  },
+  {
+   "k": "Phyllocarida",
+   "v": "葉エビ亜綱"
+  },
+  {
+   "k": "Phyllomedusidae",
+   "v": "ネコメガエル科"
+  },
+  {
+   "k": "Phyllostomidae",
+   "v": "ヘラコウモリ科"
+  },
+  {
+   "k": "Physaliidae",
+   "v": "カツオノエボシ科"
+  },
+  {
+   "k": "Physaraceae",
+   "v": "モジホコリ科"
+  },
+  {
+   "k": "Phytoseiidae",
+   "v": "カブリダニ科"
+  },
+  {
+   "k": "Pikaiidae",
+   "v": "ピカイア科"
+  },
+  {
+   "k": "Placentalia",
+   "v": "有胎盤類"
+  },
+  {
+   "k": "Placodontidae",
+   "v": "プラコドゥス科"
+  },
+  {
+   "k": "Plasmodiidae",
+   "v": "マラリア原虫科"
+  },
+  {
+   "k": "Plateosauridae",
+   "v": "プラテオサウルス科"
+  },
+  {
+   "k": "Plesiadapidae",
+   "v": "プレシアダピス科"
+  },
+  {
+   "k": "Plesiosauridae",
+   "v": "プレシオサウルス科"
+  },
+  {
+   "k": "Pleurosauridae",
+   "v": "プレウロサウルス科"
+  },
+  {
+   "k": "Pliosauridae",
+   "v": "プリオサウルス科"
+  },
+  {
+   "k": "Podocnemididae",
+   "v": "ナンベイヨコクビガメ科"
+  },
+  {
+   "k": "Polycotylidae",
+   "v": "ポリコティルス科"
+  },
+  {
+   "k": "Presbyornithidae",
+   "v": "プレスビオルニス科"
+  },
+  {
+   "k": "Proceratosauridae",
+   "v": "プロケラトサウルス科"
+  },
+  {
+   "k": "Procolophonidae",
+   "v": "プロコロフォン科"
+  },
+  {
+   "k": "Proconsulidae",
+   "v": "プロコンスル科"
+  },
+  {
+   "k": "Procynosuchidae",
+   "v": "プロキノスクス科"
+  },
+  {
+   "k": "Proganochelyidae",
+   "v": "プロガノケリス科"
+  },
+  {
+   "k": "Propliopithecidae",
+   "v": "プロプリオピテクス科"
+  },
+  {
+   "k": "Protacanthopterygii",
+   "v": "原棘鰭上目"
+  },
+  {
+   "k": "Proterosuchidae",
+   "v": "プロテロスクス科"
+  },
+  {
+   "k": "Protoceratidae",
+   "v": "プロトケラス科"
+  },
+  {
+   "k": "Protoceratopsidae",
+   "v": "プロトケラトプス科"
+  },
+  {
+   "k": "Protocetidae",
+   "v": "プロトケトゥス科"
+  },
+  {
+   "k": "Protorosauridae",
+   "v": "プロトロサウルス科"
+  },
+  {
+   "k": "Protostegidae",
+   "v": "プロトステガ科"
+  },
+  {
+   "k": "Protostomia",
+   "v": "旧口動物"
+  },
+  {
+   "k": "Protosuchidae",
+   "v": "プロトスクス科"
+  },
+  {
+   "k": "Psittacidae",
+   "v": "インコ科"
+  },
+  {
+   "k": "Psittacosauridae",
+   "v": "プシッタコサウルス科"
+  },
+  {
+   "k": "Psoroptidae",
+   "v": "キュウセンヒゼンダニ科"
+  },
+  {
+   "k": "Pteranodontidae",
+   "v": "プテラノドン科"
+  },
+  {
+   "k": "Pteraspididae",
+   "v": "プテラスピス科"
+  },
+  {
+   "k": "Pteridiniidae",
+   "v": "プテリディニウム科"
+  },
+  {
+   "k": "Pteriomorphia",
+   "v": "翼形亜綱"
+  },
+  {
+   "k": "Pterodactylidae",
+   "v": "プテロダクティルス科"
+  },
+  {
+   "k": "Pterygota",
+   "v": "有翅亜綱"
+  },
+  {
+   "k": "Pterygotidae",
+   "v": "プテリゴトゥス科"
+  },
+  {
+   "k": "Pulicidae",
+   "v": "ヒトノミ科"
+  },
+  {
+   "k": "Purgatoriidae",
+   "v": "プルガトリウス科"
+  },
+  {
+   "k": "Pyroglyphidae",
+   "v": "チリダニ科"
+  },
+  {
+   "k": "Pyrotheriidae",
+   "v": "ピロテリウム科"
+  },
+  {
+   "k": "Rangeidae",
+   "v": "ランゲア科"
+  },
+  {
+   "k": "Raoellidae",
+   "v": "ラオエラス科"
+  },
+  {
+   "k": "Rauisuchidae",
+   "v": "ラウイスクス科"
+  },
+  {
+   "k": "Rebbachisauridae",
+   "v": "レッバキサウルス科"
+  },
+  {
+   "k": "Recurvirostridae",
+   "v": "セイタカシギ科"
+  },
+  {
+   "k": "Redlichiidae",
+   "v": "レドリキア科"
+  },
+  {
+   "k": "Rhamphorhynchidae",
+   "v": "ランフォリンクス科"
+  },
+  {
+   "k": "Rhincodontidae",
+   "v": "ジンベエザメ科"
+  },
+  {
+   "k": "Rhinocerotidae",
+   "v": "サイ科"
+  },
+  {
+   "k": "Rhizaria",
+   "v": "リザリア"
+  },
+  {
+   "k": "Rhizodontidae",
+   "v": "リゾドゥス科"
+  },
+  {
+   "k": "Rhynchosauridae",
+   "v": "リンコサウルス科"
+  },
+  {
+   "k": "Riojasauridae",
+   "v": "リオハサウルス科"
+  },
+  {
+   "k": "SAR",
+   "v": "SARスーパーグループ"
+  },
+  {
+   "k": "Salamandridae",
+   "v": "イモリ科"
+  },
+  {
+   "k": "Salmonidae",
+   "v": "サケ科"
+  },
+  {
+   "k": "Saltasauridae",
+   "v": "サルタサウルス科"
+  },
+  {
+   "k": "Saurichthyidae",
+   "v": "サウリクチス科"
+  },
+  {
+   "k": "Sauropsida",
+   "v": "竜弓類"
+  },
+  {
+   "k": "Scansoriopterygidae",
+   "v": "スカンソリオプテリクス科"
+  },
+  {
+   "k": "Scelidosauridae",
+   "v": "スケリドサウルス科"
+  },
+  {
+   "k": "Sedentaria",
+   "v": "定在類"
+  },
+  {
+   "k": "Selachimorpha",
+   "v": "サメ上目"
+  },
+  {
+   "k": "Serrasalmidae",
+   "v": "セラサルムス科"
+  },
+  {
+   "k": "Seymouriidae",
+   "v": "セイモウリア科"
+  },
+  {
+   "k": "Shastasauridae",
+   "v": "シャスタサウルス科"
+  },
+  {
+   "k": "Shuvosauridae",
+   "v": "シュヴォサウルス科"
+  },
+  {
+   "k": "Silesauridae",
+   "v": "シレサウルス科"
+  },
+  {
+   "k": "Sphenacodontidae",
+   "v": "スフェナコドン科"
+  },
+  {
+   "k": "Spheniscidae",
+   "v": "ペンギン科"
+  },
+  {
+   "k": "Spinosauridae",
+   "v": "スピノサウルス科"
+  },
+  {
+   "k": "Spiralia",
+   "v": "らせん卵割動物"
+  },
+  {
+   "k": "Sprigginidae",
+   "v": "スプリギナ科"
+  },
+  {
+   "k": "Squalodontidae",
+   "v": "スクアロドン科"
+  },
+  {
+   "k": "Stagonolepididae",
+   "v": "スタゴノレピス科"
+  },
+  {
+   "k": "Stegocephali",
+   "v": "堅頭類"
+  },
+  {
+   "k": "Stegosauridae",
+   "v": "ステゴサウルス科"
+  },
+  {
+   "k": "Stethacanthidae",
+   "v": "ステタカントゥス科"
+  },
+  {
+   "k": "Stramenopiles",
+   "v": "ストラメノパイル"
+  },
+  {
+   "k": "Strigidae",
+   "v": "フクロウ科"
+  },
+  {
+   "k": "Strongylocentrotidae",
+   "v": "オオバフンウニ科"
+  },
+  {
+   "k": "Struthionidae",
+   "v": "ダチョウ科"
+  },
+  {
+   "k": "Suidae",
+   "v": "イノシシ科"
+  },
+  {
+   "k": "Syncarida",
+   "v": "ムカシエビ上目"
+  },
+  {
+   "k": "Tabulata",
+   "v": "床板サンゴ亜綱"
+  },
+  {
+   "k": "Taeniidae",
+   "v": "テニア科"
+  },
+  {
+   "k": "Tanystropheidae",
+   "v": "タニストロフェウス科"
+  },
+  {
+   "k": "Tapinocephalidae",
+   "v": "タピノケファルス科"
+  },
+  {
+   "k": "Teleostei",
+   "v": "真骨下綱"
+  },
+  {
+   "k": "Temnodontosauridae",
+   "v": "テムノドントサウルス科"
+  },
+  {
+   "k": "Teratornithidae",
+   "v": "テラトルニス科"
+  },
+  {
+   "k": "Termitidae",
+   "v": "シロアリ科"
+  },
+  {
+   "k": "Testudinidae",
+   "v": "リクガメ科"
+  },
+  {
+   "k": "Tetranychidae",
+   "v": "ハダニ科"
+  },
+  {
+   "k": "Tetrapoda",
+   "v": "四肢動物"
+  },
+  {
+   "k": "Tetrapodomorpha",
+   "v": "四肢形類"
+  },
+  {
+   "k": "Theria",
+   "v": "獣亜綱"
+  },
+  {
+   "k": "Therizinosauridae",
+   "v": "テリジノサウルス科"
+  },
+  {
+   "k": "Theropoda",
+   "v": "獣脚亜目"
+  },
+  {
+   "k": "Thescelosauridae",
+   "v": "テスケロサウルス科"
+  },
+  {
+   "k": "Thrinaxodontidae",
+   "v": "トリナクソドン科"
+  },
+  {
+   "k": "Thylacinidae",
+   "v": "フクロオオカミ科"
+  },
+  {
+   "k": "Thylacoleonidae",
+   "v": "フクロライオン科"
+  },
+  {
+   "k": "Thylacosmilidae",
+   "v": "ティラコスミルス科"
+  },
+  {
+   "k": "Toxodontidae",
+   "v": "トクソドン科"
+  },
+  {
+   "k": "Toxotidae",
+   "v": "テッポウウオ科"
+  },
+  {
+   "k": "Triadobatrachidae",
+   "v": "トリアドバトラクス科"
+  },
+  {
+   "k": "Tribrachididae",
+   "v": "トリブラキディウム科"
+  },
+  {
+   "k": "Trichechidae",
+   "v": "マナティー科"
+  },
+  {
+   "k": "Trichomonadidae",
+   "v": "トリコモナス科"
+  },
+  {
+   "k": "Trilophosauridae",
+   "v": "トリロフォサウルス科"
+  },
+  {
+   "k": "Tritylodontidae",
+   "v": "トリティロドン科"
+  },
+  {
+   "k": "Trochilidae",
+   "v": "ハチドリ科"
+  },
+  {
+   "k": "Trombiculidae",
+   "v": "ツツガムシ科"
+  },
+  {
+   "k": "Trypanosomatidae",
+   "v": "トリパノソーマ科"
+  },
+  {
+   "k": "Tyrannosauridae",
+   "v": "ティラノサウルス科"
+  },
+  {
+   "k": "Uintatheriidae",
+   "v": "ウインタテリウム科"
+  },
+  {
+   "k": "Ursidae",
+   "v": "クマ科"
+  },
+  {
+   "k": "Varanidae",
+   "v": "オオトカゲ科"
+  },
+  {
+   "k": "Varanopidae",
+   "v": "ヴァラノプス科"
+  },
+  {
+   "k": "Vertebrata",
+   "v": "脊椎動物亜門"
+  },
+  {
+   "k": "Vetigastropoda",
+   "v": "古腹足亜綱"
+  },
+  {
+   "k": "Vetulicolidae",
+   "v": "ベトゥリコラ科"
+  },
+  {
+   "k": "Viperidae",
+   "v": "クサリヘビ科"
+  },
+  {
+   "k": "Weigeltisauridae",
+   "v": "ウェイゲルティサウルス科"
+  },
+  {
+   "k": "Wiwaxiidae",
+   "v": "ウィワクシア科"
+  },
+  {
+   "k": "Wukongopteridae",
+   "v": "ウコンプテルス科"
+  },
+  {
+   "k": "Xenacanthidae",
+   "v": "クセナカントゥス科"
+  },
+  {
+   "k": "Xenarthra",
+   "v": "異節上目"
+  },
+  {
+   "k": "Zanclidae",
+   "v": "ツノダシ科"
+  },
+  {
+   "k": "Coelurosauria",
+   "v": "コエルロサウルス類"
+  },
+  {
+   "k": "Tetanurae",
+   "v": "テタヌラ類"
+  },
+  {
+   "k": "Neotheropoda",
+   "v": "新獣脚類"
+  },
+  {
+   "k": "Eupelycosauria",
+   "v": "真盤竜類"
+  },
+  {
+   "k": "Ornithodira",
+   "v": "鳥頸類"
+  },
+  {
+   "k": "Loricata",
+   "v": "ロリカタ類"
+  },
+  {
+   "k": "Neodiapsida",
+   "v": "新双弓類"
+  },
+  {
+   "k": "Paraves",
+   "v": "近鳥類"
+  },
+  {
+   "k": "Maniraptora",
+   "v": "マニラプトル類"
+  },
+  {
+   "k": "Maniraptoriformes",
+   "v": "マニラプトル形類"
+  },
+  {
+   "k": "Mesoeucrocodylia",
+   "v": "中正鰐類"
+  },
+  {
+   "k": "Crocodyliformes",
+   "v": "ワニ形類"
+  },
+  {
+   "k": "Eureptilia",
+   "v": "真爬虫類"
+  },
+  {
+   "k": "Sauria",
+   "v": "竜弓類冠群"
+  },
+  {
+   "k": "Probainognathia",
+   "v": "プロバイノグナトゥス類"
+  },
+  {
+   "k": "Eosauropterygia",
+   "v": "始鰭竜類"
   }
  ]
 }

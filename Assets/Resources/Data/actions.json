@@ -6,7 +6,6 @@
       "description": "Squirts a cloud of ink and jets off: one more move this turn, and its tile stays blacked out until the end of the next turn (nobody sees into it or attacks it).",
       "ability": "ink_cloud",
       "target": "self",
-      "cooldown": 4,
       "fx": "ink"
     },
     {
@@ -15,7 +14,6 @@
       "description": "Sends a strong discharge through the water around it: every foreign animal on its tile and the tiles next to it in its layer loses a sixth of its HP and is stunned (no actions next turn). It never kills.",
       "ability": "electric_shock",
       "target": "area",
-      "cooldown": 3,
       "fx": "electric"
     },
     {
@@ -24,7 +22,6 @@
       "description": "Sprays a burning chemical at an animal next to it: it loses a tenth of its HP and its next turn. It never kills.",
       "ability": "chemical_spray",
       "target": "foe",
-      "cooldown": 2,
       "fx": "spray"
     },
     {
@@ -38,7 +35,6 @@
         "Archaeocete whale"
       ],
       "target": "foe",
-      "cooldown": 3,
       "fx": "splash"
     },
     {
@@ -55,51 +51,7 @@
         "Hippopotamid"
       ],
       "target": "area",
-      "cooldown": 3,
       "fx": "roar"
-    },
-    {
-      "id": "light_burst",
-      "name": "Light burst",
-      "description": "Lights up in a blinding burst of bioluminescence: foreign animals next to it are startled, dealing 30% less damage until the end of the next turn.",
-      "groups": [
-        "Dinoflagellate",
-        "Siphonophore",
-        "Vampyropod",
-        "Jellyfish"
-      ],
-      "species": [
-        "photinus_carolinus"
-      ],
-      "target": "area",
-      "cooldown": 3,
-      "fx": "light"
-    },
-    {
-      "id": "puff_up",
-      "name": "Puff up",
-      "description": "Gulps air and swells to twice its size: until the end of the next turn it takes 40% less damage and can't be swallowed whole.",
-      "groups": [
-        "True toad",
-        "Horned frog",
-        "Spadefoot toad"
-      ],
-      "target": "self",
-      "cooldown": 2,
-      "fx": "puff"
-    },
-    {
-      "id": "play_dead",
-      "name": "Play dead",
-      "description": "Drops on its back and lies still: until the end of the next turn predators lose interest and don't attack it. It ends its turn.",
-      "groups": [
-        "Beetle",
-        "Early beetle",
-        "Harvestman"
-      ],
-      "target": "self",
-      "cooldown": 3,
-      "fx": "feign"
     },
     {
       "id": "alarm_call",
@@ -107,7 +59,6 @@
       "description": "Calls the alarm: its side's animals within 2 tiles can't be ambushed and take 15% less damage until the end of the next turn.",
       "ability": "vigilance",
       "target": "area",
-      "cooldown": 3,
       "fx": "alarm"
     },
     {
@@ -119,35 +70,7 @@
         "Crocodyliform"
       ],
       "target": "attack",
-      "cooldown": 3,
       "fx": "roll"
-    },
-    {
-      "id": "active_camouflage",
-      "name": "Change colour",
-      "description": "Changes colour to match its surroundings and vanishes: until the end of the next turn nothing can attack it or pick it out, until it moves or attacks. A sonar ping finds it.",
-      "groups": [
-        "Octopus",
-        "Chameleon"
-      ],
-      "target": "self",
-      "cooldown": 4,
-      "fx": "camo",
-      "species": []
-    },
-    {
-      "id": "sonar_ping",
-      "name": "Sonar ping",
-      "description": "Sends out a burst of clicks: it sees 2 tiles further this turn, and camouflaged animals within 3 tiles are found.",
-      "groups": [
-        "Bat",
-        "Toothed whale",
-        "Oceanic dolphin"
-      ],
-      "target": "self",
-      "cooldown": 2,
-      "fx": "sonar",
-      "species": []
     },
     {
       "id": "stampede",
@@ -162,7 +85,6 @@
       ],
       "target": "line",
       "range": 2,
-      "cooldown": 3,
       "fx": "stampede",
       "species": []
     },
@@ -178,7 +100,6 @@
       ],
       "target": "area",
       "attack": true,
-      "cooldown": 3,
       "fx": "sweep",
       "species": []
     },
@@ -191,7 +112,6 @@
         "Hyena"
       ],
       "target": "self",
-      "cooldown": 3,
       "fx": "howl",
       "species": []
     },
@@ -206,7 +126,6 @@
       "target": "reach",
       "range": 2,
       "attack": true,
-      "cooldown": 3,
       "fx": "stoop",
       "species": []
     },
@@ -219,7 +138,6 @@
       ],
       "target": "foe",
       "attack": true,
-      "cooldown": 2,
       "fx": "lunge",
       "species": []
     },
@@ -233,7 +151,6 @@
       ],
       "target": "line",
       "range": 2,
-      "cooldown": 3,
       "fx": "leap",
       "species": []
     },
@@ -250,20 +167,7 @@
       ],
       "target": "foe",
       "attack": true,
-      "cooldown": 2,
       "fx": "kick"
-    },
-    {
-      "id": "reflex_bleed",
-      "name": "Reflex bleeding",
-      "description": "Oozes bitter, toxic blood from its knees: the next animal to attack it before the end of the next turn is poisoned.",
-      "species": [
-        "seven_spot_ladybird"
-      ],
-      "target": "self",
-      "cooldown": 2,
-      "fx": "bleed",
-      "groups": []
     },
     {
       "id": "ballooning",
@@ -274,7 +178,6 @@
       ],
       "target": "line",
       "range": 3,
-      "cooldown": 3,
       "fx": "silk",
       "species": []
     },
@@ -286,7 +189,6 @@
         "arachnocampa_luminosa"
       ],
       "target": "area",
-      "cooldown": 2,
       "fx": "lure",
       "groups": []
     },
@@ -300,19 +202,17 @@
         "Bovid"
       ],
       "target": "self",
-      "cooldown": 3,
       "fx": "mud",
       "species": []
     },
     {
       "id": "heat_ball",
       "name": "Heat ball",
-      "description": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
+      "description": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
       "groups": [
         "Bee"
       ],
       "target": "foe",
-      "cooldown": 3,
       "fx": "heat",
       "species": []
     },
@@ -324,20 +224,18 @@
         "Termite"
       ],
       "target": "foe",
-      "cooldown": 2,
       "fx": "glue",
       "species": []
     },
     {
       "id": "venom_spit",
       "name": "Spit venom",
-      "description": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
+      "description": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
       "species": [
         "naja_nigricollis"
       ],
       "target": "reach",
       "range": 2,
-      "cooldown": 3,
       "fx": "venom",
       "groups": []
     },
@@ -349,7 +247,6 @@
         "alpheus_heterochaelis"
       ],
       "target": "foe",
-      "cooldown": 2,
       "fx": "snap",
       "groups": []
     },
@@ -362,32 +259,7 @@
       ],
       "target": "reach",
       "range": 2,
-      "cooldown": 2,
       "fx": "jet",
-      "groups": []
-    },
-    {
-      "id": "slime_cloud",
-      "name": "Slime cloud",
-      "description": "Pours out a cloud of slime: until the end of the next turn whatever attacks it chokes and loses its next turn, and it can't be swallowed.",
-      "species": [
-        "myxine_glutinosa"
-      ],
-      "target": "self",
-      "cooldown": 3,
-      "fx": "slime",
-      "groups": []
-    },
-    {
-      "id": "blood_squirt",
-      "name": "Blood squirt",
-      "description": "Ready to squirt foul blood from its eyes: the next animal to attack it before the end of the next turn is poisoned and loses its next turn.",
-      "species": [
-        "phrynosoma_cornutum"
-      ],
-      "target": "self",
-      "cooldown": 3,
-      "fx": "bleed",
       "groups": []
     },
     {
@@ -398,7 +270,6 @@
         "brachinus_crepitans"
       ],
       "target": "foe",
-      "cooldown": 2,
       "fx": "boil",
       "groups": []
     },
@@ -411,7 +282,6 @@
       ],
       "target": "foe",
       "attack": true,
-      "cooldown": 3,
       "fx": "bubbles",
       "groups": []
     }

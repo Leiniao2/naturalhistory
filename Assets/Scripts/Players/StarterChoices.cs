@@ -10,25 +10,20 @@ namespace NaturalHistory.Players
 {
     // The animals a new game can start with, three per player (repeats allowed), picked on the New
     // Game screen. In the Ediacaran they are the three founding protists (TerritoryManager.Starters).
-    // From the Cambrian on, the options are the playable animals that first appear in the starting
-    // period and are as near the root of the evolution tree as the period allows: none of their
-    // ancestors that also first appears in it could be played. Similar animals (the same group,
-    // such as the Cretaceous theropods) are offered once, as the one from the player's realm
-    // (species_regions.json) if there is one, otherwise the one with the most of the tree still
-    // ahead of it. Of those, at most MaxOptions are offered: first the ones that can feed
-    // themselves off their habitat (SelfSufficient: grazers, filter feeders, detritivores,
-    // omnivores; not hunters, scavengers or parasites, which need other animals near them) that
-    // branch on into others, then hunters that do, then dead ends; each lot those with the most of
-    // the tree ahead of them first, the ones nearest the base of their branch.
+    // From the Cambrian on, the options are the playable animals alive in the starting period that
+    // can feed themselves off their habitat (SelfSufficient: grazers, filter feeders, detritivores,
+    // omnivores; not hunters, scavengers or parasites, which need other animals near them), as near
+    // the base of the evolution tree as the period allows (Depth: how many of their ancestors alive
+    // in the period could be played instead). Similar animals (the same group, such as the
+    // Cretaceous sauropods) are offered once, as the one from the player's realm
+    // (species_regions.json) if there is one, otherwise the one nearest the base. Up to MaxOptions
+    // are offered, the nearest the base first; among those, the ones new in the period, then those
+    // that branch on into others, then the most of the tree ahead. A period with fewer groups than
+    // that is filled up with more of the same groups, again the nearest the base first.
     public static class StarterChoices
     {
         public const int Count = 3;
-        public const int MaxOptions = 6;
-
-        // The order the options come in: those that live off their habitat and branch on into
-        // others, then other animals that branch on (hunters), then dead ends
-        private static int Tier(SpeciesDefinition d) =>
-            !EvolutionData.From(d.id).Any() ? (SelfSufficient(d) ? 2 : 3) : SelfSufficient(d) ? 0 : 1;
+        public const int MaxOptions = 10;
 
         // Lives off its habitat alone (FoodWeb.SourceOf: foragers, and omnivores that can)
         public static bool SelfSufficient(SpeciesDefinition d) =>
@@ -40,13 +35,24 @@ namespace NaturalHistory.Players
         {
             if (age <= GeologicalAge.Ediacaran)
                 return Territory.TerritoryManager.Starters.Select(GameDataLoader.GetSpecies).Where(d => d != null).ToList();
-            return Roots(age)
-                .GroupBy(d => d.group)
-                .Select(g => g.OrderByDescending(d => FromRealm(d, faction)).ThenByDescending(SelfSufficient).ThenByDescending(Weight).First())
-                .OrderBy(Tier).ThenByDescending(Weight).ThenBy(d => d.commonName)
+            var candidates = Candidates(age);
+            var options = Ranked(candidates
+                    .GroupBy(d => d.group)
+                    .Select(g => g.OrderByDescending(d => FromRealm(d, faction)).ThenBy(d => Depth(d, age)).First()), age)
                 .Take(MaxOptions)
                 .ToList();
+            if (options.Count < MaxOptions)
+                options.AddRange(Ranked(candidates.Except(options), age).Take(MaxOptions - options.Count));
+            return options;
         }
+
+        // Nearest the base of the tree first; then new in the period, branching on, most of the tree ahead
+        private static IEnumerable<SpeciesDefinition> Ranked(IEnumerable<SpeciesDefinition> species, GeologicalAge age) =>
+            species.OrderBy(d => Depth(d, age))
+                   .ThenByDescending(d => FirstAge(d) == age)
+                   .ThenByDescending(d => EvolutionData.From(d.id).Any())
+                   .ThenByDescending(Weight)
+                   .ThenBy(d => d.commonName);
 
         // What the screen suggests: the first three options
         public static List<string> Defaults(GeologicalAge age, string faction)
@@ -81,7 +87,7 @@ namespace NaturalHistory.Players
             if (chosen == null || chosen.Count == 0) return null;
             var allowed = age <= GeologicalAge.Ediacaran
                 ? new HashSet<string>(Territory.TerritoryManager.Starters)
-                : new HashSet<string>(Roots(age).Select(d => d.id));
+                : new HashSet<string>(Candidates(age).Select(d => d.id));
             var ids = chosen.Where(allowed.Contains).Take(Count).ToList();
             return ids.Count > 0 ? ids : null;
         }
@@ -93,12 +99,13 @@ namespace NaturalHistory.Players
         // its direct branches counted again
         public static int Weight(SpeciesDefinition d) => DescendantsOf(d.id).Count + 3 * EvolutionData.From(d.id).Count();
 
-        // Every playable new animal of the period none of whose ancestors from the period is playable
-        private static readonly Dictionary<GeologicalAge, List<SpeciesDefinition>> roots = new();
-        private static List<SpeciesDefinition> Roots(GeologicalAge age)
+        // Every playable animal alive in the period that feeds itself off its habitat
+        private static readonly Dictionary<GeologicalAge, List<SpeciesDefinition>> candidates = new();
+        private static List<SpeciesDefinition> Candidates(GeologicalAge age)
         {
-            if (roots.TryGetValue(age, out var list)) return list;
-            roots[age] = list = GameDataLoader.Species.Where(d => Playable(d) && FirstAge(d) == age && !PlayableAncestorIn(d, age)).ToList();
+            if (candidates.TryGetValue(age, out var list)) return list;
+            candidates[age] = list = GameDataLoader.Species
+                .Where(d => Playable(d) && d.kingdom == "Animalia" && AliveIn(d, age) && SelfSufficient(d)).ToList();
             return list;
         }
 
@@ -108,13 +115,19 @@ namespace NaturalHistory.Players
         private static GeologicalAge? FirstAge(SpeciesDefinition d) =>
             Enum.TryParse(d.firstAge, true, out GeologicalAge a) ? a : null;
 
-        private static bool PlayableAncestorIn(SpeciesDefinition d, GeologicalAge age)
+        private static bool AliveIn(SpeciesDefinition d, GeologicalAge age) =>
+            !(FirstAge(d) is { } first && age < first) && !(Enum.TryParse(d.lastAge, true, out GeologicalAge last) && age > last);
+
+        // How far up the tree a species is in `age`: its ancestors alive in the period that could
+        // be played (0 = the base of its branch there)
+        private static int Depth(SpeciesDefinition d, GeologicalAge age)
         {
             static SpeciesDefinition Parent(string id) => EvolutionData.To(id).Select(l => GameDataLoader.GetSpecies(l.from)).FirstOrDefault(p => p != null);
+            int depth = 0;
             var seen = new HashSet<string> { d.id };
-            for (var p = Parent(d.id); p != null && FirstAge(p) == age && seen.Add(p.id); p = Parent(p.id)) // (guards against loops in the data)
-                if (Playable(p)) return true;
-            return false;
+            for (var p = Parent(d.id); p != null && AliveIn(p, age) && seen.Add(p.id); p = Parent(p.id)) // (guards against loops in the data)
+                if (Playable(p)) depth++;
+            return depth;
         }
 
         // Every species that descends from one in the evolution tree (EvolutionData links)

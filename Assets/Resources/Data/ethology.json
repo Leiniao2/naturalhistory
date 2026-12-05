@@ -194,8 +194,19 @@
         "starveResist": 0.2
       },
       "task": {
-        "kind": "fed",
-        "count": 6
+        "kind": "plants",
+        "count": 4,
+        "what": [
+          "Early land plant",
+          "Early vascular plant",
+          "Rhyniophyte",
+          "Zosterophyll",
+          "Moss",
+          "Liverwort",
+          "Lycopsid",
+          "Trimerophyte"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -281,8 +292,12 @@
         "killEp": 0.25
       },
       "task": {
-        "kind": "kill",
-        "count": 2
+        "kind": "use",
+        "count": 3,
+        "what": [
+          "howl"
+        ],
+        "or": "kill"
       }
     },
     {
@@ -304,8 +319,12 @@
         "starveResist": 0.15
       },
       "task": {
-        "kind": "fed",
-        "count": 12
+        "kind": "plants",
+        "count": 7,
+        "what": [
+          "Flowering plant"
+        ],
+        "or": "fed"
       }
     },
     {
@@ -325,8 +344,13 @@
         "starveResist": 0.2
       },
       "task": {
-        "kind": "forest",
-        "count": 7
+        "kind": "plants",
+        "count": 7,
+        "what": [
+          "Flowering plant",
+          "Palm"
+        ],
+        "or": "forest"
       }
     },
     {
@@ -368,8 +392,12 @@
         "income": 1
       },
       "task": {
-        "kind": "build",
-        "count": 1
+        "kind": "plants",
+        "count": 7,
+        "what": [
+          "Fungus"
+        ],
+        "or": "build"
       }
     },
     {
@@ -389,8 +417,13 @@
         "starveResist": 0.25
       },
       "task": {
-        "kind": "plains",
-        "count": 9
+        "kind": "plants",
+        "count": 8,
+        "what": [
+          "Grass",
+          "Sedge"
+        ],
+        "or": "plains"
       }
     },
     {
@@ -511,8 +544,13 @@
         "swallowImmune": true
       },
       "task": {
-        "kind": "defend",
-        "count": 1
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "exoskeleton",
+          "dermal_armour"
+        ],
+        "or": "defend"
       }
     },
     {
@@ -574,8 +612,12 @@
         "ambushImmune": true
       },
       "task": {
-        "kind": "escape",
-        "count": 1
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "giant_axons"
+        ],
+        "or": "escape"
       }
     },
     {
@@ -659,8 +701,12 @@
         "counterBoost": 0.15
       },
       "task": {
-        "kind": "attack",
-        "count": 5
+        "kind": "use",
+        "count": 3,
+        "what": [
+          "alarm_call"
+        ],
+        "or": "attack"
       }
     },
     {
@@ -1561,8 +1607,12 @@
         "guard": 0.1
       },
       "task": {
-        "kind": "action",
-        "count": 2
+        "kind": "use",
+        "count": 1,
+        "what": [
+          "threat_display"
+        ],
+        "or": "action"
       }
     },
     {
@@ -1708,8 +1758,13 @@
         "attack": 1
       },
       "task": {
-        "kind": "rival",
-        "count": 2
+        "kind": "use",
+        "count": 2,
+        "what": [
+          "kick",
+          "threat_display"
+        ],
+        "or": "rival"
       }
     },
     {
@@ -1750,8 +1805,12 @@
         "attack": 1
       },
       "task": {
-        "kind": "rival",
-        "count": 3
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "horns"
+        ],
+        "or": "rival"
       }
     },
     {
@@ -1855,8 +1914,12 @@
         "attack": 1
       },
       "task": {
-        "kind": "rival",
-        "count": 4
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "horns"
+        ],
+        "or": "rival"
       }
     },
     {
@@ -1973,8 +2036,13 @@
         "breedDiscount": 0.15
       },
       "task": {
-        "kind": "reproduce",
-        "count": 1
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "chromatophores",
+          "structural_colour"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -1994,8 +2062,12 @@
         "breedDiscount": 0.15
       },
       "task": {
-        "kind": "reproduce",
-        "count": 2
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "bioluminescence"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -2015,8 +2087,13 @@
         "breedDiscount": 0.1
       },
       "task": {
-        "kind": "reproduce",
-        "count": 2
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "chitin_cuticle",
+          "exoskeleton"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -2078,8 +2155,13 @@
         "friendGuard": 0.1
       },
       "task": {
-        "kind": "together",
-        "count": 10
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "larynx",
+          "syrinx"
+        ],
+        "or": "together"
       }
     },
     {
@@ -2120,8 +2202,12 @@
         "friendGuard": 0.1
       },
       "task": {
-        "kind": "together",
-        "count": 8
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "electric_organs"
+        ],
+        "or": "together"
       }
     },
     {
@@ -2163,8 +2249,13 @@
         "breedDiscount": 0.1
       },
       "task": {
-        "kind": "reproduce",
-        "count": 4
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "syrinx",
+          "larynx"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -2248,8 +2339,13 @@
         "vision": 1
       },
       "task": {
-        "kind": "together",
-        "count": 11
+        "kind": "use",
+        "count": 4,
+        "what": [
+          "threat_display",
+          "stampede"
+        ],
+        "or": "together"
       }
     },
     {
@@ -2269,8 +2365,14 @@
         "breedDiscount": 0.15
       },
       "task": {
-        "kind": "reproduce",
-        "count": 4
+        "kind": "use",
+        "count": 4,
+        "what": [
+          "bubble_net",
+          "lunge_feed",
+          "tail_slap"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -2409,8 +2511,12 @@
         "starveResist": 0.1
       },
       "task": {
-        "kind": "move_water",
-        "count": 6
+        "kind": "place",
+        "count": 3,
+        "what": [
+          "River"
+        ],
+        "or": "move_water"
       }
     },
     {
@@ -2474,8 +2580,13 @@
         "vision": 1
       },
       "task": {
-        "kind": "explore",
-        "count": 8
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "compound_eyes",
+          "camera_eyes"
+        ],
+        "or": "explore"
       }
     },
     {
@@ -2537,8 +2648,17 @@
         "vision": 1
       },
       "task": {
-        "kind": "explore",
-        "count": 9
+        "kind": "place",
+        "count": 5,
+        "what": [
+          "Mountain",
+          "Mesa",
+          "Canyon",
+          "Karst",
+          "Danxia",
+          "WhiteCliffs"
+        ],
+        "or": "explore"
       }
     },
     {
@@ -2558,8 +2678,12 @@
         "breedDiscount": 0.2
       },
       "task": {
-        "kind": "home",
-        "count": 12
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "River"
+        ],
+        "or": "home"
       }
     },
     {
@@ -2663,8 +2787,12 @@
         "disasterResist": 0.2
       },
       "task": {
-        "kind": "shore",
-        "count": 4
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "Coast"
+        ],
+        "or": "shore"
       }
     },
     {
@@ -2684,8 +2812,12 @@
         "moves": 1
       },
       "task": {
-        "kind": "plains",
-        "count": 9
+        "kind": "use",
+        "count": 3,
+        "what": [
+          "stampede"
+        ],
+        "or": "plains"
       }
     },
     {
@@ -2932,8 +3064,13 @@
         "breedCooldown": 1
       },
       "task": {
-        "kind": "reproduce",
-        "count": 3
+        "kind": "place",
+        "count": 8,
+        "what": [
+          "Volcano",
+          "Geothermal"
+        ],
+        "or": "reproduce"
       }
     },
     {
@@ -2974,8 +3111,14 @@
         "breedDiscount": 0.15
       },
       "task": {
-        "kind": "build",
-        "count": 2
+        "kind": "plants",
+        "count": 8,
+        "what": [
+          "Grass",
+          "Sedge",
+          "Palm"
+        ],
+        "or": "build"
       }
     },
     {
@@ -3123,8 +3266,12 @@
         "income": 1
       },
       "task": {
-        "kind": "build",
-        "count": 1
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "River"
+        ],
+        "or": "build"
       }
     },
     {
@@ -3156,8 +3303,12 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "live",
-        "count": 6
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "moulting_hormone"
+        ],
+        "or": "live"
       }
     },
     {
@@ -3282,8 +3433,12 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "live",
-        "count": 12
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "keratin_scales"
+        ],
+        "or": "live"
       }
     },
     {
@@ -3304,8 +3459,12 @@
         "poisonResist": 0.1
       },
       "task": {
-        "kind": "fresh",
-        "count": 6
+        "kind": "use",
+        "count": 2,
+        "what": [
+          "wallow"
+        ],
+        "or": "fresh"
       }
     },
     {
@@ -3367,8 +3526,12 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "rest",
-        "count": 5
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "feathers"
+        ],
+        "or": "rest"
       }
     },
     {
@@ -3410,8 +3573,12 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "together",
-        "count": 7
+        "kind": "place",
+        "count": 5,
+        "what": [
+          "Reef"
+        ],
+        "or": "together"
       }
     },
     {
@@ -3452,8 +3619,14 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "fresh",
-        "count": 7
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "River",
+          "FreshWater",
+          "Oasis"
+        ],
+        "or": "fresh"
       }
     },
     {
@@ -3536,8 +3709,12 @@
         "poisonResist": 0.35
       },
       "task": {
-        "kind": "poison",
-        "count": 3
+        "kind": "plants",
+        "count": 8,
+        "what": [
+          "Flowering plant"
+        ],
+        "or": "poison"
       }
     },
     {
@@ -3590,8 +3767,13 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "rest",
-        "count": 2
+        "kind": "place",
+        "count": 3,
+        "what": [
+          "Reef",
+          "Cave"
+        ],
+        "or": "rest"
       }
     },
     {
@@ -3674,8 +3856,16 @@
         "guard": 0.1
       },
       "task": {
-        "kind": "rest",
-        "count": 4
+        "kind": "place",
+        "count": 5,
+        "what": [
+          "Cave",
+          "Karst",
+          "BroadleafForest",
+          "ConiferForest",
+          "Jungle"
+        ],
+        "or": "rest"
       }
     },
     {
@@ -3779,8 +3969,13 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "rest",
-        "count": 6
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "Cave",
+          "Karst"
+        ],
+        "or": "rest"
       }
     },
     {
@@ -3821,8 +4016,14 @@
         "starveResist": 0.3
       },
       "task": {
-        "kind": "cold",
-        "count": 6
+        "kind": "place",
+        "count": 7,
+        "what": [
+          "Cave",
+          "Mountain",
+          "Hill"
+        ],
+        "or": "cold"
       }
     },
     {
@@ -3842,8 +4043,13 @@
         "heal": 0.05
       },
       "task": {
-        "kind": "build",
-        "count": 2
+        "kind": "plants",
+        "count": 8,
+        "what": [
+          "Flowering plant",
+          "Palm"
+        ],
+        "or": "build"
       }
     },
     {
@@ -3863,8 +4069,12 @@
         "fieldHeal": 0.05
       },
       "task": {
-        "kind": "move",
-        "count": 24
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "feathered_wings"
+        ],
+        "or": "move"
       }
     },
     {

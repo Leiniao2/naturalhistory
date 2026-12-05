@@ -2945,8 +2945,8 @@
    "v": "Propage des maladies"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, losing a tenth of its HP each turn for 3 turns.",
-   "v": "Porte des germes dans sa morsure : un groupe touché est infecté et perd un dixième de ses PV par tour pendant 3 tours."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
+   "v": "Porte des germes dans sa morsure : un groupe touché est infecté, ce qui agit comme un poison : il perd un cinquième de ses PV par tour pendant 2 tours."
   },
   {
    "k": "Dormancy",
@@ -3029,8 +3029,8 @@
    "v": "Cellules urticantes"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target for a turn, and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "Couvert de cellules urticantes : ses attaques empoisonnent la cible pendant un tour, et quiconque l'attaque est piqué en retour à hauteur d'un quart des dégâts infligés."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "Couvert de cellules urticantes : ses attaques empoisonnent la cible (un cinquième de ses PV par tour pendant 2 tours), et quiconque l'attaque est piqué en retour à hauteur d'un quart des dégâts infligés."
   },
   {
    "k": "Poisonous",
@@ -15254,7 +15254,7 @@
   },
   {
    "k": "Playing Dead",
-   "v": "Faire le mort"
+   "v": "Thanatose"
   },
   {
    "k": "Plesiadapiform",
@@ -19734,7 +19734,7 @@
   },
   {
    "k": "hydrothermal vents",
-   "v": "sources hydrothermales"
+   "v": "des sources hydrothermales"
   },
   {
    "k": "no known descendants",
@@ -26709,8 +26709,8 @@
    "v": "Boule de chaleur"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it loses an eighth of its HP a turn for 2 turns.",
-   "v": "L'essaim forme une boule autour d'un animal voisin et vrombit jusqu'à le cuire : il perd un huitième de ses PV par tour pendant 2 tours."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
+   "v": "L'essaim forme une boule autour d'un animal voisin et bourdonne jusqu'à le cuire : il est empoisonné et perd un cinquième de ses PV par tour pendant 2 tours."
   },
   {
    "k": "Glue squirt",
@@ -26725,8 +26725,8 @@
    "v": "Cracher du venin"
   },
   {
-   "k": "Spits venom into the eyes of an animal up to 2 tiles off: blinded, it loses its next turn and deals 30% less damage until the end of the next turn. It never kills.",
-   "v": "Crache du venin dans les yeux d'un animal jusqu'à 2 cases : aveuglé, il perd son prochain tour et inflige 30 % de dégâts en moins jusqu'à la fin du tour suivant. Ne tue jamais."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
+   "v": "Crache du venin sur un animal jusqu'à 2 cases : il est empoisonné et perd un cinquième de ses PV par tour pendant 2 tours."
   },
   {
    "k": "Cavitation snap",
@@ -27201,8 +27201,8 @@
    "v": "{0} réapparaît (−{1} EP)"
   },
   {
-   "k": "{0} animals that first appear in the {1}, at the base of their branches of the tree, those that can live off their habitat alone first. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
-   "v": "{0} animaux apparus au {1}, à la base de leurs branches de l'arbre, d'abord ceux qui peuvent vivre de leur seul habitat. Les animaux semblables ne sont proposés qu'une fois, sous la forme de celui de votre royaume s'il y en a un. Un même animal peut occuper plusieurs emplacements."
+   "k": "{0} animals alive in the {1} that can live off their habitat alone, as near the base of the tree as possible. Similar animals are shown once, as the one from your realm if there is one. The same animal can fill more than one slot.",
+   "v": "{0} animaux vivant au {1} qui peuvent vivre de leur seul habitat, aussi près que possible de la base de l'arbre. Les animaux semblables ne sont proposés qu'une fois, sous la forme de celui de votre royaume s'il y en a un. Un même animal peut occuper plusieurs emplacements."
   },
   {
    "k": "You once had it, and all your groups of it are gone.",
@@ -27667,6 +27667,2786 @@
   {
    "k": "Loaded \"{0}\"",
    "v": "« {0} » chargé"
+  },
+  {
+   "k": "Cooksonia barrandei",
+   "v": "Cooksonia barrandei"
+  },
+  {
+   "k": "Hedeia",
+   "v": "Hedeia"
+  },
+  {
+   "k": "Sciadophyton",
+   "v": "Sciadophyton"
+  },
+  {
+   "k": "Kidstonophyton",
+   "v": "Kidstonophyton"
+  },
+  {
+   "k": "Remyophyton",
+   "v": "Remyophyton"
+  },
+  {
+   "k": "Huvenia",
+   "v": "Huvenia"
+  },
+  {
+   "k": "Stockmansella",
+   "v": "Stockmansella"
+  },
+  {
+   "k": "Hicklingia",
+   "v": "Hicklingia"
+  },
+  {
+   "k": "Dawsonites",
+   "v": "Dawsonites"
+  },
+  {
+   "k": "Eophyllophyton",
+   "v": "Eophyllophyton"
+  },
+  {
+   "k": "Serrulacaulis",
+   "v": "Serrulacaulis"
+  },
+  {
+   "k": "Discalis",
+   "v": "Discalis"
+  },
+  {
+   "k": "Adoketophyton",
+   "v": "Adoketophyton"
+  },
+  {
+   "k": "Haskinsia",
+   "v": "Haskinsia"
+  },
+  {
+   "k": "Colpodexylon",
+   "v": "Colpodexylon"
+  },
+  {
+   "k": "Duisbergia",
+   "v": "Duisbergia"
+  },
+  {
+   "k": "Barinophyton",
+   "v": "Barinophyton"
+  },
+  {
+   "k": "Iridopteris",
+   "v": "Iridopteris"
+  },
+  {
+   "k": "Longostachys",
+   "v": "Longostachys"
+  },
+  {
+   "k": "Noeggerathia",
+   "v": "Noeggerathia"
+  },
+  {
+   "k": "Selaginellites",
+   "v": "Selaginellites"
+  },
+  {
+   "k": "Sphenopteridium",
+   "v": "Sphenopteridium"
+  },
+  {
+   "k": "Rhacopteris",
+   "v": "Rhacopteris"
+  },
+  {
+   "k": "Tedelea",
+   "v": "Tedelea"
+  },
+  {
+   "k": "Biological soil crust",
+   "v": "Croûte biologique du sol"
+  },
+  {
+   "k": "Early sporangium plant",
+   "v": "Plante à sporanges primitive"
+  },
+  {
+   "k": "Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together.",
+   "v": "Peaux sombres et friables de cyanobactéries, d'algues et de champignons qui tenaient ensemble les premiers sols."
+  },
+  {
+   "k": "Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores.",
+   "v": "De minuscules capsules à spores de l'Ordovicien d'Oman : les plus anciens fragments connus des plantes terrestres elles-mêmes, et pas seulement de leurs spores."
+  },
+  {
+   "k": "The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia.",
+   "v": "La plus ancienne Cooksonia connue, dans des roches de Bohême vieilles de 432 millions d'années."
+  },
+  {
+   "k": "Australian plant whose forked stems end in flat-topped clusters of spore sacs.",
+   "v": "Plante australienne dont les tiges fourchues se terminent par des bouquets aplatis de sporanges."
+  },
+  {
+   "k": "Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland.",
+   "v": "Petites coupes pédonculées : la génération sexuée des premières plantes, courante dans le Dévonien inférieur de Rhénanie."
+  },
+  {
+   "k": "Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup.",
+   "v": "Gamétophyte mâle de Rhynia, surmonté d'une coupe plate portant les spermatozoïdes."
+  },
+  {
+   "k": "Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh.",
+   "v": "Rhyniophyte délicate qui s'étendait par stolons dans le marais des sources chaudes de Rhynie."
+  },
+  {
+   "k": "Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks.",
+   "v": "Plante de Rhénanie semblable à Rhynia, dont les sporanges reposaient sur de courts pédicelles latéraux."
+  },
+  {
+   "k": "Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole.",
+   "v": "Rhyniophyte rampante des vasières belges dont les sporanges se détachaient entiers."
+  },
+  {
+   "k": "A bushy tuft of forked stems with sporangia on short stalks, from Scotland.",
+   "v": "Une touffe buissonnante de tiges fourchues portant des sporanges sur de courts pédicelles, d'Écosse."
+  },
+  {
+   "k": "Trimerophyte with drooping clusters of paired spore sacs.",
+   "v": "Trimérophyte aux grappes pendantes de sporanges appariés."
+  },
+  {
+   "k": "Among the first plants with true leaves: tiny forked fronds, from Yunnan.",
+   "v": "Parmi les premières plantes à vraies feuilles : de minuscules frondes fourchues, du Yunnan."
+  },
+  {
+   "k": "Zosterophyll with rows of tiny teeth along its stems, from New York.",
+   "v": "Zostérophylle aux tiges bordées de rangées de minuscules dents, de New York."
+  },
+  {
+   "k": "Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs.",
+   "v": "Zostérophylle épineuse du Dévonien inférieur du Yunnan aux sporanges pédonculés."
+  },
+  {
+   "k": "Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts.",
+   "v": "Zostérophylle du Yunnan dont les sporanges sont groupés en cônes de bractées en éventail."
+  },
+  {
+   "k": "Middle Devonian clubmoss with arrow-shaped leaves.",
+   "v": "Lycopode du Dévonien moyen aux feuilles en forme de flèche."
+  },
+  {
+   "k": "Clubmoss with three-forked leaves, from the Middle Devonian of New York.",
+   "v": "Lycopode aux feuilles trifurquées, du Dévonien moyen de New York."
+  },
+  {
+   "k": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves.",
+   "v": "Étrange plante non ramifiée du Dévonien moyen : un tronc trapu densément couvert de feuilles."
+  },
+  {
+   "k": "Strange zosterophyll relative with spore sacs in long double rows.",
+   "v": "Étrange parent des zostérophylles aux sporanges disposés en longues doubles rangées."
+  },
+  {
+   "k": "Small plant with whorls of branchlets, akin to Ibyka.",
+   "v": "Petite plante aux rameaux en verticilles, apparentée à Ibyka."
+  },
+  {
+   "k": "Middle Devonian scale tree of South China, several metres tall.",
+   "v": "Arbre à écailles du Dévonien moyen du sud de la Chine, haut de plusieurs mètres."
+  },
+  {
+   "k": "Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales.",
+   "v": "Plante énigmatique aux frondes de fougère à larges folioles et aux cônes d'écailles portant des spores."
+  },
+  {
+   "k": "Fossil spikemoss whose spores already came in big and small kinds.",
+   "v": "Sélaginelle fossile dont les spores étaient déjà de deux sortes, grandes et petites."
+  },
+  {
+   "k": "Early Carboniferous seed fern with finely divided fronds.",
+   "v": "Fougère à graines du Carbonifère inférieur aux frondes finement découpées."
+  },
+  {
+   "k": "Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets.",
+   "v": "Feuillage de fougère des hautes terres du Carbonifère inférieur, aux folioles en éventail."
+  },
+  {
+   "k": "Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets.",
+   "v": "Fougère basse du sol des marais houillers, aux amas de sporanges sous ses folioles."
+  },
+  {
+   "k": "All species",
+   "v": "Toutes les espèces"
+  },
+  {
+   "k": "All species: {0}",
+   "v": "Toutes les espèces : {0}"
+  },
+  {
+   "k": "Search species or groups…",
+   "v": "Chercher une espèce ou un groupe…"
+  },
+  {
+   "k": "Open the groups your species are in",
+   "v": "Ouvrir les groupes de vos espèces"
+  },
+  {
+   "k": "Close all",
+   "v": "Tout fermer"
+  },
+  {
+   "k": "Close every group but the kingdoms",
+   "v": "Fermer tous les groupes sauf les règnes"
+  },
+  {
+   "k": "Kingdom",
+   "v": "Règne"
+  },
+  {
+   "k": "Phylum",
+   "v": "Embranchement"
+  },
+  {
+   "k": "Class",
+   "v": "Classe"
+  },
+  {
+   "k": "Order",
+   "v": "Ordre"
+  },
+  {
+   "k": "{0} yours",
+   "v": "{0} à vous"
+  },
+  {
+   "k": "Nothing matches \"{0}\"",
+   "v": "Rien ne correspond à « {0} »"
+  },
+  {
+   "k": "Showing the first {0}: type more to narrow it down",
+   "v": "Les {0} premiers sont affichés : tapez plus pour affiner"
+  },
+  {
+   "k": "Acanthodii",
+   "v": "Acanthodiens"
+  },
+  {
+   "k": "Actiniaria",
+   "v": "Actinies"
+  },
+  {
+   "k": "Actinopterygii",
+   "v": "Actinoptérygiens"
+  },
+  {
+   "k": "Aetosauria",
+   "v": "Aétosaures"
+  },
+  {
+   "k": "Amblypygi",
+   "v": "Amblypyges"
+  },
+  {
+   "k": "Amphibia",
+   "v": "Amphibiens"
+  },
+  {
+   "k": "Anaspida",
+   "v": "Anaspides"
+  },
+  {
+   "k": "Animalia",
+   "v": "Animaux"
+  },
+  {
+   "k": "Annelida",
+   "v": "Annélides"
+  },
+  {
+   "k": "Anthozoa",
+   "v": "Anthozoaires"
+  },
+  {
+   "k": "Anura",
+   "v": "Anoures"
+  },
+  {
+   "k": "Arachnida",
+   "v": "Arachnides"
+  },
+  {
+   "k": "Araneae",
+   "v": "Araignées"
+  },
+  {
+   "k": "Archaeocyatha",
+   "v": "Archéocyathes"
+  },
+  {
+   "k": "Arthrodira",
+   "v": "Arthrodires"
+  },
+  {
+   "k": "Arthropoda",
+   "v": "Arthropodes"
+  },
+  {
+   "k": "Artiodactyla",
+   "v": "Artiodactyles"
+  },
+  {
+   "k": "Asteroidea",
+   "v": "Étoiles de mer"
+  },
+  {
+   "k": "Aves",
+   "v": "Oiseaux"
+  },
+  {
+   "k": "Belemnitida",
+   "v": "Bélemnites"
+  },
+  {
+   "k": "Bivalvia",
+   "v": "Bivalves"
+  },
+  {
+   "k": "Blastoidea",
+   "v": "Blastoïdes"
+  },
+  {
+   "k": "Brachiopoda",
+   "v": "Brachiopodes"
+  },
+  {
+   "k": "Bryozoa",
+   "v": "Bryozoaires"
+  },
+  {
+   "k": "Calcarea",
+   "v": "Éponges calcaires"
+  },
+  {
+   "k": "Carnivora",
+   "v": "Carnivores"
+  },
+  {
+   "k": "Cephalopoda",
+   "v": "Céphalopodes"
+  },
+  {
+   "k": "Cestoda",
+   "v": "Cestodes"
+  },
+  {
+   "k": "Chaetognatha",
+   "v": "Chaetognathes"
+  },
+  {
+   "k": "Chilopoda",
+   "v": "Chilopodes"
+  },
+  {
+   "k": "Chimaeriformes",
+   "v": "Chimères"
+  },
+  {
+   "k": "Chiroptera",
+   "v": "Chiroptères"
+  },
+  {
+   "k": "Choanoflagellatea",
+   "v": "Choanoflagellés"
+  },
+  {
+   "k": "Chondrichthyes",
+   "v": "Chondrichthyens"
+  },
+  {
+   "k": "Chordata",
+   "v": "Chordés"
+  },
+  {
+   "k": "Ciliophora",
+   "v": "Ciliés"
+  },
+  {
+   "k": "Clitellata",
+   "v": "Clitellates"
+  },
+  {
+   "k": "Clypeasteroida",
+   "v": "Dollars des sables"
+  },
+  {
+   "k": "Cnidaria",
+   "v": "Cnidaires"
+  },
+  {
+   "k": "Coelacanthiformes",
+   "v": "Cœlacanthes"
+  },
+  {
+   "k": "Coleoptera",
+   "v": "Coléoptères"
+  },
+  {
+   "k": "Collembola",
+   "v": "Collemboles"
+  },
+  {
+   "k": "Condylarthra",
+   "v": "Condylarthres"
+  },
+  {
+   "k": "Conodonta",
+   "v": "Conodontes"
+  },
+  {
+   "k": "Crinoidea",
+   "v": "Crinoïdes"
+  },
+  {
+   "k": "Crocodilia",
+   "v": "Crocodiliens"
+  },
+  {
+   "k": "Crocodylomorpha",
+   "v": "Crocodylomorphes"
+  },
+  {
+   "k": "Ctenophora",
+   "v": "Cténophores"
+  },
+  {
+   "k": "Cubozoa",
+   "v": "Cuboméduses"
+  },
+  {
+   "k": "Decapoda",
+   "v": "Décapodes"
+  },
+  {
+   "k": "Demospongiae",
+   "v": "Démosponges"
+  },
+  {
+   "k": "Dinoflagellata",
+   "v": "Dinoflagellés"
+  },
+  {
+   "k": "Dinornithiformes",
+   "v": "Moas"
+  },
+  {
+   "k": "Diplopoda",
+   "v": "Diplopodes"
+  },
+  {
+   "k": "Diptera",
+   "v": "Diptères"
+  },
+  {
+   "k": "Echinodermata",
+   "v": "Échinodermes"
+  },
+  {
+   "k": "Echinoidea",
+   "v": "Oursins"
+  },
+  {
+   "k": "Enteropneusta",
+   "v": "Entéropneustes"
+  },
+  {
+   "k": "Ephemeroptera",
+   "v": "Éphémères"
+  },
+  {
+   "k": "Euphausiacea",
+   "v": "Krill"
+  },
+  {
+   "k": "Eurypterida",
+   "v": "Euryptérides"
+  },
+  {
+   "k": "Foraminifera",
+   "v": "Foraminifères"
+  },
+  {
+   "k": "Gastropoda",
+   "v": "Gastéropodes"
+  },
+  {
+   "k": "Goniatitida",
+   "v": "Goniatites"
+  },
+  {
+   "k": "Graptoloidea",
+   "v": "Graptolites"
+  },
+  {
+   "k": "Hemichordata",
+   "v": "Hémichordés"
+  },
+  {
+   "k": "Hexactinellida",
+   "v": "Hexactinellides"
+  },
+  {
+   "k": "Hippuritida",
+   "v": "Rudistes"
+  },
+  {
+   "k": "Hydrozoa",
+   "v": "Hydrozoaires"
+  },
+  {
+   "k": "Hymenoptera",
+   "v": "Hyménoptères"
+  },
+  {
+   "k": "Ichthyosauria",
+   "v": "Ichthyosaures"
+  },
+  {
+   "k": "Insecta",
+   "v": "Insectes"
+  },
+  {
+   "k": "Ixodida",
+   "v": "Tiques"
+  },
+  {
+   "k": "Lagomorpha",
+   "v": "Lagomorphes"
+  },
+  {
+   "k": "Lepidoptera",
+   "v": "Lépidoptères"
+  },
+  {
+   "k": "Litopterna",
+   "v": "Litopternes"
+  },
+  {
+   "k": "Lobopodia",
+   "v": "Lobopodiens"
+  },
+  {
+   "k": "Malacostraca",
+   "v": "Malacostracés"
+  },
+  {
+   "k": "Mammalia",
+   "v": "Mammifères"
+  },
+  {
+   "k": "Mollusca",
+   "v": "Mollusques"
+  },
+  {
+   "k": "Monotremata",
+   "v": "Monotrèmes"
+  },
+  {
+   "k": "Multituberculata",
+   "v": "Multituberculés"
+  },
+  {
+   "k": "Myxini",
+   "v": "Myxines"
+  },
+  {
+   "k": "Myxiniformes",
+   "v": "Myxines"
+  },
+  {
+   "k": "Myxogastria",
+   "v": "Myxomycètes"
+  },
+  {
+   "k": "Neuroptera",
+   "v": "Névroptères"
+  },
+  {
+   "k": "Notoungulata",
+   "v": "Notongulés"
+  },
+  {
+   "k": "Octopoda",
+   "v": "Octopodes"
+  },
+  {
+   "k": "Onychophora",
+   "v": "Onychophores"
+  },
+  {
+   "k": "Ophiuroidea",
+   "v": "Ophiures"
+  },
+  {
+   "k": "Opiliones",
+   "v": "Opilions"
+  },
+  {
+   "k": "Ornithischia",
+   "v": "Ornithischiens"
+  },
+  {
+   "k": "Ostracoda",
+   "v": "Ostracodes"
+  },
+  {
+   "k": "Pantopoda",
+   "v": "Pycnogonides"
+  },
+  {
+   "k": "Passeriformes",
+   "v": "Passereaux"
+  },
+  {
+   "k": "Pelycosauria",
+   "v": "Pélycosaures"
+  },
+  {
+   "k": "Perissodactyla",
+   "v": "Périssodactyles"
+  },
+  {
+   "k": "Pholidota",
+   "v": "Pholidotes"
+  },
+  {
+   "k": "Phytosauria",
+   "v": "Phytosaures"
+  },
+  {
+   "k": "Placodermi",
+   "v": "Placodermes"
+  },
+  {
+   "k": "Placodontia",
+   "v": "Placodontes"
+  },
+  {
+   "k": "Platyhelminthes",
+   "v": "Plathelminthes"
+  },
+  {
+   "k": "Plesiosauria",
+   "v": "Plésiosaures"
+  },
+  {
+   "k": "Polychaeta",
+   "v": "Polychètes"
+  },
+  {
+   "k": "Polyplacophora",
+   "v": "Polyplacophores"
+  },
+  {
+   "k": "Porifera",
+   "v": "Éponges"
+  },
+  {
+   "k": "Priapulida",
+   "v": "Priapuliens"
+  },
+  {
+   "k": "Proboscidea",
+   "v": "Proboscidiens"
+  },
+  {
+   "k": "Protista",
+   "v": "Protistes"
+  },
+  {
+   "k": "Pterobranchia",
+   "v": "Ptérobranches"
+  },
+  {
+   "k": "Pterosauria",
+   "v": "Ptérosaures"
+  },
+  {
+   "k": "Pycnogonida",
+   "v": "Pycnogonides"
+  },
+  {
+   "k": "Radiodonta",
+   "v": "Radiodontes"
+  },
+  {
+   "k": "Reptilia",
+   "v": "Reptiles"
+  },
+  {
+   "k": "Rhynchocephalia",
+   "v": "Rhynchocéphales"
+  },
+  {
+   "k": "Rhynchosauria",
+   "v": "Rhynchosaures"
+  },
+  {
+   "k": "Rodentia",
+   "v": "Rongeurs"
+  },
+  {
+   "k": "Rugosa",
+   "v": "Coraux rugueux"
+  },
+  {
+   "k": "Sarcopterygii",
+   "v": "Sarcoptérygiens"
+  },
+  {
+   "k": "Saurischia",
+   "v": "Saurischiens"
+  },
+  {
+   "k": "Sauropterygia",
+   "v": "Sauroptérygiens"
+  },
+  {
+   "k": "Scleractinia",
+   "v": "Scléractiniaires"
+  },
+  {
+   "k": "Scorpiones",
+   "v": "Scorpions"
+  },
+  {
+   "k": "Scyphozoa",
+   "v": "Scyphozoaires"
+  },
+  {
+   "k": "Siphonaptera",
+   "v": "Puces"
+  },
+  {
+   "k": "Siphonophorae",
+   "v": "Siphonophores"
+  },
+  {
+   "k": "Sirenia",
+   "v": "Siréniens"
+  },
+  {
+   "k": "Sphenisciformes",
+   "v": "Manchots"
+  },
+  {
+   "k": "Squamata",
+   "v": "Squamates"
+  },
+  {
+   "k": "Strigiformes",
+   "v": "Rapaces nocturnes"
+  },
+  {
+   "k": "Synapsida",
+   "v": "Synapsides"
+  },
+  {
+   "k": "Tardigrada",
+   "v": "Tardigrades"
+  },
+  {
+   "k": "Temnospondyli",
+   "v": "Temnospondyles"
+  },
+  {
+   "k": "Testudines",
+   "v": "Tortues"
+  },
+  {
+   "k": "Therapsida",
+   "v": "Thérapsides"
+  },
+  {
+   "k": "Torpediniformes",
+   "v": "Torpilles"
+  },
+  {
+   "k": "Trilobita",
+   "v": "Trilobites"
+  },
+  {
+   "k": "Urodela",
+   "v": "Urodèles"
+  },
+  {
+   "k": "Xiphosura",
+   "v": "Xiphosures"
+  },
+  {
+   "k": "Already used this turn",
+   "v": "Déjà utilisé ce tour-ci"
+  },
+  {
+   "k": "The {0} spat venom at the {1}: it is poisoned",
+   "v": "{0} a craché du venin sur {1} : empoisonné"
+  },
+  {
+   "k": "Puffing Up",
+   "v": "Gonflement"
+  },
+  {
+   "k": "Swallows air and swells when attacked: it takes 40% less damage and can't be swallowed whole.",
+   "v": "Avale de l'air et gonfle quand on l'attaque : il subit 40 % de dégâts en moins et ne peut pas être avalé tout entier."
+  },
+  {
+   "k": "Plays dead when a predator goes for it: the first predator to attack it in a turn loses interest.",
+   "v": "Fait le mort quand un prédateur s'en prend à lui : le premier prédateur qui l'attaque dans un tour s'en désintéresse."
+  },
+  {
+   "k": "Reflex Bleeding",
+   "v": "Saignée réflexe"
+  },
+  {
+   "k": "Oozes bitter, toxic blood when touched: whatever attacks it is poisoned, its predators too.",
+   "v": "Exsude un sang amer et toxique au contact : quiconque l'attaque est empoisonné, ses prédateurs aussi."
+  },
+  {
+   "k": "Blood Squirt",
+   "v": "Jet de sang"
+  },
+  {
+   "k": "Squirts foul blood from its eyes when attacked: the attacker is poisoned and loses its next turn.",
+   "v": "Projette un sang nauséabond par les yeux quand on l'attaque : l'attaquant est empoisonné et perd son prochain tour."
+  },
+  {
+   "k": "Slime",
+   "v": "Mucus"
+  },
+  {
+   "k": "Floods its attacker with slime: whatever attacks it chokes and loses its next turn, and it can't be swallowed whole.",
+   "v": "Noie son attaquant sous le mucus : quiconque l'attaque suffoque et perd son prochain tour, et il ne peut pas être avalé tout entier."
+  },
+  {
+   "k": "Flashes with light when attacked: the startled attacker's blows do 30% less damage.",
+   "v": "Lance un éclair de lumière quand on l'attaque : l'attaquant surpris inflige 30 % de dégâts en moins."
+  },
+  {
+   "k": "the {0} puffed itself up",
+   "v": "{0} s'est gonflé"
+  },
+  {
+   "k": "the {0} lit up and startled its attacker",
+   "v": "{0} s'est illuminé et a surpris son attaquant"
+  },
+  {
+   "k": "Click to open its branches",
+   "v": "Cliquez pour ouvrir ses branches"
+  },
+  {
+   "k": "Click to close its branches",
+   "v": "Cliquez pour fermer ses branches"
+  },
+  {
+   "k": "Domain",
+   "v": "Domaine"
+  },
+  {
+   "k": "Supergroup",
+   "v": "Supergroupe"
+  },
+  {
+   "k": "Subkingdom",
+   "v": "Sous-règne"
+  },
+  {
+   "k": "Clade",
+   "v": "Clade"
+  },
+  {
+   "k": "Subphylum",
+   "v": "Sous-embranchement"
+  },
+  {
+   "k": "Infraphylum",
+   "v": "Infra-embranchement"
+  },
+  {
+   "k": "Superclass",
+   "v": "Super-classe"
+  },
+  {
+   "k": "Subclass",
+   "v": "Sous-classe"
+  },
+  {
+   "k": "Infraclass",
+   "v": "Infra-classe"
+  },
+  {
+   "k": "Superorder",
+   "v": "Super-ordre"
+  },
+  {
+   "k": "Suborder",
+   "v": "Sous-ordre"
+  },
+  {
+   "k": "Family",
+   "v": "Famille"
+  },
+  {
+   "k": "Click to see {0} species",
+   "v": "Cliquez pour voir {0} espèces"
+  },
+  {
+   "k": "Close every group",
+   "v": "Fermer tous les groupes"
+  },
+  {
+   "k": "via {0}",
+   "v": "via {0}"
+  },
+  {
+   "k": "Acquire {1}",
+   "v": "Acquérir {1}"
+  },
+  {
+   "k": "Spend {0} turns with {1} nearby, in your territory",
+   "v": "Passer {0} tours avec {1} à proximité, sur son territoire"
+  },
+  {
+   "k": "Turns by {1}",
+   "v": "Tours près de {1}"
+  },
+  {
+   "k": "Spend {0} turns near {1}, in your territory",
+   "v": "Passer {0} tours près de {1}, sur son territoire"
+  },
+  {
+   "k": "Turns near {1}",
+   "v": "Tours près de {1}"
+  },
+  {
+   "k": "Use {1} {0} times",
+   "v": "Utiliser {1} {0} fois"
+  },
+  {
+   "k": "Uses of {1}",
+   "v": "Utilisations de {1}"
+  },
+  {
+   "k": " or ",
+   "v": " ou "
+  },
+  {
+   "k": "rivers",
+   "v": "des rivières"
+  },
+  {
+   "k": "the coast",
+   "v": "la côte"
+  },
+  {
+   "k": "caves",
+   "v": "des grottes"
+  },
+  {
+   "k": "karst",
+   "v": "du karst"
+  },
+  {
+   "k": "mountains",
+   "v": "des montagnes"
+  },
+  {
+   "k": "hills",
+   "v": "des collines"
+  },
+  {
+   "k": "ice sheets",
+   "v": "des calottes glaciaires"
+  },
+  {
+   "k": "deserts",
+   "v": "des déserts"
+  },
+  {
+   "k": "salt lakes",
+   "v": "des lacs salés"
+  },
+  {
+   "k": "mesas",
+   "v": "des mesas"
+  },
+  {
+   "k": "canyons",
+   "v": "des canyons"
+  },
+  {
+   "k": "danxia hills",
+   "v": "des collines de danxia"
+  },
+  {
+   "k": "white cliffs",
+   "v": "des falaises blanches"
+  },
+  {
+   "k": "volcanoes",
+   "v": "des volcans"
+  },
+  {
+   "k": "hot springs",
+   "v": "des sources chaudes"
+  },
+  {
+   "k": "the deep seabed",
+   "v": "les fonds abyssaux"
+  },
+  {
+   "k": "reefs",
+   "v": "des récifs"
+  },
+  {
+   "k": "wetlands",
+   "v": "des zones humides"
+  },
+  {
+   "k": "coal swamps",
+   "v": "des marais houillers"
+  },
+  {
+   "k": "lakes",
+   "v": "des lacs"
+  },
+  {
+   "k": "oases",
+   "v": "des oasis"
+  },
+  {
+   "k": "forests",
+   "v": "des forêts"
+  },
+  {
+   "k": "{0} more groups",
+   "v": "{0} autres groupes"
+  },
+  {
+   "k": "Click to see {0} more groups",
+   "v": "Cliquez pour voir {0} autres groupes"
+  },
+  {
+   "k": "Abelisauridae",
+   "v": "Abélisauridés"
+  },
+  {
+   "k": "Accipitridae",
+   "v": "Accipitridés"
+  },
+  {
+   "k": "Achatinidae",
+   "v": "Achatinidés"
+  },
+  {
+   "k": "Actiniidae",
+   "v": "Actiniidés"
+  },
+  {
+   "k": "Actinistia",
+   "v": "Actinistiens"
+  },
+  {
+   "k": "Afrotheria",
+   "v": "Afrothériens"
+  },
+  {
+   "k": "Akidnognathidae",
+   "v": "Akidnognathidés"
+  },
+  {
+   "k": "Alcedinidae",
+   "v": "Alcédinidés"
+  },
+  {
+   "k": "Alligatoridae",
+   "v": "Alligatoridés"
+  },
+  {
+   "k": "Allosauridae",
+   "v": "Allosauridés"
+  },
+  {
+   "k": "Alvarezsauridae",
+   "v": "Alvarezsauridés"
+  },
+  {
+   "k": "Alveolata",
+   "v": "Alvéolés"
+  },
+  {
+   "k": "Ambulacraria",
+   "v": "Ambulacraires"
+  },
+  {
+   "k": "Ambulocetidae",
+   "v": "Ambulocétidés"
+  },
+  {
+   "k": "Ambystomatidae",
+   "v": "Ambystomatidés"
+  },
+  {
+   "k": "Amebelodontidae",
+   "v": "Amébélodontidés"
+  },
+  {
+   "k": "Ammonoidea",
+   "v": "Ammonites"
+  },
+  {
+   "k": "Amniota",
+   "v": "Amniotes"
+  },
+  {
+   "k": "Amphicyonidae",
+   "v": "Amphicyonidés"
+  },
+  {
+   "k": "Anacoracidae",
+   "v": "Anacoracidés"
+  },
+  {
+   "k": "Anatidae",
+   "v": "Anatidés"
+  },
+  {
+   "k": "Anchiornithidae",
+   "v": "Anchiornithidés"
+  },
+  {
+   "k": "Anhangueridae",
+   "v": "Anhanguéridés"
+  },
+  {
+   "k": "Ankylosauridae",
+   "v": "Ankylosauridés"
+  },
+  {
+   "k": "Anteosauridae",
+   "v": "Anteosauridés"
+  },
+  {
+   "k": "Antilocapridae",
+   "v": "Antilocapridés"
+  },
+  {
+   "k": "Anurognathidae",
+   "v": "Anurognathidés"
+  },
+  {
+   "k": "Apidae",
+   "v": "Apidés"
+  },
+  {
+   "k": "Archaeopterygidae",
+   "v": "Archaeoptérygidés"
+  },
+  {
+   "k": "Archosauria",
+   "v": "Archosaures"
+  },
+  {
+   "k": "Archosauromorpha",
+   "v": "Archosauromorphes"
+  },
+  {
+   "k": "Arsinoitheriidae",
+   "v": "Arsinoithériidés"
+  },
+  {
+   "k": "Askeptosauridae",
+   "v": "Askeptosauridés"
+  },
+  {
+   "k": "Azhdarchidae",
+   "v": "Azhdarchidés"
+  },
+  {
+   "k": "Balaenopteridae",
+   "v": "Balénoptéridés"
+  },
+  {
+   "k": "Barbourofelidae",
+   "v": "Barbourofélidés"
+  },
+  {
+   "k": "Barylambdidae",
+   "v": "Barylambdidés"
+  },
+  {
+   "k": "Basilosauridae",
+   "v": "Basilosauridés"
+  },
+  {
+   "k": "Batoidea",
+   "v": "Batoïdes"
+  },
+  {
+   "k": "Biarmosuchidae",
+   "v": "Biarmosuchidés"
+  },
+  {
+   "k": "Bilateria",
+   "v": "Bilatériens"
+  },
+  {
+   "k": "Boidae",
+   "v": "Boidés"
+  },
+  {
+   "k": "Bolosauridae",
+   "v": "Bolosauridés"
+  },
+  {
+   "k": "Bovidae",
+   "v": "Bovidés"
+  },
+  {
+   "k": "Brachiosauridae",
+   "v": "Brachiosauridés"
+  },
+  {
+   "k": "Bradypodidae",
+   "v": "Bradypodidés"
+  },
+  {
+   "k": "Brontotheriidae",
+   "v": "Brontothériidés"
+  },
+  {
+   "k": "Bufonidae",
+   "v": "Bufonidés"
+  },
+  {
+   "k": "Callorhinchidae",
+   "v": "Callorhinchidés"
+  },
+  {
+   "k": "Camarasauridae",
+   "v": "Camarasauridés"
+  },
+  {
+   "k": "Camelidae",
+   "v": "Camélidés"
+  },
+  {
+   "k": "Camptosauridae",
+   "v": "Camptosauridés"
+  },
+  {
+   "k": "Canidae",
+   "v": "Canidés"
+  },
+  {
+   "k": "Captorhinidae",
+   "v": "Captorhinidés"
+  },
+  {
+   "k": "Carabidae",
+   "v": "Carabidés"
+  },
+  {
+   "k": "Carcharodontosauridae",
+   "v": "Carcharodontosauridés"
+  },
+  {
+   "k": "Carettochelyidae",
+   "v": "Carettochélyidés"
+  },
+  {
+   "k": "Caseidae",
+   "v": "Caseidés"
+  },
+  {
+   "k": "Castoridae",
+   "v": "Castoridés"
+  },
+  {
+   "k": "Cathartidae",
+   "v": "Cathartidés"
+  },
+  {
+   "k": "Ceratodontidae",
+   "v": "Cératodontidés"
+  },
+  {
+   "k": "Ceratophryidae",
+   "v": "Cératophryidés"
+  },
+  {
+   "k": "Ceratopsidae",
+   "v": "Cératopsidés"
+  },
+  {
+   "k": "Ceratosauridae",
+   "v": "Cératosauridés"
+  },
+  {
+   "k": "Cercopithecidae",
+   "v": "Cercopithécidés"
+  },
+  {
+   "k": "Cervidae",
+   "v": "Cervidés"
+  },
+  {
+   "k": "Chaetodontidae",
+   "v": "Chaetodontidés"
+  },
+  {
+   "k": "Chalicotheriidae",
+   "v": "Chalicothériidés"
+  },
+  {
+   "k": "Chamaeleonidae",
+   "v": "Chamaeléonidés"
+  },
+  {
+   "k": "Champsosauridae",
+   "v": "Champsosauridés"
+  },
+  {
+   "k": "Chelicerata",
+   "v": "Chélicérates"
+  },
+  {
+   "k": "Cheloniidae",
+   "v": "Chéloniidés"
+  },
+  {
+   "k": "Chlamyphoridae",
+   "v": "Chlamyphoridés"
+  },
+  {
+   "k": "Chrysomelidae",
+   "v": "Chrysomélidés"
+  },
+  {
+   "k": "Chrysopidae",
+   "v": "Chrysopidés"
+  },
+  {
+   "k": "Cistecephalidae",
+   "v": "Cistécéphalidés"
+  },
+  {
+   "k": "Clevosauridae",
+   "v": "Clévosauridés"
+  },
+  {
+   "k": "Clupeidae",
+   "v": "Clupéidés"
+  },
+  {
+   "k": "Coccinellidae",
+   "v": "Coccinellidés"
+  },
+  {
+   "k": "Coelophysidae",
+   "v": "Coelophysidés"
+  },
+  {
+   "k": "Coleoidea",
+   "v": "Coléoïdes"
+  },
+  {
+   "k": "Columbidae",
+   "v": "Columbidés"
+  },
+  {
+   "k": "Compsognathidae",
+   "v": "Compsognathidés"
+  },
+  {
+   "k": "Confuciusornithidae",
+   "v": "Confuciusornithidés"
+  },
+  {
+   "k": "Conidae",
+   "v": "Conidés"
+  },
+  {
+   "k": "Coryphodontidae",
+   "v": "Coryphodontidés"
+  },
+  {
+   "k": "Cretoxyrhinidae",
+   "v": "Crétoxyrhinidés"
+  },
+  {
+   "k": "Cryptobranchidae",
+   "v": "Cryptobranchidés"
+  },
+  {
+   "k": "Cryptoclididae",
+   "v": "Cryptoclididés"
+  },
+  {
+   "k": "Ctenochasmatidae",
+   "v": "Cténochasmatidés"
+  },
+  {
+   "k": "Ctenosauriscidae",
+   "v": "Cténosauriscidés"
+  },
+  {
+   "k": "Culicidae",
+   "v": "Culicidés"
+  },
+  {
+   "k": "Cyamodontidae",
+   "v": "Cyamodontidés"
+  },
+  {
+   "k": "Cyclostomi",
+   "v": "Cyclostomes"
+  },
+  {
+   "k": "Cymbospondylidae",
+   "v": "Cymbospondylidés"
+  },
+  {
+   "k": "Cynodontia",
+   "v": "Cynodontes"
+  },
+  {
+   "k": "Cynognathidae",
+   "v": "Cynognathidés"
+  },
+  {
+   "k": "Decapodiformes",
+   "v": "Décapodiformes"
+  },
+  {
+   "k": "Deinocheiridae",
+   "v": "Deinocheiridés"
+  },
+  {
+   "k": "Deinotheriidae",
+   "v": "Deinothériidés"
+  },
+  {
+   "k": "Delphinidae",
+   "v": "Delphinidés"
+  },
+  {
+   "k": "Desmatophocidae",
+   "v": "Desmatophocidés"
+  },
+  {
+   "k": "Desmostylidae",
+   "v": "Desmostylidés"
+  },
+  {
+   "k": "Deuterostomia",
+   "v": "Deutérostomiens"
+  },
+  {
+   "k": "Diapsida",
+   "v": "Diapsides"
+  },
+  {
+   "k": "Dictyoptera",
+   "v": "Dictyoptères"
+  },
+  {
+   "k": "Dicynodontidae",
+   "v": "Dicynodontidés"
+  },
+  {
+   "k": "Dilophosauridae",
+   "v": "Dilophosauridés"
+  },
+  {
+   "k": "Dimorphodontidae",
+   "v": "Dimorphodontidés"
+  },
+  {
+   "k": "Dinocephalosauridae",
+   "v": "Dinocéphalosauridés"
+  },
+  {
+   "k": "Dinomyidae",
+   "v": "Dinomyidés"
+  },
+  {
+   "k": "Dinornithidae",
+   "v": "Dinornithidés"
+  },
+  {
+   "k": "Dinosauria",
+   "v": "Dinosaures"
+  },
+  {
+   "k": "Diomedeidae",
+   "v": "Diomédéidés"
+  },
+  {
+   "k": "Diplodocidae",
+   "v": "Diplodocidés"
+  },
+  {
+   "k": "Dipnoi",
+   "v": "Dipneustes"
+  },
+  {
+   "k": "Diprotodontidae",
+   "v": "Diprotodontidés"
+  },
+  {
+   "k": "Docodontidae",
+   "v": "Docodontidés"
+  },
+  {
+   "k": "Drepanosauridae",
+   "v": "Drépanosauridés"
+  },
+  {
+   "k": "Dromaeosauridae",
+   "v": "Dromaeosauridés"
+  },
+  {
+   "k": "Dromornithidae",
+   "v": "Dromornithidés"
+  },
+  {
+   "k": "Dryosauridae",
+   "v": "Dryosauridés"
+  },
+  {
+   "k": "Dugongidae",
+   "v": "Dugongidés"
+  },
+  {
+   "k": "Ecdysozoa",
+   "v": "Ecdysozoaires"
+  },
+  {
+   "k": "Echimyidae",
+   "v": "Échimyidés"
+  },
+  {
+   "k": "Echinochimaeridae",
+   "v": "Échinochimaeridés"
+  },
+  {
+   "k": "Ecteniniidae",
+   "v": "Ecténiniidés"
+  },
+  {
+   "k": "Edaphosauridae",
+   "v": "Édaphosauridés"
+  },
+  {
+   "k": "Elapidae",
+   "v": "Élapidés"
+  },
+  {
+   "k": "Elasmobranchii",
+   "v": "Élasmobranches"
+  },
+  {
+   "k": "Elasmosauridae",
+   "v": "Élasmosauridés"
+  },
+  {
+   "k": "Elephantidae",
+   "v": "Éléphantidés"
+  },
+  {
+   "k": "Enchodontidae",
+   "v": "Enchodontidés"
+  },
+  {
+   "k": "Entelodontidae",
+   "v": "Entélodontidés"
+  },
+  {
+   "k": "Eopelobatidae",
+   "v": "Eopélobatidés"
+  },
+  {
+   "k": "Epoicotheriidae",
+   "v": "Époicothériidés"
+  },
+  {
+   "k": "Equidae",
+   "v": "Équidés"
+  },
+  {
+   "k": "Erinaceidae",
+   "v": "Érinacéidés"
+  },
+  {
+   "k": "Erythrosuchidae",
+   "v": "Érythrosuchidés"
+  },
+  {
+   "k": "Eschrichtiidae",
+   "v": "Eschrichtiidés"
+  },
+  {
+   "k": "Estemmenosuchidae",
+   "v": "Estemménosuchidés"
+  },
+  {
+   "k": "Eudimorphodontidae",
+   "v": "Eudimorphodontidés"
+  },
+  {
+   "k": "Eukaryota",
+   "v": "Eucaryotes"
+  },
+  {
+   "k": "Euparkeriidae",
+   "v": "Euparkeriidés"
+  },
+  {
+   "k": "Euphausiidae",
+   "v": "Euphausiidés"
+  },
+  {
+   "k": "Eurotamanduidae",
+   "v": "Eurotamanduidés"
+  },
+  {
+   "k": "Eurypygidae",
+   "v": "Eurypygidés"
+  },
+  {
+   "k": "Eutheria",
+   "v": "Euthériens"
+  },
+  {
+   "k": "Exocoetidae",
+   "v": "Exocétidés"
+  },
+  {
+   "k": "Felidae",
+   "v": "Félidés"
+  },
+  {
+   "k": "Formicidae",
+   "v": "Formicidés"
+  },
+  {
+   "k": "Gastornithidae",
+   "v": "Gastornithidés"
+  },
+  {
+   "k": "Gavialidae",
+   "v": "Gavialidés"
+  },
+  {
+   "k": "Giraffidae",
+   "v": "Giraffidés"
+  },
+  {
+   "k": "Glossinidae",
+   "v": "Glossinidés"
+  },
+  {
+   "k": "Gnathorhizidae",
+   "v": "Gnathorhizidés"
+  },
+  {
+   "k": "Gnathostomata",
+   "v": "Gnathostomes"
+  },
+  {
+   "k": "Gobiconodontidae",
+   "v": "Gobiconodontidés"
+  },
+  {
+   "k": "Gomphotheriidae",
+   "v": "Gomphothériidés"
+  },
+  {
+   "k": "Gorgonopsidae",
+   "v": "Gorgonopsidés"
+  },
+  {
+   "k": "Graptolithina",
+   "v": "Graptolites"
+  },
+  {
+   "k": "Gymnotidae",
+   "v": "Gymnotidés"
+  },
+  {
+   "k": "Hadrosauridae",
+   "v": "Hadrosauridés"
+  },
+  {
+   "k": "Haliotidae",
+   "v": "Haliotidés"
+  },
+  {
+   "k": "Henodontidae",
+   "v": "Hénodontidés"
+  },
+  {
+   "k": "Herrerasauridae",
+   "v": "Herrerasauridés"
+  },
+  {
+   "k": "Hesperornithidae",
+   "v": "Hespérornithidés"
+  },
+  {
+   "k": "Heterodontosauridae",
+   "v": "Hétérodontosauridés"
+  },
+  {
+   "k": "Hexacorallia",
+   "v": "Hexacoralliaires"
+  },
+  {
+   "k": "Hexapoda",
+   "v": "Hexapodes"
+  },
+  {
+   "k": "Hippopotamidae",
+   "v": "Hippopotamidés"
+  },
+  {
+   "k": "Hirudinea",
+   "v": "Hirudinées"
+  },
+  {
+   "k": "Hirudinidae",
+   "v": "Hirudinidés"
+  },
+  {
+   "k": "Holocephali",
+   "v": "Holocéphales"
+  },
+  {
+   "k": "Holometabola",
+   "v": "Holométaboles"
+  },
+  {
+   "k": "Holostei",
+   "v": "Holostéens"
+  },
+  {
+   "k": "Hominidae",
+   "v": "Hominidés"
+  },
+  {
+   "k": "Hoplitomerycidae",
+   "v": "Hoplitomérycidés"
+  },
+  {
+   "k": "Hupehsuchidae",
+   "v": "Hupehsuchidés"
+  },
+  {
+   "k": "Hyaenidae",
+   "v": "Hyénidés"
+  },
+  {
+   "k": "Hyaenodontidae",
+   "v": "Hyaenodontidés"
+  },
+  {
+   "k": "Hyainailouridae",
+   "v": "Hyainailouridés"
+  },
+  {
+   "k": "Hyracodontidae",
+   "v": "Hyracodontidés"
+  },
+  {
+   "k": "Icaronycteridae",
+   "v": "Icaronyctéridés"
+  },
+  {
+   "k": "Ichthyornithidae",
+   "v": "Ichthyornithidés"
+  },
+  {
+   "k": "Ichthyosauridae",
+   "v": "Ichthyosauridés"
+  },
+  {
+   "k": "Iguanidae",
+   "v": "Iguanidés"
+  },
+  {
+   "k": "Iguanodontidae",
+   "v": "Iguanodontidés"
+  },
+  {
+   "k": "Ischyromyidae",
+   "v": "Ischyromyidés"
+  },
+  {
+   "k": "Ixodidae",
+   "v": "Ixodidés"
+  },
+  {
+   "k": "Karauridae",
+   "v": "Karauridés"
+  },
+  {
+   "k": "Kuehneosauridae",
+   "v": "Kuehneosauridés"
+  },
+  {
+   "k": "Lagerpetidae",
+   "v": "Lagerpétidés"
+  },
+  {
+   "k": "Lamnidae",
+   "v": "Lamnidés"
+  },
+  {
+   "k": "Lampyridae",
+   "v": "Lampyridés"
+  },
+  {
+   "k": "Latimeriidae",
+   "v": "Latimériidés"
+  },
+  {
+   "k": "Laurasiatheria",
+   "v": "Laurasiathériens"
+  },
+  {
+   "k": "Lepidosauria",
+   "v": "Lépidosauriens"
+  },
+  {
+   "k": "Lepidotidae",
+   "v": "Lépidotidés"
+  },
+  {
+   "k": "Lepisosteidae",
+   "v": "Lépisostéidés"
+  },
+  {
+   "k": "Limulidae",
+   "v": "Limulidés"
+  },
+  {
+   "k": "Lissamphibia",
+   "v": "Lissamphibiens"
+  },
+  {
+   "k": "Lithodidae",
+   "v": "Lithodidés"
+  },
+  {
+   "k": "Lithornithidae",
+   "v": "Lithornithidés"
+  },
+  {
+   "k": "Lophotrochozoa",
+   "v": "Lophotrochozoaires"
+  },
+  {
+   "k": "Lumbricidae",
+   "v": "Lumbricidés"
+  },
+  {
+   "k": "Lycosuchidae",
+   "v": "Lycosuchidés"
+  },
+  {
+   "k": "Lystrosauridae",
+   "v": "Lystrosauridés"
+  },
+  {
+   "k": "Machimosauridae",
+   "v": "Machimosauridés"
+  },
+  {
+   "k": "Macraucheniidae",
+   "v": "Macrauchéniidés"
+  },
+  {
+   "k": "Macropodidae",
+   "v": "Macropodidés"
+  },
+  {
+   "k": "Madtsoiidae",
+   "v": "Madtsoiidés"
+  },
+  {
+   "k": "Mahajangasuchidae",
+   "v": "Mahajangasuchidés"
+  },
+  {
+   "k": "Mamenchisauridae",
+   "v": "Mamenchisauridés"
+  },
+  {
+   "k": "Mandibulata",
+   "v": "Mandibulates"
+  },
+  {
+   "k": "Manidae",
+   "v": "Manidés"
+  },
+  {
+   "k": "Marsupialia",
+   "v": "Marsupiaux"
+  },
+  {
+   "k": "Massospondylidae",
+   "v": "Massospondylidés"
+  },
+  {
+   "k": "Mawsoniidae",
+   "v": "Mawsoniidés"
+  },
+  {
+   "k": "Medusozoa",
+   "v": "Médusozoaires"
+  },
+  {
+   "k": "Megalosauridae",
+   "v": "Mégalosauridés"
+  },
+  {
+   "k": "Megatheriidae",
+   "v": "Mégathériidés"
+  },
+  {
+   "k": "Menuridae",
+   "v": "Ménuridés"
+  },
+  {
+   "k": "Merycoidodontidae",
+   "v": "Mérycoidodontidés"
+  },
+  {
+   "k": "Mesonychidae",
+   "v": "Mésonychidés"
+  },
+  {
+   "k": "Mesosauridae",
+   "v": "Mésosauridés"
+  },
+  {
+   "k": "Metatheria",
+   "v": "Métathériens"
+  },
+  {
+   "k": "Metazoa",
+   "v": "Métazoaires"
+  },
+  {
+   "k": "Metriorhynchidae",
+   "v": "Métriorhynchidés"
+  },
+  {
+   "k": "Miacidae",
+   "v": "Miacidés"
+  },
+  {
+   "k": "Miguashaiidae",
+   "v": "Miguashaiidés"
+  },
+  {
+   "k": "Mixosauridae",
+   "v": "Mixosauridés"
+  },
+  {
+   "k": "Mobulidae",
+   "v": "Mobulidés"
+  },
+  {
+   "k": "Moeritheriidae",
+   "v": "Moerithériidés"
+  },
+  {
+   "k": "Molidae",
+   "v": "Molidés"
+  },
+  {
+   "k": "Morganucodontidae",
+   "v": "Morganucodontidés"
+  },
+  {
+   "k": "Mosasauridae",
+   "v": "Mosasauridés"
+  },
+  {
+   "k": "Muricidae",
+   "v": "Muricidés"
+  },
+  {
+   "k": "Muridae",
+   "v": "Muridés"
+  },
+  {
+   "k": "Mustelidae",
+   "v": "Mustélidés"
+  },
+  {
+   "k": "Mylagaulidae",
+   "v": "Mylagaulidés"
+  },
+  {
+   "k": "Myriapoda",
+   "v": "Myriapodes"
+  },
+  {
+   "k": "Mystacinidae",
+   "v": "Mystacinidés"
+  },
+  {
+   "k": "Myxinidae",
+   "v": "Myxinidés"
+  },
+  {
+   "k": "Narkidae",
+   "v": "Narkidés"
+  },
+  {
+   "k": "Nautiloidea",
+   "v": "Nautiloïdes"
+  },
+  {
+   "k": "Neognathae",
+   "v": "Néognathes"
+  },
+  {
+   "k": "Neoptera",
+   "v": "Néoptères"
+  },
+  {
+   "k": "Neopterygii",
+   "v": "Néoptérygiens"
+  },
+  {
+   "k": "Nephilidae",
+   "v": "Néphilidés"
+  },
+  {
+   "k": "Neuropterida",
+   "v": "Neuroptérides"
+  },
+  {
+   "k": "Nimravidae",
+   "v": "Nimravidés"
+  },
+  {
+   "k": "Noasauridae",
+   "v": "Noasauridés"
+  },
+  {
+   "k": "Nodosauridae",
+   "v": "Nodosauridés"
+  },
+  {
+   "k": "Notharctidae",
+   "v": "Notharctidés"
+  },
+  {
+   "k": "Nothosauridae",
+   "v": "Nothosauridés"
+  },
+  {
+   "k": "Nothrotheriidae",
+   "v": "Nothrothériidés"
+  },
+  {
+   "k": "Nymphalidae",
+   "v": "Nymphalidés"
+  },
+  {
+   "k": "Odobenocetopsidae",
+   "v": "Odobénocétopsidés"
+  },
+  {
+   "k": "Odontaspididae",
+   "v": "Odontaspididés"
+  },
+  {
+   "k": "Onchopristidae",
+   "v": "Onchopristidés"
+  },
+  {
+   "k": "Ophiacodontidae",
+   "v": "Ophiacodontidés"
+  },
+  {
+   "k": "Ophthalmosauridae",
+   "v": "Ophthalmosauridés"
+  },
+  {
+   "k": "Opisthokonta",
+   "v": "Opisthocontes"
+  },
+  {
+   "k": "Ornithomimidae",
+   "v": "Ornithomimidés"
+  },
+  {
+   "k": "Ornithorhynchidae",
+   "v": "Ornithorhynchidés"
+  },
+  {
+   "k": "Ostariophysi",
+   "v": "Ostariophysaires"
+  },
+  {
+   "k": "Osteichthyes",
+   "v": "Ostéichthyens"
+  },
+  {
+   "k": "Osteoglossidae",
+   "v": "Ostéoglossidés"
+  },
+  {
+   "k": "Osteoglossomorpha",
+   "v": "Ostéoglossomorphes"
+  },
+  {
+   "k": "Otodontidae",
+   "v": "Otodontidés"
+  },
+  {
+   "k": "Oviraptoridae",
+   "v": "Oviraptoridés"
+  },
+  {
+   "k": "Oxyaenidae",
+   "v": "Oxyaenidés"
+  },
+  {
+   "k": "Pachycephalosauridae",
+   "v": "Pachycéphalosauridés"
+  },
+  {
+   "k": "Pachypleurosauridae",
+   "v": "Pachypleurosauridés"
+  },
+  {
+   "k": "Pakicetidae",
+   "v": "Pakicétidés"
+  },
+  {
+   "k": "Palaeochiropterygidae",
+   "v": "Palaeochiroptérygidés"
+  },
+  {
+   "k": "Palaeognathae",
+   "v": "Paléognathes"
+  },
+  {
+   "k": "Palaeolagidae",
+   "v": "Palaeolagidés"
+  },
+  {
+   "k": "Palaeophiidae",
+   "v": "Palaeophiidés"
+  },
+  {
+   "k": "Palaeoptera",
+   "v": "Paléoptères"
+  },
+  {
+   "k": "Palinuridae",
+   "v": "Palinuridés"
+  },
+  {
+   "k": "Pancrustacea",
+   "v": "Pancrustacés"
+  },
+  {
+   "k": "Paraceratheriidae",
+   "v": "Paracérathériidés"
+  },
+  {
+   "k": "Parasuchidae",
+   "v": "Parasuchidés"
+  },
+  {
+   "k": "Pareiasauridae",
+   "v": "Pareiasauridés"
+  },
+  {
+   "k": "Pectinidae",
+   "v": "Pectinidés"
+  },
+  {
+   "k": "Pelagornithidae",
+   "v": "Pélagornithidés"
+  },
+  {
+   "k": "Pelecanidae",
+   "v": "Pélécanidés"
+  },
+  {
+   "k": "Peltephilidae",
+   "v": "Peltéphilidés"
+  },
+  {
+   "k": "Percrocutidae",
+   "v": "Percrocutidés"
+  },
+  {
+   "k": "Petrolacosauridae",
+   "v": "Pétrolacosauridés"
+  },
+  {
+   "k": "Phenacodontidae",
+   "v": "Phénacodontidés"
+  },
+  {
+   "k": "Phiomiidae",
+   "v": "Phiomiidés"
+  },
+  {
+   "k": "Phocidae",
+   "v": "Phocidés"
+  },
+  {
+   "k": "Phoenicopteridae",
+   "v": "Phoenicoptéridés"
+  },
+  {
+   "k": "Pholidosauridae",
+   "v": "Pholidosauridés"
+  },
+  {
+   "k": "Phorusrhacidae",
+   "v": "Phorusrhacidés"
+  },
+  {
+   "k": "Phrynosomatidae",
+   "v": "Phrynosomatidés"
+  },
+  {
+   "k": "Phyllomedusidae",
+   "v": "Phyllomedusidés"
+  },
+  {
+   "k": "Phyllostomidae",
+   "v": "Phyllostomidés"
+  },
+  {
+   "k": "Physaliidae",
+   "v": "Physaliidés"
+  },
+  {
+   "k": "Placentalia",
+   "v": "Placentaires"
+  },
+  {
+   "k": "Placodontidae",
+   "v": "Placodontidés"
+  },
+  {
+   "k": "Planocraniidae",
+   "v": "Planocraniidés"
+  },
+  {
+   "k": "Plateosauridae",
+   "v": "Plateosauridés"
+  },
+  {
+   "k": "Plesiadapidae",
+   "v": "Plésiadapidés"
+  },
+  {
+   "k": "Plesiosauridae",
+   "v": "Plésiosauridés"
+  },
+  {
+   "k": "Pleurosauridae",
+   "v": "Pleurosauridés"
+  },
+  {
+   "k": "Pliosauridae",
+   "v": "Pliosauridés"
+  },
+  {
+   "k": "Podocnemididae",
+   "v": "Podocnémididés"
+  },
+  {
+   "k": "Polycotylidae",
+   "v": "Polycotylidés"
+  },
+  {
+   "k": "Presbyornithidae",
+   "v": "Presbyornithidés"
+  },
+  {
+   "k": "Primobucconidae",
+   "v": "Primobucconidés"
+  },
+  {
+   "k": "Proceratosauridae",
+   "v": "Procératosauridés"
+  },
+  {
+   "k": "Procolophonidae",
+   "v": "Procolophonidés"
+  },
+  {
+   "k": "Proconsulidae",
+   "v": "Proconsulidés"
+  },
+  {
+   "k": "Procynosuchidae",
+   "v": "Procynosuchidés"
+  },
+  {
+   "k": "Proganochelyidae",
+   "v": "Proganochélyidés"
+  },
+  {
+   "k": "Propliopithecidae",
+   "v": "Propliopithécidés"
+  },
+  {
+   "k": "Prorastomidae",
+   "v": "Prorastomidés"
+  },
+  {
+   "k": "Proterosuchidae",
+   "v": "Protérosuchidés"
+  },
+  {
+   "k": "Proterotheriidae",
+   "v": "Protérothériidés"
+  },
+  {
+   "k": "Protoceratidae",
+   "v": "Protocératidés"
+  },
+  {
+   "k": "Protoceratopsidae",
+   "v": "Protocératopsidés"
+  },
+  {
+   "k": "Protocetidae",
+   "v": "Protocétidés"
+  },
+  {
+   "k": "Protorosauridae",
+   "v": "Protorosauridés"
+  },
+  {
+   "k": "Protorothyrididae",
+   "v": "Protorothyrididés"
+  },
+  {
+   "k": "Protostegidae",
+   "v": "Protostégidés"
+  },
+  {
+   "k": "Protostomia",
+   "v": "Protostomiens"
+  },
+  {
+   "k": "Protosuchidae",
+   "v": "Protosuchidés"
+  },
+  {
+   "k": "Pseudorhyncocyonidae",
+   "v": "Pseudorhyncocyonidés"
+  },
+  {
+   "k": "Psittacidae",
+   "v": "Psittacidés"
+  },
+  {
+   "k": "Psittacosauridae",
+   "v": "Psittacosauridés"
+  },
+  {
+   "k": "Pteranodontidae",
+   "v": "Ptéranodontidés"
+  },
+  {
+   "k": "Pterodactylidae",
+   "v": "Ptérodactylidés"
+  },
+  {
+   "k": "Pterygota",
+   "v": "Ptérygotes"
+  },
+  {
+   "k": "Pulicidae",
+   "v": "Pulicidés"
+  },
+  {
+   "k": "Purgatoriidae",
+   "v": "Purgatoriidés"
+  },
+  {
+   "k": "Pylaecephalidae",
+   "v": "Pylaecéphalidés"
+  },
+  {
+   "k": "Pyrotheriidae",
+   "v": "Pyrothériidés"
+  },
+  {
+   "k": "Raeticodactylidae",
+   "v": "Raeticodactylidés"
+  },
+  {
+   "k": "Raoellidae",
+   "v": "Raoellidés"
+  },
+  {
+   "k": "Rauisuchidae",
+   "v": "Rauisuchidés"
+  },
+  {
+   "k": "Rebbachisauridae",
+   "v": "Rebbachisauridés"
+  },
+  {
+   "k": "Recurvirostridae",
+   "v": "Récurvirostridés"
+  },
+  {
+   "k": "Rhabdodermatidae",
+   "v": "Rhabdodermatidés"
+  },
+  {
+   "k": "Rhamphorhynchidae",
+   "v": "Rhamphorhynchidés"
+  },
+  {
+   "k": "Rhincodontidae",
+   "v": "Rhincodontidés"
+  },
+  {
+   "k": "Rhinocerotidae",
+   "v": "Rhinocérotidés"
+  },
+  {
+   "k": "Rhynchosauridae",
+   "v": "Rhynchosauridés"
+  },
+  {
+   "k": "Riojasauridae",
+   "v": "Riojasauridés"
+  },
+  {
+   "k": "Salamandridae",
+   "v": "Salamandridés"
+  },
+  {
+   "k": "Salmonidae",
+   "v": "Salmonidés"
+  },
+  {
+   "k": "Saltasauridae",
+   "v": "Saltasauridés"
+  },
+  {
+   "k": "Sauropsida",
+   "v": "Sauropsides"
+  },
+  {
+   "k": "Scansoriopterygidae",
+   "v": "Scansorioptérygidés"
+  },
+  {
+   "k": "Scelidosauridae",
+   "v": "Scélidosauridés"
+  },
+  {
+   "k": "Selachimorpha",
+   "v": "Requins"
+  },
+  {
+   "k": "Serrasalmidae",
+   "v": "Serrasalmidés"
+  },
+  {
+   "k": "Shastasauridae",
+   "v": "Shastasauridés"
+  },
+  {
+   "k": "Shuvosauridae",
+   "v": "Shuvosauridés"
+  },
+  {
+   "k": "Silesauridae",
+   "v": "Silésauridés"
+  },
+  {
+   "k": "Spathobatidae",
+   "v": "Spathobatidés"
+  },
+  {
+   "k": "Sphenacodontidae",
+   "v": "Sphénacodontidés"
+  },
+  {
+   "k": "Spheniscidae",
+   "v": "Sphéniscidés"
+  },
+  {
+   "k": "Spinosauridae",
+   "v": "Spinosauridés"
+  },
+  {
+   "k": "Squalodontidae",
+   "v": "Squalodontidés"
+  },
+  {
+   "k": "Stagodontidae",
+   "v": "Stagodontidés"
+  },
+  {
+   "k": "Stagonolepididae",
+   "v": "Stagonolépididés"
+  },
+  {
+   "k": "Stegosauridae",
+   "v": "Stégosauridés"
+  },
+  {
+   "k": "Stramenopiles",
+   "v": "Straménopiles"
+  },
+  {
+   "k": "Strigidae",
+   "v": "Strigidés"
+  },
+  {
+   "k": "Struthionidae",
+   "v": "Struthionidés"
+  },
+  {
+   "k": "Suidae",
+   "v": "Suidés"
+  },
+  {
+   "k": "Tabulata",
+   "v": "Tabulés"
+  },
+  {
+   "k": "Taeniidae",
+   "v": "Taeniidés"
+  },
+  {
+   "k": "Taeniolabididae",
+   "v": "Taeniolabididés"
+  },
+  {
+   "k": "Tangasauridae",
+   "v": "Tangasauridés"
+  },
+  {
+   "k": "Tanystropheidae",
+   "v": "Tanystropheidés"
+  },
+  {
+   "k": "Tapinocephalidae",
+   "v": "Tapinocéphalidés"
+  },
+  {
+   "k": "Teleostei",
+   "v": "Téléostéens"
+  },
+  {
+   "k": "Temnodontosauridae",
+   "v": "Temnodontosauridés"
+  },
+  {
+   "k": "Teratornithidae",
+   "v": "Tératornithidés"
+  },
+  {
+   "k": "Termitidae",
+   "v": "Termitidés"
+  },
+  {
+   "k": "Testudinidae",
+   "v": "Testudinidés"
+  },
+  {
+   "k": "Tetranychidae",
+   "v": "Tétranychidés"
+  },
+  {
+   "k": "Tetrapoda",
+   "v": "Tétrapodes"
+  },
+  {
+   "k": "Tetrapodomorpha",
+   "v": "Tétrapodomorphes"
+  },
+  {
+   "k": "Theria",
+   "v": "Thériens"
+  },
+  {
+   "k": "Therizinosauridae",
+   "v": "Thérizinosauridés"
+  },
+  {
+   "k": "Theropoda",
+   "v": "Théropodes"
+  },
+  {
+   "k": "Thescelosauridae",
+   "v": "Thescélosauridés"
+  },
+  {
+   "k": "Thrinaxodontidae",
+   "v": "Thrinaxodontidés"
+  },
+  {
+   "k": "Thylacinidae",
+   "v": "Thylacinidés"
+  },
+  {
+   "k": "Thylacoleonidae",
+   "v": "Thylacoléonidés"
+  },
+  {
+   "k": "Thylacosmilidae",
+   "v": "Thylacosmilidés"
+  },
+  {
+   "k": "Toxodontidae",
+   "v": "Toxodontidés"
+  },
+  {
+   "k": "Toxotidae",
+   "v": "Toxotidés"
+  },
+  {
+   "k": "Traversodontidae",
+   "v": "Traversodontidés"
+  },
+  {
+   "k": "Trichechidae",
+   "v": "Trichéchidés"
+  },
+  {
+   "k": "Trilophosauridae",
+   "v": "Trilophosauridés"
+  },
+  {
+   "k": "Tritylodontidae",
+   "v": "Tritylodontidés"
+  },
+  {
+   "k": "Trochilidae",
+   "v": "Trochilidés"
+  },
+  {
+   "k": "Trombiculidae",
+   "v": "Trombiculidés"
+  },
+  {
+   "k": "Tyrannosauridae",
+   "v": "Tyrannosauridés"
+  },
+  {
+   "k": "Uintatheriidae",
+   "v": "Uintathériidés"
+  },
+  {
+   "k": "Ursidae",
+   "v": "Ursidés"
+  },
+  {
+   "k": "Varanidae",
+   "v": "Varanidés"
+  },
+  {
+   "k": "Varanopidae",
+   "v": "Varanopidés"
+  },
+  {
+   "k": "Vegaviidae",
+   "v": "Végaviidés"
+  },
+  {
+   "k": "Vertebrata",
+   "v": "Vertébrés"
+  },
+  {
+   "k": "Viperidae",
+   "v": "Vipéridés"
+  },
+  {
+   "k": "Volaticotheriidae",
+   "v": "Volaticothériidés"
+  },
+  {
+   "k": "Weigeltisauridae",
+   "v": "Weigeltisauridés"
+  },
+  {
+   "k": "Whiteiidae",
+   "v": "Whiteiidés"
+  },
+  {
+   "k": "Wukongopteridae",
+   "v": "Wukongoptéridés"
+  },
+  {
+   "k": "Xenarthra",
+   "v": "Xénarthres"
+  },
+  {
+   "k": "Zalambdalestidae",
+   "v": "Zalambdalestidés"
+  },
+  {
+   "k": "Zanclidae",
+   "v": "Zanclidés"
+  },
+  {
+   "k": "Coelurosauria",
+   "v": "Coelurosauriens"
+  },
+  {
+   "k": "Tetanurae",
+   "v": "Tétanoures"
+  },
+  {
+   "k": "Neotheropoda",
+   "v": "Néothéropodes"
+  },
+  {
+   "k": "Ornithodira",
+   "v": "Ornithodires"
+  },
+  {
+   "k": "Paraves",
+   "v": "Paraviens"
+  },
+  {
+   "k": "Maniraptora",
+   "v": "Maniraptoriens"
+  },
+  {
+   "k": "Eureptilia",
+   "v": "Euréptiles"
+  },
+  {
+   "k": "Sauria",
+   "v": "Sauriens"
   }
  ]
 }
