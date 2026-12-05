@@ -724,7 +724,7 @@ def jowl_flanges(b, L, t, size, drop):
 
 
 def palmate_ossicones(mb, L, surf, t=0.16, side=0.12, u=0.32, length=0.34, r=0.05, dirn=(0.85, 0.4, 0.7),
-                      base=(0.27, 0.21, 0.16), tip=(0.76, 0.69, 0.57)):
+                      base=(0.27, 0.21, 0.16), tip=(0.80, 0.70, 0.54)):
     """Sivatherium's great rear ossicones: from a stout stem at the back of the skull each widens
     into a broad, flattened palm facing forward, its rim broken into short, blunt tines. Each is
     modelled from overlapping parts fused into one smooth piece, dark at the root and weathered

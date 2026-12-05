@@ -1,0 +1,6106 @@
+{
+ "aberlemnia": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Cooksonia-like, broader-spread forks with kidney sporangia"
+ },
+ "abies": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#7E7A74",
+  "basis": "known",
+  "why": "Narrow spire, smooth grey resin-blistered bark"
+ },
+ "acacia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#5E544A",
+  "basis": "known",
+  "why": "flat-topped umbrella crown; dark grey-brown fissured bark"
+ },
+ "acer": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "typical rounded maple crown"
+ },
+ "acer_palmatum": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "low, broad, layered small tree"
+ },
+ "acer_rubrum": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#7E7C76",
+  "basis": "known",
+  "why": "oval-rounded crown; smooth light grey bark"
+ },
+ "acer_saccharum": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall, dense oval-rounded crown"
+ },
+ "acetabularia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical thin stalk with umbrella cap"
+ },
+ "achillea": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect stems topped by flat corymbs"
+ },
+ "aclistochara": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred tall Chara-like plant"
+ },
+ "acrostichum": {
+  "tall": 1.2,
+  "wide": 0.95,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Stiff erect leathery fronds in dense clumps"
+ },
+ "actinoporella": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Star-like rayed whorls spread wide; inferred from whorls"
+ },
+ "adoketophyton": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright axes ending in compact bract-bearing strobili"
+ },
+ "aegagropila": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Ball resting on lakebed, slightly flattened"
+ },
+ "aesculus": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "broad dome; sweeping branches with upturned tips"
+ },
+ "aethophyllum": {
+  "tall": 0.9,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Whole plants: single slender herb-sized stem"
+ },
+ "agathis_jurassica": {
+  "tall": 1.05,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#8A8278",
+  "basis": "inferred",
+  "why": "Foliage only; kauri-like clean grey trunk and broad spreading crown"
+ },
+ "agave": {
+  "tall": 0.95,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad stiff spreading rosette"
+ },
+ "aglaophyton": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "~18 cm, prostrate-based axes arching up; broader spread"
+ },
+ "alaria": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Long single frilly blade trailing from stipe"
+ },
+ "albizia": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "low flat-topped vase-umbrella crown"
+ },
+ "alethopteris": {
+  "tall": 1.15,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Fronds of Medullosa, a robust medullosan seed fern"
+ },
+ "aleuria": {
+  "tall": 0.8,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Shallow, wide, wavy sessile saucers"
+ },
+ "allium": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect leafless scape above narrow basal leaves"
+ },
+ "alnus": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "narrow pyramidal-oval crown"
+ },
+ "aloe": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical succulent rosette"
+ },
+ "alternanthera": {
+  "tall": 0.9,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Sprawling, more branched stems than Ludwigia"
+ },
+ "amanita_muscaria": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Defines its form: classic fly agaric"
+ },
+ "amphiroa": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bushy forked jointed branches, spreading wider than Corallina"
+ },
+ "andropogon": {
+  "tall": 1.3,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#6b4a55",
+  "basis": "known",
+  "why": "Tall erect culms turning purplish-bronze"
+ },
+ "aneurophyton": {
+  "tall": 1.25,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Reconstructed as tall woody shrub, several metres"
+ },
+ "angelica": {
+  "tall": 1.2,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall stout hollow stems with large umbels"
+ },
+ "angulocellularia": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bushy dendritic, narrower and angular vs Epiphyton"
+ },
+ "ankyropteris": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small clambering fern spreading over trunks"
+ },
+ "annalepis": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Known from sporophylls; habit inferred from Isoetes-like quillworts"
+ },
+ "anomozamites": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; small bushy plant inferred from Wielandiella-type relatives"
+ },
+ "anthracoporella": {
+  "tall": 1.1,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Branched thicket-forming dasyclad, spreading"
+ },
+ "aphralysia": {
+  "tall": 0.7,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Thin coatings on grains; affinity uncertain, inferred"
+ },
+ "apidium": {
+  "tall": 1.2,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small club-shaped dasyclad; inferred from thin sections"
+ },
+ "araripia": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leafy flowering shoots; small magnoliid shrub inferred"
+ },
+ "araucaria_mirabilis": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Known from cones; Bunya-pine section relative, typical araucarian habit"
+ },
+ "araucarioxylon": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Logs only (A. arizonicum); tall clean boles like emergent Araucaria"
+ },
+ "arbutus": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "#8A4A34",
+  "basis": "known",
+  "why": "irregular spreading crown; red-brown peeling bark"
+ },
+ "archaeanthus": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from Magnoliaceae (Magnolia): typical magnolia-like tree"
+ },
+ "archaefructus": {
+  "tall": 0.85,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Whole plants: slender water-supported herb, short stems"
+ },
+ "archaeocalamites": {
+  "tall": 1.1,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Ribbed stem casts; branched habit inferred from calamites"
+ },
+ "archaeolithophyllum": {
+  "tall": 0.8,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low undulating leafy crusts and blades"
+ },
+ "archaeolithoporella": {
+  "tall": 0.75,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin laminar crusts binding reef"
+ },
+ "archaeomarasmius": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Marasmioid: small cap on long wiry stipe"
+ },
+ "archaeopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Beck reconstruction: conifer-like trunk to 30 m, spiral frond-branches"
+ },
+ "archaeosigillaria": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Sturdy erect small tree-like stem, arborescent forerunner"
+ },
+ "arcyria": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stalked cylindrical sporangia with expanding capillitium"
+ },
+ "armillaria": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Ringed stems, convex caps, moderately tall clusters"
+ },
+ "artemisia": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#7d776c",
+  "basis": "known",
+  "why": "Rounded sagebrush with grey shredding bark"
+ },
+ "arthropitys": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "A. bistriata (Chemnitz) reconstructed with highly branched broad crown"
+ },
+ "aseroe": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Drawn by its own stinkhorn form: stalk, slimy disc, forked red arms"
+ },
+ "asparagopsis": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect axes with pyramidal fluffy plumes"
+ },
+ "asteroxylon": {
+  "tall": 1.2,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect leafy axes ~50 cm from rhizome; tall, narrow"
+ },
+ "atopochara": {
+  "tall": 1.0,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Clavatoracean; inferred broad bushy thallus bearing utricles"
+ },
+ "autunia": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small peltasperm with stiff upright fronds"
+ },
+ "avicennia": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#8E8A7E",
+  "basis": "known",
+  "why": "lower, shrubby, wider; smooth pale grey bark"
+ },
+ "azolla": {
+  "tall": 0.7,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat floating carpet of tiny fronds"
+ },
+ "azolla_arctica": {
+  "tall": 0.7,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny fronds in flat floating mats"
+ },
+ "bacinella": {
+  "tall": 1.0,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Bubbly nodular calcified mats; inferred from thin sections"
+ },
+ "baiera": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; smaller ginkgophyte tree assumed"
+ },
+ "bamboo": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#7A8650",
+  "basis": "known",
+  "why": "clumps of straight green culms"
+ },
+ "banksia": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical rounded banksia shrub"
+ },
+ "baobab": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#8A7C6E",
+  "basis": "known",
+  "why": "swollen trunk; smooth grey-pinkish bark"
+ },
+ "baragwanathia": {
+  "tall": 1.05,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thick leafy axes with very long (4 cm) leaves; broad"
+ },
+ "barinophyton": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Long fertile spikes of double-rowed sporangia on branched axes"
+ },
+ "bathurstia": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small toothed zosterophyll with lateral sporangial spikes"
+ },
+ "bauhinia": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "small, often multi-trunked spreading tree"
+ },
+ "beggiatoa": {
+  "tall": 0.75,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin white patchy mats over sediment"
+ },
+ "beresella": {
+  "tall": 1.2,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Unbranched cylindrical tube; inferred from thin sections"
+ },
+ "bertholletia": {
+  "tall": 1.35,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "very tall straight bole, crown only at top"
+ },
+ "betula": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "Droop",
+  "accent": "#B8B4AA",
+  "basis": "known",
+  "why": "slender; pendulous branch tips; white bark"
+ },
+ "betula_nana": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "#5e4038",
+  "basis": "known",
+  "why": "Low spreading, reddish-brown twigs"
+ },
+ "bjuvia": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Florin reconstruction: tall trunk, crown of entire leaves"
+ },
+ "bladderwrack": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect dichotomous straps buoyed upward by bladders"
+ },
+ "boletus_edulis": {
+  "tall": 0.85,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Squat bulbous stem under fat broad cap"
+ },
+ "bombax": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#8A8278",
+  "basis": "known",
+  "why": "tall buttressed trunk, whorled horizontal branches; grey bark"
+ },
+ "bosworthia": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect branched thallus several cm tall"
+ },
+ "bothrodendron": {
+  "tall": 1.15,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#7A766A",
+  "basis": "inferred",
+  "why": "Trunks; tall slender, smooth paler bark"
+ },
+ "botomaella": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small fans of calcified tubes; inferred from thin sections"
+ },
+ "botryococcus": {
+  "tall": 0.75,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Floating colonies crowding near the lake surface in blooms"
+ },
+ "botryopteris": {
+  "tall": 0.8,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small fern with tiny fronds, often epiphytic"
+ },
+ "bougainvillea": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#6E604E",
+  "basis": "known",
+  "why": "Thorny shrubby scrambler, lower than true lianas; woody grey-brown stems"
+ },
+ "bouteloua": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short fine-leaved tuft, low curved spikes"
+ },
+ "brachychiton": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#7A7C6A",
+  "basis": "known",
+  "why": "pyramidal crown on straight trunk; green-grey bark"
+ },
+ "brachyphyllum": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage genus; dry-coast scale-leaved tree, slightly squat assumed"
+ },
+ "brachystegia": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "flat-topped umbrella miombo crown"
+ },
+ "bromeliad": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad open tank rosette of spreading leaves"
+ },
+ "bryopsis": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Soft narrow pinnate plumes"
+ },
+ "butea": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "small crooked tree, irregular branches"
+ },
+ "buthotrephis": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Branching compressions; form-genus, habit inferred"
+ },
+ "cabomba": {
+  "tall": 1.2,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall stems with fan-shaped finely cut leaves"
+ },
+ "caia": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny forked axes, smaller than Cooksonia"
+ },
+ "calamites": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Jointed upright trunk with whorled branches, reference form"
+ },
+ "calamodendron": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Wood only; thick wood suggests stouter, shorter calamite"
+ },
+ "calamophyton": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Giesen & Berry: short trunk, finger-like branch crown"
+ },
+ "calamus": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Climbing palm with spiny sheathed whips; typical of its shape"
+ },
+ "calcifolium": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Low curled leaf-like blades; inferred from sections"
+ },
+ "callianthus": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small flowers; small compact herb inferred"
+ },
+ "callistophyton": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Anatomy shows scrambling, sprawling stems"
+ },
+ "calluna": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#5a4535",
+  "basis": "known",
+  "why": "Taller wiry heath than arctic dwarfs, dark stems"
+ },
+ "caltha": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low robust clump of large round leaves"
+ },
+ "calvatia": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Globose, slightly flattened, stemless"
+ },
+ "cambrian_lake_mats": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Lake mats; inferred from modern cyanobacterial mats"
+ },
+ "canrightia": {
+  "tall": 0.9,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flowers/fruits only; bushy chloranthoid habit inferred"
+ },
+ "cantharellus": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical funnel with wavy flared margin"
+ },
+ "carya": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#6E665C",
+  "basis": "known",
+  "why": "tall narrow-oblong crown; shaggy grey bark"
+ },
+ "cassia_fistula": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "medium open crown; pendulous racemes, not branches"
+ },
+ "castanea": {
+  "tall": 1.05,
+  "wide": 1.15,
+  "pose": "Twist",
+  "accent": "",
+  "basis": "known",
+  "why": "broad crown; old trunks spirally twisted fissured bark"
+ },
+ "castanopsis": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "dense evergreen rounded crown"
+ },
+ "cathaysiodendron": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Compressions; lepidodendrid relative, near-typical"
+ },
+ "caulerpa": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Creeping stolons with short erect fronds"
+ },
+ "caulerpa_racemosa": {
+  "tall": 0.85,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Creeping runners with short bead-bearing branchlets"
+ },
+ "caulerpa_taxifolia": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low pinnate fronds rising from creeping stolons"
+ },
+ "cave_glowworm_fungus": {
+  "tall": 0.7,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Generic cave hyphomycetes; thin spreading film inferred"
+ },
+ "cayeuxia": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Fan-shaped radiating calcified bushes"
+ },
+ "cedrus": {
+  "tall": 0.9,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "#5E5650",
+  "basis": "known",
+  "why": "Flat-topped, wide horizontal tiers, dark grey fissured bark"
+ },
+ "ceiba": {
+  "tall": 1.15,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "#8A8A78",
+  "basis": "known",
+  "why": "buttressed giant; wide umbrella crown; grey-green bark"
+ },
+ "ceiba_in_seed": {
+  "tall": 1.2,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "#8A8A78",
+  "basis": "known",
+  "why": "kapok in fruit; tiered branches, less spread than old ceiba"
+ },
+ "cenchrus": {
+  "tall": 1.25,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Elephant grass: very tall cane-like clumps"
+ },
+ "ceratophyllum": {
+  "tall": 1.15,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bushy whorls crowded at stem tips"
+ },
+ "cercidiphyllum": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "often multi-stemmed, broad pyramidal-spreading"
+ },
+ "cercis": {
+  "tall": 0.8,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "low, broad, often multi-trunked small tree"
+ },
+ "chaenothecopsis": {
+  "tall": 0.85,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny pin-headed stalks in groups on resin"
+ },
+ "chaetocladus": {
+  "tall": 1.3,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall axis with whorls of hair-like branches"
+ },
+ "chaloneria": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Unbranched cormose stem, shorter and stouter than Pleuromeia"
+ },
+ "chara": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical whorled stonewort"
+ },
+ "chlorociboria": {
+  "tall": 0.95,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny shallow discs on short central stalks"
+ },
+ "chondrus": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short flattened dichotomous fan-like fronds"
+ },
+ "cinnamomum": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "camphor-laurel: broad, dense evergreen dome"
+ },
+ "cirsium": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect branched spiny stems"
+ },
+ "cladium": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall dense sawgrass stands"
+ },
+ "cladonia": {
+  "tall": 1.3,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall, densely branched fruticose cushions"
+ },
+ "cladophlebis": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage genus; inferred from osmundaceous ferns"
+ },
+ "clathropteris": {
+  "tall": 1.05,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Very broad lattice-veined leaves; inferred from Dipteris"
+ },
+ "clathrus_ruber": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Globose hollow lattice ball, sessile"
+ },
+ "clavaria_zollingeri": {
+  "tall": 1.1,
+  "wide": 0.8,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect slender tubular branches in narrow upright tufts"
+ },
+ "clavator": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Robust bushy clavatoracean thallus; inferred from utricles, related thalli"
+ },
+ "clematis": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "#807060",
+  "basis": "known",
+  "why": "Woody climber with grey-brown ribbed stems, moderate drape"
+ },
+ "clypeina": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Spaced disc-like whorls; inferred from calcified whorls"
+ },
+ "cobbania": {
+  "tall": 0.8,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small floating Pistia-like rosettes"
+ },
+ "cocos": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "Lean",
+  "accent": "#8A8274",
+  "basis": "known",
+  "why": "slender curving trunk leaning seaward; grey ringed"
+ },
+ "codiaceans": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Spongy, dichotomously branched bushy thalli"
+ },
+ "codium": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Spongy dichotomous finger branches, bushy"
+ },
+ "coelosphaeridium": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Globular dasyclad, broad knobbly surface"
+ },
+ "colpodexylon": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Herbaceous leafy axes with trifurcate leaves, moderately branched"
+ },
+ "comia": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Frond foliage; habit inferred from peltasperms"
+ },
+ "coniopteris": {
+  "tall": 1.15,
+  "wide": 1.15,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; large arching dicksoniaceous fronds inferred"
+ },
+ "cooksonia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical isotomous forked axes with terminal sporangia"
+ },
+ "cooksonia_barrandei": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small, slightly lower than C. pertoni"
+ },
+ "coprinites": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small pleated bell cap from amber, less elongate"
+ },
+ "coprinus_comatus": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall cylindrical shaggy cap, narrow"
+ },
+ "corallina": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect pinnate jointed fronds in tufts"
+ },
+ "coralline_algae": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Spreading crusts with knobby protuberances"
+ },
+ "cordaites": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall slender trunk, crown only at top (Grand'Eury/Rothwell)"
+ },
+ "cornus_florida": {
+  "tall": 0.8,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "flat-topped, strongly horizontal tiered branches"
+ },
+ "corynepteris": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fertile fronds; habit inferred from zygopterid ferns"
+ },
+ "cosmochlaina": {
+  "tall": 0.8,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fragmentary cellular cuticle-like crust; affinity uncertain"
+ },
+ "cotinus": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "bushy multi-stem shrub, wider than tall"
+ },
+ "couroupita": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall straight trunk with crown at top"
+ },
+ "crataegus": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "dense, low-branched rounded thorny crown"
+ },
+ "craterellus": {
+  "tall": 1.2,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Deep narrow hollow trumpet"
+ },
+ "credneria": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from Platanaceae (Platanus): broad riparian tree"
+ },
+ "crenaticaulis": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright axes with two rows of teeth, coiled tips"
+ },
+ "crossozamia": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves/megasporophylls; short-trunked early cycad"
+ },
+ "cryptocoryne": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Compact low rosette of lanceolate leaves"
+ },
+ "cryptospore_moss": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Spore-only; inferred from liverworts"
+ },
+ "ctenis": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; large fronds imply wider crown"
+ },
+ "cunninghamia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#6E4A3A",
+  "basis": "known",
+  "why": "Conical tree, red-brown peeling bark"
+ },
+ "cupressus": {
+  "tall": 1.2,
+  "wide": 0.75,
+  "pose": "Upswept",
+  "accent": "#6A5A4C",
+  "basis": "known",
+  "why": "Italian cypress: fastigiate, branches pressed upward"
+ },
+ "cyanolichenomycites": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Tiny charcoalified fragments; small thallus inferred"
+ },
+ "cycadeoidea": {
+  "tall": 0.75,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Squat barrel trunk, leaves in a low spreading crown"
+ },
+ "cycas": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#5A4E44",
+  "basis": "known",
+  "why": "Typical cycad, dark leaf-base-armoured trunk"
+ },
+ "cyclocrinites": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short stalk with ball-like head"
+ },
+ "cyclostigma": {
+  "tall": 1.05,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Chaloner: slender unbranched trunk, small dichotomous crown"
+ },
+ "cymodocea": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Medium flat strap leaves"
+ },
+ "cymopolia": {
+  "tall": 1.2,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect dichotomous bead chains with terminal tufts"
+ },
+ "czekanowskia": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Short shoots/leaves; smaller, narrower tree assumed"
+ },
+ "dalyia": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bushy branched thallus"
+ },
+ "danaeopsis": {
+  "tall": 1.1,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Huge pinnate fronds; habit inferred from marattialeans"
+ },
+ "daohugouthallus": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Subfruticose ciliate lobes, more erect than Parmelia"
+ },
+ "dasyclads": {
+  "tall": 1.1,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender stalk bearing small umbrella cap"
+ },
+ "dawsonites": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fertile fragments; pendulous sporangia clusters, Psilophyton-like habit inferred"
+ },
+ "delonix": {
+  "tall": 0.8,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "very flat umbrella crown, much wider than tall"
+ },
+ "diaphorodendron": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "DiMichele: tall pole, late-forming crown"
+ },
+ "dicksonia": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "#4E3E30",
+  "basis": "known",
+  "why": "Stout fibrous brown trunk, broad frond crown"
+ },
+ "dicranophyllum": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Slender stems with leaf tufts; reconstruction inferred"
+ },
+ "dicroidium": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Rhexoxylon trunks; spreading crown reconstructed"
+ },
+ "dictyophycus": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Net-like reticulate thallus, fairly broad"
+ },
+ "dictyophyllum": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Large palmate fronds; habit inferred from Dipteris"
+ },
+ "digitalis": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Single tall erect spike above basal rosette"
+ },
+ "dimorphosiphon": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small whorled calcified thallus; inferred from sections"
+ },
+ "diospyros_kaki": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#4A423C",
+  "basis": "known",
+  "why": "small rounded tree; dark blocky bark"
+ },
+ "diplopora": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cylindrical whorled dasyclad; inferred from calcified sleeves"
+ },
+ "dipterocarp": {
+  "tall": 1.3,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#8E8678",
+  "basis": "known",
+  "why": "very tall clean bole, small cauliflower crown; pale bark"
+ },
+ "discalis": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small spiny zosterophyll with stalked lateral sporangia"
+ },
+ "discoaster": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny star-shaped nannoliths of open warm seas, drifting deep in the water"
+ },
+ "distichophytum": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Sparsely branched upright axes with two-rowed sporangial spikes"
+ },
+ "donezella": {
+  "tall": 1.0,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Bushy calcified thickets; inferred from thin sections"
+ },
+ "doushantuophyton": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Narrow tufts of thin forked threads"
+ },
+ "drepanophycus": {
+  "tall": 1.15,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Robust creeping rhizome with erect spiny-leaved aerial axes"
+ },
+ "dryas": {
+  "tall": 0.8,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Prostrate evergreen mat with short flower stalks"
+ },
+ "drydenia": {
+  "tall": 1.15,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Large broad leafy fronds"
+ },
+ "dryophyllum": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from Fagaceae (Castanea/Quercus): broad rounded crown"
+ },
+ "duisbergia": {
+  "tall": 1.0,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stout, thick trunk densely leafy; broad and squat"
+ },
+ "durio": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall straight trunk, irregular dense crown"
+ },
+ "durvillaea": {
+  "tall": 1.3,
+  "wide": 1.15,
+  "pose": "Lean",
+  "accent": "",
+  "basis": "known",
+  "why": "Long thick straps swept and flailed by surf"
+ },
+ "dyad_spore_plant": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Spore-only; inferred low liverwort-like crust"
+ },
+ "early_flowers": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Generic early angiosperm herb; typical proportions inferred"
+ },
+ "early_grass": {
+  "tall": 0.85,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Early grasses from phytoliths; small tufted herb inferred"
+ },
+ "early_legumes": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Early Fabaceae from pods/leaves; low spreading herb inferred"
+ },
+ "early_moss": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical moss cushion"
+ },
+ "eathiestrobus": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Single cone; generic early pinaceous habit"
+ },
+ "eboracia": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fronds only; inferred from dicksoniaceous ferns"
+ },
+ "echinocactus": {
+  "tall": 0.75,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Squat globular barrel"
+ },
+ "echinodorus": {
+  "tall": 1.1,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad sword leaves spreading in rosette"
+ },
+ "ecklonia": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stiff stipe with spreading crown of blades"
+ },
+ "ediacaran_matground": {
+  "tall": 0.8,
+  "wide": 1.4,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Extensive wrinkled seafloor-wide carpet"
+ },
+ "eichhornia": {
+  "tall": 1.25,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect inflated petioles and emergent flower spike"
+ },
+ "elaeocarpus": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall straight buttressed trunk, narrow crown"
+ },
+ "elatides": {
+  "tall": 1.0,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots/cones; Cunninghamia-like conical tree inferred"
+ },
+ "elkinsia": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fronds and cupules; habit inferred from early seed ferns"
+ },
+ "elodea": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall leafy stems with whorls of three leaves"
+ },
+ "emiliania": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Single coccolith-plated cells spread through the open sea"
+ },
+ "emplectopteris": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fertile foliage; habit inferred from seed ferns"
+ },
+ "endochaetophora": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Spiny globose spore cases"
+ },
+ "endressinia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leafy branches only; generic magnoliid shrub inferred"
+ },
+ "enhalus": {
+  "tall": 1.35,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very long thick ribbon leaves"
+ },
+ "entada": {
+  "tall": 1.25,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "#6A5438",
+  "basis": "known",
+  "why": "Giant canopy liana with thick twisted brown stems"
+ },
+ "entoloma_hochstetteri": {
+  "tall": 1.15,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Conical cap on slender stem"
+ },
+ "eochara": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred slender early Charales"
+ },
+ "eohostimella": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fragmentary spiny axes; affinity and habit uncertain"
+ },
+ "eophyllophyton": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny plant with small fan-like forked fronds"
+ },
+ "ephedra": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "Upswept",
+  "accent": "#5e6e45",
+  "basis": "known",
+  "why": "Broom-like erect green jointed stems"
+ },
+ "epimastopora": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cylindrical dasyclad sleeve; inferred from plate fragments, living dasyclads"
+ },
+ "epiphyton": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect dendritic bushes of calcified filaments"
+ },
+ "equisetites": {
+  "tall": 1.25,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very thick, tall jointed stems along rivers"
+ },
+ "equisetum": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical jointed horsetail stems"
+ },
+ "eriophorum": {
+  "tall": 1.05,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender erect stems in narrow tufts"
+ },
+ "ernestiodendron": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flat spreading needle sprays suggest wider tiers"
+ },
+ "erythrina": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "gnarled, low, spreading frame; corky thorny bark"
+ },
+ "eucalyptus": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#A49C8C",
+  "basis": "known",
+  "why": "tall, sparse open crown; smooth pale shedding bark"
+ },
+ "eugonophyllum": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Upright undulating blades; inferred from thin sections"
+ },
+ "euphorbia": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Candelabra branches curving upward from short trunk"
+ },
+ "eusphenopteris": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; scrambling lyginopterid habit inferred, spreading"
+ },
+ "eviostachya": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small sphenopsid with whorled branches and cones"
+ },
+ "fagus": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#8E8C84",
+  "basis": "known",
+  "why": "forest-grown tall dome; smooth pale grey bark"
+ },
+ "fagus_purpurea": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#8E8C84",
+  "basis": "known",
+  "why": "open-grown specimen beech: lower, broader dome; grey bark"
+ },
+ "festuca": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense fine-leaved tussock"
+ },
+ "ficus": {
+  "tall": 1.0,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "#8A8478",
+  "basis": "known",
+  "why": "vast spread with aerial roots; smooth grey bark"
+ },
+ "ficus_aurea": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#8A8478",
+  "basis": "known",
+  "why": "Hemi-epiphyte with grey aerial roots wrapping host trunk"
+ },
+ "fisherites": {
+  "tall": 0.85,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flattened globe to disc, sunflower-patterned receptaculitid"
+ },
+ "fomes": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Deep hoof-shaped bracket, taller than wide"
+ },
+ "fontinalis": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Its own streaming form: long strands trailing in the current"
+ },
+ "fouquieria": {
+  "tall": 1.3,
+  "wide": 0.9,
+  "pose": "Upswept",
+  "accent": "#7a7466",
+  "basis": "known",
+  "why": "Unbranched whips rising from base, grey ridged"
+ },
+ "fraxinus": {
+  "tall": 1.2,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#8C8A82",
+  "basis": "known",
+  "why": "tall open oval crown; pale grey bark"
+ },
+ "frenelopsis": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots; cheirolepid shrub/small tree, reference shrubby form"
+ },
+ "freshwater_green_algae": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low films and short tufts spreading over lakebed"
+ },
+ "fuligo": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thick cushion-like aethalium"
+ },
+ "fuxianospira": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "Twist",
+  "accent": "",
+  "basis": "known",
+  "why": "Spirally coiled ribbon thallus"
+ },
+ "gangamopteris": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; smaller early glossopterid assumed"
+ },
+ "ganoderma": {
+  "tall": 1.2,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Kidney-shaped lacquered cap raised on lateral stalk"
+ },
+ "garwoodia": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Radiating calcified filament bushes; inferred from sections"
+ },
+ "geastrum": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Spore sac on collar with recurved rays; typical earthstar"
+ },
+ "gentiana": {
+  "tall": 0.8,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Near-stemless trumpets over low rosettes (G. acaulis type)"
+ },
+ "giant_kelp": {
+  "tall": 1.35,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very tall stipes rising to a surface canopy"
+ },
+ "gigantonoclea": {
+  "tall": 0.95,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Climbing gigantopterid with even larger leaves, broader spread"
+ },
+ "gigantopteris": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Hooked climbing stems with broad net-veined leaves"
+ },
+ "gilboaphyton": {
+  "tall": 0.9,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender scrambling axes spreading over trunks and ground"
+ },
+ "ginkgo_biloba": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#6A5E52",
+  "basis": "known",
+  "why": "Reference ginkgo, grey-brown furrowed bark"
+ },
+ "ginkgo_huttonii": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves/organs; Ginkgo-like tree, slightly broader assumed"
+ },
+ "ginkgo_yimaensis": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves/ovules; Ginkgo-like tree, slightly taller assumed"
+ },
+ "ginkgoites": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; broad Ginkgo-like crown assumed"
+ },
+ "girvanella": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tangled tube crusts and oncoid coatings"
+ },
+ "gleichenites": {
+  "tall": 0.85,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; low widely forking thickets inferred from Gleichenia"
+ },
+ "gloeocapsomorpha": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Colonial blooms of shallow seas; inferred from Botryococcus-like colonies"
+ },
+ "glomus": {
+  "tall": 0.75,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin extensive hyphal network through soil and roots"
+ },
+ "glossopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Permineralised trunks; tall conical deciduous tree"
+ },
+ "glyptostrobus": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#6E4A38",
+  "basis": "known",
+  "why": "Smaller, narrower than Taxodium; buttressed, fibrous brown bark"
+ },
+ "gondwanagaricites": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Compression fossil showing ordinary gilled cap and stipe"
+ },
+ "gosslingia": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Repeatedly forked, spreading axes with circinate tips"
+ },
+ "gracilaria": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect wiry cylindrical branches"
+ },
+ "green_algae": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Generic low green seaweed turf; typical of form"
+ },
+ "guangdedendron": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Wang 2019: short unbranched Sigillaria-like stems"
+ },
+ "gymnocodium": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Erect jointed segment chains; inferred from Galaxaura-like segments"
+ },
+ "gyroporella": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cylindrical dasyclad, fine whorls; inferred from sections"
+ },
+ "halimeda": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect chains of flat calcified segments, branching"
+ },
+ "halophila": {
+  "tall": 0.7,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low paired oval leaves on creeping rhizome"
+ },
+ "haloxylon": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "Twist",
+  "accent": "#8a8276",
+  "basis": "known",
+  "why": "Gnarled twisted trunk, pale grey bark"
+ },
+ "halymenia": {
+  "tall": 1.05,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad lobed rosy sheets"
+ },
+ "handroanthus": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "emergent ipe with rounded, irregular crown"
+ },
+ "handroanthus_chrysotrichus": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "smaller golden trumpet tree with spreading crown"
+ },
+ "haskinsia": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leafy stem fragments only; habit inferred from herbaceous lycopsids"
+ },
+ "hausmannia": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Fan leaves on long petioles from creeping rhizome"
+ },
+ "hedeia": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Forked axes ending in broad flat-topped sporangial corymbs"
+ },
+ "hedera": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#6E6248",
+  "basis": "known",
+  "why": "Root-clinging woody ivy, brownish stems, dense evergreen cover"
+ },
+ "hedstroemia": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fan-like branching tubes; inferred from thin sections"
+ },
+ "heidiphyllum": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; dense riverside stands imply smaller, narrower trees"
+ },
+ "helianthus": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall single erect stem with terminal head"
+ },
+ "heliconia": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Banana-like leaves on long petioles, broad clump"
+ },
+ "hepaticites": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Prostrate leafy liverwort shoots"
+ },
+ "hericium": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Pendent icicle-like spines hanging down from a cushion"
+ },
+ "hicklingia": {
+  "tall": 1.15,
+  "wide": 1.05,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense erect tuft of many forked axes"
+ },
+ "hirmeriella": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots/cones; cheirolepid trees reconstructed tall, narrow"
+ },
+ "honeggeriella": {
+  "tall": 0.8,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Anatomically preserved fragments; low thallus inferred"
+ },
+ "hormosira": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Bead chains hanging and draping from holdfast"
+ },
+ "horneophyton": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect forked axes from compact lobed corm, little spreading"
+ },
+ "hornwort": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thallus with erect horn-shaped sporophytes"
+ },
+ "hostinella": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Form genus for naked forked axes; inferred habit"
+ },
+ "hungerfordia": {
+  "tall": 1.05,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad lobed fan of repeatedly dichotomous branches"
+ },
+ "huvenia": {
+  "tall": 1.0,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Rhynia-like, slender with short lateral sporangial stalks"
+ },
+ "hydrangea": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low broad mound with heavy heads"
+ },
+ "hydrilla": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Long stems with small whorled leaves"
+ },
+ "hyenia": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short forked branchlets rising from creeping stem"
+ },
+ "hygrocybe": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small convex waxy cap on short stem"
+ },
+ "hymenaea": {
+  "tall": 1.05,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#8E8880",
+  "basis": "known",
+  "why": "large broad crown; smooth grey bark"
+ },
+ "hyphaene": {
+  "tall": 0.9,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "dichotomously forked trunks, broad multi-crown"
+ },
+ "hyrcantha": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Slender fertile axes with paired stalks; tall slender inferred"
+ },
+ "ibyka": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect main axis with whorled branchlets"
+ },
+ "ilex": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#7a786a",
+  "basis": "known",
+  "why": "Upright dense holly with smooth grey bark"
+ },
+ "inopinatella": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright fan-shaped frond on compressions"
+ },
+ "iridopteris": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Anatomy only; habit inferred from Ibyka"
+ },
+ "iris_pseudacorus": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect sword-leaf fans, shorter than reeds"
+ },
+ "ischadites": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Pear-shaped head, taller than wide"
+ },
+ "isoetes": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect tuft of stiff quill leaves"
+ },
+ "issinella": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Lime-walled tubes; inferred slender from thin sections"
+ },
+ "ivanovia": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin cup-shaped potato-crisp blades"
+ },
+ "jacaranda": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "open, irregular umbrella crown"
+ },
+ "jania": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small dense rounded tufts of fine branches"
+ },
+ "juglans": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall, broad rounded walnut crown"
+ },
+ "junggaria": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Poorly preserved compressions; inferred from Cooksonia-like plants"
+ },
+ "juniperus": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#7A5A48",
+  "basis": "known",
+  "why": "Shorter, bushy-columnar; shreddy reddish-brown bark"
+ },
+ "jurassic_cave_mould": {
+  "tall": 1.15,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Generic ascomycete cave moulds; fluffy raised white growth"
+ },
+ "kidstonophyton": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Single stalk topped with flat disc, narrow"
+ },
+ "kigelia": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "broad, dense rounded spreading crown"
+ },
+ "klitzschophyllites": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Whole small plants with fan-shaped spreading leaves"
+ },
+ "klukia": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fertile fronds; habit inferred from schizaealean ferns"
+ },
+ "kniphofia": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect scapes from broad grassy leaf clump"
+ },
+ "koelreuteria": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "open, irregular rounded crown"
+ },
+ "konglingiphyton": {
+  "tall": 1.05,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small narrow upright branching thallus"
+ },
+ "koninckopora": {
+  "tall": 1.0,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Narrow calcified dasyclad; inferred from sections"
+ },
+ "laburnum": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#6E7250",
+  "basis": "known",
+  "why": "small upright tree; smooth olive-green bark"
+ },
+ "laccaria_amethystina": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender fibrous stem, small flattish cap"
+ },
+ "lactarius_indigo": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short stem, depressed to funnelled broad cap"
+ },
+ "laetiporus": {
+  "tall": 1.1,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Large overlapping tiers of broad fleshy shelves"
+ },
+ "lagerstroemia": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "Upswept",
+  "accent": "#9A7A60",
+  "basis": "known",
+  "why": "multi-stemmed vase habit; smooth mottled tan exfoliating bark"
+ },
+ "laminaria": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "Lean",
+  "accent": "",
+  "basis": "known",
+  "why": "Flexible stipe bends over; broad digitate blade"
+ },
+ "larix": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#6A4E3E",
+  "basis": "known",
+  "why": "Open conical crown, scaly red-brown bark"
+ },
+ "larrea": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "Upswept",
+  "accent": "#4a4440",
+  "basis": "known",
+  "why": "Vase-shaped, slender branches ascending from base, dark nodes"
+ },
+ "laurus": {
+  "tall": 1.15,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "dense, narrow pyramidal evergreen crown"
+ },
+ "lavandula": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#76706a",
+  "basis": "known",
+  "why": "Compact low mound, grey-brown woody base"
+ },
+ "lebachia": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Florin reconstruction: slender walchian, regular whorled tiers"
+ },
+ "leclercqia": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small herbaceous, partly creeping leafy shoots"
+ },
+ "leefructus": {
+  "tall": 1.05,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Single fossil with long peduncle; slender herb as ranunculids"
+ },
+ "leonotis": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall square erect stems with tiered whorls"
+ },
+ "lepidodendron": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "40 m slender unbranched pole, small terminal crown"
+ },
+ "lepidodendropsis": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Stems only; mid-sized scale tree assumed"
+ },
+ "lepidophloios": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense crown of drooping leafy branches"
+ },
+ "lepidopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Frond foliage; plant habit inferred from peltasperms"
+ },
+ "lepidosigillaria": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Trunk fragments; smaller, Sigillaria-like habit"
+ },
+ "leptocycas": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Whole plant known: slender stem, sparse leaf crown"
+ },
+ "leptophloeum": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Bark compressions; slender lepidodendrid assumed"
+ },
+ "leucocoprinus": {
+  "tall": 1.2,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender stem, narrow ovoid-bell cap"
+ },
+ "leveillites": {
+  "tall": 1.3,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Long strap fronds; compressions, habit inferred"
+ },
+ "lilium": {
+  "tall": 1.15,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall unbranched leafy stem"
+ },
+ "liquidambar": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "pyramidal-oval crown, straight central leader"
+ },
+ "liriodendron": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "very tall straight trunk, narrow crown"
+ },
+ "lithocodium": {
+  "tall": 0.9,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Thick crusts and nodules; enigmatic, inferred from thin sections"
+ },
+ "lithops": {
+  "tall": 0.7,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat pebble-like leaf pairs at soil level"
+ },
+ "liverwort": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical thalloid liverwort lobes"
+ },
+ "lobatannularia": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoot foliage; broad lobed whorls"
+ },
+ "longostachys": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Cai & Chen reconstruction: few-metre trunk, small crown"
+ },
+ "lonicera": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#7A5A4A",
+  "basis": "known",
+  "why": "Modest twining climber with reddish-brown stems"
+ },
+ "ludwigia": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Ascending stems, taller and laxer than alligator weed"
+ },
+ "lupinus": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect dense spires above palmate-leaf clump"
+ },
+ "lycoperdon": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Pear-shaped with stem-like base"
+ },
+ "lycopodiopsis": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Known from stem anatomy only; habit inferred from small arborescent lycopsids"
+ },
+ "lycopodium": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical creeping clubmoss with upright branched shoots"
+ },
+ "lyginopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Scrambling seed fern, slender stems with glandular hairs; moderate size"
+ },
+ "lygodium": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#6A6A44",
+  "basis": "known",
+  "why": "Single twining frond rachis climbs metres; narrow column"
+ },
+ "lyonophyton": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stalked cup-shaped gametangiophores, ~1 cm"
+ },
+ "lythrum": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Clump of tall erect wand-like stems"
+ },
+ "macginitiea": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from Platanus; slightly more upright riparian habit"
+ },
+ "macrolepiota": {
+  "tall": 1.4,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very tall stem under wide flat parasol"
+ },
+ "macroneuropteris": {
+  "tall": 1.2,
+  "wide": 1.2,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Very large arching medullosan fronds"
+ },
+ "macroporella": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cylindrical dasyclad sleeve; inferred from fragments"
+ },
+ "magnolia": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "pyramidal to oval evergreen crown"
+ },
+ "magnolia_soulangeana": {
+  "tall": 0.8,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "#8A8880",
+  "basis": "known",
+  "why": "low multi-stemmed, wide as tall; smooth grey bark"
+ },
+ "majonica": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots/cones; small upright voltzian tree inferred"
+ },
+ "malus": {
+  "tall": 0.9,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "low, rounded, spreading small tree"
+ },
+ "mammoth_steppe_grass": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low graminoid tussocks preserved in permafrost"
+ },
+ "mangifera": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "dense symmetrical evergreen dome"
+ },
+ "marattiopsis": {
+  "tall": 1.1,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; inferred from living Marattia"
+ },
+ "marchantites": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat broad forking lobes"
+ },
+ "margaretia": {
+  "tall": 1.2,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Large tall branched tubular axes"
+ },
+ "mariopteris": {
+  "tall": 1.15,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Hook-climbing seed fern reaching higher into scale-tree canopy than Lyginopteris"
+ },
+ "marpolia": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense tangled filament tufts"
+ },
+ "mastopora": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Subspherical to ovoid knobbly calcified thallus"
+ },
+ "matonia": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Palmate frond atop long stipe from creeping rhizome"
+ },
+ "mauldinia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from Lauraceae (laurels): dense evergreen bushy crown"
+ },
+ "mauritia": {
+  "tall": 1.25,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "very tall straight trunk, large fan crown"
+ },
+ "medullosa": {
+  "tall": 0.85,
+  "wide": 1.25,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Short stem, huge arching drooping fronds"
+ },
+ "medusaegraptus": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Ribbon-like branches; known from compressions, habit inferred"
+ },
+ "megaphyton": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Trunk compressions; fronds in two rows, narrow crown"
+ },
+ "mesoxylon": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Costanza: shrubby, stilt-rooted mangrove-like cordaite"
+ },
+ "metasequoia": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#7A4A36",
+  "basis": "known",
+  "why": "Narrow-conical, fluted trunk, reddish fibrous bark"
+ },
+ "metrosideros": {
+  "tall": 0.85,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "broad dome, multi-trunked with aerial roots"
+ },
+ "metzgeriothallus": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Narrow ribbon thalli forking outward"
+ },
+ "microvictoria": {
+  "tall": 0.85,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flower only; broad pads inferred from Victoria relatives"
+ },
+ "mizzia": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect chains of spherical calcified beads"
+ },
+ "moellerina": {
+  "tall": 0.75,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred small sparse Devonian trochiliscid"
+ },
+ "monanthesia": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stout cycadeoid trunk like Cycadeoidea, slightly taller"
+ },
+ "monetianthus": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flower only; nymphaealean habit inferred"
+ },
+ "monstera": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#4E6A3A",
+  "basis": "known",
+  "why": "Root-climbing aroid; thick green stem, huge fenestrated leaves"
+ },
+ "montrichardia": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall unbranched arborescent arum stems in clumps"
+ },
+ "montsechia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Its own form: rootless, forking, densely small-leaved submerged stems"
+ },
+ "morania": {
+  "tall": 0.85,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad slimy sheets of colonies"
+ },
+ "morchella": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical honeycombed conical cap on hollow stem"
+ },
+ "moresnetia": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cupules only; Elkinsia-like small shrub inferred"
+ },
+ "musa": {
+  "tall": 0.75,
+  "wide": 1.1,
+  "pose": "Droop",
+  "accent": "#6E7A4E",
+  "basis": "known",
+  "why": "short green pseudostem; huge arching drooping leaves"
+ },
+ "muscites": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small leafy shoot fragments; inferred from mosses"
+ },
+ "mycena_chlorophos": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small convex bonnet on short slender stem"
+ },
+ "mycena_luxcoeli": {
+  "tall": 1.3,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny cap on long thin stem, longer than chlorophos"
+ },
+ "mycocarpon": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small spherical sporocarp with hyphal mantle"
+ },
+ "myriophyllum": {
+  "tall": 1.3,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Long stems with feathery whorls reaching surface"
+ },
+ "naiadita": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small erect leafy shoots"
+ },
+ "najas": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low, bushy, much-branched brittle stems"
+ },
+ "nelumbites": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small peltate leaves; habit inferred from Nelumbo"
+ },
+ "nelumbo": {
+  "tall": 1.25,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Peltate leaves raised high on tall petioles"
+ },
+ "nematasketum": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Tubular axes from fragments; nematophyte affinity uncertain"
+ },
+ "nematoplexus": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Tangled tubes known from chert; nematophyte affinity uncertain"
+ },
+ "nematothallus": {
+  "tall": 0.8,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small crust patches of tubes; affinity uncertain"
+ },
+ "neocalamites": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall slender jointed stems with free leaves"
+ },
+ "neomeris": {
+  "tall": 0.95,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small club-shaped thallus, short and narrow"
+ },
+ "neonothopanus": {
+  "tall": 0.9,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Clustered convex caps on short stems at palm bases"
+ },
+ "nepenthes": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Scrambling climbing stems sprawl over neighbours"
+ },
+ "nereocystis": {
+  "tall": 1.4,
+  "wide": 0.8,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Long whip stipe; blades hang from terminal float"
+ },
+ "neuropteris": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; habit inferred from medullosan seed ferns"
+ },
+ "nilssonia": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; generic cycad habit assumed"
+ },
+ "nitella": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Delicate ecorticate stems, lax and slender"
+ },
+ "noeggerathia": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Reconstructed with unbranched stem and frond crown"
+ },
+ "noeggerathiopsis": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; Gondwanan cordaite, modest tree assumed"
+ },
+ "nordenskioldia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from Trochodendron: whorled, tiered branching"
+ },
+ "nothia": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Creeping rhizome with taller bumpy aerial axes"
+ },
+ "nothofagus": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall tree with flat horizontal foliage tiers"
+ },
+ "nuia": {
+  "tall": 1.2,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Tiny upright unbranched cylinders; inferred from thin sections"
+ },
+ "nuphar": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flowers held well above water"
+ },
+ "nymphaea": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical floating pads and flowers"
+ },
+ "nypa": {
+  "tall": 0.7,
+  "wide": 1.15,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "trunkless; fronds rise erect from prostrate rhizome"
+ },
+ "nyssa": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "pyramidal-oval with horizontal branching"
+ },
+ "odontopteris": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; habit inferred from medullosans"
+ },
+ "olea": {
+  "tall": 0.8,
+  "wide": 1.05,
+  "pose": "Twist",
+  "accent": "#7E7A70",
+  "basis": "known",
+  "why": "low, gnarled twisted trunk; grey bark"
+ },
+ "oman_sporangia": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Sporangium fragments; inferred from liverwort-like plants"
+ },
+ "omphalotus": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense clusters of sizeable funnel caps on stems"
+ },
+ "onoclea": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect fronds from creeping rhizome, modest height"
+ },
+ "onychiopsis": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Narrow finely cut fronds; habit inferred"
+ },
+ "ophiocordyceps": {
+  "tall": 1.15,
+  "wide": 0.8,
+  "pose": "Lean",
+  "accent": "",
+  "basis": "known",
+  "why": "Single stroma from ant's neck, typically curved"
+ },
+ "opuntia": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Branching jointed pads spreading sideways"
+ },
+ "orchids": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Generic orchids; typical proportions"
+ },
+ "ord_liverwort_crust": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Spore-only; inferred patchy small liverwort thalli"
+ },
+ "orestovia": {
+  "tall": 1.15,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Thick ribbon stems from coals; habit inferred"
+ },
+ "osmunda": {
+  "tall": 1.2,
+  "wide": 1.0,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect vase-like clump of tall fronds"
+ },
+ "otovicia": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Kerp reconstruction: smallish walchian tree"
+ },
+ "otozamites": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage genus; slightly taller williamsonian shrub inferred"
+ },
+ "ovulites": {
+  "tall": 1.0,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Chains of egg-shaped segments; inferred from articulated relatives"
+ },
+ "oxroadia": {
+  "tall": 0.85,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small herbaceous lycopsid with slender forked shoots"
+ },
+ "pachypteris": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; low spreading coastal shrub inferred"
+ },
+ "pachytheca": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Near-perfect sphere of radiating tubes"
+ },
+ "padina": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small rolled fan, funnel-like cupping"
+ },
+ "pagiophyllum": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage genus; araucarian/cheirolepid-like upright tree assumed"
+ },
+ "palaeancistrus": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Clamped hyphae fragments; ordinary basidiomycete mycelium inferred"
+ },
+ "palaeoagaricites": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Amber cap fragment; small agaric proportions inferred"
+ },
+ "palaeoanellus": {
+  "tall": 0.85,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Sparse hyphae bearing trapping rings, amber"
+ },
+ "palaeoblastocladia": {
+  "tall": 1.0,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Microscopic thalli with terminal sporangia on stalks"
+ },
+ "palaeochara": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred slender Chara-like plant"
+ },
+ "palaeodasycladus": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Dasyclad with broad secondary laterals; inferred"
+ },
+ "palaeofibulus": {
+  "tall": 1.0,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Clamped hyphae in peat; denser mat than Palaeancistrus inferred"
+ },
+ "palaeomyces": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Hyphae with vesicles inside plant tissue, Rhynie chert"
+ },
+ "palaeonitella": {
+  "tall": 0.8,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small delicate Nitella-like thalli in Rhynie chert"
+ },
+ "palaeoporella": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Branched calcified thallus; inferred from Halimeda-like relatives"
+ },
+ "palaeosclerotium": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small spherical fruiting body"
+ },
+ "paleoclavaria": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small amber clavarioid fragment; slender sparse branching inferred from Clavariaceae"
+ },
+ "paleoophiocordyceps": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short paired stromata from scale insect head"
+ },
+ "paleopyrenomycites": {
+  "tall": 1.25,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Narrow flask-shaped perithecia with necks, not open cups"
+ },
+ "pallaviciniites": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thallus with midrib and erect lateral wings"
+ },
+ "panellus": {
+  "tall": 0.75,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small fan caps on stubby lateral stalks, shelving on wood"
+ },
+ "papaver": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Corn poppy: branched wiry stems to 60 cm"
+ },
+ "papaver_radicatum": {
+  "tall": 0.8,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dwarf arctic tufted poppy with short scapes"
+ },
+ "papyrus": {
+  "tall": 1.3,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall culms with wide spreading umbel heads"
+ },
+ "paracalamites": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Pith casts only; inferred from calamitean horsetails"
+ },
+ "paralycopodites": {
+  "tall": 0.9,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Branched early: broad crown along much of trunk"
+ },
+ "pararaucaria": {
+  "tall": 1.0,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cones only; slender cheirolepid tree inferred"
+ },
+ "parka": {
+  "tall": 0.75,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small flat disc-shaped thallus"
+ },
+ "parmelia": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Adpressed foliose lobes, broad flat rosette"
+ },
+ "parrotia": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#8A7E68",
+  "basis": "known",
+  "why": "low horizontal multi-stem; mottled flaking bark"
+ },
+ "passiflora": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#5E7A44",
+  "basis": "known",
+  "why": "Herbaceous green tendril vine, smaller than woody twiners"
+ },
+ "paulownia": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "#7E7A70",
+  "basis": "known",
+  "why": "coarse broad rounded crown; smooth grey bark"
+ },
+ "paurodendron": {
+  "tall": 0.8,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny shoot on a rhizomorph; Selaginella-like"
+ },
+ "peltaspermum": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fronds/seeds only; upright seed-fern shrub inferred"
+ },
+ "penicillium": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Velvety raised colonies of brush-like conidiophores"
+ },
+ "penicillus": {
+  "tall": 1.2,
+  "wide": 0.8,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Stalk topped by erect brush of filaments"
+ },
+ "pentoxylon": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Organ reconstruction: small upright tree-shrub, short shoots"
+ },
+ "permocalculus": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Segmented calcified thallus; inferred from gymnocodiacean fragments"
+ },
+ "pertica": {
+  "tall": 1.3,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall monopodial main axis with four-ranked laterals, ~1 m"
+ },
+ "phallus_indusiatus": {
+  "tall": 1.3,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall stalk with long lacy skirt"
+ },
+ "phellinites": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thick woody perennial bracket, Phellinus-like"
+ },
+ "phoenicopsis": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Short-shoot leaf tufts; narrower czekanowskialean tree assumed"
+ },
+ "phoenix": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#7A6450",
+  "basis": "known",
+  "why": "tall trunk of rough leaf bases"
+ },
+ "phragmites": {
+  "tall": 1.25,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very tall slender culms with plume heads"
+ },
+ "phylladoderma": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; low spreading peltasperm inferred"
+ },
+ "phylloid_algae": {
+  "tall": 0.85,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low, broad, cupped potato-chip blades"
+ },
+ "phyllospadix": {
+  "tall": 1.15,
+  "wide": 0.8,
+  "pose": "Lean",
+  "accent": "",
+  "basis": "known",
+  "why": "Long narrow leaves streaming in wave surge"
+ },
+ "phyllotheca": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright jointed stems with leaf collars"
+ },
+ "physarum": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat fan-shaped veined plasmodium spreading widely"
+ },
+ "physoporella": {
+  "tall": 1.3,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cylindrical dasyclad sleeve; inferred from thin sections, living dasyclads"
+ },
+ "picea": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#6A5A50",
+  "basis": "known",
+  "why": "Narrow spire, grey-brown scaly bark"
+ },
+ "pinus": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#6E4A36",
+  "basis": "known",
+  "why": "Typical pine, plated orange-brown bark"
+ },
+ "pinus_pinea": {
+  "tall": 0.95,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "#7A5A44",
+  "basis": "known",
+  "why": "Broad flat umbrella crown, plated orange-brown bark"
+ },
+ "piper": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "#5E7040",
+  "basis": "known",
+  "why": "Slender green jointed stems, adventitious-root climber, narrower spread than ivy"
+ },
+ "pitus": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Logs a metre thick; large stout tree"
+ },
+ "platanus": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "#A09A86",
+  "basis": "known",
+  "why": "large broad crown; mottled cream-grey flaking bark"
+ },
+ "pleuromeia": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall slender unbranched trunk with terminal leaf tuft and cone"
+ },
+ "pleurotus": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad fleshy oyster shelves, thinner than polypores"
+ },
+ "pluricarpellatia": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Whole plants: peltate leaves on long slender petioles"
+ },
+ "poa": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical meadow grass proportions"
+ },
+ "podozamites": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leafy shoots only; open-crowned tree from relatives"
+ },
+ "polysporia": {
+  "tall": 1.0,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Shrubby, much-branched with terminal cones; broad"
+ },
+ "populus_deltoides": {
+  "tall": 1.2,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "massive tall, broad cottonwood crown"
+ },
+ "populus_tremuloides": {
+  "tall": 1.15,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "#A8A898",
+  "basis": "known",
+  "why": "narrow columnar crown; smooth greenish-white bark"
+ },
+ "porphyra": {
+  "tall": 1.15,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin elongate blades, taller than broad"
+ },
+ "posidonia": {
+  "tall": 1.25,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Long dense strap leaves up to 1 m"
+ },
+ "potamogeton": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Its own pondweed form: sinuous stems, floating oval leaves"
+ },
+ "primochara": {
+  "tall": 0.95,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Early stonewort; inferred slender Chara-like"
+ },
+ "proaulopora": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small calcified tube clusters; inferred from thin sections"
+ },
+ "protea": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Rounded multi-stemmed fynbos shrub"
+ },
+ "protolepidodendron": {
+  "tall": 0.8,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Actually small herbaceous lycopsid; kept short"
+ },
+ "protosalvinia": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thick lobed dichotomous flat thallus"
+ },
+ "protosphagnum": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaf fragments; inferred from Sphagnum"
+ },
+ "prototaxites": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Defines its form: tall unbranched trunk"
+ },
+ "prunus_persica": {
+  "tall": 0.85,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "#5A3A34",
+  "basis": "known",
+  "why": "small open-centred tree; dark reddish-brown bark"
+ },
+ "prunus_serrulata": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#6E3A30",
+  "basis": "known",
+  "why": "broad flat-topped crown; glossy red-brown banded bark"
+ },
+ "psaronius": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#5A4636",
+  "basis": "known",
+  "why": "Rossler reconstruction: root-mantled dark trunk, reference"
+ },
+ "pseudobornia": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Schweitzer reconstruction: tall single trunk to 20 m, sparse branches"
+ },
+ "pseudoctenis": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; long comb-like leaves imply wide spread"
+ },
+ "pseudofrenelopsis": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots; low spreading succulent-jointed shrub of saltmarsh"
+ },
+ "pseudogymnoascus": {
+  "tall": 0.9,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small powdery white patches on bat muzzles"
+ },
+ "pseudolarix": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#6E5E50",
+  "basis": "known",
+  "why": "Broad-conical spreading crown, grey-brown bark"
+ },
+ "pseudosporochnus": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Berry & Fairon-Demaret: slender trunk, compact crown"
+ },
+ "pseudotsuga": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#5A4232",
+  "basis": "known",
+  "why": "Very tall, thick dark furrowed corky bark"
+ },
+ "pseudovermiporella": {
+  "tall": 0.75,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Low worm-like encrusting tubes; inferred from thin sections"
+ },
+ "pseudovoltzia": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots/cones; small slender voltzian tree from relatives"
+ },
+ "psilophyton": {
+  "tall": 1.15,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright pseudomonopodial axes up to ~0.5 m"
+ },
+ "psygmophyllum": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; erect ginkgophyte shrub inferred"
+ },
+ "pterocarya": {
+  "tall": 1.0,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "wide, often multi-stemmed suckering crown"
+ },
+ "pterophyllum": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage genus; habit inferred from typical williamsonian shrubs"
+ },
+ "ptilophyllum": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage of williamsonian shrubs; compact stiff-leaved habit inferred"
+ },
+ "pueraria": {
+  "tall": 1.0,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "#7A6A50",
+  "basis": "known",
+  "why": "Smothers whole trees: very broad blanket, hairy brown stems"
+ },
+ "pyrus_calleryana": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "tight oval of steep upright branches"
+ },
+ "quadrocladus": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots only; dense short-needled branching suggests fuller crown"
+ },
+ "quatsinoporites": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fragmentary poroid basidiome; typical polypore shelf inferred"
+ },
+ "quercus": {
+  "tall": 0.95,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "massive, broad spreading rounded crown"
+ },
+ "rafflesia": {
+  "tall": 0.7,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Huge flower sitting directly on ground, no stem"
+ },
+ "rainforest_fern": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad rosette of strap leaves, wider than tall"
+ },
+ "ramaria": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense, bushy, broadly branched cauliflower-like clump"
+ },
+ "ranunculus_acris": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall branched meadow buttercup, to about 1 m"
+ },
+ "ranunculus_aquatilis": {
+  "tall": 1.05,
+  "wide": 1.15,
+  "pose": "Lean",
+  "accent": "",
+  "basis": "known",
+  "why": "Stream stems with filiform leaves trailing in current"
+ },
+ "receptaculites": {
+  "tall": 0.7,
+  "wide": 1.35,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad flat disc/dish, sunflower pattern"
+ },
+ "red_algae": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Branched erect red seaweeds, slightly taller than green turf"
+ },
+ "reduviasporonites": {
+  "tall": 0.8,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Chains of cells in vast blooms; affinity disputed"
+ },
+ "reinschia": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Botryococcus-like colonies; inferred from Botryococcus"
+ },
+ "rellimia": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fragmentary aneurophytalean; branched shrub inferred"
+ },
+ "remyophyton": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Delicate axes spreading widely by runners"
+ },
+ "renalcis": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Clustered kidney-shaped chambers in small bushes"
+ },
+ "renalia": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Pseudomonopodial axes with lateral fertile branches"
+ },
+ "rhabdoporella": {
+  "tall": 0.85,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small simple cylindrical dasyclad; inferred from sections"
+ },
+ "rhacophyton": {
+  "tall": 1.2,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bushy plant ~1 m with paired fronds"
+ },
+ "rhacopteris": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage fragments; inferred from early fern-like plants"
+ },
+ "rhizocarpon": {
+  "tall": 0.7,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very flat areolate crust in small patches"
+ },
+ "rhizophora": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "stilt-rooted mangrove, rounded crown"
+ },
+ "rhododendron": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad rounded shrub, crooked branches"
+ },
+ "rhynia": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect forked axes ~20 cm, upright from rhizome"
+ },
+ "rissikia": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage/cones; small podocarp-like tree inferred"
+ },
+ "rock_crust_cyanobacteria": {
+  "tall": 0.7,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very thin dark films on rock"
+ },
+ "rosa": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Arching canes typical of wild roses"
+ },
+ "rotala": {
+  "tall": 1.1,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender upright stems with small leaves"
+ },
+ "rothpletzella": {
+  "tall": 0.8,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin calcified sheets encrusting reef surfaces"
+ },
+ "rubus": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "Droop",
+  "accent": "#6a3a3a",
+  "basis": "known",
+  "why": "Arching thorny canes rooting at tips, purplish"
+ },
+ "ruffordia": {
+  "tall": 0.9,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Finely divided fronds; small habit inferred"
+ },
+ "rufloria": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; Angaran cordaite, assumed slightly smaller"
+ },
+ "rumex": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect leafy stem with tall seed spike"
+ },
+ "runcaria": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fertile fragments only; small plant inferred"
+ },
+ "russula": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short stout stem under flat-convex cap"
+ },
+ "sabal": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "straight medium trunk, rounded fan crown"
+ },
+ "sagenopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Caytonia leaves/cupules only; generic shrub habit inferred"
+ },
+ "saguaro": {
+  "tall": 1.3,
+  "wide": 0.8,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Tall column with arms bending sharply upward"
+ },
+ "salix_alba": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "broader, irregular crown than birch or aspen"
+ },
+ "salix_arctica": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Prostrate trailing stems pressed to ground"
+ },
+ "salopella": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Smaller Silurian rhyniophyte with elongate sporangia"
+ },
+ "salpingoporella": {
+  "tall": 1.25,
+  "wide": 0.75,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Slender small tube dasyclad; inferred from sections"
+ },
+ "salvia": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Lower bushier spikes than lupin"
+ },
+ "sanmiguelia": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short stem with large pleated spreading leaves"
+ },
+ "sapindopsis": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "inferred from early Platanaceae: smaller streamside tree"
+ },
+ "sarcoscypha": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Deep cup on a short stalk"
+ },
+ "sargassum": {
+  "tall": 1.0,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bushy branched thallus with lateral bladders"
+ },
+ "sarracenia": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect trumpet pitchers gathered in a narrow clump"
+ },
+ "sassafras": {
+  "tall": 1.0,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#6E4A38",
+  "basis": "known",
+  "why": "irregular oval crown; red-brown furrowed bark"
+ },
+ "sawdonia": {
+  "tall": 1.0,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Spiny K-branched axes sprawling over ground"
+ },
+ "saxifraga": {
+  "tall": 0.75,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "S. oppositifolia: prostrate trailing mats, flatter than Silene"
+ },
+ "schilderia": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Wood only; large logs imply tall slender bole"
+ },
+ "schizolepis": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Cones/shoots only; generic early pinaceous tree"
+ },
+ "schizoneura": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Jointed stems with split leaf sheaths, medium"
+ },
+ "sciadophyton": {
+  "tall": 0.8,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Rosette of stalks radiating outward, low and wide"
+ },
+ "sciadopitys": {
+  "tall": 1.1,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "#7A5040",
+  "basis": "known",
+  "why": "Narrow-conical crown, reddish-brown peeling bark"
+ },
+ "sclerocarya": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "#8A8278",
+  "basis": "known",
+  "why": "rounded spreading crown; grey mottled flaking bark"
+ },
+ "selaginella": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low, mat-forming spikemoss spreading widely"
+ },
+ "selaginellites": {
+  "tall": 0.8,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small Selaginella-like shoots, less spreading than living mats"
+ },
+ "senftenbergia": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fertile foliage only; inferred from schizaealean ferns"
+ },
+ "sequoia": {
+  "tall": 1.15,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#8A5038",
+  "basis": "known",
+  "why": "Tallest, narrow crown, thick red fibrous bark"
+ },
+ "sequoiadendron": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#985A40",
+  "basis": "known",
+  "why": "Massive stout trunk, cinnamon spongy bark"
+ },
+ "serrulacaulis": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "More erect toothed axes, narrower than Sawdonia"
+ },
+ "sigillaria": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Ribbed pole with grassy leaf tufts, reference"
+ },
+ "silene_acaulis": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tight domed cushion, more compact than saxifrage mats"
+ },
+ "silvianthemum": {
+  "tall": 0.85,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flower only; low saxifrage-like herb inferred"
+ },
+ "sinocylindra": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Clusters of unbranched upright cylinders"
+ },
+ "smilax": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#5A7040",
+  "basis": "known",
+  "why": "Green prickly tendril-climbing stems, medium vine"
+ },
+ "soil_crust": {
+  "tall": 0.8,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Very flat, broad microbial crust (living analogues)"
+ },
+ "solenopora": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Nodular to hemispherical calcified masses"
+ },
+ "solidago": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Panicle branches arch outward, one-sided recurved plumes"
+ },
+ "spartina_anglica": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stiff short culms in wide rhizomatous swards"
+ },
+ "spathodea": {
+  "tall": 1.0,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "dense, upright, relatively narrow crown"
+ },
+ "sphaerocodium": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low irregular lumpy encrusting nodules"
+ },
+ "sphagnum": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect shoots with capitula in dense carpets"
+ },
+ "sphenobaiera": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; ginkgo-like tree, slightly narrower assumed"
+ },
+ "sphenophyllum": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low scrambling stems with wedge-leaf whorls"
+ },
+ "sphenopteridium": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fronds with stout rachis; habit inferred from seed ferns"
+ },
+ "sphenopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Form genus foliage; typical lacy frond assumed"
+ },
+ "spirogyra": {
+  "tall": 0.75,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Unbranched filaments forming spreading slimy masses"
+ },
+ "spongiophyton": {
+  "tall": 0.85,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Prostrate pitted leathery dichotomous straps"
+ },
+ "sporogonites": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stalked capsules on setae up to 5 cm from mat"
+ },
+ "stauropteris": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small bushy leafless branching system"
+ },
+ "steganotheca": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Few-branched axes, elongate flat-topped sporangia; narrow"
+ },
+ "stellatochara": {
+  "tall": 1.05,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred typical porocharacean bushiness"
+ },
+ "stemonitis": {
+  "tall": 1.1,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense erect tufts of tall sporangia"
+ },
+ "stipa": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Long feathery awns arch and wave"
+ },
+ "stockmansella": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Creeping rhyniophyte with modest upright fertile axes"
+ },
+ "stratiotes": {
+  "tall": 1.05,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stiff serrated leaves in aloe-like rosette"
+ },
+ "strelitzia": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Fan clump of long-petioled paddle leaves"
+ },
+ "stromatolites": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical laminated domed mound"
+ },
+ "suillus": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Bolete with broad cap; stem slimmer than porcini"
+ },
+ "supaia": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Forked fronds; habit inferred from peltasperms"
+ },
+ "sutcliffia": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Stem anatomy; habit inferred from Medullosa, drooping fronds"
+ },
+ "svalbardia": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage/fertile shoots; smaller Archaeopteris-like tree assumed"
+ },
+ "swillingtonia": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; small slender early walchian assumed"
+ },
+ "sycidium": {
+  "tall": 0.8,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred small early charophyte"
+ },
+ "synchysidendron": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "DiMichele & Bateman: tall, Lepidodendron-like crown"
+ },
+ "syringa": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "suckering upright multi-stem shrub"
+ },
+ "taeniocrada": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fragments; ribbon axes in water, sprawling habit inferred"
+ },
+ "taeniopteris": {
+  "tall": 0.9,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Strap-leaf foliage only; low cycad-like plant inferred"
+ },
+ "tamarindus": {
+  "tall": 0.9,
+  "wide": 1.2,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "broad crown; branches droop from central trunk"
+ },
+ "tamarix": {
+  "tall": 1.0,
+  "wide": 1.2,
+  "pose": "Droop",
+  "accent": "#6e4436",
+  "basis": "known",
+  "why": "Feathery arching branches, reddish-brown twigs"
+ },
+ "tarthinia": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Small clustered chambers; inferred from Renalcis-like thin sections"
+ },
+ "tasmanites": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Larger spherical cysts, fewer and coarser specks"
+ },
+ "tatarina": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage/organs only; low peltasperm shrub inferred"
+ },
+ "taxodium": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "#7A5240",
+  "basis": "known",
+  "why": "Buttressed swamp tree, fibrous red-brown bark"
+ },
+ "tedelea": {
+  "tall": 0.9,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Permineralized foliage; low habit inferred"
+ },
+ "teixeiraea": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flower only; typical ranunculalean herb inferred"
+ },
+ "tempskya": {
+  "tall": 0.9,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#5A4A3A",
+  "basis": "known",
+  "why": "Root-matted false trunk, small fronds along upper part"
+ },
+ "tetrad_plant": {
+  "tall": 0.95,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Spore-only; inferred liverwort-like carpets"
+ },
+ "tetraxylopteris": {
+  "tall": 1.15,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Bushy progymnosperm reconstructed ~2 m, broad branching"
+ },
+ "teutloporella": {
+  "tall": 1.25,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Large tall dasyclad; inferred from calcified sleeves"
+ },
+ "thalassia": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broader, stiffer strap leaves, medium height"
+ },
+ "thalassocharis": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Stems/rhizomes only; inferred from Thalassodendron-like relatives"
+ },
+ "thalassocystis": {
+  "tall": 1.3,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Clusters of elongate bladder-like fronds"
+ },
+ "thalassodendron": {
+  "tall": 1.2,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright woody stems with terminal leaf fans"
+ },
+ "thallophyca": {
+  "tall": 0.9,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small cushion-like pseudoparenchymatous thallus"
+ },
+ "thaumatoporella": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Encrusting vesicular sheets; affinity uncertain, inferred"
+ },
+ "themeda": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#7a4a32",
+  "basis": "known",
+  "why": "Tufted savanna grass with red-brown culms"
+ },
+ "theobroma": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "low understory tree; spreading jorquette branch tiers"
+ },
+ "thioploca": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Sheath bundles protrude slightly above mud"
+ },
+ "thrombolites": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Its own form: clotted domes, unlayered"
+ },
+ "thuja": {
+  "tall": 1.05,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#7A4E3A",
+  "basis": "known",
+  "why": "Narrow conical crown, fibrous red-brown bark"
+ },
+ "tilia": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "tall ovoid dome, narrower than beech"
+ },
+ "tingia": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Known mainly from fronds; small erect frond-crowned stem inferred"
+ },
+ "todites": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage; inferred from Osmunda-like ferns"
+ },
+ "tortilicaulis": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "Twist",
+  "accent": "",
+  "basis": "known",
+  "why": "Characteristic spirally twisted axes"
+ },
+ "tortotubus": {
+  "tall": 0.8,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Isolated filament fragments; sparse thin hyphal mat inferred"
+ },
+ "trametes": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Thin, flat, wavy fans in tiers"
+ },
+ "trapa": {
+  "tall": 0.75,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat floating rosette of rhombic leaves"
+ },
+ "triassic_wood_rot": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Known only from decay in logs; thin shelf inferred from white-rot polypores"
+ },
+ "trichopitys": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots only; small, early ginkgophyte"
+ },
+ "trifolium": {
+  "tall": 0.85,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low creeping, spreading clover"
+ },
+ "trilete_spore_plant": {
+  "tall": 0.85,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Spore-only; inferred from earliest tiny polysporangiophytes"
+ },
+ "trimerophyton": {
+  "tall": 1.1,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stout axes with trifurcate fertile branching"
+ },
+ "triodia": {
+  "tall": 0.75,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low wide spiny hummocks"
+ },
+ "triticum_dicoccoides": {
+  "tall": 0.95,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#9c8650",
+  "basis": "known",
+  "why": "Slender sparse stems, golden straw when ripe"
+ },
+ "trizygia": {
+  "tall": 0.85,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Scrambling sphenophyll, smaller spread than Sphenophyllum"
+ },
+ "trochiliscus": {
+  "tall": 0.85,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Gyrogonites only; inferred small early charophyte"
+ },
+ "tsuga": {
+  "tall": 0.95,
+  "wide": 1.05,
+  "pose": "Droop",
+  "accent": "#5E4436",
+  "basis": "known",
+  "why": "Nodding leader and drooping branch tips, broader crown"
+ },
+ "tuber_magnatum": {
+  "tall": 0.9,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Irregular, lobed, flattened tuber"
+ },
+ "tuber_melanosporum": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Roughly globose warty tuber"
+ },
+ "tubiphytes": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Low encrusting knobby finger-like growths"
+ },
+ "tulipa": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Short wild steppe tulips with few leaves"
+ },
+ "typha": {
+  "tall": 1.1,
+  "wide": 0.85,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Narrow erect clump of strap leaves and spikes"
+ },
+ "udotea": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stiff fan held on distinct stalk"
+ },
+ "ullmannia": {
+  "tall": 1.0,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots only; narrower voltzian tree inferred"
+ },
+ "ulmus": {
+  "tall": 1.15,
+  "wide": 1.1,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "classic elm vase: branches fanning upward"
+ },
+ "ulodendron": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Trunks; two rows of lateral branches widen crown"
+ },
+ "ulva": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Typical ruffled green sheet"
+ },
+ "undaria": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Broad ruffled pinnate blade with midrib"
+ },
+ "urtica": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Erect unbranched stinging stems"
+ },
+ "uskiella": {
+  "tall": 1.0,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Repeatedly forking spreading axes with oval sporangia"
+ },
+ "usnea": {
+  "tall": 1.35,
+  "wide": 0.85,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Pendent beard-like fruticose strands hanging from branches"
+ },
+ "utricularia": {
+  "tall": 0.8,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Rootless, finely divided shoots spreading horizontally"
+ },
+ "vaccinium": {
+  "tall": 0.8,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "#4f6a3a",
+  "basis": "known",
+  "why": "Low shrub with green angled twigs"
+ },
+ "vallisneria": {
+  "tall": 1.3,
+  "wide": 0.9,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Long ribbon leaves arching over at surface"
+ },
+ "valonia": {
+  "tall": 1.2,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Ovoid single-cell vesicle, taller than wide"
+ },
+ "vendotaenia": {
+  "tall": 0.7,
+  "wide": 1.3,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Ribbons lying flat on seafloor, not standing"
+ },
+ "ventarura": {
+  "tall": 0.85,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Small Rhynie chert zosterophyll, slender axes"
+ },
+ "verbascum": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Single tall woolly spike from rosette"
+ },
+ "vermiporella": {
+  "tall": 0.85,
+  "wide": 1.2,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Tangled prostrate tube chains; habit inferred from thin sections"
+ },
+ "viburnum": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Upright multi-stemmed shrub"
+ },
+ "victoria": {
+  "tall": 0.75,
+  "wide": 1.35,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Huge flat rimmed floating pads"
+ },
+ "virginianthus": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flower only; upright Calycanthus-like shrub inferred"
+ },
+ "vitis": {
+  "tall": 1.1,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#6B5440",
+  "basis": "known",
+  "why": "Long woody vines with shaggy brown bark draped over canopy edges"
+ },
+ "voltzia": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots/cones; taller voltzian tree inferred from relatives"
+ },
+ "voltziopsis": {
+  "tall": 0.95,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Shoots/cones; average voltzian tree inferred"
+ },
+ "wahpia": {
+  "tall": 1.0,
+  "wide": 1.05,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Modest dichotomous branching, shorter than Bosworthia"
+ },
+ "walchia": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Reconstructed like small Norfolk pine, tiered whorls"
+ },
+ "waputikia": {
+  "tall": 1.05,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Dichotomous branching red alga, moderately narrow"
+ },
+ "washingtonia": {
+  "tall": 1.25,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "#8A7458",
+  "basis": "known",
+  "why": "tall slender trunk with brown dead-leaf skirt"
+ },
+ "wattieza": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Stein 2007: 8 m pole with branch crown, reference"
+ },
+ "weichselia": {
+  "tall": 1.15,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Frond fragments; inferred erect matoniaceous habit"
+ },
+ "welwitschia": {
+  "tall": 0.7,
+  "wide": 1.4,
+  "pose": "Droop",
+  "accent": "#4e4238",
+  "basis": "known",
+  "why": "Two leaves sprawl along ground from dark woody crown"
+ },
+ "welwitschiophyllum": {
+  "tall": 0.8,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Leaves only; low sprawling Welwitschia-like habit inferred"
+ },
+ "wengania": {
+  "tall": 0.9,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tiny compact globular thallus"
+ },
+ "wetheredella": {
+  "tall": 0.75,
+  "wide": 1.25,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Flat encrusting tubes; inferred from reef thin sections"
+ },
+ "wielandiella": {
+  "tall": 1.15,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Repeatedly forking slender stems give broad open bush"
+ },
+ "wildflowers": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Generic meadow herbs, typical proportions"
+ },
+ "williamsonia": {
+  "tall": 1.2,
+  "wide": 0.85,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Williamsonia sewardiana: slender upright trunk with terminal leaf crown"
+ },
+ "williamsoniella": {
+  "tall": 1.05,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Slender sparsely forking stems, narrower than Wielandiella"
+ },
+ "winfrenatia": {
+  "tall": 0.75,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat crust-like thallus with pitted surface, Rhynie chert"
+ },
+ "wisteria": {
+  "tall": 0.75,
+  "wide": 1.1,
+  "pose": "Twist",
+  "accent": "#7A766C",
+  "basis": "known",
+  "why": "twining, twisted grey woody stems trained wide"
+ },
+ "wisteria_vine": {
+  "tall": 1.2,
+  "wide": 1.1,
+  "pose": "",
+  "accent": "#7A7670",
+  "basis": "known",
+  "why": "Woody twiner climbing high into trees; grey smooth bark"
+ },
+ "wollemia": {
+  "tall": 0.9,
+  "wide": 0.8,
+  "pose": "",
+  "accent": "#5A3E2E",
+  "basis": "known",
+  "why": "Multi-stemmed narrow columnar tree with dark knobbly bark"
+ },
+ "woodwardia": {
+  "tall": 1.15,
+  "wide": 1.15,
+  "pose": "Droop",
+  "accent": "",
+  "basis": "known",
+  "why": "Large arching fronds of a chain fern"
+ },
+ "woodworthia": {
+  "tall": 1.1,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Logs only; long straight trunks of tall tree"
+ },
+ "xanthoria": {
+  "tall": 0.8,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Flat foliose rosettes of radiating lobes"
+ },
+ "xinicaulis": {
+  "tall": 0.9,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Trunk anatomy; very stout trunk, Wattieza-like crown"
+ },
+ "xylopteris": {
+  "tall": 0.95,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Foliage only; compact corystosperm shrub inferred"
+ },
+ "yarravia": {
+  "tall": 0.95,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fragmentary fertile tips only; habit inferred from rhyniophytoids"
+ },
+ "yucca": {
+  "tall": 1.35,
+  "wide": 0.95,
+  "pose": "",
+  "accent": "#5a5048",
+  "basis": "known",
+  "why": "Joshua tree: tall branched trunk, shaggy grey bark"
+ },
+ "yuccites": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Strap-leaved shoots; erect unbranched habit inferred from reconstructions"
+ },
+ "yuknessia": {
+  "tall": 1.1,
+  "wide": 0.9,
+  "pose": "",
+  "accent": "",
+  "basis": "known",
+  "why": "Tufts of long unbranched strands from holdfast"
+ },
+ "zelkova": {
+  "tall": 1.05,
+  "wide": 1.0,
+  "pose": "Upswept",
+  "accent": "#8A8278",
+  "basis": "known",
+  "why": "vase-shaped upswept branching; smooth grey flaking bark"
+ },
+ "zingiberopsis": {
+  "tall": 1.1,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Fossil leaves; leafy ginger shoots inferred from Zingiberaceae"
+ },
+ "ziziphus": {
+  "tall": 0.95,
+  "wide": 1.15,
+  "pose": "",
+  "accent": "#8a8478",
+  "basis": "known",
+  "why": "Spreading zigzag thorny branches, pale grey bark"
+ },
+ "zostera": {
+  "tall": 1.15,
+  "wide": 0.9,
+  "pose": "Lean",
+  "accent": "",
+  "basis": "known",
+  "why": "Long narrow very flexible leaves bent by currents"
+ },
+ "zosterophyllum": {
+  "tall": 1.05,
+  "wide": 0.9,
+  "pose": "Upswept",
+  "accent": "",
+  "basis": "known",
+  "why": "Dense tuft of erect axes from H-branched base"
+ },
+ "zygopteris": {
+  "tall": 1.0,
+  "wide": 1.0,
+  "pose": "",
+  "accent": "",
+  "basis": "inferred",
+  "why": "Known from stem anatomy; upright frond habit inferred"
+ }
+}

@@ -55,6 +55,15 @@ namespace NaturalHistory.World
         // Vertebrates, however small (a shrew, a small lizard, a minnow), are drawn at least this
         // big, with fewer members on the tile for it, so their shape still reads at a glance
         private const float MinVertebrateSpan    = 0.5f;
+        // ...and however thin its body (a brittle star's five thin arms, a sea lily's fronds, a
+        // stick insect), its silhouette is drawn at least about this big: a model is enlarged, up to
+        // MaxVisibleBoost times and MaxVisibleSpan, until a square as big as its largest silhouette (from above or the
+        // side) is this wide. Measured per model in the editor (Model Visibility, Data/model_visibility).
+        private const float MinVisibleSpan       = 0.22f;
+        private const float MaxVisibleBoost      = 3f;
+        // ...but never past this (in cells): a long slim body (a lizard, a millipede) has a small
+        // silhouette for its length too, yet its length already shows
+        private const float MaxVisibleSpan       = 0.6f;
         private const float ReserveSpan          = 0.9f; // bigger than this: keep neighbouring tiles free
         // Each species shows several wild colonies spread over its habitat, so browsing the map shows
         // the age's diversity everywhere, not only once near the start. Ages with few species get more
@@ -771,8 +780,34 @@ namespace NaturalHistory.World
         private static Mesh LoadMesh(SpeciesDefinition def)
         {
             var mesh = LoadMesh(def.model);
-            return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : IsCephalopod(def) ? FlagellaMeshes.ForArms(mesh) : mesh;
+            return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : IsCephalopod(def) ? FlagellaMeshes.ForArms(mesh)
+                 : Crawls(def) ? LimbMeshes.For(mesh, FusedLegs(def)) : mesh;
         }
+
+        // Arthropods and lobopodians of the seabed, which swim on the map but would walk and wave
+        // their antennae: their legs step in a wave along the body (LimbMeshes). Those that already
+        // row with paddles or flaps (sea scorpions, radiodonts: wingBeat) keep to that.
+        private static readonly HashSet<string> CrawlerGroups = new()
+        {
+            "Lobopodian", "Arthropod", "Trilobite", "Stem arthropod", "Stem chelicerate", "Synziphosurine",
+            "Horseshoe crab", "Aglaspidid", "Chasmataspidid", "Sea spider", "Scorpion", "Phyllocarid", "Prawn",
+            "Ostracod", "Eurypterid",
+        };
+        private static readonly HashSet<string> FusedLegGroups = new() { "Lobopodian" }; // legs remeshed into the body (Aysheaia, Hallucigenia)
+        public static bool FusedLegs(SpeciesDefinition def) => FusedLegGroups.Contains(def?.group ?? "");
+        public static bool Crawls(SpeciesDefinition def) =>
+            def != null && def.mapStyle == "Swim" && def.wingBeat <= 0f && CrawlerGroups.Contains(def.group ?? "");
+
+        // ...and the soft or long-bodied ones bend gently along their length as they go (heading
+        // swing at the tail, radians): lobopodians are worms on legs; the long-trunked arthropods
+        // flex a little. Shields and carapaces (trilobites, horseshoe crabs, ostracods) stay stiff.
+        private static readonly Dictionary<string, float> BodyFlex = new()
+        {
+            ["Lobopodian"] = 0.3f, ["Stem arthropod"] = 0.15f, ["Phyllocarid"] = 0.12f, ["Prawn"] = 0.12f, ["Scorpion"] = 0.12f,
+            // single species (by id) in groups that otherwise keep stiff
+            ["fuxianhuia_protensa"] = 0.15f, ["waptia_fieldensis"] = 0.12f, ["leanchoilia_superlata"] = 0.12f,
+            ["kylinxia_zhangi"] = 0.15f, ["tokummia_katalepsis"] = 0.1f, ["marrella_splendens"] = 0.08f,
+        };
 
         private static readonly string[] CephalopodGroups = { "cephalopod", "Ammonite", "ammonite", "Belemnite", "Bactritid", "Vampyropod", "Squid", "Octopus", "Cuttlefish", "Nautil" };
         public static bool IsCephalopod(SpeciesDefinition def) =>
@@ -846,29 +881,85 @@ namespace NaturalHistory.World
             return best;
         }
 
-        // Returns the size of one member on its tile (in cells).
-        private float BuildColony(HexCell cell, SpeciesDefinition def, Mesh mesh, ColonyStyle style, System.Random rng)
+        // The size of one member of a species' group on its tile (in cells), and how many members
+        // the group shows (`count`, from its style's layout): its real size, the age's zoom and the
+        // minimum sizes that keep the small and the thin ones visible (also the Model Visibility scan's)
+        public static float MemberSpan(SpeciesDefinition def, Mesh mesh, ColonyStyle style, GeologicalAge age, ref int count) =>
+            MemberSpan(def, mesh, style, age, ref count, out _);
+
+        // ...and how much it was enlarged for its silhouette (`boost`, 1 if not)
+        public static float MemberSpan(SpeciesDefinition def, Mesh mesh, ColonyStyle style, GeologicalAge age, ref int count, out float boost)
         {
-            float R(float min, float max) => min + (float)rng.NextDouble() * (max - min);
-            var (count, memberSpan, colonyRadius) = Layouts[style];
+            var (_, memberSpan, _) = Layouts[style];
             if (def.colonySize > 0) count = def.colonySize;
             // big birds and pterosaurs (pelicans, condors, flamingos, Pteranodon...): one to a tile
             bool flier = style == ColonyStyle.Soar || !string.IsNullOrEmpty(def.flightModel);
             if (flier && def.sizeCm >= LargeFlierCm) count = 1;
-            float zoom = AgeZoom(grid.DisplayedAge);
+            float zoom = AgeZoom(age);
             count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(zoom))); // bigger members, fewer of them
             float sizeSpan = SizeSpanPerSqrtMetre * Mathf.Sqrt(Mathf.Max(def.sizeCm, 0f) / 100f) * zoom;
             // microbes are held up only by the minimum size, so they would look the same in every age;
             // instead they shrink after the Cambrian (MicrobeScale)
-            float microbe = IsMicrobe(def) ? MicrobeScale(grid.DisplayedAge) : 1f;
+            float microbe = IsMicrobe(def) ? MicrobeScale(age) : 1f;
             memberSpan = Mathf.Min(Mathf.Max(memberSpan * microbe, sizeSpan), MaxSpan);
             if (def.mapScale > 0f) memberSpan *= def.mapScale; // per-model framing (tall perch, wide web...)
-            memberSpan = Mathf.Max(memberSpan, (style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan) * microbe);
+            float least = style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan;
+            memberSpan = Mathf.Max(memberSpan, least * microbe);
             if (memberSpan < MinVertebrateSpan && Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate"))
             {
                 count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(MinVertebrateSpan / memberSpan)));
                 memberSpan = MinVertebrateSpan;
             }
+            // thin bodies: enlarged until their silhouette reads (fewer members for it, as above)
+            boost = VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan * (least / MinSpan) * microbe);
+            if (boost > 1f)
+            {
+                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan));
+                boost = enlarged / memberSpan;
+                count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(boost)));
+                memberSpan = enlarged;
+            }
+            return memberSpan;
+        }
+
+        // How much a member `span` cells across must be enlarged for its silhouette to be `least`
+        // wide (1: it already is; models not measured yet count as solid)
+        public static float VisibleBoost(SpeciesDefinition def, Mesh mesh, ColonyStyle style, float span, float least)
+        {
+            if (mesh == null || !Visibility.TryGetValue(def.model ?? "", out float share) || share <= 0f) return 1f;
+            var size = mesh.bounds.size;
+            float meshSpan = style is ColonyStyle.Drift or ColonyStyle.Swarm ? Mathf.Max(size.x, size.y, size.z) : Mathf.Max(size.x, size.z);
+            float longest = Mathf.Max(size.x, size.y, size.z);
+            if (meshSpan <= 0f) return 1f;
+            float visible = span * share * longest / meshSpan;
+            return visible >= least ? 1f : Mathf.Min(least / visible, MaxVisibleBoost);
+        }
+
+        // Data/model_visibility.json: per model, the side of a square as big as its largest
+        // silhouette (from above, the side or the front) over its longest dimension
+        [System.Serializable] private class VisibilityEntry { public string model; public float share; }
+        [System.Serializable] private class VisibilityFile { public List<VisibilityEntry> entries = new(); }
+        private static Dictionary<string, float> visibility;
+        private static Dictionary<string, float> Visibility
+        {
+            get
+            {
+                if (visibility != null) return visibility;
+                visibility = new Dictionary<string, float>();
+                var text = Resources.Load<TextAsset>("Data/model_visibility");
+                if (text != null)
+                    foreach (var e in JsonUtility.FromJson<VisibilityFile>(text.text).entries) visibility[e.model] = e.share;
+                return visibility;
+            }
+        }
+        public static void ForgetVisibility() => visibility = null; // after the scan rewrites the file
+
+        // Returns the size of one member on its tile (in cells).
+        private float BuildColony(HexCell cell, SpeciesDefinition def, Mesh mesh, ColonyStyle style, System.Random rng)
+        {
+            float R(float min, float max) => min + (float)rng.NextDouble() * (max - min);
+            var (count, memberSpan, colonyRadius) = Layouts[style];
+            memberSpan = MemberSpan(def, mesh, style, grid.DisplayedAge, ref count);
             // a snake rests coiled up (see ColonyGroup), so it takes the room of its coil, not its length
             bool coiled = style == ColonyStyle.Ground && string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase);
             float footprint = coiled ? memberSpan * 0.3f : memberSpan;
@@ -1047,6 +1138,25 @@ namespace NaturalHistory.World
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, fluke ? 2.2f : 2f));
                     if (fluke) block.SetFloat(UndulatePlaneId, 1f);
                 }
+                else if (style == ColonyStyle.Swim && Crawls(def) &&
+                         (BodyFlex.TryGetValue(def.id, out float flex) || BodyFlex.TryGetValue(def.group ?? "", out flex)))
+                {
+                    // a slow, even wave along the whole body, kept up while it hangs in place
+                    var b = mesh.bounds;
+                    member.undulateAmplitude = flex;
+                    member.undulateWaves     = 1f;
+                    member.undulateInWater   = true;
+                    member.undulateIdleBeat  = 0.35f;
+                    member.bodyLength        = b.size.z * (span / meshSpan);
+                    block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 0.4f));
+                }
+                if (LimbMeshes.Crawls(mesh))
+                {
+                    // legs and antennae (ColonyGroup.Limbs): quicker for small animals, each out of step
+                    member.limbRate  = LimbMeshes.Beats / Mathf.Sqrt(Mathf.Clamp(span, 0.15f, 2f));
+                    member.limbPhase = R(0f, Mathf.PI * 2f);
+                    block.SetFloat(LashId, member.limbPhase + 1e-3f);
+                }
                 mr.SetPropertyBlock(block);
 
                 member.transform = go.transform;
@@ -1054,6 +1164,7 @@ namespace NaturalHistory.World
                 member.filter    = filter;
                 member.block     = block;
                 member.lodMeshes = SpeciesDetail.Lods(def, mesh);
+                if (member.limbRate > 0f) member.lodMeshes = LimbMeshes.For(member.lodMeshes, FusedLegs(def));
                 group.AddMember(member);
             }
             return footprint;

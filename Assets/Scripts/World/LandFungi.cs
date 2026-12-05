@@ -19,6 +19,8 @@ namespace NaturalHistory.World
                 leafTint = fungus.Tint;
                 int from = b.VertexCount;
                 AddUnderFlora(b, rng, new Vector3(p.x, 0f, p.y), size, fungus, m);
+                ApplyAccent(b, from, fungus); // the species' own look (PlantLooks.cs)
+                ApplyShape(b, rng, from, new Vector3(p.x, 0f, p.y), fungus);
                 b.SinkBase(from, 0.005f * size, 0.04f * size);
                 taken.Add(p);
             }

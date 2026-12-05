@@ -186,6 +186,7 @@ namespace NaturalHistory.World
         static float UnderSway(string form) => form switch
         {
             "Kelp" => 1f, "Ribbon" => 1f, "Seagrass" => 0.8f, "Feather" => 0.6f,
+            "Streamer" => 1f, "Pondweed" => 0.6f, "Submerged" => 0.5f, "StemPlant" => 0.3f,
             _ => 0f,
         };
 
@@ -276,12 +277,12 @@ namespace NaturalHistory.World
         // has its own size)
         const float FungusScale = 2f;
         // Bacterial life: mats, stromatolites, calcimicrobes
-        static bool Microbial(PlantDefinition p) => p.form is "Mat" or "Stromatolite"
+        static bool Microbial(PlantDefinition p) => p.form is "Mat" or "Stromatolite" or "Thrombolite"
             || p.group is "Cyanobacteria" or "Cyanobacterium" or "Calcimicrobe" or "Sulphur bacteria";
 
         static bool Fungal(string form) => form is "Mushroom" or "Toadstool" or "GlowCap" or "Inkcap" or "Funnel" or "Bracket"
             or "Puffball" or "Earthstar" or "Lattice" or "CoralFungus" or "Cup" or "Morel" or "Mycelium" or "SlimeMold"
-            or "Stalks" or "Lichen" or "Truffle";
+            or "Stalks" or "Lichen" or "Truffle" or "Stinkhorn";
 
         // The floor texture a water tile gets for its plants ("BacterialMat", "MicrobialMat",
         // "Coralline", "AlgalTurf", "Stromatolite"; null = the plain floor): from its main species if that is a painted
@@ -341,6 +342,8 @@ namespace NaturalHistory.World
                     if (!AddUnderFlora(b, rng, root, size, plant, m)) AddAlgae(b, rng, root, size * 0.035f * m); // fungi and more water plants: UnderFlora.cs
                     break;
             }
+            ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
+            ApplyShape(b, rng, from, root, plant);
             // only tall, slender plants sway in the water (MapFeature.shader ApplySway); short ones stay still
             float sway = UnderSway(plant.form);
             if (sway > 0f && PlantHeight(b, from, root) >= 0.08f * size) MakeFlexible(b, from, root, sway, size);

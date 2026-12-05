@@ -55,7 +55,7 @@ namespace NaturalHistory.World
                 case "Calcareous":   AddCoinChains(b, rng, root, s * 1.6f, c); break;
                 case "Fingers":      AddFingers(b, rng, root, s * 1.8f, c); break;
                 case "Wineglass":    AddWineglasses(b, rng, root, s * 1.4f, c); break;
-                default: return false;
+                default: return AddMoreUnderFlora(b, rng, root, s, plant, c); // UnderFloraForms.cs
             }
             return true;
         }

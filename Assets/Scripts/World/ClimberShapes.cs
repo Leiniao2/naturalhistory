@@ -143,8 +143,10 @@ namespace NaturalHistory.World
                     break;
                 }
             }
+            ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
             PaintCrown(b, from);
             AddFruitAndBlossom(b, rng, from, s, plant);
+            ApplyShape(b, rng, from, root, plant, posed: false);
             hasCrown = false;
             leafTint = Color.white;
         }

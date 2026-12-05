@@ -417,6 +417,48 @@ namespace NaturalHistory.World
                     AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(5, 8), s * 0.9f, s * 1.1f, s * 0.15f, s * 0.15f, L(FernGreen));
                     AddLimb(b, root, root + Vector3.up * s * 1.2f, 0.03f * s, 0.015f * s, L(Sporangium));
                     break;
+                case "Lacy": // finely divided fronds (Sphenopteris, Onychiopsis): many, narrow and pale
+                    AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(10, 14), s * 1.1f, s * 0.45f, s * 0.3f, s * 0.07f,
+                                    Color.Lerp(L(FernGreen), L(FernLight), 0.4f));
+                    break;
+                case "Tongue": // broad, blunt leaflets (Neuropteris, Alethopteris): few wide fronds
+                    AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(5, 7), s * 0.8f, s * 0.3f, s * 0.15f, s * 0.3f, L(FernDark) * 1.1f);
+                    break;
+                case "Umbrella": // dipterid and matoniid ferns: stalks holding flat, spoked fronds up like parasols
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var top = root + new Vector3(Range(rng, -0.3f, 0.3f) * s, Range(rng, 0.65f, 0.95f) * s, Range(rng, -0.3f, 0.3f) * s);
+                        AddLimb(b, root, top, 0.025f * s, 0.018f * s, L(FernDark) * 0.8f);
+                        AddFrondRosette(b, rng, top, rng.Next(8, 12), s * 0.55f, s * 0.02f, s * 0.12f, s * 0.11f, L(FernGreen));
+                    }
+                    break;
+                case "Thicket": // forking, tangled stems with little fronds at every fork (Gleichenites, Rhacophyton)
+                    for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+                    {
+                        var foot = root + new Vector3(Range(rng, -0.35f, 0.35f), 0f, Range(rng, -0.35f, 0.35f)) * s;
+                        var fork = foot + new Vector3(Range(rng, -0.2f, 0.2f) * s, Range(rng, 0.35f, 0.55f) * s, Range(rng, -0.2f, 0.2f) * s);
+                        AddLimb(b, foot, fork, 0.025f * s, 0.018f * s, L(FernDark) * 0.85f);
+                        for (int k = -1; k <= 1; k += 2)
+                        {
+                            var tip = fork + new Vector3(k * Range(rng, 0.15f, 0.25f) * s, Range(rng, 0.15f, 0.3f) * s, Range(rng, -0.1f, 0.1f) * s);
+                            AddLimb(b, fork, tip, 0.018f * s, 0.012f * s, L(FernDark) * 0.85f);
+                            AddFrondRosette(b, rng, tip, 3, s * 0.45f, s * 0.08f, s * 0.2f, s * 0.08f, L(FernGreen) * Range(rng, 0.92f, 1.08f));
+                        }
+                    }
+                    break;
+                case "Fan": // small fan-shaped leaves on long stalks (Hausmannia, Rhacopteris)
+                    for (int i = 0, n = rng.Next(4, 7); i < n; i++)
+                    {
+                        float a = (i / (float)n + Range(rng, -0.06f, 0.06f)) * Mathf.PI * 2f;
+                        var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                        var top = root + dir * Range(rng, 0.2f, 0.35f) * s + Vector3.up * Range(rng, 0.4f, 0.7f) * s;
+                        AddLimb(b, root, top, 0.018f * s, 0.012f * s, L(FernDark) * 0.8f);
+                        AddFrond(b, top, dir, s * 0.32f, s * 0.1f, s * 0.06f, s * 0.24f, L(FernGreen) * Range(rng, 0.95f, 1.1f));
+                    }
+                    break;
+                case "Spreading": // long fronds lying out low over the ground
+                    AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(5, 8), s * 1.4f, s * 0.12f, s * 0.06f, s * 0.14f, L(FernGreen) * 0.95f);
+                    break;
                 default:
                     AddGroundFern(b, rng, root, s);
                     break;

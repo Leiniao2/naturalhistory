@@ -20,7 +20,9 @@ UNDER_FORMS = {"Algae","Seagrass","Kelp","Coralline","Charophyte","Stromatolite"
                "Fan","Bubble","SeaLettuce","Feather","Grape","Tuft","Ribbon","Whorl","Rosette","Lotus","Cushion","Mat","Calcareous","Fingers","Wineglass",
                # fungi, lichens and slime moulds of caves and soil
                "Mushroom","Toadstool","GlowCap","Inkcap","Funnel","Bracket","Puffball","Earthstar","Lattice","CoralFungus","Cup","Morel",
-               "Mycelium","SlimeMold","Stalks","Lichen","Truffle","Prototaxites"}
+               "Mycelium","SlimeMold","Stalks","Lichen","Truffle","Prototaxites",
+               # forms for organisms the others didn't draw truly (World/UnderFloraForms.cs)
+               "Stinkhorn","Pondweed","StemPlant","Streamer","Thrombolite","Submerged","Plankton"}
 UNDER_TERRAINS = {"Seabed","DeepSeabed","Lakebed","Cave","Rock"}  # UnderKind names (the layer below the map)
 CLIMBER_FORMS = {"Liana"}  # lianas, vines and stranglers grown on the trees of forest tiles (World/ClimberShapes.cs)
 LIANA_SHAPES = {"Twining","Climbing","BigLeaf","Curtain","Strangler","Scrambling","Rattan"}
@@ -39,7 +41,7 @@ P = [
  ("rhynia","Rhynia","Rhynia gwynne-vaughanii","Rhyniophyte","Dev","Dev","ground",["Mossland","Wetland"],[],"Cooksonia","#B8D070",1.4,"Leafless forked stems from the Rhynie chert hot springs."),
  ("aglaophyton","Aglaophyton","Aglaophyton major","Polysporangiophyte","Dev","Dev","ground",["Mossland","Wetland"],[],"Cooksonia","#A8C868",1.5,"Rhynie chert plant with water-conducting tissue but no leaves."),
  ("zosterophyllum","Zosterophyllum","Zosterophyllum myretonianum","Zosterophyll","Sil","Dev","ground",["Mossland","Wetland"],[],"Clubmoss","#98C070",1.1,"Clumps of stems with spore sacs along the sides."),
- ("psilophyton","Psilophyton","Psilophyton dawsonii","Trimerophyte","Dev","Dev","ground",["Mossland","Hill","Barren"],[],"Cooksonia","#C8D878",1.8,"Branching stems up to half a metre: forerunner of ferns and seed plants."),
+ ("psilophyton","Psilophyton","Psilophyton dawsonii","Trimerophyte","Dev","Dev","ground",["Mossland","Hill","Barren"],[],"Horsetail","#C8D878",1.8,"Branching stems up to half a metre: forerunner of ferns and seed plants."),
  ("asteroxylon","Asteroxylon","Asteroxylon mackiei","Lycopsid","Dev","Dev","ground",["Mossland","Wetland"],[],"Clubmoss","#88B858",1.3,"Leafy clubmoss of the Rhynie chert."),
  ("drepanophycus","Drepanophycus","Drepanophycus spinaeformis","Lycopsid","Dev","Dev","ground",["Mossland","Hill"],[],"Clubmoss","#90B860",1.2,"Creeping clubmoss with spiny leaves."),
  ("leclercqia","Leclercqia","Leclercqia complexa","Lycopsid","Dev","Dev","ground",["Mossland","Wetland","Hill"],[],"Clubmoss","#80B060",1.0,"Herbaceous clubmoss with forked leaves."),
@@ -49,7 +51,7 @@ P = [
  ("archaeopteris","Archaeopteris","Archaeopteris hibernica","Progymnosperm","Dev","Car","canopy",["Mossland","Wetland","Hill","FernPrairie"],[B,C],"Archaeopteris","#FFFFFF",1.0,"The first modern-looking tree, forming the first forests."),
  ("wattieza","Wattieza","Wattieza givetiana (Eospermatopteris)","Cladoxylopsid","Dev","Dev","canopy",["Mossland","Wetland"],[B,J],"Wattieza","#FFFFFF",1.0,"The earliest known tree: a pole with a crown of branches, Gilboa forest."),
  ("calamophyton","Calamophyton","Calamophyton primaevum","Cladoxylopsid","Dev","Dev","canopy",["Mossland","Wetland"],[J],"Wattieza","#D8F0B0",0.8,"Small tree with a crown of finger-like branches."),
- ("protolepidodendron","Protolepidodendron","Protolepidodendron scharyanum","Lycopsid","Dev","Dev","canopy",["Mossland","Wetland"],[J],"Lycopsid","#C0E8A0",0.55,"A small early scale tree."),
+ ("protolepidodendron","Protolepidodendron","Protolepidodendron scharyanum","Lycopsid","Dev","Dev","ground",["Mossland", "Wetland"],[],"Clubmoss","#C0E8A0",0.55,"A small early scale tree."),
  # ---- Carboniferous ----
  ("lepidodendron","Scale tree","Lepidodendron aculeatum","Lycopsid","Car","Per","canopy",["CoalSwamp","Wetland","FernPrairie"],[J,B],"Lycopsid","#FFFFFF",1.0,"Giant club moss up to 40 m; its trunks became coal."),
  ("lepidophloios","Lepidophloios","Lepidophloios laricinus","Lycopsid","Car","Car","canopy",["CoalSwamp"],[J],"Lycopsid","#E0F0C0",0.85,"Scale tree with a dense, drooping crown."),
@@ -59,8 +61,8 @@ P = [
  ("medullosa","Medullosa","Medullosa noei","Seed fern","Car","Per","canopy",["CoalSwamp","FernPrairie","Wetland"],[J,B],"TreeFern","#C8E098",0.9,"Seed fern tree with huge fronds and seeds the size of eggs."),
  ("cordaites","Cordaites","Cordaites principalis","Cordaitale","Car","Per","canopy",["FernPrairie","Hill","CoalSwamp"],[C,B],"Cordaites","#FFFFFF",1.0,"Tall tree with strap-shaped leaves, related to conifers."),
  ("walchia","Walchia","Walchia piniformis","Conifer","Car","Per","canopy",["FernPrairie","Hill","Desert"],[C],"Conifer","#D8F0D0",0.85,"One of the first conifers, like a small Norfolk pine."),
- ("neuropteris","Neuropteris","Neuropteris heterophylla","Seed fern","Car","Per","ground",["FernPrairie","CoalSwamp","Wetland","Hill"],[],"GroundFern","#C0E0A0",1.1,"Seed fern whose tongue-shaped leaflets are common coal-ball fossils."),
- ("alethopteris","Alethopteris","Alethopteris serlii","Seed fern","Car","Per","ground",["FernPrairie","CoalSwamp"],[],"GroundFern","#A8D088",1.2,"Fern-like seed plant of the coal forests."),
+ ("neuropteris","Neuropteris","Neuropteris heterophylla","Seed fern","Car","Per","ground",["FernPrairie", "CoalSwamp", "Wetland", "Hill"],[],"Shrub","#C0E0A0",1.1,"Seed fern whose tongue-shaped leaflets are common coal-ball fossils."),
+ ("alethopteris","Alethopteris","Alethopteris serlii","Seed fern","Car","Per","ground",["FernPrairie", "CoalSwamp"],[],"Shrub","#A8D088",1.2,"Fern-like seed plant of the coal forests."),
  ("sphenophyllum","Sphenophyllum","Sphenophyllum emarginatum","Horsetail","Car","Tri","ground",["CoalSwamp","FernPrairie","Wetland"],[],"Horsetail","#B0D878",0.8,"Scrambling horsetail with wedge-shaped leaves in whorls."),
  ("botryopteris","Botryopteris","Botryopteris forensis","Fern","Car","Per","ground",["FernPrairie","CoalSwamp","Rainforest"],[],"GroundFern","#98C878",0.9,"Small early fern, often growing on other plants."),
  ("selaginella","Spikemoss","Selaginella","Lycopsid","Car","","ground",["CoalSwamp","FernPrairie","Rainforest","Wetland","Hill"],[],"Clubmoss","#88C068",0.9,"Low clubmoss lineage that survives today."),
@@ -84,7 +86,7 @@ P = [
  ("baiera","Baiera","Baiera furcata","Ginkgophyte","Tri","Cre","canopy",["FernPrairie","Hill","Wetland"],[B],"Ginkgo","#D8F0A0",0.9,"Ginkgo relative with deeply divided leaves."),
  ("cladophlebis","Cladophlebis","Cladophlebis","Fern","Tri","Cre","ground",["FernPrairie","Rainforest","Wetland","Hill"],[],"GroundFern","#A0D080",1.2,"Common Mesozoic fern foliage."),
  ("schizoneura","Schizoneura","Schizoneura gondwanensis","Horsetail","Per","Jur","ground",["Wetland","FernPrairie"],[],"Horsetail","#B0D878",1.1,"Gondwanan horsetail with split leaf sheaths."),
- ("lepidopteris","Lepidopteris","Lepidopteris ottonis","Seed fern","Per","Jur","ground",["FernPrairie","Hill"],[],"GroundFern","#C0D890",1.0,"Peltasperm seed fern."),
+ ("lepidopteris","Lepidopteris","Lepidopteris ottonis","Seed fern","Per","Jur","ground",["FernPrairie", "Hill"],[],"Shrub","#C0D890",1.0,"Peltasperm seed fern."),
  ("yuccites","Yuccites","Yuccites vogesiacus","Conifer","Tri","Tri","ground",["Desert","Hill"],[],"Succulent","#B8D0A0",1.0,"Strap-leaved Triassic conifer of dry ground."),
  # ---- Jurassic ----
  ("araucaria_mirabilis","Monkey-puzzle","Araucaria mirabilis","Conifer","Jur","Jur","canopy",["FernPrairie","Hill","Wetland"],[C,B],"Araucaria","#FFFFFF",1.05,"Jurassic monkey-puzzle tree, fossilised cones from Cerro Cuadrado."),
@@ -103,7 +105,7 @@ P = [
  ("sciadopitys","Umbrella pine","Sciadopitys","Conifer","Jur","","canopy",["FernPrairie","Hill","Rainforest"],[C],"Conifer","#B0D8A8",0.95,"A living fossil, now only in Japan."),
  # ---- Cretaceous ----
  ("archaefructus","Archaefructus","Archaefructus liaoningensis","Flowering plant","Cre","Cre","ground",["Wetland"],[],"Reed","#C0E890",0.9,"One of the oldest flowering plants, a water plant from Liaoning."),
- ("montsechia","Montsechia","Montsechia vidalii","Flowering plant","Cre","Cre","ground",["Wetland"],[],"WaterLily","#A0D880",0.8,"An early aquatic flowering plant from Spain."),
+ ("montsechia","Montsechia","Montsechia vidalii","Flowering plant","Cre","Cre","under",["Lakebed"],[],"Submerged","#A0D880",0.8,"An early aquatic flowering plant from Spain."),
  ("nymphaea","Water lily","Nymphaea","Flowering plant","Cre","","ground",["Wetland"],[],"WaterLily","#FFFFFF",1.0,"Water lilies are among the oldest flowering plant lineages."),
  ("magnolia","Magnolia","Magnolia","Flowering plant","Cre","","canopy",["FernPrairie","Wetland","Plain","Hill","Rainforest"],[B,J],"Broadleaf","#D0F0B0",1.0,"Magnolias were pollinated by beetles before bees existed."),
  ("platanus","Sycamore","Platanus","Flowering plant","Cre","","canopy",["FernPrairie","Wetland","Plain"],[B],"Broadleaf","#E0F8B0",1.05,"Plane trees along Cretaceous rivers."),
@@ -179,13 +181,13 @@ P = [
  ("ediacaran_matground","Microbial matground","Cyanobacterial mats ('elephant skin' texture)","Cyanobacteria","Edi","Ord","under",["Seabed","Lakebed"],[],"Mat","#FFFFFF",1.0,"Tough microbial mats that carpeted the Ediacaran seafloor, wrinkled like elephant skin; the first grazers and burrowers broke them up in the Cambrian."),
  ("stromatolites","Stromatolites","Cyanobacterial mats","Cyanobacteria","Edi","","under",["Seabed","Lakebed"],[],"Stromatolite","#FFFFFF",1.0,"Layered mounds built by cyanobacteria; rare today, as at Shark Bay."),
  ("epiphyton","Epiphyton","Epiphyton","Calcimicrobe","Cam","Dev","under",["Seabed"],[],"Coralline","#C8B090",0.9,"Bushy calcified microbes that built Cambrian reefs with archaeocyathids."),
- ("dasyclads","Dasyclad algae","Dasycladales","Green alga","Cam","","under",["Seabed"],[],"Algae","#A8D880",0.56,"Little umbrella-shaped green algae of warm lagoons."),
+ ("dasyclads","Dasyclad algae","Dasycladales","Green alga","Cam","","under",["Seabed"],[],"Wineglass","#A8D880",0.56,"Little umbrella-shaped green algae of warm lagoons."),
  ("receptaculites","Receptaculites","Receptaculites oweni","Calcareous alga","Ord","Per","under",["Seabed"],[],"Coralline","#D8C8A0",1.1,"The 'sunflower coral': a disc-shaped calcareous alga."),
  ("solenopora","Solenopora","Solenopora","Red alga","Ord","Cre","under",["Seabed"],[],"Coralline","#D89898",1.0,"Calcified red alga that helped build Paleozoic reefs."),
  ("codiaceans","Codiacean algae","Codiaceae","Green alga","Ord","","under",["Seabed"],[],"Algae","#88C870",1.0,"Calcified green algae whose fragments make carbonate sand."),
- ("phylloid_algae","Phylloid algae","Ivanovia","Green alga","Car","Per","under",["Seabed"],[],"Algae","#C8D890",1.2,"Potato-chip-shaped algae that formed Late Paleozoic mounds."),
+ ("phylloid_algae","Phylloid algae","Anchicodium, Eugonophyllum and kin","Green alga","Car","Per","under",["Seabed"],[],"Algae","#C8D890",1.2,"Potato-chip-shaped algae that formed Late Paleozoic mounds."),
  ("halimeda","Halimeda","Halimeda","Green alga","Tri","","under",["Seabed"],[],"Algae","#A8D888",1.1,"Segmented green alga; its plates pile up into sand banks."),
- ("caulerpa","Caulerpa","Caulerpa","Green alga","Jur","","under",["Seabed"],[],"Seagrass","#80D070",0.8,"A creeping seaweed that is a single giant cell."),
+ ("caulerpa","Caulerpa","Caulerpa","Green alga","Jur","","under",["Seabed"],[],"Feather","#80D070",0.8,"A creeping seaweed that is a single giant cell."),
  ("coralline_algae","Coralline algae","Lithothamnion","Red alga","Cre","","under",["Seabed"],[],"Coralline","#E8A8B8",1.0,"Pink, rock-hard crusts that cement coral reefs together."),
  ("thalassocharis","Early seagrass","Thalassocharis","Seagrass","Cre","Cre","under",["Seabed"],[],"Seagrass","#90C070",0.9,"One of the first flowering plants to return to the sea."),
  ("posidonia","Neptune grass","Posidonia oceanica","Seagrass","Pal","","under",["Seabed"],[],"Seagrass","#70B060",1.2,"Mediterranean seagrass; some meadows are thousands of years old."),
@@ -202,9 +204,9 @@ P = [
  ("palaeonitella","Palaeonitella","Palaeonitella cranii","Charophyte","Dev","Dev","under",["Lakebed"],[],"Charophyte","#B0D080",0.8,"A stonewort from the Rhynie chert hot springs."),
  ("nitella","Nitella","Nitella","Charophyte","Car","","under",["Lakebed"],[],"Charophyte","#B8D888",0.9,"Delicate, translucent stonewort."),
  ("isoetes","Quillwort","Isoetes","Lycopsid","Tri","","under",["Lakebed"],[],"Seagrass","#90C070",0.9,"Underwater clubmoss, the last relative of the giant scale trees."),
- ("potamogeton","Pondweed","Potamogeton","Flowering plant","Cre","","under",["Lakebed"],[],"Kelp","#90C060",0.5,"Rooted water plant with floating leaves."),
+ ("potamogeton","Pondweed","Potamogeton","Flowering plant","Cre","","under",["Lakebed"],[],"Pondweed","#90C060",0.5,"Rooted water plant with floating leaves."),
  ("vallisneria","Tape grass","Vallisneria","Flowering plant","Neo","","under",["Lakebed"],[],"Seagrass","#88C870",1.1,"Ribbon-leaved underwater meadows of rivers and lakes."),
- ("elodea","Waterweed","Elodea","Flowering plant","Neo","","under",["Lakebed"],[],"Charophyte","#80C060",0.9,"Bushy waterweed of ponds."),
+ ("elodea","Waterweed","Elodea","Flowering plant","Neo","","under",["Lakebed"],[],"Whorl","#80C060",0.9,"Bushy waterweed of ponds."),
  # ---- Added in the plant-look pass: fungi (caves and soil), more water plants and algae, colourful trees ----
  ("tortotubus", "Tortotubus", "Tortotubus protuberans", "Fungus", "Ord", "Sil", "under", ["Rock"], [], "Mycelium", "#E8E0D0", 1.0, "The oldest known fungal threads, spreading through Ordovician soils."),
  ("glomus", "Arbuscular mycorrhiza", "Glomeromycota", "Fungus", "Ord", "", "under", ["Rock"], [], "Mycelium", "#F4ECD8", 1.1, "Root partners of nearly all land plants, trading minerals for sugar."),
@@ -258,14 +260,14 @@ P = [
  ("mycena_chlorophos", "Glowing bonnet", "Mycena chlorophos", "Fungus", "Neo", "", "under", ["Cave"], [], "GlowCap", "#A0FF90", 1.0, "Tiny bioluminescent caps lighting up cave floors."),
  ("omphalotus", "Jack-o'-lantern", "Omphalotus olearius", "Fungus", "Neo", "", "under", ["Rock", "Cave"], [], "GlowCap", "#FF9A30", 1.1, "Orange and faintly glowing gills."),
  ("neonothopanus", "Coconut flower", "Neonothopanus gardneri", "Fungus", "Neo", "", "under", ["Cave"], [], "GlowCap", "#B0FF70", 1.0, "One of the brightest glowing fungi."),
- ("aseroe", "Starfish fungus", "Aseroe rubra", "Fungus", "Neo", "", "under", ["Rock"], [], "Earthstar", "#D83030", 1.0, "Scarlet arms around a slimy, smelly heart."),
+ ("aseroe","Starfish fungus","Aseroe rubra","Fungus","Neo","","under",["Rock"],[],"Stinkhorn","#D83030",1.0,"Scarlet arms around a slimy, smelly heart."),
  ("phallus_indusiatus", "Veiled lady", "Phallus indusiatus", "Fungus", "Neo", "", "under", ["Rock"], [], "Lattice", "#F4F0E0", 1.0, "A white lace skirt hanging from its cap."),
  ("fuligo", "Dog-vomit slime", "Fuligo septica", "Slime mould", "Neo", "", "under", ["Rock", "Cave"], [], "SlimeMold", "#E8C860", 1.0, "Yellow slime that creeps across mulch."),
  ("stemonitis", "Chocolate tube slime", "Stemonitis", "Slime mould", "Neo", "", "under", ["Rock", "Cave"], [], "Stalks", "#6A3A2A", 0.8, "Forests of tiny brown spore stalks."),
  ("cladonia", "Reindeer lichen", "Cladonia rangiferina", "Lichen", "Neo", "", "under", ["Rock", "Cave"], [], "Lichen", "#D0D0B0", 1.1, "Spongy grey-white cushions grazed by reindeer."),
  ("penicillium", "Penicillium mould", "Penicillium", "Fungus", "Neo", "", "under", ["Cave"], [], "Mycelium", "#6A9A70", 1.0, "Blue-green mould that gave us penicillin."),
- ("cave_glowworm_fungus", "Cave crust fungus", "Hyphomycetes (cave crusts)", "Fungus", "Qua", "", "under", ["Cave"], [], "Lichen", "#E0DCC8", 1.0, "Pale crusts coating damp cave walls."),
- ("thrombolites", "Thrombolites", "Thrombolites (clotted microbialites)", "Cyanobacteria", "Cam", "", "under", ["Seabed"], [], "Mat", "#8A7A60", 1.2, "Clotted microbial mounds that replaced stromatolites."),
+ ("cave_glowworm_fungus","Cave crust fungus","Hyphomycetes (cave crusts)","Fungus","Qua","","under",["Cave"],[],"Mycelium","#E0DCC8",1.0,"Pale crusts coating damp cave walls."),
+ ("thrombolites","Thrombolites","Thrombolites (clotted microbialites)","Cyanobacteria","Cam","","under",["Seabed"],[],"Thrombolite","#8A7A60",1.2,"Clotted microbial mounds that replaced stromatolites."),
  ("girvanella", "Girvanella", "Girvanella", "Cyanobacteria", "Cam", "Cre", "under", ["Seabed"], [], "Coralline", "#C8B8A0", 1.0, "Calcified cyanobacterial tubes building early reefs."),
  ("renalcis", "Renalcis", "Renalcis", "Cyanobacteria", "Cam", "Dev", "under", ["Seabed"], [], "Coralline", "#B8A890", 1.0, "Kidney-shaped calcimicrobes of Cambrian reefs."),
  ("margaretia", "Margaretia", "Margaretia dorus", "Green alga", "Cam", "Cam", "under", ["Seabed"], [], "Feather", "#6A9A50", 1.1, "Burgess Shale green alga with feathery branches."),
@@ -303,7 +305,7 @@ P = [
  ("echinodorus", "Amazon sword", "Echinodorus grisebachii", "Flowering plant", "Pal", "", "under", ["Lakebed"], [], "Rosette", "#4A9A40", 0.55, "Broad sword-shaped leaves in a rosette."),
  ("cryptocoryne", "Water trumpet", "Cryptocoryne", "Flowering plant", "Pal", "", "under", ["Lakebed"], [], "Rosette", "#6A6A40", 0.8, "Bronze-green rosettes of Asian streams."),
  ("utricularia", "Bladderwort", "Utricularia vulgaris", "Flowering plant", "Pal", "", "under", ["Lakebed"], [], "Feather", "#6A9A40", 1.0, "Carnivorous: tiny bladders snap up water fleas."),
- ("fontinalis", "Water moss", "Fontinalis antipyretica", "Moss", "Pal", "", "under", ["Lakebed"], [], "Cushion", "#3A6A30", 1.0, "Dark green moss streaming in currents."),
+ ("fontinalis","Water moss","Fontinalis antipyretica","Moss","Pal","","under",["Lakebed"],[],"Streamer","#3A6A30",1.0,"Dark green moss streaming in currents."),
  ("aegagropila", "Marimo", "Aegagropila linnaei", "Green alga", "Pal", "", "under", ["Lakebed"], [], "Bubble", "#3A7A30", 0.9, "Velvety green balls rolling on lake beds."),
  ("najas", "Water nymph", "Najas", "Flowering plant", "Pal", "", "under", ["Lakebed"], [], "Whorl", "#6A9A50", 0.8, "Brittle, finely toothed pondweed."),
  ("codium", "Dead man's fingers", "Codium fragile", "Green alga", "Neo", "", "under", ["Seabed"], [], "Fingers", "#3A6A30", 1.0, "Spongy green fingers."),
@@ -315,9 +317,9 @@ P = [
  ("asparagopsis", "Red sea plume", "Asparagopsis taxiformis", "Red alga", "Neo", "", "under", ["Seabed"], [], "Tuft", "#D07080", 0.9, "Fluffy pink plumes."),
  ("halymenia", "Halymenia", "Halymenia", "Red alga", "Neo", "", "under", ["Seabed"], [], "SeaLettuce", "#C04060", 1.0, "Rosy red sheets of warm seas."),
  ("victoria", "Giant water lily", "Victoria amazonica", "Flowering plant", "Neo", "", "under", ["Lakebed"], [], "Lotus", "#4A8A30", 1.6, "Leaves big enough to hold a child."),
- ("ludwigia", "Red ludwigia", "Ludwigia repens", "Flowering plant", "Neo", "", "under", ["Lakebed"], [], "Rosette", "#C04A3A", 0.8, "Copper-red leaves underwater."),
+ ("ludwigia","Red ludwigia","Ludwigia repens","Flowering plant","Neo","","under",["Lakebed"],[],"StemPlant","#C04A3A",0.8,"Copper-red leaves underwater."),
  ("rotala", "Rotala", "Rotala rotundifolia", "Flowering plant", "Neo", "", "under", ["Lakebed"], [], "Whorl", "#D06A5A", 0.8, "Pink-tipped stems of Asian rice paddies."),
- ("alternanthera", "Scarlet temple", "Alternanthera reineckii", "Flowering plant", "Neo", "", "under", ["Lakebed"], [], "Rosette", "#A03A5A", 0.8, "Purple-red leaves glowing in clear water."),
+ ("alternanthera","Scarlet temple","Alternanthera reineckii","Flowering plant","Neo","","under",["Lakebed"],[],"StemPlant","#A03A5A",0.8,"Purple-red leaves glowing in clear water."),
  ("beggiatoa", "Beggiatoa mats", "Beggiatoa", "Sulphur bacteria", "Cam", "", "under", ["DeepSeabed"], [], "Mat", "#F0F0E8", 1.2, "White sulphur-eating bacterial mats of the dark seafloor."),
  ("thioploca", "Thioploca mats", "Thioploca", "Sulphur bacteria", "Cam", "", "under", ["DeepSeabed"], [], "Mat", "#E8E8D0", 1.1, "Bundled bacterial threads in oxygen-poor deep mud."),
  ("prunus_serrulata", "Japanese cherry", "Prunus serrulata", "Flowering plant", "Neo", "", "canopy", ["Plain", "Hill"], ["Broadleaf"], "Broadleaf", "#FFFFFF", 0.95, "Clouds of pale pink blossom."),
@@ -381,18 +383,15 @@ P = [
  ("cyclostigma","Cyclostigma","Cyclostigma kiltorkense","Lycopsid","Dev","Car","canopy",["Wetland","Mossland","CoalSwamp"],[J,B],"Lycopsid","#C8E8A8",0.7,"Late Devonian lycopsid tree of the Kiltorcan swamps."),
  ("svalbardia","Svalbardia","Svalbardia polymorpha","Progymnosperm","Dev","Dev","canopy",["Mossland","Hill"],[B,C],"Archaeopteris","#D0E8A8",0.85,"Archaeopteris relative of Arctic Devonian forests."),
  ("guangdedendron","Guangdedendron","Guangdedendron micrum","Lycopsid","Dev","Dev","canopy",["Wetland","Mossland"],[J],"Lycopsid","#B8E098",0.5,"Knee-high lycopsid trees in dense coastal stands: China's oldest forest."),
- ("pecopteris","Pecopteris","Pecopteris","Fern","Car","Per","ground",["CoalSwamp","FernPrairie","Wetland"],[],"GroundFern","#A0CC80",1.3,"Fronds of marattialean tree ferns, the commonest coal-measure fern."),
  ("lyginopteris","Lyginopteris","Lyginopteris oldhamia","Seed fern","Car","Car","climber",["CoalSwamp","FernPrairie","Wetland"],[J,B],"Liana","#98C078",1.0,"Scrambling seed fern with sticky glandular hairs."),
  ("mariopteris","Mariopteris","Mariopteris","Seed fern","Car","Car","climber",["CoalSwamp","Hill","Wetland"],[J,B],"Liana","#90B870",1.2,"Climbing seed fern that hung from the scale trees."),
- ("annularia","Annularia","Annularia stellata","Horsetail","Car","Per","ground",["CoalSwamp","Wetland"],[],"Horsetail","#A8D070",1.0,"Star-shaped leaf whorls on calamite branches."),
- ("asterophyllites","Asterophyllites","Asterophyllites equisetiformis","Horsetail","Car","Per","ground",["CoalSwamp","FernPrairie"],[],"Horsetail","#98C468",1.1,"Needle-leaved calamite shoots."),
  ("zygopteris","Zygopteris","Zygopteris","Fern","Car","Per","ground",["CoalSwamp","FernPrairie","Hill"],[],"GroundFern","#88B870",1.0,"Early fern with H-shaped stems."),
  ("chaloneria","Chaloneria","Chaloneria cormosa","Lycopsid","Car","Car","ground",["CoalSwamp","Wetland"],[],"Clubmoss","#90B060",1.4,"Unbranched, bulb-based lycopsid of open swamps."),
  ("callistophyton","Callistophyton","Callistophyton boyssetii","Seed fern","Car","Per","ground",["FernPrairie","Hill"],[],"Shrub","#90B068",1.1,"Sprawling seed-fern shrub."),
  ("diaphorodendron","Diaphorodendron","Diaphorodendron","Lycopsid","Car","Car","canopy",["CoalSwamp"],[J],"Lycopsid","#D8F0B0",0.9,"Scale tree of the wettest coal swamps."),
  ("arthropitys","Arthropitys","Arthropitys","Horsetail","Car","Per","canopy",["CoalSwamp","Wetland"],[J],"Calamites","#D0E8B0",0.85,"Woody calamite trunk with ringed joints."),
  ("sphenopteris","Sphenopteris","Sphenopteris","Fern","Car","Jur","ground",["FernPrairie","Rainforest","Wetland","CoalSwamp"],[],"GroundFern","#A8D088",1.0,"Finely cut fern foliage, from the coal swamps to the Jurassic."),
- ("autunia","Autunia","Autunia conferta (Callipteris)","Seed fern","Per","Per","ground",["FernPrairie","Hill","Desert"],[],"GroundFern","#A8C080",1.1,"Drought-tolerant seed fern of the dry Early Permian."),
+ ("autunia","Autunia","Autunia conferta (Callipteris)","Seed fern","Per","Per","ground",["FernPrairie", "Hill", "Desert"],[],"Shrub","#A8C080",1.1,"Drought-tolerant seed fern of the dry Early Permian."),
  ("phyllotheca","Phyllotheca","Phyllotheca australis","Horsetail","Per","Tri","ground",["Wetland","FernPrairie"],[],"Horsetail","#98C870",1.2,"Gondwanan horsetail with leaf collars."),
  ("tingia","Tingia","Tingia (Noeggerathiales)","Noeggerathiale","Per","Per","ground",["Rainforest","Wetland"],[],"Cycad","#A8C878",1.1,"Odd fern-like plants with cone-borne spores, from Cathaysia."),
  ("peltaspermum","Peltaspermum","Peltaspermum","Seed fern","Per","Tri","ground",["FernPrairie","Hill","Desert"],[],"Shrub","#A0B870",1.1,"Shield-seeded shrub of dry uplands."),
@@ -403,12 +402,12 @@ P = [
  ("bosworthia","Bosworthia","Bosworthia simulans","Alga","Cam","Cam","under",["Seabed"],[],"Feather","#7A8A40",1.2,"A branched Burgess Shale seaweed several centimetres tall."),
  ("fuxianospira","Fuxianospira","Fuxianospira gyrata","Alga","Cam","Cam","under",["Seabed"],[],"Ribbon","#6A7A38",0.9,"Spiral ribbons of seaweed from Chengjiang."),
  ("sinocylindra","Sinocylindra","Sinocylindra yunnanensis","Green alga","Cam","Cam","under",["Seabed"],[],"Fingers","#6A9A50",1.0,"Clusters of cylindrical green fronds."),
- ("botryococcus","Botryococcus","Botryococcus braunii","Green alga","Ord","","under",["Lakebed"],[],"Grape","#7A9A40",0.8,"Oily green colonies; their remains make oil shale."),
+ ("botryococcus","Botryococcus","Botryococcus braunii","Green alga","Ord","","under",["Lakebed"],[],"Plankton","#7A9A40",0.8,"Oily green colonies; their remains make oil shale."),
  ("buthotrephis","Buthotrephis","Buthotrephis","Alga","Ord","Sil","under",["Seabed"],[],"Kelp","#D0E8B0",0.8,"Large branching seaweed of Ordovician seas, tall enough to sway."),
  ("dimorphosiphon","Dimorphosiphon","Dimorphosiphon","Green alga","Ord","Sil","under",["Seabed"],[],"Whorl","#8AA858",1.0,"Calcified green alga with whorled branches."),
  ("cyclocrinites","Cyclocrinites","Cyclocrinites","Green alga","Ord","Sil","under",["Seabed"],[],"Wineglass","#9AAA70",1.1,"Club-shaped dasyclad with a ball-like head."),
  ("chaetocladus","Chaetocladus","Chaetocladus","Green alga","Ord","Sil","under",["Seabed"],[],"Feather","#6A9A48",1.3,"Tall, bushy green alga with whorls of hair-like branches."),
- ("primochara","Primochara","Primochara","Charophyte","Sil","Dev","under",["Lakebed"],[],"Whorl","#90B060",1.0,"One of the oldest stoneworts."),
+ ("primochara","Primochara","Primochara","Charophyte","Sil","Dev","under",["Lakebed"],[],"Charophyte","#90B060",1.0,"One of the oldest stoneworts."),
  ("thalassocystis","Thalassocystis","Thalassocystis striata","Alga","Sil","Sil","under",["Seabed"],[],"Bubble","#7A8A40",1.0,"Clusters of bladder-like fronds."),
  ("inopinatella","Inopinatella","Inopinatella lawsonii","Alga","Sil","Sil","under",["Seabed"],[],"Fan","#7A8040",1.1,"Fan-shaped Silurian seaweed."),
  ("leveillites","Leveillites","Leveillites","Alga","Sil","Dev","under",["Seabed"],[],"Ribbon","#6A6A38",1.2,"Long, strap-like fronds of a large Silurian seaweed."),
@@ -424,7 +423,7 @@ P = [
  ("tubiphytes","Tubiphytes","Tubiphytes obscurus","Calcimicrobe","Car","Jur","under",["Seabed"],[],"Fingers","#C8B898",1.1,"Encrusting, finger-like growths that built Permian reefs such as El Capitan."),
  ("archaeolithoporella","Archaeolithoporella","Archaeolithoporella","Red alga","Per","Per","under",["Seabed"],[],"Coralline","#C08888",1.1,"Crust-forming alga that bound Permian reefs together."),
  # ---- Second plant pass: more Ediacaran–Devonian algae, early land plants, lichens and first trees ----
- ("vendotaenia","Vendotaenia","Vendotaenia antiqua","Alga","Edi","Cam","under",["Seabed"],[],"Tuft","#7A6A38",0.9,"Dark ribbon-like strands, a few millimetres wide and a few centimetres long, common in late Ediacaran shales; they lay on the sea floor rather than standing as tall seaweed."),
+ ("vendotaenia","Vendotaenia","Vendotaenia antiqua","Alga","Edi","Cam","under",["Seabed"],[],"Ribbon","#7A6A38",0.9,"Dark ribbon-like strands, a few millimetres wide and a few centimetres long, common in late Ediacaran shales; they lay on the sea floor rather than standing as tall seaweed."),
  ("doushantuophyton","Doushantuophyton","Doushantuophyton lineare","Alga","Edi","Edi","under",["Seabed"],[],"Tuft","#4A7A3A",0.9,"Tufts of thin forked threads from the Lantian biota of China."),
  ("konglingiphyton","Konglingiphyton","Konglingiphyton erecta","Alga","Edi","Edi","under",["Seabed"],[],"Feather","#5A8040",1.0,"Small upright branching seaweed, a few centimetres tall, of the Miaohe biota, anchored by rhizoids."),
  ("thallophyca","Thallophyca","Thallophyca ramosa","Red alga","Edi","Edi","under",["Seabed"],[],"Cushion","#B05A5A",0.8,"Weng'an red alga with growing tips and possible reproductive cells."),
@@ -441,15 +440,15 @@ P = [
  ("morania","Morania","Morania confluens","Cyanobacterium","Cam","Cam","under",["Seabed"],[],"Mat","#2E3A2A",1.1,"Dark slimy sheets of cyanobacteria, the commonest Burgess 'alga'."),
  ("dyad_spore_plant","Dyad-spore plant","Dyadospora-producing embryophytes","Early land plant","Ord","Dev","ground",["Mossland", "Barren"],[],"Moss","#B0C878",0.6,"Known from spores shed in pairs; a low crust on damp ground."),
  ("trilete_spore_plant","Trilete-spore plant","Ambitisporites-producing plants","Early land plant","Ord","Sil","ground",["Mossland", "Barren"],[],"Cooksonia","#C0D488",0.6,"Its three-scarred spores mark the first steps towards vascular plants."),
- ("gloeocapsomorpha","Gloeocapsomorpha","Gloeocapsomorpha prisca","Alga","Ord","Ord","under",["Seabed"],[],"Grape","#9A8A40",0.8,"Colonial microbe whose remains became the Estonian oil shale kukersite."),
+ ("gloeocapsomorpha","Gloeocapsomorpha","Gloeocapsomorpha prisca","Alga","Ord","Ord","under",["Seabed"],[],"Plankton","#9A8A40",0.8,"Colonial microbe whose remains became the Estonian oil shale kukersite."),
  ("hedstroemia","Hedstroemia","Hedstroemia","Calcimicrobe","Ord","Sil","under",["Seabed"],[],"Fingers","#C4AE90",0.9,"Calcified cyanobacterium with fan-shaped branching tubes."),
  ("ischadites","Ischadites","Ischadites","Receptaculitid","Ord","Dev","under",["Seabed"],[],"Wineglass","#C8B080",1.0,"Pear-shaped receptaculitid, probably a calcified green alga."),
  ("fisherites","Fisherites","Fisherites reticulatus","Receptaculitid","Ord","Ord","under",["Seabed"],[],"Bubble","#D4C29A",1.2,"Sunflower-patterned receptaculitid of Ordovician seafloors."),
  ("rhabdoporella","Rhabdoporella","Rhabdoporella","Dasyclad","Ord","Car","under",["Seabed"],[],"Whorl","#90B068",0.8,"One of the first truly calcified dasyclad algae."),
  ("coelosphaeridium","Coelosphaeridium","Coelosphaeridium","Dasyclad","Ord","Ord","under",["Seabed"],[],"Bubble","#88A860",0.9,"Ball-shaped dasyclad of the Baltic Ordovician."),
- ("apidium","Apidium","Apidium","Dasyclad","Ord","Ord","under",["Seabed"],[],"Rosette","#7EA05A",0.8,"Small club-shaped dasyclad of the Ordovician."),
+ ("apidium","Apidium","Apidium","Dasyclad","Ord","Ord","under",["Seabed"],[],"Fingers","#7EA05A",0.8,"Small club-shaped dasyclad of the Ordovician."),
  ("palaeoporella","Palaeoporella","Palaeoporella","Green alga","Ord","Sil","under",["Seabed"],[],"Fingers","#78A050",1.0,"Branched calcified green alga related to Halimeda."),
- ("tasmanites","Tasmanites","Tasmanites","Prasinophyte","Ord","Jur","under",["Seabed", "DeepSeabed"],[],"Bubble","#C8A040",0.6,"Floating green-alga cysts that sank to form oil shales."),
+ ("tasmanites","Tasmanites","Tasmanites","Prasinophyte","Ord","Jur","under",["Seabed", "DeepSeabed"],[],"Plankton","#C8A040",0.6,"Floating green-alga cysts that sank to form oil shales."),
  ("garwoodia","Garwoodia","Garwoodia","Calcimicrobe","Ord","Car","under",["Seabed"],[],"Tuft","#B8A88A",0.9,"Bushy calcified filaments of Paleozoic reef flats."),
  ("eohostimella","Eohostimella","Eohostimella heathana","Early land plant","Sil","Sil","ground",["Mossland", "Barren"],[],"Horsetail","#B8C878",0.8,"Spiny early Silurian stems from Maine, among the oldest land plant fossils."),
  ("caia","Caia","Caia langii","Rhyniophytoid","Sil","Dev","ground",["Mossland", "Barren"],[],"Cooksonia","#C8C870",0.8,"Tiny forked stems ending in spore capsules."),
@@ -469,7 +468,7 @@ P = [
  ("lepidodendropsis","Lepidodendropsis","Lepidodendropsis","Lycopsid","Dev","Car","canopy",["Wetland", "Mossland", "CoalSwamp"],["Jungle", "Broadleaf"],"Lycopsid","#A8D088",0.75,"Scale tree of the latest Devonian and early coal swamps."),
  ("pseudobornia","Pseudobornia","Pseudobornia ursina","Horsetail","Dev","Dev","canopy",["Wetland", "Mossland"],["Jungle"],"Calamites","#C8E8A0",0.8,"Tree-sized sphenopsid of Bear Island, up to 20 m tall."),
  ("xinicaulis","Xinicaulis","Xinicaulis lignescens","Cladoxylopsid","Dev","Dev","canopy",["Mossland", "Wetland"],["Broadleaf", "Jungle"],"Wattieza","#D0E8A8",0.9,"Early tree whose trunk grew by tearing and repairing hundreds of wood strands."),
- ("gilboaphyton","Gilboaphyton","Gilboaphyton","Lycopsid","Dev","Dev","ground",["Wetland", "Mossland"],[],"Clubmoss","#7CA858",0.9,"Scrambling clubmoss that climbed the trunks of the Gilboa forest."),
+ ("gilboaphyton","Gilboaphyton","Gilboaphyton","Lycopsid","Dev","Dev","climber",["Wetland", "Mossland"],["Jungle", "Broadleaf"],"Liana","#7CA858",0.9,"Scrambling clubmoss that climbed the trunks of the Gilboa forest."),
  ("eviostachya","Eviostachya","Eviostachya hoegii","Horsetail","Dev","Dev","ground",["Wetland", "Mossland"],[],"Horsetail","#A8CC70",1.0,"Early sphenopsid with whorled branches and cones."),
  ("moresnetia","Moresnetia","Moresnetia zalesskyi","Seed fern","Dev","Dev","ground",["Mossland", "Wetland"],[],"Shrub","#94B868",1.1,"Late Devonian seed plant with cupped seeds."),
  ("aneurophyton","Aneurophyton","Aneurophyton germanicum","Progymnosperm","Dev","Dev","ground",["Mossland", "Barren"],[],"Shrub","#8EA860",1.4,"Woody shrub several metres tall, a forerunner of seed plants."),
@@ -484,13 +483,13 @@ P = [
  ("pallaviciniites","Pallaviciniites","Pallaviciniites devonicus","Liverwort","Dev","Dev","ground",["Wetland"],[],"Moss","#A4D07A",0.7,"Leafy-winged thalloid liverwort of the Late Devonian."),
  ("archaeocalamites","Archaeocalamites","Archaeocalamites radiatus","Horsetail","Dev","Car","ground",["Wetland", "CoalSwamp", "FernPrairie"],[],"Horsetail","#98C468",1.6,"Ribbed horsetail stems with forked leaves, a forerunner of Calamites."),
  ("eochara","Eochara","Eochara wickendeni","Charophyte","Dev","Dev","under",["Lakebed"],[],"Charophyte","#94B868",0.9,"The oldest known member of the stonewort order Charales."),
- ("sycidium","Sycidium","Sycidium","Charophyte","Dev","Car","under",["Lakebed"],[],"Whorl","#A4C070",0.8,"Charophyte with ribbed, lime-encased egg capsules."),
+ ("sycidium","Sycidium","Sycidium","Charophyte","Dev","Car","under",["Lakebed"],[],"Charophyte","#A4C070",0.8,"Charophyte with ribbed, lime-encased egg capsules."),
  ("moellerina","Moellerina","Moellerina greenei","Charophyte","Dev","Dev","under",["Lakebed"],[],"Charophyte","#88AC60",0.8,"Devonian stonewort with spiralled gyrogonites."),
  ("issinella","Issinella","Issinella","Calcareous alga","Dev","Dev","under",["Seabed"],[],"Fingers","#B8C090",0.8,"Lime-walled tubular alga of Late Devonian shallow seas."),
  ("spongiophyton","Spongiophyton","Spongiophyton","Lichen","Dev","Dev","under",["Rock", "Cave"],[],"Lichen","#9AA068",1.0,"Pitted, leathery thalli thought to be an early lichen."),
  ("cyanolichenomycites","Cyanolichenomycites","Cyanolichenomycites devonicus","Lichen","Dev","Dev","under",["Rock"],[],"Lichen","#6A7A58",0.8,"Early Devonian lichen with cyanobacterial partners, from the Welsh Borderland."),
  ("nematoplexus","Nematoplexus","Nematoplexus rhyniensis","Nematophyte","Dev","Dev","under",["Rock"],[],"Mycelium","#E0D4B8",0.9,"Tangled tubes of a nematophyte from the Rhynie chert."),
- ("palaeoblastocladia","Palaeoblastocladia","Palaeoblastocladia milleri","Chytrid fungus","Dev","Dev","under",["Rock", "Lakebed"],[],"Puffball","#D8C8A0",0.6,"Tiny chytrid fungus living on dead Rhynie chert plants."),
+ ("palaeoblastocladia","Palaeoblastocladia","Palaeoblastocladia milleri","Chytrid fungus","Dev","Dev","under",["Rock", "Lakebed"],[],"Stalks","#D8C8A0",0.6,"Tiny chytrid fungus living on dead Rhynie chert plants."),
  # ---- Second plant pass: more Carboniferous–Cretaceous plants, including the first small flowers ----
  ("paralycopodites","Paralycopodites","Paralycopodites brevifolius","Lycopsid","Car","Car","canopy",["CoalSwamp", "FernPrairie"],["Jungle", "Broadleaf"],"Lycopsid","#D0ECA8",0.8,"Scale tree that branched early into a broad crown; a coal-ball favourite."),
  ("synchysidendron","Synchysidendron","Synchysidendron","Lycopsid","Car","Car","canopy",["CoalSwamp"],["Jungle"],"Lycopsid","#C0E4A0",0.95,"Scale tree of the Pennsylvanian peat swamps, long confused with Lepidodendron."),
@@ -504,8 +503,8 @@ P = [
  ("sutcliffia","Sutcliffia","Sutcliffia insignis","Seed fern","Car","Car","canopy",["CoalSwamp"],["Jungle"],"TreeFern","#B0D088",0.75,"Medullosan seed fern with a strangely tangled stem."),
  ("noeggerathiopsis","Noeggerathiopsis","Noeggerathiopsis hislopii","Cordaitale","Car","Per","canopy",["FernPrairie", "Hill", "Wetland"],["Conifer", "Broadleaf"],"Cordaites","#C0D0A0",0.9,"Strap-leaved cordaite of the cold Gondwana lands as the great ice age waned."),
  ("cathaysiodendron","Cathaysiodendron","Cathaysiodendron","Lycopsid","Car","Per","canopy",["CoalSwamp", "Rainforest", "Wetland"],["Jungle"],"Lycopsid","#B8E8A0",0.9,"Scale tree of the Cathaysian coal swamps of China."),
- ("odontopteris","Odontopteris","Odontopteris","Seed fern","Car","Per","ground",["FernPrairie", "CoalSwamp", "Hill", "Wetland"],[],"GroundFern","#B8D890",1.1,"Seed fern with broad, blunt leaflets joined at the base."),
- ("macroneuropteris","Macroneuropteris","Macroneuropteris scheuchzeri","Seed fern","Car","Car","ground",["CoalSwamp", "FernPrairie"],[],"GroundFern","#A0C880",1.4,"Big-leafleted seed fern covered in fine hairs, common in coal shales."),
+ ("odontopteris","Odontopteris","Odontopteris","Seed fern","Car","Per","ground",["FernPrairie", "CoalSwamp", "Hill", "Wetland"],[],"Shrub","#B8D890",1.1,"Seed fern with broad, blunt leaflets joined at the base."),
+ ("macroneuropteris","Macroneuropteris","Macroneuropteris scheuchzeri","Seed fern","Car","Car","ground",["CoalSwamp", "FernPrairie"],[],"Shrub","#A0C880",1.4,"Big-leafleted seed fern covered in fine hairs, common in coal shales."),
  ("eusphenopteris","Eusphenopteris","Eusphenopteris","Seed fern","Car","Car","ground",["CoalSwamp", "Hill"],[],"GroundFern","#98C080",1.0,"Lacy foliage of scrambling lyginopterid seed ferns."),
  ("corynepteris","Corynepteris","Corynepteris","Fern","Car","Car","ground",["CoalSwamp", "FernPrairie"],[],"GroundFern","#90C478",0.9,"Zygopterid fern with clusters of big spore sacs."),
  ("ankyropteris","Ankyropteris","Ankyropteris","Fern","Car","Per","ground",["CoalSwamp", "Rainforest"],[],"GroundFern","#A8D888",0.8,"Small fern that clambered over the trunks of tree ferns."),
@@ -517,14 +516,13 @@ P = [
  ("dicranophyllum","Dicranophyllum","Dicranophyllum gallicum","Gymnosperm","Car","Per","ground",["Hill", "Desert", "FernPrairie"],[],"Shrub","#A8C090",0.9,"Forked, needle-leaved plant of dry Late Paleozoic uplands."),
  ("muscites","Muscites","Muscites bertrandii","Moss","Car","Car","ground",["CoalSwamp", "Hill"],[],"Moss","#98B860",0.8,"One of the few Carboniferous mosses known, from French coal measures."),
  ("hepaticites","Hepaticites","Hepaticites kidstonii","Liverwort","Car","Car","ground",["CoalSwamp", "FernPrairie"],[],"Moss","#B0D880",0.7,"Leafy liverwort from the Pennsylvanian coal measures."),
- ("asterotheca","Asterotheca","Asterotheca","Fern","Car","Tri","ground",["FernPrairie", "CoalSwamp", "Wetland", "Rainforest"],[],"GroundFern","#A0D088",1.1,"Marattialean fern with star-shaped clusters of spore sacs."),
  ("paracalamites","Paracalamites","Paracalamites","Horsetail","Car","Per","ground",["FernPrairie", "CoalSwamp", "Wetland"],[],"Horsetail","#A8C878",1.3,"Horsetail of the cool Angaran and Gondwanan floodplains."),
  ("beresella","Beresella","Beresella","Green alga","Car","Car","under",["Seabed"],[],"Fingers","#8AAA60",0.9,"Tube-shaped dasyclad alga of Carboniferous shelf seas."),
  ("epimastopora","Epimastopora","Epimastopora","Green alga","Car","Per","under",["Seabed"],[],"Calcareous","#90A868",0.9,"Dasyclad alga with a pitted sleeve of lime."),
  ("calcifolium","Calcifolium","Calcifolium okense","Alga","Car","Car","under",["Seabed"],[],"Fan","#B8A068",1.0,"Leaf-like calcareous alga of Russian Carboniferous seas."),
  ("aphralysia","Aphralysia","Aphralysia","Alga","Car","Car","under",["Seabed"],[],"Coralline","#C8B898",0.9,"Encrusting alga that coated shells and grains."),
  ("mycocarpon","Mycocarpon","Mycocarpon","Fungus","Car","Car","under",["Rock"],[],"Truffle","#7A6A50",0.7,"Tiny round fungal spore cases found in coal balls."),
- ("reinschia","Reinschia","Reinschia australis","Green alga","Car","Per","under",["Lakebed"],[],"Grape","#B0A040",0.8,"Oily colonial alga whose remains make torbanite, the boghead coal."),
+ ("reinschia","Reinschia","Reinschia australis","Green alga","Car","Per","under",["Lakebed"],[],"Plankton","#B0A040",0.8,"Oily colonial alga whose remains make torbanite, the boghead coal."),
  ("otovicia","Otovicia","Otovicia hypnoides","Conifer","Per","Per","canopy",["Hill", "Desert", "FernPrairie"],["Conifer"],"Conifer","#B0D0A8",0.85,"Walchian conifer of the dry Early Permian of Europe."),
  ("ernestiodendron","Ernestiodendron","Ernestiodendron filiciforme","Conifer","Per","Per","canopy",["Hill", "FernPrairie"],["Conifer"],"Conifer","#C0D8B0",0.9,"Early conifer with flat, fern-like sprays of needles."),
  ("pseudovoltzia","Pseudovoltzia","Pseudovoltzia liebeana","Conifer","Per","Per","canopy",["Hill", "Desert", "Wetland"],["Conifer"],"Conifer","#A8C8A0",0.95,"Voltzian conifer of the Zechstein sea shores."),
@@ -534,10 +532,9 @@ P = [
  ("sphenobaiera","Sphenobaiera","Sphenobaiera","Ginkgophyte","Per","Cre","canopy",["FernPrairie", "Hill", "Wetland"],["Broadleaf"],"Ginkgo","#C8E890",0.95,"Ginkgo relative with wedge-shaped, deeply split leaves."),
  ("gigantonoclea","Gigantonoclea","Gigantonoclea","Gigantopterid","Per","Per","climber",["Rainforest", "Wetland"],["Jungle"],"Liana","#A0D890",0.8,"Gigantopterid with huge, net-veined leaves, climbing through Cathaysian forests."),
  ("crossozamia","Crossozamia","Crossozamia","Cycad","Per","Per","canopy",["Rainforest", "FernPrairie"],["Jungle"],"Cycad","#C0E0A0",1.0,"Early cycad from the Permian of China."),
- ("supaia","Supaia","Supaia thinnfeldioides","Seed fern","Per","Per","ground",["Desert", "Hill", "FernPrairie"],[],"GroundFern","#B8C890",1.0,"Peltasperm seed fern of the dry red beds of the Grand Canyon."),
- ("comia","Comia","Comia","Seed fern","Per","Per","ground",["FernPrairie", "Hill", "Wetland"],[],"GroundFern","#A8C888",1.1,"Seed fern of the Late Permian Angaran and Russian floras."),
+ ("supaia","Supaia","Supaia thinnfeldioides","Seed fern","Per","Per","ground",["Desert", "Hill", "FernPrairie"],[],"Shrub","#B8C890",1.0,"Peltasperm seed fern of the dry red beds of the Grand Canyon."),
+ ("comia","Comia","Comia","Seed fern","Per","Per","ground",["FernPrairie", "Hill", "Wetland"],[],"Shrub","#A8C888",1.1,"Seed fern of the Late Permian Angaran and Russian floras."),
  ("emplectopteris","Emplectopteris","Emplectopteris triangularis","Seed fern","Per","Per","ground",["Rainforest", "Wetland"],[],"GroundFern","#98D080",1.2,"Cathaysian seed fern that bore its seeds right on its leaflets."),
- ("fascipteris","Fascipteris","Fascipteris","Fern","Per","Per","ground",["Rainforest", "Wetland"],[],"GroundFern","#A0D890",1.0,"Marattialean fern of the Permian coal swamps of China."),
  ("trizygia","Trizygia","Trizygia speciosa","Horsetail","Per","Per","ground",["Wetland", "FernPrairie"],[],"Horsetail","#B0D880",0.8,"Gondwanan sphenophyll with leaves in lopsided whorls of three pairs."),
  ("protosphagnum","Protosphagnum","Protosphagnum nervatum","Moss","Per","Per","ground",["Wetland", "FernPrairie"],[],"Moss","#C8E080",0.8,"Angaran moss with cells like those of peat mosses."),
  ("tatarina","Tatarina","Tatarina","Seed fern","Per","Per","ground",["Desert", "Hill", "FernPrairie"],[],"Shrub","#A8B880",0.9,"Peltasperm shrub of the dry Late Permian of Russia."),
@@ -574,7 +571,7 @@ P = [
  ("naiadita","Naiadita","Naiadita lanceolata","Liverwort","Tri","Tri","ground",["Wetland"],[],"Moss","#B0E088",0.6,"Small leafy liverwort of Rhaetian ponds."),
  ("marchantites","Marchantites","Marchantites","Liverwort","Tri","Cre","ground",["Wetland", "Rainforest"],[],"Moss","#A0D070",0.8,"Fossil liverwort with flat, forking lobes."),
  ("teutloporella","Teutloporella","Teutloporella herculea","Green alga","Tri","Tri","under",["Seabed"],[],"Whorl","#90A858",1.1,"Large dasyclad of Triassic reefs."),
- ("physoporella","Physoporella","Physoporella","Green alga","Tri","Tri","under",["Seabed"],[],"Bubble","#8AB068",0.8,"Dasyclad with swollen, bladder-tipped branches."),
+ ("physoporella","Physoporella","Physoporella","Green alga","Tri","Tri","under",["Seabed"],[],"Fingers","#8AB068",0.8,"Dasyclad with swollen, bladder-tipped branches."),
  ("thaumatoporella","Thaumatoporella","Thaumatoporella parvovesiculifera","Alga","Tri","Cre","under",["Seabed"],[],"Coralline","#B0B888",0.9,"Puzzling encrusting alga of Mesozoic lagoons."),
  ("stellatochara","Stellatochara","Stellatochara","Charophyte","Tri","Tri","under",["Lakebed"],[],"Charophyte","#98C070",0.9,"Triassic stonewort with star-patterned fruiting cases."),
  ("palaeofibulus","Palaeofibulus","Palaeofibulus antarctica","Fungus","Tri","Tri","under",["Rock"],[],"Mycelium","#E8DCC8",1.0,"Mushroom-relative threads with clamp connections, from Antarctica."),
@@ -677,15 +674,15 @@ P = [
  ("hydrangea","Hydrangea","Hydrangea","Flowering plant","Pal","","ground",["Hill", "Plain", "Rainforest"],[],"Shrub","#B0D890",0.9,"Shrub with big round heads of blue or pink flowers."),
  ("nuphar","Yellow pond lily","Nuphar","Flowering plant","Pal","","ground",["Wetland", "Tundra"],[],"WaterLily","#C8E890",0.9,"Water lily with round yellow flowers held above the water."),
  ("cymodocea","Cymodocea","Cymodocea","Seagrass","Pal","","under",["Seabed"],[],"Seagrass","#90B860",1.0,"Seagrass of warm shallow seas since the Eocene."),
- ("thalassodendron","Thalassodendron","Thalassodendron","Seagrass","Pal","","under",["Seabed"],[],"Ribbon","#80A858",1.1,"Woody-stemmed seagrass found in Eocene limestones of Florida."),
+ ("thalassodendron","Thalassodendron","Thalassodendron","Seagrass","Pal","","under",["Seabed"],[],"Seagrass","#80A858",1.1,"Woody-stemmed seagrass found in Eocene limestones of Florida."),
  ("amphiroa","Amphiroa","Amphiroa","Red alga","Pal","","under",["Seabed"],[],"Calcareous","#E0A0B0",0.9,"Jointed coralline alga with forked chalky branches."),
  ("jania","Jania","Jania","Red alga","Pal","","under",["Seabed"],[],"Tuft","#E8B0C0",0.8,"Fine pink coralline tufts that grow on other seaweeds."),
  ("ovulites","Ovulites","Ovulites","Green alga","Pal","Pal","under",["Seabed"],[],"Fingers","#D8D0A8",1.0,"Extinct chalky green alga whose egg-shaped segments fill Paleogene sands."),
- ("discoaster","Discoaster","Discoaster","Haptophyte alga","Pal","Qua","under",["DeepSeabed"],[],"Calcareous","#E8E4D8",0.9,"Star-shaped plankton plates that pile up as ooze on the deep sea floor."),
+ ("discoaster","Discoaster","Discoaster","Haptophyte alga","Pal","Qua","under",["DeepSeabed"],[],"Plankton","#E8E4D8",0.9,"Star-shaped plankton plates that pile up as ooze on the deep sea floor."),
  ("stratiotes","Water soldier","Stratiotes","Flowering plant","Pal","","under",["Lakebed"],[],"Rosette","#88B060",1.0,"Spiky rosette that rises and sinks in the water; its seeds are common in Paleogene lake beds."),
  ("suillus","Slippery jack","Suillus","Fungus","Pal","","under",["Rock"],[],"Mushroom","#C89850",0.9,"Bolete partnered with pine roots; its fossil root sheaths are Eocene."),
  ("chaenothecopsis","Resin pin fungus","Chaenothecopsis","Fungus","Pal","","under",["Rock", "Cave"],[],"Stalks","#4A3A30",0.7,"Tiny pin-shaped fungus that grows on resin; found in Eocene amber."),
- ("arcyria","Carnival candy slime","Arcyria","Slime mould","Pal","","under",["Rock", "Cave"],[],"SlimeMold","#E898A8",0.8,"Pink slime mould whose fruiting bodies are preserved in Baltic amber."),
+ ("arcyria","Carnival candy slime","Arcyria","Slime mould","Pal","","under",["Rock", "Cave"],[],"Stalks","#E898A8",0.8,"Pink slime mould whose fruiting bodies are preserved in Baltic amber."),
  ("parmelia","Shield lichen","Parmelia","Lichen","Pal","","under",["Rock"],[],"Lichen","#A8B8A0",0.9,"Leafy grey-green lichen, known from Eocene amber."),
  ("hymenaea","Courbaril","Hymenaea","Flowering plant","Neo","","canopy",["Rainforest", "Savanna"],["Jungle"],"Broadleaf","#98C878",1.2,"Its resin hardened into the Miocene amber of the Caribbean."),
  ("avicennia","Grey mangrove","Avicennia","Flowering plant","Neo","","canopy",["Wetland"],["Jungle", "Broadleaf"],"Mangrove","#C0D0B0",0.9,"Mangrove that breathes through pencil-like roots poking out of the mud."),
@@ -735,7 +732,7 @@ P = [
  ("strelitzia","Bird of paradise","Strelitzia reginae","Flowering plant","Neo","","ground",["Hill", "Savanna"],[],"Flower","#F08020",0.9,"Orange and blue flowers shaped like a bird's head."),
  ("digitalis","Foxglove","Digitalis purpurea","Flowering plant","Neo","","ground",["Plain", "Hill"],[],"Flower","#B060B0",0.8,"Tall spikes of purple bells at forest edges."),
  ("enhalus","Tape seagrass","Enhalus acoroides","Seagrass","Neo","","under",["Seabed"],[],"Seagrass","#7AA050",1.3,"Long-leaved seagrass of tropical shallows, grazed by dugongs."),
- ("phyllospadix","Surfgrass","Phyllospadix","Seagrass","Neo","","under",["Seabed"],[],"Ribbon","#58A048",0.9,"Bright green seagrass of wave-beaten Pacific rocks."),
+ ("phyllospadix","Surfgrass","Phyllospadix","Seagrass","Neo","","under",["Seabed"],[],"Seagrass","#58A048",0.9,"Bright green seagrass of wave-beaten Pacific rocks."),
  ("penicillus","Merman's shaving brush","Penicillus","Green alga","Neo","","under",["Seabed"],[],"Tuft","#98B870",0.7,"Chalky green alga shaped like a shaving brush."),
  ("udotea","Mermaid's fan","Udotea","Green alga","Neo","","under",["Seabed"],[],"Fan","#A8C880",0.7,"Green alga with a stiff, chalky fan on a stalk."),
  ("nereocystis","Bull-whip kelp","Nereocystis luetkeana","Brown alga","Neo","","under",["Seabed"],[],"Kelp","#9A7A40",1.4,"Kelp with a float the size of a fist at the end of a long whip-like stalk."),
@@ -754,7 +751,7 @@ P = [
  ("rhizocarpon","Map lichen","Rhizocarpon geographicum","Lichen","Neo","","under",["Rock", "Cave"],[],"Lichen","#C8D040",0.8,"Yellow-green crusts on bare rock; grows so slowly it is used to date glacier retreat."),
  ("triticum_dicoccoides","Wild emmer","Triticum dicoccoides","Grass","Qua","","ground",["Steppe", "Hill"],[],"Grass","#D8D898",0.75,"Wild wheat of the Fertile Crescent, ancestor of the first farmed wheats."),
  ("spartina_anglica","Common cordgrass","Spartina anglica","Grass","Qua","","ground",["Wetland"],[],"Grass","#B8C890",0.85,"A new species born in an English salt marsh in the 1890s."),
- ("emiliania","Emiliania","Emiliania huxleyi","Haptophyte alga","Qua","","under",["DeepSeabed", "Seabed"],[],"Mat","#F2F0EA",0.9,"Chalk-plated plankton whose blooms whiten the sea; it appeared about 270,000 years ago."),
+ ("emiliania","Emiliania","Emiliania huxleyi","Haptophyte alga","Qua","","under",["DeepSeabed", "Seabed"],[],"Plankton","#F2F0EA",0.9,"Chalk-plated plankton whose blooms whiten the sea; it appeared about 270,000 years ago."),
 ]
 
 # How a species looks on the map beyond its form and tint (see World/PlantShapes.cs): shape = silhouette
@@ -769,8 +766,8 @@ LOOKS = {
  "guangdedendron": {"fruit": "#B8954A", "fruitForm": "Strobilus"},
  "diaphorodendron": {"fruit": "#A08040", "fruitForm": "Strobilus"},
  "arthropitys": {"fruit": "#A08A50", "fruitForm": "Strobilus"},
- "annularia": {"fruit": "#A08A50", "fruitForm": "Strobilus"},
- "asterophyllites": {"fruit": "#A08A50", "fruitForm": "Strobilus"},
+
+
  "phyllotheca": {"fruit": "#A08A50", "fruitForm": "Strobilus"},
  "lobatannularia": {"fruit": "#A08A50", "fruitForm": "Strobilus"},
  "svalbardia": {"fruit": "#B8954A", "fruitForm": "Strobilus"},
@@ -984,7 +981,7 @@ LOOKS = {
  "otozamites": {"blossom": "#F0C080"},
  "williamsoniella": {"blossom": "#F2D088"},
  "pachypteris": {"shape": "Twiggy"},
- "hausmannia": {"shape": "Nest"},
+ "hausmannia": {"shape": "Fan"},
  "archaeanthus": {"shape": "Flowering", "blossom": "#F4EEDC", "fruit": "#B0784A", "fruitForm": "Strobilus"},
  "sapindopsis": {"shape": "Tall", "fruit": "#9A7A48", "fruitForm": "Ball"},
  "credneria": {"shape": "Mottled", "fruit": "#8A7048", "fruitForm": "Ball"},
@@ -1157,9 +1154,87 @@ WOODY_SHAPES = {
  "rellimia": "Twiggy", "artemisia": "Twiggy", "calluna": "Mat", "larrea": "Twiggy", "salix_arctica": "Mat", "banksia": "Banksia",
  "ilex": "Berries", "rhododendron": "Flowering", "tetraxylopteris": "Twiggy", "runcaria": "Twiggy", "callistophyton": "Fronded",
  "peltaspermum": "Fronded", "psygmophyllum": "Fan", "moresnetia": "Twiggy", "aneurophyton": "Twiggy", "phylladoderma": "Fan",
- "aethophyllum": "Twiggy", "endressinia": "Rounded", "virginianthus": "Flowering", "pentoxylon": "Berries",
+ "aethophyllum": "Twiggy", "endressinia": "Rounded", "virginianthus": "Flowering", "pentoxylon": "Rounded",
 }
 for pid, shape in WOODY_SHAPES.items(): LOOKS.setdefault(pid, {})["shape"] = shape
+
+# The first land plants: more of them, and each with its own look within its form
+# (World/EarlyPlantShapes.cs), so early shores and marshes aren't one moss and one forked stem.
+P += [
+ # Ordovician–Silurian
+ ("soil_crust","Biological soil crust","Cyanobacteria, algae and fungi","Soil crust","Ord","","ground",["Barren","Mossland","Tundra"],[],"Moss","#A8A070",0.8,"Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together."),
+ ("oman_sporangia","Early sporangium plant","Cryptospore sporangia (Oman)","Early land plant","Ord","Sil","ground",["Mossland","Wetland"],[],"Moss","#B8C878",0.6,"Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores."),
+ ("cooksonia_barrandei","Cooksonia barrandei","Cooksonia barrandei","Early vascular plant","Sil","Sil","ground",["Mossland","Wetland"],[],"Cooksonia","#C4D274",0.9,"The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia."),
+ ("hedeia","Hedeia","Hedeia corymbosa","Early vascular plant","Sil","Dev","ground",["Mossland","Wetland"],[],"Cooksonia","#B8CC70",1.1,"Australian plant whose forked stems end in flat-topped clusters of spore sacs."),
+ # Devonian
+ ("sciadophyton","Sciadophyton","Sciadophyton steinmannii","Gametophyte","Dev","Dev","ground",["Mossland","Wetland"],[],"Cooksonia","#D0C870",0.7,"Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland."),
+ ("kidstonophyton","Kidstonophyton","Kidstonophyton discoides","Gametophyte","Dev","Dev","ground",["Wetland","Mossland"],[],"Cooksonia","#D8C878",0.6,"Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup."),
+ ("remyophyton","Remyophyton","Remyophyton delicatum","Rhyniophyte","Dev","Dev","ground",["Wetland","Mossland"],[],"Cooksonia","#B0C870",0.9,"Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh."),
+ ("huvenia","Huvenia","Huvenia kleui","Rhyniophyte","Dev","Dev","ground",["Mossland","Wetland"],[],"Cooksonia","#B8D070",1.3,"Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks."),
+ ("stockmansella","Stockmansella","Stockmansella langii","Rhyniophyte","Dev","Dev","ground",["Wetland"],[],"Cooksonia","#A8C468",1.0,"Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole."),
+ ("hicklingia","Hicklingia","Hicklingia edwardii","Early vascular plant","Dev","Dev","ground",["Mossland","Hill"],[],"Cooksonia","#B8C870",1.2,"A bushy tuft of forked stems with sporangia on short stalks, from Scotland."),
+ ("dawsonites","Dawsonites","Dawsonites arcuatus","Trimerophyte","Dev","Dev","ground",["Mossland","Hill","Wetland"],[],"Horsetail","#B4C870",1.3,"Trimerophyte with drooping clusters of paired spore sacs."),
+ ("eophyllophyton","Eophyllophyton","Eophyllophyton bellum","Euphyllophyte","Dev","Dev","ground",["Mossland","Wetland"],[],"GroundFern","#A0C878",0.7,"Among the first plants with true leaves: tiny forked fronds, from Yunnan."),
+ ("serrulacaulis","Serrulacaulis","Serrulacaulis furcatus","Zosterophyll","Dev","Dev","ground",["Mossland","Hill"],[],"Clubmoss","#98B860",1.0,"Zosterophyll with rows of tiny teeth along its stems, from New York."),
+ ("discalis","Discalis","Discalis longistipa","Zosterophyll","Dev","Dev","ground",["Mossland","Wetland"],[],"Clubmoss","#90B05C",1.0,"Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs."),
+ ("adoketophyton","Adoketophyton","Adoketophyton subverticillatum","Zosterophyll","Dev","Dev","ground",["Mossland","Wetland"],[],"Clubmoss","#A0B868",1.0,"Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts."),
+ ("haskinsia","Haskinsia","Haskinsia colophylla","Lycopsid","Dev","Dev","ground",["Mossland","Wetland","Hill"],[],"Clubmoss","#80B058",1.0,"Middle Devonian clubmoss with arrow-shaped leaves."),
+ ("colpodexylon","Colpodexylon","Colpodexylon trifurcatum","Lycopsid","Dev","Dev","ground",["Mossland","Wetland"],[],"Clubmoss","#88B060",1.1,"Clubmoss with three-forked leaves, from the Middle Devonian of New York."),
+ ("duisbergia","Duisbergia","Duisbergia mirabilis","Lycopsid","Dev","Dev","ground",["Wetland","Mossland"],[],"Clubmoss","#88A858",1.5,"Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves."),
+ ("barinophyton","Barinophyton","Barinophyton citrulliforme","Barinophyte","Dev","Car","ground",["Wetland","Mossland","CoalSwamp"],[],"Clubmoss","#A0B468",1.0,"Strange zosterophyll relative with spore sacs in long double rows."),
+ ("iridopteris","Iridopteris","Iridopteris eriensis","Iridopteridale","Dev","Dev","ground",["Mossland","Wetland"],[],"Horsetail","#A8C470",1.0,"Small plant with whorls of branchlets, akin to Ibyka."),
+ ("longostachys","Longostachys","Longostachys latisporophyllus","Lycopsid","Dev","Dev","canopy",["Wetland","Mossland"],[J,B],"Lycopsid","#C8E0A0",0.6,"Middle Devonian scale tree of South China, several metres tall."),
+ # Carboniferous
+ ("noeggerathia","Noeggerathia","Noeggerathia foliosa","Noeggerathiale","Car","Per","ground",["Hill","FernPrairie","CoalSwamp"],[],"Shrub","#A0C070",1.1,"Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales."),
+ ("selaginellites","Selaginellites","Selaginellites crassicinctus","Lycopsid","Car","Tri","ground",["CoalSwamp","Wetland","Rainforest"],[],"Clubmoss","#80B060",0.9,"Fossil spikemoss whose spores already came in big and small kinds."),
+ ("sphenopteridium","Sphenopteridium","Sphenopteridium pachyrrachis","Seed fern","Car","Car","ground",["CoalSwamp","Hill","FernPrairie"],[],"GroundFern","#98C078",1.1,"Early Carboniferous seed fern with finely divided fronds."),
+ ("rhacopteris","Rhacopteris","Rhacopteris","Fern-like plant","Car","Car","ground",["Hill","FernPrairie"],[],"GroundFern","#A0C880",1.0,"Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets."),
+ ("tedelea","Tedelea","Tedelea glabra","Fern","Car","Per","ground",["CoalSwamp","Wetland","Rainforest"],[],"GroundFern","#90C078",1.0,"Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets."),
+]
+EARLY_SHAPES = {
+ # Moss
+ "liverwort": "Thalloid", "cryptospore_moss": "Crust", "early_moss": "Cushion", "sphagnum": "Leafy", "tetrad_plant": "Crust",
+ "ord_liverwort_crust": "Thalloid", "sporogonites": "Capsule", "dyad_spore_plant": "Crust", "metzgeriothallus": "Thalloid",
+ "pallaviciniites": "Thalloid", "muscites": "Leafy", "hepaticites": "Leafy", "protosphagnum": "Leafy", "naiadita": "Leafy",
+ "marchantites": "Thalloid", "soil_crust": "Crust", "oman_sporangia": "Capsule",
+ # Cooksonia
+ "hornwort": "Horn", "cooksonia": "Forked", "rhynia": "Tall", "aglaophyton": "Tall", "tortilicaulis": "Forked",
+ "salopella": "Tall", "steganotheca": "Forked", "uskiella": "Forked", "horneophyton": "Creeping", "nothia": "Creeping",
+ "trilete_spore_plant": "Forked", "caia": "Forked", "aberlemnia": "Forked", "yarravia": "Cluster", "junggaria": "Forked",
+ "renalia": "Kidney", "lyonophyton": "Cup", "cooksonia_barrandei": "Forked", "hedeia": "Cluster", "sciadophyton": "Cup",
+ "kidstonophyton": "Cup", "remyophyton": "Creeping", "huvenia": "Tall", "stockmansella": "Creeping", "hicklingia": "Forked",
+ # Clubmoss
+ "baragwanathia": "Leafy", "zosterophyllum": "Lateral", "asteroxylon": "Leafy", "drepanophycus": "Creeping", "leclercqia": "Leafy",
+ "selaginella": "Creeping", "lycopodium": "Creeping", "pleuromeia": "Pole", "sawdonia": "Spiny", "gosslingia": "Lateral",
+ "archaeosigillaria": "Leafy", "chaloneria": "Pole", "bathurstia": "Lateral", "distichophytum": "Lateral",
+ "ventarura": "Lateral", "crenaticaulis": "Spiny", "polysporia": "Leafy", "paurodendron": "Leafy", "oxroadia": "Leafy",
+ "lycopodiopsis": "Leafy", "annalepis": "Quill", "serrulacaulis": "Spiny", "discalis": "Spiny", "adoketophyton": "Lateral",
+ "haskinsia": "Leafy", "colpodexylon": "Leafy", "duisbergia": "Pole", "barinophyton": "Lateral", "selaginellites": "Creeping",
+ # Horsetail
+ "pertica": "Branching", "sphenophyllum": "Whorled", "equisetites": "Jointed", "neocalamites": "Jointed", "schizoneura": "Jointed",
+ "equisetum": "Jointed", "ibyka": "Whorled", "phyllotheca": "Whorled",
+ "lobatannularia": "Whorled", "eohostimella": "Naked", "hostinella": "Naked", "eviostachya": "Whorled", "hyenia": "Branching",
+ "trimerophyton": "Branching", "archaeocalamites": "Jointed", "stauropteris": "Branching", "paracalamites": "Jointed",
+ "trizygia": "Whorled", "dawsonites": "Branching", "iridopteris": "Whorled", "psilophyton": "Branching",
+ # the new shrub
+ "noeggerathia": "Fronded",
+ # seed-fern foliage of medullosan and peltasperm shrubs and small trees, not ground ferns
+ "neuropteris": "Fronded", "alethopteris": "Fronded", "macroneuropteris": "Fronded", "odontopteris": "Fronded",
+ "lepidopteris": "Fronded", "autunia": "Fronded", "supaia": "Fronded", "comia": "Fronded",
+ "protolepidodendron": "Creeping", # a small herbaceous lycopsid, not a tree
+}
+for pid, shape in EARLY_SHAPES.items(): LOOKS.setdefault(pid, {})["shape"] = shape
+# Ferns and seed-fern foliage, by frond architecture; the rest keep the plain rosette
+FERN_SHAPES = {
+ "elkinsia": "Lacy", "sphenopteris": "Lacy", "eusphenopteris": "Lacy", "sphenopteridium": "Lacy", "coniopteris": "Lacy",
+ "klukia": "Lacy", "onychiopsis": "Lacy", "ruffordia": "Lacy",                                         # finely divided
+  "emplectopteris": "Tongue", "danaeopsis": "Tongue", "marattiopsis": "Tongue", "acrostichum": "Tongue",  # broad leaflets
+ "matonia": "Umbrella", "dictyophyllum": "Umbrella", "clathropteris": "Umbrella",                       # fronds spread atop a stalk
+ "rhacophyton": "Thicket", "zygopteris": "Thicket", "corynepteris": "Thicket", "gleichenites": "Thicket", # forking 3-D fronds
+ "eophyllophyton": "Fan",                                                                              # small fan-shaped leaves
+ "woodwardia": "", "rainforest_fern": "Nest",                                                                                     # no separate fertile spike
+}
+for pid, shape in FERN_SHAPES.items(): LOOKS.setdefault(pid, {})["shape"] = shape
 
 # Climbers: lianas, vines and stranglers on the trees of forest tiles. forests = the forest types
 # they grow in; shape = how they climb (World/ClimberShapes.cs).
@@ -1181,7 +1256,7 @@ P += [
  ("lonicera","Honeysuckle","Lonicera periclymenum","Flowering plant","Neo","","climber",["Plain","Hill"],[B,C],"Liana","#FFFFFF",0.85,"Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths."),
 ]
 LIANA_LOOKS = {
- "mariopteris": {"shape": "Scrambling"}, "lyginopteris": {"shape": "Scrambling"},
+ "mariopteris": {"shape": "Scrambling"}, "gilboaphyton": {"shape": "Climbing"}, "lyginopteris": {"shape": "Scrambling"},
  "gigantopteris": {"shape": "Twining"}, "gigantonoclea": {"shape": "Twining"}, "lygodium": {"shape": "Twining"},
  "smilax": {"shape": "Twining", "fruit": "#2A2A4A", "fruitForm": "Berry"},
  "vitis": {"shape": "Curtain", "fruit": "#4A2A5A", "fruitForm": "Hanging"},
@@ -1200,8 +1275,32 @@ LIANA_LOOKS = {
 }
 for pid, look in LIANA_LOOKS.items(): LOOKS.setdefault(pid, {}).update(look)
 for p in P:
-    if p[9] in ("Broadleaf","Conifer","Shrub") and not LOOKS.get(p[0], {}).get("shape"): sys.exit(f"{p[0]}: a {p[9]} without a shape")
+    if p[9] in ("Broadleaf","Conifer","Shrub","Moss","Cooksonia","Clubmoss","Horsetail") and not LOOKS.get(p[0], {}).get("shape"): sys.exit(f"{p[0]}: a {p[9]} without a shape")
     if p[6] == "climber" and LOOKS.get(p[0], {}).get("shape") not in LIANA_SHAPES: sys.exit(f"{p[0]}: a climber without a liana shape")
+
+# Each species' own look on top of its form and shape (World/PlantLooks.cs), from its real habit:
+# tools/flora/looks.json {id: {tall, wide, pose, accent, basis, why}}. basis "known" = from the
+# species' or genus' documented morphology; "inferred" = poorly known (spores, fragments), taken
+# from its nearest relatives (named in why). Every species needs one, and no two species of one
+# form and shape may share the same look.
+LOOK_POSES = {"", "Lean", "Twist", "Droop", "Upswept"}
+looks = json.load(open(os.path.join(HERE, "looks.json"), encoding="utf-8"))
+look_errs, seen = [], {}
+for p in P:
+    lk = looks.get(p[0])
+    if lk is None: look_errs.append(f"{p[0]}: no look in looks.json"); continue
+    if not (0.6 <= lk["tall"] <= 1.5 and 0.6 <= lk["wide"] <= 1.5) or lk["pose"] not in LOOK_POSES or lk["basis"] not in ("known", "inferred"):
+        look_errs.append(f"{p[0]}: bad look {lk}")
+    lp = LOOKS.get(p[0], {}) # crown, blossom and fruit tell species apart too (a copper beech from a beech)
+    key = (p[6], p[9], lp.get("shape", ""), round(lk["tall"], 2), round(lk["wide"], 2), lk["pose"], lk["accent"],
+           lp.get("crown", ""), lp.get("blossom", ""), lp.get("fruit", ""), lp.get("fruitForm", ""))
+    if key in seen: look_errs.append(f"{p[0]}: looks the same as {seen[key]}")
+    seen[key] = p[0]
+    look = {"tall": lk["tall"], "wide": lk["wide"], "lookBasis": lk["basis"]}
+    if lk["pose"]: look["pose"] = lk["pose"]
+    if lk["accent"]: look["accent"] = lk["accent"]
+    LOOKS.setdefault(p[0], {}).update(look)
+if look_errs: sys.exit("\n".join(look_errs))
 
 species_terrains = {"Plain","Hill","Mountain","Desert","Wetland","Tundra","IceSheet","Savanna","Rainforest","Steppe",
                     "Barren","MicrobialMat","Mossland","FernPrairie","CoalSwamp"}

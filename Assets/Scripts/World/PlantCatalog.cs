@@ -26,6 +26,10 @@ namespace NaturalHistory.World
         public string blossom;        // hex colour of its flowers on the map; empty = none shown
         public string fruit;          // hex colour of its fruit, cones or spore cones; empty = none shown
         public string fruitForm;      // Round, Berry, Nut, Samara, Ball, Catkin, Cone, UprightCone, Pod, Hanging, Coconut, Strobilus, Seed (see PlantShapes.cs)
+        public float tall, wide;      // the species' own proportions: height and width factors on its form and shape (0 = 1)
+        public string pose;           // its own posture: Lean, Twist, Droop, Upswept; empty = upright (PlantLooks.cs)
+        public string accent;         // hex: its own colour for stems, bark and spore cases (the parts that aren't leaves); empty = the form's
+        public string lookBasis;      // "known": tall/wide/pose/accent from its documented habit; "inferred": from its nearest relatives
         public string tint;           // hex; multiplies the form's leaf colours (white = as is)
         public float size = 1f;
         public string description;

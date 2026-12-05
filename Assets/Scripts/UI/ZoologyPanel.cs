@@ -9,71 +9,73 @@ using UnityEngine.UIElements;
 
 namespace NaturalHistory.UI
 {
-    // The evolution tree (evolution.json), shown a piece at a time since the whole tree has far too
-    // many species for one view. It starts from one species (the selected animal) and shows what it
-    // can evolve into and their descendants for a few generations (MaxGenerations), left to right;
-    // a species further on that has descendants of its own says how many, and clicking it carries on
-    // from there. Each species' descendants take a block of rows of their own, with the species
-    // centred on them and a gap between neighbouring lineages, joined to it by a fork, so lineages
-    // never interleave. Its ancestor sits faded on the left. A descendant that starts a new major group (a phylum, class... see Clades: insects,
-    // vertebrates, mammals) is not expanded but shown as one group card; clicking that opens the tree
-    // again from the group's first species. Clicking a species makes it the starting point; Back
-    // returns to the previous view.
+    // The evolution tree (evolution.json), seen from one species at a time, since the whole tree has
+    // far too many species for one view. The view is centred on a species (the focus): the species
+    // it evolved from is left of it, faded, and what it can evolve into is the column on its right;
+    // nothing else is shown. Every card's parent is a species. Clicking any card focuses the view on
+    // it: the ancestor, and its own ancestor and descendants come into view; a descendant, and its
+    // branch opens while the others close. So the whole tree can be walked a step at a time from any
+    // species. Only the focus shows the groups of the
+    // classification (Evolution/Taxonomy): its descendants are grouped under the phylum, class,
+    // order... they branch into, and its card names the groups it is in. Back returns to the
+    // previous focus.
+    //
+    // The first tab, All species, starts from the three founding protists (TerritoryManager.Starters)
+    // in the first column, beside each other while one of them or what one became directly is in
+    // focus; later it opens on the species last looked at in it. A tab per species of yours along the top focuses on that one.
     //
     // Each card has icon buttons in a row on its right (UiIcons), in two slots. The first holds
     // Reappear on a species you can bring back (once yours and all lost, or a key species of the
     // tree: EvolutionManager.Reappear), else Evolve on a
     // species you don't have (into it, along the step from the species before it), lit when it can
     // be done and grey when not, pointing at it listing what the step needs (ticked off for your
-    // copies) and grants. The second is the Encyclopedia (its painting and description). Clicking a
-    // card starts the tree from it.
+    // copies) and grants. The second is the Encyclopedia (its painting and description).
     // Opened from the HUD (browse) or from a selected animal's Evolve button: then that copy is the
-    // one that evolves. A tab per species of yours along the top starts the tree from that one.
+    // one that evolves.
     public partial class ZoologyPanel
     {
         private const float ColumnWidth = 480f; // wide enough for long names and the card's buttons
         private const float RowHeight   = 128f;
         private const float Padding     = 24f;
-        private const float NodeWidth   = 430f; // .zoology-node in the USS
+        private const float Toolbar     = 48f;   // room at the top for the search and zoom bar
+        private const float NodeWidth   = 430f;  // .zoology-node in the USS
         private const float NodeHeight  = 108f;
-        private const int   MaxGenerations = 3;  // generations shown after the starting species…
-        private const float MaxRows        = 14f; // …fewer where the tree would grow taller than this (hubs like the choanoflagellate)
-        private const float LineageGap  = 0.4f;  // extra rows between neighbouring lineages
+        private const float HeaderGap   = 0.32f; // rows above each group of descendants, for its heading
         private const float ForkRadius  = 10f;   // rounded corners of the fork lines
 
         private static readonly Color LineReady   = new(0.95f, 0.80f, 0.35f);
         private static readonly Color LineUsed    = new(0.45f, 0.75f, 0.45f);
         private static readonly Color LineOther   = new(0.36f, 0.40f, 0.36f);
 
-        private static (string tag, string name)[] Clades => EvolutionData.Clades; // the major groups that get their own card
-
-        // One card of the current view: a species, or a group standing for its founders' trees
+        // One card of the current view
         private sealed class Node
         {
-            public string key, species, clade; // clade: index into Clades as text, for group cards
-            public List<string> founders;
-            public bool ancestor;
-            public int generation;   // after the starting species
-            public int more;         // descendants not shown (the view stops here)
+            public string key, species;
+            public bool ancestor;    // on the chain before the focus (or a founder beside it)
+            public int column;
+            public float row;
+            public int more;         // descendants not shown
             public VisualElement view;
             public Vector2 position;
-            public EvolutionLink link;       // the step into it shown on the left (null for the starting species)
+            public EvolutionLink link;       // the step into it shown on the left (null for a root)
             public Button evolve, reappear;
         }
 
         private readonly VisualElement overlay, canvas;
         private readonly ScrollView scroll;
-        private bool full; // the whole tree (ZoologyPanel.Full) rather than a few generations from one species
+        private bool full; // the All species tab: the founders in the first column
         private readonly Label subtitle, tip;
         private readonly SpeciesTabs speciesTabs;
         private readonly Button backButton;
         private readonly Dictionary<string, Node> nodes = new();
         private readonly List<(string from, string to, EvolutionLink link)> edges = new();
-        private readonly Stack<(List<string> roots, string clade, bool full)> history = new();
-        private List<string> roots = new();
-        private string rootClade; // the group card that was opened, if any (shown in the subtitle)
-        private VisualElement lines;
-        private string selected;
+        private readonly Stack<(string focus, bool full)> history = new();
+        private string focus; // the species the view is centred on (null: just the founders)
+        // the All species tab as it was left, kept for the session: where it opens again, and its way back
+        private string fullFocus;
+        private Stack<(string focus, bool full)> fullHistory = new();
+        private VisualElement layer, lines; // the cards and their lines, scaled by the zoom
+        private Vector2 layerSize;
         private OwnedCopy context; // the copy that evolves (from a selected animal), or null
 
         public event Action<string> Message;
@@ -94,7 +96,7 @@ namespace NaturalHistory.UI
             overlay.schedule.Execute(Pulse).Every(33); // the glow round Evolve buttons that can be used
             scroll = root.Q<ScrollView>("zoology-scroll");
             SetUpZoom();
-            speciesTabs = new SpeciesTabs(root.Q("zoology-species-tabs"), "The whole tree");
+            speciesTabs = new SpeciesTabs(root.Q("zoology-species-tabs"), "All species");
             speciesTabs.Picked += id =>
             {
                 if (id == SpeciesTabs.Leading) { ShowFull(); return; }
@@ -110,19 +112,34 @@ namespace NaturalHistory.UI
             if (Evolution == null) return;
             context = copy;
             overlay.RemoveFromClassList("hidden");
-            StartFrom(start ?? copy?.species ?? Evolution.FocusSpecies ?? Evolution.HumanSpecies.FirstOrDefault() ?? selected
-                    ?? EvolutionData.Links.Select(l => l.from).FirstOrDefault(id => !EvolutionData.To(id).Any()));
+            var id = start ?? copy?.species ?? Evolution.FocusSpecies ?? Evolution.HumanSpecies.FirstOrDefault() ?? focus;
+            if (id == null) ShowFull();
+            else StartFrom(id);
         }
 
         private void StartFrom(string id)
         {
-            selected = id;
-            full = false;
+            KeepFull();
             history.Clear();
-            roots = selected != null ? new List<string> { selected } : new List<string>();
-            rootClade = null;
-            Build();
-            Refresh();
+            Go(id, false);
+        }
+
+        // The All species tab: as it was last left (the founders, the first time), Back and all
+        private void ShowFull()
+        {
+            if (!full)
+            {
+                history.Clear();
+                foreach (var step in fullHistory.Reverse()) history.Push(step);
+            }
+            context = null;
+            Go(fullFocus, true);
+        }
+
+        // Leaving the All species tab: its way back is kept for when it opens again
+        private void KeepFull()
+        {
+            if (full) fullHistory = new Stack<(string focus, bool full)>(history.Reverse());
         }
 
         public void Close()
@@ -132,234 +149,201 @@ namespace NaturalHistory.UI
             context = null;
         }
 
-        // Start the view from other species (a clicked species, or a group's founders)
-        private void Show(List<string> newRoots, string clade)
+        // Focus on another species (a clicked card), keeping the way back
+        private void Show(string id)
         {
-            if (newRoots.Count == 0 || (!full && clade == rootClade && newRoots.SequenceEqual(roots))) return;
-            history.Push((roots, rootClade, full));
-            full = false;
-            roots = newRoots;
-            rootClade = clade;
-            selected = newRoots[0];
-            Build();
-            Refresh();
+            if (id == null || (id == focus && query.Length == 0)) return;
+            history.Push((focus, full));
+            Go(id, full);
         }
 
         private void Back()
         {
             if (history.Count == 0) return;
-            (roots, rootClade, full) = history.Pop();
-            if (roots.Count > 0) selected = roots[0];
+            var (id, wasFull) = history.Pop();
+            Go(id, wasFull);
+        }
+
+        private void Go(string id, bool inFull)
+        {
+            focus = id;
+            full = inFull;
+            if (full) fullFocus = id;
+            ClearSearch();
             Build();
             Refresh();
+            overlay.schedule.Execute(ScrollToFocus).StartingIn(50); // once laid out
         }
 
-        // ---------- Groups ----------
+        // ---------- The tree around the focus ----------
 
-        private static int NewClade(string parent, string child) => EvolutionData.NewClade(parent, child);
+        // The species a species evolved from (one of yours first, where it has more than one)
+        private static string Parent(string id) =>
+            EvolutionData.To(id).Select(l => l.from).Where(p => GameDataLoader.GetSpecies(p) != null)
+                        .OrderByDescending(p => Evolution != null && Evolution.HumanOwns(p)).FirstOrDefault();
 
-        // How many species there are in the trees of these founders (them included)
-        private static int CountFrom(IEnumerable<string> founders)
+        private static List<string> Children(string id) =>
+            EvolutionData.From(id).Select(l => l.to).Distinct().Where(c => GameDataLoader.GetSpecies(c) != null)
+                        .OrderBy(AgeIndex).ThenBy(c => Loc.T(GameDataLoader.GetSpecies(c).commonName)).ToList();
+
+        // How many species descend from this one
+        private static int CountFrom(string id)
         {
             var seen = new HashSet<string>();
-            var todo = new Stack<string>(founders);
+            var todo = new Stack<string>(new[] { id });
             while (todo.Count > 0)
             {
-                var id = todo.Pop();
-                if (!seen.Add(id)) continue;
-                foreach (var l in EvolutionData.From(id)) todo.Push(l.to);
+                var s = todo.Pop();
+                if (!seen.Add(s)) continue;
+                foreach (var l in EvolutionData.From(s)) todo.Push(l.to);
             }
-            return seen.Count;
+            return seen.Count - 1;
         }
 
-        // ---------- Layout ----------
+        private static int AgeIndex(string id) =>
+            Enum.TryParse(GameDataLoader.GetSpecies(id)?.firstAge, true, out GeologicalAge a) ? (int)a : 0;
 
         private void Build()
         {
             canvas.Clear();
+            nodes.Clear();
+            edges.Clear();
             backButton.SetEnabled(history.Count > 0);
-            ShowZoom(full);
-            if (full) { BuildFull(); return; }
             canvas.style.scale = StyleKeyword.Null;
-
-            // Laid out with MaxGenerations, then with one fewer each time while the tree is too tall
-            // to see without dragging (down to 1: what the starting species become directly)
-            List<string> parents = null;
-            Dictionary<string, float> row = null;
-            for (int generations = MaxGenerations; ; generations--)
-            {
-                nodes.Clear();
-                edges.Clear();
-
-                // the starting species, then what they become: species of their own group are expanded,
-                // the first species of a new group collapse into that group's card. What the starting
-                // species become directly is always shown; when that starts a new group, its own
-                // descendants are the group's card after it.
-                var queue = new Queue<string>();
-                foreach (var id in roots.Where(id => GameDataLoader.GetSpecies(id) != null))
-                {
-                    if (nodes.ContainsKey(id)) continue;
-                    nodes[id] = new Node { key = id, species = id };
-                    queue.Enqueue(id);
-                }
-                while (queue.Count > 0)
-                {
-                    var id = queue.Dequeue();
-                    bool isRoot = roots.Contains(id);
-                    var foundedBy = isRoot ? null : EvolutionData.To(id).Where(l => roots.Contains(l.from)).OrderByDescending(l => NewClade(l.from, id)).FirstOrDefault();
-                    int founded = foundedBy == null ? -1 : NewClade(foundedBy.from, id);
-                    if (founded >= 0)
-                    {
-                        if (!EvolutionData.From(id).Any()) continue;
-                        // one card per group and parent: sister species that both start it share it
-                        var cardKey = $"clade:{founded}:{foundedBy.from}";
-                        if (!nodes.TryGetValue(cardKey, out var card))
-                            nodes[cardKey] = card = new Node { key = cardKey, clade = founded.ToString(), founders = new List<string>() };
-                        if (!card.founders.Contains(id)) card.founders.Add(id);
-                        card.generation = nodes[id].generation + 1;
-                        edges.Add((id, cardKey, null));
-                        continue;
-                    }
-                    // far enough: the rest of this lineage is a click away
-                    if (nodes[id].generation >= generations)
-                    {
-                        nodes[id].more = CountFrom(new[] { id }) - 1;
-                        continue;
-                    }
-                    foreach (var link in EvolutionData.From(id))
-                    {
-                        if (GameDataLoader.GetSpecies(link.to) == null) continue;
-                        int clade = isRoot || nodes.ContainsKey(link.to) ? -1 : NewClade(id, link.to);
-                        if (clade < 0)
-                        {
-                            if (!nodes.ContainsKey(link.to))
-                            {
-                                nodes[link.to] = new Node { key = link.to, species = link.to, generation = nodes[id].generation + 1 };
-                                queue.Enqueue(link.to);
-                            }
-                            edges.Add((id, link.to, link));
-                            continue;
-                        }
-                        var key = $"clade:{clade}:{id}";
-                        if (!nodes.TryGetValue(key, out var group))
-                            nodes[key] = group = new Node { key = key, clade = clade.ToString(), founders = new List<string>() };
-                        if (!group.founders.Contains(link.to)) group.founders.Add(link.to);
-                        if (!edges.Contains((id, key, null))) edges.Add((id, key, null));
-                        group.generation = nodes[id].generation + 1;
-                    }
-                }
-
-                // where the starting species come from, faded in a column on the left
-                parents = roots.SelectMany(id => EvolutionData.To(id)).Select(l => l.from).Distinct()
-                                   .Where(id => !nodes.ContainsKey(id) && GameDataLoader.GetSpecies(id) != null).ToList();
-
-                // a tidy tree: leaves take the next free row, each species sits centred on its children,
-                // and a lineage with descendants keeps a gap from its neighbours
-                var children = new Dictionary<string, List<string>>();
-                foreach (var (from, to, _) in edges)
-                {
-                    if (!children.TryGetValue(from, out var list)) children[from] = list = new List<string>();
-                    if (!list.Contains(to)) list.Add(to);
-                }
-                foreach (var list in children.Values)
-                    list.Sort((x, y) => SortKey(x).CompareTo(SortKey(y)));
-                row = new Dictionary<string, float>();
-                float next = 0f;
-                bool lastWasLineage = false;
-                void Place(string key)
-                {
-                    if (row.ContainsKey(key)) return;
-                    row[key] = -1f; // being placed
-                    var kids = children.TryGetValue(key, out var k) ? k.Where(c => !row.ContainsKey(c)).ToList() : new List<string>();
-                    if (kids.Count == 0)
-                    {
-                        if (lastWasLineage) next += LineageGap;
-                        row[key] = next++;
-                        lastWasLineage = false;
-                        return;
-                    }
-                    if (next > 0f) next += LineageGap; // a lineage starts: keep it apart from what's above
-                    foreach (var c in kids) Place(c);
-                    row[key] = (row[kids[0]] + row[kids[kids.Count - 1]]) * 0.5f;
-                    lastWasLineage = true;
-                }
-                foreach (var id in roots) if (nodes.ContainsKey(id)) Place(id);
-                if (generations <= 1 || row.Values.DefaultIfEmpty(0f).Max() <= MaxRows) break;
-            }
-
-            int shift = parents.Count > 0 ? 1 : 0;
-            int maxGen = nodes.Values.Select(n => n.generation).DefaultIfEmpty(0).Max();
-            float rootRow = roots.Where(row.ContainsKey).Select(r => row[r]).DefaultIfEmpty(0f).Average();
-            foreach (var id in parents)
-            {
-                nodes[id] = new Node { key = id, species = id, ancestor = true, generation = -1 };
-                row[id] = rootRow;
-                foreach (var l in EvolutionData.From(id)) if (roots.Contains(l.to)) edges.Add((id, l.to, l));
-            }
-            foreach (var node in nodes.Values)
-                node.position = new Vector2(Padding + (node.generation + shift) * ColumnWidth,
-                                            Padding + (row.TryGetValue(node.key, out var r) ? Mathf.Max(0f, r) : 0f) * RowHeight);
-            float rows = row.Values.DefaultIfEmpty(0f).Max();
-            canvas.style.width  = Padding * 2 + (maxGen + shift) * ColumnWidth + NodeWidth;
-            canvas.style.height = Padding * 2 + rows * RowHeight + NodeHeight;
-
+            layer = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("zoology-full");
+            layer.style.position = Position.Absolute;
+            layer.style.transformOrigin = new TransformOrigin(0, 0);
+            canvas.Add(layer);
             lines = new VisualElement { pickingMode = PickingMode.Ignore };
             lines.AddToClassList("tree-lines");
             lines.generateVisualContent += DrawLines;
-            canvas.Add(lines);
+            layer.Add(lines);
+            var headings = new List<(string text, int column, float row)>();
 
-            foreach (var node in nodes.Values)
+            if (query.Length > 0) BuildSearch();
+            else
             {
-                var view = new VisualElement().WithClass("zoology-node");
-                view.style.left = node.position.x;
-                view.style.top  = node.position.y;
-                var pic = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("species-portrait").WithClass("zoology-node-portrait");
-                view.Add(pic);
-                var text = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("zoology-node-text");
-                view.Add(text);
-                var face = GameDataLoader.GetSpecies(node.species ?? node.founders[0]);
-                if (SpeciesPortraits.Get(face) is RenderTexture rt) pic.style.backgroundImage = Background.FromRenderTexture(rt);
-                if (node.clade != null)
+                // the focus's descendants in a column, grouped by the groups they branch into; before
+                // it, the species it evolved from
+                var chain = focus == null ? new List<string>()
+                          : Parent(focus) is { } parent ? new List<string> { parent, focus } : new List<string> { focus };
+                int focusColumn = Mathf.Max(0, chain.Count - 1);
+                float next = 0f;
+                var groups = focus != null ? GroupByTaxon(Children(focus)) : new List<(string, List<string>)>();
+                foreach (var (heading, ids) in groups)
                 {
-                    // a group card: its name, and how many species its tree holds
-                    view.AddToClassList("zoology-clade");
-                    text.Add(new Label(Loc.T(Clades[int.Parse(node.clade)].name)) { pickingMode = PickingMode.Ignore }.WithClass("node-name"));
-                    int n = CountFrom(node.founders);
-                    text.Add(new Label(Loc.F("{0} species ▸", n)) { pickingMode = PickingMode.Ignore }.WithClass("node-cost"));
-                    var founders = node.founders;
-                    var clade = node.clade;
-                    view.RegisterCallback<ClickEvent>(_ => Show(new List<string>(founders), clade));
-                }
-                else
-                {
-                    if (node.ancestor) view.AddToClassList("ancestor");
-                    text.Add(new Label(Loc.T(face.commonName)) { pickingMode = PickingMode.Ignore }.WithClass("node-name"));
-                    text.Add(new Label { pickingMode = PickingMode.Ignore }.WithClass("node-cost"));
-                    if (node.more > 0) // the view stops here: its lineage goes on
+                    if (heading != null) { headings.Add((heading, focusColumn + 1, next)); next += HeaderGap; }
+                    foreach (var id in ids)
                     {
-                        view.AddToClassList("zoology-more");
-                        text.Add(new Label(Loc.F("{0} more species ▸", node.more)) { pickingMode = PickingMode.Ignore }.WithClass("node-more"));
+                        var n = Add(id, focusColumn + 1, next++);
+                        n.more = CountFrom(id);
+                        edges.Add((focus, id, EvolutionData.From(focus).FirstOrDefault(l => l.to == id)));
                     }
-                    var id = node.species;
-                    AddActions(node, view);
-                    view.RegisterCallback<ClickEvent>(e =>
-                    {
-                        if (IsOnButton(e.target as VisualElement, view)) return; // the card's own buttons
-                        if (roots.Count == 1 && roots[0] == id) { if (e.clickCount == 2) OpenEncyclopedia?.Invoke(id); }
-                        else Show(new List<string> { id }, null); // the tree from this species on
-                    });
                 }
-                canvas.Add(view);
-                node.view = view;
+                float centre = nodes.Count > 0 ? (nodes.Values.Min(n => n.row) + nodes.Values.Max(n => n.row)) * 0.5f : 0f;
+
+                // the focus and the chain before it, level with the middle of the descendants
+                for (int i = 0; i < chain.Count; i++)
+                {
+                    var n = Add(chain[i], i, centre);
+                    n.ancestor = i < chain.Count - 1;
+                    if (i > 0) edges.Add((chain[i - 1], chain[i], EvolutionData.From(chain[i - 1]).FirstOrDefault(l => l.to == chain[i])));
+                }
+
+                // All species: the founders in the first column, while it is theirs (nothing chosen
+                // yet, or a founder or what one became directly in focus), the one in view in line
+                var founders = Territory.TerritoryManager.Starters.Where(id => GameDataLoader.GetSpecies(id) != null).ToList();
+                int at = chain.Count > 0 ? founders.IndexOf(chain[0]) : 0;
+                if (full && at >= 0)
+                {
+                    for (int i = 0; i < founders.Count; i++)
+                    {
+                        if (nodes.ContainsKey(founders[i])) continue;
+                        float row = centre + (i - at);
+                        var n = Add(founders[i], 0, row);
+                        n.more = CountFrom(founders[i]);
+                        n.ancestor = focus != null;
+                    }
+                }
             }
+
+            // rows start at the top, under the toolbar
+            float top = nodes.Values.Select(n => n.row).Concat(headings.Select(h => h.row)).DefaultIfEmpty(0f).Min();
+            foreach (var n in nodes.Values)
+                n.position = new Vector2(Padding + n.column * ColumnWidth, Padding + Toolbar + (n.row - top) * RowHeight);
+            int columns = nodes.Values.Select(n => n.column).DefaultIfEmpty(0).Max();
+            float rows = nodes.Values.Select(n => n.row - top).DefaultIfEmpty(0f).Max();
+            layerSize = new Vector2(Padding * 2 + columns * ColumnWidth + NodeWidth, Padding * 2 + Toolbar + rows * RowHeight + NodeHeight);
+            layer.style.width  = layerSize.x;
+            layer.style.height = layerSize.y;
+            ApplyZoom();
+
+            foreach (var (text, column, row) in headings)
+            {
+                var label = new Label(text) { pickingMode = PickingMode.Ignore }.WithClass("zoology-taxon-header");
+                label.style.position = Position.Absolute;
+                label.style.left = Padding + column * ColumnWidth;
+                label.style.top  = Padding + Toolbar + (row - top) * RowHeight - 4f;
+                layer.Add(label);
+            }
+            if (nodes.Count == 0 && query.Length > 0)
+            {
+                var none = new Label(Loc.F("Nothing matches \"{0}\"", query)).WithClass("zoology-outline-empty");
+                none.style.position = Position.Absolute;
+                none.style.left = Padding; none.style.top = Padding + Toolbar;
+                layer.Add(none);
+            }
+            foreach (var node in nodes.Values) layer.Add(node.view = CardFor(node));
         }
 
-        // siblings in order of appearance, group cards last
-        private (int, int, string) SortKey(string key) =>
-            nodes.TryGetValue(key, out var n) && n.species != null ? (0, AgeIndex(n.species), key) : (1, 0, key);
+        private Node Add(string id, int column, float row)
+        {
+            var n = new Node { key = id, species = id, column = column, row = row };
+            nodes[id] = n;
+            return n;
+        }
 
-        private static int AgeIndex(string id) =>
-            Enum.TryParse(GameDataLoader.GetSpecies(id)?.firstAge, true, out GeologicalAge a) ? (int)a : 0;
+        private VisualElement CardFor(Node node)
+        {
+            var id = node.species;
+            var def = GameDataLoader.GetSpecies(id);
+            var view = new VisualElement().WithClass("zoology-node");
+            view.style.left = node.position.x;
+            view.style.top  = node.position.y;
+            view.pickingMode = PickingMode.Position;
+            var pic = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("species-portrait").WithClass("zoology-node-portrait");
+            view.Add(pic);
+            Portrait(pic, def);
+            var text = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("zoology-node-text");
+            view.Add(text);
+            text.Add(new Label(Loc.T(def.commonName)) { pickingMode = PickingMode.Ignore }.WithClass("node-name"));
+            if (id == focus && query.Length == 0)
+            {
+                // the groups it is in, from the phylum down
+                var groups = Taxonomy.LineageOf(def).Where(n => Taxonomy.IsMainRank(Taxonomy.RankOf(n))).Select(Loc.T).ToList();
+                if (groups.Count > 0) text.Add(new Label(string.Join(" › ", groups)) { pickingMode = PickingMode.Ignore }.WithClass("zoology-taxon-via"));
+                view.AddToClassList("selected");
+            }
+            text.Add(new Label { pickingMode = PickingMode.Ignore }.WithClass("node-cost"));
+            if (node.more > 0) // its branch goes on: a click opens it
+            {
+                view.AddToClassList("zoology-more");
+                text.Add(new Label(Loc.F("{0} more species ▸", node.more)) { pickingMode = PickingMode.Ignore }.WithClass("node-more"));
+            }
+            if (node.ancestor) view.AddToClassList("ancestor");
+            view.style.borderLeftColor = PeriodColors[Mathf.Clamp(AgeIndex(id), 0, PeriodColors.Length - 1)];
+            view.AddToClassList("zoology-species-card");
+            view.EnableInClassList("key", EvolutionData.IsKeySpecies(id));
+            AddActions(node, view);
+            view.RegisterCallback<ClickEvent>(e =>
+            {
+                if (IsOnButton(e.target as VisualElement, view)) return; // the card's own buttons
+                tip.AddToClassList("hidden");
+                if (id == focus && query.Length == 0) { if (e.clickCount == 2) OpenEncyclopedia?.Invoke(id); }
+                else Show(id); // the tree around this species
+            });
+            return view;
+        }
 
         private void DrawLines(MeshGenerationContext ctx)
         {
@@ -411,24 +395,22 @@ namespace NaturalHistory.UI
             var status = context != null
                 ? Loc.F("Evolving one {0}", Loc.T(GameDataLoader.GetSpecies(context.species)?.commonName))
                 : Loc.F(ready == 1 ? "{0} of your species  ·  {1} evolution ready" : "{0} of your species  ·  {1} evolutions ready", owned.Count, ready);
-            subtitle.text = full ? $"{Loc.F("The whole tree: {0} species", fullNodes.Count)}  ·  {status}"
-                          : rootClade != null ? $"{Loc.T(Clades[int.Parse(rootClade)].name)}  ·  {status}" : status;
-            speciesTabs.Refresh(full ? SpeciesTabs.Leading : roots.Count == 1 ? roots[0] : null);
-            if (full) { RefreshFull(owned); return; }
+            subtitle.text = full ? $"{Loc.F("All species: {0}", GameDataLoader.Species.Count(d => d != null))}  ·  {status}" : status;
+            speciesTabs.Refresh(full ? SpeciesTabs.Leading : focus);
 
             foreach (var node in nodes.Values)
             {
-                if (node.species == null) continue; // group cards don't change
                 var id = node.species;
-                bool canBecome = EvolutionData.To(id).Any(l => ReadyFor(l) != null);
-                node.view.EnableInClassList("owned",    owned.Contains(id));
-                node.view.EnableInClassList("ready",    canBecome);
+                bool mine = owned.Contains(id);
+                bool canBecome = !mine && EvolutionData.To(id).Any(l => ReadyFor(l) != null);
+                bool reappear = !mine && Evolution.CanReappear(id);
                 var def = GameDataLoader.GetSpecies(id);
-                // a direct descendant that starts a major group says so
-                int clade = node.ancestor ? -1 : EvolutionData.To(id).Where(l => roots.Contains(l.from)).Select(l => NewClade(l.from, id)).DefaultIfEmpty(-1).Max();
-                var state = Loc.T(owned.Contains(id) ? "Yours" : canBecome ? "Can evolve" : Evolution.CanReappear(id) ? "Can reappear" : def.firstAge);
-                node.view.Q<Label>(className: "node-cost").text = clade >= 0 ? $"{state} · {Loc.T(Clades[clade].name)}" : state;
-                RefreshActions(node, owned.Contains(id));
+                node.view.EnableInClassList("owned",    mine);
+                node.view.EnableInClassList("ready",    canBecome);
+                node.view.EnableInClassList("reappear", reappear);
+                node.view.EnableInClassList("extinct",  !mine && !reappear && EvolutionManager.IsExtinct(def));
+                node.view.Q<Label>(className: "node-cost").text = Loc.T(mine ? "Yours" : canBecome ? "Can evolve" : reappear ? "Can reappear" : def.firstAge);
+                RefreshActions(node, mine);
             }
             lines?.MarkDirtyRepaint();
         }
@@ -440,9 +422,8 @@ namespace NaturalHistory.UI
         {
             var icons = new VisualElement().WithClass("zoology-node-icons");
             var id = node.species;
-            if (!node.ancestor)
-                node.link = edges.Where(e => e.to == node.key && e.link != null).Select(e => e.link)
-                                 .OrderByDescending(l => ReadyFor(l) != null).ThenByDescending(l => Evolution.HumanOwns(l.from)).FirstOrDefault();
+            node.link = edges.Where(e => e.to == node.key && e.link != null).Select(e => e.link)
+                             .OrderByDescending(l => ReadyFor(l) != null).ThenByDescending(l => Evolution.HumanOwns(l.from)).FirstOrDefault();
             if (node.link != null)
             {
                 var link = node.link;
@@ -612,7 +593,7 @@ namespace NaturalHistory.UI
             Evolution.Evolve(link, copy, out var message);
             if (message != null) Message?.Invoke(message);
             if (context == copy) context = null; // that copy is now the new species
-            Show(new List<string> { link.to }, null);
+            Show(link.to);
             Refresh();
         }
     }

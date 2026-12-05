@@ -1028,9 +1028,10 @@
 
 /* ---------- Toast ---------- */
 
+/* above the selected animal's panel and its orders (.unit-dock), so it never covers them */
 .toast {
     position: absolute;
-    bottom: 40px;
+    bottom: 230px;
     left: 30%;
     right: 30%;
     white-space: normal;
@@ -3036,4 +3037,115 @@
     margin: 0 6px;
     font-size: 13px;
     color: rgb(190, 200, 180);
+}
+
+/* The classification tree (ZoologyPanel.Full): group cards (kingdom › phylum › class › order)
+   that open and close their branches, species cards at the tips; the .zoology-node states apply */
+.zoology-search {
+    width: 280px;
+    margin: 0 8px 0 0;
+    font-size: 16px;
+}
+
+.zoology-search .unity-text-field__input {
+    padding: 5px 10px;
+    color: rgb(235, 228, 205);
+    background-color: rgba(6, 10, 8, 0.75);
+    border-width: 1px;
+    border-color: rgba(190, 154, 88, 0.55);
+    border-radius: 4px;
+}
+
+.zoology-outline-empty {
+    font-size: 16px;
+    color: rgb(190, 200, 180);
+}
+
+/* a group: a blue edge on the right while closed (more inside), plain once open */
+.zoology-taxon-card {
+    border-right-width: 5px;
+    border-right-color: rgb(110, 150, 190);
+}
+
+.zoology-taxon-card.open {
+    border-right-width: 2px;
+}
+
+.zoology-taxon-rank {
+    margin: 0;
+    font-size: 12px;
+    color: rgb(170, 190, 160);
+}
+
+.zoology-taxon-latin {
+    margin: 0;
+    font-size: 13px;
+    -unity-font-style: italic;
+    color: rgb(170, 185, 165);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* a group's own species behind one card: a gold edge on the right while closed */
+.zoology-bundle-card { border-right-color: rgb(220, 185, 95); }
+
+/* the groups above it with no other branch here */
+.zoology-taxon-via {
+    margin: 0;
+    font-size: 11px;
+    color: rgb(150, 165, 145);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* a species: its left edge coloured by the period it first appears in */
+.zoology-species-card {
+    border-left-width: 6px;
+}
+
+.zoology-species-card.key .node-name { -unity-font-style: bold; }
+.zoology-species-card.extinct { opacity: 0.5; }
+.zoology-species-card.reappear { border-top-color: rgb(140, 200, 245); border-right-color: rgb(140, 200, 245); border-bottom-color: rgb(140, 200, 245); }
+
+/* what the search found */
+.zoology-node.match {
+    border-top-color: rgb(255, 225, 120);
+    border-right-color: rgb(255, 225, 120);
+    border-bottom-color: rgb(255, 225, 120);
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+}
+
+.zoology-taxon-card .node-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* A group card stacks up to five lines (rank, name, Latin name, "via", counts) in the fixed card
+   height: no label padding or margins, line sizes that fit, and nothing drawn past the card edge */
+.zoology-taxon-card { overflow: hidden; }
+
+.zoology-taxon-card .zoology-node-text {
+    height: 100%;
+    justify-content: center;
+}
+
+.zoology-taxon-card .zoology-node-text Label {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.zoology-taxon-card .node-name { font-size: 18px; margin-bottom: 1px; }
+.zoology-taxon-card .zoology-taxon-latin { font-size: 12px; }
+.zoology-taxon-card .node-cost { font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the focus's descendants are grouped by the group of the classification they branch into
+   (ZoologyPanel.GroupByTaxon): a heading over each group */
+.zoology-taxon-header {
+    margin: 0;
+    padding: 0 0 0 4px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgb(150, 190, 220);
+    white-space: nowrap;
 }

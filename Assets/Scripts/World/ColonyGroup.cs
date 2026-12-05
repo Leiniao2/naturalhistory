@@ -42,6 +42,7 @@ namespace NaturalHistory.World
         private static readonly int UndulateId      = Shader.PropertyToID("_Undulate");
         private static readonly int UndulatePhaseId = Shader.PropertyToID("_UndulatePhase");
         private static readonly int CoilId          = Shader.PropertyToID("_Coil");
+        private static readonly int LashId          = Shader.PropertyToID("_Lash");
 
         public SpeciesDefinition Definition { get; private set; }
         public Players.Player Owner { get; set; }      // null = wild
@@ -120,6 +121,11 @@ namespace NaturalHistory.World
             public float undulateIdleBeat;  // in water: tail beats per second while hanging in place
             public float undulatePhase;
             public bool  coils;             // snakes: rest coiled up, uncoil into the wave to travel
+
+            // Legs and antennae of seabed arthropods and lobopodians (LimbMeshes, the shader's
+            // ApplyLash): the cycle's phase, kept here so it can quicken on the move without a jump
+            public float limbRate;          // cycles per second when settled; 0 = none
+            public float limbPhase;
 
             // Jumping (frogs, kangaroos): instead of gliding with its pose, the animal sits still
             // until the pose has moved on, then leaps in an arc to where the pose will be on landing
@@ -482,6 +488,7 @@ namespace NaturalHistory.World
             {
                 if (m.transform == null) continue;
                 if (m.flapRate > 0f) Flap(m, t, poseDt, w);
+                if (m.limbRate > 0f) Limbs(m, poseDt, w);
 
                 Vector3 pos;
                 Quaternion rot;
@@ -910,6 +917,14 @@ namespace NaturalHistory.World
             float burst = Style == ColonyStyle.Soar ? Mathf.SmoothStep(0f, 1f, (Mathf.Sin(t * 0.5f + m.phase) - 0.35f) * 3f) : 1f;
             burst = Mathf.Lerp(burst, 1f, w);
             m.block.SetFloat(FlapId, Mathf.Sin(m.flapPhase + m.phase) * FlapAmplitude(m) * burst);
+            m.renderer.SetPropertyBlock(m.block);
+        }
+
+        // Legs step in their wave and antennae wave a little faster while the group travels
+        private static void Limbs(Member m, float dt, float travel)
+        {
+            m.limbPhase = Mathf.Repeat(m.limbPhase + dt * m.limbRate * (1f + 0.8f * travel) * Mathf.PI * 2f, Mathf.PI * 2f);
+            m.block.SetFloat(LashId, m.limbPhase + 1e-3f); // 0 would mean still
             m.renderer.SetPropertyBlock(m.block);
         }
 

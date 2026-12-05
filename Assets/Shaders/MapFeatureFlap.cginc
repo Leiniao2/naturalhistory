@@ -186,10 +186,26 @@ void ApplyUndulate(inout float3 p, inout float3 n)
 // parts World/FlagellaMeshes marks: lash.z = how far along from the base on the cell (0..1),
 // lash.w a phase per part, side = the way it whips times its reach. A wave runs out from the
 // base to the tip, swinging more toward the tip; each animal is out of step with its neighbours.
+// The legs and antennae of arthropods and lobopodians (World/LimbMeshes, lash.y = 1 antenna,
+// 2 leg) are driven by ColonyGroup.Limbs instead, which keeps the cycle's phase in _Lash so it can
+// quicken on the move: an antenna waves like a flagellum, a leg swings fore and aft as a whole
+// from its base (side = the swing at the tip), lifted on the way forward and planted on the way back.
 void ApplyLash(inout float3 p, float3 side, float4 lash)
 {
     if (_Lash == 0 || lash.z <= 0.001) return;
     float f     = lash.z;
+    if (lash.y > 1.5)
+    {
+        float a = lash.w - _Lash;
+        p += side * (sin(a) * f);
+        p.y += length(side) * 0.45 * max(0, -cos(a)) * f;
+        return;
+    }
+    if (lash.y > 0.5)
+    {
+        p += side * (sin(6.2831853 * 1.3 * f - _Lash + lash.w) * f * (0.35 + 0.65 * f));
+        return;
+    }
     float place = frac(sin(dot(float2(unity_ObjectToWorld._m03, unity_ObjectToWorld._m23), float2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
     float wave  = sin(6.2831853 * (1.3 * f - _Time.y * _Lash) + lash.w + place);
     p += side * (wave * f * (0.35 + 0.65 * f));

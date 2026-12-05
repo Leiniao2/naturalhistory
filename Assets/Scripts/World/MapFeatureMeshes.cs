@@ -48,7 +48,9 @@ namespace NaturalHistory.World
         // range reads as one massif rather than a grid of separate peaks.
         public static Mesh CreateMassif(System.Random rng, float size, MassifSite site)
         {
-            const int n = 30; // lattice steps along each edge of the hex (6 n² triangles)
+            // lattice steps along each edge of the hex (6 n² triangles): about two samples across the
+            // finest relief octave (HexGrid.MountainRelief, ~1/25 tile), so gullies and crests stay sharp
+            const int n = 48;
             var b = new Builder();
             float maxH = MassifHeight * size;
             var corners = new Vector2[6];
@@ -133,8 +135,9 @@ namespace NaturalHistory.World
                 }
                 // Strata: soft bands by world height, wavering with the detail noise; steep faces a touch darker
                 float strata = Mathf.Repeat((c.y + site.BaseY) / band + detail * 0.8f, 2f);
-                var color = Color.Lerp(Rock, RockDark, Mathf.SmoothStep(0f, 1f, Mathf.Abs(strata - 1f))) * rockTint
-                          * shade * Mathf.Lerp(0.8f, 1.05f, up);
+                float edge = Mathf.Abs(strata - 1f);
+                var color = Color.Lerp(Rock, RockDark, Mathf.SmoothStep(0.25f, 0.75f, edge)) * rockTint
+                          * shade * Mathf.Lerp(0.74f, 1.05f, up);
                 if (site.Green) // grassy foot on gentle ground
                 {
                     float grass = (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp((0.07f + 0.08f * detail) * maxH, (0.13f + 0.08f * detail) * maxH, rel)))
@@ -150,24 +153,27 @@ namespace NaturalHistory.World
                     color = Color.Lerp(color, trees, forest);
                 }
                 // snow: lies on gentler ground above the snow line, and covers everything well above it
-                float lying = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY - 0.04f * maxH, snowY + 0.04f * maxH, rel))
-                            * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f, 0.6f, up));
+                float lying = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY - 0.02f * maxH, snowY + 0.02f * maxH, rel))
+                            * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.38f, 0.52f, up));
                 float capping = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(snowY + 0.3f * (maxH - snowY), snowY + 0.5f * (maxH - snowY), rel));
                 return Color.Lerp(color, Snow * (0.97f + 0.03f * detail), Mathf.Max(lying, capping));
             }
 
             // Each of the 6 triangles (centre, corner i, corner i+1) is cut into a lattice; points on
             // the hex outline are the same in both neighbouring tiles.
+            // The triangles share their lattice points' vertices (added only once a triangle that
+            // shows uses them), which keeps the dense lattice light.
             var pos = new Vector3[n + 1, n + 1];
             var nrm = new Vector3[n + 1, n + 1];
             var col = new Color[n + 1, n + 1];
+            var index = new int[n + 1, n + 1];
+            int Vertex(int u, int v) => index[u, v] >= 0 ? index[u, v] : index[u, v] = b.AddVertex(pos[u, v], nrm[u, v], col[u, v]);
             void Tri(int u0, int v0, int u1, int v1, int u2, int v2)
             {
-                Vector3 p0 = pos[u0, v0], p1 = pos[u1, v1], p2 = pos[u2, v2];
-                var c = (p0 + p1 + p2) / 3f;
+                var c = (pos[u0, v0] + pos[u1, v1] + pos[u2, v2]) / 3f;
                 // sunk under the tile surface: never seen
                 if (c.y - site.GroundAt(new Vector2(c.x, c.z)) < -0.01f * size) return;
-                b.AddSmoothTri(p0, p1, p2, nrm[u0, v0], nrm[u1, v1], nrm[u2, v2], col[u0, v0], col[u1, v1], col[u2, v2], c + Vector3.down * size);
+                b.AddSharedTri(Vertex(u0, v0), Vertex(u1, v1), Vertex(u2, v2), c + Vector3.down * size);
             }
             for (int i = 0; i < 6; i++)
             {
@@ -179,6 +185,7 @@ namespace NaturalHistory.World
                     pos[u, v] = Point(at);
                     nrm[u, v] = NormalAt(at, pos[u, v].y);
                     col[u, v] = ColorAt(at, pos[u, v], nrm[u, v].y);
+                    index[u, v] = -1;
                 }
                 for (int u = 0; u < n; u++)
                 for (int v = 0; v < n - u; v++)
@@ -1033,6 +1040,21 @@ namespace NaturalHistory.World
                 tris.Add(i); tris.Add(i + 1); tris.Add(i + 2);
             }
 
+            // A smooth surface's vertex, shared by the triangles around it (AddSharedTri)
+            public int AddVertex(Vector3 p, Vector3 n, Color c)
+            {
+                verts.Add(p); normals.Add(n); colors.Add(c);
+                return verts.Count - 1;
+            }
+
+            // A triangle of shared vertices (AddVertex), wound to face away from `inside`
+            public void AddSharedTri(int a, int b, int c, Vector3 inside)
+            {
+                var n = Vector3.Cross(verts[b] - verts[a], verts[c] - verts[a]);
+                if (Vector3.Dot(n, (verts[a] + verts[b] + verts[c]) / 3f - inside) < 0f) (b, c) = (c, b);
+                tris.Add(a); tris.Add(b); tris.Add(c);
+            }
+
             // a, b, c, d in order around the quad's edge
             public void AddQuad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color color, Vector3 inside)
             {
@@ -1054,6 +1076,7 @@ namespace NaturalHistory.World
             readonly Dictionary<int, Vector2> band = new();
             public void SetBand(int i, float coord, float palette) => band[i] = new Vector2(coord, palette);
             public void SetVertexColor(int i, Color c) => colors[i] = c;
+            public void SetVertex(int i, Vector3 v, Vector3 n) { verts[i] = v; normals[i] = n; }
 
             // Stretches everything added since `from` upward by k about `root` (taller, not wider),
             // normals adjusted to match

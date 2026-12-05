@@ -62,22 +62,32 @@ namespace NaturalHistory.Players
                              .Where(id => id != null).ToList();
         }
 
-        // `chosen` made to fit the period and realm: each one kept if it is an option, else swapped
-        // for the option of its group (the same kind of animal from this realm), else the default
-        // of its slot. Null or empty when there is nothing to choose from.
+        // `chosen` made to fit the period and realm: each one kept if it is an option (a repeat the
+        // player picked stays), else swapped for the option of its group (the same kind of animal
+        // from this realm), else the default of its slot; a swapped one never repeats another slot,
+        // taking the next option no slot has instead. Null or empty when there is nothing to choose from.
         public static List<string> Fit(IReadOnlyList<string> chosen, GeologicalAge age, string faction)
         {
             var options = Options(age, faction);
             var defaults = Defaults(age, faction);
-            var result = new List<string>();
-            for (int i = 0; i < defaults.Count; i++)
+            var result = new string[defaults.Count];
+            for (int i = 0; i < result.Length; i++)
             {
                 var id = chosen != null && i < chosen.Count ? chosen[i] : null;
-                var def = id != null ? GameDataLoader.GetSpecies(id) : null;
-                var pick = def == null ? null : options.FirstOrDefault(o => o.id == def.id) ?? options.FirstOrDefault(o => o.group == def.group);
-                result.Add(pick?.id ?? defaults[i]);
+                if (id != null && options.Any(o => o.id == id)) result[i] = id;
             }
-            return result;
+            for (int i = 0; i < result.Length; i++)
+            {
+                if (result[i] != null) continue;
+                var id = chosen != null && i < chosen.Count ? chosen[i] : null;
+                var def = id != null ? GameDataLoader.GetSpecies(id) : null;
+                bool Free(string o) => !result.Contains(o);
+                result[i] = options.Where(o => def != null && o.group == def.group).Select(o => o.id).FirstOrDefault(Free)
+                         ?? (Free(defaults[i]) ? defaults[i] : null)
+                         ?? defaults.Concat(options.Select(o => o.id)).FirstOrDefault(Free)
+                         ?? defaults[i]; // fewer options than slots
+            }
+            return result.ToList();
         }
 
         // A player's chosen starters that may still begin a game in `age` (any realm's pick of a

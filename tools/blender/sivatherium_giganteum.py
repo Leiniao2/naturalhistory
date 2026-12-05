@@ -31,8 +31,8 @@ SPEC = q.Spec(
     ears="point", ear_size=0.09,
     tail_len=0.40, tail_r=0.025, tail_tuft=0.04, tail_droop=0.95,
     # the small cones over the eyes; the great palmate pair behind them is extra_details
-    horns=[dict(t=0.42, s=sx * 0.10, u=0.25, len=0.09, r=0.028, dir=(sx * 0.45, -0.1, 1), tip=0.014,
-                color=(0.24, 0.19, 0.15), tip_color=(0.80, 0.74, 0.62)) for sx in (-1, 1)],
+    horns=[dict(t=0.42, s=sx * 0.10, u=0.25, len=0.09, r=0.028, dir=(sx * 0.45, -0.1, 1), tip=0.009, knob=0.012,
+                color=(0.24, 0.19, 0.15), tip_color=(0.82, 0.72, 0.56)) for sx in (-1, 1)],
     extra_details=lambda mb, L, surf: q.palmate_ossicones(mb, L, surf),
     coat=(0.48, 0.35, 0.24), dark=(0.30, 0.21, 0.14), pale=(0.80, 0.72, 0.60),
     pattern=q.lower_legs((0.78, 0.70, 0.58), z1=0.35, amount=0.7), shag=0.004, voxel=0.018,

@@ -492,8 +492,10 @@ namespace NaturalHistory.World
                 default:               AddShapedBroadleaf(b, rng, root, s, plant.shape); break;
             }
             b.StretchUp(from, root, WoodyStretch);      // trees stand taller over the ground plants
+            ApplyAccent(b, from, plant);                // the species' own look (PlantLooks.cs)
             PaintCrown(b, from);                        // see PlantShapes.cs
             AddFruitAndBlossom(b, rng, from, s, plant);
+            ApplyShape(b, rng, from, root, plant);
             hasCrown = false;
             leafTint = Color.white;
         }
@@ -511,10 +513,10 @@ namespace NaturalHistory.World
             switch (plant.form)
             {
                 case "GroundFern":     AddShapedGroundFern(b, rng, root, size * 0.09f * m, plant.shape); break;
-                case "Horsetail":      AddHorsetails(b, rng, root, size * 0.09f * m, L(Horsetail)); break;
-                case "Moss":           AddMossCushion(b, rng, root, size * 0.04f * m); break;
-                case "Cooksonia":      AddCooksonia(b, rng, root, size * 0.06f * m); break;
-                case "Clubmoss":       AddClubmoss(b, rng, root, size * 0.07f * m); break;
+                case "Horsetail":      AddShapedHorsetail(b, rng, root, size * 0.09f * m, plant.shape, L(Horsetail)); break; // by shape (EarlyPlantShapes.cs)
+                case "Moss":           AddShapedMoss(b, rng, root, size * 0.04f * m, plant.shape); break;
+                case "Cooksonia":      AddShapedCooksonia(b, rng, root, size * 0.06f * m, plant.shape); break;
+                case "Clubmoss":       AddShapedClubmoss(b, rng, root, size * 0.07f * m, plant.shape); break;
                 case "Grass":          AddShapedGrass(b, rng, root, size * m, plant.shape); break;
                 case "Shrub":          AddShapedShrub(b, rng, root, size * 0.045f * m, plant.shape); break;
                 case "Flower":         AddHerb(b, rng, root, size * m, plant); break; // by its shape (HerbShapes.cs)
@@ -526,8 +528,10 @@ namespace NaturalHistory.World
                 case "Bennettitalean": AddBennettitalean(b, rng, root, size * 0.8f * m); break;
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }
+            ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
             if (plant.form != "Flower") // (herbs grow their own flowers)
                 AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
+            ApplyShape(b, rng, from, root, plant);
             MakeFlexible(b, from, root, Flexibility(plant.form), size);
             leafTint = Color.white;
         }

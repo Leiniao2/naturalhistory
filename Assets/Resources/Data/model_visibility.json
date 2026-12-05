@@ -1,0 +1,4232 @@
+{
+    "entries": [
+        {
+            "model": "Models/Species/Acantherpestes",
+            "share": 0.29499998688697817
+        },
+        {
+            "model": "Models/Species/Acanthodes",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Acanthostega",
+            "share": 0.3179999887943268
+        },
+        {
+            "model": "Models/Species/Acanthotelson",
+            "share": 0.22100000083446504
+        },
+        {
+            "model": "Models/Species/AcinonyxPardinensis",
+            "share": 0.421999990940094
+        },
+        {
+            "model": "Models/Species/AcrophocaLongirostris",
+            "share": 0.35199999809265139
+        },
+        {
+            "model": "Models/Species/ActinocerasBigsbyi",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/ActinophrysSol",
+            "share": 0.39800000190734866
+        },
+        {
+            "model": "Models/Species/Actinostroma",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/AcutiramusMacrophthalmus",
+            "share": 0.35600000619888308
+        },
+        {
+            "model": "Models/Species/Aeger",
+            "share": 0.3179999887943268
+        },
+        {
+            "model": "Models/Species/AegirocassisBenmoulai",
+            "share": 0.4749999940395355
+        },
+        {
+            "model": "Models/Species/AegyptopithecusZeuxis",
+            "share": 0.34299999475479128
+        },
+        {
+            "model": "Models/Species/AenocyonDirus",
+            "share": 0.5649999976158142
+        },
+        {
+            "model": "Models/Species/AepycamelusGiraffinus",
+            "share": 0.37700000405311587
+        },
+        {
+            "model": "Models/Species/AfricanElephant",
+            "share": 0.652999997138977
+        },
+        {
+            "model": "Models/Species/Agnostus",
+            "share": 0.6740000247955322
+        },
+        {
+            "model": "Models/Species/Agoniatites",
+            "share": 0.7540000081062317
+        },
+        {
+            "model": "Models/Species/AiluravusMacrurus",
+            "share": 0.31200000643730166
+        },
+        {
+            "model": "Models/Species/Akmonistion",
+            "share": 0.4099999964237213
+        },
+        {
+            "model": "Models/Species/Albumares",
+            "share": 0.8370000123977661
+        },
+        {
+            "model": "Models/Species/AllaeochelysCrassesculpta",
+            "share": 0.5600000023841858
+        },
+        {
+            "model": "Models/Species/AllodesmusKernensis",
+            "share": 0.4090000092983246
+        },
+        {
+            "model": "Models/Species/Allosaurus",
+            "share": 0.36899998784065249
+        },
+        {
+            "model": "Models/Species/AlpheusHeterochaelis",
+            "share": 0.3490000069141388
+        },
+        {
+            "model": "Models/Species/AmbonychiaRadiata",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/AmbulocetusNatans",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/AmbystomaMexicanum",
+            "share": 0.3140000104904175
+        },
+        {
+            "model": "Models/Species/AmericanAlligator",
+            "share": 0.3409999907016754
+        },
+        {
+            "model": "Models/Species/AmericanAvocet",
+            "share": 0.3330000042915344
+        },
+        {
+            "model": "Models/Species/AmericanManatee",
+            "share": 0.4790000021457672
+        },
+        {
+            "model": "Models/Species/Ammodiscus",
+            "share": 0.5910000205039978
+        },
+        {
+            "model": "Models/Species/Amoeba",
+            "share": 0.6850000023841858
+        },
+        {
+            "model": "Models/Species/Amphibamus",
+            "share": 0.4020000100135803
+        },
+        {
+            "model": "Models/Species/AmphicyonIngens",
+            "share": 0.46000000834465029
+        },
+        {
+            "model": "Models/Species/Amplectobelua",
+            "share": 0.4050000011920929
+        },
+        {
+            "model": "Models/Species/AmpyxPriscus",
+            "share": 0.32499998807907107
+        },
+        {
+            "model": "Models/Species/Anchiornis",
+            "share": 0.4830000102519989
+        },
+        {
+            "model": "Models/Species/Andiva",
+            "share": 0.7070000171661377
+        },
+        {
+            "model": "Models/Species/Andreolepis",
+            "share": 0.37700000405311587
+        },
+        {
+            "model": "Models/Species/AndrewsarchusMongoliensis",
+            "share": 0.4180000126361847
+        },
+        {
+            "model": "Models/Species/AndriasMatthewi",
+            "share": 0.3449999988079071
+        },
+        {
+            "model": "Models/Species/Anetoceras",
+            "share": 0.625
+        },
+        {
+            "model": "Models/Species/Anfesta",
+            "share": 0.8320000171661377
+        },
+        {
+            "model": "Models/Species/Ankylosaurus",
+            "share": 0.4620000123977661
+        },
+        {
+            "model": "Models/Species/Anomalocaris",
+            "share": 0.5239999890327454
+        },
+        {
+            "model": "Models/Species/Antarcticocyathus",
+            "share": 0.5899999737739563
+        },
+        {
+            "model": "Models/Species/Antarctilamna",
+            "share": 0.29899999499320986
+        },
+        {
+            "model": "Models/Species/Anteosaurus",
+            "share": 0.42399999499320986
+        },
+        {
+            "model": "Models/Species/Anthracoblattina",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/Anthracodromeus",
+            "share": 0.19300000369548798
+        },
+        {
+            "model": "Models/Species/Anthracosaurus",
+            "share": 0.26899999380111697
+        },
+        {
+            "model": "Models/Species/AnthropornisNordenskjoeldi",
+            "share": 0.4259999990463257
+        },
+        {
+            "model": "Models/Species/AntilocapraAmericana",
+            "share": 0.578000009059906
+        },
+        {
+            "model": "Models/Species/Anurognathus",
+            "share": 0.3840000033378601
+        },
+        {
+            "model": "Models/Species/AptenodytesForsteri",
+            "share": 0.4830000102519989
+        },
+        {
+            "model": "Models/Species/AquiloniferSpinosus",
+            "share": 0.3100000023841858
+        },
+        {
+            "model": "Models/Species/ArandaspisPrionotolepis",
+            "share": 0.3490000069141388
+        },
+        {
+            "model": "Models/Species/Arborea",
+            "share": 0.3799999952316284
+        },
+        {
+            "model": "Models/Species/Arcella",
+            "share": 0.8859999775886536
+        },
+        {
+            "model": "Models/Species/Archaeocidaris",
+            "share": 0.6100000143051148
+        },
+        {
+            "model": "Models/Species/Archaeolepis",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/Archaeopteryx",
+            "share": 0.3930000066757202
+        },
+        {
+            "model": "Models/Species/ArchaeotheriumMortoni",
+            "share": 0.46000000834465029
+        },
+        {
+            "model": "Models/Species/Archaeothyris",
+            "share": 0.2409999966621399
+        },
+        {
+            "model": "Models/Species/Archegosaurus",
+            "share": 0.2849999964237213
+        },
+        {
+            "model": "Models/Species/Archelon",
+            "share": 0.42800000309944155
+        },
+        {
+            "model": "Models/Species/Archimedes",
+            "share": 0.675000011920929
+        },
+        {
+            "model": "Models/Species/Archimylacris",
+            "share": 0.38600000739097597
+        },
+        {
+            "model": "Models/Species/ArchimylacrisEggintoni",
+            "share": 0.43700000643730166
+        },
+        {
+            "model": "Models/Species/ArchiteuthisDux",
+            "share": 0.2709999978542328
+        },
+        {
+            "model": "Models/Species/ArctinurusBoltoni",
+            "share": 0.7889999747276306
+        },
+        {
+            "model": "Models/Species/ArctodusSimus",
+            "share": 0.6700000166893005
+        },
+        {
+            "model": "Models/Species/ArdipithecusRamidus",
+            "share": 0.48899999260902407
+        },
+        {
+            "model": "Models/Species/ArgentavisMagnificens",
+            "share": 0.40299999713897707
+        },
+        {
+            "model": "Models/Species/ArgentineAnt",
+            "share": 0.3409999907016754
+        },
+        {
+            "model": "Models/Species/Argentinosaurus",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Arkarua",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/ArsinoitheriumZitteli",
+            "share": 0.5019999742507935
+        },
+        {
+            "model": "Models/Species/ArthropleuraArmata",
+            "share": 0.42500001192092898
+        },
+        {
+            "model": "Models/Species/ArthropleuraCristata",
+            "share": 0.3869999945163727
+        },
+        {
+            "model": "Models/Species/AsaphusKowalewskii",
+            "share": 0.6710000038146973
+        },
+        {
+            "model": "Models/Species/AsianMedicinalLeech",
+            "share": 0.328000009059906
+        },
+        {
+            "model": "Models/Species/Askeptosaurus",
+            "share": 0.17599999904632569
+        },
+        {
+            "model": "Models/Species/Aspidella",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/Aspidorhynchus",
+            "share": 0.2770000100135803
+        },
+        {
+            "model": "Models/Species/Asteriornis",
+            "share": 0.5049999952316284
+        },
+        {
+            "model": "Models/Species/Asteroceras",
+            "share": 0.7210000157356262
+        },
+        {
+            "model": "Models/Species/AstraeospongiumMeniscum",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/AstraspisDesiderata",
+            "share": 0.3319999873638153
+        },
+        {
+            "model": "Models/Species/AteleaspisTessellata",
+            "share": 0.3869999945163727
+        },
+        {
+            "model": "Models/Species/Atopodentatus",
+            "share": 0.23800000548362733
+        },
+        {
+            "model": "Models/Species/AtractosteusSimplex",
+            "share": 0.28600001335144045
+        },
+        {
+            "model": "Models/Species/Attenborites",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/Attercopus",
+            "share": 0.34299999475479128
+        },
+        {
+            "model": "Models/Species/AturiaZiczac",
+            "share": 0.7599999904632568
+        },
+        {
+            "model": "Models/Species/Aulacephalodon",
+            "share": 0.5889999866485596
+        },
+        {
+            "model": "Models/Species/Aulacoceras",
+            "share": 0.26499998569488528
+        },
+        {
+            "model": "Models/Species/Auroralumina",
+            "share": 0.44699999690055849
+        },
+        {
+            "model": "Models/Species/AustralopithecusAfarensis",
+            "share": 0.4819999933242798
+        },
+        {
+            "model": "Models/Species/Austriadactylus",
+            "share": 0.3330000042915344
+        },
+        {
+            "model": "Models/Species/Austrolimulus",
+            "share": 0.5509999990463257
+        },
+        {
+            "model": "Models/Species/Aysheaia",
+            "share": 0.38100001215934756
+        },
+        {
+            "model": "Models/Species/BabinkaPrima",
+            "share": 0.8880000114440918
+        },
+        {
+            "model": "Models/Species/Bactrites",
+            "share": 0.2199999988079071
+        },
+        {
+            "model": "Models/Species/Baculites",
+            "share": 0.20600000023841859
+        },
+        {
+            "model": "Models/Species/BalaenopteraMusculus",
+            "share": 0.3199999928474426
+        },
+        {
+            "model": "Models/Species/BaldEagle",
+            "share": 0.4410000145435333
+        },
+        {
+            "model": "Models/Species/Banffia",
+            "share": 0.3580000102519989
+        },
+        {
+            "model": "Models/Species/BarbourofelisFricki",
+            "share": 0.5389999747276306
+        },
+        {
+            "model": "Models/Species/BarylambdaFaberi",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/Baryonyx",
+            "share": 0.3009999990463257
+        },
+        {
+            "model": "Models/Species/BasilosaurusCetoides",
+            "share": 0.24899999797344209
+        },
+        {
+            "model": "Models/Species/BeefTapeworm",
+            "share": 0.8610000014305115
+        },
+        {
+            "model": "Models/Species/Beelzebufo",
+            "share": 0.6460000276565552
+        },
+        {
+            "model": "Models/Species/Belantsea",
+            "share": 0.6069999933242798
+        },
+        {
+            "model": "Models/Species/Belemnitella",
+            "share": 0.3319999873638153
+        },
+        {
+            "model": "Models/Species/Beothukis",
+            "share": 0.7269999980926514
+        },
+        {
+            "model": "Models/Species/Biarmosuchus",
+            "share": 0.34599998593330386
+        },
+        {
+            "model": "Models/Species/BirkeniaElegans",
+            "share": 0.4000000059604645
+        },
+        {
+            "model": "Models/Species/BisonPriscus",
+            "share": 0.6480000019073486
+        },
+        {
+            "model": "Models/Species/BlackleggedTick",
+            "share": 0.5070000290870667
+        },
+        {
+            "model": "Models/Species/BoedaspisEnsifer",
+            "share": 0.5590000152587891
+        },
+        {
+            "model": "Models/Species/Bojophlebia",
+            "share": 0.39800000190734866
+        },
+        {
+            "model": "Models/Species/Borealopelta",
+            "share": 0.44699999690055849
+        },
+        {
+            "model": "Models/Species/BothriocidarisPahleni",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Bothriolepis",
+            "share": 0.33899998664855959
+        },
+        {
+            "model": "Models/Species/BoverisuchusMagnifrontis",
+            "share": 0.2800000011920929
+        },
+        {
+            "model": "Models/Species/BrachinusCrepitans",
+            "share": 0.37599998712539675
+        },
+        {
+            "model": "Models/Species/Brachiosaurus",
+            "share": 0.44999998807907107
+        },
+        {
+            "model": "Models/Species/BrachiospongiaDigitata",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Brachydectes",
+            "share": 0.19499999284744264
+        },
+        {
+            "model": "Models/Species/Bradgatia",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/BrainCoral",
+            "share": 0.7229999899864197
+        },
+        {
+            "model": "Models/Species/Bransonella",
+            "share": 0.2930000126361847
+        },
+        {
+            "model": "Models/Species/BrontoscorpioAnglicus",
+            "share": 0.4320000112056732
+        },
+        {
+            "model": "Models/Species/BrownRat",
+            "share": 0.27000001072883608
+        },
+        {
+            "model": "Models/Species/BuboScandiacus",
+            "share": 0.5260000228881836
+        },
+        {
+            "model": "Models/Species/BumastoidesMilleri",
+            "share": 0.7179999947547913
+        },
+        {
+            "model": "Models/Species/BumastusBarriensis",
+            "share": 0.718999981880188
+        },
+        {
+            "model": "Models/Species/BunodesLunula",
+            "share": 0.503000020980835
+        },
+        {
+            "model": "Models/Species/Bunostegos",
+            "share": 0.5540000200271606
+        },
+        {
+            "model": "Models/Species/Burgessochaeta",
+            "share": 0.2919999957084656
+        },
+        {
+            "model": "Models/Species/Cacops",
+            "share": 0.4909999966621399
+        },
+        {
+            "model": "Models/Species/CaliforniaCondor",
+            "share": 0.4300000071525574
+        },
+        {
+            "model": "Models/Species/Callichimaera",
+            "share": 0.42800000309944155
+        },
+        {
+            "model": "Models/Species/CalymeneBlumenbachii",
+            "share": 0.6389999985694885
+        },
+        {
+            "model": "Models/Species/Camarasaurus",
+            "share": 0.4020000100135803
+        },
+        {
+            "model": "Models/Species/CambroctoconusKyrgyzstanicus",
+            "share": 0.7310000061988831
+        },
+        {
+            "model": "Models/Species/CambroctoconusOrientalis",
+            "share": 0.5709999799728394
+        },
+        {
+            "model": "Models/Species/Cambroraster",
+            "share": 0.6660000085830689
+        },
+        {
+            "model": "Models/Species/Cameroceras",
+            "share": 0.30300000309944155
+        },
+        {
+            "model": "Models/Species/CampanileGiganteum",
+            "share": 0.3190000057220459
+        },
+        {
+            "model": "Models/Species/Camptosaurus",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/Campylocephalus",
+            "share": 0.515999972820282
+        },
+        {
+            "model": "Models/Species/Canadaspis",
+            "share": 0.39800000190734866
+        },
+        {
+            "model": "Models/Species/CaneToad",
+            "share": 0.7120000123977661
+        },
+        {
+            "model": "Models/Species/CanisLupus",
+            "share": 0.5540000200271606
+        },
+        {
+            "model": "Models/Species/Capinatator",
+            "share": 0.29899999499320986
+        },
+        {
+            "model": "Models/Species/Captorhinus",
+            "share": 0.29499998688697817
+        },
+        {
+            "model": "Models/Species/CarbonemysCofrinii",
+            "share": 0.6039999723434448
+        },
+        {
+            "model": "Models/Species/CarcharodonCarcharias",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/CarcharodonHastalis",
+            "share": 0.3330000042915344
+        },
+        {
+            "model": "Models/Species/CarcinosomaNewlini",
+            "share": 0.4000000059604645
+        },
+        {
+            "model": "Models/Species/CardiolaInterrupta",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Carnotaurus",
+            "share": 0.3400000035762787
+        },
+        {
+            "model": "Models/Species/CarolinitesGenacinaca",
+            "share": 0.6169999837875366
+        },
+        {
+            "model": "Models/Species/Cartorhynchus",
+            "share": 0.2879999876022339
+        },
+        {
+            "model": "Models/Species/CaryocarisWrightii",
+            "share": 0.2840000092983246
+        },
+        {
+            "model": "Models/Species/CaryocrinitesOrnatus",
+            "share": 0.4650000035762787
+        },
+        {
+            "model": "Models/Species/Casea",
+            "share": 0.42399999499320986
+        },
+        {
+            "model": "Models/Species/Castorocauda",
+            "share": 0.4020000100135803
+        },
+        {
+            "model": "Models/Species/CastoroidesOhioensis",
+            "share": 0.45399999618530276
+        },
+        {
+            "model": "Models/Species/CatFlea",
+            "share": 0.5230000019073486
+        },
+        {
+            "model": "Models/Species/CathedralTermite",
+            "share": 0.40400001406669619
+        },
+        {
+            "model": "Models/Species/Cephalaspis",
+            "share": 0.41999998688697817
+        },
+        {
+            "model": "Models/Species/CeratiocarisPapilio",
+            "share": 0.2930000126361847
+        },
+        {
+            "model": "Models/Species/Ceratites",
+            "share": 0.7099999785423279
+        },
+        {
+            "model": "Models/Species/Ceratodus",
+            "share": 0.3449999988079071
+        },
+        {
+            "model": "Models/Species/CeratogaulusHatcheri",
+            "share": 0.5230000019073486
+        },
+        {
+            "model": "Models/Species/Ceratosaurus",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/CeraurusPleurexanthemus",
+            "share": 0.5230000019073486
+        },
+        {
+            "model": "Models/Species/ChalicotheriumGrande",
+            "share": 0.6150000095367432
+        },
+        {
+            "model": "Models/Species/Champsosaurus",
+            "share": 0.25
+        },
+        {
+            "model": "Models/Species/Chancelloria",
+            "share": 0.5450000166893005
+        },
+        {
+            "model": "Models/Species/Charnia",
+            "share": 0.7319999933242798
+        },
+        {
+            "model": "Models/Species/Charniodiscus",
+            "share": 0.5799999833106995
+        },
+        {
+            "model": "Models/Species/ChasmataspisLaurencii",
+            "share": 0.45899999141693118
+        },
+        {
+            "model": "Models/Species/Cheiracanthus",
+            "share": 0.33799999952316286
+        },
+        {
+            "model": "Models/Species/Cheirolepis",
+            "share": 0.37400001287460329
+        },
+        {
+            "model": "Models/Species/ChelonoidisNiger",
+            "share": 0.5569999814033508
+        },
+        {
+            "model": "Models/Species/ChelotritonParadoxus",
+            "share": 0.32199999690055849
+        },
+        {
+            "model": "Models/Species/ChesapectenJeffersonius",
+            "share": 0.718999981880188
+        },
+        {
+            "model": "Models/Species/ChiggerMite",
+            "share": 0.5799999833106995
+        },
+        {
+            "model": "Models/Species/Chimpanzee",
+            "share": 0.5879999995231628
+        },
+        {
+            "model": "Models/Species/ChironexFleckeri",
+            "share": 0.4000000059604645
+        },
+        {
+            "model": "Models/Species/Choanoflagellate",
+            "share": 0.45100000500679018
+        },
+        {
+            "model": "Models/Species/ChoiaCarteri",
+            "share": 0.49799999594688418
+        },
+        {
+            "model": "Models/Species/ChoiaHindei",
+            "share": 0.6159999966621399
+        },
+        {
+            "model": "Models/Species/ChrysochusChinensis",
+            "share": 0.5450000166893005
+        },
+        {
+            "model": "Models/Species/Cistecephalus",
+            "share": 0.5299999713897705
+        },
+        {
+            "model": "Models/Species/Citipati",
+            "share": 0.39800000190734866
+        },
+        {
+            "model": "Models/Species/Cladoselache",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/Clevosaurus",
+            "share": 0.22699999809265138
+        },
+        {
+            "model": "Models/Species/Climatius",
+            "share": 0.4059999883174896
+        },
+        {
+            "model": "Models/Species/CloudinaCarinata",
+            "share": 0.8240000009536743
+        },
+        {
+            "model": "Models/Species/CloudinaHartmannae",
+            "share": 0.7599999904632568
+        },
+        {
+            "model": "Models/Species/CloudinaRiemkeae",
+            "share": 0.8259999752044678
+        },
+        {
+            "model": "Models/Species/ClypeasterAegyptiacus",
+            "share": 0.8550000190734863
+        },
+        {
+            "model": "Models/Species/Coccosteus",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/Cochleosaurus",
+            "share": 0.3269999921321869
+        },
+        {
+            "model": "Models/Species/CoelodontaAntiquitatis",
+            "share": 0.5410000085830689
+        },
+        {
+            "model": "Models/Species/Coelophysis",
+            "share": 0.23899999260902406
+        },
+        {
+            "model": "Models/Species/CoelurosauravusWalk",
+            "share": 0.23800000548362733
+        },
+        {
+            "model": "Models/Species/Collinsium",
+            "share": 0.32499998807907107
+        },
+        {
+            "model": "Models/Species/ColumnariaAlveolata",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/ColymbosathonEcplecticos",
+            "share": 0.6690000295639038
+        },
+        {
+            "model": "Models/Species/CommonDolphin",
+            "share": 0.36399999260902407
+        },
+        {
+            "model": "Models/Species/CommonKingfisher",
+            "share": 0.45500001311302187
+        },
+        {
+            "model": "Models/Species/Compsognathus",
+            "share": 0.2849999964237213
+        },
+        {
+            "model": "Models/Species/Confuciusornis",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/Conotubus",
+            "share": 0.8199999928474426
+        },
+        {
+            "model": "Models/Species/ConstellariaFlorida",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/ConulariaTrentonensis",
+            "share": 0.8069999814033508
+        },
+        {
+            "model": "Models/Species/ConusGeographus",
+            "share": 0.3930000066757202
+        },
+        {
+            "model": "Models/Species/Coronacollina",
+            "share": 0.19699999690055848
+        },
+        {
+            "model": "Models/Species/Corumbella",
+            "share": 0.38100001215934756
+        },
+        {
+            "model": "Models/Species/CoryphodonEocaenus",
+            "share": 0.44999998807907107
+        },
+        {
+            "model": "Models/Species/Coscinocyathus",
+            "share": 0.796999990940094
+        },
+        {
+            "model": "Models/Species/Cothonion",
+            "share": 0.6700000166893005
+        },
+        {
+            "model": "Models/Species/Cotylorhynchus",
+            "share": 0.4970000088214874
+        },
+        {
+            "model": "Models/Species/Coypu",
+            "share": 0.33000001311302187
+        },
+        {
+            "model": "Models/Species/Crassigyrinus",
+            "share": 0.27000001072883608
+        },
+        {
+            "model": "Models/Species/Cretoxyrhina",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/CrocusClam",
+            "share": 0.8109999895095825
+        },
+        {
+            "model": "Models/Species/CrotalocrinitesRugosus",
+            "share": 0.7269999980926514
+        },
+        {
+            "model": "Models/Species/Cryptoclidus",
+            "share": 0.3659999966621399
+        },
+        {
+            "model": "Models/Species/Ctenorhabdotus",
+            "share": 0.7459999918937683
+        },
+        {
+            "model": "Models/Species/Cupressocrinites",
+            "share": 0.40799999237060549
+        },
+        {
+            "model": "Models/Species/Cyamodus",
+            "share": 0.45899999141693118
+        },
+        {
+            "model": "Models/Species/Cyclomedusa",
+            "share": 0.8190000057220459
+        },
+        {
+            "model": "Models/Species/CyclonemaBilix",
+            "share": 0.8830000162124634
+        },
+        {
+            "model": "Models/Species/Cymbospondylus",
+            "share": 0.2529999911785126
+        },
+        {
+            "model": "Models/Species/Cynognathus",
+            "share": 0.4699999988079071
+        },
+        {
+            "model": "Models/Species/Dactylioceras",
+            "share": 0.7409999966621399
+        },
+        {
+            "model": "Models/Species/DaeodonShoshonensis",
+            "share": 0.5820000171661377
+        },
+        {
+            "model": "Models/Species/Dakosaurus",
+            "share": 0.34599998593330386
+        },
+        {
+            "model": "Models/Species/DalmanitesLimulurus",
+            "share": 0.5040000081062317
+        },
+        {
+            "model": "Models/Species/Dapedium",
+            "share": 0.7020000219345093
+        },
+        {
+            "model": "Models/Species/DarwiniusMasillae",
+            "share": 0.3490000069141388
+        },
+        {
+            "model": "Models/Species/Darwinopterus",
+            "share": 0.32100000977516177
+        },
+        {
+            "model": "Models/Species/DasornisEmuinus",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/DawsonocerasAnnulatum",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/Deinocheirus",
+            "share": 0.38999998569488528
+        },
+        {
+            "model": "Models/Species/DeinogalerixKoenigswaldi",
+            "share": 0.35600000619888308
+        },
+        {
+            "model": "Models/Species/Deinonychus",
+            "share": 0.3009999990463257
+        },
+        {
+            "model": "Models/Species/Deinosuchus",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/DeinotheriumGiganteum",
+            "share": 0.6930000185966492
+        },
+        {
+            "model": "Models/Species/DeiphonForbesi",
+            "share": 0.5529999732971191
+        },
+        {
+            "model": "Models/Species/Deltoblastus",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Dendrerpeton",
+            "share": 0.3619999885559082
+        },
+        {
+            "model": "Models/Species/Desmatodon",
+            "share": 0.42800000309944155
+        },
+        {
+            "model": "Models/Species/Desmatosuchus",
+            "share": 0.3370000123977661
+        },
+        {
+            "model": "Models/Species/DesmostylusHesperus",
+            "share": 0.5130000114440918
+        },
+        {
+            "model": "Models/Species/DevilClam",
+            "share": 0.6779999732971191
+        },
+        {
+            "model": "Models/Species/Devonobius",
+            "share": 0.24899999797344209
+        },
+        {
+            "model": "Models/Species/Diadectes",
+            "share": 0.5049999952316284
+        },
+        {
+            "model": "Models/Species/Diagoniella",
+            "share": 0.48399999737739565
+        },
+        {
+            "model": "Models/Species/DickinsoniaCostata",
+            "share": 0.7440000176429749
+        },
+        {
+            "model": "Models/Species/DickinsoniaMenneri",
+            "share": 0.8339999914169312
+        },
+        {
+            "model": "Models/Species/DickinsoniaTenuis",
+            "share": 0.5849999785423279
+        },
+        {
+            "model": "Models/Species/Dicranurus",
+            "share": 0.49900001287460329
+        },
+        {
+            "model": "Models/Species/Dictyonema",
+            "share": 0.4410000145435333
+        },
+        {
+            "model": "Models/Species/Dictyostelium",
+            "share": 0.8840000033378601
+        },
+        {
+            "model": "Models/Species/Dicynodon",
+            "share": 0.5109999775886536
+        },
+        {
+            "model": "Models/Species/Didelphodon",
+            "share": 0.3269999921321869
+        },
+        {
+            "model": "Models/Species/Didymograptellus",
+            "share": 0.296999990940094
+        },
+        {
+            "model": "Models/Species/Diictodon",
+            "share": 0.4950000047683716
+        },
+        {
+            "model": "Models/Species/Dilophosaurus",
+            "share": 0.3440000116825104
+        },
+        {
+            "model": "Models/Species/Dimetrodon",
+            "share": 0.4090000092983246
+        },
+        {
+            "model": "Models/Species/DimetrodonBorealis",
+            "share": 0.37400001287460329
+        },
+        {
+            "model": "Models/Species/Dimorphodon",
+            "share": 0.36500000953674319
+        },
+        {
+            "model": "Models/Species/Dinocephalosaurus",
+            "share": 0.20499999821186067
+        },
+        {
+            "model": "Models/Species/DinocrocutaGigantea",
+            "share": 0.5479999780654907
+        },
+        {
+            "model": "Models/Species/Dinomischus",
+            "share": 0.3400000035762787
+        },
+        {
+            "model": "Models/Species/DinornisRobustus",
+            "share": 0.4690000116825104
+        },
+        {
+            "model": "Models/Species/Diplocaulus",
+            "share": 0.3700000047683716
+        },
+        {
+            "model": "Models/Species/Diplodocus",
+            "share": 0.23000000417232514
+        },
+        {
+            "model": "Models/Species/DiprotodonOptatum",
+            "share": 0.5899999737739563
+        },
+        {
+            "model": "Models/Species/Dipterus",
+            "share": 0.41100001335144045
+        },
+        {
+            "model": "Models/Species/Docofossor",
+            "share": 0.4449999928474426
+        },
+        {
+            "model": "Models/Species/DoedicurusClavicaudatus",
+            "share": 0.4740000069141388
+        },
+        {
+            "model": "Models/Species/DogFlea",
+            "share": 0.5230000019073486
+        },
+        {
+            "model": "Models/Species/Dolichorhynchops",
+            "share": 0.382999986410141
+        },
+        {
+            "model": "Models/Species/DorudonAtrox",
+            "share": 0.35499998927116396
+        },
+        {
+            "model": "Models/Species/Drepanaspis",
+            "share": 0.5640000104904175
+        },
+        {
+            "model": "Models/Species/Drepanosaurus",
+            "share": 0.35899999737739565
+        },
+        {
+            "model": "Models/Species/DromornisStirtoni",
+            "share": 0.5350000262260437
+        },
+        {
+            "model": "Models/Species/Dryosaurus",
+            "share": 0.3230000138282776
+        },
+        {
+            "model": "Models/Species/Dunbaria",
+            "share": 0.4359999895095825
+        },
+        {
+            "model": "Models/Species/Dunkleosteus",
+            "share": 0.4620000123977661
+        },
+        {
+            "model": "Models/Species/EarMite",
+            "share": 0.4359999895095825
+        },
+        {
+            "model": "Models/Species/Earthworm",
+            "share": 0.36000001430511477
+        },
+        {
+            "model": "Models/Species/Echidnina",
+            "share": 0.5239999890327454
+        },
+        {
+            "model": "Models/Species/Echinochimaera",
+            "share": 0.4180000126361847
+        },
+        {
+            "model": "Models/Species/EchinochitonDufoei",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Echinococcus",
+            "share": 0.38999998569488528
+        },
+        {
+            "model": "Models/Species/EchinognathusClevelandi",
+            "share": 0.36500000953674319
+        },
+        {
+            "model": "Models/Species/EchinosphaeritesAurantium",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/EcphoraGardnerae",
+            "share": 0.5519999861717224
+        },
+        {
+            "model": "Models/Species/Edaphosaurus",
+            "share": 0.4090000092983246
+        },
+        {
+            "model": "Models/Species/Edestus",
+            "share": 0.37599998712539675
+        },
+        {
+            "model": "Models/Species/Edmontosaurus",
+            "share": 0.3580000102519989
+        },
+        {
+            "model": "Models/Species/Effigia",
+            "share": 0.2549999952316284
+        },
+        {
+            "model": "Models/Species/Elasmosaurus",
+            "share": 0.3089999854564667
+        },
+        {
+            "model": "Models/Species/ElasmotheriumSibiricum",
+            "share": 0.6019999980926514
+        },
+        {
+            "model": "Models/Species/Eldonia",
+            "share": 0.7369999885559082
+        },
+        {
+            "model": "Models/Species/ElectricEel",
+            "share": 0.29600000381469729
+        },
+        {
+            "model": "Models/Species/Elginia",
+            "share": 0.6200000047683716
+        },
+        {
+            "model": "Models/Species/Elonichthys",
+            "share": 0.39500001072883608
+        },
+        {
+            "model": "Models/Species/Elpistostege",
+            "share": 0.33899998664855959
+        },
+        {
+            "model": "Models/Species/Elrathia",
+            "share": 0.6430000066757202
+        },
+        {
+            "model": "Models/Species/EmbolotheriumAndrewsi",
+            "share": 0.4909999966621399
+        },
+        {
+            "model": "Models/Species/Enchodus",
+            "share": 0.3240000009536743
+        },
+        {
+            "model": "Models/Species/EncrinurusPunctatus",
+            "share": 0.597000002861023
+        },
+        {
+            "model": "Models/Species/Encrinus",
+            "share": 0.40799999237060549
+        },
+        {
+            "model": "Models/Species/Endoceras",
+            "share": 0.257999986410141
+        },
+        {
+            "model": "Models/Species/EnhydriodonDikikae",
+            "share": 0.3959999978542328
+        },
+        {
+            "model": "Models/Species/Entamoeba",
+            "share": 0.7379999756813049
+        },
+        {
+            "model": "Models/Species/EntelognathusPrimordialis",
+            "share": 0.3889999985694885
+        },
+        {
+            "model": "Models/Species/EnteroctopusDofleini",
+            "share": 0.38600000739097597
+        },
+        {
+            "model": "Models/Species/Eoandromeda",
+            "share": 0.8510000109672546
+        },
+        {
+            "model": "Models/Species/Eoarthropleura",
+            "share": 0.4869999885559082
+        },
+        {
+            "model": "Models/Species/Eocyathispongia",
+            "share": 0.7649999856948853
+        },
+        {
+            "model": "Models/Species/Eogyrinus",
+            "share": 0.25099998712539675
+        },
+        {
+            "model": "Models/Species/EohippusAngustidens",
+            "share": 0.4320000112056732
+        },
+        {
+            "model": "Models/Species/EopelobatesWagneri",
+            "share": 0.6449999809265137
+        },
+        {
+            "model": "Models/Species/Eophalangium",
+            "share": 0.26600000262260439
+        },
+        {
+            "model": "Models/Species/Eophrynus",
+            "share": 0.5929999947547913
+        },
+        {
+            "model": "Models/Species/Eoporpita",
+            "share": 0.6100000143051148
+        },
+        {
+            "model": "Models/Species/Eoraptor",
+            "share": 0.2980000078678131
+        },
+        {
+            "model": "Models/Species/EospiriferRadiatus",
+            "share": 0.8130000233650208
+        },
+        {
+            "model": "Models/Species/Eosteus",
+            "share": 0.42800000309944155
+        },
+        {
+            "model": "Models/Species/EpicyonHaydeni",
+            "share": 0.48399999737739565
+        },
+        {
+            "model": "Models/Species/EpoicotheriumUnicum",
+            "share": 0.4359999895095825
+        },
+        {
+            "model": "Models/Species/ErettopterusBilobus",
+            "share": 0.37599998712539675
+        },
+        {
+            "model": "Models/Species/EriptychiusAmericanus",
+            "share": 0.35499998927116396
+        },
+        {
+            "model": "Models/Species/Ernietta",
+            "share": 0.8840000033378601
+        },
+        {
+            "model": "Models/Species/Eryon",
+            "share": 0.4790000021457672
+        },
+        {
+            "model": "Models/Species/Eryops",
+            "share": 0.4009999930858612
+        },
+        {
+            "model": "Models/Species/Erythrosuchus",
+            "share": 0.37599998712539675
+        },
+        {
+            "model": "Models/Species/Essexella",
+            "share": 0.8389999866485596
+        },
+        {
+            "model": "Models/Species/Estemmenosuchus",
+            "share": 0.5040000081062317
+        },
+        {
+            "model": "Models/Species/EstemmenosuchusMirabilis",
+            "share": 0.5019999742507935
+        },
+        {
+            "model": "Models/Species/Ethmophyllum",
+            "share": 0.41200000047683718
+        },
+        {
+            "model": "Models/Species/EucalyptocrinitesCrassus",
+            "share": 0.36899998784065249
+        },
+        {
+            "model": "Models/Species/Euchambersia",
+            "share": 0.29600000381469729
+        },
+        {
+            "model": "Models/Species/Eucritta",
+            "share": 0.2669999897480011
+        },
+        {
+            "model": "Models/Species/Eudibamus",
+            "share": 0.23999999463558198
+        },
+        {
+            "model": "Models/Species/Eudimorphodon",
+            "share": 0.3409999907016754
+        },
+        {
+            "model": "Models/Species/Euglena",
+            "share": 0.25200000405311587
+        },
+        {
+            "model": "Models/Species/EuomphalopterusAlatus",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Euoplocephalus",
+            "share": 0.4740000069141388
+        },
+        {
+            "model": "Models/Species/Euparkeria",
+            "share": 0.21899999678134919
+        },
+        {
+            "model": "Models/Species/Euphanerops",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/EuphausiaSuperba",
+            "share": 0.23800000548362733
+        },
+        {
+            "model": "Models/Species/Euproops",
+            "share": 0.5559999942779541
+        },
+        {
+            "model": "Models/Species/EurotamanduaJoresi",
+            "share": 0.32600000500679018
+        },
+        {
+            "model": "Models/Species/EurypterusRemipes",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/EusarcanaObesa",
+            "share": 0.45399999618530276
+        },
+        {
+            "model": "Models/Species/Eusthenopteron",
+            "share": 0.3869999945163727
+        },
+        {
+            "model": "Models/Species/Facivermis",
+            "share": 0.48100000619888308
+        },
+        {
+            "model": "Models/Species/Falcatus",
+            "share": 0.41100001335144045
+        },
+        {
+            "model": "Models/Species/FanjingshaniaRenovata",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/Favosites",
+            "share": 0.8450000286102295
+        },
+        {
+            "model": "Models/Species/FireAnt",
+            "share": 0.35899999737739565
+        },
+        {
+            "model": "Models/Species/FireSponge",
+            "share": 0.7289999723434448
+        },
+        {
+            "model": "Models/Species/FlexicalymeneMeeki",
+            "share": 0.6420000195503235
+        },
+        {
+            "model": "Models/Species/FlyingFish",
+            "share": 0.527999997138977
+        },
+        {
+            "model": "Models/Species/FollicleMite",
+            "share": 0.36399999260902407
+        },
+        {
+            "model": "Models/Species/Fordilla",
+            "share": 0.7070000171661377
+        },
+        {
+            "model": "Models/Species/Fractofusus",
+            "share": 0.48399999737739565
+        },
+        {
+            "model": "Models/Species/Funisia",
+            "share": 0.5540000200271606
+        },
+        {
+            "model": "Models/Species/FurcaMauritanica",
+            "share": 0.39399999380111697
+        },
+        {
+            "model": "Models/Species/Furcaster",
+            "share": 0.33399999141693118
+        },
+        {
+            "model": "Models/Species/Fusulina",
+            "share": 0.5559999942779541
+        },
+        {
+            "model": "Models/Species/Fuxianhuia",
+            "share": 0.38199999928474429
+        },
+        {
+            "model": "Models/Species/Gallimimus",
+            "share": 0.2980000078678131
+        },
+        {
+            "model": "Models/Species/Gargoyleosaurus",
+            "share": 0.4359999895095825
+        },
+        {
+            "model": "Models/Species/GastornisGiganteus",
+            "share": 0.5099999904632568
+        },
+        {
+            "model": "Models/Species/Gemuendina",
+            "share": 0.550000011920929
+        },
+        {
+            "model": "Models/Species/Gerrothorax",
+            "share": 0.4090000092983246
+        },
+        {
+            "model": "Models/Species/GhostAnt",
+            "share": 0.3799999952316284
+        },
+        {
+            "model": "Models/Species/GiantAfricanSnail",
+            "share": 0.4269999861717224
+        },
+        {
+            "model": "Models/Species/GiantClam",
+            "share": 0.6290000081062317
+        },
+        {
+            "model": "Models/Species/GiantOtter",
+            "share": 0.34599998593330386
+        },
+        {
+            "model": "Models/Species/GiantPanda",
+            "share": 0.6000000238418579
+        },
+        {
+            "model": "Models/Species/Giardia",
+            "share": 0.4580000042915344
+        },
+        {
+            "model": "Models/Species/Giganotosaurus",
+            "share": 0.34299999475479128
+        },
+        {
+            "model": "Models/Species/GigantophisGarstini",
+            "share": 0.23100000619888307
+        },
+        {
+            "model": "Models/Species/Gigantoproductus",
+            "share": 0.8029999732971191
+        },
+        {
+            "model": "Models/Species/Gigantoscorpio",
+            "share": 0.4189999997615814
+        },
+        {
+            "model": "Models/Species/Gigantospongia",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Gigantspinosaurus",
+            "share": 0.38100001215934756
+        },
+        {
+            "model": "Models/Species/Gigatitan",
+            "share": 0.4560000002384186
+        },
+        {
+            "model": "Models/Species/GlaurungWalk",
+            "share": 0.24400000274181367
+        },
+        {
+            "model": "Models/Species/Globigerina",
+            "share": 0.49000000953674319
+        },
+        {
+            "model": "Models/Species/GlossinaOligocena",
+            "share": 0.3959999978542328
+        },
+        {
+            "model": "Models/Species/GlyptocrinusDecadactylus",
+            "share": 0.28299999237060549
+        },
+        {
+            "model": "Models/Species/GlyptodonClavipes",
+            "share": 0.5389999747276306
+        },
+        {
+            "model": "Models/Species/GlyptotheriumTexanum",
+            "share": 0.5149999856948853
+        },
+        {
+            "model": "Models/Species/Gnathorhiza",
+            "share": 0.28600001335144045
+        },
+        {
+            "model": "Models/Species/Gogia",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Gogonasus",
+            "share": 0.42899999022483828
+        },
+        {
+            "model": "Models/Species/GomphotheriumAngustidens",
+            "share": 0.6150000095367432
+        },
+        {
+            "model": "Models/Species/Goniatites",
+            "share": 0.7519999742507935
+        },
+        {
+            "model": "Models/Species/GoniocerasAnceps",
+            "share": 0.4580000042915344
+        },
+        {
+            "model": "Models/Species/GoniophyllumPyramidale",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Gorgonops",
+            "share": 0.33399999141693118
+        },
+        {
+            "model": "Models/Species/GreaterFlamingo",
+            "share": 0.2590000033378601
+        },
+        {
+            "model": "Models/Species/GreenIguana",
+            "share": 0.4359999895095825
+        },
+        {
+            "model": "Models/Species/GreenLacewing",
+            "share": 0.49000000953674319
+        },
+        {
+            "model": "Models/Species/GreenSeaTurtle",
+            "share": 0.5289999842643738
+        },
+        {
+            "model": "Models/Species/Greererpeton",
+            "share": 0.24199999868869782
+        },
+        {
+            "model": "Models/Species/GrewingkiaCanadensis",
+            "share": 0.8240000009536743
+        },
+        {
+            "model": "Models/Species/GreyWhale",
+            "share": 0.375
+        },
+        {
+            "model": "Models/Species/Griphognathus",
+            "share": 0.36899998784065249
+        },
+        {
+            "model": "Models/Species/Groenlandaspis",
+            "share": 0.40400001406669619
+        },
+        {
+            "model": "Models/Species/Gryphaea",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Guanlong",
+            "share": 0.3370000123977661
+        },
+        {
+            "model": "Models/Species/Guiyu",
+            "share": 0.40299999713897707
+        },
+        {
+            "model": "Models/Species/Haikouichthys",
+            "share": 0.37299999594688418
+        },
+        {
+            "model": "Models/Species/HaliestesDasos",
+            "share": 0.35600000619888308
+        },
+        {
+            "model": "Models/Species/Halkieria",
+            "share": 0.5019999742507935
+        },
+        {
+            "model": "Models/Species/HalloporaElegantula",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Hallucigenia",
+            "share": 0.2770000100135803
+        },
+        {
+            "model": "Models/Species/Halszkaraptor",
+            "share": 0.3019999861717224
+        },
+        {
+            "model": "Models/Species/HalysitesCatenularia",
+            "share": 0.8679999709129334
+        },
+        {
+            "model": "Models/Species/HalysitesPriscus",
+            "share": 0.8809999823570252
+        },
+        {
+            "model": "Models/Species/Haootia",
+            "share": 0.5070000290870667
+        },
+        {
+            "model": "Models/Species/Haplophrentis",
+            "share": 0.3630000054836273
+        },
+        {
+            "model": "Models/Species/HarpactocarcinusPunctulatus",
+            "share": 0.515999972820282
+        },
+        {
+            "model": "Models/Species/Hatzegopteryx",
+            "share": 0.29600000381469729
+        },
+        {
+            "model": "Models/Species/HazeliaCrateria",
+            "share": 0.765999972820282
+        },
+        {
+            "model": "Models/Species/HazeliaPalmata",
+            "share": 0.6510000228881836
+        },
+        {
+            "model": "Models/Species/Helenodora",
+            "share": 0.31299999356269839
+        },
+        {
+            "model": "Models/Species/Helianthaster",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Helicoplacus",
+            "share": 0.5379999876022339
+        },
+        {
+            "model": "Models/Species/Helicoprion",
+            "share": 0.3799999952316284
+        },
+        {
+            "model": "Models/Species/Heliophyllum",
+            "share": 0.8149999976158142
+        },
+        {
+            "model": "Models/Species/HellAnt",
+            "share": 0.35199999809265139
+        },
+        {
+            "model": "Models/Species/Henodus",
+            "share": 0.5730000138282776
+        },
+        {
+            "model": "Models/Species/Herrerasaurus",
+            "share": 0.2849999964237213
+        },
+        {
+            "model": "Models/Species/Hesperornis",
+            "share": 0.33000001311302187
+        },
+        {
+            "model": "Models/Species/Heterodontosaurus",
+            "share": 0.33799999952316286
+        },
+        {
+            "model": "Models/Species/Hibbertopterus",
+            "share": 0.5099999904632568
+        },
+        {
+            "model": "Models/Species/Hiemalora",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/HieraaetusMoorei",
+            "share": 0.45500001311302187
+        },
+        {
+            "model": "Models/Species/Hildoceras",
+            "share": 0.7699999809265137
+        },
+        {
+            "model": "Models/Species/HipparionMediterraneum",
+            "share": 0.5410000085830689
+        },
+        {
+            "model": "Models/Species/HippopotamusAmphibius",
+            "share": 0.5770000219345093
+        },
+        {
+            "model": "Models/Species/Hippurites",
+            "share": 0.8830000162124634
+        },
+        {
+            "model": "Models/Species/Holoptychius",
+            "share": 0.4300000071525574
+        },
+        {
+            "model": "Models/Species/HomoNeanderthalensis",
+            "share": 0.5080000162124634
+        },
+        {
+            "model": "Models/Species/HoneyBee",
+            "share": 0.5249999761581421
+        },
+        {
+            "model": "Models/Species/HoplitomeryxMatthei",
+            "share": 0.5590000152587891
+        },
+        {
+            "model": "Models/Species/HoplophoneusPrimaevus",
+            "share": 0.4090000092983246
+        },
+        {
+            "model": "Models/Species/HouseDustMite",
+            "share": 0.48500001430511477
+        },
+        {
+            "model": "Models/Species/Hovasaurus",
+            "share": 0.23199999332427979
+        },
+        {
+            "model": "Models/Species/HudsonasterIncomptus",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/HungioidesBohemicus",
+            "share": 0.6890000104904175
+        },
+        {
+            "model": "Models/Species/Hupehsuchus",
+            "share": 0.2460000067949295
+        },
+        {
+            "model": "Models/Species/Hurdia",
+            "share": 0.39500001072883608
+        },
+        {
+            "model": "Models/Species/HyaenodonHorridus",
+            "share": 0.35100001096725466
+        },
+        {
+            "model": "Models/Species/Hybodus",
+            "share": 0.33500000834465029
+        },
+        {
+            "model": "Models/Species/Hylonomus",
+            "share": 0.2199999988079071
+        },
+        {
+            "model": "Models/Species/Hyneria",
+            "share": 0.4300000071525574
+        },
+        {
+            "model": "Models/Species/Hyperodapedon",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/Hypsognathus",
+            "share": 0.4230000078678131
+        },
+        {
+            "model": "Models/Species/HyracodonNebraskensis",
+            "share": 0.45399999618530276
+        },
+        {
+            "model": "Models/Species/Ianthasaurus",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/IcaronycterisIndex",
+            "share": 0.43700000643730166
+        },
+        {
+            "model": "Models/Species/IcarosaurusWalk",
+            "share": 0.18799999356269837
+        },
+        {
+            "model": "Models/Species/Ichthyornis",
+            "share": 0.33000001311302187
+        },
+        {
+            "model": "Models/Species/Ichthyosaurus",
+            "share": 0.32600000500679018
+        },
+        {
+            "model": "Models/Species/Ichthyostega",
+            "share": 0.42399999499320986
+        },
+        {
+            "model": "Models/Species/Iguanodon",
+            "share": 0.3700000047683716
+        },
+        {
+            "model": "Models/Species/Ikaria",
+            "share": 0.460999995470047
+        },
+        {
+            "model": "Models/Species/Inaria",
+            "share": 0.8069999814033508
+        },
+        {
+            "model": "Models/Species/IndohyusIndirae",
+            "share": 0.36399999260902407
+        },
+        {
+            "model": "Models/Species/Iniopteryx",
+            "share": 0.44699999690055849
+        },
+        {
+            "model": "Models/Species/Inostrancevia",
+            "share": 0.33799999952316286
+        },
+        {
+            "model": "Models/Species/InostranceviaLatifrons",
+            "share": 0.3490000069141388
+        },
+        {
+            "model": "Models/Species/IocrinusSubcrassus",
+            "share": 0.3479999899864197
+        },
+        {
+            "model": "Models/Species/IowagnathusGrandis",
+            "share": 0.35600000619888308
+        },
+        {
+            "model": "Models/Species/Ischyodus",
+            "share": 0.41499999165534975
+        },
+        {
+            "model": "Models/Species/IsorophusCincinnatiensis",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/IsotelusGigas",
+            "share": 0.5740000009536743
+        },
+        {
+            "model": "Models/Species/IsotelusMaximus",
+            "share": 0.656000018119812
+        },
+        {
+            "model": "Models/Species/IsotelusRex",
+            "share": 0.6110000014305115
+        },
+        {
+            "model": "Models/Species/Isoxys",
+            "share": 0.4099999964237213
+        },
+        {
+            "model": "Models/Species/Jaekelopterus",
+            "share": 0.35499998927116396
+        },
+        {
+            "model": "Models/Species/Jaguar",
+            "share": 0.4690000116825104
+        },
+        {
+            "model": "Models/Species/JamoytiusKerwoodi",
+            "share": 0.3089999854564667
+        },
+        {
+            "model": "Models/Species/Janassa",
+            "share": 0.4970000088214874
+        },
+        {
+            "model": "Models/Species/JapaneseAbalone",
+            "share": 0.722000002861023
+        },
+        {
+            "model": "Models/Species/JapaneseLandLeech",
+            "share": 0.2709999978542328
+        },
+        {
+            "model": "Models/Species/JoroSpider",
+            "share": 0.2800000011920929
+        },
+        {
+            "model": "Models/Species/JosephoartigasiaMonesi",
+            "share": 0.5860000252723694
+        },
+        {
+            "model": "Models/Species/Juramaia",
+            "share": 0.23899999260902406
+        },
+        {
+            "model": "Models/Species/Kalligramma",
+            "share": 0.515999972820282
+        },
+        {
+            "model": "Models/Species/KampecarisObanensis",
+            "share": 0.2840000092983246
+        },
+        {
+            "model": "Models/Species/Kangaroo",
+            "share": 0.49900001287460329
+        },
+        {
+            "model": "Models/Species/Kannemeyeria",
+            "share": 0.4699999988079071
+        },
+        {
+            "model": "Models/Species/Kaprosuchus",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Karaurus",
+            "share": 0.3230000138282776
+        },
+        {
+            "model": "Models/Species/Kayentachelys",
+            "share": 0.5559999942779541
+        },
+        {
+            "model": "Models/Species/Kayentatherium",
+            "share": 0.5260000228881836
+        },
+        {
+            "model": "Models/Species/Keichousaurus",
+            "share": 0.19099999964237214
+        },
+        {
+            "model": "Models/Species/KelenkenGuillermoi",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/KenostrychusClementsi",
+            "share": 0.2709999978542328
+        },
+        {
+            "model": "Models/Species/Kentrosaurus",
+            "share": 0.36800000071525576
+        },
+        {
+            "model": "Models/Species/Keraterpeton",
+            "share": 0.25999999046325686
+        },
+        {
+            "model": "Models/Species/Kerygmachela",
+            "share": 0.29499998688697817
+        },
+        {
+            "model": "Models/Species/Kimberella",
+            "share": 0.6200000047683716
+        },
+        {
+            "model": "Models/Species/KnightiaEocaena",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/KomodoDragon",
+            "share": 0.38999998569488528
+        },
+        {
+            "model": "Models/Species/Kronosaurus",
+            "share": 0.4129999876022339
+        },
+        {
+            "model": "Models/Species/Kryptobaatar",
+            "share": 0.35899999737739565
+        },
+        {
+            "model": "Models/Species/KubanochoerusGigas",
+            "share": 0.5509999990463257
+        },
+        {
+            "model": "Models/Species/KumimanuBiceae",
+            "share": 0.46000000834465029
+        },
+        {
+            "model": "Models/Species/Kylinxia",
+            "share": 0.3790000081062317
+        },
+        {
+            "model": "Models/Species/Lagerpeton",
+            "share": 0.31200000643730166
+        },
+        {
+            "model": "Models/Species/LaophisCrotaloides",
+            "share": 0.2759999930858612
+        },
+        {
+            "model": "Models/Species/LasaniusProblematicus",
+            "share": 0.33399999141693118
+        },
+        {
+            "model": "Models/Species/Latzelia",
+            "share": 0.36000001430511477
+        },
+        {
+            "model": "Models/Species/Leaellynasaura",
+            "share": 0.2280000001192093
+        },
+        {
+            "model": "Models/Species/LeafcutterAnt",
+            "share": 0.37299999594688418
+        },
+        {
+            "model": "Models/Species/Leanchoilia",
+            "share": 0.29899999499320986
+        },
+        {
+            "model": "Models/Species/Leedsichthys",
+            "share": 0.4099999964237213
+        },
+        {
+            "model": "Models/Species/LeperditiaFabulites",
+            "share": 0.6639999747276306
+        },
+        {
+            "model": "Models/Species/LepidasterGrayi",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Lepidotes",
+            "share": 0.4429999887943268
+        },
+        {
+            "model": "Models/Species/LeptictidiumNasutum",
+            "share": 0.27000001072883608
+        },
+        {
+            "model": "Models/Species/Leptodus",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Leptolepis",
+            "share": 0.3370000123977661
+        },
+        {
+            "model": "Models/Species/LeptomitusZitteli",
+            "share": 0.28600001335144045
+        },
+        {
+            "model": "Models/Species/Lesothosaurus",
+            "share": 0.32100000977516177
+        },
+        {
+            "model": "Models/Species/Liliensternus",
+            "share": 0.2619999945163727
+        },
+        {
+            "model": "Models/Species/Limusaurus",
+            "share": 0.33399999141693118
+        },
+        {
+            "model": "Models/Species/LingulaAnatina",
+            "share": 0.8029999732971191
+        },
+        {
+            "model": "Models/Species/LingulellaChengjiangensis",
+            "share": 0.8169999718666077
+        },
+        {
+            "model": "Models/Species/Lion",
+            "share": 0.48500001430511477
+        },
+        {
+            "model": "Models/Species/Liopleurodon",
+            "share": 0.48399999737739565
+        },
+        {
+            "model": "Models/Species/Lisowicia",
+            "share": 0.5139999985694885
+        },
+        {
+            "model": "Models/Species/LithornisCeletius",
+            "share": 0.5270000100135803
+        },
+        {
+            "model": "Models/Species/Lithostrotion",
+            "share": 0.8460000157356262
+        },
+        {
+            "model": "Models/Species/LituitesLituus",
+            "share": 0.3240000009536743
+        },
+        {
+            "model": "Models/Species/LivyatanMelvillei",
+            "share": 0.38600000739097597
+        },
+        {
+            "model": "Models/Species/LoganelliaScotica",
+            "share": 0.3499999940395355
+        },
+        {
+            "model": "Models/Species/LoneStarTick",
+            "share": 0.5189999938011169
+        },
+        {
+            "model": "Models/Species/LonghornedTick",
+            "share": 0.5329999923706055
+        },
+        {
+            "model": "Models/Species/Longisquama",
+            "share": 0.3070000112056732
+        },
+        {
+            "model": "Models/Species/Lotosaurus",
+            "share": 0.3330000042915344
+        },
+        {
+            "model": "Models/Species/LunataspisAurora",
+            "share": 0.5230000019073486
+        },
+        {
+            "model": "Models/Species/Lycaenops",
+            "share": 0.30000001192092898
+        },
+        {
+            "model": "Models/Species/Lycosuchus",
+            "share": 0.35600000619888308
+        },
+        {
+            "model": "Models/Species/Lyrarapax",
+            "share": 0.4350000023841858
+        },
+        {
+            "model": "Models/Species/Lystrosaurus",
+            "share": 0.5109999775886536
+        },
+        {
+            "model": "Models/Species/MaasaiGiraffe",
+            "share": 0.3659999966621399
+        },
+        {
+            "model": "Models/Species/MachairodusAphanistus",
+            "share": 0.460999995470047
+        },
+        {
+            "model": "Models/Species/Machimosaurus",
+            "share": 0.28600001335144045
+        },
+        {
+            "model": "Models/Species/Mackenzia",
+            "share": 0.5490000247955322
+        },
+        {
+            "model": "Models/Species/MacluritesMagnus",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/MacraucheniaPatachonica",
+            "share": 0.531000018119812
+        },
+        {
+            "model": "Models/Species/Maiasaura",
+            "share": 0.3790000081062317
+        },
+        {
+            "model": "Models/Species/Majungasaurus",
+            "share": 0.37299999594688418
+        },
+        {
+            "model": "Models/Species/Malawimonas",
+            "share": 0.36800000071525576
+        },
+        {
+            "model": "Models/Species/Mamenchisaurus",
+            "share": 0.26899999380111697
+        },
+        {
+            "model": "Models/Species/Mandageria",
+            "share": 0.34700000286102297
+        },
+        {
+            "model": "Models/Species/MandarinDuck",
+            "share": 0.46399998664855959
+        },
+        {
+            "model": "Models/Species/MantaRay",
+            "share": 0.4729999899864197
+        },
+        {
+            "model": "Models/Species/Manticoceras",
+            "share": 0.7480000257492065
+        },
+        {
+            "model": "Models/Species/Marrella",
+            "share": 0.35100001096725466
+        },
+        {
+            "model": "Models/Species/Marywadea",
+            "share": 0.7020000219345093
+        },
+        {
+            "model": "Models/Species/Massetognathus",
+            "share": 0.3190000057220459
+        },
+        {
+            "model": "Models/Species/Massospondylus",
+            "share": 0.3440000116825104
+        },
+        {
+            "model": "Models/Species/Mastodonsaurus",
+            "share": 0.36800000071525576
+        },
+        {
+            "model": "Models/Species/MastotermesElectrodominicus",
+            "share": 0.3880000114440918
+        },
+        {
+            "model": "Models/Species/Materpiscis",
+            "share": 0.3790000081062317
+        },
+        {
+            "model": "Models/Species/Mawsonia",
+            "share": 0.4650000035762787
+        },
+        {
+            "model": "Models/Species/Mawsonites",
+            "share": 0.8330000042915344
+        },
+        {
+            "model": "Models/Species/Mazothairos",
+            "share": 0.39800000190734866
+        },
+        {
+            "model": "Models/Species/Mcnamaraspis",
+            "share": 0.35899999737739565
+        },
+        {
+            "model": "Models/Species/MegaceropsColoradensis",
+            "share": 0.48399999737739565
+        },
+        {
+            "model": "Models/Species/Megachirella",
+            "share": 0.41600000858306887
+        },
+        {
+            "model": "Models/Species/Megalocephalus",
+            "share": 0.3310000002384186
+        },
+        {
+            "model": "Models/Species/MegalocerosGiganteus",
+            "share": 0.47099998593330386
+        },
+        {
+            "model": "Models/Species/MegalochelysAtlas",
+            "share": 0.5730000138282776
+        },
+        {
+            "model": "Models/Species/Megalodon",
+            "share": 0.5019999742507935
+        },
+        {
+            "model": "Models/Species/MegalograptusOhioensis",
+            "share": 0.382999986410141
+        },
+        {
+            "model": "Models/Species/Megalosaurus",
+            "share": 0.3889999985694885
+        },
+        {
+            "model": "Models/Species/MegamastaxAmblyodus",
+            "share": 0.41200000047683718
+        },
+        {
+            "model": "Models/Species/Meganeura",
+            "share": 0.38600000739097597
+        },
+        {
+            "model": "Models/Species/Meganeuropsis",
+            "share": 0.34200000762939455
+        },
+        {
+            "model": "Models/Species/MegapiranhaParanensis",
+            "share": 0.6200000047683716
+        },
+        {
+            "model": "Models/Species/MegapteraNovaeangliae",
+            "share": 0.39899998903274538
+        },
+        {
+            "model": "Models/Species/Megarachne",
+            "share": 0.5120000243186951
+        },
+        {
+            "model": "Models/Species/MegatheriumAmericanum",
+            "share": 0.4819999933242798
+        },
+        {
+            "model": "Models/Species/MegatheriumTarijense",
+            "share": 0.4690000116825104
+        },
+        {
+            "model": "Models/Species/Melittosphex",
+            "share": 0.4860000014305115
+        },
+        {
+            "model": "Models/Species/MellivoraCapensis",
+            "share": 0.46399998664855959
+        },
+        {
+            "model": "Models/Species/MerychippusInsignis",
+            "share": 0.5419999957084656
+        },
+        {
+            "model": "Models/Species/MerycoidodonCulbertsoni",
+            "share": 0.4350000023841858
+        },
+        {
+            "model": "Models/Species/MesohippusBairdi",
+            "share": 0.44600000977516177
+        },
+        {
+            "model": "Models/Species/Mesolimulus",
+            "share": 0.5569999814033508
+        },
+        {
+            "model": "Models/Species/MesonyxObtusidens",
+            "share": 0.3440000116825104
+        },
+        {
+            "model": "Models/Species/MesopithecusPentelicus",
+            "share": 0.4099999964237213
+        },
+        {
+            "model": "Models/Species/Mesosaurus",
+            "share": 0.22200000286102296
+        },
+        {
+            "model": "Models/Species/Metaldetes",
+            "share": 0.7179999947547913
+        },
+        {
+            "model": "Models/Species/Metaspriggina",
+            "share": 0.3580000102519989
+        },
+        {
+            "model": "Models/Species/MetaxytheriumFloridanum",
+            "share": 0.4339999854564667
+        },
+        {
+            "model": "Models/Species/Metoposaurus",
+            "share": 0.43799999356269839
+        },
+        {
+            "model": "Models/Species/Metriorhynchus",
+            "share": 0.2879999876022339
+        },
+        {
+            "model": "Models/Species/MiacisParvivorus",
+            "share": 0.29899999499320986
+        },
+        {
+            "model": "Models/Species/Micraster",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Microdictyon",
+            "share": 0.30799999833106997
+        },
+        {
+            "model": "Models/Species/Microraptor",
+            "share": 0.45100000500679018
+        },
+        {
+            "model": "Models/Species/Miguashaia",
+            "share": 0.42800000309944155
+        },
+        {
+            "model": "Models/Species/Mimetaster",
+            "share": 0.35199999809265139
+        },
+        {
+            "model": "Models/Species/Mimipiscis",
+            "share": 0.40799999237060549
+        },
+        {
+            "model": "Models/Species/Mischoptera",
+            "share": 0.31700000166893008
+        },
+        {
+            "model": "Models/Species/MitrocystitesMitra",
+            "share": 0.7699999809265137
+        },
+        {
+            "model": "Models/Species/MixopterusKiaeri",
+            "share": 0.4050000011920929
+        },
+        {
+            "model": "Models/Species/Mixosaurus",
+            "share": 0.3230000138282776
+        },
+        {
+            "model": "Models/Species/MoeritheriumLyonsi",
+            "share": 0.45100000500679018
+        },
+        {
+            "model": "Models/Species/Mollisonia",
+            "share": 0.6629999876022339
+        },
+        {
+            "model": "Models/Species/MonarchButterfly",
+            "share": 0.6549999713897705
+        },
+        {
+            "model": "Models/Species/MonograptusPriodon",
+            "share": 0.2029999941587448
+        },
+        {
+            "model": "Models/Species/Mononykus",
+            "share": 0.27000001072883608
+        },
+        {
+            "model": "Models/Species/MoorishIdol",
+            "share": 0.492000013589859
+        },
+        {
+            "model": "Models/Species/Moorowipora",
+            "share": 0.8759999871253967
+        },
+        {
+            "model": "Models/Species/Morganucodon",
+            "share": 0.2800000011920929
+        },
+        {
+            "model": "Models/Species/Mosasaurus",
+            "share": 0.2840000092983246
+        },
+        {
+            "model": "Models/Species/Moschops",
+            "share": 0.5649999976158142
+        },
+        {
+            "model": "Models/Species/Mosquito",
+            "share": 0.3179999887943268
+        },
+        {
+            "model": "Models/Species/MourasuchusArendsi",
+            "share": 0.31299999356269839
+        },
+        {
+            "model": "Models/Species/Mucrospirifer",
+            "share": 0.8080000281333923
+        },
+        {
+            "model": "Models/Species/Myllokunmingia",
+            "share": 0.4399999976158142
+        },
+        {
+            "model": "Models/Species/MyxineGlutinosa",
+            "share": 0.23800000548362733
+        },
+        {
+            "model": "Models/Species/Naegleria",
+            "share": 0.43299999833106997
+        },
+        {
+            "model": "Models/Species/NailianaElegans",
+            "share": 0.40299999713897707
+        },
+        {
+            "model": "Models/Species/NajaNigricollis",
+            "share": 0.20100000500679017
+        },
+        {
+            "model": "Models/Species/NajashRionegrina",
+            "share": 0.23000000417232514
+        },
+        {
+            "model": "Models/Species/Namacalathus",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/Namalia",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/Namapoikia",
+            "share": 0.7570000290870667
+        },
+        {
+            "model": "Models/Species/Namurotypus",
+            "share": 0.38600000739097597
+        },
+        {
+            "model": "Models/Species/Naraoia",
+            "share": 0.5370000004768372
+        },
+        {
+            "model": "Models/Species/Nectocaris",
+            "share": 0.328000009059906
+        },
+        {
+            "model": "Models/Species/NeivamyrmexEctopus",
+            "share": 0.36000001430511477
+        },
+        {
+            "model": "Models/Species/NephilaJurassica",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/NesodonImbricatus",
+            "share": 0.5680000185966492
+        },
+        {
+            "model": "Models/Species/Nigersaurus",
+            "share": 0.2919999957084656
+        },
+        {
+            "model": "Models/Species/NimbadonLavarackorum",
+            "share": 0.6100000143051148
+        },
+        {
+            "model": "Models/Species/NipponitesMirabilis",
+            "share": 0.671999990940094
+        },
+        {
+            "model": "Models/Species/Noctiluca",
+            "share": 0.8270000219345093
+        },
+        {
+            "model": "Models/Species/Nothosaurus",
+            "share": 0.2549999952316284
+        },
+        {
+            "model": "Models/Species/Nummulites",
+            "share": 0.746999979019165
+        },
+        {
+            "model": "Models/Species/NZGlowworm",
+            "share": 0.6069999933242798
+        },
+        {
+            "model": "Models/Species/Obamus",
+            "share": 0.8840000033378601
+        },
+        {
+            "model": "Models/Species/ObdurodonDicksoni",
+            "share": 0.43799999356269839
+        },
+        {
+            "model": "Models/Species/OceanSunfish",
+            "share": 0.5049999952316284
+        },
+        {
+            "model": "Models/Species/OdobenocetopsPeruvianus",
+            "share": 0.42899999022483828
+        },
+        {
+            "model": "Models/Species/Odontochelys",
+            "share": 0.35499998927116396
+        },
+        {
+            "model": "Models/Species/Odontogriphus",
+            "share": 0.6150000095367432
+        },
+        {
+            "model": "Models/Species/OffacolusKingi",
+            "share": 0.41999998688697817
+        },
+        {
+            "model": "Models/Species/Olenoides",
+            "share": 0.45399999618530276
+        },
+        {
+            "model": "Models/Species/OliveBaboon",
+            "share": 0.49000000953674319
+        },
+        {
+            "model": "Models/Species/Onchopristis",
+            "share": 0.2590000033378601
+        },
+        {
+            "model": "Models/Species/OncorhynchusRastrosus",
+            "share": 0.42899999022483828
+        },
+        {
+            "model": "Models/Species/Onychodus",
+            "share": 0.3569999933242798
+        },
+        {
+            "model": "Models/Species/OnychopterellaAugusti",
+            "share": 0.33500000834465029
+        },
+        {
+            "model": "Models/Species/Opabinia",
+            "share": 0.3919999897480011
+        },
+        {
+            "model": "Models/Species/Ophiacodon",
+            "share": 0.3140000104904175
+        },
+        {
+            "model": "Models/Species/OphiophagusHannah",
+            "share": 0.21299999952316285
+        },
+        {
+            "model": "Models/Species/Ophthalmosaurus",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/OrcinusOrca",
+            "share": 0.4350000023841858
+        },
+        {
+            "model": "Models/Species/OrnateButterflyfish",
+            "share": 0.7639999985694885
+        },
+        {
+            "model": "Models/Species/Orthacanthus",
+            "share": 0.3070000112056732
+        },
+        {
+            "model": "Models/Species/Orthoceras",
+            "share": 0.2199999988079071
+        },
+        {
+            "model": "Models/Species/Orthrozanclus",
+            "share": 0.5509999990463257
+        },
+        {
+            "model": "Models/Species/Oryctodromeus",
+            "share": 0.3019999861717224
+        },
+        {
+            "model": "Models/Species/Ottoia",
+            "share": 0.32199999690055849
+        },
+        {
+            "model": "Models/Species/Pachycephalosaurus",
+            "share": 0.34700000286102297
+        },
+        {
+            "model": "Models/Species/PachycrocutaBrevirostris",
+            "share": 0.5759999752044678
+        },
+        {
+            "model": "Models/Species/PakicetusAttocki",
+            "share": 0.3059999942779541
+        },
+        {
+            "model": "Models/Species/Palaeocharinus",
+            "share": 0.6320000290870667
+        },
+        {
+            "model": "Models/Species/PalaeochiropteryxTupaiodon",
+            "share": 0.5040000081062317
+        },
+        {
+            "model": "Models/Species/Palaeocoma",
+            "share": 0.32199999690055849
+        },
+        {
+            "model": "Models/Species/Palaeoisopus",
+            "share": 0.4020000100135803
+        },
+        {
+            "model": "Models/Species/PalaeolagusHaydeni",
+            "share": 0.5249999761581421
+        },
+        {
+            "model": "Models/Species/Palaeoniscum",
+            "share": 0.38100001215934756
+        },
+        {
+            "model": "Models/Species/Palaeopalaemon",
+            "share": 0.30000001192092898
+        },
+        {
+            "model": "Models/Species/PalaeophisColossaeus",
+            "share": 0.2290000021457672
+        },
+        {
+            "model": "Models/Species/Palaeophragmodictya",
+            "share": 0.8309999704360962
+        },
+        {
+            "model": "Models/Species/Palaeorhincodon",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/PalaeoscolexPiscatorum",
+            "share": 0.28200000524520876
+        },
+        {
+            "model": "Models/Species/PalaeospondylusAustralis",
+            "share": 0.2549999952316284
+        },
+        {
+            "model": "Models/Species/PalaeospondylusGunni",
+            "share": 0.25699999928474429
+        },
+        {
+            "model": "Models/Species/PalaeotarbusJerami",
+            "share": 0.5699999928474426
+        },
+        {
+            "model": "Models/Species/Palmatolepis",
+            "share": 0.3070000112056732
+        },
+        {
+            "model": "Models/Species/Pambdelurion",
+            "share": 0.5170000195503235
+        },
+        {
+            "model": "Models/Species/Panderichthys",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/PanderodusGracilis",
+            "share": 0.27399998903274538
+        },
+        {
+            "model": "Models/Species/ParabarrandiaCrassa",
+            "share": 0.44699999690055849
+        },
+        {
+            "model": "Models/Species/ParaceratheriumTransouralicum",
+            "share": 0.5180000066757202
+        },
+        {
+            "model": "Models/Species/Paradoxides",
+            "share": 0.5120000243186951
+        },
+        {
+            "model": "Models/Species/Paramecium",
+            "share": 0.46399998664855959
+        },
+        {
+            "model": "Models/Species/Parapuzosia",
+            "share": 0.7300000190734863
+        },
+        {
+            "model": "Models/Species/Parasaurolophus",
+            "share": 0.382999986410141
+        },
+        {
+            "model": "Models/Species/ParioscorpioVenator",
+            "share": 0.42399999499320986
+        },
+        {
+            "model": "Models/Species/ParvancorinaMinchami",
+            "share": 0.777999997138977
+        },
+        {
+            "model": "Models/Species/ParvancorinaSagitta",
+            "share": 0.5559999942779541
+        },
+        {
+            "model": "Models/Species/Patagotitan",
+            "share": 0.30300000309944155
+        },
+        {
+            "model": "Models/Species/Pederpes",
+            "share": 0.33899998664855959
+        },
+        {
+            "model": "Models/Species/PelagornisChilensis",
+            "share": 0.27900001406669619
+        },
+        {
+            "model": "Models/Species/PeltephilusFerox",
+            "share": 0.4339999854564667
+        },
+        {
+            "model": "Models/Species/Pentacrinites",
+            "share": 0.4390000104904175
+        },
+        {
+            "model": "Models/Species/PentamerusOblongus",
+            "share": 0.8130000233650208
+        },
+        {
+            "model": "Models/Species/PentecopterusDecorahensis",
+            "share": 0.3919999897480011
+        },
+        {
+            "model": "Models/Species/Pentremites",
+            "share": 0.6840000152587891
+        },
+        {
+            "model": "Models/Species/PerlemoenAbalone",
+            "share": 0.7350000143051148
+        },
+        {
+            "model": "Models/Species/Perrinites",
+            "share": 0.7139999866485596
+        },
+        {
+            "model": "Models/Species/PerucetusColossus",
+            "share": 0.421999990940094
+        },
+        {
+            "model": "Models/Species/Petrolacosaurus",
+            "share": 0.18700000643730164
+        },
+        {
+            "model": "Models/Species/PezosirenPortelli",
+            "share": 0.3930000066757202
+        },
+        {
+            "model": "Models/Species/PhacopsLatifrons",
+            "share": 0.6629999876022339
+        },
+        {
+            "model": "Models/Species/PharaohAnt",
+            "share": 0.3269999921321869
+        },
+        {
+            "model": "Models/Species/PhareodusEncaustus",
+            "share": 0.5249999761581421
+        },
+        {
+            "model": "Models/Species/PharyngolepisOblongus",
+            "share": 0.3479999899864197
+        },
+        {
+            "model": "Models/Species/PhenacodusPrimaevus",
+            "share": 0.3400000035762787
+        },
+        {
+            "model": "Models/Species/Phillipsia",
+            "share": 0.625
+        },
+        {
+            "model": "Models/Species/PhiomiaSerridens",
+            "share": 0.4909999966621399
+        },
+        {
+            "model": "Models/Species/PhlebolepisElegans",
+            "share": 0.40799999237060549
+        },
+        {
+            "model": "Models/Species/Phlegethontia",
+            "share": 0.13899999856948853
+        },
+        {
+            "model": "Models/Species/PhorusrhacosLongissimus",
+            "share": 0.4309999942779541
+        },
+        {
+            "model": "Models/Species/PhragmocerasVentricosum",
+            "share": 0.5630000233650208
+        },
+        {
+            "model": "Models/Species/PhrynosomaCornutum",
+            "share": 0.492000013589859
+        },
+        {
+            "model": "Models/Species/Physarum",
+            "share": 0.8840000033378601
+        },
+        {
+            "model": "Models/Species/PhysornisFortis",
+            "share": 0.492000013589859
+        },
+        {
+            "model": "Models/Species/Pikaia",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/Placerias",
+            "share": 0.45399999618530276
+        },
+        {
+            "model": "Models/Species/Placodus",
+            "share": 0.3240000009536743
+        },
+        {
+            "model": "Models/Species/PlainsZebra",
+            "share": 0.5640000104904175
+        },
+        {
+            "model": "Models/Species/PlasmodiumFalciparum",
+            "share": 0.5640000104904175
+        },
+        {
+            "model": "Models/Species/Plateosaurus",
+            "share": 0.32899999618530276
+        },
+        {
+            "model": "Models/Species/PlatybelodonGrangeri",
+            "share": 0.5320000052452087
+        },
+        {
+            "model": "Models/Species/Platyceras",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Platycrinites",
+            "share": 0.3050000071525574
+        },
+        {
+            "model": "Models/Species/Platyhystrix",
+            "share": 0.4300000071525574
+        },
+        {
+            "model": "Models/Species/Platypus",
+            "share": 0.4429999887943268
+        },
+        {
+            "model": "Models/Species/PlatystrophiaPonderosa",
+            "share": 0.7919999957084656
+        },
+        {
+            "model": "Models/Species/Plectronoceras",
+            "share": 0.4350000023841858
+        },
+        {
+            "model": "Models/Species/PlesiadapisTricuspidens",
+            "share": 0.34599998593330386
+        },
+        {
+            "model": "Models/Species/Plesiosaurus",
+            "share": 0.42899999022483828
+        },
+        {
+            "model": "Models/Species/PleurocystitesSquamosus",
+            "share": 0.8500000238418579
+        },
+        {
+            "model": "Models/Species/Pleurosaurus",
+            "share": 0.1860000044107437
+        },
+        {
+            "model": "Models/Species/Pliosaurus",
+            "share": 0.44699999690055849
+        },
+        {
+            "model": "Models/Species/PlumulitesBengtsoni",
+            "share": 0.2980000078678131
+        },
+        {
+            "model": "Models/Species/PneumodesmusNewmani",
+            "share": 0.3240000009536743
+        },
+        {
+            "model": "Models/Species/PoleumitaDiscors",
+            "share": 0.8100000023841858
+        },
+        {
+            "model": "Models/Species/PongoPygmaeus",
+            "share": 0.6850000023841858
+        },
+        {
+            "model": "Models/Species/PorkTapeworm",
+            "share": 0.6830000281333923
+        },
+        {
+            "model": "Models/Species/PorophoraspisCrenulata",
+            "share": 0.35100001096725466
+        },
+        {
+            "model": "Models/Species/PortugueseManOWar",
+            "share": 0.5199999809265137
+        },
+        {
+            "model": "Models/Species/Postosuchus",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/Praecambridium",
+            "share": 0.7739999890327454
+        },
+        {
+            "model": "Models/Species/PrasoporaSimulatrix",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/PredatoryMite",
+            "share": 0.5899999737739563
+        },
+        {
+            "model": "Models/Species/PresbyornisPervetus",
+            "share": 0.33500000834465029
+        },
+        {
+            "model": "Models/Species/PrimobuccoMcgrewi",
+            "share": 0.5109999775886536
+        },
+        {
+            "model": "Models/Species/Primocandelabrum",
+            "share": 0.6190000176429749
+        },
+        {
+            "model": "Models/Species/Prionosuchus",
+            "share": 0.25600001215934756
+        },
+        {
+            "model": "Models/Species/ProconsulAfricanus",
+            "share": 0.6589999794960022
+        },
+        {
+            "model": "Models/Species/Procynosuchus",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/ProdryasPersephone",
+            "share": 0.6600000262260437
+        },
+        {
+            "model": "Models/Species/Proganochelys",
+            "share": 0.46700000762939455
+        },
+        {
+            "model": "Models/Species/Prognathodon",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/Progonoblattina",
+            "share": 0.4309999942779541
+        },
+        {
+            "model": "Models/Species/PromissumPulchrum",
+            "share": 0.3160000145435333
+        },
+        {
+            "model": "Models/Species/Prosalirus",
+            "share": 0.5080000162124634
+        },
+        {
+            "model": "Models/Species/ProscorpiusOsborni",
+            "share": 0.4300000071525574
+        },
+        {
+            "model": "Models/Species/Protacarus",
+            "share": 0.5239999890327454
+        },
+        {
+            "model": "Models/Species/ProtasterinaFlexuosa",
+            "share": 0.3580000102519989
+        },
+        {
+            "model": "Models/Species/Protereisma",
+            "share": 0.4339999854564667
+        },
+        {
+            "model": "Models/Species/Proterogyrinus",
+            "share": 0.257999986410141
+        },
+        {
+            "model": "Models/Species/Proterosuchus",
+            "share": 0.23100000619888307
+        },
+        {
+            "model": "Models/Species/ProterovaginocerasIncognitum",
+            "share": 0.2529999911785126
+        },
+        {
+            "model": "Models/Species/ProtocerasCeler",
+            "share": 0.44699999690055849
+        },
+        {
+            "model": "Models/Species/Protoceratops",
+            "share": 0.3959999978542328
+        },
+        {
+            "model": "Models/Species/Protopharetra",
+            "share": 0.7929999828338623
+        },
+        {
+            "model": "Models/Species/Protorosaurus",
+            "share": 0.25
+        },
+        {
+            "model": "Models/Species/ProtospongiaFenestrata",
+            "share": 0.6489999890327454
+        },
+        {
+            "model": "Models/Species/ProtospongiaHicksi",
+            "share": 0.7839999794960022
+        },
+        {
+            "model": "Models/Species/ProtospongiaNovaki",
+            "share": 0.7059999704360962
+        },
+        {
+            "model": "Models/Species/ProtospongiaRhenana",
+            "share": 0.5860000252723694
+        },
+        {
+            "model": "Models/Species/Protostega",
+            "share": 0.36000001430511477
+        },
+        {
+            "model": "Models/Species/Protosuchus",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/Protungulatum",
+            "share": 0.2939999997615814
+        },
+        {
+            "model": "Models/Species/Psarolepis",
+            "share": 0.4129999876022339
+        },
+        {
+            "model": "Models/Species/Pseudopulex",
+            "share": 0.4480000138282776
+        },
+        {
+            "model": "Models/Species/Psittacosaurus",
+            "share": 0.3330000042915344
+        },
+        {
+            "model": "Models/Species/Pteranodon",
+            "share": 0.21899999678134919
+        },
+        {
+            "model": "Models/Species/Pteraspis",
+            "share": 0.29499998688697817
+        },
+        {
+            "model": "Models/Species/Pteridinium",
+            "share": 0.5580000281333923
+        },
+        {
+            "model": "Models/Species/Pterodactylus",
+            "share": 0.34200000762939455
+        },
+        {
+            "model": "Models/Species/Pterodaustro",
+            "share": 0.2630000114440918
+        },
+        {
+            "model": "Models/Species/PterygotusAnglicus",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/Pulmonoscorpius",
+            "share": 0.4189999997615814
+        },
+        {
+            "model": "Models/Species/Purgatorius",
+            "share": 0.33899998664855959
+        },
+        {
+            "model": "Models/Species/PurpleSeaUrchin",
+            "share": 0.7279999852180481
+        },
+        {
+            "model": "Models/Species/PurussaurusBrasiliensis",
+            "share": 0.3100000023841858
+        },
+        {
+            "model": "Models/Species/PyrotheriumRomeroi",
+            "share": 0.5139999985694885
+        },
+        {
+            "model": "Models/Species/QilinyuRostrata",
+            "share": 0.36500000953674319
+        },
+        {
+            "model": "Models/Species/Quetzalcoatlus",
+            "share": 0.31200000643730166
+        },
+        {
+            "model": "Models/Species/RafinesquinaAlternata",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Rangea",
+            "share": 0.6430000066757202
+        },
+        {
+            "model": "Models/Species/RaphusCucullatus",
+            "share": 0.5669999718666077
+        },
+        {
+            "model": "Models/Species/RatFlea",
+            "share": 0.5230000019073486
+        },
+        {
+            "model": "Models/Species/RedEyedTreeFrog",
+            "share": 0.7239999771118164
+        },
+        {
+            "model": "Models/Species/RedKingCrab",
+            "share": 0.42899999022483828
+        },
+        {
+            "model": "Models/Species/Redlichia",
+            "share": 0.5820000171661377
+        },
+        {
+            "model": "Models/Species/Repenomamus",
+            "share": 0.3490000069141388
+        },
+        {
+            "model": "Models/Species/Retiophyllia",
+            "share": 0.6179999709129334
+        },
+        {
+            "model": "Models/Species/Rhabdoderma",
+            "share": 0.4959999918937683
+        },
+        {
+            "model": "Models/Species/Rhamphorhynchus",
+            "share": 0.3140000104904175
+        },
+        {
+            "model": "Models/Species/RhamphosuchusCrassidens",
+            "share": 0.27799999713897707
+        },
+        {
+            "model": "Models/Species/Rhinconichthys",
+            "share": 0.43700000643730166
+        },
+        {
+            "model": "Models/Species/Rhizodus",
+            "share": 0.34299999475479128
+        },
+        {
+            "model": "Models/Species/Rhyniella",
+            "share": 0.3400000035762787
+        },
+        {
+            "model": "Models/Species/Rhyniognatha",
+            "share": 0.25099998712539675
+        },
+        {
+            "model": "Models/Species/Riojasaurus",
+            "share": 0.36000001430511477
+        },
+        {
+            "model": "Models/Species/RodhocetusKasranii",
+            "share": 0.3179999887943268
+        },
+        {
+            "model": "Models/Species/Rubidgea",
+            "share": 0.3930000066757202
+        },
+        {
+            "model": "Models/Species/Rugosodon",
+            "share": 0.3400000035762787
+        },
+        {
+            "model": "Models/Species/Sabellidites",
+            "share": 0.6859999895095825
+        },
+        {
+            "model": "Models/Species/SacabambaspisJanvieri",
+            "share": 0.33500000834465029
+        },
+        {
+            "model": "Models/Species/Sagenodus",
+            "share": 0.37400001287460329
+        },
+        {
+            "model": "Models/Species/SahelanthropusTchadensis",
+            "share": 0.5210000276565552
+        },
+        {
+            "model": "Models/Species/SalmoSalar",
+            "share": 0.39399999380111697
+        },
+        {
+            "model": "Models/Species/Saltasaurus",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/SamotheriumBoissieri",
+            "share": 0.5090000033378601
+        },
+        {
+            "model": "Models/Species/Sanajeh",
+            "share": 0.26100000739097597
+        },
+        {
+            "model": "Models/Species/Sanctacaris",
+            "share": 0.5109999775886536
+        },
+        {
+            "model": "Models/Species/SaniwaEnsidens",
+            "share": 0.2409999966621399
+        },
+        {
+            "model": "Models/Species/Sarcoprion",
+            "share": 0.35600000619888308
+        },
+        {
+            "model": "Models/Species/Sarcosuchus",
+            "share": 0.27900001406669619
+        },
+        {
+            "model": "Models/Species/SarkastodonMongoliensis",
+            "share": 0.4569999873638153
+        },
+        {
+            "model": "Models/Species/Saurichthys",
+            "share": 0.23399999737739564
+        },
+        {
+            "model": "Models/Species/Sauripterus",
+            "share": 0.35100001096725466
+        },
+        {
+            "model": "Models/Species/Saurosuchus",
+            "share": 0.3190000057220459
+        },
+        {
+            "model": "Models/Species/ScarletMacaw",
+            "share": 0.4390000104904175
+        },
+        {
+            "model": "Models/Species/Scelidosaurus",
+            "share": 0.2939999997615814
+        },
+        {
+            "model": "Models/Species/Schinderhannes",
+            "share": 0.3930000066757202
+        },
+        {
+            "model": "Models/Species/SchwagerinaCrassitectoria",
+            "share": 0.6119999885559082
+        },
+        {
+            "model": "Models/Species/SchwagerinaGuembeli",
+            "share": 0.5490000247955322
+        },
+        {
+            "model": "Models/Species/SchwagerinaHawkinsi",
+            "share": 0.5839999914169312
+        },
+        {
+            "model": "Models/Species/SchwagerinaHessensis",
+            "share": 0.5879999995231628
+        },
+        {
+            "model": "Models/Species/Scutosaurus",
+            "share": 0.5770000219345093
+        },
+        {
+            "model": "Models/Species/ScyphocrinitesElegans",
+            "share": 0.2770000100135803
+        },
+        {
+            "model": "Models/Species/Secodontosaurus",
+            "share": 0.335999995470047
+        },
+        {
+            "model": "Models/Species/Selenidium",
+            "share": 0.29499998688697817
+        },
+        {
+            "model": "Models/Species/SelenopeltisBuchii",
+            "share": 0.4749999940395355
+        },
+        {
+            "model": "Models/Species/Selkirkia",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/SevenSpotLadybird",
+            "share": 0.5040000081062317
+        },
+        {
+            "model": "Models/Species/Seymouria",
+            "share": 0.3569999933242798
+        },
+        {
+            "model": "Models/Species/Shantungosaurus",
+            "share": 0.3619999885559082
+        },
+        {
+            "model": "Models/Species/SharovipteryxWalk",
+            "share": 0.20000000298023225
+        },
+        {
+            "model": "Models/Species/ShenacanthusVermiformis",
+            "share": 0.3160000145435333
+        },
+        {
+            "model": "Models/Species/Shikamaia",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/ShonisaurusPopularis",
+            "share": 0.375
+        },
+        {
+            "model": "Models/Species/ShonisaurusSikanniensis",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Shunosaurus",
+            "share": 0.35100001096725466
+        },
+        {
+            "model": "Models/Species/ShuyuZhejiangensis",
+            "share": 0.44200000166893008
+        },
+        {
+            "model": "Models/Species/Sidneyia",
+            "share": 0.5249999761581421
+        },
+        {
+            "model": "Models/Species/Silesaurus",
+            "share": 0.23199999332427979
+        },
+        {
+            "model": "Models/Species/SilurolepisPlatydorsalis",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/SimbakubwaKutokaafrika",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/Simosuchus",
+            "share": 0.38100001215934756
+        },
+        {
+            "model": "Models/Species/Sinodelphys",
+            "share": 0.31700000166893008
+        },
+        {
+            "model": "Models/Species/Sinosauropteryx",
+            "share": 0.21699999272823335
+        },
+        {
+            "model": "Models/Species/Sinotubulites",
+            "share": 0.5370000004768372
+        },
+        {
+            "model": "Models/Species/Siphusauctum",
+            "share": 0.2720000147819519
+        },
+        {
+            "model": "Models/Species/SivapithecusIndicus",
+            "share": 0.6959999799728394
+        },
+        {
+            "model": "Models/Species/SivatheriumGiganteum",
+            "share": 0.6039999723434448
+        },
+        {
+            "model": "Models/Species/SlimoniaAcuminata",
+            "share": 0.36800000071525576
+        },
+        {
+            "model": "Models/Species/SmallGiantClam",
+            "share": 0.718999981880188
+        },
+        {
+            "model": "Models/Species/SmilodonGracilis",
+            "share": 0.5199999809265137
+        },
+        {
+            "model": "Models/Species/SmilodonPopulator",
+            "share": 0.5519999861717224
+        },
+        {
+            "model": "Models/Species/Smilosuchus",
+            "share": 0.27300000190734866
+        },
+        {
+            "model": "Models/Species/Smok",
+            "share": 0.3610000014305115
+        },
+        {
+            "model": "Models/Species/SmutsiaGigantea",
+            "share": 0.4020000100135803
+        },
+        {
+            "model": "Models/Species/Spartobranchus",
+            "share": 0.3199999928474426
+        },
+        {
+            "model": "Models/Species/Spathobatis",
+            "share": 0.3709999918937683
+        },
+        {
+            "model": "Models/Species/SpeckledRattlesnake",
+            "share": 0.1860000044107437
+        },
+        {
+            "model": "Models/Species/Sphenacodon",
+            "share": 0.3089999854564667
+        },
+        {
+            "model": "Models/Species/SpheniscusUrbinai",
+            "share": 0.45100000500679018
+        },
+        {
+            "model": "Models/Species/SpiderMite",
+            "share": 0.6140000224113464
+        },
+        {
+            "model": "Models/Species/Spinoaequalis",
+            "share": 0.28700000047683718
+        },
+        {
+            "model": "Models/Species/Spinosaurus",
+            "share": 0.4099999964237213
+        },
+        {
+            "model": "Models/Species/Spirometra",
+            "share": 0.7009999752044678
+        },
+        {
+            "model": "Models/Species/Spriggina",
+            "share": 0.46399998664855959
+        },
+        {
+            "model": "Models/Species/Squalicorax",
+            "share": 0.31299999356269839
+        },
+        {
+            "model": "Models/Species/SqualodonCalvertensis",
+            "share": 0.33799999952316286
+        },
+        {
+            "model": "Models/Species/StaghornCoral",
+            "share": 0.5709999799728394
+        },
+        {
+            "model": "Models/Species/Stanleycaris",
+            "share": 0.4180000126361847
+        },
+        {
+            "model": "Models/Species/Stegosaurus",
+            "share": 0.42100000381469729
+        },
+        {
+            "model": "Models/Species/Stenodictya",
+            "share": 0.3659999966621399
+        },
+        {
+            "model": "Models/Species/Stethacanthus",
+            "share": 0.4180000126361847
+        },
+        {
+            "model": "Models/Species/Streptelasma",
+            "share": 0.8500000238418579
+        },
+        {
+            "model": "Models/Species/StriatolamiaMacrota",
+            "share": 0.33899998664855959
+        },
+        {
+            "model": "Models/Species/StruthioCamelus",
+            "share": 0.37400001287460329
+        },
+        {
+            "model": "Models/Species/StupendemysGeographicus",
+            "share": 0.6449999809265137
+        },
+        {
+            "model": "Models/Species/Stylonurus",
+            "share": 0.36399999260902407
+        },
+        {
+            "model": "Models/Species/Styracosaurus",
+            "share": 0.46000000834465029
+        },
+        {
+            "model": "Models/Species/Suminia",
+            "share": 0.29899999499320986
+        },
+        {
+            "model": "Models/Species/Sunbittern",
+            "share": 0.6520000100135803
+        },
+        {
+            "model": "Models/Species/SunburstAnemone",
+            "share": 0.8040000200271606
+        },
+        {
+            "model": "Models/Species/SuperbLyrebird",
+            "share": 0.4480000138282776
+        },
+        {
+            "model": "Models/Species/Supersaurus",
+            "share": 0.23600000143051148
+        },
+        {
+            "model": "Models/Species/Swartpuntia",
+            "share": 0.5
+        },
+        {
+            "model": "Models/Species/Syllipsimopodi",
+            "share": 0.33399999141693118
+        },
+        {
+            "model": "Models/Species/SynchronousFirefly",
+            "share": 0.4620000123977661
+        },
+        {
+            "model": "Models/Species/SynthetocerasTricornatus",
+            "share": 0.5479999780654907
+        },
+        {
+            "model": "Models/Species/Sysciophlebia",
+            "share": 0.4320000112056732
+        },
+        {
+            "model": "Models/Species/TableCoral",
+            "share": 0.7440000176429749
+        },
+        {
+            "model": "Models/Species/TaeniolabisTaoensis",
+            "share": 0.4189999997615814
+        },
+        {
+            "model": "Models/Species/Takakkawia",
+            "share": 0.3880000114440918
+        },
+        {
+            "model": "Models/Species/Tanystropheus",
+            "share": 0.20499999821186067
+        },
+        {
+            "model": "Models/Species/Tapinocephalus",
+            "share": 0.5899999737739563
+        },
+        {
+            "model": "Models/Species/Tarbosaurus",
+            "share": 0.37299999594688418
+        },
+        {
+            "model": "Models/Species/TeleocerasMajor",
+            "share": 0.5360000133514404
+        },
+        {
+            "model": "Models/Species/Telonema",
+            "share": 0.37700000405311587
+        },
+        {
+            "model": "Models/Species/Temnodontosaurus",
+            "share": 0.3149999976158142
+        },
+        {
+            "model": "Models/Species/Terataspis",
+            "share": 0.6669999957084656
+        },
+        {
+            "model": "Models/Species/Terrestrisuchus",
+            "share": 0.1809999942779541
+        },
+        {
+            "model": "Models/Species/TetragraptusApproximatus",
+            "share": 0.2329999953508377
+        },
+        {
+            "model": "Models/Species/ThalassocnusNatans",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/Thalattoarchon",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Thecamonas",
+            "share": 0.3869999945163727
+        },
+        {
+            "model": "Models/Species/Thecosmilia",
+            "share": 0.5640000104904175
+        },
+        {
+            "model": "Models/Species/Thectardis",
+            "share": 0.6060000061988831
+        },
+        {
+            "model": "Models/Species/Therizinosaurus",
+            "share": 0.453000009059906
+        },
+        {
+            "model": "Models/Species/ThoatheriumMinusculum",
+            "share": 0.5730000138282776
+        },
+        {
+            "model": "Models/Species/Thoracopterus",
+            "share": 0.4830000102519989
+        },
+        {
+            "model": "Models/Species/ThreeToedSloth",
+            "share": 0.6190000176429749
+        },
+        {
+            "model": "Models/Species/Thrinaxodon",
+            "share": 0.3109999895095825
+        },
+        {
+            "model": "Models/Species/ThylacinusCynocephalus",
+            "share": 0.4000000059604645
+        },
+        {
+            "model": "Models/Species/ThylacoleoCarnifex",
+            "share": 0.46799999475479128
+        },
+        {
+            "model": "Models/Species/ThylacosmilusAtrox",
+            "share": 0.4690000116825104
+        },
+        {
+            "model": "Models/Species/Tianyulong",
+            "share": 0.3529999852180481
+        },
+        {
+            "model": "Models/Species/Tiktaalik",
+            "share": 0.3930000066757202
+        },
+        {
+            "model": "Models/Species/Titanichthys",
+            "share": 0.40799999237060549
+        },
+        {
+            "model": "Models/Species/TitanoboaCerrejonensis",
+            "share": 0.2619999945163727
+        },
+        {
+            "model": "Models/Species/Titanokorys",
+            "share": 0.5090000033378601
+        },
+        {
+            "model": "Models/Species/TitanomyrmaGigantea",
+            "share": 0.39500001072883608
+        },
+        {
+            "model": "Models/Species/TitanonarkeMolini",
+            "share": 0.5690000057220459
+        },
+        {
+            "model": "Models/Species/Titanophoneus",
+            "share": 0.3490000069141388
+        },
+        {
+            "model": "Models/Species/Tokummia",
+            "share": 0.3700000047683716
+        },
+        {
+            "model": "Models/Species/Torvosaurus",
+            "share": 0.38600000739097597
+        },
+        {
+            "model": "Models/Species/ToxodonPlatensis",
+            "share": 0.5849999785423279
+        },
+        {
+            "model": "Models/Species/ToxotesJaculatrix",
+            "share": 0.5809999704360962
+        },
+        {
+            "model": "Models/Species/TremaglaspisUnite",
+            "share": 0.4869999885559082
+        },
+        {
+            "model": "Models/Species/TremataspisMammillata",
+            "share": 0.40700000524520876
+        },
+        {
+            "model": "Models/Species/Triadobatrachus",
+            "share": 0.5640000104904175
+        },
+        {
+            "model": "Models/Species/Triamyxa",
+            "share": 0.628000020980835
+        },
+        {
+            "model": "Models/Species/TriarthrusEatoni",
+            "share": 0.4790000021457672
+        },
+        {
+            "model": "Models/Species/Tribrachidium",
+            "share": 0.8759999871253967
+        },
+        {
+            "model": "Models/Species/Triceratops",
+            "share": 0.47699999809265139
+        },
+        {
+            "model": "Models/Species/Trichomonas",
+            "share": 0.3700000047683716
+        },
+        {
+            "model": "Models/Species/TrichonymphaCampanula",
+            "share": 0.621999979019165
+        },
+        {
+            "model": "Models/Species/TrichonymphaCollaris",
+            "share": 0.4970000088214874
+        },
+        {
+            "model": "Models/Species/Trilophosaurus",
+            "share": 0.2590000033378601
+        },
+        {
+            "model": "Models/Species/TrimerusDelphinocephalus",
+            "share": 0.5580000281333923
+        },
+        {
+            "model": "Models/Species/TrinucleusFimbriatus",
+            "share": 0.527999997138977
+        },
+        {
+            "model": "Models/Species/TrinucleusSeticornis",
+            "share": 0.44600000977516177
+        },
+        {
+            "model": "Models/Species/Triticispongia",
+            "share": 0.6010000109672546
+        },
+        {
+            "model": "Models/Species/Tropeognathus",
+            "share": 0.2630000114440918
+        },
+        {
+            "model": "Models/Species/TropicalRatMite",
+            "share": 0.41499999165534975
+        },
+        {
+            "model": "Models/Species/Trucidocynodon",
+            "share": 0.3370000123977661
+        },
+        {
+            "model": "Models/Species/Trypanosome",
+            "share": 0.28200000524520876
+        },
+        {
+            "model": "Models/Species/Tshekardocoleus",
+            "share": 0.4399999976158142
+        },
+        {
+            "model": "Models/Species/Tulerpeton",
+            "share": 0.30300000309944155
+        },
+        {
+            "model": "Models/Species/Tullimonstrum",
+            "share": 0.27900001406669619
+        },
+        {
+            "model": "Models/Species/Tungsenia",
+            "share": 0.335999995470047
+        },
+        {
+            "model": "Models/Species/Turinia",
+            "share": 0.3959999978542328
+        },
+        {
+            "model": "Models/Species/TurtleLeech",
+            "share": 0.43299999833106997
+        },
+        {
+            "model": "Models/Species/TwoToedSloth",
+            "share": 0.6340000033378601
+        },
+        {
+            "model": "Models/Species/Tylosaurus",
+            "share": 0.2460000067949295
+        },
+        {
+            "model": "Models/Species/Typothorax",
+            "share": 0.38100001215934756
+        },
+        {
+            "model": "Models/Species/TyrannosaurusRex",
+            "share": 0.4230000078678131
+        },
+        {
+            "model": "Models/Species/TyrianMetaltail",
+            "share": 0.37299999594688418
+        },
+        {
+            "model": "Models/Species/Uintacrinus",
+            "share": 0.29100000858306887
+        },
+        {
+            "model": "Models/Species/UintatheriumAnceps",
+            "share": 0.46700000762939455
+        },
+        {
+            "model": "Models/Species/Uncus",
+            "share": 0.30399999022483828
+        },
+        {
+            "model": "Models/Species/Undina",
+            "share": 0.4449999928474426
+        },
+        {
+            "model": "Models/Species/UrsusMaritimus",
+            "share": 0.5649999976158142
+        },
+        {
+            "model": "Models/Species/UrtinotheriumIncisivum",
+            "share": 0.5109999775886536
+        },
+        {
+            "model": "Models/Species/Utahraptor",
+            "share": 0.32600000500679018
+        },
+        {
+            "model": "Models/Species/VampireBat",
+            "share": 0.43299999833106997
+        },
+        {
+            "model": "Models/Species/Varanops",
+            "share": 0.2639999985694885
+        },
+        {
+            "model": "Models/Species/VauxiaGracilenta",
+            "share": 0.4569999873638153
+        },
+        {
+            "model": "Models/Species/VauxiaPregracilenta",
+            "share": 0.5440000295639038
+        },
+        {
+            "model": "Models/Species/Vegavis",
+            "share": 0.4129999876022339
+        },
+        {
+            "model": "Models/Species/VeiledChameleon",
+            "share": 0.4519999921321869
+        },
+        {
+            "model": "Models/Species/Velociraptor",
+            "share": 0.27399998903274538
+        },
+        {
+            "model": "Models/Species/Vendia",
+            "share": 0.7110000252723694
+        },
+        {
+            "model": "Models/Species/Vendoconularia",
+            "share": 0.7710000276565552
+        },
+        {
+            "model": "Models/Species/Ventastega",
+            "share": 0.3109999895095825
+        },
+        {
+            "model": "Models/Species/Ventogyrus",
+            "share": 0.8289999961853027
+        },
+        {
+            "model": "Models/Species/Vetulicola",
+            "share": 0.3790000081062317
+        },
+        {
+            "model": "Models/Species/VillebrunasterThorali",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/VolaticotheriumWalk",
+            "share": 0.3619999885559082
+        },
+        {
+            "model": "Models/Species/VulcanopsJennyworthyae",
+            "share": 0.47699999809265139
+        },
+        {
+            "model": "Models/Species/Waagenophyllum",
+            "share": 0.8820000290870667
+        },
+        {
+            "model": "Models/Species/Waeringoscorpio",
+            "share": 0.4560000002384186
+        },
+        {
+            "model": "Models/Species/WakaleoVanderleueri",
+            "share": 0.43700000643730166
+        },
+        {
+            "model": "Models/Species/Walliserops",
+            "share": 0.4860000014305115
+        },
+        {
+            "model": "Models/Species/WanderingAlbatross",
+            "share": 0.2720000147819519
+        },
+        {
+            "model": "Models/Species/Waptia",
+            "share": 0.2630000114440918
+        },
+        {
+            "model": "Models/Species/WaterBear",
+            "share": 0.5400000214576721
+        },
+        {
+            "model": "Models/Species/Weinbergina",
+            "share": 0.4749999940395355
+        },
+        {
+            "model": "Models/Species/WesternRockLobster",
+            "share": 0.367000013589859
+        },
+        {
+            "model": "Models/Species/Westlothiana",
+            "share": 0.1899999976158142
+        },
+        {
+            "model": "Models/Species/Weygoldtina",
+            "share": 0.3160000145435333
+        },
+        {
+            "model": "Models/Species/Whiteia",
+            "share": 0.45899999141693118
+        },
+        {
+            "model": "Models/Species/WhitePelican",
+            "share": 0.3919999897480011
+        },
+        {
+            "model": "Models/Species/WhiteTailedDeer",
+            "share": 0.4309999942779541
+        },
+        {
+            "model": "Models/Species/WhitmaniaLeech",
+            "share": 0.49300000071525576
+        },
+        {
+            "model": "Models/Species/Wiwaxia",
+            "share": 0.6320000290870667
+        },
+        {
+            "model": "Models/Species/WoollyMammoth",
+            "share": 0.6230000257492065
+        },
+        {
+            "model": "Models/Species/Wyoteuthis",
+            "share": 0.4230000078678131
+        },
+        {
+            "model": "Models/Species/Xenacanthus",
+            "share": 0.296999990940094
+        },
+        {
+            "model": "Models/Species/XianglongWalk",
+            "share": 0.20900000631809236
+        },
+        {
+            "model": "Models/Species/Xianguangia",
+            "share": 0.671999990940094
+        },
+        {
+            "model": "Models/Species/Xiphactinus",
+            "share": 0.37599998712539675
+        },
+        {
+            "model": "Models/Species/XiushanosteusMirabilis",
+            "share": 0.4020000100135803
+        },
+        {
+            "model": "Models/Species/Yilingia",
+            "share": 0.30000001192092898
+        },
+        {
+            "model": "Models/Species/YiQiWalk",
+            "share": 0.3779999911785126
+        },
+        {
+            "model": "Models/Species/Yongdongaspis",
+            "share": 0.4659999907016754
+        },
+        {
+            "model": "Models/Species/Yorgia",
+            "share": 0.8989999890327454
+        },
+        {
+            "model": "Models/Species/Yunnanoascus",
+            "share": 0.6660000085830689
+        },
+        {
+            "model": "Models/Species/Yunnanozoon",
+            "share": 0.4390000104904175
+        },
+        {
+            "model": "Models/Species/Yutyrannus",
+            "share": 0.35100001096725466
+        },
+        {
+            "model": "Models/Species/Zalambdalestes",
+            "share": 0.2669999897480011
+        },
+        {
+            "model": "Models/Species/Zhongjianichthys",
+            "share": 0.21699999272823335
+        }
+    ]
+}
