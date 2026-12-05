@@ -10,8 +10,9 @@ namespace NaturalHistory.UI
 {
     // Civilization-style turn flow for the human player's animals. Each turn the camera is brought
     // to each of your groups that still awaits orders in turn: one with actions left (ColonyGroup
-    // .ActionsLeft) and somewhere to go, something to attack or the chance to reproduce, that isn't
-    // new this turn (JustBorn) and hasn't been told to skip the turn. Once a group has used its
+    // .ActionsLeft) that isn't new this turn (JustBorn), stationed, on its way or told to skip the
+    // turn. Even one with nowhere to go, nothing to attack and no room for young comes up: it can
+    // still evolve or be culled. Once a group has used its
     // actions the next one is picked; one that still has some after a move stays picked.
     // While any await orders the turn button (beside the selected animal's orders) reads
     // "Next animal (n)" and moves on to the next; when none do it reads "Next Turn" and ends the turn. Shift+click or Shift+Enter ends the turn regardless.
@@ -26,7 +27,6 @@ namespace NaturalHistory.UI
         private readonly Button endTurnButton;
         private readonly HashSet<ColonyGroup> skipped = new();
         private readonly List<ColonyGroup> pending = new();
-        private readonly Dictionary<ColonyGroup, (int turn, int actions, HexCell cell, bool can)> hasOrders = new();
 
         private ColonyGroup focus;        // the group the cycle (or the player) last picked
         private bool focusWasPending, focusMoved; // it awaited orders / has set out since it was picked
@@ -50,25 +50,7 @@ namespace NaturalHistory.UI
         {
             if (g == null || g.Cell == null || g.Owner == null || !g.Owner.IsHuman) return false;
             if (g.JustBorn || !g.CanAttack || g.ActionsLeft <= 0 || skipped.Contains(g) || MoveOrders.Has(g)) return false; // under orders: on its way
-            if (g.Stationed) return false; // staying put until given an order
-            return HasOrders(g);
-        }
-
-        // Somewhere to move, something to attack or a free tile for its young (MoveRange, cached
-        // until its tile or actions change)
-        private bool HasOrders(ColonyGroup g)
-        {
-            if (hasOrders.TryGetValue(g, out var c) && c.turn == Turn && c.actions == g.ActionsLeft && c.cell == g.Cell) return c.can;
-            var range = MoveRange.For(g, Colonies);
-            bool can = range.Destinations.Count > 0 || range.AttackFrom.Count > 0;
-            if (!can && EvolutionManager.Instance != null)
-            {
-                var copy = EvolutionManager.Instance.CopyOf(g);
-                can = copy != null && EvolutionManager.Instance.TurnsUntilReproduce(copy) == 0 && EvolutionManager.Instance.ReproduceCell(copy) != null
-                      && EvolutionManager.Instance.CanAffordReproduce(copy);
-            }
-            hasOrders[g] = (Turn, g.ActionsLeft, g.Cell, can);
-            return can;
+            return !g.Stationed; // staying put until given an order
         }
 
         // The group sits this turn out
@@ -123,13 +105,11 @@ namespace NaturalHistory.UI
                 .OrderByDescending(Diets.Starving)                       // the hungry first: they lose HP each turn (Diets)
                 .ThenByDescending(g => UnderView.InLayer(g, UnderView.Layer))); // then those in the layer shown, so the view doesn't jump (a seabed start stays on the seabed)
             skipped.RemoveWhere(g => g == null);
-            foreach (var dead in hasOrders.Keys.Where(g => g == null).ToList()) hasOrders.Remove(dead);
         }
 
         private void OnTurnBegin(int turn)
         {
             skipped.Clear();
-            hasOrders.Clear();
             focus = null;
             advanceAt = Time.unscaledTime + AdvanceDelay; // the first group of the new turn
             refreshAt = 0f;
