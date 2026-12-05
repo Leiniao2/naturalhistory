@@ -220,7 +220,8 @@ Shader "NaturalHistory/MapFeature"
                     n = normalize(dn.x * t + dn.y * b + dn.z * n);
                 }
                 half3 albedo = i.color.rgb * _Color.rgb;
-                if (i.band.y > 0.5) albedo *= BandColor(i.band);
+                if (i.band.y > 2.5) RockDetail(i.positionWS, i.band.x, n, albedo); // mountain rock (MapFeatureFlap)
+                else if (i.band.y > 0.5) albedo *= BandColor(i.band);
                 albedo *= FurShade(i.furPos, i.furNormal, i.color.a);
                 albedo *= LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
 

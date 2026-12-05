@@ -136,6 +136,19 @@ namespace NaturalHistory.Evolution
         public static IReadOnlyCollection<string> KeySpecies { get { FindKeys(); return keys.Keys; } }
         public static bool IsKeySpecies(string id) { FindKeys(); return id != null && keys.ContainsKey(id); }
 
+        // The roots of the tree: the species nothing evolves into (the three earliest protists),
+        // which like the key species can always be brought back, whatever period the game began in
+        private static HashSet<string> roots;
+        public static bool IsRoot(string id)
+        {
+            if (roots == null)
+            {
+                var to = new HashSet<string>(Links.Select(l => l.to));
+                roots = new HashSet<string>(Links.Select(l => l.from).Where(f => !to.Contains(f)));
+            }
+            return id != null && roots.Contains(id);
+        }
+
         // The name of the major group a key species starts ("Class Mammalia"), or null
         public static string KeyClade(string id) { FindKeys(); return id != null && keys.TryGetValue(id, out var i) ? Clades[i].name : null; }
 

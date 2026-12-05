@@ -480,7 +480,7 @@ namespace NaturalHistory.World
         // on across the shared edge, other neighbours get a foot that sinks into the ground. Rock
         // colour comes from the land around (red sandstone near deserts, blue-grey near ice,
         // grey/brown elsewhere) and snow from latitude; both ease to the pair's shared value at each
-        // edge. Pines only where the land around is green and conifers exist.
+        // edge. Trees only where the land around is green and the period has upland trees.
         private Mesh CreateMountainFor(HexCell cell, int row, System.Random rng, GeologicalAge age)
         {
             var (_, _, _, green) = Surroundings(cell);
@@ -494,8 +494,11 @@ namespace NaturalHistory.World
                 EdgeRock = new Color[6],
                 Snow     = MountainSnow(cell),
                 EdgeSnow = new float[6],
-                Green    = !icy && green >= 2 && age >= GeologicalAge.Carboniferous, // first conifers
+                Green    = !icy && green >= 2 && age >= GeologicalAge.Carboniferous, // plants up the foot
                 Lush     = MountainLush(cell, age),
+                // trees up the mountains (MapFeatureMeshes.MountainTree): conifers spread to the
+                // uplands in the Permian (the Carboniferous forests were lowland swamp)
+                Period   = age,
                 Table    = cell.Feature == TerrainFeature.Mesa,
                 TableTop = cell.Feature == TerrainFeature.Mesa ? MesaTop(cell) : 0f,
                 GroundAt = p => LocalGround(cell, p),
@@ -574,7 +577,8 @@ namespace NaturalHistory.World
         // forests (Devonian on): tropical ranges green almost to the snow
         private float MountainLush(HexCell cell, GeologicalAge age)
         {
-            if (age < GeologicalAge.Devonian || cell.Terrain.kind == TerrainKind.IceSheet) return 0f;
+            // forest up the slopes only once trees took to the uplands (Permian conifers)
+            if (age < GeologicalAge.Permian || cell.Terrain.kind == TerrainKind.IceSheet) return 0f;
             return Mathf.InverseLerp(0.4f, 0.62f, MountainTemperature(cell)) * Mathf.InverseLerp(0.3f, 0.6f, cell.Moisture);
         }
 

@@ -403,11 +403,12 @@ namespace NaturalHistory.Evolution
         //
         // The human player can bring a species back (Reappear) when they have none of it now, its
         // period has begun, and either they once had it, or it is one of the tree's key species
-        // (EvolutionData.KeySpecies: the first of each major group, about fifteen), so a branch the
+        // (EvolutionData.KeySpecies: the first of each major group, about fifteen) or one of the
+        // tree's three roots (EvolutionData.IsRoot), so a branch the
         // game has moved past isn't closed to them for good. It comes back as one group on or near one
         // of their habitat centers, with its own period's numbers (weaker than later animals). A
         // species once had costs the sum of its combat stats (attack + defense + HP + moves, as they
-        // stand in its period: CombatStats); a key species never had costs ReappearBase EP and
+        // stand in its period: CombatStats); a key species or root never had costs ReappearBase EP and
         // ReappearPerBranch more for each species that comes straight from it, in the period's EP (EpCosts).
 
         public const int ReappearBase = 24, ReappearPerBranch = 4; // EP in the Ediacaran
@@ -439,10 +440,10 @@ namespace NaturalHistory.Evolution
             return EpCosts.Of(ReappearBase + ReappearPerBranch * EvolutionData.From(speciesId).Count());
         }
 
-        // None of it now, its period has come, and once had or a (playable) key species
+        // None of it now, its period has come, and once had or a (playable) key species or root of the tree
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
-            && (EverOwned(speciesId) || (EvolutionData.IsKeySpecies(speciesId) && def.playable && SpeciesColonies.CanTravel(def)));
+            && (EverOwned(speciesId) || ((EvolutionData.IsKeySpecies(speciesId) || EvolutionData.IsRoot(speciesId)) && def.playable && SpeciesColonies.CanTravel(def)));
 
         // Where it would come back: on one of the human's habitat centers, whatever its habitat and
         // food (the center keeps it: ColonyGroup.CanSettleOnCenter), as long as it can be there at all

@@ -305,3 +305,56 @@ float3 BandColor(float2 band)
              + BandPick(k - 1, band.y) * prev;
     return lerp(c, BandMean(band.y), saturate((w - 0.35) / 0.5));
 }
+
+// Mountain rock up close (World/MapFeatureMeshes.CreateMassif: uv2.y = 3, uv2.x = how bare the
+// rock is, 0 under snow, forest or grass). The massif's colours and normals are per vertex, so on
+// their own they blur into soft gradients when the camera comes near; this adds what lies between
+// the vertices: grain and chips in the colour, and small cracks and knobs bent into the normal
+// (a world-space bump, so neighbouring tiles agree). Each octave fades out as it gets finer than
+// a few pixels, so far away nothing sparkles or crawls.
+float RockHash(float3 p)
+{
+    p = frac(p * 0.3183099 + 0.1) * 17.0;
+    return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+
+float RockNoise(float3 x) // value noise, 0..1
+{
+    float3 i = floor(x), f = frac(x);
+    f = f * f * (3.0 - 2.0 * f);
+    return lerp(lerp(lerp(RockHash(i),                    RockHash(i + float3(1, 0, 0)), f.x),
+                     lerp(RockHash(i + float3(0, 1, 0)), RockHash(i + float3(1, 1, 0)), f.x), f.y),
+                lerp(lerp(RockHash(i + float3(0, 0, 1)), RockHash(i + float3(1, 0, 1)), f.x),
+                     lerp(RockHash(i + float3(0, 1, 1)), RockHash(i + float3(1, 1, 1)), f.x), f.y), f.z);
+}
+
+// Ridged: sharp cracks where the noise crosses its middle
+float RockRidge(float3 x) { return 1.0 - abs(2.0 * RockNoise(x) - 1.0); }
+
+void RockDetail(float3 positionWS, float bare, inout float3 n, inout half3 albedo)
+{
+    // stretched along the vertical a little, so the cracks run with the slope like joints in rock
+    const float3 scale = float3(1.0, 1.6, 1.0);
+    float3 bump = 0;
+    float  grain = 0, shown = 0;
+    float  freq = 22.0, amp = 0.006; // world units (a tile is about 1)
+    [unroll] for (int o = 0; o < 3; o++)
+    {
+        float3 p    = positionWS * scale * freq + o * 17.0;
+        float  fade = saturate((0.6 - length(fwidth(p))) / 0.4); // gone below ~2 pixels a cycle
+        if (fade > 0.001)
+        {
+            float h  = RockRidge(p);
+            float e  = 0.2;
+            float3 g = float3(RockRidge(p + float3(e, 0, 0)), RockRidge(p + float3(0, e, 0)), RockRidge(p + float3(0, 0, e))) - h;
+            bump  += g / e * scale * freq * amp * fade;
+            grain += (h - 0.5) * fade * (o == 2 ? 1.4 : 1.0);
+            shown  = max(shown, fade);
+        }
+        freq *= 2.3; amp *= 0.45;
+    }
+    float k = lerp(0.3, 1.0, bare); // snow and forest get a softer version
+    bump -= n * dot(bump, n);       // only along the surface
+    n = normalize(n - bump * k);
+    albedo *= clamp(1.0 + 0.3 * grain * k * shown, 0.7, 1.2);
+}
