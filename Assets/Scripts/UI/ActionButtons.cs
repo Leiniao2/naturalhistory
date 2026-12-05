@@ -8,15 +8,15 @@ using UnityEngine.UIElements;
 namespace NaturalHistory.UI
 {
     // The selected animal's special actions (World/AnimalActions) on the unit panel: one button each,
-    // in a row of their own between the two rows of usual actions, laid out like them (the
-    // unit-actions class: same width, left-aligned), with gold lettering. A greyed-out button counts down
+    // in the row of the less used actions, ahead of them and like them (same width), with gold
+    // lettering. A greyed-out button counts down
     // the turns until it is ready again; hovering one says what it does, or why it can't be used now.
     // An action aimed at a foe marks the tiles it can be aimed at; clicking one of them uses it there.
     public class ActionButtons
     {
         private static readonly Color Gold = new(0.98f, 0.82f, 0.45f);
 
-        private readonly VisualElement root, row;
+        private readonly VisualElement root, row, before;
         private readonly Label tip;
         private readonly Func<ColonyGroup> group;
         private readonly Action<string> message;
@@ -24,17 +24,14 @@ namespace NaturalHistory.UI
         private ColonyGroup shownFor;
         private int shownCount = -1;
 
-        // root: the HUD; before: the row of the unit panel's buttons, which this row goes above
+        // root: the HUD; before: the unit panel's button the actions go ahead of, in its row
         public ActionButtons(VisualElement root, VisualElement before, Func<ColonyGroup> group, Action<string> message)
         {
             this.root = root;
             this.group = group;
             this.message = message;
-            row = new VisualElement { name = "unit-special-actions" };
-            row.AddToClassList("unit-actions");
-            row.AddToClassList("unit-actions-minor"); // the row gap
-            row.style.flexWrap = Wrap.Wrap;
-            if (before?.parent != null) before.parent.Insert(before.parent.IndexOf(before), row);
+            this.before = before;
+            row = before?.parent;
             tip = new Label { pickingMode = PickingMode.Ignore };
             tip.AddToClassList("zoology-tip");
             tip.AddToClassList("hidden");
@@ -47,7 +44,6 @@ namespace NaturalHistory.UI
             var g = group();
             var actions = g != null && g.Owner != null && g.Owner.IsHuman ? AnimalActions.Of(g) : new List<ActionDefinition>();
             if (g != shownFor || actions.Count != shownCount) Rebuild(g, actions);
-            row.style.display = buttons.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var (button, a) in buttons)
             {
                 int wait = AnimalActions.CooldownLeft(g, a);
@@ -60,7 +56,7 @@ namespace NaturalHistory.UI
 
         private void Rebuild(ColonyGroup g, List<ActionDefinition> actions)
         {
-            row.Clear();
+            foreach (var (old, _) in buttons) old.RemoveFromHierarchy();
             buttons.Clear();
             shownFor = g;
             shownCount = actions.Count;
@@ -70,7 +66,7 @@ namespace NaturalHistory.UI
                 var button = new Button(() => Click(action)) { name = "unit-action-" + a.id };
                 button.AddToClassList("unit-button");
                 button.style.color = Gold;
-                row.Add(button);
+                row?.Insert(row.IndexOf(before), button);
                 buttons.Add((button, a));
             }
         }

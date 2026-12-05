@@ -138,7 +138,7 @@ namespace NaturalHistory.UI
             sinkButton = ShiftButton("unit-sink", () => Copy?.group?.LayerBelow);
             skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), riseButton);
             skipButton.parent.Insert(skipButton.parent.IndexOf(skipButton), sinkButton);
-            actionButtons = new ActionButtons(root, skipButton.parent, () => Copy?.group, m => Message?.Invoke(m));
+            actionButtons = new ActionButtons(root, riseButton, () => Copy?.group, m => Message?.Invoke(m));
 
             // Cull: the group is done away with, for the EP reproducing it would cost (after a yes)
             cullButton = new Button(AskCull) { name = "unit-cull" };
