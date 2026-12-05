@@ -74,15 +74,15 @@ namespace NaturalHistory.Progression
 
         private static readonly Dictionary<string, Kind> Kinds = new()
         {
-            ["move"]       = new("Move {0} tiles",                                   "Tiles moved",            "live",      Moves),
+            ["move"]       = new("Move {0} tiles",                                   "Tiles moved",            "defend",    Moves),
             ["move_land"]  = new("Move {0} tiles on land",                           "Tiles moved on land",    "move",      d => Moves(d) && OnLand(d)),
             ["move_water"] = new("Move {0} tiles in water",                          "Tiles moved in water",   "move",      d => Moves(d) && InWater(d)),
             ["move_rough"] = new("Climb onto a hill or mountain {0} times",          "Hill and mountain tiles", "move_land", d => Moves(d) && Lives(d, "Hill", "Mountain")),
             ["shore"]      = new("Cross between water and land {0} times",           "Shore crossings",        "move",      d => Moves(d) && OnLand(d) && InWater(d)),
-            ["explore"]    = new("Go to {0} different tiles",                        "Tiles visited",          "live",      Moves),
+            ["explore"]    = new("Go to {0} different tiles",                        "Tiles visited",          "defend",    Moves),
             ["attack"]     = new("Attack {0} times",                                 "Attacks"),
             ["kill"]       = new("Wipe out {0} groups",                              "Groups wiped out",       "attack"),
-            ["eat"]        = new("Eat {0} prey",                                     "Prey eaten",             "fed",       Hunts),
+            ["eat"]        = new("Eat {0} prey",                                     "Prey eaten",             "hunger",    Hunts),
             ["defend"]     = new("Live through {0} attacks",                         "Attacks lived through"),
             ["escape"]     = new("Get away from an attacker {0} times",              "Escapes",                "defend",    Moves),
             ["subdue"]     = new("Poison, stun or hold a foe {0} times",             "Foes subdued",           "attack"),
@@ -95,12 +95,12 @@ namespace NaturalHistory.Progression
             ["rest"]       = new("Rest {0} turns",                                   "Turns rested"),
             ["together"]   = new("Spend {0} turns next to another of your groups",   "Turns side by side"),
             ["home"]       = new("Spend {0} turns in your territory",                "Turns at home"),
-            ["away"]       = new("Spend {0} turns outside your territory",           "Turns away",             "live",      Moves),
-            ["water"]      = new("Spend {0} turns in water",                         "Turns in water",         "live",      InWater),
+            ["away"]       = new("Spend {0} turns outside your territory",           "Turns away",             "defend",    Moves),
+            ["water"]      = new("Spend {0} turns in water",                         "Turns in water",         "hurt",      InWater),
             ["fresh"]      = new("Spend {0} turns in fresh water, a wetland or a river", "Turns in fresh water", "water", d => Lives(d, "FreshWater", "Wetland")),
-            ["land"]       = new("Spend {0} turns on land",                          "Turns on land",          "live",      OnLand),
-            ["cold"]       = new("Spend {0} turns on tundra, ice or mountains",      "Turns in the cold",      "live",      d => Lives(d, "Tundra", "IceSheet", "Mountain")),
-            ["dry"]        = new("Spend {0} turns in desert, barrens or steppe",     "Turns in dry country",   "live",      d => Lives(d, "Desert", "Barren", "Steppe")),
+            ["land"]       = new("Spend {0} turns on land",                          "Turns on land",          "hurt",      OnLand),
+            ["cold"]       = new("Spend {0} turns on tundra, ice or mountains",      "Turns in the cold",      "hurt",      d => Lives(d, "Tundra", "IceSheet", "Mountain")),
+            ["dry"]        = new("Spend {0} turns in desert, barrens or steppe",     "Turns in dry country",   "hurt",      d => Lives(d, "Desert", "Barren", "Steppe")),
             ["plains"]     = new("Spend {0} turns on open plains, steppe or savanna", "Turns on open plains",  "land",      d => Lives(d, "Plain", "Steppe", "Savanna", "FernPrairie")),
             ["forest"]     = new("Spend {0} turns in forest or swamp",               "Turns in forest",        "land",      d => Lives(d, "Plain", "Hill", "Rainforest", "CoalSwamp", "Wetland")),
             ["reproduce"]  = new("Reproduce {0} times",                              "Births"),
@@ -381,7 +381,7 @@ namespace NaturalHistory.Progression
             {
                 if (def == null || PossibleWith(kind, def, node.task.what))
                     return (kind, kind == "item" ? 1 : Discounted(node.task.count, def, player));
-                kind = Known(node.task.or) ? node.task.or : "live";
+                kind = Known(node.task.or) ? node.task.or : "defend";
             }
             for (int i = 0; i < 6 && def != null; i++)
             {

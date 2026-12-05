@@ -10973,8 +10973,8 @@
    "v": "隠れる"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "新しいクチクラが固まるまで身を隠す。"
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "古いクチクラや皮膚を、ときには丸ごと一枚で脱ぎ捨て、新しいものが固まるまで身を隠す（節足動物、ヘビ、トカゲ）。"
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -32787,6 +32787,86 @@
   {
    "k": "Eosauropterygia",
    "v": "始鰭竜類"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0}は獲得できない：{1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "体のつくりに合わない"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "水中で暮らす必要がある"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "海で暮らす必要がある"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "淡水か湿地で暮らす必要がある"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "陸で暮らす必要がある"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "動き回る必要がある"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "固着性の動物のみ"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "泳ぐ必要がある"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "歩く必要がある"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "飛ぶ必要がある"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "狩りをする必要がある"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "植物を食べる必要がある"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "濾過食である必要がある"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "デトリタスか死肉を食べる必要がある"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "穴を掘る必要がある"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "大きい必要がある（50cm以上）"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "小さい必要がある（5cm以下）"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "寒冷地で暮らす必要がある"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "乾燥地で暮らす必要がある"
   }
  ]
 }

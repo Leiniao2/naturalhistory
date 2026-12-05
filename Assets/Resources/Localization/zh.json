@@ -11089,8 +11089,8 @@
    "v": "躲藏"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "在新表皮变硬前躲藏起来。"
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "蜕去旧的表皮或皮肤，有时整张蜕下，并在新的一层变硬前躲藏起来（节肢动物、蛇、蜥蜴）。"
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -34807,6 +34807,86 @@
   {
    "k": "Eosauropterygia",
    "v": "始鳍龙类"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0}无法获得：{1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "不符合它的身体构造"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "需生活在水中"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "需生活在海中"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "需生活在淡水或湿地"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "需生活在陆地"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "需能四处移动"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "仅限固着生活的动物"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "需会游泳"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "需会行走"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "需会飞行"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "需会捕猎"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "需以植物为食"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "需滤食"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "需以碎屑或腐肉为食"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "需会掘穴"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "需体型较大（50厘米以上）"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "需体型较小（5厘米以下）"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "需生活在寒冷地区"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "需生活在干旱地区"
   }
  ]
 }

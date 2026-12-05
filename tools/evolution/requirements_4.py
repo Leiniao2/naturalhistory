@@ -36,7 +36,7 @@ REVIEWED = {
     "amphibamus_grandiceps>triadobatrachus_massinoti": (["aquatic_larvae", "throat_pumping"], ["land_excursions"], ["metamorphosis_hormones"], []),
     "triadobatrachus_massinoti>cane_toad": (["toxic_skin", "metamorphosis_hormones"], ["synchronised_spawning"], ["warning_colours"], []),
     # --- Squamates: the first snakes ---
-    "mosasaurus_hoffmannii>najash_rionegrina": (["keratin_scales", "venom_glands"], ["burrowing_escape"], [], ["skin_shedding"]),
+    "mosasaurus_hoffmannii>najash_rionegrina": (["keratin_scales", "venom_glands"], ["burrowing_escape"], [], ["moulting_behaviour"]),
     "najash_rionegrina>titanoboa_cerrejonensis": (["keratin_scales", "secondary_palate"], ["ambush_hunting"], [], ["basking"]),
     # --- Dinosaurs: the first ornithischian ---
     "eoraptor_lunensis>lesothosaurus_diagnosticus": (["upright_stance", "gastroliths"], ["plant_feeding"], ["beak"], ["herding"]),

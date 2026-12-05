@@ -379,7 +379,6 @@ EFFECTS = {
     "antenna_grooming": {"poisonResist": 0.1},
     "scratching": {"poisonResist": 0.1},
     "skin_rubbing": {"poisonResist": 0.1},
-    "skin_shedding": {"heal": 0.05},
     "mud_wallowing": {"disasterResist": 0.1, "poisonResist": 0.1},
     "wound_licking": {"heal": 0.1},
     "panting": {"disasterResist": 0.15},

@@ -10973,8 +10973,8 @@
    "v": "Esconder-se"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "Esconder-se enquanto uma nova cutícula endurece."
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "Largar a cutícula ou a pele velha, às vezes numa peça só, e esconder-se enquanto a nova endurece (artrópodes, cobras, lagartos)."
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -29999,6 +29999,86 @@
   {
    "k": "Eureptilia",
    "v": "Eurrépteis"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0} não pode adquiri-lo: {1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "Não condiz com seu plano corporal"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "Precisa viver na água"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "Precisa viver no mar"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "Precisa viver em água doce ou pântanos"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "Precisa viver em terra"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "Precisa se deslocar"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "Só para animais fixos"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "Precisa nadar"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "Precisa andar"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "Precisa voar"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "Precisa caçar"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "Precisa comer plantas"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "Precisa filtrar o alimento"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "Precisa comer detritos ou carniça"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "Precisa cavar"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "Precisa ser grande (50 cm ou mais)"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "Precisa ser pequeno (5 cm ou menos)"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "Precisa viver no frio"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "Precisa viver em terras secas"
   }
  ]
 }

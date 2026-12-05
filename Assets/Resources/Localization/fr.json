@@ -10973,8 +10973,8 @@
    "v": "Dissimulation"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "Se cacher pendant qu'une nouvelle cuticule durcit."
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "Se débarrasser de l'ancienne cuticule ou de la vieille peau, parfois d'un seul tenant, et se cacher pendant que la nouvelle durcit (arthropodes, serpents, lézards)."
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -30447,6 +30447,86 @@
   {
    "k": "Sauria",
    "v": "Sauriens"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0} ne peut pas l'acquérir : {1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "Ne correspond pas à son plan d'organisation"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "Doit vivre dans l'eau"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "Doit vivre en mer"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "Doit vivre en eau douce ou en zone humide"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "Doit vivre sur terre"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "Doit se déplacer"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "Seulement pour les animaux fixés"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "Doit nager"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "Doit marcher"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "Doit voler"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "Doit chasser"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "Doit manger des plantes"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "Doit filtrer sa nourriture"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "Doit manger des détritus ou des charognes"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "Doit creuser"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "Doit être grand (50 cm ou plus)"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "Doit être petit (5 cm ou moins)"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "Doit vivre dans le froid"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "Doit vivre en pays sec"
   }
  ]
 }

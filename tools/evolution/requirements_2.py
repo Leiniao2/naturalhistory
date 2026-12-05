@@ -112,7 +112,7 @@ REVIEWED = {
     # --- Turtles, squamates, archosauromorphs ---
     "coelurosauravus_jaekeli>proganochelys_quenstedti": (["osteoderms", "hindgut_fermentation"], ["withdrawal"], ["beak"], []),
     "proganochelys_quenstedti>archelon_ischyros": (["salt_glands", "beak"], ["natal_homing"], ["hard_eggshell"], []),
-    "coelurosauravus_jaekeli>megachirella_wachtleri": (["keratin_scales", "chromatophores"], ["skin_shedding"], [], ["autotomy"]),
+    "coelurosauravus_jaekeli>megachirella_wachtleri": (["keratin_scales", "chromatophores"], ["moulting_behaviour"], [], ["autotomy"]),
     "titanoboa_cerrejonensis>gigantophis_garstini": (["keratin_scales", "raised_metabolism"], ["ambush_hunting"], [], []),
     "coelurosauravus_jaekeli>longisquama_insignis": (["protofeathers", "keratin_scales"], ["display_postures"], ["gliding"], []),
     "longisquama_insignis>sharovipteryx_mirabilis": (["keratin_scales", "rib_breathing", "gliding"], [], [], []),

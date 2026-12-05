@@ -10973,8 +10973,8 @@
    "v": "Ocultación"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "Esconderse mientras se endurece una nueva cutícula."
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "Desprenderse de la cutícula o la piel vieja, a veces de una sola pieza, y esconderse mientras se endurece la nueva (artrópodos, serpientes, lagartos)."
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -30351,6 +30351,86 @@
   {
    "k": "Eureptilia",
    "v": "Eurreptiles"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0} no puede adquirirlo: {1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "No encaja con su plan corporal"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "Debe vivir en el agua"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "Debe vivir en el mar"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "Debe vivir en agua dulce o humedales"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "Debe vivir en tierra"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "Debe desplazarse"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "Solo para animales fijos"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "Debe nadar"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "Debe caminar"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "Debe volar"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "Debe cazar"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "Debe comer plantas"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "Debe filtrar su alimento"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "Debe comer detritos o carroña"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "Debe excavar"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "Debe ser grande (50 cm o más)"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "Debe ser pequeño (5 cm o menos)"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "Debe vivir en el frío"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "Debe vivir en tierras secas"
   }
  ]
 }

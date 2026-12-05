@@ -32,7 +32,7 @@ CURATED = [
  # --- Reptiles ---
  ("hylonomus_lyelli","american_alligator",["osteoderms","secondary_palate","four_chambered_heart"],["ambush_hunting","egg_guarding"],["temperature_sex"],[],"Crocodilians are archosaurs, closer to birds than to lizards."),
  ("hylonomus_lyelli","green_iguana",["uric_acid","salt_glands"],["basking","plant_feeding"],["hindgut_fermentation"],["autotomy"],"Lizards; iguanas ferment leaves in their gut."),
- ("hylonomus_lyelli","crotalus_mitchellii",["venom_glands","keratin_scales"],["ambush_hunting","skin_shedding"],[],["threat_display"],"Pit vipers sense heat and inject venom."),
+ ("hylonomus_lyelli","crotalus_mitchellii",["venom_glands","keratin_scales"],["ambush_hunting","moulting_behaviour"],[],["threat_display"],"Pit vipers sense heat and inject venom."),
  ("hylonomus_lyelli","green_sea_turtle",["salt_glands","rib_breathing"],["natal_homing","ocean_migration"],["beak","hard_eggshell"],[],"Turtles traded teeth for a beak; sea turtles return to the beach where they hatched."),
  ("hylonomus_lyelli","brachiosaurus",["upright_stance","air_sacs","raised_metabolism"],["herding","nesting"],["gastroliths","hollow_bones"],[],"Dinosaurs stood upright; air sacs let sauropods grow enormous."),
  ("brachiosaurus","triceratops_horridus",["horns","dental_batteries"],["herding","head_butting"],["beak"],[],"Ceratopsians sliced plants with batteries of teeth behind a beak."),

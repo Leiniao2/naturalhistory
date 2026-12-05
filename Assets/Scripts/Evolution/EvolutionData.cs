@@ -44,6 +44,8 @@ namespace NaturalHistory.Evolution
         public List<TraitTagRule> behaviors;
         public List<InnateRule> innate;
         public List<GeneInnateRule> geneInnate;
+        public List<TraitTagRule> functionLife; // what an item also needs of how the species lives (tags: the conditions)
+        public List<TraitTagRule> behaviorLife;
     }
 
     // --- evolution.json: which species evolve into which ---
@@ -78,6 +80,7 @@ namespace NaturalHistory.Evolution
         private static Dictionary<string, HashSet<string>> groupTags;
         private static Dictionary<string, HashSet<string>> functionTags;
         private static Dictionary<string, HashSet<string>> behaviorTags;
+        private static Dictionary<string, HashSet<string>> functionLife, behaviorLife; // item → the conditions it needs (Lives)
         private static List<EvolutionLink> links;
         private static List<InnateRule> innate;
         private static List<GeneInnateRule> geneInnate;
@@ -160,15 +163,108 @@ namespace NaturalHistory.Evolution
             }
         }
 
-        // Whether `species` can ever acquire `node` (isFunction: Function/morphology tree, else Behavior/ethology).
+        // Whether `species` can ever acquire `node` (isFunction: Function/morphology tree, else Behavior/ethology):
+        // its clade allows it (trait_rules.json functions / behaviors) and so does how it lives
+        // (functionLife / behaviorLife, Lives), unless it has the item from the start or one of its
+        // evolution links needs it, so no way of evolving is closed
         public static bool CanAcquire(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
         {
             if (species == null || node == null) return true;
             Load();
-            var table = isFunction ? functionTags : behaviorTags;
-            var needed = table.TryGetValue(node.id, out var t) ? t : Animal;
-            var tags = TagsOf(species);
-            return needed.Any(tags.Contains);
+            return CanHave(species, node.id, isFunction) && Unmet(species, node.id, isFunction) == null;
+        }
+
+        // What of the item's needs the species' way of life doesn't meet (null if none, or it has or
+        // needs the item anyway): the conditions, e.g. ["water"]; a list of options reads "land|flies"
+        public static List<string> Unmet(SpeciesDefinition species, string id, bool isFunction)
+        {
+            if (species == null) return null;
+            Load();
+            var table = isFunction ? functionLife : behaviorLife;
+            if (!table.TryGetValue(id, out var needs)) return null;
+            var unmet = needs.Where(n => !n.Split('|').Any(c => Lives(species, c))).ToList();
+            if (unmet.Count == 0 || Exempt(species).Contains((id, isFunction))) return null;
+            return unmet;
+        }
+
+        // Why `species` can't acquire `node`, for the tree ("" if it can)
+        public static string WhyNot(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
+        {
+            if (species == null || node == null || CanAcquire(species, node, isFunction)) return "";
+            if (!CanHave(species, node.id, isFunction)) return Core.Loc.T("Not in its body plan");
+            var unmet = Unmet(species, node.id, isFunction);
+            return unmet == null ? "" : string.Join("; ", unmet.Select(n => string.Join(Core.Loc.T(" or "), n.Split('|').Select(c => Core.Loc.T(NeedText(c))))));
+        }
+
+        private static string NeedText(string condition) => condition switch
+        {
+            "water"    => "Needs to live in water",
+            "sea"      => "Needs to live in the sea",
+            "fresh"    => "Needs to live in fresh water or wetlands",
+            "land"     => "Needs to live on land",
+            "moves"    => "Needs to move about",
+            "fixed"    => "Only for animals fixed in place",
+            "swims"    => "Needs to swim",
+            "walks"    => "Needs to walk",
+            "flies"    => "Needs to fly",
+            "hunter"   => "Needs to hunt",
+            "plants"   => "Needs to eat plants",
+            "filter"   => "Needs to filter its food",
+            "detritus" => "Needs to eat detritus or carrion",
+            "burrows"  => "Needs to burrow",
+            "big"      => "Needs to be big (50 cm or more)",
+            "small"    => "Needs to be small (5 cm or less)",
+            "cold"     => "Needs to live in the cold",
+            "dry"      => "Needs to live in dry country",
+            _          => condition,
+        };
+
+        // How the species lives, by its species.json habitats, map style, tags, diet and size
+        public static bool Lives(SpeciesDefinition d, string condition)
+        {
+            var h = d.habitats ?? new List<string>();
+            bool Has(params string[] any) => any.Any(h.Contains);
+            return condition switch
+            {
+                "water"    => Has("SaltWater", "FreshWater"),
+                "sea"      => Has("SaltWater"),
+                "fresh"    => Has("FreshWater", "Wetland"),
+                "land"     => h.Any(x => x != "SaltWater" && x != "FreshWater"),
+                "moves"    => d.mapStyle != "Fixed",
+                "fixed"    => d.mapStyle == "Fixed",
+                "swims"    => d.mapStyle is "Swim" or "Float",
+                "walks"    => d.mapStyle == "Ground",
+                "flies"    => d.mapStyle == "Soar" || (d.tags?.Contains("Flyer") ?? false) || !string.IsNullOrEmpty(d.flightModel),
+                "hunter"   => d.diet is "Carnivore" or "Omnivore",
+                "plants"   => d.diet is "Herbivore" or "Omnivore",
+                "filter"   => d.diet == "Filter feeder",
+                "detritus" => d.diet is "Detritivore" or "Scavenger",
+                "burrows"  => d.tags?.Contains("Burrower") ?? false,
+                "big"      => d.sizeCm >= 50f,
+                "small"    => d.sizeCm <= 5f,
+                "cold"     => Has("Tundra", "IceSheet"),
+                "dry"      => Has("Desert", "Steppe", "Barren", "Savanna"),
+                _          => true,
+            };
+        }
+
+        // The items a species keeps whatever its way of life: those it has from the start, and those
+        // its evolution links require
+        private static readonly Dictionary<string, HashSet<(string, bool)>> exempt = new();
+        private static HashSet<(string, bool)> Exempt(SpeciesDefinition species)
+        {
+            if (exempt.TryGetValue(species.id, out var known)) return known;
+            var set = new HashSet<(string, bool)>();
+            var (f, b) = Innate(species);
+            foreach (var id in f) set.Add((id, true));
+            foreach (var id in b) set.Add((id, false));
+            foreach (var l in From(species.id))
+            {
+                foreach (var id in l.functions) set.Add((id, true));
+                foreach (var id in l.behaviors) set.Add((id, false));
+            }
+            exempt[species.id] = set;
+            return set;
         }
 
         // The items the species has from the start (what real members of its clade are known for:
@@ -225,6 +321,8 @@ namespace NaturalHistory.Evolution
             groupTags    = new Dictionary<string, HashSet<string>>();
             functionTags = new Dictionary<string, HashSet<string>>();
             behaviorTags = new Dictionary<string, HashSet<string>>();
+            functionLife = new Dictionary<string, HashSet<string>>();
+            behaviorLife = new Dictionary<string, HashSet<string>>();
             links        = new List<EvolutionLink>();
 
             var rules = Read<TraitRulesFile>("Data/trait_rules");
@@ -233,6 +331,8 @@ namespace NaturalHistory.Evolution
                 Fill(groupTags,    rules.groups,    r => r.group);
                 Fill(functionTags, rules.functions, r => r.item);
                 Fill(behaviorTags, rules.behaviors, r => r.item);
+                Fill(functionLife, rules.functionLife, r => r.item);
+                Fill(behaviorLife, rules.behaviorLife, r => r.item);
                 innate     = rules.innate ?? new List<InnateRule>();
                 geneInnate = rules.geneInnate ?? new List<GeneInnateRule>();
             }

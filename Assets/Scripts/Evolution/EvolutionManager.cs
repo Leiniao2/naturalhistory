@@ -792,12 +792,23 @@ namespace NaturalHistory.Evolution
             { "colonial_living", "colonial_living" },
         };
 
+        // Behaviors folded into another Behavior that covers the same thing
+        private static readonly Dictionary<string, string> MergedBehaviors = new()
+        {
+            { "skin_shedding", "moulting_behaviour" },
+        };
+
         private static void MigrateItems(SpeciesTraits t)
         {
             foreach (var b in t.behaviors.Where(BehaviorsNowFunctions.ContainsKey).ToList())
             {
                 t.behaviors.Remove(b);
                 t.functions.Add(BehaviorsNowFunctions[b]);
+            }
+            foreach (var b in t.behaviors.Where(MergedBehaviors.ContainsKey).ToList())
+            {
+                t.behaviors.Remove(b);
+                t.behaviors.Add(MergedBehaviors[b]);
             }
         }
 

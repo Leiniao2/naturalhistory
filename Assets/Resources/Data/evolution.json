@@ -6499,7 +6499,7 @@
     "chromatophores"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6541,7 +6541,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6555,7 +6555,7 @@
     "lateral_line_organ"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6569,7 +6569,7 @@
     "throat_pumping"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6583,7 +6583,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6597,7 +6597,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6695,7 +6695,7 @@
     "differentiated_teeth"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6709,7 +6709,7 @@
     "differentiated_teeth"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6723,7 +6723,7 @@
     "differentiated_teeth"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6737,7 +6737,7 @@
     "differentiated_teeth"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6751,7 +6751,7 @@
     "differentiated_teeth"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6850,7 +6850,7 @@
     "differentiated_teeth"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7140,7 +7140,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7359,7 +7359,7 @@
     "lateral_line_organ"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7870,7 +7870,7 @@
     "chromatophores"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [
@@ -8561,7 +8561,7 @@
     "throat_pumping"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8575,7 +8575,7 @@
     "throat_pumping"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9613,7 +9613,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9785,7 +9785,7 @@
    ],
    "grantFunctions": [],
    "grantBehaviors": [
-    "skin_shedding"
+    "moulting_behaviour"
    ],
    "description": "Snakes lost their legs."
   },

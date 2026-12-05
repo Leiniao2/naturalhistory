@@ -363,7 +363,7 @@ E = {
  "nesting":["Vertebrate","Insect"],"tube_building":["Worm","Arthropod","Lobopodian"],
  "antenna_grooming":["Arthropod"],"preening":["Bird","Theropod"],"dust_bathing":["Bird","Mammal"],
  "anting":["Bird"],"mud_wallowing":["Mammal","Reptile"],"wound_licking":["Mammal"],
- "panting":["Amniote"],"skin_shedding":["Reptile","Amphibian"],"scratching":["Tetrapod"],
+ "panting":["Amniote"],"scratching":["Tetrapod"],
  "latrines":["Mammal"],"self_medication":["Mammal","Bird"],"huddling":["Mammal","Bird","Insect"],
  "cleaning_stations":["Fish","Crustacean"],
  "roosting":["Bird","Mammal","Pterosaur","Theropod"],"hanging_roost":["Mammal"],
@@ -371,6 +371,91 @@ E = {
  "winter_dens":["Mammal"],"dreaming_sleep":["Mammal","Bird"],"rafting_rest":["Mammal","Bird"],
  "communal_roosts":["Bird","Mammal","Insect"],
 }
+
+# What an item also needs of the animal itself, beyond its clade (above): how and where it lives.
+# All of the entries, each "a|b" meaning either. A species that can't meet them can't acquire the
+# item (the tree shows it in red), unless one of its evolution links requires it (evolution.json),
+# so no way of evolving is closed. The conditions (EvolutionData.Lives):
+#   water / sea / fresh / land   its habitats: any water, salt water, fresh water or wetland, any land
+#   moves / fixed                it moves about / it is fixed in place (map style Fixed)
+#   swims / walks / flies        map style Swim or Float / Ground / Soar, a Flyer or a flight model
+#   hunter / plants / filter / detritus   its diet: hunts (carnivore, omnivore), eats plants
+#                                (herbivore, omnivore), filters, eats detritus or carrion
+#   burrows                      a Burrower      big / small   50 cm or more / 5 cm or less
+#   cold / dry                   tundra or ice / desert, steppe, barrens or savanna among its habitats
+LIFE_F = {
+ "compound_eyes":["moves"],"camera_eyes":["moves"],"giant_axons":["moves"],"lateral_line_organ":["water"],
+ "cerebellum":["moves"],"electroreceptors":["water"],"eardrums":["land"],"large_brain":["moves"],
+ "echolocating_ears":["flies|sea"],"prefrontal_cortex":["moves"],
+ "three_hearts":["sea"],"two_chambered_heart":["water"],"four_chambered_heart":["land"],
+ "high_blood_pressure":["land","big"],"diving_reflex":["water"],"myoglobin_stores":["water"],"accessory_hearts":["land"],
+ "gills":["water"],"book_gills":["water"],"gill_arches":["water"],"gill_cover":["water"],"tracheae":["land"],
+ "spiracles":["land"],"lungs":["fresh|land"],"swim_bladder":["water"],"throat_pumping":["fresh|land"],
+ "larynx":["land"],"rib_breathing":["land"],"diaphragm":["land"],"turbinates":["land"],"air_sacs":["land|flies"],
+ "plastron_gill":["fresh"],"syrinx":["land|flies"],"labyrinth_organ":["fresh"],
+ "filter_apparatus":["filter"],"gizzard":["plants|detritus|filter"],"venom_glands":["hunter"],"acid_stomach":["hunter"],
+ "teeth":["hunter|plants"],"spiral_valve":["hunter"],"tooth_replacement":["hunter|plants"],
+ "hindgut_fermentation":["plants"],"gastroliths":["plants"],"dental_batteries":["plants"],"rumen":["plants","land"],
+ "osmoconformity":["sea"],"antennal_glands":["water"],"pronephros":["water"],"malpighian_tubules":["land"],
+ "gill_salt_cells":["water"],"glomerular_kidney":["fresh|land"],"water_saving_rectum":["land"],"urinary_bladder":["land"],
+ "urea_cycle":["land"],"rectal_gland":["sea"],"uric_acid":["land"],"metanephros":["land"],"salt_glands":["sea"],
+ "loop_of_henle":["land"],"desert_kidneys":["dry"],
+ "antifreeze_proteins":["cold|sea"],"aestivation":["dry|fresh"],"raised_metabolism":["moves"],"endothermy_node":["moves"],
+ "brown_fat":["land"],"hibernation_node":["land"],
+ "budding":["fixed|small"],"planktonic_larvae":["water"],"internal_fertilisation":["moves"],"spermatophores":["moves"],
+ "claspers":["water"],"aquatic_larvae":["fresh"],"live_birth":["moves"],"amniotic_egg":["land"],
+ "complete_metamorphosis":["land"],"hard_eggshell":["land"],"pouch":["land"],"long_childhood":["moves"],
+ "colonial_living":["fixed|small"],
+ "jointed_limbs":["moves"],"myomeres":["swims"],"tail_fin":["swims"],"paired_fins":["swims"],"terrestrial_legs":["land"],
+ "lobe_fins":["water"],"digits":["land|fresh"],"weight_bearing_girdles":["land|fresh"],"insect_wings":["land"],
+ "upright_stance":["walks"],"hollow_bones":["flies|walks"],"feathered_wings":["flies"],"gliding":["land"],
+ "placoid_scales":["water"],"bioluminescence":["sea"],"waterproof_cuticle":["land"],"keratin_scales":["land"],
+ "protofeathers":["land"],"fur_and_glands":["land"],"feathers":["land|flies"],"structural_colour":["moves"],
+ "horns":["land"],"sweat_glands":["land"],"blubber":["water|cold"],"quills":["land"],"countershading":["water"],
+ "ink_cloud":["water"],"chemical_spray":["land"],"tail_weapons":["moves"],"electric_organs":["water"],
+}
+LIFE_E = {
+ "scavenging":["hunter|detritus"],"active_predation":["hunter"],"ambush_hunting":["hunter"],"patch_foraging":["moves"],
+ "pursuit_hunting":["hunter","moves"],"plant_feeding":["plants"],"silk_traps":["hunter"],"omnivory_node":["plants|hunter"],
+ "stalking":["hunter","moves"],"pack_hunting":["hunter","moves"],"nectar_feeding_node":["plants|flies"],
+ "fruit_eating":["plants"],"food_caching":["land"],"fungus_farming":["land"],"grass_grazing":["plants","land"],
+ "tool_use":["moves"],"persistence_hunting":["hunter","land"],
+ "burrowing_escape":["burrows|land"],"freezing":["moves"],"startle_escape":["moves"],"playing_dead":["moves"],
+ "group_vigilance":["moves"],"mobbing":["moves"],"distraction_display":["land"],"stotting":["walks"],"selfish_herd":["moves"],
+ "spawning_aggregations":["water"],"synchronised_spawning":["water"],"mate_guarding":["moves"],"egg_guarding":["moves"],
+ "courtship":["moves"],"nuptial_gifts":["moves"],"female_choice":["moves"],"courtship_dance":["moves"],"feeding_young":["moves"],
+ "pair_bonds":["moves"],"leks":["moves"],"biparental_care":["moves"],"mouthbrooding":["water"],"alloparenting":["moves"],
+ "brood_parasitism":["moves"],"teaching":["moves"],
+ "schooling":["water","moves"],"family_groups":["moves"],"herding":["land|walks"],"eusociality":["land"],"castes":["land"],
+ "creches":["moves"],"social_hierarchy":["moves"],"cooperative_breeding":["moves"],"social_grooming":["land"],
+ "superorganism":["land"],"coalitions":["moves"],"fission_fusion":["moves"],"reciprocal_altruism":["moves"],
+ "mixed_species_flocks":["moves"],"matriarchs":["moves","big"],"traditions":["moves"],"large_societies":["moves"],
+ "retreat":["moves"],"overgrowth_fights":["fixed"],"threat_display":["moves"],"submission":["moves"],"territoriality":["moves"],
+ "ritualised_fighting":["moves"],"rival_assessment":["moves"],"male_combat":["moves"],"dear_enemy":["moves"],
+ "head_butting":["land"],"food_stealing":["moves"],"harems":["moves"],"infanticide":["moves"],"antler_tournaments":["land"],
+ "rutting_season":["land"],"border_patrols":["land"],
+ "substrate_vibration":["land"],"colour_signals":["moves"],"stridulation":["land"],"display_postures":["moves"],
+ "scent_marking":["land"],"vocal_communication":["moves"],"alarm_calls":["moves"],"electric_signals":["water"],
+ "waggle_dance":["flies|land"],"learned_song":["moves"],"facial_expressions":["land"],"duets":["moves"],
+ "referential_calls":["moves"],"infrasound":["big"],"whale_song":["sea","big"],"gestures":["land"],"language":["land"],
+ "home_range":["moves"],"vertical_migration":["water"],"facing_current":["water"],"land_excursions":["water"],
+ "seasonal_migration":["moves"],"sun_compass":["moves"],"ballooning":["land","small"],"landmark_maps":["moves"],
+ "natal_homing":["moves"],"magnetic_navigation":["moves"],"path_integration":["moves"],"star_navigation":["flies"],
+ "ocean_migration":["sea","moves"],"nomadic_herds":["walks"],"altitudinal_migration":["land"],
+ "settling":["fixed|water"],"tube_building":["water|burrows"],"burrow_systems":["burrows|land"],"reef_building":["fixed"],
+ "rock_boring":["water"],"burrow_nests":["land"],"silk_shelters":["land"],"nesting":["moves"],"nest_defence":["moves"],
+ "provisioned_cells":["land"],"incubation":["land"],"colonial_nesting":["moves"],"woven_nests":["land"],"mud_nests":["land"],
+ "paper_nests":["land"],"termite_mounds":["land"],"wax_combs":["land"],"bubble_nests":["fresh"],"bowers":["land"],
+ "dam_building":["fresh"],
+ "basking":["land"],"shade_seeking":["land"],"scratching":["land"],"skin_rubbing":["moves"],"mud_wallowing":["land"],
+ "wound_licking":["land"],"panting":["land"],"huddling":["land|cold"],"cleaning_stations":["water"],"dust_bathing":["land"],
+ "bathing":["land"],"anting":["land"],"latrines":["land"],"self_medication":["moves"],
+ "shelter_resting":["moves"],"sleep":["moves"],"mucus_cocoon":["fresh|dry"],"deep_sleep":["moves"],"nocturnal_refuge":["moves"],
+ "roosting":["flies|land"],"half_brain_sleep":["moves"],"communal_roosts":["flies|land"],"hanging_roost":["flies"],
+ "crepuscular_activity":["moves"],"winter_dens":["land"],"sleeping_nests":["land"],"sleeping_on_the_wing":["flies"],
+ "sentinels":["moves"],"rafting_rest":["water"],
+}
+CONDITIONS = {"water","sea","fresh","land","moves","fixed","swims","walks","flies","hunter","plants","filter","detritus","burrows","big","small","cold","dry"}
 
 # Items a species HAS from the start, by what it is (a tag above, or a species.json group): the
 # traits real members of the clade are known for. The game (EvolutionData.Innate) gives a species
@@ -419,7 +504,7 @@ INNATE = {
  "Amphibian":    (["mucus_coat","aquatic_larvae","metamorphosis_hormones","throat_pumping"], ["vocal_communication"]),
  "Amniote":      (["amniotic_egg","rib_breathing","metanephros","keratin_scales"], ["nesting"]),
  "Reptile":      (["uric_acid","temperature_sex"], ["basking","shade_seeking"]),
- "Squamate":     ([], ["skin_shedding"]),
+ "Squamate":     ([], ["moulting_behaviour"]),
  "Turtle":       (["beak","osteoderms"], []),
  "Marine reptile":(["live_birth","salt_glands"], []),
  "Archosaur":    (["four_chambered_heart"], ["egg_guarding"]),
@@ -532,16 +617,21 @@ for key, (fs, bs) in INNATE.items():
 for gene, _, fs, bs, _ in GENE_INNATE:
     bad = [i for i in fs if i not in nodes["morphology"]] + [i for i in bs if i not in nodes["ethology"]]
     if bad: sys.exit(f"GENE_INNATE {gene}: unknown items {bad}")
-for table, k in [(F,"morphology"),(E,"ethology")]:
+for table, k in [(F,"morphology"),(E,"ethology"),(LIFE_F,"morphology"),(LIFE_E,"ethology")]:
     bad = [i for i in table if i not in nodes[k]]
     if bad: sys.exit(f"unknown {k} ids: {bad}")
+for table in (LIFE_F, LIFE_E):
+    bad = sorted({c for needs in table.values() for n in needs for c in n.split("|")} - CONDITIONS)
+    if bad: sys.exit(f"unknown lifestyle conditions: {bad}")
 out = {
-  "notes": "Which Function (morphology) and Behavior (ethology) items each species can acquire. A species' tags come from its species.json group; an item listed under functions/behaviors needs at least one of its tags, every other item needs \"Animal\". Lists include the ancestors that evolve an item, so an origin species can acquire what its descendants are known for. Generated by tools; edit freely.",
+  "notes": "Which Function (morphology) and Behavior (ethology) items each species can acquire. A species' tags come from its species.json group; an item listed under functions/behaviors needs at least one of its tags, every other item needs \"Animal\". Lists include the ancestors that evolve an item, so an origin species can acquire what its descendants are known for. functionLife/behaviorLife: what an item also needs of how the species lives (all of them, each \"a|b\" meaning either; EvolutionData.Lives), unless an evolution link from the species requires it. Generated by tools/evolution/rules.py.",
   "groups":    [{"group": g, "tags": t} for g, t in sorted(groups.items())],
   "functions": [{"item": i, "tags": t} for i, t in F.items()],
   "behaviors": [{"item": i, "tags": t} for i, t in E.items()],
   "innate":    [{"key": k, "functions": f, "behaviors": b} for k, (f, b) in INNATE.items()],
   "geneInnate":[{"gene": g, "min": m, "functions": f, "behaviors": b, "one": o} for g, m, f, b, o in GENE_INNATE],
+  "functionLife": [{"item": i, "tags": t} for i, t in LIFE_F.items()],
+  "behaviorLife": [{"item": i, "tags": t} for i, t in LIFE_E.items()],
 }
 json.dump(out, open(P+"trait_rules.json","w"), indent=1)
 print("ok", len(groups), "groups", len(F), "functions", len(E), "behaviors")

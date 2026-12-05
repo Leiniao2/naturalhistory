@@ -213,7 +213,11 @@ namespace NaturalHistory.Progression
         {
             if (Species == null)           return Loc.T("None of your species is selected");
             if (tree.IsUnlocked(node.id))  return Loc.T("Already acquired");
-            if (!CanAcquire(tree, node))   return Loc.F("Not in the {0}'s {1}", Loc.T(Species?.commonName ?? "species"), Loc.T(tree.DisplayName).ToLowerInvariant());
+            if (!CanAcquire(tree, node))
+            {
+                var why = EvolutionData.WhyNot(Species, node, tree == Morphology); // its body plan, or how it lives
+                return Loc.F("The {0} can't acquire this: {1}", Loc.T(Species?.commonName ?? "species"), why);
+            }
             if (!PrerequisitesMet(tree, node)) return Loc.F("Requires: {0}", string.Join(", ", MissingPrerequisites(tree, node)));
             if (!AgeAllows(node))          return Loc.F("Available from the {0}", Loc.T(node.age));
             if (!TreeTasks.Done(node, Species, HumanIndex)) return Loc.F("Task: {0}", TreeTasks.Goal(node, Species, HumanIndex));

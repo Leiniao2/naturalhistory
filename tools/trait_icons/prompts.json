@@ -2198,12 +2198,6 @@
    "prompt": "Rubbing: an illustration of the animal behaviour \"Rubbing\" (Maintenance Behaviour). Rubbing against rocks and trees to scrape off parasites. Show it clearly on a typical animal that has it, caught in the act."
   },
   {
-   "id": "b_skin_shedding",
-   "tree": "ethology",
-   "item": "skin_shedding",
-   "prompt": "Skin Shedding: an illustration of the animal behaviour \"Skin Shedding\" (Maintenance Behaviour). Rubbing off the old skin, sometimes in one piece (snakes, lizards). Show it clearly on a typical animal that has it, caught in the act."
-  },
-  {
    "id": "b_mud_wallowing",
    "tree": "ethology",
    "item": "mud_wallowing",

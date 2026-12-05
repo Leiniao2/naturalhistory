@@ -10973,8 +10973,8 @@
    "v": "숨기"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "새 큐티클이 굳을 때까지 숨어 지냅니다."
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "묵은 큐티클이나 피부를, 때로는 한 번에 통째로 벗고, 새것이 굳을 때까지 숨어 지냅니다(절지동물, 뱀, 도마뱀)."
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -31039,6 +31039,86 @@
   {
    "k": "Maniraptora",
    "v": "마니랍토라류"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0}은(는) 얻을 수 없음: {1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "몸의 구조에 맞지 않음"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "물속에 살아야 함"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "바다에 살아야 함"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "민물이나 습지에 살아야 함"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "육지에 살아야 함"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "돌아다녀야 함"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "고착 생활 동물만"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "헤엄쳐야 함"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "걸어야 함"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "날아야 함"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "사냥해야 함"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "식물을 먹어야 함"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "여과 섭식을 해야 함"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "유기물 찌꺼기나 썩은 고기를 먹어야 함"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "굴을 파야 함"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "커야 함(50cm 이상)"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "작아야 함(5cm 이하)"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "추운 곳에 살아야 함"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "건조한 곳에 살아야 함"
   }
  ]
 }

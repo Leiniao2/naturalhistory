@@ -10973,8 +10973,8 @@
    "v": "Укрытие"
   },
   {
-   "k": "Hiding away while a new cuticle hardens.",
-   "v": "Укрытие, пока твердеет новая кутикула."
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+   "v": "Сбрасывание старой кутикулы или кожи, иногда целиком, и укрытие, пока твердеет новая (членистоногие, змеи, ящерицы)."
   },
   {
    "k": "Hiding food for later (squirrels, jays).",
@@ -31371,6 +31371,86 @@
   {
    "k": "Eosauropterygia",
    "v": "Эозавроптеригии"
+  },
+  {
+   "k": "The {0} can't acquire this: {1}",
+   "v": "{0} не может это получить: {1}"
+  },
+  {
+   "k": "Not in its body plan",
+   "v": "Не подходит к строению тела"
+  },
+  {
+   "k": "Needs to live in water",
+   "v": "Должен жить в воде"
+  },
+  {
+   "k": "Needs to live in the sea",
+   "v": "Должен жить в море"
+  },
+  {
+   "k": "Needs to live in fresh water or wetlands",
+   "v": "Должен жить в пресной воде или на болотах"
+  },
+  {
+   "k": "Needs to live on land",
+   "v": "Должен жить на суше"
+  },
+  {
+   "k": "Needs to move about",
+   "v": "Должен передвигаться"
+  },
+  {
+   "k": "Only for animals fixed in place",
+   "v": "Только для прикреплённых животных"
+  },
+  {
+   "k": "Needs to swim",
+   "v": "Должен плавать"
+  },
+  {
+   "k": "Needs to walk",
+   "v": "Должен ходить"
+  },
+  {
+   "k": "Needs to fly",
+   "v": "Должен летать"
+  },
+  {
+   "k": "Needs to hunt",
+   "v": "Должен охотиться"
+  },
+  {
+   "k": "Needs to eat plants",
+   "v": "Должен есть растения"
+  },
+  {
+   "k": "Needs to filter its food",
+   "v": "Должен фильтровать пищу"
+  },
+  {
+   "k": "Needs to eat detritus or carrion",
+   "v": "Должен есть детрит или падаль"
+  },
+  {
+   "k": "Needs to burrow",
+   "v": "Должен рыть норы"
+  },
+  {
+   "k": "Needs to be big (50 cm or more)",
+   "v": "Должен быть крупным (от 50 см)"
+  },
+  {
+   "k": "Needs to be small (5 cm or less)",
+   "v": "Должен быть мелким (до 5 см)"
+  },
+  {
+   "k": "Needs to live in the cold",
+   "v": "Должен жить в холоде"
+  },
+  {
+   "k": "Needs to live in dry country",
+   "v": "Должен жить в засушливых краях"
   }
  ]
 }
