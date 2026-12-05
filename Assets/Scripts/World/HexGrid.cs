@@ -372,9 +372,10 @@ namespace NaturalHistory.World
                 var (tree, tree2) = plants.Choose(cell, type);
                 if (tree == null) return Pick(fallback);
                 var (under, _) = plants.Choose(cell, null);
-                cell.SetPlants(tree, tree2, under);
+                var climber = plants.Climber(cell, type);
+                cell.SetPlants(tree, tree2, climber, under);
                 hexStand = true;
-                return plants.Stand(rng, tree, tree2, under, Fungus(cell));
+                return plants.Stand(rng, tree, tree2, under, Fungus(cell), climber);
             }
             Mesh Ground(HexCell cell)
             {

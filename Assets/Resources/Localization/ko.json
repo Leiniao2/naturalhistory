@@ -27879,6 +27879,122 @@
   {
    "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
    "v": "이 종의 형질 과제가 {0}% 짧아지고 진화 EP가 {0}% 감소"
+  },
+  {
+   "k": "Bougainvillea",
+   "v": "부겐빌레아"
+  },
+  {
+   "k": "Rattan",
+   "v": "등나무 야자"
+  },
+  {
+   "k": "Monkey ladder",
+   "v": "모다마"
+  },
+  {
+   "k": "Strangler fig",
+   "v": "교살무화과"
+  },
+  {
+   "k": "Ivy",
+   "v": "아이비"
+  },
+  {
+   "k": "Honeysuckle",
+   "v": "인동덩굴"
+  },
+  {
+   "k": "Climbing fern",
+   "v": "실고사리"
+  },
+  {
+   "k": "Swiss cheese plant",
+   "v": "몬스테라"
+  },
+  {
+   "k": "Passionflower",
+   "v": "시계꽃"
+  },
+  {
+   "k": "Pepper vine",
+   "v": "후추덩굴"
+  },
+  {
+   "k": "Kudzu",
+   "v": "칡"
+  },
+  {
+   "k": "Greenbrier",
+   "v": "청미래덩굴"
+  },
+  {
+   "k": "Grapevine",
+   "v": "포도덩굴"
+  },
+  {
+   "k": "Chinese wisteria",
+   "v": "중국등"
+  },
+  {
+   "k": "A fern whose single fronds twine for metres up other plants.",
+   "v": "잎 한 장이 다른 식물을 감고 몇 미터씩 타고 오르는 고사리."
+  },
+  {
+   "k": "Prickly vine climbing with tendrils, with clusters of dark berries.",
+   "v": "덩굴손으로 기어오르는 가시 덩굴로, 검은 열매가 송이송이 달린다."
+  },
+  {
+   "k": "Woody vines draped over forest edges, hung with bunches of grapes; the grape family dates back to the Paleocene.",
+   "v": "숲 가장자리를 뒤덮으며 드리운 목질 덩굴로, 포도송이가 주렁주렁 달린다. 포도과의 역사는 팔레오세까지 거슬러 올라간다."
+  },
+  {
+   "k": "Climbing palms that haul themselves through the canopy on whips armed with hooks.",
+   "v": "갈고리 달린 채찍 같은 줄기로 숲 지붕까지 몸을 끌어올리는 덩굴 야자."
+  },
+  {
+   "k": "Evergreen ivy clinging to trunks with rows of tiny roots.",
+   "v": "작은 뿌리를 줄줄이 내어 나무줄기에 달라붙는 상록 덩굴."
+  },
+  {
+   "k": "An arum that climbs rainforest trunks, its huge leaves split and holed.",
+   "v": "열대우림의 나무줄기를 타고 오르는 천남성과 식물로, 거대한 잎이 갈라지고 구멍이 나 있다."
+  },
+  {
+   "k": "Climbing vine of Indian forests whose red berries dry into black pepper.",
+   "v": "인도 숲의 덩굴식물로, 빨간 열매를 말리면 검은 후추가 된다."
+  },
+  {
+   "k": "A fig that sprouts high on another tree and sends down roots that wrap and choke it.",
+   "v": "다른 나무 높은 곳에서 싹을 틔우고 뿌리를 내려 그 나무를 감싸 조여 죽이는 무화과."
+  },
+  {
+   "k": "Giant liana with twisted stems and the longest pods of any legume, up to two metres.",
+   "v": "비틀린 줄기를 지닌 거대한 덩굴로, 콩과 식물 가운데 가장 긴 2미터에 이르는 꼬투리를 맺는다."
+  },
+  {
+   "k": "Tendril vine with elaborate purple flowers, food plant of Heliconius butterflies.",
+   "v": "덩굴손으로 오르며 정교한 보라색 꽃을 피운다. 헬리코니우스 나비의 먹이식물."
+  },
+  {
+   "k": "Fast-growing pea vine that smothers whole trees under a blanket of leaves.",
+   "v": "빠르게 자라는 콩과 덩굴로, 나무 전체를 잎 이불로 덮어 숨 막히게 한다."
+  },
+  {
+   "k": "Woody climber hung with white flowers, then fluffy silver seed heads.",
+   "v": "하얀 꽃을 드리우고, 꽃이 지면 솜털 같은 은빛 씨앗 송이를 다는 목질 덩굴."
+  },
+  {
+   "k": "Thorny scrambler of Brazilian forests, smothered in magenta bracts.",
+   "v": "브라질 숲의 가시 돋친 덩굴로, 자홍색 포엽으로 뒤덮인다."
+  },
+  {
+   "k": "Woody twiner that climbs high into trees and hangs them with violet flower sprays.",
+   "v": "나무 높이까지 감아 올라가 보라색 꽃송이를 주렁주렁 드리우는 목질 덩굴."
+  },
+  {
+   "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
+   "v": "숲 가장자리의 감는 덩굴로, 나방을 위해 피어나는 달콤한 크림색과 노란색 꽃이 핀다."
   }
  ]
 }

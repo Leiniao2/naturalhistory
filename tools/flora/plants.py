@@ -22,6 +22,8 @@ UNDER_FORMS = {"Algae","Seagrass","Kelp","Coralline","Charophyte","Stromatolite"
                "Mushroom","Toadstool","GlowCap","Inkcap","Funnel","Bracket","Puffball","Earthstar","Lattice","CoralFungus","Cup","Morel",
                "Mycelium","SlimeMold","Stalks","Lichen","Truffle","Prototaxites"}
 UNDER_TERRAINS = {"Seabed","DeepSeabed","Lakebed","Cave","Rock"}  # UnderKind names (the layer below the map)
+CLIMBER_FORMS = {"Liana"}  # lianas, vines and stranglers grown on the trees of forest tiles (World/ClimberShapes.cs)
+LIANA_SHAPES = {"Twining","Climbing","BigLeaf","Curtain","Strangler","Scrambling","Rattan"}
 B, C, J = "Broadleaf", "Conifer", "Jungle"
 
 # id, common name, scientific name, group, first, last ("" = today), layer, terrains, forests, form, tint, size, note
@@ -66,7 +68,7 @@ P = [
  # ---- Permian ----
  ("glossopteris","Glossopteris","Glossopteris browniana","Seed fern","Per","Tri","canopy",["FernPrairie","Wetland","Hill","Tundra"],[B,J],"Glossopteris","#FFFFFF",1.0,"Tongue-leaved tree of Gondwana; its spread helped prove continental drift."),
  ("gangamopteris","Gangamopteris","Gangamopteris cyclopteroides","Seed fern","Per","Per","canopy",["FernPrairie","Wetland"],[B],"Glossopteris","#D8E8B0",0.85,"Early glossopterid of the cold southern lowlands."),
- ("gigantopteris","Gigantopteris","Gigantopteris nicotianaefolia","Gigantopterid","Per","Per","canopy",["Rainforest","Wetland","FernPrairie"],[J],"Glossopteris","#B0E0A0",0.9,"Climbing seed plant with broad, net-veined leaves, in tropical Cathaysia."),
+ ("gigantopteris","Gigantopteris","Gigantopteris nicotianaefolia","Gigantopterid","Per","Per","climber",["Rainforest","Wetland","FernPrairie"],[J],"Liana","#B0E0A0",0.9,"Climbing seed plant with broad, net-veined leaves, in tropical Cathaysia."),
  ("ullmannia","Ullmannia","Ullmannia bronnii","Conifer","Per","Per","canopy",["FernPrairie","Hill","Desert"],[C],"Conifer","#C8E8C8",0.9,"Conifer of the dry Zechstein coasts."),
  ("voltzia","Voltzia","Voltzia heterophylla","Conifer","Per","Tri","canopy",["FernPrairie","Hill","Wetland"],[C,B],"Conifer","#C0E0C0",1.0,"Conifer of the Permian and Triassic."),
  ("taeniopteris","Taeniopteris","Taeniopteris","Cycadophyte","Per","Cre","ground",["FernPrairie","Rainforest","Hill"],[],"Cycad","#C8E0A0",0.9,"Strap-leaved plant related to the cycads."),
@@ -380,8 +382,8 @@ P = [
  ("svalbardia","Svalbardia","Svalbardia polymorpha","Progymnosperm","Dev","Dev","canopy",["Mossland","Hill"],[B,C],"Archaeopteris","#D0E8A8",0.85,"Archaeopteris relative of Arctic Devonian forests."),
  ("guangdedendron","Guangdedendron","Guangdedendron micrum","Lycopsid","Dev","Dev","canopy",["Wetland","Mossland"],[J],"Lycopsid","#B8E098",0.5,"Knee-high lycopsid trees in dense coastal stands: China's oldest forest."),
  ("pecopteris","Pecopteris","Pecopteris","Fern","Car","Per","ground",["CoalSwamp","FernPrairie","Wetland"],[],"GroundFern","#A0CC80",1.3,"Fronds of marattialean tree ferns, the commonest coal-measure fern."),
- ("lyginopteris","Lyginopteris","Lyginopteris oldhamia","Seed fern","Car","Car","ground",["CoalSwamp","FernPrairie"],[],"GroundFern","#98C078",1.2,"Scrambling seed fern with sticky glandular hairs."),
- ("mariopteris","Mariopteris","Mariopteris","Seed fern","Car","Car","ground",["CoalSwamp","Hill"],[],"GroundFern","#90B870",1.2,"Climbing seed fern that hung from the scale trees."),
+ ("lyginopteris","Lyginopteris","Lyginopteris oldhamia","Seed fern","Car","Car","climber",["CoalSwamp","FernPrairie","Wetland"],[J,B],"Liana","#98C078",1.0,"Scrambling seed fern with sticky glandular hairs."),
+ ("mariopteris","Mariopteris","Mariopteris","Seed fern","Car","Car","climber",["CoalSwamp","Hill","Wetland"],[J,B],"Liana","#90B870",1.2,"Climbing seed fern that hung from the scale trees."),
  ("annularia","Annularia","Annularia stellata","Horsetail","Car","Per","ground",["CoalSwamp","Wetland"],[],"Horsetail","#A8D070",1.0,"Star-shaped leaf whorls on calamite branches."),
  ("asterophyllites","Asterophyllites","Asterophyllites equisetiformis","Horsetail","Car","Per","ground",["CoalSwamp","FernPrairie"],[],"Horsetail","#98C468",1.1,"Needle-leaved calamite shoots."),
  ("zygopteris","Zygopteris","Zygopteris","Fern","Car","Per","ground",["CoalSwamp","FernPrairie","Hill"],[],"GroundFern","#88B870",1.0,"Early fern with H-shaped stems."),
@@ -530,7 +532,7 @@ P = [
  ("quadrocladus","Quadrocladus","Quadrocladus","Conifer","Per","Per","canopy",["FernPrairie", "Hill"],["Conifer"],"Conifer","#98C098",1.0,"Late Permian conifer with dense, short-needled shoots."),
  ("trichopitys","Trichopitys","Trichopitys heteromorpha","Ginkgophyte","Per","Per","canopy",["Hill", "FernPrairie"],["Broadleaf"],"Ginkgo","#D0E8A0",0.7,"The oldest known ginkgophyte, with thread-like forked leaves."),
  ("sphenobaiera","Sphenobaiera","Sphenobaiera","Ginkgophyte","Per","Cre","canopy",["FernPrairie", "Hill", "Wetland"],["Broadleaf"],"Ginkgo","#C8E890",0.95,"Ginkgo relative with wedge-shaped, deeply split leaves."),
- ("gigantonoclea","Gigantonoclea","Gigantonoclea","Gigantopterid","Per","Per","canopy",["Rainforest", "Wetland"],["Jungle"],"Glossopteris","#A0D890",0.8,"Gigantopterid with huge, net-veined leaves, climbing through Cathaysian forests."),
+ ("gigantonoclea","Gigantonoclea","Gigantonoclea","Gigantopterid","Per","Per","climber",["Rainforest", "Wetland"],["Jungle"],"Liana","#A0D890",0.8,"Gigantopterid with huge, net-veined leaves, climbing through Cathaysian forests."),
  ("crossozamia","Crossozamia","Crossozamia","Cycad","Per","Per","canopy",["Rainforest", "FernPrairie"],["Jungle"],"Cycad","#C0E0A0",1.0,"Early cycad from the Permian of China."),
  ("supaia","Supaia","Supaia thinnfeldioides","Seed fern","Per","Per","ground",["Desert", "Hill", "FernPrairie"],[],"GroundFern","#B8C890",1.0,"Peltasperm seed fern of the dry red beds of the Grand Canyon."),
  ("comia","Comia","Comia","Seed fern","Per","Per","ground",["FernPrairie", "Hill", "Wetland"],[],"GroundFern","#A8C888",1.1,"Seed fern of the Late Permian Angaran and Russian floras."),
@@ -1140,6 +1142,67 @@ LOOKS.setdefault("protea", {})["blossom"] = "#F2A0B8"  # pink bracts
 for p in P:
     if p[9] == "Flower" and p[0] not in HERB_SHAPES: sys.exit(f"{p[0]}: a Flower without a herb shape")
 
+# Trees and shrubs: each its own silhouette within its form (World/PlantShapes.cs), so an oak, a beech
+# and a birch, or a pine, a spruce and a redwood, don't come out as the same tree in another green.
+WOODY_SHAPES = {
+ # broadleaf trees
+ "magnolia": "Flowering", "platanus": "Mottled", "sassafras": "Oval", "liriodendron": "Tall", "quercus": "Round",
+ "fagus": "Dome", "acer": "Round", "laurus": "Bushy", "alnus": "Oval", "ficus": "Spreading", "nothofagus": "Layered",
+ "cinnamomum": "Dome", "betula": "Slender", "eucalyptus": "Open", "ceiba": "Emergent", "dipterocarp": "Emergent",
+ # conifers
+ "walchia": "Whorled", "ullmannia": "Whorled", "voltzia": "Whorled", "lebachia": "Whorled", "brachyphyllum": "Columnar",
+ "pagiophyllum": "Columnar", "podozamites": "Open", "sciadopitys": "Umbrella", "sequoia": "Redwood", "metasequoia": "Larch",
+ "frenelopsis": "Shrubby", "taxodium": "Buttressed", "pinus": "Pine", "picea": "Spruce", "larix": "Larch", "abies": "Fir",
+ # shrubs
+ "rellimia": "Twiggy", "artemisia": "Twiggy", "calluna": "Mat", "larrea": "Twiggy", "salix_arctica": "Mat", "banksia": "Banksia",
+ "ilex": "Berries", "rhododendron": "Flowering", "tetraxylopteris": "Twiggy", "runcaria": "Twiggy", "callistophyton": "Fronded",
+ "peltaspermum": "Fronded", "psygmophyllum": "Fan", "moresnetia": "Twiggy", "aneurophyton": "Twiggy", "phylladoderma": "Fan",
+ "aethophyllum": "Twiggy", "endressinia": "Rounded", "virginianthus": "Flowering", "pentoxylon": "Berries",
+}
+for pid, shape in WOODY_SHAPES.items(): LOOKS.setdefault(pid, {})["shape"] = shape
+
+# Climbers: lianas, vines and stranglers on the trees of forest tiles. forests = the forest types
+# they grow in; shape = how they climb (World/ClimberShapes.cs).
+P += [
+ ("lygodium","Climbing fern","Lygodium","Fern","Cre","","climber",["Rainforest","Wetland"],[J,B],"Liana","#98D080",0.9,"A fern whose single fronds twine for metres up other plants."),
+ ("smilax","Greenbrier","Smilax","Flowering plant","Pal","","climber",["Plain","Hill","Wetland","Rainforest"],[B,C,J],"Liana","#C0E0A0",0.9,"Prickly vine climbing with tendrils, with clusters of dark berries."),
+ ("vitis","Grapevine","Vitis","Flowering plant","Pal","","climber",["Plain","Hill","Wetland"],[B],"Liana","#C8E8A0",1.0,"Woody vines draped over forest edges, hung with bunches of grapes; the grape family dates back to the Paleocene."),
+ ("calamus","Rattan","Calamus","Flowering plant","Pal","","climber",["Rainforest","Wetland"],[J],"Liana","#FFFFFF",1.0,"Climbing palms that haul themselves through the canopy on whips armed with hooks."),
+ ("hedera","Ivy","Hedera helix","Flowering plant","Neo","","climber",["Plain","Hill","Wetland"],[B,C],"Liana","#90B080",0.9,"Evergreen ivy clinging to trunks with rows of tiny roots."),
+ ("monstera","Swiss cheese plant","Monstera deliciosa","Flowering plant","Neo","","climber",["Rainforest"],[J],"Liana","#C0E8A0",1.1,"An arum that climbs rainforest trunks, its huge leaves split and holed."),
+ ("piper","Pepper vine","Piper nigrum","Flowering plant","Neo","","climber",["Rainforest"],[J],"Liana","#FFFFFF",0.9,"Climbing vine of Indian forests whose red berries dry into black pepper."),
+ ("ficus_aurea","Strangler fig","Ficus aurea","Flowering plant","Neo","","climber",["Rainforest","Wetland"],[J,B],"Liana","#FFFFFF",1.1,"A fig that sprouts high on another tree and sends down roots that wrap and choke it."),
+ ("entada","Monkey ladder","Entada gigas","Flowering plant","Neo","","climber",["Rainforest"],[J],"Liana","#FFFFFF",1.1,"Giant liana with twisted stems and the longest pods of any legume, up to two metres."),
+ ("passiflora","Passionflower","Passiflora","Flowering plant","Neo","","climber",["Rainforest","Plain"],[J,B],"Liana","#FFFFFF",0.9,"Tendril vine with elaborate purple flowers, food plant of Heliconius butterflies."),
+ ("pueraria","Kudzu","Pueraria montana","Flowering plant","Neo","","climber",["Plain","Hill","Rainforest"],[B,J],"Liana","#C8F0A0",1.0,"Fast-growing pea vine that smothers whole trees under a blanket of leaves."),
+ ("clematis","Old man's beard","Clematis vitalba","Flowering plant","Neo","","climber",["Plain","Hill"],[B,C],"Liana","#FFFFFF",0.9,"Woody climber hung with white flowers, then fluffy silver seed heads."),
+ ("bougainvillea","Bougainvillea","Bougainvillea spectabilis","Flowering plant","Neo","","climber",["Rainforest","Hill"],[J,B],"Liana","#FFFFFF",1.0,"Thorny scrambler of Brazilian forests, smothered in magenta bracts."),
+ ("wisteria_vine","Chinese wisteria","Wisteria sinensis","Flowering plant","Neo","","climber",["Plain","Hill"],[B],"Liana","#FFFFFF",1.0,"Woody twiner that climbs high into trees and hangs them with violet flower sprays."),
+ ("lonicera","Honeysuckle","Lonicera periclymenum","Flowering plant","Neo","","climber",["Plain","Hill"],[B,C],"Liana","#FFFFFF",0.85,"Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths."),
+]
+LIANA_LOOKS = {
+ "mariopteris": {"shape": "Scrambling"}, "lyginopteris": {"shape": "Scrambling"},
+ "gigantopteris": {"shape": "Twining"}, "gigantonoclea": {"shape": "Twining"}, "lygodium": {"shape": "Twining"},
+ "smilax": {"shape": "Twining", "fruit": "#2A2A4A", "fruitForm": "Berry"},
+ "vitis": {"shape": "Curtain", "fruit": "#4A2A5A", "fruitForm": "Hanging"},
+ "calamus": {"shape": "Rattan"},
+ "hedera": {"shape": "Climbing", "fruit": "#1E1E28", "fruitForm": "Berry"},
+ "monstera": {"shape": "BigLeaf"},
+ "piper": {"shape": "Climbing", "fruit": "#C83020", "fruitForm": "Hanging"},
+ "ficus_aurea": {"shape": "Strangler", "fruit": "#E08040", "fruitForm": "Round"},
+ "entada": {"shape": "Twining", "fruit": "#6A4A2A", "fruitForm": "Pod"},
+ "passiflora": {"shape": "Twining", "blossom": "#8A60D0", "rarity": 0.5},
+ "pueraria": {"shape": "Curtain"},
+ "clematis": {"shape": "Curtain", "blossom": "#F4F0E8"},
+ "bougainvillea": {"shape": "Curtain", "crown": "#D02A8A", "rarity": 0.8},
+ "wisteria_vine": {"shape": "Twining", "fruit": "#B090E0", "fruitForm": "Hanging", "rarity": 0.6},
+ "lonicera": {"shape": "Twining", "blossom": "#F2E2A0"},
+}
+for pid, look in LIANA_LOOKS.items(): LOOKS.setdefault(pid, {}).update(look)
+for p in P:
+    if p[9] in ("Broadleaf","Conifer","Shrub") and not LOOKS.get(p[0], {}).get("shape"): sys.exit(f"{p[0]}: a {p[9]} without a shape")
+    if p[6] == "climber" and LOOKS.get(p[0], {}).get("shape") not in LIANA_SHAPES: sys.exit(f"{p[0]}: a climber without a liana shape")
+
 species_terrains = {"Plain","Hill","Mountain","Desert","Wetland","Tundra","IceSheet","Savanna","Rainforest","Steppe",
                     "Barren","MicrobialMat","Mossland","FernPrairie","CoalSwamp"}
 errs, ids = [], set()
@@ -1149,7 +1212,8 @@ for p in P:
     ids.add(pid)
     if f not in AB or (l and l not in AB): errs.append(f"{pid}: bad age")
     elif l and AGES.index(AB[l]) < AGES.index(AB[f]): errs.append(f"{pid}: ends before it starts")
-    if layer not in ("canopy","ground","under"): errs.append(f"{pid}: layer")
+    if layer not in ("canopy","ground","climber","under"): errs.append(f"{pid}: layer")
+    if layer == "climber" and (form not in CLIMBER_FORMS or not forests): errs.append(f"{pid}: climber form/forests")
     if layer == "under" and (form not in UNDER_FORMS or any(t not in UNDER_TERRAINS for t in terr)): errs.append(f"{pid}: under form/terrain")
     if layer == "canopy" and (form not in CANOPY_FORMS or not forests): errs.append(f"{pid}: canopy form/forests")
     if layer == "ground" and form not in GROUND_FORMS: errs.append(f"{pid}: ground form {form}")
@@ -1186,10 +1250,10 @@ for age in AGES:
 for age in AGES:
     for t in ("Seabed","Lakebed"):
         if not [p for p in P if p[6] == "under" and alive(p, age) and t in p[7]]: gaps.append(f"{age} {t}: no water plants")
-out = {"notes": "Plant species shown on the map (see World/PlantCatalog). layer: canopy = trees of forest tiles, ground = open ground and understory, under = seabed / lakebed plants and algae on the layer below the map (terrains are UnderKind names). terrains: TerrainKind names as shown in the plant's period. forests: forest types a canopy plant forms (Broadleaf, Conifer, Jungle). form: mesh shape; tint multiplies its leaf colours; size scales it. Generated by tools/flora/plants.py.",
+out = {"notes": "Plant species shown on the map (see World/PlantCatalog). layer: canopy = trees of forest tiles, ground = open ground and understory, climber = lianas and vines on the trees of forest tiles (forests: the forest types they grow in), under = seabed / lakebed plants and algae on the layer below the map (terrains are UnderKind names). terrains: TerrainKind names as shown in the plant's period. forests: forest types a canopy plant forms (Broadleaf, Conifer, Jungle). form: mesh shape; tint multiplies its leaf colours; size scales it. Generated by tools/flora/plants.py.",
        "plants": [{"id": p[0], "commonName": p[1], "scientificName": p[2], "group": p[3], "firstAge": AB[p[4]], "lastAge": AB[p[5]] if p[5] else "",
                    "layer": p[6], "terrains": p[7], "forests": p[8], "form": p[9], **LOOKS.get(p[0], {}),
                    "tint": p[10], "size": p[11], "description": p[12]} for p in P]}
 open(os.path.join(DATA, "plants.json"), "w").write(json.dumps(out, indent=1))
-print(f"ok {len(P)} plants ({sum(p[6]=='canopy' for p in P)} canopy, {sum(p[6]=='ground' for p in P)} ground)")
+print(f"ok {len(P)} plants ({sum(p[6]=='canopy' for p in P)} canopy, {sum(p[6]=='ground' for p in P)} ground, {sum(p[6]=='climber' for p in P)} climber)")
 print("gaps:", "\n  ".join([""] + gaps) if gaps else "none")

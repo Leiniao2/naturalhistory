@@ -307,9 +307,10 @@ namespace NaturalHistory.World
         // A dense stand filling the whole hex out to its edges, so neighbouring forest tiles run into
         // each other: mostly the dominant canopy species, some of the second (which neighbouring
         // regions tend to share, softening the change), with understory between the trunks. The
-        // stand is hex-shaped, so HexGrid only turns it by multiples of 60°.
+        // stand is hex-shaped, so HexGrid only turns it by multiples of 60°. A climber (lianas, vines,
+        // stranglers; ClimberShapes.cs) grows on the big middle tree and some of the others.
         public static Mesh CreatePlantStand(System.Random rng, float size, PlantDefinition canopy, PlantDefinition canopy2, PlantDefinition under,
-                                             PlantDefinition fungus = null)
+                                             PlantDefinition fungus = null, PlantDefinition climber = null)
         {
             var b = new Builder { Foliage = true }; // plants: rough, speckled leaf clumps
             bool dense = canopy.form is "Palm" or "TreeFern" or "Calamites" or "Bamboo" or "Cycad" or "Mangrove" or "Lycopsid" or "Sigillaria";
@@ -327,6 +328,8 @@ namespace NaturalHistory.World
                 float s = size * plant.size * (dense ? Range(rng, 0.75f, 1f) : Range(rng, 0.85f, 1.15f)) * (i == feature ? 1.35f : 1f);
                 int from = b.VertexCount;
                 AddCanopyPlant(b, rng, new Vector3(p.x, 0f, p.y), s, plant);
+                if (climber != null && (i == feature || rng.NextDouble() < ClimberShare))
+                    AddClimber(b, rng, new Vector3(p.x, 0f, p.y), from, s, climber);
                 b.SinkBase(from, 0.02f * size, 0.12f * size);
             }
             if (under != null)
@@ -338,8 +341,11 @@ namespace NaturalHistory.World
                 }
             AddLandFungi(b, rng, size, fungus, trees); // the odd tile (LandFungi.cs)
             smallBlobRadius = 0f;
-            return b.ToMesh($"Stand_{canopy.id}_{canopy2?.id}_{under?.id}");
+            return b.ToMesh($"Stand_{canopy.id}_{canopy2?.id}_{under?.id}_{climber?.id}");
         }
+
+        // Share of a stand's trees (besides the big middle one) that a climber grows on
+        const float ClimberShare = 0.4f;
 
         // Open ground covering the whole hex: many clumps of the main species, fewer of the second,
         // and the terrain's stones.

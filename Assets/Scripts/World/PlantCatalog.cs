@@ -16,9 +16,9 @@ namespace NaturalHistory.World
         public string group;          // e.g. "Lycopsid", "Seed fern", "Conifer", "Flowering plant"
         public string firstAge;       // GeologicalAge names; empty lastAge = still alive
         public string lastAge;
-        public string layer;          // "canopy" (forest trees) or "ground" (open ground, understory)
+        public string layer;          // "canopy" (forest trees), "ground" (open ground, understory), "climber" (lianas on forest trees) or "under"
         public List<string> terrains; // TerrainKind names as the map shows them in the plant's period
-        public List<string> forests;  // canopy: forest types it forms (Broadleaf, Conifer, Jungle)
+        public List<string> forests;  // canopy: forest types it forms (Broadleaf, Conifer, Jungle); climber: forest types it grows in
         public string form;           // mesh shape, see MapFeatureMeshes.AddCanopyPlant / AddGroundPlant
         public string shape;          // silhouette within the form (Broadleaf: Round, Dome, Oval, Tall, Slender, ...; see PlantShapes.cs); empty = the form's default
         public float rarity;          // 0 = common .. 1 = rare: lowers its chance to be a region's plant (colourful trees)

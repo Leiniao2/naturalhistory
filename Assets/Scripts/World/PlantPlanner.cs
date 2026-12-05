@@ -156,8 +156,26 @@ namespace NaturalHistory.World
             return candidates.Count == 0 ? null : Rank(cell, candidates).Item1;
         }
 
-        public Mesh Stand(System.Random rng, PlantDefinition canopy, PlantDefinition canopy2, PlantDefinition under, PlantDefinition fungus = null) =>
-            Variant(rng, $"s|{canopy.id}|{canopy2?.id}|{under?.id}|{fungus?.id}", () => MapFeatureMeshes.CreatePlantStand(rng, cellSize, canopy, canopy2, under, fungus));
+        public Mesh Stand(System.Random rng, PlantDefinition canopy, PlantDefinition canopy2, PlantDefinition under, PlantDefinition fungus = null,
+                          PlantDefinition climber = null) =>
+            Variant(rng, $"s|{canopy.id}|{canopy2?.id}|{under?.id}|{fungus?.id}|{climber?.id}",
+                    () => MapFeatureMeshes.CreatePlantStand(rng, cellSize, canopy, canopy2, under, fungus, climber));
+
+        // The climber of a forest tile (plants.json layer "climber": lianas, vines, stranglers), or
+        // null: the region's best-scoring climber of that forest type and terrain, and only where it
+        // scores well, so lianas hang in most jungles but only some broadleaf and conifer forests.
+        public PlantDefinition Climber(HexCell cell, string forest)
+        {
+            if (cell?.Terrain == null) return null;
+            string terrain = cell.Terrain.kind.ToString();
+            var pos = cell.Coordinates.ToWorldPosition(cellSize);
+            var best = alive.Where(p => p.layer == "climber" && p.forests.Contains(forest) && p.terrains.Contains(terrain))
+                            .OrderByDescending(p => Score(p, pos)).FirstOrDefault();
+            return best != null && Score(best, pos) > (forest == "Jungle" ? JungleClimbers : ForestClimbers) ? best : null;
+        }
+
+        // Noise score a climber needs to grow on a tile (noise spans about -1..1)
+        private const float JungleClimbers = -0.2f, ForestClimbers = 0.1f;
 
         // sparse: a few plants of the main species only (a thinly planted region, HexGrid.Barren)
         public Mesh Ground(System.Random rng, PlantDefinition main, PlantDefinition second, TerrainKind kind, bool sparse = false, PlantDefinition fungus = null)

@@ -27879,6 +27879,122 @@
   {
    "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
    "v": "この種の形質の課題が{0}%短くなり、進化のEPが{0}%安くなる"
+  },
+  {
+   "k": "Bougainvillea",
+   "v": "ブーゲンビリア"
+  },
+  {
+   "k": "Rattan",
+   "v": "籐（トウ）"
+  },
+  {
+   "k": "Monkey ladder",
+   "v": "モダマ"
+  },
+  {
+   "k": "Strangler fig",
+   "v": "絞め殺しのイチジク"
+  },
+  {
+   "k": "Ivy",
+   "v": "セイヨウキヅタ"
+  },
+  {
+   "k": "Honeysuckle",
+   "v": "ニオイニンドウ"
+  },
+  {
+   "k": "Climbing fern",
+   "v": "カニクサ"
+  },
+  {
+   "k": "Swiss cheese plant",
+   "v": "モンステラ"
+  },
+  {
+   "k": "Passionflower",
+   "v": "トケイソウ"
+  },
+  {
+   "k": "Pepper vine",
+   "v": "コショウ"
+  },
+  {
+   "k": "Kudzu",
+   "v": "クズ"
+  },
+  {
+   "k": "Greenbrier",
+   "v": "サルトリイバラ"
+  },
+  {
+   "k": "Grapevine",
+   "v": "ブドウ"
+  },
+  {
+   "k": "Chinese wisteria",
+   "v": "シナフジ"
+  },
+  {
+   "k": "A fern whose single fronds twine for metres up other plants.",
+   "v": "一枚の葉が何メートルも他の植物に巻きついてよじ登るシダ。"
+  },
+  {
+   "k": "Prickly vine climbing with tendrils, with clusters of dark berries.",
+   "v": "巻きひげでよじ登るとげのあるつる植物で、黒っぽい実を房につける。"
+  },
+  {
+   "k": "Woody vines draped over forest edges, hung with bunches of grapes; the grape family dates back to the Paleocene.",
+   "v": "森の縁を覆うように垂れ下がる木質のつるで、ブドウの房をつける。ブドウ科の歴史は暁新世にまでさかのぼる。"
+  },
+  {
+   "k": "Climbing palms that haul themselves through the canopy on whips armed with hooks.",
+   "v": "かぎ爪のついた鞭のような茎で林冠へと体を引き上げるつる性のヤシ。"
+  },
+  {
+   "k": "Evergreen ivy clinging to trunks with rows of tiny roots.",
+   "v": "小さな根を列のように出して幹にしがみつく常緑のツタ。"
+  },
+  {
+   "k": "An arum that climbs rainforest trunks, its huge leaves split and holed.",
+   "v": "熱帯雨林の幹をよじ登るサトイモ科の植物で、巨大な葉には切れ込みと穴がある。"
+  },
+  {
+   "k": "Climbing vine of Indian forests whose red berries dry into black pepper.",
+   "v": "インドの森のつる植物で、赤い実を乾かすと黒コショウになる。"
+  },
+  {
+   "k": "A fig that sprouts high on another tree and sends down roots that wrap and choke it.",
+   "v": "別の木の高い所で芽生え、根を垂らしてその木を包み込み、締め殺すイチジク。"
+  },
+  {
+   "k": "Giant liana with twisted stems and the longest pods of any legume, up to two metres.",
+   "v": "ねじれた茎をもつ巨大なつる植物で、マメ科で最も長い、2メートルにもなる莢をつける。"
+  },
+  {
+   "k": "Tendril vine with elaborate purple flowers, food plant of Heliconius butterflies.",
+   "v": "巻きひげでよじ登り、凝った形の紫の花を咲かせる。ドクチョウの食草。"
+  },
+  {
+   "k": "Fast-growing pea vine that smothers whole trees under a blanket of leaves.",
+   "v": "成長が速いマメ科のつる植物で、木をまるごと葉の毛布で覆い尽くしてしまう。"
+  },
+  {
+   "k": "Woody climber hung with white flowers, then fluffy silver seed heads.",
+   "v": "白い花を垂らし、花のあとはふわふわした銀色の種の房をつける木質のつる植物。"
+  },
+  {
+   "k": "Thorny scrambler of Brazilian forests, smothered in magenta bracts.",
+   "v": "ブラジルの森のとげのあるつる植物で、マゼンタ色の苞にびっしり覆われる。"
+  },
+  {
+   "k": "Woody twiner that climbs high into trees and hangs them with violet flower sprays.",
+   "v": "木の高みまで巻きつきながら登り、紫の花房を垂らす木質のつる植物。"
+  },
+  {
+   "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
+   "v": "森の縁に生える巻きつき型のつる植物で、甘い香りのクリーム色と黄色の花が蛾のために開く。"
   }
  ]
 }

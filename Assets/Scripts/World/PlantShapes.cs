@@ -288,6 +288,7 @@ namespace NaturalHistory.World
                     }
                     break;
                 }
+                case "Fir":
                 default: // fir: a dense, symmetrical cone
                     AddConifer(b, rng, root, s);
                     break;
@@ -331,6 +332,23 @@ namespace NaturalHistory.World
                          shape == "Berries" ? Berry : PinkBloom);
                     break;
                 }
+                case "Fronded": // seed-fern shrubs (Callistophyton, peltasperms): woody stems under a spray of arching fronds
+                    for (int i = 0, n = rng.Next(2, 4); i < n; i++)
+                    {
+                        var tip = root + new Vector3(Range(rng, -0.4f, 0.4f) * r, Range(rng, 0.6f, 0.9f) * r, Range(rng, -0.4f, 0.4f) * r);
+                        AddLimb(b, root, tip, 0.1f * r, 0.06f * r, Bark * 1.1f);
+                        AddFrondRosette(b, rng, tip, rng.Next(4, 7), 1.3f * r, 0.4f * r, 0.7f * r, 0.22f * r, L(FernGreen) * Range(rng, 0.9f, 1.08f));
+                    }
+                    break;
+                case "Fan": // Psygmophyllum, Phylladoderma: broad, stiff fan- or paddle-shaped leaves held up on short stalks
+                    for (int i = 0, n = rng.Next(5, 8); i < n; i++)
+                    {
+                        float a = (i / (float)n + Range(rng, -0.06f, 0.06f)) * Mathf.PI * 2f;
+                        AddFrond(b, root + up * 0.1f * r, new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)), Range(rng, 0.9f, 1.2f) * r, Range(rng, 0.8f, 1.2f) * r,
+                                 0.2f * r, 0.45f * r, leaf * Range(rng, 0.9f, 1.1f));
+                    }
+                    break;
+                case "Rounded":
                 default: // a few overlapping rounded clumps
                     AddBlob(b, rng, root + up * 0.3f * r, r, 0.7f, 0, leaf);
                     AddBlob(b, rng, root + new Vector3(0.6f, 0.15f, -0.3f) * r, r * 0.7f, 0.7f, 0, leaf * 0.92f);
