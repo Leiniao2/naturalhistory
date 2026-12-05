@@ -36,8 +36,8 @@ COAT = (0.36, 0.21, 0.11)        # dark reddish brown
 COAT_TIP = (0.58, 0.40, 0.22)    # sun-bleached golden tips of the guard hairs
 UNDERFUR = (0.18, 0.10, 0.06)    # dark gaps between the locks
 SKIN = (0.30, 0.27, 0.25)        # bare grey skin at the trunk tip and soles
-IVORY = (0.90, 0.85, 0.70)
-IVORY_BASE = (0.62, 0.52, 0.38)
+IVORY = (0.95, 0.92, 0.84)       # clean pale tusk tips
+IVORY_BASE = (0.78, 0.67, 0.46)  # yellowed, worn ivory at the sockets
 NAIL = (0.55, 0.50, 0.42)
 EYE = (0.06, 0.04, 0.03)
 
@@ -255,10 +255,10 @@ def tusks(mb):
                (s * 0.36, -1.24, 0.70), (s * 0.44, -1.40, 0.80), (s * 0.43, -1.53, 1.00),
                (s * 0.32, -1.58, 1.18), (s * 0.18, -1.52, 1.28)]
         rad = [0.058, 0.055, 0.051, 0.046, 0.040, 0.032, 0.020, 0.0]
-
-        def color(co, n):
-            return nh.lerp(IVORY_BASE, IVORY, nh.smoothstep(-0.95, -1.2, co.y))
-        mb.add(smooth_tube(pts, rad, steps=5, sides=12), color)
+        # ivory, set well off the dark coat: yellowed root to a clean tip (the gradient runs out
+        # to the forward-most bend; the inward curl beyond it stays clean)
+        color = nh.horn_gradient(pts[0], pts[4], nh.contrast(IVORY_BASE, COAT, 0.3), IVORY, start=0.05)
+        mb.add(smooth_tube(pts, rad, steps=5, sides=12), color, alpha=nh.IVORY_ALPHA)
 
 
 def build():

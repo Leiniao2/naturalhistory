@@ -29,6 +29,7 @@ SHELL_PALE = (0.62, 0.57, 0.49)
 SEAM = (0.22, 0.19, 0.16)
 SKIN = (0.46, 0.40, 0.37)
 HORN = (0.40, 0.35, 0.29)
+HORN_TIP = (0.12, 0.10, 0.09)
 EYE = (0.05, 0.04, 0.03)
 CLAW = (0.20, 0.17, 0.14)
 
@@ -105,13 +106,15 @@ def build():
     for sx in (-1, 1):
         root = hc + Vector((sx * 0.035, -0.13, 0.025))
         tip = root + Vector((sx * 0.015, 0.035, 0.15))
+        # keratin-sheathed: darker than the head shield, near-black at the tip
         mb.add(nh.tube([tuple(root), tuple(root.lerp(tip, 0.5)), tuple(tip)], [0.036, 0.025, 0.0], sides=10,
-                       scale_xy=(0.6, 1.0)), HORN)
+                       scale_xy=(0.6, 1.0)),
+               nh.horn_gradient(root, tip, nh.contrast(HORN, SHELL), HORN_TIP), alpha=nh.HORN_ALPHA)
     for sx in (-1, 1):
         mb.add(nh.ellipsoid(tuple(hc + Vector((sx * 0.085, -0.06, 0.02))), (0.013,) * 3, subdivisions=2), EYE)
     for c, ln in claws:
         mb.add(nh.tube([tuple(c + Vector((0, 0.02, 0.01))), tuple(c + Vector((0, -ln, -0.018)))], [0.010, 0.0], sides=5),
-               CLAW)
+               CLAW, alpha=nh.HORN_ALPHA)
     obj = mb.to_object("PeltephilusFerox")
     nh.ground_to_zero(obj)
     return obj

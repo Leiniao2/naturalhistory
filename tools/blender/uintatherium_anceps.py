@@ -21,6 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 
+KNOB = (0.58, 0.52, 0.44)       # skin-covered bony knobs: darker root, weathered pale tips
+KNOB_TIP = (0.84, 0.80, 0.70)
+
 SPEC = q.Spec(
     name="UintatheriumAnceps",
     length=1.1, shoulder=0.86, hip=0.80, width=0.25, depth=0.27, belly=1.1,
@@ -31,11 +34,11 @@ SPEC = q.Spec(
     tail_len=0.25, tail_r=0.04, tail_angle=-60, tail_tuft=0.03,
     horns=[
         Horn(base=(0.10, -0.98, 0.06), direction=(0.25, -0.3, 1), length=0.16, radius=0.07, tip=0.7, fuse=True,
-             color=(0.40, 0.36, 0.32)),
+             color=KNOB, tip_color=KNOB_TIP),
         Horn(base=(0.20, -0.52, 0.12), direction=(0.45, -0.1, 1), length=0.24, radius=0.085, tip=0.7, fuse=True,
-             color=(0.40, 0.36, 0.32)),
+             color=KNOB, tip_color=KNOB_TIP),
         Horn(base=(0.22, 0.12, 0.28), direction=(0.35, 0.25, 1), length=0.3, radius=0.1, tip=0.65, fuse=True,
-             color=(0.40, 0.36, 0.32)),
+             color=KNOB, tip_color=KNOB_TIP),
         Horn(base=(0.15, -0.62, -0.2), direction=(0.05, 0.12, -1), length=0.42, radius=0.045, flat=0.55, bend=0.35,
              bend_dir=(0, 1, 0), color=(0.88, 0.84, 0.72)),
     ],

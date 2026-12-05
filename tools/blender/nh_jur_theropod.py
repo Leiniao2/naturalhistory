@@ -58,7 +58,7 @@ class Spec:
     voxel: float = 0.012
     max_tris: int = 14000
     neck_frill: float = 0.0            # extra throat depth
-    extras: Optional[Callable] = None  # extras(ctx) -> (fused [(bm, col)], crisp [(bm, col)])
+    extras: Optional[Callable] = None  # extras(ctx) -> (fused [(bm, col)], crisp [(bm, col[, alpha])])
     detail: Optional[Callable] = None  # detail(mb, ctx): add more crisp parts
     pebble: float = 0.0015
 
@@ -237,8 +237,7 @@ def build(sp):
         top, bot, w = ctx.head_row(0.9)
         mb.add(nh.ellipsoid(ctx.head(0.9, x=sx * w * 0.6, z=top * 0.7), (sp.eye_r * 0.4, sp.eye_r * 0.7, sp.eye_r * 0.35), subdivisions=1), kit.PUPIL)
     kit.claws(mb, crisp_claws, sp.claw_color)
-    for bm, col in extra_crisp:
-        mb.add(bm, col, smooth=False)
+    kit.add_crisp(mb, extra_crisp)
     if sp.detail:
         sp.detail(mb, ctx)
     return kit.finish(mb, sp.name)

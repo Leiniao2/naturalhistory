@@ -24,6 +24,7 @@ import nh_pal_quad as q  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 CLAW = (0.82, 0.76, 0.62)
+CLAW_TIP = (0.48, 0.42, 0.34)   # darker toward the point
 
 SPEC = q.Spec(
     name="EpoicotheriumUnicum",
@@ -52,7 +53,8 @@ def claws(mb, L, surf):
             d = Vector((math.sin(a) * 0.3, -1, -0.35)).normalized()
             tip = root + d * 0.09 * size + Vector((0, 0, -0.03 * size))
             mid = root.lerp(tip, 0.5) + Vector((0, -0.01, 0.015 * size))
-            mb.add(nh.tube([tuple(root), tuple(mid), tuple(tip)], [0.018 * size, 0.012 * size, 0.0], sides=6), CLAW)
+            mb.add(nh.tube([tuple(root), tuple(mid), tuple(tip)], [0.018 * size, 0.012 * size, 0.0], sides=6),
+                   nh.horn_gradient(root, tip, CLAW, CLAW_TIP), alpha=nh.HORN_ALPHA)
 
 
 if __name__ == "__main__":

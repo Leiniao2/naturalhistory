@@ -24,6 +24,7 @@ from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
 CLAW = (0.25, 0.22, 0.18)
+CLAW_TIP = (0.55, 0.50, 0.42)   # worn paler toward the point
 
 SPEC = q.Spec(
     name="EurotamanduaJoresi",
@@ -47,7 +48,8 @@ def claws(mb, L, surf):
         for dx, size in ((0.0, 1.0), (0.018 * (1 if x > 0 else -1), 0.6)):
             p0 = foot + Vector((dx, -s.foot_r * 0.9, s.foot_r * 0.6))
             pts = [p0, p0 + Vector((0, -0.04 * size, -0.005)), p0 + Vector((0, -0.065 * size, -0.03 * size))]
-            mb.add(nh.tube([tuple(p) for p in pts], [0.012 * size, 0.008 * size, 0.0], sides=6), CLAW)
+            mb.add(nh.tube([tuple(p) for p in pts], [0.012 * size, 0.008 * size, 0.0], sides=6),
+                   nh.horn_gradient(pts[0], pts[-1], CLAW, CLAW_TIP), alpha=nh.HORN_ALPHA)
 
 
 if __name__ == "__main__":

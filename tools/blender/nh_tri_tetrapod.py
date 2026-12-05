@@ -39,6 +39,8 @@ TOOTH = (0.93, 0.90, 0.80)
 CLAW = (0.12, 0.10, 0.08)
 PUPIL = (0.02, 0.02, 0.02)
 MOUTH_LINE = (0.16, 0.11, 0.09)
+IVORY = (0.78, 0.68, 0.48)        # tusk root: yellowish ivory ...
+IVORY_TIP = (0.95, 0.92, 0.84)    # ... to a clean pale tip
 
 
 # ---------------------------------------------------------------- geometry helpers
@@ -158,6 +160,17 @@ def curved_spike(base, direction, length, r, bend=Vector((0, 0, 0)), sides=7):
     pts = [b, b + d * length * 0.4 + Vector(bend) * 0.1 * length,
            b + d * length * 0.75 + Vector(bend) * 0.35 * length, b + d * length + Vector(bend) * 0.7 * length]
     return nh.tube(pts, [r, r * 0.72, r * 0.4, 0.0], sides=sides)
+
+
+def tusk(mb, base, direction, length, r, bend=(0, 0, 0), against=None, root=IVORY, tip=IVORY_TIP, sides=7):
+    """A curved_spike tusk in ivory (its own shader material): yellowish root, set off from the
+    `against` colour (the skin), turning to a clean pale tip."""
+    b, d = Vector(base), Vector(direction).normalized()
+    end = b + d * length + Vector(bend) * 0.7 * length
+    if against is not None:
+        root = nh.contrast(root, against)
+    mb.add(curved_spike(b, d, length, r, bend=Vector(bend), sides=sides), nh.horn_gradient(b, end, root, tip),
+           alpha=nh.IVORY_ALPHA)
 
 
 def panel(points, thickness):
@@ -523,12 +536,14 @@ def add_claws(mb, tips):
     for tip, d, r, cl in tips:
         base = tip - d * 0.004 + Vector((0, 0, 0.003))
         end = tip + d * cl + Vector((0, 0, -cl * 0.45))
-        mb.add(nh.tube([base, base + d * cl * 0.45, end], [r * 0.7, r * 0.5, 0.0], sides=6), CLAW)
+        mb.add(nh.tube([base, base + d * cl * 0.45, end], [r * 0.7, r * 0.5, 0.0], sides=6), CLAW,
+               alpha=nh.HORN_ALPHA)
 
 
 def add_plates(mb, surf, spec):
     """plates: dict(xs=(x offsets), y0, y1, step, size, kind='plate'|'knob'|'spike', height,
-    col, keel_col, taper, follow=callable y->x (tail sway), shrink)"""
+    col, keel_col, taper, follow=callable y->x (tail sway), shrink, alpha=shader mark (nh.HORN_ALPHA
+    for keratin spikes, nh.IVORY_ALPHA for bony knobs; default 1 = skin))"""
     for pd in spec.plates:
         y = pd["y0"]
         follow = pd.get("follow", lambda yy: 0.0)
@@ -543,14 +558,16 @@ def add_plates(mb, surf, spec):
                 kind = pd.get("kind", "plate")
                 col = pd.get("col", (0.2, 0.17, 0.13))
                 kc = pd.get("keel_col", col)
+                al = pd.get("alpha", 1.0)
                 if kind == "spike":
                     h = pd.get("height", 3.0) * size
                     out = (n + Vector((math.copysign(pd.get("splay", 0.0), x0) if x0 else 0, 0.25, 0))).normalized()
                     mb.add(cone(loc - n * size * 0.2, loc + out * h, size * 0.55, sides=7),
-                           lambda co, nn, l=loc, h=h: nh.lerp(col, kc, min(1.0, (co - l).length / h)))
+                           lambda co, nn, l=loc, h=h: nh.lerp(col, kc, min(1.0, (co - l).length / h)), alpha=al)
                     continue
                 if kind == "knob":
-                    mb.add(nh.ellipsoid(loc, (size, size, size * pd.get("height", 0.6)), subdivisions=2), col)
+                    mb.add(nh.ellipsoid(loc, (size, size, size * pd.get("height", 0.6)), subdivisions=2), col,
+                           alpha=al)
                     continue
                 rx = size * pd.get("wide", 1.0)
                 ry, rz = size, size * 0.18
@@ -566,7 +583,7 @@ def add_plates(mb, surf, spec):
 
                 def pc(co, _nn, c=loc, up=n.copy(), k=size):
                     return nh.lerp(col, kc, nh.smoothstep(0.18 * k, 0.36 * k, (co - c).dot(up)))
-                mb.add(plate, pc)
+                mb.add(plate, pc, alpha=al)
             y += pd["step"] * (1.0 - pd.get("shrink", 0.0) * t)
 
 

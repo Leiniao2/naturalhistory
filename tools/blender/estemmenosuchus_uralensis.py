@@ -42,10 +42,12 @@ HIDE = (0.46, 0.41, 0.36)        # slate-brown
 HIDE_DARK = (0.27, 0.24, 0.21)
 BELLY = (0.70, 0.64, 0.56)
 MOTTLE = (0.20, 0.18, 0.16)
-HORN = (0.56, 0.42, 0.34)        # rusty flush on the ornaments
-HORN_TIP = (0.74, 0.62, 0.50)
+HORN = (0.72, 0.52, 0.38)        # rusty flush on the ornaments (bone: their own shader material)
+HORN_TIP = (0.90, 0.84, 0.72)
 LIP = (0.12, 0.10, 0.09)
 TOOTH = (0.93, 0.89, 0.76)
+TUSK_ROOT = (0.78, 0.68, 0.48)   # canines and big incisors: ivory, creamy root to a pale tip
+TUSK_TIP = (0.95, 0.92, 0.84)
 CLAW = (0.14, 0.12, 0.10)
 EYE = (0.55, 0.32, 0.10)
 PUPIL = (0.02, 0.02, 0.02)
@@ -368,7 +370,7 @@ def paint(co, n):
         c = nh.lerp(c, LIP, 0.8 * (1.0 - lip_dist(co)))
     t = ornament(co)
     if t > 0.0:
-        c = nh.lerp(c, HORN, nh.smoothstep(0.0, 0.5, t))
+        c = nh.lerp(c, nh.contrast(HORN, HIDE), nh.smoothstep(0.0, 0.5, t))
         c = nh.lerp(c, HORN_TIP, nh.smoothstep(0.65, 1.0, t))
     # pale gland pores
     pore = noise.cell(co * 55.0)
@@ -408,7 +410,11 @@ def teeth(mb, surf):
         out = out.normalized() if out.length > 1e-4 else Vector()
         base = loc - out * 0.006
         tip = loc + Vector((0, 0, -ln)) + out * 0.006
-        mb.add(nh.tube([base, base.lerp(tip, 0.5) + out * 0.002, tip], [r, r * 0.8, 0.0], sides=8), TOOTH)
+        bm = nh.tube([base, base.lerp(tip, 0.5) + out * 0.002, tip], [r, r * 0.8, 0.0], sides=8)
+        if ln < 0.03:
+            mb.add(bm, TOOTH)
+        else:   # the big ones (incisors, canine tusks) in ivory
+            mb.add(bm, nh.horn_gradient(base, tip, TUSK_ROOT, TUSK_TIP), alpha=nh.IVORY_ALPHA)
 
 
 def head_details(mb, surf):
@@ -429,7 +435,18 @@ def claws(mb, tips):
     for tip, d, r in tips:
         base = tip - d * 0.008 + Vector((0, 0, 0.006))
         end = tip + d * 0.026 + Vector((0, 0, -0.012))
-        mb.add(nh.tube([base, base + d * 0.012, end], [r * 0.7, r * 0.5, 0.0], sides=6), CLAW)
+        mb.add(nh.tube([base, base + d * 0.012, end], [r * 0.7, r * 0.5, 0.0], sides=6), CLAW, alpha=nh.HORN_ALPHA)
+
+
+def mark_ornaments(mb, first_face):
+    """The horns and cheek flanges are fused into the skin; mark them (faces from first_face on,
+    the fused skin) as bone so the shader draws them as their own material."""
+    mb.bm.faces.ensure_lookup_table()
+    for f in mb.bm.faces[first_face:]:
+        for loop in f.loops:
+            if ornament(loop.vert.co) > 0.25:
+                c = loop[mb.col]
+                loop[mb.col] = (c[0], c[1], c[2], nh.IVORY_ALPHA)
 
 
 # ---------------------------------------------------------------- build / preview
@@ -450,7 +467,9 @@ def build():
     teeth(mb, surf)
     head_details(mb, surf)
     claws(mb, claw_tips)
+    n0 = len(mb.bm.faces)
     mb.add(fused, paint)
+    mark_ornaments(mb, n0)
     obj = mb.to_object(NAME, roughness=0.55)
     nh.ground_to_zero(obj)
     return obj

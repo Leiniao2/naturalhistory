@@ -27,7 +27,7 @@ SPEC = q.Spec(
     head_len=0.46, head_r=(0.09, 0.10), snout_r=(0.05, 0.06), head_pitch=60,
     ears="point", ear_size=0.09,
     tail_len=0.42, tail_r=0.025, tail_tuft=0.04, tail_droop=0.95,
-    horns=[dict(t=0.30, s=sx * 0.08, u=0.28, len=0.20, r=0.028, dir=(sx * 0.25, 0.9, 0.7), bend=(0, 0.2, -0.3), tip=0.012,
+    horns=[dict(material="bone", t=0.30, s=sx * 0.08, u=0.28, len=0.20, r=0.028, dir=(sx * 0.25, 0.9, 0.7), bend=(0, 0.2, -0.3), tip=0.012,
                 color=(0.35, 0.26, 0.18)) for sx in (-1, 1)],
     coat=(0.55, 0.33, 0.20), dark=(0.33, 0.19, 0.11), pale=(0.85, 0.78, 0.66),
     pattern=q.combine(q.lower_legs((0.86, 0.80, 0.70), z1=0.5, amount=0.85),

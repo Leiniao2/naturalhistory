@@ -27995,6 +27995,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "숲 가장자리의 감는 덩굴로, 나방을 위해 피어나는 달콤한 크림색과 노란색 꽃이 핀다."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "저장 폴더 열기"
+  },
+  {
+   "k": "Autosave",
+   "v": "자동 저장"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "아직 저장된 게임이 없습니다"
+  },
+  {
+   "k": "No saved games",
+   "v": "저장된 게임이 없습니다"
+  },
+  {
+   "k": "Unreadable",
+   "v": "읽을 수 없음"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "\"{0}\"에 저장했습니다"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "\"{0}\"을(를) 불러왔습니다"
   }
  ]
 }

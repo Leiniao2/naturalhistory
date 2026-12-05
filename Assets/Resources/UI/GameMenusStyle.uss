@@ -176,11 +176,38 @@
 /* ---------- Save slots ---------- */
 
 .slots-panel {
-    width: 640px;
+    width: 760px;
 }
 
+/* as many saves as the player has made: the list scrolls */
 .slot-list {
+    max-height: 460px;
     margin-bottom: 12px;
+}
+
+.slot-new {
+    flex-direction: row;
+    align-items: center;
+    margin: 4px 0 8px 0;
+}
+
+.slot-new-name {
+    flex-grow: 1;
+    margin: 0;
+    font-size: 18px;
+}
+
+.slot-new-name .unity-text-field__input {
+    padding: 8px 10px;
+    color: rgb(235, 228, 205);
+    background-color: rgba(6, 10, 8, 0.75);
+    border-width: 1px;
+    border-color: rgba(190, 154, 88, 0.55);
+    border-radius: 4px;
+}
+
+.slot-row.current {
+    border-color: rgba(230, 200, 120, 0.8);
 }
 
 .slot-row {
@@ -2804,7 +2831,7 @@
 
 .trait-node {
     width: 350px;   /* TreePanel.NodeWidth / NodeHeight */
-    height: 100px;
+    height: 124px;
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
@@ -2842,8 +2869,8 @@
     font-size: 12px;
     -unity-font-style: bold;
     color: rgb(150, 220, 140);
-    white-space: normal;   /* an item's effects can take two lines */
-    max-height: 32px;
+    white-space: normal;   /* an item's effects can take three lines */
+    max-height: 48px;
     overflow: hidden;
 }
 

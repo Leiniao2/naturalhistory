@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_quad as q  # noqa: E402
-from nh_pal_quad import Horn  # noqa: E402,F401
+from nh_pal_quad import Horn  # noqa: E402
 
 SPEC = q.Spec(
     name="ParaceratheriumTransouralicum",
@@ -28,6 +28,9 @@ SPEC = q.Spec(
     head_len=0.46, head_w=0.34, head_h=0.38, snout=0.8, snout_r=(0.3, 0.24), snout_tilt=30, jaw=0.75, jaw_r=0.2,
     ear=0.24, ear_angle=25, eye=0.05, eye_pos=(0.3, -0.25, 0.1),
     tail_len=0.38, tail_r=0.04, tail_angle=-72, tail_tuft=0.035,
+    # downward-pointing, tusk-like upper incisors
+    horns=[Horn(base=(0.07, -1.04, -0.55), direction=(0.05, -0.3, -1), length=0.2, radius=0.035,
+                color=(0.88, 0.84, 0.72))],
     coat=(0.52, 0.49, 0.45), back=(0.42, 0.40, 0.37), pale=(0.62, 0.59, 0.55), pale_amt=0.5, skin=0.6, fur=0.3,
     voxel=0.016, max_tris=14000, ground=(0.52, 0.48, 0.34),
 )

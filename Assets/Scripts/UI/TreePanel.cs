@@ -22,10 +22,10 @@ namespace NaturalHistory.UI
     public class TreePanel
     {
         private const float ColumnWidth = 400f;
-        private const float RowHeight   = 120f;
+        private const float RowHeight   = 144f;
         private const float Padding     = 24f;
         private const float NodeWidth   = 350f; // .trait-node in the USS
-        private const float NodeHeight  = 100f;
+        private const float NodeHeight  = 124f;
 
         private const float ForkRadius  = 10f;   // rounded corners of the lines, as in the Evolution Tree
 

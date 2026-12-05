@@ -22,7 +22,8 @@ import nh_model as nh  # noqa: E402
 import nh_pal_quad as q  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
-SHIELD = (0.36, 0.32, 0.29)
+SHIELD = (0.64, 0.57, 0.45)       # skin-covered bone: darker root, weathered pale rim
+SHIELD_TIP = (0.80, 0.75, 0.63)
 
 SPEC = q.Spec(
     name="EmbolotheriumAndrewsi",
@@ -42,11 +43,14 @@ def shield(b, L):
     thickened, slightly notched rim, plus a ridge joining it to the face."""
     k = L.s.head_len
     rot = Matrix.Rotation(math.radians(25 - L.s.head_tilt), 3, "X")
+    # bone, fused for a seamless join and re-marked afterwards (q.add_marked)
+    paint = nh.horn_gradient(L.h(0, -0.92, 0.0), L.h(0, -1.14, 0.86), nh.contrast(SHIELD, L.s.coat), SHIELD_TIP)
     for (x, y, z, rx, ry, rz) in ((0, -0.98, 0.42, 0.42, 0.11, 0.42),       # the plate, leaning forward
                                   (0, -0.92, 0.12, 0.30, 0.22, 0.24),       # its thick base on the nasals
                                   (0.25, -1.14, 0.74, 0.17, 0.11, 0.13),    # rounded upper corners
                                   (-0.25, -1.14, 0.74, 0.17, 0.11, 0.13)):
-        b.add(nh.ellipsoid(L.h(x, y, z), (rx * k, ry * k, rz * k), subdivisions=3, rotation=rot), SHIELD)
+        q.add_marked(b, L, nh.ellipsoid(L.h(x, y, z), (rx * k, ry * k, rz * k), subdivisions=3, rotation=rot), paint,
+                     nh.IVORY_ALPHA)
 
 
 if __name__ == "__main__":

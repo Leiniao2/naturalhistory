@@ -29,6 +29,7 @@ SHELL = (0.36, 0.32, 0.18)
 SHELL_DARK = (0.20, 0.17, 0.10)
 SEAM = (0.12, 0.10, 0.07)
 SPIKE = (0.50, 0.44, 0.30)
+SPIKE_TIP = (0.20, 0.17, 0.12)
 BEAK = (0.18, 0.15, 0.11)
 
 SC = Vector((0.0, -0.07, 0.255))       # shell centre (rim height)
@@ -78,6 +79,12 @@ def noise_k(co):
     return 0.5 + 0.5 * noise.noise(co * 9.0)
 
 
+def spike(mb, base, tip, r):
+    """A horn-sheathed spike: its own (keratin) material, pale at the root, dark at the point."""
+    root = nh.contrast(SPIKE, SHELL)
+    mb.add(tt.cone(base, tip, r, sides=5), nh.horn_gradient(base, tip, root, SPIKE_TIP), alpha=nh.HORN_ALPHA)
+
+
 def shell(mb, surf, spec):
     mb.add(tt.dome(SC, RX, RY, RZ, 0.06, power=2.1, segments=96, rings=40,
                    ridge=lambda x, y: 0.025 * math.exp(-(x / 0.05) ** 2)), shell_col)
@@ -90,21 +97,21 @@ def shell(mb, surf, spec):
         base = SC + Vector((d.x * RX * 0.97, d.y * RY * 0.97, -0.005))
         if math.sin(a) < -0.85:      # leave the neck opening clear
             continue
-        mb.add(tt.cone(base, base + Vector((d.x, d.y * 0.8, -0.15)).normalized() * 0.05, 0.02, sides=5), SPIKE)
+        spike(mb, base, base + Vector((d.x, d.y * 0.8, -0.15)).normalized() * 0.05, 0.02)
     # neck spines and tail club spikes
     for y, sx, z in ((-0.80, 1, 0.27), (-0.74, 1, 0.27), (-0.68, 1, 0.28)):
         for s in (1, -1):
             base = Vector((s * 0.045, y, z))
-            mb.add(tt.cone(base, base + Vector((s * 0.04, 0.01, 0.025)), 0.012, sides=5), SPIKE)
+            spike(mb, base, base + Vector((s * 0.04, 0.01, 0.025)), 0.012)
     for y in (0.60, 0.68, 0.76, 0.84, 0.90):
         loc, n = surf.hit((0.0, y, 2.0), (0, 0, -1))
         if loc is None:
             continue
-        mb.add(tt.cone(loc - n * 0.004, loc + (n + Vector((0, 0.4, 0))).normalized() * 0.03, 0.011, sides=5), SPIKE)
+        spike(mb, loc - n * 0.004, loc + (n + Vector((0, 0.4, 0))).normalized() * 0.03, 0.011)
         for s in (1, -1):
             loc2, n2 = surf.hit((s * 2.0, y, loc.z - 0.02), (-s, 0, 0))
             if loc2 is not None:
-                mb.add(tt.cone(loc2 - n2 * 0.004, loc2 + n2 * 0.028, 0.010, sides=5), SPIKE)
+                spike(mb, loc2 - n2 * 0.004, loc2 + n2 * 0.028, 0.010)
 
 
 def paint_extra(co, n, c, spec):

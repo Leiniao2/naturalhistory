@@ -26,7 +26,8 @@ import nh_jur_theropod as th  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 BEAK = (0.18, 0.15, 0.12)
-TUSK = (0.96, 0.93, 0.82)
+TUSK = (0.78, 0.68, 0.48)          # caniniform tusks: ivory (IVORY_ALPHA), cream root ...
+TUSK_TIP = (0.95, 0.92, 0.84)      # ... clean pale tip
 BRISTLE = (0.16, 0.10, 0.07)
 
 
@@ -55,9 +56,11 @@ def details(mb, ctx):
     for sx in (1, -1):
         top, bot, w = ctx.head_row(0.78)
         b = ctx.head(0.8, x=sx * w * 0.9, z=-0.02)
-        kit.teeth(mb, [(b, b + ctx.head_dir((sx * 0.004, -0.006, 0.055)), 0.01)], TUSK)
+        tip = b + ctx.head_dir((sx * 0.004, -0.006, 0.055))
+        kit.teeth(mb, [(b, tip, 0.01)], nh.horn_gradient(b, tip, TUSK, TUSK_TIP), alpha=nh.IVORY_ALPHA)
         b = ctx.head(0.74, x=sx * w * 0.92, z=0.005)
-        kit.teeth(mb, [(b, b + ctx.head_dir((sx * 0.003, 0.004, -0.04)), 0.009)], TUSK)
+        tip = b + ctx.head_dir((sx * 0.003, 0.004, -0.04))
+        kit.teeth(mb, [(b, tip, 0.009)], nh.horn_gradient(b, tip, TUSK, TUSK_TIP), alpha=nh.IVORY_ALPHA)
 
 
 def mask(co, n, c):

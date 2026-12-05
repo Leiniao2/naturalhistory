@@ -27639,6 +27639,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "Rampicante volubile dei margini dei boschi con fiori dolci, color crema e giallo, che si aprono per le falene."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "Apri cartella dei salvataggi"
+  },
+  {
+   "k": "Autosave",
+   "v": "Salvataggio automatico"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "Ancora nessun salvataggio"
+  },
+  {
+   "k": "No saved games",
+   "v": "Nessun salvataggio"
+  },
+  {
+   "k": "Unreadable",
+   "v": "Illeggibile"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "Salvato «{0}»"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "Caricato «{0}»"
   }
  ]
 }

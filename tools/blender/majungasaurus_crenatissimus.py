@@ -4,7 +4,7 @@ Procedural Majungasaurus crenatissimus (Late Cretaceous abelisaurid, Madagascar)
 A stocky 7-metre theropod with a short, deep, blunt skull whose thick roof bears a single
 rounded horn-knob and rough, bumpy skin, a thick muscular neck, absurdly tiny arms and short,
 powerful legs. Dark red-brown with a grey-tan flank, rows of large feature scales and a
-pale belly; the knob and face darker.
+pale belly; the face darker, the knob pale horn.
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -25,7 +25,8 @@ BACK = (0.36, 0.16, 0.12)
 FLANK = (0.56, 0.42, 0.32)
 BELLY = (0.86, 0.78, 0.64)
 FACE = (0.24, 0.12, 0.10)
-KNOB = (0.62, 0.50, 0.40)
+KNOB = (0.62, 0.50, 0.40)          # horn-knob: keratin-capped (HORN_ALPHA), paler worn top
+KNOB_TOP = (0.80, 0.72, 0.60)
 
 
 def make():
@@ -49,7 +50,8 @@ def make():
     knob = Vector((0, c.y, c.z + hh * 0.95))
 
     def crisp(mb, s):
-        mb.add(nh.ellipsoid(tuple(knob), (0.022, 0.03, 0.022), subdivisions=2), KNOB)
+        dn.horn(mb, nh.ellipsoid(tuple(knob), (0.022, 0.03, 0.022), subdivisions=2),
+                knob - Vector((0, 0, 0.022)), knob + Vector((0, 0, 0.022)), KNOB, KNOB_TOP, against=FACE)
     s.crisp = crisp
     return s
 

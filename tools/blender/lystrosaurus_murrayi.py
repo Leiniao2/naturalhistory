@@ -38,7 +38,8 @@ HIDE_DARK = (0.30, 0.26, 0.20)
 BELLY = (0.72, 0.64, 0.52)
 MOTTLE = (0.22, 0.19, 0.15)
 BEAK = (0.13, 0.11, 0.09)
-TUSK = (0.90, 0.86, 0.72)
+TUSK = (0.78, 0.68, 0.48)        # tusk root: yellowish ivory ...
+TUSK_TIP_COL = (0.95, 0.92, 0.84)  # ... to a clean pale tip
 CLAW = (0.16, 0.13, 0.10)
 EYE = (0.26, 0.17, 0.08)
 PUPIL = (0.02, 0.02, 0.02)
@@ -219,14 +220,14 @@ def build():
         tip = HEAD @ (TUSK_TIP * Vector((sx, 1, 1)))
         mid = root.lerp(tip, 0.5) + Vector((0, -0.006, 0))
         mb.add(nh.tube([root + Vector((0, 0.004, 0.02)), mid, tip], [0.021, 0.017, 0.0], sides=12),
-               lambda co, n: nh.lerp(TUSK, (0.70, 0.62, 0.46), nh.smoothstep(0.21, 0.27, co.z)))
+               nh.horn_gradient(root, tip, nh.contrast(TUSK, HIDE), TUSK_TIP_COL, start=0.25), alpha=nh.IVORY_ALPHA)
         e = EYE_C * Vector((sx, 1, 1))
         mb.add(H(nh.ellipsoid(e, (0.023, 0.025, 0.022), subdivisions=2)), EYE)
         mb.add(H(nh.ellipsoid(e + Vector((sx * 0.015, -0.009, 0.002)), (0.008, 0.010, 0.011), subdivisions=1)), PUPIL)
         mb.add(H(nh.ellipsoid((sx * 0.030, -0.668, 0.405), (0.009, 0.007, 0.006), subdivisions=1)), PUPIL)  # nostril
     for base, d, r in CLAWS:
         mb.add(nh.tube([base + Vector((0, 0, 0.004)), base + d * 0.018 + Vector((0, 0, -0.006))], [r, 0.0], sides=6),
-               CLAW)
+               CLAW, alpha=nh.HORN_ALPHA)
     obj = mb.to_object(NAME, roughness=0.7)
     nh.ground_to_zero(obj)
     return obj

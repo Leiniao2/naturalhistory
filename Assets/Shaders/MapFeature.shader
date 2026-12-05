@@ -8,7 +8,8 @@
 // (water plants on the seabed: HexGrid.Under uses a material with it set). _Fur draws a coat of
 // hair on mammals (MapFeatureFur.cginc; World/AnimalFur sets it per renderer). Leaf clumps (vertex
 // colour alpha 0) get a procedural leaf texture (MapFeatureLeaves.cginc). _Jaw swings a marked
-// lower jaw open about its hinge (ApplyJaw; ColonyGroup.Jaw drives it).
+// lower jaw open about its hinge (ApplyJaw; ColonyGroup.Jaw drives it). Horn and ivory (vertex
+// colour alpha 0.08..0.2) take no coat and have their own sheen (MapFeatureFur HornKind).
 Shader "NaturalHistory/MapFeature"
 {
     Properties
@@ -232,7 +233,11 @@ Shader "NaturalHistory/MapFeature"
                 // next to it: its own shadow (the body over the legs, the head over the neck) came
                 // out as jagged black blots. On animals the shadow takes only part of the sun.
                 half  shadow = lerp(main.shadowAttenuation, 1.0, 0.45 * saturate(_Creature.x));
-                half3 direct = FurLight(albedo, n, main.direction, view, max(_Fur.x, _Fur.z * 0.6)) * main.color * (shadow * ao.x);
+                // horn and ivory (HornKind) take plain light plus their own highlight
+                float horn   = HornKind(i.color.a);
+                half  coat   = horn > 0.0 ? 0.0 : max(_Fur.x, _Fur.z * 0.6);
+                half3 direct = (FurLight(albedo, n, main.direction, view, coat) + HornLight(n, main.direction, view, horn))
+                             * main.color * (shadow * ao.x);
                 half3 other  = albedo * (NHAdditionalLambert(i.positionWS, n) * ao.x + SampleSH(n) * ao.y);
                 return half4(MixFog(direct + other, i.fogFactor), 1);
             }

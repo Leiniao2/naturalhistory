@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NaturalHistory.Core;
+using NaturalHistory.Data;
 using NaturalHistory.Evolution;
 using NaturalHistory.Players;
 using NaturalHistory.Progression;
@@ -58,22 +59,99 @@ namespace NaturalHistory.Save
         public DateTime SavedAt => DateTime.TryParse(savedAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t) ? t.ToLocalTime() : DateTime.MinValue;
     }
 
-    // JSON save files in {persistentDataPath}/Saves/slot{N}.json, and the autosave (AutoSlot), written
-    // at the start of every turn, in autosave.json
+    // A save file in the Saves folder, as the save/load lists show it
+    public class SaveEntry
+    {
+        public string File;     // its name without ".json": what Save, Load and Delete take
+        public bool IsAuto;     // written by the game at the start of a turn
+        public SaveData Data;   // null if unreadable
+        public DateTime SavedAt;
+    }
+
+    // JSON save files in {persistentDataPath}/Saves, as many as the player likes, each named by the
+    // player (as in Civilization); the game's own autosaves, written at the start of every turn, are
+    // autosave_<turn>.json, the newest AutosavesKept of them kept. Saves from the three-slot days
+    // (slot1.json…, autosave.json) still list and load.
     public static class SaveSystem
     {
-        public const int SlotCount = 3;
-        public const int AutoSlot  = 0;
+        public const int AutosavesKept = 10;
+        public const string AutoPrefix = "autosave";
 
-        private static string Folder => Path.Combine(Application.persistentDataPath, "Saves");
-        private static string PathFor(int slot) => Path.Combine(Folder, slot == AutoSlot ? "autosave.json" : $"slot{slot}.json");
+        public static string Folder => Path.Combine(Application.persistentDataPath, "Saves");
+        private static string PathFor(string file) => Path.Combine(Folder, file + ".json");
 
-        // Reads a slot without applying it (for the save/load list). Null if empty or unreadable.
-        public static SaveData Peek(int slot)
+        // Every save in the folder, newest first
+        public static List<SaveEntry> List()
         {
-            var path = PathFor(slot);
-            if (!File.Exists(path)) return null;
-            try { return JsonUtility.FromJson<SaveData>(File.ReadAllText(path)); }
+            var list = new List<SaveEntry>();
+            if (!Directory.Exists(Folder)) return list;
+            foreach (var path in Directory.GetFiles(Folder, "*.json"))
+            {
+                var file = Path.GetFileNameWithoutExtension(path);
+                var data = PeekCached(path, file);
+                list.Add(new SaveEntry
+                {
+                    File = file,
+                    IsAuto = file.StartsWith(AutoPrefix, StringComparison.OrdinalIgnoreCase),
+                    Data = data,
+                    SavedAt = data != null && data.SavedAt != DateTime.MinValue ? data.SavedAt : System.IO.File.GetLastWriteTime(path),
+                });
+            }
+            list.Sort((x, y) => y.SavedAt.CompareTo(x.SavedAt));
+            return list;
+        }
+
+        // The most recently saved game (autosaves included), for Continue; null if there is none
+        public static string Latest() => List().FirstOrDefault(e => e.Data != null)?.File;
+
+        public static bool Exists(string file) => !string.IsNullOrEmpty(file) && System.IO.File.Exists(PathFor(file));
+
+        // A name for a new save of the game being played: "<player> – <period> – Turn <n>"
+        public static string SuggestedName()
+        {
+            var human = PlayerManager.Instance != null ? PlayerManager.Instance.Human : null;
+            var parts = new List<string>();
+            if (human != null && !string.IsNullOrEmpty(human.Name)) parts.Add(human.Name);
+            if (AgeManager.Instance != null)
+            {
+                var id = AgeManager.Instance.CurrentAge.ToString();
+                parts.Add(Loc.T(GameDataLoader.GetAge(id)?.displayName ?? id));
+            }
+            if (TurnManager.Instance != null && TurnManager.Instance.CurrentTurn > 0) parts.Add(Loc.F("Turn {0}", TurnManager.Instance.CurrentTurn));
+            return Clean(parts.Count > 0 ? string.Join(" - ", parts) : "Save");
+        }
+
+        // A typed name made safe for a file name: no path or reserved characters, not empty, not
+        // taken for an autosave
+        public static string Clean(string name)
+        {
+            var bad = Path.GetInvalidFileNameChars().Concat(new[] { '/', '\\', ':', '*', '?', '"', '<', '>', '|' }).ToHashSet();
+            var chars = (name ?? "").Trim().Select(c => bad.Contains(c) || char.IsControl(c) ? '_' : c).ToArray();
+            var clean = new string(chars).Trim(' ', '.');
+            if (clean.Length > 80) clean = clean.Substring(0, 80).TrimEnd(' ', '.');
+            if (clean.Length == 0) clean = "Save";
+            if (clean.StartsWith(AutoPrefix, StringComparison.OrdinalIgnoreCase)) clean = "_" + clean;
+            return clean;
+        }
+
+        // The lists read every save each time a menu opens: a file not changed since is read once
+        private static readonly Dictionary<string, (DateTime written, long size, SaveData data)> peeked = new();
+
+        private static SaveData PeekCached(string path, string file)
+        {
+            var info = new FileInfo(path);
+            if (peeked.TryGetValue(path, out var hit) && hit.written == info.LastWriteTimeUtc && hit.size == info.Length) return hit.data;
+            var data = Peek(file);
+            peeked[path] = (info.LastWriteTimeUtc, info.Length, data);
+            return data;
+        }
+
+        // Reads a save without applying it (for the save/load list). Null if missing or unreadable.
+        public static SaveData Peek(string file)
+        {
+            var path = PathFor(file);
+            if (!System.IO.File.Exists(path)) return null;
+            try { return JsonUtility.FromJson<SaveData>(System.IO.File.ReadAllText(path)); }
             catch (Exception e)
             {
                 Debug.LogWarning($"[SaveSystem] Could not read {path}: {e.Message}");
@@ -81,7 +159,20 @@ namespace NaturalHistory.Save
             }
         }
 
-        public static bool Save(int slot)
+        // Saves the game under `name` (cleaned; an existing save of that name is replaced) and
+        // returns the file name it went to, or null if it failed
+        public static string Save(string name) => Write(Clean(name)) ? Clean(name) : null;
+
+        // The start-of-turn autosave, dropping the oldest beyond AutosavesKept
+        public static bool Autosave()
+        {
+            int turn = TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
+            if (!Write($"{AutoPrefix}_{turn:0000}")) return false;
+            foreach (var old in List().Where(e => e.IsAuto).Skip(AutosavesKept).ToList()) Delete(old.File);
+            return true;
+        }
+
+        private static bool Write(string file)
         {
             var data = Capture();
             if (data == null) return false;
@@ -90,51 +181,58 @@ namespace NaturalHistory.Save
             {
                 Directory.CreateDirectory(Folder);
                 // Write to a temp file first so a crash mid-write can't corrupt the existing save
-                var path = PathFor(slot);
+                var path = PathFor(file);
                 var tmp  = path + ".tmp";
-                File.WriteAllText(tmp, JsonUtility.ToJson(data, true));
-                if (File.Exists(path)) File.Delete(path);
-                File.Move(tmp, path);
-                Debug.Log($"[SaveSystem] Saved slot {slot} → {path}");
+                System.IO.File.WriteAllText(tmp, JsonUtility.ToJson(data, true));
+                if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+                System.IO.File.Move(tmp, path);
+                Debug.Log($"[SaveSystem] Saved {path}");
                 return true;
             }
             catch (Exception e)
             {
-                Debug.LogError($"[SaveSystem] Save to slot {slot} failed: {e.Message}");
+                Debug.LogError($"[SaveSystem] Save to {file} failed: {e.Message}");
                 return false;
             }
         }
 
-        public static bool Load(int slot)
+        public static bool Load(string file)
         {
             bool ok = false;
-            var steps = LoadSteps(slot, r => ok = r, float.PositiveInfinity);
+            var steps = LoadSteps(file, r => ok = r, float.PositiveInfinity);
             while (steps.MoveNext()) { }
             return ok;
         }
 
         // Load in steps, giving the frame back now and then while the map is rebuilt (the loading
         // screen runs it as a coroutine); `done` gets whether it worked
-        public static System.Collections.IEnumerator LoadSteps(int slot, Action<bool> done, float budget = 0.04f)
+        public static System.Collections.IEnumerator LoadSteps(string file, Action<bool> done, float budget = 0.04f)
         {
-            var data = Peek(slot);
+            var data = Peek(file);
             if (data == null) { done(false); yield break; }
             if (data.version > SaveData.CurrentVersion)
             {
-                Debug.LogError($"[SaveSystem] Slot {slot} is from a newer version ({data.version}).");
+                Debug.LogError($"[SaveSystem] {file} is from a newer version ({data.version}).");
                 done(false);
                 yield break;
             }
             var apply = Apply(data, budget);
             while (apply.MoveNext()) yield return apply.Current;
-            Debug.Log($"[SaveSystem] Loaded slot {slot} (seed {data.worldSeed}, turn {data.turn})");
+            Debug.Log($"[SaveSystem] Loaded {file} (seed {data.worldSeed}, turn {data.turn})");
             done(true);
         }
 
-        public static void Delete(int slot)
+        public static void Delete(string file)
         {
-            var path = PathFor(slot);
-            if (File.Exists(path)) File.Delete(path);
+            var path = PathFor(file);
+            if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
+        }
+
+        // Shows the Saves folder in Finder / Explorer
+        public static void OpenFolder()
+        {
+            Directory.CreateDirectory(Folder);
+            Application.OpenURL(new Uri(Folder).AbsoluteUri);
         }
 
         private static SaveData Capture()

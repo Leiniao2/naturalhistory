@@ -360,7 +360,7 @@ def build(spec):
     for bm, _s in claws:
         bm.verts.ensure_lookup_table()
         base = bm.verts[0].co.copy()
-        mb.add(bm, paint_claw(bm, s, base))
+        mb.add(bm, paint_claw(bm, s, base), alpha=nh.HORN_ALPHA)
     obj = mb.to_object(s.name, roughness=0.85)
     nh.ground_to_zero(obj)
     return obj

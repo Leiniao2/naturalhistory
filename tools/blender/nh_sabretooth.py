@@ -39,8 +39,8 @@ PUPIL = (0.02, 0.02, 0.01)
 LIP = (0.10, 0.07, 0.05)
 WHISKER = (0.93, 0.91, 0.86)
 CLAW = (0.76, 0.72, 0.64)
-TOOTH = (0.93, 0.89, 0.77)
-TOOTH_ROOT = (0.78, 0.70, 0.55)
+TOOTH = (0.95, 0.92, 0.84)       # ivory (nh.IVORY_ALPHA): clean and pale toward the tip,
+TOOTH_ROOT = (0.78, 0.68, 0.48)  # creamier at the root
 
 
 @dataclass
@@ -320,7 +320,7 @@ def sabre(mb, L, sx, length, depth, flat, inset=0.0):
         pts.append(tuple(root + Vector((sx * 0.004 * t, y, -length * t)) * k))
         radii.append(depth * k * (1.0 - t ** 1.6) ** 0.8 if i < steps else 0.0)
     col = lambda co, n: nh.lerp(TOOTH, TOOTH_ROOT, nh.smoothstep(root.z - 0.08 * k, root.z, co.z))
-    mb.add(nh.tube(pts, radii, sides=10, scale_xy=(1.0, flat)), col)
+    mb.add(nh.tube(pts, radii, sides=10, scale_xy=(1.0, flat)), col, alpha=nh.IVORY_ALPHA)
 
 
 def details(mb, L, surf, eyes, normals):
@@ -341,15 +341,17 @@ def details(mb, L, surf, eyes, normals):
         sabre(mb, L, sx, s.sabre, s.sabre_depth, s.sabre_flat)
         lc, _n = surf.hit(h(sx * 0.03, -0.10 - m, -0.15), (0, -1, 0.0))
         mb.add(nh.tube([tuple(lc + Vector((0, 0.006, -0.004))), tuple(lc + Vector((0, 0.0, 0.026 * k)))],
-                       [0.008 * k, 0.0], sides=6), TOOTH)
+                       [0.008 * k, 0.0], sides=6), TOOTH, alpha=nh.IVORY_ALPHA)
     # nose leather on the end of the short muzzle
     p, n = surf.hit(h(0, -0.60, 0.15), Vector(h(0, -0.20 - m, -0.03)) - Vector(h(0, -0.60, 0.15)))
     mb.add(nh.ellipsoid(tuple(p + Vector((0, 0.004, 0))), (0.032 * k, 0.012 * k, 0.018 * k), subdivisions=2,
                         deform=lambda v: 1.0 - 0.35 * max(0.0, -v.z)), NOSE)
-    # claws peeking out of the toe fur
+    # claws peeking out of the toe fur (horn, set off from the coat)
+    claw = nh.contrast(CLAW, s.coat)
     for tip, d in s._claws:
         base = tip - d * 0.01
-        mb.add(nh.tube([base, tip + d * 0.012 + Vector((0, 0, -0.016))], [0.007, 0.0], sides=6), CLAW)
+        mb.add(nh.tube([base, tip + d * 0.012 + Vector((0, 0, -0.016))], [0.007, 0.0], sides=6), claw,
+               alpha=nh.HORN_ALPHA)
 
 
 def build(s):

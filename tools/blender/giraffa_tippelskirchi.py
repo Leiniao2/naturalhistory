@@ -41,6 +41,8 @@ PATCH_WARM = (0.52, 0.30, 0.13)    # some patches are more chestnut
 MANE = (0.30, 0.17, 0.08)
 HOOF = (0.10, 0.08, 0.07)
 TUFT = (0.06, 0.05, 0.04)
+OSSICONE = (0.60, 0.43, 0.25)      # skin-covered bone: warm tan, set off from the cream lines
+OSSICONE_TIP = (0.18, 0.11, 0.06)  # dark, hair-worn skin under the tuft
 EYE = (0.03, 0.02, 0.02)
 NOSE = (0.22, 0.15, 0.12)
 
@@ -226,7 +228,9 @@ def fur_displace(bm, amount=0.0018, freq=60.0):
 def ossicone(mb, s):
     base = HEAD + Vector((s * 0.03, 0.0, 0.04))
     top = base + Vector((s * 0.012, 0.008, 0.075))
-    mb.add(smooth_tube([base, base.lerp(top, 0.5), top], [0.019, 0.016, 0.017], steps=2, sides=10), CREAM)
+    color = nh.horn_gradient(base, top, nh.contrast(OSSICONE, CREAM, 0.25), OSSICONE_TIP, start=0.3)
+    mb.add(smooth_tube([base, base.lerp(top, 0.5), top], [0.019, 0.016, 0.017], steps=2, sides=10), color,
+           alpha=nh.IVORY_ALPHA)
     mb.add(oriented(top + Vector((0, 0, 0.004)), (0.018, 0.018, 0.013), segments=10, rings=6), TUFT)  # hair tuft
 
 

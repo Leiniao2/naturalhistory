@@ -4,8 +4,8 @@ Procedural Euoplocephalus tutus (Late Cretaceous ankylosaurid, Alberta).
 A 5.5-metre armoured tank: a low, very broad body on short, splayed legs, a short, wide,
 triangular skull with horn-like corners at the back, transverse bands of keeled osteoderms
 across the neck, back and tail, a row of pointed spikes along each flank and a big two-lobed
-bony club at the end of a stiff tail. Dark olive-brown hide, ochre armour with dark keels, a
-pale belly.
+bony club at the end of a stiff tail. Dark olive-brown hide, ochre armour, a pale belly; the
+spikes and skull horns pale horn with dark tips, the club horn-sheathed.
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -28,8 +28,10 @@ BACK = (0.30, 0.28, 0.18)
 FLANK = (0.42, 0.38, 0.26)
 BELLY = (0.74, 0.68, 0.52)
 PLATE = (0.62, 0.50, 0.30)
-KEEL = (0.26, 0.20, 0.14)
 CLUB = (0.55, 0.45, 0.30)
+# keratin (HORN_ALPHA): flank spikes, skull horns and the club; pale horn roots, dark tips
+SPIKE = nh.contrast((0.68, 0.60, 0.44), FLANK, 0.2)
+SPIKE_TIP = (0.16, 0.13, 0.10)
 
 
 def make():
@@ -59,11 +61,22 @@ def make():
         ar.scutes(mb, s, ys, [-62, -38, -13, 13, 38, 62], 0.03, PLATE, height=0.5)
         ys_t = [s.hip_y + 0.08 + 0.08 * k for k in range(5)]
         ar.scutes(mb, s, ys_t, [-40, 0, 40], 0.022, PLATE, height=0.4)
-        ar.spikes(mb, s, [s.chest_y + 0.06 + 0.12 * k for k in range(5)], 80, 0.08, 0.022, PLATE, back=0.5, up=-0.2)
+        n0 = len(mb.bm.faces)
+
+        def spike_col(co, n):
+            _z, hw, _hh = ar.body_at(s, co.y)
+            return nh.lerp(SPIKE, SPIKE_TIP, nh.smoothstep(0.25, 0.9, (abs(co.x) - hw * 0.95) / 0.075))
+        ar.spikes(mb, s, [s.chest_y + 0.06 + 0.12 * k for k in range(5)], 80, 0.08, 0.022, spike_col, back=0.5, up=-0.2)
+        mb.bm.faces.ensure_lookup_table()
+        new = set(mb.bm.faces[n0:])
+        dn.mark(mb, lambda f, c: f in new)
+        # the club (fused into the tail) is horn too
+        dn.mark(mb, lambda f, c: f.calc_center_median().y > club_y + 0.03)
         # horn-like corners at the back of the skull and the beak
         for sx in (1, -1):
             p = Vector((sx * 0.10, hb.y + 0.01, hb.z + 0.035))
-            mb.add(cc.cone(p, p + Vector((sx * 0.04, 0.03, 0.01)), 0.018, sides=6), KEEL)
+            tip = p + Vector((sx * 0.04, 0.03, 0.01))
+            dn.horn(mb, cc.cone(p, tip, 0.018, sides=6), p, tip, SPIKE, SPIKE_TIP)
         mb.add(nh.ellipsoid((0, hb.y - 0.165, hb.z - 0.045), (0.045, 0.025, 0.02), subdivisions=2), (0.2, 0.18, 0.15))
     s.crisp = crisp
     # club painted bone-coloured

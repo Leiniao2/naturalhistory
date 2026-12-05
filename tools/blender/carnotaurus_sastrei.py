@@ -28,7 +28,8 @@ BACK = (0.45, 0.17, 0.10)
 FLANK = (0.66, 0.46, 0.30)
 BELLY = (0.88, 0.80, 0.64)
 SPOT = (0.28, 0.12, 0.08)
-HORN = (0.30, 0.22, 0.16)
+HORN = (0.66, 0.58, 0.46)          # brow horns: pale keratin (HORN_ALPHA) against the red head ...
+HORN_TIP = (0.16, 0.13, 0.10)      # ... darkening to the tips
 
 
 def make():
@@ -56,7 +57,8 @@ def make():
             base = Vector((sx * hw * 0.55, c.y + 0.01, c.z + hh * 0.75))
             mid = base + Vector((sx * 0.05, 0.0, 0.04))
             tip = base + Vector((sx * 0.09, 0.02, 0.045))
-            mb.add(cc.curved_cone(base, mid, tip, 0.03, sides=8), HORN)
+            dn.horn(mb, cc.curved_cone(base, mid, tip, 0.03, sides=8), base, tip, HORN, HORN_TIP,
+                    against=(0.55, 0.15, 0.10))
     s.crisp = crisp
     return s
 

@@ -45,7 +45,8 @@ MASK = (0.26, 0.17, 0.10)
 LIP = (0.10, 0.06, 0.04)
 MOUTH = (0.48, 0.18, 0.16)
 TOOTH = (0.95, 0.91, 0.80)
-SABRE_ROOT = (0.80, 0.74, 0.60)
+SABRE_ROOT = (0.78, 0.68, 0.48)  # sabres: ivory, a creamy root ...
+SABRE_TIP = (0.95, 0.92, 0.84)   # ... to a clean pale point
 CLAW = (0.10, 0.08, 0.06)
 EYE = (0.86, 0.60, 0.12)
 PUPIL = (0.02, 0.02, 0.02)
@@ -330,9 +331,8 @@ class Surface:
 
 
 def sabres(mb):
-    """Huge, laterally flattened, gently recurved upper canines hanging outside the jaw."""
-    def col(co, n):
-        return nh.lerp(TOOTH, SABRE_ROOT, nh.smoothstep(0.43, 0.47, co.z))
+    """Huge, laterally flattened, gently recurved upper canines hanging outside the jaw, in ivory
+    (their own shader material)."""
     for sx in (1, -1):
         _t, lip, w = row_at(SKULL_ROWS, SABRE_Y)
         _jt, _jb, jw = row_at(JAW_ROWS, SABRE_Y - 0.02)
@@ -344,7 +344,8 @@ def sabres(mb):
                Vector((sx * x0, SABRE_Y + 0.040, lip - 0.135))]
         # blade: wide fore-aft, thin side to side
         bm = nh.tube(pts, [0.020, 0.019, 0.0155, 0.010, 0.0], sides=10, scale_xy=(1.0, 0.45))
-        mb.add(bm, col, smooth=True)
+        mb.add(bm, nh.horn_gradient(pts[1], pts[-1], nh.contrast(SABRE_ROOT, FLANK), SABRE_TIP, start=0.0),
+               smooth=True, alpha=nh.IVORY_ALPHA)
 
 
 def teeth(mb, surf, jaw_surf):
@@ -391,7 +392,7 @@ def claws(mb, tips):
     for tip, d in tips:
         base = tip - d * 0.006 + Vector((0, 0, 0.005))
         end = tip + d * 0.024 + Vector((0, 0, -0.010))
-        mb.add(nh.tube([base, base + d * 0.012, end], [0.0078, 0.0058, 0.0], sides=6), CLAW)
+        mb.add(nh.tube([base, base + d * 0.012, end], [0.0078, 0.0058, 0.0], sides=6), CLAW, alpha=nh.HORN_ALPHA)
 
 
 # ---------------------------------------------------------------- build / preview

@@ -28583,6 +28583,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "林缘的缠绕藤本，开香甜的乳白带黄的花，专为夜蛾开放。"
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "打开存档文件夹"
+  },
+  {
+   "k": "Autosave",
+   "v": "自动存档"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "还没有存档"
+  },
+  {
+   "k": "No saved games",
+   "v": "没有存档"
+  },
+  {
+   "k": "Unreadable",
+   "v": "无法读取"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "已保存“{0}”"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "已读取“{0}”"
   }
  ]
 }

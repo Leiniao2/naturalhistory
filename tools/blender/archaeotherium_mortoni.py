@@ -32,9 +32,9 @@ SPEC = q.Spec(
     tail_len=0.3, tail_r=0.025, tail_angle=-72, tail_tuft=0.03,
     horns=[
         Horn(base=(0.3, -0.25, -0.18), direction=(1, 0.2, -0.6), length=0.2, radius=0.13, tip=0.6, fuse=True,
-             color=(0.30, 0.23, 0.19)),
+             color=(0.30, 0.23, 0.19), material="skin"),
         Horn(base=(0.1, -0.6, -0.48), direction=(0.3, 0, -1), length=0.1, radius=0.065, tip=0.6, fuse=True,
-             color=(0.30, 0.23, 0.19)),
+             color=(0.30, 0.23, 0.19), material="skin"),
         Horn(base=(0.13, -1.0, -0.3), direction=(0.05, -0.1, -1), length=0.14, radius=0.035,
              color=(0.9, 0.86, 0.75)),
     ],

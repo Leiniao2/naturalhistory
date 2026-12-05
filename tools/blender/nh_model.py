@@ -43,6 +43,43 @@ def smoothstep(e0, e1, x):
     return t * t * (3 - 2 * t)
 
 
+# Horn and ivory: vertex colour alpha marking the parts the MapFeature shader draws as horn (no
+# coat, growth streaks, a tight glossy highlight: horns, antlers, ossicones, beaks of horn) or as
+# ivory and bone (a softer sheen: tusks, sabre teeth, bony knobs). MeshBuilder.add(..., alpha=).
+# (Other marks: jaws 0.5..0.995, bare skin 0.3, tree crowns < 0.02.)
+HORN_ALPHA = 0.11
+IVORY_ALPHA = 0.17
+
+
+def horn_gradient(root, tip, base_col, tip_col, start=0.15):
+    """A colour fn(co, n) for a horn or tusk from root to tip: base_col at the root, turning to
+    tip_col toward the tip (from `start` of the way along), so it doesn't read as a painted stick."""
+    root, axis = Vector(root), Vector(tip) - Vector(root)
+    ll = max(axis.length_squared, 1e-9)
+
+    def fn(co, _n):
+        t = smoothstep(start, 1.0, max(0.0, min(1.0, (Vector(co) - root).dot(axis) / ll)))
+        return lerp(base_col, tip_col, t)
+    return fn
+
+
+def luminance(c):
+    return 0.30 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+
+
+def contrast(col, against, min_diff=0.16):
+    """col, made lighter or darker (keeping its hue) until its brightness differs from
+    `against` by at least min_diff: horns and tusks that stand out from the coat."""
+    a, c = luminance(against), luminance(col)
+    if abs(c - a) >= min_diff:
+        return tuple(col)
+    want = a - min_diff if (c < a and a - min_diff > 0.06) or a + min_diff > 0.92 else a + min_diff
+    if want < c:
+        return tuple(max(0.0, x * want / max(c, 1e-4)) for x in col)
+    k = (want - c) / max(1.0 - c, 1e-4)  # toward white
+    return tuple(x + (1.0 - x) * k for x in col)
+
+
 class MeshBuilder:
     """Collects separate shells into one bmesh with per-loop colours."""
 
@@ -50,9 +87,10 @@ class MeshBuilder:
         self.bm = bmesh.new()
         self.col = self.bm.loops.layers.color.new("Col")
 
-    def add(self, src, color=None, smooth=True):
+    def add(self, src, color=None, smooth=True, alpha=1.0):
         """Append (and free) src. color: rgb tuple, fn(co, normal) -> rgb, or None to keep
-        src's own "Col" layer (e.g. the result of fuse())."""
+        src's own "Col" layer (e.g. the result of fuse()). alpha: the shader's mark for the
+        part (HORN_ALPHA, IVORY_ALPHA; 1 for everything else)."""
         src.normal_update()
         src_col = src.loops.layers.color.get("Col") if color is None else None
         fn = color if callable(color) else (lambda co, n, c=color: c)
@@ -65,7 +103,7 @@ class MeshBuilder:
             nf.smooth = smooth
             for loop, sl in zip(nf.loops, f.loops):
                 c = sl[src_col] if src_col is not None else fn(sl.vert.co, sl.vert.normal)
-                loop[self.col] = (c[0], c[1], c[2], 1.0)
+                loop[self.col] = (c[0], c[1], c[2], c[3] if src_col is not None and alpha == 1.0 else alpha)
         src.free()
 
     def fuse(self, voxel=0.015, smooth=6, smooth_factor=0.5, max_tris=None):

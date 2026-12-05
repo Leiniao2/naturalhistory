@@ -7,7 +7,7 @@ carried on short, splayed legs and covered from neck to tail in rows of keeled, 
 bony osteoderms, with a fringe of longer spikes along each flank and two rings of plates
 over the neck. The short triangular head bears a small horn at each back corner. No tail
 club yet: the tail is stiff and edged with small spikes. Painted dark brown-grey with
-paler bone-coloured armour and a buff belly. Built with nh_jur_quadruped. Faces -Y, pivot
+paler bone-coloured armour, pale horn spikes with dark tips and a buff belly. Built with nh_jur_quadruped. Faces -Y, pivot
 on the ground.
 
 Usage:
@@ -26,8 +26,8 @@ import nh_jur_quadruped as qd  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 SCUTE = (0.74, 0.66, 0.50)
-SPIKE = (0.84, 0.78, 0.62)
-HORN = (0.30, 0.25, 0.20)
+SPIKE = (0.84, 0.78, 0.62)         # flank spikes and skull horns: keratin (HORN_ALPHA), pale root ...
+SPIKE_TIP = (0.20, 0.16, 0.12)     # ... dark tip
 
 
 def extras(ctx):
@@ -52,11 +52,12 @@ def extras(ctx):
             c, tan, hw, hh = sp.at(s)
             ln = 0.06 + 0.07 * min(1.0, hw / 0.3)
             tip = p + Vector((sx * 1.0, 0.25, -0.05)).normalized() * ln
-            crisp.append((kit.cone(p, tip, 0.022, sides=5), SPIKE))
+            crisp.append((kit.cone(p, tip, 0.022, sides=5), nh.horn_gradient(p, tip, SPIKE, SPIKE_TIP, 0.3), nh.HORN_ALPHA))
     # horns at the back corners of the skull
     for sx in (1, -1):
         b = ctx.head(0.1, x=sx * ctx.spec.head_w * 0.8, z=ctx.spec.head_h * 0.2)
-        crisp.append((kit.cone(b, b + ctx.head_dir((sx * 0.05, 0.03, 0.01)), 0.018, sides=5), HORN))
+        tip = b + ctx.head_dir((sx * 0.05, 0.03, 0.01))
+        crisp.append((kit.cone(b, tip, 0.018, sides=5), nh.horn_gradient(b, tip, SPIKE, SPIKE_TIP, 0.3), nh.HORN_ALPHA))
     return [], crisp
 
 

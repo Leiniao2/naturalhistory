@@ -31,7 +31,7 @@ namespace NaturalHistory.Players
     // Wild groups (no owner) do the same without evolving or EP: they strike back at whoever attacked
     // them, hunters go for their prey, now and then one drives off a weaker neighbour of a player's,
     // hungry groups move to food, they reproduce now and then when healthy (capped so the map doesn't
-    // fill up), and a group that sits a turn out heals as a stationed one does.
+    // fill up), now and then one roams off (so animals turn up round the players' land too), and a group that sits a turn out heals as a stationed one does.
     public class AiPlayers : MonoBehaviour
     {
         public static AiPlayers Instance { get; private set; }
@@ -41,6 +41,7 @@ namespace NaturalHistory.Players
         private const float WildBreedChance = 0.2f;
         private const float WildHuntChance  = 0.6f;
         private const float WildBullyChance = 0.25f; // a wild group drives off a weak neighbour of a player's
+        private const float WildWander      = 0.3f;  // TryMove's wander: a settled wild group roams off now and then
 
         private readonly Dictionary<int, int> points = new();
         private System.Random rng = new();
@@ -432,7 +433,9 @@ namespace NaturalHistory.Players
                     g.Stationed = false;
                     total++;
                     perSpecies[g.Definition.id]++;
+                    continue;
                 }
+                TryMove(g, WildWander); // roams, toward the fewest of its kind, players' land included
             }
         }
 

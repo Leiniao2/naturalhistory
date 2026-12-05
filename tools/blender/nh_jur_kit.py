@@ -271,15 +271,24 @@ def eyes(mb, center, r, sx_list=(1, -1), iris=EYE, pupil=PUPIL, out=0.55):
         mb.add(nh.ellipsoid(e + Vector((sx * r * out, -r * 0.2, 0)), (r * 0.5, r * 0.5, r * 0.75), subdivisions=2), pupil)
 
 
-def teeth(mb, rows, color=TOOTH, sides=4):
-    """rows: [(base, tip, r), ...]"""
+def teeth(mb, rows, color=TOOTH, sides=4, alpha=1.0):
+    """rows: [(base, tip, r), ...]; big tusks pass alpha=nh.IVORY_ALPHA."""
     for base, tip, r in rows:
-        mb.add(cone(base, tip, r, sides=sides), color, smooth=False)
+        mb.add(cone(base, tip, r, sides=sides), color, smooth=False, alpha=alpha)
 
 
 def claws(mb, lst, color=CLAW, sides=5):
+    """Claws and nails are keratin (nh.HORN_ALPHA)."""
     for base, tip, r in lst:
-        mb.add(cone(base, tip, r, sides=sides), color, smooth=False)
+        mb.add(cone(base, tip, r, sides=sides), color, smooth=False, alpha=nh.HORN_ALPHA)
+
+
+def add_crisp(mb, crisp):
+    """Add an extras hook's crisp parts: (bm, colour) or (bm, colour, alpha) for horns,
+    spikes and tusks (nh.HORN_ALPHA / nh.IVORY_ALPHA)."""
+    for item in crisp:
+        bm, col = item[0], item[1]
+        mb.add(bm, col, smooth=False, alpha=item[2] if len(item) > 2 else 1.0)
 
 
 # ---------------------------------------------------------------- colour

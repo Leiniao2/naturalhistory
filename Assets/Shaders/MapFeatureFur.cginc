@@ -69,10 +69,41 @@ float FeatherShade(float3 posOS, float3 normalOS, float bareMark)
     return lerp(1.0, shade, seen * saturate(_Fur.z) * (1.0 - max(bare, bareMark)));
 }
 
+// Horn and ivory (tools/blender nh_model.HORN_ALPHA, IVORY_ALPHA): vertex alpha 0.08..0.2 marks
+// horns, tusks, ossicones and the like, which take no coat and have their own sheen (HornLight).
+// 0 = not horn, 1 = keratin horn (alpha below 0.14: glossy), 2 = ivory and bone (a softer sheen).
+float HornKind(float alpha)
+{
+    return alpha > 0.08 && alpha < 0.2 ? (alpha < 0.14 ? 1.0 : 2.0) : 0.0;
+}
+
+// Shade multiplier (around 1) on horn: fine growth streaks and a little mottling, fading out
+// where they would be finer than a pixel
+float HornShade(float3 posOS, float kind)
+{
+    float3 p = posOS * 70.0;
+    float seen = saturate(1.6 - length(fwidth(p)) * 2.2);
+    float streak = FurNoise(p * float3(1.0, 0.35, 1.0)) * 0.6 + FurNoise(p * 2.7 + 4.1) * 0.4;
+    float mottle = FurNoise(posOS * 9.0 + 2.3);
+    if (kind <= 0.0) return 1.0;
+    return lerp(1.0, 0.9 + 0.2 * streak, seen) * (0.94 + 0.12 * mottle);
+}
+
+// Highlight on horn (added to the direct light): tight and bright on keratin, broad on ivory
+half3 HornLight(half3 n, half3 lightDir, half3 viewDir, float kind)
+{
+    if (kind <= 0.0) return 0;
+    half3 h = normalize(lightDir + viewDir);
+    half power = kind < 1.5 ? 56.0 : 20.0;
+    half amount = kind < 1.5 ? 0.38 : 0.2;
+    return pow(saturate(dot(n, h)), power) * amount * saturate(dot(n, lightDir) * 4.0);
+}
+
 // Shade multiplier (around 1) for the coat at object-space point posOS with normal normalOS
 float FurShade(float3 posOS, float3 normalOS, float alpha)
 {
-    float bareMark = alpha > 0.2 && alpha < 0.4 ? 1.0 : 0.0; // bare parts (nh_pal_bird.mark_bare)
+    float horn = HornKind(alpha);
+    float bareMark = (alpha > 0.2 && alpha < 0.4) || horn > 0.0 ? 1.0 : 0.0; // bare parts (nh_pal_bird.mark_bare), horn
     float feathers = FeatherShade(posOS, normalOS, bareMark); // birds (no fur): their feathers instead
     float amount = saturate(_Fur.x);
     float3 p = posOS * _Fur.y;
@@ -90,6 +121,8 @@ float FurShade(float3 posOS, float3 normalOS, float alpha)
     float3 qt = q * 0.16 + 3.7;
     float strandsSeen = saturate(1.6 - length(fwidth(q)) * 2.2);  // (derivatives before the branch)
     float tuftsSeen   = saturate(1.6 - length(fwidth(qt)) * 2.2);
+    float hornShade = HornShade(posOS, horn);
+    if (horn > 0.0) return hornShade;   // horn and ivory: no coat
     if (amount <= 0.0) return feathers; // every other prop on the map: no coat (1 unless feathered)
     float strand = FurNoise(q) * 0.6 + FurNoise(q * 2.3 + 7.1) * 0.4;
     float tuft = FurNoise(qt);

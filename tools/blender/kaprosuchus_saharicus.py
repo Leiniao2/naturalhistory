@@ -29,7 +29,10 @@ FLANK = (0.56, 0.48, 0.34)
 BELLY = (0.86, 0.80, 0.66)
 BAND = (0.18, 0.14, 0.10)
 SCUTE = (0.26, 0.22, 0.16)
-HORN = (0.40, 0.34, 0.26)
+HORN = (0.40, 0.34, 0.26)          # squamosal horns: keratin (HORN_ALPHA), darker tips
+HORN_TIP = (0.14, 0.11, 0.09)
+TUSK = (0.78, 0.68, 0.48)          # the big fangs: ivory (IVORY_ALPHA), cream root, clean pale tip
+TUSK_TIP = (0.95, 0.92, 0.84)
 
 
 def make():
@@ -57,15 +60,18 @@ def make():
         for sx in (1, -1):
             for dy in (0.20, 0.26):
                 p = Vector((sx * 0.04, hb.y - dy, hb.z - 0.04))
-                mb.add(cc.curved_cone(p, p + Vector((sx * 0.01, -0.005, 0.04)), p + Vector((sx * 0.015, 0.0, 0.07)),
-                                      0.009, sides=6), cc.TOOTH)
+                tip = p + Vector((sx * 0.015, 0.0, 0.07))
+                dn.horn(mb, cc.curved_cone(p, p + Vector((sx * 0.01, -0.005, 0.04)), tip, 0.009, sides=6),
+                        p, tip, TUSK, TUSK_TIP, alpha=nh.IVORY_ALPHA)
             p = Vector((sx * 0.04, hb.y - 0.15, hb.z - 0.03))
-            mb.add(cc.curved_cone(p, p + Vector((sx * 0.008, 0, -0.04)), p + Vector((sx * 0.01, 0.005, -0.07)),
-                                  0.009, sides=6), cc.TOOTH)
+            tip = p + Vector((sx * 0.01, 0.005, -0.07))
+            dn.horn(mb, cc.curved_cone(p, p + Vector((sx * 0.008, 0, -0.04)), tip, 0.009, sides=6),
+                    p, tip, TUSK, TUSK_TIP, alpha=nh.IVORY_ALPHA)
             # horn-like bosses at the back of the skull
             q = Vector((sx * 0.06, hb.y + 0.01, hb.z + 0.05))
-            mb.add(cc.curved_cone(q, q + Vector((sx * 0.02, 0.03, 0.02)), q + Vector((sx * 0.03, 0.07, 0.01)),
-                                  0.016, sides=6), HORN)
+            tip = q + Vector((sx * 0.03, 0.07, 0.01))
+            dn.horn(mb, cc.curved_cone(q, q + Vector((sx * 0.02, 0.03, 0.02)), tip, 0.016, sides=6),
+                    q, tip, HORN, HORN_TIP, against=BACK)
     s.crisp = crisp
     return s
 

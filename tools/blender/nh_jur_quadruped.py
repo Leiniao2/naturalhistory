@@ -58,7 +58,7 @@ class Spec:
     beak: Optional[tuple] = None  # colour of a horny beak at the snout tip
     voxel: float = 0.016
     max_tris: int = 16000
-    extras: Optional[Callable] = None   # extras(ctx) -> (fused [(bm, col)], crisp [(bm, col)])
+    extras: Optional[Callable] = None   # extras(ctx) -> (fused [(bm, col)], crisp [(bm, col[, alpha])])
     pebble: float = 0.002
 
 
@@ -135,7 +135,7 @@ def build(sp):
             fused.append((nh.ellipsoid(top.lerp(kn, 0.25), (r0 * 1.15, r0 * 1.3, r0 * 1.6), subdivisions=2), (0.5,) * 3))
             parts, nails = kit.pillar_foot(ft, rf, sx, nails=sp.front_nails if front else sp.hind_nails)
             fused += [(p, (0.5,) * 3) for p in parts]
-            crisp += [(kit.cone(b, t, r, sides=5), sp.claw_color) for b, t, r in nails]
+            crisp += [(kit.cone(b, t, r, sides=5), sp.claw_color, nh.HORN_ALPHA) for b, t, r in nails]
 
     if sp.extras:
         ef, ec = sp.extras(ctx)
@@ -156,8 +156,7 @@ def build(sp):
         mb.add(nh.transform(kit.loft([((0, -0.86 * sp.head_len, 0.0), sp.head_w * 0.62, sp.head_h * 0.5),
                                       ((0, -0.96 * sp.head_len, -0.004), sp.head_w * 0.5, sp.head_h * 0.38),
                                       ((0, -1.03 * sp.head_len, -0.01), 0.0, 0.0)], sides=12), head_m), sp.beak)
-    for bm, col in crisp:
-        mb.add(bm, col, smooth=False)
+    kit.add_crisp(mb, crisp)
     return kit.finish(mb, sp.name)
 
 

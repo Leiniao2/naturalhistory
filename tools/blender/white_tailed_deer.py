@@ -213,22 +213,25 @@ def build():
                 hx2 = hx + half * 0.0108
                 mb.add(nh.tube([(hx2, ly + 0.012, 0.052), (hx2, ly + 0.004, 0.03), (hx2, ly - 0.012, 0.008),
                                 (hx2 + half * 0.002, ly - 0.03, 0.0)],
-                               [0.0115, 0.0125, 0.012, 0.004], sides=10, scale_xy=(1.0, 0.8)), HOOF)
+                               [0.0115, 0.0125, 0.012, 0.004], sides=10, scale_xy=(1.0, 0.8)), HOOF,
+                       alpha=nh.HORN_ALPHA)
             back = 0.02 if ly < 0 else 0.02
             for half in (-1, 1):
                 b = Vector((hx + half * 0.012, ly + back, 0.07))
                 mb.add(nh.tube([b, b + Vector((0, 0.008, -0.012)), b + Vector((0, 0.012, -0.022))],
-                               [0.006, 0.005, 0.0], sides=5), HOOF)
+                               [0.006, 0.005, 0.0], sides=5), HOOF, alpha=nh.HORN_ALPHA)
 
         # antlers: burr at the pedicle, main beam back/out/up then forward, tapered tines
-        def antler_color(co, n):
-            return nh.lerp(ANTLER, ANTLER_TIP, nh.smoothstep(1.40, 1.62, co.z))
+        # bone: darker than the tan coat at the burr, weathering pale up the tines
+        antler_base = nh.contrast(ANTLER, COAT)
+        antler_color = nh.horn_gradient((0, -0.49, 1.30), (0, -0.49, 1.64), antler_base, ANTLER_TIP, start=0.3)
         mb.add(oriented((sx * 0.037, -0.49, 1.305), (0.026, 0.026, 0.011), roll=sx * 20, segments=14, rings=8,
-                        deform=lambda v: 1.0 + 0.18 * noise.noise(v * 6.0)), ANTLER)       # burr
+                        deform=lambda v: 1.0 + 0.18 * noise.noise(v * 6.0)), antler_base, alpha=nh.IVORY_ALPHA)  # burr
         beam = [(sx * 0.035, -0.49, 1.30), (sx * 0.055, -0.48, 1.35), (sx * 0.09, -0.465, 1.41), (sx * 0.14, -0.45, 1.46),
                 (sx * 0.175, -0.48, 1.51), (sx * 0.18, -0.53, 1.55), (sx * 0.16, -0.60, 1.575), (sx * 0.12, -0.66, 1.585),
                 (sx * 0.09, -0.69, 1.585)]
-        mb.add(nh.tube(beam, [0.021, 0.02, 0.019, 0.017, 0.015, 0.013, 0.011, 0.007, 0.0], sides=8), antler_color)
+        mb.add(nh.tube(beam, [0.021, 0.02, 0.019, 0.017, 0.015, 0.013, 0.011, 0.007, 0.0], sides=8), antler_color,
+               alpha=nh.IVORY_ALPHA)
         for base, tip, r in (((sx * 0.06, -0.478, 1.36), (sx * 0.055, -0.525, 1.45), 0.010),
                              ((sx * 0.145, -0.452, 1.465), (sx * 0.15, -0.455, 1.63), 0.012),
                              ((sx * 0.178, -0.52, 1.545), (sx * 0.19, -0.535, 1.69), 0.011),
@@ -236,7 +239,7 @@ def build():
             b, t = Vector(base), Vector(tip)
             mid = b.lerp(t, 0.5) + Vector((sx * 0.006, 0, 0))
             mb.add(nh.tube([b, b.lerp(t, 0.2), mid, t.lerp(b, 0.15), t], [r, r * 0.9, r * 0.7, r * 0.35, 0.0], sides=8),
-                   antler_color)
+                   antler_color, alpha=nh.IVORY_ALPHA)
 
     obj = mb.to_object("WhiteTailedDeer")
     nh.ground_to_zero(obj)

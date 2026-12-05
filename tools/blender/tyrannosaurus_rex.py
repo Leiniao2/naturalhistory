@@ -491,12 +491,12 @@ def build():
     eyes(mb)
     for parts, claws, knee in legs:
         for base, tip, r in claws:
-            mb.add(cone(base, tip, r, sides=6), CLAW)
+            mb.add(cone(base, tip, r, sides=6), CLAW, alpha=nh.HORN_ALPHA)
     for parts, fingers, claws in arms:
         for f in fingers:
             mb.add(f, skin)
         for base, tip, r in claws:
-            mb.add(cone(base, tip, r, sides=5), CLAW)
+            mb.add(cone(base, tip, r, sides=5), CLAW, alpha=nh.HORN_ALPHA)
 
     obj = mb.to_object("TyrannosaurusRex", roughness=0.7)
     nh.ground_to_zero(obj)

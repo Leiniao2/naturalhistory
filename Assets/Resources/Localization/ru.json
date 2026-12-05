@@ -27639,6 +27639,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "Вьющаяся лиана лесных опушек с душистыми кремово-жёлтыми цветками, раскрывающимися для ночных бабочек."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "Открыть папку сохранений"
+  },
+  {
+   "k": "Autosave",
+   "v": "Автосохранение"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "Сохранений пока нет"
+  },
+  {
+   "k": "No saved games",
+   "v": "Нет сохранений"
+  },
+  {
+   "k": "Unreadable",
+   "v": "Не читается"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "Сохранено «{0}»"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "Загружено «{0}»"
   }
  ]
 }

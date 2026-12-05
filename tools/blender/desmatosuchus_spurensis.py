@@ -90,7 +90,8 @@ def spikes(mb, surf, spec):
             d = Vector((sx, back, up))
             base = loc - Vector((sx, 0, 0)) * r * 0.4
             bend = Vector((0, 0.6, 0.15)) if ln > 0.2 else Vector((0, 0.3, 0))
-            mb.add(tt.curved_spike(base, d, ln, r, bend=bend), lambda co, nn, b=base, l=ln: col(co, nn, b, l))
+            mb.add(tt.curved_spike(base, d, ln, r, bend=bend), lambda co, nn, b=base, l=ln: col(co, nn, b, l),
+                   alpha=nh.HORN_ALPHA)     # keratin-sheathed spikes
             del zc
 
 

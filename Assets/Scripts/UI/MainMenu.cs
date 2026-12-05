@@ -74,23 +74,10 @@ namespace NaturalHistory.UI
             hiddenHud.Clear();
         }
 
-        // Continue: the most recently saved game (autosave included), if there is one
-        public int LatestSlot()
-        {
-            int best = -1;
-            System.DateTime when = System.DateTime.MinValue;
-            for (int slot = SaveSystem.AutoSlot; slot <= SaveSystem.SlotCount; slot++)
-            {
-                var data = SaveSystem.Peek(slot);
-                if (data != null && data.SavedAt > when) { when = data.SavedAt; best = slot; }
-            }
-            return best;
-        }
-
         private void RefreshText()
         {
             if (menu == null) return;
-            continueButton.SetEnabled(InGame || LatestSlot() >= 0);
+            continueButton.SetEnabled(InGame || SaveSystem.Latest() != null);
             credit.text = paintingInfo != null ? paintingInfo.Credit : "";
         }
 

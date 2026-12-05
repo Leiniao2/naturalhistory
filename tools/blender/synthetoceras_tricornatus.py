@@ -24,8 +24,9 @@ def fork(mb, L, surf):
     # the Y at the top of the nose horn
     p, _n = surf.near(q.Vector(L.h(0.62, 0, 0.12)))
     base = p + q.Vector((0, -0.35, 1)).normalized() * 0.27
+    _root, tipc = q.horn_colours(L.s, L.s.horns[-1])   # the colour the nose horn has reached up here
     for sx in (-1, 1):
-        mb.add(q.bent_tube(base, (sx * 0.8, -0.2, 0.7), 0.13, 0.016, tip_r=0.005), (0.30, 0.25, 0.20))
+        mb.add(q.bent_tube(base, (sx * 0.8, -0.2, 0.7), 0.13, 0.016, tip_r=0.005), tipc, alpha=nh.IVORY_ALPHA)  # bone, as the horn it forks from
 
 
 SPEC = q.Spec(
@@ -36,9 +37,9 @@ SPEC = q.Spec(
     head_len=0.44, head_r=(0.08, 0.09), snout_r=(0.045, 0.05), head_pitch=50,
     ears="point", ear_size=0.08,
     tail_len=0.18, tail_r=0.025, tail_droop=0.9,
-    horns=[dict(t=0.25, s=sx * 0.08, u=0.25, len=0.14, r=0.022, dir=(sx * 0.3, 0.3, 1), bend=(sx * 0.2, 0, 0), tip=0.008,
+    horns=[dict(material="bone", t=0.25, s=sx * 0.08, u=0.25, len=0.14, r=0.022, dir=(sx * 0.3, 0.3, 1), bend=(sx * 0.2, 0, 0), tip=0.008,
                 color=(0.30, 0.25, 0.20)) for sx in (-1, 1)]
-          + [dict(t=0.62, s=0, u=0.12, len=0.30, r=0.03, dir=(0, -0.35, 1), tip=0.018, color=(0.30, 0.25, 0.20))],
+          + [dict(material="bone", t=0.62, s=0, u=0.12, len=0.30, r=0.03, dir=(0, -0.35, 1), tip=0.018, color=(0.30, 0.25, 0.20))],
     coat=(0.62, 0.46, 0.30), dark=(0.40, 0.29, 0.18), pale=(0.86, 0.80, 0.68),
     extra_details=fork,
     shag=0.003, voxel=0.015,

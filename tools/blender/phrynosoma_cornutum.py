@@ -175,10 +175,10 @@ def cone(base, direction, length, radius, sides=6, bend=None):
     return nh.tube([p0, p1, p2], [radius, radius * 0.55, 0.0], sides=sides)
 
 
-def horn_colour(base, length):
-    def c(co, n, b=Vector(base), L=length):
-        return nh.lerp(HORN, HORN_TIP, nh.smoothstep(0.45, 1.0, (co - b).length / L))
-    return c
+def horn_colour(base, direction, length):
+    """Keratin horn: pale, set off from the sandy head, browning toward the tip."""
+    tip = Vector(base) + Vector(direction).normalized() * length
+    return nh.horn_gradient(base, tip, nh.contrast(HORN, SAND), HORN_TIP, start=0.45)
 
 
 def horns(surf):
@@ -187,21 +187,24 @@ def horns(surf):
         # two long central occipital horns, pointing back and up
         p, _n = surf.snap((sx * 0.011, HEAD_Y + 0.034, 0.07))
         out.append((cone(p, (sx * 0.2, 1.0, 0.8), 0.05, 0.0075, sides=8, bend=(0, 0.3, -0.2)),
-                    horn_colour(p, 0.05)))
+                    horn_colour(p, (sx * 0.2, 1.0, 0.8), 0.05), nh.HORN_ALPHA))
         # three temporal horns on each side of the crown, splaying outward
         for k, (x, y, z, L, out_x) in enumerate(((0.027, HEAD_Y + 0.032, 0.066, 0.036, 0.5),
                                                 (0.041, HEAD_Y + 0.026, 0.06, 0.03, 0.9),
                                                 (0.052, HEAD_Y + 0.014, 0.052, 0.022, 1.4))):
             p, _n = surf.snap((sx * x, y, z))
-            out.append((cone(p, (sx * out_x, 1.0, 0.5), L, 0.0062 - 0.0007 * k, sides=7), horn_colour(p, L)))
+            out.append((cone(p, (sx * out_x, 1.0, 0.5), L, 0.0062 - 0.0007 * k, sides=7),
+                        horn_colour(p, (sx * out_x, 1.0, 0.5), L), nh.HORN_ALPHA))
         # small horn over each eye and a row of short spikes along the jaw edge
         p, _n = surf.snap((sx * 0.036, HEAD_Y - 0.004, 0.072))
-        out.append((cone(p, (sx * 0.5, 0.6, 1.0), 0.011, 0.0038, sides=6), horn_colour(p, 0.011)))
+        out.append((cone(p, (sx * 0.5, 0.6, 1.0), 0.011, 0.0038, sides=6), horn_colour(p, (sx * 0.5, 0.6, 1.0), 0.011),
+                    nh.HORN_ALPHA))
         for k in range(5):
             y = HEAD_Y + 0.03 - k * 0.012
             p, n = surf.side(y, 0.032, sx)
             if p is not None:
-                out.append((cone(p, (sx * 1.0, 0.5, -0.1), 0.007 - 0.0008 * k, 0.0026, sides=5), FRINGE))
+                out.append((cone(p, (sx * 1.0, 0.5, -0.1), 0.007 - 0.0008 * k, 0.0026, sides=5),
+                            horn_colour(p, (sx * 1.0, 0.5, -0.1), 0.007 - 0.0008 * k), nh.HORN_ALPHA))
     return out
 
 
@@ -252,7 +255,7 @@ def toes(palm, forward, outward, lengths, spread):
         p2 = p0 + d * L
         p2.z = 0.0025
         out.append((nh.tube([p0, p1, p2], [0.0032, 0.0026, 0.002], sides=6), TOE))
-        out.append((nh.tube([p2, p2 + d * 0.006 + Vector((0, 0, -0.0018))], [0.0018, 0.0], sides=5), CLAW))
+        out.append((nh.tube([p2, p2 + d * 0.006 + Vector((0, 0, -0.0018))], [0.0018, 0.0], sides=5), CLAW, nh.HORN_ALPHA))
     return out
 
 
@@ -288,8 +291,8 @@ def build():
     extra = details(surf)
     mb = nh.MeshBuilder()
     mb.add(fused, color=paint)
-    for bm, col in extra:
-        mb.add(bm, col)
+    for bm, col, *alpha in extra:  # (mesh, colour[, material mark])
+        mb.add(bm, col, alpha=alpha[0] if alpha else 1.0)
     obj = mb.to_object("PhrynosomaCornutum", roughness=0.6)
     nh.ground_to_zero(obj)
     return obj

@@ -26,7 +26,8 @@ BACK = (0.30, 0.22, 0.15)
 FLANK = (0.52, 0.40, 0.28)
 BELLY = (0.86, 0.78, 0.62)
 BEAK = (0.22, 0.20, 0.18)
-HORN = (0.55, 0.48, 0.38)
+HORN = (0.55, 0.48, 0.38)          # jugal horns: keratin (HORN_ALPHA), darkening to the tip
+HORN_TIP = (0.18, 0.15, 0.12)
 QUILL = (0.35, 0.27, 0.18)
 
 
@@ -51,7 +52,8 @@ def make():
         mb.add(nh.ellipsoid((0, hb.y - 0.14, hb.z - 0.04), (0.022, 0.028, 0.03), subdivisions=2), BEAK)
         for sx in (1, -1):
             p = Vector((sx * 0.062, hb.y - 0.045, hb.z - 0.035))
-            mb.add(cc.cone(p, p + Vector((sx * 0.05, -0.01, -0.01)), 0.014, sides=6), HORN)
+            tip = p + Vector((sx * 0.05, -0.01, -0.01))
+            dn.horn(mb, cc.cone(p, tip, 0.014, sides=6), p, tip, HORN, HORN_TIP, against=BACK)
         # bristles along the top of the tail
         for k in range(14):
             u = 0.08 + 0.45 * k / 13

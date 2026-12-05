@@ -9,8 +9,9 @@ namespace NaturalHistory.World
 {
     // The wild animals of the map. The game starts with only the three founding protists: a group of
     // each for every player (TerritoryManager) and a few wild groups of each far from the habitat
-    // centers. At the end of each turn, wild groups are born on BirthShare of the tiles no player can
-    // see (out of every player's groups' vision and territory; half as many by the late periods), one on each such tile that something
+    // centers. At the end of each turn, wild groups are born on BirthShare of the tiles out of the
+    // human's sight and off every player's territory (so near the players too, just past what they
+    // see), one on each such tile that something
     // suits: one of the players' species, or a relative of one on the evolution tree (a sibling: another
     // species evolving from the same ancestor; for the founders, which have none, what they evolve
     // into), alive in the period the map shows, able to live and eat there with its niche free. In
@@ -19,13 +20,15 @@ namespace NaturalHistory.World
     //
     // The wild groups outlive the period: when the map is rebuilt for another period
     // (SpeciesColonies.PlaceColonies), those whose species still lives are put back where they were,
-    // or on another far tile that suits them. Saved with the game (SaveData.wild).
+    // or on the nearest tile round it that suits them (else a far one). Saved with the game (SaveData.wild).
     public class WildBirths : MonoBehaviour
     {
         public static WildBirths Instance { get; private set; }
 
-        private const float BirthShare = 0.025f; // of the tiles out of every player's sight, each turn (early periods)
-        private const float LateBirthFactor = 0.5f; // …falling steadily to half that by the present (BirthShareNow)
+        private const float BirthShare = 0.025f; // of the tiles out of the human's sight, each turn
+        private const int   PutBackNear    = 4;  // a wild group whose tile no longer suits it moves this far at most
+        private const int   AgeStartWild   = 3;  // a new period opens with this many times the wild groups it brought over
+        private const int   AgeStartPasses = 8;  // …born in up to this many passes (each AgeStartWild times a turn's)
         private const int   FarFromCenters = 6;  // tiles from every habitat center, at least
         private const int   WildFounders   = 3;  // wild groups of each founding protist at the start
 
@@ -33,6 +36,9 @@ namespace NaturalHistory.World
         private HexGrid grid;
         private bool turnsHooked;
         private bool foundersDue; // a new map: the wild founders go out once the habitat centers are set
+        private bool ageStartDue; // a new period's map is placed: its burst of wild births (AgeStart) is due
+        private float ageStartAt;  // (once the fog of war has caught up with the new map)
+        private GeologicalAge? lastAge; // the period the wild groups were last placed for
         // the game's own wild groups, set aside while Safari Mode fills the map with every species
         private readonly List<(string species, int col, int row)> beforeSafari = new();
         private bool safariEnding;
@@ -58,14 +64,14 @@ namespace NaturalHistory.World
                 colonies.ColoniesPlaced   += PutBack;
             }
             SpeciesColonies.SafariModeChanging += OnSafari;
-            if (grid != null) grid.Generated += Forget;
+            if (grid != null) { grid.Generated += Forget; grid.TerrainChanged += OnTerrainChanged; }
             HookTurns();
         }
 
         private void OnDestroy()
         {
             if (colonies != null) { colonies.ColoniesClearing -= Remember; colonies.ColoniesPlaced -= PutBack; }
-            if (grid != null) grid.Generated -= Forget;
+            if (grid != null) { grid.Generated -= Forget; grid.TerrainChanged -= OnTerrainChanged; }
             SpeciesColonies.SafariModeChanging -= OnSafari;
             if (turnsHooked && TurnManager.Instance != null) TurnManager.Instance.OnTurnEnd -= OnTurnEnd;
             if (Instance == this) Instance = null;
@@ -82,11 +88,22 @@ namespace NaturalHistory.World
         private void Update() { if (!turnsHooked) HookTurns(); }
 
         // A new map (a new game or a loaded one): no wild groups from the old one
-        private void Forget() { pending.Clear(); foundersDue = true; }
+        private void Forget() { pending.Clear(); foundersDue = true; ageStartDue = false; lastAge = AgeNow; }
+
+        private static GeologicalAge AgeNow => AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Ediacaran;
+
+        // The map redrawn: a later period (not the climate shifting within one) gets its burst of births
+        private void OnTerrainChanged()
+        {
+            var age = AgeNow;
+            if (lastAge.HasValue && age > lastAge.Value) { ageStartDue = true; ageStartAt = Time.unscaledTime + 0.5f; }
+            lastAge = age;
+        }
 
         // The habitat centers are set up by TerritoryManager in a later frame than the map
         private void LateUpdate()
         {
+            if (ageStartDue && Time.unscaledTime >= ageStartAt) { ageStartDue = false; AgeStart(); }
             if (!foundersDue || colonies == null || grid == null || !grid.IsGenerated) return;
             var territory = Territory.TerritoryManager.Instance;
             // (and not the old map's: their tiles were destroyed with it)
@@ -117,12 +134,34 @@ namespace NaturalHistory.World
         private void OnTurnEnd(int turn)
         {
             if (colonies == null || grid == null || !grid.IsGenerated || SpeciesColonies.SafariMode) return;
-            var rng = new System.Random(grid.WorldSeed ^ (turn * 7349));
+            int births = Births(new System.Random(grid.WorldSeed ^ (turn * 7349)), BirthShare);
+            if (births > 0) Debug.Log($"[WildBirths] {births} wild groups born out of the players' sight.");
+        }
+
+        // A new period: AgeStartWild times the wild groups that came through, in a few big passes
+        private void AgeStart()
+        {
+            if (colonies == null || grid == null || !grid.IsGenerated || SpeciesColonies.SafariMode) return;
+            int wild = colonies.Groups.Count(g => g != null && g.Owner == null);
+            int target = Mathf.Max(wild * AgeStartWild, wild + 1), born = 0;
+            var rng = new System.Random(grid.WorldSeed ^ 0x6e7a ^ wild);
+            for (int pass = 0; pass < AgeStartPasses && wild + born < target; pass++)
+            {
+                int n = Births(rng, BirthShare * AgeStartWild, target - wild - born);
+                if (n == 0) break;
+                born += n;
+            }
+            if (born > 0) Debug.Log($"[WildBirths] {born} wild groups born for the new period ({wild} came through).");
+        }
+
+        // One pass of births on `share` of the unseen tiles (at most `max` births); how many were born
+        private int Births(System.Random rng, float share, int max = int.MaxValue)
+        {
             var candidates = Siblings().ToList();
-            if (candidates.Count == 0) return;
+            if (candidates.Count == 0) return 0;
             var blind = BlindCells();
-            int births = 0, tries = Mathf.RoundToInt(blind.Count * BirthShareNow);
-            for (int i = 0; i < tries && blind.Count > 0; i++)
+            int births = 0, tries = Mathf.RoundToInt(blind.Count * share);
+            for (int i = 0; i < tries && blind.Count > 0 && births < max; i++)
             {
                 int k = rng.Next(blind.Count);
                 var cell = blind[k];
@@ -132,35 +171,20 @@ namespace NaturalHistory.World
                 if (fits.Count == 0) continue;
                 if (colonies.SpawnColony(fits[rng.Next(fits.Count)], cell, null, rng.Next()) != null) births++;
             }
-            if (births > 0) Debug.Log($"[WildBirths] {births} wild groups born out of the players' sight.");
+            return births;
         }
 
-        // The birth rate: BirthShare up to the Cambrian, then less each period, down to half by the Quaternary
-        private static float BirthShareNow
-        {
-            get
-            {
-                var age = AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Ediacaran;
-                float t = Mathf.Clamp01((float)(age - GeologicalAge.Cambrian) / (GeologicalAge.Quaternary - GeologicalAge.Cambrian));
-                return BirthShare * Mathf.Lerp(1f, LateBirthFactor, t);
-            }
-        }
-
-        // Tiles no player sees: out of the full vision of every player's groups (as the fog of war
-        // reckons it), off their territory, and out of what the human sees right now
+        // Tiles a wild group can be born on unseen: off every player's territory and out of what the
+        // human sees right now (the computer players don't mind animals turning up by them)
         private List<HexCell> BlindCells()
         {
-            var seen = new HashSet<HexCell>();
-            foreach (var g in colonies.Groups)
-                if (g != null && g.Owner != null && g.Cell != null)
-                    foreach (var c in grid.GetCellsInRange(g.Cell, FogOfWar.Vision(g))) seen.Add(c);
             var territory = Territory.TerritoryManager.Instance;
             var blind = new List<HexCell>();
             for (int r = 0; r < grid.Height; r++)
             for (int q = 0; q < grid.Width; q++)
             {
                 var cell = grid.GetCell(q, r);
-                if (cell == null || seen.Contains(cell) || (territory != null && territory.OwnerOf(cell) != null)) continue;
+                if (cell == null || (territory != null && territory.OwnerOf(cell) != null)) continue;
                 if (FogOfWar.Active && FogOfWar.IsVisible(cell)) continue;
                 blind.Add(cell);
             }
@@ -240,6 +264,20 @@ namespace NaturalHistory.World
             return result;
         }
 
+        // The closest tile within PutBackNear of `from` that `def` can be born on, or null
+        private HexCell NearestCell(SpeciesDefinition def, HexCell from)
+        {
+            HexCell best = null;
+            int bestD = int.MaxValue;
+            foreach (var c in grid.GetCellsInRange(from, PutBackNear))
+            {
+                if (c == null || !CanBeBornAt(def, c)) continue;
+                int d = Distance(from, c);
+                if (d < bestD) { best = c; bestD = d; }
+            }
+            return best;
+        }
+
         // Hex distance, the short way round the east–west wrap
         private int Distance(HexCell a, HexCell b)
         {
@@ -295,6 +333,8 @@ namespace NaturalHistory.World
                 var cell = grid.GetCell(col, row);
                 if (cell == null || !ColonyGroup.CanPlace(def, cell) || colonies.GroupAt(cell, Niches.Of(def, cell)) != null || colonies.HeldByOther(cell, null))
                 {
+                    var near = cell == null ? null : NearestCell(def, cell);
+                    if (near != null) { colonies.SpawnColony(def, near, null, rng.Next()); continue; }
                     var cells = FarCells(def);
                     if (cells.Count == 0) continue;
                     cell = cells[rng.Next(cells.Count)];
@@ -320,6 +360,7 @@ namespace NaturalHistory.World
         {
             if (data?.wild == null || colonies == null) return;
             foundersDue = false; // the saved game has its own wild groups
+            ageStartDue = false; lastAge = AgeNow;
             foreach (var g in colonies.Groups.Where(g => g != null && g.Owner == null).ToList()) colonies.DespawnColony(g);
             pending.Clear();
             foreach (var w in data.wild) pending.Add((w.species, w.col, w.row));

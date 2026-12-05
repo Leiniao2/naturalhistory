@@ -32,7 +32,7 @@ SPEC = q.Spec(
     ear=0.14, ear_shape="round", ear_angle=30, eye=0.065, eye_pos=(0.36, -0.25, 0.2), nose_col=(0.12, 0.09, 0.08),
     tail_len=0.4, tail_r=0.06, tail_angle=-25, tail_curl=10,
     horns=[Horn(base=(0.05, -0.8, -0.3), direction=(0, -0.25, -1), length=0.3, radius=0.045, flat=0.75,
-                bend=0.3, bend_dir=(0, 1, 0), color=(0.86, 0.62, 0.30))],
+                bend=0.3, bend_dir=(0, 1, 0), color=(0.86, 0.62, 0.30), tip_color=(0.94, 0.74, 0.44))],
     coat=(0.36, 0.27, 0.19), back=(0.25, 0.19, 0.14), pale=(0.58, 0.48, 0.36), pale_amt=0.7,
     voxel=0.01, max_tris=11000, ground=(0.36, 0.42, 0.28),
 )

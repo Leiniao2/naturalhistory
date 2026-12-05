@@ -159,9 +159,7 @@ def teeth(mb, surf, jaw_surf):
 
 
 def sabres(mb):
-    """Same great sabres, a touch heavier, planted at the edge of the broader snout."""
-    def col(co, n):
-        return nh.lerp(base.TOOTH, base.SABRE_ROOT, nh.smoothstep(0.43, 0.47, co.z))
+    """Same great ivory sabres, a touch heavier, planted at the edge of the broader snout."""
     for sx in (1, -1):
         _t, lip, w = row_at(base.SKULL_ROWS, SABRE_Y)
         _jt, _jb, jw = row_at(base.JAW_ROWS, SABRE_Y - 0.02)
@@ -171,7 +169,9 @@ def sabres(mb):
                Vector((sx * (x0 + 0.004), SABRE_Y + 0.010, lip - 0.055)),
                Vector((sx * (x0 + 0.002), SABRE_Y + 0.024, lip - 0.100)),
                Vector((sx * x0, SABRE_Y + 0.040, lip - 0.135))]
-        mb.add(nh.tube(pts, [0.022, 0.021, 0.017, 0.011, 0.0], sides=10, scale_xy=(1.0, 0.45)), col, smooth=True)
+        mb.add(nh.tube(pts, [0.022, 0.021, 0.017, 0.011, 0.0], sides=10, scale_xy=(1.0, 0.45)),
+               nh.horn_gradient(pts[1], pts[-1], nh.contrast(base.SABRE_ROOT, FLANK), base.SABRE_TIP, start=0.0),
+               smooth=True, alpha=nh.IVORY_ALPHA)
 
 
 def head_details(mb, surf):

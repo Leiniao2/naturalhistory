@@ -17,6 +17,8 @@ import nh_model as nh
 
 EYE = (0.05, 0.04, 0.04)
 TOOTH = (0.90, 0.86, 0.74)
+TUSK_ROOT = (0.78, 0.68, 0.48)
+TUSK_TIP = (0.95, 0.92, 0.84)
 MOUTH = (0.45, 0.22, 0.22)
 
 
@@ -117,7 +119,9 @@ def build(s):
             rr.append(t["r"] * (1 - i / 7) + 0.004)
             d = (d + Vector(t.get("bend", (0, 0, 0))) / 7).normalized()
             p = p + d * t["len"] / 7
-        mb.add(nh.tube(pts, rr, sides=8), TOOTH)
+        # ivory (nh.IVORY_ALPHA): yellowish at the root, clean and pale toward the tip
+        mb.add(nh.tube(pts, rr, sides=8), nh.horn_gradient(root, pts[-1], nh.contrast(TUSK_ROOT, s.back), TUSK_TIP),
+               alpha=nh.IVORY_ALPHA)
     for sx in (-1, 1):
         if s.eye_fwd:
             e = (sx * s.radius * 0.45, y0 + L * 0.07, s.radius * 0.55)

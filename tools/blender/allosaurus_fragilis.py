@@ -22,7 +22,8 @@ import nh_jur_kit as kit  # noqa: E402
 import nh_jur_theropod as th  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-HORN = (0.70, 0.22, 0.12)
+HORN = nh.contrast((0.70, 0.22, 0.12), (0.42, 0.30, 0.18))  # lacrimal horns: red-flushed keratin (HORN_ALPHA) ...
+HORN_TIP = (0.24, 0.10, 0.07)                               # ... darkening to the tip
 
 
 def extras(ctx):
@@ -37,7 +38,8 @@ def extras(ctx):
     for sx in (1, -1):
         top, bot, w = ctx.head_row(0.3)
         b = ctx.head(0.3, x=sx * w * 0.55, z=top - 0.01)
-        crisp.append((kit.cone(b, b + ctx.head_dir((sx * 0.008, -0.03, 0.06)), 0.024, sides=5), HORN))
+        tip = b + ctx.head_dir((sx * 0.008, -0.03, 0.06))
+        crisp.append((kit.cone(b, tip, 0.024, sides=5), nh.horn_gradient(b, tip, HORN, HORN_TIP), nh.HORN_ALPHA))
     return fused, crisp
 
 

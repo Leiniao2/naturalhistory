@@ -162,11 +162,17 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <!-- Save / load slots (rows are created in code) -->
+        <!-- Save / load: the save files in the Saves folder, newest first (rows are created in code);
+             saving, a name for a new save above them -->
         <ui:VisualElement name="slots-overlay" class="overlay hidden">
             <ui:VisualElement class="panel slots-panel">
                 <ui:Label name="slots-title" class="panel-title" text="Save Game" />
-                <ui:VisualElement name="slot-list" class="slot-list" />
+                <ui:VisualElement name="slot-new" class="slot-new">
+                    <ui:TextField name="slot-new-name" class="slot-new-name" max-length="80" />
+                    <ui:Button name="slot-new-save" class="slot-button" text="Save" />
+                </ui:VisualElement>
+                <ui:ScrollView name="slot-list" class="slot-list" />
+                <ui:Button name="slots-folder-button" class="menu-button" text="Open Saves Folder" />
                 <ui:Button name="slots-back-button" class="menu-button" text="Back" />
             </ui:VisualElement>
         </ui:VisualElement>

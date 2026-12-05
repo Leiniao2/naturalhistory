@@ -27639,6 +27639,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "Trepadora voluble de los bordes del bosque, con flores dulces de color crema y amarillo que se abren para las polillas."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "Abrir carpeta de partidas"
+  },
+  {
+   "k": "Autosave",
+   "v": "Autoguardado"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "Aún no hay partidas guardadas"
+  },
+  {
+   "k": "No saved games",
+   "v": "No hay partidas guardadas"
+  },
+  {
+   "k": "Unreadable",
+   "v": "Ilegible"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "Guardado «{0}»"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "Cargado «{0}»"
   }
  ]
 }

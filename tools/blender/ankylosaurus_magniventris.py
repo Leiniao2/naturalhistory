@@ -9,7 +9,8 @@ side spikes and ends in a heavy, two-lobed bony club. The head is short, wide
 and triangular, with pyramidal squamosal horns jutting back from its corners,
 quadratojugal horns pointing down behind the cheeks, a knobbly armoured roof
 and a narrow beak.
-Earthy brown hide with a paler belly; osteoderms darker with pale, worn keels.
+Earthy brown hide with a paler belly; osteoderms darker with pale, worn keels; the spikes,
+horns and club are keratin-sheathed (pale horn, the spikes with near-black tips).
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -33,7 +34,11 @@ HIDE_DARK = (0.30, 0.22, 0.14)
 BELLY = (0.68, 0.58, 0.42)
 PLATE = (0.34, 0.26, 0.17)
 KEEL = (0.74, 0.66, 0.50)
-SPIKE_TIP = (0.86, 0.80, 0.66)
+# spikes, head horns and the club are keratin-sheathed (HORN_ALPHA): pale horn roots darkening
+# to near-black tips and a pale horny club, all set off from the brown hide
+SPIKE_BASE = nh.contrast((0.66, 0.58, 0.44), HIDE)
+SPIKE_DARK = (0.17, 0.14, 0.11)
+CLUB = nh.contrast((0.60, 0.52, 0.38), HIDE, 0.2)
 HOOF = (0.16, 0.13, 0.10)
 BEAK = (0.18, 0.15, 0.11)
 EYE = (0.60, 0.40, 0.12)
@@ -62,13 +67,14 @@ def frame(normal, forward=Vector((0, 1, 0))):
     return Matrix((s, f, n)).transposed().to_4x4()
 
 
-def paint_local(bm, fn):
-    """Bake colours from the primitive's local (unposed) coordinates into its "Col" layer."""
+def paint_local(bm, fn, alpha=1.0):
+    """Bake colours from the primitive's local (unposed) coordinates into its "Col" layer
+    (alpha: the shader's material mark, nh.HORN_ALPHA for horn)."""
     col = bm.loops.layers.color.new("Col")
     for f in bm.faces:
         for l in f.loops:
             c = fn(l.vert.co)
-            l[col] = (c[0], c[1], c[2], 1.0)
+            l[col] = (c[0], c[1], c[2], alpha)
 
 
 def scute(pos, normal, r, length=1.25, keel=0.9, forward=Vector((0, 1, 0))):
@@ -89,7 +95,8 @@ def spike(base, direction, r, length, flat=0.45):
     d = direction.normalized()
     bm = nh.tube([Vector((0, 0, 0)), Vector((0, 0, length * 0.55)), Vector((0, 0, length))],
                  [r, r * 0.55, 0.0], sides=8, scale_xy=(1.0, flat))
-    paint_local(bm, lambda co: nh.lerp(PLATE, SPIKE_TIP, nh.smoothstep(length * 0.15, length * 0.9, co.z)))
+    paint_local(bm, lambda co: nh.lerp(SPIKE_BASE, SPIKE_DARK, nh.smoothstep(length * 0.25, length * 0.85, co.z)),
+                alpha=nh.HORN_ALPHA)
     nh.transform(bm, frame(d, Vector((0, 1, 0))))
     nh.transform(bm, Matrix.Translation(base))
     return bm
@@ -257,7 +264,7 @@ def hide_paint(co, n):
         c = nh.lerp(HIDE_DARK, c, nh.smoothstep(0.03, 0.25, co.z))
     # the tail club is a solid mass of bone
     if co.y > CLUB_Y - 0.12:
-        c = nh.lerp(c, PLATE, nh.smoothstep(CLUB_Y - 0.12, CLUB_Y - 0.06, co.y))
+        c = nh.lerp(c, CLUB, nh.smoothstep(CLUB_Y - 0.12, CLUB_Y - 0.06, co.y))
         c = nh.lerp(c, KEEL, 0.35 * nh.smoothstep(0.3, 0.9, n.z))
     m = noise.noise(co * 20.0)
     cell = noise.cell(co * 40.0)
@@ -293,6 +300,12 @@ def build():
 
     mb = nh.MeshBuilder()
     mb.add(fused, hide_paint)
+    # the club is fused into the tail for a seamless join: mark its faces as horn afterwards
+    for f in mb.bm.faces:
+        if f.calc_center_median().y > CLUB_Y - 0.09:
+            for l in f.loops:
+                c = l[mb.col]
+                l[mb.col] = (c[0], c[1], c[2], nh.HORN_ALPHA)
 
     for bm, kind in armour():
         mb.add(bm)

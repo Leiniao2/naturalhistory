@@ -27639,6 +27639,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "Trepadeira volúvel das orlas da mata, com flores doces creme e amarelas que se abrem para as mariposas."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "Abrir pasta de jogos salvos"
+  },
+  {
+   "k": "Autosave",
+   "v": "Salvamento automático"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "Ainda não há jogos salvos"
+  },
+  {
+   "k": "No saved games",
+   "v": "Nenhum jogo salvo"
+  },
+  {
+   "k": "Unreadable",
+   "v": "Ilegível"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "Salvo \"{0}\""
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "Carregado \"{0}\""
   }
  ]
 }

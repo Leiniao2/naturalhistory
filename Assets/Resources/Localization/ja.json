@@ -27995,6 +27995,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "森の縁に生える巻きつき型のつる植物で、甘い香りのクリーム色と黄色の花が蛾のために開く。"
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "セーブフォルダを開く"
+  },
+  {
+   "k": "Autosave",
+   "v": "オートセーブ"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "まだセーブがありません"
+  },
+  {
+   "k": "No saved games",
+   "v": "セーブがありません"
+  },
+  {
+   "k": "Unreadable",
+   "v": "読み込めません"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "「{0}」に保存しました"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "「{0}」をロードしました"
   }
  ]
 }

@@ -27639,6 +27639,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "Windende Kletterpflanze der Waldränder mit süß duftenden, cremegelben Blüten, die sich für Nachtfalter öffnen."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "Speicherordner öffnen"
+  },
+  {
+   "k": "Autosave",
+   "v": "Autospeicherung"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "Noch keine Spielstände"
+  },
+  {
+   "k": "No saved games",
+   "v": "Keine Spielstände"
+  },
+  {
+   "k": "Unreadable",
+   "v": "Nicht lesbar"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "„{0}“ gespeichert"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "„{0}“ geladen"
   }
  ]
 }

@@ -27639,6 +27639,34 @@
   {
    "k": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths.",
    "v": "Grimpante volubile des lisières aux fleurs crème et jaunes, parfumées, qui s'ouvrent pour les papillons de nuit."
+  },
+  {
+   "k": "Open Saves Folder",
+   "v": "Ouvrir le dossier des sauvegardes"
+  },
+  {
+   "k": "Autosave",
+   "v": "Sauvegarde auto"
+  },
+  {
+   "k": "No saved games yet",
+   "v": "Aucune sauvegarde pour l'instant"
+  },
+  {
+   "k": "No saved games",
+   "v": "Aucune sauvegarde"
+  },
+  {
+   "k": "Unreadable",
+   "v": "Illisible"
+  },
+  {
+   "k": "Saved \"{0}\"",
+   "v": "« {0} » sauvegardé"
+  },
+  {
+   "k": "Loaded \"{0}\"",
+   "v": "« {0} » chargé"
   }
  ]
 }

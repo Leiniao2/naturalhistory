@@ -22,7 +22,7 @@ import nh_model as nh  # noqa: E402
 import nh_per_tetra as pt  # noqa: E402
 
 BEAK = (0.12, 0.10, 0.08)
-BOSS = (0.66, 0.60, 0.50)
+BOSS = (0.72, 0.66, 0.54)
 
 
 def fused(b, spec):
@@ -66,6 +66,7 @@ SPEC = pt.Spec(
     back=(0.36, 0.33, 0.28), flank=(0.50, 0.46, 0.39), belly=(0.74, 0.70, 0.60), mark=(0.24, 0.22, 0.18),
     pattern="mottle", pattern_freq=6.0, pattern_amount=0.35, paint=paint,
     fused=fused, voxel=0.009, max_tris=12000, scale_bumps=1.3,
+    marks=[(BOSS, nh.IVORY_ALPHA)],        # the bosses: rough bone, not skin
 )
 
 if __name__ == "__main__":

@@ -54,7 +54,7 @@ def details(mb, ctx):
     for sx in (1, -1):
         top, bot, w = ctx.head_row(0.78)
         b = ctx.head(0.8, x=sx * w * 0.9, z=-0.02)
-        kit.teeth(mb, [(b, b + ctx.head_dir((sx * 0.004, -0.005, 0.04)), 0.008)], TUSK)
+        kit.teeth(mb, [(b, b + ctx.head_dir((sx * 0.004, -0.005, 0.04)), 0.008)], TUSK, alpha=nh.IVORY_ALPHA)
 
 
 def tail_bands(co, n, c):

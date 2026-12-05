@@ -77,6 +77,7 @@ SPEC = pt.Spec(
     back=(0.42, 0.37, 0.28), flank=(0.54, 0.48, 0.37), belly=(0.74, 0.68, 0.56), mark=(0.28, 0.24, 0.18),
     pattern="mottle", pattern_freq=7.0, pattern_amount=0.3,
     fused=fused, voxel=0.0075, max_tris=11000, scale_bumps=1.5,
+    marks=[(BONE, pt.nh.IVORY_ALPHA)],     # horns, spikes and knobs: bone, not skin
 )
 
 if __name__ == "__main__":

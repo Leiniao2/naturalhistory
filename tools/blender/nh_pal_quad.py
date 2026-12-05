@@ -7,7 +7,9 @@ trunk length / heights / girth, leg thickness and foot type, neck, head and snou
 ears, tail, plus a list of horns / tusks / knobs (Horn) and colours. The parts are
 overlapping primitives fused into one seamless surface, repainted procedurally
 (coat, darker back line, pale belly, optional stripes / dapples / face mask), then
-crisp details (eyes, nose, hooves, claws, tusks) are added on top.
+crisp details (eyes, nose, hooves, claws, tusks) are added on top. Horns, tusks and
+bony knobs carry the shader's material mark (vertex alpha nh.IVORY_ALPHA / nh.HORN_ALPHA)
+and a root -> tip colour set off from the coat, fused ones too (see add_marked).
 
 Layout (like lion.py / nh_sabretooth.py): faces -Y, pivot on the ground, shoulders
 at y = -length/2, hips at y = +length/2, the four legs caught mid-stride
@@ -36,12 +38,18 @@ HOOF = (0.16, 0.13, 0.10)
 CLAW = (0.20, 0.17, 0.14)
 NOSE = (0.12, 0.09, 0.08)
 TOOTH = (0.92, 0.88, 0.76)
+HORN_TIP = (0.12, 0.10, 0.09)
+IVORY_ROOT = (0.72, 0.60, 0.38)
+IVORY_TIP = (0.95, 0.92, 0.84)
 
 
 @dataclass
 class Horn:
     """A cone on the head (head-local coordinates: origin = cranium centre, x right, -y forward, z up;
-    in head units, i.e. multiplied by Spec.head_len). bend bends the tip toward bend_dir."""
+    in head units, i.e. multiplied by Spec.head_len). bend bends the tip toward bend_dir.
+    material: "ivory" (teeth, tusks, skin-covered bony horns and knobs: nh.IVORY_ALPHA), "horn"
+    (keratin: nh.HORN_ALPHA) or "skin" (fleshy flanges: painted like the coat, no mark). color is
+    the root colour (set off from the coat), tip_color the tip (None = ivory paling / horn darkening)."""
     base: tuple
     direction: tuple
     length: float
@@ -53,6 +61,8 @@ class Horn:
     flat: float = 1.0           # cross-section aspect (blade-like sabres < 1)
     mirror: bool = True         # also add the mirrored one at -x
     tip: float = 0.0            # tip radius fraction (blunt knobs > 0)
+    material: str = "ivory"
+    tip_color: tuple = None
 
 
 @dataclass
@@ -135,6 +145,7 @@ class Layout:
         self.neck0 = self.sh + Vector((0, -s.depth * 0.45, s.depth * 0.45))
         self.head_c = self.neck0 + Vector((0, -math.cos(a), math.sin(a))) * s.neck_len
         self.pitch = math.radians(s.head_tilt)
+        self.marked = []    # (colour fn, alpha) of the shells fused under a key colour (add_marked)
 
     def h(self, x, y, z):
         """Head-local (head units) -> model space."""
@@ -281,11 +292,51 @@ def head(b, L):
                               [s.ear * 0.32 * k, s.ear * 0.26 * k, 0.0], sides=8, scale_xy=(1.0, 0.6)), c)
     for hn in s.horns:
         if hn.fuse:
-            for shell, col in horn_shells(L, hn):
-                b.add(shell, col)
+            for shell, root, tip in horn_shells(L, hn):
+                if hn.material == "skin":
+                    b.add(shell, hn.color)
+                else:
+                    add_marked(b, L, shell, horn_paint(s, hn, root, tip), horn_alpha(hn))
+
+
+def add_marked(b, L, shell, color, alpha):
+    """Adds a shell to be fused into the body (a skin-covered horn, knob or shield: seamless join)
+    under a unique key colour; build() finds the key on the fused surface, repaints it with color
+    (rgb or fn(co, n)) and marks it with alpha (nh.IVORY_ALPHA / nh.HORN_ALPHA), which fuse()
+    would otherwise lose."""
+    L.marked.append((color if callable(color) else (lambda co, n, c=color: c), alpha))
+    b.add(shell, (1.0, 0.0, len(L.marked) / 64.0))
+
+
+def marked_index(c):
+    """The add_marked index of a fused-surface colour, or -1."""
+    if c[0] < 0.98 or c[1] > 0.02:
+        return -1
+    return int(round(c[2] * 64.0)) - 1
+
+
+def horn_colours(s, hn):
+    """A horn's root and tip colours: its color set off from the coat, and its tip_color (else a
+    darker keratin tip, or paler on a dark horn; ivory: yellower root, clean pale tip)."""
+    base = nh.contrast(hn.color, s.coat)
+    if hn.tip_color is not None:
+        return base, hn.tip_color
+    if hn.material == "horn":
+        return base, (nh.lerp(base, HORN_TIP, 0.7) if nh.luminance(base) > 0.2 else nh.lerp(base, (0.62, 0.58, 0.52), 0.45))
+    return nh.lerp(base, IVORY_ROOT, 0.25), nh.lerp(base, IVORY_TIP, 0.6)
+
+
+def horn_paint(s, hn, root, tip):
+    base, tipc = horn_colours(s, hn)
+    return nh.horn_gradient(root, tip, base, tipc)
+
+
+def horn_alpha(hn):
+    return nh.HORN_ALPHA if hn.material == "horn" else nh.IVORY_ALPHA
 
 
 def horn_shells(L, hn):
+    """[(shell, root, tip)] for the horn (and its mirror), root and tip in model space."""
     out = []
     k = L.s.head_len
     for sx in ((1, -1) if hn.mirror else (1,)):
@@ -301,9 +352,9 @@ def horn_shells(L, hn):
             rr.append(hn.radius * k * ((1 - t) + hn.tip * t) if i < n or hn.tip > 0 else 0.0)
             step = (d + bd * hn.bend * t).normalized() * hn.length / n
             p = p + step
-        out.append((nh.tube(pts, rr, sides=10, scale_xy=(hn.flat, 1.0)), hn.color))
+        out.append((nh.tube(pts, rr, sides=10, scale_xy=(hn.flat, 1.0)), pts[0], pts[-1]))
         if hn.tip > 0:
-            out.append((nh.ellipsoid(pts[-1], (rr[-1] * hn.flat,) * 1 + (rr[-1], rr[-1])), hn.color))
+            out.append((nh.ellipsoid(pts[-1], (rr[-1] * hn.flat,) * 1 + (rr[-1], rr[-1])), pts[0], pts[-1]))
     return out
 
 
@@ -424,8 +475,11 @@ def details(mb, L, surf):
                s.nose_col)
     for hn in s.horns:
         if not hn.fuse:
-            for shell, col in horn_shells(L, hn):
-                mb.add(shell, col)
+            for shell, root, tip in horn_shells(L, hn):
+                if hn.material == "skin":
+                    mb.add(shell, hn.color)
+                else:
+                    mb.add(shell, horn_paint(s, hn, root, tip), alpha=horn_alpha(hn))
 
 
 def build(s, extra=None, more=None):
@@ -454,11 +508,14 @@ def build(s, extra=None, more=None):
             c0 = l[col]
             if s.foot == "hoof" and l.vert.co.z < s.foot_r * 1.9 and abs(c0[0] - HOOF[0]) < 0.12 and c0[0] < 0.3:
                 continue
+            # fused horns / knobs (add_marked): their own gradient and material mark
+            mi = marked_index(c0)
+            if mi >= 0:
+                fn, alpha = L.marked[mi]
+                pc = fn(l.vert.co, l.vert.normal)
+                l[col] = (pc[0], pc[1], pc[2], alpha)
+                continue
             pc = paint(l.vert.co, l.vert.normal)
-            # fused horns keep their own colour
-            if any(abs(c0[i] - hn.color[i]) < 0.03 for hn in s.horns if hn.fuse for i in range(3)) and \
-                    any(all(abs(c0[i] - hn.color[i]) < 0.05 for i in range(3)) for hn in s.horns if hn.fuse):
-                pc = (c0[0], c0[1], c0[2])
             if s.mane > 0 and all(abs(c0[i] - s.mane_col[i]) < 0.05 for i in range(3)):
                 pc = s.mane_col
             l[col] = (pc[0], pc[1], pc[2], 1.0)

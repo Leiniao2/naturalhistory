@@ -49,7 +49,8 @@ def nails(mb, L, surf):
             a = (i / 3 - 0.5) * 1.5
             import math
             t = foot + Vector((math.sin(a) * fr * 0.85, -fr * 1.15 * 0.95 - math.cos(a) * fr * 0.25 - fr * 0.25, fr * 0.22))
-            mb.add(nh.ellipsoid(tuple(t), (fr * 0.22, fr * 0.2, fr * 0.2), subdivisions=1), q.HOOF)
+            mb.add(nh.ellipsoid(tuple(t), (fr * 0.22, fr * 0.2, fr * 0.2), subdivisions=1), q.HOOF,
+                   alpha=nh.HORN_ALPHA)
 
 
 if __name__ == "__main__":

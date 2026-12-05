@@ -53,18 +53,23 @@ def markings(co, n, c, s):
     return c
 
 
-HORN = (0.06, 0.05, 0.05)
+HORN = (0.20, 0.18, 0.16)      # sheath: dark grey at the root ...
+HORN_TIP = (0.05, 0.045, 0.04)  # ... black toward the tips
 
 
 def horns(mb, L, surf):
-    """Black forked horn sheaths: upright, tips hooked back, a short forward prong half way up."""
+    """Black forked horn sheaths: upright, tips hooked back, a short forward prong half way up
+    (keratin: nh.HORN_ALPHA)."""
     for sx in (-1, 1):
         o = Vector(L.h(0.24, sx * 0.14, 0.15))
         p, nrm = surf.near(o)
         root = p - nrm * 0.01
-        mb.add(q.bent_tube(root, (sx * 0.12, 0.05, 1), 0.21, 0.03, bend=(0, 1.4, -0.3), tip_r=0.005, flat=0.7), HORN)
+        col = nh.horn_gradient(root, q.tube_tip(root, (sx * 0.12, 0.05, 1), 0.21, (0, 1.4, -0.3)),
+                               nh.contrast(HORN, L.s.coat), HORN_TIP, start=0.05)
+        mb.add(q.bent_tube(root, (sx * 0.12, 0.05, 1), 0.21, 0.03, bend=(0, 1.4, -0.3), tip_r=0.005, flat=0.7), col,
+               alpha=nh.HORN_ALPHA)
         mb.add(q.bent_tube(root + Vector((sx * 0.008, -0.012, 0.075)), (sx * 0.1, -1, 0.7), 0.06, 0.016,
-                           tip_r=0.003), HORN)
+                           tip_r=0.003), col, alpha=nh.HORN_ALPHA)
 
 
 SPEC = q.Spec(

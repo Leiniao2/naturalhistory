@@ -18,6 +18,9 @@ namespace NaturalHistory.UI
         private UIDocument document;
         private VisualElement root, pauseOverlay, slotsOverlay, slotList;
         private Label epLabel, slotsTitle, toast;
+        private VisualElement slotNew;   // saving: a name for a new save, and its Save button
+        private TextField slotNewName;
+        private Button slotNewSave;
         private TreePanel treePanel;
         private AgePanel agePanel;
         private ClimateHud climateHud;
@@ -104,6 +107,9 @@ namespace NaturalHistory.UI
             slotsOverlay = root.Q("slots-overlay");
             slotList     = root.Q("slot-list");
             slotsTitle   = root.Q<Label>("slots-title");
+            slotNew      = root.Q("slot-new");
+            slotNewName  = root.Q<TextField>("slot-new-name");
+            slotNewSave  = root.Q<Button>("slot-new-save");
             toast        = root.Q<Label>("toast");
             treePanel    = new TreePanel(root);
             agePanel     = new AgePanel(root);
@@ -178,13 +184,20 @@ namespace NaturalHistory.UI
             root.Q<Button>("main-menu-button").clicked  += () => { SetPauseOpen(false); mainMenu.Show(); };
             // The title screen: the same choices as the pause menu
             // Continue: back to the game being played (left for the title screen from the pause menu), else the latest save
-            mainMenu.Continue.clicked     += () => { if (mainMenu.InGame) mainMenu.Hide(); else if (mainMenu.LatestSlot() >= 0) LoadFrom(mainMenu.LatestSlot()); };
+            mainMenu.Continue.clicked     += () => { if (mainMenu.InGame) mainMenu.Hide(); else if (SaveSystem.Latest() is { } latest) LoadFrom(latest); };
             mainMenu.NewGame.clicked      += () => playersPanel.OpenSetup();
             mainMenu.LoadGame.clicked     += () => OpenSlots(saving: false);
             mainMenu.Encyclopedia.clicked += () => encyclopedia.Open();
             mainMenu.Quit.clicked         += Quit;
             mainMenu.Settings.clicked     += () => { settingsFromPause = false; settings.Open(); };
             root.Q<Button>("slots-back-button").clicked += CloseSlots;
+            root.Q<Button>("slots-folder-button").clicked += SaveSystem.OpenFolder;
+            slotNewSave.clicked += () => SaveTo(slotNewName.value);
+            slotNewName.RegisterValueChangedCallback(_ => RefreshNewSave());
+            slotNewName.RegisterCallback<KeyDownEvent>(e =>
+            {
+                if (e.keyCode is KeyCode.Return or KeyCode.KeypadEnter) SaveTo(slotNewName.value);
+            }, TrickleDown.TrickleDown);
             root.Q<Button>("age-button").clicked        += ToggleAges;
             Loc.Changed += OnLanguageChanged;
 
@@ -233,7 +246,7 @@ namespace NaturalHistory.UI
             if (autosaveFrame < 0 || Time.frameCount < autosaveFrame) return;
             autosaveFrame = -1;
             if (!mainMenu.InGame || mainMenu.IsOpen) return;
-            if (!SaveSystem.Save(SaveSystem.AutoSlot)) ShowToast(Loc.T("Autosave failed (see Console)"));
+            if (!SaveSystem.Autosave()) ShowToast(Loc.T("Autosave failed (see Console)"));
         }
 
         // Back out of New Game or Load Game: to the title screen if it is up, else the pause menu
@@ -474,9 +487,12 @@ namespace NaturalHistory.UI
         {
             slotsAreForSaving = saving;
             slotsTitle.text = Loc.T(saving ? "Save Game" : "Load Game");
+            slotNew.EnableInClassList("hidden", !saving);
+            if (saving) slotNewName.SetValueWithoutNotify(SaveSystem.SuggestedName());
             RebuildSlots();
             pauseOverlay.AddToClassList("hidden");
             slotsOverlay.RemoveFromClassList("hidden");
+            if (saving) slotNewName.schedule.Execute(() => { slotNewName.Focus(); slotNewName.SelectAll(); });
         }
 
         private void CloseSlots()
@@ -486,40 +502,57 @@ namespace NaturalHistory.UI
             BackToMenu();
         }
 
+        // The Save button says Overwrite when a save of that name is already there
+        private void RefreshNewSave()
+        {
+            var name = slotNewName.value;
+            bool taken = SaveSystem.Exists(SaveSystem.Clean(name));
+            slotNewSave.text = Loc.T(taken ? "Overwrite" : "Save");
+            slotNewSave.SetEnabled(!string.IsNullOrWhiteSpace(name));
+            foreach (var row in slotList.Children())
+                row.EnableInClassList("current", taken && row.userData as string == SaveSystem.Clean(name));
+        }
+
+        // Every save in the Saves folder, newest first. Saving: click one to take its name, or
+        // Overwrite it; the game's own autosaves can't be saved over by hand
         private void RebuildSlots()
         {
             slotList.Clear();
-            // Loading lists the autosave first; it can't be saved to by hand
-            for (int slot = slotsAreForSaving ? 1 : SaveSystem.AutoSlot; slot <= SaveSystem.SlotCount; slot++)
+            var saves = SaveSystem.List();
+            foreach (var entry in saves)
             {
-                var data = SaveSystem.Peek(slot);
-                var row  = new VisualElement().WithClass("slot-row");
+                if (slotsAreForSaving && entry.IsAuto) continue;
+                var row  = new VisualElement { userData = entry.File }.WithClass("slot-row");
 
                 var info = new VisualElement().WithClass("slot-info");
-                info.Add(new Label(slot == SaveSystem.AutoSlot ? Loc.T("Autosave (start of the turn)") : Loc.F("Slot {0}", slot)).WithClass("slot-name"));
-                info.Add(new Label(Describe(data)).WithClass("slot-detail"));
+                info.Add(new Label(entry.IsAuto ? Loc.T("Autosave") + (entry.Data is { turn: > 0 } ? "  ·  " + Loc.F("Turn {0}", entry.Data.turn) : "") : entry.File)
+                    .WithClass("slot-name"));
+                info.Add(new Label(Describe(entry)).WithClass("slot-detail"));
                 row.Add(info);
 
-                int captured = slot;
+                var file = entry.File;
                 if (slotsAreForSaving)
                 {
-                    row.Add(new Button(() => SaveTo(captured)) { text = Loc.T(data == null ? "Save" : "Overwrite") }.WithClass("slot-button"));
+                    row.RegisterCallback<ClickEvent>(_ => { slotNewName.value = file; });
+                    row.Add(new Button(() => SaveTo(file)) { text = Loc.T("Overwrite") }.WithClass("slot-button"));
                 }
-                else if (data != null)
-                {
-                    row.Add(new Button(() => LoadFrom(captured)) { text = Loc.T("Load") }.WithClass("slot-button"));
-                    row.Add(new Button(() => { SaveSystem.Delete(captured); RebuildSlots(); }) { text = Loc.T("Delete") }
-                        .WithClass("slot-button").WithClass("danger"));
-                }
+                else if (entry.Data != null)
+                    row.Add(new Button(() => LoadFrom(file)) { text = Loc.T("Load") }.WithClass("slot-button"));
+                row.Add(new Button(() => { SaveSystem.Delete(file); RebuildSlots(); }) { text = Loc.T("Delete") }
+                    .WithClass("slot-button").WithClass("danger"));
                 slotList.Add(row);
             }
+            if (slotList.childCount == 0)
+                slotList.Add(new Label(Loc.T(slotsAreForSaving ? "No saved games yet" : "No saved games")).WithClass("slot-detail"));
+            if (slotsAreForSaving) RefreshNewSave();
         }
 
-        private static string Describe(SaveData data)
+        private static string Describe(SaveEntry entry)
         {
-            if (data == null) return Loc.T("Empty");
-            var when = data.SavedAt.ToString("yyyy-MM-dd HH:mm");
-            var turn = data.turn > 0 ? "  ·  " + Loc.F("Turn {0}", data.turn) : "";
+            var data = entry.Data;
+            var when = entry.SavedAt.ToString("yyyy-MM-dd HH:mm");
+            if (data == null) return when + "  ·  " + Loc.T("Unreadable");
+            var turn = data.turn > 0 && !entry.IsAuto ? "  ·  " + Loc.F("Turn {0}", data.turn) : "";
             var age  = string.IsNullOrEmpty(data.age) ? "" : $"  ·  {AgeName(data.age)}";
             var human   = data.players?.Find(p => p.human);
             var players = data.players is { Count: > 0 } ? "  ·  " + Loc.F("{0} + {1} AI", human?.name ?? "?", data.players.Count - 1) : "";
@@ -528,25 +561,26 @@ namespace NaturalHistory.UI
 
         private static string AgeName(string id) => Loc.T(GameDataLoader.GetAge(id)?.displayName ?? id);
 
-        private void SaveTo(int slot)
+        private void SaveTo(string name)
         {
-            bool ok = SaveSystem.Save(slot);
-            ShowToast(ok ? Loc.F("Saved to slot {0}", slot) : Loc.T("Save failed (see Console)"));
-            if (ok) SetPauseOpen(false);
+            if (string.IsNullOrWhiteSpace(name)) return;
+            var file = SaveSystem.Save(name);
+            ShowToast(file != null ? Loc.F("Saved \"{0}\"", file) : Loc.T("Save failed (see Console)"));
+            if (file != null) SetPauseOpen(false);
             else RebuildSlots();
         }
 
-        private void LoadFrom(int slot) => loading.Run("Loading the game…", () => LoadNow(slot));
+        private void LoadFrom(string file) => loading.Run("Loading the game…", () => LoadNow(file));
 
-        private System.Collections.IEnumerator LoadNow(int slot)
+        private System.Collections.IEnumerator LoadNow(string file)
         {
             bool fromTitle = mainMenu.IsOpen;
             mainMenu.Hide(); // first, like a new game
             bool ok = false;
-            var steps = SaveSystem.LoadSteps(slot, r => ok = r);
+            var steps = SaveSystem.LoadSteps(file, r => ok = r);
             while (steps.MoveNext()) yield return steps.Current;
             if (!ok && fromTitle) mainMenu.Show();
-            ShowToast(!ok ? Loc.T("Load failed (see Console)") : slot == SaveSystem.AutoSlot ? Loc.T("Loaded the autosave") : Loc.F("Loaded slot {0}", slot));
+            ShowToast(!ok ? Loc.T("Load failed (see Console)") : Loc.F("Loaded \"{0}\"", file));
             if (ok) { mainMenu.InGame = true; SetPauseOpen(false); }
         }
 

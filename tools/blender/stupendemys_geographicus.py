@@ -28,6 +28,8 @@ SHELL_RIM = (0.36, 0.32, 0.22)
 SKIN = (0.40, 0.39, 0.34)
 BELLY = (0.62, 0.58, 0.46)
 EYE = (0.10, 0.08, 0.04)
+HORN = (0.46, 0.41, 0.30)       # keratin-sheathed carapace horns, paler than the dark shell
+HORN_TIP = (0.68, 0.63, 0.52)   # worn, scuffed tips
 
 
 def build():
@@ -56,6 +58,12 @@ def build():
             c = l[col]
             c = (c[0], c[1], c[2])
             p = l.vert.co
+            rim = (p.x / 0.5) ** 2 + (p.y / 0.62) ** 2
+            if abs(p.x) > 0.2 and p.y < -0.4 and rim > 1.02:  # anterior horn, beyond the carapace rim
+                t = nh.smoothstep(-0.5, -0.88, p.y)
+                c = nh.lerp(nh.contrast(HORN, SHELL), HORN_TIP, t * t)
+                l[col] = (c[0], c[1], c[2], nh.HORN_ALPHA)
+                continue
             if l.vert.normal.z > 0.2 and (p.x / 0.5) ** 2 + (p.y / 0.62) ** 2 < 1.05 and p.y > -0.62:
                 dist, _ = noise.voronoi(Vector((p.x * 5, p.y * 5, 0)), distance_metric="DISTANCE")
                 c = nh.lerp((0.12, 0.11, 0.08), SHELL, nh.smoothstep(0.02, 0.1, dist[1] - dist[0]))

@@ -44,7 +44,10 @@ def hippo_extra(b, L):
 def hippo_details(mb, L, surf):
     for sx in (-1, 1):
         root = Vector(L.h(0.86, sx * 0.13, -0.16))
-        mb.add(q.bent_tube(root, (sx * 0.15, -0.3, 1), 0.10, 0.022, bend=(0, -0.4, 0), tip_r=0.006), q.IVORY)
+        base, tipc = q.ivory_colours(L.s, {})
+        tip = q.tube_tip(root, (sx * 0.15, -0.3, 1), 0.10, (0, -0.4, 0))
+        mb.add(q.bent_tube(root, (sx * 0.15, -0.3, 1), 0.10, 0.022, bend=(0, -0.4, 0), tip_r=0.006),
+               nh.horn_gradient(root, tip, base, tipc), alpha=nh.IVORY_ALPHA)
 
 
 def pink(co, n, c, s):

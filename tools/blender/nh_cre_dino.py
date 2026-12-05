@@ -276,6 +276,8 @@ def to_spec(s: DinoSpec) -> tp.Spec:
     user = s.crisp
 
     def crisp(mb, sp):
+        # the claws (added by the tetrapod builder just before this hook) are keratin
+        mark(mb, lambda f, c: not f.smooth and same_colour(c, s.claw_col))
         if s.teeth:
             up, lo = [], []
             for i in range(s.teeth):
@@ -295,6 +297,30 @@ def to_spec(s: DinoSpec) -> tp.Spec:
             user(mb, s)
     spec.crisp = crisp
     return spec
+
+
+def same_colour(a, b, tol=0.012):
+    return all(abs(x - y) <= tol for x, y in zip(a[:3], b[:3]))
+
+
+def mark(mb, test, alpha=nh.HORN_ALPHA):
+    """Give the faces already in mb for which test(face, rgb) holds the shader's material mark
+    (nh.HORN_ALPHA / nh.IVORY_ALPHA): claws, or a horn or club fused into the body (where
+    test looks at f.calc_center_median()). Faces that already carry a mark are left alone."""
+    for f in mb.bm.faces:
+        c = f.loops[0][mb.col]
+        if c[3] > 0.99 and test(f, c):
+            for lp in f.loops:
+                k = lp[mb.col]
+                lp[mb.col] = (k[0], k[1], k[2], alpha)
+
+
+def horn(mb, bm, root, tip, base, tip_col, against=None, alpha=nh.HORN_ALPHA, start=0.15):
+    """A crisp horn, spike or tusk shell: base colour at the root (pushed off the `against`
+    coat colour if given) turning to tip_col toward the tip, marked with the material alpha."""
+    if against is not None:
+        base = nh.contrast(base, against)
+    mb.add(bm, nh.horn_gradient(root, tip, base, tip_col, start=start), smooth=True, alpha=alpha)
 
 
 def run(make, name, preview=None):

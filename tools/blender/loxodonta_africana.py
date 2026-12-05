@@ -36,8 +36,8 @@ SKIN_DARK = (0.27, 0.25, 0.24)   # creases, wet-looking underside
 SKIN_DUST = (0.55, 0.49, 0.42)   # reddish dust on the back
 EAR_INNER = (0.48, 0.40, 0.39)   # pinkish-grey inside with veins
 VEIN = (0.36, 0.28, 0.28)
-IVORY = (0.92, 0.88, 0.76)
-IVORY_BASE = (0.70, 0.62, 0.48)
+IVORY = (0.95, 0.92, 0.84)       # clean pale tusk tips
+IVORY_BASE = (0.78, 0.68, 0.48)  # yellowed ivory at the lip
 NAIL = (0.70, 0.66, 0.58)
 EYE = (0.10, 0.06, 0.04)
 HAIR = (0.06, 0.05, 0.05)
@@ -266,10 +266,9 @@ def tusks(mb):
         pts = [(s * 0.13, -0.86, 1.06), (s * 0.15, -0.96, 0.92), (s * 0.17, -1.08, 0.82),
                (s * 0.19, -1.22, 0.80), (s * 0.19, -1.33, 0.86), (s * 0.18, -1.38, 0.93)]
         rad = [0.05, 0.047, 0.042, 0.035, 0.024, 0.0]
-
-        def color(co, n):
-            return nh.lerp(IVORY_BASE, IVORY, nh.smoothstep(-0.95, -1.15, co.y))
-        mb.add(smooth_tube(pts, rad, steps=4, sides=12), color)
+        # ivory, clearly paler than the grey skin: yellowed root to a clean tip
+        color = nh.horn_gradient(pts[0], pts[-1], nh.contrast(IVORY_BASE, SKIN, 0.3), IVORY, start=0.05)
+        mb.add(smooth_tube(pts, rad, steps=4, sides=12), color, alpha=nh.IVORY_ALPHA)
 
 
 class Parts(nh.MeshBuilder):

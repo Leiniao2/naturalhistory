@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 
 import bmesh
 import bpy
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 import nh_model as nh
@@ -42,8 +42,11 @@ EYE = (0.10, 0.06, 0.03)
 PUPIL = (0.02, 0.015, 0.01)
 HOOF = (0.16, 0.13, 0.11)
 IVORY = (0.90, 0.85, 0.70)
+IVORY_TIP = (0.97, 0.95, 0.88)  # tusks pale and clean toward the tip, yellower at the root
 HORN = (0.32, 0.27, 0.22)
+HORN_TIP = (0.12, 0.10, 0.09)   # keratin horn darkening to the tip
 BONE = (0.80, 0.74, 0.62)
+ANTLER_BASE = (0.36, 0.28, 0.20)  # antlers: dark at the burr, BONE at the tines
 CLAW = (0.20, 0.17, 0.14)
 
 
@@ -85,7 +88,8 @@ class Spec:
     shovel: float = 0.0          # Platybelodon: length of the flat lower-jaw shovel
     shovel_teeth: str = "plate"  # plate (flat shovel incisors), tusks (two short forward tusks), none
     tusks: list = field(default_factory=list)   # dicts: t,s,u, dir (model), len, r, bend (model), color
-    horns: list = field(default_factory=list)   # dicts: t,s,u, len, r, dir (model), bend (model), color
+    horns: list = field(default_factory=list)   # dicts: t,s,u, len, r, dir (model), bend (model), color, tip_color,
+    #                                              material ("horn": keratin, the default; "bone": ossicones)
     antler: float = 0.0          # Megaloceros palm span (0 = none)
     mane: float = 0.0            # height of an upright mane / shaggy neck crest
     beard: float = 0.0           # throat hair / dewlap
@@ -432,19 +436,24 @@ def details(mb, L, surf):
         nh.eye(mb, p, n, er, s.skin or s.coat)
     for t in s.tusks:
         root = Vector(L.h(t["t"], t.get("s", 0), t.get("u", 0)))
+        base, tipc = ivory_colours(s, t)
         mb.add(bent_tube(root, t["dir"], t["len"], t["r"], t.get("bend", (0, 0, 0)), tip_r=t.get("tip", t["r"] * 0.2),
-                         flat=t.get("flat", 1.0)), t.get("color", IVORY))
+                         flat=t.get("flat", 1.0)),
+               nh.horn_gradient(root, tube_tip(root, t["dir"], t["len"], t.get("bend", (0, 0, 0))), base, tipc),
+               alpha=nh.IVORY_ALPHA)
     for hn in s.horns:
         o = Vector(L.h(hn["t"], hn.get("s", 0), hn.get("u", 0.5)))
         if hn.get("surface", True):
             p, n = surf.near(o)
             o = p - n * hn["r"] * 0.4
+        base, tipc = horn_colours(s, hn)
+        mark = nh.IVORY_ALPHA if hn.get("material") == "bone" else nh.HORN_ALPHA
+        tip = tube_tip(o, hn.get("dir", (0, 0, 1)), hn["len"], hn.get("bend", (0, 0, 0)))
         mb.add(bent_tube(o, hn.get("dir", (0, 0, 1)), hn["len"], hn["r"], hn.get("bend", (0, 0, 0)),
-                         tip_r=hn.get("tip", 0.0), flat=hn.get("flat", 1.0)), hn.get("color", HORN))
+                         tip_r=hn.get("tip", 0.0), flat=hn.get("flat", 1.0)),
+               nh.horn_gradient(o, tip, base, tipc), alpha=mark)
         if hn.get("knob"):
-            d = Vector(hn.get("dir", (0, 0, 1))).normalized()
-            tip = o + (d + Vector(hn.get("bend", (0, 0, 0))) * 0.5).normalized() * hn["len"]
-            mb.add(nh.ellipsoid(tuple(tip), (hn["knob"],) * 3, subdivisions=2), hn.get("color", HORN))
+            mb.add(nh.ellipsoid(tuple(tip), (hn["knob"],) * 3, subdivisions=2), tipc, alpha=mark)
     if s.shovel > 0 and s.shovel_teeth != "none":
         base, tip = shovel_ends(L)
         d = (tip - base).normalized()
@@ -452,48 +461,86 @@ def details(mb, L, surf):
         if s.shovel_teeth == "plate":
             for sx in (-1, 1):
                 r0 = tip - d * 0.02 + Vector((sx * w * 0.42, 0, 0.01))
-                mb.add(bent_tube(r0, d, s.shovel * 0.32, w * 0.42, tip_r=w * 0.32, flat=0.22), IVORY)
+                mb.add(bent_tube(r0, d, s.shovel * 0.32, w * 0.42, tip_r=w * 0.32, flat=0.22), IVORY, alpha=nh.IVORY_ALPHA)
         else:
             for sx in (-1, 1):
                 r0 = tip - d * 0.03 + Vector((sx * w * 0.35, 0, 0))
-                mb.add(bent_tube(r0, d + Vector((sx * 0.1, 0, 0.05)), s.shovel * 0.5, 0.022, tip_r=0.008), IVORY)
+                mb.add(bent_tube(r0, d + Vector((sx * 0.1, 0, 0.05)), s.shovel * 0.5, 0.022, tip_r=0.008), IVORY,
+                       alpha=nh.IVORY_ALPHA)
     if s.antler > 0:
         antlers(mb, L)
     for tip, d, r in s._claws:
-        mb.add(nh.tube([tuple(tip - d * r * 0.2), tuple(tip + d * r * 0.7)], [r * 0.32, 0.0], sides=6), CLAW)
+        mb.add(nh.tube([tuple(tip - d * r * 0.2), tuple(tip + d * r * 0.7)], [r * 0.32, 0.0], sides=6), CLAW,
+               alpha=nh.HORN_ALPHA)
     if s.extra_details:
         s.extra_details(mb, L, surf)
 
 
+def tube_tip(root, dirn, length, bend=(0, 0, 0), steps=7):
+    """Where bent_tube's end lands."""
+    p, d = Vector(root), Vector(dirn).normalized()
+    for _ in range(steps):
+        d = (d + Vector(bend) / steps).normalized()
+        p = p + d * (length / steps)
+    return p
+
+
+def horn_colours(s, hn):
+    """A horn's root and tip colours: the spec's "color" (else HORN) set off from the coat, and
+    its "tip_color" (else darker toward the tip, or paler on a horn that is dark already)."""
+    base = nh.contrast(hn.get("color", HORN), s.coat)
+    if "tip_color" in hn:
+        return base, hn["tip_color"]
+    if hn.get("material") == "bone":  # ossicones: weathered paler toward the tip
+        return base, nh.lerp(base, BONE, 0.55)
+    return base, (nh.lerp(base, HORN_TIP, 0.7) if nh.luminance(base) > 0.2 else nh.lerp(base, (0.62, 0.58, 0.52), 0.45))
+
+
+def ivory_colours(s, t):
+    base = nh.contrast(t.get("color", IVORY), s.coat)
+    return nh.lerp(base, (0.72, 0.60, 0.38), 0.25), t.get("tip_color", nh.lerp(base, IVORY_TIP, 0.6))
+
+
 def antlers(mb, L):
-    """Megaloceros: short beam out to the side, then a vast palm with tines along its rim."""
+    """Megaloceros: short beam out to the side, then a vast palm with tines along its rim. Each
+    antler is modelled from overlapping parts (the beam, a forward brow tine, the palm as a row of
+    flattened lobes, tapering tines) fused into one smooth piece, dark at the burr and pale toward
+    the rim (bone: nh.IVORY_ALPHA)."""
     s = L.s
     A = s.antler
     for sx in (-1, 1):
         root = Vector(L.h(0.12, sx * 0.13, 0.30))
+        base = nh.contrast(ANTLER_BASE, s.coat)
+        part = nh.MeshBuilder()
         beam_end = root + Vector((sx * A * 0.30, A * 0.05, A * 0.10))
-        mb.add(nh.tube([tuple(root), tuple(beam_end)], [A * 0.028, A * 0.024], sides=8), BONE)
+        part.add(nh.tube([tuple(root - (beam_end - root) * 0.1), tuple(beam_end)], [A * 0.032, A * 0.026], sides=10), base)
+        part.add(nh.ellipsoid(tuple(root), (A * 0.04,) * 3, subdivisions=2), base)   # the burr
         # brow tine forward
-        mb.add(bent_tube(root + Vector((sx * A * 0.06, 0, A * 0.02)), (sx * 0.3, -1, 0.3), A * 0.18, A * 0.025,
-                         bend=(0, 0, 0.6)), BONE)
-        # palm: flat panel in a plane tilted up from horizontal
+        part.add(bent_tube(root + Vector((sx * A * 0.06, 0, A * 0.02)), (sx * 0.3, -1, 0.3), A * 0.18, A * 0.026,
+                           bend=(0, 0, 0.6), tip_r=A * 0.008), base)
+        # palm: in a plane tilted up from horizontal, spreading up and back, facing forward-up
         out = Vector((sx, 0, 0))
-        fwd = -Vector((0, 0.45, 0.9)).normalized()   # palm spreads up and back, facing forward-up
+        fwd = -Vector((0, 0.45, 0.9)).normalized()
         up = Vector((0, 0, 1))
-        pts = []
-        prof = [(0.0, -0.08), (0.25, -0.22), (0.55, -0.25), (0.85, -0.12), (1.0, 0.05), (0.95, 0.25), (0.7, 0.35),
-                (0.4, 0.3), (0.15, 0.15), (0.0, 0.06)]
         tilt = math.radians(28)
-        for u, v in prof:
-            q = beam_end + out * (u * A * 0.62 * math.cos(tilt)) + up * (u * A * 0.62 * math.sin(tilt)) + fwd * (-v * A * 0.6)
-            pts.append(tuple(q))
-        bm = _panel(pts, A * 0.018)
-        mb.add(bm, BONE)
-        # tines along the outer rim
-        for u, v in prof[2:8]:
-            q = beam_end + out * (u * A * 0.62 * math.cos(tilt)) + up * (u * A * 0.62 * math.sin(tilt)) + fwd * (-v * A * 0.6)
-            d = (out * 0.4 + fwd * (-1.0 if v > 0 else 0.3) + up * 0.3).normalized()
-            mb.add(nh.tube([tuple(q - d * A * 0.02), tuple(q + d * A * 0.13)], [A * 0.02, 0.0], sides=6), BONE)
+        along = (out * math.cos(tilt) + up * math.sin(tilt)).normalized()
+        nrm = along.cross(fwd).normalized()
+        rot = Matrix((along, fwd, nrm)).transposed()
+
+        def at(u, v):
+            return beam_end + along * (u * A * 0.62) + fwd * (-v * A * 0.6)
+        # lobes: (u, v of the centre, half-length, half-width) - widest past the middle
+        for u, v, hl, hw in ((0.1, 0.0, 0.12, 0.1), (0.3, 0.01, 0.2, 0.2), (0.5, 0.03, 0.22, 0.27), (0.68, 0.05, 0.2, 0.27),
+                             (0.85, 0.08, 0.15, 0.2)):
+            part.add(nh.ellipsoid(tuple(at(u, v)), (A * 0.62 * hl, A * 0.6 * hw, A * 0.016), rotation=rot), base)
+        # tines round the far and upper rim, pointing outward from the palm, curving up a little
+        for u, v in ((0.55, -0.24), (0.84, -0.14), (1.0, 0.05), (0.96, 0.24), (0.74, 0.32), (0.46, 0.28)):
+            q0 = at(u * 0.9, v * 0.8)
+            d = (at(u, v) - at(0.55, 0.04)).normalized()
+            part.add(bent_tube(q0, d + up * 0.25, A * 0.11, A * 0.026, bend=up * 0.3, tip_r=A * 0.011), base)
+        fused = part.fuse(voxel=A * 0.008, smooth=3, max_tris=2600)
+        mb.add(fused, nh.horn_gradient(root, root + Vector((sx * A * 0.75, A * 0.1, A * 0.4)), base, BONE, start=0.1),
+               alpha=nh.IVORY_ALPHA)
 
 
 def _panel(outline, th):
@@ -676,19 +723,36 @@ def jowl_flanges(b, L, t, size, drop):
                            (size * 0.35, size * 0.45, size * 0.5)), s.coat)
 
 
-def palmate_ossicones(mb, L, color=(0.42, 0.33, 0.24)):
-    """Flat, branching palms on the tips of the rear ossicone pair (Sivatherium)."""
-    s = L.s
-    for hn in s.horns[:2]:
-        o = Vector(L.h(hn["t"], hn.get("s", 0), hn.get("u", 0.5)))
-        d = Vector(hn["dir"]).normalized()
-        tip = o + (d + Vector(hn.get("bend", (0, 0, 0))) * 0.5).normalized() * hn["len"]
-        side = d.cross(Vector((0, 1, 0))).normalized()
-        k = hn["len"]
-        outline = [tip + side * (k * 0.45 * math.cos(a)) + d * (k * 0.25 * math.sin(a)) for a in
-                   [i / 10 * math.tau for i in range(10)]]
-        mb.add(_panel([tuple(p) for p in outline], k * 0.12), color)
-        for j in (-1, 0, 1):
-            p = tip + side * (k * 0.32 * j) + d * k * 0.15
-            mb.add(nh.tube([tuple(p), tuple(p + (d * 1.0 + side * j * 0.4).normalized() * k * 0.32)],
-                           [k * 0.09, k * 0.04], sides=6), color)
+def palmate_ossicones(mb, L, surf, t=0.16, side=0.12, u=0.32, length=0.34, r=0.05, dirn=(0.85, 0.4, 0.7),
+                      base=(0.27, 0.21, 0.16), tip=(0.76, 0.69, 0.57)):
+    """Sivatherium's great rear ossicones: from a stout stem at the back of the skull each widens
+    into a broad, flattened palm facing forward, its rim broken into short, blunt tines. Each is
+    modelled from overlapping parts fused into one smooth piece, dark at the root and weathered
+    pale toward the tines (bone: nh.IVORY_ALPHA)."""
+    for sx in (-1, 1):
+        o = Vector(L.h(t, sx * side, u))
+        p, n = surf.near(o)
+        o = p - n * r * 0.5
+        d = Vector((sx * dirn[0], dirn[1], dirn[2])).normalized()
+        w = d.cross(Vector((0, -1, 0))).normalized()   # across the palm, which faces forward
+        if w.z < 0:
+            w = -w
+        nrm = w.cross(d).normalized()
+        rot = Matrix((w, d, nrm)).transposed()
+        part = nh.MeshBuilder()
+        part.add(nh.tube([tuple(o - d * r), tuple(o + d * length * 0.42)], [r * 1.2, r * 0.9], sides=12), base)
+        c = o + d * length * 0.62
+        # the palm: a broad plate, wider than long, thickest along its middle
+        for along, across, a_r, l_r in ((-0.12, 0.0, 0.16, 0.16), (0.02, 0.0, 0.34, 0.2), (0.0, -0.22, 0.16, 0.16),
+                                        (0.0, 0.22, 0.16, 0.16)):
+            q = c + d * (along * length) + w * (across * length)
+            part.add(nh.ellipsoid(tuple(q), (length * a_r, length * l_r, r * 0.42), rotation=rot), base)
+        # blunt tines round the far rim, the middle ones longest
+        for a in (-1.25, -0.65, -0.05, 0.6, 1.2):
+            k = (d * math.cos(a) + w * math.sin(a) * 1.25).normalized()
+            q0 = c + k * length * 0.16
+            q1 = c + k * length * (0.42 - 0.05 * abs(a))
+            part.add(nh.tube([tuple(q0), tuple(q1)], [r * 0.7, r * 0.46], sides=8), base)
+            part.add(nh.ellipsoid(tuple(q1), (r * 0.46,) * 3, subdivisions=2), base)
+        fused = part.fuse(voxel=r * 0.15, smooth=4, max_tris=1800)
+        mb.add(fused, nh.horn_gradient(o, o + d * length * 1.05, base, tip, start=0.4), alpha=nh.IVORY_ALPHA)

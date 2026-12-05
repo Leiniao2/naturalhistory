@@ -24,7 +24,6 @@ import nh_model as nh  # noqa: E402
 import nh_tri_tetrapod as tt  # noqa: E402
 
 BEAK = (0.12, 0.10, 0.08)
-TUSK = (0.90, 0.86, 0.72)
 
 AXIS = [
     (-1.00, 0.410, 0.028, 0.042),
@@ -54,7 +53,7 @@ HIND = tt.Limb(pts=[(0.17, 0.20, 0.44), (0.19, 0.17, 0.26), (0.19, 0.22, 0.08), 
 def tusks(mb, surf, spec):
     for sx in (1, -1):
         base = tt.Vector((sx * 0.078, -0.895, 0.440))
-        mb.add(tt.curved_spike(base, (sx * 0.12, -0.25, -1.0), 0.14, 0.021, bend=(0, -0.3, 0)), TUSK)
+        tt.tusk(mb, base, (sx * 0.12, -0.25, -1.0), 0.14, 0.021, bend=(0, -0.3, 0), against=spec.flank)
 
 
 def paint_extra(co, n, c, spec):

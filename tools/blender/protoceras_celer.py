@@ -23,7 +23,8 @@ import nh_pal_quad as q  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
-BONE = (0.46, 0.36, 0.26)
+BONE = (0.70, 0.62, 0.50)       # skin-covered bony knobs: darker root, weathered pale tips
+BONE_TIP = (0.90, 0.86, 0.76)
 
 SPEC = q.Spec(
     name="ProtocerasCeler",
@@ -36,11 +37,13 @@ SPEC = q.Spec(
     horns=[
         # snout-tip plates
         Horn(base=(0.07, -0.9, -0.2), direction=(0.25, -0.2, 1), length=0.38, radius=0.055, flat=0.6, tip=0.6,
-             fuse=True, color=BONE),
+             fuse=True, color=BONE, tip_color=BONE_TIP),
         # brow knobs
-        Horn(base=(0.24, -0.22, 0.3), direction=(0.6, 0.1, 1), length=0.2, radius=0.06, tip=0.75, fuse=True, color=BONE),
+        Horn(base=(0.24, -0.22, 0.3), direction=(0.6, 0.1, 1), length=0.2, radius=0.06, tip=0.75, fuse=True,
+             color=BONE, tip_color=BONE_TIP),
         # rear-skull horns
-        Horn(base=(0.18, 0.2, 0.32), direction=(0.5, 0.5, 1), length=0.3, radius=0.06, tip=0.6, fuse=True, color=BONE),
+        Horn(base=(0.18, 0.2, 0.32), direction=(0.5, 0.5, 1), length=0.3, radius=0.06, tip=0.6, fuse=True,
+             color=BONE, tip_color=BONE_TIP),
         # tusk-like canines
         Horn(base=(0.11, -0.72, -0.4), direction=(0.05, -0.15, -1), length=0.15, radius=0.03, color=(0.9, 0.86, 0.75)),
     ],

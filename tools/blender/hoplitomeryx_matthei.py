@@ -28,11 +28,11 @@ SPEC = q.Spec(
     head_len=0.34, head_r=(0.075, 0.08), snout_r=(0.04, 0.045), head_pitch=45,
     ears="point", ear_size=0.08,
     tail_len=0.10, tail_r=0.025, tail_droop=0.8,
-    horns=[dict(t=0.42, s=0, u=0.2, len=0.22, r=0.020, dir=(0, 0.2, 1), bend=(0, 0.2, 0), tip=0.006,
+    horns=[dict(material="bone", t=0.42, s=0, u=0.2, len=0.22, r=0.020, dir=(0, 0.2, 1), bend=(0, 0.2, 0), tip=0.006,
                 color=(0.28, 0.22, 0.17))]
-          + [dict(t=0.25, s=sx * 0.10, u=0.22, len=0.13, r=0.016, dir=(sx * 0.5, 0.4, 1), tip=0.005,
+          + [dict(material="bone", t=0.25, s=sx * 0.10, u=0.22, len=0.13, r=0.016, dir=(sx * 0.5, 0.4, 1), tip=0.005,
                   color=(0.28, 0.22, 0.17)) for sx in (-1, 1)]
-          + [dict(t=0.16, s=sx * 0.12, u=0.15, len=0.10, r=0.014, dir=(sx * 0.9, 0.5, 0.6), tip=0.005,
+          + [dict(material="bone", t=0.16, s=sx * 0.12, u=0.15, len=0.10, r=0.014, dir=(sx * 0.9, 0.5, 0.6), tip=0.005,
                   color=(0.28, 0.22, 0.17)) for sx in (-1, 1)],
     tusks=[dict(t=0.80, s=sx * 0.05, u=-0.14, dir=(0, 0.25, -1), len=0.10, r=0.010, tip=0.003, bend=(0, 0.3, 0))
            for sx in (-1, 1)],

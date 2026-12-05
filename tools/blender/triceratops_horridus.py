@@ -9,7 +9,7 @@ broad, solid bony frill tilted back over the neck, rimmed with epoccipital
 knobs; pointed jugal flares stick out under the cheeks.
 Grey-brown hide of large tubercle scales with darker bands across the back and
 a paler belly; the frill is painted rust-orange with dark radial bars and a pale
-rim, the horns and beak are dark keratin with ivory tips.
+rim; the beak is dark keratin, the horns and the epoccipital caps pale horn with near-black tips.
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -35,7 +35,10 @@ FRILL = (0.70, 0.36, 0.14)      # rust-orange display frill
 FRILL_BAR = (0.30, 0.14, 0.08)
 FRILL_RIM = (0.88, 0.80, 0.62)
 KERATIN = (0.16, 0.14, 0.11)
-IVORY = (0.86, 0.80, 0.64)
+# horns and epoccipitals are keratin (HORN_ALPHA): pale horn at the root, set off from the
+# dark hide, turning near-black toward the tips
+HORN_ROOT = nh.contrast((0.80, 0.74, 0.60), HIDE_DARK, 0.3)
+HORN_TIP = (0.13, 0.11, 0.09)
 HOOF = (0.18, 0.15, 0.12)
 EYE = (0.55, 0.36, 0.10)
 PUPIL = (0.03, 0.02, 0.02)
@@ -210,8 +213,9 @@ def frill_plate():
     return bm
 
 
-def epoccipitals():
-    """Knobs around the frill margin (only on the part that stands free of the neck)."""
+def epoccipitals(caps=False):
+    """Knobs around the frill margin (only on the part that stands free of the neck); with
+    caps=True the (position, outward direction) of each instead, for their horny tips."""
     out = []
     n = 26
     for k in range(n):
@@ -221,6 +225,10 @@ def epoccipitals():
         if v < 0.06:
             continue
         p = frill_point(u, v)
+        if caps:
+            d = (Vector((math.cos(a) / FRILL_A, 0, 0)) + FRILL_UP * (math.sin(a) / FRILL_B)).normalized()
+            out.append((p, d))
+            continue
         out.append(oriented(tuple(p), (0.032, 0.03, 0.03), segments=10, rings=6))
     return out
 
@@ -300,15 +308,21 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused, paint)
 
-    # horns: two long brow horns curving forward, a short nose horn
-    def horn_color(co, n, base_z=0.8, tip_z=1.15):
-        return nh.lerp(KERATIN, IVORY, nh.smoothstep(base_z, tip_z, co.z))
+    # horns: two long brow horns curving forward, a short nose horn; pale keratin, dark tips
+    def horn_color(pts):
+        a, b = HEAD @ Vector(pts[0]), HEAD @ Vector(pts[-1])
+        return nh.horn_gradient(a, b, HORN_ROOT, HORN_TIP, start=0.2)
     for sx in (-1, 1):
         pts = [(sx * 0.13, -0.74, 0.80), (sx * 0.15, -0.82, 0.92), (sx * 0.165, -0.94, 1.03),
                (sx * 0.17, -1.08, 1.09), (sx * 0.165, -1.20, 1.10)]
-        mb.add(H(horn(pts, [0.058, 0.048, 0.036, 0.02, 0.0])), horn_color)
-    mb.add(H(horn([(0, -1.00, 0.72), (0, -1.05, 0.79), (0, -1.09, 0.85)], [0.04, 0.025, 0.0])),
-           lambda co, n: horn_color(co, n, 0.72, 0.86))
+        mb.add(H(horn(pts, [0.058, 0.048, 0.036, 0.02, 0.0])), horn_color(pts), alpha=nh.HORN_ALPHA)
+    pts = [(0, -1.00, 0.72), (0, -1.05, 0.79), (0, -1.09, 0.85)]
+    mb.add(H(horn(pts, [0.04, 0.025, 0.0])), horn_color(pts), alpha=nh.HORN_ALPHA)
+    # epoccipitals: the knobs fused into the rim carry a crisp horny cap pointing outward
+    for p, d in epoccipitals(caps=True):
+        root, tip = p - d * 0.012, p + d * 0.05
+        mb.add(H(horn([root, p + d * 0.02, tip], [0.03, 0.022, 0.0], sides=8)),
+               nh.horn_gradient(HEAD @ root, HEAD @ tip, HORN_ROOT, HORN_TIP, start=0.25), alpha=nh.HORN_ALPHA)
     for sx in (-1, 1):
         t, bt, w = row_at(SKULL_ROWS, -0.80)
         e = Vector((sx * (w - 0.005), -0.80, 0.72))

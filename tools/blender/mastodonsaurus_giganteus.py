@@ -62,7 +62,10 @@ def tusks(mb, surf, spec):
     for sx in (1, -1):
         loc, n = surf.hit((sx * 0.06, -0.955, 1.0), (0, 0, -1))
         if loc is not None:
-            mb.add(tt.cone(loc - Vector((0, 0, 0.01)), loc + Vector((0, 0.005, 0.022)), 0.008), tt.TOOTH, smooth=False)
+            # the big lower-jaw tusks poke up through holes in the snout: ivory, set off from the skin
+            base, tip = loc - Vector((0, 0, 0.01)), loc + Vector((0, 0.006, 0.030))
+            mb.add(tt.cone(base, tip, 0.009, sides=8), tt.nh.horn_gradient(base, tip, tt.IVORY, tt.IVORY_TIP),
+                   smooth=False, alpha=tt.nh.IVORY_ALPHA)
 
 
 def head_lines(co, n, c, spec):

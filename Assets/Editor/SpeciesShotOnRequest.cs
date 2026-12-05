@@ -8,14 +8,16 @@ namespace NaturalHistory.EditorTools
 {
     // Debugging aid for the animal models: a file Temp/nh_species.request makes the editor (playing
     // or not) render one model with the map's material, the way the game draws it, to
-    // Temp/nh_species_<view>.png: side, three-quarter and a close-up of the head. The request is
+    // Temp/nh_species_<view>.png: side, three-quarter and a close-up of the head, lit by the open
+    // scene's sun and sky (as SpeciesPoseShots). The request is
     // one line: "<model path under Resources> [fur amount] [feathers 0/1] [jaw open, radians]",
-    // e.g. "Models/Species/DinornisRobustus 1.25 0 0.5". Nothing in the open scene is touched.
+    // e.g. "Models/Species/DinornisRobustus 1.25 0 0.5". The objects it adds to the open scene for the shot are removed again.
     [InitializeOnLoad]
     public static class SpeciesShotOnRequest
     {
         private const string Request = "Temp/nh_species.request";
         private const int Size = 768;
+        private const float MapSize = 0.5f; // a big animal's length on the map (SpeciesPoseShots)
 
         static SpeciesShotOnRequest() => EditorApplication.update += Tick;
 
@@ -46,46 +48,66 @@ namespace NaturalHistory.EditorTools
             block.SetVector("_JawBounds", ColonyGroup.JawBounds(mesh));
             block.SetFloat("_Jaw", jaw);
 
-            var preview = new PreviewRenderUtility();
+            block.SetVector("_Creature", SpeciesColonies.CreatureFlags(mesh));
+            var normalMap = feathers > 0.5f ? null : Resources.Load<Texture2D>(args[0] + "_N"); // SpeciesDetail.ApplyNormalMap
+            if (normalMap != null) block.SetTexture("_DetailNormal", normalMap);
+            block.SetFloat("_DetailStrength", normalMap != null ? 1f : 0f);
+
+            // as SpeciesPoseShots: the open scene's sun and sky, the model at its map size well away from the map
+            var origin = new Vector3(0f, 0f, -500f);
+            float scale = MapSize / length;
+            var go = new GameObject("SpeciesShot") { hideFlags = HideFlags.DontSave };
+            go.transform.position = origin;
+            go.transform.localScale = Vector3.one * scale;
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = material;
+            mr.SetPropertyBlock(block);
+            var camGo = new GameObject("SpeciesShotCam") { hideFlags = HideFlags.DontSave };
+            var cam = camGo.AddComponent<Camera>();
+            cam.fieldOfView = 30f;
+            cam.nearClipPlane = 0.005f;
+            cam.farClipPlane = 50f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.14f, 0.3f, 0.36f);
+            var rt = new RenderTexture(Size, Size, 24) { antiAliasing = 4 };
+            cam.targetTexture = rt;
+            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false);
             try
             {
-                var cam = preview.camera;
-                cam.fieldOfView = 30f;
-                cam.nearClipPlane = 0.01f;
-                cam.farClipPlane = length * 20f;
-                cam.clearFlags = CameraClearFlags.SolidColor;
-                cam.backgroundColor = new Color(0.14f, 0.3f, 0.36f);
-                preview.lights[0].intensity = 1.2f;
-                preview.lights[0].transform.rotation = Quaternion.Euler(40f, -30f, 0f);
-                preview.lights[1].intensity = 0.5f;
-                preview.ambientColor = new Color(0.35f, 0.35f, 0.38f);
-
+                Vector3 W(Vector3 local) => origin + local * scale;
                 // the head: the front quarter of the model, near the top (models face +z)
                 var head = new Vector3(b.center.x, b.min.y + b.size.y * 0.85f, b.max.z - b.size.z * 0.12f);
                 var views = new (string name, Vector3 look, float yaw, float pitch, float dist)[]
                 {
-                    ("side",    b.center, 90f,  8f, length * 2.4f),
-                    ("quarter", b.center, 145f, 15f, length * 2.4f),
-                    ("head",    head,     100f, 6f, length * 0.75f),
+                    ("side",    W(b.center), 90f,  8f, MapSize * 2.4f),
+                    ("quarter", W(b.center), 145f, 15f, MapSize * 2.4f),
+                    ("head",    W(head),     120f, 10f, MapSize * 0.8f),
                 };
                 using var log = new StringWriter();
                 foreach (var v in views)
                 {
                     var rot = Quaternion.Euler(v.pitch, v.yaw, 0f);
-                    cam.transform.position = v.look - rot * Vector3.forward * v.dist;
-                    cam.transform.rotation = rot;
-                    preview.BeginStaticPreview(new Rect(0, 0, Size, Size));
-                    preview.DrawMesh(mesh, Matrix4x4.identity, material, 0, block);
-                    preview.Render(true);
-                    var tex = preview.EndStaticPreview();
+                    cam.transform.SetPositionAndRotation(v.look - rot * Vector3.forward * v.dist, rot);
+                    cam.Render();
+                    RenderTexture.active = rt;
+                    tex.ReadPixels(new Rect(0, 0, Size, Size), 0, 0);
+                    RenderTexture.active = null;
+                    tex.Apply();
                     File.WriteAllBytes($"Temp/nh_species_{v.name}.png", tex.EncodeToPNG());
-                    Object.DestroyImmediate(tex);
                     log.WriteLine($"{v.name}: Temp/nh_species_{v.name}.png");
                 }
-                log.WriteLine($"bounds {b}, uv0 {mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0)}");
+                log.WriteLine($"bounds {b}, uv0 {mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0)}, normal map {normalMap != null}");
                 File.WriteAllText("Temp/nh_species.txt", log.ToString());
             }
-            finally { preview.Cleanup(); }
+            finally
+            {
+                cam.targetTexture = null;
+                Object.DestroyImmediate(rt);
+                Object.DestroyImmediate(camGo);
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(tex);
+            }
         }
     }
 }

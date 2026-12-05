@@ -213,6 +213,10 @@ class Spec:
     tooth_col: tuple = (0.93, 0.89, 0.76)
     teeth: list = field(default_factory=list)      # (y0, y1, count, length, radius, upper?) rows
     fangs: list = field(default_factory=list)      # (x, y, z, length, radius, dy) crisp fangs (mirrored)
+    tusk_col: tuple = (0.78, 0.68, 0.48)           # fangs / tusks: ivory, yellowish root ...
+    tusk_tip: tuple = (0.95, 0.92, 0.84)           # ... to a clean pale tip
+    marks: list = field(default_factory=list)      # (rgb, alpha): fused parts added in this colour
+                                                   # (bony horns, bosses) keep the shader's mark
     fused: Optional[Callable] = None               # fused(b, spec): extra parts merged into the skin
     crisp: Optional[Callable] = None               # crisp(mb, spec): extra separate parts
     paint: Optional[Callable] = None               # paint(co, n, c) -> c   final colour tweak
@@ -328,6 +332,7 @@ def repaint(spec, bm):
     paint = default_paint(spec)
     col = bm.loops.layers.color.get("Col")
     plain = [V(spec.flank), V(spec.leg or spec.flank)]
+    marks = [(V(m[0]), m[1]) for m in spec.marks]
     bm.normal_update()
     for f in bm.faces:
         for l in f.loops:
@@ -337,7 +342,11 @@ def repaint(spec, bm):
             if k > 0:
                 j = 1.0 + 0.07 * noise.noise(l.vert.co * 30.0)
                 c = nh.lerp(c, tuple(x * j for x in o), k)
-            l[col] = (c[0], c[1], c[2], 1.0)
+            a = 1.0
+            for mc, ma in marks:  # the fuse blends colours a little at the joins: mark the core
+                if (o - mc).length < 0.04:
+                    a = ma
+            l[col] = (c[0], c[1], c[2], a)
     return bm
 
 
@@ -385,19 +394,22 @@ def details(mb, spec, surf):
             nx, ny, nz = spec.nostril
             mb.add(nh.ellipsoid((sx * nx, ny, nz), (er * 0.3, er * 0.35, er * 0.25), subdivisions=1),
                    (0.03, 0.02, 0.02))
+    # fangs, sabres and dicynodont tusks: ivory, a separate material, set off from the head
+    root_c = nh.contrast(spec.tusk_col, spec.flank)
     for x, y, z, ln, r, dy in spec.fangs:
         for sx in (1, -1):
             base = V((sx * x, y, z))
             mid = base + V((0, dy * 0.4, -ln * 0.55))
             tip = base + V((0, dy, -ln)) if ln > 0 else base + V((0, dy, -ln))
             mb.add(nh.tube([base + V((0, 0, 0.01 * math.copysign(1, ln))), mid, tip], [r, r * 0.8, 0.0], sides=8),
-                   spec.tooth_col, smooth=False)
+                   nh.horn_gradient(base, tip, root_c, spec.tusk_tip), smooth=False, alpha=nh.IVORY_ALPHA)
+    claw_c = nh.contrast(spec.claw_col, spec.leg or spec.flank)
     for tip, d, r in spec._claws:
         if r <= 0:
             continue
         base = tip - d * 0.004 + V((0, 0, r * 0.4))
         end = tip + d * r * 2.8 + V((0, 0, -r * 0.8))
-        mb.add(nh.tube([base, base + d * r * 1.4, end], [r, r * 0.7, 0.0], sides=6), spec.claw_col)
+        mb.add(nh.tube([base, base + d * r * 1.4, end], [r, r * 0.7, 0.0], sides=6), claw_c, alpha=nh.HORN_ALPHA)
 
 
 # ---------------------------------------------------------------- build

@@ -21,7 +21,8 @@ import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_jur_theropod as th  # noqa: E402
 
-HORN = (0.72, 0.30, 0.12)
+HORN = (0.72, 0.30, 0.12)          # horns: red-orange keratin (HORN_ALPHA) ...
+HORN_TIP = (0.28, 0.12, 0.06)      # ... darker at the tips
 SCUTE = (0.20, 0.17, 0.14)
 
 
@@ -33,11 +34,14 @@ def extras(ctx):
         top, bot, w = ctx.head_row(t)
         p = ctx.head(t, z=top - 0.012 + z)
         out.append((p.y, p.z))
-    crisp.append((kit.blade(out, 0.022), HORN))
+    top, bot, w = ctx.head_row(0.69)
+    root, tip = ctx.head(0.69, z=top - 0.012), ctx.head(0.69, z=top - 0.012 + 0.115)
+    crisp.append((kit.blade(out, 0.022), nh.horn_gradient(root, tip, HORN, HORN_TIP, 0.3), nh.HORN_ALPHA))
     for sx in (1, -1):
         top, bot, w = ctx.head_row(0.26)
         b = ctx.head(0.26, x=sx * w * 0.6, z=top - 0.012)
-        crisp.append((kit.cone(b, b + ctx.head_dir((sx * 0.01, -0.035, 0.04)), 0.026, sides=5), HORN))
+        tip = b + ctx.head_dir((sx * 0.01, -0.035, 0.04))
+        crisp.append((kit.cone(b, tip, 0.026, sides=5), nh.horn_gradient(b, tip, HORN, HORN_TIP, 0.3), nh.HORN_ALPHA))
     # osteoderm row along the midline from the neck to mid-tail
     sp = ctx.spine
     n = 34

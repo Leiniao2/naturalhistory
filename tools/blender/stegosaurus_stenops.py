@@ -5,8 +5,8 @@ The classic plated dinosaur: hips high above short forelimbs so the back arches 
 peak over the hips; a short, low neck carrying a tiny, narrow head with a horny beak
 near the ground; two staggered rows of broad, diamond-shaped plates from the neck to
 the tail, tallest over the hips (flushed red with a dark rim); and four long spikes
-splaying sideways at the end of the tail (the "thagomizer"). Olive-green with a pale
-belly. Built with nh_jur_quadruped. Faces -Y, pivot on the ground.
+splaying sideways at the end of the tail (the "thagomizer", pale horn with dark tips).
+Olive-green with a pale belly. Built with nh_jur_quadruped. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/stegosaurus_stenops.py -- [--render out.png]
@@ -26,8 +26,8 @@ from mathutils import Vector  # noqa: E402
 
 PLATE = (0.74, 0.30, 0.14)
 PLATE_RIM = (0.30, 0.16, 0.10)
-SPIKE = (0.85, 0.80, 0.66)
-SPIKE_TIP = (0.22, 0.18, 0.14)
+SPIKE = (0.85, 0.80, 0.66)         # thagomizer: keratin-sheathed (HORN_ALPHA), pale root ...
+SPIKE_TIP = (0.22, 0.18, 0.14)     # ... dark tip
 
 
 def plate_color(base_z, height):
@@ -58,7 +58,7 @@ def extras(ctx):
 
             def col(co, n, p=p, ln=ln):
                 return nh.lerp(SPIKE, SPIKE_TIP, nh.smoothstep(0.5, 1.0, (co - p).length / ln))
-            crisp.append((kit.cone(p, tip, 0.032, sides=6), col))
+            crisp.append((kit.cone(p, tip, 0.032, sides=6), col, nh.HORN_ALPHA))
     return [], crisp
 
 
