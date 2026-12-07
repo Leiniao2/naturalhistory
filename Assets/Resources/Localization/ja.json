@@ -32975,6 +32975,14 @@
   {
    "k": "Order Primates",
    "v": "霊長目"
+  },
+  {
+   "k": "Needs to be light (1 m or less)",
+   "v": "体が軽いこと（1m以下）"
+  },
+  {
+   "k": "Needs to swim, walk or fly under its own power",
+   "v": "自力で泳ぐ・歩く・飛ぶことができること"
   }
  ]
 }

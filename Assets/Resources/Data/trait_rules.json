@@ -42,7 +42,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Archosaur"
+    "Archosaur",
+    "Armoured"
    ]
   },
   {
@@ -98,7 +99,9 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian",
+    "Armoured"
    ]
   },
   {
@@ -118,7 +121,8 @@
     "Arthropod",
     "Insect",
     "Terrestrial arthropod",
-    "Social insect"
+    "Social insect",
+    "Holometabolous"
    ]
   },
   {
@@ -196,7 +200,9 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Xenarthran"
+    "Xenarthran",
+    "Armoured",
+    "Roller"
    ]
   },
   {
@@ -317,7 +323,8 @@
     "Arthropod",
     "Insect",
     "Terrestrial arthropod",
-    "Social insect"
+    "Social insect",
+    "Holometabolous"
    ]
   },
   {
@@ -328,7 +335,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -416,7 +424,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -440,7 +449,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -459,7 +469,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -531,7 +542,10 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian",
+    "Horned",
+    "Dental battery"
    ]
   },
   {
@@ -561,7 +575,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Squamate"
+    "Squamate",
+    "Horned"
    ]
   },
   {
@@ -722,7 +737,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Archosaur"
+    "Archosaur",
+    "Crocodilian"
    ]
   },
   {
@@ -736,7 +752,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Archosaur"
+    "Archosaur",
+    "Crocodilian"
    ]
   },
   {
@@ -749,7 +766,8 @@
     "Jawed",
     "Tetrapod",
     "Amniote",
-    "Synapsid"
+    "Synapsid",
+    "Cynodont"
    ]
   },
   {
@@ -773,7 +791,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -823,7 +842,9 @@
     "Jawed",
     "Tetrapod",
     "Amniote",
-    "Synapsid"
+    "Synapsid",
+    "Horned",
+    "Ramming"
    ]
   },
   {
@@ -839,7 +860,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -888,7 +910,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -905,7 +928,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -916,7 +940,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -927,7 +952,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -974,7 +1000,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Archosaur"
+    "Archosaur",
+    "Crocodilian"
    ]
   },
   {
@@ -991,7 +1018,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1062,7 +1090,8 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian"
    ]
   },
   {
@@ -1284,7 +1313,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1330,7 +1360,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1341,7 +1372,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -1352,7 +1384,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -1409,7 +1442,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1434,7 +1468,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -1450,7 +1485,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Xenarthran"
+    "Xenarthran",
+    "Armoured"
    ]
   },
   {
@@ -1549,7 +1585,9 @@
     "Amniote",
     "Synapsid",
     "Mammal",
-    "Placental"
+    "Placental",
+    "Roller",
+    "Insectivore"
    ]
   },
   {
@@ -1642,7 +1680,8 @@
     "Vertebrate",
     "Jawed",
     "Tetrapod",
-    "Amphibian"
+    "Amphibian",
+    "Horned"
    ]
   },
   {
@@ -1670,7 +1709,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1785,7 +1825,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1831,7 +1872,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Insect",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -1904,7 +1946,8 @@
     "Amniote",
     "Synapsid",
     "Mammal",
-    "Placental"
+    "Placental",
+    "Insectivore"
    ]
   },
   {
@@ -1929,7 +1972,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2147,7 +2191,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2244,7 +2289,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2371,7 +2417,9 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian",
+    "Dental battery"
    ]
   },
   {
@@ -2406,7 +2454,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2423,7 +2472,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2453,7 +2503,10 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian",
+    "Horned",
+    "Ramming"
    ]
   },
   {
@@ -2516,7 +2569,8 @@
     "Amniote",
     "Synapsid",
     "Mammal",
-    "Placental"
+    "Placental",
+    "Roller"
    ]
   },
   {
@@ -2551,7 +2605,9 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Basal amniote"
+    "Basal amniote",
+    "Armoured",
+    "Horned"
    ]
   },
   {
@@ -2568,7 +2624,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2593,7 +2650,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2610,7 +2668,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2627,7 +2686,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2682,7 +2742,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Archosaur"
+    "Archosaur",
+    "Crocodilian"
    ]
   },
   {
@@ -2729,7 +2790,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -2745,7 +2807,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Carnivoran"
+    "Carnivoran",
+    "Rookery"
    ]
   },
   {
@@ -2759,7 +2822,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Squamate"
+    "Squamate",
+    "Horned"
    ]
   },
   {
@@ -2785,7 +2849,8 @@
     "Amniote",
     "Reptile",
     "Marine reptile",
-    "Beaked"
+    "Beaked",
+    "Armoured"
    ]
   },
   {
@@ -2927,7 +2992,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -2955,7 +3021,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -3051,7 +3118,8 @@
     "Vertebrate",
     "Fish",
     "Jawed",
-    "Cartilaginous"
+    "Cartilaginous",
+    "Tail spine"
    ]
   },
   {
@@ -3090,7 +3158,8 @@
     "Synapsid",
     "Mammal",
     "Placental",
-    "Ungulate"
+    "Ungulate",
+    "Horned"
    ]
   },
   {
@@ -3161,7 +3230,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3220,7 +3290,8 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Sauropod"
    ]
   },
   {
@@ -3235,7 +3306,8 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Sauropod"
    ]
   },
   {
@@ -3293,7 +3365,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3352,7 +3425,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3380,7 +3454,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3455,7 +3530,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3569,7 +3645,9 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian",
+    "Armoured"
    ]
   },
   {
@@ -3626,7 +3704,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Turtle"
+    "Turtle",
+    "Horned"
    ]
   },
   {
@@ -3732,7 +3811,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3761,7 +3841,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -3809,7 +3890,8 @@
     "Jawed",
     "Tetrapod",
     "Amniote",
-    "Synapsid"
+    "Synapsid",
+    "Cynodont"
    ]
   },
   {
@@ -3840,7 +3922,9 @@
     "Amniote",
     "Reptile",
     "Archosaur",
-    "Dinosaur"
+    "Dinosaur",
+    "Ornithischian",
+    "Armoured"
    ]
   },
   {
@@ -4027,7 +4111,8 @@
     "Tetrapod",
     "Amniote",
     "Reptile",
-    "Squamate"
+    "Squamate",
+    "Horned"
    ]
   },
   {
@@ -4044,7 +4129,8 @@
     "Archosaur",
     "Dinosaur",
     "Theropod",
-    "Bird"
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -4219,8 +4305,9 @@
   {
    "item": "echolocating_ears",
    "tags": [
-    "Mammal",
-    "Bird"
+    "Bat",
+    "Cetacean",
+    "Insectivore"
    ]
   },
   {
@@ -4494,7 +4581,10 @@
   {
    "item": "air_sacs",
    "tags": [
-    "Archosaur"
+    "Theropod",
+    "Bird",
+    "Sauropod",
+    "Pterosaur"
    ]
   },
   {
@@ -4561,7 +4651,8 @@
   {
    "item": "gizzard",
    "tags": [
-    "Bilaterian"
+    "Bilaterian",
+    "!Mammal"
    ]
   },
   {
@@ -4575,7 +4666,8 @@
    "item": "teeth",
    "tags": [
     "Jawed",
-    "!Turtle"
+    "!Turtle",
+    "!Crown bird"
    ]
   },
   {
@@ -4589,7 +4681,8 @@
    "tags": [
     "Jawed",
     "!Mammal",
-    "!Turtle"
+    "!Turtle",
+    "!Crown bird"
    ]
   },
   {
@@ -4615,7 +4708,7 @@
   {
    "item": "venom_glands",
    "tags": [
-    "Reptile",
+    "Squamate",
     "Chelicerate",
     "Insect",
     "Monotreme",
@@ -4623,8 +4716,7 @@
     "Cephalopod",
     "Myriapod",
     "Fish",
-    "Mammal",
-    "!Bird"
+    "Insectivore"
    ]
   },
   {
@@ -4639,7 +4731,7 @@
    "tags": [
     "Bird",
     "Turtle",
-    "Dinosaur",
+    "Ornithischian",
     "Cephalopod",
     "Monotreme",
     "Pterosaur",
@@ -4655,8 +4747,7 @@
   {
    "item": "dental_batteries",
    "tags": [
-    "Dinosaur",
-    "!Theropod"
+    "Dental battery"
    ]
   },
   {
@@ -4716,7 +4807,8 @@
   {
    "item": "pronephros",
    "tags": [
-    "Vertebrate"
+    "Fish",
+    "Amphibian"
    ]
   },
   {
@@ -4888,7 +4980,17 @@
   {
    "item": "aestivation",
    "tags": [
-    "Bilaterian"
+    "Mollusc",
+    "Insect",
+    "Amphibian",
+    "Lobe-finned",
+    "Worm",
+    "Crustacean",
+    "Fish",
+    "Turtle",
+    "Chelicerate",
+    "Myriapod",
+    "Crocodilian"
    ]
   },
   {
@@ -4928,7 +5030,11 @@
   {
    "item": "hibernation_node",
    "tags": [
-    "Mammal"
+    "Mammal",
+    "!Proboscidean",
+    "!Ungulate",
+    "!Cetacean",
+    "!Primate"
    ]
   },
   {
@@ -4972,7 +5078,9 @@
    "tags": [
     "Animal",
     "!Mammal",
-    "!Bird"
+    "!Bird",
+    "!Archosaur",
+    "!Turtle"
    ]
   },
   {
@@ -5003,16 +5111,18 @@
    "item": "parthenogenesis",
    "tags": [
     "Bilaterian",
-    "!Mammal"
+    "!Mammal",
+    "!Dinosaur",
+    "!Pterosaur"
    ]
   },
   {
    "item": "claspers",
    "tags": [
     "Cartilaginous",
-    "Fish",
+    "Jawed",
     "!Bony fish",
-    "!Jawless vertebrate"
+    "!Tetrapod"
    ]
   },
   {
@@ -5037,8 +5147,7 @@
     "Reptile",
     "Mammal",
     "Chelicerate",
-    "!Dinosaur",
-    "!Pterosaur",
+    "!Archosaur",
     "!Turtle",
     "!Monotreme"
    ]
@@ -5052,7 +5161,7 @@
   {
    "item": "complete_metamorphosis",
    "tags": [
-    "Insect"
+    "Holometabolous"
    ]
   },
   {
@@ -5168,7 +5277,8 @@
   {
    "item": "myomeres",
    "tags": [
-    "Chordate"
+    "Chordate",
+    "!Tetrapod"
    ]
   },
   {
@@ -5180,7 +5290,9 @@
   {
    "item": "tail_fin",
    "tags": [
-    "Chordate"
+    "Chordate",
+    "!Turtle",
+    "!Bird"
    ]
   },
   {
@@ -5238,7 +5350,10 @@
   {
    "item": "hollow_bones",
    "tags": [
-    "Archosaur"
+    "Theropod",
+    "Bird",
+    "Sauropod",
+    "Pterosaur"
    ]
   },
   {
@@ -5252,7 +5367,13 @@
    "item": "gliding",
    "tags": [
     "Vertebrate",
-    "Insect"
+    "Insect",
+    "!Cetacean",
+    "!Ungulate",
+    "!Proboscidean",
+    "!Turtle",
+    "!Sauropod",
+    "!Ornithischian"
    ]
   },
   {
@@ -5420,7 +5541,12 @@
   {
    "item": "dermal_armour",
    "tags": [
-    "Vertebrate"
+    "Fish",
+    "Armoured",
+    "Turtle",
+    "Crocodilian",
+    "Xenarthran",
+    "Amphibian"
    ]
   },
   {
@@ -5452,28 +5578,41 @@
   {
    "item": "keratin_scales",
    "tags": [
-    "Amniote"
+    "Reptile",
+    "Synapsid",
+    "!Proboscidean",
+    "!Ungulate",
+    "!Primate",
+    "!Bat",
+    "!Cetacean",
+    "!Carnivoran"
    ]
   },
   {
    "item": "osteoderms",
    "tags": [
-    "Reptile",
-    "Xenarthran",
-    "!Bird"
+    "Armoured",
+    "Crocodilian",
+    "Squamate",
+    "Sauropod",
+    "Turtle",
+    "Xenarthran"
    ]
   },
   {
    "item": "protofeathers",
    "tags": [
-    "Archosaur"
+    "Dinosaur",
+    "Pterosaur",
+    "!Sauropod",
+    "!Armoured"
    ]
   },
   {
    "item": "fur_and_glands",
    "tags": [
     "Mammal",
-    "Synapsid"
+    "Cynodont"
    ]
   },
   {
@@ -5514,9 +5653,7 @@
   {
    "item": "horns",
    "tags": [
-    "Mammal",
-    "Dinosaur",
-    "Reptile"
+    "Horned"
    ]
   },
   {
@@ -5535,7 +5672,9 @@
   {
    "item": "quills",
    "tags": [
-    "Mammal"
+    "Rodent",
+    "Monotreme",
+    "Insectivore"
    ]
   },
   {
@@ -5548,17 +5687,20 @@
    "item": "chemical_spray",
    "tags": [
     "Insect",
-    "Mammal",
-    "Myriapod"
+    "Myriapod",
+    "Carnivoran",
+    "Chelicerate"
    ]
   },
   {
    "item": "tail_weapons",
    "tags": [
-    "Dinosaur",
-    "Mammal",
-    "Reptile",
-    "Chelicerate"
+    "Armoured",
+    "Sauropod",
+    "Turtle",
+    "Chelicerate",
+    "Tail spine",
+    "Xenarthran"
    ]
   },
   {
@@ -5594,30 +5736,38 @@
   {
    "item": "food_caching",
    "tags": [
-    "Mammal",
+    "Rodent",
     "Bird",
-    "Insect"
+    "Insect",
+    "Carnivoran"
    ]
   },
   {
    "item": "fungus_farming",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
    "item": "grass_grazing",
    "tags": [
-    "Mammal",
-    "Dinosaur"
+    "Ungulate",
+    "Dinosaur",
+    "Rodent",
+    "Proboscidean",
+    "Marsupial",
+    "!Theropod"
    ]
   },
   {
    "item": "tool_use",
    "tags": [
-    "Mammal",
+    "Primate",
     "Bird",
-    "Cephalopod"
+    "Cephalopod",
+    "Cetacean",
+    "Proboscidean",
+    "Carnivoran"
    ]
   },
   {
@@ -5629,7 +5779,11 @@
   {
    "item": "pack_hunting",
    "tags": [
-    "Vertebrate"
+    "Mammal",
+    "Theropod",
+    "Fish",
+    "Crocodilian",
+    "Cephalopod"
    ]
   },
   {
@@ -5644,23 +5798,24 @@
    "item": "rolling_up",
    "tags": [
     "Arthropod",
-    "Mammal",
-    "Lobopodian"
+    "Lobopodian",
+    "Roller"
    ]
   },
   {
    "item": "autotomy",
    "tags": [
-    "Reptile",
+    "Squamate",
     "Arthropod",
     "Echinoderm",
-    "Amphibian"
+    "Amphibian",
+    "Lobopodian"
    ]
   },
   {
    "item": "stotting",
    "tags": [
-    "Mammal"
+    "Ungulate"
    ]
   },
   {
@@ -5674,8 +5829,7 @@
   {
    "item": "distraction_display",
    "tags": [
-    "Bird",
-    "Theropod"
+    "Bird"
    ]
   },
   {
@@ -5690,9 +5844,11 @@
    "item": "courtship_dance",
    "tags": [
     "Bird",
+    "Theropod",
     "Fish",
     "Arthropod",
-    "Reptile"
+    "Squamate",
+    "Cephalopod"
    ]
   },
   {
@@ -5736,7 +5892,12 @@
   {
    "item": "pair_bonds",
    "tags": [
-    "Vertebrate"
+    "Bird",
+    "Mammal",
+    "Fish",
+    "Dinosaur",
+    "Squamate",
+    "Amphibian"
    ]
   },
   {
@@ -5755,20 +5916,20 @@
   {
    "item": "eusociality",
    "tags": [
-    "Insect",
+    "Social insect",
     "Rodent"
    ]
   },
   {
    "item": "castes",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
    "item": "superorganism",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
@@ -5824,7 +5985,7 @@
    "item": "large_societies",
    "tags": [
     "Primate",
-    "Insect"
+    "Social insect"
    ]
   },
   {
@@ -5838,7 +5999,11 @@
   {
    "item": "herding",
    "tags": [
-    "Vertebrate"
+    "Dinosaur",
+    "Mammal",
+    "!Bat",
+    "!Pterosaur",
+    "!Primate"
    ]
   },
   {
@@ -5846,9 +6011,8 @@
    "tags": [
     "Fish",
     "Cephalopod",
-    "Chordate",
-    "Mammal",
-    "Crustacean"
+    "Crustacean",
+    "Cetacean"
    ]
   },
   {
@@ -5880,17 +6044,15 @@
   {
    "item": "head_butting",
    "tags": [
-    "Dinosaur",
-    "Mammal",
-    "Reptile",
-    "Synapsid"
+    "Ungulate",
+    "Ramming"
    ]
   },
   {
    "item": "border_patrols",
    "tags": [
     "Mammal",
-    "Insect"
+    "Social insect"
    ]
   },
   {
@@ -5903,7 +6065,7 @@
    "item": "siblicide",
    "tags": [
     "Bird",
-    "Archosaur"
+    "Cartilaginous"
    ]
   },
   {
@@ -5931,15 +6093,17 @@
   {
    "item": "waggle_dance",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
    "item": "learned_song",
    "tags": [
     "Bird",
-    "Mammal",
-    "Theropod"
+    "Cetacean",
+    "Bat",
+    "Proboscidean",
+    "Primate"
    ]
   },
   {
@@ -5965,8 +6129,10 @@
   {
    "item": "infrasound",
    "tags": [
-    "Mammal",
-    "Dinosaur"
+    "Proboscidean",
+    "Cetacean",
+    "Dinosaur",
+    "Ungulate"
    ]
   },
   {
@@ -5996,7 +6162,9 @@
   {
    "item": "alarm_calls",
    "tags": [
-    "Vertebrate"
+    "Bird",
+    "Mammal",
+    "Theropod"
    ]
   },
   {
@@ -6016,7 +6184,8 @@
    "item": "nomadic_herds",
    "tags": [
     "Mammal",
-    "Dinosaur"
+    "Dinosaur",
+    "!Primate"
    ]
   },
   {
@@ -6035,8 +6204,7 @@
   {
    "item": "woven_nests",
    "tags": [
-    "Bird",
-    "Theropod"
+    "Bird"
    ]
   },
   {
@@ -6049,19 +6217,19 @@
   {
    "item": "paper_nests",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
    "item": "termite_mounds",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
    "item": "wax_combs",
    "tags": [
-    "Insect"
+    "Social insect"
    ]
   },
   {
@@ -6105,7 +6273,11 @@
    "item": "nesting",
    "tags": [
     "Vertebrate",
-    "Insect"
+    "Insect",
+    "!Cetacean",
+    "!Ungulate",
+    "!Proboscidean",
+    "!Marine reptile"
    ]
   },
   {
@@ -6145,8 +6317,12 @@
   {
    "item": "mud_wallowing",
    "tags": [
-    "Mammal",
-    "Reptile"
+    "Ungulate",
+    "Proboscidean",
+    "Crocodilian",
+    "Sauropod",
+    "Ornithischian",
+    "Rodent"
    ]
   },
   {
@@ -6214,8 +6390,10 @@
    "item": "half_brain_sleep",
    "tags": [
     "Bird",
-    "Mammal",
-    "Reptile"
+    "Cetacean",
+    "Carnivoran",
+    "Crocodilian",
+    "Squamate"
    ]
   },
   {
@@ -6233,7 +6411,12 @@
   {
    "item": "winter_dens",
    "tags": [
-    "Mammal"
+    "Carnivoran",
+    "Rodent",
+    "Squamate",
+    "Insectivore",
+    "Marsupial",
+    "Monotreme"
    ]
   },
   {
@@ -6300,6 +6483,9 @@
    "item": "egg_guarding",
    "tags": [
     "Animal",
+    "!Cnidarian",
+    "!Sponge",
+    "!Ctenophore",
     "!Placental",
     "!Marsupial",
     "!Metatherian"
@@ -6348,7 +6534,8 @@
     "Worm",
     "Sponge",
     "Echinoderm",
-    "Crustacean"
+    "Crustacean",
+    "!Cephalopod"
    ]
   },
   {
@@ -6396,6 +6583,305 @@
     "Mammal",
     "Bird",
     "Theropod"
+   ]
+  },
+  {
+   "item": "courtship",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Mollusc",
+    "Lobopodian",
+    "Worm"
+   ]
+  },
+  {
+   "item": "female_choice",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "mate_guarding",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "male_combat",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "territoriality",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "threat_display",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "display_postures",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "rival_assessment",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "ritualised_fighting",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "food_stealing",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "landmark_maps",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "path_integration",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "natal_homing",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "sun_compass",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "magnetic_navigation",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian"
+   ]
+  },
+  {
+   "item": "home_range",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian",
+    "Mollusc"
+   ]
+  },
+  {
+   "item": "freezing",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian",
+    "Mollusc"
+   ]
+  },
+  {
+   "item": "playing_dead",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod",
+    "Lobopodian",
+    "Mollusc"
+   ]
+  },
+  {
+   "item": "submission",
+   "tags": [
+    "Vertebrate",
+    "Crustacean",
+    "Insect"
+   ]
+  },
+  {
+   "item": "colour_signals",
+   "tags": [
+    "Arthropod",
+    "Vertebrate",
+    "Cephalopod"
+   ]
+  },
+  {
+   "item": "dear_enemy",
+   "tags": [
+    "Vertebrate",
+    "Arthropod"
+   ]
+  },
+  {
+   "item": "group_vigilance",
+   "tags": [
+    "Vertebrate",
+    "Arthropod"
+   ]
+  },
+  {
+   "item": "selfish_herd",
+   "tags": [
+    "Vertebrate",
+    "Arthropod"
+   ]
+  },
+  {
+   "item": "social_hierarchy",
+   "tags": [
+    "Vertebrate",
+    "Insect",
+    "Crustacean",
+    "Cephalopod"
+   ]
+  },
+  {
+   "item": "cooperative_breeding",
+   "tags": [
+    "Bird",
+    "Mammal",
+    "Insect",
+    "Fish",
+    "Crustacean"
+   ]
+  },
+  {
+   "item": "family_groups",
+   "tags": [
+    "Vertebrate",
+    "Insect",
+    "Crustacean",
+    "Chelicerate"
+   ]
+  },
+  {
+   "item": "nuptial_gifts",
+   "tags": [
+    "Insect",
+    "Chelicerate",
+    "Bird"
+   ]
+  },
+  {
+   "item": "nest_defence",
+   "tags": [
+    "Vertebrate",
+    "Insect",
+    "Crustacean",
+    "Chelicerate",
+    "Cephalopod",
+    "!Cetacean",
+    "!Ungulate",
+    "!Proboscidean"
+   ]
+  },
+  {
+   "item": "colonial_nesting",
+   "tags": [
+    "Bird",
+    "Insect",
+    "Fish",
+    "Pterosaur",
+    "Rookery"
+   ]
+  },
+  {
+   "item": "skin_rubbing",
+   "tags": [
+    "Vertebrate"
+   ]
+  },
+  {
+   "item": "facing_current",
+   "tags": [
+    "Animal",
+    "!Tetrapod"
+   ]
+  },
+  {
+   "item": "land_excursions",
+   "tags": [
+    "Fish",
+    "Arthropod",
+    "Cephalopod",
+    "Amphibian",
+    "Gastropod"
+   ]
+  },
+  {
+   "item": "altitudinal_migration",
+   "tags": [
+    "Vertebrate",
+    "Insect"
+   ]
+  },
+  {
+   "item": "basking",
+   "tags": [
+    "Vertebrate",
+    "Insect"
    ]
   }
  ],
@@ -7692,12 +8178,6 @@
    ]
   },
   {
-   "item": "four_chambered_heart",
-   "tags": [
-    "land"
-   ]
-  },
-  {
    "item": "high_blood_pressure",
    "tags": [
     "land",
@@ -7759,12 +8239,6 @@
    ]
   },
   {
-   "item": "lungs",
-   "tags": [
-    "fresh|land"
-   ]
-  },
-  {
    "item": "swim_bladder",
    "tags": [
     "water"
@@ -7777,45 +8251,15 @@
    ]
   },
   {
-   "item": "larynx",
-   "tags": [
-    "land"
-   ]
-  },
-  {
-   "item": "rib_breathing",
-   "tags": [
-    "land"
-   ]
-  },
-  {
-   "item": "diaphragm",
-   "tags": [
-    "land"
-   ]
-  },
-  {
    "item": "turbinates",
    "tags": [
     "land"
    ]
   },
   {
-   "item": "air_sacs",
-   "tags": [
-    "land|flies"
-   ]
-  },
-  {
    "item": "plastron_gill",
    "tags": [
     "fresh"
-   ]
-  },
-  {
-   "item": "syrinx",
-   "tags": [
-    "land|flies"
    ]
   },
   {
@@ -7922,25 +8366,7 @@
    ]
   },
   {
-   "item": "glomerular_kidney",
-   "tags": [
-    "fresh|land"
-   ]
-  },
-  {
    "item": "water_saving_rectum",
-   "tags": [
-    "land"
-   ]
-  },
-  {
-   "item": "urinary_bladder",
-   "tags": [
-    "land"
-   ]
-  },
-  {
-   "item": "urea_cycle",
    "tags": [
     "land"
    ]
@@ -7952,27 +8378,9 @@
    ]
   },
   {
-   "item": "uric_acid",
-   "tags": [
-    "land"
-   ]
-  },
-  {
-   "item": "metanephros",
-   "tags": [
-    "land"
-   ]
-  },
-  {
    "item": "salt_glands",
    "tags": [
     "sea"
-   ]
-  },
-  {
-   "item": "loop_of_henle",
-   "tags": [
-    "land"
    ]
   },
   {
@@ -8170,7 +8578,7 @@
   {
    "item": "gliding",
    "tags": [
-    "land"
+    "light"
    ]
   },
   {
@@ -8200,7 +8608,7 @@
   {
    "item": "protofeathers",
    "tags": [
-    "land"
+    "land|flies"
    ]
   },
   {
@@ -8236,7 +8644,7 @@
   {
    "item": "blubber",
    "tags": [
-    "water|cold"
+    "swims"
    ]
   },
   {
@@ -8248,7 +8656,7 @@
   {
    "item": "countershading",
    "tags": [
-    "water"
+    "moves"
    ]
   },
   {
@@ -8273,6 +8681,12 @@
    "item": "electric_organs",
    "tags": [
     "water"
+   ]
+  },
+  {
+   "item": "torpor",
+   "tags": [
+    "light"
    ]
   }
  ],
@@ -8305,7 +8719,7 @@
    "item": "pursuit_hunting",
    "tags": [
     "hunter",
-    "moves"
+    "active"
    ]
   },
   {
@@ -8330,14 +8744,14 @@
    "item": "stalking",
    "tags": [
     "hunter",
-    "moves"
+    "active"
    ]
   },
   {
    "item": "pack_hunting",
    "tags": [
     "hunter",
-    "moves"
+    "active"
    ]
   },
   {
@@ -8387,7 +8801,8 @@
   {
    "item": "burrowing_escape",
    "tags": [
-    "burrows|land"
+    "burrows|light",
+    "moves"
    ]
   },
   {
@@ -8405,6 +8820,7 @@
   {
    "item": "playing_dead",
    "tags": [
+    "light",
     "moves"
    ]
   },
@@ -8483,7 +8899,7 @@
   {
    "item": "courtship_dance",
    "tags": [
-    "moves"
+    "active"
    ]
   },
   {
@@ -8538,7 +8954,7 @@
    "item": "schooling",
    "tags": [
     "water",
-    "moves"
+    "active"
    ]
   },
   {
@@ -8550,7 +8966,8 @@
   {
    "item": "herding",
    "tags": [
-    "land|walks"
+    "walks",
+    "plants"
    ]
   },
   {
@@ -8562,7 +8979,7 @@
   {
    "item": "castes",
    "tags": [
-    "land"
+    "small"
    ]
   },
   {
@@ -8592,7 +9009,7 @@
   {
    "item": "superorganism",
    "tags": [
-    "land"
+    "small"
    ]
   },
   {
@@ -8785,7 +9202,7 @@
   {
    "item": "waggle_dance",
    "tags": [
-    "flies|land"
+    "small"
    ]
   },
   {
@@ -8846,7 +9263,8 @@
   {
    "item": "vertical_migration",
    "tags": [
-    "water"
+    "water",
+    "moves"
    ]
   },
   {
@@ -8858,7 +9276,8 @@
   {
    "item": "land_excursions",
    "tags": [
-    "water"
+    "water",
+    "active"
    ]
   },
   {
@@ -8914,13 +9333,14 @@
    "item": "ocean_migration",
    "tags": [
     "sea",
-    "moves"
+    "active"
    ]
   },
   {
    "item": "nomadic_herds",
    "tags": [
-    "walks"
+    "walks",
+    "plants"
    ]
   },
   {
@@ -8944,7 +9364,8 @@
   {
    "item": "burrow_systems",
    "tags": [
-    "burrows|land"
+    "burrows|light",
+    "land"
    ]
   },
   {
@@ -8962,6 +9383,7 @@
   {
    "item": "burrow_nests",
    "tags": [
+    "burrows|light",
     "land"
    ]
   },
@@ -9004,7 +9426,7 @@
   {
    "item": "woven_nests",
    "tags": [
-    "land"
+    "light"
    ]
   },
   {
@@ -9016,7 +9438,7 @@
   {
    "item": "paper_nests",
    "tags": [
-    "land"
+    "small"
    ]
   },
   {
@@ -9028,7 +9450,7 @@
   {
    "item": "wax_combs",
    "tags": [
-    "land"
+    "small"
    ]
   },
   {
@@ -9166,7 +9588,7 @@
   {
    "item": "roosting",
    "tags": [
-    "flies|land"
+    "flies"
    ]
   },
   {
@@ -9178,7 +9600,7 @@
   {
    "item": "communal_roosts",
    "tags": [
-    "flies|land"
+    "flies"
    ]
   },
   {
@@ -9221,6 +9643,12 @@
    "item": "rafting_rest",
    "tags": [
     "water"
+   ]
+  },
+  {
+   "item": "light_signals",
+   "tags": [
+    "moves"
    ]
   }
  ]

@@ -31559,6 +31559,14 @@
   {
    "k": "Order Primates",
    "v": "Отряд Приматы"
+  },
+  {
+   "k": "Needs to be light (1 m or less)",
+   "v": "Должно быть лёгким (до 1 м)"
+  },
+  {
+   "k": "Needs to swim, walk or fly under its own power",
+   "v": "Должно само плавать, ходить или летать"
   }
  ]
 }

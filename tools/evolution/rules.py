@@ -380,7 +380,7 @@ F = {
  "internal_fertilisation":["Bilaterian"],
  "spermatophores":["Arthropod","Cephalopod","Amphibian"],
  "parthenogenesis":["Bilaterian","!Mammal"],
- "claspers":["Cartilaginous","Fish","!Bony fish","!Jawless vertebrate"],
+ "claspers":["Cartilaginous","Jawed","!Bony fish","!Tetrapod"],
  "egg_cases":["Fish","Gastropod","Insect"],
  "aquatic_larvae":["Amphibian","Insect"],
  "live_birth":["Fish","Reptile","Mammal","Chelicerate","!Dinosaur","!Pterosaur","!Turtle","!Monotreme"],
@@ -522,10 +522,11 @@ E.update(E_STRICT)
 # so no way of evolving is closed. The conditions (EvolutionData.Lives):
 #   water / sea / fresh / land   its habitats: any water, salt water, fresh water or wetland, any land
 #   moves / fixed                it moves about / it is fixed in place (map style Fixed)
-#   swims / walks / flies        map style Swim or Float / Ground / Soar, a Flyer or a flight model
+#   swims / walks / flies        map style Swim or Float / Ground / Soar or Swarm, a Flyer or a flight model
 #   hunter / plants / filter / detritus   its diet: hunts (carnivore, omnivore), eats plants
 #                                (herbivore, omnivore), filters, eats detritus or carrion
 #   burrows                      a Burrower      big / small   50 cm or more / 5 cm or less
+#   light                        1 m or less     active        swims, walks or flies (not drifting or fixed)
 #   cold / dry                   tundra or ice / desert, steppe, barrens or savanna among its habitats
 LIFE_F = {
  "compound_eyes":["moves"],"camera_eyes":["moves"],"giant_axons":["moves"],"lateral_line_organ":["water"],
@@ -599,7 +600,108 @@ LIFE_E = {
  "crepuscular_activity":["moves"],"winter_dens":["land"],"sleeping_nests":["land"],"sleeping_on_the_wing":["flies"],
  "sentinels":["moves"],"rafting_rest":["water"],
 }
-CONDITIONS = {"water","sea","fresh","land","moves","fixed","swims","walks","flies","hunter","plants","filter","detritus","burrows","big","small","cold","dry"}
+# Audit (Dec 2026): items whose clade lists or conditions above let in animals that could never have
+# them (gliding sauropods, rolling-up whales, horse hibernation, griffinflies with wax combs, whales
+# without lungs). Each replaces the entry above.
+BRAINY = ["Arthropod","Vertebrate","Cephalopod","Lobopodian"]  # behaviours that need a brain and senses to match
+F.update({
+ "echolocating_ears":["Bat","Cetacean","Insectivore"],
+ "air_sacs":["Theropod","Bird","Sauropod","Pterosaur"],
+ "gizzard":["Bilaterian","!Mammal"],
+ "teeth":["Jawed","!Turtle","!Crown bird"],
+ "tooth_replacement":["Jawed","!Mammal","!Turtle","!Crown bird"],
+ "venom_glands":["Squamate","Chelicerate","Insect","Monotreme","Cnidarian","Cephalopod","Myriapod","Fish","Insectivore"],
+ "beak":["Bird","Turtle","Ornithischian","Cephalopod","Monotreme","Pterosaur","Beaked"],
+ "dental_batteries":["Dental battery"],
+ "pronephros":["Fish","Amphibian"],
+ "aestivation":["Mollusc","Insect","Amphibian","Lobe-finned","Worm","Crustacean","Fish","Turtle","Chelicerate","Myriapod","Crocodilian"],
+ "hibernation_node":["Mammal","!Proboscidean","!Ungulate","!Cetacean","!Primate"],
+ "regeneration_node":["Animal","!Mammal","!Bird","!Archosaur","!Turtle"],
+ "live_birth":["Fish","Reptile","Mammal","Chelicerate","!Archosaur","!Turtle","!Monotreme"],
+ "parthenogenesis":["Bilaterian","!Mammal","!Dinosaur","!Pterosaur"],
+ "complete_metamorphosis":["Holometabolous"],
+ "myomeres":["Chordate","!Tetrapod"],
+ "tail_fin":["Chordate","!Turtle","!Bird"],
+ "hollow_bones":["Theropod","Bird","Sauropod","Pterosaur"],
+ "gliding":["Vertebrate","Insect","!Cetacean","!Ungulate","!Proboscidean","!Turtle","!Sauropod","!Ornithischian"],
+ "dermal_armour":["Fish","Armoured","Turtle","Crocodilian","Xenarthran","Amphibian"],
+ "osteoderms":["Armoured","Crocodilian","Squamate","Sauropod","Turtle","Xenarthran"],
+ "keratin_scales":["Reptile","Synapsid","!Proboscidean","!Ungulate","!Primate","!Bat","!Cetacean","!Carnivoran"],
+ "protofeathers":["Dinosaur","Pterosaur","!Sauropod","!Armoured"],
+ "fur_and_glands":["Mammal","Cynodont"],
+ "horns":["Horned"],
+ "tail_weapons":["Armoured","Sauropod","Turtle","Chelicerate","Tail spine","Xenarthran"],
+ "quills":["Rodent","Monotreme","Insectivore"],
+ "chemical_spray":["Insect","Myriapod","Carnivoran","Chelicerate"],
+})
+E.update({
+ "pack_hunting":["Mammal","Theropod","Fish","Crocodilian","Cephalopod"],
+ "autotomy":["Squamate","Arthropod","Echinoderm","Amphibian","Lobopodian"],
+ "rolling_up":["Arthropod","Lobopodian","Roller"],
+ "stotting":["Ungulate"],
+ "distraction_display":["Bird"],
+ "courtship":["Arthropod","Vertebrate","Mollusc","Lobopodian","Worm"],
+ "courtship_dance":["Bird","Theropod","Fish","Arthropod","Squamate","Cephalopod"],
+ "female_choice":BRAINY,"mate_guarding":BRAINY,"male_combat":BRAINY,"territoriality":BRAINY,
+ "threat_display":BRAINY,"display_postures":BRAINY,"rival_assessment":BRAINY,"ritualised_fighting":BRAINY,
+ "food_stealing":BRAINY,"landmark_maps":BRAINY,"path_integration":BRAINY,"natal_homing":BRAINY,
+ "sun_compass":BRAINY,"magnetic_navigation":BRAINY,
+ "home_range":BRAINY+["Mollusc"],"freezing":BRAINY+["Mollusc"],"playing_dead":BRAINY+["Mollusc"],
+ "submission":["Vertebrate","Crustacean","Insect"],
+ "colour_signals":["Arthropod","Vertebrate","Cephalopod"],
+ "dear_enemy":["Vertebrate","Arthropod"],"group_vigilance":["Vertebrate","Arthropod"],"selfish_herd":["Vertebrate","Arthropod"],
+ "social_hierarchy":["Vertebrate","Insect","Crustacean","Cephalopod"],
+ "cooperative_breeding":["Bird","Mammal","Insect","Fish","Crustacean"],
+ "family_groups":["Vertebrate","Insect","Crustacean","Chelicerate"],
+ "nuptial_gifts":["Insect","Chelicerate","Bird"],
+ "egg_guarding":["Animal","!Cnidarian","!Sponge","!Ctenophore"]+NOT_PLACENTAL,
+ "nest_defence":["Vertebrate","Insect","Crustacean","Chelicerate","Cephalopod","!Cetacean","!Ungulate","!Proboscidean"],
+ "colonial_nesting":["Bird","Insect","Fish","Pterosaur","Rookery"],
+ "nesting":["Vertebrate","Insect","!Cetacean","!Ungulate","!Proboscidean","!Marine reptile"],
+ "skin_rubbing":["Vertebrate"],
+ "pair_bonds":["Bird","Mammal","Fish","Dinosaur","Squamate","Amphibian"],
+ "schooling":["Fish","Cephalopod","Crustacean","Cetacean"],
+ "herding":["Dinosaur","Mammal","!Bat","!Pterosaur","!Primate"],
+ "nomadic_herds":["Mammal","Dinosaur","!Primate"],
+ "grass_grazing":["Ungulate","Dinosaur","Rodent","Proboscidean","Marsupial","!Theropod"],
+ "food_caching":["Rodent","Bird","Insect","Carnivoran"],
+ "tool_use":["Primate","Bird","Cephalopod","Cetacean","Proboscidean","Carnivoran"],
+ "head_butting":["Ungulate","Ramming"],
+ "siblicide":["Bird","Cartilaginous"],
+ "alarm_calls":["Bird","Mammal","Theropod"],
+ "learned_song":["Bird","Cetacean","Bat","Proboscidean","Primate"],
+ "infrasound":["Proboscidean","Cetacean","Dinosaur","Ungulate"],
+ "facing_current":["Animal","!Tetrapod"],
+ "land_excursions":["Fish","Arthropod","Cephalopod","Amphibian","Gastropod"],
+ "altitudinal_migration":["Vertebrate","Insect"],
+ "rock_boring":["Mollusc","Worm","Sponge","Echinoderm","Crustacean","!Cephalopod"],
+ "woven_nests":["Bird"],
+ "basking":["Vertebrate","Insect"],
+ "mud_wallowing":["Ungulate","Proboscidean","Crocodilian","Sauropod","Ornithischian","Rodent"],
+ "half_brain_sleep":["Bird","Cetacean","Carnivoran","Crocodilian","Squamate"],
+ "winter_dens":["Carnivoran","Rodent","Squamate","Insectivore","Marsupial","Monotreme"],
+ "castes":["Social insect"],"superorganism":["Social insect"],"eusociality":["Social insect","Rodent"],
+ "waggle_dance":["Social insect"],"fungus_farming":["Social insect"],"wax_combs":["Social insect"],
+ "paper_nests":["Social insect"],"termite_mounds":["Social insect"],
+ "border_patrols":["Mammal","Social insect"],"large_societies":["Primate","Social insect"],
+})
+for item in ["lungs","larynx","rib_breathing","diaphragm","four_chambered_heart","glomerular_kidney","urinary_bladder",
+             "urea_cycle","metanephros","loop_of_henle","uric_acid","air_sacs","syrinx"]:
+    LIFE_F.pop(item, None)  # whales, seabirds and sea turtles have them too: the clade alone decides
+LIFE_F.update({
+ "echolocating_ears":["flies|sea"],"pronephros":["water"],"torpor":["light"],"blubber":["swims"],
+ "countershading":["moves"],"gliding":["light"],"protofeathers":["land|flies"],
+})
+LIFE_E.update({
+ "pursuit_hunting":["hunter","active"],"stalking":["hunter","active"],"pack_hunting":["hunter","active"],
+ "burrowing_escape":["burrows|light","moves"],"burrow_systems":["burrows|light","land"],"burrow_nests":["burrows|light","land"],
+ "playing_dead":["light","moves"],"stotting":["walks"],"herding":["walks","plants"],"nomadic_herds":["walks","plants"],
+ "courtship_dance":["active"],"schooling":["water","active"],"vertical_migration":["water","moves"],
+ "land_excursions":["water","active"],"ocean_migration":["sea","active"],"light_signals":["moves"],
+ "roosting":["flies"],"communal_roosts":["flies"],"woven_nests":["light"],"winter_dens":["land"],
+ "castes":["small"],"superorganism":["small"],"waggle_dance":["small"],"wax_combs":["small"],"paper_nests":["small"],
+})
+CONDITIONS = {"water","sea","fresh","land","moves","fixed","swims","walks","flies","hunter","plants","filter","detritus","burrows","big","small","cold","dry","light","active"}
 
 # Items a species HAS from the start, by what it is (a tag above, or a species.json group): the
 # traits real members of the clade are known for. The game (EvolutionData.Innate) gives a species
@@ -755,9 +857,31 @@ species = json.load(open(P+"species.json"))["species"]
 # the trait's own tag, which the item lists name
 EXTRA_TAGS = {
  "Beaked": ["Dicynodont therapsid", "Placodont", "Rhynchosaur", "Shuvosaurid pseudosuchian"],
+ # finer branches the audit below needs (dinosaurs, birds, insects and mammals look alike otherwise)
+ "Sauropod": ["Sauropod dinosaur", "Sauropodomorph dinosaur"],
+ "Ornithischian": ["Ornithopod dinosaur", "Pachycephalosaur", "Stegosaur", "Thyreophoran dinosaur",
+                   "Ceratopsian dinosaur", "Ankylosaur", "Early ornithischian"],
+ "Armoured": ["Stegosaur", "Thyreophoran dinosaur", "Ankylosaur", "Aetosaur", "Pareiasaur", "Placodont",
+              "Glyptodont", "Armadillo"],
+ "Horned": ["Ceratopsian dinosaur", "Pachycephalosaur", "Dinocephalian therapsid", "Pareiasaur",
+            "Brontothere", "Dinocerate", "Rhinocerotoid", "Bovid", "Giraffid", "Pronghorn", "Protoceratid", "Deer",
+            "Chameleon", "Viper", "Pit viper", "Horned frog", "Stem turtle"],
+ "Tail spine": ["Ray"],
+ "Roller": ["Pangolin", "Armadillo", "Gymnure"],
+ "Dental battery": ["Ornithopod dinosaur", "Ceratopsian dinosaur"],
+ "Ramming": ["Pachycephalosaur", "Dinocephalian therapsid"],
+ "Crocodilian": ["Crocodilian", "Crocodyliform", "Early crocodylomorph", "Phytosaur"],
+ "Rookery": ["Pinniped"],
+ "Crown bird": [g for g, t in groups.items() if "Bird" in t and g != "Avialan"],
+ "Holometabolous": ["Ant", "Bee", "Beetle", "Butterfly", "Early bee", "Early beetle", "Flea", "Fly", "Lacewing"],
+ "Cynodont": ["Cynodont therapsid", "Therocephalian therapsid"],
+ "Insectivore": ["Gymnure", "Leptictid"],
 }
 for tag, gs in EXTRA_TAGS.items():
     for g in gs: groups[g] = groups[g] + [tag]
+known_tags = {t for ts in groups.values() for t in ts}
+bad = sorted({n.lstrip("!") for table in (F, E) for ns in table.values() for n in ns} - known_tags)
+if bad: sys.exit(f"unknown tags in item lists: {bad}")
 missing = sorted({s["group"] for s in species} - set(groups))
 if missing: sys.exit(f"groups without tags: {missing}")
 nodes = {k: {n["id"]: n for n in json.load(open(P+f"{k}.json"))["nodes"]} for k in ["morphology","ethology"]}

@@ -30751,6 +30751,14 @@
   {
    "k": "Order Primates",
    "v": "Primati (ordine)"
+  },
+  {
+   "k": "Needs to be light (1 m or less)",
+   "v": "Deve essere leggero (1 m o meno)"
+  },
+  {
+   "k": "Needs to swim, walk or fly under its own power",
+   "v": "Deve nuotare, camminare o volare da solo"
   }
  ]
 }

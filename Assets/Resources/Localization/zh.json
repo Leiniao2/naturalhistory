@@ -34995,6 +34995,14 @@
   {
    "k": "Order Primates",
    "v": "灵长目"
+  },
+  {
+   "k": "Needs to be light (1 m or less)",
+   "v": "需体型较轻（1米以下）"
+  },
+  {
+   "k": "Needs to swim, walk or fly under its own power",
+   "v": "需能自主游泳、行走或飞行"
   }
  ]
 }

@@ -31227,6 +31227,14 @@
   {
    "k": "Order Primates",
    "v": "영장목"
+  },
+  {
+   "k": "Needs to be light (1 m or less)",
+   "v": "몸이 가벼워야 함(1m 이하)"
+  },
+  {
+   "k": "Needs to swim, walk or fly under its own power",
+   "v": "스스로 헤엄치거나 걷거나 날 수 있어야 함"
   }
  ]
 }
