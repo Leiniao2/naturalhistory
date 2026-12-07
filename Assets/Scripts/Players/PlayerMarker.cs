@@ -25,7 +25,7 @@ namespace NaturalHistory.Players
         private static Material backMaterial, faceMaterial, ringMaterial;
 
         public static PlayerMarker Create(Player player, HexCell cell) =>
-            Create(cell, player.Name, player.Faction?.id, player.Primary, player.Secondary);
+            Create(cell, Core.Loc.T(player.Name), player.Faction?.id, player.Primary, player.Secondary);
 
         // (the older form, with the cell's transform; the standard now finds the floor itself)
         public static PlayerMarker Create(Player player, Transform cell, Vector3 localSurface) =>

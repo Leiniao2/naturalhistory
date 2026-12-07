@@ -661,7 +661,7 @@
   "diet": "Filter feeder",
   "sizeCm": 10,
   "startingPopulation": 15000,
-  "playable": false,
+  "playable": true,
   "model": "Models/Species/MonograptusPriodon",
   "mapStyle": "Drift",
   "colonySize": 6,

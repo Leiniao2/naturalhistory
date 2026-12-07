@@ -35,8 +35,14 @@ namespace NaturalHistory.EditorTools
 
         private static void Shoot(string[] args)
         {
-            var model = Resources.Load<GameObject>(args[0]);
-            var mesh = model != null ? model.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;
+            // "volcano <form> [seed]" shoots a freshly built volcano prop instead (MapFeatureMeshes.CreateVolcano)
+            bool volcano = args[0] == "volcano";
+            var model = volcano ? null : Resources.Load<GameObject>(args[0]);
+            var mesh = volcano
+                ? MapFeatureMeshes.CreateVolcano(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, 1.4f,
+                                                 form: System.Enum.Parse<VolcanoForm>(args[1]))
+                : model != null ? model.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;
+            if (volcano) args = new[] { args[0] };
             var material = Resources.Load<Material>("Materials/MapFeatures");
             if (mesh == null || material == null) { File.WriteAllText("Temp/nh_species.txt", $"no mesh or material for {args[0]}"); return; }
 
@@ -107,6 +113,7 @@ namespace NaturalHistory.EditorTools
                 Object.DestroyImmediate(camGo);
                 Object.DestroyImmediate(go);
                 Object.DestroyImmediate(tex);
+                if (volcano) Object.DestroyImmediate(mesh);
             }
         }
     }

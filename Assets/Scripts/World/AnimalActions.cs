@@ -301,7 +301,7 @@ namespace NaturalHistory.World
                 case HeatBall:
                     foe.Poison();
                     hit.Add(foe);
-                    message = Loc.F("The {0} balled round the {1} and cooked it: it loses HP for 2 turns", A, Name(foe));
+                    message = Loc.F("The {0} balled round the {1} and cooked it: it loses HP as the turn ends", A, Name(foe));
                     break;
                 case VenomSpit:
                     foe.Poison();

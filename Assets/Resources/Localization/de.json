@@ -2945,8 +2945,8 @@
    "v": "Überträgt Krankheit"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
-   "v": "Trägt Keime im Biss: Eine getroffene Gruppe wird infiziert, was wie Gift wirkt: Sie verliert 2 Runden lang jede Runde ein Fünftel ihrer LP."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "v": "Trägt Keime im Biss: Eine getroffene Gruppe wird infiziert, was wie Gift wirkt: Sie verliert am Ende der Runde ein Fünftel ihrer LP."
   },
   {
    "k": "Dormancy",
@@ -3021,24 +3021,24 @@
    "v": "Gift"
   },
   {
-   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "Biss oder Stich spritzt Gift: eine getroffene, nicht getötete Gruppe wird vergiftet und verliert 2 Runden lang je ein Fünftel ihrer LP."
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Biss oder Stich spritzt Gift: eine getroffene, nicht getötete Gruppe wird vergiftet und verliert am Ende der Runde ein Fünftel ihrer LP."
   },
   {
    "k": "Stinging cells",
    "v": "Nesselzellen"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "Mit Nesselzellen bedeckt: Seine Angriffe vergiften das Ziel (2 Runden lang jede Runde ein Fünftel seiner LP), und wer es angreift, wird mit einem Viertel des angerichteten Schadens zurückgestochen."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "Mit Nesselzellen bedeckt: Seine Angriffe vergiften das Ziel (am Ende der Runde ein Fünftel seiner LP), und wer es angreift, wird mit einem Viertel des angerichteten Schadens zurückgestochen."
   },
   {
    "k": "Poisonous",
    "v": "Giftig"
   },
   {
-   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
-   "v": "Sein Körper ist giftig: Wer es angreift, wird vergiftet und verliert 2 Runden lang jede Runde ein Fünftel seiner HP. Seine Fressfeinde sind daran gewöhnt und fressen es unbeschadet."
+   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "v": "Sein Körper ist giftig: Wer es angreift, wird vergiftet und verliert am Ende der Runde ein Fünftel seiner HP. Seine Fressfeinde sind daran gewöhnt und fressen es unbeschadet."
   },
   {
    "k": "Electric shock",
@@ -26013,8 +26013,8 @@
    "v": "Du hast {0} von {1} zerstört"
   },
   {
-   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
-   "v": "Ungeeignetes Gelände: verliert beim Betreten und jede Runde hier {0}% HP"
+   "k": "Unsuited ground: loses {0}% HP each turn it ends here, {1}% passing through",
+   "v": "Ungeeignetes Gelände: verliert jede Runde, die es hier beendet, {0}% HP, beim Durchqueren {1}%"
   },
   {
    "k": "Your {0} lost {1} HP on ground it isn't made for",
@@ -26709,8 +26709,8 @@
    "v": "Hitzeball"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
-   "v": "Der Schwarm bildet eine Kugel um ein benachbartes Tier und summt, bis es gar ist: Es wird vergiftet und verliert 2 Runden lang jede Runde ein Fünftel seiner LP."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Der Schwarm bildet eine Kugel um ein benachbartes Tier und summt, bis es gar ist: Es wird vergiftet und verliert am Ende der Runde ein Fünftel seiner LP."
   },
   {
    "k": "Glue squirt",
@@ -26725,8 +26725,8 @@
    "v": "Gift spucken"
   },
   {
-   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "Spuckt Gift auf ein Tier bis zu 2 Felder entfernt: Es wird vergiftet und verliert 2 Runden lang jede Runde ein Fünftel seiner LP."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Spuckt Gift auf ein Tier bis zu 2 Felder entfernt: Es wird vergiftet und verliert am Ende der Runde ein Fünftel seiner LP."
   },
   {
    "k": "Cavitation snap",
@@ -26933,8 +26933,8 @@
    "v": "{0} hat sich im Schlamm gesuhlt: geheilt und das Gift los"
   },
   {
-   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
-   "v": "{0} hat {1} als Kugel umhüllt und gegart: verliert 2 Runden lang LP"
+   "k": "The {0} balled round the {1} and cooked it: it loses HP as the turn ends",
+   "v": "{0} hat {1} als Kugel umhüllt und gegart: verliert am Ende der Runde LP"
   },
   {
    "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
@@ -29735,6 +29735,114 @@
   {
    "k": "Needs to live in dry country",
    "v": "Muss in trockenem Land leben"
+  },
+  {
+   "k": "Giant amoeba",
+   "v": "Riesenamöbe"
+  },
+  {
+   "k": "Difflugia",
+   "v": "Difflugia"
+  },
+  {
+   "k": "Giant mud amoeba",
+   "v": "Riesen-Schlammamöbe"
+  },
+  {
+   "k": "Difflugiidae",
+   "v": "Difflugiidae"
+  },
+  {
+   "k": "Pelobiontida",
+   "v": "Pelobiontida"
+  },
+  {
+   "k": "Pelomyxidae",
+   "v": "Pelomyxidae"
+  },
+  {
+   "k": "One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one. It flows over pond weed on several broad pseudopods and hunts: it surrounds ciliates, smaller amoebae and even tiny animals such as rotifers with its pseudopods and swallows them whole. Soft amoebae leave no fossils, so it stands in for the large predatory amoebae of fresh water.",
+   "v": "Eine der größten Amöben, eine ausgebreitete Einzelzelle von bis zu fünf Millimetern, gerade noch mit bloßem Auge zu sehen, mit Hunderten kleiner Zellkerne statt einem. Sie fließt auf mehreren breiten Scheinfüßchen über Teichpflanzen und jagt: Wimpertierchen, kleinere Amöben und sogar winzige Tiere wie Rädertierchen umschließt sie mit ihren Scheinfüßchen und verschluckt sie ganz. Weiche Amöben hinterlassen keine Fossilien, daher steht sie für die großen räuberischen Amöben des Süßwassers."
+  },
+  {
+   "k": "A testate amoeba that builds its pear-shaped shell out of sand grains and the glassy shells of dead diatoms, gluing them together with a cement it makes itself; when it divides, the daughter gathers grains and builds a new shell at the mouth of the old one. Long pale pseudopods reach out of the narrow end to crawl over pond mud and catch algae and bacteria. Shells like its own are found in amber from the age of the dinosaurs.",
+   "v": "Eine Schalenamöbe, die ihre birnenförmige Schale aus Sandkörnern und den gläsernen Schalen toter Kieselalgen baut und sie mit einem selbst hergestellten Kitt verklebt; bei der Teilung sammelt die Tochterzelle Körner und baut an der Öffnung der alten Schale eine neue. Aus dem schmalen Ende reichen lange, blasse Scheinfüßchen, mit denen sie über Teichschlamm kriecht und Algen und Bakterien fängt. Schalen wie ihre findet man in Bernstein aus der Zeit der Dinosaurier."
+  },
+  {
+   "k": "A fat, slug-shaped amoeba up to five millimetres long that rolls forward as one mass, with no separate pseudopods, through the black, oxygen-poor mud at the bottom of ponds. It is crammed with swallowed mud, sand and rotting plant matter, with many nuclei, and has no mitochondria at all: bacteria living inside it do their work instead. Soft amoebae leave no fossils, so it stands in for the amoebae of the stagnant swamps of every age.",
+   "v": "Eine dicke, nacktschneckenförmige Amöbe von bis zu fünf Millimetern Länge, die sich ohne einzelne Scheinfüßchen als eine Masse vorwärtswälzt, durch den schwarzen, sauerstoffarmen Schlamm am Grund von Teichen. Sie ist vollgestopft mit verschlucktem Schlamm, Sand und faulenden Pflanzenresten, hat viele Zellkerne und überhaupt keine Mitochondrien: Bakterien, die in ihr leben, übernehmen deren Arbeit. Weiche Amöben hinterlassen keine Fossilien, daher steht sie für die Amöben der stehenden Sümpfe aller Zeitalter."
+  },
+  {
+   "k": "Proteus amoeba",
+   "v": "Amoeba proteus"
+  },
+  {
+   "k": "Subphylum Crustacea",
+   "v": "Krebstiere (Unterstamm)"
+  },
+  {
+   "k": "Social insects",
+   "v": "Soziale Insekten"
+  },
+  {
+   "k": "Class Sarcopterygii",
+   "v": "Fleischflosser (Klasse)"
+  },
+  {
+   "k": "Clade Synapsida",
+   "v": "Synapsiden (Klade)"
+  },
+  {
+   "k": "Order Testudines",
+   "v": "Schildkröten (Ordnung)"
+  },
+  {
+   "k": "Order Squamata",
+   "v": "Schuppenkriechtiere (Ordnung)"
+  },
+  {
+   "k": "Clade Archosauria",
+   "v": "Archosaurier (Klade)"
+  },
+  {
+   "k": "Order Pterosauria",
+   "v": "Flugsaurier (Ordnung)"
+  },
+  {
+   "k": "Infraclass Marsupialia",
+   "v": "Beuteltiere (Teilklasse)"
+  },
+  {
+   "k": "Infraclass Placentalia",
+   "v": "Plazentatiere (Teilklasse)"
+  },
+  {
+   "k": "Ungulates",
+   "v": "Huftiere"
+  },
+  {
+   "k": "Infraorder Cetacea",
+   "v": "Wale (Teilordnung)"
+  },
+  {
+   "k": "Order Proboscidea",
+   "v": "Rüsseltiere (Ordnung)"
+  },
+  {
+   "k": "Order Carnivora",
+   "v": "Raubtiere (Ordnung)"
+  },
+  {
+   "k": "Order Rodentia",
+   "v": "Nagetiere (Ordnung)"
+  },
+  {
+   "k": "Order Chiroptera",
+   "v": "Fledertiere (Ordnung)"
+  },
+  {
+   "k": "Order Primates",
+   "v": "Primaten (Ordnung)"
   }
  ]
 }

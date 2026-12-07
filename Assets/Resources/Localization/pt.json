@@ -2945,8 +2945,8 @@
    "v": "Espalha doenças"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
-   "v": "Carrega germes na mordida: um grupo atingido é infectado, o que age como veneno: perde um quinto dos seus PV por turno durante 2 turnos."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "v": "Carrega germes na mordida: um grupo atingido é infectado, o que age como veneno: perde um quinto dos seus PV no fim do turno."
   },
   {
    "k": "Dormancy",
@@ -3021,24 +3021,24 @@
    "v": "Veneno"
   },
   {
-   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "Sua mordida ou ferroada injeta veneno: um grupo atingido e não morto fica envenenado e perde um quinto dos seus PV por turno durante 2 turnos."
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Sua mordida ou ferroada injeta veneno: um grupo atingido e não morto fica envenenado e perde um quinto dos seus PV no fim do turno."
   },
   {
    "k": "Stinging cells",
    "v": "Células urticantes"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "Coberto de células urticantes: seus ataques envenenam o alvo (um quinto dos PV por turno durante 2 turnos), e quem o ataca leva uma ferroada de volta equivalente a um quarto do dano que causa."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "Coberto de células urticantes: seus ataques envenenam o alvo (um quinto dos PV no fim do turno), e quem o ataca leva uma ferroada de volta equivalente a um quarto do dano que causa."
   },
   {
    "k": "Poisonous",
    "v": "Venenoso"
   },
   {
-   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
-   "v": "Seu corpo é venenoso: quem o ataca fica envenenado e perde um quinto dos HP por turno durante 2 turnos. Seus predadores, acostumados, o comem sem dano."
+   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "v": "Seu corpo é venenoso: quem o ataca fica envenenado e perde um quinto dos HP no fim do turno. Seus predadores, acostumados, o comem sem dano."
   },
   {
    "k": "Electric shock",
@@ -26013,8 +26013,8 @@
    "v": "Você destruiu {0} de {1}"
   },
   {
-   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
-   "v": "Terreno inadequado: perde {0}% de HP ao entrar e a cada turno aqui"
+   "k": "Unsuited ground: loses {0}% HP each turn it ends here, {1}% passing through",
+   "v": "Terreno inadequado: perde {0}% de HP a cada turno que termina aqui e {1}% ao atravessá-lo"
   },
   {
    "k": "Your {0} lost {1} HP on ground it isn't made for",
@@ -26709,8 +26709,8 @@
    "v": "Bola de calor"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
-   "v": "O enxame forma uma bola em volta de um animal vizinho e zumbe até cozinhá-lo: ele fica envenenado e perde um quinto dos PV por turno durante 2 turnos."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "O enxame forma uma bola em volta de um animal vizinho e zumbe até cozinhá-lo: ele fica envenenado e perde um quinto dos PV no fim do turno."
   },
   {
    "k": "Glue squirt",
@@ -26725,8 +26725,8 @@
    "v": "Cuspir veneno"
   },
   {
-   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "Cospe veneno num animal a até 2 casas: ele fica envenenado e perde um quinto dos PV por turno durante 2 turnos."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Cospe veneno num animal a até 2 casas: ele fica envenenado e perde um quinto dos PV no fim do turno."
   },
   {
    "k": "Cavitation snap",
@@ -26933,8 +26933,8 @@
    "v": "{0} chafurdou na lama: curado e livre de veneno"
   },
   {
-   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
-   "v": "{0} formou uma bola em volta de {1} e o cozinhou: ele perde PV por 2 turnos"
+   "k": "The {0} balled round the {1} and cooked it: it loses HP as the turn ends",
+   "v": "{0} formou uma bola em volta de {1} e o cozinhou: ele perde PV no fim do turno"
   },
   {
    "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
@@ -30079,6 +30079,114 @@
   {
    "k": "Needs to live in dry country",
    "v": "Precisa viver em terras secas"
+  },
+  {
+   "k": "Giant amoeba",
+   "v": "Ameba-gigante"
+  },
+  {
+   "k": "Difflugia",
+   "v": "Difflugia"
+  },
+  {
+   "k": "Giant mud amoeba",
+   "v": "Pelomyxa"
+  },
+  {
+   "k": "Difflugiidae",
+   "v": "Difflugiídeos"
+  },
+  {
+   "k": "Pelobiontida",
+   "v": "Pelobiontídeos"
+  },
+  {
+   "k": "Pelomyxidae",
+   "v": "Pelomixídeos"
+  },
+  {
+   "k": "One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one. It flows over pond weed on several broad pseudopods and hunts: it surrounds ciliates, smaller amoebae and even tiny animals such as rotifers with its pseudopods and swallows them whole. Soft amoebae leave no fossils, so it stands in for the large predatory amoebae of fresh water.",
+   "v": "Uma das maiores amebas, uma célula única espalhada de até cinco milímetros, mal visível a olho nu, com centenas de pequenos núcleos em vez de um. Flui sobre as plantas dos lagos em vários pseudópodes largos e caça: envolve com os pseudópodes ciliados, amebas menores e até animais minúsculos como os rotíferos e os engole inteiros. Amebas moles não deixam fósseis, por isso ela representa as grandes amebas predadoras da água doce."
+  },
+  {
+   "k": "A testate amoeba that builds its pear-shaped shell out of sand grains and the glassy shells of dead diatoms, gluing them together with a cement it makes itself; when it divides, the daughter gathers grains and builds a new shell at the mouth of the old one. Long pale pseudopods reach out of the narrow end to crawl over pond mud and catch algae and bacteria. Shells like its own are found in amber from the age of the dinosaurs.",
+   "v": "Uma ameba tecada que constrói a sua concha em forma de pera com grãos de areia e as carapaças de vidro de diatomáceas mortas, colados com um cimento que ela mesma produz; ao dividir-se, a filha junta grãos e constrói uma concha nova na abertura da antiga. Longos pseudópodes pálidos saem pela ponta estreita para rastejar no lodo dos lagos e capturar algas e bactérias. Conchas como a sua foram encontradas em âmbar da época dos dinossauros."
+  },
+  {
+   "k": "A fat, slug-shaped amoeba up to five millimetres long that rolls forward as one mass, with no separate pseudopods, through the black, oxygen-poor mud at the bottom of ponds. It is crammed with swallowed mud, sand and rotting plant matter, with many nuclei, and has no mitochondria at all: bacteria living inside it do their work instead. Soft amoebae leave no fossils, so it stands in for the amoebae of the stagnant swamps of every age.",
+   "v": "Uma ameba gorda em forma de lesma, com até cinco milímetros, que rola para a frente como uma só massa, sem pseudópodes separados, pelo lodo negro e pobre em oxigênio do fundo dos lagos. Está abarrotada de lodo, areia e restos de plantas em decomposição que engoliu, tem muitos núcleos e nenhuma mitocôndria: bactérias que vivem dentro dela fazem esse trabalho no seu lugar. Amebas moles não deixam fósseis, por isso ela representa as amebas dos pântanos estagnados de todas as eras."
+  },
+  {
+   "k": "Proteus amoeba",
+   "v": "Amoeba proteus"
+  },
+  {
+   "k": "Subphylum Crustacea",
+   "v": "Crustáceos (subfilo)"
+  },
+  {
+   "k": "Social insects",
+   "v": "Insetos sociais"
+  },
+  {
+   "k": "Class Sarcopterygii",
+   "v": "Sarcopterígios (classe)"
+  },
+  {
+   "k": "Clade Synapsida",
+   "v": "Sinapsídeos (clado)"
+  },
+  {
+   "k": "Order Testudines",
+   "v": "Tartarugas (ordem)"
+  },
+  {
+   "k": "Order Squamata",
+   "v": "Escamados (ordem)"
+  },
+  {
+   "k": "Clade Archosauria",
+   "v": "Arcossauros (clado)"
+  },
+  {
+   "k": "Order Pterosauria",
+   "v": "Pterossauros (ordem)"
+  },
+  {
+   "k": "Infraclass Marsupialia",
+   "v": "Marsupiais (infraclasse)"
+  },
+  {
+   "k": "Infraclass Placentalia",
+   "v": "Placentários (infraclasse)"
+  },
+  {
+   "k": "Ungulates",
+   "v": "Ungulados"
+  },
+  {
+   "k": "Infraorder Cetacea",
+   "v": "Cetáceos (infraordem)"
+  },
+  {
+   "k": "Order Proboscidea",
+   "v": "Proboscídeos (ordem)"
+  },
+  {
+   "k": "Order Carnivora",
+   "v": "Carnívoros (ordem)"
+  },
+  {
+   "k": "Order Rodentia",
+   "v": "Roedores (ordem)"
+  },
+  {
+   "k": "Order Chiroptera",
+   "v": "Quirópteros (ordem)"
+  },
+  {
+   "k": "Order Primates",
+   "v": "Primatas (ordem)"
   }
  ]
 }

@@ -325,7 +325,7 @@ namespace NaturalHistory.UI
         {
             if (!player.IsHuman) return;
             var bonus = animal.bonusEvolutionPoints > 0 ? Loc.F(" (+{0} EP)", animal.bonusEvolutionPoints) : "";
-            ShowToast(Loc.F("{0}: {1} appears{2}", player.Name, Loc.T(animal.name), bonus));
+            ShowToast(Loc.F("{0}: {1} appears{2}", Loc.T(player.Name), Loc.T(animal.name), bonus));
         }
 
         // Fires after every turn (date → climate) and after loading
@@ -360,6 +360,8 @@ namespace NaturalHistory.UI
         {
             if (root == null) return;
 
+            // the title theme until the player is on the map (MusicManager)
+            MusicManager.Title = loading.IsOpen || !mainMenu.InGame;
             if (loading.IsOpen) { loading.HandleKeys(); return; } // browsing species / Continue while it is up
             if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
             if (Input.GetKeyDown(KeyCode.BackQuote)) adminPanel.Toggle();

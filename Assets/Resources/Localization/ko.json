@@ -2945,8 +2945,8 @@
    "v": "질병 전파"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
-   "v": "물린 곳에 세균을 옮김: 적중한 그룹은 감염되며, 중독과 같이 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "v": "물린 곳에 세균을 옮김: 적중한 그룹은 감염되며, 중독과 같이 턴이 끝날 때 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Dormancy",
@@ -3021,24 +3021,24 @@
    "v": "독"
   },
   {
-   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "물거나 쏘면 독을 주입한다: 명중했으나 쓰러뜨리지 못한 그룹은 중독되어 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "물거나 쏘면 독을 주입한다: 명중했으나 쓰러뜨리지 못한 그룹은 중독되어 턴이 끝날 때 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Stinging cells",
    "v": "자포"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "자포로 뒤덮여 있다: 공격은 대상을 중독시키고(2턴 동안 매 턴 HP의 5분의 1을 잃음), 공격해 온 상대는 입힌 피해의 4분의 1만큼 되쏘인다."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "자포로 뒤덮여 있다: 공격은 대상을 중독시키고(턴이 끝날 때 HP의 5분의 1을 잃음), 공격해 온 상대는 입힌 피해의 4분의 1만큼 되쏘인다."
   },
   {
    "k": "Poisonous",
    "v": "독성"
   },
   {
-   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
-   "v": "몸에 독이 있다: 공격한 상대는 중독되어 2턴 동안 매 턴 HP의 5분의 1을 잃는다. 독에 익숙한 포식자는 해 없이 잡아먹는다."
+   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "v": "몸에 독이 있다: 공격한 상대는 중독되어 턴이 끝날 때 HP의 5분의 1을 잃는다. 독에 익숙한 포식자는 해 없이 잡아먹는다."
   },
   {
    "k": "Electric shock",
@@ -26369,8 +26369,8 @@
    "v": "{1}의 {0}을(를) 파괴했습니다"
   },
   {
-   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
-   "v": "맞지 않는 지형: 들어올 때와 머무는 매 턴 HP {0}% 감소"
+   "k": "Unsuited ground: loses {0}% HP each turn it ends here, {1}% passing through",
+   "v": "맞지 않는 지형: 여기서 턴을 마칠 때마다 HP {0}%, 지나가기만 하면 {1}% 감소"
   },
   {
    "k": "Your {0} lost {1} HP on ground it isn't made for",
@@ -27065,8 +27065,8 @@
    "v": "열 뭉치"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
-   "v": "벌 떼가 이웃한 동물을 둥글게 에워싸고 날갯짓으로 열을 내어 익혀 버린다: 대상은 중독되어 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "벌 떼가 이웃한 동물을 둥글게 에워싸고 날갯짓으로 열을 내어 익혀 버린다: 대상은 중독되어 턴이 끝날 때 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Glue squirt",
@@ -27081,8 +27081,8 @@
    "v": "독 뱉기"
   },
   {
-   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "2칸 안의 동물에게 독액을 뿜는다: 대상은 중독되어 2턴 동안 매 턴 HP의 5분의 1을 잃는다."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "2칸 안의 동물에게 독액을 뿜는다: 대상은 중독되어 턴이 끝날 때 HP의 5분의 1을 잃는다."
   },
   {
    "k": "Cavitation snap",
@@ -27289,8 +27289,8 @@
    "v": "{0}이(가) 진흙 속에서 뒹굴었다: 회복하고 독이 사라졌다"
   },
   {
-   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
-   "v": "{0}이(가) {1}을(를) 에워싸 익혔다: 2턴 동안 HP를 잃는다"
+   "k": "The {0} balled round the {1} and cooked it: it loses HP as the turn ends",
+   "v": "{0}이(가) {1}을(를) 에워싸 익혔다: 턴이 끝날 때 HP를 잃는다"
   },
   {
    "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
@@ -31119,6 +31119,114 @@
   {
    "k": "Needs to live in dry country",
    "v": "건조한 곳에 살아야 함"
+  },
+  {
+   "k": "Giant amoeba",
+   "v": "거대아메바"
+  },
+  {
+   "k": "Difflugia",
+   "v": "디플루기아"
+  },
+  {
+   "k": "Giant mud amoeba",
+   "v": "펠로믹사"
+  },
+  {
+   "k": "Difflugiidae",
+   "v": "디플루기아과"
+  },
+  {
+   "k": "Pelobiontida",
+   "v": "펠로비온타목"
+  },
+  {
+   "k": "Pelomyxidae",
+   "v": "펠로믹사과"
+  },
+  {
+   "k": "One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one. It flows over pond weed on several broad pseudopods and hunts: it surrounds ciliates, smaller amoebae and even tiny animals such as rotifers with its pseudopods and swallows them whole. Soft amoebae leave no fossils, so it stands in for the large predatory amoebae of fresh water.",
+   "v": "가장 큰 아메바 중 하나로, 지름이 5밀리미터에 이르는 넓게 퍼진 단세포이다. 맨눈으로 겨우 보이며, 핵이 하나가 아니라 수백 개나 된다. 넓은 위족 여러 개로 연못 수초 위를 흐르듯 움직이며 사냥하는데, 섬모충과 작은 아메바, 심지어 윤형동물 같은 작은 동물까지 위족으로 감싸 통째로 삼킨다. 부드러운 아메바는 화석을 남기지 않으므로, 민물의 큰 포식성 아메바를 대표한다."
+  },
+  {
+   "k": "A testate amoeba that builds its pear-shaped shell out of sand grains and the glassy shells of dead diatoms, gluing them together with a cement it makes itself; when it divides, the daughter gathers grains and builds a new shell at the mouth of the old one. Long pale pseudopods reach out of the narrow end to crawl over pond mud and catch algae and bacteria. Shells like its own are found in amber from the age of the dinosaurs.",
+   "v": "모래알과 죽은 규조류의 유리질 껍데기를 스스로 만든 접착제로 붙여 배 모양의 껍데기를 짓는 유각아메바이다. 분열할 때는 딸세포가 알갱이를 모아 옛 껍데기 입구에 새 껍데기를 짓는다. 좁은 쪽 끝에서 길고 창백한 위족을 내밀어 연못 진흙 위를 기어 다니며 조류와 세균을 잡는다. 이와 비슷한 껍데기가 공룡 시대의 호박에서 발견된다."
+  },
+  {
+   "k": "A fat, slug-shaped amoeba up to five millimetres long that rolls forward as one mass, with no separate pseudopods, through the black, oxygen-poor mud at the bottom of ponds. It is crammed with swallowed mud, sand and rotting plant matter, with many nuclei, and has no mitochondria at all: bacteria living inside it do their work instead. Soft amoebae leave no fossils, so it stands in for the amoebae of the stagnant swamps of every age.",
+   "v": "길이가 5밀리미터에 이르는 통통한 민달팽이 모양의 아메바로, 따로 위족을 내지 않고 한 덩어리로 굴러가듯 연못 바닥의 산소가 부족한 검은 진흙 속을 나아간다. 삼킨 진흙과 모래, 썩은 식물로 가득 차 있고 핵이 많으며, 미토콘드리아가 전혀 없다. 대신 몸속에 사는 세균이 그 일을 맡는다. 부드러운 아메바는 화석을 남기지 않으므로, 모든 시대의 고인 늪에 사는 아메바를 대표한다."
+  },
+  {
+   "k": "Proteus amoeba",
+   "v": "아메바 프로테우스"
+  },
+  {
+   "k": "Subphylum Crustacea",
+   "v": "갑각아문"
+  },
+  {
+   "k": "Social insects",
+   "v": "사회성 곤충"
+  },
+  {
+   "k": "Class Sarcopterygii",
+   "v": "육기어강"
+  },
+  {
+   "k": "Clade Synapsida",
+   "v": "단궁류"
+  },
+  {
+   "k": "Order Testudines",
+   "v": "거북목"
+  },
+  {
+   "k": "Order Squamata",
+   "v": "유린목"
+  },
+  {
+   "k": "Clade Archosauria",
+   "v": "지배파충류"
+  },
+  {
+   "k": "Order Pterosauria",
+   "v": "익룡목"
+  },
+  {
+   "k": "Infraclass Marsupialia",
+   "v": "유대하강"
+  },
+  {
+   "k": "Infraclass Placentalia",
+   "v": "태반하강"
+  },
+  {
+   "k": "Ungulates",
+   "v": "유제류"
+  },
+  {
+   "k": "Infraorder Cetacea",
+   "v": "고래하목"
+  },
+  {
+   "k": "Order Proboscidea",
+   "v": "장비목"
+  },
+  {
+   "k": "Order Carnivora",
+   "v": "식육목"
+  },
+  {
+   "k": "Order Rodentia",
+   "v": "설치목"
+  },
+  {
+   "k": "Order Chiroptera",
+   "v": "박쥐목"
+  },
+  {
+   "k": "Order Primates",
+   "v": "영장목"
   }
  ]
 }

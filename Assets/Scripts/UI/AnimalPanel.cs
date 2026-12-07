@@ -97,7 +97,7 @@ namespace NaturalHistory.UI
                      : def.firstAge == def.lastAge ? Loc.T(def.firstAge) : $"{Loc.T(def.firstAge)} – {Loc.T(def.lastAge)}";
             metaLabel.text = $"{def.scientificName}\n{Loc.T(def.group)}  ·  {span}";
 
-            var owner = g.Owner == null ? Loc.T("Wild") : g.Owner.IsHuman ? Loc.T("Yours") : g.Owner.Name;
+            var owner = g.Owner == null ? Loc.T("Wild") : g.Owner.IsHuman ? Loc.T("Yours") : Loc.T(g.Owner.Name);
             var lines = new List<string>
             {
                 Loc.F("Niche: {0}", Niches.Name(g.Niche)),

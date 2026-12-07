@@ -320,10 +320,15 @@ namespace NaturalHistory.UI
             return band;
         }
 
+        // The realm's own name shows in the game's language; kept as the realm's (English) name
+        // underneath, as everywhere else (shown through Loc.T), so it still follows the faction
+        // and a change of language
         private static TextField NameField(PlayerSetup setup)
         {
-            var name = new TextField { value = setup.name, maxLength = 24 }.WithClass("setup-name");
-            name.RegisterValueChangedCallback(e => setup.name = e.newValue);
+            var faction = GameDataLoader.GetFaction(setup.faction);
+            string own = faction?.displayName;
+            var name = new TextField { value = own != null && setup.name == own ? Loc.T(own) : setup.name, maxLength = 24 }.WithClass("setup-name");
+            name.RegisterValueChangedCallback(e => setup.name = own != null && e.newValue == Loc.T(own) ? own : e.newValue);
             return name;
         }
 

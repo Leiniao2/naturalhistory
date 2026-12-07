@@ -225,7 +225,9 @@ namespace NaturalHistory.World
 
         // The players' species themselves, and the species evolving from the same ancestor as one of
         // them (for a species without one, the founders at the root of the tree: what it evolves
-        // into), alive now
+        // into), alive now. Relatives first seen more than LongAgo periods back (the founding
+        // protists' kin, which never die out) aren't born wild: a player still holding a protist in
+        // the Permian would otherwise fill the map with Ediacaran microbes.
         private IEnumerable<SpeciesDefinition> Siblings()
         {
             var owned = new HashSet<string>(colonies.Groups.Where(g => g != null && g.Owner != null).Select(g => g.Definition.id));
@@ -240,10 +242,17 @@ namespace NaturalHistory.World
                 {
                     if (!seen.Add(link.to)) continue;
                     var def = GameDataLoader.GetSpecies(link.to);
-                    if (def != null && !string.IsNullOrEmpty(def.model) && colonies.IsAliveNow(def)) yield return def;
+                    if (def != null && !string.IsNullOrEmpty(def.model) && colonies.IsAliveNow(def) &&
+                        !FromLongAgo(def, AgeNow)) yield return def;
                 }
             }
         }
+
+        private const int LongAgo = 2; // periods
+
+        // Whether `def` was first seen more than LongAgo periods before `age`
+        public static bool FromLongAgo(SpeciesDefinition def, GeologicalAge age) =>
+            System.Enum.TryParse(def.firstAge, true, out GeologicalAge first) && age - first > LongAgo;
 
         // Tiles `def` can live and eat on, its niche free, at least FarFromCenters from every habitat center
         private List<HexCell> FarCells(SpeciesDefinition def)
@@ -322,6 +331,7 @@ namespace NaturalHistory.World
         }
 
         // After: the ones still alive back on their tile if it still suits them, else on another far one
+        // (not those first seen more than LongAgo periods back, the Ediacaran microbes)
         private void PutBack()
         {
             if (pending.Count == 0 || grid == null) return;
@@ -329,7 +339,7 @@ namespace NaturalHistory.World
             foreach (var (species, col, row) in pending)
             {
                 var def = GameDataLoader.GetSpecies(species);
-                if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def)) continue;
+                if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def) || FromLongAgo(def, grid.DisplayedAge)) continue;
                 var cell = grid.GetCell(col, row);
                 if (cell == null || !ColonyGroup.CanPlace(def, cell) || colonies.GroupAt(cell, Niches.Of(def, cell)) != null || colonies.HeldByOther(cell, null))
                 {

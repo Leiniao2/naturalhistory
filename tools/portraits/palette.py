@@ -27,7 +27,7 @@ WATERS = [
 
 PROTIST_GROUPS = {"Apusomonad", "Telonemid", "Malawimonad", "Heliozoan", "Ciliate", "Amoebozoan", "Choanoflagellate",
                   "Gregarine", "Heterolobosean", "Euglenid", "Foraminifer", "Fusulinid", "Radiolarian", "Dinoflagellate",
-                  "Archamoeba", "Kinetoplastid", "Diplomonad", "Parabasalid", "Haemosporidian"}
+                  "Archamoeba", "Testate amoeba", "Vampyrellid", "Kinetoplastid", "Diplomonad", "Parabasalid", "Haemosporidian"}
 
 
 def is_protist(d):

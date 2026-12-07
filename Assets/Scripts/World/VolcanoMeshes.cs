@@ -19,7 +19,8 @@ namespace NaturalHistory.World
 
     public static partial class MapFeatureMeshes
     {
-        static readonly Color Scoria     = new(0.40f, 0.21f, 0.16f);
+        static readonly Color Scoria     = new(0.40f, 0.21f, 0.16f); // cinder oxidised red by the vent's hot gas
+        static readonly Color Cinder     = new(0.25f, 0.24f, 0.24f); // fresh basaltic cinder: dark grey
         static readonly Color Dacite     = new(0.50f, 0.45f, 0.43f);
         static readonly Color CraterLake = new(0.16f, 0.50f, 0.60f);
         static readonly Color OldSlope   = new(0.40f, 0.42f, 0.30f); // an old, weathered rim, part grown over
@@ -294,30 +295,41 @@ namespace NaturalHistory.World
 
                 case VolcanoForm.CinderField:
                 {
+                    // A scoria cone (Parícutin, Sunset Crater): a broad, truncated cone of loose cinder
+                    // at its angle of repose, a wide shallow bowl of scree at the top, dark grey cinder
+                    // low down turning rusty red toward the rim, where the vent's hot gas oxidised it
                     var at = Along(Range(rng, -0.08f, 0.08f), Range(rng, -0.08f, 0.08f));
                     vent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        at = at, radius = 0.32f * size, height = h * 0.36f, top = 0.17f * size, sides = 32, rings = 10,
-                        profile = 1.05f, ridge = 0.06f, jitter = 0.03f, rough = 0.4f, crater = Crater.Dry,
-                        craterDepth = 0.4f, craterInset = 0.45f, ash = Scoria, rock = Scoria * 0.75f, blocks = 6,
+                        at = at, radius = 0.44f * size, height = Mathf.Min(h * 0.26f, 0.3f * size), top = 0.15f * size, sides = 36, rings = 10,
+                        profile = 1.3f, ridge = 0.05f, jitter = 0.025f, rough = 0.3f, crater = Crater.Dry,
+                        craterDepth = 0.16f, craterInset = 0.62f, ash = Cinder, rock = Scoria, blocks = 8,
                     }, groundAt);
-                    // little cones beside it
+                    // scree and spatter bombs fallen back into the bowl
+                    for (int i = rng.Next(5, 8); i > 0; i--)
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f);
+                        var p = vent + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * Range(rng, 0.01f, 0.08f) * size;
+                        AddRock(b, rng, p, size * Range(rng, 0.012f, 0.026f), Shade(rng, rng.NextDouble() < 0.5 ? Scoria * 0.8f : Cinder, 0.08f));
+                    }
+                    // little cones beside it, as low and broad
                     for (int i = rng.Next(1, 3); i > 0; i--)
                     {
-                        var p = Along(Mathf.Sin(i * 2.3f + turn) * 0.5f, Mathf.Cos(i * 2.3f + turn) * 0.5f);
+                        var p = Along(Mathf.Sin(i * 2.3f + turn) * 0.62f, Mathf.Cos(i * 2.3f + turn) * 0.62f);
                         p.y = GroundY(p);
+                        float r = Range(rng, 0.1f, 0.14f) * size;
                         AddVolcanoCone(b, rng, size, new Cone
                         {
-                            at = p, radius = Range(rng, 0.1f, 0.15f) * size, height = h * Range(rng, 0.1f, 0.16f), top = 0.06f * size,
-                            sides = 14, rings = 4, profile = 1.1f, ridge = 0.08f, rough = 0.3f, crater = Crater.Dry,
-                            craterDepth = 0.35f, craterInset = 0.5f, ash = Scoria * 1.1f, rock = Scoria * 0.8f, blocks = 2,
+                            at = p, radius = r, height = r * Range(rng, 0.45f, 0.6f), top = 0.4f * r,
+                            sides = 16, rings = 4, profile = 1.2f, ridge = 0.06f, rough = 0.25f, crater = Crater.Dry,
+                            craterDepth = 0.2f, craterInset = 0.55f, ash = Cinder, rock = Scoria * 0.9f, blocks = 2,
                         }, groundAt);
                     }
                     // a black lava field spreading from the main cone, still glowing at its snout
                     float away = Range(rng, 0f, Mathf.PI * 2f);
-                    for (int i = 0; i < 9; i++)
+                    for (int i = 0; i < 8; i++)
                     {
-                        float d = 0.26f + i * 0.06f;
+                        float d = 0.4f + i * 0.055f; // from the cone's foot
                         var p = at + new Vector3(Mathf.Sin(away + Mathf.Sin(i * 1.3f) * 0.25f), 0f, Mathf.Cos(away + Mathf.Sin(i * 1.3f) * 0.25f)) * d * size;
                         p.y = GroundY(p);
                         AddBlob(b, rng, p, size * Range(rng, 0.07f, 0.1f), 0.18f, 0, i >= 7 ? LavaCool : Shade(rng, Basalt, 0.08f), angular: true);

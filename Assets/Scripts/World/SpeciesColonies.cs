@@ -716,6 +716,11 @@ namespace NaturalHistory.World
             UnderView.FitsBelow(def, cell) && // no way into solid bedrock; seabed animals on a seabed
             (def.habitats.Contains(cell.Terrain.kind.ToString()) || def.habitats.Contains(cell.Biome.ToString()));
 
+        // Whether it can be shown on the map at all (a model): a player can have any such species,
+        // colonies fixed in place too (starters, reappearing)
+        public static bool HasModel(SpeciesDefinition def) => def != null && !string.IsNullOrEmpty(def.model);
+
+        // Whether it moves about the map: a model, and not fixed in place
         public static bool CanTravel(SpeciesDefinition def) =>
             !string.IsNullOrEmpty(def.model) &&
             !(System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style) && style == ColonyStyle.Fixed);

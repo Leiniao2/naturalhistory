@@ -9,11 +9,24 @@ namespace NaturalHistory.Core
     // player is in (Combat.Reported) brings in the Tension track, at most once per TensionCooldown.
     // A new period crossfades to its Explore track. Periods without music yet use the latest
     // earlier one that has it. Plays at UserSettings.MusicVolume; created on its own at start-up.
+    // Like Civilization, the title screen has a theme (ThemeTrack, looping) that carries on through
+    // the new-game setup and the loading screen (Title, set by GameMenus); only when the player goes
+    // into the map does it give way, crossfading slowly into the period's music. Music always
+    // fades in, never starts at full volume.
     public class MusicManager : MonoBehaviour
     {
         private const float FadeSeconds = 4f;
         private const float GapMin = 15f, GapMax = 40f;     // silence between tracks
         private const float TensionCooldown = 300f;         // seconds of real time
+        private const float EnterFadeSeconds = 8f;          // title theme into the period's music
+
+        // The title theme: for now the first period's calm track (a game starting in the
+        // Ediacaran just plays on into it); a theme of its own can replace it (docs/music-suno.md)
+        private const string ThemeTrack = "01_Ediacaran_QuietSeafloor";
+
+        // The title screen, the new-game setup or the loading screen is up (GameMenus): the theme
+        // plays and the period's music waits
+        public static bool Title { get; set; } = true;
 
         private enum Role { Explore, Flourish, Tension }
 
@@ -45,6 +58,8 @@ namespace NaturalHistory.Core
         private float lastTension = -TensionCooldown;
         private Coroutine gap;
         private bool subscribedAge;
+        private bool theme;                // the title theme is playing
+        private float fadeSeconds = FadeSeconds;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Create()
@@ -94,14 +109,17 @@ namespace NaturalHistory.Core
             }
             else if (subscribedAge && AgeManager.Instance == null) { subscribedAge = false; }
 
-            if (fade < 1f) fade = Mathf.MoveTowards(fade, 1f, Time.unscaledDeltaTime / FadeSeconds);
+            if (Title && !theme) PlayTheme();
+            else if (!Title && theme) EnterGame();
+
+            if (fade < 1f) fade = Mathf.MoveTowards(fade, 1f, Time.unscaledDeltaTime / fadeSeconds);
             float v = UserSettings.MusicVolume;
             a.volume = v * fade;
             b.volume = v * (1f - fade);
             if (fade >= 1f && b.isPlaying) b.Stop();
 
             // The track ended: a short silence, then the next one in this period
-            if (era >= 0 && !a.isPlaying && !b.isPlaying && gap == null && Application.isFocused)
+            if (!theme && era >= 0 && !a.isPlaying && !b.isPlaying && gap == null && Application.isFocused)
                 gap = StartCoroutine(NextAfterGap());
         }
 
@@ -113,12 +131,35 @@ namespace NaturalHistory.Core
             if (e < 0 || e == era) return;
             era = e;
             nextIsFlourish = true;
-            Play(Role.Explore);
+            if (!theme) Play(Role.Explore); // under the title theme it waits for the map (EnterGame)
+        }
+
+        private void PlayTheme()
+        {
+            theme = true; // even when the track is missing, so it isn't looked for every frame
+            var clip = Resources.Load<AudioClip>("Music/" + ThemeTrack);
+            if (clip == null) { Debug.LogWarning($"[MusicManager] Missing Resources/Music/{ThemeTrack}"); return; }
+            if (gap != null) { StopCoroutine(gap); gap = null; }
+            if (a.isPlaying && a.clip == clip) { a.loop = true; return; } // already on (back to the title from a game in the Ediacaran)
+            Crossfade(clip, FadeSeconds);
+            a.loop = true;
+        }
+
+        // Into the map: the theme gives way to the period's Explore track, slowly; a game in the
+        // period whose track the theme is just plays on into it
+        private void EnterGame()
+        {
+            theme = false;
+            a.loop = false;
+            if (era < 0) { if (a.isPlaying) Crossfade(null, EnterFadeSeconds); return; }
+            role = Role.Explore;
+            if (a.isPlaying && a.clip != null && a.clip.name == Tracks[era][(int)Role.Explore]) return;
+            Play(Role.Explore, EnterFadeSeconds);
         }
 
         private void OnCombat(string message, World.HexCell cell)
         {
-            if (era < 0 || role == Role.Tension) return;
+            if (era < 0 || theme || role == Role.Tension) return;
             if (Time.unscaledTime - lastTension < TensionCooldown) return;
             lastTension = Time.unscaledTime;
             Play(Role.Tension);
@@ -134,16 +175,27 @@ namespace NaturalHistory.Core
         }
 
         // Crossfades from whatever is playing to this period's track for the role
-        private void Play(Role r)
+        private void Play(Role r, float seconds = FadeSeconds)
         {
             var clip = Resources.Load<AudioClip>("Music/" + Tracks[era][(int)r]);
             if (clip == null) { Debug.LogWarning($"[MusicManager] Missing Resources/Music/{Tracks[era][(int)r]}"); return; }
             if (gap != null) { StopCoroutine(gap); gap = null; }
             role = r;
-            (a, b) = (b, a);              // the old track becomes b and fades out
-            fade = b.isPlaying ? 0f : 1f; // nothing playing: start at full volume straight away
+            Crossfade(clip, seconds);
+        }
+
+        // The old track becomes b and fades out while the new one (none: silence) fades in from nothing
+        private void Crossfade(AudioClip clip, float seconds)
+        {
+            (a, b) = (b, a);
+            b.loop = false;
+            fade = 0f;
+            fadeSeconds = seconds;
+            a.Stop();
             a.clip = clip;
-            a.Play();
+            a.loop = false;
+            a.volume = 0f;
+            if (clip != null) a.Play();
         }
 
         // The period itself if it has music, otherwise the latest earlier one that does

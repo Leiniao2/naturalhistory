@@ -208,7 +208,7 @@
     {
       "id": "heat_ball",
       "name": "Heat ball",
-      "description": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
+      "description": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
       "groups": [
         "Bee"
       ],
@@ -230,7 +230,7 @@
     {
       "id": "venom_spit",
       "name": "Spit venom",
-      "description": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
+      "description": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
       "species": [
         "naja_nigricollis"
       ],

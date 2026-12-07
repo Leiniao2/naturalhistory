@@ -350,7 +350,7 @@ namespace NaturalHistory.World
             pathMesh.SetVertices(v); pathMesh.SetColors(c); pathMesh.SetTriangles(t, 0);
             pathMesh.RecalculateBounds();
 
-            // within reach: this turn, and the HP unsuited ground on the way costs (TerrainStress)
+            // within reach: this turn, and the HP unsuited ground there costs at the turn's end (TerrainStress)
             int hurt = Mathf.RoundToInt(range.HurtTo(attack ? from : target));
             // and whether it goes hungry there (no food on the tile or next to it, Diets)
             bool hungry = !attack && !range.Group.CanLiveAt(target);
@@ -404,7 +404,10 @@ namespace NaturalHistory.World
             pathMesh.SetVertices(v); pathMesh.SetColors(c); pathMesh.SetTriangles(t, 0);
             pathMesh.RecalculateBounds();
             int hurt = 0;
-            foreach (var cell in cells) hurt += Mathf.RoundToInt(TerrainStress.LossOf(range.Group, cell));
+            // unsuited ground costs HP in full where a turn ends, less where it only passes (TerrainStress)
+            var stops = new HashSet<int>(legs) { cells.Count };
+            for (int i = 1; i <= cells.Count; i++)
+                hurt += Mathf.RoundToInt(stops.Contains(i) ? TerrainStress.LossOf(range.Group, cells[i - 1]) : TerrainStress.PassLossOf(range.Group, cells[i - 1]));
             ShowBadge(pts[^1], turns.ToString(), hurt > 0 ? HurtColor : turns <= 1 ? Color.white : new Color(1f, 0.88f, 0.55f));
         }
 

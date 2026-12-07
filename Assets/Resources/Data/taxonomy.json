@@ -486,36 +486,6 @@
    "rank": "family"
   },
   {
-   "name": "Dictyostelia",
-   "parent": "Amoebozoa",
-   "rank": "class"
-  },
-  {
-   "name": "Dictyosteliida",
-   "parent": "Dictyostelia",
-   "rank": "order"
-  },
-  {
-   "name": "Dictyosteliidae",
-   "parent": "Dictyosteliida",
-   "rank": "family"
-  },
-  {
-   "name": "Myxogastria",
-   "parent": "Amoebozoa",
-   "rank": "class"
-  },
-  {
-   "name": "Physarales",
-   "parent": "Myxogastria",
-   "rank": "order"
-  },
-  {
-   "name": "Physaraceae",
-   "parent": "Physarales",
-   "rank": "family"
-  },
-  {
    "name": "Dinoflagellata",
    "parent": "Alveolata",
    "rank": "phylum"
@@ -6744,6 +6714,91 @@
    "name": "Eosauropterygia",
    "parent": "Sauropterygia",
    "rank": "clade"
+  },
+  {
+   "name": "Difflugiidae",
+   "parent": "Arcellinida",
+   "rank": "family"
+  },
+  {
+   "name": "Pelobiontida",
+   "parent": "Archamoebea",
+   "rank": "order"
+  },
+  {
+   "name": "Pelomyxidae",
+   "parent": "Pelobiontida",
+   "rank": "family"
+  },
+  {
+   "name": "Discosea",
+   "parent": "Amoebozoa",
+   "rank": "class"
+  },
+  {
+   "name": "Centramoebida",
+   "parent": "Discosea",
+   "rank": "order"
+  },
+  {
+   "name": "Acanthamoebidae",
+   "parent": "Centramoebida",
+   "rank": "family"
+  },
+  {
+   "name": "Cercozoa",
+   "parent": "Rhizaria",
+   "rank": "phylum"
+  },
+  {
+   "name": "Euglyphida",
+   "parent": "Cercozoa",
+   "rank": "order"
+  },
+  {
+   "name": "Euglyphidae",
+   "parent": "Euglyphida",
+   "rank": "family"
+  },
+  {
+   "name": "Endomyxa",
+   "parent": "Rhizaria",
+   "rank": "phylum"
+  },
+  {
+   "name": "Vampyrellida",
+   "parent": "Endomyxa",
+   "rank": "order"
+  },
+  {
+   "name": "Vampyrellidae",
+   "parent": "Vampyrellida",
+   "rank": "family"
+  },
+  {
+   "name": "Olenellina",
+   "parent": "Redlichiida",
+   "rank": "suborder"
+  },
+  {
+   "name": "Olenellidae",
+   "parent": "Olenellina",
+   "rank": "family"
+  },
+  {
+   "name": "Eutardigrada",
+   "parent": "Tardigrada",
+   "rank": "class"
+  },
+  {
+   "name": "Apochela",
+   "parent": "Eutardigrada",
+   "rank": "order"
+  },
+  {
+   "name": "Milnesiidae",
+   "parent": "Apochela",
+   "rank": "family"
   }
  ],
  "species": [
@@ -6793,7 +6848,7 @@
   },
   {
    "id": "trilobite",
-   "taxon": "Trilobita"
+   "taxon": "Olenellidae"
   },
   {
    "id": "anomalocaris",
@@ -6858,14 +6913,6 @@
   {
    "id": "echidnina_runnegari",
    "taxon": "Echidninidae"
-  },
-  {
-   "id": "dictyostelium_discoideum",
-   "taxon": "Dictyosteliidae"
-  },
-  {
-   "id": "physarum_polycephalum",
-   "taxon": "Physaraceae"
   },
   {
    "id": "noctiluca_scintillans",
@@ -7061,7 +7108,7 @@
   },
   {
    "id": "water_bear",
-   "taxon": "Tardigrada"
+   "taxon": "Milnesiidae"
   },
   {
    "id": "electrophorus_electricus",
@@ -10978,6 +11025,30 @@
   {
    "id": "megaptera_novaeangliae",
    "taxon": "Balaenopteridae"
+  },
+  {
+   "id": "chaos_carolinense",
+   "taxon": "Amoebidae"
+  },
+  {
+   "id": "difflugia_oblonga",
+   "taxon": "Difflugiidae"
+  },
+  {
+   "id": "pelomyxa_palustris",
+   "taxon": "Pelomyxidae"
+  },
+  {
+   "id": "acanthamoeba_castellanii",
+   "taxon": "Acanthamoebidae"
+  },
+  {
+   "id": "euglypha_tuberculata",
+   "taxon": "Euglyphidae"
+  },
+  {
+   "id": "vampyrella_lateritia",
+   "taxon": "Vampyrellidae"
   }
  ]
 }

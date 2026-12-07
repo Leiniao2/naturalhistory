@@ -783,7 +783,7 @@
   ],
   "sizeCm": 2,
   "startingPopulation": 20000,
-  "playable": false,
+  "playable": true,
   "model": "Models/Species/Pseudopulex",
   "mapStyle": "Ground",
   "mapLegs": 3,

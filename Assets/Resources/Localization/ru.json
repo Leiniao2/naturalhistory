@@ -2945,8 +2945,8 @@
    "v": "Распространяет болезни"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
-   "v": "Несёт заразу в укусе: поражённая группа заражается, и это действует как яд: она теряет пятую часть ОЗ каждый ход в течение 2 ходов."
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "v": "Несёт заразу в укусе: поражённая группа заражается, и это действует как яд: в конце хода она теряет пятую часть ОЗ."
   },
   {
    "k": "Dormancy",
@@ -3021,24 +3021,24 @@
    "v": "Яд"
   },
   {
-   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "Укус или жало впрыскивает яд: пораженная, но не убитая группа отравляется и 2 хода подряд теряет по одной пятой своих ОЗ."
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Укус или жало впрыскивает яд: поражённая, но не убитая группа отравляется и в конце хода теряет пятую часть своих ОЗ."
   },
   {
    "k": "Stinging cells",
    "v": "Стрекательные клетки"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "Покрыт стрекательными клетками: его атаки отравляют цель (пятая часть ОЗ каждый ход в течение 2 ходов), а тот, кто атакует его, получает ответный ожог в четверть нанесённого урона."
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "Покрыт стрекательными клетками: его атаки отравляют цель (пятая часть ОЗ в конце хода), а тот, кто атакует его, получает ответный ожог в четверть нанесённого урона."
   },
   {
    "k": "Poisonous",
    "v": "Ядовитость"
   },
   {
-   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
-   "v": "Его тело ядовито: напавший отравляется и 2 хода теряет пятую часть HP за ход. Привыкшие к нему хищники съедают его без вреда."
+   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "v": "Его тело ядовито: напавший отравляется и в конце хода теряет пятую часть HP. Привыкшие к нему хищники съедают его без вреда."
   },
   {
    "k": "Electric shock",
@@ -26013,8 +26013,8 @@
    "v": "Вы уничтожили {0} игрока {1}"
   },
   {
-   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
-   "v": "Неподходящая местность: теряет {0}% HP при входе и каждый ход здесь"
+   "k": "Unsuited ground: loses {0}% HP each turn it ends here, {1}% passing through",
+   "v": "Неподходящая местность: теряет {0}% HP каждый ход, который заканчивает здесь, и {1}% проходя через неё"
   },
   {
    "k": "Your {0} lost {1} HP on ground it isn't made for",
@@ -26709,8 +26709,8 @@
    "v": "Тепловой шар"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
-   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: оно отравлено и теряет пятую часть ОЗ каждый ход в течение 2 ходов."
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Рой облепляет соседнее животное шаром и жужжит, пока не сварит его: оно отравлено и в конце хода теряет пятую часть ОЗ."
   },
   {
    "k": "Glue squirt",
@@ -26725,8 +26725,8 @@
    "v": "Плевок ядом"
   },
   {
-   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "Плюёт ядом в животное на расстоянии до 2 клеток: оно отравлено и теряет пятую часть ОЗ каждый ход в течение 2 ходов."
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "Плюёт ядом в животное на расстоянии до 2 клеток: оно отравлено и в конце хода теряет пятую часть ОЗ."
   },
   {
    "k": "Cavitation snap",
@@ -26933,8 +26933,8 @@
    "v": "{0} вывалялся в грязи: ОЗ восстановлены, яд выведен"
   },
   {
-   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
-   "v": "{0} облепил и перегрел: {1} теряет ОЗ в течение 2 ходов"
+   "k": "The {0} balled round the {1} and cooked it: it loses HP as the turn ends",
+   "v": "{0} облепил и перегрел: {1} теряет ОЗ в конце хода"
   },
   {
    "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
@@ -31451,6 +31451,114 @@
   {
    "k": "Needs to live in dry country",
    "v": "Должен жить в засушливых краях"
+  },
+  {
+   "k": "Giant amoeba",
+   "v": "Гигантская амёба"
+  },
+  {
+   "k": "Difflugia",
+   "v": "Диффлюгия"
+  },
+  {
+   "k": "Giant mud amoeba",
+   "v": "Пеломикса"
+  },
+  {
+   "k": "Difflugiidae",
+   "v": "Диффлюгииды"
+  },
+  {
+   "k": "Pelobiontida",
+   "v": "Пелобионтиды"
+  },
+  {
+   "k": "Pelomyxidae",
+   "v": "Пеломиксиды"
+  },
+  {
+   "k": "One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one. It flows over pond weed on several broad pseudopods and hunts: it surrounds ciliates, smaller amoebae and even tiny animals such as rotifers with its pseudopods and swallows them whole. Soft amoebae leave no fossils, so it stands in for the large predatory amoebae of fresh water.",
+   "v": "Одна из самых крупных амёб — распластанная одиночная клетка до пяти миллиметров в поперечнике, едва различимая невооружённым глазом, с сотнями мелких ядер вместо одного. Она перетекает по водным растениям прудов на нескольких широких ложноножках и охотится: обхватывает ими инфузорий, мелких амёб и даже крошечных животных вроде коловраток и заглатывает их целиком. Мягкие амёбы не оставляют окаменелостей, поэтому она представляет крупных хищных амёб пресных вод."
+  },
+  {
+   "k": "A testate amoeba that builds its pear-shaped shell out of sand grains and the glassy shells of dead diatoms, gluing them together with a cement it makes itself; when it divides, the daughter gathers grains and builds a new shell at the mouth of the old one. Long pale pseudopods reach out of the narrow end to crawl over pond mud and catch algae and bacteria. Shells like its own are found in amber from the age of the dinosaurs.",
+   "v": "Раковинная амёба, которая строит грушевидную раковинку из песчинок и стеклянных панцирей мёртвых диатомей, склеивая их цементом собственного изготовления; при делении дочерняя клетка собирает частицы и строит новую раковинку у устья старой. Из узкого конца выходят длинные бледные ложноножки, на которых она ползает по илу прудов и ловит водоросли и бактерии. Похожие раковинки находят в янтаре эпохи динозавров."
+  },
+  {
+   "k": "A fat, slug-shaped amoeba up to five millimetres long that rolls forward as one mass, with no separate pseudopods, through the black, oxygen-poor mud at the bottom of ponds. It is crammed with swallowed mud, sand and rotting plant matter, with many nuclei, and has no mitochondria at all: bacteria living inside it do their work instead. Soft amoebae leave no fossils, so it stands in for the amoebae of the stagnant swamps of every age.",
+   "v": "Толстая слизнеобразная амёба длиной до пяти миллиметров, которая перекатывается вперёд единой массой, без отдельных ложноножек, сквозь чёрный бедный кислородом ил на дне прудов. Она набита проглоченным илом, песком и гниющими остатками растений, у неё много ядер и совсем нет митохондрий: их работу выполняют живущие внутри неё бактерии. Мягкие амёбы не оставляют окаменелостей, поэтому она представляет амёб стоячих болот всех эпох."
+  },
+  {
+   "k": "Proteus amoeba",
+   "v": "Амёба протей"
+  },
+  {
+   "k": "Subphylum Crustacea",
+   "v": "Подтип Ракообразные"
+  },
+  {
+   "k": "Social insects",
+   "v": "Общественные насекомые"
+  },
+  {
+   "k": "Class Sarcopterygii",
+   "v": "Класс Лопастепёрые"
+  },
+  {
+   "k": "Clade Synapsida",
+   "v": "Клада Синапсиды"
+  },
+  {
+   "k": "Order Testudines",
+   "v": "Отряд Черепахи"
+  },
+  {
+   "k": "Order Squamata",
+   "v": "Отряд Чешуйчатые"
+  },
+  {
+   "k": "Clade Archosauria",
+   "v": "Клада Архозавры"
+  },
+  {
+   "k": "Order Pterosauria",
+   "v": "Отряд Птерозавры"
+  },
+  {
+   "k": "Infraclass Marsupialia",
+   "v": "Инфракласс Сумчатые"
+  },
+  {
+   "k": "Infraclass Placentalia",
+   "v": "Инфракласс Плацентарные"
+  },
+  {
+   "k": "Ungulates",
+   "v": "Копытные"
+  },
+  {
+   "k": "Infraorder Cetacea",
+   "v": "Инфраотряд Китообразные"
+  },
+  {
+   "k": "Order Proboscidea",
+   "v": "Отряд Хоботные"
+  },
+  {
+   "k": "Order Carnivora",
+   "v": "Отряд Хищные"
+  },
+  {
+   "k": "Order Rodentia",
+   "v": "Отряд Грызуны"
+  },
+  {
+   "k": "Order Chiroptera",
+   "v": "Отряд Рукокрылые"
+  },
+  {
+   "k": "Order Primates",
+   "v": "Отряд Приматы"
   }
  ]
 }

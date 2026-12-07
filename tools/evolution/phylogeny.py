@@ -111,6 +111,7 @@ GROUPS = {
     "Diplomonad":           EXCAV + "/Metamonada/Fornicata/Diplomonadida",
     "Amoebozoan":           AMORPHEA + "/Amoebozoa/Tubulinea",
     "Testate amoeba":       AMORPHEA + "/Amoebozoa/Tubulinea/Arcellinida",
+    "Vampyrellid":          DIAPH + "/SAR/Rhizaria/Endomyxa/Vampyrellida",
     "Archamoeba":           AMORPHEA + "/Amoebozoa/Evosea/Archamoebae",
     "Social amoeba":        AMORPHEA + "/Amoebozoa/Evosea/Eumycetozoa/Dictyostelia",
     "Plasmodial slime mould": AMORPHEA + "/Amoebozoa/Evosea/Eumycetozoa/Myxogastria",
@@ -459,6 +460,9 @@ SPECIES = {
     "schwagerina_crassitectoria": DIAPH + "/SAR/Rhizaria/Retaria/Foraminifera/Fusulinida",
     "schwagerina_guembeli":       DIAPH + "/SAR/Rhizaria/Retaria/Foraminifera/Fusulinida",
     "nummulites_gizehensis":      DIAPH + "/SAR/Rhizaria/Retaria/Foraminifera/Rotaliida",
+    # amoebae outside their groups' clades: Acanthamoeba is a discosean, Euglypha a cercozoan with a glass shell
+    "acanthamoeba_castellanii":   AMORPHEA + "/Amoebozoa/Discosea",
+    "euglypha_tuberculata":       DIAPH + "/SAR/Rhizaria/Cercozoa/Euglyphida",
     "globigerina_bulloides":      DIAPH + "/SAR/Rhizaria/Retaria/Foraminifera/Rotaliida/Globigerinida",
     # Dickinsonia and Yorgia moved and fed like animals but may lie below the bilaterians
     "dickinsonia_costata":    METAZOA + "/Eumetazoa",
@@ -468,7 +472,6 @@ SPECIES = {
     # euarthropods: Waptia is close to the crustaceans, Sidneyia and Leanchoilia to the chelicerates' kin
     "waptia_fieldensis":      PANCRUST,
     "leanchoilia_superlata":  EUART + "/Megacheira",
-    "trilobite":              EUART + "/Artiopoda/Trilobita",
     "sidneyia_inexpectans":   EUART + "/Artiopoda",
     "kerygmachela_kierkegaardi": PANART + "/Arthropoda",
     "aegirocassis_benmoulai": PANART + "/Arthropoda/Radiodonta",
@@ -613,6 +616,8 @@ CLADE_NOTES = {
     "Ciliophora": "Ciliates row with thousands of cilia under a skin of flattened sacs.",
     "Apicomplexa": "Sporozoans are parasites that enter their hosts' cells with a complex at their tip.",
     "Rhizaria": "Foraminifera and radiolarians reach out with fine threads of cytoplasm.",
+    "Cercozoa": "Cercozoans are mostly small amoebae and flagellates; some build shells of glassy scales.",
+    "Endomyxa": "Endomyxans are amoebae that pierce the cells of algae and other organisms to feed.",
     "Retaria": "Foraminifera and radiolarians catch food in webs of fine threads of cytoplasm and build shells.",
     "Foraminifera": "Foraminifera reach out with threads of cytoplasm and build chambered shells.",
     "Fusulinida": "Fusulinids built spindle-shaped shells of many chambers, the size of grains of wheat.",
@@ -630,6 +635,7 @@ CLADE_NOTES = {
     "Fornicata": "Diplomonads and their kin live without proper mitochondria, many as parasites.",
     "Diplomonadida": "Diplomonads have two nuclei and two sets of flagella.",
     "Tubulinea": "Lobose amoebae crawl on broad, tube-shaped pseudopods.",
+    "Discosea": "Flattened amoebae glide on a broad, thin sheet of cytoplasm.",
     "Arcellinida": "Testate amoebae build shells around themselves, with an opening for their pseudopods.",
     "Evosea": "A branch of the amoebae that includes the slime moulds and the gut amoebae.",
     "Archamoebae": "Archamoebae live in places poor in oxygen and have lost their mitochondria.",

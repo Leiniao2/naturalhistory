@@ -162,7 +162,7 @@ namespace NaturalHistory.Players
                     var ball = FindAnyObjectByType<PlayerBall>();
                     if (ball != null)
                     {
-                        ball.SetColors(player.Primary, player.Secondary, player.Name);
+                        ball.SetColors(player.Primary, player.Secondary, Loc.T(player.Name));
                         ball.PlaceAt(player.StartCell);
                         ball.SetVisible(home);
                     }

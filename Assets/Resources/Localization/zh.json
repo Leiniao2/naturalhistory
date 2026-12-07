@@ -2945,8 +2945,8 @@
    "v": "传播疾病"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
-   "v": "咬伤带菌：被击中的群体会受到感染，效果与中毒相同：连续2回合每回合损失五分之一的生命值。"
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "v": "咬伤带菌：被击中的群体会受到感染，效果与中毒相同：回合结束时损失五分之一的生命值。"
   },
   {
    "k": "Dormancy",
@@ -3021,24 +3021,24 @@
    "v": "毒液"
   },
   {
-   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "咬或蜇会注入毒液：被命中但未被击杀的群体会中毒，连续2回合每回合损失五分之一生命值。"
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "咬或蜇会注入毒液：被命中但未被击杀的群体会中毒，回合结束时损失五分之一生命值。"
   },
   {
    "k": "Stinging cells",
    "v": "刺细胞"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "身披刺细胞：攻击会使目标中毒（连续2回合每回合损失五分之一的生命值），攻击它的一方会被反蜇，承受其造成伤害的四分之一。"
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "身披刺细胞：攻击会使目标中毒（回合结束时损失五分之一的生命值），攻击它的一方会被反蜇，承受其造成伤害的四分之一。"
   },
   {
    "k": "Poisonous",
    "v": "有毒"
   },
   {
-   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
-   "v": "身体有毒：攻击它的单位会中毒，接下来 2 回合每回合损失五分之一的 HP。已经适应它的捕食者吃它不受影响。"
+   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "v": "身体有毒：攻击它的单位会中毒，回合结束时损失五分之一的 HP。已经适应它的捕食者吃它不受影响。"
   },
   {
    "k": "Electric shock",
@@ -26493,8 +26493,8 @@
    "v": "你摧毁了{1}的{0}"
   },
   {
-   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
-   "v": "不适宜的地形：进入时及每回合停留损失{0}% HP"
+   "k": "Unsuited ground: loses {0}% HP each turn it ends here, {1}% passing through",
+   "v": "不适宜的地形：每回合结束时停在这里损失{0}% HP，途经损失{1}%"
   },
   {
    "k": "Your {0} lost {1} HP on ground it isn't made for",
@@ -27653,8 +27653,8 @@
    "v": "热球围杀"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
-   "v": "蜂群围成一团包住相邻的一只动物，振翅发热直到将其烤熟：目标中毒，连续2回合每回合损失五分之一生命值。"
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "蜂群围成一团包住相邻的一只动物，振翅发热直到将其烤熟：目标中毒，回合结束时损失五分之一生命值。"
   },
   {
    "k": "Glue squirt",
@@ -27669,8 +27669,8 @@
    "v": "喷毒"
   },
   {
-   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "向2格内的一只动物喷射毒液：目标中毒，连续2回合每回合损失五分之一生命值。"
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "向2格内的一只动物喷射毒液：目标中毒，回合结束时损失五分之一生命值。"
   },
   {
    "k": "Cavitation snap",
@@ -27877,8 +27877,8 @@
    "v": "{0}在泥中打滚：回复了生命并解除了中毒"
   },
   {
-   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
-   "v": "{0}围住{1}将其烤熟：它将连续2回合损失生命"
+   "k": "The {0} balled round the {1} and cooked it: it loses HP as the turn ends",
+   "v": "{0}围住{1}将其烤熟：它将在回合结束时损失生命"
   },
   {
    "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
@@ -34887,6 +34887,114 @@
   {
    "k": "Needs to live in dry country",
    "v": "需生活在干旱地区"
+  },
+  {
+   "k": "Giant amoeba",
+   "v": "卡罗来纳巨变形虫"
+  },
+  {
+   "k": "Difflugia",
+   "v": "砂壳虫"
+  },
+  {
+   "k": "Giant mud amoeba",
+   "v": "沼泽多核变形虫"
+  },
+  {
+   "k": "Difflugiidae",
+   "v": "砂壳虫科"
+  },
+  {
+   "k": "Pelobiontida",
+   "v": "泥生目"
+  },
+  {
+   "k": "Pelomyxidae",
+   "v": "大变形虫科"
+  },
+  {
+   "k": "One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one. It flows over pond weed on several broad pseudopods and hunts: it surrounds ciliates, smaller amoebae and even tiny animals such as rotifers with its pseudopods and swallows them whole. Soft amoebae leave no fossils, so it stands in for the large predatory amoebae of fresh water.",
+   "v": "最大的变形虫之一：一个铺展开来的单细胞，直径可达五毫米，肉眼勉强可见，细胞里有数百个小细胞核，而不是一个。它伸出几条宽阔的伪足，在池塘水草上流动着捕猎：用伪足包围纤毛虫、较小的变形虫，甚至轮虫这样的微小动物，把它们整个吞下。柔软的变形虫留不下化石，因此由它代表淡水中各个时代的大型捕食性变形虫。"
+  },
+  {
+   "k": "A testate amoeba that builds its pear-shaped shell out of sand grains and the glassy shells of dead diatoms, gluing them together with a cement it makes itself; when it divides, the daughter gathers grains and builds a new shell at the mouth of the old one. Long pale pseudopods reach out of the narrow end to crawl over pond mud and catch algae and bacteria. Shells like its own are found in amber from the age of the dinosaurs.",
+   "v": "一种有壳变形虫，用沙粒和死硅藻的玻璃质外壳筑成梨形的壳，再用自己分泌的胶质把它们粘在一起；分裂时，子细胞会收集颗粒，在旧壳的口部造出新壳。苍白的长伪足从壳的窄端伸出，在池底淤泥上爬行，捕食藻类和细菌。和它的壳相似的壳曾在恐龙时代的琥珀中被发现。"
+  },
+  {
+   "k": "A fat, slug-shaped amoeba up to five millimetres long that rolls forward as one mass, with no separate pseudopods, through the black, oxygen-poor mud at the bottom of ponds. It is crammed with swallowed mud, sand and rotting plant matter, with many nuclei, and has no mitochondria at all: bacteria living inside it do their work instead. Soft amoebae leave no fossils, so it stands in for the amoebae of the stagnant swamps of every age.",
+   "v": "一种肥胖、蛞蝓状的变形虫，长可达五毫米，不伸出单独的伪足，而是整团向前滚动，穿行在池塘底部缺氧的黑色淤泥中。它体内塞满了吞下的淤泥、沙粒和腐烂的植物残渣，有许多细胞核，而且完全没有线粒体：住在它体内的细菌替它完成线粒体的工作。柔软的变形虫留不下化石，因此由它代表各个时代死水沼泽中的变形虫。"
+  },
+  {
+   "k": "Proteus amoeba",
+   "v": "大变形虫"
+  },
+  {
+   "k": "Subphylum Crustacea",
+   "v": "甲壳亚门"
+  },
+  {
+   "k": "Social insects",
+   "v": "社会性昆虫"
+  },
+  {
+   "k": "Class Sarcopterygii",
+   "v": "肉鳍鱼纲"
+  },
+  {
+   "k": "Clade Synapsida",
+   "v": "合弓纲"
+  },
+  {
+   "k": "Order Testudines",
+   "v": "龟鳖目"
+  },
+  {
+   "k": "Order Squamata",
+   "v": "有鳞目"
+  },
+  {
+   "k": "Clade Archosauria",
+   "v": "主龙类"
+  },
+  {
+   "k": "Order Pterosauria",
+   "v": "翼龙目"
+  },
+  {
+   "k": "Infraclass Marsupialia",
+   "v": "有袋下纲"
+  },
+  {
+   "k": "Infraclass Placentalia",
+   "v": "有胎盘下纲"
+  },
+  {
+   "k": "Ungulates",
+   "v": "有蹄类"
+  },
+  {
+   "k": "Infraorder Cetacea",
+   "v": "鲸下目"
+  },
+  {
+   "k": "Order Proboscidea",
+   "v": "长鼻目"
+  },
+  {
+   "k": "Order Carnivora",
+   "v": "食肉目"
+  },
+  {
+   "k": "Order Rodentia",
+   "v": "啮齿目"
+  },
+  {
+   "k": "Order Chiroptera",
+   "v": "翼手目"
+  },
+  {
+   "k": "Order Primates",
+   "v": "灵长目"
   }
  ]
 }

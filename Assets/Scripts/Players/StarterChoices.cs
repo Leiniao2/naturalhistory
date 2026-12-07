@@ -119,8 +119,8 @@ namespace NaturalHistory.Players
             return list;
         }
 
-        // A species a player can start with and move: a playable animal with a map model that isn't fixed in place
-        private static bool Playable(SpeciesDefinition d) => d.playable && SpeciesColonies.CanTravel(d);
+        // A species a player can start with: a playable animal with a map model (fixed colonies too)
+        private static bool Playable(SpeciesDefinition d) => d.playable && SpeciesColonies.HasModel(d);
 
         private static GeologicalAge? FirstAge(SpeciesDefinition d) =>
             Enum.TryParse(d.firstAge, true, out GeologicalAge a) ? a : null;

@@ -142,16 +142,6 @@
    "prompt": "Echidnina (Echidnina runnegari), a radiolarian, drifting in the water, microscopic, about 200 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: One of the oldest known radiolarians, from the middle Cambrian of Australia: a drifting single cell with a spherical lattice shell of glass (silica) bristling with long radial spines. Along the spines it spread threads of cytoplasm to catch smaller plankton."
   },
   {
-   "id": "dictyostelium_discoideum",
-   "name": "Dictyostelium",
-   "prompt": "Dictyostelium (Dictyostelium discoideum), a social amoeba, growing in place, about 2 mm long, in a magnified view inside a drop of rose-red tinted fresh water, with soft out-of-focus particles. Appearance: A social amoeba of forest soil and leaf litter. Its cells live alone, eating bacteria, until food runs out; then tens of thousands stream together, called by pulses of a chemical signal, into a slug that crawls toward light and heat."
-  },
-  {
-   "id": "physarum_polycephalum",
-   "name": "Physarum",
-   "prompt": "Physarum (Physarum polycephalum), a plasmodial slime mould, growing in place, about 15 cm long, in a magnified view inside a drop of rose-red tinted fresh water, with soft out-of-focus particles. Appearance: A many-headed slime mould: a single giant cell with millions of nuclei that spreads as a bright yellow network of veins over rotting logs and leaves of damp forests, eating bacteria, fungi and decaying matter."
-  },
-  {
    "id": "noctiluca_scintillans",
    "name": "Sea Sparkle",
    "prompt": "Sea Sparkle (Noctiluca scintillans), a dinoflagellate, floating at the surface, microscopic, about 800 micrometres, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A giant among dinoflagellates, up to two millimetres across: a buoyant, balloon-like cell that floats at the sea surface and catches plankton and diatoms with a single sticky tentacle."
@@ -5255,6 +5245,21 @@
    "id": "riojasaurus_incertus",
    "name": "Riojasaurus",
    "prompt": "Riojasaurus (Riojasaurus incertus), a sauropodomorph dinosaur, about 6.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A heavy early long-necked dinosaur, about 6.5 metres long, from the Late Triassic of La Rioja, Argentina, about 220 million years ago."
+  },
+  {
+   "id": "chaos_carolinense",
+   "name": "Giant amoeba",
+   "prompt": "Giant amoeba (Chaos carolinense), an amoebozoan, crawling over pond weed, microscopic, about 4 millimetres, in a magnified view inside a drop of fresh water, with soft out-of-focus particles. Appearance: A large sprawling whitish-grey single cell with many broad, blunt, branching pseudopods, hundreds of tiny dark nuclei scattered through its granular cytoplasm, and food vacuoles holding swallowed green slipper-shaped ciliates; one pseudopod closing around a small rotifer."
+  },
+  {
+   "id": "difflugia_oblonga",
+   "name": "Difflugia",
+   "prompt": "Difflugia (Difflugia oblonga), a testate amoeba, crawling on pond mud, microscopic, about 0.25 millimetres, in a magnified view inside a drop of fresh water, with soft out-of-focus particles. Appearance: A pear- or flask-shaped shell built of cemented sand grains and glassy diatom fragments, lumpy and multicoloured grey, tan, ochre and clear quartz, with a narrow neck and round mouth from which several long, pale, blunt finger-like pseudopods reach out onto the mud."
+  },
+  {
+   "id": "pelomyxa_palustris",
+   "name": "Giant mud amoeba",
+   "prompt": "Giant mud amoeba (Pelomyxa palustris), an archamoeba, rolling through dark pond-bottom mud, microscopic, about 4 millimetres, in a magnified view in murky fresh water, with soft out-of-focus mud particles. Appearance: A fat, slug-shaped single cell with no separate pseudopods, a smooth clear glassy cap at the front and a wrinkled, warty trailing end, its dark grey-brown body crammed with swallowed mud and sand grains, pale nuclei and white glycogen granules."
   }
  ]
 }

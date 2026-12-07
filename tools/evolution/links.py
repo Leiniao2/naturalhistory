@@ -25,7 +25,7 @@ CURATED = [
  ("dunkleosteus_terrelli","otodus_megalodon",["teeth","tooth_replacement","electroreceptors"],["pursuit_hunting","ambush_hunting"],["placoid_scales","rectal_gland"],[],"Sharks keep replacing their teeth all their lives; megalodon was the largest."),
  ("dunkleosteus_terrelli","mobula_alfredi",["electroreceptors","filter_apparatus"],["vertical_migration"],["claspers"],["cleaning_stations"],"Rays flattened out; mantas filter plankton."),
  # --- Onto land ---
- ("tiktaalik_roseae","ichthyostega",["lobe_fins","digits","weight_bearing_girdles"],["land_excursions","basking"],["throat_pumping"],[],"Early tetrapods had digits and could prop themselves up on land."),
+ ("tiktaalik_roseae","ichthyostega",["digits", "weight_bearing_girdles"], ["land_excursions", "basking"], ["throat_pumping"], [], "Early tetrapods had digits and could prop themselves up on land."),
  ("ichthyostega","hylonomus_lyelli",["amniotic_egg","keratin_scales","rib_breathing"],["shelter_resting","egg_sites"],["metanephros"],[],"The amniotic egg freed reptiles from the water."),
  ("ichthyostega","cane_toad",["toxic_skin","throat_pumping","aquatic_larvae","warning_colours"],["synchronised_spawning"],["metamorphosis_hormones"],[],"Toads defend themselves with poison glands."),
  ("ichthyostega","red_eyed_tree_frog",["aquatic_larvae","toxic_skin"],["egg_sites","nocturnal_refuge"],[],["startle_escape"],"Tree frogs lay eggs on leaves over water."),
@@ -99,6 +99,10 @@ rules = json.load(open(P+"trait_rules.json"))
 gtags = {g["group"]: set(g["tags"]) for g in rules["groups"]}
 need = {"morphology": {r["item"]: set(r["tags"]) for r in rules["functions"]},
         "ethology":   {r["item"]: set(r["tags"]) for r in rules["behaviors"]}}
+
+def pos(nd): return {t for t in nd if not t.startswith("!")}
+# whether a species with these tags can have an item needing nd: one of its tags, none of its "!" tags
+def ok(nd, tags): return bool(pos(nd) & tags) and not any(t[1:] in tags for t in nd if t.startswith("!"))
 nodes = {k: {n["id"]: n for n in json.load(open(P+f"{k}.json"))["nodes"]} for k in ["morphology","ethology"]}
 errs = []
 
@@ -160,12 +164,13 @@ def pick(kind, frm, to, n, granted):
     scored = []
     for item, node in nodes[kind].items():
         nd = need[kind].get(item, {"Animal"})
-        if AGES.index(node["age"]) > tage or not (nd & B): continue
-        if granted:
-            if nd & A: continue                     # new to the line
-        elif not (nd & A): continue                 # the origin can acquire it
-        novelty = len(nd & (B - A))
-        spec = sum(1.0 / tagfreq.get(tg, 1) for tg in nd & B)
+        # requirements and grants are traits the target really has (trait_rules.json); a
+        # requirement is open to the origin whatever its body plan (EvolutionData.CanAcquire), a
+        # grant is new to the line
+        if AGES.index(node["age"]) > tage or not ok(nd, B): continue
+        if granted and ok(nd, A): continue
+        novelty = len(pos(nd) & (B - A))
+        spec = sum(1.0 / tagfreq.get(tg, 1) for tg in pos(nd) & B)
         # what the item does for the target: the genes it unlocks that the target has, above all
         # those it has more of than the origin (what changes on the way)
         gain = sum(max(0.0, gt[g] - go.get(g, 0.0)) + 0.3 * gt[g] for g in node.get("unlocksGenes") or [] if g in gt)
@@ -177,7 +182,7 @@ def pick(kind, frm, to, n, granted):
     # leave out what nearly every animal of the line has (jaws for a vertebrate, lungs for a
     # tetrapod) unless nothing more particular is left
     def generic(item):
-        nd = need[kind].get(item, {"Animal"}) & B
+        nd = pos(need[kind].get(item, {"Animal"})) & B
         return min(tagfreq.get(tg, 999) for tg in nd) > GENERIC
     particular = [x for x in scored if not generic(x[1])]
     return [i for _, i in (particular if len(particular) >= n else scored)[:n]]
@@ -220,16 +225,17 @@ for frm, to, fr, br, fg, bg, why in L:
     o, t = species[frm], species[to]
     if not t.get("model"): errs.append(f"{to}: no model")
     if AGES.index(t["firstAge"]) < AGES.index(o["firstAge"]): errs.append(f"{frm}>{to}: target older than origin")
-    tags = gtags[o["group"]]
+    tags = gtags[t["group"]]
     for k, items in (("morphology", fr), ("ethology", br)):
         for i in items:
             n = nodes[k].get(i)
             if n is None: errs.append(f"{frm}>{to}: unknown {k} {i}"); continue
-            if not (need[k].get(i, {"Animal"}) & tags): errs.append(f"{frm}>{to}: {i} not available to {o['group']}")
+            if not ok(need[k].get(i, {"Animal"}), tags): errs.append(f"{frm}>{to}: {i} not a trait of {t['group']}")
             if AGES.index(n["age"]) > AGES.index(t["firstAge"]): errs.append(f"{frm}>{to}: {i} ({n['age']}) after target appears ({t['firstAge']})")
     for k, items in (("morphology", fg), ("ethology", bg)):
         for i in items:
             if i not in nodes[k]: errs.append(f"{frm}>{to}: unknown granted {k} {i}")
+            elif not ok(need[k].get(i, {"Animal"}), tags): errs.append(f"{frm}>{to}: granted {i} not a trait of {t['group']}")
 if errs: print("\n".join(errs)); sys.exit(1)
 out = {"notes": "Evolution links: a copy of `from` can evolve into `to` once its species has every required function (morphology) and behavior (ethology) item, the target's period has begun and it stands on or next to a tile the target can live on. Requirements are items of the origin species' trees. grantFunctions/grantBehaviors are acquired automatically on evolving. Generated from the tree of life in tools/evolution/phylogeny.py and validated against trait_rules.json by tools/evolution/links.py.",
        "links": [{"from": f, "to": t, "functions": fr, "behaviors": br, "grantFunctions": fg, "grantBehaviors": bg, "description": why}

@@ -104,12 +104,11 @@ namespace NaturalHistory.World
         public ColonyGroup LastAttacker { get; set; }
         public int LastAttackedTurn { get; set; } = -99;
 
-        // Poisoned: loses perTurn HP at the start of each of the next `turns` turns (the stronger dose wins)
         // Every poison is the same, whatever gave it (venom, a poisonous body, stinging cells,
-        // germs, a heat ball, bitter blood): PoisonShare of the maximum HP a turn for PoisonDuration
-        // turns. Poisoned again, it starts over rather than adding up.
+        // germs, a heat ball, bitter blood): PoisonShare of the maximum HP when the turn ends, once.
+        // Poisoned again before then, it is still the one loss, not two.
         public const float PoisonShare = 0.2f;
-        public const int PoisonDuration = 2;
+        public const int PoisonDuration = 1;
 
         public void Poison()
         {

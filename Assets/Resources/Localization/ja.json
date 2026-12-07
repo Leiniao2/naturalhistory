@@ -2945,8 +2945,8 @@
    "v": "病気を広める"
   },
   {
-   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
-   "v": "噛み傷に病原菌を宿す：命中したグループは感染し、毒と同じく2ターンの間、毎ターンHPの5分の1を失う。"
+   "k": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
+   "v": "噛み傷に病原菌を宿す：命中したグループは感染し、毒と同じくターン終了時にHPの5分の1を失う。"
   },
   {
    "k": "Dormancy",
@@ -3021,24 +3021,24 @@
    "v": "毒"
   },
   {
-   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "噛みつきや針で毒を注入する：命中して倒せなかったグループは毒状態になり、2ターンの間、毎ターンHPの5分の1を失う。"
+   "k": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "噛みつきや針で毒を注入する：命中して倒せなかったグループは毒状態になり、ターン終了時にHPの5分の1を失う。"
   },
   {
    "k": "Stinging cells",
    "v": "刺胞"
   },
   {
-   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
-   "v": "刺胞に覆われている：攻撃は対象を毒状態にし（2ターンの間、毎ターンHPの5分の1を失う）、攻撃してきた相手は与えたダメージの4分の1を刺し返される。"
+   "k": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "v": "刺胞に覆われている：攻撃は対象を毒状態にし（ターン終了時にHPの5分の1を失う）、攻撃してきた相手は与えたダメージの4分の1を刺し返される。"
   },
   {
    "k": "Poisonous",
    "v": "有毒"
   },
   {
-   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
-   "v": "体に毒がある：攻撃してきた相手は毒を受け、2ターンの間、毎ターンHPの5分の1を失う。毒に慣れた捕食者は平気で食べる。"
+   "k": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
+   "v": "体に毒がある：攻撃してきた相手は毒を受け、ターン終了時にHPの5分の1を失う。毒に慣れた捕食者は平気で食べる。"
   },
   {
    "k": "Electric shock",
@@ -26369,8 +26369,8 @@
    "v": "{1}の{0}を破壊しました"
   },
   {
-   "k": "Unsuited ground: loses {0}% HP on entering and each turn here",
-   "v": "不向きな地形：入るとき、またここにいる毎ターンHPを{0}%失う"
+   "k": "Unsuited ground: loses {0}% HP each turn it ends here, {1}% passing through",
+   "v": "不向きな地形：ここでターンを終えるたびにHPを{0}%、通り抜けるだけなら{1}%失う"
   },
   {
    "k": "Your {0} lost {1} HP on ground it isn't made for",
@@ -27065,8 +27065,8 @@
    "v": "熱殺蜂球"
   },
   {
-   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP a turn for 2 turns.",
-   "v": "群れが隣の動物を取り囲み、羽ばたいて熱し蒸し殺す：対象は毒状態になり、2ターンの間、毎ターンHPの5分の1を失う。"
+   "k": "The swarm balls round an animal next to it and buzzes until it cooks: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "群れが隣の動物を取り囲み、羽ばたいて熱し蒸し殺す：対象は毒状態になり、ターン終了時にHPの5分の1を失う。"
   },
   {
    "k": "Glue squirt",
@@ -27081,8 +27081,8 @@
    "v": "毒吹き"
   },
   {
-   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP each turn for 2 turns.",
-   "v": "2マス以内の動物に毒液を吹きかける：相手は毒状態になり、2ターンの間、毎ターンHPの5分の1を失う。"
+   "k": "Spits venom at an animal up to 2 tiles off: it is poisoned, losing a fifth of its HP when the turn ends.",
+   "v": "2マス以内の動物に毒液を吹きかける：相手は毒状態になり、ターン終了時にHPの5分の1を失う。"
   },
   {
    "k": "Cavitation snap",
@@ -27289,8 +27289,8 @@
    "v": "{0}は泥の中を転げ回った：回復し、毒が消えた"
   },
   {
-   "k": "The {0} balled round the {1} and cooked it: it loses HP for 2 turns",
-   "v": "{0}が{1}を囲んで蒸し焼きにした：2ターンの間HPを失う"
+   "k": "The {0} balled round the {1} and cooked it: it loses HP as the turn ends",
+   "v": "{0}が{1}を囲んで蒸し焼きにした：ターン終了時にHPを失う"
   },
   {
    "k": "The {0} let out a cloud of slime: whatever attacks it chokes and loses its next turn",
@@ -32867,6 +32867,114 @@
   {
    "k": "Needs to live in dry country",
    "v": "乾燥地で暮らす必要がある"
+  },
+  {
+   "k": "Giant amoeba",
+   "v": "オオアメーバ"
+  },
+  {
+   "k": "Difflugia",
+   "v": "ナガツボカムリ"
+  },
+  {
+   "k": "Giant mud amoeba",
+   "v": "ペロミクサ"
+  },
+  {
+   "k": "Difflugiidae",
+   "v": "ツボカムリ科"
+  },
+  {
+   "k": "Pelobiontida",
+   "v": "ペロビオンタ目"
+  },
+  {
+   "k": "Pelomyxidae",
+   "v": "ペロミクサ科"
+  },
+  {
+   "k": "One of the biggest amoebae, a sprawling single cell up to five millimetres across, just visible to the naked eye, with hundreds of small nuclei instead of one. It flows over pond weed on several broad pseudopods and hunts: it surrounds ciliates, smaller amoebae and even tiny animals such as rotifers with its pseudopods and swallows them whole. Soft amoebae leave no fossils, so it stands in for the large predatory amoebae of fresh water.",
+   "v": "最大級のアメーバで、差し渡し5ミリにもなる広がった単細胞。かろうじて肉眼で見え、核は一つではなく数百もある。何本もの太い仮足で池の水草の上を流れるように進んで狩りをし、繊毛虫や小さなアメーバ、さらにはワムシのような小さな動物まで仮足で包み込んで丸ごと飲み込む。柔らかいアメーバは化石を残さないので、淡水の大型捕食性アメーバの代表として登場する。"
+  },
+  {
+   "k": "A testate amoeba that builds its pear-shaped shell out of sand grains and the glassy shells of dead diatoms, gluing them together with a cement it makes itself; when it divides, the daughter gathers grains and builds a new shell at the mouth of the old one. Long pale pseudopods reach out of the narrow end to crawl over pond mud and catch algae and bacteria. Shells like its own are found in amber from the age of the dinosaurs.",
+   "v": "砂粒や死んだ珪藻のガラス質の殻を、自分で作る接着剤で貼り合わせて洋梨形の殻を作る有殻アメーバ。分裂するときは、娘細胞が粒を集めて古い殻の口に新しい殻を作る。細い方の端から長く淡い仮足を伸ばして池の泥の上を這い、藻類や細菌を捕らえる。これとよく似た殻が恐竜時代の琥珀から見つかっている。"
+  },
+  {
+   "k": "A fat, slug-shaped amoeba up to five millimetres long that rolls forward as one mass, with no separate pseudopods, through the black, oxygen-poor mud at the bottom of ponds. It is crammed with swallowed mud, sand and rotting plant matter, with many nuclei, and has no mitochondria at all: bacteria living inside it do their work instead. Soft amoebae leave no fossils, so it stands in for the amoebae of the stagnant swamps of every age.",
+   "v": "長さ5ミリにもなる太いナメクジ形のアメーバで、別々の仮足を出さずに一つの塊のまま転がるように進み、池の底の酸素の乏しい黒い泥の中を動く。飲み込んだ泥や砂、腐った植物でいっぱいで、核が多数あり、ミトコンドリアをまったく持たない。代わりに体内に住む細菌がその働きを担う。柔らかいアメーバは化石を残さないので、あらゆる時代のよどんだ沼のアメーバの代表として登場する。"
+  },
+  {
+   "k": "Proteus amoeba",
+   "v": "アメーバ・プロテウス"
+  },
+  {
+   "k": "Subphylum Crustacea",
+   "v": "甲殻亜門"
+  },
+  {
+   "k": "Social insects",
+   "v": "社会性昆虫"
+  },
+  {
+   "k": "Class Sarcopterygii",
+   "v": "肉鰭綱"
+  },
+  {
+   "k": "Clade Synapsida",
+   "v": "単弓類"
+  },
+  {
+   "k": "Order Testudines",
+   "v": "カメ目"
+  },
+  {
+   "k": "Order Squamata",
+   "v": "有鱗目"
+  },
+  {
+   "k": "Clade Archosauria",
+   "v": "主竜類"
+  },
+  {
+   "k": "Order Pterosauria",
+   "v": "翼竜目"
+  },
+  {
+   "k": "Infraclass Marsupialia",
+   "v": "有袋下綱"
+  },
+  {
+   "k": "Infraclass Placentalia",
+   "v": "有胎盤下綱"
+  },
+  {
+   "k": "Ungulates",
+   "v": "有蹄類"
+  },
+  {
+   "k": "Infraorder Cetacea",
+   "v": "鯨下目"
+  },
+  {
+   "k": "Order Proboscidea",
+   "v": "長鼻目"
+  },
+  {
+   "k": "Order Carnivora",
+   "v": "食肉目"
+  },
+  {
+   "k": "Order Rodentia",
+   "v": "齧歯目"
+  },
+  {
+   "k": "Order Chiroptera",
+   "v": "翼手目"
+  },
+  {
+   "k": "Order Primates",
+   "v": "霊長目"
   }
  ]
 }

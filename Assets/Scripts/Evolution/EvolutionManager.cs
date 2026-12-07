@@ -403,7 +403,7 @@ namespace NaturalHistory.Evolution
         //
         // The human player can bring a species back (Reappear) when they have none of it now, its
         // period has begun, and either they once had it, or it is one of the tree's key species
-        // (EvolutionData.KeySpecies: the first of each major group, about fifteen) or one of the
+        // (EvolutionData.KeySpecies: the first of each major group, about thirty) or one of the
         // tree's three roots (EvolutionData.IsRoot), so a branch the
         // game has moved past isn't closed to them for good. It comes back as one group on or near one
         // of their habitat centers, with its own period's numbers (weaker than later animals). A
@@ -443,7 +443,7 @@ namespace NaturalHistory.Evolution
         // None of it now, its period has come, and once had or a (playable) key species or root of the tree
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
-            && (EverOwned(speciesId) || ((EvolutionData.IsKeySpecies(speciesId) || EvolutionData.IsRoot(speciesId)) && def.playable && SpeciesColonies.CanTravel(def)));
+            && (EverOwned(speciesId) || ((EvolutionData.IsKeySpecies(speciesId) || EvolutionData.IsRoot(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
 
         // Where it would come back: on one of the human's habitat centers, whatever its habitat and
         // food (the center keeps it: ColonyGroup.CanSettleOnCenter), as long as it can be there at all
@@ -719,11 +719,12 @@ namespace NaturalHistory.Evolution
                 return false;
             }
 
-            // The new species inherits everything the origin had, plus what evolving grants
+            // The new species inherits what the origin had that its own body plan allows (a reptile
+            // keeps no flame cells or nerve net from its worm ancestors), plus what evolving grants
             var from = TraitsFor(copy, link.from);
             var to   = TraitsFor(copy, link.to);
-            to.functions.UnionWith(from.functions);
-            to.behaviors.UnionWith(from.behaviors);
+            to.functions.UnionWith(from.functions.Where(id => EvolutionData.InBodyPlan(target, id, true)));
+            to.behaviors.UnionWith(from.behaviors.Where(id => EvolutionData.InBodyPlan(target, id, false)));
             to.functions.UnionWith(link.grantFunctions);
             to.behaviors.UnionWith(link.grantBehaviors);
 
@@ -827,6 +828,13 @@ namespace NaturalHistory.Evolution
                 t.functions.UnionWith(s.functions ?? new List<string>());
                 t.behaviors.UnionWith(s.behaviors ?? new List<string>());
                 MigrateItems(t);
+                // items saved before the body plans were narrowed (a reptile's flame cells) go
+                var def = GameDataLoader.GetSpecies(s.species);
+                if (def != null)
+                {
+                    t.functions.RemoveWhere(id => !EvolutionData.InBodyPlan(def, id, true));
+                    t.behaviors.RemoveWhere(id => !EvolutionData.InBodyPlan(def, id, false));
+                }
                 if (s.player >= 0) aiTraits[(s.player, s.species)] = t;
                 else traits[s.species] = t;
             }

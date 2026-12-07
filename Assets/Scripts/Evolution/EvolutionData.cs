@@ -103,20 +103,37 @@ namespace NaturalHistory.Evolution
         public static readonly (string tag, string name)[] Clades =
         {
             ("Arthropod",     "Phylum Arthropoda"),
+            ("Crustacean",    "Subphylum Crustacea"),
             ("Chelicerate",   "Subphylum Chelicerata"),
             ("Myriapod",      "Subphylum Myriapoda"),
             ("Insect",        "Class Insecta"),
+            ("Social insect", "Social insects"),
             ("Mollusc",       "Phylum Mollusca"),
             ("Cephalopod",    "Class Cephalopoda"),
             ("Chordate",      "Phylum Chordata"),
             ("Vertebrate",    "Subphylum Vertebrata"),
             ("Cartilaginous", "Class Chondrichthyes"),
             ("Bony fish",     "Class Osteichthyes"),
+            ("Lobe-finned",   "Class Sarcopterygii"),
             ("Amphibian",     "Class Amphibia"),
+            ("Synapsid",      "Clade Synapsida"),
             ("Reptile",       "Class Reptilia"),
+            ("Turtle",        "Order Testudines"),
+            ("Squamate",      "Order Squamata"),
+            ("Archosaur",     "Clade Archosauria"),
+            ("Pterosaur",     "Order Pterosauria"),
             ("Dinosaur",      "Superorder Dinosauria"),
             ("Bird",          "Class Aves"),
             ("Mammal",        "Class Mammalia"),
+            ("Marsupial",     "Infraclass Marsupialia"),
+            ("Placental",     "Infraclass Placentalia"),
+            ("Ungulate",      "Ungulates"),
+            ("Cetacean",      "Infraorder Cetacea"),
+            ("Proboscidean",  "Order Proboscidea"),
+            ("Carnivoran",    "Order Carnivora"),
+            ("Rodent",        "Order Rodentia"),
+            ("Bat",           "Order Chiroptera"),
+            ("Primate",       "Order Primates"),
         };
 
         // The first major group (index into Clades) `child` belongs to and `parent` doesn't, or -1
@@ -130,7 +147,7 @@ namespace NaturalHistory.Evolution
         }
 
         // The key species of the tree: the first species of each major group (Clades), the one
-        // whose descendants make most of the group where several start it. About fifteen in all;
+        // whose descendants make most of the group where several start it. About thirty in all;
         // any of them can be brought back once its period has begun (EvolutionManager.Reappear).
         private static Dictionary<string, int> keys; // species → its group (index into Clades)
         public static IReadOnlyCollection<string> KeySpecies { get { FindKeys(); return keys.Keys; } }
@@ -179,12 +196,24 @@ namespace NaturalHistory.Evolution
         // Whether `species` can ever acquire `node` (isFunction: Function/morphology tree, else Behavior/ethology):
         // its clade allows it (trait_rules.json functions / behaviors) and so does how it lives
         // (functionLife / behaviorLife, Lives), unless it has the item from the start or one of its
-        // evolution links needs it, so no way of evolving is closed
+        // evolution links needs it, so no way of evolving is closed. The clade lists name only the
+        // clades that really have an item; a species reaches its descendants' items through the links.
         public static bool CanAcquire(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
         {
             if (species == null || node == null) return true;
             Load();
-            return CanHave(species, node.id, isFunction) && Unmet(species, node.id, isFunction) == null;
+            return (CanHave(species, node.id, isFunction) || Exempt(species).Contains((node.id, isFunction)))
+                && Unmet(species, node.id, isFunction) == null;
+        }
+
+        // Whether the species' body plan allows the item (trait_rules.json tags only): what an evolved
+        // species keeps of its origin's items (EvolutionManager), so a reptile descended from worms
+        // doesn't carry their flame cells
+        public static bool InBodyPlan(SpeciesDefinition species, string id, bool isFunction)
+        {
+            if (species == null) return true;
+            Load();
+            return CanHave(species, id, isFunction) || Exempt(species).Contains((id, isFunction));
         }
 
         // What of the item's needs the species' way of life doesn't meet (null if none, or it has or
@@ -293,8 +322,10 @@ namespace NaturalHistory.Evolution
             foreach (var r in innate ?? new List<InnateRule>())
             {
                 if (r.key != species.group && !tags.Contains(r.key)) continue;
-                if (r.functions != null) f.AddRange(r.functions);
-                if (r.behaviors != null) b.AddRange(r.behaviors);
+                // a clade's traits the species' own branch has left behind or never had are not its
+                // (a mammal has no gill arches, a clam no head)
+                if (r.functions != null) f.AddRange(r.functions.Where(id => CanHave(species, id, true)));
+                if (r.behaviors != null) b.AddRange(r.behaviors.Where(id => CanHave(species, id, false)));
             }
             foreach (var r in geneInnate ?? new List<GeneInnateRule>())
             {
@@ -314,13 +345,20 @@ namespace NaturalHistory.Evolution
             return (f.Distinct().ToList(), b.Distinct().ToList());
         }
 
-        // CanAcquire by item id (only the item's tags matter)
+        // CanAcquire by item id (only the item's tags matter): one of its tags, and none of its
+        // "!" tags (a gill slit is a chordate's, but not an amniote's: "!Amniote")
         private static bool CanHave(SpeciesDefinition species, string id, bool isFunction)
         {
             var table = isFunction ? functionTags : behaviorTags;
             var needed = table.TryGetValue(id, out var t) ? t : Animal;
             var tags = TagsOf(species);
-            return needed.Any(tags.Contains);
+            bool any = false;
+            foreach (var n in needed)
+            {
+                if (n.Length > 0 && n[0] == '!') { if (tags.Contains(n.Substring(1))) return false; }
+                else if (tags.Contains(n)) any = true;
+            }
+            return any;
         }
 
         // Whether a prerequisite holds `species` back: one its body plan can never have doesn't (a

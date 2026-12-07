@@ -5,7 +5,7 @@
 # keyed "from>to": (functions required, behaviors required, functions granted, behaviors granted).
 REVIEWED = {
     # --- Molluscs: the first cephalopod and the first bivalve ---
-    "wiwaxia_corrugata>plectronoceras_cambrense": (["radula", "open_circulation"], ["active_predation"], ["three_hearts"], ["vertical_migration"]),
+    "wiwaxia_corrugata>plectronoceras_cambrense": (["radula", "closed_circulation"], ["active_predation"], ["three_hearts"], ["vertical_migration"]),
     "plectronoceras_cambrense>cameroceras": (["three_hearts", "haemocyanin"], ["vertical_migration"], ["camera_eyes"], ["pursuit_hunting"]),
     "cameroceras>bactrites_gracilis": (["camera_eyes", "three_hearts"], ["vertical_migration"], [], ["schooling"]),
     "bactrites_gracilis>agoniatites_vanuxemi": (["camera_eyes", "haemocyanin"], ["vertical_migration"], ["large_brain"], []),
@@ -37,7 +37,7 @@ REVIEWED = {
     "triadobatrachus_massinoti>cane_toad": (["toxic_skin", "metamorphosis_hormones"], ["synchronised_spawning"], ["warning_colours"], []),
     # --- Squamates: the first snakes ---
     "mosasaurus_hoffmannii>najash_rionegrina": (["keratin_scales", "venom_glands"], ["burrowing_escape"], [], ["moulting_behaviour"]),
-    "najash_rionegrina>titanoboa_cerrejonensis": (["keratin_scales", "secondary_palate"], ["ambush_hunting"], [], ["basking"]),
+    "najash_rionegrina>titanoboa_cerrejonensis": (["keratin_scales"], ["ambush_hunting"], [], ["basking"]),
     # --- Dinosaurs: the first ornithischian ---
     "eoraptor_lunensis>lesothosaurus_diagnosticus": (["upright_stance", "gastroliths"], ["plant_feeding"], ["beak"], ["herding"]),
     "lesothosaurus_diagnosticus>scelidosaurus_harrisonii": (["osteoderms", "beak"], ["plant_feeding"], ["tail_weapons"], []),

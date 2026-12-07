@@ -373,7 +373,7 @@ namespace NaturalHistory.World
             TraitBonuses.Effects(g).swallowImmune || AnimalActions.Unswallowable(g) ||
             (!crush && (Abilities.Has(g, Abilities.Spines) || Abilities.Has(g, Abilities.RollUp) || Abilities.Has(g, Abilities.ShellRetreat)));
 
-        // Venom or a poisonous bite: a fifth of the victim's HP a turn for 2 turns
+        // Venom or a poisonous bite: a fifth of the victim's HP when the turn ends
         private static void Poison(ColonyGroup g, string name, List<string> notes)
         {
             g.Poison();

@@ -172,7 +172,7 @@ namespace NaturalHistory.Progression
                         Reward(Mathf.RoundToInt(LandfallReward * World.RealmAbilities.LandfallShare(human)), "Your animals set foot on land (+{0} EP)");
                 }
                 else if (g.Owner != null && FogOfWar.IsVisible(g.Cell) && discovered.Add("#met:" + g.Owner.Index))
-                    Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} (+{0} EP)", g.Owner.Name);
+                    Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} (+{0} EP)", Loc.T(g.Owner.Name));
             }
         }
 

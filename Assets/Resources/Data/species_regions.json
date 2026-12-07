@@ -16,7 +16,7 @@
     {"species": "wandering_albatross", "factions": ["antarctic", "gondwana"]},
     {"species": "giant_panda", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
     {"species": "mosquito", "factions": ["oriental", "cathaysia"]},
-    {"species": "redlichia", "factions": ["cathaysia", "palearctic", "oriental", "laurasia", "tethys", "australasia", "gondwana"]},
+    {"species": "redlichia", "factions": ["australasia", "gondwana"]},
     {"species": "joro_spider", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
     {"species": "nephila_jurassica", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
     {"species": "common_kingfisher", "factions": ["siberia", "palearctic", "laurasia"]},

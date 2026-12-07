@@ -22,12 +22,14 @@ namespace NaturalHistory.World
         private readonly Dictionary<HexCell, int> steps = new();
         private readonly Dictionary<HexCell, HexCell> parent = new();
         private readonly Dictionary<HexCell, float> hurt = new();
+        private readonly Dictionary<HexCell, float> passed = new(); // of that, on the way
 
         private MoveRange(ColonyGroup group) => Group = group;
 
         public bool Contains(HexCell cell) => cell != null && (Destinations.Contains(cell) || AttackFrom.ContainsKey(cell));
         public int StepsTo(HexCell cell) => cell != null && steps.TryGetValue(cell, out int s) ? s : -1;
-        // HP the group loses on the way to `cell` on ground it isn't made for (TerrainStress)
+        // HP the group loses going to `cell` on ground it isn't made for (TerrainStress): passing
+        // through the tiles on the way, and at the end of the turn on `cell` itself
         public float HurtTo(HexCell cell) => cell != null && hurt.TryGetValue(cell, out float h) ? h : 0f;
 
         // The tiles from the group's (not included) to `cell`
@@ -50,6 +52,7 @@ namespace NaturalHistory.World
             int reach = group.CanMove && !group.Halted ? actions : 0;
             range.steps[group.Cell] = 0;
             range.hurt[group.Cell] = 0f;
+            range.passed[group.Cell] = 0f;
             var frontier = new Queue<HexCell>();
             var expanded = new HashSet<HexCell>();
             frontier.Enqueue(group.Cell);
@@ -62,12 +65,14 @@ namespace NaturalHistory.World
                 foreach (var n in grid.GetNeighbors(c))
                 {
                     if (n == null || expanded.Contains(n) || !group.CanEnter(n)) continue;
-                    float h = range.hurt[c] + TerrainStress.LossOf(group, n);
-                    if (h >= group.Hp) continue; // a way that would kill it
+                    // through c on the way (not its own tile), then the turn's end on n (Combat.BeginTurn)
+                    float p = range.passed[c] + (c == group.Cell ? 0f : TerrainStress.PassLossOf(group, c));
+                    if (p >= group.Hp) continue; // a way that would kill it
+                    float h = p + TerrainStress.LossOf(group, n);
                     if (range.steps.TryGetValue(n, out int known))
                     {
                         // reached as soon another way: keep whichever loses less HP
-                        if (known == s + 1 && h < range.hurt[n]) { range.hurt[n] = h; range.parent[n] = c; }
+                        if (known == s + 1 && p < range.passed[n]) { range.passed[n] = p; range.hurt[n] = h; range.parent[n] = c; }
                         continue;
                     }
                     if (SpeciesColonies.Attackable(group, n) != null) continue; // a foe's tile: a target, not a way through
@@ -75,6 +80,7 @@ namespace NaturalHistory.World
                     range.steps[n] = s + 1;
                     range.parent[n] = c;
                     range.hurt[n] = h;
+                    range.passed[n] = p;
                     if (!RealmAbilities.Halts(group, c, n)) frontier.Enqueue(n); // (a halt: no further this turn)
                     if (colonies.NicheFreeFor(n, group)) range.Destinations.Add(n); // (with no food there it goes hungry, Diets)
                 }

@@ -136,7 +136,7 @@ namespace NaturalHistory.Territory
                     var core = CoreOf(cell);
                     if (!centerNames.TryGetValue(cell, out var name))
                     {
-                        centerNames[cell] = name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", player.Name));
+                        centerNames[cell] = name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", Loc.T(player.Name)));
                         taken.Add(name);
                     }
                     centers.Add(new HabitatCenter(player, cell, Held(player, cell, core), name));
@@ -225,6 +225,7 @@ namespace NaturalHistory.Territory
                     // in a seabed start, a seafloor species, so it is there in the under view the game opens on
                     bool seabed = Core.GameOptions.StartsUnderSea(grid.DisplayedAge);
                     int Rank(SpeciesDefinition d) => (otherSpecies.Contains(d.id) ? 8 : 0) + (d.playable ? 0 : 4) +
+                                                     (WildBirths.FromLongAgo(d, grid.DisplayedAge) ? 6 : 0) + // the period's own animals over microbes of the Ediacaran
                                                      (EvolutionData.From(d.id).Any() ? 0 : 2) +
                                                      (seabed && Niches.LayerOf(Niches.Of(d, cell)) != MapLayer.Under ? 3 : 0); // over evolving further, so the first pick keeps the seabed view
                     int best = fits.Min(Rank);
@@ -265,7 +266,10 @@ namespace NaturalHistory.Territory
             var evolution = EvolutionManager.Instance;
             bool start = AtGameStart(player);
             var chosen = start ? StarterChoices.Valid(player.Starters, grid.DisplayedAge) : null;
-            var ids = chosen ?? (grid.DisplayedAge > GeologicalAge.Ediacaran && start ? KeyStarters(player, cells, rng) : Starters.ToList());
+            // (the founding protists only in the Ediacaran: they never die out, so a player re-founded
+            // in a later period would otherwise be given them again, and the wild births with them)
+            var ids = chosen ?? (grid.DisplayedAge > GeologicalAge.Ediacaran ? (start ? KeyStarters(player, cells, rng) : null) : Starters.ToList());
+            if (ids == null) return false;
             ColonyGroup first = null;
             foreach (var id in ids)
             {
@@ -374,7 +378,7 @@ namespace NaturalHistory.Territory
             var pool = StarterChoices.Options(grid.DisplayedAge, player.Faction?.id).Where(d => colonies.IsAliveNow(d) && Fits(d)).ToList();
             if (pool.Count < StarterChoices.Count)
                 pool = pool.Concat(GameDataLoader.Species
-                    .Where(d => d.playable && d.sizeCm >= 0.1f && Recent(d) && SpeciesColonies.CanTravel(d) && colonies.IsAliveNow(d) &&
+                    .Where(d => d.playable && d.sizeCm >= 0.1f && Recent(d) && SpeciesColonies.HasModel(d) && colonies.IsAliveNow(d) &&
                                 EvolutionData.From(d.id).Any())
                     .OrderByDescending(StarterChoices.Weight)
                     .Where(Fits)

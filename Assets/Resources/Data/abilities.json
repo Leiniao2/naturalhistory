@@ -4,7 +4,7 @@
   {
    "id": "venom",
    "name": "Venom",
-   "description": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP each turn for 2 turns.",
+   "description": "Its bite or sting injects venom: a group it hits and doesn't kill is poisoned, losing a fifth of its HP when the turn ends.",
    "unlockFunctions": [
     "venom_glands"
    ],
@@ -29,7 +29,7 @@
   {
    "id": "stinging_cells",
    "name": "Stinging cells",
-   "description": "Covered in stinging cells: its attacks poison the target (a fifth of its HP each turn for 2 turns), and whatever attacks it is stung back for a quarter of the damage it deals.",
+   "description": "Covered in stinging cells: its attacks poison the target (a fifth of its HP when the turn ends), and whatever attacks it is stung back for a quarter of the damage it deals.",
    "groups": [
     "Jellyfish",
     "Sea anemone",
@@ -48,7 +48,7 @@
   {
    "id": "poisonous",
    "name": "Poisonous",
-   "description": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP each turn for 2 turns. Its predators, used to it, eat it unharmed.",
+   "description": "Its body is poisonous: whatever attacks it is poisoned, losing a fifth of its HP when the turn ends. Its predators, used to it, eat it unharmed.",
    "unlockFunctions": [
     "toxic_skin"
    ],
@@ -596,7 +596,7 @@
   {
    "id": "disease",
    "name": "Spreads disease",
-   "description": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP each turn for 2 turns.",
+   "description": "Carries germs in its bite: a group it hits is infected, which works as poison: it loses a fifth of its HP when the turn ends.",
    "species": [
     "mosquito",
     "xenopsylla_cheopis",

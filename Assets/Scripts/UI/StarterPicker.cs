@@ -115,8 +115,6 @@ namespace NaturalHistory.UI
             var text = new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("setup-starter-text");
             text.Add(new Label(Loc.T(def.commonName)) { pickingMode = PickingMode.Ignore }.WithClass("setup-starter-name"));
             text.Add(new Label(Loc.T(def.group)) { pickingMode = PickingMode.Ignore }.WithClass("setup-starter-group"));
-            if (StarterChoices.FromRealm(def, faction))
-                text.Add(new Label(Loc.T("From your realm")) { pickingMode = PickingMode.Ignore }.WithClass("setup-starter-realm"));
             card.Add(text);
             card.tooltip = def.scientificName;
             return card;

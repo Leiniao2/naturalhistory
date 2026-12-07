@@ -283,9 +283,10 @@ namespace NaturalHistory.World
                 points.Add(new Vector3(offset.x, next.SurfaceHeight, offset.z) + Spot);
                 prev = next;
             }
-            // (it may stop where it finds no food: it goes hungry there, Diets)
-            float hurt = 0f; // ground it isn't made for costs HP on the way (TerrainStress); never its life
-            foreach (var next in path) hurt += TerrainStress.LossOf(this, next);
+            // (it may stop where it finds no food, or on ground it isn't made for: it loses HP there
+            // when the turn ends, Combat.BeginTurn)
+            // unsuited ground it only passes through costs less on the way (TerrainStress); never its life
+            float hurt = TerrainStress.PassLossAlong(this, path);
             if (hurt >= Hp) return false;
             SpendActions(path.Count); // an action per tile
             if (RealmAbilities.Halts(this, path)) Halt();
@@ -305,13 +306,10 @@ namespace NaturalHistory.World
         }
 
         // Slips away to a neighbouring tile at once, out of turn and for no action (Ink): the way a
-        // move goes, but nothing stops it but the ground itself. Ground it isn't made for still costs HP.
+        // move goes, but nothing stops it but the ground itself (unsuited ground costs HP as the turn ends).
         public bool FleeTo(HexCell target)
         {
             if (!CanMove || IsBusy || target == null || target == Cell || !CanEnter(target) || !AreNeighbors(Cell, target)) return false;
-            float hurt = TerrainStress.LossOf(this, target);
-            if (hurt >= Hp) return false;
-            if (hurt > 0f) Hp -= hurt;
             var offset = GridStep(Cell, target);
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight, new Vector3(offset.x, target.SurfaceHeight, offset.z) + Spot };
             tripFrom = Cell;

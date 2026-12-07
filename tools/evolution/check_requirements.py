@@ -1,9 +1,10 @@
 """
 Checks that every evolution link's required Functions and Behaviors (evolution.json) can be had by
 the species it starts from, following the game's rules: a species starts with the free root items
-its body plan allows (trait_rules.json tags), inherits everything from the species it evolved from
-plus the link's grants, and can acquire any item its body plan allows once the item's prerequisites
-are had; a prerequisite its body plan can never have doesn't hold it back (EvolutionData.Blocks).
+its body plan allows (trait_rules.json tags: one of an item's tags and none of its "!" ones),
+inherits what the species it evolved from had that its own body plan allows, plus the link's
+grants, and can acquire any item its body plan allows, or that one of its links requires, once
+the item's prerequisites are had; a prerequisite its body plan can never have doesn't hold it back (EvolutionData.Blocks).
 Periods and EP are left out. Run from the repository root:
 
     python3 tools/evolution/check_requirements.py
@@ -18,7 +19,13 @@ ft={r['item']:set(r['tags']) for r in rules['functions']}
 bt={r['item']:set(r['tags']) for r in rules['behaviors']}
 trees={'f':{n['id']:n for n in json.load(open(D+'morphology.json'))['nodes']},'b':{n['id']:n for n in json.load(open(D+'ethology.json'))['nodes']}}
 def tags(s): return gt.get(sp[s].get('group'),{'Animal'})
-def can(s,k,n): need=(ft if k=='f' else bt).get(n,{'Animal'}); return bool(need & tags(s))
+def plan(s,k,n):
+    need=(ft if k=='f' else bt).get(n,{'Animal'}); t=tags(s)
+    return bool({x for x in need if not x.startswith('!')} & t) and not any(x[1:] in t for x in need if x.startswith('!'))
+required={}
+for l in links:
+    for k,key in (('f','functions'),('b','behaviors')): required.setdefault((l['from'],k),set()).update(l.get(key,[]))
+def can(s,k,n): return plan(s,k,n) or n in required.get((s,k),set())  # EvolutionData.CanAcquire
 def closure(s,seed):
     r={'f':set(seed['f']),'b':set(seed['b'])}
     ch=True
@@ -39,7 +46,7 @@ def R(s,stack=()):
           'b':{n for n,d in trees['b'].items() if d['cost']<=0 and not d['prerequisites'] and can(s,'b',n)}}
     for l in preds.get(s,[]):
         p=R(l['from'],stack+(s,))
-        seed['f']|=p['f']|set(l.get('grantFunctions',[])); seed['b']|=p['b']|set(l.get('grantBehaviors',[]))
+        seed['f']|={n for n in p['f'] if can(s,'f',n)}|set(l.get('grantFunctions',[])); seed['b']|={n for n in p['b'] if can(s,'b',n)}|set(l.get('grantBehaviors',[]))
     reach[s]=closure(s,seed); return reach[s]
 bad=[]
 for l in links:

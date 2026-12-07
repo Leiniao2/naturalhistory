@@ -1093,10 +1093,6 @@
             "share": 0.4410000145435333
         },
         {
-            "model": "Models/Species/Dictyostelium",
-            "share": 0.8840000033378601
-        },
-        {
             "model": "Models/Species/Dicynodon",
             "share": 0.5109999775886536
         },
@@ -2995,10 +2991,6 @@
         {
             "model": "Models/Species/PhrynosomaCornutum",
             "share": 0.492000013589859
-        },
-        {
-            "model": "Models/Species/Physarum",
-            "share": 0.8840000033378601
         },
         {
             "model": "Models/Species/PhysornisFortis",
