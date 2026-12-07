@@ -603,13 +603,13 @@
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "tube_building"
    ],
    "grantFunctions": [
     "haemoglobin"
    ],
    "grantBehaviors": [
-    "reef_building"
+    "settling"
    ],
    "description": "Bilaterians have a front and a back, a left and a right side, and a gut."
   },
@@ -617,11 +617,11 @@
    "from": "spriggina_floundersi",
    "to": "andiva_ivantsovi",
    "functions": [
-    "compound_eyes",
-    "jointed_limbs"
+    "ganglia",
+    "nephridia"
    ],
    "behaviors": [
-    "tube_building"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -635,13 +635,13 @@
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "tube_building"
    ],
    "grantFunctions": [
     "haemoglobin"
    ],
    "grantBehaviors": [
-    "reef_building"
+    "settling"
    ],
    "description": "Bilaterians have a front and a back, a left and a right side, and a gut."
   },
@@ -653,7 +653,7 @@
     "ammonia_excretion"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "light_following"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -705,8 +705,8 @@
    "from": "spriggina_floundersi",
    "to": "vendia_sokolovi",
    "functions": [
-    "jointed_limbs",
-    "compound_eyes"
+    "compound_eyes",
+    "ganglia"
    ],
    "behaviors": [
     "tube_building"
@@ -720,7 +720,7 @@
    "to": "marywadea_ovata",
    "functions": [
     "compound_eyes",
-    "jointed_limbs"
+    "ganglia"
    ],
    "behaviors": [
     "tube_building"
@@ -734,7 +734,7 @@
    "to": "praecambridium_sigillum",
    "functions": [
     "exoskeleton",
-    "jointed_limbs"
+    "compound_eyes"
    ],
    "behaviors": [
     "rolling_up"
@@ -790,7 +790,7 @@
    "to": "attenborites_janeae",
    "functions": [
     "broadcast_spawning",
-    "filter_apparatus"
+    "ammonia_excretion"
    ],
    "behaviors": [
     "scavenging"
@@ -835,11 +835,11 @@
    "from": "auroralumina_attenboroughii",
    "to": "eoporpita_medusa",
    "functions": [
-    "colonial_living",
-    "budding"
+    "nerve_net",
+    "blind_gut"
    ],
    "behaviors": [
-    "reef_building"
+    "settling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1233,7 +1233,7 @@
     "filter_apparatus"
    ],
    "behaviors": [
-    "foraging"
+    "daily_rhythm"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1257,8 +1257,7 @@
    "from": "dickinsonia_costata",
    "to": "cothonion_sympomatum",
    "functions": [
-    "nerve_net",
-    "filter_apparatus"
+    "nerve_net"
    ],
    "behaviors": [
     "settling"
@@ -1291,7 +1290,7 @@
     "budding"
    ],
    "behaviors": [
-    "reef_building"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1361,7 +1360,7 @@
     "filter_apparatus"
    ],
    "behaviors": [
-    "scavenging"
+    "foraging"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1421,13 +1420,13 @@
     "haemoglobin"
    ],
    "behaviors": [
-    "reef_building"
+    "tube_building"
    ],
    "grantFunctions": [
     "ganglia"
    ],
    "grantBehaviors": [
-    "reef_building"
+    "tube_building"
    ],
    "description": "Protostomes form the mouth first in the embryo."
   },
@@ -1453,7 +1452,7 @@
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "tube_building"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1567,7 +1566,7 @@
     "notochord"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "hiding"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1577,8 +1576,8 @@
    "from": "hallucigenia",
    "to": "facivermis_yunnanicus",
    "functions": [
-    "jointed_limbs",
-    "compound_eyes"
+    "ganglia",
+    "exoskeleton"
    ],
    "behaviors": [
     "tube_building"
@@ -1695,7 +1694,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "rolling_up"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1709,14 +1708,12 @@
     "closed_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "active_predation"
    ],
    "grantFunctions": [
     "haemoglobin"
    ],
-   "grantBehaviors": [
-    "reef_building"
-   ],
+   "grantBehaviors": [],
    "description": "Protostomes form the mouth first in the embryo."
   },
   {
@@ -1727,7 +1724,7 @@
     "radula"
    ],
    "behaviors": [
-    "reef_building"
+    "settling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1755,7 +1752,7 @@
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "settling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1769,7 +1766,7 @@
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1817,7 +1814,7 @@
     "coelom"
    ],
    "behaviors": [
-    "burrow_systems"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1861,7 +1858,7 @@
     "jointed_limbs"
    ],
    "behaviors": [
-    "tube_building"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1889,7 +1886,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "rolling_up"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1903,7 +1900,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "rolling_up"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1917,7 +1914,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "rolling_up"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1931,7 +1928,7 @@
     "jointed_limbs"
    ],
    "behaviors": [
-    "rolling_up"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -1945,7 +1942,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "tube_building"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2252,8 +2249,8 @@
    "from": "ottoia_prolifica",
    "to": "palaeoscolex_piscatorum",
    "functions": [
-    "giant_axons",
-    "capillaries"
+    "haemoglobin",
+    "ganglia"
    ],
    "behaviors": [
     "rock_boring"
@@ -2333,8 +2330,8 @@
    "from": "haikouichthys",
    "to": "eriptychius_americanus",
    "functions": [
-    "lateral_line_organ",
-    "two_chambered_heart"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
     "schooling"
@@ -2379,7 +2376,7 @@
     "diffusion_waste"
    ],
    "behaviors": [
-    "rock_boring"
+    "settling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2431,8 +2428,8 @@
    "from": "eriptychius_americanus",
    "to": "porophoraspis_crenulata",
    "functions": [
-    "lateral_line_organ",
-    "two_chambered_heart"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
     "schooling"
@@ -2446,7 +2443,7 @@
    "to": "sacabambaspis_janvieri",
    "functions": [
     "lateral_line_organ",
-    "two_chambered_heart"
+    "dermal_armour"
    ],
    "behaviors": [
     "schooling"
@@ -2577,7 +2574,7 @@
     "haemoglobin"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2605,7 +2602,7 @@
     "diffusion_waste"
    ],
    "behaviors": [
-    "rock_boring"
+    "autotomy"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2661,7 +2658,7 @@
     "jointed_limbs"
    ],
    "behaviors": [
-    "tube_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2776,7 +2773,7 @@
     "three_hearts"
    ],
    "behaviors": [
-    "rock_boring"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2790,7 +2787,7 @@
     "three_hearts"
    ],
    "behaviors": [
-    "reef_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2804,7 +2801,7 @@
     "camera_eyes"
    ],
    "behaviors": [
-    "rock_boring"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2818,7 +2815,7 @@
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2846,7 +2843,7 @@
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2860,7 +2857,7 @@
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -2874,7 +2871,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "rolling_up"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3011,7 +3008,7 @@
     "giant_axons"
    ],
    "behaviors": [
-    "autotomy"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3025,7 +3022,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "tube_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3039,7 +3036,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "tube_building"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3053,7 +3050,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "autotomy"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3067,7 +3064,7 @@
     "giant_axons"
    ],
    "behaviors": [
-    "tube_building"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3081,7 +3078,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "autotomy"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3095,7 +3092,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "autotomy"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3155,7 +3152,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "rolling_up"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3169,7 +3166,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "rolling_up"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3183,7 +3180,7 @@
     "book_gills"
    ],
    "behaviors": [
-    "autotomy"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3197,13 +3194,13 @@
     "chromatophores"
    ],
    "behaviors": [
-    "rock_boring"
+    "schooling"
    ],
    "grantFunctions": [
     "antennal_glands"
    ],
    "grantBehaviors": [
-    "rock_boring"
+    "schooling"
    ],
    "description": "Crabs, lobsters and prawns."
   },
@@ -3215,13 +3212,13 @@
     "chromatophores"
    ],
    "behaviors": [
-    "rock_boring"
+    "schooling"
    ],
    "grantFunctions": [
     "antennal_glands"
    ],
    "grantBehaviors": [
-    "rock_boring"
+    "schooling"
    ],
    "description": "Crustaceans and insects."
   },
@@ -3307,10 +3304,10 @@
    "to": "tremataspis_mammillata",
    "functions": [
     "paired_fins",
-    "lateral_line_organ"
+    "dermal_armour"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3321,10 +3318,10 @@
    "to": "pharyngolepis_oblongus",
    "functions": [
     "lateral_line_organ",
-    "spiral_valve"
+    "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3335,7 +3332,7 @@
    "to": "goniophyllum_pyramidale",
    "functions": [
     "colonial_living",
-    "venom_glands"
+    "budding"
    ],
    "behaviors": [
     "reef_building"
@@ -3352,7 +3349,7 @@
     "pharyngeal_slits"
    ],
    "behaviors": [
-    "settling"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3366,7 +3363,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3380,7 +3377,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3390,11 +3387,11 @@
    "from": "tremataspis_mammillata",
    "to": "ateleaspis_tessellata",
    "functions": [
-    "lateral_line_organ",
-    "paired_fins"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3408,7 +3405,7 @@
     "nerve_net"
    ],
    "behaviors": [
-    "rock_boring"
+    "autotomy"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3418,11 +3415,11 @@
    "from": "tremataspis_mammillata",
    "to": "yongdongaspis_littoralis",
    "functions": [
-    "lateral_line_organ",
-    "paired_fins"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3433,10 +3430,10 @@
    "to": "birkenia_elegans",
    "functions": [
     "lateral_line_organ",
-    "paired_fins"
+    "dermal_armour"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3461,10 +3458,10 @@
    "to": "loganellia_scotica",
    "functions": [
     "lateral_line_organ",
-    "spiral_valve"
+    "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3488,11 +3485,11 @@
    "from": "yongdongaspis_littoralis",
    "to": "shuyu_zhejiangensis",
    "functions": [
-    "lateral_line_organ",
-    "spiral_valve"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3506,7 +3503,7 @@
     "nerve_net"
    ],
    "behaviors": [
-    "rock_boring"
+    "autotomy"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3537,7 +3534,9 @@
     "reef_building"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "overgrowth_fights"
+   ],
    "description": "Brachiopods and bryozoans filter with a crown of tentacles."
   },
   {
@@ -3548,7 +3547,7 @@
     "capillaries"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3558,11 +3557,11 @@
    "from": "tremataspis_mammillata",
    "to": "entelognathus_primordialis",
    "functions": [
-    "paired_fins",
-    "spiral_valve"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [
     "jaws"
@@ -3601,11 +3600,11 @@
    "from": "tremataspis_mammillata",
    "to": "xiushanosteus_mirabilis",
    "functions": [
-    "paired_fins",
-    "spiral_valve"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [
     "jaws"
@@ -3617,11 +3616,11 @@
    "from": "xiushanosteus_mirabilis",
    "to": "silurolepis_platydorsalis",
    "functions": [
-    "paired_fins",
-    "spiral_valve"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3676,10 +3675,10 @@
    "to": "fanjingshania_renovata",
    "functions": [
     "placoid_scales",
-    "paired_fins"
+    "dermal_armour"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [
     "placoid_scales"
@@ -3695,7 +3694,7 @@
     "acid_stomach"
    ],
    "behaviors": [
-    "reef_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3709,7 +3708,7 @@
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3720,10 +3719,10 @@
    "to": "shenacanthus_vermiformis",
    "functions": [
     "lateral_line_organ",
-    "paired_fins"
+    "dermal_armour"
    ],
    "behaviors": [
-    "schooling"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3737,7 +3736,7 @@
     "camera_eyes"
    ],
    "behaviors": [
-    "rock_boring"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3751,7 +3750,7 @@
     "radula"
    ],
    "behaviors": [
-    "reef_building"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3853,7 +3852,7 @@
     "spiracles"
    ],
    "behaviors": [
-    "tube_building"
+    "freezing"
    ],
    "grantFunctions": [
     "malpighian_tubules"
@@ -3939,7 +3938,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3953,7 +3952,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3967,7 +3966,7 @@
     "malpighian_tubules"
    ],
    "behaviors": [
-    "rolling_up"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3981,7 +3980,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -3995,7 +3994,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "claw_duels"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4165,7 +4164,7 @@
     "terrestrial_legs"
    ],
    "behaviors": [
-    "land_excursions"
+    "claw_duels"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4176,10 +4175,10 @@
    "to": "ceratiocaris_papilio",
    "functions": [
     "blood_clotting",
-    "terrestrial_legs"
+    "haemocyanin"
    ],
    "behaviors": [
-    "claw_duels"
+    "submission"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4193,7 +4192,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "submission"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4218,10 +4217,10 @@
    "to": "climatius_reticulatus",
    "functions": [
     "lateral_line_organ",
-    "spiral_valve"
+    "dermal_armour"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4272,7 +4271,7 @@
     "lateral_line_organ"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4286,7 +4285,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4297,7 +4296,7 @@
    "to": "heliophyllum_halli",
    "functions": [
     "colonial_living",
-    "venom_glands"
+    "budding"
    ],
    "behaviors": [
     "reef_building"
@@ -4337,11 +4336,11 @@
    "from": "turinia_pagei",
    "to": "cephalaspis_lyelli",
    "functions": [
-    "lateral_line_organ",
-    "paired_fins"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4355,7 +4354,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4393,11 +4392,11 @@
    "from": "xiushanosteus_mirabilis",
    "to": "dunkleosteus_terrelli",
    "functions": [
-    "paired_fins",
-    "electroreceptors"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4478,11 +4477,11 @@
    "from": "dunkleosteus_terrelli",
    "to": "titanichthys_agassizi",
    "functions": [
-    "paired_fins",
-    "electroreceptors"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "schooling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4492,11 +4491,11 @@
    "from": "dunkleosteus_terrelli",
    "to": "mcnamaraspis_kaprios",
    "functions": [
-    "paired_fins",
-    "electroreceptors"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4510,7 +4509,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4534,8 +4533,8 @@
    "from": "dunkleosteus_terrelli",
    "to": "groenlandaspis_antarcticus",
    "functions": [
-    "electroreceptors",
-    "paired_fins"
+    "dermal_armour",
+    "electroreceptors"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -4578,8 +4577,8 @@
    "from": "cladoselache_fyleri",
    "to": "cheiracanthus_murchisoni",
    "functions": [
-    "paired_fins",
-    "electroreceptors"
+    "dermal_armour",
+    "paired_fins"
    ],
    "behaviors": [
     "schooling"
@@ -4596,7 +4595,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4610,7 +4609,7 @@
     "camera_eyes"
    ],
    "behaviors": [
-    "reef_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4679,7 +4678,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4690,10 +4689,10 @@
    "to": "onychodus_jandemarrai",
    "functions": [
     "chromatophores",
-    "digits"
+    "bone_marrow"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4721,7 +4720,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "claw_duels"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4735,7 +4734,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "ritualised_fighting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4749,7 +4748,7 @@
     "digits"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4760,10 +4759,10 @@
    "to": "gogonasus_andrewsae",
    "functions": [
     "lateral_line_organ",
-    "digits"
+    "lobe_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4777,7 +4776,7 @@
     "digits"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4787,8 +4786,8 @@
    "from": "cheirolepis_trailli",
    "to": "mimipiscis_toombsi",
    "functions": [
-    "throat_pumping",
-    "swim_bladder"
+    "swim_bladder",
+    "spiral_valve"
    ],
    "behaviors": [
     "schooling"
@@ -4816,7 +4815,7 @@
    "to": "palaeoisopus_problematicus",
    "functions": [
     "blood_clotting",
-    "terrestrial_legs"
+    "book_gills"
    ],
    "behaviors": [
     "claw_duels"
@@ -4833,7 +4832,7 @@
     "spiracles"
    ],
    "behaviors": [
-    "autotomy"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4860,10 +4859,10 @@
    "to": "tungsenia_paradoxa",
    "functions": [
     "lateral_line_organ",
-    "digits"
+    "lobe_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4901,10 +4900,10 @@
    "to": "holoptychius_nobilissimus",
    "functions": [
     "lateral_line_organ",
-    "digits"
+    "dermal_armour"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4948,7 +4947,7 @@
     "waterproof_cuticle"
    ],
    "behaviors": [
-    "land_excursions"
+    "submission"
    ],
    "grantFunctions": [
     "tracheae"
@@ -4960,11 +4959,11 @@
    "from": "holoptychius_nobilissimus",
    "to": "griphognathus_whitei",
    "functions": [
-    "digits",
+    "dermal_armour",
     "lobe_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4978,7 +4977,7 @@
     "camera_eyes"
    ],
    "behaviors": [
-    "rock_boring"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5052,7 +5051,7 @@
     "acid_stomach"
    ],
    "behaviors": [
-    "rock_boring"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5124,7 +5123,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "tube_building"
+    "submission"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5270,10 +5269,10 @@
    "to": "essexella_asherae",
    "functions": [
     "venom_glands",
-    "colonial_living"
+    "nerve_net"
    ],
    "behaviors": [
-    "reef_building"
+    "settling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5343,9 +5342,11 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "rolling_up"
+    "ritualised_fighting"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "tracheae"
+   ],
    "grantBehaviors": [],
    "description": "Panarthropods walk on paired legs."
   },
@@ -5413,7 +5414,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5456,7 +5457,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5494,8 +5495,8 @@
    "from": "bransonella_tridentata",
    "to": "orthacanthus_compressus",
    "functions": [
-    "lateral_line_organ",
-    "electroreceptors"
+    "dermal_armour",
+    "lateral_line_organ"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -5512,7 +5513,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "schooling"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5568,7 +5569,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5578,11 +5579,11 @@
    "from": "cheirolepis_trailli",
    "to": "elonichthys_peltigerus",
    "functions": [
-    "throat_pumping",
-    "swim_bladder"
+    "dermal_armour",
+    "throat_pumping"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5640,7 +5641,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "silk_traps"
+    "claw_duels"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5668,7 +5669,7 @@
     "camera_eyes"
    ],
    "behaviors": [
-    "rock_boring"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5738,7 +5739,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "silk_traps"
+    "claw_duels"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5752,7 +5753,7 @@
     "acid_stomach"
    ],
    "behaviors": [
-    "reef_building"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5808,7 +5809,7 @@
     "juvenile_hormone"
    ],
    "behaviors": [
-    "stridulation"
+    "submission"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5863,10 +5864,10 @@
    "to": "megalocephalus_pachycephalus",
    "functions": [
     "chromatophores",
-    "electroreceptors"
+    "dermal_armour"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6022,7 +6023,7 @@
     "weight_bearing_girdles"
    ],
    "behaviors": [
-    "land_excursions"
+    "hiding"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6060,13 +6061,15 @@
    "from": "eogyrinus_attheyi",
    "to": "desmatodon_hesperis",
    "functions": [
-    "digits",
-    "bone_marrow"
+    "rib_breathing",
+    "amniotic_egg"
    ],
    "behaviors": [
     "plant_feeding"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "rib_breathing"
+   ],
    "grantBehaviors": [],
    "description": "The line of tetrapods leading to amniotes."
   },
@@ -6117,7 +6120,7 @@
    "to": "dendrerpeton_acadianum",
    "functions": [
     "chromatophores",
-    "electroreceptors"
+    "throat_pumping"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -6130,8 +6133,8 @@
    "from": "dendrerpeton_acadianum",
    "to": "cochleosaurus_bohemicus",
    "functions": [
-    "throat_pumping",
-    "electroreceptors"
+    "dermal_armour",
+    "throat_pumping"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -6192,7 +6195,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "autotomy"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6234,7 +6237,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "autotomy"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6295,7 +6298,7 @@
    "to": "waagenophyllum_indicum",
    "functions": [
     "budding",
-    "venom_glands"
+    "colonial_living"
    ],
    "behaviors": [
     "reef_building"
@@ -6406,7 +6409,7 @@
    "from": "elonichthys_peltigerus",
    "to": "palaeoniscum_freieslebeni",
    "functions": [
-    "throat_pumping",
+    "dermal_armour",
     "swim_bladder"
    ],
    "behaviors": [
@@ -6438,7 +6441,7 @@
     "camera_eyes"
    ],
    "behaviors": [
-    "stalking"
+    "playing_dead"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6448,8 +6451,8 @@
    "from": "sagenodus_inaequalis",
    "to": "gnathorhiza_serrata",
    "functions": [
-    "digits",
-    "lobe_fins"
+    "aestivation",
+    "digits"
    ],
    "behaviors": [
     "eyespot_display"
@@ -6466,7 +6469,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "ballooning"
+    "claw_duels"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6522,7 +6525,7 @@
     "weight_bearing_girdles"
    ],
    "behaviors": [
-    "land_excursions"
+    "active_predation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [
@@ -6548,13 +6551,15 @@
    "from": "seymouria_baylorensis",
    "to": "diadectes_sideropelicus",
    "functions": [
-    "digits",
-    "aestivation"
+    "hindgut_fermentation",
+    "digits"
    ],
    "behaviors": [
     "plant_feeding"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "hindgut_fermentation"
+   ],
    "grantBehaviors": [],
    "description": "The line of tetrapods leading to amniotes."
   },
@@ -6562,13 +6567,15 @@
    "from": "dunbaria_fasciipennis",
    "to": "tshekardocoleus_magnus",
    "functions": [
-    "jointed_limbs",
-    "exoskeleton"
+    "complete_metamorphosis",
+    "jointed_limbs"
    ],
    "behaviors": [
     "eyespot_display"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "complete_metamorphosis"
+   ],
    "grantBehaviors": [],
    "description": "Neopterans can fold their wings."
   },
@@ -6604,7 +6611,7 @@
    "from": "eryops_megacephalus",
    "to": "cacops_aspidephorus",
    "functions": [
-    "electroreceptors",
+    "dermal_armour",
     "throat_pumping"
    ],
    "behaviors": [
@@ -6632,8 +6639,8 @@
    "from": "eryops_megacephalus",
    "to": "platyhystrix_rugosus",
    "functions": [
-    "throat_pumping",
-    "electroreceptors"
+    "aestivation",
+    "dermal_armour"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -6730,8 +6737,8 @@
    "from": "scutosaurus_karpinskii",
    "to": "elginia_mirabilis",
    "functions": [
-    "uric_acid",
-    "temperature_sex"
+    "dermal_armour",
+    "uric_acid"
    ],
    "behaviors": [
     "moulting_behaviour"
@@ -6744,11 +6751,11 @@
    "from": "scutosaurus_karpinskii",
    "to": "bunostegos_akokanensis",
    "functions": [
-    "uric_acid",
-    "three_chambered_heart"
+    "dermal_armour",
+    "uric_acid"
    ],
    "behaviors": [
-    "autotomy"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6804,7 +6811,7 @@
     "diaphragm"
    ],
    "behaviors": [
-    "burrow_systems"
+    "plant_feeding"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6889,7 +6896,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "autotomy"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7081,7 +7088,7 @@
     "diaphragm"
    ],
    "behaviors": [
-    "schooling"
+    "plant_feeding"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7137,7 +7144,7 @@
     "diaphragm"
    ],
    "behaviors": [
-    "schooling"
+    "hiding"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7151,7 +7158,7 @@
     "diaphragm"
    ],
    "behaviors": [
-    "schooling"
+    "plant_feeding"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7179,7 +7186,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "autotomy"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7236,7 +7243,7 @@
    "to": "retiophyllia_frechi",
    "functions": [
     "budding",
-    "venom_glands"
+    "colonial_living"
    ],
    "behaviors": [
     "reef_building"
@@ -7278,7 +7285,7 @@
    "to": "thoracopterus_magnificus",
    "functions": [
     "swim_bladder",
-    "throat_pumping"
+    "paired_fins"
    ],
    "behaviors": [
     "eyespot_display"
@@ -7323,7 +7330,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "ballooning"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7337,7 +7344,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "stalking"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7347,8 +7354,8 @@
    "from": "gnathorhiza_serrata",
    "to": "ceratodus_sturii",
    "functions": [
-    "digits",
-    "lobe_fins"
+    "dermal_armour",
+    "aestivation"
    ],
    "behaviors": [
     "eyespot_display"
@@ -7365,7 +7372,7 @@
     "insect_wings"
    ],
    "behaviors": [
-    "eyespot_display"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7404,7 +7411,7 @@
    "to": "gerrothorax_pulcherrimus",
    "functions": [
     "chromatophores",
-    "lateral_line_organ"
+    "dermal_armour"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -7421,7 +7428,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "eyespot_display"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7451,7 +7458,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7489,8 +7496,8 @@
    "from": "procynosuchus_delaharpeae",
    "to": "cynognathus_crateronotus",
    "functions": [
-    "upright_stance",
-    "turbinates"
+    "fur_and_glands",
+    "upright_stance"
    ],
    "behaviors": [
     "active_predation"
@@ -7563,7 +7570,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "active_predation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7591,7 +7598,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7605,7 +7612,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7616,7 +7623,7 @@
    "to": "trucidocynodon_riograndensis",
    "functions": [
     "endothermy_node",
-    "turbinates"
+    "fur_and_glands"
    ],
    "behaviors": [
     "active_predation"
@@ -7633,7 +7640,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7647,10 +7654,12 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "courtship_dance"
+    "land_excursions"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "land_excursions"
+   ],
    "description": "Ichthyosaurs became dolphin-shaped reptiles of the open sea."
   },
   {
@@ -7672,7 +7681,7 @@
    "to": "massetognathus_pascuali",
    "functions": [
     "endothermy_node",
-    "upright_stance"
+    "fur_and_glands"
    ],
    "behaviors": [
     "plant_feeding"
@@ -7721,7 +7730,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7772,8 +7781,7 @@
    "from": "placodus_gigas",
    "to": "henodus_chelyops",
    "functions": [
-    "osteoderms",
-    "filter_apparatus"
+    "osteoderms"
    ],
    "behaviors": [
     "foraging"
@@ -7788,7 +7796,6 @@
    "from": "placodus_gigas",
    "to": "atopodentatus_unicus",
    "functions": [
-    "filter_apparatus",
     "salt_glands"
    ],
    "behaviors": [
@@ -7806,7 +7813,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7816,11 +7823,11 @@
    "from": "placodus_gigas",
    "to": "cyamodus_hildegardis",
    "functions": [
-    "uric_acid",
-    "salt_glands"
+    "dermal_armour",
+    "uric_acid"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7830,11 +7837,11 @@
    "from": "proganochelys_quenstedti",
    "to": "odontochelys_semitestacea",
    "functions": [
-    "uric_acid",
-    "salt_glands"
+    "dermal_armour",
+    "aestivation"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7848,7 +7855,7 @@
     "salt_glands"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7862,7 +7869,7 @@
     "salt_glands"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7876,7 +7883,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7890,7 +7897,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7904,7 +7911,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7961,10 +7968,10 @@
    "to": "icarosaurus_siefkeri",
    "functions": [
     "uric_acid",
-    "salt_glands"
+    "three_chambered_heart"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7978,7 +7985,7 @@
     "temperature_sex"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7988,16 +7995,18 @@
    "from": "longisquama_insignis",
    "to": "smilosuchus_gregorii",
    "functions": [
-    "upright_stance",
-    "air_sacs"
-   ],
-   "behaviors": [
-    "courtship_dance"
-   ],
-   "grantFunctions": [
+    "dermal_armour",
     "upright_stance"
    ],
-   "grantBehaviors": [],
+   "behaviors": [
+    "mud_wallowing"
+   ],
+   "grantFunctions": [
+    "dermal_armour"
+   ],
+   "grantBehaviors": [
+    "mud_wallowing"
+   ],
    "description": "Archosauriforms have teeth set in sockets."
   },
   {
@@ -8036,13 +8045,15 @@
    "from": "effigia_okeeffeae",
    "to": "typothorax_coccinarum",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "osteoderms"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "dermal_armour"
+   ],
    "grantBehaviors": [],
    "description": "Pseudosuchians, the crocodile line of archosaurs."
   },
@@ -8050,8 +8061,7 @@
    "from": "effigia_okeeffeae",
    "to": "lagerpeton_chanarensis",
    "functions": [
-    "upright_stance",
-    "hollow_bones"
+    "upright_stance"
    ],
    "behaviors": [
     "pursuit_hunting"
@@ -8093,10 +8103,10 @@
    "to": "smok_wawelski",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "secondary_palate"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8107,10 +8117,10 @@
    "to": "lotosaurus_adentus",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "secondary_palate"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8165,11 +8175,11 @@
    "from": "eudimorphodon_ranzii",
    "to": "austriadactylus_cristatus",
    "functions": [
-    "endothermy_node",
-    "upright_stance"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8179,14 +8189,18 @@
    "from": "postosuchus_kirkpatricki",
    "to": "terrestrisuchus_gracilis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "osteoderms",
+    "dermal_armour"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantFunctions": [
+    "osteoderms"
+   ],
+   "grantBehaviors": [
+    "mud_wallowing"
+   ],
    "description": "Crocodylomorphs."
   },
   {
@@ -8194,16 +8208,16 @@
    "to": "silesaurus_opolensis",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "secondary_palate"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [
     "temperature_sex"
    ],
    "grantBehaviors": [
-    "moulting_behaviour"
+    "mud_wallowing"
    ],
    "description": "Ornithischians were plant-eaters with a beak."
   },
@@ -8247,7 +8261,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "courtship_dance"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8257,11 +8271,11 @@
    "from": "plateosaurus_engelhardti",
    "to": "riojasaurus_incertus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8312,7 +8326,7 @@
     "diffusion_waste"
    ],
    "behaviors": [
-    "rock_boring"
+    "autotomy"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8340,7 +8354,7 @@
     "paired_fins"
    ],
    "behaviors": [
-    "eyespot_display"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8350,8 +8364,8 @@
    "from": "helicoprion_bessonovi",
    "to": "ischyodus_egertoni",
    "functions": [
-    "electroreceptors",
-    "paired_fins"
+    "dermal_armour",
+    "electroreceptors"
    ],
    "behaviors": [
     "eyespot_display"
@@ -8364,7 +8378,7 @@
    "from": "saurichthys_curionii",
    "to": "dapedium_politum",
    "functions": [
-    "throat_pumping",
+    "dermal_armour",
     "swim_bladder"
    ],
    "behaviors": [
@@ -8378,8 +8392,8 @@
    "from": "dapedium_politum",
    "to": "aspidorhynchus_acutirostris",
    "functions": [
-    "throat_pumping",
-    "swim_bladder"
+    "swim_bladder",
+    "spiral_valve"
    ],
    "behaviors": [
     "eyespot_display"
@@ -8392,8 +8406,8 @@
    "from": "whiteia_woodwardi",
    "to": "undina_penicillata",
    "functions": [
-    "digits",
-    "paired_fins"
+    "paired_fins",
+    "electroreceptors"
    ],
    "behaviors": [
     "eyespot_display"
@@ -8410,7 +8424,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "stalking"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8452,7 +8466,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "ballooning"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8463,10 +8477,10 @@
    "to": "aeger_tipularius",
    "functions": [
     "blood_clotting",
-    "terrestrial_legs"
+    "juvenile_hormone"
    ],
    "behaviors": [
-    "claw_duels"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8480,7 +8494,7 @@
     "beak"
    ],
    "behaviors": [
-    "stalking"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8505,10 +8519,10 @@
    "to": "lepidotes_gigas",
    "functions": [
     "lateral_line_organ",
-    "throat_pumping"
+    "dermal_armour"
    ],
    "behaviors": [
-    "eyespot_display"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8532,13 +8546,15 @@
    "from": "hybodus_hauffianus",
    "to": "spathobatis_bugesiacus",
    "functions": [
-    "chromatophores",
-    "electroreceptors"
+    "tail_weapons",
+    "chromatophores"
    ],
    "behaviors": [
-    "eyespot_display"
+    "pack_hunting"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "tail_weapons"
+   ],
    "grantBehaviors": [],
    "description": "Modern sharks and rays."
   },
@@ -8550,7 +8566,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "stridulation"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8608,7 +8624,7 @@
     "insect_wings"
    ],
    "behaviors": [
-    "eyespot_display"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8661,10 +8677,10 @@
    "to": "temnodontosaurus_platyodon",
    "functions": [
     "uric_acid",
-    "gastroliths"
+    "temperature_sex"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8689,10 +8705,10 @@
    "to": "ichthyosaurus_communis",
    "functions": [
     "uric_acid",
-    "gastroliths"
+    "three_chambered_heart"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8716,11 +8732,11 @@
    "from": "proganochelys_quenstedti",
    "to": "kayentachelys_aprix",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "dermal_armour",
+    "beak"
    ],
    "behaviors": [
-    "courtship_dance"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8748,7 +8764,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8816,10 +8832,10 @@
    "to": "pliosaurus_funkei",
    "functions": [
     "uric_acid",
-    "gastroliths"
+    "three_chambered_heart"
    ],
    "behaviors": [
-    "courtship_dance"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8885,11 +8901,11 @@
    "from": "terrestrisuchus_gracilis",
    "to": "metriorhynchus_superciliosus",
    "functions": [
-    "gastroliths",
-    "upright_stance"
+    "secondary_palate",
+    "endothermy_node"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8914,10 +8930,10 @@
    "to": "machimosaurus_hugii",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "secondary_palate"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8927,8 +8943,8 @@
    "from": "rhamphorhynchus_muensteri",
    "to": "darwinopterus_modularis",
    "functions": [
-    "beak",
-    "upright_stance"
+    "air_sacs",
+    "beak"
    ],
    "behaviors": [
     "roosting"
@@ -8941,8 +8957,8 @@
    "from": "rhamphorhynchus_muensteri",
    "to": "anurognathus_ammoni",
    "functions": [
-    "beak",
-    "upright_stance"
+    "air_sacs",
+    "beak"
    ],
    "behaviors": [
     "roosting"
@@ -8955,14 +8971,18 @@
    "from": "metriorhynchus_superciliosus",
    "to": "protosuchus_richardsoni",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "aestivation"
    ],
    "behaviors": [
-    "courtship_dance"
+    "pack_hunting"
    ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantFunctions": [
+    "dermal_armour"
+   ],
+   "grantBehaviors": [
+    "pack_hunting"
+   ],
    "description": "Crocodylomorphs."
   },
   {
@@ -8984,7 +9004,7 @@
    "to": "lesothosaurus_diagnosticus",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "beak"
    ],
    "behaviors": [
     "mud_wallowing"
@@ -8998,10 +9018,10 @@
    "to": "heterodontosaurus_tucki",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "beak"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9041,11 +9061,11 @@
    "from": "coelophysis_bauri",
    "to": "torvosaurus_tanneri",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "air_sacs"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9055,11 +9075,11 @@
    "from": "torvosaurus_tanneri",
    "to": "megalosaurus_bucklandii",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "air_sacs"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9069,11 +9089,11 @@
    "from": "torvosaurus_tanneri",
    "to": "limusaurus_inextricabilis",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9083,11 +9103,11 @@
    "from": "plateosaurus_engelhardti",
    "to": "massospondylus_carinatus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9097,11 +9117,11 @@
    "from": "torvosaurus_tanneri",
    "to": "dilophosaurus_wetherilli",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9139,8 +9159,8 @@
    "from": "massospondylus_carinatus",
    "to": "mamenchisaurus_hochuanensis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
     "mud_wallowing"
@@ -9153,11 +9173,11 @@
    "from": "stegosaurus_stenops",
    "to": "gigantspinosaurus_sichuanensis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9167,11 +9187,11 @@
    "from": "scelidosaurus_harrisonii",
    "to": "gargoyleosaurus_parkpinorum",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9181,11 +9201,11 @@
    "from": "mamenchisaurus_hochuanensis",
    "to": "supersaurus_vivianae",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9195,11 +9215,11 @@
    "from": "mamenchisaurus_hochuanensis",
    "to": "shunosaurus_lii",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9210,7 +9230,7 @@
    "to": "dryosaurus_altus",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "beak"
    ],
    "behaviors": [
     "mud_wallowing"
@@ -9223,11 +9243,11 @@
    "from": "mamenchisaurus_hochuanensis",
    "to": "camarasaurus_supremus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "courtship_dance"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9238,7 +9258,7 @@
    "to": "camptosaurus_dispar",
    "functions": [
     "upright_stance",
-    "air_sacs"
+    "beak"
    ],
    "behaviors": [
     "mud_wallowing"
@@ -9280,8 +9300,7 @@
    "from": "dilophosaurus_wetherilli",
    "to": "ceratosaurus_nasicornis",
    "functions": [
-    "teeth",
-    "osteoderms"
+    "teeth"
    ],
    "behaviors": [
     "ambush_hunting"
@@ -9442,10 +9461,10 @@
    "to": "enchodus_petrosus",
    "functions": [
     "electric_organs",
-    "throat_pumping"
+    "swim_bladder"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9456,10 +9475,10 @@
    "to": "mawsonia_gigas",
    "functions": [
     "lateral_line_organ",
-    "digits"
+    "dermal_armour"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9500,7 +9519,7 @@
     "beak"
    ],
    "behaviors": [
-    "stalking"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9514,7 +9533,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "stalking"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9572,7 +9591,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9616,7 +9635,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "claw_duels"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9660,10 +9679,12 @@
     "uric_acid"
    ],
    "behaviors": [
-    "eyespot_display"
+    "paper_nests"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "paper_nests"
+   ],
    "description": "Stinging Hymenoptera: wasps, bees and ants."
   },
   {
@@ -9671,12 +9692,14 @@
    "to": "beelzebufo_ampinga",
    "functions": [
     "chromatophores",
-    "electroreceptors"
+    "dermal_armour"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "pair_bonds"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "horns"
+   ],
    "grantBehaviors": [],
    "description": "Frogs and toads leap on long hind legs."
   },
@@ -9688,7 +9711,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "half_brain_sleep"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9726,15 +9749,13 @@
    "from": "xianglong_zhaoi",
    "to": "mosasaurus_hoffmannii",
    "functions": [
-    "gastroliths",
-    "uric_acid"
+    "uric_acid",
+    "temperature_sex"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
-   "grantFunctions": [
-    "gastroliths"
-   ],
+   "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Squamates with venom glands: snakes, monitors and mosasaurs."
   },
@@ -9770,11 +9791,11 @@
    "from": "kayentachelys_aprix",
    "to": "archelon_ischyros",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "dermal_armour",
+    "beak"
    ],
    "behaviors": [
-    "half_brain_sleep"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9799,10 +9820,10 @@
    "to": "prognathodon_saturator",
    "functions": [
     "uric_acid",
-    "gastroliths"
+    "salt_glands"
    ],
    "behaviors": [
-    "head_butting"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9812,14 +9833,16 @@
    "from": "archelon_ischyros",
    "to": "protostega_gigas",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "dermal_armour",
+    "beak"
    ],
    "behaviors": [
-    "half_brain_sleep"
+    "land_excursions"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "land_excursions"
+   ],
    "description": "Cryptodires pull their head straight back into the shell."
   },
   {
@@ -9827,10 +9850,10 @@
    "to": "dolichorhynchops_osborni",
    "functions": [
     "uric_acid",
-    "gastroliths"
+    "temperature_sex"
    ],
    "behaviors": [
-    "head_butting"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9844,7 +9867,7 @@
     "venom_glands"
    ],
    "behaviors": [
-    "burrowing_escape"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [
@@ -9860,7 +9883,7 @@
     "chromatophores"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9888,7 +9911,7 @@
     "pouch"
    ],
    "behaviors": [
-    "head_butting"
+    "alarm_calls"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9902,7 +9925,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "head_butting"
+    "mobbing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9916,7 +9939,7 @@
     "turbinates"
    ],
    "behaviors": [
-    "head_butting"
+    "dreaming_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9926,11 +9949,11 @@
    "from": "rhamphorhynchus_muensteri",
    "to": "hatzegopteryx_thambema",
    "functions": [
-    "beak",
-    "upright_stance"
+    "air_sacs",
+    "beak"
    ],
    "behaviors": [
-    "roosting"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9940,11 +9963,11 @@
    "from": "hatzegopteryx_thambema",
    "to": "pterodaustro_guinazui",
    "functions": [
-    "beak",
-    "upright_stance"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "roosting"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10010,11 +10033,11 @@
    "from": "sarcosuchus_imperator",
    "to": "kaprosuchus_saharicus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
-    "half_brain_sleep"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10024,8 +10047,8 @@
    "from": "sarcosuchus_imperator",
    "to": "simosuchus_clarki",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
     "half_brain_sleep"
@@ -10054,11 +10077,11 @@
    "from": "torvosaurus_tanneri",
    "to": "tarbosaurus_bataar",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "air_sacs"
    ],
    "behaviors": [
-    "distraction_display"
+    "alarm_calls"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10068,8 +10091,8 @@
    "from": "tarbosaurus_bataar",
    "to": "utahraptor_ostrommaysi",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
     "incubation"
@@ -10082,8 +10105,8 @@
    "from": "tarbosaurus_bataar",
    "to": "baryonyx_walkeri",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
     "incubation"
@@ -10096,11 +10119,11 @@
    "from": "tarbosaurus_bataar",
    "to": "majungasaurus_crenatissimus",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "head_butting"
+    "alarm_calls"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10110,11 +10133,11 @@
    "from": "tarbosaurus_bataar",
    "to": "gallimimus_bullatus",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "head_butting"
+    "leks"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10124,11 +10147,11 @@
    "from": "tarbosaurus_bataar",
    "to": "halszkaraptor_escuilliei",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "head_butting"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10138,11 +10161,11 @@
    "from": "tarbosaurus_bataar",
    "to": "yutyrannus_huali",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "head_butting"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10152,11 +10175,11 @@
    "from": "tarbosaurus_bataar",
    "to": "mononykus_olecranus",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "air_sacs"
    ],
    "behaviors": [
-    "incubation"
+    "alarm_calls"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10166,11 +10189,11 @@
    "from": "tarbosaurus_bataar",
    "to": "deinocheirus_mirificus",
    "functions": [
-    "feathered_wings",
-    "upright_stance"
+    "upright_stance",
+    "large_brain"
    ],
    "behaviors": [
-    "head_butting"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10180,11 +10203,11 @@
    "from": "gargoyleosaurus_parkpinorum",
    "to": "ankylosaurus_magniventris",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
-    "head_butting"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10194,11 +10217,11 @@
    "from": "dryosaurus_altus",
    "to": "iguanodon_bernissartensis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dental_batteries",
+    "upright_stance"
    ],
    "behaviors": [
-    "incubation"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10238,11 +10261,11 @@
    "from": "ankylosaurus_magniventris",
    "to": "euoplocephalus_tutus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
-    "head_butting"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10253,10 +10276,10 @@
    "to": "borealopelta_markmitchelli",
    "functions": [
     "chromatophores",
-    "upright_stance"
+    "dermal_armour"
    ],
    "behaviors": [
-    "head_butting"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10266,11 +10289,11 @@
    "from": "mamenchisaurus_hochuanensis",
    "to": "patagotitan_mayorum",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "incubation"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10280,25 +10303,27 @@
    "from": "patagotitan_mayorum",
    "to": "saltasaurus_loricatus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "incubation"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "colonial_nesting"
+   ],
    "description": "Sauropods were the largest land animals ever."
   },
   {
    "from": "iguanodon_bernissartensis",
    "to": "shantungosaurus_giganteus",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dental_batteries",
+    "upright_stance"
    ],
    "behaviors": [
-    "incubation"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10308,11 +10333,11 @@
    "from": "iguanodon_bernissartensis",
    "to": "leaellynasaura_amicagraphica",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dental_batteries",
+    "upright_stance"
    ],
    "behaviors": [
-    "incubation"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10322,11 +10347,11 @@
    "from": "iguanodon_bernissartensis",
    "to": "oryctodromeus_cubicularis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dental_batteries",
+    "upright_stance"
    ],
    "behaviors": [
-    "incubation"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10336,11 +10361,11 @@
    "from": "iguanodon_bernissartensis",
    "to": "maiasaura_peeblesorum",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dental_batteries",
+    "upright_stance"
    ],
    "behaviors": [
-    "head_butting"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10350,11 +10375,11 @@
    "from": "patagotitan_mayorum",
    "to": "nigersaurus_taqueti",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "air_sacs",
+    "hollow_bones"
    ],
    "behaviors": [
-    "head_butting"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10420,11 +10445,11 @@
    "from": "triceratops_horridus",
    "to": "styracosaurus_albertensis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dental_batteries",
+    "upright_stance"
    ],
    "behaviors": [
-    "head_butting"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10434,7 +10459,6 @@
    "from": "ceratosaurus_nasicornis",
    "to": "carnotaurus_sastrei",
    "functions": [
-    "horns",
     "teeth"
    ],
    "behaviors": [
@@ -10448,8 +10472,7 @@
    "from": "allosaurus_fragilis",
    "to": "spinosaurus_aegyptiacus",
    "functions": [
-    "secondary_palate",
-    "salt_glands"
+    "secondary_palate"
    ],
    "behaviors": [
     "ambush_hunting"
@@ -10603,7 +10626,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "distraction_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10649,7 +10672,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "distraction_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10750,7 +10773,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10764,7 +10787,7 @@
     "beak"
    ],
    "behaviors": [
-    "stalking"
+    "magnetic_navigation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10778,7 +10801,7 @@
     "electric_organs"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10788,7 +10811,6 @@
    "from": "cretoxyrhina_mantelli",
    "to": "palaeorhincodon_wardi",
    "functions": [
-    "filter_apparatus",
     "tooth_replacement"
    ],
    "behaviors": [
@@ -10806,7 +10828,7 @@
     "electroreceptors"
    ],
    "behaviors": [
-    "bubble_nests"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10846,11 +10868,11 @@
    "from": "lepidotes_gigas",
    "to": "atractosteus_simplex",
    "functions": [
-    "chromatophores",
-    "electric_organs"
+    "aestivation",
+    "chromatophores"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10864,7 +10886,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "mass_dispersal"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10892,7 +10914,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "eyespot_display"
+    "superorganism"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10906,7 +10928,7 @@
     "insect_wings"
    ],
    "behaviors": [
-    "nesting"
+    "leks"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10917,7 +10939,7 @@
    "to": "chelotriton_paradoxus",
    "functions": [
     "toxic_skin",
-    "chromatophores"
+    "dermal_armour"
    ],
    "behaviors": [
     "bubble_nests"
@@ -10945,10 +10967,10 @@
    "to": "saniwa_ensidens",
    "functions": [
     "uric_acid",
-    "salt_glands"
+    "three_chambered_heart"
    ],
    "behaviors": [
-    "head_butting"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10958,8 +10980,8 @@
    "from": "kayentachelys_aprix",
    "to": "carbonemys_cofrinii",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "aestivation",
+    "dermal_armour"
    ],
    "behaviors": [
     "incubation"
@@ -11004,7 +11026,7 @@
     "chromatophores"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11014,14 +11036,18 @@
    "from": "zalambdalestes_lechei",
    "to": "leptictidium_nasutum",
    "functions": [
-    "germinal_centres",
-    "upright_stance"
+    "quills",
+    "venom_glands"
    ],
    "behaviors": [
-    "infanticide"
+    "winter_dens"
    ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantFunctions": [
+    "quills"
+   ],
+   "grantBehaviors": [
+    "winter_dens"
+   ],
    "description": "Eutherians: the line of placental mammals."
   },
   {
@@ -11042,11 +11068,11 @@
    "from": "archelon_ischyros",
    "to": "allaeochelys_crassesculpta",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "aestivation",
+    "dermal_armour"
    ],
    "behaviors": [
-    "head_butting"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11076,7 +11102,7 @@
     "cusped_molars"
    ],
    "behaviors": [
-    "mud_wallowing"
+    "infanticide"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11100,11 +11126,11 @@
    "from": "deinosuchus_riograndensis",
    "to": "boverisuchus_magnifrontis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "aestivation",
+    "dermal_armour"
    ],
    "behaviors": [
-    "head_butting"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11121,9 +11147,7 @@
     "plant_feeding"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [
-    "mud_wallowing"
-   ],
+   "grantBehaviors": [],
    "description": "Placentals that evolved on the southern continents."
   },
   {
@@ -11208,7 +11232,7 @@
     "turbinates"
    ],
    "behaviors": [
-    "schooling"
+    "learned_song"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11218,15 +11242,17 @@
    "from": "purgatorius_unio",
    "to": "ailuravus_macrurus",
    "functions": [
-    "germinal_centres",
-    "neocortex"
+    "quills",
+    "germinal_centres"
    ],
    "behaviors": [
-    "eusociality"
+    "mud_wallowing"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "quills"
+   ],
    "grantBehaviors": [
-    "eusociality"
+    "mud_wallowing"
    ],
    "description": "Rodents and rabbits have ever-growing incisors."
   },
@@ -11294,8 +11320,7 @@
    "from": "miacis_parvivorus",
    "to": "hoplophoneus_primaevus",
    "functions": [
-    "differentiated_teeth",
-    "myoglobin_stores"
+    "differentiated_teeth"
    ],
    "behaviors": [
     "ambush_hunting"
@@ -11356,10 +11381,12 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "infanticide"
+    "rolling_up"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "rolling_up"
+   ],
    "description": "Ferae: meat-eaters with shearing teeth."
   },
   {
@@ -11414,7 +11441,7 @@
     "neocortex"
    ],
    "behaviors": [
-    "schooling"
+    "alloparenting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11428,7 +11455,7 @@
     "turbinates"
    ],
    "behaviors": [
-    "schooling"
+    "alloparenting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11442,7 +11469,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "alloparenting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11456,7 +11483,7 @@
     "neocortex"
    ],
    "behaviors": [
-    "schooling"
+    "infanticide"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11558,11 +11585,11 @@
    "from": "pakicetus_attocki",
    "to": "perucetus_colossus",
    "functions": [
-    "fur_and_glands",
+    "echolocating_ears",
     "neocortex"
    ],
    "behaviors": [
-    "infanticide"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11572,13 +11599,15 @@
    "from": "archaeotherium_mortoni",
    "to": "protoceras_celer",
    "functions": [
-    "neocortex",
-    "germinal_centres"
+    "horns",
+    "neocortex"
    ],
    "behaviors": [
-    "schooling"
+    "infanticide"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "horns"
+   ],
    "grantBehaviors": [],
    "description": "Camels."
   },
@@ -11590,7 +11619,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "infanticide"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11661,7 +11690,7 @@
    "to": "dasornis_emuinus",
    "functions": [
     "feathered_wings",
-    "turbinates"
+    "germinal_centres"
    ],
    "behaviors": [
     "alloparenting"
@@ -11678,7 +11707,7 @@
     "turbinates"
    ],
    "behaviors": [
-    "alloparenting"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11688,8 +11717,7 @@
    "from": "gastornis_giganteus",
    "to": "presbyornis_pervetus",
    "functions": [
-    "filter_apparatus",
-    "salt_glands"
+    "filter_apparatus"
    ],
    "behaviors": [
     "colonial_nesting"
@@ -11718,8 +11746,8 @@
    "from": "vegavis_iaai",
    "to": "physornis_fortis",
    "functions": [
-    "feathered_wings",
-    "syrinx"
+    "syrinx",
+    "germinal_centres"
    ],
    "behaviors": [
     "alloparenting"
@@ -11750,7 +11778,7 @@
     "turbinates"
    ],
    "behaviors": [
-    "alloparenting"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11801,7 +11829,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11815,7 +11843,7 @@
     "electric_organs"
    ],
    "behaviors": [
-    "brood_parasitism"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11829,7 +11857,7 @@
     "ganglia"
    ],
    "behaviors": [
-    "rock_boring"
+    "playing_dead"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11885,10 +11913,12 @@
     "hindgut_fermentation"
    ],
    "behaviors": [
-    "paper_nests"
+    "superorganism"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "superorganism"
+   ],
    "description": "Termites are social cockroaches."
   },
   {
@@ -11923,11 +11953,11 @@
    "from": "carbonemys_cofrinii",
    "to": "stupendemys_geographicus",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "dermal_armour",
+    "beak"
    ],
    "behaviors": [
-    "half_brain_sleep"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11941,23 +11971,25 @@
     "beak"
    ],
    "behaviors": [
-    "matriarchs"
+    "winter_dens"
    ],
    "grantFunctions": [
     "electroreceptors"
    ],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "winter_dens"
+   ],
    "description": "Mammals nurse their young with milk."
   },
   {
    "from": "archelon_ischyros",
    "to": "megalochelys_atlas",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "aestivation",
+    "dermal_armour"
    ],
    "behaviors": [
-    "half_brain_sleep"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11983,13 +12015,15 @@
    "from": "titanoboa_cerrejonensis",
    "to": "laophis_crotaloides",
    "functions": [
-    "chromatophores",
-    "uric_acid"
+    "horns",
+    "chromatophores"
    ],
    "behaviors": [
-    "head_butting"
+    "half_brain_sleep"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "horns"
+   ],
    "grantBehaviors": [],
    "description": "Vipers, with long folding fangs."
   },
@@ -12001,10 +12035,12 @@
     "prefrontal_cortex"
    ],
    "behaviors": [
-    "matriarchs"
+    "winter_dens"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "winter_dens"
+   ],
    "description": "Marsupials raise their young in a pouch."
   },
   {
@@ -12015,7 +12051,7 @@
     "pouch"
    ],
    "behaviors": [
-    "teaching"
+    "grass_grazing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12025,11 +12061,11 @@
    "from": "boverisuchus_magnifrontis",
    "to": "purussaurus_brasiliensis",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12039,11 +12075,11 @@
    "from": "purussaurus_brasiliensis",
    "to": "mourasuchus_arendsi",
    "functions": [
-    "chromatophores",
-    "upright_stance"
+    "dermal_armour",
+    "chromatophores"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12053,8 +12089,8 @@
    "from": "purussaurus_brasiliensis",
    "to": "rhamphosuchus_crassidens",
    "functions": [
-    "upright_stance",
-    "air_sacs"
+    "dermal_armour",
+    "upright_stance"
    ],
    "behaviors": [
     "half_brain_sleep"
@@ -12109,11 +12145,11 @@
    "from": "thalassocnus_natans",
    "to": "glyptotherium_texanum",
    "functions": [
-    "prefrontal_cortex",
-    "turbinates"
+    "dermal_armour",
+    "osteoderms"
    ],
    "behaviors": [
-    "schooling"
+    "teaching"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12123,14 +12159,16 @@
    "from": "glyptotherium_texanum",
    "to": "peltephilus_ferox",
    "functions": [
-    "prefrontal_cortex",
-    "turbinates"
+    "dermal_armour",
+    "prefrontal_cortex"
    ],
    "behaviors": [
-    "teaching"
+    "rolling_up"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "rolling_up"
+   ],
    "description": "Armadillos and glyptodonts are covered in bony armour."
   },
   {
@@ -12151,11 +12189,11 @@
    "from": "ailuravus_macrurus",
    "to": "ceratogaulus_hatcheri",
    "functions": [
-    "prefrontal_cortex",
-    "neocortex"
+    "quills",
+    "prefrontal_cortex"
    ],
    "behaviors": [
-    "eusociality"
+    "grass_grazing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12179,11 +12217,11 @@
    "from": "ceratogaulus_hatcheri",
    "to": "josephoartigasia_monesi",
    "functions": [
-    "prefrontal_cortex",
-    "neocortex"
+    "quills",
+    "prefrontal_cortex"
    ],
    "behaviors": [
-    "eusociality"
+    "mud_wallowing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12193,11 +12231,11 @@
    "from": "icaronycteris_index",
    "to": "vulcanops_jennyworthyae",
    "functions": [
-    "prefrontal_cortex",
-    "neocortex"
+    "echolocating_ears",
+    "prefrontal_cortex"
    ],
    "behaviors": [
-    "nectar_feeding_node"
+    "learned_song"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12207,8 +12245,8 @@
    "from": "pezosiren_portelli",
    "to": "metaxytherium_floridanum",
    "functions": [
-    "fur_and_glands",
-    "desert_kidneys"
+    "prefrontal_cortex",
+    "neocortex"
    ],
    "behaviors": [
     "teaching"
@@ -12283,7 +12321,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "duets"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12297,7 +12335,7 @@
     "prefrontal_cortex"
    ],
    "behaviors": [
-    "schooling"
+    "teaching"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12397,7 +12435,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "teaching"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12411,7 +12449,7 @@
     "upright_stance"
    ],
    "behaviors": [
-    "schooling"
+    "matriarchs"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12425,7 +12463,7 @@
     "neocortex"
    ],
    "behaviors": [
-    "schooling"
+    "matriarchs"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12439,7 +12477,7 @@
     "upright_stance"
    ],
    "behaviors": [
-    "schooling"
+    "teaching"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12463,8 +12501,7 @@
    "from": "smilodon_gracilis",
    "to": "machairodus_aphanistus",
    "functions": [
-    "differentiated_teeth",
-    "myoglobin_stores"
+    "differentiated_teeth"
    ],
    "behaviors": [
     "stalking"
@@ -12511,7 +12548,7 @@
     "turbinates"
    ],
    "behaviors": [
-    "schooling"
+    "matriarchs"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12553,10 +12590,12 @@
     "fur_and_glands"
    ],
    "behaviors": [
-    "matriarchs"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "colonial_nesting"
+   ],
    "description": "Dogs, bears and their kin."
   },
   {
@@ -12567,7 +12606,7 @@
     "neocortex"
    ],
    "behaviors": [
-    "schooling"
+    "matriarchs"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12581,7 +12620,7 @@
     "prefrontal_cortex"
    ],
    "behaviors": [
-    "matriarchs"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12608,7 +12647,7 @@
    "to": "proconsul_africanus",
    "functions": [
     "prefrontal_cortex",
-    "fur_and_glands"
+    "turbinates"
    ],
    "behaviors": [
     "duets"
@@ -12622,7 +12661,7 @@
    "to": "squalodon_calvertensis",
    "functions": [
     "endothermy_node",
-    "prefrontal_cortex"
+    "echolocating_ears"
    ],
    "behaviors": [
     "schooling"
@@ -12679,8 +12718,8 @@
    "from": "australopithecus_afarensis",
    "to": "sahelanthropus_tchadensis",
    "functions": [
-    "fur_and_glands",
-    "prefrontal_cortex"
+    "prefrontal_cortex",
+    "turbinates"
    ],
    "behaviors": [
     "duets"
@@ -12694,8 +12733,7 @@
    "to": "pelagornis_chilensis",
    "functions": [
     "salt_glands",
-    "hollow_bones",
-    "gliding"
+    "hollow_bones"
    ],
    "behaviors": [],
    "grantFunctions": [],
@@ -12708,8 +12746,8 @@
    "from": "physornis_fortis",
    "to": "phorusrhacos_longissimus",
    "functions": [
-    "feathered_wings",
-    "germinal_centres"
+    "germinal_centres",
+    "turbinates"
    ],
    "behaviors": [
     "teaching"
@@ -12737,8 +12775,7 @@
    "to": "argentavis_magnificens",
    "functions": [
     "hollow_bones",
-    "feathered_wings",
-    "gliding"
+    "feathered_wings"
    ],
    "behaviors": [],
    "grantFunctions": [],
@@ -12751,8 +12788,8 @@
    "from": "presbyornis_pervetus",
    "to": "dromornis_stirtoni",
    "functions": [
-    "feathered_wings",
-    "turbinates"
+    "turbinates",
+    "germinal_centres"
    ],
    "behaviors": [
     "teaching"
@@ -12765,8 +12802,8 @@
    "from": "kumimanu_biceae",
    "to": "spheniscus_urbinai",
    "functions": [
-    "feathered_wings",
-    "turbinates"
+    "syrinx",
+    "germinal_centres"
    ],
    "behaviors": [
     "teaching"
@@ -12857,10 +12894,10 @@
    "to": "chironex_fleckeri",
    "functions": [
     "venom_glands",
-    "colonial_living"
+    "nerve_net"
    ],
    "behaviors": [
-    "reef_building"
+    "withdrawal"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12952,7 +12989,6 @@
    "to": "taenia_saginata",
    "functions": [
     "flame_cells",
-    "budding",
     "hermaphroditism"
    ],
    "behaviors": [],
@@ -12978,7 +13014,6 @@
    "to": "spirometra_mansoni",
    "functions": [
     "flame_cells",
-    "planktonic_larvae",
     "hermaphroditism"
    ],
    "behaviors": [],
@@ -12994,7 +13029,7 @@
     "electric_organs"
    ],
    "behaviors": [
-    "bubble_nests"
+    "mixed_species_flocks"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13008,7 +13043,7 @@
     "capillaries"
    ],
    "behaviors": [
-    "rock_boring"
+    "courtship"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13063,7 +13098,7 @@
     "chemoreceptors"
    ],
    "behaviors": [
-    "land_excursions"
+    "courtship"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13088,7 +13123,7 @@
    "to": "lissachatina_fulica",
    "functions": [
     "egg_cases",
-    "haemocyanin"
+    "aestivation"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -13189,7 +13224,7 @@
     "haemocyanin"
    ],
    "behaviors": [
-    "mucus_cocoon"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13203,7 +13238,7 @@
     "antifreeze_proteins"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13242,21 +13277,23 @@
    "to": "alpheus_heterochaelis",
    "functions": [
     "blood_clotting",
-    "terrestrial_legs"
+    "juvenile_hormone"
    ],
    "behaviors": [
     "schooling"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "pair_bonds"
+   ],
    "description": "Crabs, lobsters and prawns."
   },
   {
    "from": "titanonarke_molini",
    "to": "mobula_alfredi",
    "functions": [
-    "paired_fins",
-    "electroreceptors"
+    "tail_weapons",
+    "paired_fins"
    ],
    "behaviors": [
     "brood_parasitism"
@@ -13273,7 +13310,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ballooning"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13301,7 +13338,7 @@
     "chemoreceptors"
    ],
    "behaviors": [
-    "scavenging"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13357,7 +13394,7 @@
     "waterproof_cuticle"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13385,7 +13422,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "stalking"
+    "magnetic_navigation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13509,7 +13546,7 @@
     "waterproof_cuticle"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "ballooning"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13523,7 +13560,7 @@
     "waterproof_cuticle"
    ],
    "behaviors": [
-    "pursuit_hunting"
+    "magnetic_navigation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13537,7 +13574,7 @@
     "chemoreceptors"
    ],
    "behaviors": [
-    "ambush_hunting"
+    "magnetic_navigation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13551,7 +13588,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "tool_use"
+    "magnetic_navigation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13565,7 +13602,7 @@
     "electric_organs"
    ],
    "behaviors": [
-    "eyespot_display"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13590,7 +13627,7 @@
    "to": "monarch_butterfly",
    "functions": [
     "toxic_skin",
-    "antifreeze_proteins"
+    "insect_wings"
    ],
    "behaviors": [
     "nectar_feeding_node"
@@ -13607,7 +13644,7 @@
     "toxic_skin"
    ],
    "behaviors": [
-    "large_societies"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13659,11 +13696,11 @@
    "from": "pseudopulex_jurassicus",
    "to": "xenopsylla_cheopis",
    "functions": [
-    "jointed_limbs",
-    "uric_acid"
+    "aestivation",
+    "jointed_limbs"
    ],
    "behaviors": [
-    "large_societies"
+    "nuptial_gifts"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13705,7 +13742,7 @@
     "jointed_limbs"
    ],
    "behaviors": [
-    "large_societies"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13729,11 +13766,11 @@
    "from": "glossina_oligocena",
    "to": "arachnocampa_luminosa",
    "functions": [
-    "antifreeze_proteins",
-    "insect_wings"
+    "insect_wings",
+    "uric_acid"
    ],
    "behaviors": [
-    "large_societies"
+    "eyespot_display"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13813,7 +13850,7 @@
    "to": "cane_toad",
    "functions": [
     "toxic_skin",
-    "electroreceptors"
+    "aestivation"
    ],
    "behaviors": [
     "bubble_nests"
@@ -13862,7 +13899,9 @@
    "behaviors": [
     "half_brain_sleep"
    ],
-   "grantFunctions": [],
+   "grantFunctions": [
+    "chemical_spray"
+   ],
    "grantBehaviors": [],
    "description": "Squamates shed their scaly skin."
   },
@@ -13874,7 +13913,7 @@
     "beak"
    ],
    "behaviors": [
-    "traditions"
+    "winter_dens"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13888,7 +13927,7 @@
     "chromatophores"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13898,8 +13937,7 @@
    "from": "archelon_ischyros",
    "to": "green_sea_turtle",
    "functions": [
-    "salt_glands",
-    "hard_eggshell"
+    "salt_glands"
    ],
    "behaviors": [
     "natal_homing"
@@ -13940,8 +13978,8 @@
    "from": "megalochelys_atlas",
    "to": "chelonoidis_niger",
    "functions": [
-    "beak",
-    "hard_eggshell"
+    "aestivation",
+    "dermal_armour"
    ],
    "behaviors": [
     "incubation"
@@ -13958,7 +13996,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13972,7 +14010,7 @@
     "three_chambered_heart"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13983,10 +14021,10 @@
    "to": "naja_nigricollis",
    "functions": [
     "uric_acid",
-    "salt_glands"
+    "temperature_sex"
    ],
    "behaviors": [
-    "incubation"
+    "half_brain_sleep"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13996,11 +14034,11 @@
    "from": "wakaleo_vanderleueri",
    "to": "red_kangaroo",
    "functions": [
-    "fur_and_glands",
-    "desert_kidneys"
+    "desert_kidneys",
+    "fur_and_glands"
    ],
    "behaviors": [
-    "traditions"
+    "grass_grazing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14042,7 +14080,7 @@
     "prefrontal_cortex"
    ],
    "behaviors": [
-    "traditions"
+    "winter_dens"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14122,8 +14160,8 @@
    "from": "glyptotherium_texanum",
    "to": "glyptodon_clavipes",
    "functions": [
-    "prefrontal_cortex",
-    "germinal_centres"
+    "dermal_armour",
+    "prefrontal_cortex"
    ],
    "behaviors": [
     "traditions"
@@ -14136,22 +14174,24 @@
    "from": "glyptodon_clavipes",
    "to": "doedicurus_clavicaudatus",
    "functions": [
-    "prefrontal_cortex",
-    "neocortex"
+    "dermal_armour",
+    "prefrontal_cortex"
    ],
    "behaviors": [
     "traditions"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [],
+   "grantBehaviors": [
+    "grass_grazing"
+   ],
    "description": "Armadillos and glyptodonts are covered in bony armour."
   },
   {
    "from": "metaxytherium_floridanum",
    "to": "american_manatee",
    "functions": [
-    "desert_kidneys",
-    "prefrontal_cortex"
+    "prefrontal_cortex",
+    "neocortex"
    ],
    "behaviors": [
     "traditions"
@@ -14164,11 +14204,11 @@
    "from": "vulcanops_jennyworthyae",
    "to": "desmodus_rotundus",
    "functions": [
-    "prefrontal_cortex",
-    "germinal_centres"
+    "echolocating_ears",
+    "prefrontal_cortex"
    ],
    "behaviors": [
-    "schooling"
+    "learned_song"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14207,10 +14247,10 @@
    "to": "castoroides_ohioensis",
    "functions": [
     "fur_and_glands",
-    "prefrontal_cortex"
+    "quills"
    ],
    "behaviors": [
-    "eusociality"
+    "grass_grazing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14369,7 +14409,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "traditions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14383,7 +14423,7 @@
     "prefrontal_cortex"
    ],
    "behaviors": [
-    "schooling"
+    "traditions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14397,7 +14437,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "traditions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14421,7 +14461,6 @@
    "from": "smilodon_gracilis",
    "to": "lion",
    "functions": [
-    "myoglobin_stores",
     "differentiated_teeth"
    ],
    "behaviors": [
@@ -14441,7 +14480,7 @@
     "upright_stance"
    ],
    "behaviors": [
-    "schooling"
+    "traditions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14465,7 +14504,7 @@
    "from": "lion",
    "to": "jaguar",
    "functions": [
-    "myoglobin_stores"
+    "prefrontal_cortex"
    ],
    "behaviors": [
     "ambush_hunting"
@@ -14478,8 +14517,7 @@
    "from": "lion",
    "to": "smilodon_populator",
    "functions": [
-    "differentiated_teeth",
-    "myoglobin_stores"
+    "differentiated_teeth"
    ],
    "behaviors": [
     "ambush_hunting"
@@ -14524,7 +14562,7 @@
     "upright_stance"
    ],
    "behaviors": [
-    "schooling"
+    "traditions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14538,7 +14576,7 @@
     "germinal_centres"
    ],
    "behaviors": [
-    "schooling"
+    "traditions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14608,8 +14646,8 @@
    "from": "squalodon_calvertensis",
    "to": "orcinus_orca",
    "functions": [
-    "fur_and_glands",
-    "endothermy_node"
+    "endothermy_node",
+    "prefrontal_cortex"
    ],
    "behaviors": [
     "schooling"
@@ -14622,11 +14660,11 @@
    "from": "pakicetus_attocki",
    "to": "balaenoptera_musculus",
    "functions": [
-    "fur_and_glands",
-    "endothermy_node"
+    "endothermy_node",
+    "prefrontal_cortex"
    ],
    "behaviors": [
-    "traditions"
+    "infrasound"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -14636,8 +14674,8 @@
    "from": "balaenoptera_musculus",
    "to": "megaptera_novaeangliae",
    "functions": [
-    "fur_and_glands",
-    "endothermy_node"
+    "endothermy_node",
+    "prefrontal_cortex"
    ],
    "behaviors": [
     "schooling"
@@ -14680,8 +14718,8 @@
    "from": "lithornis_celetius",
    "to": "dinornis_robustus",
    "functions": [
-    "feathered_wings",
-    "turbinates"
+    "turbinates",
+    "germinal_centres"
    ],
    "behaviors": [
     "traditions"
@@ -14710,8 +14748,8 @@
    "from": "dinornis_robustus",
    "to": "struthio_camelus",
    "functions": [
-    "feathered_wings",
-    "germinal_centres"
+    "germinal_centres",
+    "syrinx"
    ],
    "behaviors": [
     "traditions"
@@ -14724,8 +14762,7 @@
    "from": "vegavis_iaai",
    "to": "american_avocet",
    "functions": [
-    "feathered_wings",
-    "salt_glands"
+    "feathered_wings"
    ],
    "behaviors": [
     "patch_foraging"
@@ -14754,8 +14791,7 @@
    "from": "presbyornis_pervetus",
    "to": "mandarin_duck",
    "functions": [
-    "structural_colour",
-    "filter_apparatus"
+    "structural_colour"
    ],
    "behaviors": [
     "pair_bonds"
@@ -14801,7 +14837,7 @@
    "to": "wandering_albatross",
    "functions": [
     "feathered_wings",
-    "turbinates"
+    "germinal_centres"
    ],
    "behaviors": [
     "traditions"
@@ -14814,8 +14850,7 @@
    "from": "argentavis_magnificens",
    "to": "california_condor",
    "functions": [
-    "hollow_bones",
-    "acid_stomach"
+    "hollow_bones"
    ],
    "behaviors": [
     "scavenging"
@@ -14844,7 +14879,6 @@
    "from": "wandering_albatross",
    "to": "pelecanus_onocrotalus",
    "functions": [
-    "salt_glands",
     "beak"
    ],
    "behaviors": [
@@ -14858,8 +14892,8 @@
    "from": "vegavis_iaai",
    "to": "raphus_cucullatus",
    "functions": [
-    "feathered_wings",
-    "germinal_centres"
+    "germinal_centres",
+    "syrinx"
    ],
    "behaviors": [
     "traditions"
@@ -14872,8 +14906,8 @@
    "from": "wandering_albatross",
    "to": "aptenodytes_forsteri",
    "functions": [
-    "feathered_wings",
-    "germinal_centres"
+    "germinal_centres",
+    "syrinx"
    ],
    "behaviors": [
     "traditions"

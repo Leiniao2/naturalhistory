@@ -46,6 +46,21 @@ namespace NaturalHistory.Evolution
         public List<GeneInnateRule> geneInnate;
         public List<TraitTagRule> functionLife; // what an item also needs of how the species lives (tags: the conditions)
         public List<TraitTagRule> behaviorLife;
+        // One species at a time (tools/evolution/species_audit.json): items closed to it whatever
+        // its clade allows, items open to it whatever its clade and way of life say, and items it
+        // starts without or with beyond its clade's (EvolutionData.Innate)
+        public List<SpeciesItems> speciesDeny;
+        public List<SpeciesItems> speciesAllow;
+        public List<SpeciesItems> speciesInnateAdd;
+        public List<SpeciesItems> speciesInnateRemove;
+    }
+
+    [Serializable]
+    public class SpeciesItems
+    {
+        public string species;
+        public List<string> functions;
+        public List<string> behaviors;
     }
 
     // --- evolution.json: which species evolve into which ---
@@ -225,9 +240,13 @@ namespace NaturalHistory.Evolution
             var table = isFunction ? functionLife : behaviorLife;
             if (!table.TryGetValue(id, out var needs)) return null;
             var unmet = needs.Where(n => !n.Split('|').Any(c => Lives(species, c))).ToList();
-            if (unmet.Count == 0 || Exempt(species).Contains((id, isFunction))) return null;
+            if (unmet.Count == 0 || Exempt(species).Contains((id, isFunction)) || Listed(speciesAllow, species, id, isFunction)) return null;
             return unmet;
         }
+
+        // Whether how the species lives meets all the item's needs (functionLife / behaviorLife), exemptions aside
+        private static bool Suits(SpeciesDefinition species, string id, bool isFunction) =>
+            Listed(speciesAllow, species, id, isFunction) || !(isFunction ? functionLife : behaviorLife).TryGetValue(id, out var needs) || needs.All(n => n.Split('|').Any(c => Lives(species, c)));
 
         // Why `species` can't acquire `node`, for the tree ("" if it can)
         public static string WhyNot(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
@@ -328,8 +347,9 @@ namespace NaturalHistory.Evolution
                 if (r.key != species.group && !tags.Contains(r.key)) continue;
                 // a clade's traits the species' own branch has left behind or never had are not its
                 // (a mammal has no gill arches, a clam no head)
-                if (r.functions != null) f.AddRange(r.functions.Where(id => CanHave(species, id, true)));
-                if (r.behaviors != null) b.AddRange(r.behaviors.Where(id => CanHave(species, id, false)));
+                // and none that doesn't suit how it lives (a whale has no sweat glands, an ichthyosaur doesn't bask)
+                if (r.functions != null) f.AddRange(r.functions.Where(id => CanHave(species, id, true) && Suits(species, id, true)));
+                if (r.behaviors != null) b.AddRange(r.behaviors.Where(id => CanHave(species, id, false) && Suits(species, id, false)));
             }
             foreach (var r in geneInnate ?? new List<GeneInnateRule>())
             {
@@ -340,12 +360,15 @@ namespace NaturalHistory.Evolution
                     if (ids == null) continue;
                     foreach (var id in ids)
                     {
-                        if (!CanHave(species, id, isFunction)) continue;
+                        if (!CanHave(species, id, isFunction) || !Suits(species, id, isFunction)) continue;
                         into.Add(id);
                         if (r.one) break;
                     }
                 }
             }
+            // and as reviewed one species at a time (speciesInnateAdd / speciesInnateRemove)
+            if (speciesInnateAdd != null && speciesInnateAdd.TryGetValue(species.id, out var add)) { f.AddRange(add.f); b.AddRange(add.b); }
+            if (speciesInnateRemove != null && speciesInnateRemove.TryGetValue(species.id, out var drop)) { f.RemoveAll(drop.f.Contains); b.RemoveAll(drop.b.Contains); }
             return (f.Distinct().ToList(), b.Distinct().ToList());
         }
 
@@ -353,6 +376,8 @@ namespace NaturalHistory.Evolution
         // "!" tags (a gill slit is a chordate's, but not an amniote's: "!Amniote")
         private static bool CanHave(SpeciesDefinition species, string id, bool isFunction)
         {
+            if (Listed(speciesDeny, species, id, isFunction)) return false;
+            if (Listed(speciesAllow, species, id, isFunction)) return true;
             var table = isFunction ? functionTags : behaviorTags;
             var needed = table.TryGetValue(id, out var t) ? t : Animal;
             var tags = TagsOf(species);
@@ -363,6 +388,21 @@ namespace NaturalHistory.Evolution
                 else if (tags.Contains(n)) any = true;
             }
             return any;
+        }
+
+        // The per-species tables (SpeciesItems): species id -> (functions, behaviors)
+        private static Dictionary<string, (HashSet<string> f, HashSet<string> b)> speciesDeny, speciesAllow, speciesInnateAdd, speciesInnateRemove;
+
+        private static bool Listed(Dictionary<string, (HashSet<string> f, HashSet<string> b)> table, SpeciesDefinition species, string id, bool isFunction) =>
+            species != null && table != null && table.TryGetValue(species.id, out var items) && (isFunction ? items.f : items.b).Contains(id);
+
+        private static Dictionary<string, (HashSet<string>, HashSet<string>)> BySpecies(List<SpeciesItems> list)
+        {
+            var d = new Dictionary<string, (HashSet<string>, HashSet<string>)>();
+            foreach (var r in list ?? new List<SpeciesItems>())
+                if (!string.IsNullOrEmpty(r.species))
+                    d[r.species] = (new HashSet<string>(r.functions ?? new List<string>()), new HashSet<string>(r.behaviors ?? new List<string>()));
+            return d;
         }
 
         // Whether a prerequisite holds `species` back: one its body plan can never have doesn't (a
@@ -389,6 +429,10 @@ namespace NaturalHistory.Evolution
                 Fill(functionLife, rules.functionLife, r => r.item);
                 Fill(behaviorLife, rules.behaviorLife, r => r.item);
                 innate     = rules.innate ?? new List<InnateRule>();
+                speciesDeny         = BySpecies(rules.speciesDeny);
+                speciesAllow        = BySpecies(rules.speciesAllow);
+                speciesInnateAdd    = BySpecies(rules.speciesInnateAdd);
+                speciesInnateRemove = BySpecies(rules.speciesInnateRemove);
                 geneInnate = rules.geneInnate ?? new List<GeneInnateRule>();
             }
 

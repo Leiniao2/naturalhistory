@@ -19,7 +19,11 @@ ft={r['item']:set(r['tags']) for r in rules['functions']}
 bt={r['item']:set(r['tags']) for r in rules['behaviors']}
 trees={'f':{n['id']:n for n in json.load(open(D+'morphology.json'))['nodes']},'b':{n['id']:n for n in json.load(open(D+'ethology.json'))['nodes']}}
 def tags(s): return gt.get(sp[s].get('group'),{'Animal'})
+def _by(part): return {k:{r['species']:set(r[key]) for r in rules.get(part,[])} for k,key in (('f','functions'),('b','behaviors'))}
+DENY,ALLOW=_by('speciesDeny'),_by('speciesAllow')
 def plan(s,k,n):
+    if n in DENY[k].get(s,()): return False
+    if n in ALLOW[k].get(s,()): return True
     need=(ft if k=='f' else bt).get(n,{'Animal'}); t=tags(s)
     return bool({x for x in need if not x.startswith('!')} & t) and not any(x[1:] in t for x in need if x.startswith('!'))
 required={}

@@ -99,6 +99,65 @@ rules = json.load(open(P+"trait_rules.json"))
 gtags = {g["group"]: set(g["tags"]) for g in rules["groups"]}
 need = {"morphology": {r["item"]: set(r["tags"]) for r in rules["functions"]},
         "ethology":   {r["item"]: set(r["tags"]) for r in rules["behaviors"]}}
+life = {"morphology": {r["item"]: r["tags"] for r in rules["functionLife"]},
+        "ethology":   {r["item"]: r["tags"] for r in rules["behaviorLife"]}}
+
+# How a species lives, as the game reads it (EvolutionData.Lives)
+def lives(sp, c):
+    h = sp.get("habitats") or []; tg = sp.get("tags") or []; st = sp.get("mapStyle"); z = sp.get("sizeCm", 0)
+    has = lambda *a: any(x in h for x in a)
+    return {"water": has("SaltWater","FreshWater"), "sea": has("SaltWater"), "fresh": has("FreshWater","Wetland"),
+            "land": any(x not in ("SaltWater","FreshWater") for x in h), "moves": st != "Fixed", "fixed": st == "Fixed",
+            "swims": st in ("Swim","Float"), "walks": st == "Ground",
+            "flies": st in ("Soar","Swarm") or "Flyer" in tg or bool(sp.get("flightModel")),
+            "hunter": sp.get("diet") in ("Carnivore","Omnivore"), "plants": sp.get("diet") in ("Herbivore","Omnivore"),
+            "filter": sp.get("diet") == "Filter feeder", "detritus": sp.get("diet") in ("Detritivore","Scavenger"),
+            "burrows": "Burrower" in tg, "big": z >= 50, "small": z <= 5, "cold": has("Tundra","IceSheet"),
+            "dry": has("Desert","Steppe","Barren","Savanna"), "light": z <= 100,
+            "active": st in ("Swim","Ground","Soar","Swarm")}.get(c, True)
+
+# Per-species tables (species_audit.json via trait_rules.json): kind -> species -> items
+def _by(part): return {k: {r["species"]: set(r[key]) for r in rules.get(part, [])} for k, key in (("morphology","functions"),("ethology","behaviors"))}
+DENY, ALLOW, ADD, DROP = _by("speciesDeny"), _by("speciesAllow"), _by("speciesInnateAdd"), _by("speciesInnateRemove")
+def listed(t, kind, item, sid): return item in t[kind].get(sid, ())
+
+def suits(kind, item, sp):
+    if listed(ALLOW, kind, item, sp["id"]): return True
+    return all(any(lives(sp, c) for c in n.split("|")) for n in life[kind].get(item, []))
+
+# The items a species has from the start (EvolutionData.Innate): its clade's, as far as they suit how it lives
+def innate(sid):
+    sp = species[sid]; tg = gtags[sp["group"]]; out = set()
+    for r in rules["innate"]:
+        if r["key"] != sp["group"] and r["key"] not in tg: continue
+        out |= {("morphology", i) for i in r["functions"] if plan("morphology", i, sid) and suits("morphology", i, sp)}
+        out |= {("ethology", i) for i in r["behaviors"] if plan("ethology", i, sid) and suits("ethology", i, sp)}
+    lv = {g["gene"]: g["expression"] for g in sp.get("genes") or []}
+    for r in rules["geneInnate"]:
+        if lv.get(r["gene"], 0) < r["min"]: continue
+        for k, ids in (("morphology", r["functions"]), ("ethology", r["behaviors"])):
+            for i in ids:
+                if plan(k, i, sid) and suits(k, i, sp):
+                    out.add((k, i))
+                    if r["one"]: break
+    out |= {(k, i) for k in ADD for i in ADD[k].get(sid, ())}
+    return {x for x in out if not listed(DROP, x[0], x[1], sid)}
+
+# Its body plan allows the item (the clade lists), as the per-species tables amend it
+def plan(kind, item, sid):
+    if listed(DENY, kind, item, sid): return False
+    if listed(ALLOW, kind, item, sid): return True
+    return ok(need[kind].get(item, {"Animal"}), gtags[species[sid]["group"]])
+
+# Whether the target species really has, or could have, the item: its body plan allows it and so
+# does how it lives (or it has it from the start). Requirements and grants must be such items: a
+# griffinfly-to-megalosaur step can't ask for feathered wings, nor a dicynodon for schooling.
+_innate = {}
+def fits(kind, item, sid):
+    if not plan(kind, item, sid): return False
+    if sid not in _innate: _innate[sid] = innate(sid)
+    if (kind, item) in _innate[sid]: return True
+    return all(any(lives(species[sid], c) for c in n.split("|")) for n in life[kind].get(item, []))
 
 def pos(nd): return {t for t in nd if not t.startswith("!")}
 # whether a species with these tags can have an item needing nd: one of its tags, none of its "!" tags
@@ -167,7 +226,7 @@ def pick(kind, frm, to, n, granted):
         # requirements and grants are traits the target really has (trait_rules.json); a
         # requirement is open to the origin whatever its body plan (EvolutionData.CanAcquire), a
         # grant is new to the line
-        if AGES.index(node["age"]) > tage or not ok(nd, B): continue
+        if AGES.index(node["age"]) > tage or not fits(kind, item, to): continue
         if granted and ok(nd, A): continue
         novelty = len(pos(nd) & (B - A))
         spec = sum(1.0 / tagfreq.get(tg, 1) for tg in pos(nd) & B)
@@ -183,7 +242,7 @@ def pick(kind, frm, to, n, granted):
     # tetrapod) unless nothing more particular is left
     def generic(item):
         nd = pos(need[kind].get(item, {"Animal"})) & B
-        return min(tagfreq.get(tg, 999) for tg in nd) > GENERIC
+        return bool(nd) and min(tagfreq.get(tg, 999) for tg in nd) > GENERIC  # (none: open to it by species_audit.json)
     particular = [x for x in scored if not generic(x[1])]
     return [i for _, i in (particular if len(particular) >= n else scored)[:n]]
 
@@ -204,15 +263,28 @@ try:
     from requirements import REVIEWED
 except ImportError:
     REVIEWED = {}
+# Hand-picked items the target can't really have are dropped; a requirement list left empty is
+# refilled with the best item that fits (pick)
+dropped = []
+def sane(f, t, fr, br, fg, bg):
+    out = []
+    for kind, items, req in (("morphology", fr, True), ("ethology", br, True), ("morphology", fg, False), ("ethology", bg, False)):
+        kept = [i for i in items if i in nodes[kind] and fits(kind, i, t)]
+        dropped.extend(f"{f}>{t}: {i}" for i in items if i not in kept)
+        if req and items and not kept: kept = pick(kind, f, t, 1, False)
+        out.append(kept)
+    return out
+
 L = []
 for t in sorted(parent, key=lambda s: rank[s]):
     f = parent[t]
     if (f, t) in curated:
-        L.append((f, t) + curated[(f, t)])
+        fr, br, fg, bg, why = curated[(f, t)]
+        L.append((f, t, *sane(f, t, fr, br, fg, bg), why))
         continue
     if f"{f}>{t}" in REVIEWED:
         fr, br, fg, bg = REVIEWED[f"{f}>{t}"]
-        L.append((f, t, fr, br, fg, bg, note_for(f, t)))
+        L.append((f, t, *sane(f, t, fr, br, fg, bg), note_for(f, t)))
         continue
     L.append((f, t, pick("morphology", f, t, 2, False), pick("ethology", f, t, 1, False),
               pick("morphology", f, t, 1, True), pick("ethology", f, t, 1, True), note_for(f, t)))
@@ -230,17 +302,18 @@ for frm, to, fr, br, fg, bg, why in L:
         for i in items:
             n = nodes[k].get(i)
             if n is None: errs.append(f"{frm}>{to}: unknown {k} {i}"); continue
-            if not ok(need[k].get(i, {"Animal"}), tags): errs.append(f"{frm}>{to}: {i} not a trait of {t['group']}")
+            if not plan(k, i, to): errs.append(f"{frm}>{to}: {i} not a trait of {t['group']}")
             if AGES.index(n["age"]) > AGES.index(t["firstAge"]): errs.append(f"{frm}>{to}: {i} ({n['age']}) after target appears ({t['firstAge']})")
     for k, items in (("morphology", fg), ("ethology", bg)):
         for i in items:
             if i not in nodes[k]: errs.append(f"{frm}>{to}: unknown granted {k} {i}")
-            elif not ok(need[k].get(i, {"Animal"}), tags): errs.append(f"{frm}>{to}: granted {i} not a trait of {t['group']}")
+            elif not plan(k, i, to): errs.append(f"{frm}>{to}: granted {i} not a trait of {t['group']}")
 if errs: print("\n".join(errs)); sys.exit(1)
 out = {"notes": "Evolution links: a copy of `from` can evolve into `to` once its species has every required function (morphology) and behavior (ethology) item, the target's period has begun and it stands on or next to a tile the target can live on. Requirements are items of the origin species' trees. grantFunctions/grantBehaviors are acquired automatically on evolving. Generated from the tree of life in tools/evolution/phylogeny.py and validated against trait_rules.json by tools/evolution/links.py.",
        "links": [{"from": f, "to": t, "functions": fr, "behaviors": br, "grantFunctions": fg, "grantBehaviors": bg, "description": why}
                  for f, t, fr, br, fg, bg, why in L]}
 json.dump(out, open(P+"evolution.json","w"), indent=1)
+if dropped: print(f"{len(dropped)} hand-picked items the target can't have, left out:\n  " + "\n  ".join(dropped))
 kept = sum(1 for l in L if (l[0], l[1]) in curated)
 stale = sorted(k for k in REVIEWED if tuple(k.split(">")) not in {(l[0], l[1]) for l in L})
 if stale: print("requirements.py: no such link any more:", ", ".join(stale))
