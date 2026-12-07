@@ -387,6 +387,10 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <ui:Label name="toast" class="toast hidden" text="" picking-mode="Ignore" />
+        <!-- Messages: they go after a few seconds, or at once with OK; clicks elsewhere reach the map -->
+        <ui:VisualElement name="toast" class="toast hidden" picking-mode="Ignore">
+            <ui:Label name="toast-text" class="toast-text" text="" picking-mode="Ignore" />
+            <ui:Button name="toast-ok" class="toast-ok" text="OK" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -17,7 +17,8 @@ namespace NaturalHistory.UI
     {
         private UIDocument document;
         private VisualElement root, pauseOverlay, slotsOverlay, slotList;
-        private Label epLabel, slotsTitle, toast;
+        private Label epLabel, slotsTitle, toastText;
+        private VisualElement toast;
         private VisualElement slotNew;   // saving: a name for a new save, and its Save button
         private TextField slotNewName;
         private Button slotNewSave;
@@ -110,7 +111,11 @@ namespace NaturalHistory.UI
             slotNew      = root.Q("slot-new");
             slotNewName  = root.Q<TextField>("slot-new-name");
             slotNewSave  = root.Q<Button>("slot-new-save");
-            toast        = root.Q<Label>("toast");
+            toast        = root.Q("toast");
+            toastText    = root.Q<Label>("toast-text");
+            var toastOk  = root.Q<Button>("toast-ok");
+            toastOk.text = Loc.T("OK");
+            toastOk.clicked += () => { toasts.Clear(); RefreshToast(); }; // dismisses them all at once
             treePanel    = new TreePanel(root);
             agePanel     = new AgePanel(root);
             climateHud   = new ClimateHud(root);
@@ -621,13 +626,13 @@ namespace NaturalHistory.UI
             RefreshToast();
         }
 
-        // The messages on show, one under another; several or long ones in the middle of the screen,
-        // as tall as they need
+        // The messages on show, one under another, with OK to dismiss them; several or long ones in
+        // a wider box, as tall as they need, still above the selected animal's panel
         private void RefreshToast()
         {
             if (toasts.Count == 0) { toast.AddToClassList("hidden"); return; }
-            toast.text = string.Join("\n", System.Linq.Enumerable.Select(toasts, t => t.text));
-            toast.EnableInClassList("toast-long", toast.text.Length > 70 || toasts.Count > 1 || toast.text.Contains('\n'));
+            toastText.text = string.Join("\n", System.Linq.Enumerable.Select(toasts, t => t.text));
+            toast.EnableInClassList("toast-long", toastText.text.Length > 70 || toasts.Count > 1 || toastText.text.Contains('\n'));
             toast.RemoveFromClassList("hidden");
         }
 

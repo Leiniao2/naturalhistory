@@ -1028,19 +1028,36 @@
 
 /* ---------- Toast ---------- */
 
-/* above the selected animal's panel and its orders (.unit-dock), so it never covers them */
+/* above the selected animal's panel and its orders (.unit-dock), so it never covers them: the
+   text, and OK on its right to dismiss it */
 .toast {
     position: absolute;
     bottom: 230px;
     left: 30%;
     right: 30%;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(28, 36, 30, 0.92);
+    border-radius: 8px;
+}
+
+.toast-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
     white-space: normal;
     -unity-text-align: middle-center;
     font-size: 20px;
     color: rgb(240, 236, 220);
-    padding: 10px;
-    background-color: rgba(28, 36, 30, 0.92);
-    border-radius: 8px;
+}
+
+.toast-ok {
+    flex-shrink: 0;
+    min-width: 72px;
+    height: 34px;
+    margin: 0 0 0 12px;
+    font-size: 17px;
 }
 
 /* ---------- Species portraits (SpeciesPortraits renders them from the map models) ---------- */
@@ -2952,15 +2969,15 @@
     margin: 0 8px 4px 0; /* the HUD's spacing */
 }
 
-/* A long message (several lines, e.g. how the land changed): in the middle of the screen, as tall as
-   it needs (GameMenus.ShowToast) */
+/* A long message (several lines, e.g. how the land changed): wider and as tall as it needs, in the
+   same place, growing upwards, so it doesn't cover the map's middle (GameMenus.ShowToast) */
 .toast.toast-long {
-    bottom: auto;
-    top: 50%;
     left: 25%;
     right: 25%;
-    translate: 0 -50%;
-    padding: 20px 28px;
+    padding: 16px 20px 16px 28px;
+}
+
+.toast.toast-long .toast-text {
     font-size: 19px;
     -unity-text-align: middle-left;
 }
