@@ -36,9 +36,9 @@ import nh_fish as nf  # noqa: E402
 
 SEED = 11
 TILT = math.radians(12)   # mouth end down
-SEGMENTS = 18             # base shell lathe segments (it's mostly hidden under the scales)
+SEGMENTS = 16             # base shell lathe segments (it's mostly hidden under the scales)
 ROWS = 10                 # longitudinal rows of body scales
-SCALE_SIDES = 7           # vertices round each scale
+SCALE_SIDES = 8           # vertices round each scale
 
 # Outer profile (y, r): fundus at +Y round the egg to the mouth at -Y.
 PROFILE = [
@@ -52,10 +52,10 @@ INNER = [(-0.735, 0.13), (-0.725, 0.112), (-0.69, 0.10), (-0.665, 0.065), (-0.65
 GLASS = (0.64, 0.80, 0.84)        # clear silica, pale blue-white
 GLASS_EDGE = (0.95, 0.98, 1.00)   # bright scale rims
 GLASS_GREEN = (0.62, 0.76, 0.72)  # greenish-grey tint of thicker glass
-CELL_SEEN = (0.30, 0.33, 0.34)    # grey cell body through the glass
-CELL_DARK = (0.21, 0.23, 0.24)    # granules
-NUC = (0.66, 0.72, 0.74)          # pale nucleus
-NUC_RIM = (0.15, 0.17, 0.19)      # its envelope
+CELL_SEEN = (0.34, 0.38, 0.39)    # grey cell body through the glass
+CELL_DARK = (0.26, 0.29, 0.30)    # granules
+NUC = (0.74, 0.80, 0.82)          # pale nucleus
+NUC_RIM = (0.20, 0.23, 0.25)      # its envelope
 NUCLEOLUS = (0.12, 0.13, 0.15)
 GAP = 0.72                        # the base shell (seen in the cracks): the glass a bit darker
 CELL = (0.62, 0.63, 0.62)         # the cell inside the mouth
@@ -139,7 +139,7 @@ def seen(co, rng_noise=True):
         w = (1.0 - nh.smoothstep(1.0, 1.2, d)) * face
         c = nh.lerp(c, nuc, w)
     glass = nh.lerp(GLASS, GLASS_GREEN, nh.smoothstep(-0.2, 0.6, noise.noise(co * 3.0)) * 0.5)
-    return nh.lerp(glass, c, cell * 0.9)
+    return nh.lerp(glass, c, cell * 0.85)
 
 
 def lathe(profile):
@@ -177,6 +177,8 @@ def base_shell():
         if co.y < -0.69 and r < 0.115:  # the cell plugging the mouth
             g = nh.smoothstep(0.2, 0.6, noise.noise(co * 40.0))
             return nh.lerp(CELL, CELL_GRAIN, g * 0.7)
+        if co.y < -0.64:  # the bare neck just behind the lip
+            return nh.lerp(seen(co), GLASS_EDGE, 0.4)
         return tuple(x * GAP for x in seen(co))
     return lathe(profile), colour
 
@@ -208,7 +210,7 @@ def scale(surf, s0, phi0, half_u, half_v, rng):
         vo = bm.verts.new(place(cu * half_u, cv * half_v, 1.0))
         vcol[vi] = tuple(min(1.0, x + tint) for x in seen(vi.co))
         # the rim catches the light: brightest along the free (mouthward) edge
-        k_edge = 0.30 + 0.40 * max(0.0, cv)
+        k_edge = 0.25 + 0.65 * max(0.0, cv) ** 1.3
         vcol[vo] = nh.lerp(seen(vo.co), GLASS_EDGE, k_edge)
         inner.append(vi)
         rim.append(vo)
@@ -260,8 +262,8 @@ def tooth(surf, phi, rng, n_teeth):
     pos, nrm, tang = surf.point(s, phi)
     r = surf.radius(s)
     w = math.tau * r / n_teeth * 0.62
-    L = 0.085
-    outline = [(-w, -0.02), (w, -0.02), (w * 0.95, L * 0.40), (w * 0.62, L * 0.66), (w * 0.48, L * 0.56),
+    L = 0.10
+    outline = [(-w * 0.9, -0.06), (w * 0.9, -0.06), (w * 0.95, L * 0.40), (w * 0.62, L * 0.66), (w * 0.48, L * 0.56),
                (w * 0.22, L * 0.80), (0.0, L), (-w * 0.22, L * 0.80), (-w * 0.48, L * 0.56),
                (-w * 0.62, L * 0.66), (-w * 0.95, L * 0.40)]
     bm = nh.flat_panel([(x, y, 0.0) for x, y in outline], thickness=0.008)
@@ -324,4 +326,4 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, "Euglypha", views=((55, 20), (90, 5), (-20, 35), (0, 10)))
+    nh.run(build, "Euglypha", views=((55, 20), (90, 5), (-20, 35), (0, 10), (0, 89)))

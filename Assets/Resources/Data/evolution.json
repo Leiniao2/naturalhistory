@@ -4689,7 +4689,7 @@
    "to": "onychodus_jandemarrai",
    "functions": [
     "chromatophores",
-    "bone_marrow"
+    "digits"
    ],
    "behaviors": [
     "land_excursions"
@@ -4759,7 +4759,7 @@
    "to": "gogonasus_andrewsae",
    "functions": [
     "lateral_line_organ",
-    "lobe_fins"
+    "digits"
    ],
    "behaviors": [
     "land_excursions"
@@ -4859,7 +4859,7 @@
    "to": "tungsenia_paradoxa",
    "functions": [
     "lateral_line_organ",
-    "lobe_fins"
+    "digits"
    ],
    "behaviors": [
     "land_excursions"
@@ -4960,7 +4960,7 @@
    "to": "griphognathus_whitei",
    "functions": [
     "dermal_armour",
-    "lobe_fins"
+    "digits"
    ],
    "behaviors": [
     "land_excursions"
@@ -8406,8 +8406,8 @@
    "from": "whiteia_woodwardi",
    "to": "undina_penicillata",
    "functions": [
-    "paired_fins",
-    "electroreceptors"
+    "digits",
+    "paired_fins"
    ],
    "behaviors": [
     "eyespot_display"
@@ -8901,8 +8901,8 @@
    "from": "terrestrisuchus_gracilis",
    "to": "metriorhynchus_superciliosus",
    "functions": [
-    "secondary_palate",
-    "endothermy_node"
+    "upright_stance",
+    "secondary_palate"
    ],
    "behaviors": [
     "moulting_behaviour"

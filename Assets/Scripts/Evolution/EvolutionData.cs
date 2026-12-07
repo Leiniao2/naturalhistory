@@ -221,14 +221,17 @@ namespace NaturalHistory.Evolution
                 && Unmet(species, node.id, isFunction) == null;
         }
 
-        // Whether the species' body plan allows the item (trait_rules.json tags only): what an evolved
-        // species keeps of its origin's items (EvolutionManager), so a reptile descended from worms
-        // doesn't carry their flame cells
-        public static bool InBodyPlan(SpeciesDefinition species, string id, bool isFunction)
+        // Whether the species can have the item at all, as CanAcquire by id: its clade, how it lives
+        // and its own review (species_audit) allow it, or it has it from the start or its links need
+        // it. What an evolved species keeps of its origin's items (EvolutionManager): the rest is left
+        // behind, so a reptile descended from worms carries no flame cells, a whale back in the sea
+        // no sweat glands, a snake no toes
+        public static bool Keeps(SpeciesDefinition species, string id, bool isFunction)
         {
             if (species == null) return true;
             Load();
-            return CanHave(species, id, isFunction) || Exempt(species).Contains((id, isFunction));
+            return (CanHave(species, id, isFunction) || Exempt(species).Contains((id, isFunction)))
+                && Unmet(species, id, isFunction) == null;
         }
 
         // What of the item's needs the species' way of life doesn't meet (null if none, or it has or

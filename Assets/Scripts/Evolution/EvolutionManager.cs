@@ -719,12 +719,15 @@ namespace NaturalHistory.Evolution
                 return false;
             }
 
-            // The new species inherits what the origin had that its own body plan allows (a reptile
-            // keeps no flame cells or nerve net from its worm ancestors), plus what evolving grants
+            // The new species inherits what the origin had that it can have itself (EvolutionData.Keeps:
+            // a reptile keeps no flame cells from its worm ancestors, a whale no sweat glands), plus
+            // what evolving grants; the rest is left behind, and the message names it
             var from = TraitsFor(copy, link.from);
             var to   = TraitsFor(copy, link.to);
-            to.functions.UnionWith(from.functions.Where(id => EvolutionData.InBodyPlan(target, id, true)));
-            to.behaviors.UnionWith(from.behaviors.Where(id => EvolutionData.InBodyPlan(target, id, false)));
+            var leftF = from.functions.Where(id => !EvolutionData.Keeps(target, id, true) && !to.functions.Contains(id)).ToList();
+            var leftB = from.behaviors.Where(id => !EvolutionData.Keeps(target, id, false) && !to.behaviors.Contains(id)).ToList();
+            to.functions.UnionWith(from.functions.Where(id => EvolutionData.Keeps(target, id, true)));
+            to.behaviors.UnionWith(from.behaviors.Where(id => EvolutionData.Keeps(target, id, false)));
             to.functions.UnionWith(link.grantFunctions);
             to.behaviors.UnionWith(link.grantBehaviors);
 
@@ -741,8 +744,19 @@ namespace NaturalHistory.Evolution
             TerritoryManager.Instance?.Refresh();
             Debug.Log($"[Evolution] {owner?.Name}: a {origin.commonName} evolved into a {target.commonName}");
             message = Loc.F("Your {0} evolved into a {1}", Loc.T(origin.commonName), Loc.T(target.commonName));
+            var left = leftF.Select(id => ItemName(true, id)).Concat(leftB.Select(id => ItemName(false, id))).ToList();
+            if (left.Count > 0)
+                message += " " + Loc.F("(left behind: {0})", left.Count <= 4 ? string.Join(", ", left)
+                                                              : Loc.F("{0} and {1} more", string.Join(", ", left.Take(3)), left.Count - 3));
             Changed?.Invoke();
             return true;
+        }
+
+        private static string ItemName(bool function, string id)
+        {
+            var p = ProgressionManager.Instance;
+            var tree = p == null ? null : function ? p.Morphology : p.Ethology;
+            return Loc.T(tree?.Get(id)?.displayName ?? id);
         }
 
         private static string HabitatText(SpeciesDefinition def)
@@ -832,8 +846,8 @@ namespace NaturalHistory.Evolution
                 var def = GameDataLoader.GetSpecies(s.species);
                 if (def != null)
                 {
-                    t.functions.RemoveWhere(id => !EvolutionData.InBodyPlan(def, id, true));
-                    t.behaviors.RemoveWhere(id => !EvolutionData.InBodyPlan(def, id, false));
+                    t.functions.RemoveWhere(id => !EvolutionData.Keeps(def, id, true));
+                    t.behaviors.RemoveWhere(id => !EvolutionData.Keeps(def, id, false));
                 }
                 if (s.player >= 0) aiTraits[(s.player, s.species)] = t;
                 else traits[s.species] = t;

@@ -32,11 +32,11 @@ SPEC = tri.Spec(
     ceph_w=0.62, thorax_w=0.53, thorax_w_back=0.24, pyg_w=0.06,
     ceph_p=2.0, ceph_q=2.0, pyg_p=1.6, pyg_q=1.6,
     dome=0.07, axis_frac=0.24, axis_h=0.06, pyg_axis=0.8, pyg_ribs=0,
-    glab_w=0.19, glab_front=1.7, glab_len=0.86, glab_h=0.12, glab_furrows=3,
-    eye_size=1.0, eye_x=0.33, eye_y=0.42, eye_h=0.025,
+    glab_w=0.19, glab_front=1.7, glab_len=0.86, glab_h=0.13, glab_furrows=3,
+    eye_size=1.0, eye_x=0.28, eye_y=0.40, eye_h=0.025,
     genal_spine=0.62, genal_spread=0.12, genal_r=0.038, border=0.12, antenna=0.17,
     pleural_spine=0.2, pleural_grow=0.55, pleural_r=0.02,
-    rows_ceph=16, rows_seg=3, rows_pyg=5, cols=22,
+    rows_ceph=14, rows_seg=3, rows_pyg=4, cols=18,
     shell=(0.40, 0.38, 0.30), shell_light=(0.56, 0.53, 0.43),
     axis=(0.29, 0.26, 0.19), groove=(0.15, 0.14, 0.11), eye=(0.07, 0.07, 0.06),
     under=(0.42, 0.38, 0.30), leg=(0.52, 0.43, 0.31), spine=(0.31, 0.29, 0.23),
@@ -75,6 +75,21 @@ class Body(tri.Body):
             return 0.05 * (1.0 - 0.7 * t) if t < 1.0 else 0.0
         return 0.0
 
+    def glabella(self, x, y):
+        # low at the back (the occipital ring, level with the thoracic axis), swelling forward
+        # into the frontal lobe
+        clen = (self.y_ceph - self.y_front) * self.s.glab_len
+        t = (self.y_ceph - y) / clen
+        return super().glabella(x, y) * (0.4 + 0.6 * nh.smoothstep(0.02, 0.45, t))
+
+    def color(self, co, n):
+        # the glabella darker, ringed by its axial furrow, so it reads from above
+        c = super().color(co, n)
+        if co.y < self.y_ceph and n.z > -0.3:
+            g = self.glabella(co.x, co.y)
+            c = nh.lerp(c, self.s.groove, 0.75 * math.exp(-((g - 0.35) / 0.2) ** 2))
+        return c
+
     def eyes(self):
         s = self.s
         ey = self.y_ceph - s.eye_y * (self.y_ceph - self.y_front)
@@ -97,7 +112,7 @@ def leg(sx, y, w, reach, splay):
     e0 = p1 + Vector((0, 0.004, 0.012))
     e1 = Vector((sx * (x0 + 0.45 * span + 0.42 * span), y + 0.3 * splay + 0.035, -0.032))
     exo = nh.tube([e0, e0.lerp(e1, 0.5) + Vector((0, 0.008, 0.003)), e1], [0.016, 0.018, 0.0],
-                  sides=4, scale_xy=(1.0, 0.35))
+                  sides=3, scale_xy=(1.0, 0.35))
     return endo, exo
 
 
@@ -123,7 +138,7 @@ def build(s):
             if k == MACRO:
                 L, a = 0.74, math.radians(79)
             else:
-                L, a = s.pleural_spine * (1.0 + s.pleural_grow * f), math.radians(58 + 24 * f)
+                L, a = s.pleural_spine * (1.0 + s.pleural_grow * f), math.radians(62 + 22 * f)
             d = Vector((sx * math.cos(a), math.sin(a), -0.04))
             base = Vector((sx * (w - 0.04), y, body.height(sx * (w - 0.04), y) * 0.5))
             r = s.pleural_r * (1.35 if k == MACRO else 1.0)
@@ -135,12 +150,12 @@ def build(s):
         arc = []
         for k in range(9):
             a = math.radians(-78 + 156 * k / 8)
-            x = ex + sx * 0.075 * math.cos(a)
-            y = ey + 0.12 * math.sin(a)
+            x = ex + sx * 0.085 * math.cos(a)
+            y = ey + 0.135 * math.sin(a)
             arc.append((x, y, body.height(x, y) + 0.012))
         r = 0.024
         mb.add(nh.tube(arc, [r * 0.45, r * 0.8, r, r, r, r, r, r * 0.8, r * 0.45], sides=6),
-               lambda co, n, sx=sx: s.eye if n.x * sx > 0.1 or n.z < 0.3 else s.shell_light)
+               lambda co, n, sx=sx: s.eye if n.x * sx > -0.35 and n.z < 0.9 else s.shell_light)
 
         # short antennae peeking out in front
         yf = body.y_front

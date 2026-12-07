@@ -98,7 +98,7 @@ SEA = {
 # Hand-set where the description names no place (or the wrong one)
 CURATED = {
     "pikaia": ["NA"], "marrella_splendens": ["NA"], "wiwaxia_corrugata": ["NA"], "anomalocaris": ["NA", "CHINA", "AUSTRALIA"],
-    "trilobite": ["OCEANS"], "physalia_physalis": ["OCEANS"], "cameroceras": ["NA", "BALTICA"], "dunkleosteus_terrelli": ["NA", "NAFRICA"],
+    "trilobite": ["NA"], "physalia_physalis": ["OCEANS"], "cameroceras": ["NA", "BALTICA"], "dunkleosteus_terrelli": ["NA", "NAFRICA"],
     "arthropleura_armata": ["NA", "SCOTLAND", "WEUR"], "mosquito": ["SEASIA"], "apis_mellifera": ["WEUR", "AFRICA"],
     "enchodus_petrosus": ["NA", "NAFRICA", "MED"], "bactrites_gracilis": ["WEUR", "NAFRICA"], "bunodes_lunula": ["BALTICA"],
     "furca_mauritanica": ["NAFRICA"], "tremaglaspis_unite": ["AVALONIA"], "caryocaris_wrightii": ["AVALONIA", "AUSTRALIA"],

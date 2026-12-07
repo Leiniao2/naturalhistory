@@ -11,12 +11,12 @@ namespace NaturalHistory.World
     // each for every player (TerritoryManager) and a few wild groups of each far from the habitat
     // centers. At the end of each turn, wild groups are born on BirthShare of the tiles out of the
     // human's sight and off every player's territory (so near the players too, just past what they
-    // see), one on each such tile that something
-    // suits: one of the players' species, or a relative of one on the evolution tree (a sibling: another
-    // species evolving from the same ancestor; for the founders, which have none, what they evolve
-    // into), alive in the period the map shows, able to live and eat there with its niche free. In
-    // the Ediacaran and the Cambrian only on the sea floor. So the wild world fills up along the
-    // branches the players have taken, with their nearest relatives as rivals.
+    // see), one on each such tile that something suits, alive in the period the map shows, able to
+    // live and eat there with its niche free: often one of the players' species or a relative of one
+    // on the evolution tree (a sibling: another species evolving from the same ancestor; for the
+    // founders, which have none, what they evolve into), otherwise any animal of the period, the
+    // ones with fewest wild groups first. In the Ediacaran and the Cambrian only on the sea floor.
+    // So the players meet their nearest relatives as rivals among the rest of the period's life.
     //
     // The wild groups outlive the period: when the map is rebuilt for another period
     // (SpeciesColonies.PlaceColonies), those whose species still lives are put back where they were,
@@ -31,6 +31,7 @@ namespace NaturalHistory.World
         private const int   AgeStartPasses = 8;  // …born in up to this many passes (each AgeStartWild times a turn's)
         private const int   FarFromCenters = 6;  // tiles from every habitat center, at least
         private const int   WildFounders   = 3;  // wild groups of each founding protist at the start
+        private const float KinShare       = 0.4f; // of the births, the players' species and their kin first
 
         private SpeciesColonies colonies;
         private HexGrid grid;
@@ -154,11 +155,19 @@ namespace NaturalHistory.World
             if (born > 0) Debug.Log($"[WildBirths] {born} wild groups born for the new period ({wild} came through).");
         }
 
-        // One pass of births on `share` of the unseen tiles (at most `max` births); how many were born
+        // One pass of births on `share` of the unseen tiles (at most `max` births); how many were born.
+        // On a tile, KinShare of the time one of the players' species or their kin if any suits it,
+        // else any animal of the period that does; among those, the fewer wild groups a species
+        // already has on the map the likelier it is, so the wild world doesn't fill with a few.
         private int Births(System.Random rng, float share, int max = int.MaxValue)
         {
-            var candidates = Siblings().ToList();
-            if (candidates.Count == 0) return 0;
+            var kin = Siblings().ToList();
+            var fauna = PeriodFauna().ToList();
+            if (kin.Count == 0 && fauna.Count == 0) return 0;
+            var count = new Dictionary<string, int>();
+            foreach (var g in colonies.Groups)
+                if (g != null && g.Owner == null && g.Definition != null)
+                    count[g.Definition.id] = count.GetValueOrDefault(g.Definition.id) + 1;
             var blind = BlindCells();
             int births = 0, tries = Mathf.RoundToInt(blind.Count * share);
             for (int i = 0; i < tries && blind.Count > 0 && births < max; i++)
@@ -167,12 +176,32 @@ namespace NaturalHistory.World
                 var cell = blind[k];
                 blind[k] = blind[blind.Count - 1];
                 blind.RemoveAt(blind.Count - 1);
-                var fits = candidates.Where(d => CanBeBornAt(d, cell)).ToList();
+                var fits = rng.NextDouble() < KinShare ? kin.Where(d => CanBeBornAt(d, cell)).ToList() : null;
+                if (fits == null || fits.Count == 0) fits = fauna.Where(d => CanBeBornAt(d, cell)).ToList();
+                if (fits.Count == 0) fits = kin.Where(d => CanBeBornAt(d, cell)).ToList();
                 if (fits.Count == 0) continue;
-                if (colonies.SpawnColony(fits[rng.Next(fits.Count)], cell, null, rng.Next()) != null) births++;
+                var def = Rarest(fits, count, rng);
+                if (colonies.SpawnColony(def, cell, null, rng.Next()) == null) continue;
+                count[def.id] = count.GetValueOrDefault(def.id) + 1;
+                births++;
             }
             return births;
         }
+
+        // One of `fits` at random, weighted 1 / (1 + its wild groups on the map)
+        private static SpeciesDefinition Rarest(List<SpeciesDefinition> fits, Dictionary<string, int> count, System.Random rng)
+        {
+            double total = 0;
+            foreach (var d in fits) total += 1.0 / (1 + count.GetValueOrDefault(d.id));
+            double r = rng.NextDouble() * total;
+            foreach (var d in fits)
+                if ((r -= 1.0 / (1 + count.GetValueOrDefault(d.id))) <= 0) return d;
+            return fits[fits.Count - 1];
+        }
+
+        // Every species with a model alive in the period and first seen in it or the LongAgo before
+        private IEnumerable<SpeciesDefinition> PeriodFauna() =>
+            GameDataLoader.Species.Where(d => d != null && !string.IsNullOrEmpty(d.model) && colonies.IsAliveNow(d) && !FromLongAgo(d, AgeNow));
 
         // Tiles a wild group can be born on unseen: off every player's territory and out of what the
         // human sees right now (the computer players don't mind animals turning up by them)
@@ -225,8 +254,8 @@ namespace NaturalHistory.World
 
         // The players' species themselves, and the species evolving from the same ancestor as one of
         // them (for a species without one, the founders at the root of the tree: what it evolves
-        // into), alive now. Relatives first seen more than LongAgo periods back (the founding
-        // protists' kin, which never die out) aren't born wild: a player still holding a protist in
+        // into), alive now. Those first seen more than LongAgo periods back (the founding protists
+        // and their kin, which never die out) aren't born wild: a player still holding a protist in
         // the Permian would otherwise fill the map with Ediacaran microbes.
         private IEnumerable<SpeciesDefinition> Siblings()
         {
@@ -235,7 +264,7 @@ namespace NaturalHistory.World
             foreach (var id in owned)
             {
                 var own = GameDataLoader.GetSpecies(id);
-                if (seen.Add(id) && own != null && !string.IsNullOrEmpty(own.model) && colonies.IsAliveNow(own)) yield return own;
+                if (seen.Add(id) && own != null && !string.IsNullOrEmpty(own.model) && colonies.IsAliveNow(own) && !FromLongAgo(own, AgeNow)) yield return own;
                 var parents = EvolutionData.To(id).Select(l => l.from).Distinct().ToList();
                 var relatives = parents.Count > 0 ? parents.SelectMany(p => EvolutionData.From(p)) : EvolutionData.From(id);
                 foreach (var link in relatives)
