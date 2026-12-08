@@ -28,8 +28,9 @@ import nh_model as nh
 SEED = 11
 LENGTH = 0.8            # half-length along Y
 RADIUS = (0.25, 0.19)   # half-width (X) and half-height (Z) at the widest point
-CILIA_COUNT = 700
-CILIA_LENGTH = 0.028
+CILIA_COUNT = 620
+CILIA_LENGTH = 0.06     # about a twentieth of the body, as in life, so they read from the map
+CILIA_JOINTS = (0.0, 0.35, 0.7, 1.0)  # rings along each cilium, so the beat (FlagellaMeshes) bends it
 
 # Palette
 BODY = (0.80, 0.88, 0.66)        # pale translucent green-cream
@@ -152,28 +153,42 @@ def surface_at(t, phi):
 
 
 def make_cilia(rng):
-    """Short, thin 3-sided cones all over the surface, swept slightly backwards."""
+    """Thin 3-sided strands all over the surface, jointed so they can bend as they beat, swept
+    back and curling further back toward the tip like cilia in their recovery stroke."""
     bm = bmesh.new()
     golden = math.pi * (3.0 - math.sqrt(5.0))
+    back = Vector((0, 1, 0))
     for i in range(CILIA_COUNT):
         t = 1.0 - (i + 0.5) / CILIA_COUNT * 2.0
         t = max(-0.97, min(0.97, t))
         phi = golden * i + rng.uniform(-0.15, 0.15)
         p, n = surface_at(t, phi)
         g = groove_amount(t, phi)
-        length = CILIA_LENGTH * rng.uniform(0.8, 1.2) * (1.5 if g > 0.3 else 1.0)  # longer oral cilia
-        if t > 0.92:
-            length *= 1.8  # caudal tuft (P. caudatum)
-        sweep = Vector((0, 1, 0))
-        d = (n + sweep * 0.6).normalized()
-        side = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
-        up = side.cross(d)
-        r = 0.0045
-        base = [bm.verts.new(p - n * 0.004 + (side * math.cos(a) + up * math.sin(a)) * r)
-                for a in (0.0, math.tau / 3, 2 * math.tau / 3)]
-        tip = bm.verts.new(p + d * length)
+        length = CILIA_LENGTH * rng.uniform(0.8, 1.2) * (1.4 if g > 0.3 else 1.0)  # longer oral cilia
+        if t > 0.9:
+            length *= 2.0  # caudal tuft (P. caudatum)
+        along = (back - n * back.dot(n)).normalized()  # rearward, along the surface
+        pts = []
+        for s in CILIA_JOINTS:
+            # out from the body at first, bending rearward toward the tip
+            d = (n * (1.0 - 0.55 * s) + along * (0.35 + 0.75 * s)).normalized()
+            q = p - n * 0.004 if s == 0 else pts[-1] + d * length * (s - prev)
+            pts.append(q)
+            prev = s
+        rings = []
+        for j, (s, q) in enumerate(zip(CILIA_JOINTS[:-1], pts[:-1])):
+            d = (pts[j + 1] - q).normalized()
+            side = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
+            up = side.cross(d)
+            r = 0.0048 * (1.0 - 0.6 * s)
+            rings.append([bm.verts.new(q + (side * math.cos(a) + up * math.sin(a)) * r)
+                          for a in (0.0, math.tau / 3, 2 * math.tau / 3)])
+        tip = bm.verts.new(pts[-1])
+        for a, b in zip(rings, rings[1:]):
+            for k in range(3):
+                bm.faces.new([a[k], a[(k + 1) % 3], b[(k + 1) % 3], b[k]])
         for k in range(3):
-            bm.faces.new([base[k], base[(k + 1) % 3], tip])
+            bm.faces.new([rings[-1][k], rings[-1][(k + 1) % 3], tip])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     def color(co, n):

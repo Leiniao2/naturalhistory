@@ -1,0 +1,22 @@
+{
+ "Nematode": {
+  "tags": "B+['Ecdysozoan','Worm']",
+  "path": "ECDY + '/Nematoida/Nematoda'"
+ },
+ "Horsehair worm": {
+  "tags": "B+['Ecdysozoan','Worm']",
+  "path": "ECDY + '/Nematoida/Nematomorpha'"
+ },
+ "Loriciferan": {
+  "tags": "B+['Ecdysozoan','Worm']",
+  "path": "ECDY + '/Scalidophora/Loricifera'"
+ },
+ "Rotifer": {
+  "tags": "B+['Worm']",
+  "path": "SPIRAL + '/Gnathifera/Rotifera'"
+ },
+ "Ribbon worm": {
+  "tags": "B+['Worm']",
+  "path": "LOPHO + '/Nemertea'"
+ }
+}

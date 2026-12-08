@@ -1,0 +1,42 @@
+{
+ "Stem dragonfly": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "INSECTA + '/Pterygota/Odonatoptera/Triadophlebiomorpha'"
+ },
+ "Sawfly": {
+  "tags": "ART+['Insect','Terrestrial arthropod','Holometabolous']",
+  "path": "HOLO + '/Hymenoptera'"
+ },
+ "Scorpionfly": {
+  "tags": "ART+['Insect','Terrestrial arthropod','Holometabolous']",
+  "path": "HOLO + '/Antliophora/Mecoptera'"
+ },
+ "Stick insect": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Phasmatodea'"
+ },
+ "Earwig": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Dermaptera'"
+ },
+ "Cockroach": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Dictyoptera/Blattodea'"
+ },
+ "Mantis": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Dictyoptera/Mantodea'"
+ },
+ "Grasshopper": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Orthoptera/Caelifera'"
+ },
+ "True bug": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Paraneoptera/Hemiptera/Heteroptera'"
+ },
+ "Social wasp": {
+  "tags": "ART+['Insect','Terrestrial arthropod','Social insect','Holometabolous']",
+  "path": "HOLO + '/Hymenoptera/Aculeata'"
+ }
+}

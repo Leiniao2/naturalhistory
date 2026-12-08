@@ -25,6 +25,10 @@
    "v": "Кембрийский гребневик из сланцев Бёрджесс в Канаде — студенистое дрейфующее животное с двадцатью четырьмя рядами бьющих гребных пластинок вместо восьми у современных гребневиков. Он дрейфовал в толще воды, ловя крошечных животных, но его тело мягкое и хрупкое."
   },
   {
+   "k": "A Devonian sea snail from Germany with a tall, slender, many-whorled spire, named after the geologist Roderick Murchison. Each whorl carried a sharp keel round its middle bearing a narrow band between two raised threads, the 'two lines' of its name, left by a slit in the lip of the shell. Snails of its kind were common grazers on Palaeozoic reefs and sea floors.",
+   "v": "Девонская морская улитка из Германии с высоким стройным завитком из многих оборотов, названная в честь геолога Родерика Мурчисона. Посередине каждого оборота шёл острый киль с узкой полосой между двумя выпуклыми нитями — «двумя линиями» её названия, следом щели в краю устья. Улитки этого типа были обычными соскабливателями на рифах и морском дне палеозоя."
+  },
+  {
    "k": "A Jurassic coelacanth about 50 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of the living Latimeria. It had fleshy, limb-like lobed fins, a big head with a wide mouth and the coelacanths' three-lobed tail with a small extra lobe in the middle. It lurked near the bottom and ambushed fish and other small animals.",
    "v": "Юрский целакант длиной около 50 см из лагун поздней юры южной Германии, около 150 миллионов лет назад, родственник современной латимерии. У него были мясистые лопастные плавники, похожие на конечности, большая голова с широким ртом и характерный для целакантов трёхлопастной хвост с маленькой дополнительной лопастью посередине. Он подстерегал у дна рыбу и других мелких животных."
   },
@@ -53,8 +57,20 @@
    "v": "Крупный толстый родственник плоских морских ежей из морей миоцена и плиоцена вокруг Средиземного и Красного морей. Его тяжёлый высокий куполообразный панцирь до 15 сантиметров в поперечнике был покрыт войлоком крошечных игл, а сверху украшен пятилепестковым цветком из дыхательных амбулакральных ножек. Он жил, наполовину зарывшись в песок, и выбирал частицы пищи из осадка."
   },
   {
+   "k": "A black dung beetle 2-4 cm long, of the Mediterranean coasts and North Africa. With the rake-like front of its head and its toothed front legs it cuts a piece of dung, shapes it into a ball and rolls it away backwards with its hind legs, steering by the sun, then buries it to eat or to lay an egg in. The ancient Egyptians saw in it the god Khepri rolling the sun across the sky.",
+   "v": "Чёрный навозник длиной 2-4 см с побережий Средиземноморья и Северной Африки. Похожим на грабли передним краем головы и зубчатыми передними ногами он отрезает кусок навоза, скатывает из него шар и катит его задом наперёд задними ногами, ориентируясь по солнцу, а затем закапывает, чтобы съесть или отложить в него яйцо. Древние египтяне видели в нём бога Хепри, катящего солнце по небу."
+  },
+  {
+   "k": "A black, red-eyed cicada of the forests of eastern North America, about 3.5 cm long, with orange-veined wings. Its nymphs live underground for exactly 17 years, sucking sap from tree roots, then crawl out together in the same spring by the million. The males' deafening chorus fills the woods for a few weeks; predators gorge themselves but cannot eat them all, and the next generation goes underground for another 17 years.",
+   "v": "Чёрная красноглазая цикада лесов востока Северной Америки длиной около 3,5 см, с оранжевыми жилками на крыльях. Её личинки живут под землёй ровно 17 лет, высасывая сок из корней деревьев, а затем миллионами выбираются наружу одной и той же весной. Оглушительный хор самцов несколько недель наполняет леса; хищники объедаются, но не могут съесть всех, и следующее поколение уходит под землю ещё на 17 лет."
+  },
+  {
    "k": "A blastoid, one of an extinct group of stalked echinoderms related to sea lilies, and one of the most common fossils of the Early Carboniferous limestones of North America, about 335 million years ago. Its pear-shaped, five-sided cup, only 2 to 3 centimetres long, sat on a short stem and bore five petal-shaped food grooves fringed with fine, thread-like arms. It drew water in through slits along the grooves, filtering out food and breathing at the same time.",
    "v": "Бластоидея — представитель вымершей группы стебельчатых иглокожих, родственных морским лилиям, и одна из самых обычных окаменелостей в известняках раннего карбона Северной Америки возрастом около 335 миллионов лет. Её грушевидная пятигранная чашечка длиной всего 2–3 сантиметра сидела на коротком стебле и несла пять лепестковидных пищевых желобков, окаймлённых тонкими нитевидными ручками. Через щели вдоль желобков она втягивала воду, одновременно отфильтровывая пищу и дыша."
+  },
+  {
+   "k": "A blood fluke about a centimetre long that lives in pairs in the veins around the human gut: unlike other flukes the sexes are separate, and the stout male holds the slender female for life in a groove along his body. Its spined eggs work their way through the gut wall, and those that stay trapped in the body cause schistosomiasis, which together with its relatives' infections affects more than 200 million people. Larvae from the eggs infect freshwater snails, and the swimming cercariae that leave them burrow straight through the skin of people wading in the water. Blood flukes leave no fossils; it stands in for the schistosomes of the Neogene, when their lineage spread with its mammal hosts between Asia and Africa.",
+   "v": "Кровяной сосальщик длиной около сантиметра, живущий парами в венах вокруг кишечника человека: в отличие от других сосальщиков, у него раздельные полы, и коренастый самец всю жизнь держит более тонкую самку в желобке вдоль своего тела. Его яйца с шипом пробираются сквозь стенку кишки, а застрявшие в теле вызывают шистосомоз, которым вместе с инфекциями родственных видов болеют более 200 миллионов человек. Личинки из яиц заражают пресноводных улиток, а выходящие из них плавающие церкарии проникают прямо сквозь кожу людей, бредущих по воде. Шистосомы не оставляют окаменелостей; он представляет шистосом неогена, когда их линия распространилась вместе с хозяевами-млекопитающими между Азией и Африкой."
   },
   {
    "k": "A bonytongue fish about 50 cm long from the early Eocene Green River lakes of Wyoming, related to the arowanas of tropical rivers today. It had a deep, flattened body, a large upturned mouth with sharp teeth and long pectoral fins. It hunted smaller fish such as Knightia near the surface.",
@@ -69,8 +85,24 @@
    "v": "Многощетинковый червь длиной в несколько сантиметров из силура Англии, сохранившийся в объёме вместе с мягкими тканями. Его стройное тело состояло примерно из сорока сегментов, каждый с парой двуветвистых лопастей, несущих пучки тонких щетинок. Он ползал и плавал по поверхности морского дна и в толще осадка, гребя лопастями."
   },
   {
+   "k": "A bristle worm about 13 cm long that builds papery tubes on the walls of black-smoker chimneys at deep-sea vents in the Pacific. Its tail end sits in water that can be hotter than 50 degrees C, making it one of the most heat-tolerant animals known, while its red gills at the tube mouth stay in cooler water. Its back is covered by a fleece of bacteria that may help insulate it. It feeds on the bacteria growing around it.",
+   "v": "Многощетинковый червь длиной около 13 см, строящий пергаментные трубки на стенах труб «чёрных курильщиков» у глубоководных источников Тихого океана. Его задний конец находится в воде, температура которой может превышать 50 °C, что делает его одним из самых жаростойких известных животных, а красные жабры у устья трубки остаются в более прохладной воде. Его спина покрыта «руном» из бактерий, которое, возможно, служит теплоизоляцией. Он питается бактериями, растущими вокруг."
+  },
+  {
+   "k": "A bristle worm about 3 cm long from the Middle Cambrian Burgess Shale. Its back was hidden under rows of broad, flattened golden bristles that overlapped like thatch, while long fine bristles fanned out from its sides; a pair of slender tentacles sat on its small head. The flat bristles were finely ribbed and probably shimmered with iridescent colours, and they may have helped protect it from predators.",
+   "v": "Многощетинковый червь длиной около 3 см из сланцев Бёрджес среднего кембрия. Его спина была скрыта под рядами широких плоских золотистых щетинок, налегавших друг на друга, как соломенная кровля, а по бокам веером расходились длинные тонкие щетинки; на маленькой голове сидела пара тонких щупалец. Плоские щетинки были покрыты тонкими рёбрышками и, вероятно, переливались радужными цветами; возможно, они помогали защищаться от хищников."
+  },
+  {
    "k": "A brittle star about 10-15 cm across from the Early Jurassic seas of England, about 190 million years ago. It had a rounded central disc and five long, slender, spiny arms that it rowed in snake-like strokes across the sea floor, picking up food particles. Huge crowds of them lived together, and a single storm could bury thousands alive in sand, preserving them complete.",
    "v": "Офиура диаметром около 10-15 см из морей ранней юры Англии, около 190 миллионов лет назад. У неё был округлый центральный диск и пять длинных тонких колючих лучей, которыми она гребла по дну змеевидными движениями, подбирая частицы пищи. Они жили огромными скоплениями, и один шторм мог заживо засыпать песком тысячи особей, сохранив их целиком."
+  },
+  {
+   "k": "A broad, oval bristle worm 10-20 cm long from the muddy sea floors of the North Atlantic and the Mediterranean, looking more like a furry mouse than a worm. Its back is covered by a thick grey-brown felt of fine bristles, and its sides carry long spines and bristles that shine green, gold and red; these bristles bend light like a photonic crystal. It ploughs through the mud head-first, catching small crabs and other worms.",
+   "v": "Широкий овальный многощетинковый червь длиной 10–20 см с илистого морского дна Северной Атлантики и Средиземного моря, больше похожий на пушистую мышь, чем на червя. Его спина покрыта густым серо-бурым войлоком из тонких щетинок, а по бокам у него длинные шипы и щетинки, переливающиеся зелёным, золотым и красным; эти щетинки преломляют свет, как фотонный кристалл. Он пробирается сквозь ил головой вперёд, ловя мелких крабов и других червей."
+  },
+  {
+   "k": "A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look. It glides on a carpet of cilia and feeds by pushing a tube-like pharynx out of the middle of its belly onto small worms and crustaceans. Cut into almost any piece, even a tiny fragment, it regrows a complete worm within about two weeks from stem cells spread all through its body, and one strain reproduces simply by tearing itself in two. Planarians leave no fossils, so it stands in for the flatworms that moved into fresh water alongside the Devonian fishes.",
+   "v": "Бурая пресноводная планария длиной около сантиметра из ручьёв и прудов западного Средиземноморья, с треугольной головой, двумя заострёнными ушками и двумя глазками-бокальчиками, придающими ей косоглазый вид. Она скользит на ковре ресничек и питается, выдвигая из середины брюха трубчатую глотку и надевая её на мелких червей и ракообразных. Разрезанная почти на любые части, даже на крошечный кусочек, она примерно за две недели восстанавливает целого червя благодаря стволовым клеткам, рассеянным по всему телу, а одна её линия размножается, просто разрывая себя надвое. Планарии не оставляют окаменелостей, поэтому она представляет плоских червей, освоивших пресные воды вместе с рыбами девона."
   },
   {
    "k": "A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found. Even the pattern of its wings survives: dark brown with pale spots and small eyespots near the edge of the hind wings. As an adult it drank nectar from flowers.",
@@ -145,6 +177,10 @@
    "v": "Высокотелая, почти дисковидная рыба длиной около 35 см из морей ранней юры Европы, около 195 миллионов лет назад. Её тело было покрыто бронёй из толстой блестящей ромбической чешуи, а в маленьком рту сидели штифтовидные и пуговицеобразные зубы для раскалывания моллюсков, морских ежей и другой твёрдопанцирной добычи. Вероятно, она медленно маневрировала у рифов и дна, как современная рыба-бабочка."
   },
   {
+   "k": "A deep-sea snail that lives around hot hydrothermal vents in the Indian Ocean, 2-3 km down. It is the only animal known to build its skeleton with iron: its shell is coated with iron sulphides, and the sides of its foot are covered in hundreds of overlapping, iron-plated scales like a coat of mail. It hardly needs to eat, living instead on bacteria that grow inside a huge gland in its throat and feed on the chemicals of the vents.",
+   "v": "Глубоководная улитка, живущая у горячих гидротермальных источников Индийского океана на глубине 2–3 км. Это единственное известное животное, строящее скелет из железа: её раковина покрыта сульфидами железа, а бока ноги — сотнями налегающих друг на друга чешуй с железным покрытием, словно кольчугой. Ей почти не нужно есть: она живёт за счёт бактерий, растущих в огромной железе в её глотке и питающихся химическими веществами источников."
+  },
+  {
    "k": "A deer-sized hoofed mammal about 1 m long from the early Oligocene of North America, a distant relative of camels. Males carried three pairs of short bony knobs and flanges on the head, the tallest pair on the snout, and tusk-like upper canines; females were hornless. Males probably used them to display and fight over mates in the woodlands where they browsed.",
    "v": "Копытное размером с оленя, около 1 м в длину, из раннего олигоцена Северной Америки, дальний родственник верблюдов. Самцы носили на голове три пары коротких костных бугров и гребней, самую высокую пару — на морде, и похожие на бивни верхние клыки; у самок рогов не было. Самцы, вероятно, красовались ими и сражались за самок в лесах, где объедали листву."
   },
@@ -161,8 +197,16 @@
    "v": "Куполовидный диск шириной до 6 см с побережья Белого моря в России, живший около 555 миллионов лет назад. Три широкие изогнутые трубки с тонкими поперечными гребнями расходились от центра, придавая ему трёхлучевую симметрию трилобозой — группы, не имеющей ныне живущих представителей. Он лежал на дне и, вероятно, питался частицами из воды."
   },
   {
+   "k": "A dragonfly-like hunter with a wingspan of about 7.5 centimetres from the Triassic lake shores of Madygen in Kyrgyzstan, about 230 million years ago. It belonged to the triadophlebiomorphs, a Triassic side branch on the way from the giant griffinflies to true dragonflies, with four long, narrow, stalked wings and big eyes. Like a dragonfly it caught other insects on the wing.",
+   "v": "Похожий на стрекозу охотник с размахом крыльев около 7,5 сантиметра с триасовых озёрных берегов Мадыгена в Киргизии, около 230 миллионов лет назад. Он принадлежал к триадофлебиоморфам — триасовой боковой ветви на пути от гигантских меганевр к настоящим стрекозам, с четырьмя длинными узкими стебельчатыми крыльями и большими глазами. Как стрекоза, он ловил других насекомых на лету."
+  },
+  {
    "k": "A dugong relative from the Miocene shallow seas of Florida and the Caribbean, about 3 metres long. It had a fat, spindle-shaped body, paddle-like flippers and a tail fluke, and a down-turned snout with small tusks for uprooting seagrass. Slow and peaceful, it relied on its size and thick bones for protection.",
    "v": "Родственник дюгоня из мелководных миоценовых морей Флориды и Карибского бассейна, длиной около 3 метров. У него было толстое веретенообразное тело, ласты-вёсла, хвостовой плавник и загнутое вниз рыло с маленькими бивнями, чтобы выкапывать морские травы. Медлительный и мирный, он полагался на свои размеры и толстые кости."
+  },
+  {
+   "k": "A fat, dark bristle worm about 20 cm long that lives in a U-shaped burrow in sandy and muddy shores around the North Atlantic. It swallows sand to digest the bacteria and scraps in it and squirts the cleaned sand out as the coiled casts seen on beaches at low tide. Bushy red gills on its middle segments breathe the water it pumps through the burrow. It is a favourite bait of sea anglers and a food of many shorebirds.",
+   "v": "Толстый тёмный многощетинковый червь длиной около 20 см, живущий в U-образной норе на песчаных и илистых побережьях Северной Атлантики. Он заглатывает песок, переваривая содержащиеся в нём бактерии и остатки, и выбрасывает очищенный песок наружу в виде закрученных колбасок, которые видны на пляжах во время отлива. Пышные красные жабры на средних сегментах дышат водой, которую он прокачивает через нору. Это излюбленная наживка морских рыболовов и пища многих куликов."
   },
   {
    "k": "A flamingo-like pterosaur with a 2.5-metre wingspan from Early Cretaceous Argentina. Its long, upturned lower jaw held about a thousand bristle-like teeth, which it used to sieve tiny crustaceans and algae from shallow lakes. It lived in big flocks, and like flamingos it may have turned pink from its food.",
@@ -181,12 +225,24 @@
    "v": "Плоскоголовая рыба, похожая на крокодила, длиной около 1,5 метра, обитавшая в эстуариях Квебека в позднем девоне, около 380 миллионов лет назад. Глаза у неё располагались на макушке, а спинных плавников не было, так что она могла подстерегать добычу на мелководье, как крокодил. В её грудном плавнике лежали ряды маленьких костей пальцев: древнейшие известные пальцы, ещё скрытые в рыбьем плавнике."
   },
   {
+   "k": "A flattened bristle worm 15-30 cm long of warm Atlantic and Mediterranean reefs and rocky shores, with tufts of white bristles along its sides and bushy red gills on its back. The bristles are hollow, brittle and venomous: they break off in the skin of anything that touches them and cause a burning pain, so few predators bother it. It crawls over reefs feeding on corals, sea anemones and fire corals, and can regrow lost body parts.",
+   "v": "Уплощённый многощетинковый червь длиной 15–30 см с тёплых рифов и скалистых берегов Атлантики и Средиземноморья, с пучками белых щетинок по бокам и пышными красными жабрами на спине. Щетинки полые, хрупкие и ядовитые: они обламываются в коже любого, кто к ним прикоснётся, и вызывают жгучую боль, поэтому мало кто из хищников его трогает. Он ползает по рифам, питаясь кораллами, актиниями и огненными кораллами, и может восстанавливать утраченные части тела."
+  },
+  {
    "k": "A flattened jawless fish about 20 centimetres long from Early Devonian Scotland, about 410 million years ago, one of the last thelodonts. Instead of solid armour its body was covered in thousands of tiny tooth-like scales, and broad flaps stuck out behind its head. It glided over the bottom, sucking up mud and small food particles.",
    "v": "Уплощённая бесчелюстная рыба длиной около 20 сантиметров из раннего девона Шотландии, около 410 миллионов лет назад, один из последних телодонтов. Вместо сплошного панциря её тело покрывали тысячи крошечных зубовидных чешуек, а за головой торчали широкие лопасти. Она скользила над дном, всасывая ил и мелкие частицы пищи."
   },
   {
    "k": "A flightless giant pigeon about 1 m tall and 10-18 kg from the island of Mauritius, a close relative of the Nicobar pigeon. With no predators on the island it lost the power of flight and nested on the ground, eating fallen fruit and seeds with its big hooked bill. Sailors, rats, pigs and monkeys arriving from 1598 wiped it out within a lifetime; it was last seen in 1662.",
    "v": "Нелетающий гигантский голубь ростом около 1 м и массой 10–18 кг с острова Маврикий, близкий родственник гривистого голубя. Не имея на острове врагов, он утратил способность летать, гнездился на земле и ел упавшие плоды и семена крупным крючковатым клювом. Моряки, крысы, свиньи и обезьяны, появившиеся с 1598 года, истребили его за одну человеческую жизнь; последний раз его видели в 1662 году."
+  },
+  {
+   "k": "A fluke whose adults, only about 2 mm long, live in the gut of songbirds, while its larvae grow inside amber snails as long, branching sporocyst tubes. These push up into the snail's eye tentacles and swell them into fat, pulsating sausages ringed with green, white and brown, and the infected snail, which would normally hide, climbs into the light on top of the plants. Birds peck off the throbbing tentacles as if they were caterpillars and swallow the larvae, completing the cycle; the snail often survives and regrows the tentacle. The oldest fossil fluke eggs, found in fossil droppings, date from the Early Cretaceous.",
+   "v": "Сосальщик, взрослые особи которого длиной всего около 2 мм живут в кишечнике певчих птиц, а личинки развиваются в улитках-янтарках в виде длинных ветвящихся трубок-спороцист. Они проникают в глазные щупальца улитки и раздувают их в толстые пульсирующие «колбаски» с зелёными, белыми и коричневыми кольцами, а заражённая улитка, которая обычно прячется, выползает на свет на верхушки растений. Птицы склёвывают пульсирующие щупальца, принимая их за гусениц, и проглатывают личинок, замыкая цикл; улитка часто выживает и отращивает щупальце заново. Древнейшие окаменелые яйца сосальщиков, найденные в окаменелом помёте, относятся к раннему мелу."
+  },
+  {
+   "k": "A freshwater mussel about 4-5 cm long from the rivers and lakes of the Late Carboniferous coal swamps of Europe. Its smooth, elongate oval shell had low beaks set well forward and a long, rounded hind end. It lived upright in the mud with its hind end up, filtering water through short siphons, and when floods buried it under fresh mud it could dig its way back up. Its shells are so common in the coal-bearing rocks that their changing shapes are used to tell the layers apart.",
+   "v": "Пресноводный двустворчатый моллюск длиной около 4-5 см из рек и озёр каменноугольных болотных лесов Европы позднего карбона. Его гладкая, удлинённо-овальная раковина имела низкие макушки, сильно смещённые вперёд, и длинный закруглённый задний конец. Он жил вертикально в иле задним концом вверх, фильтруя воду через короткие сифоны, а когда паводки засыпали его свежим илом, мог прокопаться обратно наверх. Его раковины так обычны в угленосных породах, что по их меняющейся форме различают слои."
   },
   {
    "k": "A freshwater turtle about 30 cm long from the middle Eocene lake of Messel in Germany, a relative of the pig-nosed turtle of New Guinea and Australia, with flipper-like front limbs and a fleshy snout. It ate plants, snails and other small animals. Several pairs were found joined together: they had sunk into the poisonous deep water of the lake while mating, the only fossil vertebrates known to have died in the act.",
@@ -225,6 +281,14 @@
    "v": "Гигантская нелетающая птица позднего миоцена центральной Австралии ростом около 3 метров и массой до 600 килограммов — одна из самых тяжёлых птиц в истории. Несмотря на огромный высокий клюв, она была дальней родственницей уток и гусей и, скорее всего, ела жёсткие листья, плоды и семена. Ноги у неё были массивные, а крылья крошечные, так что она скорее шагала, чем бегала."
   },
   {
+   "k": "A giant jaw worm from the Devonian seas, known from its jaws, which were up to a centimetre long, far larger than those of any other fossil bristle worm. Compared with living relatives, the whole animal was probably more than a metre long. Like today's bobbit worms it was likely an ambush predator that hid in the sea floor and snatched passing animals with its big, toothed pincer-like jaws.",
+   "v": "Гигантский челюстной червь из девонских морей, известный по челюстям длиной до сантиметра — гораздо крупнее, чем у любого другого ископаемого многощетинкового червя. Судя по современным родственникам, всё животное, вероятно, было длиннее метра. Как и нынешние черви Боббита, он, скорее всего, был хищником-засадчиком: прятался в морском дне и хватал проплывающих животных большими зубчатыми клешневидными челюстями."
+  },
+  {
+   "k": "A giant land slug of the coastal rainforests of western North America, up to about 25 cm long, usually bright yellow with black spots. It eats fallen leaves, mushrooms, droppings and dead plants, recycling the forest floor and spreading seeds and spores. Its thick slime numbs the mouths of predators and lets it climb and even lower itself from branches on a thread of mucus.",
+   "v": "Гигантский слизень прибрежных дождевых лесов запада Северной Америки длиной до 25 см, обычно ярко-жёлтый с чёрными пятнами. Он ест опавшие листья, грибы, помёт и отмершие растения, перерабатывая лесную подстилку и разнося семена и споры. Его густая слизь вызывает онемение во рту у хищников и позволяет ему лазать и даже спускаться с веток на слизистой нити."
+  },
+  {
    "k": "A giant relative of grasshoppers and crickets from the Late Triassic lake shores of Madygen in Kyrgyzstan, about 230 million years ago, with wings spanning around 30 centimetres or more. Its long, spiny forelegs were made for grabbing other insects. A ribbed patch on each forewing was probably rubbed to make loud calls or flashed as a display, making it an early example of insect song.",
    "v": "Гигантский родственник кузнечиков и сверчков с берегов позднетриасовых озёр Мадыгена в Киргизии, около 230 миллионов лет назад, с размахом крыльев около 30 сантиметров и более. Его длинные шипастые передние ноги были приспособлены для хватания других насекомых. Ребристый участок на каждом переднем крыле, вероятно, служил для громких звуковых сигналов при трении или для демонстрации, что делает его ранним примером пения насекомых."
   },
@@ -249,8 +313,16 @@
    "v": "Гигантская шипастая двупарноногая многоножка длиной примерно до 30 сантиметров из ископаемых слоёв Мейзон-Крик в Иллинойсе возрастом около 309 миллионов лет. Каждое кольцо её тела несло пару длинных раздвоенных шипов, направленных вверх и в стороны, что делало её одним из самых колючих животных каменноугольных лесов. Она ползала в лесной подстилке на множестве пар коротких ног, питаясь гниющими растениями, а шипы отпугивали хищных амфибий."
   },
   {
+   "k": "A giant water bug up to 5 centimetres long from the Late Jurassic Solnhofen limestone of Bavaria, about 150 million years old, the largest water bug of those deposits. It had a broad, flat, oval body, stout grasping forelegs and flattened, hair-fringed swimming legs. Like the giant water bugs of today it was an ambush predator, seizing insects, tadpoles and even small fish and sucking them dry with its piercing beak.",
+   "v": "Гигантский водяной клоп длиной до 5 сантиметров из позднеюрского золенгофенского известняка Баварии возрастом около 150 миллионов лет, крупнейший водяной клоп этих отложений. У него было широкое плоское овальное тело, мощные хватательные передние ноги и уплощённые, окаймлённые волосками плавательные ноги. Как и нынешние белостомы, он подстерегал добычу, хватал насекомых, головастиков и даже мелких рыб и высасывал их колющим хоботком."
+  },
+  {
    "k": "A giant, long-legged pig from the Middle Miocene of Eurasia, as large as a small horse and weighing perhaps 500 kilograms. It had big tusks, and males carried a single horn on the forehead, probably used in head-butting contests. It rooted and browsed in forests and wet woodlands.",
    "v": "Гигантская длинноногая свинья среднего миоцена Евразии размером с небольшую лошадь и массой, возможно, около 500 килограммов. У неё были большие клыки, а самцы носили на лбу единственный рог, вероятно для поединков, в которых бодались головами. Она рылась в земле и объедала листву в лесах и сырых рощах."
+  },
+  {
+   "k": "A half-millimetre nematode found in 2011 in hot water seeping from rock fractures 1.3 km down a South African gold mine, the deepest-living animal then known. It grazes the bacterial films of that dark, warm, oxygen-poor world, tolerates water at about 37 °C, and reproduces without males. Its genome holds many extra copies of heat-shock genes that help it survive the heat.",
+   "v": "Нематода длиной полмиллиметра, найденная в 2011 году в горячей воде, сочащейся из трещин в породе на глубине 1,3 км в южноафриканской золотой шахте, — самое глубоко живущее из известных тогда животных. Она поедает бактериальные плёнки этого тёмного, тёплого и бедного кислородом мира, выдерживает воду около 37 °C и размножается без самцов. В её геноме много лишних копий генов теплового шока, помогающих переносить жару."
   },
   {
    "k": "A heart-shaped sea urchin about 6 centimetres long that lived buried in the soft chalky mud of the Late Cretaceous sea floor in Europe. A short fuzz of spines covered its shell, and a groove at the front led food-rich mud to its mouth. Its shape changed so steadily over time that it became a classic example of gradual evolution.",
@@ -261,16 +333,44 @@
    "v": "Тяжёлый ранний длинношеий динозавр длиной около 6,5 метра из позднего триаса Ла-Риохи (Аргентина), около 220 миллионов лет назад. В отличие от своего двуногого родственника платеозавра, он ходил на всех четырёх крепких ногах, неся массивное тело, длинную шею и маленькую голову с листовидными зубами, которыми обрывал растения. Полости в позвоночнике снижали его вес — этот приём позже использовали гигантские завроподы."
   },
   {
+   "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
+   "v": "Тяжёлый вздутый двустворчатый моллюск шириной 8-12 см из эоценовых морей Европы и Северной Америки, около 50 миллионов лет назад. Его толстая округло-треугольная раковина несла около 20 широких радиальных рёбер с плоской вершиной, а макушка была завёрнута вперёд. Он жил, неглубоко зарывшись в песок тёплых прибрежных морей, фильтровал планктон и был одним из самых обычных крупных моллюсков своего времени."
+  },
+  {
    "k": "A heavy, tapir-sized grazer from the Early Miocene of Patagonia, an early member of the toxodonts, hoofed mammals found only in South America. It had a barrel-shaped body on short legs and a big head with chisel-like front teeth and ever-growing cheek teeth for chewing tough plants. Many skeletons, from calves to adults, are known.",
    "v": "Тяжёлое травоядное размером с тапира из раннего миоцена Патагонии, один из первых токсодонтов — копытных, обитавших только в Южной Америке. У него было бочкообразное тело на коротких ногах и большая голова с долотовидными резцами и постоянно растущими щёчными зубами для жёстких растений. Известно множество скелетов — от детёнышей до взрослых."
+  },
+  {
+   "k": "A huge bristle worm of warm seas, usually about a metre long and sometimes nearly three, iridescent purple-brown with a white ring behind the head. It hides in a burrow in sand or gravel with only its five antennae showing, then lunges out and snaps its scissor-like jaws shut on passing fish, sometimes cutting them in half, and drags them down. Jawed worms of its family go back to at least the Jurassic.",
+   "v": "Огромный многощетинковый червь тёплых морей, обычно около метра длиной, а иногда почти три, переливчатого пурпурно-бурого цвета с белым кольцом позади головы. Он прячется в норе в песке или гравии, выставив наружу только пять антенн, а затем делает выпад и смыкает похожие на ножницы челюсти на проплывающей рыбе, порой перерезая её пополам, и утаскивает её вниз. Челюстные черви его семейства известны по меньшей мере с юры."
+  },
+  {
+   "k": "A huge sea slug of the Pacific coast of North America, up to about 40 cm long and several kilograms, named for the two ear-like tentacles on its head. Reddish-brown from the seaweeds it eats, it carries only a thin shell hidden inside its body, and when attacked it squirts clouds of purple ink and an unpleasant white secretion. Its very large nerve cells made it a model animal for the study of memory, work that won a Nobel Prize.",
+   "v": "Огромный морской моллюск тихоокеанского побережья Северной Америки длиной до 40 см и весом несколько килограммов, названный за два похожих на уши щупальца на голове. Красновато-бурый от красных водорослей, которыми питается, он несёт лишь тонкую раковину, спрятанную внутри тела, а при нападении выпускает облака пурпурных чернил и неприятный белый секрет. Его очень крупные нервные клетки сделали его модельным животным для изучения памяти — эти работы удостоены Нобелевской премии."
   },
   {
    "k": "A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant arms with 2.4-metre-long clawed hands. Complete skeletons later revealed a hump-backed giant with a long, toothless, duck-like bill and broad feet for walking on soft ground. It waded in rivers, eating water plants and fish.",
    "v": "Огромный причудливый страусоподобный динозавр длиной около 11 метров, десятилетиями известный лишь по гигантским рукам с когтистыми кистями длиной 2,4 метра. Полные скелеты позже показали горбатого гиганта с длинным беззубым утиным клювом и широкими ступнями для ходьбы по мягкой земле. Он бродил по рекам, поедая водные растения и рыбу."
   },
   {
+   "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
+   "v": "Огромный плоский оливково-бурый клоп длиной до 8 см из прудов и рисовых полей Южной и Юго-Восточной Азии. Он подстерегает добычу среди водных растений, хватает рыб, лягушек и головастиков крючковидными передними ногами и прокалывает их хоботком, впрыскивая слюну, которая парализует жертву и растворяет её плоть. Самец охраняет яйца, отложенные на стебле над водой. В Таиланде его едят как деликатес."
+  },
+  {
    "k": "A hyolith, a member of a vanished group of animals with a cone-shaped shell closed by a lid, from the Burgess Shale of Canada. A pair of long, curved spines stuck out from under the lid and propped it up on the seabed. Fossils with soft parts show it fed with a ring of tentacles, like brachiopods, which settled a long debate about what hyoliths were. It can shut itself in its shell but cannot fight.",
    "v": "Хиолит — представитель вымершей группы животных с конической раковиной, закрытой крышечкой, из сланцев Бёрджесс в Канаде. Из-под крышечки торчала пара длинных изогнутых шипов, подпиравших раковину на дне. Окаменелости с мягкими тканями показывают, что он питался с помощью венчика щупалец, как брахиоподы, и это разрешило долгий спор о том, чем были хиолиты. Он может закрыться в раковине, но сражаться не умеет."
+  },
+  {
+   "k": "A jawed bristle worm a few centimetres long from the Late Carboniferous coastal waters of Illinois. Unlike most fossil worms, which are known only from scattered jaws, it is preserved with its soft body and its whole set of hooked, toothed jaws in place. It was a relative of today's eunicid worms and probably hunted or scavenged small animals on the muddy sea floor.",
+   "v": "Челюстной многощетинковый червь длиной несколько сантиметров из прибрежных вод позднего карбона Иллинойса. В отличие от большинства ископаемых червей, известных лишь по разрозненным челюстям, он сохранился вместе с мягким телом и полным набором крючковатых зубчатых челюстей на своих местах. Он был родственником современных эуницид и, вероятно, охотился на мелких животных или питался падалью на илистом морском дне."
+  },
+  {
+   "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils, so it stands in for the flatworms that crept through the damp leaf litter of the Carboniferous coal forests.",
+   "v": "Наземная планария длиной 20–30 см, но шириной всего около 5 мм, охристо-жёлтая с тёмными продольными полосами на спине и полукруглой головой, которой она водит из стороны в сторону, пробуя землю на вкус. Она охотится на дождевых червей, приклеивает их липкой слизью и выдвигает глотку, переваривая добычу вне тела; в её тканях содержится тетродотоксин — нервный яд рыб-фугу. Разнесённая из Юго-Восточной Азии с горшечными растениями, теперь она живёт в садах и оранжереях по всему миру и размножается в основном, отрывая кончик хвоста, у которого вырастает новая голова. Наземные планарии не оставляют окаменелостей, поэтому она представляет плоских червей, ползавших во влажной лесной подстилке каменноугольных лесов карбона."
+  },
+  {
+   "k": "A land planarian 4-6 cm long from New Guinea, dark olive-brown to black with a thin pale stripe along its back and a pointed head that it lifts as it searches. It hunts land snails by following their slime trails, even up into trees, and digests them inside their own shells with its pharynx. Released on Pacific islands to control the Giant African Snail, it wiped out many native tree snails instead, and it is listed among the world's worst invasive species.",
+   "v": "Наземная планария длиной 4–6 см из Новой Гвинеи, тёмно-оливково-бурая или чёрная, с тонкой светлой полоской вдоль спины и заострённой головой, которую она приподнимает, разыскивая добычу. Она охотится на наземных улиток, идя по их слизистым следам, даже вверх по деревьям, и переваривает их глоткой прямо в собственной раковине. Выпущенная на острова Тихого океана для борьбы с гигантской африканской улиткой, она вместо этого истребила множество местных древесных улиток и считается одним из самых опасных инвазивных видов мира."
   },
   {
    "k": "A land-living amphibian about 1 metre long from the Early Permian of New Mexico, Colorado and Utah, around 295 million years ago. It carried a tall sail on its back made of long spines covered in rough bumps, a little like that of Dimetrodon, and had a broad head and sturdy legs. The sail may have helped it warm up in the sun or impress rivals.",
@@ -281,12 +381,40 @@
    "v": "Крупное южноамериканское копытное длиной около 3 м из позднего олигоцена Аргентины и Боливии. Оно поразительно походило на слона: ноги-колонны, вероятно, короткий хобот и направленные вперёд бивни в обеих челюстях, — но принадлежало к собственной южноамериканской ветви и приобрело эти черты независимо. Его название, «огненный зверь», связано со слоями вулканического пепла, в которых его нашли."
   },
   {
+   "k": "A large cowrie of Indo-Pacific coral reefs, up to about 15 cm long, with a domed, glossy shell spotted black on white like a leopard. By day it hides under coral; at night it spreads its mottled, papilla-covered mantle over the whole shell, which keeps the shell polished, and grazes on algae and sponges. Cowrie shells were long used as money in Africa and Asia and are still prized by collectors.",
+   "v": "Крупная каури коралловых рифов Индо-Пацифики длиной до 15 см с выпуклой блестящей раковиной, белой с чёрными пятнами, как у леопарда. Днём она прячется под кораллами, а ночью расправляет над всей раковиной пятнистую мантию с сосочками, которая держит раковину отполированной, и соскабливает водоросли и губки. Раковины каури долго служили деньгами в Африке и Азии и до сих пор ценятся коллекционерами."
+  },
+  {
+   "k": "A large freshwater snail from South America with a round, olive to yellow-brown shell up to about 7 cm, banded in dark brown. It breathes both with a gill and with a lung, raising a long tube to the surface for air, and lays clutches of bright pink eggs on stems above the water. Introduced to Asia as food, it escaped into rice paddies and became one of the world's worst invasive pests, eating young rice plants.",
+   "v": "Крупная пресноводная улитка из Южной Америки с округлой оливковой или жёлто-бурой раковиной до 7 см с тёмно-бурыми полосами. Она дышит и жаброй, и лёгким, поднимая к поверхности длинную трубку за воздухом, и откладывает гроздья ярко-розовых яиц на стебли над водой. Завезённая в Азию как пища, она сбежала на рисовые поля и, поедая молодые побеги риса, стала одним из самых опасных инвазивных вредителей в мире."
+  },
+  {
    "k": "A large glass sponge up to about 30 cm across, shaped like an upturned glove or crown: a broad central body with an opening on top and a ring of big, hollow, finger-like lobes that held it up off the muddy sea floor. Its thin wall was a lattice of fused glassy spicules, through which it pumped water to filter out food.",
    "v": "Крупная стеклянная губка до 30 см в поперечнике, похожая на перевёрнутую перчатку или корону: широкое центральное тело с отверстием наверху и кольцо больших полых пальцевидных выростов, приподнимавших его над илистым дном. Её тонкая стенка представляла собой решётку из сросшихся стеклянных спикул, через которую губка прокачивала воду, отфильтровывая пищу."
   },
   {
+   "k": "A large grasshopper of the deserts from West Africa to India, 6-8 cm long. After rain, when crowded, the young change colour and behaviour and march together, and the bright yellow adults gather into swarms of billions that can cover hundreds of square kilometres. Carried by the wind up to 150 km a day, a swarm of just one square kilometre eats as much food each day as about 35,000 people, making it the most destructive migratory pest in the world.",
+   "v": "Крупная саранча пустынь от Западной Африки до Индии длиной 6-8 см. После дождей, оказавшись в тесноте, молодые особи меняют окраску и поведение и движутся вместе, а ярко-жёлтые взрослые собираются в стаи из миллиардов особей, способные покрыть сотни квадратных километров. Ветер переносит стаю до 150 км в день, и стая площадью всего в один квадратный километр съедает за день столько же пищи, сколько около 35 000 человек, — это самый разрушительный перелётный вредитель в мире."
+  },
+  {
+   "k": "A large hawker dragonfly of Europe, Africa and Asia, about 8 cm long with a 10 cm wingspan; the male has a green thorax and a sky-blue abdomen. It patrols ponds and lakes, seizing insects in mid-air with its legs, and is so fast and agile that it eats much of its prey on the wing. The larvae hunt tadpoles and small fish under water for a year or two before climbing out to become adults.",
+   "v": "Крупная стрекоза-коромысло Европы, Африки и Азии длиной около 8 см и размахом крыльев 10 см; у самца зелёная грудь и небесно-голубое брюшко. Она патрулирует пруды и озёра, хватает насекомых ногами прямо в воздухе и настолько быстра и ловка, что многих добыч съедает на лету. Личинки год-два охотятся под водой на головастиков и мелкую рыбу, прежде чем выбраться наружу и превратиться во взрослых стрекоз."
+  },
+  {
+   "k": "A large insect of eastern North America with smoky, net-veined wings spanning up to 12-14 cm. The male has enormous tusk-like mandibles, up to 4 cm long, used to spar with rivals and hold the female, not to bite prey. Its larva, the hellgrammite, lives for up to three years under stones in fast, clean streams, hunting other insect larvae with strong jaws, and is a favourite fishing bait.",
+   "v": "Крупное насекомое востока Северной Америки с дымчатыми крыльями с сетью жилок размахом до 12-14 см. У самца огромные, похожие на бивни жвалы длиной до 4 см: ими он сражается с соперниками и удерживает самку, а не кусает добычу. Его личинка до трёх лет живёт под камнями быстрых чистых ручьёв и охотится на других личинок насекомых мощными челюстями; рыболовы ценят её как наживку."
+  },
+  {
    "k": "A large lungfish of Triassic rivers and lakes, from the Late Triassic of Austria, about 230 million years ago. It had a long, heavy body with big round scales, fleshy paddle-like fins and a fin fringe running round the tail, much like the living Australian lungfish. Its fan-shaped, ridged tooth plates crushed snails, crayfish and plants, and it could gulp air when the water became warm and stale.",
    "v": "Крупная двоякодышащая рыба триасовых рек и озёр из позднего триаса Австрии, около 230 миллионов лет назад. У неё было длинное массивное тело с крупной округлой чешуёй, мясистые веслообразные плавники и плавниковая кайма вокруг хвоста — всё это очень напоминает современного австралийского рогозуба. Её веерообразные ребристые зубные пластины дробили улиток, раков и растения, а когда вода становилась тёплой и застойной, она могла заглатывать воздух."
+  },
+  {
+   "k": "A large oyster 10-25 cm long, native to the coasts of Japan, Korea and China, with a rough, frilly, elongate shell in white, grey and purple. It cements its deep lower valve to rock or to other oysters and builds reefs, filtering great amounts of water. It is the most farmed shellfish in the world and has spread to coasts on every continent except Antarctica, where it often pushes out native oysters.",
+   "v": "Крупная устрица длиной 10-25 см, родом с побережий Японии, Кореи и Китая, с грубой, складчатой, вытянутой раковиной белого, серого и лилового цвета. Она прирастает глубокой нижней створкой к камням или другим устрицам и строит рифы, отфильтровывая огромные объёмы воды. Это самый массово выращиваемый моллюск в мире; она распространилась по побережьям всех континентов, кроме Антарктиды, и часто вытесняет местных устриц."
+  },
+  {
+   "k": "A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets. Like them it probably lived in colonies, building nests of paper made from chewed plant fibres, and hunted caterpillars and other insects to feed its larvae. Workers defended the nest together with painful stings.",
+   "v": "Крупная бумажная оса из позднеэоценовых озёрных отложений Флориссанта в Колорадо возрастом около 34 миллионов лет, родственница нынешних ос-полистов, обыкновенных ос и шершней. Как и они, она, вероятно, жила колониями, строила гнёзда из бумаги из пережёванных растительных волокон и охотилась на гусениц и других насекомых, чтобы кормить личинок. Рабочие осы сообща защищали гнездо болезненными ужалениями."
   },
   {
    "k": "A large plant eater, about 3 metres long, from the Early to Middle Triassic of South Africa, about 245 million years ago, and a distant relative of mammals. It had a barrel-shaped body, sturdy legs, a long, high snout ending in a horny beak and a pair of short tusks. It sheared tough plants with its beak and was one of the biggest land animals of its time.",
@@ -299,6 +427,10 @@
   {
    "k": "A large rhizodont, a fang-toothed lobe-finned fish probably about 1.8 metres long, from the Late Devonian rivers of Pennsylvania and New York, about 365 million years ago. Its huge pectoral fins were stiffened by eight finger-like bones, an independent experiment in building a limb. It lay in wait in the river and lunged at passing fish.",
    "v": "Крупный ризодонт — лопастепёрая рыба с клыками, длиной, вероятно, около 1,8 метра, из рек Пенсильвании и Нью-Йорка позднего девона, около 365 миллионов лет назад. Его огромные грудные плавники поддерживали восемь похожих на пальцы костей — самостоятельный эксперимент по созданию конечности. Он подстерегал в реке проплывающую рыбу и бросался на неё."
+  },
+  {
+   "k": "A large scallop 10-15 cm across from the north-east Atlantic, with a flat reddish-brown upper valve, a deeply cupped paler lower valve and two ears beside the straight hinge. It lies sunk into a hollow in sand or gravel, watching with up to 200 tiny blue eyes along the edge of its mantle. When a starfish comes near, it swims away by clapping its valves together and shooting out jets of water.",
+   "v": "Крупный морской гребешок шириной 10-15 см из северо-восточной Атлантики с плоской красно-бурой верхней створкой, глубоко выпуклой более светлой нижней створкой и двумя «ушками» по бокам прямого замочного края. Он лежит, погрузившись в ямку в песке или гравии, и следит за окружающим до 200 крошечными голубыми глазками по краю мантии. Когда приближается морская звезда, он уплывает, хлопая створками и выбрасывая струи воды."
   },
   {
    "k": "A large scallop from the Pliocene seas of Virginia and North Carolina, up to about 17 centimetres across, with broad radiating ribs. Like living scallops it lay on the sea floor filtering food from the water, watched with a row of small eyes along its mantle, and could clap its valves to swim away from danger. It was the first fossil from North America ever illustrated.",
@@ -321,6 +453,22 @@
    "v": "Крупная белая сова арктической тундры длиной около 65 см и с размахом крыльев 1,5 м, которая в ледниковый период вместе с холодом распространилась по всей Европе. Летом, во время полярного дня, она охотится днём, в основном на леммингов, и пара может съесть за сезон больше тысячи. Её оперение белое с тёмными поперечными пестринами, а лапы густо оперены для защиты от холода."
   },
   {
+   "k": "A large, round clam 6-8 cm across from the Devonian seas of eastern North America. Its thin, strongly swollen shell had its beaks in the middle of the hinge and was covered with many fine, crowded radial ribs. It probably lay reclined on one valve on the soft mud, filtering food from the water, and its relatives were among the commonest clams of the Devonian sea floor.",
+   "v": "Крупный округлый двустворчатый моллюск шириной 6-8 см из девонских морей востока Северной Америки. Его тонкая, сильно вздутая раковина имела макушки посередине замочного края и была покрыта множеством тонких частых радиальных рёбер. Вероятно, он лежал наклонно на одной створке на мягком иле, отфильтровывая пищу из воды; его родичи были одними из самых обычных двустворок девонского морского дна."
+  },
+  {
+   "k": "A large, thick, dark brown mussel 10-15 cm long that lives half buried in the gravel of clean, fast rivers in Europe and north-eastern North America. It can live for more than 100 years, among the longest of any invertebrate. Its tiny larvae spend their first months clinging to the gills of salmon or trout before dropping off to settle in the riverbed. Pearl fishing and polluted rivers have made it endangered.",
+   "v": "Крупный толстостенный тёмно-бурый моллюск длиной 10-15 см, живущий наполовину зарывшись в гравий чистых быстрых рек Европы и северо-востока Северной Америки. Он может жить более 100 лет — один из самых долгоживущих беспозвоночных. Его крошечные личинки первые месяцы проводят, прикрепившись к жабрам лосося или форели, а затем отпадают и поселяются на дне реки. Добыча жемчуга и загрязнение рек поставили его под угрозу исчезновения."
+  },
+  {
+   "k": "A large, top-shaped sea snail of the Early Jurassic seas of England and western Europe, up to about 10 cm across, with beaded spiral cords on its whorls. A deep slit cut back from the lip of its aperture let waste water out of the shell, leaving a smooth band round every whorl. Its living relatives, the slit snails of deep water, feed on sponges and are often called living fossils.",
+   "v": "Крупная кубаревидная морская улитка раннеюрских морей Англии и Западной Европы шириной до 10 см, с бусчатыми спиральными рёбрами на оборотах. Глубокая щель, врезанная в край устья, выпускала отработанную воду и оставляла на каждом обороте гладкую полосу. Её живые родственники — глубоководные плевротомарии — питаются губками, и их часто называют живыми ископаемыми."
+  },
+  {
+   "k": "A leaf-shaped fluke 2-3 cm long that lives in the bile ducts of sheep, cattle and other grazing mammals, feeding on blood and the lining of the ducts; it is one of the most important parasites of livestock and also infects people. Its eggs hatch in water into swimming larvae that enter a small mud snail, multiply inside it and leave as tadpole-like cercariae that encyst on grass, waiting to be eaten. One fluke can lay more than 20,000 eggs a day, and a heavy infection can kill a sheep. Flukes barely fossilise, so it stands in for the liver flukes of the plant-eating mammals that spread in the Paleogene.",
+   "v": "Листовидный сосальщик длиной 2–3 см, живущий в желчных протоках овец, коров и других пасущихся млекопитающих и питающийся кровью и выстилкой протоков; это один из важнейших паразитов скота, заражающий и людей. Из его яиц в воде выходят плавающие личинки, которые проникают в маленькую прудовую улитку, размножаются в ней и выходят наружу похожими на головастиков церкариями, которые инцистируются на траве и ждут, когда их съедят. Один сосальщик может откладывать более 20 000 яиц в день, а сильное заражение способно убить овцу. Сосальщики почти не сохраняются в ископаемом виде, поэтому он представляет печёночных сосальщиков растительноядных млекопитающих, распространившихся в палеогене."
+  },
+  {
    "k": "A lizard-like plant eater, about 2.5 metres long, from the Late Triassic of Texas, about 220 million years ago. Its short, deep skull had a toothless beak at the front and wide cheek teeth with three cutting crests, which give it its name and sliced up tough plants. Strong claws on its feet may have helped it dig for roots or climb.",
    "v": "Похожее на ящерицу растительноядное животное длиной около 2,5 метра из позднего триаса Техаса, около 220 миллионов лет назад. Его короткий высокий череп имел спереди беззубый клюв, а широкие щёчные зубы с тремя режущими гребнями, давшими ему название, нарезали жёсткие растения. Сильные когти на лапах, возможно, помогали ему выкапывать корни или лазать."
   },
@@ -333,12 +481,20 @@
    "v": "Длинная угреобразная морская рептилия длиной около 2 метров из среднетриасовых морей Альп, между Швейцарией и Италией, около 240 миллионов лет назад. У неё было узкое заострённое рыло со множеством мелких зубов, большие глаза и короткие конечности, а плавала она, изгибая очень длинный уплощённый хвост. Она относилась к талаттозаврам — группе морских рептилий, известной только из триаса."
   },
   {
+   "k": "A long, slender bristle worm that lives in tunnels in the coral rock of Pacific reefs, grazing algae. Once a year, in the night about a week after a full moon in October or November, the back half of every worm breaks off and swims to the surface, packed with eggs or sperm and guided by an eyespot on each segment. The sea turns into a writhing soup of spawning worm tails, which islanders in Samoa and Fiji scoop up and eat as a delicacy.",
+   "v": "Длинный тонкий многощетинковый червь, живущий в ходах в коралловой породе тихоокеанских рифов и соскребающий водоросли. Раз в год, ночью, примерно через неделю после полнолуния в октябре или ноябре, задняя половина каждого червя отрывается и всплывает к поверхности, наполненная икрой или спермой и направляемая глазком на каждом сегменте. Море превращается в кишащий суп из нерестящихся хвостов червей, которые жители Самоа и Фиджи собирают и едят как деликатес."
+  },
+  {
    "k": "A long, thin, flexible tube a few centimetres long and under a millimetre wide, made of tough, finely ringed organic material, from the very end of the Ediacaran into the early Cambrian. Its wall structure suggests it was built by a worm related to modern beard worms, which would make it one of the oldest known annelids. The tube sheltered the soft worm inside.",
    "v": "Длинная тонкая гибкая трубка длиной в несколько сантиметров и шириной меньше миллиметра из прочного, тонко кольчатого органического материала; встречается с самого конца эдиакария до раннего кембрия. Строение стенки говорит о том, что её строил червь, родственный современным погонофорам, что делает её одним из древнейших известных кольчатых червей. Трубка защищала мягкого червя внутри."
   },
   {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "Длиннотелый ранний тетрапод длиной около 1,5 метра из раннекаменноугольных пород Западной Виргинии возрастом около 330 миллионов лет. У него была плоская широкая голова с бороздками системы боковой линии, улавливавшей движение в воде, маленькие ноги и угревидное тело примерно с 40 позвонками впереди таза. Он почти всю жизнь проводил в воде, плавая за счёт боковых волнообразных изгибов тела и хватая рыбу."
+  },
+  {
+   "k": "A loriciferan less than half a millimetre long, its body sheathed in a vase-shaped corset of cuticle plates from which a spiny head pokes out. It lives three and a half kilometres down in the salty, oxygen-free brine of the L'Atalante basin in the Mediterranean, and was reported as the first animal to spend its whole life without oxygen, its cells powered by hydrogenosome-like organelles instead of mitochondria. Loriciferans are known back to the late Cambrian.",
+   "v": "Лорицифера длиной меньше полумиллиметра, тело которой заключено в вазовидный панцирь из кутикулярных пластинок, откуда высовывается шипастая голова. Она живёт на глубине трёх с половиной километров в солёном, лишённом кислорода рассоле впадины Аталанте в Средиземном море и была описана как первое животное, всю жизнь обходящееся без кислорода: её клетки получают энергию от органелл, похожих на гидрогеносомы, а не от митохондрий. Лорициферы известны с позднего кембрия."
   },
   {
    "k": "A low disc a few centimetres across with a raised rim, a central boss and fine radial creases, found in huge numbers in Newfoundland, about 565 million years old. Described in 1872, it was the first Ediacaran fossil ever named, long before anyone accepted that large organisms lived so early. Most of these discs were probably the buried anchors of fronds.",
@@ -365,6 +521,10 @@
    "v": "Варан длиной около 1,3 м из эоцена Северной Америки, близкий родственник современных варанов и первая ископаемая ящерица, описанная на этом континенте. Он охотился на мелких животных, ел яйца и находил дорогу по запаху, выбрасывая раздвоенный язык. Это единственное известное челюстное позвоночное с четырьмя глазами: кроме двух обычных глаз у него было два светочувствительных глаза на макушке."
   },
   {
+   "k": "A monogenean flatworm only half a millimetre long that lives on the skin and fins of young Atlantic salmon, holding on with a disc of hooks at its tail and grazing on skin and mucus. It gives birth to live young that already carry their own daughters inside them, like Russian dolls, so a single worm can become thousands within weeks. Carried to Norway with salmon from the Baltic, whose fish tolerate it, it wiped out the young salmon of dozens of Norwegian rivers. Monogeneans leave no fossils; it stands in for the skin parasites of fishes in the Permian, when eggs in a fossil shark dropping show that parasitic flatworms already existed.",
+   "v": "Моногенетический сосальщик длиной всего полмиллиметра, живущий на коже и плавниках молоди атлантического лосося: он держится крючковатым диском на заднем конце и соскребает кожу и слизь. Он рождает живых детёнышей, в которых уже сидят их собственные дочери, как в матрёшке, так что один червь за несколько недель превращается в тысячи. Завезённый в Норвегию с балтийскими лососями, которые к нему устойчивы, он истребил молодь лосося в десятках норвежских рек. Моногенеи не оставляют окаменелостей; он представляет кожных паразитов рыб пермского периода, когда яйца в окаменелом помёте акулы показывают, что паразитические плоские черви уже существовали."
+  },
+  {
    "k": "A mouse-sized multituberculate about 10 centimetres long from the Late Cretaceous deserts of Mongolia. Multituberculates were the rodents of the dinosaur age, with gnawing front teeth and cheek teeth carrying rows of little cusps for grinding seeds and plants. Kryptobaatar probably sheltered in burrows from the heat and from predators.",
    "v": "Многобугорчатое млекопитающее размером с мышь, длиной около 10 сантиметров, из пустынь Монголии позднего мела. Многобугорчатые были «грызунами» эпохи динозавров: у них были резцы для грызения и щёчные зубы с рядами мелких бугорков для перетирания семян и растений. Криптобатар, вероятно, прятался в норах от жары и хищников."
   },
@@ -377,6 +537,18 @@
    "v": "Похожий на наутилуса головоногий моллюск с гладкой туго свёрнутой раковиной около 15 см в поперечнике из морей всего мира от эоцена до миоцена. Внутри перегородки между камерами встречались с раковиной глубокими зигзагообразными линиями, отсюда и название. Как современный наутилус, он поднимался и опускался, меняя количество газа в раковине, и ловил креветок, рыбу и падаль многочисленными щупальцами."
   },
   {
+   "k": "A nearly blind army ant of the rainforests of Central and South America, whose colonies of several hundred thousand workers have no fixed nest. Each day they sweep over the forest floor in a raid up to 15 m wide, killing insects, spiders and other small animals that cannot flee, while birds follow to catch what jumps away. At night the workers link their bodies into a living nest round the queen, and soldiers with huge hooked mandibles guard the columns.",
+   "v": "Почти слепой бродячий муравей тропических лесов Центральной и Южной Америки, чьи колонии из нескольких сотен тысяч рабочих не имеют постоянного гнезда. Каждый день они прочёсывают лесную подстилку фронтом шириной до 15 м, убивая насекомых, пауков и других мелких животных, которые не успели убежать, а за ними следуют птицы, ловящие выскочившую добычу. Ночью рабочие сцепляются телами в живое гнездо вокруг матки, а солдаты с огромными крючковидными жвалами охраняют колонны."
+  },
+  {
+   "k": "A palaeodictyopteran from the Early Permian of the Saar-Nahe region of Germany, about 295 million years old. On its small head it carried a slender beak more than 3 centimetres long, a drinking straw for sucking juices, spores and seeds out of plants. Small winglets sat in front of its two pairs of long, outspread wings, and its long forelegs may have held plants steady while it fed.",
+   "v": "Палеодиктиоптера из ранней перми области Саар-Наэ в Германии возрастом около 295 миллионов лет. На маленькой голове у неё был тонкий хоботок длиной более 3 сантиметров — соломинка для высасывания соков, спор и семян из растений. Перед двумя парами длинных распростёртых крыльев сидели маленькие крылышки, а длинными передними ногами она, возможно, придерживала растения во время еды."
+  },
+  {
+   "k": "A palaeodictyopteran from the Late Carboniferous coal measures of Ayrshire in Scotland, about 310 million years old, with a wingspan of well over 10 centimetres. Its name means 'stone mantis', but it was no mantis: like its relatives it held two pairs of long wings straight out, had a third, smaller pair of winglets in front of them, and used a sucking beak to feed on plant juices and spores. It was named in 1876, when fossil insects this old were still a great rarity.",
+   "v": "Палеодиктиоптера из позднекаменноугольных угольных пластов Эйршира в Шотландии возрастом около 310 миллионов лет, с размахом крыльев намного больше 10 сантиметров. Её название означает «каменный богомол», но богомолом она не была: как и родичи, она держала две пары длинных крыльев распластанными, имела перед ними третью пару маленьких крылышек и сосущим хоботком питалась соками растений и спорами. Её описали в 1876 году, когда столь древние ископаемые насекомые были ещё большой редкостью."
+  },
+  {
    "k": "A palaeoniscoid, one of the early ray-finned fishes, about 15 centimetres long, from the Late Carboniferous swamps and lagoons of Ohio and Illinois, about 310 million years ago. Its slender body was covered in thick, shiny, diamond-shaped scales, and it had large eyes, a wide mouth full of small sharp teeth and an uneven tail with a long upper lobe. Early ray-finned fishes like it gave rise to almost all the fish alive today; it hunted small crustaceans and young fish.",
    "v": "Палеонисковая рыба, одна из ранних лучепёрых, длиной около 15 сантиметров, из позднекаменноугольных болот и лагун Огайо и Иллинойса, около 310 миллионов лет назад. Её стройное тело покрывала толстая блестящая ромбическая чешуя, у неё были большие глаза, широкий рот, полный мелких острых зубов, и неравнолопастной хвост с длинной верхней лопастью. От таких ранних лучепёрых рыб произошли почти все ныне живущие рыбы; она охотилась на мелких ракообразных и молодь рыб."
   },
@@ -385,12 +557,28 @@
    "v": "Петалодонт — вымерший родственник химер — из известняка Бэр-Галч в Монтане, живший около 320 миллионов лет назад. Его тело было почти круглым плоским диском, примерно одинаковым в высоту и длину, с огромными крыловидными грудными плавниками, высоким плавником вдоль спины и маленьким ртом с лепестковидными зубами. Вероятно, он медленно плавал среди рифов, управляя широкими плавниками и скусывая мелких животных с губок и морского дна."
   },
   {
+   "k": "A pinkish worm about a centimetre long whose head bends back like a hook. Its larvae live in warm, moist soil and burrow in through the bare skin of the feet, travel to the lungs, are coughed up and swallowed, and settle in the small intestine, where the adult clamps on with sharp cutting plates and drinks blood. Hundreds of millions of people carry it, and heavy infections cause anaemia.",
+   "v": "Розоватый червь длиной около сантиметра, головной конец которого загнут назад, как крючок. Его личинки живут в тёплой влажной почве и проникают через кожу босых ног, попадают в лёгкие, откашливаются и проглатываются и поселяются в тонкой кишке, где взрослый червь впивается острыми режущими пластинками в стенку и пьёт кровь. Им заражены сотни миллионов людей, а сильное заражение вызывает анемию."
+  },
+  {
    "k": "A plant-eating relative of crocodiles, about 2.5 metres long, from the Middle Triassic of Hunan, China, about 245 million years ago. It had no teeth at all, only a sharp horny beak (its species name, adentus, means \"toothless\"), and a tall sail of long spines along its back. Many skeletons were found together, so it probably lived in groups.",
    "v": "Растительноядный родственник крокодилов длиной около 2,5 метра из среднего триаса провинции Хунань (Китай), около 245 миллионов лет назад. У него совсем не было зубов, только острый роговой клюв (видовое название adentus означает «беззубый»), и высокий парус из длинных отростков вдоль спины. Много скелетов найдено вместе, так что он, вероятно, жил группами."
   },
   {
    "k": "A plant-eating synapsid about 1.2 metres long from the Early Permian of Texas, around 280 million years ago, a smaller relative of Cotylorhynchus. It had a tiny head with a short, overhanging snout and a huge, barrel-shaped body holding a long gut for digesting tough plants. Slow and bulky, it relied on its weight and strong clawed limbs rather than speed.",
    "v": "Растительноядный синапсид длиной около 1,2 метра из ранней перми Техаса, около 280 миллионов лет назад, меньший родственник котилоринха. У него была крошечная голова с короткой нависающей мордой и огромное бочкообразное тело с длинным кишечником для переваривания жёстких растений. Медлительный и грузный, он полагался на свой вес и сильные когтистые лапы, а не на скорость."
+  },
+  {
+   "k": "A plump, creamy-white moth bred in China from the wild silkmoth for about 5,000 years. Its caterpillar, the silkworm, eats only mulberry leaves and spins a cocoon of a single silk thread up to 900 m long, the source of silk. The adults cannot fly or eat and no longer live in the wild; the female attracts males with bombykol, the first insect scent signal ever identified.",
+   "v": "Пухлая кремово-белая бабочка, которую в Китае около 5000 лет выводили из дикого шелкопряда. Её гусеница, шелковичный червь, ест только листья шелковицы и плетёт кокон из одной шёлковой нити длиной до 900 м — из неё и получают шёлк. Взрослые бабочки не умеют ни летать, ни есть и больше не живут в природе; самка привлекает самцов бомбиколом — первым в истории выделенным феромоном насекомых."
+  },
+  {
+   "k": "A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water. It glides over the reef on cilia or swims in open water by rippling its frilly edges, and hunts small invertebrates such as colonial sea squirts, engulfing them with a pharynx pushed out from its belly. Like its relatives it is a hermaphrodite that mates by penis fencing: two worms duel to stab sperm into each other. Flatworms leave no fossils, so it stands in for the soft polyclads that probably lived on the first reefs of the Ordovician.",
+   "v": "Многоветвистая турбеллярия длиной 5–8 см с коралловых рифов Индо-Тихоокеанского региона, бархатисто-чёрная, с каймой из ярко-оранжевой, полупрозрачной серой и тонкой белой полос, и с двумя ушковидными складками спереди, которыми она пробует воду на вкус. Она скользит по рифу на ресничках или плавает в толще воды, волнообразно изгибая гофрированные края, и охотится на мелких беспозвоночных, например колониальных асцидий, обволакивая их глоткой, выдвинутой из брюшной стороны. Как и её родичи, это гермафродит, спаривающийся «фехтованием пенисами»: два червя сражаются, стараясь впрыснуть друг другу сперму. Плоские черви не оставляют окаменелостей, поэтому она представляет мягкотелых поликлад, которые, вероятно, жили уже на первых рифах ордовика."
+  },
+  {
+   "k": "A praying mantis of the Southeast Asian rainforests that looks like a flower: white and pink, with broad petal-shaped lobes on its legs. Females grow to about 6-7 cm, males to less than half that. It waits on twigs and leaves, and pollinating insects such as bees and butterflies come to it as if to a blossom, to be snatched with its spiny forelegs.",
+   "v": "Богомол тропических лесов Юго-Восточной Азии, похожий на цветок: бело-розовый, с широкими лопастями в форме лепестков на ногах. Самки вырастают примерно до 6-7 см, самцы — меньше чем вдвое мельче. Он поджидает на веточках и листьях, а насекомые-опылители, такие как пчёлы и бабочки, подлетают к нему, как к цветку, и попадают в его шипастые передние ноги."
   },
   {
    "k": "A predatory fish about 1.5 metres long, nicknamed the sabre-toothed herring for the pair of huge fangs at the front of its jaws. It was one of the most common fish of the Late Cretaceous seas and hunted smaller fish, while itself being eaten by mosasaurs, sharks and seabirds. Despite its name it was related to modern lizardfish, not herrings.",
@@ -403,6 +591,10 @@
   {
    "k": "A primitive starfish relative several centimetres across, close to the common ancestor of sea stars and brittle stars. Its five broad, petal-shaped arms were stiffened by rows of rod-like plates running out from the middle of each arm like the ribs of a leaf. It lay on the sea floor and fed on detritus and organic films.",
    "v": "Примитивный родственник морских звёзд шириной несколько сантиметров, близкий к общему предку морских звёзд и офиур. Его пять широких лепестковидных лучей укреплялись рядами палочковидных пластинок, расходившихся от середины каждого луча, как жилки листа. Он лежал на дне и питался детритом и органическими плёнками."
+  },
+  {
+   "k": "A pygmy grasshopper less than a centimetre long in Early Miocene Dominican amber, about 18 million years old, named after David Attenborough. Its back is covered by the long, keeled shield typical of pygmy grasshoppers, but unlike its living relatives it still had small forewings and remnants of hind wings, a glimpse of a lineage in the middle of losing its wings. Pygmy grasshoppers graze on algae, mosses and plant debris on damp ground and leap away with their strong hind legs.",
+   "v": "Прыгунчик длиной меньше сантиметра в раннемиоценовом доминиканском янтаре возрастом около 18 миллионов лет, названный в честь Дэвида Аттенборо. Его спину покрывает длинный килеватый щит, типичный для прыгунчиков, но, в отличие от живущих родичей, у него ещё были маленькие надкрылья и остатки задних крыльев — взгляд на род, находящийся в процессе утраты крыльев. Прыгунчики поедают водоросли, мхи и растительные остатки на сырой земле и спасаются прыжком на сильных задних ногах."
   },
   {
    "k": "A quail-sized bird from the very end of the Cretaceous in Belgium, nicknamed the Wonderchicken. It is one of the oldest modern birds known, an early relative of both chickens and ducks, with long legs for wading along the shore. Its relatives survived the asteroid that wiped out the other dinosaurs.",
@@ -437,12 +629,20 @@
    "v": "Родственник трилобитов длиной около 4 см, тело которого покрывали лишь два гладких неминерализованных щита: один над головой, другой над туловищем. У него были длинные усики и много пар ног с шипастыми внутренними краями, которыми он, вероятно, хватал и разрывал мелких животных и падаль на дне. Без твёрдого известкового панциря он защищён лишь умеренно."
   },
   {
+   "k": "A ribbon worm of North Sea and Atlantic shores, only a few millimetres thick but usually 5 to 15 m long, and one of the longest animals on Earth; a specimen of 55 m was reported in 1864. Dark brown, soft and slimy, it lies tangled in knots under stones and hunts worms and small crustaceans by shooting out a long, sticky proboscis. Its mucus carries toxins that make it inedible to most predators. Ribbon worms are known from fossils back to the Carboniferous.",
+   "v": "Немертина побережий Северного моря и Атлантики толщиной всего в несколько миллиметров, но обычно длиной от 5 до 15 м — одно из самых длинных животных на Земле; в 1864 году сообщалось об экземпляре длиной 55 м. Тёмно-бурая, мягкая и слизистая, она лежит клубком под камнями и ловит червей и мелких ракообразных, выстреливая длинный липкий хобот. Её слизь содержит токсины, и большинство хищников её не едят. Немертины известны в ископаемом состоянии с каменноугольного периода."
+  },
+  {
    "k": "A rosette of woolly leaves sending up one tall spike of yellow flowers.",
    "v": "Розетка войлочных листьев, из которой поднимается высокий колос жёлтых цветков."
   },
   {
    "k": "A rosette-shaped disc about 12 cm across from South Australia, about 555 million years old: a smooth central dome surrounded by rings of rounded lobes that grew larger toward the edge. First described as a jellyfish, it may instead have been a holdfast or a microbial colony. It is named after the geologist and polar explorer Douglas Mawson.",
    "v": "Розетковидный диск диаметром около 12 см из Южной Австралии, возрастом около 555 миллионов лет: гладкий центральный купол, окружённый кольцами округлых лопастей, увеличивающихся к краю. Сначала его описали как медузу, но он мог быть прикрепительным диском или микробной колонией. Назван в честь геолога и полярного исследователя Дугласа Моусона."
+  },
+  {
+   "k": "A rosy, half-millimetre rotifer of ponds, puddles and wet moss that sweeps bacteria and algae into its mouth with two whirling, cilia-fringed wheels. Bdelloid rotifers have no males at all and have reproduced by cloning for tens of millions of years, picking up genes from bacteria and fungi instead; when their pool dries they shrivel and can revive years later, even after freezing or strong radiation. Bdelloids are known from Miocene amber, and some frozen for 24,000 years in Siberian permafrost have been revived.",
+   "v": "Розоватая коловратка длиной полмиллиметра из прудов, луж и мокрого мха, загоняющая бактерии и водоросли в рот двумя вращающимися колёсами с бахромой ресничек. У бделлоидных коловраток вовсе нет самцов: они размножаются клонированием десятки миллионов лет, зато заимствуют гены у бактерий и грибов; когда их лужа пересыхает, они сморщиваются и могут ожить через годы, даже после замораживания или сильного облучения. Бделлоиды известны из миоценового янтаря, а некоторых, пролежавших 24 000 лет в сибирской вечной мерзлоте, удалось оживить."
   },
   {
    "k": "A salamander about 23 cm long from the lakes of the Valley of Mexico that never grows up: it keeps its feathery external gills and lives in water all its life, yet breeds. It can regrow lost legs, its tail, parts of its spinal cord and even its heart. Once common, it now survives wild only in the canals of Xochimilco.",
@@ -457,6 +657,10 @@
    "v": "Блюдцевидная губка диаметром примерно до 10 см из силура, особенно распространённая в Теннесси. Её скелет состоял из крупных звёздчатых кальцитовых спикул с шестью лучами, покрывавших всю поверхность. Она лежала на морском дне и отфильтровывала пищу из воды, втягиваемой через поры."
   },
   {
+   "k": "A scorpionfly about 2.8 centimetres long from the Middle Jurassic of Daohugou in Inner Mongolia, China, about 165 million years old. It had a long, tube-like, hairy proboscis for sipping the sugary pollination drops of extinct seed plants, so it probably carried their pollen, tens of millions of years before flowers appeared. Its four long wings were banded and spotted with dark brown.",
+   "v": "Скорпионница длиной около 2,8 сантиметра из средней юры Даохугоу во Внутренней Монголии (Китай) возрастом около 165 миллионов лет. Длинным трубчатым волосистым хоботком она пила сладкие опылительные капли вымерших семенных растений и, вероятно, переносила их пыльцу — за десятки миллионов лет до появления цветков. Её четыре длинных крыла были покрыты тёмно-коричневыми перевязями и пятнами."
+  },
+  {
    "k": "A sea lily about 30 centimetres tall from the Middle Devonian reefs of Germany, about 385 million years ago. It had five broad, thick arms that closed tightly together into a cone like a cypress cone, and it opened them like a flower to catch food from the current. Its stalk anchored it among the corals and sponges of the reef.",
    "v": "Морская лилия высотой около 30 сантиметров с рифов среднего девона Германии, около 385 миллионов лет назад. Пять её широких толстых рук плотно смыкались в конус, похожий на кипарисовую шишку, а раскрывались, как цветок, чтобы ловить пищу из течения. Стебель удерживал её среди кораллов и губок рифа."
   },
@@ -469,12 +673,20 @@
    "v": "Морская рептилия длиной около 5 метров из среднего триаса Гуйчжоу (Китай), около 245 миллионов лет назад, с чрезвычайно длинной шеей из более чем 30 позвонков — намного длиннее тела. Возможно, длинная шея позволяла ей бесшумно подбираться к рыбе, пока тело оставалось далеко позади, а затем хватать добычу клыковидными зубами. Окаменелость с нерождённым детёнышем внутри показывает, что она рожала в море, — это первая подобная находка в её ветви рептилий."
   },
   {
+   "k": "A sea snail a few centimetres across from the Middle Devonian seas of Germany, the namesake of the bellerophontids, a group that lasted from the Cambrian to the Triassic. Its globe-shaped shell was coiled flat in one plane and symmetrical from side to side, with a broad, flared mouth and a raised band along the middle of its back, traced by a slit in the lip that let waste water out. It crept over the sea floor grazing algae and microbial films.",
+   "v": "Морская улитка шириной несколько сантиметров из среднедевонских морей Германии, давшая имя беллерофонтидам — группе, жившей от кембрия до триаса. Её шаровидная раковина была свёрнута в одной плоскости и симметрична, с широким раструбом устья и выпуклой полосой посередине спины — следом щели в краю устья, через которую выходила отработанная вода. Она ползала по дну, соскабливая водоросли и микробные плёнки."
+  },
+  {
    "k": "A sea snail about 4 centimetres long from the Devonian seas of North America, with a loosely coiled, cap-shaped shell covered in hollow spines. It spent its whole adult life clamped onto a crinoid, right over its anus, and lived off the crinoid's waste or stolen food. Fossils of crinoids still carrying their snail are common.",
    "v": "Морская улитка длиной около 4 сантиметров из девонских морей Северной Америки со свободно закрученной колпачковидной раковиной, покрытой полыми шипами. Взрослой она всю жизнь сидела на морской лилии прямо над её анальным отверстием и жила за счёт её выделений или украденной пищи. Окаменелые морские лилии вместе с их улиткой встречаются часто."
   },
   {
    "k": "A sea snail about 5 cm across from the Silurian reefs of Gotland, Sweden, and England. Its low, top-shaped shell had a thin, flat frill running round the edge of every whorl like the brim of a hat, which gives it its name, 'winged'. The frill may have kept it from sinking into soft mud and made it hard for predators to grip. It crept over the sea floor grazing on films of microbes and debris.",
    "v": "Морская улитка около 5 см в поперечнике с силурийских рифов Готланда (Швеция) и Англии. Её низкая кубаревидная раковина имела тонкую плоскую оторочку, тянувшуюся по краю каждого оборота, как поля шляпы, — отсюда название «крылатый». Оторочка, возможно, не давала улитке погружаться в мягкий ил и мешала хищникам ухватить раковину. Улитка ползала по морскому дну, соскребая плёнки микробов и детрита."
+  },
+  {
+   "k": "A sea snail of the Early Cretaceous seas of Syria, Lebanon and the Middle East, with a very tall, needle-like shell of many low whorls, often 10-20 cm long. Inside, the whorls carried spiral folds that left only a narrow channel for the body. Nerineids lived in dense crowds on warm, shallow sea floors, slowly ploughing through the sediment and eating the organic matter in it, until the group died out at the end of the Cretaceous.",
+   "v": "Морская улитка раннемеловых морей Сирии, Ливана и Ближнего Востока с очень высокой игловидной раковиной из множества низких оборотов, часто длиной 10–20 см. Внутри обороты несли спиральные складки, оставлявшие телу лишь узкий ход. Неринеи жили плотными скоплениями на тёплом мелководном дне, медленно пропахивая осадок и поедая органику в нём, пока группа не вымерла в конце мела."
   },
   {
    "k": "A sea urchin from the Early Carboniferous seas of North America, about 335 million years ago, and a close relative of the ancestors of all living sea urchins. Its round shell, about 5 centimetres across, was built of overlapping plates, each bearing one large knob on which sat a long, stout spine covered in small thorns. It crept slowly over the sea floor grazing on algae, its thorny spines a strong defence against predators.",
@@ -501,8 +713,16 @@
    "v": "Серебристая рыба с чёрными пятнами длиной обычно 70–80 см, которая выводится в холодных галечных реках по обе стороны Северной Атлантики, растёт в море и возвращается на нерест. По запаху она находит ту самую реку, где родилась, и перепрыгивает водопады высотой более 3 м на пути к нерестилищам. У нерестящихся самцов нижняя челюсть загибается крюком."
   },
   {
+   "k": "A slender European insect about 2 cm long with black-spotted wings and a long beak-like head ending in jaws. The male carries the tip of his abdomen curled up over his back like a scorpion's sting, but it is only a harmless genital bulb. It scavenges dead and dying insects, even stealing them from spiders' webs, and the male courts the female with a gift of food. Scorpionflies belong to an ancient order that dates back to the Permian.",
+   "v": "Стройное европейское насекомое длиной около 2 см с пятнистыми чёрными крыльями и головой, вытянутой в длинный клюв с челюстями на конце. Самец держит конец брюшка загнутым над спиной, словно жало скорпиона, но это лишь безобидная половая капсула. Скорпионница питается мёртвыми и умирающими насекомыми, воруя их даже из паутины, а самец ухаживает за самкой, преподнося ей еду. Скорпионницы относятся к древнему отряду, известному с пермского периода."
+  },
+  {
    "k": "A slender anaspid, a jawless fish about 8 cm long from the Silurian of southern Scotland. Unlike its relatives it was almost naked: only a crest of hooked scales along its back and a row of thin, rod-like bones over the gills. It swam with a big down-turned tail in lagoons and coastal waters and sucked up small food with its jawless mouth.",
    "v": "Стройный анаспид — бесчелюстная рыба длиной около 8 см из силура юга Шотландии. В отличие от родственников, он был почти голым: лишь гребень из крючковидных чешуй вдоль спины и ряд тонких палочковидных косточек над жабрами. Он плавал в лагунах и прибрежных водах, работая большим, загнутым вниз хвостом, и всасывал мелкую пищу бесчелюстным ртом."
+  },
+  {
+   "k": "A slender bristle worm a few centimetres long from the Middle Cambrian of British Columbia, with dozens of segments, each bearing a pair of two-branched legs with fans of bristles. Its head carried a median antenna, a pair of long palps and, unusually, bristles of its own. This suggests that the head appendages of annelids began as parapodia like those on the body, and it is one of the best-known early annelids.",
+   "v": "Стройный многощетинковый червь длиной несколько сантиметров из среднего кембрия Британской Колумбии, с десятками сегментов, на каждом из которых была пара двуветвистых ножек с пучками щетинок. На голове у него были непарная антенна, пара длинных пальп и, что необычно, собственные щетинки. Это говорит о том, что головные придатки кольчатых червей возникли из параподий, подобных тем, что на теле; это один из наиболее изученных ранних кольчецов."
   },
   {
    "k": "A slender sea scorpion about 15 cm long, known from exceptionally preserved fossils in South Africa that even show its muscles and gills. It had short, spiny front legs to grab prey, long walking legs and a pair of big swimming paddles ending in a claw. A quick hunter, it lived in cold seas at the end of the Ordovician.",
@@ -517,6 +737,10 @@
    "v": "Стройный червь длиной несколько сантиметров, родственник приапулид, тело которого делилось на множество тонких колец, усеянных крошечными пластинками. Спереди был хобот с венчиками мелких крючьев, который он выбрасывал, чтобы цепляться за ил при рытье. Он жил в толще и на поверхности мягкого морского дна."
   },
   {
+   "k": "A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate. It can regrow its whole body behind the eyes from a small piece, and its stem cells make it a laboratory model for the study of regeneration and ageing. Macrostomids branch off near the base of the flatworm tree, but soft worms this small leave no fossils, so it stands in for the tiny flatworms that probably crept through the sediments of the Cambrian sea floor.",
+   "v": "Тонкий, почти прозрачный плоский червь длиной около 1,5 мм, который скользит между песчинками на побережье северной Адриатики, питается диатомовыми водорослями и держится клейкими железами лопатовидной хвостовой пластинки. Из небольшого кусочка он может восстановить всё тело позади глаз, а его стволовые клетки сделали его модельным животным для изучения регенерации и старения. Макростомиды отделились у самого основания древа плоских червей, но такие мелкие мягкие черви не оставляют окаменелостей, поэтому он представляет крошечных плоских червей, которые, вероятно, ползали в осадках кембрийского морского дна."
+  },
+  {
    "k": "A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a long fin fold under its body and as many as 30 gill openings in a row. It fed on tiny particles and plankton and is one of the last of the anaspid-like fishes.",
    "v": "Тонкая угреобразная бесчелюстная рыба длиной около 12 сантиметров из позднего девона Мигуаша в Квебеке, около 380 миллионов лет назад. У неё не было панциря, под телом тянулась длинная плавниковая складка, а в ряд шли до 30 жаберных отверстий. Она питалась мельчайшими частицами и планктоном и была одной из последних рыб, похожих на анаспид."
   },
@@ -527,6 +751,10 @@
   {
    "k": "A slender, upside-down cone up to about 15 cm tall from Newfoundland, about 565 million years old. It stood point-down in the sediment and widened to an open top, and may have been an early sponge that drew water in through its walls and pumped it out of the top. If so, it is one of the oldest sponges large enough to see.",
    "v": "Тонкий перевёрнутый конус высотой до 15 см с Ньюфаундленда, живший около 565 миллионов лет назад. Он стоял остриём вниз в осадке и расширялся к открытой вершине; возможно, это была ранняя губка, которая втягивала воду через стенки и выталкивала её через верх. Если так, это одна из древнейших губок, видимых невооружённым глазом."
+  },
+  {
+   "k": "A slim, dark true bug about 1 cm long that walks on the surface of European ponds and slow streams. Water-repellent hairs on its long middle and hind legs keep it on the surface film, and it rows across it in quick jerks. It feels the ripples made by insects that fall into the water, rushes over and grabs them with its short front legs.",
+   "v": "Стройный тёмный клоп длиной около 1 см, бегающий по поверхности прудов и медленных ручьёв Европы. Водоотталкивающие волоски на длинных средних и задних ногах удерживают его на поверхностной плёнке, по которой он скользит быстрыми гребками. Он чувствует рябь от упавших в воду насекомых, подбегает и хватает их короткими передними ногами."
   },
   {
    "k": "A slim, fast ambush hunter of the Middle Triassic seas, about 240 million years ago, shaped much like a modern garfish or barracuda. Its long, needle-like snout was lined with sharp teeth, and its dorsal and anal fins sat far back near the tail to give a sudden burst of speed. Saurichthys was one of the most widespread fishes of the Triassic, found from China to Europe.",
@@ -561,6 +789,10 @@
    "v": "Небольшое чашевидное или мешковидное животное высотой в несколько сантиметров из Намибии, жившее около 545 миллионов лет назад. Его стенки были простёганы узкими трубчатыми камерами, поднимавшимися зигзагом по бокам, и оно жило, частично зарывшись в песок. Оно принадлежало к той же странной группе, что Эрниетта и Птеридиниум."
   },
   {
+   "k": "A small deep-sea worm, a few centimetres long, that lives only on the bones of dead whales on the sea floor. It has no mouth or gut: green root-like tissue bores into the bone and dissolves it, and bacteria inside the roots digest the fats and protein, while its red feathery plumes take up oxygen. The worms seen are all females; dwarf males live in a cluster inside each female's tube. Borings in fossil bones show that its relatives ate the bones of marine reptiles in the Cretaceous.",
+   "v": "Небольшой глубоководный червь длиной несколько сантиметров, живущий только на костях мёртвых китов на морском дне. У него нет ни рта, ни кишечника: зелёная корнеобразная ткань проникает в кость и растворяет её, а бактерии внутри «корней» переваривают жиры и белки, тогда как красные перистые султаны поглощают кислород. Все видимые черви — самки; карликовые самцы живут группой внутри трубки каждой самки. Ходы в ископаемых костях показывают, что его родственники поедали кости морских рептилий в меловом периоде."
+  },
+  {
    "k": "A small deer-like ruminant that lived on the Miocene island of Gargano, now part of Italy. It had five horns, one long horn up the middle of the nose and a pair above each eye, and long, sabre-like upper canines like a musk deer. With no large predators on its island, it evolved into several sizes of this strange form.",
    "v": "Небольшое похожее на оленя жвачное, жившее на миоценовом острове Гаргано, ныне части Италии. У него было пять рогов — один длинный посреди носа и по паре над каждым глазом — и длинные саблевидные верхние клыки, как у кабарги. Поскольку крупных хищников на острове не было, эта странная форма развилась в нескольких размерах."
   },
@@ -579,6 +811,10 @@
   {
    "k": "A small early tetrapod about 25 centimetres long whose name means 'creature from the black lagoon', found in the rocks of an ancient volcanic lake in Scotland, about 335 million years old. It mixed features of several early tetrapod groups, with a short head, large keyhole-shaped eye openings and slim limbs, and is thought to be a small relative of the baphetids. It probably hunted insects, scorpions and other small animals around the warm lake shores.",
    "v": "Маленький ранний тетрапод длиной около 25 сантиметров, чьё название означает «существо из чёрной лагуны», найденный в породах древнего вулканического озера в Шотландии возрастом около 335 миллионов лет. Он сочетал признаки нескольких групп ранних тетраподов — короткую голову, большие глазницы в форме замочной скважины и тонкие конечности — и считается мелким родственником бафетид. Вероятно, он охотился на насекомых, скорпионов и других мелких животных на тёплых берегах озера."
+  },
+  {
+   "k": "A small freshwater mussel 2-3 cm long with a pointed, triangular shell striped with dark zigzags, native to the rivers around the Black and Caspian Seas. It anchors itself to any hard surface with byssus threads and breeds so fast that it forms crusts of thousands per square metre. Carried in ships' ballast water, it has invaded lakes and rivers across Europe and North America, clogging water pipes and smothering native mussels.",
+   "v": "Небольшой пресноводный моллюск длиной 2-3 см с заострённой треугольной раковиной в тёмных зигзагообразных полосах, родом из рек бассейнов Чёрного и Каспийского морей. Он прикрепляется биссусом к любой твёрдой поверхности и размножается так быстро, что образует корки из тысяч особей на квадратный метр. Попав с балластными водами судов, он заселил озёра и реки Европы и Северной Америки, забивая водопроводные трубы и душа местных двустворок."
   },
   {
    "k": "A small freshwater shark about 70 centimetres long from the Early Permian lakes and rivers of Europe. It had an eel-like body with a long ribbon of a dorsal fin running back to a pointed tail, and a long, straight spine sticking back from the top of its head. It hunted small fish and other little animals with its two-pronged teeth.",
@@ -617,6 +853,10 @@
    "v": "Небольшая амфибия из группы нектридий длиной около 30 сантиметров из позднекаменноугольных угольных болот Ирландии и Англии, около 310 миллионов лет назад. У неё было тело как у тритона с короткими ногами, длинный уплощённый плавательный хвост и плоская голова с короткими рожками в задних углах черепа — ранний вариант бумерангообразной головы её более позднего родственника диплокаулуса. Она жила в болотных водоёмах и ловила мелких беспозвоночных и рыбу."
   },
   {
+   "k": "A small nut clam about 2-3 cm long from the Middle and Late Ordovician seas of North America. Its smooth, swollen shell was rounded in front and drawn out behind into a blunt snout, and a row of many small, comb-like teeth locked the two valves together along the hinge. It lived buried in the soft mud with its hind end up, and it is the oldest bivalve known to have had siphons, tubes that drew water down to its gills from above the sea floor.",
+   "v": "Небольшой двустворчатый моллюск длиной около 2-3 см из морей среднего и позднего ордовика Северной Америки, родственник орехоидных нукулид. Его гладкая вздутая раковина была закруглена спереди и вытянута сзади в тупой «нос», а ряд многочисленных мелких гребенчатых зубов скреплял створки вдоль замка. Он жил зарывшись в мягкий ил задним концом вверх и является древнейшим известным двустворчатым моллюском с сифонами — трубками, подводившими воду к жабрам с поверхности дна."
+  },
+  {
    "k": "A small open-water trilobite whose head was dominated by two huge, bulging eyes that gave it almost all-round vision. Instead of crawling on the bottom it swam in the upper waters, and it spread so widely that it is found on many Ordovician continents. It probably fed on tiny plankton.",
    "v": "Небольшой трилобит открытой воды, голову которого занимали два огромных выпуклых глаза, дававших ему почти круговой обзор. Вместо того чтобы ползать по дну, он плавал в верхних слоях воды и распространился так широко, что встречается на многих континентах ордовика. Вероятно, он питался мельчайшим планктоном."
   },
@@ -637,8 +877,24 @@
    "v": "Небольшой завропод длиной около 9 метров из Нигера середины мелового периода, с короткой шеей и широкой прямой мордой, как насадка пылесоса. Во рту у него было более 500 тонких зубов, сменявшихся порой каждые две недели, и он держал голову низко, выстригая папоротники и хвощи, как газонокосилка. Стенки его лёгкого черепа были так тонки, что просвечивали."
   },
   {
+   "k": "A small sawfly from the Triassic beds of Madygen in Kyrgyzstan, about 230 million years old, and one of the oldest members of the Hymenoptera, the order of wasps, bees and ants. It belonged to the xyelids, a family of sawflies that still lives today: thick-waisted, with long antennae and a saw-like egg-laying tube. Living xyelids feed on pollen as adults and grow up inside conifer cones, a way of life that may already have been theirs in the Triassic.",
+   "v": "Небольшой пилильщик из триасовых слоёв Мадыгена в Киргизии возрастом около 230 миллионов лет, один из древнейших представителей перепончатокрылых — отряда ос, пчёл и муравьёв. Он относился к ксиелидам, семейству пилильщиков, живущему и сегодня: без осиной талии, с длинными усиками и пилообразным яйцекладом. Современные ксиелиды во взрослом состоянии питаются пыльцой, а растут внутри шишек хвойных — возможно, так они жили уже в триасе."
+  },
+  {
+   "k": "A small sea slug, about 3 cm long, that floats upside down at the surface of warm oceans, kept up by a bubble of air in its stomach. Its upturned belly is bright blue and its back silvery grey, hiding it from birds above and fish below. It feeds on Portuguese man o' war and other floating stingers, storing their stinging cells in the tips of its finger-like fans to use for its own defence, so its sting can be worse than theirs.",
+   "v": "Маленький морской слизень длиной около 3 см, который плавает вверх брюхом у поверхности тёплых морей, держась на пузырьке воздуха в желудке. Обращённое вверх брюхо у него ярко-синее, а спина серебристо-серая, что скрывает его и от птиц сверху, и от рыб снизу. Он питается португальскими корабликами и другими плавающими жгучими животными и запасает их стрекательные клетки в кончиках своих пальчатых вееров для защиты, так что его ожог может быть сильнее, чем у них."
+  },
+  {
+   "k": "A small tube worm of tropical coral reefs, about 4 cm long, that lives in a limy tube sunk into living coral. Only its two spiral crowns of feathery tentacles show, stacked like tiny Christmas trees, in red, orange, yellow, blue or white; they catch plankton and serve as gills. At the slightest shadow it snaps back into its tube and closes it with a spiny lid. Its family of limy-tubed worms goes back to the Triassic.",
+   "v": "Небольшой трубчатый червь тропических коралловых рифов длиной около 4 см, живущий в известковой трубке, погружённой в живой коралл. Наружу видны лишь две спиральные кроны перистых щупалец, ярусами, как крошечные ёлочки, — красные, оранжевые, жёлтые, синие или белые; они ловят планктон и служат жабрами. При малейшей тени червь мгновенно втягивается в трубку и закрывает её шипастой крышечкой. Его семейство червей с известковыми трубками известно с триаса."
+  },
+  {
    "k": "A small, curved tube a few centimetres long from southern China, about 550 million years old. It was built as a stack of nested funnels with flared rims, like a pile of ice-cream cones, from tough organic material that was barely mineralised. A close relative of Cloudina, it shows what tube-dwelling animals were like just before skeletons became common.",
    "v": "Маленькая изогнутая трубка длиной в несколько сантиметров с юга Китая, жившая около 550 миллионов лет назад. Она была построена как стопка вложенных воронок с отогнутыми краями, словно сложенные рожки мороженого, из прочного органического материала, почти не минерализованного. Близкий родственник Клаудины, она показывает, какими были трубчатые животные незадолго до широкого распространения скелетов."
+  },
+  {
+   "k": "A small, early praying mantis from the Early Cretaceous Crato limestone of Brazil, about 115 million years old. Besides its spiny, grasping forelegs, its middle legs were also long and spiny, so it probably used two pairs of legs to seize prey, unlike modern mantises. Its short neck and spotted forewings show how the mantis body plan was still being put together.",
+   "v": "Маленький ранний богомол из нижнемелового известняка Крату в Бразилии возрастом около 115 миллионов лет. Помимо шипастых хватательных передних ног, его средние ноги тоже были длинными и шипастыми, так что он, вероятно, хватал добычу двумя парами ног, в отличие от современных богомолов. Короткая «шея» и пятнистые надкрылья показывают, что строение богомолов тогда ещё складывалось."
   },
   {
    "k": "A small, eel-shaped lungfish from the Early Permian of Texas, Oklahoma and Kansas, around 290 million years ago. It lived in ponds and streams that dried out in the hot season and survived by digging a burrow in the mud, sealing itself in and breathing air until the rains returned; some fossils are still inside their burrows. It crushed small animals with its ridged tooth plates.",
@@ -729,6 +985,10 @@
    "v": "Одиночный рогообразный коралл длиной до 10 сантиметров из морей среднего девона Северной Америки, около 390 миллионов лет назад. Его чашечку выстилали многочисленные тонкие радиальные перегородки, а снаружи рогообразный скелет опоясывали крошечные суточные линии роста. Подсчитав их, учёные выяснили, что в девонском году было около 400 дней, потому что Земля тогда вращалась быстрее."
   },
   {
+   "k": "A spiny sea snail of the Mediterranean, about 6-9 cm long, with a club-shaped shell, a crown of sharp spines and a very long, straight front canal. It hunts clams and other snails, boring through their shells or prying them open, and paralysing them with secretions. From the gland that makes these secretions, the Phoenicians and Romans extracted Tyrian purple, a dye so costly that it became the colour of emperors.",
+   "v": "Колючая морская улитка Средиземного моря длиной около 6–9 см, с булавовидной раковиной, венцом острых шипов и очень длинным прямым сифональным каналом. Она охотится на двустворчатых моллюсков и других улиток, просверливая или вскрывая их раковины и парализуя добычу выделениями. Из железы, вырабатывающей эти выделения, финикийцы и римляне получали тирский пурпур — краситель настолько дорогой, что он стал цветом императоров."
+  },
+  {
    "k": "A spoon-shaped rangeomorph frond about 15 cm long from Mistaken Point in Newfoundland, about 565 million years old. A few large branches ran out at a slant from its midline, each split into clearly visible smaller branches. It is named after the Beothuk, the original people of Newfoundland.",
    "v": "Ложковидная вайя рангеоморфа длиной около 15 см с мыса Мистейкен-Пойнт на Ньюфаундленде, жившая около 565 миллионов лет назад. Несколько крупных ветвей косо отходили от средней линии, и каждая делилась на хорошо заметные мелкие веточки. Назван в честь беотуков — коренного народа Ньюфаундленда."
   },
@@ -751,6 +1011,10 @@
   {
    "k": "A stout, badger-sized plant-eater about 1 metre long from the Early Jurassic of Arizona, about 185 million years ago, one of the last cynodonts that were not yet mammals. It had big, rodent-like front teeth for gnawing and broad grinding cheek teeth. One adult was found curled up with 38 tiny babies, far more than any mammal raises at once, showing that its relatives still bred like reptiles.",
    "v": "Коренастое растительноядное животное размером с барсука, длиной около 1 метра, из ранней юры Аризоны, около 185 миллионов лет назад, один из последних цинодонтов, ещё не ставших млекопитающими. У него были крупные грызущие резцы, как у грызунов, и широкие перетирающие щёчные зубы. Одна взрослая особь найдена свернувшейся вместе с 38 крошечными детёнышами — намного больше, чем млекопитающие выкармливают за раз: его родичи всё ещё размножались как рептилии."
+  },
+  {
+   "k": "A strange cockroach preserved in mid-Cretaceous Burmese amber, about 99 million years old. Unlike other cockroaches, whose heads hide under a shield, it had a free head on a long neck-like pronotum, very long, stilt-like legs and extremely long mouthpart feelers. First thought to be a hunter, it is now thought to have clambered nimbly among flowering twigs, feeding on pollen and other food at the flowers.",
+   "v": "Странный таракан, сохранившийся в бирманском янтаре середины мелового периода возрастом около 99 миллионов лет. В отличие от других тараканов, чья голова спрятана под щитом, у него была свободная голова на длинной, похожей на шею переднеспинке, очень длинные ноги-ходули и чрезвычайно длинные щупики. Сначала его считали хищником, а теперь полагают, что он ловко лазал среди цветущих веточек, питаясь на цветках пыльцой и другой пищей."
   },
   {
    "k": "A strange horseshoe crab, about 8 centimetres long, that lived in rivers and lakes near today's Sydney, Australia, in the Middle Triassic, about 240 million years ago. The rear corners of its head shield grew into huge horn-like spines sweeping far back past its body, perhaps to stop it sinking into soft mud. It shows that horseshoe crabs, now only found in the sea, once spread into fresh water.",
@@ -785,8 +1049,24 @@
    "v": "Телодонт — небольшая бесчелюстная рыба длиной около 7 см из позднего силура острова Сааремаа (Эстония), известная по целым телам с сохранившимся сочленением. Вместо костных пластин её покрывали тысячи крошечных зубовидных чешуек. У неё была округлая голова с небольшим ртом спереди, лопастевидные плавники за жабрами, высокий спинной плавник и крупный хвост; питалась она мелкими частицами у морского дна."
   },
   {
+   "k": "A thick, rounded clam about 10 cm across from the cold North Atlantic, covered in a glossy black-brown skin. It lives buried in sandy and muddy sea floors with only its short siphons showing, filtering plankton, and grows extremely slowly. It is the longest-lived animal known: one shell, nicknamed Ming, had laid down 507 yearly growth rings.",
+   "v": "Толстостенный округлый двустворчатый моллюск шириной около 10 см из холодной Северной Атлантики, покрытый блестящей чёрно-бурой кожицей. Он живёт зарывшись в песчаное и илистое дно, выставив лишь короткие сифоны, фильтрует планктон и растёт чрезвычайно медленно. Это самое долгоживущее из известных животных: на одной раковине по прозвищу Мин насчитали 507 годовых колец."
+  },
+  {
    "k": "A thick, strongly ribbed clam about 5 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water. It was one of the commonest clams of the Late Ordovician seas of North America.",
    "v": "Толстостворчатый двустворчатый моллюск с сильными рёбрами высотой около 5 см, в высоту больше, чем в длину, с заострённой макушкой спереди вверху. Он стоял вертикально на краю раковины, прикрепившись пучком биссусных нитей к раковинам и другим твёрдым предметам на дне, и отфильтровывал пищу из воды. Это был один из самых обычных двустворчатых моллюсков позднеордовикских морей Северной Америки."
+  },
+  {
+   "k": "A thick, three-cornered clam 5-7 cm long from the Middle Jurassic seas of Europe. Its flank was covered with strong, rounded concentric ribs ending at a sharp keel, behind which lay a flat area with fine radial ribs, and big grooved hinge teeth locked its valves firmly together. It dug quickly into clean, shifting sand with its strong foot. Trigoniids were long known only as fossils until living relatives, Neotrigonia, were found off Australia in 1802.",
+   "v": "Толстостенный треугольный двустворчатый моллюск длиной 5-7 см из морей средней юры Европы. Его бока покрывали мощные округлые концентрические рёбра, обрывавшиеся у острого киля, за которым лежало плоское поле с тонкими радиальными рёбрами, а крупные бороздчатые замковые зубы прочно сцепляли створки. Сильной ногой он быстро зарывался в чистый подвижный песок. Тригонии долго были известны только как ископаемые, пока в 1802 году у берегов Австралии не нашли их живых родичей — неотригоний."
+  },
+  {
+   "k": "A thin, almost flat clam 5-10 cm wide from the Middle Triassic seas of the Alps and the Tethys Ocean. Its half-moon-shaped shell had a long, straight hinge and fine radial ribs grouped in bundles. It lay on dark, oxygen-poor muddy sea floors in such numbers that its shells pave whole layers of rock, and its many short-lived species changed quickly through time.",
+   "v": "Тонкий, почти плоский двустворчатый моллюск шириной 5-10 см из морей среднего триаса Альп и океана Тетис. Его полулунная раковина имела длинный прямой замочный край и тонкие радиальные рёбра, собранные в пучки. Он лежал на тёмном, бедном кислородом илистом дне в таком количестве, что его раковины покрывают целые слои породы, а его многочисленные недолговечные виды быстро сменяли друг друга."
+  },
+  {
+   "k": "A thread-like white filarial worm of the rainforests of Central and West Africa; females grow to about 7 cm and wander under the skin for years, sometimes crossing the surface of the eye, where they can be seen and pulled out. Its larvae circulate in the blood by day and are picked up by biting deer flies (Chrysops), which pass them on to the next person.",
+   "v": "Нитевидный белый филяриевый червь тропических лесов Центральной и Западной Африки; самки достигают около 7 см и годами странствуют под кожей, порой пересекая поверхность глаза, где их можно увидеть и извлечь. Его личинки днём циркулируют в крови и попадают в кусающих слепней-пестряков (Chrysops), которые передают их следующему человеку."
   },
   {
    "k": "A tiny armoured animal about a centimetre long from the Burgess Shale of Canada, with a small cap-shaped shell at the front and a coat of scales fringed by long, curving spines. It combines the spines of Wiwaxia with the shell of Halkieria, linking these puzzling animals together near the roots of the molluscs. It grazed the seabed and is hard to attack but has no weapons.",
@@ -805,12 +1085,20 @@
    "v": "Крошечный куполовидный диск диаметром около 1 см из Южной Австралии, живший около 555 миллионов лет назад, с вдавленной пятилучевой звездой в центре и краем из коротких гребней. Пятилучевая симметрия навела некоторых учёных на мысль, что это одно из самых ранних иглокожих — группы морских звёзд и морских ежей. Название происходит от гигантского змея из преданий народа адньяматана."
   },
   {
+   "k": "A tiny nematode whose adults, only a few millimetres long, live briefly in the gut of a meat-eating mammal; the newborn larvae travel through the blood into muscle and coil up inside a muscle cell, which they rebuild into a lemon-shaped capsule that can keep them alive for years. The cycle continues when another animal eats the meat, so it passes between pigs, rats, bears, foxes and people. In humans it causes trichinosis, long spread by undercooked pork.",
+   "v": "Крошечная нематода, взрослые особи которой длиной лишь несколько миллиметров недолго живут в кишечнике хищного млекопитающего; новорождённые личинки с кровью попадают в мышцы и сворачиваются внутри мышечной клетки, превращая её в лимоновидную капсулу, где могут прожить годы. Цикл продолжается, когда мясо съедает другое животное, так что паразит переходит между свиньями, крысами, медведями, лисами и людьми. У человека он вызывает трихинеллёз, издавна распространявшийся через недожаренную свинину."
+  },
+  {
    "k": "A tiny oval animal about a centimetre long from the White Sea coast of Russia, about 555 million years old. Its body had only a few large, sickle-shaped segments that alternated left and right of the midline instead of lining up in pairs. Like Dickinsonia it probably grazed the microbial mat, absorbing food through its underside.",
    "v": "Крошечное овальное животное длиной около сантиметра с побережья Белого моря в России, жившее около 555 миллионов лет назад. Его тело состояло всего из нескольких крупных серповидных сегментов, которые чередовались слева и справа от средней линии, а не располагались парами. Как и Дикинсония, оно, вероятно, объедало микробный мат, всасывая пищу нижней стороной тела."
   },
   {
    "k": "A tiny oval body less than a centimetre long from South Australia, about 555 million years old, its surface wrinkled by irregular grooves and ridges. Nicknamed the 'raisin' for its look, it is named after the naturalist David Attenborough. What kind of animal it was, and how it lived, is still unknown.",
    "v": "Крошечное овальное тело длиной меньше сантиметра из Южной Австралии, возрастом около 555 миллионов лет, поверхность которого сморщена неправильными бороздками и гребнями. За свой вид его прозвали «изюминкой», а назван он в честь натуралиста Дэвида Аттенборо. Что это было за животное и как оно жило, до сих пор неизвестно."
+  },
+  {
+   "k": "A tiny planktonic snail of the Arctic and other cold seas, about 1 cm across, that swims by flapping two wing-like lobes of its foot. It feeds by spreading a large web of mucus to catch drifting particles, then eats the web. Swarming in huge numbers, it is a key food for fish, seabirds and whales, and its thin shell is among the first to suffer as the oceans become more acidic.",
+   "v": "Крошечная планктонная улитка Арктики и других холодных морей размером около 1 см, плавающая взмахами двух крыловидных лопастей ноги. Она питается, расправляя большую слизистую сеть, которая ловит взвешенные частицы, а затем съедает её. Огромными стаями она служит важной пищей для рыб, морских птиц и китов, а её тонкая раковина одной из первых страдает от закисления океана."
   },
   {
    "k": "A tiny seed shrimp, an ostracod about 5 mm long from the Silurian of England, preserved in three dimensions with all its soft parts. Its body was enclosed in a bean-shaped shell of two valves, and it rowed through the water with a pair of big, bristly antennae. It is the oldest known male animal preserved with its mating organ, which gives it its name, 'amazing swimmer with a large penis'.",
@@ -821,12 +1109,32 @@
    "v": "Крошечное щитовидное животное длиной меньше 1 см из Южной Австралии, жившее около 555 миллионов лет назад. За широким гладким головным щитом следовали несколько шевронообразных сегментов, чередовавшихся по обе стороны от средней линии. Сначала его приняли за молодого трилобита, но теперь относят к одной группе с Вендией и Дикинсонией."
   },
   {
+   "k": "A tiny stingless bee about 4 millimetres long, the most common bee in Early Miocene Dominican amber, about 18 million years old. Like living stingless bees it lived in large colonies, and some workers are trapped in amber with lumps of sticky resin in their pollen baskets, gathered for nest building from the same trees whose resin later turned to amber. With no working sting, colonies defended themselves by mobbing and biting.",
+   "v": "Крошечная безжальная пчела длиной около 4 миллиметров, самая обычная пчела раннемиоценового доминиканского янтаря возрастом около 18 миллионов лет. Как и современные безжальные пчёлы, она жила большими семьями, а некоторые рабочие застыли в янтаре с комочками липкой смолы в корзиночках — её собирали для постройки гнезда с тех самых деревьев, чья смола позже стала янтарём. Не имея действующего жала, семьи оборонялись, всем роем набрасываясь на врага и кусая его."
+  },
+  {
    "k": "A tiny, blind, pea-shaped arthropod under a centimetre long, with a head shield and a tail shield of almost the same size joined by just two body segments. It swarmed in the late Cambrian seas of Scandinavia, and some fossils keep its legs and even its larvae in fine detail. It could fold shut like a clam to protect itself, but it is too small to fight back.",
    "v": "Крошечное слепое членистоногое размером с горошину, меньше сантиметра в длину, у которого почти одинаковые головной и хвостовой щиты соединены всего двумя сегментами. Оно кишело в морях Скандинавии в позднем кембрии, и некоторые окаменелости сохраняют его ножки и даже личинок в мельчайших деталях. Оно могло захлопываться, как ракушка, для защиты, но слишком мало, чтобы дать отпор."
   },
   {
+   "k": "A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known. It had long antennae, six legs, a segmented abdomen and the jaws of a chewing, generalist feeder, and looks like a young nymph. It lived on land among the first forests, long before any insect is known to have flown.",
+   "v": "Крошечное бескрылое насекомое длиной около 8 миллиметров из позднего девона Струда в Бельгии, возрастом около 370 миллионов лет, одно из древнейших известных целых насекомых. У него были длинные усики, шесть ног, членистое брюшко и челюсти грызущего всеядного, и оно похоже на молодую нимфу. Оно жило на суше среди первых лесов, задолго до того, как известны летающие насекомые."
+  },
+  {
+   "k": "A tower shell of the Eocene seas of the Paris Basin and southern England, about 5-8 cm long, with many flat whorls that overlap like roof tiles, wrapped in fine spiral cords. It lay half buried in soft mud and sand, drawing water over its gill to filter out food particles. Its shells are packed by the thousand in some Eocene beds, a sign that it lived in dense colonies.",
+   "v": "Башенка из эоценовых морей Парижского бассейна и южной Англии длиной около 5–8 см, со множеством плоских оборотов, налегающих друг на друга как черепица и опоясанных тонкими спиральными рёбрышками. Она лежала, наполовину зарывшись в мягкий ил и песок, и, прогоняя воду через жабру, отфильтровывала частицы пищи. В некоторых эоценовых слоях её раковины лежат тысячами — признак того, что она жила плотными колониями."
+  },
+  {
+   "k": "A transparent roundworm about a millimetre long that lives in rotting fruit and stems, eating bacteria. Almost all are self-fertilising hermaphrodites with exactly 959 body cells, and when food runs out the young turn into hardy 'dauer' larvae that can wait months for better times. It was the first animal to have its genome read and its every cell and nerve connection mapped, and is one of the most studied animals in biology.",
+   "v": "Прозрачная нематода длиной около миллиметра, живущая в гниющих плодах и стеблях и питающаяся бактериями. Почти все особи — самооплодотворяющиеся гермафродиты ровно из 959 клеток, а когда пища кончается, молодь превращается в выносливых личинок-«дауэров», способных месяцами ждать лучших времён. Это первое животное, у которого прочитали геном и нанесли на карту каждую клетку и каждую нервную связь, и одно из самых изученных животных в биологии."
+  },
+  {
    "k": "A tsetse fly about 1.5 cm long from the late Eocene lake beds of Florissant, Colorado. Like its living relatives, which today are found only in Africa, it sucked the blood of large mammals with a long, piercing proboscis, and rested with its wings folded flat over its back like scissor blades. Its fossils show that tsetse flies once lived in North America too.",
    "v": "Муха цеце длиной около 1,5 см из позднеэоценовых озёрных отложений Флориссанта в Колорадо. Как и её современные родственницы, живущие теперь только в Африке, она сосала кровь крупных млекопитающих длинным колющим хоботком, а в покое складывала крылья плоско на спине, как лезвия ножниц. Её окаменелости показывают, что мухи цеце когда-то жили и в Северной Америке."
+  },
+  {
+   "k": "A tube worm of deep-sea hot springs in the eastern Pacific, growing in white tubes up to about 2 metres long in thick clumps around the vents. It has no mouth or gut: its blood-red plume takes up oxygen and sulphide from the water, and bacteria living inside its body turn them into food. It is one of the fastest-growing invertebrates known. Fossil tubes of its relatives are found at ancient seafloor seeps from the Cretaceous on.",
+   "v": "Трубчатый червь глубоководных горячих источников восточной части Тихого океана, растущий в белых трубках длиной примерно до 2 метров густыми зарослями вокруг источников. У него нет ни рта, ни кишечника: кроваво-красный султан поглощает из воды кислород и сульфид, а бактерии, живущие внутри тела, превращают их в пищу. Это одно из самых быстрорастущих известных беспозвоночных. Ископаемые трубки его родственников встречаются на месте древних донных просачиваний начиная с мелового периода."
   },
   {
    "k": "A velvet worm about 5 centimetres long from the Mazon Creek fossil beds of Illinois, about 309 million years old, one of very few fossils of these soft-bodied animals. It looked like a caterpillar, with a soft, ringed body, a pair of antennae and many pairs of stubby legs. It belongs to the line that leads to today's velvet worms, which hunt small animals on damp forest floors by spraying them with sticky slime.",
@@ -835,6 +1143,18 @@
   {
    "k": "A vetulicolian about 10 cm long from the Burgess Shale of Canada, one of the few found outside China. Its body was in two parts, a bulbous front section and a segmented rear section, joined by a narrow waist that was often twisted. It probably fed on particles from the water or the mud, and it is soft-bodied and harmless.",
    "v": "Ветуликолия длиной около 10 см из сланцев Бёрджесс в Канаде, одна из немногих найденных за пределами Китая. Её тело состояло из двух частей — вздутой передней и сегментированной задней, соединённых узкой, часто перекрученной талией. Вероятно, она питалась частицами из воды или ила; она мягкотелая и безобидная."
+  },
+  {
+   "k": "A wedge-shaped mussel 5-10 cm long, glossy blue-black, found on rocky shores and in estuaries of the North Atlantic. It ties itself to rocks and to other mussels with strong golden byssus threads, forming dense beds that shelter many other animals. Each mussel filters a few litres of seawater an hour, and it is one of the most widely farmed and eaten shellfish.",
+   "v": "Клиновидная мидия длиной 5-10 см, блестящая сине-чёрная, с каменистых берегов и эстуариев Северной Атлантики. Прочными золотистыми нитями биссуса она прикрепляется к камням и другим мидиям, образуя плотные банки, которые служат укрытием многим другим животным. Каждая мидия фильтрует несколько литров морской воды в час; это один из самых широко выращиваемых и употребляемых в пищу моллюсков."
+  },
+  {
+   "k": "A wingless cockroach of the Madagascar forest floor, 5-7.5 cm long, with glossy brown overlapping plates and, in males, two big bumps on the shield behind the head. It hisses loudly by forcing air out through the breathing pores on its abdomen, to warn off predators and in fights between males, which butt each other with their bumps. It eats fallen fruit and rotting leaves, and the female carries her eggs inside her body until they hatch. Cockroaches have scuttled through the undergrowth since the coal forests of the Carboniferous.",
+   "v": "Бескрылый таракан с лесной подстилки Мадагаскара длиной 5-7,5 см, с блестящими коричневыми налегающими пластинками; у самцов на щите за головой два больших бугра. Он громко шипит, выталкивая воздух через дыхальца на брюшке, чтобы отпугнуть хищников и в схватках самцов, которые бодаются буграми. Питается упавшими плодами и гниющими листьями, а самка вынашивает яйца в теле, пока из них не вылупится потомство. Тараканы снуют в подлеске со времён каменноугольных лесов карбона."
+  },
+  {
+   "k": "A wire-thin, dark brown horsehair worm of southern Europe that grows inside crickets until it fills most of the host's body. When it is ready to breed it alters its host's brain chemistry so that the cricket seeks out water and jumps in and drowns, and the worm wriggles out to mate in tangled knots. Horsehair worms are known back to the Cretaceous, preserved in Burmese amber.",
+   "v": "Тонкий, как проволока, тёмно-бурый волосатик Южной Европы, который растёт внутри сверчков, пока не заполнит большую часть тела хозяина. Когда приходит время размножаться, он меняет химию мозга хозяина, и сверчок ищет воду, прыгает в неё и тонет, а червь выползает наружу и спаривается, сплетаясь в клубки. Волосатики известны с мелового периода, сохранившись в бирманском янтаре."
   },
   {
    "k": "A wolf-like predator about 1.5 m long from the middle Eocene of North America and Asia. Mesonychids were hoofed mammals that took up hunting: Mesonyx had a big head with strong jaws and blunt teeth, long running legs and small hooves instead of claws. It hunted and scavenged early horses and other small mammals.",
@@ -857,12 +1177,28 @@
    "v": "Акантотельсон"
   },
   {
+   "k": "Aclistophasma",
+   "v": "Аклистофазма"
+  },
+  {
    "k": "Acorn worm",
    "v": "Кишечнодышащий червь"
   },
   {
+   "k": "Acrididae",
+   "v": "Настоящие саранчовые"
+  },
+  {
    "k": "Actinostroma",
    "v": "Актинострома"
+  },
+  {
+   "k": "Aeshnidae",
+   "v": "Коромысла"
+  },
+  {
+   "k": "African Eye Worm",
+   "v": "Лоа-лоа"
   },
   {
    "k": "African torch lilies, red above and yellow below, visited by sunbirds.",
@@ -881,6 +1217,10 @@
    "v": "Альбумарес"
   },
   {
+   "k": "Aldanella",
+   "v": "Альданелла"
+  },
+  {
    "k": "Allaeochelys",
    "v": "Аллеохелис"
   },
@@ -889,12 +1229,28 @@
    "v": "Его также называют тасманийским тигром: похожий на собаку сумчатый хищник длиной около 1,3 м с тёмными поперечными полосами на спине и жёстким хвостом. Он мог необычайно широко раскрывать пасть и вынашивал детёнышей в сумке. Когда-то он жил по всей Австралии и Новой Гвинее; последний известный сумчатый волк умер в зоопарке в 1936 году."
   },
   {
+   "k": "Alvinellidae",
+   "v": "Альвинеллиды"
+  },
+  {
    "k": "Amber Giant Termite",
    "v": "Гигантский янтарный термит"
   },
   {
    "k": "Ambonychia",
    "v": "Амбонихия"
+  },
+  {
+   "k": "Amphinomida",
+   "v": "Amphinomida"
+  },
+  {
+   "k": "Amphinomidae",
+   "v": "Амфиномиды"
+  },
+  {
+   "k": "Ampullariidae",
+   "v": "Ампуляриевые"
   },
   {
    "k": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long. It had a smooth, semicircular head shield with long side spines, eleven body segments with spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps.",
@@ -949,6 +1305,10 @@
    "v": "Ранняя сизоворонка, маленькая птица длиной около 18 см с озёр Грин-Ривер в Вайоминге раннего эоцена. Как и современные сизоворонки, она, вероятно, высматривала добычу с присады и пикировала на крупных насекомых и мелких животных. Сегодня сизоворонки живут только в Старом Свете, но эта и другие находки показывают, что когда-то они водились и в Северной Америке."
   },
   {
+   "k": "An early stick insect about 5.6 centimetres long from the Middle Jurassic of Daohugou in Inner Mongolia, China, about 165 million years old. Its abdomen had flat, leaf-like side extensions edged with tiny spikes, giving it the outline of the fern fronds that grew around it, and its legs carried rows of spines for defence. It shows that stick insects were already hiding by looking like plants in the Jurassic.",
+   "v": "Ранний палочник длиной около 5,6 сантиметра из средней юры Даохугоу во Внутренней Монголии (Китай) возрастом около 165 миллионов лет. Его брюшко несло плоские листовидные боковые выросты с крошечными шипиками по краю, придававшие ему очертания росших вокруг вай папоротников, а на ногах были ряды защитных шипов. Он показывает, что палочники уже в юре прятались, притворяясь растениями."
+  },
+  {
    "k": "An edrioasteroid, an extinct echinoderm that lived stuck to shells on the sea floor. Its body was a low, coin-sized disc of overlapping plates, with five food grooves curving out from the centre like a pinwheel. Tiny plates over the grooves opened so that its tube feet could catch food from the water.",
    "v": "Эдриоастероидея — вымершее иглокожее, жившее прикрепившись к раковинам на морском дне. Его тело представляло собой низкий диск размером с монету из налегающих пластин, от центра которого, изгибаясь, как лопасти вертушки, расходились пять пищевых бороздок. Маленькие пластинки над бороздками открывались, чтобы амбулакральные ножки могли ловить пищу из воды."
   },
@@ -985,6 +1345,10 @@
    "v": "Необычный тюлень с побережья Перу позднего миоцена, стройный родственник тюленей-монахов. У него была удивительно длинная шея и длинное узкое рыло, и он, вероятно, хватал рыбу быстрыми боковыми выпадами головы. Конечности у него были ещё сильными, и он, возможно, подолгу проводил время на скалистых берегах."
   },
   {
+   "k": "Ancylostomatidae",
+   "v": "Анкилостоматиды"
+  },
+  {
    "k": "Anetoceras",
    "v": "Анетоцерас"
   },
@@ -995,6 +1359,22 @@
   {
    "k": "Antarctic Krill",
    "v": "Антарктический криль"
+  },
+  {
+   "k": "Anthracosiidae",
+   "v": "Антракозииды"
+  },
+  {
+   "k": "Aphroditidae",
+   "v": "Афродитиды"
+  },
+  {
+   "k": "Aplysiida",
+   "v": "Аплизииды (отряд)"
+  },
+  {
+   "k": "Aplysiidae",
+   "v": "Морские зайцы"
   },
   {
    "k": "Aquilonifer",
@@ -1013,6 +1393,14 @@
    "v": "Архегозавр"
   },
   {
+   "k": "Archidermaptera",
+   "v": "Архидермаптеры"
+  },
+  {
+   "k": "Archidermapteron",
+   "v": "Архидермаптерон"
+  },
+  {
    "k": "Archimedes",
    "v": "Архимедес"
   },
@@ -1021,12 +1409,32 @@
    "v": "Дугообразные золотые метёлки над прериями и залежами в конце лета."
   },
   {
+   "k": "Architaenioglossa",
+   "v": "Архитениоглоссы"
+  },
+  {
    "k": "Arctic poppy",
    "v": "Мак полярный"
   },
   {
+   "k": "Arcticidae",
+   "v": "Арктициды"
+  },
+  {
+   "k": "Arenicolidae",
+   "v": "Пескожилы"
+  },
+  {
+   "k": "Ariolimacidae",
+   "v": "Ариолимациды"
+  },
+  {
    "k": "Arkarua",
    "v": "Аркаруа"
+  },
+  {
+   "k": "Ascarididae",
+   "v": "Аскаридиды"
   },
   {
    "k": "Askeptosaurus",
@@ -1049,6 +1457,10 @@
    "v": "Астреоспонгиум"
   },
   {
+   "k": "Atalante Loriciferan",
+   "v": "Лорицифера Аталанте"
+  },
+  {
    "k": "Ateleaspis",
    "v": "Ателеаспис"
   },
@@ -1057,12 +1469,20 @@
    "v": "Атлантический лосось"
   },
   {
+   "k": "Atlas Moth",
+   "v": "Павлиноглазка атлас"
+  },
+  {
    "k": "Attenborites",
    "v": "Аттенборитес"
   },
   {
    "k": "Aturia",
    "v": "Атурия"
+  },
+  {
+   "k": "Auchenorrhyncha",
+   "v": "Цикадовые"
   },
   {
    "k": "Aulacoceras",
@@ -1085,12 +1505,36 @@
    "v": "Банффия"
   },
   {
+   "k": "Bdelloidea",
+   "v": "Бделлоидные коловратки"
+  },
+  {
+   "k": "Bearded Fireworm",
+   "v": "Бородатый огненный червь"
+  },
+  {
    "k": "Belantsea",
    "v": "Белантсея"
   },
   {
    "k": "Belemnitella",
    "v": "Белемнителла"
+  },
+  {
+   "k": "Bellerophon",
+   "v": "Беллерофон"
+  },
+  {
+   "k": "Bellerophontida",
+   "v": "Беллерофонтиды (отряд)"
+  },
+  {
+   "k": "Bellerophontidae",
+   "v": "Беллерофонтиды"
+  },
+  {
+   "k": "Belostomatidae",
+   "v": "Белостоматиды"
   },
   {
    "k": "Beothukis",
@@ -1109,16 +1553,48 @@
    "v": "Крупные золотые цветки болот и арктических ручьёв."
   },
   {
+   "k": "Blaberidae",
+   "v": "Блаберовые"
+  },
+  {
    "k": "Blastoid",
    "v": "Бластоидея"
+  },
+  {
+   "k": "Blood Fluke",
+   "v": "Шистосома Мансона"
+  },
+  {
+   "k": "Blue Mussel",
+   "v": "Съедобная мидия"
+  },
+  {
+   "k": "Blue Sea Dragon",
+   "v": "Голубой дракон"
   },
   {
    "k": "Blue Whale",
    "v": "Синий кит"
   },
   {
+   "k": "Bobbit Worm",
+   "v": "Червь Боббита"
+  },
+  {
    "k": "Bojophlebia",
    "v": "Бойофлебия"
+  },
+  {
+   "k": "Bombycidae",
+   "v": "Тутовые шелкопряды"
+  },
+  {
+   "k": "Bone-eating Worm",
+   "v": "Костоед"
+  },
+  {
+   "k": "Bootlace Worm",
+   "v": "Длинный немертин"
   },
   {
    "k": "Bornean Orangutan",
@@ -1153,6 +1629,22 @@
    "v": "Бумастус"
   },
   {
+   "k": "Burchell's Army Ant",
+   "v": "Бродячий муравей Бёрчелла"
+  },
+  {
+   "k": "C. elegans",
+   "v": "C. elegans"
+  },
+  {
+   "k": "Caelifera",
+   "v": "Короткоусые прямокрылые"
+  },
+  {
+   "k": "California Sea Hare",
+   "v": "Калифорнийский морской заяц"
+  },
+  {
    "k": "Callichimaera",
    "v": "Калликимера"
   },
@@ -1181,12 +1673,32 @@
    "v": "Канадаспис"
   },
   {
+   "k": "Canadia",
+   "v": "Канадия"
+  },
+  {
+   "k": "Canadiidae",
+   "v": "Канадииды"
+  },
+  {
    "k": "Canid",
    "v": "Псовые"
   },
   {
+   "k": "Carbonicola",
+   "v": "Карбоникола"
+  },
+  {
    "k": "Cardiola",
    "v": "Кардиола"
+  },
+  {
+   "k": "Carditida",
+   "v": "Кардитиды"
+  },
+  {
+   "k": "Carditidae",
+   "v": "Кардитиды"
   },
   {
    "k": "Carolinites",
@@ -1213,8 +1725,16 @@
    "v": "Цератодус"
   },
   {
+   "k": "Cerithioidea",
+   "v": "Церитиоидеи"
+  },
+  {
    "k": "Champsosaurus",
    "v": "Чампсозавр"
+  },
+  {
+   "k": "Chan's Megastick",
+   "v": "Палочник Чана"
   },
   {
    "k": "Charniodiscus",
@@ -1237,8 +1757,28 @@
    "v": "Хитон"
   },
   {
+   "k": "Chordodidae",
+   "v": "Хордодиды"
+  },
+  {
    "k": "Choristodere",
    "v": "Хористодер"
+  },
+  {
+   "k": "Christmas Tree Worm",
+   "v": "Червь «рождественская ёлка»"
+  },
+  {
+   "k": "Chromadorea",
+   "v": "Хромадореи"
+  },
+  {
+   "k": "Cicada",
+   "v": "Цикада"
+  },
+  {
+   "k": "Cicadidae",
+   "v": "Певчие цикады"
   },
   {
    "k": "Clevosaurus",
@@ -1247,6 +1787,10 @@
   {
    "k": "Cochleosaurus",
    "v": "Кохлеозавр"
+  },
+  {
+   "k": "Cockroach",
+   "v": "Таракан"
   },
   {
    "k": "Coelacanth",
@@ -1269,6 +1813,14 @@
    "v": "Африканский страус"
   },
   {
+   "k": "Common Pond Skater",
+   "v": "Озёрная водомерка"
+  },
+  {
+   "k": "Common Scorpionfly",
+   "v": "Обыкновенная скорпионница"
+  },
+  {
    "k": "Conotubus",
    "v": "Конотубус"
   },
@@ -1277,8 +1829,32 @@
    "v": "Констеллария"
   },
   {
+   "k": "Continenticola",
+   "v": "Континентиколы"
+  },
+  {
+   "k": "Corydalidae",
+   "v": "Коридалиды"
+  },
+  {
+   "k": "Cotylea",
+   "v": "Котилеи"
+  },
+  {
    "k": "Crab",
    "v": "Краб"
+  },
+  {
+   "k": "Cricket Horsehair Worm",
+   "v": "Волосатик сверчков"
+  },
+  {
+   "k": "Ctenodonta",
+   "v": "Ктенодонта"
+  },
+  {
+   "k": "Ctenodontidae",
+   "v": "Ктенодонтиды"
   },
   {
    "k": "Ctenorhabdotus",
@@ -1289,8 +1865,16 @@
    "v": "Купрессокринитес"
   },
   {
+   "k": "Cypraeidae",
+   "v": "Каури"
+  },
+  {
    "k": "Dactylioceras",
    "v": "Дактилиоцерас"
+  },
+  {
+   "k": "Daonella",
+   "v": "Даонелла"
   },
   {
    "k": "Dapedium",
@@ -1309,6 +1893,26 @@
    "v": "Дендрерпетон"
   },
   {
+   "k": "Dendropupa",
+   "v": "Дендропупа"
+  },
+  {
+   "k": "Dendropupidae",
+   "v": "Дендропупиды"
+  },
+  {
+   "k": "Dermaptera",
+   "v": "Кожистокрылые"
+  },
+  {
+   "k": "Desert Locust",
+   "v": "Пустынная саранча"
+  },
+  {
+   "k": "Devil's Worm",
+   "v": "Дьявольский червь"
+  },
+  {
    "k": "Diadectes",
    "v": "Диадект"
   },
@@ -1321,6 +1925,10 @@
    "v": "Дидельфодон"
   },
   {
+   "k": "Digenea",
+   "v": "Дигенетические сосальщики"
+  },
+  {
    "k": "Dinocephalosaurus",
    "v": "Динокефалозавр"
   },
@@ -1329,8 +1937,16 @@
    "v": "Диномискус"
   },
   {
+   "k": "Diplostomida",
+   "v": "Диплостомиды"
+  },
+  {
    "k": "Dire Wolf",
    "v": "Ужасный волк"
+  },
+  {
+   "k": "Dobsonfly",
+   "v": "Коридал"
   },
   {
    "k": "Docks and sorrels: broad leaves and rusty spikes of seeds.",
@@ -1341,8 +1957,24 @@
    "v": "Додо"
   },
   {
+   "k": "Domestic Silkmoth",
+   "v": "Тутовый шелкопряд"
+  },
+  {
+   "k": "Dragonfly",
+   "v": "Стрекоза"
+  },
+  {
+   "k": "Dreissenidae",
+   "v": "Дрейссениды"
+  },
+  {
    "k": "Dromornithid",
    "v": "Дроморнитида"
+  },
+  {
+   "k": "Dugesiidae",
+   "v": "Дугезииды"
   },
   {
    "k": "Eagle",
@@ -1351,6 +1983,14 @@
   {
    "k": "Early legume herbs",
    "v": "Ранние бобовые травы"
+  },
+  {
+   "k": "Earwig",
+   "v": "Уховёртка"
+  },
+  {
+   "k": "Eastern Dobsonfly",
+   "v": "Рогатый коридал"
   },
   {
    "k": "Echinochiton",
@@ -1365,6 +2005,10 @@
    "v": "Аспид"
   },
   {
+   "k": "Electrotettix",
+   "v": "Электротеттикс"
+  },
+  {
    "k": "Elonichthys",
    "v": "Элонихтис"
   },
@@ -1375,6 +2019,10 @@
   {
    "k": "Elrathia",
    "v": "Элратия"
+  },
+  {
+   "k": "Emperor Dragonfly",
+   "v": "Дозорщик-император"
   },
   {
    "k": "Emperor Penguin",
@@ -1389,12 +2037,24 @@
    "v": "Энкринус"
   },
   {
+   "k": "Enoplea",
+   "v": "Эноплеи"
+  },
+  {
+   "k": "Enoplida",
+   "v": "Эноплиды"
+  },
+  {
    "k": "Eoarthropleura",
    "v": "Эоартроплевра"
   },
   {
    "k": "Eopelobates",
    "v": "Эопелобатес"
+  },
+  {
+   "k": "Eophyllium",
+   "v": "Эофиллиум"
   },
   {
    "k": "Eospirifer",
@@ -1409,12 +2069,32 @@
    "v": "Эрион"
   },
   {
+   "k": "Esconites",
+   "v": "Эсконитес"
+  },
+  {
    "k": "Eucalyptocrinites",
    "v": "Эукалиптокринитес"
   },
   {
    "k": "Eucritta",
    "v": "Эукритта"
+  },
+  {
+   "k": "Eugereon",
+   "v": "Эугереон"
+  },
+  {
+   "k": "Eugereonidae",
+   "v": "Эугереониды"
+  },
+  {
+   "k": "Eunicida",
+   "v": "Eunicida"
+  },
+  {
+   "k": "Eunicidae",
+   "v": "Эунициды"
   },
   {
    "k": "Euomphalopterus",
@@ -1429,6 +2109,22 @@
    "v": "Эуфанеропс"
   },
   {
+   "k": "Europe's largest beetle, the males up to 8 cm long with huge, chestnut-red, antler-like mandibles. Rival males wrestle with them on tree trunks, trying to lift each other and throw the loser off. The larvae spend three to seven years eating rotting wood underground, while the short-lived adults only lick tree sap. Stag beetles were already around in the Jurassic.",
+   "v": "Самый крупный жук Европы: самцы вместе с огромными каштаново-красными, похожими на оленьи рога жвалами достигают 8 см. Соперничающие самцы борются ими на стволах деревьев, стараясь поднять и сбросить противника. Личинки от трёх до семи лет живут в земле и питаются гнилой древесиной, а недолго живущие взрослые жуки лишь слизывают древесный сок. Жуки-олени существовали уже в юрском периоде."
+  },
+  {
+   "k": "Europe's largest land snail, with a globe-shaped, creamy-brown shell about 4-5 cm across, living in open woods, hedges and limestone grassland. It feeds on soft plants and spends the winter dug into the soil, its shell sealed with a chalky lid. Prized as escargot since Roman times, it is protected in many countries, and most snails eaten today are farmed.",
+   "v": "Крупнейшая наземная улитка Европы с шаровидной кремово-бурой раковиной около 4–5 см, живущая в светлых лесах, живых изгородях и на известняковых лугах. Она ест мягкие растения, а зиму проводит, зарывшись в почву и закрыв устье известковой крышечкой. Её ценят как эскарго со времён Рима, во многих странах она охраняется, и большинство улиток, которых едят сегодня, выращены на фермах."
+  },
+  {
+   "k": "Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter. In early summer the adults emerge all at once in vast swarms over the river, the 'blooming of the Tisza', mate, lay their eggs on the water and die within a few hours. Mayflies are among the oldest winged insects still alive.",
+   "v": "Самая крупная подёнка Европы: её желтовато-бурое тело длиной 3-4 см, а с двумя хвостовыми нитями — около 12 см. Личинки три года живут в норках в глине речного дна, питаясь разлагающимися остатками. В начале лета взрослые подёнки вылетают все разом огромными роями над рекой — это «цветение Тисы», спариваются, откладывают яйца на воду и через несколько часов погибают. Подёнки — одни из древнейших доживших до наших дней крылатых насекомых."
+  },
+  {
+   "k": "European Stag Beetle",
+   "v": "Жук-олень"
+  },
+  {
    "k": "Eurotamandua",
    "v": "Евротамандуа"
   },
@@ -1437,12 +2133,32 @@
    "v": "Эусаркана"
   },
   {
+   "k": "Fasciolidae",
+   "v": "Фасциолиды"
+  },
+  {
    "k": "Feathery leaves under flat white flower heads; grows from steppe to tundra.",
    "v": "Перистые листья под плоскими белыми соцветиями; растёт от степи до тундры."
   },
   {
    "k": "Florissant Tsetse Fly",
    "v": "Флориссантская муха цеце"
+  },
+  {
+   "k": "Fluke",
+   "v": "Сосальщик"
+  },
+  {
+   "k": "Freshwater Pearl Mussel",
+   "v": "Европейская жемчужница"
+  },
+  {
+   "k": "Freshwater mussel",
+   "v": "Пресноводная двустворка"
+  },
+  {
+   "k": "Freshwater snail",
+   "v": "Пресноводная улитка"
   },
   {
    "k": "Furca",
@@ -1461,8 +2177,20 @@
    "v": "Панцирная щука"
   },
   {
+   "k": "Geoplanidae",
+   "v": "Наземные планарии"
+  },
+  {
+   "k": "Gerridae",
+   "v": "Водомерки"
+  },
+  {
    "k": "Giant Beaver",
    "v": "Гигантский бобр"
+  },
+  {
+   "k": "Giant Gippsland Earthworm",
+   "v": "Гигантский гиппслендский дождевой червь"
   },
   {
    "k": "Giant Pacific Octopus",
@@ -1473,6 +2201,10 @@
    "v": "Гигантский утконос"
   },
   {
+   "k": "Giant Roundworm",
+   "v": "Человеческая аскарида"
+  },
+  {
    "k": "Giant Sea Biscuit",
    "v": "Гигантский морской сухарик"
   },
@@ -1481,12 +2213,24 @@
    "v": "Гигантский кальмар"
   },
   {
+   "k": "Giant Tube Worm",
+   "v": "Гигантская рифтия"
+  },
+  {
+   "k": "Giant Water Bug",
+   "v": "Индийский гигантский водяной клоп"
+  },
+  {
    "k": "Gigantospongia",
    "v": "Гигантоспонгия"
   },
   {
    "k": "Gigatitan",
    "v": "Гигатитан"
+  },
+  {
+   "k": "Glaucidae",
+   "v": "Главкиды"
   },
   {
    "k": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs.",
@@ -1505,12 +2249,32 @@
    "v": "Гогия"
   },
   {
+   "k": "Golden Apple Snail",
+   "v": "Золотистая ампулярия"
+  },
+  {
    "k": "Goldenrod",
    "v": "Золотарник"
   },
   {
    "k": "Goniatites",
    "v": "Гониатитес"
+  },
+  {
+   "k": "Gordiida",
+   "v": "Гордииды"
+  },
+  {
+   "k": "Gordioida",
+   "v": "Гордиевые"
+  },
+  {
+   "k": "Grasshopper",
+   "v": "Саранча"
+  },
+  {
+   "k": "Great Scallop",
+   "v": "Большой гребешок"
   },
   {
    "k": "Great White Shark",
@@ -1523,6 +2287,10 @@
   {
    "k": "Green River Gar",
    "v": "Панцирная щука Грин-Ривер"
+  },
+  {
+   "k": "Green-banded Broodsac",
+   "v": "Лейкохлоридий"
   },
   {
    "k": "Greererpeton",
@@ -1541,12 +2309,32 @@
    "v": "Грифея"
   },
   {
+   "k": "Gyrodactylidae",
+   "v": "Гиродактилиды"
+  },
+  {
+   "k": "Gyrodactylidea",
+   "v": "Гиродактилидеи"
+  },
+  {
    "k": "Haast's Eagle",
    "v": "Орёл Хааста"
   },
   {
    "k": "Hallopora",
    "v": "Халлопора"
+  },
+  {
+   "k": "Halobiidae",
+   "v": "Галобииды"
+  },
+  {
+   "k": "Hammerhead Flatworm",
+   "v": "Молотоголовая планария"
+  },
+  {
+   "k": "Hancock's Flatworm",
+   "v": "Плоский червь Хэнкока"
   },
   {
    "k": "Haplophrentis",
@@ -1573,6 +2361,10 @@
    "v": "Гелиантастер"
   },
   {
+   "k": "Helicidae",
+   "v": "Гелициды"
+  },
+  {
    "k": "Helicoplacus",
    "v": "Геликоплакус"
   },
@@ -1585,8 +2377,28 @@
    "v": "Адский муравей"
   },
   {
+   "k": "Hemiptera",
+   "v": "Полужесткокрылые"
+  },
+  {
    "k": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene.",
    "v": "Травы со жгучими волосками; семена крапивных известны с эоцена."
+  },
+  {
+   "k": "Hercules Beetle",
+   "v": "Жук-геркулес"
+  },
+  {
+   "k": "Heterodont clam",
+   "v": "Разнозубый моллюск"
+  },
+  {
+   "k": "Heteronemertea",
+   "v": "Гетеронемертины"
+  },
+  {
+   "k": "Heteroptera",
+   "v": "Клопы"
   },
   {
    "k": "Hiemalora",
@@ -1601,8 +2413,16 @@
    "v": "Гиппурит"
   },
   {
+   "k": "Horsehair worm",
+   "v": "Волосатик"
+  },
+  {
    "k": "Hurdia",
    "v": "Хурдия"
+  },
+  {
+   "k": "Hymenopodidae",
+   "v": "Цветочные богомолы"
   },
   {
    "k": "Hyolith",
@@ -1619,6 +2439,14 @@
   {
    "k": "Inaria",
    "v": "Инария"
+  },
+  {
+   "k": "Inoceramid",
+   "v": "Иноцерам"
+  },
+  {
+   "k": "Inoceramidae",
+   "v": "Иноцерамиды"
   },
   {
    "k": "Isorophus",
@@ -1657,6 +2485,10 @@
    "v": "Королевская кобра"
   },
   {
+   "k": "Kootenayscolex",
+   "v": "Кутенейсколекс"
+  },
+  {
    "k": "Krill",
    "v": "Криль"
   },
@@ -1675,6 +2507,10 @@
   {
    "k": "Lagomorph",
    "v": "Зайцеобразное"
+  },
+  {
+   "k": "Land slug",
+   "v": "Слизень"
   },
   {
    "k": "Lasanius",
@@ -1697,16 +2533,40 @@
    "v": "Лептодус"
   },
   {
+   "k": "Leucochloridiidae",
+   "v": "Лейкохлоридииды"
+  },
+  {
+   "k": "Lichnomesopsyche",
+   "v": "Лихномезопсихе"
+  },
+  {
    "k": "Lily",
    "v": "Лилия"
+  },
+  {
+   "k": "Limacinidae",
+   "v": "Лимациниды"
   },
   {
    "k": "Limusaurus",
    "v": "Лимузавр"
   },
   {
+   "k": "Lineidae",
+   "v": "Линеиды"
+  },
+  {
    "k": "Lion's ear",
    "v": "Леонотис"
+  },
+  {
+   "k": "Lithomanteidae",
+   "v": "Литомантеиды"
+  },
+  {
+   "k": "Lithomantis",
+   "v": "Литомантис"
   },
   {
    "k": "Lithornis",
@@ -1721,12 +2581,36 @@
    "v": "Литостроцион"
   },
   {
+   "k": "Littorinimorpha",
+   "v": "Литториниморфы"
+  },
+  {
+   "k": "Liver Fluke",
+   "v": "Печёночный сосальщик"
+  },
+  {
    "k": "Lobster",
    "v": "Омар"
   },
   {
+   "k": "Loricifera",
+   "v": "Лорициферы"
+  },
+  {
+   "k": "Loriciferan",
+   "v": "Лорицифера"
+  },
+  {
    "k": "Lotosaurus",
    "v": "Лотозавр"
+  },
+  {
+   "k": "Lucanidae",
+   "v": "Рогачи"
+  },
+  {
+   "k": "Lugworm",
+   "v": "Пескожил"
   },
   {
    "k": "Lycosuchus",
@@ -1737,12 +2621,56 @@
    "v": "Маккензия"
   },
   {
+   "k": "Macrostomid flatworm",
+   "v": "Макростомида"
+  },
+  {
+   "k": "Macrostomida",
+   "v": "Макростомиды"
+  },
+  {
+   "k": "Macrostomidae",
+   "v": "Макростомиды"
+  },
+  {
+   "k": "Macrostomorpha",
+   "v": "Макростомоморфы"
+  },
+  {
+   "k": "Macrostomum",
+   "v": "Макростомум"
+  },
+  {
+   "k": "Madagascar Hissing Cockroach",
+   "v": "Мадагаскарский шипящий таракан"
+  },
+  {
    "k": "Magenta spires lining ditches, lakeshores and fens.",
    "v": "Пурпурные свечи вдоль канав, озёрных берегов и низинных болот."
   },
   {
    "k": "Maiasaura",
    "v": "Майазавр"
+  },
+  {
+   "k": "Manipulator",
+   "v": "Манипулятор"
+  },
+  {
+   "k": "Manipulatoridae",
+   "v": "Манипуляториды"
+  },
+  {
+   "k": "Mantis",
+   "v": "Богомол"
+  },
+  {
+   "k": "Mantodea",
+   "v": "Богомолы"
+  },
+  {
+   "k": "Margaritiferidae",
+   "v": "Жемчужницы"
   },
   {
    "k": "Marsh marigold",
@@ -1777,6 +2705,22 @@
    "v": "Шалфей луговой"
   },
   {
+   "k": "Mecoptera",
+   "v": "Скорпионницы"
+  },
+  {
+   "k": "Mediterranean Planarian",
+   "v": "Средиземноморская планария"
+  },
+  {
+   "k": "Megaloptera",
+   "v": "Большекрылые"
+  },
+  {
+   "k": "Megascolecidae",
+   "v": "Мегасколециды"
+  },
+  {
    "k": "Merycoidodon",
    "v": "Мерикоидодон"
   },
@@ -1791,6 +2735,10 @@
   {
    "k": "Mesopithecus",
    "v": "Мезопитек"
+  },
+  {
+   "k": "Mesopsychidae",
+   "v": "Мезопсихиды"
   },
   {
    "k": "Metaxytherium",
@@ -1829,24 +2777,128 @@
    "v": "Моллисония"
   },
   {
+   "k": "Monogenea",
+   "v": "Моногенеи"
+  },
+  {
+   "k": "Monogenean",
+   "v": "Моногенея"
+  },
+  {
    "k": "Mononykus",
    "v": "Мононик"
+  },
+  {
+   "k": "Monopisthocotylea",
+   "v": "Моноопистокотилеи"
+  },
+  {
+   "k": "Moth",
+   "v": "Ночная бабочка"
   },
   {
    "k": "Multituberculate",
    "v": "Многобугорчатое"
   },
   {
+   "k": "Murchisonia",
+   "v": "Мурчисония"
+  },
+  {
+   "k": "Murchisoniidae",
+   "v": "Мурчисонииды"
+  },
+  {
+   "k": "Mussel",
+   "v": "Мидия"
+  },
+  {
+   "k": "Myida",
+   "v": "Миоидные"
+  },
+  {
+   "k": "Mytilida",
+   "v": "Митилиды"
+  },
+  {
+   "k": "Mytilidae",
+   "v": "Мидии"
+  },
+  {
    "k": "Namalia",
    "v": "Намалия"
+  },
+  {
+   "k": "Nanaloricida",
+   "v": "Наналорициды"
+  },
+  {
+   "k": "Nanaloricidae",
+   "v": "Наналорицидовые"
   },
   {
    "k": "Naraoia",
    "v": "Нараойя"
   },
   {
+   "k": "Naval Shipworm",
+   "v": "Корабельный червь"
+  },
+  {
+   "k": "Nematoda",
+   "v": "Круглые черви"
+  },
+  {
+   "k": "Nematode",
+   "v": "Нематода"
+  },
+  {
+   "k": "Nematoida",
+   "v": "Нематоиды"
+  },
+  {
+   "k": "Nematomorpha",
+   "v": "Волосатики"
+  },
+  {
+   "k": "Nemertea",
+   "v": "Немертины"
+  },
+  {
+   "k": "Neomphalida",
+   "v": "Неомфалиды"
+  },
+  {
+   "k": "Neomphaliones",
+   "v": "Неомфалионы"
+  },
+  {
+   "k": "Nepomorpha",
+   "v": "Водные клопы"
+  },
+  {
+   "k": "Nerinea",
+   "v": "Неринея"
+  },
+  {
+   "k": "Nerineidae",
+   "v": "Неринеиды"
+  },
+  {
+   "k": "Nerineoidea",
+   "v": "Неринеоидеи"
+  },
+  {
    "k": "Nesodon",
    "v": "Незодон"
+  },
+  {
+   "k": "New Guinea Flatworm",
+   "v": "Новогвинейский плоский червь"
+  },
+  {
+   "k": "New World Hookworm",
+   "v": "Некатор"
   },
   {
    "k": "Nigersaurus",
@@ -1857,12 +2909,36 @@
    "v": "Нимбадон"
   },
   {
+   "k": "Northern Giant Hornet",
+   "v": "Азиатский гигантский шершень"
+  },
+  {
+   "k": "Not a worm but a clam, found in seas around the world: its soft, pale, worm-like body grows 20-60 cm long, with only two tiny ridged shell valves left at its front end. It uses them to drill tunnels through sunken wood, lining them with chalk and digesting the sawdust with the help of bacteria in its gills. It has wrecked wooden ships, piers and dykes for centuries.",
+   "v": "Это не червь, а двустворчатый моллюск, обитающий в морях по всему миру: его мягкое бледное червеобразное тело достигает 20-60 см, а на переднем конце остались лишь две крошечные ребристые створки. Ими он сверлит ходы в затонувшей древесине, выстилает их известью и переваривает опилки с помощью бактерий, живущих в его жабрах. Веками он разрушал деревянные корабли, причалы и дамбы."
+  },
+  {
+   "k": "Nudibranchia",
+   "v": "Голожаберные"
+  },
+  {
+   "k": "Ocean Quahog",
+   "v": "Исландская циприна"
+  },
+  {
    "k": "Octopus",
    "v": "Осьминог"
   },
   {
+   "k": "Odonata",
+   "v": "Стрекозы"
+  },
+  {
    "k": "Odontogriphus",
    "v": "Одонтогрифус"
+  },
+  {
+   "k": "Onchocercidae",
+   "v": "Онхоцерциды"
   },
   {
    "k": "Onchopristis",
@@ -1921,12 +2997,20 @@
    "v": "Один из «адских муравьёв» — ранней ветви муравьёв, сохранившейся в бирманском янтаре возрастом 99 миллионов лет. Его серповидные челюсти двигались не вбок, а вверх и захлопывались о лопатообразный рог на лбу, зажимая добычу. Адские муравьи жили колониями, как современные муравьи, но исчезли вместе с динозаврами."
   },
   {
+   "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
+   "v": "Один из крупнейших дождевых червей в мире, обитающий только на небольшом участке юго-востока штата Виктория в Австралии; обычно его длина около метра, а бывает и до трёх. Он живёт глубоко во влажной серо-голубой глине у ручьёв в постоянных норах и редко выходит на поверхность; передвигаясь по норе, он может издавать булькающие звуки, слышные сверху. Он медленно размножается, откладывая по одному крупному кокону за раз, и охраняется как вид, находящийся под угрозой."
+  },
+  {
    "k": "One of the largest invertebrates, up to about 12-13 m long including its two long feeding tentacles, which end in clubs lined with toothed suckers. It has the biggest eyes of any animal, up to 27 cm across, for seeing in the dark at 300-1,000 m depth. It was first filmed alive only in 2004; sperm whales hunt it and often carry sucker scars from the fight.",
    "v": "Один из крупнейших беспозвоночных: вместе с двумя длинными ловчими щупальцами, оканчивающимися булавами с зубчатыми присосками, он достигает 12–13 м. У него самые большие глаза в животном мире, до 27 см в диаметре, чтобы видеть в темноте на глубине 300–1000 м. Живым его впервые сняли только в 2004 году; на него охотятся кашалоты, на телах которых часто остаются шрамы от присосок."
   },
   {
    "k": "One of the largest mayfly-like insects ever, with a wingspan of about 45 centimetres, from Late Carboniferous rocks near Prague in the Czech Republic, about 310 million years old. It had two pairs of broad wings of similar size that it could not fold back over its body, a slender body and long tail filaments. It is thought to be an early relative of the mayflies, the oldest surviving branch of winged insects, and its young probably grew up in the swamp waters.",
    "v": "Одно из крупнейших подёнкоподобных насекомых за всю историю, с размахом крыльев около 45 сантиметров, из позднекаменноугольных пород возрастом около 310 миллионов лет близ Праги в Чехии. У него были две пары широких крыльев сходного размера, которые оно не могло складывать назад над телом, стройное тело и длинные хвостовые нити. Его считают ранним родственником подёнок — древнейшей из сохранившихся ветвей крылатых насекомых, а его личинки, вероятно, росли в болотной воде."
+  },
+  {
+   "k": "One of the largest moths in the world, of the forests of South and Southeast Asia, its russet wings spanning up to about 25 cm. The hooked tips of the forewings are patterned like a snake's head, and a disturbed moth drops and flaps them to scare off predators. The adults have no working mouth and live only one or two weeks on the fat stored by the caterpillar; males find females by scent with their feathery antennae.",
+   "v": "Одна из самых крупных бабочек в мире, из лесов Южной и Юго-Восточной Азии; размах её рыжевато-бурых крыльев достигает около 25 см. Крючковидные кончики передних крыльев раскрашены как змеиная голова, и потревоженная бабочка падает и машет ими, отпугивая хищников. У взрослых нет действующего рта, и они живут всего одну-две недели за счёт жира, запасённого гусеницей; самцы находят самок по запаху перистыми усиками."
   },
   {
    "k": "One of the largest sea snails that ever lived, from the middle Eocene seas of the Paris Basin, with a tall, slender, spiral shell up to about 1 m long and a row of knobs winding round its many whorls. It crept slowly over sandy, sunlit sea floors grazing algae and detritus. A single relative, the bell-tower snail of Australia, survives today.",
@@ -1953,6 +3037,14 @@
    "v": "Один из последних трилобитов, обитавший в морях раннего карбона Европы около 340 миллионов лет назад, когда от этих некогда господствовавших членистоногих уцелело лишь одно семейство. Это был маленький овальный трилобит длиной около 3 сантиметров с выпуклой центральной лопастью головы, большими серповидными глазами, девятью сегментами туловища и широким закруглённым хвостовым щитом. Он ползал по илистому дну, подбирая частицы пищи, а при опасности мог сворачиваться в шар."
   },
   {
+   "k": "One of the longest beetles in the world, of the rainforests of Central and South America: males reach about 17 cm, more than half of it the horns. A long horn from the thorax and a shorter one from the head close like pincers, used to grab rival males and throw them off branches. Adults eat fallen fruit; the big grubs grow for up to two years in rotting logs. Its olive-yellow wing cases darken when the air is humid.",
+   "v": "Один из самых длинных жуков в мире, из тропических лесов Центральной и Южной Америки: самцы достигают около 17 см, больше половины которых приходится на рога. Длинный рог переднеспинки и более короткий рог головы смыкаются, как клещи, которыми самец хватает соперника и сбрасывает его с ветки. Взрослые жуки едят упавшие плоды; крупные личинки растут до двух лет в гниющих стволах. Его оливково-жёлтые надкрылья темнеют во влажном воздухе."
+  },
+  {
+   "k": "One of the longest insects in the world, from the rainforest canopy of Borneo: the female's body is about 36 cm long, and over 56 cm with her front legs stretched out. Wingless and pencil-thin, it looks exactly like a twig, and it sways like one in the breeze. It feeds on leaves high in the trees and was first described only in 2008, from a few specimens.",
+   "v": "Одно из самых длинных насекомых в мире, из полога тропического леса Борнео: тело самки около 36 см, а с вытянутыми передними ногами — более 56 см. Бескрылый и тонкий, как карандаш, он в точности похож на веточку и, как веточка, покачивается на ветру. Он питается листьями высоко на деревьях и был описан лишь в 2008 году по нескольким экземплярам."
+  },
+  {
    "k": "One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 372 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail; its limbs are barely known but were probably short, with many toes. It hunted fish in shallow water and rarely, if ever, came onto land.",
    "v": "Одно из самых рыбоподобных ранних четвероногих, длиной около 1,2 метра, из лагун Латвии позднего девона, около 372 миллионов лет назад. У неё была широкая плоская голова с острыми зубами и хвост с плавниковой каймой; конечности известны плохо, но, вероятно, были короткими и многопалыми. Она охотилась на рыбу на мелководье и выходила на сушу редко, если вообще выходила."
   },
@@ -1963,6 +3055,10 @@
   {
    "k": "One of the most primitive therapsids, the group that later gave rise to mammals, from the Middle Permian of the Ural region of Russia, around 265 million years ago. About 1.5 metres long and lightly built, it had a long skull with big eyes and long canine teeth, and legs held more beneath the body than in older synapsids. It was probably an agile hunter of small and medium-sized animals.",
    "v": "Один из самых примитивных терапсид — группы, из которой позднее произошли млекопитающие, — из средней перми Приуралья в России, около 265 миллионов лет назад. Длиной около 1,5 метра и лёгкого сложения, он имел длинный череп с большими глазами и длинными клыками, а ноги располагались более под телом, чем у древних синапсид. Вероятно, это был ловкий охотник на мелких и средних животных."
+  },
+  {
+   "k": "One of the oldest earwigs, from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years old. Unlike living earwigs it had no pincers: its cerci were long, thread-like and segmented, almost as long as its body, and probably served as feelers behind it, like a second pair of antennae. Short leathery forewings covered only the base of its long abdomen as they do in earwigs today.",
+   "v": "Одна из древнейших уховёрток из позднеюрских озёрных отложений Каратау в Казахстане возрастом около 155 миллионов лет. В отличие от современных уховёрток у неё не было клещей: её церки были длинными, нитевидными и членистыми, почти в длину тела, и, вероятно, служили осязательными органами сзади, как вторая пара усиков. Короткие кожистые надкрылья покрывали лишь основание её длинного брюшка, как у нынешних уховёрток."
   },
   {
    "k": "One of the oldest echinoderms, from the early Cambrian of Nevada and California: a spindle-shaped animal a few centimetres long covered in plates arranged in a spiral, like a twisted pine cone. It probably stood upright with its base in the mud and caught food particles along a feeding groove that wound around its body. Its plated skin protects it, but it is helpless against a determined attacker.",
@@ -1997,6 +3093,10 @@
    "v": "Один из древнейших морских ежей — маленькое круглое животное диаметром всего 1–2 см, покрытое короткими иглами. В отличие от современных ежей, участки между пятью его амбулакральными полями были шириной всего в один столбец пластин. Он медленно ползал по дну, поедая водоросли и детрит."
   },
   {
+   "k": "One of the oldest snail-like molluscs, found in rocks just over 530 million years old in Massachusetts, Newfoundland, Siberia and China. Its tiny, thin shell, only a few millimetres across, was coiled into two or three quickly widening whorls and crossed by fine ribs. Many experts count it among the very first gastropods, grazing films of microbes on the earliest Cambrian sea floor.",
+   "v": "Один из древнейших похожих на улитку моллюсков, найденный в породах возрастом чуть больше 530 миллионов лет в Массачусетсе, на Ньюфаундленде, в Сибири и Китае. Его крошечная тонкая раковина шириной всего несколько миллиметров была свёрнута в два-три быстро расширяющихся оборота и покрыта тонкими рёбрышками. Многие специалисты считают его одним из самых первых брюхоногих, соскабливавших микробные плёнки со дна моря в самом начале кембрия."
+  },
+  {
    "k": "One of the strangest brachiopods, common on the Middle Permian reefs of Texas. Its lower valve was a flat, leaf-shaped plate cemented to the reef like an oyster and divided inside by comb-like ridges, and its thin upper valve was a lobed, fishbone-shaped lid that lifted a little so the animal could filter food from the water. Cemented down and armoured, it was hard to dislodge.",
    "v": "Одна из самых странных брахиопод, обычная на рифах средней перми Техаса. Её нижняя створка была плоской листовидной пластиной, прирастающей к рифу, как устрица, и разделённой внутри гребенчатыми валиками; тонкая верхняя створка была лопастной крышкой в виде рыбьего скелета, которую животное слегка приподнимало, чтобы отфильтровывать пищу. Приросшую и защищённую панцирем, её было трудно оторвать."
   },
@@ -2009,8 +3109,16 @@
    "v": "Косатка"
   },
   {
+   "k": "Orchid Mantis",
+   "v": "Орхидейный богомол"
+  },
+  {
    "k": "Oreodont",
    "v": "Ореодонт"
+  },
+  {
+   "k": "Orthoptera",
+   "v": "Прямокрылые"
   },
   {
    "k": "Orthrozanclus",
@@ -2021,6 +3129,10 @@
    "v": "Остракода"
   },
   {
+   "k": "Ostreidae",
+   "v": "Устрицы"
+  },
+  {
    "k": "Ostrich",
    "v": "Страус"
   },
@@ -2029,8 +3141,24 @@
    "v": "Сова"
   },
   {
+   "k": "Oyster",
+   "v": "Устрица"
+  },
+  {
+   "k": "Pacific Banana Slug",
+   "v": "Тихоокеанский банановый слизень"
+  },
+  {
+   "k": "Pacific Oyster",
+   "v": "Тихоокеанская устрица"
+  },
+  {
    "k": "Palaeocoma",
    "v": "Палеокома"
+  },
+  {
+   "k": "Palaeoheterodonta",
+   "v": "Палеогетеродонты"
   },
   {
    "k": "Palaeoisopus",
@@ -2039,6 +3167,14 @@
   {
    "k": "Palaeolagus",
    "v": "Палеолагус"
+  },
+  {
+   "k": "Palaeonema",
+   "v": "Палеонема"
+  },
+  {
+   "k": "Palaeonematidae",
+   "v": "Палеонематиды"
   },
   {
    "k": "Palaeoniscum",
@@ -2057,8 +3193,36 @@
    "v": "Палеосколекс"
   },
   {
+   "k": "Palaeovespa",
+   "v": "Палеовеспа"
+  },
+  {
+   "k": "Palingeniidae",
+   "v": "Палингениевые"
+  },
+  {
    "k": "Palmatolepis",
    "v": "Пальматолепис"
+  },
+  {
+   "k": "Palolo Worm",
+   "v": "Палоло"
+  },
+  {
+   "k": "Panagrolaimidae",
+   "v": "Панагролаймиды"
+  },
+  {
+   "k": "Panenka",
+   "v": "Паненка"
+  },
+  {
+   "k": "Panorpidae",
+   "v": "Панорпиды"
+  },
+  {
+   "k": "Paraneoptera",
+   "v": "Паранеоптеры"
   },
   {
    "k": "Parapuzosia",
@@ -2069,8 +3233,16 @@
    "v": "Бобовая трава: клубеньки на её корнях обогащают почву азотом."
   },
   {
+   "k": "Peltospiridae",
+   "v": "Пелтоспириды"
+  },
+  {
    "k": "Pentremites",
    "v": "Пентремитес"
+  },
+  {
+   "k": "Periodical Cicada",
+   "v": "Периодическая цикада"
   },
   {
    "k": "Pezosiren",
@@ -2081,8 +3253,24 @@
    "v": "Фареодус"
   },
   {
+   "k": "Phasmatidae",
+   "v": "Палочники"
+  },
+  {
+   "k": "Phasmatodea",
+   "v": "Привиденьевые"
+  },
+  {
    "k": "Phillipsia",
    "v": "Филлипсия"
+  },
+  {
+   "k": "Philodinida",
+   "v": "Филодиниды"
+  },
+  {
+   "k": "Philodinidae",
+   "v": "Филодиниды (семейство)"
   },
   {
    "k": "Phiomia",
@@ -2097,6 +3285,10 @@
    "v": "Фрагмоцерас"
   },
   {
+   "k": "Phylliidae",
+   "v": "Листотелы"
+  },
+  {
    "k": "Pig",
    "v": "Свинья"
   },
@@ -2107,6 +3299,22 @@
   {
    "k": "Pigeon",
    "v": "Голубь"
+  },
+  {
+   "k": "Pilidiophora",
+   "v": "Пилидиофоры"
+  },
+  {
+   "k": "Plagiorchiida",
+   "v": "Плагиорхииды"
+  },
+  {
+   "k": "Planarian",
+   "v": "Планария"
+  },
+  {
+   "k": "Platyceramus",
+   "v": "Платицерамус"
   },
   {
    "k": "Platyceras",
@@ -2121,8 +3329,36 @@
    "v": "Плеврозавр"
   },
   {
+   "k": "Pleurotomaria",
+   "v": "Плевротомария"
+  },
+  {
+   "k": "Pleurotomariida",
+   "v": "Плевротомарииды (отряд)"
+  },
+  {
+   "k": "Pleurotomariidae",
+   "v": "Плевротомарииды"
+  },
+  {
    "k": "Polar Bear",
    "v": "Белый медведь"
+  },
+  {
+   "k": "Polychaete",
+   "v": "Многощетинковый червь"
+  },
+  {
+   "k": "Polyclad flatworm",
+   "v": "Многоветвистая турбеллярия"
+  },
+  {
+   "k": "Polycladida",
+   "v": "Поликлады"
+  },
+  {
+   "k": "Pompeii Worm",
+   "v": "Помпейский червь"
   },
   {
    "k": "Porophoraspis",
@@ -2131,6 +3367,10 @@
   {
    "k": "Praecambridium",
    "v": "Прекембридиум"
+  },
+  {
+   "k": "Praecardiidae",
+   "v": "Прекардииды"
   },
   {
    "k": "Primobucco",
@@ -2161,6 +3401,10 @@
    "v": "Гоплитомерикс"
   },
   {
+   "k": "Proplebeia",
+   "v": "Проплебейя"
+  },
+  {
    "k": "Prosalirus",
    "v": "Прозалирус"
   },
@@ -2181,12 +3425,20 @@
    "v": "Протерозух"
   },
   {
+   "k": "Protobranchia",
+   "v": "Первичножаберные"
+  },
+  {
    "k": "Protoceras",
    "v": "Протоцерас"
   },
   {
    "k": "Protoceratid",
    "v": "Протоцератид"
+  },
+  {
+   "k": "Protodiplatyidae",
+   "v": "Протодиплатииды"
   },
   {
    "k": "Protorosaurus",
@@ -2197,8 +3449,24 @@
    "v": "Протозух"
   },
   {
+   "k": "Pseudocerotidae",
+   "v": "Псевдоцеротиды"
+  },
+  {
    "k": "Pterodaustro",
    "v": "Птеродаустро"
+  },
+  {
+   "k": "Pteropod",
+   "v": "Крылоногий моллюск"
+  },
+  {
+   "k": "Pteropoda",
+   "v": "Крылоногие"
+  },
+  {
+   "k": "Purple Dye Murex",
+   "v": "Красильная иглянка"
   },
   {
    "k": "Purple loosestrife",
@@ -2229,6 +3497,18 @@
    "v": "Ретиофиллия"
   },
   {
+   "k": "Rhabditida",
+   "v": "Рабдитиды"
+  },
+  {
+   "k": "Rhabditidae",
+   "v": "Рабдитиды (семейство)"
+  },
+  {
+   "k": "Rhabditophora",
+   "v": "Рабдитофоры"
+  },
+  {
    "k": "Rhabdoderma",
    "v": "Рабдодерма"
   },
@@ -2241,12 +3521,32 @@
    "v": "Клювоголовый"
   },
   {
+   "k": "Ribbon worm",
+   "v": "Немертина"
+  },
+  {
    "k": "Riojasaurus",
    "v": "Риохазавр"
   },
   {
    "k": "Roller",
    "v": "Сизоворонка"
+  },
+  {
+   "k": "Roman Snail",
+   "v": "Виноградная улитка"
+  },
+  {
+   "k": "Rosy Bdelloid Rotifer",
+   "v": "Розовая бделлоидная коловратка"
+  },
+  {
+   "k": "Rotifer",
+   "v": "Коловратка"
+  },
+  {
+   "k": "Rotifera",
+   "v": "Коловратки"
   },
   {
    "k": "Rudist",
@@ -2257,12 +3557,20 @@
    "v": "Ругозодон"
   },
   {
+   "k": "Sabellida",
+   "v": "Sabellida"
+  },
+  {
    "k": "Sabellidites",
    "v": "Сабеллидитес"
   },
   {
    "k": "Sabre-toothed Salmon",
    "v": "Саблезубый лосось"
+  },
+  {
+   "k": "Sacred Scarab",
+   "v": "Священный скарабей"
   },
   {
    "k": "Sagenodus",
@@ -2273,12 +3581,28 @@
    "v": "Сахелантроп"
   },
   {
+   "k": "Salmon Fluke",
+   "v": "Лососёвый гиродактилюс"
+  },
+  {
    "k": "Sanajeh",
    "v": "Санадже"
   },
   {
    "k": "Saniwa",
    "v": "Санива"
+  },
+  {
+   "k": "Santanmantidae",
+   "v": "Сантанмантиды"
+  },
+  {
+   "k": "Santanmantis",
+   "v": "Сантанмантис"
+  },
+  {
+   "k": "Saturniidae",
+   "v": "Павлиноглазки"
   },
   {
    "k": "Saurichthys",
@@ -2289,8 +3613,48 @@
    "v": "Зауриптерус"
   },
   {
+   "k": "Sawfly",
+   "v": "Пилильщик"
+  },
+  {
    "k": "Scallop",
    "v": "Гребешок"
+  },
+  {
+   "k": "Scaly-foot Snail",
+   "v": "Чешуеногая улитка"
+  },
+  {
+   "k": "Scarabaeidae",
+   "v": "Пластинчатоусые"
+  },
+  {
+   "k": "Scarabaeides",
+   "v": "Скарабеидес"
+  },
+  {
+   "k": "Schistosomatidae",
+   "v": "Шистосоматиды"
+  },
+  {
+   "k": "Scorpionfly",
+   "v": "Скорпионница"
+  },
+  {
+   "k": "Sea Butterfly",
+   "v": "Морская бабочка"
+  },
+  {
+   "k": "Sea Mouse",
+   "v": "Морская мышь"
+  },
+  {
+   "k": "Sea slug",
+   "v": "Морской слизень"
+  },
+  {
+   "k": "Serpulidae",
+   "v": "Серпулиды"
   },
   {
    "k": "Shark-toothed Dolphin",
@@ -2305,8 +3669,16 @@
    "v": "Сикамайя"
   },
   {
+   "k": "Shipworm",
+   "v": "Корабельный червь"
+  },
+  {
    "k": "Shuyu",
    "v": "Шуюй"
+  },
+  {
+   "k": "Siboglinidae",
+   "v": "Сибоглиниды"
   },
   {
    "k": "Silurolepis",
@@ -2323,6 +3695,10 @@
   {
    "k": "Snowy Owl",
    "v": "Белая сова"
+  },
+  {
+   "k": "Social wasp",
+   "v": "Общественная оса"
   },
   {
    "k": "Sorrel",
@@ -2361,8 +3737,16 @@
    "v": "Стэнликарис"
   },
   {
+   "k": "Stem dragonfly",
+   "v": "Предок стрекоз"
+  },
+  {
    "k": "Steppe Bison",
    "v": "Степной бизон"
+  },
+  {
+   "k": "Stick insect",
+   "v": "Палочник"
   },
   {
    "k": "Stinging nettle",
@@ -2381,8 +3765,16 @@
    "v": "Строфоменидная брахиопода"
   },
   {
+   "k": "Strudiella",
+   "v": "Струдиелла"
+  },
+  {
    "k": "Suminia",
    "v": "Суминия"
+  },
+  {
+   "k": "Susumaniidae",
+   "v": "Сусуманииды"
   },
   {
    "k": "Swan-necked Seal",
@@ -2415,6 +3807,18 @@
   {
    "k": "Tall umbellifer of wet meadows and river banks.",
    "v": "Высокий зонтичный цветок сырых лугов и речных берегов."
+  },
+  {
+   "k": "Terebellida",
+   "v": "Terebellida"
+  },
+  {
+   "k": "Teredinidae",
+   "v": "Шашени"
+  },
+  {
+   "k": "Tetrigidae",
+   "v": "Прыгунчики"
   },
   {
    "k": "Thalattosaur",
@@ -2461,6 +3865,10 @@
    "v": "Самое крупное животное из когда-либо живших: длина до 30 м, масса 150–190 тонн, сердце размером с небольшой автомобиль. Раздувая горловые складки, он врезается в скопления криля, процеживает воду через китовый ус и проглатывает до четырёх тонн криля в день. Его низкие звуки разносятся по океану на сотни километров."
   },
   {
+   "k": "The largest bivalve known, a flat, roundish clam up to 3 metres across from the Late Cretaceous inland sea of North America, about 85 million years ago. Its huge, thin shell was marked by broad concentric ripples and lay on the soft chalky sea floor, its great width keeping it from sinking into the mud. Small fish sheltered between its valves, and their fossils are found inside the shells.",
+   "v": "Крупнейший известный двустворчатый моллюск — плоская округлая раковина до 3 метров в поперечнике из внутреннего моря Северной Америки позднего мела, около 85 миллионов лет назад. Его огромная тонкая раковина была покрыта широкими концентрическими волнами и лежала на мягком меловом дне, а большая ширина не давала ей погрузиться в ил. Между створками укрывались мелкие рыбы, и их окаменелости находят внутри раковин."
+  },
+  {
    "k": "The largest dog that ever lived, from the Late Miocene of North America, weighing up to about 170 kilograms. It belonged to the borophagines, \"bone-crushing dogs\" with short, deep, hyena-like jaws that cracked bones for their marrow. It hunted horses and camels and also scavenged, probably in family groups.",
    "v": "Самая крупная собака из когда-либо живших, из позднего миоцена Северной Америки, массой до 170 килограммов. Он относился к борофагинам — «костедробящим собакам» с короткими высокими, как у гиены, челюстями, которые раскалывали кости ради костного мозга. Охотился на лошадей и верблюдов, не брезговал падалью и, вероятно, жил семейными группами."
   },
@@ -2499,6 +3907,10 @@
   {
    "k": "The largest predatory fish alive, females up to about 6 m long and 2 tonnes, armed with rows of big, saw-edged triangular teeth. It ambushes seals from below at high speed, sometimes launching itself clear of the water. Warm muscles let it hunt in cold seas, and it senses prey by smell and by the faint electric fields of their bodies.",
    "v": "Крупнейшая из ныне живущих хищных рыб: самки достигают около 6 м длины и 2 тонн, а пасть усажена рядами больших треугольных зазубренных зубов. Она нападает на тюленей снизу на большой скорости, иногда целиком выпрыгивая из воды. Тёплые мышцы позволяют ей охотиться в холодных морях, а добычу она чует по запаху и по слабым электрическим полям её тела."
+  },
+  {
+   "k": "The largest roundworm of the human gut: creamy-pink, smooth and pointed at both ends, females reaching 20 to 35 cm. A single female can lay some 200,000 tough-shelled eggs a day, which survive for years in soil; swallowed larvae migrate through the liver and lungs before settling in the small intestine. It infects around 800 million people, and its eggs have been found in human remains thousands of years old.",
+   "v": "Самый крупный круглый червь кишечника человека: кремово-розовый, гладкий, заострённый с обоих концов, самки длиной 20–35 см. Одна самка может откладывать около 200 000 яиц с прочной оболочкой в день, и они годами сохраняются в почве; проглоченные личинки мигрируют через печень и лёгкие, прежде чем поселиться в тонкой кишке. Ею заражены около 800 миллионов человек, а её яйца находили в человеческих останках возрастом в тысячи лет."
   },
   {
    "k": "The largest salmon ever, up to about 2.5 metres long, from the Late Miocene and Pliocene of the North Pacific coast. It strained plankton with its many gill rakers, but spawning adults grew a pair of big tusk-like teeth that stuck out sideways from the snout, probably for fighting or digging nests. Like living Pacific salmon it swam up rivers to spawn.",
@@ -2541,8 +3953,20 @@
    "v": "Древнейшая известная лягушка, умевшая прыгать, длиной около 5 см, из ранней юры Аризоны, около 190 миллионов лет назад. Длинные кости таза, длинные задние ноги и сросшиеся кости лодыжки показывают, что прыгательное строение лягушек уже сложилось, в отличие от триасовых протолягушек, которые умели только ползать и плавать. Как и современные лягушки, она ловила насекомых и другую мелкую добычу."
   },
   {
+   "k": "The oldest known land snail, from the coal-swamp forests of Joggins, Nova Scotia, about 310 million years ago. Its barrel-shaped shell was only about a centimetre tall, with seven rounded whorls crossed by fine ribs. Its shells turn up inside the hollow stumps of fallen giant club-moss trees, together with early reptiles and millipedes, and Charles Darwin cited it as proof that the coal forests grew on dry land.",
+   "v": "Древнейшая известная наземная улитка из каменноугольных болотных лесов Джоггинса в Новой Шотландии, около 310 миллионов лет назад. Её бочонковидная раковина была высотой всего около сантиметра, с семью округлыми, тонко ребристыми оборотами. Её находят внутри полых пней упавших гигантских плауновидных деревьев вместе с ранними рептилиями и многоножками, и Чарлз Дарвин приводил её как доказательство того, что угольные леса росли на суше."
+  },
+  {
+   "k": "The oldest known leaf insect, about 6 centimetres long, from the middle Eocene lake of Messel in Germany, about 47 million years old. Its flat, broad abdomen and the leafy lobes on its legs looked almost exactly like those of living leaf insects, which now live only in tropical Asia and Australasia. Resting still among the foliage, it hid in plain sight from birds and other predators.",
+   "v": "Древнейший известный листотел длиной около 6 сантиметров из среднеэоценового озера Мессель в Германии возрастом около 47 миллионов лет. Его плоское широкое брюшко и листовидные лопасти на ногах выглядели почти так же, как у современных листотелов, которые теперь живут только в тропической Азии и Австралазии. Неподвижно сидя в листве, он прятался от птиц и других хищников у всех на виду."
+  },
+  {
    "k": "The oldest known moth, from Early Jurassic rocks of Dorset in England, about 190 million years ago. It is known from wings covered in the tiny overlapping scales that give moths and butterflies their name, 'scale wings'. It was probably a tiny moth about 1 cm across with chewing jaws, feeding on pollen and spores long before flowers existed.",
    "v": "Древнейшая известная моль из пород ранней юры Дорсета в Англии, около 190 миллионов лет. Она известна по крыльям, покрытым крошечными черепитчатыми чешуйками, давшими имя бабочкам и молям — чешуекрылым. Вероятно, это была крошечная моль с размахом крыльев около 1 см и грызущими челюстями, питавшаяся пыльцой и спорами задолго до появления цветков."
+  },
+  {
+   "k": "The oldest known nematode, a microscopic roundworm preserved in the 410-million-year-old Rhynie hot-spring chert of Scotland. Several of these worms lie inside the breathing pores of the early leafless land plant Aglaophyton, which it entered and fed on: one of the first animals known to eat living land plants. It had no piercing stylet, so it took up plant feeding on its own, separately from today's plant-parasitic nematodes.",
+   "v": "Древнейшая известная нематода, микроскопический круглый червь, сохранившийся в райниевых кремнях — отложениях горячих источников Шотландии возрастом 410 миллионов лет. Несколько таких червей найдены в устьицах раннего безлистного наземного растения аглаофитона, в которое они проникали и которым питались: одно из первых животных, известных тем, что ели живые наземные растения. Стилета для прокалывания у него не было, так что питаться растениями он научился сам, независимо от современных паразитических нематод растений."
   },
   {
    "k": "The oldest known relative of octopuses and vampire squids, a squid-like animal about 12 centimetres long from the Bear Gulch Limestone of Montana, about 328 million years old. It had a torpedo-shaped body stiffened by an internal shell, a pair of fins and ten sucker-bearing arms, two of them longer than the rest, which it probably used to seize prey. It shows that the octopus line had already appeared about 80 million years earlier than once thought, still with ten arms rather than eight.",
@@ -2559,6 +3983,10 @@
   {
    "k": "The plant eater that gave its name to the dicynodonts, about 1.2 metres long, from the Late Permian of South Africa, around 255 million years ago. Its name means two dog teeth: it had only a pair of tusks in the upper jaw and otherwise a sharp, horny beak for cropping plants. Stout and short-tailed, it was one of the most common plant eaters of its time.",
    "v": "Растительноядное животное, давшее имя дицинодонтам, длиной около 1,2 метра, из поздней перми Южной Африки, около 255 миллионов лет назад. Его название означает «два собачьих зуба»: у него была лишь пара бивней в верхней челюсти, а в остальном — острый роговой клюв для срезания растений. Коренастый и короткохвостый, он был одним из самых обычных растительноядных своего времени."
+  },
+  {
+   "k": "The world's largest hornet, of the forests and hills of East Asia, the queens up to 5 cm long, with an orange head, strong jaws and a 6 mm sting. Workers hunt beetles, mantises and other insects to feed the larvae in their underground paper nests. A few of them can raid a honey-bee hive and kill tens of thousands of bees in hours, though Japanese honey bees fight back by balling round a scout and cooking it with the heat of their bodies.",
+   "v": "Самый крупный шершень в мире, из лесов и холмов Восточной Азии; матки достигают 5 см, у них оранжевая голова, сильные челюсти и жало длиной 6 мм. Рабочие особи охотятся на жуков, богомолов и других насекомых, чтобы кормить личинок в подземных бумажных гнёздах. Несколько шершней могут напасть на улей и за несколько часов убить десятки тысяч пчёл, но японские пчёлы дают отпор: они окружают разведчика плотным шаром и запекают его теплом своих тел."
   },
   {
    "k": "Thecosmilia",
@@ -2585,8 +4013,32 @@
    "v": "Тяньюйлун"
   },
   {
+   "k": "Tiger Cowrie",
+   "v": "Тигровая каури"
+  },
+  {
+   "k": "Tisza Mayfly",
+   "v": "Тисская подёнка"
+  },
+  {
    "k": "Tremaglaspis",
    "v": "Тремагласпис"
+  },
+  {
+   "k": "Trematoda",
+   "v": "Сосальщики"
+  },
+  {
+   "k": "Triadophlebia",
+   "v": "Триадофлебия"
+  },
+  {
+   "k": "Triadophlebiidae",
+   "v": "Триадофлебииды"
+  },
+  {
+   "k": "Triadophlebiomorpha",
+   "v": "Триадофлебиоморфы"
   },
   {
    "k": "Triamyxa",
@@ -2597,6 +4049,38 @@
    "v": "Триартрус"
   },
   {
+   "k": "Triassoxyela",
+   "v": "Триассоксиела"
+  },
+  {
+   "k": "Trichina Worm",
+   "v": "Трихинелла"
+  },
+  {
+   "k": "Trichinellida",
+   "v": "Трихинеллиды"
+  },
+  {
+   "k": "Trichinellidae",
+   "v": "Трихинеллиды (семейство)"
+  },
+  {
+   "k": "Tricladida",
+   "v": "Трикладиды"
+  },
+  {
+   "k": "Trigonia",
+   "v": "Тригония"
+  },
+  {
+   "k": "Trigoniida",
+   "v": "Тригонииды"
+  },
+  {
+   "k": "Trigoniidae",
+   "v": "Тригонииды"
+  },
+  {
    "k": "Trilophosaurus",
    "v": "Трилофозавр"
   },
@@ -2605,12 +4089,28 @@
    "v": "Тримерус"
   },
   {
+   "k": "True bug",
+   "v": "Клоп"
+  },
+  {
    "k": "True crab",
    "v": "Краб"
   },
   {
+   "k": "Tube worm",
+   "v": "Трубчатый червь"
+  },
+  {
    "k": "Turinia",
    "v": "Туриния"
+  },
+  {
+   "k": "Turritella",
+   "v": "Турителла"
+  },
+  {
+   "k": "Turritellidae",
+   "v": "Турителлиды"
   },
   {
    "k": "Uintacrinus",
@@ -2619,6 +4119,10 @@
   {
    "k": "Undina",
    "v": "Ундина"
+  },
+  {
+   "k": "Unionida",
+   "v": "Униониды"
   },
   {
    "k": "Urbina's Penguin",
@@ -2641,12 +4145,24 @@
    "v": "Вендоконулярия"
   },
   {
+   "k": "Venericardia",
+   "v": "Венерикардия"
+  },
+  {
+   "k": "Venerida",
+   "v": "Венериды"
+  },
+  {
    "k": "Ventastega",
    "v": "Вентастега"
   },
   {
    "k": "Ventogyrus",
    "v": "Вентогирус"
+  },
+  {
+   "k": "Vespidae",
+   "v": "Складчатокрылые осы"
   },
   {
    "k": "Villebrunaster",
@@ -2663,6 +4179,10 @@
   {
    "k": "Wakaleo",
    "v": "Вакалео"
+  },
+  {
+   "k": "Websteroprion",
+   "v": "Вебстероприон"
   },
   {
    "k": "Weinbergina",
@@ -2693,6 +4213,10 @@
    "v": "Сюшаностеус"
   },
   {
+   "k": "Xyelidae",
+   "v": "Ксиелиды"
+  },
+  {
    "k": "Yarrow",
    "v": "Тысячелистник"
   },
@@ -2711,6 +4235,10 @@
   {
    "k": "Zalambdalestes",
    "v": "Заламбдалест"
+  },
+  {
+   "k": "Zebra Mussel",
+   "v": "Речная дрейссена"
   },
   {
    "k": "{0}% less harm from poison and infection",

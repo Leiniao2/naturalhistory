@@ -145,7 +145,8 @@ def flagella(cell, rng, rows=26, per_row=11, t_range=(0.03, 0.55), length=(0.28,
                 continue
             # leave the surface, sweep back and lie down over the body again
             pts, radii = [], []
-            for s, rr in ((0.0, radius), (0.45, radius * 0.7), (1.0, 0.0)):
+            # jointed, so the beat (FlagellaMeshes) bends them smoothly
+            for s, rr in ((0.0, radius), (0.3, radius * 0.8), (0.65, radius * 0.55), (1.0, 0.0)):
                 tt = t + s * fl / L
                 pp = phi + twist * s * fl / L
                 p, n = cell.surface(tt, pp)

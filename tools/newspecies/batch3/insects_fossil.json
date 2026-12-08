@@ -1,0 +1,746 @@
+[
+ {
+  "id": "strudiella_devonica",
+  "commonName": "Strudiella",
+  "scientificName": "Strudiella devonica",
+  "kingdom": "Animalia",
+  "group": "Early insect",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "habitats": [
+   "Wetland",
+   "Plain"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Detritivore",
+  "sizeCm": 0.8,
+  "startingPopulation": 40000,
+  "playable": true,
+  "model": "Models/Species/Strudiella",
+  "mapStyle": "Ground",
+  "mapLegs": 3,
+  "mapHip": 0.26,
+  "colonySize": 5,
+  "mapScale": 1.2,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.85
+   },
+   {
+    "gene": "omnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.5
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   }
+  ],
+  "description": "A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known. It had long antennae, six legs, a segmented abdomen and the jaws of a chewing, generalist feeder, and looks like a young nymph. It lived on land among the first forests, long before any insect is known to have flown."
+ },
+ {
+  "id": "lithomantis_carbonarius",
+  "commonName": "Lithomantis",
+  "scientificName": "Lithomantis carbonarius",
+  "kingdom": "Animalia",
+  "group": "Palaeodictyopteran",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "tags": [
+   "Flyer"
+  ],
+  "sizeCm": 12,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/Lithomantis",
+  "mapStyle": "Swarm",
+  "colonySize": 4,
+  "mapScale": 1.2,
+  "wingBeat": 6,
+  "wingRoot": 0.06,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.8
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.4
+   }
+  ],
+  "description": "A palaeodictyopteran from the Late Carboniferous coal measures of Ayrshire in Scotland, about 310 million years old, with a wingspan of well over 10 centimetres. Its name means 'stone mantis', but it was no mantis: like its relatives it held two pairs of long wings straight out, had a third, smaller pair of winglets in front of them, and used a sucking beak to feed on plant juices and spores. It was named in 1876, when fossil insects this old were still a great rarity."
+ },
+ {
+  "id": "eugereon_boeckingi",
+  "commonName": "Eugereon",
+  "scientificName": "Eugereon boeckingi",
+  "kingdom": "Animalia",
+  "group": "Palaeodictyopteran",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "habitats": [
+   "Rainforest",
+   "Wetland",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "tags": [
+   "Flyer"
+  ],
+  "sizeCm": 15,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/Eugereon",
+  "mapStyle": "Swarm",
+  "colonySize": 3,
+  "mapScale": 1.2,
+  "wingBeat": 5,
+  "wingRoot": 0.06,
+  "mapAttack": "Sting",
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 1,
+  "hp": 4,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.75
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A palaeodictyopteran from the Early Permian of the Saar-Nahe region of Germany, about 295 million years old. On its small head it carried a slender beak more than 3 centimetres long, a drinking straw for sucking juices, spores and seeds out of plants. Small winglets sat in front of its two pairs of long, outspread wings, and its long forelegs may have held plants steady while it fed."
+ },
+ {
+  "id": "triadophlebia_madygenica",
+  "commonName": "Triadophlebia",
+  "scientificName": "Triadophlebia madygenica",
+  "kingdom": "Animalia",
+  "group": "Stem dragonfly",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "habitats": [
+   "Wetland",
+   "Plain"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect"
+  ],
+  "tags": [
+   "Flyer"
+  ],
+  "sizeCm": 7.5,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/Triadophlebia",
+  "mapStyle": "Swarm",
+  "colonySize": 4,
+  "mapScale": 1.2,
+  "wingBeat": 8,
+  "wingRoot": 0.06,
+  "mapAttack": "Pounce",
+  "mapDefense": "Scatter",
+  "attack": 3,
+  "defense": 1,
+  "hp": 3,
+  "moves": 4,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.85
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A dragonfly-like hunter with a wingspan of about 7.5 centimetres from the Triassic lake shores of Madygen in Kyrgyzstan, about 230 million years ago. It belonged to the triadophlebiomorphs, a Triassic side branch on the way from the giant griffinflies to true dragonflies, with four long, narrow, stalked wings and big eyes. Like a dragonfly it caught other insects on the wing."
+ },
+ {
+  "id": "triassoxyela_foveolata",
+  "commonName": "Triassoxyela",
+  "scientificName": "Triassoxyela foveolata",
+  "kingdom": "Animalia",
+  "group": "Sawfly",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "habitats": [
+   "Plain",
+   "Wetland",
+   "Hill"
+  ],
+  "diet": "Herbivore",
+  "tags": [
+   "Pollinator"
+  ],
+  "sizeCm": 1,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/Triassoxyela",
+  "mapStyle": "Swarm",
+  "colonySize": 6,
+  "mapScale": 1.4,
+  "wingBeat": 12,
+  "wingRoot": 0.12,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.7
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small sawfly from the Triassic beds of Madygen in Kyrgyzstan, about 230 million years old, and one of the oldest members of the Hymenoptera, the order of wasps, bees and ants. It belonged to the xyelids, a family of sawflies that still lives today: thick-waisted, with long antennae and a saw-like egg-laying tube. Living xyelids feed on pollen as adults and grow up inside conifer cones, a way of life that may already have been theirs in the Triassic."
+ },
+ {
+  "id": "lichnomesopsyche_gloriae",
+  "commonName": "Lichnomesopsyche",
+  "scientificName": "Lichnomesopsyche gloriae",
+  "kingdom": "Animalia",
+  "group": "Scorpionfly",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "habitats": [
+   "Rainforest",
+   "Plain"
+  ],
+  "diet": "Herbivore",
+  "tags": [
+   "Pollinator"
+  ],
+  "sizeCm": 2.8,
+  "startingPopulation": 15000,
+  "playable": true,
+  "model": "Models/Species/Lichnomesopsyche",
+  "mapStyle": "Swarm",
+  "colonySize": 5,
+  "mapScale": 1.2,
+  "wingBeat": 6,
+  "wingRoot": 0.07,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.7
+   },
+   {
+    "gene": "nectar_feeding",
+    "expression": 0.85
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.4
+   }
+  ],
+  "description": "A scorpionfly about 2.8 centimetres long from the Middle Jurassic of Daohugou in Inner Mongolia, China, about 165 million years old. It had a long, tube-like, hairy proboscis for sipping the sugary pollination drops of extinct seed plants, so it probably carried their pollen, tens of millions of years before flowers appeared. Its four long wings were banded and spotted with dark brown."
+ },
+ {
+  "id": "aclistophasma_echinulatum",
+  "commonName": "Aclistophasma",
+  "scientificName": "Aclistophasma echinulatum",
+  "kingdom": "Animalia",
+  "group": "Stick insect",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 5.6,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/Aclistophasma",
+  "mapStyle": "Ground",
+  "mapLegs": 3,
+  "mapHip": 0.47,
+  "colonySize": 3,
+  "mapScale": 0.8,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "camouflage",
+    "expression": 0.9
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "An early stick insect about 5.6 centimetres long from the Middle Jurassic of Daohugou in Inner Mongolia, China, about 165 million years old. Its abdomen had flat, leaf-like side extensions edged with tiny spikes, giving it the outline of the fern fronds that grew around it, and its legs carried rows of spines for defence. It shows that stick insects were already hiding by looking like plants in the Jurassic."
+ },
+ {
+  "id": "scarabaeides_deperditus",
+  "commonName": "Scarabaeides",
+  "scientificName": "Scarabaeides deperditus",
+  "kingdom": "Animalia",
+  "group": "True bug",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Small animals"
+  ],
+  "sizeCm": 5,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/Scarabaeides",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapScale": 0.6,
+  "mapAttack": "Strike",
+  "mapDefense": "Hide",
+  "attack": 4,
+  "defense": 3,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.4
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   }
+  ],
+  "description": "A giant water bug up to 5 centimetres long from the Late Jurassic Solnhofen limestone of Bavaria, about 150 million years old, the largest water bug of those deposits. It had a broad, flat, oval body, stout grasping forelegs and flattened, hair-fringed swimming legs. Like the giant water bugs of today it was an ambush predator, seizing insects, tadpoles and even small fish and sucking them dry with its piercing beak."
+ },
+ {
+  "id": "archidermapteron_martynovi",
+  "commonName": "Archidermapteron",
+  "scientificName": "Archidermapteron martynovi",
+  "kingdom": "Animalia",
+  "group": "Earwig",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "habitats": [
+   "Wetland",
+   "Plain",
+   "Rainforest"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Detritivore",
+  "sizeCm": 1.5,
+  "startingPopulation": 25000,
+  "playable": true,
+  "model": "Models/Species/Archidermapteron",
+  "mapStyle": "Ground",
+  "mapLegs": 3,
+  "mapHip": 0.31,
+  "colonySize": 4,
+  "mapScale": 0.8,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 2,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "omnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   }
+  ],
+  "description": "One of the oldest earwigs, from the Late Jurassic lake beds of Karatau in Kazakhstan, about 155 million years old. Unlike living earwigs it had no pincers: its cerci were long, thread-like and segmented, almost as long as its body, and probably served as feelers behind it, like a second pair of antennae. Short leathery forewings covered only the base of its long abdomen as they do in earwigs today."
+ },
+ {
+  "id": "manipulator_modificaputis",
+  "commonName": "Manipulator",
+  "scientificName": "Manipulator modificaputis",
+  "kingdom": "Animalia",
+  "group": "Cockroach",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Omnivore",
+  "mainDiet": "Herbivore",
+  "sizeCm": 1,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/Manipulator",
+  "mapStyle": "Ground",
+  "mapLegs": 3,
+  "mapHip": 0.42,
+  "colonySize": 4,
+  "mapScale": 0.8,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "land_speed",
+    "expression": 0.6
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.7
+   },
+   {
+    "gene": "omnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   }
+  ],
+  "description": "A strange cockroach preserved in mid-Cretaceous Burmese amber, about 99 million years old. Unlike other cockroaches, whose heads hide under a shield, it had a free head on a long neck-like pronotum, very long, stilt-like legs and extremely long mouthpart feelers. First thought to be a hunter, it is now thought to have clambered nimbly among flowering twigs, feeding on pollen and other food at the flowers."
+ },
+ {
+  "id": "santanmantis_axelrodi",
+  "commonName": "Santanmantis",
+  "scientificName": "Santanmantis axelrodi",
+  "kingdom": "Animalia",
+  "group": "Mantis",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "habitats": [
+   "Plain",
+   "Savanna",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect"
+  ],
+  "sizeCm": 1.5,
+  "startingPopulation": 10000,
+  "playable": true,
+  "model": "Models/Species/Santanmantis",
+  "mapStyle": "Ground",
+  "mapLegs": 3,
+  "mapHip": 0.23,
+  "colonySize": 3,
+  "mapScale": 0.8,
+  "mapAttack": "Strike",
+  "mapDefense": "Hide",
+  "attack": 3,
+  "defense": 1,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.7
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A small, early praying mantis from the Early Cretaceous Crato limestone of Brazil, about 115 million years old. Besides its spiny, grasping forelegs, its middle legs were also long and spiny, so it probably used two pairs of legs to seize prey, unlike modern mantises. Its short neck and spotted forewings show how the mantis body plan was still being put together."
+ },
+ {
+  "id": "eophyllium_messelensis",
+  "commonName": "Eophyllium",
+  "scientificName": "Eophyllium messelensis",
+  "kingdom": "Animalia",
+  "group": "Stick insect",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 6,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/Eophyllium",
+  "mapStyle": "Ground",
+  "mapLegs": 3,
+  "mapHip": 0.4,
+  "colonySize": 3,
+  "mapScale": 0.8,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "camouflage",
+    "expression": 0.95
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.4
+   }
+  ],
+  "description": "The oldest known leaf insect, about 6 centimetres long, from the middle Eocene lake of Messel in Germany, about 47 million years old. Its flat, broad abdomen and the leafy lobes on its legs looked almost exactly like those of living leaf insects, which now live only in tropical Asia and Australasia. Resting still among the foliage, it hid in plain sight from birds and other predators."
+ },
+ {
+  "id": "palaeovespa_florissantia",
+  "commonName": "Palaeovespa",
+  "scientificName": "Palaeovespa florissantia",
+  "kingdom": "Animalia",
+  "group": "Social wasp",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "Plain",
+   "Hill",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect"
+  ],
+  "sizeCm": 2.5,
+  "startingPopulation": 15000,
+  "playable": true,
+  "model": "Models/Species/Palaeovespa",
+  "mapStyle": "Swarm",
+  "colonySize": 6,
+  "mapScale": 1.3,
+  "wingBeat": 14,
+  "wingRoot": 0.12,
+  "mapAttack": "Sting",
+  "mapDefense": "Mob",
+  "attack": 3,
+  "defense": 2,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.8
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.7
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.7
+   }
+  ],
+  "description": "A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets. Like them it probably lived in colonies, building nests of paper made from chewed plant fibres, and hunted caterpillars and other insects to feed its larvae. Workers defended the nest together with painful stings."
+ },
+ {
+  "id": "proplebeia_dominicana",
+  "commonName": "Proplebeia",
+  "scientificName": "Proplebeia dominicana",
+  "kingdom": "Animalia",
+  "group": "Bee",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Herbivore",
+  "tags": [
+   "Pollinator"
+  ],
+  "sizeCm": 0.4,
+  "startingPopulation": 30000,
+  "playable": true,
+  "model": "Models/Species/Proplebeia",
+  "mapStyle": "Swarm",
+  "colonySize": 8,
+  "mapScale": 1.6,
+  "wingBeat": 15,
+  "wingRoot": 0.18,
+  "mapDefense": "Mob",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "flight_capability",
+    "expression": 0.8
+   },
+   {
+    "gene": "nectar_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   }
+  ],
+  "description": "A tiny stingless bee about 4 millimetres long, the most common bee in Early Miocene Dominican amber, about 18 million years old. Like living stingless bees it lived in large colonies, and some workers are trapped in amber with lumps of sticky resin in their pollen baskets, gathered for nest building from the same trees whose resin later turned to amber. With no working sting, colonies defended themselves by mobbing and biting."
+ },
+ {
+  "id": "electrotettix_attenboroughi",
+  "commonName": "Electrotettix",
+  "scientificName": "Electrotettix attenboroughi",
+  "kingdom": "Animalia",
+  "group": "Grasshopper",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 0.8,
+  "startingPopulation": 25000,
+  "playable": true,
+  "model": "Models/Species/Electrotettix",
+  "mapStyle": "Ground",
+  "mapGait": "Hop",
+  "mapLegs": 3,
+  "mapHip": 0.36,
+  "colonySize": 4,
+  "mapScale": 0.8,
+  "mapDefense": "Scatter",
+  "attack": 1,
+  "defense": 2,
+  "hp": 3,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "land_speed",
+    "expression": 0.7
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.7
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   }
+  ],
+  "description": "A pygmy grasshopper less than a centimetre long in Early Miocene Dominican amber, about 18 million years old, named after David Attenborough. Its back is covered by the long, keeled shield typical of pygmy grasshoppers, but unlike its living relatives it still had small forewings and remnants of hind wings, a glimpse of a lineage in the middle of losing its wings. Pygmy grasshoppers graze on algae, mosses and plant debris on damp ground and leap away with their strong hind legs."
+ }
+]

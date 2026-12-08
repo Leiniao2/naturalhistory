@@ -3,6 +3,7 @@ Merges the species staged by the per-period build agents (BRIEF.md) into the gam
   tools/newspecies/<period>.json        -> Assets/Resources/Data/species.json (appended)
   tools/newspecies/<period>_loc.json    -> Assets/Resources/Localization/<lang>.json (new keys only)
   tools/newspecies/<period>_groups.json -> tools/evolution/rules.py `groups` and phylogeny.py GROUPS
+  tools/newspecies/<period>_taxa.json   -> Assets/Resources/Data/taxonomy.json (new taxa, species' groups)
 Checks: unique ids, model FBX + meta present, all 9 translations, groups known or defined.
 Then run tools/evolution/rules.py and links.py, and tools/portraits/make_prompts.py.
 
@@ -21,6 +22,7 @@ if "--dir" in sys.argv:  # another batch's staging folder (e.g. tools/newspecies
     HERE = os.path.abspath(sys.argv[sys.argv.index("--dir") + 1])
 NOTE = sys.argv[sys.argv.index("--note") + 1] if "--note" in sys.argv else "added with the 200 combat-distinctive species"
 SPECIES = os.path.join(ROOT, "Assets/Resources/Data/species.json")
+TAXONOMY = os.path.join(ROOT, "Assets/Resources/Data/taxonomy.json")
 LOC = os.path.join(ROOT, "Assets/Resources/Localization/{}.json")
 RULES = os.path.join(ROOT, "tools/evolution/rules.py")
 PHYLO = os.path.join(ROOT, "tools/evolution/phylogeny.py")
@@ -32,7 +34,7 @@ def staged(suffix):
     out = {}
     for path in sorted(glob.glob(os.path.join(HERE, f"*{suffix}.json"))):
         name = os.path.basename(path)[: -len(suffix + ".json")]
-        if suffix == "" and ("_" in name):
+        if suffix == "" and name.endswith(("_loc", "_groups", "_taxa")):
             continue
         out[name] = json.load(open(path, encoding="utf-8"))
     return out
@@ -98,7 +100,28 @@ def main():
             if g not in loc[lang]:
                 problems.append(f"group {g}: no {lang} name")
 
-    print(f"{len(new)} new species, {len(groups)} new groups")
+    taxonomy = json.load(open(TAXONOMY, encoding="utf-8"))
+    taxon_names = {t["name"] for t in taxonomy["taxa"]}
+    new_taxa, species_taxa = [], {}
+    for clade, d in staged("_taxa").items():
+        for t in d.get("taxa", []):
+            if t["name"] in taxon_names or any(x["name"] == t["name"] for x in new_taxa):
+                continue
+            new_taxa.append(t)
+        for x in d.get("species", []):
+            species_taxa[x["id"]] = x["taxon"]
+    named = taxon_names | {t["name"] for t in new_taxa}
+    for t in new_taxa:
+        if t["parent"] not in named:
+            problems.append(f"taxon {t['name']}: unknown parent {t['parent']}")
+    if staged("_taxa"):
+        for s in new:
+            if s["id"] not in species_taxa:
+                problems.append(f"{s['id']}: no taxon")
+            elif species_taxa[s["id"]] not in named:
+                problems.append(f"{s['id']}: unknown taxon {species_taxa[s['id']]}")
+
+    print(f"{len(new)} new species, {len(groups)} new groups, {len(new_taxa)} new taxa")
     for p in problems[:60]:
         print("  !", p)
     if problems:
@@ -127,6 +150,17 @@ def main():
     text = head + ",\n" + ",\n".join(blocks) + "\n  " + text[end:]
     json.loads(text)  # still valid
     open(SPECIES, "w", encoding="utf-8").write(text)
+
+    if new_taxa or species_taxa:
+        taxonomy = json.load(open(TAXONOMY, encoding="utf-8"))  # re-read: other sessions edit it too
+        have_taxa = {t["name"] for t in taxonomy["taxa"]}
+        taxonomy["taxa"] += [{"name": t["name"], "parent": t["parent"], "rank": t["rank"]} for t in new_taxa if t["name"] not in have_taxa]
+        mapped = {x["id"] for x in taxonomy["species"]}
+        for x in taxonomy["species"]:
+            if x["id"] in species_taxa:
+                x["taxon"] = species_taxa[x["id"]]
+        taxonomy["species"] += [{"id": i, "taxon": t} for i, t in species_taxa.items() if i not in mapped]
+        json.dump(taxonomy, open(TAXONOMY, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for lang in LANGS:
         path = LOC.format(lang)

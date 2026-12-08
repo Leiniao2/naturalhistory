@@ -1,0 +1,677 @@
+[
+ {
+  "id": "canadia_spinosa",
+  "commonName": "Canadia",
+  "scientificName": "Canadia spinosa",
+  "kingdom": "Animalia",
+  "group": "Annelid",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 3,
+  "startingPopulation": 600,
+  "playable": true,
+  "model": "Models/Species/CanadiaSpinosa",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapScale": 0.5,
+  "mapUndulate": true,
+  "mapDefense": "Brace",
+  "attack": 2,
+  "defense": 4,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.3
+   }
+  ],
+  "description": "A bristle worm about 3 cm long from the Middle Cambrian Burgess Shale. Its back was hidden under rows of broad, flattened golden bristles that overlapped like thatch, while long fine bristles fanned out from its sides; a pair of slender tentacles sat on its small head. The flat bristles were finely ribbed and probably shimmered with iridescent colours, and they may have helped protect it from predators."
+ },
+ {
+  "id": "kootenayscolex_barbarensis",
+  "commonName": "Kootenayscolex",
+  "scientificName": "Kootenayscolex barbarensis",
+  "kingdom": "Animalia",
+  "group": "Annelid",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 2.5,
+  "startingPopulation": 800,
+  "playable": true,
+  "model": "Models/Species/KootenayscolexBarbarensis",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapScale": 0.5,
+  "mapUndulate": true,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.5
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   }
+  ],
+  "description": "A slender bristle worm a few centimetres long from the Middle Cambrian of British Columbia, with dozens of segments, each bearing a pair of two-branched legs with fans of bristles. Its head carried a median antenna, a pair of long palps and, unusually, bristles of its own. This suggests that the head appendages of annelids began as parapodia like those on the body, and it is one of the best-known early annelids."
+ },
+ {
+  "id": "websteroprion_armstrongi",
+  "commonName": "Websteroprion",
+  "scientificName": "Websteroprion armstrongi",
+  "kingdom": "Animalia",
+  "group": "Polychaete",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals",
+   "Annelid",
+   "Arthropod",
+   "Trilobite"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 100,
+  "startingPopulation": 200,
+  "playable": true,
+  "model": "Models/Species/WebsteroprionArmstrongi",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapScale": 0.8,
+  "mapUndulate": true,
+  "mapAttack": "Snap",
+  "mapDefense": "Hide",
+  "attack": 7,
+  "defense": 3,
+  "hp": 7,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.4
+   }
+  ],
+  "description": "A giant jaw worm from the Devonian seas, known from its jaws, which were up to a centimetre long, far larger than those of any other fossil bristle worm. Compared with living relatives, the whole animal was probably more than a metre long. Like today's bobbit worms it was likely an ambush predator that hid in the sea floor and snatched passing animals with its big, toothed pincer-like jaws."
+ },
+ {
+  "id": "esconites_zelus",
+  "commonName": "Esconites",
+  "scientificName": "Esconites zelus",
+  "kingdom": "Animalia",
+  "group": "Polychaete",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals",
+   "Annelid"
+  ],
+  "sizeCm": 6,
+  "startingPopulation": 600,
+  "playable": true,
+  "model": "Models/Species/EsconitesZelus",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapScale": 0.5,
+  "mapUndulate": true,
+  "mapAttack": "Bite",
+  "mapDefense": "Scatter",
+  "attack": 3,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.4
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.3
+   }
+  ],
+  "description": "A jawed bristle worm a few centimetres long from the Late Carboniferous coastal waters of Illinois. Unlike most fossil worms, which are known only from scattered jaws, it is preserved with its soft body and its whole set of hooked, toothed jaws in place. It was a relative of today's eunicid worms and probably hunted or scavenged small animals on the muddy sea floor."
+ },
+ {
+  "id": "spirobranchus_giganteus",
+  "commonName": "Christmas Tree Worm",
+  "scientificName": "Spirobranchus giganteus",
+  "kingdom": "Animalia",
+  "group": "Tube worm",
+  "firstAge": "Triassic",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 4,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/SpirobranchusGiganteus",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.5,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 5,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small tube worm of tropical coral reefs, about 4 cm long, that lives in a limy tube sunk into living coral. Only its two spiral crowns of feathery tentacles show, stacked like tiny Christmas trees, in red, orange, yellow, blue or white; they catch plankton and serve as gills. At the slightest shadow it snaps back into its tube and closes it with a spiny lid. Its family of limy-tubed worms goes back to the Triassic."
+ },
+ {
+  "id": "eunice_aphroditois",
+  "commonName": "Bobbit Worm",
+  "scientificName": "Eunice aphroditois",
+  "kingdom": "Animalia",
+  "group": "Polychaete",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Reef fish",
+   "Bony fish",
+   "Prawn",
+   "Small animals"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 100,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/EuniceAphroditois",
+  "mapStyle": "Swim",
+  "colonySize": 2,
+  "mapScale": 0.8,
+  "mapUndulate": true,
+  "mapAttack": "Snap",
+  "mapDefense": "Hide",
+  "attack": 8,
+  "defense": 3,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.7
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.5
+   }
+  ],
+  "description": "A huge bristle worm of warm seas, usually about a metre long and sometimes nearly three, iridescent purple-brown with a white ring behind the head. It hides in a burrow in sand or gravel with only its five antennae showing, then lunges out and snaps its scissor-like jaws shut on passing fish, sometimes cutting them in half, and drags them down. Jawed worms of its family go back to at least the Jurassic."
+ },
+ {
+  "id": "riftia_pachyptila",
+  "commonName": "Giant Tube Worm",
+  "scientificName": "Riftia pachyptila",
+  "kingdom": "Animalia",
+  "group": "Tube worm",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 150,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/RiftiaPachyptila",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.6,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 4,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.4
+   }
+  ],
+  "description": "A tube worm of deep-sea hot springs in the eastern Pacific, growing in white tubes up to about 2 metres long in thick clumps around the vents. It has no mouth or gut: its blood-red plume takes up oxygen and sulphide from the water, and bacteria living inside its body turn them into food. It is one of the fastest-growing invertebrates known. Fossil tubes of its relatives are found at ancient seafloor seeps from the Cretaceous on."
+ },
+ {
+  "id": "osedax_rubiplumus",
+  "commonName": "Bone-eating Worm",
+  "scientificName": "Osedax rubiplumus",
+  "kingdom": "Animalia",
+  "group": "Tube worm",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Scavenger",
+  "sizeCm": 5,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/OsedaxRubiplumus",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.45,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "decomposition",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small deep-sea worm, a few centimetres long, that lives only on the bones of dead whales on the sea floor. It has no mouth or gut: green root-like tissue bores into the bone and dissolves it, and bacteria inside the roots digest the fats and protein, while its red feathery plumes take up oxygen. The worms seen are all females; dwarf males live in a cluster inside each female's tube. Borings in fossil bones show that its relatives ate the bones of marine reptiles in the Cretaceous."
+ },
+ {
+  "id": "palola_viridis",
+  "commonName": "Palolo Worm",
+  "scientificName": "Palola viridis",
+  "kingdom": "Animalia",
+  "group": "Polychaete",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 30,
+  "startingPopulation": 10000,
+  "playable": true,
+  "model": "Models/Species/PalolaViridis",
+  "mapStyle": "Swim",
+  "colonySize": 4,
+  "mapScale": 0.6,
+  "mapUndulate": true,
+  "mapDefense": "Scatter",
+  "attack": 2,
+  "defense": 2,
+  "hp": 5,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.95
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   }
+  ],
+  "description": "A long, slender bristle worm that lives in tunnels in the coral rock of Pacific reefs, grazing algae. Once a year, in the night about a week after a full moon in October or November, the back half of every worm breaks off and swims to the surface, packed with eggs or sperm and guided by an eyespot on each segment. The sea turns into a writhing soup of spawning worm tails, which islanders in Samoa and Fiji scoop up and eat as a delicacy."
+ },
+ {
+  "id": "arenicola_marina",
+  "commonName": "Lugworm",
+  "scientificName": "Arenicola marina",
+  "kingdom": "Animalia",
+  "group": "Annelid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater",
+   "Wetland"
+  ],
+  "diet": "Detritivore",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 20,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/ArenicolaMarina",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapScale": 0.55,
+  "mapUndulate": true,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 2,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.9
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.4
+   }
+  ],
+  "description": "A fat, dark bristle worm about 20 cm long that lives in a U-shaped burrow in sandy and muddy shores around the North Atlantic. It swallows sand to digest the bacteria and scraps in it and squirts the cleaned sand out as the coiled casts seen on beaches at low tide. Bushy red gills on its middle segments breathe the water it pumps through the burrow. It is a favourite bait of sea anglers and a food of many shorebirds."
+ },
+ {
+  "id": "alvinella_pompejana",
+  "commonName": "Pompeii Worm",
+  "scientificName": "Alvinella pompejana",
+  "kingdom": "Animalia",
+  "group": "Tube worm",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "sizeCm": 13,
+  "startingPopulation": 2000,
+  "playable": true,
+  "model": "Models/Species/AlvinellaPompejana",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.5,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "heat_tolerance",
+    "expression": 1.0
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.5
+   }
+  ],
+  "description": "A bristle worm about 13 cm long that builds papery tubes on the walls of black-smoker chimneys at deep-sea vents in the Pacific. Its tail end sits in water that can be hotter than 50 degrees C, making it one of the most heat-tolerant animals known, while its red gills at the tube mouth stay in cooler water. Its back is covered by a fleece of bacteria that may help insulate it. It feeds on the bacteria growing around it."
+ },
+ {
+  "id": "aphrodita_aculeata",
+  "commonName": "Sea Mouse",
+  "scientificName": "Aphrodita aculeata",
+  "kingdom": "Animalia",
+  "group": "Polychaete",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Small animals",
+   "Annelid",
+   "True crab"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 15,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/AphroditaAculeata",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapScale": 0.55,
+  "mapAttack": "Bite",
+  "mapDefense": "Brace",
+  "attack": 3,
+  "defense": 5,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.4
+   }
+  ],
+  "description": "A broad, oval bristle worm 10-20 cm long from the muddy sea floors of the North Atlantic and the Mediterranean, looking more like a furry mouse than a worm. Its back is covered by a thick grey-brown felt of fine bristles, and its sides carry long spines and bristles that shine green, gold and red; these bristles bend light like a photonic crystal. It ploughs through the mud head-first, catching small crabs and other worms."
+ },
+ {
+  "id": "hermodice_carunculata",
+  "commonName": "Bearded Fireworm",
+  "scientificName": "Hermodice carunculata",
+  "kingdom": "Animalia",
+  "group": "Annelid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Stony coral",
+   "Coral",
+   "Sea anemone",
+   "Small animals"
+  ],
+  "sizeCm": 20,
+  "startingPopulation": 5000,
+  "playable": true,
+  "model": "Models/Species/HermodiceCarunculata",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapScale": 0.55,
+  "mapUndulate": true,
+  "mapAttack": "Bite",
+  "mapDefense": "Brace",
+  "attack": 3,
+  "defense": 6,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.8
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.7
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.4
+   }
+  ],
+  "description": "A flattened bristle worm 15-30 cm long of warm Atlantic and Mediterranean reefs and rocky shores, with tufts of white bristles along its sides and bushy red gills on its back. The bristles are hollow, brittle and venomous: they break off in the skin of anything that touches them and cause a burning pain, so few predators bother it. It crawls over reefs feeding on corals, sea anemones and fire corals, and can regrow lost body parts."
+ },
+ {
+  "id": "megascolides_australis",
+  "commonName": "Giant Gippsland Earthworm",
+  "scientificName": "Megascolides australis",
+  "kingdom": "Animalia",
+  "group": "Annelid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Detritivore",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 100,
+  "startingPopulation": 2000,
+  "playable": true,
+  "model": "Models/Species/MegascolidesAustralis",
+  "mapStyle": "Ground",
+  "colonySize": 2,
+  "mapScale": 0.9,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 2,
+  "hp": 8,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.95
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.3
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.2
+   }
+  ],
+  "description": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species."
+ }
+]

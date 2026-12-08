@@ -1,0 +1,722 @@
+[
+  {
+    "id": "aldanella_attleborensis",
+    "commonName": "Aldanella",
+    "scientificName": "Aldanella attleborensis",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Cambrian",
+    "lastAge": "Cambrian",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 0.4,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/AldanellaAttleborensis",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 4,
+    "mapScale": 0.4,
+    "attack": 1,
+    "defense": 4,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.4
+      }
+    ],
+    "description": "One of the oldest snail-like molluscs, found in rocks just over 530 million years old in Massachusetts, Newfoundland, Siberia and China. Its tiny, thin shell, only a few millimetres across, was coiled into two or three quickly widening whorls and crossed by fine ribs. Many experts count it among the very first gastropods, grazing films of microbes on the earliest Cambrian sea floor."
+  },
+  {
+    "id": "bellerophon_vasulites",
+    "commonName": "Bellerophon",
+    "scientificName": "Bellerophon vasulites",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Devonian",
+    "lastAge": "Devonian",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 4,
+    "startingPopulation": 2500,
+    "playable": true,
+    "model": "Models/Species/BellerophonVasulites",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 3,
+    "mapScale": 0.6,
+    "attack": 1,
+    "defense": 7,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.8
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A sea snail a few centimetres across from the Middle Devonian seas of Germany, the namesake of the bellerophontids, a group that lasted from the Cambrian to the Triassic. Its globe-shaped shell was coiled flat in one plane and symmetrical from side to side, with a broad, flared mouth and a raised band along the middle of its back, traced by a slit in the lip that let waste water out. It crept over the sea floor grazing algae and microbial films."
+  },
+  {
+    "id": "murchisonia_bilineata",
+    "commonName": "Murchisonia",
+    "scientificName": "Murchisonia bilineata",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Devonian",
+    "lastAge": "Devonian",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 5,
+    "startingPopulation": 2500,
+    "playable": true,
+    "model": "Models/Species/MurchisoniaBilineata",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 3,
+    "mapScale": 0.6,
+    "attack": 1,
+    "defense": 6,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.7
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.4
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A Devonian sea snail from Germany with a tall, slender, many-whorled spire, named after the geologist Roderick Murchison. Each whorl carried a sharp keel round its middle bearing a narrow band between two raised threads, the 'two lines' of its name, left by a slit in the lip of the shell. Snails of its kind were common grazers on Palaeozoic reefs and sea floors."
+  },
+  {
+    "id": "dendropupa_vetusta",
+    "commonName": "Dendropupa",
+    "scientificName": "Dendropupa vetusta",
+    "kingdom": "Animalia",
+    "group": "Land snail",
+    "firstAge": "Carboniferous",
+    "lastAge": "Carboniferous",
+    "habitats": [
+      "Rainforest",
+      "Wetland"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 1,
+    "startingPopulation": 6000,
+    "playable": true,
+    "model": "Models/Species/DendropupaVetusta",
+    "mapStyle": "Ground",
+    "mapGait": "Slither",
+    "mapDefense": "Hide",
+    "colonySize": 4,
+    "mapScale": 0.4,
+    "attack": 1,
+    "defense": 3,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.4
+      },
+      {
+        "gene": "hibernation",
+        "expression": 0.4
+      }
+    ],
+    "description": "The oldest known land snail, from the coal-swamp forests of Joggins, Nova Scotia, about 310 million years ago. Its barrel-shaped shell was only about a centimetre tall, with seven rounded whorls crossed by fine ribs. Its shells turn up inside the hollow stumps of fallen giant club-moss trees, together with early reptiles and millipedes, and Charles Darwin cited it as proof that the coal forests grew on dry land."
+  },
+  {
+    "id": "pleurotomaria_anglica",
+    "commonName": "Pleurotomaria",
+    "scientificName": "Pleurotomaria anglica",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Sponge",
+      "Demosponge"
+    ],
+    "sizeCm": 8,
+    "startingPopulation": 1500,
+    "playable": true,
+    "model": "Models/Species/PleurotomariaAnglica",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 3,
+    "mapScale": 0.7,
+    "attack": 2,
+    "defense": 7,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.4
+      }
+    ],
+    "description": "A large, top-shaped sea snail of the Early Jurassic seas of England and western Europe, up to about 10 cm across, with beaded spiral cords on its whorls. A deep slit cut back from the lip of its aperture let waste water out of the shell, leaving a smooth band round every whorl. Its living relatives, the slit snails of deep water, feed on sponges and are often called living fossils."
+  },
+  {
+    "id": "nerinea_syriaca",
+    "commonName": "Nerinea",
+    "scientificName": "Nerinea syriaca",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 15,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/NerineaSyriaca",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 4,
+    "mapScale": 0.7,
+    "attack": 1,
+    "defense": 7,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.8
+      },
+      {
+        "gene": "decomposition",
+        "expression": 0.6
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "A sea snail of the Early Cretaceous seas of Syria, Lebanon and the Middle East, with a very tall, needle-like shell of many low whorls, often 10-20 cm long. Inside, the whorls carried spiral folds that left only a narrow channel for the body. Nerineids lived in dense crowds on warm, shallow sea floors, slowly ploughing through the sediment and eating the organic matter in it, until the group died out at the end of the Cretaceous."
+  },
+  {
+    "id": "turritella_imbricataria",
+    "commonName": "Turritella",
+    "scientificName": "Turritella imbricataria",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 6,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/TurritellaImbricataria",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 4,
+    "mapScale": 0.6,
+    "attack": 1,
+    "defense": 6,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.7
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.4
+      }
+    ],
+    "description": "A tower shell of the Eocene seas of the Paris Basin and southern England, about 5-8 cm long, with many flat whorls that overlap like roof tiles, wrapped in fine spiral cords. It lay half buried in soft mud and sand, drawing water over its gill to filter out food particles. Its shells are packed by the thousand in some Eocene beds, a sign that it lived in dense colonies."
+  },
+  {
+    "id": "bolinus_brandaris",
+    "commonName": "Purple Dye Murex",
+    "scientificName": "Bolinus brandaris",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Neogene",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bivalve",
+      "Sea snail"
+    ],
+    "sizeCm": 8,
+    "startingPopulation": 2000,
+    "playable": true,
+    "model": "Models/Species/BolinusBrandaris",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 3,
+    "mapScale": 0.7,
+    "attack": 3,
+    "defense": 6,
+    "hp": 4,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.7
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.7
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.5
+      }
+    ],
+    "description": "A spiny sea snail of the Mediterranean, about 6-9 cm long, with a club-shaped shell, a crown of sharp spines and a very long, straight front canal. It hunts clams and other snails, boring through their shells or prying them open, and paralysing them with secretions. From the gland that makes these secretions, the Phoenicians and Romans extracted Tyrian purple, a dye so costly that it became the colour of emperors."
+  },
+  {
+    "id": "cypraea_tigris",
+    "commonName": "Tiger Cowrie",
+    "scientificName": "Cypraea tigris",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Sponge",
+      "Demosponge"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 10,
+    "startingPopulation": 1500,
+    "playable": true,
+    "model": "Models/Species/CypraeaTigris",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 3,
+    "mapScale": 0.7,
+    "attack": 1,
+    "defense": 7,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.8
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.6
+      }
+    ],
+    "description": "A large cowrie of Indo-Pacific coral reefs, up to about 15 cm long, with a domed, glossy shell spotted black on white like a leopard. By day it hides under coral; at night it spreads its mottled, papilla-covered mantle over the whole shell, which keeps the shell polished, and grazes on algae and sponges. Cowrie shells were long used as money in Africa and Asia and are still prized by collectors."
+  },
+  {
+    "id": "chrysomallon_squamiferum",
+    "commonName": "Scaly-foot Snail",
+    "scientificName": "Chrysomallon squamiferum",
+    "kingdom": "Animalia",
+    "group": "Sea snail",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 4.5,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/ChrysomallonSquamiferum",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 4,
+    "mapScale": 0.6,
+    "attack": 1,
+    "defense": 9,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.95
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.9
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "A deep-sea snail that lives around hot hydrothermal vents in the Indian Ocean, 2-3 km down. It is the only animal known to build its skeleton with iron: its shell is coated with iron sulphides, and the sides of its foot are covered in hundreds of overlapping, iron-plated scales like a coat of mail. It hardly needs to eat, living instead on bacteria that grow inside a huge gland in its throat and feed on the chemicals of the vents."
+  },
+  {
+    "id": "glaucus_atlanticus",
+    "commonName": "Blue Sea Dragon",
+    "scientificName": "Glaucus atlanticus",
+    "kingdom": "Animalia",
+    "group": "Sea slug",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Siphonophore"
+    ],
+    "sizeCm": 3,
+    "startingPopulation": 2000,
+    "playable": true,
+    "model": "Models/Species/GlaucusAtlanticus",
+    "mapStyle": "Float",
+    "mapAttack": "Sting",
+    "mapDefense": "Scatter",
+    "colonySize": 4,
+    "mapScale": 0.5,
+    "attack": 3,
+    "defense": 2,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.8
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.7
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.2
+      }
+    ],
+    "description": "A small sea slug, about 3 cm long, that floats upside down at the surface of warm oceans, kept up by a bubble of air in its stomach. Its upturned belly is bright blue and its back silvery grey, hiding it from birds above and fish below. It feeds on Portuguese man o' war and other floating stingers, storing their stinging cells in the tips of its finger-like fans to use for its own defence, so its sting can be worse than theirs."
+  },
+  {
+    "id": "aplysia_californica",
+    "commonName": "California Sea Hare",
+    "scientificName": "Aplysia californica",
+    "kingdom": "Animalia",
+    "group": "Sea slug",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 40,
+    "startingPopulation": 1500,
+    "playable": true,
+    "model": "Models/Species/AplysiaCalifornica",
+    "mapStyle": "Swim",
+    "mapDefense": "Ink",
+    "colonySize": 3,
+    "mapScale": 0.8,
+    "attack": 1,
+    "defense": 3,
+    "hp": 8,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      }
+    ],
+    "description": "A huge sea slug of the Pacific coast of North America, up to about 40 cm long and several kilograms, named for the two ear-like tentacles on its head. Reddish-brown from the seaweeds it eats, it carries only a thin shell hidden inside its body, and when attacked it squirts clouds of purple ink and an unpleasant white secretion. Its very large nerve cells made it a model animal for the study of memory, work that won a Nobel Prize."
+  },
+  {
+    "id": "pomacea_canaliculata",
+    "commonName": "Golden Apple Snail",
+    "scientificName": "Pomacea canaliculata",
+    "kingdom": "Animalia",
+    "group": "Freshwater snail",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 6,
+    "startingPopulation": 6000,
+    "playable": true,
+    "model": "Models/Species/PomaceaCanaliculata",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "colonySize": 4,
+    "mapScale": 0.6,
+    "attack": 1,
+    "defense": 5,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.95
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      },
+      {
+        "gene": "hibernation",
+        "expression": 0.5
+      }
+    ],
+    "description": "A large freshwater snail from South America with a round, olive to yellow-brown shell up to about 7 cm, banded in dark brown. It breathes both with a gill and with a lung, raising a long tube to the surface for air, and lays clutches of bright pink eggs on stems above the water. Introduced to Asia as food, it escaped into rice paddies and became one of the world's worst invasive pests, eating young rice plants."
+  },
+  {
+    "id": "helix_pomatia",
+    "commonName": "Roman Snail",
+    "scientificName": "Helix pomatia",
+    "kingdom": "Animalia",
+    "group": "Land snail",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 5,
+    "startingPopulation": 4000,
+    "playable": true,
+    "model": "Models/Species/HelixPomatia",
+    "mapStyle": "Ground",
+    "mapGait": "Slither",
+    "mapDefense": "Hide",
+    "colonySize": 3,
+    "mapScale": 0.5,
+    "attack": 1,
+    "defense": 5,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.6
+      },
+      {
+        "gene": "hibernation",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "Europe's largest land snail, with a globe-shaped, creamy-brown shell about 4-5 cm across, living in open woods, hedges and limestone grassland. It feeds on soft plants and spends the winter dug into the soil, its shell sealed with a chalky lid. Prized as escargot since Roman times, it is protected in many countries, and most snails eaten today are farmed."
+  },
+  {
+    "id": "ariolimax_columbianus",
+    "commonName": "Pacific Banana Slug",
+    "scientificName": "Ariolimax columbianus",
+    "kingdom": "Animalia",
+    "group": "Land slug",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Hill"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 20,
+    "startingPopulation": 4000,
+    "playable": true,
+    "model": "Models/Species/AriolimaxColumbianus",
+    "mapStyle": "Ground",
+    "mapGait": "Slither",
+    "mapDefense": "Tighten",
+    "colonySize": 3,
+    "mapScale": 0.6,
+    "attack": 1,
+    "defense": 2,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "decomposition",
+        "expression": 0.9
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.4
+      }
+    ],
+    "description": "A giant land slug of the coastal rainforests of western North America, up to about 25 cm long, usually bright yellow with black spots. It eats fallen leaves, mushrooms, droppings and dead plants, recycling the forest floor and spreading seeds and spores. Its thick slime numbs the mouths of predators and lets it climb and even lower itself from branches on a thread of mucus."
+  },
+  {
+    "id": "limacina_helicina",
+    "commonName": "Sea Butterfly",
+    "scientificName": "Limacina helicina",
+    "kingdom": "Animalia",
+    "group": "Pteropod",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 1,
+    "startingPopulation": 9000,
+    "playable": true,
+    "model": "Models/Species/LimacinaHelicina",
+    "mapStyle": "Float",
+    "mapDefense": "Hide",
+    "colonySize": 6,
+    "mapScale": 0.4,
+    "attack": 1,
+    "defense": 2,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.8
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.9
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.4
+      }
+    ],
+    "description": "A tiny planktonic snail of the Arctic and other cold seas, about 1 cm across, that swims by flapping two wing-like lobes of its foot. It feeds by spreading a large web of mucus to catch drifting particles, then eats the web. Swarming in huge numbers, it is a key food for fish, seabirds and whales, and its thin shell is among the first to suffer as the oceans become more acidic."
+  }
+]

@@ -1,0 +1,22 @@
+{
+ "Macrostomid flatworm": {
+  "tags": "B+['Worm']",
+  "path": "SPIRAL + '/Platyhelminthes/Rhabditophora/Macrostomorpha'"
+ },
+ "Polyclad flatworm": {
+  "tags": "B+['Worm']",
+  "path": "SPIRAL + '/Platyhelminthes/Rhabditophora/Trepaxonemata/Polycladida'"
+ },
+ "Planarian": {
+  "tags": "B+['Worm']",
+  "path": "SPIRAL + '/Platyhelminthes/Rhabditophora/Trepaxonemata/Euneoophora/Tricladida'"
+ },
+ "Monogenean": {
+  "tags": "B+['Worm']",
+  "path": "SPIRAL + '/Platyhelminthes/Rhabditophora/Trepaxonemata/Euneoophora/Neodermata/Monogenea'"
+ },
+ "Fluke": {
+  "tags": "B+['Worm']",
+  "path": "SPIRAL + '/Platyhelminthes/Rhabditophora/Trepaxonemata/Euneoophora/Neodermata/Trematoda/Digenea'"
+ }
+}

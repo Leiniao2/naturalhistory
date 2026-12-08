@@ -1,0 +1,18 @@
+{
+  "Sea slug": {
+    "tags": "B+['Mollusc','Gastropod']",
+    "path": "MOLL + '/Conchifera/Gastropoda/Heterobranchia'"
+  },
+  "Pteropod": {
+    "tags": "B+['Mollusc','Gastropod']",
+    "path": "MOLL + '/Conchifera/Gastropoda/Heterobranchia/Pteropoda'"
+  },
+  "Freshwater snail": {
+    "tags": "B+['Mollusc','Gastropod']",
+    "path": "MOLL + '/Conchifera/Gastropoda/Caenogastropoda'"
+  },
+  "Land slug": {
+    "tags": "B+['Mollusc','Gastropod']",
+    "path": "MOLL + '/Conchifera/Gastropoda/Heterobranchia/Stylommatophora'"
+  }
+}

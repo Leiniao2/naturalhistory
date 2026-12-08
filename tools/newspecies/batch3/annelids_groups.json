@@ -1,0 +1,10 @@
+{
+ "Polychaete": {
+  "tags": "B+['Worm']",
+  "path": "LOPHO + '/Annelida/Errantia'"
+ },
+ "Tube worm": {
+  "tags": "B+['Worm']",
+  "path": "LOPHO + '/Annelida/Sedentaria'"
+ }
+}

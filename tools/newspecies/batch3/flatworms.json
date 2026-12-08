@@ -1,0 +1,484 @@
+[
+ {
+  "id": "macrostomum_lignano",
+  "commonName": "Macrostomum",
+  "scientificName": "Macrostomum lignano",
+  "kingdom": "Animalia",
+  "group": "Macrostomid flatworm",
+  "firstAge": "Cambrian",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Herbivore",
+  "sizeCm": 0.15,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/Macrostomum",
+  "mapStyle": "Swim",
+  "colonySize": 6,
+  "mapScale": 0.4,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "regeneration",
+    "expression": 0.95
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   },
+   {
+    "gene": "herbivory",
+    "expression": 0.5
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.3
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   }
+  ],
+  "description": "A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate. It can regrow its whole body behind the eyes from a small piece, and its stem cells make it a laboratory model for the study of regeneration and ageing. Macrostomids branch off near the base of the flatworm tree, but soft worms this small leave no fossils, so it stands in for the tiny flatworms that probably crept through the sediments of the Cambrian sea floor."
+ },
+ {
+  "id": "pseudobiceros_hancockanus",
+  "commonName": "Hancock's Flatworm",
+  "scientificName": "Pseudobiceros hancockanus",
+  "kingdom": "Animalia",
+  "group": "Polyclad flatworm",
+  "firstAge": "Ordovician",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Bryozoan",
+   "Arthropod",
+   "Annelid",
+   "Sea snail"
+  ],
+  "sizeCm": 6,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/HancocksFlatworm",
+  "mapStyle": "Swim",
+  "mapUndulate": true,
+  "colonySize": 2,
+  "mapScale": 0.6,
+  "mapAttack": "Engulf",
+  "mapDefense": "Scatter",
+  "attack": 3,
+  "defense": 1,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.5
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.3
+   }
+  ],
+  "description": "A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water. It glides over the reef on cilia or swims in open water by rippling its frilly edges, and hunts small invertebrates such as colonial sea squirts, engulfing them with a pharynx pushed out from its belly. Like its relatives it is a hermaphrodite that mates by penis fencing: two worms duel to stab sperm into each other. Flatworms leave no fossils, so it stands in for the soft polyclads that probably lived on the first reefs of the Ordovician."
+ },
+ {
+  "id": "schmidtea_mediterranea",
+  "commonName": "Mediterranean Planarian",
+  "scientificName": "Schmidtea mediterranea",
+  "kingdom": "Animalia",
+  "group": "Planarian",
+  "firstAge": "Devonian",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Annelid",
+   "Arthropod",
+   "Ostracod"
+  ],
+  "sizeCm": 1,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/SchmidteaPlanarian",
+  "mapStyle": "Swim",
+  "colonySize": 5,
+  "mapScale": 0.45,
+  "mapAttack": "Engulf",
+  "mapDefense": "Hide",
+  "attack": 2,
+  "defense": 1,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "regeneration",
+    "expression": 1.0
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.5
+   }
+  ],
+  "description": "A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look. It glides on a carpet of cilia and feeds by pushing a tube-like pharynx out of the middle of its belly onto small worms and crustaceans. Cut into almost any piece, even a tiny fragment, it regrows a complete worm within about two weeks from stem cells spread all through its body, and one strain reproduces simply by tearing itself in two. Planarians leave no fossils, so it stands in for the flatworms that moved into fresh water alongside the Devonian fishes."
+ },
+ {
+  "id": "bipalium_kewense",
+  "commonName": "Hammerhead Flatworm",
+  "scientificName": "Bipalium kewense",
+  "kingdom": "Animalia",
+  "group": "Planarian",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Annelid",
+   "lumbricus_terrestris"
+  ],
+  "sizeCm": 25,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/HammerheadFlatworm",
+  "mapStyle": "Ground",
+  "mapGait": "Slither",
+  "colonySize": 2,
+  "mapScale": 0.7,
+  "mapAttack": "Engulf",
+  "mapDefense": "Coil",
+  "attack": 3,
+  "defense": 2,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.8
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.6
+   },
+   {
+    "gene": "regeneration",
+    "expression": 0.7
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.6
+   }
+  ],
+  "description": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils, so it stands in for the flatworms that crept through the damp leaf litter of the Carboniferous coal forests."
+ },
+ {
+  "id": "gyrodactylus_salaris",
+  "commonName": "Salmon Fluke",
+  "scientificName": "Gyrodactylus salaris",
+  "kingdom": "Animalia",
+  "group": "Monogenean",
+  "firstAge": "Permian",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "salmo_salar",
+   "Bony fish",
+   "Early teleost",
+   "Acanthodian",
+   "Lobe-finned fish",
+   "Xenacanth shark"
+  ],
+  "sizeCm": 0.05,
+  "startingPopulation": 50000,
+  "playable": true,
+  "model": "Models/Species/Gyrodactylus",
+  "mapStyle": "Swim",
+  "colonySize": 7,
+  "mapScale": 0.35,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 1,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.95
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.8
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.4
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "A monogenean flatworm only half a millimetre long that lives on the skin and fins of young Atlantic salmon, holding on with a disc of hooks at its tail and grazing on skin and mucus. It gives birth to live young that already carry their own daughters inside them, like Russian dolls, so a single worm can become thousands within weeks. Carried to Norway with salmon from the Baltic, whose fish tolerate it, it wiped out the young salmon of dozens of Norwegian rivers. Monogeneans leave no fossils; it stands in for the skin parasites of fishes in the Permian, when eggs in a fossil shark dropping show that parasitic flatworms already existed."
+ },
+ {
+  "id": "leucochloridium_paradoxum",
+  "commonName": "Green-banded Broodsac",
+  "scientificName": "Leucochloridium paradoxum",
+  "kingdom": "Animalia",
+  "group": "Fluke",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "habitats": [
+   "Wetland",
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Land snail",
+   "Gastropod",
+   "Songbird",
+   "Bird"
+  ],
+  "sizeCm": 2,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/ZombieSnailFluke",
+  "mapStyle": "Ground",
+  "mapGait": "Slither",
+  "colonySize": 3,
+  "mapScale": 0.5,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.8
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.7
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.3
+   }
+  ],
+  "description": "A fluke whose adults, only about 2 mm long, live in the gut of songbirds, while its larvae grow inside amber snails as long, branching sporocyst tubes. These push up into the snail's eye tentacles and swell them into fat, pulsating sausages ringed with green, white and brown, and the infected snail, which would normally hide, climbs into the light on top of the plants. Birds peck off the throbbing tentacles as if they were caterpillars and swallow the larvae, completing the cycle; the snail often survives and regrows the tentacle. The oldest fossil fluke eggs, found in fossil droppings, date from the Early Cretaceous."
+ },
+ {
+  "id": "fasciola_hepatica",
+  "commonName": "Liver Fluke",
+  "scientificName": "Fasciola hepatica",
+  "kingdom": "Animalia",
+  "group": "Fluke",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "Wetland",
+   "Plain",
+   "Hill",
+   "Steppe"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Bovid",
+   "Deer",
+   "Camelid",
+   "Equid",
+   "Pig",
+   "Lagomorph",
+   "Hominin",
+   "Gastropod"
+  ],
+  "sizeCm": 3,
+  "startingPopulation": 30000,
+  "playable": true,
+  "model": "Models/Species/LiverFluke",
+  "mapStyle": "Drift",
+  "colonySize": 4,
+  "mapScale": 0.5,
+  "attack": 1,
+  "defense": 1,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "clutch_size",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.4
+   }
+  ],
+  "description": "A leaf-shaped fluke 2-3 cm long that lives in the bile ducts of sheep, cattle and other grazing mammals, feeding on blood and the lining of the ducts; it is one of the most important parasites of livestock and also infects people. Its eggs hatch in water into swimming larvae that enter a small mud snail, multiply inside it and leave as tadpole-like cercariae that encyst on grass, waiting to be eaten. One fluke can lay more than 20,000 eggs a day, and a heavy infection can kill a sheep. Flukes barely fossilise, so it stands in for the liver flukes of the plant-eating mammals that spread in the Paleogene."
+ },
+ {
+  "id": "schistosoma_mansoni",
+  "commonName": "Blood Fluke",
+  "scientificName": "Schistosoma mansoni",
+  "kingdom": "Animalia",
+  "group": "Fluke",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland",
+   "Savanna",
+   "Rainforest"
+  ],
+  "diet": "Parasite",
+  "hosts": [
+   "Hominin",
+   "Great ape",
+   "Primate",
+   "Rodent",
+   "Gastropod"
+  ],
+  "sizeCm": 1,
+  "startingPopulation": 40000,
+  "playable": true,
+  "model": "Models/Species/BloodFluke",
+  "mapStyle": "Drift",
+  "colonySize": 5,
+  "mapScale": 0.45,
+  "attack": 1,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "clutch_size",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "asexual_reproduction",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   }
+  ],
+  "description": "A blood fluke about a centimetre long that lives in pairs in the veins around the human gut: unlike other flukes the sexes are separate, and the stout male holds the slender female for life in a groove along his body. Its spined eggs work their way through the gut wall, and those that stay trapped in the body cause schistosomiasis, which together with its relatives' infections affects more than 200 million people. Larvae from the eggs infect freshwater snails, and the swimming cercariae that leave them burrow straight through the skin of people wading in the water. Blood flukes leave no fossils; it stands in for the schistosomes of the Neogene, when their lineage spread with its mammal hosts between Asia and Africa."
+ },
+ {
+  "id": "platydemus_manokwari",
+  "commonName": "New Guinea Flatworm",
+  "scientificName": "Platydemus manokwari",
+  "kingdom": "Animalia",
+  "group": "Planarian",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Land snail",
+   "lissachatina_fulica",
+   "Gastropod",
+   "Annelid"
+  ],
+  "sizeCm": 5,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/NewGuineaFlatworm",
+  "mapStyle": "Ground",
+  "mapGait": "Slither",
+  "colonySize": 3,
+  "mapScale": 0.5,
+  "mapAttack": "Engulf",
+  "mapDefense": "Hide",
+  "attack": 3,
+  "defense": 1,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.9
+   },
+   {
+    "gene": "climbing",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A land planarian 4-6 cm long from New Guinea, dark olive-brown to black with a thin pale stripe along its back and a pointed head that it lifts as it searches. It hunts land snails by following their slime trails, even up into trees, and digests them inside their own shells with its pharynx. Released on Pacific islands to control the Giant African Snail, it wiped out many native tree snails instead, and it is listed among the world's worst invasive species."
+ }
+]

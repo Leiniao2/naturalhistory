@@ -1,0 +1,26 @@
+{
+ "Mussel": {
+  "tags": "B+['Mollusc','Bivalve']",
+  "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Mytilida'"
+ },
+ "Oyster": {
+  "tags": "B+['Mollusc','Bivalve']",
+  "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Ostreida'"
+ },
+ "Inoceramid": {
+  "tags": "B+['Mollusc','Bivalve']",
+  "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Inoceramidae'"
+ },
+ "Freshwater mussel": {
+  "tags": "B+['Mollusc','Bivalve']",
+  "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Palaeoheterodonta'"
+ },
+ "Heterodont clam": {
+  "tags": "B+['Mollusc','Bivalve']",
+  "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Heterodonta'"
+ },
+ "Shipworm": {
+  "tags": "B+['Mollusc','Bivalve']",
+  "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Heterodonta/Myida/Teredinidae'"
+ }
+}

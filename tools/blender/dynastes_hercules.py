@@ -1,0 +1,103 @@
+"""
+Procedural Dynastes hercules (Hercules beetle, male, rainforests of Central and South
+America and the Lesser Antilles) walking, for map colonies.
+
+One of the longest beetles, up to about 17 cm with the horns. The male's glossy black
+pronotum sends forward a huge, slightly down-curved thoracic horn, fringed with reddish
+hair underneath and with a tooth on each side; a second horn rises from the head and curves
+up to meet it, a pincer used to lift and throw rival males. The broad, domed elytra are
+olive-yellow scattered with black spots (they darken in humid air); legs long, black,
+with hooked claws.
+Faces -Y, pivot on the ground (feet at z = 0).
+
+Usage:
+  blender --background --python tools/blender/dynastes_hercules.py -- [--render out.png]
+
+Output: Assets/Resources/Models/Species/HerculesBeetle.fbx
+"""
+
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_model as nh  # noqa: E402
+import nh_jur_kit as kit  # noqa: E402
+import nh_b3_insects_living_kit as ik  # noqa: E402
+from mathutils import Vector, noise  # noqa: E402
+
+BLACK = (0.035, 0.03, 0.028)
+OLIVE = (0.62, 0.55, 0.22)
+OLIVE_DARK = (0.44, 0.37, 0.12)
+SPOT = (0.06, 0.05, 0.03)
+HAIR = (0.50, 0.24, 0.10)
+BASE = 0.08
+HIP = BASE + 0.012
+EL0, EL1 = -0.02, 0.50
+
+
+def gloss_black(co, n):
+    return ik.shade(BLACK, gloss=0.75, under=0.3, power=14, hi_col=(0.7, 0.7, 0.72))(co, n)
+
+
+def elytra_col(co, n):
+    c = nh.lerp(OLIVE, OLIVE_DARK, 0.5 + 0.5 * noise.noise(Vector(co) * 9.0))
+    # scattered black spots
+    f = noise.noise(Vector((co.x * 22 if co.x > 0 else -co.x * 22, co.y * 22, 3.0)))
+    if f > 0.24:
+        c = SPOT
+    if abs(co.x) < 0.006:
+        c = SPOT                                   # the suture
+    c = nh.lerp(c, nh.lerp(c, (0, 0, 0), 0.5), max(0.0, -n.z) * 0.5)
+    return nh.lerp(c, (1, 1, 0.9), max(0.0, n.dot(ik.LIGHT_DIR)) ** 12 * 0.4)
+
+
+def build():
+    mb = nh.MeshBuilder()
+    # elytra: broad high dome
+    mb.add(ik.body([(0, EL0, BASE + 0.07, 0.0, 0.0), (0, EL0 + 0.02, BASE + 0.09, 0.18, 0.10),
+                    (0, 0.12, BASE + 0.10, 0.22, 0.14), (0, 0.32, BASE + 0.09, 0.21, 0.13),
+                    (0, 0.46, BASE + 0.06, 0.13, 0.08), (0, EL1, BASE + 0.04, 0.0, 0.0)], sides=28, power=2.2),
+           elytra_col)
+    # pronotum: glossy black, rounded, with the great horn
+    mb.add(ik.body([(0, -0.20, BASE + 0.07, 0.0, 0.0), (0, -0.18, BASE + 0.08, 0.13, 0.08),
+                    (0, -0.09, BASE + 0.10, 0.19, 0.12), (0, 0.0, BASE + 0.09, 0.18, 0.11),
+                    (0, 0.03, BASE + 0.08, 0.0, 0.0)], sides=24, power=2.1), gloss_black)
+    horn = [Vector(p) for p in ((0, -0.08, BASE + 0.18), (0, -0.22, BASE + 0.22), (0, -0.40, BASE + 0.22),
+                                (0, -0.56, BASE + 0.17), (0, -0.66, BASE + 0.11))]
+    mb.add(kit.limb(horn, [0.06, 0.04, 0.032, 0.025, 0.0], sides=10), gloss_black)
+    for k in range(4):  # hair fringe under the horn
+        p = horn[1].lerp(horn[3], 0.15 + k * 0.25) + Vector((0, 0, -0.028))
+        mb.add(nh.uv_ellipsoid(p, (0.022, 0.05, 0.014), 6, 4), HAIR)
+    for s in (-1, 1):  # side teeth of the thoracic horn
+        b = horn[2].lerp(horn[3], 0.3)
+        mb.add(kit.cone(b, b + Vector((s * 0.04, -0.01, -0.015)), 0.013, sides=4), gloss_black, smooth=False)
+    # head and the up-curved cephalic horn
+    mb.add(nh.uv_ellipsoid((0, -0.25, BASE + 0.05), (0.075, 0.07, 0.05), 16, 10), gloss_black)
+    lower = [Vector(p) for p in ((0, -0.29, BASE + 0.05), (0, -0.40, BASE + 0.05), (0, -0.52, BASE + 0.07),
+                                 (0, -0.60, BASE + 0.10), (0, -0.62, BASE + 0.135))]
+    mb.add(kit.limb(lower, [0.035, 0.028, 0.022, 0.016, 0.0], sides=8), gloss_black)
+    for t in (0.35, 0.6):  # teeth on top of the head horn
+        b = lower[1].lerp(lower[3], t) + Vector((0, 0, 0.015))
+        mb.add(kit.cone(b, b + Vector((0, -0.005, 0.03)), 0.012, sides=4), gloss_black, smooth=False)
+    for s in (-1, 1):
+        ik.compound_eye(mb, (s * 0.065, -0.26, BASE + 0.06), (0.018, 0.02, 0.016))
+        ik.antenna(mb, [(s * 0.06, -0.30, BASE + 0.035), (s * 0.10, -0.34, BASE + 0.03), (s * 0.12, -0.35, BASE + 0.04)],
+                   0.006, 0.006, (0.25, 0.12, 0.06), segs=5, club=2, club_r=0.013)
+    feet = []
+    legs = [(-0.15, (0.24, -0.20, 0.14), (0.32, -0.30), 0),
+            (0.03, (0.27, -0.02, 0.13), (0.38, 0.02), 1),
+            (0.14, (0.26, 0.22, 0.14), (0.32, 0.46), 2)]
+    for s in (-1, 1):
+        for y, (kx, ky, kz), (fx, fy), pair in legs:
+            hip = Vector((s * 0.08, y, HIP))
+            knee = Vector((s * kx, ky, BASE + kz))
+            ankle = Vector((s * (fx - 0.03), fy - (0.06 if pair == 0 else -0.04 if pair == 2 else 0.0), 0.03))
+            foot = Vector((s * fx, fy, 0.0))
+            ik.leg(mb, [hip, knee, ankle, foot], [0.024, 0.02, 0.013, 0.006], BLACK, tarsi=4, spines=2)
+            feet.append((pair, foot))
+    return ik.ground_finish(mb, "HerculesBeetle", HIP, roughness=0.3, feet=feet)
+
+
+if __name__ == "__main__":
+    nh.run(build, "HerculesBeetle", **ik.GROUND_VIEWS)
