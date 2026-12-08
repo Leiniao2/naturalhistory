@@ -21,26 +21,37 @@ let subsPath = opts["subs"] ?? scriptDir.appendingPathComponent("subtitles_en.js
 // T1–T5 are bridge shots generated with both a first frame (the previous clip's frame at 7.96 s) and a
 // last frame (the next era's style frame), so every junction is one continuous take. T5 starts on the
 // Jurassic style frame, so it replaces the old 06b_Jurassic_J2.
-let clips = ["01_Prologue_P1-P2", "T1_prologue_to_cambrian", "02_Cambrian_C1-C2", "T2_cambrian_to_ordovician",
+let clips = ["01_Prologue_P1-P2", "T1_prologue_to_cambrian", "02_Cambrian_Cnew",
              "03_Ordovician-Silurian_O1-O2", "T3_ordovician_to_devonian", "04_Devonian_D1-D2",
              "T4_devonian_to_carboniferous", "05_Carboniferous-Permian_K1-K3_v2", "06a_Triassic_J1",
-             "T5_jurassic_to_cretaceous", "07_Cretaceous_R1-R2",
+             "T5_jurassic_to_cretaceous", "07_Cretaceous_R1-R2_v2",
              "08a_Cenozoic_Q1", "08b_IceAge_Q2-Q3", "09a_Museum_E1", "09b_Museum_E2-E3"]
 let voCues: [(line: String, clip: String, offset: Double)] = [
     ("V1", "01_Prologue_P1-P2", 0.5),                   // runs on into the dive under the sea
-    ("V2", "02_Cambrian_C1-C2", 3.0),
+    ("V2", "02_Cambrian_Cnew", 0.5),
     ("V3", "03_Ordovician-Silurian_O1-O2", 5.0),        // "toward the land" as the camera surfaces
     ("V4", "04_Devonian_D1-D2", 4.0),                   // "one bold fish" on the lobe-finned fish
     ("V5", "05_Carboniferous-Permian_K1-K3_v2", 13.0),     // "the world burned" on the eruptions (~19 s)
     ("V6", "06a_Triassic_J1", 1.5),
-    ("V7", "07_Cretaceous_R1-R2", 3.0),                 // "until the sky fell" on the fireball
+    ("V7", "07_Cretaceous_R1-R2_v2", 5.5),                 // "until the sky fell" on the fireball (~10 s)
     ("V8", "08b_IceAge_Q2-Q3", 4.5),                    // "passed into the stone" while sinking
     ("V9", "09a_Museum_E1", 3.0),
 ]
 // Seconds cut from the start of a clip (the prologue starts on the volcanic coast, not in orbit).
-let trimStart: [String: Double] = ["01_Prologue_P1-P2": 5.9]
+var trimStart: [String: Double] = ["01_Prologue_P1-P2": 5.9]
+for c in clips where c.hasPrefix("T") { trimStart[c] = 1.0 / 24 }   // first frame repeats the previous clip's last
+// The Cambrian→Ordovician stretch is one take (Cambrian style frame → Ordovician style frame); it
+// replaced 02_Cambrian_C1-C2 + T2, whose Anomalocaris changed shape and whose nautiloids faced both ways.
+trimStart["02_Cambrian_Cnew"] = 1.0 / 24   // starts on T1's last frame
+// The Triassic clip opens on its own ash column (made for an older Permian ending); the Permian clip
+// now ends in ash filling the frame, so start where the forest shows and dissolve longer into it.
+trimStart["06a_Triassic_J1"] = 1.1
+let longDissolve: [String: Double] = ["06a_Triassic_J1": 1.0, "08a_Cenozoic_Q1": 0.4, "07_Cretaceous_R1-R2_v2": 0.4]
+// The asteroid's white flash: hold the last (white) frame of the Cretaceous clip this long, and cover
+// flash, hold and the start of the next clip with a full white layer.
+let flashClip = "07_Cretaceous_R1-R2_v2", flashAt = 14.45, whiteHold = 0.0
 // Seconds kept from the start of a clip: the bridge that follows begins on the frame at 7.96 s.
-let keepUntil: [String: Double] = ["01_Prologue_P1-P2": 7.96, "02_Cambrian_C1-C2": 7.96,
+let keepUntil: [String: Double] = ["01_Prologue_P1-P2": 7.96, 
                                    "03_Ordovician-Silurian_O1-O2": 7.96, "04_Devonian_D1-D2": 7.96,
                                    "09b_Museum_E2-E3": 12.0]   // the museum ends ~4 s after the last line
 // Ending: the museum fades to black over its last `fadeToBlack` seconds; the logo fades in from
@@ -51,45 +62,205 @@ let fadeToBlack = 3.0, logoIn = 1.5, endCard = 7.0
 let ambient: Float = 0.30, ambientUnderVO: Float = 0.12, ramp = 0.6
 let music: Float = 0.45, musicUnderVO: Float = 0.22, musicFadeIn = 2.0, musicFadeOut = 5.0
 
+// Motion per frame: mean absolute luma difference to the previous frame (sampled every 8 px), as (time, diff).
+func frameMotion(_ asset: AVURLAsset) async throws -> [(Double, Double)] {
+    let track = try await asset.loadTracks(withMediaType: .video).first!
+    let reader = try AVAssetReader(asset: asset)
+    let out = AVAssetReaderTrackOutput(track: track, outputSettings:
+        [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_420YpCbCr8BiPlanarFullRange])
+    reader.add(out); reader.startReading()
+    var prev: [UInt8]? = nil, out2: [(Double, Double)] = []
+    while let sb = out.copyNextSampleBuffer(), let pb = CMSampleBufferGetImageBuffer(sb) {
+        let t = CMSampleBufferGetPresentationTimeStamp(sb).seconds
+        CVPixelBufferLockBaseAddress(pb, .readOnly)
+        let w = CVPixelBufferGetWidthOfPlane(pb, 0), h = CVPixelBufferGetHeightOfPlane(pb, 0)
+        let bpr = CVPixelBufferGetBytesPerRowOfPlane(pb, 0)
+        let base = CVPixelBufferGetBaseAddressOfPlane(pb, 0)!.assumingMemoryBound(to: UInt8.self)
+        var cur = [UInt8](); cur.reserveCapacity((w / 8) * (h / 8))
+        for y in stride(from: 0, to: h, by: 8) { for x in stride(from: 0, to: w, by: 8) { cur.append(base[y * bpr + x]) } }
+        CVPixelBufferUnlockBaseAddress(pb, .readOnly)
+        if let p = prev {
+            var d = 0; for i in 0..<cur.count { d += abs(Int(cur[i]) - Int(p[i])) }
+            out2.append((t, Double(d) / Double(cur.count)))
+        }
+        prev = cur
+    }
+    return out2
+}
+
+// Frames-to-video shots brake to a near standstill as they approach their last frame (and some clips
+// start from rest). Find such slow stretches at the head and tail of the used range and speed them up,
+// so the camera keeps moving and still lands exactly on the next shot's first frame. Above ~2× the
+// frame skipping shows, so the speed-up is capped. Flow extensions also hold the picture for a few
+// frames at their seams (a freeze, then a jump): frames that barely differ from the one before are dropped.
+let slowBelow = 0.5, targetMotion = 0.65, maxSpeedUp = 1.8, frozenBelow = 0.2, rampStep = 0.25, maxTailMatch = 3.0
+// Clips whose head/tail are slow on purpose (white flash, museum fade); their 8 s extension seams are still checked.
+let calmEnds: Set<String> = ["07_Cretaceous_R1-R2_v2", "09b_Museum_E2-E3"]
+let hurry: [String: [(Double, Double, Double)]] = ["02_Cambrian_Cnew": [(2.75, 3.5, 2.5)]]
+var lastTailOut = 0.0   // motion of the last half second after retiming, set by `pieces`
+// `nextHead`: mean motion of the next clip's first half second. Flow's clips coast to a stop at the end
+// while the next one starts at full speed, so the tail is sped up until its motion meets the next head.
+func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, nextHead: Double? = nil, prevTail: Double? = nil) async throws -> [(Double, Double, Double)] {
+    let frames = try await frameMotion(asset).filter { $0.0 > s + 0.001 && $0.0 < e - 0.001 }
+    var bins: [Double] = [], cnt: [Double] = []
+    for (t, d) in frames { let b = Int(t / 0.25); while bins.count <= b { bins.append(0); cnt.append(0) }; bins[b] += d; cnt[b] += 1 }
+    bins = zip(bins, cnt).map { $1 > 0 ? $0 / $1 : 0 }
+    let lo = Int((s / 0.25).rounded(.up)), hi = min(bins.count, Int(e / 0.25))
+    guard hi - lo >= 8 else { return [(s, e, 1)] }
+    let used = Array(bins[lo..<hi]), med = used.sorted()[used.count / 2]
+    let calm = calmEnds.contains(name)
+    var h = 0; while !calm && h < used.count / 3 && used[h] < med * slowBelow { h += 1 }
+    var t = used.count; while !calm && t > used.count * 2 / 3 && used[t - 1] < med * slowBelow { t -= 1 }
+    // Speed-up wanted per 0.25 s bin, only where the clip slows down: its head, its tail, and before each
+    // 8 s extension seam. Each bin gets the factor that brings it back toward the clip's usual motion.
+    var want = [Double](repeating: 1, count: used.count)
+    func boost(_ i: Int) { want[i] = max(want[i], min(maxSpeedUp, max(1, med * targetMotion / max(used[i], 0.05)))) }
+    for i in 0..<h { boost(i) }
+    for i in t..<used.count { boost(i) }
+    if let pt = prevTail, !calm {   // a head slower than the previous clip's (retimed) tail: first 1 s
+        for i in 0..<min(4, used.count) where used[i] < pt {
+            want[i] = max(want[i], min(maxSpeedUp, pt / max(used[i], 0.05)))
+        }
+    }
+    if let nh = nextHead, !calm {
+        for i in max(0, used.count - 6)..<used.count {   // last 1.5 s: aim at the next head, not faster
+            want[i] = min(maxTailMatch, max(1, nh / max(used[i], 0.05)))
+        }
+    }
+    var seam = 8.0
+    while seam < e - 1 {
+        if seam > s + 1 {
+            for i in 0..<used.count {
+                let bt = Double(lo + i) * 0.25
+                if bt >= seam - 1.0 && bt < seam + 0.5 && used[i] < med * slowBelow { boost(i) }
+            }
+        }
+        seam += 8
+    }
+    // Stretches of a clip to hurry through (source seconds): Flow faded the Cambrian reef into the
+    // crinoid meadow instead of moving there, so that fade goes by quickly.
+    for (a, b, f) in hurry[name] ?? [] {
+        for i in 0..<used.count where Double(lo + i) * 0.25 >= a && Double(lo + i) * 0.25 < b { want[i] = max(want[i], f) }
+    }
+    // Frozen bins are cut out below anyway; they must not ask for speed (the ramp would carry it into
+    // the moving frames around them).
+    for i in 0..<used.count where used[i] < med * frozenBelow { want[i] = 1 }
+    // A sudden change of speed is itself a jolt, so the factor may change by at most `rampStep` per bin:
+    // peaks spread into gentle ramps on both sides.
+    for i in 1..<want.count { want[i] = max(want[i], want[i - 1] - rampStep) }
+    for i in stride(from: want.count - 2, through: 0, by: -1) { want[i] = max(want[i], want[i + 1] - rampStep) }
+    let k = max(0, used.count - 2)
+    lastTailOut = (k..<used.count).map { used[$0] * want[$0] }.reduce(0, +) / Double(max(1, used.count - k))
+    var out: [(Double, Double, Double)] = []
+    for i in 0..<used.count {
+        let a = i == 0 ? s : Double(lo + i) * 0.25, b = i == used.count - 1 ? e : Double(lo + i + 1) * 0.25
+        let f = (want[i] * 20).rounded() / 20
+        if let last = out.last, abs(last.2 - f) < 0.001, abs(last.1 - a) < 0.001 { out[out.count - 1].1 = b }
+        else { out.append((a, b, f)) }
+    }
+    // Cut frozen frames out of every piece: a frame shown at time ft that barely differs from the
+    // previous one is skipped (its range [ft, ft + 1/fps) is left out).
+    let ds = frames.map { $0.1 }.sorted(), frameMed = ds.isEmpty ? 0 : ds[ds.count / 2]
+    let frozen = frames.filter { $0.1 < frameMed * frozenBelow }.map { $0.0 }
+    let fd = 1.0 / 24
+    var cut: [(Double, Double, Double)] = []
+    for (ps, pe, f) in out {
+        var a = ps
+        for ft in frozen where ft >= ps && ft < pe {
+            if ft - a > 0.001 { cut.append((a, ft, f)) }
+            a = min(pe, ft + fd)
+        }
+        if pe - a > 0.001 { cut.append((a, pe, f)) }
+    }
+    if !frozen.isEmpty { print("   dropped \(frozen.count) frozen frame(s) in \(name) at", frozen.map { String(format: "%.2f", $0) }.joined(separator: " ")) }
+    return cut.filter { $0.1 - $0.0 > 0.01 }
+}
+
 func load(_ url: URL) async throws -> (AVURLAsset, CMTime) {
     let a = AVURLAsset(url: url); return (a, try await a.load(.duration))
 }
 
 let comp = AVMutableComposition()
-let vTrack = comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)!
-let ambTrack = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)!
+// Clips alternate between two video (and ambient) tracks so neighbours can overlap: every join is a
+// short crossfade. That blends ash into ash or white into white, and it swallows the last, slowest
+// frames of a shot (which by then nearly match the next shot's first frame).
+let dissolve = CMTime.zero   // exact-frame joins cut straight; only the joins in `longDissolve` blend
+let vTracks = (0..<2).map { _ in comp.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)! }
+let ambTracks = (0..<2).map { _ in comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)! }
+var spans: [(track: Int, start: CMTime, end: CMTime)] = []
 let voTrack = comp.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)!
 
 var clipStart: [String: CMTime] = [:]
+var placed: [String: [(Double, Double, Double, Double)]] = [:]   // source start, end, speed, output start
+func outTime(_ name: String, _ t: Double) -> Double {
+    let p = placed[name]!.first { t >= $0.0 && t < $0.1 } ?? placed[name]!.last!
+    return p.3 + (t - p.0) / p.2
+}
 var cursor = CMTime.zero
+// Motion of each clip's first half second (after its trim), for matching the previous clip's tail.
+var headMotion: [String: Double] = [:]
 for name in clips {
-    let (asset, full) = try await load(clipsDir.appendingPathComponent(name + ".mp4"))
+    let file = String(name.split(separator: "#").first!)
+    let s0 = trimStart[name] ?? 0
+    let fm = try await frameMotion(AVURLAsset(url: clipsDir.appendingPathComponent(file + ".mp4"))).filter { $0.0 > s0 + 0.001 && $0.0 <= s0 + 0.5 }
+    headMotion[name] = fm.isEmpty ? nil : fm.map { $0.1 }.reduce(0, +) / Double(fm.count)
+}
+for (i, name) in clips.enumerated() {
+    let vTrack = vTracks[i % 2], ambTrack = ambTracks[i % 2]
+    if i > 0 { cursor = cursor - (longDissolve[name].map { CMTime(seconds: $0, preferredTimescale: 600) } ?? dissolve) }
+    let file = String(name.split(separator: "#").first!)
+    let (asset, full) = try await load(clipsDir.appendingPathComponent(file + ".mp4"))
     let skip = CMTime(seconds: trimStart[name] ?? 0, preferredTimescale: 600)
     let end = keepUntil[name].map { CMTime(seconds: $0, preferredTimescale: 600) } ?? full
-    let dur = end - skip
-    let range = CMTimeRange(start: skip, duration: dur)
-    if let v = try await asset.loadTracks(withMediaType: .video).first {
-        try vTrack.insertTimeRange(range, of: v, at: cursor)
-        if cursor == .zero { vTrack.preferredTransform = try await v.load(.preferredTransform) }
-    }
-    let override = clipsDir.appendingPathComponent(name + ".ambient.m4a")
+    let v = try await asset.loadTracks(withMediaType: .video).first!
+    if i == 0 { let t = try await v.load(.preferredTransform); vTracks.forEach { $0.preferredTransform = t } }
+    let override = clipsDir.appendingPathComponent(file + ".ambient.m4a")
     let ambAsset = FileManager.default.fileExists(atPath: override.path) ? AVURLAsset(url: override) : asset
-    if let a = try await ambAsset.loadTracks(withMediaType: .audio).first {
-        try ambTrack.insertTimeRange(range, of: a, at: cursor)
-    }
+    let a = try await ambAsset.loadTracks(withMediaType: .audio).first
     clipStart[name] = cursor
-    print(String(format: "%-34@ %6.2f s  at %6.2f", name as NSString, dur.seconds, cursor.seconds))
-    cursor = cursor + dur
+    let start = cursor
+    var notes: [String] = []
+    for (ps, pe, f) in try await pieces(name, asset, from: skip.seconds, to: end.seconds,
+                                          nextHead: i + 1 < clips.count && longDissolve[clips[i + 1]] == nil ? headMotion[clips[i + 1]] : nil,
+                                          prevTail: i > 0 && longDissolve[name] == nil ? lastTailOut : nil) {
+        let src = CMTimeRange(start: CMTime(seconds: ps, preferredTimescale: 600), end: CMTime(seconds: pe, preferredTimescale: 600))
+        try vTrack.insertTimeRange(src, of: v, at: cursor)
+        if let a { try ambTrack.insertTimeRange(src, of: a, at: cursor) }
+        let newDur = CMTime(seconds: (pe - ps) / f, preferredTimescale: 600)
+        if f > 1.01 {
+            let placed = CMTimeRange(start: cursor, duration: src.duration)
+            vTrack.scaleTimeRange(placed, toDuration: newDur)
+            if a != nil { ambTrack.scaleTimeRange(placed, toDuration: newDur) }
+            notes.append(String(format: "%.2f–%.2f s ×%.1f", ps, pe, f))
+        }
+        placed[name, default: []].append((ps, pe, f, cursor.seconds))
+        cursor = cursor + (f > 1.01 ? newDur : src.duration)
+    }
+    if name == flashClip && whiteHold > 0 {   // freeze the white last frame
+        let fr = CMTime(value: 1, timescale: 24)
+        let src = CMTimeRange(start: end - fr, duration: fr)
+        try vTrack.insertTimeRange(src, of: v, at: cursor)
+        let hold = CMTime(seconds: whiteHold, preferredTimescale: 600)
+        vTrack.scaleTimeRange(CMTimeRange(start: cursor, duration: fr), toDuration: hold)
+        try ambTrack.insertEmptyTimeRange(CMTimeRange(start: cursor, duration: hold))
+        cursor = cursor + hold
+    }
+    spans.append((i % 2, start, cursor))
+    print(String(format: "%-34@ %6.2f s  at %6.2f  %@", name as NSString, (cursor - start).seconds, start.seconds,
+                 notes.isEmpty ? "" : "sped up " + notes.joined(separator: ", ")))
 }
 let videoEnd = cursor
-try vTrack.insertEmptyTimeRange(CMTimeRange(start: videoEnd, duration: CMTime(seconds: endCard, preferredTimescale: 600)))
+try vTracks[spans.last!.track].insertEmptyTimeRange(CMTimeRange(start: videoEnd, duration: CMTime(seconds: endCard, preferredTimescale: 600)))
 let total = videoEnd + CMTime(seconds: endCard, preferredTimescale: 600)
 
 var voRanges: [CMTimeRange] = []
 var voStart: [String: Double] = [:]
 for cue in voCues {
     let (asset, dur) = try await load(voDir.appendingPathComponent(cue.line + ".wav"))
-    let at = clipStart[cue.clip]! + CMTime(seconds: cue.offset, preferredTimescale: 600)
+    var at = clipStart[cue.clip]! + CMTime(seconds: cue.offset, preferredTimescale: 600)
+    if let last = voRanges.last, at < last.end + CMTime(seconds: 0.6, preferredTimescale: 600) {
+        at = last.end + CMTime(seconds: 0.6, preferredTimescale: 600)   // retiming shortened the clips before it
+    }
     let a = try await asset.loadTracks(withMediaType: .audio).first!
     try voTrack.insertTimeRange(CMTimeRange(start: .zero, duration: dur), of: a, at: at)
     voRanges.append(CMTimeRange(start: at, duration: dur))
@@ -121,8 +292,10 @@ func envelope(_ p: AVMutableAudioMixInputParameters, base: Float, under: Float, 
     }
     if let e = end { rampTo(0, from: e - CMTime(seconds: musicFadeOut, preferredTimescale: 600), to: e) }
 }
-let ambParams = AVMutableAudioMixInputParameters(track: ambTrack)
-envelope(ambParams, base: ambient, under: ambientUnderVO, fadeIn: nil, end: videoEnd)
+let ambParams = ambTracks.map { t -> AVMutableAudioMixInputParameters in
+    let p = AVMutableAudioMixInputParameters(track: t)
+    envelope(p, base: ambient, under: ambientUnderVO, fadeIn: nil, end: videoEnd); return p
+}
 var extra: [AVMutableAudioMixInputParameters] = []
 if let musicPath = opts["music"] {
     let (asset, dur) = try await load(URL(fileURLWithPath: musicPath))
@@ -137,7 +310,7 @@ if let musicPath = opts["music"] {
 }
 let voParams = AVMutableAudioMixInputParameters(track: voTrack)
 voParams.setVolume(1.0, at: .zero)
-let mix = AVMutableAudioMix(); mix.inputParameters = [ambParams, voParams] + extra
+let mix = AVMutableAudioMix(); mix.inputParameters = ambParams + [voParams] + extra
 
 // ---- Picture: subtitles, fade to black, end card (Core Animation over the video) ----
 let firstV = try await AVURLAsset(url: clipsDir.appendingPathComponent(clips[0] + ".mp4")).loadTracks(withMediaType: .video).first!
@@ -145,10 +318,26 @@ let size = try await firstV.load(.naturalSize)
 let fps = try await firstV.load(.nominalFrameRate)
 let vc = AVMutableVideoComposition()
 vc.renderSize = size; vc.frameDuration = CMTime(value: 1, timescale: CMTimeScale(fps.rounded()))
-let ins = AVMutableVideoCompositionInstruction()
-ins.timeRange = CMTimeRange(start: .zero, duration: total); ins.backgroundColor = NSColor.black.cgColor
-ins.layerInstructions = [AVMutableVideoCompositionLayerInstruction(assetTrack: vTrack)]
-vc.instructions = [ins]
+// One instruction per clip body, plus a crossfade instruction for each overlap.
+var instrs: [AVMutableVideoCompositionInstruction] = []
+func instruction(_ range: CMTimeRange, _ layers: [AVMutableVideoCompositionLayerInstruction]) {
+    guard range.duration > .zero else { return }
+    let x = AVMutableVideoCompositionInstruction()
+    x.timeRange = range; x.backgroundColor = NSColor.black.cgColor; x.layerInstructions = layers
+    instrs.append(x)
+}
+for (i, sp) in spans.enumerated() {
+    let bodyStart = i == 0 ? CMTime.zero : spans[i - 1].end
+    let bodyEnd = i + 1 < spans.count ? spans[i + 1].start : total
+    instruction(CMTimeRange(start: bodyStart, end: bodyEnd), [AVMutableVideoCompositionLayerInstruction(assetTrack: vTracks[sp.track])])
+    if i + 1 < spans.count {
+        let nx = spans[i + 1], overlap = CMTimeRange(start: nx.start, end: sp.end)
+        let from = AVMutableVideoCompositionLayerInstruction(assetTrack: vTracks[sp.track])
+        from.setOpacityRamp(fromStartOpacity: 1, toEndOpacity: 0, timeRange: overlap)
+        instruction(overlap, [from, AVMutableVideoCompositionLayerInstruction(assetTrack: vTracks[nx.track])])
+    }
+}
+vc.instructions = instrs
 let parent = CALayer(), videoLayer = CALayer()
 parent.frame = CGRect(origin: .zero, size: size); videoLayer.frame = parent.frame; parent.addSublayer(videoLayer)
 
@@ -165,7 +354,7 @@ func fade(_ l: CALayer, from: Double, to: Double, inDur: Double, outDur: Double,
 
 // CATextLayer does not render in an offline export, so text is drawn into a bitmap and shown as an image layer.
 func textLayer(_ str: NSAttributedString, width: CGFloat, shadow: Bool) -> CALayer {
-    let pad: CGFloat = 12
+    let pad: CGFloat = 20
     let b = str.boundingRect(with: CGSize(width: width, height: 2000), options: [.usesLineFragmentOrigin])
     let w = width + pad * 2, h = ceil(b.height) + pad * 2, scale: CGFloat = 2
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(w * scale), pixelsHigh: Int(h * scale),
@@ -174,22 +363,48 @@ func textLayer(_ str: NSAttributedString, width: CGFloat, shadow: Bool) -> CALay
     rep.size = NSSize(width: w, height: h)
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+    let rect = NSRect(x: pad, y: pad, width: width, height: ceil(b.height))
     if shadow {
-        let sh = NSShadow(); sh.shadowColor = NSColor(white: 0, alpha: 0.9); sh.shadowBlurRadius = 5
-        sh.shadowOffset = NSSize(width: 0, height: -1); sh.set()
+        // Readable over bright water and white flashes: a wide soft shadow, a tight dark shadow,
+        // and a thin dark outline under the white letters.
+        let outline = NSMutableAttributedString(attributedString: str)
+        outline.addAttributes([.strokeColor: NSColor(white: 0, alpha: 0.85), .strokeWidth: 9.0,
+                               .foregroundColor: NSColor(white: 0, alpha: 0.85)], range: NSRange(location: 0, length: str.length))
+        for (blur, alpha) in [(14.0, 0.75), (4.0, 0.95)] as [(CGFloat, CGFloat)] {
+            NSGraphicsContext.saveGraphicsState()
+            let sh = NSShadow(); sh.shadowColor = NSColor(white: 0, alpha: alpha); sh.shadowBlurRadius = blur
+            sh.shadowOffset = NSSize(width: 0, height: -1); sh.set()
+            outline.draw(with: rect, options: [.usesLineFragmentOrigin])
+            NSGraphicsContext.restoreGraphicsState()
+        }
     }
-    str.draw(with: NSRect(x: pad, y: pad, width: width, height: ceil(b.height)), options: [.usesLineFragmentOrigin])
+    str.draw(with: rect, options: [.usesLineFragmentOrigin])
     NSGraphicsContext.restoreGraphicsState()
     let l = CALayer(); l.contents = rep.cgImage; l.frame = CGRect(x: 0, y: 0, width: w, height: h)
     return l
 }
+
+// The flash: up to full white as it blooms, then straight into the next clip (which starts white) at its brightest.
+let white = CALayer(); white.frame = parent.frame; white.backgroundColor = NSColor.white.cgColor
+let nextAfterFlash = clips[clips.firstIndex(of: flashClip)! + 1]
+fade(white, from: outTime(flashClip, flashAt), to: clipStart[nextAfterFlash]!.seconds + 0.8, inDur: 0.6, outDur: 0.8)
+parent.addSublayer(white)
 
 struct Sub: Decodable { let line: String; let text: String; let start: Double; let end: Double }
 var srt = ""
 if subsPath != "none" {
     let subs = try JSONDecoder().decode([Sub].self, from: Data(contentsOf: URL(fileURLWithPath: subsPath)))
     let timed = subs.map { s in (s, voStart[s.line]! + s.start - 0.1, voStart[s.line]! + s.end + 0.5) }
-    let font = NSFont.systemFont(ofSize: size.height * 0.042, weight: .medium)
+    // Subtitles in the logo's tagline face (Cormorant Garamond Italic SemiBold, steam/logo/fonts/, SIL OFL).
+    // Its small x-height needs a larger size than the wordmark's Cinzel did (0.027 of the height).
+    let subSize = size.height * 0.0334
+    let fontURL = scriptDir.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("steam/logo/fonts/CormorantGaramond-Italic.ttf")
+    var font = NSFont.systemFont(ofSize: subSize, weight: .semibold)
+    if let descs = CTFontManagerCreateFontDescriptorsFromURL(fontURL as CFURL) as? [CTFontDescriptor], let d = descs.first {
+        let wght = 0x77676874   // 'wght': the font is variable; 600 = SemiBold
+        let dv = CTFontDescriptorCreateCopyWithAttributes(d, [kCTFontVariationAttribute: [wght: 600]] as CFDictionary)
+        font = CTFontCreateWithFontDescriptor(dv, subSize, nil) as NSFont
+    } else { print("subtitle font not found, using the system font:", fontURL.path) }
     let para = NSMutableParagraphStyle(); para.alignment = .center
     let maxW = size.width * 0.8
     func srtTime(_ t: Double) -> String {
@@ -216,7 +431,7 @@ let logoLayer: CALayer
 if let logoPath = opts["logo"], let img = NSImage(contentsOfFile: logoPath) {
     var r = CGRect(origin: .zero, size: img.size)
     let cg = img.cgImage(forProposedRect: &r, context: nil, hints: nil)!
-    let w = size.width * 0.5, h = w * CGFloat(cg.height) / CGFloat(cg.width)
+    let w = size.width * 0.85, h = w * CGFloat(cg.height) / CGFloat(cg.width)
     logoLayer = CALayer(); logoLayer.contents = cg; logoLayer.contentsGravity = .resizeAspect
     logoLayer.frame = CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h)
     print("logo:", logoPath)
@@ -235,6 +450,7 @@ vc.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLaye
 try? FileManager.default.removeItem(at: outURL)
 let export = AVAssetExportSession(asset: comp, presetName: AVAssetExportPresetHighestQuality)!
 export.outputURL = outURL; export.outputFileType = .mp4; export.audioMix = mix; export.videoComposition = vc
+export.audioTimePitchAlgorithm = .spectral   // sped-up stretches keep their pitch
 await export.export()
 if export.status == .completed {
     if !srt.isEmpty {

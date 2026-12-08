@@ -84,7 +84,7 @@
 
 | 视频 | 存放位置 |
 |---|---|
-| — | — |
+| 片头动画 v18（2026-12-08 定稿候选，带烧录英文字幕；`.en.srt` 是外挂字幕） | 本机 `~/Downloads/NaturalHistory_intro_clips/intro_v18.mp4`，由 `tools/intro/make_intro.swift` 合成 |
 
 ## 可复用的现有素材
 
