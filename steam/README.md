@@ -20,6 +20,19 @@
 
 每个目录里的源文件用 `*_src.*` 命名，最终上传的文件按下表命名。
 
+## Logo（`logo/`）
+
+设计稿在画布上：https://claude.ai/artifact/R8VhphcxanJrMvjNzwvKw5 。徽记是一枚菊石，外环 13 个点代表游戏的 13 个纪；字标用 Cinzel，宣传语用 Cormorant Garamond Italic，两种字体都在 `logo/fonts/`（SIL OFL，可以商用，也可以随游戏发布）。
+
+- `*_src.svg`：源文件，所有文字都已转成路径，打开不需要装字体
+- 同名 `.png`：透明背景的 2 倍图，其他素材从这里取
+  - `logo_primary`：徽记在上，单行字标，下面是宣传语，用在封面和预告片结尾
+  - `logo_wordmark`：同上，不带宣传语
+  - `logo_horizontal`：徽记在左，两行字标在右，带宣传语；`_ink` 是浅色底用的深色版，`_notag` 不带宣传语
+  - `logo_emblem`：只有徽记
+- 宣传语：Write the history of life. / 由你书写生命的历史。商店封面规定不能放宣传语，所以封面用 `logo_wordmark` 或 `logo_horizontal_notag`
+- 重新生成：`python3 tools/logo/build_logo.py steam/logo`（需要 `pip install fonttools`），再运行 `tools/logo/render_png.sh`（用本机的 Chrome 出图，同时更新库页面 logo、应用图标和游戏标题画面用的 `Assets/Resources/UI/Logo/main_menu_logo.png`）
+
 ## 素材清单
 
 ### 商店页（提交商店页审核前必须有）
@@ -41,7 +54,7 @@
 |---|---|---|---|
 | ☐ | `library/library_capsule.png` | 600×900 | |
 | ☐ | `library/library_hero.png` | 3840×1240 | 不能有文字或 logo |
-| ☐ | `library/library_logo.png` | 最大约 1280×720 | 透明背景 PNG |
+| ☑ | `library/library_logo.png` | 最大约 1280×720 | 透明背景 PNG（1280×363，徽记 + 字标，由 `tools/logo` 生成） |
 | ☐ | `library/library_header.png` | 920×430 | 可以直接复用页眉封面 |
 
 ### 图标
@@ -50,7 +63,7 @@
 |---|---|---|
 | ☐ | `icons/community_icon.jpg` | 184×184 |
 | ☐ | `icons/client_icon.ico` | 包含 16、32、48、256 四种尺寸 |
-| ☐ | `icons/app_icon_1024.png` | 1024×1024 源图，用来导出上面两个，也作为 Unity 的 Player Settings 图标 |
+| ☑ | `icons/app_icon_1024.png` | 1024×1024 源图，用来导出上面两个，也作为 Unity 的 Player Settings 图标（已生成，还没设进 Player Settings） |
 
 ### 文字（`text/`）
 

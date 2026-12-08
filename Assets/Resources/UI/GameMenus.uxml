@@ -9,8 +9,8 @@
             <ui:VisualElement name="main-menu-art" class="main-menu-art" picking-mode="Ignore" />
             <ui:VisualElement name="main-menu-shade" class="main-menu-shade" picking-mode="Ignore" />
             <ui:VisualElement class="main-menu-column">
-                <ui:Label class="main-menu-title" text="Natural History" />
-                <ui:Label class="main-menu-subtitle" text="Guide life from the first animals to the present day" />
+                <ui:VisualElement name="main-menu-logo" class="main-menu-logo" picking-mode="Ignore" />
+                <ui:Label class="main-menu-subtitle" text="Write the history of life." />
                 <ui:Button name="main-continue-button" class="menu-button main-menu-button" text="Continue" />
                 <ui:Button name="main-new-game-button" class="menu-button main-menu-button" text="New Game" />
                 <ui:Button name="main-load-button" class="menu-button main-menu-button" text="Load Game" />
