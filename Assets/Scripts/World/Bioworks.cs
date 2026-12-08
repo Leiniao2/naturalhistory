@@ -357,6 +357,7 @@ namespace NaturalHistory.World
             if (work.Cell != null && byCell.TryGetValue(work.Cell, out var w) && w == work) byCell.Remove(work.Cell);
             if (work.View != null) Destroy(work.View);
             work.View = null;
+            if (grid != null && work.Cell != null) grid.SetWorkedPlants(work.Cell, false, false); // the tile's own plants come back
             if (redraw) ShowNeighbours(work);
         }
 
@@ -604,12 +605,18 @@ namespace NaturalHistory.World
             var age = grid.DisplayedAge;
             int seed = grid.WorldSeed ^ (work.Col * 7919 + work.Row * 104729) ^ work.Definition.id.GetHashCode();
             bool sea = cell.IsWater;
-            Part(root.transform, "Surface", cell.SurfaceHeight, MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed), grid.CellSize, age, sea));
+            var surfaceMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed), grid.CellSize, age, sea,
+                                                             sea ? null : p => grid.GroundAt(cell, p));
+            var surface = Part(root.transform, "Surface", cell.SurfaceHeight, surfaceMesh);
+            GameObject under = null;
+            Mesh underMesh = null;
             if (sea && cell.Terrain.kind == TerrainKind.SaltWater)
             {
-                var under = Part(root.transform, "Under", grid.UnderSurface(cell), MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed + 1), grid.CellSize, age, sea));
-                foreach (var rend in under.GetComponentsInChildren<MeshRenderer>()) grid.FitPropsToSeabed(cell, rend);
+                underMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed + 1), grid.CellSize, age, sea);
+                under = Part(root.transform, "Under", grid.UnderSurface(cell), underMesh);
             }
+            GrowPlantsRound(work, surface, under, sea ? null : surfaceMesh, underMesh, new System.Random(seed + 2));
+            if (under != null) foreach (var rend in under.GetComponentsInChildren<MeshRenderer>()) grid.FitPropsToSeabed(cell, rend);
             int n = Neighbours(work);
             var text = Loc.T(work.Definition.name) + (n > 0 && (work.Definition.clusterIncome != 0 || work.Definition.clusterDefense != 0f) ? $" ×{n + 1}" : "");
             var label = PlayerMarker.CreateLabel(root.transform, text, work.Owner != null ? work.Owner.Primary : WildLabel, cell.SurfaceHeight + 0.08f);
@@ -618,6 +625,63 @@ namespace NaturalHistory.World
             label.characterSize = 0.018f;
             label.fontStyle = FontStyle.Italic;
             ShowLayer(work);
+        }
+
+        // The tile's own plants grown again round the work (in place of its plant props, which are
+        // hidden): on land its trees and ground plants (HexGrid's choice for the tile), on the seabed
+        // its bed of water plants, none of them where the work stands (BioworkFootprint). Not on a
+        // habitat center, whose grove stands in for the tile's plants.
+        private const float PlantMargin = 0.04f; // of the tile's size: room left round the work
+        private static Material swayMaterial;
+
+        private void GrowPlantsRound(Biowork work, GameObject surface, GameObject under, Mesh surfaceMesh, Mesh underMesh, System.Random rng)
+        {
+            var cell = work.Cell;
+            if (grid.HasGrove(cell)) return;
+            float size = grid.CellSize;
+            var plants = new PlantPlanner(grid.DisplayedAge, grid.WorldSeed, size, grid.WrapWidth, m => { if (m != null) m.hideFlags = HideFlags.DontSave; return m; });
+            bool land = surfaceMesh != null, bed = underMesh != null && cell.Under is UnderKind.Seabed or UnderKind.Lakebed;
+            if (land)
+            {
+                plants.KeepOut = MapFeatureMeshes.BioworkFootprint(surfaceMesh, size, PlantMargin * size);
+                string forest = cell.Feature switch
+                {
+                    TerrainFeature.ConiferForest => "Conifer", TerrainFeature.BroadleafForest => "Broadleaf", TerrainFeature.Jungle => "Jungle", _ => null,
+                };
+                var (main, second) = plants.Choose(cell, null);
+                Mesh mesh = null;
+                if (forest != null)
+                {
+                    var (tree, tree2) = plants.Choose(cell, forest);
+                    if (tree != null) mesh = plants.Stand(rng, tree, tree2, main, null, plants.Climber(cell, forest));
+                }
+                else if (main != null && cell.Plants.Count > 0) // (a bare tile has none)
+                    mesh = plants.Ground(rng, main, cell.Plants.Count > 1 ? second : null, cell.Terrain.kind, cell.Plants.Count == 1);
+                if (mesh != null) PlantPart(surface.transform, mesh, material, cell, false);
+            }
+            if (bed)
+            {
+                plants.KeepOut = MapFeatureMeshes.BioworkFootprint(underMesh, size, PlantMargin * size);
+                var own = cell.UnderPlants;
+                var (main, second) = own.Count > 0 ? (own[0], own.Count > 1 ? own[1] : null) : plants.ChooseUnder(cell);
+                if (swayMaterial == null)
+                {
+                    swayMaterial = new Material(material) { name = "BioworkSway", hideFlags = HideFlags.DontSave };
+                    swayMaterial.SetVector("_Sway", new Vector4(0.18f, 0.25f * size, 0.9f, 2.5f * size)); // as HexGrid's seabed plants
+                }
+                var mesh = plants.Under(rng, cell.Under, main, second);
+                if (mesh != null) PlantPart(under.transform, mesh, swayMaterial, cell, true);
+            }
+            grid.SetWorkedPlants(cell, land, bed);
+        }
+
+        private void PlantPart(Transform parent, Mesh mesh, Material mat, HexCell cell, bool under)
+        {
+            var go = new GameObject(mesh.name);
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            go.AddComponent<MeshCleanup>().mesh = mesh;
         }
 
         private GameObject Part(Transform parent, string name, float height, Mesh mesh)

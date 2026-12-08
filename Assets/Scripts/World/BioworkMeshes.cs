@@ -37,33 +37,89 @@ namespace NaturalHistory.World
         static readonly Color Glow        = new(0.45f, 1.30f, 1.60f); // glowworm blue, bright
 
         // sea: on a water tile (a reef's part on the surface and on the seabed is the same model)
-        public static Mesh CreateBiowork(string id, System.Random rng, float size, GeologicalAge age, bool sea)
+        // ground: the tile's ground height at a point (HexGrid.GroundAt), which the model is laid
+        // over, so it sits on the tile's own surface (its slope to the rim) with no ground of its own
+        public static Mesh CreateBiowork(string id, System.Random rng, float size, GeologicalAge age, bool sea,
+                                         System.Func<Vector2, float> ground = null)
         {
             var b = new Builder();
             switch (id)
             {
-                case "tube_reef":      TubeReef(b, rng, size); break;
-                case "sponge_reef":    SpongeReef(b, rng, size); break;
-                case "coral_reef":     CoralReef(b, rng, size, age); break;
-                case "crinoid_garden": CrinoidGarden(b, rng, size); break;
-                case "shell_bank":     ShellBank(b, rng, size); break;
-                case "termite_mound":  TermiteMound(b, rng, size); break;
-                case "ant_nest":       AntNest(b, rng, size); break;
-                case "beehive":        Beehive(b, rng, size, age); break;
-                case "beaver_pond":    BeaverPond(b, rng, size, sea); break;
-                case "burrow_warren":  BurrowWarren(b, rng, size); break;
-                case "nesting_ground": NestingGround(b, rng, size); break;
-                case "bioturbated_seabed": BioturbatedSeabed(b, rng, size); break;
-                case "foram_bank":     ForamBank(b, rng, size); break;
-                case "brachiopod_bank": BrachiopodBank(b, rng, size); break;
-                case "spider_web":     SpiderWeb(b, rng, size); break;
-                case "gator_hole":     GatorHole(b, rng, size, sea); break;
-                case "bat_roost":      BatRoost(b, rng, size); break;
-                case "wallow":         Wallow(b, rng, size, sea); break;
-                case "glowworm_grotto": GlowwormGrotto(b, rng, size); break;
+                case "tube_reef":      FineTubeReef(b, rng, size); break;
+                case "sponge_reef":    FineSpongeReef(b, rng, size); break;
+                case "coral_reef":     FineCoralReef(b, rng, size, age); break;
+                case "crinoid_garden": FineCrinoidGarden(b, rng, size); break;
+                case "shell_bank":     FineShellBank(b, rng, size); break;
+                case "termite_mound":  FineTermiteMound(b, rng, size); break;
+                case "ant_nest":       FineAntNest(b, rng, size); break;
+                case "beehive":        FineBeehive(b, rng, size, age); break;
+                case "beaver_pond":    FineBeaverPond(b, rng, size, sea); break;
+                case "burrow_warren":  FineBurrowWarren(b, rng, size); break;
+                case "nesting_ground": FineNestingGround(b, rng, size); break;
+                case "bioturbated_seabed": FineBioturbatedSeabed(b, rng, size); break;
+                case "foram_bank":     FineForamBank(b, rng, size); break;
+                case "brachiopod_bank": FineBrachiopodBank(b, rng, size); break;
+                case "spider_web":     FineSpiderWeb(b, rng, size); break;
+                case "gator_hole":     FineGatorHole(b, rng, size, sea); break;
+                case "bat_roost":      FineBatRoost(b, rng, size); break;
+                case "wallow":         FineWallow(b, rng, size, sea); break;
+                case "glowworm_grotto": FineGlowwormGrotto(b, rng, size); break;
                 default: return null;
             }
+            if (ground != null)
+                for (int i = 0; i < b.VertexCount; i++)
+                {
+                    var v = b.Vertex(i);
+                    b.SetVertex(i, v + Vector3.up * ground(new Vector2(v.x, v.z)), b.Normal(i));
+                }
             return b.ToMesh("Biowork_" + id);
+        }
+
+        // Where a work stands on its tile, from its model: the ground its triangles cover (seen from
+        // above, on a grid of FootprintCells across the tile), widened by `margin`. The tile's plants
+        // are grown again round it, not through it (Bioworks).
+        const int FootprintCells = 40;
+
+        public static System.Func<Vector2, bool> BioworkFootprint(Mesh mesh, float size, float margin)
+        {
+            var cover = new bool[FootprintCells, FootprintCells];
+            float cell = 2f * size / FootprintCells;
+            int Index(float x) => Mathf.FloorToInt((x + size) / cell);
+            void Mark(Vector3 p)
+            {
+                int i = Index(p.x), j = Index(p.z);
+                if (i >= 0 && j >= 0 && i < FootprintCells && j < FootprintCells) cover[i, j] = true;
+            }
+            var verts = mesh.vertices;
+            var tris = mesh.triangles;
+            for (int t = 0; t < tris.Length; t += 3)
+            {
+                Vector3 a = verts[tris[t]], b = verts[tris[t + 1]], c = verts[tris[t + 2]];
+                float longest = Mathf.Max(Vector2.Distance(new(a.x, a.z), new(b.x, b.z)), Vector2.Distance(new(b.x, b.z), new(c.x, c.z)),
+                                          Vector2.Distance(new(c.x, c.z), new(a.x, a.z)));
+                int n = Mathf.Clamp(Mathf.CeilToInt(longest / cell), 1, FootprintCells);
+                for (int i = 0; i <= n; i++)
+                for (int j = 0; j <= n - i; j++)
+                    Mark(a + (b - a) * (i / (float)n) + (c - a) * (j / (float)n));
+            }
+            int grow = Mathf.CeilToInt(margin / cell);
+            var wide = new bool[FootprintCells, FootprintCells];
+            for (int i = 0; i < FootprintCells; i++)
+            for (int j = 0; j < FootprintCells; j++)
+            {
+                if (!cover[i, j]) continue;
+                for (int di = -grow; di <= grow; di++)
+                for (int dj = -grow; dj <= grow; dj++)
+                {
+                    int x = i + di, z = j + dj;
+                    if (x >= 0 && z >= 0 && x < FootprintCells && z < FootprintCells && di * di + dj * dj <= grow * grow) wide[x, z] = true;
+                }
+            }
+            return p =>
+            {
+                int i = Index(p.x), j = Index(p.y);
+                return i >= 0 && j >= 0 && i < FootprintCells && j < FootprintCells && wide[i, j];
+            };
         }
 
         // Clusters of thin chalky tubes, like Cloudina: stacked funnels, many leaning together
