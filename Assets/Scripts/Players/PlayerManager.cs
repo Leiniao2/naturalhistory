@@ -225,7 +225,8 @@ namespace NaturalHistory.Players
             return result;
         }
 
-        // Start tiles: open (OpenStart) and allowed, best with the whole core open too
+        // Start tiles: open (OpenStart) and allowed, best with the whole core open too (when there are
+        // enough of those to spread the players out)
         private List<HexCell> StartCandidates(bool sea, Func<HexCell, bool> allowed)
         {
             var candidates = new List<HexCell>();
@@ -240,8 +241,12 @@ namespace NaturalHistory.Players
                 var around = grid.GetNeighbors(cell);
                 if (around.Count == 6 && around.All(n => OpenStart(n, sea, false))) candidates.Add(cell);
             }
-            return candidates.Count > 0 ? candidates : loose;
+            // too few with the whole core open (they would crowd together, and starts whose cores
+            // overlap destroy each other's centers on the first turn): the start alone has to be
+            return candidates.Count >= MinStartCandidates * Mathf.Max(1, players.Count) ? candidates : loose;
         }
+
+        private const int MinStartCandidates = 4; // per player: fewer open-core tiles than that, and any open start will do
 
         private const int MinSeabed = 24; // shallow seabed tiles a sea start should have joined to it
 
@@ -288,9 +293,9 @@ namespace NaturalHistory.Players
         // seabed; on land, open ground that isn't ice
         private static bool OpenStart(HexCell cell, bool sea, bool center)
         {
-            if (cell?.Terrain == null || cell.IsMountain || UnderView.Blocks(cell.Under)) return false;
-            if (sea) return cell.IsWater && (cell.Under == UnderKind.Seabed || (!center && cell.Under == UnderKind.DeepSeabed));
-            return !cell.IsWater && cell.Terrain.kind != TerrainKind.IceSheet;
+            if (cell?.Terrain == null || cell.IsMountain) return false;
+            if (sea) return cell.IsWater && !UnderView.Blocks(cell.Under) && (cell.Under == UnderKind.Seabed || (!center && cell.Under == UnderKind.DeepSeabed));
+            return !cell.IsWater && cell.Terrain.kind != TerrainKind.IceSheet; // (the rock below the land doesn't matter to animals on it)
         }
 
         // Hex distance on the east–west cylinder

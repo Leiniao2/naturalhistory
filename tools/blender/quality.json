@@ -1715,7 +1715,9 @@
       "detail": "skin"
     },
     "PhiomiaSerridens": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
     },
     "Phlegethontia": {
       "detail": "skin"

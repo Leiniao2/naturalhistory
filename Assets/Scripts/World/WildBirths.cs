@@ -227,6 +227,7 @@ namespace NaturalHistory.World
         public bool CanBeBornAt(SpeciesDefinition def, HexCell cell)
         {
             if (!ColonyGroup.CanPlace(def, cell)) return false; // its habitat, where it can move
+            if (SpeciesColonies.WildBarred(cell)) return false; // never in a player's territory
             var niche = Niches.Of(def, cell);
             if (EarlyPeriod && (!cell.IsWater || Niches.LayerOf(niche) != MapLayer.Under)) return false;
             return colonies.GroupAt(cell, niche) == null && !colonies.HeldByOther(cell, null) && FoodWeb.HasFood(def, cell, colonies, null);

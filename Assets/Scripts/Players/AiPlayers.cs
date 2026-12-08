@@ -31,7 +31,7 @@ namespace NaturalHistory.Players
     // Wild groups (no owner) do the same without evolving or EP: they strike back at whoever attacked
     // them, hunters go for their prey, now and then one drives off a weaker neighbour of a player's,
     // hungry groups move to food, they reproduce now and then when healthy (capped so the map doesn't
-    // fill up), now and then one roams off (so animals turn up round the players' land too), and a group that sits a turn out heals as a stationed one does.
+    // fill up), now and then one roams off (so animals turn up round the players' land too, never on it: SpeciesColonies.WildBarred), and a group that sits a turn out heals as a stationed one does.
     public class AiPlayers : MonoBehaviour
     {
         public static AiPlayers Instance { get; private set; }
@@ -435,7 +435,7 @@ namespace NaturalHistory.Players
                     perSpecies[g.Definition.id]++;
                     continue;
                 }
-                TryMove(g, WildWander); // roams, toward the fewest of its kind, players' land included
+                TryMove(g, WildWander); // roams, toward the fewest of its kind, never onto a player's territory
             }
         }
 
@@ -498,7 +498,7 @@ namespace NaturalHistory.Players
             var births = WildBirths.Instance;
             var cells = HexGrid.Instance.GetNeighbors(g.Cell)
                 .Where(c => births != null ? births.CanBeBornAt(def, c)
-                                           : ColonyGroup.CanPlace(def, c) && Colonies.GroupAt(c, Niches.Of(def, c)) == null && !Colonies.HeldByOther(c, null) && FoodWeb.HasFood(def, c, Colonies, null))
+                                           : ColonyGroup.CanPlace(def, c) && !SpeciesColonies.WildBarred(c) && Colonies.GroupAt(c, Niches.Of(def, c)) == null && !Colonies.HeldByOther(c, null) && FoodWeb.HasFood(def, c, Colonies, null))
                 .ToList();
             if (cells.Count == 0) return false;
             var young = Colonies.SpawnColony(def, cells[rng.Next(cells.Count)], null, rng.Next());

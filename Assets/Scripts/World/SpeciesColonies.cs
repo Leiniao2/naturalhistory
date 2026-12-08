@@ -364,6 +364,10 @@ namespace NaturalHistory.World
             return false;
         }
 
+        // A tile of a player's territory (TerritoryManager): no wild group moves, flees or is born there
+        public static bool WildBarred(HexCell cell) =>
+            Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.OwnerOf(cell) != null;
+
         public static bool SameSide(Player a, Player b) => a == null ? b == null : b != null && a.Index == b.Index;
 
         // A group of another side too small to fight `big` (more than Combat.MaxSizeRatio times
@@ -373,9 +377,11 @@ namespace NaturalHistory.World
             big != null && small != null && small != big && !SameSide(small.Owner, big.Owner)
             && Combat.SizeRatio(big, small) > Combat.MaxSizeRatio;
 
-        // Whether `group` may go onto `cell` as far as other sides go: none there, or only ones it takes over
+        // Whether `group` may go onto `cell` as far as other sides go: none there, or only ones it
+        // takes over. Wild groups never go onto a player's territory (WildBarred).
         public bool OpenTo(HexCell cell, ColonyGroup group)
         {
+            if (group.Owner == null && WildBarred(cell)) return false;
             foreach (var g in GroupsAt(cell))
                 if (g != group && !SameSide(g.Owner, group.Owner) && !Takeable(group, g)) return false;
             return true;
