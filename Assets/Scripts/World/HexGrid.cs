@@ -156,6 +156,7 @@ namespace NaturalHistory.World
             featureObjects.Clear(); // children of the cells destroyed above
             plantProps.Clear();
             groves.Clear();
+            worked.Clear();
             DestroyMesh(sharedHexMesh);
             sharedHexMesh = null;
             cells = null;
@@ -1150,19 +1151,30 @@ namespace NaturalHistory.World
         private readonly Dictionary<HexCell, (bool surface, bool under)> groves = new();
         private readonly HashSet<GameObject> plantProps = new();
 
-        public void SetGrove(HexCell cell, bool surface, bool under)
+        // A biowork (Bioworks) likewise grows the tile's plants again round its footprint in their place
+        private readonly Dictionary<HexCell, (bool surface, bool under)> worked = new();
+
+        public void SetGrove(HexCell cell, bool surface, bool under) => SetHidden(groves, cell, surface, under);
+        public void SetWorkedPlants(HexCell cell, bool surface, bool under) => SetHidden(worked, cell, surface, under);
+        public bool HasGrove(HexCell cell) => cell != null && groves.ContainsKey(cell);
+
+        private void SetHidden(Dictionary<HexCell, (bool surface, bool under)> by, HexCell cell, bool surface, bool under)
         {
             if (cell == null) return;
-            if (surface || under) groves[cell] = (surface, under);
-            else groves.Remove(cell);
-            foreach (var go in featureObjects) HidePlantProp(go, cell, surface);
-            foreach (var go in underObjects) HidePlantProp(go, cell, under);
+            if (surface || under) by[cell] = (surface, under);
+            else by.Remove(cell);
+            foreach (var go in featureObjects) HidePlantProp(go, cell, PlantsHidden(cell, false));
+            foreach (var go in underObjects) HidePlantProp(go, cell, PlantsHidden(cell, true));
         }
+
+        private bool PlantsHidden(HexCell cell, bool under) =>
+            (groves.TryGetValue(cell, out var g) && (under ? g.under : g.surface)) ||
+            (worked.TryGetValue(cell, out var w) && (under ? w.under : w.surface));
 
         private void MarkPlantProp(HexCell cell, GameObject go, bool under)
         {
             plantProps.Add(go);
-            if (groves.TryGetValue(cell, out var g)) HidePlantProp(go, cell, under ? g.under : g.surface);
+            if (PlantsHidden(cell, under)) HidePlantProp(go, cell, true);
         }
 
         // The renderer only: the under view turns the props' objects on and off
@@ -1312,6 +1324,9 @@ namespace NaturalHistory.World
         // Height of a land tile's top surface above its own top face at a point given relative to
         // the tile centre (0 in the flat middle, following the slope toward the rim). Approximates
         // the sloped mesh closely enough to stand props on.
+        // The ground's height at `p` (tile-local x, z) above the tile's middle, as props are fitted to it
+        public float GroundAt(HexCell cell, Vector2 p) => LocalGround(cell, p);
+
         private float LocalGround(HexCell cell, Vector2 p)
         {
             var rim = cell.RimHeights;

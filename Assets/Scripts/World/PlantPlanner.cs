@@ -186,15 +186,22 @@ namespace NaturalHistory.World
                            () => MapFeatureMeshes.CreatePlantGround(rng, cellSize, main, sparse ? null : second, kind, extras, sparse, fungus));
         }
 
+        // Where no plant may stand on the tile (a biowork's footprint, in the tile's own coordinates):
+        // set, the meshes are built for that tile alone, not cached
+        public Func<Vector2, bool> KeepOut { get; set; }
+
         private Mesh Variant(System.Random rng, string key, Func<Mesh> create)
         {
             var inner = create;
+            var keepOut = KeepOut;
             create = () =>
             {
                 MapFeatureMeshes.SetAgeBoost(age);
+                MapFeatureMeshes.SetPlantKeepOut(keepOut);
                 try { return inner(); }
-                finally { MapFeatureMeshes.SetAgeBoost(GeologicalAge.Quaternary); }
+                finally { MapFeatureMeshes.SetAgeBoost(GeologicalAge.Quaternary); MapFeatureMeshes.SetPlantKeepOut(null); }
             };
+            if (keepOut != null) return track(create());
             if (!cache.TryGetValue(key, out var meshes)) cache[key] = meshes = new Mesh[Variants];
             int i = rng.Next(Variants);
             return meshes[i] ??= track(create());

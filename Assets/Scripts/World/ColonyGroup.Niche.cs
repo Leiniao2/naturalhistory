@@ -39,5 +39,9 @@ namespace NaturalHistory.World
         // sit on the seabed and swimmers in the water column; in the sky view fliers rise above the
         // clouds (negative) (set by HexGrid.Under)
         public float DepthOffset { get; set; }
+        // ...down on the seabed itself (under view, a water tile): its members follow the floor's
+        // relief (HexGrid.UnderFloorAt) as the seabed's plants do, instead of the tile's one depth,
+        // which left the flat ones (Tribrachidium, Dickinsonia...) under the floor where it rises
+        public bool OnSeabed { get; set; }
     }
 }

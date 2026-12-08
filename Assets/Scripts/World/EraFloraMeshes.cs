@@ -318,7 +318,8 @@ namespace NaturalHistory.World
             smallBlobRadius = 0.09f * size;
             // fewer, bigger trees, so each one reads as a tree with its own crown, blossom and fruit;
             // the one nearest the middle is a big old tree of the dominant species
-            var trees = HexScatter(rng, Thinner(dense ? rng.Next(18, 24) : rng.Next(12, 16)), apothem * 0.95f, (dense ? 0.15f : 0.2f) * size * LandGap, new List<Vector2>());
+            var trees = HexScatter(rng, Thinner(dense ? rng.Next(18, 24) : rng.Next(12, 16)), apothem * 0.95f, (dense ? 0.15f : 0.2f) * size * LandGap, new List<Vector2>(),
+                                   0.2f * size * canopy.size, 0.35f * size * canopy.size); // (round a biowork: its crown clear of it, and of the view to it)
             int feature = 0;
             for (int i = 1; i < trees.Count; i++) if (trees[i].sqrMagnitude < trees[feature].sqrMagnitude) feature = i;
             for (int i = 0; i < trees.Count; i++)
@@ -440,7 +441,34 @@ namespace NaturalHistory.World
         // trees only ever get fewer than the base count from the age (later periods), never more
         static int Thinner(int count) => Mathf.Max(1, Mathf.RoundToInt(count * Mathf.Min(AgeDensity, 1f) * LandDensity));
 
-        static List<Vector2> HexScatter(System.Random rng, int count, float apothem, float minGap, List<Vector2> taken)
+        // Where no plant may stand (a biowork's footprint, Bioworks): set while a tile's plants are
+        // rebuilt round one, null otherwise
+        static System.Func<Vector2, bool> plantKeepOut;
+        public static void SetPlantKeepOut(System.Func<Vector2, bool> keepOut) => plantKeepOut = keepOut;
+
+        static bool KeptOut(Vector2 p, float radius, float reach = 0f)
+        {
+            if (plantKeepOut == null) return false;
+            if (plantKeepOut(p)) return true;
+            if (radius <= 0f) return false;
+            for (int step = 0; step <= 4; step++) // the crown, and the crown moved north along what it hides
+            {
+                var c = p + new Vector2(0f, reach * step / 4f);
+                for (int k = 0; k < 8; k++)
+                {
+                    float a = k * Mathf.PI / 4f;
+                    if (plantKeepOut(c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius)) return true;
+                }
+                if (reach <= 0f) break;
+            }
+            return false;
+        }
+
+        // keepRadius: how far round each point must be clear of plantKeepOut too (a tree's crown);
+        // keepReach: how far north of it as well (+z: what a tree of that height hides from the
+        // camera, which looks north from high up)
+        static List<Vector2> HexScatter(System.Random rng, int count, float apothem, float minGap, List<Vector2> taken,
+                                        float keepRadius = 0f, float keepReach = 0f)
         {
             var placed = new List<Vector2>();
             float gapSq = minGap * minGap, radius = apothem / 0.8660254f;
@@ -453,7 +481,7 @@ namespace NaturalHistory.World
                     float a = (60f * e + 30f) * Mathf.Deg2Rad;
                     inside = Mathf.Abs(p.x * Mathf.Sin(a) + p.y * Mathf.Cos(a)) <= apothem;
                 }
-                if (!inside) continue;
+                if (!inside || KeptOut(p, keepRadius, keepReach)) continue;
                 if (placed.Exists(q => (q - p).sqrMagnitude < gapSq) || taken.Exists(q => (q - p).sqrMagnitude < gapSq)) continue;
                 placed.Add(p);
             }
