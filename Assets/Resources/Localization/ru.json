@@ -25857,10 +25857,6 @@
    "v": "Группы разных сторон никогда не делят клетку: чтобы отнять её у противника вашего размера, придётся сражаться."
   },
   {
-   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
-   "v": "Для размножения нужны действие, EP и подходящая свободная клетка рядом. Наведите на серую кнопку, чтобы увидеть, чего не хватает."
-  },
-  {
    "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
    "v": "Каждый шаг эволюционного древа указывает нужные функции и поведение. Получите их для вида, затем эволюционируйте там, где сможет жить новый вид."
   },
@@ -25873,10 +25869,6 @@
    "v": "Дикие животные мстят тем, кто на них напал, хищники охотятся на добычу, а сильное дикое животное может прогнать вашего слабого соседа."
   },
   {
-   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
-   "v": "Хищники заглатывают добычу целиком и восстанавливают её оставшиеся ОЗ, если их не остановят шипы, раковина или чернила."
-  },
-  {
    "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
    "v": "Климат постоянно меняется: подъём моря, наступление пустынь и льдов могут заставить ваших животных переселиться."
   },
@@ -25887,10 +25879,6 @@
   {
    "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
    "v": "Enter переходит к следующему животному, ждущему приказа, или завершает ход, если таких нет; Shift+Enter сразу завершает ход. Tab выбирает следующее животное на клетке."
-  },
-  {
-   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
-   "v": "Вид, все группы которого вы потеряли, можно возродить в эволюционном древе за EP."
   },
   {
    "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
@@ -25915,10 +25903,6 @@
   {
    "k": "A {0} took the tile of your {1}: they are no longer yours",
    "v": "{0} занял клетку ваших {1}: они больше не ваши"
-  },
-  {
-   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
-   "v": "Животные, различающиеся по размеру более чем в десять раз, не могут сражаться. Если крупное заходит на клетку мелкого, оно занимает её, а мелкие животные там переходят на его сторону."
   },
   {
    "k": "Cancel",
@@ -31695,6 +31679,482 @@
   {
    "k": "(left behind: {0})",
    "v": "(утрачено: {0})"
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it rests three turns. Point at a greyed-out button to see what is missing.",
+   "v": "Для размножения нужны действие, EP и подходящая свободная клетка рядом, после чего животное три хода отдыхает. Наведите на серую кнопку, чтобы увидеть, чего не хватает."
+  },
+  {
+   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
+   "v": "Хищники заглатывают добычу целиком, какого бы размера она ни была, и восстанавливают её оставшиеся ОЗ, если их не остановят шипы, раковина или сворачивание в клубок."
+  },
+  {
+   "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",
+   "v": "Вид, все группы которого вы потеряли, можно вернуть в эволюционном древе кнопкой «Возвращение» за EP — он появится в одном из ваших центров обитания."
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight, unless one is the other's prey. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "Животные, различающиеся по размеру более чем в десять раз, не могут сражаться, если только одно не добыча другого. Если крупное заходит на клетку мелкого, оно занимает её, а мелкие животные там переходят на его сторону."
+  },
+  {
+   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, and the tile it left goes dark until the end of the next turn.",
+   "v": "Животное с чернильным облаком при нападении ускользает на свободную соседнюю клетку, а покинутая клетка остаётся во тьме до конца следующего хода."
+  },
+  {
+   "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them.",
+   "v": "Паразиты никогда не съедают хозяев: они отнимают часть их ОЗ, а хозяин не может ответить ударом."
+  },
+  {
+   "k": "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
+   "v": "Кнопки с золотой рамкой на панели отряда — собственные действия животного, у каждого своя перезарядка. Наведите на кнопку, чтобы узнать, что она делает."
+  },
+  {
+   "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
+   "v": "Некоторые животные умеют строить: рифы, холмики, гнёзда, паутины и пруды приносят владельцу EP и территорию и укрывают животных на них."
+  },
+  {
+   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
+   "v": "Летающие, роющие и дышащие воздухом животные находятся в одном слое за раз: «Подняться» и «Опуститься» меняют его."
+  },
+  {
+   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
+   "v": "Группа на стоянке восстанавливает десятую часть ОЗ за ход, а в одном из ваших центров обитания — вдвое быстрее."
+  },
+  {
+   "k": "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
+   "v": "Группа без пищи на своей клетке и рядом каждый ход теряет четверть ОЗ вместо лечения и может умереть от голода."
+  },
+  {
+   "k": "Grazers and other plant eaters find food where their habitat grows; hunters need their prey on the tile or next to it.",
+   "v": "Альгофаги и другие растительноядные находят пищу там, где растёт их среда обитания; хищникам нужна добыча на клетке или рядом."
+  },
+  {
+   "k": "Omnivores get by on either plants of their habitat or their listed prey, so they go hungry less often than pure hunters.",
+   "v": "Всеядные обходятся растениями своей среды обитания или добычей из своего списка, поэтому голодают реже, чем чистые хищники."
+  },
+  {
+   "k": "Scavengers need other animals on their tile or next to it: they live off what the others leave.",
+   "v": "Падальщикам нужны другие животные на их клетке или рядом: они живут тем, что остаётся от других."
+  },
+  {
+   "k": "A hunter only eats what its prey list names: open its card in the Encyclopedia to see the whole food web.",
+   "v": "Хищник ест только то, что указано в его списке добычи: откройте его карточку в энциклопедии, чтобы увидеть всю пищевую сеть."
+  },
+  {
+   "k": "Parasites need a host on their tile or next to it, or they go hungry.",
+   "v": "Паразитам нужен хозяин на их клетке или рядом, иначе они голодают."
+  },
+  {
+   "k": "Groups with no food within reach come up first when the turn begins, so you can move them to food.",
+   "v": "Группы без пищи в пределах досягаемости в начале хода идут первыми, чтобы вы могли отвести их к еде."
+  },
+  {
+   "k": "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
+   "v": "Неподходящая местность отнимает у животного ОЗ при входе и в начале каждого хода, пока оно там остаётся."
+  },
+  {
+   "k": "Ice, desert and tundra are the harshest ground for animals that don't live there.",
+   "v": "Лёд, пустыня и тундра — самая суровая местность для животных, которые там не живут."
+  },
+  {
+   "k": "Freshwater animals suffer in the sea, and sea animals in fresh water.",
+   "v": "Пресноводные животные страдают в море, а морские — в пресной воде."
+  },
+  {
+   "k": "Fliers up in the sky pass over any ground without harm.",
+   "v": "Летающие животные в небе пролетают над любой местностью без вреда."
+  },
+  {
+   "k": "Mountains are out of reach for all but mountain animals; walkers can't enter water, and swimmers can't go on land.",
+   "v": "Горы недоступны никому, кроме горных животных; ходячие не могут войти в воду, а плавающие — выйти на сушу."
+  },
+  {
+   "k": "Each tile has niches, and a niche holds one group: herbivores, carnivores, scavengers and microbes can share a land tile.",
+   "v": "На каждой клетке есть ниши, и в нише помещается одна группа: растительноядные, плотоядные, падальщики и микробы могут делить одну клетку суши."
+  },
+  {
+   "k": "In the sea, plankton, filter feeders, predators and seabed animals each have their own niche on a tile.",
+   "v": "В море у планктона, фильтраторов, хищников и обитателей морского дна на клетке есть своя ниша."
+  },
+  {
+   "k": "From the Cretaceous, where flowering plants grow, land tiles gain a niche for pollinators.",
+   "v": "С мелового периода там, где растут цветковые растения, у клеток суши появляется ниша для опылителей."
+  },
+  {
+   "k": "From the Jurassic, where large seaweeds grow, sea tiles gain a niche for grazers.",
+   "v": "С юрского периода там, где растут крупные водоросли, у морских клеток появляется ниша для альгофагов."
+  },
+  {
+   "k": "Mountain summits have a niche of their own in the sky layer.",
+   "v": "У горных вершин есть собственная ниша в слое неба."
+  },
+  {
+   "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
+   "v": "Каждая клетка движения стоит одно действие. Для атаки нужно, чтобы у вас осталось действие, когда вы подойдёте к противнику."
+  },
+  {
+   "k": "A group attacks at most once a turn, and attacking uses up the rest of its actions.",
+   "v": "Группа атакует не более одного раза за ход, и атака расходует все оставшиеся у неё действия."
+  },
+  {
+   "k": "Point at a tile beyond this turn's reach to give a longer order: the group carries on along the way at the start of each turn.",
+   "v": "Наведите на клетку за пределами досягаемости этого хода, чтобы отдать дальний приказ: группа будет продолжать путь в начале каждого хода."
+  },
+  {
+   "k": "A gold marker on a long path shows where each turn's move will end.",
+   "v": "Золотая отметка на длинном пути показывает, где закончится перемещение каждого хода."
+  },
+  {
+   "k": "A group under a long order doesn't come up for orders; give it a new order to change its course.",
+   "v": "Группа с дальним приказом не запрашивает приказов; отдайте ей новый приказ, чтобы изменить курс."
+  },
+  {
+   "k": "Sessile and drifting life acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more.",
+   "v": "Прикреплённые и дрейфующие организмы действуют раз за ход, ходячие и плавающие — дважды, парящие летуны — трижды; быстрые животные получают ещё одно действие."
+  },
+  {
+   "k": "Damage grows with the attacker's attack over the defender's defense, and with the attacker's size over the defender's.",
+   "v": "Урон растёт с отношением атаки нападающего к защите обороняющегося и размера нападающего к размеру обороняющегося."
+  },
+  {
+   "k": "A defender that survives strikes back, by its own defense over your attack and its size over yours.",
+   "v": "Выживший защитник наносит ответный удар — в зависимости от отношения его защиты к вашей атаке и его размера к вашему."
+  },
+  {
+   "k": "The biggest group on a tile defends first; the next only once it is wiped out.",
+   "v": "Первой на клетке обороняется самая крупная группа; следующая — только когда та уничтожена."
+  },
+  {
+   "k": "Wiping out a foreign group earns EP, more for a stronger one.",
+   "v": "Уничтожение чужой группы приносит EP — тем больше, чем она сильнее."
+  },
+  {
+   "k": "A group at 0 HP is wiped out.",
+   "v": "Группа с 0 ОЗ уничтожается."
+  },
+  {
+   "k": "Species of later periods are stronger: attack, defense and HP grow by a fifth for each period after the Ediacaran.",
+   "v": "Виды поздних периодов сильнее: атака, защита и ОЗ растут на пятую часть за каждый период после эдиакария."
+  },
+  {
+   "k": "An evolved species is always at least a tenth stronger than the one it evolved from, so evolving never weakens you.",
+   "v": "Эволюционировавший вид всегда хотя бы на десятую часть сильнее предка, так что эволюция никогда вас не ослабит."
+  },
+  {
+   "k": "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
+   "v": "Яд отравляет того, кого поражает: жертва теряет пятую часть ОЗ каждый ход в течение двух ходов."
+  },
+  {
+   "k": "A poisoned group loses HP each turn instead of healing.",
+   "v": "Отравленная группа каждый ход теряет ОЗ вместо лечения."
+  },
+  {
+   "k": "A stunned or held group loses its actions for the next turn.",
+   "v": "Оглушённая или удерживаемая группа теряет действия на следующий ход."
+  },
+  {
+   "k": "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
+   "v": "Колючие животные ранят нападающих, и их нельзя проглотить целиком."
+  },
+  {
+   "k": "A crushing bite gets through shells and rolled-up armour, and swallows even spiny prey.",
+   "v": "Дробящий укус пробивает раковины и свёрнутую в клубок броню и позволяет проглотить даже колючую добычу."
+  },
+  {
+   "k": "Pack hunters hit harder with a friend next to their target.",
+   "v": "Стайные охотники бьют сильнее, если рядом с целью есть союзник."
+  },
+  {
+   "k": "Herds and schools take less damage with a friend next to them.",
+   "v": "Стада и косяки получают меньше урона, если рядом есть союзник."
+  },
+  {
+   "k": "An ambusher that hasn't moved this turn strikes without a counterattack, unless the target is vigilant.",
+   "v": "Животное из засады, не двигавшееся в этом ходу, бьёт без контратаки, если только цель не бдительна."
+  },
+  {
+   "k": "A charger hits harder after it has moved that turn.",
+   "v": "Животное с тараном бьёт сильнее, если в этом ходу уже двигалось."
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast.",
+   "v": "Животные, способные к регенерации, лечатся вдвое быстрее."
+  },
+  {
+   "k": "An animal that can shed a limb survives one killing blow with 1 HP.",
+   "v": "Животное, способное отбросить конечность, переживает один смертельный удар с 1 ОЗ."
+  },
+  {
+   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
+   "v": "Эхолокация и электрорецепция позволяют видеть на клетку дальше и находить замаскированных животных; электрорецепция находит и роющих."
+  },
+  {
+   "k": "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
+   "v": "Маскировка, нора и панцирь, в котором можно укрыться, — всё это уменьшает получаемый урон."
+  },
+  {
+   "k": "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",
+   "v": "Спячка и ворвань помогают животному пережить голод: без пищи оно теряет меньше ОЗ или не теряет вовсе."
+  },
+  {
+   "k": "Prolific breeders can reproduce every two turns.",
+   "v": "Плодовитые животные могут размножаться раз в два хода."
+  },
+  {
+   "k": "Swarms and blood feeders can attack animals of any bigger size.",
+   "v": "Рои и кровососы могут нападать на животных любого большего размера."
+  },
+  {
+   "k": "Special actions can't kill: they leave a foe at 1 HP at least. Only a normal attack finishes it off.",
+   "v": "Особые действия не убивают: у противника остаётся хотя бы 1 ОЗ. Добить его может только обычная атака."
+  },
+  {
+   "k": "Wild animals and computer players use special actions too, when the moment suits them.",
+   "v": "Дикие животные и компьютерные игроки тоже используют особые действия, когда это им выгодно."
+  },
+  {
+   "k": "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
+   "v": "Функции и поведение не покупаются: вид получает каждое, делая то, для чего оно нужно, — например, жабры за время в воде или броню за пережитые атаки."
+  },
+  {
+   "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
+   "v": "Наведите на функцию или поведение, чтобы увидеть его задание и прогресс вашего вида."
+  },
+  {
+   "k": "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
+   "v": "Задание, которое вид выполнить не может, например время на суше для морского существа, заменяется более лёгким."
+  },
+  {
+   "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
+   "v": "Только что появившийся вид начинает задания с нуля, но сохраняет все унаследованные функции и поведение."
+  },
+  {
+   "k": "Each Function and Behavior helps your groups of that species: healing, less damage, cheaper breeding, cheaper evolving, more EP and more.",
+   "v": "Каждая функция и поведение помогают вашим группам этого вида: лечение, меньше урона, дешевле размножение, дешевле эволюция, больше EP и многое другое."
+  },
+  {
+   "k": "Wild animals fight with their species' base numbers: Functions and Behaviors are only for players' animals.",
+   "v": "Дикие животные сражаются с базовыми показателями своего вида: функции и поведение есть только у животных игроков."
+  },
+  {
+   "k": "Some abilities need a Function or Behavior before your groups can use them; wild animals always have theirs.",
+   "v": "Некоторые способности ваши группы могут использовать только после получения функции или поведения; у диких животных они есть всегда."
+  },
+  {
+   "k": "Each species has its own Functions and Behaviors trees, but Evolution Points are shared by all your species.",
+   "v": "У каждого вида свои деревья функций и поведения, но очки эволюции общие для всех ваших видов."
+  },
+  {
+   "k": "To evolve, a group must stand on or next to a tile the new species can live on, and the new species' period must have begun.",
+   "v": "Чтобы эволюционировать, группа должна стоять на клетке, где может жить новый вид, или рядом с ней, а период нового вида должен уже начаться."
+  },
+  {
+   "k": "Evolving changes only that one group, for good; your other groups of the species stay as they are.",
+   "v": "Эволюция навсегда меняет только эту группу; остальные ваши группы этого вида остаются прежними."
+  },
+  {
+   "k": "Once one of your groups has evolved into a species, your other groups of its ancestor can't take the same step, but they can evolve into others.",
+   "v": "Когда одна из ваших групп эволюционировала в вид, остальные ваши группы предка не могут сделать тот же шаг, но могут эволюционировать в другие."
+  },
+  {
+   "k": "What one player evolves never stops another from evolving the same species.",
+   "v": "Эволюция у одного игрока никогда не мешает другому получить тот же вид."
+  },
+  {
+   "k": "The young and a group that has just evolved can't act until the next turn.",
+   "v": "Потомство и только что эволюционировавшая группа не могут действовать до следующего хода."
+  },
+  {
+   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
+   "v": "Эволюция стоит EP, и цены растут от периода к периоду; размножение стоит одинаково в любом периоде и зависит от силы животного."
+  },
+  {
+   "k": "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
+   "v": "Энциклопедия в меню паузы и в эволюционном древе содержит все виды игры с их периодом, питанием, размером, местами обитания и пищевой сетью."
+  },
+  {
+   "k": "Each habitat center earns EP every turn, and holds its tile and the six around it.",
+   "v": "Каждый центр обитания приносит EP каждый ход и удерживает свою клетку и шесть соседних."
+  },
+  {
+   "k": "Found center settles a group down into a new habitat center: the group is gone, and the center earns EP every turn.",
+   "v": "«Основать центр» превращает группу в новый центр обитания: группа исчезает, а центр приносит EP каждый ход."
+  },
+  {
+   "k": "A new habitat center must be more than three tiles from every other one, anyone's.",
+   "v": "Новый центр обитания должен находиться дальше трёх клеток от любого другого, чей бы он ни был."
+  },
+  {
+   "k": "Your last animal can't settle down into a habitat center.",
+   "v": "Ваше последнее животное не может осесть в центре обитания."
+  },
+  {
+   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
+   "v": "Животное соперника, вошедшее в ваш центр обитания, уничтожает его. Охраняйте их."
+  },
+  {
+   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
+   "v": "Каждая ваша группа занимает свою клетку и шесть соседних, если их не удерживает другой игрок или дикая группа."
+  },
+  {
+   "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
+   "v": "Территория следует за вашими животными: клетки, которые никто из них больше не удерживает, снова становятся ничьими."
+  },
+  {
+   "k": "Cull removes a group for good and gives back the EP reproducing it would cost.",
+   "v": "«Устранить» навсегда убирает группу и возвращает столько EP, сколько стоило бы её размножение."
+  },
+  {
+   "k": "Discoveries only come from moving: what is already in sight when a game begins brings nothing.",
+   "v": "Открытия приносит только движение: то, что видно уже в начале партии, ничего не даёт."
+  },
+  {
+   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action, or another birth at once.",
+   "v": "Открытие может принести EP, бесплатную функцию или поведение, лечение, новую группу, бесплатное потомство, дополнительное действие или немедленное новое рождение."
+  },
+  {
+   "k": "Meeting a wild animal for the first time brings a first-encounter card, and meeting a rival's animals and centers brings rewards too.",
+   "v": "Первая встреча с диким животным приносит карточку первой встречи, а встреча с животными и центрами соперника тоже даёт награды."
+  },
+  {
+   "k": "You see three tiles round each of your groups, counting its own, and all of your territory.",
+   "v": "Вы видите на три клетки вокруг каждой своей группы, считая её собственную, и всю свою территорию."
+  },
+  {
+   "k": "Tiles you have seen but can't see now are dimmed, and their animals are hidden.",
+   "v": "Клетки, которые вы видели, но сейчас не видите, затемнены, а животные на них скрыты."
+  },
+  {
+   "k": "Keen eyes, echolocation and electroreception let an animal see a tile further.",
+   "v": "Зоркие глаза, эхолокация и электрорецепция позволяют животному видеть на клетку дальше."
+  },
+  {
+   "k": "Now and then a natural event strikes: tornadoes, sandstorms, blizzards, floods, eruptions, tsunamis, earthquakes.",
+   "v": "Время от времени случаются стихийные бедствия: смерчи, песчаные бури, метели, наводнения, извержения, цунами, землетрясения."
+  },
+  {
+   "k": "A natural event takes half the HP of every group it hits, and up to three quarters from the layer it hits hardest.",
+   "v": "Стихийное бедствие отнимает половину ОЗ у каждой задетой группы и до трёх четвертей — в слое, по которому бьёт сильнее всего."
+  },
+  {
+   "k": "Storms hit fliers in the sky hardest, tsunamis what lives in the water, earthquakes what lives underground.",
+   "v": "Бури сильнее всего бьют по летающим в небе, цунами — по обитателям воды, землетрясения — по живущим под землёй."
+  },
+  {
+   "k": "Each of your groups that lives through a natural event earns EP: hard times drive evolution.",
+   "v": "Каждая ваша группа, пережившая стихийное бедствие, получает EP: трудные времена двигают эволюцию."
+  },
+  {
+   "k": "Each period lasts a number of turns, and the date moves on smoothly through it.",
+   "v": "Каждый период длится определённое число ходов, и дата плавно движется в его пределах."
+  },
+  {
+   "k": "When a new period begins, the map, the climate and the wild animals change; your animals and territory carry on.",
+   "v": "С началом нового периода меняются карта, климат и дикие животные; ваши животные и территория сохраняются."
+  },
+  {
+   "k": "When the climate moves the sea, the ice or the deserts, a notice tells you which of your animals had to move.",
+   "v": "Когда климат сдвигает море, льды или пустыни, уведомление сообщает, каким из ваших животных пришлось переселиться."
+  },
+  {
+   "k": "The Geologic Time panel opens when a new period begins: see what is coming next.",
+   "v": "Когда начинается новый период, открывается панель «Геологическое время»: посмотрите, что ждёт впереди."
+  },
+  {
+   "k": "Wild animals don't evolve, and each species reproduces only up to a few groups.",
+   "v": "Дикие животные не эволюционируют, и каждый вид размножается лишь до нескольких групп."
+  },
+  {
+   "k": "New wild animals are close relatives of your own species, cousins that will compete with you for food and space.",
+   "v": "Дикие животные рождаются близкими родственниками ваших видов: это родня, которая будет соперничать с вами за пищу и место."
+  },
+  {
+   "k": "In the Ediacaran and Cambrian, new wild animals appear only on the sea floor.",
+   "v": "В эдиакарии и кембрии новые дикие животные появляются только на морском дне."
+  },
+  {
+   "k": "Computer players play by your rules, each in its own style: some attack, some spread, some evolve fast, some play safe.",
+   "v": "Компьютерные игроки играют по тем же правилам, что и вы, каждый в своём стиле: одни нападают, другие расселяются, третьи быстро эволюционируют, четвёртые действуют осторожно."
+  },
+  {
+   "k": "A rival player's animal on one of your bioworks takes it over, and a hunter of its builders can wreck a reef, a nest or a web.",
+   "v": "Животное соперника на вашей биопостройке захватывает её, а охотник на её строителей может разрушить риф, гнездо или паутину."
+  },
+  {
+   "k": "Bioworks of the same kind side by side help each other: reefs grow into barrier reefs.",
+   "v": "Биопостройки одного типа, стоящие рядом, помогают друг другу: рифы разрастаются в барьерные рифы."
+  },
+  {
+   "k": "A spider web stops other animals entering its tile for the turn.",
+   "v": "Паутина не даёт другим животным войти на её клетку в этом ходу."
+  },
+  {
+   "k": "Any diet a biowork feeds finds food on its tile and next to it, for anyone's animals.",
+   "v": "Любой рацион, который кормит биопостройка, находит пищу на её клетке и рядом — для животных любого игрока."
+  },
+  {
+   "k": "Bioworks die off when the climate leaves their range: corals bleach in seas too hot.",
+   "v": "Биопостройки погибают, когда климат выходит за пределы их диапазона: кораллы обесцвечиваются в слишком тёплых морях."
+  },
+  {
+   "k": "Wild animals build too: a wild biowork draws wild animals, and any of yours on it claims it.",
+   "v": "Дикие животные тоже строят: дикая биопостройка привлекает диких животных, а любое ваше животное на ней присваивает её."
+  },
+  {
+   "k": "Your realm's abilities work where your animals stand: in the cold, by rivers, on coasts, in your territory and more.",
+   "v": "Способности вашего царства действуют там, где стоят ваши животные: в холоде, у рек, на побережьях, на вашей территории и не только."
+  },
+  {
+   "k": "Each realm has iconic animals; look for them on the realm cards when you choose your realm.",
+   "v": "У каждого царства есть знаковые животные; ищите их на карточках царств при выборе своего."
+  },
+  {
+   "k": "Every game starts with three animals; in the Ediacaran they are the three founding protists.",
+   "v": "Каждая партия начинается с трёх животных; в эдиакарии это три простейших-основателя."
+  },
+  {
+   "k": "Starting in a later period offers the animals nearest the root of the tree for that period.",
+   "v": "При старте в более позднем периоде предлагаются животные, ближайшие к корню древа для этого периода."
+  },
+  {
+   "k": "Starters that feed themselves off their habitat, like grazers and filter feeders, are easier than hunters, which need prey nearby.",
+   "v": "Стартовые животные, которые кормятся в своей среде обитания, например альгофаги и фильтраторы, проще хищников, которым нужна добыча поблизости."
+  },
+  {
+   "k": "Drag the map with any mouse button, or pan with WASD, the arrow keys or the screen edges; the scroll wheel zooms.",
+   "v": "Перетаскивайте карту любой кнопкой мыши или прокручивайте её клавишами WASD, стрелками или краями экрана; колесо мыши меняет масштаб."
+  },
+  {
+   "k": "Space brings the camera back to the selected animal.",
+   "v": "Пробел возвращает камеру к выбранному животному."
+  },
+  {
+   "k": "The map wraps east to west: keep going and you come round again.",
+   "v": "Карта замкнута с востока на запад: двигайтесь дальше — и вернётесь с другой стороны."
+  },
+  {
+   "k": "Click or drag on the minimap to move the camera there.",
+   "v": "Нажмите на мини-карту или проведите по ней, чтобы переместить туда камеру."
+  },
+  {
+   "k": "Press Escape for the pause menu, where you can save, load and change settings.",
+   "v": "Нажмите Esc, чтобы открыть меню паузы, где можно сохраниться, загрузиться и изменить настройки."
+  },
+  {
+   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
+   "v": "Первая вкладка эволюционного древа показывает всё древо: масштабируйте колесом с зажатым Ctrl или Cmd и щёлкните по виду, чтобы открыть его ветвь."
+  },
+  {
+   "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
+   "v": "Первый вид каждой крупной группы — ключевой: его можно вернуть кнопкой «Возвращение», даже если у вас его никогда не было."
+  },
+  {
+   "k": "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
+   "v": "Ваши животные в одном из ваших центров обитания всегда сыты и не страдают от неподходящей местности, но водным всё равно нужна вода, а наземным — суша."
+  },
+  {
+   "k": "Write the history of life.",
+   "v": "Напишите историю жизни."
   }
  ]
 }

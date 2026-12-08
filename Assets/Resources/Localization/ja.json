@@ -26213,10 +26213,6 @@
    "v": "異なる陣営の動物は同じマスにいられない。同じくらいの大きさの敵からマスを奪うには、戦うしかない。"
   },
   {
-   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
-   "v": "繁殖には行動1回、EP、そして隣に適した空きマスが必要。灰色のボタンにカーソルを合わせると、何が足りないかわかる。"
-  },
-  {
    "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
    "v": "進化系統樹の各ステップには必要な機能と行動が書かれている。それを揃えてから、新しい種が住める場所で進化しよう。"
   },
@@ -26229,10 +26225,6 @@
    "v": "野生動物は攻撃してきた相手に反撃し、捕食者は獲物を狙い、強い野生動物はあなたの弱い動物を追い払うこともある。"
   },
   {
-   "k": "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
-   "v": "捕食者は獲物を丸呑みし、獲物の残りHP分回復する。ただしトゲや殻、墨があれば防がれる。"
-  },
-  {
    "k": "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
    "v": "気候は変わり続ける。海面上昇や砂漠・氷床の拡大で、あなたの動物が別のマスへ移らざるを得ないこともある。"
   },
@@ -26243,10 +26235,6 @@
   {
    "k": "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
    "v": "Enterで次の指示待ちの動物へ、いなければターン終了。Shift+Enterですぐにターン終了。Tabで同じマスの次の動物を選ぶ。"
-  },
-  {
-   "k": "A species you have lost every group of can be revived from the Evolution Tree for EP.",
-   "v": "すべての群れを失った種は、進化系統樹からEPを払って復活できる。"
   },
   {
    "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
@@ -26271,10 +26259,6 @@
   {
    "k": "A {0} took the tile of your {1}: they are no longer yours",
    "v": "{0}があなたの{1}のマスを占めた：もうあなたのものではない"
-  },
-  {
-   "k": "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
-   "v": "大きさが10倍以上違う動物同士は戦えない。大きい方が小さい方のマスに入ると、そのマスを占め、そこの小さな動物はその陣営に加わる。"
   },
   {
    "k": "Cancel",
@@ -33111,6 +33095,482 @@
   {
    "k": "(left behind: {0})",
    "v": "（失われた形質：{0}）"
+  },
+  {
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it rests three turns. Point at a greyed-out button to see what is missing.",
+   "v": "繁殖には行動1回、EP、そして隣に適した空きマスが必要で、その後3ターンは繁殖できない。灰色のボタンにカーソルを合わせると、何が足りないかわかる。"
+  },
+  {
+   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
+   "v": "捕食者は獲物を大きさにかかわらず丸呑みし、獲物の残りHP分回復する。ただしトゲや殻、体を丸めることで防がれる。"
+  },
+  {
+   "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",
+   "v": "すべての群れを失った種は、進化系統樹の「再現」でEPを払い、自分の生息地の中心のひとつに呼び戻せる。"
+  },
+  {
+   "k": "Animals more than ten times apart in size can't fight, unless one is the other's prey. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+   "v": "大きさが10倍以上違う動物同士は、一方が他方の獲物でない限り戦えない。大きい方が小さい方のマスに入ると、そのマスを占め、そこの小さな動物はその陣営に加わる。"
+  },
+  {
+   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, and the tile it left goes dark until the end of the next turn.",
+   "v": "墨を吐く動物は攻撃されると隣の空きマスへ逃げ、元いたマスは次のターンの終わりまで暗闇に包まれる。"
+  },
+  {
+   "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them.",
+   "v": "寄生者は宿主を食べない。宿主のHPの一部を奪い、宿主は反撃できない。"
+  },
+  {
+   "k": "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
+   "v": "ユニットパネルの金縁のボタンはその動物ならではのアクションで、それぞれクールダウンがある。カーソルを合わせると効果がわかる。"
+  },
+  {
+   "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
+   "v": "一部の動物は「築く」ことができる。礁、塚、巣、網、池は持ち主にEPと領土をもたらし、その上の動物を守る。"
+  },
+  {
+   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
+   "v": "飛ぶ動物、穴を掘る動物、空気呼吸の動物は一度にひとつの層にいる。「上昇」と「下降」で切り替える。"
+  },
+  {
+   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
+   "v": "群れは待機中、毎ターンHPの10分の1を回復し、自分の生息地の中心の上ではその2倍の速さで回復する。"
+  },
+  {
+   "k": "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
+   "v": "自分のマスにも隣のマスにも食物がない群れは、回復する代わりに毎ターンHPの4分の1を失い、餓死することもある。"
+  },
+  {
+   "k": "Grazers and other plant eaters find food where their habitat grows; hunters need their prey on the tile or next to it.",
+   "v": "藻食動物などの植物食の動物は、生息地の植物が育つ場所で食物を見つける。捕食者は、自分のマスか隣のマスに獲物がいる必要がある。"
+  },
+  {
+   "k": "Omnivores get by on either plants of their habitat or their listed prey, so they go hungry less often than pure hunters.",
+   "v": "雑食動物は生息地の植物でもリストにある獲物でも生きていけるので、純粋な捕食者より飢えにくい。"
+  },
+  {
+   "k": "Scavengers need other animals on their tile or next to it: they live off what the others leave.",
+   "v": "腐肉食動物は、自分のマスか隣のマスにほかの動物がいる必要がある。ほかの動物が残したものを糧に生きている。"
+  },
+  {
+   "k": "A hunter only eats what its prey list names: open its card in the Encyclopedia to see the whole food web.",
+   "v": "捕食者は獲物リストに載っているものしか食べない。図鑑でそのカードを開くと、食物網の全体が見られる。"
+  },
+  {
+   "k": "Parasites need a host on their tile or next to it, or they go hungry.",
+   "v": "寄生者は自分のマスか隣のマスに宿主がいないと飢える。"
+  },
+  {
+   "k": "Groups with no food within reach come up first when the turn begins, so you can move them to food.",
+   "v": "届く範囲に食物がない群れはターン開始時に最初に順番が回ってくるので、食物のある場所へ移動させられる。"
+  },
+  {
+   "k": "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
+   "v": "適していない地形に入ると、動物は入ったときと、そこにとどまる間の毎ターン開始時にHPを失う。"
+  },
+  {
+   "k": "Ice, desert and tundra are the harshest ground for animals that don't live there.",
+   "v": "氷、砂漠、ツンドラは、そこに住んでいない動物にとって最も過酷な地形となる。"
+  },
+  {
+   "k": "Freshwater animals suffer in the sea, and sea animals in fresh water.",
+   "v": "淡水の動物は海で、海の動物は淡水で苦しむ。"
+  },
+  {
+   "k": "Fliers up in the sky pass over any ground without harm.",
+   "v": "空を飛ぶ動物は、どんな地形の上でも害を受けずに通過できる。"
+  },
+  {
+   "k": "Mountains are out of reach for all but mountain animals; walkers can't enter water, and swimmers can't go on land.",
+   "v": "山地には山地の動物しか入れない。歩く動物は水に入れず、泳ぐ動物は陸に上がれない。"
+  },
+  {
+   "k": "Each tile has niches, and a niche holds one group: herbivores, carnivores, scavengers and microbes can share a land tile.",
+   "v": "各マスにはいくつかのニッチがあり、1つのニッチには1つの群れが入る。植食動物、肉食動物、腐肉食動物、微生物は同じ陸のマスに共存できる。"
+  },
+  {
+   "k": "In the sea, plankton, filter feeders, predators and seabed animals each have their own niche on a tile.",
+   "v": "海では、プランクトン、濾過摂食者、捕食者、海底の動物が、マスの中でそれぞれ独自のニッチをもつ。"
+  },
+  {
+   "k": "From the Cretaceous, where flowering plants grow, land tiles gain a niche for pollinators.",
+   "v": "白亜紀からは、花を咲かせる植物が育つ陸のマスに送粉者のニッチが加わる。"
+  },
+  {
+   "k": "From the Jurassic, where large seaweeds grow, sea tiles gain a niche for grazers.",
+   "v": "ジュラ紀からは、大型の海藻が育つ海のマスに藻食動物のニッチが加わる。"
+  },
+  {
+   "k": "Mountain summits have a niche of their own in the sky layer.",
+   "v": "山頂には、空の層に独自のニッチがある。"
+  },
+  {
+   "k": "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
+   "v": "1マス移動するごとに行動を1回使う。攻撃するには、敵の隣に着いたときに行動が1回残っている必要がある。"
+  },
+  {
+   "k": "A group attacks at most once a turn, and attacking uses up the rest of its actions.",
+   "v": "群れが攻撃できるのは1ターンに1回までで、攻撃すると残りの行動をすべて使い切る。"
+  },
+  {
+   "k": "Point at a tile beyond this turn's reach to give a longer order: the group carries on along the way at the start of each turn.",
+   "v": "このターンに届かないマスを指定すると、長距離の命令になる。群れは毎ターンの開始時にその道のりを進み続ける。"
+  },
+  {
+   "k": "A gold marker on a long path shows where each turn's move will end.",
+   "v": "長い経路上の金色のマーカーは、各ターンの移動の終点を示す。"
+  },
+  {
+   "k": "A group under a long order doesn't come up for orders; give it a new order to change its course.",
+   "v": "長距離の命令を実行中の群れには、指示の順番が回ってこない。進路を変えるには新しい命令を出す。"
+  },
+  {
+   "k": "Sessile and drifting life acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more.",
+   "v": "固着生物や漂流生物は1ターンに1回、歩く動物と泳ぐ動物は2回、空を舞う飛翔動物は3回行動する。足の速い動物はさらに1回多い。"
+  },
+  {
+   "k": "Damage grows with the attacker's attack over the defender's defense, and with the attacker's size over the defender's.",
+   "v": "ダメージは、攻撃側の攻撃が防御側の防御を上回るほど、また攻撃側の体が防御側より大きいほど大きくなる。"
+  },
+  {
+   "k": "A defender that survives strikes back, by its own defense over your attack and its size over yours.",
+   "v": "生き残った防御側は反撃する。その強さは、相手の防御とこちらの攻撃の比、そして相手とこちらの大きさの比で決まる。"
+  },
+  {
+   "k": "The biggest group on a tile defends first; the next only once it is wiped out.",
+   "v": "マスで最も大きい群れが最初に防御し、次の群れはそれが全滅して初めて防御する。"
+  },
+  {
+   "k": "Wiping out a foreign group earns EP, more for a stronger one.",
+   "v": "他陣営の群れを全滅させるとEPを得られ、強い相手ほど多くもらえる。"
+  },
+  {
+   "k": "A group at 0 HP is wiped out.",
+   "v": "HPが0になった群れは全滅する。"
+  },
+  {
+   "k": "Species of later periods are stronger: attack, defense and HP grow by a fifth for each period after the Ediacaran.",
+   "v": "後の時代の種ほど強い。エディアカラ紀より後の時代ごとに、攻撃・防御・HPが5分の1ずつ増える。"
+  },
+  {
+   "k": "An evolved species is always at least a tenth stronger than the one it evolved from, so evolving never weakens you.",
+   "v": "進化した種は進化元の種より常に少なくとも10分の1強いので、進化して弱くなることはない。"
+  },
+  {
+   "k": "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
+   "v": "毒は命中した相手を毒状態にする。相手は2ターンの間、毎ターンHPの5分の1を失う。"
+  },
+  {
+   "k": "A poisoned group loses HP each turn instead of healing.",
+   "v": "毒状態の群れは、回復する代わりに毎ターンHPを失う。"
+  },
+  {
+   "k": "A stunned or held group loses its actions for the next turn.",
+   "v": "気絶または拘束された群れは、次のターンの行動を失う。"
+  },
+  {
+   "k": "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
+   "v": "とげのある動物は攻撃してきた相手を傷つけ、丸呑みにもされない。"
+  },
+  {
+   "k": "A crushing bite gets through shells and rolled-up armour, and swallows even spiny prey.",
+   "v": "噛み砕きは殻や丸まった鎧を貫き、とげのある獲物さえ飲み込む。"
+  },
+  {
+   "k": "Pack hunters hit harder with a friend next to their target.",
+   "v": "群れ狩りをする動物は、標的の隣に仲間がいると、より強く攻撃する。"
+  },
+  {
+   "k": "Herds and schools take less damage with a friend next to them.",
+   "v": "群れや魚群をつくる動物は、隣に仲間がいると受けるダメージが減る。"
+  },
+  {
+   "k": "An ambusher that hasn't moved this turn strikes without a counterattack, unless the target is vigilant.",
+   "v": "このターンに移動していない待ち伏せの動物は、反撃を受けずに攻撃できる。ただし標的が警戒していれば別。"
+  },
+  {
+   "k": "A charger hits harder after it has moved that turn.",
+   "v": "突進する動物は、そのターンに移動した後のほうが強く攻撃する。"
+  },
+  {
+   "k": "Animals that can regenerate heal twice as fast.",
+   "v": "再生できる動物は2倍の速さで回復する。"
+  },
+  {
+   "k": "An animal that can shed a limb survives one killing blow with 1 HP.",
+   "v": "自切できる動物は、とどめの一撃を一度だけHP1で耐え抜く。"
+  },
+  {
+   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
+   "v": "反響定位と電気受容は1マス遠くまで見通し、カモフラージュした動物を見つける。電気受容は穴に潜った動物も見つける。"
+  },
+  {
+   "k": "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
+   "v": "カモフラージュ、穴掘り、殻に籠ることは、いずれも受けるダメージを減らす。"
+  },
+  {
+   "k": "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",
+   "v": "休眠と脂皮は飢えをしのぐ助けになる。食物がないときに失うHPが減るか、まったく失わなくなる。"
+  },
+  {
+   "k": "Prolific breeders can reproduce every two turns.",
+   "v": "多産の動物は2ターンごとに繁殖できる。"
+  },
+  {
+   "k": "Swarms and blood feeders can attack animals of any bigger size.",
+   "v": "大群や吸血の動物は、自分より大きいどのサイズの動物でも攻撃できる。"
+  },
+  {
+   "k": "Special actions can't kill: they leave a foe at 1 HP at least. Only a normal attack finishes it off.",
+   "v": "特殊行動では倒せず、敵のHPは少なくとも1残る。とどめを刺せるのは通常攻撃だけ。"
+  },
+  {
+   "k": "Wild animals and computer players use special actions too, when the moment suits them.",
+   "v": "野生動物やコンピュータープレイヤーも、好機と見れば特殊行動を使う。"
+  },
+  {
+   "k": "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
+   "v": "機能と行動は買うものではない。種はそれぞれの役目にかなうことをして獲得する。たとえば水中で過ごしてえらを、攻撃を生き延びて鎧を得る。"
+  },
+  {
+   "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
+   "v": "機能や行動にカーソルを合わせると、その課題と、あなたの種の達成度がわかる。"
+  },
+  {
+   "k": "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
+   "v": "海の生き物にとっての陸で過ごす時間のように、種にできない課題は、より簡単な課題に置き換わる。"
+  },
+  {
+   "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
+   "v": "新しく進化した種は課題を一から始めるが、受け継いだ機能と行動はすべて保持する。"
+  },
+  {
+   "k": "Each Function and Behavior helps your groups of that species: healing, less damage, cheaper breeding, cheaper evolving, more EP and more.",
+   "v": "各機能と行動は、その種のあなたの群れを助ける。回復、被ダメージの軽減、繁殖や進化のコスト低下、EPの増加などをもたらす。"
+  },
+  {
+   "k": "Wild animals fight with their species' base numbers: Functions and Behaviors are only for players' animals.",
+   "v": "野生動物は種の基本値で戦う。機能と行動が働くのはプレイヤーの動物に限られる。"
+  },
+  {
+   "k": "Some abilities need a Function or Behavior before your groups can use them; wild animals always have theirs.",
+   "v": "一部の能力は、機能か行動を得るまであなたの群れでは使えない。野生動物は常に自分の能力をもっている。"
+  },
+  {
+   "k": "Each species has its own Functions and Behaviors trees, but Evolution Points are shared by all your species.",
+   "v": "種ごとに機能と行動のツリーがあるが、進化ポイント（EP）はあなたのすべての種で共有される。"
+  },
+  {
+   "k": "To evolve, a group must stand on or next to a tile the new species can live on, and the new species' period must have begun.",
+   "v": "進化するには、群れが新しい種の住めるマスかその隣にいて、新しい種の時代が始まっている必要がある。"
+  },
+  {
+   "k": "Evolving changes only that one group, for good; your other groups of the species stay as they are.",
+   "v": "進化で変わるのはその1つの群れだけで、元には戻らない。同じ種のほかの群れはそのまま残る。"
+  },
+  {
+   "k": "Once one of your groups has evolved into a species, your other groups of its ancestor can't take the same step, but they can evolve into others.",
+   "v": "自分の群れのひとつがある種へ進化すると、同じ祖先種のほかの群れは同じ進化ができなくなるが、別の種へは進化できる。"
+  },
+  {
+   "k": "What one player evolves never stops another from evolving the same species.",
+   "v": "あるプレイヤーが進化させた種を、別のプレイヤーが同じように進化させることは妨げられない。"
+  },
+  {
+   "k": "The young and a group that has just evolved can't act until the next turn.",
+   "v": "子と、進化したばかりの群れは、次のターンまで行動できない。"
+  },
+  {
+   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
+   "v": "進化にはEPがかかり、その価格は時代とともに上がる。繁殖のコストはどの時代でも同じで、動物の強さによって決まる。"
+  },
+  {
+   "k": "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
+   "v": "ポーズメニューと進化系統樹から開ける図鑑には、ゲーム内のすべての種が、時代、食性、大きさ、生息地、食物網とともに載っている。"
+  },
+  {
+   "k": "Each habitat center earns EP every turn, and holds its tile and the six around it.",
+   "v": "生息地の中心は毎ターンEPを生み、そのマスと周囲6マスを押さえる。"
+  },
+  {
+   "k": "Found center settles a group down into a new habitat center: the group is gone, and the center earns EP every turn.",
+   "v": "「生息地センターを築く」は群れを定住させて新しい生息地の中心にする。群れは消え、中心は毎ターンEPを生む。"
+  },
+  {
+   "k": "A new habitat center must be more than three tiles from every other one, anyone's.",
+   "v": "新しい生息地の中心は、誰のものであれ、ほかのすべての中心から3マスより離れていなければならない。"
+  },
+  {
+   "k": "Your last animal can't settle down into a habitat center.",
+   "v": "最後の1体の動物は、定住して生息地の中心になることはできない。"
+  },
+  {
+   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
+   "v": "ライバルの動物があなたの生息地の中心に踏み込むと、その中心は破壊される。しっかり守ろう。"
+  },
+  {
+   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
+   "v": "群れはそれぞれ自分のマスと周囲6マスを領有する。ただし、ほかのプレイヤーや野生の群れが押さえているマスは除く。"
+  },
+  {
+   "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
+   "v": "領土は動物についてくる。どの動物もいなくなったマスは、誰のものでもない状態に戻る。"
+  },
+  {
+   "k": "Cull removes a group for good and gives back the EP reproducing it would cost.",
+   "v": "「淘汰」は群れを永久に取り除き、それを繁殖させるのにかかるEPを返す。"
+  },
+  {
+   "k": "Discoveries only come from moving: what is already in sight when a game begins brings nothing.",
+   "v": "発見は移動によってのみ得られる。ゲーム開始時にすでに見えているものからは何も得られない。"
+  },
+  {
+   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action, or another birth at once.",
+   "v": "発見では、EP、無料の機能か行動、回復、新しい群れ、無料で育つ子、追加の行動1回、すぐにもう一度の繁殖のいずれかが得られることがある。"
+  },
+  {
+   "k": "Meeting a wild animal for the first time brings a first-encounter card, and meeting a rival's animals and centers brings rewards too.",
+   "v": "野生動物に初めて出会うと初遭遇カードがもらえ、ライバルの動物や中心に出会ったときにも報酬がある。"
+  },
+  {
+   "k": "You see three tiles round each of your groups, counting its own, and all of your territory.",
+   "v": "各群れの周囲3マス（自分のマスを含む）と、自分の領土全体が見える。"
+  },
+  {
+   "k": "Tiles you have seen but can't see now are dimmed, and their animals are hidden.",
+   "v": "見たことはあるが今は見えないマスは暗く表示され、そこにいる動物は隠れる。"
+  },
+  {
+   "k": "Keen eyes, echolocation and electroreception let an animal see a tile further.",
+   "v": "鋭い眼、反響定位、電気受容があると、動物は1マス遠くまで見える。"
+  },
+  {
+   "k": "Now and then a natural event strikes: tornadoes, sandstorms, blizzards, floods, eruptions, tsunamis, earthquakes.",
+   "v": "ときどき自然災害が起こる。竜巻、砂嵐、猛吹雪、洪水、噴火、津波、地震などがある。"
+  },
+  {
+   "k": "A natural event takes half the HP of every group it hits, and up to three quarters from the layer it hits hardest.",
+   "v": "自然災害は巻き込んだすべての群れのHPを半分奪い、最も強く襲った層からは最大4分の3を奪う。"
+  },
+  {
+   "k": "Storms hit fliers in the sky hardest, tsunamis what lives in the water, earthquakes what lives underground.",
+   "v": "嵐は空を飛ぶ動物に、津波は水中の生き物に、地震は地下の生き物に最も大きな打撃を与える。"
+  },
+  {
+   "k": "Each of your groups that lives through a natural event earns EP: hard times drive evolution.",
+   "v": "自然災害を生き延びた群れはそれぞれEPを得る。苦難が進化を促す。"
+  },
+  {
+   "k": "Each period lasts a number of turns, and the date moves on smoothly through it.",
+   "v": "各時代は一定のターン数続き、その間、日付はなめらかに進んでいく。"
+  },
+  {
+   "k": "When a new period begins, the map, the climate and the wild animals change; your animals and territory carry on.",
+   "v": "新しい時代が始まると、マップ、気候、野生動物が変わる。あなたの動物と領土はそのまま引き継がれる。"
+  },
+  {
+   "k": "When the climate moves the sea, the ice or the deserts, a notice tells you which of your animals had to move.",
+   "v": "気候によって海、氷、砂漠が動くと、どの動物が移動を強いられたかが通知される。"
+  },
+  {
+   "k": "The Geologic Time panel opens when a new period begins: see what is coming next.",
+   "v": "新しい時代が始まると「地質時代」パネルが開く。次に何が来るのか確かめよう。"
+  },
+  {
+   "k": "Wild animals don't evolve, and each species reproduces only up to a few groups.",
+   "v": "野生動物は進化せず、各種が繁殖して増えるのは数個の群れまで。"
+  },
+  {
+   "k": "New wild animals are close relatives of your own species, cousins that will compete with you for food and space.",
+   "v": "野生動物はあなたの種の近縁として生まれる。食物と空間を巡ってあなたと競い合う、近い親戚たち。"
+  },
+  {
+   "k": "In the Ediacaran and Cambrian, new wild animals appear only on the sea floor.",
+   "v": "エディアカラ紀とカンブリア紀には、新しい野生動物は海底にしか現れない。"
+  },
+  {
+   "k": "Computer players play by your rules, each in its own style: some attack, some spread, some evolve fast, some play safe.",
+   "v": "コンピュータープレイヤーはあなたと同じルールで、それぞれ独自のスタイルで戦う。攻める者、広がる者、速く進化する者、手堅く進める者がいる。"
+  },
+  {
+   "k": "A rival player's animal on one of your bioworks takes it over, and a hunter of its builders can wreck a reef, a nest or a web.",
+   "v": "ライバルプレイヤーの動物があなたの生物建造物に乗るとそれを奪い、建造者を狩る捕食者は礁や巣や網を壊せる。"
+  },
+  {
+   "k": "Bioworks of the same kind side by side help each other: reefs grow into barrier reefs.",
+   "v": "同じ種類の生物建造物が隣り合うと互いに助け合う。礁は成長して堡礁になる。"
+  },
+  {
+   "k": "A spider web stops other animals entering its tile for the turn.",
+   "v": "クモの巣は、そのターンの間、ほかの動物がそのマスに入るのを防ぐ。"
+  },
+  {
+   "k": "Any diet a biowork feeds finds food on its tile and next to it, for anyone's animals.",
+   "v": "生物建造物が養う食性の動物は、誰の動物であっても、そのマスと隣のマスで食物を見つけられる。"
+  },
+  {
+   "k": "Bioworks die off when the climate leaves their range: corals bleach in seas too hot.",
+   "v": "気候が適応範囲を外れると、生物建造物は死滅する。海が熱すぎるとサンゴは白化する。"
+  },
+  {
+   "k": "Wild animals build too: a wild biowork draws wild animals, and any of yours on it claims it.",
+   "v": "野生動物も建造する。野生の生物建造物は野生動物を引き寄せ、あなたの動物がそこに乗ればそれを奪える。"
+  },
+  {
+   "k": "Your realm's abilities work where your animals stand: in the cold, by rivers, on coasts, in your territory and more.",
+   "v": "区系の能力は、寒冷地、川辺、海岸、自分の領土など、あなたの動物がいる場所に応じて働く。"
+  },
+  {
+   "k": "Each realm has iconic animals; look for them on the realm cards when you choose your realm.",
+   "v": "各区系には代表的な動物がいる。区系を選ぶとき、区系カードで確認しよう。"
+  },
+  {
+   "k": "Every game starts with three animals; in the Ediacaran they are the three founding protists.",
+   "v": "どのゲームも3体の動物で始まる。エディアカラ紀では、始祖となる3種の原生生物がそれにあたる。"
+  },
+  {
+   "k": "Starting in a later period offers the animals nearest the root of the tree for that period.",
+   "v": "後の時代から始めると、その時代の系統樹の根元に最も近い動物が選べる。"
+  },
+  {
+   "k": "Starters that feed themselves off their habitat, like grazers and filter feeders, are easier than hunters, which need prey nearby.",
+   "v": "藻食動物や濾過摂食者のように生息地から自分で食物を得る開始時の動物は、近くに獲物が必要な捕食者より扱いやすい。"
+  },
+  {
+   "k": "Drag the map with any mouse button, or pan with WASD, the arrow keys or the screen edges; the scroll wheel zooms.",
+   "v": "マップはどのマウスボタンでもドラッグでき、WASD、矢印キー、画面端でもスクロールできる。マウスホイールでズームする。"
+  },
+  {
+   "k": "Space brings the camera back to the selected animal.",
+   "v": "Spaceキーで、選択中の動物にカメラを戻す。"
+  },
+  {
+   "k": "The map wraps east to west: keep going and you come round again.",
+   "v": "マップは東西がつながっている。進み続けると一周して戻ってくる。"
+  },
+  {
+   "k": "Click or drag on the minimap to move the camera there.",
+   "v": "ミニマップをクリックまたはドラッグすると、カメラがそこへ移動する。"
+  },
+  {
+   "k": "Press Escape for the pause menu, where you can save, load and change settings.",
+   "v": "Escapeキーでポーズメニューを開き、セーブ、ロード、設定の変更ができる。"
+  },
+  {
+   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
+   "v": "進化系統樹の最初のタブには系統樹全体が表示される。Ctrl か Cmd を押しながらホイールでズームし、種をクリックするとその枝が開く。"
+  },
+  {
+   "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
+   "v": "各大グループの最初の種は鍵となる種で、一度も持ったことがなくても「再現」で呼び戻せる。"
+  },
+  {
+   "k": "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
+   "v": "自分の生息地の中心にいる動物は飢えず、合わない地形の害も受けない。ただし水生の動物は水、陸生の動物は陸が必要だ。"
+  },
+  {
+   "k": "Write the history of life.",
+   "v": "生命の歴史を、あなたが綴る"
   }
  ]
 }
