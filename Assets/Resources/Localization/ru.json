@@ -31695,6 +31695,174 @@
   {
    "k": "(left behind: {0})",
    "v": "(утрачено: {0})"
+  },
+  {
+   "k": "None of its kind near it is waiting to reproduce",
+   "v": "Рядом нет сородичей, ожидающих размножения"
+  },
+  {
+   "k": "No prey next to it",
+   "v": "Рядом нет добычи"
+  },
+  {
+   "k": "The {0} flashed in time with its kind: {1} can reproduce again",
+   "v": "{0} вспыхнул в такт с сородичами (снова могут размножаться: {1})"
+  },
+  {
+   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
+   "v": "{0} выпустил инсулин (вялые, пропускают следующий ход и не могут дать отпор: {1})"
+  },
+  {
+   "k": "The {0} charged up the shore at the {1}",
+   "v": "{0} выбросился на берег и атаковал: {1}"
+  },
+  {
+   "k": "The {0} smashed the {1}'s armour open",
+   "v": "{0} разбил броню: {1}"
+  },
+  {
+   "k": "The {0} smashed the {1}",
+   "v": "{0} нанёс сокрушительный удар: {1}"
+  },
+  {
+   "k": "The {0} raided: {1} fled before it",
+   "v": "{0} совершил набег (бежали: {1})"
+  },
+  {
+   "k": "The {0} raided: {1} fled or were overrun",
+   "v": "{0} совершил набег (бежали или смяты: {1})"
+  },
+  {
+   "k": "The {0} burst open and glued down {1}: the group is gone",
+   "v": "{0} лопнул и обрызгал клеем (приклеены: {1}): группы больше нет"
+  },
+  {
+   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
+   "v": "{0} выпустил липкие нити (запутались и пропускают следующий ход: {1})"
+  },
+  {
+   "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
+   "v": "{0} врезался задом наперёд: иглы застряли в ране ({1})"
+  },
+  {
+   "k": "Sluggish: can't fight back",
+   "v": "Вялость: не может дать отпор"
+  },
+  {
+   "k": "the {0} was too sluggish to fight back",
+   "v": "{0} слишком вял, чтобы дать отпор"
+  },
+  {
+   "k": "Synchronous flash",
+   "v": "Синхронная вспышка"
+  },
+  {
+   "k": "Insulin cloud",
+   "v": "Инсулиновое облако"
+  },
+  {
+   "k": "Beach charge",
+   "v": "Бросок на берег"
+  },
+  {
+   "k": "Shell smash",
+   "v": "Раскол панциря"
+  },
+  {
+   "k": "Army raid",
+   "v": "Набег кочевников"
+  },
+  {
+   "k": "Burst",
+   "v": "Взрыв"
+  },
+  {
+   "k": "Sticky threads",
+   "v": "Липкие нити"
+  },
+  {
+   "k": "Quill charge",
+   "v": "Игольчатый таран"
+  },
+  {
+   "k": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
+   "v": "Вспыхивает в такт со всеми светлячками вокруг, как эти светлячки делают вместе ранними летними ночами, чтобы найти пару: группы его вида его стороны в пределах 3 клеток сразу могут снова размножиться (платя за это как обычно)."
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "Выпускает в воду облако инсулина: соседние рыбы, на которых он охотится, становятся вялыми от низкого сахара в крови, пропускают следующий ход и не могут дать отпор при нападении до конца следующего хода."
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Выбрасывается на пляж или гонит волну на лёд, чтобы схватить свою добычу с сухопутной клетки рядом со своей водой: обычный удар, без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, twice as hard if it has a shell, rolls up or is heavily armoured (defense 5 or more), with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Вскрывает броню: калан разбивает раковины о камень на груди, бородач сбрасывает кости и черепах на скалы с высоты. Обычный удар по соседнему животному, вдвое сильнее, если у того есть раковина или панцирь, оно сворачивается в клубок или сильно бронировано (защита 5 и выше), без контратаки. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes half a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Колония выплёскивается в набег: каждое соседнее животное, на которое она охотится, отбегает от неё на клетку, а если бежать некуда — получает половину обычного удара, без контратаки. Это её атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
+   "v": "Рабочие муравьи разрывают собственное тело и обрызгивают нападающих липким жёлтым ядом: каждое соседнее чужое животное теряет восьмую часть ОЗ и приклеивается (нет действий на следующем ходу). Сама группа исчезает."
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "Выбрасывает из заднего конца тела липкие белые нити: соседние чужие животные запутываются и пропускают следующий ход, а сам он теряет четверть ОЗ (нити отрастают заново)."
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
+   "v": "Поднимает иглы и врезается задом наперёд в соседнее животное: обычный удар, без контратаки, а оставшиеся в ране иглы отравляют его, и в конце хода оно теряет пятую часть ОЗ. Это его атака за ход; никогда не убивает."
+  },
+  {
+   "k": "Sea Otter",
+   "v": "Калан"
+  },
+  {
+   "k": "Bearded Vulture",
+   "v": "Бородач"
+  },
+  {
+   "k": "Exploding Ant",
+   "v": "Взрывающийся муравей"
+  },
+  {
+   "k": "Leopard Sea Cucumber",
+   "v": "Леопардовая голотурия"
+  },
+  {
+   "k": "Crested Porcupine",
+   "v": "Хохлатый дикобраз"
+  },
+  {
+   "k": "The smallest marine mammal and the heaviest member of the weasel family, up to about 1.4 m long and 45 kg, living in the kelp forests of the North Pacific. It has no blubber and keeps warm with the densest fur of any animal, up to a million hairs per square centimetre. Floating on its back, it cracks sea urchins, clams and abalone open on a stone balanced on its chest, one of the few mammals that use tools; by eating the urchins it keeps whole kelp forests from being grazed away.",
+   "v": "Самое маленькое морское млекопитающее и самый тяжёлый представитель куньих, длиной до 1,4 м и весом до 45 кг, обитающий в зарослях ламинарий северной части Тихого океана. У него нет подкожного жира, и он согревается самым густым мехом среди всех животных — до миллиона волосков на квадратный сантиметр. Плавая на спине, он раскалывает морских ежей, моллюсков и морские ушки о камень, лежащий у него на груди, — это одно из немногих млекопитающих, пользующихся орудиями; поедая ежей, он не даёт им выесть целые подводные леса."
+  },
+  {
+   "k": "A huge vulture of high mountains from the Pyrenees to the Himalaya and East Africa, with a wingspan of up to 2.8 m, long narrow wings and a wedge-shaped tail. Unlike other vultures it lives almost entirely on bones: it swallows them whole, or carries big bones and even tortoises high up and drops them onto rocks to smash them, then eats the marrow and splinters. Its rusty orange colour comes from bathing in iron-rich mud.",
+   "v": "Огромный гриф высокогорий от Пиренеев до Гималаев и Восточной Африки с размахом крыльев до 2,8 м, длинными узкими крыльями и клиновидным хвостом. В отличие от других грифов он питается почти одними костями: глотает их целиком или поднимает крупные кости и даже черепах высоко в воздух и сбрасывает на скалы, чтобы разбить, а затем поедает костный мозг и осколки. Ржаво-оранжевый цвет оперению придают купания в богатой железом грязи."
+  },
+  {
+   "k": "A carpenter ant of the rainforest canopy of Borneo, described in 2018, whose minor workers are about 6 mm long. Glands full of sticky, toxic yellow goo run through their whole body: when an enemy threatens the nest, a worker clamps on, tenses its abdomen until the body wall tears and sprays the goo over the attacker, dying in the act. The colonies live in the trees and graze algae, fungi and other microbes off the leaves.",
+   "v": "Муравей-древоточец из полога тропических лесов Борнео, описанный в 2018 году; его мелкие рабочие имеют длину около 6 мм. Через всё их тело тянутся железы, полные липкой ядовитой жёлтой массы: когда враг угрожает гнезду, рабочий муравей вцепляется в него, напрягает брюшко, пока стенка тела не лопнет, и обрызгивает нападающего этой массой, погибая сам. Колонии живут на деревьях и соскабливают с листьев водоросли, грибы и другие микробы."
+  },
+  {
+   "k": "A big sea cucumber of Indo-Pacific reef sands, up to about 40 cm long, cream to brown and covered in dark eye spots. It crawls slowly over the bottom swallowing sand and digesting the dead matter in it. Disturbed, it shoots a mass of sticky white threads, its Cuvierian tubules, out of its rear; they stretch, swell and tangle the attacker, and are toxic. It grows them back within weeks.",
+   "v": "Крупная голотурия песчаных участков рифов Индо-Тихоокеанского региона длиной до 40 см, от кремовой до бурой, усеянная тёмными глазками. Она медленно ползает по дну, заглатывая песок и переваривая содержащиеся в нём мёртвые органические остатки. Если её потревожить, она выбрасывает из заднего конца тела массу липких белых нитей — кювьеровых трубочек, которые растягиваются, разбухают и опутывают нападающего; к тому же они ядовиты. За несколько недель она отращивает их заново."
+  },
+  {
+   "k": "The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania. Its back and rear bristle with long black-and-white quills up to 35 cm, and a crest of long bristles runs over its head. Threatened, it raises the quills, stamps and rattles the hollow quills of its tail, then runs backwards into the attacker; the loosely rooted quills stick in, and lions and leopards have died of the wounds.",
+   "v": "Крупнейший грызун Европы и Африки длиной до 85 см и весом до 27 кг, обитающий в холмах, саваннах и кустарниковых зарослях от Италии и Северной Африки до Танзании. Его спина и задняя часть тела ощетинены длинными чёрно-белыми иглами до 35 см, а по голове тянется гребень из длинной щетины. При угрозе он поднимает иглы, топает и гремит полыми иглами хвоста, а затем врезается задом наперёд в нападающего; слабо сидящие иглы застревают в ране, и от таких ран погибали львы и леопарды."
+  },
+  {
+   "k": "Old World vulture",
+   "v": "Гриф Старого Света"
+  },
+  {
+   "k": "Sea cucumber",
+   "v": "Голотурия"
   }
  ]
 }

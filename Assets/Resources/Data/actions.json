@@ -284,6 +284,100 @@
       "attack": true,
       "fx": "bubbles",
       "groups": []
+    },
+    {
+      "id": "synchronous_flash",
+      "name": "Synchronous flash",
+      "description": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
+      "species": [
+        "photinus_carolinus"
+      ],
+      "groups": [],
+      "target": "self",
+      "fx": "flash"
+    },
+    {
+      "id": "insulin_cloud",
+      "name": "Insulin cloud",
+      "description": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
+      "species": [
+        "conus_geographus"
+      ],
+      "groups": [],
+      "target": "area",
+      "fx": "insulin"
+    },
+    {
+      "id": "beach_charge",
+      "name": "Beach charge",
+      "description": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+      "species": [
+        "orcinus_orca"
+      ],
+      "groups": [],
+      "target": "foe",
+      "attack": true,
+      "fx": "surge"
+    },
+    {
+      "id": "shell_smash",
+      "name": "Shell smash",
+      "description": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, twice as hard if it has a shell, rolls up or is heavily armoured (defense 5 or more), with no counterattack. It is its attack for the turn; it never kills.",
+      "species": [
+        "enhydra_lutris",
+        "gypaetus_barbatus"
+      ],
+      "groups": [],
+      "target": "reach",
+      "range": 1,
+      "attack": true,
+      "fx": "smash"
+    },
+    {
+      "id": "army_raid",
+      "name": "Army raid",
+      "description": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes half a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+      "species": [
+        "neivamyrmex_ectopus"
+      ],
+      "groups": [],
+      "target": "area",
+      "attack": true,
+      "fx": "raid"
+    },
+    {
+      "id": "self_destruct",
+      "name": "Burst",
+      "description": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
+      "species": [
+        "colobopsis_explodens"
+      ],
+      "groups": [],
+      "target": "area",
+      "fx": "goo"
+    },
+    {
+      "id": "cuvierian_threads",
+      "name": "Sticky threads",
+      "description": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
+      "species": [],
+      "groups": [
+        "Sea cucumber"
+      ],
+      "target": "area",
+      "fx": "threads"
+    },
+    {
+      "id": "quill_charge",
+      "name": "Quill charge",
+      "description": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
+      "species": [
+        "hystrix_cristata"
+      ],
+      "groups": [],
+      "target": "foe",
+      "attack": true,
+      "fx": "quills"
     }
   ]
 }

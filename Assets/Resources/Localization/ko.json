@@ -31363,6 +31363,174 @@
   {
    "k": "(left behind: {0})",
    "v": "(남기고 간 형질: {0})"
+  },
+  {
+   "k": "None of its kind near it is waiting to reproduce",
+   "v": "근처에 번식을 기다리는 같은 종이 없다"
+  },
+  {
+   "k": "No prey next to it",
+   "v": "인접한 먹이가 없다"
+  },
+  {
+   "k": "The {0} flashed in time with its kind: {1} can reproduce again",
+   "v": "{0}이(가) 동족과 함께 박자를 맞춰 빛났다: 다시 번식 가능 {1}"
+  },
+  {
+   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
+   "v": "{0}이(가) 인슐린을 내뿜었다: 둔해짐 {1} (다음 턴을 잃고 반격하지 못함)"
+  },
+  {
+   "k": "The {0} charged up the shore at the {1}",
+   "v": "{0}이(가) 해안으로 돌진해 {1}을(를) 덮쳤다"
+  },
+  {
+   "k": "The {0} smashed the {1}'s armour open",
+   "v": "{0}이(가) {1}의 갑옷을 깨부쉈다"
+  },
+  {
+   "k": "The {0} smashed the {1}",
+   "v": "{0}이(가) {1}을(를) 내리쳤다"
+  },
+  {
+   "k": "The {0} raided: {1} fled before it",
+   "v": "{0}이(가) 습격했다: 달아남 {1}"
+  },
+  {
+   "k": "The {0} raided: {1} fled or were overrun",
+   "v": "{0}이(가) 습격했다: 달아나거나 휩쓸림 {1}"
+  },
+  {
+   "k": "The {0} burst open and glued down {1}: the group is gone",
+   "v": "{0}이(가) 터지며 {1}을(를) 접착액으로 붙잡았다: 무리는 사라졌다"
+  },
+  {
+   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
+   "v": "{0}이(가) 끈끈한 실을 뿜었다: 얽힘 {1} (다음 턴을 잃음)"
+  },
+  {
+   "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
+   "v": "{0}이(가) 뒷걸음질로 {1}에게 돌진했다: 가시가 상처에 박혔다"
+  },
+  {
+   "k": "Sluggish: can't fight back",
+   "v": "둔화: 반격 불가"
+  },
+  {
+   "k": "the {0} was too sluggish to fight back",
+   "v": "{0}은(는) 너무 둔해서 반격하지 못했다"
+  },
+  {
+   "k": "Synchronous flash",
+   "v": "동시 발광"
+  },
+  {
+   "k": "Insulin cloud",
+   "v": "인슐린 구름"
+  },
+  {
+   "k": "Beach charge",
+   "v": "해변 돌진"
+  },
+  {
+   "k": "Shell smash",
+   "v": "껍데기 깨기"
+  },
+  {
+   "k": "Army raid",
+   "v": "군대 습격"
+  },
+  {
+   "k": "Burst",
+   "v": "자폭"
+  },
+  {
+   "k": "Sticky threads",
+   "v": "끈끈이 실"
+  },
+  {
+   "k": "Quill charge",
+   "v": "가시 돌진"
+  },
+  {
+   "k": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
+   "v": "초여름 밤 이 반딧불이들이 짝을 찾으려고 함께 빛나듯이, 주변의 모든 반딧불이와 박자를 맞춰 빛난다: 3칸 이내에 있는 아군의 같은 종 무리는 즉시 다시 번식할 수 있다(비용은 평소대로 치른다)."
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "물속에 인슐린 구름을 퍼뜨린다: 인접한, 먹잇감인 물고기는 저혈당으로 둔해져 다음 턴을 잃고, 다음 턴이 끝날 때까지 공격받아도 반격하지 못한다."
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "해변으로 돌진하거나 얼음 위로 파도를 일으켜, 자신의 물에 인접한 육지 칸에서 먹이 하나를 낚아챈다: 반격 없이 일반 공격을 가한다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, twice as hard if it has a shell, rolls up or is heavily armoured (defense 5 or more), with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "갑옷을 깨뜨린다: 해달은 가슴 위의 돌에 조개를 깨고, 수염수리는 높은 곳에서 뼈와 거북을 바위에 떨어뜨린다. 인접한 동물에게 반격 없이 일반 공격을 가하며, 대상이 껍데기가 있거나 몸을 말거나 중장갑(방어 5 이상)이면 피해가 2배가 된다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes half a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "군체가 쏟아져 나와 습격한다: 인접한 먹잇감 동물은 각각 1칸 떨어진 곳으로 달아나며, 갈 곳이 없으면 반격 없이 일반 공격의 절반 피해를 받는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
+   "v": "일개미가 자기 몸을 터뜨려 끈적한 노란 독을 공격자에게 뿌린다: 인접한 모든 외부 동물이 HP의 8분의 1을 잃고 달라붙는다(다음 턴 행동 불가). 무리 자체는 사라진다."
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "몸 뒤쪽에서 끈적한 흰 실을 뿜는다: 인접한 외부 동물은 얽혀서 다음 턴을 잃고, 자신은 HP의 4분의 1을 잃는다(실은 다시 자란다)."
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
+   "v": "가시를 세우고 인접한 동물에게 뒷걸음질로 돌진한다: 반격 없이 일반 공격을 가하고, 상처에 남은 가시에 중독된 상대는 턴이 끝날 때 HP의 5분의 1을 잃는다. 이번 턴의 공격으로 간주되며, 죽이지는 않는다."
+  },
+  {
+   "k": "Sea Otter",
+   "v": "해달"
+  },
+  {
+   "k": "Bearded Vulture",
+   "v": "수염수리"
+  },
+  {
+   "k": "Exploding Ant",
+   "v": "자폭개미"
+  },
+  {
+   "k": "Leopard Sea Cucumber",
+   "v": "표범해삼"
+  },
+  {
+   "k": "Crested Porcupine",
+   "v": "볏호저"
+  },
+  {
+   "k": "The smallest marine mammal and the heaviest member of the weasel family, up to about 1.4 m long and 45 kg, living in the kelp forests of the North Pacific. It has no blubber and keeps warm with the densest fur of any animal, up to a million hairs per square centimetre. Floating on its back, it cracks sea urchins, clams and abalone open on a stone balanced on its chest, one of the few mammals that use tools; by eating the urchins it keeps whole kelp forests from being grazed away.",
+   "v": "가장 작은 해양 포유류이자 족제빗과에서 가장 무거운 동물로, 몸길이 최대 약 1.4m, 몸무게 45kg에 이르며 북태평양의 켈프 숲에 산다. 지방층이 없어, 1제곱센티미터당 최대 100만 가닥에 이르는 동물 중 가장 빽빽한 털로 체온을 유지한다. 등을 대고 떠서 가슴 위에 올린 돌로 성게, 조개, 전복을 깨 먹는, 도구를 쓰는 몇 안 되는 포유류 중 하나다. 성게를 먹어 켈프 숲 전체가 뜯어 먹혀 사라지는 것을 막는다."
+  },
+  {
+   "k": "A huge vulture of high mountains from the Pyrenees to the Himalaya and East Africa, with a wingspan of up to 2.8 m, long narrow wings and a wedge-shaped tail. Unlike other vultures it lives almost entirely on bones: it swallows them whole, or carries big bones and even tortoises high up and drops them onto rocks to smash them, then eats the marrow and splinters. Its rusty orange colour comes from bathing in iron-rich mud.",
+   "v": "피레네산맥에서 히말라야와 동아프리카에 이르는 높은 산에 사는 거대한 독수리로, 날개폭이 최대 2.8m이고 길고 좁은 날개와 쐐기 모양 꼬리를 가졌다. 다른 독수리와 달리 거의 뼈만 먹는다: 뼈를 통째로 삼키거나, 큰 뼈나 거북까지 높이 들고 올라가 바위에 떨어뜨려 부순 뒤 골수와 조각을 먹는다. 녹슨 주황빛은 철분이 많은 진흙에서 목욕해서 생긴다."
+  },
+  {
+   "k": "A carpenter ant of the rainforest canopy of Borneo, described in 2018, whose minor workers are about 6 mm long. Glands full of sticky, toxic yellow goo run through their whole body: when an enemy threatens the nest, a worker clamps on, tenses its abdomen until the body wall tears and sprays the goo over the attacker, dying in the act. The colonies live in the trees and graze algae, fungi and other microbes off the leaves.",
+   "v": "보르네오 열대우림 수관층에 사는 왕개미류의 일종으로 2018년에 기재되었으며, 소형 일개미는 몸길이가 약 6mm다. 끈적하고 독성 있는 노란 점액으로 가득 찬 샘이 온몸에 뻗어 있다: 적이 둥지를 위협하면 일개미는 상대를 꽉 물고, 체벽이 찢어질 때까지 배에 힘을 주어 점액을 공격자에게 뿌리고 그 자리에서 죽는다. 군체는 나무 위에 살며 잎 표면의 조류, 균류 등 미생물을 먹는다."
+  },
+  {
+   "k": "A big sea cucumber of Indo-Pacific reef sands, up to about 40 cm long, cream to brown and covered in dark eye spots. It crawls slowly over the bottom swallowing sand and digesting the dead matter in it. Disturbed, it shoots a mass of sticky white threads, its Cuvierian tubules, out of its rear; they stretch, swell and tangle the attacker, and are toxic. It grows them back within weeks.",
+   "v": "인도태평양 산호초 모래 바닥에 사는 큰 해삼으로, 몸길이 최대 약 40cm에 크림색에서 갈색이며 어두운 눈알 무늬로 덮여 있다. 바닥을 천천히 기어 다니며 모래를 삼켜 그 속의 유기물을 소화한다. 건드리면 퀴비에관이라는 끈적한 흰 실 뭉치를 몸 뒤쪽에서 뿜는데, 이 실은 늘어나고 부풀어 공격자를 휘감으며 독성도 있다. 몇 주 안에 다시 자란다."
+  },
+  {
+   "k": "The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania. Its back and rear bristle with long black-and-white quills up to 35 cm, and a crest of long bristles runs over its head. Threatened, it raises the quills, stamps and rattles the hollow quills of its tail, then runs backwards into the attacker; the loosely rooted quills stick in, and lions and leopards have died of the wounds.",
+   "v": "유럽과 아프리카에서 가장 큰 설치류로, 몸길이 최대 약 85cm, 몸무게 27kg에 이르며 이탈리아와 북아프리카에서 탄자니아까지의 구릉, 사바나, 관목지에 산다. 등과 엉덩이에는 길이 35cm에 이르는 흑백의 긴 가시가 곤두서 있고, 머리에는 긴 뻣뻣한 털로 된 볏이 있다. 위협을 받으면 가시를 세우고 발을 구르며 꼬리의 속 빈 가시를 달그락거린 뒤 뒷걸음질로 공격자에게 돌진한다. 느슨하게 박힌 가시가 꽂히며, 사자와 표범이 그 상처로 죽은 적도 있다."
+  },
+  {
+   "k": "Old World vulture",
+   "v": "구대륙독수리"
+  },
+  {
+   "k": "Sea cucumber",
+   "v": "해삼"
   }
  ]
 }

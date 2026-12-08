@@ -6799,6 +6799,26 @@
    "name": "Milnesiidae",
    "parent": "Apochela",
    "rank": "family"
+  },
+  {
+   "name": "Holothuroidea",
+   "parent": "Eleutherozoa",
+   "rank": "class"
+  },
+  {
+   "name": "Holothuriida",
+   "parent": "Holothuroidea",
+   "rank": "order"
+  },
+  {
+   "name": "Holothuriidae",
+   "parent": "Holothuriida",
+   "rank": "family"
+  },
+  {
+   "name": "Hystricidae",
+   "parent": "Rodentia",
+   "rank": "family"
   }
  ],
  "species": [
@@ -11049,6 +11069,26 @@
   {
    "id": "vampyrella_lateritia",
    "taxon": "Vampyrellidae"
+  },
+  {
+   "id": "enhydra_lutris",
+   "taxon": "Mustelidae"
+  },
+  {
+   "id": "gypaetus_barbatus",
+   "taxon": "Accipitridae"
+  },
+  {
+   "id": "colobopsis_explodens",
+   "taxon": "Formicidae"
+  },
+  {
+   "id": "bohadschia_argus",
+   "taxon": "Holothuriidae"
+  },
+  {
+   "id": "hystrix_cristata",
+   "taxon": "Hystricidae"
   }
  ]
 }

@@ -35131,6 +35131,174 @@
   {
    "k": "(left behind: {0})",
    "v": "（遗留：{0}）"
+  },
+  {
+   "k": "None of its kind near it is waiting to reproduce",
+   "v": "附近没有等待繁殖的同类"
+  },
+  {
+   "k": "No prey next to it",
+   "v": "相邻没有猎物"
+  },
+  {
+   "k": "The {0} flashed in time with its kind: {1} can reproduce again",
+   "v": "{0}与同类同步闪光：{1} 可以再次繁殖"
+  },
+  {
+   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
+   "v": "{0}释放了胰岛素：{1} 变得迟缓，失去下回合行动且无法反击"
+  },
+  {
+   "k": "The {0} charged up the shore at the {1}",
+   "v": "{0}冲上岸扑向{1}"
+  },
+  {
+   "k": "The {0} smashed the {1}'s armour open",
+   "v": "{0}砸开了{1}的护甲"
+  },
+  {
+   "k": "The {0} smashed the {1}",
+   "v": "{0}重击了{1}"
+  },
+  {
+   "k": "The {0} raided: {1} fled before it",
+   "v": "{0}发动突袭：{1} 在它面前逃散"
+  },
+  {
+   "k": "The {0} raided: {1} fled or were overrun",
+   "v": "{0}发动突袭：{1} 逃散或被冲垮"
+  },
+  {
+   "k": "The {0} burst open and glued down {1}: the group is gone",
+   "v": "{0}爆裂开来，用黏液粘住了{1}：这群动物已消失"
+  },
+  {
+   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
+   "v": "{0}射出黏丝：{1} 被缠住，失去下回合行动"
+  },
+  {
+   "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
+   "v": "{0}倒退着冲向{1}：棘刺扎进了伤口"
+  },
+  {
+   "k": "Sluggish: can't fight back",
+   "v": "迟缓：无法反击"
+  },
+  {
+   "k": "the {0} was too sluggish to fight back",
+   "v": "{0}过于迟缓，无法反击"
+  },
+  {
+   "k": "Synchronous flash",
+   "v": "同步闪光"
+  },
+  {
+   "k": "Insulin cloud",
+   "v": "胰岛素毒雾"
+  },
+  {
+   "k": "Beach charge",
+   "v": "冲滩"
+  },
+  {
+   "k": "Shell smash",
+   "v": "砸壳"
+  },
+  {
+   "k": "Army raid",
+   "v": "军蚁扫荡"
+  },
+  {
+   "k": "Burst",
+   "v": "自爆"
+  },
+  {
+   "k": "Sticky threads",
+   "v": "喷射内脏"
+  },
+  {
+   "k": "Quill charge",
+   "v": "倒退冲刺"
+  },
+  {
+   "k": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
+   "v": "与周围每只萤火虫同步闪光，就像这种萤火虫在初夏夜晚一起闪光寻找配偶那样：3格内己方的同种群体可以立即再次繁殖（仍需照常支付代价）。"
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "向水中释放一团胰岛素：相邻的、它所捕食的鱼类因低血糖而变得迟缓，失去下回合行动，并且直到下回合结束前被攻击时都无法反击。"
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "冲上海滩，或掀起浪头漫过冰面，从其水域相邻的陆地格上抓走一只猎物：造成一次普通攻击，不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, twice as hard if it has a shell, rolls up or is heavily armoured (defense 5 or more), with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "破开护甲：海獭在胸前的石头上敲碎贝壳，胡兀鹫从高处把骨头和陆龟摔到岩石上。对相邻的一只动物造成一次普通攻击，若目标有壳、能卷成球或护甲厚重（防御5或以上）则伤害加倍，不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes half a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "蚁群倾巢而出发动突袭：相邻的每只它所捕食的动物都会逃离它一格；若无处可逃，则受到普通攻击一半的伤害，不会遭到反击。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
+   "v": "工蚁撑破自己的身体，向攻击者喷洒黏稠的黄色毒液：每个相邻的外来动物损失八分之一生命值并被粘住（下回合无法行动）。该群体自身随之消失。"
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "从身体后端射出黏稠的白色细丝：相邻的外来动物被缠住，失去下回合行动；它自身损失四分之一生命值（细丝之后会重新长出）。"
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
+   "v": "竖起棘刺倒退着冲向相邻的一只动物：造成一次普通攻击，不会遭到反击，留在伤口里的棘刺会使其中毒，回合结束时损失五分之一生命值。算作本回合的攻击；不会致死。"
+  },
+  {
+   "k": "Sea Otter",
+   "v": "海獭"
+  },
+  {
+   "k": "Bearded Vulture",
+   "v": "胡兀鹫"
+  },
+  {
+   "k": "Exploding Ant",
+   "v": "爆炸平头蚁"
+  },
+  {
+   "k": "Leopard Sea Cucumber",
+   "v": "蛇目白尼参"
+  },
+  {
+   "k": "Crested Porcupine",
+   "v": "冠豪猪"
+  },
+  {
+   "k": "The smallest marine mammal and the heaviest member of the weasel family, up to about 1.4 m long and 45 kg, living in the kelp forests of the North Pacific. It has no blubber and keeps warm with the densest fur of any animal, up to a million hairs per square centimetre. Floating on its back, it cracks sea urchins, clams and abalone open on a stone balanced on its chest, one of the few mammals that use tools; by eating the urchins it keeps whole kelp forests from being grazed away.",
+   "v": "最小的海洋哺乳动物，也是鼬科中体重最大的成员，体长可达约1.4米、体重可达45千克，生活在北太平洋的海藻林中。它没有鲸脂层，靠动物界最浓密的毛皮保暖，每平方厘米多达一百万根毛。它仰浮在水面上，把石头放在胸前，在上面敲开海胆、蛤蜊和鲍鱼，是少数会使用工具的哺乳动物之一；它吃掉海胆，使整片海藻林免于被啃食殆尽。"
+  },
+  {
+   "k": "A huge vulture of high mountains from the Pyrenees to the Himalaya and East Africa, with a wingspan of up to 2.8 m, long narrow wings and a wedge-shaped tail. Unlike other vultures it lives almost entirely on bones: it swallows them whole, or carries big bones and even tortoises high up and drops them onto rocks to smash them, then eats the marrow and splinters. Its rusty orange colour comes from bathing in iron-rich mud.",
+   "v": "一种栖息于高山的巨型鹫类，分布从比利牛斯山脉到喜马拉雅山脉和东非，翼展可达2.8米，双翼狭长，尾呈楔形。与其他鹫类不同，它几乎完全以骨头为食：它把骨头整个吞下，或把大块骨头甚至陆龟带到高空摔到岩石上砸碎，再吃掉骨髓和碎骨。它身上的锈橙色来自在富含铁质的泥浆中沐浴。"
+  },
+  {
+   "k": "A carpenter ant of the rainforest canopy of Borneo, described in 2018, whose minor workers are about 6 mm long. Glands full of sticky, toxic yellow goo run through their whole body: when an enemy threatens the nest, a worker clamps on, tenses its abdomen until the body wall tears and sprays the goo over the attacker, dying in the act. The colonies live in the trees and graze algae, fungi and other microbes off the leaves.",
+   "v": "一种生活在婆罗洲雨林树冠层的木匠蚁，2018年发表命名，小型工蚁体长约6毫米。充满黏稠有毒黄色黏液的腺体贯穿全身：当敌人威胁蚁巢时，工蚁会紧紧咬住对方，绷紧腹部直至体壁破裂，把黏液喷到攻击者身上，自己也随之死去。蚁群生活在树上，以叶面上的藻类、真菌和其他微生物为食。"
+  },
+  {
+   "k": "A big sea cucumber of Indo-Pacific reef sands, up to about 40 cm long, cream to brown and covered in dark eye spots. It crawls slowly over the bottom swallowing sand and digesting the dead matter in it. Disturbed, it shoots a mass of sticky white threads, its Cuvierian tubules, out of its rear; they stretch, swell and tangle the attacker, and are toxic. It grows them back within weeks.",
+   "v": "一种生活在印度—太平洋珊瑚礁沙地上的大型海参，体长可达约40厘米，体色从奶油色到褐色，布满深色眼斑。它在海底缓慢爬行，吞食沙子并消化其中的有机碎屑。受到干扰时，它会从身体后端射出一团黏稠的白色细丝，即居维叶氏管；这些细丝会伸长、膨胀并缠住攻击者，而且有毒。几周内它就能重新长出这些细丝。"
+  },
+  {
+   "k": "The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania. Its back and rear bristle with long black-and-white quills up to 35 cm, and a crest of long bristles runs over its head. Threatened, it raises the quills, stamps and rattles the hollow quills of its tail, then runs backwards into the attacker; the loosely rooted quills stick in, and lions and leopards have died of the wounds.",
+   "v": "欧洲和非洲最大的啮齿动物，体长可达约85厘米、体重可达27千克，生活在从意大利、北非到坦桑尼亚的丘陵、稀树草原和灌丛中。它的背部和后半身竖满长达35厘米的黑白相间长刺，头顶还有一道由长鬃毛形成的冠。受到威胁时，它会竖起棘刺、跺脚并抖动尾部中空的刺发出响声，然后倒退着冲向攻击者；这些扎根松散的刺会扎进对方体内，曾有狮子和豹因此伤重而死。"
+  },
+  {
+   "k": "Old World vulture",
+   "v": "旧大陆鹫"
+  },
+  {
+   "k": "Sea cucumber",
+   "v": "海参"
   }
  ]
 }

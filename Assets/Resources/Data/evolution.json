@@ -10179,7 +10179,7 @@
     "air_sacs"
    ],
    "behaviors": [
-    "alarm_calls"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -13119,6 +13119,20 @@
    "description": "Brachiopods have two shells."
   },
   {
+   "from": "helianthaster_rhenanus",
+   "to": "bohadschia_argus",
+   "functions": [
+    "gills",
+    "nerve_net"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Free-living echinoderms such as sea stars crawl mouth-down on the sea floor."
+  },
+  {
    "from": "ecphora_gardnerae",
    "to": "lissachatina_fulica",
    "functions": [
@@ -13846,6 +13860,20 @@
    "description": "Stinging Hymenoptera: wasps, bees and ants."
   },
   {
+   "from": "apis_mellifera",
+   "to": "colobopsis_explodens",
+   "functions": [
+    "toxic_skin",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "large_societies"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Stinging Hymenoptera: wasps, bees and ants."
+  },
+  {
    "from": "prosalirus_bitis",
    "to": "cane_toad",
    "functions": [
@@ -14257,6 +14285,20 @@
    "description": "Rodents gnaw with ever-growing incisors."
   },
   {
+   "from": "brown_rat",
+   "to": "hystrix_cristata",
+   "functions": [
+    "endothermy_node",
+    "quills"
+   ],
+   "behaviors": [
+    "mud_wallowing"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Rodents gnaw with ever-growing incisors."
+  },
+  {
    "from": "thoatherium_minusculum",
    "to": "macrauchenia_patachonica",
    "functions": [
@@ -14595,6 +14637,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Bears."
+  },
+  {
+   "from": "giant_otter",
+   "to": "enhydra_lutris",
+   "functions": [
+    "endothermy_node",
+    "prefrontal_cortex"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Weasels, otters and their kin."
   },
   {
    "from": "aegyptopithecus_zeuxis",
@@ -14983,6 +15039,20 @@
    "functions": [
     "feathered_wings",
     "turbinates"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Birds of prey and their kin."
+  },
+  {
+   "from": "hieraaetus_moorei",
+   "to": "gypaetus_barbatus",
+   "functions": [
+    "feathers",
+    "endothermy_node"
    ],
    "behaviors": [
     "traditions"

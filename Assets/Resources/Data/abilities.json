@@ -147,7 +147,8 @@
     "selenopeltis_buchii",
     "dicranurus_monstrosus",
     "walliserops_trifurcatus",
-    "boedaspis_ensifer"
+    "boedaspis_ensifer",
+    "hystrix_cristata"
    ],
    "unlockBehaviors": []
   },
@@ -255,7 +256,8 @@
     "Brittle star",
     "Demosponge",
     "Sponge",
-    "Salamander"
+    "Salamander",
+    "Sea cucumber"
    ],
    "species": [
     "lumbricus_terrestris"

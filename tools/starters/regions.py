@@ -104,7 +104,8 @@ CURATED = {
     "furca_mauritanica": ["NAFRICA"], "tremaglaspis_unite": ["AVALONIA"], "caryocaris_wrightii": ["AVALONIA", "AUSTRALIA"],
     "protasterina_flexuosa": ["NA"], "palaeoscolex_piscatorum": ["AVALONIA"], "leperditia_fabulites": ["NA"],
     "aulacoceras_sulcatum": ["WEUR", "MED"], "balaenoptera_musculus": ["OCEANS"], "carcharodon_carcharias": ["OCEANS"],
-    "architeuthis_dux": ["OCEANS"],
+    "architeuthis_dux": ["OCEANS"], "enhydra_lutris": ["NA", "JAPAN"],
+    "gypaetus_barbatus": ["WEUR", "NAFRICA", "AFRICA", "INDIA", "CHINA"],
 }
 
 LAND = {"FreshWater", "Wetland", "Plain", "Hill", "Mountain", "Rainforest", "Savanna", "Steppe", "Desert", "Tundra", "Forest",

@@ -177,7 +177,7 @@ namespace NaturalHistory.World
             if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
             f.ambush = Abilities.Has(attacker, Abilities.Ambush) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
-            float back = f.ambush || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+            float back = f.ambush || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                          * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
             f.back = attacker.Loss(back + hurt, false);
             return f;
@@ -347,9 +347,10 @@ namespace NaturalHistory.World
 
             bool ambush = Abilities.Has(attacker, Abilities.Ambush) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
-            float back = ambush || roll || Parasitizes(attacker, defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
+            float back = ambush || roll || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                        * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
+            else if (AnimalActions.Sluggish(defender)) notes.Add(Loc.F("the {0} was too sluggish to fight back", D));
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));
             float lost = attacker.Loss(back + hurt);
             attacker.Hp -= lost;

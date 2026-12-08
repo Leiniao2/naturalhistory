@@ -5310,6 +5310,31 @@
    "id": "megaptera_novaeangliae",
    "name": "Humpback Whale",
    "prompt": "Humpback Whale (Megaptera novaeangliae), a baleen whale, about 14 m long, in a bright sunlit sea with emerald-green water, Pleistocene-to-present. Appearance: A baleen whale of up to 16 m with flippers a third of its length, famous for its long songs and its leaps."
+  },
+  {
+   "id": "enhydra_lutris",
+   "name": "Sea Otter",
+   "prompt": "Sea Otter (Enhydra lutris), a mustelid, about 1.3 m long, in a bright sunlit sea with violet dusk-lit water, Pleistocene-to-present. Appearance: The smallest marine mammal and the heaviest member of the weasel family, up to about 1.4 m long and 45 kg, living in the kelp forests of the North Pacific."
+  },
+  {
+   "id": "gypaetus_barbatus",
+   "name": "Bearded Vulture",
+   "prompt": "Bearded Vulture (Gypaetus barbatus), an old world vulture, in flight, wings spread, about 1.1 m long, in rocky mountains under a crisp blue sky, Pleistocene-to-present. Appearance: A huge vulture of high mountains from the Pyrenees to the Himalaya and East Africa, with a wingspan of up to 2.8 m, long narrow wings and a wedge-shaped tail."
+  },
+  {
+   "id": "colobopsis_explodens",
+   "name": "Exploding Ant",
+   "prompt": "Exploding Ant (Colobopsis explodens), an ant, about 6 mm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A carpenter ant of the rainforest canopy of Borneo, described in 2018, whose minor workers are about 6 mm long."
+  },
+  {
+   "id": "bohadschia_argus",
+   "name": "Leopard Sea Cucumber",
+   "prompt": "Leopard Sea Cucumber (Bohadschia argus), a sea cucumber, about 40 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A big sea cucumber of Indo-Pacific reef sands, up to about 40 cm long, cream to brown and covered in dark eye spots. It crawls slowly over the bottom swallowing sand and digesting the dead matter in it."
+  },
+  {
+   "id": "hystrix_cristata",
+   "name": "Crested Porcupine",
+   "prompt": "Crested Porcupine (Hystrix cristata), a rodent, about 80 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania."
   }
  ]
 }

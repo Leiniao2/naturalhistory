@@ -30675,6 +30675,174 @@
   {
    "k": "(left behind: {0})",
    "v": "(se pierde: {0})"
+  },
+  {
+   "k": "None of its kind near it is waiting to reproduce",
+   "v": "Ningún congénere cercano espera para reproducirse"
+  },
+  {
+   "k": "No prey next to it",
+   "v": "No hay presas a su lado"
+  },
+  {
+   "k": "The {0} flashed in time with its kind: {1} can reproduce again",
+   "v": "{0} destelló al compás de los suyos (pueden volver a reproducirse: {1})"
+  },
+  {
+   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
+   "v": "{0} soltó insulina (aletargados, pierden su próximo turno y no pueden defenderse: {1})"
+  },
+  {
+   "k": "The {0} charged up the shore at the {1}",
+   "v": "{0} cargó contra {1} en la orilla"
+  },
+  {
+   "k": "The {0} smashed the {1}'s armour open",
+   "v": "{0} rompió la coraza de {1}"
+  },
+  {
+   "k": "The {0} smashed the {1}",
+   "v": "{0} golpeó con fuerza a {1}"
+  },
+  {
+   "k": "The {0} raided: {1} fled before it",
+   "v": "{0} hizo una incursión (huyeron: {1})"
+  },
+  {
+   "k": "The {0} raided: {1} fled or were overrun",
+   "v": "{0} hizo una incursión (huyeron o fueron arrollados: {1})"
+  },
+  {
+   "k": "The {0} burst open and glued down {1}: the group is gone",
+   "v": "{0} reventó y dejó pegado a {1}: el grupo ya no está"
+  },
+  {
+   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
+   "v": "{0} disparó hilos pegajosos (enredados, pierden su próximo turno: {1})"
+  },
+  {
+   "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
+   "v": "{0} embistió de espaldas a {1}: sus púas quedaron clavadas en la herida"
+  },
+  {
+   "k": "Sluggish: can't fight back",
+   "v": "Aletargado: no puede defenderse"
+  },
+  {
+   "k": "the {0} was too sluggish to fight back",
+   "v": "{0} estaba demasiado aletargado para defenderse"
+  },
+  {
+   "k": "Synchronous flash",
+   "v": "Destello sincrónico"
+  },
+  {
+   "k": "Insulin cloud",
+   "v": "Nube de insulina"
+  },
+  {
+   "k": "Beach charge",
+   "v": "Embestida en la playa"
+  },
+  {
+   "k": "Shell smash",
+   "v": "Rompecorazas"
+  },
+  {
+   "k": "Army raid",
+   "v": "Incursión legionaria"
+  },
+  {
+   "k": "Burst",
+   "v": "Estallido"
+  },
+  {
+   "k": "Sticky threads",
+   "v": "Hilos pegajosos"
+  },
+  {
+   "k": "Quill charge",
+   "v": "Embestida de púas"
+  },
+  {
+   "k": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
+   "v": "Destella al compás de todas las luciérnagas a su alrededor, como hacen juntas estas luciérnagas en las noches de principios de verano para buscar pareja: los grupos de su especie de su bando a 3 casillas o menos pueden volver a reproducirse de inmediato (pagan el coste como de costumbre)."
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "Suelta una nube de insulina en el agua: los peces contiguos que caza se aletargan por la hipoglucemia, pierden su próximo turno y no pueden defenderse cuando los atacan hasta el final del siguiente turno."
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Embiste hacia la playa, o levanta una ola sobre el hielo, para atrapar una de sus presas en una casilla de tierra contigua a su agua: un golpe normal, sin contraataque. Es su ataque del turno; nunca mata."
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, twice as hard if it has a shell, rolls up or is heavily armoured (defense 5 or more), with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "Rompe corazas: la nutria marina parte conchas sobre una piedra en su pecho; el quebrantahuesos deja caer huesos y tortugas sobre rocas desde lo alto. Un golpe normal a un animal contiguo, el doble de fuerte si tiene caparazón, se enrolla o está muy acorazado (defensa 5 o más), sin contraataque. Es su ataque del turno; nunca mata."
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes half a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "La colonia sale en tropel en una incursión: cada animal contiguo que caza huye una casilla lejos de ella o, si no tiene adónde ir, recibe medio golpe normal, sin contraataque. Es su ataque del turno; nunca mata."
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
+   "v": "Sus obreras revientan su propio cuerpo y rocían a los atacantes con un veneno amarillo pegajoso: cada animal ajeno contiguo pierde una octava parte de sus PV y queda pegado (sin acciones el próximo turno). El propio grupo desaparece."
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "Dispara hilos blancos pegajosos por su parte trasera: los animales ajenos contiguos quedan enredados y pierden su próximo turno, y él pierde una cuarta parte de sus PV (los regenera)."
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
+   "v": "Eriza sus púas y embiste de espaldas a un animal contiguo: un golpe normal, sin contraataque, y las púas que quedan en la herida lo envenenan: pierde una quinta parte de sus PV al final del turno. Es su ataque del turno; nunca mata."
+  },
+  {
+   "k": "Sea Otter",
+   "v": "Nutria marina"
+  },
+  {
+   "k": "Bearded Vulture",
+   "v": "Quebrantahuesos"
+  },
+  {
+   "k": "Exploding Ant",
+   "v": "Hormiga explosiva"
+  },
+  {
+   "k": "Leopard Sea Cucumber",
+   "v": "Pepino de mar leopardo"
+  },
+  {
+   "k": "Crested Porcupine",
+   "v": "Puercoespín crestado"
+  },
+  {
+   "k": "The smallest marine mammal and the heaviest member of the weasel family, up to about 1.4 m long and 45 kg, living in the kelp forests of the North Pacific. It has no blubber and keeps warm with the densest fur of any animal, up to a million hairs per square centimetre. Floating on its back, it cracks sea urchins, clams and abalone open on a stone balanced on its chest, one of the few mammals that use tools; by eating the urchins it keeps whole kelp forests from being grazed away.",
+   "v": "El mamífero marino más pequeño y el miembro más pesado de la familia de las comadrejas, de hasta unos 1,4 m y 45 kg, que vive en los bosques de kelp del Pacífico Norte. No tiene capa de grasa y se mantiene caliente con el pelaje más denso de todos los animales, de hasta un millón de pelos por centímetro cuadrado. Flotando boca arriba, abre erizos, almejas y abulones golpeándolos contra una piedra que sostiene sobre el pecho, uno de los pocos mamíferos que usan herramientas; al comerse los erizos, evita que bosques de kelp enteros sean devorados."
+  },
+  {
+   "k": "A huge vulture of high mountains from the Pyrenees to the Himalaya and East Africa, with a wingspan of up to 2.8 m, long narrow wings and a wedge-shaped tail. Unlike other vultures it lives almost entirely on bones: it swallows them whole, or carries big bones and even tortoises high up and drops them onto rocks to smash them, then eats the marrow and splinters. Its rusty orange colour comes from bathing in iron-rich mud.",
+   "v": "Un enorme buitre de alta montaña, de los Pirineos al Himalaya y África oriental, con hasta 2,8 m de envergadura, alas largas y estrechas y cola en forma de cuña. A diferencia de otros buitres, vive casi solo de huesos: se los traga enteros, o sube muy alto con huesos grandes e incluso tortugas y los deja caer sobre rocas para romperlos, y luego come la médula y las astillas. Su color naranja óxido se debe a que se baña en barro rico en hierro."
+  },
+  {
+   "k": "A carpenter ant of the rainforest canopy of Borneo, described in 2018, whose minor workers are about 6 mm long. Glands full of sticky, toxic yellow goo run through their whole body: when an enemy threatens the nest, a worker clamps on, tenses its abdomen until the body wall tears and sprays the goo over the attacker, dying in the act. The colonies live in the trees and graze algae, fungi and other microbes off the leaves.",
+   "v": "Una hormiga carpintera del dosel de la selva de Borneo, descrita en 2018, cuyas obreras menores miden unos 6 mm. Glándulas llenas de una sustancia amarilla, pegajosa y tóxica recorren todo su cuerpo: cuando un enemigo amenaza el nido, una obrera se aferra a él, tensa el abdomen hasta que la pared del cuerpo se rompe y rocía la sustancia sobre el atacante, muriendo en el acto. Las colonias viven en los árboles y pastan algas, hongos y otros microbios de las hojas."
+  },
+  {
+   "k": "A big sea cucumber of Indo-Pacific reef sands, up to about 40 cm long, cream to brown and covered in dark eye spots. It crawls slowly over the bottom swallowing sand and digesting the dead matter in it. Disturbed, it shoots a mass of sticky white threads, its Cuvierian tubules, out of its rear; they stretch, swell and tangle the attacker, and are toxic. It grows them back within weeks.",
+   "v": "Un gran pepino de mar de los arenales de arrecife del Indo-Pacífico, de hasta unos 40 cm, de color crema a pardo y cubierto de manchas oculares oscuras. Se arrastra lentamente por el fondo tragando arena y digiriendo la materia muerta que contiene. Si se le molesta, dispara por su parte trasera una masa de hilos blancos pegajosos, sus túbulos de Cuvier, que se estiran, se hinchan y enredan al atacante, y son tóxicos. Los regenera en pocas semanas."
+  },
+  {
+   "k": "The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania. Its back and rear bristle with long black-and-white quills up to 35 cm, and a crest of long bristles runs over its head. Threatened, it raises the quills, stamps and rattles the hollow quills of its tail, then runs backwards into the attacker; the loosely rooted quills stick in, and lions and leopards have died of the wounds.",
+   "v": "El roedor más grande de Europa y África, de hasta unos 85 cm y 27 kg, que vive en colinas, sabanas y matorrales desde Italia y el norte de África hasta Tanzania. Su lomo y su parte trasera están erizados de largas púas blancas y negras de hasta 35 cm, y una cresta de largas cerdas le recorre la cabeza. Cuando se siente amenazado, eriza las púas, patea el suelo y hace sonar las púas huecas de su cola, y luego embiste de espaldas al atacante; las púas, poco sujetas, se clavan, y leones y leopardos han muerto por las heridas."
+  },
+  {
+   "k": "Old World vulture",
+   "v": "Buitre del Viejo Mundo"
+  },
+  {
+   "k": "Sea cucumber",
+   "v": "Pepino de mar"
   }
  ]
 }

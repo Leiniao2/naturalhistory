@@ -4048,5 +4048,53 @@
   "model": "Riojasaurus",
   "script": "riojasaurus_incertus.py",
   "sizeCm": 650
+ },
+ {
+  "id": "naja_nigricollis",
+  "model": "NajaNigricollis",
+  "script": "naja_nigricollis.py",
+  "sizeCm": 180
+ },
+ {
+  "id": "toxotes_jaculatrix",
+  "model": "ToxotesJaculatrix",
+  "script": "toxotes_jaculatrix.py",
+  "sizeCm": 25
+ },
+ {
+  "id": "myxine_glutinosa",
+  "model": "MyxineGlutinosa",
+  "script": "myxine_glutinosa.py",
+  "sizeCm": 50
+ },
+ {
+  "id": "megaptera_novaeangliae",
+  "model": "MegapteraNovaeangliae",
+  "script": "megaptera_novaeangliae.py",
+  "sizeCm": 1400
+ },
+ {
+  "id": "enhydra_lutris",
+  "model": "EnhydraLutris",
+  "script": "enhydra_lutris.py",
+  "sizeCm": 130
+ },
+ {
+  "id": "gypaetus_barbatus",
+  "model": "GypaetusBarbatus",
+  "script": "gypaetus_barbatus.py",
+  "sizeCm": 110
+ },
+ {
+  "id": "bohadschia_argus",
+  "model": "BohadschiaArgus",
+  "script": "bohadschia_argus.py",
+  "sizeCm": 40
+ },
+ {
+  "id": "hystrix_cristata",
+  "model": "HystrixCristata",
+  "script": "hystrix_cristata.py",
+  "sizeCm": 80
  }
 ]

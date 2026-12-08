@@ -277,6 +277,9 @@
       "mapSize": 1024,
       "hero": true
     },
+    "BohadschiaArgus": {
+      "detail": "skin"
+    },
     "Bojophlebia": {
       "detail": "shell"
     },
@@ -756,6 +759,9 @@
     "Encrinus": {
       "detail": "shell"
     },
+    "EnhydraLutris": {
+      "detail": "skin"
+    },
     "EnhydriodonDikikae": {
       "detail": "skin"
     },
@@ -980,6 +986,9 @@
     "Guiyu": {
       "detail": "scales"
     },
+    "GypaetusBarbatus": {
+      "detail": "skin"
+    },
     "Halszkaraptor": {
       "detail": "scales"
     },
@@ -1078,6 +1087,9 @@
       "detail": "scales"
     },
     "HyracodonNebraskensis": {
+      "detail": "skin"
+    },
+    "HystrixCristata": {
       "detail": "skin"
     },
     "Ianthasaurus": {

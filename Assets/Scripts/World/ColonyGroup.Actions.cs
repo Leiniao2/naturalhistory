@@ -16,6 +16,7 @@ namespace NaturalHistory.World
         private float actionWeight;       // 0..1 into the move
         private float puffWeight, feignWeight, hideWeight; // 0..1 into the held poses, eased in and out
         private static readonly Color HideTint = new(0.42f, 0.46f, 0.36f); // drab, the colour of the ground
+        private static readonly Color FireflyGlow = new(1.3f, 1.6f, 0.5f);  // a firefly's lantern, lit
 
         // An action that is its attack for the turn (a tail sweep, a stoop, a kick...)
         public void SpendActionAttack() => SpendAttack();
@@ -46,6 +47,7 @@ namespace NaturalHistory.World
                 if (tau > ActionTime)
                 {
                     if (actionId == AnimalActions.ElectricDischarge) foreach (var m in members) Flash(m, 0f);
+                    if (actionId == AnimalActions.SynchronousFlash) foreach (var m in members) Tint(m, FireflyGlow, 0f);
                     actionStart = -1f;
                     actionId = null;
                 }
@@ -125,16 +127,33 @@ namespace NaturalHistory.World
                 case AnimalActions.BoilingSpray:
                 case AnimalActions.LungeFeed:
                 case AnimalActions.BubbleNet:
+                case AnimalActions.InsulinCloud:
+                case AnimalActions.BeachCharge:
+                case AnimalActions.ShellSmash:
+                case AnimalActions.ArmyRaid:
+                case AnimalActions.CuvierianThreads:
+                case AnimalActions.QuillCharge:
                 {
                     // turns to the target and jabs at it once
                     float jab = Mathf.Max(0f, Mathf.Sin(Mathf.Clamp01(tau / 0.6f) * Mathf.PI));
-                    bool backward = actionId is AnimalActions.TailSlap or AnimalActions.Kick or AnimalActions.BoilingSpray; // tail end toward it
+                    bool backward = actionId is AnimalActions.TailSlap or AnimalActions.Kick or AnimalActions.BoilingSpray
+                                    or AnimalActions.CuvierianThreads or AnimalActions.QuillCharge; // tail end toward it
                     rot = Quaternion.Slerp(rot, backward ? face * Quaternion.Euler(0f, 180f, 0f) : face, w);
                     pos += actionDir * 0.06f * s * jab;
                     if (actionId == AnimalActions.TailSlap) pos += Vector3.up * 0.08f * s * jab;
                     if (actionId is AnimalActions.LungeFeed or AnimalActions.BubbleNet) { pos += actionDir * 0.15f * s * jab + Vector3.up * 0.1f * s * jab; scale *= 1f + 0.15f * jab; }
+                    if (actionId is AnimalActions.BeachCharge or AnimalActions.QuillCharge) pos += actionDir * 0.2f * s * jab; // all the way in
+                    if (actionId == AnimalActions.QuillCharge) scale *= 1f + 0.12f * w; // quills up
                     break;
                 }
+                case AnimalActions.SynchronousFlash:
+                    // its lanterns blink with the others'
+                    Tint(m, FireflyGlow, w * Mathf.Pow(Mathf.Max(0f, Mathf.Sin(t * 6f)), 6f));
+                    break;
+                case AnimalActions.SelfDestruct:
+                    // swells and bursts
+                    scale *= 1f + 0.35f * Mathf.Clamp01(tau / 0.4f) * w;
+                    break;
                 case AnimalActions.ElectricDischarge:
                     Flash(m, w * (0.5f + 0.5f * Mathf.Sin(t * 47f + m.phase * 3f)));
                     scale *= 1f + 0.05f * w * Mathf.Sin(t * 31f);

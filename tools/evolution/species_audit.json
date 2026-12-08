@@ -2164,6 +2164,14 @@
    ]
   }
  },
+ "bohadschia_argus": {
+  "addInnate": {
+   "functions": [
+    "broadcast_spawning",
+    "toxic_skin"
+   ]
+  }
+ },
  "bojophlebia_prokopi": {
   "deny": {
    "behaviors": [
@@ -3751,6 +3759,23 @@
     "path_integration",
     "rafting",
     "sun_compass"
+   ]
+  }
+ },
+ "colobopsis_explodens": {
+  "addInnate": {
+   "behaviors": [
+    "large_societies"
+   ],
+   "functions": [
+    "chemical_spray",
+    "complete_metamorphosis"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "fungus_farming",
+    "wax_combs"
    ]
   }
  },
@@ -6005,6 +6030,25 @@
    ]
   }
  },
+ "enhydra_lutris": {
+  "addInnate": {
+   "behaviors": [
+    "rafting_rest",
+    "tool_use"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "burrow_nests",
+    "burrow_systems"
+   ]
+  },
+  "removeInnate": {
+   "behaviors": [
+    "burrow_systems"
+   ]
+  }
+ },
  "enhydriodon_dikikae": {
   "addInnate": {
    "behaviors": [
@@ -7529,6 +7573,23 @@
    ]
   }
  },
+ "gypaetus_barbatus": {
+  "addInnate": {
+   "behaviors": [
+    "bathing",
+    "scavenging",
+    "tool_use"
+   ],
+   "functions": [
+    "acid_stomach"
+   ]
+  },
+  "deny": {
+   "behaviors": [
+    "nectar_feeding_node"
+   ]
+  }
+ },
  "haemadipsa_japonica": {
   "addInnate": {
    "behaviors": [
@@ -8474,6 +8535,22 @@
   "removeInnate": {
    "functions": [
     "horns"
+   ]
+  }
+ },
+ "hystrix_cristata": {
+  "addInnate": {
+   "behaviors": [
+    "burrow_nests",
+    "threat_display"
+   ],
+   "functions": [
+    "quills"
+   ]
+  },
+  "removeInnate": {
+   "behaviors": [
+    "food_caching"
    ]
   }
  },

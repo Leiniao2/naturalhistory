@@ -37,6 +37,14 @@ namespace NaturalHistory.World
     //  jet       a straight jet of water to the target
     //  slime     a pale cloud of slime swelling round it
     //  boil      a hot white blast with a puff of steam on the target
+    //  flash     fireflies blinking all together over the tiles around
+    //  insulin   a faint milky cloud spreading through the water round it
+    //  surge     a wave of white water breaking over the shore tile
+    //  smash     a crack of light and shell fragments flying off the target
+    //  raid      a dark-red tide of ants spreading out round it
+    //  goo       a burst of sticky yellow spray all round
+    //  threads   white sticky threads stretched out to each foe it tangles
+    //  quills    a puff of dust and a white flash where the quills go in
     public class AnimalActionFx : PhenomenonFx
     {
         private string kind;
@@ -84,7 +92,8 @@ namespace NaturalHistory.World
             float seconds = a.fx switch
             {
                 "ink" => 6f, "spray" or "slime" => 3.5f, "roar" or "alarm" or "sonar" or "howl" or "stampede" or "mud" or "lure" => 3f,
-                "feign" or "kick" or "snap" or "venom" or "jet" => 2f, "camo" => 2.6f, "heat" => 3.2f, _ => 2.4f,
+                "feign" or "kick" or "snap" or "venom" or "jet" or "smash" or "quills" => 2f, "camo" => 2.6f, "heat" => 3.2f,
+                "flash" or "insulin" or "raid" or "threads" => 3f, _ => 2.4f,
             };
             fx.Begin(grid, cell, seconds, Random.Range(0, int.MaxValue));
         }
@@ -182,6 +191,32 @@ namespace NaturalHistory.World
                     flash = AddGlow(3, "Heat");
                     light = AddLight(new Color(1f, 0.55f, 0.2f), 2f);
                     break;
+                case "flash":
+                    sparks = AddGlow(36, "Firefly");
+                    drift = new Vector3[sparks.Length];
+                    for (int i = 0; i < sparks.Length; i++) drift[i] = Quaternion.Euler(0f, R(0f, 360f), 0f) * Vector3.forward * Mathf.Sqrt(R(0f, 1f)) * 2.6f + Vector3.up * R(0.1f, 0.45f);
+                    light = AddLight(new Color(0.85f, 1f, 0.35f), 2.5f);
+                    break;
+                case "insulin":
+                case "raid":
+                case "goo":
+                    puffs = AddSmoke(kind switch { "raid" => 30, "goo" => 22, _ => 18 }, kind);
+                    Spread(puffs.Length, kind switch { "raid" => 0.75f, "goo" => 0.5f, _ => 0.65f }, kind == "goo" ? 0.08f : 0.35f);
+                    if (kind == "goo") flash = AddGlow(1, "Flash");
+                    break;
+                case "surge":
+                case "smash":
+                case "quills":
+                    puffs = AddSmoke(kind == "surge" ? 30 : 18, kind);
+                    delay = new float[puffs.Length];
+                    drift = new Vector3[puffs.Length];
+                    for (int i = 0; i < puffs.Length; i++) { delay[i] = R(0f, 0.15f); drift[i] = new Vector3(R(-1f, 1f), R(0f, 1f), R(-1f, 1f)); }
+                    if (kind != "surge") flash = AddGlow(1, "Flash");
+                    break;
+                case "threads":
+                    if (hits.Count == 0) hits.Add(from + Vector3.forward * s * 0.6f);
+                    sparks = AddGlow(hits.Count * ThreadBeads, "Thread");
+                    break;
                 case "lure":
                     sparks = AddGlow(24, "Lure");
                     drift = new Vector3[sparks.Length];
@@ -238,6 +273,14 @@ namespace NaturalHistory.World
                 case "stoop":    Streak(u); break;
                 case "heat":     Heat(u, t); break;
                 case "lure":     Lure(u, t); break;
+                case "flash":    Fireflies(u, t); break;
+                case "insulin":  Dust(u, new Color(0.88f, 0.93f, 0.96f), 0.14f); break;
+                case "raid":     Dust(u, new Color(0.42f, 0.18f, 0.1f), 0.07f); break;
+                case "goo":      Dust(u, new Color(1f, 0.85f, 0.15f), 0.06f); Pop(u, new Color(1f, 0.9f, 0.4f)); break;
+                case "surge":    SplashAt(u, Mid(0.85f), new Color(0.92f, 0.96f, 1f), 0, puffs.Length, 1.6f); break;
+                case "smash":    SplashAt(u, Mid(0.6f), new Color(0.9f, 0.84f, 0.7f), 0, puffs.Length, 0.6f); Pop(u, new Color(1f, 0.97f, 0.9f)); break;
+                case "quills":   SplashAt(u, Mid(0.6f), new Color(0.55f, 0.48f, 0.38f), 0, puffs.Length, 0.6f); Pop(u, new Color(1f, 1f, 1f)); break;
+                case "threads":  Threads(u); break;
             }
         }
 
@@ -471,6 +514,34 @@ namespace NaturalHistory.World
                 Show(flash[i], at, (0.14f + 0.06f * i) * s * pulse, new Color(1f, 0.5f - 0.1f * i, 0.15f), on * (0.7f - 0.15f * i));
             }
             SetLight(light, at + Vector3.up * 0.2f * s, 2.5f * on);
+        }
+
+        // Fireflies round it, dark, then all blinking together
+        private void Fireflies(float u, float t)
+        {
+            float on = Envelope(u, 0.1f, 0.3f);
+            float blink = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(t * 6f)), 6f); // all at once
+            for (int i = 0; i < sparks.Length; i++)
+            {
+                var at = from + new Vector3(drift[i].x * s, (drift[i].y + 0.03f * Mathf.Sin(t * 1.7f + i)) * s, drift[i].z * s);
+                Show(sparks[i], at, 0.022f * s, new Color(0.85f, 1f, 0.3f), on * (0.08f + 0.92f * blink));
+            }
+            SetLight(light, from + Vector3.up * 0.3f * s, 2.5f * on * blink);
+        }
+
+        // Sticky threads shot out to each foe, sagging, then fading
+        private const int ThreadBeads = 10;
+        private void Threads(float u)
+        {
+            float reach = Ramp(u, 0f, 0.25f);
+            float fade = 1f - Ramp(u, 0.7f, 1f);
+            for (int h = 0; h < hits.Count; h++)
+                for (int i = 0; i < ThreadBeads; i++)
+                {
+                    float f = (i + 1f) / ThreadBeads * reach;
+                    var at = Vector3.Lerp(from, hits[h], f) + Vector3.up * (0.04f - 0.05f * Mathf.Sin(f * Mathf.PI)) * s;
+                    Show(sparks[h * ThreadBeads + i], at, 0.022f * s, new Color(0.97f, 0.97f, 0.92f), 0.9f * fade);
+                }
         }
 
         // Lights hanging on threads round it, twinkling

@@ -49,17 +49,22 @@ namespace NaturalHistory.World
                             GlowLure = "glow_lure", Wallow = "wallow", HeatBall = "heat_ball", GlueSquirt = "glue_squirt",
                             VenomSpit = "venom_spit", Cavitation = "cavitation_snap", WaterJet = "water_jet",
                             BoilingSpray = "boiling_spray",
-                            BubbleNet = "bubble_net";
+                            BubbleNet = "bubble_net",
+                            SynchronousFlash = "synchronous_flash", InsulinCloud = "insulin_cloud", BeachCharge = "beach_charge",
+                            ShellSmash = "shell_smash", ArmyRaid = "army_raid", SelfDestruct = "self_destruct",
+                            CuvierianThreads = "cuvierian_threads", QuillCharge = "quill_charge";
 
         private const float Cowed = 0.7f;      // damage dealt while cowed, startled or blinded
         private const float Puffed = 0.6f;     // damage taken while puffed up
         private const float Alert = 0.85f;     // damage taken after an alarm call
         private const float TinyPrey = 0.05f;  // the lunge feed and bubble net eat animals this small next to it
+        private const int Armoured = 5;        // the shell smash hits twice as hard on a defense this high
+        private const int FlashReach = 3;      // tiles the synchronous flash reaches
 
         private static List<ActionDefinition> all;
         private static readonly Dictionary<(ColonyGroup, string), int> lastUsed = new();
         private static readonly Dictionary<ColonyGroup, int> cowedUntil = new(), puffedUntil = new(), feignUntil = new(),
-                                                             alertUntil = new(), dodgeUntil = new();
+                                                             alertUntil = new(), dodgeUntil = new(), sluggishUntil = new();
         private static readonly Dictionary<ColonyGroup, (int until, HexCell at)> hidden = new();
         private static readonly HashSet<ColonyGroup> rolling = new(); // its next attack is a death roll
 
@@ -70,7 +75,7 @@ namespace NaturalHistory.World
         private static void Reset()
         {
             lastUsed.Clear(); cowedUntil.Clear(); puffedUntil.Clear(); feignUntil.Clear(); alertUntil.Clear();
-            dodgeUntil.Clear(); feignedTurn.Clear(); hidden.Clear(); rolling.Clear();
+            dodgeUntil.Clear(); sluggishUntil.Clear(); feignedTurn.Clear(); hidden.Clear(); rolling.Clear();
         }
 
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
@@ -120,6 +125,9 @@ namespace NaturalHistory.World
             if (a.Targeted && Targets(g, a).Count == 0)
                 return a.target == "line" ? Loc.T("No free way to go") : a.id == LungeFeed || a.id == BubbleNet ? Loc.T("No small prey next to it") : Loc.T("No foe in reach");
             if (a.id == Wallow && g.Hp >= g.MaxHp && g.PoisonTurns == 0) return Loc.T("It is unhurt");
+            if (a.id == SynchronousFlash && Waiting(g).Count == 0) return Loc.T("None of its kind near it is waiting to reproduce");
+            if (a.id is InsulinCloud or ArmyRaid && PreyAround(g).Count == 0) return Loc.T("No prey next to it");
+            if (a.id is SelfDestruct or CuvierianThreads && FoesAround(g, false).Count == 0) return Loc.T("No foe in reach");
             return null;
         }
 
@@ -142,6 +150,7 @@ namespace NaturalHistory.World
                     foreach (var n in grid.GetNeighbors(g.Cell))
                     {
                         if (a.id == LungeFeed || a.id == BubbleNet) { if (Tiny(g, n).Count > 0) list.Add(n); continue; }
+                        if (a.id == BeachCharge) { if (ShorePrey(g, n) != null) list.Add(n); continue; }
                         var foe = Combat.Defender(g, n);
                         if (foe == null) continue;
                         if (a.target == "attack" && !Combat.CanFight(g, foe)) continue;
@@ -168,8 +177,10 @@ namespace NaturalHistory.World
             var hit = new List<ColonyGroup>();
             var path = new List<HexCell>();   // a dash's tiles
             int until = Turn + 1;
-            ColonyGroup foe = a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
+            ColonyGroup foe = a.id == BeachCharge ? ShorePrey(g, target)
+                            : a.target is "foe" ? Combat.Defender(g, target) : a.target == "reach" ? ReachFoe(g, target) : null;
             bool spent = false;               // the dash pays for itself
+            bool gone = false;                // it gave itself up (a burst)
             var origin = g.Cell;
 
             switch (a.id)
@@ -314,6 +325,61 @@ namespace NaturalHistory.World
                     hit.Add(foe);
                     message = Loc.F("The {0} blasted the {1} with boiling spray", A, Name(foe));
                     break;
+
+                // ---------- third batch ----------
+                case SynchronousFlash:
+                    foreach (var copy in Waiting(g)) { copy.lastBred = -999; if (copy.group != null) hit.Add(copy.group); }
+                    message = Loc.F("The {0} flashed in time with its kind: {1} can reproduce again", A, Names(hit));
+                    break;
+                case InsulinCloud:
+                    foreach (var f in PreyAround(g)) { f.Hold(); sluggishUntil[f] = until; hit.Add(f); }
+                    message = Loc.F("The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back", A, Names(hit));
+                    break;
+                case BeachCharge:
+                    Hurt(foe, Combat.Damage(g, foe));
+                    hit.Add(foe);
+                    message = Loc.F("The {0} charged up the shore at the {1}", A, Name(foe));
+                    break;
+                case ShellSmash:
+                {
+                    bool shelled = foe.Stats.defense >= Armoured || Abilities.Has(foe, Abilities.ShellRetreat) || Abilities.Has(foe, Abilities.RollUp);
+                    Hurt(foe, Combat.Damage(g, foe) * (shelled ? 2f : 1f));
+                    hit.Add(foe);
+                    message = shelled ? Loc.F("The {0} smashed the {1}'s armour open", A, Name(foe))
+                                      : Loc.F("The {0} smashed the {1}", A, Name(foe));
+                    break;
+                }
+                case ArmyRaid:
+                {
+                    int fled = 0;
+                    foreach (var f in PreyAround(g))
+                    {
+                        hit.Add(f);
+                        var away = Beyond(g.Cell, f.Cell);
+                        if (away != null && colonies != null && f.CanMove && !f.IsBusy && f.CanEnter(away)
+                            && colonies.OpenTo(away, f) && colonies.NicheFreeFor(away, f) && colonies.Flee(f, away)) { fled++; continue; }
+                        Hurt(f, 0.5f * Combat.Damage(g, f));
+                    }
+                    message = fled == hit.Count ? Loc.F("The {0} raided: {1} fled before it", A, Names(hit))
+                                                : Loc.F("The {0} raided: {1} fled or were overrun", A, Names(hit));
+                    break;
+                }
+                case SelfDestruct:
+                    foreach (var f in FoesAround(g, false)) { Hurt(f, f.MaxHp / 8f); f.Hold(); hit.Add(f); }
+                    gone = true;
+                    message = Loc.F("The {0} burst open and glued down {1}: the group is gone", A, Names(hit));
+                    break;
+                case CuvierianThreads:
+                    foreach (var f in FoesAround(g, false)) { f.Hold(); hit.Add(f); }
+                    Hurt(g, g.MaxHp / 4f);
+                    message = Loc.F("The {0} shot out sticky threads: {1} tangled, losing its next turn", A, Names(hit));
+                    break;
+                case QuillCharge:
+                    Hurt(foe, Combat.Damage(g, foe));
+                    foe.Poison();
+                    hit.Add(foe);
+                    message = Loc.F("The {0} ran backwards into the {1}: its quills are stuck in the wound", A, Name(foe));
+                    break;
                 default:
                     message = Loc.T("Nothing happens");
                     return false;
@@ -335,6 +401,7 @@ namespace NaturalHistory.World
                 var human = g.Owner != null && g.Owner.IsHuman ? g : hit.FirstOrDefault(h => h.Owner != null && h.Owner.IsHuman);
                 Combat.ReportFor(human ?? g, message);
             }
+            if (gone) Combat.Remove(g); // after its effect has set off from where it was
             return true;
         }
 
@@ -358,6 +425,9 @@ namespace NaturalHistory.World
 
         // Alarmed: no ambush on it
         public static bool Alerted(ColonyGroup g) => Active(alertUntil, g);
+
+        // Sluggish from a cone snail's insulin: it can't fight back
+        public static bool Sluggish(ColonyGroup g) => Active(sluggishUntil, g);
 
         // Playing dead (Abilities.Thanatosis): the first predator to go for it in a turn loses
         // interest; look: the preview, which doesn't use it up
@@ -428,6 +498,7 @@ namespace NaturalHistory.World
             if (Active(alertUntil, g)) parts.Add(Loc.T("On guard: can't be ambushed"));
             if (Hidden(g)) parts.Add(Loc.T("Hidden: can't be attacked until it moves or attacks"));
             if (Active(dodgeUntil, g)) parts.Add(Loc.T("Ready to dodge: the next attack misses"));
+            if (Sluggish(g)) parts.Add(Loc.T("Sluggish: can't fight back"));
             return string.Join("\n", parts);
         }
 
@@ -445,11 +516,14 @@ namespace NaturalHistory.World
                 if (a.id is DeathRoll or Ballooning or Stampede or Leap || Blocker(g, a) != null) continue;
                 bool worth = a.id switch
                 {
-                    LungeFeed or BubbleNet => true,
+                    LungeFeed or BubbleNet or BeachCharge => true,
+                    SynchronousFlash => true,
                     Stoop => rng.NextDouble() < 0.5,
                     Wallow => hurt || g.PoisonTurns > 0,
                     Howl => foes.Count > 0,
                     _ when foes.Count == 0 => false,
+                    SelfDestruct => threatened && g.Hp < 0.4f * g.MaxHp, // a last resort
+                    CuvierianThreads => threatened && g.Hp > 0.5f * g.MaxHp,
                     InkJet => threatened && hurt,
                     AlarmCall => threatened,
                     ElectricDischarge => FoesAround(g, true).Count > 0,
@@ -551,6 +625,37 @@ namespace NaturalHistory.World
             if (colonies == null || t == null || Ink.Hides(t)) return list;
             foreach (var o in colonies.GroupsAt(t))
                 if (o?.Definition != null && Foes(g, o) && SameLayer(g, o) && Size(o) <= TinyPrey * Size(g)) list.Add(o);
+            return list;
+        }
+
+        // Foreign groups next to it in its layer that it hunts (the insulin cloud's fish, the army raid's prey)
+        private static List<ColonyGroup> PreyAround(ColonyGroup g) =>
+            FoesAround(g, false).Where(f => Combat.IsPredation(g, f) && Combat.CanFight(g, f)).ToList();
+
+        // The prey it would snatch from land tile t from the water (a beach charge): the biggest it can fight, any layer
+        private static ColonyGroup ShorePrey(ColonyGroup g, HexCell t)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || t == null || g.Cell == null || !g.Cell.IsWater || t.IsWater || t.Terrain == null || Ink.Hides(t)) return null;
+            return colonies.GroupsAt(t)
+                .Where(o => o?.Definition != null && Foes(g, o) && !Hidden(o) && Combat.IsPredation(g, o) && Combat.CanFight(g, o))
+                .OrderByDescending(Size)
+                .FirstOrDefault();
+        }
+
+        // Its player's groups of its species within FlashReach tiles, itself included, that have to wait
+        // to reproduce again (none for wild groups, which don't reproduce on orders)
+        private static List<Evolution.OwnedCopy> Waiting(ColonyGroup g)
+        {
+            var list = new List<Evolution.OwnedCopy>();
+            var manager = Evolution.EvolutionManager.Instance;
+            var grid = HexGrid.Instance;
+            if (manager == null || grid == null || g.Owner == null || g.Cell == null) return list;
+            var near = new HashSet<HexCell>(grid.GetCellsInRange(g.Cell, FlashReach)) { g.Cell };
+            foreach (var copy in manager.Copies)
+                if (copy.group != null && copy.group.Owner == g.Owner && copy.group.Definition == g.Definition
+                    && copy.group.Cell != null && near.Contains(copy.group.Cell) && !copy.JustBorn && manager.TurnsUntilReproduce(copy) > 0)
+                    list.Add(copy);
             return list;
         }
 

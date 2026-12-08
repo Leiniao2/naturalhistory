@@ -33111,6 +33111,174 @@
   {
    "k": "(left behind: {0})",
    "v": "（失われた形質：{0}）"
+  },
+  {
+   "k": "None of its kind near it is waiting to reproduce",
+   "v": "近くに繁殖待ちの同種がいない"
+  },
+  {
+   "k": "No prey next to it",
+   "v": "隣に獲物がいない"
+  },
+  {
+   "k": "The {0} flashed in time with its kind: {1} can reproduce again",
+   "v": "{0}が仲間と同期して発光した：再び繁殖可能 {1}"
+  },
+  {
+   "k": "The {0} let out insulin: {1} sluggish, losing its next turn and unable to fight back",
+   "v": "{0}がインスリンを放った：鈍った {1}（次のターンを失い、反撃できない）"
+  },
+  {
+   "k": "The {0} charged up the shore at the {1}",
+   "v": "{0}が岸に乗り上げて{1}を襲った"
+  },
+  {
+   "k": "The {0} smashed the {1}'s armour open",
+   "v": "{0}が{1}の装甲を叩き割った"
+  },
+  {
+   "k": "The {0} smashed the {1}",
+   "v": "{0}が{1}を叩きつけた"
+  },
+  {
+   "k": "The {0} raided: {1} fled before it",
+   "v": "{0}が襲撃した：逃げ出した {1}"
+  },
+  {
+   "k": "The {0} raided: {1} fled or were overrun",
+   "v": "{0}が襲撃した：逃げたか蹴散らされた {1}"
+  },
+  {
+   "k": "The {0} burst open and glued down {1}: the group is gone",
+   "v": "{0}が破裂して{1}を粘液で固めた：群れは消えた"
+  },
+  {
+   "k": "The {0} shot out sticky threads: {1} tangled, losing its next turn",
+   "v": "{0}が粘着糸を放った：絡め取られた {1}（次のターンを失う）"
+  },
+  {
+   "k": "The {0} ran backwards into the {1}: its quills are stuck in the wound",
+   "v": "{0}が後ろ向きに{1}へ突進した：とげが傷口に刺さった"
+  },
+  {
+   "k": "Sluggish: can't fight back",
+   "v": "鈍化：反撃できない"
+  },
+  {
+   "k": "the {0} was too sluggish to fight back",
+   "v": "{0}は鈍っていて反撃できなかった"
+  },
+  {
+   "k": "Synchronous flash",
+   "v": "同期発光"
+  },
+  {
+   "k": "Insulin cloud",
+   "v": "インスリンの雲"
+  },
+  {
+   "k": "Beach charge",
+   "v": "浜辺の奇襲"
+  },
+  {
+   "k": "Shell smash",
+   "v": "殻割り"
+  },
+  {
+   "k": "Army raid",
+   "v": "一斉襲撃"
+  },
+  {
+   "k": "Burst",
+   "v": "自爆"
+  },
+  {
+   "k": "Sticky threads",
+   "v": "粘着糸"
+  },
+  {
+   "k": "Quill charge",
+   "v": "とげ突進"
+  },
+  {
+   "k": "Flashes in time with every firefly around it, as these fireflies do together on early summer nights to find mates: its side's groups of its species within 3 tiles can reproduce again at once (they still pay for it as usual).",
+   "v": "初夏の夜にこのホタルたちが相手を探して一斉に光るように、周りのホタルすべてと同時に光る：3マス以内にいる味方の同種の群れは、すぐにもう一度繁殖できる（コストは通常どおり支払う）。"
+  },
+  {
+   "k": "Lets a cloud of insulin into the water: the fish next to it that it hunts go sluggish with low blood sugar, lose their next turn and can't fight back when attacked until the end of the next turn.",
+   "v": "水中にインスリンの雲を放つ：隣にいる、獲物とする魚は低血糖で動きが鈍り、次のターンを失い、次のターン終了まで攻撃されても反撃できない。"
+  },
+  {
+   "k": "Charges up onto the beach, or washes a wave over the ice, to snatch one of its prey from a land tile next to its water: a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "浜に乗り上げるか、波を起こして氷の上を洗い、自分の水域に隣接する陸のマスから獲物を1匹さらう：反撃なしで通常の一撃を与える。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Breaks into armour: the sea otter cracks shells on a stone on its chest, the bearded vulture drops bones and tortoises onto rocks from a height. A normal blow on an animal next to it, twice as hard if it has a shell, rolls up or is heavily armoured (defense 5 or more), with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "装甲を打ち破る：ラッコは胸にのせた石で貝を割り、ヒゲワシは骨やカメを高所から岩に落とす。隣の動物に反撃なしで通常の一撃を与え、相手が殻をもつ、体を丸める、または重装甲（防御5以上）なら2倍のダメージになる。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "The colony floods out in a raid: each animal it hunts next to it flees a tile away from it, or, with nowhere to go, takes half a normal blow, with no counterattack. It is its attack for the turn; it never kills.",
+   "v": "コロニーがあふれ出して襲撃する：隣にいる獲物の動物はそれぞれ1マス離れて逃げ、逃げ場がなければ通常の一撃の半分のダメージを受ける。反撃なし。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Its workers burst their own bodies and spray sticky yellow poison over the attackers: every foreign animal next to it loses an eighth of its HP and is glued down (no actions next turn). The group itself is gone.",
+   "v": "働きアリが自らの体を破裂させ、粘つく黄色い毒を攻撃者に浴びせる：隣にいる他勢力の動物すべてがHPの8分の1を失い、粘液で固められる（次のターン行動不可）。群れ自体は消える。"
+  },
+  {
+   "k": "Shoots sticky white threads out of its rear: the foreign animals next to it are tangled up and lose their next turn, and it loses a quarter of its HP (it regrows them).",
+   "v": "体の後端から粘つく白い糸を放つ：隣にいる他勢力の動物は絡め取られて次のターンを失い、自分はHPの4分の1を失う（糸は再生する）。"
+  },
+  {
+   "k": "Raises its quills and runs backwards into an animal next to it: a normal blow, with no counterattack, and the quills left in the wound poison it, losing a fifth of its HP when the turn ends. It is its attack for the turn; it never kills.",
+   "v": "とげを逆立て、隣の動物に後ろ向きに突進する：反撃なしで通常の一撃を与え、傷口に残ったとげの毒で、相手はターン終了時にHPの5分の1を失う。このターンの攻撃として扱う。とどめは刺さない。"
+  },
+  {
+   "k": "Sea Otter",
+   "v": "ラッコ"
+  },
+  {
+   "k": "Bearded Vulture",
+   "v": "ヒゲワシ"
+  },
+  {
+   "k": "Exploding Ant",
+   "v": "ジバクアリ"
+  },
+  {
+   "k": "Leopard Sea Cucumber",
+   "v": "ジャノメナマコ"
+  },
+  {
+   "k": "Crested Porcupine",
+   "v": "タテガミヤマアラシ"
+  },
+  {
+   "k": "The smallest marine mammal and the heaviest member of the weasel family, up to about 1.4 m long and 45 kg, living in the kelp forests of the North Pacific. It has no blubber and keeps warm with the densest fur of any animal, up to a million hairs per square centimetre. Floating on its back, it cracks sea urchins, clams and abalone open on a stone balanced on its chest, one of the few mammals that use tools; by eating the urchins it keeps whole kelp forests from being grazed away.",
+   "v": "最小の海生哺乳類で、イタチ科で最も重い動物でもある。体長は最大約1.4メートル、体重45キロに達し、北太平洋のケルプの森にすむ。脂肪層をもたず、1平方センチあたり最大100万本という動物界で最も密な毛皮で体温を保つ。仰向けに浮かび、胸にのせた石でウニや二枚貝、アワビを割る、道具を使う数少ない哺乳類の一つである。ウニを食べることで、ケルプの森全体が食べ尽くされるのを防いでいる。"
+  },
+  {
+   "k": "A huge vulture of high mountains from the Pyrenees to the Himalaya and East Africa, with a wingspan of up to 2.8 m, long narrow wings and a wedge-shaped tail. Unlike other vultures it lives almost entirely on bones: it swallows them whole, or carries big bones and even tortoises high up and drops them onto rocks to smash them, then eats the marrow and splinters. Its rusty orange colour comes from bathing in iron-rich mud.",
+   "v": "ピレネー山脈からヒマラヤ、東アフリカにかけての高山にすむ巨大なハゲワシで、翼開長は最大2.8メートル、細長い翼とくさび形の尾をもつ。ほかのハゲワシと違ってほぼ骨だけを食べる：骨を丸呑みにするか、大きな骨やカメまで高く運んで岩に落として砕き、骨髄や破片を食べる。さびたオレンジ色は、鉄分の多い泥で水浴びをすることでつく。"
+  },
+  {
+   "k": "A carpenter ant of the rainforest canopy of Borneo, described in 2018, whose minor workers are about 6 mm long. Glands full of sticky, toxic yellow goo run through their whole body: when an enemy threatens the nest, a worker clamps on, tenses its abdomen until the body wall tears and sprays the goo over the attacker, dying in the act. The colonies live in the trees and graze algae, fungi and other microbes off the leaves.",
+   "v": "ボルネオの熱帯雨林の林冠にすむオオアリの仲間で、2018年に記載された。小型働きアリの体長は約6ミリ。粘つく有毒な黄色い液で満たされた腺が全身に通っている：敵が巣を脅かすと、働きアリは相手に食らいつき、体壁が裂けるまで腹部に力を込め、液を攻撃者に浴びせて自らも死ぬ。コロニーは樹上で暮らし、葉の表面の藻類や菌類などの微生物を食べる。"
+  },
+  {
+   "k": "A big sea cucumber of Indo-Pacific reef sands, up to about 40 cm long, cream to brown and covered in dark eye spots. It crawls slowly over the bottom swallowing sand and digesting the dead matter in it. Disturbed, it shoots a mass of sticky white threads, its Cuvierian tubules, out of its rear; they stretch, swell and tangle the attacker, and are toxic. It grows them back within weeks.",
+   "v": "インド太平洋のサンゴ礁の砂地にすむ大型のナマコで、体長は最大約40センチ、クリーム色から褐色の体に黒っぽい眼状紋が散らばる。海底をゆっくり這いながら砂を飲み込み、中の有機物を消化する。刺激を受けると、キュビエ器官と呼ばれる粘つく白い糸の塊を体の後端から放つ。糸は伸び、膨らんで攻撃者に絡みつき、毒もある。数週間で再生する。"
+  },
+  {
+   "k": "The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania. Its back and rear bristle with long black-and-white quills up to 35 cm, and a crest of long bristles runs over its head. Threatened, it raises the quills, stamps and rattles the hollow quills of its tail, then runs backwards into the attacker; the loosely rooted quills stick in, and lions and leopards have died of the wounds.",
+   "v": "ヨーロッパとアフリカで最大の齧歯類で、体長は最大約85センチ、体重27キロに達し、イタリアと北アフリカからタンザニアにかけての丘陵、サバンナ、低木林にすむ。背中と後半身には長さ35センチにもなる白黒の長いとげが生え、頭には長い剛毛のたてがみがある。脅されるととげを逆立て、足を踏み鳴らし、尾の中空のとげを鳴らしてから、後ろ向きに攻撃者へ突進する。抜けやすいとげが突き刺さり、ライオンやヒョウがその傷で死んだこともある。"
+  },
+  {
+   "k": "Old World vulture",
+   "v": "ハゲワシ類"
+  },
+  {
+   "k": "Sea cucumber",
+   "v": "ナマコ"
   }
  ]
 }

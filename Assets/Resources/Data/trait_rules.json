@@ -2366,6 +2366,24 @@
    ]
   },
   {
+   "group": "Old World vulture",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Ophiacodontid synapsid",
    "tags": [
     "Animal",
@@ -3349,6 +3367,14 @@
    "tags": [
     "Animal",
     "Cnidarian"
+   ]
+  },
+  {
+   "group": "Sea cucumber",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Echinoderm"
    ]
   },
   {
@@ -7688,6 +7714,14 @@
    ]
   },
   {
+   "key": "Old World vulture",
+   "functions": [],
+   "behaviors": [
+    "pair_bonds",
+    "nest_defence"
+   ]
+  },
+  {
    "key": "Sea eagle",
    "functions": [],
    "behaviors": [
@@ -11193,6 +11227,14 @@
    ]
   },
   {
+   "species": "colobopsis_explodens",
+   "functions": [],
+   "behaviors": [
+    "fungus_farming",
+    "wax_combs"
+   ]
+  },
+  {
    "species": "columnaria_alveolata",
    "functions": [],
    "behaviors": [
@@ -12278,6 +12320,14 @@
    ]
   },
   {
+   "species": "enhydra_lutris",
+   "functions": [],
+   "behaviors": [
+    "burrow_nests",
+    "burrow_systems"
+   ]
+  },
+  {
    "species": "enhydriodon_dikikae",
    "functions": [],
    "behaviors": [
@@ -12971,6 +13021,13 @@
     "aggression",
     "foraging",
     "winner_effect"
+   ]
+  },
+  {
+   "species": "gypaetus_barbatus",
+   "functions": [],
+   "behaviors": [
+    "nectar_feeding_node"
    ]
   },
   {
@@ -20174,6 +20231,14 @@
    ]
   },
   {
+   "species": "bohadschia_argus",
+   "functions": [
+    "broadcast_spawning",
+    "toxic_skin"
+   ],
+   "behaviors": []
+  },
+  {
    "species": "borealopelta_markmitchelli",
    "functions": [
     "beak",
@@ -20940,6 +21005,16 @@
    ],
    "behaviors": [
     "facing_current"
+   ]
+  },
+  {
+   "species": "colobopsis_explodens",
+   "functions": [
+    "chemical_spray",
+    "complete_metamorphosis"
+   ],
+   "behaviors": [
+    "large_societies"
    ]
   },
   {
@@ -21887,6 +21962,14 @@
    "behaviors": []
   },
   {
+   "species": "enhydra_lutris",
+   "functions": [],
+   "behaviors": [
+    "rafting_rest",
+    "tool_use"
+   ]
+  },
+  {
    "species": "enhydriodon_dikikae",
    "functions": [],
    "behaviors": [
@@ -22587,6 +22670,17 @@
    ]
   },
   {
+   "species": "gypaetus_barbatus",
+   "functions": [
+    "acid_stomach"
+   ],
+   "behaviors": [
+    "bathing",
+    "scavenging",
+    "tool_use"
+   ]
+  },
+  {
    "species": "haemadipsa_japonica",
    "functions": [
     "chemoreceptors",
@@ -23019,6 +23113,16 @@
    "functions": [],
    "behaviors": [
     "plant_feeding"
+   ]
+  },
+  {
+   "species": "hystrix_cristata",
+   "functions": [
+    "quills"
+   ],
+   "behaviors": [
+    "burrow_nests",
+    "threat_display"
    ]
   },
   {
@@ -28147,6 +28251,13 @@
    "behaviors": []
   },
   {
+   "species": "enhydra_lutris",
+   "functions": [],
+   "behaviors": [
+    "burrow_systems"
+   ]
+  },
+  {
    "species": "eohippus_angustidens",
    "functions": [],
    "behaviors": [
@@ -28394,6 +28505,13 @@
     "horns"
    ],
    "behaviors": []
+  },
+  {
+   "species": "hystrix_cristata",
+   "functions": [],
+   "behaviors": [
+    "food_caching"
+   ]
   },
   {
    "species": "icaronycteris_index",
