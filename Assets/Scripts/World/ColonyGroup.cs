@@ -587,11 +587,15 @@ namespace NaturalHistory.World
             var root = transform.localPosition;         // in rootCell's space (the root is not rotated or scaled)
             var at   = new Vector3(root.x + pos.x, 0f, root.z + pos.z);
             pos.y += grid.GroundHeight(rootCell, at) - root.y;
+            // on the seabed (under view): its relief round the tile's depth (DepthOffset)
+            float floor0 = OnSeabed ? grid.UnderSurface(rootCell) : 0f;
+            float Ground(Vector3 p) => OnSeabed ? grid.UnderFloorAt(rootCell, new Vector2(p.x, p.z)) : grid.GroundHeight(rootCell, p);
+            if (OnSeabed) pos.y += Ground(at) - floor0;
 
             // slope from samples about half a body length around the animal
             float r  = Mathf.Clamp(m.span * 0.35f, 0.03f, 0.4f);
-            float dx = grid.GroundHeight(rootCell, at + Vector3.right * r)   - grid.GroundHeight(rootCell, at - Vector3.right * r);
-            float dz = grid.GroundHeight(rootCell, at + Vector3.forward * r) - grid.GroundHeight(rootCell, at - Vector3.forward * r);
+            float dx = Ground(at + Vector3.right * r)   - Ground(at - Vector3.right * r);
+            float dz = Ground(at + Vector3.forward * r) - Ground(at - Vector3.forward * r);
             var normal = new Vector3(-dx / (2f * r), 1f, -dz / (2f * r)).normalized;
             var target = Quaternion.RotateTowards(Quaternion.identity, Quaternion.FromToRotation(Vector3.up, normal), MaxGroundTilt);
             // the slope changes direction at the tile rims; ease into it instead of snapping

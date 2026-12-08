@@ -726,6 +726,7 @@ namespace NaturalHistory.World
                 bool visible = UnderView.Shows(g);
                 var cell = g.Cell;
                 float depth = 0f;
+                bool seabed = false;
                 if (UnderView.On && cell != null && cell.Terrain != null)
                 {
                     // down to the seabed in the under view: bottom dwellers onto it, swimmers half way;
@@ -733,10 +734,12 @@ namespace NaturalHistory.World
                     depth = cell.SurfaceHeight - UnderSurface(cell);
                     bool bottom = !cell.IsWater || g.Niche == Niche.Benthic || Niches.OnSeabed(g.Definition);
                     if (!bottom) depth *= 0.5f;
+                    seabed = bottom && cell.IsWater;
                 }
                 else if (UnderView.Sky && visible && cell != null)
                     depth = -Mathf.Max(0f, SkyLayer.DeckHeight + 0.05f - (cell.transform.position.y + cell.SurfaceHeight)); // up above the clouds
                 g.DepthOffset = depth;
+                g.OnSeabed = seabed;
                 foreach (var rend in g.GetComponentsInChildren<Renderer>(true))
                     if (rend.enabled != visible) rend.enabled = visible;
             }
