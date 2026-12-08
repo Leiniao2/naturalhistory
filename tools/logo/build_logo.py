@@ -9,6 +9,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.boundsPen import BoundsPen
 
 S = os.path.dirname(os.path.abspath(__file__))
 FD = os.path.join(S, '..', '..', 'steam', 'logo', 'fonts')
@@ -61,7 +62,7 @@ def text(font, s, size, tracking=0.0):
     names = [cmap.get(ord(ch)) for ch in s]
     for i, g in enumerate(names):
         if g is None: raise SystemExit(f'missing glyph for {s[i]!r}')
-        if prev: x += KERN[id(font)].get((prev, g), 0) * k
+        if prev: x += KERN.setdefault(id(font), kern_pairs(font)).get((prev, g), 0) * k
         gs[g].draw(TransformPen(pen, (k, 0, 0, -k, x, 0)))
         x += hmtx[g][0] * k
         if i < len(names) - 1: x += tracking * size
@@ -152,6 +153,53 @@ def horizontal(color, emblem_color, tag=None, tag_color=None):
         w = max(w, tw + 4)
     return svg(x + w + pad, H, body, 'Natural History')
 
+# ---------- the title screen's logo in each language (Loc.Languages) ----------
+FORUM = load(os.path.join(FD, 'Forum-Regular.ttf'), 400)  # Cinzel-like Roman capitals with Cyrillic
+def cjk(name): return load(os.path.join(FD, f'NotoSerif{name}-Title.ttf'), 600)  # subset to the title's characters
+TITLES = {  # the wordmark's lines and its font, size and tracking, and a stroke to embolden a light font (en is logo_horizontal_notag)
+    'de': (['NATURGESCHICHTE'], CINZEL, 120, 0.06),
+    'es': (['HISTORIA', 'NATURAL'], CINZEL, 120, 0.06),
+    'fr': (['HISTOIRE', 'NATURELLE'], CINZEL, 120, 0.06),
+    'it': (['STORIA', 'NATURALE'], CINZEL, 120, 0.06),
+    'pt': (['HISTÓRIA', 'NATURAL'], CINZEL, 120, 0.06),
+    'ru': (['ЕСТЕСТВЕННАЯ', 'ИСТОРИЯ'], FORUM, 132, 0.07, 4.5),  # Forum has one weight, lighter than Cinzel 600
+    'zh': (['自然史'], cjk('SC'), 200, 0.18),
+    'ja': (['自然史'], cjk('JP'), 200, 0.18),
+    'ko': (['자연사'], cjk('KR'), 200, 0.18),
+}
+
+def ink_bounds(font, s, size, tracking):
+    """Top and bottom (y down, baseline 0) of what text() draws for s."""
+    upm = font['head'].unitsPerEm; k = size / upm
+    cmap = font.getBestCmap(); gs = font.getGlyphSet(); hmtx = font['hmtx']
+    pen = BoundsPen(gs); x = 0.0
+    for ch in s:
+        g = cmap[ord(ch)]
+        gs[g].draw(TransformPen(pen, (k, 0, 0, -k, x, 0)))
+        x += hmtx[g][0] * k + tracking * size
+    return pen.bounds[1], pen.bounds[3]
+
+def title(lines, font, size, tracking, stroke=0.0, color=GOLD):
+    """As horizontal(GOLD, GOLD) with no tagline, the wordmark in another language: one or two lines."""
+    lead = 32
+    rows = []
+    for line in lines:
+        d, w = text(font, line, size, tracking)
+        top, bottom = ink_bounds(font, line, size, tracking)
+        rows.append((d, w, top, bottom))
+    textH = sum(b - t for _, _, t, b in rows) + lead * (len(rows) - 1)
+    E = max(textH + 40, 300)
+    pad = 20; x = pad
+    H = E + 2 * pad
+    body = emblem(x + E / 2, H / 2, E, color); x += E + 50
+    body += f'<rect x="{x:.2f}" y="{(H-E*0.9)/2:.2f}" width="3" height="{E*0.9:.2f}" fill="{color}"/>'; x += 3 + 50
+    y = (H - textH) / 2
+    for d, w, top, bottom in rows:
+        outline = f' stroke="{color}" stroke-width="{stroke}" stroke-linejoin="round"' if stroke else ''
+        body += f'<path transform="translate({x:.2f} {y-top:.2f})" d="{d}" fill="{color}"{outline}/>'
+        y += bottom - top + lead
+    return svg(x + max(w for _, w, _, _ in rows) + pad, H, body, 'Natural History')
+
 def icon(size=1024):
     r = size * 0.22
     body = f'<rect width="{size}" height="{size}" rx="{r:.0f}" fill="#0D1719"/>' + emblem(size / 2, size / 2, size * 0.78, GOLD)
@@ -167,6 +215,7 @@ files = {
     'logo_horizontal_notag_src.svg': horizontal(GOLD, GOLD),
     'app_icon_src.svg': icon(),
 }
+files.update({f'title_{code}_src.svg': title(*t) for code, t in TITLES.items()})
 for n, s in files.items():
     open(os.path.join(OUT, n), 'w').write(s)
     import re

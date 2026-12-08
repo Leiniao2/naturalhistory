@@ -279,7 +279,7 @@ namespace NaturalHistory.Progression
         // The bound species has every prerequisite it can have (EvolutionData.Blocks)
         private bool PrerequisitesMet(ProgressionTree tree, TreeNodeDefinition node) => !MissingPrerequisites(tree, node).Any();
 
-        private IEnumerable<string> MissingPrerequisites(ProgressionTree tree, TreeNodeDefinition node)
+        public IEnumerable<string> MissingPrerequisites(ProgressionTree tree, TreeNodeDefinition node)
         {
             foreach (var id in node.prerequisites)
             {

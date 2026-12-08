@@ -9305,10 +9305,6 @@
    "v": "棒轮藻"
   },
   {
-   "k": "Claw Duels",
-   "v": "螯钳决斗"
-  },
-  {
    "k": "Cleaner fish and shrimp service visiting 'clients'.",
    "v": "清洁鱼和清洁虾为来访的“顾客”服务。"
   },
@@ -18667,10 +18663,6 @@
   {
    "k": "Six-layered cortex for flexible behaviour (mammals).",
    "v": "六层皮层带来灵活的行为（哺乳动物）。"
-  },
-  {
-   "k": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-   "v": "互相打量并用螯钳扭打（甲壳类、蝎子）。"
   },
   {
    "k": "Skin Breathing",
@@ -28037,8 +28029,8 @@
    "v": "建立"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
-   "v": "在此定居，建立新的栖息中心（须距其他任何中心超过{0}格）：这群动物将融入中心而消失。每个中心每回合提供{1} EP，你的动物在中心所在格上回复HP速度加倍。对手的动物踏入中心即会将其摧毁。"
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "在此定居，建立新的栖息中心（须距其他任何中心超过{0}格）：这群动物将融入中心而消失。每个中心每回合提供{1} EP，你的动物在中心所在格上回复HP速度加倍。对手的动物踏入中心即会将其占领。"
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -28093,8 +28085,8 @@
    "v": "{0}的栖息地中心"
   },
   {
-   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
-   "v": "你发现了{0}，这是{1}的一个栖息地中心。它每回合为对方带来 EP；你的动物走上去就能摧毁它。"
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.",
+   "v": "你发现了{0}，这是{1}的一个栖息地中心。它每回合为对方带来 EP；你的动物走上去就能占领它。"
   },
   {
    "k": "Vast Eurasia",
@@ -37017,12 +37009,12 @@
    "v": "你的最后一只动物不能定居成为栖息地中心。"
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
-   "v": "对手的动物走上你的栖息地中心就会将其摧毁。要守护好它们。"
+   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
+   "v": "对手的动物走上你的栖息地中心就会将其占领，或将其夷平。要守护好它们。"
   },
   {
-   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
-   "v": "你的每个族群都会占据所在格及周围六格，除非那些格子已被其他玩家或野生族群占据。"
+   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
+   "v": "你的每个族群只占据自己所在的一格；栖息地中心和你建造的设施还会占据周围一圈六格。野生动物不会进入你的势力范围，对手的动物则可以。"
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -37351,6 +37343,78 @@
   {
    "k": "Sea cucumber",
    "v": "海参"
+  },
+  {
+   "k": "{0} has been taken over by {1}",
+   "v": "{0}已被{1}占领"
+  },
+  {
+   "k": "You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).",
+   "v": "你占领了{1}的{0}：它现在是你的中心了。本回合结束前，你也可以改为将其夷平（夷平）。"
+  },
+  {
+   "k": "Until this turn ends you can raze it instead (Raze).",
+   "v": "本回合结束前，你也可以改为将其夷平（夷平）。"
+  },
+  {
+   "k": "{0} razed",
+   "v": "已夷平{0}"
+  },
+  {
+   "k": "Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.",
+   "v": "要夷平{0}而不是保留它吗？它将永久消失：你和任何人都不会再从中获得 EP 或势力范围。"
+  },
+  {
+   "k": "Raze",
+   "v": "夷平"
+  },
+  {
+   "k": "Raze {0}",
+   "v": "夷平{0}"
+  },
+  {
+   "k": "Not for this species: {0}",
+   "v": "不适用于该物种：{0}"
+  },
+  {
+   "k": "first {0}",
+   "v": "先获得{0}"
+  },
+  {
+   "k": "from the {0}",
+   "v": "{0}起"
+  },
+  {
+   "k": "To get it: {0}",
+   "v": "获得方式：{0}"
+  },
+  {
+   "k": "Ready to acquire",
+   "v": "即将获得"
+  },
+  {
+   "k": "algae",
+   "v": "藻类"
+  },
+  {
+   "k": "early land plants",
+   "v": "早期陆生植物"
+  },
+  {
+   "k": "ferns and spore trees",
+   "v": "蕨类与孢子树"
+  },
+  {
+   "k": "early seed plants",
+   "v": "早期种子植物"
+  },
+  {
+   "k": "conifers and cycads",
+   "v": "针叶树与苏铁"
+  },
+  {
+   "k": "cliffs and canyons",
+   "v": "峭壁与峡谷"
   }
  ]
 }

@@ -497,7 +497,7 @@ E = {
  "reciprocal_altruism":["Mammal","Bird"],"mixed_species_flocks":["Bird","Mammal","Fish"],
  "matriarchs":["Mammal"],"traditions":["Mammal","Bird"],"large_societies":["Primate","Insect"],
  "creches":["Bird","Mammal","Dinosaur"],"herding":["Vertebrate"],"schooling":["Fish","Cephalopod","Chordate","Mammal"],
- "claw_duels":["Crustacean","Chelicerate","Marine arthropod"],"antler_tournaments":["Ungulate"],
+ "antler_tournaments":["Ungulate"],
  "rutting_season":["Mammal"],"harems":["Mammal"],"head_butting":["Dinosaur","Mammal","Reptile","Synapsid"],
  "border_patrols":["Mammal","Insect"],"infanticide":["Mammal"],"siblicide":["Bird","Archosaur"],
  "overgrowth_fights":["Cnidarian","Sponge"],

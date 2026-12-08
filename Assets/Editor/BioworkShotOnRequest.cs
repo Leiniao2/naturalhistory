@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NaturalHistory.Core;
+using NaturalHistory.Data;
 using NaturalHistory.World;
 using UnityEditor;
 using UnityEngine;
@@ -13,7 +14,9 @@ namespace NaturalHistory.EditorTools
     // material on a tile-sized hexagon of ground or seabed, from the game camera's angle, to
     // Temp/nh_bioworks/<id>.png, and all of them on Temp/nh_bioworks/sheet.png (in the order listed in
     // Temp/nh_bioworks.txt, with each model's vertex count). The request is one line: a seed, then
-    // optionally the ids to shoot (all if none). Temp/nh_bioworks_<name>.request writes to
+    // optionally the ids to shoot (all if none); "id:species" shoots the work as that species builds it
+    // (BioworkLook), "id:*" once for each of its builders, and "*:*" every work for every builder.
+    // Temp/nh_bioworks_<name>.request writes to
     // Temp/nh_bioworks_<name>/ and Temp/nh_bioworks_<name>.txt instead, so several can be asked for at
     // once. Temp/nh_refresh.request makes the editor pick up changed scripts (AssetDatabase.Refresh)
     // without being brought to the front. As SpeciesShotOnRequest, the objects it adds to the open
@@ -22,7 +25,7 @@ namespace NaturalHistory.EditorTools
     public static class BioworkShotOnRequest
     {
         private const string Refresh = "Temp/nh_refresh.request";
-        private const int Size = 640, SheetCols = 5, Thumb = 320;
+        private const int Size = 640, SheetCols = 5, Thumb = 320, MaxSheetRows = 6;
 
         // the works on the sea floor; the others are drawn on land
         private static readonly HashSet<string> Sea = new()
@@ -50,12 +53,29 @@ namespace NaturalHistory.EditorTools
             var material = Resources.Load<Material>("Materials/MapFeatures");
             var json = Resources.Load<TextAsset>("Data/bioworks");
             if (material == null || json == null) { File.WriteAllText(logPath, "no material or bioworks.json"); return; }
-            var shots = new List<(string name, string id, GeologicalAge age)>();
+            if (GameDataLoader.Species == null) GameDataLoader.Initialize();
+            var shots = new List<(string name, string id, GeologicalAge age, SpeciesDefinition builder)>();
+            var works = JsonUtility.FromJson<BioworksFile>(json.text).bioworks;
             foreach (var id in Ids(json.text))
             {
-                if (only.Count > 0 && !only.Contains(id)) continue;
-                if (id == "coral_reef") shots.Add(("coral_reef_paleozoic", id, GeologicalAge.Permian)); // tabulate and rugose corals
-                shots.Add((id, id, GeologicalAge.Quaternary));
+                var asked = only.Where(o => o == id || o.StartsWith(id + ":") || o.StartsWith("*:")).ToList();
+                if (only.Count > 0 && asked.Count == 0) continue;
+                var work = works.FirstOrDefault(w => w.id == id);
+                foreach (var o in asked.DefaultIfEmpty(id))
+                {
+                    string who = o.Contains(':') ? o.Substring(o.IndexOf(':') + 1) : null;
+                    var builders = who == null ? new List<SpeciesDefinition> { null }
+                        : who == "*" ? GameDataLoader.Species.Where(d => d != null && Bioworks.Builds(work, d)).ToList()
+                        : new List<SpeciesDefinition> { GameDataLoader.GetSpecies(who) };
+                    foreach (var builder in builders)
+                    {
+                        // a builder's work in its own period; the generic coral reef also as Paleozoic corals
+                        var age = builder != null && System.Enum.TryParse(builder.firstAge, true, out GeologicalAge first) ? first : GeologicalAge.Quaternary;
+                        string name = builder != null ? $"{id}__{builder.id}" : id;
+                        if (builder == null && id == "coral_reef") shots.Add(("coral_reef_paleozoic", id, GeologicalAge.Permian, null)); // tabulate and rugose corals
+                        shots.Add((name, id, age, builder));
+                    }
+                }
             }
             Directory.CreateDirectory(Out);
 
@@ -82,7 +102,7 @@ namespace NaturalHistory.EditorTools
             var rt = new RenderTexture(Size, Size, 24) { antiAliasing = 4 };
             cam.targetTexture = rt;
             var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false);
-            int rows = Mathf.Max(1, (shots.Count + SheetCols - 1) / SheetCols);
+            int rows = Mathf.Clamp((shots.Count + SheetCols - 1) / SheetCols, 1, MaxSheetRows); // the sheet shows the first ones only
             var sheet = new Texture2D(SheetCols * Thumb, rows * Thumb, TextureFormat.RGBA32, false);
             var fill = new Color[sheet.width * sheet.height];
             for (int i = 0; i < fill.Length; i++) fill[i] = cam.backgroundColor;
@@ -95,9 +115,10 @@ namespace NaturalHistory.EditorTools
             {
                 for (int i = 0; i < shots.Count; i++)
                 {
-                    var (name, id, age) = shots[i];
+                    var (name, id, age, builder) = shots[i];
                     bool sea = Sea.Contains(id);
-                    var mesh = MapFeatureMeshes.CreateBiowork(id, new System.Random(seed), 1f, age, sea);
+                    var mesh = MapFeatureMeshes.CreateBiowork(id, new System.Random(seed), 1f, age, sea, null,
+                                                              BioworkLook.For(works.FirstOrDefault(w => w.id == id), builder));
                     if (mesh == null) { log.WriteLine($"{i}: {name}: no model"); continue; }
                     made.Add(mesh);
                     filter.sharedMesh = mesh;
@@ -120,7 +141,7 @@ namespace NaturalHistory.EditorTools
                         RenderTexture.active = null;
                         tex.Apply();
                         File.WriteAllBytes(shot == 0 ? $"{Out}/{name}.png" : $"{Out}/{name}_close.png", tex.EncodeToPNG());
-                        if (shot > 0) continue;
+                        if (shot > 0 || i >= rows * SheetCols) continue;
                         int col = i % SheetCols, row = rows - 1 - i / SheetCols;
                         for (int y = 0; y < Thumb; y++)
                         for (int x = 0; x < Thumb; x++)

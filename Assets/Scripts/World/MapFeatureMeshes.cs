@@ -840,8 +840,8 @@ namespace NaturalHistory.World
             AddBlob(b, rng, top + Vector3.up * 0.32f * h, Range(rng, 0.14f, 0.17f) * s, 0.82f, 1, leaf * 1.06f);
         }
 
-        // Six-sided tapered prism from `from` to `to`, for trunks and branches (ends stay hidden).
-        // With fineDetail, a smooth-shaded ten-sided tube instead.
+        // Six-sided tapered tube from `from` to `to`, for trunks and branches (ends stay hidden),
+        // shaded smooth so it reads round rather than as a faceted prism; with fineDetail, ten-sided.
         // Leaf clump between a smooth ball and a faceted rock: an uneven sphere with a few soft lobes,
         // shaded half-smooth (each corner's normal is part facet, part sphere), its colour varying
         // corner to corner (lit tops light, undersides dark, speckle, the odd sun-bleached or deep
@@ -920,11 +920,12 @@ namespace NaturalHistory.World
                 float a0 = Mathf.PI * 2f * i / sides, a1 = Mathf.PI * 2f * (i + 1) / sides;
                 var d0 = u * Mathf.Cos(a0) + v * Mathf.Sin(a0);
                 var d1 = u * Mathf.Cos(a1) + v * Mathf.Sin(a1);
-                // plants: each face of the bark its own shade, so trunks look rough rather than painted
-                var c = b.Foliage ? color * (0.82f + 0.3f * Hash01(from + d0 * r0 + to)) : color;
-                if (!fineDetail) { b.AddQuad(from + d0 * r0, from + d1 * r0, to + d1 * r1, to + d0 * r1, c, inside); continue; }
-                b.AddSmoothTri(from + d0 * r0, from + d1 * r0, to + d1 * r1, d0, d1, d1, c, c, c, inside);
-                b.AddSmoothTri(from + d0 * r0, to + d1 * r1, to + d0 * r1, d0, d1, d0, c, c, c, inside);
+                // plants: the bark's shade varies round the trunk, so it looks rough rather than painted
+                // (by corner, so neighbouring faces blend instead of showing as facets)
+                var c0 = b.Foliage ? color * (0.82f + 0.3f * Hash01(from + d0 * r0 + to)) : color;
+                var c1 = b.Foliage ? color * (0.82f + 0.3f * Hash01(from + d1 * r0 + to)) : color;
+                b.AddSmoothTri(from + d0 * r0, from + d1 * r0, to + d1 * r1, d0, d1, d1, c0, c1, c1, inside);
+                b.AddSmoothTri(from + d0 * r0, to + d1 * r1, to + d0 * r1, d0, d1, d0, c0, c1, c0, inside);
             }
         }
 
@@ -1018,8 +1019,20 @@ namespace NaturalHistory.World
             const int sides = 7;
             var apex = baseCenter + Vector3.up * height;
             var ring = Ring(rng, baseCenter, radius, sides, 0.1f);
+            // smooth-shaded (each corner's normal points out from the axis, tilted up the slope), so
+            // it reads as a round cone rather than seven facets
+            var n = new Vector3[sides];
             for (int i = 0; i < sides; i++)
-                b.AddTri(ring[i], ring[(i + 1) % sides], apex, color * Range(rng, 0.92f, 1.05f), baseCenter);
+            {
+                var o = ring[i] - baseCenter;
+                n[i] = (o.normalized * height + Vector3.up * o.magnitude).normalized;
+            }
+            for (int i = 0; i < sides; i++)
+            {
+                int j = (i + 1) % sides;
+                var c = color * Range(rng, 0.92f, 1.05f);
+                b.AddSmoothTri(ring[i], ring[j], apex, n[i], n[j], Vector3.up, c, c, c * 1.04f, baseCenter);
+            }
         }
 
         // Points around center with random overall rotation and per-point radius jitter.
@@ -1095,6 +1108,9 @@ namespace NaturalHistory.World
                 if (Vector3.Dot(n, (verts[a] + verts[b] + verts[c]) / 3f - inside) < 0f) (b, c) = (c, b);
                 tris.Add(a); tris.Add(b); tris.Add(c);
             }
+
+            // A triangle of shared vertices as given, already wound (a copied mesh: BioworkMeshes.AddBuilderModel)
+            public void AddRawTri(int a, int b, int c) { tris.Add(a); tris.Add(b); tris.Add(c); }
 
             // a, b, c, d in order around the quad's edge
             public void AddQuad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color color, Vector3 inside)

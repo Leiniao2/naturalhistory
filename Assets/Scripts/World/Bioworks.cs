@@ -42,6 +42,7 @@ namespace NaturalHistory.World
         public string id;
         public int col = -1, row = -1;
         public int player = -1; // -1: wild
+        public string builder;  // the species that built it (its looks: BioworkLook); older saves have none
     }
 
     // One built on the map
@@ -53,6 +54,8 @@ namespace NaturalHistory.World
         public HexCell Cell { get; set; }
         public Player Owner { get; set; } // null: wild, built by a wild group
         public GameObject View { get; set; }
+        public SpeciesDefinition Builder { get; set; } // the species that built it: the model is its own (BioworkLook)
+        public int TakenTurn { get; set; } = -1; // the turn its owner took it over in: until it ends they may raze it (TerritoryManager.Raze)
         public Biowork(BioworkDefinition def, int col, int row) { Definition = def; Col = col; Row = row; }
     }
 
@@ -74,7 +77,8 @@ namespace NaturalHistory.World
     //
     // Wild groups that can build now and then build one too: a wild work draws wild animals, born
     // round it, of the diets it feeds or of its builders. Any player's animal on a wild work claims
-    // it, a rival player's animal on a player's work takes it over, and a hunter of its builders
+    // it, a rival player's animal on a player's work takes it over (either may raze it instead until
+    // that turn ends, TerritoryManager.Raze), and a hunter of its builders
     // (their group, species or tag on its prey list) that isn't its owner's wrecks a reef, a nest
     // or a web (wreckable). A work is
     // lost when its tile's climate leaves its range (corals bleach in seas too hot) or its ground
@@ -336,7 +340,7 @@ namespace NaturalHistory.World
             Progression.TreeTasks.Count(group, "build"); // for its species' item tasks
             if (owner != null) EvolutionManager.Instance?.RemoveCopy(group);
             SpeciesColonies.Instance?.DespawnColony(group);
-            Add(new Biowork(def, col, row) { Cell = cell, Owner = owner });
+            Add(new Biowork(def, col, row) { Cell = cell, Owner = owner, Builder = group.Definition });
             Territory.TerritoryManager.Instance?.Refresh();
             Changed?.Invoke();
             message = owner != null && owner.IsHuman ? Loc.F("{0} built: {1}", Loc.T(def.name), Effects(def)) : null;
@@ -349,6 +353,16 @@ namespace NaturalHistory.World
             if (work.Cell != null) byCell[work.Cell] = work;
             Show(work);
             ShowNeighbours(work); // their EP and labels may change
+        }
+
+        // Razed by the player who took it over (TerritoryManager.Raze): gone for good
+        public void Raze(Biowork work)
+        {
+            if (work == null || !works.Contains(work)) return;
+            Remove(work);
+            RedrawAll();
+            Territory.TerritoryManager.Instance?.Refresh();
+            Changed?.Invoke();
         }
 
         private void Remove(Biowork work, bool redraw = true)
@@ -404,11 +418,13 @@ namespace NaturalHistory.World
                 if (taker == null) continue; // wild animals don't take works
                 var was = work.Owner;
                 work.Owner = taker.Owner;
+                work.TakenTurn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
                 Show(work);
                 any = true;
-                if (was == null) { if (taker.Owner.IsHuman) Reported?.Invoke(Loc.F("You claimed a wild {0}", name), work.Cell); }
+                var razable = Loc.T("Until this turn ends you can raze it instead (Raze).");
+                if (was == null) { if (taker.Owner.IsHuman) Reported?.Invoke(Loc.F("You claimed a wild {0}", name) + ". " + razable, work.Cell); }
                 else if (was.IsHuman) Reported?.Invoke(Loc.F("Your {0} has been taken over by {1}", name, Loc.T(taker.Owner.Name)), work.Cell);
-                else if (taker.Owner.IsHuman) Reported?.Invoke(Loc.F("You took over the {0} of {1}", name, Loc.T(was.Name)), work.Cell);
+                else if (taker.Owner.IsHuman) Reported?.Invoke(Loc.F("You took over the {0} of {1}", name, Loc.T(was.Name)) + ". " + razable, work.Cell);
             }
             if (!any) return;
             RedrawAll();
@@ -605,14 +621,15 @@ namespace NaturalHistory.World
             var age = grid.DisplayedAge;
             int seed = grid.WorldSeed ^ (work.Col * 7919 + work.Row * 104729) ^ work.Definition.id.GetHashCode();
             bool sea = cell.IsWater;
+            var look = BioworkLook.For(work.Definition, work.Builder);
             var surfaceMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed), grid.CellSize, age, sea,
-                                                             sea ? null : p => grid.GroundAt(cell, p));
+                                                             sea ? null : p => grid.GroundAt(cell, p), look);
             var surface = Part(root.transform, "Surface", cell.SurfaceHeight, surfaceMesh);
             GameObject under = null;
             Mesh underMesh = null;
             if (sea && cell.Terrain.kind == TerrainKind.SaltWater)
             {
-                underMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed + 1), grid.CellSize, age, sea);
+                underMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed + 1), grid.CellSize, age, sea, null, look);
                 under = Part(root.transform, "Under", grid.UnderSurface(cell), underMesh);
             }
             GrowPlantsRound(work, surface, under, sea ? null : surfaceMesh, underMesh, new System.Random(seed + 2));
@@ -722,7 +739,7 @@ namespace NaturalHistory.World
         // ---------- Saving ----------
 
         public List<BioworkSave> Capture() =>
-            works.Where(w => w.Cell != null).Select(w => new BioworkSave { id = w.Definition.id, col = w.Col, row = w.Row, player = w.Owner?.Index ?? -1 }).ToList();
+            works.Where(w => w.Cell != null).Select(w => new BioworkSave { id = w.Definition.id, col = w.Col, row = w.Row, player = w.Owner?.Index ?? -1, builder = w.Builder?.id }).ToList();
 
         // After the map is made again (older saves have none)
         public void Restore(List<BioworkSave> saved)
@@ -735,7 +752,8 @@ namespace NaturalHistory.World
                 var def = Get(s.id);
                 var cell = grid != null ? grid.GetCell(s.col, s.row) : null;
                 if (def == null || cell == null) continue;
-                var work = new Biowork(def, s.col, s.row) { Cell = cell, Owner = players?.FirstOrDefault(p => p.Index == s.player) };
+                var work = new Biowork(def, s.col, s.row) { Cell = cell, Owner = players?.FirstOrDefault(p => p.Index == s.player),
+                                                            Builder = string.IsNullOrEmpty(s.builder) ? null : GameDataLoader.GetSpecies(s.builder) };
                 works.Add(work);
                 byCell[cell] = work;
             }

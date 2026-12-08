@@ -1637,27 +1637,6 @@
       }
     },
     {
-      "id": "claw_duels",
-      "displayName": "Claw Duels",
-      "branch": "agonistic",
-      "tier": 2,
-      "row": 2,
-      "cost": 6,
-      "age": "Silurian",
-      "prerequisites": [
-        "threat_display"
-      ],
-      "unlocksGenes": [],
-      "description": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-      "bonus": {
-        "attack": 1
-      },
-      "task": {
-        "kind": "rival",
-        "count": 4
-      }
-    },
-    {
       "id": "territoriality",
       "displayName": "Territoriality",
       "branch": "agonistic",
@@ -1685,7 +1664,7 @@
       "tier": 2,
       "row": 1,
       "cost": 7,
-      "age": "Devonian",
+      "age": "Silurian",
       "prerequisites": [
         "threat_display"
       ],

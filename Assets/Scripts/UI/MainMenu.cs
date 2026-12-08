@@ -15,7 +15,7 @@ namespace NaturalHistory.UI
     {
         private const float PanSeconds = 90f; // one sweep across the painting and back
 
-        private readonly VisualElement root, menu, art;
+        private readonly VisualElement root, menu, art, logo;
         private readonly Label credit;
         private readonly Button continueButton;
         private readonly List<(VisualElement element, StyleEnum<DisplayStyle> display)> hiddenHud = new();
@@ -41,6 +41,7 @@ namespace NaturalHistory.UI
             menu = root.Q("main-menu");
             if (menu == null) return;
             art    = root.Q("main-menu-art");
+            logo   = root.Q("main-menu-logo");
             credit = root.Q<Label>("main-menu-credit");
             continueButton = root.Q<Button>("main-continue-button");
             root.Q("main-menu-shade").style.backgroundImage = new StyleBackground(Shade());
@@ -79,6 +80,9 @@ namespace NaturalHistory.UI
             if (menu == null) return;
             continueButton.SetEnabled(InGame || SaveSystem.Latest() != null);
             credit.text = paintingInfo != null ? paintingInfo.Credit : "";
+            // the logo's wordmark in the language (UI/Logo/main_menu_logo_<code>, made by tools/logo), else English
+            var title = Resources.Load<Texture2D>($"UI/Logo/main_menu_logo_{Loc.Current}") ?? Resources.Load<Texture2D>("UI/Logo/main_menu_logo");
+            if (logo != null && title != null) logo.style.backgroundImage = new StyleBackground(title);
         }
 
         private void PickPainting()

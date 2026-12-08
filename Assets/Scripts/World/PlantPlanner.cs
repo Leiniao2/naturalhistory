@@ -10,14 +10,21 @@ namespace NaturalHistory.World
     // meshes. Purely visual.
     //
     // Candidates are the species alive in the period that grow on the tile's terrain (forest tiles:
-    // canopy species forming that forest type, plus an understory). Each species has its own smooth
-    // noise field over the map; the tile takes the species scoring highest there, so a species
-    // dominates a region of several tiles and the mix shifts gradually across a continent.
+    // canopy species forming that forest type, plus an understory), cut down per map to a shortlist
+    // (Shortlist: not every species grows on every map). Each species has its own smooth noise
+    // field over the map; the tile takes the species scoring highest there, so a species covers a
+    // region of about ten tiles of the ground it grows on and the mix shifts slowly across a continent.
     // Meshes are cached per species combination, a couple of variants each.
     public class PlantPlanner
     {
         private const int Variants   = 2;
-        private const float Patchiness = 0.22f; // noise frequency per cell: regions a few tiles across
+        private const float Patchiness = 0.09f; // noise frequency per cell: regions about ten tiles across
+
+        // Per map, of the species that could grow on one kind of ground, about this share, at least
+        // MinListed and at most MaxListed (rare species less likely to be picked)
+        private const float ListedShare = 0.5f;
+        private const int MinListed = 3, MaxListed = 5;
+        private readonly Dictionary<string, HashSet<PlantDefinition>> shortlists = new();
 
         private readonly List<PlantDefinition> alive;
         private readonly float cellSize, wrapWidth;
@@ -53,7 +60,7 @@ namespace NaturalHistory.World
                 candidates = alive.Where(p => p.IsCanopy).ToList();
             if (candidates.Count == 0) return (null, null);
 
-            return Rank(cell, candidates);
+            return Rank(cell, Shortlist(candidates, (canopy ? "c|" + forest : "g") + "|" + terrain));
         }
 
         // Water plants, algae, fungi and microbial mats of the layer under sea level (plants.json
@@ -63,7 +70,7 @@ namespace NaturalHistory.World
             if (cell == null) return (null, null);
             string kind = cell.Under.ToString();
             var candidates = alive.Where(p => p.layer == "under" && p.terrains.Contains(kind)).ToList();
-            return candidates.Count == 0 ? (null, null) : Rank(cell, candidates);
+            return candidates.Count == 0 ? (null, null) : Rank(cell, Shortlist(candidates, "u|" + kind));
         }
 
         // The tile's pair turned into an algal turf (UnderMeshes.CoverOf "AlgalTurf"): its best-scoring
@@ -73,12 +80,30 @@ namespace NaturalHistory.World
         {
             string kind = cell.Under.ToString();
             var pos = cell.Coordinates.ToWorldPosition(cellSize);
-            var alga = alive.Where(p => p.layer == "under" && p.form == "Algae" && p.terrains.Contains(kind))
+            var alga = Shortlist(alive.Where(p => p.layer == "under" && p.form == "Algae" && p.terrains.Contains(kind)).ToList(), "a|" + kind)
                             .OrderByDescending(p => Score(p, pos)).FirstOrDefault();
             if (alga == null || alga == main) return (main, second);
             var rest = second == alga ? main : UnderView.IsFloor(second) ? main : second;
             if (UnderView.IsFloor(rest)) rest = null;
             return (alga, rest);
+        }
+
+        // The species of `candidates` that grow on this map (the same for every tile with the same
+        // candidates, by `key`): those with the lowest Draw, so a species that grows here grows on
+        // every kind of ground it can, and its regions run on across them
+        private float Draw(PlantDefinition p) =>
+            (float)new System.Random(seed ^ StableHash("draw|" + p.id)).NextDouble() + p.rarity * 0.5f; // rare species less often
+        private List<PlantDefinition> Shortlist(List<PlantDefinition> candidates, string key)
+        {
+            if (candidates.Count <= MinListed) return candidates;
+            if (!shortlists.TryGetValue(key, out var listed))
+            {
+                int keep = Mathf.Clamp(Mathf.CeilToInt(candidates.Count * ListedShare), MinListed, MaxListed);
+                listed = new HashSet<PlantDefinition>(candidates.OrderBy(Draw).ThenBy(p => p.id, StringComparer.Ordinal).Take(keep));
+                shortlists[key] = listed;
+            }
+            var kept = candidates.Where(listed.Contains).ToList();
+            return kept.Count > 0 ? kept : candidates;
         }
 
         private (PlantDefinition, PlantDefinition) Rank(HexCell cell, List<PlantDefinition> candidates)
@@ -92,15 +117,15 @@ namespace NaturalHistory.World
         public Mesh Under(System.Random rng, UnderKind kind, PlantDefinition main, PlantDefinition second, float density = 1f, bool groundwater = false)
         {
             string k = kind.ToString();
-            var extras = main == null ? null : Accents(main, second, alive.Where(p => p.layer == "under" && p.terrains.Contains(k)));
+            var extras = main == null ? null : Accents(main, second, Shortlist(alive.Where(p => p.layer == "under" && p.terrains.Contains(k)).ToList(), "u|" + k));
             return Variant(rng, $"u|{kind}|{main?.id}|{second?.id}|{density:0.##}{(groundwater ? "|gw" : "")}",
                            () => MapFeatureMeshes.CreateUnderDetail(rng, cellSize, kind, main, second, extras, density, groundwater));
         }
 
-        // A few more species mixed in among a tile's two, so neighbouring tiles of the same region
-        // don't look identical: alive on the same ground, preferring shapes the tile doesn't have
-        // yet. Picked from the pair itself (not at random) so each combination keeps one mesh cache.
-        private List<PlantDefinition> Accents(PlantDefinition main, PlantDefinition second, IEnumerable<PlantDefinition> pool, int count = 2)
+        // One more species mixed in among a tile's two, so neighbouring tiles of the same region
+        // don't look identical: from the same ground's shortlist, preferring a shape the tile doesn't
+        // have yet. Picked from the pair itself (not at random) so each combination keeps one mesh cache.
+        private List<PlantDefinition> Accents(PlantDefinition main, PlantDefinition second, IEnumerable<PlantDefinition> pool, int count = 1)
         {
             var forms = new HashSet<string> { main.form };
             if (second != null) forms.Add(second.form);
@@ -153,7 +178,7 @@ namespace NaturalHistory.World
         {
             if (cell == null) return null;
             var candidates = alive.Where(p => p.layer == "under" && p.terrains.Contains("Rock") && p.form is not ("Mycelium" or "Truffle")).ToList();
-            return candidates.Count == 0 ? null : Rank(cell, candidates).Item1;
+            return candidates.Count == 0 ? null : Rank(cell, Shortlist(candidates, "f")).Item1;
         }
 
         public Mesh Stand(System.Random rng, PlantDefinition canopy, PlantDefinition canopy2, PlantDefinition under, PlantDefinition fungus = null,
@@ -169,7 +194,7 @@ namespace NaturalHistory.World
             if (cell?.Terrain == null) return null;
             string terrain = cell.Terrain.kind.ToString();
             var pos = cell.Coordinates.ToWorldPosition(cellSize);
-            var best = alive.Where(p => p.layer == "climber" && p.forests.Contains(forest) && p.terrains.Contains(terrain))
+            var best = Shortlist(alive.Where(p => p.layer == "climber" && p.forests.Contains(forest) && p.terrains.Contains(terrain)).ToList(), "l|" + forest + "|" + terrain)
                             .OrderByDescending(p => Score(p, pos)).FirstOrDefault();
             return best != null && Score(best, pos) > (forest == "Jungle" ? JungleClimbers : ForestClimbers) ? best : null;
         }
@@ -181,7 +206,7 @@ namespace NaturalHistory.World
         public Mesh Ground(System.Random rng, PlantDefinition main, PlantDefinition second, TerrainKind kind, bool sparse = false, PlantDefinition fungus = null)
         {
             string k = kind.ToString();
-            var extras = sparse ? null : Accents(main, second, alive.Where(p => p.layer == "ground" && p.terrains.Contains(k)));
+            var extras = sparse ? null : Accents(main, second, Shortlist(alive.Where(p => p.layer == "ground" && p.terrains.Contains(k)).ToList(), "g|" + k));
             return Variant(rng, $"g|{main.id}|{second?.id}|{kind}{(sparse ? "|sparse" : "")}|{fungus?.id}",
                            () => MapFeatureMeshes.CreatePlantGround(rng, cellSize, main, sparse ? null : second, kind, extras, sparse, fungus));
         }

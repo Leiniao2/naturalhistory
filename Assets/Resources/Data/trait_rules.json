@@ -6391,14 +6391,6 @@
    ]
   },
   {
-   "item": "claw_duels",
-   "tags": [
-    "Crustacean",
-    "Chelicerate",
-    "Marine arthropod"
-   ]
-  },
-  {
    "item": "antler_tournaments",
    "tags": [
     "Ungulate"
@@ -10134,7 +10126,6 @@
    "species": "agnostus_pisiformis",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "colour_signals",
     "display_postures",
     "light_signals"
@@ -10208,7 +10199,6 @@
     "antenna_grooming",
     "ballooning",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -10311,7 +10301,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -10571,9 +10560,7 @@
    "functions": [
     "mandibles"
    ],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "arctodus_simus",
@@ -10642,7 +10629,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -10936,9 +10922,7 @@
   {
    "species": "boedaspis_ensifer",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "bojophlebia_prokopi",
@@ -11049,15 +11033,12 @@
   {
    "species": "bumastoides_milleri",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "bumastus_barriensis",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -11241,8 +11222,7 @@
    "species": "carolinites_genacinaca",
    "functions": [],
    "behaviors": [
-    "burrowing_escape",
-    "claw_duels"
+    "burrowing_escape"
    ]
   },
   {
@@ -11256,7 +11236,6 @@
    "species": "caryocaris_wrightii",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "rock_boring",
     "settling",
     "tube_building"
@@ -11312,7 +11291,6 @@
    "species": "ceratiocaris_papilio",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "cooperative_breeding",
     "rock_boring",
     "tube_building"
@@ -11366,7 +11344,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -11597,7 +11574,6 @@
    "species": "colymbosathon_ecplecticos",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal",
     "nest_defence",
     "rock_boring",
@@ -12032,7 +12008,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "tube_building"
    ]
   },
@@ -12062,7 +12037,6 @@
     "antenna_grooming",
     "ballooning",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "dear_enemy",
     "display_postures",
@@ -12104,7 +12078,6 @@
    ],
    "behaviors": [
     "antenna_grooming",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -12306,7 +12279,6 @@
    "species": "dicranurus_monstrosus",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal",
     "rafting"
@@ -12624,9 +12596,7 @@
   {
    "species": "elrathia_kingii",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "embolotherium_andrewsi",
@@ -12937,7 +12907,6 @@
    "species": "euphausia_superba",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "nest_defence",
     "rock_boring",
@@ -13027,7 +12996,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -13405,7 +13373,6 @@
     "antenna_grooming",
     "ballooning",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -13746,9 +13713,7 @@
   {
    "species": "hungioides_bohemicus",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "hupehsuchus_nanchangensis",
@@ -13969,7 +13934,6 @@
    "behaviors": [
     "antenna_grooming",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -14212,7 +14176,6 @@
    "species": "leperditia_fabulites",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "cleaning_stations",
     "cooperative_breeding",
     "family_groups",
@@ -14272,7 +14235,6 @@
    "behaviors": [
     "antenna_grooming",
     "ballooning",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -15360,7 +15322,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -15456,7 +15417,6 @@
    "behaviors": [
     "antenna_grooming",
     "ballooning",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -15523,7 +15483,6 @@
     "burrow_nests",
     "burrow_systems",
     "burrowing_escape",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -15742,9 +15701,7 @@
   {
    "species": "parabarrandia_crassa",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "paraceratherium_transouralicum",
@@ -15762,9 +15719,7 @@
   {
    "species": "paradoxides_davidis",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "parapuzosia_seppenradensis",
@@ -15967,9 +15922,7 @@
   {
    "species": "phillipsia_gemmulifera",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "phiomia_serridens",
@@ -16056,7 +16009,6 @@
     "antenna_grooming",
     "burrow_nests",
     "burrow_systems",
-    "claw_duels",
     "mass_dispersal",
     "silk_shelters",
     "silk_traps",
@@ -16607,7 +16559,6 @@
    "species": "redlichia",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal"
    ]
@@ -16838,7 +16789,6 @@
    ],
    "behaviors": [
     "antenna_grooming",
-    "claw_duels",
     "land_excursions",
     "mass_dispersal",
     "rafting",
@@ -16881,7 +16831,6 @@
     "mandibles"
    ],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -17596,7 +17545,6 @@
    "species": "terataspis_grandis",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal",
     "rafting",
@@ -17638,7 +17586,6 @@
     "antenna_grooming",
     "burrow_nests",
     "burrow_systems",
-    "claw_duels",
     "mass_dispersal",
     "stridulation"
    ]
@@ -17850,9 +17797,7 @@
   {
    "species": "tremaglaspis_unite",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "tremataspis_mammillata",
@@ -17869,9 +17814,7 @@
   {
    "species": "triarthrus_eatoni",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "tribrachidium_heraldicum",
@@ -17947,7 +17890,6 @@
    "species": "trilobite",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal"
    ]
@@ -17956,7 +17898,6 @@
    "species": "trimerus_delphinocephalus",
    "functions": [],
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -18221,9 +18162,7 @@
   {
    "species": "western_rock_lobster",
    "functions": [],
-   "behaviors": [
-    "claw_duels"
-   ]
+   "behaviors": []
   },
   {
    "species": "westlothiana_lizziae",
@@ -19743,7 +19682,7 @@
    "behaviors": [
     "ambush_hunting",
     "burrow_systems",
-    "claw_duels",
+    "ritualised_fighting",
     "pair_bonds",
     "threat_display"
    ]

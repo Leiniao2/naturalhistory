@@ -17,17 +17,19 @@ namespace NaturalHistory.Territory
     //     the player's faction that matches its surroundings (HabitatNames).
     //   - Its 7 hexes (the center and its neighbours) always belong to the player (19 with the
     //     vast_heartland realm ability).
-    //   - Every colony of the player's claims the hex it stands on and its 6 neighbours, except hexes
-    //     another player holds and hexes where a wild (unowned) colony lives. Territory follows the
-    //     colonies: hexes no colony (or center) holds any more fall back to unclaimed, so a colony
-    //     moving away carries the border with it.
+    //   - Every colony of the player's claims the hex it stands on (only that one), except a hex
+    //     another player holds. Territory follows the colonies: hexes no colony (or center or
+    //     biowork) holds any more fall back to unclaimed, so a colony moving away carries it along.
+    //   - Wild animals never go onto a player's territory (SpeciesColonies.WildBarred); a rival
+    //     player's animals do, though never onto a tile another side's group holds.
     //   - Every player starts with one colony of a species that fits their center, placed on the core.
     //   - An animal can settle down to found another center where it stands (Found), more than
     //     MinCenterGap tiles from every other one, anyone's; it is gone into the new center. Each
     //     center brings EP every turn (ProgressionManager.Income) and the player's animals on its
     //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal on a center's
-    //     tile destroys it.
-    //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours like a colony.
+    //     tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
+    //     which they can until that turn ends. The same goes for bioworks (Bioworks).
+    //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours.
     //
     // Other players' cores are never taken. Where two players' colonies claim the same hex, whoever
     // held it keeps it; otherwise the player listed first gets it.
@@ -55,6 +57,7 @@ namespace NaturalHistory.Territory
         private readonly Dictionary<int, HexCell> lastColonyCell = new();
         private readonly Dictionary<int, string> lastColonySpecies = new();
         private readonly Dictionary<HexCell, string> centerNames = new(); // kept, so a center keeps its name as others come and go
+        private readonly Dictionary<HexCell, (int player, int turn)> capturedAt = new(); // centers taken over: by whom, in which turn (Raze)
         private int lastWorldSeed;
 
         private bool rebuildPending;
@@ -490,31 +493,83 @@ namespace NaturalHistory.Territory
         public static int CenterIncome =>
             Mathf.RoundToInt((ProgressionManager.Instance != null ? ProgressionManager.Instance.PointsPerCenter : 5) * GameOptions.IncomeShare * EpCosts.Factor);
 
-        // A rival player's animal on a center's tile destroys it (wild animals don't)
+        private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
+
+        // A rival player's animal on a center's tile takes it over (wild animals don't)
         private void CheckInvaded()
         {
             if (colonies == null) return;
             foreach (var center in centers.ToList())
             {
                 var invader = colonies.GroupsAt(center.Cell).FirstOrDefault(g => g != null && g.Owner != null && g.Owner.Index != center.Owner.Index);
-                if (invader != null) DestroyCenter(center, invader.Owner);
+                if (invader != null) CaptureCenter(center, invader.Owner);
             }
         }
 
-        private void DestroyCenter(HabitatCenter center, Player by)
+        // The center is `by`'s now, with its name; they may raze it instead until the turn ends
+        private void CaptureCenter(HabitatCenter center, Player by)
         {
             var owner = center.Owner;
             var cell  = center.Cell;
             owner.Centers.Remove(cell);
-            centers.Remove(center);
-            centerNames.Remove(cell);
+            if (!by.Centers.Contains(cell)) by.Centers.Add(cell);
+            capturedAt[cell] = (by.Index, Turn);
+            ClearMarks(owner, cell);
+            centers[centers.IndexOf(center)] = new HabitatCenter(by, cell, Held(by, cell, CoreOf(cell)), center.Name); // for the territory claimed right away
+            if (cell == by.StartCell) // back in its first owner's hands: their ball or banner again
+            {
+                if (by.IsHuman) FindAnyObjectByType<PlayerBall>()?.SetVisible(true);
+                else PlayerMarker.Create(by, cell);
+            }
+            RequestRebuild();
+            var name = Loc.T(center.Name);
+            if (owner.IsHuman) Reported?.Invoke(Loc.F("{0} has been taken over by {1}", name, Loc.T(by.Name)), cell);
+            else if (by.IsHuman) Reported?.Invoke(Loc.F("You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).", name, Loc.T(owner.Name)), cell);
+        }
+
+        // The name and the ball or banner on a center's tile, for a center that changes hands or is gone
+        private void ClearMarks(Player owner, HexCell cell)
+        {
             foreach (Transform child in cell.transform)
                 if (child.name == "HabitatName" || child.GetComponent<PlayerMarker>() != null) Destroy(child.gameObject);
             if (owner.IsHuman && cell == owner.StartCell) FindAnyObjectByType<PlayerBall>()?.SetVisible(false);
-            RequestRebuild();
-            var name = Loc.T(center.Name);
-            if (owner.IsHuman) Reported?.Invoke(Loc.F("{0} has been destroyed by {1}", name, Loc.T(by.Name)), cell);
-            else if (by.IsHuman) Reported?.Invoke(Loc.F("You destroyed {0} of {1}", name, Loc.T(owner.Name)), cell);
+        }
+
+        // ---------- Razing what was taken ----------
+
+        // What `group` can raze where it stands, or null: a center or a biowork its owner took
+        // over this turn (CaptureCenter, Bioworks), to be rid of it rather than keep it
+        public string RazeTarget(ColonyGroup group)
+        {
+            if (group?.Owner == null || group.Cell == null) return null;
+            var center = CenterAt(group.Cell);
+            if (center != null && center.Owner.Index == group.Owner.Index && capturedAt.TryGetValue(group.Cell, out var c)
+                && c.player == group.Owner.Index && c.turn == Turn) return center.Name;
+            var work = Bioworks.Instance?.At(group.Cell);
+            return work != null && work.Owner != null && work.Owner.Index == group.Owner.Index && work.TakenTurn == Turn
+                ? work.Definition.name : null;
+        }
+
+        // Razes what RazeTarget names: it is gone for good, for its new owner and its old one
+        public bool Raze(ColonyGroup group, out string message)
+        {
+            message = null;
+            var what = RazeTarget(group);
+            if (what == null) return false;
+            var cell = group.Cell;
+            var center = CenterAt(cell);
+            if (center != null)
+            {
+                center.Owner.Centers.Remove(cell);
+                centers.Remove(center);
+                centerNames.Remove(cell);
+                capturedAt.Remove(cell);
+                ClearMarks(center.Owner, cell);
+                RequestRebuild();
+            }
+            else Bioworks.Instance.Raze(Bioworks.Instance.At(cell));
+            message = group.Owner.IsHuman ? Loc.F("{0} razed", Loc.T(what)) : null;
+            return true;
         }
 
         private void Watch(ColonyGroup group)
@@ -546,20 +601,15 @@ namespace NaturalHistory.Territory
             // Hexes wild colonies live on: theirs, never claimed by a player
             var wild = new HashSet<HexCell>(all.Where(g => g.Owner == null && g.Cell != null).Select(g => g.Cell));
 
-            // What each player would hold on their own: their core, then every colony's hex and its
-            // 6 neighbours (not wild hexes)
+            // What each player would hold on their own: their cores, then every colony's own hex
             var wanted = new Dictionary<Player, HashSet<HexCell>>();
             foreach (var center in centers)
             {
-                var set = new HashSet<HexCell>(center.Core.Where(c => c != null));
+                var set = wanted.FirstOrDefault(kv => kv.Key.Index == center.Owner.Index).Value;
+                if (set == null) wanted[center.Owner] = set = new HashSet<HexCell>();
+                set.UnionWith(center.Core.Where(c => c != null));
                 foreach (var g in all)
-                {
-                    if (g.Owner == null || g.Owner.Index != center.Owner.Index || g.Cell == null) continue;
-                    if (!wild.Contains(g.Cell)) set.Add(g.Cell);
-                    foreach (var n in grid.GetNeighbors(g.Cell))
-                        if (n != null && !wild.Contains(n)) set.Add(n);
-                }
-                wanted[center.Owner] = set;
+                    if (g.Owner != null && g.Owner.Index == center.Owner.Index && g.Cell != null && !wild.Contains(g.Cell)) set.Add(g.Cell);
             }
             // and every tile of a player's biowork and the ones around it (not wild hexes)
             if (Bioworks.Instance != null)

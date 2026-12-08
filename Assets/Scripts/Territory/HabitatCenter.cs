@@ -5,7 +5,7 @@ using NaturalHistory.World;
 namespace NaturalHistory.Territory
 {
     // A player's home range: a named center hex and its 6 neighbours, which always belong to the
-    // player. More hexes are claimed around the player's colonies (see TerritoryManager).
+    // player. More hexes are claimed by the player's colonies, each its own (see TerritoryManager).
     public class HabitatCenter
     {
         public Player Owner { get; }

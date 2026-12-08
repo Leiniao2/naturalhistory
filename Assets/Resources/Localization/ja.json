@@ -9205,10 +9205,6 @@
    "v": "クラヴァトル"
   },
   {
-   "k": "Claw Duels",
-   "v": "はさみの決闘"
-  },
-  {
    "k": "Cleaner fish and shrimp service visiting 'clients'.",
    "v": "掃除魚や掃除エビが訪れる「客」の世話をする。"
   },
@@ -18503,10 +18499,6 @@
   {
    "k": "Six-layered cortex for flexible behaviour (mammals).",
    "v": "柔軟な行動のための6層の皮質（哺乳類）。"
-  },
-  {
-   "k": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-   "v": "互いを品定めし、はさみで組み合う（甲殻類、サソリ）。"
   },
   {
    "k": "Skin Breathing",
@@ -27913,8 +27905,8 @@
    "v": "築く"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
-   "v": "ここに定住して新しい生息地センターを築きます（他のどのセンターからも{0}マスより離れていること）。この群れはセンターとなって消えます。センターは毎ターン{1} EPをもたらし、そのマスにいるあなたの動物はHPの回復が2倍になります。ライバルの動物が踏み込むと破壊されます。"
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "ここに定住して新しい生息地センターを築きます（他のどのセンターからも{0}マスより離れていること）。この群れはセンターとなって消えます。センターは毎ターン{1} EPをもたらし、そのマスにいるあなたの動物はHPの回復が2倍になります。ライバルの動物が踏み込むと奪われます。"
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -27969,8 +27961,8 @@
    "v": "{0}の生息地の中心"
   },
   {
-   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
-   "v": "{1}の生息地の中心「{0}」を見つけた。毎ターン相手にEPをもたらす。あなたの動物が踏み込めば破壊できる。"
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.",
+   "v": "{1}の生息地の中心「{0}」を見つけた。毎ターン相手にEPをもたらす。あなたの動物が踏み込めば奪い取れる。"
   },
   {
    "k": "no food",
@@ -34997,12 +34989,12 @@
    "v": "最後の1体の動物は、定住して生息地の中心になることはできない。"
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
-   "v": "ライバルの動物があなたの生息地の中心に踏み込むと、その中心は破壊される。しっかり守ろう。"
+   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
+   "v": "ライバルの動物があなたの生息地の中心に踏み込むと、その中心は奪われるか、更地にされる。しっかり守ろう。"
   },
   {
-   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
-   "v": "群れはそれぞれ自分のマスと周囲6マスを領有する。ただし、ほかのプレイヤーや野生の群れが押さえているマスは除く。"
+   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
+   "v": "群れはそれぞれ自分のマスだけを領有する。生息地の中心と築いた構造物は周囲6マスも押さえる。野生の動物は縄張りに入ってこないが、ライバルは入ってくる。"
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -35331,6 +35323,78 @@
   {
    "k": "Sea cucumber",
    "v": "ナマコ"
+  },
+  {
+   "k": "{0} has been taken over by {1}",
+   "v": "{0}が{1}に奪われました"
+  },
+  {
+   "k": "You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).",
+   "v": "{1}の{0}を奪い取った。いまはあなたの中心だ。このターンが終わるまでは、代わりに更地にすることもできる（更地にする）。"
+  },
+  {
+   "k": "Until this turn ends you can raze it instead (Raze).",
+   "v": "このターンが終わるまでは、代わりに更地にすることもできる（更地にする）。"
+  },
+  {
+   "k": "{0} razed",
+   "v": "{0}を更地にした"
+  },
+  {
+   "k": "Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.",
+   "v": "{0}を残さずに更地にしますか？ 永久になくなり、EPも縄張りも、あなたにも誰にも残りません。"
+  },
+  {
+   "k": "Raze",
+   "v": "更地にする"
+  },
+  {
+   "k": "Raze {0}",
+   "v": "{0}を更地にする"
+  },
+  {
+   "k": "Not for this species: {0}",
+   "v": "この種には不可：{0}"
+  },
+  {
+   "k": "first {0}",
+   "v": "先に{0}を獲得"
+  },
+  {
+   "k": "from the {0}",
+   "v": "{0}から"
+  },
+  {
+   "k": "To get it: {0}",
+   "v": "獲得方法：{0}"
+  },
+  {
+   "k": "Ready to acquire",
+   "v": "まもなく獲得"
+  },
+  {
+   "k": "algae",
+   "v": "藻類"
+  },
+  {
+   "k": "early land plants",
+   "v": "初期の陸上植物"
+  },
+  {
+   "k": "ferns and spore trees",
+   "v": "シダ類と胞子植物の木"
+  },
+  {
+   "k": "early seed plants",
+   "v": "初期の種子植物"
+  },
+  {
+   "k": "conifers and cycads",
+   "v": "針葉樹とソテツ"
+  },
+  {
+   "k": "cliffs and canyons",
+   "v": "崖と峡谷"
   }
  ]
 }

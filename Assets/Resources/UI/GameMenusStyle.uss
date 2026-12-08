@@ -3168,3 +3168,43 @@
     color: rgb(150, 190, 220);
     white-space: nowrap;
 }
+
+/* ---------- Functions / Behaviors card states, over both themes ----------
+   Green frame: the species has it. Blue (Functions) / purple (Behaviors): it can get it (the card says how). Red: never, for this
+   species (its body plan or how it lives). Three classes, so they win over the themes' borders. */
+
+.theme-functions .trait-node.unlocked, .theme-behaviors .trait-node.unlocked {
+    border-width: 3px;
+    border-color: rgb(95, 215, 105);
+}
+.theme-functions .trait-node.available, .theme-functions .trait-node.locked {
+    border-width: 3px;
+    border-color: rgb(70, 165, 255);   /* Functions: blue, its theme */
+}
+.theme-behaviors .trait-node.available, .theme-behaviors .trait-node.locked {
+    border-width: 3px;
+    border-color: rgb(190, 120, 255);  /* Behaviors: purple, its theme */
+}
+/* everything not acquired yet (blue and red) dark and alike, only what the species has lit */
+.theme-functions .trait-node.available, .theme-functions .trait-node.locked, .theme-functions .trait-node.unavailable {
+    background-color: rgb(30, 38, 54);
+    opacity: 0.85;
+}
+.theme-behaviors .trait-node.available, .theme-behaviors .trait-node.locked, .theme-behaviors .trait-node.unavailable {
+    background-color: rgb(42, 33, 54);
+    opacity: 0.85;
+}
+.theme-functions .trait-node.unlocked, .theme-behaviors .trait-node.unlocked { opacity: 1; }
+.theme-functions .trait-node.unavailable, .theme-behaviors .trait-node.unavailable {
+    border-width: 3px;
+    border-color: rgb(225, 70, 60);
+}
+.theme-functions .trait-node .node-cost { color: rgb(150, 200, 255); }
+.theme-behaviors .trait-node .node-cost { color: rgb(215, 175, 255); }
+.theme-functions .trait-node.unlocked .node-cost, .theme-behaviors .trait-node.unlocked .node-cost { color: rgb(140, 225, 140); }
+.theme-functions .trait-node.unavailable .node-cost, .theme-behaviors .trait-node.unavailable .node-cost { color: rgb(240, 120, 105); }
+.theme-functions .trait-node:hover, .theme-behaviors .trait-node:hover { border-color: rgb(255, 255, 255); }
+.theme-functions .trait-node.selected, .theme-behaviors .trait-node.selected {
+    border-width: 4px;
+    border-color: rgb(255, 255, 255);
+}

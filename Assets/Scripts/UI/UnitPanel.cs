@@ -30,6 +30,7 @@ namespace NaturalHistory.UI
         private string foundBlocker; // why founding a center is greyed out (TerritoryManager.FoundBlocker), or null
         private readonly Button buildButton;
         private string buildBlocker; // why building is greyed out (Bioworks.Blocker), or null
+        private readonly Button razeButton; // razing a center or biowork taken over this turn (TerritoryManager.Raze)
         private readonly VisualElement root;
         private string breedBlocker;   // why reproducing is greyed out (EvolutionManager.ReproduceBlocker), or null
         private bool breedTipShown;
@@ -105,7 +106,7 @@ namespace NaturalHistory.UI
             restButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
             foundButton.RegisterCallback<PointerEnterEvent>(e =>
             {
-                restTip.text = Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
+                restTip.text = Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
                                      TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome);
                 restTip.RemoveFromClassList("hidden");
                 restTip.BringToFront();
@@ -130,6 +131,11 @@ namespace NaturalHistory.UI
             });
             buildButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
             buildButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+
+            // Raze: what the group took over this turn, a center or a biowork, is razed instead of kept (after a yes)
+            razeButton = new Button(AskRaze) { name = "unit-raze" };
+            razeButton.AddToClassList("unit-button");
+            buildButton.parent.Insert(buildButton.parent.IndexOf(buildButton) + 1, razeButton);
 
             // Rise / Sink: into the layer above or below on its tile, for those that can (fliers
             // into the sky, air-breathers of the water to the surface, burrowers into the ground);
@@ -283,6 +289,26 @@ namespace NaturalHistory.UI
             };
         }
 
+        // Razing a center or biowork taken over this turn, asked first: it is gone for good
+        private void AskRaze()
+        {
+            var copy = Copy;
+            var territory = TerritoryManager.Instance;
+            var what = territory != null ? territory.RazeTarget(copy?.group) : null;
+            if (what == null) return;
+            cullText.text = Loc.F("Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.", Loc.T(what));
+            cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
+            cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Raze");
+            cullConfirm.RemoveFromClassList("hidden");
+            cullConfirm.BringToFront();
+            onYes = () =>
+            {
+                if (copy.group == null) return;
+                territory.Raze(copy.group, out var message);
+                if (message != null) Message?.Invoke(message);
+            };
+        }
+
         private void Confirm()
         {
             var yes = onYes;
@@ -406,6 +432,9 @@ namespace NaturalHistory.UI
             buildBlocker = builds ? Bioworks.Instance.Blocker(group) : null;
             buildButton.text = builds ? Loc.F("Build {0}", Loc.T(work.name)) : "";
             buildButton.SetEnabled(builds && buildBlocker == null);
+            var razable = group.Owner != null && group.Owner.IsHuman ? TerritoryManager.Instance?.RazeTarget(group) : null;
+            razeButton.style.display = razable != null ? DisplayStyle.Flex : DisplayStyle.None;
+            razeButton.text = razable != null ? Loc.F("Raze {0}", Loc.T(razable)) : "";
             ShowShift(riseButton, group.LayerAbove, "Rise", ref riseBlocker);
             ShowShift(sinkButton, group.LayerBelow, "Sink", ref sinkBlocker);
         }

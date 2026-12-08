@@ -68,7 +68,7 @@ namespace NaturalHistory.World
             if (best != null) PlaceAt(best);
         }
 
-        // Hidden once the habitat center it marks is destroyed (TerritoryManager)
+        // Hidden once the habitat center it marks is taken over or razed (TerritoryManager)
         private bool visible = true;
         public void SetVisible(bool show)
         {

@@ -290,7 +290,6 @@
  "agnostus_pisiformis": {
   "deny": {
    "behaviors": [
-    "claw_duels",
     "colour_signals",
     "display_postures",
     "light_signals"
@@ -415,7 +414,6 @@
    "behaviors": [
     "ambush_hunting",
     "burrow_systems",
-    "claw_duels",
     "pair_bonds",
     "threat_display"
    ],
@@ -452,7 +450,6 @@
     "antenna_grooming",
     "ballooning",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -686,7 +683,6 @@
  "ampyx_priscus": {
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ],
    "functions": [
@@ -1361,7 +1357,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ],
    "functions": [
     "mandibles"
@@ -1581,7 +1577,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ],
    "functions": [
@@ -2160,7 +2155,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   }
  },
@@ -2429,7 +2424,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   }
  },
@@ -2444,7 +2439,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -2872,8 +2866,7 @@
  "carolinites_genacinaca": {
   "deny": {
    "behaviors": [
-    "burrowing_escape",
-    "claw_duels"
+    "burrowing_escape"
    ]
   },
   "removeInnate": {
@@ -2912,7 +2905,6 @@
  "caryocaris_wrightii": {
   "deny": {
    "behaviors": [
-    "claw_duels",
     "rock_boring",
     "settling",
     "tube_building"
@@ -3037,7 +3029,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "cooperative_breeding",
     "rock_boring",
     "tube_building"
@@ -3152,7 +3143,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ],
    "functions": [
@@ -3807,7 +3797,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal",
     "nest_defence",
     "rock_boring",
@@ -4675,7 +4664,6 @@
  "deiphon_forbesi": {
   "deny": {
    "behaviors": [
-    "claw_duels",
     "tube_building"
    ],
    "functions": [
@@ -4741,7 +4729,6 @@
     "antenna_grooming",
     "ballooning",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "dear_enemy",
     "display_postures",
@@ -4800,7 +4787,6 @@
   "deny": {
    "behaviors": [
     "antenna_grooming",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -5167,7 +5153,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal",
     "rafting"
@@ -5940,7 +5925,7 @@
  "elrathia_kingii": {
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   },
   "removeInnate": {
@@ -6606,7 +6591,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "nest_defence",
     "rock_boring",
@@ -6780,7 +6764,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ],
    "functions": [
@@ -7634,7 +7617,6 @@
     "antenna_grooming",
     "ballooning",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -8389,7 +8371,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   }
  },
@@ -8863,7 +8845,6 @@
    "behaviors": [
     "antenna_grooming",
     "burrow_nests",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -9456,7 +9437,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "cleaning_stations",
     "cooperative_breeding",
     "family_groups",
@@ -9571,7 +9551,6 @@
    "behaviors": [
     "antenna_grooming",
     "ballooning",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -12010,7 +11989,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ],
    "functions": [
@@ -12232,7 +12210,6 @@
    "behaviors": [
     "antenna_grooming",
     "ballooning",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -12357,7 +12334,6 @@
     "burrow_nests",
     "burrow_systems",
     "burrowing_escape",
-    "claw_duels",
     "colour_signals",
     "courtship_dance",
     "dear_enemy",
@@ -12850,7 +12826,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   }
  },
@@ -12885,7 +12861,7 @@
  "paradoxides_davidis": {
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   },
   "removeInnate": {
@@ -13295,7 +13271,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   },
   "removeInnate": {
@@ -13542,7 +13518,6 @@
     "antenna_grooming",
     "burrow_nests",
     "burrow_systems",
-    "claw_duels",
     "mass_dispersal",
     "silk_shelters",
     "silk_traps",
@@ -14689,7 +14664,6 @@
  "redlichia": {
   "deny": {
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal"
    ]
@@ -15178,7 +15152,6 @@
   "deny": {
    "behaviors": [
     "antenna_grooming",
-    "claw_duels",
     "land_excursions",
     "mass_dispersal",
     "rafting",
@@ -15256,7 +15229,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ],
    "functions": [
@@ -16783,7 +16755,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal",
     "rafting",
@@ -16848,7 +16819,6 @@
     "antenna_grooming",
     "burrow_nests",
     "burrow_systems",
-    "claw_duels",
     "mass_dispersal",
     "stridulation"
    ],
@@ -17408,7 +17378,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   },
   "removeInnate": {
@@ -17449,7 +17419,7 @@
  "triarthrus_eatoni": {
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   },
   "removeInnate": {
@@ -17592,7 +17562,6 @@
  "trilobite": {
   "deny": {
    "behaviors": [
-    "claw_duels",
     "land_excursions",
     "mass_dispersal"
    ]
@@ -17621,7 +17590,6 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels",
     "mass_dispersal"
    ]
   },
@@ -18207,7 +18175,7 @@
   },
   "deny": {
    "behaviors": [
-    "claw_duels"
+    
    ]
   }
  },

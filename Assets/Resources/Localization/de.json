@@ -9213,10 +9213,6 @@
    "v": "Clavator"
   },
   {
-   "k": "Claw Duels",
-   "v": "Scherenduelle"
-  },
-  {
    "k": "Cleaner fish and shrimp service visiting 'clients'.",
    "v": "Putzerfische und -garnelen bedienen besuchende „Kunden“."
   },
@@ -18513,10 +18509,6 @@
    "v": "Sechsschichtige Großhirnrinde für flexibles Verhalten (Säugetiere)."
   },
   {
-   "k": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-   "v": "Einander abschätzen und mit Scheren ringen (Krebstiere, Skorpione)."
-  },
-  {
    "k": "Skin Breathing",
    "v": "Hautatmung"
   },
@@ -27565,8 +27557,8 @@
    "v": "Gründen"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
-   "v": "Hier sesshaft werden und ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen entfernt: die Gruppe geht darin auf. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, wird es zerstört."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Hier sesshaft werden und ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen entfernt: die Gruppe geht darin auf. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, übernimmt dieser es."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -27621,8 +27613,8 @@
    "v": "Lebensraumzentrum von {0}"
   },
   {
-   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
-   "v": "Du hast {0} gefunden, ein Lebensraumzentrum von {1}. Es bringt ihnen jede Runde EP; betritt es eines deiner Tiere, wird es zerstört."
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.",
+   "v": "Du hast {0} gefunden, ein Lebensraumzentrum von {1}. Es bringt ihnen jede Runde EP; betritt es eines deiner Tiere, übernimmst du es."
   },
   {
    "k": "no food",
@@ -31873,12 +31865,12 @@
    "v": "Dein letztes Tier kann sich nicht in einem Lebensraumzentrum niederlassen."
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
-   "v": "Betritt ein Tier eines Rivalen eines deiner Lebensraumzentren, zerstört es dieses. Schütze sie."
+   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
+   "v": "Betritt ein Tier eines Rivalen eines deiner Lebensraumzentren, übernimmt es dieses oder macht es dem Erdboden gleich. Schütze sie."
   },
   {
-   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
-   "v": "Jede deiner Gruppen beansprucht ihr Feld und die sechs umliegenden, außer ein anderer Spieler oder eine wilde Gruppe hält sie."
+   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
+   "v": "Jede deiner Gruppen beansprucht nur ihr eigenes Feld; Lebensraumzentren und deine Bauwerke halten auch die sechs umliegenden. Wilde Tiere bleiben deinem Gebiet fern, Rivalen nicht."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32207,6 +32199,78 @@
   {
    "k": "Sea cucumber",
    "v": "Seegurke"
+  },
+  {
+   "k": "{0} has been taken over by {1}",
+   "v": "{0} wurde von {1} übernommen"
+  },
+  {
+   "k": "You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).",
+   "v": "Du hast {0} von {1} übernommen: Es ist jetzt dein Zentrum. Bis diese Runde endet, kannst du es stattdessen dem Erdboden gleichmachen (Schleifen)."
+  },
+  {
+   "k": "Until this turn ends you can raze it instead (Raze).",
+   "v": "Bis diese Runde endet, kannst du es stattdessen dem Erdboden gleichmachen (Schleifen)."
+  },
+  {
+   "k": "{0} razed",
+   "v": "{0} geschleift"
+  },
+  {
+   "k": "Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.",
+   "v": "{0} schleifen, statt es zu behalten? Es ist dann für immer fort: keine EP, kein Gebiet, für dich und für niemanden sonst."
+  },
+  {
+   "k": "Raze",
+   "v": "Schleifen"
+  },
+  {
+   "k": "Raze {0}",
+   "v": "{0} schleifen"
+  },
+  {
+   "k": "Not for this species: {0}",
+   "v": "Nicht für diese Art: {0}"
+  },
+  {
+   "k": "first {0}",
+   "v": "zuerst {0}"
+  },
+  {
+   "k": "from the {0}",
+   "v": "ab dem {0}"
+  },
+  {
+   "k": "To get it: {0}",
+   "v": "So erhältst du es: {0}"
+  },
+  {
+   "k": "Ready to acquire",
+   "v": "Bereit zum Erwerb"
+  },
+  {
+   "k": "algae",
+   "v": "Algen"
+  },
+  {
+   "k": "early land plants",
+   "v": "frühe Landpflanzen"
+  },
+  {
+   "k": "ferns and spore trees",
+   "v": "Farne und Sporenbäume"
+  },
+  {
+   "k": "early seed plants",
+   "v": "frühe Samenpflanzen"
+  },
+  {
+   "k": "conifers and cycads",
+   "v": "Nadelbäume und Palmfarne"
+  },
+  {
+   "k": "cliffs and canyons",
+   "v": "Klippen und Schluchten"
   }
  ]
 }

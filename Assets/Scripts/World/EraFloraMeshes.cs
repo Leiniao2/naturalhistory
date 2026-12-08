@@ -765,33 +765,37 @@ namespace NaturalHistory.World
             var p2    = root + dir * length * 0.7f + Vector3.up * (rise * 0.7f - droop * 0.3f);
             var tip   = root + dir * length + Vector3.up * (rise * 0.2f - droop);
             var below = root + dir * length * 0.5f - Vector3.up * length;
-            if (fineDetail)
+            // a smooth curve through those points, widening and tapering gradually, shaded smooth
+            // along its length (each point's normal from the curve's slope), so the blade arches
+            // instead of breaking into flat facets; finer still with fineDetail
+            int segs = fineDetail ? 10 : 6;
+            Vector3 At(float t) => t < 0.5f
+                ? Vector3.Lerp(Vector3.Lerp(root, p1, t * 2f), Vector3.Lerp(p1, p2, t * 2f), t * 2f)
+                : Vector3.Lerp(Vector3.Lerp(p1, p2, t * 2f - 1f), Vector3.Lerp(p2, tip, t * 2f - 1f), t * 2f - 1f);
+            float Width(float t) => t < 0.35f ? Mathf.Lerp(0.3f, 1f, Mathf.Sin(t / 0.35f * Mathf.PI * 0.5f))
+                                              : Mathf.Lerp(1f, 0f, Mathf.Pow((t - 0.35f) / 0.65f, 1.6f));
+            Vector3 Up(float t)
             {
-                // the same leaf as a smooth curve through those points, widening and tapering gradually
-                const int segs = 10;
-                Vector3 At(float t) => t < 0.5f
-                    ? Vector3.Lerp(Vector3.Lerp(root, p1, t * 2f), Vector3.Lerp(p1, p2, t * 2f), t * 2f)
-                    : Vector3.Lerp(Vector3.Lerp(p1, p2, t * 2f - 1f), Vector3.Lerp(p2, tip, t * 2f - 1f), t * 2f - 1f);
-                float Width(float t) => t < 0.35f ? Mathf.Lerp(0.3f, 1f, Mathf.Sin(t / 0.35f * Mathf.PI * 0.5f))
-                                                  : Mathf.Lerp(1f, 0f, Mathf.Pow((t - 0.35f) / 0.65f, 1.6f));
-                var prevAt = At(0f);
-                float prevW = Width(0f);
-                for (int i = 1; i <= segs; i++)
-                {
-                    float t = i / (float)segs;
-                    var at = At(t);
-                    float w = Width(t);
-                    var col = color * Mathf.Lerp(1f, 0.9f, t);
-                    if (i < segs) b.AddQuad(prevAt + side * prevW, at + side * w, at - side * w, prevAt - side * prevW, col, below);
-                    else          b.AddTri(prevAt + side * prevW, at, prevAt - side * prevW, col, below);
-                    prevAt = at;
-                    prevW  = w;
-                }
-                return;
+                var n = Vector3.Cross(At(Mathf.Min(1f, t + 0.05f)) - At(Mathf.Max(0f, t - 0.05f)), side);
+                if (n.y < 0f) n = -n;
+                return (n.normalized + Vector3.up * 0.35f).normalized; // a little towards the sky: leaves catch the light
             }
-            b.AddQuad(root + side * 0.3f, p1 + side, p1 - side, root - side * 0.3f, color, below);
-            b.AddQuad(p1 + side, p2 + side * 0.75f, p2 - side * 0.75f, p1 - side, color * 0.95f, below);
-            b.AddTri(p2 + side * 0.75f, tip, p2 - side * 0.75f, color * 0.9f, below);
+            var prevAt = At(0f);
+            var prevN  = Up(0f);
+            float prevW = Width(0f);
+            var prevC = color;
+            for (int i = 1; i <= segs; i++)
+            {
+                float t = i / (float)segs;
+                var at = At(t);
+                var n  = Up(t);
+                float w = Width(t);
+                var col = color * Mathf.Lerp(1f, 0.9f, t);
+                b.AddSmoothTri(prevAt + side * prevW, at + side * w, at - side * w, prevN, n, n, prevC, col, col, below);
+                if (i < segs) b.AddSmoothTri(prevAt + side * prevW, at - side * w, prevAt - side * prevW, prevN, n, prevN, prevC, col, prevC, below);
+                else          b.AddSmoothTri(prevAt + side * prevW, at, prevAt - side * prevW, prevN, n, prevN, prevC, col, prevC, below);
+                prevAt = at; prevN = n; prevW = w; prevC = col;
+            }
         }
 
         // Fronds radiating evenly from one point, with random spacing and length.

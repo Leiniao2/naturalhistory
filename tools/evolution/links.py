@@ -74,7 +74,7 @@ CURATED = [
  ("hallucigenia","anomalocaris",["jointed_limbs","compound_eyes"],["active_predation"],["mandibles"],[],"Lobopodians gave rise to the arthropods; radiodonts were the first top predators."),
  ("hallucigenia","opabinia",["compound_eyes","segmentation"],["hiding"],[],[],"Opabinia had five eyes and a grasping proboscis."),
  ("anomalocaris","redlichia",["exoskeleton","jointed_limbs","compound_eyes"],["burrowing_escape"],["moulting_hormone"],[],"Trilobites armoured themselves in calcite."),
- ("redlichia","jaekelopterus_rhenaniae",["book_gills","giant_axons"],["pursuit_hunting"],[],["claw_duels"],"Sea scorpions grew to 2.5 m long."),
+ ("redlichia","jaekelopterus_rhenaniae",["book_gills","giant_axons"],["pursuit_hunting"],[],["ritualised_fighting"],"Sea scorpions grew to 2.5 m long."),
  ("jaekelopterus_rhenaniae","pulmonoscorpius_kirktonensis",["book_lungs","terrestrial_legs","waterproof_cuticle"],["land_excursions","ambush_hunting"],["venom_glands"],[],"Scorpions came ashore and breathe with book lungs."),
  ("redlichia","arthropleura_armata",["tracheae","terrestrial_legs","waterproof_cuticle"],["land_excursions","plant_feeding"],["malpighian_tubules"],[],"Myriapods were among the first animals on land; Arthropleura was the largest."),
  ("arthropleura_armata","arthropleura_cristata",["exoskeleton"],["burrowing_escape"],[],[],"A crested Arthropleura from the Carboniferous coal forests."),

@@ -24,7 +24,7 @@ namespace NaturalHistory.Players
     // and caution (how much a fight's risk puts them off). Each group, in turn:
     //  1. evolves if a link is ready, preferring the latest, strongest target
     //  2. attacks a neighbour (or one a few tiles off, moving there first) it can eat or beat
-    //  3. walks onto a rival's habitat center it can reach, which destroys it (more often the more aggressive)
+    //  3. walks onto a rival's habitat center it can reach, which takes it over (more often the more aggressive)
     //  4. settles down into a new habitat center, now and then, once it has animals to spare
     //  5. reproduces onto a free neighbouring tile
     //  6. otherwise moves: to food if it is going hungry, else, now and then, outward to spread

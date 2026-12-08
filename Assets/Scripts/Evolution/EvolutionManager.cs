@@ -812,6 +812,7 @@ namespace NaturalHistory.Evolution
         private static readonly Dictionary<string, string> MergedBehaviors = new()
         {
             { "skin_shedding", "moulting_behaviour" },
+            { "claw_duels", "ritualised_fighting" }, // the arthropods' duels were male combat's double
         };
 
         private static void MigrateItems(SpeciesTraits t)

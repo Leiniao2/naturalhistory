@@ -9205,10 +9205,6 @@
    "v": "클라바토르"
   },
   {
-   "k": "Claw Duels",
-   "v": "집게발 결투"
-  },
-  {
    "k": "Cleaner fish and shrimp service visiting 'clients'.",
    "v": "청소놀래기와 청소새우가 찾아온 '손님'을 손질합니다."
   },
@@ -18503,10 +18499,6 @@
   {
    "k": "Six-layered cortex for flexible behaviour (mammals).",
    "v": "유연한 행동을 위한 6층 피질 (포유류)."
-  },
-  {
-   "k": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-   "v": "서로를 가늠하고 집게발로 맞붙습니다 (갑각류, 전갈)."
   },
   {
    "k": "Skin Breathing",
@@ -27913,8 +27905,8 @@
    "v": "건설"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
-   "v": "이곳에 정착해 새 서식 중심지를 세웁니다(다른 모든 중심지에서 {0}칸보다 멀어야 함). 이 무리는 중심지가 되어 사라집니다. 중심지는 매 턴 {1} EP를 주고, 그 칸에 있는 내 동물은 HP를 두 배로 빠르게 회복합니다. 경쟁자의 동물이 들어오면 파괴됩니다."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "이곳에 정착해 새 서식 중심지를 세웁니다(다른 모든 중심지에서 {0}칸보다 멀어야 함). 이 무리는 중심지가 되어 사라집니다. 중심지는 매 턴 {1} EP를 주고, 그 칸에 있는 내 동물은 HP를 두 배로 빠르게 회복합니다. 경쟁자의 동물이 들어오면 빼앗깁니다."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -27969,8 +27961,8 @@
    "v": "{0}의 서식지 중심"
   },
   {
-   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
-   "v": "{1}의 서식지 중심 {0}을(를) 찾았다. 매 턴 상대에게 EP를 준다. 당신의 동물이 그 위로 걸어가면 파괴된다."
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.",
+   "v": "{1}의 서식지 중심 {0}을(를) 찾았다. 매 턴 상대에게 EP를 준다. 당신의 동물이 그 위로 걸어가면 빼앗을 수 있다."
   },
   {
    "k": "no food",
@@ -33249,12 +33241,12 @@
    "v": "마지막 남은 동물은 정착해 서식지 중심이 될 수 없다."
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
-   "v": "경쟁자의 동물이 내 서식지 중심에 들어오면 중심이 파괴된다. 잘 지키자."
+   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
+   "v": "경쟁자의 동물이 내 서식지 중심에 들어오면 중심을 빼앗기거나 초토화된다. 잘 지키자."
   },
   {
-   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
-   "v": "내 무리는 각자 자기 칸과 주변 여섯 칸을 차지한다. 단, 다른 플레이어나 야생 무리가 차지한 칸은 제외된다."
+   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
+   "v": "내 무리는 각자 자기 칸만 차지한다. 서식지 중심과 지은 구조물은 주변 여섯 칸도 차지한다. 야생 동물은 내 영역에 들어오지 않지만, 경쟁자는 들어온다."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -33583,6 +33575,78 @@
   {
    "k": "Sea cucumber",
    "v": "해삼"
+  },
+  {
+   "k": "{0} has been taken over by {1}",
+   "v": "{0}을(를) {1}에게 빼앗겼습니다"
+  },
+  {
+   "k": "You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).",
+   "v": "{1}의 {0}을(를) 빼앗았다. 이제 당신의 중심이다. 이번 턴이 끝나기 전까지는 대신 초토화할 수도 있다(초토화)."
+  },
+  {
+   "k": "Until this turn ends you can raze it instead (Raze).",
+   "v": "이번 턴이 끝나기 전까지는 대신 초토화할 수도 있다(초토화)."
+  },
+  {
+   "k": "{0} razed",
+   "v": "{0}을(를) 초토화했다"
+  },
+  {
+   "k": "Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.",
+   "v": "{0}을(를) 차지하는 대신 초토화할까요? 영원히 사라지며, 당신에게도 누구에게도 EP와 영역이 남지 않습니다."
+  },
+  {
+   "k": "Raze",
+   "v": "초토화"
+  },
+  {
+   "k": "Raze {0}",
+   "v": "{0} 초토화"
+  },
+  {
+   "k": "Not for this species: {0}",
+   "v": "이 종은 얻을 수 없음: {0}"
+  },
+  {
+   "k": "first {0}",
+   "v": "먼저 {0} 획득"
+  },
+  {
+   "k": "from the {0}",
+   "v": "{0}부터"
+  },
+  {
+   "k": "To get it: {0}",
+   "v": "획득 방법: {0}"
+  },
+  {
+   "k": "Ready to acquire",
+   "v": "곧 획득"
+  },
+  {
+   "k": "algae",
+   "v": "조류"
+  },
+  {
+   "k": "early land plants",
+   "v": "초기 육상 식물"
+  },
+  {
+   "k": "ferns and spore trees",
+   "v": "양치식물과 포자 나무"
+  },
+  {
+   "k": "early seed plants",
+   "v": "초기 종자식물"
+  },
+  {
+   "k": "conifers and cycads",
+   "v": "침엽수와 소철"
+  },
+  {
+   "k": "cliffs and canyons",
+   "v": "절벽과 협곡"
   }
  ]
 }

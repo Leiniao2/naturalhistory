@@ -124,7 +124,7 @@ REVIEWED = {
  "tridacna_gigas>tridacna_tevoroa": (["filter_apparatus","broadcast_spawning"],["settling"],[],[]),
  "tridacna_gigas>tridacna_crocea": (["filter_apparatus","broadcast_spawning"],["rock_boring"],[],[]),
  # --- Crustaceans, arachnids ---
- "aeger_tipularius>red_king_crab": (["exoskeleton","antennal_glands"],["claw_duels"],[],[]),
+ "aeger_tipularius>red_king_crab": (["exoskeleton","antennal_glands"],["ritualised_fighting"],[],[]),
  "red_king_crab>western_rock_lobster": (["exoskeleton","antennal_glands"],["stridulation"],[],[]),
  "pulmonoscorpius_kirktonensis>dermatophagoides_farinae": (["chitin_cuticle","malpighian_tubules"],["scavenging"],[],[]),
  "dermatophagoides_farinae>demodex_folliculorum": (["chitin_cuticle","malpighian_tubules"],["shelter_resting"],[],[]),

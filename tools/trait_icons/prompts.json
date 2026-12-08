@@ -1712,12 +1712,6 @@
    "prompt": "Submission Signals: an illustration of the animal behaviour \"Submission Signals\" (Agonistic Behaviour). Showing that you give up, so the winner stops attacking. Show it clearly on a typical animal that has it, caught in the act."
   },
   {
-   "id": "b_claw_duels",
-   "tree": "ethology",
-   "item": "claw_duels",
-   "prompt": "Claw Duels: an illustration of the animal behaviour \"Claw Duels\" (Agonistic Behaviour). Sizing each other up and grappling with claws (crustaceans, scorpions). Show it clearly on a typical animal that has it, caught in the act."
-  },
-  {
    "id": "b_territoriality",
    "tree": "ethology",
    "item": "territoriality",

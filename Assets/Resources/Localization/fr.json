@@ -9213,10 +9213,6 @@
    "v": "Clavator"
   },
   {
-   "k": "Claw Duels",
-   "v": "Duels de pinces"
-  },
-  {
    "k": "Cleaner fish and shrimp service visiting 'clients'.",
    "v": "Poissons et crevettes nettoyeurs s'occupent de leurs « clients »."
   },
@@ -18513,10 +18509,6 @@
    "v": "Un cortex à six couches pour un comportement flexible (mammifères)."
   },
   {
-   "k": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-   "v": "Se jauger et s'empoigner avec les pinces (crustacés, scorpions)."
-  },
-  {
    "k": "Skin Breathing",
    "v": "Respiration cutanée"
   },
@@ -27565,8 +27557,8 @@
    "v": "Fonder"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
-   "v": "S'installer ici pour fonder un nouveau centre d'habitat, à plus de {0} cases de tout autre : le groupe s'y fond et disparaît. Un centre rapporte {1} EP par tour et vos animaux sur sa case guérissent deux fois plus vite. Un animal adverse qui y entre le détruit."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "S'installer ici pour fonder un nouveau centre d'habitat, à plus de {0} cases de tout autre : le groupe s'y fond et disparaît. Un centre rapporte {1} EP par tour et vos animaux sur sa case guérissent deux fois plus vite. Un animal adverse qui y entre s'en empare."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -27621,8 +27613,8 @@
    "v": "Centre d'habitat de {0}"
   },
   {
-   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
-   "v": "Vous avez trouvé {0}, un centre d'habitat de {1}. Il lui rapporte des EP à chaque tour ; un de vos animaux qui y entre le détruit."
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.",
+   "v": "Vous avez trouvé {0}, un centre d'habitat de {1}. Il lui rapporte des EP à chaque tour ; un de vos animaux qui y entre s'en empare."
   },
   {
    "k": "no food",
@@ -32665,12 +32657,12 @@
    "v": "Ton dernier animal ne peut pas s'installer dans un centre d'habitat."
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
-   "v": "Un animal rival qui entre sur l'un de tes centres d'habitat le détruit. Protège-les."
+   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
+   "v": "Un animal rival qui entre sur l'un de tes centres d'habitat s'en empare, ou le rase. Protège-les."
   },
   {
-   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
-   "v": "Chacun de tes groupes revendique sa case et les six qui l'entourent, sauf si un autre joueur ou un groupe sauvage les tient."
+   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
+   "v": "Chacun de tes groupes ne revendique que sa propre case ; les centres d'habitat et les ouvrages que tu bâtis tiennent aussi les six qui les entourent. Les animaux sauvages restent hors de ton territoire, pas les rivaux."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32999,6 +32991,78 @@
   {
    "k": "Sea cucumber",
    "v": "Concombre de mer"
+  },
+  {
+   "k": "{0} has been taken over by {1}",
+   "v": "{0} a été pris par {1}"
+  },
+  {
+   "k": "You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).",
+   "v": "Vous avez pris {0} à {1} : c'est maintenant votre centre. Jusqu'à la fin de ce tour, vous pouvez plutôt le raser (Raser)."
+  },
+  {
+   "k": "Until this turn ends you can raze it instead (Raze).",
+   "v": "Jusqu'à la fin de ce tour, vous pouvez plutôt le raser (Raser)."
+  },
+  {
+   "k": "{0} razed",
+   "v": "{0} rasé"
+  },
+  {
+   "k": "Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.",
+   "v": "Raser {0} au lieu de le garder ? Il disparaîtra pour de bon : ni EP ni territoire, pour vous comme pour quiconque."
+  },
+  {
+   "k": "Raze",
+   "v": "Raser"
+  },
+  {
+   "k": "Raze {0}",
+   "v": "Raser {0}"
+  },
+  {
+   "k": "Not for this species: {0}",
+   "v": "Pas pour cette espèce : {0}"
+  },
+  {
+   "k": "first {0}",
+   "v": "d'abord {0}"
+  },
+  {
+   "k": "from the {0}",
+   "v": "à partir du {0}"
+  },
+  {
+   "k": "To get it: {0}",
+   "v": "Pour l'obtenir : {0}"
+  },
+  {
+   "k": "Ready to acquire",
+   "v": "Prêt à être acquis"
+  },
+  {
+   "k": "algae",
+   "v": "algues"
+  },
+  {
+   "k": "early land plants",
+   "v": "premières plantes terrestres"
+  },
+  {
+   "k": "ferns and spore trees",
+   "v": "fougères et arbres à spores"
+  },
+  {
+   "k": "early seed plants",
+   "v": "premières plantes à graines"
+  },
+  {
+   "k": "conifers and cycads",
+   "v": "conifères et cycas"
+  },
+  {
+   "k": "cliffs and canyons",
+   "v": "falaises et canyons"
   }
  ]
 }

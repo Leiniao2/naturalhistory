@@ -135,10 +135,9 @@ namespace NaturalHistory.UI
                 view.EnableInClassList("selected",  node == selected);
                 view.Q<Label>(className: "node-cost").text = state switch
                 {
-                    NodeState.Unlocked    => Loc.T("Acquired"),
-                    NodeState.Unavailable => Loc.T("Not for this species"),
-                    _ when !Progression.AgeAllowsNode(node) => Loc.F("From the {0}", Loc.T(node.age)),
-                    _                     => TreeTasks.Short(node, Progression.Species, ProgressionManager.HumanIndex),
+                    NodeState.Unlocked    => "✓  " + Loc.T("Acquired"),
+                    NodeState.Unavailable => NotForText(node),
+                    _                     => HowToGet(node),
                 };
                 view.Q<Label>(className: "trait-node-bonus").text = BonusText(node);
             }
@@ -279,6 +278,25 @@ namespace NaturalHistory.UI
                 }
                 p.Stroke();
             }
+        }
+
+        // Red cards: why the species can never have it (its body plan, or how it lives)
+        private string NotForText(TreeNodeDefinition node)
+        {
+            var why = EvolutionData.WhyNot(Progression.Species, node, tree == Progression.Morphology);
+            return "✗  " + (why == "" ? Loc.T("Not for this species") : Loc.F("Not for this species: {0}", why));
+        }
+
+        // Blue cards: what is still needed to get it, in order: the items before it, its period, its task
+        private string HowToGet(TreeNodeDefinition node)
+        {
+            var steps = new List<string>();
+            var missing = Progression.MissingPrerequisites(tree, node).ToList();
+            if (missing.Count > 0) steps.Add(Loc.F("first {0}", string.Join(", ", missing)));
+            if (!Progression.AgeAllowsNode(node)) steps.Add(Loc.F("from the {0}", Loc.T(node.age)));
+            var task = TreeTasks.Short(node, Progression.Species, ProgressionManager.HumanIndex);
+            if (task != "") steps.Add(task);
+            return steps.Count == 0 ? Loc.T("Ready to acquire") : Loc.F("To get it: {0}", string.Join("; ", steps));
         }
 
         // What the item does for the species whose trees these are: its effects ("Heals 5% more of

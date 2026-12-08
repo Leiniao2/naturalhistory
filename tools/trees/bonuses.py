@@ -36,7 +36,7 @@ FLAT = {
     "tail_fin": "moves", "terrestrial_legs": "moves", "insect_wings": "moves",
     "feathered_wings": "moves", "raised_metabolism": "moves",
     # Behaviors
-    "active_predation": "attack", "pursuit_hunting": "attack", "claw_duels": "attack",
+    "active_predation": "attack", "pursuit_hunting": "attack",
     "male_combat": "attack", "head_butting": "attack", "antler_tournaments": "attack",
     "siblicide": "hp",
     "seasonal_migration": "moves", "mass_dispersal": "moves", "ballooning": "moves",

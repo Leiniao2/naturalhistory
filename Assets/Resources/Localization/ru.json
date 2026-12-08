@@ -9205,10 +9205,6 @@
    "v": "Клаватор"
   },
   {
-   "k": "Claw Duels",
-   "v": "Дуэли на клешнях"
-  },
-  {
    "k": "Cleaner fish and shrimp service visiting 'clients'.",
    "v": "Рыбы и креветки-чистильщики обслуживают «клиентов»."
   },
@@ -18505,10 +18501,6 @@
    "v": "Шестислойная кора для гибкого поведения (млекопитающие)."
   },
   {
-   "k": "Sizing each other up and grappling with claws (crustaceans, scorpions).",
-   "v": "Оценка соперника и схватка клешнями (ракообразные, скорпионы)."
-  },
-  {
    "k": "Skin Breathing",
    "v": "Кожное дыхание"
   },
@@ -27557,8 +27549,8 @@
    "v": "Основать"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it destroys it.",
-   "v": "Осесть здесь и основать новый центр обитания — дальше {0} клеток от любого другого: группа растворится в нём. Центр приносит {1} EP за ход, а ваши животные на его клетке восстанавливают HP вдвое быстрее. Животное соперника, вошедшее в центр, уничтожает его."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Осесть здесь и основать новый центр обитания — дальше {0} клеток от любого другого: группа растворится в нём. Центр приносит {1} EP за ход, а ваши животные на его клетке восстанавливают HP вдвое быстрее. Животное соперника, вошедшее в центр, захватывает его."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -27613,8 +27605,8 @@
    "v": "Центр ареала {0}"
   },
   {
-   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.",
-   "v": "Вы нашли {0}, центр ареала {1}. Он каждый ход приносит им EP; ваше животное, вошедшее на него, его уничтожит."
+   "k": "You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.",
+   "v": "Вы нашли {0}, центр ареала {1}. Он каждый ход приносит им EP; ваше животное, вошедшее на него, его захватит."
   },
   {
    "k": "no food",
@@ -33581,12 +33573,12 @@
    "v": "Ваше последнее животное не может осесть в центре обитания."
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
-   "v": "Животное соперника, вошедшее в ваш центр обитания, уничтожает его. Охраняйте их."
+   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
+   "v": "Животное соперника, вошедшее в ваш центр обитания, захватывает его или стирает с лица земли. Охраняйте их."
   },
   {
-   "k": "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
-   "v": "Каждая ваша группа занимает свою клетку и шесть соседних, если их не удерживает другой игрок или дикая группа."
+   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
+   "v": "Каждая ваша группа занимает только свою клетку; центры обитания и ваши постройки удерживают и шесть соседних. Дикие животные в вашу территорию не заходят, соперники — заходят."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -33915,6 +33907,78 @@
   {
    "k": "Sea cucumber",
    "v": "Голотурия"
+  },
+  {
+   "k": "{0} has been taken over by {1}",
+   "v": "{0} захвачен игроком {1}"
+  },
+  {
+   "k": "You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).",
+   "v": "Вы захватили {0} у игрока {1}: теперь это ваш центр. До конца хода его можно вместо этого стереть с лица земли (Снести)."
+  },
+  {
+   "k": "Until this turn ends you can raze it instead (Raze).",
+   "v": "До конца хода его можно вместо этого стереть с лица земли (Снести)."
+  },
+  {
+   "k": "{0} razed",
+   "v": "{0} снесён"
+  },
+  {
+   "k": "Raze {0} instead of keeping it? It will be gone for good: no EP, no territory, for you or anyone.",
+   "v": "Снести {0}, а не оставить себе? Он исчезнет навсегда: ни EP, ни территории — ни вам, ни кому-либо."
+  },
+  {
+   "k": "Raze",
+   "v": "Снести"
+  },
+  {
+   "k": "Raze {0}",
+   "v": "Снести {0}"
+  },
+  {
+   "k": "Not for this species: {0}",
+   "v": "Не для этого вида: {0}"
+  },
+  {
+   "k": "first {0}",
+   "v": "сначала {0}"
+  },
+  {
+   "k": "from the {0}",
+   "v": "с периода: {0}"
+  },
+  {
+   "k": "To get it: {0}",
+   "v": "Как получить: {0}"
+  },
+  {
+   "k": "Ready to acquire",
+   "v": "Готово к получению"
+  },
+  {
+   "k": "algae",
+   "v": "водоросли"
+  },
+  {
+   "k": "early land plants",
+   "v": "ранние наземные растения"
+  },
+  {
+   "k": "ferns and spore trees",
+   "v": "папоротники и споровые деревья"
+  },
+  {
+   "k": "early seed plants",
+   "v": "ранние семенные растения"
+  },
+  {
+   "k": "conifers and cycads",
+   "v": "хвойные и саговники"
+  },
+  {
+   "k": "cliffs and canyons",
+   "v": "обрывы и каньоны"
   }
  ]
 }

@@ -29,4 +29,10 @@ render $L/logo_wordmark_src.svg         1280 steam/library/library_logo.png
 render $L/app_icon_src.svg              1024 steam/icons/app_icon_1024.png
 # the title screen: emblem and wordmark only (the tagline is a translated label under it)
 render $L/logo_horizontal_notag_src.svg 1080 Assets/Resources/UI/Logo/main_menu_logo.png
+# and in the other languages, as tall (340 px); MainMenu picks main_menu_logo_<code> by the language
+for svg in $L/title_*_src.svg; do
+  code=$(basename "$svg" _src.svg); code=${code#title_}
+  W=$(python3 -c "import re;w,h=map(float,re.search(r'viewBox=\"0 0 (\S+) (\S+)\"',open('$svg').read()).groups());print(round(340*w/h))")
+  render "$svg" "$W" Assets/Resources/UI/Logo/main_menu_logo_$code.png
+done
 rm -rf "$TMP"

@@ -47,14 +47,48 @@ namespace NaturalHistory.World
         static readonly Color BankCast       = new(0.66f, 0.60f, 0.48f);
         static readonly Color BankBurrow     = new(0.10f, 0.09f, 0.08f);
 
-        // ---------- Oyster reef ----------
+        // ---------- Shell bank ----------
 
-        static void FineShellBank(Builder b, System.Random rng, float size)
+        // A bed of the builder's own shells (copies of its model among procedural ones of its shape
+        // and colours), grown as it lived:
+        //   oysters           reef clumps cemented one on another (with mussels: the generic bank)
+        //   mussels           Mytilus tied down by byssus in a black bed over stones; Dreissena
+        //                     crusting a sunken log and the stones round it
+        //   rudists           upright horns packed side by side, lids on top
+        //   giant clams       hinge-down, mantles spread to the sun: T. gigas huge on coral sand,
+        //                     T. maxima set into rock heads, T. crocea bored into coral boulders,
+        //                     T. tevoroa few and dull on a dim rubble slope
+        //   scallops          lying in hollows on sand, ribbed fans with ears
+        //   Gryphaea          heaps of curled "devil's toenails" on grey mud
+        //   flat clams        Daonella paving black mud, Platyceramus giant discs on chalk,
+        //                     Shikamaia boomerangs on lagoon sand
+        //   byssate clams     Ambonychia upright in tufts on shell hash, Cardiola hung on drifted weed
+        //   shipworms         a sunken log riddled with their chalk-lined tunnels
+        //   burrowing clams   half sunk on edge with siphon holes and dead valves, each in its own
+        //                     sediment (ShellBuriedClams)
+        static void FineShellBank(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            if (look.Is("Rudist")) ShellRudistThicket(b, rng, size, look);
+            else if (look.Is("Giant clam")) ShellGiantClams(b, rng, size, look);
+            else if (look.Is("Scallop")) ShellScallopBed(b, rng, size, look);
+            else if (look.Is("gryphaea_arcuata")) ShellGryphaeaHeaps(b, rng, size, look);
+            else if (look.Is("Mussel")) ShellMusselBed(b, rng, size, look);
+            else if (look.Is("dreissena_polymorpha")) ShellZebraCrust(b, rng, size, look);
+            else if (look.Is("Shipworm")) ShellShipwormLog(b, rng, size, look);
+            else if (look.Is("daonella_lommeli", "shikamaia_akasakaensis", "Inoceramid")) ShellFlatPavement(b, rng, size, look);
+            else if (look.Is("ambonychia_radiata", "cardiola_interrupta")) ShellByssateClusters(b, rng, size, look);
+            else if (look.Builder == null || look.Is("Oyster")) ShellOysterReef(b, rng, size, look);
+            else ShellBuriedClams(b, rng, size, look);
+        }
+
+        // The oyster reef: the generic bank, oysters and mussels; a Pacific oyster's of its oysters only
+        static void ShellOysterReef(Builder b, System.Random rng, float size, BioworkLook look)
         {
             int seed = rng.Next();
+            bool pure = look.Builder != null;
             const float R = 0.6f;
             // a low reef mound of dead shell, ridged by the clumps, on soft mud
-            var mounds = new List<(Vector2 p, float r, float h)> { (new Vector2(Range(rng, -0.04f, 0.04f), Range(rng, -0.04f, 0.04f)), 0.32f, 0.07f) };
+            var mounds = new List<(Vector2 p, float r, float h)> { (new Vector2(Range(rng, -0.04f, 0.04f), Range(rng, -0.04f, 0.04f)), 0.32f, pure ? 0.1f : 0.07f) };
             for (int i = 0; i < 5; i++)
             {
                 float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0.1f, 0.28f);
@@ -66,35 +100,36 @@ namespace NaturalHistory.World
                 foreach (var (p, r, mh) in mounds) h += mh * BankBump((new Vector2(x, z) - p).magnitude / r);
                 return h;
             }
-            float H0(float x, float z) => (Reef(x / size, z / size) + 0.006f * BankFbm(x / size * 18f, z / size * 18f, seed, 3)) * size;
-            float H(float x, float z) => Mathf.Max(0f, BankPatchY(x, z, R * size, seed, H0(x, z))); // (off the patch: on the tile's floor)
-            BankGround(b, R * size, 72, H0, (x, z, h) =>
+            var H = BankFloor(b, size, R, 72, seed, (x, z) => Reef(x, z) + 0.006f * BankFbm(x * 18f, z * 18f, seed, 3), (x, z, h) =>
             {
-                float reef = Mathf.Clamp01(Reef(x / size, z / size) / 0.03f);
-                float hash = BankNoise(x / size * 36f, z / size * 36f, seed + 5); // shell hash: speckled fragments
+                float reef = Mathf.Clamp01(Reef(x, z) / 0.03f);
+                float hash = BankNoise(x * 36f, z * 36f, seed + 5); // shell hash: speckled fragments
                 var c = Color.Lerp(BankMud, BankHash, reef * 0.8f);
                 c = Color.Lerp(c, BankOysterIn, 0.35f * reef * Mathf.Clamp01((hash - 0.6f) / 0.3f));
-                return c * (0.86f + 0.24f * BankFbm(x / size * 30f, z / size * 30f, seed + 9, 3));
-            }, seed);
+                return c * (0.86f + 0.24f * BankFbm(x * 30f, z * 30f, seed + 9, 3));
+            });
 
             // oyster clumps: shells growing upward on one another, the newest on top (Crassostrea reefs)
-            var clumps = Scatter(rng, 8, 0.33f * size, 0.14f * size, new List<Vector2>());
+            var clumps = Scatter(rng, pure ? 10 : 8, 0.33f * size, (pure ? 0.12f : 0.14f) * size, new List<Vector2>());
+            int copies = pure ? BankCopies(look, 9000, 1) : 0;
             foreach (var c in clumps)
             {
                 var foot = new Vector3(c.x, H(c.x, c.y), c.y);
-                for (int k = rng.Next(7, 10); k > 0; k--)
+                for (int k = pure ? rng.Next(8, 11) : rng.Next(7, 10); k > 0; k--)
                 {
-                    float a = Range(rng, 0f, Mathf.PI * 2f), lean = Range(rng, 0.4f, 2f), facing = a + Range(rng, -0.9f, 0.9f);
+                    float a = Range(rng, 0f, Mathf.PI * 2f), lean = Range(rng, 0.4f, 2f) * (pure ? 0.6f : 1f), facing = a + Range(rng, -0.9f, 0.9f);
                     // young ones settle on older ones, so the clump grows up as well as out
-                    var at = foot + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * Range(rng, 0f, 0.07f) * size + Vector3.up * Range(rng, -0.005f, 0.04f) * size;
+                    var at = foot + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * Range(rng, 0f, 0.07f) * size + Vector3.up * Range(rng, -0.005f, pure ? 0.07f : 0.04f) * size;
                     // the beak down among the others, the shell's growing edge reaching up and out
                     var dir = (Vector3.up + new Vector3(Mathf.Sin(facing), 0f, Mathf.Cos(facing)) * lean).normalized;
                     // the flat upper valve turned to the light, the cupped lower one under it
                     var rot = Quaternion.LookRotation(dir, Vector3.up) * Quaternion.Euler(0f, 0f, Range(rng, -30f, 30f));
                     BankOysterShell(b, rng, at, rot, Range(rng, 0.06f, 0.1f) * size);
                 }
+                // the builder's own oysters crowning the clump, reaching up the highest
+                if (copies-- > 0) BankCopy(b, look, foot + Vector3.up * 0.03f * size, 0.15f * size, Range(rng, 0f, 360f), Range(rng, -20f, 20f));
             }
-            // mussel beds on the reef's flanks and between the clumps
+            // mussel beds on the reef's flanks and between the clumps (a Pacific oyster's reef: more oysters)
             foreach (var p in Scatter(rng, 4, 0.36f * size, 0.16f * size, clumps))
             {
                 for (int k = rng.Next(8, 12); k > 0; k--)
@@ -102,7 +137,11 @@ namespace NaturalHistory.World
                     float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0f, 0.08f) * size;
                     var q = p + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * d;
                     var at = new Vector3(q.x, H(q.x, q.y), q.y);
-                    BankMusselShell(b, rng, at, Range(rng, 0f, 360f), Range(rng, 0.035f, 0.055f) * size, H);
+                    if (pure)
+                    {
+                        if (k % 3 == 0) BankOysterShell(b, rng, at, Quaternion.Euler(-Range(rng, 10f, 40f), Range(rng, 0f, 360f), 0f), Range(rng, 0.05f, 0.08f) * size);
+                    }
+                    else BankMusselShell(b, rng, at, Range(rng, 0f, 360f), Range(rng, 0.035f, 0.055f) * size, H);
                 }
             }
             // loose valves on the mud: convex side up, or lying open with the white inside up
@@ -111,9 +150,949 @@ namespace NaturalHistory.World
                 var at = new Vector3(p.x, H(p.x, p.y) - 0.002f * size, p.y);
                 var rot = Quaternion.Euler(Range(rng, -6f, 6f), Range(rng, 0f, 360f), Range(rng, -6f, 6f));
                 float s = Range(rng, 0.03f, 0.07f) * size;
-                if (rng.NextDouble() < 0.4) BankLooseValve(b, rng, at, rot, s, BankOysterIn, BankOyster, 0.25f, false);
+                if (pure || rng.NextDouble() < 0.4) BankLooseValve(b, rng, at, rot, s, BankOysterIn, BankOyster, 0.25f, rng.NextDouble() < 0.4);
                 else BankLooseValve(b, rng, at, rot, s * 0.8f, BankMussel * 1.4f, BankOysterIn, 0.3f, true);
             }
+        }
+
+        // Blue mussels (Mytilus): a black bed of them tied to one another and to the stones under it by
+        // byssus, hummocky where they pile up, the builder's own among them
+        static void ShellMusselBed(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var (_, dark) = BankTones(look, BankMussel, BankMussel);
+            var shell = Color.Lerp(dark, BankMussel, 0.5f); // the model's dark blue-black, not its brown byssus
+            var hummocks = new List<(Vector2 p, float r)>();
+            foreach (var p in Scatter(rng, 7, 0.34f, 0.12f, new List<Vector2>())) hummocks.Add((p, Range(rng, 0.08f, 0.14f)));
+            float Bed(float x, float z)
+            {
+                float h = 0.03f * BankBump(new Vector2(x, z).magnitude / 0.5f);
+                foreach (var (p, r) in hummocks) h += 0.03f * BankBump((new Vector2(x, z) - p).magnitude / r);
+                return h;
+            }
+            var H = BankFloor(b, size, R, 72, seed, (x, z) => Bed(x, z) + 0.008f * BankFbm(x * 30f, z * 30f, seed, 3), (x, z, h) =>
+            {
+                // the bed: a carpet of shells, blue-black with brown rims and the odd pale empty valve
+                float bed = Mathf.Clamp01(Bed(x, z) / 0.02f), fleck = BankNoise(x * 90f, z * 90f, seed + 3);
+                var c = Color.Lerp(BankMud, Color.Lerp(shell, BankMusselEdge, 0.35f * fleck), bed);
+                if (fleck > 0.82f) c = Color.Lerp(c, BankOysterIn, 0.5f * bed);
+                return c * (0.85f + 0.25f * BankFbm(x * 40f, z * 40f, seed + 9, 2));
+            });
+            // stones the bed grew over, showing through at its edge
+            foreach (var p in Scatter(rng, 5, 0.5f * size, 0.12f * size, new List<Vector2>()))
+                if (p.magnitude > 0.3f * size) AddRock(b, rng, new Vector3(p.x, H(p.x, p.y), p.y), Range(rng, 0.03f, 0.05f) * size, BankLimeMud);
+            int copies = BankCopies(look, 14000, 3);
+            foreach (var (p, r) in hummocks)
+            {
+                var c = p * size;
+                for (int k = rng.Next(10, 14); k > 0; k--)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt((float)rng.NextDouble()) * r * size;
+                    var q = c + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * d;
+                    BankMusselShell(b, rng, new Vector3(q.x, H(q.x, q.y), q.y), Range(rng, 0f, 360f), Range(rng, 0.04f, 0.06f) * size, H, shell);
+                }
+                if (copies-- > 0) BankCopy(b, look, new Vector3(c.x, H(c.x, c.y) - 0.005f * size, c.y), 0.11f * size, Range(rng, 0f, 360f), Range(rng, 20f, 45f));
+            }
+            foreach (var q in Scatter(rng, 22, 0.44f * size, 0.04f * size, new List<Vector2>()))
+                BankMusselShell(b, rng, new Vector3(q.x, H(q.x, q.y), q.y), Range(rng, 0f, 360f), Range(rng, 0.035f, 0.05f) * size, H, shell);
+        }
+
+        // Zebra mussels (Dreissena): crusts of small striped shells, thousands to the square metre, over
+        // a sunken log and the stones round it on the lake mud, and in clumps (druses) of their own
+        static void ShellZebraCrust(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.58f;
+            var (light, dark) = BankTones(look, new Color(0.80f, 0.74f, 0.58f), new Color(0.30f, 0.24f, 0.16f));
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.012f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.006f * BankFbm(x * 12f, z * 12f, seed, 3),
+                (x, z, h) => Color.Lerp(BankSilt, new Color(0.36f, 0.36f, 0.24f), BankFbm(x * 10f, z * 10f, seed + 1, 3)) * (0.88f + 0.2f * BankFbm(x * 50f, z * 50f, seed + 2, 2)));
+            void Crust(Vector3 p, Vector3 normal, float s)
+            {
+                var along = Vector3.ProjectOnPlane(new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)), normal);
+                if (along.sqrMagnitude < 1e-4f) along = Vector3.Cross(normal, Vector3.right);
+                BankZebraMussel(b, rng, p, Quaternion.LookRotation(along.normalized, normal) * Quaternion.Euler(0f, 0f, Range(rng, -40f, 40f)), s, light, dark);
+            }
+            // the log: half sunk, its upper side crusted all over
+            float yaw = Range(rng, 0f, 180f) * Mathf.Deg2Rad;
+            var axis = new Vector3(Mathf.Sin(yaw), 0f, Mathf.Cos(yaw));
+            var side = Vector3.Cross(Vector3.up, axis);
+            float logR = 0.055f * size, half = 0.32f * size;
+            var logPts = new List<Vector3>();
+            for (int k = 0; k <= 8; k++)
+            {
+                var q = axis * Mathf.Lerp(-half, half, k / 8f) + side * Mathf.Sin(k * 0.5f) * 0.02f * size;
+                logPts.Add(new Vector3(q.x, H(q.x, q.z) + logR * 0.5f, q.z));
+            }
+            BankTube(b, logPts, t => logR * (0.9f + 0.15f * Mathf.Sin(t * 9f)), 10, Driftwood);
+            for (int k = 0; k < 70; k++)
+            {
+                float t = Range(rng, 0.03f, 0.97f), a = Range(rng, -1.4f, 1.4f);
+                int i = Mathf.Min(7, (int)(t * 8f));
+                var c = Vector3.Lerp(logPts[i], logPts[i + 1], t * 8f - i);
+                var n = (Vector3.up * Mathf.Cos(a) + side * Mathf.Sin(a)).normalized;
+                Crust(c + n * logR * 0.95f, n, Range(rng, 0.028f, 0.04f) * size);
+            }
+            // stones, crusted on top
+            foreach (var p in Scatter(rng, 4, 0.42f * size, 0.14f * size, new List<Vector2> { Vector2.zero }))
+            {
+                float r = Range(rng, 0.035f, 0.05f) * size;
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                AddRock(b, rng, at, r, BankLimeMud);
+                for (int k = 0; k < 9; k++)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), up = Range(rng, 0.35f, 1.2f);
+                    var n = new Vector3(Mathf.Sin(a) * Mathf.Cos(up), Mathf.Sin(up), Mathf.Cos(a) * Mathf.Cos(up));
+                    Crust(at + Vector3.up * r * 0.2f + new Vector3(n.x, n.y * 0.6f, n.z) * r * 0.9f, n, Range(rng, 0.025f, 0.035f) * size);
+                }
+            }
+            // druses on the mud: clumps tied to one another, and the builder's own among them
+            int copies = BankCopies(look, 12000, 3);
+            foreach (var p in Scatter(rng, 6, 0.44f * size, 0.1f * size, new List<Vector2>()))
+            {
+                var foot = new Vector3(p.x, H(p.x, p.y), p.y);
+                for (int k = 0; k < 7; k++)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), up = Range(rng, 0.5f, 1.4f);
+                    var n = new Vector3(Mathf.Sin(a) * Mathf.Cos(up), Mathf.Sin(up), Mathf.Cos(a) * Mathf.Cos(up));
+                    Crust(foot + n * 0.025f * size, n, Range(rng, 0.026f, 0.036f) * size);
+                }
+                if (copies-- > 0) BankCopy(b, look, foot + Vector3.up * 0.015f * size, 0.06f * size, Range(rng, 0f, 360f), Range(rng, 10f, 40f));
+            }
+        }
+
+        // A zebra mussel: a small, keeled triangle, the beaks at its point, cream with dark zig-zag
+        // stripes; lying on its flat ventral side (local +y out from what it is tied to)
+        static void BankZebraMussel(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, Color light, Color dark)
+        {
+            float ph = Range(rng, 0f, 6.3f);
+            float Outline(float th)
+            {
+                float cs = Mathf.Cos(th), sn = Mathf.Sin(th);
+                float r = cs > 0f ? Mathf.Lerp(0.4f, 1f, Mathf.Pow(cs, 2f)) : Mathf.Lerp(0.4f, 0.08f, Mathf.Pow(-cs, 0.6f));
+                return r * (1f + 0.18f * sn);
+            }
+            BankShell(b, at, rot, s, 5, 14, Outline,
+                (rho, th) => 0.24f * Mathf.Pow(1f - rho * rho, 0.6f) * (0.6f + 0.4f * Mathf.Abs(Mathf.Sin(th))), // the keel
+                (rho, th) => 0.06f * (1f - rho * rho), th => 0f,
+                (rho, th, up) =>
+                {
+                    float band = Mathf.Sin(rho * 15f + 2.6f * Mathf.Abs(Mathf.Sin(th * 3f + ph)));
+                    var c = band > 0.15f ? dark : light;
+                    return up ? c : c * 0.8f;
+                });
+        }
+
+        // Rudists (Hippurites): the lower valves grown into ribbed horns, cemented upright side by side
+        // in bouquets, each capped by its flat, porous upper valve; carbonate sand between them
+        static void ShellRudistThicket(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var (light, dark) = BankTones(look, new Color(0.82f, 0.76f, 0.64f), new Color(0.56f, 0.46f, 0.36f));
+            var bouquets = Scatter(rng, 7, 0.3f, 0.15f, new List<Vector2>());
+            float Rise(float x, float z)
+            {
+                float h = 0.025f * BankBump(new Vector2(x, z).magnitude / 0.5f);
+                foreach (var p in bouquets) h += 0.025f * BankBump((new Vector2(x, z) - p).magnitude / 0.13f);
+                return h;
+            }
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => Rise(x, z) + 0.005f * BankFbm(x * 20f, z * 20f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(BankSand, BankSandDark, 0.5f * BankFbm(x * 14f, z * 14f, seed + 1, 3));
+                if (BankNoise(x * 120f, z * 120f, seed + 2) > 0.78f) c = Color.Lerp(c, dark, 0.4f); // broken horn pieces
+                return c * (0.9f + 0.15f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+            });
+            int copies = BankCopies(look, 22000, 14);
+            foreach (var bq in bouquets)
+            {
+                // packed: each horn as close to the next as their widths allow, the middle ones tallest
+                var taken = new List<Vector2>();
+                foreach (var q in Scatter(rng, rng.Next(13, 19), 0.1f * size, 0.034f * size, taken))
+                {
+                    var p = bq * size + q;
+                    float mid = 1f - q.magnitude / (0.1f * size);
+                    float r = Range(rng, 0.016f, 0.024f) * size, h = (0.06f + 0.08f * mid) * size * Range(rng, 0.8f, 1.15f);
+                    var foot = new Vector3(p.x, H(p.x, p.y) - 0.01f * size, p.y);
+                    var lean = new Vector3(q.x, 0f, q.y) * 0.9f + new Vector3(Range(rng, -0.02f, 0.02f), 0f, Range(rng, -0.02f, 0.02f)) * size; // splaying out a little
+                    if (copies > 0 && rng.NextDouble() < 0.3)
+                    {
+                        copies--;
+                        BankCopy(b, look, foot, h * 1.1f, Range(rng, 0f, 360f), lean.magnitude / size * 60f, 1f, true);
+                    }
+                    else BankRudist(b, rng, foot, foot + Vector3.up * h + lean * (h / size), r, light, dark);
+                }
+            }
+            // a few dead horns broken off and lying on the sand
+            foreach (var p in Scatter(rng, 7, 0.5f * size, 0.06f * size, new List<Vector2>()))
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), r = Range(rng, 0.012f, 0.02f) * size;
+                var from = new Vector3(p.x, H(p.x, p.y) + r * 0.6f, p.y);
+                BankRudist(b, rng, from, from + new Vector3(Mathf.Sin(a), 0.05f, Mathf.Cos(a)) * Range(rng, 0.05f, 0.08f) * size, r, light * 0.9f, dark, false);
+            }
+        }
+
+        // A rudist: the horn-shaped lower valve, narrow at its cemented tip and widening up, with
+        // the deep longitudinal ribs of Hippurites; capped (if `lid`) by the porous upper valve
+        static void BankRudist(Builder b, System.Random rng, Vector3 foot, Vector3 top, float r, Color light, Color dark, bool lid = true)
+        {
+            const int sides = 10;
+            var pts = new List<Vector3>();
+            for (int k = 0; k <= 4; k++) pts.Add(Vector3.Lerp(foot, top, k / 4f));
+            int first = b.VertexCount;
+            var col = Shade(rng, light, 0.06f);
+            BankTube(b, pts, t => r * (0.3f + 0.7f * Mathf.Pow(t, 0.6f)), sides, col);
+            for (int k = 0; k <= 4; k++) // the ribs: every other side darker
+                for (int i = 1; i < sides; i += 2)
+                    b.SetVertexColor(first + k * sides + i, Color.Lerp(col, dark, 0.55f));
+            if (!lid) return;
+            var axis = (top - foot).normalized;
+            BankShell(b, top, Quaternion.FromToRotation(Vector3.up, axis), r * 1.04f, 2, 10, th => 1f,
+                      (rho, th) => 0.1f * (1f - rho * rho), null, th => 0f,
+                      (rho, th, up) => Color.Lerp(col, dark, rho < 0.3f ? 0.85f : 0.55f + 0.2f * Mathf.Abs(Mathf.Sin(th * 5f)))); // the darker lid, pores round its centre
+        }
+
+        // Giant clams (Tridacna), lying hinge-down with their mantles spread to the sun between the
+        // scalloped valves, on coral sand among coral heads
+        static void ShellGiantClams(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            bool deep = look.Is("tridacna_tevoroa"), bored = look.Is("tridacna_crocea"), inRock = look.Is("tridacna_maxima");
+            // the mantles: T. gigas golden-brown with blue-green spots, T. maxima brilliant blue and
+            // green, T. crocea blue, purple or orange, the deep T. tevoroa dull brown
+            Color[] mantles = deep ? new[] { new Color(0.42f, 0.34f, 0.24f), new Color(0.36f, 0.32f, 0.26f) }
+                : bored ? new[] { new Color(0.15f, 0.42f, 0.95f), new Color(0.48f, 0.22f, 0.70f), new Color(0.95f, 0.52f, 0.15f), new Color(0.12f, 0.70f, 0.78f) }
+                : inRock ? new[] { new Color(0.10f, 0.45f, 0.90f), new Color(0.12f, 0.68f, 0.48f), new Color(0.22f, 0.30f, 0.75f) }
+                : new[] { new Color(0.62f, 0.50f, 0.22f), new Color(0.52f, 0.46f, 0.20f) };
+            var spot = deep ? new Color(0.30f, 0.30f, 0.30f) : new Color(0.30f, 0.85f, 0.85f);
+            var sand = deep ? new Color(0.52f, 0.52f, 0.50f) : new Color(0.86f, 0.82f, 0.70f);
+            var rock = deep ? new Color(0.40f, 0.38f, 0.36f) : new Color(0.62f, 0.56f, 0.46f);
+            float tilt = Range(rng, 0f, Mathf.PI * 2f);
+            var slope = deep ? new Vector2(Mathf.Sin(tilt), Mathf.Cos(tilt)) * 0.12f : Vector2.zero; // a reef slope going down into the dark
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => Vector2.Dot(new Vector2(x, z), slope) + 0.06f + 0.015f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.008f * BankFbm(x * 16f, z * 16f, seed, 3),
+                (x, z, h) =>
+                {
+                    float rub = BankNoise(x * 70f, z * 70f, seed + 2); // coral rubble in the sand
+                    var c = Color.Lerp(sand, rock, rub > 0.7f ? 0.6f : 0.15f * BankFbm(x * 12f, z * 12f, seed + 1, 2));
+                    return c * (0.9f + 0.15f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+                });
+            // coral heads (T. maxima's rock heads, T. crocea's boulders, big and many)
+            // the free clams first (T. gigas in the middle of the bed), the heads round them
+            float big = bored ? 0.05f : inRock ? 0.07f : deep ? 0.1f : 0.15f;
+            var free = Scatter(rng, bored ? 3 : inRock ? 4 : 5, (bored || inRock ? 0.42f : 0.3f) * size, big * 1.5f * size, new List<Vector2>());
+            int heads = bored ? 6 : inRock ? 5 : 3;
+            var headAt = Scatter(rng, heads, 0.4f * size, (bored ? 0.2f : 0.22f) * size, free);
+            var surfaces = new List<Func<float, float, (Vector3 p, Vector3 n)>>();
+            foreach (var p in headAt)
+            {
+                float r = (bored ? Range(rng, 0.12f, 0.16f) : inRock ? Range(rng, 0.1f, 0.14f) : Range(rng, 0.07f, 0.1f)) * size;
+                surfaces.Add(BankHead(b, rng, new Vector3(p.x, H(p.x, p.y) - 0.01f * size, p.y), r, r * Range(rng, 0.55f, 0.75f), rock, rock * 0.6f));
+            }
+            int copies = BankCopies(look, bored ? 12000 : 26000, bored ? 4 : 7);
+            Color Mantle() => mantles[rng.Next(mantles.Length)] * Range(rng, 0.85f, 1.1f);
+            if (bored || inRock)
+            {
+                // set into the heads, only the shell's rim and the mantle above the rock
+                foreach (var surf in surfaces)
+                    for (int k = bored ? 9 : 4; k > 0; k--)
+                    {
+                        var (p, n) = surf(Range(rng, 0.1f, 0.75f), Range(rng, -Mathf.PI, Mathf.PI));
+                        float yaw = Range(rng, 0f, 360f);
+                        if (copies > 0 && rng.NextDouble() < 0.35)
+                        {
+                            copies--;
+                            BankCopy(b, look, p - n * 0.02f * size, (bored ? 0.07f : 0.1f) * size, yaw, Vector3.Angle(Vector3.up, n));
+                        }
+                        else BankTridacna(b, rng, p - n * 0.006f * size, Quaternion.FromToRotation(Vector3.up, n) * Quaternion.Euler(0f, yaw, 0f),
+                                          (bored ? Range(rng, 0.025f, 0.035f) : Range(rng, 0.04f, 0.055f)) * size, Mantle(), spot, 0.3f);
+                    }
+            }
+            // free on the sand between the heads: T. gigas huge, the others smaller
+            foreach (var p in free)
+            {
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                float yaw = Range(rng, 0f, 360f), s = big * Range(rng, 0.8f, 1.1f) * size;
+                if (copies-- > 0) BankCopy(b, look, at - Vector3.up * 0.01f * size, s * 2f, yaw, Range(rng, 0f, 10f), deep ? 0.8f : 1f);
+                else BankTridacna(b, rng, at + Vector3.up * 0.25f * s, Quaternion.Euler(Range(rng, -8f, 8f), yaw, Range(rng, -8f, 8f)), s, Mantle(), spot, 1f);
+            }
+        }
+
+        // A head of coral or reef rock at `at`, `r` across and `h` high, lumpy and pitted; returns its
+        // surface at (ρ, θ) with the normal there, for what grows on it
+        static Func<float, float, (Vector3 p, Vector3 n)> BankHead(Builder b, System.Random rng, Vector3 at, float r, float h, Color c, Color pit)
+        {
+            float ph = Range(rng, 0f, 6.3f), k = h / r;
+            float Outline(float th) => 1f + 0.14f * Mathf.Sin(th * 3f + ph) + 0.07f * Mathf.Sin(th * 5f + ph * 2f);
+            float Top(float rho, float th) => k * Mathf.Pow(Mathf.Max(0f, 1f - rho * rho), 0.45f) * (1f + 0.06f * Mathf.Sin(th * 7f + rho * 9f + ph));
+            BankShell(b, at, Quaternion.identity, r, 6, 20, Outline, Top, null, th => 0f,
+                      (rho, th, up) => Color.Lerp(c, pit, Mathf.Pow(Mathf.Abs(Mathf.Sin(th * 11f + ph) * Mathf.Sin(rho * 13f)), 4f) * 0.7f) * (0.9f + 0.1f * rho));
+            Vector3 P(float rho, float th) => at + new Vector3(Mathf.Sin(th) * Outline(th) * rho, Top(rho, th), Mathf.Cos(th) * Outline(th) * rho) * r;
+            return (rho, th) =>
+            {
+                var p = P(rho, th);
+                var n = Vector3.Cross(P(rho, th + 0.05f) - P(rho, th - 0.05f), P(rho + 0.05f, th) - P(Mathf.Max(0f, rho - 0.05f), th)).normalized;
+                if (n.y < 0f) n = -n;
+                return (p, n);
+            };
+        }
+
+        // A giant clam seen from above, lying hinge-down: the gape long across, the mantle (spotted
+        // with `spot`) filling it, the heavy white valves round it folded into great scallops; `deep`
+        // how much of the lower valve shows under its rim
+        static void BankTridacna(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, Color mantle, Color spot, float deep)
+        {
+            int folds = rng.Next(4, 6); float ph = Range(rng, 0f, 6.3f);
+            float Outline(float th) => 1f / Mathf.Sqrt(Mathf.Pow(Mathf.Sin(th), 2f) + Mathf.Pow(Mathf.Cos(th) / 0.62f, 2f));
+            float Fold(float th) => Mathf.Abs(Mathf.Sin(th * folds + ph));
+            BankShell(b, at, rot, s, 6, 26, Outline,
+                (rho, th) => 0.05f * (1f - rho * rho) + 0.03f * Mathf.Exp(-Mathf.Pow(Mathf.Cos(th) * rho * 3f, 2f)) * (1f - rho), // the mantle, raised along the gape
+                (rho, th) => 0.5f * deep * Mathf.Pow(1f - rho * rho, 0.6f),
+                th => 0.12f * Fold(th) - 0.04f,
+                (rho, th, up) =>
+                {
+                    if (!up || rho > 0.84f) return Color.Lerp(BankOysterIn, BankHash, 0.5f * Fold(th)) * (rho > 0.84f ? 1f : 0.85f);
+                    float sp = Hash01(new Vector3(Mathf.Round(rho * 8f), Mathf.Round(th * 6f), ph));
+                    var c = sp > 0.72f ? spot : mantle;
+                    if (Mathf.Abs(Mathf.Cos(th)) * rho < 0.08f) c *= 0.45f; // the inhalant opening
+                    return c;
+                });
+        }
+
+        // Scallops (Pecten, Chesapecten): ribbed fans with ears beside the hinge, lying free on sand in
+        // the hollows they wriggle out; the Great scallop's upper valve flat and red-brown, Jefferson's
+        // both valves convex, broad-ribbed and grey-orange
+        static void ShellScallopBed(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            bool pecten = look.Is("pecten_maximus");
+            var (light, dark) = BankTones(look, pecten ? new Color(0.72f, 0.42f, 0.30f) : new Color(0.80f, 0.66f, 0.50f), pecten ? new Color(0.48f, 0.26f, 0.20f) : new Color(0.56f, 0.44f, 0.34f));
+            var spots = Scatter(rng, 70, 0.46f, 0.07f, new List<Vector2>());
+            float Floor(float x, float z)
+            {
+                float h = 0.015f * BankBump(new Vector2(x, z).magnitude / 0.52f) + 0.005f * BankFbm(x * 14f, z * 14f, seed, 3);
+                if (pecten) // each one in its hollow
+                    foreach (var p in spots) { float d = (new Vector2(x, z) - p).magnitude; if (d < 0.05f) h -= 0.008f * BankBump(d / 0.05f); }
+                return h;
+            }
+            var H = BankFloor(b, size, R, 80, seed, Floor, (x, z, h) =>
+                Color.Lerp(BankSand, BankSandDark, 0.45f * BankFbm(x * 9f, z * 9f, seed + 1, 3)) * (0.9f + 0.15f * BankFbm(x * 60f, z * 60f, seed + 2, 2)));
+            int copies = BankCopies(look, 18000, 8), ribs = pecten ? 16 : 11;
+            foreach (var p in spots)
+            {
+                var w = p * size;
+                var at = new Vector3(w.x, H(w.x, w.y), w.y);
+                float s = Range(rng, 0.045f, 0.065f) * size * (pecten ? 1f : 1.15f), yaw = Range(rng, 0f, 360f);
+                if (copies > 0 && rng.NextDouble() < 0.18) { copies--; BankCopy(b, look, at - Vector3.up * 0.004f * size, s * 2.1f, yaw, Range(rng, 0f, 8f)); continue; }
+                double k = rng.NextDouble();
+                if (k < 0.2) // a dead valve, often lying open
+                    BankLooseValve(b, rng, at, Quaternion.Euler(0f, yaw, 0f), s * 0.9f, Color.Lerp(light, BankOysterIn, 0.6f), light, 0.15f, rng.NextDouble() < 0.5);
+                else BankScallop(b, rng, at, yaw, s, light, dark, ribs, pecten ? 0.03f : 0.12f, pecten ? 0.2f : 0.15f, !pecten);
+            }
+        }
+
+        // A scallop lying on its lower valve, the fan of ribs out from the beak and the two ears along
+        // the straight hinge, the row of blue eyes round the gape of a live one
+        static void BankScallop(Builder b, System.Random rng, Vector3 at, float yaw, float s, Color light, Color dark, int ribs, float upper, float lower, bool broadRibs)
+        {
+            float Outline(float th)
+            {
+                float cs = Mathf.Cos(th), sn = Mathf.Abs(Mathf.Sin(th));
+                float r = cs > 0f ? Mathf.Pow(cs, 0.3f) * (1f - 0.1f * sn) : 0.06f;
+                return sn > 0.85f && cs > -0.35f ? Mathf.Max(r, 0.36f) : Mathf.Max(r, 0.06f); // the ears
+            }
+            float Rib(float th) { float k = Mathf.Abs(Mathf.Cos(th * ribs)); return broadRibs ? Mathf.Sqrt(k) : k * k; }
+            var rot = Quaternion.Euler(Range(rng, -5f, 5f), yaw, Range(rng, -5f, 5f));
+            float tone = Range(rng, 0.85f, 1.12f);
+            bool live = rng.NextDouble() < 0.6;
+            BankShell(b, at + Vector3.up * lower * 0.55f * s, rot, s, 6, 30, Outline,
+                (rho, th) => upper * Mathf.Pow(1f - rho * rho, 0.6f) + 0.025f * Rib(th) * rho * (1f - rho * rho),
+                (rho, th) => lower * Mathf.Pow(1f - rho * rho, 0.6f),
+                th => 0.015f * Rib(th),
+                (rho, th, up) =>
+                {
+                    var c = Color.Lerp(dark, light, 0.35f + 0.65f * Rib(th)) * tone * (0.92f + 0.08f * Mathf.Abs(Mathf.Sin(rho * 22f)));
+                    if (live && up && rho > 0.92f && Mathf.Abs(Mathf.Cos(th)) > 0.3f && Mathf.Sin(th * 26f) > 0.6f) c = new Color(0.25f, 0.5f, 1.1f); // eyes
+                    return up ? c : Color.Lerp(c, BankOysterIn, 0.4f);
+                });
+        }
+
+        // Gryphaea: heaps of the curled "devil's toenails" lying free on grey Liassic mud, the hook of
+        // the lower valve down, the flat lid up, piled where the current dropped them
+        static void ShellGryphaeaHeaps(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var (light, dark) = BankTones(look, new Color(0.66f, 0.64f, 0.62f), new Color(0.44f, 0.42f, 0.42f));
+            var heaps = Scatter(rng, 7, 0.32f, 0.14f, new List<Vector2>());
+            float Heap(float x, float z)
+            {
+                float h = 0.015f * BankBump(new Vector2(x, z).magnitude / 0.5f);
+                foreach (var p in heaps) h += 0.03f * BankBump((new Vector2(x, z) - p).magnitude / 0.12f);
+                return h;
+            }
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => Heap(x, z) + 0.004f * BankFbm(x * 20f, z * 20f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(new Color(0.42f, 0.44f, 0.44f), new Color(0.32f, 0.33f, 0.34f), BankFbm(x * 10f, z * 10f, seed + 1, 3)); // blue-grey Lias mud
+                if (BankNoise(x * 110f, z * 110f, seed + 2) > 0.72f) c = Color.Lerp(c, light, 0.5f * Mathf.Clamp01(Heap(x, z) / 0.02f)); // broken shell
+                return c * (0.9f + 0.14f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+            });
+            int copies = BankCopies(look, 22000, 5);
+            foreach (var hp in heaps)
+            {
+                var c = hp * size;
+                for (int k = rng.Next(9, 13); k > 0; k--)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt((float)rng.NextDouble()) * 0.09f * size;
+                    var q = c + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * d;
+                    float s = Range(rng, 0.03f, 0.045f) * size, yaw = Range(rng, 0f, 360f);
+                    var at = new Vector3(q.x, H(q.x, q.y) + Range(rng, 0f, 0.015f) * size, q.y);
+                    // most hook-down, lid up; some rolled onto their side
+                    var rot = Quaternion.Euler(0f, yaw, 0f) * (rng.NextDouble() < 0.7 ? Quaternion.Euler(Range(rng, -15f, 15f), 0f, Range(rng, -15f, 15f)) : Quaternion.Euler(0f, 0f, Range(rng, 60f, 100f)));
+                    BankGryphaea(b, rng, at, rot, s, light, dark);
+                }
+                if (copies-- > 0) BankCopy(b, look, new Vector3(c.x, H(c.x, c.y) + 0.01f * size, c.y), 0.1f * size, Range(rng, 0f, 360f));
+            }
+            foreach (var q in Scatter(rng, 14, 0.48f * size, 0.06f * size, new List<Vector2>()))
+                BankGryphaea(b, rng, new Vector3(q.x, H(q.x, q.y), q.y), Quaternion.Euler(Range(rng, -10f, 10f), Range(rng, 0f, 360f), 0f), Range(rng, 0.025f, 0.04f) * size, light, dark);
+        }
+
+        // A Gryphaea: the thick lower valve a horn widening from the beak, curled down, under and up
+        // round on itself (local y-z), its mouth at the front closed by the small flat upper valve
+        static void BankGryphaea(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, Color light, Color dark)
+        {
+            var pts = new List<Vector3>();
+            float curl = Range(rng, 2.4f, 3.1f);
+            const int n = 8;
+            for (int k = 0; k <= n; k++)
+            {
+                float t = k / (float)n, a = Mathf.Lerp(-curl, 0.5f * Mathf.PI, t); // from the beak, curled behind, to the mouth
+                float rc = s * 0.5f * Mathf.Lerp(0.45f, 1f, t);                     // a spiral: the curl tightening to the beak
+                pts.Add(at + rot * new Vector3(0f, rc * (1f - Mathf.Cos(a)), rc * Mathf.Sin(a)));
+            }
+            int first = b.VertexCount;
+            var col = Shade(rng, light, 0.06f);
+            BankTube(b, pts, t => s * Mathf.Lerp(0.07f, 0.3f, t), 8, col);
+            for (int k = 0; k <= n; k++) // growth lamellae: rings darker
+                if (k % 2 == 1) for (int i = 0; i < 8; i++) b.SetVertexColor(first + k * 8 + i, Color.Lerp(col, dark, 0.45f));
+            var mouth = pts[n];
+            var dir = (pts[n] - pts[n - 1]).normalized;
+            BankShell(b, mouth, Quaternion.FromToRotation(Vector3.up, dir), s * 0.29f, 2, 10, th => 1f,
+                      (rho, th) => 0.08f * (1f - rho * rho), null, th => 0f, (rho, th, up) => Color.Lerp(col, dark, 0.3f * Mathf.Abs(Mathf.Sin(rho * 9f))));
+        }
+
+        // Flat clams lying on soft floors their width kept them on: Daonella's thin half-moons paving
+        // black mud, overlapping; Platyceramus' huge rippled discs on chalk, small oysters settled on
+        // them; Shikamaia's boomerang wings on lagoon sand
+        static void ShellFlatPavement(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            bool daonella = look.Is("daonella_lommeli"), shikamaia = look.Is("shikamaia_akasakaensis");
+            var (light, dark) = BankTones(look, daonella ? new Color(0.60f, 0.58f, 0.54f) : new Color(0.84f, 0.80f, 0.72f), daonella ? new Color(0.36f, 0.35f, 0.33f) : new Color(0.60f, 0.56f, 0.50f));
+            Color floorA = daonella ? new Color(0.16f, 0.16f, 0.17f) : shikamaia ? BankSand : new Color(0.90f, 0.88f, 0.80f);
+            Color floorB = daonella ? new Color(0.24f, 0.23f, 0.22f) : shikamaia ? BankSandDark : new Color(0.78f, 0.76f, 0.68f);
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.012f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.004f * BankFbm(x * 12f, z * 12f, seed, 3),
+                (x, z, h) => Color.Lerp(floorA, floorB, BankFbm(x * 10f, z * 10f, seed + 1, 3)) * (0.92f + 0.12f * BankFbm(x * 50f, z * 50f, seed + 2, 2)));
+            if (daonella)
+            {
+                // shell on shell: thin single valves in overlapping layers, a pavement
+                int copies = BankCopies(look, 18000, 3);
+                foreach (var p in Scatter(rng, copies, 0.3f * size, 0.2f * size, new List<Vector2>()))
+                    BankCopy(b, look, new Vector3(p.x, H(p.x, p.y) + 0.006f * size, p.y), 0.15f * size, Range(rng, 0f, 360f), Range(rng, 0f, 6f));
+                for (int k = 0; k < 150; k++)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt((float)rng.NextDouble()) * 0.47f * size;
+                    var q = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * d;
+                    float s = Range(rng, 0.04f, 0.065f) * size;
+                    var rot = Quaternion.Euler(Range(rng, -7f, 7f), Range(rng, 0f, 360f), Range(rng, -7f, 7f));
+                    BankDaonella(b, rng, new Vector3(q.x, H(q.x, q.y) + (k % 4) * 0.002f * size, q.y), rot, s, light, dark);
+                }
+                return;
+            }
+            if (shikamaia)
+            {
+                int copies = BankCopies(look, 22000, 10);
+                foreach (var p in Scatter(rng, copies + 8, 0.4f * size, 0.13f * size, new List<Vector2>()))
+                {
+                    var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                    float yaw = Range(rng, 0f, 360f), s = Range(rng, 0.08f, 0.12f) * size;
+                    if (copies-- > 0) BankCopy(b, look, at - Vector3.up * 0.003f * size, s * 2f, yaw, Range(rng, 0f, 5f));
+                    else BankShikamaia(b, rng, at, yaw, s, light, dark);
+                }
+                return;
+            }
+            // Platyceramus: a few giants, the biggest wider than the rest of the bed
+            int giants = BankCopies(look, 20000, 3);
+            var spots = Scatter(rng, 5, 0.3f * size, 0.28f * size, new List<Vector2>());
+            for (int i = 0; i < spots.Count; i++)
+            {
+                var p = spots[i];
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                float s = (i == 0 ? 0.28f : Range(rng, 0.13f, 0.18f)) * size, yaw = Range(rng, 0f, 360f);
+                if (i < giants) BankCopy(b, look, at - Vector3.up * 0.004f * size, s * 2f, yaw, Range(rng, 0f, 4f));
+                else BankPlatyceramus(b, rng, at, yaw, s, light, dark);
+                // small oysters cemented on the giant's back (Pseudoperna)
+                float top = i < giants ? BankCopyHeight(look, s * 2f) * 0.85f : 0.09f * s;
+                for (int k = rng.Next(4, 8); k > 0; k--)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0f, 0.45f) * s;
+                    BankLooseValve(b, rng, at + new Vector3(Mathf.Sin(a) * d, top * (1f - d * d / (s * s)), Mathf.Cos(a) * d), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f),
+                                   Range(rng, 0.014f, 0.022f) * size, BankOysterIn, BankOyster, 0.3f, true);
+                }
+            }
+        }
+
+        // A Daonella valve: a thin half-moon on a long straight hinge, fine radial ribs in bundles
+        static void BankDaonella(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, Color light, Color dark)
+        {
+            float Outline(float th) { float cs = Mathf.Cos(th); return cs < -0.05f ? 0.06f : Mathf.Lerp(1.3f, 1f, cs * cs); }
+            float tone = Range(rng, 0.85f, 1.15f);
+            BankShell(b, at, rot, s, 4, 24, Outline, (rho, th) => 0.05f * (1f - rho * rho), null, th => 0f,
+                      (rho, th, up) => Color.Lerp(dark, light, 0.5f + 0.5f * Mathf.Abs(Mathf.Sin(th * 7f)) * Mathf.Abs(Mathf.Sin(th * 28f))) * tone);
+        }
+
+        // A Platyceramus: a vast, thin, roundish valve rippled with broad concentric folds
+        static void BankPlatyceramus(Builder b, System.Random rng, Vector3 at, float yaw, float s, Color light, Color dark)
+        {
+            float ph = Range(rng, 0f, 6.3f);
+            BankShell(b, at + Vector3.up * 0.03f * s, Quaternion.Euler(Range(rng, -3f, 3f), yaw, Range(rng, -3f, 3f)), s, 9, 28,
+                      th => Mathf.Cos(th) > -0.2f ? 1f + 0.06f * Mathf.Sin(th * 2f + ph) : 0.75f,
+                      (rho, th) => 0.07f * (1f - rho * rho) + 0.02f * Mathf.Sin(rho * 22f) * (1f - rho), (rho, th) => 0.03f * (1f - rho * rho), th => 0f,
+                      (rho, th, up) => Color.Lerp(dark, light, 0.55f + 0.45f * Mathf.Sin(rho * 22f)));
+        }
+
+        // A Shikamaia: a thick body in the middle drawn out on both sides into long, thin, swept-back wings
+        static void BankShikamaia(Builder b, System.Random rng, Vector3 at, float yaw, float s, Color light, Color dark)
+        {
+            float sweep = Range(rng, 1.8f, 2.2f);
+            float Outline(float th) => 0.16f + 0.84f * Mathf.Exp(-Mathf.Pow(Mathf.Abs(th) - sweep, 2f) / 0.06f);
+            BankShell(b, at + Vector3.up * 0.04f * s, Quaternion.Euler(0f, yaw, 0f), s, 6, 40, Outline,
+                      (rho, th) => 0.04f * (1f - rho * rho) + 0.16f * Mathf.Exp(-rho * rho * 25f), (rho, th) => 0.03f * (1f - rho * rho), th => 0f,
+                      (rho, th, up) => Color.Lerp(light, dark, 0.3f * Mathf.Abs(Mathf.Sin(rho * 18f)) + 0.3f * Mathf.Exp(-rho * rho * 25f)));
+        }
+
+        // Byssate clams: Ambonychia upright on its edge in tufts tied to the shell hash of the bottom;
+        // Cardiola, swollen and beaded, hung in clusters along drifted weed on dark mud
+        static void ShellByssateClusters(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            bool cardiola = look.Is("cardiola_interrupta");
+            var (light, dark) = BankTones(look, cardiola ? new Color(0.62f, 0.56f, 0.48f) : new Color(0.72f, 0.64f, 0.52f), cardiola ? new Color(0.40f, 0.36f, 0.32f) : new Color(0.48f, 0.40f, 0.32f));
+            var form = cardiola
+                ? new ClamForm { Width = 0.95f, Swell = 0.34f, Ribs = 22, Rings = 9f, Beads = true, Relief = 0.05f, Outer = light, Inner = BankOysterIn }
+                : new ClamForm { Width = 0.5f, Snout = 0.15f, Swell = 0.26f, Ribs = 26, Relief = 0.045f, Outer = light, Inner = BankOysterIn };
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.015f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.005f * BankFbm(x * 14f, z * 14f, seed, 3), (x, z, h) =>
+            {
+                var c = cardiola ? Color.Lerp(BankMudDark, new Color(0.18f, 0.18f, 0.18f), BankFbm(x * 9f, z * 9f, seed + 1, 3))
+                                 : Color.Lerp(BankLimeMud, BankHash, 0.4f * BankFbm(x * 9f, z * 9f, seed + 1, 3));
+                if (!cardiola && BankNoise(x * 150f, z * 150f, seed + 2) > 0.7f) c = Color.Lerp(c, BankBrachIn, 0.45f); // shell hash
+                return c * (0.9f + 0.14f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+            });
+            int copies = BankCopies(look, 20000, 8);
+            if (cardiola)
+            {
+                // strands of weed sunk to the bottom, the clams still clustered along them
+                for (int w = 0; w < 4; w++)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), heading = Range(rng, 0f, Mathf.PI * 2f);
+                    var p = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Range(rng, 0.05f, 0.25f) * size;
+                    var pts = new List<Vector3>();
+                    for (int k = 0; k < 10; k++)
+                    {
+                        pts.Add(new Vector3(p.x, H(p.x, p.y) + 0.006f * size, p.y));
+                        heading += Range(rng, -0.4f, 0.4f);
+                        p += new Vector2(Mathf.Sin(heading), Mathf.Cos(heading)) * 0.045f * size;
+                        if (p.magnitude > 0.48f * size) break;
+                    }
+                    BankTube(b, pts, t => 0.008f * size, 5, new Color(0.30f, 0.32f, 0.16f));
+                    for (int k = 1; k < pts.Count; k++)
+                    {
+                        var at = Vector3.Lerp(pts[k - 1], pts[k], 0.5f);
+                        if (copies > 0 && k % 3 == 0) { copies--; BankCopy(b, look, at - Vector3.up * 0.004f * size, 0.06f * size, Range(rng, 0f, 360f), Range(rng, 10f, 40f)); continue; }
+                        for (int j = rng.Next(2, 4); j > 0; j--)
+                        {
+                            var o = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * 0.018f * size;
+                            BankClam(b, rng, at + o + Vector3.up * 0.012f * size, Quaternion.Euler(Range(rng, 0f, 360f), Range(rng, 0f, 360f), 0f), Range(rng, 0.018f, 0.026f) * size, form);
+                        }
+                    }
+                }
+                foreach (var q in Scatter(rng, 20, 0.48f * size, 0.05f * size, new List<Vector2>())) // fallen off
+                    BankClam(b, rng, new Vector3(q.x, H(q.x, q.y) + 0.006f * size, q.y), Quaternion.Euler(Range(rng, -10f, 10f), Range(rng, 0f, 360f), 0f), Range(rng, 0.018f, 0.026f) * size, form);
+                return;
+            }
+            // Ambonychia: tufts standing on their edges, beaks up, tied to the hash and to each other
+            foreach (var c in Scatter(rng, 9, 0.38f * size, 0.12f * size, new List<Vector2>()))
+            {
+                if (copies-- > 0) BankCopy(b, look, new Vector3(c.x, H(c.x, c.y) - 0.004f * size, c.y), 0.085f * size, Range(rng, 0f, 360f));
+                for (int k = rng.Next(5, 8); k > 0; k--)
+                {
+                    float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0.025f, 0.06f) * size;
+                    var q = c + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * d;
+                    float s = Range(rng, 0.03f, 0.042f) * size;
+                    BankClam(b, rng, new Vector3(q.x, H(q.x, q.y) + s * 0.9f, q.y), ClamOnEdge(Range(rng, 0f, 360f), Range(rng, -15f, 15f)), s, form);
+                }
+            }
+            foreach (var q in Scatter(rng, 18, 0.48f * size, 0.05f * size, new List<Vector2>())) // dead valves
+                BankLooseValve(b, rng, new Vector3(q.x, H(q.x, q.y), q.y), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f), Range(rng, 0.025f, 0.04f) * size, BankOysterIn, light, 0.2f, rng.NextDouble() < 0.5);
+        }
+
+        // Shipworms (Teredo): sunken logs riddled by their tunnels, the openings dark on the wood, the
+        // white chalky linings showing where the wood has rotted and broken, the worm-like clams
+        // themselves pulled out of a split end
+        static void ShellShipwormLog(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.012f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.005f * BankFbm(x * 14f, z * 14f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(BankSilt, BankMud, BankFbm(x * 10f, z * 10f, seed + 1, 3));
+                if (BankNoise(x * 140f, z * 140f, seed + 2) > 0.75f) c = Color.Lerp(c, Driftwood * 0.8f, 0.6f); // bored sawdust and wood scraps
+                return c * (0.9f + 0.14f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+            });
+            var wood = new Color(0.36f, 0.28f, 0.20f);
+            int copies = BankCopies(look, 14000, 6);
+            float yaw0 = Range(rng, 0f, Mathf.PI);
+            for (int l = 0; l < 3; l++)
+            {
+                float yaw = yaw0 + l * Range(rng, 0.6f, 1.1f), logR = (l == 0 ? 0.07f : Range(rng, 0.035f, 0.05f)) * size, half = (l == 0 ? 0.34f : Range(rng, 0.14f, 0.22f)) * size;
+                var axis = new Vector3(Mathf.Sin(yaw), 0f, Mathf.Cos(yaw));
+                var side = Vector3.Cross(Vector3.up, axis);
+                var mid = l == 0 ? Vector3.zero : side * (l == 1 ? 1f : -1f) * Range(rng, 0.2f, 0.28f) * size;
+                var pts = new List<Vector3>();
+                for (int k = 0; k <= 8; k++)
+                {
+                    var q = mid + axis * Mathf.Lerp(-half, half, k / 8f) + side * Mathf.Sin(k * 0.45f + l) * 0.015f * size;
+                    pts.Add(new Vector3(q.x, H(q.x, q.z) + logR * 0.55f, q.z));
+                }
+                // the wood eaten thin in places, swollen in others
+                BankTube(b, pts, t => logR * (0.82f + 0.2f * Mathf.Sin(t * 11f + l) + 0.1f * Mathf.Sin(t * 29f)), 10, wood, BankOysterIn);
+                // the tunnels' openings all over its upper side, and the white linings
+                for (int k = 0; k < (l == 0 ? 55 : 22); k++)
+                {
+                    float t = Range(rng, 0.03f, 0.97f), a = Range(rng, -1.3f, 1.3f);
+                    int i = Mathf.Min(7, (int)(t * 8f));
+                    var c = Vector3.Lerp(pts[i], pts[i + 1], t * 8f - i);
+                    var n = (Vector3.up * Mathf.Cos(a) + side * Mathf.Sin(a)).normalized;
+                    BankSpot(b, c + n * logR * 0.86f, n, Range(rng, 0.005f, 0.009f) * size, BankBurrow, BankOysterIn);
+                }
+                for (int k = 0; k < (l == 0 ? 7 : 3); k++) // linings laid bare: white tubes along the log, winding
+                {
+                    float t = Range(rng, 0.1f, 0.7f), a = Range(rng, -0.9f, 0.9f), len = Range(rng, 0.15f, 0.3f);
+                    var line = new List<Vector3>();
+                    for (int j = 0; j <= 5; j++)
+                    {
+                        float tt = Mathf.Clamp01(t + len * j / 5f), aa = a + Mathf.Sin(j * 1.3f + k) * 0.25f;
+                        int i = Mathf.Min(7, (int)(tt * 8f));
+                        var c = Vector3.Lerp(pts[i], pts[i + 1], tt * 8f - i);
+                        line.Add(c + (Vector3.up * Mathf.Cos(aa) + side * Mathf.Sin(aa)) * logR * 0.9f);
+                    }
+                    BankTube(b, line, tt => 0.006f * size, 5, BankOysterIn);
+                }
+                if (l == 0) // the split end: the shipworms themselves
+                    for (int k = 0; k < copies; k++)
+                    {
+                        var end = pts[8] + axis * Range(rng, 0.02f, 0.1f) * size + side * Range(rng, -0.08f, 0.08f) * size;
+                        BankCopy(b, look, new Vector3(end.x, H(end.x, end.z), end.z), Range(rng, 0.1f, 0.14f) * size, Range(rng, 0f, 360f));
+                    }
+            }
+        }
+
+        // Burrowing clams, each in its own sediment, half sunk on edge (the hind end up, where its
+        // siphons are), with siphon holes and dead valves round them:
+        //   Fordilla        crowds of tiny smooth clams in Cambrian mud
+        //   Babinka         smooth ovals in mud, ploughed furrows where they fed
+        //   Ctenodonta      snouted nut clams in mud, their tracks
+        //   Trigonia        thick, keeled triangles with concentric ribs, a lag on clean sand
+        //   Venericardia    heavy, swollen, broad-ribbed, in sand
+        //   Arctica         glossy black, deep in mud: mostly siphon holes, white dead valves
+        //   Carbonicola     elongate, upright in a crowd in coal-swamp mud with plant scraps
+        //   Margaritifera   thick dark mussels in rows across river gravel, facing the current
+        //   Panenka         round, finely ribbed, reclining on one valve on mud
+        static void ShellBuriedClams(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            string id = look.Id;
+            var (light, dark) = BankTones(look, new Color(0.74f, 0.68f, 0.58f), new Color(0.50f, 0.44f, 0.36f));
+            var form = new ClamForm { Width = 0.8f, Swell = 0.25f, Outer = light, Inner = BankOysterIn };
+            Color floorA = BankMud, floorB = BankMudDark;
+            float sMin = 0.03f, sMax = 0.045f, sink = 0.45f, gravel = 0f, flow = Range(rng, 0f, 360f);
+            int count = 60, siphons = 20, dead = 14;
+            bool lie = false, rows = false, furrows = false, plants = false;
+            switch (id)
+            {
+                case "fordilla_troyensis": form.Width = 0.72f; form.Swell = 0.2f; sMin = 0.022f; sMax = 0.03f; count = 130; siphons = 0; dead = 30; floorA = new Color(0.46f, 0.44f, 0.38f); floorB = new Color(0.40f, 0.40f, 0.34f); sink = 0.3f; break;
+                case "babinka_prima": form.Width = 0.9f; form.Swell = 0.24f; count = 55; furrows = true; floorA = new Color(0.44f, 0.40f, 0.34f); break;
+                case "ctenodonta_nasuta": form.Width = 0.75f; form.Snout = 0.35f; form.Swell = 0.22f; count = 55; furrows = true; floorA = new Color(0.42f, 0.40f, 0.36f); break;
+                case "trigonia_costata": form.Width = 0.7f; form.Snout = 0.25f; form.Rings = 7f; form.Relief = 0.05f; form.Swell = 0.3f; count = 50; sink = 0.15f; floorA = BankSand; floorB = BankSandDark; dead = 18; break;
+                case "venericardia_planicosta": form.Width = 0.9f; form.Ribs = 20; form.Relief = 0.04f; form.Swell = 0.34f; count = 45; sink = 0.3f; sMin = 0.035f; sMax = 0.05f; floorA = BankSand; floorB = BankSandDark; break;
+                case "arctica_islandica": form.Width = 0.92f; form.Swell = 0.3f; form.Gloss = 1f; count = 18; siphons = 60; dead = 26; sink = 0.6f; floorA = new Color(0.40f, 0.36f, 0.30f); break;
+                case "carbonicola_communis": form.Width = 0.6f; form.Snout = 0.55f; form.Swell = 0.2f; count = 80; sink = 0.5f; siphons = 30; plants = true; floorA = new Color(0.22f, 0.21f, 0.19f); floorB = new Color(0.30f, 0.27f, 0.22f); break;
+                case "margaritifera_margaritifera": form.Width = 0.6f; form.Snout = 0.6f; form.Swell = 0.22f; form.Gloss = 1f; count = 45; sMin = 0.04f; sMax = 0.055f; sink = 0.45f; gravel = 1f; rows = true; siphons = 0; floorA = new Color(0.52f, 0.48f, 0.40f); floorB = new Color(0.40f, 0.38f, 0.33f); break;
+                case "panenka_canadensis": form.Width = 1f; form.Ribs = 46; form.Relief = 0.02f; form.Swell = 0.28f; count = 40; lie = true; siphons = 0; sMin = 0.04f; sMax = 0.055f; break;
+            }
+            var H = BankFloor(b, size, R, 72, seed, (x, z) => 0.015f * BankBump(new Vector2(x, z).magnitude / 0.5f) + (0.005f + 0.006f * gravel) * BankFbm(x * (14f + 30f * gravel), z * (14f + 30f * gravel), seed, 3),
+                (x, z, h) =>
+                {
+                    var c = Color.Lerp(floorA, floorB, BankFbm(x * 10f, z * 10f, seed + 1, 3));
+                    if (gravel > 0f) c = Color.Lerp(c, BankNoise(x * 70f, z * 70f, seed + 4) > 0.5f ? new Color(0.62f, 0.58f, 0.50f) : new Color(0.36f, 0.34f, 0.32f), 0.5f * BankNoise(x * 35f, z * 35f, seed + 5));
+                    return c * (0.9f + 0.15f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+                });
+            int copies = BankCopies(look, 22000, 10);
+            var across = Quaternion.Euler(0f, flow, 0f) * Vector3.right;
+            var spots = Scatter(rng, count, 0.44f * size, Mathf.Max(sMax * 1.5f, 0.034f) * size, new List<Vector2>());
+            foreach (var p in spots)
+            {
+                var q = p;
+                if (rows) // in rows across the current, like the riffles they sit in
+                {
+                    var d = new Vector2(across.x, across.z);
+                    float t = Vector2.Dot(p, d), row = Mathf.Round(Vector2.Dot(p, new Vector2(-d.y, d.x)) / (0.12f * size)) * 0.12f * size;
+                    q = d * t + new Vector2(-d.y, d.x) * row;
+                }
+                var at = new Vector3(q.x, H(q.x, q.y), q.y);
+                float s = Range(rng, sMin, sMax) * size, yaw = rows ? flow + Range(rng, -20f, 20f) : Range(rng, 0f, 360f);
+                if (copies > 0 && rng.NextDouble() < 0.2)
+                {
+                    copies--;
+                    BankCopy(b, look, at - Vector3.up * (lie ? 0.003f : 0.01f) * size, Mathf.Max(s * 2.2f, 0.07f * size), yaw, lie ? Range(rng, 0f, 8f) : Range(rng, 40f, 70f));
+                    continue;
+                }
+                if (lie) BankClam(b, rng, at + Vector3.up * form.Swell * 0.6f * s, Quaternion.Euler(Range(rng, -8f, 8f), yaw, Range(rng, -8f, 8f)), s, form);
+                else BankClam(b, rng, at + Vector3.up * s * (1f - sink), ClamOnEdge(yaw, Range(rng, -30f, 10f)), s, form);
+                if (furrows) // the clam's track: a short furrow ploughed behind it
+                {
+                    var dir = Quaternion.Euler(0f, yaw + 90f, 0f) * Vector3.forward;
+                    for (int k = 1; k <= 3; k++)
+                    {
+                        var f = at - dir * (k * 0.9f * s);
+                        BankSpot(b, new Vector3(f.x, H(f.x, f.z) - 0.002f * size, f.z), Vector3.up, s * 0.4f, Color.Lerp(floorA, BankBurrow, 0.3f), floorA);
+                    }
+                }
+            }
+            // siphon holes: pairs, from the clams out of sight
+            foreach (var p in Scatter(rng, siphons, 0.48f * size, 0.03f * size, spots))
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), r = Range(rng, 0.005f, 0.008f) * size;
+                var o = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * r * 1.6f;
+                foreach (var q in new[] { p + o, p - o })
+                    BankSpot(b, new Vector3(q.x, H(q.x, q.y), q.y), Vector3.up, r, BankBurrow, floorA);
+            }
+            foreach (var p in Scatter(rng, dead, 0.5f * size, 0.04f * size, spots))
+                BankLooseValve(b, rng, new Vector3(p.x, H(p.x, p.y), p.y), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f), Range(rng, sMin, sMax) * size,
+                               BankOysterIn, form.Gloss > 0f ? dark : light, 0.22f, rng.NextDouble() < 0.35);
+            if (plants) // coal-swamp plant scraps: fern pinnules and strips of bark
+                foreach (var p in Scatter(rng, 14, 0.48f * size, 0.06f * size, spots))
+                    BankShell(b, new Vector3(p.x, H(p.x, p.y) + 0.001f * size, p.y), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f), Range(rng, 0.02f, 0.04f) * size, 1, 8,
+                              th => 0.3f + 0.7f * Mathf.Abs(Mathf.Cos(th)), (rho, th) => 0.02f * (1f - rho * rho), null, th => 0f, (rho, th, up) => new Color(0.16f, 0.15f, 0.10f));
+        }
+
+        // ---------- Clams ----------
+
+        // A clam's shape and colours, for the procedural members of its bed (BankClam)
+        sealed class ClamForm
+        {
+            public float Width = 0.8f;    // along the hinge either side of the beak, against beak to margin (1)
+            public float Snout;           // the hind end drawn out
+            public float Swell = 0.25f;   // each valve's depth
+            public int Ribs;              // radial ribs (0: smooth)
+            public float Rings;           // concentric ribs, beak to margin
+            public float Relief = 0.03f;  // how high the ribs stand
+            public bool Beads;            // ribs and growth lines cut each other into beads
+            public float Gloss;           // a glossy skin (MapFeature shader: horn light)
+            public Color Outer = BankOyster, Inner = BankOysterIn;
+        }
+
+        // A clam with both valves closed, its beak at `at`, beak to margin along local +z (s long),
+        // the valves to local ±y
+        static void BankClam(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, ClamForm f, int nr = 5, int nt = 20)
+        {
+            float tone = Range(rng, 0.88f, 1.1f);
+            float Outline(float th)
+            {
+                float cs = Mathf.Cos(th), sn = Mathf.Sin(th);
+                float r = cs > 0f ? Mathf.Lerp(f.Width, 1f, Mathf.Pow(cs, 1.4f)) : Mathf.Lerp(f.Width, 0.16f, Mathf.Pow(-cs, 0.8f));
+                return r + f.Snout * Mathf.Pow(Mathf.Max(sn, 0f), 3f) * (1f - 0.5f * cs);
+            }
+            float Sculpture(float rho, float th)
+            {
+                float rib = f.Ribs > 0 ? Mathf.Pow(Mathf.Abs(Mathf.Cos(th * f.Ribs * 0.5f)), 2f) : 0f;
+                float ring = f.Rings > 0f ? Mathf.Abs(Mathf.Sin(rho * f.Rings * Mathf.PI)) : 0f;
+                return f.Beads ? rib * ring : Mathf.Max(rib, ring);
+            }
+            float Valve(float rho, float th) => f.Swell * Mathf.Pow(1f - rho * rho, 0.6f) + f.Relief * Sculpture(rho, th) * rho * (1f - rho * rho) * 2.5f;
+            BankShell(b, at, rot, s, nr, nt, Outline, Valve, Valve, th => 0f, (rho, th, up) =>
+            {
+                var c = f.Outer * tone * (0.75f + 0.25f * Sculpture(rho, th)) * (0.94f + 0.06f * Mathf.Abs(Mathf.Sin(rho * 31f)));
+                if (f.Gloss > 0f) c.a = 0.11f;
+                return up ? c : c * 0.85f;
+            });
+        }
+
+        // A clam standing on its margin, the hinge up, its valves facing across `yaw`, leaning `lean` degrees
+        static Quaternion ClamOnEdge(float yaw, float lean) =>
+            Quaternion.Euler(0f, yaw, 0f) * Quaternion.LookRotation(new Vector3(0f, -1f, Mathf.Tan(lean * Mathf.Deg2Rad)), Vector3.right);
+
+        // ---------- The builder's own model ----------
+
+        // The builder's map model (BuilderMesh) without the round plinth of ground it is modelled on:
+        // its parts (welded by position) that are wide, flat and at the very bottom are left out, so a
+        // copy is the animal alone, sized by its own body
+        sealed class BankBody
+        {
+            public Vector3[] Verts, Normals;
+            public Color[] Colors;
+            public int[] Tris;
+            public Bounds Bounds;
+        }
+
+        static readonly Dictionary<string, BankBody> bankBodies = new();
+
+        static BankBody BankBodyOf(BioworkLook look)
+        {
+            var path = look?.Builder?.model;
+            if (string.IsNullOrEmpty(path)) return null;
+            if (bankBodies.TryGetValue(path, out var known)) return known;
+            var m = BuilderMesh(look);
+            BankBody body = null;
+            if (m != null)
+            {
+                var verts = m.vertices; var normals = m.normals; var colors = m.colors;
+                var tris = new List<int>();
+                for (int s = 0; s < m.subMeshCount; s++) tris.AddRange(m.GetTriangles(s));
+                // parts: vertices joined by triangles or sharing a position
+                var weld = new Dictionary<Vector3Int, int>();
+                var part = new int[verts.Length];
+                for (int i = 0; i < verts.Length; i++)
+                {
+                    var key = Vector3Int.RoundToInt(verts[i] * 2000f);
+                    if (!weld.TryGetValue(key, out int w)) weld[key] = w = weld.Count;
+                    part[i] = w;
+                }
+                var parent = new int[weld.Count];
+                for (int i = 0; i < parent.Length; i++) parent[i] = i;
+                int Root(int x) { while (parent[x] != x) x = parent[x] = parent[parent[x]]; return x; }
+                for (int t = 0; t + 2 < tris.Count; t += 3)
+                {
+                    int a = Root(part[tris[t]]), c = Root(part[tris[t + 1]]), d = Root(part[tris[t + 2]]);
+                    parent[c] = a; parent[Root(d)] = a;
+                }
+                var all = m.bounds;
+                float wide = Mathf.Max(all.size.x, all.size.z);
+                var boxes = new Dictionary<int, Bounds>();
+                var counts = new Dictionary<int, int>();
+                for (int i = 0; i < verts.Length; i++)
+                {
+                    int r = Root(part[i]);
+                    if (boxes.TryGetValue(r, out var bb)) { bb.Encapsulate(verts[i]); boxes[r] = bb; counts[r]++; }
+                    else { boxes[r] = new Bounds(verts[i], Vector3.zero); counts[r] = 1; }
+                }
+                var plinth = new HashSet<int>();
+                foreach (var (r, bb) in boxes)
+                    if (bb.min.y <= all.min.y + 0.3f * all.size.y + 1e-4f && Mathf.Max(bb.size.x, bb.size.z) > 0.85f * wide &&
+                        bb.size.y < 0.25f * Mathf.Max(bb.size.x, bb.size.z) && counts[r] < verts.Length / 2)
+                        plinth.Add(r);
+                // the rest, its vertices renumbered
+                var map = new int[verts.Length];
+                var bv = new List<Vector3>(); var bn = new List<Vector3>(); var bc = new List<Color>();
+                for (int i = 0; i < verts.Length; i++)
+                {
+                    if (plinth.Contains(Root(part[i]))) { map[i] = -1; continue; }
+                    map[i] = bv.Count;
+                    bv.Add(verts[i]);
+                    bn.Add(normals.Length == verts.Length ? normals[i] : Vector3.up);
+                    bc.Add(colors.Length == verts.Length ? colors[i] : Color.white);
+                }
+                var bt = new List<int>();
+                for (int t = 0; t + 2 < tris.Count; t += 3)
+                    if (map[tris[t]] >= 0 && map[tris[t + 1]] >= 0 && map[tris[t + 2]] >= 0) { bt.Add(map[tris[t]]); bt.Add(map[tris[t + 1]]); bt.Add(map[tris[t + 2]]); }
+                if (bv.Count > 0 && bt.Count > 0)
+                {
+                    var bounds = new Bounds(bv[0], Vector3.zero);
+                    foreach (var v in bv) bounds.Encapsulate(v);
+                    body = new BankBody { Verts = bv.ToArray(), Normals = bn.ToArray(), Colors = bc.ToArray(), Tris = bt.ToArray(), Bounds = bounds };
+                }
+            }
+            return bankBodies[path] = body;
+        }
+
+        // How many copies of the builder's own model fit in `budget` vertices, at most `max` (0: it has none)
+        static int BankCopies(BioworkLook look, int budget, int max)
+        {
+            var body = BankBodyOf(look);
+            return body == null ? 0 : Mathf.Clamp(budget / body.Verts.Length, 0, max);
+        }
+
+        // A copy of the builder's own model (as AddBuilderModel, without its plinth: BankBodyOf), its
+        // bottom at `foot`, `len` along its longest side (or tall, if `byHeight`), turned `yaw` and
+        // leaning `tilt` degrees, its colours times `shade`
+        static bool BankCopy(Builder b, BioworkLook look, Vector3 foot, float len, float yaw, float tilt = 0f, float shade = 1f, bool byHeight = false)
+        {
+            var body = BankBodyOf(look);
+            if (body == null) return false;
+            var bounds = body.Bounds;
+            float extent = byHeight ? bounds.size.y : Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            if (extent <= 1e-5f || len <= 0f) return false;
+            float k = len / extent;
+            var rot = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(tilt, 0f, 0f);
+            var pivot = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            int first = b.VertexCount;
+            for (int i = 0; i < body.Verts.Length; i++)
+            {
+                var c = body.Colors[i];
+                b.AddVertex(foot + rot * ((body.Verts[i] - pivot) * k), rot * body.Normals[i], new Color(c.r * shade, c.g * shade, c.b * shade, 1f));
+            }
+            for (int t = 0; t + 2 < body.Tris.Length; t += 3) b.AddRawTri(first + body.Tris[t], first + body.Tris[t + 1], first + body.Tris[t + 2]);
+            return true;
+        }
+
+        // How tall a copy `len` along its longest side stands (BankCopy)
+        static float BankCopyHeight(BioworkLook look, float len)
+        {
+            var size = BankBodyOf(look)?.Bounds.size ?? Vector3.zero;
+            float longest = Mathf.Max(size.x, Mathf.Max(size.y, size.z));
+            return longest > 0f ? len * size.y / longest : 0f;
+        }
+
+        // The builder model's colours, its lighter and darker halves each averaged, so the procedural
+        // members of its bed match it (`light`, `dark` if it has no model)
+        static readonly Dictionary<string, (Color, Color)> bankTones = new();
+        static (Color light, Color dark) BankTones(BioworkLook look, Color light, Color dark)
+        {
+            var path = look?.Builder?.model;
+            if (string.IsNullOrEmpty(path)) return (light, dark);
+            if (bankTones.TryGetValue(path, out var known)) return known;
+            var cols = BankBodyOf(look)?.Colors;
+            if (cols != null && cols.Length > 0)
+            {
+                float mean = 0f;
+                foreach (var c in cols) mean += c.grayscale;
+                mean /= cols.Length;
+                Color hi = Color.clear, lo = Color.clear; int nh = 0, nl = 0;
+                foreach (var c in cols) { if (c.grayscale >= mean) { hi += c; nh++; } else { lo += c; nl++; } }
+                if (nh > 0) { light = hi / nh; light.a = 1f; }
+                if (nl > 0) { dark = lo / nl; dark.a = 1f; }
+            }
+            return bankTones[path] = (light, dark);
+        }
+
+        // The ground of a bank: a patch of its own sediment `R` across (BankGround), its relief and
+        // colour given in units of the tile's size; returns its height there, for what is set on it
+        static Func<float, float, float> BankFloor(Builder b, float size, float R, int n, int seed, Func<float, float, float> relief, Func<float, float, float, Color> color)
+        {
+            float H0(float x, float z) => relief(x / size, z / size) * size;
+            BankGround(b, R * size, n, H0, (x, z, h) => color(x / size, z / size, h / size), seed);
+            return (x, z) => Mathf.Max(0f, BankPatchY(x, z, R * size, seed, H0(x, z)));
+        }
+
+        // A little spot on a surface facing `n`: a hole's dark mouth on a low collar of `rim`
+        static void BankSpot(Builder b, Vector3 at, Vector3 n, float r, Color hole, Color rim)
+        {
+            BankShell(b, at, Quaternion.FromToRotation(Vector3.up, n), r, 2, 7, th => 1f, (rho, th) => 0.3f * (1f - rho * rho), null, th => 0f,
+                      (rho, th, up) => rho < 0.6f ? hole : rim);
         }
 
         // An oyster: an elongate, irregular shell, the lower (left) valve deep and cemented, the upper
@@ -152,7 +1131,7 @@ namespace NaturalHistory.World
         // A blue mussel (Mytilus): an elongate wedge, the beaks at the narrow end, smooth with fine
         // growth lines, blue-black with a brown rim; lying on its side or half upright, byssus
         // threads holding it to the bed.
-        static void BankMusselShell(Builder b, System.Random rng, Vector3 at, float yaw, float s, Func<float, float, float> ground)
+        static void BankMusselShell(Builder b, System.Random rng, Vector3 at, float yaw, float s, Func<float, float, float> ground, Color? shell = null)
         {
             float up = Range(rng, 10f, 55f); // how far its growing end is raised
             var rot = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(-up, 0f, 0f) * Quaternion.Euler(0f, 0f, Range(rng, 60f, 90f));
@@ -169,7 +1148,7 @@ namespace NaturalHistory.World
                 th => 0f,
                 (rho, th, side) =>
                 {
-                    var c = BankMussel * (0.85f + 0.3f * Mathf.Abs(Mathf.Sin(rho * 34f))); // growth lines
+                    var c = (shell ?? BankMussel) * (0.85f + 0.3f * Mathf.Abs(Mathf.Sin(rho * 34f))); // growth lines
                     c = rho > 0.9f ? Color.Lerp(c, BankMusselEdge, (rho - 0.9f) * 8f) : c;
                     c.a = 0.11f; // glossy (MapFeature shader: horn light)
                     return c;
@@ -201,9 +1180,26 @@ namespace NaturalHistory.World
                           (rho, th, up) => rho > 0.86f ? outer : inside * (0.92f + 0.08f * rho));
         }
 
-        // ---------- Nummulite bank ----------
+        // ---------- Foram bank ----------
 
-        static void FineForamBank(Builder b, System.Random rng, float size)
+        // The bank is the builder's own tests, heaped as they were:
+        //   Nummulites     coins in a current-swept bank, stacked and split (the generic bank)
+        //   Ammodiscus     coiled sand-grain tubes strewn over silty mud, threads of their nets out
+        //   Globigerina    deep-sea ooze: a smooth white floor of fallen globular tests
+        //   fusulinids     rice-grain beds of spindles lined up by the current, by species: Fusulina
+        //                  small and plump, Schwagerina hawkinsi long, blunt rods, S. hessensis
+        //                  inflated with pointed ends, S. crassitectoria stout and thick-walled,
+        //                  S. guembeli slender needles
+        static void FineForamBank(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            if (look.Is("ammodiscus_incertus")) ForamAmmodiscus(b, rng, size, look);
+            else if (look.Is("globigerina_bulloides")) ForamOoze(b, rng, size, look);
+            else if (look.Is("fusulina_cylindrica", "schwagerina_hawkinsi", "schwagerina_hessensis", "schwagerina_crassitectoria", "schwagerina_guembeli")) ForamFusulinids(b, rng, size, look);
+            else ForamNummuliteBank(b, rng, size, look);
+        }
+
+        // A nummulite bank: hundreds of lens-shaped tests on pale carbonate sand
+        static void ForamNummuliteBank(Builder b, System.Random rng, float size, BioworkLook look)
         {
             int seed = rng.Next();
             const float R = 0.62f;
@@ -266,6 +1262,164 @@ namespace NaturalHistory.World
                 else
                     BankNummulite_(b, rng, new Vector3(w.x, H(w.x, w.y) + s * 0.08f, w.y), Quaternion.Euler(Range(rng, -10f, 10f), Range(rng, 0f, 360f), Range(rng, -10f, 10f)), s, false);
             }
+            // the builder's own, big ones lying on the crest of the bank
+            int copies = BankCopies(look, 12000, 5);
+            for (int k = 0; k < copies; k++)
+            {
+                var p = along * Range(rng, -0.3f, 0.3f) * size + new Vector2(-along.y, along.x) * Range(rng, -0.06f, 0.06f) * size;
+                BankCopy(b, look, new Vector3(p.x, H(p.x, p.y), p.y), Range(rng, 0.08f, 0.1f) * size, Range(rng, 0f, 360f), Range(rng, 0f, 25f));
+            }
+        }
+
+        // Ammodiscus: its test a single undivided tube of cemented sand grains coiled flat like a
+        // rope, strewn thick over silty mud, a few with the fine threads of their feeding nets spread
+        static void ForamAmmodiscus(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var (light, dark) = BankTones(look, new Color(0.66f, 0.58f, 0.46f), new Color(0.46f, 0.40f, 0.32f));
+            var H = BankFloor(b, size, R, 72, seed, (x, z) => 0.03f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.006f * BankFbm(x * 16f, z * 16f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(new Color(0.46f, 0.46f, 0.40f), new Color(0.38f, 0.38f, 0.33f), BankFbm(x * 10f, z * 10f, seed + 1, 3));
+                if (BankNoise(x * 160f, z * 160f, seed + 2) > 0.78f) c = Color.Lerp(c, light, 0.3f); // loose grains and broken tubes
+                return c * (0.9f + 0.14f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+            });
+            int copies = BankCopies(look, 11000, 8), placed = 0;
+            foreach (var p in Scatter(rng, 85, 0.45f * size, 0.06f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                float s = Range(rng, 0.035f, 0.05f) * size, yaw = Range(rng, 0f, 360f);
+                if (placed++ % 9 == 0 && copies-- > 0) { BankCopy(b, look, at, s * 1.6f, yaw, Range(rng, 0f, 10f)); continue; }
+                BankCoiledTube(b, rng, at + Vector3.up * s * 0.12f, Quaternion.Euler(Range(rng, -8f, 8f), yaw, Range(rng, -8f, 8f)), s, Shade(rng, Color.Lerp(light, dark, 0.3f), 0.08f));
+                if (rng.NextDouble() < 0.12) // the net: sticky threads out over the mud from the open end
+                    for (int k = 0; k < 3; k++)
+                    {
+                        float a = yaw * Mathf.Deg2Rad + Range(rng, -1.2f, 1.2f);
+                        var to = at + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * Range(rng, 1.2f, 1.8f) * s;
+                        to.y = H(to.x, to.z) + 0.001f * size;
+                        AddLimb(b, at + Vector3.up * s * 0.2f, to, 0.0016f * size, 0.0008f * size, new Color(0.92f, 0.90f, 0.82f));
+                    }
+            }
+        }
+
+        // A flat coil of tube `s` across, its whorls widening outward, its open end at the last whorl
+        static void BankCoiledTube(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, Color c)
+        {
+            float turns = Range(rng, 3f, 4.2f);
+            var pts = new List<Vector3>();
+            int n = Mathf.RoundToInt(turns * 7f);
+            for (int k = 0; k <= n; k++)
+            {
+                float t = k / (float)n, a = t * turns * Mathf.PI * 2f, r = s * (0.12f + 0.38f * t);
+                pts.Add(at + rot * new Vector3(Mathf.Sin(a) * r, 0f, Mathf.Cos(a) * r));
+            }
+            BankTube(b, pts, t => s * (0.04f + 0.06f * t), 6, c, BankBurrow * 2f);
+        }
+
+        // Globigerina ooze: the deep-ocean floor, smooth and white, made of the tests that rained down,
+        // four swollen chambers each; a few dark manganese nodules
+        static void ForamOoze(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.62f;
+            var (light, dark) = BankTones(look, new Color(0.94f, 0.90f, 0.80f), new Color(0.80f, 0.74f, 0.62f));
+            var ooze = new Color(0.90f, 0.88f, 0.80f);
+            var H = BankFloor(b, size, R, 72, seed, (x, z) => 0.012f * BankBump(new Vector2(x, z).magnitude / 0.55f) + 0.008f * BankFbm(x * 5f, z * 5f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(ooze, new Color(0.82f, 0.80f, 0.72f), BankFbm(x * 8f, z * 8f, seed + 1, 3));
+                if (BankNoise(x * 220f, z * 220f, seed + 2) > 0.66f) c = Color.Lerp(c, light, 0.7f); // tests too small to see one by one
+                return c * (0.93f + 0.1f * BankFbm(x * 60f, z * 60f, seed + 3, 2));
+            });
+            int copies = BankCopies(look, 12000, 8);
+            foreach (var p in Scatter(rng, 85, 0.48f * size, 0.04f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                if (copies > 0 && rng.NextDouble() < 0.12) { copies--; BankCopy(b, look, at, Range(rng, 0.05f, 0.065f) * size, Range(rng, 0f, 360f)); continue; }
+                BankGlobigerina(b, rng, at, Range(rng, 0.012f, 0.018f) * size, Shade(rng, light, 0.05f));
+            }
+            foreach (var p in Scatter(rng, 5, 0.45f * size, 0.1f * size, new List<Vector2>()))
+                AddRock(b, rng, new Vector3(p.x, H(p.x, p.y), p.y), Range(rng, 0.015f, 0.025f) * size, new Color(0.18f, 0.15f, 0.13f));
+        }
+
+        // A Globigerina test: four round chambers in a low spiral, each bigger than the last
+        static void BankGlobigerina(Builder b, System.Random rng, Vector3 at, float s, Color c)
+        {
+            float a = Range(rng, 0f, Mathf.PI * 2f);
+            var o = at;
+            for (int k = 0; k < 4; k++)
+            {
+                float r = s * (0.45f + 0.18f * k);
+                var p = o + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * r * 0.9f;
+                AddBlob(b, rng, new Vector3(p.x, at.y + r * 0.8f, p.z), r, 0.95f, 0, c * (0.95f + 0.03f * k), true);
+                a += 1.75f;
+            }
+        }
+
+        // Fusulinids: beds of spindle-shaped tests lined up by the current, packed like rice
+        static void ForamFusulinids(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            // each species' spindle: length, length to width, how blunt its ends, its septal furrows
+            float len = 0.05f, aspect = 2.3f, blunt = 0.55f, packing = 0.035f, align = 25f; int furrows = 5;
+            Color light0 = new(0.84f, 0.76f, 0.60f), dark0 = new(0.56f, 0.48f, 0.36f);
+            switch (look.Id)
+            {
+                case "schwagerina_hawkinsi": len = 0.08f; aspect = 3.3f; blunt = 0.2f; packing = 0.045f; align = 12f; furrows = 6; break;
+                case "schwagerina_hessensis": len = 0.06f; aspect = 2f; blunt = 0.95f; packing = 0.04f; dark0 = new Color(0.46f, 0.38f, 0.28f); break;
+                case "schwagerina_crassitectoria": len = 0.065f; aspect = 1.8f; blunt = 0.4f; packing = 0.045f; light0 = new Color(0.74f, 0.66f, 0.52f); break;
+                case "schwagerina_guembeli": len = 0.05f; aspect = 3.8f; blunt = 0.65f; packing = 0.028f; align = 18f; furrows = 6; break;
+            }
+            var (light, dark) = BankTones(look, light0, dark0);
+            float flow = Range(rng, 0f, 180f);
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.03f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.005f * BankFbm(x * 16f, z * 16f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(BankLimeMud, new Color(0.58f, 0.55f, 0.48f), BankFbm(x * 10f, z * 10f, seed + 1, 3));
+                if (BankNoise(x * 180f, z * 180f, seed + 2) > 0.62f) c = Color.Lerp(c, light, 0.55f); // the bed below: grains on grains
+                return c * (0.9f + 0.14f * BankFbm(x * 50f, z * 50f, seed + 3, 2));
+            });
+            int copies = BankCopies(look, 14000, 6), placed = 0;
+            foreach (var p in Scatter(rng, 280, 0.47f * size, packing * size, new List<Vector2>()))
+            {
+                float l = len * size * Range(rng, 0.8f, 1.15f), yaw = flow + Range(rng, -align, align) + (rng.NextDouble() < 0.15 ? 90f : 0f);
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                if (placed++ % 40 == 7 && copies-- > 0) { BankCopy(b, look, at, l * 1.5f, yaw, 0f); continue; }
+                var axis = Quaternion.Euler(Range(rng, -6f, 6f), yaw, 0f) * Vector3.forward;
+                BankSpindle(b, rng, at + Vector3.up * l / aspect * 0.4f, axis, l, l / aspect * 0.5f, blunt, furrows, Shade(rng, light, 0.06f), dark);
+            }
+        }
+
+        // A fusulinid test: a spindle `len` long and `r` thick about `axis`, coiled round it, its ends
+        // pointed or (`blunt` toward 0) rounded off, its septal furrows lines along it
+        static void BankSpindle(Builder b, System.Random rng, Vector3 at, Vector3 axis, float len, float r, float blunt, int furrows, Color c, Color line)
+        {
+            const int rings = 8;
+            var u = Vector3.Cross(axis, Vector3.up).normalized;
+            var v = Vector3.Cross(axis, u);
+            int sides = furrows * 2;
+            var idx = new int[rings + 1, sides];
+            float twist = Range(rng, 0f, 6.3f);
+            for (int k = 0; k <= rings; k++)
+            {
+                float t = k / (float)rings, profile = Mathf.Pow(Mathf.Max(0f, Mathf.Sin(Mathf.PI * t)), blunt);
+                var center = at + axis * (t - 0.5f) * len;
+                for (int i = 0; i < sides; i++)
+                {
+                    float a = Mathf.PI * 2f * i / sides + twist;
+                    var d = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                    float rr = r * profile * (i % 2 == 0 ? 1f : 0.93f); // the furrows
+                    var col = i % 2 == 0 ? c : Color.Lerp(c, line, 0.45f);
+                    idx[k, i] = b.AddVertex(center + d * rr, (d + axis * (0.5f - t) * 0.6f).normalized, col * (0.85f + 0.15f * (0.5f + 0.5f * d.y)));
+                }
+            }
+            for (int k = 0; k < rings; k++)
+                for (int i = 0; i < sides; i++)
+                {
+                    int i1 = (i + 1) % sides;
+                    var mid = at + axis * ((k + 0.5f) / rings - 0.5f) * len;
+                    b.AddSharedTri(idx[k, i], idx[k + 1, i], idx[k + 1, i1], mid);
+                    b.AddSharedTri(idx[k, i], idx[k + 1, i1], idx[k, i1], mid);
+                }
         }
 
         // A Nummulites test: a lens, both faces gently convex round a central boss, with sinuous septal
@@ -299,7 +1453,28 @@ namespace NaturalHistory.World
 
         // ---------- Brachiopod bank ----------
 
-        static void FineBrachiopodBank(Builder b, System.Random rng, float size)
+        // The bed is the builder's own shells, lying as they lived:
+        //   mixed          a Palaeozoic shell bed of all kinds (the generic bank)
+        //   lingulids      upright in burrows: Lingula's slits on a rippled tidal flat, Lingulella
+        //                  in Cambrian mud with many dead shells lying
+        //   spiriferids    winged shells crowding the mud: Mucrospirifer's long points on Hamilton
+        //                  shale, Eospirifer short-winged and finely ribbed
+        //   Platystrophia  plump, coarse-ribbed shells in Cincinnatian hash with bryozoan twigs
+        //   Pentamerus     packed upright, beaks sunk in the mud, a pavement of smooth ovals
+        //   productids     Gigantoproductus' huge convex shells lying dense; Leptodus' leaf plates
+        //                  cemented over a Permian reef
+        //   Rafinesquina   a pavement of flat D-shaped shells, convex side up
+        static void FineBrachiopodBank(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            if (look.Is("Lingulid brachiopod")) BrachLingulids(b, rng, size, look);
+            else if (look.Is("Pentamerid brachiopod")) BrachPentamerus(b, rng, size, look);
+            else if (look.Is("leptodus_americanus")) BrachLeptodusReef(b, rng, size, look);
+            else if (look.Is("Spiriferid brachiopod", "Productid brachiopod", "Strophomenid brachiopod", "Orthide brachiopod")) BrachShellBed(b, rng, size, look);
+            else BrachMixedBed(b, rng, size, look);
+        }
+
+        // A Palaeozoic shell bed of all kinds, on grey lime mud
+        static void BrachMixedBed(Builder b, System.Random rng, float size, BioworkLook look)
         {
             int seed = rng.Next();
             const float R = 0.6f;
@@ -348,9 +1523,11 @@ namespace NaturalHistory.World
         // Spiriferids (Mucrospirifer and kin): very wide along the straight hinge, drawn out into
         // pointed wings, strong radial ribs, a raised fold down the middle of the dorsal valve and a
         // matching sulcus in the ventral, so the front margin bows up
-        static void BankSpiriferid(Builder b, System.Random rng, Vector3 at, float yaw, float s)
+        static void BankSpiriferid(Builder b, System.Random rng, Vector3 at, float yaw, float s, float wing = 0f, int ribs = 0, Color? tan = null, Color? brown = null)
         {
-            float wing = Range(rng, 0.9f, 1.35f); int ribs = rng.Next(16, 24);
+            if (wing <= 0f) wing = Range(rng, 0.9f, 1.35f);
+            if (ribs <= 0) ribs = rng.Next(16, 24);
+            Color light = tan ?? BankBrachTan, dark = brown ?? BankBrachBrown;
             float Outline(float th)
             {
                 float sn = Mathf.Abs(Mathf.Sin(th)), cs = Mathf.Cos(th);
@@ -367,16 +1544,17 @@ namespace NaturalHistory.World
                 th => 0.06f * Mathf.Exp(-th * th / 0.08f) + 0.012f * Rib(th),
                 (rho, th, up) =>
                 {
-                    var c = Color.Lerp(BankBrachTan, BankBrachBrown, 0.6f * (1f - Rib(th)));
+                    var c = Color.Lerp(light, dark, 0.6f * (1f - Rib(th)));
                     return c * tone * (0.9f + 0.12f * Mathf.Abs(Mathf.Sin(rho * 26f)));
                 });
         }
 
         // Strophomenids (Rafinesquina, Strophomena): semicircular, almost flat, the dorsal valve gently
         // concave in the convex ventral one, very fine radial ribs
-        static void BankStrophomenid(Builder b, System.Random rng, Vector3 at, float yaw, float s)
+        static void BankStrophomenid(Builder b, System.Random rng, Vector3 at, float yaw, float s, Color? tan = null, Color? brown = null)
         {
             float wide = Range(rng, 1.15f, 1.35f); bool showInside = rng.NextDouble() < 0.3;
+            Color light = tan ?? BankBrachTan, dark = brown ?? BankBrachBrown;
             float Outline(float th)
             {
                 float cs = Mathf.Cos(th);
@@ -387,11 +1565,11 @@ namespace NaturalHistory.World
             Color Fine(float rho, float th, bool up)
             {
                 float c1 = Mathf.Abs(Mathf.Sin(th * 40f)), grow = Mathf.Abs(Mathf.Sin(rho * 18f));
-                return Color.Lerp(BankBrachTan, BankBrachBrown, 0.35f * (1f - c1) + 0.2f * (1f - grow));
+                return Color.Lerp(light, dark, 0.35f * (1f - c1) + 0.2f * (1f - grow));
             }
             if (showInside) // a lone ventral valve lying open: muscle scars in its middle
                 BankShell(b, at + Vector3.up * 0.06f * s, rot, s, 7, 32, Outline, (rho, th) => -0.08f * (1f - rho * rho), null, th => 0f,
-                          (rho, th, up) => rho > 0.9f ? BankBrachTan : BankBrachIn * (rho < 0.35f && Mathf.Abs(th) < 0.7f ? 0.82f : 1f));
+                          (rho, th, up) => rho > 0.9f ? light : BankBrachIn * (rho < 0.35f && Mathf.Abs(th) < 0.7f ? 0.82f : 1f));
             else
                 BankShell(b, at + Vector3.up * 0.06f * s, rot, s, 7, 36, Outline,
                           (rho, th) => 0.07f * Mathf.Pow(1f - rho * rho, 0.8f) + 0.004f * Mathf.Abs(Mathf.Sin(th * 40f)) * rho,
@@ -400,8 +1578,9 @@ namespace NaturalHistory.World
 
         // Productids: the ventral valve deeply convex, lying on the mud, the concave dorsal valve set
         // in it; small ears at the hinge, ribs and long hollow spines out over the bottom
-        static void BankProductid(Builder b, System.Random rng, Vector3 at, float yaw, float s)
+        static void BankProductid(Builder b, System.Random rng, Vector3 at, float yaw, float s, Color? tan = null, Color? brown = null, int spines = -1)
         {
+            Color light = tan ?? BankBrachTan, dark = brown ?? BankBrachBrown;
             float Outline(float th)
             {
                 float cs = Mathf.Cos(th), sn = Mathf.Abs(Mathf.Sin(th));
@@ -417,26 +1596,28 @@ namespace NaturalHistory.World
                 (rho, th, up) =>
                 {
                     float rib = Mathf.Abs(Mathf.Sin(th * 13f));
-                    var c = Color.Lerp(BankBrachBrown, BankBrachTan, 0.55f + 0.45f * rib);
+                    var c = Color.Lerp(dark, light, 0.55f + 0.45f * rib);
                     return up ? Color.Lerp(c, BankBrachIn, 0.25f) : c;
                 });
-            for (int k = rng.Next(8, 13); k > 0; k--) // spines: from the ears and the flanks of the ventral valve
+            for (int k = spines >= 0 ? spines : rng.Next(8, 13); k > 0; k--) // spines: from the ears and the flanks of the ventral valve
             {
                 float th = Range(rng, -2.2f, 2.2f), rho = Range(rng, 0.55f, 0.95f);
                 var o = rot * new Vector3(Mathf.Sin(th) * rho * Outline(th), -0.1f, Mathf.Cos(th) * rho * Outline(th)) * s + center;
                 var dir = (rot * new Vector3(Mathf.Sin(th), Range(rng, -0.35f, 0.05f), Mathf.Cos(th))).normalized;
-                AddLimb(b, o, o + dir * Range(rng, 0.5f, 0.9f) * s, 0.025f * s, 0.006f * s, BankBrachTan * 0.95f);
+                AddLimb(b, o, o + dir * Range(rng, 0.5f, 0.9f) * s, 0.025f * s, 0.006f * s, light * 0.95f);
             }
         }
 
         // Rhynchonellids: small, plump and triangular, the beak pointed, a few strong sharp ribs that
         // meet in a zig-zag commissure lifted into a high fold at the front
-        static void BankRhynchonellid(Builder b, System.Random rng, Vector3 at, float yaw, float s)
+        static void BankRhynchonellid(Builder b, System.Random rng, Vector3 at, float yaw, float s, bool orthide = false, Color? tan = null, Color? brown = null)
         {
-            int ribs = rng.Next(10, 15);
+            int ribs = orthide ? rng.Next(7, 10) : rng.Next(10, 15);
+            Color light = tan ?? BankBrachTan, dark = brown ?? BankBrachBrown;
             float Outline(float th)
             {
                 float cs = Mathf.Cos(th), sn = Mathf.Abs(Mathf.Sin(th));
+                if (orthide) return cs < -0.05f ? 0.12f : Mathf.Lerp(1.25f, 0.95f, cs * cs); // Platystrophia: wide, along a straight hinge
                 if (cs < 0f) return Mathf.Lerp(0.85f, 0.08f, Mathf.Pow(-cs, 0.5f));
                 return Mathf.Lerp(0.85f, 1f, cs) * (1f - 0.1f * sn);
             }
@@ -446,7 +1627,160 @@ namespace NaturalHistory.World
                 (rho, th) => 0.42f * Mathf.Pow(1f - rho * rho, 0.5f) + 0.1f * Mathf.Exp(-th * th / 0.3f) * rho * (1f - rho * rho),
                 (rho, th) => 0.38f * Mathf.Pow(1f - rho * rho, 0.5f) - 0.08f * Mathf.Exp(-th * th / 0.3f) * rho * (1f - rho * rho),
                 th => (0.07f * Rib(th) - 0.035f) * Mathf.Clamp01(Mathf.Cos(th) + 0.3f) + 0.16f * Mathf.Exp(-th * th / 0.25f),
-                (rho, th, up) => Color.Lerp(BankBrachBrown, BankBrachTan, Rib(th) * 0.6f + 0.4f) * (0.92f + 0.1f * Mathf.Abs(Mathf.Sin(rho * 20f))));
+                (rho, th, up) => Color.Lerp(dark, light, Rib(th) * 0.6f + 0.4f) * (0.92f + 0.1f * Mathf.Abs(Mathf.Sin(rho * 20f))));
+        }
+
+        // A bed of one kind of brachiopod, the builder's own among its procedural shells, on the floor it
+        // lived on: spiriferids (Mucrospirifer on dark Hamilton shale, Eospirifer on Silurian lime
+        // mud), Gigantoproductus (huge, spineless, on Carboniferous lime mud with crinoid debris),
+        // Platystrophia and Rafinesquina (Cincinnatian shell hash with bryozoan twigs)
+        static void BrachShellBed(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            bool mucro = look.Is("mucrospirifer_mucronatus"), giant = look.Is("Productid brachiopod"), flat = look.Is("Strophomenid brachiopod"), orthide = look.Is("Orthide brachiopod");
+            bool spirifer = !giant && !flat && !orthide;
+            var (light, dark) = BankTones(look, BankBrachTan, BankBrachBrown);
+            Color floorA = mucro ? new Color(0.30f, 0.30f, 0.30f) : giant ? new Color(0.66f, 0.62f, 0.54f) : spirifer ? BankLimeMud : new Color(0.44f, 0.46f, 0.48f);
+            Color floorB = mucro ? new Color(0.22f, 0.22f, 0.23f) : giant ? new Color(0.56f, 0.52f, 0.46f) : spirifer ? BankLimeMud * 0.85f : new Color(0.36f, 0.38f, 0.40f);
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.035f * BankBump(new Vector2(x, z).magnitude / 0.52f) + 0.007f * BankFbm(x * 9f, z * 9f, seed, 3), (x, z, h) =>
+            {
+                var c = Color.Lerp(floorA, floorB, BankFbm(x * 10f, z * 10f, seed + 1, 3));
+                float hash = BankNoise(x * 220f, z * 220f, seed + 2);
+                if (hash > (flat || orthide ? 0.62f : 0.8f)) c = Color.Lerp(c, BankBrachIn, 0.35f); // shell hash
+                return c * (0.88f + 0.2f * BankFbm(x * 25f, z * 25f, seed + 4, 3));
+            });
+            int count = giant ? 26 : flat ? 62 : orthide ? 60 : 52;
+            float gap = giant ? 0.15f : flat ? 0.06f : orthide ? 0.07f : 0.085f;
+            float sMin = giant ? 0.075f : flat ? 0.045f : orthide ? 0.035f : 0.045f, sMax = giant ? 0.1f : flat ? 0.06f : orthide ? 0.045f : 0.065f;
+            int copies = BankCopies(look, 22000, 8);
+            var taken = new List<Vector2>();
+            foreach (var p in Scatter(rng, count, 0.47f * size, gap * 0.85f * size, taken))
+            {
+                taken.Add(p);
+                var at = new Vector3(p.x, H(p.x, p.y) + (flat ? (taken.Count % 3) * 0.002f * size : 0f), p.y);
+                float s = Range(rng, sMin, sMax) * size, yaw = Range(rng, 0f, 360f);
+                if (copies > 0 && rng.NextDouble() < (giant ? 0.3 : 0.14)) { copies--; BankCopy(b, look, at - Vector3.up * 0.003f * size, s * (mucro ? 3f : 2.2f), yaw, Range(rng, 0f, 8f)); continue; }
+                if (giant) BankProductid(b, rng, at, yaw, s, light, dark, 0);
+                else if (flat) BankStrophomenid(b, rng, at, yaw, s, light, dark);
+                else if (orthide) BankRhynchonellid(b, rng, at, yaw, s, true, light, dark);
+                else BankSpiriferid(b, rng, at, yaw, s, mucro ? Range(rng, 1.7f, 2f) : Range(rng, 0.75f, 0.95f), mucro ? rng.Next(14, 18) : rng.Next(26, 34), light, dark);
+            }
+            foreach (var p in Scatter(rng, giant ? 10 : 20, 0.5f * size, 0.045f * size, taken)) // loose valves, many lying open
+                BankLooseValve(b, rng, new Vector3(p.x, H(p.x, p.y), p.y), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f), Range(rng, sMin, sMax) * size * 0.8f, BankBrachIn, light, 0.2f, rng.NextDouble() < 0.4);
+            if (giant) // crinoid meadows nearby: their stem pieces
+                foreach (var p in Scatter(rng, 18, 0.5f * size, 0.04f * size, taken))
+                {
+                    float r = Range(rng, 0.008f, 0.012f) * size;
+                    BankCrinoidStem(b, rng, new Vector3(p.x, H(p.x, p.y) + r * 0.8f, p.y), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f) * Vector3.forward, r, rng.Next(4, 10), BankOssicle);
+                }
+            if (flat || orthide) // Cincinnatian bryozoans: branching twigs broken off
+                foreach (var p in Scatter(rng, 6, 0.46f * size, 0.1f * size, taken))
+                    BankRamose(b, rng, new Vector3(p.x, H(p.x, p.y), p.y), Range(rng, 0.04f, 0.06f) * size);
+        }
+
+        // Lingulids, upright in their burrows: only the slit at the top shows, the front edge of the
+        // tongue-shaped shell in some; Lingula on a rippled tidal flat, Lingulella in Cambrian mud,
+        // where many dead shells lie
+        static void BrachLingulids(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            bool cambrian = look.Is("lingulella_chengjiangensis");
+            var (light, dark) = BankTones(look, cambrian ? new Color(0.55f, 0.42f, 0.30f) : new Color(0.46f, 0.54f, 0.38f), cambrian ? new Color(0.35f, 0.26f, 0.20f) : new Color(0.28f, 0.34f, 0.22f));
+            Color floorA = cambrian ? new Color(0.38f, 0.38f, 0.32f) : new Color(0.72f, 0.68f, 0.58f), floorB = cambrian ? new Color(0.30f, 0.30f, 0.26f) : new Color(0.62f, 0.58f, 0.50f);
+            float ripAng = Range(rng, 0f, Mathf.PI);
+            var rip = new Vector2(Mathf.Sin(ripAng), Mathf.Cos(ripAng));
+            var H = BankFloor(b, size, R, 80, seed, (x, z) =>
+                0.012f * BankBump(new Vector2(x, z).magnitude / 0.52f) + (cambrian ? 0.005f * BankFbm(x * 14f, z * 14f, seed, 3)
+                      : 0.0025f * Mathf.Sin((Vector2.Dot(new Vector2(x, z), rip) * 24f + BankFbm(x * 4f, z * 4f, seed, 2)) * Mathf.PI * 2f)), // ripple marks
+                (x, z, h) => Color.Lerp(floorA, floorB, BankFbm(x * 10f, z * 10f, seed + 1, 3)) * (0.9f + 0.14f * BankFbm(x * 50f, z * 50f, seed + 3, 2)));
+            var horn = cambrian ? new Color(0.62f, 0.48f, 0.32f) : new Color(0.50f, 0.62f, 0.40f); // brown phosphate; Lingula's green horn
+            var form = new ClamForm { Width = 0.3f, Swell = 0.14f, Outer = Color.Lerp(light, horn, 0.6f), Gloss = 1f };
+            int copies = BankCopies(look, 20000, 6);
+            var burrows = Scatter(rng, cambrian ? 40 : 55, 0.44f * size, 0.055f * size, new List<Vector2>());
+            foreach (var p in burrows)
+            {
+                float yaw = Range(rng, 0f, 360f), s = Range(rng, 0.05f, 0.065f) * size * (cambrian ? 0.8f : 1f);
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                // the slit: three openings in a row, where the setae part to let water in and out
+                var along = Quaternion.Euler(0f, yaw + 90f, 0f) * Vector3.forward;
+                for (int k = -1; k <= 1; k++)
+                {
+                    var q = at + along * k * s * 0.22f;
+                    BankSpot(b, new Vector3(q.x, H(q.x, q.z), q.z), Vector3.up, s * 0.13f, BankBurrow, floorA);
+                }
+                double kind = rng.NextDouble();
+                if (kind < 0.16 && copies-- > 0) // the builder pulled up out of its burrow
+                    BankCopy(b, look, at - Vector3.up * 0.004f * size, s * 2.6f, yaw, Range(rng, 0f, 10f));
+                else if (kind < 0.8) // the front edge of the shell out of the slit, leaning with the current
+                    BankClam(b, rng, at - Vector3.up * s * 0.5f, Quaternion.Euler(0f, yaw, 0f) * Quaternion.LookRotation(new Vector3(0f, 1f, 0.8f), Vector3.forward), s, form, 4, 14);
+            }
+            foreach (var p in Scatter(rng, cambrian ? 34 : 10, 0.5f * size, 0.04f * size, burrows)) // dead shells, lying flat
+                BankClam(b, rng, new Vector3(p.x, H(p.x, p.y) + 0.004f * size, p.y), Quaternion.Euler(Range(rng, -6f, 6f), Range(rng, 0f, 360f), Range(rng, -6f, 6f)), Range(rng, 0.035f, 0.05f) * size, form, 4, 14);
+        }
+
+        // Pentamerus banks: smooth, oval shells packed so tight that they stood upright, beaks sunk in
+        // the mud, a pavement of their fronts
+        static void BrachPentamerus(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var (light, dark) = BankTones(look, new Color(0.76f, 0.70f, 0.58f), new Color(0.52f, 0.46f, 0.38f));
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.04f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.004f * BankFbm(x * 12f, z * 12f, seed, 3),
+                (x, z, h) => Color.Lerp(BankLimeMud, dark, 0.35f * BankFbm(x * 12f, z * 12f, seed + 1, 3)) * (0.88f + 0.18f * BankFbm(x * 50f, z * 50f, seed + 3, 2)));
+            var form = new ClamForm { Width = 0.42f, Swell = 0.3f, Outer = light };
+            int copies = BankCopies(look, 12000, 6);
+            float lean = Range(rng, 0f, 360f);
+            foreach (var p in Scatter(rng, 190, 0.44f * size, 0.032f * size, new List<Vector2>()))
+            {
+                var at = new Vector3(p.x, H(p.x, p.y), p.y);
+                float s = Range(rng, 0.04f, 0.052f) * size, yaw = lean + Range(rng, -25f, 25f);
+                if (copies > 0 && rng.NextDouble() < 0.04) { copies--; BankCopy(b, look, at - Vector3.up * 0.01f * size, s * 1.6f, yaw, Range(rng, 60f, 80f)); continue; }
+                var up = (Vector3.up + Quaternion.Euler(0f, yaw, 0f) * Vector3.forward * Range(rng, 0.1f, 0.35f)).normalized; // all leaning a little the same way
+                BankClam(b, rng, at - Vector3.up * s * 0.45f, Quaternion.LookRotation(up, Quaternion.Euler(0f, yaw + 90f, 0f) * Vector3.forward), s, form, 4, 14);
+            }
+        }
+
+        // Leptodus on a Permian reef: its flat, leaf-shaped lower valves cemented over the reef rock
+        // like oysters, their comb-like ridges up, among sponges and rubble
+        static void BrachLeptodusReef(Builder b, System.Random rng, float size, BioworkLook look)
+        {
+            int seed = rng.Next();
+            const float R = 0.6f;
+            var (light, dark) = BankTones(look, new Color(0.78f, 0.68f, 0.52f), new Color(0.50f, 0.42f, 0.32f));
+            var rock = new Color(0.60f, 0.56f, 0.50f);
+            var H = BankFloor(b, size, R, 64, seed, (x, z) => 0.03f * BankBump(new Vector2(x, z).magnitude / 0.5f) + 0.008f * BankFbm(x * 12f, z * 12f, seed, 3),
+                (x, z, h) => Color.Lerp(rock, BankSandDark, 0.4f * BankFbm(x * 10f, z * 10f, seed + 1, 3)) * (0.88f + 0.18f * BankFbm(x * 50f, z * 50f, seed + 3, 2)));
+            int copies = BankCopies(look, 26000, 4);
+            var heads = Scatter(rng, 5, 0.34f * size, 0.2f * size, new List<Vector2>());
+            foreach (var p in heads)
+            {
+                float r = Range(rng, 0.08f, 0.11f) * size;
+                var surf = BankHead(b, rng, new Vector3(p.x, H(p.x, p.y) - 0.01f * size, p.y), r, r * Range(rng, 0.45f, 0.6f), rock, rock * 0.65f);
+                for (int k = 0; k < 8; k++)
+                {
+                    var (q, n) = surf(Range(rng, 0.15f, 0.85f), Range(rng, -Mathf.PI, Mathf.PI));
+                    BankLeptodus(b, rng, q + n * 0.002f * size, Quaternion.FromToRotation(Vector3.up, n) * Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f), Range(rng, 0.035f, 0.05f) * size, light, dark);
+                }
+                if (copies-- > 0) { var (top, _) = surf(0f, 0f); BankCopy(b, look, top - Vector3.up * 0.004f * size, 0.13f * size, Range(rng, 0f, 360f)); }
+            }
+            foreach (var p in Scatter(rng, 26, 0.48f * size, 0.06f * size, heads))
+                BankLeptodus(b, rng, new Vector3(p.x, H(p.x, p.y) + 0.002f * size, p.y), Quaternion.Euler(Range(rng, -10f, 10f), Range(rng, 0f, 360f), Range(rng, -10f, 10f)), Range(rng, 0.035f, 0.05f) * size, light, dark);
+        }
+
+        // A Leptodus: a flat, leaf-shaped valve, divided by a median ridge and comb-like ridges off it
+        static void BankLeptodus(Builder b, System.Random rng, Vector3 at, Quaternion rot, float s, Color light, Color dark)
+        {
+            float teeth = Range(rng, 5f, 6.5f);
+            float Outline(float th) => 1f / Mathf.Sqrt(Mathf.Pow(Mathf.Sin(th) / 0.38f, 2f) + Mathf.Pow(Mathf.Cos(th), 2f));
+            float Ridge(float rho, float th)
+            {
+                float along = Mathf.Cos(th) * rho * Outline(th), across = Mathf.Sin(th) * rho * Outline(th);
+                return Mathf.Max(Mathf.Exp(-across * across * 300f), Mathf.Pow(Mathf.Abs(Mathf.Sin(along * teeth * Mathf.PI)), 6f));
+            }
+            BankShell(b, at, rot, s, 6, 22, Outline, (rho, th) => 0.05f * (1f - rho * rho) + 0.04f * Ridge(rho, th) * (1f - rho * rho), null, th => 0f,
+                      (rho, th, up) => Color.Lerp(dark * 0.7f, light, Ridge(rho, th)));
         }
 
         // A crinoid stem piece: `n` columnals (round discs with a central canal) in a row along `axis`,
@@ -513,139 +1847,672 @@ namespace NaturalHistory.World
 
         // ---------- Bioturbated seabed ----------
 
-        static void FineBioturbatedSeabed(Builder b, System.Random rng, float size)
+        // Mud worked by burrowers, the traces those of the builder (SeabedTraces on the patch's
+        // heightfield, its few standing parts modelled):
+        //   mixed           lugworm casts and funnels, ghost-shrimp volcanoes, burrow holes, crawling
+        //                   trails (the generic seabed)
+        //   Arenicola       a lugworm flat: coiled casts beside the feeding funnels of U-burrows
+        //   Uncus           an Ediacaran microbial mat, wrinkled, long winding tunnels just under it
+        //   Palaeoscolex    priapulid probing traces: zig-zag chains of short burrows (Treptichnus)
+        //   Selkirkia       a "pipe rock" of upright tubes, standing out of the mud and as holes
+        //   Facivermis      collared tube mouths, the animals reaching up out of them
+        //   Spartobranchus  thin branching tubes over the mud, spiral faecal coils at their mouths
+        //   trilobites      Bumastoides' resting burrows (Rusophycus); Trimerus' long bilobed
+        //                   ploughing trails with scratch marks (Cruziana)
+        //   synziphosurines crescent resting marks (Selenichnites) and trackways: leg marks either
+        //                   side of the tail spine's drag line
+        //   Micraster       white chalk ooze: broad back-filled meanders (Scolicia), funnel holes
+        //   bristle worms   Kenostrychus' lobed trails (Nereites); Kootenayscolex' fine meanders
+        //                   (Helminthopsis) and little burrows
+        //   ambush worms    Eunice and Websteroprion: big holes in coarse sand, antennae out
+        //   Palola          reef rubble bored through and through, a film of grazed algae
+        //   Aphrodita       broad ploughed furrows over soft mud, the sea mice in them
+        //   aestivators     dried mud, cracked, plugged with their burrows: Brachydectes many and
+        //                   small, Gnathorhiza's big burrow casts standing proud
+        //   Palingenia      river clay crowded with the paired mouths of mayfly larvae U-burrows
+        //   clams           almond resting marks (Lockeia), siphon holes, escape traces
+        static void FineBioturbatedSeabed(Builder b, System.Random rng, float size, BioworkLook look)
         {
             int seed = rng.Next();
             const float R = 0.62f;
-            // lugworm (Arenicola) burrows: a feeding funnel and, a few centimetres off, the coiled cast
-            var lugs = new List<(Vector2 funnel, Vector2 cast)>();
-            foreach (var p in Scatter(rng, 13, 0.64f * R, 0.1f, new List<Vector2>()))
+            var tr = new SeabedTraces();
+            var floor = new SeabedFloor();
+            var extras = new List<Action<Func<float, float, float>>>(); // the standing parts, set on the finished floor
+            string form = look.Is("arenicola_marina") ? "lugworm"
+                : look.Is("uncus_dzaugisi") ? "mat"
+                : look.Is("palaeoscolex_piscatorum") ? "probe"
+                : look.Is("selkirkia_columbia") ? "tubes"
+                : look.Is("facivermis_yunnanicus") ? "facivermis"
+                : look.Is("Acorn worm") ? "acorn"
+                : look.Is("bumastoides_milleri") ? "rusophycus"
+                : look.Is("Trilobite") ? "cruziana"
+                : look.Is("Synziphosurine") ? "xiphosuran"
+                : look.Is("micraster_coranguinum") ? "urchin"
+                : look.Is("kenostrychus_clementsi") ? "nereites"
+                : look.Is("kootenayscolex_barbarensis") ? "helminth"
+                : look.Is("palola_viridis") ? "palolo"
+                : look.Is("aphrodita_aculeata") ? "seamouse"
+                : look.Is("Polychaete") ? "ambush"
+                : look.Is("brachydectes_newberryi", "gnathorhiza_serrata") ? "aestivate"
+                : look.Is("palingenia_longicauda", "Mayfly") ? "mayfly"
+                : look.Is("Early bivalve", "Heterodont clam", "Freshwater mussel", "Shipworm", "Mussel", "Oyster", "Scallop") ? "clam"
+                : "mixed";
+            float Wander(List<Vector2> path, Vector2 p, float heading, int steps, float step, float wander, float turn = 0f)
             {
-                float a = Range(rng, 0f, Mathf.PI * 2f);
-                lugs.Add((p, p + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Range(rng, 0.05f, 0.07f)));
-            }
-            var taken = new List<Vector2>();
-            foreach (var l in lugs) { taken.Add(l.funnel); taken.Add(l.cast); }
-            // ghost shrimp (Callianassa) mounds: cones of ejected sand round a crater
-            var volcanoes = Scatter(rng, 5, 0.6f * R, 0.14f, taken);
-            taken.AddRange(volcanoes);
-            // burrow openings: single holes (Skolithos-like dwelling tubes) and pairs (U-burrows)
-            var holes = new List<(Vector2 p, float r)>();
-            foreach (var p in Scatter(rng, 40, 0.7f * R, 0.04f, taken))
-            {
-                holes.Add((p, Range(rng, 0.008f, 0.014f)));
-                if (rng.NextDouble() < 0.35)
-                {
-                    float a = Range(rng, 0f, Mathf.PI * 2f);
-                    holes.Add((p + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Range(rng, 0.03f, 0.05f), Range(rng, 0.005f, 0.009f)));
-                }
-            }
-            // crawling trails: meandering grooves with raised levees (snails, heart urchins)
-            var trails = new List<List<Vector2>>();
-            for (int t = rng.Next(3, 5); t > 0; t--)
-            {
-                var path = new List<Vector2>();
-                float a = Range(rng, 0f, Mathf.PI * 2f), d = Range(rng, 0.06f, 0.3f);
-                var p = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * d;
-                float heading = Range(rng, 0f, Mathf.PI * 2f), wander = Range(rng, 2f, 5f);
-                for (int k = 0; k < 40; k++)
+                for (int k = 0; k < steps; k++)
                 {
                     path.Add(p);
-                    heading += Mathf.Sin(k * 0.35f * wander / 3f) * 0.18f + Range(rng, -0.1f, 0.1f);
-                    p += new Vector2(Mathf.Sin(heading), Mathf.Cos(heading)) * 0.012f;
-                    if (p.magnitude > 0.5f) break;
+                    heading += turn + Mathf.Sin(k * 0.35f * wander / 3f) * 0.18f + Range(rng, -0.1f, 0.1f);
+                    p += new Vector2(Mathf.Sin(heading), Mathf.Cos(heading)) * step;
+                    if (p.magnitude > 0.42f) break;
                 }
-                trails.Add(path);
+                return heading;
             }
+            Vector2 Somewhere(float r) { float a = Range(rng, 0f, Mathf.PI * 2f); return new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Mathf.Sqrt((float)rng.NextDouble()) * r; }
+            var taken = new List<Vector2>();
+
+            switch (form)
+            {
+                case "lugworm":
+                case "mixed":
+                {
+                    bool lug = form == "lugworm";
+                    floor.Ripple = lug ? 0.004f : 0.0035f;
+                    if (lug) { floor.A = new Color(0.62f, 0.58f, 0.48f); floor.B = new Color(0.50f, 0.46f, 0.38f); }
+                    // lugworm (Arenicola) burrows: a feeding funnel and, a few centimetres off, the coiled cast
+                    var lugs = new List<(Vector2 funnel, Vector2 cast)>();
+                    foreach (var p in Scatter(rng, lug ? 24 : 13, 0.64f * R, lug ? 0.085f : 0.1f, taken))
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f);
+                        lugs.Add((p, p + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Range(rng, 0.05f, 0.07f)));
+                    }
+                    foreach (var l in lugs) { taken.Add(l.funnel); taken.Add(l.cast); tr.Point(SeabedTraces.Kind.Funnel, l.funnel, 0.045f, 0.012f); }
+                    if (!lug)
+                    {
+                        // ghost shrimp (Callianassa) mounds: cones of ejected sand round a crater
+                        foreach (var v in Scatter(rng, 5, 0.6f * R, 0.14f, taken)) { taken.Add(v); tr.Point(SeabedTraces.Kind.Mound, v, 0.12f, 0.05f); }
+                        // burrow openings: single holes (Skolithos-like dwelling tubes) and pairs (U-burrows)
+                        foreach (var p in Scatter(rng, 40, 0.7f * R, 0.04f, taken))
+                        {
+                            tr.Point(SeabedTraces.Kind.Hole, p, Range(rng, 0.008f, 0.014f), 0.006f);
+                            if (rng.NextDouble() < 0.35)
+                            {
+                                float a = Range(rng, 0f, Mathf.PI * 2f);
+                                tr.Point(SeabedTraces.Kind.Hole, p + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Range(rng, 0.03f, 0.05f), Range(rng, 0.005f, 0.009f), 0.006f);
+                            }
+                        }
+                        // crawling trails: meandering grooves with raised levees (snails, heart urchins)
+                        for (int t = rng.Next(3, 5); t > 0; t--)
+                        {
+                            var path = new List<Vector2>();
+                            Wander(path, Somewhere(0.3f), Range(rng, 0f, Mathf.PI * 2f), 40, 0.012f, Range(rng, 2f, 5f));
+                            tr.Path(SeabedTraces.Kind.Groove, path, 0.018f, 0.004f);
+                        }
+                    }
+                    // the casts: a coil of sand string laid in loops on a little heap
+                    extras.Add(H =>
+                    {
+                        foreach (var (funnel, cast) in lugs) BankLugwormCast(b, rng, cast * size, size, H);
+                    });
+                    break;
+                }
+                case "mat":
+                {
+                    // the mat: olive, wrinkled like elephant skin, no holes through it; the tunnels under
+                    // it show as low winding ridges, crossing and doubling back
+                    floor.A = new Color(0.44f, 0.46f, 0.34f); floor.B = new Color(0.36f, 0.38f, 0.28f); floor.Wrinkle = 1f; floor.Ripple = 0f; floor.Churn = 0.3f;
+                    for (int t = 0; t < 9; t++)
+                    {
+                        var path = new List<Vector2>();
+                        Wander(path, Somewhere(0.4f), Range(rng, 0f, Mathf.PI * 2f), 70, 0.011f, Range(rng, 3f, 6f), Range(rng, -0.05f, 0.05f));
+                        tr.Path(SeabedTraces.Kind.Ridge, path, 0.009f, 0.004f);
+                    }
+                    break;
+                }
+                case "probe":
+                {
+                    // Treptichnus: a chain of short, straight probes, each set off at an angle from the last
+                    floor.A = new Color(0.46f, 0.44f, 0.38f); floor.B = new Color(0.38f, 0.37f, 0.32f); floor.Wrinkle = 0.35f;
+                    for (int t = 0; t < 14; t++)
+                    {
+                        var p = Somewhere(0.36f);
+                        float heading = Range(rng, 0f, Mathf.PI * 2f), side = 1f;
+                        for (int k = 0; k < 9 && p.magnitude < 0.42f; k++)
+                        {
+                            var dir = new Vector2(Mathf.Sin(heading + side * 0.5f), Mathf.Cos(heading + side * 0.5f));
+                            var q = p + dir * Range(rng, 0.03f, 0.04f);
+                            tr.Path(SeabedTraces.Kind.Ridge, new List<Vector2> { p, q }, 0.011f, 0.006f);
+                            tr.Point(SeabedTraces.Kind.Hole, q, 0.005f, 0.004f);
+                            p = Vector2.Lerp(p, q, 0.7f);
+                            side = -side;
+                            heading += Range(rng, -0.25f, 0.25f);
+                        }
+                    }
+                    break;
+                }
+                case "tubes":
+                case "facivermis":
+                {
+                    // dwelling tubes set upright in the mud: crowded holes, and tubes standing out
+                    bool facivermis = form == "facivermis";
+                    floor.A = new Color(0.44f, 0.42f, 0.36f); floor.B = new Color(0.36f, 0.35f, 0.30f);
+                    var mouths = Scatter(rng, facivermis ? 30 : 75, 0.38f, facivermis ? 0.055f : 0.032f, taken);
+                    foreach (var p in mouths) tr.Point(SeabedTraces.Kind.Hole, p, facivermis ? 0.011f : 0.008f, facivermis ? 0.01f : 0.006f);
+                    extras.Add(H =>
+                    {
+                        int copies = BankCopies(look, 12000, 5);
+                        var tube = facivermis ? new Color(0.52f, 0.46f, 0.36f) : new Color(0.74f, 0.66f, 0.50f);
+                        for (int i = 0; i < mouths.Count; i++)
+                        {
+                            var w = mouths[i] * size;
+                            var foot = new Vector3(w.x, H(w.x, w.y), w.y);
+                            if (copies > 0 && i % 6 == 0) { copies--; BankCopy(b, look, foot - Vector3.up * 0.02f * size, Range(rng, 0.09f, 0.12f) * size, Range(rng, 0f, 360f), Range(rng, 0f, 15f), 1f, true); continue; }
+                            if (!facivermis && rng.NextDouble() < 0.55) // Selkirkia's tube, tapering down into the mud, open at the top
+                            {
+                                var top = foot + new Vector3(Range(rng, -0.012f, 0.012f), Range(rng, 0.035f, 0.07f), Range(rng, -0.012f, 0.012f)) * size;
+                                BankTube(b, new List<Vector3> { foot - Vector3.up * 0.01f * size, Vector3.Lerp(foot, top, 0.5f), top }, t => (0.004f + 0.004f * t) * size, 6, Shade(rng, tube, 0.08f), BankBurrow);
+                            }
+                            else if (facivermis) // a collar of tube round the mouth
+                                BankTube(b, new List<Vector3> { foot - Vector3.up * 0.004f * size, foot + Vector3.up * 0.008f * size }, t => 0.012f * size, 8, tube, BankBurrow);
+                        }
+                    });
+                    break;
+                }
+                case "acorn":
+                {
+                    // thin tubes, some branched, lying over and in the mud; at their mouths the spiral coils of faeces
+                    floor.A = new Color(0.46f, 0.44f, 0.38f); floor.B = new Color(0.40f, 0.38f, 0.32f);
+                    var tubes = new List<List<Vector2>>();
+                    for (int t = 0; t < 9; t++)
+                    {
+                        var path = new List<Vector2>();
+                        float h = Wander(path, Somewhere(0.4f), Range(rng, 0f, Mathf.PI * 2f), 12, 0.014f, 2f);
+                        tubes.Add(path);
+                        if (path.Count > 6) // a branch
+                        {
+                            var br = new List<Vector2>();
+                            Wander(br, path[path.Count / 2], h + Range(rng, 0.8f, 1.2f) * (rng.NextDouble() < 0.5 ? 1f : -1f), 7, 0.014f, 2f);
+                            tubes.Add(br);
+                        }
+                    }
+                    var coils = new List<Vector2>();
+                    foreach (var path in tubes) { coils.Add(path[path.Count - 1]); tr.Point(SeabedTraces.Kind.Hole, path[0], 0.007f, 0.005f); }
+                    extras.Add(H =>
+                    {
+                        var tubeCol = new Color(0.74f, 0.70f, 0.58f);
+                        foreach (var path in tubes)
+                        {
+                            var pts = path.ConvertAll(p => new Vector3(p.x * size, H(p.x * size, p.y * size) + 0.002f * size, p.y * size));
+                            if (pts.Count > 1) BankTube(b, pts, t => 0.006f * size, 5, tubeCol);
+                        }
+                        foreach (var c in coils)
+                            BankCoiledTube(b, rng, new Vector3(c.x * size, H(c.x * size, c.y * size) + 0.002f * size, c.y * size), Quaternion.Euler(0f, Range(rng, 0f, 360f), 0f), 0.06f * size, BankCast);
+                    });
+                    break;
+                }
+                case "rusophycus":
+                case "cruziana":
+                {
+                    bool resting = form == "rusophycus";
+                    floor.A = new Color(0.50f, 0.47f, 0.40f); floor.B = new Color(0.42f, 0.40f, 0.34f); floor.Ripple = 0.003f;
+                    var rests = new List<(Vector2 p, float yaw)>();
+                    if (resting) // dug in where it sat, scratched by its legs: paired lobes, the trilobite in a few
+                        foreach (var p in Scatter(rng, 22, 0.38f, 0.1f, taken))
+                        {
+                            float yaw = Range(rng, 0f, Mathf.PI * 2f);
+                            rests.Add((p, yaw));
+                            tr.Oriented(SeabedTraces.Kind.Rusophycus, p, new Vector2(Mathf.Sin(yaw), Mathf.Cos(yaw)), 0.045f, 0.036f, 0.016f);
+                        }
+                    for (int t = resting ? 3 : 8; t > 0; t--) // ploughing trails, bilobed, the scratches in V's
+                    {
+                        var path = new List<Vector2>();
+                        Wander(path, Somewhere(0.4f), Range(rng, 0f, Mathf.PI * 2f), 45, 0.014f, Range(rng, 1f, 3f));
+                        tr.Path(SeabedTraces.Kind.Cruziana, path, resting ? 0.02f : 0.032f, resting ? 0.006f : 0.009f);
+                        if (path.Count > 2) rests.Add((path[path.Count - 1], Mathf.Atan2(path[path.Count - 1].x - path[path.Count - 2].x, path[path.Count - 1].y - path[path.Count - 2].y)));
+                    }
+                    extras.Add(H =>
+                    {
+                        int copies = BankCopies(look, 12000, 4);
+                        for (int i = rests.Count - 1; i >= 0 && copies > 0; i -= resting ? 5 : 1, copies--)
+                        {
+                            var w = rests[i].p * size;
+                            BankCopy(b, look, new Vector3(w.x, H(w.x, w.y) - 0.008f * size, w.y), (resting ? 0.09f : 0.11f) * size, rests[i].yaw * Mathf.Rad2Deg);
+                        }
+                    });
+                    break;
+                }
+                case "xiphosuran":
+                {
+                    floor.A = new Color(0.48f, 0.46f, 0.40f); floor.B = new Color(0.40f, 0.38f, 0.33f); floor.Ripple = 0f;
+                    var ends = new List<(Vector2 p, float yaw)>();
+                    foreach (var p in Scatter(rng, 10, 0.38f, 0.12f, taken)) // where they settled: crescents, the head shield's outline
+                    {
+                        float yaw = Range(rng, 0f, Mathf.PI * 2f);
+                        tr.Oriented(SeabedTraces.Kind.Crescent, p, new Vector2(Mathf.Sin(yaw), Mathf.Cos(yaw)), 0.05f, 0.05f, 0.012f);
+                        ends.Add((p, yaw));
+                    }
+                    for (int t = 0; t < 5; t++) // trackways: the tail spine's line, a row of leg marks each side
+                    {
+                        var path = new List<Vector2>();
+                        Wander(path, Somewhere(0.3f), Range(rng, 0f, Mathf.PI * 2f), 36, 0.015f, Range(rng, 1f, 2.5f));
+                        tr.Path(SeabedTraces.Kind.Crack, path, 0.0045f, 0.004f);
+                        for (int k = 1; k < path.Count; k += 2)
+                        {
+                            var d = (path[k] - path[k - 1]).normalized;
+                            var n = new Vector2(-d.y, d.x);
+                            foreach (float s in new[] { -1f, 1f })
+                                for (int j = 0; j < 3; j++) // the pusher leg's spread digits
+                                    tr.Oriented(SeabedTraces.Kind.Pit, path[k] + n * s * (0.024f + 0.006f * j) - d * 0.007f * j, d, 0.006f, 0.003f, 0.005f);
+                        }
+                    }
+                    extras.Add(H =>
+                    {
+                        int copies = BankCopies(look, 12000, 3);
+                        for (int i = 0; i < ends.Count && copies-- > 0; i++)
+                        {
+                            var w = ends[i].p * size;
+                            BankCopy(b, look, new Vector3(w.x, H(w.x, w.y) - 0.006f * size, w.y), 0.1f * size, ends[i].yaw * Mathf.Rad2Deg);
+                        }
+                    });
+                    break;
+                }
+                case "urchin":
+                {
+                    // white chalk ooze, broad meanders packed with back-filled crescents, the respiratory
+                    // funnel's hole above each buried urchin
+                    floor.A = new Color(0.88f, 0.86f, 0.80f); floor.B = new Color(0.80f, 0.78f, 0.72f); floor.Ripple = 0f; floor.Pale = new Color(0.94f, 0.93f, 0.88f);
+                    floor.Dark = new Color(0.50f, 0.48f, 0.44f);
+                    for (int t = 0; t < 6; t++)
+                    {
+                        var path = new List<Vector2>();
+                        Wander(path, Somewhere(0.35f), Range(rng, 0f, Mathf.PI * 2f), 40, 0.016f, Range(rng, 3f, 6f), Range(rng, 0.04f, 0.09f) * (rng.NextDouble() < 0.5 ? 1f : -1f));
+                        tr.Path(SeabedTraces.Kind.Scolicia, path, 0.03f, 0.006f);
+                        tr.Point(SeabedTraces.Kind.Funnel, path[path.Count - 1], 0.03f, 0.01f);
+                    }
+                    foreach (var p in Scatter(rng, 14, 0.46f, 0.07f, taken)) tr.Point(SeabedTraces.Kind.Funnel, p, 0.022f, 0.008f);
+                    break;
+                }
+                case "nereites":
+                case "helminth":
+                {
+                    bool lobed = form == "nereites";
+                    floor.A = lobed ? new Color(0.46f, 0.44f, 0.40f) : new Color(0.44f, 0.42f, 0.36f); floor.B = floor.A * 0.85f; floor.Wrinkle = lobed ? 0f : 0.3f;
+                    for (int t = 0; t < (lobed ? 9 : 16); t++)
+                    {
+                        var path = new List<Vector2>();
+                        Wander(path, Somewhere(0.42f), Range(rng, 0f, Mathf.PI * 2f), lobed ? 55 : 60, lobed ? 0.012f : 0.008f, lobed ? Range(rng, 4f, 7f) : Range(rng, 5f, 9f), Range(rng, -0.12f, 0.12f));
+                        tr.Path(lobed ? SeabedTraces.Kind.Nereites : SeabedTraces.Kind.Groove, path, lobed ? 0.028f : 0.011f, lobed ? 0.006f : 0.004f);
+                    }
+                    if (!lobed) // and little burrows, back-filled darker (Planolites)
+                        for (int t = 0; t < 30; t++)
+                        {
+                            var path = new List<Vector2>();
+                            Wander(path, Somewhere(0.45f), Range(rng, 0f, Mathf.PI * 2f), 5, 0.01f, 2f);
+                            tr.Path(SeabedTraces.Kind.Ridge, path, 0.006f, 0.002f);
+                        }
+                    break;
+                }
+                case "ambush":
+                {
+                    // coarse sand, a few big burrows with collars, the worm's five antennae out of each
+                    bool devonian = look.Is("websteroprion_armstrongi");
+                    floor.A = devonian ? new Color(0.52f, 0.48f, 0.40f) : new Color(0.72f, 0.68f, 0.58f); floor.B = floor.A * 0.82f; floor.Grit = 1f; floor.Ripple = 0.004f;
+                    var holes = Scatter(rng, 7, 0.4f, 0.16f, taken);
+                    foreach (var p in holes) tr.Point(SeabedTraces.Kind.Hole, p, 0.02f, 0.016f);
+                    extras.Add(H =>
+                    {
+                        var feeler = devonian ? new Color(0.50f, 0.36f, 0.30f) : new Color(0.55f, 0.32f, 0.50f);
+                        foreach (var p in holes)
+                        {
+                            var w = p * size;
+                            var at = new Vector3(w.x, H(w.x, w.y) - 0.004f * size, w.y);
+                            for (int k = 0; k < 5; k++)
+                            {
+                                float a = k * 1.25f + Range(rng, -0.2f, 0.2f);
+                                var mid = at + new Vector3(Mathf.Sin(a) * 0.006f, 0.025f, Mathf.Cos(a) * 0.006f) * size;
+                                var tip = mid + new Vector3(Mathf.Sin(a) * 0.012f, Range(rng, 0.015f, 0.025f), Mathf.Cos(a) * 0.012f) * size;
+                                AddLimb(b, at, mid, 0.0025f * size, 0.002f * size, feeler);
+                                AddLimb(b, mid, tip, 0.002f * size, 0.001f * size, Color.Lerp(feeler, Color.white, 0.4f)); // banded paler to the tips
+                            }
+                        }
+                    });
+                    break;
+                }
+                case "palolo":
+                {
+                    // reef rubble, coral heads and slabs riddled with the worms' tunnels, greened by algae
+                    floor.A = new Color(0.68f, 0.64f, 0.54f); floor.B = new Color(0.56f, 0.56f, 0.44f); floor.Grit = 1f; floor.Ripple = 0f;
+                    extras.Add(H =>
+                    {
+                        var rock = new Color(0.58f, 0.58f, 0.46f);
+                        foreach (var p in Scatter(rng, 7, 0.4f * size, 0.17f * size, new List<Vector2>()))
+                        {
+                            float r = Range(rng, 0.07f, 0.11f) * size;
+                            var surf = BankHead(b, rng, new Vector3(p.x, H(p.x, p.y) - 0.008f * size, p.y), r, r * Range(rng, 0.4f, 0.6f), rock, new Color(0.30f, 0.40f, 0.22f));
+                            for (int k = 0; k < 16; k++)
+                            {
+                                var (q, n) = surf(Range(rng, 0.1f, 0.92f), Range(rng, -Mathf.PI, Mathf.PI));
+                                BankSpot(b, q + n * 0.001f * size, n, Range(rng, 0.004f, 0.007f) * size, BankBurrow, rock);
+                            }
+                        }
+                    });
+                    break;
+                }
+                case "seamouse":
+                {
+                    floor.A = new Color(0.40f, 0.38f, 0.32f); floor.B = new Color(0.32f, 0.30f, 0.26f); floor.Ripple = 0.002f;
+                    var ends = new List<(Vector2 p, float yaw)>();
+                    for (int t = 0; t < 6; t++)
+                    {
+                        var path = new List<Vector2>();
+                        Wander(path, Somewhere(0.38f), Range(rng, 0f, Mathf.PI * 2f), 30, 0.016f, Range(rng, 1f, 2.5f));
+                        tr.Path(SeabedTraces.Kind.Furrow, path, 0.04f, 0.008f);
+                        if (path.Count > 2) ends.Add((path[path.Count - 1], Mathf.Atan2(path[path.Count - 1].x - path[path.Count - 2].x, path[path.Count - 1].y - path[path.Count - 2].y)));
+                    }
+                    extras.Add(H =>
+                    {
+                        int copies = BankCopies(look, 16000, 2);
+                        for (int i = 0; i < ends.Count && copies-- > 0; i++)
+                        {
+                            var w = ends[i].p * size;
+                            BankCopy(b, look, new Vector3(w.x, H(w.x, w.y) - 0.006f * size, w.y), 0.1f * size, ends[i].yaw * Mathf.Rad2Deg);
+                        }
+                    });
+                    break;
+                }
+                case "aestivate":
+                {
+                    // a dried-out pool's mud, cracked into plates; the burrows sealed with mud plugs
+                    bool lungfish = look.Is("gnathorhiza_serrata");
+                    floor.A = new Color(0.56f, 0.50f, 0.40f); floor.B = new Color(0.48f, 0.43f, 0.35f); floor.Cracks = lungfish ? 9f : 13f; floor.Ripple = 0f;
+                    var plugs = Scatter(rng, lungfish ? 12 : 34, 0.45f, lungfish ? 0.1f : 0.055f, taken);
+                    foreach (var p in plugs) tr.Point(SeabedTraces.Kind.Plug, p, lungfish ? 0.03f : 0.016f, lungfish ? 0.006f : 0.004f);
+                    if (lungfish)
+                        extras.Add(H =>
+                        {
+                            // burrow casts, the mud round them washed away: short, flask-shaped columns
+                            for (int i = 0; i < plugs.Count; i += 2)
+                            {
+                                var w = plugs[i] * size;
+                                var foot = new Vector3(w.x, H(w.x, w.y) - 0.005f * size, w.y);
+                                var top = foot + new Vector3(Range(rng, -0.005f, 0.005f), Range(rng, 0.03f, 0.05f), Range(rng, -0.005f, 0.005f)) * size;
+                                BankTube(b, new List<Vector3> { foot, Vector3.Lerp(foot, top, 0.5f), top }, t => (0.024f - 0.008f * t) * size, 8, new Color(0.62f, 0.56f, 0.46f), new Color(0.50f, 0.44f, 0.36f));
+                            }
+                        });
+                    break;
+                }
+                case "mayfly":
+                {
+                    // firm river-bank clay, blue-grey, crowded with the paired openings of U-burrows
+                    floor.A = new Color(0.50f, 0.52f, 0.52f); floor.B = new Color(0.42f, 0.44f, 0.45f); floor.Ripple = 0f; floor.Churn = 0.4f;
+                    foreach (var p in Scatter(rng, 110, 0.47f, 0.035f, taken))
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f);
+                        var o = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * 0.011f;
+                        tr.Point(SeabedTraces.Kind.Hole, p + o, 0.0055f, 0.004f);
+                        tr.Point(SeabedTraces.Kind.Hole, p - o, 0.0055f, 0.004f);
+                    }
+                    break;
+                }
+                case "clam":
+                {
+                    floor.A = new Color(0.54f, 0.50f, 0.42f); floor.B = new Color(0.46f, 0.42f, 0.35f); floor.Ripple = 0.003f;
+                    foreach (var p in Scatter(rng, 30, 0.46f, 0.06f, taken)) // resting marks: almonds, in rows where it moved on
+                    {
+                        float yaw = Range(rng, 0f, Mathf.PI * 2f);
+                        var d = new Vector2(Mathf.Sin(yaw), Mathf.Cos(yaw));
+                        for (int k = 0; k < rng.Next(1, 4); k++) tr.Oriented(SeabedTraces.Kind.Pit, p + d * k * 0.04f, d, 0.022f, 0.011f, 0.008f);
+                    }
+                    foreach (var p in Scatter(rng, 40, 0.46f, 0.035f, taken)) // siphon holes in pairs
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f);
+                        var o = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * 0.008f;
+                        tr.Point(SeabedTraces.Kind.Hole, p + o, 0.0045f, 0.004f);
+                        tr.Point(SeabedTraces.Kind.Hole, p - o, 0.0045f, 0.004f);
+                    }
+                    break;
+                }
+            }
+
+            tr.Build();
             float ripAng = Range(rng, 0f, Mathf.PI);
             var rip = new Vector2(Mathf.Sin(ripAng), Mathf.Cos(ripAng));
-
-            float TrailDist(Vector2 q, List<Vector2> path)
-            {
-                float best = 1f;
-                for (int k = 0; k + 1 < path.Count; k++)
-                {
-                    var a = path[k]; var ab = path[k + 1] - a;
-                    float t = Mathf.Clamp01(Vector2.Dot(q - a, ab) / Mathf.Max(ab.sqrMagnitude, 1e-8f));
-                    best = Mathf.Min(best, (q - a - ab * t).magnitude);
-                }
-                return best;
-            }
-            // the trails' grooves don't change: precompute a coarse bounding test for speed
-            float Unit(float x, float z, out float dark, out float thrown)
+            float Unit(float x, float z, out float dark, out float pale, out float fill)
             {
                 var q = new Vector2(x, z);
-                dark = 0f; thrown = 0f;
                 // faint, half-erased symmetric ripples, broken up by the digging
                 float rp = Vector2.Dot(q, rip) * 30f + 1.5f * BankFbm(x * 5f, z * 5f, seed, 2);
-                float h = 0.0035f * Mathf.Sin(rp * Mathf.PI * 2f) * (0.4f + 0.6f * BankFbm(x * 3f, z * 3f, seed + 7, 2));
-                h += 0.004f * BankFbm(x * 22f, z * 22f, seed + 1, 3); // lumpy, churned mud
-                foreach (var (funnel, cast) in lugs)
+                float h = floor.Ripple * Mathf.Sin(rp * Mathf.PI * 2f) * (0.4f + 0.6f * BankFbm(x * 3f, z * 3f, seed + 7, 2));
+                h += 0.004f * floor.Churn * BankFbm(x * 22f, z * 22f, seed + 1, 3); // lumpy, churned mud
+                h += 0.004f * floor.Grit * BankNoise(x * 90f, z * 90f, seed + 8);  // coarse grains
+                if (floor.Wrinkle > 0f) // the mat's wrinkles
+                    h += 0.0025f * floor.Wrinkle * Mathf.Abs(Mathf.Sin((BankFbm(x * 9f, z * 9f, seed + 9, 3) * 9f + x * 20f) * Mathf.PI));
+                h += tr.Eval(q, out dark, out pale, out fill);
+                if (floor.Cracks > 0f)
                 {
-                    float d = (q - funnel).magnitude;
-                    if (d < 0.05f) { h -= 0.012f * BankBump(d / 0.045f); if (d < 0.008f) dark = 1f; }
-                }
-                foreach (var v in volcanoes)
-                {
-                    float d = (q - v).magnitude;
-                    if (d < 0.13f)
-                    {
-                        h += 0.05f * BankBump(d / 0.12f) - 0.035f * BankBump(d / 0.028f); // the cone and its crater
-                        thrown = Mathf.Max(thrown, BankBump(d / 0.13f));                // of fresh, paler sand from below
-                        if (d < 0.009f) dark = 1f;
-                        else if (d < 0.1f) dark = Mathf.Max(dark, 0.25f * BankBump(d / 0.1f) * (BankNoise(x * 300f, z * 300f, seed) > 0.6f ? 1f : 0f));
-                    }
-                }
-                foreach (var (p, r) in holes)
-                {
-                    float d = (q - p).magnitude;
-                    if (d < r * 3f)
-                    {
-                        h += 0.003f * BankBump(d / (r * 3f)) - 0.006f * BankBump(d / (r * 1.1f)); // a little rim round the hole
-                        if (d < r) dark = 1f;
-                    }
-                }
-                foreach (var path in trails)
-                {
-                    float d = TrailDist(q, path);
-                    if (d < 0.02f) h += -0.004f * BankBump(d / 0.008f) + 0.0025f * BankBump(Mathf.Abs(d - 0.011f) / 0.006f);
+                    float crack = BankCracks(x * floor.Cracks, z * floor.Cracks, seed);
+                    float k = BankBump(crack / 0.07f);
+                    h -= 0.006f * k; dark = Mathf.Max(dark, 0.55f * k);
+                    h += 0.002f * Mathf.Clamp01(crack * 3f); // the plates curling up from their cracks
                 }
                 return h;
             }
-            float H0(float x, float z) => Unit(x / size, z / size, out _, out _) * size;
+            float H0(float x, float z) => Unit(x / size, z / size, out _, out _, out _) * size;
             float H(float x, float z) => Mathf.Max(0f, BankPatchY(x, z, R * size, seed, H0(x, z))); // (off the patch: on the tile's floor)
             BankGround(b, R * size, 150, H0, (x, z, h) =>
             {
-                Unit(x / size, z / size, out float dark, out float thrown);
+                Unit(x / size, z / size, out float dark, out float pale, out float fill);
                 // oxidised brown surface, darker grey mud thrown up from below
                 float churn = BankFbm(x / size * 14f, z / size * 14f, seed + 11, 3);
-                var c = Color.Lerp(BankSilt, BankMudDark, 0.45f * Mathf.Clamp01((churn - 0.45f) * 3f));
+                var c = Color.Lerp(floor.A, floor.B, 0.6f * Mathf.Clamp01((churn - 0.4f) * 2.5f));
+                if (floor.Wrinkle > 0f) c = Color.Lerp(c, floor.A * 1.12f, 0.4f * floor.Wrinkle * BankNoise(x / size * 70f, z / size * 70f, seed + 14));
                 c *= 0.9f + 0.15f * BankFbm(x / size * 60f, z / size * 60f, seed + 12, 2);
-                c = Color.Lerp(c, BankCast * (0.9f + 0.2f * BankNoise(x / size * 120f, z / size * 120f, seed + 13)), thrown * 0.8f);
-                return Color.Lerp(c, BankBurrow, dark);
+                c = Color.Lerp(c, floor.B * 0.75f, fill);
+                c = Color.Lerp(c, floor.Pale * (0.9f + 0.2f * BankNoise(x / size * 120f, z / size * 120f, seed + 13)), pale * 0.8f);
+                return Color.Lerp(c, floor.Dark, dark);
             }, seed);
-            // the casts: a coil of sand string laid in loops on a little heap
-            foreach (var (funnel, cast) in lugs)
+            foreach (var e in extras) e(H);
+        }
+
+        // A bioturbated floor's own sediment: its colours, ripples and texture
+        sealed class SeabedFloor
+        {
+            public Color A = BankSilt, B = BankMudDark;   // the surface, mottled between the two
+            public Color Pale = BankCast, Dark = BankBurrow;     // sediment thrown up from below; burrow mouths
+            public float Ripple = 0.0015f, Churn = 1f, Grit, Wrinkle, Cracks;
+        }
+
+        // The traces on a bioturbated floor, in units of the tile's size: each adds to the floor's height
+        // and darkens it (holes), pales it (sediment thrown up) or fills it (darker back-filled burrows).
+        // Kept in a coarse grid, so a point looks only at the traces near it.
+        sealed class SeabedTraces
+        {
+            public enum Kind { Hole, Funnel, Mound, Plug, Groove, Ridge, Cruziana, Scolicia, Nereites, Furrow, Crack, Rusophycus, Crescent, Pit }
+
+            struct Mark { public Kind K; public Vector2 A, B; public float W, D, S0, Reach; }
+
+            const int G = 28;          // grid cells across
+            const float Span = 0.66f;  // the grid's half-width
+            readonly List<Mark> marks = new();
+            List<int>[,] grid;
+
+            // a round trace at p, r across (its rim further), d deep or high
+            public void Point(Kind k, Vector2 p, float r, float d) =>
+                marks.Add(new Mark { K = k, A = p, W = r, D = d, Reach = r * (k == Kind.Hole ? 3f : 1.05f) });
+
+            // an oriented one: `len` along `dir`, `w` across
+            public void Oriented(Kind k, Vector2 p, Vector2 dir, float len, float w, float d) =>
+                marks.Add(new Mark { K = k, A = p, B = dir.normalized * len, W = w, D = d, Reach = Mathf.Max(len, w) * 1.1f });
+
+            // a trail or burrow along `path`, `w` the half-width of its whole mark
+            public void Path(Kind k, List<Vector2> path, float w, float d)
             {
-                var c = cast * size;
-                float baseY = H(c.x, c.y);
-                var pts = new List<Vector3>();
-                // squeezed out as a string of sand that falls into loose, tangled loops piling up
-                float a = Range(rng, 0f, Mathf.PI * 2f), turn = (rng.NextDouble() < 0.5 ? 1f : -1f) * Range(rng, 0.35f, 0.55f);
-                var head = new Vector2(c.x, c.y) + new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)) * 0.01f * size;
-                int n = rng.Next(80, 110);
-                float step = 0.0075f * size, y = baseY + 0.004f * size;
-                for (int k = 0; k < n; k++)
+                float s = 0f;
+                for (int i = 0; i + 1 < path.Count; i++)
                 {
-                    pts.Add(new Vector3(head.x, y, head.y));
-                    a += turn + Range(rng, -0.35f, 0.35f);
-                    head += new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * step;
-                    var back = new Vector2(c.x, c.y) - head; // kept on its heap
-                    if (back.magnitude > 0.03f * size) head += back * 0.25f;
-                    y = Mathf.Max(y + 0.00028f * size, H(head.x, head.y) + 0.004f * size);
+                    marks.Add(new Mark { K = k, A = path[i], B = path[i + 1], W = w, D = d, S0 = s, Reach = w * 1.3f });
+                    s += (path[i + 1] - path[i]).magnitude;
                 }
-                BankTube(b, pts, t => Mathf.Lerp(0.0075f, 0.0055f, t) * size, 7, BankCast);
             }
+
+            public void Build()
+            {
+                grid = new List<int>[G, G];
+                for (int i = 0; i < marks.Count; i++)
+                {
+                    var m = marks[i];
+                    bool seg = IsSegment(m.K);
+                    var lo = Vector2.Min(m.A, seg ? m.B : m.A) - Vector2.one * m.Reach;
+                    var hi = Vector2.Max(m.A, seg ? m.B : m.A) + Vector2.one * m.Reach;
+                    int x0 = Cell(lo.x), x1 = Cell(hi.x), z0 = Cell(lo.y), z1 = Cell(hi.y);
+                    for (int x = x0; x <= x1; x++)
+                        for (int z = z0; z <= z1; z++)
+                            (grid[x, z] ??= new List<int>()).Add(i);
+                }
+            }
+
+            static bool IsSegment(Kind k) => k >= Kind.Groove && k <= Kind.Crack;
+            static int Cell(float v) => Mathf.Clamp(Mathf.FloorToInt((v + Span) / (2f * Span) * G), 0, G - 1);
+
+            public float Eval(Vector2 q, out float dark, out float pale, out float fill)
+            {
+                dark = pale = fill = 0f;
+                var list = grid?[Cell(q.x), Cell(q.y)];
+                if (list == null) return 0f;
+                float h = 0f, trench = 0f; // segments of one trail overlap at their joints: their depths don't add (the deepest counts)
+                foreach (int i in list)
+                {
+                    var m = marks[i];
+                    if (IsSegment(m.K))
+                    {
+                        var ab = m.B - m.A;
+                        float t = Mathf.Clamp01(Vector2.Dot(q - m.A, ab) / Mathf.Max(ab.sqrMagnitude, 1e-8f));
+                        float d = (q - m.A - ab * t).magnitude;
+                        if (d > m.Reach) continue;
+                        float s = m.S0 + t * ab.magnitude, x = d / m.W, v = 0f;
+                        switch (m.K)
+                        {
+                            case Kind.Groove: v = -m.D * BankBump(x / 0.45f) + 0.6f * m.D * BankBump(Mathf.Abs(x - 0.65f) / 0.3f); fill = Mathf.Max(fill, 0.3f * BankBump(x / 0.45f)); break;
+                            case Kind.Ridge: v = m.D * BankBump(x); fill = Mathf.Max(fill, 0.55f * BankBump(x)); break;
+                            case Kind.Crack: v = -m.D * BankBump(x); dark = Mathf.Max(dark, 0.5f * BankBump(x)); break;
+                            case Kind.Furrow: v = -m.D * BankBump(x / 0.75f) + 0.8f * m.D * BankBump(Mathf.Abs(x - 1f) / 0.3f); break;
+                            case Kind.Cruziana: // two lobes either side of a low middle line, scratched in V's
+                            {
+                                v = -m.D * BankBump(Mathf.Abs(x - 0.42f) / 0.42f) + 0.35f * m.D * BankBump(Mathf.Abs(x - 0.95f) / 0.2f);
+                                float k = Mathf.Repeat(s / (m.W * 0.5f) + x * 0.9f, 1f);
+                                if (x < 0.85f && k < 0.3f) dark = Mathf.Max(dark, 0.35f);
+                                break;
+                            }
+                            case Kind.Scolicia: // a broad, flat-floored band between raised margins, packed with back-filled crescents
+                            {
+                                v = -0.5f * m.D * BankBump(x / 0.8f) + 0.8f * m.D * BankBump(Mathf.Abs(x - 0.9f) / 0.22f);
+                                float k = Mathf.Repeat(s / (m.W * 0.3f) - x * x * 0.7f, 1f);
+                                if (x < 0.78f) { fill = Mathf.Max(fill, k < 0.45f ? 0.45f : 0.1f); if (k > 0.6f && k < 0.8f) pale = Mathf.Max(pale, 0.4f); }
+                                break;
+                            }
+                            case Kind.Nereites: // a middle furrow, its lobed margins pressed out by the paddles
+                            {
+                                float we = 0.6f + 0.4f * Mathf.Abs(Mathf.Sin(s / m.W * 2.4f));
+                                x /= we;
+                                v = -m.D * BankBump(x / 0.3f) + 0.7f * m.D * BankBump(Mathf.Abs(x - 0.62f) / 0.33f);
+                                fill = Mathf.Max(fill, 0.55f * BankBump(x / 0.45f));
+                                break;
+                            }
+                        }
+                        if (v < 0f) trench = Mathf.Min(trench, v); else h += v;
+                        continue;
+                    }
+                    var o = q - m.A;
+                    float dist = o.magnitude;
+                    if (dist > m.Reach) continue;
+                    switch (m.K)
+                    {
+                        case Kind.Hole: // a little rim round the hole
+                            h += m.D * 0.5f * BankBump(dist / (m.W * 3f)) - m.D * BankBump(dist / (m.W * 1.1f));
+                            if (dist < m.W) dark = 1f;
+                            break;
+                        case Kind.Funnel:
+                            h -= m.D * BankBump(dist / m.W);
+                            if (dist < m.W * 0.18f) dark = 1f;
+                            break;
+                        case Kind.Mound: // the cone and its crater, of fresh, paler sand from below
+                            h += m.D * BankBump(dist / m.W) - 0.7f * m.D * BankBump(dist / (m.W * 0.23f));
+                            pale = Mathf.Max(pale, BankBump(dist / m.W));
+                            if (dist < m.W * 0.075f) dark = 1f;
+                            break;
+                        case Kind.Plug: // a low dome of fresh mud, a crack round its edge
+                            h += m.D * BankBump(dist / m.W);
+                            pale = Mathf.Max(pale, 0.5f * BankBump(dist / m.W));
+                            if (Mathf.Abs(dist / m.W - 0.8f) < 0.08f) dark = Mathf.Max(dark, 0.6f);
+                            break;
+                        default:
+                        {
+                            float len = m.B.magnitude;
+                            var dir = m.B / Mathf.Max(len, 1e-6f);
+                            float u = Vector2.Dot(o, dir), w = Vector2.Dot(o, new Vector2(-dir.y, dir.x));
+                            if (m.K == Kind.Rusophycus) // two coffee-bean lobes, scratched across by the legs
+                            {
+                                float lobe = BankBump(Mathf.Sqrt(Mathf.Pow(u / len, 2f) + Mathf.Pow((Mathf.Abs(w) - 0.45f * m.W) / (0.55f * m.W), 2f)));
+                                h -= m.D * lobe;
+                                if (lobe > 0.15f && Mathf.Repeat(Mathf.Abs(w) / m.W * 4f + u / len * 1.5f, 1f) < 0.3f) dark = Mathf.Max(dark, 0.3f);
+                            }
+                            else if (m.K == Kind.Crescent) // the head shield's rim pressed in: a horseshoe
+                            {
+                                float rr = dist / len, mask = Mathf.Clamp01((Vector2.Dot(o / Mathf.Max(dist, 1e-6f), dir) + 0.35f) / 0.4f);
+                                h -= m.D * BankBump(Mathf.Abs(rr - 0.78f) / 0.2f) * mask;
+                                h -= 0.3f * m.D * BankBump(rr) * mask;
+                            }
+                            else // an almond pit
+                            {
+                                float e = Mathf.Sqrt(Mathf.Pow(u / len, 2f) + Mathf.Pow(w / m.W, 2f));
+                                h -= m.D * BankBump(e);
+                                dark = Mathf.Max(dark, 0.2f * BankBump(e));
+                            }
+                            break;
+                        }
+                    }
+                }
+                return h + trench;
+            }
+        }
+
+        // Mud cracks: 0 on the cracks between the cells (jittered-grid Voronoi, the gap between the
+        // nearest two seeds), rising inside the plates
+        static float BankCracks(float x, float z, int seed)
+        {
+            int ix = Mathf.FloorToInt(x), iz = Mathf.FloorToInt(z);
+            float f1 = 9f, f2 = 9f;
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    int cx = ix + dx, cz = iz + dz;
+                    float px = cx + 0.15f + 0.7f * BankLattice(cx, cz, seed), pz = cz + 0.15f + 0.7f * BankLattice(cx, cz, seed + 1);
+                    float d = Mathf.Sqrt((px - x) * (px - x) + (pz - z) * (pz - z));
+                    if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;
+                }
+            return f2 - f1;
+        }
+
+        // A lugworm's cast: a string of cleaned sand squeezed out in loose, tangled loops piling up on
+        // a little heap at `c`
+        static void BankLugwormCast(Builder b, System.Random rng, Vector2 c, float size, Func<float, float, float> H)
+        {
+            float baseY = H(c.x, c.y);
+            var pts = new List<Vector3>();
+            float a = Range(rng, 0f, Mathf.PI * 2f), turn = (rng.NextDouble() < 0.5 ? 1f : -1f) * Range(rng, 0.35f, 0.55f);
+            var head = c + new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)) * 0.01f * size;
+            int n = rng.Next(80, 110);
+            float step = 0.0075f * size, y = baseY + 0.004f * size;
+            for (int k = 0; k < n; k++)
+            {
+                pts.Add(new Vector3(head.x, y, head.y));
+                a += turn + Range(rng, -0.35f, 0.35f);
+                head += new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * step;
+                var back = c - head; // kept on its heap
+                if (back.magnitude > 0.03f * size) head += back * 0.25f;
+                y = Mathf.Max(y + 0.00028f * size, H(head.x, head.y) + 0.004f * size);
+            }
+            BankTube(b, pts, t => Mathf.Lerp(0.0075f, 0.0055f, t) * size, 7, BankCast);
         }
 
         // ---------- Primitives ----------

@@ -752,8 +752,9 @@ namespace NaturalHistory.World
             return Mathf.Abs(c.r / sum - crownColor.r / k) + Mathf.Abs(c.g / sum - crownColor.g / k) + Mathf.Abs(c.b / sum - crownColor.b / k) < 0.12f;
         }
 
-        // Tiny faceted body (8 triangles): cheap enough to scatter hundreds of flowers and fruit.
-        // `radii` along (side, axis, side) with the axis turned to `up`.
+        // Tiny body (8 triangles): cheap enough to scatter hundreds of flowers and fruit. Shaded
+        // smooth (each corner's normal points out from the middle), so it reads as a little round
+        // bud or berry rather than a cut gem. `radii` along (side, axis, side) with the axis turned to `up`.
         static void AddGem(Builder b, Vector3 center, Vector3 radii, Color color, Vector3 up)
         {
             var rot = Quaternion.FromToRotation(Vector3.up, up.sqrMagnitude > 1e-6f ? up.normalized : Vector3.up);
@@ -763,11 +764,13 @@ namespace NaturalHistory.World
             var nz = center - rot * new Vector3(0f, 0f, radii.z);
             var py = center + rot * new Vector3(0f, radii.y, 0f);
             var ny = center - rot * new Vector3(0f, radii.y, 0f);
-            var lit = color * 1.08f; var dark = color * 0.82f; // facets catch the light
-            b.AddTri(px, pz, py, lit, center);  b.AddTri(pz, nx, py, lit, center);
-            b.AddTri(nx, nz, py, lit, center);  b.AddTri(nz, px, py, lit, center);
-            b.AddTri(px, pz, ny, dark, center); b.AddTri(pz, nx, ny, dark, center);
-            b.AddTri(nx, nz, ny, dark, center); b.AddTri(nz, px, ny, dark, center);
+            Vector3 N(Vector3 p) => (p - center).normalized;
+            var lit = color * 1.06f; var mid = color * 0.95f; var dark = color * 0.84f; // lit above, shaded below
+            void Tri(Vector3 a, Vector3 c, Vector3 e, Color ce) => b.AddSmoothTri(a, c, e, N(a), N(c), N(e), mid, mid, ce, center);
+            Tri(px, pz, py, lit);  Tri(pz, nx, py, lit);
+            Tri(nx, nz, py, lit);  Tri(nz, px, py, lit);
+            Tri(px, pz, ny, dark); Tri(pz, nx, ny, dark);
+            Tri(nx, nz, ny, dark); Tri(nz, px, ny, dark);
         }
     }
 }

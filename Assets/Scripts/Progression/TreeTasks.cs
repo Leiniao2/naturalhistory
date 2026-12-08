@@ -147,9 +147,44 @@ namespace NaturalHistory.Progression
             return f != null ? (f, true) : (progression.Ethology.Get(id), false);
         }
 
-        // What a task with `what` is shown as: "grass or sedges", "a syrinx or larynx"...
+        // Broad kinds of plants: a task that lists two or more groups of one counts the whole kind
+        // and names it as one (What, Names), so the gizzard's is "early land plants or algae", not
+        // fourteen groups. Groups in none (flowering plants, grass, palms, fungi) stay as listed.
+        private static readonly (string name, string[] groups)[] PlantKinds =
+        {
+            ("algae", new[] { "Green alga", "Red alga", "Brown alga", "Alga", "Charophyte", "Calcimicrobe", "Cyanobacteria", "Cyanobacterium",
+                              "Calcareous alga", "Dasyclad", "Haptophyte alga", "Prasinophyte", "Sulphur bacteria", "Receptaculitid" }),
+            ("early land plants", new[] { "Early land plant", "Early vascular plant", "Rhyniophyte", "Rhyniophytoid", "Zosterophyll", "Moss",
+                              "Liverwort", "Hornwort", "Trimerophyte", "Nematophyte", "Gametophyte", "Horneophyte", "Polysporangiophyte",
+                              "Barinophyte", "Euphyllophyte", "Soil crust" }),
+            ("ferns and spore trees", new[] { "Lycopsid", "Horsetail", "Fern", "Tree fern", "Fern-like plant", "Cladoxylopsid",
+                              "Iridopteridale", "Noeggerathiale", "Progymnosperm" }),
+            ("early seed plants", new[] { "Seed fern", "Cordaitale", "Gigantopterid", "Seed-plant precursor", "Seed plant", "Pentoxylale" }),
+            ("conifers and cycads", new[] { "Conifer", "Cycad", "Bennettitale", "Ginkgophyte", "Gnetophyte", "Gymnosperm", "Czekanowskiale", "Cycadophyte" }),
+        };
+
+        // The groups a task counts: its own, widened to the whole of each broad kind it names two of
+        private static readonly Dictionary<TreeTask, List<string>> widened = new();
+        private static List<string> What(TreeTask t)
+        {
+            if (t?.what == null) return new List<string>();
+            if (t.kind != "plants") return t.what;
+            if (widened.TryGetValue(t, out var w)) return w;
+            w = new List<string>(t.what);
+            foreach (var (_, groups) in PlantKinds)
+                if (groups.Count(t.what.Contains) >= 2) w.AddRange(groups.Where(g => !w.Contains(g)));
+            return widened[t] = w;
+        }
+
+        // What a task with `what` is shown as: "grass or sedges", "a syrinx or larynx"...; a broad
+        // kind of plants it counts whole by its name
         private static string Names(string kind, List<string> what)
         {
+            if (kind == "plants")
+            {
+                var kinds = PlantKinds.Where(k => k.groups.All(what.Contains)).ToList();
+                what = what.Where(g => !kinds.Any(k => k.groups.Contains(g))).Concat(kinds.Select(k => k.name)).ToList();
+            }
             var names = what.Select(w => kind switch
             {
                 "item"  => ItemNode(w).node is TreeNodeDefinition n ? Loc.T(n.displayName) : w,
@@ -164,7 +199,7 @@ namespace NaturalHistory.Progression
         {
             ["River"] = "rivers", ["Coast"] = "the coast", ["Cave"] = "caves", ["Karst"] = "karst", ["Mountain"] = "mountains",
             ["Hill"] = "hills", ["IceSheet"] = "ice sheets", ["Desert"] = "deserts", ["SaltLake"] = "salt lakes",
-            ["Mesa"] = "mesas", ["Canyon"] = "canyons", ["Danxia"] = "danxia hills", ["WhiteCliffs"] = "white cliffs",
+            ["Mesa"] = "cliffs and canyons", ["Canyon"] = "cliffs and canyons", ["Danxia"] = "cliffs and canyons", ["WhiteCliffs"] = "cliffs and canyons",
             ["Volcano"] = "volcanoes", ["Geothermal"] = "hot springs", ["Vents"] = "hydrothermal vents",
             ["DeepSeabed"] = "the deep seabed", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
             ["FreshWater"] = "lakes", ["Oasis"] = "oases", ["BroadleafForest"] = "forests", ["ConiferForest"] = "forests", ["Jungle"] = "forests",
@@ -358,7 +393,7 @@ namespace NaturalHistory.Progression
                 foreach (var t in Watched())
                 {
                     bool found = t.kind == "plants"
-                        ? near.Any(c => c.Plants.Concat(c.UnderPlants).Any(p => p != null && t.what.Contains(p.group)))
+                        ? near.Any(c => c.Plants.Concat(c.UnderPlants).Any(p => p != null && What(t).Contains(p.group)))
                         : near.Any(c => t.what.Any(w => PlaceIs(c, w)));
                     if (found) Add(key, Key(t), 1);
                 }
@@ -379,7 +414,7 @@ namespace NaturalHistory.Progression
             var kind = node.task.kind;
             if (node.task.what != null && node.task.what.Count > 0)
             {
-                if (def == null || PossibleWith(kind, def, node.task.what))
+                if (def == null || PossibleWith(kind, def, What(node.task)))
                     return (kind, kind == "item" ? 1 : Discounted(node.task.count, def, player));
                 kind = Known(node.task.or) ? node.task.or : "defend";
             }
@@ -429,7 +464,7 @@ namespace NaturalHistory.Progression
         {
             var (kind, need) = TaskOf(node, def, player);
             if (kind == null) return "";
-            return Loc.F(Kinds[kind].goal, need, Names(kind, node.task.what)) + $" ({Mathf.Min(need, Progress(node, def, player, kind))}/{need})";
+            return Loc.F(Kinds[kind].goal, need, Names(kind, What(node.task))) + $" ({Mathf.Min(need, Progress(node, def, player, kind))}/{need})";
         }
 
         // "Tiles moved 5/12"
@@ -437,7 +472,7 @@ namespace NaturalHistory.Progression
         {
             var (kind, need) = TaskOf(node, def, player);
             if (kind == null) return "";
-            return $"{Loc.F(Kinds[kind].label, need, Names(kind, node.task.what))} {Mathf.Min(need, Progress(node, def, player, kind))}/{need}";
+            return $"{Loc.F(Kinds[kind].label, need, Names(kind, What(node.task)))} {Mathf.Min(need, Progress(node, def, player, kind))}/{need}";
         }
 
         // ---------- Acquiring ----------

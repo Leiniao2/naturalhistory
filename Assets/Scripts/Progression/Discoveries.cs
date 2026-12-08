@@ -301,7 +301,7 @@ namespace NaturalHistory.Progression
         private static Discovery CenterCard(Territory.HabitatCenter c) => new()
         {
             title = Loc.F("{0}'s habitat center", Loc.T(c.Owner.Name)),
-            text  = Loc.F("You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it destroys it.", c.Name, Loc.T(c.Owner.Name)),
+            text  = Loc.F("You have found {0}, a habitat center of {1}. It earns them EP every turn; an animal of yours walking onto it takes it over.", c.Name, Loc.T(c.Owner.Name)),
         };
 
         private static Discovery PlantCard(PlantDefinition p) => new()

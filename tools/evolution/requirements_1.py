@@ -152,7 +152,7 @@ REVIEWED = {
     "calymene_blumenbachii>phacops_latifrons": (["compound_eyes", "exoskeleton"], ["rolling_up"], [], []),
     "phacops_latifrons>walliserops_trifurcatus": (["spines", "compound_eyes"], ["threat_display"], [], []),
     "kampecaris_obanensis>devonobius_delta": (["tracheae", "terrestrial_legs", "venom_glands"], [], [], []),
-    "eurypterus_remipes>jaekelopterus_rhenaniae": (["book_gills", "giant_axons"], ["pursuit_hunting"], [], ["claw_duels"]),
+    "eurypterus_remipes>jaekelopterus_rhenaniae": (["book_gills", "giant_axons"], ["pursuit_hunting"], [], ["ritualised_fighting"]),
     "guiyu_oneiros>tungsenia_paradoxa": (["lobe_fins", "endochondral_bone"], ["ambush_hunting"], [], []),
     "tungsenia_paradoxa>palaeospondylus_gunni": (["paired_fins", "gill_arches"], ["hiding"], [], []),
     "tungsenia_paradoxa>palaeospondylus_australis": (["paired_fins"], ["hiding"], [], []),

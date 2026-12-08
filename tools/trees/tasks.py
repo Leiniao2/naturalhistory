@@ -218,7 +218,7 @@ TASKS = {
     # agonistic
     "retreat": "escape", "overgrowth_fights": "defend", "threat_display": "action",
     "territoriality": "rival", "siblicide": "reproduce", "food_stealing": "attack",
-    "submission": "defend", "ritualised_fighting": "rival", "claw_duels": "rival",
+    "submission": "defend", "ritualised_fighting": "rival",
     "rival_assessment": "rival", "dear_enemy": "rival", "border_patrols": "kill",
     "winner_effect": "kill", "male_combat": "rival", "harems": "groups", "head_butting": "rival",
     "antler_tournaments": "rival", "rutting_season": "reproduce", "infanticide": "kill",

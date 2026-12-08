@@ -6,7 +6,9 @@ namespace NaturalHistory.World
 {
     // The models of bioworks (Bioworks), flat-shaded and vertex-coloured like the other map props,
     // built round the tile's centre, `size` the tile's radius (centre to corner). Each is bigger and
-    // denser than the tile's own plants and reefs, so a work stands out as something built.
+    // denser than the tile's own plants and reefs, so a work stands out as something built: every
+    // model is made wider (Wide) and above all taller (Tall) than drawn, as far as the tile allows,
+    // and each builder's looks its own (BioworkLook: its forms, colours and size).
     public static partial class MapFeatureMeshes
     {
         static readonly Color TubeWhite   = new(0.88f, 0.86f, 0.78f);
@@ -40,32 +42,34 @@ namespace NaturalHistory.World
         // ground: the tile's ground height at a point (HexGrid.GroundAt), which the model is laid
         // over, so it sits on the tile's own surface (its slope to the rim) with no ground of its own
         public static Mesh CreateBiowork(string id, System.Random rng, float size, GeologicalAge age, bool sea,
-                                         System.Func<Vector2, float> ground = null)
+                                         System.Func<Vector2, float> ground = null, BioworkLook look = null)
         {
+            look ??= BioworkLook.None;
             var b = new Builder();
             switch (id)
             {
-                case "tube_reef":      FineTubeReef(b, rng, size); break;
-                case "sponge_reef":    FineSpongeReef(b, rng, size); break;
-                case "coral_reef":     FineCoralReef(b, rng, size, age); break;
-                case "crinoid_garden": FineCrinoidGarden(b, rng, size); break;
-                case "shell_bank":     FineShellBank(b, rng, size); break;
-                case "termite_mound":  FineTermiteMound(b, rng, size); break;
-                case "ant_nest":       FineAntNest(b, rng, size); break;
-                case "beehive":        FineBeehive(b, rng, size, age); break;
-                case "beaver_pond":    FineBeaverPond(b, rng, size, sea); break;
-                case "burrow_warren":  FineBurrowWarren(b, rng, size); break;
-                case "nesting_ground": FineNestingGround(b, rng, size); break;
-                case "bioturbated_seabed": FineBioturbatedSeabed(b, rng, size); break;
-                case "foram_bank":     FineForamBank(b, rng, size); break;
-                case "brachiopod_bank": FineBrachiopodBank(b, rng, size); break;
-                case "spider_web":     FineSpiderWeb(b, rng, size); break;
-                case "gator_hole":     FineGatorHole(b, rng, size, sea); break;
-                case "bat_roost":      FineBatRoost(b, rng, size); break;
-                case "wallow":         FineWallow(b, rng, size, sea); break;
-                case "glowworm_grotto": FineGlowwormGrotto(b, rng, size); break;
+                case "tube_reef":      FineTubeReef(b, rng, size, look); break;
+                case "sponge_reef":    FineSpongeReef(b, rng, size, look); break;
+                case "coral_reef":     FineCoralReef(b, rng, size, age, look); break;
+                case "crinoid_garden": FineCrinoidGarden(b, rng, size, look); break;
+                case "shell_bank":     FineShellBank(b, rng, size, look); break;
+                case "termite_mound":  FineTermiteMound(b, rng, size, look); break;
+                case "ant_nest":       FineAntNest(b, rng, size, look); break;
+                case "beehive":        FineBeehive(b, rng, size, age, look); break;
+                case "beaver_pond":    FineBeaverPond(b, rng, size, sea, look); break;
+                case "burrow_warren":  FineBurrowWarren(b, rng, size, look); break;
+                case "nesting_ground": FineNestingGround(b, rng, size, look); break;
+                case "bioturbated_seabed": FineBioturbatedSeabed(b, rng, size, look); break;
+                case "foram_bank":     FineForamBank(b, rng, size, look); break;
+                case "brachiopod_bank": FineBrachiopodBank(b, rng, size, look); break;
+                case "spider_web":     FineSpiderWeb(b, rng, size, look); break;
+                case "gator_hole":     FineGatorHole(b, rng, size, sea, look); break;
+                case "bat_roost":      FineBatRoost(b, rng, size, look); break;
+                case "wallow":         FineWallow(b, rng, size, sea, look); break;
+                case "glowworm_grotto": FineGlowwormGrotto(b, rng, size, look); break;
                 default: return null;
             }
+            Enlarge(b, size, look.Scale);
             if (ground != null)
                 for (int i = 0; i < b.VertexCount; i++)
                 {
@@ -74,6 +78,141 @@ namespace NaturalHistory.World
                 }
             return b.ToMesh("Biowork_" + id);
         }
+
+        const float Wide = 1.12f, Tall = 1.6f; // how much bigger than drawn every work is, across and up
+        const float MaxReach = 0.86f;          // of the tile's radius: no wider than its inner circle
+
+        // Wider by Wide and the builder's scale (no farther out than MaxReach, unless drawn so), taller by Tall
+        static void Enlarge(Builder b, float size, float scale)
+        {
+            float reach = 1e-4f;
+            for (int i = 0; i < b.VertexCount; i++) { var v = b.Vertex(i); reach = Mathf.Max(reach, new Vector2(v.x, v.z).magnitude); }
+            float w = Mathf.Max(1f, Mathf.Min(Wide * scale, MaxReach * size / reach));
+            float h = Tall * Mathf.Sqrt(scale);
+            for (int i = 0; i < b.VertexCount; i++)
+            {
+                var v = b.Vertex(i); var n = b.Normal(i);
+                b.SetVertex(i, new Vector3(v.x * w, v.y * h, v.z * w), new Vector3(n.x / w, n.y / h, n.z / w).normalized);
+            }
+        }
+
+        // ---------- The builder itself ----------
+
+        // A copy of the builder's own map model (species.json model, its lightest LOD) standing at
+        // `foot`, `height` tall (its largest extent if `byLongest`), turned `yaw` and leaning `tilt`
+        // (radians, toward `yaw`), its colours darkened or bleached by `shade` (1: as modelled). For
+        // the works made of their builders (reefs and banks: a coral's reef is mostly that coral).
+        // False if the builder has no readable model, so the caller can draw its own.
+        static bool AddBuilderModel(Builder b, BioworkLook look, Vector3 foot, float height, float yaw,
+                                           float tilt = 0f, float shade = 1f, bool byLongest = false)
+        {
+            var m = BuilderMesh(look);
+            if (m == null || height <= 0f) return false;
+            var bounds = m.bounds;
+            float extent = byLongest ? Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z)) : bounds.size.y;
+            if (extent <= 1e-5f) return false;
+            float k = height / extent;
+            var rot = Quaternion.AngleAxis(yaw * Mathf.Rad2Deg, Vector3.up) * Quaternion.AngleAxis(tilt * Mathf.Rad2Deg, Vector3.right);
+            var pivot = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            var verts = m.vertices; var normals = m.normals; var colors = m.colors;
+            int first = b.VertexCount;
+            for (int i = 0; i < verts.Length; i++)
+            {
+                var c = colors.Length == verts.Length ? colors[i] : Color.white;
+                c = new Color(c.r * shade, c.g * shade, c.b * shade, 1f); // alpha is a flag to the map shader: none here
+                b.AddVertex(foot + rot * ((verts[i] - pivot) * k), normals.Length == verts.Length ? rot * normals[i] : Vector3.up, c);
+            }
+            for (int s = 0; s < m.subMeshCount; s++)
+            {
+                var tris = m.GetTriangles(s);
+                for (int t = 0; t + 2 < tris.Length; t += 3) b.AddRawTri(first + tris[t], first + tris[t + 1], first + tris[t + 2]);
+            }
+            return true;
+        }
+
+        // The builder's model mesh, the lightest of its levels of detail (Model_LOD2, _LOD1, the model),
+        // without the round plinth of ground the species models stand on (Plinthless)
+        static readonly Dictionary<string, Mesh> builderMeshes = new();
+        static Mesh BuilderMesh(BioworkLook look)
+        {
+            var path = look?.Builder?.model;
+            if (string.IsNullOrEmpty(path)) return null;
+            if (builderMeshes.TryGetValue(path, out var mesh)) return mesh;
+            foreach (var p in new[] { path + "_LOD2", path + "_LOD1", path })
+            {
+                var model = Resources.Load<GameObject>(p);
+                var filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
+                if (filter != null && filter.sharedMesh != null && filter.sharedMesh.isReadable) { mesh = Plinthless(filter.sharedMesh); break; }
+            }
+            builderMeshes[path] = mesh;
+            return mesh;
+        }
+
+        // The mesh without its plinth: a loose part low in the model, nearly as wide as all of it and
+        // flat, holding less than half its vertices (the mesh itself if it has none)
+        static Mesh Plinthless(Mesh m)
+        {
+            var verts = m.vertices;
+            var tris = new List<int>();
+            for (int s = 0; s < m.subMeshCount; s++) tris.AddRange(m.GetTriangles(s));
+            // loose parts: vertices joined by triangles or sharing a position
+            var weld = new Dictionary<Vector3Int, int>();
+            var part = new int[verts.Length];
+            for (int i = 0; i < verts.Length; i++)
+            {
+                var key = Vector3Int.RoundToInt(verts[i] * 2000f);
+                if (!weld.TryGetValue(key, out int w)) weld[key] = w = weld.Count;
+                part[i] = w;
+            }
+            var parent = new int[weld.Count];
+            for (int i = 0; i < parent.Length; i++) parent[i] = i;
+            int Root(int x) { while (parent[x] != x) x = parent[x] = parent[parent[x]]; return x; }
+            for (int t = 0; t + 2 < tris.Count; t += 3)
+            {
+                int a = Root(part[tris[t]]);
+                parent[Root(part[tris[t + 1]])] = a;
+                parent[Root(part[tris[t + 2]])] = a;
+            }
+            var all = m.bounds;
+            float wide = Mathf.Max(all.size.x, all.size.z);
+            var boxes = new Dictionary<int, Bounds>();
+            var counts = new Dictionary<int, int>();
+            for (int i = 0; i < verts.Length; i++)
+            {
+                int r = Root(part[i]);
+                if (boxes.TryGetValue(r, out var bb)) { bb.Encapsulate(verts[i]); boxes[r] = bb; counts[r]++; }
+                else { boxes[r] = new Bounds(verts[i], Vector3.zero); counts[r] = 1; }
+            }
+            var plinth = new HashSet<int>();
+            foreach (var (r, bb) in boxes)
+                if (bb.min.y <= all.min.y + 0.3f * all.size.y + 1e-4f && Mathf.Max(bb.size.x, bb.size.z) > 0.85f * wide &&
+                    bb.size.y < 0.25f * Mathf.Max(bb.size.x, bb.size.z) && counts[r] < verts.Length / 2)
+                    plinth.Add(r);
+            if (plinth.Count == 0) return m;
+            var normals = m.normals; var colors = m.colors;
+            var map = new int[verts.Length];
+            var bv = new List<Vector3>(); var bn = new List<Vector3>(); var bc = new List<Color>();
+            for (int i = 0; i < verts.Length; i++)
+            {
+                if (plinth.Contains(Root(part[i]))) { map[i] = -1; continue; }
+                map[i] = bv.Count;
+                bv.Add(verts[i]);
+                bn.Add(normals.Length == verts.Length ? normals[i] : Vector3.up);
+                bc.Add(colors.Length == verts.Length ? colors[i] : Color.white);
+            }
+            var bt = new List<int>();
+            for (int t = 0; t + 2 < tris.Count; t += 3)
+                if (map[tris[t]] >= 0 && map[tris[t + 1]] >= 0 && map[tris[t + 2]] >= 0) { bt.Add(map[tris[t]]); bt.Add(map[tris[t + 1]]); bt.Add(map[tris[t + 2]]); }
+            if (bt.Count == 0) return m;
+            var body = new Mesh { name = m.name + " (no plinth)", hideFlags = HideFlags.DontSave };
+            if (bv.Count > 65535) body.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+            body.SetVertices(bv); body.SetNormals(bn); body.SetColors(bc); body.SetTriangles(bt, 0);
+            body.RecalculateBounds();
+            return body;
+        }
+
+        // The builder model's vertex count (0: none), to budget how many copies a work can take
+        public static int BuilderModelVertices(BioworkLook look) => BuilderMesh(look)?.vertexCount ?? 0;
 
         // Where a work stands on its tile, from its model: the ground its triangles cover (seen from
         // above, on a grid of FootprintCells across the tile), widened by `margin`. The tile's plants
