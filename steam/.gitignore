@@ -3,3 +3,6 @@
 *.mov
 *.webm
 *.mkv
+
+# The root .gitignore ignores every Library/ folder (Unity); keep the Steam library art
+!library/
