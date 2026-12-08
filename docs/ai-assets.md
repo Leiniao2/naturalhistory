@@ -13,5 +13,7 @@ Steam 上架时的 AI 内容披露要用到这份记录。新增一类 AI 生成
 | 海床覆盖贴图 | `Assets/Resources/TerrainSurfaces/` | Google Flow（以 Under* 基础贴图为输入） | — | `tools/terrain/seabed_covers.py` | 预先生成 |
 | 物种 3D 模型（约 1,065 个） | `Assets/Resources/Models/Species/` | AI 编程助手编写的 Blender Python 脚本，程序化生成 | `tools/blender/*.py` | 无，脚本直接导出 FBX | 预先生成（AI 辅助制作） |
 | 时代背景音乐（目前 27 首：埃迪卡拉纪–侏罗纪，每纪 3 首） | `Assets/Resources/Music/`（OGG；WAV 原件在本地 `audio-src/suno/`，不入库） | Suno v6（Pro 会员，可商用） | `docs/music-suno.md`（提示词 + Suno 歌曲 ID：`audio-src/suno/manifest.tsv`） | — | 预先生成 |
+| 片头动画视频（约 2:45） | 成片不进 git（片段在本地 `~/Downloads/NaturalHistory_intro_clips/`） | Google Flow（Nano Banana 定调图 + Omni 1.2 Flash 视频） | `tools/intro/prompts.md` | `tools/intro/make_intro.swift` 拼接、混音、加字幕和 logo | 预先生成 |
+| 片头旁白（英语，9 句） | `steam/trailer/voiceover/`（整段原件 `vo_gemini_Algenib_full.wav`，逐句 `final/V1–V9.wav`） | Google Cloud Text-to-Speech，Gemini TTS（gemini-2.5-pro-tts），预置音色 Algenib，没有克隆任何真人声音 | `docs/intro-cinematic.md` 第 3 节的台词 + 风格说明 | 按语音识别给出的词时间点切成 9 句 | 预先生成 |
 
 **不是 AI 素材，不要披露：** 主菜单和加载画面上的画作（`Assets/Resources/UI/MainMenu/`）是 Charles R. Knight 的公有领域作品，来自 Wikimedia Commons，来源见同目录的 `CREDITS.txt`。如果用 Google Flow 让这些画动起来，生成出来的视频要在上表另加一行。

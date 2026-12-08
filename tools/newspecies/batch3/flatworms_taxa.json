@@ -1,0 +1,152 @@
+{
+ "taxa": [
+  {
+   "name": "Rhabditophora",
+   "parent": "Platyhelminthes",
+   "rank": "class"
+  },
+  {
+   "name": "Macrostomorpha",
+   "parent": "Rhabditophora",
+   "rank": "subclass"
+  },
+  {
+   "name": "Macrostomida",
+   "parent": "Macrostomorpha",
+   "rank": "order"
+  },
+  {
+   "name": "Macrostomidae",
+   "parent": "Macrostomida",
+   "rank": "family"
+  },
+  {
+   "name": "Polycladida",
+   "parent": "Rhabditophora",
+   "rank": "order"
+  },
+  {
+   "name": "Cotylea",
+   "parent": "Polycladida",
+   "rank": "suborder"
+  },
+  {
+   "name": "Pseudocerotidae",
+   "parent": "Cotylea",
+   "rank": "family"
+  },
+  {
+   "name": "Tricladida",
+   "parent": "Rhabditophora",
+   "rank": "order"
+  },
+  {
+   "name": "Continenticola",
+   "parent": "Tricladida",
+   "rank": "suborder"
+  },
+  {
+   "name": "Dugesiidae",
+   "parent": "Continenticola",
+   "rank": "family"
+  },
+  {
+   "name": "Geoplanidae",
+   "parent": "Continenticola",
+   "rank": "family"
+  },
+  {
+   "name": "Trematoda",
+   "parent": "Platyhelminthes",
+   "rank": "class"
+  },
+  {
+   "name": "Digenea",
+   "parent": "Trematoda",
+   "rank": "subclass"
+  },
+  {
+   "name": "Plagiorchiida",
+   "parent": "Digenea",
+   "rank": "order"
+  },
+  {
+   "name": "Fasciolidae",
+   "parent": "Plagiorchiida",
+   "rank": "family"
+  },
+  {
+   "name": "Diplostomida",
+   "parent": "Digenea",
+   "rank": "order"
+  },
+  {
+   "name": "Schistosomatidae",
+   "parent": "Diplostomida",
+   "rank": "family"
+  },
+  {
+   "name": "Leucochloridiidae",
+   "parent": "Diplostomida",
+   "rank": "family"
+  },
+  {
+   "name": "Monogenea",
+   "parent": "Platyhelminthes",
+   "rank": "class"
+  },
+  {
+   "name": "Monopisthocotylea",
+   "parent": "Monogenea",
+   "rank": "subclass"
+  },
+  {
+   "name": "Gyrodactylidea",
+   "parent": "Monopisthocotylea",
+   "rank": "order"
+  },
+  {
+   "name": "Gyrodactylidae",
+   "parent": "Gyrodactylidea",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "macrostomum_lignano",
+   "taxon": "Macrostomidae"
+  },
+  {
+   "id": "pseudobiceros_hancockanus",
+   "taxon": "Pseudocerotidae"
+  },
+  {
+   "id": "schmidtea_mediterranea",
+   "taxon": "Dugesiidae"
+  },
+  {
+   "id": "bipalium_kewense",
+   "taxon": "Geoplanidae"
+  },
+  {
+   "id": "platydemus_manokwari",
+   "taxon": "Geoplanidae"
+  },
+  {
+   "id": "gyrodactylus_salaris",
+   "taxon": "Gyrodactylidae"
+  },
+  {
+   "id": "leucochloridium_paradoxum",
+   "taxon": "Leucochloridiidae"
+  },
+  {
+   "id": "fasciola_hepatica",
+   "taxon": "Fasciolidae"
+  },
+  {
+   "id": "schistosoma_mansoni",
+   "taxon": "Schistosomatidae"
+  }
+ ]
+}

@@ -6,3 +6,7 @@
 
 # The root .gitignore ignores every Library/ folder (Unity); keep the Steam library art
 !library/
+
+# Placeholder voiceover made with macOS say: timing only, never ship
+trailer/voiceover/draft/
+trailer/voiceover/compare/

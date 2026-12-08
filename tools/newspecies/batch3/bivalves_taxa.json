@@ -1,0 +1,167 @@
+{
+ "taxa": [
+  {
+   "name": "Protobranchia",
+   "parent": "Bivalvia",
+   "rank": "subclass"
+  },
+  {
+   "name": "Ctenodontidae",
+   "parent": "Protobranchia",
+   "rank": "family"
+  },
+  {
+   "name": "Praecardiidae",
+   "parent": "Praecardiida",
+   "rank": "family"
+  },
+  {
+   "name": "Palaeoheterodonta",
+   "parent": "Heteroconchia",
+   "rank": "superorder"
+  },
+  {
+   "name": "Unionida",
+   "parent": "Palaeoheterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Anthracosiidae",
+   "parent": "Unionida",
+   "rank": "family"
+  },
+  {
+   "name": "Margaritiferidae",
+   "parent": "Unionida",
+   "rank": "family"
+  },
+  {
+   "name": "Trigoniida",
+   "parent": "Palaeoheterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Trigoniidae",
+   "parent": "Trigoniida",
+   "rank": "family"
+  },
+  {
+   "name": "Halobiidae",
+   "parent": "Ostreida",
+   "rank": "family"
+  },
+  {
+   "name": "Ostreidae",
+   "parent": "Ostreida",
+   "rank": "family"
+  },
+  {
+   "name": "Inoceramidae",
+   "parent": "Myalinida",
+   "rank": "family"
+  },
+  {
+   "name": "Mytilida",
+   "parent": "Pteriomorphia",
+   "rank": "order"
+  },
+  {
+   "name": "Mytilidae",
+   "parent": "Mytilida",
+   "rank": "family"
+  },
+  {
+   "name": "Carditida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Carditidae",
+   "parent": "Carditida",
+   "rank": "family"
+  },
+  {
+   "name": "Venerida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Arcticidae",
+   "parent": "Venerida",
+   "rank": "family"
+  },
+  {
+   "name": "Myida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Dreissenidae",
+   "parent": "Myida",
+   "rank": "family"
+  },
+  {
+   "name": "Teredinidae",
+   "parent": "Myida",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "ctenodonta_nasuta",
+   "taxon": "Ctenodontidae"
+  },
+  {
+   "id": "panenka_canadensis",
+   "taxon": "Praecardiidae"
+  },
+  {
+   "id": "carbonicola_communis",
+   "taxon": "Anthracosiidae"
+  },
+  {
+   "id": "daonella_lommeli",
+   "taxon": "Halobiidae"
+  },
+  {
+   "id": "trigonia_costata",
+   "taxon": "Trigoniidae"
+  },
+  {
+   "id": "platyceramus_platinus",
+   "taxon": "Inoceramidae"
+  },
+  {
+   "id": "venericardia_planicosta",
+   "taxon": "Carditidae"
+  },
+  {
+   "id": "arctica_islandica",
+   "taxon": "Arcticidae"
+  },
+  {
+   "id": "mytilus_edulis",
+   "taxon": "Mytilidae"
+  },
+  {
+   "id": "magallana_gigas",
+   "taxon": "Ostreidae"
+  },
+  {
+   "id": "dreissena_polymorpha",
+   "taxon": "Dreissenidae"
+  },
+  {
+   "id": "teredo_navalis",
+   "taxon": "Teredinidae"
+  },
+  {
+   "id": "pecten_maximus",
+   "taxon": "Pectinidae"
+  },
+  {
+   "id": "margaritifera_margaritifera",
+   "taxon": "Margaritiferidae"
+  }
+ ]
+}

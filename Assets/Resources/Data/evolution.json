@@ -121,15 +121,6 @@
    "description": "Testate amoebae build shells around themselves, with an opening for their pseudopods."
   },
   {
-   "from": "malawimonas_jakobiformis",
-   "to": "euglena_gracilis",
-   "functions": [],
-   "behaviors": [],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Excavates: flagellates with a feeding groove, far from the animals and from the true amoebae."
-  },
-  {
    "from": "tribrachidium_heraldicum",
    "to": "dickinsonia_costata",
    "functions": [
@@ -1791,6 +1782,48 @@
    "description": "Graptolites were colonial hemichordates drifting in the plankton."
   },
   {
+   "from": "burgessochaeta_setigera",
+   "to": "canadia_spinosa",
+   "functions": [
+    "haemoglobin",
+    "closed_circulation"
+   ],
+   "behaviors": [
+    "tube_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "burgessochaeta_setigera",
+   "to": "kootenayscolex_barbarensis",
+   "functions": [
+    "haemoglobin",
+    "closed_circulation"
+   ],
+   "behaviors": [
+    "tube_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "ottoia_prolifica",
+   "to": "spinoloricus_cinziae",
+   "functions": [
+    "haemoglobin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "tube_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
    "from": "opabinia",
    "to": "anomalocaris",
    "functions": [
@@ -2005,6 +2038,24 @@
    "description": "Brachiopods and bryozoans filter with a crown of tentacles."
   },
   {
+   "from": "chancelloria_eros",
+   "to": "macrostomum_lignano",
+   "functions": [
+    "haemoglobin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "tube_building"
+   ],
+   "grantFunctions": [
+    "haemoglobin"
+   ],
+   "grantBehaviors": [
+    "tube_building"
+   ],
+   "description": "Protostomes form the mouth first in the embryo."
+  },
+  {
    "from": "wiwaxia_corrugata",
    "to": "plectronoceras_cambrense",
    "functions": [
@@ -2095,6 +2146,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Chelicerates have pincer-like mouthparts."
+  },
+  {
+   "from": "wiwaxia_corrugata",
+   "to": "aldanella_attleborensis",
+   "functions": [
+    "haemocyanin",
+    "radula"
+   ],
+   "behaviors": [
+    "settling"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Molluscs with a shell."
   },
   {
    "from": "sidneyia_inexpectans",
@@ -2752,18 +2817,18 @@
    "description": "Cephalopods swim with jet propulsion."
   },
   {
-   "from": "wiwaxia_corrugata",
+   "from": "aldanella_attleborensis",
    "to": "cyclonema_bilix",
    "functions": [
-    "radula",
-    "nephridia"
+    "haemocyanin",
+    "open_circulation"
    ],
    "behaviors": [
-    "foraging"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
-   "description": "Molluscs with a shell."
+   "description": "Snails and slugs."
   },
   {
    "from": "cameroceras",
@@ -2862,6 +2927,34 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Molluscs scrape food with a radula."
+  },
+  {
+   "from": "ambonychia_radiata",
+   "to": "ctenodonta_nasuta",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "macrostomum_lignano",
+   "to": "pseudobiceros_hancockanus",
+   "functions": [
+    "giant_axons",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
   },
   {
    "from": "trilobite",
@@ -4175,7 +4268,7 @@
    "to": "ceratiocaris_papilio",
    "functions": [
     "blood_clotting",
-    "haemocyanin"
+    "antennal_glands"
    ],
    "behaviors": [
     "submission"
@@ -4389,6 +4482,20 @@
    "description": "Free-living echinoderms such as sea stars crawl mouth-down on the sea floor."
   },
   {
+   "from": "palaeoscolex_piscatorum",
+   "to": "palaeonema_phyticum",
+   "functions": [
+    "haemoglobin",
+    "capillaries"
+   ],
+   "behaviors": [
+    "moulting_behaviour"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
    "from": "xiushanosteus_mirabilis",
    "to": "dunkleosteus_terrelli",
    "functions": [
@@ -4558,6 +4665,20 @@
    "description": "True arthropods, with a hard exoskeleton."
   },
   {
+   "from": "kenostrychus_clementsi",
+   "to": "websteroprion_armstrongi",
+   "functions": [
+    "haemoglobin",
+    "giant_axons"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
    "from": "climatius_reticulatus",
    "to": "cladoselache_fyleri",
    "functions": [
@@ -4596,6 +4717,48 @@
    ],
    "behaviors": [
     "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "cardiola_interrupta",
+   "to": "panenka_canadensis",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "platyceras_dumosum",
+   "to": "bellerophon_vasulites",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "platyceras_dumosum",
+   "to": "murchisonia_bilineata",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4837,6 +5000,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Myriapods were among the first animals on land."
+  },
+  {
+   "from": "pseudobiceros_hancockanus",
+   "to": "schmidtea_mediterranea",
+   "functions": [
+    "budding",
+    "capillaries"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
   },
   {
    "from": "eurypterus_remipes",
@@ -5158,6 +5335,20 @@
    "description": "Mites and ticks."
   },
   {
+   "from": "rhyniognatha_hirsti",
+   "to": "strudiella_devonica",
+   "functions": [
+    "blood_clotting",
+    "terrestrial_legs"
+   ],
+   "behaviors": [
+    "submission"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Insects."
+  },
+  {
    "from": "panderichthys_rhombolepis",
    "to": "tiktaalik_roseae",
    "functions": [
@@ -5351,6 +5542,24 @@
    "description": "Panarthropods walk on paired legs."
   },
   {
+   "from": "archimedes_wortheni",
+   "to": "lineus_longissimus",
+   "functions": [
+    "giant_axons",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [
+    "giant_axons"
+   ],
+   "grantBehaviors": [
+    "courtship"
+   ],
+   "description": "Molluscs, worms and brachiopods."
+  },
+  {
    "from": "mucrospirifer_mucronatus",
    "to": "gigantoproductus_giganteus",
    "functions": [
@@ -5377,6 +5586,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Echinoderms grow a skeleton of calcite plates and move on hydraulic tube feet."
+  },
+  {
+   "from": "websteroprion_armstrongi",
+   "to": "esconites_zelus",
+   "functions": [
+    "giant_axons",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
   },
   {
    "from": "cladoselache_fyleri",
@@ -5419,6 +5642,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Cartilaginous fish keep replacing their teeth all their lives."
+  },
+  {
+   "from": "platyceras_dumosum",
+   "to": "dendropupa_vetusta",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "mucus_cocoon"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
   },
   {
    "from": "devonobius_delta",
@@ -5552,7 +5789,7 @@
    "to": "latzelia_primordialis",
    "functions": [
     "jointed_limbs",
-    "compound_eyes"
+    "accessory_hearts"
    ],
    "behaviors": [
     "stridulation"
@@ -5588,6 +5825,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Ray-finned fish took over the waters of the world."
+  },
+  {
+   "from": "schmidtea_mediterranea",
+   "to": "bipalium_kewense",
+   "functions": [
+    "giant_axons",
+    "capillaries"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
   },
   {
    "from": "waeringoscorpio_hefteri",
@@ -5760,6 +6011,20 @@
    "description": "Coleoids hid the shell inside the body."
   },
   {
+   "from": "panenka_canadensis",
+   "to": "carbonicola_communis",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
    "from": "rhyniognatha_hirsti",
    "to": "mazothairos_enormis",
    "functions": [
@@ -5814,6 +6079,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Crabs, lobsters and prawns."
+  },
+  {
+   "from": "mazothairos_enormis",
+   "to": "lithomantis_carbonarius",
+   "functions": [
+    "insect_wings",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "mass_dispersal"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Winged insects: the first animals to fly."
   },
   {
    "from": "mazothairos_enormis",
@@ -6144,6 +6423,20 @@
    "description": "Temnospondyls were the most varied early amphibians."
   },
   {
+   "from": "archimylacris_acadica",
+   "to": "gromphadorhina_portentosa",
+   "functions": [
+    "exoskeleton",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "mass_dispersal"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Termites are social cockroaches."
+  },
+  {
    "from": "eogyrinus_attheyi",
    "to": "archaeothyris_florensis",
    "functions": [
@@ -6350,11 +6643,11 @@
    "description": "Cartilaginous fish keep replacing their teeth all their lives."
   },
   {
-   "from": "cardiola_interrupta",
+   "from": "panenka_canadensis",
    "to": "shikamaia_akasakaensis",
    "functions": [
     "haemocyanin",
-    "open_circulation"
+    "ganglia"
    ],
    "behaviors": [
     "reef_building"
@@ -6476,6 +6769,20 @@
    "description": "Sea scorpions."
   },
   {
+   "from": "bipalium_kewense",
+   "to": "gyrodactylus_salaris",
+   "functions": [
+    "budding",
+    "aestivation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
+  },
+  {
    "from": "rhyniognatha_hirsti",
    "to": "protereisma_permianum",
    "functions": [
@@ -6504,6 +6811,20 @@
    "description": "Winged insects: the first animals to fly."
   },
   {
+   "from": "dunbaria_fasciipennis",
+   "to": "eugereon_boeckingi",
+   "functions": [
+    "hindgut_fermentation",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Winged insects: the first animals to fly."
+  },
+  {
    "from": "meganeura_monyi",
    "to": "meganeuropsis_permiana",
    "functions": [
@@ -6516,6 +6837,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Dragonflies and griffinflies."
+  },
+  {
+   "from": "bojophlebia_prokopi",
+   "to": "palingenia_longicauda",
+   "functions": [
+    "insect_wings",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Winged insects: the first animals to fly."
   },
   {
    "from": "eogyrinus_attheyi",
@@ -6676,6 +7011,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Synapsids, with one opening behind the eye, are the line of mammals."
+  },
+  {
+   "from": "tshekardocoleus_magnus",
+   "to": "panorpa_communis",
+   "functions": [
+    "insect_wings",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flies and fleas."
   },
   {
    "from": "ianthasaurus_hardestiorum",
@@ -7230,15 +7579,6 @@
    "description": "Testate amoebae build shells around themselves, with an opening for their pseudopods."
   },
   {
-   "from": "telonema_subtile",
-   "to": "noctiluca_scintillans",
-   "functions": [],
-   "behaviors": [],
-   "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Ciliates, foraminifera, diatoms and their kin form a great branch of the eukaryotes, far from the animals."
-  },
-  {
    "from": "moorowipora_chamberensis",
    "to": "retiophyllia_frechi",
    "functions": [
@@ -7265,6 +7605,34 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Sea lilies filter the water with feathery arms on a stalk."
+  },
+  {
+   "from": "kenostrychus_clementsi",
+   "to": "spirobranchus_giganteus",
+   "functions": [
+    "capillaries",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "shikamaia_akasakaensis",
+   "to": "daonella_lommeli",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
   },
   {
    "from": "palaeoniscum_freieslebeni",
@@ -7379,6 +7747,20 @@
    "description": "Insects."
   },
   {
+   "from": "meganeuropsis_permiana",
+   "to": "triadophlebia_madygenica",
+   "functions": [
+    "insect_wings",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Dragonflies and griffinflies."
+  },
+  {
    "from": "eryops_megacephalus",
    "to": "mastodonsaurus_giganteus",
    "functions": [
@@ -7433,6 +7815,48 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Beetles."
+  },
+  {
+   "from": "triamyxa_coprolithica",
+   "to": "triassoxyela_foveolata",
+   "functions": [
+    "insect_wings",
+    "hindgut_fermentation"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Wasps, bees and ants."
+  },
+  {
+   "from": "dunbaria_fasciipennis",
+   "to": "schistocerca_gregaria",
+   "functions": [
+    "aestivation",
+    "hindgut_fermentation"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "dunbaria_fasciipennis",
+   "to": "magicicada_septendecim",
+   "functions": [
+    "hindgut_fermentation",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
   },
   {
    "from": "amphibamus_grandiceps",
@@ -8333,18 +8757,60 @@
    "description": "Free-living echinoderms such as sea stars crawl mouth-down on the sea floor."
   },
   {
-   "from": "shikamaia_akasakaensis",
+   "from": "esconites_zelus",
+   "to": "eunice_aphroditois",
+   "functions": [
+    "haemoglobin",
+    "capillaries"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "daonella_lommeli",
    "to": "gryphaea_arcuata",
    "functions": [
     "haemocyanin",
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Bivalves."
+  },
+  {
+   "from": "gryphaea_arcuata",
+   "to": "trigonia_costata",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "dendropupa_vetusta",
+   "to": "pleurotomaria_anglica",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
   },
   {
    "from": "xenacanthus_decheni",
@@ -8589,6 +9055,62 @@
    "description": "Spiders spin silk."
   },
   {
+   "from": "dunbaria_fasciipennis",
+   "to": "aclistophasma_echinulatum",
+   "functions": [
+    "hindgut_fermentation",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "dunbaria_fasciipennis",
+   "to": "archidermapteron_martynovi",
+   "functions": [
+    "uric_acid",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "aclistophasma_echinulatum",
+   "to": "phobaeticus_chani",
+   "functions": [
+    "hindgut_fermentation",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "meganeuropsis_permiana",
+   "to": "anax_imperator",
+   "functions": [
+    "insect_wings",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Dragonflies and griffinflies."
+  },
+  {
    "from": "triamyxa_coprolithica",
    "to": "kalligramma_haeckeli",
    "functions": [
@@ -8603,14 +9125,14 @@
    "description": "Lacewings."
   },
   {
-   "from": "kalligramma_haeckeli",
+   "from": "panorpa_communis",
    "to": "pseudopulex_jurassicus",
    "functions": [
     "jointed_limbs",
     "uric_acid"
    ],
    "behaviors": [
-    "eyespot_display"
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -8629,6 +9151,62 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Butterflies and moths."
+  },
+  {
+   "from": "triamyxa_coprolithica",
+   "to": "lucanus_cervus",
+   "functions": [
+    "insect_wings",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Beetles."
+  },
+  {
+   "from": "kalligramma_haeckeli",
+   "to": "corydalus_cornutus",
+   "functions": [
+    "compound_eyes",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Holometabolans go through complete metamorphosis."
+  },
+  {
+   "from": "panorpa_communis",
+   "to": "lichnomesopsyche_gloriae",
+   "functions": [
+    "insect_wings",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flies and fleas."
+  },
+  {
+   "from": "magicicada_septendecim",
+   "to": "scarabaeides_deperditus",
+   "functions": [
+    "toxic_skin",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
   },
   {
    "from": "amphibamus_grandiceps",
@@ -9457,6 +10035,62 @@
    "description": "Sea lilies filter the water with feathery arms on a stalk."
   },
   {
+   "from": "palaeoscolex_piscatorum",
+   "to": "spinochordodes_tellinii",
+   "functions": [
+    "aestivation",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
+   "from": "spirobranchus_giganteus",
+   "to": "riftia_pachyptila",
+   "functions": [
+    "capillaries",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "riftia_pachyptila",
+   "to": "osedax_rubiplumus",
+   "functions": [
+    "capillaries",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "pleurotomaria_anglica",
+   "to": "nerinea_syriaca",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
    "from": "dapedium_politum",
    "to": "enchodus_petrosus",
    "functions": [
@@ -9598,6 +10232,34 @@
    "description": "Rays flattened out to live on and above the sea floor."
   },
   {
+   "from": "gryphaea_arcuata",
+   "to": "platyceramus_platinus",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "gyrodactylus_salaris",
+   "to": "leucochloridium_paradoxum",
+   "functions": [
+    "budding",
+    "aestivation"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
+  },
+  {
    "from": "leptolepis_coryphaenoides",
    "to": "xiphactinus_audax",
    "functions": [
@@ -9614,7 +10276,7 @@
    "description": "Ichthyodectiforms were big predatory teleosts."
   },
   {
-   "from": "gryphaea_arcuata",
+   "from": "carbonicola_communis",
    "to": "hippurites_radiosus",
    "functions": [
     "haemocyanin",
@@ -9642,20 +10304,74 @@
    "description": "Crabs, lobsters and prawns."
   },
   {
-   "from": "kalligramma_haeckeli",
+   "from": "triassoxyela_foveolata",
    "to": "melittosphex_burmensis",
    "functions": [
-    "complete_metamorphosis",
-    "insect_wings"
+    "insect_wings",
+    "uric_acid"
    ],
    "behaviors": [
     "nectar_feeding_node"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [
-    "provisioned_cells"
-   ],
+   "grantBehaviors": [],
    "description": "Wasps, bees and ants."
+  },
+  {
+   "from": "gromphadorhina_portentosa",
+   "to": "manipulator_modificaputis",
+   "functions": [
+    "jointed_limbs",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Termites are social cockroaches."
+  },
+  {
+   "from": "archimylacris_acadica",
+   "to": "santanmantis_axelrodi",
+   "functions": [
+    "compound_eyes",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Cockroaches, termites and mantises."
+  },
+  {
+   "from": "lucanus_cervus",
+   "to": "scarabaeus_sacer",
+   "functions": [
+    "aestivation",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Beetles."
+  },
+  {
+   "from": "santanmantis_axelrodi",
+   "to": "hymenopus_coronatus",
+   "functions": [
+    "compound_eyes",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Cockroaches, termites and mantises."
   },
   {
    "from": "pseudopulex_jurassicus",
@@ -9686,6 +10402,34 @@
     "paper_nests"
    ],
    "description": "Stinging Hymenoptera: wasps, bees and ants."
+  },
+  {
+   "from": "haidomyrmex_cerberus",
+   "to": "vespa_mandarinia",
+   "functions": [
+    "toxic_skin",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "paper_nests"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Stinging Hymenoptera: wasps, bees and ants."
+  },
+  {
+   "from": "scarabaeides_deperditus",
+   "to": "lethocerus_indicus",
+   "functions": [
+    "insect_wings",
+    "toxic_skin"
+   ],
+   "behaviors": [
+    "nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
   },
   {
    "from": "prosalirus_bitis",
@@ -10766,7 +11510,21 @@
    "description": "Rotaliids build chalky shells of many chambers coiled in a spiral, some with algae inside."
   },
   {
-   "from": "platyceras_dumosum",
+   "from": "palaeonema_phyticum",
+   "to": "caenorhabditis_elegans",
+   "functions": [
+    "giant_axons",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
+   "from": "nerinea_syriaca",
    "to": "campanile_giganteum",
    "functions": [
     "egg_cases",
@@ -10792,6 +11550,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Cephalopods swim with jet propulsion."
+  },
+  {
+   "from": "campanile_giganteum",
+   "to": "turritella_imbricataria",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
   },
   {
    "from": "enchodus_petrosus",
@@ -10849,6 +11621,34 @@
    "description": "Galeomorph sharks include the great hunters of the open sea."
   },
   {
+   "from": "hippurites_radiosus",
+   "to": "venericardia_planicosta",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "leucochloridium_paradoxum",
+   "to": "fasciola_hepatica",
+   "functions": [
+    "budding",
+    "aestivation"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
+  },
+  {
    "from": "leptolepis_coryphaenoides",
    "to": "knightia_eocaena",
    "functions": [
@@ -10893,6 +11693,20 @@
    "description": "Crabs, lobsters and prawns."
   },
   {
+   "from": "aclistophasma_echinulatum",
+   "to": "eophyllium_messelensis",
+   "functions": [
+    "hindgut_fermentation",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
    "from": "archaeolepis_mane",
    "to": "prodryas_persephone",
    "functions": [
@@ -10901,6 +11715,34 @@
    ],
    "behaviors": [
     "nectar_feeding_node"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Butterflies and moths."
+  },
+  {
+   "from": "scarabaeus_sacer",
+   "to": "dynastes_hercules",
+   "functions": [
+    "hindgut_fermentation",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Beetles."
+  },
+  {
+   "from": "prodryas_persephone",
+   "to": "attacus_atlas",
+   "functions": [
+    "hindgut_fermentation",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10933,6 +11775,34 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Flies have two wings."
+  },
+  {
+   "from": "titanomyrma_gigantea",
+   "to": "palaeovespa_florissantia",
+   "functions": [
+    "toxic_skin",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "wax_combs"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Stinging Hymenoptera: wasps, bees and ants."
+  },
+  {
+   "from": "lethocerus_indicus",
+   "to": "gerris_lacustris",
+   "functions": [
+    "compound_eyes",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
   },
   {
    "from": "karaurus_sharovi",
@@ -11822,8 +12692,64 @@
    "description": "Echinoderms grow a skeleton of calcite plates and move on hydraulic tube feet."
   },
   {
+   "from": "caenorhabditis_elegans",
+   "to": "halicephalobus_mephisto",
+   "functions": [
+    "aestivation",
+    "budding"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
+   "from": "halicephalobus_mephisto",
+   "to": "trichinella_spiralis",
+   "functions": [
+    "aestivation",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
+   "from": "capinatator_praetermissus",
+   "to": "philodina_roseola",
+   "functions": [
+    "budding",
+    "aestivation"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiralians have a spiral cleavage of the egg."
+  },
+  {
    "from": "campanile_giganteum",
    "to": "ecphora_gardnerae",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "ecphora_gardnerae",
+   "to": "bolinus_brandaris",
    "functions": [
     "egg_cases",
     "haemocyanin"
@@ -11892,6 +12818,34 @@
    "description": "Galeomorph sharks include the great hunters of the open sea."
   },
   {
+   "from": "venericardia_planicosta",
+   "to": "arctica_islandica",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "fasciola_hepatica",
+   "to": "schistosoma_mansoni",
+   "functions": [
+    "budding",
+    "aestivation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
+  },
+  {
    "from": "leptolepis_coryphaenoides",
    "to": "megapiranha_paranensis",
    "functions": [
@@ -11906,7 +12860,7 @@
    "description": "Otophysans hear with a chain of bones linking the swim bladder to the ear."
   },
   {
-   "from": "archimylacris_acadica",
+   "from": "manipulator_modificaputis",
    "to": "mastotermes_electrodominicus",
    "functions": [
     "uric_acid",
@@ -11922,6 +12876,20 @@
    "description": "Termites are social cockroaches."
   },
   {
+   "from": "schistocerca_gregaria",
+   "to": "electrotettix_attenboroughi",
+   "functions": [
+    "jointed_limbs",
+    "hindgut_fermentation"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
    "from": "titanomyrma_gigantea",
    "to": "neivamyrmex_ectopus",
    "functions": [
@@ -11930,6 +12898,34 @@
    ],
    "behaviors": [
     "superorganism"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Stinging Hymenoptera: wasps, bees and ants."
+  },
+  {
+   "from": "neivamyrmex_ectopus",
+   "to": "proplebeia_dominicana",
+   "functions": [
+    "insect_wings",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nectar_feeding_node"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Stinging Hymenoptera: wasps, bees and ants."
+  },
+  {
+   "from": "neivamyrmex_ectopus",
+   "to": "eciton_burchellii",
+   "functions": [
+    "jointed_limbs",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "wax_combs"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12972,17 +13968,18 @@
    "description": "Sea anemones are soft corals without a skeleton."
   },
   {
-   "from": "tullimonstrum_gregarium",
+   "from": "macrostomum_lignano",
    "to": "taenia_solium",
    "functions": [
-    "flame_cells",
-    "internal_fertilisation",
-    "hermaphroditism"
+    "aestivation",
+    "haemoglobin"
    ],
-   "behaviors": [],
+   "behaviors": [
+    "withdrawal"
+   ],
    "grantFunctions": [],
    "grantBehaviors": [],
-   "description": "Protostomes form the mouth first in the embryo."
+   "description": "Flatworms."
   },
   {
    "from": "taenia_solium",
@@ -13048,6 +14045,90 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "lumbricus_terrestris",
+   "to": "arenicola_marina",
+   "functions": [
+    "aestivation",
+    "capillaries"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "lumbricus_terrestris",
+   "to": "hermodice_carunculata",
+   "functions": [
+    "capillaries",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "lumbricus_terrestris",
+   "to": "megascolides_australis",
+   "functions": [
+    "haemoglobin",
+    "capillaries"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "halicephalobus_mephisto",
+   "to": "ascaris_lumbricoides",
+   "functions": [
+    "aestivation",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
+   "from": "ascaris_lumbricoides",
+   "to": "necator_americanus",
+   "functions": [
+    "aestivation",
+    "giant_axons"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
+  },
+  {
+   "from": "ascaris_lumbricoides",
+   "to": "loa_loa",
+   "functions": [
+    "aestivation",
+    "capillaries"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Ecdysozoans moult their cuticle as they grow."
   },
   {
    "from": "lumbricus_terrestris",
@@ -13119,6 +14200,48 @@
    "description": "Brachiopods have two shells."
   },
   {
+   "from": "eunice_aphroditois",
+   "to": "palola_viridis",
+   "functions": [
+    "capillaries",
+    "haemoglobin"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "riftia_pachyptila",
+   "to": "alvinella_pompejana",
+   "functions": [
+    "haemoglobin",
+    "capillaries"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
+   "from": "palola_viridis",
+   "to": "aphrodita_aculeata",
+   "functions": [
+    "haemoglobin",
+    "capillaries"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Annelids are segmented worms."
+  },
+  {
    "from": "helianthaster_rhenanus",
    "to": "bohadschia_argus",
    "functions": [
@@ -13136,8 +14259,8 @@
    "from": "ecphora_gardnerae",
    "to": "lissachatina_fulica",
    "functions": [
-    "egg_cases",
-    "aestivation"
+    "aestivation",
+    "egg_cases"
    ],
    "behaviors": [
     "mucus_cocoon"
@@ -13245,6 +14368,48 @@
    "description": "Snails and slugs."
   },
   {
+   "from": "lissachatina_fulica",
+   "to": "cypraea_tigris",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "lissachatina_fulica",
+   "to": "chrysomallon_squamiferum",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "lissachatina_fulica",
+   "to": "helix_pomatia",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "playing_dead"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
    "from": "oncorhynchus_rastrosus",
    "to": "salmo_salar",
    "functions": [
@@ -13257,6 +14422,76 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Ray-finned fish took over the waters of the world."
+  },
+  {
+   "from": "chesapecten_jeffersonius",
+   "to": "pecten_maximus",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "playing_dead"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "bipalium_kewense",
+   "to": "platydemus_manokwari",
+   "functions": [
+    "haemoglobin",
+    "capillaries"
+   ],
+   "behaviors": [
+    "courtship"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flatworms."
+  },
+  {
+   "from": "lissachatina_fulica",
+   "to": "glaucus_atlanticus",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "playing_dead"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "glaucus_atlanticus",
+   "to": "aplysia_californica",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "land_excursions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "lissachatina_fulica",
+   "to": "pomacea_canaliculata",
+   "functions": [
+    "aestivation",
+    "egg_cases"
+   ],
+   "behaviors": [
+    "mucus_cocoon"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
   },
   {
    "from": "aeger_tipularius",
@@ -13301,6 +14536,34 @@
     "pair_bonds"
    ],
    "description": "Crabs, lobsters and prawns."
+  },
+  {
+   "from": "glaucus_atlanticus",
+   "to": "ariolimax_columbianus",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "playing_dead"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
+  },
+  {
+   "from": "glaucus_atlanticus",
+   "to": "limacina_helicina",
+   "functions": [
+    "egg_cases",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "playing_dead"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Snails and slugs."
   },
   {
    "from": "titanonarke_molini",
@@ -13455,6 +14718,62 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Crabs, lobsters and prawns."
+  },
+  {
+   "from": "platyceramus_platinus",
+   "to": "mytilus_edulis",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "mytilus_edulis",
+   "to": "magallana_gigas",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "arctica_islandica",
+   "to": "dreissena_polymorpha",
+   "functions": [
+    "aestivation",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "carbonicola_communis",
+   "to": "margaritifera_margaritifera",
+   "functions": [
+    "aestivation",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
   },
   {
    "from": "nephila_jurassica",
@@ -13623,6 +14942,20 @@
    "description": "Spiny-finned fish."
   },
   {
+   "from": "dreissena_polymorpha",
+   "to": "teredo_navalis",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
    "from": "mastotermes_electrodominicus",
    "to": "cathedral_termite",
    "functions": [
@@ -13651,11 +14984,11 @@
    "description": "Butterflies and moths."
   },
   {
-   "from": "triamyxa_coprolithica",
+   "from": "dynastes_hercules",
    "to": "seven_spot_ladybird",
    "functions": [
-    "insect_wings",
-    "toxic_skin"
+    "toxic_skin",
+    "insect_wings"
    ],
    "behaviors": [
     "colonial_nesting"
@@ -13761,6 +15094,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Beetles."
+  },
+  {
+   "from": "monarch_butterfly",
+   "to": "bombyx_mori",
+   "functions": [
+    "hindgut_fermentation",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Butterflies and moths."
   },
   {
    "from": "neivamyrmex_ectopus",

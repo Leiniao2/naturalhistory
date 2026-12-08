@@ -1,0 +1,195 @@
+{
+ "taxa": [
+  {
+   "name": "Nematoida",
+   "parent": "Ecdysozoa",
+   "rank": "clade"
+  },
+  {
+   "name": "Nematoda",
+   "parent": "Nematoida",
+   "rank": "phylum"
+  },
+  {
+   "name": "Chromadorea",
+   "parent": "Nematoda",
+   "rank": "class"
+  },
+  {
+   "name": "Rhabditida",
+   "parent": "Chromadorea",
+   "rank": "order"
+  },
+  {
+   "name": "Rhabditidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Panagrolaimidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Ascarididae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Ancylostomatidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Onchocercidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Enoplea",
+   "parent": "Nematoda",
+   "rank": "class"
+  },
+  {
+   "name": "Trichinellida",
+   "parent": "Enoplea",
+   "rank": "order"
+  },
+  {
+   "name": "Trichinellidae",
+   "parent": "Trichinellida",
+   "rank": "family"
+  },
+  {
+   "name": "Enoplida",
+   "parent": "Enoplea",
+   "rank": "order"
+  },
+  {
+   "name": "Palaeonematidae",
+   "parent": "Enoplida",
+   "rank": "family"
+  },
+  {
+   "name": "Nematomorpha",
+   "parent": "Nematoida",
+   "rank": "phylum"
+  },
+  {
+   "name": "Gordioida",
+   "parent": "Nematomorpha",
+   "rank": "class"
+  },
+  {
+   "name": "Gordiida",
+   "parent": "Gordioida",
+   "rank": "order"
+  },
+  {
+   "name": "Chordodidae",
+   "parent": "Gordiida",
+   "rank": "family"
+  },
+  {
+   "name": "Loricifera",
+   "parent": "Ecdysozoa",
+   "rank": "phylum"
+  },
+  {
+   "name": "Nanaloricida",
+   "parent": "Loricifera",
+   "rank": "order"
+  },
+  {
+   "name": "Nanaloricidae",
+   "parent": "Nanaloricida",
+   "rank": "family"
+  },
+  {
+   "name": "Rotifera",
+   "parent": "Spiralia",
+   "rank": "phylum"
+  },
+  {
+   "name": "Bdelloidea",
+   "parent": "Rotifera",
+   "rank": "class"
+  },
+  {
+   "name": "Philodinida",
+   "parent": "Bdelloidea",
+   "rank": "order"
+  },
+  {
+   "name": "Philodinidae",
+   "parent": "Philodinida",
+   "rank": "family"
+  },
+  {
+   "name": "Nemertea",
+   "parent": "Lophotrochozoa",
+   "rank": "phylum"
+  },
+  {
+   "name": "Pilidiophora",
+   "parent": "Nemertea",
+   "rank": "class"
+  },
+  {
+   "name": "Heteronemertea",
+   "parent": "Pilidiophora",
+   "rank": "order"
+  },
+  {
+   "name": "Lineidae",
+   "parent": "Heteronemertea",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "spinoloricus_cinziae",
+   "taxon": "Nanaloricidae"
+  },
+  {
+   "id": "palaeonema_phyticum",
+   "taxon": "Palaeonematidae"
+  },
+  {
+   "id": "lineus_longissimus",
+   "taxon": "Lineidae"
+  },
+  {
+   "id": "spinochordodes_tellinii",
+   "taxon": "Chordodidae"
+  },
+  {
+   "id": "caenorhabditis_elegans",
+   "taxon": "Rhabditidae"
+  },
+  {
+   "id": "halicephalobus_mephisto",
+   "taxon": "Panagrolaimidae"
+  },
+  {
+   "id": "trichinella_spiralis",
+   "taxon": "Trichinellidae"
+  },
+  {
+   "id": "ascaris_lumbricoides",
+   "taxon": "Ascarididae"
+  },
+  {
+   "id": "necator_americanus",
+   "taxon": "Ancylostomatidae"
+  },
+  {
+   "id": "loa_loa",
+   "taxon": "Onchocercidae"
+  },
+  {
+   "id": "philodina_roseola",
+   "taxon": "Philodinidae"
+  }
+ ]
+}

@@ -1,0 +1,937 @@
+[
+  {
+    "id": "gromphadorhina_portentosa",
+    "commonName": "Madagascar Hissing Cockroach",
+    "scientificName": "Gromphadorhina portentosa",
+    "kingdom": "Animalia",
+    "group": "Cockroach",
+    "firstAge": "Carboniferous",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 7,
+    "startingPopulation": 20000,
+    "playable": true,
+    "model": "Models/Species/HissingCockroach",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.38,
+    "colonySize": 4,
+    "mapScale": 0.8,
+    "mapDefense": "Puff",
+    "attack": 2,
+    "defense": 4,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "decomposition",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.6
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.4
+      }
+    ],
+    "description": "A wingless cockroach of the Madagascar forest floor, 5-7.5 cm long, with glossy brown overlapping plates and, in males, two big bumps on the shield behind the head. It hisses loudly by forcing air out through the breathing pores on its abdomen, to warn off predators and in fights between males, which butt each other with their bumps. It eats fallen fruit and rotting leaves, and the female carries her eggs inside her body until they hatch. Cockroaches have scuttled through the undergrowth since the coal forests of the Carboniferous."
+  },
+  {
+    "id": "palingenia_longicauda",
+    "commonName": "Tisza Mayfly",
+    "scientificName": "Palingenia longicauda",
+    "kingdom": "Animalia",
+    "group": "Mayfly",
+    "firstAge": "Permian",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Detritivore",
+    "tags": [
+      "Flyer",
+      "Burrower"
+    ],
+    "sizeCm": 12,
+    "startingPopulation": 1000000,
+    "playable": true,
+    "model": "Models/Species/TiszaMayfly",
+    "mapStyle": "Swarm",
+    "colonySize": 12,
+    "mapScale": 1.1,
+    "wingBeat": 6,
+    "wingRoot": 0.1,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.95
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.7
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.6
+      }
+    ],
+    "description": "Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter. In early summer the adults emerge all at once in vast swarms over the river, the 'blooming of the Tisza', mate, lay their eggs on the water and die within a few hours. Mayflies are among the oldest winged insects still alive."
+  },
+  {
+    "id": "panorpa_communis",
+    "commonName": "Common Scorpionfly",
+    "scientificName": "Panorpa communis",
+    "kingdom": "Animalia",
+    "group": "Scorpionfly",
+    "firstAge": "Permian",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Scavenger",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 3,
+    "startingPopulation": 20000,
+    "playable": true,
+    "model": "Models/Species/CommonScorpionfly",
+    "mapStyle": "Swarm",
+    "colonySize": 5,
+    "mapScale": 1.0,
+    "wingBeat": 8,
+    "wingRoot": 0.1,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "decomposition",
+        "expression": 0.7
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.4
+      }
+    ],
+    "description": "A slender European insect about 2 cm long with black-spotted wings and a long beak-like head ending in jaws. The male carries the tip of his abdomen curled up over his back like a scorpion's sting, but it is only a harmless genital bulb. It scavenges dead and dying insects, even stealing them from spiders' webs, and the male courts the female with a gift of food. Scorpionflies belong to an ancient order that dates back to the Permian."
+  },
+  {
+    "id": "schistocerca_gregaria",
+    "commonName": "Desert Locust",
+    "scientificName": "Schistocerca gregaria",
+    "kingdom": "Animalia",
+    "group": "Grasshopper",
+    "firstAge": "Triassic",
+    "lastAge": "",
+    "habitats": [
+      "Desert",
+      "Savanna",
+      "Steppe",
+      "Plain"
+    ],
+    "diet": "Herbivore",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 7,
+    "startingPopulation": 1000000,
+    "playable": true,
+    "model": "Models/Species/DesertLocust",
+    "mapStyle": "Swarm",
+    "colonySize": 10,
+    "mapScale": 1.1,
+    "wingBeat": 6,
+    "wingRoot": 0.12,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.9
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.85
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.5
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.7
+      }
+    ],
+    "description": "A large grasshopper of the deserts from West Africa to India, 6-8 cm long. After rain, when crowded, the young change colour and behaviour and march together, and the bright yellow adults gather into swarms of billions that can cover hundreds of square kilometres. Carried by the wind up to 150 km a day, a swarm of just one square kilometre eats as much food each day as about 35,000 people, making it the most destructive migratory pest in the world."
+  },
+  {
+    "id": "magicicada_septendecim",
+    "commonName": "Periodical Cicada",
+    "scientificName": "Magicicada septendecim",
+    "kingdom": "Animalia",
+    "group": "Cicada",
+    "firstAge": "Triassic",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "tags": [
+      "Flyer",
+      "Burrower"
+    ],
+    "sizeCm": 3.5,
+    "startingPopulation": 1000000,
+    "playable": true,
+    "model": "Models/Species/PeriodicalCicada",
+    "mapStyle": "Swarm",
+    "colonySize": 10,
+    "mapScale": 1.0,
+    "wingBeat": 10,
+    "wingRoot": 0.2,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.9
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.7
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.7
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      }
+    ],
+    "description": "A black, red-eyed cicada of the forests of eastern North America, about 3.5 cm long, with orange-veined wings. Its nymphs live underground for exactly 17 years, sucking sap from tree roots, then crawl out together in the same spring by the million. The males' deafening chorus fills the woods for a few weeks; predators gorge themselves but cannot eat them all, and the next generation goes underground for another 17 years."
+  },
+  {
+    "id": "lucanus_cervus",
+    "commonName": "European Stag Beetle",
+    "scientificName": "Lucanus cervus",
+    "kingdom": "Animalia",
+    "group": "Beetle",
+    "firstAge": "Jurassic",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 7,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/StagBeetle",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.39,
+    "colonySize": 2,
+    "mapScale": 0.9,
+    "mapAttack": "Snap",
+    "mapDefense": "Brace",
+    "attack": 3,
+    "defense": 6,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.7
+      },
+      {
+        "gene": "decomposition",
+        "expression": 0.7
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.3
+      }
+    ],
+    "description": "Europe's largest beetle, the males up to 8 cm long with huge, chestnut-red, antler-like mandibles. Rival males wrestle with them on tree trunks, trying to lift each other and throw the loser off. The larvae spend three to seven years eating rotting wood underground, while the short-lived adults only lick tree sap. Stag beetles were already around in the Jurassic."
+  },
+  {
+    "id": "phobaeticus_chani",
+    "commonName": "Chan's Megastick",
+    "scientificName": "Phobaeticus chani",
+    "kingdom": "Animalia",
+    "group": "Stick insect",
+    "firstAge": "Jurassic",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 36,
+    "startingPopulation": 500,
+    "playable": true,
+    "model": "Models/Species/ChansMegastick",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.3,
+    "colonySize": 2,
+    "mapScale": 1.0,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 2,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "camouflage",
+        "expression": 0.95
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.4
+      }
+    ],
+    "description": "One of the longest insects in the world, from the rainforest canopy of Borneo: the female's body is about 36 cm long, and over 56 cm with her front legs stretched out. Wingless and pencil-thin, it looks exactly like a twig, and it sways like one in the breeze. It feeds on leaves high in the trees and was first described only in 2008, from a few specimens."
+  },
+  {
+    "id": "anax_imperator",
+    "commonName": "Emperor Dragonfly",
+    "scientificName": "Anax imperator",
+    "kingdom": "Animalia",
+    "group": "Dragonfly",
+    "firstAge": "Jurassic",
+    "lastAge": "",
+    "habitats": [
+      "Wetland",
+      "FreshWater",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Fly",
+      "Butterfly",
+      "Mayfly",
+      "Bee"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 10,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/EmperorDragonfly",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 8,
+    "wingRoot": 0.06,
+    "mapAttack": "Dive",
+    "attack": 5,
+    "defense": 2,
+    "hp": 4,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.95
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.95
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.4
+      }
+    ],
+    "description": "A large hawker dragonfly of Europe, Africa and Asia, about 8 cm long with a 10 cm wingspan; the male has a green thorax and a sky-blue abdomen. It patrols ponds and lakes, seizing insects in mid-air with its legs, and is so fast and agile that it eats much of its prey on the wing. The larvae hunt tadpoles and small fish under water for a year or two before climbing out to become adults."
+  },
+  {
+    "id": "corydalus_cornutus",
+    "commonName": "Eastern Dobsonfly",
+    "scientificName": "Corydalus cornutus",
+    "kingdom": "Animalia",
+    "group": "Dobsonfly",
+    "firstAge": "Jurassic",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Hill",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Mayfly"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 12,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/EasternDobsonfly",
+    "mapStyle": "Swarm",
+    "colonySize": 3,
+    "mapScale": 1.2,
+    "wingBeat": 5,
+    "wingRoot": 0.07,
+    "mapAttack": "Bite",
+    "attack": 4,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.4
+      }
+    ],
+    "description": "A large insect of eastern North America with smoky, net-veined wings spanning up to 12-14 cm. The male has enormous tusk-like mandibles, up to 4 cm long, used to spar with rivals and hold the female, not to bite prey. Its larva, the hellgrammite, lives for up to three years under stones in fast, clean streams, hunting other insect larvae with strong jaws, and is a favourite fishing bait."
+  },
+  {
+    "id": "scarabaeus_sacer",
+    "commonName": "Sacred Scarab",
+    "scientificName": "Scarabaeus sacer",
+    "kingdom": "Animalia",
+    "group": "Beetle",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Desert",
+      "Steppe",
+      "Savanna",
+      "Plain"
+    ],
+    "diet": "Detritivore",
+    "tags": [
+      "Burrower"
+    ],
+    "sizeCm": 3,
+    "startingPopulation": 20000,
+    "playable": true,
+    "model": "Models/Species/SacredScarab",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.34,
+    "colonySize": 3,
+    "mapScale": 0.7,
+    "mapDefense": "Brace",
+    "attack": 2,
+    "defense": 5,
+    "hp": 5,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "decomposition",
+        "expression": 0.95
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.6
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.5
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.6
+      }
+    ],
+    "description": "A black dung beetle 2-4 cm long, of the Mediterranean coasts and North Africa. With the rake-like front of its head and its toothed front legs it cuts a piece of dung, shapes it into a ball and rolls it away backwards with its hind legs, steering by the sun, then buries it to eat or to lay an egg in. The ancient Egyptians saw in it the god Khepri rolling the sun across the sky."
+  },
+  {
+    "id": "hymenopus_coronatus",
+    "commonName": "Orchid Mantis",
+    "scientificName": "Hymenopus coronatus",
+    "kingdom": "Animalia",
+    "group": "Mantis",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Bee",
+      "Fly",
+      "Butterfly"
+    ],
+    "sizeCm": 6,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/OrchidMantis",
+    "mapStyle": "Ground",
+    "mapLegs": 2,
+    "mapHip": 0.26,
+    "colonySize": 2,
+    "mapScale": 0.8,
+    "mapAttack": "Strike",
+    "mapDefense": "Hide",
+    "attack": 5,
+    "defense": 2,
+    "hp": 4,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "camouflage",
+        "expression": 0.95
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.85
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.7
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.6
+      }
+    ],
+    "description": "A praying mantis of the Southeast Asian rainforests that looks like a flower: white and pink, with broad petal-shaped lobes on its legs. Females grow to about 6-7 cm, males to less than half that. It waits on twigs and leaves, and pollinating insects such as bees and butterflies come to it as if to a blossom, to be snatched with its spiny forelegs."
+  },
+  {
+    "id": "vespa_mandarinia",
+    "commonName": "Northern Giant Hornet",
+    "scientificName": "Vespa mandarinia",
+    "kingdom": "Animalia",
+    "group": "Social wasp",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Hill",
+      "Mountain",
+      "Plain",
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bee",
+      "apis_mellifera",
+      "Insect"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 4,
+    "startingPopulation": 20000,
+    "playable": true,
+    "model": "Models/Species/GiantHornet",
+    "mapStyle": "Swarm",
+    "colonySize": 6,
+    "mapScale": 1.1,
+    "wingBeat": 12,
+    "wingRoot": 0.18,
+    "mapAttack": "Sting",
+    "mapDefense": "Mob",
+    "attack": 6,
+    "defense": 3,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "toxin_production",
+        "expression": 0.9
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.85
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.8
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.8
+      }
+    ],
+    "description": "The world's largest hornet, of the forests and hills of East Asia, the queens up to 5 cm long, with an orange head, strong jaws and a 6 mm sting. Workers hunt beetles, mantises and other insects to feed the larvae in their underground paper nests. A few of them can raid a honey-bee hive and kill tens of thousands of bees in hours, though Japanese honey bees fight back by balling round a scout and cooking it with the heat of their bodies."
+  },
+  {
+    "id": "lethocerus_indicus",
+    "commonName": "Giant Water Bug",
+    "scientificName": "Lethocerus indicus",
+    "kingdom": "Animalia",
+    "group": "True bug",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Small animals",
+      "Insect"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 8,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/GiantWaterBug",
+    "mapStyle": "Swim",
+    "colonySize": 2,
+    "mapScale": 0.8,
+    "mapAttack": "Strike",
+    "mapDefense": "Hide",
+    "attack": 6,
+    "defense": 3,
+    "hp": 6,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.7
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.6
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.5
+      }
+    ],
+    "description": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand."
+  },
+  {
+    "id": "dynastes_hercules",
+    "commonName": "Hercules Beetle",
+    "scientificName": "Dynastes hercules",
+    "kingdom": "Animalia",
+    "group": "Beetle",
+    "firstAge": "Paleogene",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 17,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/HerculesBeetle",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.31,
+    "colonySize": 2,
+    "mapScale": 1.0,
+    "mapAttack": "Ram",
+    "mapDefense": "Brace",
+    "attack": 4,
+    "defense": 7,
+    "hp": 7,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.8
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.4
+      },
+      {
+        "gene": "decomposition",
+        "expression": 0.4
+      }
+    ],
+    "description": "One of the longest beetles in the world, of the rainforests of Central and South America: males reach about 17 cm, more than half of it the horns. A long horn from the thorax and a shorter one from the head close like pincers, used to grab rival males and throw them off branches. Adults eat fallen fruit; the big grubs grow for up to two years in rotting logs. Its olive-yellow wing cases darken when the air is humid."
+  },
+  {
+    "id": "gerris_lacustris",
+    "commonName": "Common Pond Skater",
+    "scientificName": "Gerris lacustris",
+    "kingdom": "Animalia",
+    "group": "True bug",
+    "firstAge": "Paleogene",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Fly"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 1,
+    "startingPopulation": 50000,
+    "playable": true,
+    "model": "Models/Species/PondSkater",
+    "mapStyle": "Float",
+    "colonySize": 6,
+    "mapScale": 0.8,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.7
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.4
+      }
+    ],
+    "description": "A slim, dark true bug about 1 cm long that walks on the surface of European ponds and slow streams. Water-repellent hairs on its long middle and hind legs keep it on the surface film, and it rows across it in quick jerks. It feels the ripples made by insects that fall into the water, rushes over and grabs them with its short front legs."
+  },
+  {
+    "id": "attacus_atlas",
+    "commonName": "Atlas Moth",
+    "scientificName": "Attacus atlas",
+    "kingdom": "Animalia",
+    "group": "Moth",
+    "firstAge": "Paleogene",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 25,
+    "startingPopulation": 2000,
+    "playable": true,
+    "model": "Models/Species/AtlasMoth",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 2,
+    "wingRoot": 0.08,
+    "mapDefense": "Rear",
+    "attack": 1,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "camouflage",
+        "expression": 0.7
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.7
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.7
+      }
+    ],
+    "description": "One of the largest moths in the world, of the forests of South and Southeast Asia, its russet wings spanning up to about 25 cm. The hooked tips of the forewings are patterned like a snake's head, and a disturbed moth drops and flaps them to scare off predators. The adults have no working mouth and live only one or two weeks on the fat stored by the caterpillar; males find females by scent with their feathery antennae."
+  },
+  {
+    "id": "eciton_burchellii",
+    "commonName": "Burchell's Army Ant",
+    "scientificName": "Eciton burchellii",
+    "kingdom": "Animalia",
+    "group": "Ant",
+    "firstAge": "Neogene",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Ant",
+      "Termite",
+      "Small animals"
+    ],
+    "sizeCm": 1.2,
+    "startingPopulation": 500000,
+    "playable": true,
+    "model": "Models/Species/EcitonArmyAnt",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.35,
+    "colonySize": 10,
+    "mapScale": 1.0,
+    "mapAttack": "Bite",
+    "mapDefense": "Mob",
+    "attack": 4,
+    "defense": 2,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "group_defense",
+        "expression": 0.95
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.8
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "A nearly blind army ant of the rainforests of Central and South America, whose colonies of several hundred thousand workers have no fixed nest. Each day they sweep over the forest floor in a raid up to 15 m wide, killing insects, spiders and other small animals that cannot flee, while birds follow to catch what jumps away. At night the workers link their bodies into a living nest round the queen, and soldiers with huge hooked mandibles guard the columns."
+  },
+  {
+    "id": "bombyx_mori",
+    "commonName": "Domestic Silkmoth",
+    "scientificName": "Bombyx mori",
+    "kingdom": "Animalia",
+    "group": "Moth",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 2.5,
+    "startingPopulation": 50000,
+    "playable": true,
+    "model": "Models/Species/DomesticSilkmoth",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.11,
+    "colonySize": 6,
+    "mapScale": 0.7,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.9
+      }
+    ],
+    "description": "A plump, creamy-white moth bred in China from the wild silkmoth for about 5,000 years. Its caterpillar, the silkworm, eats only mulberry leaves and spins a cocoon of a single silk thread up to 900 m long, the source of silk. The adults cannot fly or eat and no longer live in the wild; the female attracts males with bombykol, the first insect scent signal ever identified."
+  }
+]

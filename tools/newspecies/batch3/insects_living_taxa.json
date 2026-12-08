@@ -1,0 +1,213 @@
+{
+  "taxa": [
+    {
+      "name": "Blaberidae",
+      "parent": "Blattodea",
+      "rank": "family"
+    },
+    {
+      "name": "Palingeniidae",
+      "parent": "Ephemeroptera",
+      "rank": "family"
+    },
+    {
+      "name": "Mecoptera",
+      "parent": "Antliophora",
+      "rank": "order"
+    },
+    {
+      "name": "Panorpidae",
+      "parent": "Mecoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Orthoptera",
+      "parent": "Neoptera",
+      "rank": "order"
+    },
+    {
+      "name": "Caelifera",
+      "parent": "Orthoptera",
+      "rank": "suborder"
+    },
+    {
+      "name": "Acrididae",
+      "parent": "Caelifera",
+      "rank": "family"
+    },
+    {
+      "name": "Paraneoptera",
+      "parent": "Neoptera",
+      "rank": "superorder"
+    },
+    {
+      "name": "Hemiptera",
+      "parent": "Paraneoptera",
+      "rank": "order"
+    },
+    {
+      "name": "Auchenorrhyncha",
+      "parent": "Hemiptera",
+      "rank": "suborder"
+    },
+    {
+      "name": "Cicadidae",
+      "parent": "Auchenorrhyncha",
+      "rank": "family"
+    },
+    {
+      "name": "Heteroptera",
+      "parent": "Hemiptera",
+      "rank": "suborder"
+    },
+    {
+      "name": "Gerridae",
+      "parent": "Heteroptera",
+      "rank": "family"
+    },
+    {
+      "name": "Belostomatidae",
+      "parent": "Heteroptera",
+      "rank": "family"
+    },
+    {
+      "name": "Lucanidae",
+      "parent": "Coleoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Scarabaeidae",
+      "parent": "Coleoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Phasmatodea",
+      "parent": "Neoptera",
+      "rank": "order"
+    },
+    {
+      "name": "Phasmatidae",
+      "parent": "Phasmatodea",
+      "rank": "family"
+    },
+    {
+      "name": "Odonata",
+      "parent": "Odonatoptera",
+      "rank": "order"
+    },
+    {
+      "name": "Aeshnidae",
+      "parent": "Odonata",
+      "rank": "family"
+    },
+    {
+      "name": "Megaloptera",
+      "parent": "Neuropterida",
+      "rank": "order"
+    },
+    {
+      "name": "Corydalidae",
+      "parent": "Megaloptera",
+      "rank": "family"
+    },
+    {
+      "name": "Mantodea",
+      "parent": "Dictyoptera",
+      "rank": "order"
+    },
+    {
+      "name": "Hymenopodidae",
+      "parent": "Mantodea",
+      "rank": "family"
+    },
+    {
+      "name": "Vespidae",
+      "parent": "Hymenoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Saturniidae",
+      "parent": "Lepidoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Bombycidae",
+      "parent": "Lepidoptera",
+      "rank": "family"
+    }
+  ],
+  "species": [
+    {
+      "id": "gromphadorhina_portentosa",
+      "taxon": "Blaberidae"
+    },
+    {
+      "id": "palingenia_longicauda",
+      "taxon": "Palingeniidae"
+    },
+    {
+      "id": "panorpa_communis",
+      "taxon": "Panorpidae"
+    },
+    {
+      "id": "schistocerca_gregaria",
+      "taxon": "Acrididae"
+    },
+    {
+      "id": "magicicada_septendecim",
+      "taxon": "Cicadidae"
+    },
+    {
+      "id": "lucanus_cervus",
+      "taxon": "Lucanidae"
+    },
+    {
+      "id": "phobaeticus_chani",
+      "taxon": "Phasmatidae"
+    },
+    {
+      "id": "anax_imperator",
+      "taxon": "Aeshnidae"
+    },
+    {
+      "id": "corydalus_cornutus",
+      "taxon": "Corydalidae"
+    },
+    {
+      "id": "scarabaeus_sacer",
+      "taxon": "Scarabaeidae"
+    },
+    {
+      "id": "hymenopus_coronatus",
+      "taxon": "Hymenopodidae"
+    },
+    {
+      "id": "vespa_mandarinia",
+      "taxon": "Vespidae"
+    },
+    {
+      "id": "lethocerus_indicus",
+      "taxon": "Belostomatidae"
+    },
+    {
+      "id": "dynastes_hercules",
+      "taxon": "Scarabaeidae"
+    },
+    {
+      "id": "gerris_lacustris",
+      "taxon": "Gerridae"
+    },
+    {
+      "id": "attacus_atlas",
+      "taxon": "Saturniidae"
+    },
+    {
+      "id": "eciton_burchellii",
+      "taxon": "Formicidae"
+    },
+    {
+      "id": "bombyx_mori",
+      "taxon": "Bombycidae"
+    }
+  ]
+}

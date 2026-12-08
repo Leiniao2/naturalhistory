@@ -1,0 +1,86 @@
+"""
+Procedural Anax imperator (emperor dragonfly, male) in flight, for the map.
+
+One of Europe's largest hawker dragonflies, about 8 cm long with a wingspan of about 10 cm.
+Huge blue-green compound eyes meet on top of the head; the thorax is bright apple green;
+the long slender abdomen of the male is sky blue with a black line down the back, held
+straight (it often droops a little in flight). Four long, clear, finely veined wings with a
+yellowish-brown pterostigma near each tip are held out flat, the hindwings broader at the base.
+Faces -Y, pivot at the body centre (flier).
+
+Usage:
+  blender --background --python tools/blender/anax_imperator.py -- [--render out.png]
+
+Output: Assets/Resources/Models/Species/EmperorDragonfly.fbx
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nh_model as nh  # noqa: E402
+import nh_b3_insects_living_kit as ik  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+GREEN = (0.35, 0.68, 0.18)
+BLUE = (0.20, 0.55, 0.92)
+BLACK = (0.04, 0.04, 0.05)
+EYE = (0.12, 0.45, 0.50)
+MEMBRANE = (0.86, 0.88, 0.82)
+VEIN = (0.25, 0.22, 0.16)
+STIGMA = (0.55, 0.38, 0.12)
+
+
+def body_col(co, n):
+    if co.y < -0.08:
+        c = GREEN
+        if abs(co.x) > 0.03 and (co.y * 25) % 1.0 < 0.25:
+            c = (0.20, 0.30, 0.10)              # dark sutures on the thorax sides
+    else:
+        c = BLUE
+        if abs(co.x) < 0.012 and n.z > 0.3:
+            c = BLACK                           # dorsal stripe
+        if (co.y * 14.5) % 1.0 < 0.12:
+            c = nh.lerp(c, BLACK, 0.7)          # segment rings
+    c = nh.lerp(c, ik.darker(c, 0.6), max(0.0, -n.z) * 0.5)
+    return nh.lerp(c, (1, 1, 1), max(0.0, n.dot(ik.LIGHT_DIR)) ** 10 * 0.35)
+
+
+def wing_col(u, v):
+    if 0.84 < u < 0.92 and v < 0.25:
+        return STIGMA
+    return nh.lerp(MEMBRANE, (0.85, 0.80, 0.62), (1 - u) * 0.15)
+
+
+def veins(n=4):
+    return [[(0, 0.04), (1, 0.06)], [(0, 0.25), (0.98, 0.25)], [(0.05, 0.5), (0.9, 0.55)]] + \
+           [[(0.12 + 0.11 * k, 0.04), (0.14 + 0.11 * k, 0.9)] for k in range(8)]
+
+
+def build():
+    mb = nh.MeshBuilder()
+    # head (mostly eyes), thorax, long abdomen
+    mb.add(ik.body([(0, -0.32, 0.0, 0.0, 0.0), (0, -0.30, 0.0, 0.05, 0.05), (0, -0.24, 0.01, 0.065, 0.075),
+                    (0, -0.14, 0.0, 0.065, 0.075), (0, -0.08, -0.005, 0.035, 0.035), (0, 0.0, -0.01, 0.022, 0.024),
+                    (0, 0.30, -0.02, 0.017, 0.018), (0, 0.55, -0.035, 0.018, 0.018), (0, 0.60, -0.04, 0.01, 0.01),
+                    (0, 0.61, -0.04, 0.0, 0.0)], sides=14, power=2.0), body_col)
+    for s in (-1, 1):
+        ik.compound_eye(mb, (s * 0.04, -0.33, 0.025), (0.055, 0.05, 0.05), EYE, (0.6, 0.9, 0.9))
+        mb.add(nh.tube([(s * 0.004, 0.61, -0.04), (s * 0.015, 0.66, -0.04)], [0.004, 0.002], sides=4), BLACK)  # appendages
+        for y, d in ((-0.25, -0.06), (-0.21, -0.02), (-0.17, 0.02)):
+            h = Vector((s * 0.03, y, -0.05))
+            k = h + Vector((s * 0.05, d, -0.03))
+            a = k + Vector((s * 0.0, d * 0.5, -0.04))
+            ik.leg(mb, [h, k, a, a + Vector((0, -0.02, -0.01))], [0.007, 0.006, 0.005, 0.003], BLACK, tarsi=2, claw=False)
+    mb.add(nh.uv_ellipsoid((0, -0.355, -0.01), (0.04, 0.02, 0.03), 8, 6), (0.75, 0.80, 0.30))  # pale face
+    ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.13, offset=0.2, tip_round=0.2, root=0.5), wing_col,
+                                      nu=16, nv=4, veins=veins(), vein_col=VEIN, vein_w=0.0018),
+                  hinge=(0.035, -0.19, 0.05), sweep=-6, lift=4)
+    ik.place_wing(mb, lambda: ik.wing(0.60, ik.ellipse_chord(0.17, offset=0.15, tip_round=0.2, root=0.9), wing_col,
+                                      nu=16, nv=4, veins=veins(), vein_col=VEIN, vein_w=0.0018),
+                  hinge=(0.035, -0.11, 0.045), sweep=6, lift=3)
+    return ik.flier_finish(mb, "EmperorDragonfly", roughness=0.4)
+
+
+if __name__ == "__main__":
+    nh.run(build, "EmperorDragonfly", **ik.FLIER_VIEWS)

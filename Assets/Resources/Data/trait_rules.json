@@ -638,6 +638,17 @@
    ]
   },
   {
+   "group": "Cicada",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Ciliate",
    "tags": [
     "Protist"
@@ -653,6 +664,17 @@
     "Fish",
     "Jawed",
     "Cartilaginous"
+   ]
+  },
+  {
+   "group": "Cockroach",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -881,6 +903,29 @@
    "tags": [
     "Animal",
     "Cnidarian"
+   ]
+  },
+  {
+   "group": "Dobsonfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
+   ]
+  },
+  {
+   "group": "Dragonfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -1168,6 +1213,17 @@
    ]
   },
   {
+   "group": "Earwig",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Echinoderm",
    "tags": [
     "Animal",
@@ -1377,6 +1433,14 @@
    ]
   },
   {
+   "group": "Fluke",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
+   ]
+  },
+  {
    "group": "Fly",
    "tags": [
     "Animal",
@@ -1404,6 +1468,24 @@
    "group": "Foraminifer",
    "tags": [
     "Protist"
+   ]
+  },
+  {
+   "group": "Freshwater mussel",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
+   ]
+  },
+  {
+   "group": "Freshwater snail",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Gastropod"
    ]
   },
   {
@@ -1525,6 +1607,17 @@
    ]
   },
   {
+   "group": "Grasshopper",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Great ape",
    "tags": [
     "Animal",
@@ -1625,6 +1718,15 @@
    ]
   },
   {
+   "group": "Heterodont clam",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
+   ]
+  },
+  {
    "group": "Heterolobosean",
    "tags": [
     "Protist"
@@ -1682,6 +1784,15 @@
     "Tetrapod",
     "Amphibian",
     "Horned"
+   ]
+  },
+  {
+   "group": "Horsehair worm",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Worm"
    ]
   },
   {
@@ -1776,6 +1887,15 @@
     "Amniote",
     "Reptile",
     "Marine reptile"
+   ]
+  },
+  {
+   "group": "Inoceramid",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -1903,6 +2023,15 @@
     "Synapsid",
     "Mammal",
     "Placental"
+   ]
+  },
+  {
+   "group": "Land slug",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Gastropod"
    ]
   },
   {
@@ -2039,6 +2168,15 @@
    ]
   },
   {
+   "group": "Loriciferan",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Worm"
+   ]
+  },
+  {
    "group": "Lungfish",
    "tags": [
     "Animal",
@@ -2064,6 +2202,14 @@
    ]
   },
   {
+   "group": "Macrostomid flatworm",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
+   ]
+  },
+  {
    "group": "Madtsoiid snake",
    "tags": [
     "Animal",
@@ -2081,6 +2227,17 @@
    "group": "Malawimonad",
    "tags": [
     "Protist"
+   ]
+  },
+  {
+   "group": "Mantis",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -2196,6 +2353,14 @@
    ]
   },
   {
+   "group": "Monogenean",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
+   ]
+  },
+  {
    "group": "Monotreme",
    "tags": [
     "Animal",
@@ -2226,6 +2391,18 @@
    ]
   },
   {
+   "group": "Moth",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
+   ]
+  },
+  {
    "group": "Multituberculate",
    "tags": [
     "Animal",
@@ -2237,6 +2414,15 @@
     "Amniote",
     "Synapsid",
     "Mammal"
+   ]
+  },
+  {
+   "group": "Mussel",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -2273,6 +2459,15 @@
     "Bilaterian",
     "Mollusc",
     "Cephalopod"
+   ]
+  },
+  {
+   "group": "Nematode",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Worm"
    ]
   },
   {
@@ -2507,6 +2702,15 @@
     "Synapsid",
     "Mammal",
     "Placental"
+   ]
+  },
+  {
+   "group": "Oyster",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -2872,6 +3076,14 @@
    ]
   },
   {
+   "group": "Planarian",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
+   ]
+  },
+  {
    "group": "Plasmodial slime mould",
    "tags": [
     "Protist"
@@ -2905,6 +3117,22 @@
     "Amniote",
     "Reptile",
     "Marine reptile"
+   ]
+  },
+  {
+   "group": "Polychaete",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
+   ]
+  },
+  {
+   "group": "Polyclad flatworm",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
    ]
   },
   {
@@ -3041,6 +3269,15 @@
     "Placental",
     "Ungulate",
     "Horned"
+   ]
+  },
+  {
+   "group": "Pteropod",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Gastropod"
    ]
   },
   {
@@ -3208,6 +3445,14 @@
    ]
   },
   {
+   "group": "Ribbon worm",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
+   ]
+  },
+  {
    "group": "Roachoid",
    "tags": [
     "Animal",
@@ -3250,6 +3495,14 @@
     "Theropod",
     "Bird",
     "Crown bird"
+   ]
+  },
+  {
+   "group": "Rotifer",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
    ]
   },
   {
@@ -3343,6 +3596,18 @@
    ]
   },
   {
+   "group": "Sawfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
+   ]
+  },
+  {
    "group": "Scallop",
    "tags": [
     "Animal",
@@ -3360,6 +3625,18 @@
     "Arthropod",
     "Chelicerate",
     "Terrestrial arthropod"
+   ]
+  },
+  {
+   "group": "Scorpionfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -3393,6 +3670,15 @@
     "Theropod",
     "Bird",
     "Crown bird"
+   ]
+  },
+  {
+   "group": "Sea slug",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Gastropod"
    ]
   },
   {
@@ -3464,6 +3750,15 @@
     "Vertebrate",
     "Jawed",
     "Tetrapod"
+   ]
+  },
+  {
+   "group": "Shipworm",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -3540,6 +3835,19 @@
    "group": "Social amoeba",
    "tags": [
     "Protist"
+   ]
+  },
+  {
+   "group": "Social wasp",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Social insect",
+    "Holometabolous"
    ]
   },
   {
@@ -3712,6 +4020,17 @@
    ]
   },
   {
+   "group": "Stem dragonfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Stem mollusc",
    "tags": [
     "Animal",
@@ -3732,6 +4051,17 @@
     "Reptile",
     "Turtle",
     "Horned"
+   ]
+  },
+  {
+   "group": "Stick insect",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -4041,6 +4371,17 @@
    ]
   },
   {
+   "group": "True bug",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "True crab",
    "tags": [
     "Animal",
@@ -4060,6 +4401,14 @@
     "Jawed",
     "Tetrapod",
     "Amphibian"
+   ]
+  },
+  {
+   "group": "Tube worm",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Worm"
    ]
   },
   {

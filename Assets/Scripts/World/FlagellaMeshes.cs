@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace NaturalHistory.World
@@ -15,6 +16,10 @@ namespace NaturalHistory.World
     // slowly, each in a plane of its own; there a part counts as an arm if it is long for its
     // girth (measured from its own axis, so arms spread at any angle count, while eyes and flat
     // fins don't).
+    // On a coat of them (many beating parts: a ciliate, Trichonympha's rows of flagella) the beat
+    // runs down the cell in metachronal waves (the phase follows the place along the body) rather
+    // than each part out of step with its neighbours; short cilia (a ciliate's) also row, each
+    // swinging fore and aft along the cell's long axis, faster and farther than a flagellum.
     public static class FlagellaMeshes
     {
         private const float MinSlenderness = 6f;  // flagella: length over half the thinnest extent
@@ -23,6 +28,11 @@ namespace NaturalHistory.World
         private const float ArmReach       = 0.12f;
         public const float FlagellumBeats  = 1.4f;  // beats per second (the shader's _Lash)
         public const float ArmBeats        = 0.45f;
+        private const int CiliaCount       = 100;   // this many beating parts make a coat
+        private const float CiliumLength   = 0.12f; // cilia row: typically shorter than this share of the cell
+        private const float CiliumReach    = 0.45f;
+        public const float CiliumBeats     = 2.2f;
+        private const float CiliaWaves     = 3f;    // metachronal waves along the cell at once
 
         private static readonly Dictionary<Mesh, Mesh> cache = new(), armCache = new();
         private static readonly Dictionary<Mesh, float> rates = new();
@@ -44,7 +54,7 @@ namespace NaturalHistory.World
             if (done.TryGetValue(source, out var result)) return result;
             result = Build(source, arms) ?? source;
             done[source] = result;
-            if (result != source) rates[result] = arms ? ArmBeats : FlagellumBeats;
+            if (result != source) rates[result] = arms ? ArmBeats : result.name.EndsWith("(rowing)") ? CiliumBeats : FlagellumBeats;
             return result;
         }
 
@@ -135,6 +145,13 @@ namespace NaturalHistory.World
                     limbs.RemoveAll(l => Vector3.Dot((verts[l.tip] - centre).normalized, ahead.normalized) < -0.5f);
             }
 
+            // a coat: waves run along the cell's long axis; cilia (short, half of them at least) row along it
+            bool coat = !arms && limbs.Count >= CiliaCount;
+            var cell = BoundsOf(body).size;
+            var lengthwise = cell.x >= cell.y && cell.x >= cell.z ? Vector3.right : cell.y >= cell.z ? Vector3.up : Vector3.forward;
+            float halfCell = Mathf.Max(Vector3.Scale(cell, lengthwise).magnitude * 0.5f, 1e-5f);
+            bool cilia = coat && limbs.Count(l => l.length < CiliumLength * 2f * halfCell) * 2 >= limbs.Count;
+
             var flex = new Vector4[n];
             var side = new Vector3[n];
             int found = 0;
@@ -144,7 +161,13 @@ namespace NaturalHistory.World
                 if (across.sqrMagnitude < 0.01f) across = Vector3.Cross(axis, Vector3.right);
                 float phase = found * 2.39996f; // the golden angle: neighbouring parts out of step
                 if (arms) across = Quaternion.AngleAxis(phase * Mathf.Rad2Deg, axis) * across; // each arm writhes in a plane of its own
-                across = across.normalized * (length * (arms ? ArmReach : Reach));
+                if (coat) phase = Vector3.Dot(verts[b] - centre, lengthwise) / halfCell * CiliaWaves * Mathf.PI;
+                if (cilia)
+                {
+                    var row = lengthwise - axis * Vector3.Dot(lengthwise, axis); // fore and aft, square to the cilium
+                    if (row.sqrMagnitude > 0.01f) across = row;
+                }
+                across = across.normalized * (length * (arms ? ArmReach : cilia ? CiliumReach : Reach));
                 foreach (var i in part)
                 {
                     flex[i] = new Vector4(0f, 0f, Mathf.Clamp01((verts[i] - verts[b]).magnitude / length), phase);
@@ -155,7 +178,7 @@ namespace NaturalHistory.World
             if (found == 0) return null;
 
             var mesh = Object.Instantiate(source);
-            mesh.name = source.name + (arms ? " (writhing)" : " (beating)");
+            mesh.name = source.name + (arms ? " (writhing)" : cilia ? " (rowing)" : " (beating)");
             mesh.SetUVs(0, side);
             mesh.SetUVs(3, flex); // x (wind) stays 0
             return mesh;

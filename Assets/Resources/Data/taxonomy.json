@@ -426,21 +426,6 @@
    "rank": "phylum"
   },
   {
-   "name": "Euglenoidea",
-   "parent": "Euglenozoa",
-   "rank": "class"
-  },
-  {
-   "name": "Euglenales",
-   "parent": "Euglenoidea",
-   "rank": "order"
-  },
-  {
-   "name": "Euglenidae",
-   "parent": "Euglenales",
-   "rank": "family"
-  },
-  {
    "name": "Rhizaria",
    "parent": "SAR",
    "rank": "clade"
@@ -483,26 +468,6 @@
   {
    "name": "Echidninidae",
    "parent": "Archaeospicularia",
-   "rank": "family"
-  },
-  {
-   "name": "Dinoflagellata",
-   "parent": "Alveolata",
-   "rank": "phylum"
-  },
-  {
-   "name": "Dinophyceae",
-   "parent": "Dinoflagellata",
-   "rank": "class"
-  },
-  {
-   "name": "Noctilucales",
-   "parent": "Dinophyceae",
-   "rank": "order"
-  },
-  {
-   "name": "Noctilucaceae",
-   "parent": "Noctilucales",
    "rank": "family"
   },
   {
@@ -6801,6 +6766,766 @@
    "rank": "family"
   },
   {
+   "name": "Canadiidae",
+   "parent": "Annelida",
+   "rank": "family"
+  },
+  {
+   "name": "Eunicida",
+   "parent": "Errantia",
+   "rank": "order"
+  },
+  {
+   "name": "Eunicidae",
+   "parent": "Eunicida",
+   "rank": "family"
+  },
+  {
+   "name": "Aphroditidae",
+   "parent": "Phyllodocida",
+   "rank": "family"
+  },
+  {
+   "name": "Amphinomida",
+   "parent": "Annelida",
+   "rank": "order"
+  },
+  {
+   "name": "Amphinomidae",
+   "parent": "Amphinomida",
+   "rank": "family"
+  },
+  {
+   "name": "Sabellida",
+   "parent": "Sedentaria",
+   "rank": "order"
+  },
+  {
+   "name": "Siboglinidae",
+   "parent": "Sabellida",
+   "rank": "family"
+  },
+  {
+   "name": "Serpulidae",
+   "parent": "Sabellida",
+   "rank": "family"
+  },
+  {
+   "name": "Terebellida",
+   "parent": "Sedentaria",
+   "rank": "order"
+  },
+  {
+   "name": "Alvinellidae",
+   "parent": "Terebellida",
+   "rank": "family"
+  },
+  {
+   "name": "Arenicolidae",
+   "parent": "Sedentaria",
+   "rank": "family"
+  },
+  {
+   "name": "Megascolecidae",
+   "parent": "Crassiclitellata",
+   "rank": "family"
+  },
+  {
+   "name": "Protobranchia",
+   "parent": "Bivalvia",
+   "rank": "subclass"
+  },
+  {
+   "name": "Ctenodontidae",
+   "parent": "Protobranchia",
+   "rank": "family"
+  },
+  {
+   "name": "Praecardiidae",
+   "parent": "Praecardiida",
+   "rank": "family"
+  },
+  {
+   "name": "Palaeoheterodonta",
+   "parent": "Heteroconchia",
+   "rank": "superorder"
+  },
+  {
+   "name": "Unionida",
+   "parent": "Palaeoheterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Anthracosiidae",
+   "parent": "Unionida",
+   "rank": "family"
+  },
+  {
+   "name": "Margaritiferidae",
+   "parent": "Unionida",
+   "rank": "family"
+  },
+  {
+   "name": "Trigoniida",
+   "parent": "Palaeoheterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Trigoniidae",
+   "parent": "Trigoniida",
+   "rank": "family"
+  },
+  {
+   "name": "Halobiidae",
+   "parent": "Ostreida",
+   "rank": "family"
+  },
+  {
+   "name": "Ostreidae",
+   "parent": "Ostreida",
+   "rank": "family"
+  },
+  {
+   "name": "Inoceramidae",
+   "parent": "Myalinida",
+   "rank": "family"
+  },
+  {
+   "name": "Mytilida",
+   "parent": "Pteriomorphia",
+   "rank": "order"
+  },
+  {
+   "name": "Mytilidae",
+   "parent": "Mytilida",
+   "rank": "family"
+  },
+  {
+   "name": "Carditida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Carditidae",
+   "parent": "Carditida",
+   "rank": "family"
+  },
+  {
+   "name": "Venerida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Arcticidae",
+   "parent": "Venerida",
+   "rank": "family"
+  },
+  {
+   "name": "Myida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Dreissenidae",
+   "parent": "Myida",
+   "rank": "family"
+  },
+  {
+   "name": "Teredinidae",
+   "parent": "Myida",
+   "rank": "family"
+  },
+  {
+   "name": "Rhabditophora",
+   "parent": "Platyhelminthes",
+   "rank": "class"
+  },
+  {
+   "name": "Macrostomorpha",
+   "parent": "Rhabditophora",
+   "rank": "subclass"
+  },
+  {
+   "name": "Macrostomida",
+   "parent": "Macrostomorpha",
+   "rank": "order"
+  },
+  {
+   "name": "Macrostomidae",
+   "parent": "Macrostomida",
+   "rank": "family"
+  },
+  {
+   "name": "Polycladida",
+   "parent": "Rhabditophora",
+   "rank": "order"
+  },
+  {
+   "name": "Cotylea",
+   "parent": "Polycladida",
+   "rank": "suborder"
+  },
+  {
+   "name": "Pseudocerotidae",
+   "parent": "Cotylea",
+   "rank": "family"
+  },
+  {
+   "name": "Tricladida",
+   "parent": "Rhabditophora",
+   "rank": "order"
+  },
+  {
+   "name": "Continenticola",
+   "parent": "Tricladida",
+   "rank": "suborder"
+  },
+  {
+   "name": "Dugesiidae",
+   "parent": "Continenticola",
+   "rank": "family"
+  },
+  {
+   "name": "Geoplanidae",
+   "parent": "Continenticola",
+   "rank": "family"
+  },
+  {
+   "name": "Trematoda",
+   "parent": "Platyhelminthes",
+   "rank": "class"
+  },
+  {
+   "name": "Digenea",
+   "parent": "Trematoda",
+   "rank": "subclass"
+  },
+  {
+   "name": "Plagiorchiida",
+   "parent": "Digenea",
+   "rank": "order"
+  },
+  {
+   "name": "Fasciolidae",
+   "parent": "Plagiorchiida",
+   "rank": "family"
+  },
+  {
+   "name": "Diplostomida",
+   "parent": "Digenea",
+   "rank": "order"
+  },
+  {
+   "name": "Schistosomatidae",
+   "parent": "Diplostomida",
+   "rank": "family"
+  },
+  {
+   "name": "Leucochloridiidae",
+   "parent": "Diplostomida",
+   "rank": "family"
+  },
+  {
+   "name": "Monogenea",
+   "parent": "Platyhelminthes",
+   "rank": "class"
+  },
+  {
+   "name": "Monopisthocotylea",
+   "parent": "Monogenea",
+   "rank": "subclass"
+  },
+  {
+   "name": "Gyrodactylidea",
+   "parent": "Monopisthocotylea",
+   "rank": "order"
+  },
+  {
+   "name": "Gyrodactylidae",
+   "parent": "Gyrodactylidea",
+   "rank": "family"
+  },
+  {
+   "name": "Bellerophontida",
+   "parent": "Gastropoda",
+   "rank": "order"
+  },
+  {
+   "name": "Bellerophontidae",
+   "parent": "Bellerophontida",
+   "rank": "family"
+  },
+  {
+   "name": "Murchisoniidae",
+   "parent": "Gastropoda",
+   "rank": "family"
+  },
+  {
+   "name": "Dendropupidae",
+   "parent": "Gastropoda",
+   "rank": "family"
+  },
+  {
+   "name": "Pleurotomariida",
+   "parent": "Vetigastropoda",
+   "rank": "order"
+  },
+  {
+   "name": "Pleurotomariidae",
+   "parent": "Pleurotomariida",
+   "rank": "family"
+  },
+  {
+   "name": "Nerineoidea",
+   "parent": "Heterobranchia",
+   "rank": "superfamily"
+  },
+  {
+   "name": "Nerineidae",
+   "parent": "Nerineoidea",
+   "rank": "family"
+  },
+  {
+   "name": "Cerithioidea",
+   "parent": "Caenogastropoda",
+   "rank": "superfamily"
+  },
+  {
+   "name": "Turritellidae",
+   "parent": "Cerithioidea",
+   "rank": "family"
+  },
+  {
+   "name": "Littorinimorpha",
+   "parent": "Caenogastropoda",
+   "rank": "order"
+  },
+  {
+   "name": "Cypraeidae",
+   "parent": "Littorinimorpha",
+   "rank": "family"
+  },
+  {
+   "name": "Architaenioglossa",
+   "parent": "Caenogastropoda",
+   "rank": "order"
+  },
+  {
+   "name": "Ampullariidae",
+   "parent": "Architaenioglossa",
+   "rank": "family"
+  },
+  {
+   "name": "Neomphaliones",
+   "parent": "Gastropoda",
+   "rank": "subclass"
+  },
+  {
+   "name": "Neomphalida",
+   "parent": "Neomphaliones",
+   "rank": "order"
+  },
+  {
+   "name": "Peltospiridae",
+   "parent": "Neomphalida",
+   "rank": "family"
+  },
+  {
+   "name": "Nudibranchia",
+   "parent": "Euthyneura",
+   "rank": "order"
+  },
+  {
+   "name": "Glaucidae",
+   "parent": "Nudibranchia",
+   "rank": "family"
+  },
+  {
+   "name": "Aplysiida",
+   "parent": "Euthyneura",
+   "rank": "order"
+  },
+  {
+   "name": "Aplysiidae",
+   "parent": "Aplysiida",
+   "rank": "family"
+  },
+  {
+   "name": "Pteropoda",
+   "parent": "Euthyneura",
+   "rank": "order"
+  },
+  {
+   "name": "Limacinidae",
+   "parent": "Pteropoda",
+   "rank": "family"
+  },
+  {
+   "name": "Helicidae",
+   "parent": "Stylommatophora",
+   "rank": "family"
+  },
+  {
+   "name": "Ariolimacidae",
+   "parent": "Stylommatophora",
+   "rank": "family"
+  },
+  {
+   "name": "Eugereonidae",
+   "parent": "Palaeodictyoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Lithomanteidae",
+   "parent": "Palaeodictyoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Triadophlebiomorpha",
+   "parent": "Odonatoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Triadophlebiidae",
+   "parent": "Triadophlebiomorpha",
+   "rank": "family"
+  },
+  {
+   "name": "Xyelidae",
+   "parent": "Hymenoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Vespidae",
+   "parent": "Hymenoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Mecoptera",
+   "parent": "Antliophora",
+   "rank": "order"
+  },
+  {
+   "name": "Mesopsychidae",
+   "parent": "Mecoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Phasmatodea",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Susumaniidae",
+   "parent": "Phasmatodea",
+   "rank": "family"
+  },
+  {
+   "name": "Phylliidae",
+   "parent": "Phasmatodea",
+   "rank": "family"
+  },
+  {
+   "name": "Paraneoptera",
+   "parent": "Neoptera",
+   "rank": "superorder"
+  },
+  {
+   "name": "Hemiptera",
+   "parent": "Paraneoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Heteroptera",
+   "parent": "Hemiptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Nepomorpha",
+   "parent": "Heteroptera",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Dermaptera",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Archidermaptera",
+   "parent": "Dermaptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Protodiplatyidae",
+   "parent": "Archidermaptera",
+   "rank": "family"
+  },
+  {
+   "name": "Manipulatoridae",
+   "parent": "Blattodea",
+   "rank": "family"
+  },
+  {
+   "name": "Mantodea",
+   "parent": "Dictyoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Santanmantidae",
+   "parent": "Mantodea",
+   "rank": "family"
+  },
+  {
+   "name": "Orthoptera",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Caelifera",
+   "parent": "Orthoptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Tetrigidae",
+   "parent": "Caelifera",
+   "rank": "family"
+  },
+  {
+   "name": "Blaberidae",
+   "parent": "Blattodea",
+   "rank": "family"
+  },
+  {
+   "name": "Palingeniidae",
+   "parent": "Ephemeroptera",
+   "rank": "family"
+  },
+  {
+   "name": "Panorpidae",
+   "parent": "Mecoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Acrididae",
+   "parent": "Caelifera",
+   "rank": "family"
+  },
+  {
+   "name": "Auchenorrhyncha",
+   "parent": "Hemiptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Cicadidae",
+   "parent": "Auchenorrhyncha",
+   "rank": "family"
+  },
+  {
+   "name": "Gerridae",
+   "parent": "Heteroptera",
+   "rank": "family"
+  },
+  {
+   "name": "Belostomatidae",
+   "parent": "Heteroptera",
+   "rank": "family"
+  },
+  {
+   "name": "Lucanidae",
+   "parent": "Coleoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Scarabaeidae",
+   "parent": "Coleoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Phasmatidae",
+   "parent": "Phasmatodea",
+   "rank": "family"
+  },
+  {
+   "name": "Odonata",
+   "parent": "Odonatoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Aeshnidae",
+   "parent": "Odonata",
+   "rank": "family"
+  },
+  {
+   "name": "Megaloptera",
+   "parent": "Neuropterida",
+   "rank": "order"
+  },
+  {
+   "name": "Corydalidae",
+   "parent": "Megaloptera",
+   "rank": "family"
+  },
+  {
+   "name": "Hymenopodidae",
+   "parent": "Mantodea",
+   "rank": "family"
+  },
+  {
+   "name": "Saturniidae",
+   "parent": "Lepidoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Bombycidae",
+   "parent": "Lepidoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Nematoida",
+   "parent": "Ecdysozoa",
+   "rank": "clade"
+  },
+  {
+   "name": "Nematoda",
+   "parent": "Nematoida",
+   "rank": "phylum"
+  },
+  {
+   "name": "Chromadorea",
+   "parent": "Nematoda",
+   "rank": "class"
+  },
+  {
+   "name": "Rhabditida",
+   "parent": "Chromadorea",
+   "rank": "order"
+  },
+  {
+   "name": "Rhabditidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Panagrolaimidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Ascarididae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Ancylostomatidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Onchocercidae",
+   "parent": "Rhabditida",
+   "rank": "family"
+  },
+  {
+   "name": "Enoplea",
+   "parent": "Nematoda",
+   "rank": "class"
+  },
+  {
+   "name": "Trichinellida",
+   "parent": "Enoplea",
+   "rank": "order"
+  },
+  {
+   "name": "Trichinellidae",
+   "parent": "Trichinellida",
+   "rank": "family"
+  },
+  {
+   "name": "Enoplida",
+   "parent": "Enoplea",
+   "rank": "order"
+  },
+  {
+   "name": "Palaeonematidae",
+   "parent": "Enoplida",
+   "rank": "family"
+  },
+  {
+   "name": "Nematomorpha",
+   "parent": "Nematoida",
+   "rank": "phylum"
+  },
+  {
+   "name": "Gordioida",
+   "parent": "Nematomorpha",
+   "rank": "class"
+  },
+  {
+   "name": "Gordiida",
+   "parent": "Gordioida",
+   "rank": "order"
+  },
+  {
+   "name": "Chordodidae",
+   "parent": "Gordiida",
+   "rank": "family"
+  },
+  {
+   "name": "Loricifera",
+   "parent": "Ecdysozoa",
+   "rank": "phylum"
+  },
+  {
+   "name": "Nanaloricida",
+   "parent": "Loricifera",
+   "rank": "order"
+  },
+  {
+   "name": "Nanaloricidae",
+   "parent": "Nanaloricida",
+   "rank": "family"
+  },
+  {
+   "name": "Rotifera",
+   "parent": "Spiralia",
+   "rank": "phylum"
+  },
+  {
+   "name": "Bdelloidea",
+   "parent": "Rotifera",
+   "rank": "class"
+  },
+  {
+   "name": "Philodinida",
+   "parent": "Bdelloidea",
+   "rank": "order"
+  },
+  {
+   "name": "Philodinidae",
+   "parent": "Philodinida",
+   "rank": "family"
+  },
+  {
+   "name": "Nemertea",
+   "parent": "Lophotrochozoa",
+   "rank": "phylum"
+  },
+  {
+   "name": "Pilidiophora",
+   "parent": "Nemertea",
+   "rank": "class"
+  },
+  {
+   "name": "Heteronemertea",
+   "parent": "Pilidiophora",
+   "rank": "order"
+  },
+  {
+   "name": "Lineidae",
+   "parent": "Heteronemertea",
+   "rank": "family"
+  },
+  {
    "name": "Holothuroidea",
    "parent": "Eleutherozoa",
    "rank": "class"
@@ -6923,20 +7648,12 @@
    "taxon": "Naegleriidae"
   },
   {
-   "id": "euglena_gracilis",
-   "taxon": "Euglenidae"
-  },
-  {
    "id": "ammodiscus_incertus",
    "taxon": "Ammodiscidae"
   },
   {
    "id": "echidnina_runnegari",
    "taxon": "Echidninidae"
-  },
-  {
-   "id": "noctiluca_scintillans",
-   "taxon": "Noctilucaceae"
   },
   {
    "id": "nummulites_gizehensis",
@@ -11069,6 +11786,394 @@
   {
    "id": "vampyrella_lateritia",
    "taxon": "Vampyrellidae"
+  },
+  {
+   "id": "canadia_spinosa",
+   "taxon": "Canadiidae"
+  },
+  {
+   "id": "kootenayscolex_barbarensis",
+   "taxon": "Annelida"
+  },
+  {
+   "id": "websteroprion_armstrongi",
+   "taxon": "Eunicida"
+  },
+  {
+   "id": "esconites_zelus",
+   "taxon": "Eunicida"
+  },
+  {
+   "id": "spirobranchus_giganteus",
+   "taxon": "Serpulidae"
+  },
+  {
+   "id": "eunice_aphroditois",
+   "taxon": "Eunicidae"
+  },
+  {
+   "id": "riftia_pachyptila",
+   "taxon": "Siboglinidae"
+  },
+  {
+   "id": "osedax_rubiplumus",
+   "taxon": "Siboglinidae"
+  },
+  {
+   "id": "palola_viridis",
+   "taxon": "Eunicidae"
+  },
+  {
+   "id": "arenicola_marina",
+   "taxon": "Arenicolidae"
+  },
+  {
+   "id": "alvinella_pompejana",
+   "taxon": "Alvinellidae"
+  },
+  {
+   "id": "aphrodita_aculeata",
+   "taxon": "Aphroditidae"
+  },
+  {
+   "id": "hermodice_carunculata",
+   "taxon": "Amphinomidae"
+  },
+  {
+   "id": "megascolides_australis",
+   "taxon": "Megascolecidae"
+  },
+  {
+   "id": "ctenodonta_nasuta",
+   "taxon": "Ctenodontidae"
+  },
+  {
+   "id": "panenka_canadensis",
+   "taxon": "Praecardiidae"
+  },
+  {
+   "id": "carbonicola_communis",
+   "taxon": "Anthracosiidae"
+  },
+  {
+   "id": "daonella_lommeli",
+   "taxon": "Halobiidae"
+  },
+  {
+   "id": "trigonia_costata",
+   "taxon": "Trigoniidae"
+  },
+  {
+   "id": "platyceramus_platinus",
+   "taxon": "Inoceramidae"
+  },
+  {
+   "id": "venericardia_planicosta",
+   "taxon": "Carditidae"
+  },
+  {
+   "id": "arctica_islandica",
+   "taxon": "Arcticidae"
+  },
+  {
+   "id": "mytilus_edulis",
+   "taxon": "Mytilidae"
+  },
+  {
+   "id": "magallana_gigas",
+   "taxon": "Ostreidae"
+  },
+  {
+   "id": "dreissena_polymorpha",
+   "taxon": "Dreissenidae"
+  },
+  {
+   "id": "teredo_navalis",
+   "taxon": "Teredinidae"
+  },
+  {
+   "id": "pecten_maximus",
+   "taxon": "Pectinidae"
+  },
+  {
+   "id": "margaritifera_margaritifera",
+   "taxon": "Margaritiferidae"
+  },
+  {
+   "id": "macrostomum_lignano",
+   "taxon": "Macrostomidae"
+  },
+  {
+   "id": "pseudobiceros_hancockanus",
+   "taxon": "Pseudocerotidae"
+  },
+  {
+   "id": "schmidtea_mediterranea",
+   "taxon": "Dugesiidae"
+  },
+  {
+   "id": "bipalium_kewense",
+   "taxon": "Geoplanidae"
+  },
+  {
+   "id": "platydemus_manokwari",
+   "taxon": "Geoplanidae"
+  },
+  {
+   "id": "gyrodactylus_salaris",
+   "taxon": "Gyrodactylidae"
+  },
+  {
+   "id": "leucochloridium_paradoxum",
+   "taxon": "Leucochloridiidae"
+  },
+  {
+   "id": "fasciola_hepatica",
+   "taxon": "Fasciolidae"
+  },
+  {
+   "id": "schistosoma_mansoni",
+   "taxon": "Schistosomatidae"
+  },
+  {
+   "id": "aldanella_attleborensis",
+   "taxon": "Gastropoda"
+  },
+  {
+   "id": "bellerophon_vasulites",
+   "taxon": "Bellerophontidae"
+  },
+  {
+   "id": "murchisonia_bilineata",
+   "taxon": "Murchisoniidae"
+  },
+  {
+   "id": "dendropupa_vetusta",
+   "taxon": "Dendropupidae"
+  },
+  {
+   "id": "pleurotomaria_anglica",
+   "taxon": "Pleurotomariidae"
+  },
+  {
+   "id": "nerinea_syriaca",
+   "taxon": "Nerineidae"
+  },
+  {
+   "id": "turritella_imbricataria",
+   "taxon": "Turritellidae"
+  },
+  {
+   "id": "bolinus_brandaris",
+   "taxon": "Muricidae"
+  },
+  {
+   "id": "cypraea_tigris",
+   "taxon": "Cypraeidae"
+  },
+  {
+   "id": "chrysomallon_squamiferum",
+   "taxon": "Peltospiridae"
+  },
+  {
+   "id": "glaucus_atlanticus",
+   "taxon": "Glaucidae"
+  },
+  {
+   "id": "aplysia_californica",
+   "taxon": "Aplysiidae"
+  },
+  {
+   "id": "pomacea_canaliculata",
+   "taxon": "Ampullariidae"
+  },
+  {
+   "id": "helix_pomatia",
+   "taxon": "Helicidae"
+  },
+  {
+   "id": "ariolimax_columbianus",
+   "taxon": "Ariolimacidae"
+  },
+  {
+   "id": "limacina_helicina",
+   "taxon": "Limacinidae"
+  },
+  {
+   "id": "strudiella_devonica",
+   "taxon": "Insecta"
+  },
+  {
+   "id": "lithomantis_carbonarius",
+   "taxon": "Lithomanteidae"
+  },
+  {
+   "id": "eugereon_boeckingi",
+   "taxon": "Eugereonidae"
+  },
+  {
+   "id": "triadophlebia_madygenica",
+   "taxon": "Triadophlebiidae"
+  },
+  {
+   "id": "triassoxyela_foveolata",
+   "taxon": "Xyelidae"
+  },
+  {
+   "id": "lichnomesopsyche_gloriae",
+   "taxon": "Mesopsychidae"
+  },
+  {
+   "id": "aclistophasma_echinulatum",
+   "taxon": "Susumaniidae"
+  },
+  {
+   "id": "scarabaeides_deperditus",
+   "taxon": "Nepomorpha"
+  },
+  {
+   "id": "archidermapteron_martynovi",
+   "taxon": "Protodiplatyidae"
+  },
+  {
+   "id": "manipulator_modificaputis",
+   "taxon": "Manipulatoridae"
+  },
+  {
+   "id": "santanmantis_axelrodi",
+   "taxon": "Santanmantidae"
+  },
+  {
+   "id": "eophyllium_messelensis",
+   "taxon": "Phylliidae"
+  },
+  {
+   "id": "palaeovespa_florissantia",
+   "taxon": "Vespidae"
+  },
+  {
+   "id": "proplebeia_dominicana",
+   "taxon": "Apidae"
+  },
+  {
+   "id": "electrotettix_attenboroughi",
+   "taxon": "Tetrigidae"
+  },
+  {
+   "id": "gromphadorhina_portentosa",
+   "taxon": "Blaberidae"
+  },
+  {
+   "id": "palingenia_longicauda",
+   "taxon": "Palingeniidae"
+  },
+  {
+   "id": "panorpa_communis",
+   "taxon": "Panorpidae"
+  },
+  {
+   "id": "schistocerca_gregaria",
+   "taxon": "Acrididae"
+  },
+  {
+   "id": "magicicada_septendecim",
+   "taxon": "Cicadidae"
+  },
+  {
+   "id": "lucanus_cervus",
+   "taxon": "Lucanidae"
+  },
+  {
+   "id": "phobaeticus_chani",
+   "taxon": "Phasmatidae"
+  },
+  {
+   "id": "anax_imperator",
+   "taxon": "Aeshnidae"
+  },
+  {
+   "id": "corydalus_cornutus",
+   "taxon": "Corydalidae"
+  },
+  {
+   "id": "scarabaeus_sacer",
+   "taxon": "Scarabaeidae"
+  },
+  {
+   "id": "hymenopus_coronatus",
+   "taxon": "Hymenopodidae"
+  },
+  {
+   "id": "vespa_mandarinia",
+   "taxon": "Vespidae"
+  },
+  {
+   "id": "lethocerus_indicus",
+   "taxon": "Belostomatidae"
+  },
+  {
+   "id": "dynastes_hercules",
+   "taxon": "Scarabaeidae"
+  },
+  {
+   "id": "gerris_lacustris",
+   "taxon": "Gerridae"
+  },
+  {
+   "id": "attacus_atlas",
+   "taxon": "Saturniidae"
+  },
+  {
+   "id": "eciton_burchellii",
+   "taxon": "Formicidae"
+  },
+  {
+   "id": "bombyx_mori",
+   "taxon": "Bombycidae"
+  },
+  {
+   "id": "spinoloricus_cinziae",
+   "taxon": "Nanaloricidae"
+  },
+  {
+   "id": "palaeonema_phyticum",
+   "taxon": "Palaeonematidae"
+  },
+  {
+   "id": "lineus_longissimus",
+   "taxon": "Lineidae"
+  },
+  {
+   "id": "spinochordodes_tellinii",
+   "taxon": "Chordodidae"
+  },
+  {
+   "id": "caenorhabditis_elegans",
+   "taxon": "Rhabditidae"
+  },
+  {
+   "id": "halicephalobus_mephisto",
+   "taxon": "Panagrolaimidae"
+  },
+  {
+   "id": "trichinella_spiralis",
+   "taxon": "Trichinellidae"
+  },
+  {
+   "id": "ascaris_lumbricoides",
+   "taxon": "Ascarididae"
+  },
+  {
+   "id": "necator_americanus",
+   "taxon": "Ancylostomatidae"
+  },
+  {
+   "id": "loa_loa",
+   "taxon": "Onchocercidae"
+  },
+  {
+   "id": "philodina_roseola",
+   "taxon": "Philodinidae"
   },
   {
    "id": "enhydra_lutris",

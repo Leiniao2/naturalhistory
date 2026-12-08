@@ -15,7 +15,6 @@ dickinsonia_menneri | Dickinsonia menneri | White Sea Dickinsonia | Proarticulat
 dickinsonia_tenuis | Dickinsonia tenuis | Slender Dickinsonia | Proarticulate | Detritivore | 8cm | Swim
 eoandromeda_octobrachiata | Eoandromeda octobrachiata | Eoandromeda | Stem ctenophore | Filter feeder | 4cm | Fixed
 eocyathispongia_qiania | Eocyathispongia qiania | Eocyathispongia | Sponge | Filter feeder | 0.12cm | Fixed
-euglena_gracilis | Euglena gracilis | Euglena | Euglenid | Omnivore | 0.005cm | Drift
 fractofusus_misrai | Fractofusus misrai | Fractofusus | Rangeomorph | Filter feeder | 15cm | Fixed
 funisia_dorothea | Funisia dorothea | Funisia | Tubular animal | Filter feeder | 30cm | Fixed
 ikaria_wariootia | Ikaria wariootia | Ikaria | Early bilaterian | Detritivore | 0.5cm | Swim
@@ -277,7 +276,6 @@ megachirella_wachtleri | Megachirella wachtleri | Megachirella | Squamate | Carn
 metoposaurus_krasiejowensis | Metoposaurus krasiejowensis | Metoposaurus | Temnospondyl | Carnivore | 200cm | Swim
 mixosaurus_cornalianus | Mixosaurus cornalianus | Mixosaurus | Ichthyosaur | Carnivore | 100cm | Swim
 morganucodon_watsoni | Morganucodon watsoni | Morganucodon | Early mammaliaform | Carnivore | 10cm | Ground
-noctiluca_scintillans | Noctiluca scintillans | Sea Sparkle | Dinoflagellate | Filter feeder | 0.08cm | Float
 nothosaurus_mirabilis | Nothosaurus mirabilis | Nothosaurus | Nothosaur | Carnivore | 350cm | Swim
 placerias_hesternus | Placerias hesternus | Placerias | Dicynodont therapsid | Herbivore | 350cm | Ground
 placodus_gigas | Placodus gigas | Placodus | Placodont | Carnivore | 200cm | Swim

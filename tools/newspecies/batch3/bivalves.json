@@ -1,0 +1,635 @@
+[
+ {
+  "id": "ctenodonta_nasuta",
+  "commonName": "Ctenodonta",
+  "scientificName": "Ctenodonta nasuta",
+  "kingdom": "Animalia",
+  "group": "Early bivalve",
+  "firstAge": "Ordovician",
+  "lastAge": "Ordovician",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 2.5,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/CtenodontaNasuta",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapScale": 0.6,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 4,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.7
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A small nut clam about 2-3 cm long from the Middle and Late Ordovician seas of North America. Its smooth, swollen shell was rounded in front and drawn out behind into a blunt snout, and a row of many small, comb-like teeth locked the two valves together along the hinge. It lived buried in the soft mud with its hind end up, and it is the oldest bivalve known to have had siphons, tubes that drew water down to its gills from above the sea floor."
+ },
+ {
+  "id": "panenka_canadensis",
+  "commonName": "Panenka",
+  "scientificName": "Panenka canadensis",
+  "kingdom": "Animalia",
+  "group": "Early bivalve",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 7,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/PanenkaCanadensis",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.7,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 5,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A large, round clam 6-8 cm across from the Devonian seas of eastern North America. Its thin, strongly swollen shell had its beaks in the middle of the hinge and was covered with many fine, crowded radial ribs. It probably lay reclined on one valve on the soft mud, filtering food from the water, and its relatives were among the commonest clams of the Devonian sea floor."
+ },
+ {
+  "id": "carbonicola_communis",
+  "commonName": "Carbonicola",
+  "scientificName": "Carbonicola communis",
+  "kingdom": "Animalia",
+  "group": "Freshwater mussel",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 5,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/CarbonicolaCommunis",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapScale": 0.6,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 5,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   }
+  ],
+  "description": "A freshwater mussel about 4-5 cm long from the rivers and lakes of the Late Carboniferous coal swamps of Europe. Its smooth, elongate oval shell had low beaks set well forward and a long, rounded hind end. It lived upright in the mud with its hind end up, filtering water through short siphons, and when floods buried it under fresh mud it could dig its way back up. Its shells are so common in the coal-bearing rocks that their changing shapes are used to tell the layers apart."
+ },
+ {
+  "id": "daonella_lommeli",
+  "commonName": "Daonella",
+  "scientificName": "Daonella lommeli",
+  "kingdom": "Animalia",
+  "group": "Early bivalve",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 8,
+  "startingPopulation": 6000,
+  "playable": true,
+  "model": "Models/Species/DaonellaLommeli",
+  "mapStyle": "Fixed",
+  "colonySize": 5,
+  "mapScale": 0.6,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.3
+   }
+  ],
+  "description": "A thin, almost flat clam 5-10 cm wide from the Middle Triassic seas of the Alps and the Tethys Ocean. Its half-moon-shaped shell had a long, straight hinge and fine radial ribs grouped in bundles. It lay on dark, oxygen-poor muddy sea floors in such numbers that its shells pave whole layers of rock, and its many short-lived species changed quickly through time."
+ },
+ {
+  "id": "trigonia_costata",
+  "commonName": "Trigonia",
+  "scientificName": "Trigonia costata",
+  "kingdom": "Animalia",
+  "group": "Early bivalve",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 6,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/TrigoniaCostata",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.6,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 7,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.75
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.5
+   }
+  ],
+  "description": "A thick, three-cornered clam 5-7 cm long from the Middle Jurassic seas of Europe. Its flank was covered with strong, rounded concentric ribs ending at a sharp keel, behind which lay a flat area with fine radial ribs, and big grooved hinge teeth locked its valves firmly together. It dug quickly into clean, shifting sand with its strong foot. Trigoniids were long known only as fossils until living relatives, Neotrigonia, were found off Australia in 1802."
+ },
+ {
+  "id": "platyceramus_platinus",
+  "commonName": "Platyceramus",
+  "scientificName": "Platyceramus platinus",
+  "kingdom": "Animalia",
+  "group": "Inoceramid",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 200,
+  "startingPopulation": 300,
+  "playable": true,
+  "model": "Models/Species/PlatyceramusPlatinus",
+  "mapStyle": "Fixed",
+  "colonySize": 2,
+  "mapScale": 1.0,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 6,
+  "hp": 12,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.5
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.4
+   }
+  ],
+  "description": "The largest bivalve known, a flat, roundish clam up to 3 metres across from the Late Cretaceous inland sea of North America, about 85 million years ago. Its huge, thin shell was marked by broad concentric ripples and lay on the soft chalky sea floor, its great width keeping it from sinking into the mud. Small fish sheltered between its valves, and their fossils are found inside the shells."
+ },
+ {
+  "id": "venericardia_planicosta",
+  "commonName": "Venericardia",
+  "scientificName": "Venericardia planicosta",
+  "kingdom": "Animalia",
+  "group": "Heterodont clam",
+  "firstAge": "Paleogene",
+  "lastAge": "Paleogene",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 10,
+  "startingPopulation": 2500,
+  "playable": true,
+  "model": "Models/Species/VenericardiaPlanicosta",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.65,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 7,
+  "hp": 6,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.8
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.4
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time."
+ },
+ {
+  "id": "arctica_islandica",
+  "commonName": "Ocean Quahog",
+  "scientificName": "Arctica islandica",
+  "kingdom": "Animalia",
+  "group": "Heterodont clam",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 11,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/ArcticaIslandica",
+  "mapStyle": "Fixed",
+  "colonySize": 3,
+  "mapScale": 0.7,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 6,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.8
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.8
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.3
+   }
+  ],
+  "description": "A thick, rounded clam about 10 cm across from the cold North Atlantic, covered in a glossy black-brown skin. It lives buried in sandy and muddy sea floors with only its short siphons showing, filtering plankton, and grows extremely slowly. It is the longest-lived animal known: one shell, nicknamed Ming, had laid down 507 yearly growth rings."
+ },
+ {
+  "id": "mytilus_edulis",
+  "commonName": "Blue Mussel",
+  "scientificName": "Mytilus edulis",
+  "kingdom": "Animalia",
+  "group": "Mussel",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 7,
+  "startingPopulation": 8000,
+  "playable": true,
+  "model": "Models/Species/MytilusEdulis",
+  "mapStyle": "Fixed",
+  "colonySize": 5,
+  "mapScale": 0.6,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 4,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.5
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   }
+  ],
+  "description": "A wedge-shaped mussel 5-10 cm long, glossy blue-black, found on rocky shores and in estuaries of the North Atlantic. It ties itself to rocks and to other mussels with strong golden byssus threads, forming dense beds that shelter many other animals. Each mussel filters a few litres of seawater an hour, and it is one of the most widely farmed and eaten shellfish."
+ },
+ {
+  "id": "magallana_gigas",
+  "commonName": "Pacific Oyster",
+  "scientificName": "Magallana gigas",
+  "kingdom": "Animalia",
+  "group": "Oyster",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 20,
+  "startingPopulation": 6000,
+  "playable": true,
+  "model": "Models/Species/MagallanaGigas",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapScale": 0.7,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 6,
+  "hp": 5,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.7
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   }
+  ],
+  "description": "A large oyster 10-25 cm long, native to the coasts of Japan, Korea and China, with a rough, frilly, elongate shell in white, grey and purple. It cements its deep lower valve to rock or to other oysters and builds reefs, filtering great amounts of water. It is the most farmed shellfish in the world and has spread to coasts on every continent except Antarctica, where it often pushes out native oysters."
+ },
+ {
+  "id": "dreissena_polymorpha",
+  "commonName": "Zebra Mussel",
+  "scientificName": "Dreissena polymorpha",
+  "kingdom": "Animalia",
+  "group": "Heterodont clam",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 2.5,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/DreissenaPolymorpha",
+  "mapStyle": "Fixed",
+  "colonySize": 5,
+  "mapScale": 0.6,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 3,
+  "hp": 3,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "reproduction_rate",
+    "expression": 1.0
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "group_defense",
+    "expression": 0.4
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.4
+   }
+  ],
+  "description": "A small freshwater mussel 2-3 cm long with a pointed, triangular shell striped with dark zigzags, native to the rivers around the Black and Caspian Seas. It anchors itself to any hard surface with byssus threads and breeds so fast that it forms crusts of thousands per square metre. Carried in ships' ballast water, it has invaded lakes and rivers across Europe and North America, clogging water pipes and smothering native mussels."
+ },
+ {
+  "id": "teredo_navalis",
+  "commonName": "Naval Shipworm",
+  "scientificName": "Teredo navalis",
+  "kingdom": "Animalia",
+  "group": "Shipworm",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Detritivore",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 30,
+  "startingPopulation": 4000,
+  "playable": true,
+  "model": "Models/Species/TeredoNavalis",
+  "mapStyle": "Fixed",
+  "colonySize": 2,
+  "mapScale": 0.7,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 3,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "burrowing",
+    "expression": 0.9
+   },
+   {
+    "gene": "decomposition",
+    "expression": 0.7
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.8
+   },
+   {
+    "gene": "filter_feeding",
+    "expression": 0.4
+   }
+  ],
+  "description": "Not a worm but a clam, found in seas around the world: its soft, pale, worm-like body grows 20-60 cm long, with only two tiny ridged shell valves left at its front end. It uses them to drill tunnels through sunken wood, lining them with chalk and digesting the sawdust with the help of bacteria in its gills. It has wrecked wooden ships, piers and dykes for centuries."
+ },
+ {
+  "id": "pecten_maximus",
+  "commonName": "Great Scallop",
+  "scientificName": "Pecten maximus",
+  "kingdom": "Animalia",
+  "group": "Scallop",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "SaltWater"
+  ],
+  "diet": "Filter feeder",
+  "sizeCm": 14,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/PectenMaximus",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapScale": 0.55,
+  "mapDefense": "Hide",
+  "attack": 1,
+  "defense": 5,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "vision_acuity",
+    "expression": 0.6
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "swimming_speed",
+    "expression": 0.4
+   }
+  ],
+  "description": "A large scallop 10-15 cm across from the north-east Atlantic, with a flat reddish-brown upper valve, a deeply cupped paler lower valve and two ears beside the straight hinge. It lies sunk into a hollow in sand or gravel, watching with up to 200 tiny blue eyes along the edge of its mantle. When a starfish comes near, it swims away by clapping its valves together and shooting out jets of water."
+ },
+ {
+  "id": "margaritifera_margaritifera",
+  "commonName": "Freshwater Pearl Mussel",
+  "scientificName": "Margaritifera margaritifera",
+  "kingdom": "Animalia",
+  "group": "Freshwater mussel",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater"
+  ],
+  "diet": "Filter feeder",
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 12,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/MargaritiferaMargaritifera",
+  "mapStyle": "Fixed",
+  "colonySize": 4,
+  "mapScale": 0.65,
+  "mapDefense": "Tighten",
+  "attack": 1,
+  "defense": 6,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "filter_feeding",
+    "expression": 0.9
+   },
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.5
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.4
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.3
+   }
+  ],
+  "description": "A large, thick, dark brown mussel 10-15 cm long that lives half buried in the gravel of clean, fast rivers in Europe and north-eastern North America. It can live for more than 100 years, among the longest of any invertebrate. Its tiny larvae spend their first months clinging to the gills of salmon or trout before dropping off to settle in the riverbed. Pearl fishing and polluted rivers have made it endangered."
+ }
+]

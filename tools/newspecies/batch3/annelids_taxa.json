@@ -1,0 +1,127 @@
+{
+ "taxa": [
+  {
+   "name": "Canadiidae",
+   "parent": "Annelida",
+   "rank": "family"
+  },
+  {
+   "name": "Eunicida",
+   "parent": "Errantia",
+   "rank": "order"
+  },
+  {
+   "name": "Eunicidae",
+   "parent": "Eunicida",
+   "rank": "family"
+  },
+  {
+   "name": "Aphroditidae",
+   "parent": "Phyllodocida",
+   "rank": "family"
+  },
+  {
+   "name": "Amphinomida",
+   "parent": "Annelida",
+   "rank": "order"
+  },
+  {
+   "name": "Amphinomidae",
+   "parent": "Amphinomida",
+   "rank": "family"
+  },
+  {
+   "name": "Sabellida",
+   "parent": "Sedentaria",
+   "rank": "order"
+  },
+  {
+   "name": "Siboglinidae",
+   "parent": "Sabellida",
+   "rank": "family"
+  },
+  {
+   "name": "Serpulidae",
+   "parent": "Sabellida",
+   "rank": "family"
+  },
+  {
+   "name": "Terebellida",
+   "parent": "Sedentaria",
+   "rank": "order"
+  },
+  {
+   "name": "Alvinellidae",
+   "parent": "Terebellida",
+   "rank": "family"
+  },
+  {
+   "name": "Arenicolidae",
+   "parent": "Sedentaria",
+   "rank": "family"
+  },
+  {
+   "name": "Megascolecidae",
+   "parent": "Crassiclitellata",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "canadia_spinosa",
+   "taxon": "Canadiidae"
+  },
+  {
+   "id": "kootenayscolex_barbarensis",
+   "taxon": "Annelida"
+  },
+  {
+   "id": "websteroprion_armstrongi",
+   "taxon": "Eunicida"
+  },
+  {
+   "id": "esconites_zelus",
+   "taxon": "Eunicida"
+  },
+  {
+   "id": "spirobranchus_giganteus",
+   "taxon": "Serpulidae"
+  },
+  {
+   "id": "eunice_aphroditois",
+   "taxon": "Eunicidae"
+  },
+  {
+   "id": "riftia_pachyptila",
+   "taxon": "Siboglinidae"
+  },
+  {
+   "id": "osedax_rubiplumus",
+   "taxon": "Siboglinidae"
+  },
+  {
+   "id": "palola_viridis",
+   "taxon": "Eunicidae"
+  },
+  {
+   "id": "arenicola_marina",
+   "taxon": "Arenicolidae"
+  },
+  {
+   "id": "alvinella_pompejana",
+   "taxon": "Alvinellidae"
+  },
+  {
+   "id": "aphrodita_aculeata",
+   "taxon": "Aphroditidae"
+  },
+  {
+   "id": "hermodice_carunculata",
+   "taxon": "Amphinomidae"
+  },
+  {
+   "id": "megascolides_australis",
+   "taxon": "Megascolecidae"
+  }
+ ]
+}

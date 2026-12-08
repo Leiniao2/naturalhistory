@@ -1,0 +1,186 @@
+{
+ "taxa": [
+  {
+   "name": "Eugereonidae",
+   "parent": "Palaeodictyoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Lithomanteidae",
+   "parent": "Palaeodictyoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Triadophlebiomorpha",
+   "parent": "Odonatoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Triadophlebiidae",
+   "parent": "Triadophlebiomorpha",
+   "rank": "family"
+  },
+  {
+   "name": "Xyelidae",
+   "parent": "Hymenoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Vespidae",
+   "parent": "Hymenoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Mecoptera",
+   "parent": "Antliophora",
+   "rank": "order"
+  },
+  {
+   "name": "Mesopsychidae",
+   "parent": "Mecoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Phasmatodea",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Susumaniidae",
+   "parent": "Phasmatodea",
+   "rank": "family"
+  },
+  {
+   "name": "Phylliidae",
+   "parent": "Phasmatodea",
+   "rank": "family"
+  },
+  {
+   "name": "Paraneoptera",
+   "parent": "Neoptera",
+   "rank": "superorder"
+  },
+  {
+   "name": "Hemiptera",
+   "parent": "Paraneoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Heteroptera",
+   "parent": "Hemiptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Nepomorpha",
+   "parent": "Heteroptera",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Dermaptera",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Archidermaptera",
+   "parent": "Dermaptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Protodiplatyidae",
+   "parent": "Archidermaptera",
+   "rank": "family"
+  },
+  {
+   "name": "Manipulatoridae",
+   "parent": "Blattodea",
+   "rank": "family"
+  },
+  {
+   "name": "Mantodea",
+   "parent": "Dictyoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Santanmantidae",
+   "parent": "Mantodea",
+   "rank": "family"
+  },
+  {
+   "name": "Orthoptera",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Caelifera",
+   "parent": "Orthoptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Tetrigidae",
+   "parent": "Caelifera",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "strudiella_devonica",
+   "taxon": "Insecta"
+  },
+  {
+   "id": "lithomantis_carbonarius",
+   "taxon": "Lithomanteidae"
+  },
+  {
+   "id": "eugereon_boeckingi",
+   "taxon": "Eugereonidae"
+  },
+  {
+   "id": "triadophlebia_madygenica",
+   "taxon": "Triadophlebiidae"
+  },
+  {
+   "id": "triassoxyela_foveolata",
+   "taxon": "Xyelidae"
+  },
+  {
+   "id": "lichnomesopsyche_gloriae",
+   "taxon": "Mesopsychidae"
+  },
+  {
+   "id": "aclistophasma_echinulatum",
+   "taxon": "Susumaniidae"
+  },
+  {
+   "id": "scarabaeides_deperditus",
+   "taxon": "Nepomorpha"
+  },
+  {
+   "id": "archidermapteron_martynovi",
+   "taxon": "Protodiplatyidae"
+  },
+  {
+   "id": "manipulator_modificaputis",
+   "taxon": "Manipulatoridae"
+  },
+  {
+   "id": "santanmantis_axelrodi",
+   "taxon": "Santanmantidae"
+  },
+  {
+   "id": "eophyllium_messelensis",
+   "taxon": "Phylliidae"
+  },
+  {
+   "id": "palaeovespa_florissantia",
+   "taxon": "Vespidae"
+  },
+  {
+   "id": "proplebeia_dominicana",
+   "taxon": "Apidae"
+  },
+  {
+   "id": "electrotettix_attenboroughi",
+   "taxon": "Tetrigidae"
+  }
+ ]
+}

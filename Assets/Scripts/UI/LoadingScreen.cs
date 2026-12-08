@@ -17,26 +17,143 @@ namespace NaturalHistory.UI
     // Keys: Enter or Space continues.
     public class LoadingScreen
     {
-        // How the game works, a sentence each (translated in Localization/*.json)
+        // How the game works, a sentence each (translated in Localization/*.json). Keep these in step
+        // with the rules: when a rule a tip states changes, change the tip (and its translations) too.
         private static readonly string[] Tips =
         {
             "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
             "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
-            "Animals more than ten times apart in size can't fight. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
+            "Animals more than ten times apart in size can't fight, unless one is the other's prey. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
             "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
-            "Reproducing needs an action, EP and a free tile next to the animal that suits it. Point at a greyed-out button to see what is missing.",
+            "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it rests three turns. Point at a greyed-out button to see what is missing.",
             "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
             "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
             "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
-            "Hunters swallow their prey whole and heal by the HP it had left, unless spines, a shell or ink stop them.",
+            "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
+            "An animal with an ink cloud slips away to a free neighbouring tile when attacked, and the tile it left goes dark until the end of the next turn.",
+            "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them.",
             "The climate keeps changing: rising seas, spreading deserts and ice can force your animals to move to another tile.",
             "Press U to see under the sea or the ground, and K for the sky.",
             "Enter takes you to the next animal awaiting orders, or ends the turn when none is left; Shift+Enter ends the turn at once. Tab picks the next animal on a tile.",
-            "A species you have lost every group of can be revived from the Evolution Tree for EP.",
+            "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",
+            "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
+            "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
+            "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
             "New wild animals only appear out of your sight, and fewer of them in the later periods.",
+            "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
+            "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
+            "Grazers and other plant eaters find food where their habitat grows; hunters need their prey on the tile or next to it.",
+            "Omnivores get by on either plants of their habitat or their listed prey, so they go hungry less often than pure hunters.",
+            "Scavengers need other animals on their tile or next to it: they live off what the others leave.",
+            "A hunter only eats what its prey list names: open its card in the Encyclopedia to see the whole food web.",
+            "Parasites need a host on their tile or next to it, or they go hungry.",
+            "Groups with no food within reach come up first when the turn begins, so you can move them to food.",
+            "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
+            "Ice, desert and tundra are the harshest ground for animals that don't live there.",
+            "Freshwater animals suffer in the sea, and sea animals in fresh water.",
+            "Fliers up in the sky pass over any ground without harm.",
+            "Mountains are out of reach for all but mountain animals; walkers can't enter water, and swimmers can't go on land.",
+            "Each tile has niches, and a niche holds one group: herbivores, carnivores, scavengers and microbes can share a land tile.",
+            "In the sea, plankton, filter feeders, predators and seabed animals each have their own niche on a tile.",
+            "From the Cretaceous, where flowering plants grow, land tiles gain a niche for pollinators.",
+            "From the Jurassic, where large seaweeds grow, sea tiles gain a niche for grazers.",
+            "Mountain summits have a niche of their own in the sky layer.",
+            "Each tile you move costs an action. An attack needs an action left when you arrive next to the foe.",
+            "A group attacks at most once a turn, and attacking uses up the rest of its actions.",
+            "Point at a tile beyond this turn's reach to give a longer order: the group carries on along the way at the start of each turn.",
+            "A gold marker on a long path shows where each turn's move will end.",
+            "A group under a long order doesn't come up for orders; give it a new order to change its course.",
+            "Sessile and drifting life acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more.",
+            "Damage grows with the attacker's attack over the defender's defense, and with the attacker's size over the defender's.",
+            "A defender that survives strikes back, by its own defense over your attack and its size over yours.",
+            "The biggest group on a tile defends first; the next only once it is wiped out.",
+            "Wiping out a foreign group earns EP, more for a stronger one.",
+            "A group at 0 HP is wiped out.",
+            "Species of later periods are stronger: attack, defense and HP grow by a fifth for each period after the Ediacaran.",
+            "An evolved species is always at least a tenth stronger than the one it evolved from, so evolving never weakens you.",
+            "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
+            "A poisoned group loses HP each turn instead of healing.",
+            "A stunned or held group loses its actions for the next turn.",
+            "Spiny animals hurt whoever attacks them, and can't be swallowed whole.",
+            "A crushing bite gets through shells and rolled-up armour, and swallows even spiny prey.",
+            "Pack hunters hit harder with a friend next to their target.",
+            "Herds and schools take less damage with a friend next to them.",
+            "An ambusher that hasn't moved this turn strikes without a counterattack, unless the target is vigilant.",
+            "A charger hits harder after it has moved that turn.",
+            "Animals that can regenerate heal twice as fast.",
+            "An animal that can shed a limb survives one killing blow with 1 HP.",
+            "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
+            "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
+            "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",
+            "Prolific breeders can reproduce every two turns.",
+            "Swarms and blood feeders can attack animals of any bigger size.",
+            "Special actions can't kill: they leave a foe at 1 HP at least. Only a normal attack finishes it off.",
+            "Wild animals and computer players use special actions too, when the moment suits them.",
+            "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
+            "Point at a Function or Behavior to see its task and how far your species has got with it.",
+            "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
+            "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
+            "Each Function and Behavior helps your groups of that species: healing, less damage, cheaper breeding, cheaper evolving, more EP and more.",
+            "Wild animals fight with their species' base numbers: Functions and Behaviors are only for players' animals.",
+            "Some abilities need a Function or Behavior before your groups can use them; wild animals always have theirs.",
+            "Each species has its own Functions and Behaviors trees, but Evolution Points are shared by all your species.",
+            "To evolve, a group must stand on or next to a tile the new species can live on, and the new species' period must have begun.",
+            "Evolving changes only that one group, for good; your other groups of the species stay as they are.",
+            "Once one of your groups has evolved into a species, your other groups of its ancestor can't take the same step, but they can evolve into others.",
+            "What one player evolves never stops another from evolving the same species.",
+            "The young and a group that has just evolved can't act until the next turn.",
+            "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
+            "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
+            "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
+            "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
+            "Each habitat center earns EP every turn, and holds its tile and the six around it.",
+            "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
+            "Found center settles a group down into a new habitat center: the group is gone, and the center earns EP every turn.",
+            "A new habitat center must be more than three tiles from every other one, anyone's.",
+            "Your last animal can't settle down into a habitat center.",
+            "A rival's animal walking onto one of your habitat centers destroys it. Guard them.",
+            "Each of your groups claims its tile and the six around it, unless another player or a wild group holds them.",
+            "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
+            "Cull removes a group for good and gives back the EP reproducing it would cost.",
+            "Discoveries only come from moving: what is already in sight when a game begins brings nothing.",
+            "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action, or another birth at once.",
+            "Meeting a wild animal for the first time brings a first-encounter card, and meeting a rival's animals and centers brings rewards too.",
+            "You see three tiles round each of your groups, counting its own, and all of your territory.",
+            "Tiles you have seen but can't see now are dimmed, and their animals are hidden.",
+            "Keen eyes, echolocation and electroreception let an animal see a tile further.",
+            "Now and then a natural event strikes: tornadoes, sandstorms, blizzards, floods, eruptions, tsunamis, earthquakes.",
+            "A natural event takes half the HP of every group it hits, and up to three quarters from the layer it hits hardest.",
+            "Storms hit fliers in the sky hardest, tsunamis what lives in the water, earthquakes what lives underground.",
+            "Each of your groups that lives through a natural event earns EP: hard times drive evolution.",
+            "Each period lasts a number of turns, and the date moves on smoothly through it.",
+            "When a new period begins, the map, the climate and the wild animals change; your animals and territory carry on.",
+            "When the climate moves the sea, the ice or the deserts, a notice tells you which of your animals had to move.",
+            "The Geologic Time panel opens when a new period begins: see what is coming next.",
+            "Wild animals don't evolve, and each species reproduces only up to a few groups.",
+            "New wild animals are close relatives of your own species, cousins that will compete with you for food and space.",
+            "In the Ediacaran and Cambrian, new wild animals appear only on the sea floor.",
+            "Computer players play by your rules, each in its own style: some attack, some spread, some evolve fast, some play safe.",
+            "A rival player's animal on one of your bioworks takes it over, and a hunter of its builders can wreck a reef, a nest or a web.",
+            "Bioworks of the same kind side by side help each other: reefs grow into barrier reefs.",
+            "A spider web stops other animals entering its tile for the turn.",
+            "Any diet a biowork feeds finds food on its tile and next to it, for anyone's animals.",
+            "Bioworks die off when the climate leaves their range: corals bleach in seas too hot.",
+            "Wild animals build too: a wild biowork draws wild animals, and any of yours on it claims it.",
+            "Your realm's abilities work where your animals stand: in the cold, by rivers, on coasts, in your territory and more.",
+            "Each realm has iconic animals; look for them on the realm cards when you choose your realm.",
+            "Every game starts with three animals; in the Ediacaran they are the three founding protists.",
+            "Starting in a later period offers the animals nearest the root of the tree for that period.",
+            "Starters that feed themselves off their habitat, like grazers and filter feeders, are easier than hunters, which need prey nearby.",
+            "Drag the map with any mouse button, or pan with WASD, the arrow keys or the screen edges; the scroll wheel zooms.",
+            "Space brings the camera back to the selected animal.",
+            "The map wraps east to west: keep going and you come round again.",
+            "Click or drag on the minimap to move the camera there.",
+            "Press Escape for the pause menu, where you can save, load and change settings.",
         };
         private const float TipSeconds = 8f;
-        private int tipIndex = -1;
+        // Tips go in a shuffled order kept for the session, so every one shows before any repeats
+        private static int[] tipOrder;
+        private static int tipPos;
         private float tipShownAt;
 
         private readonly VisualElement overlay, art, portrait;
@@ -95,7 +212,6 @@ namespace NaturalHistory.UI
             art.style.backgroundImage = tex != null ? new StyleBackground(tex) : new StyleBackground(StyleKeyword.None);
             var shown = GameDataLoader.Species?.Where(s => !string.IsNullOrEmpty(s.model)).ToList();
             ShowSpecies(shown != null && shown.Count > 0 ? shown[rng.Next(shown.Count)] : null);
-            tipIndex = rng.Next(Tips.Length) - 1;
             NextTip();
             continueButton.AddToClassList("hidden");
             overlay.RemoveFromClassList("hidden");
@@ -129,9 +245,14 @@ namespace NaturalHistory.UI
         private void NextTip()
         {
             if (tip == null) return;
-            tipIndex = (tipIndex + 1) % Tips.Length;
+            if (tipOrder == null || tipPos >= tipOrder.Length)
+            {
+                var rng = new System.Random();
+                tipOrder = Enumerable.Range(0, Tips.Length).OrderBy(_ => rng.Next()).ToArray();
+                tipPos = 0;
+            }
             if (tipHead != null) tipHead.text = Loc.T("Tip");
-            tip.text = Loc.T(Tips[tipIndex]);
+            tip.text = Loc.T(Tips[tipOrder[tipPos++]]);
             tipShownAt = Time.unscaledTime;
         }
 

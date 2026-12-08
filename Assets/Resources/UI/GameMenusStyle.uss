@@ -2128,12 +2128,14 @@
     justify-content: center;
 }
 
-.main-menu-title {
-    font-size: 78px;
-    -unity-font-style: bold;
-    color: rgb(244, 226, 170);
-    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.85);
-    white-space: normal;
+/* the game's logo (steam/logo, made by tools/logo): emblem and wordmark, 1080x340, shown across the menu's width */
+.main-menu-logo {
+    width: 470px;
+    height: 148px;
+    margin-left: -8px;
+    margin-bottom: 14px;
+    background-image: url("Logo/main_menu_logo.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .main-menu-subtitle {
