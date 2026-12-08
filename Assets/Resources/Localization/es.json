@@ -1165,6 +1165,10 @@
    "v": "Un perro cazador del tamaño de un lobo pero más pesado, de la América de la Edad de Hielo, de unos 1,7 m de largo y 60-70 kg, con cabeza ancha y enormes dientes trituradores de huesos. El ADN antiguo muestra que no era un pariente cercano del lobo gris, sino un linaje separado desde hacía millones de años. Sus manadas cazaban caballos, bisontes y perezosos terrestres jóvenes, y desapareció con ellos hace unos 13.000 años."
   },
   {
+   "k": "Abalone",
+   "v": "Abulones"
+  },
+  {
    "k": "Acantherpestes",
    "v": "Acantherpestes"
   },
@@ -1701,8 +1705,16 @@
    "v": "Cardítidos"
   },
   {
+   "k": "Carnivoran",
+   "v": "Carnívoros"
+  },
+  {
    "k": "Carolinites",
    "v": "Carolinites"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "Peces cartilaginosos"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1763,10 @@
   {
    "k": "Cheiracanthus",
    "v": "Cheiracanthus"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "Quelicerados"
   },
   {
    "k": "Chiton",
@@ -1833,6 +1849,10 @@
    "v": "Continentícolas"
   },
   {
+   "k": "Coral",
+   "v": "Corales"
+  },
+  {
    "k": "Corydalidae",
    "v": "Corydálidos"
   },
@@ -1863,6 +1883,10 @@
   {
    "k": "Cupressocrinites",
    "v": "Cupressocrinites"
+  },
+  {
+   "k": "Cynodont",
+   "v": "Cinodontos"
   },
   {
    "k": "Cypraeidae",
@@ -1935,6 +1959,10 @@
   {
    "k": "Dinomischus",
    "v": "Dinomischus"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "Dinosaurios"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2701,10 @@
    "v": "Margaritiféridos"
   },
   {
+   "k": "Marine reptile",
+   "v": "Reptiles marinos"
+  },
+  {
    "k": "Marsh marigold",
    "v": "Hierba centella"
   },
@@ -3115,6 +3147,10 @@
   {
    "k": "Oreodont",
    "v": "Oreodonte"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "Ornitisquios"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3649,10 @@
    "v": "Sauripterus"
   },
   {
+   "k": "Sauropod",
+   "v": "Saurópodos"
+  },
+  {
    "k": "Sawfly",
    "v": "Mosca de sierra"
   },
@@ -3695,6 +3735,10 @@
   {
    "k": "Snowy Owl",
    "v": "Búho nival"
+  },
+  {
+   "k": "Social insect",
+   "v": "Insectos sociales"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3829,10 @@
    "v": "Syllipsimopodi"
   },
   {
+   "k": "Synapsid",
+   "v": "Sinápsidos"
+  },
+  {
    "k": "Syncarid",
    "v": "Sincárido"
   },
@@ -3815,6 +3863,10 @@
   {
    "k": "Teredinidae",
    "v": "Terédinidos"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "Artrópodos terrestres"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4049,10 @@
    "v": "Thectardis"
   },
   {
+   "k": "Theropod",
+   "v": "Terópodos"
+  },
+  {
    "k": "Thistle",
    "v": "Cardo"
   },
@@ -4121,6 +4177,10 @@
    "v": "Undina"
   },
   {
+   "k": "Ungulate",
+   "v": "Ungulados"
+  },
+  {
    "k": "Unionida",
    "v": "Uniónidos"
   },
@@ -4201,8 +4261,16 @@
    "v": "Cebolla silvestre"
   },
   {
+   "k": "Worm",
+   "v": "Gusanos"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xenacanthus"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "Xenartros"
   },
   {
    "k": "Xianglong",

@@ -1701,8 +1701,16 @@
    "v": "가디타과"
   },
   {
+   "k": "Carnivoran",
+   "v": "식육목"
+  },
+  {
    "k": "Carolinites",
    "v": "카롤리니테스"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "연골어류"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1759,10 @@
   {
    "k": "Cheiracanthus",
    "v": "케이라칸투스"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "협각류"
   },
   {
    "k": "Chiton",
@@ -1865,6 +1877,10 @@
    "v": "쿠프레소크리니테스"
   },
   {
+   "k": "Cynodont",
+   "v": "견치류"
+  },
+  {
    "k": "Cypraeidae",
    "v": "개오지과"
   },
@@ -1935,6 +1951,10 @@
   {
    "k": "Dinomischus",
    "v": "디노미스쿠스"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "공룡"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2693,10 @@
    "v": "민물진주조개과"
   },
   {
+   "k": "Marine reptile",
+   "v": "해양 파충류"
+  },
+  {
    "k": "Marsh marigold",
    "v": "동의나물"
   },
@@ -3115,6 +3139,10 @@
   {
    "k": "Oreodont",
    "v": "오레오돈류"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "조반류"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3641,10 @@
    "v": "사우립테루스"
   },
   {
+   "k": "Sauropod",
+   "v": "용각류"
+  },
+  {
    "k": "Sawfly",
    "v": "잎벌"
   },
@@ -3695,6 +3727,10 @@
   {
    "k": "Snowy Owl",
    "v": "흰올빼미"
+  },
+  {
+   "k": "Social insect",
+   "v": "사회성 곤충"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3821,10 @@
    "v": "실립시모포디"
   },
   {
+   "k": "Synapsid",
+   "v": "단궁류"
+  },
+  {
    "k": "Syncarid",
    "v": "신카리다류"
   },
@@ -3815,6 +3855,10 @@
   {
    "k": "Teredinidae",
    "v": "배좀벌레조개과"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "육상 절지동물"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4041,10 @@
    "v": "텍타르디스"
   },
   {
+   "k": "Theropod",
+   "v": "수각류"
+  },
+  {
    "k": "Thistle",
    "v": "엉겅퀴"
   },
@@ -4121,6 +4169,10 @@
    "v": "운디나"
   },
   {
+   "k": "Ungulate",
+   "v": "유제류"
+  },
+  {
    "k": "Unionida",
    "v": "석패목"
   },
@@ -4201,8 +4253,16 @@
    "v": "야생 파"
   },
   {
+   "k": "Worm",
+   "v": "연충"
+  },
+  {
    "k": "Xenacanthus",
    "v": "크세나칸투스"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "빈치류"
   },
   {
    "k": "Xianglong",

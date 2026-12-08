@@ -1165,6 +1165,10 @@
    "v": "Un chien chasseur de la taille d'un loup mais plus lourd, de l'Amérique glaciaire, long d'environ 1,7 m pour 60 à 70 kg, à la tête large et aux énormes dents capables de broyer les os. L'ADN ancien montre qu'il n'était pas un proche cousin du loup gris mais une lignée séparée depuis des millions d'années. Ses meutes chassaient chevaux, bisons et jeunes paresseux terrestres, et il disparut avec eux il y a environ 13 000 ans."
   },
   {
+   "k": "Abalone",
+   "v": "Ormeaux"
+  },
+  {
    "k": "Acantherpestes",
    "v": "Acantherpestes"
   },
@@ -1701,8 +1705,16 @@
    "v": "Carditidés"
   },
   {
+   "k": "Carnivoran",
+   "v": "Carnivores"
+  },
+  {
    "k": "Carolinites",
    "v": "Carolinites"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "Poissons cartilagineux"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1763,10 @@
   {
    "k": "Cheiracanthus",
    "v": "Cheiracanthus"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "Chélicérates"
   },
   {
    "k": "Chiton",
@@ -1833,6 +1849,10 @@
    "v": "Continenticoles"
   },
   {
+   "k": "Coral",
+   "v": "Coraux"
+  },
+  {
    "k": "Corydalidae",
    "v": "Corydalidés"
   },
@@ -1863,6 +1883,10 @@
   {
    "k": "Cupressocrinites",
    "v": "Cupressocrinites"
+  },
+  {
+   "k": "Cynodont",
+   "v": "Cynodontes"
   },
   {
    "k": "Cypraeidae",
@@ -1935,6 +1959,10 @@
   {
    "k": "Dinomischus",
    "v": "Dinomischus"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "Dinosaures"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2701,10 @@
    "v": "Margaritiféridés"
   },
   {
+   "k": "Marine reptile",
+   "v": "Reptiles marins"
+  },
+  {
    "k": "Marsh marigold",
    "v": "Populage des marais"
   },
@@ -3115,6 +3147,10 @@
   {
    "k": "Oreodont",
    "v": "Oréodonte"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "Ornithischiens"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3649,10 @@
    "v": "Sauripterus"
   },
   {
+   "k": "Sauropod",
+   "v": "Sauropodes"
+  },
+  {
    "k": "Sawfly",
    "v": "Mouche à scie"
   },
@@ -3695,6 +3735,10 @@
   {
    "k": "Snowy Owl",
    "v": "Harfang des neiges"
+  },
+  {
+   "k": "Social insect",
+   "v": "Insectes sociaux"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3829,10 @@
    "v": "Syllipsimopodi"
   },
   {
+   "k": "Synapsid",
+   "v": "Synapsides"
+  },
+  {
    "k": "Syncarid",
    "v": "Syncaride"
   },
@@ -3815,6 +3863,10 @@
   {
    "k": "Teredinidae",
    "v": "Térédinidés"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "Arthropodes terrestres"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4049,10 @@
    "v": "Thectardis"
   },
   {
+   "k": "Theropod",
+   "v": "Théropodes"
+  },
+  {
    "k": "Thistle",
    "v": "Cirse"
   },
@@ -4121,6 +4177,10 @@
    "v": "Undina"
   },
   {
+   "k": "Ungulate",
+   "v": "Ongulés"
+  },
+  {
    "k": "Unionida",
    "v": "Unionida"
   },
@@ -4201,8 +4261,16 @@
    "v": "Ail sauvage"
   },
   {
+   "k": "Worm",
+   "v": "Vers"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xénacanthe"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "Xénarthres"
   },
   {
    "k": "Xianglong",

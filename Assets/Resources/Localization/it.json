@@ -1165,6 +1165,10 @@
    "v": "Un cane cacciatore grande come un lupo ma più pesante, dell'America glaciale, lungo circa 1,7 m e pesante 60-70 kg, con testa larga e enormi denti capaci di frantumare le ossa. Il DNA antico mostra che non era un parente stretto del lupo grigio ma una linea separatasi milioni di anni prima. I branchi cacciavano cavalli, bisonti e giovani bradipi terricoli e scomparvero con loro circa 13.000 anni fa."
   },
   {
+   "k": "Abalone",
+   "v": "Abaloni"
+  },
+  {
    "k": "Acantherpestes",
    "v": "Acantherpestes"
   },
@@ -1701,8 +1705,16 @@
    "v": "Carditidae"
   },
   {
+   "k": "Carnivoran",
+   "v": "Carnivori"
+  },
+  {
    "k": "Carolinites",
    "v": "Carolinites"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "Pesci cartilaginei"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1763,10 @@
   {
    "k": "Cheiracanthus",
    "v": "Cheiracanthus"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "Chelicerati"
   },
   {
    "k": "Chiton",
@@ -1833,6 +1849,10 @@
    "v": "Continenticoli"
   },
   {
+   "k": "Coral",
+   "v": "Coralli"
+  },
+  {
    "k": "Corydalidae",
    "v": "Coridalidi"
   },
@@ -1863,6 +1883,10 @@
   {
    "k": "Cupressocrinites",
    "v": "Cupressocrinites"
+  },
+  {
+   "k": "Cynodont",
+   "v": "Cinodonti"
   },
   {
    "k": "Cypraeidae",
@@ -1935,6 +1959,10 @@
   {
    "k": "Dinomischus",
    "v": "Dinomischus"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "Dinosauri"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2701,10 @@
    "v": "Margaritiferidae"
   },
   {
+   "k": "Marine reptile",
+   "v": "Rettili marini"
+  },
+  {
    "k": "Marsh marigold",
    "v": "Calta palustre"
   },
@@ -3115,6 +3147,10 @@
   {
    "k": "Oreodont",
    "v": "Oreodonte"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "Ornitischi"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3649,10 @@
    "v": "Sauripterus"
   },
   {
+   "k": "Sauropod",
+   "v": "Sauropodi"
+  },
+  {
    "k": "Sawfly",
    "v": "Tentredine"
   },
@@ -3695,6 +3735,10 @@
   {
    "k": "Snowy Owl",
    "v": "Civetta delle nevi"
+  },
+  {
+   "k": "Social insect",
+   "v": "Insetti sociali"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3829,10 @@
    "v": "Syllipsimopodi"
   },
   {
+   "k": "Synapsid",
+   "v": "Sinapsidi"
+  },
+  {
    "k": "Syncarid",
    "v": "Sincaride"
   },
@@ -3815,6 +3863,10 @@
   {
    "k": "Teredinidae",
    "v": "Teredinidae"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "Artropodi terrestri"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4049,10 @@
    "v": "Thectardis"
   },
   {
+   "k": "Theropod",
+   "v": "Teropodi"
+  },
+  {
    "k": "Thistle",
    "v": "Cardo"
   },
@@ -4121,6 +4177,10 @@
    "v": "Undina"
   },
   {
+   "k": "Ungulate",
+   "v": "Ungulati"
+  },
+  {
    "k": "Unionida",
    "v": "Unionida"
   },
@@ -4201,8 +4261,16 @@
    "v": "Cipolla selvatica"
   },
   {
+   "k": "Worm",
+   "v": "Vermi"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xenacanthus"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "Xenartri"
   },
   {
    "k": "Xianglong",

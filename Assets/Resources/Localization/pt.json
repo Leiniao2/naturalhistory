@@ -1165,6 +1165,10 @@
    "v": "Um cão caçador do tamanho de um lobo, porém mais pesado, da América da Era do Gelo, com cerca de 1,7 m de comprimento e 60 a 70 kg, cabeça larga e enormes dentes capazes de quebrar ossos. O DNA antigo mostra que não era parente próximo do lobo-cinzento, mas uma linhagem separada havia milhões de anos. Suas alcateias caçavam cavalos, bisões e preguiças-gigantes jovens, e desapareceu com elas há cerca de 13 mil anos."
   },
   {
+   "k": "Abalone",
+   "v": "Abalones"
+  },
+  {
    "k": "Acantherpestes",
    "v": "Acantherpestes"
   },
@@ -1701,8 +1705,16 @@
    "v": "Carditídeos"
   },
   {
+   "k": "Carnivoran",
+   "v": "Carnívoros"
+  },
+  {
    "k": "Carolinites",
    "v": "Carolinites"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "Peixes cartilaginosos"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1763,10 @@
   {
    "k": "Cheiracanthus",
    "v": "Cheiracanthus"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "Quelicerados"
   },
   {
    "k": "Chiton",
@@ -1833,6 +1849,10 @@
    "v": "Continentícolas"
   },
   {
+   "k": "Coral",
+   "v": "Corais"
+  },
+  {
    "k": "Corydalidae",
    "v": "Corydalídeos"
   },
@@ -1863,6 +1883,10 @@
   {
    "k": "Cupressocrinites",
    "v": "Cupressocrinites"
+  },
+  {
+   "k": "Cynodont",
+   "v": "Cinodontes"
   },
   {
    "k": "Cypraeidae",
@@ -1935,6 +1959,10 @@
   {
    "k": "Dinomischus",
    "v": "Dinomischus"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "Dinossauros"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2701,10 @@
    "v": "Margaritiferídeos"
   },
   {
+   "k": "Marine reptile",
+   "v": "Répteis marinhos"
+  },
+  {
    "k": "Marsh marigold",
    "v": "Malmequer-dos-brejos"
   },
@@ -3115,6 +3147,10 @@
   {
    "k": "Oreodont",
    "v": "Oreodonte"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "Ornitísquios"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3649,10 @@
    "v": "Sauripterus"
   },
   {
+   "k": "Sauropod",
+   "v": "Saurópodes"
+  },
+  {
    "k": "Sawfly",
    "v": "Vespa-serra"
   },
@@ -3695,6 +3735,10 @@
   {
    "k": "Snowy Owl",
    "v": "Coruja-das-neves"
+  },
+  {
+   "k": "Social insect",
+   "v": "Insetos sociais"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3829,10 @@
    "v": "Syllipsimopodi"
   },
   {
+   "k": "Synapsid",
+   "v": "Sinapsídeos"
+  },
+  {
    "k": "Syncarid",
    "v": "Sincárido"
   },
@@ -3815,6 +3863,10 @@
   {
    "k": "Teredinidae",
    "v": "Teredinídeos"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "Artrópodes terrestres"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4049,10 @@
    "v": "Thectardis"
   },
   {
+   "k": "Theropod",
+   "v": "Terópodes"
+  },
+  {
    "k": "Thistle",
    "v": "Cardo"
   },
@@ -4121,6 +4177,10 @@
    "v": "Undina"
   },
   {
+   "k": "Ungulate",
+   "v": "Ungulados"
+  },
+  {
    "k": "Unionida",
    "v": "Unionida"
   },
@@ -4201,8 +4261,16 @@
    "v": "Cebola-selvagem"
   },
   {
+   "k": "Worm",
+   "v": "Vermes"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xenacanthus"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "Xenartros"
   },
   {
    "k": "Xianglong",

@@ -1701,8 +1701,16 @@
    "v": "心蛤科"
   },
   {
+   "k": "Carnivoran",
+   "v": "食肉目动物"
+  },
+  {
    "k": "Carolinites",
    "v": "卡罗林虫"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "软骨鱼"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1759,10 @@
   {
    "k": "Cheiracanthus",
    "v": "掌棘鱼"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "螯肢动物"
   },
   {
    "k": "Chiton",
@@ -1865,6 +1877,10 @@
    "v": "松毬海百合"
   },
   {
+   "k": "Cynodont",
+   "v": "犬齿兽类"
+  },
+  {
    "k": "Cypraeidae",
    "v": "宝螺科"
   },
@@ -1935,6 +1951,10 @@
   {
    "k": "Dinomischus",
    "v": "高足杯虫"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "恐龙"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2693,10 @@
    "v": "珠蚌科"
   },
   {
+   "k": "Marine reptile",
+   "v": "海生爬行动物"
+  },
+  {
    "k": "Marsh marigold",
    "v": "驴蹄草"
   },
@@ -3115,6 +3139,10 @@
   {
    "k": "Oreodont",
    "v": "岳齿兽"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "鸟臀类恐龙"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3641,10 @@
    "v": "蜥鳍鱼"
   },
   {
+   "k": "Sauropod",
+   "v": "蜥脚类恐龙"
+  },
+  {
    "k": "Sawfly",
    "v": "叶蜂"
   },
@@ -3695,6 +3727,10 @@
   {
    "k": "Snowy Owl",
    "v": "雪鸮"
+  },
+  {
+   "k": "Social insect",
+   "v": "社会性昆虫"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3821,10 @@
    "v": "握腕蛸"
   },
   {
+   "k": "Synapsid",
+   "v": "合弓类"
+  },
+  {
    "k": "Syncarid",
    "v": "合虾"
   },
@@ -3815,6 +3855,10 @@
   {
    "k": "Teredinidae",
    "v": "船蛆科"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "陆生节肢动物"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4041,10 @@
    "v": "锥海绵"
   },
   {
+   "k": "Theropod",
+   "v": "兽脚类"
+  },
+  {
    "k": "Thistle",
    "v": "蓟"
   },
@@ -4121,6 +4169,10 @@
    "v": "翁迪纳鱼"
   },
   {
+   "k": "Ungulate",
+   "v": "有蹄类"
+  },
+  {
    "k": "Unionida",
    "v": "蚌目"
   },
@@ -4201,8 +4253,16 @@
    "v": "野葱"
   },
   {
+   "k": "Worm",
+   "v": "蠕虫"
+  },
+  {
    "k": "Xenacanthus",
    "v": "异刺鲨"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "异关节类"
   },
   {
    "k": "Xianglong",

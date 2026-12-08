@@ -1165,6 +1165,10 @@
    "v": "Ein wolfsgroßer, aber schwererer Jagdhund aus dem eiszeitlichen Amerika, etwa 1,7 m lang und 60–70 kg schwer, mit breitem Kopf und riesigen, knochenknackenden Zähnen. Alte DNA zeigt, dass er kein naher Verwandter des Wolfs war, sondern eine eigene Linie, die sich Millionen Jahre früher abgespalten hatte. Rudel jagten Pferde, Bisons und junge Riesenfaultiere und verschwanden mit ihnen vor etwa 13.000 Jahren."
   },
   {
+   "k": "Abalone",
+   "v": "Seeohren"
+  },
+  {
    "k": "Acantherpestes",
    "v": "Acantherpestes"
   },
@@ -1701,8 +1705,16 @@
    "v": "Carditidae"
   },
   {
+   "k": "Carnivoran",
+   "v": "Raubtiere"
+  },
+  {
    "k": "Carolinites",
    "v": "Carolinites"
+  },
+  {
+   "k": "Cartilaginous",
+   "v": "Knorpelfische"
   },
   {
    "k": "Cartorhynchus",
@@ -1751,6 +1763,10 @@
   {
    "k": "Cheiracanthus",
    "v": "Cheiracanthus"
+  },
+  {
+   "k": "Chelicerate",
+   "v": "Kieferklauenträger"
   },
   {
    "k": "Chiton",
@@ -1833,6 +1849,10 @@
    "v": "Continenticola"
   },
   {
+   "k": "Coral",
+   "v": "Korallen"
+  },
+  {
    "k": "Corydalidae",
    "v": "Corydalidae"
   },
@@ -1863,6 +1883,10 @@
   {
    "k": "Cupressocrinites",
    "v": "Cupressocrinites"
+  },
+  {
+   "k": "Cynodont",
+   "v": "Cynodontier"
   },
   {
    "k": "Cypraeidae",
@@ -1935,6 +1959,10 @@
   {
    "k": "Dinomischus",
    "v": "Dinomischus"
+  },
+  {
+   "k": "Dinosaur",
+   "v": "Dinosaurier"
   },
   {
    "k": "Diplostomida",
@@ -2673,6 +2701,10 @@
    "v": "Flussperlmuscheln"
   },
   {
+   "k": "Marine reptile",
+   "v": "Meeresreptilien"
+  },
+  {
    "k": "Marsh marigold",
    "v": "Sumpfdotterblume"
   },
@@ -3115,6 +3147,10 @@
   {
    "k": "Oreodont",
    "v": "Oreodont"
+  },
+  {
+   "k": "Ornithischian",
+   "v": "Vogelbeckensaurier"
   },
   {
    "k": "Orthoptera",
@@ -3613,6 +3649,10 @@
    "v": "Sauripterus"
   },
   {
+   "k": "Sauropod",
+   "v": "Sauropoden"
+  },
+  {
    "k": "Sawfly",
    "v": "Blattwespe"
   },
@@ -3695,6 +3735,10 @@
   {
    "k": "Snowy Owl",
    "v": "Schnee-Eule"
+  },
+  {
+   "k": "Social insect",
+   "v": "Staatenbildende Insekten"
   },
   {
    "k": "Social wasp",
@@ -3785,6 +3829,10 @@
    "v": "Syllipsimopodi"
   },
   {
+   "k": "Synapsid",
+   "v": "Synapsiden"
+  },
+  {
    "k": "Syncarid",
    "v": "Syncaride"
   },
@@ -3815,6 +3863,10 @@
   {
    "k": "Teredinidae",
    "v": "Schiffsbohrmuscheln"
+  },
+  {
+   "k": "Terrestrial arthropod",
+   "v": "Landgliederfüßer"
   },
   {
    "k": "Tetrigidae",
@@ -3997,6 +4049,10 @@
    "v": "Thectardis"
   },
   {
+   "k": "Theropod",
+   "v": "Theropoden"
+  },
+  {
    "k": "Thistle",
    "v": "Kratzdistel"
   },
@@ -4121,6 +4177,10 @@
    "v": "Undina"
   },
   {
+   "k": "Ungulate",
+   "v": "Huftiere"
+  },
+  {
    "k": "Unionida",
    "v": "Flussmuscheln"
   },
@@ -4201,8 +4261,16 @@
    "v": "Wildlauch"
   },
   {
+   "k": "Worm",
+   "v": "Würmer"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xenacanthus"
+  },
+  {
+   "k": "Xenarthran",
+   "v": "Nebengelenktiere"
   },
   {
    "k": "Xianglong",
