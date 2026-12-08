@@ -1,0 +1,5 @@
+# Videos are too large for git without LFS: keep them in local storage or a cloud drive, record their names in README.md
+*.mp4
+*.mov
+*.webm
+*.mkv
