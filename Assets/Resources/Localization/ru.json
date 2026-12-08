@@ -28785,6 +28785,10 @@
    "v": "Ключевой вид древа: первый из таксона «{0}»."
   },
   {
+   "k": "A key species of the tree: a landmark of its period.",
+   "v": "Ключевой вид древа: символ своего периода."
+  },
+  {
    "k": "It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land.",
    "v": "Он появится в одном из ваших центров обитания: там он не голодает и не страдает от неподходящей местности, но водным животным всё равно нужна вода, а наземным — суша."
   },

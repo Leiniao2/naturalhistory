@@ -164,7 +164,13 @@ namespace NaturalHistory.Evolution
         // The key species of the tree: the first species of each major group (Clades), the one
         // whose descendants make most of the group where several start it. About thirty in all;
         // any of them can be brought back once its period has begun (EvolutionManager.Reappear).
-        private static Dictionary<string, int> keys; // species → its group (index into Clades)
+        // The landmarks of their periods (Landmarks) are key species too, whatever group they start.
+        private static Dictionary<string, int> keys; // species → its group (index into Clades; -1 a landmark)
+        private static readonly string[] Landmarks =
+        {
+            "choanoflagellate", "dickinsonia_costata", "spriggina_floundersi", "chancelloria_eros",
+            "hallucigenia", "marrella_splendens", "tremataspis_mammillata",
+        };
         public static IReadOnlyCollection<string> KeySpecies { get { FindKeys(); return keys.Keys; } }
         public static bool IsKeySpecies(string id) { FindKeys(); return id != null && keys.ContainsKey(id); }
 
@@ -181,8 +187,8 @@ namespace NaturalHistory.Evolution
             return id != null && roots.Contains(id);
         }
 
-        // The name of the major group a key species starts ("Class Mammalia"), or null
-        public static string KeyClade(string id) { FindKeys(); return id != null && keys.TryGetValue(id, out var i) ? Clades[i].name : null; }
+        // The name of the major group a key species starts ("Class Mammalia"), or null (a landmark too)
+        public static string KeyClade(string id) { FindKeys(); return id != null && keys.TryGetValue(id, out var i) && i >= 0 ? Clades[i].name : null; }
 
         private static void FindKeys()
         {
@@ -206,6 +212,8 @@ namespace NaturalHistory.Evolution
                     .OrderByDescending(d => Descendants(d.id)).FirstOrDefault();
                 if (first != null && !keys.ContainsKey(first.id)) keys[first.id] = i;
             }
+            foreach (var id in Landmarks)
+                if (GameDataLoader.GetSpecies(id) != null && !keys.ContainsKey(id)) keys[id] = -1;
         }
 
         // Whether `species` can ever acquire `node` (isFunction: Function/morphology tree, else Behavior/ethology):
