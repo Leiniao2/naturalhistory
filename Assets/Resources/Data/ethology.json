@@ -81,12 +81,12 @@
         "decomposition"
       ],
       "description": "Feeding on the dead.",
+      "task": {
+        "kind": "famine",
+        "count": 1
+      },
       "effects": {
         "starveResist": 0.25
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 3
       }
     },
     {
@@ -104,12 +104,12 @@
         "carnivory"
       ],
       "description": "Hunting other animals (Anomalocaris).",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "eat",
-        "count": 3
+        "count": 2
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -125,12 +125,13 @@
       ],
       "unlocksGenes": [],
       "description": "Waiting hidden and striking at passing prey.",
-      "effects": {
-        "killHeal": 0.15
-      },
       "task": {
         "kind": "eat",
-        "count": 3
+        "count": 1,
+        "at": "forest"
+      },
+      "effects": {
+        "killHeal": 0.15
       }
     },
     {
@@ -146,12 +147,13 @@
       ],
       "unlocksGenes": [],
       "description": "Moving on when a food patch runs low.",
-      "effects": {
-        "starveResist": 0.15
-      },
       "task": {
-        "kind": "away",
-        "count": 9
+        "kind": "famine",
+        "count": 1,
+        "at": "away"
+      },
+      "effects": {
+        "speciesFinds": true
       }
     },
     {
@@ -167,12 +169,13 @@
       ],
       "unlocksGenes": [],
       "description": "Chasing prey down in open water.",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "eat",
-        "count": 4
+        "count": 1,
+        "at": "plains"
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -190,12 +193,10 @@
         "herbivory"
       ],
       "description": "Eating land plants.",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
-        "kind": "plants",
-        "count": 8,
+        "kind": "famine",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Early land plant",
           "Early vascular plant",
@@ -205,8 +206,10 @@
           "Liverwort",
           "Lycopsid",
           "Trimerophyte"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -222,12 +225,12 @@
       ],
       "unlocksGenes": [],
       "description": "Webs and trip-lines of silk.",
-      "effects": {
-        "freeHunt": true
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "freeHunt": true
       }
     },
     {
@@ -246,12 +249,12 @@
         "omnivory"
       ],
       "description": "Eating whatever is available.",
-      "effects": {
-        "starveResist": 0.3
-      },
       "task": {
-        "kind": "eat",
-        "count": 6
+        "kind": "famine",
+        "count": 2
+      },
+      "effects": {
+        "speciesFinds": true
       }
     },
     {
@@ -267,12 +270,13 @@
       ],
       "unlocksGenes": [],
       "description": "Creeping up on prey unseen.",
+      "task": {
+        "kind": "kill",
+        "count": 2,
+        "at": "forest"
+      },
       "effects": {
         "freeHunt": true
-      },
-      "task": {
-        "kind": "eat",
-        "count": 6
       }
     },
     {
@@ -288,16 +292,16 @@
       ],
       "unlocksGenes": [],
       "description": "Hunting together to take bigger prey.",
-      "effects": {
-        "killEp": 0.25
-      },
       "task": {
         "kind": "use",
-        "count": 7,
+        "count": 5,
         "what": [
           "howl"
         ],
         "or": "kill"
+      },
+      "effects": {
+        "kinStrength": true
       }
     },
     {
@@ -315,16 +319,16 @@
         "nectar_feeding"
       ],
       "description": "Drinking nectar and carrying pollen between flowers.",
-      "effects": {
-        "starveResist": 0.15
-      },
       "task": {
-        "kind": "plants",
-        "count": 17,
+        "kind": "reproduce",
+        "count": 3,
+        "at": "plants",
         "what": [
           "Flowering plant"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.15
       }
     },
     {
@@ -340,17 +344,17 @@
       ],
       "unlocksGenes": [],
       "description": "Eating fruit and spreading the seeds.",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
-        "kind": "plants",
-        "count": 17,
+        "kind": "famine",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Flowering plant",
           "Palm"
-        ],
-        "or": "forest"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -366,12 +370,13 @@
       ],
       "unlocksGenes": [],
       "description": "Hiding food for later (squirrels, jays).",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "cold"
+      },
       "effects": {
         "starveResist": 0.35
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 6
       }
     },
     {
@@ -387,17 +392,16 @@
       ],
       "unlocksGenes": [],
       "description": "Growing fungus gardens for food (leafcutter ants, termites).",
-      "effects": {
-        "starveResist": 0.3,
-        "income": 1
-      },
       "task": {
-        "kind": "plants",
-        "count": 17,
+        "kind": "build",
+        "count": 2,
+        "at": "plants",
         "what": [
           "Fungus"
-        ],
-        "or": "build"
+        ]
+      },
+      "effects": {
+        "fungusFood": true
       }
     },
     {
@@ -413,17 +417,17 @@
       ],
       "unlocksGenes": [],
       "description": "Grazing the new grasslands in herds.",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
-        "kind": "plants",
-        "count": 18,
+        "kind": "reproduce",
+        "count": 3,
+        "at": "plants",
         "what": [
           "Grass",
           "Sedge"
-        ],
-        "or": "plains"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -439,13 +443,13 @@
       ],
       "unlocksGenes": [],
       "description": "Using objects as tools.",
-      "effects": {
-        "evolveDiscount": 0.1,
-        "killEp": 0.25
-      },
       "task": {
         "kind": "eat",
-        "count": 8
+        "count": 3,
+        "at": "hungry"
+      },
+      "effects": {
+        "bigGame": true
       }
     },
     {
@@ -461,12 +465,13 @@
       ],
       "unlocksGenes": [],
       "description": "Running prey to exhaustion (humans).",
-      "effects": {
-        "counterResist": 0.25
-      },
       "task": {
         "kind": "kill",
-        "count": 5
+        "count": 3,
+        "at": "dry"
+      },
+      "effects": {
+        "counterResist": 0.25
       }
     },
     {
@@ -496,12 +501,12 @@
         "camouflage"
       ],
       "description": "Keeping still in cover.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -519,12 +524,12 @@
         "burrowing"
       ],
       "description": "Digging into the sediment to escape.",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "underMoves": true
       }
     },
     {
@@ -540,9 +545,6 @@
       ],
       "unlocksGenes": [],
       "description": "Curling into an armoured ball (trilobites, pill bugs).",
-      "effects": {
-        "swallowImmune": true
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -551,6 +553,9 @@
           "dermal_armour"
         ],
         "or": "defend"
+      },
+      "effects": {
+        "swallowImmune": true
       }
     },
     {
@@ -566,12 +571,13 @@
       ],
       "unlocksGenes": [],
       "description": "Dropping a limb or tail to escape.",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 1,
+        "at": "wounded"
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -587,12 +593,13 @@
       ],
       "unlocksGenes": [],
       "description": "Staying motionless so predators lose interest.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 2,
+        "at": "bigger"
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -608,9 +615,6 @@
       ],
       "unlocksGenes": [],
       "description": "A lightning-fast flick of the body away from danger (fish).",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -618,6 +622,9 @@
           "giant_axons"
         ],
         "or": "escape"
+      },
+      "effects": {
+        "ambushImmune": true
       }
     },
     {
@@ -633,12 +640,13 @@
       ],
       "unlocksGenes": [],
       "description": "Going limp until the predator gives up.",
-      "effects": {
-        "swallowImmune": true
-      },
       "task": {
         "kind": "escape",
-        "count": 6
+        "count": 2,
+        "at": "wounded"
+      },
+      "effects": {
+        "swallowImmune": true
       }
     },
     {
@@ -654,12 +662,13 @@
       ],
       "unlocksGenes": [],
       "description": "Flashing fake eyes to startle attackers.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "defend",
-        "count": 8
+        "count": 3,
+        "at": "bigger"
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -675,12 +684,13 @@
       ],
       "unlocksGenes": [],
       "description": "Many eyes: some watch while others feed.",
+      "task": {
+        "kind": "escape",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "ambushImmune": true
-      },
-      "task": {
-        "kind": "together",
-        "count": 18
       }
     },
     {
@@ -696,17 +706,16 @@
       ],
       "unlocksGenes": [],
       "description": "Ganging up to drive a predator away.",
-      "effects": {
-        "friendGuard": 0.15,
-        "counterBoost": 0.15
-      },
       "task": {
         "kind": "use",
-        "count": 8,
+        "count": 5,
         "what": [
           "alarm_call"
         ],
         "or": "attack"
+      },
+      "effects": {
+        "kinStrength": true
       }
     },
     {
@@ -722,12 +731,13 @@
       ],
       "unlocksGenes": [],
       "description": "Faking a broken wing to lure predators from the nest.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "defend",
-        "count": 9
+        "count": 4,
+        "at": "home"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -743,12 +753,13 @@
       ],
       "unlocksGenes": [],
       "description": "Leaping high to show predators you are too fit to chase.",
-      "effects": {
-        "guard": 0.15
-      },
       "task": {
         "kind": "escape",
-        "count": 7
+        "count": 3,
+        "at": "plains"
+      },
+      "effects": {
+        "guard": 0.15
       }
     },
     {
@@ -764,12 +775,13 @@
       ],
       "unlocksGenes": [],
       "description": "Pushing into the middle of the group so others are on the outside.",
-      "effects": {
-        "friendGuard": 0.2
-      },
       "task": {
-        "kind": "together",
-        "count": 11
+        "kind": "defend",
+        "count": 2,
+        "at": "crowd"
+      },
+      "effects": {
+        "kinGuard": true
       }
     },
     {
@@ -797,12 +809,13 @@
       ],
       "unlocksGenes": [],
       "description": "Spawning together on a cue from the moon or temperature.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 1,
+        "at": "crowd"
+      },
+      "effects": {
+        "breedEveryTurn": true
       }
     },
     {
@@ -818,12 +831,13 @@
       ],
       "unlocksGenes": [],
       "description": "Laying eggs in safe places.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 1,
+        "at": "home"
+      },
+      "effects": {
+        "rainBreedFree": true
       }
     },
     {
@@ -839,12 +853,13 @@
       ],
       "unlocksGenes": [],
       "description": "Staying close to a mate to keep rivals away.",
+      "task": {
+        "kind": "rival",
+        "count": 1,
+        "at": "crowd"
+      },
       "effects": {
         "breedDiscount": 0.15
-      },
-      "task": {
-        "kind": "reproduce",
-        "count": 3
       }
     },
     {
@@ -860,12 +875,13 @@
       ],
       "unlocksGenes": [],
       "description": "Staying with the eggs to drive off egg-eaters.",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 2,
+        "at": "home"
+      },
+      "effects": {
+        "homeFury": true
       }
     },
     {
@@ -881,12 +897,13 @@
       ],
       "unlocksGenes": [],
       "description": "Rival males compete after mating, inside the female.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 1,
+        "at": "crowd"
+      },
+      "effects": {
+        "evolveHalf": true
       }
     },
     {
@@ -902,12 +919,12 @@
       ],
       "unlocksGenes": [],
       "description": "Rituals that persuade a mate.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 5
+        "count": 3
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -923,12 +940,13 @@
       ],
       "unlocksGenes": [],
       "description": "Offering food to a mate.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "eat",
-        "count": 6
+        "count": 2,
+        "at": "crowd"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -944,12 +962,12 @@
       ],
       "unlocksGenes": [],
       "description": "Females choose the best-looking or best-sounding male.",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "evolveHalf": true
       }
     },
     {
@@ -965,12 +983,12 @@
       ],
       "unlocksGenes": [],
       "description": "Elaborate dances performed for a mate.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -986,12 +1004,13 @@
       ],
       "unlocksGenes": [],
       "description": "Bringing food to the young.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 6
+        "count": 2,
+        "at": "home"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -1007,12 +1026,13 @@
       ],
       "unlocksGenes": [],
       "description": "Staying with one partner for a season or for life.",
+      "task": {
+        "kind": "reproduce",
+        "count": 3,
+        "at": "crowd"
+      },
       "effects": {
         "breedCooldown": 1
-      },
-      "task": {
-        "kind": "together",
-        "count": 22
       }
     },
     {
@@ -1028,13 +1048,13 @@
       ],
       "unlocksGenes": [],
       "description": "Males display side by side while females choose.",
-      "effects": {
-        "evolveDiscount": 0.05,
-        "breedDiscount": 0.1
-      },
       "task": {
         "kind": "groups",
         "count": 6
+      },
+      "effects": {
+        "evolveDiscount": 0.05,
+        "breedDiscount": 0.1
       }
     },
     {
@@ -1050,12 +1070,13 @@
       ],
       "unlocksGenes": [],
       "description": "Both parents raise the young.",
+      "task": {
+        "kind": "defend",
+        "count": 4,
+        "at": "home"
+      },
       "effects": {
         "breedDiscount": 0.25
-      },
-      "task": {
-        "kind": "reproduce",
-        "count": 7
       }
     },
     {
@@ -1071,12 +1092,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sheltering eggs and fry in the mouth (cichlids).",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 7
+        "count": 3,
+        "at": "water"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -1092,12 +1114,13 @@
       ],
       "unlocksGenes": [],
       "description": "Aunts, siblings and others help raise the young.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
-        "kind": "together",
-        "count": 27
+        "kind": "defend",
+        "count": 4,
+        "at": "crowd"
+      },
+      "effects": {
+        "kinBreedRefund": true
       }
     },
     {
@@ -1113,12 +1136,13 @@
       ],
       "unlocksGenes": [],
       "description": "Tricking others into raising your chicks (cuckoos).",
-      "effects": {
-        "freeBreed": true
-      },
       "task": {
         "kind": "reproduce",
-        "count": 8
+        "count": 3,
+        "at": "away"
+      },
+      "effects": {
+        "freeBreed": true
       }
     },
     {
@@ -1134,12 +1158,13 @@
       ],
       "unlocksGenes": [],
       "description": "Showing the young how to do things on purpose.",
+      "task": {
+        "kind": "eat",
+        "count": 4,
+        "at": "crowd"
+      },
       "effects": {
         "evolveDiscount": 0.15
-      },
-      "task": {
-        "kind": "together",
-        "count": 31
       }
     },
     {
@@ -1169,12 +1194,13 @@
         "group_defense"
       ],
       "description": "Swimming in coordinated groups for safety.",
-      "effects": {
-        "friendGuard": 0.15
-      },
       "task": {
-        "kind": "together",
-        "count": 9
+        "kind": "escape",
+        "count": 1,
+        "at": "crowd"
+      },
+      "effects": {
+        "kinGuard": true
       }
     },
     {
@@ -1190,12 +1216,13 @@
       ],
       "unlocksGenes": [],
       "description": "Telling relatives from strangers by smell or sight.",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "crowd"
+      },
       "effects": {
         "friendGuard": 0.1
-      },
-      "task": {
-        "kind": "together",
-        "count": 9
       }
     },
     {
@@ -1211,12 +1238,12 @@
       ],
       "unlocksGenes": [],
       "description": "Parents and young stay together.",
-      "effects": {
-        "friendGuard": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 3
+      },
+      "effects": {
+        "friendGuard": 0.15
       }
     },
     {
@@ -1232,12 +1259,13 @@
       ],
       "unlocksGenes": [],
       "description": "Moving and feeding in herds (dinosaurs).",
-      "effects": {
-        "friendGuard": 0.15
-      },
       "task": {
-        "kind": "together",
-        "count": 16
+        "kind": "defend",
+        "count": 3,
+        "at": "plains"
+      },
+      "effects": {
+        "kinGuard": true
       }
     },
     {
@@ -1253,13 +1281,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sterile workers serve a breeding queen (termites, ants).",
-      "effects": {
-        "income": 1,
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "groups",
         "count": 5
+      },
+      "effects": {
+        "income": 1,
+        "breedCooldown": 1
       }
     },
     {
@@ -1275,12 +1303,12 @@
       ],
       "unlocksGenes": [],
       "description": "Soldiers, workers and nurses, each built for its job.",
-      "effects": {
-        "counterBoost": 0.2
-      },
       "task": {
         "kind": "groups",
         "count": 6
+      },
+      "effects": {
+        "kinStrength": true
       }
     },
     {
@@ -1296,12 +1324,12 @@
       ],
       "unlocksGenes": [],
       "description": "A pecking order settles who gets what.",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
         "kind": "rival",
-        "count": 7
+        "count": 5
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -1317,12 +1345,13 @@
       ],
       "unlocksGenes": [],
       "description": "Helpers raise young that are not their own.",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "reproduce",
-        "count": 7
+        "count": 3,
+        "at": "crowd"
+      },
+      "effects": {
+        "kinBreedRefund": true
       }
     },
     {
@@ -1338,12 +1367,13 @@
       ],
       "unlocksGenes": [],
       "description": "Young gathered together in nurseries.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
-        "kind": "reproduce",
-        "count": 6
+        "kind": "defend",
+        "count": 3,
+        "at": "crowd"
+      },
+      "effects": {
+        "kinBreedRefund": true
       }
     },
     {
@@ -1359,12 +1389,13 @@
       ],
       "unlocksGenes": [],
       "description": "Cleaning each other to build bonds.",
+      "task": {
+        "kind": "cure",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "together",
-        "count": 25
       }
     },
     {
@@ -1380,12 +1411,12 @@
       ],
       "unlocksGenes": [],
       "description": "A colony acting as one body (army ants).",
-      "effects": {
-        "income": 1
-      },
       "task": {
         "kind": "groups",
         "count": 7
+      },
+      "effects": {
+        "tame": true
       }
     },
     {
@@ -1401,12 +1432,13 @@
       ],
       "unlocksGenes": [],
       "description": "Allies band together to rise in rank.",
-      "effects": {
-        "friendGuard": 0.15
-      },
       "task": {
         "kind": "attack",
-        "count": 11
+        "count": 4,
+        "at": "crowd"
+      },
+      "effects": {
+        "tame": true
       }
     },
     {
@@ -1422,12 +1454,13 @@
       ],
       "unlocksGenes": [],
       "description": "Groups split and merge day by day (chimpanzees, elephants).",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
-        "kind": "together",
-        "count": 29
+        "kind": "found",
+        "count": 1,
+        "at": "away"
+      },
+      "effects": {
+        "foundKeeps": true
       }
     },
     {
@@ -1443,12 +1476,13 @@
       ],
       "unlocksGenes": [],
       "description": "Helping those who help you (vampire bats sharing blood).",
+      "task": {
+        "kind": "famine",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "starveResist": 0.25
-      },
-      "task": {
-        "kind": "together",
-        "count": 29
       }
     },
     {
@@ -1464,12 +1498,13 @@
       ],
       "unlocksGenes": [],
       "description": "Different species forage together for safety.",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
-        "kind": "together",
-        "count": 23
+        "kind": "escape",
+        "count": 3,
+        "at": "crowd"
+      },
+      "effects": {
+        "tame": true
       }
     },
     {
@@ -1485,12 +1520,13 @@
       ],
       "unlocksGenes": [],
       "description": "Old females lead the group with remembered knowledge.",
+      "task": {
+        "kind": "famine",
+        "count": 2,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.25
-      },
-      "task": {
-        "kind": "groups",
-        "count": 7
       }
     },
     {
@@ -1506,12 +1542,12 @@
       ],
       "unlocksGenes": [],
       "description": "Behaviour passed down the generations (whale songs, chimp tool kits).",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "groups",
         "count": 8
+      },
+      "effects": {
+        "evolveHalf": true
       }
     },
     {
@@ -1528,12 +1564,12 @@
       ],
       "unlocksGenes": [],
       "description": "Cooperation among many unrelated individuals.",
-      "effects": {
-        "income": 1
-      },
       "task": {
         "kind": "groups",
         "count": 8
+      },
+      "effects": {
+        "income": 1
       }
     },
     {
@@ -1561,12 +1597,12 @@
       ],
       "unlocksGenes": [],
       "description": "Backing off from a stronger rival before getting hurt.",
-      "effects": {
-        "counterResist": 0.2
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "counterResist": 0.2
       }
     },
     {
@@ -1582,12 +1618,12 @@
       ],
       "unlocksGenes": [],
       "description": "Sessile animals fight for space by overgrowing or stinging their neighbours (corals).",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
-        "kind": "defend",
-        "count": 4
+        "kind": "rival",
+        "count": 2
+      },
+      "effects": {
+        "kinFury": true
       }
     },
     {
@@ -1603,16 +1639,16 @@
       ],
       "unlocksGenes": [],
       "description": "Spreading fins, gaping or rearing up to look bigger instead of fighting.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "use",
-        "count": 3,
+        "count": 2,
         "what": [
           "threat_display"
         ],
-        "or": "action"
+        "or": "defend"
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -1628,12 +1664,13 @@
       ],
       "unlocksGenes": [],
       "description": "Showing that you give up, so the winner stops attacking.",
+      "task": {
+        "kind": "rival",
+        "count": 1,
+        "at": "wounded"
+      },
       "effects": {
         "guard": 0.1
-      },
-      "task": {
-        "kind": "defend",
-        "count": 4
       }
     },
     {
@@ -1649,12 +1686,13 @@
       ],
       "unlocksGenes": [],
       "description": "Claiming and defending an area.",
-      "effects": {
-        "homeGuard": 0.25
-      },
       "task": {
         "kind": "rival",
-        "count": 4
+        "count": 1,
+        "at": "home"
+      },
+      "effects": {
+        "kinFury": true
       }
     },
     {
@@ -1670,12 +1708,12 @@
       ],
       "unlocksGenes": [],
       "description": "Contests with rules: pushing and wrestling that rarely cause injury.",
-      "effects": {
-        "counterResist": 0.2
-      },
       "task": {
         "kind": "rival",
-        "count": 4
+        "count": 3
+      },
+      "effects": {
+        "counterResist": 0.2
       }
     },
     {
@@ -1691,12 +1729,12 @@
       ],
       "unlocksGenes": [],
       "description": "Judging a rival's strength before deciding whether to fight.",
-      "effects": {
-        "counterResist": 0.15
-      },
       "task": {
         "kind": "rival",
-        "count": 5
+        "count": 3
+      },
+      "effects": {
+        "counterResist": 0.15
       }
     },
     {
@@ -1712,12 +1750,12 @@
       ],
       "unlocksGenes": [],
       "description": "Winning makes an animal bolder; losing makes it cautious.",
-      "effects": {
-        "killHeal": 0.2
-      },
       "task": {
         "kind": "kill",
-        "count": 4
+        "count": 3
+      },
+      "effects": {
+        "killHeal": 0.2
       }
     },
     {
@@ -1733,17 +1771,17 @@
       ],
       "unlocksGenes": [],
       "description": "Shoving, wrestling and butting rivals.",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "use",
-        "count": 6,
+        "count": 4,
         "what": [
           "kick",
           "threat_display"
         ],
         "or": "rival"
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -1759,12 +1797,13 @@
       ],
       "unlocksGenes": [],
       "description": "Known neighbours are tolerated; fights are saved for strangers.",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
         "kind": "rival",
-        "count": 6
+        "count": 2,
+        "at": "home"
+      },
+      "effects": {
+        "homeGuard": 0.15
       }
     },
     {
@@ -1780,9 +1819,6 @@
       ],
       "unlocksGenes": [],
       "description": "Dome-headed clashes (pachycephalosaurs, later rams).",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -1790,6 +1826,9 @@
           "horns"
         ],
         "or": "rival"
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -1805,12 +1844,13 @@
       ],
       "unlocksGenes": [],
       "description": "The strongest chick kills its nestmates (eagles, boobies).",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 5
+        "count": 2,
+        "at": "hungry"
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -1826,12 +1866,13 @@
       ],
       "unlocksGenes": [],
       "description": "Robbing other animals of their catch (skuas).",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
         "kind": "attack",
-        "count": 7
+        "count": 3,
+        "at": "hungry"
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -1847,12 +1888,12 @@
       ],
       "unlocksGenes": [],
       "description": "One male defends a group of females.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "groups",
         "count": 7
+      },
+      "effects": {
+        "breedCooldown": 1
       }
     },
     {
@@ -1868,12 +1909,13 @@
       ],
       "unlocksGenes": [],
       "description": "A male taking over a group kills his rival's young (lions).",
-      "effects": {
-        "killEp": 0.25
-      },
       "task": {
         "kind": "kill",
-        "count": 5
+        "count": 3,
+        "at": "away"
+      },
+      "effects": {
+        "kinFury": true
       }
     },
     {
@@ -1889,9 +1931,6 @@
       ],
       "unlocksGenes": [],
       "description": "Ritual antler fights (deer).",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -1899,6 +1938,9 @@
           "horns"
         ],
         "or": "rival"
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -1914,12 +1956,13 @@
       ],
       "unlocksGenes": [],
       "description": "A short, intense mating season.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 8
+        "count": 3,
+        "at": "cold"
+      },
+      "effects": {
+        "kinFury": true
       }
     },
     {
@@ -1935,13 +1978,13 @@
       ],
       "unlocksGenes": [],
       "description": "Groups patrol and raid the edges of their range (chimpanzees, wolves).",
-      "effects": {
-        "homeGuard": 0.2,
-        "vision": 1
-      },
       "task": {
         "kind": "kill",
-        "count": 4
+        "count": 2,
+        "at": "home"
+      },
+      "effects": {
+        "kinStrength": true
       }
     },
     {
@@ -1969,12 +2012,12 @@
       ],
       "unlocksGenes": [],
       "description": "Chemical messages to your own species.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -1990,12 +2033,13 @@
       ],
       "unlocksGenes": [],
       "description": "Tapping signals through the ground or a web.",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "land"
+      },
       "effects": {
         "ambushImmune": true
-      },
-      "task": {
-        "kind": "together",
-        "count": 9
       }
     },
     {
@@ -2011,9 +2055,6 @@
       ],
       "unlocksGenes": [],
       "description": "Changing or showing colours to send messages.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2022,6 +2063,9 @@
           "structural_colour"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -2037,9 +2081,6 @@
       ],
       "unlocksGenes": [],
       "description": "Flashing light codes (deep-sea fish, later fireflies).",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2047,6 +2088,9 @@
           "bioluminescence"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -2062,9 +2106,6 @@
       ],
       "unlocksGenes": [],
       "description": "Rubbing body parts together to chirp.",
-      "effects": {
-        "breedDiscount": 0.1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2073,6 +2114,9 @@
           "exoskeleton"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "breedDiscount": 0.1
       }
     },
     {
@@ -2088,12 +2132,12 @@
       ],
       "unlocksGenes": [],
       "description": "Showing size and colour to settle disputes without fighting.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "rival",
-        "count": 5
+        "count": 3
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -2109,12 +2153,13 @@
       ],
       "unlocksGenes": [],
       "description": "Marking territory with scent.",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
         "kind": "rival",
-        "count": 5
+        "count": 2,
+        "at": "home"
+      },
+      "effects": {
+        "centerFreeMove": true
       }
     },
     {
@@ -2130,9 +2175,6 @@
       ],
       "unlocksGenes": [],
       "description": "Calls made with the voice.",
-      "effects": {
-        "friendGuard": 0.1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2140,7 +2182,10 @@
           "larynx",
           "syrinx"
         ],
-        "or": "together"
+        "or": "defend"
+      },
+      "effects": {
+        "friendGuard": 0.1
       }
     },
     {
@@ -2156,12 +2201,13 @@
       ],
       "unlocksGenes": [],
       "description": "Warning the group that a predator is near.",
+      "task": {
+        "kind": "escape",
+        "count": 3,
+        "at": "crowd"
+      },
       "effects": {
         "ambushImmune": true
-      },
-      "task": {
-        "kind": "defend",
-        "count": 9
       }
     },
     {
@@ -2177,16 +2223,16 @@
       ],
       "unlocksGenes": [],
       "description": "Talking with electric pulses (weakly electric fish).",
-      "effects": {
-        "friendGuard": 0.1
-      },
       "task": {
         "kind": "item",
         "count": 1,
         "what": [
           "electric_organs"
         ],
-        "or": "together"
+        "or": "reproduce"
+      },
+      "effects": {
+        "friendGuard": 0.1
       }
     },
     {
@@ -2202,16 +2248,16 @@
       ],
       "unlocksGenes": [],
       "description": "Dancing the direction of food to the hive (honeybees).",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
-        "kind": "plants",
-        "count": 15,
+        "kind": "found",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Flowering plant"
-        ],
-        "or": "groups"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -2227,10 +2273,6 @@
       ],
       "unlocksGenes": [],
       "description": "Songs copied from adults (songbirds).",
-      "effects": {
-        "evolveDiscount": 0.05,
-        "breedDiscount": 0.1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2239,6 +2281,10 @@
           "larynx"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "evolveDiscount": 0.05,
+        "breedDiscount": 0.1
       }
     },
     {
@@ -2254,12 +2300,13 @@
       ],
       "unlocksGenes": [],
       "description": "Faces that show mood (mammals).",
+      "task": {
+        "kind": "rival",
+        "count": 3,
+        "at": "crowd"
+      },
       "effects": {
         "friendGuard": 0.1
-      },
-      "task": {
-        "kind": "together",
-        "count": 22
       }
     },
     {
@@ -2275,12 +2322,13 @@
       ],
       "unlocksGenes": [],
       "description": "Pairs singing together in time.",
+      "task": {
+        "kind": "reproduce",
+        "count": 4,
+        "at": "home"
+      },
       "effects": {
         "breedDiscount": 0.15
-      },
-      "task": {
-        "kind": "together",
-        "count": 29
       }
     },
     {
@@ -2296,13 +2344,14 @@
       ],
       "unlocksGenes": [],
       "description": "Different alarms for eagle, snake and leopard (vervet monkeys).",
+      "task": {
+        "kind": "defend",
+        "count": 5,
+        "at": "crowd"
+      },
       "effects": {
         "ambushImmune": true,
         "vision": 1
-      },
-      "task": {
-        "kind": "defend",
-        "count": 11
       }
     },
     {
@@ -2318,17 +2367,17 @@
       ],
       "unlocksGenes": [],
       "description": "Calls too low for us to hear that carry for kilometres (elephants).",
-      "effects": {
-        "vision": 1
-      },
       "task": {
         "kind": "use",
-        "count": 8,
+        "count": 6,
         "what": [
           "threat_display",
           "stampede"
         ],
-        "or": "together"
+        "or": "reproduce"
+      },
+      "effects": {
+        "vision": 1
       }
     },
     {
@@ -2344,18 +2393,18 @@
       ],
       "unlocksGenes": [],
       "description": "Long songs that change from year to year.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "use",
-        "count": 10,
+        "count": 6,
         "what": [
           "bubble_net",
           "lunge_feed",
           "tail_slap"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -2371,12 +2420,13 @@
       ],
       "unlocksGenes": [],
       "description": "Meaningful hand and body movements (great apes).",
+      "task": {
+        "kind": "reproduce",
+        "count": 3,
+        "at": "crowd"
+      },
       "effects": {
         "evolveDiscount": 0.05
-      },
-      "task": {
-        "kind": "together",
-        "count": 25
       }
     },
     {
@@ -2393,13 +2443,13 @@
       ],
       "unlocksGenes": [],
       "description": "Open-ended symbolic speech.",
+      "task": {
+        "kind": "groups",
+        "count": 7
+      },
       "effects": {
         "evolveDiscount": 0.2,
         "income": 1
-      },
-      "task": {
-        "kind": "together",
-        "count": 32
       }
     },
     {
@@ -2427,12 +2477,12 @@
       ],
       "unlocksGenes": [],
       "description": "Moving toward or away from light.",
-      "effects": {
-        "starveResist": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "starveResist": 0.1
       }
     },
     {
@@ -2448,12 +2498,12 @@
       ],
       "unlocksGenes": [],
       "description": "Staying in and returning to a familiar area.",
-      "effects": {
-        "homeGuard": 0.1
-      },
       "task": {
         "kind": "found",
-        "count": 3
+        "count": 1
+      },
+      "effects": {
+        "foundKeeps": true
       }
     },
     {
@@ -2469,12 +2519,13 @@
       ],
       "unlocksGenes": [],
       "description": "Rising at night and sinking by day (plankton).",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 1,
+        "at": "water"
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -2490,16 +2541,18 @@
       ],
       "unlocksGenes": [],
       "description": "Holding position against flowing water.",
-      "effects": {
-        "starveResist": 0.1
-      },
       "task": {
-        "kind": "place",
-        "count": 7,
+        "kind": "eat",
+        "count": 1,
+        "at": "place",
         "what": [
           "River"
-        ],
-        "or": "move_water"
+        ]
+      },
+      "effects": {
+        "freeMove": [
+          "River"
+        ]
       }
     },
     {
@@ -2515,12 +2568,16 @@
       ],
       "unlocksGenes": [],
       "description": "Short trips out of the water onto land.",
-      "effects": {
-        "disasterResist": 0.1
-      },
       "task": {
-        "kind": "shore",
-        "count": 4
+        "kind": "cross",
+        "count": 3
+      },
+      "effects": {
+        "freeMove": [
+          "Wetland",
+          "CoalSwamp",
+          "Coast"
+        ]
       }
     },
     {
@@ -2538,12 +2595,13 @@
         "hibernation"
       ],
       "description": "Moving with the seasons.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "away"
+      },
       "bonus": {
         "moves": 1
-      },
-      "task": {
-        "kind": "away",
-        "count": 14
       }
     },
     {
@@ -2559,9 +2617,6 @@
       ],
       "unlocksGenes": [],
       "description": "Navigating by the sun's position.",
-      "effects": {
-        "vision": 1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2569,7 +2624,10 @@
           "compound_eyes",
           "camera_eyes"
         ],
-        "or": "explore"
+        "or": "range"
+      },
+      "effects": {
+        "vision": 1
       }
     },
     {
@@ -2585,12 +2643,12 @@
       ],
       "unlocksGenes": [],
       "description": "Swarms take off together to settle new ground.",
-      "bonus": {
-        "moves": 1
-      },
       "task": {
         "kind": "groups",
         "count": 5
+      },
+      "bonus": {
+        "moves": 1
       }
     },
     {
@@ -2606,12 +2664,12 @@
       ],
       "unlocksGenes": [],
       "description": "Drifting on the wind on silk threads (spiders).",
+      "task": {
+        "kind": "range",
+        "count": 3
+      },
       "bonus": {
         "moves": 1
-      },
-      "task": {
-        "kind": "away",
-        "count": 20
       }
     },
     {
@@ -2627,12 +2685,10 @@
       ],
       "unlocksGenes": [],
       "description": "Learning landmarks to find the way home.",
-      "effects": {
-        "vision": 1
-      },
       "task": {
-        "kind": "place",
-        "count": 13,
+        "kind": "found",
+        "count": 1,
+        "at": "place",
         "what": [
           "Mountain",
           "Mesa",
@@ -2640,8 +2696,10 @@
           "Karst",
           "Danxia",
           "WhiteCliffs"
-        ],
-        "or": "explore"
+        ]
+      },
+      "effects": {
+        "groundFinds": true
       }
     },
     {
@@ -2657,16 +2715,16 @@
       ],
       "unlocksGenes": [],
       "description": "Returning to the place of birth to breed (salmon, turtles).",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
-        "kind": "place",
-        "count": 17,
+        "kind": "reproduce",
+        "count": 3,
+        "at": "place",
         "what": [
           "River"
-        ],
-        "or": "home"
+        ]
+      },
+      "effects": {
+        "riverBreedFree": true
       }
     },
     {
@@ -2682,12 +2740,12 @@
       ],
       "unlocksGenes": [],
       "description": "Steering by the Earth's magnetic field.",
-      "effects": {
-        "vision": 1
-      },
       "task": {
-        "kind": "away",
-        "count": 23
+        "kind": "range",
+        "count": 3
+      },
+      "effects": {
+        "groundFinds": true
       }
     },
     {
@@ -2703,12 +2761,13 @@
       ],
       "unlocksGenes": [],
       "description": "Counting steps and turns to head straight home (ants).",
-      "effects": {
-        "starveResist": 0.15
-      },
       "task": {
-        "kind": "away",
-        "count": 22
+        "kind": "found",
+        "count": 1,
+        "at": "away"
+      },
+      "effects": {
+        "groundFinds": true
       }
     },
     {
@@ -2724,12 +2783,12 @@
       ],
       "unlocksGenes": [],
       "description": "Steering by the stars (migrating birds).",
-      "effects": {
-        "vision": 1
-      },
       "task": {
-        "kind": "away",
-        "count": 22
+        "kind": "range",
+        "count": 3
+      },
+      "effects": {
+        "groundFinds": true
       }
     },
     {
@@ -2745,12 +2804,13 @@
       ],
       "unlocksGenes": [],
       "description": "Journeys of thousands of kilometres every year (whales, terns).",
-      "bonus": {
-        "moves": 1
-      },
       "task": {
-        "kind": "away",
-        "count": 27
+        "kind": "range",
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "riverBreedFree": true
       }
     },
     {
@@ -2766,16 +2826,16 @@
       ],
       "unlocksGenes": [],
       "description": "Crossing oceans on floating vegetation (monkeys to South America).",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "place",
-        "count": 17,
+        "kind": "cross",
+        "count": 4,
+        "at": "place",
         "what": [
           "Coast"
-        ],
-        "or": "shore"
+        ]
+      },
+      "effects": {
+        "disasterResist": 0.2
       }
     },
     {
@@ -2791,16 +2851,20 @@
       ],
       "unlocksGenes": [],
       "description": "Following the rains and the grass (wildebeest).",
-      "bonus": {
-        "moves": 1
-      },
       "task": {
         "kind": "use",
-        "count": 8,
+        "count": 5,
         "what": [
           "stampede"
         ],
-        "or": "plains"
+        "or": "found"
+      },
+      "effects": {
+        "freeMove": [
+          "Plain",
+          "Steppe",
+          "Savanna"
+        ]
       }
     },
     {
@@ -2816,12 +2880,15 @@
       ],
       "unlocksGenes": [],
       "description": "Up the mountain in summer, down in winter.",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "move_rough",
-        "count": 18
+        "kind": "climb",
+        "count": 8
+      },
+      "effects": {
+        "freeMove": [
+          "Mountain",
+          "Hill"
+        ]
       }
     },
     {
@@ -2849,12 +2916,12 @@
       ],
       "unlocksGenes": [],
       "description": "Building a protective tube to live in.",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 1
+      },
+      "effects": {
+        "homeGuard": 0.15
       }
     },
     {
@@ -2872,13 +2939,12 @@
         "burrowing"
       ],
       "description": "Digging tunnels in the sediment.",
-      "effects": {
-        "disasterResist": 0.2,
-        "homeGuard": 0.1
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 1
+      },
+      "effects": {
+        "homeFury": true
       }
     },
     {
@@ -2894,12 +2960,12 @@
       ],
       "unlocksGenes": [],
       "description": "Building reefs together (archaeocyathids, later corals).",
-      "effects": {
-        "homeGuard": 0.2
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 1
+      },
+      "effects": {
+        "homeGuard": 0.2
       }
     },
     {
@@ -2915,12 +2981,12 @@
       ],
       "unlocksGenes": [],
       "description": "Drilling homes into rock and wood.",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "underMoves": true
       }
     },
     {
@@ -2936,12 +3002,12 @@
       ],
       "unlocksGenes": [],
       "description": "Raising young underground.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "underMoves": true
       }
     },
     {
@@ -2957,12 +3023,12 @@
       ],
       "unlocksGenes": [],
       "description": "Spinning silk retreats and cocoons.",
-      "effects": {
-        "disasterResist": 0.15
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "disasterResist": 0.15
       }
     },
     {
@@ -2980,12 +3046,12 @@
         "parental_care"
       ],
       "description": "Building a nest for eggs and young.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -3001,12 +3067,13 @@
       ],
       "unlocksGenes": [],
       "description": "Fighting off nest raiders.",
-      "effects": {
-        "homeGuard": 0.2
-      },
       "task": {
         "kind": "defend",
-        "count": 8
+        "count": 4,
+        "at": "home"
+      },
+      "effects": {
+        "homeFury": true
       }
     },
     {
@@ -3022,12 +3089,12 @@
       ],
       "unlocksGenes": [],
       "description": "Sealed cells stocked with food for the larvae (wasps).",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "build",
         "count": 3
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -3043,17 +3110,17 @@
       ],
       "unlocksGenes": [],
       "description": "Sitting on the eggs to keep them warm.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
-        "kind": "place",
-        "count": 18,
+        "kind": "reproduce",
+        "count": 3,
+        "at": "place",
         "what": [
           "Volcano",
           "Geothermal"
-        ],
-        "or": "reproduce"
+        ]
+      },
+      "effects": {
+        "breedCooldown": 1
       }
     },
     {
@@ -3069,12 +3136,13 @@
       ],
       "unlocksGenes": [],
       "description": "Nesting in large, defended colonies.",
-      "effects": {
-        "friendGuard": 0.15
-      },
       "task": {
-        "kind": "groups",
-        "count": 7
+        "kind": "build",
+        "count": 2,
+        "at": "crowd"
+      },
+      "effects": {
+        "kinBreedRefund": true
       }
     },
     {
@@ -3090,18 +3158,18 @@
       ],
       "unlocksGenes": [],
       "description": "Weaving nests from plant fibres.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
-        "kind": "plants",
-        "count": 18,
+        "kind": "build",
+        "count": 2,
+        "at": "plants",
         "what": [
           "Grass",
           "Sedge",
           "Palm"
-        ],
-        "or": "build"
+        ]
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -3117,12 +3185,13 @@
       ],
       "unlocksGenes": [],
       "description": "Nests plastered together from pellets of mud (swallows, potter wasps).",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "build",
-        "count": 4
+        "count": 2,
+        "at": "fresh"
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -3138,12 +3207,13 @@
       ],
       "unlocksGenes": [],
       "description": "Chewed wood pulp shaped into hanging combs (paper wasps).",
-      "effects": {
-        "homeGuard": 0.15
-      },
       "task": {
         "kind": "build",
-        "count": 4
+        "count": 2,
+        "at": "forest"
+      },
+      "effects": {
+        "homeGuard": 0.15
       }
     },
     {
@@ -3159,13 +3229,13 @@
       ],
       "unlocksGenes": [],
       "description": "Climate-controlled mound cities.",
-      "effects": {
-        "disasterResist": 0.3,
-        "income": 1
-      },
       "task": {
         "kind": "build",
-        "count": 3
+        "count": 2,
+        "at": "dry"
+      },
+      "effects": {
+        "homeFury": true
       }
     },
     {
@@ -3181,12 +3251,12 @@
       ],
       "unlocksGenes": [],
       "description": "Building combs of hexagonal wax cells (bees).",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
         "kind": "build",
         "count": 4
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -3202,12 +3272,13 @@
       ],
       "unlocksGenes": [],
       "description": "Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas).",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "build",
-        "count": 4
+        "count": 2,
+        "at": "fresh"
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -3223,12 +3294,13 @@
       ],
       "unlocksGenes": [],
       "description": "Decorated display structures (bowerbirds).",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "build",
-        "count": 5
+        "count": 2,
+        "at": "forest"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -3244,17 +3316,17 @@
       ],
       "unlocksGenes": [],
       "description": "Engineering ponds with dams (beavers).",
+      "task": {
+        "kind": "build",
+        "count": 2,
+        "at": "place",
+        "what": [
+          "River"
+        ]
+      },
       "effects": {
         "homeGuard": 0.15,
         "income": 1
-      },
-      "task": {
-        "kind": "place",
-        "count": 17,
-        "what": [
-          "River"
-        ],
-        "or": "build"
       }
     },
     {
@@ -3282,16 +3354,16 @@
       ],
       "unlocksGenes": [],
       "description": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
         "kind": "item",
         "count": 1,
         "what": [
           "moulting_hormone"
         ],
-        "or": "live"
+        "or": "heal"
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -3307,12 +3379,13 @@
       ],
       "unlocksGenes": [],
       "description": "Warming up in the sun before becoming active.",
+      "task": {
+        "kind": "heal",
+        "count": 1,
+        "at": "cold"
+      },
       "effects": {
         "fieldHeal": 0.03
-      },
-      "task": {
-        "kind": "cold",
-        "count": 7
       }
     },
     {
@@ -3328,12 +3401,13 @@
       ],
       "unlocksGenes": [],
       "description": "Moving into shade or burrows to avoid overheating.",
+      "task": {
+        "kind": "heal",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 8
       }
     },
     {
@@ -3349,12 +3423,12 @@
       ],
       "unlocksGenes": [],
       "description": "Cleaning antennae and legs with special combs (insects).",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "poison",
-        "count": 3
       }
     },
     {
@@ -3370,12 +3444,12 @@
       ],
       "unlocksGenes": [],
       "description": "Scratching itchy skin with a hind foot.",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "poison",
-        "count": 3
       }
     },
     {
@@ -3391,12 +3465,12 @@
       ],
       "unlocksGenes": [],
       "description": "Rubbing against rocks and trees to scrape off parasites.",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "poison",
-        "count": 4
       }
     },
     {
@@ -3412,17 +3486,19 @@
       ],
       "unlocksGenes": [],
       "description": "Coating the skin with mud to cool off and keep insects away.",
-      "effects": {
-        "disasterResist": 0.1,
-        "poisonResist": 0.1
-      },
       "task": {
         "kind": "use",
-        "count": 6,
+        "count": 4,
         "what": [
           "wallow"
         ],
-        "or": "fresh"
+        "or": "heal"
+      },
+      "effects": {
+        "restoreAt": [
+          "Wetland",
+          "River"
+        ]
       }
     },
     {
@@ -3438,12 +3514,12 @@
       ],
       "unlocksGenes": [],
       "description": "Licking wounds clean: saliva kills bacteria.",
+      "task": {
+        "kind": "heal",
+        "count": 3
+      },
       "effects": {
         "heal": 0.1
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 8
       }
     },
     {
@@ -3459,12 +3535,13 @@
       ],
       "unlocksGenes": [],
       "description": "Cooling off by breathing fast.",
+      "task": {
+        "kind": "escape",
+        "count": 2,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 12
       }
     },
     {
@@ -3480,16 +3557,16 @@
       ],
       "unlocksGenes": [],
       "description": "Straightening and oiling feathers with the beak.",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
         "kind": "item",
         "count": 1,
         "what": [
           "feathers"
         ],
-        "or": "rest"
+        "or": "heal"
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -3505,12 +3582,13 @@
       ],
       "unlocksGenes": [],
       "description": "Pressing together to keep warm (penguins, mice).",
+      "task": {
+        "kind": "heal",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "disasterResist": 0.2
-      },
-      "task": {
-        "kind": "cold",
-        "count": 12
       }
     },
     {
@@ -3526,17 +3604,17 @@
       ],
       "unlocksGenes": [],
       "description": "Cleaner fish and shrimp service visiting 'clients'.",
+      "task": {
+        "kind": "cure",
+        "count": 1,
+        "at": "place",
+        "what": [
+          "Reef"
+        ]
+      },
       "effects": {
         "poisonResist": 0.15,
         "heal": 0.05
-      },
-      "task": {
-        "kind": "place",
-        "count": 13,
-        "what": [
-          "Reef"
-        ],
-        "or": "together"
       }
     },
     {
@@ -3552,12 +3630,13 @@
       ],
       "unlocksGenes": [],
       "description": "Rolling in dust to remove excess oil and parasites.",
+      "task": {
+        "kind": "cure",
+        "count": 2,
+        "at": "dry"
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "dry",
-        "count": 14
       }
     },
     {
@@ -3573,18 +3652,22 @@
       ],
       "unlocksGenes": [],
       "description": "Splashing in water to clean feathers or fur.",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
-        "kind": "place",
-        "count": 17,
+        "kind": "cure",
+        "count": 2,
+        "at": "place",
         "what": [
           "River",
           "FreshWater",
           "Oasis"
-        ],
-        "or": "fresh"
+        ]
+      },
+      "effects": {
+        "restoreAt": [
+          "Oasis",
+          "Geothermal",
+          "FreshWater"
+        ]
       }
     },
     {
@@ -3600,12 +3683,13 @@
       ],
       "unlocksGenes": [],
       "description": "Carrying waste and dead nestmates out of the nest (bees, birds).",
-      "effects": {
-        "poisonResist": 0.15
-      },
       "task": {
-        "kind": "build",
-        "count": 3
+        "kind": "cure",
+        "count": 1,
+        "at": "home"
+      },
+      "effects": {
+        "fungusFood": true
       }
     },
     {
@@ -3621,12 +3705,13 @@
       ],
       "unlocksGenes": [],
       "description": "Rubbing ants into the feathers for their formic acid.",
+      "task": {
+        "kind": "cure",
+        "count": 2,
+        "at": "forest"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "forest",
-        "count": 17
       }
     },
     {
@@ -3642,12 +3727,13 @@
       ],
       "unlocksGenes": [],
       "description": "Using fixed dung sites away from food and young.",
-      "effects": {
-        "poisonResist": 0.1
-      },
       "task": {
-        "kind": "groups",
-        "count": 6
+        "kind": "cure",
+        "count": 2,
+        "at": "home"
+      },
+      "effects": {
+        "centerFreeMove": true
       }
     },
     {
@@ -3663,16 +3749,16 @@
       ],
       "unlocksGenes": [],
       "description": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots).",
-      "effects": {
-        "poisonResist": 0.35
-      },
       "task": {
-        "kind": "plants",
-        "count": 18,
+        "kind": "cure",
+        "count": 2,
+        "at": "plants",
         "what": [
           "Flowering plant"
-        ],
-        "or": "poison"
+        ]
+      },
+      "effects": {
+        "poisonResist": 0.35
       }
     },
     {
@@ -3700,12 +3786,12 @@
       ],
       "unlocksGenes": [],
       "description": "An internal clock sets the times for activity and rest.",
+      "task": {
+        "kind": "heal",
+        "count": 1
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 3
       }
     },
     {
@@ -3721,17 +3807,20 @@
       ],
       "unlocksGenes": [],
       "description": "Resting in crevices or burrows out of sight.",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
-        "kind": "place",
-        "count": 7,
+        "kind": "heal",
+        "count": 1,
+        "at": "place",
         "what": [
           "Reef",
           "Cave"
-        ],
-        "or": "rest"
+        ]
+      },
+      "effects": {
+        "restoreAt": [
+          "Reef",
+          "Cave"
+        ]
       }
     },
     {
@@ -3747,12 +3836,12 @@
       ],
       "unlocksGenes": [],
       "description": "Deep, reversible rest with the senses turned down.",
+      "task": {
+        "kind": "heal",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 5
       }
     },
     {
@@ -3768,12 +3857,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sleeping inside a bubble of mucus (parrotfish, lungfish).",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 8
       }
     },
     {
@@ -3789,12 +3879,12 @@
       ],
       "unlocksGenes": [],
       "description": "Slow-wave sleep that restores the brain.",
+      "task": {
+        "kind": "heal",
+        "count": 3
+      },
       "effects": {
         "heal": 0.1
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 9
       }
     },
     {
@@ -3810,20 +3900,20 @@
       ],
       "unlocksGenes": [],
       "description": "Active only at night (early mammals).",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
-        "kind": "place",
-        "count": 13,
+        "kind": "escape",
+        "count": 2,
+        "at": "place",
         "what": [
           "Cave",
           "Karst",
           "BroadleafForest",
           "ConiferForest",
           "Jungle"
-        ],
-        "or": "rest"
+        ]
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -3839,12 +3929,13 @@
       ],
       "unlocksGenes": [],
       "description": "Resting high off the ground, out of reach of predators.",
+      "task": {
+        "kind": "heal",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "together",
-        "count": 18
       }
     },
     {
@@ -3860,12 +3951,12 @@
       ],
       "unlocksGenes": [],
       "description": "REM sleep that consolidates memories (mammals, birds).",
+      "task": {
+        "kind": "heal",
+        "count": 4
+      },
       "effects": {
         "evolveDiscount": 0.05
-      },
-      "task": {
-        "kind": "together",
-        "count": 22
       }
     },
     {
@@ -3881,12 +3972,13 @@
       ],
       "unlocksGenes": [],
       "description": "One half of the brain sleeps while the other keeps watch (dolphins, ducks).",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
         "kind": "escape",
-        "count": 8
+        "count": 3,
+        "at": "water"
+      },
+      "effects": {
+        "ambushImmune": true
       }
     },
     {
@@ -3902,12 +3994,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sleeping together in large numbers.",
+      "task": {
+        "kind": "heal",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "friendGuard": 0.1
-      },
-      "task": {
-        "kind": "together",
-        "count": 22
       }
     },
     {
@@ -3923,17 +4016,20 @@
       ],
       "unlocksGenes": [],
       "description": "Resting upside down, ready to drop into flight (bats).",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
-        "kind": "place",
-        "count": 17,
+        "kind": "heal",
+        "count": 2,
+        "at": "place",
         "what": [
           "Cave",
           "Karst"
-        ],
-        "or": "rest"
+        ]
+      },
+      "effects": {
+        "restoreAt": [
+          "Cave",
+          "Karst"
+        ]
       }
     },
     {
@@ -3949,12 +4045,12 @@
       ],
       "unlocksGenes": [],
       "description": "Active in twilight, between the day and night shifts of predators.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 7
+        "count": 4
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -3970,18 +4066,21 @@
       ],
       "unlocksGenes": [],
       "description": "Sheltering in a den through the cold months (bears).",
-      "effects": {
-        "starveResist": 0.3
-      },
       "task": {
-        "kind": "place",
-        "count": 15,
+        "kind": "famine",
+        "count": 1,
+        "at": "place",
         "what": [
           "Cave",
           "Mountain",
           "Hill"
-        ],
-        "or": "cold"
+        ]
+      },
+      "effects": {
+        "restoreAt": [
+          "Cave",
+          "Mountain"
+        ]
       }
     },
     {
@@ -3997,17 +4096,17 @@
       ],
       "unlocksGenes": [],
       "description": "Building a fresh bed in the trees every night (great apes).",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
-        "kind": "plants",
-        "count": 18,
+        "kind": "build",
+        "count": 2,
+        "at": "plants",
         "what": [
           "Flowering plant",
           "Palm"
-        ],
-        "or": "build"
+        ]
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -4023,16 +4122,16 @@
       ],
       "unlocksGenes": [],
       "description": "Sleeping in flight (swifts, frigatebirds).",
-      "effects": {
-        "fieldHeal": 0.05
-      },
       "task": {
         "kind": "item",
         "count": 1,
         "what": [
           "feathered_wings"
         ],
-        "or": "move"
+        "or": "range"
+      },
+      "effects": {
+        "skyMoves": true
       }
     },
     {
@@ -4048,12 +4147,13 @@
       ],
       "unlocksGenes": [],
       "description": "One keeps watch while the rest sleep or feed (meerkats).",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
         "kind": "defend",
-        "count": 10
+        "count": 4,
+        "at": "crowd"
+      },
+      "effects": {
+        "ambushImmune": true
       }
     },
     {
@@ -4069,12 +4169,13 @@
       ],
       "unlocksGenes": [],
       "description": "Floating together, holding on to each other or to kelp (sea otters).",
+      "task": {
+        "kind": "heal",
+        "count": 3,
+        "at": "water"
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "together",
-        "count": 25
       }
     }
   ]

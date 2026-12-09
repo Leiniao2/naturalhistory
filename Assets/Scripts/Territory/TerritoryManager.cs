@@ -468,9 +468,17 @@ namespace NaturalHistory.Territory
             var near = CenterWithin(group.Cell, MinCenterGap);
             if (near != null) return Loc.F("Too close to {0}: habitat centers must be more than {1} tiles apart", Loc.T(near.Name), MinCenterGap);
             var evolution = EvolutionManager.Instance;
+            if (Keeps(group))
+            {
+                int cost = evolution.FoundCost(group);
+                return evolution.CanPay(group, cost) ? null : Loc.F("Needs {0} EP (you have {1})", cost, evolution.PointsOf(group));
+            }
             if (evolution != null && evolution.CopiesOf(group.Owner).Count(c => c.group != null) <= 1) return Loc.T("Your last animal can't settle down");
             return null;
         }
+
+        // foundKeeps (an item's signature effect, TraitEffects): the center costs EP and the group stays
+        public static bool Keeps(ColonyGroup group) => group != null && EvolutionManager.Instance != null && TraitBonuses.Effects(group).foundKeeps;
 
         // The group settles down: a new habitat center on its tile, and the group is gone into it
         public bool Found(ColonyGroup group, out string message)
@@ -480,12 +488,24 @@ namespace NaturalHistory.Territory
             var owner = group.Owner;
             var cell  = group.Cell;
             Progression.TreeTasks.Count(group, "found"); // for its species' item tasks
+            bool keeps = Keeps(group);
+            int cost = keeps ? EvolutionManager.Instance.FoundCost(group) : 0;
             owner.Centers.Add(cell);
-            EvolutionManager.Instance?.RemoveCopy(group);
-            colonies.DespawnColony(group);
+            if (keeps)
+            {
+                EvolutionManager.Instance.Pay(group, cost);
+                group.SpendActions(1);
+            }
+            else
+            {
+                EvolutionManager.Instance?.RemoveCopy(group);
+                colonies.DespawnColony(group);
+            }
             Rebuild(); // names it and claims its core now, for the income shown
             var name = Loc.T(CenterAt(cell)?.Name ?? "");
-            message = owner.IsHuman ? Loc.F("{0} founded: +{1} EP a turn", name, CenterIncome) : null;
+            message = !owner.IsHuman ? null
+                    : keeps ? Loc.F("{0} founded (−{1} EP), and the group stays: +{2} EP a turn", name, cost, CenterIncome)
+                    : Loc.F("{0} founded: +{1} EP a turn", name, CenterIncome);
             return true;
         }
 

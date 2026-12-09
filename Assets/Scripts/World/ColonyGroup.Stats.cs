@@ -94,6 +94,7 @@ namespace NaturalHistory.World
         public int PoisonTurns { get; private set; }
         public float PoisonPerTurn { get; private set; }
         public int HeldTurns { get; private set; }
+        public bool Starved { get; private set; } // went hungry since it last found food (TreeTasks "famine")
         public bool LimbShed { get; set; }       // Abilities.Autotomy used up
         public bool ActedThisTurn { get; private set; } // moved or reproduced (Abilities.Ambush)
         public bool FoughtThisTurn { get; private set; } // attacked
@@ -185,26 +186,35 @@ namespace NaturalHistory.World
             AttacksLeft = 1;
             ActedThisTurn = false;
             FoughtThisTurn = false;
-            if (HeldTurns > 0) { HeldTurns--; ActionsLeft = 0; AttacksLeft = 0; }
             // items (TraitBonuses.Effects) heal more at rest, heal a little anyway, and soften hunger and poison
             var effects = TraitBonuses.Effects(this);
+            // signature effects: more actions on a turn it starts underground, in the sky or in the rain
+            if ((effects.underMoves && Layer == MapLayer.Under) || (effects.skyMoves && Layer == MapLayer.Sky)
+                || (effects.rainMoves && SkyLayer.Raining(Cell)))
+                ActionsLeft += TraitBonuses.SignatureMoves;
+            if (HeldTurns > 0) { HeldTurns--; ActionsLeft = 0; AttacksLeft = 0; }
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
             if (OnOwnCenter) heal *= CenterHealFactor;
             heal *= Bioworks.HealFactor(this); // faster on the tile of its owner's biowork
             // hungry: dormancy sleeps it off, blubber halves the loss
+            // moments for its species' item tasks (Progression/TreeTasks): food found again after going
+            // hungry, a bad wound rested off, poison or infection thrown off
+            if (!fed) Starved = true;
+            else if (Starved) { Starved = false; Progression.TreeTasks.Count(this, "famine"); }
+            if (rested && PoisonTurns == 0 && Hp < 0.5f * MaxHp) Progression.TreeTasks.Count(this, "heal");
             if (!fed && !Abilities.Has(this, Abilities.Dormancy))
-            {
                 Hp -= Loss(MaxHp * Diets.StarveLoss * (Abilities.Has(this, Abilities.Blubber) ? 0.5f : 1f) * (1f - effects.starveResist));
-                Progression.TreeTasks.Count(this, "hurt"); // hardships, for its species' item tasks (TreeTasks)
-            }
             else if (PoisonTurns == 0 && Hp < MaxHp) Hp = Mathf.Min(MaxHp, Hp + Gain(MaxHp * heal));
-            if (rested) Progression.TreeTasks.Count(this, "rest");
+            // a signature effect (TraitEffects.restoreAt): a turn's rest in a cave, a reef... heals it to full
+            if (rested && Hp > 0f && TraitBonuses.OnPlace(Cell, effects.restoreAt)) { Hp = MaxHp; PoisonTurns = 0; PoisonPerTurn = 0f; }
             if (PoisonTurns > 0)
             {
-                Progression.TreeTasks.Count(this, "poison");
-                Progression.TreeTasks.Count(this, "hurt");
                 Hp -= Loss(PoisonPerTurn * (1f - effects.poisonResist));
-                if (--PoisonTurns == 0) PoisonPerTurn = 0f;
+                if (--PoisonTurns == 0)
+                {
+                    PoisonPerTurn = 0f;
+                    if (Hp > 0f) Progression.TreeTasks.Count(this, "cure");
+                }
             }
         }
 

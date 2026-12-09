@@ -1,32 +1,30 @@
 #!/usr/bin/env python3
-"""Gives every Functions (morphology.json) and Behaviors (ethology.json) item the task a species has
-to carry out to acquire it (Progression/TreeTasks.cs): what its real counterpart evolved for, as far
-as the game can count it.
+"""Gives every Functions (morphology.json) and Behaviors (ethology.json) item the moment a species
+has to live through to acquire it (Progression/TreeTasks.cs): something its real counterpart evolved
+it for, counted when it happens, never by sitting somewhere for some turns.
 
-    "task": {"kind": "water", "count": 8}
+    "task": {"kind": "escape", "count": 3, "at": "water"}
 
-  - a heart, muscles or legs come from moving about, gills from time in water, kidneys that save
-    water from time in deserts, fur and brown fat from time in the cold
-  - armour, spines and warning colours from being attacked and living through it; ink, autotomy and
-    startle escapes from getting away from an attacker
-  - jaws, teeth and venom from attacking; stomachs, gizzards and grinding teeth from eating
-  - eggs, larvae and parental care from reproducing; schools, herds and grooming from time next to
-    the other groups of its side; nests, mounds and reefs from building bioworks
-  - some come with something (WITH): an item of the other tree that brings it on at once (a syrinx
-    for learned song, horns for head-butting, bioluminescence for light signals); plants of some
-    groups near a group in its player's territory (grass for grazing, flowering plants for nectar,
-    algae for a radula); some ground or landform there (rivers for dams, caves for roosts,
-    volcanoes and hot springs for incubating); using some special actions (the stampede for
-    nomadic herds, the howl for pack hunting). Each names the kind it gives way to ("or") for a
-    species that can't: one that can't acquire the item, lived before the plants, or lacks the action.
+  - the moment (kind): an attack, a kill, prey eaten, a foe poisoned or held; an attack lived
+    through, a getaway, a fight with an equal, a close call (an attack lived through with under a
+    quarter of its HP); poison or infection thrown off, food found again after going hungry, a
+    bad wound rested off; a birth, a biowork built, a center settled; crossing between water and
+    land, climbing onto a hill, reaching a new kind of ground; a special action used; most groups
+    at once; another item (the one brings the other on at once)
+  - where or how (at), checked as it happens: in water, fresh water, on land, in the cold, in dry
+    country, on open plains, in forest, on high ground; at home or away from its territory; next
+    to another of its groups; while starving; badly wounded; against a bigger animal; near some
+    plants (grass, algae...) or some place (rivers, caves, volcanoes...) on or next to its tile
+  - gills from getting away in water, lungs from finding food again in stagnant fresh water, live
+    birth from giving birth in the cold, antifreeze from giving birth by an ice sheet, kidneys
+    that save water from settling in the desert, siblicide from breeding while starving, pack
+    hunting from howling, the rumen from finding food again among grasses...
 
-    "task": {"kind": "plants", "count": 6, "what": ["Grass", "Sedge"], "or": "plains"}
-
-KIND is how much of each a cost point is worth (an item's cost grows with its column and period:
-4 for the first Ediacaran items, up to about 20), so the count is round(cost * per) (at least 1).
-A kind a species can't do (time on land for a sea creature, eating prey for a grazer, building for
-one without a biowork) falls back to an easier one in the game (TreeTasks.Fallback). The free root
-items (cost 0) have no task.
+KIND is how many of each a cost point is worth (an item's cost grows with its column and period:
+4 for the first Ediacaran items, up to about 20), so the count is round(cost * per), smaller when
+it has to happen somewhere (AT_FACTOR); at least 1. A moment a species can't have (prey for a
+grazer, land for a sea creature) gives way to another in the game (TreeTasks.Kinds), and a place
+it never reaches is dropped (the moment counts anywhere). The free root items (cost 0) have none.
 
 Edits the two JSON files in place (they are hand-tuned, so build_trees.py isn't re-run); safe to
 run again.   python3 tools/trees/tasks.py
@@ -37,264 +35,262 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "Assets" / "Resources" / "Data"
 
-# kind: count per cost point (keep in step with TreeTasks.cs)
+# moment: count per cost point (keep the names in step with TreeTasks.cs)
 KIND = {
-    # moving about (tiles); after a hard pass, few items still ask for plain moving
-    "move": 3.0, "move_land": 2.5, "move_water": 2.5, "move_rough": 1.4, "shore": 0.7, "explore": 2.0,
     # fights
-    "attack": 0.8, "kill": 0.35, "eat": 0.6, "defend": 0.7, "escape": 0.6, "subdue": 0.45,
-    "rival": 0.6, "hurt": 0.9, "poison": 0.5,
-    # turns lived by its groups (each group each turn)
-    "live": 3.0, "fed": 2.0, "hunger": 0.5, "rest": 1.0, "together": 1.8, "home": 2.0, "away": 1.8,
-    "water": 2.0, "fresh": 1.4, "land": 2.0, "cold": 1.2, "dry": 1.2, "plains": 1.5, "forest": 1.4,
+    "attack": 0.5, "kill": 0.3, "eat": 0.4, "subdue": 0.3, "defend": 0.5, "escape": 0.4,
+    "rival": 0.4, "close_call": 0.2,
+    # the body pulling through
+    "cure": 0.25, "famine": 0.2, "heal": 0.3,
     # life events
-    "reproduce": 0.6, "groups": 0.0, "build": 0.3, "found": 0.15, "action": 0.7,
-    # with what (WITH): an item (once), turns by plants or a place, uses of an action
-    "item": 0.0, "plants": 1.4, "place": 1.4, "use": 0.6,
+    "reproduce": 0.4, "build": 0.25, "found": 0.12, "action": 0.5, "use": 0.4, "groups": 0.0, "item": 0.0,
+    # going places
+    "cross": 0.5, "climb": 0.6, "range": 0.25,
 }
+AT_FACTOR = 0.6  # a moment that has to happen somewhere, or some way, is rarer
+AT = {"water", "fresh", "land", "cold", "dry", "plains", "forest", "rough",
+      "home", "away", "crowd", "hungry", "wounded", "bigger", "plants", "place"}
+FIGHTS = {"attack", "kill", "eat", "subdue", "defend", "escape", "rival", "close_call"}  # the ones with a foe ("bigger")
 
-# item: (kind, what, or)  -- overrides TASKS; "or" is what it gives way to
 LAND_PLANTS = ["Early land plant", "Early vascular plant", "Rhyniophyte", "Zosterophyll", "Moss", "Liverwort", "Lycopsid", "Trimerophyte"]
 ALGAE = ["Green alga", "Red alga", "Brown alga", "Alga", "Calcimicrobe", "Cyanobacteria"]
 TREES_LATE_PALAEOZOIC = ["Lycopsid", "Horsetail", "Tree fern", "Cordaitale", "Seed fern"]
-WITH = {
-    # one item brings the other on
-    "light_signals": ("item", ["bioluminescence"], "reproduce"),
-    "electric_signals": ("item", ["electric_organs"], "together"),
-    "colour_signals": ("item", ["chromatophores", "structural_colour"], "reproduce"),
-    "stridulation": ("item", ["chitin_cuticle", "exoskeleton"], "reproduce"),
-    "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "explore"),
-    "preening": ("item", ["feathers"], "rest"),
-    "moulting_behaviour": ("item", ["moulting_hormone"], "live"),
-    "sleeping_on_the_wing": ("item", ["feathered_wings"], "move"),
-    "rolling_up": ("item", ["exoskeleton", "dermal_armour"], "defend"),
-    "startle_escape": ("item", ["giant_axons"], "escape"),
-    "head_butting": ("item", ["horns"], "rival"),
-    "antler_tournaments": ("item", ["horns"], "rival"),
-    "learned_song": ("item", ["syrinx", "larynx"], "reproduce"),
-    "vocal_communication": ("item", ["larynx", "syrinx"], "together"),
-    "oxytocin_bonding": ("item", ["pair_bonds"], "together"),
-    "prolactin": ("item", ["feeding_young"], "reproduce"),
-    "structural_colour": ("item", ["courtship_dance"], "reproduce"),
-    "prefrontal_cortex": ("item", ["coalitions", "social_hierarchy", "tool_use"], "together"),
-    # plants near it in its territory
-    "grass_grazing": ("plants", ["Grass", "Sedge"], "plains"),
-    "rumen": ("plants", ["Grass", "Sedge", "Lichen"], "hunger"),
-    "dental_batteries": ("plants", ["Conifer", "Flowering plant", "Horsetail"], "fed"),
-    "gastroliths": ("plants", ["Conifer", "Cycad", "Bennettitale", "Ginkgophyte"], "fed"),
-    "hindgut_fermentation": ("plants", ["Seed fern", "Fern", "Horsetail", "Cordaitale", "Gigantopterid"], "fed"),
-    "beak": ("plants", ["Cycad", "Bennettitale", "Conifer", "Flowering plant"], "fed"),
-    "fruit_eating": ("plants", ["Flowering plant", "Palm"], "forest"),
-    "nectar_feeding_node": ("plants", ["Flowering plant"], "fed"),
-    "fungus_farming": ("plants", ["Fungus"], "build"),
-    "filter_apparatus": ("plants", ALGAE + ["Haptophyte alga", "Prasinophyte"], "hunger"),
-    "gizzard": ("plants", LAND_PLANTS + ALGAE, "hunger"),
-    "waggle_dance": ("plants", ["Flowering plant"], "groups"),
-    "gill_salt_cells": ("place", ["Coast"], "hurt"),
-    "plant_feeding": ("plants", LAND_PLANTS, "fed"),
-    "radula": ("plants", ALGAE, "fed"),
-    "waterproof_cuticle": ("plants", ["Moss", "Liverwort", "Early land plant", "Early vascular plant", "Rhyniophyte"], "land"),
-    "insect_wings": ("plants", TREES_LATE_PALAEOZOIC, "explore"),
-    "gliding": ("plants", ["Conifer", "Lycopsid", "Cordaitale", "Seed fern", "Gigantopterid"], "move_rough"),
-    "sleeping_nests": ("plants", ["Flowering plant", "Palm"], "build"),
-    "woven_nests": ("plants", ["Grass", "Sedge", "Palm"], "build"),
-    "self_medication": ("plants", ["Flowering plant"], "poison"),
-    # ground and landforms near it in its territory
-    "dam_building": ("place", ["River"], "build"),
-    "natal_homing": ("place", ["River"], "home"),
-    "facing_current": ("place", ["River"], "move_water"),
-    "bathing": ("place", ["River", "FreshWater", "Oasis"], "fresh"),
-    "labyrinth_organ": ("place", ["Wetland", "CoalSwamp"], "fresh"),
-    "rafting": ("place", ["Coast"], "shore"),
-    "salt_glands": ("place", ["Coast", "SaltLake"], "water"),
-    "echolocating_ears": ("place", ["Cave", "Karst"], "attack"),
-    "hanging_roost": ("place", ["Cave", "Karst"], "rest"),
-    "winter_dens": ("place", ["Cave", "Mountain", "Hill"], "cold"),
-    "incubation": ("place", ["Volcano", "Geothermal"], "reproduce"),
-    "bioluminescence": ("place", ["DeepSeabed"], "water"),
-    "antifreeze_proteins": ("place", ["IceSheet"], "cold"),
-    "desert_kidneys": ("place", ["Desert", "SaltLake", "Mesa", "Canyon"], "dry"),
-    "detox_liver": ("place", ["Vents", "Geothermal", "Volcano"], "poison"),
-    "cleaning_stations": ("place", ["Reef"], "together"),
-    "landmark_maps": ("place", ["Mountain", "Mesa", "Canyon", "Karst", "Danxia", "WhiteCliffs"], "explore"),
-    "shelter_resting": ("place", ["Reef", "Cave"], "rest"),
-    "nocturnal_refuge": ("place", ["Cave", "Karst", "BroadleafForest", "ConiferForest", "Jungle"], "rest"),
-    # special actions used
-    "threat_display": ("use", ["threat_display"], "action"),
-    "tail_weapons": ("use", ["tail_sweep", "tail_slap"], "defend"),
-    "mud_wallowing": ("use", ["wallow"], "fresh"),
-    "nomadic_herds": ("use", ["stampede"], "plains"),
-    "pack_hunting": ("use", ["howl"], "kill"),
-    "mobbing": ("use", ["alarm_call"], "attack"),
-    "male_combat": ("use", ["kick", "threat_display"], "rival"),
-    "whale_song": ("use", ["bubble_net", "lunge_feed", "tail_slap"], "reproduce"),
-    "infrasound": ("use", ["threat_display", "stampede"], "together"),
-}
+FORESTS = ["BroadleafForest", "ConiferForest", "Jungle"]
+CLIFFS = ["Mountain", "Mesa", "Canyon", "Karst", "Danxia", "WhiteCliffs"]
 
-TASKS = {
-    # ------------------------------------------------------------ Functions (morphology)
+# item: kind | (kind, at) | (kind, "plants"/"place", [which]) | ("item"/"use", [which], or)
+T = {
+    # ================================================================ Functions (morphology)
     # nervous
     "nerve_cords": "escape", "chemoreceptors": "eat", "cephalisation": "eat", "ganglia": "attack",
-    "compound_eyes": "attack", "dorsal_nerve_cord": "escape", "giant_axons": "escape",
-    "three_part_brain": "kill", "camera_eyes": "attack", "lateral_line_organ": "escape",
-    "myelin": "escape", "cerebellum": "move_rough", "electroreceptors": "eat", "pallium": "kill",
-    "eardrums": "escape", "large_brain": "kill",              # an expensive organ needs rich food
-    "neocortex": "groups", "echolocating_ears": "attack", "prefrontal_cortex": "together",
-    "electric_organs": "subdue",
+    "compound_eyes": ("escape", "bigger"),                       # seeing the big one coming
+    "dorsal_nerve_cord": "escape", "giant_axons": ("escape", "wounded"),
+    "three_part_brain": "kill", "camera_eyes": ("attack", "bigger"),
+    "lateral_line_organ": ("escape", "water"), "myelin": "escape", "cerebellum": "climb",
+    "electroreceptors": ("eat", "water"), "pallium": "kill", "eardrums": ("escape", "land"),
+    "large_brain": ("kill", "bigger"),                           # an expensive organ needs rich food
+    "neocortex": "groups", "echolocating_ears": ("attack", "place", ["Cave", "Karst"]),
+    "prefrontal_cortex": ("item", ["coalitions", "social_hierarchy", "tool_use"], "rival"),
+    "electric_organs": ("subdue", "water"),
     # circulatory
-    "pulsing_vessel": "hurt", "open_circulation": "hurt", "closed_circulation": "attack",
-    "haemocyanin": "cold",                                   # copper blood works in cold, thin water
-    "haemoglobin": "hurt", "two_chambered_heart": "rival", "three_hearts": "eat",
-    "capillaries": "hurt", "accessory_hearts": "defend", "red_blood_cells": "rival",
-    "hepatic_portal": "poison", "three_chambered_heart": "shore", "blood_clotting": "defend",
+    "pulsing_vessel": "close_call", "open_circulation": "defend", "closed_circulation": "attack",
+    "haemocyanin": ("eat", "cold"),                              # copper blood works in cold, thin water
+    "haemoglobin": "heal", "two_chambered_heart": "rival", "three_hearts": ("escape", "water"),
+    "capillaries": "heal", "accessory_hearts": "defend", "red_blood_cells": "climb",
+    "hepatic_portal": "cure", "three_chambered_heart": "cross", "blood_clotting": "close_call",
     "four_chambered_heart": "kill", "coronary_arteries": "rival",
-    "countercurrent_exchange": "cold", "high_blood_pressure": "move_rough",
-    "diving_reflex": "eat", "myoglobin_stores": "eat",
+    "countercurrent_exchange": ("reproduce", "cold"), "high_blood_pressure": "climb",
+    "diving_reflex": ("eat", "water"), "myoglobin_stores": ("kill", "water"),
     # digestive
-    "through_gut": "hunger", "filter_apparatus": "fed", "radula": "fed", "mandibles": "attack",
-    "gizzard": "fed", "venom_glands": "subdue", "jaws": "attack", "gastroliths": "fed",
-    "acid_stomach": "eat", "teeth": "attack", "spiral_valve": "eat", "tooth_replacement": "attack",
-    "hindgut_fermentation": "fed", "differentiated_teeth": "eat", "beak": "fed",
-    "rumen": "hunger",                                       # gets by on poor food
-    "dental_batteries": "fed", "cusped_molars": "eat", "secondary_palate": "eat",
+    "through_gut": "famine", "filter_apparatus": ("reproduce", "plants", ALGAE + ["Haptophyte alga", "Prasinophyte"]),
+    "radula": ("famine", "plants", ALGAE), "mandibles": "attack",
+    "gizzard": ("famine", "plants", LAND_PLANTS + ALGAE), "venom_glands": ("subdue", "bigger"), "jaws": "attack",
+    "gastroliths": ("famine", "plants", ["Conifer", "Cycad", "Bennettitale", "Ginkgophyte"]),
+    "acid_stomach": "eat", "teeth": "attack", "spiral_valve": ("eat", "water"),
+    "tooth_replacement": ("attack", "bigger"),
+    "hindgut_fermentation": ("famine", "plants", ["Seed fern", "Fern", "Horsetail", "Cordaitale", "Gigantopterid"]),
+    "differentiated_teeth": "eat", "beak": ("reproduce", "plants", ["Cycad", "Bennettitale", "Conifer", "Flowering plant"]),
+    "rumen": ("famine", "plants", ["Grass", "Sedge", "Lichen"]),  # gets by on poor food
+    "dental_batteries": ("reproduce", "plants", ["Conifer", "Flowering plant", "Horsetail"]),
+    "cusped_molars": "eat", "secondary_palate": "eat",
     # endocrine
-    "neurosecretory_cells": "reproduce", "insulin_signalling": "hunger", "diapause": "hunger",
-    "moulting_hormone": "hurt", "pituitary": "reproduce", "pineal_clock": "reproduce",
-    "antifreeze_proteins": "cold", "stress_hormones": "defend", "thyroid": "groups",
-    "sex_hormones": "reproduce", "juvenile_hormone": "reproduce", "prolactin": "reproduce",
-    "aestivation": "dry", "metamorphosis_hormones": "reproduce", "raised_metabolism": "cold",
-    "oxytocin_bonding": "together", "endothermy_node": "cold", "brown_fat": "cold",
-    "torpor": "hunger", "hibernation_node": "cold",
+    "neurosecretory_cells": "reproduce", "insulin_signalling": "famine", "diapause": ("famine", "dry"),
+    "moulting_hormone": "heal", "pituitary": "reproduce", "pineal_clock": ("reproduce", "cold"),
+    "antifreeze_proteins": ("reproduce", "place", ["IceSheet"]), "stress_hormones": "close_call",
+    "thyroid": "groups", "sex_hormones": "reproduce", "juvenile_hormone": "reproduce",
+    "prolactin": ("item", ["feeding_young"], "reproduce"), "aestivation": ("famine", "dry"),
+    "metamorphosis_hormones": ("reproduce", "fresh"), "raised_metabolism": ("escape", "cold"),
+    "oxytocin_bonding": ("item", ["pair_bonds"], "reproduce"), "endothermy_node": ("reproduce", "cold"),
+    "brown_fat": ("heal", "cold"), "torpor": "famine", "hibernation_node": ("famine", "cold"),
     # excretory
-    "osmoconformity": "hurt", "nephridia": "poison", "flame_cells": "fresh",
-    "antennal_glands": "hurt", "ammonia_excretion": "poison", "pronephros": "fresh",
-    "malpighian_tubules": "dry", "detox_liver": "poison", "gill_salt_cells": "water",
-    "glomerular_kidney": "fresh", "water_saving_rectum": "dry", "rectal_gland": "hunger",
-    "urea_cycle": "dry", "urinary_bladder": "dry", "metanephros": "dry", "salt_glands": "water",
-    "uric_acid": "dry", "loop_of_henle": "dry", "desert_kidneys": "dry",
+    "osmoconformity": ("reproduce", "water"), "nephridia": "cure", "flame_cells": ("reproduce", "fresh"),
+    "antennal_glands": ("heal", "water"), "ammonia_excretion": ("cure", "water"), "pronephros": ("found", "fresh"),
+    "malpighian_tubules": ("reproduce", "dry"), "detox_liver": ("cure", "place", ["Vents", "Geothermal", "Volcano"]),
+    "gill_salt_cells": ("reproduce", "place", ["Coast"]), "glomerular_kidney": ("found", "fresh"),
+    "water_saving_rectum": ("famine", "dry"), "rectal_gland": ("eat", "water"), "urea_cycle": ("reproduce", "dry"),
+    "urinary_bladder": ("found", "dry"), "metanephros": ("found", "dry"),
+    "salt_glands": ("eat", "place", ["Coast", "SaltLake"]), "uric_acid": ("reproduce", "dry"),
+    "loop_of_henle": ("famine", "dry"), "desert_kidneys": ("found", "place", ["Desert", "SaltLake", "Mesa", "Canyon"]),
     # immune: wounds, poison and infection lived through
-    "antimicrobial_peptides": "hurt", "pattern_receptors": "hurt", "encapsulation": "hurt",
-    "variable_receptors": "hurt", "complement": "hurt", "melanisation": "defend",
-    "inflammation": "defend", "fever": "poison", "adaptive_immunity": "hurt", "thymus": "poison",
-    "antibodies": "hurt", "spleen": "defend", "mhc": "reproduce",  # mates chosen by their MHC
-    "immune_memory": "hurt", "lymphatic_system": "poison", "bone_marrow": "defend",
-    "maternal_antibodies": "reproduce", "lymph_nodes": "hurt", "germinal_centres": "hurt",
+    "antimicrobial_peptides": "heal", "pattern_receptors": "cure", "encapsulation": "cure",
+    "variable_receptors": "cure", "complement": "close_call", "melanisation": "defend", "inflammation": "heal",
+    "fever": "cure", "adaptive_immunity": "cure", "thymus": "cure", "antibodies": ("cure", "crowd"),
+    "spleen": "close_call", "mhc": "reproduce",                  # mates chosen by their MHC
+    "immune_memory": "cure", "lymphatic_system": "heal", "bone_marrow": "close_call",
+    "maternal_antibodies": "reproduce", "lymph_nodes": "cure", "germinal_centres": "cure",
     # integument
     "mucus_coat": "defend", "chitin_cuticle": "defend", "chromatophores": "escape",
-    "dermal_armour": "defend", "keratin_scales": "dry", "warning_colours": "defend",
-    "countershading": "escape", "chemical_spray": "defend", "waterproof_cuticle": "land",
-    "spines": "defend", "bioluminescence": "water", "placoid_scales": "defend",
-    "toxic_skin": "defend", "osteoderms": "defend", "protofeathers": "cold",
-    "fur_and_glands": "cold", "horns": "rival", "ink_cloud": "escape", "mimicry": "escape",
-    "quills": "defend", "feathers": "cold", "sweat_glands": "dry",
-    "blubber": "hunger",                                     # a store against lean times
-    "structural_colour": "reproduce",
+    "dermal_armour": ("defend", "bigger"), "keratin_scales": ("reproduce", "land"), "warning_colours": "defend",
+    "countershading": ("escape", "water"), "chemical_spray": "defend",
+    "waterproof_cuticle": ("reproduce", "plants", ["Moss", "Liverwort", "Early land plant", "Early vascular plant", "Rhyniophyte"]),
+    "spines": ("defend", "bigger"), "bioluminescence": ("escape", "place", ["DeepSeabed"]),
+    "placoid_scales": ("defend", "water"), "toxic_skin": ("defend", "fresh"), "osteoderms": "close_call",
+    "protofeathers": ("reproduce", "cold"), "fur_and_glands": ("heal", "cold"), "horns": "rival",
+    "ink_cloud": ("escape", "water"), "mimicry": "escape", "quills": ("defend", "bigger"), "feathers": "climb",
+    "sweat_glands": ("kill", "dry"), "blubber": ("famine", "cold"),  # a store against lean times
+    "structural_colour": ("item", ["courtship_dance"], "reproduce"),
     # locomotor
-    "muscle_bands": "escape", "segmentation": "escape", "coelom": "defend", "tail_weapons": "defend",
-    "gliding": "move_rough", "exoskeleton": "defend", "notochord": "escape",
-    "jointed_limbs": "attack", "myomeres": "escape", "vertebral_column": "rival",
-    "terrestrial_legs": "shore", "tail_fin": "eat", "endochondral_bone": "hurt",
-    "insect_wings": "explore", "paired_fins": "escape",
-    "weight_bearing_girdles": "fresh",                      # lobe fins in shallow fresh water
-    "hollow_bones": "move_rough", "lobe_fins": "fresh", "digits": "shore",
-    "upright_stance": "kill", "feathered_wings": "move_rough",
+    "muscle_bands": "escape", "segmentation": "escape", "coelom": "defend",
+    "tail_weapons": ("use", ["tail_sweep", "tail_slap"], "defend"),
+    "gliding": ("escape", "plants", ["Conifer", "Lycopsid", "Cordaitale", "Seed fern", "Gigantopterid"]),
+    "exoskeleton": "defend", "notochord": "escape", "jointed_limbs": "attack", "myomeres": "escape",
+    "vertebral_column": "rival", "terrestrial_legs": "cross", "tail_fin": ("eat", "water"),
+    "endochondral_bone": "close_call", "insect_wings": ("escape", "plants", TREES_LATE_PALAEOZOIC),
+    "paired_fins": ("escape", "water"), "weight_bearing_girdles": ("cross", "fresh"),  # lobe fins in shallow fresh water
+    "hollow_bones": "climb", "lobe_fins": ("eat", "fresh"), "digits": "cross",
+    "upright_stance": ("kill", "land"), "feathered_wings": "climb",
     # respiratory
-    "gills": "escape", "tracheae": "shore", "pharyngeal_slits": "hunger", "book_gills": "escape",
-    "spiracles": "shore", "gill_arches": "eat", "book_lungs": "shore", "plastron_gill": "fresh",
-    "gill_cover": "escape", "lungs": "fresh",                # gulping air in stagnant fresh water
-    "throat_pumping": "shore", "swim_bladder": "escape", "larynx": "together",
-    "labyrinth_organ": "fresh", "rib_breathing": "rival", "diaphragm": "rival",
-    "air_sacs": "move_rough", "turbinates": "cold", "syrinx": "reproduce",
+    "gills": ("escape", "water"), "tracheae": ("reproduce", "land"), "pharyngeal_slits": ("famine", "water"),
+    "book_gills": ("escape", "water"), "spiracles": "cross", "gill_arches": ("eat", "water"), "book_lungs": "cross",
+    "plastron_gill": ("escape", "fresh"), "gill_cover": ("escape", "water"),
+    "lungs": ("famine", "fresh"),                                # gulping air in stagnant fresh water
+    "throat_pumping": "cross", "swim_bladder": ("escape", "water"), "larynx": ("reproduce", "crowd"),
+    "labyrinth_organ": ("famine", "place", ["Wetland", "CoalSwamp"]), "rib_breathing": "rival",
+    "diaphragm": ("kill", "land"), "air_sacs": "climb", "turbinates": ("kill", "cold"), "syrinx": "reproduce",
     # reproductive
-    "budding": "reproduce", "planktonic_larvae": "reproduce", "yolky_eggs": "reproduce",
-    "hermaphroditism": "reproduce", "regeneration_node": "hurt", "spermatophores": "reproduce",
-    "internal_fertilisation": "reproduce", "parthenogenesis": "reproduce", "egg_cases": "reproduce",
-    "aquatic_larvae": "fresh", "complete_metamorphosis": "reproduce", "colonial_living": "groups",
-    "live_birth": "reproduce", "claspers": "reproduce", "amniotic_egg": "reproduce",
-    "hard_eggshell": "dry", "temperature_sex": "reproduce", "mammary_glands": "reproduce",
-    "pouch": "reproduce", "placenta": "reproduce", "long_childhood": "together",
+    "budding": "reproduce", "planktonic_larvae": ("reproduce", "water"), "yolky_eggs": "reproduce",
+    "hermaphroditism": "reproduce", "parthenogenesis": ("reproduce", "away"), "regeneration_node": "close_call", "spermatophores": ("reproduce", "crowd"),
+    "internal_fertilisation": ("reproduce", "land"), "egg_cases": ("reproduce", "water"),
+    "aquatic_larvae": ("reproduce", "fresh"), "complete_metamorphosis": "reproduce", "colonial_living": "groups",
+    "live_birth": ("reproduce", "cold"),                         # live bearers do best where eggs would chill
+    "claspers": ("reproduce", "water"), "amniotic_egg": ("reproduce", "land"), "hard_eggshell": ("reproduce", "dry"),
+    "temperature_sex": "reproduce", "mammary_glands": "reproduce", "pouch": "reproduce", "placenta": "reproduce",
+    "long_childhood": ("reproduce", "crowd"),
 
-    # ------------------------------------------------------------ Behaviors (ethology)
+    # ================================================================ Behaviors (ethology)
     # agonistic
-    "retreat": "escape", "overgrowth_fights": "defend", "threat_display": "action",
-    "territoriality": "rival", "siblicide": "reproduce", "food_stealing": "attack",
-    "submission": "defend", "ritualised_fighting": "rival",
-    "rival_assessment": "rival", "dear_enemy": "rival", "border_patrols": "kill",
-    "winner_effect": "kill", "male_combat": "rival", "harems": "groups", "head_butting": "rival",
-    "antler_tournaments": "rival", "rutting_season": "reproduce", "infanticide": "kill",
+    "retreat": "escape", "overgrowth_fights": "rival", "threat_display": ("use", ["threat_display"], "defend"),
+    "territoriality": ("rival", "home"), "siblicide": ("reproduce", "hungry"), "food_stealing": ("attack", "hungry"),
+    "submission": ("rival", "wounded"), "ritualised_fighting": "rival", "rival_assessment": "rival",
+    "dear_enemy": ("rival", "home"), "border_patrols": ("kill", "home"), "winner_effect": "kill",
+    "male_combat": ("use", ["kick", "threat_display"], "rival"), "harems": "groups",
+    "head_butting": ("item", ["horns"], "rival"), "antler_tournaments": ("item", ["horns"], "rival"),
+    "rutting_season": ("reproduce", "cold"), "infanticide": ("kill", "away"),
     # antipredator
-    "hiding": "escape", "burrowing_escape": "escape", "rolling_up": "defend", "autotomy": "escape",
-    "startle_escape": "escape", "freezing": "defend", "selfish_herd": "together",
-    "stotting": "escape", "playing_dead": "escape", "group_vigilance": "together",
-    "eyespot_display": "defend", "mobbing": "attack", "distraction_display": "defend",
+    "hiding": "escape", "burrowing_escape": "escape", "rolling_up": ("item", ["exoskeleton", "dermal_armour"], "defend"),
+    "autotomy": ("escape", "wounded"), "startle_escape": ("item", ["giant_axons"], "escape"),
+    "freezing": ("defend", "bigger"), "selfish_herd": ("defend", "crowd"), "stotting": ("escape", "plains"),
+    "playing_dead": ("escape", "wounded"), "group_vigilance": ("escape", "crowd"),
+    "eyespot_display": ("defend", "bigger"), "mobbing": ("use", ["alarm_call"], "attack"),
+    "distraction_display": ("defend", "home"),
     # communication
-    "pheromones": "reproduce", "substrate_vibration": "together", "colour_signals": "reproduce",
-    "electric_signals": "together", "scent_marking": "rival", "stridulation": "reproduce",
-    "light_signals": "reproduce", "display_postures": "rival", "waggle_dance": "fed",
-    "vocal_communication": "together", "facial_expressions": "together", "learned_song": "reproduce",
-    "alarm_calls": "defend", "infrasound": "together", "gestures": "together", "duets": "together",
-    "referential_calls": "defend", "whale_song": "reproduce", "language": "together",
+    "pheromones": "reproduce", "substrate_vibration": ("reproduce", "land"),
+    "colour_signals": ("item", ["chromatophores", "structural_colour"], "reproduce"),
+    "electric_signals": ("item", ["electric_organs"], "reproduce"), "scent_marking": ("rival", "home"),
+    "stridulation": ("item", ["chitin_cuticle", "exoskeleton"], "reproduce"),
+    "light_signals": ("item", ["bioluminescence"], "reproduce"), "display_postures": "rival",
+    "waggle_dance": ("found", "plants", ["Flowering plant"]),
+    "vocal_communication": ("item", ["larynx", "syrinx"], "defend"), "facial_expressions": ("rival", "crowd"),
+    "learned_song": ("item", ["syrinx", "larynx"], "reproduce"), "alarm_calls": ("escape", "crowd"),
+    "infrasound": ("use", ["threat_display", "stampede"], "reproduce"), "gestures": ("reproduce", "crowd"),
+    "duets": ("reproduce", "home"), "referential_calls": ("defend", "crowd"),
+    "whale_song": ("use", ["bubble_net", "lunge_feed", "tail_slap"], "reproduce"), "language": "groups",
     # foraging
-    "scavenging": "hunger", "active_predation": "eat", "patch_foraging": "away",
-    "pursuit_hunting": "eat", "ambush_hunting": "eat", "plant_feeding": "fed",
-    "food_caching": "hunger", "silk_traps": "build", "omnivory_node": "eat", "stalking": "eat",
-    "nectar_feeding_node": "fed", "fruit_eating": "forest", "fungus_farming": "build",
-    "grass_grazing": "plains", "tool_use": "eat", "persistence_hunting": "kill",
-    "pack_hunting": "kill",
+    "scavenging": "famine", "active_predation": "eat", "patch_foraging": ("famine", "away"),
+    "pursuit_hunting": ("eat", "plains"), "ambush_hunting": ("eat", "forest"),
+    "plant_feeding": ("famine", "plants", LAND_PLANTS), "food_caching": ("famine", "cold"), "silk_traps": "build",
+    "omnivory_node": "famine", "stalking": ("kill", "forest"),
+    "nectar_feeding_node": ("reproduce", "plants", ["Flowering plant"]),
+    "fruit_eating": ("famine", "plants", ["Flowering plant", "Palm"]),
+    "fungus_farming": ("build", "plants", ["Fungus"]), "grass_grazing": ("reproduce", "plants", ["Grass", "Sedge"]),
+    "tool_use": ("eat", "hungry"), "persistence_hunting": ("kill", "dry"),
+    "pack_hunting": ("use", ["howl"], "kill"),
     # maintenance
-    "moulting_behaviour": "live", "basking": "cold", "antenna_grooming": "poison", "scratching": "poison",
-    "cleaning_stations": "together", "nest_sanitation": "build",
-    "shade_seeking": "dry", "wound_licking": "hurt", "skin_rubbing": "poison", "preening": "rest",
-    "huddling": "cold", "latrines": "groups", "self_medication": "poison", "panting": "dry",
-    "anting": "forest", "mud_wallowing": "fresh", "dust_bathing": "dry", "bathing": "fresh",
+    "moulting_behaviour": ("item", ["moulting_hormone"], "heal"), "basking": ("heal", "cold"),
+    "antenna_grooming": "cure", "scratching": "cure", "cleaning_stations": ("cure", "place", ["Reef"]),
+    "nest_sanitation": ("cure", "home"), "shade_seeking": ("heal", "dry"), "wound_licking": "heal",
+    "skin_rubbing": "cure", "preening": ("item", ["feathers"], "heal"), "huddling": ("heal", "crowd"),
+    "latrines": ("cure", "home"), "self_medication": ("cure", "plants", ["Flowering plant"]),
+    "panting": ("escape", "dry"), "anting": ("cure", "forest"), "mud_wallowing": ("use", ["wallow"], "heal"),
+    "dust_bathing": ("cure", "dry"), "bathing": ("cure", "place", ["River", "FreshWater", "Oasis"]),
     # migration
-    "light_following": "escape", "home_range": "found", "facing_current": "move_water",
-    "vertical_migration": "escape", "land_excursions": "shore", "seasonal_migration": "away",
-    "sun_compass": "explore", "landmark_maps": "explore", "mass_dispersal": "groups",
-    "natal_homing": "home", "path_integration": "away", "star_navigation": "away",
-    "rafting": "shore", "nomadic_herds": "plains", "altitudinal_migration": "move_rough",
-    "ballooning": "away", "magnetic_navigation": "away", "ocean_migration": "away",
+    "light_following": "escape", "home_range": "found", "facing_current": ("eat", "place", ["River"]),
+    "vertical_migration": ("escape", "water"), "land_excursions": "cross", "seasonal_migration": ("famine", "away"),
+    "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "range"), "landmark_maps": ("found", "place", CLIFFS),
+    "mass_dispersal": "groups", "natal_homing": ("reproduce", "place", ["River"]), "path_integration": ("found", "away"),
+    "star_navigation": "range", "rafting": ("cross", "place", ["Coast"]),
+    "nomadic_herds": ("use", ["stampede"], "found"), "altitudinal_migration": "climb", "ballooning": "range",
+    "magnetic_navigation": "range", "ocean_migration": ("range", "water"),
     # nest building: building its bioworks (a reef, a mound, a web, a nest...)
-    "tube_building": "build", "burrow_systems": "build", "reef_building": "build",
-    "rock_boring": "build", "burrow_nests": "build", "silk_shelters": "build",
-    "termite_mounds": "build", "dam_building": "build", "provisioned_cells": "build",
-    "nesting": "build", "mud_nests": "build", "incubation": "reproduce", "nest_defence": "defend",
-    "woven_nests": "build", "paper_nests": "build", "wax_combs": "build", "bubble_nests": "build",
-    "colonial_nesting": "groups", "bowers": "build",
+    "tube_building": "build", "burrow_systems": "build", "reef_building": "build", "rock_boring": "build",
+    "burrow_nests": "build", "silk_shelters": "build", "termite_mounds": ("build", "dry"),
+    "dam_building": ("build", "place", ["River"]), "provisioned_cells": "build", "nesting": "build",
+    "mud_nests": ("build", "fresh"), "incubation": ("reproduce", "place", ["Volcano", "Geothermal"]),
+    "nest_defence": ("defend", "home"), "woven_nests": ("build", "plants", ["Grass", "Sedge", "Palm"]),
+    "paper_nests": ("build", "forest"), "wax_combs": "build", "bubble_nests": ("build", "fresh"),
+    "colonial_nesting": ("build", "crowd"), "bowers": ("build", "forest"),
     # reproductive
-    "synchronised_spawning": "reproduce", "egg_sites": "reproduce", "mate_guarding": "reproduce",
-    "egg_guarding": "defend", "sperm_competition": "reproduce", "courtship": "reproduce",
-    "mouthbrooding": "reproduce", "feeding_young": "reproduce", "female_choice": "reproduce",
-    "nuptial_gifts": "eat", "courtship_dance": "reproduce", "pair_bonds": "together",
-    "biparental_care": "reproduce", "brood_parasitism": "reproduce", "leks": "groups",
-    "alloparenting": "together", "teaching": "together",
+    "synchronised_spawning": ("reproduce", "crowd"), "egg_sites": ("reproduce", "home"),
+    "mate_guarding": ("rival", "crowd"), "egg_guarding": ("defend", "home"), "sperm_competition": ("reproduce", "crowd"),
+    "courtship": "reproduce", "mouthbrooding": ("reproduce", "water"), "feeding_young": ("reproduce", "home"),
+    "female_choice": "reproduce", "nuptial_gifts": ("eat", "crowd"), "courtship_dance": "reproduce",
+    "pair_bonds": ("reproduce", "crowd"), "biparental_care": ("defend", "home"),
+    "brood_parasitism": ("reproduce", "away"), "leks": "groups", "alloparenting": ("defend", "crowd"),
+    "teaching": ("eat", "crowd"),
     # resting
-    "daily_rhythm": "hunger", "shelter_resting": "rest", "sleep": "hurt", "mucus_cocoon": "dry",
-    "nocturnal_refuge": "rest", "roosting": "together", "crepuscular_activity": "escape",
-    "winter_dens": "cold", "deep_sleep": "hurt", "hanging_roost": "rest",
-    "communal_roosts": "together", "sleeping_nests": "build", "dreaming_sleep": "together",
-    "half_brain_sleep": "escape", "rafting_rest": "together", "sentinels": "defend",
-    "sleeping_on_the_wing": "move",
+    "daily_rhythm": "heal", "shelter_resting": ("heal", "place", ["Reef", "Cave"]), "sleep": "heal",
+    "mucus_cocoon": ("famine", "dry"), "nocturnal_refuge": ("escape", "place", ["Cave", "Karst"] + FORESTS),
+    "roosting": ("heal", "crowd"), "crepuscular_activity": "escape",
+    "winter_dens": ("famine", "place", ["Cave", "Mountain", "Hill"]), "deep_sleep": "heal",
+    "hanging_roost": ("heal", "place", ["Cave", "Karst"]), "communal_roosts": ("heal", "crowd"),
+    "sleeping_nests": ("build", "plants", ["Flowering plant", "Palm"]), "dreaming_sleep": "heal",
+    "half_brain_sleep": ("escape", "water"), "rafting_rest": ("heal", "water"), "sentinels": ("defend", "crowd"),
+    "sleeping_on_the_wing": ("item", ["feathered_wings"], "range"),
     # social
-    "schooling": "together", "kin_recognition": "together", "family_groups": "reproduce",
-    "herding": "together", "cooperative_breeding": "reproduce", "eusociality": "groups",
-    "creches": "reproduce", "mixed_species_flocks": "together", "social_hierarchy": "rival",
-    "castes": "groups", "coalitions": "attack", "social_grooming": "together",
-    "superorganism": "groups", "fission_fusion": "together", "reciprocal_altruism": "together",
-    "matriarchs": "groups", "traditions": "groups", "large_societies": "groups",
+    "schooling": ("escape", "crowd"), "kin_recognition": ("reproduce", "crowd"), "family_groups": "reproduce",
+    "herding": ("defend", "plains"), "cooperative_breeding": ("reproduce", "crowd"), "eusociality": "groups",
+    "creches": ("defend", "crowd"), "mixed_species_flocks": ("escape", "crowd"), "social_hierarchy": "rival",
+    "castes": "groups", "coalitions": ("attack", "crowd"), "social_grooming": ("cure", "crowd"),
+    "superorganism": "groups", "fission_fusion": ("found", "away"), "reciprocal_altruism": ("famine", "crowd"),
+    "matriarchs": ("famine", "dry"),                             # the old ones know the way to water
+    "traditions": "groups", "large_societies": "groups",
 }
 
 
-def count(kind, cost):
+def count(kind, cost, at):
     if kind == "groups":
         return 3 + round(cost / 4)  # groups alive at once: 4 for the first items, up to 8
-    return max(3, round(cost * KIND[kind]))  # never a token task, even for the first items
+    return max(1, round(cost * KIND[kind] * (AT_FACTOR if at else 1.0)))
+
+
+def task(spec, cost):
+    if isinstance(spec, str):
+        return {"kind": spec, "count": count(spec, cost, None)}
+    kind = spec[0]
+    if kind in ("item", "use"):
+        _, what, fallback = spec
+        n = 1 if kind == "item" else count("use", cost, None)
+        return {"kind": kind, "count": n, "what": what, "or": fallback}
+    at = spec[1]
+    t = {"kind": kind, "count": count(kind, cost, at), "at": at}
+    if at in ("plants", "place"):
+        t["what"] = spec[2]
+    return t
+
+
+def check(item, spec):
+    if isinstance(spec, str):
+        spec = (spec,)
+    kind = spec[0]
+    if kind not in KIND:
+        return f"{item}: unknown moment {kind}"
+    if kind in ("item", "use"):
+        return None if spec[2] in KIND and spec[2] not in ("item", "use") else f"{item}: bad or {spec[2]}"
+    if len(spec) > 1:
+        at = spec[1]
+        if at not in AT:
+            return f"{item}: unknown at {at}"
+        if at == "bigger" and kind not in FIGHTS:
+            return f"{item}: 'bigger' needs a fight, not {kind}"
+        if (at in ("plants", "place")) != (len(spec) == 3):
+            return f"{item}: {at} needs a list"
+    return None
 
 
 def main():
-    unknown = [k for k in TASKS.values() if k not in KIND] + [w[2] for w in WITH.values() if w[2] not in KIND]
-    if unknown:
-        raise SystemExit(f"unknown kinds: {sorted(set(unknown))}")
+    errors = [e for e in (check(i, s) for i, s in T.items()) if e]
+    if errors:
+        raise SystemExit("\n".join(errors))
     seen = set()
     for tree in ("morphology", "ethology"):
         path = DATA / f"{tree}.json"
@@ -305,20 +301,14 @@ def main():
             if node.get("cost", 0) <= 0:
                 node.pop("task", None)
                 continue
-            kind = TASKS.get(node["id"])
-            if kind is None:
+            if node["id"] not in T:
                 missing.append(node["id"])
                 continue
-            if node["id"] in WITH:
-                kind, what, fallback = WITH[node["id"]]
-                n = 1 if kind == "item" else count(kind, node["cost"])
-                node["task"] = {"kind": kind, "count": n, "what": what, "or": fallback}
-            else:
-                node["task"] = {"kind": kind, "count": count(kind, node["cost"])}
+            node["task"] = task(T[node["id"]], node["cost"])
         if missing:
             raise SystemExit(f"{tree}: no task for {missing}")
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    stale = sorted((set(TASKS) | set(WITH)) - seen)
+    stale = sorted(set(T) - seen)
     if stale:
         raise SystemExit(f"tasks for unknown items: {stale}")
 

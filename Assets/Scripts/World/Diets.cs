@@ -16,7 +16,27 @@ namespace NaturalHistory.World
         // (never on a habitat center's tile, anyone's: it keeps every animal standing on it fed, wild ones too)
         public static bool Starving(ColonyGroup g) =>
             g != null && g.Definition != null && g.Cell != null && SpeciesColonies.Instance != null
-            && Territory.TerritoryManager.Instance?.CenterAt(g.Cell) == null && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g);
+            && Territory.TerritoryManager.Instance?.CenterAt(g.Cell) == null
+            && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g)
+            && !EatsFungi(g);
+
+        // An item's signature effect (TraitEffects.fungusFood): fungi on or next to its tile feed it
+        private static bool EatsFungi(ColonyGroup g)
+        {
+            if (g.Owner == null || !TraitBonuses.Effects(g).fungusFood) return false;
+            if (HasFungus(g.Cell)) return true;
+            var grid = HexGrid.Instance;
+            if (grid != null) foreach (var n in grid.GetNeighbors(g.Cell)) if (HasFungus(n)) return true;
+            return false;
+        }
+
+        private static bool HasFungus(HexCell c)
+        {
+            if (c == null) return false;
+            foreach (var p in c.Plants) if (p != null && p.group == "Fungus") return true;
+            foreach (var p in c.UnderPlants) if (p != null && p.group == "Fungus") return true;
+            return false;
+        }
 
         // max: how many names a list shows before "and N more" (the Encyclopedia shows them all)
         public static string Describe(SpeciesDefinition def, int max = 6)

@@ -146,7 +146,15 @@ namespace NaturalHistory.Evolution
         }
         // What evolving a copy along `link` costs its player: less with the species' items
         // (TraitEffects.evolveDiscount) and, for a copy on the map, its player's realm abilities where it stands
-        public static int EvolveCostFor(OwnedCopy copy, EvolutionLink link) =>
+        public static int EvolveCostFor(OwnedCopy copy, EvolutionLink link)
+        {
+            int cost = EvolveCostBefore(copy, link);
+            var effects = copy?.group != null && copy.species == link.from ? TraitBonuses.Effects(copy.group)
+                        : TraitBonuses.Effects(GameDataLoader.GetSpecies(link.from), copy != null ? copy.player : -1);
+            return effects.evolveHalf ? Mathf.Max(1, Mathf.CeilToInt(cost * 0.5f)) : cost; // an item's signature effect
+        }
+
+        private static int EvolveCostBefore(OwnedCopy copy, EvolutionLink link) =>
             copy?.group != null && copy.species == link.from
                 ? TraitBonuses.Discounted(EvolveCostOf(link), TraitBonuses.Effects(copy.group).evolveDiscount)
                 : TraitBonuses.Discounted(EvolveCostOf(link), GameDataLoader.GetSpecies(link.from), copy != null ? copy.player : -1);
@@ -492,7 +500,9 @@ namespace NaturalHistory.Evolution
         // ---------- Reproduce ----------
 
         public int TurnsUntilReproduce(OwnedCopy copy) =>
-            copy == null ? 0 : Mathf.Max(copy.JustBorn ? 1 : 0, copy.lastBred + Abilities.ReproduceCooldown(copy.group, ReproduceCooldown) - CurrentTurn);
+            copy == null ? 0
+            : BreedEffects(copy).breedEveryTurn ? (copy.JustBorn || copy.lastBred == CurrentTurn ? 1 : 0) // an item: no cooldown, each group once a turn
+            : Mathf.Max(copy.JustBorn ? 1 : 0, copy.lastBred + Abilities.ReproduceCooldown(copy.group, ReproduceCooldown) - CurrentTurn);
 
         // The free neighbouring tiles the species can live on, the player's own territory first; with
         // the rafting realm ability (RealmAbilities.AcrossWater) also those across a water tile, after them
@@ -572,6 +582,31 @@ namespace NaturalHistory.Evolution
             Spend(copy, cost);
         }
 
+        // kinBreedRefund (an item's signature effect): a birth next to another of the player's groups of
+        // its species gives its EP back, so it needs the EP but keeps it
+        public bool FreeBirth(OwnedCopy copy) => FreeBirthWhy(copy) != null;
+
+        // Why a birth costs no EP (items' signature effects), or null: kin next to it (kinBreedRefund),
+        // the rain (rainBreedFree), a river or waterfall (riverBreedFree)
+        private string FreeBirthWhy(OwnedCopy copy)
+        {
+            var g = copy?.group;
+            if (g?.Cell == null) return null;
+            var e = BreedEffects(copy);
+            if (e.kinBreedRefund && Combat.KinNear(g) > 0) return "{0} reproduced, helped by its kin: no EP spent";
+            if (e.rainBreedFree && SkyLayer.Raining(g.Cell)) return "{0} reproduced in the rain: no EP spent";
+            if (e.riverBreedFree && (g.Cell.HasRiver || g.Cell.Floodplain)) return "{0} reproduced on the river: no EP spent";
+            return null;
+        }
+
+        // foundKeeps (an item's signature effect): settling a habitat center costs what the group's
+        // birth would, and the group stays
+        public int FoundCost(ColonyGroup g) => Copy(g) is OwnedCopy copy ? ReproduceCostFor(copy) : 0;
+        public bool CanPay(ColonyGroup g, int ep) => Copy(g) is not OwnedCopy copy || !(PaysEP(copy) || IsAi(copy)) || PointsFor(copy) >= ep;
+        public int PointsOf(ColonyGroup g) => Copy(g) is OwnedCopy copy ? PointsFor(copy) : 0;
+        public void Pay(ColonyGroup g, int ep) { if (Copy(g) is OwnedCopy copy) Spend(copy, ep); }
+        private OwnedCopy Copy(ColonyGroup g) => g == null ? null : copies.FirstOrDefault(c => c.group == g);
+
         // Why the copy can't reproduce now (the unit panel greys the button and says this), or null
         public string ReproduceBlocker(OwnedCopy copy)
         {
@@ -626,19 +661,20 @@ namespace NaturalHistory.Evolution
             if (cell == null) { message = Loc.F("No free {0} next to it", HabitatText(def)); return false; }
 
             var owner = copy.group.Owner;
+            string free = FreeBirthWhy(copy); // (before the young is there to count as its kin)
             var group = SpeciesColonies.Instance.SpawnColony(def, cell, owner, Seed(copy.player, copies.Count + 1) ^ CurrentTurn);
             if (group == null) { message = Loc.T("Couldn't place the young"); return false; }
             copy.lastBred = CurrentTurn;
             TreeTasks.Count(copy.group, "reproduce"); // for its species' item tasks
             copy.group.SpendActions(freeBreed ? 0 : 1);
-            PayForBirth(copy);
+            if (free == null) PayForBirth(copy);
             group.BornTurn = CurrentTurn;
             var young = new OwnedCopy { player = copy.player, species = copy.species, group = group, cell = cell, lastBred = CurrentTurn, bornTurn = CurrentTurn };
             copies.Add(young);
             Track(young);
             NoteOwned(young);
             TerritoryManager.Instance?.Refresh();
-            message = Loc.F("{0} reproduced", Loc.T(def.commonName));
+            message = Loc.F(free ?? "{0} reproduced", Loc.T(def.commonName));
             Changed?.Invoke();
             return true;
         }

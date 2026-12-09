@@ -28793,36 +28793,8 @@
    "v": "Sie erscheint auf einem deiner Lebensraumzentren, das sie ernährt und vor ungeeignetem Boden schützt; Schwimmer brauchen dort trotzdem Wasser und Läufer Land."
   },
   {
-   "k": "Move {0} tiles",
-   "v": "{0} Felder zurücklegen"
-  },
-  {
-   "k": "Tiles moved",
-   "v": "Felder zurückgelegt"
-  },
-  {
-   "k": "Move {0} tiles on land",
-   "v": "{0} Felder an Land zurücklegen"
-  },
-  {
-   "k": "Tiles moved on land",
-   "v": "Felder an Land"
-  },
-  {
-   "k": "Move {0} tiles in water",
-   "v": "{0} Felder im Wasser zurücklegen"
-  },
-  {
-   "k": "Tiles moved in water",
-   "v": "Felder im Wasser"
-  },
-  {
    "k": "Climb onto a hill or mountain {0} times",
    "v": "{0}-mal auf einen Hügel oder Berg steigen"
-  },
-  {
-   "k": "Hill and mountain tiles",
-   "v": "Hügel- und Bergfelder"
   },
   {
    "k": "Cross between water and land {0} times",
@@ -28831,14 +28803,6 @@
   {
    "k": "Shore crossings",
    "v": "Uferwechsel"
-  },
-  {
-   "k": "Go to {0} different tiles",
-   "v": "{0} verschiedene Felder besuchen"
-  },
-  {
-   "k": "Tiles visited",
-   "v": "Felder besucht"
   },
   {
    "k": "Attack {0} times",
@@ -28895,134 +28859,6 @@
   {
    "k": "Fights with equals",
    "v": "Kämpfe unter Gleichen"
-  },
-  {
-   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
-   "v": "{0}-mal LP verlieren und überleben (Wunden, Gift, Hunger)"
-  },
-  {
-   "k": "Hardships lived through",
-   "v": "Härten überstanden"
-  },
-  {
-   "k": "Live through {0} turns of poison or infection",
-   "v": "{0} Runden Vergiftung oder Infektion überleben"
-  },
-  {
-   "k": "Turns poisoned",
-   "v": "Runden vergiftet"
-  },
-  {
-   "k": "Live {0} turns (each group counts)",
-   "v": "{0} Runden leben (jede Gruppe zählt)"
-  },
-  {
-   "k": "Turns lived",
-   "v": "Runden gelebt"
-  },
-  {
-   "k": "Find food for {0} turns (each group counts)",
-   "v": "{0} Runden Nahrung finden (jede Gruppe zählt)"
-  },
-  {
-   "k": "Turns fed",
-   "v": "Runden satt"
-  },
-  {
-   "k": "Go hungry and live, {0} turns",
-   "v": "{0} Runden hungern und überleben"
-  },
-  {
-   "k": "Hungry turns",
-   "v": "Hungerrunden"
-  },
-  {
-   "k": "Rest {0} turns",
-   "v": "{0} Runden ruhen"
-  },
-  {
-   "k": "Turns rested",
-   "v": "Runden geruht"
-  },
-  {
-   "k": "Spend {0} turns next to another of your groups",
-   "v": "{0} Runden neben einer anderen deiner Gruppen verbringen"
-  },
-  {
-   "k": "Turns side by side",
-   "v": "Runden Seite an Seite"
-  },
-  {
-   "k": "Spend {0} turns in your territory",
-   "v": "{0} Runden in deinem Territorium verbringen"
-  },
-  {
-   "k": "Turns at home",
-   "v": "Runden daheim"
-  },
-  {
-   "k": "Spend {0} turns outside your territory",
-   "v": "{0} Runden außerhalb deines Territoriums verbringen"
-  },
-  {
-   "k": "Turns away",
-   "v": "Runden auswärts"
-  },
-  {
-   "k": "Spend {0} turns in water",
-   "v": "{0} Runden im Wasser verbringen"
-  },
-  {
-   "k": "Turns in water",
-   "v": "Runden im Wasser"
-  },
-  {
-   "k": "Spend {0} turns in fresh water, a wetland or a river",
-   "v": "{0} Runden in Süßwasser, Feuchtgebiet oder Fluss verbringen"
-  },
-  {
-   "k": "Turns in fresh water",
-   "v": "Runden im Süßwasser"
-  },
-  {
-   "k": "Spend {0} turns on land",
-   "v": "{0} Runden an Land verbringen"
-  },
-  {
-   "k": "Turns on land",
-   "v": "Runden an Land"
-  },
-  {
-   "k": "Spend {0} turns on tundra, ice or mountains",
-   "v": "{0} Runden in Tundra, Eis oder Gebirge verbringen"
-  },
-  {
-   "k": "Turns in the cold",
-   "v": "Runden in der Kälte"
-  },
-  {
-   "k": "Spend {0} turns in desert, barrens or steppe",
-   "v": "{0} Runden in Wüste, Ödland oder Steppe verbringen"
-  },
-  {
-   "k": "Turns in dry country",
-   "v": "Runden im Trockenland"
-  },
-  {
-   "k": "Spend {0} turns on open plains, steppe or savanna",
-   "v": "{0} Runden in offener Ebene, Steppe oder Savanne verbringen"
-  },
-  {
-   "k": "Turns on open plains",
-   "v": "Runden im Offenland"
-  },
-  {
-   "k": "Spend {0} turns in forest or swamp",
-   "v": "{0} Runden in Wald oder Sumpf verbringen"
-  },
-  {
-   "k": "Turns in forest",
-   "v": "Runden im Wald"
   },
   {
    "k": "Reproduce {0} times",
@@ -30259,22 +30095,6 @@
   {
    "k": "Acquire {1}",
    "v": "{1} erwerben"
-  },
-  {
-   "k": "Spend {0} turns with {1} nearby, in your territory",
-   "v": "{0} Runden mit {1} in der Nähe verbringen, im eigenen Gebiet"
-  },
-  {
-   "k": "Turns by {1}",
-   "v": "Runden bei {1}"
-  },
-  {
-   "k": "Spend {0} turns near {1}, in your territory",
-   "v": "{0} Runden nahe {1} verbringen, im eigenen Gebiet"
-  },
-  {
-   "k": "Turns near {1}",
-   "v": "Runden nahe {1}"
   },
   {
    "k": "Use {1} {0} times",
@@ -31789,16 +31609,16 @@
    "v": "Wilde Tiere und Computerspieler nutzen ebenfalls Spezialaktionen, wenn der Moment passt."
   },
   {
-   "k": "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
-   "v": "Funktionen und Verhaltensweisen werden nicht gekauft: Eine Art erwirbt jede davon, indem sie tut, wofür sie da ist, etwa Kiemen durch Zeit im Wasser oder Panzerung durch überstandene Angriffe."
+   "k": "Functions and Behaviors aren't bought: a species gains each one by living through the moment it is for, such as gills from getting away in water or armour from living through a bigger animal's attack.",
+   "v": "Funktionen und Verhaltensweisen kauft man nicht: Eine Art erhält jede, indem sie den Moment durchlebt, für den sie da ist, etwa Kiemen durch eine Flucht im Wasser oder Panzer durch einen überlebten Angriff eines größeren Tiers."
   },
   {
    "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
    "v": "Zeige auf eine Funktion oder ein Verhalten, um die Aufgabe und den Fortschritt deiner Art dabei zu sehen."
   },
   {
-   "k": "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
-   "v": "Eine Aufgabe, die eine Art nicht erfüllen kann, etwa Zeit an Land für ein Meerestier, weicht einer leichteren."
+   "k": "A moment a species can't have, such as prey for a grazer, gives way to another, and a place it never reaches is dropped.",
+   "v": "Ein Moment, den eine Art nicht erleben kann, etwa Beute für einen Grasfresser, weicht einem anderen, und ein Ort, den sie nie erreicht, entfällt."
   },
   {
    "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
@@ -32335,6 +32155,250 @@
   {
    "k": "Annelids",
    "v": "Ringelwürmer"
+  },
+  {
+   "k": "Live through an attack with under a quarter of its HP left, {0} times",
+   "v": "Einen Angriff mit weniger als einem Viertel der LP überleben, {0}-mal"
+  },
+  {
+   "k": "Close calls",
+   "v": "Knappe Rettungen"
+  },
+  {
+   "k": "Throw off poison or infection {0} times",
+   "v": "Gift oder Infektion {0}-mal abschütteln"
+  },
+  {
+   "k": "Poisonings thrown off",
+   "v": "Vergiftungen überstanden"
+  },
+  {
+   "k": "Find food again after going hungry, {0} times",
+   "v": "Nach einer Hungerzeit wieder Nahrung finden, {0}-mal"
+  },
+  {
+   "k": "Hungry spells ended",
+   "v": "Hungerzeiten überstanden"
+  },
+  {
+   "k": "Rest off a bad wound (under half HP) {0} times",
+   "v": "Eine schwere Wunde (unter halben LP) {0}-mal ausruhen"
+  },
+  {
+   "k": "Wounds rested off",
+   "v": "Wunden ausgeruht"
+  },
+  {
+   "k": "Climbs",
+   "v": "Aufstiege"
+  },
+  {
+   "k": "Reach {0} kinds of ground it has never been on",
+   "v": "{0} Geländearten erreichen, auf denen es noch nie war"
+  },
+  {
+   "k": "New kinds of ground",
+   "v": "Neue Geländearten"
+  },
+  {
+   "k": "{0}, {1}",
+   "v": "{0}, {1}"
+  },
+  {
+   "k": "{0} ({1})",
+   "v": "{0} ({1})"
+  },
+  {
+   "k": "in water",
+   "v": "im Wasser"
+  },
+  {
+   "k": "in fresh water, a wetland or by a river",
+   "v": "im Süßwasser, in einem Feuchtgebiet oder an einem Fluss"
+  },
+  {
+   "k": "on land",
+   "v": "an Land"
+  },
+  {
+   "k": "in the cold (tundra, ice, mountains or polar seas)",
+   "v": "in der Kälte (Tundra, Eis, Gebirge oder Polarmeere)"
+  },
+  {
+   "k": "in desert, barrens or steppe",
+   "v": "in Wüste, Ödland oder Steppe"
+  },
+  {
+   "k": "on open plains, steppe or savanna",
+   "v": "auf offenen Ebenen, in Steppe oder Savanne"
+  },
+  {
+   "k": "in forest or swamp",
+   "v": "im Wald oder Sumpf"
+  },
+  {
+   "k": "on hills or mountains",
+   "v": "auf Hügeln oder Bergen"
+  },
+  {
+   "k": "in your territory",
+   "v": "in deinem Territorium"
+  },
+  {
+   "k": "outside your territory",
+   "v": "außerhalb deines Territoriums"
+  },
+  {
+   "k": "next to another of your groups",
+   "v": "neben einer anderen deiner Gruppen"
+  },
+  {
+   "k": "while starving",
+   "v": "während es hungert"
+  },
+  {
+   "k": "while under half its HP",
+   "v": "mit weniger als halben LP"
+  },
+  {
+   "k": "against a bigger animal",
+   "v": "gegen ein größeres Tier"
+  },
+  {
+   "k": "near {1}",
+   "v": "in der Nähe von {1}"
+  },
+  {
+   "k": "Settling a habitat center costs EP instead of the group, which stays",
+   "v": "Ein Lebensraumzentrum zu gründen kostet EP statt der Gruppe, die bleibt"
+  },
+  {
+   "k": "Moving onto {0} takes no action",
+   "v": "Bewegung auf {0} kostet keine Aktion"
+  },
+  {
+   "k": "Resting a turn on {0} heals it to full",
+   "v": "Eine Runde Rast auf {0} heilt vollständig"
+  },
+  {
+   "k": "Can tame a wild group next to it for EP: it joins you",
+   "v": "Kann eine benachbarte wilde Gruppe für EP zähmen: Sie schließt sich dir an"
+  },
+  {
+   "k": "+{0} defense for each of your groups of its species next to it",
+   "v": "+{0} Verteidigung für jede deiner Gruppen seiner Art daneben"
+  },
+  {
+   "k": "+{0} attack for each of your groups of its species next to it",
+   "v": "+{0} Angriff für jede deiner Gruppen seiner Art daneben"
+  },
+  {
+   "k": "Reproduces with no wait, but each group once a turn",
+   "v": "Pflanzt sich ohne Wartezeit fort, aber jede Gruppe einmal pro Runde"
+  },
+  {
+   "k": "Reproducing next to another of your groups of its species costs no EP",
+   "v": "Fortpflanzung neben einer anderen deiner Gruppen seiner Art kostet keine EP"
+  },
+  {
+   "k": "Evolving this species costs half the EP",
+   "v": "Die Evolution dieser Art kostet die Hälfte der EP"
+  },
+  {
+   "k": "Three times the attack on animals of its own species",
+   "v": "Dreifacher Angriff gegen Tiere der eigenen Art"
+  },
+  {
+   "k": "Twice the attack on your own habitat centers and bioworks",
+   "v": "Doppelter Angriff auf deinen eigenen Lebensraumzentren und Biobauten"
+  },
+  {
+   "k": "One more reward for each new species it discovers",
+   "v": "Eine Belohnung mehr für jede neue Art, die es entdeckt"
+  },
+  {
+   "k": "One more reward for each new kind of ground it discovers",
+   "v": "Eine Belohnung mehr für jede neue Geländeart, die es entdeckt"
+  },
+  {
+   "k": "{0} reproduced, helped by its kin: no EP spent",
+   "v": "{0} hat sich fortgepflanzt, mit Hilfe seiner Artgenossen: keine EP verbraucht"
+  },
+  {
+   "k": "{0} founded (−{1} EP), and the group stays: +{2} EP a turn",
+   "v": "{0} gegründet (−{1} EP), die Gruppe bleibt: +{2} EP pro Runde"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Hier für {2} EP ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen entfernt: Die Gruppe bleibt. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, übernimmt er es."
+  },
+  {
+   "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
+   "v": "Hier für {2} EP ein neues Lebensraumzentrum gründen? Die Gruppe {0} bleibt; das Zentrum bringt jede Runde {1} EP."
+  },
+  {
+   "k": "plains",
+   "v": "Ebenen"
+  },
+  {
+   "k": "steppe",
+   "v": "Steppe"
+  },
+  {
+   "k": "savanna",
+   "v": "Savanne"
+  },
+  {
+   "k": "Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "Tarnfärbung: Andere Spieler sehen es nicht, KI-Spieler und wilde Tiere greifen es nicht an; seine Angriffe sind Überfälle. Echoortung und Elektrorezeption durchschauen sie"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action",
+   "v": "Bewegung auf deine Lebensraumzentren und die Felder daneben kostet keine Aktion"
+  },
+  {
+   "k": "Fungi on or next to its tile are food: it doesn't go hungry there",
+   "v": "Pilze auf oder neben seinem Feld sind Nahrung: Dort hungert es nicht"
+  },
+  {
+   "k": "+{0} actions on a turn it starts underground or on the seabed",
+   "v": "+{0} Aktionen in einer Runde, die es unter der Erde oder am Meeresboden beginnt"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the sky",
+   "v": "+{0} Aktionen in einer Runde, die es am Himmel beginnt"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the rain",
+   "v": "+{0} Aktionen in einer Runde, die es im Regen beginnt"
+  },
+  {
+   "k": "Reproducing in the rain costs no EP",
+   "v": "Fortpflanzung im Regen kostet keine EP"
+  },
+  {
+   "k": "Reproducing on a river or waterfall costs no EP",
+   "v": "Fortpflanzung an einem Fluss oder Wasserfall kostet keine EP"
+  },
+  {
+   "k": "Deserts aren't unsuited ground for it",
+   "v": "Wüsten sind für es kein ungeeignetes Gelände"
+  },
+  {
+   "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
+   "v": "Tundra, Eis und Gebirge sind für es kein ungeeignetes Gelände, und es kann Berge erklimmen"
+  },
+  {
+   "k": "Can attack animals up to {0} times smaller than itself",
+   "v": "Kann Tiere angreifen, die bis zu {0}-mal kleiner sind als es selbst"
+  },
+  {
+   "k": "{0} reproduced in the rain: no EP spent",
+   "v": "{0} hat sich im Regen fortgepflanzt: keine EP verbraucht"
+  },
+  {
+   "k": "{0} reproduced on the river: no EP spent",
+   "v": "{0} hat sich am Fluss fortgepflanzt: keine EP verbraucht"
   }
  ]
 }

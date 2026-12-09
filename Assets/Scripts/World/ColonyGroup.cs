@@ -212,7 +212,12 @@ namespace NaturalHistory.World
         // Up in the sky a flier passes over any ground: water, land and summits alike
         public bool CanEnter(HexCell cell) =>
             Layer == MapLayer.Sky ? cell?.Terrain != null
-            : CanEnter(Definition, Style, cell) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
+            : (CanEnter(Definition, Style, cell) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
+
+        // coldAdapted (an item's signature effect): a land animal goes up mountains too
+        private bool ClimbsMountain(HexCell cell) =>
+            cell != null && cell.IsMountain && Owner != null && Style == ColonyStyle.Ground && UnderView.LandOpen
+            && TraitBonuses.Effects(this).coldAdapted;
 
         // Whether a group of `def` moving in `style` can go onto `cell`. Other terrain its habitats
         // don't list it can enter, at a cost in HP (TerrainStress); mountains only mountain species.
@@ -272,7 +277,9 @@ namespace NaturalHistory.World
         // territory of a player with wallace_line halts it for the turn (RealmAbilities.Halts).
         public bool MoveAlong(IReadOnlyList<HexCell> path)
         {
-            if (!CanMove || IsBusy || JustBorn || Halted || path == null || path.Count == 0 || !HasActions(path.Count)) return false;
+            if (!CanMove || IsBusy || JustBorn || Halted || path == null || path.Count == 0) return false;
+            int cost = MoveRange.ActionsFor(this, path); // an action per tile, none onto ground its items cross free
+            if (!HasActions(Mathf.Max(1, cost)) || path.Count > Mathf.Max(1, ActionsLeft) * MoveRange.FreeTilesShare) return false;
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight };
             var prev = Cell;
             var offset = Vector3.zero;
@@ -288,7 +295,7 @@ namespace NaturalHistory.World
             // unsuited ground it only passes through costs less on the way (TerrainStress); never its life
             float hurt = TerrainStress.PassLossAlong(this, path);
             if (hurt >= Hp) return false;
-            SpendActions(path.Count); // an action per tile
+            SpendActions(cost);
             if (RealmAbilities.Halts(this, path)) Halt();
             if (hurt > 0f)
             {

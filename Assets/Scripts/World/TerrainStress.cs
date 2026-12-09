@@ -24,7 +24,18 @@ namespace NaturalHistory.World
         public static float Of(ColonyGroup group, HexCell cell) =>
             group == null ? 0f
             : group.Owner != null && Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.IsOwnCenter(cell, group.Owner) ? 0f
+            : Adapted(group, cell) ? 0f
             : Of(group.Definition, cell, group.Layer);
+
+        // Items' signature effects (TraitEffects): deserts, or tundra, ice and mountains, are no hardship
+        private static bool Adapted(ColonyGroup group, HexCell cell)
+        {
+            if (group.Owner == null || cell?.Terrain == null) return false;
+            var e = TraitBonuses.Effects(group);
+            var kind = cell.Terrain.kind;
+            return (e.desertAdapted && kind == TerrainKind.Desert)
+                || (e.coldAdapted && (kind is TerrainKind.Tundra or TerrainKind.IceSheet or TerrainKind.Mountain || cell.IsMountain));
+        }
 
         public static float Of(SpeciesDefinition def, HexCell cell, MapLayer layer)
         {

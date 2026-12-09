@@ -38,6 +38,22 @@ namespace NaturalHistory.World
         private bool eventsHooked;
 
         public static SkyLayer Instance { get; private set; }
+
+        // Whether it rains on `cell` this turn: a thunderstorm strong enough to bring rain down
+        // (WeatherFall's threshold), from the turn's weather map; for the items that act in the rain
+        // (TraitEffects.rainMoves, rainBreedFree). The moving typhoons and fronts are only drawn.
+        public const float RainThreshold = 0.3f;
+        private float[,] rainMap;
+        private HexGrid rainMapGrid;
+        public static bool Raining(HexCell cell)
+        {
+            var sky = Instance;
+            if (sky == null || cell == null || cell.IsWater || sky.rainMap == null || sky.rainMapGrid != HexGrid.Instance) return false;
+            var (col, row) = cell.Coordinates.ToOffsetCoordinates();
+            int w = sky.rainMap.GetLength(0), h = sky.rainMap.GetLength(1);
+            col = ((col % w) + w) % w;
+            return row >= 0 && row < h && sky.rainMap[col, row] >= RainThreshold;
+        }
         private void Awake() => Instance = this;
 
         // Admin panel: set off one of SkyFeatures.AdminNames near the middle of the view
@@ -209,6 +225,7 @@ namespace NaturalHistory.World
 
             fall ??= new WeatherFall(transform);
             fall.Rebuild(grid, storm, snow, size);
+            rainMap = storm; rainMapGrid = grid;
             if (material == null) return; // the deck isn't built until the sky view first opens
 
             var px = new Color[tw * th];

@@ -77,12 +77,12 @@
       ],
       "unlocksGenes": [],
       "description": "Nerves bundled into cords along the body.",
-      "effects": {
-        "counterResist": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "counterResist": 0.1
       }
     },
     {
@@ -98,12 +98,12 @@
       ],
       "unlocksGenes": [],
       "description": "Nerve tissue gathers at the front, next to the senses.",
-      "effects": {
-        "evolveDiscount": 0.05
-      },
       "task": {
         "kind": "eat",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "evolveDiscount": 0.05
       }
     },
     {
@@ -119,12 +119,12 @@
       ],
       "unlocksGenes": [],
       "description": "Clusters of neurons in each segment that process signals locally.",
-      "effects": {
-        "counterResist": 0.1
-      },
       "task": {
         "kind": "attack",
-        "count": 4
+        "count": 2
+      },
+      "effects": {
+        "counterResist": 0.1
       }
     },
     {
@@ -142,12 +142,12 @@
         "chemoreception"
       ],
       "description": "Smell and taste: detecting dissolved chemicals.",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
         "kind": "eat",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -165,12 +165,13 @@
         "vision_acuity"
       ],
       "description": "Hundreds of lenses, each seeing a pixel: the eyes of trilobites and insects.",
+      "task": {
+        "kind": "escape",
+        "count": 1,
+        "at": "bigger"
+      },
       "effects": {
         "vision": 1
-      },
-      "task": {
-        "kind": "attack",
-        "count": 5
       }
     },
     {
@@ -186,12 +187,12 @@
       ],
       "unlocksGenes": [],
       "description": "A hollow nerve cord along the back: the chordate spinal cord.",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 2
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -207,12 +208,13 @@
       ],
       "unlocksGenes": [],
       "description": "A lens focuses an image on the retina (vertebrates, cephalopods).",
-      "effects": {
-        "vision": 1
-      },
       "task": {
         "kind": "attack",
-        "count": 6
+        "count": 2,
+        "at": "bigger"
+      },
+      "effects": {
+        "speciesFinds": true
       }
     },
     {
@@ -228,12 +230,12 @@
       ],
       "unlocksGenes": [],
       "description": "Forebrain, midbrain and hindbrain, each with its own jobs.",
-      "effects": {
-        "evolveDiscount": 0.05
-      },
       "task": {
         "kind": "kill",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "evolveDiscount": 0.05
       }
     },
     {
@@ -249,12 +251,13 @@
       ],
       "unlocksGenes": [],
       "description": "Extra-wide nerve fibres for lightning-fast escapes (squid).",
-      "effects": {
-        "counterResist": 0.25
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 2,
+        "at": "wounded"
+      },
+      "effects": {
+        "counterResist": 0.25
       }
     },
     {
@@ -272,12 +275,13 @@
         "lateral_line"
       ],
       "description": "Senses water movement along the flanks.",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
         "kind": "escape",
-        "count": 5
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "ambushImmune": true
       }
     },
     {
@@ -293,12 +297,12 @@
       ],
       "unlocksGenes": [],
       "description": "Insulated nerves carry signals far faster; first seen in jawed fish.",
-      "effects": {
-        "counterBoost": 0.2
-      },
       "task": {
         "kind": "escape",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "counterBoost": 0.2
       }
     },
     {
@@ -314,12 +318,12 @@
       ],
       "unlocksGenes": [],
       "description": "Coordinates movement and balance (jawed vertebrates).",
+      "task": {
+        "kind": "climb",
+        "count": 6
+      },
       "effects": {
         "counterResist": 0.15
-      },
-      "task": {
-        "kind": "move_rough",
-        "count": 14
       }
     },
     {
@@ -337,12 +341,13 @@
         "electroreception"
       ],
       "description": "Sense the faint electric fields of hidden prey.",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
         "kind": "eat",
-        "count": 7
+        "count": 3,
+        "at": "water"
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -358,12 +363,12 @@
       ],
       "unlocksGenes": [],
       "description": "A forebrain roof that combines the senses: the ancestor of the cortex.",
-      "effects": {
-        "evolveDiscount": 0.05
-      },
       "task": {
         "kind": "kill",
         "count": 4
+      },
+      "effects": {
+        "evolveDiscount": 0.05
       }
     },
     {
@@ -379,12 +384,13 @@
       ],
       "unlocksGenes": [],
       "description": "Membranes that pick up sound in air.",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
         "kind": "escape",
-        "count": 8
+        "count": 3,
+        "at": "land"
+      },
+      "effects": {
+        "ambushImmune": true
       }
     },
     {
@@ -400,12 +406,13 @@
       ],
       "unlocksGenes": [],
       "description": "More brain per kilo of body (early mammals and birds).",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "kill",
-        "count": 6
+        "count": 3,
+        "at": "bigger"
+      },
+      "effects": {
+        "evolveDiscount": 0.1
       }
     },
     {
@@ -421,12 +428,12 @@
       ],
       "unlocksGenes": [],
       "description": "Six-layered cortex for flexible behaviour (mammals).",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "groups",
         "count": 7
+      },
+      "effects": {
+        "evolveDiscount": 0.1
       }
     },
     {
@@ -444,17 +451,17 @@
         "echolocation"
       ],
       "description": "Hearing returning echoes of your own calls (bats, toothed whales).",
-      "effects": {
-        "freeHunt": true
-      },
       "task": {
-        "kind": "place",
-        "count": 22,
+        "kind": "attack",
+        "count": 5,
+        "at": "place",
         "what": [
           "Cave",
           "Karst"
-        ],
-        "or": "attack"
+        ]
+      },
+      "effects": {
+        "bigGame": true
       }
     },
     {
@@ -470,9 +477,6 @@
       ],
       "unlocksGenes": [],
       "description": "Planning and self-control (great apes).",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -481,7 +485,10 @@
           "social_hierarchy",
           "tool_use"
         ],
-        "or": "together"
+        "or": "rival"
+      },
+      "effects": {
+        "evolveDiscount": 0.1
       }
     },
     {
@@ -509,12 +516,12 @@
       ],
       "unlocksGenes": [],
       "description": "A muscular tube that squeezes blood along.",
+      "task": {
+        "kind": "close_call",
+        "count": 1
+      },
       "effects": {
         "heal": 0.03
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -530,12 +537,12 @@
       ],
       "unlocksGenes": [],
       "description": "Blood bathes the organs directly (arthropods, most molluscs).",
+      "task": {
+        "kind": "defend",
+        "count": 2
+      },
       "effects": {
         "starveResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -551,12 +558,12 @@
       ],
       "unlocksGenes": [],
       "description": "Blood stays inside vessels and moves faster (annelids, vertebrates).",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "attack",
-        "count": 4
+        "count": 2
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -572,12 +579,13 @@
       ],
       "unlocksGenes": [],
       "description": "Copper-based blue blood that carries oxygen.",
+      "task": {
+        "kind": "eat",
+        "count": 1,
+        "at": "cold"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "cold",
-        "count": 7
       }
     },
     {
@@ -593,12 +601,12 @@
       ],
       "unlocksGenes": [],
       "description": "Iron-based red pigment that carries oxygen.",
+      "task": {
+        "kind": "heal",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 5
       }
     },
     {
@@ -614,12 +622,12 @@
       ],
       "unlocksGenes": [],
       "description": "Haemoglobin packed into cells carries far more oxygen.",
+      "task": {
+        "kind": "climb",
+        "count": 5
+      },
       "bonus": {
         "hp": 2
-      },
-      "task": {
-        "kind": "rival",
-        "count": 5
       }
     },
     {
@@ -635,12 +643,12 @@
       ],
       "unlocksGenes": [],
       "description": "An atrium and a ventricle (fish).",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
         "kind": "rival",
-        "count": 4
+        "count": 3
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -656,12 +664,13 @@
       ],
       "unlocksGenes": [],
       "description": "Extra hearts pump blood through the gills (cephalopods).",
+      "task": {
+        "kind": "escape",
+        "count": 2,
+        "at": "water"
+      },
       "effects": {
         "fieldHeal": 0.03
-      },
-      "task": {
-        "kind": "eat",
-        "count": 4
       }
     },
     {
@@ -677,12 +686,12 @@
       ],
       "unlocksGenes": [],
       "description": "Vessels one cell thick bring oxygen right up to every tissue.",
+      "task": {
+        "kind": "heal",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 6
       }
     },
     {
@@ -698,12 +707,12 @@
       ],
       "unlocksGenes": [],
       "description": "Clotting proteins seal a wound before too much blood is lost.",
+      "task": {
+        "kind": "close_call",
+        "count": 2
+      },
       "effects": {
         "fieldHeal": 0.05
-      },
-      "task": {
-        "kind": "defend",
-        "count": 7
       }
     },
     {
@@ -719,12 +728,12 @@
       ],
       "unlocksGenes": [],
       "description": "Blood from the gut passes through the liver before reaching the body.",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "poisonResist": 0.25
-      },
-      "task": {
-        "kind": "poison",
-        "count": 4
       }
     },
     {
@@ -740,12 +749,12 @@
       ],
       "unlocksGenes": [],
       "description": "Two atria keep lung blood and body blood partly apart (amphibians).",
+      "task": {
+        "kind": "cross",
+        "count": 5
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "shore",
-        "count": 7
       }
     },
     {
@@ -761,12 +770,12 @@
       ],
       "unlocksGenes": [],
       "description": "The heart muscle gets a blood supply of its own, so it can work harder.",
-      "effects": {
-        "fieldHeal": 0.03
-      },
       "task": {
         "kind": "rival",
-        "count": 7
+        "count": 4
+      },
+      "effects": {
+        "fieldHeal": 0.03
       }
     },
     {
@@ -782,12 +791,12 @@
       ],
       "unlocksGenes": [],
       "description": "Extra pumps push blood into the wings, legs and antennae (insects).",
-      "effects": {
-        "heal": 0.05
-      },
       "task": {
         "kind": "defend",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "heal": 0.05
       }
     },
     {
@@ -803,12 +812,12 @@
       ],
       "unlocksGenes": [],
       "description": "Fully separate lung and body circuits (archosaurs, mammals).",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "kill",
-        "count": 5
+        "count": 4
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -824,12 +833,12 @@
       ],
       "unlocksGenes": [],
       "description": "Enough pressure to push blood up a sauropod's long neck.",
+      "task": {
+        "kind": "climb",
+        "count": 9
+      },
       "bonus": {
         "hp": 2
-      },
-      "task": {
-        "kind": "move_rough",
-        "count": 21
       }
     },
     {
@@ -845,12 +854,13 @@
       ],
       "unlocksGenes": [],
       "description": "Outgoing warm blood heats returning cold blood in flippers and legs.",
-      "effects": {
-        "disasterResist": 0.25
-      },
       "task": {
-        "kind": "cold",
-        "count": 19
+        "kind": "reproduce",
+        "count": 4,
+        "at": "cold"
+      },
+      "effects": {
+        "coldAdapted": true
       }
     },
     {
@@ -866,12 +876,13 @@
       ],
       "unlocksGenes": [],
       "description": "On long dives the heart slows and blood goes to the brain (whales, seals).",
-      "effects": {
-        "disasterResist": 0.25
-      },
       "task": {
         "kind": "eat",
-        "count": 10
+        "count": 4,
+        "at": "water"
+      },
+      "effects": {
+        "disasterResist": 0.25
       }
     },
     {
@@ -887,12 +898,13 @@
       ],
       "unlocksGenes": [],
       "description": "Muscles packed with oxygen-storing myoglobin.",
+      "task": {
+        "kind": "kill",
+        "count": 3,
+        "at": "water"
+      },
       "effects": {
         "fieldHeal": 0.03
-      },
-      "task": {
-        "kind": "eat",
-        "count": 11
       }
     },
     {
@@ -920,12 +932,13 @@
       ],
       "unlocksGenes": [],
       "description": "Feathery surfaces for taking oxygen from water.",
-      "effects": {
-        "heal": 0.03
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 1,
+        "at": "water"
+      },
+      "effects": {
+        "heal": 0.03
       }
     },
     {
@@ -941,12 +954,13 @@
       ],
       "unlocksGenes": [],
       "description": "Slits in the throat that let water flow out past the gills.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "water"
+      },
       "effects": {
         "starveResist": 0.2
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 3
       }
     },
     {
@@ -962,12 +976,13 @@
       ],
       "unlocksGenes": [],
       "description": "Stacked gill plates (horseshoe crabs, sea scorpions).",
-      "effects": {
-        "heal": 0.03
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 1,
+        "at": "water"
+      },
+      "effects": {
+        "heal": 0.03
       }
     },
     {
@@ -983,12 +998,13 @@
       ],
       "unlocksGenes": [],
       "description": "Bony or cartilage arches support the gills.",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "eat",
-        "count": 4
+        "count": 2,
+        "at": "water"
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -1004,12 +1020,13 @@
       ],
       "unlocksGenes": [],
       "description": "Air tubes run straight to the tissues (insects, millipedes).",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "land"
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "shore",
-        "count": 4
       }
     },
     {
@@ -1025,12 +1042,12 @@
       ],
       "unlocksGenes": [],
       "description": "Closable openings to the tracheae that save water.",
+      "task": {
+        "kind": "cross",
+        "count": 3
+      },
       "effects": {
         "disasterResist": 0.2
-      },
-      "task": {
-        "kind": "shore",
-        "count": 4
       }
     },
     {
@@ -1046,12 +1063,12 @@
       ],
       "unlocksGenes": [],
       "description": "Air-breathing gill plates (scorpions, spiders).",
+      "task": {
+        "kind": "cross",
+        "count": 4
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "shore",
-        "count": 6
       }
     },
     {
@@ -1067,12 +1084,13 @@
       ],
       "unlocksGenes": [],
       "description": "A bony flap that pumps water over the gills.",
-      "effects": {
-        "fieldHeal": 0.03
-      },
       "task": {
         "kind": "escape",
-        "count": 5
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "fieldHeal": 0.03
       }
     },
     {
@@ -1090,12 +1108,13 @@
         "cold_tolerance"
       ],
       "description": "Air sacs off the gut let fish gulp air in stagnant water.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "fresh"
+      },
       "effects": {
         "disasterResist": 0.2
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 14
       }
     },
     {
@@ -1111,12 +1130,13 @@
       ],
       "unlocksGenes": [],
       "description": "The lung becomes a gas float for buoyancy (ray-finned fish).",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
         "kind": "escape",
-        "count": 7
+        "count": 3,
+        "at": "water"
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -1132,12 +1152,12 @@
       ],
       "unlocksGenes": [],
       "description": "Gulping air in with the floor of the mouth (amphibians).",
-      "effects": {
-        "heal": 0.03
-      },
       "task": {
-        "kind": "shore",
-        "count": 8
+        "kind": "cross",
+        "count": 6
+      },
+      "effects": {
+        "rainMoves": true
       }
     },
     {
@@ -1153,12 +1173,13 @@
       ],
       "unlocksGenes": [],
       "description": "A valve that guards the airway; later the voice box.",
+      "task": {
+        "kind": "reproduce",
+        "count": 3,
+        "at": "crowd"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "together",
-        "count": 22
       }
     },
     {
@@ -1174,12 +1195,12 @@
       ],
       "unlocksGenes": [],
       "description": "Expanding the ribcage to draw air in (amniotes).",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "rival",
-        "count": 8
+        "count": 5
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -1195,12 +1216,13 @@
       ],
       "unlocksGenes": [],
       "description": "A muscle sheet for powerful breathing (synapsids).",
+      "task": {
+        "kind": "kill",
+        "count": 3,
+        "at": "land"
+      },
       "effects": {
         "fieldHeal": 0.05
-      },
-      "task": {
-        "kind": "rival",
-        "count": 9
       }
     },
     {
@@ -1216,12 +1238,13 @@
       ],
       "unlocksGenes": [],
       "description": "Scrolled nose bones that warm and moisten the air (warm-blooded animals).",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "cold",
-        "count": 19
+        "kind": "kill",
+        "count": 3,
+        "at": "cold"
+      },
+      "effects": {
+        "coldAdapted": true
       }
     },
     {
@@ -1237,12 +1260,12 @@
       ],
       "unlocksGenes": [],
       "description": "Air flows one way through the lungs (dinosaurs, birds).",
-      "effects": {
-        "fieldHeal": 0.05
-      },
       "task": {
-        "kind": "move_rough",
-        "count": 22
+        "kind": "climb",
+        "count": 10
+      },
+      "effects": {
+        "skyMoves": true
       }
     },
     {
@@ -1258,12 +1281,13 @@
       ],
       "unlocksGenes": [],
       "description": "Breathing from a film of air held under water (water beetles).",
+      "task": {
+        "kind": "escape",
+        "count": 3,
+        "at": "fresh"
+      },
       "effects": {
         "disasterResist": 0.2
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 17
       }
     },
     {
@@ -1279,12 +1303,12 @@
       ],
       "unlocksGenes": [],
       "description": "The twin voice box of birds.",
-      "effects": {
-        "ambushImmune": true
-      },
       "task": {
         "kind": "reproduce",
-        "count": 11
+        "count": 7
+      },
+      "effects": {
+        "ambushImmune": true
       }
     },
     {
@@ -1300,17 +1324,17 @@
       ],
       "unlocksGenes": [],
       "description": "A folded chamber above the gills for breathing air (gouramis).",
-      "effects": {
-        "disasterResist": 0.25
-      },
       "task": {
-        "kind": "place",
-        "count": 21,
+        "kind": "famine",
+        "count": 2,
+        "at": "place",
         "what": [
           "Wetland",
           "CoalSwamp"
-        ],
-        "or": "fresh"
+        ]
+      },
+      "effects": {
+        "disasterResist": 0.25
       }
     },
     {
@@ -1338,12 +1362,12 @@
       ],
       "unlocksGenes": [],
       "description": "A mouth at one end and an anus at the other.",
+      "task": {
+        "kind": "famine",
+        "count": 1
+      },
       "effects": {
         "starveResist": 0.15
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 3
       }
     },
     {
@@ -1361,12 +1385,10 @@
         "filter_feeding"
       ],
       "description": "Mucus nets or gill rakers strain food from water.",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
-        "kind": "plants",
-        "count": 7,
+        "kind": "reproduce",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Green alga",
           "Red alga",
@@ -1376,8 +1398,10 @@
           "Cyanobacteria",
           "Haptophyte alga",
           "Prasinophyte"
-        ],
-        "or": "hunger"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -1393,12 +1417,10 @@
       ],
       "unlocksGenes": [],
       "description": "A rasping tongue-ribbon (molluscs).",
-      "effects": {
-        "starveResist": 0.15
-      },
       "task": {
-        "kind": "plants",
-        "count": 7,
+        "kind": "famine",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Green alga",
           "Red alga",
@@ -1406,8 +1428,10 @@
           "Alga",
           "Calcimicrobe",
           "Cyanobacteria"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.15
       }
     },
     {
@@ -1423,12 +1447,12 @@
       ],
       "unlocksGenes": [],
       "description": "Biting jaws of arthropods.",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "attack",
-        "count": 4
+        "count": 2
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -1446,12 +1470,12 @@
         "carnivory"
       ],
       "description": "Hinged jaws made from gill arches, so prey can be grabbed.",
-      "effects": {
-        "freeHunt": true
-      },
       "task": {
         "kind": "attack",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "freeHunt": true
       }
     },
     {
@@ -1467,12 +1491,10 @@
       ],
       "unlocksGenes": [],
       "description": "A muscular stomach that grinds food.",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
-        "kind": "plants",
-        "count": 8,
+        "kind": "famine",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Early land plant",
           "Early vascular plant",
@@ -1488,8 +1510,10 @@
           "Alga",
           "Calcimicrobe",
           "Cyanobacteria"
-        ],
-        "or": "hunger"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -1505,13 +1529,13 @@
       ],
       "unlocksGenes": [],
       "description": "An acidic stomach digests large prey (jawed vertebrates).",
+      "task": {
+        "kind": "eat",
+        "count": 4
+      },
       "effects": {
         "killHeal": 0.15,
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "eat",
-        "count": 5
       }
     },
     {
@@ -1527,12 +1551,12 @@
       ],
       "unlocksGenes": [],
       "description": "Hard teeth for gripping and cutting.",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "attack",
-        "count": 7
+        "count": 4
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -1548,12 +1572,13 @@
       ],
       "unlocksGenes": [],
       "description": "A corkscrew intestine packs in more surface (sharks).",
-      "effects": {
-        "killHeal": 0.1
-      },
       "task": {
         "kind": "eat",
-        "count": 6
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "killHeal": 0.1
       }
     },
     {
@@ -1569,12 +1594,13 @@
       ],
       "unlocksGenes": [],
       "description": "Lost teeth are replaced all through life (sharks, reptiles).",
-      "effects": {
-        "counterResist": 0.15
-      },
       "task": {
         "kind": "attack",
-        "count": 9
+        "count": 3,
+        "at": "bigger"
+      },
+      "effects": {
+        "counterResist": 0.15
       }
     },
     {
@@ -1592,20 +1618,20 @@
         "herbivory"
       ],
       "description": "Microbes in an enlarged gut break down plant fibre.",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
-        "kind": "plants",
-        "count": 17,
+        "kind": "famine",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Seed fern",
           "Fern",
           "Horsetail",
           "Cordaitale",
           "Gigantopterid"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -1621,12 +1647,12 @@
       ],
       "unlocksGenes": [],
       "description": "Incisors, canines and molars for different jobs.",
-      "effects": {
-        "killHeal": 0.1
-      },
       "task": {
         "kind": "eat",
-        "count": 7
+        "count": 5
+      },
+      "effects": {
+        "killHeal": 0.1
       }
     },
     {
@@ -1642,12 +1668,13 @@
       ],
       "unlocksGenes": [],
       "description": "Glands that make venom, delivered by fangs, stings or grooved teeth (scorpions, centipedes, snakes).",
-      "effects": {
-        "poisonResist": 0.25
-      },
       "task": {
         "kind": "subdue",
-        "count": 4
+        "count": 1,
+        "at": "bigger"
+      },
+      "effects": {
+        "poisonResist": 0.25
       }
     },
     {
@@ -1663,12 +1690,12 @@
       ],
       "unlocksGenes": [],
       "description": "A bony roof to the mouth: breathe while chewing.",
-      "effects": {
-        "starveResist": 0.15
-      },
       "task": {
         "kind": "eat",
-        "count": 8
+        "count": 6
+      },
+      "effects": {
+        "starveResist": 0.15
       }
     },
     {
@@ -1684,19 +1711,19 @@
       ],
       "unlocksGenes": [],
       "description": "Swallowed stones grind food (sauropods, birds).",
-      "effects": {
-        "starveResist": 0.2
-      },
       "task": {
-        "kind": "plants",
-        "count": 15,
+        "kind": "famine",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Conifer",
           "Cycad",
           "Bennettitale",
           "Ginkgophyte"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.2
       }
     },
     {
@@ -1712,19 +1739,19 @@
       ],
       "unlocksGenes": [],
       "description": "A toothless keratin beak (turtles, birds, ceratopsians).",
-      "effects": {
-        "killHeal": 0.1
-      },
       "task": {
-        "kind": "plants",
-        "count": 20,
+        "kind": "reproduce",
+        "count": 3,
+        "at": "plants",
         "what": [
           "Cycad",
           "Bennettitale",
           "Conifer",
           "Flowering plant"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "bigGame": true
       }
     },
     {
@@ -1740,12 +1767,12 @@
       ],
       "unlocksGenes": [],
       "description": "Molars that both slice and crush (mammals).",
-      "effects": {
-        "starveResist": 0.15
-      },
       "task": {
         "kind": "eat",
-        "count": 9
+        "count": 6
+      },
+      "effects": {
+        "starveResist": 0.15
       }
     },
     {
@@ -1761,18 +1788,18 @@
       ],
       "unlocksGenes": [],
       "description": "Hundreds of stacked teeth grind tough plants (hadrosaurs).",
-      "effects": {
-        "starveResist": 0.25
-      },
       "task": {
-        "kind": "plants",
-        "count": 22,
+        "kind": "reproduce",
+        "count": 4,
+        "at": "plants",
         "what": [
           "Conifer",
           "Flowering plant",
           "Horsetail"
-        ],
-        "or": "fed"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.25
       }
     },
     {
@@ -1788,18 +1815,18 @@
       ],
       "unlocksGenes": [],
       "description": "A many-chambered stomach for chewing the cud (ruminants).",
-      "effects": {
-        "starveResist": 0.3
-      },
       "task": {
-        "kind": "plants",
-        "count": 22,
+        "kind": "famine",
+        "count": 2,
+        "at": "plants",
         "what": [
           "Grass",
           "Sedge",
           "Lichen"
-        ],
-        "or": "hunger"
+        ]
+      },
+      "effects": {
+        "starveResist": 0.3
       }
     },
     {
@@ -1827,12 +1854,13 @@
       ],
       "unlocksGenes": [],
       "description": "Body fluids as salty as the sea, so there is no water balance to fight for (most marine invertebrates).",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "water"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -1848,12 +1876,12 @@
       ],
       "unlocksGenes": [],
       "description": "Paired tubules in each segment filter the body fluid (worms).",
+      "task": {
+        "kind": "cure",
+        "count": 1
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "poison",
-        "count": 3
       }
     },
     {
@@ -1869,12 +1897,13 @@
       ],
       "unlocksGenes": [],
       "description": "Beating cilia draw fluid into fine tubules (flatworms).",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "fresh"
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 6
       }
     },
     {
@@ -1890,12 +1919,13 @@
       ],
       "unlocksGenes": [],
       "description": "Toxic ammonia is flushed away with plenty of water: cheap in the sea.",
+      "task": {
+        "kind": "cure",
+        "count": 1,
+        "at": "water"
+      },
       "effects": {
         "heal": 0.03
-      },
-      "task": {
-        "kind": "poison",
-        "count": 3
       }
     },
     {
@@ -1911,12 +1941,13 @@
       ],
       "unlocksGenes": [],
       "description": "Kidney-like glands at the base of the antennae (crustaceans).",
+      "task": {
+        "kind": "heal",
+        "count": 1,
+        "at": "water"
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 5
       }
     },
     {
@@ -1932,12 +1963,13 @@
       ],
       "unlocksGenes": [],
       "description": "The first vertebrate kidney: a few tubules just behind the head.",
+      "task": {
+        "kind": "found",
+        "count": 1,
+        "at": "fresh"
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 8
       }
     },
     {
@@ -1953,12 +1985,13 @@
       ],
       "unlocksGenes": [],
       "description": "Kidneys filter waste out of the blood.",
+      "task": {
+        "kind": "found",
+        "count": 1,
+        "at": "fresh"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 11
       }
     },
     {
@@ -1974,12 +2007,13 @@
       ],
       "unlocksGenes": [],
       "description": "Tubules pull waste out of the body fluid into the gut (insects, spiders).",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 7
       }
     },
     {
@@ -1995,16 +2029,16 @@
       ],
       "unlocksGenes": [],
       "description": "Cells in the gills pump salt in or out, for life in fresh or salt water.",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "place",
-        "count": 11,
+        "kind": "reproduce",
+        "count": 2,
+        "at": "place",
         "what": [
           "Coast"
-        ],
-        "or": "hurt"
+        ]
+      },
+      "effects": {
+        "disasterResist": 0.2
       }
     },
     {
@@ -2020,18 +2054,18 @@
       ],
       "unlocksGenes": [],
       "description": "A liver that breaks down poisons and worn-out blood for disposal.",
-      "effects": {
-        "poisonResist": 0.35
-      },
       "task": {
-        "kind": "place",
-        "count": 11,
+        "kind": "cure",
+        "count": 1,
+        "at": "place",
         "what": [
           "Vents",
           "Geothermal",
           "Volcano"
-        ],
-        "or": "poison"
+        ]
+      },
+      "effects": {
+        "poisonResist": 0.35
       }
     },
     {
@@ -2047,12 +2081,13 @@
       ],
       "unlocksGenes": [],
       "description": "Stores urine and lets water be taken back (tetrapods).",
+      "task": {
+        "kind": "found",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 12
       }
     },
     {
@@ -2068,12 +2103,13 @@
       ],
       "unlocksGenes": [],
       "description": "Ammonia is turned into urea, which is less toxic and needs less water (amphibians, sharks).",
+      "task": {
+        "kind": "reproduce",
+        "count": 2,
+        "at": "dry"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 12
       }
     },
     {
@@ -2089,12 +2125,13 @@
       ],
       "unlocksGenes": [],
       "description": "A gland that pumps out excess salt (sharks).",
+      "task": {
+        "kind": "eat",
+        "count": 2,
+        "at": "water"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 5
       }
     },
     {
@@ -2110,13 +2147,14 @@
       ],
       "unlocksGenes": [],
       "description": "Almost every drop of water is recovered from the waste (desert beetles).",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.2,
         "starveResist": 0.1
-      },
-      "task": {
-        "kind": "dry",
-        "count": 11
       }
     },
     {
@@ -2132,12 +2170,13 @@
       ],
       "unlocksGenes": [],
       "description": "Water-saving solid waste (reptiles, birds, insects).",
-      "effects": {
-        "disasterResist": 0.15
-      },
       "task": {
-        "kind": "dry",
-        "count": 14
+        "kind": "reproduce",
+        "count": 3,
+        "at": "dry"
+      },
+      "effects": {
+        "desertAdapted": true
       }
     },
     {
@@ -2153,12 +2192,13 @@
       ],
       "unlocksGenes": [],
       "description": "A compact kidney with many more filtering units (amniotes).",
+      "task": {
+        "kind": "found",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 12
       }
     },
     {
@@ -2174,17 +2214,17 @@
       ],
       "unlocksGenes": [],
       "description": "Glands that get rid of excess salt (marine reptiles, seabirds).",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "place",
-        "count": 17,
+        "kind": "eat",
+        "count": 3,
+        "at": "place",
         "what": [
           "Coast",
           "SaltLake"
-        ],
-        "or": "water"
+        ]
+      },
+      "effects": {
+        "disasterResist": 0.2
       }
     },
     {
@@ -2200,12 +2240,13 @@
       ],
       "unlocksGenes": [],
       "description": "Concentrated urine saves water (mammals, birds).",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "dry",
-        "count": 17
+        "kind": "famine",
+        "count": 2,
+        "at": "dry"
+      },
+      "effects": {
+        "desertAdapted": true
       }
     },
     {
@@ -2223,19 +2264,19 @@
         "heat_tolerance"
       ],
       "description": "Kidneys so efficient the animal never needs to drink (kangaroo rats).",
-      "effects": {
-        "disasterResist": 0.3
-      },
       "task": {
-        "kind": "place",
-        "count": 24,
+        "kind": "found",
+        "count": 1,
+        "at": "place",
         "what": [
           "Desert",
           "SaltLake",
           "Mesa",
           "Canyon"
-        ],
-        "or": "dry"
+        ]
+      },
+      "effects": {
+        "desertAdapted": true
       }
     },
     {
@@ -2263,12 +2304,12 @@
       ],
       "unlocksGenes": [],
       "description": "Nerve cells that release hormones.",
-      "effects": {
-        "heal": 0.03
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "heal": 0.03
       }
     },
     {
@@ -2284,12 +2325,12 @@
       ],
       "unlocksGenes": [],
       "description": "Hormones that control growth and the use of sugar.",
+      "task": {
+        "kind": "famine",
+        "count": 1
+      },
       "effects": {
         "starveResist": 0.2
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 3
       }
     },
     {
@@ -2305,12 +2346,12 @@
       ],
       "unlocksGenes": [],
       "description": "Ecdysone decides when an arthropod moults.",
+      "task": {
+        "kind": "heal",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -2326,12 +2367,12 @@
       ],
       "unlocksGenes": [],
       "description": "The master gland under the brain.",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 2
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -2347,12 +2388,13 @@
       ],
       "unlocksGenes": [],
       "description": "Melatonin keeps track of day length and season.",
-      "effects": {
-        "disasterResist": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 1,
+        "at": "cold"
+      },
+      "effects": {
+        "disasterResist": 0.15
       }
     },
     {
@@ -2370,16 +2412,16 @@
         "cold_tolerance"
       ],
       "description": "Proteins that stop ice crystals forming in the blood.",
-      "effects": {
-        "disasterResist": 0.3
-      },
       "task": {
-        "kind": "place",
-        "count": 8,
+        "kind": "reproduce",
+        "count": 1,
+        "at": "place",
         "what": [
           "IceSheet"
-        ],
-        "or": "cold"
+        ]
+      },
+      "effects": {
+        "coldAdapted": true
       }
     },
     {
@@ -2395,12 +2437,12 @@
       ],
       "unlocksGenes": [],
       "description": "Iodine hormones set the metabolic rate.",
-      "effects": {
-        "fieldHeal": 0.03
-      },
       "task": {
         "kind": "groups",
         "count": 5
+      },
+      "effects": {
+        "fieldHeal": 0.03
       }
     },
     {
@@ -2416,12 +2458,12 @@
       ],
       "unlocksGenes": [],
       "description": "Adrenaline and cortisol: the fight-or-flight response.",
+      "task": {
+        "kind": "close_call",
+        "count": 2
+      },
       "effects": {
         "holdImmune": true
-      },
-      "task": {
-        "kind": "defend",
-        "count": 6
       }
     },
     {
@@ -2437,12 +2479,12 @@
       ],
       "unlocksGenes": [],
       "description": "Testosterone and oestrogen shape adult bodies.",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "reproduce",
-        "count": 5
+        "count": 3
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -2458,12 +2500,12 @@
       ],
       "unlocksGenes": [],
       "description": "Keeps insects as larvae until it is time to change.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 5
+        "count": 4
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -2479,12 +2521,13 @@
       ],
       "unlocksGenes": [],
       "description": "A thyroid surge turns tadpoles into frogs.",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 6
+        "count": 2,
+        "at": "fresh"
+      },
+      "effects": {
+        "evolveDiscount": 0.1
       }
     },
     {
@@ -2502,13 +2545,14 @@
         "heat_tolerance"
       ],
       "description": "Sleeping through droughts, like lungfish in mud cocoons.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.3,
         "starveResist": 0.3
-      },
-      "task": {
-        "kind": "dry",
-        "count": 13
       }
     },
     {
@@ -2524,12 +2568,13 @@
       ],
       "unlocksGenes": [],
       "description": "Faster cells for sustained activity (therapsids).",
+      "task": {
+        "kind": "escape",
+        "count": 3,
+        "at": "cold"
+      },
       "bonus": {
         "moves": 1
-      },
-      "task": {
-        "kind": "cold",
-        "count": 13
       }
     },
     {
@@ -2545,9 +2590,6 @@
       ],
       "unlocksGenes": [],
       "description": "The hormone behind brooding and milk.",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -2555,6 +2597,9 @@
           "feeding_young"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -2572,15 +2617,16 @@
         "endothermy"
       ],
       "description": "Warm-blooded: body heat comes from metabolism.",
+      "task": {
+        "kind": "reproduce",
+        "count": 3,
+        "at": "cold"
+      },
       "bonus": {
         "hp": 2
       },
       "effects": {
         "disasterResist": 0.2
-      },
-      "task": {
-        "kind": "cold",
-        "count": 16
       }
     },
     {
@@ -2596,12 +2642,12 @@
       ],
       "unlocksGenes": [],
       "description": "A daily drop in body temperature to save energy.",
+      "task": {
+        "kind": "famine",
+        "count": 3
+      },
       "effects": {
         "starveResist": 0.3
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 8
       }
     },
     {
@@ -2617,12 +2663,13 @@
       ],
       "unlocksGenes": [],
       "description": "Fat that burns to make heat.",
+      "task": {
+        "kind": "heal",
+        "count": 3,
+        "at": "cold"
+      },
       "effects": {
         "disasterResist": 0.2
-      },
-      "task": {
-        "kind": "cold",
-        "count": 19
       }
     },
     {
@@ -2638,16 +2685,16 @@
       ],
       "unlocksGenes": [],
       "description": "The hormone of pair bonds and mother–young attachment.",
-      "effects": {
-        "friendGuard": 0.15
-      },
       "task": {
         "kind": "item",
         "count": 1,
         "what": [
           "pair_bonds"
         ],
-        "or": "together"
+        "or": "reproduce"
+      },
+      "effects": {
+        "friendGuard": 0.15
       }
     },
     {
@@ -2665,12 +2712,13 @@
         "hibernation"
       ],
       "description": "Weeks-long deep torpor through the winter.",
+      "task": {
+        "kind": "famine",
+        "count": 2,
+        "at": "cold"
+      },
       "effects": {
         "starveResist": 0.4
-      },
-      "task": {
-        "kind": "cold",
-        "count": 22
       }
     },
     {
@@ -2702,12 +2750,12 @@
         "asexual_reproduction"
       ],
       "description": "Growing copies of yourself.",
-      "effects": {
-        "freeBreed": true
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "foundKeeps": true
       }
     },
     {
@@ -2723,12 +2771,13 @@
       ],
       "unlocksGenes": [],
       "description": "Drifting young that spread far.",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 1,
+        "at": "water"
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -2746,12 +2795,12 @@
         "clutch_size"
       ],
       "description": "Bigger eggs with stored food.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -2769,12 +2818,12 @@
         "regeneration"
       ],
       "description": "Regrowing lost body parts.",
+      "task": {
+        "kind": "close_call",
+        "count": 1
+      },
       "effects": {
         "heal": 0.1
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -2790,12 +2839,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sperm is delivered inside the female.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 1,
+        "at": "land"
+      },
+      "effects": {
+        "breedCooldown": 1
       }
     },
     {
@@ -2811,12 +2861,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sperm packets left for the female to pick up.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 1,
+        "at": "crowd"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -2832,12 +2883,13 @@
       ],
       "unlocksGenes": [],
       "description": "Females reproduce without males.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 1,
+        "at": "away"
+      },
+      "effects": {
+        "breedEveryTurn": true
       }
     },
     {
@@ -2853,12 +2905,13 @@
       ],
       "unlocksGenes": [],
       "description": "Fin organs for mating (sharks, placoderms).",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 5
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -2874,12 +2927,13 @@
       ],
       "unlocksGenes": [],
       "description": "Tough capsules that protect the embryo (mermaid's purses).",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 4
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -2895,12 +2949,13 @@
       ],
       "unlocksGenes": [],
       "description": "Tadpoles: amphibian young grow up in the water.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
-        "kind": "fresh",
-        "count": 10
+        "kind": "reproduce",
+        "count": 2,
+        "at": "fresh"
+      },
+      "effects": {
+        "rainBreedFree": true
       }
     },
     {
@@ -2916,12 +2971,13 @@
       ],
       "unlocksGenes": [],
       "description": "Young develop inside the mother (placoderms, ichthyosaurs).",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "reproduce",
-        "count": 5
+        "count": 2,
+        "at": "cold"
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -2939,13 +2995,14 @@
         "clutch_size"
       ],
       "description": "An egg with its own membranes and water supply, so it can be laid on land.",
+      "task": {
+        "kind": "reproduce",
+        "count": 2,
+        "at": "land"
+      },
       "effects": {
         "breedDiscount": 0.25,
         "disasterResist": 0.1
-      },
-      "task": {
-        "kind": "reproduce",
-        "count": 5
       }
     },
     {
@@ -2961,13 +3018,13 @@
       ],
       "unlocksGenes": [],
       "description": "Larva, pupa and adult (beetles, flies, butterflies).",
+      "task": {
+        "kind": "reproduce",
+        "count": 3
+      },
       "effects": {
         "evolveDiscount": 0.1,
         "starveResist": 0.1
-      },
-      "task": {
-        "kind": "reproduce",
-        "count": 5
       }
     },
     {
@@ -2983,12 +3040,12 @@
       ],
       "unlocksGenes": [],
       "description": "Nest temperature decides the sex of the young (crocodiles, turtles).",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 7
+        "count": 4
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -3004,12 +3061,13 @@
       ],
       "unlocksGenes": [],
       "description": "Calcified shells (dinosaurs, birds).",
+      "task": {
+        "kind": "reproduce",
+        "count": 3,
+        "at": "dry"
+      },
       "effects": {
         "breedDiscount": 0.2
-      },
-      "task": {
-        "kind": "dry",
-        "count": 14
       }
     },
     {
@@ -3025,12 +3083,12 @@
       ],
       "unlocksGenes": [],
       "description": "Milk for the young.",
-      "effects": {
-        "breedDiscount": 0.25
-      },
       "task": {
         "kind": "reproduce",
-        "count": 7
+        "count": 5
+      },
+      "effects": {
+        "breedDiscount": 0.25
       }
     },
     {
@@ -3046,12 +3104,12 @@
       ],
       "unlocksGenes": [],
       "description": "The embryo is fed through the womb wall.",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 8
+        "count": 6
+      },
+      "effects": {
+        "breedCooldown": 1
       }
     },
     {
@@ -3067,12 +3125,12 @@
       ],
       "unlocksGenes": [],
       "description": "Tiny newborns finish growing in a pouch (marsupials).",
-      "effects": {
-        "freeBreed": true
-      },
       "task": {
         "kind": "reproduce",
-        "count": 8
+        "count": 6
+      },
+      "effects": {
+        "freeBreed": true
       }
     },
     {
@@ -3088,12 +3146,13 @@
       ],
       "unlocksGenes": [],
       "description": "Slow growth gives time for a bigger brain to develop.",
+      "task": {
+        "kind": "reproduce",
+        "count": 4,
+        "at": "crowd"
+      },
       "effects": {
         "evolveDiscount": 0.15
-      },
-      "task": {
-        "kind": "together",
-        "count": 31
       }
     },
     {
@@ -3124,12 +3183,12 @@
       ],
       "unlocksGenes": [],
       "description": "Long and circular muscles for crawling, wriggling and burrowing.",
-      "effects": {
-        "counterResist": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "counterResist": 0.1
       }
     },
     {
@@ -3145,12 +3204,12 @@
       ],
       "unlocksGenes": [],
       "description": "The body is built from repeated segments that can specialise independently.",
-      "effects": {
-        "evolveDiscount": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "evolveDiscount": 0.1
       }
     },
     {
@@ -3166,12 +3225,12 @@
       ],
       "unlocksGenes": [],
       "description": "A fluid-filled cavity that cushions the organs and works as a hydrostatic skeleton.",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "defend",
-        "count": 3
+        "count": 2
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -3189,12 +3248,12 @@
         "armor_thickness"
       ],
       "description": "A hard outer cuticle that protects the body and anchors the muscles.",
-      "bonus": {
-        "defense": 1
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 2
+      },
+      "bonus": {
+        "defense": 1
       }
     },
     {
@@ -3213,12 +3272,12 @@
         "land_speed"
       ],
       "description": "Hinged legs inside the exoskeleton: the arthropod toolkit.",
-      "effects": {
-        "counterBoost": 0.15
-      },
       "task": {
         "kind": "attack",
-        "count": 5
+        "count": 3
+      },
+      "effects": {
+        "counterBoost": 0.15
       }
     },
     {
@@ -3236,12 +3295,12 @@
         "lateral_line"
       ],
       "description": "A stiff, flexible rod along the back: the first chordate skeleton.",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -3258,12 +3317,12 @@
       ],
       "unlocksGenes": [],
       "description": "Zig-zag muscle blocks that bend the body from side to side: fish-style swimming.",
-      "effects": {
-        "counterResist": 0.15
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 2
+      },
+      "effects": {
+        "counterResist": 0.15
       }
     },
     {
@@ -3279,12 +3338,12 @@
       ],
       "unlocksGenes": [],
       "description": "Blocks of cartilage or bone protect the nerve cord and stiffen the back.",
-      "bonus": {
-        "hp": 2
-      },
       "task": {
         "kind": "rival",
-        "count": 4
+        "count": 3
+      },
+      "bonus": {
+        "hp": 2
       }
     },
     {
@@ -3300,12 +3359,13 @@
       ],
       "unlocksGenes": [],
       "description": "A broad tail turns side-to-side bending into thrust.",
-      "bonus": {
-        "moves": 1
-      },
       "task": {
         "kind": "eat",
-        "count": 5
+        "count": 2,
+        "at": "water"
+      },
+      "bonus": {
+        "moves": 1
       }
     },
     {
@@ -3323,12 +3383,13 @@
         "electroreception"
       ],
       "description": "Fins on both sides give steering, braking and lift.",
-      "effects": {
-        "counterResist": 0.15
-      },
       "task": {
         "kind": "escape",
-        "count": 6
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "counterResist": 0.15
       }
     },
     {
@@ -3344,12 +3405,12 @@
       ],
       "unlocksGenes": [],
       "description": "Bone that replaces cartilage: the inner skeleton of bony fish and their descendants.",
+      "task": {
+        "kind": "close_call",
+        "count": 2
+      },
       "bonus": {
         "hp": 2
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 8
       }
     },
     {
@@ -3365,12 +3426,12 @@
       ],
       "unlocksGenes": [],
       "description": "Legs that hold the body up out of water: the first land millipedes.",
+      "task": {
+        "kind": "cross",
+        "count": 4
+      },
       "bonus": {
         "moves": 1
-      },
-      "task": {
-        "kind": "shore",
-        "count": 6
       }
     },
     {
@@ -3388,12 +3449,13 @@
         "climbing"
       ],
       "description": "Fleshy fins with a bony core, the starting point for legs.",
+      "task": {
+        "kind": "eat",
+        "count": 3,
+        "at": "fresh"
+      },
       "effects": {
         "evolveDiscount": 0.1
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 17
       }
     },
     {
@@ -3409,12 +3471,12 @@
       ],
       "unlocksGenes": [],
       "description": "Fingers and toes at the end of the limb (Acanthostega had eight).",
+      "task": {
+        "kind": "cross",
+        "count": 7
+      },
       "effects": {
         "counterResist": 0.1
-      },
-      "task": {
-        "kind": "shore",
-        "count": 10
       }
     },
     {
@@ -3430,12 +3492,13 @@
       ],
       "unlocksGenes": [],
       "description": "Shoulder and hip girdles strong enough to carry the body out of water.",
+      "task": {
+        "kind": "cross",
+        "count": 3,
+        "at": "fresh"
+      },
       "bonus": {
         "hp": 2
-      },
-      "task": {
-        "kind": "fresh",
-        "count": 15
       }
     },
     {
@@ -3453,20 +3516,20 @@
         "flight_capability"
       ],
       "description": "Thin outgrowths of the thorax: the first animals to fly.",
-      "bonus": {
-        "moves": 1
-      },
       "task": {
-        "kind": "plants",
-        "count": 17,
+        "kind": "escape",
+        "count": 3,
+        "at": "plants",
         "what": [
           "Lycopsid",
           "Horsetail",
           "Tree fern",
           "Cordaitale",
           "Seed fern"
-        ],
-        "or": "explore"
+        ]
+      },
+      "bonus": {
+        "moves": 1
       }
     },
     {
@@ -3483,12 +3546,13 @@
       ],
       "unlocksGenes": [],
       "description": "Legs held under the body for efficient running and breathing.",
-      "effects": {
-        "fieldHeal": 0.05
-      },
       "task": {
         "kind": "kill",
-        "count": 6
+        "count": 3,
+        "at": "land"
+      },
+      "effects": {
+        "fieldHeal": 0.05
       }
     },
     {
@@ -3504,12 +3568,12 @@
       ],
       "unlocksGenes": [],
       "description": "Air-filled bones are light and strong (dinosaurs, pterosaurs, birds).",
-      "effects": {
-        "starveResist": 0.1
-      },
       "task": {
-        "kind": "move_rough",
-        "count": 18
+        "kind": "climb",
+        "count": 8
+      },
+      "effects": {
+        "skyMoves": true
       }
     },
     {
@@ -3526,12 +3590,12 @@
       ],
       "unlocksGenes": [],
       "description": "Arms lined with flight feathers, as on Archaeopteryx.",
+      "task": {
+        "kind": "climb",
+        "count": 11
+      },
       "bonus": {
         "moves": 1
-      },
-      "task": {
-        "kind": "move_rough",
-        "count": 27
       }
     },
     {
@@ -3559,12 +3623,12 @@
       ],
       "unlocksGenes": [],
       "description": "Small proteins that punch holes in bacteria.",
+      "task": {
+        "kind": "heal",
+        "count": 1
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -3580,12 +3644,12 @@
       ],
       "unlocksGenes": [],
       "description": "Receptors that recognise molecules common to many microbes.",
+      "task": {
+        "kind": "cure",
+        "count": 1
+      },
       "effects": {
         "poisonResist": 0.1
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -3601,12 +3665,12 @@
       ],
       "unlocksGenes": [],
       "description": "Parasites too big to swallow are walled off inside a capsule of cells.",
+      "task": {
+        "kind": "cure",
+        "count": 1
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -3622,12 +3686,12 @@
       ],
       "unlocksGenes": [],
       "description": "Blood proteins that tag invaders and burst them open.",
+      "task": {
+        "kind": "close_call",
+        "count": 1
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 4
       }
     },
     {
@@ -3643,12 +3707,12 @@
       ],
       "unlocksGenes": [],
       "description": "Invaders are smothered in melanin (insects, crustaceans).",
-      "effects": {
-        "poisonResist": 0.15
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 3
+      },
+      "effects": {
+        "poisonResist": 0.15
       }
     },
     {
@@ -3664,12 +3728,12 @@
       ],
       "unlocksGenes": [],
       "description": "Heat, swelling and a rush of defender cells to a wound.",
+      "task": {
+        "kind": "heal",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "defend",
-        "count": 5
       }
     },
     {
@@ -3685,12 +3749,12 @@
       ],
       "unlocksGenes": [],
       "description": "An adaptive immune system of its own, built from different genes (lampreys, hagfish).",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 5
       }
     },
     {
@@ -3706,12 +3770,12 @@
       ],
       "unlocksGenes": [],
       "description": "Lymphocytes reshuffle their genes to recognise almost any invader (jawed vertebrates).",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "poisonResist": 0.2
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 8
       }
     },
     {
@@ -3727,12 +3791,13 @@
       ],
       "unlocksGenes": [],
       "description": "Y-shaped proteins that lock on to one particular invader.",
+      "task": {
+        "kind": "cure",
+        "count": 2,
+        "at": "crowd"
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 9
       }
     },
     {
@@ -3748,12 +3813,12 @@
       ],
       "unlocksGenes": [],
       "description": "A gland where T cells learn to tell self from foreign.",
+      "task": {
+        "kind": "cure",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "poison",
-        "count": 5
       }
     },
     {
@@ -3769,12 +3834,12 @@
       ],
       "unlocksGenes": [],
       "description": "Molecules that show fragments of invaders to T cells.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "reproduce",
-        "count": 7
+        "count": 5
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -3790,12 +3855,12 @@
       ],
       "unlocksGenes": [],
       "description": "Filters the blood and stores immune cells.",
+      "task": {
+        "kind": "close_call",
+        "count": 2
+      },
       "effects": {
         "fieldHeal": 0.03
-      },
-      "task": {
-        "kind": "defend",
-        "count": 7
       }
     },
     {
@@ -3811,12 +3876,12 @@
       ],
       "unlocksGenes": [],
       "description": "Vessels that return fluid and carry immune cells.",
+      "task": {
+        "kind": "heal",
+        "count": 4
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "poison",
-        "count": 6
       }
     },
     {
@@ -3832,12 +3897,12 @@
       ],
       "unlocksGenes": [],
       "description": "A second infection is beaten faster than the first.",
+      "task": {
+        "kind": "cure",
+        "count": 3
+      },
       "effects": {
         "poisonResist": 0.2
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 11
       }
     },
     {
@@ -3853,12 +3918,12 @@
       ],
       "unlocksGenes": [],
       "description": "Blood and immune cells are made inside the bones (tetrapods).",
+      "task": {
+        "kind": "close_call",
+        "count": 2
+      },
       "effects": {
         "heal": 0.05
-      },
-      "task": {
-        "kind": "defend",
-        "count": 8
       }
     },
     {
@@ -3874,12 +3939,12 @@
       ],
       "unlocksGenes": [],
       "description": "Raising body temperature to slow down pathogens.",
+      "task": {
+        "kind": "cure",
+        "count": 3
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "poison",
-        "count": 6
       }
     },
     {
@@ -3895,12 +3960,12 @@
       ],
       "unlocksGenes": [],
       "description": "Mothers pass their protection on through the egg or milk.",
-      "effects": {
-        "breedDiscount": 0.2
-      },
       "task": {
         "kind": "reproduce",
-        "count": 8
+        "count": 6
+      },
+      "effects": {
+        "breedDiscount": 0.2
       }
     },
     {
@@ -3916,12 +3981,12 @@
       ],
       "unlocksGenes": [],
       "description": "Filter stations where immune cells meet invaders (mammals).",
+      "task": {
+        "kind": "cure",
+        "count": 4
+      },
       "effects": {
         "fieldHeal": 0.03
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 15
       }
     },
     {
@@ -3937,12 +4002,12 @@
       ],
       "unlocksGenes": [],
       "description": "Antibodies are fine-tuned to fit their target better and better (mammals).",
+      "task": {
+        "kind": "cure",
+        "count": 4
+      },
       "effects": {
         "poisonResist": 0.15
-      },
-      "task": {
-        "kind": "hurt",
-        "count": 16
       }
     },
     {
@@ -3970,12 +4035,12 @@
       ],
       "unlocksGenes": [],
       "description": "Slippery slime that protects the skin and eases movement.",
-      "effects": {
-        "holdImmune": true
-      },
       "task": {
         "kind": "defend",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "rainMoves": true
       }
     },
     {
@@ -3991,12 +4056,12 @@
       ],
       "unlocksGenes": [],
       "description": "A tough skin made of a sugar polymer.",
-      "bonus": {
-        "defense": 1
-      },
       "task": {
         "kind": "defend",
-        "count": 3
+        "count": 2
+      },
+      "bonus": {
+        "defense": 1
       }
     },
     {
@@ -4012,12 +4077,13 @@
       ],
       "unlocksGenes": [],
       "description": "Sharp projections deter predators (Wiwaxia, Hallucigenia).",
-      "effects": {
-        "swallowImmune": true
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 2,
+        "at": "bigger"
+      },
+      "effects": {
+        "swallowImmune": true
       }
     },
     {
@@ -4035,12 +4101,12 @@
         "camouflage"
       ],
       "description": "Pigment cells that can change colour.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "cloak": true
       }
     },
     {
@@ -4058,12 +4124,13 @@
         "armor_thickness"
       ],
       "description": "Bony plates in the skin (early jawless fish).",
-      "bonus": {
-        "defense": 1
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 2,
+        "at": "bigger"
+      },
+      "bonus": {
+        "defense": 1
       }
     },
     {
@@ -4079,12 +4146,13 @@
       ],
       "unlocksGenes": [],
       "description": "Tiny tooth-like scales that cut drag (sharks).",
-      "effects": {
-        "counterResist": 0.1
-      },
       "task": {
         "kind": "defend",
-        "count": 4
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "counterResist": 0.1
       }
     },
     {
@@ -4100,16 +4168,16 @@
       ],
       "unlocksGenes": [],
       "description": "Making light with a chemical reaction.",
-      "effects": {
-        "killEp": 0.25
-      },
       "task": {
-        "kind": "place",
-        "count": 8,
+        "kind": "escape",
+        "count": 1,
+        "at": "place",
         "what": [
           "DeepSeabed"
-        ],
-        "or": "water"
+        ]
+      },
+      "effects": {
+        "killEp": 0.25
       }
     },
     {
@@ -4125,20 +4193,20 @@
       ],
       "unlocksGenes": [],
       "description": "A wax layer stops the body drying out on land.",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "plants",
-        "count": 8,
+        "kind": "reproduce",
+        "count": 1,
+        "at": "plants",
         "what": [
           "Moss",
           "Liverwort",
           "Early land plant",
           "Early vascular plant",
           "Rhyniophyte"
-        ],
-        "or": "land"
+        ]
+      },
+      "effects": {
+        "disasterResist": 0.2
       }
     },
     {
@@ -4156,12 +4224,13 @@
         "toxin_production"
       ],
       "description": "Skin glands that make poison (amphibians).",
-      "effects": {
-        "poisonResist": 0.2
-      },
       "task": {
         "kind": "defend",
-        "count": 6
+        "count": 2,
+        "at": "fresh"
+      },
+      "effects": {
+        "poisonResist": 0.2
       }
     },
     {
@@ -4177,15 +4246,16 @@
       ],
       "unlocksGenes": [],
       "description": "Dry, waterproof scales (reptiles).",
+      "task": {
+        "kind": "reproduce",
+        "count": 1,
+        "at": "land"
+      },
       "bonus": {
         "defense": 1
       },
       "effects": {
         "disasterResist": 0.1
-      },
-      "task": {
-        "kind": "dry",
-        "count": 7
       }
     },
     {
@@ -4202,12 +4272,12 @@
       ],
       "unlocksGenes": [],
       "description": "Bony plates under the scales (crocodiles, ankylosaurs).",
+      "task": {
+        "kind": "close_call",
+        "count": 2
+      },
       "bonus": {
         "defense": 1
-      },
-      "task": {
-        "kind": "defend",
-        "count": 6
       }
     },
     {
@@ -4223,12 +4293,13 @@
       ],
       "unlocksGenes": [],
       "description": "Fuzzy filaments for insulation.",
+      "task": {
+        "kind": "reproduce",
+        "count": 2,
+        "at": "cold"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "cold",
-        "count": 11
       }
     },
     {
@@ -4246,12 +4317,13 @@
         "parental_care"
       ],
       "description": "Insulating hair and skin glands (mammals).",
-      "effects": {
-        "disasterResist": 0.2
-      },
       "task": {
-        "kind": "cold",
-        "count": 11
+        "kind": "heal",
+        "count": 2,
+        "at": "cold"
+      },
+      "effects": {
+        "coldAdapted": true
       }
     },
     {
@@ -4269,12 +4341,12 @@
         "endothermy"
       ],
       "description": "Vaned feathers for warmth, display and flight.",
+      "task": {
+        "kind": "climb",
+        "count": 7
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "cold",
-        "count": 13
       }
     },
     {
@@ -4290,9 +4362,6 @@
       ],
       "unlocksGenes": [],
       "description": "Iridescent colour from microscopic structure instead of pigment.",
-      "effects": {
-        "breedDiscount": 0.15
-      },
       "task": {
         "kind": "item",
         "count": 1,
@@ -4300,6 +4369,9 @@
           "courtship_dance"
         ],
         "or": "reproduce"
+      },
+      "effects": {
+        "breedDiscount": 0.15
       }
     },
     {
@@ -4315,12 +4387,12 @@
       ],
       "unlocksGenes": [],
       "description": "Keratin-sheathed bony horns (ceratopsians, later antelopes and cattle).",
-      "bonus": {
-        "attack": 1
-      },
       "task": {
         "kind": "rival",
-        "count": 6
+        "count": 4
+      },
+      "bonus": {
+        "attack": 1
       }
     },
     {
@@ -4336,12 +4408,13 @@
       ],
       "unlocksGenes": [],
       "description": "Cooling by evaporation.",
+      "task": {
+        "kind": "kill",
+        "count": 2,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "dry",
-        "count": 14
       }
     },
     {
@@ -4357,13 +4430,14 @@
       ],
       "unlocksGenes": [],
       "description": "A thick fat layer insulates in cold seas.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "cold"
+      },
       "effects": {
         "starveResist": 0.3,
         "disasterResist": 0.15
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 6
       }
     },
     {
@@ -4379,12 +4453,13 @@
       ],
       "unlocksGenes": [],
       "description": "Hairs hardened into spines (porcupines, hedgehogs).",
-      "effects": {
-        "swallowImmune": true
-      },
       "task": {
         "kind": "defend",
-        "count": 8
+        "count": 4,
+        "at": "bigger"
+      },
+      "effects": {
+        "swallowImmune": true
       }
     },
     {
@@ -4402,12 +4477,12 @@
         "toxin_production"
       ],
       "description": "Bright colours that advertise poison.",
-      "effects": {
-        "swallowImmune": true
-      },
       "task": {
         "kind": "defend",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "swallowImmune": true
       }
     },
     {
@@ -4423,12 +4498,13 @@
       ],
       "unlocksGenes": [],
       "description": "Dark above and pale below, so the body looks flat.",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 2,
+        "at": "water"
+      },
+      "effects": {
+        "cloak": true
       }
     },
     {
@@ -4444,12 +4520,13 @@
       ],
       "unlocksGenes": [],
       "description": "A cloud of ink covers the escape (cephalopods).",
-      "effects": {
-        "guard": 0.1
-      },
       "task": {
         "kind": "escape",
-        "count": 4
+        "count": 1,
+        "at": "water"
+      },
+      "effects": {
+        "guard": 0.1
       }
     },
     {
@@ -4465,12 +4542,12 @@
       ],
       "unlocksGenes": [],
       "description": "Spraying irritants (bombardier beetles, later skunks).",
-      "effects": {
-        "counterBoost": 0.2
-      },
       "task": {
         "kind": "defend",
-        "count": 6
+        "count": 4
+      },
+      "effects": {
+        "counterBoost": 0.2
       }
     },
     {
@@ -4486,12 +4563,12 @@
       ],
       "unlocksGenes": [],
       "description": "Harmless species copying dangerous ones.",
-      "effects": {
-        "swallowImmune": true
-      },
       "task": {
         "kind": "escape",
-        "count": 7
+        "count": 5
+      },
+      "effects": {
+        "cloak": true
       }
     },
     {
@@ -4507,17 +4584,17 @@
       ],
       "unlocksGenes": [],
       "description": "Clubs and spikes swung at attackers (stegosaurs, ankylosaurs).",
-      "effects": {
-        "counterBoost": 0.25
-      },
       "task": {
         "kind": "use",
-        "count": 5,
+        "count": 3,
         "what": [
           "tail_sweep",
           "tail_slap"
         ],
         "or": "defend"
+      },
+      "effects": {
+        "counterBoost": 0.25
       }
     },
     {
@@ -4533,12 +4610,12 @@
       ],
       "unlocksGenes": [],
       "description": "Both sexes in one body (snails, worms).",
-      "effects": {
-        "breedCooldown": 1
-      },
       "task": {
         "kind": "reproduce",
-        "count": 3
+        "count": 2
+      },
+      "effects": {
+        "breedCooldown": 1
       }
     },
     {
@@ -4554,12 +4631,12 @@
       ],
       "unlocksGenes": [],
       "description": "Clones joined into one colony (corals, graptolites).",
-      "effects": {
-        "friendGuard": 0.2
-      },
       "task": {
         "kind": "groups",
         "count": 4
+      },
+      "effects": {
+        "kinGuard": true
       }
     },
     {
@@ -4575,20 +4652,24 @@
       ],
       "unlocksGenes": [],
       "description": "Leaping and gliding between trees.",
-      "effects": {
-        "counterResist": 0.2
-      },
       "task": {
-        "kind": "plants",
-        "count": 14,
+        "kind": "escape",
+        "count": 2,
+        "at": "plants",
         "what": [
           "Conifer",
           "Lycopsid",
           "Cordaitale",
           "Seed fern",
           "Gigantopterid"
-        ],
-        "or": "move_rough"
+        ]
+      },
+      "effects": {
+        "freeMove": [
+          "BroadleafForest",
+          "ConiferForest",
+          "Jungle"
+        ]
       }
     },
     {
@@ -4604,12 +4685,13 @@
       ],
       "unlocksGenes": [],
       "description": "Development pauses until conditions improve.",
+      "task": {
+        "kind": "famine",
+        "count": 1,
+        "at": "dry"
+      },
       "effects": {
         "disasterResist": 0.25
-      },
-      "task": {
-        "kind": "hunger",
-        "count": 3
       }
     },
     {
@@ -4625,12 +4707,13 @@
       "cost": 14,
       "tier": 6,
       "row": 0,
-      "effects": {
-        "counterBoost": 0.25
-      },
       "task": {
         "kind": "subdue",
-        "count": 6
+        "count": 3,
+        "at": "water"
+      },
+      "effects": {
+        "counterBoost": 0.25
       }
     }
   ]

@@ -127,6 +127,31 @@ namespace NaturalHistory.Data
         public bool swallowImmune;    // can't be swallowed whole
         public bool ambushImmune;     // can't be ambushed
         public float attackBoost;     // harder blows (realm abilities only, World/RealmAbilities; Combat.Damage)
+        // signature effects (tools/trees/bonuses.py SIGNATURE): rules of their own
+        public bool foundKeeps;       // settling a habitat center costs EP (a birth's price) and the group stays (TerritoryManager.Found)
+        public List<string> freeMove = new();  // moving onto these tiles (TreeTasks.PlaceIs names) takes no action (MoveRange, ColonyGroup.MoveAlong)
+        public List<string> restoreAt = new(); // resting a turn on these tiles heals it to full (ColonyGroup.Stats)
+        public bool tame;             // the "tame" action: a wild group next to it joins you, for EP (AnimalActions)
+        public bool kinGuard;         // +KinBonus defence for each of your groups of its species next to it (Combat)
+        public bool kinStrength;      // +KinBonus attack for each of your groups of its species next to it (Combat)
+        public bool breedEveryTurn;   // no wait between births, but each group once a turn (EvolutionManager)
+        public bool kinBreedRefund;   // a birth with another of your groups of its species next to it costs no EP (EvolutionManager)
+        public bool evolveHalf;       // evolving it costs half the EP (EvolutionManager.EvolveCostFor)
+        public bool kinFury;          // three times the attack on animals of its own species, rivals' or wild (Combat)
+        public bool homeFury;         // twice the attack on your own habitat center or biowork (Combat)
+        public bool speciesFinds;     // one more reward for a new species it discovers (Progression/Discoveries)
+        public bool groundFinds;      // one more reward for new ground it discovers (Progression/Discoveries)
+        public bool cloak;            // protective colouring: other players don't see it, AI players and wild animals don't go for it, its attacks are ambushes; echolocation and electroreception see through it (World/Stealth)
+        public bool centerFreeMove;   // moving onto its player's habitat centers and the tiles next to them takes no action (MoveRange.ActionsFor)
+        public bool fungusFood;       // fungi on or next to its tile count as food: it doesn't go hungry (Diets.Starving)
+        public bool underMoves;       // +SignatureMoves actions on a turn it starts in the layer under the surface (ColonyGroup.Stats)
+        public bool skyMoves;         // +SignatureMoves actions on a turn it starts in the sky (ColonyGroup.Stats)
+        public bool rainMoves;        // +SignatureMoves actions on a turn it starts in the rain (SkyLayer.Raining; ColonyGroup.Stats)
+        public bool rainBreedFree;    // a birth in the rain costs no EP (EvolutionManager)
+        public bool riverBreedFree;   // a birth on a river (waterfalls included) costs no EP (EvolutionManager)
+        public bool desertAdapted;    // deserts aren't unsuited ground for it (TerrainStress)
+        public bool coldAdapted;      // tundra, ice and mountains aren't unsuited ground for it, and it can go up mountains (TerrainStress, ColonyGroup.CanEnter)
+        public bool bigGame;          // can attack animals up to BigGameRatio times smaller, not MaxSizeRatio (Combat.CanFight)
     }
 
     // A Functions / Behaviors item's stat bonus (tools/trees/bonuses.py): added to CombatStats

@@ -46,7 +46,9 @@ trimStart["02_Cambrian_Cnew"] = 1.0 / 24   // starts on T1's last frame
 // The Triassic clip opens on its own ash column (made for an older Permian ending); the Permian clip
 // now ends in ash filling the frame, so start where the forest shows and dissolve longer into it.
 trimStart["06a_Triassic_J1"] = 1.1
-let longDissolve: [String: Double] = ["06a_Triassic_J1": 1.0, "08a_Cenozoic_Q1": 0.4, "07_Cretaceous_R1-R2_v2": 0.4]
+let longDissolve: [String: Double] = ["06a_Triassic_J1": 1.0, "08a_Cenozoic_Q1": 0.4, "07_Cretaceous_R1-R2_v2": 0.4,
+                                            // the bridge ends with the Anomalocaris tilted head-down, the next take starts with it level
+                                            "02_Cambrian_Cnew": 0.3]
 // The asteroid's white flash: hold the last (white) frame of the Cretaceous clip this long, and cover
 // flash, hold and the start of the next clip with a full white layer.
 let flashClip = "07_Cretaceous_R1-R2_v2", flashAt = 14.45, whiteHold = 0.0
@@ -93,14 +95,14 @@ func frameMotion(_ asset: AVURLAsset) async throws -> [(Double, Double)] {
 // so the camera keeps moving and still lands exactly on the next shot's first frame. Above ~2× the
 // frame skipping shows, so the speed-up is capped. Flow extensions also hold the picture for a few
 // frames at their seams (a freeze, then a jump): frames that barely differ from the one before are dropped.
-let slowBelow = 0.5, targetMotion = 0.65, maxSpeedUp = 1.8, frozenBelow = 0.2, rampStep = 0.25, maxTailMatch = 3.0
+let slowBelow = 0.5, targetMotion = 0.65, maxSpeedUp = 1.8, frozenBelow = 0.2, rampStep = 0.25, maxTailMatch = 3.0, minSlow = 1.0
 // Clips whose head/tail are slow on purpose (white flash, museum fade); their 8 s extension seams are still checked.
 let calmEnds: Set<String> = ["07_Cretaceous_R1-R2_v2", "09b_Museum_E2-E3"]
 let hurry: [String: [(Double, Double, Double)]] = ["02_Cambrian_Cnew": [(2.75, 3.5, 2.5)]]
 var lastTailOut = 0.0   // motion of the last half second after retiming, set by `pieces`
 // `nextHead`: mean motion of the next clip's first half second. Flow's clips coast to a stop at the end
 // while the next one starts at full speed, so the tail is sped up until its motion meets the next head.
-func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, nextHead: Double? = nil, prevTail: Double? = nil) async throws -> [(Double, Double, Double)] {
+func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, nextHead: Double? = nil, prevTail: Double? = nil, canSlow: Bool = false, interpolated: Bool = false) async throws -> [(Double, Double, Double)] {
     let frames = try await frameMotion(asset).filter { $0.0 > s + 0.001 && $0.0 < e - 0.001 }
     var bins: [Double] = [], cnt: [Double] = []
     for (t, d) in frames { let b = Int(t / 0.25); while bins.count <= b { bins.append(0); cnt.append(0) }; bins[b] += d; cnt[b] += 1 }
@@ -123,8 +125,11 @@ func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, n
         }
     }
     if let nh = nextHead, !calm {
-        for i in max(0, used.count - 6)..<used.count {   // last 1.5 s: aim at the next head, not faster
-            want[i] = min(maxTailMatch, max(1, nh / max(used[i], 0.05)))
+        // Last 1.5 s: go half way (in ratio) toward the next head; with interpolated frames the next
+        // clip's head eases in from slow motion to meet it (see below).
+        for i in max(0, used.count - 6)..<used.count {
+            let r = nh / max(used[i], 0.05)
+            want[i] = min(maxTailMatch, max(1, canSlow ? r.squareRoot() : r))
         }
     }
     var seam = 8.0
@@ -137,31 +142,49 @@ func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, n
         }
         seam += 8
     }
-    // Stretches of a clip to hurry through (source seconds): Flow faded the Cambrian reef into the
-    // crinoid meadow instead of moving there, so that fade goes by quickly.
-    for (a, b, f) in hurry[name] ?? [] {
-        for i in 0..<used.count where Double(lo + i) * 0.25 >= a && Double(lo + i) * 0.25 < b { want[i] = max(want[i], f) }
-    }
     // Frozen bins are cut out below anyway; they must not ask for speed (the ramp would carry it into
     // the moving frames around them).
-    for i in 0..<used.count where used[i] < med * frozenBelow { want[i] = 1 }
+    // At the end of a clip that hands over to the next one (nextHead), near-still frames are the
+    // hand-off itself (an animal settling into the next clip's first pose): they are kept and sped up.
+    let handoff = nextHead != nil && !calm ? max(0, used.count - 6) : used.count
+    for i in 0..<handoff where used[i] < med * frozenBelow { want[i] = 1 }
     // A sudden change of speed is itself a jolt, so the factor may change by at most `rampStep` per bin:
     // peaks spread into gentle ramps on both sides.
     for i in 1..<want.count { want[i] = max(want[i], want[i - 1] - rampStep) }
     for i in stride(from: want.count - 2, through: 0, by: -1) { want[i] = max(want[i], want[i + 1] - rampStep) }
+    // Stretches to hurry through (source seconds): Flow faded the Cambrian reef into the crinoid meadow
+    // instead of moving there, so that fade goes by quickly. A short ramp of its own, so the speed-up
+    // does not reach back into the shot before it.
+    var hw = [Double](repeating: 1, count: used.count)
+    for (a, b, f) in hurry[name] ?? [] {
+        for i in 0..<used.count where Double(lo + i) * 0.25 >= a && Double(lo + i) * 0.25 < b { hw[i] = max(hw[i], f) }
+    }
+    for i in 1..<hw.count { hw[i] = max(hw[i], hw[i - 1] - 0.6) }
+    for i in stride(from: hw.count - 2, through: 0, by: -1) { hw[i] = max(hw[i], hw[i + 1] - 0.6) }
+    for i in 0..<used.count { want[i] = max(want[i], hw[i]) }
+    // Ease-in: a head moving faster than the previous clip's tail starts in slow motion and reaches
+    // normal speed over about a second. Off (minSlow = 1): RIFE's in-between frames for these clips are
+    // not evenly spaced in time (two short steps, two long), so ×0.5 alternates short and long steps.
+    if canSlow, let pt = prevTail, !calm, used.count > 6 {
+        let s0 = min(1, max(minSlow, pt / max(used[0], 0.05)))
+        for i in 0..<6 where want[i] <= 1.001 { want[i] = min(1, s0 + Double(i) * (1 - s0) / 5) }
+    }
     let k = max(0, used.count - 2)
     lastTailOut = (k..<used.count).map { used[$0] * want[$0] }.reduce(0, +) / Double(max(1, used.count - k))
     var out: [(Double, Double, Double)] = []
     for i in 0..<used.count {
         let a = i == 0 ? s : Double(lo + i) * 0.25, b = i == used.count - 1 ? e : Double(lo + i + 1) * 0.25
-        let f = (want[i] * 20).rounded() / 20
+        // With 96 fps pictures a factor in quarters steps a whole number of frames per output frame
+        // (×1.25 = 5 frames); anything else alternates uneven steps, a visible judder.
+        let f = interpolated ? (want[i] * 4).rounded() / 4 : (want[i] * 20).rounded() / 20
         if let last = out.last, abs(last.2 - f) < 0.001, abs(last.1 - a) < 0.001 { out[out.count - 1].1 = b }
         else { out.append((a, b, f)) }
     }
     // Cut frozen frames out of every piece: a frame shown at time ft that barely differs from the
     // previous one is skipped (its range [ft, ft + 1/fps) is left out).
     let ds = frames.map { $0.1 }.sorted(), frameMed = ds.isEmpty ? 0 : ds[ds.count / 2]
-    let frozen = frames.filter { $0.1 < frameMed * frozenBelow }.map { $0.0 }
+    let keepFrom = handoff < used.count ? Double(lo + handoff) * 0.25 : .infinity
+    let frozen = frames.filter { $0.1 < frameMed * frozenBelow && $0.0 < keepFrom }.map { $0.0 }
     let fd = 1.0 / 24
     var cut: [(Double, Double, Double)] = []
     for (ps, pe, f) in out {
@@ -197,6 +220,7 @@ func outTime(_ name: String, _ t: Double) -> Double {
     return p.3 + (t - p.0) / p.2
 }
 var cursor = CMTime.zero
+var keepAlive: [AVURLAsset] = []
 // Motion of each clip's first half second (after its trim), for matching the previous clip's tail.
 var headMotion: [String: Double] = [:]
 for name in clips {
@@ -212,7 +236,14 @@ for (i, name) in clips.enumerated() {
     let (asset, full) = try await load(clipsDir.appendingPathComponent(file + ".mp4"))
     let skip = CMTime(seconds: trimStart[name] ?? 0, preferredTimescale: 600)
     let end = keepUntil[name].map { CMTime(seconds: $0, preferredTimescale: 600) } ?? full
-    let v = try await asset.loadTracks(withMediaType: .video).first!
+    // Picture from the RIFE-interpolated 96 fps copy when there is one (clips/interp96/, made by
+    // tools/intro/interpolate.sh): sped-up stretches then sample evenly spaced in-between frames
+    // instead of dropping whole frames unevenly. Timing, sound and motion analysis use the original.
+    let interp = clipsDir.appendingPathComponent("interp96/" + file + ".mp4")
+    let useInterp = opts["interp"] != "off" && FileManager.default.fileExists(atPath: interp.path)
+    let picture = useInterp ? AVURLAsset(url: interp) : asset
+    keepAlive.append(picture)   // a track does not keep its asset alive, and inserting from a freed one fails
+    let v = try await picture.loadTracks(withMediaType: .video).first!
     if i == 0 { let t = try await v.load(.preferredTransform); vTracks.forEach { $0.preferredTransform = t } }
     let override = clipsDir.appendingPathComponent(file + ".ambient.m4a")
     let ambAsset = FileManager.default.fileExists(atPath: override.path) ? AVURLAsset(url: override) : asset
@@ -221,20 +252,21 @@ for (i, name) in clips.enumerated() {
     let start = cursor
     var notes: [String] = []
     for (ps, pe, f) in try await pieces(name, asset, from: skip.seconds, to: end.seconds,
-                                          nextHead: i + 1 < clips.count && longDissolve[clips[i + 1]] == nil ? headMotion[clips[i + 1]] : nil,
-                                          prevTail: i > 0 && longDissolve[name] == nil ? lastTailOut : nil) {
+                                          nextHead: i + 1 < clips.count && (longDissolve[clips[i + 1]] ?? 0) < 0.7 ? headMotion[clips[i + 1]] : nil,
+                                          prevTail: i > 0 && (longDissolve[name] ?? 0) < 0.7 ? lastTailOut : nil,
+                                          canSlow: useInterp && minSlow < 1, interpolated: useInterp) {
         let src = CMTimeRange(start: CMTime(seconds: ps, preferredTimescale: 600), end: CMTime(seconds: pe, preferredTimescale: 600))
         try vTrack.insertTimeRange(src, of: v, at: cursor)
         if let a { try ambTrack.insertTimeRange(src, of: a, at: cursor) }
         let newDur = CMTime(seconds: (pe - ps) / f, preferredTimescale: 600)
-        if f > 1.01 {
+        if abs(f - 1) > 0.01 {
             let placed = CMTimeRange(start: cursor, duration: src.duration)
             vTrack.scaleTimeRange(placed, toDuration: newDur)
             if a != nil { ambTrack.scaleTimeRange(placed, toDuration: newDur) }
             notes.append(String(format: "%.2f–%.2f s ×%.1f", ps, pe, f))
         }
         placed[name, default: []].append((ps, pe, f, cursor.seconds))
-        cursor = cursor + (f > 1.01 ? newDur : src.duration)
+        cursor = cursor + (abs(f - 1) > 0.01 ? newDur : src.duration)
     }
     if name == flashClip && whiteHold > 0 {   // freeze the white last frame
         let fr = CMTime(value: 1, timescale: 24)
@@ -246,6 +278,7 @@ for (i, name) in clips.enumerated() {
         cursor = cursor + hold
     }
     spans.append((i % 2, start, cursor))
+    if !useInterp && opts["interp"] != "off" { print("   (no interp96 copy for \(file), using the 24 fps original)") }
     print(String(format: "%-34@ %6.2f s  at %6.2f  %@", name as NSString, (cursor - start).seconds, start.seconds,
                  notes.isEmpty ? "" : "sped up " + notes.joined(separator: ", ")))
 }

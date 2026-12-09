@@ -28785,36 +28785,8 @@
    "v": "Он появится в одном из ваших центров обитания: там он не голодает и не страдает от неподходящей местности, но водным животным всё равно нужна вода, а наземным — суша."
   },
   {
-   "k": "Move {0} tiles",
-   "v": "Пройти {0} клеток"
-  },
-  {
-   "k": "Tiles moved",
-   "v": "Пройдено клеток"
-  },
-  {
-   "k": "Move {0} tiles on land",
-   "v": "Пройти {0} клеток по суше"
-  },
-  {
-   "k": "Tiles moved on land",
-   "v": "Клеток по суше"
-  },
-  {
-   "k": "Move {0} tiles in water",
-   "v": "Проплыть {0} клеток в воде"
-  },
-  {
-   "k": "Tiles moved in water",
-   "v": "Клеток в воде"
-  },
-  {
    "k": "Climb onto a hill or mountain {0} times",
    "v": "Подняться на холм или гору {0} раз"
-  },
-  {
-   "k": "Hill and mountain tiles",
-   "v": "Холмы и горы"
   },
   {
    "k": "Cross between water and land {0} times",
@@ -28823,14 +28795,6 @@
   {
    "k": "Shore crossings",
    "v": "Выходы на берег"
-  },
-  {
-   "k": "Go to {0} different tiles",
-   "v": "Побывать на {0} разных клетках"
-  },
-  {
-   "k": "Tiles visited",
-   "v": "Посещено клеток"
   },
   {
    "k": "Attack {0} times",
@@ -28887,134 +28851,6 @@
   {
    "k": "Fights with equals",
    "v": "Бои с равными"
-  },
-  {
-   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
-   "v": "Потерять ОЗ и выжить, {0} раз (раны, яд, голод)"
-  },
-  {
-   "k": "Hardships lived through",
-   "v": "Пережито невзгод"
-  },
-  {
-   "k": "Live through {0} turns of poison or infection",
-   "v": "Пережить {0} ходов отравления или инфекции"
-  },
-  {
-   "k": "Turns poisoned",
-   "v": "Ходов с ядом"
-  },
-  {
-   "k": "Live {0} turns (each group counts)",
-   "v": "Прожить {0} ходов (считается каждая группа)"
-  },
-  {
-   "k": "Turns lived",
-   "v": "Прожито ходов"
-  },
-  {
-   "k": "Find food for {0} turns (each group counts)",
-   "v": "Находить пищу {0} ходов (считается каждая группа)"
-  },
-  {
-   "k": "Turns fed",
-   "v": "Ходов сытым"
-  },
-  {
-   "k": "Go hungry and live, {0} turns",
-   "v": "Голодать и выжить, {0} ходов"
-  },
-  {
-   "k": "Hungry turns",
-   "v": "Ходов голода"
-  },
-  {
-   "k": "Rest {0} turns",
-   "v": "Отдыхать {0} ходов"
-  },
-  {
-   "k": "Turns rested",
-   "v": "Ходов отдыха"
-  },
-  {
-   "k": "Spend {0} turns next to another of your groups",
-   "v": "Провести {0} ходов рядом с другой своей группой"
-  },
-  {
-   "k": "Turns side by side",
-   "v": "Ходов бок о бок"
-  },
-  {
-   "k": "Spend {0} turns in your territory",
-   "v": "Провести {0} ходов на своей территории"
-  },
-  {
-   "k": "Turns at home",
-   "v": "Ходов дома"
-  },
-  {
-   "k": "Spend {0} turns outside your territory",
-   "v": "Провести {0} ходов вне своей территории"
-  },
-  {
-   "k": "Turns away",
-   "v": "Ходов вдали"
-  },
-  {
-   "k": "Spend {0} turns in water",
-   "v": "Провести {0} ходов в воде"
-  },
-  {
-   "k": "Turns in water",
-   "v": "Ходов в воде"
-  },
-  {
-   "k": "Spend {0} turns in fresh water, a wetland or a river",
-   "v": "Провести {0} ходов в пресной воде, на болоте или в реке"
-  },
-  {
-   "k": "Turns in fresh water",
-   "v": "Ходов в пресной воде"
-  },
-  {
-   "k": "Spend {0} turns on land",
-   "v": "Провести {0} ходов на суше"
-  },
-  {
-   "k": "Turns on land",
-   "v": "Ходов на суше"
-  },
-  {
-   "k": "Spend {0} turns on tundra, ice or mountains",
-   "v": "Провести {0} ходов в тундре, на льду или в горах"
-  },
-  {
-   "k": "Turns in the cold",
-   "v": "Ходов в холоде"
-  },
-  {
-   "k": "Spend {0} turns in desert, barrens or steppe",
-   "v": "Провести {0} ходов в пустыне, пустоши или степи"
-  },
-  {
-   "k": "Turns in dry country",
-   "v": "Ходов в засушье"
-  },
-  {
-   "k": "Spend {0} turns on open plains, steppe or savanna",
-   "v": "Провести {0} ходов на открытой равнине, в степи или саванне"
-  },
-  {
-   "k": "Turns on open plains",
-   "v": "Ходов на равнине"
-  },
-  {
-   "k": "Spend {0} turns in forest or swamp",
-   "v": "Провести {0} ходов в лесу или на болоте"
-  },
-  {
-   "k": "Turns in forest",
-   "v": "Ходов в лесу"
   },
   {
    "k": "Reproduce {0} times",
@@ -31509,22 +31345,6 @@
    "v": "Получить {1}"
   },
   {
-   "k": "Spend {0} turns with {1} nearby, in your territory",
-   "v": "Провести {0} ходов рядом с {1} на своей территории"
-  },
-  {
-   "k": "Turns by {1}",
-   "v": "Ходы рядом с {1}"
-  },
-  {
-   "k": "Spend {0} turns near {1}, in your territory",
-   "v": "Провести {0} ходов рядом с {1} на своей территории"
-  },
-  {
-   "k": "Turns near {1}",
-   "v": "Ходы рядом с {1}"
-  },
-  {
    "k": "Use {1} {0} times",
    "v": "Применить {1} {0} раз"
   },
@@ -33497,16 +33317,16 @@
    "v": "Дикие животные и компьютерные игроки тоже используют особые действия, когда это им выгодно."
   },
   {
-   "k": "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
-   "v": "Функции и поведение не покупаются: вид получает каждое, делая то, для чего оно нужно, — например, жабры за время в воде или броню за пережитые атаки."
+   "k": "Functions and Behaviors aren't bought: a species gains each one by living through the moment it is for, such as gills from getting away in water or armour from living through a bigger animal's attack.",
+   "v": "Функции и Поведение не покупаются: вид получает каждое, переживая момент, для которого оно нужно, — жабры, уйдя от врага в воде, или панцирь, пережив атаку более крупного животного."
   },
   {
    "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
    "v": "Наведите на функцию или поведение, чтобы увидеть его задание и прогресс вашего вида."
   },
   {
-   "k": "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
-   "v": "Задание, которое вид выполнить не может, например время на суше для морского существа, заменяется более лёгким."
+   "k": "A moment a species can't have, such as prey for a grazer, gives way to another, and a place it never reaches is dropped.",
+   "v": "Момент, который вид пережить не может, например добыча для травоядного, заменяется другим, а место, куда он никогда не попадёт, отбрасывается."
   },
   {
    "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
@@ -34035,6 +33855,250 @@
   {
    "k": "Annelids",
    "v": "Кольчатые черви"
+  },
+  {
+   "k": "Live through an attack with under a quarter of its HP left, {0} times",
+   "v": "Пережить атаку, сохранив меньше четверти ОЗ, {0} раз"
+  },
+  {
+   "k": "Close calls",
+   "v": "На волосок от гибели"
+  },
+  {
+   "k": "Throw off poison or infection {0} times",
+   "v": "Оправиться от яда или инфекции {0} раз"
+  },
+  {
+   "k": "Poisonings thrown off",
+   "v": "Отравления пережиты"
+  },
+  {
+   "k": "Find food again after going hungry, {0} times",
+   "v": "Снова найти пищу после голода, {0} раз"
+  },
+  {
+   "k": "Hungry spells ended",
+   "v": "Пережитые голодовки"
+  },
+  {
+   "k": "Rest off a bad wound (under half HP) {0} times",
+   "v": "Отлежаться после тяжёлой раны (меньше половины ОЗ), {0} раз"
+  },
+  {
+   "k": "Wounds rested off",
+   "v": "Отлежанные раны"
+  },
+  {
+   "k": "Climbs",
+   "v": "Восхождения"
+  },
+  {
+   "k": "Reach {0} kinds of ground it has never been on",
+   "v": "Добраться до {0} видов местности, где ещё не бывал"
+  },
+  {
+   "k": "New kinds of ground",
+   "v": "Новые виды местности"
+  },
+  {
+   "k": "{0}, {1}",
+   "v": "{0}, {1}"
+  },
+  {
+   "k": "{0} ({1})",
+   "v": "{0} ({1})"
+  },
+  {
+   "k": "in water",
+   "v": "в воде"
+  },
+  {
+   "k": "in fresh water, a wetland or by a river",
+   "v": "в пресной воде, на болоте или у реки"
+  },
+  {
+   "k": "on land",
+   "v": "на суше"
+  },
+  {
+   "k": "in the cold (tundra, ice, mountains or polar seas)",
+   "v": "в холоде (тундра, лёд, горы или полярные моря)"
+  },
+  {
+   "k": "in desert, barrens or steppe",
+   "v": "в пустыне, на пустошах или в степи"
+  },
+  {
+   "k": "on open plains, steppe or savanna",
+   "v": "на открытых равнинах, в степи или саванне"
+  },
+  {
+   "k": "in forest or swamp",
+   "v": "в лесу или на болоте"
+  },
+  {
+   "k": "on hills or mountains",
+   "v": "на холмах или в горах"
+  },
+  {
+   "k": "in your territory",
+   "v": "на своей территории"
+  },
+  {
+   "k": "outside your territory",
+   "v": "вне своей территории"
+  },
+  {
+   "k": "next to another of your groups",
+   "v": "рядом с другой своей группой"
+  },
+  {
+   "k": "while starving",
+   "v": "во время голода"
+  },
+  {
+   "k": "while under half its HP",
+   "v": "имея меньше половины ОЗ"
+  },
+  {
+   "k": "against a bigger animal",
+   "v": "против более крупного животного"
+  },
+  {
+   "k": "near {1}",
+   "v": "рядом с {1}"
+  },
+  {
+   "k": "Settling a habitat center costs EP instead of the group, which stays",
+   "v": "Основание центра обитания стоит EP вместо группы, и группа остаётся"
+  },
+  {
+   "k": "Moving onto {0} takes no action",
+   "v": "Перемещение на {0} не тратит действий"
+  },
+  {
+   "k": "Resting a turn on {0} heals it to full",
+   "v": "Отдых в течение хода на {0} полностью лечит"
+  },
+  {
+   "k": "Can tame a wild group next to it for EP: it joins you",
+   "v": "Может приручить соседнюю дикую группу за EP: она переходит к вам"
+  },
+  {
+   "k": "+{0} defense for each of your groups of its species next to it",
+   "v": "+{0} к защите за каждую вашу соседнюю группу того же вида"
+  },
+  {
+   "k": "+{0} attack for each of your groups of its species next to it",
+   "v": "+{0} к атаке за каждую вашу соседнюю группу того же вида"
+  },
+  {
+   "k": "Reproduces with no wait, but each group once a turn",
+   "v": "Размножается без ожидания, но каждая группа раз в ход"
+  },
+  {
+   "k": "Reproducing next to another of your groups of its species costs no EP",
+   "v": "Размножение рядом с другой вашей группой того же вида не стоит EP"
+  },
+  {
+   "k": "Evolving this species costs half the EP",
+   "v": "Эволюция этого вида стоит вдвое меньше EP"
+  },
+  {
+   "k": "Three times the attack on animals of its own species",
+   "v": "Тройная атака против животных своего вида"
+  },
+  {
+   "k": "Twice the attack on your own habitat centers and bioworks",
+   "v": "Двойная атака на своих центрах обитания и биопостройках"
+  },
+  {
+   "k": "One more reward for each new species it discovers",
+   "v": "На одну награду больше за каждый открытый новый вид"
+  },
+  {
+   "k": "One more reward for each new kind of ground it discovers",
+   "v": "На одну награду больше за каждый открытый новый вид местности"
+  },
+  {
+   "k": "{0} reproduced, helped by its kin: no EP spent",
+   "v": "{0}: размножение с помощью сородичей, EP не потрачены"
+  },
+  {
+   "k": "{0} founded (−{1} EP), and the group stays: +{2} EP a turn",
+   "v": "{0} основан (−{1} EP), группа остаётся: +{2} EP за ход"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Основать здесь новый центр обитания за {2} EP, дальше {0} клеток от любого другого: группа остаётся. Центр приносит {1} EP за ход, а ваши животные на его клетке лечатся вдвое быстрее. Животное соперника, вошедшее на него, захватывает его."
+  },
+  {
+   "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
+   "v": "Основать здесь новый центр обитания за {2} EP? Группа ({0}) остаётся; центр приносит {1} EP за ход."
+  },
+  {
+   "k": "plains",
+   "v": "равнины"
+  },
+  {
+   "k": "steppe",
+   "v": "степь"
+  },
+  {
+   "k": "savanna",
+   "v": "саванна"
+  },
+  {
+   "k": "Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "Покровительственная окраска: другие игроки его не видят, ИИ и дикие животные не нападают; его атаки — засады. Эхолокация и электрорецепция её раскрывают"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action",
+   "v": "Перемещение на свои центры обитания и соседние с ними клетки не тратит действий"
+  },
+  {
+   "k": "Fungi on or next to its tile are food: it doesn't go hungry there",
+   "v": "Грибы на его клетке или рядом — пища: там он не голодает"
+  },
+  {
+   "k": "+{0} actions on a turn it starts underground or on the seabed",
+   "v": "+{0} действия, если ход начинается под землёй или на дне"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the sky",
+   "v": "+{0} действия, если ход начинается в небе"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the rain",
+   "v": "+{0} действия, если ход начинается под дождём"
+  },
+  {
+   "k": "Reproducing in the rain costs no EP",
+   "v": "Размножение под дождём не стоит EP"
+  },
+  {
+   "k": "Reproducing on a river or waterfall costs no EP",
+   "v": "Размножение на реке или у водопада не стоит EP"
+  },
+  {
+   "k": "Deserts aren't unsuited ground for it",
+   "v": "Пустыни для него не неподходящая местность"
+  },
+  {
+   "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
+   "v": "Тундра, лёд и горы для него не неподходящая местность, и он может подниматься в горы"
+  },
+  {
+   "k": "Can attack animals up to {0} times smaller than itself",
+   "v": "Может нападать на животных до {0} раз меньше себя"
+  },
+  {
+   "k": "{0} reproduced in the rain: no EP spent",
+   "v": "{0}: размножение под дождём, EP не потрачены"
+  },
+  {
+   "k": "{0} reproduced on the river: no EP spent",
+   "v": "{0}: размножение на реке, EP не потрачены"
   }
  ]
 }

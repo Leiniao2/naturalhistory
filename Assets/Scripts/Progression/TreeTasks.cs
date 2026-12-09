@@ -15,10 +15,11 @@ namespace NaturalHistory.Progression
     [Serializable]
     public class TreeTask
     {
-        public string kind;  // TreeTasks.Kinds
+        public string kind;  // the moment: TreeTasks.Kinds
         public int count;    // how many
-        public List<string> what = new(); // item, plants, place, use: which (any one of them)
-        public string or;    // item, plants, place, use: the kind it gives way to if the species can't do it
+        public string at;    // where or how it has to happen (TreeTasks.Contexts); none: anywhere
+        public List<string> what = new(); // at plants or place, item, use: which (any one of them)
+        public string or;    // item, use: the moment it gives way to if the species can't have it
     }
 
     // One player's counts for one of their species (saved)
@@ -29,30 +30,32 @@ namespace NaturalHistory.Progression
         public string species;
         public List<string> kinds = new();
         public List<int> counts = new();
-        public List<int> visited = new(); // tiles its groups have been on, col * 4096 + row
+        public List<string> grounds = new(); // the kinds of ground its groups have been on ("range")
     }
 
-    // The Functions and Behaviors items aren't bought: a species acquires one by doing what its real
-    // counterpart evolved it for. Each item has a task (TreeTask): gills come from time in water,
-    // armour and spines from living through attacks, jaws from attacking, a gizzard from eating,
-    // eggs and care of the young from reproducing, schools and herds from time side by side, nests
-    // from building... Each player's groups count for their species (wild ones count for nobody):
+    // The Functions and Behaviors items aren't bought: a species acquires one by living through the
+    // moments its real counterpart evolved it for. Each item has a task (TreeTask): a moment, how
+    // many times, and often where or how it has to happen. Gills come from getting away in water,
+    // lungs from finding food again in stagnant fresh water, live birth from giving birth in the
+    // cold, siblicide from breeding while starving, armour from living through a bigger animal's
+    // attack, the rumen from finding food again among grasses, pack hunting from howling...
     //
-    //  - as they go: tiles moved (on land, in water, uphill, across the shore, new ones), attacks,
-    //    kills, prey eaten, attacks lived through or escaped, foes poisoned or held, fights with
-    //    equals, hardships, births, bioworks built, centers settled, special actions used
-    //  - each turn, for each group: alive, fed or hungry, resting, next to a friend, at home or
-    //    away, and where (water, fresh water, land, cold, dry, open plains, forest); and the most
-    //    groups the species has had at once
-    //  - with what (TreeTask.what, any one of them): having an item of the other tree (a syrinx
-    //    for learned song, horns for head-butting: the one brings the other on at once); turns with
-    //    plants of some groups (grass for grazing, flowering plants for nectar) or some ground or
-    //    landform (rivers for dams, caves for roosts, volcanoes for incubating) on or next to a
-    //    group's tile, within its player's territory; using some special actions
+    //  - the moments (Kinds), counted as they happen, by each player's groups for their species
+    //    (wild ones count for nobody): attacks, kills, prey eaten, foes poisoned or held; attacks
+    //    lived through, getaways, fights with equals, close calls; poison thrown off, food found
+    //    again after hunger, bad wounds rested off; births, bioworks built, centers settled;
+    //    crossings between water and land, climbs, new kinds of ground; special actions used;
+    //    the most groups at once; another item (the one brings the other on at once)
+    //  - where or how (Contexts), looked at only when the moment happens: in water, in the cold,
+    //    at home, next to a friend, while starving, against a bigger animal, near some plants or
+    //    some place on or next to its tile...
     //
+    // Nothing is looked at turn by turn, and nothing remembers tiles: a species keeps a count for
+    // each moment and moment-with-place its items ask for, and the kinds of ground it has been on.
     // Once an item's task is done, its prerequisites are had and its period has begun, the species
-    // has it, at once, and the items after it follow if theirs are done too. A task a species can't
-    // do (time on land for a sea creature, prey for a grazer) gives way to an easier one (Fallback).
+    // has it, at once, and the items after it follow if theirs are done too. A moment a species
+    // can't have (prey for a grazer, land for a sea creature) gives way to another (Kind.fallback);
+    // a place or plants it never meets are dropped, for more of the moment anywhere.
     // A new species, evolved or not, starts counting from nothing; the items it inherits stay.
     // The species' items that make evolving cheaper (TraitEffects.evolveDiscount) shorten tasks too.
     public class TreeTasks : MonoBehaviour
@@ -62,8 +65,8 @@ namespace NaturalHistory.Progression
         // An item the human player's species has just acquired by its task: a card tells of it (UI/DiscoveryPanel)
         public static event Action<SpeciesDefinition, TreeNodeDefinition, bool> Acquired;
 
-        // What each kind is: a goal ("Move {0} tiles"), a label for the count ("Tiles moved"), the
-        // kind it gives way to, and whether a species can do it at all
+        // What each moment is: a goal ("Attack {0} times"), a label for the count ("Attacks"), the
+        // moment it gives way to, and whether a species can have it at all
         private readonly struct Kind
         {
             public readonly string goal, label, fallback;
@@ -74,55 +77,85 @@ namespace NaturalHistory.Progression
 
         private static readonly Dictionary<string, Kind> Kinds = new()
         {
-            ["move"]       = new("Move {0} tiles",                                   "Tiles moved",            "defend",    Moves),
-            ["move_land"]  = new("Move {0} tiles on land",                           "Tiles moved on land",    "move",      d => Moves(d) && OnLand(d)),
-            ["move_water"] = new("Move {0} tiles in water",                          "Tiles moved in water",   "move",      d => Moves(d) && InWater(d)),
-            ["move_rough"] = new("Climb onto a hill or mountain {0} times",          "Hill and mountain tiles", "move_land", d => Moves(d) && Lives(d, "Hill", "Mountain")),
-            ["shore"]      = new("Cross between water and land {0} times",           "Shore crossings",        "move",      d => Moves(d) && OnLand(d) && InWater(d)),
-            ["explore"]    = new("Go to {0} different tiles",                        "Tiles visited",          "defend",    Moves),
             ["attack"]     = new("Attack {0} times",                                 "Attacks"),
             ["kill"]       = new("Wipe out {0} groups",                              "Groups wiped out",       "attack"),
-            ["eat"]        = new("Eat {0} prey",                                     "Prey eaten",             "hunger",    Hunts),
+            ["eat"]        = new("Eat {0} prey",                                     "Prey eaten",             "famine",    Hunts),
+            ["subdue"]     = new("Poison, stun or hold a foe {0} times",             "Foes subdued",           "attack"),
             ["defend"]     = new("Live through {0} attacks",                         "Attacks lived through"),
             ["escape"]     = new("Get away from an attacker {0} times",              "Escapes",                "defend",    Moves),
-            ["subdue"]     = new("Poison, stun or hold a foe {0} times",             "Foes subdued",           "attack"),
             ["rival"]      = new("Fight an animal its own size {0} times",           "Fights with equals"),
-            ["hurt"]       = new("Lose HP and live, {0} times (wounds, poison, hunger)", "Hardships lived through"),
-            ["poison"]     = new("Live through {0} turns of poison or infection",    "Turns poisoned",         "hurt"),
-            ["live"]       = new("Live {0} turns (each group counts)",               "Turns lived"),
-            ["fed"]        = new("Find food for {0} turns (each group counts)",      "Turns fed"),
-            ["hunger"]     = new("Go hungry and live, {0} turns",                    "Hungry turns",           "hurt"),
-            ["rest"]       = new("Rest {0} turns",                                   "Turns rested"),
-            ["together"]   = new("Spend {0} turns next to another of your groups",   "Turns side by side"),
-            ["home"]       = new("Spend {0} turns in your territory",                "Turns at home"),
-            ["away"]       = new("Spend {0} turns outside your territory",           "Turns away",             "defend",    Moves),
-            ["water"]      = new("Spend {0} turns in water",                         "Turns in water",         "hurt",      InWater),
-            ["fresh"]      = new("Spend {0} turns in fresh water, a wetland or a river", "Turns in fresh water", "water", d => Lives(d, "FreshWater", "Wetland")),
-            ["land"]       = new("Spend {0} turns on land",                          "Turns on land",          "hurt",      OnLand),
-            ["cold"]       = new("Spend {0} turns on tundra, ice or mountains",      "Turns in the cold",      "hurt",      d => Lives(d, "Tundra", "IceSheet", "Mountain")),
-            ["dry"]        = new("Spend {0} turns in desert, barrens or steppe",     "Turns in dry country",   "hurt",      d => Lives(d, "Desert", "Barren", "Steppe")),
-            ["plains"]     = new("Spend {0} turns on open plains, steppe or savanna", "Turns on open plains",  "land",      d => Lives(d, "Plain", "Steppe", "Savanna", "FernPrairie")),
-            ["forest"]     = new("Spend {0} turns in forest or swamp",               "Turns in forest",        "land",      d => Lives(d, "Plain", "Hill", "Rainforest", "CoalSwamp", "Wetland")),
+            ["close_call"] = new("Live through an attack with under a quarter of its HP left, {0} times", "Close calls", "defend"),
+            ["cure"]       = new("Throw off poison or infection {0} times",          "Poisonings thrown off"),
+            ["famine"]     = new("Find food again after going hungry, {0} times",    "Hungry spells ended"),
+            ["heal"]       = new("Rest off a bad wound (under half HP) {0} times",   "Wounds rested off"),
             ["reproduce"]  = new("Reproduce {0} times",                              "Births"),
             ["groups"]     = new("Have {0} groups of it at once",                    "Most groups at once"),
-            ["build"]      = new("Build {0} bioworks",                               "Bioworks built",         "home",      d => Bioworks.For(d) != null),
-            ["found"]      = new("Settle {0} habitat centers",                       "Centers settled",        "home"),
+            ["build"]      = new("Build {0} bioworks",                               "Bioworks built",         "reproduce", d => Bioworks.For(d) != null),
+            ["found"]      = new("Settle {0} habitat centers",                       "Centers settled",        "reproduce"),
             ["action"]     = new("Use its special actions {0} times",                "Special actions used",   "attack",    HasActions),
+            ["cross"]      = new("Cross between water and land {0} times",           "Shore crossings",        "range",     d => Moves(d) && OnLand(d) && InWater(d)),
+            ["climb"]      = new("Climb onto a hill or mountain {0} times",          "Climbs",                 "range",     d => Moves(d) && Lives(d, "Hill", "Mountain")),
+            ["range"]      = new("Reach {0} kinds of ground it has never been on",   "New kinds of ground",    "defend",    Moves),
             // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
             ["item"]       = new("Acquire {1}",                                      "{1}"),
-            ["plants"]     = new("Spend {0} turns with {1} nearby, in your territory", "Turns by {1}"),
-            ["place"]      = new("Spend {0} turns near {1}, in your territory",      "Turns near {1}"),
             ["use"]        = new("Use {1} {0} times",                                "Uses of {1}"),
         };
 
-        // Whether `def` can do a task with `what` at all (else it gives way to TreeTask.or): acquire
-        // the item; meet the plants, which live in its time; reach the place, on land or in water
-        // as it lives; have one of the actions
+        // Where or how a moment has to happen: what the goal adds ({1}: the plants or places), whether
+        // a species ever gets there, and whether it holds for group g on `cell` (foe: the other side
+        // of a fight)
+        private readonly struct Context
+        {
+            public readonly string phrase;
+            public readonly Func<SpeciesDefinition, TreeTask, bool> possible;
+            public readonly Func<ColonyGroup, HexCell, ColonyGroup, TreeTask, bool> holds;
+            public Context(string phrase, Func<SpeciesDefinition, TreeTask, bool> possible, Func<ColonyGroup, HexCell, ColonyGroup, TreeTask, bool> holds)
+            { this.phrase = phrase; this.possible = possible; this.holds = holds; }
+        }
+
+        private static readonly Dictionary<string, Context> Contexts = new()
+        {
+            ["water"]   = new("in water",                                   (d, _) => InWater(d),       (g, c, _, _) => c.IsWater),
+            ["fresh"]   = new("in fresh water, a wetland or by a river",    (d, _) => Lives(d, "FreshWater", "Wetland"),
+                              (g, c, _, _) => KindOf(c) is TerrainKind.FreshWater or TerrainKind.Wetland || c.HasRiver || c.Floodplain),
+            ["land"]    = new("on land",                                    (d, _) => OnLand(d),        (g, c, _, _) => !c.IsWater),
+            ["cold"]    = new("in the cold (tundra, ice, mountains or polar seas)", (d, _) => InWater(d) || Lives(d, "Tundra", "IceSheet", "Mountain"),
+                              (g, c, _, _) => KindOf(c) is TerrainKind.Tundra or TerrainKind.IceSheet or TerrainKind.Mountain || c.IsMountain
+                                             || (c.IsWater && c.HasInputs && c.Inputs.lat > 0.6f)),
+            ["dry"]     = new("in desert, barrens or steppe",               (d, _) => Lives(d, "Desert", "Barren", "Steppe"),
+                              (g, c, _, _) => KindOf(c) is TerrainKind.Desert or TerrainKind.Barren or TerrainKind.Steppe),
+            ["plains"]  = new("on open plains, steppe or savanna",          (d, _) => Lives(d, "Plain", "Steppe", "Savanna", "FernPrairie"),
+                              (g, c, _, _) => KindOf(c) is TerrainKind.Plain or TerrainKind.Steppe or TerrainKind.Savanna or TerrainKind.FernPrairie && !c.IsForest),
+            ["forest"]  = new("in forest or swamp",                         (d, _) => Lives(d, "Plain", "Hill", "Rainforest", "CoalSwamp", "Wetland"),
+                              (g, c, _, _) => c.IsForest || KindOf(c) is TerrainKind.Rainforest or TerrainKind.CoalSwamp),
+            ["rough"]   = new("on hills or mountains",                      (d, _) => Lives(d, "Hill", "Mountain"),
+                              (g, c, _, _) => KindOf(c) is TerrainKind.Hill or TerrainKind.Mountain || c.IsMountain),
+            ["home"]    = new("in your territory",                          (d, _) => true,             (g, c, _, _) => Home(g, c)),
+            ["away"]    = new("outside your territory",                     (d, _) => Moves(d),         (g, c, _, _) => !Home(g, c)),
+            ["crowd"]   = new("next to another of your groups",             (d, _) => true,             (g, c, _, _) => Combat.FriendNear(g, c, null)),
+            ["hungry"]  = new("while starving",                             (d, _) => true,             (g, c, _, _) => Diets.Starving(g)),
+            ["wounded"] = new("while under half its HP",                    (d, _) => true,             (g, c, _, _) => g.Hp < 0.5f * g.MaxHp),
+            ["bigger"]  = new("against a bigger animal",                    (d, _) => true,             (g, c, foe, _) => foe != null && Combat.SizeRatio(g, foe) < 0.8f),
+            ["plants"]  = new("near {1}",                                   (d, t) => PlantCatalog.All.Any(p => What(t).Contains(p.group) && Overlaps(d, p)),
+                              (g, c, _, t) => Near(c).Any(n => n.Plants.Concat(n.UnderPlants).Any(p => p != null && What(t).Contains(p.group)))),
+            ["place"]   = new("near {1}",                                   (d, t) => t.what.Any(w => WaterPlaces.Contains(w) ? InWater(d) : OnLand(d)),
+                              (g, c, _, t) => Near(c).Any(n => t.what.Any(w => PlaceIs(n, w)))),
+        };
+
+        private static TerrainKind KindOf(HexCell c) => c.Terrain != null ? c.Terrain.kind : TerrainKind.Plain;
+        private static bool Home(ColonyGroup g, HexCell c) => TerritoryManager.Instance != null && TerritoryManager.Instance.OwnerOf(c) == g.Owner;
+
+        private static IEnumerable<HexCell> Near(HexCell c)
+        {
+            yield return c;
+            if (HexGrid.Instance == null) yield break;
+            foreach (var n in HexGrid.Instance.GetNeighbors(c)) if (n != null) yield return n;
+        }
+
+        // Whether `def` can have an item or use moment at all (else it gives way to TreeTask.or)
         private static bool PossibleWith(string kind, SpeciesDefinition d, List<string> what) => kind switch
         {
             "item"   => what.Any(id => ItemNode(id) is var (node, isFunction) && node != null && EvolutionData.CanAcquire(d, node, isFunction)),
-            "plants" => PlantCatalog.All.Any(p => what.Contains(p.group) && Overlaps(d, p)),
-            "place"  => what.Any(w => WaterPlaces.Contains(w) ? InWater(d) : OnLand(d)),
             "use"    => AnimalActions.All.Any(a => what.Contains(a.id) && (a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
                                      || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(ab => ab.id == a.ability)))),
             _        => true,
@@ -146,7 +179,6 @@ namespace NaturalHistory.Progression
             var f = progression.Morphology.Get(id);
             return f != null ? (f, true) : (progression.Ethology.Get(id), false);
         }
-
         // Broad kinds of plants: a task that lists two or more groups of one counts the whole kind
         // and names it as one (What, Names), so the gizzard's is "early land plants or algae", not
         // fourteen groups. Groups in none (flowering plants, grass, palms, fungi) stay as listed.
@@ -168,7 +200,7 @@ namespace NaturalHistory.Progression
         private static List<string> What(TreeTask t)
         {
             if (t?.what == null) return new List<string>();
-            if (t.kind != "plants") return t.what;
+            if (t.at != "plants") return t.what;
             if (widened.TryGetValue(t, out var w)) return w;
             w = new List<string>(t.what);
             foreach (var (_, groups) in PlantKinds)
@@ -180,6 +212,7 @@ namespace NaturalHistory.Progression
         // kind of plants it counts whole by its name
         private static string Names(string kind, List<string> what)
         {
+            if (what == null || what.Count == 0) return "";
             if (kind == "plants")
             {
                 var kinds = PlantKinds.Where(k => k.groups.All(what.Contains)).ToList();
@@ -203,11 +236,14 @@ namespace NaturalHistory.Progression
             ["Volcano"] = "volcanoes", ["Geothermal"] = "hot springs", ["Vents"] = "hydrothermal vents",
             ["DeepSeabed"] = "the deep seabed", ["Reef"] = "reefs", ["Wetland"] = "wetlands", ["CoalSwamp"] = "coal swamps",
             ["FreshWater"] = "lakes", ["Oasis"] = "oases", ["BroadleafForest"] = "forests", ["ConiferForest"] = "forests", ["Jungle"] = "forests",
+            ["Plain"] = "plains", ["Steppe"] = "steppe", ["Savanna"] = "savanna",
         };
 
         // Whether `name` is on `cell`: its ground (the period's or its climate biome), feature or landform,
         // what lies beneath, a river, the coast
-        private static bool PlaceIs(HexCell cell, string name)
+        public static string PlaceName(string name) => Loc.T(PlaceNames.TryGetValue(name, out var n) ? n : name);
+
+        public static bool PlaceIs(HexCell cell, string name)
         {
             if (cell?.Terrain == null) return false;
             switch (name)
@@ -221,20 +257,24 @@ namespace NaturalHistory.Progression
                 || cell.Under.ToString() == name || cell.UnderFeature.ToString() == name || (name == "Mountain" && cell.IsMountain);
         }
 
-        // The tasks with what to look for each turn (plants, place), from both trees
-        private static List<TreeTask> watched;
-        private static IEnumerable<TreeTask> Watched()
+        // The tasks of both trees that ask for a moment somewhere or some way, by moment: what to look at
+        // when that moment happens
+        private static Dictionary<string, List<TreeTask>> placed;
+        private static List<TreeTask> Placed(string kind)
         {
             var progression = ProgressionManager.Instance;
-            if (watched == null && progression != null)
-                watched = progression.Morphology.Nodes.Concat(progression.Ethology.Nodes).Select(n => n.task)
-                    .Where(t => t != null && t.kind is "plants" or "place" && t.what.Count > 0)
-                    .GroupBy(Key).Select(g => g.First()).ToList();
-            return watched ?? Enumerable.Empty<TreeTask>();
+            if (placed == null && progression != null)
+                placed = progression.Morphology.Nodes.Concat(progression.Ethology.Nodes).Select(n => n.task)
+                    .Where(t => t != null && !string.IsNullOrEmpty(t.at) && Contexts.ContainsKey(t.at))
+                    .GroupBy(Key).Select(g => g.First())
+                    .GroupBy(t => t.kind).ToDictionary(g => g.Key, g => g.ToList());
+            return placed != null && placed.TryGetValue(kind, out var list) ? list : null;
         }
 
-        // What a task's count is kept under: "plants:Grass|Sedge"; a use, under each action's own
-        private static string Key(TreeTask t) => t.kind + ":" + string.Join("|", t.what);
+        // What a task's count is kept under: "escape", "escape@water", "famine@plants:Grass|Sedge"
+        private static string Key(TreeTask t) => Key(t.kind, t.at, t.what);
+        private static string Key(string kind, string at, List<string> what) =>
+            string.IsNullOrEmpty(at) ? kind : kind + "@" + at + (what != null && what.Count > 0 && at is "plants" or "place" ? ":" + string.Join("|", what) : "");
 
         private static bool Moves(SpeciesDefinition d) => SpeciesColonies.CanTravel(d);
         private static bool Lives(SpeciesDefinition d, params string[] kinds) => d.habitats != null && kinds.Any(d.habitats.Contains);
@@ -246,7 +286,7 @@ namespace NaturalHistory.Progression
                                     || (!string.IsNullOrEmpty(a.ability) && Abilities.Of(d).Any(ab => ab.id == a.ability)));
 
         private readonly Dictionary<(int player, string species), Dictionary<string, int>> counts = new();
-        private readonly Dictionary<(int player, string species), HashSet<int>> visited = new();
+        private readonly Dictionary<(int player, string species), HashSet<string>> grounds = new();
         private readonly HashSet<(int player, string species)> dirty = new();
         private readonly Dictionary<ColonyGroup, int> escapedFrom = new(); // the attack (its turn) a group last got away from
         private int countedTurn = -1, mapSeed;
@@ -290,7 +330,7 @@ namespace NaturalHistory.Progression
         private void Clear()
         {
             counts.Clear();
-            visited.Clear();
+            grounds.Clear();
             dirty.Clear();
             escapedFrom.Clear();
             countedTurn = -1;
@@ -305,11 +345,18 @@ namespace NaturalHistory.Progression
 
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
 
-        // `n` more of `kind` for g's player's species (nothing for wild groups)
-        public static void Count(ColonyGroup g, string kind, int n = 1)
+        // A moment for g's player's species (nothing for wild groups): `kind` happened to g, on `at`
+        // (its own tile if none), against `foe` if it was a fight; counted anywhere, and under each
+        // place or way an item asks it for that holds right now
+        public static void Count(ColonyGroup g, string kind, ColonyGroup foe = null, HexCell at = null)
         {
-            if (Instance == null || g == null || g.Owner == null || g.Definition == null || n <= 0) return;
-            Instance.Add((g.Owner.Index, g.Definition.id), kind, n);
+            if (Instance == null || g == null || g.Owner == null || g.Definition == null) return;
+            var key = (g.Owner.Index, g.Definition.id);
+            Instance.Add(key, kind, 1);
+            var cell = at ?? g.Cell;
+            if (cell == null || Placed(kind) is not List<TreeTask> tasks) return;
+            foreach (var t in tasks)
+                if (Contexts[t.at].holds(g, cell, foe, t)) Instance.Add(key, Key(t), 1);
         }
 
         private void Add((int, string) key, string kind, int n)
@@ -327,76 +374,55 @@ namespace NaturalHistory.Progression
             dirty.Add(key);
         }
 
-        // A group walked `path` from `from` (ColonyGroup.MoveAlong)
+        private static bool Rough(HexCell c) => c != null && !c.IsWater && (c.IsMountain || KindOf(c) is TerrainKind.Hill or TerrainKind.Mountain);
+
+        // A group walked `path` from `from` (ColonyGroup.MoveAlong): crossings between water and land,
+        // climbs from low ground onto a hill or mountain, kinds of ground its species never was on
         public static void Moved(ColonyGroup g, HexCell from, IReadOnlyList<HexCell> path)
         {
             if (Instance == null || g == null || g.Owner == null || g.Definition == null || path == null) return;
             var key = (g.Owner.Index, g.Definition.id);
-            if (!Instance.visited.TryGetValue(key, out var seen)) Instance.visited[key] = seen = new HashSet<int>();
-            if (from != null) seen.Add(Tile(from));
+            if (!Instance.grounds.TryGetValue(key, out var seen)) Instance.grounds[key] = seen = new HashSet<string>();
+            if (from != null) NewGround(seen, from);
             var prev = from;
             foreach (var next in path)
             {
-                if (next == null) continue;
-                Instance.Add(key, "move", 1);
-                Instance.Add(key, next.IsWater ? "move_water" : "move_land", 1);
-                if (!next.IsWater && (next.IsMountain || next.Terrain.kind is TerrainKind.Hill or TerrainKind.Mountain)) Instance.Add(key, "move_rough", 1);
-                if (prev != null && prev.IsWater != next.IsWater) Instance.Add(key, "shore", 1);
-                if (seen.Add(Tile(next))) Instance.Add(key, "explore", 1);
+                if (next == null || next.Terrain == null) continue;
+                if (prev != null && prev.IsWater != next.IsWater) Count(g, "cross", null, next);
+                if (prev != null && !Rough(prev) && Rough(next)) Count(g, "climb", null, next);
+                if (NewGround(seen, next)) Count(g, "range", null, next);
                 prev = next;
             }
             // moving off after being attacked this turn or the last: it got away
             if (g.LastAttackedTurn >= Turn - 1 && (!Instance.escapedFrom.TryGetValue(g, out int t) || t != g.LastAttackedTurn))
             {
                 Instance.escapedFrom[g] = g.LastAttackedTurn;
-                Instance.Add(key, "escape", 1);
+                Count(g, "escape", g.LastAttacker);
             }
         }
 
-        private static int Tile(HexCell c)
+        // A kind of ground: the cell's terrain, and its forest, reef, oasis or landform if it has one
+        private static bool NewGround(HashSet<string> seen, HexCell c)
         {
-            var (col, row) = c.Coordinates.ToOffsetCoordinates();
-            return col * 4096 + row;
+            if (c?.Terrain == null) return false;
+            bool added = seen.Add(c.Terrain.kind.ToString());
+            if (c.Feature != TerrainFeature.None) added |= seen.Add(c.Feature.ToString());
+            return added;
         }
 
-        // Each turn, for each of the players' groups: where it is and how it is doing
+        // Each turn: the most groups each species has had at once (the one count kept by turn)
         private void OnTurnBegin(int turn)
         {
             if (turn <= countedTurn) return;
             countedTurn = turn;
             var colonies = SpeciesColonies.Instance;
             if (colonies == null) return;
-            var territory = TerritoryManager.Instance;
             var groups = new Dictionary<(int, string), int>();
             foreach (var g in colonies.Groups)
             {
-                if (g == null || g.Owner == null || g.Definition == null || g.Cell == null) continue;
+                if (g == null || g.Owner == null || g.Definition == null) continue;
                 var key = (g.Owner.Index, g.Definition.id);
-                var cell = g.Cell;
-                var kind = cell.Terrain != null ? cell.Terrain.kind : TerrainKind.Plain;
                 groups[key] = (groups.TryGetValue(key, out int n) ? n : 0) + 1;
-                Add(key, "live", 1);
-                if (Diets.Starving(g)) Add(key, "hunger", 1); else Add(key, "fed", 1);
-                if (cell.IsWater) Add(key, "water", 1); else Add(key, "land", 1);
-                if (kind is TerrainKind.FreshWater or TerrainKind.Wetland || cell.HasRiver || cell.Floodplain) Add(key, "fresh", 1);
-                if (kind is TerrainKind.Tundra or TerrainKind.IceSheet or TerrainKind.Mountain || cell.IsMountain) Add(key, "cold", 1);
-                if (kind is TerrainKind.Desert or TerrainKind.Barren or TerrainKind.Steppe) Add(key, "dry", 1);
-                if (kind is TerrainKind.Plain or TerrainKind.Steppe or TerrainKind.Savanna or TerrainKind.FernPrairie && !cell.IsForest) Add(key, "plains", 1);
-                if (cell.IsForest || kind is TerrainKind.Rainforest or TerrainKind.CoalSwamp) Add(key, "forest", 1);
-                bool home = territory != null && territory.OwnerOf(cell) == g.Owner;
-                Add(key, home ? "home" : "away", 1);
-                if (Combat.FriendNear(g, cell, null)) Add(key, "together", 1);
-                // plants or places on or next to its tile, within its player's territory
-                var near = new List<HexCell> { cell };
-                if (HexGrid.Instance != null) near.AddRange(HexGrid.Instance.GetNeighbors(cell).Where(c => c != null));
-                if (territory != null) near = near.Where(c => territory.OwnerOf(c) == g.Owner).ToList();
-                foreach (var t in Watched())
-                {
-                    bool found = t.kind == "plants"
-                        ? near.Any(c => c.Plants.Concat(c.UnderPlants).Any(p => p != null && What(t).Contains(p.group)))
-                        : near.Any(c => t.what.Any(w => PlaceIs(c, w)));
-                    if (found) Add(key, Key(t), 1);
-                }
             }
             foreach (var (key, n) in groups) Peak(key, "groups", n);
             Flush();
@@ -406,25 +432,41 @@ namespace NaturalHistory.Progression
 
         public static bool Known(string kind) => kind != null && Kinds.ContainsKey(kind);
 
-        // The task `def` has for `node`: its own, or what it gives way to if the species can't do it;
+        // The task `def` has for `node`: its moment and where, or what it gives way to if the species
+        // can't have it (a place it never reaches is dropped, for more of the moment anywhere);
         // null for the free root items
         public static (string kind, int need) TaskOf(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
-            if (node?.task == null || !Known(node.task.kind)) return (null, 0);
-            var kind = node.task.kind;
-            if (node.task.what != null && node.task.what.Count > 0)
+            var (kind, _, need) = Resolve(node, def, player);
+            return (kind, need);
+        }
+
+        private static (string kind, string at, int need) Resolve(TreeNodeDefinition node, SpeciesDefinition def, int player)
+        {
+            var task = node?.task;
+            if (task == null || !Known(task.kind)) return (null, null, 0);
+            var kind = task.kind;
+            string at = Contexts.ContainsKey(task.at ?? "") ? task.at : null;
+            int count = task.count;
+            if (kind is "item" or "use")
             {
-                if (def == null || PossibleWith(kind, def, What(node.task)))
-                    return (kind, kind == "item" ? 1 : Discounted(node.task.count, def, player));
-                kind = Known(node.task.or) ? node.task.or : "defend";
+                if (def == null || PossibleWith(kind, def, task.what))
+                    return (kind, null, kind == "item" ? 1 : Discounted(count, def, player));
+                kind = Known(task.or) && task.or is not ("item" or "use") ? task.or : "defend";
             }
             for (int i = 0; i < 6 && def != null; i++)
             {
                 var k = Kinds[kind];
                 if (k.possible == null || k.possible(def) || k.fallback == null) break;
                 kind = k.fallback;
+                at = null;
             }
-            return (kind, Discounted(node.task.count, def, player));
+            if (at != null && def != null && !Contexts[at].possible(def, task))
+            {
+                at = null;
+                count = Mathf.CeilToInt(count / 0.6f); // anywhere: more of it (tasks.py AT_FACTOR)
+            }
+            return (kind, at, Discounted(count, def, player));
         }
 
         private static int Discounted(int count, SpeciesDefinition def, int player)
@@ -433,11 +475,10 @@ namespace NaturalHistory.Progression
             return Mathf.Max(1, Mathf.CeilToInt(count * (1f - discount)));
         }
 
-        // How far `def` has come with `node`'s task, as TaskOf gives it
-        private static int Progress(TreeNodeDefinition node, SpeciesDefinition def, int player, string kind)
+        // How far `def` has come with `node`'s task, as Resolve gives it
+        private static int Progress(TreeNodeDefinition node, SpeciesDefinition def, int player, string kind, string at)
         {
             var what = node.task.what;
-            if (what == null || what.Count == 0 || kind != node.task.kind) return Have(player, def?.id, kind);
             switch (kind)
             {
                 case "item":
@@ -446,7 +487,7 @@ namespace NaturalHistory.Progression
                 case "use":
                     return what.Sum(id => Have(player, def?.id, "use:" + id));
                 default:
-                    return Have(player, def?.id, Key(node.task));
+                    return Have(player, def?.id, Key(kind, at, what));
             }
         }
 
@@ -455,24 +496,32 @@ namespace NaturalHistory.Progression
 
         public static bool Done(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
-            var (kind, need) = TaskOf(node, def, player);
-            return kind == null || Progress(node, def, player, kind) >= need;
+            var (kind, at, need) = Resolve(node, def, player);
+            return kind == null || Progress(node, def, player, kind, at) >= need;
         }
 
-        // "Move 12 tiles (5/12)"
+        // Where or how, as the goal says it: "in water", "near grass or sedges"
+        private static string Where(TreeNodeDefinition node, string at) =>
+            at == null ? null : Loc.F(Contexts[at].phrase, 0, Names(at, What(node.task)));
+
+        // "Get away from an attacker 3 times, in water (1/3)"
         public static string Goal(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
-            var (kind, need) = TaskOf(node, def, player);
+            var (kind, at, need) = Resolve(node, def, player);
             if (kind == null) return "";
-            return Loc.F(Kinds[kind].goal, need, Names(kind, What(node.task))) + $" ({Mathf.Min(need, Progress(node, def, player, kind))}/{need})";
+            var goal = Loc.F(Kinds[kind].goal, need, Names(kind, What(node.task)));
+            if (at != null) goal = Loc.F("{0}, {1}", goal, Where(node, at));
+            return goal + $" ({Mathf.Min(need, Progress(node, def, player, kind, at))}/{need})";
         }
 
-        // "Tiles moved 5/12"
+        // "Escapes (in water) 1/3"
         public static string Short(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
-            var (kind, need) = TaskOf(node, def, player);
+            var (kind, at, need) = Resolve(node, def, player);
             if (kind == null) return "";
-            return $"{Loc.F(Kinds[kind].label, need, Names(kind, What(node.task)))} {Mathf.Min(need, Progress(node, def, player, kind))}/{need}";
+            var label = Loc.F(Kinds[kind].label, need, Names(kind, What(node.task)));
+            if (at != null) label = Loc.F("{0} ({1})", label, Where(node, at));
+            return $"{label} {Mathf.Min(need, Progress(node, def, player, kind, at))}/{need}";
         }
 
         // ---------- Acquiring ----------
@@ -526,16 +575,17 @@ namespace NaturalHistory.Progression
 
         // ---------- Saving ----------
 
-        public List<TreeTaskSave> Capture() => counts.Keys.Union(visited.Keys).Select(key =>
+        public List<TreeTaskSave> Capture() => counts.Keys.Union(grounds.Keys).Select(key =>
         {
             var save = new TreeTaskSave { player = key.player, species = key.species };
             if (counts.TryGetValue(key, out var c))
                 foreach (var (kind, n) in c) { save.kinds.Add(kind); save.counts.Add(n); }
-            if (visited.TryGetValue(key, out var v)) save.visited.AddRange(v);
+            if (grounds.TryGetValue(key, out var v)) save.grounds.AddRange(v);
             return save;
         }).ToList();
 
-        // saved: null in older saves (nothing counted yet)
+        // saved: null in older saves (nothing counted yet); the old turn-by-turn counts ("water",
+        // "plants:Grass|Sedge"...) are left behind
         public void Restore(List<TreeTaskSave> saved, int turn)
         {
             Clear();
@@ -546,8 +596,9 @@ namespace NaturalHistory.Progression
                 if (string.IsNullOrEmpty(s.species)) continue;
                 var key = (s.player, s.species);
                 var c = counts[key] = new Dictionary<string, int>();
-                for (int i = 0; i < s.kinds.Count && i < s.counts.Count; i++) c[s.kinds[i]] = s.counts[i];
-                if (s.visited.Count > 0) visited[key] = new HashSet<int>(s.visited);
+                for (int i = 0; i < s.kinds.Count && i < s.counts.Count; i++)
+                    if (Known(s.kinds[i]?.Split('@', ':')[0])) c[s.kinds[i]] = s.counts[i];
+                if (s.grounds != null && s.grounds.Count > 0) grounds[key] = new HashSet<string>(s.grounds);
             }
         }
     }

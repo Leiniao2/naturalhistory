@@ -79,8 +79,10 @@ namespace NaturalHistory.World
         public static bool IsExplored(HexCell cell) => !Active || Instance.Get(Instance.explored, cell);
 
         // Whether a group is shown to the human player: their own always, others only in sight
+        // (another player's group in protective colouring only with an echolocating or electroreceptive
+        // group of yours near it: Combat.Cloaked; the territory still shows)
         public static bool Reveals(ColonyGroup g) =>
-            g == null || (g.Owner != null && g.Owner.IsHuman) || IsVisible(g.Cell);
+            g == null || (g.Owner != null && g.Owner.IsHuman) || (IsVisible(g.Cell) && (!Combat.Cloaked(g) || Combat.HumanSensesNear(g.Cell)));
 
         private bool Get(bool[,] map, HexCell cell)
         {

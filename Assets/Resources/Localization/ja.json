@@ -29141,36 +29141,8 @@
    "v": "あなたの生息地の中心のどれかに現れます。そこでは飢えず、合わない地形の害も受けません。ただし水生の動物は水の上、陸生の動物は陸の上が必要です。"
   },
   {
-   "k": "Move {0} tiles",
-   "v": "{0}マス移動する"
-  },
-  {
-   "k": "Tiles moved",
-   "v": "移動マス数"
-  },
-  {
-   "k": "Move {0} tiles on land",
-   "v": "陸上で{0}マス移動する"
-  },
-  {
-   "k": "Tiles moved on land",
-   "v": "陸上移動マス数"
-  },
-  {
-   "k": "Move {0} tiles in water",
-   "v": "水中で{0}マス移動する"
-  },
-  {
-   "k": "Tiles moved in water",
-   "v": "水中移動マス数"
-  },
-  {
    "k": "Climb onto a hill or mountain {0} times",
    "v": "丘や山に{0}回登る"
-  },
-  {
-   "k": "Hill and mountain tiles",
-   "v": "丘・山マス数"
   },
   {
    "k": "Cross between water and land {0} times",
@@ -29179,14 +29151,6 @@
   {
    "k": "Shore crossings",
    "v": "水陸の行き来"
-  },
-  {
-   "k": "Go to {0} different tiles",
-   "v": "{0}か所の異なるマスに行く"
-  },
-  {
-   "k": "Tiles visited",
-   "v": "訪れたマス数"
   },
   {
    "k": "Attack {0} times",
@@ -29243,134 +29207,6 @@
   {
    "k": "Fights with equals",
    "v": "同格との戦い"
-  },
-  {
-   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
-   "v": "HPを失っても生き延びる（{0}回、傷・毒・飢え）"
-  },
-  {
-   "k": "Hardships lived through",
-   "v": "乗り越えた苦難"
-  },
-  {
-   "k": "Live through {0} turns of poison or infection",
-   "v": "毒や感染状態で{0}ターン生き延びる"
-  },
-  {
-   "k": "Turns poisoned",
-   "v": "毒状態のターン"
-  },
-  {
-   "k": "Live {0} turns (each group counts)",
-   "v": "{0}ターン生きる（群れごとに数える）"
-  },
-  {
-   "k": "Turns lived",
-   "v": "生存ターン"
-  },
-  {
-   "k": "Find food for {0} turns (each group counts)",
-   "v": "{0}ターン食べ物を見つける（群れごとに数える）"
-  },
-  {
-   "k": "Turns fed",
-   "v": "食事ターン"
-  },
-  {
-   "k": "Go hungry and live, {0} turns",
-   "v": "飢えながら{0}ターン生き延びる"
-  },
-  {
-   "k": "Hungry turns",
-   "v": "飢えたターン"
-  },
-  {
-   "k": "Rest {0} turns",
-   "v": "{0}ターン休む"
-  },
-  {
-   "k": "Turns rested",
-   "v": "休息ターン"
-  },
-  {
-   "k": "Spend {0} turns next to another of your groups",
-   "v": "自分の別の群れの隣で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns side by side",
-   "v": "隣り合ったターン"
-  },
-  {
-   "k": "Spend {0} turns in your territory",
-   "v": "自分の縄張りで{0}ターン過ごす"
-  },
-  {
-   "k": "Turns at home",
-   "v": "縄張り内のターン"
-  },
-  {
-   "k": "Spend {0} turns outside your territory",
-   "v": "縄張りの外で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns away",
-   "v": "縄張り外のターン"
-  },
-  {
-   "k": "Spend {0} turns in water",
-   "v": "水中で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns in water",
-   "v": "水中のターン"
-  },
-  {
-   "k": "Spend {0} turns in fresh water, a wetland or a river",
-   "v": "淡水・湿地・川で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns in fresh water",
-   "v": "淡水のターン"
-  },
-  {
-   "k": "Spend {0} turns on land",
-   "v": "陸上で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns on land",
-   "v": "陸上のターン"
-  },
-  {
-   "k": "Spend {0} turns on tundra, ice or mountains",
-   "v": "ツンドラ・氷・山で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns in the cold",
-   "v": "寒冷地のターン"
-  },
-  {
-   "k": "Spend {0} turns in desert, barrens or steppe",
-   "v": "砂漠・不毛地・ステップで{0}ターン過ごす"
-  },
-  {
-   "k": "Turns in dry country",
-   "v": "乾燥地のターン"
-  },
-  {
-   "k": "Spend {0} turns on open plains, steppe or savanna",
-   "v": "開けた平原・ステップ・サバンナで{0}ターン過ごす"
-  },
-  {
-   "k": "Turns on open plains",
-   "v": "平原のターン"
-  },
-  {
-   "k": "Spend {0} turns in forest or swamp",
-   "v": "森や沼地で{0}ターン過ごす"
-  },
-  {
-   "k": "Turns in forest",
-   "v": "森のターン"
   },
   {
    "k": "Reproduce {0} times",
@@ -31959,22 +31795,6 @@
   {
    "k": "Acquire {1}",
    "v": "{1}を獲得する"
-  },
-  {
-   "k": "Spend {0} turns with {1} nearby, in your territory",
-   "v": "自分の縄張りで{1}のそばで{0}ターン過ごす"
-  },
-  {
-   "k": "Turns by {1}",
-   "v": "{1}のそばのターン"
-  },
-  {
-   "k": "Spend {0} turns near {1}, in your territory",
-   "v": "自分の縄張りで{1}の近くで{0}ターン過ごす"
-  },
-  {
-   "k": "Turns near {1}",
-   "v": "{1}の近くのターン"
   },
   {
    "k": "Use {1} {0} times",
@@ -34913,16 +34733,16 @@
    "v": "野生動物やコンピュータープレイヤーも、好機と見れば特殊行動を使う。"
   },
   {
-   "k": "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
-   "v": "機能と行動は買うものではない。種はそれぞれの役目にかなうことをして獲得する。たとえば水中で過ごしてえらを、攻撃を生き延びて鎧を得る。"
+   "k": "Functions and Behaviors aren't bought: a species gains each one by living through the moment it is for, such as gills from getting away in water or armour from living through a bigger animal's attack.",
+   "v": "機能と行動は買うものではありません。種はそれぞれが役立つ場面を経験して身につけます。たとえば水中で逃げ切ればエラ、自分より大きな動物の攻撃を生き延びれば鎧が得られます。"
   },
   {
    "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
    "v": "機能や行動にカーソルを合わせると、その課題と、あなたの種の達成度がわかる。"
   },
   {
-   "k": "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
-   "v": "海の生き物にとっての陸で過ごす時間のように、種にできない課題は、より簡単な課題に置き換わる。"
+   "k": "A moment a species can't have, such as prey for a grazer, gives way to another, and a place it never reaches is dropped.",
+   "v": "草食動物にとっての獲物のように、種が経験できない場面は別の場面に置き換わり、決してたどり着けない場所の条件は外されます。"
   },
   {
    "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
@@ -35447,6 +35267,250 @@
   {
    "k": "Annelids",
    "v": "環形動物"
+  },
+  {
+   "k": "Live through an attack with under a quarter of its HP left, {0} times",
+   "v": "HPが4分の1未満になる攻撃を{0}回生き延びる"
+  },
+  {
+   "k": "Close calls",
+   "v": "九死に一生"
+  },
+  {
+   "k": "Throw off poison or infection {0} times",
+   "v": "毒や感染から{0}回回復する"
+  },
+  {
+   "k": "Poisonings thrown off",
+   "v": "毒からの回復"
+  },
+  {
+   "k": "Find food again after going hungry, {0} times",
+   "v": "飢えた後に再び餌を見つける（{0}回）"
+  },
+  {
+   "k": "Hungry spells ended",
+   "v": "乗り越えた飢え"
+  },
+  {
+   "k": "Rest off a bad wound (under half HP) {0} times",
+   "v": "深手（HP半分未満）を休んで癒す（{0}回）"
+  },
+  {
+   "k": "Wounds rested off",
+   "v": "休んで癒した傷"
+  },
+  {
+   "k": "Climbs",
+   "v": "登った回数"
+  },
+  {
+   "k": "Reach {0} kinds of ground it has never been on",
+   "v": "まだ行ったことのない地形に{0}種類たどり着く"
+  },
+  {
+   "k": "New kinds of ground",
+   "v": "新しい地形"
+  },
+  {
+   "k": "{0}, {1}",
+   "v": "{1}{0}"
+  },
+  {
+   "k": "{0} ({1})",
+   "v": "{0}（{1}）"
+  },
+  {
+   "k": "in water",
+   "v": "水中で"
+  },
+  {
+   "k": "in fresh water, a wetland or by a river",
+   "v": "淡水・湿地・川辺で"
+  },
+  {
+   "k": "on land",
+   "v": "陸上で"
+  },
+  {
+   "k": "in the cold (tundra, ice, mountains or polar seas)",
+   "v": "寒冷地（ツンドラ・氷床・山地・極地の海）で"
+  },
+  {
+   "k": "in desert, barrens or steppe",
+   "v": "砂漠・荒れ地・ステップで"
+  },
+  {
+   "k": "on open plains, steppe or savanna",
+   "v": "開けた平原・ステップ・サバンナで"
+  },
+  {
+   "k": "in forest or swamp",
+   "v": "森や沼地で"
+  },
+  {
+   "k": "on hills or mountains",
+   "v": "丘陵や山地で"
+  },
+  {
+   "k": "in your territory",
+   "v": "縄張りの中で"
+  },
+  {
+   "k": "outside your territory",
+   "v": "縄張りの外で"
+  },
+  {
+   "k": "next to another of your groups",
+   "v": "自分の別の群れの隣で"
+  },
+  {
+   "k": "while starving",
+   "v": "飢えている間に"
+  },
+  {
+   "k": "while under half its HP",
+   "v": "HPが半分未満のときに"
+  },
+  {
+   "k": "against a bigger animal",
+   "v": "自分より大きな動物を相手に"
+  },
+  {
+   "k": "near {1}",
+   "v": "{1}の近くで"
+  },
+  {
+   "k": "Settling a habitat center costs EP instead of the group, which stays",
+   "v": "生息地センターを築くと群れの代わりにEPを消費し、群れは残る"
+  },
+  {
+   "k": "Moving onto {0} takes no action",
+   "v": "{0}への移動は行動を消費しない"
+  },
+  {
+   "k": "Resting a turn on {0} heals it to full",
+   "v": "{0}で1ターン休むとHPが全快する"
+  },
+  {
+   "k": "Can tame a wild group next to it for EP: it joins you",
+   "v": "隣の野生の群れをEPで手なずけられる：その群れが仲間になる"
+  },
+  {
+   "k": "+{0} defense for each of your groups of its species next to it",
+   "v": "隣にいる同じ種の自分の群れ1つごとに防御+{0}"
+  },
+  {
+   "k": "+{0} attack for each of your groups of its species next to it",
+   "v": "隣にいる同じ種の自分の群れ1つごとに攻撃+{0}"
+  },
+  {
+   "k": "Reproduces with no wait, but each group once a turn",
+   "v": "待ち時間なしで繁殖できるが、各群れは1ターンに1回まで"
+  },
+  {
+   "k": "Reproducing next to another of your groups of its species costs no EP",
+   "v": "同じ種の自分の別の群れの隣で繁殖するとEPがかからない"
+  },
+  {
+   "k": "Evolving this species costs half the EP",
+   "v": "この種の進化に必要なEPが半分になる"
+  },
+  {
+   "k": "Three times the attack on animals of its own species",
+   "v": "同じ種の動物への攻撃が3倍"
+  },
+  {
+   "k": "Twice the attack on your own habitat centers and bioworks",
+   "v": "自分の生息地センターや建造物の上では攻撃が2倍"
+  },
+  {
+   "k": "One more reward for each new species it discovers",
+   "v": "新しい種を発見するたびに報酬が1つ増える"
+  },
+  {
+   "k": "One more reward for each new kind of ground it discovers",
+   "v": "新しい地形を発見するたびに報酬が1つ増える"
+  },
+  {
+   "k": "{0} reproduced, helped by its kin: no EP spent",
+   "v": "{0}が仲間の助けで繁殖した：EPは消費されない"
+  },
+  {
+   "k": "{0} founded (−{1} EP), and the group stays: +{2} EP a turn",
+   "v": "{0}を築きました（−{1} EP）。群れは残ります：毎ターン+{2} EP"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "{2} EPでここに新しい生息地センターを築く（他のセンターから{0}マスより離れていること）：群れは残る。センターは毎ターン{1} EPをもたらし、そのマスにいる自分の動物は2倍の速さで回復する。ライバルの動物が入ると奪われる。"
+  },
+  {
+   "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
+   "v": "{2} EPでここに新しい生息地センターを築きますか？{0}の群れは残ります。センターは毎ターン{1} EPをもたらします。"
+  },
+  {
+   "k": "plains",
+   "v": "平原"
+  },
+  {
+   "k": "steppe",
+   "v": "ステップ"
+  },
+  {
+   "k": "savanna",
+   "v": "サバンナ"
+  },
+  {
+   "k": "Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "保護色：他のプレイヤーからは見えず、AIや野生動物に狙われない。攻撃は待ち伏せになる。反響定位と電気受容には見破られる"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action",
+   "v": "自分の生息地センターとその隣のマスへの移動は行動を消費しない"
+  },
+  {
+   "k": "Fungi on or next to its tile are food: it doesn't go hungry there",
+   "v": "自分のマスか隣のマスに菌類があれば食料になり、飢えない"
+  },
+  {
+   "k": "+{0} actions on a turn it starts underground or on the seabed",
+   "v": "地下や海底でターンを始めると行動+{0}"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the sky",
+   "v": "空でターンを始めると行動+{0}"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the rain",
+   "v": "雨の中でターンを始めると行動+{0}"
+  },
+  {
+   "k": "Reproducing in the rain costs no EP",
+   "v": "雨の中での繁殖はEPがかからない"
+  },
+  {
+   "k": "Reproducing on a river or waterfall costs no EP",
+   "v": "川や滝での繁殖はEPがかからない"
+  },
+  {
+   "k": "Deserts aren't unsuited ground for it",
+   "v": "砂漠が不向きな地形にならない"
+  },
+  {
+   "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
+   "v": "ツンドラ・氷床・高山が不向きな地形にならず、山にも登れる"
+  },
+  {
+   "k": "Can attack animals up to {0} times smaller than itself",
+   "v": "自分の{0}分の1までの小さな動物を攻撃できる"
+  },
+  {
+   "k": "{0} reproduced in the rain: no EP spent",
+   "v": "{0}が雨の中で繁殖した：EPは消費されない"
+  },
+  {
+   "k": "{0} reproduced on the river: no EP spent",
+   "v": "{0}が川で繁殖した：EPは消費されない"
   }
  ]
 }

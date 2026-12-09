@@ -106,8 +106,12 @@ namespace NaturalHistory.UI
             restButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
             foundButton.RegisterCallback<PointerEnterEvent>(e =>
             {
-                restTip.text = Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-                                     TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome);
+                var g = Copy?.group;
+                restTip.text = TerritoryManager.Keeps(g) && EvolutionManager.Instance != null
+                    ? Loc.F("Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+                            TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome, EvolutionManager.Instance.FoundCost(g))
+                    : Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+                            TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome);
                 restTip.RemoveFromClassList("hidden");
                 restTip.BringToFront();
                 PlaceTip(root, e.position);
@@ -252,8 +256,11 @@ namespace NaturalHistory.UI
             var copy = Copy;
             if (copy?.group == null || TerritoryManager.Instance == null) return;
             var def = GameDataLoader.GetSpecies(copy.species);
-            cullText.text = Loc.F("Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
-                                  Loc.T(def != null ? def.commonName : copy.species), TerritoryManager.CenterIncome);
+            cullText.text = TerritoryManager.Keeps(copy.group) && EvolutionManager.Instance != null
+                ? Loc.F("Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
+                        Loc.T(def != null ? def.commonName : copy.species), TerritoryManager.CenterIncome, EvolutionManager.Instance.FoundCost(copy.group))
+                : Loc.F("Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
+                        Loc.T(def != null ? def.commonName : copy.species), TerritoryManager.CenterIncome);
             cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
             cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Found");
             cullConfirm.RemoveFromClassList("hidden");

@@ -49,6 +49,7 @@ namespace NaturalHistory.Progression
             public Texture picture;
             public HexCell cell;
             public MapLayer layer; // the layer it is in (the view switches there to show it)
+            public ColonyGroup by;  // the group whose move found it
         }
 
         public event Action<Discovery> Found;
@@ -175,7 +176,7 @@ namespace NaturalHistory.Progression
                 if (!known.Add(key) || !notable) return;
                 var d = make();
                 if (d == null) return;
-                d.kind = kind; d.key = key; d.cell = cell; d.layer = layer;
+                d.kind = kind; d.key = key; d.cell = cell; d.layer = layer; d.by = mover;
                 found.Add(d);
             }
 
@@ -322,6 +323,15 @@ namespace NaturalHistory.Progression
 
         private enum Gift { Points, Item, Heal, Join, Feast, SecondWind, Fertile }
 
+        // The finder's items (signature effects, TraitEffects): speciesFinds one more gift for a new
+        // species (an animal or a plant), groundFinds for new ground
+        private static bool ItemExtra(Discovery d)
+        {
+            if (d.by == null) return false;
+            var e = TraitBonuses.Effects(d.by);
+            return d.kind is Kind.Animal or Kind.Plant ? e.speciesFinds : d.kind == Kind.Terrain && e.groundFinds;
+        }
+
         private string Reward(Discovery d)
         {
             var weights = d.kind switch
@@ -332,16 +342,19 @@ namespace NaturalHistory.Progression
                 _           => new[] { (Gift.Points, 3), (Gift.Item, 2), (Gift.Heal, 2), (Gift.SecondWind, 1), (Gift.Fertile, 1) },
             };
             var bag = weights.ToList();
-            while (bag.Count > 0)
+            var got = new List<string>();
+            int wanted = 1 + (ItemExtra(d) ? 1 : 0); // each extra: one more, different gift
+            while (bag.Count > 0 && got.Count < wanted)
             {
                 int total = bag.Sum(w => w.Item2), pick = rng.Next(total), i = 0;
                 while (pick >= bag[i].Item2) { pick -= bag[i].Item2; i++; }
                 var gift = bag[i].Item1;
                 bag.RemoveAt(i);
                 var text = Give(gift, d);
-                if (text != null) return text;
+                if (text != null) got.Add(text);
             }
-            return Give(Gift.Points, d);
+            while (got.Count < wanted) got.Add(Give(Gift.Points, d));
+            return string.Join(" · ", got);
         }
 
         // The reward's text, or null if it can't be given here

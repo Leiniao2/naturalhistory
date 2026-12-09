@@ -69,12 +69,13 @@ namespace NaturalHistory.World
             var colonies = SpeciesColonies.Instance;
             if (attacker == null || cell == null || colonies == null || Ink.Hides(cell)) return null;
             var host = colonies.GroupsAt(cell)
-                .Where(g => g != null && g.Definition != null && Foes(attacker, g) && Parasitizes(attacker, g) && !AnimalActions.Hidden(g))
+                .Where(g => g != null && g.Definition != null && Foes(attacker, g) && Parasitizes(attacker, g) && !AnimalActions.Hidden(g) && !Unseen(attacker, g))
                 .OrderByDescending(Size)
                 .FirstOrDefault();
             if (host != null) return host; // a parasite goes for its biggest host there, in any layer
             return colonies.GroupsAt(cell)
-                .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g) && !AnimalActions.Hidden(g)) // not camouflaged (AnimalActions)
+                .Where(g => g != null && g.Definition != null && Foes(attacker, g) && SameLayer(attacker, g) && !AnimalActions.Hidden(g) // not camouflaged (AnimalActions)
+                            && !Unseen(attacker, g)) // nor in protective colouring (an item's)
                 .OrderByDescending(Size)
                 .FirstOrDefault();
         }
@@ -83,7 +84,37 @@ namespace NaturalHistory.World
         // or the attacker's prey, whatever its size, if it can be swallowed whole (Unswallowable)
         public static bool CanFight(ColonyGroup attacker, ColonyGroup defender) =>
             SizesMatch(attacker, defender) || Overwhelms(attacker, defender) || Swallows(attacker, defender)
-            || Parasitizes(attacker, defender);
+            || Parasitizes(attacker, defender) || BigGame(attacker, defender);
+
+        // Protective colouring (TraitEffects.cloak, an item's signature effect): other players don't see
+        // the group (FogOfWar.Reveals), AI players and wild animals don't go for it, and its attacks
+        // are ambushes. Echolocation and electroreception see through it, for whoever has them; the
+        // human goes for it when one of their groups with either is near enough to show it.
+        public static bool Cloaked(ColonyGroup g) => g?.Owner != null && TraitBonuses.Effects(g).cloak;
+        public static bool SeesThrough(ColonyGroup g) =>
+            g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
+        private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
+            Cloaked(g) && !SeesThrough(attacker) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
+
+        // Whether a group of the human's with echolocation or electroreception is within `reach` of `cell`
+        public static bool HumanSensesNear(HexCell cell, int reach = 2)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || cell == null) return false;
+            foreach (var g in colonies.Groups)
+                if (g?.Owner != null && g.Owner.IsHuman && g.Cell != null && g.Cell.Coordinates.DistanceTo(cell.Coordinates) <= reach && SeesThrough(g))
+                    return true;
+            return false;
+        }
+
+        // bigGame (an item's signature effect): it can go for animals up to BigGameRatio times smaller
+        public const float BigGameRatio = 100f;
+        private static bool BigGame(ColonyGroup attacker, ColonyGroup defender)
+        {
+            if (attacker?.Owner == null || defender == null) return false;
+            float r = SizeRatio(attacker, defender);
+            return r >= 1f && r <= BigGameRatio && TraitBonuses.Effects(attacker).bigGame;
+        }
 
         // A parasite attacking one of its hosts (FoodWeb.IsHost): any size, any layer, never eaten
         public static bool Parasitizes(ColonyGroup attacker, ColonyGroup defender) =>
@@ -115,7 +146,7 @@ namespace NaturalHistory.World
         // and a later species hits an earlier one all the harder), harder with its player's realm
         // abilities (RealmAbilities.AttackBoost), softer on the defender's own biowork (Bioworks.Shelter)
         public static float Damage(ColonyGroup from, ColonyGroup to) =>
-            (float)from.Stats.attack / Mathf.Max(1, to.Stats.defense) * CombatStats.Era(from.Definition) * BlowRatio(from, to) * Difficulty(from, to)
+            AttackOf(from, to) / Mathf.Max(1f, DefenseOf(to)) * CombatStats.Era(from.Definition) * BlowRatio(from, to) * Difficulty(from, to)
             * (1f + RealmAbilities.AttackBoost(from, to))
             * (1f - Bioworks.Shelter(to)); // less on the tile of the defender's own biowork
 
@@ -123,7 +154,54 @@ namespace NaturalHistory.World
         // era factor, so a strong attack on a weak defender costs little and a feeble one on a
         // well-defended foe costs a lot
         public static float BackDamage(ColonyGroup defender, ColonyGroup attacker) =>
-            (float)defender.Stats.defense / Mathf.Max(1, attacker.Stats.attack) * CombatStats.Era(defender.Definition) * BlowRatio(defender, attacker) * Difficulty(defender, attacker);
+            DefenseOf(defender) / Mathf.Max(1f, AttackOf(attacker, defender)) * CombatStats.Era(defender.Definition) * BlowRatio(defender, attacker) * Difficulty(defender, attacker);
+
+        // Signature effects of the groups' items (TraitEffects) that change attack and defense in a fight:
+        //  - kinStrength / kinGuard: +KinBonus attack / defense (grown with the era like the items' flat
+        //    stats) for each of its owner's groups of its species next to it
+        //  - kinFury: three times the attack on an animal of its own species (a rival's or a wild one)
+        //  - homeFury: twice the attack standing on its owner's habitat center or biowork
+        public const int KinBonus = 2;
+
+        public static float AttackOf(ColonyGroup g, ColonyGroup foe)
+        {
+            float a = g.Stats.attack;
+            if (g.Owner == null) return a;
+            var e = TraitBonuses.Effects(g);
+            if (e.kinStrength) a += KinBonus * CombatStats.Era(g.Definition) * KinNear(g);
+            if (e.kinFury && foe != null && foe.Definition == g.Definition) a *= 3f;
+            if (e.homeFury && OnOwnGround(g)) a *= 2f;
+            return a;
+        }
+
+        public static float DefenseOf(ColonyGroup g)
+        {
+            float d = g.Stats.defense;
+            if (g.Owner != null && TraitBonuses.Effects(g).kinGuard) d += KinBonus * CombatStats.Era(g.Definition) * KinNear(g);
+            return d;
+        }
+
+        // Its owner's other groups of its species on the tiles next to it
+        public static int KinNear(ColonyGroup g)
+        {
+            var colonies = SpeciesColonies.Instance;
+            var grid = HexGrid.Instance;
+            if (colonies == null || grid == null || g?.Cell == null || g.Owner == null) return 0;
+            int n = 0;
+            foreach (var t in grid.GetNeighbors(g.Cell))
+                if (t != null)
+                    foreach (var other in colonies.GroupsAt(t))
+                        if (other != g && other.Owner == g.Owner && other.Definition == g.Definition) n++;
+            return n;
+        }
+
+        // On its owner's habitat center or biowork
+        public static bool OnOwnGround(ColonyGroup g)
+        {
+            if (g?.Cell == null || g.Owner == null) return false;
+            if (TerritoryManager.Instance?.CenterAt(g.Cell)?.Owner == g.Owner) return true;
+            return Bioworks.Instance?.At(g.Cell) is Biowork work && work.Owner == g.Owner;
+        }
 
         // What an attack would do, without doing it (the hover preview, UI/AttackPreview): the same
         // reckoning as Strike, but with no chance in it, so autotomy, poisons and holds over the next
@@ -175,7 +253,7 @@ namespace NaturalHistory.World
             if (Abilities.Has(defender, Abilities.Spines)) hurt += 0.33f * f.dealt;
             if (Abilities.Has(defender, Abilities.ChemicalSpray)) hurt += 0.1f * attacker.MaxHp;
             if (f.dealt >= defender.Hp) { f.back = attacker.Loss(hurt, false); return f; } // no counterattack from the dead
-            f.ambush = Abilities.Has(attacker, Abilities.Ambush) && !acted
+            f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
             float back = f.ambush || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                          * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
@@ -219,23 +297,23 @@ namespace NaturalHistory.World
                 return;
             }
             // what the fight counts for, for both sides' item tasks (Progression/TreeTasks)
-            T(attacker, "attack");
-            if (SizesMatch(attacker, defender)) { T(attacker, "rival"); T(defender, "rival"); }
+            T(attacker, "attack", defender);
+            if (SizesMatch(attacker, defender)) { T(attacker, "rival", defender); T(defender, "rival", attacker); }
             if (Ink.Escape(defender, attacker))
             {
-                T(defender, "escape");
+                T(defender, "escape", attacker);
                 Report(Loc.F("{0} attacked the {1}, which squirted ink and slipped away", A, D), cell, mine);
                 return;
             }
             if (AnimalActions.Dodges(defender))
             {
-                T(defender, "escape");
+                T(defender, "escape", attacker);
                 Report(Loc.F("{0} attacked the {1}, which leapt clear", A, D), cell, mine);
                 return;
             }
             if (AnimalActions.Ignored(defender, attacker, look: false))
             {
-                T(defender, "escape");
+                T(defender, "escape", attacker);
                 Report(Loc.F("{0} went for the {1}, which played dead: it lost interest", A, D), cell, mine);
                 return;
             }
@@ -249,8 +327,8 @@ namespace NaturalHistory.World
                 {
                     float gained = Mathf.Max(0f, defender.Hp);
                     attacker.Hp = Mathf.Min(attacker.MaxHp, attacker.Hp + attacker.Gain(gained));
-                    T(attacker, "eat");
-                    T(attacker, "kill");
+                    T(attacker, "eat", defender);
+                    T(attacker, "kill", defender);
                     Destroy(defender);
                     if (TraitBonuses.Effects(attacker).freeHunt) { attacker.RefundHuntActions(); notes.Add(Loc.F("the {0} can still act", A)); }
                     Report(Loc.F("{0} ate the {1} (+{2} HP)", A, D, Hp(gained)) + Notes(notes) + Reward(attacker, defender), cell, mine);
@@ -296,7 +374,7 @@ namespace NaturalHistory.World
             {
                 defender.Hp = 1f;
                 defender.LimbShed = true;
-                T(defender, "escape");
+                T(defender, "escape", attacker);
                 notes.Add(Loc.F("the {0} shed a limb and got away", D));
             }
             if (Abilities.Has(attacker, Abilities.BloodFeeding))
@@ -321,7 +399,7 @@ namespace NaturalHistory.World
 
             if (defender.Hp <= 0f)
             {
-                T(attacker, "kill");
+                T(attacker, "kill", defender);
                 Destroy(defender);
                 attacker.Hp -= attacker.Loss(hurt);
                 KillHeal(attacker);
@@ -332,8 +410,8 @@ namespace NaturalHistory.World
             }
 
             // what the hit does to the survivor
-            T(defender, "defend");
-            if (dealt > 0f) T(defender, "hurt");
+            T(defender, "defend", attacker);
+            if (defender.Hp < 0.25f * defender.MaxHp) T(defender, "close_call", attacker); // a close call
             int heldBefore = defender.HeldTurns, poisonBefore = defender.PoisonTurns;
             if (Abilities.Has(attacker, Abilities.Venom)) Poison(defender, D, notes);
             else if (Abilities.Has(attacker, Abilities.StingingCells)) { defender.Poison(); notes.Add(Loc.F("the {0} is poisoned", D)); }
@@ -343,9 +421,9 @@ namespace NaturalHistory.World
             else if (Abilities.Has(attacker, Abilities.Constriction)) { defender.Hold(); notes.Add(Loc.F("the {0} is held in its coils and loses its next turn", D)); }
             else if (roll) { defender.Hold(); notes.Add(Loc.F("the {0} is held and loses its next turn", D)); }
 
-            if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue");
+            if (defender.HeldTurns > heldBefore || defender.PoisonTurns > poisonBefore) T(attacker, "subdue", defender);
 
-            bool ambush = Abilities.Has(attacker, Abilities.Ambush) && !attacker.ActedThisTurn;
+            bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
             float back = ambush || roll || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
                                        * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
@@ -356,7 +434,7 @@ namespace NaturalHistory.World
             attacker.Hp -= lost;
             if (attacker.Hp <= 0f)
             {
-                T(defender, "kill");
+                T(defender, "kill", attacker);
                 Destroy(attacker);
                 KillHeal(defender);
                 Report(Loc.F("{0} attacked the {1} ({2} damage) but was wiped out by its counterattack", A, D, Hp(dealt)) + Notes(notes) + Reward(defender, attacker), cell, mine);
@@ -365,7 +443,7 @@ namespace NaturalHistory.World
             Report(Loc.F("{0} attacked the {1}: {2} damage, {3} back", A, D, Hp(dealt), Hp(lost)) + Notes(notes), cell, mine);
         }
 
-        private static void T(ColonyGroup g, string kind) => Progression.TreeTasks.Count(g, kind);
+        private static void T(ColonyGroup g, string kind, ColonyGroup foe) => Progression.TreeTasks.Count(g, kind, foe);
 
         // Spiny, rolled-up or shelled prey can't be eaten in one go: it is fought instead. A crushing
         // bite gets through. Items can make it unswallowable too (TraitEffects.swallowImmune: spines,

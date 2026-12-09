@@ -10,7 +10,11 @@ Flat stats are kept for the items that plainly are a weapon, armour, a bigger bo
 getting about (FLAT); the rest do something of their own: a liver breaks down poisons, a rumen gets
 by on poor food, a pouch or budding makes young without stopping, a bigger brain makes evolving
 cheaper, territoriality fights harder at home, alarm calls can't be ambushed, termite mounds earn
-EP... The free root items (cost 0, every species starts with them) give nothing.
+EP... About fifty items have a signature effect instead (SIGNATURE): a rule of their own, such as
+founding a habitat center without losing the group, moving free over some ground, healing to full
+in a cave, taming wild neighbours, fighting harder beside their own kind or on their own ground,
+breeding every turn, or halving the price of evolving. The free root items (cost 0, every species
+starts with them) give nothing.
 
 Edits the two JSON files in place (they are hand-tuned, so build_trees.py isn't re-run); safe to
 run again.   python3 tools/trees/bonuses.py
@@ -412,6 +416,67 @@ EFFECTS = {
 }
 
 
+# Signature effects: rules of their own rather than numbers, given in place of the item's FLAT and
+# EFFECTS (World/TraitBonuses, Data/DataModels TraitEffects). Places are TreeTasks.PlaceIs names.
+FORESTS = ["BroadleafForest", "ConiferForest", "Jungle"]
+SIGNATURE = {
+    # settling a habitat center costs EP (what the group's birth would) and the group stays
+    "budding": {"foundKeeps": True}, "home_range": {"foundKeeps": True}, "fission_fusion": {"foundKeeps": True},
+    # moving onto these tiles takes no action
+    "gliding": {"freeMove": FORESTS}, "facing_current": {"freeMove": ["River"]},
+    "altitudinal_migration": {"freeMove": ["Mountain", "Hill"]}, "land_excursions": {"freeMove": ["Wetland", "CoalSwamp", "Coast"]},
+    "nomadic_herds": {"freeMove": ["Plain", "Steppe", "Savanna"]},
+    # resting a turn on these tiles heals it to full
+    "hanging_roost": {"restoreAt": ["Cave", "Karst"]}, "shelter_resting": {"restoreAt": ["Reef", "Cave"]},
+    "winter_dens": {"restoreAt": ["Cave", "Mountain"]}, "mud_wallowing": {"restoreAt": ["Wetland", "River"]},
+    "bathing": {"restoreAt": ["Oasis", "Geothermal", "FreshWater"]},
+    # the "tame" action: a wild group next to it joins you, for EP
+    "mixed_species_flocks": {"tame": True}, "superorganism": {"tame": True}, "coalitions": {"tame": True},
+    # +2 defence (or attack) for each group of its own species of yours next to it
+    "selfish_herd": {"kinGuard": True}, "schooling": {"kinGuard": True}, "herding": {"kinGuard": True},
+    "colonial_living": {"kinGuard": True},
+    "pack_hunting": {"kinStrength": True}, "border_patrols": {"kinStrength": True}, "castes": {"kinStrength": True},
+    "mobbing": {"kinStrength": True},
+    # no wait between births, but each group once a turn
+    "parthenogenesis": {"breedEveryTurn": True}, "synchronised_spawning": {"breedEveryTurn": True},
+    # a birth next to another group of its species gives its EP back
+    "cooperative_breeding": {"kinBreedRefund": True}, "alloparenting": {"kinBreedRefund": True},
+    "colonial_nesting": {"kinBreedRefund": True}, "creches": {"kinBreedRefund": True},
+    # evolving this species costs half the EP
+    "female_choice": {"evolveHalf": True}, "sperm_competition": {"evolveHalf": True}, "traditions": {"evolveHalf": True},
+    # three times the attack on animals of its own species (rivals' or wild)
+    "infanticide": {"kinFury": True}, "territoriality": {"kinFury": True}, "rutting_season": {"kinFury": True},
+    "overgrowth_fights": {"kinFury": True},
+    # twice the attack on your own habitat centers and bioworks
+    "nest_defence": {"homeFury": True}, "egg_guarding": {"homeFury": True}, "burrow_systems": {"homeFury": True},
+    "termite_mounds": {"homeFury": True},
+    # one more reward for a new species (animal or plant) it discovers / for new ground it discovers
+    "camera_eyes": {"speciesFinds": True}, "patch_foraging": {"speciesFinds": True}, "omnivory_node": {"speciesFinds": True},
+    "landmark_maps": {"groundFinds": True}, "path_integration": {"groundFinds": True},
+    "magnetic_navigation": {"groundFinds": True}, "star_navigation": {"groundFinds": True},
+    # protective colouring: other players don't see it, AI and wild animals don't go for it, its
+    # attacks are ambushes; echolocation and electroreception see through it
+    "countershading": {"cloak": True}, "mimicry": {"cloak": True}, "chromatophores": {"cloak": True},
+    # moving onto its habitat centers and the tiles next to them takes no action
+    "scent_marking": {"centerFreeMove": True}, "latrines": {"centerFreeMove": True},
+    # fungi on or next to its tile are food
+    "fungus_farming": {"fungusFood": True}, "nest_sanitation": {"fungusFood": True},
+    # +2 actions on a turn it starts underground, in the sky, in the rain
+    "burrowing_escape": {"underMoves": True}, "rock_boring": {"underMoves": True}, "burrow_nests": {"underMoves": True},
+    "air_sacs": {"skyMoves": True}, "sleeping_on_the_wing": {"skyMoves": True}, "hollow_bones": {"skyMoves": True},
+    "mucus_coat": {"rainMoves": True}, "throat_pumping": {"rainMoves": True},
+    # a birth in the rain / on a river or waterfall (salmon coming home) costs no EP
+    "aquatic_larvae": {"rainBreedFree": True}, "egg_sites": {"rainBreedFree": True},
+    "natal_homing": {"riverBreedFree": True}, "ocean_migration": {"riverBreedFree": True},
+    # deserts / tundra, ice and mountains aren't unsuited ground (cold: and it can climb mountains)
+    "desert_kidneys": {"desertAdapted": True}, "loop_of_henle": {"desertAdapted": True}, "uric_acid": {"desertAdapted": True},
+    "antifreeze_proteins": {"coldAdapted": True}, "fur_and_glands": {"coldAdapted": True},
+    "turbinates": {"coldAdapted": True}, "countercurrent_exchange": {"coldAdapted": True},
+    # can attack animals up to 100 times smaller, not 10
+    "echolocating_ears": {"bigGame": True}, "beak": {"bigGame": True}, "tool_use": {"bigGame": True},
+}
+
+
 def main():
     for tree in ("morphology", "ethology"):
         path = DATA / f"{tree}.json"
@@ -422,6 +487,10 @@ def main():
             n.pop("bonus", None)
             n.pop("effects", None)
             if not n["prerequisites"] or n["cost"] == 0:
+                continue
+            if n["id"] in SIGNATURE:
+                n["effects"] = SIGNATURE[n["id"]]
+                effects += 1
                 continue
             if n["id"] in FLAT:
                 stat = FLAT[n["id"]]
@@ -434,6 +503,12 @@ def main():
                 missing.append(n["id"])
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(tree, "effects:", effects, "flat stats:", flat, "nothing:", missing)
+    known = set()
+    for tree in ("morphology", "ethology"):
+        known |= {n["id"] for n in json.loads((DATA / f"{tree}.json").read_text(encoding="utf-8"))["nodes"]}
+    stale = sorted(set(SIGNATURE) - known)
+    if stale:
+        raise SystemExit(f"signature effects for unknown items: {stale}")
 
 
 if __name__ == "__main__":

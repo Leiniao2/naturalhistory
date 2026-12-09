@@ -29729,36 +29729,8 @@
    "v": "它会出现在你的一个栖息地中心上，在那里不会挨饿，也不受不适宜地形的伤害；但水生动物仍需在水中，陆生动物仍需在陆地上。"
   },
   {
-   "k": "Move {0} tiles",
-   "v": "移动 {0} 格"
-  },
-  {
-   "k": "Tiles moved",
-   "v": "已移动格数"
-  },
-  {
-   "k": "Move {0} tiles on land",
-   "v": "在陆地上移动 {0} 格"
-  },
-  {
-   "k": "Tiles moved on land",
-   "v": "陆地移动格数"
-  },
-  {
-   "k": "Move {0} tiles in water",
-   "v": "在水中移动 {0} 格"
-  },
-  {
-   "k": "Tiles moved in water",
-   "v": "水中移动格数"
-  },
-  {
    "k": "Climb onto a hill or mountain {0} times",
    "v": "登上丘陵或山地 {0} 次"
-  },
-  {
-   "k": "Hill and mountain tiles",
-   "v": "登上丘陵山地"
   },
   {
    "k": "Cross between water and land {0} times",
@@ -29767,14 +29739,6 @@
   {
    "k": "Shore crossings",
    "v": "水陆往来"
-  },
-  {
-   "k": "Go to {0} different tiles",
-   "v": "到过 {0} 个不同的格子"
-  },
-  {
-   "k": "Tiles visited",
-   "v": "到过的格子"
   },
   {
    "k": "Attack {0} times",
@@ -29831,134 +29795,6 @@
   {
    "k": "Fights with equals",
    "v": "势均力敌之战"
-  },
-  {
-   "k": "Lose HP and live, {0} times (wounds, poison, hunger)",
-   "v": "受伤后存活 {0} 次（创伤、中毒、饥饿）"
-  },
-  {
-   "k": "Hardships lived through",
-   "v": "熬过的磨难"
-  },
-  {
-   "k": "Live through {0} turns of poison or infection",
-   "v": "熬过 {0} 个中毒或感染的回合"
-  },
-  {
-   "k": "Turns poisoned",
-   "v": "中毒回合"
-  },
-  {
-   "k": "Live {0} turns (each group counts)",
-   "v": "存活 {0} 回合（每个群体分别计数）"
-  },
-  {
-   "k": "Turns lived",
-   "v": "存活回合"
-  },
-  {
-   "k": "Find food for {0} turns (each group counts)",
-   "v": "有食物吃的回合达到 {0} 个（每个群体分别计数）"
-  },
-  {
-   "k": "Turns fed",
-   "v": "进食回合"
-  },
-  {
-   "k": "Go hungry and live, {0} turns",
-   "v": "挨饿并活下来 {0} 回合"
-  },
-  {
-   "k": "Hungry turns",
-   "v": "挨饿回合"
-  },
-  {
-   "k": "Rest {0} turns",
-   "v": "休息 {0} 回合"
-  },
-  {
-   "k": "Turns rested",
-   "v": "休息回合"
-  },
-  {
-   "k": "Spend {0} turns next to another of your groups",
-   "v": "在你的其他群体旁度过 {0} 回合"
-  },
-  {
-   "k": "Turns side by side",
-   "v": "相伴回合"
-  },
-  {
-   "k": "Spend {0} turns in your territory",
-   "v": "在你的领地内度过 {0} 回合"
-  },
-  {
-   "k": "Turns at home",
-   "v": "领地内回合"
-  },
-  {
-   "k": "Spend {0} turns outside your territory",
-   "v": "在你的领地外度过 {0} 回合"
-  },
-  {
-   "k": "Turns away",
-   "v": "领地外回合"
-  },
-  {
-   "k": "Spend {0} turns in water",
-   "v": "在水中度过 {0} 回合"
-  },
-  {
-   "k": "Turns in water",
-   "v": "水中回合"
-  },
-  {
-   "k": "Spend {0} turns in fresh water, a wetland or a river",
-   "v": "在淡水、湿地或河流中度过 {0} 回合"
-  },
-  {
-   "k": "Turns in fresh water",
-   "v": "淡水回合"
-  },
-  {
-   "k": "Spend {0} turns on land",
-   "v": "在陆地上度过 {0} 回合"
-  },
-  {
-   "k": "Turns on land",
-   "v": "陆地回合"
-  },
-  {
-   "k": "Spend {0} turns on tundra, ice or mountains",
-   "v": "在苔原、冰原或山地度过 {0} 回合"
-  },
-  {
-   "k": "Turns in the cold",
-   "v": "寒冷地带回合"
-  },
-  {
-   "k": "Spend {0} turns in desert, barrens or steppe",
-   "v": "在沙漠、荒原或草原度过 {0} 回合"
-  },
-  {
-   "k": "Turns in dry country",
-   "v": "干旱地带回合"
-  },
-  {
-   "k": "Spend {0} turns on open plains, steppe or savanna",
-   "v": "在开阔平原、草原或稀树草原度过 {0} 回合"
-  },
-  {
-   "k": "Turns on open plains",
-   "v": "开阔平原回合"
-  },
-  {
-   "k": "Spend {0} turns in forest or swamp",
-   "v": "在森林或沼泽中度过 {0} 回合"
-  },
-  {
-   "k": "Turns in forest",
-   "v": "森林回合"
   },
   {
    "k": "Reproduce {0} times",
@@ -32759,22 +32595,6 @@
   {
    "k": "Acquire {1}",
    "v": "获得{1}"
-  },
-  {
-   "k": "Spend {0} turns with {1} nearby, in your territory",
-   "v": "在你的领地内、{1}旁边度过{0}回合"
-  },
-  {
-   "k": "Turns by {1}",
-   "v": "{1}旁的回合"
-  },
-  {
-   "k": "Spend {0} turns near {1}, in your territory",
-   "v": "在你的领地内、{1}附近度过{0}回合"
-  },
-  {
-   "k": "Turns near {1}",
-   "v": "{1}附近的回合"
   },
   {
    "k": "Use {1} {0} times",
@@ -36933,16 +36753,16 @@
    "v": "野生动物和电脑玩家也会在时机合适时使用特殊技能。"
   },
   {
-   "k": "Functions and Behaviors aren't bought: a species gains each one by doing what it is for, such as gills from time in water or armour from living through attacks.",
-   "v": "形态和行为无需购买：物种做相应的事就能获得，比如在水中待久了长出鳃，挺过攻击练出护甲。"
+   "k": "Functions and Behaviors aren't bought: a species gains each one by living through the moment it is for, such as gills from getting away in water or armour from living through a bigger animal's attack.",
+   "v": "功能和行为不是买来的：物种要经历它们所对应的时刻才能获得，例如在水中逃脱获得鳃，挺过比自己大的动物的攻击获得护甲。"
   },
   {
    "k": "Point at a Function or Behavior to see its task and how far your species has got with it.",
    "v": "把鼠标指向某个形态或行为，可以看到它的任务以及你的物种完成了多少。"
   },
   {
-   "k": "A task a species can't do, such as time on land for a sea creature, gives way to an easier one.",
-   "v": "物种做不到的任务，比如让海洋生物在陆地上待一段时间，会换成更简单的任务。"
+   "k": "A moment a species can't have, such as prey for a grazer, gives way to another, and a place it never reaches is dropped.",
+   "v": "物种无法经历的时刻（例如食草动物的猎物）会换成另一个，永远去不了的地点条件则会去掉。"
   },
   {
    "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
@@ -37463,6 +37283,250 @@
   {
    "k": "Annelids",
    "v": "环节动物"
+  },
+  {
+   "k": "Live through an attack with under a quarter of its HP left, {0} times",
+   "v": "在生命值不到四分之一时挺过攻击 {0} 次"
+  },
+  {
+   "k": "Close calls",
+   "v": "死里逃生"
+  },
+  {
+   "k": "Throw off poison or infection {0} times",
+   "v": "从中毒或感染中恢复 {0} 次"
+  },
+  {
+   "k": "Poisonings thrown off",
+   "v": "摆脱中毒"
+  },
+  {
+   "k": "Find food again after going hungry, {0} times",
+   "v": "挨饿后重新找到食物 {0} 次"
+  },
+  {
+   "k": "Hungry spells ended",
+   "v": "熬过的饥荒"
+  },
+  {
+   "k": "Rest off a bad wound (under half HP) {0} times",
+   "v": "重伤（生命值不到一半）时休养 {0} 次"
+  },
+  {
+   "k": "Wounds rested off",
+   "v": "养好的重伤"
+  },
+  {
+   "k": "Climbs",
+   "v": "登高次数"
+  },
+  {
+   "k": "Reach {0} kinds of ground it has never been on",
+   "v": "到达 {0} 种从未去过的地形"
+  },
+  {
+   "k": "New kinds of ground",
+   "v": "新地形"
+  },
+  {
+   "k": "{0}, {1}",
+   "v": "{1}{0}"
+  },
+  {
+   "k": "{0} ({1})",
+   "v": "{0}（{1}）"
+  },
+  {
+   "k": "in water",
+   "v": "在水中"
+  },
+  {
+   "k": "in fresh water, a wetland or by a river",
+   "v": "在淡水、湿地或河边"
+  },
+  {
+   "k": "on land",
+   "v": "在陆地上"
+  },
+  {
+   "k": "in the cold (tundra, ice, mountains or polar seas)",
+   "v": "在寒冷之地（苔原、冰原、山地或极地海域）"
+  },
+  {
+   "k": "in desert, barrens or steppe",
+   "v": "在沙漠、荒地或草原"
+  },
+  {
+   "k": "on open plains, steppe or savanna",
+   "v": "在开阔平原、草原或稀树草原"
+  },
+  {
+   "k": "in forest or swamp",
+   "v": "在森林或沼泽中"
+  },
+  {
+   "k": "on hills or mountains",
+   "v": "在丘陵或山地"
+  },
+  {
+   "k": "in your territory",
+   "v": "在你的领地内"
+  },
+  {
+   "k": "outside your territory",
+   "v": "在你的领地外"
+  },
+  {
+   "k": "next to another of your groups",
+   "v": "在你的其他群体旁"
+  },
+  {
+   "k": "while starving",
+   "v": "在挨饿时"
+  },
+  {
+   "k": "while under half its HP",
+   "v": "在生命值不到一半时"
+  },
+  {
+   "k": "against a bigger animal",
+   "v": "对抗比自己大的动物时"
+  },
+  {
+   "k": "near {1}",
+   "v": "在{1}附近"
+  },
+  {
+   "k": "Settling a habitat center costs EP instead of the group, which stays",
+   "v": "建立栖息中心消耗 EP 而不是这群动物，动物留下"
+  },
+  {
+   "k": "Moving onto {0} takes no action",
+   "v": "移动到{0}不消耗行动"
+  },
+  {
+   "k": "Resting a turn on {0} heals it to full",
+   "v": "在{0}休息一回合即回满生命值"
+  },
+  {
+   "k": "Can tame a wild group next to it for EP: it joins you",
+   "v": "可花费 EP 驯服相邻的野生群体，使其加入你"
+  },
+  {
+   "k": "+{0} defense for each of your groups of its species next to it",
+   "v": "每有一个相邻的己方同种群体，防御 +{0}"
+  },
+  {
+   "k": "+{0} attack for each of your groups of its species next to it",
+   "v": "每有一个相邻的己方同种群体，攻击 +{0}"
+  },
+  {
+   "k": "Reproduces with no wait, but each group once a turn",
+   "v": "繁殖没有冷却，但每个群体每回合最多一次"
+  },
+  {
+   "k": "Reproducing next to another of your groups of its species costs no EP",
+   "v": "在己方其他同种群体旁繁殖时返还所耗 EP"
+  },
+  {
+   "k": "Evolving this species costs half the EP",
+   "v": "该物种进化消耗的 EP 减半"
+  },
+  {
+   "k": "Three times the attack on animals of its own species",
+   "v": "对同种动物攻击力 ×3"
+  },
+  {
+   "k": "Twice the attack on your own habitat centers and bioworks",
+   "v": "位于己方栖息中心或生物建筑上时攻击力翻倍"
+  },
+  {
+   "k": "One more reward for each new species it discovers",
+   "v": "每发现一个新物种，额外获得一个奖励"
+  },
+  {
+   "k": "One more reward for each new kind of ground it discovers",
+   "v": "每发现一种新地形地貌，额外获得一个奖励"
+  },
+  {
+   "k": "{0} reproduced, helped by its kin: no EP spent",
+   "v": "{0}在同伴帮助下繁殖了：不消耗 EP"
+  },
+  {
+   "k": "{0} founded (−{1} EP), and the group stays: +{2} EP a turn",
+   "v": "{0}已建立（−{1} EP），群体留下：每回合+{2} EP"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "花费 {2} EP 在此建立新的栖息中心（须与其他中心相距超过 {0} 格）：这群动物留下。中心每回合提供 {1} EP，你在该格的动物恢复速度翻倍。对手的动物走上去就会将其夺走。"
+  },
+  {
+   "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
+   "v": "花费 {2} EP 在此建立新的栖息中心？这群{0}会留下；该中心每回合提供 {1} EP。"
+  },
+  {
+   "k": "plains",
+   "v": "平原"
+  },
+  {
+   "k": "steppe",
+   "v": "草原"
+  },
+  {
+   "k": "savanna",
+   "v": "稀树草原"
+  },
+  {
+   "k": "Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it",
+   "v": "保护色：其他玩家看不见它，AI 和野生动物不会主动攻击它；它的攻击算作伏击。回声定位和电感受能识破"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action",
+   "v": "在己方栖息中心及相邻格移动不消耗行动"
+  },
+  {
+   "k": "Fungi on or next to its tile are food: it doesn't go hungry there",
+   "v": "所在格或相邻格有真菌即视为有食物，不会挨饿"
+  },
+  {
+   "k": "+{0} actions on a turn it starts underground or on the seabed",
+   "v": "回合开始时位于地下层（含海底），行动 +{0}"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the sky",
+   "v": "回合开始时位于天空层，行动 +{0}"
+  },
+  {
+   "k": "+{0} actions on a turn it starts in the rain",
+   "v": "回合开始时所在格正在下雨，行动 +{0}"
+  },
+  {
+   "k": "Reproducing in the rain costs no EP",
+   "v": "在下雨的格子繁殖不消耗 EP"
+  },
+  {
+   "k": "Reproducing on a river or waterfall costs no EP",
+   "v": "在河流或瀑布格繁殖不消耗 EP（洄游）"
+  },
+  {
+   "k": "Deserts aren't unsuited ground for it",
+   "v": "沙漠不算不适宜地块"
+  },
+  {
+   "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
+   "v": "冻土、冰原和高山不算不适宜地块，并且可以登上高山"
+  },
+  {
+   "k": "Can attack animals up to {0} times smaller than itself",
+   "v": "可以攻击体型比自己小 {0} 倍以内的目标"
+  },
+  {
+   "k": "{0} reproduced in the rain: no EP spent",
+   "v": "{0}在雨中繁殖了：不消耗 EP"
+  },
+  {
+   "k": "{0} reproduced on the river: no EP spent",
+   "v": "{0}在河流上繁殖了：不消耗 EP"
   }
  ]
 }
