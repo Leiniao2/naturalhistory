@@ -164,7 +164,8 @@ namespace NaturalHistory.Evolution
         // The key species of the tree: the first species of each major group (Clades), the one
         // whose descendants make most of the group where several start it. About thirty in all;
         // any of them can be brought back once its period has begun (EvolutionManager.Reappear).
-        // The landmarks of their periods (Landmarks) are key species too, whatever group they start.
+        // The landmarks of their periods (Landmarks) are key species too, whatever group they start,
+        // and so are the first species of the Evolution Tree's group tiles (TreeGroups.Start).
         private static Dictionary<string, int> keys; // species → its group (index into Clades; -1 a landmark)
         private static readonly string[] Landmarks =
         {
@@ -214,6 +215,10 @@ namespace NaturalHistory.Evolution
             }
             foreach (var id in Landmarks)
                 if (GameDataLoader.GetSpecies(id) != null && !keys.ContainsKey(id)) keys[id] = -1;
+            // the first species of each All species tile's tree (TreeGroups.Start), so every tile's
+            // tree can be entered by bringing its root back once its period has begun
+            foreach (var group in TreeGroups.All)
+                if (TreeGroups.Start(group) is { } id && GameDataLoader.GetSpecies(id) != null && !keys.ContainsKey(id)) keys[id] = -1;
         }
 
         // Whether `species` can ever acquire `node` (isFunction: Function/morphology tree, else Behavior/ethology):

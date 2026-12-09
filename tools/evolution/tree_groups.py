@@ -2,7 +2,9 @@
 Check Assets/Resources/Data/tree_groups.json, the Evolution Tree's All species tiles. Each tile
 is every species of a group of taxonomy.json, less any `exclude` groups (Protozoa: Eukaryota
 less Metazoa), and may cover another (Synapsida covers Mammalia). The check: every tile's taxon
-is a group of taxonomy.json and each face is in its group; species on no tile are counted.
+is a group of taxonomy.json, each face is in its group, no two tiles start at the same species,
+and each first species can be brought back (playable, with a model: EvolutionData makes them key
+species); species on no tile are counted.
 Prints each tile's whole and own size, the tile covering it, its face and its first species,
 as Evolution/TreeGroups.cs picks it over the whole
 group: of the species with no ancestor in the group whose branch in it is at least half the
@@ -77,6 +79,7 @@ def main():
         if holders:
             over[t] = min(holders, key=lambda u: len(whole[u]))
 
+    starts = {}
     for t in tiles:
         members = whole[t]
 
@@ -97,6 +100,13 @@ def main():
         face = next(g.get("face") for g in groups if g["taxon"] == t)
         if face not in members:
             print(f"!! {t}: face {face} is not in the group")
+            problems += 1
+        if start in starts:
+            print(f"!! {t} starts at {start}, as {starts[start]} does: each tile's tree should start apart")
+            problems += 1
+        starts[start] = t
+        if start and not (species[start].get("playable") and species[start].get("model")):
+            print(f"!! {t} starts at {start}, which can't be brought back (not playable or no model)")
             problems += 1
         print(f"{len(members):5} {own[t]:4} own  {t:16} in {over.get(t, '-'):16} face {face:24} "
               f"starts at {start} ({AGES[age(start)] if start else '-'})")

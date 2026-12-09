@@ -544,6 +544,8 @@ namespace NaturalHistory.UI
             lines.Add(Evolution.EverOwned(id)
                 ? Loc.T("You once had it, and all your groups of it are gone.")
                 : EvolutionData.KeyClade(id) is { } clade ? Loc.F("A key species of the tree: the first of the {0}.", Loc.T(clade))
+                : TreeGroups.All.FirstOrDefault(g => TreeGroups.Start(g) == id) is { } tile
+                    ? Loc.F("A key species of the tree: the first of the {0}.", TreeGroups.Name(tile))
                 : Loc.T("A key species of the tree: a landmark of its period."));
             lines.Add(Loc.T("It comes back on one of your habitat centers, which keeps it fed and spares it unsuited ground; swimmers still need water and walkers land."));
             lines.Add("");

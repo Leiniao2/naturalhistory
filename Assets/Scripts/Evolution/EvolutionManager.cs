@@ -403,7 +403,8 @@ namespace NaturalHistory.Evolution
         //
         // The human player can bring a species back (Reappear) when they have none of it now, its
         // period has begun, and either they once had it, or it is one of the tree's key species
-        // (EvolutionData.KeySpecies: the first of each major group, about thirty) or one of the
+        // (EvolutionData.KeySpecies: the first of each major group, the landmarks, and the first species
+        // of each of the Evolution Tree's group tiles) or one of the
         // tree's three roots (EvolutionData.IsRoot), so a branch the
         // game has moved past isn't closed to them for good. It comes back as one group on or near one
         // of their habitat centers, with its own period's numbers (weaker than later animals). A
