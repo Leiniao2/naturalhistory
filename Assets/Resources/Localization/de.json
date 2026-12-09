@@ -32017,8 +32017,8 @@
    "v": "Drücke Esc für das Pausenmenü, wo du speichern, laden und Einstellungen ändern kannst."
   },
   {
-   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
-   "v": "Der erste Reiter des Stammbaums zeigt den ganzen Baum: Zoome mit Strg oder Cmd und dem Mausrad, und klicke auf eine Art, um ihren Zweig zu öffnen."
+   "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
+   "v": "Der erste Reiter des Evolutionsbaums zeigt eine Kachel für jede große Gruppe der Systematik: Klicke eine an, um den Baum bei ihrer ersten Art zu öffnen, dann klicke eine Art, um ihren Zweig zu öffnen."
   },
   {
    "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
@@ -32271,6 +32271,66 @@
   {
    "k": "cliffs and canyons",
    "v": "Klippen und Schluchten"
+  },
+  {
+   "k": "{0} of yours",
+   "v": "{0} davon deine"
+  },
+  {
+   "k": "Laurasiatheria",
+   "v": "Laurasiatheria"
+  },
+  {
+   "k": "Tetrapodomorpha",
+   "v": "Tetrapodomorpha"
+  },
+  {
+   "k": "Spiralia",
+   "v": "Spiralia"
+  },
+  {
+   "k": "Ferae",
+   "v": "Ferae"
+  },
+  {
+   "k": "{0}: starts with {1}",
+   "v": "{0}: beginnt mit {1}"
+  },
+  {
+   "k": "Protozoa",
+   "v": "Protozoen"
+  },
+  {
+   "k": "Sponges",
+   "v": "Schwämme"
+  },
+  {
+   "k": "Cnidarians",
+   "v": "Nesseltiere"
+  },
+  {
+   "k": "Molluscs",
+   "v": "Weichtiere"
+  },
+  {
+   "k": "Arthropods",
+   "v": "Gliederfüßer"
+  },
+  {
+   "k": "Echinoderms",
+   "v": "Stachelhäuter"
+  },
+  {
+   "k": "Chordates",
+   "v": "Chordatiere"
+  },
+  {
+   "k": "Birds",
+   "v": "Vögel"
+  },
+  {
+   "k": "Mammals",
+   "v": "Säugetiere"
   }
  ]
 }

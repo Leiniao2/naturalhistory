@@ -33393,8 +33393,8 @@
    "v": "Escape 키로 일시 정지 메뉴를 열어 저장, 불러오기, 설정 변경을 할 수 있다."
   },
   {
-   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
-   "v": "진화 계통수의 첫 탭에는 계통수 전체가 나온다. Ctrl이나 Cmd를 누른 채 휠을 굴려 확대·축소하고, 종을 클릭하면 그 가지가 열린다."
+   "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
+   "v": "진화 계통수의 첫 탭에는 분류상의 주요 무리마다 타일이 있습니다. 하나를 누르면 그 무리의 첫 종에서 계통수가 열리고, 종을 누르면 그 가지가 펼쳐집니다."
   },
   {
    "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
@@ -33647,6 +33647,54 @@
   {
    "k": "cliffs and canyons",
    "v": "절벽과 협곡"
+  },
+  {
+   "k": "{0} of yours",
+   "v": "당신의 종 {0}"
+  },
+  {
+   "k": "Ferae",
+   "v": "Ferae"
+  },
+  {
+   "k": "{0}: starts with {1}",
+   "v": "{0}: {1}에서 시작"
+  },
+  {
+   "k": "Protozoa",
+   "v": "원생동물"
+  },
+  {
+   "k": "Sponges",
+   "v": "해면동물"
+  },
+  {
+   "k": "Cnidarians",
+   "v": "자포동물"
+  },
+  {
+   "k": "Molluscs",
+   "v": "연체동물"
+  },
+  {
+   "k": "Arthropods",
+   "v": "절지동물"
+  },
+  {
+   "k": "Echinoderms",
+   "v": "극피동물"
+  },
+  {
+   "k": "Chordates",
+   "v": "척삭동물"
+  },
+  {
+   "k": "Birds",
+   "v": "새"
+  },
+  {
+   "k": "Mammals",
+   "v": "포유류"
   }
  ]
 }

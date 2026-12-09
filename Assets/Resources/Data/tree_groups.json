@@ -1,0 +1,93 @@
+{
+ "notes": "The Evolution Tree's All species tab: one tile per group of the classification, in the order life gained them. A tile is every species of its taxon in taxonomy.json (so a tile may cover another: Sauropsida covers Archosauria, which covers Aves), less any `exclude` groups (Protozoa: the eukaryotes that are not Metazoa); `name`, when given, names it instead of its taxon. Species of no tile are still in the tree, reached from a neighbour. `face` is the group's best-known species, shown on its tile; a click opens the tree on the group's first species (of its species with no ancestor in the group whose branch in it is at least half the largest such branch, the earliest; the larger branch on a tie), and the tree goes on before and after it as anywhere else. Checked by tools/evolution/tree_groups.py.",
+ "groups": [
+  {
+   "taxon": "Eukaryota",
+   "name": "Protozoa",
+   "exclude": [
+    "Metazoa"
+   ],
+   "face": "amoeba"
+  },
+  {
+   "taxon": "Porifera",
+   "name": "Sponges",
+   "face": "vauxia_gracilenta"
+  },
+  {
+   "taxon": "Cnidaria",
+   "name": "Cnidarians",
+   "face": "chironex_fleckeri"
+  },
+  {
+   "taxon": "Spiralia",
+   "face": "lumbricus_terrestris"
+  },
+  {
+   "taxon": "Mollusca",
+   "name": "Molluscs",
+   "face": "tridacna_gigas"
+  },
+  {
+   "taxon": "Ecdysozoa",
+   "face": "hallucigenia"
+  },
+  {
+   "taxon": "Arthropoda",
+   "name": "Arthropods",
+   "face": "anomalocaris"
+  },
+  {
+   "taxon": "Trilobita",
+   "face": "trilobite"
+  },
+  {
+   "taxon": "Chelicerata",
+   "face": "jaekelopterus_rhenaniae"
+  },
+  {
+   "taxon": "Hexapoda",
+   "face": "meganeura_monyi"
+  },
+  {
+   "taxon": "Echinodermata",
+   "name": "Echinoderms",
+   "face": "purple_sea_urchin"
+  },
+  {
+   "taxon": "Chordata",
+   "name": "Chordates",
+   "face": "dunkleosteus_terrelli"
+  },
+  {
+   "taxon": "Chondrichthyes",
+   "face": "otodus_megalodon"
+  },
+  {
+   "taxon": "Osteichthyes",
+   "face": "salmo_salar"
+  },
+  {
+   "taxon": "Sauropsida",
+   "face": "mosasaurus_hoffmannii"
+  },
+  {
+   "taxon": "Archosauria",
+   "face": "tyrannosaurus_rex"
+  },
+  {
+   "taxon": "Aves",
+   "name": "Birds",
+   "face": "raphus_cucullatus"
+  },
+  {
+   "taxon": "Synapsida",
+   "face": "dimetrodon_grandis"
+  },
+  {
+   "taxon": "Mammalia",
+   "name": "Mammals",
+   "face": "woolly_mammoth"
+  }
+ ]
+}

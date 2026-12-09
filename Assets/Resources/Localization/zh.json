@@ -37161,8 +37161,8 @@
    "v": "按 Escape 打开暂停菜单，可以保存、读取和更改设置。"
   },
   {
-   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
-   "v": "进化树的第一个标签页显示整棵树：按住 Ctrl 或 Cmd 滚动滚轮可以缩放，点击一个物种可以打开它的分支。"
+   "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
+   "v": "进化树的第一个标签页为每个主要分类类群列出一个方块：点击即可从该类群的第一个物种打开进化树，再点击物种展开它的分支。"
   },
   {
    "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
@@ -37415,6 +37415,50 @@
   {
    "k": "cliffs and canyons",
    "v": "峭壁与峡谷"
+  },
+  {
+   "k": "{0} of yours",
+   "v": "你拥有 {0} 种"
+  },
+  {
+   "k": "{0}: starts with {1}",
+   "v": "{0}：从{1}开始"
+  },
+  {
+   "k": "Protozoa",
+   "v": "原生动物"
+  },
+  {
+   "k": "Sponges",
+   "v": "多孔动物"
+  },
+  {
+   "k": "Cnidarians",
+   "v": "刺胞动物"
+  },
+  {
+   "k": "Molluscs",
+   "v": "软体动物"
+  },
+  {
+   "k": "Arthropods",
+   "v": "节肢动物"
+  },
+  {
+   "k": "Echinoderms",
+   "v": "棘皮动物"
+  },
+  {
+   "k": "Chordates",
+   "v": "脊索动物"
+  },
+  {
+   "k": "Birds",
+   "v": "鸟"
+  },
+  {
+   "k": "Mammals",
+   "v": "哺乳动物"
   }
  ]
 }

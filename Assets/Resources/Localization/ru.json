@@ -33725,8 +33725,8 @@
    "v": "Нажмите Esc, чтобы открыть меню паузы, где можно сохраниться, загрузиться и изменить настройки."
   },
   {
-   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
-   "v": "Первая вкладка эволюционного древа показывает всё древо: масштабируйте колесом с зажатым Ctrl или Cmd и щёлкните по виду, чтобы открыть его ветвь."
+   "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
+   "v": "На первой вкладке Древа эволюции — плитка для каждой крупной группы классификации: нажмите на неё, чтобы открыть древо с её первого вида, затем нажмите на вид, чтобы раскрыть его ветвь."
   },
   {
    "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
@@ -33979,6 +33979,58 @@
   {
    "k": "cliffs and canyons",
    "v": "обрывы и каньоны"
+  },
+  {
+   "k": "{0} of yours",
+   "v": "{0} ваших"
+  },
+  {
+   "k": "Spiralia",
+   "v": "Спиральные"
+  },
+  {
+   "k": "Ferae",
+   "v": "Ferae"
+  },
+  {
+   "k": "{0}: starts with {1}",
+   "v": "{0}: начинается с {1}"
+  },
+  {
+   "k": "Protozoa",
+   "v": "Простейшие"
+  },
+  {
+   "k": "Sponges",
+   "v": "Губки"
+  },
+  {
+   "k": "Cnidarians",
+   "v": "Стрекающие"
+  },
+  {
+   "k": "Molluscs",
+   "v": "Моллюски"
+  },
+  {
+   "k": "Arthropods",
+   "v": "Членистоногие"
+  },
+  {
+   "k": "Echinoderms",
+   "v": "Иглокожие"
+  },
+  {
+   "k": "Chordates",
+   "v": "Хордовые"
+  },
+  {
+   "k": "Birds",
+   "v": "Птицы"
+  },
+  {
+   "k": "Mammals",
+   "v": "Млекопитающие"
   }
  ]
 }

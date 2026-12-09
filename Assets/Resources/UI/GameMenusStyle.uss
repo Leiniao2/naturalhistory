@@ -1304,9 +1304,17 @@
     border-color: rgb(200, 225, 250);
 }
 
+/* Back, top left: to the page shown before (ZoologyPanel), dimmed when there is none */
 .zoology-back {
     margin-left: 0;
     margin-right: 12px;
+    border-color: rgb(200, 165, 90);
+    border-width: 2px;
+    -unity-font-style: bold;
+}
+
+.zoology-back:disabled {
+    opacity: 0.4;
 }
 
 .zoology-node-portrait {
@@ -3207,4 +3215,66 @@
 .theme-functions .trait-node.selected, .theme-behaviors .trait-node.selected {
     border-width: 4px;
     border-color: rgb(255, 255, 255);
+}
+
+/* ---------- Evolution Tree: the All species group tiles (ZoologyPanel.Groups) ----------
+   One tile per major group of animals, its best-known species painted on it; a click opens the
+   group's tree. Size as ZoologyPanel.TileWidth / TileHeight; the left edge is the period it starts in. */
+
+.zoology-group-tile {
+    position: absolute;
+    width: 300px;
+    height: 290px;
+    margin: 0;
+    padding: 8px 8px 10px 8px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    border-width: 2px;
+    border-left-width: 6px;
+    border-radius: 10px;
+    border-color: rgb(80, 86, 82);
+    background-color: rgb(46, 50, 48);
+}
+
+.zoology-group-tile:hover {
+    border-top-color: rgb(230, 230, 230);
+    border-right-color: rgb(230, 230, 230);
+    border-bottom-color: rgb(230, 230, 230);
+    background-color: rgb(58, 64, 60);
+}
+
+.zoology-group-tile.owned {
+    background-color: rgb(46, 76, 52);
+}
+
+.zoology-group-picture {
+    height: 180px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background-color: rgb(30, 33, 32);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.zoology-group-parent {
+    margin: 6px 2px 0 2px;
+    font-size: 13px;
+    color: rgb(150, 190, 220);
+    -unity-text-align: middle-left;
+}
+
+.zoology-group-name {
+    margin: 0 2px 0 2px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(240, 236, 220);
+    white-space: normal;
+    -unity-text-align: middle-left;
+}
+
+.zoology-group-count {
+    margin: 2px 2px 0 2px;
+    font-size: 14px;
+    color: rgb(180, 190, 175);
+    -unity-text-align: middle-left;
 }

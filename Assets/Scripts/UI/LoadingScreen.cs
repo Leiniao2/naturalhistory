@@ -103,7 +103,7 @@ namespace NaturalHistory.UI
             "What one player evolves never stops another from evolving the same species.",
             "The young and a group that has just evolved can't act until the next turn.",
             "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
-            "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
+            "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
             "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
             "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
             "Each habitat center earns EP every turn, and holds its tile and the six around it.",

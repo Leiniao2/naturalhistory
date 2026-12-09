@@ -32713,8 +32713,8 @@
    "v": "Pulsa Esc para abrir el menú de pausa, donde puedes guardar, cargar y cambiar los ajustes."
   },
   {
-   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
-   "v": "La primera pestaña del Árbol evolutivo muestra el árbol entero: haz zoom con Ctrl o Cmd y la rueda, y haz clic en una especie para abrir su rama."
+   "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
+   "v": "La primera pestaña del Árbol evolutivo tiene una ficha por cada gran grupo de la clasificación: haz clic en una para abrir el árbol en su primera especie y luego en una especie para abrir su rama."
   },
   {
    "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
@@ -32967,6 +32967,62 @@
   {
    "k": "cliffs and canyons",
    "v": "acantilados y cañones"
+  },
+  {
+   "k": "{0} of yours",
+   "v": "{0} tuyas"
+  },
+  {
+   "k": "Aves",
+   "v": "Aves"
+  },
+  {
+   "k": "Spiralia",
+   "v": "Spiralia"
+  },
+  {
+   "k": "Ferae",
+   "v": "Ferae"
+  },
+  {
+   "k": "{0}: starts with {1}",
+   "v": "{0}: empieza con {1}"
+  },
+  {
+   "k": "Protozoa",
+   "v": "Protozoos"
+  },
+  {
+   "k": "Sponges",
+   "v": "Esponjas"
+  },
+  {
+   "k": "Cnidarians",
+   "v": "Cnidarios"
+  },
+  {
+   "k": "Molluscs",
+   "v": "Moluscos"
+  },
+  {
+   "k": "Arthropods",
+   "v": "Artrópodos"
+  },
+  {
+   "k": "Echinoderms",
+   "v": "Equinodermos"
+  },
+  {
+   "k": "Chordates",
+   "v": "Cordados"
+  },
+  {
+   "k": "Birds",
+   "v": "Aves"
+  },
+  {
+   "k": "Mammals",
+   "v": "Mamíferos"
   }
  ]
 }

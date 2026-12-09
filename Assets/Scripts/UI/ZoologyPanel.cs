@@ -17,12 +17,14 @@ namespace NaturalHistory.UI
     // branch opens while the others close. So the whole tree can be walked a step at a time from any
     // species. Only the focus shows the groups of the
     // classification (Evolution/Taxonomy): its descendants are grouped under the phylum, class,
-    // order... they branch into, and its card names the groups it is in. Back returns to the
-    // previous focus.
+    // order... they branch into, and its card names the groups it is in. Back, at the top left,
+    // returns to the page shown before (a tree, the group tiles, another tab), one at a time.
     //
-    // The first tab, All species, starts from the three founding protists (TerritoryManager.Starters)
-    // in the first column, beside each other while one of them or what one became directly is in
-    // focus; later it opens on the species last looked at in it. A tab per species of yours along the top focuses on that one.
+    // The first tab, All species, opens on a tile for each major group of animals (ZoologyPanel.Groups,
+    // Evolution/TreeGroups); a tile opens the tree on that group's first species, and from there the
+    // tree is walked as from anywhere. The three founding protists (TerritoryManager.Starters) stand
+    // beside each other while one of them or what one became directly is in focus. A tab per
+    // species of yours along the top focuses on that one.
     //
     // Each card has icon buttons in a row on its right (UiIcons), in two slots. The first holds
     // Reappear on a species you can bring back (once yours and all lost, or a key species of the
@@ -63,17 +65,17 @@ namespace NaturalHistory.UI
 
         private readonly VisualElement overlay, canvas;
         private readonly ScrollView scroll;
-        private bool full; // the All species tab: the founders in the first column
+        private bool full; // the All species tab: the group tiles, then the trees opened from them
         private readonly Label subtitle, tip;
         private readonly SpeciesTabs speciesTabs;
         private readonly Button backButton;
         private readonly Dictionary<string, Node> nodes = new();
         private readonly List<(string from, string to, EvolutionLink link)> edges = new();
+        // every page shown before this one, for the session: tabs, tiles and trees, across closing
+        // and opening the panel; Back (top left) goes back through them one at a time
         private readonly Stack<(string focus, bool full)> history = new();
-        private string focus; // the species the view is centred on (null: just the founders)
-        // the All species tab as it was left, kept for the session: where it opens again, and its way back
-        private string fullFocus;
-        private Stack<(string focus, bool full)> fullHistory = new();
+        private bool shown; // a page has been shown (so there is one to go back to)
+        private string focus; // the species the view is centred on (null: the group tiles of All species)
         private VisualElement layer, lines; // the cards and their lines, scaled by the zoom
         private Vector2 layerSize;
         private OwnedCopy context; // the copy that evolves (from a selected animal), or null
@@ -117,29 +119,21 @@ namespace NaturalHistory.UI
             else StartFrom(id);
         }
 
-        private void StartFrom(string id)
-        {
-            KeepFull();
-            history.Clear();
-            Go(id, false);
-        }
+        // A species' own tree (its tab, a selected animal, the Encyclopedia)
+        private void StartFrom(string id) => Navigate(id, false);
 
-        // The All species tab: as it was last left (the founders, the first time), Back and all
+        // The All species tab: its group tiles
         private void ShowFull()
         {
-            if (!full)
-            {
-                history.Clear();
-                foreach (var step in fullHistory.Reverse()) history.Push(step);
-            }
             context = null;
-            Go(fullFocus, true);
+            Navigate(null, true);
         }
 
-        // Leaving the All species tab: its way back is kept for when it opens again
-        private void KeepFull()
+        // To another page, the one shown now kept for Back
+        private void Navigate(string id, bool inFull)
         {
-            if (full) fullHistory = new Stack<(string focus, bool full)>(history.Reverse());
+            if (shown && (id != focus || inFull != full)) history.Push((focus, full));
+            Go(id, inFull);
         }
 
         public void Close()
@@ -153,8 +147,7 @@ namespace NaturalHistory.UI
         private void Show(string id)
         {
             if (id == null || (id == focus && query.Length == 0)) return;
-            history.Push((focus, full));
-            Go(id, full);
+            Navigate(id, full);
         }
 
         private void Back()
@@ -168,7 +161,7 @@ namespace NaturalHistory.UI
         {
             focus = id;
             full = inFull;
-            if (full) fullFocus = id;
+            shown = true;
             ClearSearch();
             Build();
             Refresh();
@@ -218,6 +211,7 @@ namespace NaturalHistory.UI
             lines.AddToClassList("tree-lines");
             lines.generateVisualContent += DrawLines;
             layer.Add(lines);
+            if (ShowingGroups) { BuildGroups(); return; }
             var headings = new List<(string text, int column, float row)>();
 
             if (query.Length > 0) BuildSearch();
@@ -395,7 +389,10 @@ namespace NaturalHistory.UI
             var status = context != null
                 ? Loc.F("Evolving one {0}", Loc.T(GameDataLoader.GetSpecies(context.species)?.commonName))
                 : Loc.F(ready == 1 ? "{0} of your species  ·  {1} evolution ready" : "{0} of your species  ·  {1} evolutions ready", owned.Count, ready);
-            subtitle.text = full ? $"{Loc.F("All species: {0}", GameDataLoader.Species.Count(d => d != null))}  ·  {status}" : status;
+            var all = Loc.F("All species: {0}", GameDataLoader.Species.Count(d => d != null));
+            var group = full && focus != null ? TreeGroups.Of(focus) : null;
+            if (group != null) all += "  ›  " + TreeGroups.Name(group);
+            subtitle.text = full ? $"{all}  ·  {status}" : status;
             speciesTabs.Refresh(full ? SpeciesTabs.Leading : focus);
 
             foreach (var node in nodes.Values)

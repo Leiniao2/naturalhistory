@@ -35141,8 +35141,8 @@
    "v": "Escapeキーでポーズメニューを開き、セーブ、ロード、設定の変更ができる。"
   },
   {
-   "k": "The Evolution Tree's first tab shows the whole tree: zoom with Ctrl or Cmd and the wheel, and click a species to open its branch.",
-   "v": "進化系統樹の最初のタブには系統樹全体が表示される。Ctrl か Cmd を押しながらホイールでズームし、種をクリックするとその枝が開く。"
+   "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
+   "v": "進化の樹の最初のタブには分類上の主な群ごとのタイルがあります。クリックするとその群の最初の種から樹が開き、種をクリックすると枝が開きます。"
   },
   {
    "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
@@ -35395,6 +35395,54 @@
   {
    "k": "cliffs and canyons",
    "v": "崖と峡谷"
+  },
+  {
+   "k": "{0} of yours",
+   "v": "うち {0} 種があなたのもの"
+  },
+  {
+   "k": "Ferae",
+   "v": "Ferae"
+  },
+  {
+   "k": "{0}: starts with {1}",
+   "v": "{0}：{1}から始まる"
+  },
+  {
+   "k": "Protozoa",
+   "v": "原生動物"
+  },
+  {
+   "k": "Sponges",
+   "v": "海綿動物"
+  },
+  {
+   "k": "Cnidarians",
+   "v": "刺胞動物"
+  },
+  {
+   "k": "Molluscs",
+   "v": "軟体動物"
+  },
+  {
+   "k": "Arthropods",
+   "v": "節足動物"
+  },
+  {
+   "k": "Echinoderms",
+   "v": "棘皮動物"
+  },
+  {
+   "k": "Chordates",
+   "v": "脊索動物"
+  },
+  {
+   "k": "Birds",
+   "v": "鳥"
+  },
+  {
+   "k": "Mammals",
+   "v": "哺乳類"
   }
  ]
 }
