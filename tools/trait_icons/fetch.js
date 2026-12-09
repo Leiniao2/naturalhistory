@@ -1,5 +1,5 @@
 // Runs in the Google Flow project page (javascript_tool). IDS = [[id, prompt prefix]] from
-// `batch.py ids`. Downloads each generated image (full size, =s0) as nht_<id>.webp into
+// `batch.py ids`. Downloads each generated image (full size, =s0) as nht2_<id>.<ext> into
 // ~/Downloads, matching the chat image's alt text (the prompt) to the prefix; returns what it found.
 async function nhFetch(IDS) {
   // the chat shows only the first four images of each answer until "See all" is clicked
@@ -15,7 +15,7 @@ async function nhFetch(IDS) {
     const blob = await (await fetch(url)).blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `nht_${id}.${blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : 'jpg'}`;
+    a.download = `nht2_${id}.${blob.type.includes('png') ? 'png' : blob.type.includes('webp') ? 'webp' : 'jpg'}`;
     document.body.appendChild(a); a.click(); a.remove();
     await new Promise(r => setTimeout(r, 300));
     done.push(id);

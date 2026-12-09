@@ -1,15 +1,16 @@
 #!/bin/sh
-# Moves downloaded trait paintings (~/Downloads/nht_<id>.<ext>) into tools/trait_icons/raw/<id>.<ext>,
+# Moves downloaded trait pictures (~/Downloads/nht2_<id>.<ext>) into tools/trait_icons/raw2/<id>.<ext>
+# (the 2026-12-08 look; raw/ keeps the old paintings),
 # then writes each as a 256 x 256 PNG for the game:
 #   f_<item> -> Assets/Resources/TraitIcons/Functions/<item>.png
 #   b_<item> -> Assets/Resources/TraitIcons/Behaviors/<item>.png
 HERE="$(cd "$(dirname "$0")" && pwd)"
-RAW="$HERE/raw"
+RAW="$HERE/raw2"
 OUT="$HERE/../../Assets/Resources/TraitIcons"
 mkdir -p "$RAW" "$OUT/Functions" "$OUT/Behaviors"
-for f in "$HOME"/Downloads/nht_*; do
+for f in "$HOME"/Downloads/nht2_*; do
   [ -e "$f" ] || continue
-  b=$(basename "$f"); ext=${b##*.}; id=${b%.*}; id=${id#nht_}
+  b=$(basename "$f"); ext=${b##*.}; id=${b%.*}; id=${id#nht2_}
   case "$id" in *" ("*) rm -f "$f"; continue ;; esac   # browser duplicates such as "x (1)"
   mv "$f" "$RAW/$id.$ext"
 done
