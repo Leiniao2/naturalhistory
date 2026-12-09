@@ -1,0 +1,74 @@
+{
+  "taxa": [
+    {
+      "name": "Sagittariidae",
+      "parent": "Accipitriformes",
+      "rank": "family"
+    },
+    {
+      "name": "Falconiformes",
+      "parent": "Neoaves",
+      "rank": "order"
+    },
+    {
+      "name": "Falconidae",
+      "parent": "Falconiformes",
+      "rank": "family"
+    },
+    {
+      "name": "Balaenicipitidae",
+      "parent": "Pelecaniformes",
+      "rank": "family"
+    },
+    {
+      "name": "Corvidae",
+      "parent": "Passeriformes",
+      "rank": "family"
+    },
+    {
+      "name": "Piciformes",
+      "parent": "Neoaves",
+      "rank": "order"
+    },
+    {
+      "name": "Ramphastidae",
+      "parent": "Piciformes",
+      "rank": "family"
+    },
+    {
+      "name": "Apodidae",
+      "parent": "Apodiformes",
+      "rank": "family"
+    }
+  ],
+  "species": [
+    {
+      "id": "sagittarius_serpentarius",
+      "taxon": "Sagittariidae"
+    },
+    {
+      "id": "falco_peregrinus",
+      "taxon": "Falconidae"
+    },
+    {
+      "id": "harpia_harpyja",
+      "taxon": "Accipitridae"
+    },
+    {
+      "id": "balaeniceps_rex",
+      "taxon": "Balaenicipitidae"
+    },
+    {
+      "id": "corvus_corax",
+      "taxon": "Corvidae"
+    },
+    {
+      "id": "ramphastos_toco",
+      "taxon": "Ramphastidae"
+    },
+    {
+      "id": "apus_apus",
+      "taxon": "Apodidae"
+    }
+  ]
+}

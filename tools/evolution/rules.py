@@ -284,6 +284,19 @@ groups = {
  "Loriciferan":B+['Ecdysozoan','Worm'],
  "Rotifer":B+['Worm'],
  "Ribbon worm":B+['Worm'],
+ # added with the 20 birds
+ "Swift":BIRD,
+ "Rail":BIRD,
+ "Secretarybird":BIRD,
+ "Falcon":BIRD,
+ "Shoebill":BIRD,
+ "Toucan":BIRD,
+ "Cassowary":BIRD,
+ "Elephant bird":BIRD,
+ "Kiwi":BIRD,
+ "Auk":BIRD,
+ "Gamebird":BIRD,
+ "Hoatzin":BIRD,
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of

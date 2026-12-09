@@ -137,6 +137,10 @@
    "v": "팔레오세 후기 북아메리카에 살았던 닭만 한 몸길이 약 40cm의 새로, 타조, 에뮤, 티나무의 먼 친척이지만 여전히 날 수 있었다. 끝에 민감한 작은 구멍이 있는 길고 살짝 아래로 굽은 부리를 오늘날의 키위처럼 부드러운 땅에 찔러 넣어 벌레와 곤충을 찾았다. 그 친척들은 날지 못하는 거대한 새들이 날던 조상에서 나왔음을 보여 준다."
   },
   {
+   "k": "A chicken-sized, flightless, nocturnal bird of New Zealand's forests, with shaggy, hair-like brown feathers, no visible wings or tail and a long thin bill. Unusually for a bird it hunts by smell: its nostrils sit at the tip of the bill, which it probes into the soil for earthworms and grubs. It spends the day in a burrow it digs with its strong feet, and the female lays an egg about a fifth of her own weight, the largest relative to body size of any bird.",
+   "v": "뉴질랜드 숲에 사는 닭만 한 크기의 날지 못하는 야행성 새로, 털처럼 덥수룩한 갈색 깃털에 날개와 꼬리가 보이지 않고 가늘고 긴 부리를 지녔다. 새로서는 드물게 냄새로 먹이를 찾는데, 부리 끝에 있는 콧구멍으로 흙 속의 지렁이와 애벌레를 찾아낸다. 낮에는 튼튼한 발로 판 굴에서 지내며, 암컷은 자기 몸무게의 약 5분의 1에 이르는 알을 낳는다. 몸 크기에 비해 모든 새 중 가장 큰 알이다."
+  },
+  {
    "k": "A chiton a few centimetres long with a row of eight overlapping shell plates on its back, like all chitons, but with rows of long, hollow spines sticking out from them. It is the oldest chiton known from a complete specimen. It crept over the sea floor on its muscular foot, scraping algae from surfaces with its rasping tongue, while its spines kept predators at bay.",
    "v": "몸길이 몇 센티미터의 군부로, 다른 군부처럼 등에 겹쳐진 여덟 장의 껍데기판이 한 줄로 늘어서 있지만, 그 위로 길고 속이 빈 가시들이 여러 줄 튀어나와 있었다. 완전한 표본으로 알려진 가장 오래된 군부이다. 근육질의 발로 해저를 천천히 기어 다니며 치설로 표면의 조류를 긁어 먹었고, 가시로 포식자를 막았다."
   },
@@ -171,6 +175,10 @@
   {
    "k": "A crocodile-like temnospondyl about 1.5 metres long, one of the most common large animals of the Late Carboniferous coal swamps of Bohemia in the Czech Republic, about 307 million years ago. Its long, flat skull ended at the back in a pair of short, horn-like points, and its jaws were lined with sharp teeth. It lurked at the edges of swamp lakes like a crocodile, catching fish and smaller amphibians.",
    "v": "악어 비슷한 분추류로 길이 약 1.5미터이며, 약 3억 700만 년 전 체코 보헤미아의 석탄기 후기 석탄 늪에서 가장 흔한 대형 동물 중 하나였다. 길고 납작한 두개골의 뒤쪽 끝에는 짧은 뿔 같은 돌기 한 쌍이 있었고, 턱에는 날카로운 이빨이 늘어서 있었다. 악어처럼 늪 호수 가장자리에 숨어 물고기와 더 작은 양서류를 잡았다."
+  },
+  {
+   "k": "A crow-sized falcon found on every continent except Antarctica, and the fastest animal on Earth: diving on birds from high above, it reaches over 300 km/h and strikes them in mid-air with its clenched feet. Slate grey above with a black hood and moustache, it nests on cliffs and, more and more, on skyscrapers. Pesticide poisoning wiped it out across much of its range in the 1960s, but it has since made a strong comeback.",
+   "v": "까마귀만 한 크기의 매로 남극을 뺀 모든 대륙에 살며, 지구에서 가장 빠른 동물이다. 높은 곳에서 새를 향해 급강하하며 시속 300km 넘게 내리꽂히고, 움켜쥔 발로 공중에서 먹잇감을 쳐서 떨어뜨린다. 등은 청회색이고 검은 두건과 콧수염 같은 무늬가 있으며, 절벽에 둥지를 틀고 요즘은 고층 빌딩에도 점점 더 많이 둥지를 튼다. 1960년대에 농약 중독으로 많은 지역에서 사라졌지만 이후 크게 회복했다."
   },
   {
    "k": "A deep-bodied, almost disc-shaped fish about 35 cm long from the Early Jurassic seas of Europe, about 195 million years ago. Its body was armoured with thick, shiny, diamond-shaped scales, and its small mouth held peg-like and button-shaped teeth for crushing shellfish, sea urchins and other hard-shelled prey. It probably manoeuvred slowly around reefs and sea floors like a modern butterflyfish.",
@@ -237,6 +245,14 @@
    "v": "모리셔스섬에 살던 날지 못하는 거대한 비둘기로 키 약 1m, 몸무게 10~18kg이며 니코바비둘기의 가까운 친척이다. 섬에 천적이 없어 나는 능력을 잃고 땅에 둥지를 틀었으며, 크고 갈고리진 부리로 떨어진 열매와 씨앗을 먹었다. 1598년부터 들어온 선원, 쥐, 돼지, 원숭이 때문에 한 세대 만에 사라졌으며, 마지막 목격은 1662년이었다."
   },
   {
+   "k": "A flightless seabird of the North Atlantic, about 80 cm tall, black above and white below with a white patch in front of each eye and a deep, grooved bill. It was the original \"penguin\": the name was later given to the unrelated birds of the southern oceans that look like it. It swam and dived superbly with its short wings, chasing fish, but walked clumsily and bred in dense colonies on a few rocky islands. After centuries of hunting for its meat, feathers and oil, the last known pair was killed off Iceland in 1844.",
+   "v": "북대서양에 살던 날지 못하는 바닷새로, 키는 약 80 cm이고 등은 검고 배는 희며, 눈 앞에 흰 반점이 있고 홈이 파인 높은 부리를 지녔다. 원래 '펭귄'이라 불린 새가 바로 이 새였으며, 이 이름은 나중에 남쪽 바다에 사는, 생김새는 비슷하지만 계통이 다른 새들에게 붙여졌다. 짧은 날개로 뛰어나게 헤엄치고 잠수하며 물고기를 쫓았지만 땅에서는 어색하게 걸었고, 몇몇 바위섬에서 빽빽한 무리를 이루어 번식했다. 고기와 깃털, 기름을 얻으려는 사냥이 수백 년 이어진 끝에, 알려진 마지막 한 쌍이 1844년 아이슬란드 앞바다에서 죽임을 당했다."
+  },
+  {
+   "k": "A flightless, nocturnal parrot of New Zealand and the heaviest parrot in the world, up to 4 kg, with moss-green, finely barred plumage and an owl-like face. It walks and climbs through the forest eating leaves, shoots, fruit and seeds, and freezes when threatened, which worked against eagles hunting by sight but not against cats and stoats. It breeds only in years when the rimu trees fruit heavily, and males boom from hilltop bowls to call females. Saved from the brink, it now lives only on predator-free islands.",
+   "v": "뉴질랜드에 사는 날지 못하는 야행성 앵무새이자 몸무게가 4 kg에 이르는 세계에서 가장 무거운 앵무새로, 이끼 같은 녹색에 가는 가로줄무늬가 있는 깃털과 올빼미 같은 얼굴을 지녔다. 숲을 걷고 나무를 기어오르며 잎, 새순, 열매, 씨앗을 먹고, 위협을 받으면 꼼짝하지 않는다. 이 방법은 눈으로 사냥하는 독수리에게는 통했지만 고양이와 담비에게는 통하지 않았다. 리무 나무가 열매를 많이 맺는 해에만 번식하며, 수컷은 언덕 위의 오목한 자리에서 낮게 울리는 소리로 암컷을 부른다. 멸종 직전에서 구해져 지금은 포식자가 없는 섬에서만 산다."
+  },
+  {
    "k": "A fluke whose adults, only about 2 mm long, live in the gut of songbirds, while its larvae grow inside amber snails as long, branching sporocyst tubes. These push up into the snail's eye tentacles and swell them into fat, pulsating sausages ringed with green, white and brown, and the infected snail, which would normally hide, climbs into the light on top of the plants. Birds peck off the throbbing tentacles as if they were caterpillars and swallow the larvae, completing the cycle; the snail often survives and regrows the tentacle. The oldest fossil fluke eggs, found in fossil droppings, date from the Early Cretaceous.",
    "v": "성체는 몸길이 약 2mm로 명금류의 장에 사는 흡충이며, 유생은 호박달팽이 몸속에서 길고 가지 친 포자낭 관으로 자란다. 이 관이 달팽이의 눈 더듬이로 밀고 들어가 초록·흰색·갈색 띠를 두른 통통하고 맥동하는 소시지처럼 부풀리며, 감염된 달팽이는 원래 숨어 지내야 하는데도 식물 꼭대기의 밝은 곳으로 기어오른다. 새들은 맥동하는 더듬이를 애벌레로 착각해 쪼아 먹고 유생을 삼켜 생활사가 완성된다. 달팽이는 살아남아 더듬이를 다시 기르는 경우가 많다. 가장 오래된 흡충 알 화석은 분석 화석에서 발견되었으며 백악기 전기의 것이다."
   },
@@ -279,6 +295,10 @@
   {
    "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it walked rather than ran.",
    "v": "후기 마이오세 오스트레일리아 중부에 살던 거대한 날지 못하는 새로, 키 약 3미터에 몸무게가 600킬로그램에 이르러 역사상 가장 무거운 새 가운데 하나다. 크고 두꺼운 부리를 가졌지만 오리와 거위의 먼 친척이며, 질긴 잎과 열매, 씨앗을 먹었을 가능성이 크다. 다리는 굵고 날개는 아주 작아서 달리기보다는 걸어 다녔다."
+  },
+  {
+   "k": "A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests. Its eggs, over 30 cm long and holding about 8 litres, were the largest eggs of any known animal. Its closest living relatives are the kiwis of New Zealand; it died out about 1000 years ago, after people settled the island.",
+   "v": "마다가스카르에 살던 거대한 날지 못하는 새로, 키 약 3 m에 몸무게가 수백 kg에 이르러 지금까지 살았던 가장 무거운 새 가운데 하나이다. 기둥 같은 굵은 다리, 퇴화한 날개, 작은 머리를 지녔으며 섬의 숲에서 잎과 열매를 먹었다. 길이 30 cm가 넘고 약 8리터가 들어가는 알은 알려진 동물 중 가장 큰 알이다. 가장 가까운 현생 친척은 뉴질랜드의 키위이며, 사람이 섬에 정착한 뒤 약 1000년 전에 멸종했다."
   },
   {
    "k": "A giant jaw worm from the Devonian seas, known from its jaws, which were up to a centimetre long, far larger than those of any other fossil bristle worm. Compared with living relatives, the whole animal was probably more than a metre long. Like today's bobbit worms it was likely an ambush predator that hid in the sea floor and snatched passing animals with its big, toothed pincer-like jaws.",
@@ -333,6 +353,10 @@
    "v": "후기 트라이아스기인 약 2억 2000만 년 전 아르헨티나 라리오하에서 발견된 길이 약 6.5미터의 육중한 초기 목긴 공룡이다. 두 발로 걷던 친척 플라테오사우루스와 달리 굵은 네 다리로 걸으며, 큰 몸통과 긴 목, 그리고 식물을 훑어 먹는 나뭇잎 모양 이빨이 난 작은 머리를 지탱했다. 등뼈 속의 빈 공간이 몸무게를 줄여 주었는데, 이는 나중에 거대한 용각류가 사용한 방식이었다."
   },
   {
+   "k": "A heavy flightless bird of the rainforests of New Guinea and north-eastern Australia, up to 1.8 m tall and 60 kg, with coarse black plumage, a bare blue neck with red wattles and a tall horny casque on its head. It eats mostly fallen fruit, swallowing it whole and spreading the seeds of many rainforest trees. Its inner toe carries a dagger-like claw up to 12 cm long, and a kick from a cornered cassowary can be deadly. The male alone incubates the eggs and guards the striped chicks.",
+   "v": "뉴기니와 오스트레일리아 북동부의 열대우림에 사는 날지 못하는 무거운 새로, 키 1.8 m, 몸무게 60 kg에 이른다. 거칠고 검은 깃털, 붉은 육수가 달린 맨살의 파란 목, 머리 위의 높은 각질 투구가 특징이다. 주로 떨어진 열매를 통째로 삼켜 여러 열대우림 나무의 씨앗을 퍼뜨린다. 안쪽 발가락에는 길이 12 cm에 이르는 단검 같은 발톱이 있어, 궁지에 몰린 화식조의 발차기는 치명적일 수 있다. 알을 품고 줄무늬 새끼를 지키는 것은 수컷뿐이다."
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "약 5000만 년 전 에오세 유럽과 북아메리카 바다에 살았던 폭 8~12cm의 무겁고 부푼 조개이다. 두껍고 둥근 세모꼴 껍데기에는 윗면이 평평한 넓은 방사륵이 약 20개 있었고, 각정은 앞쪽으로 말려 있었다. 따뜻한 연안 바다의 모래 속에 얕게 파묻혀 플랑크톤을 걸러 먹었으며, 당시 가장 흔한 대형 조개 중 하나였다."
   },
@@ -355,6 +379,10 @@
   {
    "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
    "v": "남아시아와 동남아시아의 연못과 논에 사는, 몸길이 8cm에 이르는 납작한 올리브 갈색의 거대한 노린재다. 수초 사이에 숨어 기다리다가 갈고리 모양 앞다리로 물고기, 개구리, 올챙이를 붙잡고 주둥이로 찔러 먹이를 마비시키고 살을 녹이는 침을 주입한다. 수컷은 물 위 줄기에 낳은 알을 지킨다. 태국에서는 별미로 먹는다."
+  },
+  {
+   "k": "A huge, stork-like bird up to 1.4 m tall from the papyrus swamps of East and Central Africa, named for its enormous clog-shaped bill. It stands motionless for hours, then lunges and collapses onto its prey, mostly lungfish and catfish, which it beheads with the sharp edges of its bill. Its closest relatives are the pelicans and the hamerkop.",
+   "v": "동아프리카와 중앙아프리카의 파피루스 습지에 사는, 키가 최대 1.4m에 이르는 황새 닮은 거대한 새로, 나막신 모양의 커다란 부리에서 이름이 왔다. 몇 시간이고 꼼짝 않고 서 있다가 갑자기 달려들어 먹잇감 위로 몸을 던지는데, 주로 폐어와 메기를 잡아 날카로운 부리 가장자리로 머리를 잘라 낸다. 가장 가까운 친척은 펠리컨과 망치머리황새이다."
   },
   {
    "k": "A hyolith, a member of a vanished group of animals with a cone-shaped shell closed by a lid, from the Burgess Shale of Canada. A pair of long, curved spines stuck out from under the lid and propped it up on the seabed. Fossils with soft parts show it fed with a ring of tentacles, like brachiopods, which settled a long debate about what hyoliths were. It can shut itself in its shell but cannot fight.",
@@ -383,6 +411,10 @@
   {
    "k": "A large cowrie of Indo-Pacific coral reefs, up to about 15 cm long, with a domed, glossy shell spotted black on white like a leopard. By day it hides under coral; at night it spreads its mottled, papilla-covered mantle over the whole shell, which keeps the shell polished, and grazes on algae and sponges. Cowrie shells were long used as money in Africa and Asia and are still prized by collectors.",
    "v": "인도태평양 산호초에 사는 커다란 개오지로, 길이가 약 15센티미터에 이르며, 둥근 지붕 모양의 반질반질한 껍데기는 흰 바탕에 표범 같은 검은 점이 박혀 있다. 낮에는 산호 밑에 숨어 있다가 밤이 되면 돌기로 덮인 얼룩덜룩한 외투막을 펼쳐 껍데기 전체를 감싸 윤기 나게 유지하며, 조류와 해면을 먹는다. 개오지 껍데기는 아프리카와 아시아에서 오랫동안 화폐로 쓰였고 지금도 수집가들이 아낀다."
+  },
+  {
+   "k": "A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring. It had a short, blunt skull with a few teeth in the upper jaw and a short tail. Fossils with seeds packed in the crop show that it fed on plant seeds.",
+   "v": "약 1억 2000만 년 전 중국 러허 숲에 살았던 큰 초기 새로, 매우 길고 넓은 날개를 가졌다. 팔이 다리보다 약 1.5배 길어 활공하며 높이 나는 데 알맞은 몸이었다. 두개골은 짧고 뭉툭했으며 위턱에만 이빨이 몇 개 있었고 꼬리는 짧았다. 모이주머니에 씨앗이 가득 찬 화석을 보면 식물의 씨앗을 먹었음을 알 수 있다."
   },
   {
    "k": "A large freshwater snail from South America with a round, olive to yellow-brown shell up to about 7 cm, banded in dark brown. It breathes both with a gill and with a lung, raising a long tube to the surface for air, and lays clutches of bright pink eggs on stems above the water. Introduced to Asia as food, it escaped into rice paddies and became one of the world's worst invasive pests, eating young rice plants.",
@@ -415,6 +447,10 @@
   {
    "k": "A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets. Like them it probably lived in colonies, building nests of paper made from chewed plant fibres, and hunted caterpillars and other insects to feed its larvae. Workers defended the nest together with painful stings.",
    "v": "미국 콜로라도주 플로리선트의 약 3,400만 년 전 후기 에오세 호수 지층에서 발견된 대형 쌍살벌 무리로, 오늘날의 쌍살벌, 땅벌, 장수말벌과 가까운 친척이다. 그들처럼 군체를 이루어 살며 씹은 식물 섬유로 종이 둥지를 짓고, 애벌레를 먹이려고 애벌레 등 곤충을 사냥했을 것이다. 일벌들은 아픈 독침으로 함께 둥지를 지켰다."
+  },
+  {
+   "k": "A large pheasant of the forests and farmland of India and Sri Lanka, the male with an iridescent blue neck and breast, a fan-shaped crest and a train of about 200 long feathers marked with shimmering eyespots. He raises and shivers the train in a fan to court females, who choose the males with the finest display. Peafowl eat seeds, fruit, insects, lizards and even small snakes, roost high in trees at night and give loud alarm calls when a tiger or leopard is near.",
+   "v": "인도와 스리랑카의 숲과 농경지에 사는 큰 꿩류로, 수컷은 금속광택이 나는 파란 목과 가슴, 부채 모양의 볏, 반짝이는 눈알 무늬가 있는 약 200개의 긴 깃털로 된 꽁지깃을 지녔다. 수컷은 이 깃털을 부채처럼 세워 펼치고 떨어 암컷에게 구애하며, 암컷은 가장 멋진 과시를 하는 수컷을 고른다. 공작은 씨앗, 열매, 곤충, 도마뱀, 작은 뱀까지 먹고, 밤에는 높은 나무에서 자며 호랑이나 표범이 다가오면 크게 경고음을 낸다."
   },
   {
    "k": "A large plant eater, about 3 metres long, from the Early to Middle Triassic of South Africa, about 245 million years ago, and a distant relative of mammals. It had a barrel-shaped body, sturdy legs, a long, high snout ending in a horny beak and a pair of short tusks. It sheared tough plants with its beak and was one of the biggest land animals of its time.",
@@ -491,6 +527,10 @@
   {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "길이 약 1.5미터의 몸이 긴 초기 사지동물로, 약 3억 3000만 년 전 웨스트버지니아주의 석탄기 전기 암석에서 발견되었다. 납작하고 넓은 머리에는 물속의 움직임을 감지하는 옆줄 계통의 홈이 새겨져 있었고, 작은 다리와 엉덩이 앞쪽에 척추뼈가 약 40개 있는 뱀장어 같은 몸을 가졌다. 거의 평생을 물속에서 살며 몸을 좌우로 물결치듯 움직여 헤엄치고 물고기를 낚아챘다."
+  },
+  {
+   "k": "A long-legged bird of prey of the African savanna, up to 1.3 m tall, that hunts on foot, walking 20 to 30 km a day through the grass. It kills snakes, lizards and rodents by stamping on them with lightning kicks that land in a few hundredths of a second with several times its own weight behind them. A crest of long black quills on its nape is said to have given it its name, after clerks who tucked quill pens behind their ears.",
+   "v": "아프리카 사바나에 사는 다리가 긴 맹금류로, 키가 최대 1.3m에 이른다. 걸어 다니며 사냥하고 하루에 풀밭을 20~30km나 걷는다. 뱀과 도마뱀, 설치류를 번개 같은 발차기로 짓밟아 죽이는데, 한 번의 발차기는 수백분의 1초 만에 몸무게의 몇 배에 이르는 힘으로 내리꽂힌다. 영어 이름은 깃펜을 귀 뒤에 꽂은 서기를 닮은, 뒷머리의 길고 검은 깃털 볏에서 왔다고 한다."
   },
   {
    "k": "A loriciferan less than half a millimetre long, its body sheathed in a vase-shaped corset of cuticle plates from which a spiny head pokes out. It lives three and a half kilometres down in the salty, oxygen-free brine of the L'Atalante basin in the Mediterranean, and was reported as the first animal to spend its whole life without oxygen, its cells powered by hydrogenosome-like organelles instead of mitochondria. Loriciferans are known back to the late Cambrian.",
@@ -749,6 +789,10 @@
    "v": "약 1억 6000만 년 전 중국 북서부 후기 쥐라기에 살았던, 목이 긴 날씬한 수각류로 몸길이는 약 1.7미터이다. 어린 개체에게는 이빨이 있었지만 다 자라면 이빨이 모두 빠지고 각질 부리가 생겼으며, 돌을 삼켜 위에서 식물을 갈았다. 육식 공룡의 후손이 초식으로 돌아선 셈이다. 팔은 아주 작았고 손가락은 뭉툭했다. 이름은 '빠져나오지 못한 진흙 도마뱀'이라는 뜻으로, 고대 진흙 구덩이에 갇힌 골격에서 유래했다."
   },
   {
+   "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
+   "v": "몸이 가늘고 뜸부기를 닮은 땅 위의 새로, 다리와 발가락이 길고 꼬리가 유난히 길었다. 약 4700만 년 전 독일 메셀 호숫가 숲에서 가장 흔한 새였으며, 그곳에서 골격 수백 점이 발견되었다. 아마 숲 바닥과 호숫가를 걸으며 곤충과 지렁이, 작은 동물을 쪼아 먹었고, 짧은 거리만 날았을 것이다. 오늘날의 뜸부기, 두루미와 가까운 멸종한 과에 속한다."
+  },
+  {
    "k": "A slender, upside-down cone up to about 15 cm tall from Newfoundland, about 565 million years old. It stood point-down in the sediment and widened to an open top, and may have been an early sponge that drew water in through its walls and pumped it out of the top. If so, it is one of the oldest sponges large enough to see.",
    "v": "뉴펀들랜드에서 발견된 높이 약 15cm에 이르는 가느다란 거꾸로 선 원뿔로, 약 5억 6500만 년 전에 살았다. 뾰족한 끝을 퇴적물에 박고 서서 위로 넓어지며 열린 꼭대기를 이루었고, 몸벽으로 물을 빨아들여 꼭대기로 내보내는 초기 해면이었을 수 있다. 그렇다면 맨눈으로 볼 수 있는 크기의 해면 가운데 가장 오래된 것 중 하나다."
   },
@@ -811,6 +855,10 @@
   {
    "k": "A small early tetrapod about 25 centimetres long whose name means 'creature from the black lagoon', found in the rocks of an ancient volcanic lake in Scotland, about 335 million years old. It mixed features of several early tetrapod groups, with a short head, large keyhole-shaped eye openings and slim limbs, and is thought to be a small relative of the baphetids. It probably hunted insects, scorpions and other small animals around the warm lake shores.",
    "v": "길이 약 25센티미터의 작은 초기 사지동물로, 이름은 '검은 석호에서 온 괴물'이라는 뜻이며, 약 3억 3500만 년 전 스코틀랜드의 고대 화산호 암석에서 발견되었다. 여러 초기 사지동물 무리의 특징이 섞여 있어 짧은 머리, 열쇠 구멍 모양의 큰 눈구멍, 가는 다리를 가졌으며, 바페테스류의 작은 친척으로 여겨진다. 아마 따뜻한 호숫가에서 곤충, 전갈, 다른 작은 동물을 사냥했을 것이다."
+  },
+  {
+   "k": "A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs. It had a big head with a long, slender snout armed with a few large, hooked teeth only at the tip, long wings and short legs suited to perching. It has been compared to a kingfisher, swooping from branches to snatch fish or large insects.",
+   "v": "작은 반조류다. 반조류는 백악기에 가장 흔한 새였으며 공룡과 함께 사라졌다. 큰 머리에 가늘고 긴 주둥이가 있었고, 주둥이 끝에만 크고 갈고리 모양의 이빨이 몇 개 있었다. 날개는 길고 다리는 짧아 나뭇가지에 앉기에 알맞았다. 물총새에 비유되며, 나뭇가지에서 내리꽂듯 날아 물고기나 큰 곤충을 낚아챘을 것으로 보인다."
   },
   {
    "k": "A small freshwater mussel 2-3 cm long with a pointed, triangular shell striped with dark zigzags, native to the rivers around the Black and Caspian Seas. It anchors itself to any hard surface with byssus threads and breeds so fast that it forms crusts of thousands per square metre. Carried in ships' ballast water, it has invaded lakes and rivers across Europe and North America, clogging water pipes and smothering native mussels.",
@@ -891,6 +939,10 @@
   {
    "k": "A small, curved tube a few centimetres long from southern China, about 550 million years old. It was built as a stack of nested funnels with flared rims, like a pile of ice-cream cones, from tough organic material that was barely mineralised. A close relative of Cloudina, it shows what tube-dwelling animals were like just before skeletons became common.",
    "v": "중국 남부에서 발견된 길이 수 cm의 작고 휜 관으로, 약 5억 5000만 년 전에 살았다. 테두리가 벌어진 깔때기를 겹겹이 쌓은 모양으로, 아이스크림콘을 포개 놓은 듯했으며, 거의 광물화되지 않은 질긴 유기물로 만들어졌다. 클라우디나의 가까운 친척으로, 골격이 널리 퍼지기 직전 관 속에 살던 동물의 모습을 보여 준다."
+  },
+  {
+   "k": "A small, dark bird that spends almost its whole life on the wing: it feeds, drinks, sleeps and mates in the air, and young birds may stay aloft for nearly two years before they first land to breed. It catches flying insects in its wide gape and migrates every year between Europe and Africa south of the Sahara. Despite looking like swallows, swifts are closest to the hummingbirds.",
+   "v": "작고 거무스름한 새로, 거의 평생을 날개 위에서 보낸다. 공중에서 먹고 마시고 자고 짝짓기하며, 어린 새는 처음 번식하러 내려앉기까지 2년 가까이 계속 날아다니기도 한다. 넓게 벌어지는 입으로 날아다니는 곤충을 잡고, 해마다 유럽과 사하라 이남 아프리카 사이를 오간다. 제비를 닮았지만 가장 가까운 친척은 벌새이다."
   },
   {
    "k": "A small, early praying mantis from the Early Cretaceous Crato limestone of Brazil, about 115 million years old. Besides its spiny, grasping forelegs, its middle legs were also long and spiny, so it probably used two pairs of legs to seize prey, unlike modern mantises. Its short neck and spotted forewings show how the mantis body plan was still being put together.",
@@ -1029,6 +1081,10 @@
    "v": "페름기 후기 독일과 잉글랜드의 체히슈타인 해에 살았던, 은상어의 친척인 이상하게 납작한 물고기이다. 넓은 몸과 날개 같은 거대한 가슴지느러미로 홍어와 많이 닮았으며, 바닥에 엎드리거나 바닥 위를 미끄러지듯 헤엄쳤다. 입안에는 서로 겹친 으깨는 이빨이 여러 줄 있어 완족동물 같은 조개류를 깨뜨려 먹었다."
   },
   {
+   "k": "A strange, pheasant-sized bird of the flooded forests of the Amazon and Orinoco, with a spiky crest, bare blue face and red eyes. It is the only bird that lives on leaves digested by bacteria in a huge crop, like a cow's stomach, which gives it a manure-like smell and its nickname, stinkbird. It flies only weakly, and its chicks have two claws on each wing: threatened, they drop into the water below the nest, then climb back up through the branches. It has no close living relatives.",
+   "v": "아마존강과 오리노코강의 범람림에 사는 꿩만 한 크기의 기묘한 새로, 뾰족뾰족한 볏, 맨살의 파란 얼굴, 붉은 눈을 지녔다. 소의 위처럼 커다란 모이주머니 속 세균이 발효시켜 소화한 잎을 먹고 사는 유일한 새로, 그 때문에 거름 같은 냄새가 나서 '냄새나는 새'라는 별명을 얻었다. 나는 힘은 약하며, 새끼는 날개마다 발톱이 두 개씩 있다. 위협을 받으면 새끼는 둥지 아래 물로 뛰어들었다가 나뭇가지를 타고 다시 기어오른다. 가까운 현생 친척이 없다."
+  },
+  {
    "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
    "v": "층공충이라 불리는 암초를 만드는 해면으로, 데본기 중후기 바다에서 흔히 지름 50센티미터가 넘는 층층이 쌓인 돌 돔을 만들었다. 골격은 작은 기둥으로 이어진 얇은 층으로 이루어졌고, 표면에는 물을 빨아들이는 작은 돌기가 있었다. 산호와 함께 지구 역사상 가장 큰 암초를 쌓았지만 데본기 후기 대멸종으로 사라졌다."
   },
@@ -1079,6 +1135,10 @@
   {
    "k": "A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago. It was found perfectly preserved inside a fossil dropping, probably from the small dinosaur relative Silesaurus, which swallowed it by accident with its food. Short, very rounded and shiny, it probably grazed on algae on wet ground at the water's edge, like its living relatives.",
    "v": "길이 2밀리미터도 안 되는 아주 작은 딱정벌레로, 후기 트라이아스기인 약 2억 3000만 년 전 폴란드에서 발견되었다. 똥 화석 속에서 완벽하게 보존된 채 발견되었는데, 이 똥은 아마도 작은 공룡 친척인 실레사우루스의 것으로, 먹이와 함께 실수로 삼킨 것이다. 몸이 짧고 아주 둥글며 반짝였고, 살아 있는 친척들처럼 물가의 축축한 땅에서 조류를 뜯어 먹었을 것이다."
+  },
+  {
+   "k": "A tiny bird from the early Eocene Green River lakes of Wyoming, about 51 million years ago, an early relative of both swifts and hummingbirds. Its wings were shorter than a modern swift's and not built for hovering, but suited to agile flight among trees, where it caught insects on the wing. Pigment structures preserved in its feathers show that it was black.",
+   "v": "약 5100만 년 전 에오세 전기 미국 와이오밍주 그린리버 호수 지대에 살았던 아주 작은 새로, 칼새와 벌새 모두의 초기 친척이다. 날개는 오늘날의 칼새보다 짧아 정지 비행에는 맞지 않았지만 나무 사이를 날렵하게 나는 데 알맞았고, 날면서 곤충을 잡았다. 깃털에 남은 색소 구조를 보면 몸이 검은색이었다."
   },
   {
    "k": "A tiny domed disc about 1 cm across from South Australia, about 555 million years old, with a sunken five-rayed star in the middle and a rim of short ridges. Its five-fold symmetry has led some scientists to suggest it was one of the earliest echinoderms, the group of sea stars and sea urchins. Its name comes from a giant serpent in the stories of the Adnyamathanha people.",
@@ -1193,6 +1253,14 @@
    "v": "악티노스트로마"
   },
   {
+   "k": "Aepyornithidae",
+   "v": "코끼리새과"
+  },
+  {
+   "k": "Aepyornithiformes",
+   "v": "코끼리새목"
+  },
+  {
    "k": "Aeshnidae",
    "v": "왕잠자리과"
   },
@@ -1215,6 +1283,10 @@
   {
    "k": "Albumares",
    "v": "알부마레스"
+  },
+  {
+   "k": "Alcidae",
+   "v": "바다오리과"
   },
   {
    "k": "Aldanella",
@@ -1301,6 +1373,10 @@
    "v": "에오세 후기에서 올리고세 전기에 이집트의 늪지 숲에 살았던 코끼리의 초기 친척으로, 몸길이 약 2.5m, 어깨높이 1.3m였다. 아마 짧은 코가 있었고, 위턱에는 한 쌍의 짧은 엄니, 아래턱에는 삽 같은 납작한 앞니가 있어 수생 식물을 잘라 떠냈다. 코끼리의 긴 코와 엄니가 어떻게 시작되었는지 보여 준다."
   },
   {
+   "k": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Some skeletons have fish in the stomach, while others hold many small stones swallowed to grind plant food, which suggests it changed its diet with the seasons.",
+   "v": "약 1억 2000만 년 전 중국 북동부의 호숫가에 살았던 현생 조류의 초기 친척이다. 길고 낮은 주둥이에 작은 이빨이 많이 줄지어 있었고, 오늘날의 새처럼 부채꼴 꽁지깃을 가졌다. 어떤 골격은 위에 물고기가 들어 있고, 다른 골격에는 식물을 갈아 부수려고 삼킨 작은 돌이 가득해, 계절에 따라 먹이를 바꾸었던 것으로 보인다."
+  },
+  {
    "k": "An early roller, a small bird about 18 cm long from the early Eocene Green River lakes of Wyoming. Like living rollers it probably watched from a perch and swooped down on large insects and small animals. Today rollers live only in the Old World, but this and other fossils show that they once lived in North America too.",
    "v": "에오세 전기 와이오밍주 그린리버 호수에 살았던 몸길이 약 18cm의 작은 새로, 초기 파랑새류다. 살아 있는 파랑새처럼 횃대에서 지켜보다가 큰 곤충과 작은 동물에게 내리꽂혔을 것이다. 오늘날 파랑새는 구대륙에만 살지만 이 화석과 다른 화석들은 한때 북아메리카에도 살았음을 보여 준다."
   },
@@ -1375,6 +1451,18 @@
   {
    "k": "Aplysiidae",
    "v": "군소과"
+  },
+  {
+   "k": "Apodidae",
+   "v": "칼새과"
+  },
+  {
+   "k": "Apterygidae",
+   "v": "키위과"
+  },
+  {
+   "k": "Apterygiformes",
+   "v": "키위목"
   },
   {
    "k": "Aquilonifer",
@@ -1485,6 +1573,10 @@
    "v": "매미아목"
   },
   {
+   "k": "Auk",
+   "v": "바다오리"
+  },
+  {
    "k": "Aulacoceras",
    "v": "아울라코케라스"
   },
@@ -1499,6 +1591,10 @@
   {
    "k": "Babinka",
    "v": "바빈카"
+  },
+  {
+   "k": "Balaenicipitidae",
+   "v": "넓적부리황새과"
   },
   {
    "k": "Banffia",
@@ -1729,6 +1825,18 @@
    "v": "카세아"
   },
   {
+   "k": "Cassowary",
+   "v": "화식조"
+  },
+  {
+   "k": "Casuariidae",
+   "v": "화식조과"
+  },
+  {
+   "k": "Casuariiformes",
+   "v": "화식조목"
+  },
+  {
    "k": "Ceratodus",
    "v": "케라토두스"
   },
@@ -1829,8 +1937,16 @@
    "v": "유럽소금쟁이"
   },
   {
+   "k": "Common Raven",
+   "v": "큰까마귀"
+  },
+  {
    "k": "Common Scorpionfly",
    "v": "유럽밑들이"
+  },
+  {
+   "k": "Common Swift",
+   "v": "유럽칼새"
   },
   {
    "k": "Conotubus",
@@ -1843,6 +1959,10 @@
   {
    "k": "Continenticola",
    "v": "육수아목"
+  },
+  {
+   "k": "Corvidae",
+   "v": "까마귀과"
   },
   {
    "k": "Corydalidae",
@@ -2029,6 +2149,14 @@
    "v": "엘렉트로테틱스"
   },
   {
+   "k": "Elephant Bird",
+   "v": "코끼리새"
+  },
+  {
+   "k": "Elephant bird",
+   "v": "코끼리새"
+  },
+  {
    "k": "Elonichthys",
    "v": "엘로닉티스"
   },
@@ -2049,6 +2177,10 @@
    "v": "황제펭귄"
   },
   {
+   "k": "Enantiornithes",
+   "v": "반조류"
+  },
+  {
    "k": "Enchodus",
    "v": "엔코두스"
   },
@@ -2067,6 +2199,14 @@
   {
    "k": "Eoarthropleura",
    "v": "에오아르트로플레우라"
+  },
+  {
+   "k": "Eocypselidae",
+   "v": "에오키프셀루스과"
+  },
+  {
+   "k": "Eocypselus",
+   "v": "에오키프셀루스"
   },
   {
    "k": "Eopelobates",
@@ -2153,6 +2293,18 @@
    "v": "에우사르카나"
   },
   {
+   "k": "Falcon",
+   "v": "매류"
+  },
+  {
+   "k": "Falconidae",
+   "v": "매과"
+  },
+  {
+   "k": "Falconiformes",
+   "v": "매목"
+  },
+  {
    "k": "Fasciolidae",
    "v": "간질과"
   },
@@ -2191,6 +2343,14 @@
   {
    "k": "Galapagos Giant Tortoise",
    "v": "갈라파고스땅거북"
+  },
+  {
+   "k": "Galliformes",
+   "v": "닭목"
+  },
+  {
+   "k": "Gamebird",
+   "v": "꿩류"
   },
   {
    "k": "Gar",
@@ -2293,6 +2453,10 @@
    "v": "메뚜기"
   },
   {
+   "k": "Great Auk",
+   "v": "큰바다쇠오리"
+  },
+  {
    "k": "Great Scallop",
    "v": "큰가리비"
   },
@@ -2323,6 +2487,10 @@
   {
    "k": "Groenlandaspis",
    "v": "그린란다스피스"
+  },
+  {
+   "k": "Gruiformes",
+   "v": "두루미목"
   },
   {
    "k": "Gryphaea",
@@ -2363,6 +2531,10 @@
   {
    "k": "Harpactocarcinus",
    "v": "하르팍토카르키누스"
+  },
+  {
+   "k": "Harpy Eagle",
+   "v": "부채머리수리"
   },
   {
    "k": "Heals {0}% more of its HP when resting",
@@ -2433,6 +2605,10 @@
    "v": "히푸리테스"
   },
   {
+   "k": "Hoatzin",
+   "v": "호아친"
+  },
+  {
    "k": "Horsehair worm",
    "v": "연가시"
   },
@@ -2461,6 +2637,10 @@
    "v": "이나리아"
   },
   {
+   "k": "Indian Peafowl",
+   "v": "인도공작"
+  },
+  {
    "k": "Inoceramid",
    "v": "이노케라무스류"
   },
@@ -2479,6 +2659,22 @@
   {
    "k": "Jefferson's Scallop",
    "v": "제퍼슨가리비"
+  },
+  {
+   "k": "Jeholornis",
+   "v": "제홀로르니스"
+  },
+  {
+   "k": "Jeholornithidae",
+   "v": "제홀로르니스과"
+  },
+  {
+   "k": "Jeholornithiformes",
+   "v": "제홀로르니스목"
+  },
+  {
+   "k": "Kakapo",
+   "v": "카카포"
   },
   {
    "k": "Kannemeyeria",
@@ -2503,6 +2699,10 @@
   {
    "k": "King Cobra",
    "v": "킹코브라"
+  },
+  {
+   "k": "Kiwi",
+   "v": "키위"
   },
   {
    "k": "Kootenayscolex",
@@ -2611,6 +2811,14 @@
   {
    "k": "Lobster",
    "v": "바닷가재"
+  },
+  {
+   "k": "Longipterygidae",
+   "v": "롱기프테릭스과"
+  },
+  {
+   "k": "Longipteryx",
+   "v": "롱기프테릭스"
   },
   {
    "k": "Loricifera",
@@ -2763,6 +2971,14 @@
   {
    "k": "Mesopsychidae",
    "v": "메소프시케과"
+  },
+  {
+   "k": "Messelornis",
+   "v": "메셀로르니스"
+  },
+  {
+   "k": "Messelornithidae",
+   "v": "메셀로르니스과"
   },
   {
    "k": "Metaxytherium",
@@ -2933,6 +3149,10 @@
    "v": "님바돈"
   },
   {
+   "k": "North Island Brown Kiwi",
+   "v": "북섬갈색키위"
+  },
+  {
    "k": "Northern Giant Hornet",
    "v": "장수말벌"
   },
@@ -3019,6 +3239,14 @@
   {
    "k": "One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a paddle-like horn on its forehead to pin its prey. Hell ants lived in colonies like modern ants but vanished with the dinosaurs.",
    "v": "지옥개미의 하나로, 9900만 년 전 미얀마 호박 속에 보존된 개미의 초기 갈래다. 낫 모양의 큰턱은 옆이 아니라 위쪽으로 휘둘러져, 이마에 있는 노 모양의 뿔에 맞부딪치며 닫혀 먹이를 꽉 붙잡았다. 지옥개미는 현대 개미처럼 군집을 이루어 살았지만 공룡과 함께 사라졌다."
+  },
+  {
+   "k": "One of the largest and most powerful eagles, about 1 m long with a 2 m wingspan, that hunts in the canopy of the rainforests of Central and South America. Its talons are up to 13 cm long, as long as a grizzly bear's claws, and it snatches sloths and monkeys from the branches. A pair raises a single chick only every two to three years. It is named after the harpies, the winged monsters of Greek myth.",
+   "v": "가장 크고 힘센 수리 가운데 하나로, 몸길이 약 1m, 날개 편 길이 2m이며 중남미 열대우림의 수관층에서 사냥한다. 발톱은 길이가 최대 13cm로 회색곰의 발톱만큼 길며, 나뭇가지에서 나무늘보와 원숭이를 낚아챈다. 한 쌍이 2~3년에 한 번 새끼 한 마리만 기른다. 영어 이름은 그리스 신화의 날개 달린 괴물 하르피이아에서 왔다."
+  },
+  {
+   "k": "One of the largest birds of the Early Cretaceous forests of north-eastern China, about 120 million years ago. Like Archaeopteryx it still had a long bony tail, here ending in a frond of feathers, with a second small fan of feathers at its base, probably for display. Its short snout held only a few tiny teeth, and some fossils have dozens of seeds in the stomach, showing that it fed on seeds.",
+   "v": "약 1억 2000만 년 전 중국 북동부 전기 백악기 숲에 살았던 가장 큰 새 가운데 하나다. 시조새처럼 여전히 긴 뼈 꼬리를 가졌는데, 꼬리 끝에는 깃털이 잎 모양으로 늘어서 있었고 꼬리 밑동에는 과시용으로 보이는 작은 부채꼴 깃털이 또 있었다. 짧은 주둥이에는 작은 이빨 몇 개만 있었고, 위에 씨앗 수십 개가 남은 화석도 있어 씨앗을 먹었음을 알 수 있다."
   },
   {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
@@ -3129,6 +3357,14 @@
    "v": "오니코프테렐라"
   },
   {
+   "k": "Opisthocomidae",
+   "v": "호아친과"
+  },
+  {
+   "k": "Opisthocomiformes",
+   "v": "호아친목"
+  },
+  {
    "k": "Orca",
    "v": "범고래"
   },
@@ -3143,6 +3379,10 @@
   {
    "k": "Ornithischian",
    "v": "조반류"
+  },
+  {
+   "k": "Ornithuromorpha",
+   "v": "조미형류"
   },
   {
    "k": "Orthoptera",
@@ -3269,6 +3509,10 @@
    "v": "펜트레미테스"
   },
   {
+   "k": "Peregrine Falcon",
+   "v": "매"
+  },
+  {
    "k": "Periodical Cicada",
    "v": "17년매미"
   },
@@ -3279,6 +3523,10 @@
   {
    "k": "Phareodus",
    "v": "파레오두스"
+  },
+  {
+   "k": "Phasianidae",
+   "v": "꿩과"
   },
   {
    "k": "Phasmatidae",
@@ -3315,6 +3563,10 @@
   {
    "k": "Phylliidae",
    "v": "잎사귀벌레과"
+  },
+  {
+   "k": "Piciformes",
+   "v": "딱다구리목"
   },
   {
    "k": "Pig",
@@ -3513,6 +3765,14 @@
    "v": "라피네스키나"
   },
   {
+   "k": "Rail",
+   "v": "뜸부기"
+  },
+  {
+   "k": "Ramphastidae",
+   "v": "큰부리새과"
+  },
+  {
    "k": "Red clover",
    "v": "붉은토끼풀"
   },
@@ -3605,6 +3865,10 @@
    "v": "사게노두스"
   },
   {
+   "k": "Sagittariidae",
+   "v": "뱀잡이수리과"
+  },
+  {
    "k": "Sahelanthropus",
    "v": "사헬란트로푸스"
   },
@@ -3627,6 +3891,18 @@
   {
    "k": "Santanmantis",
    "v": "산탄만티스"
+  },
+  {
+   "k": "Sapeornis",
+   "v": "사페오르니스"
+  },
+  {
+   "k": "Sapeornithidae",
+   "v": "사페오르니스과"
+  },
+  {
+   "k": "Sapeornithiformes",
+   "v": "사페오르니스목"
   },
   {
    "k": "Saturniidae",
@@ -3685,6 +3961,10 @@
    "v": "갯민숭달팽이"
   },
   {
+   "k": "Secretarybird",
+   "v": "뱀잡이수리"
+  },
+  {
    "k": "Serpulidae",
    "v": "석회관갯지렁이과"
   },
@@ -3703,6 +3983,10 @@
   {
    "k": "Shipworm",
    "v": "배좀벌레조개류"
+  },
+  {
+   "k": "Shoebill",
+   "v": "넓적부리황새"
   },
   {
    "k": "Shuyu",
@@ -3737,8 +4021,16 @@
    "v": "사회성 말벌"
   },
   {
+   "k": "Songlingornithidae",
+   "v": "송링고르니스과"
+  },
+  {
    "k": "Sorrel",
    "v": "수영"
+  },
+  {
+   "k": "Southern Cassowary",
+   "v": "남부화식조"
   },
   {
    "k": "Spadefoot toad",
@@ -3797,6 +4089,10 @@
    "v": "스트리아톨라미아"
   },
   {
+   "k": "Strigopidae",
+   "v": "뉴질랜드앵무과"
+  },
+  {
    "k": "Strophomenid brachiopod",
    "v": "스트로포메나류 완족동물"
   },
@@ -3815,6 +4111,10 @@
   {
    "k": "Swan-necked Seal",
    "v": "백조목물범"
+  },
+  {
+   "k": "Swift",
+   "v": "칼새"
   },
   {
    "k": "Syllipsimopodi",
@@ -3961,6 +4261,14 @@
    "v": "역사상 가장 큰 연어로 몸길이가 약 2.5미터에 이르렀으며, 후기 마이오세부터 플라이오세까지 북태평양 연안에 살았다. 수많은 아가미갈퀴로 플랑크톤을 걸러 먹었지만, 산란기의 성어는 주둥이 양옆으로 튀어나온 한 쌍의 큰 엄니 같은 이빨이 자라 싸움이나 산란터 파기에 썼을 것이다. 현생 태평양연어처럼 강을 거슬러 올라가 알을 낳았다."
   },
   {
+   "k": "The largest songbird, about 63 cm long, found across the Northern Hemisphere from Arctic tundra to hot deserts. Ravens eat almost anything, from carrion and eggs to insects, rodents and grain, and follow wolves and human hunters to their kills. They are among the most intelligent animals: they plan ahead, solve puzzles, hide food and remember who watched them hide it.",
+   "v": "가장 큰 명금류로 몸길이는 약 63cm이며, 북극 툰드라에서 뜨거운 사막까지 북반구 곳곳에 산다. 썩은 고기와 알부터 곤충, 설치류, 곡식까지 거의 무엇이든 먹고, 늑대나 사람 사냥꾼을 따라가 사냥감을 얻어먹는다. 가장 영리한 동물 가운데 하나로, 앞일을 계획하고 퍼즐을 풀며 먹이를 숨기고, 숨기는 모습을 누가 봤는지까지 기억한다."
+  },
+  {
+   "k": "The largest toucan, about 60 cm long, a third of it the bright orange bill, from the savannas and open woodlands of South America. The bill looks heavy but is a light shell of horn over a bony honeycomb; it lets the bird reach fruit at the ends of thin branches and works as a radiator, shedding body heat through its blood vessels. Besides fruit, it eats insects and raids other birds' nests for eggs and chicks.",
+   "v": "가장 큰 큰부리새로 몸길이는 약 60cm이며 그중 3분의 1이 선명한 주황색 부리이다. 남아메리카의 사바나와 성긴 숲에 산다. 부리는 무거워 보이지만 각질 껍데기 속이 벌집 같은 뼈 구조로 되어 있어 가볍다. 이 부리로 가느다란 가지 끝의 열매에 닿을 수 있고, 혈관을 통해 몸의 열을 내보내는 방열기 역할도 한다. 열매 외에 곤충도 먹고, 다른 새의 둥지를 습격해 알과 새끼를 먹는다."
+  },
+  {
    "k": "The largest tree-living animal, a red-haired great ape whose arms span over 2 m; adult males weigh about 80 kg and grow broad cheek pads. Orangutans eat mainly fruit, use sticks and leaves as tools and build a new nest in the trees every night. A mother raises one young for about eight years, the longest childhood of any animal besides humans.",
    "v": "나무 위에 사는 가장 큰 동물로, 팔을 펼치면 2m가 넘는 붉은 털의 대형 유인원이다. 다 자란 수컷은 몸무게가 약 80kg이며 얼굴 양옆에 넓은 볼 패드가 자란다. 주로 열매를 먹고 나뭇가지와 잎을 도구로 쓰며 매일 밤 나무 위에 새 둥지를 짓는다. 어미는 새끼 한 마리를 약 8년 동안 키우는데, 이는 인간을 제외하고 가장 긴 유년기다."
   },
@@ -4067,6 +4375,14 @@
   {
    "k": "Tisza Mayfly",
    "v": "티서하루살이"
+  },
+  {
+   "k": "Toco Toucan",
+   "v": "토코투칸"
+  },
+  {
+   "k": "Toucan",
+   "v": "큰부리새"
   },
   {
    "k": "Tremaglaspis",
@@ -4275,6 +4591,10 @@
   {
    "k": "Xyelidae",
    "v": "긴마디잎벌과"
+  },
+  {
+   "k": "Yanornis",
+   "v": "야노르니스"
   },
   {
    "k": "Yarrow",

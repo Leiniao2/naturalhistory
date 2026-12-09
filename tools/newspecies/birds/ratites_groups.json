@@ -1,0 +1,26 @@
+{
+  "Cassowary": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae/Casuariiformes'"
+  },
+  "Elephant bird": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae/Novaeratitae/Aepyornithiformes'"
+  },
+  "Kiwi": {
+    "tags": "BIRD",
+    "path": "AVES + '/Palaeognathae/Novaeratitae/Apterygiformes'"
+  },
+  "Auk": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Charadriiformes/Alcidae'"
+  },
+  "Gamebird": {
+    "tags": "BIRD",
+    "path": "AVES + '/Neognathae/Galloanserae/Galliformes'"
+  },
+  "Hoatzin": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Opisthocomiformes'"
+  }
+}

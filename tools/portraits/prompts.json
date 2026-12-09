@@ -5810,6 +5810,106 @@
    "id": "hystrix_cristata",
    "name": "Crested Porcupine",
    "prompt": "Crested Porcupine (Hystrix cristata), a rodent, about 80 cm long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: The largest rodent of Europe and Africa, up to about 85 cm long and 27 kg, living in hills, savanna and scrub from Italy and North Africa to Tanzania."
+  },
+  {
+   "id": "jeholornis_prima",
+   "name": "Jeholornis",
+   "prompt": "Jeholornis (Jeholornis prima), an avialan, in flight, wings spread, about 75 cm long, in a lush emerald-green forest, Cretaceous. Appearance: One of the largest birds of the Early Cretaceous forests of north-eastern China, about 120 million years ago."
+  },
+  {
+   "id": "sapeornis_chaoyangensis",
+   "name": "Sapeornis",
+   "prompt": "Sapeornis (Sapeornis chaoyangensis), an avialan, in flight, wings spread, about 35 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring."
+  },
+  {
+   "id": "longipteryx_chaoyangensis",
+   "name": "Longipteryx",
+   "prompt": "Longipteryx (Longipteryx chaoyangensis), an avialan, in flight, wings spread, about 15 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs."
+  },
+  {
+   "id": "yanornis_martini",
+   "name": "Yanornis",
+   "prompt": "Yanornis (Yanornis martini), an avialan, in flight, wings spread, about 35 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers."
+  },
+  {
+   "id": "eocypselus_rowei",
+   "name": "Eocypselus",
+   "prompt": "Eocypselus (Eocypselus rowei), a swift, in flight, wings spread, about 12 cm long, in a lush emerald-green forest, Paleogene. Appearance: A tiny bird from the early Eocene Green River lakes of Wyoming, about 51 million years ago, an early relative of both swifts and hummingbirds."
+  },
+  {
+   "id": "messelornis_cristata",
+   "name": "Messelornis",
+   "prompt": "Messelornis (Messelornis cristata), a rail, about 30 cm long, in a lush emerald-green forest, Paleogene. Appearance: A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found."
+  },
+  {
+   "id": "sagittarius_serpentarius",
+   "name": "Secretarybird",
+   "prompt": "Secretarybird (Sagittarius serpentarius), a secretarybird, about 1.3 m long, in a sunny savanna under a blue sky, Pleistocene-to-present. Appearance: A long-legged bird of prey of the African savanna, up to 1.3 m tall, that hunts on foot, walking 20 to 30 km a day through the grass."
+  },
+  {
+   "id": "falco_peregrinus",
+   "name": "Peregrine Falcon",
+   "prompt": "Peregrine Falcon (Falco peregrinus), a falcon, in flight, wings spread, about 42 cm long, in rocky mountains under a crisp blue sky, Pleistocene-to-present. Appearance: A crow-sized falcon found on every continent except Antarctica, and the fastest animal on Earth: diving on birds from high above, it reaches over 300 km/h and strikes them in mid-air with its clenched feet."
+  },
+  {
+   "id": "harpia_harpyja",
+   "name": "Harpy Eagle",
+   "prompt": "Harpy Eagle (Harpia harpyja), an eagle, in flight, wings spread, about 1 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: One of the largest and most powerful eagles, about 1 m long with a 2 m wingspan, that hunts in the canopy of the rainforests of Central and South America."
+  },
+  {
+   "id": "balaeniceps_rex",
+   "name": "Shoebill",
+   "prompt": "Shoebill (Balaeniceps rex), a shoebill, about 1.4 m long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A huge, stork-like bird up to 1.4 m tall from the papyrus swamps of East and Central Africa, named for its enormous clog-shaped bill."
+  },
+  {
+   "id": "corvus_corax",
+   "name": "Common Raven",
+   "prompt": "Common Raven (Corvus corax), a songbird, in flight, wings spread, about 63 cm long, in a bright snowy tundra under a blue sky, Pleistocene-to-present. Appearance: The largest songbird, about 63 cm long, found across the Northern Hemisphere from Arctic tundra to hot deserts. Ravens eat almost anything, from carrion and eggs to insects, rodents and grain, and follow wolves and human hunters to their kills."
+  },
+  {
+   "id": "ramphastos_toco",
+   "name": "Toco Toucan",
+   "prompt": "Toco Toucan (Ramphastos toco), a toucan, in flight, wings spread, about 60 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: The largest toucan, about 60 cm long, a third of it the bright orange bill, from the savannas and open woodlands of South America. The bill looks heavy but is a light shell of horn over a bony honeycomb;"
+  },
+  {
+   "id": "apus_apus",
+   "name": "Common Swift",
+   "prompt": "Common Swift (Apus apus), a swift, in flight, wings spread, about 17 cm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A small, dark bird that spends almost its whole life on the wing: it feeds, drinks, sleeps and mates in the air, and young birds may stay aloft for nearly two years before they first land to breed."
+  },
+  {
+   "id": "casuarius_casuarius",
+   "name": "Southern Cassowary",
+   "prompt": "Southern Cassowary (Casuarius casuarius), a cassowary, about 1.7 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A heavy flightless bird of the rainforests of New Guinea and north-eastern Australia, up to 1.8 m tall and 60 kg, with coarse black plumage, a bare blue neck with red wattles and a tall horny casque on its head."
+  },
+  {
+   "id": "aepyornis_maximus",
+   "name": "Elephant Bird",
+   "prompt": "Elephant Bird (Aepyornis maximus), an elephant bird, about 3 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests."
+  },
+  {
+   "id": "apteryx_mantelli",
+   "name": "North Island Brown Kiwi",
+   "prompt": "North Island Brown Kiwi (Apteryx mantelli), a kiwi, about 45 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A chicken-sized, flightless, nocturnal bird of New Zealand's forests, with shaggy, hair-like brown feathers, no visible wings or tail and a long thin bill."
+  },
+  {
+   "id": "pinguinus_impennis",
+   "name": "Great Auk",
+   "prompt": "Great Auk (Pinguinus impennis), an auk, about 80 cm long, in a bright sunlit sea with deep cobalt-blue water, Pleistocene-to-present. Appearance: A flightless seabird of the North Atlantic, about 80 cm tall, black above and white below with a white patch in front of each eye and a deep, grooved bill."
+  },
+  {
+   "id": "strigops_habroptilus",
+   "name": "Kakapo",
+   "prompt": "Kakapo (Strigops habroptilus), a parrot, about 60 cm long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A flightless, nocturnal parrot of New Zealand and the heaviest parrot in the world, up to 4 kg, with moss-green, finely barred plumage and an owl-like face."
+  },
+  {
+   "id": "pavo_cristatus",
+   "name": "Indian Peafowl",
+   "prompt": "Indian Peafowl (Pavo cristatus), a gamebird, about 1.1 m long, in a lush emerald-green forest, Pleistocene-to-present. Appearance: A large pheasant of the forests and farmland of India and Sri Lanka, the male with an iridescent blue neck and breast, a fan-shaped crest and a train of about 200 long feathers marked with shimmering eyespots."
+  },
+  {
+   "id": "opisthocomus_hoazin",
+   "name": "Hoatzin",
+   "prompt": "Hoatzin (Opisthocomus hoazin), a hoatzin, in flight, wings spread, about 65 cm long, in a lush green swamp with clear shallow water, Pleistocene-to-present. Appearance: A strange, pheasant-sized bird of the flooded forests of the Amazon and Orinoco, with a spiky crest, bare blue face and red eyes."
   }
  ]
 }

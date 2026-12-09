@@ -1,0 +1,22 @@
+{
+  "Secretarybird": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Telluraves/Afroaves/Accipitriformes/Sagittariidae'"
+  },
+  "Falcon": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Telluraves/Australaves/Falconiformes'"
+  },
+  "Shoebill": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Phaethoquornithes/Aequornithes/Pelecaniformes/Balaenicipitidae'"
+  },
+  "Toucan": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Piciformes/Ramphastidae'"
+  },
+  "Swift": {
+    "tags": "BIRD",
+    "path": "NEOAVES + '/Strisores/Apodiformes'"
+  }
+}

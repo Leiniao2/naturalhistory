@@ -3727,7 +3727,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4045,7 +4045,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "land_excursions"
+    "ritualised_fighting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4087,7 +4087,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "land_excursions"
+    "ritualised_fighting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4187,7 +4187,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4201,7 +4201,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4215,7 +4215,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4229,7 +4229,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4257,7 +4257,7 @@
     "terrestrial_legs"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4658,7 +4658,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4967,7 +4967,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "freezing"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4981,7 +4981,7 @@
     "book_gills"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "land_excursions"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5328,7 +5328,7 @@
     "terrestrial_legs"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "selfish_herd"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5892,7 +5892,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "stridulation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5906,7 +5906,7 @@
     "jointed_limbs"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "stridulation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -5990,7 +5990,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "stridulation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6762,7 +6762,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "ritualised_fighting"
+    "nuptial_gifts"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10881,7 +10881,7 @@
     "large_brain"
    ],
    "behaviors": [
-    "leks"
+    "incubation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -11365,6 +11365,62 @@
   {
    "from": "confuciusornis_sanctus",
    "to": "ichthyornis_dispar",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Avialans: the line of birds."
+  },
+  {
+   "from": "confuciusornis_sanctus",
+   "to": "jeholornis_prima",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Avialans: the line of birds."
+  },
+  {
+   "from": "confuciusornis_sanctus",
+   "to": "sapeornis_chaoyangensis",
+   "functions": [
+    "feathers",
+    "endothermy_node"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Avialans: the line of birds."
+  },
+  {
+   "from": "confuciusornis_sanctus",
+   "to": "longipteryx_chaoyangensis",
+   "functions": [
+    "feathered_wings",
+    "syrinx"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Avialans: the line of birds."
+  },
+  {
+   "from": "confuciusornis_sanctus",
+   "to": "yanornis_martini",
    "functions": [
     "feathered_wings",
     "germinal_centres"
@@ -12598,6 +12654,20 @@
   },
   {
    "from": "vegavis_iaai",
+   "to": "messelornis_cristata",
+   "functions": [
+    "feathered_wings",
+    "syrinx"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neoaves, the great radiation of birds after the dinosaurs died out."
+  },
+  {
+   "from": "vegavis_iaai",
    "to": "kumimanu_biceae",
    "functions": [
     "blubber",
@@ -12639,6 +12709,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Waterbirds such as penguins, albatrosses and pelicans."
+  },
+  {
+   "from": "vegavis_iaai",
+   "to": "eocypselus_rowei",
+   "functions": [
+    "feathers",
+    "endothermy_node"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neoaves, the great radiation of birds after the dinosaurs died out."
   },
   {
    "from": "physornis_fortis",
@@ -14026,7 +14110,7 @@
     "electric_organs"
    ],
    "behaviors": [
-    "mixed_species_flocks"
+    "pack_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -16162,6 +16246,20 @@
    "description": "Palaeognaths: ostriches, emus and moas."
   },
   {
+   "from": "dinornis_robustus",
+   "to": "casuarius_casuarius",
+   "functions": [
+    "turbinates",
+    "syrinx"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Palaeognaths: ostriches, emus and moas."
+  },
+  {
    "from": "vegavis_iaai",
    "to": "american_avocet",
    "functions": [
@@ -16220,19 +16318,73 @@
    "description": "Neoaves, the great radiation of birds after the dinosaurs died out."
   },
   {
-   "from": "vegavis_iaai",
+   "from": "eocypselus_rowei",
    "to": "metallura_tyrianthina",
    "functions": [
-    "torpor",
-    "structural_colour"
+    "feathers",
+    "endothermy_node"
    ],
    "behaviors": [
     "nectar_feeding_node"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [
-    "leks"
+   "grantBehaviors": [],
+   "description": "Nightjars, swifts and hummingbirds."
+  },
+  {
+   "from": "dinornis_robustus",
+   "to": "aepyornis_maximus",
+   "functions": [
+    "turbinates",
+    "germinal_centres"
    ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Palaeognaths: ostriches, emus and moas."
+  },
+  {
+   "from": "dinornis_robustus",
+   "to": "apteryx_mantelli",
+   "functions": [
+    "turbinates",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Palaeognaths: ostriches, emus and moas."
+  },
+  {
+   "from": "pelagornis_chilensis",
+   "to": "pavo_cristatus",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Fowl and waterfowl."
+  },
+  {
+   "from": "vegavis_iaai",
+   "to": "opisthocomus_hoazin",
+   "functions": [
+    "feathered_wings",
+    "syrinx"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
    "description": "Neoaves, the great radiation of birds after the dinosaurs died out."
   },
   {
@@ -16318,6 +16470,34 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Waterbirds such as penguins, albatrosses and pelicans."
+  },
+  {
+   "from": "eocypselus_rowei",
+   "to": "apus_apus",
+   "functions": [
+    "feathers",
+    "endothermy_node"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Nightjars, swifts and hummingbirds."
+  },
+  {
+   "from": "american_avocet",
+   "to": "pinguinus_impennis",
+   "functions": [
+    "germinal_centres",
+    "syrinx"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Shorebirds."
   },
   {
    "from": "california_condor",
@@ -16407,6 +16587,104 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Birds of prey and their kin."
+  },
+  {
+   "from": "phorusrhacos_longissimus",
+   "to": "falco_peregrinus",
+   "functions": [
+    "feathered_wings",
+    "syrinx"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Parrots, songbirds and falcons and their kin."
+  },
+  {
+   "from": "hieraaetus_moorei",
+   "to": "harpia_harpyja",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Birds of prey and their kin."
+  },
+  {
+   "from": "superb_lyrebird",
+   "to": "corvus_corax",
+   "functions": [
+    "feathered_wings",
+    "syrinx"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Parrots and songbirds."
+  },
+  {
+   "from": "superb_lyrebird",
+   "to": "strigops_habroptilus",
+   "functions": [
+    "turbinates",
+    "syrinx"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Parrots and songbirds."
+  },
+  {
+   "from": "hieraaetus_moorei",
+   "to": "sagittarius_serpentarius",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Birds of prey and their kin."
+  },
+  {
+   "from": "wandering_albatross",
+   "to": "balaeniceps_rex",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Waterbirds such as penguins, albatrosses and pelicans."
+  },
+  {
+   "from": "common_kingfisher",
+   "to": "ramphastos_toco",
+   "functions": [
+    "feathered_wings",
+    "germinal_centres"
+   ],
+   "behaviors": [
+    "traditions"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Kingfishers and their kin."
   }
  ]
 }

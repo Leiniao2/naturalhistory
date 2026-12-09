@@ -137,6 +137,10 @@
    "v": "一种鸡般大小的鸟，体长约40厘米，生活在古新世晚期的北美洲，是鸵鸟、鸸鹋和䳍的远亲，但仍会飞。它的喙长而微微下弯，尖端有敏感的小孔，能像今天的几维鸟一样插进软土里寻找蠕虫和昆虫。它的亲戚表明，那些不会飞的巨鸟是从会飞的祖先进化来的。"
   },
   {
+   "k": "A chicken-sized, flightless, nocturnal bird of New Zealand's forests, with shaggy, hair-like brown feathers, no visible wings or tail and a long thin bill. Unusually for a bird it hunts by smell: its nostrils sit at the tip of the bill, which it probes into the soil for earthworms and grubs. It spends the day in a burrow it digs with its strong feet, and the female lays an egg about a fifth of her own weight, the largest relative to body size of any bird.",
+   "v": "新西兰森林中一种鸡大小、不会飞的夜行鸟类，羽毛蓬乱如毛发、呈褐色，看不出翅膀和尾巴，长着细长的喙。与大多数鸟不同，它靠嗅觉觅食：鼻孔长在喙尖，它把喙插进土里寻找蚯蚓和幼虫。白天它躲在用强壮的脚挖出的洞穴里；雌鸟产下的蛋约为自身体重的五分之一，按体型比例是所有鸟类中最大的。"
+  },
+  {
    "k": "A chiton a few centimetres long with a row of eight overlapping shell plates on its back, like all chitons, but with rows of long, hollow spines sticking out from them. It is the oldest chiton known from a complete specimen. It crept over the sea floor on its muscular foot, scraping algae from surfaces with its rasping tongue, while its spines kept predators at bay.",
    "v": "一种长几厘米的石鳖，像所有石鳖一样背上有一列八块相互叠覆的壳板，但壳板上伸出一排排长而中空的棘刺。它是已知最古老的完整石鳖标本。它用肌肉发达的足在海底缓慢爬行，用齿舌刮食表面的藻类，棘刺则让捕食者无从下口。"
   },
@@ -171,6 +175,10 @@
   {
    "k": "A crocodile-like temnospondyl about 1.5 metres long, one of the most common large animals of the Late Carboniferous coal swamps of Bohemia in the Czech Republic, about 307 million years ago. Its long, flat skull ended at the back in a pair of short, horn-like points, and its jaws were lined with sharp teeth. It lurked at the edges of swamp lakes like a crocodile, catching fish and smaller amphibians.",
    "v": "一种形似鳄鱼的离片椎类，长约1.5米，是约3.07亿年前捷克波希米亚晚石炭世煤沼中最常见的大型动物之一。它扁长的头骨后端有一对短短的角状突起，颌部排列着锋利的牙齿。它像鳄鱼一样潜伏在沼泽湖泊边缘，捕捉鱼类和较小的两栖动物。"
+  },
+  {
+   "k": "A crow-sized falcon found on every continent except Antarctica, and the fastest animal on Earth: diving on birds from high above, it reaches over 300 km/h and strikes them in mid-air with its clenched feet. Slate grey above with a black hood and moustache, it nests on cliffs and, more and more, on skyscrapers. Pesticide poisoning wiped it out across much of its range in the 1960s, but it has since made a strong comeback.",
+   "v": "一种体型与乌鸦相当的隼，除南极洲外各大洲都有分布，也是地球上速度最快的动物：它从高空俯冲扑向飞鸟，时速超过300公里，用握紧的双爪在空中将猎物击落。它背部石板灰色，头戴黑色“头罩”和“髭纹”，在悬崖上筑巢，如今也越来越多地在摩天大楼上安家。20世纪60年代，农药中毒使它在大片分布区内绝迹，但此后数量已大幅回升。"
   },
   {
    "k": "A deep-bodied, almost disc-shaped fish about 35 cm long from the Early Jurassic seas of Europe, about 195 million years ago. Its body was armoured with thick, shiny, diamond-shaped scales, and its small mouth held peg-like and button-shaped teeth for crushing shellfish, sea urchins and other hard-shelled prey. It probably manoeuvred slowly around reefs and sea floors like a modern butterflyfish.",
@@ -237,6 +245,14 @@
    "v": "一种不会飞的巨型鸽子，身高约1米，体重10-18公斤，来自毛里求斯岛，是尼科巴鸠的近亲。岛上没有天敌，它失去了飞行能力，在地面筑巢，用硕大的钩状喙啄食落果和种子。从1598年起登岛的水手、老鼠、猪和猴子在一代人之内就让它灭绝了，最后一次目击是在1662年。"
   },
   {
+   "k": "A flightless seabird of the North Atlantic, about 80 cm tall, black above and white below with a white patch in front of each eye and a deep, grooved bill. It was the original \"penguin\": the name was later given to the unrelated birds of the southern oceans that look like it. It swam and dived superbly with its short wings, chasing fish, but walked clumsily and bred in dense colonies on a few rocky islands. After centuries of hunting for its meat, feathers and oil, the last known pair was killed off Iceland in 1844.",
+   "v": "北大西洋的一种不会飞的海鸟，身高约80厘米，背黑腹白，眼前各有一块白斑，喙厚而有沟纹。它才是最初的\"企鹅\"：这个名字后来被用于南方海洋中外形相似、但并无亲缘关系的鸟类。它用短小的翅膀出色地游泳和潜水、追捕鱼类，但在陆地上步履笨拙，只在少数几个岩石岛上密集地集群繁殖。经过数百年为获取肉、羽毛和油脂的捕杀，已知的最后一对于1844年在冰岛外海被杀死。"
+  },
+  {
+   "k": "A flightless, nocturnal parrot of New Zealand and the heaviest parrot in the world, up to 4 kg, with moss-green, finely barred plumage and an owl-like face. It walks and climbs through the forest eating leaves, shoots, fruit and seeds, and freezes when threatened, which worked against eagles hunting by sight but not against cats and stoats. It breeds only in years when the rimu trees fruit heavily, and males boom from hilltop bowls to call females. Saved from the brink, it now lives only on predator-free islands.",
+   "v": "新西兰一种不会飞的夜行鹦鹉，也是世界上最重的鹦鹉，体重可达4千克，羽毛苔绿色、带细密横纹，脸像猫头鹰。它在森林中行走和攀爬，吃叶子、嫩芽、果实和种子；受到威胁时会一动不动，这能躲过靠视觉捕猎的鹰，却躲不过猫和白鼬。它只在陆均松大量结果的年份繁殖，雄鸟在山顶的碗状小坑中发出低沉的\"嘣\"声召唤雌鸟。它曾濒临灭绝，如今只生活在没有天敌的岛屿上。"
+  },
+  {
    "k": "A fluke whose adults, only about 2 mm long, live in the gut of songbirds, while its larvae grow inside amber snails as long, branching sporocyst tubes. These push up into the snail's eye tentacles and swell them into fat, pulsating sausages ringed with green, white and brown, and the infected snail, which would normally hide, climbs into the light on top of the plants. Birds peck off the throbbing tentacles as if they were caterpillars and swallow the larvae, completing the cycle; the snail often survives and regrows the tentacle. The oldest fossil fluke eggs, found in fossil droppings, date from the Early Cretaceous.",
    "v": "一种吸虫，成虫只有约2毫米长，生活在鸣禽的肠道中，而幼体在琥珀螺体内长成长长的分枝胞蚴管。这些管子钻进蜗牛的眼触角，把它们撑成肥胖、搏动的“香肠”，上面环绕着绿、白、褐色的条带；被感染的蜗牛本该躲藏起来，却爬到植物顶端的光亮处。鸟类把搏动的触角当成毛虫啄下吞食，于是吸虫完成了生活史；蜗牛往往能活下来，再长出触角。已知最古老的吸虫卵化石发现于粪便化石中，年代为早白垩世。"
   },
@@ -279,6 +295,10 @@
   {
    "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it walked rather than ran.",
    "v": "澳大利亚中部晚中新世的一种巨型不会飞的鸟，身高约3米，体重可达600千克，是史上最重的鸟类之一。尽管长着巨大而厚实的喙，它却是鸭和鹅的远亲，很可能以坚韧的树叶、果实和种子为食。它腿脚粗壮、翅膀极小，善于行走而非奔跑。"
+  },
+  {
+   "k": "A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests. Its eggs, over 30 cm long and holding about 8 litres, were the largest eggs of any known animal. Its closest living relatives are the kiwis of New Zealand; it died out about 1000 years ago, after people settled the island.",
+   "v": "马达加斯加的一种巨型不会飞的鸟，身高约3米，体重可达数百千克，是有史以来最重的鸟类之一。它有粗壮如柱的腿、退化的翅膀和小小的头，在岛上的森林中啃食树叶和果实。它的蛋长超过30厘米、容量约8升，是已知动物中最大的蛋。它现存的近亲是新西兰的几维鸟；大约1000年前，在人类定居马达加斯加之后，它灭绝了。"
   },
   {
    "k": "A giant jaw worm from the Devonian seas, known from its jaws, which were up to a centimetre long, far larger than those of any other fossil bristle worm. Compared with living relatives, the whole animal was probably more than a metre long. Like today's bobbit worms it was likely an ambush predator that hid in the sea floor and snatched passing animals with its big, toothed pincer-like jaws.",
@@ -333,6 +353,10 @@
    "v": "一种身体笨重的早期长颈恐龙，体长约6.5米，来自约2.2亿年前阿根廷拉里奥哈的晚三叠世。与用两条腿行走的亲戚板龙不同，它用四条粗壮的腿行走，支撑着庞大的身体、长长的脖子和一个小脑袋，头上长着叶状牙齿，用来捋食植物。脊椎中的空腔减轻了它的体重，后来巨大的蜥脚类恐龙也采用了这一窍门。"
   },
   {
+   "k": "A heavy flightless bird of the rainforests of New Guinea and north-eastern Australia, up to 1.8 m tall and 60 kg, with coarse black plumage, a bare blue neck with red wattles and a tall horny casque on its head. It eats mostly fallen fruit, swallowing it whole and spreading the seeds of many rainforest trees. Its inner toe carries a dagger-like claw up to 12 cm long, and a kick from a cornered cassowary can be deadly. The male alone incubates the eggs and guards the striped chicks.",
+   "v": "一种生活在新几内亚和澳大利亚东北部雨林中的大型不会飞的鸟，身高可达1.8米、体重60千克，羽毛粗硬乌黑，颈部裸露呈蓝色并垂着红色肉垂，头顶有高耸的角质盔。它主要吃落果，整个吞下，为许多雨林树木传播种子。它的内趾长着长达12厘米的匕首状利爪，被逼入绝境的鹤鸵一脚足以致命。只由雄鸟孵卵并照看身上有条纹的雏鸟。"
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "一种沉重而鼓胀的蛤类，宽8-12厘米，生活在约5000万年前始新世欧洲和北美的海洋中。它厚实的圆三角形壳上有约20条宽阔、顶部平坦的放射肋，壳顶向前卷曲。它浅浅地钻在温暖近海的沙中滤食浮游生物，是当时最常见的大型蛤类之一。"
   },
@@ -355,6 +379,10 @@
   {
    "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
    "v": "一种巨大、扁平、橄榄褐色的半翅目昆虫，体长可达8厘米，生活在南亚和东南亚的池塘和稻田中。它潜伏在水草间，用钩状前足抓住鱼、蛙和蝌蚪，再用口喙刺入，注入唾液使猎物麻痹并溶解其肌肉。雄虫守护产在水面上方茎秆上的卵。在泰国它被当作美味佳肴。"
+  },
+  {
+   "k": "A huge, stork-like bird up to 1.4 m tall from the papyrus swamps of East and Central Africa, named for its enormous clog-shaped bill. It stands motionless for hours, then lunges and collapses onto its prey, mostly lungfish and catfish, which it beheads with the sharp edges of its bill. Its closest relatives are the pelicans and the hamerkop.",
+   "v": "一种体型巨大、像鹳的鸟，身高可达1.4米，生活在东非和中非的纸莎草沼泽中，因巨大的木鞋状喙而得名。它能一动不动地站上几个小时，然后猛扑并整个身体压向猎物，猎物主要是肺鱼和鲶鱼，它用锋利的喙缘将其斩首。它的近亲是鹈鹕和锤头鹳。"
   },
   {
    "k": "A hyolith, a member of a vanished group of animals with a cone-shaped shell closed by a lid, from the Burgess Shale of Canada. A pair of long, curved spines stuck out from under the lid and propped it up on the seabed. Fossils with soft parts show it fed with a ring of tentacles, like brachiopods, which settled a long debate about what hyoliths were. It can shut itself in its shell but cannot fight.",
@@ -383,6 +411,10 @@
   {
    "k": "A large cowrie of Indo-Pacific coral reefs, up to about 15 cm long, with a domed, glossy shell spotted black on white like a leopard. By day it hides under coral; at night it spreads its mottled, papilla-covered mantle over the whole shell, which keeps the shell polished, and grazes on algae and sponges. Cowrie shells were long used as money in Africa and Asia and are still prized by collectors.",
    "v": "一种印度-太平洋珊瑚礁中的大型宝螺，长可达约15厘米，壳呈圆顶形，光亮如瓷，白底上布满豹纹般的黑斑。白天它躲在珊瑚下；夜里它把布满乳突的斑驳外套膜铺展开，包住整个壳，使壳保持光洁，并刮食藻类和海绵。宝螺壳在非洲和亚洲曾长期被当作货币，至今仍受收藏者珍爱。"
+  },
+  {
+   "k": "A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring. It had a short, blunt skull with a few teeth in the upper jaw and a short tail. Fossils with seeds packed in the crop show that it fed on plant seeds.",
+   "v": "会鸟是约1.2亿年前生活在中国热河森林中的一种大型早期鸟类，翅膀又长又宽：它的前肢约为后肢的一倍半长，这种体型适合翱翔。它的头骨短而钝，上颌只有几颗牙齿，尾巴很短。嗉囊里塞满种子的化石表明它以植物种子为食。"
   },
   {
    "k": "A large freshwater snail from South America with a round, olive to yellow-brown shell up to about 7 cm, banded in dark brown. It breathes both with a gill and with a lung, raising a long tube to the surface for air, and lays clutches of bright pink eggs on stems above the water. Introduced to Asia as food, it escaped into rice paddies and became one of the world's worst invasive pests, eating young rice plants.",
@@ -415,6 +447,10 @@
   {
    "k": "A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets. Like them it probably lived in colonies, building nests of paper made from chewed plant fibres, and hunted caterpillars and other insects to feed its larvae. Workers defended the nest together with painful stings.",
    "v": "一种大型纸巢胡蜂，发现于美国科罗拉多州弗洛里森特约3400万年前的晚始新世湖相地层，与今天的长脚胡蜂、黄胡蜂和大黄蜂是亲戚。和它们一样，它可能过群居生活，用嚼碎的植物纤维造出纸质的蜂巢，并捕猎毛虫和其他昆虫来喂养幼虫。工蜂会一起用令人疼痛的螫针保卫蜂巢。"
+  },
+  {
+   "k": "A large pheasant of the forests and farmland of India and Sri Lanka, the male with an iridescent blue neck and breast, a fan-shaped crest and a train of about 200 long feathers marked with shimmering eyespots. He raises and shivers the train in a fan to court females, who choose the males with the finest display. Peafowl eat seeds, fruit, insects, lizards and even small snakes, roost high in trees at night and give loud alarm calls when a tiger or leopard is near.",
+   "v": "印度和斯里兰卡森林与农田中的一种大型雉类。雄鸟颈部和胸部闪着蓝色金属光泽，头顶有扇形羽冠，还有由约200根长羽组成、缀满闪亮眼斑的尾屏。它把尾屏竖起展开成扇形并抖动，以此向雌鸟求偶，雌鸟会挑选开屏最华丽的雄鸟。孔雀吃种子、果实、昆虫、蜥蜴甚至小蛇，夜里栖息在高高的树上，发现老虎或豹子靠近时会发出响亮的警报声。"
   },
   {
    "k": "A large plant eater, about 3 metres long, from the Early to Middle Triassic of South Africa, about 245 million years ago, and a distant relative of mammals. It had a barrel-shaped body, sturdy legs, a long, high snout ending in a horny beak and a pair of short tusks. It sheared tough plants with its beak and was one of the biggest land animals of its time.",
@@ -491,6 +527,10 @@
   {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "一种身体修长的早期四足动物，长约1.5米，发现于美国西弗吉尼亚州约3.3亿年前的早石炭世岩层。它的头部宽而扁，上面有侧线系统留下的沟纹，用来感知水中的动静；它四肢短小，身体像鳗鱼，臀部前方约有40节脊椎。它几乎完全生活在水中，靠身体左右摆动的波浪游泳，捕食鱼类。"
+  },
+  {
+   "k": "A long-legged bird of prey of the African savanna, up to 1.3 m tall, that hunts on foot, walking 20 to 30 km a day through the grass. It kills snakes, lizards and rodents by stamping on them with lightning kicks that land in a few hundredths of a second with several times its own weight behind them. A crest of long black quills on its nape is said to have given it its name, after clerks who tucked quill pens behind their ears.",
+   "v": "一种生活在非洲稀树草原上的长腿猛禽，身高可达1.3米，徒步狩猎，每天在草丛中行走20到30公里。它用闪电般的踩踏杀死蛇、蜥蜴和啮齿动物，一脚落下只需几百分之一秒，力量可达自身体重的数倍。据说它的英文名来自颈后那一簇黑色长羽冠，像旧时把羽毛笔别在耳后的书记员。"
   },
   {
    "k": "A loriciferan less than half a millimetre long, its body sheathed in a vase-shaped corset of cuticle plates from which a spiny head pokes out. It lives three and a half kilometres down in the salty, oxygen-free brine of the L'Atalante basin in the Mediterranean, and was reported as the first animal to spend its whole life without oxygen, its cells powered by hydrogenosome-like organelles instead of mitochondria. Loriciferans are known back to the late Cambrian.",
@@ -749,6 +789,10 @@
    "v": "一种身体纤细、脖子修长的兽脚类恐龙，体长约1.7米，生活在约1.6亿年前的中国西北部晚侏罗世。幼年个体有牙齿，成年后牙齿全部脱落，换成角质喙，并吞下石子在胃中研磨植物：这是由肉食者后代转变而来的植食者。它的前肢极小，手指短粗。它的名字意为“无法逃脱的泥潭蜥蜴”，因为骨骼发现于远古泥坑中。"
   },
   {
+   "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
+   "v": "麦塞尔鸟是一种身形纤细、像秧鸡一样的地栖鸟类，腿长、趾长，尾巴格外长。它是约4700万年前德国麦塞尔湖畔森林中最常见的鸟类，那里已发现了数百具它的骨架。它大概在林地和湖岸上行走，啄食昆虫、蠕虫和小动物，只做短距离飞行。它属于一个已灭绝的科，与今天的秧鸡和鹤是近亲。"
+  },
+  {
    "k": "A slender, upside-down cone up to about 15 cm tall from Newfoundland, about 565 million years old. It stood point-down in the sediment and widened to an open top, and may have been an early sponge that drew water in through its walls and pumped it out of the top. If so, it is one of the oldest sponges large enough to see.",
    "v": "一种细长的倒圆锥，高可达约15厘米，发现于纽芬兰，生活在约5.65亿年前。它尖端朝下插在沉积物中，向上逐渐变宽，顶端开口；它可能是一种早期海绵，通过体壁吸入水流，再从顶端排出。如果真是如此，它就是已知最古老的肉眼可见的海绵之一。"
   },
@@ -811,6 +855,10 @@
   {
    "k": "A small early tetrapod about 25 centimetres long whose name means 'creature from the black lagoon', found in the rocks of an ancient volcanic lake in Scotland, about 335 million years old. It mixed features of several early tetrapod groups, with a short head, large keyhole-shaped eye openings and slim limbs, and is thought to be a small relative of the baphetids. It probably hunted insects, scorpions and other small animals around the warm lake shores.",
    "v": "一种长约25厘米的小型早期四足动物，名字意为“黑湖妖”，发现于苏格兰一处古火山湖的岩层中，距今约3.35亿年。它融合了几个早期四足动物类群的特征，头部短，有一对钥匙孔形的大眼眶和纤细的四肢，被认为是斜眼螈类的一个小型亲属。它可能在温暖的湖岸边捕食昆虫、蝎子和其他小动物。"
+  },
+  {
+   "k": "A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs. It had a big head with a long, slender snout armed with a few large, hooked teeth only at the tip, long wings and short legs suited to perching. It has been compared to a kingfisher, swooping from branches to snatch fish or large insects.",
+   "v": "长翼鸟是一种小型反鸟。反鸟是白垩纪最常见的鸟类，与恐龙一同灭绝。它头部很大，细长的吻部只在尖端长着几颗大而带钩的牙齿，翅膀很长，腿短，适合栖息在树枝上。人们常把它比作翠鸟，认为它会从树枝上俯冲而下，捕捉鱼或大型昆虫。"
   },
   {
    "k": "A small freshwater mussel 2-3 cm long with a pointed, triangular shell striped with dark zigzags, native to the rivers around the Black and Caspian Seas. It anchors itself to any hard surface with byssus threads and breeds so fast that it forms crusts of thousands per square metre. Carried in ships' ballast water, it has invaded lakes and rivers across Europe and North America, clogging water pipes and smothering native mussels.",
@@ -891,6 +939,10 @@
   {
    "k": "A small, curved tube a few centimetres long from southern China, about 550 million years old. It was built as a stack of nested funnels with flared rims, like a pile of ice-cream cones, from tough organic material that was barely mineralised. A close relative of Cloudina, it shows what tube-dwelling animals were like just before skeletons became common.",
    "v": "一种弯曲的小管，长几厘米，发现于中国南方，生活在约5.5亿年前。它由一个个边缘外翻的漏斗层层套叠而成，像一摞冰淇淋蛋筒，材质是几乎没有矿化的坚韧有机物。作为克劳德管的近亲，它展示了骨骼普及之前管栖动物的样子。"
+  },
+  {
+   "k": "A small, dark bird that spends almost its whole life on the wing: it feeds, drinks, sleeps and mates in the air, and young birds may stay aloft for nearly two years before they first land to breed. It catches flying insects in its wide gape and migrates every year between Europe and Africa south of the Sahara. Despite looking like swallows, swifts are closest to the hummingbirds.",
+   "v": "一种体型小、羽色暗的鸟，几乎一生都在空中度过：它在空中觅食、饮水、睡觉和交配，幼鸟可能连续飞行近两年，直到第一次落地繁殖。它张开宽大的嘴捕捉飞虫，每年在欧洲和撒哈拉以南的非洲之间迁徙。雨燕虽然长得像燕子，亲缘关系最近的却是蜂鸟。"
   },
   {
    "k": "A small, early praying mantis from the Early Cretaceous Crato limestone of Brazil, about 115 million years old. Besides its spiny, grasping forelegs, its middle legs were also long and spiny, so it probably used two pairs of legs to seize prey, unlike modern mantises. Its short neck and spotted forewings show how the mantis body plan was still being put together.",
@@ -1029,6 +1081,10 @@
    "v": "一种奇特的扁平鱼类，是银鲛的亲戚，生活在二叠纪晚期德国和英格兰的蔡希斯坦海。它身体宽阔，胸鳍巨大如翼，看起来很像鳐鱼，常伏在海底或贴着海底滑行。它口中排着一排排相互叠覆的压碎型牙齿，用来咬开腕足动物等带壳动物。"
   },
   {
+   "k": "A strange, pheasant-sized bird of the flooded forests of the Amazon and Orinoco, with a spiky crest, bare blue face and red eyes. It is the only bird that lives on leaves digested by bacteria in a huge crop, like a cow's stomach, which gives it a manure-like smell and its nickname, stinkbird. It flies only weakly, and its chicks have two claws on each wing: threatened, they drop into the water below the nest, then climb back up through the branches. It has no close living relatives.",
+   "v": "亚马孙河和奥里诺科河水淹森林中一种奇特的鸟，大小如雉，头顶有蓬松的尖羽冠，脸部裸露呈蓝色，眼睛是红色的。它是唯一一种以树叶为食、靠巨大嗉囊中的细菌发酵消化的鸟，就像牛的胃一样，这让它带有类似粪肥的气味，因而得了\"臭鸟\"的绰号。它飞行能力很弱，雏鸟每只翅膀上有两个爪子：受到威胁时，雏鸟会跳进巢下的水中，然后再攀着树枝爬回去。它没有现存的近亲。"
+  },
+  {
    "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
    "v": "一种层孔虫，是一种造礁海绵，在中、晚泥盆世的海洋中长成层层叠叠的石质穹丘，直径常超过半米。它的骨骼由细小支柱连接的薄层构成，表面有吸水用的小突起。它与珊瑚一起建造了地球史上最大的礁体，直到晚泥盆世大灭绝将它们摧毁。"
   },
@@ -1079,6 +1135,10 @@
   {
    "k": "A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago. It was found perfectly preserved inside a fossil dropping, probably from the small dinosaur relative Silesaurus, which swallowed it by accident with its food. Short, very rounded and shiny, it probably grazed on algae on wet ground at the water's edge, like its living relatives.",
    "v": "一种体长不到2毫米的微小甲虫，来自约2.3亿年前波兰的晚三叠世。它被完好地保存在一块粪便化石中，这块粪化石可能来自小型恐龙近亲西里龙，它在进食时意外吞下了这只甲虫。它身体短小、非常圆润且有光泽，可能像现存的近亲一样，在水边潮湿的地面上啃食藻类。"
+  },
+  {
+   "k": "A tiny bird from the early Eocene Green River lakes of Wyoming, about 51 million years ago, an early relative of both swifts and hummingbirds. Its wings were shorter than a modern swift's and not built for hovering, but suited to agile flight among trees, where it caught insects on the wing. Pigment structures preserved in its feathers show that it was black.",
+   "v": "始雨燕是一种小鸟，约5100万年前生活在美国怀俄明州始新世早期的绿河湖区，是雨燕和蜂鸟共同的早期近亲。它的翅膀比现代雨燕短，不适合悬停，却适合在树林间灵活飞行，在飞行中捕捉昆虫。羽毛中保存下来的色素结构表明它是黑色的。"
   },
   {
    "k": "A tiny domed disc about 1 cm across from South Australia, about 555 million years old, with a sunken five-rayed star in the middle and a rim of short ridges. Its five-fold symmetry has led some scientists to suggest it was one of the earliest echinoderms, the group of sea stars and sea urchins. Its name comes from a giant serpent in the stories of the Adnyamathanha people.",
@@ -1193,6 +1253,14 @@
    "v": "放射层孔虫"
   },
   {
+   "k": "Aepyornithidae",
+   "v": "象鸟科"
+  },
+  {
+   "k": "Aepyornithiformes",
+   "v": "象鸟目"
+  },
+  {
    "k": "Aeshnidae",
    "v": "蜓科"
   },
@@ -1215,6 +1283,10 @@
   {
    "k": "Albumares",
    "v": "白海三分虫"
+  },
+  {
+   "k": "Alcidae",
+   "v": "海雀科"
   },
   {
    "k": "Aldanella",
@@ -1301,6 +1373,10 @@
    "v": "大象的早期近亲，生活在始新世晚期至渐新世早期埃及的沼泽森林中，体长约2.5米，肩高1.3米。它可能有一条短短的象鼻，上颌长着一对短獠牙，下颌的门齿扁平如铲，用来切割和铲取水生植物。它展示了大象的长鼻和獠牙是如何开始进化的。"
   },
   {
+   "k": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Some skeletons have fish in the stomach, while others hold many small stones swallowed to grind plant food, which suggests it changed its diet with the seasons.",
+   "v": "燕鸟是现代鸟类的早期近亲，约1.2亿年前生活在中国东北的湖泊周围。它有一个长而低的吻部，上面排列着许多小牙齿，还有一把与现代鸟类相似的扇形尾羽。有些骨架的胃里保存着鱼，另一些则装着许多用来磨碎植物性食物的小石子，这说明它可能随季节改变食性。"
+  },
+  {
    "k": "An early roller, a small bird about 18 cm long from the early Eocene Green River lakes of Wyoming. Like living rollers it probably watched from a perch and swooped down on large insects and small animals. Today rollers live only in the Old World, but this and other fossils show that they once lived in North America too.",
    "v": "一种早期的佛法僧，体长约18厘米的小鸟，生活在始新世早期怀俄明州的绿河湖畔。它大概像现生的佛法僧一样，在枝头守望，再俯冲下来捕捉大昆虫和小动物。如今佛法僧只生活在旧大陆，但它和其他化石表明，北美洲也曾有过佛法僧。"
   },
@@ -1375,6 +1451,18 @@
   {
    "k": "Aplysiidae",
    "v": "海兔科"
+  },
+  {
+   "k": "Apodidae",
+   "v": "雨燕科"
+  },
+  {
+   "k": "Apterygidae",
+   "v": "无翼鸟科"
+  },
+  {
+   "k": "Apterygiformes",
+   "v": "无翼鸟目"
   },
   {
    "k": "Aquilonifer",
@@ -1485,6 +1573,10 @@
    "v": "头喙亚目"
   },
   {
+   "k": "Auk",
+   "v": "海雀"
+  },
+  {
    "k": "Aulacoceras",
    "v": "沟鞘箭石"
   },
@@ -1499,6 +1591,10 @@
   {
    "k": "Babinka",
    "v": "巴宾卡蛤"
+  },
+  {
+   "k": "Balaenicipitidae",
+   "v": "鲸头鹳科"
   },
   {
    "k": "Banffia",
@@ -1729,6 +1825,18 @@
    "v": "卡色龙"
   },
   {
+   "k": "Cassowary",
+   "v": "鹤鸵"
+  },
+  {
+   "k": "Casuariidae",
+   "v": "鹤鸵科"
+  },
+  {
+   "k": "Casuariiformes",
+   "v": "鹤鸵目"
+  },
+  {
    "k": "Ceratodus",
    "v": "角齿鱼"
   },
@@ -1829,8 +1937,16 @@
    "v": "普通水黾"
   },
   {
+   "k": "Common Raven",
+   "v": "渡鸦"
+  },
+  {
    "k": "Common Scorpionfly",
    "v": "普通蝎蛉"
+  },
+  {
+   "k": "Common Swift",
+   "v": "普通雨燕"
   },
   {
    "k": "Conotubus",
@@ -1843,6 +1959,10 @@
   {
    "k": "Continenticola",
    "v": "陆水亚目"
+  },
+  {
+   "k": "Corvidae",
+   "v": "鸦科"
   },
   {
    "k": "Corydalidae",
@@ -2029,6 +2149,14 @@
    "v": "琥珀蚱"
   },
   {
+   "k": "Elephant Bird",
+   "v": "象鸟"
+  },
+  {
+   "k": "Elephant bird",
+   "v": "象鸟"
+  },
+  {
    "k": "Elonichthys",
    "v": "埃隆鱼"
   },
@@ -2049,6 +2177,10 @@
    "v": "帝企鹅"
   },
   {
+   "k": "Enantiornithes",
+   "v": "反鸟类"
+  },
+  {
    "k": "Enchodus",
    "v": "矛齿鱼"
   },
@@ -2067,6 +2199,14 @@
   {
    "k": "Eoarthropleura",
    "v": "始节胸蜈蚣"
+  },
+  {
+   "k": "Eocypselidae",
+   "v": "始雨燕科"
+  },
+  {
+   "k": "Eocypselus",
+   "v": "始雨燕"
   },
   {
    "k": "Eopelobates",
@@ -2153,6 +2293,18 @@
    "v": "真肉鲎"
   },
   {
+   "k": "Falcon",
+   "v": "隼"
+  },
+  {
+   "k": "Falconidae",
+   "v": "隼科"
+  },
+  {
+   "k": "Falconiformes",
+   "v": "隼形目"
+  },
+  {
    "k": "Fasciolidae",
    "v": "片形科"
   },
@@ -2191,6 +2343,14 @@
   {
    "k": "Galapagos Giant Tortoise",
    "v": "加拉帕戈斯象龟"
+  },
+  {
+   "k": "Galliformes",
+   "v": "鸡形目"
+  },
+  {
+   "k": "Gamebird",
+   "v": "雉类"
   },
   {
    "k": "Gar",
@@ -2293,6 +2453,10 @@
    "v": "蝗虫"
   },
   {
+   "k": "Great Auk",
+   "v": "大海雀"
+  },
+  {
    "k": "Great Scallop",
    "v": "大扇贝"
   },
@@ -2323,6 +2487,10 @@
   {
    "k": "Groenlandaspis",
    "v": "格陵兰盾鱼"
+  },
+  {
+   "k": "Gruiformes",
+   "v": "鹤形目"
   },
   {
    "k": "Gryphaea",
@@ -2363,6 +2531,10 @@
   {
    "k": "Harpactocarcinus",
    "v": "点斑掠蟹"
+  },
+  {
+   "k": "Harpy Eagle",
+   "v": "角雕"
   },
   {
    "k": "Heals {0}% more of its HP when resting",
@@ -2433,6 +2605,10 @@
    "v": "马尾蛤"
   },
   {
+   "k": "Hoatzin",
+   "v": "麝雉"
+  },
+  {
    "k": "Horsehair worm",
    "v": "铁线虫"
   },
@@ -2461,6 +2637,10 @@
    "v": "伊纳里亚虫"
   },
   {
+   "k": "Indian Peafowl",
+   "v": "蓝孔雀"
+  },
+  {
    "k": "Inoceramid",
    "v": "叠瓦蛤"
   },
@@ -2479,6 +2659,22 @@
   {
    "k": "Jefferson's Scallop",
    "v": "杰斐逊扇贝"
+  },
+  {
+   "k": "Jeholornis",
+   "v": "热河鸟"
+  },
+  {
+   "k": "Jeholornithidae",
+   "v": "热河鸟科"
+  },
+  {
+   "k": "Jeholornithiformes",
+   "v": "热河鸟目"
+  },
+  {
+   "k": "Kakapo",
+   "v": "鸮鹦鹉"
   },
   {
    "k": "Kannemeyeria",
@@ -2503,6 +2699,10 @@
   {
    "k": "King Cobra",
    "v": "眼镜王蛇"
+  },
+  {
+   "k": "Kiwi",
+   "v": "几维鸟"
   },
   {
    "k": "Kootenayscolex",
@@ -2611,6 +2811,14 @@
   {
    "k": "Lobster",
    "v": "龙虾"
+  },
+  {
+   "k": "Longipterygidae",
+   "v": "长翼鸟科"
+  },
+  {
+   "k": "Longipteryx",
+   "v": "长翼鸟"
   },
   {
    "k": "Loricifera",
@@ -2763,6 +2971,14 @@
   {
    "k": "Mesopsychidae",
    "v": "中蝎蛉科"
+  },
+  {
+   "k": "Messelornis",
+   "v": "麦塞尔鸟"
+  },
+  {
+   "k": "Messelornithidae",
+   "v": "麦塞尔鸟科"
   },
   {
    "k": "Metaxytherium",
@@ -2933,6 +3149,10 @@
    "v": "袋小齿兽"
   },
   {
+   "k": "North Island Brown Kiwi",
+   "v": "北岛褐几维鸟"
+  },
+  {
    "k": "Northern Giant Hornet",
    "v": "金环胡蜂"
   },
@@ -3019,6 +3239,14 @@
   {
    "k": "One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a paddle-like horn on its forehead to pin its prey. Hell ants lived in colonies like modern ants but vanished with the dinosaurs.",
    "v": "幽冥蚁之一，是保存在9900万年前缅甸琥珀中的一支早期蚂蚁。它镰刀状的颚向上而不是向两侧挥动，猛地合拢，抵在额头上一个桨状的角上，把猎物钳住。幽冥蚁像现代蚂蚁一样过着群居生活，但与恐龙一同消失了。"
+  },
+  {
+   "k": "One of the largest and most powerful eagles, about 1 m long with a 2 m wingspan, that hunts in the canopy of the rainforests of Central and South America. Its talons are up to 13 cm long, as long as a grizzly bear's claws, and it snatches sloths and monkeys from the branches. A pair raises a single chick only every two to three years. It is named after the harpies, the winged monsters of Greek myth.",
+   "v": "体型最大、力量最强的鹰类之一，体长约1米，翼展2米，在中美洲和南美洲热带雨林的树冠层中捕猎。它的爪长达13厘米，与灰熊的爪一样长，能从树枝上抓走树懒和猴子。一对角雕每两到三年才养育一只雏鸟。它的英文名来自希腊神话中长着翅膀的怪物哈耳庇厄。"
+  },
+  {
+   "k": "One of the largest birds of the Early Cretaceous forests of north-eastern China, about 120 million years ago. Like Archaeopteryx it still had a long bony tail, here ending in a frond of feathers, with a second small fan of feathers at its base, probably for display. Its short snout held only a few tiny teeth, and some fossils have dozens of seeds in the stomach, showing that it fed on seeds.",
+   "v": "热河鸟是约1.2亿年前中国东北早白垩世森林中最大的鸟类之一。它和始祖鸟一样仍长着长长的骨质尾巴，尾端有一片羽状排列的羽毛，尾基部还有一小簇扇形羽毛，可能用于炫耀。它短短的吻部只有几颗细小的牙齿，一些化石的胃里保存着几十粒种子，表明它以种子为食。"
   },
   {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
@@ -3129,6 +3357,14 @@
    "v": "爪翼鲎"
   },
   {
+   "k": "Opisthocomidae",
+   "v": "麝雉科"
+  },
+  {
+   "k": "Opisthocomiformes",
+   "v": "麝雉目"
+  },
+  {
    "k": "Orca",
    "v": "虎鲸"
   },
@@ -3143,6 +3379,10 @@
   {
    "k": "Ornithischian",
    "v": "鸟臀类恐龙"
+  },
+  {
+   "k": "Ornithuromorpha",
+   "v": "今鸟型类"
   },
   {
    "k": "Orthoptera",
@@ -3269,6 +3509,10 @@
    "v": "五角海蕾"
   },
   {
+   "k": "Peregrine Falcon",
+   "v": "游隼"
+  },
+  {
    "k": "Periodical Cicada",
    "v": "十七年蝉"
   },
@@ -3279,6 +3523,10 @@
   {
    "k": "Phareodus",
    "v": "犁齿鱼"
+  },
+  {
+   "k": "Phasianidae",
+   "v": "雉科"
   },
   {
    "k": "Phasmatidae",
@@ -3315,6 +3563,10 @@
   {
    "k": "Phylliidae",
    "v": "叶䗛科"
+  },
+  {
+   "k": "Piciformes",
+   "v": "䴕形目"
   },
   {
    "k": "Pig",
@@ -3513,6 +3765,14 @@
    "v": "拉芬贝"
   },
   {
+   "k": "Rail",
+   "v": "秧鸡"
+  },
+  {
+   "k": "Ramphastidae",
+   "v": "巨嘴鸟科"
+  },
+  {
    "k": "Red clover",
    "v": "红车轴草"
   },
@@ -3605,6 +3865,10 @@
    "v": "网齿肺鱼"
   },
   {
+   "k": "Sagittariidae",
+   "v": "蛇鹫科"
+  },
+  {
    "k": "Sahelanthropus",
    "v": "乍得沙赫人"
   },
@@ -3627,6 +3891,18 @@
   {
    "k": "Santanmantis",
    "v": "桑塔纳螳螂"
+  },
+  {
+   "k": "Sapeornis",
+   "v": "会鸟"
+  },
+  {
+   "k": "Sapeornithidae",
+   "v": "会鸟科"
+  },
+  {
+   "k": "Sapeornithiformes",
+   "v": "会鸟目"
   },
   {
    "k": "Saturniidae",
@@ -3685,6 +3961,10 @@
    "v": "海蛞蝓"
   },
   {
+   "k": "Secretarybird",
+   "v": "蛇鹫"
+  },
+  {
    "k": "Serpulidae",
    "v": "龙介虫科"
   },
@@ -3703,6 +3983,10 @@
   {
    "k": "Shipworm",
    "v": "船蛆"
+  },
+  {
+   "k": "Shoebill",
+   "v": "鲸头鹳"
   },
   {
    "k": "Shuyu",
@@ -3737,8 +4021,16 @@
    "v": "社会性胡蜂"
   },
   {
+   "k": "Songlingornithidae",
+   "v": "松岭鸟科"
+  },
+  {
    "k": "Sorrel",
    "v": "酸模"
+  },
+  {
+   "k": "Southern Cassowary",
+   "v": "双垂鹤鸵"
   },
   {
    "k": "Spadefoot toad",
@@ -3797,6 +4089,10 @@
    "v": "纹齿锥齿鲨"
   },
   {
+   "k": "Strigopidae",
+   "v": "鸮鹦鹉科"
+  },
+  {
    "k": "Strophomenid brachiopod",
    "v": "扭月贝类腕足动物"
   },
@@ -3815,6 +4111,10 @@
   {
    "k": "Swan-necked Seal",
    "v": "弓海豹"
+  },
+  {
+   "k": "Swift",
+   "v": "雨燕"
   },
   {
    "k": "Syllipsimopodi",
@@ -3961,6 +4261,14 @@
    "v": "史上最大的鲑鱼，体长可达约2.5米，生活在北太平洋沿岸的晚中新世至上新世。它用众多鳃耙滤食浮游生物，但产卵期的成鱼会长出一对从吻部向两侧伸出的大獠牙，可能用于打斗或挖巢。和现生太平洋鲑鱼一样，它会洄游到河流中产卵。"
   },
   {
+   "k": "The largest songbird, about 63 cm long, found across the Northern Hemisphere from Arctic tundra to hot deserts. Ravens eat almost anything, from carrion and eggs to insects, rodents and grain, and follow wolves and human hunters to their kills. They are among the most intelligent animals: they plan ahead, solve puzzles, hide food and remember who watched them hide it.",
+   "v": "体型最大的鸣禽，体长约63厘米，遍布北半球，从北极苔原到炎热的沙漠都有分布。渡鸦几乎什么都吃，从腐肉、鸟蛋到昆虫、啮齿动物和谷物，还会跟随狼群和人类猎人去分享猎物。它们是最聪明的动物之一：会预先计划、解决难题、藏匿食物，还记得是谁看见了它们藏东西。"
+  },
+  {
+   "k": "The largest toucan, about 60 cm long, a third of it the bright orange bill, from the savannas and open woodlands of South America. The bill looks heavy but is a light shell of horn over a bony honeycomb; it lets the bird reach fruit at the ends of thin branches and works as a radiator, shedding body heat through its blood vessels. Besides fruit, it eats insects and raids other birds' nests for eggs and chicks.",
+   "v": "体型最大的巨嘴鸟，体长约60厘米，其中三分之一是鲜橙色的喙，分布于南美洲的稀树草原和疏林中。它的喙看似沉重，实际上是一层角质外壳包着蜂窝状的骨质结构，非常轻；它让鸟能够够到细枝末端的果实，还能像散热器一样借助血管散发体热。除了果实，它也吃昆虫，并会袭击其他鸟的巢穴，吃掉鸟蛋和雏鸟。"
+  },
+  {
    "k": "The largest tree-living animal, a red-haired great ape whose arms span over 2 m; adult males weigh about 80 kg and grow broad cheek pads. Orangutans eat mainly fruit, use sticks and leaves as tools and build a new nest in the trees every night. A mother raises one young for about eight years, the longest childhood of any animal besides humans.",
    "v": "最大的树栖动物，一种红毛大猿，双臂展开超过2米；成年雄性体重约80公斤，脸侧长出宽大的颊垫。猩猩主要吃果实，会用树枝和树叶当工具，每晚都在树上搭建新窝。母亲独自抚养一个幼崽约八年，这是除人类以外最长的童年。"
   },
@@ -4067,6 +4375,14 @@
   {
    "k": "Tisza Mayfly",
    "v": "蒂萨长尾蜉"
+  },
+  {
+   "k": "Toco Toucan",
+   "v": "鞭笞巨嘴鸟"
+  },
+  {
+   "k": "Toucan",
+   "v": "巨嘴鸟"
   },
   {
    "k": "Tremaglaspis",
@@ -4275,6 +4591,10 @@
   {
    "k": "Xyelidae",
    "v": "长节锯蜂科"
+  },
+  {
+   "k": "Yanornis",
+   "v": "燕鸟"
   },
   {
    "k": "Yarrow",

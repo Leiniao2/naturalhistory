@@ -483,6 +483,19 @@ GROUPS = {
     "Loriciferan": ECDY + '/Scalidophora/Loricifera',
     "Rotifer": SPIRAL + '/Gnathifera/Rotifera',
     "Ribbon worm": LOPHO + '/Nemertea',
+    # added with the 20 birds
+    "Swift": NEOAVES + '/Strisores/Apodiformes',
+    "Rail": NEOAVES + '/Gruiformes',
+    "Secretarybird": NEOAVES + '/Telluraves/Afroaves/Accipitriformes/Sagittariidae',
+    "Falcon": NEOAVES + '/Telluraves/Australaves/Falconiformes',
+    "Shoebill": NEOAVES + '/Phaethoquornithes/Aequornithes/Pelecaniformes/Balaenicipitidae',
+    "Toucan": NEOAVES + '/Telluraves/Afroaves/Coraciimorphae/Piciformes/Ramphastidae',
+    "Cassowary": AVES + '/Palaeognathae/Casuariiformes',
+    "Elephant bird": AVES + '/Palaeognathae/Novaeratitae/Aepyornithiformes',
+    "Kiwi": AVES + '/Palaeognathae/Novaeratitae/Apterygiformes',
+    "Auk": NEOAVES + '/Charadriiformes/Alcidae',
+    "Gamebird": AVES + '/Neognathae/Galloanserae/Galliformes',
+    "Hoatzin": NEOAVES + '/Opisthocomiformes',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

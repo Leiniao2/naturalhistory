@@ -224,6 +224,24 @@
    ]
   },
   {
+   "group": "Auk",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Avialan",
    "tags": [
     "Animal",
@@ -528,6 +546,24 @@
     "Tetrapod",
     "Amniote",
     "Synapsid"
+   ]
+  },
+  {
+   "group": "Cassowary",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1268,6 +1304,24 @@
    ]
   },
   {
+   "group": "Elephant bird",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Embolomere",
    "tags": [
     "Animal",
@@ -1403,6 +1457,24 @@
    ]
   },
   {
+   "group": "Falcon",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Flamingo",
    "tags": [
     "Animal",
@@ -1496,6 +1568,24 @@
     "Chordate",
     "Vertebrate",
     "Fish"
+   ]
+  },
+  {
+   "group": "Gamebird",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -1758,6 +1848,24 @@
    ]
   },
   {
+   "group": "Hoatzin",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Hominin",
    "tags": [
     "Animal",
@@ -1933,6 +2041,24 @@
   },
   {
    "group": "Kingfisher",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
+   "group": "Kiwi",
    "tags": [
     "Animal",
     "Bilaterian",
@@ -3328,6 +3454,24 @@
    ]
   },
   {
+   "group": "Rail",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Rangeomorph",
    "tags": [
     "Animal",
@@ -3742,6 +3886,24 @@
    ]
   },
   {
+   "group": "Secretarybird",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Seymouriamorph",
    "tags": [
     "Animal",
@@ -3759,6 +3921,24 @@
     "Bilaterian",
     "Mollusc",
     "Bivalve"
+   ]
+  },
+  {
+   "group": "Shoebill",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -4080,6 +4260,24 @@
    ]
   },
   {
+   "group": "Swift",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
+   ]
+  },
+  {
    "group": "Symmoriiform shark",
    "tags": [
     "Animal",
@@ -4312,6 +4510,24 @@
     "Amniote",
     "Reptile",
     "Turtle"
+   ]
+  },
+  {
+   "group": "Toucan",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Chordate",
+    "Vertebrate",
+    "Jawed",
+    "Tetrapod",
+    "Amniote",
+    "Reptile",
+    "Archosaur",
+    "Dinosaur",
+    "Theropod",
+    "Bird",
+    "Crown bird"
    ]
   },
   {
@@ -10920,11 +11136,6 @@
    ]
   },
   {
-   "species": "boedaspis_ensifer",
-   "functions": [],
-   "behaviors": []
-  },
-  {
    "species": "bojophlebia_prokopi",
    "functions": [
     "toxic_skin"
@@ -11029,11 +11240,6 @@
    "behaviors": [
     "nectar_feeding_node"
    ]
-  },
-  {
-   "species": "bumastoides_milleri",
-   "functions": [],
-   "behaviors": []
   },
   {
    "species": "bumastus_barriensis",
@@ -12594,11 +12800,6 @@
    "behaviors": []
   },
   {
-   "species": "elrathia_kingii",
-   "functions": [],
-   "behaviors": []
-  },
-  {
    "species": "embolotherium_andrewsi",
    "functions": [],
    "behaviors": [
@@ -13708,11 +13909,6 @@
    "functions": [
     "gliding"
    ],
-   "behaviors": []
-  },
-  {
-   "species": "hungioides_bohemicus",
-   "functions": [],
    "behaviors": []
   },
   {
@@ -15699,11 +15895,6 @@
    "behaviors": []
   },
   {
-   "species": "parabarrandia_crassa",
-   "functions": [],
-   "behaviors": []
-  },
-  {
    "species": "paraceratherium_transouralicum",
    "functions": [],
    "behaviors": [
@@ -15715,11 +15906,6 @@
     "rafting",
     "stotting"
    ]
-  },
-  {
-   "species": "paradoxides_davidis",
-   "functions": [],
-   "behaviors": []
   },
   {
    "species": "parapuzosia_seppenradensis",
@@ -15918,11 +16104,6 @@
     "mouthbrooding",
     "mucus_cocoon"
    ]
-  },
-  {
-   "species": "phillipsia_gemmulifera",
-   "functions": [],
-   "behaviors": []
   },
   {
    "species": "phiomia_serridens",
@@ -17795,11 +17976,6 @@
    ]
   },
   {
-   "species": "tremaglaspis_unite",
-   "functions": [],
-   "behaviors": []
-  },
-  {
    "species": "tremataspis_mammillata",
    "functions": [
     "gliding"
@@ -17810,11 +17986,6 @@
     "mixed_species_flocks",
     "mouthbrooding"
    ]
-  },
-  {
-   "species": "triarthrus_eatoni",
-   "functions": [],
-   "behaviors": []
   },
   {
    "species": "tribrachidium_heraldicum",
@@ -18158,11 +18329,6 @@
    "behaviors": [
     "silk_traps"
    ]
-  },
-  {
-   "species": "western_rock_lobster",
-   "functions": [],
-   "behaviors": []
   },
   {
    "species": "westlothiana_lizziae",
@@ -19682,7 +19848,6 @@
    "behaviors": [
     "ambush_hunting",
     "burrow_systems",
-    "ritualised_fighting",
     "pair_bonds",
     "threat_display"
    ]

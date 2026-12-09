@@ -1,0 +1,327 @@
+[
+  {
+    "id": "jeholornis_prima",
+    "commonName": "Jeholornis",
+    "scientificName": "Jeholornis prima",
+    "kingdom": "Animalia",
+    "group": "Avialan",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Rainforest",
+      "Wetland",
+      "Plain"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 75,
+    "startingPopulation": 150,
+    "playable": true,
+    "model": "Models/Species/JeholornisPrima",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 3.0,
+    "wingRoot": 0.13,
+    "mapAttack": "Strike",
+    "mapDefense": "Mob",
+    "attack": 3,
+    "defense": 3,
+    "hp": 7,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.5
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.75
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.45
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.4
+      }
+    ],
+    "description": "One of the largest birds of the Early Cretaceous forests of north-eastern China, about 120 million years ago. Like Archaeopteryx it still had a long bony tail, here ending in a frond of feathers, with a second small fan of feathers at its base, probably for display. Its short snout held only a few tiny teeth, and some fossils have dozens of seeds in the stomach, showing that it fed on seeds."
+  },
+  {
+    "id": "sapeornis_chaoyangensis",
+    "commonName": "Sapeornis",
+    "scientificName": "Sapeornis chaoyangensis",
+    "kingdom": "Animalia",
+    "group": "Avialan",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Rainforest",
+      "Plain",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 35,
+    "startingPopulation": 300,
+    "playable": true,
+    "model": "Models/Species/SapeornisChaoyangensis",
+    "mapStyle": "Soar",
+    "colonySize": 2,
+    "wingBeat": 1.5,
+    "wingRoot": 0.08,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 2,
+    "hp": 5,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.85
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.65
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.55
+      },
+      {
+        "gene": "endothermy",
+        "expression": 0.4
+      }
+    ],
+    "description": "A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring. It had a short, blunt skull with a few teeth in the upper jaw and a short tail. Fossils with seeds packed in the crop show that it fed on plant seeds."
+  },
+  {
+    "id": "longipteryx_chaoyangensis",
+    "commonName": "Longipteryx",
+    "scientificName": "Longipteryx chaoyangensis",
+    "kingdom": "Animalia",
+    "group": "Avialan",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Rainforest",
+      "Wetland",
+      "FreshWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Bony fish",
+      "Early teleost",
+      "Insect",
+      "Dragonfly"
+    ],
+    "sizeCm": 15,
+    "startingPopulation": 800,
+    "playable": true,
+    "model": "Models/Species/LongipteryxChaoyangensis",
+    "mapStyle": "Soar",
+    "colonySize": 3,
+    "wingBeat": 4.0,
+    "wingRoot": 0.09,
+    "mapAttack": "Dive",
+    "mapDefense": "Scatter",
+    "attack": 4,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.8
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.75
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.7
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.4
+      }
+    ],
+    "description": "A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs. It had a big head with a long, slender snout armed with a few large, hooked teeth only at the tip, long wings and short legs suited to perching. It has been compared to a kingfisher, swooping from branches to snatch fish or large insects."
+  },
+  {
+    "id": "yanornis_martini",
+    "commonName": "Yanornis",
+    "scientificName": "Yanornis martini",
+    "kingdom": "Animalia",
+    "group": "Avialan",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Wetland",
+      "FreshWater",
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Bony fish",
+      "Early teleost",
+      "Insect",
+      "Crustacean"
+    ],
+    "mainDiet": "Carnivore",
+    "sizeCm": 35,
+    "startingPopulation": 400,
+    "playable": true,
+    "model": "Models/Species/YanornisMartini",
+    "mapStyle": "Soar",
+    "colonySize": 3,
+    "wingBeat": 3.0,
+    "wingRoot": 0.095,
+    "mapAttack": "Dive",
+    "mapDefense": "Scatter",
+    "attack": 3,
+    "defense": 2,
+    "hp": 5,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.75
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.5
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.25
+      }
+    ],
+    "description": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Some skeletons have fish in the stomach, while others hold many small stones swallowed to grind plant food, which suggests it changed its diet with the seasons."
+  },
+  {
+    "id": "eocypselus_rowei",
+    "commonName": "Eocypselus",
+    "scientificName": "Eocypselus rowei",
+    "kingdom": "Animalia",
+    "group": "Swift",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest",
+      "FreshWater",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Fly",
+      "Moth",
+      "Mayfly"
+    ],
+    "sizeCm": 12,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/EocypselusRowei",
+    "mapStyle": "Soar",
+    "colonySize": 3,
+    "wingBeat": 7.0,
+    "wingRoot": 0.12,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 2,
+    "hp": 3,
+    "moves": 4,
+    "genes": [
+      {
+        "gene": "flight_capability",
+        "expression": 0.9
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.7
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.55
+      },
+      {
+        "gene": "endothermy",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A tiny bird from the early Eocene Green River lakes of Wyoming, about 51 million years ago, an early relative of both swifts and hummingbirds. Its wings were shorter than a modern swift's and not built for hovering, but suited to agile flight among trees, where it caught insects on the wing. Pigment structures preserved in its feathers show that it was black."
+  },
+  {
+    "id": "messelornis_cristata",
+    "commonName": "Messelornis",
+    "scientificName": "Messelornis cristata",
+    "kingdom": "Animalia",
+    "group": "Rail",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "Rainforest",
+      "Wetland"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect",
+      "Beetle",
+      "Annelid",
+      "Land snail"
+    ],
+    "mainDiet": "Carnivore",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 30,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/MesselornisCristata",
+    "mapStyle": "Ground",
+    "mapLegs": 1,
+    "mapHip": 0.5,
+    "colonySize": 4,
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 2,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "land_speed",
+        "expression": 0.55
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.4
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      }
+    ],
+    "description": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes."
+  }
+]

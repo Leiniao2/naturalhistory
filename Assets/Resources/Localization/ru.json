@@ -137,6 +137,10 @@
    "v": "Птица размером с курицу, около 40 см в длину, из позднего палеоцена Северной Америки, дальняя родственница страусов, эму и тинаму, ещё умевшая летать. Длинным, слегка изогнутым вниз клювом с чувствительными ямками на конце она зондировала мягкую землю в поисках червей и насекомых, как сегодня киви. Её родня показывает, что нелетающие гигантские птицы произошли от летающих предков."
   },
   {
+   "k": "A chicken-sized, flightless, nocturnal bird of New Zealand's forests, with shaggy, hair-like brown feathers, no visible wings or tail and a long thin bill. Unusually for a bird it hunts by smell: its nostrils sit at the tip of the bill, which it probes into the soil for earthworms and grubs. It spends the day in a burrow it digs with its strong feet, and the female lays an egg about a fifth of her own weight, the largest relative to body size of any bird.",
+   "v": "Нелетающая ночная птица размером с курицу из лесов Новой Зеландии, с лохматыми, похожими на шерсть бурыми перьями, без заметных крыльев и хвоста и с длинным тонким клювом. Необычно для птицы, она ищет добычу по запаху: ноздри находятся на кончике клюва, которым она прощупывает почву в поисках дождевых червей и личинок. День она проводит в норе, которую роет сильными ногами, а самка откладывает яйцо весом около пятой части собственного тела — самое крупное относительно размеров тела среди всех птиц."
+  },
+  {
    "k": "A chiton a few centimetres long with a row of eight overlapping shell plates on its back, like all chitons, but with rows of long, hollow spines sticking out from them. It is the oldest chiton known from a complete specimen. It crept over the sea floor on its muscular foot, scraping algae from surfaces with its rasping tongue, while its spines kept predators at bay.",
    "v": "Хитон длиной несколько сантиметров с рядом из восьми налегающих друг на друга раковинных пластинок на спине, как у всех хитонов, но с торчащими из них рядами длинных полых шипов. Это древнейший хитон, известный по полному экземпляру. Он медленно ползал по дну на мускулистой ноге, соскребая водоросли тёркой, а шипы отпугивали хищников."
   },
@@ -171,6 +175,10 @@
   {
    "k": "A crocodile-like temnospondyl about 1.5 metres long, one of the most common large animals of the Late Carboniferous coal swamps of Bohemia in the Czech Republic, about 307 million years ago. Its long, flat skull ended at the back in a pair of short, horn-like points, and its jaws were lined with sharp teeth. It lurked at the edges of swamp lakes like a crocodile, catching fish and smaller amphibians.",
    "v": "Похожий на крокодила темноспондил длиной около 1,5 метра, одно из самых обычных крупных животных позднекаменноугольных угольных болот Богемии в Чехии около 307 миллионов лет назад. Его длинный плоский череп заканчивался сзади парой коротких рожковидных выступов, а челюсти были усажены острыми зубами. Он подстерегал добычу у берегов болотных озёр, как крокодил, ловя рыбу и более мелких амфибий."
+  },
+  {
+   "k": "A crow-sized falcon found on every continent except Antarctica, and the fastest animal on Earth: diving on birds from high above, it reaches over 300 km/h and strikes them in mid-air with its clenched feet. Slate grey above with a black hood and moustache, it nests on cliffs and, more and more, on skyscrapers. Pesticide poisoning wiped it out across much of its range in the 1960s, but it has since made a strong comeback.",
+   "v": "Сокол размером с ворону, живущий на всех континентах, кроме Антарктиды, и самое быстрое животное на Земле: пикируя с высоты на птиц, он развивает больше 300 км/ч и сбивает их в воздухе сжатыми лапами. Сверху аспидно-серый, с чёрной «шапкой» и «усами», он гнездится на скалах, а всё чаще и на небоскрёбах. В 1960-е годы пестициды истребили его на большей части ареала, но с тех пор его численность сильно восстановилась."
   },
   {
    "k": "A deep-bodied, almost disc-shaped fish about 35 cm long from the Early Jurassic seas of Europe, about 195 million years ago. Its body was armoured with thick, shiny, diamond-shaped scales, and its small mouth held peg-like and button-shaped teeth for crushing shellfish, sea urchins and other hard-shelled prey. It probably manoeuvred slowly around reefs and sea floors like a modern butterflyfish.",
@@ -237,6 +245,14 @@
    "v": "Нелетающий гигантский голубь ростом около 1 м и массой 10–18 кг с острова Маврикий, близкий родственник гривистого голубя. Не имея на острове врагов, он утратил способность летать, гнездился на земле и ел упавшие плоды и семена крупным крючковатым клювом. Моряки, крысы, свиньи и обезьяны, появившиеся с 1598 года, истребили его за одну человеческую жизнь; последний раз его видели в 1662 году."
   },
   {
+   "k": "A flightless seabird of the North Atlantic, about 80 cm tall, black above and white below with a white patch in front of each eye and a deep, grooved bill. It was the original \"penguin\": the name was later given to the unrelated birds of the southern oceans that look like it. It swam and dived superbly with its short wings, chasing fish, but walked clumsily and bred in dense colonies on a few rocky islands. After centuries of hunting for its meat, feathers and oil, the last known pair was killed off Iceland in 1844.",
+   "v": "Нелетающая морская птица Северной Атлантики высотой около 80 см, чёрная сверху и белая снизу, с белым пятном перед каждым глазом и высоким клювом с бороздками. Именно её первой называли «пингвином»: позже это имя перешло к похожим на неё, но неродственным птицам южных морей. Короткими крыльями она прекрасно плавала и ныряла за рыбой, но по суше ходила неуклюже и гнездилась плотными колониями на немногих скалистых островах. После веков охоты ради мяса, перьев и жира последняя известная пара была убита у берегов Исландии в 1844 году."
+  },
+  {
+   "k": "A flightless, nocturnal parrot of New Zealand and the heaviest parrot in the world, up to 4 kg, with moss-green, finely barred plumage and an owl-like face. It walks and climbs through the forest eating leaves, shoots, fruit and seeds, and freezes when threatened, which worked against eagles hunting by sight but not against cats and stoats. It breeds only in years when the rimu trees fruit heavily, and males boom from hilltop bowls to call females. Saved from the brink, it now lives only on predator-free islands.",
+   "v": "Нелетающий ночной попугай Новой Зеландии и самый тяжёлый попугай в мире, весом до 4 кг, с мохово-зелёным оперением в тонких поперечных полосах и совиным лицом. Он ходит и лазает по лесу, поедая листья, побеги, плоды и семена, а при опасности замирает — это спасало от орлов, охотящихся с помощью зрения, но не от кошек и горностаев. Размножается только в годы обильного плодоношения деревьев риму, и самцы призывают самок низким гудением из ямок на вершинах холмов. Спасённый на грани вымирания, теперь он живёт лишь на островах без хищников."
+  },
+  {
    "k": "A fluke whose adults, only about 2 mm long, live in the gut of songbirds, while its larvae grow inside amber snails as long, branching sporocyst tubes. These push up into the snail's eye tentacles and swell them into fat, pulsating sausages ringed with green, white and brown, and the infected snail, which would normally hide, climbs into the light on top of the plants. Birds peck off the throbbing tentacles as if they were caterpillars and swallow the larvae, completing the cycle; the snail often survives and regrows the tentacle. The oldest fossil fluke eggs, found in fossil droppings, date from the Early Cretaceous.",
    "v": "Сосальщик, взрослые особи которого длиной всего около 2 мм живут в кишечнике певчих птиц, а личинки развиваются в улитках-янтарках в виде длинных ветвящихся трубок-спороцист. Они проникают в глазные щупальца улитки и раздувают их в толстые пульсирующие «колбаски» с зелёными, белыми и коричневыми кольцами, а заражённая улитка, которая обычно прячется, выползает на свет на верхушки растений. Птицы склёвывают пульсирующие щупальца, принимая их за гусениц, и проглатывают личинок, замыкая цикл; улитка часто выживает и отращивает щупальце заново. Древнейшие окаменелые яйца сосальщиков, найденные в окаменелом помёте, относятся к раннему мелу."
   },
@@ -279,6 +295,10 @@
   {
    "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it walked rather than ran.",
    "v": "Гигантская нелетающая птица позднего миоцена центральной Австралии ростом около 3 метров и массой до 600 килограммов — одна из самых тяжёлых птиц в истории. Несмотря на огромный высокий клюв, она была дальней родственницей уток и гусей и, скорее всего, ела жёсткие листья, плоды и семена. Ноги у неё были массивные, а крылья крошечные, так что она скорее шагала, чем бегала."
+  },
+  {
+   "k": "A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests. Its eggs, over 30 cm long and holding about 8 litres, were the largest eggs of any known animal. Its closest living relatives are the kiwis of New Zealand; it died out about 1000 years ago, after people settled the island.",
+   "v": "Гигантская нелетающая птица Мадагаскара высотой около 3 м и весом в несколько сотен килограммов, одна из самых тяжёлых птиц, когда-либо живших на Земле. У неё были массивные ноги-колонны, рудиментарные крылья и маленькая голова; она питалась листьями и плодами в лесах острова. Её яйца длиной более 30 см и объёмом около 8 литров были самыми крупными яйцами среди всех известных животных. Ближайшие живые родственники эпиорниса — киви Новой Зеландии; он вымер около 1000 лет назад, после того как остров заселили люди."
   },
   {
    "k": "A giant jaw worm from the Devonian seas, known from its jaws, which were up to a centimetre long, far larger than those of any other fossil bristle worm. Compared with living relatives, the whole animal was probably more than a metre long. Like today's bobbit worms it was likely an ambush predator that hid in the sea floor and snatched passing animals with its big, toothed pincer-like jaws.",
@@ -333,6 +353,10 @@
    "v": "Тяжёлый ранний длинношеий динозавр длиной около 6,5 метра из позднего триаса Ла-Риохи (Аргентина), около 220 миллионов лет назад. В отличие от своего двуногого родственника платеозавра, он ходил на всех четырёх крепких ногах, неся массивное тело, длинную шею и маленькую голову с листовидными зубами, которыми обрывал растения. Полости в позвоночнике снижали его вес — этот приём позже использовали гигантские завроподы."
   },
   {
+   "k": "A heavy flightless bird of the rainforests of New Guinea and north-eastern Australia, up to 1.8 m tall and 60 kg, with coarse black plumage, a bare blue neck with red wattles and a tall horny casque on its head. It eats mostly fallen fruit, swallowing it whole and spreading the seeds of many rainforest trees. Its inner toe carries a dagger-like claw up to 12 cm long, and a kick from a cornered cassowary can be deadly. The male alone incubates the eggs and guards the striped chicks.",
+   "v": "Тяжёлая нелетающая птица тропических лесов Новой Гвинеи и северо-востока Австралии высотой до 1,8 м и весом до 60 кг, с грубым чёрным оперением, голой синей шеей с красными серёжками и высоким роговым шлемом на голове. Ест в основном упавшие плоды, глотая их целиком и разнося семена многих деревьев леса. На внутреннем пальце у неё коготь-кинжал длиной до 12 см, и удар ногой загнанного в угол казуара может быть смертельным. Яйца насиживает и полосатых птенцов охраняет только самец."
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "Тяжёлый вздутый двустворчатый моллюск шириной 8-12 см из эоценовых морей Европы и Северной Америки, около 50 миллионов лет назад. Его толстая округло-треугольная раковина несла около 20 широких радиальных рёбер с плоской вершиной, а макушка была завёрнута вперёд. Он жил, неглубоко зарывшись в песок тёплых прибрежных морей, фильтровал планктон и был одним из самых обычных крупных моллюсков своего времени."
   },
@@ -355,6 +379,10 @@
   {
    "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
    "v": "Огромный плоский оливково-бурый клоп длиной до 8 см из прудов и рисовых полей Южной и Юго-Восточной Азии. Он подстерегает добычу среди водных растений, хватает рыб, лягушек и головастиков крючковидными передними ногами и прокалывает их хоботком, впрыскивая слюну, которая парализует жертву и растворяет её плоть. Самец охраняет яйца, отложенные на стебле над водой. В Таиланде его едят как деликатес."
+  },
+  {
+   "k": "A huge, stork-like bird up to 1.4 m tall from the papyrus swamps of East and Central Africa, named for its enormous clog-shaped bill. It stands motionless for hours, then lunges and collapses onto its prey, mostly lungfish and catfish, which it beheads with the sharp edges of its bill. Its closest relatives are the pelicans and the hamerkop.",
+   "v": "Огромная птица ростом до 1,4 м, похожая на аиста, из папирусных болот Восточной и Центральной Африки, получившая название за гигантский клюв, похожий на деревянный башмак. Она часами стоит неподвижно, а затем бросается вперёд и обрушивается на добычу — чаще всего на протоптеров и сомов, которым отсекает голову острыми краями клюва. Её ближайшие родственники — пеликаны и молотоглав."
   },
   {
    "k": "A hyolith, a member of a vanished group of animals with a cone-shaped shell closed by a lid, from the Burgess Shale of Canada. A pair of long, curved spines stuck out from under the lid and propped it up on the seabed. Fossils with soft parts show it fed with a ring of tentacles, like brachiopods, which settled a long debate about what hyoliths were. It can shut itself in its shell but cannot fight.",
@@ -383,6 +411,10 @@
   {
    "k": "A large cowrie of Indo-Pacific coral reefs, up to about 15 cm long, with a domed, glossy shell spotted black on white like a leopard. By day it hides under coral; at night it spreads its mottled, papilla-covered mantle over the whole shell, which keeps the shell polished, and grazes on algae and sponges. Cowrie shells were long used as money in Africa and Asia and are still prized by collectors.",
    "v": "Крупная каури коралловых рифов Индо-Пацифики длиной до 15 см с выпуклой блестящей раковиной, белой с чёрными пятнами, как у леопарда. Днём она прячется под кораллами, а ночью расправляет над всей раковиной пятнистую мантию с сосочками, которая держит раковину отполированной, и соскабливает водоросли и губки. Раковины каури долго служили деньгами в Африке и Азии и до сих пор ценятся коллекционерами."
+  },
+  {
+   "k": "A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring. It had a short, blunt skull with a few teeth in the upper jaw and a short tail. Fossils with seeds packed in the crop show that it fed on plant seeds.",
+   "v": "Крупная ранняя птица из лесов Жэхэ в Китае, жившая около 120 миллионов лет назад, с очень длинными и широкими крыльями: её руки были примерно в полтора раза длиннее ног — телосложение для парящего полёта. У неё был короткий тупой череп с несколькими зубами в верхней челюсти и короткий хвост. Окаменелости с зобом, набитым семенами, показывают, что она питалась семенами растений."
   },
   {
    "k": "A large freshwater snail from South America with a round, olive to yellow-brown shell up to about 7 cm, banded in dark brown. It breathes both with a gill and with a lung, raising a long tube to the surface for air, and lays clutches of bright pink eggs on stems above the water. Introduced to Asia as food, it escaped into rice paddies and became one of the world's worst invasive pests, eating young rice plants.",
@@ -415,6 +447,10 @@
   {
    "k": "A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets. Like them it probably lived in colonies, building nests of paper made from chewed plant fibres, and hunted caterpillars and other insects to feed its larvae. Workers defended the nest together with painful stings.",
    "v": "Крупная бумажная оса из позднеэоценовых озёрных отложений Флориссанта в Колорадо возрастом около 34 миллионов лет, родственница нынешних ос-полистов, обыкновенных ос и шершней. Как и они, она, вероятно, жила колониями, строила гнёзда из бумаги из пережёванных растительных волокон и охотилась на гусениц и других насекомых, чтобы кормить личинок. Рабочие осы сообща защищали гнездо болезненными ужалениями."
+  },
+  {
+   "k": "A large pheasant of the forests and farmland of India and Sri Lanka, the male with an iridescent blue neck and breast, a fan-shaped crest and a train of about 200 long feathers marked with shimmering eyespots. He raises and shivers the train in a fan to court females, who choose the males with the finest display. Peafowl eat seeds, fruit, insects, lizards and even small snakes, roost high in trees at night and give loud alarm calls when a tiger or leopard is near.",
+   "v": "Крупная фазановая птица лесов и полей Индии и Шри-Ланки; у самца переливчато-синие шея и грудь, хохолок в форме веера и шлейф примерно из 200 длинных перьев с мерцающими «глазками». Он поднимает шлейф веером и трясёт им, ухаживая за самками, а те выбирают самцов с самым роскошным токованием. Павлины едят семена, плоды, насекомых, ящериц и даже небольших змей, ночуют высоко на деревьях и громко кричат, предупреждая об опасности, когда рядом тигр или леопард."
   },
   {
    "k": "A large plant eater, about 3 metres long, from the Early to Middle Triassic of South Africa, about 245 million years ago, and a distant relative of mammals. It had a barrel-shaped body, sturdy legs, a long, high snout ending in a horny beak and a pair of short tusks. It sheared tough plants with its beak and was one of the biggest land animals of its time.",
@@ -491,6 +527,10 @@
   {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "Длиннотелый ранний тетрапод длиной около 1,5 метра из раннекаменноугольных пород Западной Виргинии возрастом около 330 миллионов лет. У него была плоская широкая голова с бороздками системы боковой линии, улавливавшей движение в воде, маленькие ноги и угревидное тело примерно с 40 позвонками впереди таза. Он почти всю жизнь проводил в воде, плавая за счёт боковых волнообразных изгибов тела и хватая рыбу."
+  },
+  {
+   "k": "A long-legged bird of prey of the African savanna, up to 1.3 m tall, that hunts on foot, walking 20 to 30 km a day through the grass. It kills snakes, lizards and rodents by stamping on them with lightning kicks that land in a few hundredths of a second with several times its own weight behind them. A crest of long black quills on its nape is said to have given it its name, after clerks who tucked quill pens behind their ears.",
+   "v": "Длинноногая хищная птица африканской саванны ростом до 1,3 м, которая охотится пешком, проходя по траве 20–30 км в день. Змей, ящериц и грызунов она убивает молниеносными ударами ног, которые обрушиваются за несколько сотых долей секунды с силой, в несколько раз превышающей её вес. Своё название она, по преданию, получила за хохол из длинных чёрных перьев на затылке, похожих на гусиные перья, которые писари закладывали за ухо."
   },
   {
    "k": "A loriciferan less than half a millimetre long, its body sheathed in a vase-shaped corset of cuticle plates from which a spiny head pokes out. It lives three and a half kilometres down in the salty, oxygen-free brine of the L'Atalante basin in the Mediterranean, and was reported as the first animal to spend its whole life without oxygen, its cells powered by hydrogenosome-like organelles instead of mitochondria. Loriciferans are known back to the late Cambrian.",
@@ -749,6 +789,10 @@
    "v": "Стройный длинношеий теропод длиной около 1,7 метра из поздней юры северо-западного Китая, около 160 миллионов лет назад. У молодых были зубы, но взрослые теряли их все и обзаводились роговым клювом, а для перетирания растений в желудке глотали камни: потомок хищников, ставший растительноядным. Его руки были крошечными, с короткими пальцами. Название «грязевой ящер, который не смог выбраться» дано по скелетам, увязшим в древних грязевых ямах."
   },
   {
+   "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
+   "v": "Стройная наземная птица, похожая на пастушка, с длинными ногами, длинными пальцами и необычно длинным хвостом — самая обычная птица озёрного леса Мессель в Германии около 47 миллионов лет назад, где нашли сотни её скелетов. Вероятно, она ходила по лесной подстилке и берегам озера, склёвывая насекомых, червей и мелких животных, и летала лишь на короткие расстояния. Она относилась к вымершему семейству, родственному современным пастушковым и журавлям."
+  },
+  {
    "k": "A slender, upside-down cone up to about 15 cm tall from Newfoundland, about 565 million years old. It stood point-down in the sediment and widened to an open top, and may have been an early sponge that drew water in through its walls and pumped it out of the top. If so, it is one of the oldest sponges large enough to see.",
    "v": "Тонкий перевёрнутый конус высотой до 15 см с Ньюфаундленда, живший около 565 миллионов лет назад. Он стоял остриём вниз в осадке и расширялся к открытой вершине; возможно, это была ранняя губка, которая втягивала воду через стенки и выталкивала её через верх. Если так, это одна из древнейших губок, видимых невооружённым глазом."
   },
@@ -811,6 +855,10 @@
   {
    "k": "A small early tetrapod about 25 centimetres long whose name means 'creature from the black lagoon', found in the rocks of an ancient volcanic lake in Scotland, about 335 million years old. It mixed features of several early tetrapod groups, with a short head, large keyhole-shaped eye openings and slim limbs, and is thought to be a small relative of the baphetids. It probably hunted insects, scorpions and other small animals around the warm lake shores.",
    "v": "Маленький ранний тетрапод длиной около 25 сантиметров, чьё название означает «существо из чёрной лагуны», найденный в породах древнего вулканического озера в Шотландии возрастом около 335 миллионов лет. Он сочетал признаки нескольких групп ранних тетраподов — короткую голову, большие глазницы в форме замочной скважины и тонкие конечности — и считается мелким родственником бафетид. Вероятно, он охотился на насекомых, скорпионов и других мелких животных на тёплых берегах озера."
+  },
+  {
+   "k": "A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs. It had a big head with a long, slender snout armed with a few large, hooked teeth only at the tip, long wings and short legs suited to perching. It has been compared to a kingfisher, swooping from branches to snatch fish or large insects.",
+   "v": "Небольшой энанциорнис — представитель «противоптиц», самых обычных птиц мелового периода, вымерших вместе с динозаврами. У него была большая голова с длинной тонкой мордой, вооружённой лишь несколькими крупными крючковатыми зубами на самом кончике, длинные крылья и короткие ноги, приспособленные к сидению на ветках. Его сравнивают с зимородком, который бросается с ветки, чтобы схватить рыбу или крупное насекомое."
   },
   {
    "k": "A small freshwater mussel 2-3 cm long with a pointed, triangular shell striped with dark zigzags, native to the rivers around the Black and Caspian Seas. It anchors itself to any hard surface with byssus threads and breeds so fast that it forms crusts of thousands per square metre. Carried in ships' ballast water, it has invaded lakes and rivers across Europe and North America, clogging water pipes and smothering native mussels.",
@@ -891,6 +939,10 @@
   {
    "k": "A small, curved tube a few centimetres long from southern China, about 550 million years old. It was built as a stack of nested funnels with flared rims, like a pile of ice-cream cones, from tough organic material that was barely mineralised. A close relative of Cloudina, it shows what tube-dwelling animals were like just before skeletons became common.",
    "v": "Маленькая изогнутая трубка длиной в несколько сантиметров с юга Китая, жившая около 550 миллионов лет назад. Она была построена как стопка вложенных воронок с отогнутыми краями, словно сложенные рожки мороженого, из прочного органического материала, почти не минерализованного. Близкий родственник Клаудины, она показывает, какими были трубчатые животные незадолго до широкого распространения скелетов."
+  },
+  {
+   "k": "A small, dark bird that spends almost its whole life on the wing: it feeds, drinks, sleeps and mates in the air, and young birds may stay aloft for nearly two years before they first land to breed. It catches flying insects in its wide gape and migrates every year between Europe and Africa south of the Sahara. Despite looking like swallows, swifts are closest to the hummingbirds.",
+   "v": "Небольшая тёмная птица, проводящая в воздухе почти всю жизнь: она кормится, пьёт, спит и спаривается в полёте, а молодые птицы могут не садиться почти два года, пока впервые не приземлятся, чтобы гнездиться. Широко раскрытым ртом она ловит летающих насекомых и каждый год мигрирует между Европой и Африкой южнее Сахары. Хотя стрижи похожи на ласточек, их ближайшие родственники — колибри."
   },
   {
    "k": "A small, early praying mantis from the Early Cretaceous Crato limestone of Brazil, about 115 million years old. Besides its spiny, grasping forelegs, its middle legs were also long and spiny, so it probably used two pairs of legs to seize prey, unlike modern mantises. Its short neck and spotted forewings show how the mantis body plan was still being put together.",
@@ -1029,6 +1081,10 @@
    "v": "Странный уплощённый родственник химер из Цехштейнового моря поздней перми в Германии и Англии. С широким телом и огромными крыловидными грудными плавниками он очень походил на ската и лежал на дне или скользил над ним. Во рту у него были ряды перекрывающихся давящих зубов, которыми он раскалывал раковины, например брахиопод."
   },
   {
+   "k": "A strange, pheasant-sized bird of the flooded forests of the Amazon and Orinoco, with a spiky crest, bare blue face and red eyes. It is the only bird that lives on leaves digested by bacteria in a huge crop, like a cow's stomach, which gives it a manure-like smell and its nickname, stinkbird. It flies only weakly, and its chicks have two claws on each wing: threatened, they drop into the water below the nest, then climb back up through the branches. It has no close living relatives.",
+   "v": "Странная птица размером с фазана из затопляемых лесов Амазонки и Ориноко, с растрёпанным хохлом, голым синим лицом и красными глазами. Это единственная птица, питающаяся листьями, которые перебраживают бактерии в огромном зобе, как в желудке коровы; поэтому от неё пахнет навозом, и её прозвали «вонючей птицей». Летает она плохо, а у птенцов на каждом крыле по два когтя: при опасности они прыгают в воду под гнездом, а потом снова карабкаются вверх по ветвям. Близких живых родственников у неё нет."
+  },
+  {
    "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
    "v": "Строматопороидея — рифостроящая губка, которая в морях среднего и позднего девона возводила слоистые каменные купола, нередко больше полуметра в поперечнике. Её скелет состоял из тонких слоёв, соединённых крошечными столбиками, с маленькими бугорками на поверхности, через которые втягивалась вода. Вместе с кораллами она строила крупнейшие рифы в истории Земли, пока позднедевонское вымирание их не уничтожило."
   },
@@ -1079,6 +1135,10 @@
   {
    "k": "A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago. It was found perfectly preserved inside a fossil dropping, probably from the small dinosaur relative Silesaurus, which swallowed it by accident with its food. Short, very rounded and shiny, it probably grazed on algae on wet ground at the water's edge, like its living relatives.",
    "v": "Крошечный жук длиной менее 2 миллиметров из позднего триаса Польши, около 230 миллионов лет назад. Его нашли прекрасно сохранившимся внутри окаменелого помёта — вероятно, небольшого родственника динозавров силезавра, который случайно проглотил его вместе с пищей. Короткий, очень округлый и блестящий, он, вероятно, питался водорослями на влажной почве у кромки воды, как и его современные родственники."
+  },
+  {
+   "k": "A tiny bird from the early Eocene Green River lakes of Wyoming, about 51 million years ago, an early relative of both swifts and hummingbirds. Its wings were shorter than a modern swift's and not built for hovering, but suited to agile flight among trees, where it caught insects on the wing. Pigment structures preserved in its feathers show that it was black.",
+   "v": "Крошечная птица с озёр Грин-Ривер в Вайоминге, жившая в раннем эоцене около 51 миллиона лет назад, — ранний родственник и стрижей, и колибри. Её крылья были короче, чем у современных стрижей, и не годились для зависания в воздухе, зато подходили для ловкого полёта среди деревьев, где она ловила насекомых на лету. Сохранившиеся в перьях пигментные структуры показывают, что она была чёрной."
   },
   {
    "k": "A tiny domed disc about 1 cm across from South Australia, about 555 million years old, with a sunken five-rayed star in the middle and a rim of short ridges. Its five-fold symmetry has led some scientists to suggest it was one of the earliest echinoderms, the group of sea stars and sea urchins. Its name comes from a giant serpent in the stories of the Adnyamathanha people.",
@@ -1193,6 +1253,14 @@
    "v": "Актинострома"
   },
   {
+   "k": "Aepyornithidae",
+   "v": "Эпиорнисовые"
+  },
+  {
+   "k": "Aepyornithiformes",
+   "v": "Эпиорнисообразные"
+  },
+  {
    "k": "Aeshnidae",
    "v": "Коромысла"
   },
@@ -1215,6 +1283,10 @@
   {
    "k": "Albumares",
    "v": "Альбумарес"
+  },
+  {
+   "k": "Alcidae",
+   "v": "Чистиковые"
   },
   {
    "k": "Aldanella",
@@ -1301,6 +1373,10 @@
    "v": "Ранний родственник слонов из болотистых лесов Египта позднего эоцена и раннего олигоцена, около 2,5 м в длину и 1,3 м в холке. Вероятно, у неё был короткий хобот, пара коротких бивней в верхней челюсти и плоские, похожие на лопату нижние зубы, которыми она срезала и зачерпывала водные растения. Она показывает, как начали развиваться хобот и бивни слонов."
   },
   {
+   "k": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Some skeletons have fish in the stomach, while others hold many small stones swallowed to grind plant food, which suggests it changed its diet with the seasons.",
+   "v": "Ранний родственник современных птиц с озёр северо-восточного Китая, живший около 120 миллионов лет назад, с длинной низкой мордой, усаженной множеством мелких зубов, и современным веером хвостовых перьев. У одних скелетов в желудке рыба, у других — много мелких камешков, проглоченных для перетирания растительной пищи: видимо, он менял рацион в зависимости от сезона."
+  },
+  {
    "k": "An early roller, a small bird about 18 cm long from the early Eocene Green River lakes of Wyoming. Like living rollers it probably watched from a perch and swooped down on large insects and small animals. Today rollers live only in the Old World, but this and other fossils show that they once lived in North America too.",
    "v": "Ранняя сизоворонка, маленькая птица длиной около 18 см с озёр Грин-Ривер в Вайоминге раннего эоцена. Как и современные сизоворонки, она, вероятно, высматривала добычу с присады и пикировала на крупных насекомых и мелких животных. Сегодня сизоворонки живут только в Старом Свете, но эта и другие находки показывают, что когда-то они водились и в Северной Америке."
   },
@@ -1375,6 +1451,18 @@
   {
    "k": "Aplysiidae",
    "v": "Морские зайцы"
+  },
+  {
+   "k": "Apodidae",
+   "v": "Стрижиные"
+  },
+  {
+   "k": "Apterygidae",
+   "v": "Кивиевые"
+  },
+  {
+   "k": "Apterygiformes",
+   "v": "Кивиобразные"
   },
   {
    "k": "Aquilonifer",
@@ -1485,6 +1573,10 @@
    "v": "Цикадовые"
   },
   {
+   "k": "Auk",
+   "v": "Чистик"
+  },
+  {
    "k": "Aulacoceras",
    "v": "Аулакоцерас"
   },
@@ -1499,6 +1591,10 @@
   {
    "k": "Babinka",
    "v": "Бабинка"
+  },
+  {
+   "k": "Balaenicipitidae",
+   "v": "Китоглавые"
   },
   {
    "k": "Banffia",
@@ -1729,6 +1825,18 @@
    "v": "Казеа"
   },
   {
+   "k": "Cassowary",
+   "v": "Казуар"
+  },
+  {
+   "k": "Casuariidae",
+   "v": "Казуаровые"
+  },
+  {
+   "k": "Casuariiformes",
+   "v": "Казуарообразные"
+  },
+  {
    "k": "Ceratodus",
    "v": "Цератодус"
   },
@@ -1829,8 +1937,16 @@
    "v": "Озёрная водомерка"
   },
   {
+   "k": "Common Raven",
+   "v": "Ворон"
+  },
+  {
    "k": "Common Scorpionfly",
    "v": "Обыкновенная скорпионница"
+  },
+  {
+   "k": "Common Swift",
+   "v": "Чёрный стриж"
   },
   {
    "k": "Conotubus",
@@ -1843,6 +1959,10 @@
   {
    "k": "Continenticola",
    "v": "Континентиколы"
+  },
+  {
+   "k": "Corvidae",
+   "v": "Врановые"
   },
   {
    "k": "Corydalidae",
@@ -2029,6 +2149,14 @@
    "v": "Электротеттикс"
   },
   {
+   "k": "Elephant Bird",
+   "v": "Эпиорнис"
+  },
+  {
+   "k": "Elephant bird",
+   "v": "Эпиорнис"
+  },
+  {
    "k": "Elonichthys",
    "v": "Элонихтис"
   },
@@ -2049,6 +2177,10 @@
    "v": "Императорский пингвин"
   },
   {
+   "k": "Enantiornithes",
+   "v": "Энанциорнисы"
+  },
+  {
    "k": "Enchodus",
    "v": "Энходус"
   },
@@ -2067,6 +2199,14 @@
   {
    "k": "Eoarthropleura",
    "v": "Эоартроплевра"
+  },
+  {
+   "k": "Eocypselidae",
+   "v": "Эоципселиды"
+  },
+  {
+   "k": "Eocypselus",
+   "v": "Эоципселус"
   },
   {
    "k": "Eopelobates",
@@ -2153,6 +2293,18 @@
    "v": "Эусаркана"
   },
   {
+   "k": "Falcon",
+   "v": "Сокол"
+  },
+  {
+   "k": "Falconidae",
+   "v": "Соколиные"
+  },
+  {
+   "k": "Falconiformes",
+   "v": "Соколообразные"
+  },
+  {
    "k": "Fasciolidae",
    "v": "Фасциолиды"
   },
@@ -2191,6 +2343,14 @@
   {
    "k": "Galapagos Giant Tortoise",
    "v": "Галапагосская черепаха"
+  },
+  {
+   "k": "Galliformes",
+   "v": "Курообразные"
+  },
+  {
+   "k": "Gamebird",
+   "v": "Курообразная птица"
   },
   {
    "k": "Gar",
@@ -2293,6 +2453,10 @@
    "v": "Саранча"
   },
   {
+   "k": "Great Auk",
+   "v": "Бескрылая гагарка"
+  },
+  {
    "k": "Great Scallop",
    "v": "Большой гребешок"
   },
@@ -2323,6 +2487,10 @@
   {
    "k": "Groenlandaspis",
    "v": "Гренландаспис"
+  },
+  {
+   "k": "Gruiformes",
+   "v": "Журавлеобразные"
   },
   {
    "k": "Gryphaea",
@@ -2363,6 +2531,10 @@
   {
    "k": "Harpactocarcinus",
    "v": "Гарпактокарцинус"
+  },
+  {
+   "k": "Harpy Eagle",
+   "v": "Гарпия"
   },
   {
    "k": "Heals {0}% more of its HP when resting",
@@ -2433,6 +2605,10 @@
    "v": "Гиппурит"
   },
   {
+   "k": "Hoatzin",
+   "v": "Гоацин"
+  },
+  {
    "k": "Horsehair worm",
    "v": "Волосатик"
   },
@@ -2461,6 +2637,10 @@
    "v": "Инария"
   },
   {
+   "k": "Indian Peafowl",
+   "v": "Обыкновенный павлин"
+  },
+  {
    "k": "Inoceramid",
    "v": "Иноцерам"
   },
@@ -2479,6 +2659,22 @@
   {
    "k": "Jefferson's Scallop",
    "v": "Гребешок Джефферсона"
+  },
+  {
+   "k": "Jeholornis",
+   "v": "Джехолорнис"
+  },
+  {
+   "k": "Jeholornithidae",
+   "v": "Джехолорнитиды"
+  },
+  {
+   "k": "Jeholornithiformes",
+   "v": "Джехолорнисообразные"
+  },
+  {
+   "k": "Kakapo",
+   "v": "Какапо"
   },
   {
    "k": "Kannemeyeria",
@@ -2503,6 +2699,10 @@
   {
    "k": "King Cobra",
    "v": "Королевская кобра"
+  },
+  {
+   "k": "Kiwi",
+   "v": "Киви"
   },
   {
    "k": "Kootenayscolex",
@@ -2611,6 +2811,14 @@
   {
    "k": "Lobster",
    "v": "Омар"
+  },
+  {
+   "k": "Longipterygidae",
+   "v": "Лонгиптеригиды"
+  },
+  {
+   "k": "Longipteryx",
+   "v": "Лонгиптерикс"
   },
   {
    "k": "Loricifera",
@@ -2763,6 +2971,14 @@
   {
    "k": "Mesopsychidae",
    "v": "Мезопсихиды"
+  },
+  {
+   "k": "Messelornis",
+   "v": "Мессельорнис"
+  },
+  {
+   "k": "Messelornithidae",
+   "v": "Мессельорнитиды"
   },
   {
    "k": "Metaxytherium",
@@ -2933,6 +3149,10 @@
    "v": "Нимбадон"
   },
   {
+   "k": "North Island Brown Kiwi",
+   "v": "Северный бурый киви"
+  },
+  {
    "k": "Northern Giant Hornet",
    "v": "Азиатский гигантский шершень"
   },
@@ -3019,6 +3239,14 @@
   {
    "k": "One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a paddle-like horn on its forehead to pin its prey. Hell ants lived in colonies like modern ants but vanished with the dinosaurs.",
    "v": "Один из «адских муравьёв» — ранней ветви муравьёв, сохранившейся в бирманском янтаре возрастом 99 миллионов лет. Его серповидные челюсти двигались не вбок, а вверх и захлопывались о лопатообразный рог на лбу, зажимая добычу. Адские муравьи жили колониями, как современные муравьи, но исчезли вместе с динозаврами."
+  },
+  {
+   "k": "One of the largest and most powerful eagles, about 1 m long with a 2 m wingspan, that hunts in the canopy of the rainforests of Central and South America. Its talons are up to 13 cm long, as long as a grizzly bear's claws, and it snatches sloths and monkeys from the branches. A pair raises a single chick only every two to three years. It is named after the harpies, the winged monsters of Greek myth.",
+   "v": "Один из самых крупных и сильных орлов, длиной около 1 м и с размахом крыльев 2 м, охотящийся в пологе тропических лесов Центральной и Южной Америки. Его когти достигают 13 см — как у медведя гризли, — и он хватает с ветвей ленивцев и обезьян. Пара выращивает лишь одного птенца раз в два-три года. Названа в честь гарпий — крылатых чудовищ греческих мифов."
+  },
+  {
+   "k": "One of the largest birds of the Early Cretaceous forests of north-eastern China, about 120 million years ago. Like Archaeopteryx it still had a long bony tail, here ending in a frond of feathers, with a second small fan of feathers at its base, probably for display. Its short snout held only a few tiny teeth, and some fossils have dozens of seeds in the stomach, showing that it fed on seeds.",
+   "v": "Одна из самых крупных птиц раннемеловых лесов северо-восточного Китая, живших около 120 миллионов лет назад. Как и у археоптерикса, у неё ещё был длинный костный хвост, заканчивавшийся опахалом из перьев, а у его основания был второй маленький веер перьев, вероятно, для демонстраций. Короткая морда несла лишь несколько крошечных зубов, а в желудке некоторых окаменелостей сохранились десятки семян: она питалась семенами."
   },
   {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
@@ -3129,6 +3357,14 @@
    "v": "Онихоптерелла"
   },
   {
+   "k": "Opisthocomidae",
+   "v": "Гоациновые"
+  },
+  {
+   "k": "Opisthocomiformes",
+   "v": "Гоацинообразные"
+  },
+  {
    "k": "Orca",
    "v": "Косатка"
   },
@@ -3143,6 +3379,10 @@
   {
    "k": "Ornithischian",
    "v": "Птицетазовые"
+  },
+  {
+   "k": "Ornithuromorpha",
+   "v": "Орнитуроморфы"
   },
   {
    "k": "Orthoptera",
@@ -3269,6 +3509,10 @@
    "v": "Пентремитес"
   },
   {
+   "k": "Peregrine Falcon",
+   "v": "Сапсан"
+  },
+  {
    "k": "Periodical Cicada",
    "v": "Периодическая цикада"
   },
@@ -3279,6 +3523,10 @@
   {
    "k": "Phareodus",
    "v": "Фареодус"
+  },
+  {
+   "k": "Phasianidae",
+   "v": "Фазановые"
   },
   {
    "k": "Phasmatidae",
@@ -3315,6 +3563,10 @@
   {
    "k": "Phylliidae",
    "v": "Листотелы"
+  },
+  {
+   "k": "Piciformes",
+   "v": "Дятлообразные"
   },
   {
    "k": "Pig",
@@ -3513,6 +3765,14 @@
    "v": "Рафинесквина"
   },
   {
+   "k": "Rail",
+   "v": "Пастушок"
+  },
+  {
+   "k": "Ramphastidae",
+   "v": "Тукановые"
+  },
+  {
    "k": "Red clover",
    "v": "Клевер луговой"
   },
@@ -3605,6 +3865,10 @@
    "v": "Сагенодус"
   },
   {
+   "k": "Sagittariidae",
+   "v": "Птицы-секретари"
+  },
+  {
    "k": "Sahelanthropus",
    "v": "Сахелантроп"
   },
@@ -3627,6 +3891,18 @@
   {
    "k": "Santanmantis",
    "v": "Сантанмантис"
+  },
+  {
+   "k": "Sapeornis",
+   "v": "Сапеорнис"
+  },
+  {
+   "k": "Sapeornithidae",
+   "v": "Сапеорнитиды"
+  },
+  {
+   "k": "Sapeornithiformes",
+   "v": "Сапеорнисообразные"
   },
   {
    "k": "Saturniidae",
@@ -3685,6 +3961,10 @@
    "v": "Морской слизень"
   },
   {
+   "k": "Secretarybird",
+   "v": "Птица-секретарь"
+  },
+  {
    "k": "Serpulidae",
    "v": "Серпулиды"
   },
@@ -3703,6 +3983,10 @@
   {
    "k": "Shipworm",
    "v": "Корабельный червь"
+  },
+  {
+   "k": "Shoebill",
+   "v": "Китоглав"
   },
   {
    "k": "Shuyu",
@@ -3737,8 +4021,16 @@
    "v": "Общественная оса"
   },
   {
+   "k": "Songlingornithidae",
+   "v": "Сунлинорнитиды"
+  },
+  {
    "k": "Sorrel",
    "v": "Щавель"
+  },
+  {
+   "k": "Southern Cassowary",
+   "v": "Шлемоносный казуар"
   },
   {
    "k": "Spadefoot toad",
@@ -3797,6 +4089,10 @@
    "v": "Стриатоламия"
   },
   {
+   "k": "Strigopidae",
+   "v": "Новозеландские попугаи"
+  },
+  {
    "k": "Strophomenid brachiopod",
    "v": "Строфоменидная брахиопода"
   },
@@ -3815,6 +4111,10 @@
   {
    "k": "Swan-necked Seal",
    "v": "Лебединошеий тюлень"
+  },
+  {
+   "k": "Swift",
+   "v": "Стриж"
   },
   {
    "k": "Syllipsimopodi",
@@ -3961,6 +4261,14 @@
    "v": "Самый крупный лосось в истории, длиной до 2,5 метра, из позднего миоцена и плиоцена северотихоокеанского побережья. Он отцеживал планктон множеством жаберных тычинок, но у нерестящихся взрослых вырастала пара больших бивнеобразных зубов, торчавших в стороны из рыла, вероятно для драк или рытья гнёзд. Как современные тихоокеанские лососи, он поднимался на нерест по рекам."
   },
   {
+   "k": "The largest songbird, about 63 cm long, found across the Northern Hemisphere from Arctic tundra to hot deserts. Ravens eat almost anything, from carrion and eggs to insects, rodents and grain, and follow wolves and human hunters to their kills. They are among the most intelligent animals: they plan ahead, solve puzzles, hide food and remember who watched them hide it.",
+   "v": "Самая крупная певчая птица длиной около 63 см, распространённая по всему Северному полушарию — от арктической тундры до знойных пустынь. Вороны едят почти всё — от падали и яиц до насекомых, грызунов и зерна — и следуют за волками и охотниками к их добыче. Это одни из самых умных животных: они планируют наперёд, решают головоломки, прячут еду и помнят, кто видел, как они её прятали."
+  },
+  {
+   "k": "The largest toucan, about 60 cm long, a third of it the bright orange bill, from the savannas and open woodlands of South America. The bill looks heavy but is a light shell of horn over a bony honeycomb; it lets the bird reach fruit at the ends of thin branches and works as a radiator, shedding body heat through its blood vessels. Besides fruit, it eats insects and raids other birds' nests for eggs and chicks.",
+   "v": "Самый крупный тукан длиной около 60 см, треть которых приходится на ярко-оранжевый клюв; живёт в саваннах и редколесьях Южной Америки. Клюв кажется тяжёлым, но это лёгкий роговой чехол на костных сотах; он позволяет дотянуться до плодов на концах тонких веток и служит радиатором, отводя тепло тела через кровеносные сосуды. Кроме плодов, тукан ест насекомых и разоряет гнёзда других птиц ради яиц и птенцов."
+  },
+  {
    "k": "The largest tree-living animal, a red-haired great ape whose arms span over 2 m; adult males weigh about 80 kg and grow broad cheek pads. Orangutans eat mainly fruit, use sticks and leaves as tools and build a new nest in the trees every night. A mother raises one young for about eight years, the longest childhood of any animal besides humans.",
    "v": "Самое крупное древесное животное — рыжая человекообразная обезьяна с размахом рук более 2 м; взрослые самцы весят около 80 кг и отращивают широкие щёчные валики. Орангутаны едят в основном плоды, используют палки и листья как орудия и каждую ночь строят на деревьях новое гнездо. Мать растит единственного детёныша около восьми лет — это самое долгое детство среди животных после человека."
   },
@@ -4067,6 +4375,14 @@
   {
    "k": "Tisza Mayfly",
    "v": "Тисская подёнка"
+  },
+  {
+   "k": "Toco Toucan",
+   "v": "Большой тукан"
+  },
+  {
+   "k": "Toucan",
+   "v": "Тукан"
   },
   {
    "k": "Tremaglaspis",
@@ -4275,6 +4591,10 @@
   {
    "k": "Xyelidae",
    "v": "Ксиелиды"
+  },
+  {
+   "k": "Yanornis",
+   "v": "Янорнис"
   },
   {
    "k": "Yarrow",

@@ -137,6 +137,10 @@
    "v": "Un uccello grande come una gallina, lungo circa 40 cm, della fine del Paleocene del Nord America, lontano parente di struzzi, emù e tinamù che sapeva ancora volare. Il becco lungo e leggermente ricurvo, con piccole fossette sensibili sulla punta, frugava nel terreno molle in cerca di vermi e insetti, come fanno oggi i kiwi. I suoi parenti mostrano che i grandi uccelli incapaci di volare discendono da antenati volanti."
   },
   {
+   "k": "A chicken-sized, flightless, nocturnal bird of New Zealand's forests, with shaggy, hair-like brown feathers, no visible wings or tail and a long thin bill. Unusually for a bird it hunts by smell: its nostrils sit at the tip of the bill, which it probes into the soil for earthworms and grubs. It spends the day in a burrow it digs with its strong feet, and the female lays an egg about a fifth of her own weight, the largest relative to body size of any bird.",
+   "v": "Un uccello notturno incapace di volare, grande come una gallina, delle foreste della Nuova Zelanda, con piume brune arruffate simili a peli, senza ali né coda visibili e con un becco lungo e sottile. Insolitamente per un uccello caccia con l'olfatto: le narici si trovano sulla punta del becco, che infila nel terreno in cerca di lombrichi e larve. Passa il giorno in una tana che scava con le zampe robuste, e la femmina depone un uovo pari a circa un quinto del proprio peso, il più grande in proporzione al corpo fra tutti gli uccelli."
+  },
+  {
    "k": "A chiton a few centimetres long with a row of eight overlapping shell plates on its back, like all chitons, but with rows of long, hollow spines sticking out from them. It is the oldest chiton known from a complete specimen. It crept over the sea floor on its muscular foot, scraping algae from surfaces with its rasping tongue, while its spines kept predators at bay.",
    "v": "Un chitone lungo pochi centimetri, con una fila di otto piastre conchigliari sovrapposte sul dorso come tutti i chitoni, ma da cui sporgevano file di lunghe spine cave. È il più antico chitone noto da un esemplare completo. Strisciava sul fondale sul suo piede muscoloso, raschiando le alghe dalle superfici con la radula, mentre le spine tenevano lontani i predatori."
   },
@@ -171,6 +175,10 @@
   {
    "k": "A crocodile-like temnospondyl about 1.5 metres long, one of the most common large animals of the Late Carboniferous coal swamps of Bohemia in the Czech Republic, about 307 million years ago. Its long, flat skull ended at the back in a pair of short, horn-like points, and its jaws were lined with sharp teeth. It lurked at the edges of swamp lakes like a crocodile, catching fish and smaller amphibians.",
    "v": "Un temnospondilo simile a un coccodrillo, lungo circa 1,5 metri, uno dei grandi animali più comuni delle paludi carbonifere del Carbonifero superiore della Boemia, nella Repubblica Ceca, circa 307 milioni di anni fa. Il suo cranio lungo e piatto terminava posteriormente con un paio di brevi punte simili a corna, e le mascelle erano armate di denti aguzzi. Si appostava ai margini dei laghi palustri come un coccodrillo, catturando pesci e anfibi più piccoli."
+  },
+  {
+   "k": "A crow-sized falcon found on every continent except Antarctica, and the fastest animal on Earth: diving on birds from high above, it reaches over 300 km/h and strikes them in mid-air with its clenched feet. Slate grey above with a black hood and moustache, it nests on cliffs and, more and more, on skyscrapers. Pesticide poisoning wiped it out across much of its range in the 1960s, but it has since made a strong comeback.",
+   "v": "Un falco grande come una cornacchia, presente in tutti i continenti tranne l'Antartide, e l'animale più veloce della Terra: in picchiata sugli uccelli supera i 300 km/h e li colpisce in volo con gli artigli chiusi. Grigio ardesia sopra, con cappuccio e «baffi» neri, nidifica sulle pareti rocciose e, sempre più spesso, sui grattacieli. Negli anni Sessanta i pesticidi lo fecero scomparire da gran parte del suo areale, ma da allora si è ripreso con forza."
   },
   {
    "k": "A deep-bodied, almost disc-shaped fish about 35 cm long from the Early Jurassic seas of Europe, about 195 million years ago. Its body was armoured with thick, shiny, diamond-shaped scales, and its small mouth held peg-like and button-shaped teeth for crushing shellfish, sea urchins and other hard-shelled prey. It probably manoeuvred slowly around reefs and sea floors like a modern butterflyfish.",
@@ -237,6 +245,14 @@
    "v": "Un piccione gigante incapace di volare, alto circa 1 m e pesante 10-18 kg, dell'isola di Mauritius, stretto parente del piccione delle Nicobare. Senza predatori sull'isola perse la capacità di volare, nidificava a terra e mangiava frutti caduti e semi con il grosso becco uncinato. Marinai, ratti, maiali e scimmie arrivati dal 1598 lo sterminarono nel giro di una generazione; fu avvistato per l'ultima volta nel 1662."
   },
   {
+   "k": "A flightless seabird of the North Atlantic, about 80 cm tall, black above and white below with a white patch in front of each eye and a deep, grooved bill. It was the original \"penguin\": the name was later given to the unrelated birds of the southern oceans that look like it. It swam and dived superbly with its short wings, chasing fish, but walked clumsily and bred in dense colonies on a few rocky islands. After centuries of hunting for its meat, feathers and oil, the last known pair was killed off Iceland in 1844.",
+   "v": "Un uccello marino incapace di volare dell'Atlantico settentrionale, alto circa 80 cm, nero sopra e bianco sotto, con una macchia bianca davanti a ogni occhio e un becco alto e solcato. Era il \"pinguino\" originale: il nome fu dato in seguito agli uccelli dei mari australi che gli somigliano ma non sono suoi parenti. Nuotava e si immergeva in modo eccellente con le ali corte, inseguendo i pesci, ma a terra camminava goffamente e nidificava in fitte colonie su poche isole rocciose. Dopo secoli di caccia per la carne, le piume e il grasso, l'ultima coppia conosciuta fu uccisa al largo dell'Islanda nel 1844."
+  },
+  {
+   "k": "A flightless, nocturnal parrot of New Zealand and the heaviest parrot in the world, up to 4 kg, with moss-green, finely barred plumage and an owl-like face. It walks and climbs through the forest eating leaves, shoots, fruit and seeds, and freezes when threatened, which worked against eagles hunting by sight but not against cats and stoats. It breeds only in years when the rimu trees fruit heavily, and males boom from hilltop bowls to call females. Saved from the brink, it now lives only on predator-free islands.",
+   "v": "Un pappagallo notturno incapace di volare della Nuova Zelanda e il più pesante del mondo, fino a 4 kg, con piumaggio verde muschio finemente barrato e una faccia da gufo. Cammina e si arrampica nella foresta nutrendosi di foglie, germogli, frutti e semi, e quando è minacciato si immobilizza: una difesa efficace contro le aquile che cacciano a vista, ma non contro gatti ed ermellini. Si riproduce solo negli anni in cui gli alberi di rimu fruttificano in abbondanza, e i maschi chiamano le femmine con profondi rimbombi da conche in cima alle colline. Salvato dall'estinzione, oggi vive solo su isole prive di predatori."
+  },
+  {
    "k": "A fluke whose adults, only about 2 mm long, live in the gut of songbirds, while its larvae grow inside amber snails as long, branching sporocyst tubes. These push up into the snail's eye tentacles and swell them into fat, pulsating sausages ringed with green, white and brown, and the infected snail, which would normally hide, climbs into the light on top of the plants. Birds peck off the throbbing tentacles as if they were caterpillars and swallow the larvae, completing the cycle; the snail often survives and regrows the tentacle. The oldest fossil fluke eggs, found in fossil droppings, date from the Early Cretaceous.",
    "v": "Un trematode i cui adulti, lunghi circa 2 mm, vivono nell'intestino dei passeriformi, mentre le larve crescono dentro le chiocciole del genere Succinea come lunghe sporocisti tubolari ramificate. Queste si spingono nei tentacoli oculari della chiocciola e li gonfiano in grosse salsicce pulsanti ad anelli verdi, bianchi e marroni, e la chiocciola infetta, che di solito si nasconde, sale alla luce in cima alle piante. Gli uccelli strappano i tentacoli palpitanti scambiandoli per bruchi e inghiottono le larve, chiudendo il ciclo; la chiocciola spesso sopravvive e rigenera il tentacolo. Le più antiche uova fossili di trematodi, trovate in escrementi fossili, risalgono al Cretaceo inferiore."
   },
@@ -279,6 +295,10 @@
   {
    "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it walked rather than ran.",
    "v": "Un gigantesco uccello incapace di volare del Miocene superiore dell'Australia centrale, alto circa 3 metri e pesante fino a 600 chilogrammi, tra gli uccelli più pesanti mai esistiti. Nonostante l'enorme becco alto era un lontano parente di anatre e oche, e probabilmente mangiava foglie coriacee, frutti e semi. Aveva zampe massicce e ali minuscole, e camminava più che correre."
+  },
+  {
+   "k": "A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests. Its eggs, over 30 cm long and holding about 8 litres, were the largest eggs of any known animal. Its closest living relatives are the kiwis of New Zealand; it died out about 1000 years ago, after people settled the island.",
+   "v": "Un gigantesco uccello incapace di volare del Madagascar, alto circa 3 m e pesante diverse centinaia di chili, tra gli uccelli più pesanti mai vissuti. Aveva zampe massicce come colonne, ali vestigiali e una testa piccola, e brucava foglie e frutti nelle foreste dell'isola. Le sue uova, lunghe oltre 30 cm e capaci di circa 8 litri, erano le più grandi di qualsiasi animale conosciuto. I suoi parenti viventi più stretti sono i kiwi della Nuova Zelanda; si estinse circa 1000 anni fa, dopo l'arrivo dell'uomo sull'isola."
   },
   {
    "k": "A giant jaw worm from the Devonian seas, known from its jaws, which were up to a centimetre long, far larger than those of any other fossil bristle worm. Compared with living relatives, the whole animal was probably more than a metre long. Like today's bobbit worms it was likely an ambush predator that hid in the sea floor and snatched passing animals with its big, toothed pincer-like jaws.",
@@ -333,6 +353,10 @@
    "v": "Un pesante dinosauro primitivo dal collo allungato, lungo circa 6,5 metri, del Triassico superiore di La Rioja, in Argentina, circa 220 milioni di anni fa. A differenza del suo parente bipede Plateosaurus, camminava su quattro zampe robuste, sostenendo un corpo massiccio, un lungo collo e una piccola testa con denti a forma di foglia per strappare le piante. Cavità nella colonna vertebrale ne riducevano il peso, un espediente poi usato dai giganteschi sauropodi."
   },
   {
+   "k": "A heavy flightless bird of the rainforests of New Guinea and north-eastern Australia, up to 1.8 m tall and 60 kg, with coarse black plumage, a bare blue neck with red wattles and a tall horny casque on its head. It eats mostly fallen fruit, swallowing it whole and spreading the seeds of many rainforest trees. Its inner toe carries a dagger-like claw up to 12 cm long, and a kick from a cornered cassowary can be deadly. The male alone incubates the eggs and guards the striped chicks.",
+   "v": "Un pesante uccello incapace di volare delle foreste pluviali della Nuova Guinea e dell'Australia nord-orientale, alto fino a 1,8 m e pesante 60 kg, con piumaggio nero e ruvido, collo nudo azzurro con bargigli rossi e un alto casco corneo sul capo. Mangia soprattutto frutti caduti, inghiottendoli interi e disperdendo i semi di molti alberi della foresta. Il dito interno porta un artiglio a forma di pugnale lungo fino a 12 cm, e il calcio di un casuario messo alle strette può essere mortale. Solo il maschio cova le uova e sorveglia i pulcini striati."
+  },
+  {
    "k": "A heavy, swollen clam 8-12 cm across from the Eocene seas of Europe and North America, about 50 million years ago. Its thick, rounded-triangular shell bore about 20 broad, flat-topped radial ribs, and its beak curled forward. It lived shallowly dug into the sand of warm coastal seas, filtering plankton, and was one of the commonest large clams of its time.",
    "v": "Un bivalve pesante e rigonfio, largo 8-12 cm, dei mari eocenici d'Europa e del Nord America, circa 50 milioni di anni fa. La sua conchiglia spessa, triangolare arrotondata, portava circa 20 ampie coste radiali dalla sommità piatta, e l'umbone era ricurvo in avanti. Viveva poco infossato nella sabbia di mari costieri caldi, filtrando il plancton, ed era uno dei grandi bivalvi più comuni del suo tempo."
   },
@@ -355,6 +379,10 @@
   {
    "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
    "v": "Un'enorme cimice piatta, bruno oliva, lunga fino a 8 cm, degli stagni e delle risaie dell'Asia meridionale e sud-orientale. Sta in agguato tra le piante acquatiche, afferra pesci, rane e girini con le zampe anteriori a uncino e li punge col rostro, iniettando una saliva che paralizza la preda e ne scioglie la carne. Il maschio sorveglia le uova deposte su uno stelo sopra l'acqua. In Thailandia è mangiata come una prelibatezza."
+  },
+  {
+   "k": "A huge, stork-like bird up to 1.4 m tall from the papyrus swamps of East and Central Africa, named for its enormous clog-shaped bill. It stands motionless for hours, then lunges and collapses onto its prey, mostly lungfish and catfish, which it beheads with the sharp edges of its bill. Its closest relatives are the pelicans and the hamerkop.",
+   "v": "Un enorme uccello simile a una cicogna, alto fino a 1,4 m, delle paludi di papiro dell'Africa orientale e centrale, che deve il nome al gigantesco becco a forma di zoccolo. Resta immobile per ore, poi scatta e si lascia cadere sulla preda, per lo più dipnoi e pesci gatto, che decapita con i bordi taglienti del becco. I suoi parenti più stretti sono i pellicani e l'ombretta."
   },
   {
    "k": "A hyolith, a member of a vanished group of animals with a cone-shaped shell closed by a lid, from the Burgess Shale of Canada. A pair of long, curved spines stuck out from under the lid and propped it up on the seabed. Fossils with soft parts show it fed with a ring of tentacles, like brachiopods, which settled a long debate about what hyoliths were. It can shut itself in its shell but cannot fight.",
@@ -383,6 +411,10 @@
   {
    "k": "A large cowrie of Indo-Pacific coral reefs, up to about 15 cm long, with a domed, glossy shell spotted black on white like a leopard. By day it hides under coral; at night it spreads its mottled, papilla-covered mantle over the whole shell, which keeps the shell polished, and grazes on algae and sponges. Cowrie shells were long used as money in Africa and Asia and are still prized by collectors.",
    "v": "Una grande ciprea delle barriere coralline dell'Indo-Pacifico, lunga fino a circa 15 cm, con conchiglia a cupola, lucida, bianca macchiata di nero come un leopardo. Di giorno si nasconde sotto i coralli; di notte stende sull'intera conchiglia il mantello screziato e coperto di papille, che la mantiene lucida, e bruca alghe e spugne. Le conchiglie di ciprea furono a lungo usate come moneta in Africa e in Asia e sono ancora ricercate dai collezionisti."
+  },
+  {
+   "k": "A large early bird from the Jehol forests of China, about 120 million years ago, with very long, broad wings: its arms were about half as long again as its legs, a build suited to soaring. It had a short, blunt skull with a few teeth in the upper jaw and a short tail. Fossils with seeds packed in the crop show that it fed on plant seeds.",
+   "v": "Un grande uccello primitivo delle foreste di Jehol, in Cina, di circa 120 milioni di anni fa, con ali molto lunghe e larghe: le braccia erano circa una volta e mezzo più lunghe delle zampe, una struttura adatta al volo planato. Aveva un cranio corto e tozzo con pochi denti nella mascella superiore e una coda corta. Fossili con il gozzo pieno di semi mostrano che si nutriva di semi."
   },
   {
    "k": "A large freshwater snail from South America with a round, olive to yellow-brown shell up to about 7 cm, banded in dark brown. It breathes both with a gill and with a lung, raising a long tube to the surface for air, and lays clutches of bright pink eggs on stems above the water. Introduced to Asia as food, it escaped into rice paddies and became one of the world's worst invasive pests, eating young rice plants.",
@@ -415,6 +447,10 @@
   {
    "k": "A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets. Like them it probably lived in colonies, building nests of paper made from chewed plant fibres, and hunted caterpillars and other insects to feed its larvae. Workers defended the nest together with painful stings.",
    "v": "Una grande vespa cartonaia dei depositi lacustri dell'Eocene superiore di Florissant, in Colorado, di circa 34 milioni di anni fa, parente delle odierne vespe cartonaie, vespe comuni e calabroni. Come loro probabilmente viveva in colonie, costruiva nidi di carta fatti di fibre vegetali masticate e cacciava bruchi e altri insetti per nutrire le larve. Le operaie difendevano il nido insieme con punture dolorose."
+  },
+  {
+   "k": "A large pheasant of the forests and farmland of India and Sri Lanka, the male with an iridescent blue neck and breast, a fan-shaped crest and a train of about 200 long feathers marked with shimmering eyespots. He raises and shivers the train in a fan to court females, who choose the males with the finest display. Peafowl eat seeds, fruit, insects, lizards and even small snakes, roost high in trees at night and give loud alarm calls when a tiger or leopard is near.",
+   "v": "Un grande fagiano delle foreste e delle campagne dell'India e dello Sri Lanka; il maschio ha collo e petto blu iridescenti, una cresta a ventaglio e uno strascico di circa 200 lunghe penne segnate da ocelli scintillanti. Lo solleva a ruota e lo fa vibrare per corteggiare le femmine, che scelgono i maschi con la parata più bella. I pavoni mangiano semi, frutti, insetti, lucertole e perfino piccoli serpenti, di notte dormono in alto sugli alberi e lanciano forti grida d'allarme quando si avvicina una tigre o un leopardo."
   },
   {
    "k": "A large plant eater, about 3 metres long, from the Early to Middle Triassic of South Africa, about 245 million years ago, and a distant relative of mammals. It had a barrel-shaped body, sturdy legs, a long, high snout ending in a horny beak and a pair of short tusks. It sheared tough plants with its beak and was one of the biggest land animals of its time.",
@@ -491,6 +527,10 @@
   {
    "k": "A long-bodied early tetrapod about 1.5 metres long from Early Carboniferous rocks of West Virginia, about 330 million years old. It had a flat, broad head marked with the grooves of a lateral-line system for sensing movement in the water, small legs and an eel-like body with about 40 vertebrae in front of the hips. It lived almost entirely in water, swimming with side-to-side waves of its body and snapping up fish.",
    "v": "Un tetrapode primitivo dal corpo allungato, lungo circa 1,5 metri, proveniente da rocce del Carbonifero inferiore della Virginia Occidentale risalenti a circa 330 milioni di anni fa. Aveva una testa piatta e larga segnata dai solchi di un sistema della linea laterale per percepire i movimenti nell'acqua, zampe piccole e un corpo anguilliforme con circa 40 vertebre davanti al bacino. Viveva quasi interamente in acqua, nuotando con ondulazioni laterali del corpo e abboccando pesci."
+  },
+  {
+   "k": "A long-legged bird of prey of the African savanna, up to 1.3 m tall, that hunts on foot, walking 20 to 30 km a day through the grass. It kills snakes, lizards and rodents by stamping on them with lightning kicks that land in a few hundredths of a second with several times its own weight behind them. A crest of long black quills on its nape is said to have given it its name, after clerks who tucked quill pens behind their ears.",
+   "v": "Un rapace dalle lunghe zampe della savana africana, alto fino a 1,3 m, che caccia a piedi percorrendo 20-30 km al giorno tra l'erba. Uccide serpenti, lucertole e roditori calpestandoli con calci fulminei, che arrivano in pochi centesimi di secondo con una forza pari a più volte il suo peso. Si dice che il nome inglese, «segretario», venga dal ciuffo di lunghe penne nere sulla nuca, simili alle penne d'oca che gli scrivani tenevano dietro l'orecchio."
   },
   {
    "k": "A loriciferan less than half a millimetre long, its body sheathed in a vase-shaped corset of cuticle plates from which a spiny head pokes out. It lives three and a half kilometres down in the salty, oxygen-free brine of the L'Atalante basin in the Mediterranean, and was reported as the first animal to spend its whole life without oxygen, its cells powered by hydrogenosome-like organelles instead of mitochondria. Loriciferans are known back to the late Cambrian.",
@@ -749,6 +789,10 @@
    "v": "Un teropode snello dal collo lungo, di circa 1,7 metri, del Giurassico superiore della Cina nord-occidentale, circa 160 milioni di anni fa. I giovani avevano i denti, ma gli adulti li perdevano tutti e avevano invece un becco corneo, e inghiottivano pietre per macinare le piante nello stomaco: un discendente di carnivori diventato erbivoro. Le braccia erano minuscole, con dita tozze. Il suo nome, «lucertola di fango che non poté fuggire», deriva da scheletri rimasti intrappolati in antiche pozze di fango."
   },
   {
+   "k": "A slender, rail-like ground bird with long legs, long toes and an unusually long tail, the most common bird of the Messel lake forest in Germany about 47 million years ago, where hundreds of skeletons have been found. It probably walked the forest floor and lake shores picking up insects, worms and small animals, flying only short distances. It belonged to an extinct family related to today's rails and cranes.",
+   "v": "Un uccello terricolo snello, simile a un rallo, con zampe lunghe, dita lunghe e una coda insolitamente lunga, l'uccello più comune della foresta lacustre di Messel, in Germania, circa 47 milioni di anni fa, dove ne sono stati trovati centinaia di scheletri. Probabilmente camminava sul suolo della foresta e sulle rive del lago beccando insetti, vermi e piccoli animali, volando solo per brevi tratti. Apparteneva a una famiglia estinta imparentata con gli attuali ralli e gru."
+  },
+  {
    "k": "A slender, upside-down cone up to about 15 cm tall from Newfoundland, about 565 million years old. It stood point-down in the sediment and widened to an open top, and may have been an early sponge that drew water in through its walls and pumped it out of the top. If so, it is one of the oldest sponges large enough to see.",
    "v": "Un cono sottile e capovolto alto fino a circa 15 cm, di Terranova, vissuto circa 565 milioni di anni fa. Stava con la punta conficcata nel sedimento e si allargava verso una sommità aperta; potrebbe essere stato una spugna primitiva che aspirava acqua attraverso le pareti e la espelleva dall'alto. Se così fosse, sarebbe una delle spugne più antiche visibili a occhio nudo."
   },
@@ -811,6 +855,10 @@
   {
    "k": "A small early tetrapod about 25 centimetres long whose name means 'creature from the black lagoon', found in the rocks of an ancient volcanic lake in Scotland, about 335 million years old. It mixed features of several early tetrapod groups, with a short head, large keyhole-shaped eye openings and slim limbs, and is thought to be a small relative of the baphetids. It probably hunted insects, scorpions and other small animals around the warm lake shores.",
    "v": "Un piccolo tetrapode primitivo lungo circa 25 centimetri, il cui nome significa «creatura della laguna nera», trovato nelle rocce di un antico lago vulcanico in Scozia, risalenti a circa 335 milioni di anni fa. Univa caratteri di diversi gruppi di tetrapodi primitivi, con una testa corta, grandi orbite a forma di buco della serratura e arti sottili, ed è ritenuto un piccolo parente dei bafetidi. Probabilmente cacciava insetti, scorpioni e altri piccoli animali lungo le calde rive del lago."
+  },
+  {
+   "k": "A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs. It had a big head with a long, slender snout armed with a few large, hooked teeth only at the tip, long wings and short legs suited to perching. It has been compared to a kingfisher, swooping from branches to snatch fish or large insects.",
+   "v": "Un piccolo enantiornite, uno degli «uccelli opposti» che furono gli uccelli più comuni del Cretaceo e si estinsero con i dinosauri. Aveva una grande testa con un muso lungo e sottile armato di pochi grandi denti uncinati solo in punta, ali lunghe e zampe corte adatte ad appollaiarsi. È stato paragonato a un martin pescatore, che si lancia dai rami per afferrare pesci o grossi insetti."
   },
   {
    "k": "A small freshwater mussel 2-3 cm long with a pointed, triangular shell striped with dark zigzags, native to the rivers around the Black and Caspian Seas. It anchors itself to any hard surface with byssus threads and breeds so fast that it forms crusts of thousands per square metre. Carried in ships' ballast water, it has invaded lakes and rivers across Europe and North America, clogging water pipes and smothering native mussels.",
@@ -891,6 +939,10 @@
   {
    "k": "A small, curved tube a few centimetres long from southern China, about 550 million years old. It was built as a stack of nested funnels with flared rims, like a pile of ice-cream cones, from tough organic material that was barely mineralised. A close relative of Cloudina, it shows what tube-dwelling animals were like just before skeletons became common.",
    "v": "Un piccolo tubo ricurvo lungo pochi centimetri della Cina meridionale, vissuto circa 550 milioni di anni fa. Era formato da una pila di imbuti incastrati con i bordi svasati, come coni gelato impilati, di un materiale organico resistente appena mineralizzato. Stretto parente di Cloudina, mostra com'erano gli animali tubicoli poco prima che gli scheletri si diffondessero."
+  },
+  {
+   "k": "A small, dark bird that spends almost its whole life on the wing: it feeds, drinks, sleeps and mates in the air, and young birds may stay aloft for nearly two years before they first land to breed. It catches flying insects in its wide gape and migrates every year between Europe and Africa south of the Sahara. Despite looking like swallows, swifts are closest to the hummingbirds.",
+   "v": "Un piccolo uccello scuro che passa quasi tutta la vita in volo: si nutre, beve, dorme e si accoppia in aria, e i giovani possono restare in volo per quasi due anni prima di posarsi per la prima volta a nidificare. Cattura gli insetti in volo con l'ampia bocca e migra ogni anno tra l'Europa e l'Africa a sud del Sahara. Benché somigli alle rondini, i suoi parenti più stretti sono i colibrì."
   },
   {
    "k": "A small, early praying mantis from the Early Cretaceous Crato limestone of Brazil, about 115 million years old. Besides its spiny, grasping forelegs, its middle legs were also long and spiny, so it probably used two pairs of legs to seize prey, unlike modern mantises. Its short neck and spotted forewings show how the mantis body plan was still being put together.",
@@ -1029,6 +1081,10 @@
    "v": "Uno strano parente appiattito delle chimere, del mare dello Zechstein del Permiano superiore, in Germania e Inghilterra. Con il corpo largo e le enormi pinne pettorali simili ad ali somigliava molto a una razza, posato sul fondo o planando sopra di esso. La bocca aveva file di denti trituratori sovrapposti, usati per rompere molluschi e brachiopodi."
   },
   {
+   "k": "A strange, pheasant-sized bird of the flooded forests of the Amazon and Orinoco, with a spiky crest, bare blue face and red eyes. It is the only bird that lives on leaves digested by bacteria in a huge crop, like a cow's stomach, which gives it a manure-like smell and its nickname, stinkbird. It flies only weakly, and its chicks have two claws on each wing: threatened, they drop into the water below the nest, then climb back up through the branches. It has no close living relatives.",
+   "v": "Uno strano uccello grande come un fagiano delle foreste allagate del Rio delle Amazzoni e dell'Orinoco, con una cresta ispida, la faccia nuda azzurra e gli occhi rossi. È l'unico uccello che vive di foglie digerite dai batteri in un enorme gozzo, come nello stomaco di una mucca, il che gli dà un odore di letame e il soprannome di \"uccello puzzolente\". Vola solo debolmente, e i pulcini hanno due artigli su ciascuna ala: se minacciati si lasciano cadere nell'acqua sotto il nido, poi risalgono arrampicandosi tra i rami. Non ha parenti stretti viventi."
+  },
+  {
    "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
    "v": "Uno stromatoporoide, una spugna costruttrice di scogliere che nei mari del Devoniano medio e superiore formava cupole di pietra stratificate spesso larghe più di mezzo metro. Il suo scheletro era fatto di sottili strati uniti da minuscoli pilastri, con piccole protuberanze in superficie dove l'acqua veniva aspirata. Insieme ai coralli costruì le scogliere più grandi mai esistite, finché l'estinzione del Devoniano superiore non le spazzò via."
   },
@@ -1079,6 +1135,10 @@
   {
    "k": "A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago. It was found perfectly preserved inside a fossil dropping, probably from the small dinosaur relative Silesaurus, which swallowed it by accident with its food. Short, very rounded and shiny, it probably grazed on algae on wet ground at the water's edge, like its living relatives.",
    "v": "Un minuscolo coleottero, lungo meno di 2 millimetri, del Triassico superiore della Polonia, circa 230 milioni di anni fa. Fu trovato perfettamente conservato all'interno di un escremento fossile, probabilmente del piccolo parente dei dinosauri Silesaurus, che lo ingoiò per sbaglio insieme al cibo. Corto, molto arrotondato e lucido, probabilmente brucava alghe sul terreno umido in riva all'acqua, come i suoi parenti viventi."
+  },
+  {
+   "k": "A tiny bird from the early Eocene Green River lakes of Wyoming, about 51 million years ago, an early relative of both swifts and hummingbirds. Its wings were shorter than a modern swift's and not built for hovering, but suited to agile flight among trees, where it caught insects on the wing. Pigment structures preserved in its feathers show that it was black.",
+   "v": "Un minuscolo uccello dei laghi di Green River, nel Wyoming, dell'Eocene inferiore, circa 51 milioni di anni fa, antico parente sia dei rondoni sia dei colibrì. Le sue ali erano più corte di quelle di un rondone moderno e non adatte al volo stazionario, ma servivano a un volo agile tra gli alberi, dove catturava insetti al volo. Le strutture dei pigmenti conservate nelle penne mostrano che era nero."
   },
   {
    "k": "A tiny domed disc about 1 cm across from South Australia, about 555 million years old, with a sunken five-rayed star in the middle and a rim of short ridges. Its five-fold symmetry has led some scientists to suggest it was one of the earliest echinoderms, the group of sea stars and sea urchins. Its name comes from a giant serpent in the stories of the Adnyamathanha people.",
@@ -1197,6 +1257,14 @@
    "v": "Actinostroma"
   },
   {
+   "k": "Aepyornithidae",
+   "v": "Epiornitidi"
+  },
+  {
+   "k": "Aepyornithiformes",
+   "v": "Epiornitiformi"
+  },
+  {
    "k": "Aeshnidae",
    "v": "Eshnidi"
   },
@@ -1219,6 +1287,10 @@
   {
    "k": "Albumares",
    "v": "Albumares"
+  },
+  {
+   "k": "Alcidae",
+   "v": "Alcidi"
   },
   {
    "k": "Aldanella",
@@ -1305,6 +1377,10 @@
    "v": "Un antico parente degli elefanti che viveva nelle foreste paludose dell'Egitto tra la fine dell'Eocene e l'inizio dell'Oligocene, lungo circa 2,5 m e alto 1,3 m al garrese. Probabilmente aveva una proboscide corta, un paio di brevi zanne nella mascella superiore e denti inferiori piatti a forma di pala per tagliare e raccogliere le piante acquatiche. Mostra come cominciarono la proboscide e le zanne degli elefanti."
   },
   {
+   "k": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Some skeletons have fish in the stomach, while others hold many small stones swallowed to grind plant food, which suggests it changed its diet with the seasons.",
+   "v": "Un antico parente degli uccelli moderni dei laghi della Cina nord-orientale, di circa 120 milioni di anni fa, con un muso lungo e basso pieno di piccoli denti e un moderno ventaglio di penne caudali. Alcuni scheletri hanno pesci nello stomaco, altri molte piccole pietre ingoiate per macinare il cibo vegetale: probabilmente cambiava dieta con le stagioni."
+  },
+  {
    "k": "An early roller, a small bird about 18 cm long from the early Eocene Green River lakes of Wyoming. Like living rollers it probably watched from a perch and swooped down on large insects and small animals. Today rollers live only in the Old World, but this and other fossils show that they once lived in North America too.",
    "v": "Una ghiandaia marina primitiva, un piccolo uccello di circa 18 cm dei laghi del Green River nel Wyoming, nell'Eocene inferiore. Come le ghiandaie marine attuali, probabilmente stava di vedetta su un posatoio e piombava su grossi insetti e piccoli animali. Oggi le ghiandaie marine vivono solo nel Vecchio Mondo, ma questo e altri fossili mostrano che un tempo vivevano anche in Nord America."
   },
@@ -1379,6 +1455,18 @@
   {
    "k": "Aplysiidae",
    "v": "Aplisiidi"
+  },
+  {
+   "k": "Apodidae",
+   "v": "Apodidi"
+  },
+  {
+   "k": "Apterygidae",
+   "v": "Atterigidi"
+  },
+  {
+   "k": "Apterygiformes",
+   "v": "Atterigiformi"
   },
   {
    "k": "Aquilonifer",
@@ -1489,6 +1577,10 @@
    "v": "Auchenorrinchi"
   },
   {
+   "k": "Auk",
+   "v": "Alca"
+  },
+  {
    "k": "Aulacoceras",
    "v": "Aulacoceras"
   },
@@ -1503,6 +1595,10 @@
   {
    "k": "Babinka",
    "v": "Babinka"
+  },
+  {
+   "k": "Balaenicipitidae",
+   "v": "Balenicipitidi"
   },
   {
    "k": "Banffia",
@@ -1733,6 +1829,18 @@
    "v": "Casea"
   },
   {
+   "k": "Cassowary",
+   "v": "Casuario"
+  },
+  {
+   "k": "Casuariidae",
+   "v": "Casuariidi"
+  },
+  {
+   "k": "Casuariiformes",
+   "v": "Casuariformi"
+  },
+  {
    "k": "Ceratodus",
    "v": "Ceratodus"
   },
@@ -1833,8 +1941,16 @@
    "v": "Gerride dei laghi"
   },
   {
+   "k": "Common Raven",
+   "v": "Corvo imperiale"
+  },
+  {
    "k": "Common Scorpionfly",
    "v": "Panorpa comune"
+  },
+  {
+   "k": "Common Swift",
+   "v": "Rondone comune"
   },
   {
    "k": "Conotubus",
@@ -1851,6 +1967,10 @@
   {
    "k": "Coral",
    "v": "Coralli"
+  },
+  {
+   "k": "Corvidae",
+   "v": "Corvidi"
   },
   {
    "k": "Corydalidae",
@@ -2037,6 +2157,14 @@
    "v": "Electrotettix"
   },
   {
+   "k": "Elephant Bird",
+   "v": "Epiornite"
+  },
+  {
+   "k": "Elephant bird",
+   "v": "Uccello elefante"
+  },
+  {
    "k": "Elonichthys",
    "v": "Elonichthys"
   },
@@ -2057,6 +2185,10 @@
    "v": "Pinguino imperatore"
   },
   {
+   "k": "Enantiornithes",
+   "v": "Enantiorniti"
+  },
+  {
    "k": "Enchodus",
    "v": "Enchodus"
   },
@@ -2075,6 +2207,14 @@
   {
    "k": "Eoarthropleura",
    "v": "Eoarthropleura"
+  },
+  {
+   "k": "Eocypselidae",
+   "v": "Eocipselidi"
+  },
+  {
+   "k": "Eocypselus",
+   "v": "Eocypselus"
   },
   {
    "k": "Eopelobates",
@@ -2161,6 +2301,18 @@
    "v": "Eusarcana"
   },
   {
+   "k": "Falcon",
+   "v": "Falco"
+  },
+  {
+   "k": "Falconidae",
+   "v": "Falconidi"
+  },
+  {
+   "k": "Falconiformes",
+   "v": "Falconiformi"
+  },
+  {
    "k": "Fasciolidae",
    "v": "Fasciolidi"
   },
@@ -2199,6 +2351,14 @@
   {
    "k": "Galapagos Giant Tortoise",
    "v": "Testuggine gigante delle Galápagos"
+  },
+  {
+   "k": "Galliformes",
+   "v": "Galliformi"
+  },
+  {
+   "k": "Gamebird",
+   "v": "Galliforme"
   },
   {
    "k": "Gar",
@@ -2301,6 +2461,10 @@
    "v": "Cavalletta"
   },
   {
+   "k": "Great Auk",
+   "v": "Alca impenne"
+  },
+  {
    "k": "Great Scallop",
    "v": "Capasanta atlantica"
   },
@@ -2331,6 +2495,10 @@
   {
    "k": "Groenlandaspis",
    "v": "Groenlandaspis"
+  },
+  {
+   "k": "Gruiformes",
+   "v": "Gruiformi"
   },
   {
    "k": "Gryphaea",
@@ -2371,6 +2539,10 @@
   {
    "k": "Harpactocarcinus",
    "v": "Harpactocarcinus"
+  },
+  {
+   "k": "Harpy Eagle",
+   "v": "Arpia"
   },
   {
    "k": "Heals {0}% more of its HP when resting",
@@ -2441,6 +2613,10 @@
    "v": "Hippurites"
   },
   {
+   "k": "Hoatzin",
+   "v": "Hoatzin"
+  },
+  {
    "k": "Horsehair worm",
    "v": "Gordio"
   },
@@ -2469,6 +2645,10 @@
    "v": "Inaria"
   },
   {
+   "k": "Indian Peafowl",
+   "v": "Pavone comune"
+  },
+  {
    "k": "Inoceramid",
    "v": "Inoceramide"
   },
@@ -2487,6 +2667,22 @@
   {
    "k": "Jefferson's Scallop",
    "v": "Pettine di Jefferson"
+  },
+  {
+   "k": "Jeholornis",
+   "v": "Jeholornis"
+  },
+  {
+   "k": "Jeholornithidae",
+   "v": "Jeholornitidi"
+  },
+  {
+   "k": "Jeholornithiformes",
+   "v": "Jeholornitiformi"
+  },
+  {
+   "k": "Kakapo",
+   "v": "Kakapo"
   },
   {
    "k": "Kannemeyeria",
@@ -2511,6 +2707,10 @@
   {
    "k": "King Cobra",
    "v": "Cobra reale"
+  },
+  {
+   "k": "Kiwi",
+   "v": "Kiwi"
   },
   {
    "k": "Kootenayscolex",
@@ -2619,6 +2819,14 @@
   {
    "k": "Lobster",
    "v": "Astice"
+  },
+  {
+   "k": "Longipterygidae",
+   "v": "Longipterigidi"
+  },
+  {
+   "k": "Longipteryx",
+   "v": "Longipteryx"
   },
   {
    "k": "Loricifera",
@@ -2771,6 +2979,14 @@
   {
    "k": "Mesopsychidae",
    "v": "Mesopsychidae"
+  },
+  {
+   "k": "Messelornis",
+   "v": "Messelornis"
+  },
+  {
+   "k": "Messelornithidae",
+   "v": "Messelornitidi"
   },
   {
    "k": "Metaxytherium",
@@ -2941,6 +3157,10 @@
    "v": "Nimbadon"
   },
   {
+   "k": "North Island Brown Kiwi",
+   "v": "Kiwi bruno dell'Isola del Nord"
+  },
+  {
    "k": "Northern Giant Hornet",
    "v": "Calabrone gigante asiatico"
   },
@@ -3027,6 +3247,14 @@
   {
    "k": "One of the hell ants, an early branch of ants preserved in 99-million-year-old Burmese amber. Its scythe-shaped jaws swung upwards instead of sideways, snapping shut against a paddle-like horn on its forehead to pin its prey. Hell ants lived in colonies like modern ants but vanished with the dinosaurs.",
    "v": "Una delle formiche infernali, un ramo primitivo delle formiche conservato nell'ambra birmana di 99 milioni di anni fa. Le sue mandibole a falce scattavano verso l'alto invece che di lato, chiudendosi contro un corno a forma di paletta sulla fronte per bloccare la preda. Le formiche infernali vivevano in colonie come quelle moderne, ma scomparvero insieme ai dinosauri."
+  },
+  {
+   "k": "One of the largest and most powerful eagles, about 1 m long with a 2 m wingspan, that hunts in the canopy of the rainforests of Central and South America. Its talons are up to 13 cm long, as long as a grizzly bear's claws, and it snatches sloths and monkeys from the branches. A pair raises a single chick only every two to three years. It is named after the harpies, the winged monsters of Greek myth.",
+   "v": "Una delle aquile più grandi e potenti, lunga circa 1 m con 2 m di apertura alare, che caccia nella volta delle foreste pluviali dell'America centrale e meridionale. I suoi artigli arrivano a 13 cm, lunghi come quelli di un grizzly, e afferra bradipi e scimmie dai rami. Una coppia alleva un solo piccolo ogni due o tre anni. Prende il nome dalle arpie, i mostri alati del mito greco."
+  },
+  {
+   "k": "One of the largest birds of the Early Cretaceous forests of north-eastern China, about 120 million years ago. Like Archaeopteryx it still had a long bony tail, here ending in a frond of feathers, with a second small fan of feathers at its base, probably for display. Its short snout held only a few tiny teeth, and some fossils have dozens of seeds in the stomach, showing that it fed on seeds.",
+   "v": "Uno dei più grandi uccelli delle foreste del Cretaceo inferiore della Cina nord-orientale, circa 120 milioni di anni fa. Come Archaeopteryx aveva ancora una lunga coda ossea, che terminava con una fronda di penne, e un secondo piccolo ventaglio di penne alla base, probabilmente per il corteggiamento. Il muso corto portava solo pochi denti minuscoli e alcuni fossili hanno decine di semi nello stomaco, segno che si nutriva di semi."
   },
   {
    "k": "One of the largest earthworms in the world, found only in a small area of south-eastern Victoria, Australia, usually about a metre long and up to three. It lives deep in damp blue-grey clay near streams in permanent burrows and rarely comes to the surface; when it moves through its burrow it can make gurgling sounds heard from above. It breeds slowly, laying one large egg capsule at a time, and is protected as a threatened species.",
@@ -3137,6 +3365,14 @@
    "v": "Onychopterella"
   },
   {
+   "k": "Opisthocomidae",
+   "v": "Opistocomidi"
+  },
+  {
+   "k": "Opisthocomiformes",
+   "v": "Opistocomiformi"
+  },
+  {
    "k": "Orca",
    "v": "Orca"
   },
@@ -3151,6 +3387,10 @@
   {
    "k": "Ornithischian",
    "v": "Ornitischi"
+  },
+  {
+   "k": "Ornithuromorpha",
+   "v": "Ornituromorfi"
   },
   {
    "k": "Orthoptera",
@@ -3277,6 +3517,10 @@
    "v": "Pentremites"
   },
   {
+   "k": "Peregrine Falcon",
+   "v": "Falco pellegrino"
+  },
+  {
    "k": "Periodical Cicada",
    "v": "Cicala periodica"
   },
@@ -3287,6 +3531,10 @@
   {
    "k": "Phareodus",
    "v": "Phareodus"
+  },
+  {
+   "k": "Phasianidae",
+   "v": "Fasianidi"
   },
   {
    "k": "Phasmatidae",
@@ -3323,6 +3571,10 @@
   {
    "k": "Phylliidae",
    "v": "Fillidi"
+  },
+  {
+   "k": "Piciformes",
+   "v": "Piciformi"
   },
   {
    "k": "Pig",
@@ -3521,6 +3773,14 @@
    "v": "Rafinesquina"
   },
   {
+   "k": "Rail",
+   "v": "Rallo"
+  },
+  {
+   "k": "Ramphastidae",
+   "v": "Ramphastidi"
+  },
+  {
    "k": "Red clover",
    "v": "Trifoglio rosso"
   },
@@ -3613,6 +3873,10 @@
    "v": "Sagenodus"
   },
   {
+   "k": "Sagittariidae",
+   "v": "Sagittariidi"
+  },
+  {
    "k": "Sahelanthropus",
    "v": "Sahelanthropus"
   },
@@ -3635,6 +3899,18 @@
   {
    "k": "Santanmantis",
    "v": "Santanmantis"
+  },
+  {
+   "k": "Sapeornis",
+   "v": "Sapeornis"
+  },
+  {
+   "k": "Sapeornithidae",
+   "v": "Sapeornitidi"
+  },
+  {
+   "k": "Sapeornithiformes",
+   "v": "Sapeornitiformi"
   },
   {
    "k": "Saturniidae",
@@ -3693,6 +3969,10 @@
    "v": "Lumaca marina nuda"
   },
   {
+   "k": "Secretarybird",
+   "v": "Serpentario"
+  },
+  {
    "k": "Serpulidae",
    "v": "Serpulidi"
   },
@@ -3711,6 +3991,10 @@
   {
    "k": "Shipworm",
    "v": "Teredine"
+  },
+  {
+   "k": "Shoebill",
+   "v": "Becco a scarpa"
   },
   {
    "k": "Shuyu",
@@ -3745,8 +4029,16 @@
    "v": "Vespa sociale"
   },
   {
+   "k": "Songlingornithidae",
+   "v": "Songlingornitidi"
+  },
+  {
    "k": "Sorrel",
    "v": "Acetosa"
+  },
+  {
+   "k": "Southern Cassowary",
+   "v": "Casuario australe"
   },
   {
    "k": "Spadefoot toad",
@@ -3805,6 +4097,10 @@
    "v": "Striatolamia"
   },
   {
+   "k": "Strigopidae",
+   "v": "Strigopidi"
+  },
+  {
    "k": "Strophomenid brachiopod",
    "v": "Brachiopode strofomenide"
   },
@@ -3823,6 +4119,10 @@
   {
    "k": "Swan-necked Seal",
    "v": "Foca dal collo di cigno"
+  },
+  {
+   "k": "Swift",
+   "v": "Rondone"
   },
   {
    "k": "Syllipsimopodi",
@@ -3969,6 +4269,14 @@
    "v": "Il più grande salmone di sempre, lungo fino a circa 2,5 metri, del Miocene superiore e del Pliocene della costa del Pacifico settentrionale. Filtrava il plancton con le sue numerose branchiospine, ma gli adulti in riproduzione sviluppavano un paio di grandi denti simili a zanne che sporgevano ai lati del muso, forse per combattere o scavare i nidi. Come gli attuali salmoni del Pacifico risaliva i fiumi per deporre le uova."
   },
   {
+   "k": "The largest songbird, about 63 cm long, found across the Northern Hemisphere from Arctic tundra to hot deserts. Ravens eat almost anything, from carrion and eggs to insects, rodents and grain, and follow wolves and human hunters to their kills. They are among the most intelligent animals: they plan ahead, solve puzzles, hide food and remember who watched them hide it.",
+   "v": "Il più grande degli uccelli canori, lungo circa 63 cm, diffuso in tutto l'emisfero boreale, dalla tundra artica ai deserti roventi. Mangia quasi di tutto, da carogne e uova a insetti, roditori e cereali, e segue lupi e cacciatori umani fino alle loro prede. È tra gli animali più intelligenti: pianifica, risolve rompicapi, nasconde il cibo e ricorda chi lo ha visto nasconderlo."
+  },
+  {
+   "k": "The largest toucan, about 60 cm long, a third of it the bright orange bill, from the savannas and open woodlands of South America. The bill looks heavy but is a light shell of horn over a bony honeycomb; it lets the bird reach fruit at the ends of thin branches and works as a radiator, shedding body heat through its blood vessels. Besides fruit, it eats insects and raids other birds' nests for eggs and chicks.",
+   "v": "Il più grande dei tucani, lungo circa 60 cm, un terzo dei quali di becco arancione acceso, delle savane e dei boschi aperti del Sud America. Il becco sembra pesante, ma è un guscio leggero di corno su una struttura ossea a nido d'ape; gli permette di raggiungere i frutti all'estremità dei rami sottili e funziona da radiatore, disperdendo il calore del corpo attraverso i vasi sanguigni. Oltre ai frutti mangia insetti e saccheggia i nidi di altri uccelli per uova e pulcini."
+  },
+  {
    "k": "The largest tree-living animal, a red-haired great ape whose arms span over 2 m; adult males weigh about 80 kg and grow broad cheek pads. Orangutans eat mainly fruit, use sticks and leaves as tools and build a new nest in the trees every night. A mother raises one young for about eight years, the longest childhood of any animal besides humans.",
    "v": "Il più grande animale arboricolo, una scimmia antropomorfa dal pelo rosso con braccia che superano i 2 m di apertura; i maschi adulti pesano circa 80 kg e sviluppano ampi cuscinetti sulle guance. Gli oranghi mangiano soprattutto frutta, usano bastoncini e foglie come strumenti e costruiscono ogni notte un nuovo nido tra gli alberi. Una madre alleva un solo piccolo per circa otto anni, l'infanzia più lunga di qualsiasi animale dopo l'uomo."
   },
@@ -4075,6 +4383,14 @@
   {
    "k": "Tisza Mayfly",
    "v": "Efemera del Tibisco"
+  },
+  {
+   "k": "Toco Toucan",
+   "v": "Tucano toco"
+  },
+  {
+   "k": "Toucan",
+   "v": "Tucano"
   },
   {
    "k": "Tremaglaspis",
@@ -4283,6 +4599,10 @@
   {
    "k": "Xyelidae",
    "v": "Xyelidae"
+  },
+  {
+   "k": "Yanornis",
+   "v": "Yanornis"
   },
   {
    "k": "Yarrow",
