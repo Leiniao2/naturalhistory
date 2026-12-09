@@ -177,7 +177,7 @@ namespace NaturalHistory.World
             get
             {
                 float ma = AgeManager.Instance != null ? AgeManager.Instance.MillionYearsAgo : 0f;
-                return GameOptions.DisasterChance * Mathf.Min(MaxBoost, 1f + UpheavalBoost * EarthHistory.Upheaval(ma));
+                return GameOptions.DisasterChance * Mathf.Min(MaxBoost, 1f + UpheavalBoost * EarthHistory.Upheaval(ma)) * ClimateMean(ma);
             }
         }
 
@@ -187,7 +187,8 @@ namespace NaturalHistory.World
         private float Weight(int k)
         {
             float ma = AgeManager.Instance != null ? AgeManager.Instance.MillionYearsAgo : 0f;
-            return (Phenomenon)k switch
+            float climate = ClimateFactor((Phenomenon)k, ClimateSystem.SampleHistory(ma));
+            return climate * (Phenomenon)k switch
             {
                 Phenomenon.Eruption => Weights[k] * EarthHistory.Volcanism(ma),
                 Phenomenon.Meteor   => Weights[k] * EarthHistory.MeteorRate(ma),
@@ -195,6 +196,42 @@ namespace NaturalHistory.World
                 Phenomenon.Wildfire => Weights[k] * EarthHistory.FireRate(ma),
                 _                   => Weights[k],
             };
+        }
+
+        // How the world's climate at the time makes each kind likelier or rarer than today (1):
+        //   wildfires need oxygen: none below about 15% O2, today's rate at 21%, several times it in
+        //     the Carboniferous' 30%+; and more in a hot, dry world
+        //   tornadoes in a hot, humid world (more energy in the air); sandstorms in a dry one
+        //   floods in a wet, warm world (more rain); rockslides on wet slopes
+        //   blizzards and avalanches in a cold one (ice ages)
+        //   eruptions already follow CO2 and the igneous provinces (EarthHistory.Volcanism); meteors,
+        //   earthquakes and tsunamis don't care about the weather
+        // warmth: degrees from today's 14 °C over 10; wet: the history's humidity offset (−6 … +5)
+        public static float ClimateFactor(Phenomenon kind, GlobalClimate g)
+        {
+            float warmth = (g.TemperatureC - 14f) / 10f, wet = g.Humidity;
+            float f = kind switch
+            {
+                Phenomenon.Wildfire  => Mathf.Pow(Mathf.Clamp01((g.O2Percent - 15f) / 6f) + Mathf.Max(0f, (g.O2Percent - 21f) / 6f), 1.5f)
+                                        * (1f + 0.3f * warmth) * (1f - 0.08f * wet),
+                Phenomenon.Tornado   => (1f + 0.4f * warmth) * (1f + 0.05f * wet),
+                Phenomenon.Sandstorm => 1f - 0.12f * wet,
+                Phenomenon.Flood     => (1f + 0.1f * wet) * (1f + 0.3f * warmth),
+                Phenomenon.Rockslide => 1f + 0.06f * wet,
+                Phenomenon.Blizzard or Phenomenon.Avalanche or Phenomenon.GlacierCalving => 1f - 0.6f * warmth,
+                _ => 1f,
+            };
+            return kind == Phenomenon.Wildfire ? Mathf.Clamp(f, 0f, 4f) : Mathf.Clamp(f, 0.2f, 3f);
+        }
+
+        // The climate's effect on how many disasters there are at all: the kinds' factors averaged by
+        // their base weights (kept within half to double)
+        public static float ClimateMean(float ma)
+        {
+            var g = ClimateSystem.SampleHistory(ma);
+            float sum = 0f, total = 0f;
+            for (int k = 0; k < Weights.Length; k++) { sum += Weights[k] * ClimateFactor((Phenomenon)k, g); total += Weights[k]; }
+            return Mathf.Clamp(sum / total, 0.5f, 2f);
         }
 
         // Plays `kind` on the nearest suitable tile to the camera (admin / testing). False if there is none.
