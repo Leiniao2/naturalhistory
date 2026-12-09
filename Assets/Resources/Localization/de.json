@@ -32795,6 +32795,22 @@
   {
    "k": "Each of your habitat centers brings 50% more EP.",
    "v": "Jedes deiner Lebensraumzentren bringt 50 % mehr EP."
+  },
+  {
+   "k": "Natural disasters",
+   "v": "Naturkatastrophen"
+  },
+  {
+   "k": "Rare",
+   "v": "Selten"
+  },
+  {
+   "k": "Frequent",
+   "v": "Häufig"
+  },
+  {
+   "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
+   "v": "Eine Naturkatastrophe (ein Ausbruch, eine Flut, ein Sturm, ein Meteorit …) ereignet sich in etwa {0} % der Runden"
   }
  ]
 }

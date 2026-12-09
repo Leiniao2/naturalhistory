@@ -29,16 +29,15 @@ namespace NaturalHistory.World
     // (DisasterEffects); Occurred lets other systems react too.
     public class NaturalEvents : MonoBehaviour
     {
-        private const float ChancePerTurn = 0.35f; // that some event happens this turn
         private const float EffectSeconds = 14f;
 
         // Testing the animations: an event every few seconds, taking each kind in turn (the next
         // one with somewhere to happen near the camera), and one at every turn. Off for real play.
         public static bool TestMode = false;
 
-        // Random events at the start of each turn. Off for now: events come only from the admin
-        // panel's Trigger (or TestMode).
-        public static bool AutoEvents = false;
+        // Random events at the start of each turn, with the chance the game's setting gives
+        // (GameOptions.DisasterChance: Rare, Normal, Frequent on the New Game screen)
+        public static bool AutoEvents = true;
         private const float TestInterval = 6f;
         private float nextTest;
         private int nextTestKind;
@@ -115,7 +114,7 @@ namespace NaturalHistory.World
         {
             if (turn <= 1 || grid == null || !grid.IsGenerated) return;
             if (!AutoEvents && !TestMode) return;
-            if (!TestMode && rng.NextDouble() >= ChancePerTurn) return;
+            if (!TestMode && rng.NextDouble() >= GameOptions.DisasterChance) return;
             // the wind veers a little from turn to turn
             wind = Quaternion.Euler(0f, (float)(rng.NextDouble() * 60.0 - 30.0), 0f) * wind;
 

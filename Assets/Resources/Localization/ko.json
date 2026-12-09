@@ -34103,6 +34103,22 @@
   {
    "k": "Each of your habitat centers brings 50% more EP.",
    "v": "내 서식지 중심마다 EP를 50% 더 가져온다."
+  },
+  {
+   "k": "Natural disasters",
+   "v": "자연재해"
+  },
+  {
+   "k": "Rare",
+   "v": "드묾"
+  },
+  {
+   "k": "Frequent",
+   "v": "잦음"
+  },
+  {
+   "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
+   "v": "자연재해(분화, 홍수, 폭풍, 운석 등)가 약 {0}%의 턴에 일어난다"
   }
  ]
 }

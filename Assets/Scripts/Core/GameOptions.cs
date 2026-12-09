@@ -13,9 +13,10 @@ namespace NaturalHistory.Core
         // By name, so saves from before these existed (no value) read as the defaults
         public string mapSize;    // GameOptions.MapSizeNames
         public string difficulty; // GameOptions.DifficultyNames
+        public string disasters;  // GameOptions.DisasterNames
 
         public static GameSettings Default => new() { landTier = 3, lengthTier = 1, startAge = nameof(GeologicalAge.Ediacaran),
-                                                      mapSize = "Medium", difficulty = "Normal" };
+                                                      mapSize = "Medium", difficulty = "Normal", disasters = "Normal" };
     }
 
     // Current game's settings and the ones the New Game screen will start with (Next)
@@ -44,7 +45,13 @@ namespace NaturalHistory.Core
         public static readonly float[]  FoeDamageShares  = { 0.8f, 1f, 1.15f, 1.3f };
         public const int DefaultDifficulty = 1;
 
+        // Natural disasters (NaturalEvents): the chance each turn that one strikes
+        public static readonly string[] DisasterNames   = { "Rare", "Normal", "Frequent" };
+        public static readonly float[]  DisasterChances = { 0.2f, 0.4f, 0.65f };
+        public const int DefaultDisasters = 1;
+
         public static int MapSizeTier(GameSettings s)    => Index(MapSizeNames, s.mapSize, DefaultMapSize);
+        public static int DisasterTier(GameSettings s)   => Index(DisasterNames, s.disasters, DefaultDisasters);
         public static int DifficultyTier(GameSettings s) => Index(DifficultyNames, s.difficulty, DefaultDifficulty);
         private static int Index(string[] names, string name, int fallback)
         {
@@ -56,6 +63,7 @@ namespace NaturalHistory.Core
         public static float StartPointShare => StartPointShares[DifficultyTier(Current)];
         public static float IncomeShare     => IncomeShares[DifficultyTier(Current)];
         public static float FoeDamageShare  => FoeDamageShares[DifficultyTier(Current)];
+        public static float DisasterChance  => DisasterChances[DisasterTier(Current)];
 
         public static GameSettings Current = GameSettings.Default;
         public static GameSettings Next    = GameSettings.Default;

@@ -34439,6 +34439,22 @@
   {
    "k": "Each of your habitat centers brings 50% more EP.",
    "v": "Каждый ваш центр обитания приносит на 50% больше EP."
+  },
+  {
+   "k": "Natural disasters",
+   "v": "Стихийные бедствия"
+  },
+  {
+   "k": "Rare",
+   "v": "Редко"
+  },
+  {
+   "k": "Frequent",
+   "v": "Часто"
+  },
+  {
+   "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
+   "v": "Стихийное бедствие (извержение, наводнение, буря, метеорит…) случается примерно в {0}% ходов"
   }
  ]
 }

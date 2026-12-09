@@ -37795,6 +37795,22 @@
   {
    "k": "Each of your habitat centers brings 50% more EP.",
    "v": "你的每个栖息地中心产出的 EP 增加 50%。"
+  },
+  {
+   "k": "Natural disasters",
+   "v": "自然灾害"
+  },
+  {
+   "k": "Rare",
+   "v": "稀少"
+  },
+  {
+   "k": "Frequent",
+   "v": "频繁"
+  },
+  {
+   "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
+   "v": "约{0}%的回合会发生一次自然灾害（火山喷发、洪水、风暴、陨石……）"
   }
  ]
 }

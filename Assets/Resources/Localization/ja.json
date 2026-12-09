@@ -35851,6 +35851,22 @@
   {
    "k": "Each of your habitat centers brings 50% more EP.",
    "v": "自分の各生息地の中心が生む EP が 50% 増える。"
+  },
+  {
+   "k": "Natural disasters",
+   "v": "自然災害"
+  },
+  {
+   "k": "Rare",
+   "v": "まれ"
+  },
+  {
+   "k": "Frequent",
+   "v": "頻繁"
+  },
+  {
+   "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
+   "v": "自然災害（噴火、洪水、嵐、隕石など）がおよそ{0}%のターンで起こる"
   }
  ]
 }

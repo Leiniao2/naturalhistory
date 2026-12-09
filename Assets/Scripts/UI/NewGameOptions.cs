@@ -8,12 +8,12 @@ namespace NaturalHistory.UI
 {
     // The world settings on the New Game screen: map size, how much of the world is land, which
     // period it starts in, how many turns the game lasts (five lengths; "Fast" is the base table)
-    // and the difficulty. Edits GameOptions.Next, which PlayerManager.StartNewGame applies.
+    // the difficulty and how often natural disasters strike. Edits GameOptions.Next, which PlayerManager.StartNewGame applies.
     public class NewGameOptions
     {
         private readonly VisualElement box;
-        private readonly List<Button> sizeButtons = new(), landButtons = new(), lengthButtons = new(), difficultyButtons = new();
-        private readonly Label sizeNote, landNote, lengthNote, startNote, difficultyNote;
+        private readonly List<Button> sizeButtons = new(), landButtons = new(), lengthButtons = new(), difficultyButtons = new(), disasterButtons = new();
+        private readonly Label sizeNote, landNote, lengthNote, startNote, difficultyNote, disasterNote;
         private DropdownField startField;
         private readonly List<string> ageIds = new();
 
@@ -26,11 +26,13 @@ namespace NaturalHistory.UI
             lengthNote     = new Label().WithClass("setup-option-note");
             startNote      = new Label().WithClass("setup-option-note");
             difficultyNote = new Label().WithClass("setup-option-note");
+            disasterNote   = new Label().WithClass("setup-option-note");
             box.Add(Row("Map size", GameOptions.MapSizeNames, sizeButtons, i => Change((ref GameSettings n) => n.mapSize = GameOptions.MapSizeNames[i]), sizeNote));
             box.Add(Row("Land area", GameOptions.LandNames, landButtons, i => Change((ref GameSettings n) => n.landTier = i), landNote));
             box.Add(StartRow());
             box.Add(Row("Game length", GameOptions.LengthNames, lengthButtons, i => Change((ref GameSettings n) => n.lengthTier = i), lengthNote));
             box.Add(Row("Difficulty", GameOptions.DifficultyNames, difficultyButtons, i => Change((ref GameSettings n) => n.difficulty = GameOptions.DifficultyNames[i]), difficultyNote));
+            box.Add(Row("Natural disasters", GameOptions.DisasterNames, disasterButtons, i => Change((ref GameSettings n) => n.disasters = GameOptions.DisasterNames[i]), disasterNote));
             Refresh();
         }
 
@@ -98,6 +100,10 @@ namespace NaturalHistory.UI
             difficultyNote.text = Loc.F("Start with {0}% of the usual EP and earn {1}% each turn; rival and wild animals hit yours {2}% as hard",
                 Mathf.RoundToInt(GameOptions.StartPointShares[difficulty] * 100f), Mathf.RoundToInt(GameOptions.IncomeShares[difficulty] * 100f),
                 Mathf.RoundToInt(GameOptions.FoeDamageShares[difficulty] * 100f));
+            int disasters = GameOptions.DisasterTier(next);
+            for (int i = 0; i < disasterButtons.Count; i++) disasterButtons[i].EnableInClassList("selected", i == disasters);
+            disasterNote.text = Loc.F("A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
+                Mathf.RoundToInt(GameOptions.DisasterChances[disasters] * 100f));
             for (int i = 0; i < landButtons.Count; i++) landButtons[i].EnableInClassList("selected", i == next.landTier);
             for (int i = 0; i < lengthButtons.Count; i++) lengthButtons[i].EnableInClassList("selected", i == next.lengthTier);
             landNote.text = Loc.F("{0:0} % of the world is land today", GameOptions.LandShares[next.landTier] * 100f);
