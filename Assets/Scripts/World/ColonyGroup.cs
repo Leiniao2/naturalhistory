@@ -265,9 +265,10 @@ namespace NaturalHistory.World
             return style == ColonyStyle.Fixed ? UnderView.FitsBelow(def, cell) : CanEnter(def, style, cell);
         }
 
-        // Somewhere the group can settle: it can get there and finds food there or next door (see FoodWeb).
+        // Somewhere the group can settle: it can get there and wouldn't go hungry there (Diets.StarvingAt:
+        // food on the tile or next door, FoodWeb, or a habitat center's tile, which feeds everyone).
         public bool CanLiveAt(HexCell cell) =>
-            CanEnter(cell) && FoodWeb.HasFood(Definition, cell, SpeciesColonies.Instance, this);
+            CanEnter(cell) && !Diets.StarvingAt(this, cell);
 
         // Moves to a neighbouring tile. Returns false if the group can't go there right now.
         public bool MoveTo(HexCell target) => MoveAlong(new[] { target });

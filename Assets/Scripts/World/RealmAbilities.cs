@@ -579,11 +579,14 @@ namespace NaturalHistory.World
         public static float WorksFactor(Player player) => Has(player, DoubleWorks) ? 2f : 1f;
 
         // billabongs: on one of the player's habitat centers or a tile next to one, its animals are fed
-        public static bool FedNearCenter(ColonyGroup g)
+        public static bool FedNearCenter(ColonyGroup g) => FedNearCenter(g, g?.Cell);
+
+        // ...on `cell` (a tile it might move to)
+        public static bool FedNearCenter(ColonyGroup g, HexCell cell)
         {
             var territory = TerritoryManager.Instance;
-            if (g?.Owner == null || g.Cell == null || territory == null || !Has(g.Owner, FedAround)) return false;
-            return territory.Centers.Any(c => c.Owner != null && c.Owner.Index == g.Owner.Index && c.Cell != null && territory.Distance(c.Cell, g.Cell) <= 1);
+            if (g?.Owner == null || cell == null || territory == null || !Has(g.Owner, FedAround)) return false;
+            return territory.Centers.Any(c => c.Owner != null && c.Owner.Index == g.Owner.Index && c.Cell != null && territory.Distance(c.Cell, cell) <= 1);
         }
 
         // EP the player has, and spending them: the human's (ProgressionManager), an AI player's (AiPlayers)

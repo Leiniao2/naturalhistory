@@ -95,7 +95,7 @@ namespace NaturalHistory.UI
                 () => Turn() >= 2 && WildNewcomers());
             Add("hunger", "Hunger",
                 "One of your groups has no food on its tile or next to it. Each turn it goes hungry it loses a quarter of its health: move it to where it can eat.",
-                () => MyGroups().Any(g => g.Definition != null && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g)));
+                () => MyGroups().Any(Diets.Starving));
             Add("period", "A new period",
                 "A new geological period has begun. The land, the climate and the wild animals change; your animals and territory carry on. New species can now evolve.",
                 () => newPeriod);

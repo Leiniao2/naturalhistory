@@ -14,19 +14,23 @@ namespace NaturalHistory.World
         public const float StarveLoss = 0.25f; // of the maximum HP, per turn without food
 
         // (never on a habitat center's tile, anyone's: it keeps every animal standing on it fed, wild ones too)
-        public static bool Starving(ColonyGroup g) =>
-            g != null && g.Definition != null && g.Cell != null && SpeciesColonies.Instance != null
-            && Territory.TerritoryManager.Instance?.CenterAt(g.Cell) == null && !RealmAbilities.FedNearCenter(g) // billabongs: next to one's own too
-            && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g)
-            && !EatsFungi(g);
+        public static bool Starving(ColonyGroup g) => g != null && StarvingAt(g, g.Cell);
+
+        // Whether the group would go hungry on `cell` (where it is, or a tile it might move to: the
+        // move preview, MovePathView, and ColonyGroup.CanLiveAt), by the same rules as Starving
+        public static bool StarvingAt(ColonyGroup g, HexCell cell) =>
+            g != null && g.Definition != null && cell != null && SpeciesColonies.Instance != null
+            && Territory.TerritoryManager.Instance?.CenterAt(cell) == null && !RealmAbilities.FedNearCenter(g, cell) // billabongs: next to one's own too
+            && !FoodWeb.HasFood(g.Definition, cell, SpeciesColonies.Instance, g)
+            && !EatsFungi(g, cell);
 
         // An item's signature effect (TraitEffects.fungusFood): fungi on or next to its tile feed it
-        private static bool EatsFungi(ColonyGroup g)
+        private static bool EatsFungi(ColonyGroup g, HexCell cell)
         {
             if (g.Owner == null || !TraitBonuses.Effects(g).fungusFood) return false;
-            if (HasFungus(g.Cell)) return true;
+            if (HasFungus(cell)) return true;
             var grid = HexGrid.Instance;
-            if (grid != null) foreach (var n in grid.GetNeighbors(g.Cell)) if (HasFungus(n)) return true;
+            if (grid != null) foreach (var n in grid.GetNeighbors(cell)) if (HasFungus(n)) return true;
             return false;
         }
 
