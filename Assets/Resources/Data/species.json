@@ -2146,7 +2146,7 @@
       "wingBeat": 14,
       "wingRoot": 0.45,
       "colonySize": 8,
-      "mapScale": 1.2,
+      "mapScale": 0.9,
       "genes": [
         { "gene": "flight_capability", "expression": 0.8 },
         { "gene": "nectar_feeding", "expression": 0.95 },
