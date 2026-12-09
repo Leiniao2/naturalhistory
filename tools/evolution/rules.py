@@ -306,6 +306,18 @@ groups = {
  "Diving bell spider":ART+['Chelicerate','Terrestrial arthropod'],
  "Camel spider":ART+['Chelicerate','Terrestrial arthropod'],
  "Vinegaroon":ART+['Chelicerate','Terrestrial arthropod'],
+ # added with batch 4 (insects)
+ "Bristletail":ART+['Insect','Terrestrial arthropod'],
+ "Silverfish":ART+['Insect','Terrestrial arthropod'],
+ "Stonefly":ART+['Insect','Terrestrial arthropod'],
+ "Aphid":ART+['Insect','Terrestrial arthropod'],
+ "Cricket":ART+['Insect','Terrestrial arthropod'],
+ "Damselfly":ART+['Insect','Terrestrial arthropod'],
+ "Louse":ART+['Insect','Terrestrial arthropod'],
+ "Early holometabolan":ART+['Insect','Terrestrial arthropod','Holometabolous'],
+ "Caddisfly":ART+['Insect','Terrestrial arthropod','Holometabolous'],
+ "Snakefly":ART+['Insect','Terrestrial arthropod','Holometabolous'],
+ "Parasitoid wasp":ART+['Insect','Terrestrial arthropod','Holometabolous'],
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of

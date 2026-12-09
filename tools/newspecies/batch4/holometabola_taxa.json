@@ -1,0 +1,96 @@
+{
+  "taxa": [
+    {
+      "name": "Raphidioptera",
+      "parent": "Neuropterida",
+      "rank": "order"
+    },
+    {
+      "name": "Juroraphidiidae",
+      "parent": "Raphidioptera",
+      "rank": "family"
+    },
+    {
+      "name": "Myrmeleontidae",
+      "parent": "Neuroptera",
+      "rank": "family"
+    },
+    {
+      "name": "Trichoptera",
+      "parent": "Amphiesmenoptera",
+      "rank": "order"
+    },
+    {
+      "name": "Phryganeidae",
+      "parent": "Trichoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Boreidae",
+      "parent": "Mecoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Dytiscidae",
+      "parent": "Coleoptera",
+      "rank": "family"
+    },
+    {
+      "name": "Nemestrinidae",
+      "parent": "Diptera",
+      "rank": "family"
+    },
+    {
+      "name": "Asilidae",
+      "parent": "Diptera",
+      "rank": "family"
+    },
+    {
+      "name": "Ichneumonidae",
+      "parent": "Hymenoptera",
+      "rank": "family"
+    }
+  ],
+  "species": [
+    {
+      "id": "srokalarva_berthei",
+      "taxon": "Holometabola"
+    },
+    {
+      "id": "boreus_hyemalis",
+      "taxon": "Boreidae"
+    },
+    {
+      "id": "phryganea_grandis",
+      "taxon": "Phryganeidae"
+    },
+    {
+      "id": "juroraphidia_longicollum",
+      "taxon": "Juroraphidiidae"
+    },
+    {
+      "id": "dytiscus_marginalis",
+      "taxon": "Dytiscidae"
+    },
+    {
+      "id": "florinemestrius_pulcherrimus",
+      "taxon": "Nemestrinidae"
+    },
+    {
+      "id": "euroleon_nostras",
+      "taxon": "Myrmeleontidae"
+    },
+    {
+      "id": "megarhyssa_macrurus",
+      "taxon": "Ichneumonidae"
+    },
+    {
+      "id": "satanas_gigas",
+      "taxon": "Asilidae"
+    },
+    {
+      "id": "bombus_terrestris",
+      "taxon": "Apidae"
+    }
+  ]
+}

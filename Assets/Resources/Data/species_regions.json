@@ -1094,6 +1094,21 @@
     {"species": "argyroneta_aquatica", "factions": ["palearctic", "euramerica", "laurasia", "pangaea"]},
     {"species": "galeodes_arabs", "factions": ["palearctic", "gondwana", "pangaea", "afrotropic"]},
     {"species": "mastigoproctus_giganteus", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
-    {"species": "leiurus_quinquestriatus", "factions": ["palearctic", "gondwana", "pangaea", "afrotropic"]}
+    {"species": "leiurus_quinquestriatus", "factions": ["palearctic", "gondwana", "pangaea", "afrotropic"]},
+    {"species": "pteronarcys_californica", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
+    {"species": "archaboilus_musicus", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
+    {"species": "aethiocarenus_burmanicus", "factions": ["oriental", "cathaysia"]},
+    {"species": "yijenplatycnemis_huangi", "factions": ["oriental", "cathaysia"]},
+    {"species": "gryllotalpa_gryllotalpa", "factions": ["palearctic", "euramerica", "laurasia", "pangaea"]},
+    {"species": "platymeris_biguttatus", "factions": ["afrotropic", "gondwana", "pangaea"]},
+    {"species": "macrotermes_bellicosus", "factions": ["afrotropic", "gondwana", "pangaea"]},
+    {"species": "deinacrida_heteracantha", "factions": ["zealandia", "australasia", "gondwana"]},
+    {"species": "phryganea_grandis", "factions": ["palearctic", "euramerica", "laurasia", "pangaea"]},
+    {"species": "juroraphidia_longicollum", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
+    {"species": "florinemestrius_pulcherrimus", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
+    {"species": "euroleon_nostras", "factions": ["palearctic", "euramerica", "laurasia", "pangaea"]},
+    {"species": "megarhyssa_macrurus", "factions": ["nearctic", "laurentia", "euramerica", "laurasia", "pangaea"]},
+    {"species": "satanas_gigas", "factions": ["oriental", "cathaysia"]},
+    {"species": "bombus_terrestris", "factions": ["oceanian"]}
   ]
 }

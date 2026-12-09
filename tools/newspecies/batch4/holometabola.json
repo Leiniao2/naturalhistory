@@ -1,0 +1,559 @@
+[
+  {
+    "id": "srokalarva_berthei",
+    "commonName": "Srokalarva",
+    "scientificName": "Srokalarva berthei",
+    "kingdom": "Animalia",
+    "group": "Early holometabolan",
+    "firstAge": "Carboniferous",
+    "lastAge": "Carboniferous",
+    "habitats": [
+      "Rainforest",
+      "Wetland"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 2,
+    "startingPopulation": 50000,
+    "playable": true,
+    "model": "Models/Species/Srokalarva",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.22,
+    "colonySize": 4,
+    "mapScale": 0.8,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 2,
+    "hp": 4,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.3
+      }
+    ],
+    "description": "A small, soft, caterpillar-like grub from the coal-swamp forests of about 311 million years ago, one of the oldest known larvae of an insect that went through a pupal stage. It had a small head with chewing mouthparts suited to eating plants, three pairs of short legs behind the head and stubby leg-like bumps along its abdomen. It shows that the split between grub-like young and winged adults, the recipe later used by beetles, flies, wasps and butterflies, had already begun."
+  },
+  {
+    "id": "boreus_hyemalis",
+    "commonName": "Snow Scorpionfly",
+    "scientificName": "Boreus hyemalis",
+    "kingdom": "Animalia",
+    "group": "Scorpionfly",
+    "firstAge": "Permian",
+    "lastAge": "",
+    "habitats": [
+      "Tundra",
+      "Mountain",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 0.45,
+    "startingPopulation": 50000,
+    "playable": true,
+    "model": "Models/Species/SnowScorpionfly",
+    "mapStyle": "Ground",
+    "mapGait": "Hop",
+    "mapLegs": 3,
+    "mapHip": 0.44,
+    "colonySize": 5,
+    "mapScale": 0.8,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.95
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.3
+      }
+    ],
+    "description": "A tiny, flightless scorpionfly only 3-5 mm long, glossy bronze-black with a long downturned beak and long thin legs. It is active in the depths of winter, walking and hopping over the snow of mossy woods and heaths to find a mate, and both larvae and adults feed on moss. The male's wings are reduced to curved bristles, which he uses to hold the female on his back while mating. Scorpionflies are among the oldest insects with a pupal stage, going back to the Permian."
+  },
+  {
+    "id": "phryganea_grandis",
+    "commonName": "Great Red Sedge",
+    "scientificName": "Phryganea grandis",
+    "kingdom": "Animalia",
+    "group": "Caddisfly",
+    "firstAge": "Triassic",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Omnivore",
+    "mainDiet": "Herbivore",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 2.5,
+    "startingPopulation": 200000,
+    "playable": true,
+    "model": "Models/Species/GreatRedSedge",
+    "mapStyle": "Swarm",
+    "colonySize": 8,
+    "mapScale": 1.1,
+    "wingBeat": 8,
+    "wingRoot": 0.08,
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 4,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.55
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.6
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.3
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      }
+    ],
+    "description": "Europe's largest caddisfly, 2-2.5 cm long with a wingspan of up to 6 cm: a moth-like insect with hairy grey-brown wings folded like a roof over its back and very long antennae. Its larva lives in still and slow fresh water inside a portable tube that it spins from silk and covers with a neat spiral of cut plant pieces, and eats water plants and small animals. The adults fly at dusk near lakes and barely feed. Caddisflies, close cousins of the moths, have lived in fresh water since the Triassic.",
+    "prey": [
+      "Mayfly",
+      "Stonefly"
+    ]
+  },
+  {
+    "id": "juroraphidia_longicollum",
+    "commonName": "Juroraphidia",
+    "scientificName": "Juroraphidia longicollum",
+    "kingdom": "Animalia",
+    "group": "Snakefly",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "Rainforest",
+      "Hill",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Mite"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 1.5,
+    "startingPopulation": 30000,
+    "playable": true,
+    "model": "Models/Species/Juroraphidia",
+    "mapStyle": "Swarm",
+    "colonySize": 5,
+    "mapScale": 1.1,
+    "wingBeat": 7,
+    "wingRoot": 0.08,
+    "mapAttack": "Strike",
+    "mapDefense": "Scatter",
+    "attack": 4,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.6
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.4
+      }
+    ],
+    "description": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree."
+  },
+  {
+    "id": "dytiscus_marginalis",
+    "commonName": "Great Diving Beetle",
+    "scientificName": "Dytiscus marginalis",
+    "kingdom": "Animalia",
+    "group": "Beetle",
+    "firstAge": "Jurassic",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Tree frog",
+      "Salamander",
+      "Proto-frog"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 3.5,
+    "startingPopulation": 20000,
+    "playable": true,
+    "model": "Models/Species/GreatDivingBeetle",
+    "mapStyle": "Swim",
+    "colonySize": 3,
+    "mapScale": 0.8,
+    "mapAttack": "Bite",
+    "mapDefense": "Brace",
+    "attack": 6,
+    "defense": 4,
+    "hp": 6,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.4
+      }
+    ],
+    "description": "A large water beetle 3-3.5 cm long, smooth, flat and oval, glossy dark olive with a yellow rim, that rows through ponds with its hair-fringed hind legs. It carries a bubble of air under its wing cases and surfaces tail-first to renew it. Both the adult and its sickle-jawed larva are fierce hunters of insects, tadpoles, newts and even small fish, and adults fly at night to find new ponds. Diving beetles go back to the Jurassic."
+  },
+  {
+    "id": "florinemestrius_pulcherrimus",
+    "commonName": "Florinemestrius",
+    "scientificName": "Florinemestrius pulcherrimus",
+    "kingdom": "Animalia",
+    "group": "Fly",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Plain",
+      "Hill",
+      "Rainforest"
+    ],
+    "diet": "Herbivore",
+    "tags": [
+      "Flyer",
+      "Pollinator"
+    ],
+    "sizeCm": 1.5,
+    "startingPopulation": 50000,
+    "playable": true,
+    "model": "Models/Species/Florinemestrius",
+    "mapStyle": "Swarm",
+    "colonySize": 6,
+    "mapScale": 1.1,
+    "wingBeat": 14,
+    "wingRoot": 0.12,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "nectar_feeding",
+        "expression": 0.9
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.8
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.4
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.4
+      }
+    ],
+    "description": "A tangle-veined fly from the Early Cretaceous of north-eastern China: a stout, bee-like fly with large eyes, long narrow wings and a long, needle-thin proboscis. It probably hovered in front of plants and sipped nectar or sugary droplets from deep within them, carrying pollen from plant to plant as it went. Long-tongued flies like it were among the first insect pollinators, at work before and alongside the first flowering plants."
+  },
+  {
+    "id": "euroleon_nostras",
+    "commonName": "European Antlion",
+    "scientificName": "Euroleon nostras",
+    "kingdom": "Animalia",
+    "group": "Lacewing",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Steppe",
+      "Desert",
+      "Savanna",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Ant",
+      "Insect"
+    ],
+    "tags": [
+      "Burrower"
+    ],
+    "sizeCm": 1.2,
+    "startingPopulation": 30000,
+    "playable": true,
+    "model": "Models/Species/EuropeanAntlion",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.21,
+    "colonySize": 3,
+    "mapScale": 0.9,
+    "mapAttack": "Snap",
+    "mapDefense": "Hide",
+    "attack": 5,
+    "defense": 3,
+    "hp": 4,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.8
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.7
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.5
+      }
+    ],
+    "description": "The European antlion's larva, the doodlebug, is a plump, bristly, sand-coloured grub about 1-1.5 cm long with a pair of huge, toothed, sickle-shaped jaws. It digs a cone-shaped pit in dry sand by walking backwards in spirals and waits buried at the bottom; when an ant slips in, it flicks sand at it, seizes it and sucks it dry through its hollow jaws. After two or three years it pupates in a ball of sand and silk and emerges as a slender, lacewing-like adult that flies at night. Antlions are known since the Cretaceous."
+  },
+  {
+    "id": "megarhyssa_macrurus",
+    "commonName": "Long-tailed Giant Ichneumon",
+    "scientificName": "Megarhyssa macrurus",
+    "kingdom": "Animalia",
+    "group": "Parasitoid wasp",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Hill",
+      "Plain"
+    ],
+    "diet": "Parasite",
+    "hosts": [
+      "Sawfly",
+      "Beetle"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 4.5,
+    "startingPopulation": 10000,
+    "playable": true,
+    "model": "Models/Species/GiantIchneumon",
+    "mapStyle": "Swarm",
+    "colonySize": 3,
+    "mapScale": 1.2,
+    "wingBeat": 10,
+    "wingRoot": 0.1,
+    "mapAttack": "Sting",
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "chemoreception",
+        "expression": 0.9
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.4
+      }
+    ],
+    "description": "One of North America's largest wasps: a slender reddish-brown and yellow ichneumon whose female, about 4-5 cm long, trails a hair-thin egg-laying drill about twice her body length. She walks over dead and dying trees, senses the grubs of horntail wood wasps deep inside, bores her drill straight down through the wood and lays an egg on the grub, which her larva then eats alive. Despite its fearsome look it cannot sting people. Ichneumon wasps, the largest family of parasitoids, go back to the Cretaceous."
+  },
+  {
+    "id": "satanas_gigas",
+    "commonName": "Giant Robber Fly",
+    "scientificName": "Satanas gigas",
+    "kingdom": "Animalia",
+    "group": "Fly",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Steppe",
+      "Desert",
+      "Savanna",
+      "Plain"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Insect",
+      "Bee",
+      "Social wasp",
+      "Fly",
+      "Grasshopper"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 5.5,
+    "startingPopulation": 5000,
+    "playable": true,
+    "model": "Models/Species/GiantRobberFly",
+    "mapStyle": "Swarm",
+    "colonySize": 3,
+    "mapScale": 1.2,
+    "wingBeat": 14,
+    "wingRoot": 0.14,
+    "mapAttack": "Strike",
+    "mapDefense": "Scatter",
+    "attack": 6,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.9
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.9
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.6
+      }
+    ],
+    "description": "One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous."
+  },
+  {
+    "id": "bombus_terrestris",
+    "commonName": "Buff-tailed Bumblebee",
+    "scientificName": "Bombus terrestris",
+    "kingdom": "Animalia",
+    "group": "Bee",
+    "firstAge": "Paleogene",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Hill",
+      "Mountain",
+      "Steppe"
+    ],
+    "diet": "Herbivore",
+    "tags": [
+      "Flyer",
+      "Pollinator"
+    ],
+    "sizeCm": 2,
+    "startingPopulation": 50000,
+    "playable": true,
+    "model": "Models/Species/BuffTailedBumblebee",
+    "mapStyle": "Swarm",
+    "colonySize": 6,
+    "mapScale": 1.2,
+    "wingBeat": 14,
+    "wingRoot": 0.2,
+    "mapAttack": "Sting",
+    "mapDefense": "Mob",
+    "attack": 3,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "nectar_feeding",
+        "expression": 0.9
+      },
+      {
+        "gene": "endothermy",
+        "expression": 0.7
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.7
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.5
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.5
+      }
+    ],
+    "description": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene."
+  }
+]

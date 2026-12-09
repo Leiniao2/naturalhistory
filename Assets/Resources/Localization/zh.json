@@ -53,6 +53,18 @@
    "v": "一种黑熊大小的河狸，体长约2米，体重可达100公斤，生活在冰期北美的湖泊和沼泽中。它的门齿长达15厘米，但很可能并不伐树或筑坝，而是以柔软的水生植物为食。约1万年前，随着气候变干，它灭绝了。"
   },
   {
+   "k": "A big katydid-like insect of the Jurassic forests of China, its leafy, brown-spotted wings about 7 cm long. The male sang by rubbing a file on one forewing against a scraper on the other, and the file is so well preserved that scientists rebuilt its song: a pure, low musical note of about 6.4 kHz, 165 million years old. Low tones carry far through the night forest, so it probably sang in the dark to call females while dodging dinosaurs and early mammals that hunted by ear.",
+   "v": "中国侏罗纪森林中一种大型的似螽斯昆虫，叶片般带褐斑的翅长约7厘米。雄虫用一侧前翅上的音锉摩擦另一侧的刮器来鸣叫，音锉保存得极好，科学家据此重建了它的歌声：一个约6.4千赫的纯净低沉乐音，已有1.65亿年历史。低音能在夜间森林中传得很远，所以它大概在黑暗中鸣叫召唤雌虫，同时躲避靠听觉捕猎的恐龙和早期哺乳动物。"
+  },
+  {
+   "k": "A big stonefly of the cold, fast rivers of western North America, its dark body up to 5 cm long with an orange-red collar and smoky wings folded flat over the back. The nymphs spend three or four years under stones shredding fallen leaves and need clean, oxygen-rich water. In early summer they crawl out onto the banks in their millions, and the clumsy fliers that hatch are a feast for trout and birds. Stoneflies have lived in streams since the Permian.",
+   "v": "北美洲西部寒冷湍急河流中的一种大型石蝇，深色身体长达5厘米，前胸有橙红色的领圈，烟灰色的翅平叠在背上。稚虫在石头下生活三四年，撕食落叶，需要干净、富含氧气的水。初夏时它们成百万地爬上河岸，羽化出的笨拙飞虫成为鳟鱼和鸟类的盛宴。石蝇自二叠纪起就生活在溪流中。"
+  },
+  {
+   "k": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene.",
+   "v": "一种大而圆、毛茸茸的熊蜂，黑色的身体上有两道暗黄色带纹，尾部为浅黄白色；工蜂体长1.5–2厘米，蜂王可达2.7厘米。它通过颤动飞行肌让体温远高于气温，因此能在寒冷的清晨和早春其他蜜蜂还躲在家里时出来采食。几百只组成的蜂群在废弃的鼠洞里筑巢；它能通过“嗡嗡”振动把花粉从花中震出来，被世界各地用来为温室番茄授粉。熊蜂最早出现在始新世末期。"
+  },
+  {
    "k": "A big, smooth trilobite up to about 20 cm long from mid-Silurian seas of North America and England. Its triangular head ended in a blunt, upturned snout, which gives it its name, 'dolphin head'. Its eyes were small and its shell was broad and smooth, with a pointed tail shield. It ploughed through soft mud, feeding on buried scraps.",
    "v": "一种大型、光滑的三叶虫，体长可达约20厘米，生活于志留纪中期北美和英格兰的海洋中。它三角形的头部末端是一个钝圆、上翘的吻部，因此其种名意为“海豚头”。它的眼睛很小，背壳宽阔光滑，尾甲尖锐。它在松软的泥中犁行，以埋藏的碎屑为食。"
   },
@@ -229,8 +241,16 @@
    "v": "一种扁平宽阔的龙虾，体长约10至15厘米，生活在约1.5亿年前德国南部的晚侏罗世潟湖中，是现今深海盲龙虾的亲戚。它宽阔、近乎长方形的甲壳边缘呈锯齿状，所有步足末端都长着螯，第一对又长又细。它在柔软的潟湖底爬行，以动物尸体和小动物为食，有时还能发现通向它身体的爬行足迹。"
   },
   {
+   "k": "A flat, carrot-shaped wingless insect about 1 cm long, covered in silvery scales, with long feelers in front and three bristly tails behind. It hides by day in damp cracks and scuttles off with a fish-like wriggle when disturbed. It eats starch, mould, paper and dead plant matter, can go a year without food and lives up to eight years, moulting all its life. Silverfish belong to a wingless lineage that is older than the first flying insects.",
+   "v": "一种扁平、胡萝卜形的无翅昆虫，体长约1厘米，全身覆盖银色鳞片，前有长触角，后有三根带刚毛的尾丝。它白天藏在潮湿的缝隙里，受惊时像鱼一样扭动着飞快逃走。它吃淀粉、霉菌、纸张和枯死的植物，能一年不进食，寿命可达八年，一生都在蜕皮。衣鱼所属的无翅家族比最早会飞的昆虫还要古老。"
+  },
+  {
    "k": "A flat, oval, slug-like animal up to about 12 cm long from the Burgess Shale of Canada, with no shell or armour at all. Under its head it had a toothed feeding ribbon like the radula of snails, which it used to scrape microbial mats off the seabed, so it is seen as a very early relative of the molluscs. Soft and unprotected, it relies on its size and numbers.",
    "v": "一种扁平、椭圆形、像蛞蝓的动物，体长可达约 12 厘米，来自加拿大的伯吉斯页岩，完全没有外壳或铠甲。它头部下方有一条类似蜗牛齿舌的带齿取食带，用来刮食海底的微生物席，因此被视为软体动物非常早期的亲戚。它柔软而缺乏保护，只能依靠体型和数量。"
+  },
+  {
+   "k": "A flat, wingless, greyish insect 2-4 mm long that lives only on people, gripping hairs with claws shaped to fit them and sucking blood several times a day. Head lice live in the hair and glue their eggs, nits, to it; body lice hide in clothing and spread typhus and trench fever. Body lice split off from head lice when humans began wearing clothes, so their genes help date the first clothing to over 80,000 years ago. Lice of birds and mammals probably date back to the age of the dinosaurs.",
+   "v": "一种扁平、无翅、灰色的昆虫，体长2-4毫米，只生活在人身上，用正好能扣住毛发的爪子抓住头发，每天吸血数次。头虱生活在头发中，把卵（虮子）粘在头发上；体虱藏在衣服里，传播斑疹伤寒和战壕热。人类开始穿衣服时，体虱从头虱中分化出来，因此它们的基因帮助科学家推断最早的衣服出现在8万多年前。鸟类和哺乳动物身上的虱子大概可以追溯到恐龙时代。"
   },
   {
    "k": "A flat-headed, crocodile-like fish about 1.5 metres long from the estuaries of Late Devonian Quebec, about 380 million years ago. Its eyes sat on top of its head and it had lost the fins on its back, so it could lurk in the shallows like a crocodile. Its pectoral fin held rows of small finger bones: the oldest known digits, still wrapped in a fish's fin.",
@@ -343,6 +363,10 @@
   {
    "k": "A giant, long-legged pig from the Middle Miocene of Eurasia, as large as a small horse and weighing perhaps 500 kilograms. It had big tusks, and males carried a single horn on the forehead, probably used in head-butting contests. It rooted and browsed in forests and wet woodlands.",
    "v": "欧亚大陆中中新世的一种长腿巨猪，体形如小马，体重可能达500千克。它长着大獠牙，雄性额头上还有一只角，可能用于顶撞争斗。它在森林和湿润林地中拱土觅食、啃食嫩叶。"
+  },
+  {
+   "k": "A glossy black African assassin bug about 4 cm long, with two big cream spots on its folded wings and long, spiny legs. It grabs beetles, cockroaches and millipedes and stabs them with its stout curved beak, injecting saliva that paralyses the prey in seconds and turns its insides to soup. Threatened, it can spit this venom up to 30 cm into an attacker's eyes, and its bite is very painful to people. Assassin bugs were already hunting in the Cretaceous.",
+   "v": "一种光亮黑色的非洲猎蝽，体长约4厘米，折叠的翅上有两个奶油色的大斑，腿长而多刺。它抓住甲虫、蟑螂和马陆，用粗壮弯曲的喙刺入，注入唾液，几秒内就能麻痹猎物并把它的体内化成汤汁。受到威胁时，它能把这种毒液喷进攻击者眼中，射程达30厘米，被它咬一口对人来说也非常疼。猎蝽在白垩纪就已经在捕猎了。"
   },
   {
    "k": "A glossy black cobweb spider of the south-eastern United States: the female is about 1.3 cm long, with a red hourglass under her round abdomen, while the much smaller male seldom bites. She hangs upside down in a tangle of very strong silk close to the ground, under logs and stones and in woodpiles, and traps beetles, cockroaches, crickets and other crawling insects. Her venom is a nerve toxin that is very strong for so small an animal, causing painful muscle cramps but rarely killing a person.",
@@ -491,6 +515,10 @@
   {
    "k": "A large therocephalian about 2 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time. Its name means wolf crocodile: it had a long, wolf-like body and a long snout with two pairs of long canine teeth side by side, a new tooth growing in beside the old one. It hunted the big plant eaters of its world.",
    "v": "一种大型兽头类，体长约2米，生活在约2.62亿年前二叠纪中期的南非，是当时的顶级掠食者之一。它的名字意为“狼鳄”：身体修长如狼，长吻中并排生着两对长犬齿，新牙在旧牙旁边长出。它捕食那个世界里的大型植食动物。"
+  },
+  {
+   "k": "A large water beetle 3-3.5 cm long, smooth, flat and oval, glossy dark olive with a yellow rim, that rows through ponds with its hair-fringed hind legs. It carries a bubble of air under its wing cases and surfaces tail-first to renew it. Both the adult and its sickle-jawed larva are fierce hunters of insects, tadpoles, newts and even small fish, and adults fly at night to find new ponds. Diving beetles go back to the Jurassic.",
+   "v": "一种大型水生甲虫，体长3–3.5厘米，身体光滑扁平呈椭圆形，暗橄榄色而有光泽，周缘镶着黄边，用长着缘毛的后足在池塘里划水前进。它把一个气泡储存在鞘翅下面，尾部朝上浮出水面换气。成虫和长着镰刀状大颚的幼虫都是凶猛的猎手，捕食昆虫、蝌蚪、蝾螈甚至小鱼；成虫夜间飞行，寻找新的池塘。龙虱可追溯到侏罗纪。"
   },
   {
    "k": "A large white owl of the Arctic tundra, about 65 cm long with a 1.5 m wingspan, which spread across Ice Age Europe with the cold. It hunts by day in the endless Arctic summer, mainly lemmings, and a pair may eat over a thousand in a season. Its plumage is white with dark bars, and its feet are thickly feathered against the cold.",
@@ -777,12 +805,20 @@
    "v": "一种纤细的多毛类蠕虫，长几厘米，来自不列颠哥伦比亚省的寒武纪中期地层。它有数十个体节，每节都长着一对双分支的疣足，疣足上有扇形的刚毛。它的头部有一根中央触角、一对长触须，而且不同寻常的是，头部自身也长有刚毛。这表明环节动物的头部附肢最初是像身体上那样的疣足，它也是人们了解最透彻的早期环节动物之一。"
   },
   {
+   "k": "A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs. The males' shins were swollen into big, striped flag-like pods, the hind ones with a dark eye-spot, which they probably waved in a courtship dance in front of females, or flashed to startle attackers. Like living damselflies it hunted small insects over forest streams, plucking them from the air or off leaves.",
+   "v": "一种来自约9900万年前缅甸琥珀的纤细豆娘，是今天扇蟌的亲戚。雄虫的胫节膨大成带条纹的大旗状荚片，后足的还带有一个黑色眼斑，它们大概在雌虫面前挥舞这些“旗子”跳求偶舞，或用来吓退攻击者。像现生豆娘一样，它在林间溪流上空捕食小昆虫，从空中或叶片上把它们抓走。"
+  },
+  {
    "k": "A slender sea scorpion about 15 cm long, known from exceptionally preserved fossils in South Africa that even show its muscles and gills. It had short, spiny front legs to grab prey, long walking legs and a pair of big swimming paddles ending in a claw. A quick hunter, it lived in cold seas at the end of the Ordovician.",
    "v": "一种体形纤细的板足鲎（海蝎），长约15厘米，因南非保存极为精美、甚至能看到肌肉和鳃的化石而闻名。它有用来抓捕猎物的短而多刺的前肢、长长的步足和一对末端带爪的大型游泳桨肢。它是敏捷的猎手，生活在奥陶纪末期的寒冷海洋中。"
   },
   {
    "k": "A slender spiny shark about 30 centimetres long from the Middle Devonian lakes of Scotland, about 390 million years ago. A sharp spine stood in front of each fin and its body was covered in tiny scales. It had no teeth and swam with its large mouth open, gulping small swimming prey, often in big shoals.",
    "v": "一种体长约30厘米的细长棘鱼，约3.9亿年前生活在中泥盆世苏格兰的湖泊中。每个鳍前都竖着一根尖刺，身体覆盖着细小的鳞片。它没有牙齿，张着大嘴游动，吞食小型游动猎物，常常成大群活动。"
+  },
+  {
+   "k": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. Its lineage survived the great Permian extinction into the Triassic.",
+   "v": "煤炭森林中一种细长的无翅昆虫，体长可达3厘米，只有一根长长的中尾丝，没有两侧的尾须。它像石蛃一样背部隆起，口旁有长长的触须，但腹部每一节下面仍带着小小的足状附肢，那是它多足祖先留下的痕迹。它大概在木贼和蕨类之间攀爬，啃食孢子和植物碎屑。它的家族熬过了二叠纪大灭绝，一直延续到三叠纪。"
   },
   {
    "k": "A slender worm several centimetres long, a cousin of the priapulid worms, whose body was divided into many fine rings studded with tiny plates. At its front was a proboscis ringed with small hooks that it could shoot out to grip the mud as it burrowed. It lived in and on the soft sea floor.",
@@ -1033,12 +1069,20 @@
    "v": "一种长约2厘米的光滑椭圆形小蛤，半埋在柔软的海底，以泥中的有机物为食。它以壳内八对彼此分离的肌痕而闻名，这与更原始的单壳软体动物相似，为揭示双壳类如何演化提供了线索。"
   },
   {
+   "k": "A small, soft, caterpillar-like grub from the coal-swamp forests of about 311 million years ago, one of the oldest known larvae of an insect that went through a pupal stage. It had a small head with chewing mouthparts suited to eating plants, three pairs of short legs behind the head and stubby leg-like bumps along its abdomen. It shows that the split between grub-like young and winged adults, the recipe later used by beetles, flies, wasps and butterflies, had already begun.",
+   "v": "一种小而柔软、形似毛虫的幼虫，生活在约3.11亿年前的成煤沼泽森林中，是已知最古老的完全变态昆虫（要经过蛹期）幼虫之一。它头部小，长着适合啃食植物的咀嚼口器，头后有三对短足，腹部还有一排短粗的足状突起。它表明，幼虫像蛆虫、成虫长翅膀的生活方式——后来甲虫、蝇、蜂和蝴蝶都赖以成功的模式——那时就已出现。"
+  },
+  {
    "k": "A small, strongly swollen clam about 3 cm across from the Silurian of Europe and North Africa. Its rounded shell had prominent beaks and strong radiating ribs cut by growth lines into rows of beads. It was common in dark, muddy seas, where it may have hung on floating seaweed or other objects by threads and filtered food from the water.",
    "v": "一种小型、强烈鼓胀的蛤类，宽约3厘米，生活于志留纪的欧洲和北非。它圆形的外壳有突出的壳喙和粗壮的放射肋，生长线将这些肋切割成一排排珠粒。它常见于黑暗、泥质的海洋中，可能用足丝悬挂在漂浮的海藻或其他物体上，从水中滤食。"
   },
   {
    "k": "A smooth, rounded trilobite about 8 cm long from the Silurian reefs of England. Its head and tail shields were so smooth and swollen that they look almost featureless, with large crescent-shaped eyes set far back. It sheltered in hollows of the reef and could roll up into a tight ball when threatened.",
    "v": "一种光滑、圆润的三叶虫，体长约8厘米，生活于英格兰的志留纪礁石中。它的头甲和尾甲光滑而鼓胀，看上去几乎没有任何纹饰，一对巨大的新月形眼睛位置靠后。它躲藏在礁石的洞穴中，遇到威胁时能紧紧卷成一个球。"
+  },
+  {
+   "k": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree.",
+   "v": "一种来自约1.65亿年前中侏罗世中国北方森林的蛇蛉，因“长颈”而得名：它胸部第一节伸长成细柄，顶端是扁平的头。它有四片透明、脉纹如网的翅膀；与现生蛇蛉一样，它可能在树皮上捕食蚜虫等柔软的小昆虫，像蛇一样把头向前猛冲出击。它单独构成一个科，在蛇蛉演化树的两大分支之间架起了桥梁。"
   },
   {
    "k": "A soft, onion-shaped animal up to about 8 cm tall from South Australia, about 555 million years old. Its broad base was divided into rounded lobes and narrowed into a slim neck with an opening at the top. It is often compared with sea anemones, sitting half buried in the sand and catching small prey drifting by.",
@@ -1121,6 +1165,10 @@
    "v": "一种高而窄的叶状体，高可达约50厘米，发现于英格兰和纽芬兰，生活在约5.6亿年前。长长的光秃柄把矛形叶片托离海底，下方由埋在泥中的宽大圆盘固定，简单的分枝从中线笔直伸出。它的高度让它能触及周围低矮叶状体之上的水流。"
   },
   {
+   "k": "A tangle-veined fly from the Early Cretaceous of north-eastern China: a stout, bee-like fly with large eyes, long narrow wings and a long, needle-thin proboscis. It probably hovered in front of plants and sipped nectar or sugary droplets from deep within them, carrying pollen from plant to plant as it went. Long-tongued flies like it were among the first insect pollinators, at work before and alongside the first flowering plants.",
+   "v": "一种来自中国东北早白垩世的网翅虻：身体粗壮、像蜜蜂一样的蝇，有大眼睛、狭长的翅膀和一根细长如针的喙。它可能悬停在植物前，从植物深处吸食花蜜或含糖的液滴，同时把花粉从一株植物带到另一株。像它这样的长喙蝇是最早的传粉昆虫之一，在最早的开花植物出现之前及其同时就已开始工作。"
+  },
+  {
    "k": "A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
    "v": "一种离片椎类两栖动物，长约1米，发现于加拿大新斯科舍省约3.15亿年前的煤炭森林岩层，其骨骼是在巨大石松树的空心树桩里找到的。它的头部宽而扁，有一双大眼睛，头骨后部有一个缺口，可能用来容纳鼓膜；它身体粗壮，四肢强健。它在森林地面上捕食昆虫、马陆和较小的动物。"
   },
@@ -1169,6 +1217,10 @@
    "v": "一种直径约1厘米的小型隆起圆盘，发现于南澳大利亚，生活在约5.55亿年前，中央有一个凹陷的五角星，边缘环绕着短脊。它的五辐对称使一些科学家认为它可能是最早的棘皮动物之一，也就是海星和海胆所属的类群。它的名字来自阿德尼亚马塔纳人传说中的一条巨蛇。"
   },
   {
+   "k": "A tiny flat insect 4-5 mm long, found in 99-million-year-old amber from Myanmar, with a head unlike any other insect's: a flat triangle set on a long neck, with the bulging eyes at its two upper corners. By turning its head it could probably see almost all the way behind it. It had long thin legs and lived on tree bark, perhaps hunting mites, worms and fungi in the crevices. Its strange looks led to a new order being named for it, though some experts think it is the young of a cockroach-like insect.",
+   "v": "一种体长4-5毫米的扁平小昆虫，发现于缅甸9900万年前的琥珀中，头部与任何其他昆虫都不同：一个扁平的三角形安在长长的颈上，突出的眼睛长在两个上角。转动头部时，它大概几乎能看到正后方。它腿细长，生活在树皮上，也许在缝隙中捕食螨类、小虫并取食真菌。它奇特的外形使人为它新建了一个目，不过有些专家认为它是一种类似蟑螂的昆虫的若虫。"
+  },
+  {
    "k": "A tiny nematode whose adults, only a few millimetres long, live briefly in the gut of a meat-eating mammal; the newborn larvae travel through the blood into muscle and coil up inside a muscle cell, which they rebuild into a lemon-shaped capsule that can keep them alive for years. The cycle continues when another animal eats the meat, so it passes between pigs, rats, bears, foxes and people. In humans it causes trichinosis, long spread by undercooked pork.",
    "v": "一种微小的线虫，成虫只有几毫米长，短暂地生活在食肉哺乳动物的肠道里；新生幼虫随血液进入肌肉，盘绕在一个肌细胞里，并把它改造成柠檬形的包囊，可以让自己存活多年。当另一只动物吃下这块肉时，循环继续，所以它在猪、鼠、熊、狐狸和人之间传播。它在人类身上引起旋毛虫病，长期以来通过未煮熟的猪肉传播。"
   },
@@ -1205,6 +1257,14 @@
    "v": "一种体长不到一厘米、没有眼睛的豌豆状小型节肢动物，头甲和尾甲几乎一样大，中间只由两个体节相连。它在寒武纪晚期的斯堪的纳维亚海中成群出没，一些化石连它的足甚至幼体都保存得十分精细。它能像蛤蜊一样合拢来保护自己，但体型太小，无力反击。"
   },
   {
+   "k": "A tiny, flightless scorpionfly only 3-5 mm long, glossy bronze-black with a long downturned beak and long thin legs. It is active in the depths of winter, walking and hopping over the snow of mossy woods and heaths to find a mate, and both larvae and adults feed on moss. The male's wings are reduced to curved bristles, which he uses to hold the female on his back while mating. Scorpionflies are among the oldest insects with a pupal stage, going back to the Permian.",
+   "v": "一种不会飞的微小蝎蛉，体长只有3–5毫米，身体呈有光泽的古铜黑色，长着向下弯的长喙和细长的足。它在隆冬时节最活跃，在长满苔藓的树林和石楠荒原的雪地上爬行、跳跃，寻找配偶；幼虫和成虫都以苔藓为食。雄虫的翅膀退化成弯曲的刚毛，交配时用来把雌虫托在背上。蝎蛉是最古老的完全变态昆虫之一，可追溯到二叠纪。"
+  },
+  {
+   "k": "A tiny, soft, pale green bug 3-4 mm long with long legs and two little tubes on its rear, which sits on peas and clover sucking their sap. In summer the colony is all females that give birth to live young without mating, already pregnant with the next generation, so a single aphid can leave billions of descendants in one season. When plants get crowded or predators come, winged daughters are born that fly off to new plants. Aphids have sucked plant sap since the Triassic.",
+   "v": "一种微小柔软的淡绿色虫子，体长3-4毫米，腿长，尾部有两根小管，栖息在豌豆和三叶草上吸食汁液。夏季的群落全是雌虫，不经交配就直接产下幼虫，而这些幼虫体内已经怀着下一代，因此一只蚜虫在一个季节里就能留下数十亿后代。当植物太拥挤或天敌来袭时，就会生出有翅的女儿飞往新的植物。蚜虫自三叠纪起就在吸食植物汁液。"
+  },
+  {
    "k": "A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known. It had long antennae, six legs, a segmented abdomen and the jaws of a chewing, generalist feeder, and looks like a young nymph. It lived on land among the first forests, long before any insect is known to have flown.",
    "v": "一种微小的无翅昆虫，体长约8毫米，发现于比利时斯特鲁德约3.7亿年前的晚泥盆世地层，是已知最古老的完整昆虫之一。它有长长的触角、六条腿、分节的腹部和适合咀嚼各种食物的颚，外形像一只幼小的若虫。它生活在最早的森林之间的陆地上，远早于任何已知会飞的昆虫。"
   },
@@ -1227,6 +1287,10 @@
   {
    "k": "A velvet worm about 5 centimetres long from the Mazon Creek fossil beds of Illinois, about 309 million years old, one of very few fossils of these soft-bodied animals. It looked like a caterpillar, with a soft, ringed body, a pair of antennae and many pairs of stubby legs. It belongs to the line that leads to today's velvet worms, which hunt small animals on damp forest floors by spraying them with sticky slime.",
    "v": "一种长约5厘米的栉蚕（有爪动物），发现于美国伊利诺伊州约3.09亿年前的马宗溪化石层，是这类软体动物极少数的化石之一。它看起来像一条毛毛虫，身体柔软并分成一圈圈环节，有一对触角和许多对短粗的腿。它属于通向现代栉蚕的进化支系，现代栉蚕在潮湿的森林地面上喷射黏液来捕捉小动物。"
+  },
+  {
+   "k": "A velvety brown cricket 4-5 cm long that lives underground, with huge spade-like front legs shaped much like a mole's paws and a tough, armoured shield over its front. It digs tunnels through damp soil, eating roots, grubs and worms, and the female guards her eggs in a nest chamber. The male sings from a burrow flared like a double horn that amplifies his churring song so it carries hundreds of metres. It can also swim and, on warm nights, fly. Mole crickets were already digging in the Cretaceous.",
+   "v": "一种生活在地下的天鹅绒般褐色的蟋蟀，体长4-5厘米，巨大的铲状前足很像鼹鼠的爪子，前胸覆盖着坚硬的护甲。它在潮湿的土壤中挖掘隧道，吃植物根、幼虫和蚯蚓，雌虫在巢室中守护自己的卵。雄虫在一个开口像双喇叭的洞穴里鸣叫，洞穴放大了它的颤鸣，能传出几百米。它还会游泳，温暖的夜晚还能飞。蝼蛄在白垩纪就已经在挖洞了。"
   },
   {
    "k": "A vetulicolian about 10 cm long from the Burgess Shale of Canada, one of the few found outside China. Its body was in two parts, a bulbous front section and a segmented rear section, joined by a narrow waist that was often twisted. It probably fed on particles from the water or the mud, and it is soft-bodied and harmless.",
@@ -1293,6 +1357,18 @@
    "v": "蜓科"
   },
   {
+   "k": "Aethiocarenidae",
+   "v": "三角头虫科"
+  },
+  {
+   "k": "Aethiocarenodea",
+   "v": "三角头目"
+  },
+  {
+   "k": "Aethiocarenus",
+   "v": "缅甸三角头虫"
+  },
+  {
    "k": "African Eye Worm",
    "v": "罗阿丝虫"
   },
@@ -1351,6 +1427,10 @@
   {
    "k": "Ampullariidae",
    "v": "瓶螺科"
+  },
+  {
+   "k": "An African termite that builds the biggest insect homes on Earth: clay mounds up to 9 m tall, with chimneys that keep the nest cool and fresh. Inside, the workers grow a fungus on combs of chewed plant matter and eat the fungus, while big-jawed soldiers 1.5 cm long guard the galleries and a queen as long as a finger lays some 20,000 eggs a day. A colony of millions can live for decades. Termites began farming fungus in the African forests about 30 million years ago.",
+   "v": "一种非洲白蚁，建造了地球上最大的昆虫住所：高达9米的土丘，里面的“烟囱”让巢穴保持凉爽和空气新鲜。巢内的工蚁在嚼碎的植物材料做成的菌圃上种植真菌并以真菌为食，长1.5厘米、颚部巨大的兵蚁守卫着通道，而一只手指般长的蚁后每天产下约2万枚卵。一个数百万只的群体可以存续几十年。白蚁约在3000万年前的非洲森林中开始种植真菌。"
   },
   {
    "k": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long. It had a smooth, semicircular head shield with long side spines, eleven body segments with spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps.",
@@ -1461,12 +1541,24 @@
    "v": "安费斯塔虫"
   },
   {
+   "k": "Anostostomatidae",
+   "v": "丑螽科"
+  },
+  {
    "k": "Antarctic Krill",
    "v": "南极磷虾"
   },
   {
    "k": "Anthracosiidae",
    "v": "石炭蚌科"
+  },
+  {
+   "k": "Aphid",
+   "v": "蚜虫"
+  },
+  {
+   "k": "Aphididae",
+   "v": "蚜科"
   },
   {
    "k": "Aphroditidae",
@@ -1501,8 +1593,16 @@
    "v": "新蛛下目"
   },
   {
+   "k": "Archaboilus",
+   "v": "古鸣螽"
+  },
+  {
    "k": "Archaeocidaris",
    "v": "古头帕海胆"
+  },
+  {
+   "k": "Archaeognatha",
+   "v": "石蛃目"
   },
   {
    "k": "Archaeolepis",
@@ -1555,6 +1655,10 @@
   {
    "k": "Ascarididae",
    "v": "蛔科"
+  },
+  {
+   "k": "Asilidae",
+   "v": "食虫虻科"
   },
   {
    "k": "Askeptosaurus",
@@ -1729,6 +1833,10 @@
    "v": "长纵沟纽虫"
   },
   {
+   "k": "Boreidae",
+   "v": "雪蝎蛉科"
+  },
+  {
    "k": "Bornean Orangutan",
    "v": "婆罗洲猩猩"
   },
@@ -1749,8 +1857,16 @@
    "v": "布拉德盖特虫"
   },
   {
+   "k": "Bristletail",
+   "v": "石蛃"
+  },
+  {
    "k": "Brontoscorpio",
    "v": "雷蝎"
+  },
+  {
+   "k": "Buff-tailed Bumblebee",
+   "v": "欧洲熊蜂"
   },
   {
    "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
@@ -1771,6 +1887,10 @@
   {
    "k": "C. elegans",
    "v": "秀丽隐杆线虫"
+  },
+  {
+   "k": "Caddisfly",
+   "v": "石蛾"
   },
   {
    "k": "Caelifera",
@@ -2037,6 +2157,10 @@
    "v": "蟹"
   },
   {
+   "k": "Cricket",
+   "v": "蟋蟀"
+  },
+  {
    "k": "Cricket Horsehair Worm",
    "v": "蟋蟀铁线虫"
   },
@@ -2069,12 +2193,24 @@
    "v": "指菊石"
   },
   {
+   "k": "Damselfly",
+   "v": "豆娘"
+  },
+  {
    "k": "Daonella",
    "v": "鱼鳞蛤"
   },
   {
    "k": "Dapedium",
    "v": "平齿鱼"
+  },
+  {
+   "k": "Dasyleptidae",
+   "v": "单尾虫科"
+  },
+  {
+   "k": "Dasyleptus",
+   "v": "达氏单尾虫"
   },
   {
    "k": "Deathstalker",
@@ -2193,8 +2329,16 @@
    "v": "三角涡虫科"
   },
   {
+   "k": "Dytiscidae",
+   "v": "龙虱科"
+  },
+  {
    "k": "Eagle",
    "v": "鹰"
+  },
+  {
+   "k": "Early holometabolan",
+   "v": "早期全变态昆虫"
   },
   {
    "k": "Early legume herbs",
@@ -2273,6 +2417,10 @@
    "v": "嘴刺目"
   },
   {
+   "k": "Ensifera",
+   "v": "螽亚目"
+  },
+  {
    "k": "Eoarthropleura",
    "v": "始节胸蜈蚣"
   },
@@ -2349,12 +2497,24 @@
    "v": "欧洲最大的甲虫，雄虫连同巨大的栗红色鹿角状上颚可长达8厘米。竞争的雄虫在树干上用上颚角力，试图把对方举起并摔下去。幼虫在地下以朽木为食，生活三到七年，而短命的成虫只舔食树液。锹甲在侏罗纪时就已出现。"
   },
   {
+   "k": "Europe's largest caddisfly, 2-2.5 cm long with a wingspan of up to 6 cm: a moth-like insect with hairy grey-brown wings folded like a roof over its back and very long antennae. Its larva lives in still and slow fresh water inside a portable tube that it spins from silk and covers with a neat spiral of cut plant pieces, and eats water plants and small animals. The adults fly at dusk near lakes and barely feed. Caddisflies, close cousins of the moths, have lived in fresh water since the Triassic.",
+   "v": "欧洲最大的石蛾，体长2–2.5厘米，翼展可达6厘米：外形像蛾，灰褐色多毛的翅膀像屋顶一样合拢在背上，触角很长。它的幼虫生活在静水和缓流中，住在一根随身携带的管子里——管子用丝织成，外面整齐地螺旋贴着切下的植物碎片；幼虫吃水草和小动物。成虫在黄昏时于湖边飞舞，几乎不进食。石蛾是蛾类的近亲，自三叠纪起就生活在淡水中。"
+  },
+  {
    "k": "Europe's largest land snail, with a globe-shaped, creamy-brown shell about 4-5 cm across, living in open woods, hedges and limestone grassland. It feeds on soft plants and spends the winter dug into the soil, its shell sealed with a chalky lid. Prized as escargot since Roman times, it is protected in many countries, and most snails eaten today are farmed.",
    "v": "欧洲最大的陆生蜗牛，壳呈球形，奶油褐色，宽约4-5厘米，生活在疏林、树篱和石灰岩草地中。它以柔软的植物为食，冬天钻进土里，用一片白垩质的膜封住壳口越冬。自罗马时代起就作为法式蜗牛菜受到珍视，如今在许多国家受到保护，人们吃的蜗牛大多是养殖的。"
   },
   {
    "k": "Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter. In early summer the adults emerge all at once in vast swarms over the river, the 'blooming of the Tisza', mate, lay their eggs on the water and die within a few hours. Mayflies are among the oldest winged insects still alive.",
    "v": "欧洲最大的蜉蝣，黄褐色的身体长3-4厘米，加上两根尾丝可达约12厘米。幼虫在河床的黏土洞穴中生活三年，以腐烂物质为食。初夏时成虫在河面上同时羽化，形成巨大的虫群，即“蒂萨河开花”；它们交配、把卵产在水面上，几小时内便死去。蜉蝣是现存最古老的有翅昆虫之一。"
+  },
+  {
+   "k": "European Antlion",
+   "v": "欧洲蚁狮"
+  },
+  {
+   "k": "European Mole Cricket",
+   "v": "欧洲蝼蛄"
   },
   {
    "k": "European Stag Beetle",
@@ -2389,6 +2549,10 @@
    "v": "羽状细叶托着扁平的白色花序，从草原一直长到苔原。"
   },
   {
+   "k": "Florinemestrius",
+   "v": "美丽花网虻"
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "弗洛里森特舌蝇"
   },
@@ -2411,6 +2575,10 @@
   {
    "k": "Fringed Jumping Spider",
    "v": "缨孔蛛"
+  },
+  {
+   "k": "Fungus-farming Termite",
+   "v": "好战大白蚁"
   },
   {
    "k": "Furca",
@@ -2465,8 +2633,16 @@
    "v": "巨鸭嘴兽"
   },
   {
+   "k": "Giant Robber Fly",
+   "v": "巨型食虫虻"
+  },
+  {
    "k": "Giant Roundworm",
    "v": "似蚓蛔线虫"
+  },
+  {
+   "k": "Giant Salmonfly",
+   "v": "加州大石蝇"
   },
   {
    "k": "Giant Sea Biscuit",
@@ -2549,6 +2725,14 @@
    "v": "大海雀"
   },
   {
+   "k": "Great Diving Beetle",
+   "v": "黄缘龙虱"
+  },
+  {
+   "k": "Great Red Sedge",
+   "v": "大石蛾"
+  },
+  {
    "k": "Great Scallop",
    "v": "大扇贝"
   },
@@ -2585,6 +2769,10 @@
    "v": "鹤形目"
   },
   {
+   "k": "Gryllotalpidae",
+   "v": "蝼蛄科"
+  },
+  {
    "k": "Gryphaea",
    "v": "卷嘴蛎"
   },
@@ -2599,6 +2787,10 @@
   {
    "k": "Haast's Eagle",
    "v": "哈斯特鹰"
+  },
+  {
+   "k": "Haglidae",
+   "v": "鸣螽科"
   },
   {
    "k": "Hallopora",
@@ -2705,6 +2897,10 @@
    "v": "铁线虫"
   },
   {
+   "k": "Human Louse",
+   "v": "人虱"
+  },
+  {
    "k": "Hurdia",
    "v": "赫德虾"
   },
@@ -2723,6 +2919,10 @@
   {
    "k": "Ianthasaurus",
    "v": "伊安塔蜥"
+  },
+  {
+   "k": "Ichneumonidae",
+   "v": "姬蜂科"
   },
   {
    "k": "Inaria",
@@ -2771,6 +2971,14 @@
   {
    "k": "Jurarchaea",
    "v": "侏罗古蛛"
+  },
+  {
+   "k": "Juroraphidia",
+   "v": "侏罗长颈蛇蛉"
+  },
+  {
+   "k": "Juroraphidiidae",
+   "v": "侏罗蛇蛉科"
   },
   {
    "k": "Kakapo",
@@ -2849,6 +3057,10 @@
    "v": "鳞海星"
   },
   {
+   "k": "Lepismatidae",
+   "v": "衣鱼科"
+  },
+  {
    "k": "Leptodus",
    "v": "蕉叶贝"
   },
@@ -2913,6 +3125,10 @@
    "v": "龙虾"
   },
   {
+   "k": "Long-tailed Giant Ichneumon",
+   "v": "长尾巨姬蜂"
+  },
+  {
    "k": "Longipterygidae",
    "v": "长翼鸟科"
   },
@@ -2931,6 +3147,10 @@
   {
    "k": "Lotosaurus",
    "v": "芙蓉龙"
+  },
+  {
+   "k": "Louse",
+   "v": "虱子"
   },
   {
    "k": "Lucanidae",
@@ -3141,6 +3361,10 @@
    "v": "单后盘亚纲"
   },
   {
+   "k": "Monura",
+   "v": "单尾亚目"
+  },
+  {
    "k": "Moth",
    "v": "蛾"
   },
@@ -3167,6 +3391,10 @@
   {
    "k": "Myida",
    "v": "海螂目"
+  },
+  {
+   "k": "Myrmeleontidae",
+   "v": "蚁蛉科"
   },
   {
    "k": "Mytilida",
@@ -3215,6 +3443,10 @@
   {
    "k": "Nemertea",
    "v": "纽形动物门"
+  },
+  {
+   "k": "Nemestrinidae",
+   "v": "网翅虻科"
   },
   {
    "k": "Neomphalida",
@@ -3301,6 +3533,10 @@
    "v": "帆锯鳐"
   },
   {
+   "k": "One of North America's largest wasps: a slender reddish-brown and yellow ichneumon whose female, about 4-5 cm long, trails a hair-thin egg-laying drill about twice her body length. She walks over dead and dying trees, senses the grubs of horntail wood wasps deep inside, bores her drill straight down through the wood and lays an egg on the grub, which her larva then eats alive. Despite its fearsome look it cannot sting people. Ichneumon wasps, the largest family of parasitoids, go back to the Cretaceous.",
+   "v": "北美最大的胡蜂类昆虫之一：一种红褐色带黄斑的纤细姬蜂，雌蜂体长约4–5厘米，身后拖着一根细如发丝、约为体长两倍的产卵器。她在枯死或濒死的树上爬行，感知藏在木头深处的树蜂幼虫，然后把产卵器笔直钻进木头，在幼虫身上产下一枚卵，她的幼虫随后会把寄主活活吃掉。尽管样子吓人，它却不能蜇人。姬蜂科是寄生蜂中最大的科，可追溯到白垩纪。"
+  },
+  {
    "k": "One of the commonest arthropods of the Burgess Shale, about 5 cm long, with its head and front body enclosed in a two-halved, clam-like shell. Below the shell were pairs of walking legs, and behind it a segmented abdomen ended in a forked tail. It walked over the seabed stirring up the mud with its spiny limbs to pick out food. Its shell gives it some protection, but it has no real weapons.",
    "v": "伯吉斯页岩中最常见的节肢动物之一，体长约 5 厘米，头部和身体前段包裹在一对蛤壳般的双瓣甲壳中。甲壳下有成对的步足，甲壳后伸出一段分节的腹部，末端是分叉的尾。它在海底行走，用带刺的附肢搅动泥沙寻找食物。甲壳为它提供了一些保护，但它没有真正的武器。"
   },
@@ -3375,6 +3611,10 @@
   {
    "k": "One of the largest moths in the world, of the forests of South and Southeast Asia, its russet wings spanning up to about 25 cm. The hooked tips of the forewings are patterned like a snake's head, and a disturbed moth drops and flaps them to scare off predators. The adults have no working mouth and live only one or two weeks on the fat stored by the caterpillar; males find females by scent with their feathery antennae.",
    "v": "世界上最大的蛾类之一，生活在南亚和东南亚的森林中，赤褐色的翅膀展开可达约25厘米。前翅钩状的翅尖带有蛇头般的花纹，受惊的皇蛾会落下并扇动翅膀来吓退捕食者。成虫没有功能性的口器，只靠幼虫储存的脂肪生活一两周；雄蛾用羽状触角循着气味寻找雌蛾。"
+  },
+  {
+   "k": "One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous.",
+   "v": "世界上最大的食虫虻之一，体长约5–6厘米：一种黑色、多刚毛的蝇，复眼巨大，脸上长着一丛硬刚毛组成的“胡须”，足粗壮多刺，生活在中亚及其周边的干旱草原和半荒漠中。它停在栖木上等待，冲出去在半空中抓住蝗虫、蜻蜓、胡蜂和蜜蜂等大型昆虫，用短喙刺入猎物，注入能麻痹猎物并溶解其体内组织的唾液。食虫虻自白垩纪起就在空中狩猎。"
   },
   {
    "k": "One of the largest sea snails that ever lived, from the middle Eocene seas of the Paris Basin, with a tall, slender, spiral shell up to about 1 m long and a row of knobs winding round its many whorls. It crept slowly over sandy, sunlit sea floors grazing algae and detritus. A single relative, the bell-tower snail of Australia, survives today.",
@@ -3617,8 +3857,20 @@
    "v": "副蜗轴菊石"
   },
   {
+   "k": "Parasitoid wasp",
+   "v": "寄生蜂"
+  },
+  {
+   "k": "Pea Aphid",
+   "v": "豌豆蚜"
+  },
+  {
    "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
    "v": "豆科草本，根瘤为土壤补充氮。"
+  },
+  {
+   "k": "Pediculidae",
+   "v": "虱科"
   },
   {
    "k": "Pelican spider",
@@ -3685,6 +3937,10 @@
    "v": "隔角石"
   },
   {
+   "k": "Phryganeidae",
+   "v": "石蛾科"
+  },
+  {
    "k": "Phylliidae",
    "v": "叶䗛科"
   },
@@ -3725,8 +3981,16 @@
    "v": "平角螺"
   },
   {
+   "k": "Platycnemididae",
+   "v": "扇蟌科"
+  },
+  {
    "k": "Platyhystrix",
    "v": "扁豪猪螈"
+  },
+  {
+   "k": "Plecoptera",
+   "v": "襀翅目"
   },
   {
    "k": "Pleurosaurus",
@@ -3857,8 +4121,16 @@
    "v": "伪角涡虫科"
   },
   {
+   "k": "Psocodea",
+   "v": "啮虫目"
+  },
+  {
    "k": "Pterodaustro",
    "v": "南翼龙"
+  },
+  {
+   "k": "Pteronarcyidae",
+   "v": "大石蝇科"
   },
   {
    "k": "Pteropod",
@@ -3897,12 +4169,20 @@
    "v": "巨嘴鸟科"
   },
   {
+   "k": "Raphidioptera",
+   "v": "蛇蛉目"
+  },
+  {
    "k": "Red clover",
    "v": "红车轴草"
   },
   {
    "k": "Red-hot poker",
    "v": "火把莲"
+  },
+  {
+   "k": "Reduviidae",
+   "v": "猎蝽科"
   },
   {
    "k": "Retiophyllia",
@@ -4133,12 +4413,24 @@
    "v": "志留鱼"
   },
   {
+   "k": "Silverfish",
+   "v": "衣鱼"
+  },
+  {
    "k": "Simosuchus",
    "v": "狮鼻鳄"
   },
   {
    "k": "Sinotubulites",
    "v": "中华管壳"
+  },
+  {
+   "k": "Snakefly",
+   "v": "蛇蛉"
+  },
+  {
+   "k": "Snow Scorpionfly",
+   "v": "雪蝎蛉"
   },
   {
    "k": "Snowy Owl",
@@ -4201,6 +4493,10 @@
    "v": "枪乌贼"
   },
   {
+   "k": "Srokalarva",
+   "v": "斯罗卡幼虫"
+  },
+  {
    "k": "Stanleycaris",
    "v": "斯坦利虾"
   },
@@ -4213,6 +4509,10 @@
    "v": "草原野牛"
   },
   {
+   "k": "Sternorrhyncha",
+   "v": "胸喙亚目"
+  },
+  {
    "k": "Stick insect",
    "v": "竹节虫"
   },
@@ -4223,6 +4523,10 @@
   {
    "k": "Stirton's Thunderbird",
    "v": "史氏驰鸟"
+  },
+  {
+   "k": "Stonefly",
+   "v": "石蝇"
   },
   {
    "k": "Striatolamia",
@@ -4321,6 +4625,10 @@
    "v": "“放风筝者”，一种体长约1厘米的小型节肢动物，生活于志留纪，发现于英格兰，于2016年命名。它有很长的触角，每个体节两侧各有一根长刺。它的背上用细长的丝线系着十个漂浮的微小囊状物，很可能是它自己的幼体，像风筝一样被拖着走：这是一种在其他任何动物身上都未见过的亲代抚育方式。"
   },
   {
+   "k": "The European antlion's larva, the doodlebug, is a plump, bristly, sand-coloured grub about 1-1.5 cm long with a pair of huge, toothed, sickle-shaped jaws. It digs a cone-shaped pit in dry sand by walking backwards in spirals and waits buried at the bottom; when an ant slips in, it flicks sand at it, seizes it and sucks it dry through its hollow jaws. After two or three years it pupates in a ball of sand and silk and emerges as a slender, lacewing-like adult that flies at night. Antlions are known since the Cretaceous.",
+   "v": "欧洲蚁狮的幼虫俗称“倒退虫”，是一种圆胖、多刚毛、沙色的幼虫，体长约1–1.5厘米，长着一对带齿的巨大镰刀状大颚。它倒退着绕圈行走，在干沙中挖出一个漏斗形的陷阱坑，埋伏在坑底；蚂蚁一旦滑落，它就向猎物扬沙，将其夹住，再通过中空的大颚把它吸干。两三年后，它在沙粒和丝做成的小球中化蛹，羽化为夜间飞行、形似草蛉的纤细成虫。蚁狮自白垩纪起就已出现。"
+  },
+  {
    "k": "The classic 'fish-lizard' of the Early Jurassic seas of Europe, about 200-190 million years ago, made famous by Mary Anning's finds at Lyme Regis. About 2 metres long and shaped like a dolphin, it had a long, toothy snout, large eyes, broad front flippers, a fleshy dorsal fin and a crescent-shaped tail. It hunted fish and squid-like belemnites and gave birth to live young at sea.",
    "v": "欧洲早侏罗世海洋中经典的“鱼蜥蜴”，生活在约2亿至1.9亿年前，因玛丽·安宁在莱姆里杰斯的发现而闻名。它体长约2米，外形像海豚，长着布满牙齿的长吻、大眼睛、宽阔的前鳍、肉质背鳍和新月形尾鳍。它捕食鱼类和像乌贼的箭石，并在海中直接产下幼崽。"
   },
@@ -4339,6 +4647,10 @@
   {
    "k": "The first dinosaur ever given a scientific name, in 1824, from Middle Jurassic rocks of England about 166 million years old. It was a heavy predator 6-7 metres long, with a long, low skull full of blade-like serrated teeth and short but very powerful arms ending in three big hooked claws. It hunted plant-eating dinosaurs along the coasts and river plains of a warm island landscape.",
    "v": "1824年第一种获得学名的恐龙，发现于英格兰约1.66亿年前的中侏罗世岩层。它是一种体长6至7米的粗壮掠食者，长而低的头骨中布满刀刃般带锯齿的牙齿，前肢短而极其有力，末端长着三只弯钩状的大爪。它在温暖岛屿地带的海岸和河流平原上捕食植食性恐龙。"
+  },
+  {
+   "k": "The giant weta of New Zealand, one of the heaviest insects in the world: up to 10 cm long and once weighed at 71 g, heavier than a sparrow. Brown and wingless, with a heavy armoured body and long spiny hind legs, it lives in trees, eating leaves at night and raising its spiky legs to kick at attackers. On islands with no native land mammals, wētā filled the role of mice, but rats brought by people have wiped it out everywhere except one island and places it has been returned to.",
+   "v": "新西兰的巨型沙螽，世界上最重的昆虫之一：体长可达10厘米，曾有一只称重达71克，比麻雀还重。它呈褐色、无翅，身体粗壮如披铠甲，后腿长而多刺。它生活在树上，夜间吃树叶，遇到攻击时会举起多刺的后腿踢向对方。在没有本土陆生哺乳动物的岛屿上，沙螽扮演了老鼠的角色，但人类带来的老鼠已把它从各地消灭，只剩下一座岛屿和它被重新放归的地方。"
   },
   {
    "k": "The great wild bison of the Ice Age mammoth steppe, from Europe across Siberia to Alaska, up to 3 m long and 2 m tall at the shoulder. It had a towering hump, a shaggy dark mane and long, curving horns, and is the bison painted on the walls of Lascaux and Altamira. Herds grazed the cold grasslands and fed wolves, lions and human hunters.",
@@ -4605,6 +4917,10 @@
    "v": "旋毛虫科"
   },
   {
+   "k": "Trichoptera",
+   "v": "毛翅目"
+  },
+  {
    "k": "Tricladida",
    "v": "三肠目"
   },
@@ -4651,6 +4967,10 @@
   {
    "k": "Turritellidae",
    "v": "锥螺科"
+  },
+  {
+   "k": "Two-spotted Assassin Bug",
+   "v": "双斑猎蝽"
   },
   {
    "k": "Uintacrinus",
@@ -4753,6 +5073,10 @@
    "v": "蠕虫"
   },
   {
+   "k": "Wētāpunga",
+   "v": "巨沙螽"
+  },
+  {
    "k": "Xenacanthus",
    "v": "异刺鲨"
   },
@@ -4785,6 +5109,10 @@
    "v": "黄色杯状花随太阳转动，为花中的昆虫取暖。"
   },
   {
+   "k": "Yijenplatycnemis",
+   "v": "义仁扇蟌"
+  },
+  {
    "k": "Yunnanozoon",
    "v": "云南虫"
   },
@@ -4799,6 +5127,14 @@
   {
    "k": "Zebra Mussel",
    "v": "斑马贻贝"
+  },
+  {
+   "k": "Zygentoma",
+   "v": "衣鱼目"
+  },
+  {
+   "k": "Zygoptera",
+   "v": "束翅亚目"
   },
   {
    "k": "{0}% less harm from poison and infection",

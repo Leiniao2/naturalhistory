@@ -1,0 +1,154 @@
+{
+ "taxa": [
+  {
+   "name": "Archaeognatha",
+   "parent": "Insecta",
+   "rank": "order"
+  },
+  {
+   "name": "Monura",
+   "parent": "Archaeognatha",
+   "rank": "suborder"
+  },
+  {
+   "name": "Dasyleptidae",
+   "parent": "Monura",
+   "rank": "family"
+  },
+  {
+   "name": "Zygentoma",
+   "parent": "Insecta",
+   "rank": "order"
+  },
+  {
+   "name": "Lepismatidae",
+   "parent": "Zygentoma",
+   "rank": "family"
+  },
+  {
+   "name": "Plecoptera",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Pteronarcyidae",
+   "parent": "Plecoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Sternorrhyncha",
+   "parent": "Hemiptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Aphididae",
+   "parent": "Sternorrhyncha",
+   "rank": "family"
+  },
+  {
+   "name": "Ensifera",
+   "parent": "Orthoptera",
+   "rank": "suborder"
+  },
+  {
+   "name": "Haglidae",
+   "parent": "Ensifera",
+   "rank": "family"
+  },
+  {
+   "name": "Gryllotalpidae",
+   "parent": "Ensifera",
+   "rank": "family"
+  },
+  {
+   "name": "Anostostomatidae",
+   "parent": "Ensifera",
+   "rank": "family"
+  },
+  {
+   "name": "Aethiocarenodea",
+   "parent": "Neoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Aethiocarenidae",
+   "parent": "Aethiocarenodea",
+   "rank": "family"
+  },
+  {
+   "name": "Zygoptera",
+   "parent": "Odonata",
+   "rank": "suborder"
+  },
+  {
+   "name": "Platycnemididae",
+   "parent": "Zygoptera",
+   "rank": "family"
+  },
+  {
+   "name": "Reduviidae",
+   "parent": "Heteroptera",
+   "rank": "family"
+  },
+  {
+   "name": "Psocodea",
+   "parent": "Paraneoptera",
+   "rank": "order"
+  },
+  {
+   "name": "Pediculidae",
+   "parent": "Psocodea",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "dasyleptus_lucasi",
+   "taxon": "Dasyleptidae"
+  },
+  {
+   "id": "lepisma_saccharinum",
+   "taxon": "Lepismatidae"
+  },
+  {
+   "id": "pteronarcys_californica",
+   "taxon": "Pteronarcyidae"
+  },
+  {
+   "id": "acyrthosiphon_pisum",
+   "taxon": "Aphididae"
+  },
+  {
+   "id": "archaboilus_musicus",
+   "taxon": "Haglidae"
+  },
+  {
+   "id": "aethiocarenus_burmanicus",
+   "taxon": "Aethiocarenidae"
+  },
+  {
+   "id": "yijenplatycnemis_huangi",
+   "taxon": "Platycnemididae"
+  },
+  {
+   "id": "gryllotalpa_gryllotalpa",
+   "taxon": "Gryllotalpidae"
+  },
+  {
+   "id": "platymeris_biguttatus",
+   "taxon": "Reduviidae"
+  },
+  {
+   "id": "macrotermes_bellicosus",
+   "taxon": "Termitidae"
+  },
+  {
+   "id": "deinacrida_heteracantha",
+   "taxon": "Anostostomatidae"
+  },
+  {
+   "id": "pediculus_humanus",
+   "taxon": "Pediculidae"
+  }
+ ]
+}

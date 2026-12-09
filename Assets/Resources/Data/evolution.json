@@ -3098,7 +3098,7 @@
    "to": "parabarrandia_crassa",
    "functions": [
     "compound_eyes",
-    "giant_axons"
+    "book_gills"
    ],
    "behaviors": [
     "freezing"
@@ -4183,8 +4183,8 @@
    "from": "eurypterus_remipes",
    "to": "carcinosoma_newlini",
    "functions": [
-    "exoskeleton",
-    "blood_clotting"
+    "blood_clotting",
+    "exoskeleton"
    ],
    "behaviors": [
     "selfish_herd"
@@ -4226,7 +4226,7 @@
    "to": "eusarcana_obesa",
    "functions": [
     "compound_eyes",
-    "exoskeleton"
+    "blood_clotting"
    ],
    "behaviors": [
     "selfish_herd"
@@ -6123,6 +6123,34 @@
    "description": "Spiders and their kin breathe with book lungs."
   },
   {
+   "from": "rhyniognatha_hirsti",
+   "to": "dasyleptus_lucasi",
+   "functions": [
+    "uric_acid",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "mass_dispersal"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Insects."
+  },
+  {
+   "from": "rhyniognatha_hirsti",
+   "to": "lepisma_saccharinum",
+   "functions": [
+    "jointed_limbs",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "mass_dispersal"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Insects."
+  },
+  {
    "from": "mazothairos_enormis",
    "to": "meganeura_monyi",
    "functions": [
@@ -6435,6 +6463,22 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Lepospondyls were small, often oddly shaped early tetrapods."
+  },
+  {
+   "from": "mazothairos_enormis",
+   "to": "srokalarva_berthei",
+   "functions": [
+    "complete_metamorphosis",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "mass_dispersal"
+   ],
+   "grantFunctions": [
+    "complete_metamorphosis"
+   ],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
   },
   {
    "from": "crassigyrinus_scoticus",
@@ -6856,8 +6900,8 @@
    "from": "dunbaria_fasciipennis",
    "to": "eugereon_boeckingi",
    "functions": [
-    "hindgut_fermentation",
-    "compound_eyes"
+    "compound_eyes",
+    "hindgut_fermentation"
    ],
    "behaviors": [
     "eyespot_display"
@@ -6942,19 +6986,31 @@
   },
   {
    "from": "dunbaria_fasciipennis",
-   "to": "tshekardocoleus_magnus",
+   "to": "pteronarcys_californica",
    "functions": [
-    "complete_metamorphosis",
-    "jointed_limbs"
+    "insect_wings",
+    "uric_acid"
    ],
    "behaviors": [
     "eyespot_display"
    ],
-   "grantFunctions": [
-    "complete_metamorphosis"
-   ],
+   "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "srokalarva_berthei",
+   "to": "tshekardocoleus_magnus",
+   "functions": [
+    "jointed_limbs",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Beetles."
   },
   {
    "from": "dendrerpeton_acadianum",
@@ -7055,11 +7111,25 @@
    "description": "Synapsids, with one opening behind the eye, are the line of mammals."
   },
   {
-   "from": "tshekardocoleus_magnus",
+   "from": "srokalarva_berthei",
    "to": "panorpa_communis",
    "functions": [
     "insect_wings",
     "compound_eyes"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flies and fleas."
+  },
+  {
+   "from": "panorpa_communis",
+   "to": "boreus_hyemalis",
+   "functions": [
+    "antifreeze_proteins",
+    "hindgut_fermentation"
    ],
    "behaviors": [
     "eyespot_display"
@@ -7873,14 +7943,14 @@
    "description": "Beetles."
   },
   {
-   "from": "triamyxa_coprolithica",
+   "from": "srokalarva_berthei",
    "to": "triassoxyela_foveolata",
    "functions": [
     "insect_wings",
     "hindgut_fermentation"
    ],
    "behaviors": [
-    "nest_defence"
+    "eyespot_display"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7901,6 +7971,20 @@
    "description": "Neopterans can fold their wings."
   },
   {
+   "from": "srokalarva_berthei",
+   "to": "phryganea_grandis",
+   "functions": [
+    "insect_wings",
+    "exoskeleton"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Holometabolans go through complete metamorphosis."
+  },
+  {
    "from": "dunbaria_fasciipennis",
    "to": "magicicada_septendecim",
    "functions": [
@@ -7909,6 +7993,20 @@
    ],
    "behaviors": [
     "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "magicicada_septendecim",
+   "to": "acyrthosiphon_pisum",
+   "functions": [
+    "hindgut_fermentation",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "nest_defence"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9181,10 +9279,24 @@
    "description": "Spiders spin silk."
   },
   {
-   "from": "triamyxa_coprolithica",
+   "from": "srokalarva_berthei",
    "to": "kalligramma_haeckeli",
    "functions": [
     "insect_wings",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Lacewings."
+  },
+  {
+   "from": "srokalarva_berthei",
+   "to": "pseudopulex_jurassicus",
+   "functions": [
+    "jointed_limbs",
     "uric_acid"
    ],
    "behaviors": [
@@ -9192,31 +9304,17 @@
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
-   "description": "Lacewings."
-  },
-  {
-   "from": "panorpa_communis",
-   "to": "pseudopulex_jurassicus",
-   "functions": [
-    "jointed_limbs",
-    "uric_acid"
-   ],
-   "behaviors": [
-    "nest_defence"
-   ],
-   "grantFunctions": [],
-   "grantBehaviors": [],
    "description": "Flies and fleas."
   },
   {
-   "from": "kalligramma_haeckeli",
+   "from": "srokalarva_berthei",
    "to": "archaeolepis_mane",
    "functions": [
-    "hindgut_fermentation",
-    "insect_wings"
+    "insect_wings",
+    "hindgut_fermentation"
    ],
    "behaviors": [
-    "nest_defence"
+    "eyespot_display"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9237,11 +9335,11 @@
    "description": "Beetles."
   },
   {
-   "from": "kalligramma_haeckeli",
+   "from": "srokalarva_berthei",
    "to": "corydalus_cornutus",
    "functions": [
-    "compound_eyes",
-    "insect_wings"
+    "insect_wings",
+    "compound_eyes"
    ],
    "behaviors": [
     "eyespot_display"
@@ -9249,6 +9347,48 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Holometabolans go through complete metamorphosis."
+  },
+  {
+   "from": "schistocerca_gregaria",
+   "to": "archaboilus_musicus",
+   "functions": [
+    "jointed_limbs",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "eyespot_display"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "srokalarva_berthei",
+   "to": "juroraphidia_longicollum",
+   "functions": [
+    "insect_wings",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Holometabolans go through complete metamorphosis."
+  },
+  {
+   "from": "lucanus_cervus",
+   "to": "dytiscus_marginalis",
+   "functions": [
+    "insect_wings",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Beetles."
   },
   {
    "from": "panorpa_communis",
@@ -10344,6 +10484,20 @@
    "description": "Spiders and their kin breathe with book lungs."
   },
   {
+   "from": "gigatitan_vulcanicus",
+   "to": "aethiocarenus_burmanicus",
+   "functions": [
+    "compound_eyes",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Insects."
+  },
+  {
    "from": "leptolepis_coryphaenoides",
    "to": "xiphactinus_audax",
    "functions": [
@@ -10458,6 +10612,62 @@
    "description": "Cockroaches, termites and mantises."
   },
   {
+   "from": "anax_imperator",
+   "to": "yijenplatycnemis_huangi",
+   "functions": [
+    "insect_wings",
+    "compound_eyes"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Dragonflies and griffinflies."
+  },
+  {
+   "from": "archaboilus_musicus",
+   "to": "gryllotalpa_gryllotalpa",
+   "functions": [
+    "exoskeleton",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "kalligramma_haeckeli",
+   "to": "euroleon_nostras",
+   "functions": [
+    "toxic_skin",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Lacewings."
+  },
+  {
+   "from": "melittosphex_burmensis",
+   "to": "megarhyssa_macrurus",
+   "functions": [
+    "insect_wings",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Wasps, bees and ants."
+  },
+  {
    "from": "pseudopulex_jurassicus",
    "to": "mosquito",
    "functions": [
@@ -10514,6 +10724,48 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "lethocerus_indicus",
+   "to": "platymeris_biguttatus",
+   "functions": [
+    "toxic_skin",
+    "jointed_limbs"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "mosquito",
+   "to": "florinemestrius_pulcherrimus",
+   "functions": [
+    "hindgut_fermentation",
+    "insect_wings"
+   ],
+   "behaviors": [
+    "nectar_feeding_node"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flies have two wings."
+  },
+  {
+   "from": "mosquito",
+   "to": "satanas_gigas",
+   "functions": [
+    "compound_eyes",
+    "toxic_skin"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Flies have two wings."
   },
   {
    "from": "prosalirus_bitis",
@@ -11945,6 +12197,22 @@
    "description": "Butterflies and moths."
   },
   {
+   "from": "manipulator_modificaputis",
+   "to": "macrotermes_bellicosus",
+   "functions": [
+    "aestivation",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "wax_combs"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [
+    "wax_combs"
+   ],
+   "description": "Termites are social cockroaches."
+  },
+  {
    "from": "haidomyrmex_cerberus",
    "to": "titanomyrma_gigantea",
    "functions": [
@@ -11999,6 +12267,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "titanomyrma_gigantea",
+   "to": "bombus_terrestris",
+   "functions": [
+    "insect_wings",
+    "toxic_skin"
+   ],
+   "behaviors": [
+    "nectar_feeding_node"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Stinging Hymenoptera: wasps, bees and ants."
   },
   {
    "from": "karaurus_sharovi",
@@ -13098,19 +13380,17 @@
    "description": "Spiders spin silk."
   },
   {
-   "from": "manipulator_modificaputis",
+   "from": "macrotermes_bellicosus",
    "to": "mastotermes_electrodominicus",
    "functions": [
     "uric_acid",
-    "hindgut_fermentation"
+    "insect_wings"
    ],
    "behaviors": [
     "superorganism"
    ],
    "grantFunctions": [],
-   "grantBehaviors": [
-    "superorganism"
-   ],
+   "grantBehaviors": [],
    "description": "Termites are social cockroaches."
   },
   {
@@ -13119,6 +13399,20 @@
    "functions": [
     "jointed_limbs",
     "hindgut_fermentation"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "gryllotalpa_gryllotalpa",
+   "to": "deinacrida_heteracantha",
+   "functions": [
+    "hindgut_fermentation",
+    "exoskeleton"
    ],
    "behaviors": [
     "colonial_nesting"
@@ -15264,14 +15558,14 @@
    "description": "Beetles."
   },
   {
-   "from": "kalligramma_haeckeli",
+   "from": "euroleon_nostras",
    "to": "chrysopa_pallens",
    "functions": [
-    "complete_metamorphosis",
-    "insect_wings"
+    "insect_wings",
+    "uric_acid"
    ],
    "behaviors": [
-    "active_predation"
+    "colonial_nesting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -15346,6 +15640,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Butterflies and moths."
+  },
+  {
+   "from": "dunbaria_fasciipennis",
+   "to": "pediculus_humanus",
+   "functions": [
+    "antifreeze_proteins",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "colonial_nesting"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Neopterans can fold their wings."
   },
   {
    "from": "neivamyrmex_ectopus",

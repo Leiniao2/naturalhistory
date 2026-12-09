@@ -53,6 +53,18 @@
    "v": "Ein Biber von der Größe eines Schwarzbären, etwa 2 m lang und bis 100 kg schwer, der in den Seen und Sümpfen des eiszeitlichen Nordamerikas lebte. Seine Schneidezähne wurden bis 15 cm lang, doch fällte er wohl keine Bäume und baute keine Dämme, sondern fraß weiche Wasserpflanzen. Er starb vor etwa 10.000 Jahren aus, als das Klima trockener wurde."
   },
   {
+   "k": "A big katydid-like insect of the Jurassic forests of China, its leafy, brown-spotted wings about 7 cm long. The male sang by rubbing a file on one forewing against a scraper on the other, and the file is so well preserved that scientists rebuilt its song: a pure, low musical note of about 6.4 kHz, 165 million years old. Low tones carry far through the night forest, so it probably sang in the dark to call females while dodging dinosaurs and early mammals that hunted by ear.",
+   "v": "Ein großes, laubheuschreckenähnliches Insekt der Jurawälder Chinas, mit blattartigen, braun gefleckten Flügeln von etwa 7 cm Länge. Das Männchen sang, indem es eine Schrilleiste auf dem einen Vorderflügel gegen eine Schrillkante auf dem anderen rieb, und die Leiste ist so gut erhalten, dass Forscher seinen Gesang rekonstruieren konnten: einen reinen, tiefen, musikalischen Ton von etwa 6,4 kHz, 165 Millionen Jahre alt. Tiefe Töne tragen weit durch den nächtlichen Wald, also sang es wohl im Dunkeln, um Weibchen zu rufen, und hielt sich dabei vor Dinosauriern und frühen Säugetieren verborgen, die nach Gehör jagten."
+  },
+  {
+   "k": "A big stonefly of the cold, fast rivers of western North America, its dark body up to 5 cm long with an orange-red collar and smoky wings folded flat over the back. The nymphs spend three or four years under stones shredding fallen leaves and need clean, oxygen-rich water. In early summer they crawl out onto the banks in their millions, and the clumsy fliers that hatch are a feast for trout and birds. Stoneflies have lived in streams since the Permian.",
+   "v": "Eine große Steinfliege der kalten, schnellen Flüsse im Westen Nordamerikas, ihr dunkler Körper bis zu 5 cm lang, mit einem orangeroten Kragen und rauchgrauen Flügeln, die flach über den Rücken gelegt werden. Die Larven leben drei oder vier Jahre unter Steinen, zerkleinern Falllaub und brauchen sauberes, sauerstoffreiches Wasser. Im Frühsommer kriechen sie zu Millionen ans Ufer, und die schwerfälligen Flieger, die schlüpfen, sind ein Festmahl für Forellen und Vögel. Steinfliegen leben seit dem Perm in Bächen."
+  },
+  {
+   "k": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene.",
+   "v": "Eine große, runde, pelzige Hummel, schwarz mit zwei dunkelgelben Binden und einem gelblich-weißen Hinterleibsende; Arbeiterinnen sind 1,5–2 cm lang, Königinnen bis 2,7 cm. Durch Zittern ihrer Flugmuskeln heizt sie ihren Körper weit über die Lufttemperatur auf und kann so an kalten Morgen und im zeitigen Frühjahr sammeln, wenn andere Bienen zu Hause bleiben. Völker von einigen Hundert Tieren nisten in alten Mäuselöchern; sie schüttelt Pollen durch Vibrieren aus den Blüten und wird weltweit zur Bestäubung von Gewächshaustomaten eingesetzt. Hummeln tauchen erstmals am Ende des Eozäns auf."
+  },
+  {
    "k": "A big, smooth trilobite up to about 20 cm long from mid-Silurian seas of North America and England. Its triangular head ended in a blunt, upturned snout, which gives it its name, 'dolphin head'. Its eyes were small and its shell was broad and smooth, with a pointed tail shield. It ploughed through soft mud, feeding on buried scraps.",
    "v": "Ein großer, glatter Trilobit von bis zu etwa 20 cm Länge aus den Meeren des mittleren Silurs in Nordamerika und England. Sein dreieckiger Kopf endete in einer stumpfen, aufgebogenen Schnauze, der er seinen Namen „Delfinkopf“ verdankt. Seine Augen waren klein, sein Panzer breit und glatt, mit einem spitzen Schwanzschild. Er pflügte durch weichen Schlamm und fraß vergrabene Reste."
   },
@@ -229,8 +241,16 @@
    "v": "Ein flacher, breiter Hummer von etwa 10-15 cm Länge aus den Lagunen des Oberjura in Süddeutschland vor rund 150 Millionen Jahren, ein Verwandter der heutigen blinden Tiefseehummer. Sein breiter, fast rechteckiger Panzer hatte gesägte Ränder, und alle Laufbeine endeten in Scheren, das erste Paar lang und schlank. Er kroch über den weichen Lagunenboden und fraß Aas und kleine Tiere; manchmal findet man seine Spuren, die zu seinem Körper führen."
   },
   {
+   "k": "A flat, carrot-shaped wingless insect about 1 cm long, covered in silvery scales, with long feelers in front and three bristly tails behind. It hides by day in damp cracks and scuttles off with a fish-like wriggle when disturbed. It eats starch, mould, paper and dead plant matter, can go a year without food and lives up to eight years, moulting all its life. Silverfish belong to a wingless lineage that is older than the first flying insects.",
+   "v": "Ein flaches, karottenförmiges, flügelloses Insekt von etwa 1 cm Länge, mit silbrigen Schuppen bedeckt, vorn mit langen Fühlern und hinten mit drei borstigen Schwanzfäden. Tagsüber versteckt es sich in feuchten Ritzen und huscht bei Störung mit fischartigem Schlängeln davon. Es frisst Stärke, Schimmel, Papier und abgestorbenes Pflanzenmaterial, kann ein Jahr ohne Nahrung auskommen, wird bis zu acht Jahre alt und häutet sich sein Leben lang. Silberfischchen gehören zu einer flügellosen Linie, die älter ist als die ersten fliegenden Insekten."
+  },
+  {
    "k": "A flat, oval, slug-like animal up to about 12 cm long from the Burgess Shale of Canada, with no shell or armour at all. Under its head it had a toothed feeding ribbon like the radula of snails, which it used to scrape microbial mats off the seabed, so it is seen as a very early relative of the molluscs. Soft and unprotected, it relies on its size and numbers.",
    "v": "Ein flaches, ovales, nacktschneckenartiges Tier von bis zu etwa 12 cm Länge aus dem Burgess-Schiefer in Kanada, ganz ohne Schale oder Panzer. Unter dem Kopf besaß es ein bezahntes Fressband ähnlich der Radula von Schnecken, mit dem es Mikrobenmatten vom Meeresboden abschabte; daher gilt es als sehr früher Verwandter der Weichtiere. Weich und ungeschützt verlässt es sich auf Größe und Anzahl."
+  },
+  {
+   "k": "A flat, wingless, greyish insect 2-4 mm long that lives only on people, gripping hairs with claws shaped to fit them and sucking blood several times a day. Head lice live in the hair and glue their eggs, nits, to it; body lice hide in clothing and spread typhus and trench fever. Body lice split off from head lice when humans began wearing clothes, so their genes help date the first clothing to over 80,000 years ago. Lice of birds and mammals probably date back to the age of the dinosaurs.",
+   "v": "Ein flaches, flügelloses, gräuliches Insekt von 2-4 mm Länge, das nur auf Menschen lebt, sich mit passend geformten Klauen an Haaren festhält und mehrmals am Tag Blut saugt. Kopfläuse leben im Haar und kleben ihre Eier, die Nissen, daran fest; Kleiderläuse verstecken sich in der Kleidung und übertragen Fleckfieber und Fünftagefieber. Kleiderläuse spalteten sich von Kopfläusen ab, als Menschen begannen, Kleidung zu tragen, und so helfen ihre Gene, die erste Kleidung auf mehr als 80.000 Jahre zu datieren. Läuse von Vögeln und Säugetieren reichen wohl bis ins Zeitalter der Dinosaurier zurück."
   },
   {
    "k": "A flat-headed, crocodile-like fish about 1.5 metres long from the estuaries of Late Devonian Quebec, about 380 million years ago. Its eyes sat on top of its head and it had lost the fins on its back, so it could lurk in the shallows like a crocodile. Its pectoral fin held rows of small finger bones: the oldest known digits, still wrapped in a fish's fin.",
@@ -343,6 +363,10 @@
   {
    "k": "A giant, long-legged pig from the Middle Miocene of Eurasia, as large as a small horse and weighing perhaps 500 kilograms. It had big tusks, and males carried a single horn on the forehead, probably used in head-butting contests. It rooted and browsed in forests and wet woodlands.",
    "v": "Ein riesiges, langbeiniges Schwein aus dem mittleren Miozän Eurasiens, so groß wie ein kleines Pferd und vielleicht 500 Kilogramm schwer. Es hatte große Hauer, und die Männchen trugen ein einzelnes Horn auf der Stirn, wohl für Kopfstoßkämpfe. Es wühlte und äste in Wäldern und feuchten Gehölzen."
+  },
+  {
+   "k": "A glossy black African assassin bug about 4 cm long, with two big cream spots on its folded wings and long, spiny legs. It grabs beetles, cockroaches and millipedes and stabs them with its stout curved beak, injecting saliva that paralyses the prey in seconds and turns its insides to soup. Threatened, it can spit this venom up to 30 cm into an attacker's eyes, and its bite is very painful to people. Assassin bugs were already hunting in the Cretaceous.",
+   "v": "Eine glänzend schwarze afrikanische Raubwanze von etwa 4 cm Länge, mit zwei großen cremefarbenen Flecken auf den gefalteten Flügeln und langen, bedornten Beinen. Sie packt Käfer, Schaben und Tausendfüßer und sticht sie mit ihrem kräftigen, gebogenen Rüssel an. Ihr Speichel lähmt die Beute in Sekunden und verflüssigt ihr Inneres. Bei Bedrohung kann sie dieses Gift bis zu 30 cm weit in die Augen eines Angreifers spucken, und ihr Stich ist für Menschen sehr schmerzhaft. Raubwanzen jagten schon in der Kreidezeit."
   },
   {
    "k": "A glossy black cobweb spider of the south-eastern United States: the female is about 1.3 cm long, with a red hourglass under her round abdomen, while the much smaller male seldom bites. She hangs upside down in a tangle of very strong silk close to the ground, under logs and stones and in woodpiles, and traps beetles, cockroaches, crickets and other crawling insects. Her venom is a nerve toxin that is very strong for so small an animal, causing painful muscle cramps but rarely killing a person.",
@@ -491,6 +515,10 @@
   {
    "k": "A large therocephalian about 2 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time. Its name means wolf crocodile: it had a long, wolf-like body and a long snout with two pairs of long canine teeth side by side, a new tooth growing in beside the old one. It hunted the big plant eaters of its world.",
    "v": "Ein großer Therocephale von etwa 2 Metern Länge aus dem mittleren Perm Südafrikas, vor rund 262 Millionen Jahren, einer der Spitzenräuber seiner Zeit. Sein Name bedeutet Wolfskrokodil: Er hatte einen langen, wolfsähnlichen Körper und eine lange Schnauze mit zwei Paar langen Eckzähnen nebeneinander, weil neben dem alten Zahn schon ein neuer nachwuchs. Er jagte die großen Pflanzenfresser seiner Welt."
+  },
+  {
+   "k": "A large water beetle 3-3.5 cm long, smooth, flat and oval, glossy dark olive with a yellow rim, that rows through ponds with its hair-fringed hind legs. It carries a bubble of air under its wing cases and surfaces tail-first to renew it. Both the adult and its sickle-jawed larva are fierce hunters of insects, tadpoles, newts and even small fish, and adults fly at night to find new ponds. Diving beetles go back to the Jurassic.",
+   "v": "Ein großer Wasserkäfer von 3–3,5 cm Länge, glatt, flach und oval, glänzend dunkel olivfarben mit gelbem Rand, der mit seinen behaarten Hinterbeinen durch Teiche rudert. Er trägt eine Luftblase unter den Flügeldecken und taucht mit dem Hinterende zuerst auf, um sie zu erneuern. Käfer wie Larve mit ihren sichelförmigen Kiefern sind wilde Jäger von Insekten, Kaulquappen, Molchen und sogar kleinen Fischen, und die Käfer fliegen nachts zu neuen Teichen. Schwimmkäfer reichen bis in den Jura zurück."
   },
   {
    "k": "A large white owl of the Arctic tundra, about 65 cm long with a 1.5 m wingspan, which spread across Ice Age Europe with the cold. It hunts by day in the endless Arctic summer, mainly lemmings, and a pair may eat over a thousand in a season. Its plumage is white with dark bars, and its feet are thickly feathered against the cold.",
@@ -777,12 +805,20 @@
    "v": "Ein schlanker, wenige Zentimeter langer Borstenwurm aus dem Mittleren Kambrium von British Columbia mit Dutzenden Segmenten, die jeweils ein Paar zweiästiger Beine mit Borstenfächern trugen. Sein Kopf trug eine mittlere Antenne, ein Paar langer Palpen und – ungewöhnlich – eigene Borsten. Das deutet darauf hin, dass die Kopfanhänge der Ringelwürmer als Parapodien wie die am Körper begannen; er ist einer der am besten bekannten frühen Ringelwürmer."
   },
   {
+   "k": "A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs. The males' shins were swollen into big, striped flag-like pods, the hind ones with a dark eye-spot, which they probably waved in a courtship dance in front of females, or flashed to startle attackers. Like living damselflies it hunted small insects over forest streams, plucking them from the air or off leaves.",
+   "v": "Eine schlanke Kleinlibelle aus etwa 99 Millionen Jahre altem Burma-Bernstein, eine Verwandte der heutigen Federlibellen. Die Schienen der Männchen waren zu großen, gestreiften, fahnenartigen Polstern angeschwollen, die hinteren mit einem dunklen Augenfleck, die sie wohl bei einem Balztanz vor den Weibchen schwenkten oder aufblitzen ließen, um Angreifer zu erschrecken. Wie heutige Kleinlibellen jagte sie kleine Insekten über Waldbächen und schnappte sie aus der Luft oder von Blättern."
+  },
+  {
    "k": "A slender sea scorpion about 15 cm long, known from exceptionally preserved fossils in South Africa that even show its muscles and gills. It had short, spiny front legs to grab prey, long walking legs and a pair of big swimming paddles ending in a claw. A quick hunter, it lived in cold seas at the end of the Ordovician.",
    "v": "Ein schlanker, etwa 15 cm langer Seeskorpion, bekannt aus außergewöhnlich erhaltenen Fossilien aus Südafrika, die sogar Muskeln und Kiemen zeigen. Er hatte kurze, bestachelte Vorderbeine zum Packen der Beute, lange Laufbeine und ein Paar großer Schwimmpaddel, die in einer Klaue endeten. Als schneller Jäger lebte er am Ende des Ordoviziums in kalten Meeren."
   },
   {
    "k": "A slender spiny shark about 30 centimetres long from the Middle Devonian lakes of Scotland, about 390 million years ago. A sharp spine stood in front of each fin and its body was covered in tiny scales. It had no teeth and swam with its large mouth open, gulping small swimming prey, often in big shoals.",
    "v": "Ein schlanker Stachelhai von etwa 30 Zentimetern Länge aus den Seen des mittleren Devons in Schottland, vor etwa 390 Millionen Jahren. Vor jeder Flosse stand ein spitzer Stachel, und sein Körper war mit winzigen Schuppen bedeckt. Er hatte keine Zähne, schwamm mit weit geöffnetem Maul und schluckte kleine schwimmende Beute, oft in großen Schwärmen."
+  },
+  {
+   "k": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. Its lineage survived the great Permian extinction into the Triassic.",
+   "v": "Ein schlankes, flügelloses Insekt der Steinkohlenwälder, bis zu 3 cm lang, mit einem einzigen langen Schwanzfaden und ohne seitliche Schwanzanhänge. Wie ein Felsenspringer hatte es einen gewölbten Rücken und lange Taster neben dem Mund, trug aber unter jedem Hinterleibssegment noch kleine beinartige Stummel, ein Überbleibsel seiner vielbeinigen Vorfahren. Wahrscheinlich kletterte es zwischen Schachtelhalmen und Farnen umher und knabberte Sporen und Pflanzenreste. Seine Linie überlebte das große Massenaussterben am Ende des Perms bis in die Trias."
   },
   {
    "k": "A slender worm several centimetres long, a cousin of the priapulid worms, whose body was divided into many fine rings studded with tiny plates. At its front was a proboscis ringed with small hooks that it could shoot out to grip the mud as it burrowed. It lived in and on the soft sea floor.",
@@ -1033,12 +1069,20 @@
    "v": "Eine kleine, glatte, ovale Muschel von etwa 2 cm Länge, die halb eingegraben im weichen Meeresboden lebte und sich von organischem Material im Schlamm ernährte. Berühmt ist sie für die acht Paar getrennten Muskelansätze in ihrer Schale, ähnlich denen einfacherer, einschaliger Weichtiere – ein Hinweis darauf, wie die Muscheln entstanden."
   },
   {
+   "k": "A small, soft, caterpillar-like grub from the coal-swamp forests of about 311 million years ago, one of the oldest known larvae of an insect that went through a pupal stage. It had a small head with chewing mouthparts suited to eating plants, three pairs of short legs behind the head and stubby leg-like bumps along its abdomen. It shows that the split between grub-like young and winged adults, the recipe later used by beetles, flies, wasps and butterflies, had already begun.",
+   "v": "Eine kleine, weiche, raupenartige Larve aus den Kohlesumpfwäldern vor rund 311 Millionen Jahren, eine der ältesten bekannten Larven eines Insekts mit Puppenstadium. Sie hatte einen kleinen Kopf mit kauenden Mundwerkzeugen, die zum Fressen von Pflanzen passten, drei Paar kurze Beine hinter dem Kopf und stummelige, beinartige Höcker am Hinterleib. Sie zeigt, dass die Trennung in raupenartige Junge und geflügelte Erwachsene, das spätere Erfolgsrezept von Käfern, Fliegen, Wespen und Schmetterlingen, damals schon begonnen hatte."
+  },
+  {
    "k": "A small, strongly swollen clam about 3 cm across from the Silurian of Europe and North Africa. Its rounded shell had prominent beaks and strong radiating ribs cut by growth lines into rows of beads. It was common in dark, muddy seas, where it may have hung on floating seaweed or other objects by threads and filtered food from the water.",
    "v": "Eine kleine, stark gewölbte Muschel von etwa 3 cm Durchmesser aus dem Silur Europas und Nordafrikas. Ihre rundliche Schale hatte markante Wirbel und kräftige radiale Rippen, die von Anwachslinien in Perlenreihen zerteilt wurden. Sie war in dunklen, schlammigen Meeren häufig, wo sie sich möglicherweise mit Fäden an treibendem Tang oder anderen Gegenständen festhielt und Nahrung aus dem Wasser filterte."
   },
   {
    "k": "A smooth, rounded trilobite about 8 cm long from the Silurian reefs of England. Its head and tail shields were so smooth and swollen that they look almost featureless, with large crescent-shaped eyes set far back. It sheltered in hollows of the reef and could roll up into a tight ball when threatened.",
    "v": "Ein glatter, rundlicher Trilobit von etwa 8 cm Länge aus den Silur-Riffen Englands. Kopf- und Schwanzschild waren so glatt und gewölbt, dass sie fast konturlos wirken, mit großen, sichelförmigen Augen weit hinten. Er suchte Schutz in Höhlungen des Riffs und konnte sich bei Gefahr zu einer festen Kugel einrollen."
+  },
+  {
+   "k": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree.",
+   "v": "Eine Kamelhalsfliege aus den Wäldern Nordchinas im Mittleren Jura vor etwa 165 Millionen Jahren, benannt nach ihrem langen Hals: Das erste Brustsegment war zu einem schlanken Stiel gestreckt, der einen flachen Kopf trug. Sie hatte vier klare, netzartig geäderte Flügel und jagte wie heutige Kamelhalsfliegen wohl Blattläuse und andere kleine, weiche Insekten auf der Rinde, indem sie den Kopf wie eine Schlange vorschnellen ließ. Sie bildet eine eigene Familie, die die beiden Hauptäste des Stammbaums der Kamelhalsfliegen verbindet."
   },
   {
    "k": "A soft, onion-shaped animal up to about 8 cm tall from South Australia, about 555 million years old. Its broad base was divided into rounded lobes and narrowed into a slim neck with an opening at the top. It is often compared with sea anemones, sitting half buried in the sand and catching small prey drifting by.",
@@ -1121,6 +1165,10 @@
    "v": "Ein hoher, schmaler Wedel von bis zu etwa 50 cm Höhe aus England und Neufundland, rund 560 Millionen Jahre alt. Ein langer kahler Stiel hielt das lanzenförmige Blatt über den Meeresboden, verankert durch eine breite vergrabene Scheibe, und einfache Äste liefen gerade von seiner Mittellinie aus. Durch seine Höhe erreichte er das Wasser über den niedrigen Wedeln ringsum."
   },
   {
+   "k": "A tangle-veined fly from the Early Cretaceous of north-eastern China: a stout, bee-like fly with large eyes, long narrow wings and a long, needle-thin proboscis. It probably hovered in front of plants and sipped nectar or sugary droplets from deep within them, carrying pollen from plant to plant as it went. Long-tongued flies like it were among the first insect pollinators, at work before and alongside the first flowering plants.",
+   "v": "Eine Netzfliege aus der Unterkreide Nordostchinas: eine gedrungene, bienenähnliche Fliege mit großen Augen, langen schmalen Flügeln und einem langen, nadeldünnen Rüssel. Sie schwebte vermutlich vor Pflanzen und saugte Nektar oder zuckrige Tröpfchen tief aus ihrem Inneren, wobei sie Pollen von Pflanze zu Pflanze trug. Langrüsselige Fliegen wie sie gehörten zu den ersten Insektenbestäubern, tätig schon vor und neben den ersten Blütenpflanzen."
+  },
+  {
    "k": "A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
    "v": "Ein etwa einen Meter langer temnospondyler Lurch aus den etwa 315 Millionen Jahre alten Kohlewaldgesteinen von Nova Scotia, dessen Skelette in den hohlen Stümpfen riesiger Bärlappbäume gefunden wurden. Er hatte einen breiten, flachen Kopf mit großen Augen und einer Kerbe hinten am Schädel, in der wahrscheinlich ein Trommelfell saß, einen kräftigen Körper und starke Beine. Er jagte Insekten, Tausendfüßer und kleinere Tiere auf dem Waldboden."
   },
@@ -1169,6 +1217,10 @@
    "v": "Eine winzige gewölbte Scheibe von etwa 1 cm Durchmesser aus Südaustralien, rund 555 Millionen Jahre alt, mit einem eingesenkten fünfstrahligen Stern in der Mitte und einem Rand aus kurzen Rippen. Ihre fünfzählige Symmetrie lässt manche Forscher vermuten, dass sie zu den frühesten Stachelhäutern gehörte, der Gruppe der Seesterne und Seeigel. Ihr Name stammt von einer Riesenschlange aus den Erzählungen der Adnyamathanha."
   },
   {
+   "k": "A tiny flat insect 4-5 mm long, found in 99-million-year-old amber from Myanmar, with a head unlike any other insect's: a flat triangle set on a long neck, with the bulging eyes at its two upper corners. By turning its head it could probably see almost all the way behind it. It had long thin legs and lived on tree bark, perhaps hunting mites, worms and fungi in the crevices. Its strange looks led to a new order being named for it, though some experts think it is the young of a cockroach-like insect.",
+   "v": "Ein winziges, flaches Insekt von 4-5 mm Länge aus 99 Millionen Jahre altem Bernstein aus Myanmar, mit einem Kopf, der dem keines anderen Insekts gleicht: ein flaches Dreieck auf einem langen Hals, mit den vorstehenden Augen an den beiden oberen Ecken. Durch Drehen des Kopfes konnte es wahrscheinlich fast bis direkt nach hinten sehen. Es hatte lange, dünne Beine und lebte auf Baumrinde, wo es vielleicht in den Ritzen Milben und kleine Würmer jagte und Pilze fraß. Seine seltsame Gestalt führte dazu, dass für es eine neue Ordnung benannt wurde, doch manche Fachleute halten es für die Larve eines schabenartigen Insekts."
+  },
+  {
    "k": "A tiny nematode whose adults, only a few millimetres long, live briefly in the gut of a meat-eating mammal; the newborn larvae travel through the blood into muscle and coil up inside a muscle cell, which they rebuild into a lemon-shaped capsule that can keep them alive for years. The cycle continues when another animal eats the meat, so it passes between pigs, rats, bears, foxes and people. In humans it causes trichinosis, long spread by undercooked pork.",
    "v": "Ein winziger Fadenwurm, dessen nur wenige Millimeter lange Erwachsene kurz im Darm eines fleischfressenden Säugetiers leben; die neugeborenen Larven wandern mit dem Blut in die Muskeln und rollen sich in einer Muskelzelle ein, die sie zu einer zitronenförmigen Kapsel umbauen, in der sie jahrelang überleben. Frisst ein anderes Tier das Fleisch, geht der Kreislauf weiter, und so wandert er zwischen Schweinen, Ratten, Bären, Füchsen und Menschen. Beim Menschen verursacht er die Trichinose, lange verbreitet durch nicht durchgegartes Schweinefleisch."
   },
@@ -1205,6 +1257,14 @@
    "v": "Ein winziger, blinder, erbsenförmiger Gliederfüßer von unter einem Zentimeter Länge, dessen fast gleich große Kopf- und Schwanzschilde nur durch zwei Rumpfsegmente verbunden sind. Er lebte in Schwärmen in den Meeren Skandinaviens im späten Kambrium, und manche Fossilien zeigen seine Beine und sogar seine Larven in feinsten Einzelheiten. Er konnte sich wie eine Muschel zusammenklappen, ist aber zu klein, um sich zu wehren."
   },
   {
+   "k": "A tiny, flightless scorpionfly only 3-5 mm long, glossy bronze-black with a long downturned beak and long thin legs. It is active in the depths of winter, walking and hopping over the snow of mossy woods and heaths to find a mate, and both larvae and adults feed on moss. The male's wings are reduced to curved bristles, which he uses to hold the female on his back while mating. Scorpionflies are among the oldest insects with a pupal stage, going back to the Permian.",
+   "v": "Ein winziger, flugunfähiger Schnabelhaft von nur 3–5 mm Länge, glänzend bronzeschwarz, mit langem, nach unten gebogenem Schnabel und langen, dünnen Beinen. Er ist mitten im Winter aktiv, läuft und hüpft in moosigen Wäldern und Heiden über den Schnee, um einen Partner zu finden, und Larven wie Erwachsene fressen Moos. Die Flügel des Männchens sind zu gebogenen Borsten zurückgebildet, mit denen es das Weibchen bei der Paarung auf seinem Rücken festhält. Schnabelfliegen gehören zu den ältesten Insekten mit Puppenstadium und reichen bis ins Perm zurück."
+  },
+  {
+   "k": "A tiny, soft, pale green bug 3-4 mm long with long legs and two little tubes on its rear, which sits on peas and clover sucking their sap. In summer the colony is all females that give birth to live young without mating, already pregnant with the next generation, so a single aphid can leave billions of descendants in one season. When plants get crowded or predators come, winged daughters are born that fly off to new plants. Aphids have sucked plant sap since the Triassic.",
+   "v": "Ein winziges, weiches, hellgrünes Insekt von 3-4 mm Länge mit langen Beinen und zwei kleinen Röhrchen am Hinterende, das an Erbsen und Klee sitzt und ihren Saft saugt. Im Sommer besteht die Kolonie nur aus Weibchen, die ohne Paarung lebende Junge gebären, die schon mit der nächsten Generation schwanger sind, sodass eine einzige Blattlaus in einer Saison Milliarden Nachkommen hinterlassen kann. Wenn die Pflanzen überfüllt sind oder Feinde kommen, werden geflügelte Töchter geboren, die zu neuen Pflanzen fliegen. Blattläuse saugen seit der Trias Pflanzensaft."
+  },
+  {
    "k": "A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known. It had long antennae, six legs, a segmented abdomen and the jaws of a chewing, generalist feeder, and looks like a young nymph. It lived on land among the first forests, long before any insect is known to have flown.",
    "v": "Ein winziges, flügelloses Insekt von etwa 8 Millimetern Länge aus dem Oberdevon von Strud in Belgien, rund 370 Millionen Jahre alt, und eines der ältesten vollständig erhaltenen Insekten. Es hatte lange Fühler, sechs Beine, einen gegliederten Hinterleib und die Kiefer eines kauenden Allesfressers und sieht wie eine junge Larve aus. Es lebte an Land zwischen den ersten Wäldern, lange bevor fliegende Insekten bekannt sind."
   },
@@ -1227,6 +1287,10 @@
   {
    "k": "A velvet worm about 5 centimetres long from the Mazon Creek fossil beds of Illinois, about 309 million years old, one of very few fossils of these soft-bodied animals. It looked like a caterpillar, with a soft, ringed body, a pair of antennae and many pairs of stubby legs. It belongs to the line that leads to today's velvet worms, which hunt small animals on damp forest floors by spraying them with sticky slime.",
    "v": "Ein etwa 5 Zentimeter langer Stummelfüßer aus den etwa 309 Millionen Jahre alten Fossilschichten von Mazon Creek in Illinois, eines der sehr wenigen Fossilien dieser weichhäutigen Tiere. Er sah aus wie eine Raupe, mit einem weichen, geringelten Körper, einem Paar Fühler und vielen Paaren stummelartiger Beine. Er gehört zu der Linie, die zu den heutigen Stummelfüßern führt, die auf feuchten Waldböden kleine Tiere jagen, indem sie sie mit klebrigem Schleim bespritzen."
+  },
+  {
+   "k": "A velvety brown cricket 4-5 cm long that lives underground, with huge spade-like front legs shaped much like a mole's paws and a tough, armoured shield over its front. It digs tunnels through damp soil, eating roots, grubs and worms, and the female guards her eggs in a nest chamber. The male sings from a burrow flared like a double horn that amplifies his churring song so it carries hundreds of metres. It can also swim and, on warm nights, fly. Mole crickets were already digging in the Cretaceous.",
+   "v": "Eine samtig braune, unterirdisch lebende Grille von 4-5 cm Länge, mit riesigen, schaufelartigen Vorderbeinen, die den Pfoten eines Maulwurfs sehr ähneln, und einem harten, gepanzerten Schild über dem Vorderkörper. Sie gräbt Gänge durch feuchten Boden, frisst Wurzeln, Larven und Würmer, und das Weibchen bewacht seine Eier in einer Nestkammer. Das Männchen singt aus einem Bau, der sich wie ein Doppeltrichter öffnet und sein schnurrendes Zirpen so verstärkt, dass es Hunderte Meter weit trägt. Sie kann auch schwimmen und in warmen Nächten fliegen. Maulwurfsgrillen gruben schon in der Kreidezeit."
   },
   {
    "k": "A vetulicolian about 10 cm long from the Burgess Shale of Canada, one of the few found outside China. Its body was in two parts, a bulbous front section and a segmented rear section, joined by a narrow waist that was often twisted. It probably fed on particles from the water or the mud, and it is soft-bodied and harmless.",
@@ -1297,6 +1361,18 @@
    "v": "Edellibellen"
   },
   {
+   "k": "Aethiocarenidae",
+   "v": "Aethiocarenidae"
+  },
+  {
+   "k": "Aethiocarenodea",
+   "v": "Aethiocarenodea"
+  },
+  {
+   "k": "Aethiocarenus",
+   "v": "Aethiocarenus"
+  },
+  {
    "k": "African Eye Worm",
    "v": "Afrikanischer Augenwurm"
   },
@@ -1355,6 +1431,10 @@
   {
    "k": "Ampullariidae",
    "v": "Apfelschnecken"
+  },
+  {
+   "k": "An African termite that builds the biggest insect homes on Earth: clay mounds up to 9 m tall, with chimneys that keep the nest cool and fresh. Inside, the workers grow a fungus on combs of chewed plant matter and eat the fungus, while big-jawed soldiers 1.5 cm long guard the galleries and a queen as long as a finger lays some 20,000 eggs a day. A colony of millions can live for decades. Termites began farming fungus in the African forests about 30 million years ago.",
+   "v": "Eine afrikanische Termite, die die größten Insektenbauten der Erde errichtet: Lehmhügel bis zu 9 m hoch, mit Schloten, die das Nest kühl und belüftet halten. Im Inneren züchten die Arbeiterinnen einen Pilz auf Waben aus zerkautem Pflanzenmaterial und fressen ihn, während 1,5 cm lange Soldaten mit großen Kiefern die Gänge bewachen und eine fingerlange Königin täglich etwa 20.000 Eier legt. Eine Kolonie aus Millionen Tieren kann Jahrzehnte bestehen. Termiten begannen vor etwa 30 Millionen Jahren in den Wäldern Afrikas, Pilze zu züchten."
   },
   {
    "k": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long. It had a smooth, semicircular head shield with long side spines, eleven body segments with spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps.",
@@ -1465,12 +1545,24 @@
    "v": "Anfesta"
   },
   {
+   "k": "Anostostomatidae",
+   "v": "Anostostomatidae"
+  },
+  {
    "k": "Antarctic Krill",
    "v": "Antarktischer Krill"
   },
   {
    "k": "Anthracosiidae",
    "v": "Anthracosiidae"
+  },
+  {
+   "k": "Aphid",
+   "v": "Blattlaus"
+  },
+  {
+   "k": "Aphididae",
+   "v": "Röhrenblattläuse"
   },
   {
    "k": "Aphroditidae",
@@ -1505,8 +1597,16 @@
    "v": "Echte Webspinnen (Araneomorphae)"
   },
   {
+   "k": "Archaboilus",
+   "v": "Archaboilus"
+  },
+  {
    "k": "Archaeocidaris",
    "v": "Archaeocidaris"
+  },
+  {
+   "k": "Archaeognatha",
+   "v": "Felsenspringer"
   },
   {
    "k": "Archaeolepis",
@@ -1559,6 +1659,10 @@
   {
    "k": "Ascarididae",
    "v": "Spulwürmer (Ascarididae)"
+  },
+  {
+   "k": "Asilidae",
+   "v": "Raubfliegen"
   },
   {
    "k": "Askeptosaurus",
@@ -1733,6 +1837,10 @@
    "v": "Riesen-Schnurwurm"
   },
   {
+   "k": "Boreidae",
+   "v": "Winterhafte"
+  },
+  {
    "k": "Bornean Orangutan",
    "v": "Borneo-Orang-Utan"
   },
@@ -1753,8 +1861,16 @@
    "v": "Bradgatia"
   },
   {
+   "k": "Bristletail",
+   "v": "Felsenspringer"
+  },
+  {
    "k": "Brontoscorpio",
    "v": "Brontoscorpio"
+  },
+  {
+   "k": "Buff-tailed Bumblebee",
+   "v": "Dunkle Erdhummel"
   },
   {
    "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
@@ -1775,6 +1891,10 @@
   {
    "k": "C. elegans",
    "v": "C. elegans"
+  },
+  {
+   "k": "Caddisfly",
+   "v": "Köcherfliege"
   },
   {
    "k": "Caelifera",
@@ -2045,6 +2165,10 @@
    "v": "Krabbe"
   },
   {
+   "k": "Cricket",
+   "v": "Grille"
+  },
+  {
    "k": "Cricket Horsehair Worm",
    "v": "Grillen-Saitenwurm"
   },
@@ -2077,12 +2201,24 @@
    "v": "Dactylioceras"
   },
   {
+   "k": "Damselfly",
+   "v": "Kleinlibelle"
+  },
+  {
    "k": "Daonella",
    "v": "Daonella"
   },
   {
    "k": "Dapedium",
    "v": "Dapedium"
+  },
+  {
+   "k": "Dasyleptidae",
+   "v": "Dasyleptidae"
+  },
+  {
+   "k": "Dasyleptus",
+   "v": "Dasyleptus"
   },
   {
    "k": "Deathstalker",
@@ -2201,8 +2337,16 @@
    "v": "Dugesiidae"
   },
   {
+   "k": "Dytiscidae",
+   "v": "Schwimmkäfer"
+  },
+  {
    "k": "Eagle",
    "v": "Adler"
+  },
+  {
+   "k": "Early holometabolan",
+   "v": "Früher Holometaboler"
   },
   {
    "k": "Early legume herbs",
@@ -2281,6 +2425,10 @@
    "v": "Enoplida"
   },
   {
+   "k": "Ensifera",
+   "v": "Langfühlerschrecken"
+  },
+  {
    "k": "Eoarthropleura",
    "v": "Eoarthropleura"
   },
@@ -2357,12 +2505,24 @@
    "v": "Europas größter Käfer: Die Männchen werden mit ihren riesigen, kastanienroten, geweihartigen Oberkiefern bis zu 8 cm lang. Rivalisierende Männchen ringen damit auf Baumstämmen und versuchen, einander hochzuheben und hinunterzuwerfen. Die Larven fressen drei bis sieben Jahre lang morsches Holz im Boden, während die kurzlebigen Käfer nur Baumsaft lecken. Hirschkäfer gab es bereits im Jura."
   },
   {
+   "k": "Europe's largest caddisfly, 2-2.5 cm long with a wingspan of up to 6 cm: a moth-like insect with hairy grey-brown wings folded like a roof over its back and very long antennae. Its larva lives in still and slow fresh water inside a portable tube that it spins from silk and covers with a neat spiral of cut plant pieces, and eats water plants and small animals. The adults fly at dusk near lakes and barely feed. Caddisflies, close cousins of the moths, have lived in fresh water since the Triassic.",
+   "v": "Europas größte Köcherfliege, 2–2,5 cm lang mit bis zu 6 cm Flügelspannweite: ein mottenähnliches Insekt mit behaarten, graubraunen Flügeln, die es dachförmig über den Rücken legt, und sehr langen Fühlern. Ihre Larve lebt in stehendem und langsam fließendem Süßwasser in einem tragbaren Köcher, den sie aus Seide spinnt und mit einer sauberen Spirale abgeschnittener Pflanzenstücke belegt, und frisst Wasserpflanzen und Kleintiere. Die Erwachsenen fliegen in der Dämmerung an Seen und fressen kaum. Köcherfliegen, nahe Verwandte der Schmetterlinge, leben seit der Trias im Süßwasser."
+  },
+  {
    "k": "Europe's largest land snail, with a globe-shaped, creamy-brown shell about 4-5 cm across, living in open woods, hedges and limestone grassland. It feeds on soft plants and spends the winter dug into the soil, its shell sealed with a chalky lid. Prized as escargot since Roman times, it is protected in many countries, and most snails eaten today are farmed.",
    "v": "Europas größte Landschnecke, mit kugeliger, cremebrauner Schale von etwa 4-5 cm, die in lichten Wäldern, Hecken und Kalkmagerrasen lebt. Sie frisst weiche Pflanzen und verbringt den Winter eingegraben im Boden, die Schale mit einem kalkigen Deckel verschlossen. Seit der Römerzeit als Escargot geschätzt, ist sie in vielen Ländern geschützt, und die meisten heute verzehrten Schnecken stammen aus Zuchten."
   },
   {
    "k": "Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter. In early summer the adults emerge all at once in vast swarms over the river, the 'blooming of the Tisza', mate, lay their eggs on the water and die within a few hours. Mayflies are among the oldest winged insects still alive.",
    "v": "Europas größte Eintagsfliege: Ihr gelbbrauner Körper ist 3-4 cm lang, mit den zwei Schwanzfäden etwa 12 cm. Die Larven leben drei Jahre in Röhren im Lehm des Flussbetts und fressen zerfallende Stoffe. Im Frühsommer schlüpfen die Erwachsenen alle zugleich in riesigen Schwärmen über dem Fluss, der „Theißblüte“, paaren sich, legen ihre Eier aufs Wasser und sterben binnen weniger Stunden. Eintagsfliegen gehören zu den ältesten noch lebenden geflügelten Insekten."
+  },
+  {
+   "k": "European Antlion",
+   "v": "Gefleckte Ameisenjungfer"
+  },
+  {
+   "k": "European Mole Cricket",
+   "v": "Europäische Maulwurfsgrille"
   },
   {
    "k": "European Stag Beetle",
@@ -2397,6 +2557,10 @@
    "v": "Gefiederte Blätter unter flachen weißen Blütenständen; wächst von der Steppe bis zur Tundra."
   },
   {
+   "k": "Florinemestrius",
+   "v": "Florinemestrius"
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "Florissant-Tsetsefliege"
   },
@@ -2419,6 +2583,10 @@
   {
    "k": "Fringed Jumping Spider",
    "v": "Portia-Springspinne"
+  },
+  {
+   "k": "Fungus-farming Termite",
+   "v": "Pilzzüchtende Termite"
   },
   {
    "k": "Furca",
@@ -2473,8 +2641,16 @@
    "v": "Riesenschnabeltier"
   },
   {
+   "k": "Giant Robber Fly",
+   "v": "Riesenraubfliege"
+  },
+  {
    "k": "Giant Roundworm",
    "v": "Spulwurm"
+  },
+  {
+   "k": "Giant Salmonfly",
+   "v": "Kalifornische Riesensteinfliege"
   },
   {
    "k": "Giant Sea Biscuit",
@@ -2557,6 +2733,14 @@
    "v": "Riesenalk"
   },
   {
+   "k": "Great Diving Beetle",
+   "v": "Gelbrandkäfer"
+  },
+  {
+   "k": "Great Red Sedge",
+   "v": "Große Köcherfliege"
+  },
+  {
    "k": "Great Scallop",
    "v": "Große Pilgermuschel"
   },
@@ -2593,6 +2777,10 @@
    "v": "Kranichvögel"
   },
   {
+   "k": "Gryllotalpidae",
+   "v": "Maulwurfsgrillen"
+  },
+  {
    "k": "Gryphaea",
    "v": "Gryphaea"
   },
@@ -2607,6 +2795,10 @@
   {
    "k": "Haast's Eagle",
    "v": "Haastadler"
+  },
+  {
+   "k": "Haglidae",
+   "v": "Haglidae"
   },
   {
    "k": "Hallopora",
@@ -2713,6 +2905,10 @@
    "v": "Saitenwurm"
   },
   {
+   "k": "Human Louse",
+   "v": "Menschenlaus"
+  },
+  {
    "k": "Hurdia",
    "v": "Hurdia"
   },
@@ -2731,6 +2927,10 @@
   {
    "k": "Ianthasaurus",
    "v": "Ianthasaurus"
+  },
+  {
+   "k": "Ichneumonidae",
+   "v": "Schlupfwespen"
   },
   {
    "k": "Inaria",
@@ -2779,6 +2979,14 @@
   {
    "k": "Jurarchaea",
    "v": "Jurarchaea"
+  },
+  {
+   "k": "Juroraphidia",
+   "v": "Juroraphidia"
+  },
+  {
+   "k": "Juroraphidiidae",
+   "v": "Juroraphidiidae"
   },
   {
    "k": "Kakapo",
@@ -2857,6 +3065,10 @@
    "v": "Lepidaster"
   },
   {
+   "k": "Lepismatidae",
+   "v": "Lepismatidae"
+  },
+  {
    "k": "Leptodus",
    "v": "Leptodus"
   },
@@ -2921,6 +3133,10 @@
    "v": "Hummer"
   },
   {
+   "k": "Long-tailed Giant Ichneumon",
+   "v": "Langschwänzige Riesenschlupfwespe"
+  },
+  {
    "k": "Longipterygidae",
    "v": "Longipterygidae"
   },
@@ -2939,6 +3155,10 @@
   {
    "k": "Lotosaurus",
    "v": "Lotosaurus"
+  },
+  {
+   "k": "Louse",
+   "v": "Laus"
   },
   {
    "k": "Lucanidae",
@@ -3149,6 +3369,10 @@
    "v": "Monopisthocotylea"
   },
   {
+   "k": "Monura",
+   "v": "Monura"
+  },
+  {
    "k": "Moth",
    "v": "Nachtfalter"
   },
@@ -3175,6 +3399,10 @@
   {
    "k": "Myida",
    "v": "Klaffmuschelartige"
+  },
+  {
+   "k": "Myrmeleontidae",
+   "v": "Ameisenjungfern"
   },
   {
    "k": "Mytilida",
@@ -3223,6 +3451,10 @@
   {
    "k": "Nemertea",
    "v": "Schnurwürmer"
+  },
+  {
+   "k": "Nemestrinidae",
+   "v": "Netzfliegen"
   },
   {
    "k": "Neomphalida",
@@ -3309,6 +3541,10 @@
    "v": "Onchopristis"
   },
   {
+   "k": "One of North America's largest wasps: a slender reddish-brown and yellow ichneumon whose female, about 4-5 cm long, trails a hair-thin egg-laying drill about twice her body length. She walks over dead and dying trees, senses the grubs of horntail wood wasps deep inside, bores her drill straight down through the wood and lays an egg on the grub, which her larva then eats alive. Despite its fearsome look it cannot sting people. Ichneumon wasps, the largest family of parasitoids, go back to the Cretaceous.",
+   "v": "Eine der größten Wespen Nordamerikas: eine schlanke, rotbraun-gelbe Schlupfwespe, deren etwa 4–5 cm langes Weibchen einen haarfeinen Legebohrer von rund doppelter Körperlänge hinter sich herzieht. Sie läuft über tote und absterbende Bäume, spürt die Larven von Holzwespen tief im Holz auf, bohrt ihren Legebohrer senkrecht durchs Holz und legt ein Ei an die Larve, die ihre eigene Larve dann lebendig auffrisst. Trotz ihres furchterregenden Aussehens kann sie Menschen nicht stechen. Schlupfwespen, die größte Familie der Parasitoide, reichen bis in die Kreidezeit zurück."
+  },
+  {
    "k": "One of the commonest arthropods of the Burgess Shale, about 5 cm long, with its head and front body enclosed in a two-halved, clam-like shell. Below the shell were pairs of walking legs, and behind it a segmented abdomen ended in a forked tail. It walked over the seabed stirring up the mud with its spiny limbs to pick out food. Its shell gives it some protection, but it has no real weapons.",
    "v": "Einer der häufigsten Gliederfüßer des Burgess-Schiefers, etwa 5 cm lang, dessen Kopf und Vorderkörper in einem zweiklappigen, muschelartigen Panzer steckten. Unter dem Panzer saßen paarige Laufbeine, dahinter endete ein gegliederter Hinterleib in einem gegabelten Schwanz. Er lief über den Meeresboden und wühlte mit seinen stacheligen Beinen den Schlamm nach Nahrung auf. Sein Panzer schützt ihn etwas, echte Waffen hat er aber nicht."
   },
@@ -3383,6 +3619,10 @@
   {
    "k": "One of the largest moths in the world, of the forests of South and Southeast Asia, its russet wings spanning up to about 25 cm. The hooked tips of the forewings are patterned like a snake's head, and a disturbed moth drops and flaps them to scare off predators. The adults have no working mouth and live only one or two weeks on the fat stored by the caterpillar; males find females by scent with their feathery antennae.",
    "v": "Einer der größten Nachtfalter der Welt, aus den Wäldern Süd- und Südostasiens, mit rotbraunen Flügeln von bis zu etwa 25 cm Spannweite. Die hakenförmigen Spitzen der Vorderflügel sind wie ein Schlangenkopf gemustert, und ein gestörter Falter lässt sich fallen und schlägt mit ihnen, um Feinde zu erschrecken. Die Falter haben keinen funktionierenden Mund und leben nur ein bis zwei Wochen vom Fett, das die Raupe gespeichert hat; die Männchen finden die Weibchen mit ihren gefiederten Fühlern am Duft."
+  },
+  {
+   "k": "One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous.",
+   "v": "Eine der größten Raubfliegen der Welt, etwa 5–6 cm lang: eine schwarze, borstige Fliege mit riesigen Augen, einem Bart aus steifen Borsten und kräftigen, bedornten Beinen, die in den trockenen Steppen und Halbwüsten Zentralasiens und angrenzender Länder lebt. Sie lauert auf einer Warte, schießt hervor, packt große Insekten wie Heuschrecken, Libellen, Wespen und Bienen in der Luft und sticht sie mit ihrem kurzen Rüssel an, wobei sie Speichel einspritzt, der sie lähmt und ihr Inneres auflöst. Raubfliegen jagen seit der Kreidezeit im Flug."
   },
   {
    "k": "One of the largest sea snails that ever lived, from the middle Eocene seas of the Paris Basin, with a tall, slender, spiral shell up to about 1 m long and a row of knobs winding round its many whorls. It crept slowly over sandy, sunlit sea floors grazing algae and detritus. A single relative, the bell-tower snail of Australia, survives today.",
@@ -3625,8 +3865,20 @@
    "v": "Parapuzosia"
   },
   {
+   "k": "Parasitoid wasp",
+   "v": "Schlupfwespe"
+  },
+  {
+   "k": "Pea Aphid",
+   "v": "Erbsenblattlaus"
+  },
+  {
    "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
    "v": "Schmetterlingsblütler, dessen Wurzelknöllchen den Boden mit Stickstoff düngen."
+  },
+  {
+   "k": "Pediculidae",
+   "v": "Menschenläuse"
   },
   {
    "k": "Pelican spider",
@@ -3693,6 +3945,10 @@
    "v": "Phragmoceras"
   },
   {
+   "k": "Phryganeidae",
+   "v": "Phryganeidae"
+  },
+  {
    "k": "Phylliidae",
    "v": "Wandelnde Blätter"
   },
@@ -3733,8 +3989,16 @@
    "v": "Platyceras"
   },
   {
+   "k": "Platycnemididae",
+   "v": "Federlibellen"
+  },
+  {
    "k": "Platyhystrix",
    "v": "Platyhystrix"
+  },
+  {
+   "k": "Plecoptera",
+   "v": "Steinfliegen"
   },
   {
    "k": "Pleurosaurus",
@@ -3865,8 +4129,16 @@
    "v": "Pseudocerotidae"
   },
   {
+   "k": "Psocodea",
+   "v": "Psocodea"
+  },
+  {
    "k": "Pterodaustro",
    "v": "Pterodaustro"
+  },
+  {
+   "k": "Pteronarcyidae",
+   "v": "Pteronarcyidae"
   },
   {
    "k": "Pteropod",
@@ -3905,12 +4177,20 @@
    "v": "Tukane"
   },
   {
+   "k": "Raphidioptera",
+   "v": "Kamelhalsfliegen"
+  },
+  {
    "k": "Red clover",
    "v": "Rotklee"
   },
   {
    "k": "Red-hot poker",
    "v": "Fackellilie"
+  },
+  {
+   "k": "Reduviidae",
+   "v": "Raubwanzen"
   },
   {
    "k": "Retiophyllia",
@@ -4141,12 +4421,24 @@
    "v": "Silurolepis"
   },
   {
+   "k": "Silverfish",
+   "v": "Silberfischchen"
+  },
+  {
    "k": "Simosuchus",
    "v": "Simosuchus"
   },
   {
    "k": "Sinotubulites",
    "v": "Sinotubulites"
+  },
+  {
+   "k": "Snakefly",
+   "v": "Kamelhalsfliege"
+  },
+  {
+   "k": "Snow Scorpionfly",
+   "v": "Winterhaft"
   },
   {
    "k": "Snowy Owl",
@@ -4209,6 +4501,10 @@
    "v": "Kalmar"
   },
   {
+   "k": "Srokalarva",
+   "v": "Srokalarva"
+  },
+  {
    "k": "Stanleycaris",
    "v": "Stanleycaris"
   },
@@ -4221,6 +4517,10 @@
    "v": "Steppenbison"
   },
   {
+   "k": "Sternorrhyncha",
+   "v": "Pflanzenläuse"
+  },
+  {
    "k": "Stick insect",
    "v": "Stabschrecke"
   },
@@ -4231,6 +4531,10 @@
   {
    "k": "Stirton's Thunderbird",
    "v": "Stirtons Donnervogel"
+  },
+  {
+   "k": "Stonefly",
+   "v": "Steinfliege"
   },
   {
    "k": "Striatolamia",
@@ -4329,6 +4633,10 @@
    "v": "Der „Drachenläufer“, ein kleiner Gliederfüßer von etwa 1 cm Länge aus dem Silur Englands, beschrieben 2016. Er hatte sehr lange Antennen und an jeder Seite jedes Körpersegments einen langen Stachel. An langen, feinen Fäden am Rücken befestigt schwebten zehn winzige Kapseln – höchstwahrscheinlich sein eigener Nachwuchs –, die er wie Drachen hinter sich herzog: eine Form der Brutpflege, die von keinem anderen Tier bekannt ist."
   },
   {
+   "k": "The European antlion's larva, the doodlebug, is a plump, bristly, sand-coloured grub about 1-1.5 cm long with a pair of huge, toothed, sickle-shaped jaws. It digs a cone-shaped pit in dry sand by walking backwards in spirals and waits buried at the bottom; when an ant slips in, it flicks sand at it, seizes it and sucks it dry through its hollow jaws. After two or three years it pupates in a ball of sand and silk and emerges as a slender, lacewing-like adult that flies at night. Antlions are known since the Cretaceous.",
+   "v": "Die Larve der Gefleckten Ameisenjungfer, der Ameisenlöwe, ist eine plumpe, borstige, sandfarbene Larve von etwa 1–1,5 cm Länge mit einem Paar riesiger, gezähnter, sichelförmiger Kiefer. Sie gräbt einen trichterförmigen Fangtrichter in trockenen Sand, indem sie rückwärts in Spiralen läuft, und lauert eingegraben am Grund; rutscht eine Ameise hinein, bewirft sie sie mit Sand, packt sie und saugt sie durch ihre hohlen Kiefer aus. Nach zwei bis drei Jahren verpuppt sie sich in einer Kugel aus Sand und Seide und schlüpft als schlankes, florfliegenähnliches Insekt, das nachts fliegt. Ameisenjungfern sind seit der Kreidezeit bekannt."
+  },
+  {
    "k": "The classic 'fish-lizard' of the Early Jurassic seas of Europe, about 200-190 million years ago, made famous by Mary Anning's finds at Lyme Regis. About 2 metres long and shaped like a dolphin, it had a long, toothy snout, large eyes, broad front flippers, a fleshy dorsal fin and a crescent-shaped tail. It hunted fish and squid-like belemnites and gave birth to live young at sea.",
    "v": "Die klassische „Fischechse“ der Meere des Unterjura in Europa, vor etwa 200-190 Millionen Jahren, berühmt durch Mary Annings Funde in Lyme Regis. Etwa 2 Meter lang und delfinförmig, hatte sie eine lange, bezahnte Schnauze, große Augen, breite Vorderflossen, eine fleischige Rückenflosse und eine halbmondförmige Schwanzflosse. Sie jagte Fische und tintenfischähnliche Belemniten und brachte ihre Jungen lebend im Meer zur Welt."
   },
@@ -4347,6 +4655,10 @@
   {
    "k": "The first dinosaur ever given a scientific name, in 1824, from Middle Jurassic rocks of England about 166 million years old. It was a heavy predator 6-7 metres long, with a long, low skull full of blade-like serrated teeth and short but very powerful arms ending in three big hooked claws. It hunted plant-eating dinosaurs along the coasts and river plains of a warm island landscape.",
    "v": "Der erste Dinosaurier, der 1824 einen wissenschaftlichen Namen erhielt, aus Gesteinen des Mittleren Jura in England, rund 166 Millionen Jahre alt. Er war ein schwerer Räuber von 6-7 Metern Länge mit einem langen, flachen Schädel voller klingenartiger, gesägter Zähne und kurzen, aber sehr kräftigen Armen mit drei großen Hakenkrallen. Er jagte Pflanzenfresser an den Küsten und Flussebenen einer warmen Insellandschaft."
+  },
+  {
+   "k": "The giant weta of New Zealand, one of the heaviest insects in the world: up to 10 cm long and once weighed at 71 g, heavier than a sparrow. Brown and wingless, with a heavy armoured body and long spiny hind legs, it lives in trees, eating leaves at night and raising its spiky legs to kick at attackers. On islands with no native land mammals, wētā filled the role of mice, but rats brought by people have wiped it out everywhere except one island and places it has been returned to.",
+   "v": "Die Riesenweta Neuseelands, eines der schwersten Insekten der Welt: bis zu 10 cm lang und einmal mit 71 g gewogen, schwerer als ein Spatz. Braun und flügellos, mit schwerem, gepanzertem Körper und langen, stacheligen Hinterbeinen, lebt sie in Bäumen, frisst nachts Blätter und hebt ihre stacheligen Beine, um nach Angreifern zu treten. Auf Inseln ohne heimische Landsäugetiere übernahmen Wetas die Rolle von Mäusen, doch vom Menschen eingeschleppte Ratten haben sie überall ausgerottet außer auf einer Insel und an Orten, an denen sie wieder angesiedelt wurde."
   },
   {
    "k": "The great wild bison of the Ice Age mammoth steppe, from Europe across Siberia to Alaska, up to 3 m long and 2 m tall at the shoulder. It had a towering hump, a shaggy dark mane and long, curving horns, and is the bison painted on the walls of Lascaux and Altamira. Herds grazed the cold grasslands and fed wolves, lions and human hunters.",
@@ -4613,6 +4925,10 @@
    "v": "Trichinellidae"
   },
   {
+   "k": "Trichoptera",
+   "v": "Köcherfliegen"
+  },
+  {
    "k": "Tricladida",
    "v": "Planarien"
   },
@@ -4659,6 +4975,10 @@
   {
    "k": "Turritellidae",
    "v": "Turmschnecken"
+  },
+  {
+   "k": "Two-spotted Assassin Bug",
+   "v": "Zweifleckige Raubwanze"
   },
   {
    "k": "Uintacrinus",
@@ -4761,6 +5081,10 @@
    "v": "Würmer"
   },
   {
+   "k": "Wētāpunga",
+   "v": "Wētāpunga"
+  },
+  {
    "k": "Xenacanthus",
    "v": "Xenacanthus"
   },
@@ -4793,6 +5117,10 @@
    "v": "Gelbe Schalen, die der Sonne folgen und die Insekten darin wärmen."
   },
   {
+   "k": "Yijenplatycnemis",
+   "v": "Yijenplatycnemis"
+  },
+  {
    "k": "Yunnanozoon",
    "v": "Yunnanozoon"
   },
@@ -4807,6 +5135,14 @@
   {
    "k": "Zebra Mussel",
    "v": "Zebramuschel"
+  },
+  {
+   "k": "Zygentoma",
+   "v": "Fischchen"
+  },
+  {
+   "k": "Zygoptera",
+   "v": "Kleinlibellen"
   },
   {
    "k": "{0}% less harm from poison and infection",

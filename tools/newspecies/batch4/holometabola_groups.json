@@ -1,0 +1,18 @@
+{
+  "Early holometabolan": {
+    "tags": "ART+['Insect','Terrestrial arthropod','Holometabolous']",
+    "path": "HOLO"
+  },
+  "Caddisfly": {
+    "tags": "ART+['Insect','Terrestrial arthropod','Holometabolous']",
+    "path": "HOLO + '/Trichoptera'"
+  },
+  "Snakefly": {
+    "tags": "ART+['Insect','Terrestrial arthropod','Holometabolous']",
+    "path": "HOLO + '/Raphidioptera'"
+  },
+  "Parasitoid wasp": {
+    "tags": "ART+['Insect','Terrestrial arthropod','Holometabolous']",
+    "path": "HOLO + '/Hymenoptera'"
+  }
+}

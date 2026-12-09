@@ -1,0 +1,30 @@
+{
+ "Bristletail": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "INSECTA + '/Archaeognatha'"
+ },
+ "Silverfish": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "INSECTA + '/Zygentoma'"
+ },
+ "Stonefly": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Plecoptera'"
+ },
+ "Aphid": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Paraneoptera/Hemiptera/Sternorrhyncha'"
+ },
+ "Cricket": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Orthoptera/Ensifera'"
+ },
+ "Damselfly": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "INSECTA + '/Pterygota/Odonatoptera/Odonata/Zygoptera'"
+ },
+ "Louse": {
+  "tags": "ART+['Insect','Terrestrial arthropod']",
+  "path": "NEOPTERA + '/Paraneoptera/Psocodea'"
+ }
+}

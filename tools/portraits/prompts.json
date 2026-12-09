@@ -5965,6 +5965,116 @@
    "id": "leiurus_quinquestriatus",
    "name": "Deathstalker",
    "prompt": "Deathstalker (Leiurus quinquestriatus), a scorpion, about 9 cm long, in a bright desert with blue sky, Paleogene. Appearance: A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers."
+  },
+  {
+   "id": "dasyleptus_lucasi",
+   "name": "Dasyleptus",
+   "prompt": "Dasyleptus (Dasyleptus lucasi), a bristletail, about 3 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails."
+  },
+  {
+   "id": "lepisma_saccharinum",
+   "name": "Silverfish",
+   "prompt": "Silverfish (Lepisma saccharinum), a silverfish, about 1.1 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A flat, carrot-shaped wingless insect about 1 cm long, covered in silvery scales, with long feelers in front and three bristly tails behind. It hides by day in damp cracks and scuttles off with a fish-like wriggle when disturbed."
+  },
+  {
+   "id": "pteronarcys_californica",
+   "name": "Giant Salmonfly",
+   "prompt": "Giant Salmonfly (Pteronarcys californica), a stonefly, in flight, about 5 cm long, in a clear river or lake with teal water and green plants, Permian. Appearance: A big stonefly of the cold, fast rivers of western North America, its dark body up to 5 cm long with an orange-red collar and smoky wings folded flat over the back."
+  },
+  {
+   "id": "acyrthosiphon_pisum",
+   "name": "Pea Aphid",
+   "prompt": "Pea Aphid (Acyrthosiphon pisum), an aphid, about 4 mm long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A tiny, soft, pale green bug 3-4 mm long with long legs and two little tubes on its rear, which sits on peas and clover sucking their sap."
+  },
+  {
+   "id": "archaboilus_musicus",
+   "name": "Archaboilus",
+   "prompt": "Archaboilus (Archaboilus musicus), a cricket, about 7 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A big katydid-like insect of the Jurassic forests of China, its leafy, brown-spotted wings about 7 cm long."
+  },
+  {
+   "id": "aethiocarenus_burmanicus",
+   "name": "Aethiocarenus",
+   "prompt": "Aethiocarenus (Aethiocarenus burmanicus), an early insect, about 4 mm long, in a lush emerald-green forest, Cretaceous. Appearance: A tiny flat insect 4-5 mm long, found in 99-million-year-old amber from Myanmar, with a head unlike any other insect's: a flat triangle set on a long neck, with the bulging eyes at its two upper corners."
+  },
+  {
+   "id": "yijenplatycnemis_huangi",
+   "name": "Yijenplatycnemis",
+   "prompt": "Yijenplatycnemis (Yijenplatycnemis huangi), a damselfly, in flight, about 4 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs."
+  },
+  {
+   "id": "gryllotalpa_gryllotalpa",
+   "name": "European Mole Cricket",
+   "prompt": "European Mole Cricket (Gryllotalpa gryllotalpa), a cricket, about 4.5 cm long, in open green plains under a crisp blue sky, Cretaceous. Appearance: A velvety brown cricket 4-5 cm long that lives underground, with huge spade-like front legs shaped much like a mole's paws and a tough, armoured shield over its front."
+  },
+  {
+   "id": "platymeris_biguttatus",
+   "name": "Two-spotted Assassin Bug",
+   "prompt": "Two-spotted Assassin Bug (Platymeris biguttatus), a true bug, about 4 cm long, in a sunny savanna under a blue sky, Cretaceous. Appearance: A glossy black African assassin bug about 4 cm long, with two big cream spots on its folded wings and long, spiny legs."
+  },
+  {
+   "id": "macrotermes_bellicosus",
+   "name": "Fungus-farming Termite",
+   "prompt": "Fungus-farming Termite (Macrotermes bellicosus), a termite, about 1.5 cm long, in a sunny savanna under a blue sky, Paleogene. Appearance: An African termite that builds the biggest insect homes on Earth: clay mounds up to 9 m tall, with chimneys that keep the nest cool and fresh."
+  },
+  {
+   "id": "deinacrida_heteracantha",
+   "name": "Wētāpunga",
+   "prompt": "Wētāpunga (Deinacrida heteracantha), a cricket, about 10 cm long, in a lush emerald-green forest, Neogene. Appearance: The giant weta of New Zealand, one of the heaviest insects in the world: up to 10 cm long and once weighed at 71 g, heavier than a sparrow."
+  },
+  {
+   "id": "pediculus_humanus",
+   "name": "Human Louse",
+   "prompt": "Human Louse (Pediculus humanus), a louse, about 3 mm long, in open green plains under a crisp blue sky, Pleistocene-to-present. Appearance: A flat, wingless, greyish insect 2-4 mm long that lives only on people, gripping hairs with claws shaped to fit them and sucking blood several times a day. Head lice live in the hair and glue their eggs, nits, to it;"
+  },
+  {
+   "id": "srokalarva_berthei",
+   "name": "Srokalarva",
+   "prompt": "Srokalarva (Srokalarva berthei), an early holometabolan, about 2 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A small, soft, caterpillar-like grub from the coal-swamp forests of about 311 million years ago, one of the oldest known larvae of an insect that went through a pupal stage."
+  },
+  {
+   "id": "boreus_hyemalis",
+   "name": "Snow Scorpionfly",
+   "prompt": "Snow Scorpionfly (Boreus hyemalis), a scorpionfly, about 4 mm long, in a bright snowy tundra under a blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Permian. Appearance: A tiny, flightless scorpionfly only 3-5 mm long, glossy bronze-black with a long downturned beak and long thin legs."
+  },
+  {
+   "id": "phryganea_grandis",
+   "name": "Great Red Sedge",
+   "prompt": "Great Red Sedge (Phryganea grandis), a caddisfly, in flight, about 2.5 cm long, in a clear river or lake with teal water and green plants, Triassic. Appearance: Europe's largest caddisfly, 2-2.5 cm long with a wingspan of up to 6 cm: a moth-like insect with hairy grey-brown wings folded like a roof over its back and very long antennae."
+  },
+  {
+   "id": "juroraphidia_longicollum",
+   "name": "Juroraphidia",
+   "prompt": "Juroraphidia (Juroraphidia longicollum), a snakefly, in flight, about 1.5 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head."
+  },
+  {
+   "id": "dytiscus_marginalis",
+   "name": "Great Diving Beetle",
+   "prompt": "Great Diving Beetle (Dytiscus marginalis), a beetle, about 3.5 cm long, in a clear river or lake with teal water and green plants, Jurassic. Appearance: A large water beetle 3-3.5 cm long, smooth, flat and oval, glossy dark olive with a yellow rim, that rows through ponds with its hair-fringed hind legs. It carries a bubble of air under its wing cases and surfaces tail-first to renew it."
+  },
+  {
+   "id": "florinemestrius_pulcherrimus",
+   "name": "Florinemestrius",
+   "prompt": "Florinemestrius (Florinemestrius pulcherrimus), a fly, in flight, about 1.5 cm long, in open green plains under a crisp blue sky, Cretaceous. Appearance: A tangle-veined fly from the Early Cretaceous of north-eastern China: a stout, bee-like fly with large eyes, long narrow wings and a long, needle-thin proboscis."
+  },
+  {
+   "id": "euroleon_nostras",
+   "name": "European Antlion",
+   "prompt": "European Antlion (Euroleon nostras), a lacewing, about 1.2 cm long, in a wide grassy steppe under a blue sky, Cretaceous. Appearance: The European antlion's larva, the doodlebug, is a plump, bristly, sand-coloured grub about 1-1.5 cm long with a pair of huge, toothed, sickle-shaped jaws. It digs a cone-shaped pit in dry sand by walking backwards in spirals and waits buried at the bottom;"
+  },
+  {
+   "id": "megarhyssa_macrurus",
+   "name": "Long-tailed Giant Ichneumon",
+   "prompt": "Long-tailed Giant Ichneumon (Megarhyssa macrurus), a parasitoid wasp, in flight, about 4.5 cm long, in a lush emerald-green forest, Cretaceous. Appearance: One of North America's largest wasps: a slender reddish-brown and yellow ichneumon whose female, about 4-5 cm long, trails a hair-thin egg-laying drill about twice her body length."
+  },
+  {
+   "id": "satanas_gigas",
+   "name": "Giant Robber Fly",
+   "prompt": "Giant Robber Fly (Satanas gigas), a fly, in flight, about 5.5 cm long, in a wide grassy steppe under a blue sky, Cretaceous. Appearance: One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands."
+  },
+  {
+   "id": "bombus_terrestris",
+   "name": "Buff-tailed Bumblebee",
+   "prompt": "Buff-tailed Bumblebee (Bombus terrestris), a bee, in flight, about 2 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm."
   }
  ]
 }

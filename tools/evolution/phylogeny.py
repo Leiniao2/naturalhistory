@@ -505,6 +505,18 @@ GROUPS = {
     "Diving bell spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Dictynidae',
     "Camel spider": ARACH + '/Solifugae',
     "Vinegaroon": ARACH + '/Tetrapulmonata/Thelyphonida',
+    # added with batch 4 (insects)
+    "Bristletail": INSECTA + '/Archaeognatha',
+    "Silverfish": INSECTA + '/Zygentoma',
+    "Stonefly": NEOPTERA + '/Plecoptera',
+    "Aphid": NEOPTERA + '/Paraneoptera/Hemiptera/Sternorrhyncha',
+    "Cricket": NEOPTERA + '/Orthoptera/Ensifera',
+    "Damselfly": INSECTA + '/Pterygota/Odonatoptera/Odonata/Zygoptera',
+    "Louse": NEOPTERA + '/Paraneoptera/Psocodea',
+    "Early holometabolan": HOLO,
+    "Caddisfly": HOLO + '/Trichoptera',
+    "Snakefly": HOLO + '/Raphidioptera',
+    "Parasitoid wasp": HOLO + '/Hymenoptera',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

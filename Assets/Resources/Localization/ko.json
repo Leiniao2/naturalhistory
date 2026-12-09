@@ -53,6 +53,18 @@
    "v": "흑곰만 한 비버로 몸길이 약 2m, 몸무게 최대 100kg이며 빙하기 북아메리카의 호수와 늪에 살았다. 앞니가 15cm에 달했지만 나무를 쓰러뜨리거나 댐을 짓지는 않았고 부드러운 수생 식물을 먹었던 것으로 보인다. 약 1만 년 전 기후가 건조해지면서 멸종했다."
   },
   {
+   "k": "A big katydid-like insect of the Jurassic forests of China, its leafy, brown-spotted wings about 7 cm long. The male sang by rubbing a file on one forewing against a scraper on the other, and the file is so well preserved that scientists rebuilt its song: a pure, low musical note of about 6.4 kHz, 165 million years old. Low tones carry far through the night forest, so it probably sang in the dark to call females while dodging dinosaurs and early mammals that hunted by ear.",
+   "v": "중국 쥐라기 숲에 살던 여치 비슷한 큰 곤충으로, 갈색 반점이 있는 잎 같은 날개는 길이가 약 7cm였다. 수컷은 한쪽 앞날개의 줄판을 다른 쪽 마찰판에 비벼 울었는데, 줄판이 아주 잘 보존되어 과학자들이 그 노래를 되살려 냈다. 약 6.4kHz의 맑고 낮은 음으로, 1억 6500만 년 전의 소리다. 낮은 소리는 밤의 숲에서 멀리 퍼지므로, 아마 어둠 속에서 울어 암컷을 부르면서 소리로 사냥하는 공룡과 초기 포유류를 피했을 것이다."
+  },
+  {
+   "k": "A big stonefly of the cold, fast rivers of western North America, its dark body up to 5 cm long with an orange-red collar and smoky wings folded flat over the back. The nymphs spend three or four years under stones shredding fallen leaves and need clean, oxygen-rich water. In early summer they crawl out onto the banks in their millions, and the clumsy fliers that hatch are a feast for trout and birds. Stoneflies have lived in streams since the Permian.",
+   "v": "북아메리카 서부의 차갑고 빠른 강에 사는 큰 강도래로, 어두운 몸은 최대 5cm이고 앞가슴에 주황빛 붉은 띠가 있으며 거무스름한 날개를 등 위에 납작하게 접는다. 애벌레는 3~4년 동안 돌 밑에서 낙엽을 잘게 찢어 먹으며, 깨끗하고 산소가 풍부한 물이 필요하다. 초여름이면 수백만 마리가 강둑으로 기어 나오고, 날개돋이한 서툰 비행꾼들은 송어와 새들의 잔칫상이 된다. 강도래는 페름기부터 개울에서 살아왔다."
+  },
+  {
+   "k": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene.",
+   "v": "크고 둥글며 털이 복슬복슬한 뒤영벌로, 검은 몸에 짙은 노란 띠 두 줄과 담황백색 꽁무니를 가졌다. 일벌은 몸길이 1.5~2cm, 여왕벌은 최대 2.7cm다. 비행 근육을 떨어 체온을 기온보다 훨씬 높게 올릴 수 있어서, 다른 벌들이 집에 머무는 추운 아침과 이른 봄에도 먹이를 찾아 나선다. 수백 마리로 이루어진 군체가 버려진 쥐구멍에 둥지를 틀며, 윙윙 진동으로 꽃에서 꽃가루를 털어 낼 수 있어 세계 곳곳에서 온실 토마토의 수분에 쓰인다. 뒤영벌은 에오세 말에 처음 나타났다."
+  },
+  {
    "k": "A big, smooth trilobite up to about 20 cm long from mid-Silurian seas of North America and England. Its triangular head ended in a blunt, upturned snout, which gives it its name, 'dolphin head'. Its eyes were small and its shell was broad and smooth, with a pointed tail shield. It ploughed through soft mud, feeding on buried scraps.",
    "v": "몸길이가 최대 약 20cm에 이르는 크고 매끈한 삼엽충으로, 북아메리카와 잉글랜드의 중기 실루리아기 바다에서 살았다. 삼각형 머리 끝에는 뭉툭하게 위로 들린 주둥이가 있었는데, 이 때문에 ‘돌고래 머리’라는 이름이 붙었다. 눈은 작았고 껍데기는 넓고 매끈했으며, 꼬리 방패는 뾰족했다. 부드러운 진흙 속을 헤치고 다니며 묻혀 있는 찌꺼기를 먹었다."
   },
@@ -229,8 +241,16 @@
    "v": "약 1억 5000만 년 전 독일 남부 후기 쥐라기 석호에 살았던, 길이 약 10~15센티미터의 납작하고 넓은 바닷가재로, 오늘날 심해에 사는 눈먼 바닷가재의 친척이다. 넓고 거의 직사각형인 갑각의 가장자리는 톱니 모양이었고, 걷는다리 끝은 모두 집게였으며 첫째 다리는 길고 가늘었다. 부드러운 석호 바닥을 기어 다니며 사체와 작은 동물을 먹었고, 몸까지 이어진 발자국이 함께 발견되기도 한다."
   },
   {
+   "k": "A flat, carrot-shaped wingless insect about 1 cm long, covered in silvery scales, with long feelers in front and three bristly tails behind. It hides by day in damp cracks and scuttles off with a fish-like wriggle when disturbed. It eats starch, mould, paper and dead plant matter, can go a year without food and lives up to eight years, moulting all its life. Silverfish belong to a wingless lineage that is older than the first flying insects.",
+   "v": "몸길이 약 1cm의 납작한 당근 모양 날개 없는 곤충으로, 온몸이 은빛 비늘로 덮여 있고 앞에는 긴 더듬이, 뒤에는 털이 난 꼬리 세 가닥이 있다. 낮에는 습한 틈에 숨어 있다가 방해를 받으면 물고기처럼 몸을 꿈틀거리며 재빨리 달아난다. 녹말, 곰팡이, 종이, 죽은 식물을 먹으며 1년 동안 굶어도 살 수 있고, 8년까지 살며 평생 허물을 벗는다. 좀은 최초의 날아다니는 곤충보다도 오래된 날개 없는 계통에 속한다."
+  },
+  {
    "k": "A flat, oval, slug-like animal up to about 12 cm long from the Burgess Shale of Canada, with no shell or armour at all. Under its head it had a toothed feeding ribbon like the radula of snails, which it used to scrape microbial mats off the seabed, so it is seen as a very early relative of the molluscs. Soft and unprotected, it relies on its size and numbers.",
    "v": "캐나다 버제스 셰일에서 나온 몸길이 최대 약 12cm의 납작하고 타원형인 민달팽이 같은 동물로, 껍데기나 갑옷이 전혀 없다. 머리 아래에 달팽이의 치설 같은 이빨 달린 섭식띠가 있어 해저의 미생물 매트를 긁어 먹었으며, 그래서 연체동물의 아주 초기 친척으로 여겨진다. 부드럽고 무방비하여 몸집과 수에 의지한다."
+  },
+  {
+   "k": "A flat, wingless, greyish insect 2-4 mm long that lives only on people, gripping hairs with claws shaped to fit them and sucking blood several times a day. Head lice live in the hair and glue their eggs, nits, to it; body lice hide in clothing and spread typhus and trench fever. Body lice split off from head lice when humans began wearing clothes, so their genes help date the first clothing to over 80,000 years ago. Lice of birds and mammals probably date back to the age of the dinosaurs.",
+   "v": "몸길이 2~4mm의 납작하고 날개 없는 회색빛 곤충으로, 오직 사람에게만 살며 털에 딱 맞는 발톱으로 털을 붙잡고 하루에 여러 번 피를 빤다. 머릿니는 머리카락 속에 살며 알(서캐)을 머리카락에 붙이고, 몸니는 옷 속에 숨어 발진티푸스와 참호열을 옮긴다. 사람이 옷을 입기 시작하면서 몸니가 머릿니에서 갈라져 나왔기 때문에, 그 유전자는 최초의 옷이 8만 년도 더 전에 생겼다는 것을 알려 준다. 새와 포유류의 이는 아마 공룡 시대까지 거슬러 올라갈 것이다."
   },
   {
    "k": "A flat-headed, crocodile-like fish about 1.5 metres long from the estuaries of Late Devonian Quebec, about 380 million years ago. Its eyes sat on top of its head and it had lost the fins on its back, so it could lurk in the shallows like a crocodile. Its pectoral fin held rows of small finger bones: the oldest known digits, still wrapped in a fish's fin.",
@@ -343,6 +363,10 @@
   {
    "k": "A giant, long-legged pig from the Middle Miocene of Eurasia, as large as a small horse and weighing perhaps 500 kilograms. It had big tusks, and males carried a single horn on the forehead, probably used in head-butting contests. It rooted and browsed in forests and wet woodlands.",
    "v": "중기 마이오세 유라시아에 살던 다리가 긴 거대한 멧돼지로, 작은 말만 했고 몸무게가 500킬로그램쯤 되었을 것이다. 큰 엄니가 있었고, 수컷은 이마에 뿔이 하나 있어 머리 박치기 싸움에 썼을 것이다. 숲과 습한 삼림에서 땅을 파헤치고 잎을 뜯어 먹었다."
+  },
+  {
+   "k": "A glossy black African assassin bug about 4 cm long, with two big cream spots on its folded wings and long, spiny legs. It grabs beetles, cockroaches and millipedes and stabs them with its stout curved beak, injecting saliva that paralyses the prey in seconds and turns its insides to soup. Threatened, it can spit this venom up to 30 cm into an attacker's eyes, and its bite is very painful to people. Assassin bugs were already hunting in the Cretaceous.",
+   "v": "몸길이 약 4cm의 윤기 나는 검은 아프리카 침노린재로, 접힌 날개에 커다란 크림색 점이 두 개 있고 다리는 길고 가시가 있다. 딱정벌레, 바퀴벌레, 노래기를 붙잡아 굵고 굽은 주둥이로 찌르고 침을 주입하는데, 이 침은 몇 초 만에 먹이를 마비시키고 몸속을 죽처럼 녹인다. 위협을 받으면 이 독을 30cm까지 공격자의 눈에 뱉을 수 있으며, 사람이 물리면 매우 아프다. 침노린재는 백악기에 이미 사냥을 하고 있었다."
   },
   {
    "k": "A glossy black cobweb spider of the south-eastern United States: the female is about 1.3 cm long, with a red hourglass under her round abdomen, while the much smaller male seldom bites. She hangs upside down in a tangle of very strong silk close to the ground, under logs and stones and in woodpiles, and traps beetles, cockroaches, crickets and other crawling insects. Her venom is a nerve toxin that is very strong for so small an animal, causing painful muscle cramps but rarely killing a person.",
@@ -491,6 +515,10 @@
   {
    "k": "A large therocephalian about 2 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time. Its name means wolf crocodile: it had a long, wolf-like body and a long snout with two pairs of long canine teeth side by side, a new tooth growing in beside the old one. It hunted the big plant eaters of its world.",
    "v": "약 2억 6200만 년 전 페름기 중기 남아프리카에 살았던 몸길이 약 2미터의 대형 테로케팔리아류로, 당대 최상위 포식자 가운데 하나였다. 이름은 '늑대 악어'라는 뜻이다. 늑대 같은 긴 몸과 긴 주둥이를 가졌고, 긴 송곳니 두 쌍이 나란히 나 있었는데 옛 이빨 옆에서 새 이빨이 자라 나온 것이다. 그 세계의 대형 초식 동물을 사냥했다."
+  },
+  {
+   "k": "A large water beetle 3-3.5 cm long, smooth, flat and oval, glossy dark olive with a yellow rim, that rows through ponds with its hair-fringed hind legs. It carries a bubble of air under its wing cases and surfaces tail-first to renew it. Both the adult and its sickle-jawed larva are fierce hunters of insects, tadpoles, newts and even small fish, and adults fly at night to find new ponds. Diving beetles go back to the Jurassic.",
+   "v": "몸길이 3~3.5cm의 커다란 수생 딱정벌레로, 매끈하고 납작한 타원형 몸은 광택 있는 짙은 올리브색에 노란 테두리가 있으며, 털이 술처럼 달린 뒷다리로 연못을 노 젓듯 헤엄친다. 딱지날개 밑에 공기 방울을 품고 다니다가 꽁무니부터 수면으로 올라와 공기를 갈아 넣는다. 성충과 낫 모양 큰턱을 가진 유충 모두 사나운 사냥꾼으로 곤충, 올챙이, 영원, 심지어 작은 물고기까지 잡아먹고, 성충은 밤에 날아 새 연못을 찾는다. 물방개류는 쥐라기까지 거슬러 올라간다."
   },
   {
    "k": "A large white owl of the Arctic tundra, about 65 cm long with a 1.5 m wingspan, which spread across Ice Age Europe with the cold. It hunts by day in the endless Arctic summer, mainly lemmings, and a pair may eat over a thousand in a season. Its plumage is white with dark bars, and its feet are thickly feathered against the cold.",
@@ -777,12 +805,20 @@
    "v": "브리티시컬럼비아주의 중기 캄브리아기 지층에서 발견된 몸길이 몇 cm의 가느다란 다모류 벌레이다. 수십 개의 체절이 있었고, 각 체절에는 부채꼴 강모가 달린 두 갈래 다리가 한 쌍씩 있었다. 머리에는 가운데 더듬이 하나와 긴 촉수 한 쌍이 있었고, 특이하게도 머리 자체에도 강모가 있었다. 이는 환형동물의 머리 부속지가 몸통에 있는 것과 같은 측각에서 시작되었음을 시사하며, 가장 잘 알려진 초기 환형동물 가운데 하나이다."
   },
   {
+   "k": "A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs. The males' shins were swollen into big, striped flag-like pods, the hind ones with a dark eye-spot, which they probably waved in a courtship dance in front of females, or flashed to startle attackers. Like living damselflies it hunted small insects over forest streams, plucking them from the air or off leaves.",
+   "v": "약 9900만 년 전 미얀마 호박에서 나온 가느다란 실잠자리로, 오늘날 방울실잠자리의 친척이다. 수컷의 종아리마디는 줄무늬가 있는 커다란 깃발 모양 주머니로 부풀어 있었고, 뒷다리의 것에는 검은 눈알무늬가 있었다. 아마 암컷 앞에서 이것을 흔들며 구애 춤을 추었거나 공격자를 놀라게 하는 데 썼을 것이다. 현생 실잠자리처럼 숲속 개울 위에서 작은 곤충을 공중이나 잎 위에서 낚아채 사냥했다."
+  },
+  {
    "k": "A slender sea scorpion about 15 cm long, known from exceptionally preserved fossils in South Africa that even show its muscles and gills. It had short, spiny front legs to grab prey, long walking legs and a pair of big swimming paddles ending in a claw. A quick hunter, it lived in cold seas at the end of the Ordovician.",
    "v": "몸길이 약 15센티미터의 가느다란 바다전갈로, 근육과 아가미까지 남아 있는 남아프리카의 보존 상태가 매우 뛰어난 화석으로 알려져 있다. 먹이를 붙잡는 짧고 가시 돋친 앞다리, 긴 걷는 다리, 그리고 끝에 발톱이 달린 커다란 헤엄용 노 한 쌍을 지녔다. 재빠른 사냥꾼으로, 오르도비스기 말의 차가운 바다에 살았다."
   },
   {
    "k": "A slender spiny shark about 30 centimetres long from the Middle Devonian lakes of Scotland, about 390 million years ago. A sharp spine stood in front of each fin and its body was covered in tiny scales. It had no teeth and swam with its large mouth open, gulping small swimming prey, often in big shoals.",
    "v": "약 3억 9천만 년 전 데본기 중기 스코틀랜드의 호수에 살았던 몸길이 약 30센티미터의 날씬한 극어류이다. 모든 지느러미 앞에 날카로운 가시가 서 있었고 몸은 작은 비늘로 덮여 있었다. 이빨이 없어 큰 입을 벌린 채 헤엄치며 작은 먹이를 삼켰고, 흔히 큰 무리를 지었다."
+  },
+  {
+   "k": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. Its lineage survived the great Permian extinction into the Triassic.",
+   "v": "석탄기 숲에 살던 가늘고 날개 없는 곤충으로, 몸길이는 최대 3cm이며 긴 꼬리털이 하나뿐이고 양옆 꼬리털은 없었다. 돌좀처럼 등이 둥글게 솟고 입 옆에 긴 수염이 있었지만, 배의 마디마다 아래쪽에 다리 같은 작은 돌기가 아직 남아 있었다. 다리가 많던 조상의 흔적이다. 아마 속새와 양치식물 사이를 기어오르며 포자와 식물 부스러기를 갉아 먹었을 것이다. 이 계통은 페름기 대멸종을 견뎌내고 트라이아스기까지 이어졌다."
   },
   {
    "k": "A slender worm several centimetres long, a cousin of the priapulid worms, whose body was divided into many fine rings studded with tiny plates. At its front was a proboscis ringed with small hooks that it could shoot out to grip the mud as it burrowed. It lived in and on the soft sea floor.",
@@ -1033,12 +1069,20 @@
    "v": "길이 약 2센티미터의 매끈한 타원형 작은 조개로, 부드러운 해저에 반쯤 묻혀 살며 진흙 속 유기물을 먹었다. 껍데기 안쪽에 서로 떨어진 근육 자국이 여덟 쌍 있는 것으로 유명한데, 이는 더 단순한 단판류 연체동물과 비슷하여 이매패류가 어떻게 진화했는지 알려 주는 단서가 된다."
   },
   {
+   "k": "A small, soft, caterpillar-like grub from the coal-swamp forests of about 311 million years ago, one of the oldest known larvae of an insect that went through a pupal stage. It had a small head with chewing mouthparts suited to eating plants, three pairs of short legs behind the head and stubby leg-like bumps along its abdomen. It shows that the split between grub-like young and winged adults, the recipe later used by beetles, flies, wasps and butterflies, had already begun.",
+   "v": "약 3억 1100만 년 전 석탄기 늪지 숲에 살던 작고 부드러운 애벌레 모양의 유충으로, 번데기 시기를 거치는 곤충의 유충 가운데 가장 오래된 것 중 하나다. 작은 머리에는 식물을 씹어 먹기에 알맞은 입틀이 있었고, 머리 뒤에 짧은 다리 세 쌍, 배에는 뭉툭한 다리 모양 돌기가 늘어서 있었다. 훗날 딱정벌레, 파리, 벌, 나비가 크게 성공한 방식인 '애벌레 같은 유충과 날개 달린 성충'의 분업이 이미 시작되었음을 보여 준다."
+  },
+  {
    "k": "A small, strongly swollen clam about 3 cm across from the Silurian of Europe and North Africa. Its rounded shell had prominent beaks and strong radiating ribs cut by growth lines into rows of beads. It was common in dark, muddy seas, where it may have hung on floating seaweed or other objects by threads and filtered food from the water.",
    "v": "유럽과 북아프리카의 실루리아기에서 발견된 너비 약 3cm의 작고 매우 불룩한 조개이다. 둥근 껍데기에는 두드러진 각정과 굵은 방사륵이 있었고, 성장선이 방사륵을 끊어 구슬이 늘어선 모양을 만들었다. 어둡고 진흙이 많은 바다에서 흔했으며, 족사로 떠다니는 해조류나 다른 물체에 매달려 물속의 먹이를 걸러 먹었을 것이다."
   },
   {
    "k": "A smooth, rounded trilobite about 8 cm long from the Silurian reefs of England. Its head and tail shields were so smooth and swollen that they look almost featureless, with large crescent-shaped eyes set far back. It sheltered in hollows of the reef and could roll up into a tight ball when threatened.",
    "v": "잉글랜드의 실루리아기 암초에서 발견된 몸길이 약 8cm의 매끈하고 둥근 삼엽충이다. 머리와 꼬리 방패가 매우 매끈하고 부풀어 있어 거의 아무 특징도 없어 보이며, 커다란 초승달 모양의 눈이 뒤쪽에 자리 잡고 있었다. 암초의 움푹한 곳에 숨어 지냈고, 위협을 받으면 몸을 단단한 공 모양으로 말 수 있었다."
+  },
+  {
+   "k": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree.",
+   "v": "약 1억 6500만 년 전 쥐라기 중기 중국 북부 숲에 살던 약대벌레로, '긴 목'에서 이름을 땄다. 가슴의 첫째 마디가 가느다란 자루처럼 늘어나 그 끝에 납작한 머리가 달려 있었다. 그물 모양 시맥이 있는 투명한 날개 네 장을 가졌고, 현생 약대벌레처럼 나무껍질 위에서 진딧물 같은 작고 연한 곤충을 뱀처럼 머리를 내뻗어 사냥했을 것이다. 독자적인 과에 속하며, 약대벌레 계통수의 두 큰 가지를 잇는 존재다."
   },
   {
    "k": "A soft, onion-shaped animal up to about 8 cm tall from South Australia, about 555 million years old. Its broad base was divided into rounded lobes and narrowed into a slim neck with an opening at the top. It is often compared with sea anemones, sitting half buried in the sand and catching small prey drifting by.",
@@ -1121,6 +1165,10 @@
    "v": "잉글랜드와 뉴펀들랜드에서 발견된, 높이 약 50cm에 이르는 길고 좁은 엽상체로, 약 5억 6000만 년 전에 살았다. 긴 맨 줄기가 창 모양의 잎을 해저 위로 들어 올렸고, 묻힌 넓은 원반이 이를 고정했으며, 단순한 가지들이 중심선에서 곧게 뻗었다. 그 높이 덕분에 주변의 낮은 엽상체 위쪽 물에 닿을 수 있었다."
   },
   {
+   "k": "A tangle-veined fly from the Early Cretaceous of north-eastern China: a stout, bee-like fly with large eyes, long narrow wings and a long, needle-thin proboscis. It probably hovered in front of plants and sipped nectar or sugary droplets from deep within them, carrying pollen from plant to plant as it went. Long-tongued flies like it were among the first insect pollinators, at work before and alongside the first flowering plants.",
+   "v": "중국 동북부 백악기 전기에 살던 그물날개파리로, 벌처럼 통통한 몸에 큰 눈, 길고 좁은 날개, 그리고 바늘처럼 가늘고 긴 주둥이를 가졌다. 식물 앞에서 정지 비행하며 깊숙한 곳의 꿀이나 달콤한 액체 방울을 빨아 먹고, 그러면서 꽃가루를 이 식물에서 저 식물로 옮겼을 것이다. 이런 긴 주둥이 파리들은 최초의 꽃식물이 나타나기 전부터, 그리고 그와 나란히 활동한 최초의 꽃가루 매개 곤충 가운데 하나였다."
+  },
+  {
    "k": "A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
    "v": "길이 약 1미터의 분추류 양서류로, 약 3억 1500만 년 전 캐나다 노바스코샤의 석탄 숲 암석에서 발견되었으며, 골격은 거대한 석송류 나무의 속이 빈 그루터기 안에서 나왔다. 큰 눈이 있는 넓고 납작한 머리, 아마 고막을 지탱했을 두개골 뒤쪽의 홈, 다부진 몸과 튼튼한 다리를 가졌다. 숲 바닥에서 곤충, 노래기, 더 작은 동물을 사냥했다."
   },
@@ -1169,6 +1217,10 @@
    "v": "남오스트레일리아에서 발견된 지름 약 1cm의 작은 돔 모양 원반으로, 약 5억 5500만 년 전에 살았다. 가운데에 움푹 들어간 다섯 갈래 별이 있고 테두리를 짧은 융기가 둘렀다. 이 오방사 대칭 때문에 일부 과학자는 이것이 불가사리와 성게가 속한 극피동물의 가장 이른 예 중 하나라고 본다. 이름은 아드냐마타나족 이야기에 나오는 거대한 뱀에서 따왔다."
   },
   {
+   "k": "A tiny flat insect 4-5 mm long, found in 99-million-year-old amber from Myanmar, with a head unlike any other insect's: a flat triangle set on a long neck, with the bulging eyes at its two upper corners. By turning its head it could probably see almost all the way behind it. It had long thin legs and lived on tree bark, perhaps hunting mites, worms and fungi in the crevices. Its strange looks led to a new order being named for it, though some experts think it is the young of a cockroach-like insect.",
+   "v": "미얀마의 9900만 년 전 호박에서 발견된 몸길이 4~5mm의 납작한 작은 곤충으로, 머리가 다른 어떤 곤충과도 다르다. 긴 목 위에 납작한 삼각형이 얹혀 있고, 위쪽 두 모서리에 툭 튀어나온 눈이 있다. 머리를 돌리면 거의 바로 뒤까지 볼 수 있었을 것이다. 다리가 가늘고 길었으며 나무껍질 위에서 살면서 틈새의 진드기와 작은 벌레를 사냥하거나 균류를 먹었을지도 모른다. 기묘한 생김새 때문에 새로운 목이 만들어졌지만, 일부 전문가는 바퀴벌레 비슷한 곤충의 애벌레라고 본다."
+  },
+  {
    "k": "A tiny nematode whose adults, only a few millimetres long, live briefly in the gut of a meat-eating mammal; the newborn larvae travel through the blood into muscle and coil up inside a muscle cell, which they rebuild into a lemon-shaped capsule that can keep them alive for years. The cycle continues when another animal eats the meat, so it passes between pigs, rats, bears, foxes and people. In humans it causes trichinosis, long spread by undercooked pork.",
    "v": "작은 선충으로, 몸길이 몇 밀리미터의 성충은 육식 포유류의 장에서 잠시 산다. 갓 태어난 유충은 혈액을 타고 근육으로 들어가 근육세포 하나 안에 똬리를 틀고, 그 세포를 레몬 모양의 주머니로 바꾸어 여러 해 동안 살아남는다. 다른 동물이 그 고기를 먹으면 생활사가 이어지므로 돼지, 쥐, 곰, 여우, 사람 사이를 옮겨 다닌다. 사람에게는 선모충증을 일으키며, 오랫동안 덜 익힌 돼지고기를 통해 퍼졌다."
   },
@@ -1205,6 +1257,14 @@
    "v": "몸길이 1cm도 안 되는 눈 없는 콩 모양의 작은 절지동물로, 거의 같은 크기의 머리 방패와 꼬리 방패가 단 두 개의 몸마디로 이어져 있다. 캄브리아기 후기 스칸디나비아 바다에 떼 지어 살았고, 다리와 유생까지 정밀하게 보존된 화석도 있다. 조개처럼 몸을 닫아 자신을 지킬 수 있지만 너무 작아서 반격하지 못한다."
   },
   {
+   "k": "A tiny, flightless scorpionfly only 3-5 mm long, glossy bronze-black with a long downturned beak and long thin legs. It is active in the depths of winter, walking and hopping over the snow of mossy woods and heaths to find a mate, and both larvae and adults feed on moss. The male's wings are reduced to curved bristles, which he uses to hold the female on his back while mating. Scorpionflies are among the oldest insects with a pupal stage, going back to the Permian.",
+   "v": "몸길이가 3~5mm에 불과한 날지 못하는 작은 밑들이로, 광택 있는 청동빛 검은 몸에 아래로 굽은 긴 주둥이와 가늘고 긴 다리를 가졌다. 한겨울에 가장 활발하여 이끼 낀 숲과 히스 황야의 눈 위를 걷고 뛰며 짝을 찾고, 유충과 성충 모두 이끼를 먹는다. 수컷의 날개는 굽은 강모처럼 퇴화했는데, 짝짓기 때 암컷을 등 위에 붙잡아 두는 데 쓴다. 밑들이류는 페름기까지 거슬러 올라가는 가장 오래된 완전변태 곤충 가운데 하나다."
+  },
+  {
+   "k": "A tiny, soft, pale green bug 3-4 mm long with long legs and two little tubes on its rear, which sits on peas and clover sucking their sap. In summer the colony is all females that give birth to live young without mating, already pregnant with the next generation, so a single aphid can leave billions of descendants in one season. When plants get crowded or predators come, winged daughters are born that fly off to new plants. Aphids have sucked plant sap since the Triassic.",
+   "v": "몸길이 3~4mm의 작고 연한 연녹색 벌레로, 다리가 길고 꽁무니에 작은 관 두 개가 있으며 완두와 클로버에 붙어 즙을 빨아 먹는다. 여름의 무리는 모두 암컷으로, 짝짓기 없이 새끼를 낳는데 그 새끼는 이미 다음 세대를 배고 있다. 그래서 진딧물 한 마리가 한 계절 동안 수십억 마리의 자손을 남길 수 있다. 식물이 붐비거나 천적이 나타나면 날개 달린 딸들이 태어나 새 식물로 날아간다. 진딧물은 트라이아스기부터 식물의 즙을 빨아 왔다."
+  },
+  {
    "k": "A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known. It had long antennae, six legs, a segmented abdomen and the jaws of a chewing, generalist feeder, and looks like a young nymph. It lived on land among the first forests, long before any insect is known to have flown.",
    "v": "몸길이 약 8밀리미터의 작은 날개 없는 곤충으로, 벨기에 스트루드의 약 3억 7천만 년 전 후기 데본기 지층에서 발견되었으며 알려진 가장 오래된 완전한 곤충 중 하나이다. 긴 더듬이, 여섯 개의 다리, 마디진 배, 무엇이든 씹어 먹는 잡식성의 턱을 가졌고 어린 약충처럼 생겼다. 최초의 숲 사이 육지에서 살았으며, 날 수 있는 곤충이 알려지기 훨씬 전이었다."
   },
@@ -1227,6 +1287,10 @@
   {
    "k": "A velvet worm about 5 centimetres long from the Mazon Creek fossil beds of Illinois, about 309 million years old, one of very few fossils of these soft-bodied animals. It looked like a caterpillar, with a soft, ringed body, a pair of antennae and many pairs of stubby legs. It belongs to the line that leads to today's velvet worms, which hunt small animals on damp forest floors by spraying them with sticky slime.",
    "v": "약 3억 900만 년 전 일리노이주 메이즌크리크 화석층에서 발견된 길이 약 5센티미터의 발톱벌레로, 이런 몸이 부드러운 동물의 화석으로는 매우 드문 것 중 하나다. 애벌레처럼 생겼으며, 부드러운 고리 모양 마디로 된 몸, 더듬이 한 쌍, 뭉툭한 다리 여러 쌍이 있었다. 축축한 숲 바닥에서 끈적한 점액을 뿜어 작은 동물을 사냥하는 오늘날 발톱벌레로 이어지는 계통에 속한다."
+  },
+  {
+   "k": "A velvety brown cricket 4-5 cm long that lives underground, with huge spade-like front legs shaped much like a mole's paws and a tough, armoured shield over its front. It digs tunnels through damp soil, eating roots, grubs and worms, and the female guards her eggs in a nest chamber. The male sings from a burrow flared like a double horn that amplifies his churring song so it carries hundreds of metres. It can also swim and, on warm nights, fly. Mole crickets were already digging in the Cretaceous.",
+   "v": "땅속에 사는 몸길이 4~5cm의 벨벳 같은 갈색 귀뚜라미류로, 두더지의 앞발을 꼭 닮은 거대한 삽 모양 앞다리와 몸 앞쪽을 덮은 단단한 갑옷 같은 등판이 있다. 축축한 흙에 굴을 파고 뿌리, 애벌레, 지렁이를 먹으며, 암컷은 둥지 방에서 알을 지킨다. 수컷은 두 개의 나팔처럼 벌어진 굴 안에서 우는데, 굴이 소리를 키워 수백 m 밖까지 전한다. 헤엄도 칠 수 있고 따뜻한 밤에는 날기도 한다. 땅강아지는 백악기에 이미 땅을 파고 있었다."
   },
   {
    "k": "A vetulicolian about 10 cm long from the Burgess Shale of Canada, one of the few found outside China. Its body was in two parts, a bulbous front section and a segmented rear section, joined by a narrow waist that was often twisted. It probably fed on particles from the water or the mud, and it is soft-bodied and harmless.",
@@ -1293,6 +1357,18 @@
    "v": "왕잠자리과"
   },
   {
+   "k": "Aethiocarenidae",
+   "v": "아에티오카레누스과"
+  },
+  {
+   "k": "Aethiocarenodea",
+   "v": "아에티오카레누스목"
+  },
+  {
+   "k": "Aethiocarenus",
+   "v": "아에티오카레누스"
+  },
+  {
    "k": "African Eye Worm",
    "v": "로아사상충"
   },
@@ -1351,6 +1427,10 @@
   {
    "k": "Ampullariidae",
    "v": "사과우렁이과"
+  },
+  {
+   "k": "An African termite that builds the biggest insect homes on Earth: clay mounds up to 9 m tall, with chimneys that keep the nest cool and fresh. Inside, the workers grow a fungus on combs of chewed plant matter and eat the fungus, while big-jawed soldiers 1.5 cm long guard the galleries and a queen as long as a finger lays some 20,000 eggs a day. A colony of millions can live for decades. Termites began farming fungus in the African forests about 30 million years ago.",
+   "v": "지구에서 가장 큰 곤충의 집을 짓는 아프리카 흰개미로, 높이 최대 9m의 흙더미에는 둥지를 시원하고 공기가 신선하게 유지하는 굴뚝이 있다. 안에서는 일개미들이 씹은 식물로 만든 균밭에서 버섯을 길러 먹고, 큰 턱을 가진 1.5cm 길이의 병정개미가 통로를 지키며, 손가락만 한 여왕은 하루에 약 2만 개의 알을 낳는다. 수백만 마리의 군체는 수십 년 동안 이어질 수 있다. 흰개미는 약 3000만 년 전 아프리카의 숲에서 버섯 농사를 시작했다."
   },
   {
    "k": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long. It had a smooth, semicircular head shield with long side spines, eleven body segments with spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps.",
@@ -1461,12 +1541,24 @@
    "v": "안페스타"
   },
   {
+   "k": "Anostostomatidae",
+   "v": "아노스토스토마과"
+  },
+  {
    "k": "Antarctic Krill",
    "v": "남극크릴"
   },
   {
    "k": "Anthracosiidae",
    "v": "안트라코시아과"
+  },
+  {
+   "k": "Aphid",
+   "v": "진딧물"
+  },
+  {
+   "k": "Aphididae",
+   "v": "진딧물과"
   },
   {
    "k": "Aphroditidae",
@@ -1501,8 +1593,16 @@
    "v": "새실젖거미하목"
   },
   {
+   "k": "Archaboilus",
+   "v": "아르카보일루스"
+  },
+  {
    "k": "Archaeocidaris",
    "v": "아르카이오키다리스"
+  },
+  {
+   "k": "Archaeognatha",
+   "v": "돌좀목"
   },
   {
    "k": "Archaeolepis",
@@ -1555,6 +1655,10 @@
   {
    "k": "Ascarididae",
    "v": "회충과"
+  },
+  {
+   "k": "Asilidae",
+   "v": "파리매과"
   },
   {
    "k": "Askeptosaurus",
@@ -1729,6 +1833,10 @@
    "v": "리네우스 롱기시무스"
   },
   {
+   "k": "Boreidae",
+   "v": "눈밑들이과"
+  },
+  {
    "k": "Bornean Orangutan",
    "v": "보르네오오랑우탄"
   },
@@ -1749,8 +1857,16 @@
    "v": "브라드가티아"
   },
   {
+   "k": "Bristletail",
+   "v": "돌좀"
+  },
+  {
    "k": "Brontoscorpio",
    "v": "브론토스코르피오"
+  },
+  {
+   "k": "Buff-tailed Bumblebee",
+   "v": "서양뒤영벌"
   },
   {
    "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
@@ -1771,6 +1887,10 @@
   {
    "k": "C. elegans",
    "v": "예쁜꼬마선충"
+  },
+  {
+   "k": "Caddisfly",
+   "v": "날도래"
   },
   {
    "k": "Caelifera",
@@ -2037,6 +2157,10 @@
    "v": "게"
   },
   {
+   "k": "Cricket",
+   "v": "귀뚜라미"
+  },
+  {
    "k": "Cricket Horsehair Worm",
    "v": "귀뚜라미 연가시"
   },
@@ -2069,12 +2193,24 @@
    "v": "닥틸리오케라스"
   },
   {
+   "k": "Damselfly",
+   "v": "실잠자리"
+  },
+  {
    "k": "Daonella",
    "v": "다오넬라"
   },
   {
    "k": "Dapedium",
    "v": "다페디움"
+  },
+  {
+   "k": "Dasyleptidae",
+   "v": "다실렙투스과"
+  },
+  {
+   "k": "Dasyleptus",
+   "v": "다실렙투스"
   },
   {
    "k": "Deathstalker",
@@ -2193,8 +2329,16 @@
    "v": "두게시아과"
   },
   {
+   "k": "Dytiscidae",
+   "v": "물방개과"
+  },
+  {
    "k": "Eagle",
    "v": "수리"
+  },
+  {
+   "k": "Early holometabolan",
+   "v": "초기 완전변태 곤충"
   },
   {
    "k": "Early legume herbs",
@@ -2273,6 +2417,10 @@
    "v": "에노플루스목"
   },
   {
+   "k": "Ensifera",
+   "v": "여치아목"
+  },
+  {
    "k": "Eoarthropleura",
    "v": "에오아르트로플레우라"
   },
@@ -2349,12 +2497,24 @@
    "v": "유럽에서 가장 큰 딱정벌레로, 수컷은 밤빛 붉은색의 거대한 사슴뿔 같은 큰턱을 포함해 8cm에 이른다. 경쟁하는 수컷들은 나무줄기 위에서 큰턱으로 씨름하며 상대를 들어 올려 떨어뜨리려 한다. 애벌레는 땅속에서 썩은 나무를 먹으며 3~7년을 보내고, 수명이 짧은 성충은 나무 수액만 핥는다. 사슴벌레는 쥐라기에 이미 존재했다."
   },
   {
+   "k": "Europe's largest caddisfly, 2-2.5 cm long with a wingspan of up to 6 cm: a moth-like insect with hairy grey-brown wings folded like a roof over its back and very long antennae. Its larva lives in still and slow fresh water inside a portable tube that it spins from silk and covers with a neat spiral of cut plant pieces, and eats water plants and small animals. The adults fly at dusk near lakes and barely feed. Caddisflies, close cousins of the moths, have lived in fresh water since the Triassic.",
+   "v": "유럽에서 가장 큰 날도래로, 몸길이 2~2.5cm, 날개를 펴면 최대 6cm에 이른다. 나방처럼 생겼고, 털이 난 회갈색 날개를 지붕처럼 등 위에 접으며 더듬이가 매우 길다. 유충은 고인 물이나 느리게 흐르는 물에 살며, 비단실로 짜고 겉에 잘라 낸 식물 조각을 가지런한 나선으로 붙인 이동식 관 속에서 지내면서 수초와 작은 동물을 먹는다. 성충은 해 질 녘 호숫가를 날며 거의 먹지 않는다. 나방의 가까운 친척인 날도래는 트라이아스기부터 민물에서 살아왔다."
+  },
+  {
    "k": "Europe's largest land snail, with a globe-shaped, creamy-brown shell about 4-5 cm across, living in open woods, hedges and limestone grassland. It feeds on soft plants and spends the winter dug into the soil, its shell sealed with a chalky lid. Prized as escargot since Roman times, it is protected in many countries, and most snails eaten today are farmed.",
    "v": "유럽에서 가장 큰 육지 달팽이로, 크림빛 갈색의 공 모양 껍데기는 너비 약 4~5센티미터이며, 성긴 숲과 산울타리, 석회암 초지에 산다. 부드러운 식물을 먹고, 겨울에는 흙 속으로 파고들어 석회질 뚜껑으로 껍데기 입구를 막고 지낸다. 로마 시대부터 에스카르고로 귀하게 여겨졌고 지금은 많은 나라에서 보호받으며, 오늘날 먹는 달팽이는 대부분 양식이다."
   },
   {
    "k": "Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter. In early summer the adults emerge all at once in vast swarms over the river, the 'blooming of the Tisza', mate, lay their eggs on the water and die within a few hours. Mayflies are among the oldest winged insects still alive.",
    "v": "유럽에서 가장 큰 하루살이로, 황갈색 몸은 3~4cm이고 두 가닥의 꼬리털까지 합치면 약 12cm에 이른다. 애벌레는 강바닥 점토에 판 굴에서 3년을 지내며 썩은 물질을 먹는다. 초여름이면 성충이 강 위로 한꺼번에 날아올라 거대한 무리를 이루는데, 이를 '티서강의 꽃핌'이라 한다. 성충은 짝짓기하고 물 위에 알을 낳은 뒤 몇 시간 만에 죽는다. 하루살이는 지금 살아 있는 가장 오래된 날개 곤충 가운데 하나다."
+  },
+  {
+   "k": "European Antlion",
+   "v": "유럽명주잠자리"
+  },
+  {
+   "k": "European Mole Cricket",
+   "v": "유럽땅강아지"
   },
   {
    "k": "European Stag Beetle",
@@ -2389,6 +2549,10 @@
    "v": "깃털 같은 잎 위로 납작한 흰 꽃차례가 핀다. 초원에서 툰드라까지 자란다."
   },
   {
+   "k": "Florinemestrius",
+   "v": "플로리네메스트리우스"
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "플로리선트 체체파리"
   },
@@ -2411,6 +2575,10 @@
   {
    "k": "Fringed Jumping Spider",
    "v": "포르티아깡충거미"
+  },
+  {
+   "k": "Fungus-farming Termite",
+   "v": "버섯농사흰개미"
   },
   {
    "k": "Furca",
@@ -2465,8 +2633,16 @@
    "v": "거대오리너구리"
   },
   {
+   "k": "Giant Robber Fly",
+   "v": "거대파리매"
+  },
+  {
    "k": "Giant Roundworm",
    "v": "사람회충"
+  },
+  {
+   "k": "Giant Salmonfly",
+   "v": "캘리포니아왕강도래"
   },
   {
    "k": "Giant Sea Biscuit",
@@ -2549,6 +2725,14 @@
    "v": "큰바다쇠오리"
   },
   {
+   "k": "Great Diving Beetle",
+   "v": "유럽물방개"
+  },
+  {
+   "k": "Great Red Sedge",
+   "v": "큰날도래"
+  },
+  {
    "k": "Great Scallop",
    "v": "큰가리비"
   },
@@ -2585,6 +2769,10 @@
    "v": "두루미목"
   },
   {
+   "k": "Gryllotalpidae",
+   "v": "땅강아지과"
+  },
+  {
    "k": "Gryphaea",
    "v": "그리파이아"
   },
@@ -2599,6 +2787,10 @@
   {
    "k": "Haast's Eagle",
    "v": "하스트수리"
+  },
+  {
+   "k": "Haglidae",
+   "v": "하글과"
   },
   {
    "k": "Hallopora",
@@ -2705,6 +2897,10 @@
    "v": "연가시"
   },
   {
+   "k": "Human Louse",
+   "v": "사람이"
+  },
+  {
    "k": "Hurdia",
    "v": "후르디아"
   },
@@ -2723,6 +2919,10 @@
   {
    "k": "Ianthasaurus",
    "v": "이안타사우루스"
+  },
+  {
+   "k": "Ichneumonidae",
+   "v": "맵시벌과"
   },
   {
    "k": "Inaria",
@@ -2771,6 +2971,14 @@
   {
    "k": "Jurarchaea",
    "v": "유라르카이아"
+  },
+  {
+   "k": "Juroraphidia",
+   "v": "주로라피디아"
+  },
+  {
+   "k": "Juroraphidiidae",
+   "v": "주로라피디아과"
   },
   {
    "k": "Kakapo",
@@ -2849,6 +3057,10 @@
    "v": "레피다스테르"
   },
   {
+   "k": "Lepismatidae",
+   "v": "좀과"
+  },
+  {
    "k": "Leptodus",
    "v": "렙토두스"
   },
@@ -2913,6 +3125,10 @@
    "v": "바닷가재"
   },
   {
+   "k": "Long-tailed Giant Ichneumon",
+   "v": "긴꼬리큰맵시벌"
+  },
+  {
    "k": "Longipterygidae",
    "v": "롱기프테릭스과"
   },
@@ -2931,6 +3147,10 @@
   {
    "k": "Lotosaurus",
    "v": "로토사우루스"
+  },
+  {
+   "k": "Louse",
+   "v": "이"
   },
   {
    "k": "Lucanidae",
@@ -3141,6 +3361,10 @@
    "v": "단후반아강"
   },
   {
+   "k": "Monura",
+   "v": "단미아목"
+  },
+  {
    "k": "Moth",
    "v": "나방"
   },
@@ -3167,6 +3391,10 @@
   {
    "k": "Myida",
    "v": "우럭목"
+  },
+  {
+   "k": "Myrmeleontidae",
+   "v": "명주잠자리과"
   },
   {
    "k": "Mytilida",
@@ -3215,6 +3443,10 @@
   {
    "k": "Nemertea",
    "v": "유형동물문"
+  },
+  {
+   "k": "Nemestrinidae",
+   "v": "그물날개파리과"
   },
   {
    "k": "Neomphalida",
@@ -3301,6 +3533,10 @@
    "v": "온코프리스티스"
   },
   {
+   "k": "One of North America's largest wasps: a slender reddish-brown and yellow ichneumon whose female, about 4-5 cm long, trails a hair-thin egg-laying drill about twice her body length. She walks over dead and dying trees, senses the grubs of horntail wood wasps deep inside, bores her drill straight down through the wood and lays an egg on the grub, which her larva then eats alive. Despite its fearsome look it cannot sting people. Ichneumon wasps, the largest family of parasitoids, go back to the Cretaceous.",
+   "v": "북아메리카에서 가장 큰 벌 가운데 하나로, 적갈색에 노란 무늬가 있는 가냘픈 맵시벌이다. 몸길이 약 4~5cm인 암컷은 몸길이의 두 배쯤 되는 머리카락처럼 가는 산란관을 뒤로 늘어뜨린다. 죽었거나 죽어 가는 나무 위를 걸으며 나무 깊숙이 있는 송곳벌 유충을 감지하면, 산란관을 나무에 곧게 뚫어 넣어 유충 몸에 알을 낳고, 깨어난 애벌레가 숙주를 산 채로 먹는다. 무시무시한 생김새와 달리 사람을 쏘지 못한다. 기생벌 가운데 가장 큰 과인 맵시벌과는 백악기까지 거슬러 올라간다."
+  },
+  {
    "k": "One of the commonest arthropods of the Burgess Shale, about 5 cm long, with its head and front body enclosed in a two-halved, clam-like shell. Below the shell were pairs of walking legs, and behind it a segmented abdomen ended in a forked tail. It walked over the seabed stirring up the mud with its spiny limbs to pick out food. Its shell gives it some protection, but it has no real weapons.",
    "v": "버제스 셰일에서 가장 흔한 절지동물 가운데 하나로 몸길이 약 5cm이며, 머리와 몸 앞부분이 조개 같은 두 쪽짜리 껍데기에 싸여 있었다. 껍데기 아래에는 걷는 다리가 쌍으로 있었고, 뒤로는 마디진 배가 이어져 갈라진 꼬리로 끝났다. 해저를 걸으며 가시 돋친 다리로 진흙을 휘저어 먹이를 골라 먹었다. 껍데기로 어느 정도 보호받지만 진짜 무기는 없다."
   },
@@ -3375,6 +3611,10 @@
   {
    "k": "One of the largest moths in the world, of the forests of South and Southeast Asia, its russet wings spanning up to about 25 cm. The hooked tips of the forewings are patterned like a snake's head, and a disturbed moth drops and flaps them to scare off predators. The adults have no working mouth and live only one or two weeks on the fat stored by the caterpillar; males find females by scent with their feathery antennae.",
    "v": "남아시아와 동남아시아 숲에 사는 세계에서 가장 큰 나방 가운데 하나로, 적갈색 날개를 펴면 약 25cm에 이른다. 갈고리 모양의 앞날개 끝은 뱀 머리 같은 무늬여서, 놀란 나방은 땅에 떨어져 그것을 퍼덕여 포식자를 겁준다. 성충은 제 기능을 하는 입이 없어 애벌레가 저장한 지방만으로 1~2주를 살며, 수컷은 깃털 같은 더듬이로 냄새를 따라 암컷을 찾는다."
+  },
+  {
+   "k": "One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous.",
+   "v": "세계에서 가장 큰 파리매 가운데 하나로, 몸길이 약 5~6cm다. 검고 털이 많은 파리로 거대한 겹눈, 뻣뻣한 털로 된 수염, 가시 돋친 튼튼한 다리를 가졌으며, 중앙아시아와 그 주변의 건조한 초원과 반사막에 산다. 횃대에 앉아 기다리다가 뛰쳐나가 메뚜기, 잠자리, 말벌, 꿀벌 같은 큰 곤충을 공중에서 낚아채고, 짧은 주둥이로 찔러 먹이를 마비시키고 몸속을 녹이는 침을 주입한다. 파리매류는 백악기부터 날면서 사냥해 왔다."
   },
   {
    "k": "One of the largest sea snails that ever lived, from the middle Eocene seas of the Paris Basin, with a tall, slender, spiral shell up to about 1 m long and a row of knobs winding round its many whorls. It crept slowly over sandy, sunlit sea floors grazing algae and detritus. A single relative, the bell-tower snail of Australia, survives today.",
@@ -3617,8 +3857,20 @@
    "v": "파라푸조시아"
   },
   {
+   "k": "Parasitoid wasp",
+   "v": "기생벌"
+  },
+  {
+   "k": "Pea Aphid",
+   "v": "완두수염진딧물"
+  },
+  {
    "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
    "v": "뿌리혹으로 흙에 질소를 공급하는 콩과 풀."
+  },
+  {
+   "k": "Pediculidae",
+   "v": "이과"
   },
   {
    "k": "Pelican spider",
@@ -3685,6 +3937,10 @@
    "v": "프라그모케라스"
   },
   {
+   "k": "Phryganeidae",
+   "v": "날도래과"
+  },
+  {
    "k": "Phylliidae",
    "v": "잎사귀벌레과"
   },
@@ -3725,8 +3981,16 @@
    "v": "플라티케라스"
   },
   {
+   "k": "Platycnemididae",
+   "v": "방울실잠자리과"
+  },
+  {
    "k": "Platyhystrix",
    "v": "플라티히스트릭스"
+  },
+  {
+   "k": "Plecoptera",
+   "v": "강도래목"
   },
   {
    "k": "Pleurosaurus",
@@ -3857,8 +4121,16 @@
    "v": "가뿔납작벌레과"
   },
   {
+   "k": "Psocodea",
+   "v": "다듬이벌레목"
+  },
+  {
    "k": "Pterodaustro",
    "v": "프테로다우스트로"
+  },
+  {
+   "k": "Pteronarcyidae",
+   "v": "왕강도래과"
   },
   {
    "k": "Pteropod",
@@ -3897,12 +4169,20 @@
    "v": "큰부리새과"
   },
   {
+   "k": "Raphidioptera",
+   "v": "약대벌레목"
+  },
+  {
    "k": "Red clover",
    "v": "붉은토끼풀"
   },
   {
    "k": "Red-hot poker",
    "v": "니포피아"
+  },
+  {
+   "k": "Reduviidae",
+   "v": "침노린재과"
   },
   {
    "k": "Retiophyllia",
@@ -4133,12 +4413,24 @@
    "v": "실루롤레피스"
   },
   {
+   "k": "Silverfish",
+   "v": "좀"
+  },
+  {
    "k": "Simosuchus",
    "v": "시모수쿠스"
   },
   {
    "k": "Sinotubulites",
    "v": "시노투불리테스"
+  },
+  {
+   "k": "Snakefly",
+   "v": "약대벌레"
+  },
+  {
+   "k": "Snow Scorpionfly",
+   "v": "눈밑들이"
   },
   {
    "k": "Snowy Owl",
@@ -4201,6 +4493,10 @@
    "v": "오징어"
   },
   {
+   "k": "Srokalarva",
+   "v": "스로칼라르바"
+  },
+  {
    "k": "Stanleycaris",
    "v": "스탠리카리스"
   },
@@ -4213,6 +4509,10 @@
    "v": "스텝들소"
   },
   {
+   "k": "Sternorrhyncha",
+   "v": "복문아목"
+  },
+  {
    "k": "Stick insect",
    "v": "대벌레"
   },
@@ -4223,6 +4523,10 @@
   {
    "k": "Stirton's Thunderbird",
    "v": "스터턴천둥새"
+  },
+  {
+   "k": "Stonefly",
+   "v": "강도래"
   },
   {
    "k": "Striatolamia",
@@ -4321,6 +4625,10 @@
    "v": "‘연 날리는 자’라고 불리는 몸길이 약 1cm의 작은 절지동물로, 잉글랜드의 실루리아기에서 발견되어 2016년에 기재되었다. 매우 긴 더듬이가 있었고, 모든 몸마디 양쪽에 긴 가시가 하나씩 있었다. 등에는 길고 가는 실로 묶인 작은 캡슐 열 개가 떠 있었는데, 이는 아마도 자기 새끼로 연처럼 끌고 다녔던 것이다. 다른 어떤 동물에서도 볼 수 없는 형태의 새끼 돌보기이다."
   },
   {
+   "k": "The European antlion's larva, the doodlebug, is a plump, bristly, sand-coloured grub about 1-1.5 cm long with a pair of huge, toothed, sickle-shaped jaws. It digs a cone-shaped pit in dry sand by walking backwards in spirals and waits buried at the bottom; when an ant slips in, it flicks sand at it, seizes it and sucks it dry through its hollow jaws. After two or three years it pupates in a ball of sand and silk and emerges as a slender, lacewing-like adult that flies at night. Antlions are known since the Cretaceous.",
+   "v": "유럽명주잠자리의 유충, 이른바 개미귀신은 몸길이 1~1.5cm쯤 되는 통통하고 털이 많은 모래색 벌레로, 이빨이 난 거대한 낫 모양 큰턱 한 쌍을 가졌다. 뒷걸음으로 나선을 그리며 마른 모래에 깔때기 모양 함정을 파고 그 바닥에 묻혀 기다린다. 개미가 미끄러져 들어오면 모래를 끼얹고 붙잡아 속이 빈 큰턱으로 체액을 빨아 먹는다. 2~3년 뒤 모래와 실로 만든 고치 속에서 번데기가 되고, 밤에 나는 가냘픈 풀잠자리 같은 성충이 된다. 명주잠자리류는 백악기부터 알려져 있다."
+  },
+  {
    "k": "The classic 'fish-lizard' of the Early Jurassic seas of Europe, about 200-190 million years ago, made famous by Mary Anning's finds at Lyme Regis. About 2 metres long and shaped like a dolphin, it had a long, toothy snout, large eyes, broad front flippers, a fleshy dorsal fin and a crescent-shaped tail. It hunted fish and squid-like belemnites and gave birth to live young at sea.",
    "v": "약 2억~1억 9000만 년 전 유럽 전기 쥐라기 바다의 대표적인 '물고기 도마뱀'으로, 메리 애닝이 라임 레지스에서 발견하여 유명해졌다. 몸길이 약 2미터에 돌고래처럼 생겼으며, 이빨이 늘어선 긴 주둥이, 큰 눈, 넓은 앞지느러미, 살로 된 등지느러미, 초승달 모양 꼬리지느러미가 있었다. 물고기와 오징어를 닮은 벨렘나이트를 사냥했고, 바다에서 새끼를 낳았다."
   },
@@ -4339,6 +4647,10 @@
   {
    "k": "The first dinosaur ever given a scientific name, in 1824, from Middle Jurassic rocks of England about 166 million years old. It was a heavy predator 6-7 metres long, with a long, low skull full of blade-like serrated teeth and short but very powerful arms ending in three big hooked claws. It hunted plant-eating dinosaurs along the coasts and river plains of a warm island landscape.",
    "v": "1824년 처음으로 학명이 붙은 공룡으로, 약 1억 6600만 년 전 잉글랜드의 중기 쥐라기 암석에서 발견되었다. 몸길이 6~7미터의 육중한 포식자로, 길고 낮은 두개골에 칼날 같은 톱니 이빨이 가득했고, 짧지만 매우 강한 팔 끝에는 갈고리 모양의 큰 발톱이 세 개 있었다. 따뜻한 섬 지대의 해안과 강가 평야에서 초식 공룡을 사냥했다."
+  },
+  {
+   "k": "The giant weta of New Zealand, one of the heaviest insects in the world: up to 10 cm long and once weighed at 71 g, heavier than a sparrow. Brown and wingless, with a heavy armoured body and long spiny hind legs, it lives in trees, eating leaves at night and raising its spiky legs to kick at attackers. On islands with no native land mammals, wētā filled the role of mice, but rats brought by people have wiped it out everywhere except one island and places it has been returned to.",
+   "v": "뉴질랜드의 거대한 웨타로, 세계에서 가장 무거운 곤충 가운데 하나다. 몸길이는 최대 10cm이고 71g으로 잰 기록도 있어 참새보다 무겁다. 갈색에 날개가 없고, 무거운 갑옷 같은 몸과 길고 가시 돋친 뒷다리를 가졌다. 나무 위에 살며 밤에 잎을 먹고, 공격을 받으면 가시투성이 다리를 들어 걷어찬다. 토종 육상 포유류가 없는 섬에서 웨타는 쥐의 역할을 했지만, 사람이 들여온 쥐 때문에 섬 하나와 다시 옮겨 놓은 곳을 빼고는 모두 사라졌다."
   },
   {
    "k": "The great wild bison of the Ice Age mammoth steppe, from Europe across Siberia to Alaska, up to 3 m long and 2 m tall at the shoulder. It had a towering hump, a shaggy dark mane and long, curving horns, and is the bison painted on the walls of Lascaux and Altamira. Herds grazed the cold grasslands and fed wolves, lions and human hunters.",
@@ -4605,6 +4917,10 @@
    "v": "선모충과"
   },
   {
+   "k": "Trichoptera",
+   "v": "날도래목"
+  },
+  {
    "k": "Tricladida",
    "v": "삼기장목"
   },
@@ -4651,6 +4967,10 @@
   {
    "k": "Turritellidae",
    "v": "투리텔라과"
+  },
+  {
+   "k": "Two-spotted Assassin Bug",
+   "v": "두점침노린재"
   },
   {
    "k": "Uintacrinus",
@@ -4753,6 +5073,10 @@
    "v": "연충"
   },
   {
+   "k": "Wētāpunga",
+   "v": "웨타풍가"
+  },
+  {
    "k": "Xenacanthus",
    "v": "크세나칸투스"
   },
@@ -4785,6 +5109,10 @@
    "v": "노란 잔 모양 꽃이 해를 따라 돌며 안의 곤충을 데운다."
   },
   {
+   "k": "Yijenplatycnemis",
+   "v": "이젠플라티크네미스"
+  },
+  {
    "k": "Yunnanozoon",
    "v": "윈나노조온"
   },
@@ -4799,6 +5127,14 @@
   {
    "k": "Zebra Mussel",
    "v": "얼룩말홍합"
+  },
+  {
+   "k": "Zygentoma",
+   "v": "좀목"
+  },
+  {
+   "k": "Zygoptera",
+   "v": "실잠자리아목"
   },
   {
    "k": "{0}% less harm from poison and infection",

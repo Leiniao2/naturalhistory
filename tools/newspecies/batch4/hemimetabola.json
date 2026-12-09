@@ -1,0 +1,627 @@
+[
+  {
+    "id": "dasyleptus_lucasi",
+    "commonName": "Dasyleptus",
+    "scientificName": "Dasyleptus lucasi",
+    "kingdom": "Animalia",
+    "group": "Bristletail",
+    "firstAge": "Carboniferous",
+    "lastAge": "Triassic",
+    "habitats": [
+      "Rainforest",
+      "Wetland",
+      "Plain"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 3,
+    "startingPopulation": 40000,
+    "playable": true,
+    "model": "Models/Species/Dasyleptus",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.45,
+    "colonySize": 5,
+    "mapScale": 0.9,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "herbivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.5
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. Its lineage survived the great Permian extinction into the Triassic."
+  },
+  {
+    "id": "lepisma_saccharinum",
+    "commonName": "Silverfish",
+    "scientificName": "Lepisma saccharinum",
+    "kingdom": "Animalia",
+    "group": "Silverfish",
+    "firstAge": "Carboniferous",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Plain",
+      "Savanna",
+      "Hill",
+      "Steppe"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 1.1,
+    "startingPopulation": 200000,
+    "playable": true,
+    "model": "Models/Species/Silverfish",
+    "mapStyle": "Ground",
+    "mapGait": "Run",
+    "mapLegs": 3,
+    "mapHip": 0.48,
+    "colonySize": 6,
+    "mapScale": 0.8,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "decomposition",
+        "expression": 0.8
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.4
+      }
+    ],
+    "description": "A flat, carrot-shaped wingless insect about 1 cm long, covered in silvery scales, with long feelers in front and three bristly tails behind. It hides by day in damp cracks and scuttles off with a fish-like wriggle when disturbed. It eats starch, mould, paper and dead plant matter, can go a year without food and lives up to eight years, moulting all its life. Silverfish belong to a wingless lineage that is older than the first flying insects."
+  },
+  {
+    "id": "pteronarcys_californica",
+    "commonName": "Giant Salmonfly",
+    "scientificName": "Pteronarcys californica",
+    "kingdom": "Animalia",
+    "group": "Stonefly",
+    "firstAge": "Permian",
+    "lastAge": "",
+    "habitats": [
+      "FreshWater",
+      "Wetland"
+    ],
+    "diet": "Detritivore",
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 5,
+    "startingPopulation": 500000,
+    "playable": true,
+    "model": "Models/Species/Salmonfly",
+    "mapStyle": "Swarm",
+    "colonySize": 8,
+    "mapScale": 1.0,
+    "wingBeat": 6,
+    "wingRoot": 0.1,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 2,
+    "hp": 4,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "decomposition",
+        "expression": 0.7
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.4
+      }
+    ],
+    "description": "A big stonefly of the cold, fast rivers of western North America, its dark body up to 5 cm long with an orange-red collar and smoky wings folded flat over the back. The nymphs spend three or four years under stones shredding fallen leaves and need clean, oxygen-rich water. In early summer they crawl out onto the banks in their millions, and the clumsy fliers that hatch are a feast for trout and birds. Stoneflies have lived in streams since the Permian."
+  },
+  {
+    "id": "acyrthosiphon_pisum",
+    "commonName": "Pea Aphid",
+    "scientificName": "Acyrthosiphon pisum",
+    "kingdom": "Animalia",
+    "group": "Aphid",
+    "firstAge": "Triassic",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Steppe",
+      "Hill",
+      "Savanna"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 0.35,
+    "startingPopulation": 5000000,
+    "playable": true,
+    "model": "Models/Species/PeaAphid",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.35,
+    "colonySize": 10,
+    "mapScale": 0.8,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 1,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "asexual_reproduction",
+        "expression": 0.95
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 1.0
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.3
+      }
+    ],
+    "description": "A tiny, soft, pale green bug 3-4 mm long with long legs and two little tubes on its rear, which sits on peas and clover sucking their sap. In summer the colony is all females that give birth to live young without mating, already pregnant with the next generation, so a single aphid can leave billions of descendants in one season. When plants get crowded or predators come, winged daughters are born that fly off to new plants. Aphids have sucked plant sap since the Triassic."
+  },
+  {
+    "id": "archaboilus_musicus",
+    "commonName": "Archaboilus",
+    "scientificName": "Archaboilus musicus",
+    "kingdom": "Animalia",
+    "group": "Cricket",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "Rainforest",
+      "Plain",
+      "Wetland"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "sizeCm": 7,
+    "startingPopulation": 8000,
+    "playable": true,
+    "model": "Models/Species/Archaboilus",
+    "mapStyle": "Ground",
+    "mapGait": "Hop",
+    "mapLegs": 3,
+    "mapHip": 0.36,
+    "colonySize": 3,
+    "mapScale": 0.9,
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 2,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.5
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A big katydid-like insect of the Jurassic forests of China, its leafy, brown-spotted wings about 7 cm long. The male sang by rubbing a file on one forewing against a scraper on the other, and the file is so well preserved that scientists rebuilt its song: a pure, low musical note of about 6.4 kHz, 165 million years old. Low tones carry far through the night forest, so it probably sang in the dark to call females while dodging dinosaurs and early mammals that hunted by ear."
+  },
+  {
+    "id": "aethiocarenus_burmanicus",
+    "commonName": "Aethiocarenus",
+    "scientificName": "Aethiocarenus burmanicus",
+    "kingdom": "Animalia",
+    "group": "Early insect",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Rainforest"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Mite",
+      "Springtail",
+      "Insect"
+    ],
+    "mainDiet": "Detritivore",
+    "sizeCm": 0.45,
+    "startingPopulation": 30000,
+    "playable": true,
+    "model": "Models/Species/Aethiocarenus",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.34,
+    "colonySize": 4,
+    "mapScale": 0.8,
+    "mapDefense": "Scatter",
+    "attack": 2,
+    "defense": 1,
+    "hp": 3,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "vision_acuity",
+        "expression": 0.9
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.6
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.5
+      }
+    ],
+    "description": "A tiny flat insect 4-5 mm long, found in 99-million-year-old amber from Myanmar, with a head unlike any other insect's: a flat triangle set on a long neck, with the bulging eyes at its two upper corners. By turning its head it could probably see almost all the way behind it. It had long thin legs and lived on tree bark, perhaps hunting mites, worms and fungi in the crevices. Its strange looks led to a new order being named for it, though some experts think it is the young of a cockroach-like insect."
+  },
+  {
+    "id": "yijenplatycnemis_huangi",
+    "commonName": "Yijenplatycnemis",
+    "scientificName": "Yijenplatycnemis huangi",
+    "kingdom": "Animalia",
+    "group": "Damselfly",
+    "firstAge": "Cretaceous",
+    "lastAge": "Cretaceous",
+    "habitats": [
+      "Rainforest",
+      "Wetland",
+      "FreshWater"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Fly",
+      "Mayfly",
+      "Insect"
+    ],
+    "tags": [
+      "Flyer"
+    ],
+    "sizeCm": 4,
+    "startingPopulation": 6000,
+    "playable": true,
+    "model": "Models/Species/Yijenplatycnemis",
+    "mapStyle": "Swarm",
+    "colonySize": 4,
+    "mapScale": 1.1,
+    "wingBeat": 8,
+    "wingRoot": 0.06,
+    "mapAttack": "Pounce",
+    "mapDefense": "Scatter",
+    "attack": 3,
+    "defense": 1,
+    "hp": 3,
+    "moves": 3,
+    "genes": [
+      {
+        "gene": "carnivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "flight_capability",
+        "expression": 0.8
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.8
+      },
+      {
+        "gene": "camouflage",
+        "expression": 0.3
+      }
+    ],
+    "description": "A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs. The males' shins were swollen into big, striped flag-like pods, the hind ones with a dark eye-spot, which they probably waved in a courtship dance in front of females, or flashed to startle attackers. Like living damselflies it hunted small insects over forest streams, plucking them from the air or off leaves."
+  },
+  {
+    "id": "gryllotalpa_gryllotalpa",
+    "commonName": "European Mole Cricket",
+    "scientificName": "Gryllotalpa gryllotalpa",
+    "kingdom": "Animalia",
+    "group": "Cricket",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Wetland",
+      "Steppe",
+      "Hill"
+    ],
+    "diet": "Omnivore",
+    "prey": [
+      "Worm",
+      "Insect"
+    ],
+    "mainDiet": "Herbivore",
+    "tags": [
+      "Burrower"
+    ],
+    "sizeCm": 4.5,
+    "startingPopulation": 40000,
+    "playable": true,
+    "model": "Models/Species/MoleCricket",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.39,
+    "colonySize": 3,
+    "mapScale": 0.8,
+    "mapAttack": "Bite",
+    "mapDefense": "Hide",
+    "attack": 3,
+    "defense": 4,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "burrowing",
+        "expression": 0.95
+      },
+      {
+        "gene": "omnivory",
+        "expression": 0.6
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      },
+      {
+        "gene": "parental_care",
+        "expression": 0.5
+      }
+    ],
+    "description": "A velvety brown cricket 4-5 cm long that lives underground, with huge spade-like front legs shaped much like a mole's paws and a tough, armoured shield over its front. It digs tunnels through damp soil, eating roots, grubs and worms, and the female guards her eggs in a nest chamber. The male sings from a burrow flared like a double horn that amplifies his churring song so it carries hundreds of metres. It can also swim and, on warm nights, fly. Mole crickets were already digging in the Cretaceous."
+  },
+  {
+    "id": "platymeris_biguttatus",
+    "commonName": "Two-spotted Assassin Bug",
+    "scientificName": "Platymeris biguttatus",
+    "kingdom": "Animalia",
+    "group": "True bug",
+    "firstAge": "Cretaceous",
+    "lastAge": "",
+    "habitats": [
+      "Savanna",
+      "Rainforest"
+    ],
+    "diet": "Carnivore",
+    "prey": [
+      "Beetle",
+      "Cockroach",
+      "Myriapod",
+      "Insect"
+    ],
+    "sizeCm": 4,
+    "startingPopulation": 8000,
+    "playable": true,
+    "model": "Models/Species/TwoSpottedAssassinBug",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.4,
+    "colonySize": 2,
+    "mapScale": 0.8,
+    "mapAttack": "Strike",
+    "mapDefense": "Rear",
+    "attack": 5,
+    "defense": 3,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "toxin_production",
+        "expression": 0.9
+      },
+      {
+        "gene": "carnivory",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.4
+      },
+      {
+        "gene": "land_speed",
+        "expression": 0.4
+      }
+    ],
+    "description": "A glossy black African assassin bug about 4 cm long, with two big cream spots on its folded wings and long, spiny legs. It grabs beetles, cockroaches and millipedes and stabs them with its stout curved beak, injecting saliva that paralyses the prey in seconds and turns its insides to soup. Threatened, it can spit this venom up to 30 cm into an attacker's eyes, and its bite is very painful to people. Assassin bugs were already hunting in the Cretaceous."
+  },
+  {
+    "id": "macrotermes_bellicosus",
+    "commonName": "Fungus-farming Termite",
+    "scientificName": "Macrotermes bellicosus",
+    "kingdom": "Animalia",
+    "group": "Termite",
+    "firstAge": "Paleogene",
+    "lastAge": "",
+    "habitats": [
+      "Savanna"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 1.5,
+    "startingPopulation": 1000000,
+    "playable": true,
+    "model": "Models/Species/FungusTermite",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.4,
+    "colonySize": 8,
+    "mapScale": 0.9,
+    "mapDefense": "Mob",
+    "attack": 2,
+    "defense": 3,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "group_defense",
+        "expression": 0.9
+      },
+      {
+        "gene": "decomposition",
+        "expression": 0.9
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.7
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.5
+      }
+    ],
+    "description": "An African termite that builds the biggest insect homes on Earth: clay mounds up to 9 m tall, with chimneys that keep the nest cool and fresh. Inside, the workers grow a fungus on combs of chewed plant matter and eat the fungus, while big-jawed soldiers 1.5 cm long guard the galleries and a queen as long as a finger lays some 20,000 eggs a day. A colony of millions can live for decades. Termites began farming fungus in the African forests about 30 million years ago."
+  },
+  {
+    "id": "deinacrida_heteracantha",
+    "commonName": "Wētāpunga",
+    "scientificName": "Deinacrida heteracantha",
+    "kingdom": "Animalia",
+    "group": "Cricket",
+    "firstAge": "Neogene",
+    "lastAge": "",
+    "habitats": [
+      "Rainforest",
+      "Hill"
+    ],
+    "diet": "Herbivore",
+    "sizeCm": 10,
+    "startingPopulation": 2000,
+    "playable": true,
+    "model": "Models/Species/Wetapunga",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.29,
+    "colonySize": 2,
+    "mapScale": 0.9,
+    "mapDefense": "Rear",
+    "attack": 2,
+    "defense": 4,
+    "hp": 7,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "armor_thickness",
+        "expression": 0.6
+      },
+      {
+        "gene": "herbivory",
+        "expression": 0.8
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.6
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.4
+      }
+    ],
+    "description": "The giant weta of New Zealand, one of the heaviest insects in the world: up to 10 cm long and once weighed at 71 g, heavier than a sparrow. Brown and wingless, with a heavy armoured body and long spiny hind legs, it lives in trees, eating leaves at night and raising its spiky legs to kick at attackers. On islands with no native land mammals, wētā filled the role of mice, but rats brought by people have wiped it out everywhere except one island and places it has been returned to."
+  },
+  {
+    "id": "pediculus_humanus",
+    "commonName": "Human Louse",
+    "scientificName": "Pediculus humanus",
+    "kingdom": "Animalia",
+    "group": "Louse",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "Plain",
+      "Savanna",
+      "Steppe",
+      "Hill",
+      "Rainforest",
+      "Wetland",
+      "Tundra",
+      "Desert",
+      "Mountain"
+    ],
+    "diet": "Parasite",
+    "hosts": [
+      "Hominin"
+    ],
+    "sizeCm": 0.3,
+    "startingPopulation": 500000,
+    "playable": true,
+    "model": "Models/Species/HumanLouse",
+    "mapStyle": "Ground",
+    "mapLegs": 3,
+    "mapHip": 0.51,
+    "colonySize": 4,
+    "mapDefense": "Scatter",
+    "attack": 1,
+    "defense": 2,
+    "hp": 3,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.8
+      },
+      {
+        "gene": "climbing",
+        "expression": 0.8
+      },
+      {
+        "gene": "chemoreception",
+        "expression": 0.6
+      },
+      {
+        "gene": "cold_tolerance",
+        "expression": 0.3
+      }
+    ],
+    "description": "A flat, wingless, greyish insect 2-4 mm long that lives only on people, gripping hairs with claws shaped to fit them and sucking blood several times a day. Head lice live in the hair and glue their eggs, nits, to it; body lice hide in clothing and spread typhus and trench fever. Body lice split off from head lice when humans began wearing clothes, so their genes help date the first clothing to over 80,000 years ago. Lice of birds and mammals probably date back to the age of the dinosaurs."
+  }
+]

@@ -53,6 +53,18 @@
    "v": "アメリカクロクマほどの大きさのビーバーで、体長約2m、体重100kgに達し、氷河期の北アメリカの湖や沼地にすんでいた。門歯は長さ15cmにもなったが、木を倒したりダムを作ったりはせず、柔らかい水草を食べていたらしい。約1万年前、気候の乾燥とともに絶滅した。"
   },
   {
+   "k": "A big katydid-like insect of the Jurassic forests of China, its leafy, brown-spotted wings about 7 cm long. The male sang by rubbing a file on one forewing against a scraper on the other, and the file is so well preserved that scientists rebuilt its song: a pure, low musical note of about 6.4 kHz, 165 million years old. Low tones carry far through the night forest, so it probably sang in the dark to call females while dodging dinosaurs and early mammals that hunted by ear.",
+   "v": "中国のジュラ紀の森にいたキリギリスに似た大型の昆虫で、茶色の斑点のある葉のような翅は長さ約7cm。オスは片方の前翅のやすりをもう片方の摩擦片にこすりつけて鳴いた。やすりの保存状態がとても良かったため、科学者はその歌を再現できた。約6.4kHzの澄んだ低い音色で、1億6500万年前のものである。低い音は夜の森で遠くまで届くので、おそらく暗闇で鳴いてメスを呼びつつ、耳で獲物を探す恐竜や初期の哺乳類から身を隠していた。"
+  },
+  {
+   "k": "A big stonefly of the cold, fast rivers of western North America, its dark body up to 5 cm long with an orange-red collar and smoky wings folded flat over the back. The nymphs spend three or four years under stones shredding fallen leaves and need clean, oxygen-rich water. In early summer they crawl out onto the banks in their millions, and the clumsy fliers that hatch are a feast for trout and birds. Stoneflies have lived in streams since the Permian.",
+   "v": "北アメリカ西部の冷たく流れの速い川にすむ大型のカワゲラで、黒っぽい体は最大5cm、前胸にはオレンジ色がかった赤い襟があり、くすんだ灰色の翅を背中に平らにたたむ。幼虫は3〜4年間石の下で落ち葉をかみ砕いて暮らし、きれいで酸素の多い水を必要とする。初夏には何百万匹もが岸にはい上がり、羽化した不器用な成虫はマスや鳥のごちそうになる。カワゲラはペルム紀から川にすんでいる。"
+  },
+  {
+   "k": "A big, round, furry bumblebee, black with two dark-yellow bands and a buff-white tail; workers are 1.5-2 cm long and queens up to 2.7 cm. By shivering its flight muscles it warms its body far above the air temperature, so it can forage on cold mornings and early in spring when other bees stay at home. Colonies of a few hundred nest in old mouse holes; it shakes pollen out of flowers by buzzing, and is used around the world to pollinate greenhouse tomatoes. Bumblebees first appear at the end of the Eocene.",
+   "v": "大きく丸い毛むくじゃらのマルハナバチで、黒い体に暗い黄色の帯が2本あり、尾の先は淡い黄白色。働きバチは体長1.5〜2cm、女王は最大2.7cmになる。飛翔筋を震わせて体温を気温よりずっと高く保てるので、ほかのハチが巣にこもっている寒い朝や早春にも花を訪れる。数百匹のコロニーが古いネズミの巣穴などに営巣し、羽音を立てる振動で花から花粉を振り落とすことができ、世界中で温室トマトの受粉に使われている。マルハナバチは始新世の終わりごろに現れた。"
+  },
+  {
    "k": "A big, smooth trilobite up to about 20 cm long from mid-Silurian seas of North America and England. Its triangular head ended in a blunt, upturned snout, which gives it its name, 'dolphin head'. Its eyes were small and its shell was broad and smooth, with a pointed tail shield. It ploughed through soft mud, feeding on buried scraps.",
    "v": "全長約20cmに達する大型で滑らかな三葉虫で、北アメリカとイングランドのシルル紀中期の海から知られる。三角形の頭は先端が鈍く反り上がった吻になっており、これが種名の「イルカの頭」の由来である。目は小さく、殻は幅広く滑らかで、尾板は尖っていた。柔らかい泥の中を掘り進み、埋もれた有機物のかけらを食べていた。"
   },
@@ -229,8 +241,16 @@
    "v": "ドイツ南部の後期ジュラ紀、約1億5000万年前の潟湖にすんだ、長さ約10〜15センチの平たく幅広いロブスターで、現在の深海にすむ目のないロブスターの親戚。幅広くほぼ長方形の殻の縁はのこぎり状で、歩脚はすべて先がはさみになり、第1脚は長く細かった。柔らかい潟湖の底を這い回って死骸や小動物を食べ、その足跡が本体まで続いて見つかることもある。"
   },
   {
+   "k": "A flat, carrot-shaped wingless insect about 1 cm long, covered in silvery scales, with long feelers in front and three bristly tails behind. It hides by day in damp cracks and scuttles off with a fish-like wriggle when disturbed. It eats starch, mould, paper and dead plant matter, can go a year without food and lives up to eight years, moulting all its life. Silverfish belong to a wingless lineage that is older than the first flying insects.",
+   "v": "体長約1cmの平たいニンジン形の翅のない昆虫で、全身が銀色の鱗に覆われ、前には長い触角、後ろには毛の生えた3本の尾がある。昼は湿った隙間に隠れ、驚くと魚のように体をくねらせて素早く逃げる。デンプン、カビ、紙、枯れた植物を食べ、1年間何も食べずに生きられ、寿命は8年にもなり、一生脱皮を続ける。シミの仲間は、最初に空を飛んだ昆虫よりも古い翅のない系統に属する。"
+  },
+  {
    "k": "A flat, oval, slug-like animal up to about 12 cm long from the Burgess Shale of Canada, with no shell or armour at all. Under its head it had a toothed feeding ribbon like the radula of snails, which it used to scrape microbial mats off the seabed, so it is seen as a very early relative of the molluscs. Soft and unprotected, it relies on its size and numbers.",
    "v": "カナダのバージェス頁岩から見つかる、体長最大約12センチの平たい楕円形のナメクジのような動物で、殻も装甲もまったくない。頭の下にはカタツムリの歯舌に似た歯のある摂食帯があり、海底の微生物マットを削り取っていた。そのため軟体動物のごく初期の親戚と考えられている。柔らかく無防備で、体の大きさと数に頼る。"
+  },
+  {
+   "k": "A flat, wingless, greyish insect 2-4 mm long that lives only on people, gripping hairs with claws shaped to fit them and sucking blood several times a day. Head lice live in the hair and glue their eggs, nits, to it; body lice hide in clothing and spread typhus and trench fever. Body lice split off from head lice when humans began wearing clothes, so their genes help date the first clothing to over 80,000 years ago. Lice of birds and mammals probably date back to the age of the dinosaurs.",
+   "v": "体長2〜4mmの平たく翅のない灰色がかった昆虫で、人の体にだけすみ、毛にぴったり合う形のつめで毛をつかみ、1日に何度も血を吸う。アタマジラミは髪の中で暮らし、卵（シラミの卵）を髪に接着する。コロモジラミは衣服に隠れ、発疹チフスや塹壕熱を広める。人が服を着始めたときにコロモジラミがアタマジラミから分かれたため、その遺伝子から最初の衣服が8万年以上前に生まれたと推定できる。鳥や哺乳類のシラミの起源は、おそらく恐竜の時代にさかのぼる。"
   },
   {
    "k": "A flat-headed, crocodile-like fish about 1.5 metres long from the estuaries of Late Devonian Quebec, about 380 million years ago. Its eyes sat on top of its head and it had lost the fins on its back, so it could lurk in the shallows like a crocodile. Its pectoral fin held rows of small finger bones: the oldest known digits, still wrapped in a fish's fin.",
@@ -343,6 +363,10 @@
   {
    "k": "A giant, long-legged pig from the Middle Miocene of Eurasia, as large as a small horse and weighing perhaps 500 kilograms. It had big tusks, and males carried a single horn on the forehead, probably used in head-butting contests. It rooted and browsed in forests and wet woodlands.",
    "v": "中期中新世のユーラシアにいた脚の長い巨大なイノシシで、小型のウマほどの大きさ、体重はおそらく500キログラムに達した。大きな牙を持ち、オスは額に1本の角があって頭突きの争いに使ったらしい。森や湿った林で土を掘り返し、葉を食べた。"
+  },
+  {
+   "k": "A glossy black African assassin bug about 4 cm long, with two big cream spots on its folded wings and long, spiny legs. It grabs beetles, cockroaches and millipedes and stabs them with its stout curved beak, injecting saliva that paralyses the prey in seconds and turns its insides to soup. Threatened, it can spit this venom up to 30 cm into an attacker's eyes, and its bite is very painful to people. Assassin bugs were already hunting in the Cretaceous.",
+   "v": "体長約4cmの光沢のある黒いアフリカのサシガメで、たたんだ翅に2つの大きなクリーム色の斑紋があり、脚は長くとげがある。甲虫やゴキブリ、ヤスデを捕まえて太く曲がった口吻で刺し、だ液を注入して数秒で獲物をまひさせ、体の中身を溶かしてしまう。脅かされると、この毒を30cm先の敵の目に吐きかけることができ、人がかまれるととても痛い。サシガメは白亜紀にはすでに狩りをしていた。"
   },
   {
    "k": "A glossy black cobweb spider of the south-eastern United States: the female is about 1.3 cm long, with a red hourglass under her round abdomen, while the much smaller male seldom bites. She hangs upside down in a tangle of very strong silk close to the ground, under logs and stones and in woodpiles, and traps beetles, cockroaches, crickets and other crawling insects. Her venom is a nerve toxin that is very strong for so small an animal, causing painful muscle cramps but rarely killing a person.",
@@ -491,6 +515,10 @@
   {
    "k": "A large therocephalian about 2 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time. Its name means wolf crocodile: it had a long, wolf-like body and a long snout with two pairs of long canine teeth side by side, a new tooth growing in beside the old one. It hunted the big plant eaters of its world.",
    "v": "約2億6200万年前、ペルム紀中期の南アフリカにいた体長約2メートルの大型テロケファルス類で、当時の頂点捕食者の一つ。名前は「オオカミのワニ」の意味。オオカミのような長い体と長い吻をもち、長い犬歯が2対並んでいた。古い歯の横で新しい歯が生えてきたのである。その世界の大型植物食動物を狩った。"
+  },
+  {
+   "k": "A large water beetle 3-3.5 cm long, smooth, flat and oval, glossy dark olive with a yellow rim, that rows through ponds with its hair-fringed hind legs. It carries a bubble of air under its wing cases and surfaces tail-first to renew it. Both the adult and its sickle-jawed larva are fierce hunters of insects, tadpoles, newts and even small fish, and adults fly at night to find new ponds. Diving beetles go back to the Jurassic.",
+   "v": "体長3〜3.5cmの大きな水生甲虫で、なめらかで平たい楕円形の体は光沢のある暗いオリーブ色に黄色の縁取りがある。毛の房のついた後脚をオールのように使って池を泳ぐ。前翅の下に空気の泡をため、尾の先から水面に出て空気を入れ替える。成虫も鎌のような大あごをもつ幼虫も獰猛な狩人で、昆虫やオタマジャクシ、イモリ、小魚まで襲い、成虫は夜に飛んで新しい池を探す。ゲンゴロウ類はジュラ紀にさかのぼる。"
   },
   {
    "k": "A large white owl of the Arctic tundra, about 65 cm long with a 1.5 m wingspan, which spread across Ice Age Europe with the cold. It hunts by day in the endless Arctic summer, mainly lemmings, and a pair may eat over a thousand in a season. Its plumage is white with dark bars, and its feet are thickly feathered against the cold.",
@@ -777,12 +805,20 @@
    "v": "ブリティッシュコロンビア州の中期カンブリア紀から見つかった、体長数cmのほっそりした多毛類。数十の体節があり、各体節に扇状の剛毛をもつ二叉型の脚が1対ずつついていた。頭部には中央の触角と1対の長い触肢があり、珍しいことに頭部自体にも剛毛があった。このことは、環形動物の頭部の付属肢が胴体と同じような疣足から始まったことを示唆しており、最もよく知られた初期の環形動物のひとつである。"
   },
   {
+   "k": "A slender damselfly from Burmese amber about 99 million years old, a relative of today's featherlegs. The males' shins were swollen into big, striped flag-like pods, the hind ones with a dark eye-spot, which they probably waved in a courtship dance in front of females, or flashed to startle attackers. Like living damselflies it hunted small insects over forest streams, plucking them from the air or off leaves.",
+   "v": "約9900万年前のミャンマーの琥珀から見つかった細身のイトトンボで、現在のモノサシトンボ類の仲間。オスのすねは縞模様のある大きな旗のような袋状にふくらみ、後ろ脚のものには黒い目玉模様があった。おそらくメスの前でこれを振って求愛のダンスをしたか、敵を驚かせるのに使った。現生のイトトンボと同じく、森の小川の上で小さな昆虫を狩り、空中や葉の上から捕らえていた。"
+  },
+  {
    "k": "A slender sea scorpion about 15 cm long, known from exceptionally preserved fossils in South Africa that even show its muscles and gills. It had short, spiny front legs to grab prey, long walking legs and a pair of big swimming paddles ending in a claw. A quick hunter, it lived in cold seas at the end of the Ordovician.",
    "v": "体長約15センチの細身のウミサソリで、筋肉やえらまで残る南アフリカの保存状態の極めて良い化石で知られる。獲物をつかむための棘のある短い前脚、長い歩脚、そして先端に爪のある大きな遊泳用のパドルを1対もっていた。すばやい狩人で、オルドビス紀末の冷たい海に暮らしていた。"
   },
   {
    "k": "A slender spiny shark about 30 centimetres long from the Middle Devonian lakes of Scotland, about 390 million years ago. A sharp spine stood in front of each fin and its body was covered in tiny scales. It had no teeth and swam with its large mouth open, gulping small swimming prey, often in big shoals.",
    "v": "約3億9000万年前、デボン紀中期のスコットランドの湖にすんでいた体長約30センチのほっそりした棘魚類。どのひれの前にも鋭いとげが立ち、体は小さなうろこで覆われていた。歯はなく、大きな口を開けて泳ぎながら小さな獲物を飲み込み、しばしば大きな群れをつくった。"
+  },
+  {
+   "k": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. Its lineage survived the great Permian extinction into the Triassic.",
+   "v": "石炭紀の森にいた細長い翅のない昆虫で、体長は最大3cm。長い尾糸が1本だけあり、左右の尾毛はなかった。イシノミのように背中が盛り上がり、口のそばに長い触肢があったが、腹部の各節の下にはまだ脚のような小さな突起が残っていた。多くの脚を持っていた祖先のなごりである。おそらくトクサやシダの間をよじ登り、胞子や植物のくずをかじっていた。その系統はペルム紀の大量絶滅を生き延び、三畳紀まで続いた。"
   },
   {
    "k": "A slender worm several centimetres long, a cousin of the priapulid worms, whose body was divided into many fine rings studded with tiny plates. At its front was a proboscis ringed with small hooks that it could shoot out to grip the mud as it burrowed. It lived in and on the soft sea floor.",
@@ -1033,12 +1069,20 @@
    "v": "長さ約2センチの、なめらかな楕円形の小さな二枚貝で、やわらかい海底に半分埋もれて暮らし、泥の中の有機物を食べていた。殻の内側に8対の独立した筋肉の痕があることで有名で、これはより単純な単殻の軟体動物に似ており、二枚貝がどのように進化したかを示す手がかりとなっている。"
   },
   {
+   "k": "A small, soft, caterpillar-like grub from the coal-swamp forests of about 311 million years ago, one of the oldest known larvae of an insect that went through a pupal stage. It had a small head with chewing mouthparts suited to eating plants, three pairs of short legs behind the head and stubby leg-like bumps along its abdomen. It shows that the split between grub-like young and winged adults, the recipe later used by beetles, flies, wasps and butterflies, had already begun.",
+   "v": "約3億1100万年前の石炭紀の沼地の森にいた、小さく柔らかなイモムシ型の幼虫で、蛹の時期を経る昆虫の幼虫としては最古級のもの。小さな頭には植物をかじるのに向いた口器があり、頭の後ろに3対の短い脚、腹には短くずんぐりした脚のような突起が並んでいた。のちに甲虫・ハエ・ハチ・チョウが大成功を収める「イモムシ型の幼虫と翅のある成虫」という分業が、すでに始まっていたことを示している。"
+  },
+  {
    "k": "A small, strongly swollen clam about 3 cm across from the Silurian of Europe and North Africa. Its rounded shell had prominent beaks and strong radiating ribs cut by growth lines into rows of beads. It was common in dark, muddy seas, where it may have hung on floating seaweed or other objects by threads and filtered food from the water.",
    "v": "ヨーロッパと北アフリカのシルル紀から知られる、幅約3cmの小さく強く膨らんだ二枚貝。丸い殻には目立つ殻頂と強い放射肋があり、肋は成長線で区切られて数珠状の列になっていた。暗く泥の多い海に多く見られ、足糸で浮遊する海藻などにぶら下がり、水中から餌をこし取っていたのかもしれない。"
   },
   {
    "k": "A smooth, rounded trilobite about 8 cm long from the Silurian reefs of England. Its head and tail shields were so smooth and swollen that they look almost featureless, with large crescent-shaped eyes set far back. It sheltered in hollows of the reef and could roll up into a tight ball when threatened.",
    "v": "イングランドのシルル紀の礁から知られる、全長約8cmの滑らかで丸みを帯びた三葉虫。頭と尾の甲は非常に滑らかで膨らんでおり、ほとんど特徴がないように見え、大きな三日月形の目が後ろの方についていた。礁のくぼみに身を隠し、危険を感じると体をきつく丸めてボール状になることができた。"
+  },
+  {
+   "k": "A snakefly from the Middle Jurassic forests of northern China, about 165 million years ago, named for its long neck: the first segment of its thorax was stretched into a slender stalk carrying a flat head. It had four clear, net-veined wings, and like living snakeflies it probably hunted aphids and other small soft insects on bark, striking forward with its head like a snake. It belongs to a family of its own that bridges the two main branches of the snakefly family tree.",
+   "v": "約1億6500万年前、ジュラ紀中期の中国北部の森にいたラクダムシで、「長い首」にちなんで名づけられた。胸の第1節が細い柄のように伸び、その先に平たい頭がついていた。網目状の翅脈をもつ透明な翅が4枚あり、現生のラクダムシと同じく、樹皮の上でアブラムシなどの柔らかい小さな虫を、ヘビのように頭を突き出して捕らえていたと考えられる。独自の科に分類され、ラクダムシの系統樹の2つの主要な枝をつなぐ存在である。"
   },
   {
    "k": "A soft, onion-shaped animal up to about 8 cm tall from South Australia, about 555 million years old. Its broad base was divided into rounded lobes and narrowed into a slim neck with an opening at the top. It is often compared with sea anemones, sitting half buried in the sand and catching small prey drifting by.",
@@ -1121,6 +1165,10 @@
    "v": "イングランドとニューファンドランドで見つかった、高さ約50cmに達する細長い葉状体で、約5億6000万年前に生きていた。長い裸の柄が槍形の葉を海底から持ち上げ、埋もれた幅広い円盤で固定され、単純な枝が正中線からまっすぐ伸びていた。その高さによって、周囲の低い葉状体より上の水に届いた。"
   },
   {
+   "k": "A tangle-veined fly from the Early Cretaceous of north-eastern China: a stout, bee-like fly with large eyes, long narrow wings and a long, needle-thin proboscis. It probably hovered in front of plants and sipped nectar or sugary droplets from deep within them, carrying pollen from plant to plant as it went. Long-tongued flies like it were among the first insect pollinators, at work before and alongside the first flowering plants.",
+   "v": "中国東北部の白亜紀前期にいたネメストリナ科（網翅アブ）のハエで、ハチのようにずんぐりした体に大きな眼、細長い翅、そして針のように細く長い口吻をもつ。植物の前でホバリングし、奥深くにある花蜜や甘い液滴を吸いながら、花粉を株から株へ運んでいたと考えられる。こうした長い口吻のハエは最初期の送粉昆虫で、最初の花をつける植物が現れる前から、またそれと並んで働いていた。"
+  },
+  {
    "k": "A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
    "v": "体長約1メートルの分椎類の両生類で、約3億1500万年前のカナダ・ノバスコシア州の石炭林の地層から見つかり、その骨格は巨大なヒカゲノカズラ類の木の空洞になった切り株の中から発見された。大きな目のある平たく幅広い頭をもち、頭骨の後ろには鼓膜があったと思われる切れ込みがあり、がっしりした体と丈夫な脚をもっていた。林床で昆虫やヤスデ、より小さな動物を狩っていた。"
   },
@@ -1169,6 +1217,10 @@
    "v": "南オーストラリアで見つかった、差し渡し約1cmの小さなドーム形の円盤で、約5億5500万年前に生きていた。中央にくぼんだ五芒星があり、縁を短い隆起が取り巻いていた。その五放射相称から、ヒトデやウニの仲間である棘皮動物の最古の一つだったとする研究者もいる。名前はアドニャマサナ族の伝承に登場する巨大な蛇に由来する。"
   },
   {
+   "k": "A tiny flat insect 4-5 mm long, found in 99-million-year-old amber from Myanmar, with a head unlike any other insect's: a flat triangle set on a long neck, with the bulging eyes at its two upper corners. By turning its head it could probably see almost all the way behind it. It had long thin legs and lived on tree bark, perhaps hunting mites, worms and fungi in the crevices. Its strange looks led to a new order being named for it, though some experts think it is the young of a cockroach-like insect.",
+   "v": "ミャンマーの9900万年前の琥珀から見つかった体長4〜5mmの平たい小さな昆虫で、頭はほかのどの昆虫とも違う。長い首の上に平たい三角形がのり、上の2つの角に飛び出した目がある。頭を回すと、ほぼ真後ろまで見えたと考えられる。細長い脚を持ち、木の皮の上で暮らし、すき間でダニや小さな虫を狩ったり菌類を食べたりしていたのかもしれない。その奇妙な姿から新しい目が設けられたが、ゴキブリに近い昆虫の幼虫だと考える専門家もいる。"
+  },
+  {
    "k": "A tiny nematode whose adults, only a few millimetres long, live briefly in the gut of a meat-eating mammal; the newborn larvae travel through the blood into muscle and coil up inside a muscle cell, which they rebuild into a lemon-shaped capsule that can keep them alive for years. The cycle continues when another animal eats the meat, so it passes between pigs, rats, bears, foxes and people. In humans it causes trichinosis, long spread by undercooked pork.",
    "v": "微小な線虫で、体長数ミリの成虫は肉食の哺乳類の腸に短期間すむ。生まれた幼虫は血液に乗って筋肉に入り、1個の筋細胞の中で丸まり、その細胞をレモン形のカプセルに作り変えて何年も生き延びる。別の動物がその肉を食べると生活環が続くため、ブタ、ネズミ、クマ、キツネ、ヒトの間を渡り歩く。ヒトでは旋毛虫症を起こし、長いあいだ生焼けの豚肉で広まってきた。"
   },
@@ -1205,6 +1257,14 @@
    "v": "体長1センチ足らずの、目のない豆のような小さな節足動物で、ほぼ同じ大きさの頭部と尾部がわずか2つの胸節でつながっている。カンブリア紀後期のスカンディナヴィアの海に群れをなして暮らし、脚や幼生まで精細に保存された化石もある。二枚貝のように体を閉じて身を守れるが、小さすぎて反撃はできない。"
   },
   {
+   "k": "A tiny, flightless scorpionfly only 3-5 mm long, glossy bronze-black with a long downturned beak and long thin legs. It is active in the depths of winter, walking and hopping over the snow of mossy woods and heaths to find a mate, and both larvae and adults feed on moss. The male's wings are reduced to curved bristles, which he uses to hold the female on his back while mating. Scorpionflies are among the oldest insects with a pupal stage, going back to the Permian.",
+   "v": "体長わずか3〜5mmの飛べない小さなシリアゲムシで、光沢のある青銅色がかった黒い体に、下向きに曲がった長いくちばしと細長い脚をもつ。真冬に最も活発になり、苔むした林やヒースの雪の上を歩いたり跳ねたりして相手を探し、幼虫も成虫もコケを食べる。オスの翅は曲がった剛毛状に退化しており、交尾のときにメスを背中に乗せて押さえるのに使う。シリアゲムシ類はペルム紀にさかのぼる、最古の完全変態昆虫のひとつである。"
+  },
+  {
+   "k": "A tiny, soft, pale green bug 3-4 mm long with long legs and two little tubes on its rear, which sits on peas and clover sucking their sap. In summer the colony is all females that give birth to live young without mating, already pregnant with the next generation, so a single aphid can leave billions of descendants in one season. When plants get crowded or predators come, winged daughters are born that fly off to new plants. Aphids have sucked plant sap since the Triassic.",
+   "v": "体長3〜4mmの小さく柔らかい淡い緑色の虫で、脚が長く、腹の後ろに2本の小さな管がある。エンドウやクローバーにとまって汁を吸う。夏の群れはすべてメスで、交尾せずに子を産み、生まれた子はすでに次の世代を体内に宿している。そのため1匹のアブラムシが1シーズンで何十億もの子孫を残せる。植物が混み合ったり天敵が来たりすると、翅のある娘が生まれて新しい植物へ飛んでいく。アブラムシは三畳紀から植物の汁を吸ってきた。"
+  },
+  {
    "k": "A tiny, wingless insect about 8 millimetres long from the Late Devonian of Strud in Belgium, about 370 million years old, and one of the oldest complete insects known. It had long antennae, six legs, a segmented abdomen and the jaws of a chewing, generalist feeder, and looks like a young nymph. It lived on land among the first forests, long before any insect is known to have flown.",
    "v": "体長約8ミリの小さな翅のない昆虫で、ベルギーのストルドにある約3億7000万年前の後期デボン紀の地層から見つかった、知られている最古の完全な昆虫の一つ。長い触角、6本の脚、節に分かれた腹部、何でもかじる雑食者の顎を持ち、若い幼虫のような姿をしている。最初の森の間の陸上で暮らしており、飛ぶ昆虫が知られるよりずっと前の存在である。"
   },
@@ -1227,6 +1287,10 @@
   {
    "k": "A velvet worm about 5 centimetres long from the Mazon Creek fossil beds of Illinois, about 309 million years old, one of very few fossils of these soft-bodied animals. It looked like a caterpillar, with a soft, ringed body, a pair of antennae and many pairs of stubby legs. It belongs to the line that leads to today's velvet worms, which hunt small animals on damp forest floors by spraying them with sticky slime.",
    "v": "約3億900万年前のイリノイ州のマゾン・クリーク化石層から見つかった体長約5センチメートルのカギムシで、こうした柔らかい体の動物の化石としてはきわめて珍しいものの一つ。イモムシのような姿で、柔らかい環状の体、1対の触角、たくさんのずんぐりした脚をもっていた。湿った林床で小動物にねばねばした粘液を吹きかけて狩りをする現在のカギムシへとつながる系統に属している。"
+  },
+  {
+   "k": "A velvety brown cricket 4-5 cm long that lives underground, with huge spade-like front legs shaped much like a mole's paws and a tough, armoured shield over its front. It digs tunnels through damp soil, eating roots, grubs and worms, and the female guards her eggs in a nest chamber. The male sings from a burrow flared like a double horn that amplifies his churring song so it carries hundreds of metres. It can also swim and, on warm nights, fly. Mole crickets were already digging in the Cretaceous.",
+   "v": "地下で暮らす体長4〜5cmのビロードのような褐色のコオロギの仲間で、モグラの手によく似た巨大なシャベル状の前脚と、体の前を覆う硬いよろいのような背板を持つ。湿った土にトンネルを掘り、根や幼虫、ミミズを食べ、メスは巣室で卵を守る。オスは二つのラッパのように開いた巣穴の中で鳴き、巣穴がジーッという声を増幅して数百mも先まで届かせる。泳ぐこともでき、暖かい夜には飛ぶこともある。ケラは白亜紀にはすでに土を掘っていた。"
   },
   {
    "k": "A vetulicolian about 10 cm long from the Burgess Shale of Canada, one of the few found outside China. Its body was in two parts, a bulbous front section and a segmented rear section, joined by a narrow waist that was often twisted. It probably fed on particles from the water or the mud, and it is soft-bodied and harmless.",
@@ -1293,6 +1357,18 @@
    "v": "ヤンマ科"
   },
   {
+   "k": "Aethiocarenidae",
+   "v": "アエティオカレヌス科"
+  },
+  {
+   "k": "Aethiocarenodea",
+   "v": "アエティオカレヌス目"
+  },
+  {
+   "k": "Aethiocarenus",
+   "v": "アエティオカレヌス"
+  },
+  {
    "k": "African Eye Worm",
    "v": "ロア糸状虫"
   },
@@ -1351,6 +1427,10 @@
   {
    "k": "Ampullariidae",
    "v": "リンゴガイ科"
+  },
+  {
+   "k": "An African termite that builds the biggest insect homes on Earth: clay mounds up to 9 m tall, with chimneys that keep the nest cool and fresh. Inside, the workers grow a fungus on combs of chewed plant matter and eat the fungus, while big-jawed soldiers 1.5 cm long guard the galleries and a queen as long as a finger lays some 20,000 eggs a day. A colony of millions can live for decades. Termites began farming fungus in the African forests about 30 million years ago.",
+   "v": "地球上で最大の昆虫のすみかを築くアフリカのシロアリ。高さ最大9mの粘土の塚には煙突があり、巣を涼しく新鮮な空気に保つ。内部では働きアリがかみ砕いた植物で作った菌園でキノコを育てて食べ、大きなあごを持つ体長1.5cmの兵アリが通路を守り、指ほどの長さの女王が1日に約2万個の卵を産む。数百万匹のコロニーは何十年も続く。シロアリは約3000万年前のアフリカの森でキノコの栽培を始めた。"
   },
   {
    "k": "An aglaspidid, a small extinct arthropod that looks like a cross between a trilobite and a horseshoe crab, a few centimetres long. It had a smooth, semicircular head shield with long side spines, eleven body segments with spiny tips and a long, slender tail spine. It crawled over the sea floor scavenging dead animals and other scraps.",
@@ -1461,12 +1541,24 @@
    "v": "アンフェスタ"
   },
   {
+   "k": "Anostostomatidae",
+   "v": "アノストストマ科"
+  },
+  {
    "k": "Antarctic Krill",
    "v": "ナンキョクオキアミ"
   },
   {
    "k": "Anthracosiidae",
    "v": "アントラコシア科"
+  },
+  {
+   "k": "Aphid",
+   "v": "アブラムシ"
+  },
+  {
+   "k": "Aphididae",
+   "v": "アブラムシ科"
   },
   {
    "k": "Aphroditidae",
@@ -1501,8 +1593,16 @@
    "v": "クモ下目"
   },
   {
+   "k": "Archaboilus",
+   "v": "アルカボイルス"
+  },
+  {
    "k": "Archaeocidaris",
    "v": "アルカエオキダリス"
+  },
+  {
+   "k": "Archaeognatha",
+   "v": "イシノミ目"
   },
   {
    "k": "Archaeolepis",
@@ -1555,6 +1655,10 @@
   {
    "k": "Ascarididae",
    "v": "回虫科"
+  },
+  {
+   "k": "Asilidae",
+   "v": "ムシヒキアブ科"
   },
   {
    "k": "Askeptosaurus",
@@ -1729,6 +1833,10 @@
    "v": "リネウス・ロンギッシムス"
   },
   {
+   "k": "Boreidae",
+   "v": "ユキシリアゲムシ科"
+  },
+  {
    "k": "Bornean Orangutan",
    "v": "ボルネオオランウータン"
   },
@@ -1749,8 +1857,16 @@
    "v": "ブラドガティア"
   },
   {
+   "k": "Bristletail",
+   "v": "イシノミ"
+  },
+  {
    "k": "Brontoscorpio",
    "v": "ブロントスコルピオ"
+  },
+  {
+   "k": "Buff-tailed Bumblebee",
+   "v": "セイヨウオオマルハナバチ"
   },
   {
    "k": "Bulbs of dry steppes and hills with round heads of small flowers.",
@@ -1771,6 +1887,10 @@
   {
    "k": "C. elegans",
    "v": "シー・エレガンス"
+  },
+  {
+   "k": "Caddisfly",
+   "v": "トビケラ"
   },
   {
    "k": "Caelifera",
@@ -2037,6 +2157,10 @@
    "v": "カニ"
   },
   {
+   "k": "Cricket",
+   "v": "コオロギ"
+  },
+  {
    "k": "Cricket Horsehair Worm",
    "v": "コオロギハリガネムシ"
   },
@@ -2069,12 +2193,24 @@
    "v": "ダクチリオセラス"
   },
   {
+   "k": "Damselfly",
+   "v": "イトトンボ"
+  },
+  {
    "k": "Daonella",
    "v": "ダオネラ"
   },
   {
    "k": "Dapedium",
    "v": "ダペディウム"
+  },
+  {
+   "k": "Dasyleptidae",
+   "v": "ダシレプトゥス科"
+  },
+  {
+   "k": "Dasyleptus",
+   "v": "ダシレプトゥス"
   },
   {
    "k": "Deathstalker",
@@ -2193,8 +2329,16 @@
    "v": "サンカクアタマウズムシ科"
   },
   {
+   "k": "Dytiscidae",
+   "v": "ゲンゴロウ科"
+  },
+  {
    "k": "Eagle",
    "v": "ワシ"
+  },
+  {
+   "k": "Early holometabolan",
+   "v": "初期の完全変態昆虫"
   },
   {
    "k": "Early legume herbs",
@@ -2273,6 +2417,10 @@
    "v": "エノプルス目"
   },
   {
+   "k": "Ensifera",
+   "v": "キリギリス亜目"
+  },
+  {
    "k": "Eoarthropleura",
    "v": "エオアースロプレウラ"
   },
@@ -2349,12 +2497,24 @@
    "v": "ヨーロッパ最大の甲虫で、雄は栗赤色の巨大な角のような大あごを含めて最大8センチになる。ライバルの雄は木の幹の上で大あごを使って組み合い、相手を持ち上げて投げ落とそうとする。幼虫は地中で朽ち木を食べて3〜7年を過ごし、寿命の短い成虫は樹液をなめるだけである。クワガタムシはジュラ紀にはすでに存在していた。"
   },
   {
+   "k": "Europe's largest caddisfly, 2-2.5 cm long with a wingspan of up to 6 cm: a moth-like insect with hairy grey-brown wings folded like a roof over its back and very long antennae. Its larva lives in still and slow fresh water inside a portable tube that it spins from silk and covers with a neat spiral of cut plant pieces, and eats water plants and small animals. The adults fly at dusk near lakes and barely feed. Caddisflies, close cousins of the moths, have lived in fresh water since the Triassic.",
+   "v": "ヨーロッパ最大のトビケラで、体長2〜2.5cm、翅を広げると最大6cm。ガに似た姿で、毛の生えた灰褐色の翅を屋根のように背中にたたみ、触角はとても長い。幼虫は止水や緩やかな流れにすみ、絹を紡いで作った持ち運べる筒の中で暮らす。筒の外側には切り取った植物片をきれいな螺旋状に貼りつけ、水草や小動物を食べる。成虫は夕暮れに湖のそばを飛び、ほとんど食べない。ガの近縁であるトビケラは三畳紀から淡水で暮らしてきた。"
+  },
+  {
    "k": "Europe's largest land snail, with a globe-shaped, creamy-brown shell about 4-5 cm across, living in open woods, hedges and limestone grassland. It feeds on soft plants and spends the winter dug into the soil, its shell sealed with a chalky lid. Prized as escargot since Roman times, it is protected in many countries, and most snails eaten today are farmed.",
    "v": "ヨーロッパ最大の陸生巻貝で、クリーム色がかった褐色の球形の殻は幅約4〜5センチ。明るい林や生け垣、石灰岩の草地にすむ。柔らかい植物を食べ、冬は土にもぐり、石灰質のふたで殻口を閉じて過ごす。ローマ時代からエスカルゴとして珍重され、多くの国で保護されており、今日食べられるものの多くは養殖である。"
   },
   {
    "k": "Europe's largest mayfly, its yellowish-brown body 3-4 cm long with two tail filaments that take it to about 12 cm. The larvae spend three years in burrows in the clay of river beds, eating decaying matter. In early summer the adults emerge all at once in vast swarms over the river, the 'blooming of the Tisza', mate, lay their eggs on the water and die within a few hours. Mayflies are among the oldest winged insects still alive.",
    "v": "ヨーロッパ最大のカゲロウで、黄褐色の体は3〜4センチ、2本の尾をあわせると約12センチになる。幼虫は川底の粘土に掘った巣穴で3年を過ごし、腐った有機物を食べる。初夏、成虫は川の上でいっせいに羽化して巨大な群れとなり（「ティサ川の開花」）、交尾して水面に産卵し、数時間のうちに死ぬ。カゲロウは現存する最も古い有翅昆虫のひとつである。"
+  },
+  {
+   "k": "European Antlion",
+   "v": "ヨーロッパウスバカゲロウ"
+  },
+  {
+   "k": "European Mole Cricket",
+   "v": "ヨーロッパケラ"
   },
   {
    "k": "European Stag Beetle",
@@ -2389,6 +2549,10 @@
    "v": "羽状の葉の上に平らな白い花序。草原からツンドラまで育つ。"
   },
   {
+   "k": "Florinemestrius",
+   "v": "フロリネメストリウス"
+  },
+  {
    "k": "Florissant Tsetse Fly",
    "v": "フロリサントのツェツェバエ"
   },
@@ -2411,6 +2575,10 @@
   {
    "k": "Fringed Jumping Spider",
    "v": "ポーシャ・フィンブリアタ"
+  },
+  {
+   "k": "Fungus-farming Termite",
+   "v": "オオキノコシロアリ"
   },
   {
    "k": "Furca",
@@ -2465,8 +2633,16 @@
    "v": "オブドゥロドン"
   },
   {
+   "k": "Giant Robber Fly",
+   "v": "オオムシヒキ（サタナス）"
+  },
+  {
    "k": "Giant Roundworm",
    "v": "ヒト回虫"
+  },
+  {
+   "k": "Giant Salmonfly",
+   "v": "ジャイアントサーモンフライ"
   },
   {
    "k": "Giant Sea Biscuit",
@@ -2549,6 +2725,14 @@
    "v": "オオウミガラス"
   },
   {
+   "k": "Great Diving Beetle",
+   "v": "ゲンゴロウ（ヨーロッパ）"
+  },
+  {
+   "k": "Great Red Sedge",
+   "v": "オオトビケラ"
+  },
+  {
    "k": "Great Scallop",
    "v": "ヨーロッパホタテガイ"
   },
@@ -2585,6 +2769,10 @@
    "v": "ツル目"
   },
   {
+   "k": "Gryllotalpidae",
+   "v": "ケラ科"
+  },
+  {
    "k": "Gryphaea",
    "v": "グリファエア"
   },
@@ -2599,6 +2787,10 @@
   {
    "k": "Haast's Eagle",
    "v": "ハルパゴルニスワシ"
+  },
+  {
+   "k": "Haglidae",
+   "v": "ハグラ科"
   },
   {
    "k": "Hallopora",
@@ -2705,6 +2897,10 @@
    "v": "ハリガネムシ"
   },
   {
+   "k": "Human Louse",
+   "v": "ヒトジラミ"
+  },
+  {
    "k": "Hurdia",
    "v": "フルディア"
   },
@@ -2723,6 +2919,10 @@
   {
    "k": "Ianthasaurus",
    "v": "イアンタサウルス"
+  },
+  {
+   "k": "Ichneumonidae",
+   "v": "ヒメバチ科"
   },
   {
    "k": "Inaria",
@@ -2771,6 +2971,14 @@
   {
    "k": "Jurarchaea",
    "v": "ユラルカエア"
+  },
+  {
+   "k": "Juroraphidia",
+   "v": "ジュロラフィディア"
+  },
+  {
+   "k": "Juroraphidiidae",
+   "v": "ジュロラフィディア科"
   },
   {
    "k": "Kakapo",
@@ -2849,6 +3057,10 @@
    "v": "レピダステル"
   },
   {
+   "k": "Lepismatidae",
+   "v": "シミ科"
+  },
+  {
    "k": "Leptodus",
    "v": "レプトドゥス"
   },
@@ -2913,6 +3125,10 @@
    "v": "ロブスター"
   },
   {
+   "k": "Long-tailed Giant Ichneumon",
+   "v": "オナガオオヒメバチ"
+  },
+  {
    "k": "Longipterygidae",
    "v": "ロンギプテリクス科"
   },
@@ -2931,6 +3147,10 @@
   {
    "k": "Lotosaurus",
    "v": "ロトサウルス"
+  },
+  {
+   "k": "Louse",
+   "v": "シラミ"
   },
   {
    "k": "Lucanidae",
@@ -3141,6 +3361,10 @@
    "v": "単後吸盤亜綱"
   },
   {
+   "k": "Monura",
+   "v": "単尾亜目"
+  },
+  {
    "k": "Moth",
    "v": "ガ"
   },
@@ -3167,6 +3391,10 @@
   {
    "k": "Myida",
    "v": "オオノガイ目"
+  },
+  {
+   "k": "Myrmeleontidae",
+   "v": "ウスバカゲロウ科"
   },
   {
    "k": "Mytilida",
@@ -3215,6 +3443,10 @@
   {
    "k": "Nemertea",
    "v": "紐形動物門"
+  },
+  {
+   "k": "Nemestrinidae",
+   "v": "ネメストリナ科"
   },
   {
    "k": "Neomphalida",
@@ -3301,6 +3533,10 @@
    "v": "オンコプリスティス"
   },
   {
+   "k": "One of North America's largest wasps: a slender reddish-brown and yellow ichneumon whose female, about 4-5 cm long, trails a hair-thin egg-laying drill about twice her body length. She walks over dead and dying trees, senses the grubs of horntail wood wasps deep inside, bores her drill straight down through the wood and lays an egg on the grub, which her larva then eats alive. Despite its fearsome look it cannot sting people. Ichneumon wasps, the largest family of parasitoids, go back to the Cretaceous.",
+   "v": "北アメリカ最大級のハチで、赤褐色に黄色の模様をもつほっそりしたヒメバチ。体長4〜5cmほどのメスは、体の約2倍もある髪の毛のように細い産卵管を後ろに引きずっている。枯れた木や弱った木の上を歩き回って、材の奥深くにいるキバチの幼虫を感じ取ると、産卵管を木にまっすぐ突き通して幼虫に卵を産みつけ、孵った幼虫は宿主を生きたまま食べる。恐ろしげな見た目に反して人を刺すことはできない。寄生バチ最大の科であるヒメバチ科は白亜紀にさかのぼる。"
+  },
+  {
    "k": "One of the commonest arthropods of the Burgess Shale, about 5 cm long, with its head and front body enclosed in a two-halved, clam-like shell. Below the shell were pairs of walking legs, and behind it a segmented abdomen ended in a forked tail. It walked over the seabed stirring up the mud with its spiny limbs to pick out food. Its shell gives it some protection, but it has no real weapons.",
    "v": "バージェス頁岩で最も多い節足動物の一つで、体長約5センチ。頭と体の前半が二枚貝のような2枚の殻に包まれていた。殻の下には対になった歩脚があり、後ろには体節のある腹部が伸びて二又の尾で終わる。海底を歩き、とげのある脚で泥をかき回して餌を探した。殻である程度守られるが、武器らしいものはない。"
   },
@@ -3375,6 +3611,10 @@
   {
    "k": "One of the largest moths in the world, of the forests of South and Southeast Asia, its russet wings spanning up to about 25 cm. The hooked tips of the forewings are patterned like a snake's head, and a disturbed moth drops and flaps them to scare off predators. The adults have no working mouth and live only one or two weeks on the fat stored by the caterpillar; males find females by scent with their feathery antennae.",
    "v": "南アジアと東南アジアの森にすむ世界最大級のガで、赤褐色の翅は開長約25センチに達する。前翅の鉤状の先端はヘビの頭のような模様で、驚いたガは落下してそれをはためかせ捕食者を脅かす。成虫には機能する口がなく、幼虫が蓄えた脂肪だけで1〜2週間生きる。雄は羽毛のような触角で雌のにおいをたどる。"
+  },
+  {
+   "k": "One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous.",
+   "v": "世界最大級のムシヒキアブで、体長およそ5〜6cm。黒く剛毛の多いハエで、巨大な複眼、硬い毛でできたひげ、とげのある頑丈な脚をもち、中央アジアとその周辺の乾いたステップや半砂漠にすむ。止まり木で待ち伏せし、飛び出してバッタやトンボ、スズメバチ、ミツバチなど大きな虫を空中でつかみ、短い口吻で刺して、獲物を麻痺させ体の中身を溶かす唾液を注入する。ムシヒキアブ類は白亜紀から空中で狩りをしてきた。"
   },
   {
    "k": "One of the largest sea snails that ever lived, from the middle Eocene seas of the Paris Basin, with a tall, slender, spiral shell up to about 1 m long and a row of knobs winding round its many whorls. It crept slowly over sandy, sunlit sea floors grazing algae and detritus. A single relative, the bell-tower snail of Australia, survives today.",
@@ -3617,8 +3857,20 @@
    "v": "パラプゾシア"
   },
   {
+   "k": "Parasitoid wasp",
+   "v": "寄生バチ"
+  },
+  {
+   "k": "Pea Aphid",
+   "v": "エンドウヒゲナガアブラムシ"
+  },
+  {
    "k": "Pea-family herb whose root nodules feed the soil with nitrogen.",
    "v": "根粒で土に窒素を与えるマメ科の草。"
+  },
+  {
+   "k": "Pediculidae",
+   "v": "ヒトジラミ科"
   },
   {
    "k": "Pelican spider",
@@ -3685,6 +3937,10 @@
    "v": "フラグモセラス"
   },
   {
+   "k": "Phryganeidae",
+   "v": "トビケラ科"
+  },
+  {
    "k": "Phylliidae",
    "v": "コノハムシ科"
   },
@@ -3725,8 +3981,16 @@
    "v": "プラティケラス"
   },
   {
+   "k": "Platycnemididae",
+   "v": "モノサシトンボ科"
+  },
+  {
    "k": "Platyhystrix",
    "v": "プラティヒストリクス"
+  },
+  {
+   "k": "Plecoptera",
+   "v": "カワゲラ目"
   },
   {
    "k": "Pleurosaurus",
@@ -3857,8 +4121,16 @@
    "v": "ニセツノヒラムシ科"
   },
   {
+   "k": "Psocodea",
+   "v": "咀顎目"
+  },
+  {
    "k": "Pterodaustro",
    "v": "プテロダウストロ"
+  },
+  {
+   "k": "Pteronarcyidae",
+   "v": "プテロナルキス科"
   },
   {
    "k": "Pteropod",
@@ -3897,12 +4169,20 @@
    "v": "オオハシ科"
   },
   {
+   "k": "Raphidioptera",
+   "v": "ラクダムシ目"
+  },
+  {
    "k": "Red clover",
    "v": "アカツメクサ"
   },
   {
    "k": "Red-hot poker",
    "v": "トリトマ"
+  },
+  {
+   "k": "Reduviidae",
+   "v": "サシガメ科"
   },
   {
    "k": "Retiophyllia",
@@ -4133,12 +4413,24 @@
    "v": "シルロレピス"
   },
   {
+   "k": "Silverfish",
+   "v": "シミ"
+  },
+  {
    "k": "Simosuchus",
    "v": "シモスクス"
   },
   {
    "k": "Sinotubulites",
    "v": "シノツブリテス"
+  },
+  {
+   "k": "Snakefly",
+   "v": "ラクダムシ"
+  },
+  {
+   "k": "Snow Scorpionfly",
+   "v": "ユキシリアゲムシ"
   },
   {
    "k": "Snowy Owl",
@@ -4201,6 +4493,10 @@
    "v": "イカ"
   },
   {
+   "k": "Srokalarva",
+   "v": "スロカラルヴァ"
+  },
+  {
    "k": "Stanleycaris",
    "v": "スタンレイカリス"
   },
@@ -4213,6 +4509,10 @@
    "v": "ステップバイソン"
   },
   {
+   "k": "Sternorrhyncha",
+   "v": "腹吻亜目"
+  },
+  {
    "k": "Stick insect",
    "v": "ナナフシ"
   },
@@ -4223,6 +4523,10 @@
   {
    "k": "Stirton's Thunderbird",
    "v": "ドロモルニス"
+  },
+  {
+   "k": "Stonefly",
+   "v": "カワゲラ"
   },
   {
    "k": "Striatolamia",
@@ -4321,6 +4625,10 @@
    "v": "「凧揚げをする者」と呼ばれる全長約1cmの小さな節足動物で、イングランドのシルル紀から知られ、2016年に記載された。非常に長い触角を持ち、体節ごとに両側へ長い棘が伸びていた。背中には長く細い糸で結ばれた10個の小さなカプセルが浮かんでおり、これはおそらく自分の子どもで、凧のように引き連れられていた。ほかのどの動物にも見られない子育ての形である。"
   },
   {
+   "k": "The European antlion's larva, the doodlebug, is a plump, bristly, sand-coloured grub about 1-1.5 cm long with a pair of huge, toothed, sickle-shaped jaws. It digs a cone-shaped pit in dry sand by walking backwards in spirals and waits buried at the bottom; when an ant slips in, it flicks sand at it, seizes it and sucks it dry through its hollow jaws. After two or three years it pupates in a ball of sand and silk and emerges as a slender, lacewing-like adult that flies at night. Antlions are known since the Cretaceous.",
+   "v": "ヨーロッパウスバカゲロウの幼虫、いわゆるアリジゴクは、体長1〜1.5cmほどの丸々とした毛深い砂色の虫で、歯の並んだ巨大な鎌形の大あごをもつ。後ろ向きに渦を巻くように歩いて乾いた砂にすり鉢状の巣穴を掘り、その底に埋もれて待つ。アリが滑り落ちると砂を浴びせ、つかまえて中空の大あごから体液を吸い尽くす。2〜3年後に砂と糸でできた繭の中で蛹になり、夜に飛ぶほっそりしたクサカゲロウのような成虫になる。ウスバカゲロウ類は白亜紀から知られている。"
+  },
+  {
    "k": "The classic 'fish-lizard' of the Early Jurassic seas of Europe, about 200-190 million years ago, made famous by Mary Anning's finds at Lyme Regis. About 2 metres long and shaped like a dolphin, it had a long, toothy snout, large eyes, broad front flippers, a fleshy dorsal fin and a crescent-shaped tail. It hunted fish and squid-like belemnites and gave birth to live young at sea.",
    "v": "ヨーロッパの前期ジュラ紀、約2億〜1億9000万年前の海にすんだ典型的な「魚トカゲ」で、メアリー・アニングがライム・レジスで発見したことで有名。全長約2メートルでイルカのような姿をしており、歯の並んだ長い吻、大きな目、幅広い前ひれ、肉質の背びれ、三日月形の尾びれをもっていた。魚やイカに似たベレムナイトを狩り、海の中で子を産んだ。"
   },
@@ -4339,6 +4647,10 @@
   {
    "k": "The first dinosaur ever given a scientific name, in 1824, from Middle Jurassic rocks of England about 166 million years old. It was a heavy predator 6-7 metres long, with a long, low skull full of blade-like serrated teeth and short but very powerful arms ending in three big hooked claws. It hunted plant-eating dinosaurs along the coasts and river plains of a warm island landscape.",
    "v": "1824年、最初に学名がつけられた恐竜で、イングランドの約1億6600万年前の中期ジュラ紀の地層から見つかった。全長6〜7メートルのがっしりした捕食者で、長く低い頭骨には刃のような鋸歯状の歯が並び、短いが非常に力強い腕の先には大きな鉤爪が3本あった。温暖な島々の海岸や河川の平野で植物食恐竜を狩っていた。"
+  },
+  {
+   "k": "The giant weta of New Zealand, one of the heaviest insects in the world: up to 10 cm long and once weighed at 71 g, heavier than a sparrow. Brown and wingless, with a heavy armoured body and long spiny hind legs, it lives in trees, eating leaves at night and raising its spiky legs to kick at attackers. On islands with no native land mammals, wētā filled the role of mice, but rats brought by people have wiped it out everywhere except one island and places it has been returned to.",
+   "v": "ニュージーランドの巨大なウェタで、世界で最も重い昆虫の一つ。体長は最大10cm、71gと計測されたものもあり、スズメより重い。褐色で翅がなく、重いよろいのような体と長いとげのある後ろ脚を持つ。木の上で暮らし、夜に葉を食べ、襲われるととげだらけの脚を振り上げて蹴りつける。在来の陸生哺乳類がいない島々で、ウェタはネズミの役割を果たしていたが、人が持ち込んだネズミによって、一つの島と再導入された場所以外では姿を消した。"
   },
   {
    "k": "The great wild bison of the Ice Age mammoth steppe, from Europe across Siberia to Alaska, up to 3 m long and 2 m tall at the shoulder. It had a towering hump, a shaggy dark mane and long, curving horns, and is the bison painted on the walls of Lascaux and Altamira. Herds grazed the cold grasslands and fed wolves, lions and human hunters.",
@@ -4605,6 +4917,10 @@
    "v": "旋毛虫科"
   },
   {
+   "k": "Trichoptera",
+   "v": "トビケラ目"
+  },
+  {
    "k": "Tricladida",
    "v": "三岐腸目"
   },
@@ -4651,6 +4967,10 @@
   {
    "k": "Turritellidae",
    "v": "キリガイダマシ科"
+  },
+  {
+   "k": "Two-spotted Assassin Bug",
+   "v": "フタモンサシガメ"
   },
   {
    "k": "Uintacrinus",
@@ -4753,6 +5073,10 @@
    "v": "蠕虫"
   },
   {
+   "k": "Wētāpunga",
+   "v": "ウェタプンガ"
+  },
+  {
    "k": "Xenacanthus",
    "v": "クセナカントゥス"
   },
@@ -4785,6 +5109,10 @@
    "v": "黄色い杯形の花が太陽を追い、中の虫を温める。"
   },
   {
+   "k": "Yijenplatycnemis",
+   "v": "イジェンプラティクネミス"
+  },
+  {
    "k": "Yunnanozoon",
    "v": "ユンナノズーン"
   },
@@ -4799,6 +5127,14 @@
   {
    "k": "Zebra Mussel",
    "v": "カワホトトギスガイ"
+  },
+  {
+   "k": "Zygentoma",
+   "v": "シミ目"
+  },
+  {
+   "k": "Zygoptera",
+   "v": "イトトンボ亜目"
   },
   {
    "k": "{0}% less harm from poison and infection",

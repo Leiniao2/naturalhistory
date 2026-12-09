@@ -126,6 +126,17 @@
    ]
   },
   {
+   "group": "Aphid",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Apusomonad",
    "tags": [
     "Protist"
@@ -447,6 +458,17 @@
    ]
   },
   {
+   "group": "Bristletail",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Brittle star",
    "tags": [
     "Animal",
@@ -481,6 +503,18 @@
   },
   {
    "group": "Butterfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
+   ]
+  },
+  {
+   "group": "Caddisfly",
    "tags": [
     "Animal",
     "Bilaterian",
@@ -799,6 +833,17 @@
    ]
   },
   {
+   "group": "Cricket",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Crinoid",
    "tags": [
     "Animal",
@@ -856,6 +901,17 @@
     "Animal",
     "Bilaterian",
     "Echinoderm"
+   ]
+  },
+  {
+   "group": "Damselfly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -1150,6 +1206,18 @@
     "Archosaur",
     "Dinosaur",
     "Theropod"
+   ]
+  },
+  {
+   "group": "Early holometabolan",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -2347,6 +2415,17 @@
    ]
   },
   {
+   "group": "Louse",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Lungfish",
    "tags": [
     "Animal",
@@ -2995,6 +3074,18 @@
    "group": "Parabasalid",
    "tags": [
     "Protist"
+   ]
+  },
+  {
+   "group": "Parasitoid wasp",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -4055,6 +4146,17 @@
    ]
   },
   {
+   "group": "Silverfish",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Siphonophore",
    "tags": [
     "Animal",
@@ -4075,6 +4177,18 @@
     "Mammal",
     "Placental",
     "Afrothere"
+   ]
+  },
+  {
+   "group": "Snakefly",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod",
+    "Holometabolous"
    ]
   },
   {
@@ -4301,6 +4415,17 @@
   },
   {
    "group": "Stick insect",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
+   "group": "Stonefly",
    "tags": [
     "Animal",
     "Bilaterian",
