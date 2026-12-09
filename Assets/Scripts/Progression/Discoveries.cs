@@ -323,6 +323,12 @@ namespace NaturalHistory.Progression
 
         private enum Gift { Points, Item, Heal, Join, Feast, SecondWind, Fertile }
 
+        // linnaean_catalogue doubles what a new animal species brings, huttons_unconformity what new
+        // ground does (a terrain, a landform): two gifts instead of one
+        private static bool Twice(Discovery d) =>
+            d.kind == Kind.Animal ? World.RealmAbilities.Has(Human, World.RealmAbilities.SpeciesFinds)
+            : d.kind == Kind.Terrain && World.RealmAbilities.Has(Human, World.RealmAbilities.GroundFinds);
+
         // The finder's items (signature effects, TraitEffects): speciesFinds one more gift for a new
         // species (an animal or a plant), groundFinds for new ground
         private static bool ItemExtra(Discovery d)
@@ -343,7 +349,7 @@ namespace NaturalHistory.Progression
             };
             var bag = weights.ToList();
             var got = new List<string>();
-            int wanted = 1 + (ItemExtra(d) ? 1 : 0); // each extra: one more, different gift
+            int wanted = 1 + (Twice(d) ? 1 : 0) + (ItemExtra(d) ? 1 : 0); // each extra: one more, different gift
             while (bag.Count > 0 && got.Count < wanted)
             {
                 int total = bag.Sum(w => w.Item2), pick = rng.Next(total), i = 0;
@@ -434,7 +440,7 @@ namespace NaturalHistory.Progression
         }
 
         // Items the species can acquire now: not had yet, its prerequisites had, its period begun
-        private static IEnumerable<TreeNodeDefinition> Available(ProgressionTree tree, SpeciesDefinition def, HashSet<string> owned, bool isFunction, GeologicalAge age) =>
+        public static IEnumerable<TreeNodeDefinition> Available(ProgressionTree tree, SpeciesDefinition def, HashSet<string> owned, bool isFunction, GeologicalAge age) =>
             tree.Nodes.Where(n => n.cost > 0 && !owned.Contains(n.id)
                 && (n.prerequisites ?? new List<string>()).All(p => owned.Contains(p) || !EvolutionData.Blocks(def, tree.Get(p), isFunction))
                 && (!Enum.TryParse(n.age, true, out GeologicalAge from) || from <= age)
@@ -448,7 +454,7 @@ namespace NaturalHistory.Progression
             var cells = new List<HexCell> { by.Cell };
             cells.AddRange(grid.GetNeighbors(by.Cell));
             var cell = cells.FirstOrDefault(c => c != null && ColonyGroup.CanPlace(def, c) // where it can move
-                && colonies.GroupAt(c, Niches.Of(def, c)) == null && !colonies.HeldByOther(c, owner) && FoodWeb.HasFood(def, c, colonies, null));
+                && colonies.GroupAt(c, Niches.Of(def, c)) == null && !colonies.HeldByOther(c, owner, def) && FoodWeb.HasFood(def, c, colonies, null));
             if (cell == null) return null;
             var group = colonies.SpawnColony(def, cell, owner, Environment.TickCount);
             if (group == null) return null;

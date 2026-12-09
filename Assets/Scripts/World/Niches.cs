@@ -100,6 +100,15 @@ namespace NaturalHistory.World
             _ => MapLayer.Surface,
         };
 
+        // The layer a group in `layer` holds its tile in, for sides (one side a tile in each layer)
+        // and territory (each layer has its own): its own, except that until the Silurian the sea's
+        // surface and seabed are one, as the view shows them (UnderView.InLayer)
+        public static MapLayer HoldLayer(MapLayer layer, HexCell cell) =>
+            layer == MapLayer.Surface && cell != null && cell.IsWater && !UnderView.SurfaceOpen ? MapLayer.Under : layer;
+
+        // ... and the layer `def` would hold `cell` in, placed there (its niche on the tile, Of)
+        public static MapLayer HoldLayer(SpeciesDefinition def, HexCell cell) => HoldLayer(LayerOf(Of(def, cell)), cell);
+
         // The niches a tile has in a layer, in display order
         public static IEnumerable<Niche> On(HexCell cell, MapLayer layer)
         {

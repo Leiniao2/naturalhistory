@@ -142,6 +142,7 @@ namespace NaturalHistory.Data
         public bool speciesFinds;     // one more reward for a new species it discovers (Progression/Discoveries)
         public bool groundFinds;      // one more reward for new ground it discovers (Progression/Discoveries)
         public bool cloak;            // protective colouring: other players don't see it, AI players and wild animals don't go for it, its attacks are ambushes; echolocation and electroreception see through it (World/Stealth)
+        public bool territoryFreeMove; // moving within its player's own territory takes no action (silk_road_corridor, MoveRange.ActionsFor)
         public bool centerFreeMove;   // moving onto its player's habitat centers and the tiles next to them takes no action (MoveRange.ActionsFor)
         public bool fungusFood;       // fungi on or next to its tile count as food: it doesn't go hungry (Diets.Starving)
         public bool underMoves;       // +SignatureMoves actions on a turn it starts in the layer under the surface (ColonyGroup.Stats)

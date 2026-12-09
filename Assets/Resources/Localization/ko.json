@@ -27789,8 +27789,8 @@
    "v": "공격할 수 있는 적에 마우스를 올리면, 공격하기 전에 양쪽의 예상 피해와 전투 결과를 볼 수 있다."
   },
   {
-   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
-   "v": "서로 다른 진영의 동물은 한 칸을 함께 쓸 수 없다. 비슷한 크기의 적에게서 칸을 빼앗으려면 싸워야 한다."
+   "k": "Groups of different sides never share a layer of a tile: to take one from a foe of your size, you have to fight for it. Below or above them is another matter.",
+   "v": "서로 다른 진영의 무리는 한 칸의 같은 층을 함께 쓰지 않는다. 비슷한 크기의 적에게서 빼앗으려면 싸워야 한다. 그 아래나 위는 또 다른 이야기다."
   },
   {
    "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
@@ -29885,20 +29885,12 @@
    "v": "오래된 강괴"
   },
   {
-   "k": "Ancient Poor Soils",
-   "v": "척박한 옛 토양"
-  },
-  {
    "k": "Archaeocyath",
    "v": "고배류"
   },
   {
    "k": "Arctic Ocean",
    "v": "북극해"
-  },
-  {
-   "k": "Atoll",
-   "v": "환초"
   },
   {
    "k": "Australasian",
@@ -29909,16 +29901,8 @@
    "v": "발트 호박"
   },
   {
-   "k": "Biodiversity Hotspot",
-   "v": "생물다양성 핫스폿"
-  },
-  {
    "k": "Bone Wars",
    "v": "화석 전쟁"
-  },
-  {
-   "k": "Caledonian Mountains",
-   "v": "칼레도니아 산맥"
   },
   {
    "k": "Carpet shark",
@@ -29927,10 +29911,6 @@
   {
    "k": "Central Indo-Pacific",
    "v": "중앙 인도-태평양"
-  },
-  {
-   "k": "Coal Swamps",
-   "v": "석탄 늪"
   },
   {
    "k": "Cold Hunting Grounds",
@@ -30009,16 +29989,8 @@
    "v": "거대 탄산염 퇴적대"
   },
   {
-   "k": "Great Lakes",
-   "v": "오대호"
-  },
-  {
    "k": "Great Plains",
    "v": "대평원"
-  },
-  {
-   "k": "Heir",
-   "v": "계승자"
   },
   {
    "k": "Himalaya",
@@ -30081,14 +30053,6 @@
    "v": "구적색사암"
   },
   {
-   "k": "One Continent",
-   "v": "하나의 대륙"
-  },
-  {
-   "k": "Open-Ocean Hunters",
-   "v": "대양의 사냥꾼"
-  },
-  {
    "k": "Opportunist",
    "v": "기회주의자"
   },
@@ -30125,20 +30089,8 @@
    "v": "사하라 펌프"
   },
   {
-   "k": "Savanna Herds",
-   "v": "사바나의 무리"
-  },
-  {
-   "k": "Seaway Crossroads",
-   "v": "해로의 교차로"
-  },
-  {
    "k": "Silk Road Corridor",
    "v": "실크로드 회랑"
-  },
-  {
-   "k": "Southern Alps",
-   "v": "서던알프스"
   },
   {
    "k": "Southern Ocean",
@@ -30205,10 +30157,6 @@
    "v": "열대 동태평양"
   },
   {
-   "k": "Vast Eurasia",
-   "v": "광활한 유라시아"
-  },
-  {
    "k": "Vast Heartland",
    "v": "광활한 내륙"
   },
@@ -30219,10 +30167,6 @@
   {
    "k": "Warm Seaway",
    "v": "따뜻한 해로"
-  },
-  {
-   "k": "Warm and Cold",
-   "v": "더위도 추위도"
   },
   {
    "k": "Western Indo-Pacific",
@@ -32777,20 +32721,20 @@
    "v": "기생자는 숙주를 잡아먹지 않는다. 숙주의 체력 일부를 빼앗고, 숙주는 반격할 수 없다."
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
-   "v": "유닛 패널의 금테 버튼은 그 동물만의 행동이며, 각각 재사용 대기시간이 있다. 마우스를 올리면 효과를 볼 수 있다."
+   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
+   "v": "유닛 패널의 금테 버튼은 그 동물만의 행동이다. 각각 한 턴에 한 번, 행동 1회를 들여 쓸 수 있다. 마우스를 올리면 효과를 볼 수 있다."
   },
   {
    "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
    "v": "어떤 동물은 '짓기'를 할 수 있다. 산호초, 흙더미, 둥지, 거미줄, 연못은 주인에게 EP와 영토를 주고, 그 위의 동물을 보호한다."
   },
   {
-   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
-   "v": "날거나 굴을 파거나 공기로 숨 쉬는 동물은 한 번에 한 층에만 있다. '상승'과 '하강'으로 바꾼다."
+   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
+   "v": "나는 동물, 굴을 파는 동물, 공기 호흡 동물은 한 번에 한 층에만 있다. 상승과 하강으로 바꾸며, 행동 1회가 들고 그 칸에서 적이 차지하지 않은 층으로만 갈 수 있다."
   },
   {
-   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
-   "v": "무리는 주둔하면 매 턴 체력의 10분의 1을 회복하며, 내 서식지 중심 위에서는 두 배로 빨리 회복한다."
+   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers, and faster on one of your bioworks.",
+   "v": "무리는 주둔하면 매 턴 체력의 10분의 1을 회복한다. 내 서식지 중심 위에서는 두 배로, 내 구조물 위에서도 더 빨리 회복한다."
   },
   {
    "k": "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
@@ -32821,8 +32765,8 @@
    "v": "닿는 범위에 먹이가 없는 무리는 턴이 시작될 때 가장 먼저 차례가 오므로, 먹이가 있는 곳으로 옮길 수 있다."
   },
   {
-   "k": "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
-   "v": "동물은 맞지 않는 지형에 들어갈 때, 그리고 그곳에 머무는 동안 매 턴 시작마다 체력을 잃는다."
+   "k": "Ground an animal isn't made for costs it HP at the end of each turn it ends there, and half as much for each such tile it only passes through.",
+   "v": "동물은 맞지 않는 지형에서 턴을 마치면 턴이 끝날 때 체력을 잃는다. 그런 칸을 지나가기만 하면 칸마다 그 절반을 잃는다."
   },
   {
    "k": "Ice, desert and tundra are the harshest ground for animals that don't live there.",
@@ -32913,12 +32857,12 @@
    "v": "진화한 종은 진화하기 전의 종보다 언제나 최소 10분의 1 더 강하므로, 진화해서 약해지는 일은 없다."
   },
   {
-   "k": "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
-   "v": "독은 맞은 상대를 중독시킨다. 중독된 상대는 두 턴 동안 매 턴 체력의 5분의 1을 잃는다."
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "독은 맞은 상대를 중독시킨다. 턴이 끝날 때 상대는 체력의 5분의 1을 한 번 잃는다. 그 전에 다시 중독돼도 잃는 것은 한 번뿐이다."
   },
   {
-   "k": "A poisoned group loses HP each turn instead of healing.",
-   "v": "중독된 무리는 회복하는 대신 매 턴 체력을 잃는다."
+   "k": "A poisoned group doesn't heal until the poison has worked.",
+   "v": "중독된 무리는 독이 다 퍼질 때까지 회복하지 않는다."
   },
   {
    "k": "A stunned or held group loses its actions for the next turn.",
@@ -33065,8 +33009,8 @@
    "v": "경쟁자의 동물이 내 서식지 중심에 들어오면 중심을 빼앗기거나 초토화된다. 잘 지키자."
   },
   {
-   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
-   "v": "내 무리는 각자 자기 칸만 차지한다. 서식지 중심과 지은 구조물은 주변 여섯 칸도 차지한다. 야생 동물은 내 영역에 들어오지 않지만, 경쟁자는 들어온다."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "층마다 영역이 따로 있다. 무리는 자기가 사는 층에서 자기 칸만 차지한다. 서식지 중심은 주변 칸의 모든 층을, 지은 구조물은 주변 여섯 칸을 지은 종의 층에서 차지한다. 야생 동물은 당신의 영역에 들어오지 않지만 경쟁자는 들어온다."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -33213,16 +33157,24 @@
    "v": "Escape 키로 일시 정지 메뉴를 열어 저장, 불러오기, 설정 변경을 할 수 있다."
   },
   {
+   "k": "Save as many games as you like, each under its own name; the last ten start-of-turn autosaves are kept too.",
+   "v": "저장은 원하는 만큼, 각각 이름을 붙여 할 수 있다. 턴 시작 때의 자동 저장도 최근 10개가 남는다."
+  },
+  {
    "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
    "v": "진화 계통수의 첫 탭에는 분류상의 주요 무리마다 타일이 있습니다. 하나를 누르면 그 무리의 첫 종에서 계통수가 열리고, 종을 누르면 그 가지가 펼쳐집니다."
   },
   {
-   "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
-   "v": "각 주요 무리의 첫 종은 핵심 종이다. 한 번도 가진 적이 없어도 '재현'으로 되살릴 수 있다."
+   "k": "The Back button at the top left of the Evolution Tree takes you to the page you were on before.",
+   "v": "진화 계통수 왼쪽 위의 '뒤로' 버튼을 누르면 바로 전 페이지로 돌아간다."
   },
   {
-   "k": "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "내 서식지 중심 위의 동물은 굶지 않고 맞지 않는 지형의 피해도 받지 않는다. 다만 수생 동물은 물, 육상 동물은 땅이 필요하다."
+   "k": "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: you can bring them back with Reappear even if you never had them.",
+   "v": "각 주요 무리의 첫 종과 디킨소니아, 할루키게니아 같은 몇몇 상징적인 동물은 핵심 종이다. 한 번도 가진 적이 없어도 '재현'으로 되살릴 수 있다."
+  },
+  {
+   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
+   "v": "서식지 중심 칸에서는 누구의 중심이든 어떤 동물도 굶지 않는다. 내 중심 위의 내 동물은 맞지 않는 지형의 피해도 받지 않는다. 다만 수생 동물은 물, 육상 동물은 땅이 필요하다."
   },
   {
    "k": "Write the history of life.",
@@ -33521,6 +33473,378 @@
    "v": "환형동물"
   },
   {
+   "k": "Caledonian Collision",
+   "v": "칼레도니아 충돌"
+  },
+  {
+   "k": "+15% damage against another player's group inside its own territory.",
+   "v": "자기 영역 안에 있는 다른 플레이어의 무리를 공격할 때 피해 +15%."
+  },
+  {
+   "k": "No Snakes",
+   "v": "뱀 없는 땅"
+  },
+  {
+   "k": "On land: 50% less harm from poison and infection.",
+   "v": "육지에서: 독과 감염 피해 −50%."
+  },
+  {
+   "k": "Iapetus Realm",
+   "v": "이아페투스구"
+  },
+  {
+   "k": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+   "v": "6억~4억 2천만 년 전 로렌시아, 발티카, 아발로니아 사이에 있던 대양. 이 바다가 닫히면서 칼레도니아 산맥과 애팔래치아 산맥이 솟았다."
+  },
+  {
+   "k": "Didymograptus",
+   "v": "디디모그랍투스"
+  },
+  {
+   "k": "Tuning-fork graptolite, a drifting colony whose fossils line the black shales of Wales.",
+   "v": "소리굽쇠 모양의 필석. 떠다니는 군체로, 그 화석이 웨일스의 검은 셰일을 뒤덮고 있다."
+  },
+  {
+   "k": "Straight-shelled nautiloid several metres long, the top hunter of its sea.",
+   "v": "길이가 몇 미터에 이르는 곧은 껍데기 앵무조개류로, 그 바다의 최상위 사냥꾼."
+  },
+  {
+   "k": "Small jawless fish from Lesmahagow, Scotland, on the ocean's closing shore.",
+   "v": "스코틀랜드 레스마헤이고에서 나온 작은 무악어류로, 닫혀 가던 대양의 해안에 살았다."
+  },
+  {
+   "k": "Graptolite Drift",
+   "v": "필석의 표류"
+  },
+  {
+   "k": "In salt water, reproducing costs 25% less EP.",
+   "v": "바닷물에서 번식에 드는 EP −25%."
+  },
+  {
+   "k": "Giant Nautiloids",
+   "v": "거대 앵무조개"
+  },
+  {
+   "k": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
+   "v": "바닷물에서 적을 전멸시킨 무리는 최대 HP의 20%를 회복한다."
+  },
+  {
+   "k": "Iapetus Suture",
+   "v": "이아페투스 봉합대"
+  },
+  {
+   "k": "On your territory's tiles next to another player's: 15% less damage taken, counterattacks 15% harder.",
+   "v": "다른 플레이어의 영역과 맞닿은 내 영역 칸에서: 받는 피해 −15%, 반격 +15%."
+  },
+  {
+   "k": "Rheic Realm",
+   "v": "레이크구"
+  },
+  {
+   "k": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+   "v": "4억 8천만~3억 년 전 곤드와나와 로루시아 사이에 있던 대양. 이 바다가 닫히며 판게아가 하나로 붙었다."
+  },
+  {
+   "k": "Trilobite with a three-pronged trident on its head, from Morocco.",
+   "v": "머리에 세 갈래 삼지창이 달린 삼엽충. 모로코산."
+  },
+  {
+   "k": "One of the first ammonoids, its shell still a loose open coil.",
+   "v": "최초의 암모나이트류 가운데 하나로, 껍데기가 아직 느슨하게 벌어진 나선이다."
+  },
+  {
+   "k": "Early shark from the Cleveland Shale of Ohio.",
+   "v": "오하이오주 클리블랜드 셰일에서 나온 초기 상어."
+  },
+  {
+   "k": "Reef Crevices",
+   "v": "산호초 틈"
+  },
+  {
+   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
+   "v": "얕은 해저와 산호초에서는 내 동물이 통째로 삼켜지지 않는다."
+  },
+  {
+   "k": "Armoured Fishes",
+   "v": "갑주어"
+  },
+  {
+   "k": "In water: 20% less damage taken back when attacking.",
+   "v": "물에서: 공격할 때 받는 반격 피해 −20%."
+  },
+  {
+   "k": "Kellwasser Survivors",
+   "v": "켈바서 생존자"
+  },
+  {
+   "k": "Horned, crowned therapsid from the western foot of the Urals.",
+   "v": "뿔과 왕관 모양 돌기를 지닌 수궁류. 우랄 산맥 서쪽 기슭산."
+  },
+  {
+   "k": "Large dinocephalian hunter from Ezhovo, near Perm.",
+   "v": "페름 근처 예조보에서 나온 대형 공두류 사냥꾼."
+  },
+  {
+   "k": "Sabre-toothed gorgonopsian from the Permian of northern Russia.",
+   "v": "러시아 북부 페름기 지층에서 나온 검치를 가진 고르고놉스류."
+  },
+  {
+   "k": "Uralian Seaway",
+   "v": "우랄 해로"
+  },
+  {
+   "k": "In salt water: can't be held or stunned, 5% less damage taken.",
+   "v": "바닷물에서: 붙잡히거나 기절하지 않으며 받는 피해 −5%."
+  },
+  {
+   "k": "Last Stitch of Pangaea",
+   "v": "판게아의 마지막 한 땀"
+  },
+  {
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
+   "v": "육지에서: 내 영역과 맞닿은 다른 플레이어 1명마다 받는 피해 −5%(최대 −15%)."
+  },
+  {
+   "k": "Red Beds of Perm",
+   "v": "페름의 붉은 지층"
+  },
+  {
+   "k": "On dry land: counterattacks 20% harder.",
+   "v": "건조한 땅에서: 반격 +20%."
+  },
+  {
+   "k": "Mozambique Ocean Realm",
+   "v": "모잠비크해구"
+  },
+  {
+   "k": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+   "v": "약 5억 5천만 년 전 닫히며 곤드와나를 이어 붙이고 동아프리카의 산맥을 밀어 올린 대양. 최초의 동물 골격이 그 해안에서 자랐다."
+  },
+  {
+   "k": "One of the first animals to build a mineral skeleton; some of its tubes are bored by the first known predators.",
+   "v": "광물 골격을 만든 최초의 동물 가운데 하나. 일부 관에는 알려진 가장 오래된 포식자가 뚫은 구멍이 남아 있다."
+  },
+  {
+   "k": "Goblet-shaped skeletal animal that built the first animal reefs with Cloudina.",
+   "v": "술잔 모양의 골격 동물로, 클라우디나와 함께 최초의 동물 초를 쌓았다."
+  },
+  {
+   "k": "Sack-shaped organism that lived half buried in the sand, from Namibia.",
+   "v": "모래에 반쯤 묻혀 살던 자루 모양의 생물. 나미비아산."
+  },
+  {
+   "k": "Three-vaned frond buried in the sands of the Nama Group, Namibia.",
+   "v": "나미비아 나마층군의 모래에 묻힌 세 날개 엽상체."
+  },
+  {
+   "k": "First Predators",
+   "v": "최초의 포식자"
+  },
+  {
+   "k": "On the seabed, eating prey doesn't end a group's turn.",
+   "v": "해저에서는 먹이를 먹어도 무리의 턴이 끝나지 않는다."
+  },
+  {
+   "k": "Nama Reefs",
+   "v": "나마 초"
+  },
+  {
+   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
+   "v": "얕은 해저에서: 옆에 있는 내 무리 1개마다 받는 피해 −5%(최대 −15%)."
+  },
+  {
+   "k": "Gondwana Assembly",
+   "v": "곤드와나 조립"
+  },
+  {
+   "k": "Mongol-Okhotsk Realm",
+   "v": "몽골-오호츠크해구"
+  },
+  {
+   "k": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+   "v": "시베리아와 몽골-화북 사이로 파고든 판탈라사의 만. 쥐라기까지 서쪽에서 동쪽으로 가위처럼 닫혔다. 그 해안에 옌랴오 숲이 자랐다."
+  },
+  {
+   "k": "Beaver-tailed swimming relative of mammals from the Jurassic lakes of Daohugou.",
+   "v": "비버 같은 꼬리를 가진 헤엄치는 포유류의 친척. 다오후거우의 쥐라기 호수에서 나왔다."
+  },
+  {
+   "k": "Four-winged feathered dinosaur whose colours are known from its fossil feathers.",
+   "v": "날개가 넷인 깃털 공룡으로, 깃털 화석에서 그 색이 밝혀졌다."
+  },
+  {
+   "k": "Pterosaur halfway between the long-tailed and the short-tailed kinds, from Liaoning.",
+   "v": "긴 꼬리형과 짧은 꼬리형의 중간에 있는 익룡. 랴오닝산."
+  },
+  {
+   "k": "Tiny tree-climbing mammal from Liaoning, an early relative of placental mammals.",
+   "v": "랴오닝에서 나온 나무를 타는 작은 포유류로, 태반류의 초기 친척."
+  },
+  {
+   "k": "Closing Gulf",
+   "v": "닫히는 만"
+  },
+  {
+   "k": "In salt water next to land: attack +10%, 5% less damage taken.",
+   "v": "육지와 맞닿은 바닷물에서: 공격 +10%, 받는 피해 −5%."
+  },
+  {
+   "k": "Closing Jaws",
+   "v": "닫히는 턱"
+  },
+  {
+   "k": "Other players' groups that start a turn inside your territory lose 5% of their max HP (never their last point).",
+   "v": "다른 플레이어의 무리가 내 영역 안에서 턴을 시작하면 최대 HP의 5%를 잃는다(마지막 1점은 남는다)."
+  },
+  {
+   "k": "Yanliao Forests",
+   "v": "옌랴오 숲"
+  },
+  {
+   "k": "In forests: vision +1, 10% less damage taken.",
+   "v": "숲에서: 시야 +1, 받는 피해 −10%."
+  },
+  {
+   "k": "Ural Realm",
+   "v": "우랄구"
+  },
+  {
+   "k": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+   "v": "발티카와 시베리아가 만난 곳. 그 사이의 우랄해가 약 3억 년 전 닫히며 유럽과 아시아의 이음매인 우랄 산맥을 밀어 올렸다."
+  },
+  {
+   "k": "Another side's animals hold that layer of the tile",
+   "v": "이 칸의 그 층은 다른 진영의 동물이 차지하고 있다"
+  },
+  {
+   "k": "That layer of the tile is a player's territory",
+   "v": "이 칸의 그 층은 플레이어의 영역이다"
+  },
+  {
+   "k": "Fertile Crescent",
+   "v": "비옥한 초승달"
+  },
+  {
+   "k": "Your animals can tame a wild group next to them for EP (its attack, defense, HP and moves added up): it joins you.",
+   "v": "내 동물은 EP를 들여 옆에 있는 야생 무리를 길들일 수 있다(비용은 그 무리의 공격, 방어, HP, 이동력의 합). 그 무리는 내 편이 된다."
+  },
+  {
+   "k": "Bering Land Bridge",
+   "v": "베링 육교"
+  },
+  {
+   "k": "You can Reappear any species another player has on the map.",
+   "v": "다른 플레이어가 맵에 가진 어떤 종이든 '재현'할 수 있다."
+  },
+  {
+   "k": "Endless Forms",
+   "v": "끝없는 형태"
+  },
+  {
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
+   "v": "새 동물을 얻을 때마다(번식, 진화, 재현, 획득) 그 종이 무작위 기능 하나와 행동 하나를 무료로 얻는다."
+  },
+  {
+   "k": "Billabongs",
+   "v": "빌라봉"
+  },
+  {
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
+   "v": "내 서식지 중심과 그 옆 칸에서는 내 동물이 절대 굶지 않는다."
+  },
+  {
+   "k": "Living Atolls",
+   "v": "살아 있는 환초"
+  },
+  {
+   "k": "Building a biowork doesn't use up the group: it stays, and only spends its action.",
+   "v": "생물 건축물을 지어도 무리가 소모되지 않는다. 무리는 남고 행동만 쓴다."
+  },
+  {
+   "k": "Your bioworks' bonuses count double: shelter, healing, EP and stings.",
+   "v": "내 생물 건축물의 효과가 두 배가 된다: 보호, 회복, EP, 쏘기."
+  },
+  {
+   "k": "Linnaeus' Catalogue",
+   "v": "린네의 목록"
+  },
+  {
+   "k": "Discovering a new animal species brings two rewards instead of one.",
+   "v": "새 동물 종을 발견하면 보상을 하나가 아니라 두 개 받는다."
+  },
+  {
+   "k": "You can evolve into species of the next period before it begins.",
+   "v": "다음 시대가 시작되기 전에 그 시대의 종으로 진화할 수 있다."
+  },
+  {
+   "k": "Open Continent",
+   "v": "열린 대륙"
+  },
+  {
+   "k": "Moving through unsuited ground costs no HP (the tile a group stops on still counts).",
+   "v": "맞지 않는 지형을 지나가도 HP를 잃지 않는다(멈춘 칸은 여전히 계산된다)."
+  },
+  {
+   "k": "Hutton's Unconformity",
+   "v": "허턴의 부정합"
+  },
+  {
+   "k": "Discovering a new terrain or landform brings two rewards instead of one.",
+   "v": "새 지형이나 지형지물을 발견하면 보상을 하나가 아니라 두 개 받는다."
+  },
+  {
+   "k": "Calving Season",
+   "v": "새끼 낳는 철"
+  },
+  {
+   "k": "Reproducing has no cooldown, but your animals can have young only once a turn.",
+   "v": "번식에 대기 시간이 없지만, 내 동물은 한 턴에 한 번만 새끼를 낳을 수 있다."
+  },
+  {
+   "k": "Your animals lose no HP to natural disasters.",
+   "v": "내 동물은 자연재해로 HP를 잃지 않는다."
+  },
+  {
+   "k": "Seaway Exchange",
+   "v": "해로의 교류"
+  },
+  {
+   "k": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
+   "v": "내 종이 처음으로 다른 플레이어의 무리 옆에 오면 그 종으로 진화하는 데 드는 EP를 얻는다(종과 플레이어마다 한 번)."
+  },
+  {
+   "k": "Ink and Lightning",
+   "v": "먹물과 번개"
+  },
+  {
+   "k": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
+   "v": "특수 행동(먹물, 전기 충격 등)은 행동을 쓰지 않는다(공격인 것은 공격을 쓴다). 단 무리마다 한 턴에 한 번만 쓸 수 있다."
+  },
+  {
+   "k": "Tame",
+   "v": "길들이기"
+  },
+  {
+   "k": "Tames a wild group next to it for EP (as many as its attack, defense, HP and moves added up): it joins your side and can act from the next turn. Only the Palearctic realm's animals can (Fertile Crescent).",
+   "v": "EP를 들여 옆의 야생 무리를 길들인다(비용은 그 무리의 공격, 방어, HP, 이동력의 합). 무리는 내 편이 되어 다음 턴부터 행동할 수 있다. 구북구의 동물만 할 수 있다(비옥한 초승달)."
+  },
+  {
+   "k": "Already used a special action this turn",
+   "v": "이번 턴에 이미 특수 행동을 썼다"
+  },
+  {
+   "k": "One birth a turn: your animals have already had young this turn",
+   "v": "한 턴에 출산은 한 번: 이번 턴에 이미 새끼를 낳았다"
+  },
+  {
+   "k": "The {0} is tamed and joins you (−{1} EP)",
+   "v": "{0}을(를) 길들여 내 편으로 만들었다(−{1} EP)"
+  },
+  {
+   "k": "{0}: your {1} gains {2}",
+   "v": "{0}: 내 {1}이(가) {2}을(를) 얻었다"
+  },
+  {
    "k": "Live through an attack with under a quarter of its HP left, {0} times",
    "v": "HP가 4분의 1 미만으로 남는 공격에서 {0}번 살아남기"
   },
@@ -33763,6 +34087,22 @@
   {
    "k": "{0} reproduced on the river: no EP spent",
    "v": "{0}이(가) 강에서 번식했습니다: EP 소모 없음"
+  },
+  {
+   "k": "Holarctic",
+   "v": "전북구"
+  },
+  {
+   "k": "Your young can be born on or next to any of your habitat centers, not only next to their parents.",
+   "v": "새끼가 부모 옆뿐 아니라 내 어느 서식지 중심이나 그 옆 칸에서도 태어날 수 있다."
+  },
+  {
+   "k": "Moving within your own territory takes no action (at most twice as many tiles a turn).",
+   "v": "내 영토 안에서 이동하면 행동을 쓰지 않는다(한 턴에 최대 두 배 칸까지)."
+  },
+  {
+   "k": "Each of your habitat centers brings 50% more EP.",
+   "v": "내 서식지 중심마다 EP를 50% 더 가져온다."
   }
  ]
 }

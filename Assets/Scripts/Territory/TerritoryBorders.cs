@@ -29,8 +29,9 @@ namespace NaturalHistory.Territory
 
         private static readonly List<GameObject> borders = new();
         private static Material material;
-        // the last territory drawn, to draw again at the other layer's height when the view changes
-        private static Dictionary<HexCell, Player> lastOwners;
+        // the last territory, a map to each layer (TerritoryManager): the view's layer is drawn, again
+        // when the view changes
+        private static Dictionary<HexCell, Player>[] lastOwners;
         private static HexGrid lastGrid;
         private static bool viewHooked;
 
@@ -40,12 +41,17 @@ namespace NaturalHistory.Territory
             borders.Clear();
         }
 
-        public static void Rebuild(IReadOnlyDictionary<HexCell, Player> owners, HexGrid grid)
+        public static void Rebuild(Dictionary<HexCell, Player>[] byLayer, HexGrid grid)
         {
             Clear();
-            lastOwners = new Dictionary<HexCell, Player>();
-            foreach (var kv in owners) lastOwners[kv.Key] = kv.Value;
+            lastOwners = new Dictionary<HexCell, Player>[byLayer.Length];
+            for (int i = 0; i < byLayer.Length; i++)
+            {
+                lastOwners[i] = new Dictionary<HexCell, Player>();
+                foreach (var kv in byLayer[i]) lastOwners[i][kv.Key] = kv.Value;
+            }
             lastGrid = grid;
+            var owners = lastOwners[(int)UnderView.Layer];
             if (!viewHooked)
             {
                 viewHooked = true;

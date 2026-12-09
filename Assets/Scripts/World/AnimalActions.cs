@@ -11,6 +11,7 @@ namespace NaturalHistory.World
     {
         public string id, name, description;
         public string ability;                       // a group with this ability (Abilities.Has) has the action
+        public string realm;                         // and every group of a player with this realm ability (RealmAbilities.Has)
         public List<string> groups = new();          // and species of these species.json groups
         public List<string> species = new();         // and these species
         // self | area | foe (an animal next to it) | attack (an attack on one, through Combat) |
@@ -52,7 +53,8 @@ namespace NaturalHistory.World
                             BubbleNet = "bubble_net",
                             SynchronousFlash = "synchronous_flash", InsulinCloud = "insulin_cloud", BeachCharge = "beach_charge",
                             ShellSmash = "shell_smash", ArmyRaid = "army_raid", SelfDestruct = "self_destruct",
-                            CuvierianThreads = "cuvierian_threads", QuillCharge = "quill_charge";
+                            CuvierianThreads = "cuvierian_threads", QuillCharge = "quill_charge",
+                            Tame = "tame";
 
         private const float Cowed = 0.7f;      // damage dealt while cowed, startled or blinded
         private const float Puffed = 0.6f;     // damage taken while puffed up
@@ -63,6 +65,7 @@ namespace NaturalHistory.World
 
         private static List<ActionDefinition> all;
         private static readonly Dictionary<(ColonyGroup, string), int> lastUsed = new();
+        private static readonly Dictionary<ColonyGroup, int> lastFree = new(); // ink_and_lightning: the turn it used its free action
         private static readonly Dictionary<ColonyGroup, int> cowedUntil = new(), puffedUntil = new(), feignUntil = new(),
                                                              alertUntil = new(), dodgeUntil = new(), sluggishUntil = new();
         private static readonly Dictionary<ColonyGroup, (int until, HexCell at)> hidden = new();
@@ -74,7 +77,7 @@ namespace NaturalHistory.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void Reset()
         {
-            lastUsed.Clear(); cowedUntil.Clear(); puffedUntil.Clear(); feignUntil.Clear(); alertUntil.Clear();
+            lastUsed.Clear(); lastFree.Clear(); cowedUntil.Clear(); puffedUntil.Clear(); feignUntil.Clear(); alertUntil.Clear();
             dodgeUntil.Clear(); sluggishUntil.Clear(); feignedTurn.Clear(); hidden.Clear(); rolling.Clear();
         }
 
@@ -102,7 +105,9 @@ namespace NaturalHistory.World
             if (def == null) return list;
             foreach (var a in All)
                 if (a.species.Contains(def.id) || a.groups.Contains(def.group ?? "")
-                    || (!string.IsNullOrEmpty(a.ability) && Abilities.Has(g, a.ability)))
+                    || (!string.IsNullOrEmpty(a.ability) && Abilities.Has(g, a.ability))
+                    || (!string.IsNullOrEmpty(a.realm) && RealmAbilities.Has(g.Owner, a.realm))
+                    || (a.id == Tame && g.Owner != null && TraitBonuses.Effects(g).tame)) // an item's signature effect
                     list.Add(a);
             return list;
         }
@@ -119,7 +124,9 @@ namespace NaturalHistory.World
             if (g.JustBorn) return Loc.T("New this turn: it can act from the next turn");
             if (g.IsBusy) return Loc.T("Busy");
             if (UsedThisTurn(g, a)) return Loc.T("Already used this turn");
-            if (g.HeldTurns > 0 || (g.Owner != null && g.ActionsLeft <= 0)) return Loc.T("No actions left this turn");
+            bool free = Free(g, a);
+            if (free && lastFree.TryGetValue(g, out int ft) && ft == Turn) return Loc.T("Already used a special action this turn");
+            if (g.HeldTurns > 0 || (g.Owner != null && g.ActionsLeft <= 0 && !free)) return Loc.T("No actions left this turn");
             if (a.UsesAttack && !g.CanStrike) return Loc.T("It has already attacked this turn");
             if (a.target == "line" && (!g.CanMove || g.Halted)) return Loc.T("It can't move now");
             if (a.Targeted && Targets(g, a).Count == 0)
@@ -128,8 +135,19 @@ namespace NaturalHistory.World
             if (a.id == SynchronousFlash && Waiting(g).Count == 0) return Loc.T("None of its kind near it is waiting to reproduce");
             if (a.id is InsulinCloud or ArmyRaid && PreyAround(g).Count == 0) return Loc.T("No prey next to it");
             if (a.id is SelfDestruct or CuvierianThreads && FoesAround(g, false).Count == 0) return Loc.T("No foe in reach");
+            if (a.id == Tame)
+            {
+                int cheapest = Targets(g, a).Min(t => RealmAbilities.TameCost(Combat.Defender(g, t)));
+                int ep = RealmAbilities.PointsOf(g.Owner);
+                if (ep < cheapest) return Loc.F("Needs {0} EP (you have {1})", cheapest, ep);
+            }
             return null;
         }
+
+        // ink_and_lightning: the player's special actions take no action (an attack one still takes
+        // the attack), but each group gets one a turn. Not the realm's own actions (taming).
+        private static bool Free(ColonyGroup g, ActionDefinition a) =>
+            g?.Owner != null && string.IsNullOrEmpty(a.realm) && RealmAbilities.Has(g.Owner, RealmAbilities.FreeActions);
 
         // The tiles it can aim a targeted action at
         public static List<HexCell> Targets(ColonyGroup g, ActionDefinition a)
@@ -150,6 +168,7 @@ namespace NaturalHistory.World
                     foreach (var n in grid.GetNeighbors(g.Cell))
                     {
                         if (a.id == LungeFeed || a.id == BubbleNet) { if (Tiny(g, n).Count > 0) list.Add(n); continue; }
+                        if (a.id == Tame) { if (Combat.Defender(g, n) is { Owner: null }) list.Add(n); continue; } // a wild group
                         if (a.id == BeachCharge) { if (ShorePrey(g, n) != null) list.Add(n); continue; }
                         var foe = Combat.Defender(g, n);
                         if (foe == null) continue;
@@ -239,7 +258,7 @@ namespace NaturalHistory.World
                 {
                     path = Dashes(g, a.range).FirstOrDefault(p => p[p.Count - 1] == target);
                     if (path == null || colonies == null) { message = Loc.T("No free way to go"); return false; }
-                    g.GrantActions(path.Count - 1); // the dash costs one action however far it goes
+                    g.GrantActions(path.Count - (Free(g, a) ? 0 : 1)); // the dash costs one action however far it goes (none if free)
                     if (!colonies.Travel(g, path)) { message = Loc.T("No free way to go"); return false; }
                     spent = true;
                     if (a.id == Stampede)
@@ -374,6 +393,20 @@ namespace NaturalHistory.World
                     Hurt(g, g.MaxHp / 4f);
                     message = Loc.F("The {0} shot out sticky threads: {1} tangled, losing its next turn", A, Names(hit));
                     break;
+                case Tame:
+                {
+                    int cost = RealmAbilities.TameCost(foe);
+                    if (RealmAbilities.PointsOf(g.Owner) < cost) { message = Loc.F("Needs {0} EP (you have {1})", cost, RealmAbilities.PointsOf(g.Owner)); return false; }
+                    RealmAbilities.SpendOf(g.Owner, cost);
+                    string wild = Name(foe);
+                    if (Evolution.EvolutionManager.Instance != null) Evolution.EvolutionManager.Instance.ChangeOwner(foe, g.Owner);
+                    else foe.Owner = g.Owner;
+                    foe.BornTurn = Turn; // it acts for its new player from the next turn
+                    Territory.TerritoryManager.Instance?.Refresh();
+                    hit.Add(foe);
+                    message = Loc.F("The {0} is tamed and joins you (−{1} EP)", wild, cost);
+                    break;
+                }
                 case QuillCharge:
                     Hurt(foe, Combat.Damage(g, foe));
                     foe.Poison();
@@ -386,12 +419,14 @@ namespace NaturalHistory.World
             }
 
             lastUsed[(g, a.id)] = Turn;
+            bool freeUse = Free(g, a);
+            if (freeUse) lastFree[g] = Turn;
             Progression.TreeTasks.Count(g, "action"); // for its species' item tasks
             Progression.TreeTasks.Count(g, "use:" + a.id);
             if (a.id == DeathRoll) { }                         // the attack paid for it
             else if (a.UsesAttack) g.SpendActionAttack();
-            else if (!spent) g.SpendActions(1);
-            if (a.id == InkJet) g.GrantActions(2);
+            else if (!spent && !freeUse) g.SpendActions(1);
+            if (a.id == InkJet) g.GrantActions(freeUse ? 1 : 2); // one more move either way
             if (a.target != "line") g.PlayAction(a, target);
             AnimalActionFx.Play(g, a, target, hit, path, origin);
             Used?.Invoke(g, a);
@@ -517,6 +552,7 @@ namespace NaturalHistory.World
                 bool worth = a.id switch
                 {
                     LungeFeed or BubbleNet or BeachCharge => true,
+                    Tame => true,                       // Blocker has checked the EP
                     SynchronousFlash => true,
                     Stoop => rng.NextDouble() < 0.5,
                     Wallow => hurt || g.PoisonTurns > 0,

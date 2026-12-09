@@ -244,7 +244,7 @@ namespace NaturalHistory.World
             var shield = TraitBonuses.Effects(defender);
             guard *= 1f - shield.guard;
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
-                && TerritoryManager.Instance.OwnerOf(defender.Cell) == defender.Owner) guard *= 1f - shield.homeGuard;
+                && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner) guard *= 1f - shield.homeGuard;
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
             f.dealt = defender.Loss(dealt * Mathf.Max(0.25f, guard), false);
 
@@ -364,7 +364,7 @@ namespace NaturalHistory.World
             var shield = TraitBonuses.Effects(defender);
             guard *= 1f - shield.guard;
             if (shield.homeGuard > 0f && defender.Owner != null && TerritoryManager.Instance != null
-                && TerritoryManager.Instance.OwnerOf(defender.Cell) == defender.Owner)
+                && TerritoryManager.Instance.OwnerOf(defender) == defender.Owner)
             { guard *= 1f - shield.homeGuard; notes.Add(Loc.F("the {0} defended its home ground", D)); }
             if (shield.friendGuard > 0f && FriendNear(defender, defender.Cell, attacker)) guard *= 1f - shield.friendGuard;
             dealt = defender.Loss(dealt * Mathf.Max(0.25f, guard));

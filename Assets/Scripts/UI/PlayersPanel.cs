@@ -139,9 +139,6 @@ namespace NaturalHistory.UI
                     header.Add(new Label(Loc.T("Realm ability")).WithClass("animal-status"));
                     row.Add(header);
                     row.Add(new Label(Loc.T(ability.description)).WithClass("animal-description"));
-                    // the heir's pick, from this map's seed (World.RealmAbilities.Inherited)
-                    var heir = ability.id == World.RealmAbilities.Heir ? World.RealmAbilities.Inherited(player) : null;
-                    if (heir != null) row.Add(new Label(Loc.F("Inherited: {0} ({1})", Loc.T(heir.name), Loc.T(heir.description))).WithClass("animal-description"));
                     factionAnimals.Add(row);
                 }
             if (faction != null)

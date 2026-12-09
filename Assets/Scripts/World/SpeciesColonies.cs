@@ -282,8 +282,11 @@ namespace NaturalHistory.World
         }
 
         // Rise / Sink (the unit panel): the group goes up or down into `layer` on its own tile, into
-        // its niche there (Niches.In), for an action. `free`: putting back the layer a group was in
-        // before the map was rebuilt, at no cost.
+        // its niche there (Niches.In), for an action. It is a move into that layer, by a move's rules
+        // (OpenTo): each layer has its own sides and territory, so it can't go where another side's
+        // group holds that layer of the tile (unless it takes them over, as a move onto their tile
+        // does), and a wild group not into a player's territory there. `free`: putting back the layer
+        // a group was in before the map was rebuilt, at no cost and with no checks of other sides.
         public bool Shift(ColonyGroup group, MapLayer layer, bool free = false)
         {
             if (ShiftBlocker(group, layer, free) != null) return false;
@@ -291,6 +294,7 @@ namespace NaturalHistory.World
             group.Resettle();
             if (free) return true;
             group.SpendActions(1);
+            TakeOver(group); // the much smaller groups of other sides in that layer go over to its side; re-claims territory
             if (selected == group)
             {
                 UnderView.Set(layer); // the view goes with it
@@ -313,7 +317,11 @@ namespace NaturalHistory.World
                 if (!group.HasActions()) return Loc.T("No actions left this turn");
             }
             var holder = GroupAt(group.Cell, niche.Value);
-            return holder != null && holder != group ? Loc.F("Another group holds the {0} niche here", Niches.Name(niche.Value)) : null;
+            if (holder != null && holder != group) return Loc.F("Another group holds the {0} niche here", Niches.Name(niche.Value));
+            if (free) return null;
+            var hold = Niches.HoldLayer(layer, group.Cell);
+            if (group.Owner == null && WildBarred(group.Cell, hold)) return Loc.T("That layer of the tile is a player's territory");
+            return OpenTo(group.Cell, group, hold) ? null : Loc.T("Another side's animals hold that layer of the tile");
         }
 
         private void Vacate(ColonyGroup group)
@@ -362,19 +370,26 @@ namespace NaturalHistory.World
         public IReadOnlyList<ColonyGroup> Groups => groups;
         public ColonyGroup GroupAt(HexCell cell, Niche niche) => cell != null && occupants.TryGetValue((cell, niche), out var g) ? g : null;
 
-        // One side a tile: whether `cell` holds a group of anyone but `owner` (the wild animals are
-        // one side, each player another). Groups of different sides never share a tile: movement,
-        // births, young and placements all keep to this (MoveRange, WildBirths, EvolutionManager…).
-        public bool HeldByOther(HexCell cell, Player owner, ColonyGroup except = null)
+        // One side a tile in each layer: whether `layer` of `cell` (a hold layer, Niches.HoldLayer)
+        // holds a group of anyone but `owner` (the wild animals are one side, each player another).
+        // Groups of different sides never share a layer of a tile, though one may be underground
+        // and another on the surface or in the sky above it: movement, Rise / Sink, births, young
+        // and placements all keep to this (MoveRange, Shift, WildBirths, EvolutionManager…).
+        public bool HeldByOther(HexCell cell, Player owner, MapLayer layer, ColonyGroup except = null)
         {
             foreach (var g in GroupsAt(cell))
-                if (g != except && !SameSide(g.Owner, owner)) return true;
+                if (g != except && g.HoldLayer == layer && !SameSide(g.Owner, owner)) return true;
             return false;
         }
 
-        // A tile of a player's territory (TerritoryManager): no wild group moves, flees or is born there
-        public static bool WildBarred(HexCell cell) =>
-            Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.OwnerOf(cell) != null;
+        // ... in the layer `def` would hold `cell` in, placed there
+        public bool HeldByOther(HexCell cell, Player owner, SpeciesDefinition def) =>
+            HeldByOther(cell, owner, Niches.HoldLayer(def, cell));
+
+        // That layer of a tile is a player's territory (TerritoryManager, a territory to each layer):
+        // no wild group moves, flees, rises, sinks or is born there
+        public static bool WildBarred(HexCell cell, MapLayer layer) =>
+            Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.OwnerOf(cell, layer) != null;
 
         public static bool SameSide(Player a, Player b) => a == null ? b == null : b != null && a.Index == b.Index;
 
@@ -385,13 +400,17 @@ namespace NaturalHistory.World
             big != null && small != null && small != big && !SameSide(small.Owner, big.Owner)
             && Combat.SizeRatio(big, small) > Combat.MaxSizeRatio;
 
-        // Whether `group` may go onto `cell` as far as other sides go: none there, or only ones it
-        // takes over. Wild groups never go onto a player's territory (WildBarred).
-        public bool OpenTo(HexCell cell, ColonyGroup group)
+        // Whether `group` may go onto `cell` as far as other sides go, in the layer it would hold
+        // there (the one it moves in, see ColonyGroup.NicheAt): none of them in that layer, or only
+        // ones it takes over. Wild groups never go onto a player's territory (WildBarred).
+        public bool OpenTo(HexCell cell, ColonyGroup group) =>
+            OpenTo(cell, group, Niches.HoldLayer(Niches.LayerOf(group.NicheAt(cell)), cell));
+
+        public bool OpenTo(HexCell cell, ColonyGroup group, MapLayer layer)
         {
-            if (group.Owner == null && WildBarred(cell)) return false;
+            if (group.Owner == null && WildBarred(cell, layer)) return false;
             foreach (var g in GroupsAt(cell))
-                if (g != group && !SameSide(g.Owner, group.Owner) && !Takeable(group, g)) return false;
+                if (g != group && g.HoldLayer == layer && !SameSide(g.Owner, group.Owner) && !Takeable(group, g)) return false;
             return true;
         }
 
@@ -405,11 +424,12 @@ namespace NaturalHistory.World
         // A group went over to another side (big, the group, its old owner): for the messages
         public event System.Action<ColonyGroup, ColonyGroup, Player> TakenOver;
 
-        // `big` has taken its tile: the much smaller groups of other sides there are now its side's
+        // `big` has taken its layer of its tile: the much smaller groups of other sides there are now its side's
         private void TakeOver(ColonyGroup big)
         {
             if (big == null || big.Cell == null) return;
-            foreach (var small in GroupsAt(big.Cell).Where(g => Takeable(big, g)).ToList())
+            var layer = big.HoldLayer;
+            foreach (var small in GroupsAt(big.Cell).Where(g => g.HoldLayer == layer && Takeable(big, g)).ToList())
             {
                 var was = small.Owner;
                 if (Evolution.EvolutionManager.Instance != null) Evolution.EvolutionManager.Instance.ChangeOwner(small, big.Owner);

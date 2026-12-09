@@ -7,7 +7,8 @@ One picture per faction, named after its id in `Resources/Data/factions.json`, l
     australasia.png oceanian.png   antarctic.png   laurentia.png   baltica.png
     avalonia.png    siberia.png    cathaysia.png   gondwana.png    euramerica.png
     pangaea.png     laurasia.png   tethys.png      panthalassa.png zealandia.png
-    iapetus.png     rheic.png      paleotethys.png uralocean.png   paratethys.png (future factions)
+    iapetus.png     rheic.png      ural.png
+    mozambique.png  mongolokhotsk.png
 
 - Square (about 1024 px; Unity's default import is fine, a Max Size of 512 is plenty), transparent
   or plain background. The map shows it cut to a circle over a pale disc, ringed in the player's

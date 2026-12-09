@@ -165,7 +165,7 @@ namespace NaturalHistory.World
                 for (int q = 0; q < width; q++)
                 {
                     var cell = grid.GetCell(q, r);
-                    if (cell != null && territory.OwnerOf(cell) == human) { next[q, r] = true; anySource = true; }
+                    if (cell != null && territory.HoldsAny(cell, human)) { next[q, r] = true; anySource = true; }
                 }
 
             bool on = anySource && !SpeciesColonies.SafariMode;

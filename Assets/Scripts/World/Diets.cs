@@ -16,7 +16,7 @@ namespace NaturalHistory.World
         // (never on a habitat center's tile, anyone's: it keeps every animal standing on it fed, wild ones too)
         public static bool Starving(ColonyGroup g) =>
             g != null && g.Definition != null && g.Cell != null && SpeciesColonies.Instance != null
-            && Territory.TerritoryManager.Instance?.CenterAt(g.Cell) == null
+            && Territory.TerritoryManager.Instance?.CenterAt(g.Cell) == null && !RealmAbilities.FedNearCenter(g) // billabongs: next to one's own too
             && !FoodWeb.HasFood(g.Definition, g.Cell, SpeciesColonies.Instance, g)
             && !EatsFungi(g);
 

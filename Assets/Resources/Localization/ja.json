@@ -27789,8 +27789,8 @@
    "v": "攻撃できる敵にカーソルを合わせると、攻撃前に双方の予想ダメージと戦いの結末が見られる。"
   },
   {
-   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
-   "v": "異なる陣営の動物は同じマスにいられない。同じくらいの大きさの敵からマスを奪うには、戦うしかない。"
+   "k": "Groups of different sides never share a layer of a tile: to take one from a foe of your size, you have to fight for it. Below or above them is another matter.",
+   "v": "異なる陣営の動物は、同じマスの同じ層にはいられない。同じくらいの大きさの敵から奪うには、戦うしかない。その地下や上空は別の話だ。"
   },
   {
    "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
@@ -29885,20 +29885,12 @@
    "v": "古いクラトン"
   },
   {
-   "k": "Ancient Poor Soils",
-   "v": "やせた古い土壌"
-  },
-  {
    "k": "Archaeocyath",
    "v": "古杯類"
   },
   {
    "k": "Arctic Ocean",
    "v": "北極海"
-  },
-  {
-   "k": "Atoll",
-   "v": "環礁"
   },
   {
    "k": "Australasian",
@@ -29909,16 +29901,8 @@
    "v": "バルト琥珀"
   },
   {
-   "k": "Biodiversity Hotspot",
-   "v": "生物多様性ホットスポット"
-  },
-  {
    "k": "Bone Wars",
    "v": "化石戦争"
-  },
-  {
-   "k": "Caledonian Mountains",
-   "v": "カレドニア造山帯"
   },
   {
    "k": "Carpet shark",
@@ -29927,10 +29911,6 @@
   {
    "k": "Central Indo-Pacific",
    "v": "中央インド太平洋"
-  },
-  {
-   "k": "Coal Swamps",
-   "v": "石炭の沼沢"
   },
   {
    "k": "Cold Hunting Grounds",
@@ -30009,16 +29989,8 @@
    "v": "大炭酸塩バンク"
   },
   {
-   "k": "Great Lakes",
-   "v": "五大湖"
-  },
-  {
    "k": "Great Plains",
    "v": "グレートプレーンズ"
-  },
-  {
-   "k": "Heir",
-   "v": "継承者"
   },
   {
    "k": "Himalaya",
@@ -30081,14 +30053,6 @@
    "v": "旧赤色砂岩"
   },
   {
-   "k": "One Continent",
-   "v": "ひとつの大陸"
-  },
-  {
-   "k": "Open-Ocean Hunters",
-   "v": "外洋の狩人"
-  },
-  {
    "k": "Opportunist",
    "v": "隙を突く者"
   },
@@ -30125,20 +30089,8 @@
    "v": "サハラ・ポンプ"
   },
   {
-   "k": "Savanna Herds",
-   "v": "サバンナの群れ"
-  },
-  {
-   "k": "Seaway Crossroads",
-   "v": "海路の交差点"
-  },
-  {
    "k": "Silk Road Corridor",
    "v": "シルクロード回廊"
-  },
-  {
-   "k": "Southern Alps",
-   "v": "サザンアルプス"
   },
   {
    "k": "Southern Ocean",
@@ -30205,10 +30157,6 @@
    "v": "熱帯東太平洋"
   },
   {
-   "k": "Vast Eurasia",
-   "v": "広大なユーラシア"
-  },
-  {
    "k": "Vast Heartland",
    "v": "広大な内陸"
   },
@@ -30219,10 +30167,6 @@
   {
    "k": "Warm Seaway",
    "v": "温かい海路"
-  },
-  {
-   "k": "Warm and Cold",
-   "v": "暑さにも寒さにも"
   },
   {
    "k": "Western Indo-Pacific",
@@ -34525,20 +34469,20 @@
    "v": "寄生者は宿主を食べない。宿主のHPの一部を奪い、宿主は反撃できない。"
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
-   "v": "ユニットパネルの金縁のボタンはその動物ならではのアクションで、それぞれクールダウンがある。カーソルを合わせると効果がわかる。"
+   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
+   "v": "ユニットパネルの金縁のボタンはその動物ならではのアクションだ。どれも1ターンに1回、行動を1回使って使える。カーソルを合わせると効果がわかる。"
   },
   {
    "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
    "v": "一部の動物は「築く」ことができる。礁、塚、巣、網、池は持ち主にEPと領土をもたらし、その上の動物を守る。"
   },
   {
-   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
-   "v": "飛ぶ動物、穴を掘る動物、空気呼吸の動物は一度にひとつの層にいる。「上昇」と「下降」で切り替える。"
+   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
+   "v": "飛ぶ動物、穴を掘る動物、空気呼吸の動物は一度にひとつの層にいる。「上昇」と「下降」で切り替える。行動を1回使い、そのマスで敵が押さえていない層にしか移れない。"
   },
   {
-   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
-   "v": "群れは待機中、毎ターンHPの10分の1を回復し、自分の生息地の中心の上ではその2倍の速さで回復する。"
+   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers, and faster on one of your bioworks.",
+   "v": "群れは待機中、毎ターンHPの10分の1を回復する。自分の生息地の中心の上ではその2倍、自分の構造物の上でも速く回復する。"
   },
   {
    "k": "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
@@ -34569,8 +34513,8 @@
    "v": "届く範囲に食物がない群れはターン開始時に最初に順番が回ってくるので、食物のある場所へ移動させられる。"
   },
   {
-   "k": "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
-   "v": "適していない地形に入ると、動物は入ったときと、そこにとどまる間の毎ターン開始時にHPを失う。"
+   "k": "Ground an animal isn't made for costs it HP at the end of each turn it ends there, and half as much for each such tile it only passes through.",
+   "v": "適していない地形でターンを終えると、動物はターンの終わりにHPを失う。そうしたマスを通り過ぎるだけなら、1マスにつきその半分だ。"
   },
   {
    "k": "Ice, desert and tundra are the harshest ground for animals that don't live there.",
@@ -34661,12 +34605,12 @@
    "v": "進化した種は進化元の種より常に少なくとも10分の1強いので、進化して弱くなることはない。"
   },
   {
-   "k": "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
-   "v": "毒は命中した相手を毒状態にする。相手は2ターンの間、毎ターンHPの5分の1を失う。"
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "毒は命中した相手を毒状態にする。ターンの終わりに相手はHPの5分の1を一度だけ失う。それまでに再び毒を受けても、失うのは一度きりだ。"
   },
   {
-   "k": "A poisoned group loses HP each turn instead of healing.",
-   "v": "毒状態の群れは、回復する代わりに毎ターンHPを失う。"
+   "k": "A poisoned group doesn't heal until the poison has worked.",
+   "v": "毒状態の群れは、毒が効き終わるまで回復しない。"
   },
   {
    "k": "A stunned or held group loses its actions for the next turn.",
@@ -34813,8 +34757,8 @@
    "v": "ライバルの動物があなたの生息地の中心に踏み込むと、その中心は奪われるか、更地にされる。しっかり守ろう。"
   },
   {
-   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
-   "v": "群れはそれぞれ自分のマスだけを領有する。生息地の中心と築いた構造物は周囲6マスも押さえる。野生の動物は縄張りに入ってこないが、ライバルは入ってくる。"
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "層ごとに別々の縄張りがある。群れは自分のマスを、自分のいる層でだけ領有する。生息地の中心は周囲のマスのすべての層を押さえ、築いた構造物は周囲6マスを築いた種の層で押さえる。野生の動物は縄張りに入ってこないが、ライバルは入ってくる。"
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -34961,16 +34905,24 @@
    "v": "Escapeキーでポーズメニューを開き、セーブ、ロード、設定の変更ができる。"
   },
   {
+   "k": "Save as many games as you like, each under its own name; the last ten start-of-turn autosaves are kept too.",
+   "v": "セーブはいくつでも、それぞれ名前を付けて残せる。ターン開始時の自動セーブも直近10個が保存される。"
+  },
+  {
    "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
    "v": "進化の樹の最初のタブには分類上の主な群ごとのタイルがあります。クリックするとその群の最初の種から樹が開き、種をクリックすると枝が開きます。"
   },
   {
-   "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
-   "v": "各大グループの最初の種は鍵となる種で、一度も持ったことがなくても「再現」で呼び戻せる。"
+   "k": "The Back button at the top left of the Evolution Tree takes you to the page you were on before.",
+   "v": "進化の系統樹の左上にある「戻る」ボタンで、直前のページに戻れる。"
   },
   {
-   "k": "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "自分の生息地の中心にいる動物は飢えず、合わない地形の害も受けない。ただし水生の動物は水、陸生の動物は陸が必要だ。"
+   "k": "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: you can bring them back with Reappear even if you never had them.",
+   "v": "各大グループの最初の種と、ディッキンソニアやハルキゲニアなどいくつかの象徴的な動物は鍵となる種で、一度も持ったことがなくても「再現」で呼び戻せる。"
+  },
+  {
+   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
+   "v": "生息地の中心のマスでは、誰の中心であってもどんな動物も飢えない。自分の中心の上なら、自分の動物は合わない地形の害も受けない。ただし水生の動物は水、陸生の動物は陸が必要だ。"
   },
   {
    "k": "Write the history of life.",
@@ -35269,6 +35221,378 @@
    "v": "環形動物"
   },
   {
+   "k": "Caledonian Collision",
+   "v": "カレドニア衝突"
+  },
+  {
+   "k": "+15% damage against another player's group inside its own territory.",
+   "v": "自分の縄張りにいる他プレイヤーの群れへの攻撃ダメージ +15%。"
+  },
+  {
+   "k": "No Snakes",
+   "v": "蛇のいない島"
+  },
+  {
+   "k": "On land: 50% less harm from poison and infection.",
+   "v": "陸上：毒と感染によるダメージ −50%。"
+  },
+  {
+   "k": "Iapetus Realm",
+   "v": "イアペトゥス区"
+  },
+  {
+   "k": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+   "v": "6億〜4億2000万年前、ローレンシア・バルティカ・アバロニアの間にあった海。その閉鎖がカレドニア山脈とアパラチア山脈を押し上げた。"
+  },
+  {
+   "k": "Didymograptus",
+   "v": "ディディモグラプトゥス"
+  },
+  {
+   "k": "Tuning-fork graptolite, a drifting colony whose fossils line the black shales of Wales.",
+   "v": "音叉形の筆石。漂う群体で、その化石はウェールズの黒色頁岩を覆い尽くす。"
+  },
+  {
+   "k": "Straight-shelled nautiloid several metres long, the top hunter of its sea.",
+   "v": "数メートルに達するまっすぐな殻のオウムガイ類。その海の頂点捕食者。"
+  },
+  {
+   "k": "Small jawless fish from Lesmahagow, Scotland, on the ocean's closing shore.",
+   "v": "スコットランド・レスマハゴー産の小さな無顎類。閉じゆく海の岸辺に暮らした。"
+  },
+  {
+   "k": "Graptolite Drift",
+   "v": "筆石の漂流"
+  },
+  {
+   "k": "In salt water, reproducing costs 25% less EP.",
+   "v": "塩水では、繁殖に必要な EP −25%。"
+  },
+  {
+   "k": "Giant Nautiloids",
+   "v": "巨大オウムガイ"
+  },
+  {
+   "k": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
+   "v": "塩水では、敵を全滅させた群れは最大 HP の 20% を回復する。"
+  },
+  {
+   "k": "Iapetus Suture",
+   "v": "イアペトゥス縫合帯"
+  },
+  {
+   "k": "On your territory's tiles next to another player's: 15% less damage taken, counterattacks 15% harder.",
+   "v": "他プレイヤーの縄張りに接する自分の縄張りのマス：被ダメージ −15%、反撃 +15%。"
+  },
+  {
+   "k": "Rheic Realm",
+   "v": "レイック区"
+  },
+  {
+   "k": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+   "v": "4億8000万〜3億年前、ゴンドワナとローラシア（ユーラメリカ）の間にあった海。その閉鎖がパンゲアを一つに溶接した。"
+  },
+  {
+   "k": "Trilobite with a three-pronged trident on its head, from Morocco.",
+   "v": "頭に三叉の槍をもつ三葉虫。モロッコ産。"
+  },
+  {
+   "k": "One of the first ammonoids, its shell still a loose open coil.",
+   "v": "最初期のアンモナイト類の一つ。殻はまだゆるく開いた巻き。"
+  },
+  {
+   "k": "Early shark from the Cleveland Shale of Ohio.",
+   "v": "オハイオ州クリーブランド頁岩産の初期のサメ。"
+  },
+  {
+   "k": "Reef Crevices",
+   "v": "礁の隙間"
+  },
+  {
+   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
+   "v": "浅い海底と礁の上では、自分の動物は丸呑みされない。"
+  },
+  {
+   "k": "Armoured Fishes",
+   "v": "装甲魚"
+  },
+  {
+   "k": "In water: 20% less damage taken back when attacking.",
+   "v": "水中：攻撃時に受ける反撃ダメージ −20%。"
+  },
+  {
+   "k": "Kellwasser Survivors",
+   "v": "ケルワッサーの生存者"
+  },
+  {
+   "k": "Horned, crowned therapsid from the western foot of the Urals.",
+   "v": "角と冠をもつ獣弓類。ウラル山脈の西麓産。"
+  },
+  {
+   "k": "Large dinocephalian hunter from Ezhovo, near Perm.",
+   "v": "ペルミ近郊エジョヴォ産の大型恐頭類の狩人。"
+  },
+  {
+   "k": "Sabre-toothed gorgonopsian from the Permian of northern Russia.",
+   "v": "ロシア北部のペルム紀層から出たサーベル状の牙をもつゴルゴノプス類。"
+  },
+  {
+   "k": "Uralian Seaway",
+   "v": "ウラル海路"
+  },
+  {
+   "k": "In salt water: can't be held or stunned, 5% less damage taken.",
+   "v": "塩水：拘束・気絶を受けない、被ダメージ −5%。"
+  },
+  {
+   "k": "Last Stitch of Pangaea",
+   "v": "パンゲア最後の縫い目"
+  },
+  {
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
+   "v": "陸上：縄張りが接している他プレイヤー 1 人ごとに被ダメージ −5%（最大 −15%）。"
+  },
+  {
+   "k": "Red Beds of Perm",
+   "v": "ペルミの赤色層"
+  },
+  {
+   "k": "On dry land: counterattacks 20% harder.",
+   "v": "乾燥した陸地：反撃 +20%。"
+  },
+  {
+   "k": "Mozambique Ocean Realm",
+   "v": "モザンビーク海区"
+  },
+  {
+   "k": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+   "v": "約 5 億 5000 万年前に閉じてゴンドワナを組み上げ、東アフリカの山脈を押し上げた海。最初の動物の骨格はその岸辺で生まれた。"
+  },
+  {
+   "k": "One of the first animals to build a mineral skeleton; some of its tubes are bored by the first known predators.",
+   "v": "鉱物の骨格をつくった最初期の動物の一つ。その管の一部には、知られる限り最初の捕食者があけた穴が残る。"
+  },
+  {
+   "k": "Goblet-shaped skeletal animal that built the first animal reefs with Cloudina.",
+   "v": "杯の形をした骨格をもつ動物。クラウディナとともに最初の動物礁を築いた。"
+  },
+  {
+   "k": "Sack-shaped organism that lived half buried in the sand, from Namibia.",
+   "v": "砂に半分埋もれて暮らした袋状の生物。ナミビア産。"
+  },
+  {
+   "k": "Three-vaned frond buried in the sands of the Nama Group, Namibia.",
+   "v": "ナミビアのナマ層群の砂に埋もれた三枚羽根の葉状体。"
+  },
+  {
+   "k": "First Predators",
+   "v": "最初の捕食者"
+  },
+  {
+   "k": "On the seabed, eating prey doesn't end a group's turn.",
+   "v": "海底では、獲物を食べても群れのターンが終わらない。"
+  },
+  {
+   "k": "Nama Reefs",
+   "v": "ナマの礁"
+  },
+  {
+   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
+   "v": "浅い海底：隣にいる自分の群れ 1 つごとに被ダメージ −5%（最大 −15%）。"
+  },
+  {
+   "k": "Gondwana Assembly",
+   "v": "ゴンドワナの組み上げ"
+  },
+  {
+   "k": "Mongol-Okhotsk Realm",
+   "v": "モンゴル・オホーツク海区"
+  },
+  {
+   "k": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+   "v": "シベリアとモンゴル・華北の間に入り込んだパンサラッサの湾。ジュラ紀まで西から東へはさみのように閉じた。その岸辺に燕遼の森が広がった。"
+  },
+  {
+   "k": "Beaver-tailed swimming relative of mammals from the Jurassic lakes of Daohugou.",
+   "v": "ビーバーのような尾をもつ泳ぐ哺乳類の近縁種。道虎溝のジュラ紀の湖から。"
+  },
+  {
+   "k": "Four-winged feathered dinosaur whose colours are known from its fossil feathers.",
+   "v": "四枚の翼をもつ羽毛恐竜。羽毛の化石からその色がわかっている。"
+  },
+  {
+   "k": "Pterosaur halfway between the long-tailed and the short-tailed kinds, from Liaoning.",
+   "v": "長い尾の型と短い尾の型の中間にあたる翼竜。遼寧省産。"
+  },
+  {
+   "k": "Tiny tree-climbing mammal from Liaoning, an early relative of placental mammals.",
+   "v": "遼寧省産の木に登る小さな哺乳類。有胎盤類の初期の近縁。"
+  },
+  {
+   "k": "Closing Gulf",
+   "v": "閉じゆく湾"
+  },
+  {
+   "k": "In salt water next to land: attack +10%, 5% less damage taken.",
+   "v": "陸に接する塩水：攻撃 +10%、被ダメージ −5%。"
+  },
+  {
+   "k": "Closing Jaws",
+   "v": "閉じる顎"
+  },
+  {
+   "k": "Other players' groups that start a turn inside your territory lose 5% of their max HP (never their last point).",
+   "v": "他プレイヤーの群れが自分の縄張りでターンを始めると、最大 HP の 5% を失う（最後の 1 点は残る）。"
+  },
+  {
+   "k": "Yanliao Forests",
+   "v": "燕遼の森"
+  },
+  {
+   "k": "In forests: vision +1, 10% less damage taken.",
+   "v": "森：視界 +1、被ダメージ −10%。"
+  },
+  {
+   "k": "Ural Realm",
+   "v": "ウラル区"
+  },
+  {
+   "k": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+   "v": "バルティカとシベリアが出会った場所。その間のウラル海は約 3 億年前に閉じ、ヨーロッパとアジアの縫い目であるウラル山脈を押し上げた。"
+  },
+  {
+   "k": "Another side's animals hold that layer of the tile",
+   "v": "このマスのその層は別の陣営の動物が押さえている"
+  },
+  {
+   "k": "That layer of the tile is a player's territory",
+   "v": "このマスのその層はプレイヤーの縄張りだ"
+  },
+  {
+   "k": "Fertile Crescent",
+   "v": "肥沃な三日月地帯"
+  },
+  {
+   "k": "Your animals can tame a wild group next to them for EP (its attack, defense, HP and moves added up): it joins you.",
+   "v": "自分の動物は EP を払って隣の野生の群れを手なずけられる（費用はその攻撃・防御・HP・移動力の合計）。その群れは味方になる。"
+  },
+  {
+   "k": "Bering Land Bridge",
+   "v": "ベーリング陸橋"
+  },
+  {
+   "k": "You can Reappear any species another player has on the map.",
+   "v": "他プレイヤーがマップ上に持っている種を「再現」できる。"
+  },
+  {
+   "k": "Endless Forms",
+   "v": "限りなき形"
+  },
+  {
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
+   "v": "新しい動物を得るたびに（繁殖・進化・再現・獲得）、その種は無料でランダムな機能と行動を 1 つずつ得る。"
+  },
+  {
+   "k": "Billabongs",
+   "v": "ビラボン"
+  },
+  {
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
+   "v": "自分の生息地の中心とその隣のマスでは、自分の動物は決して飢えない。"
+  },
+  {
+   "k": "Living Atolls",
+   "v": "生きた環礁"
+  },
+  {
+   "k": "Building a biowork doesn't use up the group: it stays, and only spends its action.",
+   "v": "生物建造物を築いても群れは失われない。群れは残り、行動を 1 つ使うだけ。"
+  },
+  {
+   "k": "Your bioworks' bonuses count double: shelter, healing, EP and stings.",
+   "v": "自分の生物建造物の効果は 2 倍：守り、回復、EP、刺し。"
+  },
+  {
+   "k": "Linnaeus' Catalogue",
+   "v": "リンネの目録"
+  },
+  {
+   "k": "Discovering a new animal species brings two rewards instead of one.",
+   "v": "新しい動物種を発見すると、報酬が 1 つではなく 2 つ得られる。"
+  },
+  {
+   "k": "You can evolve into species of the next period before it begins.",
+   "v": "次の時代が始まる前に、その時代の種へ進化できる。"
+  },
+  {
+   "k": "Open Continent",
+   "v": "開かれた大陸"
+  },
+  {
+   "k": "Moving through unsuited ground costs no HP (the tile a group stops on still counts).",
+   "v": "合わない地形を通り抜けても HP を失わない（止まったマスの分はかかる）。"
+  },
+  {
+   "k": "Hutton's Unconformity",
+   "v": "ハットンの不整合"
+  },
+  {
+   "k": "Discovering a new terrain or landform brings two rewards instead of one.",
+   "v": "新しい地形や地物を発見すると、報酬が 1 つではなく 2 つ得られる。"
+  },
+  {
+   "k": "Calving Season",
+   "v": "出産の季節"
+  },
+  {
+   "k": "Reproducing has no cooldown, but your animals can have young only once a turn.",
+   "v": "繁殖に待ち時間がない。ただし子を産めるのは 1 ターンに 1 回だけ。"
+  },
+  {
+   "k": "Your animals lose no HP to natural disasters.",
+   "v": "自分の動物は自然災害で HP を失わない。"
+  },
+  {
+   "k": "Seaway Exchange",
+   "v": "海路の交流"
+  },
+  {
+   "k": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
+   "v": "自分の種が初めて他プレイヤーの群れの隣に来ると、その種へ進化するのに必要な EP を得る（種とプレイヤーの組ごとに 1 回）。"
+  },
+  {
+   "k": "Ink and Lightning",
+   "v": "墨と稲妻"
+  },
+  {
+   "k": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
+   "v": "特殊行動（墨、電撃など）は行動を使わない（攻撃にあたるものは攻撃を使う）。ただし各群れ 1 ターンに 1 回だけ。"
+  },
+  {
+   "k": "Tame",
+   "v": "手なずける"
+  },
+  {
+   "k": "Tames a wild group next to it for EP (as many as its attack, defense, HP and moves added up): it joins your side and can act from the next turn. Only the Palearctic realm's animals can (Fertile Crescent).",
+   "v": "EP を払って隣の野生の群れを手なずける（費用はその攻撃・防御・HP・移動力の合計）。群れは味方になり、次のターンから行動できる。旧北区の動物だけができる（肥沃な三日月地帯）。"
+  },
+  {
+   "k": "Already used a special action this turn",
+   "v": "このターンはもう特殊行動を使った"
+  },
+  {
+   "k": "One birth a turn: your animals have already had young this turn",
+   "v": "1 ターンに出産は 1 回：このターンはもう子が生まれた"
+  },
+  {
+   "k": "The {0} is tamed and joins you (−{1} EP)",
+   "v": "{0}を手なずけ、味方にした（−{1} EP）"
+  },
+  {
+   "k": "{0}: your {1} gains {2}",
+   "v": "{0}：あなたの{1}が{2}を得た"
+  },
+  {
    "k": "Live through an attack with under a quarter of its HP left, {0} times",
    "v": "HPが4分の1未満になる攻撃を{0}回生き延びる"
   },
@@ -35511,6 +35835,22 @@
   {
    "k": "{0} reproduced on the river: no EP spent",
    "v": "{0}が川で繁殖した：EPは消費されない"
+  },
+  {
+   "k": "Holarctic",
+   "v": "全北区"
+  },
+  {
+   "k": "Your young can be born on or next to any of your habitat centers, not only next to their parents.",
+   "v": "子は親の隣だけでなく、自分のどの生息地の中心とその隣のマスにも生まれられる。"
+  },
+  {
+   "k": "Moving within your own territory takes no action (at most twice as many tiles a turn).",
+   "v": "自分の領地内の移動は行動を使わない（1 ターンに最大 2 倍のマス数まで）。"
+  },
+  {
+   "k": "Each of your habitat centers brings 50% more EP.",
+   "v": "自分の各生息地の中心が生む EP が 50% 増える。"
   }
  ]
 }

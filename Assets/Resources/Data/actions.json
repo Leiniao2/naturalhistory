@@ -378,6 +378,14 @@
       "target": "foe",
       "attack": true,
       "fx": "quills"
+    },
+    {
+      "id": "tame",
+      "name": "Tame",
+      "description": "Tames a wild group next to it for EP (as many as its attack, defense, HP and moves added up): it joins your side and can act from the next turn. Only the Palearctic realm's animals can (Fertile Crescent).",
+      "realm": "fertile_crescent",
+      "target": "foe",
+      "fx": "alarm"
     }
   ]
 }

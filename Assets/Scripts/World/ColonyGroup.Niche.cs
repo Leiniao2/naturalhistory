@@ -17,6 +17,8 @@ namespace NaturalHistory.World
         // The layer the group is in: its niche's. It keeps to it as it moves (NicheAt) until it
         // rises or sinks (SpeciesColonies.Shift).
         public MapLayer Layer => Niches.LayerOf(Niche);
+        // The layer it holds its tile in, for sides and territory (Niches.HoldLayer)
+        public MapLayer HoldLayer => Niches.HoldLayer(Layer, Cell);
 
         // The niche the group would take on `cell`: the one in its layer there, else its own there
         public Niche NicheAt(HexCell cell) => Niches.In(Definition, cell, Layer) ?? Niches.Of(Definition, cell);

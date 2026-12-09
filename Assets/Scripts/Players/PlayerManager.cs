@@ -356,7 +356,7 @@ namespace NaturalHistory.Players
                 for (int q = 0; q < grid.Width; q++)
                 {
                     var cell = grid.GetCell(q, r);
-                    if (territory.OwnerOf(cell)?.Index != player.Index || !OpenStart(cell, false, true) || others.Contains(cell)) continue;
+                    if (!territory.HoldsAny(cell, player) || !OpenStart(cell, false, true) || others.Contains(cell)) continue;
                     if (grid.GetNeighbors(cell).Any(others.Contains)) continue;
                     if (territory.CenterWithin(cell, Territory.TerritoryManager.MinCenterGap, except: old) != null) continue; // as far from the other centers as a founded one
                     float score = WrappedDistance(old, cell) + (occupied.Contains(cell) ? 0f : 100f);

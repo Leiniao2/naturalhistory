@@ -42,9 +42,9 @@ could draw with a ruler and compass.
 | zealandia | #1B1B1B | #B8C4C2 | a small triangle peak just above three horizontal lines (a continent mostly under the sea) |
 | iapetus | #1F4E5F | #F2CC8F | two half circles facing each other across a vertical wavy line (two continents and the ocean between) |
 | rheic | #3D2C8D | #F9C74F | two triangles pointing at each other, almost touching across a thin vertical band (an ocean closing) |
-| paleotethys | #7B2D26 | #9AD1D4 | an arc of five small circles (an island arc) over two horizontal lines |
-| uralocean | #4A4E69 | #C9ADA7 | one vertical zigzag line splitting the circle into two halves (the Ural ridge where the ocean closed) |
-| paratethys | #386641 | #BC4749 | an oval (the inland sea) inside a ring of small triangles (the mountains around it) |
+| ural | #4A4E69 | #C9ADA7 | one vertical zigzag line splitting the circle into two halves (the Ural ridge where the ocean closed) |
+| mozambique | #355C7D | #F8B195 | two large quarter circles closing in from left and right over a narrow vertical band (an ocean closing to make Gondwana), three short stacked cones at the bottom (the first skeletons) |
+| mongolokhotsk | #2B4162 | #E0A458 | a long narrow wedge opening to the right (a gulf closing like scissors) between two thick lines meeting at the left |
 
-The last five are the planned ancient-ocean realms (not in factions.json yet). Their colours are
-first proposals.
+The last five were added on 2026-12-08 (ural was the Ural Ocean realm, uralocean). mozambique and
+mongolokhotsk were made with Nano Banana 2.1 (the others with the model of 2026-12-01).

@@ -143,7 +143,7 @@ namespace NaturalHistory.Progression
         };
 
         private static TerrainKind KindOf(HexCell c) => c.Terrain != null ? c.Terrain.kind : TerrainKind.Plain;
-        private static bool Home(ColonyGroup g, HexCell c) => TerritoryManager.Instance != null && TerritoryManager.Instance.OwnerOf(c) == g.Owner;
+        private static bool Home(ColonyGroup g, HexCell c) => TerritoryManager.Instance != null && TerritoryManager.Instance.OwnerOf(g, c) == g.Owner;
 
         private static IEnumerable<HexCell> Near(HexCell c)
         {

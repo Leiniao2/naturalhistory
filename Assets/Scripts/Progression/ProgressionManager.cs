@@ -265,6 +265,9 @@ namespace NaturalHistory.Progression
             Earned?.Invoke(message);
         }
 
+        // A toast with no points (the same as Grant's: a realm ability, World/RealmAbilities)
+        public void Notify(string message) => Earned?.Invoke(message);
+
         // discovered: the species seen so far (null: none, a new game or an older save)
         public void Restore(int points, IEnumerable<string> morphology, IEnumerable<string> ethology, IEnumerable<string> discovered = null)
         {

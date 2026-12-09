@@ -36,7 +36,7 @@ namespace NaturalHistory.World
         {
             if (path == null) return 0;
             var e = TraitBonuses.Effects(group);
-            if ((e.freeMove == null || e.freeMove.Count == 0) && !e.centerFreeMove) return path.Count;
+            if ((e.freeMove == null || e.freeMove.Count == 0) && !e.centerFreeMove && !e.territoryFreeMove) return path.Count;
             int n = 0;
             foreach (var c in path) if (!TraitBonuses.FreeStep(group, c, e)) n++;
             return n;
@@ -69,7 +69,7 @@ namespace NaturalHistory.World
             // an item's signature effect (TraitEffects.freeMove): moving onto some ground takes no action,
             // up to FreeTilesShare times the actions in tiles a turn
             var effects = TraitBonuses.Effects(group);
-            bool anyFree = reach > 0 && ((effects.freeMove != null && effects.freeMove.Count > 0) || effects.centerFreeMove);
+            bool anyFree = reach > 0 && ((effects.freeMove != null && effects.freeMove.Count > 0) || effects.centerFreeMove || effects.territoryFreeMove);
             int maxTiles = anyFree ? reach * FreeTilesShare : reach;
             var tiles = new Dictionary<HexCell, int> { [group.Cell] = 0 };
             range.steps[group.Cell] = 0;
@@ -106,7 +106,7 @@ namespace NaturalHistory.World
                         continue;
                     }
                     if (SpeciesColonies.Attackable(group, n) != null) continue; // a foe's tile: a target, not a way through
-                    if (!colonies.OpenTo(n, group)) continue; // another side's tile (one side a tile), unless it pushes them out
+                    if (!colonies.OpenTo(n, group)) continue; // another side holds its layer of the tile (one side a layer of a tile), unless it pushes them out
                     range.steps[n] = s + w;
                     range.parent[n] = c;
                     range.hurt[n] = h;

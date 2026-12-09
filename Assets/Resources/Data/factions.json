@@ -47,9 +47,9 @@
       ],
       "abilities": [
         {
-          "id": "vast_eurasia",
-          "name": "Vast Eurasia",
-          "description": "Your groups can reproduce 1 turn sooner.",
+          "id": "fertile_crescent",
+          "name": "Fertile Crescent",
+          "description": "Your animals can tame a wild group next to them for EP (its attack, defense, HP and moves added up): it joins you.",
           "early": true
         },
         {
@@ -61,7 +61,7 @@
         {
           "id": "silk_road_corridor",
           "name": "Silk Road Corridor",
-          "description": "+1 EP a turn for every 12 tiles of territory (up to +2) (EP grow with the period, like every reward).",
+          "description": "Moving within your own territory takes no action (at most twice as many tiles a turn).",
           "early": true
         }
       ]
@@ -125,9 +125,9 @@
           "early": false
         },
         {
-          "id": "great_lakes",
-          "name": "Great Lakes",
-          "description": "On lakes and their shores: 10% less damage taken, resting heals an extra 10% of max HP.",
+          "id": "bering_land_bridge",
+          "name": "Bering Land Bridge",
+          "description": "You can Reappear any species another player has on the map.",
           "early": false
         }
       ]
@@ -251,9 +251,9 @@
           "early": true
         },
         {
-          "id": "savanna_herds",
-          "name": "Savanna Herds",
-          "description": "In savanna, steppe and desert climates, next to a friendly group: 15% less damage taken, +5% attack.",
+          "id": "calving_season",
+          "name": "Calving Season",
+          "description": "Reproducing has no cooldown, but your animals can have young only once a turn.",
           "early": false
         },
         {
@@ -318,9 +318,9 @@
       ],
       "abilities": [
         {
-          "id": "biodiversity_hotspot",
-          "name": "Biodiversity Hotspot",
-          "description": "Evolving costs 10% less EP.",
+          "id": "endless_forms",
+          "name": "Endless Forms",
+          "description": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
           "early": true
         },
         {
@@ -390,9 +390,9 @@
           "early": true
         },
         {
-          "id": "ancient_poor_soils",
-          "name": "Ancient Poor Soils",
-          "description": "30% less HP lost to hunger everywhere.",
+          "id": "billabongs",
+          "name": "Billabongs",
+          "description": "Your animals never starve on your habitat centers or on the tiles next to them.",
           "early": true
         },
         {
@@ -450,9 +450,9 @@
       ],
       "abilities": [
         {
-          "id": "atoll",
-          "name": "Atoll",
-          "description": "On shallow seabed next to land: 15% less damage taken.",
+          "id": "living_atolls",
+          "name": "Living Atolls",
+          "description": "Building a biowork doesn't use up the group: it stays, and only spends its action.",
           "early": true
         },
         {
@@ -590,7 +590,7 @@
         {
           "id": "great_carbonate_bank",
           "name": "Great Carbonate Bank",
-          "description": "On shallow seabed: 15% less damage taken.",
+          "description": "Your bioworks' bonuses count double: shelter, healing, EP and stings.",
           "early": true
         },
         {
@@ -654,9 +654,9 @@
           "early": true
         },
         {
-          "id": "warm_and_cold",
-          "name": "Warm and Cold",
-          "description": "On tiles averaging below 10 °C or above 25 °C: 10% less damage taken.",
+          "id": "linnaean_catalogue",
+          "name": "Linnaeus' Catalogue",
+          "description": "Discovering a new animal species brings two rewards instead of one.",
           "early": false
         },
         {
@@ -726,9 +726,9 @@
           "early": true
         },
         {
-          "id": "caledonian_mountains",
-          "name": "Caledonian Mountains",
-          "description": "On hills and mountains: +10% attack.",
+          "id": "caledonian_collision",
+          "name": "Caledonian Collision",
+          "description": "+15% damage against another player's group inside its own territory.",
           "early": false
         }
       ]
@@ -848,7 +848,7 @@
         {
           "id": "chengjiang",
           "name": "Chengjiang",
-          "description": "Evolving costs 12% less EP.",
+          "description": "You can evolve into species of the next period before it begins.",
           "early": true
         },
         {
@@ -990,9 +990,9 @@
           "early": false
         },
         {
-          "id": "coal_swamps",
-          "name": "Coal Swamps",
-          "description": "In wetland climates: 15% less damage taken, +5% attack.",
+          "id": "huttons_unconformity",
+          "name": "Hutton's Unconformity",
+          "description": "Discovering a new terrain or landform brings two rewards instead of one.",
           "early": false
         }
       ]
@@ -1056,9 +1056,9 @@
           "early": false
         },
         {
-          "id": "one_continent",
-          "name": "One Continent",
-          "description": "On land: +10% attack.",
+          "id": "open_continent",
+          "name": "Open Continent",
+          "description": "Moving through unsuited ground costs no HP (the tile a group stops on still counts).",
           "early": false
         }
       ]
@@ -1110,9 +1110,9 @@
       ],
       "abilities": [
         {
-          "id": "heir",
-          "name": "Heir",
-          "description": "At the start, inherits one early ability of Laurentia, Baltica, Siberia or Avalonia at random, at 70% strength.",
+          "id": "holarctic",
+          "name": "Holarctic",
+          "description": "Your young can be born on or next to any of your habitat centers, not only next to their parents.",
           "early": true
         },
         {
@@ -1182,9 +1182,9 @@
           "early": true
         },
         {
-          "id": "seaway_crossroads",
-          "name": "Seaway Crossroads",
-          "description": "In salt water, evolving costs 10% less EP.",
+          "id": "seaway_exchange",
+          "name": "Seaway Exchange",
+          "description": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
           "early": true
         },
         {
@@ -1248,9 +1248,9 @@
           "early": true
         },
         {
-          "id": "open_ocean_hunters",
-          "name": "Open-Ocean Hunters",
-          "description": "+10% attack in salt water.",
+          "id": "ink_and_lightning",
+          "name": "Ink and Lightning",
+          "description": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
           "early": true
         },
         {
@@ -1320,9 +1320,318 @@
           "early": false
         },
         {
-          "id": "southern_alps",
-          "name": "Southern Alps",
-          "description": "On hills and mountains: resting heals an extra 15% of max HP.",
+          "id": "no_snakes",
+          "name": "No Snakes",
+          "description": "On land: 50% less harm from poison and infection.",
+          "early": false
+        }
+      ]
+    },
+    {
+      "id": "iapetus",
+      "displayName": "Iapetus Realm",
+      "category": "Ancient ocean",
+      "realm": "",
+      "primaryColor": "#1F4E5F",
+      "secondaryColor": "#F2CC8F",
+      "description": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+      "personality": {
+        "style": "Balanced",
+        "aggression": 0.45,
+        "expansion": 0.6,
+        "evolution": 0.6,
+        "caution": 0.45
+      },
+      "iconicAnimals": [
+        {
+          "name": "Didymograptus",
+          "scientificName": "Didymograptus murchisoni",
+          "age": "Ordovician",
+          "description": "Tuning-fork graptolite, a drifting colony whose fossils line the black shales of Wales.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Endoceras",
+          "scientificName": "Endoceras giganteum",
+          "age": "Ordovician",
+          "description": "Straight-shelled nautiloid several metres long, the top hunter of its sea.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Birkenia",
+          "scientificName": "Birkenia elegans",
+          "age": "Silurian",
+          "description": "Small jawless fish from Lesmahagow, Scotland, on the ocean's closing shore.",
+          "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "graptolite_drift",
+          "name": "Graptolite Drift",
+          "description": "In salt water, reproducing costs 25% less EP.",
+          "early": true
+        },
+        {
+          "id": "giant_nautiloids",
+          "name": "Giant Nautiloids",
+          "description": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
+          "early": true
+        },
+        {
+          "id": "iapetus_suture",
+          "name": "Iapetus Suture",
+          "description": "On your territory's tiles next to another player's: 15% less damage taken, counterattacks 15% harder.",
+          "early": false
+        }
+      ]
+    },
+    {
+      "id": "rheic",
+      "displayName": "Rheic Realm",
+      "category": "Ancient ocean",
+      "realm": "",
+      "primaryColor": "#3D2C8D",
+      "secondaryColor": "#F9C74F",
+      "description": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+      "personality": {
+        "style": "Predator",
+        "aggression": 0.7,
+        "expansion": 0.5,
+        "evolution": 0.5,
+        "caution": 0.35
+      },
+      "iconicAnimals": [
+        {
+          "name": "Walliserops",
+          "scientificName": "Walliserops trifurcatus",
+          "age": "Devonian",
+          "description": "Trilobite with a three-pronged trident on its head, from Morocco.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Anetoceras",
+          "scientificName": "Anetoceras arduennense",
+          "age": "Devonian",
+          "description": "One of the first ammonoids, its shell still a loose open coil.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Cladoselache",
+          "scientificName": "Cladoselache fyleri",
+          "age": "Devonian",
+          "description": "Early shark from the Cleveland Shale of Ohio.",
+          "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "reef_crevices",
+          "name": "Reef Crevices",
+          "description": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
+          "early": true
+        },
+        {
+          "id": "armoured_fishes",
+          "name": "Armoured Fishes",
+          "description": "In water: 20% less damage taken back when attacking.",
+          "early": true
+        },
+        {
+          "id": "kellwasser_survivors",
+          "name": "Kellwasser Survivors",
+          "description": "Your animals lose no HP to natural disasters.",
+          "early": false
+        }
+      ]
+    },
+    {
+      "id": "ural",
+      "displayName": "Ural Realm",
+      "category": "Paleocontinent",
+      "realm": "",
+      "primaryColor": "#4A4E69",
+      "secondaryColor": "#C9ADA7",
+      "description": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+      "personality": {
+        "style": "Conqueror",
+        "aggression": 0.75,
+        "expansion": 0.65,
+        "evolution": 0.4,
+        "caution": 0.3
+      },
+      "iconicAnimals": [
+        {
+          "name": "Estemmenosuchus",
+          "scientificName": "Estemmenosuchus uralensis",
+          "age": "Permian",
+          "description": "Horned, crowned therapsid from the western foot of the Urals.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Titanophoneus",
+          "scientificName": "Titanophoneus potens",
+          "age": "Permian",
+          "description": "Large dinocephalian hunter from Ezhovo, near Perm.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Inostrancevia",
+          "scientificName": "Inostrancevia alexandri",
+          "age": "Permian",
+          "description": "Sabre-toothed gorgonopsian from the Permian of northern Russia.",
+          "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "uralian_seaway",
+          "name": "Uralian Seaway",
+          "description": "In salt water: can't be held or stunned, 5% less damage taken.",
+          "early": true
+        },
+        {
+          "id": "last_stitch",
+          "name": "Last Stitch of Pangaea",
+          "description": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
+          "early": false
+        },
+        {
+          "id": "red_beds_of_perm",
+          "name": "Red Beds of Perm",
+          "description": "On dry land: counterattacks 20% harder.",
+          "early": false
+        }
+      ]
+    },
+    {
+      "id": "mozambique",
+      "displayName": "Mozambique Ocean Realm",
+      "category": "Ancient ocean",
+      "realm": "",
+      "primaryColor": "#355C7D",
+      "secondaryColor": "#F8B195",
+      "description": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+      "personality": {
+        "style": "Cautious",
+        "aggression": 0.3,
+        "expansion": 0.55,
+        "evolution": 0.7,
+        "caution": 0.7
+      },
+      "iconicAnimals": [
+        {
+          "name": "Cloudina",
+          "scientificName": "Cloudina hartmannae",
+          "age": "Ediacaran",
+          "description": "One of the first animals to build a mineral skeleton; some of its tubes are bored by the first known predators.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Namacalathus",
+          "scientificName": "Namacalathus hermanastes",
+          "age": "Ediacaran",
+          "description": "Goblet-shaped skeletal animal that built the first animal reefs with Cloudina.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Ernietta",
+          "scientificName": "Ernietta plateauensis",
+          "age": "Ediacaran",
+          "description": "Sack-shaped organism that lived half buried in the sand, from Namibia.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Pteridinium",
+          "scientificName": "Pteridinium simplex",
+          "age": "Ediacaran",
+          "description": "Three-vaned frond buried in the sands of the Nama Group, Namibia.",
+          "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "first_predators",
+          "name": "First Predators",
+          "description": "On the seabed, eating prey doesn't end a group's turn.",
+          "early": true
+        },
+        {
+          "id": "nama_reefs",
+          "name": "Nama Reefs",
+          "description": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
+          "early": true
+        },
+        {
+          "id": "gondwana_assembly",
+          "name": "Gondwana Assembly",
+          "description": "Each of your habitat centers brings 50% more EP.",
+          "early": false
+        }
+      ]
+    },
+    {
+      "id": "mongolokhotsk",
+      "displayName": "Mongol-Okhotsk Realm",
+      "category": "Ancient ocean",
+      "realm": "",
+      "primaryColor": "#2B4162",
+      "secondaryColor": "#E0A458",
+      "description": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+      "personality": {
+        "style": "Opportunist",
+        "aggression": 0.65,
+        "expansion": 0.55,
+        "evolution": 0.5,
+        "caution": 0.4
+      },
+      "iconicAnimals": [
+        {
+          "name": "Castorocauda",
+          "scientificName": "Castorocauda lutrasimilis",
+          "age": "Jurassic",
+          "description": "Beaver-tailed swimming relative of mammals from the Jurassic lakes of Daohugou.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Anchiornis",
+          "scientificName": "Anchiornis huxleyi",
+          "age": "Jurassic",
+          "description": "Four-winged feathered dinosaur whose colours are known from its fossil feathers.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Darwinopterus",
+          "scientificName": "Darwinopterus modularis",
+          "age": "Jurassic",
+          "description": "Pterosaur halfway between the long-tailed and the short-tailed kinds, from Liaoning.",
+          "bonusEvolutionPoints": 10
+        },
+        {
+          "name": "Juramaia",
+          "scientificName": "Juramaia sinensis",
+          "age": "Jurassic",
+          "description": "Tiny tree-climbing mammal from Liaoning, an early relative of placental mammals.",
+          "bonusEvolutionPoints": 10
+        }
+      ],
+      "abilities": [
+        {
+          "id": "closing_gulf",
+          "name": "Closing Gulf",
+          "description": "In salt water next to land: attack +10%, 5% less damage taken.",
+          "early": true
+        },
+        {
+          "id": "closing_jaws",
+          "name": "Closing Jaws",
+          "description": "Other players' groups that start a turn inside your territory lose 5% of their max HP (never their last point).",
+          "early": false
+        },
+        {
+          "id": "yanliao_forests",
+          "name": "Yanliao Forests",
+          "description": "In forests: vision +1, 10% less damage taken.",
           "early": false
         }
       ]

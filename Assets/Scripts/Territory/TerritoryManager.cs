@@ -17,11 +17,14 @@ namespace NaturalHistory.Territory
     //     the player's faction that matches its surroundings (HabitatNames).
     //   - Its 7 hexes (the center and its neighbours) always belong to the player (19 with the
     //     vast_heartland realm ability).
-    //   - Every colony of the player's claims the hex it stands on (only that one), except a hex
-    //     another player holds. Territory follows the colonies: hexes no colony (or center or
-    //     biowork) holds any more fall back to unclaimed, so a colony moving away carries it along.
-    //   - Wild animals never go onto a player's territory (SpeciesColonies.WildBarred); a rival
-    //     player's animals do, though never onto a tile another side's group holds.
+    //   - Each layer of the map (sky, surface, and the underground or seabed) has a territory of its
+    //     own: holding the ground doesn't hold the sky above it or the burrows below.
+    //   - Every colony of the player's claims the hex it stands on (only that one) in the layer it
+    //     lives in (ColonyGroup.HoldLayer), except where another player holds that layer of the hex.
+    //     Territory follows the colonies: hexes no colony (or center or biowork) holds any more fall
+    //     back to unclaimed, so a colony moving away carries it along.
+    //   - Wild animals never go onto a player's territory in their layer (SpeciesColonies.WildBarred);
+    //     a rival player's animals do, though never onto a layer of a tile another side's group holds.
     //   - Every player starts with one colony of a species that fits their center, placed on the core.
     //   - An animal can settle down to found another center where it stands (Found), more than
     //     MinCenterGap tiles from every other one, anyone's; it is gone into the new center. Each
@@ -29,10 +32,12 @@ namespace NaturalHistory.Territory
     //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal on a center's
     //     tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
     //     which they can until that turn ends. The same goes for bioworks (Bioworks).
-    //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours.
+    //   - A center's core is held in every layer: it is the player's home, from the burrows to the sky.
+    //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours, in the layer their
+    //     builder lives in (a reef the seabed, a nest the surface).
     //
-    // Other players' cores are never taken. Where two players' colonies claim the same hex, whoever
-    // held it keeps it; otherwise the player listed first gets it.
+    // Other players' cores are never taken. Where two players' colonies claim the same layer of a
+    // hex, whoever held it keeps it; otherwise the player listed first gets it.
     public class TerritoryManager : MonoBehaviour
     {
         public static TerritoryManager Instance { get; private set; }
@@ -40,7 +45,15 @@ namespace NaturalHistory.Territory
         public event Action TerritoryChanged;
 
         public IReadOnlyList<HabitatCenter> Centers => centers;
-        public Player OwnerOf(HexCell cell) => cell != null && owners.TryGetValue(cell, out var p) ? p : null;
+        // Who holds `layer` of `cell` (a hold layer: ColonyGroup.HoldLayer, Niches.HoldLayer), or null
+        public Player OwnerOf(HexCell cell, MapLayer layer) => cell != null && owners[(int)layer].TryGetValue(cell, out var p) ? p : null;
+        // ... the layer `group` lives in, on `cell` (its own tile if not given)
+        public Player OwnerOf(ColonyGroup group, HexCell cell = null) =>
+            group == null ? null : OwnerOf(cell ?? group.Cell, Niches.HoldLayer(group.Layer, cell ?? group.Cell));
+        // Whether `player` holds any layer of `cell`
+        public bool HoldsAny(HexCell cell, Player player) =>
+            player != null && Layers.Any(l => OwnerOf(cell, l)?.Index == player.Index);
+        public static readonly MapLayer[] Layers = { MapLayer.Surface, MapLayer.Under, MapLayer.Sky };
         public HabitatCenter CenterOf(Player player) => centers.FirstOrDefault(c => c.Owner == player);
 
         private HexGrid grid;
@@ -48,7 +61,8 @@ namespace NaturalHistory.Territory
         private PlayerManager playerManager;
 
         private readonly List<HabitatCenter> centers = new();
-        private Dictionary<HexCell, Player> owners = new();
+        private Dictionary<HexCell, Player>[] owners = NoOwners(); // by layer, (int)MapLayer
+        private static Dictionary<HexCell, Player>[] NoOwners() => new[] { new Dictionary<HexCell, Player>(), new(), new() };
         private readonly List<GameObject> labels = new();
 
         // Per player index: their colony, and where/what it was, so it comes back in the same place
@@ -117,7 +131,7 @@ namespace NaturalHistory.Territory
             centers.Clear();
             foreach (var l in labels) if (l != null) Destroy(l);
             labels.Clear();
-            if (grid == null || !grid.IsGenerated || playerManager == null) { ApplyOwners(new()); return; }
+            if (grid == null || !grid.IsGenerated || playerManager == null) { ApplyOwners(NoOwners()); return; }
 
             if (grid.WorldSeed != lastWorldSeed) // a new map: forget where colonies used to be
             {
@@ -215,8 +229,8 @@ namespace NaturalHistory.Territory
             {
                 if (cell == null) continue;
                 // a species fits if it can live here and its niche on the tile is free
-                if (colonies.HeldByOther(cell, player)) continue; // one side a tile
                 var fits = alive.Where(d => ColonyGroup.CanPlace(d, cell) && colonies.GroupAt(cell, Niches.Of(d, cell)) == null &&
+                                            !colonies.HeldByOther(cell, player, d) && // one side a layer of a tile
                                             FoodWeb.HasFood(d, cell, colonies, null)).ToList();
                 if (fits.Count == 0) continue;
 
@@ -278,13 +292,13 @@ namespace NaturalHistory.Territory
             {
                 var def = GameDataLoader.GetSpecies(id);
                 if (def == null || !colonies.IsAliveNow(def)) continue;
-                bool Free(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player) &&
+                bool Free(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player, def) &&
                                         colonies.GroupAt(c, Niches.Of(def, c)) == null && FoodWeb.HasFood(def, c, colonies, null);
                 var cell = cells.FirstOrDefault(Free) ?? (chosen != null ? Nearby(cells, player, Free) : null);
                 bool hungry = false;
                 if (cell == null && chosen != null)
                 {
-                    bool Room(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player) &&
+                    bool Room(HexCell c) => c != null && ColonyGroup.CanPlace(def, c) && !colonies.HeldByOther(c, player, def) &&
                                             colonies.GroupAt(c, Niches.Of(def, c)) == null;
                     cell = cells.FirstOrDefault(Room) ?? Nearby(cells, player, Room);
                     hungry = cell != null;
@@ -323,7 +337,7 @@ namespace NaturalHistory.Territory
                 .ToList();
             foreach (var d in prey)
             {
-                var spot = spots.FirstOrDefault(c => ColonyGroup.CanPlace(d, c) && !colonies.HeldByOther(c, player) &&
+                var spot = spots.FirstOrDefault(c => ColonyGroup.CanPlace(d, c) && !colonies.HeldByOther(c, player, d) &&
                                                      colonies.GroupAt(c, Niches.Of(d, c)) == null && FoodWeb.HasFood(d, c, colonies, null));
                 if (spot == null) continue;
                 if (colonies.SpawnColony(d, spot, null, rng.Next()) == null) continue;
@@ -618,47 +632,49 @@ namespace NaturalHistory.Territory
             foreach (var g in all)
                 if (g.Owner != null) Watch(g);
 
-            // Hexes wild colonies live on: theirs, never claimed by a player
-            var wild = new HashSet<HexCell>(all.Where(g => g.Owner == null && g.Cell != null).Select(g => g.Cell));
+            // Layers of hexes wild colonies live in: theirs, never claimed by a player
+            var wild = new HashSet<(HexCell, MapLayer)>(all.Where(g => g.Owner == null && g.Cell != null).Select(g => (g.Cell, g.HoldLayer)));
 
-            // What each player would hold on their own: their cores, then every colony's own hex
-            var wanted = new Dictionary<Player, HashSet<HexCell>>();
-            foreach (var center in centers)
+            // What each player would hold on their own: every colony's own hex in its layer, and
+            // every tile of a biowork and the ones around it in its builder's layer (not wild ones)
+            var wanted = new Dictionary<Player, HashSet<(HexCell, MapLayer)>>();
+            HashSet<(HexCell, MapLayer)> Wanted(Player p)
             {
-                var set = wanted.FirstOrDefault(kv => kv.Key.Index == center.Owner.Index).Value;
-                if (set == null) wanted[center.Owner] = set = new HashSet<HexCell>();
-                set.UnionWith(center.Core.Where(c => c != null));
-                foreach (var g in all)
-                    if (g.Owner != null && g.Owner.Index == center.Owner.Index && g.Cell != null && !wild.Contains(g.Cell)) set.Add(g.Cell);
+                var set = wanted.FirstOrDefault(kv => kv.Key.Index == p.Index).Value;
+                return set ?? (centers.Any(c => c.Owner.Index == p.Index) ? wanted[p] = new HashSet<(HexCell, MapLayer)>() : null);
             }
-            // and every tile of a player's biowork and the ones around it (not wild hexes)
+            foreach (var center in centers) Wanted(center.Owner); // (in the centers' order, for 3. below)
+            foreach (var g in all)
+                if (g.Owner != null && g.Cell != null && !wild.Contains((g.Cell, g.HoldLayer))) Wanted(g.Owner)?.Add((g.Cell, g.HoldLayer));
             if (Bioworks.Instance != null)
                 foreach (var work in Bioworks.Instance.Works)
                 {
                     if (work.Cell == null || work.Owner == null) continue;
-                    var set = wanted.FirstOrDefault(kv => kv.Key.Index == work.Owner.Index).Value;
+                    var set = Wanted(work.Owner);
                     if (set == null) continue;
-                    if (!wild.Contains(work.Cell)) set.Add(work.Cell);
-                    foreach (var n in grid.GetNeighbors(work.Cell))
-                        if (n != null && !wild.Contains(n)) set.Add(n);
+                    var layer = work.Layer;
+                    foreach (var c in grid.GetNeighbors(work.Cell).Prepend(work.Cell))
+                        if (c != null && !wild.Contains((c, layer))) set.Add((c, layer));
                 }
 
-            var result = new Dictionary<HexCell, Player>();
-            foreach (var center in centers)                       // 1. cores
+            var result = NoOwners();
+            foreach (var center in centers)                       // 1. cores, in every layer
                 foreach (var c in center.Core)
-                    if (c != null && !result.ContainsKey(c)) result[c] = center.Owner;
-            foreach (var (player, set) in wanted)                 // 2. hexes the player already held
-                foreach (var c in set)
-                    if (!result.ContainsKey(c) && owners.TryGetValue(c, out var prev) && prev?.Index == player.Index)
-                        result[c] = player;
+                    if (c != null)
+                        foreach (var layer in Layers)
+                            result[(int)layer].TryAdd(c, center.Owner);
+            foreach (var (player, set) in wanted)                 // 2. layers of hexes the player already held
+                foreach (var (c, layer) in set)
+                    if (!result[(int)layer].ContainsKey(c) && owners[(int)layer].TryGetValue(c, out var prev) && prev?.Index == player.Index)
+                        result[(int)layer][c] = player;
             foreach (var (player, set) in wanted)                 // 3. the rest, in player order
-                foreach (var c in set)
-                    if (!result.ContainsKey(c)) result[c] = player;
+                foreach (var (c, layer) in set)
+                    result[(int)layer].TryAdd(c, player);
 
             ApplyOwners(result);
         }
 
-        private void ApplyOwners(Dictionary<HexCell, Player> result)
+        private void ApplyOwners(Dictionary<HexCell, Player>[] result)
         {
             owners = result;
             if (grid != null) TerritoryBorders.Rebuild(owners, grid);

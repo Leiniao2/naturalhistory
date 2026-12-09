@@ -27441,8 +27441,8 @@
    "v": "Aponta para um rival que possas atacar para ver, antes de golpear, o dano previsto de ambos os lados e como acabará a luta."
   },
   {
-   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
-   "v": "Grupos de lados diferentes nunca partilham uma casa: para a tirar a um rival do teu tamanho, tens de lutar por ela."
+   "k": "Groups of different sides never share a layer of a tile: to take one from a foe of your size, you have to fight for it. Below or above them is another matter.",
+   "v": "Grupos de lados diferentes nunca dividem uma camada de uma casa: para tomá-la de um inimigo do seu tamanho, é preciso lutar. O que fica abaixo ou acima é outra história."
   },
   {
    "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
@@ -31745,20 +31745,20 @@
    "v": "Os parasitas nunca comem os hospedeiros: tiram-lhes parte dos PV, e o hospedeiro não pode contra-atacar."
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
-   "v": "Os botões de borda dourada no painel da unidade são as ações próprias do animal, cada uma com o seu tempo de recarga. Aponta para um para ver o que faz."
+   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
+   "v": "Os botões de borda dourada no painel da unidade são as ações próprias do animal: cada uma pode ser usada uma vez por turno, por uma ação. Aponta para um para ver o que faz."
   },
   {
    "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
    "v": "Alguns animais podem construir: recifes, montículos, ninhos, teias e charcos dão ao dono EP e território, e abrigam os animais que lá estão."
   },
   {
-   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
-   "v": "Voadores, escavadores e animais que respiram ar estão numa camada de cada vez: Subir e Descer mudam-na."
+   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
+   "v": "Voadores, escavadores e animais que respiram ar ficam em uma camada de cada vez: Subir e Descer a trocam, por uma ação, e só para uma camada da casa que nenhum inimigo ocupa."
   },
   {
-   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
-   "v": "Um grupo estacionado recupera um décimo dos PV por turno, o dobro num dos teus centros de habitat."
+   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers, and faster on one of your bioworks.",
+   "v": "Um grupo estacionado recupera um décimo dos PV por turno, o dobro num dos teus centros de habitat e mais depressa numa das tuas obras."
   },
   {
    "k": "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
@@ -31789,8 +31789,8 @@
    "v": "Os grupos sem comida ao alcance aparecem primeiro quando o turno começa, para que os possas levar até à comida."
   },
   {
-   "k": "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
-   "v": "Um terreno inadequado para um animal custa-lhe PV ao entrar e no início de cada turno em que lá fica."
+   "k": "Ground an animal isn't made for costs it HP at the end of each turn it ends there, and half as much for each such tile it only passes through.",
+   "v": "Um terreno inadequado para um animal custa-lhe PV no fim de cada turno que lá termina, e metade por cada casa assim que apenas atravesse."
   },
   {
    "k": "Ice, desert and tundra are the harshest ground for animals that don't live there.",
@@ -31881,12 +31881,12 @@
    "v": "Uma espécie evoluída é sempre pelo menos um décimo mais forte do que aquela de que evoluiu, por isso evoluir nunca te enfraquece."
   },
   {
-   "k": "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
-   "v": "O veneno envenena o que atinge: a vítima perde um quinto dos PV a cada turno durante dois turnos."
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "O veneno envenena o que atinge: no fim do turno a vítima perde um quinto dos PV, uma única vez. Envenenada de novo antes disso, continua a ser essa única perda."
   },
   {
-   "k": "A poisoned group loses HP each turn instead of healing.",
-   "v": "Um grupo envenenado perde PV a cada turno em vez de se curar."
+   "k": "A poisoned group doesn't heal until the poison has worked.",
+   "v": "Um grupo envenenado não se cura até o veneno ter feito efeito."
   },
   {
    "k": "A stunned or held group loses its actions for the next turn.",
@@ -32033,8 +32033,8 @@
    "v": "Um animal rival que entre num dos teus centros de habitat toma-o, ou arrasa-o. Protege-os."
   },
   {
-   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
-   "v": "Cada um dos teus grupos reivindica só a sua própria casa; os centros de habitat e as obras que constróis detêm também as seis à volta. Os animais selvagens ficam fora do teu território, os rivais não."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "Cada camada tem seu próprio território: um grupo reivindica só a própria casa, na camada em que vive. Os centros de habitat dominam todas as camadas das casas ao redor; as obras que você constrói, as seis ao redor na camada de quem as construiu. Animais selvagens ficam fora do seu território; rivais, não."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32181,16 +32181,24 @@
    "v": "Carrega em Esc para abrir o menu de pausa, onde podes guardar, carregar e mudar as configurações."
   },
   {
+   "k": "Save as many games as you like, each under its own name; the last ten start-of-turn autosaves are kept too.",
+   "v": "Guarda quantos jogos quiseres, cada um com o seu nome; os últimos dez salvamentos automáticos de início de turno também ficam guardados."
+  },
+  {
    "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
    "v": "A primeira aba da Árvore evolutiva tem um bloco para cada grande grupo da classificação: clique em um para abrir a árvore na sua primeira espécie e depois em uma espécie para abrir o seu ramo."
   },
   {
-   "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
-   "v": "A primeira espécie de cada grande grupo é uma espécie-chave: podes trazê-la de volta com «Reaparecer» mesmo que nunca a tenhas tido."
+   "k": "The Back button at the top left of the Evolution Tree takes you to the page you were on before.",
+   "v": "O botão «Voltar» no canto superior esquerdo da Árvore da Evolução leva-te à página anterior."
   },
   {
-   "k": "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "Os teus animais num dos teus centros de hábitat estão sempre alimentados e poupados ao terreno inadequado; ainda assim, nadadores precisam de água e andadores de terra."
+   "k": "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: you can bring them back with Reappear even if you never had them.",
+   "v": "A primeira espécie de cada grande grupo, e alguns animais emblemáticos como Dickinsonia e Hallucigenia, são espécies-chave: podes trazê-las de volta com «Reaparecer» mesmo que nunca as tenhas tido."
+  },
+  {
+   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
+   "v": "Nenhum animal passa fome na casa de um centro de habitat, seja de quem for. Os teus próprios animais lá também são poupados ao terreno inadequado; ainda assim, nadadores precisam de água e andadores de terra."
   },
   {
    "k": "Write the history of life.",
@@ -32497,6 +32505,378 @@
    "v": "Anelídeos"
   },
   {
+   "k": "Caledonian Collision",
+   "v": "Colisão caledoniana"
+  },
+  {
+   "k": "+15% damage against another player's group inside its own territory.",
+   "v": "+15% de dano contra grupos de outro jogador dentro do seu próprio território."
+  },
+  {
+   "k": "No Snakes",
+   "v": "Terra sem serpentes"
+  },
+  {
+   "k": "On land: 50% less harm from poison and infection.",
+   "v": "Em terra: 50% menos dano de veneno e infeção."
+  },
+  {
+   "k": "Iapetus Realm",
+   "v": "Reino de Jápeto"
+  },
+  {
+   "k": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+   "v": "O oceano entre a Laurência, a Báltica e a Avalónia, há 600 a 420 milhões de anos; o seu fecho ergueu as cordilheiras caledoniana e apalachiana."
+  },
+  {
+   "k": "Didymograptus",
+   "v": "Didymograptus"
+  },
+  {
+   "k": "Tuning-fork graptolite, a drifting colony whose fossils line the black shales of Wales.",
+   "v": "Graptólito em forma de diapasão, colónia à deriva cujos fósseis cobrem os xistos negros do País de Gales."
+  },
+  {
+   "k": "Straight-shelled nautiloid several metres long, the top hunter of its sea.",
+   "v": "Nautiloide de concha reta com vários metros, o grande caçador do seu mar."
+  },
+  {
+   "k": "Small jawless fish from Lesmahagow, Scotland, on the ocean's closing shore.",
+   "v": "Pequeno peixe sem mandíbulas de Lesmahagow, Escócia, na costa do oceano que se fechava."
+  },
+  {
+   "k": "Graptolite Drift",
+   "v": "Deriva dos graptólitos"
+  },
+  {
+   "k": "In salt water, reproducing costs 25% less EP.",
+   "v": "Em água salgada, reproduzir-se custa menos 25% de EP."
+  },
+  {
+   "k": "Giant Nautiloids",
+   "v": "Nautiloides gigantes"
+  },
+  {
+   "k": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
+   "v": "Em água salgada, um grupo recupera 20% dos PV máximos ao aniquilar um inimigo."
+  },
+  {
+   "k": "Iapetus Suture",
+   "v": "Sutura de Jápeto"
+  },
+  {
+   "k": "On your territory's tiles next to another player's: 15% less damage taken, counterattacks 15% harder.",
+   "v": "Nas casas do teu território junto ao de outro jogador: menos 15% de dano sofrido, contra-ataques 15% mais fortes."
+  },
+  {
+   "k": "Rheic Realm",
+   "v": "Reino Reico"
+  },
+  {
+   "k": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+   "v": "O oceano entre o Gondwana e a Laurússia, há 480 a 300 milhões de anos; o seu fecho soldou a Pangeia."
+  },
+  {
+   "k": "Trilobite with a three-pronged trident on its head, from Morocco.",
+   "v": "Trilobite com um tridente de três pontas na cabeça, de Marrocos."
+  },
+  {
+   "k": "One of the first ammonoids, its shell still a loose open coil.",
+   "v": "Um dos primeiros amonoides, com a concha ainda enrolada numa espiral aberta."
+  },
+  {
+   "k": "Early shark from the Cleveland Shale of Ohio.",
+   "v": "Tubarão primitivo do xisto de Cleveland, no Ohio."
+  },
+  {
+   "k": "Reef Crevices",
+   "v": "Fendas do recife"
+  },
+  {
+   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
+   "v": "No fundo marinho raso e nos recifes, os teus animais não podem ser engolidos inteiros."
+  },
+  {
+   "k": "Armoured Fishes",
+   "v": "Peixes couraçados"
+  },
+  {
+   "k": "In water: 20% less damage taken back when attacking.",
+   "v": "Na água: menos 20% de dano de volta ao atacar."
+  },
+  {
+   "k": "Kellwasser Survivors",
+   "v": "Sobreviventes do Kellwasser"
+  },
+  {
+   "k": "Horned, crowned therapsid from the western foot of the Urals.",
+   "v": "Terapsídeo com cornos e coroa, do sopé ocidental dos Urais."
+  },
+  {
+   "k": "Large dinocephalian hunter from Ezhovo, near Perm.",
+   "v": "Grande caçador dinocéfalo de Iejovo, perto de Perm."
+  },
+  {
+   "k": "Sabre-toothed gorgonopsian from the Permian of northern Russia.",
+   "v": "Gorgonópsio de dentes-de-sabre do Pérmico do norte da Rússia."
+  },
+  {
+   "k": "Uralian Seaway",
+   "v": "Via marítima uraliana"
+  },
+  {
+   "k": "In salt water: can't be held or stunned, 5% less damage taken.",
+   "v": "Em água salgada: não pode ser preso nem atordoado, menos 5% de dano sofrido."
+  },
+  {
+   "k": "Last Stitch of Pangaea",
+   "v": "Última costura da Pangeia"
+  },
+  {
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
+   "v": "Em terra: menos 5% de dano sofrido por cada outro jogador cujo território faça fronteira com o teu (até 15%)."
+  },
+  {
+   "k": "Red Beds of Perm",
+   "v": "Camadas vermelhas de Perm"
+  },
+  {
+   "k": "On dry land: counterattacks 20% harder.",
+   "v": "Em terra seca: contra-ataques 20% mais fortes."
+  },
+  {
+   "k": "Mozambique Ocean Realm",
+   "v": "Reino do oceano Moçambique"
+  },
+  {
+   "k": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+   "v": "O oceano cujo fecho, há cerca de 550 milhões de anos, montou o Gondwana e ergueu as montanhas da África Oriental; nas suas costas cresceram os primeiros esqueletos animais."
+  },
+  {
+   "k": "One of the first animals to build a mineral skeleton; some of its tubes are bored by the first known predators.",
+   "v": "Um dos primeiros animais a construir um esqueleto mineral; alguns dos seus tubos foram perfurados pelos primeiros predadores conhecidos."
+  },
+  {
+   "k": "Goblet-shaped skeletal animal that built the first animal reefs with Cloudina.",
+   "v": "Animal esquelético em forma de cálice que construiu os primeiros recifes animais com a Cloudina."
+  },
+  {
+   "k": "Sack-shaped organism that lived half buried in the sand, from Namibia.",
+   "v": "Organismo em forma de saco que vivia meio enterrado na areia, da Namíbia."
+  },
+  {
+   "k": "Three-vaned frond buried in the sands of the Nama Group, Namibia.",
+   "v": "Fronde de três aletas enterrada nas areias do grupo Nama, na Namíbia."
+  },
+  {
+   "k": "First Predators",
+   "v": "Primeiros predadores"
+  },
+  {
+   "k": "On the seabed, eating prey doesn't end a group's turn.",
+   "v": "No fundo do mar, comer uma presa não termina o turno do grupo."
+  },
+  {
+   "k": "Nama Reefs",
+   "v": "Recifes de Nama"
+  },
+  {
+   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
+   "v": "No fundo marinho raso: menos 5% de dano sofrido por cada grupo teu ao lado (até 15%)."
+  },
+  {
+   "k": "Gondwana Assembly",
+   "v": "Montagem do Gondwana"
+  },
+  {
+   "k": "Mongol-Okhotsk Realm",
+   "v": "Reino Mongol-Okhotsk"
+  },
+  {
+   "k": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+   "v": "Um golfo da Pantalassa entre a Sibéria e a Mongólia–China do Norte que se fechou de oeste para leste como uma tesoura até ao Jurássico; nas suas margens cresceram as florestas de Yanliao."
+  },
+  {
+   "k": "Beaver-tailed swimming relative of mammals from the Jurassic lakes of Daohugou.",
+   "v": "Parente nadador dos mamíferos com cauda de castor, dos lagos jurássicos de Daohugou."
+  },
+  {
+   "k": "Four-winged feathered dinosaur whose colours are known from its fossil feathers.",
+   "v": "Dinossauro emplumado de quatro asas cujas cores se conhecem pelas penas fósseis."
+  },
+  {
+   "k": "Pterosaur halfway between the long-tailed and the short-tailed kinds, from Liaoning.",
+   "v": "Pterossauro a meio caminho entre as formas de cauda longa e de cauda curta, de Liaoning."
+  },
+  {
+   "k": "Tiny tree-climbing mammal from Liaoning, an early relative of placental mammals.",
+   "v": "Minúsculo mamífero trepador de Liaoning, parente antigo dos placentários."
+  },
+  {
+   "k": "Closing Gulf",
+   "v": "Golfo que se fecha"
+  },
+  {
+   "k": "In salt water next to land: attack +10%, 5% less damage taken.",
+   "v": "Em água salgada junto a terra: ataque +10%, menos 5% de dano sofrido."
+  },
+  {
+   "k": "Closing Jaws",
+   "v": "Mandíbulas que se fecham"
+  },
+  {
+   "k": "Other players' groups that start a turn inside your territory lose 5% of their max HP (never their last point).",
+   "v": "Os grupos de outros jogadores que começam um turno no teu território perdem 5% dos PV máximos (nunca o último ponto)."
+  },
+  {
+   "k": "Yanliao Forests",
+   "v": "Florestas de Yanliao"
+  },
+  {
+   "k": "In forests: vision +1, 10% less damage taken.",
+   "v": "Nas florestas: visão +1, menos 10% de dano sofrido."
+  },
+  {
+   "k": "Ural Realm",
+   "v": "Reino dos Urais"
+  },
+  {
+   "k": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+   "v": "Onde a Báltica encontrou a Sibéria: o oceano Ural entre elas fechou-se há cerca de 300 milhões de anos e ergueu os Urais, a costura entre a Europa e a Ásia."
+  },
+  {
+   "k": "Another side's animals hold that layer of the tile",
+   "v": "Animais de outro lado ocupam essa camada da casa"
+  },
+  {
+   "k": "That layer of the tile is a player's territory",
+   "v": "Essa camada da casa é território de um jogador"
+  },
+  {
+   "k": "Fertile Crescent",
+   "v": "Crescente Fértil"
+  },
+  {
+   "k": "Your animals can tame a wild group next to them for EP (its attack, defense, HP and moves added up): it joins you.",
+   "v": "Os teus animais podem domesticar um grupo selvagem ao lado em troca de EP (ataque, defesa, PV e movimentos somados): junta-se a ti."
+  },
+  {
+   "k": "Bering Land Bridge",
+   "v": "Ponte terrestre de Bering"
+  },
+  {
+   "k": "You can Reappear any species another player has on the map.",
+   "v": "Podes fazer «reaparecer» qualquer espécie que outro jogador tenha no mapa."
+  },
+  {
+   "k": "Endless Forms",
+   "v": "Formas infinitas"
+  },
+  {
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
+   "v": "Cada novo animal que obténs (nascido, evoluído, trazido de volta ou conquistado) dá de graça à sua espécie uma Função e um Comportamento ao acaso."
+  },
+  {
+   "k": "Billabongs",
+   "v": "Billabongs"
+  },
+  {
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
+   "v": "Os teus animais nunca passam fome nos teus centros de hábitat nem nas casas ao lado."
+  },
+  {
+   "k": "Living Atolls",
+   "v": "Atóis vivos"
+  },
+  {
+   "k": "Building a biowork doesn't use up the group: it stays, and only spends its action.",
+   "v": "Construir uma obra viva não consome o grupo: fica e só gasta a sua ação."
+  },
+  {
+   "k": "Your bioworks' bonuses count double: shelter, healing, EP and stings.",
+   "v": "Os bónus das tuas obras vivas contam a dobrar: abrigo, cura, EP e picadas."
+  },
+  {
+   "k": "Linnaeus' Catalogue",
+   "v": "Catálogo de Lineu"
+  },
+  {
+   "k": "Discovering a new animal species brings two rewards instead of one.",
+   "v": "Descobrir uma nova espécie animal dá duas recompensas em vez de uma."
+  },
+  {
+   "k": "You can evolve into species of the next period before it begins.",
+   "v": "Podes evoluir para espécies do período seguinte antes de ele começar."
+  },
+  {
+   "k": "Open Continent",
+   "v": "Continente aberto"
+  },
+  {
+   "k": "Moving through unsuited ground costs no HP (the tile a group stops on still counts).",
+   "v": "Atravessar terreno inadequado não custa PV (a casa onde o grupo para continua a contar)."
+  },
+  {
+   "k": "Hutton's Unconformity",
+   "v": "Discordância de Hutton"
+  },
+  {
+   "k": "Discovering a new terrain or landform brings two rewards instead of one.",
+   "v": "Descobrir um novo terreno ou relevo dá duas recompensas em vez de uma."
+  },
+  {
+   "k": "Calving Season",
+   "v": "Época de partos"
+  },
+  {
+   "k": "Reproducing has no cooldown, but your animals can have young only once a turn.",
+   "v": "Reproduzir-se não tem tempo de espera, mas os teus animais só podem ter crias uma vez por turno."
+  },
+  {
+   "k": "Your animals lose no HP to natural disasters.",
+   "v": "Os teus animais não perdem PV com catástrofes naturais."
+  },
+  {
+   "k": "Seaway Exchange",
+   "v": "Intercâmbio do estreito"
+  },
+  {
+   "k": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
+   "v": "Na primeira vez que uma das tuas espécies fica junto a um grupo de outro jogador, ganhas o que custa evoluir para essa espécie (uma vez por espécie e jogador)."
+  },
+  {
+   "k": "Ink and Lightning",
+   "v": "Tinta e relâmpago"
+  },
+  {
+   "k": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
+   "v": "As ações especiais (tinta, descargas, etc.) não gastam ação (as de ataque continuam a gastar o ataque), mas cada grupo só pode usar uma por turno."
+  },
+  {
+   "k": "Tame",
+   "v": "Domesticar"
+  },
+  {
+   "k": "Tames a wild group next to it for EP (as many as its attack, defense, HP and moves added up): it joins your side and can act from the next turn. Only the Palearctic realm's animals can (Fertile Crescent).",
+   "v": "Domestica um grupo selvagem ao lado em troca de EP (tantos quanto o seu ataque, defesa, PV e movimentos somados): passa para o teu lado e pode agir a partir do turno seguinte. Só os animais do reino paleártico o podem fazer (Crescente Fértil)."
+  },
+  {
+   "k": "Already used a special action this turn",
+   "v": "Já usou uma ação especial neste turno"
+  },
+  {
+   "k": "One birth a turn: your animals have already had young this turn",
+   "v": "Um parto por turno: os teus animais já tiveram crias neste turno"
+  },
+  {
+   "k": "The {0} is tamed and joins you (−{1} EP)",
+   "v": "O grupo de {0} é domesticado e junta-se a ti (−{1} EP)"
+  },
+  {
+   "k": "{0}: your {1} gains {2}",
+   "v": "{0}: o teu {1} ganha {2}"
+  },
+  {
    "k": "Live through an attack with under a quarter of its HP left, {0} times",
    "v": "Sobreviva a um ataque com menos de um quarto dos PV, {0} vezes"
   },
@@ -32739,6 +33119,22 @@
   {
    "k": "{0} reproduced on the river: no EP spent",
    "v": "{0} se reproduziu no rio: nenhum EP gasto"
+  },
+  {
+   "k": "Holarctic",
+   "v": "Holártico"
+  },
+  {
+   "k": "Your young can be born on or next to any of your habitat centers, not only next to their parents.",
+   "v": "As tuas crias podem nascer em qualquer um dos teus centros de hábitat ou ao lado, não só junto aos pais."
+  },
+  {
+   "k": "Moving within your own territory takes no action (at most twice as many tiles a turn).",
+   "v": "Mover-se dentro do teu próprio território não gasta ação (no máximo o dobro de casas por turno)."
+  },
+  {
+   "k": "Each of your habitat centers brings 50% more EP.",
+   "v": "Cada um dos teus centros de hábitat dá mais 50% de EP."
   }
  ]
 }

@@ -14,7 +14,7 @@
 | 物种肖像（演化树和 UI 用的静态画） | 1,051 张，全覆盖 | Google Flow（Nano Banana）生成 | `tools/portraits/`，`Assets/Resources/Portraits/` |
 | 性状卡片插图 | 功能树和行为树的条目 | Google Flow 生成，和肖像同一风格 | `tools/trait_icons/` |
 | 主菜单插画 | — | Google Flow 生成 | `Assets/Resources/UI/MainMenu/` |
-| 阵营徽章 | 20 个阵营，外加 5 个计划中的海洋阵营 | Google Flow 生成，白底抠成透明 | `tools/emblems/`，`Assets/Resources/Emblems/` |
+| 阵营徽章 | 25 个阵营（2026-12-08 加入巨神海、瑞亚克、乌拉尔、莫桑比克洋、蒙古-鄂霍茨克洋） | Google Flow 生成，白底抠成透明 | `tools/emblems/`，`Assets/Resources/Emblems/` |
 | 地形贴图、海床覆盖层 | 每种地形一张，另有多种海床覆盖 | Google Flow 生成（早期的程序化版本已经不用） | `Assets/Textures/Terrain/`，`Assets/Resources/TerrainSurfaces/`，`tools/terrain/` |
 | UI 图标、边框 | — | Python 脚本处理 | `tools/ui/` |
 | 植物 | 数百种 | 程序化生成 | `tools/flora/plants.py` |

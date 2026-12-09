@@ -57,6 +57,8 @@ namespace NaturalHistory.World
         public SpeciesDefinition Builder { get; set; } // the species that built it: the model is its own (BioworkLook)
         public int TakenTurn { get; set; } = -1; // the turn its owner took it over in: until it ends they may raze it (TerritoryManager.Raze)
         public Biowork(BioworkDefinition def, int col, int row) { Definition = def; Col = col; Row = row; }
+        // The layer it is in, for territory and for who takes or wrecks it: its builder's on its tile (a reef the seabed, a nest the surface)
+        public MapLayer Layer => Builder != null && Cell != null ? Niches.HoldLayer(Builder, Cell) : MapLayer.Surface;
     }
 
     // Bioworks: what animals build that changes the land and the sea, the work of what ecologists
@@ -92,6 +94,7 @@ namespace NaturalHistory.World
         public event Action Changed;
 
         private const float MaxShelter = 0.6f;
+        private const float MaxDoubledShelter = 0.8f; // great_carbonate_bank's doubled shelter stops here
         private const float WildBuildChance = 0.04f; // a turn, for each wild group that builds something
         private const float WildBirthChance = 0.25f; // a turn, for each wild work: a wild group born round it
         private const int   WildWorksPerTiles = 60;  // at most one wild work for so many tiles
@@ -232,11 +235,13 @@ namespace NaturalHistory.World
         {
             var w = OwnWork(g);
             if (w == null) return 0f;
-            return Mathf.Clamp(w.Definition.defense + w.Definition.clusterDefense * Instance.Neighbours(w), 0f, MaxShelter);
+            float f = RealmAbilities.WorksFactor(g.Owner); // great_carbonate_bank: twice the bonus (and twice the cap)
+            return Mathf.Clamp(f * (w.Definition.defense + w.Definition.clusterDefense * Instance.Neighbours(w)), 0f, Mathf.Min(f * MaxShelter, MaxDoubledShelter));
         }
 
         // How many times as fast `g` heals on its own work's tile
-        public static float HealFactor(ColonyGroup g) => Mathf.Max(1f, OwnWork(g)?.Definition.heal ?? 1f);
+        public static float HealFactor(ColonyGroup g) =>
+            Mathf.Max(1f, 1f + ((OwnWork(g)?.Definition.heal ?? 1f) - 1f) * RealmAbilities.WorksFactor(g?.Owner));
 
         private static Biowork OwnWork(ColonyGroup g)
         {
@@ -246,7 +251,7 @@ namespace NaturalHistory.World
         }
 
         // EP a turn a work brings, with its neighbours of the same kind (never below 0)
-        public int Points(Biowork w) => Mathf.Max(0, w.Definition.income + w.Definition.clusterIncome * Neighbours(w));
+        public int Points(Biowork w) => Mathf.Max(0, Mathf.RoundToInt((w.Definition.income + w.Definition.clusterIncome * Neighbours(w)) * RealmAbilities.WorksFactor(w.Owner)));
 
         // EP a turn the player's works bring
         public static int Income(Player player) =>
@@ -284,7 +289,7 @@ namespace NaturalHistory.World
             foreach (var c in grid.GetNeighbors(g.Cell).Append(g.Cell))
                 if (Instance.At(c) is Biowork w && w.Definition.sting > 0f && !SameOwner(w.Owner, g.Owner))
                 {
-                    share += w.Definition.sting;
+                    share += w.Definition.sting * RealmAbilities.WorksFactor(w.Owner);
                     by = w;
                 }
             return (share, by);
@@ -323,12 +328,13 @@ namespace NaturalHistory.World
             int climate = Climate(def, group.Cell);
             if (climate != 0) return Loc.F(climate > 0 ? "Too hot here for a {0}" : "Too cold here for a {0}", Loc.T(def.name));
             var evolution = EvolutionManager.Instance;
-            if (group.Owner != null && evolution != null && evolution.CopiesOf(group.Owner).Count(c => c.group != null) <= 1)
+            if (group.Owner != null && evolution != null && !RealmAbilities.Has(group.Owner, RealmAbilities.KeepBuilders)
+                && evolution.CopiesOf(group.Owner).Count(c => c.group != null) <= 1)
                 return Loc.T("Your last animal can't build");
             return null;
         }
 
-        // The group builds its work where it stands and is used up in it
+        // The group builds its work where it stands and is used up in it (living_atolls: it stays, its action spent)
         public bool Build(ColonyGroup group, out string message)
         {
             message = Blocker(group);
@@ -338,8 +344,12 @@ namespace NaturalHistory.World
             var cell  = group.Cell;
             var (col, row) = cell.Coordinates.ToOffsetCoordinates();
             Progression.TreeTasks.Count(group, "build"); // for its species' item tasks
-            if (owner != null) EvolutionManager.Instance?.RemoveCopy(group);
-            SpeciesColonies.Instance?.DespawnColony(group);
+            if (owner != null && RealmAbilities.Has(owner, RealmAbilities.KeepBuilders)) group.SpendActions(1); // living_atolls: the builders live on in it
+            else
+            {
+                if (owner != null) EvolutionManager.Instance?.RemoveCopy(group);
+                SpeciesColonies.Instance?.DespawnColony(group);
+            }
             Add(new Biowork(def, col, row) { Cell = cell, Owner = owner, Builder = group.Definition });
             Territory.TerritoryManager.Instance?.Refresh();
             Changed?.Invoke();
@@ -401,7 +411,7 @@ namespace NaturalHistory.World
             foreach (var work in works.ToList())
             {
                 if (work.Cell == null) continue;
-                var here = colonies.GroupsAt(work.Cell).Where(g => g != null && g.Definition != null && !SameOwner(g.Owner, work.Owner)).ToList();
+                var here = colonies.GroupsAt(work.Cell).Where(g => g != null && g.Definition != null && g.HoldLayer == work.Layer && !SameOwner(g.Owner, work.Owner)).ToList(); // in its layer
                 if (here.Count == 0) continue;
                 var name = Loc.T(work.Definition.name);
                 var wrecker = here.FirstOrDefault(g => Wrecks(g.Definition, work.Definition));

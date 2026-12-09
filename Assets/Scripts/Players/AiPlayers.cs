@@ -498,7 +498,7 @@ namespace NaturalHistory.Players
             var births = WildBirths.Instance;
             var cells = HexGrid.Instance.GetNeighbors(g.Cell)
                 .Where(c => births != null ? births.CanBeBornAt(def, c)
-                                           : ColonyGroup.CanPlace(def, c) && !SpeciesColonies.WildBarred(c) && Colonies.GroupAt(c, Niches.Of(def, c)) == null && !Colonies.HeldByOther(c, null) && FoodWeb.HasFood(def, c, Colonies, null))
+                                           : ColonyGroup.CanPlace(def, c) && !SpeciesColonies.WildBarred(c, Niches.HoldLayer(def, c)) && Colonies.GroupAt(c, Niches.Of(def, c)) == null && !Colonies.HeldByOther(c, null, def) && FoodWeb.HasFood(def, c, Colonies, null))
                 .ToList();
             if (cells.Count == 0) return false;
             var young = Colonies.SpawnColony(def, cells[rng.Next(cells.Count)], null, rng.Next());

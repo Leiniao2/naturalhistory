@@ -111,7 +111,7 @@ namespace NaturalHistory.UI
             {
                 var cell = Grid.GetCell(c, r);
                 colors[c, r] = FoggedColor(cell, CellColor(cell));
-                owners[c, r] = territory != null && FogOfWar.IsExplored(cell) ? territory.OwnerOf(cell) : null;
+                owners[c, r] = territory != null && FogOfWar.IsExplored(cell) ? territory.OwnerOf(cell, UnderView.Layer) : null; // the territory of the layer in view
             }
 
             // Each pixel takes the nearest hex centre, which draws the hexes' true shapes. Where

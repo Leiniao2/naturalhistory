@@ -335,6 +335,7 @@ namespace NaturalHistory.Evolution
                 legacyTraits = null;
             }
             if (player.IsHuman && FocusSpecies == null) Focus(copy.species);
+            RealmAbilities.NewIndividual(player, copy.species);
             Changed?.Invoke();
         }
 
@@ -359,7 +360,7 @@ namespace NaturalHistory.Evolution
                 if (def == null) continue;
                 // Not yet evolved in the period the map shows (the admin bar jumped back in time): keep
                 // the copy, but only put it back on the map once its period comes round again
-                if (!HasAppeared(def)) continue;
+                if (!HasAppeared(def, RealmAbilities.PeriodsAhead(player))) continue;
                 var cell = FreeCellNear(def, copy.cell, RespawnReach, player) ?? fallback?.FirstOrDefault(c => IsFree(def, c, player));
                 if (cell == null) { Debug.Log($"[Evolution] No room to put back {player.Name}'s {def.commonName}."); continue; }
                 var group = colonies.SpawnColony(def, cell, player, Seed(player.Index, i));
@@ -386,16 +387,16 @@ namespace NaturalHistory.Evolution
 
         private int Seed(int player, int index) => (HexGrid.Instance != null ? HexGrid.Instance.WorldSeed : 0) ^ (player * 7919) ^ (index * 104729);
 
-        // where it can move, its niche there free, and no other side's group on the tile (one side a tile)
+        // where it can move, its niche there free, and no other side's group in the layer of the tile it would live in (one side a layer of a tile)
         private static bool IsFree(SpeciesDefinition def, HexCell cell, Player owner) =>
             cell != null && ColonyGroup.CanPlace(def, cell) && SpeciesColonies.Instance.GroupAt(cell, Niches.Of(def, cell)) == null
-            && !SpeciesColonies.Instance.HeldByOther(cell, owner);
+            && !SpeciesColonies.Instance.HeldByOther(cell, owner, def);
 
         // Nearest free habitat tile within `radius` steps of `from` (including `from`)
         private const int RespawnReach = 8; // tiles: how far a copy may be moved if its tile no longer suits it
 
-        private static bool HasAppeared(SpeciesDefinition def) =>
-            HexGrid.Instance == null || !Enum.TryParse(def.firstAge, true, out GeologicalAge first) || HexGrid.Instance.DisplayedAge >= first;
+        private static bool HasAppeared(SpeciesDefinition def, int ahead = 0) =>
+            HexGrid.Instance == null || !Enum.TryParse(def.firstAge, true, out GeologicalAge first) || (int)HexGrid.Instance.DisplayedAge + ahead >= (int)first;
 
         private static HexCell FreeCellNear(SpeciesDefinition def, HexCell from, int radius, Player owner)
         {
@@ -452,7 +453,12 @@ namespace NaturalHistory.Evolution
         // None of it now, its period has come, and once had or a (playable) key species or root of the tree
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
-            && (EverOwned(speciesId) || ((EvolutionData.IsKeySpecies(speciesId) || EvolutionData.IsRoot(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
+            && (EverOwned(speciesId) || ((EvolutionData.IsKeySpecies(speciesId) || EvolutionData.IsRoot(speciesId) || OthersHave(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
+
+        // bering_land_bridge: a species another player has on the map now
+        private bool OthersHave(string speciesId) =>
+            Human != null && RealmAbilities.Has(Human, RealmAbilities.OthersReappear)
+            && copies.Any(c => c.player != Human.Index && c.species == speciesId && c.group != null);
 
         // Where it would come back: on one of the human's habitat centers, whatever its habitat and
         // food (the center keeps it: ColonyGroup.CanSettleOnCenter), as long as it can be there at all
@@ -467,7 +473,7 @@ namespace NaturalHistory.Evolution
             var centers = territory.Centers.Where(c => c.Owner == Human && c.Cell != null).ToList();
             foreach (var center in centers)
                 if (ColonyGroup.CanSettleOnCenter(def, center.Cell) && SpeciesColonies.Instance.GroupAt(center.Cell, Niches.Of(def, center.Cell)) == null
-                    && !SpeciesColonies.Instance.HeldByOther(center.Cell, Human))
+                    && !SpeciesColonies.Instance.HeldByOther(center.Cell, Human, def))
                     return center.Cell;
             foreach (var center in centers)
                 for (int r = 0; r <= 2; r++)
@@ -501,8 +507,15 @@ namespace NaturalHistory.Evolution
 
         public int TurnsUntilReproduce(OwnedCopy copy) =>
             copy == null ? 0
+            : Calving(copy) ? (copy.JustBorn || BredThisTurn(copy) ? 1 : 0) // calving_season: no cooldown, one birth a turn
             : BreedEffects(copy).breedEveryTurn ? (copy.JustBorn || copy.lastBred == CurrentTurn ? 1 : 0) // an item: no cooldown, each group once a turn
             : Mathf.Max(copy.JustBorn ? 1 : 0, copy.lastBred + Abilities.ReproduceCooldown(copy.group, ReproduceCooldown) - CurrentTurn);
+
+        // calving_season (RealmAbilities.CalvingSeason): the turn each player last had a young the
+        // ordinary way (Reproduce); not saved, a loaded game starts the turn afresh
+        private readonly Dictionary<int, int> birthTurn = new();
+        private static bool Calving(OwnedCopy copy) => copy?.group?.Owner != null && RealmAbilities.Has(copy.group.Owner, RealmAbilities.CalvingSeason);
+        private bool BredThisTurn(OwnedCopy copy) => birthTurn.TryGetValue(copy.player, out int t) && t == CurrentTurn;
 
         // The free neighbouring tiles the species can live on, the player's own territory first; with
         // the rafting realm ability (RealmAbilities.AcrossWater) also those across a water tile, after them
@@ -513,11 +526,13 @@ namespace NaturalHistory.Evolution
             var territory = TerritoryManager.Instance;
             var cells = HexGrid.Instance.GetNeighbors(copy.group.Cell)
                 .Where(c => IsFree(def, c, copy.group.Owner))
-                .OrderByDescending(c => territory != null && territory.OwnerOf(c)?.Index == copy.player)
+                .OrderByDescending(c => territory != null && territory.OwnerOf(c, Niches.HoldLayer(def, c))?.Index == copy.player)
                 .ToList();
             if (RealmAbilities.Share(copy.group.Owner, RealmAbilities.Rafting) > 0f)
                 cells.AddRange(RealmAbilities.AcrossWater(copy.group.Cell).Where(c => IsFree(def, c, copy.group.Owner)));
-            return cells;
+            // holarctic: also on or next to any of the player's habitat centers
+            cells.AddRange(RealmAbilities.AtCenters(copy.group.Owner).Where(c => !cells.Contains(c) && IsFree(def, c, copy.group.Owner)));
+            return cells.Distinct().ToList();
         }
 
         public HexCell ReproduceCell(OwnedCopy copy) => ReproduceCells(copy).FirstOrDefault();
@@ -612,6 +627,7 @@ namespace NaturalHistory.Evolution
         {
             if (copy?.group == null) return Loc.T("Nothing selected");
             if (copy.JustBorn) return Loc.T("New this turn: it can act from the next turn");
+            if (Calving(copy) && BredThisTurn(copy)) return Loc.T("One birth a turn: your animals have already had young this turn");
             int wait = TurnsUntilReproduce(copy);
             if (wait > 0) return Loc.F(wait == 1 ? "Can reproduce again in {0} turn" : "Can reproduce again in {0} turns", wait);
             if (!BreedEffects(copy).freeBreed && !copy.group.HasActions()) return Loc.T("No actions left this turn");
@@ -647,6 +663,7 @@ namespace NaturalHistory.Evolution
         {
             message = null;
             if (copy?.group == null) { message = Loc.T("Nothing selected"); return false; }
+            if (Calving(copy) && BredThisTurn(copy)) { message = Loc.T("One birth a turn: your animals have already had young this turn"); return false; }
             int wait = TurnsUntilReproduce(copy);
             if (wait > 0) { message = Loc.F(wait == 1 ? "Can reproduce again in {0} turn" : "Can reproduce again in {0} turns", wait); return false; }
             bool freeBreed = BreedEffects(copy).freeBreed; // the species' items: reproducing takes no action
@@ -673,6 +690,8 @@ namespace NaturalHistory.Evolution
             copies.Add(young);
             Track(young);
             NoteOwned(young);
+            if (owner != null) birthTurn[owner.Index] = CurrentTurn;
+            RealmAbilities.NewIndividual(owner, young.species);
             TerritoryManager.Instance?.Refresh();
             message = Loc.F(free ?? "{0} reproduced", Loc.T(def.commonName));
             Changed?.Invoke();
@@ -708,7 +727,9 @@ namespace NaturalHistory.Evolution
             foreach (var id in link.behaviors)
                 list.Add(new Requirement(Loc.F("Behavior: {0}", Loc.T(progression.Ethology.Get(id)?.displayName ?? id)), t.behaviors.Contains(id)));
 
-            bool periodMet = !Enum.TryParse(target.firstAge, true, out GeologicalAge first) || AgeManager.Instance == null || AgeManager.Instance.CurrentAge >= first;
+            // chengjiang (RealmAbilities.PeriodsAhead): a species of the next period too
+            int ahead = RealmAbilities.PeriodsAhead(copy?.group != null ? copy.group.Owner : Human);
+            bool periodMet = !Enum.TryParse(target.firstAge, true, out GeologicalAge first) || AgeManager.Instance == null || (int)AgeManager.Instance.CurrentAge + ahead >= (int)first;
             list.Add(new Requirement(Loc.F("The {0} has begun", Loc.T(target.firstAge)), periodMet));
             list.Add(new Requirement(Loc.F("On or next to {0}", HabitatText(target)), originCopies.Any(c => EvolveCell(c, target) != null)));
             if (PaysEP(copy) || IsAi(copy))
@@ -776,6 +797,7 @@ namespace NaturalHistory.Evolution
             copy.bornTurn = group.BornTurn = CurrentTurn;
             Track(copy);
             NoteOwned(copy);
+            RealmAbilities.NewIndividual(owner, copy.species);
             FocusSpecies = null; // force a rebind: the target's set may have just been created
             Focus(link.to);
             TerritoryManager.Instance?.Refresh();

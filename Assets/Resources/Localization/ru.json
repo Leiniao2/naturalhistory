@@ -27433,8 +27433,8 @@
    "v": "Наведите на противника, которого можно атаковать, чтобы до удара увидеть ожидаемый урон обеих сторон и исход боя."
   },
   {
-   "k": "Groups of different sides never share a tile: to take a tile from a foe of your size, you have to fight for it.",
-   "v": "Группы разных сторон никогда не делят клетку: чтобы отнять её у противника вашего размера, придётся сражаться."
+   "k": "Groups of different sides never share a layer of a tile: to take one from a foe of your size, you have to fight for it. Below or above them is another matter.",
+   "v": "Группы разных сторон никогда не делят один слой клетки: чтобы отнять его у врага твоего размера, придётся сражаться. Что под ними или над ними — другое дело."
   },
   {
    "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
@@ -29529,20 +29529,12 @@
    "v": "Древний кратон"
   },
   {
-   "k": "Ancient Poor Soils",
-   "v": "Древние бедные почвы"
-  },
-  {
    "k": "Archaeocyath",
    "v": "Археоциат"
   },
   {
    "k": "Arctic Ocean",
    "v": "Северный Ледовитый океан"
-  },
-  {
-   "k": "Atoll",
-   "v": "Атолл"
   },
   {
    "k": "Australasian",
@@ -29553,16 +29545,8 @@
    "v": "Балтийский янтарь"
   },
   {
-   "k": "Biodiversity Hotspot",
-   "v": "Очаг биоразнообразия"
-  },
-  {
    "k": "Bone Wars",
    "v": "Костяные войны"
-  },
-  {
-   "k": "Caledonian Mountains",
-   "v": "Каледонские горы"
   },
   {
    "k": "Carpet shark",
@@ -29571,10 +29555,6 @@
   {
    "k": "Central Indo-Pacific",
    "v": "Центральная Индо-Пацифика"
-  },
-  {
-   "k": "Coal Swamps",
-   "v": "Угольные болота"
   },
   {
    "k": "Cold Hunting Grounds",
@@ -29653,16 +29633,8 @@
    "v": "Большая карбонатная банка"
   },
   {
-   "k": "Great Lakes",
-   "v": "Великие озёра"
-  },
-  {
    "k": "Great Plains",
    "v": "Великие равнины"
-  },
-  {
-   "k": "Heir",
-   "v": "Наследник"
   },
   {
    "k": "Himalaya",
@@ -29725,14 +29697,6 @@
    "v": "Древний красный песчаник"
   },
   {
-   "k": "One Continent",
-   "v": "Единый континент"
-  },
-  {
-   "k": "Open-Ocean Hunters",
-   "v": "Охотники открытого океана"
-  },
-  {
    "k": "Opportunist",
    "v": "Оппортунист"
   },
@@ -29769,20 +29733,8 @@
    "v": "Сахарский насос"
   },
   {
-   "k": "Savanna Herds",
-   "v": "Стада саванны"
-  },
-  {
-   "k": "Seaway Crossroads",
-   "v": "Перекрёсток морских путей"
-  },
-  {
    "k": "Silk Road Corridor",
    "v": "Коридор Шёлкового пути"
-  },
-  {
-   "k": "Southern Alps",
-   "v": "Южные Альпы"
   },
   {
    "k": "Southern Ocean",
@@ -29849,10 +29801,6 @@
    "v": "Тропическая восточная часть Тихого океана"
   },
   {
-   "k": "Vast Eurasia",
-   "v": "Необъятная Евразия"
-  },
-  {
    "k": "Vast Heartland",
    "v": "Необъятные внутренние земли"
   },
@@ -29863,10 +29811,6 @@
   {
    "k": "Warm Seaway",
    "v": "Тёплый морской путь"
-  },
-  {
-   "k": "Warm and Cold",
-   "v": "И в жару, и в холод"
   },
   {
    "k": "Western Indo-Pacific",
@@ -33109,20 +33053,20 @@
    "v": "Паразиты никогда не съедают хозяев: они отнимают часть их ОЗ, а хозяин не может ответить ударом."
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions, each with its cooldown. Point at one to see what it does.",
-   "v": "Кнопки с золотой рамкой на панели отряда — собственные действия животного, у каждого своя перезарядка. Наведите на кнопку, чтобы узнать, что она делает."
+   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
+   "v": "Кнопки с золотой рамкой на панели отряда — собственные действия животного: каждое можно применить раз за ход, за одно действие. Наведите на кнопку, чтобы узнать, что она делает."
   },
   {
    "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
    "v": "Некоторые животные умеют строить: рифы, холмики, гнёзда, паутины и пруды приносят владельцу EP и территорию и укрывают животных на них."
   },
   {
-   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it.",
-   "v": "Летающие, роющие и дышащие воздухом животные находятся в одном слое за раз: «Подняться» и «Опуститься» меняют его."
+   "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
+   "v": "Летающие, роющие и дышащие воздухом животные находятся только в одном слое: «Подняться» и «Опуститься» меняют его за одно действие и только в слой клетки, который не занят врагом."
   },
   {
-   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers.",
-   "v": "Группа на стоянке восстанавливает десятую часть ОЗ за ход, а в одном из ваших центров обитания — вдвое быстрее."
+   "k": "A group heals a tenth of its HP a turn when stationed, twice as fast on one of your habitat centers, and faster on one of your bioworks.",
+   "v": "Группа на стоянке восстанавливает десятую часть ОЗ за ход, в одном из ваших центров обитания — вдвое быстрее, а на ваших постройках — тоже быстрее."
   },
   {
    "k": "A group with no food on its tile or next to it loses a quarter of its HP each turn instead of healing, and can starve to death.",
@@ -33153,8 +33097,8 @@
    "v": "Группы без пищи в пределах досягаемости в начале хода идут первыми, чтобы вы могли отвести их к еде."
   },
   {
-   "k": "Ground an animal isn't made for costs it HP when it enters and at the start of every turn it stays there.",
-   "v": "Неподходящая местность отнимает у животного ОЗ при входе и в начале каждого хода, пока оно там остаётся."
+   "k": "Ground an animal isn't made for costs it HP at the end of each turn it ends there, and half as much for each such tile it only passes through.",
+   "v": "Неподходящая местность отнимает у животного ОЗ в конце каждого хода, который оно там заканчивает, и вдвое меньше за каждую такую клетку, которую оно только проходит."
   },
   {
    "k": "Ice, desert and tundra are the harshest ground for animals that don't live there.",
@@ -33245,12 +33189,12 @@
    "v": "Эволюционировавший вид всегда хотя бы на десятую часть сильнее предка, так что эволюция никогда вас не ослабит."
   },
   {
-   "k": "Venom poisons what it hits: the victim loses a fifth of its HP each turn for two turns.",
-   "v": "Яд отравляет того, кого поражает: жертва теряет пятую часть ОЗ каждый ход в течение двух ходов."
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "Яд отравляет того, кого поражает: в конце хода жертва один раз теряет пятую часть ОЗ. Если её отравят снова до этого, потеря всё равно будет одна."
   },
   {
-   "k": "A poisoned group loses HP each turn instead of healing.",
-   "v": "Отравленная группа каждый ход теряет ОЗ вместо лечения."
+   "k": "A poisoned group doesn't heal until the poison has worked.",
+   "v": "Отравленная группа не лечится, пока яд не подействует."
   },
   {
    "k": "A stunned or held group loses its actions for the next turn.",
@@ -33397,8 +33341,8 @@
    "v": "Животное соперника, вошедшее в ваш центр обитания, захватывает его или стирает с лица земли. Охраняйте их."
   },
   {
-   "k": "Each of your groups claims only its own tile; habitat centers and the works you build hold the six around them too. Wild animals keep out of your territory, rivals don't.",
-   "v": "Каждая ваша группа занимает только свою клетку; центры обитания и ваши постройки удерживают и шесть соседних. Дикие животные в вашу территорию не заходят, соперники — заходят."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "У каждого слоя своя территория: группа занимает только свою клетку и только в своём слое. Центры обитания удерживают все слои клеток вокруг себя; твои постройки — шесть клеток вокруг в слое своего строителя. Дикие животные обходят твою территорию, соперники — нет."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -33545,16 +33489,24 @@
    "v": "Нажмите Esc, чтобы открыть меню паузы, где можно сохраниться, загрузиться и изменить настройки."
   },
   {
+   "k": "Save as many games as you like, each under its own name; the last ten start-of-turn autosaves are kept too.",
+   "v": "Сохраняйте сколько угодно игр, каждую под своим именем; последние десять автосохранений в начале хода тоже хранятся."
+  },
+  {
    "k": "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
    "v": "На первой вкладке Древа эволюции — плитка для каждой крупной группы классификации: нажмите на неё, чтобы открыть древо с её первого вида, затем нажмите на вид, чтобы раскрыть его ветвь."
   },
   {
-   "k": "The first species of each major group is a key species: you can bring it back with Reappear even if you never had it.",
-   "v": "Первый вид каждой крупной группы — ключевой: его можно вернуть кнопкой «Возвращение», даже если у вас его никогда не было."
+   "k": "The Back button at the top left of the Evolution Tree takes you to the page you were on before.",
+   "v": "Кнопка «Назад» в левом верхнем углу древа эволюции возвращает на предыдущую страницу."
   },
   {
-   "k": "Your animals on one of your habitat centers are always fed and spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "Ваши животные в одном из ваших центров обитания всегда сыты и не страдают от неподходящей местности, но водным всё равно нужна вода, а наземным — суша."
+   "k": "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: you can bring them back with Reappear even if you never had them.",
+   "v": "Первый вид каждой крупной группы и несколько знаковых животных, например дикинсония и галлюцигения, — ключевые: их можно вернуть кнопкой «Возвращение», даже если у вас их никогда не было."
+  },
+  {
+   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
+   "v": "На клетке центра обитания, чей бы он ни был, ни одно животное не голодает. Ваши собственные животные там к тому же не страдают от неподходящей местности, но водным всё равно нужна вода, а наземным — суша."
   },
   {
    "k": "Write the history of life.",
@@ -33857,6 +33809,378 @@
    "v": "Кольчатые черви"
   },
   {
+   "k": "Caledonian Collision",
+   "v": "Каледонское столкновение"
+  },
+  {
+   "k": "+15% damage against another player's group inside its own territory.",
+   "v": "+15% урона по группам другого игрока на его собственной территории."
+  },
+  {
+   "k": "No Snakes",
+   "v": "Земля без змей"
+  },
+  {
+   "k": "On land: 50% less harm from poison and infection.",
+   "v": "На суше: на 50% меньше вреда от яда и инфекций."
+  },
+  {
+   "k": "Iapetus Realm",
+   "v": "Царство Япетус"
+  },
+  {
+   "k": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+   "v": "Океан между Лаврентией, Балтикой и Авалонией 600–420 млн лет назад; его закрытие воздвигло Каледонские горы и Аппалачи."
+  },
+  {
+   "k": "Didymograptus",
+   "v": "Дидимограптус"
+  },
+  {
+   "k": "Tuning-fork graptolite, a drifting colony whose fossils line the black shales of Wales.",
+   "v": "Граптолит в форме камертона — дрейфующая колония, чьи окаменелости устилают чёрные сланцы Уэльса."
+  },
+  {
+   "k": "Straight-shelled nautiloid several metres long, the top hunter of its sea.",
+   "v": "Прямораковинный наутилоид длиной в несколько метров, главный охотник своего моря."
+  },
+  {
+   "k": "Small jawless fish from Lesmahagow, Scotland, on the ocean's closing shore.",
+   "v": "Небольшая бесчелюстная рыба из Лесмахаго (Шотландия), с берега закрывавшегося океана."
+  },
+  {
+   "k": "Graptolite Drift",
+   "v": "Дрейф граптолитов"
+  },
+  {
+   "k": "In salt water, reproducing costs 25% less EP.",
+   "v": "В солёной воде размножение стоит на 25% меньше EP."
+  },
+  {
+   "k": "Giant Nautiloids",
+   "v": "Гигантские наутилоиды"
+  },
+  {
+   "k": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
+   "v": "В солёной воде группа восстанавливает 20% макс. HP, когда уничтожает противника."
+  },
+  {
+   "k": "Iapetus Suture",
+   "v": "Шов Япетуса"
+  },
+  {
+   "k": "On your territory's tiles next to another player's: 15% less damage taken, counterattacks 15% harder.",
+   "v": "На клетках вашей территории рядом с чужой: на 15% меньше получаемого урона, контратаки на 15% сильнее."
+  },
+  {
+   "k": "Rheic Realm",
+   "v": "Царство Реикум"
+  },
+  {
+   "k": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+   "v": "Океан между Гондваной и Лавруссией 480–300 млн лет назад; его закрытие спаяло Пангею."
+  },
+  {
+   "k": "Trilobite with a three-pronged trident on its head, from Morocco.",
+   "v": "Трилобит с трезубцем на голове, из Марокко."
+  },
+  {
+   "k": "One of the first ammonoids, its shell still a loose open coil.",
+   "v": "Один из первых аммоноидей: раковина ещё свёрнута в рыхлую открытую спираль."
+  },
+  {
+   "k": "Early shark from the Cleveland Shale of Ohio.",
+   "v": "Ранняя акула из Кливлендских сланцев Огайо."
+  },
+  {
+   "k": "Reef Crevices",
+   "v": "Расщелины рифа"
+  },
+  {
+   "k": "On the shallow seabed and on reefs, your animals can't be swallowed whole.",
+   "v": "На мелководном дне и на рифах ваших животных нельзя проглотить целиком."
+  },
+  {
+   "k": "Armoured Fishes",
+   "v": "Панцирные рыбы"
+  },
+  {
+   "k": "In water: 20% less damage taken back when attacking.",
+   "v": "В воде: на 20% меньше ответного урона при атаке."
+  },
+  {
+   "k": "Kellwasser Survivors",
+   "v": "Пережившие Келлвассер"
+  },
+  {
+   "k": "Horned, crowned therapsid from the western foot of the Urals.",
+   "v": "Рогатый «увенчанный» терапсид с западного подножия Урала."
+  },
+  {
+   "k": "Large dinocephalian hunter from Ezhovo, near Perm.",
+   "v": "Крупный хищный диноцефал из Ежово под Пермью."
+  },
+  {
+   "k": "Sabre-toothed gorgonopsian from the Permian of northern Russia.",
+   "v": "Саблезубый горгонопс из пермских отложений севера России."
+  },
+  {
+   "k": "Uralian Seaway",
+   "v": "Уральский пролив"
+  },
+  {
+   "k": "In salt water: can't be held or stunned, 5% less damage taken.",
+   "v": "В солёной воде: невозможно удержать или оглушить, на 5% меньше получаемого урона."
+  },
+  {
+   "k": "Last Stitch of Pangaea",
+   "v": "Последний шов Пангеи"
+  },
+  {
+   "k": "On land: 5% less damage taken for each other player whose territory borders yours (up to 15%).",
+   "v": "На суше: на 5% меньше получаемого урона за каждого игрока, чья территория граничит с вашей (до 15%)."
+  },
+  {
+   "k": "Red Beds of Perm",
+   "v": "Красноцветы Перми"
+  },
+  {
+   "k": "On dry land: counterattacks 20% harder.",
+   "v": "На сухой земле: контратаки на 20% сильнее."
+  },
+  {
+   "k": "Mozambique Ocean Realm",
+   "v": "Царство океана Мозамбик"
+  },
+  {
+   "k": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+   "v": "Океан, закрытие которого около 550 млн лет назад собрало Гондвану и воздвигло горы Восточной Африки; на его берегах выросли первые скелеты животных."
+  },
+  {
+   "k": "One of the first animals to build a mineral skeleton; some of its tubes are bored by the first known predators.",
+   "v": "Одно из первых животных с минеральным скелетом; некоторые его трубки просверлены первыми известными хищниками."
+  },
+  {
+   "k": "Goblet-shaped skeletal animal that built the first animal reefs with Cloudina.",
+   "v": "Скелетное животное в форме кубка, построившее вместе с клаудиной первые животные рифы."
+  },
+  {
+   "k": "Sack-shaped organism that lived half buried in the sand, from Namibia.",
+   "v": "Мешковидный организм, живший наполовину зарывшись в песок, из Намибии."
+  },
+  {
+   "k": "Three-vaned frond buried in the sands of the Nama Group, Namibia.",
+   "v": "Трёхлопастная «вайя», погребённая в песках группы Нама в Намибии."
+  },
+  {
+   "k": "First Predators",
+   "v": "Первые хищники"
+  },
+  {
+   "k": "On the seabed, eating prey doesn't end a group's turn.",
+   "v": "На морском дне поедание добычи не завершает ход группы."
+  },
+  {
+   "k": "Nama Reefs",
+   "v": "Рифы Нама"
+  },
+  {
+   "k": "On the shallow seabed: 5% less damage taken for each of your groups next to it (up to 15%).",
+   "v": "На мелководном дне: на 5% меньше получаемого урона за каждую вашу группу рядом (до 15%)."
+  },
+  {
+   "k": "Gondwana Assembly",
+   "v": "Сборка Гондваны"
+  },
+  {
+   "k": "Mongol-Okhotsk Realm",
+   "v": "Царство Монголо-Охотского океана"
+  },
+  {
+   "k": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+   "v": "Залив Панталассы между Сибирью и Монголией–Северным Китаем, закрывавшийся с запада на восток, как ножницы, до юры; на его берегах росли леса Яньляо."
+  },
+  {
+   "k": "Beaver-tailed swimming relative of mammals from the Jurassic lakes of Daohugou.",
+   "v": "Плавающий родственник млекопитающих с бобровым хвостом из юрских озёр Даохугоу."
+  },
+  {
+   "k": "Four-winged feathered dinosaur whose colours are known from its fossil feathers.",
+   "v": "Четырёхкрылый оперённый динозавр, чья окраска известна по ископаемым перьям."
+  },
+  {
+   "k": "Pterosaur halfway between the long-tailed and the short-tailed kinds, from Liaoning.",
+   "v": "Птерозавр, промежуточный между длиннохвостыми и короткохвостыми, из Ляонина."
+  },
+  {
+   "k": "Tiny tree-climbing mammal from Liaoning, an early relative of placental mammals.",
+   "v": "Крошечное древолазающее млекопитающее из Ляонина, ранний родственник плацентарных."
+  },
+  {
+   "k": "Closing Gulf",
+   "v": "Смыкающийся залив"
+  },
+  {
+   "k": "In salt water next to land: attack +10%, 5% less damage taken.",
+   "v": "В солёной воде у суши: атака +10%, на 5% меньше получаемого урона."
+  },
+  {
+   "k": "Closing Jaws",
+   "v": "Смыкающиеся челюсти"
+  },
+  {
+   "k": "Other players' groups that start a turn inside your territory lose 5% of their max HP (never their last point).",
+   "v": "Группы других игроков, начинающие ход на вашей территории, теряют 5% макс. HP (но не последнее очко)."
+  },
+  {
+   "k": "Yanliao Forests",
+   "v": "Леса Яньляо"
+  },
+  {
+   "k": "In forests: vision +1, 10% less damage taken.",
+   "v": "В лесах: обзор +1, на 10% меньше получаемого урона."
+  },
+  {
+   "k": "Ural Realm",
+   "v": "Царство Урала"
+  },
+  {
+   "k": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+   "v": "Там, где Балтика встретилась с Сибирью: Уральский океан между ними закрылся около 300 млн лет назад и воздвиг Уральские горы — шов между Европой и Азией."
+  },
+  {
+   "k": "Another side's animals hold that layer of the tile",
+   "v": "Этот слой клетки занят животными другой стороны"
+  },
+  {
+   "k": "That layer of the tile is a player's territory",
+   "v": "Этот слой клетки — территория игрока"
+  },
+  {
+   "k": "Fertile Crescent",
+   "v": "Плодородный полумесяц"
+  },
+  {
+   "k": "Your animals can tame a wild group next to them for EP (its attack, defense, HP and moves added up): it joins you.",
+   "v": "Ваши животные могут приручить дикую группу рядом за EP (сумма её атаки, защиты, HP и ходов): она переходит к вам."
+  },
+  {
+   "k": "Bering Land Bridge",
+   "v": "Берингийский мост"
+  },
+  {
+   "k": "You can Reappear any species another player has on the map.",
+   "v": "Вы можете «вернуть» любой вид, который есть на карте у другого игрока."
+  },
+  {
+   "k": "Endless Forms",
+   "v": "Бесконечные формы"
+  },
+  {
+   "k": "Every new animal you get (born, evolved, brought back or won over) gives its species a random Function and a random Behavior, free.",
+   "v": "Каждое новое животное (рождённое, эволюционировавшее, возвращённое или полученное) бесплатно даёт своему виду случайную функцию и случайное поведение."
+  },
+  {
+   "k": "Billabongs",
+   "v": "Биллабонги"
+  },
+  {
+   "k": "Your animals never starve on your habitat centers or on the tiles next to them.",
+   "v": "Ваши животные никогда не голодают в ваших центрах обитания и на соседних клетках."
+  },
+  {
+   "k": "Living Atolls",
+   "v": "Живые атоллы"
+  },
+  {
+   "k": "Building a biowork doesn't use up the group: it stays, and only spends its action.",
+   "v": "Постройка биосооружения не расходует группу: она остаётся и тратит только действие."
+  },
+  {
+   "k": "Your bioworks' bonuses count double: shelter, healing, EP and stings.",
+   "v": "Бонусы ваших биосооружений удваиваются: укрытие, лечение, EP и жала."
+  },
+  {
+   "k": "Linnaeus' Catalogue",
+   "v": "Каталог Линнея"
+  },
+  {
+   "k": "Discovering a new animal species brings two rewards instead of one.",
+   "v": "Открытие нового вида животных приносит две награды вместо одной."
+  },
+  {
+   "k": "You can evolve into species of the next period before it begins.",
+   "v": "Вы можете эволюционировать в виды следующего периода до его начала."
+  },
+  {
+   "k": "Open Continent",
+   "v": "Открытый континент"
+  },
+  {
+   "k": "Moving through unsuited ground costs no HP (the tile a group stops on still counts).",
+   "v": "Проход через неподходящую местность не стоит HP (клетка, где группа остановилась, по-прежнему считается)."
+  },
+  {
+   "k": "Hutton's Unconformity",
+   "v": "Несогласие Хаттона"
+  },
+  {
+   "k": "Discovering a new terrain or landform brings two rewards instead of one.",
+   "v": "Открытие новой местности или формы рельефа приносит две награды вместо одной."
+  },
+  {
+   "k": "Calving Season",
+   "v": "Сезон отёла"
+  },
+  {
+   "k": "Reproducing has no cooldown, but your animals can have young only once a turn.",
+   "v": "У размножения нет перезарядки, но ваши животные могут приносить потомство лишь раз за ход."
+  },
+  {
+   "k": "Your animals lose no HP to natural disasters.",
+   "v": "Ваши животные не теряют HP от стихийных бедствий."
+  },
+  {
+   "k": "Seaway Exchange",
+   "v": "Обмен морского пути"
+  },
+  {
+   "k": "The first time one of your species is next to another player's group, you earn what evolving that species costs (once for each species and player).",
+   "v": "Когда ваш вид впервые оказывается рядом с группой другого игрока, вы получаете столько EP, сколько стоит эволюция в этот вид (раз для каждого вида и игрока)."
+  },
+  {
+   "k": "Ink and Lightning",
+   "v": "Чернила и молния"
+  },
+  {
+   "k": "Special actions (ink, shocks and the like) take no action (an attack one still takes the attack), but each group can use only one a turn.",
+   "v": "Особые действия (чернила, разряды и т. п.) не тратят действие (атакующие по-прежнему тратят атаку), но каждая группа может применить только одно за ход."
+  },
+  {
+   "k": "Tame",
+   "v": "Приручить"
+  },
+  {
+   "k": "Tames a wild group next to it for EP (as many as its attack, defense, HP and moves added up): it joins your side and can act from the next turn. Only the Palearctic realm's animals can (Fertile Crescent).",
+   "v": "Приручает дикую группу рядом за EP (сумма её атаки, защиты, HP и ходов): она переходит на вашу сторону и может действовать со следующего хода. Так могут только животные Палеарктического царства (Плодородный полумесяц)."
+  },
+  {
+   "k": "Already used a special action this turn",
+   "v": "Особое действие в этом ходу уже применено"
+  },
+  {
+   "k": "One birth a turn: your animals have already had young this turn",
+   "v": "Одни роды за ход: ваши животные уже принесли потомство в этом ходу"
+  },
+  {
+   "k": "The {0} is tamed and joins you (−{1} EP)",
+   "v": "{0}: группа приручена и переходит к вам (−{1} EP)"
+  },
+  {
+   "k": "{0}: your {1} gains {2}",
+   "v": "{0}: ваш вид «{1}» получает {2}"
+  },
+  {
    "k": "Live through an attack with under a quarter of its HP left, {0} times",
    "v": "Пережить атаку, сохранив меньше четверти ОЗ, {0} раз"
   },
@@ -34099,6 +34423,22 @@
   {
    "k": "{0} reproduced on the river: no EP spent",
    "v": "{0}: размножение на реке, EP не потрачены"
+  },
+  {
+   "k": "Holarctic",
+   "v": "Голарктика"
+  },
+  {
+   "k": "Your young can be born on or next to any of your habitat centers, not only next to their parents.",
+   "v": "Ваше потомство может родиться в любом вашем центре обитания или рядом с ним, а не только возле родителей."
+  },
+  {
+   "k": "Moving within your own territory takes no action (at most twice as many tiles a turn).",
+   "v": "Передвижение по своей территории не тратит действие (не более чем вдвое больше клеток за ход)."
+  },
+  {
+   "k": "Each of your habitat centers brings 50% more EP.",
+   "v": "Каждый ваш центр обитания приносит на 50% больше EP."
   }
  ]
 }

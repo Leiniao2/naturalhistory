@@ -58,6 +58,7 @@ namespace NaturalHistory.World
         // The HP a group loses passing through `cell` on its way elsewhere
         public static float PassLossOf(ColonyGroup group, HexCell cell)
         {
+            if (RealmAbilities.Has(group?.Owner, RealmAbilities.FreePassage)) return 0f; // open_continent: only where it stops counts
             float share = Of(group, cell) * PassFactor;
             return share > 0f ? Combat.Whole(group.MaxHp * share) : 0f;
         }

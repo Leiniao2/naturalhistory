@@ -203,8 +203,8 @@ namespace NaturalHistory.World
         private IEnumerable<SpeciesDefinition> PeriodFauna() =>
             GameDataLoader.Species.Where(d => d != null && !string.IsNullOrEmpty(d.model) && colonies.IsAliveNow(d) && !FromLongAgo(d, AgeNow));
 
-        // Tiles a wild group can be born on unseen: off every player's territory and out of what the
-        // human sees right now (the computer players don't mind animals turning up by them)
+        // Tiles a wild group can be born on unseen: not players' territory in every layer (CanBeBornAt
+        // checks the layer it would live in) and out of what the human sees right now (the computer players don't mind animals turning up by them)
         private List<HexCell> BlindCells()
         {
             var territory = Territory.TerritoryManager.Instance;
@@ -213,7 +213,7 @@ namespace NaturalHistory.World
             for (int q = 0; q < grid.Width; q++)
             {
                 var cell = grid.GetCell(q, r);
-                if (cell == null || (territory != null && territory.OwnerOf(cell) != null)) continue;
+                if (cell == null || (territory != null && Territory.TerritoryManager.Layers.All(l => territory.OwnerOf(cell, l) != null))) continue;
                 if (FogOfWar.Active && FogOfWar.IsVisible(cell)) continue;
                 blind.Add(cell);
             }
@@ -227,10 +227,10 @@ namespace NaturalHistory.World
         public bool CanBeBornAt(SpeciesDefinition def, HexCell cell)
         {
             if (!ColonyGroup.CanPlace(def, cell)) return false; // its habitat, where it can move
-            if (SpeciesColonies.WildBarred(cell)) return false; // never in a player's territory
+            if (SpeciesColonies.WildBarred(cell, Niches.HoldLayer(def, cell))) return false; // never in a player's territory (in the layer it would live in)
             var niche = Niches.Of(def, cell);
             if (EarlyPeriod && (!cell.IsWater || Niches.LayerOf(niche) != MapLayer.Under)) return false;
-            return colonies.GroupAt(cell, niche) == null && !colonies.HeldByOther(cell, null) && FoodWeb.HasFood(def, cell, colonies, null);
+            return colonies.GroupAt(cell, niche) == null && !colonies.HeldByOther(cell, null, def) && FoodWeb.HasFood(def, cell, colonies, null);
         }
 
         // Tries the candidate species in random order until one has a far tile to be born on
@@ -371,7 +371,7 @@ namespace NaturalHistory.World
                 var def = GameDataLoader.GetSpecies(species);
                 if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def) || FromLongAgo(def, grid.DisplayedAge)) continue;
                 var cell = grid.GetCell(col, row);
-                if (cell == null || !ColonyGroup.CanPlace(def, cell) || colonies.GroupAt(cell, Niches.Of(def, cell)) != null || colonies.HeldByOther(cell, null))
+                if (cell == null || !ColonyGroup.CanPlace(def, cell) || colonies.GroupAt(cell, Niches.Of(def, cell)) != null || colonies.HeldByOther(cell, null, def))
                 {
                     var near = cell == null ? null : NearestCell(def, cell);
                     if (near != null) { colonies.SpawnColony(def, near, null, rng.Next()); continue; }
