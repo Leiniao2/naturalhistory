@@ -87,7 +87,7 @@ namespace NaturalHistory.UI
             ThemedButtons.Apply(root.Q<Button>("encyclopedia-functions-button"), ThemedButtons.Theme.Functions);
             ThemedButtons.Apply(root.Q<Button>("encyclopedia-behaviors-button"), ThemedButtons.Theme.Behaviors);
 
-            list.fixedItemHeight = 58f;
+            list.fixedItemHeight = 76f;
             list.selectionType   = SelectionType.Single;
             list.itemsSource     = shown;
             list.makeItem        = MakeRow;

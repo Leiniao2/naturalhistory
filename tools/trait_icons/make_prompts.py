@@ -50,20 +50,36 @@ STYLES = {
         "no arrows, no UI, no frame, no logo."
     ),
 }
+# Parts too small or too deep to show in a whole animal (a kidney's loop of Henle): a magnified
+# close-up of the part itself, as an anatomy plate's detail, instead of the body outline
+STYLES["closeup"] = (
+    "Scientific anatomical illustration, a magnified close-up detail. ONLY the named structure, painted in full realistic "
+    "colour, texture, shading and detail, large and centred, filling most of the frame; at most the organ it lies in is "
+    "drawn around it as a thin, plain grey outline with nothing inside it. No whole animal. " + PAPER +
+    "Readable as a small thumbnail. Square image. No text, no letters, no labels, no arrows, no UI, no frame, no logo."
+)
 STYLE = STYLES["morphology"]  # (older tools read a single "style")
 
 KIND = {"morphology": "body part, organ or body system", "ethology": "behaviour"}
 
+# Paintings that came out wrong (an organ in the wrong place, the wrong animal): fixes.json says
+# where (after the description), or which to paint as a close-up instead (STYLES["closeup"])
+FIXES = json.load(open(os.path.join(os.path.dirname(__file__), "fixes.json"), encoding="utf-8"))
 
-def subject(tree, branch, node):
+
+def subject(tree, branch, node, pid):
     desc = node["description"].strip()
+    where = " " + FIXES["where"][pid] if pid in FIXES["where"] else ""
     # "(honeybees)", "(Anomalocaris)": the description already names who does it
+    if pid in FIXES["closeup"]:
+        return (f"{node['displayName']}: a magnified anatomical close-up of the {KIND[tree]} \"{node['displayName']}\" "
+                f"({branch['displayName']}). {desc} {FIXES['closeup'][pid]}")
     if tree == "morphology":
         return (f"{node['displayName']}: an anatomical illustration of the {KIND[tree]} \"{node['displayName']}\" "
                 f"({branch['displayName']}). {desc} The organ painted in colour inside a bold, plain, empty outline "
-                "of a typical animal that has it; the body has no detail at all.")
+                "of a typical animal that has it; the body has no detail at all." + where)
     return (f"{node['displayName']}: a silhouette illustration of the animal {KIND[tree]} \"{node['displayName']}\" "
-            f"({branch['displayName']}). {desc} The animals shown only as flat solid-colour silhouettes, caught in the act.")
+            f"({branch['displayName']}). {desc} The animals shown only as flat solid-colour silhouettes, caught in the act." + where)
 
 
 def main():
@@ -72,8 +88,9 @@ def main():
         data = json.load(open(os.path.join(DATA, f"{tree}.json"), encoding="utf-8"))
         branches = {b["id"]: b for b in data["branches"]}
         for n in data["nodes"]:
-            prompts.append({"id": f"{prefix}_{n['id']}", "tree": tree, "item": n["id"],
-                            "prompt": subject(tree, branches[n["branch"]], n)})
+            pid = f"{prefix}_{n['id']}"
+            prompts.append({"id": pid, "tree": "closeup" if pid in FIXES["closeup"] else tree, "item": n["id"],
+                            "prompt": subject(tree, branches[n["branch"]], n, pid)})
     json.dump({"style": STYLE, "styles": STYLES, "prompts": prompts}, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(len(prompts), "prompts ->", OUT)
 

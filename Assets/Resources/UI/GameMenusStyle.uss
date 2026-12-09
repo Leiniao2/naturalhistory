@@ -1889,7 +1889,7 @@
 
 /* the periods down the left: each lists the species alive in it */
 .encyclopedia-periods {
-    width: 150px;
+    width: 180px;
     flex-shrink: 0;
     margin-right: 8px;
 }
@@ -1917,8 +1917,8 @@
     flex-direction: row;
     justify-content: space-between;
     margin: 0 0 3px 0;
-    padding: 6px 10px;
-    font-size: 15px;
+    padding: 8px 12px;
+    font-size: 18px;
     color: rgb(215, 205, 175);
     background-color: rgba(6, 10, 8, 0.55);
     border-width: 1px;
@@ -1941,13 +1941,13 @@
 }
 
 .encyclopedia-period-count {
-    font-size: 13px;
+    font-size: 15px;
     color: rgba(215, 205, 175, 0.65);
     margin-left: 6px;
 }
 
 .encyclopedia-list {
-    width: 380px;
+    width: 460px;
     flex-shrink: 0;
     margin-right: 12px;
     background-color: rgba(6, 10, 8, 0.55);
@@ -1974,14 +1974,14 @@
     flex-grow: 1;
     flex-direction: row;
     align-items: center;
-    padding: 4px 8px 4px 6px;
+    padding: 5px 10px 5px 8px;
 }
 
 .encyclopedia-thumb {
-    width: 48px;
-    height: 48px;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
-    margin-right: 10px;
+    margin-right: 12px;
     -unity-background-scale-mode: scale-and-crop;
     border-width: 1px;
     border-color: rgba(190, 154, 88, 0.5);
@@ -1995,7 +1995,7 @@
 }
 
 .encyclopedia-row-name {
-    font-size: 16px;
+    font-size: 20px;
     -unity-font-style: bold;
     color: rgb(232, 226, 205);
     white-space: nowrap;
@@ -2004,7 +2004,7 @@
 }
 
 .encyclopedia-row-age {
-    font-size: 13px;
+    font-size: 16px;
     color: rgb(170, 178, 160);
     white-space: nowrap;
     overflow: hidden;
@@ -2316,6 +2316,7 @@
 .setup-realm-details {
     max-height: 260px;
     flex-shrink: 0;
+    margin-top: 14px; /* a line's room between the realm cards and the abilities */
 }
 
 .setup-realm-description {
@@ -2415,7 +2416,7 @@
 .setup-realm-name  { font-size: 18px; }
 .setup-realm-taken { font-size: 15px; }
 
-.setup-realm-details { max-height: 230px; }
+.setup-realm-details { max-height: 230px; margin-top: 20px; }
 .setup-realm-description { font-size: 19px; }
 .setup-realm-abilities   { font-size: 18px; margin-top: 8px; }
 .setup-realm-animals     { font-size: 18px; margin-top: 8px; }

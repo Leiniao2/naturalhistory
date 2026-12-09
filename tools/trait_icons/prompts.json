@@ -2,7 +2,8 @@
  "style": "Scientific anatomical illustration. ONLY the named organ, body part or body system is painted, in full realistic colour, texture, shading and detail, large and centred. The animal's body around it is drawn ONLY as a single BOLD, THICK, even dark grey outer contour line around the body's silhouette, like a simple cut-out shape: NOTHING drawn inside that outline - no eye, no mouth, no nostril, no scales, fur, feathers, wrinkles, muscles, joints, toes, spots or any interior lines, no shading, no hatching, no colour, no fill. Keep the silhouette generic and simplified, so the exact species cannot be told at a glance. The coloured, detailed organ inside the bold empty outline is the only detailed thing in the picture. Drawn on a plain, flat, very pale cool grey paper background with nothing else on it: no scenery, no ground, no plants, no shadows of a setting. Readable as a small thumbnail. Square image. No text, no letters, no labels, no arrows, no UI, no frame, no logo.",
  "styles": {
   "morphology": "Scientific anatomical illustration. ONLY the named organ, body part or body system is painted, in full realistic colour, texture, shading and detail, large and centred. The animal's body around it is drawn ONLY as a single BOLD, THICK, even dark grey outer contour line around the body's silhouette, like a simple cut-out shape: NOTHING drawn inside that outline - no eye, no mouth, no nostril, no scales, fur, feathers, wrinkles, muscles, joints, toes, spots or any interior lines, no shading, no hatching, no colour, no fill. Keep the silhouette generic and simplified, so the exact species cannot be told at a glance. The coloured, detailed organ inside the bold empty outline is the only detailed thing in the picture. Drawn on a plain, flat, very pale cool grey paper background with nothing else on it: no scenery, no ground, no plants, no shadows of a setting. Readable as a small thumbnail. Square image. No text, no letters, no labels, no arrows, no UI, no frame, no logo.",
-  "ethology": "Illustration of an animal behaviour as flat solid-colour silhouettes. Every animal is ONE flat, solid, even fill of a single muted slate-blue-grey colour (#5A6878), the same colour for every animal, like a shape cut from coloured paper: NO outline drawing inside it, no eye, no mouth, no scales, fur, feathers, muscles, toes or spots, no shading, no gradient, no highlights, no texture. Where two animals overlap, a thin pale gap separates them. Keep the silhouettes generic and simplified, so the exact species cannot be told at a glance, but with realistic body proportions and a realistic, natural pose (not cartoon, not a flat app icon or emoji). The interaction or movement is the subject and must read clearly from the silhouettes alone. Show only a few animals (one to three, even for social insects), large in the frame, so each shape reads at thumbnail size. Things the behaviour needs (the food, the nest, a tree, a rock) are flat solid silhouettes too, in a lighter flat grey (#A8B0B8). No other colours. Drawn on a plain, flat, very pale cool grey paper background with nothing else on it: no scenery, no ground, no plants, no shadows of a setting. Centred, filling most of the frame, readable as a small thumbnail. Square image. No text, no letters, no labels, no arrows, no UI, no frame, no logo."
+  "ethology": "Illustration of an animal behaviour as flat solid-colour silhouettes. Every animal is ONE flat, solid, even fill of a single muted slate-blue-grey colour (#5A6878), the same colour for every animal, like a shape cut from coloured paper: NO outline drawing inside it, no eye, no mouth, no scales, fur, feathers, muscles, toes or spots, no shading, no gradient, no highlights, no texture. Where two animals overlap, a thin pale gap separates them. Keep the silhouettes generic and simplified, so the exact species cannot be told at a glance, but with realistic body proportions and a realistic, natural pose (not cartoon, not a flat app icon or emoji). The interaction or movement is the subject and must read clearly from the silhouettes alone. Show only a few animals (one to three, even for social insects), large in the frame, so each shape reads at thumbnail size. Things the behaviour needs (the food, the nest, a tree, a rock) are flat solid silhouettes too, in a lighter flat grey (#A8B0B8). No other colours. Drawn on a plain, flat, very pale cool grey paper background with nothing else on it: no scenery, no ground, no plants, no shadows of a setting. Centred, filling most of the frame, readable as a small thumbnail. Square image. No text, no letters, no labels, no arrows, no UI, no frame, no logo.",
+  "closeup": "Scientific anatomical illustration, a magnified close-up detail. ONLY the named structure, painted in full realistic colour, texture, shading and detail, large and centred, filling most of the frame; at most the organ it lies in is drawn around it as a thin, plain grey outline with nothing inside it. No whole animal. Drawn on a plain, flat, very pale cool grey paper background with nothing else on it: no scenery, no ground, no plants, no shadows of a setting. Readable as a small thumbnail. Square image. No text, no letters, no labels, no arrows, no UI, no frame, no logo."
  },
  "prompts": [
   {
@@ -15,7 +16,7 @@
    "id": "f_nerve_cords",
    "tree": "morphology",
    "item": "nerve_cords",
-   "prompt": "Nerve Cords: an anatomical illustration of the body part, organ or body system \"Nerve Cords\" (Nervous System). Nerves bundled into cords along the body. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Nerve Cords: an anatomical illustration of the body part, organ or body system \"Nerve Cords\" (Nervous System). Nerves bundled into cords along the body. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show the outline of a flatworm or earthworm (no legs, no vertebrate). Two thin nerve cords run lengthwise along the underside of the body from a small brain knot at the front; no spinal cord, no skeleton."
   },
   {
    "id": "f_cephalisation",
@@ -51,7 +52,7 @@
    "id": "f_camera_eyes",
    "tree": "morphology",
    "item": "camera_eyes",
-   "prompt": "Camera Eyes: an anatomical illustration of the body part, organ or body system \"Camera Eyes\" (Nervous System). A lens focuses an image on the retina (vertebrates, cephalopods). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Camera Eyes: an anatomical illustration of the body part, organ or body system \"Camera Eyes\" (Nervous System). A lens focuses an image on the retina (vertebrates, cephalopods). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. The eye is IN THE HEAD, in its eye socket, never in the body; it may be shown large, cut open to show the lens and retina, with the head's outline round it."
   },
   {
    "id": "f_three_part_brain",
@@ -69,7 +70,7 @@
    "id": "f_lateral_line_organ",
    "tree": "morphology",
    "item": "lateral_line_organ",
-   "prompt": "Lateral Line: an anatomical illustration of the body part, organ or body system \"Lateral Line\" (Nervous System). Senses water movement along the flanks. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Lateral Line: an anatomical illustration of the body part, organ or body system \"Lateral Line\" (Nervous System). Senses water movement along the flanks. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a fish outline. The lateral line is a single thin line of sensory pores running ALONG THE SIDE (FLANK) of the fish from behind the gill cover to the tail; no spine, no nerves, no skeleton."
   },
   {
    "id": "f_myelin",
@@ -81,7 +82,7 @@
    "id": "f_cerebellum",
    "tree": "morphology",
    "item": "cerebellum",
-   "prompt": "Cerebellum: an anatomical illustration of the body part, organ or body system \"Cerebellum\" (Nervous System). Coordinates movement and balance (jawed vertebrates). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Cerebellum: an anatomical illustration of the body part, organ or body system \"Cerebellum\" (Nervous System). Coordinates movement and balance (jawed vertebrates). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Seen from the side, the animal's HEAD fills most of the picture: inside the skull, the whole brain is drawn small and pale, and only its cerebellum, the ridged lobe at the BACK of the brain, low behind the cerebrum and above the brainstem, is painted in strong colour. The brain is in the head, never in the body."
   },
   {
    "id": "f_electroreceptors",
@@ -93,7 +94,7 @@
    "id": "f_pallium",
    "tree": "morphology",
    "item": "pallium",
-   "prompt": "Pallium: an anatomical illustration of the body part, organ or body system \"Pallium\" (Nervous System). A forebrain roof that combines the senses: the ancestor of the cortex. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Pallium: an anatomical illustration of the body part, organ or body system \"Pallium\" (Nervous System). A forebrain roof that combines the senses: the ancestor of the cortex. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a fish or lizard outline. A small brain sits IN THE HEAD, inside the skull, never in the neck or body; only the roof of the forebrain (the pallium, at the top-front of the brain) is painted in colour."
   },
   {
    "id": "f_eardrums",
@@ -117,19 +118,19 @@
    "id": "f_echolocating_ears",
    "tree": "morphology",
    "item": "echolocating_ears",
-   "prompt": "Echolocating Ears: an anatomical illustration of the body part, organ or body system \"Echolocating Ears\" (Nervous System). Hearing returning echoes of your own calls (bats, toothed whales). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Echolocating Ears: an anatomical illustration of the body part, organ or body system \"Echolocating Ears\" (Nervous System). Hearing returning echoes of your own calls (bats, toothed whales). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show the outline of a bat with outstretched wings. Its large ear pinna and inner ear (cochlea) are IN THE HEAD only, on the side of the skull, never in the body."
   },
   {
    "id": "f_prefrontal_cortex",
    "tree": "morphology",
    "item": "prefrontal_cortex",
-   "prompt": "Prefrontal Cortex: an anatomical illustration of the body part, organ or body system \"Prefrontal Cortex\" (Nervous System). Planning and self-control (great apes). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Prefrontal Cortex: an anatomical illustration of the body part, organ or body system \"Prefrontal Cortex\" (Nervous System). Planning and self-control (great apes). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a chimpanzee outline. The brain is in the head, but only the front part of the brain behind the forehead (the prefrontal cortex) is painted in colour; the rest of the brain left pale."
   },
   {
    "id": "f_fluid_circulation",
    "tree": "morphology",
    "item": "fluid_circulation",
-   "prompt": "Fluid Circulation: an anatomical illustration of the body part, organ or body system \"Fluid Circulation\" (Circulatory System). Body fluid is moved around by body movement and beating cilia. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Fluid Circulation: an anatomical illustration of the body part, organ or body system \"Fluid Circulation\" (Circulatory System). Body fluid is moved around by body movement and beating cilia. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show the outline of a sea anemone, jellyfish or flatworm. Show body fluid swirling through the gut cavity moved by tiny beating cilia lining it; no heart, no blood vessels."
   },
   {
    "id": "f_pulsing_vessel",
@@ -177,7 +178,7 @@
    "id": "f_three_hearts",
    "tree": "morphology",
    "item": "three_hearts",
-   "prompt": "Three Hearts: an anatomical illustration of the body part, organ or body system \"Three Hearts\" (Circulatory System). Extra hearts pump blood through the gills (cephalopods). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Three Hearts: an anatomical illustration of the body part, organ or body system \"Three Hearts\" (Circulatory System). Extra hearts pump blood through the gills (cephalopods). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show an octopus or squid outline. The three hearts are INSIDE THE MANTLE (the body sac behind the eyes), never among the arms: one small central heart plus a small gill heart at the base of each of the two gills."
   },
   {
    "id": "f_capillaries",
@@ -295,9 +296,9 @@
   },
   {
    "id": "f_gill_cover",
-   "tree": "morphology",
+   "tree": "closeup",
    "item": "gill_cover",
-   "prompt": "Gill Cover: an anatomical illustration of the body part, organ or body system \"Gill Cover\" (Respiratory System). A bony flap that pumps water over the gills. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Gill Cover: a magnified anatomical close-up of the body part, organ or body system \"Gill Cover\" (Respiratory System). A bony flap that pumps water over the gills. A magnified side view of the HEAD of a bony fish such as a perch (not a shark: no gill slits), the head as a thin grey outline: the gill cover (operculum), a smooth curved bony plate at the BACK OF THE HEAD behind the eye, painted in colour and lifted slightly to show the red gills underneath."
   },
   {
    "id": "f_lungs",
@@ -363,7 +364,7 @@
    "id": "f_labyrinth_organ",
    "tree": "morphology",
    "item": "labyrinth_organ",
-   "prompt": "Labyrinth Organ: an anatomical illustration of the body part, organ or body system \"Labyrinth Organ\" (Respiratory System). A folded chamber above the gills for breathing air (gouramis). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Labyrinth Organ: an anatomical illustration of the body part, organ or body system \"Labyrinth Organ\" (Respiratory System). A folded chamber above the gills for breathing air (gouramis). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a gourami outline. The labyrinth organ is a small folded chamber IN THE HEAD, just above the gills behind the eye; never in the body cavity."
   },
   {
    "id": "f_blind_gut",
@@ -385,9 +386,9 @@
   },
   {
    "id": "f_radula",
-   "tree": "morphology",
+   "tree": "closeup",
    "item": "radula",
-   "prompt": "Radula: an anatomical illustration of the body part, organ or body system \"Radula\" (Digestive System). A rasping tongue-ribbon (molluscs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Radula: a magnified anatomical close-up of the body part, organ or body system \"Radula\" (Digestive System). A rasping tongue-ribbon (molluscs). A magnified cut-away of a snail's HEAD and mouth: inside the mouth, the radula, a narrow ribbon covered in rows of tiny backward-pointing teeth, laid over its cartilage support (odontophore) and rasping out through the mouth; the head and tentacles as a thin grey outline."
   },
   {
    "id": "f_mandibles",
@@ -429,7 +430,7 @@
    "id": "f_tooth_replacement",
    "tree": "morphology",
    "item": "tooth_replacement",
-   "prompt": "Tooth Replacement: an anatomical illustration of the body part, organ or body system \"Tooth Replacement\" (Digestive System). Lost teeth are replaced all through life (sharks, reptiles). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Tooth Replacement: an anatomical illustration of the body part, organ or body system \"Tooth Replacement\" (Digestive System). Lost teeth are replaced all through life (sharks, reptiles). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. A shark's head seen from the side, the jaws at the FRONT of the head, where its mouth is, never in the middle of the body: the jaw cut open to show the rows of new teeth folded behind the working front row, ready to move forward."
   },
   {
    "id": "f_hindgut_fermentation",
@@ -477,7 +478,7 @@
    "id": "f_dental_batteries",
    "tree": "morphology",
    "item": "dental_batteries",
-   "prompt": "Dental Batteries: an anatomical illustration of the body part, organ or body system \"Dental Batteries\" (Digestive System). Hundreds of stacked teeth grind tough plants (hadrosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Dental Batteries: an anatomical illustration of the body part, organ or body system \"Dental Batteries\" (Digestive System). Hundreds of stacked teeth grind tough plants (hadrosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a complete hadrosaur (duck-billed dinosaur) outline with normal proportions. The stacked tooth batteries are in the cheek region of the jaws, INSIDE THE HEAD, small enough to fit within the head outline."
   },
   {
    "id": "f_rumen",
@@ -591,13 +592,13 @@
    "id": "f_salt_glands",
    "tree": "morphology",
    "item": "salt_glands",
-   "prompt": "Salt Glands: an anatomical illustration of the body part, organ or body system \"Salt Glands\" (Excretory System). Glands that get rid of excess salt (marine reptiles, seabirds). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Salt Glands: an anatomical illustration of the body part, organ or body system \"Salt Glands\" (Excretory System). Glands that get rid of excess salt (marine reptiles, seabirds). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a seabird outline. The salt glands are two small crescent glands IN THE HEAD just above each eye, draining to the nostrils; do not draw a brain."
   },
   {
    "id": "f_loop_of_henle",
-   "tree": "morphology",
+   "tree": "closeup",
    "item": "loop_of_henle",
-   "prompt": "Loop of Henle: an anatomical illustration of the body part, organ or body system \"Loop of Henle\" (Excretory System). Concentrated urine saves water (mammals, birds). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Loop of Henle: a magnified anatomical close-up of the body part, organ or body system \"Loop of Henle\" (Excretory System). Concentrated urine saves water (mammals, birds). A magnified close-up of one nephron of a mammal's kidney: the long hairpin loop of Henle dipping down from the cortex into the medulla, with its descending and ascending limbs side by side, the glomerulus and collecting duct at the top; the kidney's bean shape as a faint grey outline."
   },
   {
    "id": "f_desert_kidneys",
@@ -615,7 +616,7 @@
    "id": "f_neurosecretory_cells",
    "tree": "morphology",
    "item": "neurosecretory_cells",
-   "prompt": "Neurosecretory Cells: an anatomical illustration of the body part, organ or body system \"Neurosecretory Cells\" (Endocrine System). Nerve cells that release hormones. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Neurosecretory Cells: an anatomical illustration of the body part, organ or body system \"Neurosecretory Cells\" (Endocrine System). Nerve cells that release hormones. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a mammal or insect outline. The neurosecretory cells are a small cluster of nerve cells IN THE HEAD at the base of the brain (hypothalamus), releasing hormone into vessels right below them; never in the body."
   },
   {
    "id": "f_insulin_signalling",
@@ -639,7 +640,7 @@
    "id": "f_pineal_clock",
    "tree": "morphology",
    "item": "pineal_clock",
-   "prompt": "Pineal Clock: an anatomical illustration of the body part, organ or body system \"Pineal Clock\" (Endocrine System). Melatonin keeps track of day length and season. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Pineal Clock: an anatomical illustration of the body part, organ or body system \"Pineal Clock\" (Endocrine System). Melatonin keeps track of day length and season. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a lizard or mammal outline. The brain is in the head, left pale; only the tiny pineal gland at the top-centre of the brain is painted in colour."
   },
   {
    "id": "f_antifreeze_proteins",
@@ -651,7 +652,7 @@
    "id": "f_thyroid",
    "tree": "morphology",
    "item": "thyroid",
-   "prompt": "Thyroid: an anatomical illustration of the body part, organ or body system \"Thyroid\" (Endocrine System). Iodine hormones set the metabolic rate. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Thyroid: an anatomical illustration of the body part, organ or body system \"Thyroid\" (Endocrine System). Iodine hormones set the metabolic rate. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Show a dog outline. The thyroid is a small butterfly-shaped gland IN THE NECK, on the front of the windpipe just below the throat; never in the chest or belly."
   },
   {
    "id": "f_stress_hormones",
@@ -669,7 +670,7 @@
    "id": "f_juvenile_hormone",
    "tree": "morphology",
    "item": "juvenile_hormone",
-   "prompt": "Juvenile Hormone: an anatomical illustration of the body part, organ or body system \"Juvenile Hormone\" (Endocrine System). Keeps insects as larvae until it is time to change. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Juvenile Hormone: an anatomical illustration of the body part, organ or body system \"Juvenile Hormone\" (Endocrine System). Keeps insects as larvae until it is time to change. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a caterpillar or beetle-grub outline with a clear head capsule. The corpora allata are two tiny paired glands IN THE HEAD, just behind the brain, never in the middle of the body; paint only those small glands (and the brain behind them) inside the head capsule."
   },
   {
    "id": "f_metamorphosis_hormones",
@@ -687,13 +688,13 @@
    "id": "f_raised_metabolism",
    "tree": "morphology",
    "item": "raised_metabolism",
-   "prompt": "Raised Metabolism: an anatomical illustration of the body part, organ or body system \"Raised Metabolism\" (Endocrine System). Faster cells for sustained activity (therapsids). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Raised Metabolism: an anatomical illustration of the body part, organ or body system \"Raised Metabolism\" (Endocrine System). Faster cells for sustained activity (therapsids). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a therapsid (cynodont) outline. The brain, if shown, is IN THE SKULL inside the head, never in the neck; better to show a large heart in the chest and blood vessels spreading through the body, with nothing outside the head except heart, vessels and organs in their normal places."
   },
   {
    "id": "f_prolactin",
    "tree": "morphology",
    "item": "prolactin",
-   "prompt": "Prolactin: an anatomical illustration of the body part, organ or body system \"Prolactin\" (Endocrine System). The hormone behind brooding and milk. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Prolactin: an anatomical illustration of the body part, organ or body system \"Prolactin\" (Endocrine System). The hormone behind brooding and milk. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a mammal (dog or sheep) outline. Prolactin is made by the pituitary gland, a small pea-sized gland IN THE HEAD at the base of the brain; paint the pituitary in the head, optionally with the mammary glands along the underside of the belly, never an organ in the middle of the body."
   },
   {
    "id": "f_endothermy_node",
@@ -711,7 +712,7 @@
    "id": "f_brown_fat",
    "tree": "morphology",
    "item": "brown_fat",
-   "prompt": "Brown Fat: an anatomical illustration of the body part, organ or body system \"Brown Fat\" (Endocrine System). Fat that burns to make heat. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Brown Fat: an anatomical illustration of the body part, organ or body system \"Brown Fat\" (Endocrine System). Fat that burns to make heat. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a small mammal outline (mouse or baby rodent). Brown fat is a compact pad ON THE UPPER BACK BETWEEN THE SHOULDER BLADES (with small patches at the neck), never filling the belly; paint only that brown pad behind the neck."
   },
   {
    "id": "f_oxytocin_bonding",
@@ -753,7 +754,7 @@
    "id": "f_regeneration_node",
    "tree": "morphology",
    "item": "regeneration_node",
-   "prompt": "Regeneration: an anatomical illustration of the body part, organ or body system \"Regeneration\" (Reproductive System). Regrowing lost body parts. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Regeneration: an anatomical illustration of the body part, organ or body system \"Regeneration\" (Reproductive System). Regrowing lost body parts. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a salamander (axolotl) outline with exactly four legs. Show ONE of the four existing legs as a pink regrowing stump at its normal shoulder or hip position, or a lizard with its tail regrowing at the tail end; never add an extra limb out of the body."
   },
   {
    "id": "f_internal_fertilisation",
@@ -777,7 +778,7 @@
    "id": "f_claspers",
    "tree": "morphology",
    "item": "claspers",
-   "prompt": "Claspers: an anatomical illustration of the body part, organ or body system \"Claspers\" (Reproductive System). Fin organs for mating (sharks, placoderms). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Claspers: an anatomical illustration of the body part, organ or body system \"Claspers\" (Reproductive System). Fin organs for mating (sharks, placoderms). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a male shark outline seen from below. The claspers are two slim rod-shaped organs ON THE INNER EDGES OF THE PELVIC FINS, at the rear of the belly near the cloaca, pointing backwards and outside the body; never a mass in the middle of the body."
   },
   {
    "id": "f_egg_cases",
@@ -789,7 +790,7 @@
    "id": "f_aquatic_larvae",
    "tree": "morphology",
    "item": "aquatic_larvae",
-   "prompt": "Aquatic Larvae: an anatomical illustration of the body part, organ or body system \"Aquatic Larvae\" (Reproductive System). Tadpoles: amphibian young grow up in the water. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Aquatic Larvae: an anatomical illustration of the body part, organ or body system \"Aquatic Larvae\" (Reproductive System). Tadpoles: amphibian young grow up in the water. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a tadpole outline (round head-body and long tail). Paint feathery external gills sticking OUT FROM THE SIDES OF THE HEAD behind the eyes, and a coiled gut in the round belly; nothing in the tail."
   },
   {
    "id": "f_live_birth",
@@ -843,13 +844,13 @@
    "id": "f_long_childhood",
    "tree": "morphology",
    "item": "long_childhood",
-   "prompt": "Long Childhood: an anatomical illustration of the body part, organ or body system \"Long Childhood\" (Reproductive System). Slow growth gives time for a bigger brain to develop. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Long Childhood: an anatomical illustration of the body part, organ or body system \"Long Childhood\" (Reproductive System). Slow growth gives time for a bigger brain to develop. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a young primate (baby ape or child-like monkey) outline with a large head. Paint a big developing brain IN THE HEAD filling the skull; no reproductive organs."
   },
   {
    "id": "f_bilateral_body",
    "tree": "morphology",
    "item": "bilateral_body",
-   "prompt": "Bilateral Body: an anatomical illustration of the body part, organ or body system \"Bilateral Body\" (Locomotor System). A front, a back and two mirrored sides: the body plan of most animals. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Bilateral Body: an anatomical illustration of the body part, organ or body system \"Bilateral Body\" (Locomotor System). A front, a back and two mirrored sides: the body plan of most animals. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use ONE simple flatworm or worm-like bilaterian outline seen from above. Show the two mirrored halves in colour along a central midline, with a head end at the front; only one animal."
   },
   {
    "id": "f_muscle_bands",
@@ -909,7 +910,7 @@
    "id": "f_paired_fins",
    "tree": "morphology",
    "item": "paired_fins",
-   "prompt": "Paired Fins: an anatomical illustration of the body part, organ or body system \"Paired Fins\" (Locomotor System). Fins on both sides give steering, braking and lift. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Paired Fins: an anatomical illustration of the body part, organ or body system \"Paired Fins\" (Locomotor System). Fins on both sides give steering, braking and lift. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use one bony fish outline. Paint the pectoral fins ON THE FLANKS just behind the gill cover and the pelvic fins ON THE BELLY below; no fin in front of the head or snout."
   },
   {
    "id": "f_endochondral_bone",
@@ -1239,7 +1240,7 @@
    "id": "f_tail_weapons",
    "tree": "morphology",
    "item": "tail_weapons",
-   "prompt": "Tail Weapons: an anatomical illustration of the body part, organ or body system \"Tail Weapons\" (Locomotor System). Clubs and spikes swung at attackers (stegosaurs, ankylosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Tail Weapons: an anatomical illustration of the body part, organ or body system \"Tail Weapons\" (Locomotor System). Clubs and spikes swung at attackers (stegosaurs, ankylosaurs). The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use an ankylosaur outline; paint ONLY the tail: the stiffened, fused rear tail vertebrae ending in a smooth, rounded, two-lobed bony knob of fused osteoderms AT THE TIP OF THE TAIL. No spikes on the club, no mace, and nothing painted in the torso."
   },
   {
    "id": "f_hermaphroditism",
@@ -1257,7 +1258,7 @@
    "id": "f_gliding",
    "tree": "morphology",
    "item": "gliding",
-   "prompt": "Gliding: an anatomical illustration of the body part, organ or body system \"Gliding\" (Locomotor System). Leaping and gliding between trees. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all."
+   "prompt": "Gliding: an anatomical illustration of the body part, organ or body system \"Gliding\" (Locomotor System). Leaping and gliding between trees. The organ painted in colour inside a bold, plain, empty outline of a typical animal that has it; the body has no detail at all. Use a flying squirrel or sugar glider outline seen from above with limbs spread; the furry patagium is a single sheet of skin stretched FROM THE WRIST TO THE ANKLE ALONG EACH SIDE OF THE BODY, joined to the flank all the way, never a separate bat wing."
   },
   {
    "id": "f_diapause",
@@ -1275,7 +1276,7 @@
    "id": "b_foraging",
    "tree": "ethology",
    "item": "foraging",
-   "prompt": "Foraging: a silhouette illustration of the animal behaviour \"Foraging\" (Foraging Behaviour). Searching the sea floor for food. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Foraging: a silhouette illustration of the animal behaviour \"Foraging\" (Foraging Behaviour). Searching the sea floor for food. The animals shown only as flat solid-colour silhouettes, caught in the act. Show one sea turtle (or a fish) clearly separate, nosing into the sand of the sea floor for a crab or clam; no two animals overlapping or joined."
   },
   {
    "id": "b_scavenging",
@@ -1461,7 +1462,7 @@
    "id": "b_selfish_herd",
    "tree": "ethology",
    "item": "selfish_herd",
-   "prompt": "Selfish Herd: a silhouette illustration of the animal behaviour \"Selfish Herd\" (Antipredator Behaviour). Pushing into the middle of the group so others are on the outside. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Selfish Herd: a silhouette illustration of the animal behaviour \"Selfish Herd\" (Antipredator Behaviour). Pushing into the middle of the group so others are on the outside. The animals shown only as flat solid-colour silhouettes, caught in the act. Show a tight herd of separate antelope or sheep, each with exactly four legs, with one animal pushing into the centre while a wolf approaches; the animals must not overlap into one shape."
   },
   {
    "id": "b_spawning_aggregations",
@@ -1485,7 +1486,7 @@
    "id": "b_mate_guarding",
    "tree": "ethology",
    "item": "mate_guarding",
-   "prompt": "Mate Guarding: a silhouette illustration of the animal behaviour \"Mate Guarding\" (Reproductive Behaviour). Staying close to a mate to keep rivals away. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Mate Guarding: a silhouette illustration of the animal behaviour \"Mate Guarding\" (Reproductive Behaviour). Staying close to a mate to keep rivals away. The animals shown only as flat solid-colour silhouettes, caught in the act. Show an antlered male deer (or a male damselfly holding the female) standing close beside a female, facing off a rival male that approaches; the guarding male is between the female and the rival."
   },
   {
    "id": "b_egg_guarding",
@@ -1497,7 +1498,7 @@
    "id": "b_sperm_competition",
    "tree": "ethology",
    "item": "sperm_competition",
-   "prompt": "Sperm Competition: a silhouette illustration of the animal behaviour \"Sperm Competition\" (Reproductive Behaviour). Rival males compete after mating, inside the female. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Sperm Competition: a silhouette illustration of the animal behaviour \"Sperm Competition\" (Reproductive Behaviour). Rival males compete after mating, inside the female. The animals shown only as flat solid-colour silhouettes, caught in the act. Show two clearly separate male damselflies or dung flies, one clasping a female in a mating pose and a rival male approaching; every insect has one head, six legs and its own outline, none overlapping."
   },
   {
    "id": "b_courtship",
@@ -1557,7 +1558,7 @@
    "id": "b_alloparenting",
    "tree": "ethology",
    "item": "alloparenting",
-   "prompt": "Alloparenting: a silhouette illustration of the animal behaviour \"Alloparenting\" (Reproductive Behaviour). Aunts, siblings and others help raise the young. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Alloparenting: a silhouette illustration of the animal behaviour \"Alloparenting\" (Reproductive Behaviour). Aunts, siblings and others help raise the young. The animals shown only as flat solid-colour silhouettes, caught in the act. Show an elephant herd where an aunt or older sister, not the mother, shelters and guides a calf next to the mother; at least three animals with the helper clearly tending the young."
   },
   {
    "id": "b_brood_parasitism",
@@ -1623,19 +1624,19 @@
    "id": "b_cooperative_breeding",
    "tree": "ethology",
    "item": "cooperative_breeding",
-   "prompt": "Cooperative Breeding: a silhouette illustration of the animal behaviour \"Cooperative Breeding\" (Social Behaviour). Helpers raise young that are not their own. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Cooperative Breeding: a silhouette illustration of the animal behaviour \"Cooperative Breeding\" (Social Behaviour). Helpers raise young that are not their own. The animals shown only as flat solid-colour silhouettes, caught in the act. Show THREE OR MORE adult birds (e.g. bee-eaters or fairy-wrens) around one nest, with extra helpers bringing food to the chicks alongside the parents."
   },
   {
    "id": "b_creches",
    "tree": "ethology",
    "item": "creches",
-   "prompt": "Crèches: a silhouette illustration of the animal behaviour \"Crèches\" (Social Behaviour). Young gathered together in nurseries. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Crèches: a silhouette illustration of the animal behaviour \"Crèches\" (Social Behaviour). Young gathered together in nurseries. The animals shown only as flat solid-colour silhouettes, caught in the act. Show a group of separate fluffy penguin chicks huddled together on ice with one or two adult penguins standing guard beside them; no bowl, chicks not merged."
   },
   {
    "id": "b_social_grooming",
    "tree": "ethology",
    "item": "social_grooming",
-   "prompt": "Social Grooming: a silhouette illustration of the animal behaviour \"Social Grooming\" (Social Behaviour). Cleaning each other to build bonds. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Social Grooming: a silhouette illustration of the animal behaviour \"Social Grooming\" (Social Behaviour). Cleaning each other to build bonds. The animals shown only as flat solid-colour silhouettes, caught in the act. Show two monkeys or chimpanzees, clearly primates with primate faces and no long cat tails, one sitting behind the other picking through its fur with its fingers."
   },
   {
    "id": "b_superorganism",
@@ -1671,7 +1672,7 @@
    "id": "b_matriarchs",
    "tree": "ethology",
    "item": "matriarchs",
-   "prompt": "Matriarchs: a silhouette illustration of the animal behaviour \"Matriarchs\" (Social Behaviour). Old females lead the group with remembered knowledge. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Matriarchs: a silhouette illustration of the animal behaviour \"Matriarchs\" (Social Behaviour). Old females lead the group with remembered knowledge. The animals shown only as flat solid-colour silhouettes, caught in the act. Show an elephant herd: a large old female elephant with trunk and tusks leading, followed by smaller females and calves walking in line behind her."
   },
   {
    "id": "b_traditions",
@@ -1761,7 +1762,7 @@
    "id": "b_siblicide",
    "tree": "ethology",
    "item": "siblicide",
-   "prompt": "Siblicide: a silhouette illustration of the animal behaviour \"Siblicide\" (Agonistic Behaviour). The strongest chick kills its nestmates (eagles, boobies). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Siblicide: a silhouette illustration of the animal behaviour \"Siblicide\" (Agonistic Behaviour). The strongest chick kills its nestmates (eagles, boobies). The animals shown only as flat solid-colour silhouettes, caught in the act. Show two downy chicks of the same species in one nest (eagle or booby), the slightly bigger chick pecking its smaller sibling; no adult bird in the picture."
   },
   {
    "id": "b_food_stealing",
@@ -1773,7 +1774,7 @@
    "id": "b_harems",
    "tree": "ethology",
    "item": "harems",
-   "prompt": "Harems: a silhouette illustration of the animal behaviour \"Harems\" (Agonistic Behaviour). One male defends a group of females. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Harems: a silhouette illustration of the animal behaviour \"Harems\" (Agonistic Behaviour). One male defends a group of females. The animals shown only as flat solid-colour silhouettes, caught in the act. Show one species only: e.g. a large male elephant seal among several females on a beach, or a male red deer with antlers standing beside a group of hornless hinds of the same species."
   },
   {
    "id": "b_infanticide",
@@ -1863,7 +1864,7 @@
    "id": "b_electric_signals",
    "tree": "ethology",
    "item": "electric_signals",
-   "prompt": "Electric Signals: a silhouette illustration of the animal behaviour \"Electric Signals\" (Communication Behaviour). Talking with electric pulses (weakly electric fish). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Electric Signals: a silhouette illustration of the animal behaviour \"Electric Signals\" (Communication Behaviour). Talking with electric pulses (weakly electric fish). The animals shown only as flat solid-colour silhouettes, caught in the act. Show two elephantnose fish (a fish with a long downcurved trunk-like chin, a forked tail fin and a small dorsal fin set far back), seen from the side, facing each other, clearly fish-shaped, with a few thin concentric pulse rings in the light grey between their heads."
   },
   {
    "id": "b_waggle_dance",
@@ -1917,13 +1918,13 @@
    "id": "b_language",
    "tree": "ethology",
    "item": "language",
-   "prompt": "Language: a silhouette illustration of the animal behaviour \"Language\" (Communication Behaviour). Open-ended symbolic speech. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Language: a silhouette illustration of the animal behaviour \"Language\" (Communication Behaviour). Open-ended symbolic speech. The animals shown only as flat solid-colour silhouettes, caught in the act. Show TWO HUMANS (early Homo, upright, bipedal) facing each other, one speaking with an open mouth and a gesturing hand while the other listens. No birds or other animals."
   },
   {
    "id": "b_taxis",
    "tree": "ethology",
    "item": "taxis",
-   "prompt": "Taxis: a silhouette illustration of the animal behaviour \"Taxis\" (Migratory Behaviour). Steering toward food and away from danger by following gradients. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Taxis: a silhouette illustration of the animal behaviour \"Taxis\" (Migratory Behaviour). Steering toward food and away from danger by following gradients. The animals shown only as flat solid-colour silhouettes, caught in the act. Show a simple early animal (a flatworm or small worm) on the sea floor steering along a fading cloud of dots toward a food source and turning away from danger; the gradient must be visible as dots getting denser toward the food. No salamanders or lizards."
   },
   {
    "id": "b_light_following",
@@ -2037,7 +2038,7 @@
    "id": "b_settling",
    "tree": "ethology",
    "item": "settling",
-   "prompt": "Settling: a silhouette illustration of the animal behaviour \"Settling\" (Nest-building Behaviour). Choosing a good spot on the sea floor to settle. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Settling: a silhouette illustration of the animal behaviour \"Settling\" (Nest-building Behaviour). Choosing a good spot on the sea floor to settle. The animals shown only as flat solid-colour silhouettes, caught in the act. Show tiny swimming larvae drifting down to the sea floor and one attaching to a rock beside already-settled sessile animals (barnacles, tube worms or sponges). No adult free-swimming fish."
   },
   {
    "id": "b_tube_building",
@@ -2127,7 +2128,7 @@
    "id": "b_termite_mounds",
    "tree": "ethology",
    "item": "termite_mounds",
-   "prompt": "Termite Mounds: a silhouette illustration of the animal behaviour \"Termite Mounds\" (Nest-building Behaviour). Climate-controlled mound cities. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Termite Mounds: a silhouette illustration of the animal behaviour \"Termite Mounds\" (Nest-building Behaviour). Climate-controlled mound cities. The animals shown only as flat solid-colour silhouettes, caught in the act. The builders are TERMITES: soft pale bodies with a broad waist joining thorax and abdomen (no narrow ant waist) and short straight beaded antennae, never elbowed ant antennae. Show a tall chimneyed mound with a few termite workers at its base."
   },
   {
    "id": "b_wax_combs",
@@ -2187,7 +2188,7 @@
    "id": "b_scratching",
    "tree": "ethology",
    "item": "scratching",
-   "prompt": "Scratching: a silhouette illustration of the animal behaviour \"Scratching\" (Maintenance Behaviour). Scratching itchy skin with a hind foot. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Scratching: a silhouette illustration of the animal behaviour \"Scratching\" (Maintenance Behaviour). Scratching itchy skin with a hind foot. The animals shown only as flat solid-colour silhouettes, caught in the act. Show a dog sitting on its haunches, seen from the side, its HEAD turned and tilted, and ONE BACK LEG (the hind leg, from the hip) lifted high and bent forward so the hind foot scratches behind its ear; both front legs stay straight down on the ground."
   },
   {
    "id": "b_skin_rubbing",
@@ -2223,7 +2224,7 @@
    "id": "b_huddling",
    "tree": "ethology",
    "item": "huddling",
-   "prompt": "Huddling: a silhouette illustration of the animal behaviour \"Huddling\" (Maintenance Behaviour). Pressing together to keep warm (penguins, mice). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Huddling: a silhouette illustration of the animal behaviour \"Huddling\" (Maintenance Behaviour). Pressing together to keep warm (penguins, mice). The animals shown only as flat solid-colour silhouettes, caught in the act. Show four or five emperor penguins pressed tightly together, EACH WITH ITS OWN HEAD AND BEAK visible on top of its own body, no headless or merged bodies."
   },
   {
    "id": "b_cleaning_stations",
@@ -2331,7 +2332,7 @@
    "id": "b_communal_roosts",
    "tree": "ethology",
    "item": "communal_roosts",
-   "prompt": "Communal Roosts: a silhouette illustration of the animal behaviour \"Communal Roosts\" (Resting Behaviour). Sleeping together in large numbers. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Communal Roosts: a silhouette illustration of the animal behaviour \"Communal Roosts\" (Resting Behaviour). Sleeping together in large numbers. The animals shown only as flat solid-colour silhouettes, caught in the act. Show MANY birds (a dozen or more, e.g. starlings or swallows) packed along several branches or wires asleep, each with its own head visible or tucked over its back, so the scene clearly reads as a large group."
   },
   {
    "id": "b_hanging_roost",
