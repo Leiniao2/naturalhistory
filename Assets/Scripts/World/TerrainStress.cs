@@ -20,10 +20,10 @@ namespace NaturalHistory.World
 
         private static readonly HashSet<TerrainKind> harsh = new() { TerrainKind.IceSheet, TerrainKind.Desert, TerrainKind.Tundra };
 
-        // (none on its own player's habitat center: any animal of theirs gets by there, ColonyGroup.CanSettleOnCenter)
+        // (none on a habitat center's tile, anyone's: every animal gets by there, wild ones too; ColonyGroup.CanSettleOnCenter)
         public static float Of(ColonyGroup group, HexCell cell) =>
             group == null ? 0f
-            : group.Owner != null && Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.IsOwnCenter(cell, group.Owner) ? 0f
+            : Territory.TerritoryManager.Instance?.CenterAt(cell) != null ? 0f
             : Adapted(group, cell) ? 0f
             : Of(group.Definition, cell, group.Layer);
 
