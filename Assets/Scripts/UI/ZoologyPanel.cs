@@ -98,6 +98,7 @@ namespace NaturalHistory.UI
             overlay.schedule.Execute(Pulse).Every(33); // the glow round Evolve buttons that can be used
             scroll = root.Q<ScrollView>("zoology-scroll");
             SetUpZoom();
+            FlowGroupsOnResize();
             speciesTabs = new SpeciesTabs(root.Q("zoology-species-tabs"), "All species");
             speciesTabs.Picked += id =>
             {

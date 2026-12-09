@@ -165,7 +165,9 @@ namespace NaturalHistory.UI
             var work = Bioworks.Instance?.At(cell);
             if (work == null || !FogOfWar.IsExplored(cell)) return "";
             var whose = work.Owner == null ? Loc.T("Wild") : work.Owner.IsHuman ? Loc.T("yours") : Loc.T(work.Owner.Name);
-            return "\n" + Loc.F("{0} ({1}): {2}", Loc.T(work.Definition.name), whose, Bioworks.Effects(work.Definition));
+            int n = Bioworks.Instance.Neighbours(work); // side by side with others of its kind (the cluster bonus)
+            var name = Loc.T(work.Definition.name) + (n > 0 && (work.Definition.clusterIncome != 0 || work.Definition.clusterDefense != 0f) ? $" ×{n + 1}" : "");
+            return "\n" + Loc.F("{0} ({1}): {2}", name, whose, Bioworks.Effects(work.Definition));
         }
 
         // The tile's niches in the layer shown and the animal group holding each (Niches), then the

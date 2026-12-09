@@ -174,7 +174,7 @@ namespace NaturalHistory.World
         static float UnderStature(PlantDefinition p) => p.size * p.form switch
         {
             "Kelp" => 5f, "Ribbon" => 4f, "Lotus" => 3f, "Whorl" => 2.6f, "Feather" => 2.2f, "Rosette" => 2.2f,
-            "Fingers" => 1.8f, "Tuft" => 1.8f, "Grape" => 1.6f, "SeaLettuce" => 1.6f, "Fan" => 1.5f, "Wineglass" => 1.4f,
+            "Fingers" => 1.8f, "Tubes" => 1.8f, "Tuft" => 1.8f, "Grape" => 1.6f, "SeaLettuce" => 1.6f, "Fan" => 1.5f, "Wineglass" => 1.4f,
             "Seagrass" => 1.8f, "Charophyte" => 1.6f, _ => 1f,
         };
 

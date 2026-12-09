@@ -287,13 +287,12 @@ namespace NaturalHistory.UI
             return "✗  " + (why == "" ? Loc.T("Not for this species") : Loc.F("Not for this species: {0}", why));
         }
 
-        // Blue cards: what is still needed to get it, in order: the items before it, its period, its task
+        // Blue cards: what is still needed to get it, in order: the items before it, its task
         private string HowToGet(TreeNodeDefinition node)
         {
             var steps = new List<string>();
             var missing = Progression.MissingPrerequisites(tree, node).ToList();
             if (missing.Count > 0) steps.Add(Loc.F("first {0}", string.Join(", ", missing)));
-            if (!Progression.AgeAllowsNode(node)) steps.Add(Loc.F("from the {0}", Loc.T(node.age)));
             var task = TreeTasks.Short(node, Progression.Species, ProgressionManager.HumanIndex);
             if (task != "") steps.Add(task);
             return steps.Count == 0 ? Loc.T("Ready to acquire") : Loc.F("To get it: {0}", string.Join("; ", steps));
@@ -368,7 +367,7 @@ namespace NaturalHistory.UI
                 .Select(id => Loc.T(GameDataLoader.GetGene(id)?.displayName ?? id))
                 .ToList();
             var blocker = Progression.UnlockBlocker(tree, selected);
-            var meta = Loc.F("{0}  ·  From the {1}", Loc.T(tree.BranchName(selected.branch)), Loc.T(selected.age));
+            var meta = Loc.T(tree.BranchName(selected.branch));
             var task = TreeTasks.Goal(selected, Progression.Species, ProgressionManager.HumanIndex);
             if (task != "" && !tree.IsUnlocked(selected.id)) meta += "  ·  " + Loc.F("Task: {0}", task);
             var bonusText = BonusText(selected);

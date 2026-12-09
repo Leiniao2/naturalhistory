@@ -3,7 +3,7 @@
     {
       "id": "tube_reef",
       "name": "Tube reef",
-      "description": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes.",
+      "description": "Tube reefs were the first reefs built by animals, in the shallow seas of the late Ediacaran, about 550 to 539 million years ago. Their builders, such as Cloudina and Namacalathus, were small filter feeders that grew calcified tubes and cups only a few millimetres wide, cemented to one another among microbial mounds. In the Nama Group of Namibia whole Cloudina reefs are preserved, and some of its tubes bear tiny drill holes, among the oldest signs of predators on Earth.",
       "groups": ["Tubular animal"],
       "terrains": ["SaltWater"],
       "defense": 0.25,
@@ -17,7 +17,7 @@
     {
       "id": "sponge_reef",
       "name": "Sponge reef",
-      "description": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals.",
+      "description": "Sponges are among the oldest animals, and their reefs are some of the earliest on Earth. In the Early Cambrian, about 525 to 510 million years ago, cup-shaped archaeocyathans, an extinct group of chambered sponges, built the first widespread animal reefs together with microbes; later, siliceous and stony sponges raised great reefs, most famously along the Jurassic seas of Europe. Sponge reefs were thought long gone until 1987, when living glass-sponge reefs, some 9,000 years old, were found off British Columbia.",
       "groups": ["Sponge", "Demosponge", "Archaeocyath"],
       "terrains": ["SaltWater"],
       "defense": 0.2,
@@ -30,7 +30,7 @@
     {
       "id": "coral_reef",
       "name": "Coral reef",
-      "description": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders.",
+      "description": "Coral reefs are built by colonies of tiny polyps that lay down limestone skeletons, generation upon generation. The first true coral reefs were raised by the rugose and tabulate corals of the Paleozoic, which vanished at the end of the Permian; today's stony corals arose in the Triassic and grow fast in warm, sunlit shallows thanks to algae in their tissues. Covering under one per cent of the sea floor, reefs shelter about a quarter of marine species; Australia's Great Barrier Reef, over 2,000 km long, is the largest structure built by life.",
       "groups": ["Coral", "Coralomorph", "Rugose coral", "Tabulate coral", "Stony coral"],
       "terrains": ["SaltWater"],
       "defense": 0.3,
@@ -46,7 +46,7 @@
     {
       "id": "crinoid_garden",
       "name": "Crinoid garden",
-      "description": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone.",
+      "description": "Crinoids, or sea lilies, are echinoderms related to starfish that raise a crown of feathery arms on a jointed stalk to catch drifting food; lace-like colonies of tiny bryozoans grew among them. From the Ordovician on they formed seabed meadows, and in the early Carboniferous, the ‘Age of Crinoids’, their broken skeletons piled into vast limestones such as the Burlington Limestone of the American Midwest. Stalked sea lilies still live in the deep sea; their disc-shaped stem pieces from British cliffs were called St Cuthbert's beads.",
       "groups": ["Crinoid", "Bryozoan"],
       "terrains": ["SaltWater"],
       "defense": 0,
@@ -59,7 +59,7 @@
     {
       "id": "foram_bank",
       "name": "Nummulite bank",
-      "description": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them.",
+      "description": "Nummulites are giant foraminifera, single-celled protists with chambered calcite shells; their coiled, coin-shaped shells, named from the Latin for little coin, reached several centimetres. Helped by algae living inside them, they thrived in warm, sunlit shallows and peaked in the Eocene, piling into thick banks of nummulitic limestone across the Tethys Ocean, from Spain to Indonesia. The pyramids of Giza are built of this stone, and the Greek geographer Strabo took its fossils for petrified lentils from the builders' meals.",
       "groups": ["Foraminifer"],
       "terrains": ["SaltWater"],
       "defense": 0.1,
@@ -73,7 +73,7 @@
     {
       "id": "brachiopod_bank",
       "name": "Brachiopod bank",
-      "description": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs.",
+      "description": "Brachiopods, or lamp shells, look like clams but are a separate group: their two shells cover the back and belly rather than the sides, and they feed with a coiled, tentacled organ called the lophophore. They appeared in the Cambrian and were the commonest shellfish of Paleozoic seabeds, carpeting them in banks, until the end-Permian extinction killed most and bivalves took their place. Odd Permian forms such as Leptodus helped build reefs, and lingulids, with shells much like their Cambrian kin, still burrow in tidal mud today.",
       "groups": ["Lingulid brachiopod", "Spiriferid brachiopod", "Productid brachiopod", "Orthide brachiopod", "Pentamerid brachiopod", "Strophomenid brachiopod"],
       "terrains": ["SaltWater"],
       "defense": 0.3,
@@ -86,7 +86,7 @@
     {
       "id": "shell_bank",
       "name": "Shell bank",
-      "description": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in.",
+      "description": "Bivalves, the two-shelled molluscs, have piled up shell beds since the Ordovician, and where they cement onto one another they build reefs. In the Late Jurassic and Cretaceous the rudists, bizarre bivalves with one shell shaped like a horn or cup and the other like a lid, became the main reef builders of the warm Tethys Sea before dying out with the dinosaurs; great Middle Eastern oilfields lie in their reefs. Today oysters raise reefs in estuaries, each filtering tens of litres of water a day, while giant clams farm algae in their tissues.",
       "groups": ["Rudist", "Giant clam", "Scallop", "Early bivalve"],
       "tags": ["Bivalve"],
       "terrains": ["SaltWater", "FreshWater"],
@@ -102,7 +102,7 @@
     {
       "id": "bioturbated_seabed",
       "name": "Bioturbated seabed",
-      "description": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water.",
+      "description": "Bioturbation is the reworking of sediment by animals that burrow, crawl and feed through it. Before the Cambrian, sea floors were sealed by firm microbial mats with only shallow trails; then, from about 539 million years ago, burrowers dug ever deeper in the so-called Cambrian substrate revolution, stirring oxygen into the mud and sweeping the mat world away. The first appearance of the burrow fossil Treptichnus pedum marks the base of the Cambrian at Fortune Head in Newfoundland, and today worms, shrimps and clams churn the seabed endlessly.",
       "tags": ["Burrower"],
       "terrains": ["SaltWater", "FreshWater"],
       "defense": 0.25,
@@ -114,7 +114,7 @@
     {
       "id": "termite_mound",
       "name": "Termite mound",
-      "description": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites.",
+      "description": "Termite mounds are nests of soil, saliva and droppings raised by termites, social insects descended from cockroach-like ancestors and known as fossils from the Early Cretaceous. In Africa and Asia the fungus-growing termites (Macrotermitinae) build towers several metres tall, whose chimneys and porous walls move air through the nest, while inside the workers grow Termitomyces fungus on chewed plant matter. In north-eastern Brazil some 200 million evenly spaced mounds, some nearly 4,000 years old, cover an area about the size of Great Britain.",
       "groups": ["Termite"],
       "terrains": ["Land"],
       "defense": 0.2,
@@ -128,7 +128,7 @@
     {
       "id": "ant_nest",
       "name": "Ant nest",
-      "description": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life.",
+      "description": "Ant nests are networks of chambers and tunnels, dug in soil, carved in wood or, by weaver ants, stitched from living leaves with silk from their larvae, housing a colony of sister workers around one or more egg-laying queens. Ants first appear in amber about 100 million years old, from the Cretaceous, but became abundant only in the Cenozoic. The leafcutter ants of the American tropics farm a fungus on cut leaves; a single Atta nest can reach several metres deep, with hundreds or thousands of chambers and millions of workers.",
       "groups": ["Ant"],
       "terrains": ["Land"],
       "defense": 0.25,
@@ -143,7 +143,7 @@
     {
       "id": "beehive",
       "name": "Beehive",
-      "description": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times.",
+      "description": "A wild honeybee nest hangs as vertical combs of six-sided wax cells, usually inside a hollow tree or rock cleft, built by workers from wax made by glands on their bellies. The cells hold the brood and stores of pollen and honey, nectar thickened by the fanning of wings, enough to carry the colony through winter. Bees evolved from wasps in the Cretaceous alongside flowering plants; one of the oldest bee-like fossils, Melittosphex, is preserved in Burmese amber about 100 million years old. Hexagons hold the most honey for the least wax.",
       "groups": ["Bee", "Early bee"],
       "terrains": ["Land"],
       "defense": 0,
@@ -158,7 +158,7 @@
     {
       "id": "spider_web",
       "name": "Spider web",
-      "description": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast.",
+      "description": "Spiders spin silk from glands in the abdomen, drawn out through spinnerets; for its weight, dragline silk is stronger than steel. Silk is older than webs: the Devonian Attercopus, some 386 million years old from Gilboa in New York, already had silk spigots but no true spinnerets, and probably used silk to line burrows or wrap eggs. Orb webs, the classic wheels with sticky spirals, are preserved in Cretaceous amber with insects still caught in them, and Darwin's bark spider of Madagascar slings bridge lines up to 25 metres across rivers.",
       "groups": ["Orb-weaver spider"],
       "species": ["attercopus_fimbriunguis"],
       "terrains": ["Land"],
@@ -174,7 +174,7 @@
     {
       "id": "glowworm_grotto",
       "name": "Glowworm grotto",
-      "description": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in.",
+      "description": "Glowworm grottoes are caves and damp, shaded gullies lit by the larvae of fungus gnats of the genus Arachnocampa, found only in New Zealand and Australia. Each larva lives in a mucus tube on the ceiling and lowers dozens of silk threads beaded with sticky droplets, while a blue-green light from its tail, made by a chemical reaction, lures midges and moths into them. The adult gnat cannot feed and lives only a few days. The Waitomo Caves of New Zealand, lit by Arachnocampa luminosa, are the most famous glowworm grotto.",
       "species": ["arachnocampa_luminosa"],
       "terrains": ["Land"],
       "defense": 0.1,
@@ -190,7 +190,7 @@
     {
       "id": "beaver_pond",
       "name": "Beaver pond",
-      "description": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it.",
+      "description": "Beaver ponds form where beavers fell trees and pile branches, stones and mud across a stream into a dam, flooding the land behind to make a safe pond around their lodge, whose entrance lies underwater. The ponds trap silt, raise the water table and create wetlands for fish, frogs, insects and birds; the longest known dam, in Canada's Wood Buffalo National Park, is about 850 m long. The bear-sized giant beaver Castoroides of Ice Age North America lived in such wetlands but probably did not fell trees.",
       "species": ["castoroides_ohioensis", "castorocauda_lutrasimilis"],
       "terrains": ["FreshWater", "Wetland", "Plain"],
       "defense": 0.15,
@@ -203,7 +203,7 @@
     {
       "id": "gator_hole",
       "name": "Gator hole",
-      "description": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it.",
+      "description": "Gator holes are pools that American alligators dig and keep open in marshes such as the Florida Everglades, clearing mud and plants with snout, feet and tail. In the dry season, as the marsh around them dries out, they hold the last water for miles, and fish, turtles, snails, wading birds and mammals crowd into them; the alligator gets easy meals, and the survivors restock the marsh when the rains return. Crocodilians have lived in wetlands since the Late Cretaceous, and some crocodiles elsewhere dig burrows to wait out droughts.",
       "groups": ["Crocodilian"],
       "terrains": ["FreshWater", "Wetland"],
       "defense": 0.2,
@@ -217,7 +217,7 @@
     {
       "id": "wallow",
       "name": "Wallow",
-      "description": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone.",
+      "description": "Wallows and dug waterholes are made by large mammals. In dry riverbeds African elephants dig with feet and trunks to reach water below the sand, opening holes where zebras, antelopes and birds then drink; hippos trample paths and channels through swamps such as the Okavango Delta, and bison roll out dust and mud wallows that hold rainwater. The steppe bison Bison priscus, the Pleistocene ancestor of today's bison, roamed the mammoth steppe from Europe to Alaska, and a mummified one, Blue Babe, was found in Alaskan permafrost.",
       "groups": ["Proboscidean", "Hippopotamid"],
       "species": ["bison_priscus"],
       "terrains": ["Land", "FreshWater", "Wetland"],
@@ -229,7 +229,7 @@
     {
       "id": "bat_roost",
       "name": "Bat roost",
-      "description": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds.",
+      "description": "Bat roosts are caves, hollow trees and crevices where bats rest by day and raise their young, often in vast colonies, hanging upside down by tendons that lock their claws effortlessly. Bats, the only truly flying mammals, appear already able to fly in the Eocene, about 52 million years ago, at Green River in Wyoming. Their droppings, guano, feed whole cave communities of beetles, mites and fungi, and were once mined as fertiliser; Bracken Cave in Texas holds some 15 to 20 million Mexican free-tailed bats, the largest bat colony on Earth.",
       "groups": ["Bat"],
       "terrains": ["Land"],
       "defense": 0.15,
@@ -242,7 +242,7 @@
     {
       "id": "burrow_warren",
       "name": "Burrow warren",
-      "description": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos.",
+      "description": "Burrows give shelter from heat, cold and predators, and many animals dig them in colonies. In the Late Permian Karoo of South Africa, Diictodon, a small tusked plant-eating dicynodont, dug corkscrew burrows, some found with their makers still curled inside; its relative Lystrosaurus burrowed too, which may have helped it survive the end-Permian extinction and spread across Pangaea in the Early Triassic. Today naked mole-rats of East Africa dig tunnel systems several kilometres long, and a single rabbit warren may house dozens of rabbits.",
       "tags": ["Burrower"],
       "species": ["lystrosaurus_murrayi"],
       "terrains": ["Land"],
@@ -255,7 +255,7 @@
     {
       "id": "nesting_ground",
       "name": "Nesting ground",
-      "description": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them.",
+      "description": "Many animals nest in colonies, where crowding brings safety in numbers and many eyes watching for predators. In the Late Cretaceous of Montana the duck-billed dinosaur Maiasaura, the good mother lizard, named by Jack Horner in 1979, nested in colonies at Egg Mountain, its bowl-shaped mud nests spaced about an adult's length apart, and its young seem to have stayed in the nest after hatching. Today lesser flamingos raise their chicks on mud-mound nests in vast colonies on soda lakes such as Lake Natron in Tanzania.",
       "species": ["maiasaura_peeblesorum"],
       "terrains": ["Land"],
       "defense": 0.1,

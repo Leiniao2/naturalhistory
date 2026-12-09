@@ -362,7 +362,7 @@ namespace NaturalHistory.World
             works.Add(work);
             if (work.Cell != null) byCell[work.Cell] = work;
             Show(work);
-            ShowNeighbours(work); // their EP and labels may change
+            ShowNeighbours(work); // their EP may change
         }
 
         // Razed by the player who took it over (TerritoryManager.Raze): gone for good
@@ -385,7 +385,7 @@ namespace NaturalHistory.World
             if (redraw) ShowNeighbours(work);
         }
 
-        // Redraws the works next to it (their count of neighbours shows on their labels)
+        // Redraws the works next to it
         private void ShowNeighbours(Biowork work)
         {
             if (grid == null || work.Cell == null) return;
@@ -612,10 +612,8 @@ namespace NaturalHistory.World
 
         private void RedrawAll() { foreach (var w in works) Show(w); }
 
-        // The work's model on its tile (BioworkMeshes), with its name in its owner's colour (grey:
-        // wild); in the sea a reef shows from above and on the seabed
+        // The work's model on its tile (BioworkMeshes); in the sea a reef shows from above and on the seabed
         private static Material material;
-        private static readonly Color WildLabel = new(0.85f, 0.85f, 0.8f);
 
         private void Show(Biowork work)
         {
@@ -644,13 +642,7 @@ namespace NaturalHistory.World
             }
             GrowPlantsRound(work, surface, under, sea ? null : surfaceMesh, underMesh, new System.Random(seed + 2));
             if (under != null) foreach (var rend in under.GetComponentsInChildren<MeshRenderer>()) grid.FitPropsToSeabed(cell, rend);
-            int n = Neighbours(work);
-            var text = Loc.T(work.Definition.name) + (n > 0 && (work.Definition.clusterIncome != 0 || work.Definition.clusterDefense != 0f) ? $" ×{n + 1}" : "");
-            var label = PlayerMarker.CreateLabel(root.transform, text, work.Owner != null ? work.Owner.Primary : WildLabel, cell.SurfaceHeight + 0.08f);
-            label.gameObject.name = "BioworkName";
-            label.transform.localPosition += new Vector3(0f, 0f, 0.42f); // the far (north) side: a center's name lies on the near one
-            label.characterSize = 0.018f;
-            label.fontStyle = FontStyle.Italic;
+            // no name on the map: what it is and does shows in the tile details (ClimateHud)
             ShowLayer(work);
         }
 

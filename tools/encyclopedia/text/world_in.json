@@ -1,0 +1,472 @@
+[
+ {
+  "id": "biowork:tube_reef",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Tube reef",
+  "builders": [
+   "Tubular animal"
+  ],
+  "description": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes."
+ },
+ {
+  "id": "biowork:sponge_reef",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Sponge reef",
+  "builders": [
+   "Sponge",
+   "Demosponge",
+   "Archaeocyath"
+  ],
+  "description": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals."
+ },
+ {
+  "id": "biowork:coral_reef",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Coral reef",
+  "builders": [
+   "Coral",
+   "Coralomorph",
+   "Rugose coral",
+   "Tabulate coral",
+   "Stony coral"
+  ],
+  "description": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders."
+ },
+ {
+  "id": "biowork:crinoid_garden",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Crinoid garden",
+  "builders": [
+   "Crinoid",
+   "Bryozoan"
+  ],
+  "description": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone."
+ },
+ {
+  "id": "biowork:foram_bank",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Nummulite bank",
+  "builders": [
+   "Foraminifer"
+  ],
+  "description": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them."
+ },
+ {
+  "id": "biowork:brachiopod_bank",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Brachiopod bank",
+  "builders": [
+   "Lingulid brachiopod",
+   "Spiriferid brachiopod",
+   "Productid brachiopod",
+   "Orthide brachiopod",
+   "Pentamerid brachiopod",
+   "Strophomenid brachiopod"
+  ],
+  "description": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs."
+ },
+ {
+  "id": "biowork:shell_bank",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Shell bank",
+  "builders": [
+   "Rudist",
+   "Giant clam",
+   "Scallop",
+   "Early bivalve",
+   "Bivalve"
+  ],
+  "description": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in."
+ },
+ {
+  "id": "biowork:bioturbated_seabed",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Bioturbated seabed",
+  "builders": [
+   "Burrower"
+  ],
+  "description": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water."
+ },
+ {
+  "id": "biowork:termite_mound",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Termite mound",
+  "builders": [
+   "Termite"
+  ],
+  "description": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites."
+ },
+ {
+  "id": "biowork:ant_nest",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Ant nest",
+  "builders": [
+   "Ant"
+  ],
+  "description": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life."
+ },
+ {
+  "id": "biowork:beehive",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Beehive",
+  "builders": [
+   "Bee",
+   "Early bee"
+  ],
+  "description": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times."
+ },
+ {
+  "id": "biowork:spider_web",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Spider web",
+  "builders": [
+   "Orb-weaver spider",
+   "attercopus_fimbriunguis"
+  ],
+  "description": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast."
+ },
+ {
+  "id": "biowork:glowworm_grotto",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Glowworm grotto",
+  "builders": [
+   "arachnocampa_luminosa"
+  ],
+  "description": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in."
+ },
+ {
+  "id": "biowork:beaver_pond",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Beaver pond",
+  "builders": [
+   "castoroides_ohioensis",
+   "castorocauda_lutrasimilis"
+  ],
+  "description": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it."
+ },
+ {
+  "id": "biowork:gator_hole",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Gator hole",
+  "builders": [
+   "Crocodilian"
+  ],
+  "description": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it."
+ },
+ {
+  "id": "biowork:wallow",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Wallow",
+  "builders": [
+   "Proboscidean",
+   "Hippopotamid",
+   "bison_priscus"
+  ],
+  "description": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone."
+ },
+ {
+  "id": "biowork:bat_roost",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Bat roost",
+  "builders": [
+   "Bat"
+  ],
+  "description": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds."
+ },
+ {
+  "id": "biowork:burrow_warren",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Burrow warren",
+  "builders": [
+   "lystrosaurus_murrayi",
+   "Burrower"
+  ],
+  "description": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos."
+ },
+ {
+  "id": "biowork:nesting_ground",
+  "kind": "biowork (a structure built by animals, e.g. a reef, nest or web)",
+  "name": "Nesting ground",
+  "builders": [
+   "Flamingo",
+   "maiasaura_peeblesorum"
+  ],
+  "description": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them."
+ },
+ {
+  "id": "TerrainKind:MicrobialMat",
+  "kind": "kind of ground (biome)",
+  "name": "Microbial mats",
+  "description": "Damp flats crusted with layers of microbes that trap sediment and build stromatolites: the oldest ecosystems on Earth, making oxygen for billions of years."
+ },
+ {
+  "id": "TerrainKind:Mossland",
+  "kind": "kind of ground (biome)",
+  "name": "Mossland",
+  "description": "Mosses, liverworts and the first small vascular plants: the green film that first covered the land and began to make soil."
+ },
+ {
+  "id": "TerrainKind:FernPrairie",
+  "kind": "kind of ground (biome)",
+  "name": "Fern prairie",
+  "description": "Open country covered in ferns and horsetails, the meadows of the world long before grasses evolved."
+ },
+ {
+  "id": "TerrainKind:Rainforest",
+  "kind": "kind of ground (biome)",
+  "name": "Rainforest",
+  "description": "Warm, wet forest with layer upon layer of life: the richest habitat on land, home to most land species."
+ },
+ {
+  "id": "TerrainKind:Desert",
+  "kind": "kind of ground (biome)",
+  "name": "Desert",
+  "description": "Dry country where little rain falls: its life saves water, shelters by day and comes out at night."
+ },
+ {
+  "id": "TerrainKind:Wetland",
+  "kind": "kind of ground (biome)",
+  "name": "Wetland",
+  "description": "Swamps and marshes between land and water, where many of the first land animals and plants took hold."
+ },
+ {
+  "id": "TerrainKind:Savanna",
+  "kind": "kind of ground (biome)",
+  "name": "Savanna",
+  "description": "Warm grassland dotted with trees, grazed by great herds and hunted by their predators."
+ },
+ {
+  "id": "TerrainKind:Steppe",
+  "kind": "kind of ground (biome)",
+  "name": "Steppe",
+  "description": "Cool, dry grassland stretching to the horizon, where speed and endurance pay."
+ },
+ {
+  "id": "TerrainKind:Tundra",
+  "kind": "kind of ground (biome)",
+  "name": "Tundra",
+  "description": "Cold treeless land frozen for much of the year, with a brief, busy summer."
+ },
+ {
+  "id": "TerrainKind:IceSheet",
+  "kind": "kind of ground (biome)",
+  "name": "Ice sheet",
+  "description": "A dome of ice kilometres thick; little lives on it, but its cold edges feed rich seas."
+ },
+ {
+  "id": "TerrainFeature:Reef",
+  "kind": "landform",
+  "name": "Reef",
+  "description": "Built by living things over countless generations: stromatolites, sponges, then corals. Reefs shelter a crowd of sea life."
+ },
+ {
+  "id": "TerrainFeature:Oasis",
+  "kind": "landform",
+  "name": "Oasis",
+  "description": "Water in the desert: a pond fed from underground, a refuge every desert animal knows."
+ },
+ {
+  "id": "TerrainFeature:Volcano",
+  "kind": "landform",
+  "name": "Volcano",
+  "description": "Molten rock breaking through the crust; its ash and lava destroy, then make some of the most fertile ground there is."
+ },
+ {
+  "id": "TerrainFeature:Geothermal",
+  "kind": "landform",
+  "name": "Geothermal field",
+  "description": "Hot springs, geysers and steaming vents where heat-loving microbes paint the ground in bright colours."
+ },
+ {
+  "id": "TerrainFeature:Mesa",
+  "kind": "landform",
+  "name": "Mesa",
+  "description": "A flat-topped table of layered rock left standing as the land around it wore away."
+ },
+ {
+  "id": "TerrainFeature:Canyon",
+  "kind": "landform",
+  "name": "Canyon",
+  "description": "A deep gorge cut by a river through layer after layer of rock, a record of millions of years."
+ },
+ {
+  "id": "TerrainFeature:WhiteCliffs",
+  "kind": "landform",
+  "name": "White cliffs",
+  "description": "Chalk cliffs made of the skeletons of countless tiny sea algae that lived in Cretaceous seas."
+ },
+ {
+  "id": "TerrainFeature:SaltLake",
+  "kind": "landform",
+  "name": "Salt lake",
+  "description": "A lake with no outlet, where the water evaporates and leaves a white crust of salt."
+ },
+ {
+  "id": "TerrainFeature:PinkSaltLake",
+  "kind": "landform",
+  "name": "Pink salt lake",
+  "description": "A salt lake coloured pink by salt-loving microbes and algae thriving where little else can."
+ },
+ {
+  "id": "TerrainFeature:Danxia",
+  "kind": "landform",
+  "name": "Danxia (rainbow hills)",
+  "description": "Hills of red sandstone striped in many colours, laid down in ancient deserts and lakes."
+ },
+ {
+  "id": "TerrainFeature:Karst",
+  "kind": "landform",
+  "name": "Karst towers",
+  "description": "Limestone towers and caves dissolved by rain over millions of years, full of hidden waters."
+ },
+ {
+  "id": "TerrainFeature:Jungle",
+  "kind": "landform",
+  "name": "Jungle",
+  "description": "A dense tropical canopy so thick that little light reaches the ground."
+ },
+ {
+  "id": "TerrainFeature:BroadleafForest",
+  "kind": "landform",
+  "name": "Broadleaf forest",
+  "description": "A forest of leafy trees that shade and feed a great web of life beneath them."
+ },
+ {
+  "id": "TerrainFeature:ConiferForest",
+  "kind": "landform",
+  "name": "Conifer forest",
+  "description": "Evergreen cone-bearing trees, the oldest kind of forest still standing today."
+ },
+ {
+  "id": "UnderFeature:Volcano",
+  "kind": "sea-floor feature",
+  "name": "Underwater volcano",
+  "description": "A seamount rising from the sea floor; its slopes gather sea life and its eruptions remake the sea bed."
+ },
+ {
+  "id": "UnderFeature:Vents",
+  "kind": "sea-floor feature",
+  "name": "Hydrothermal vents",
+  "description": "Black smokers pouring out hot, mineral-rich water: in the dark, whole communities live on chemical energy instead of sunlight, perhaps as the first life did."
+ },
+ {
+  "id": "UnderFeature:Geothermal",
+  "kind": "sea-floor feature",
+  "name": "Shallow hydrothermal field",
+  "description": "White smokers, gas seeps and sulphur on a shallow sea floor, covered in bacterial mats."
+ },
+ {
+  "id": "TerrainKind:SaltWater",
+  "kind": "kind of ground",
+  "name": "SaltWater",
+  "description": "The open sea, where life began and lived alone for most of Earth's history."
+ },
+ {
+  "id": "TerrainKind:FreshWater",
+  "kind": "kind of ground",
+  "name": "FreshWater",
+  "description": "Lakes, rivers and shallow inland waters: fresh water, the way from the sea onto the land for many animals and plants."
+ },
+ {
+  "id": "TerrainKind:Plain",
+  "kind": "kind of ground",
+  "name": "Plain",
+  "description": "Low, gently rolling land, easy to cross, where much of the life on land gathers."
+ },
+ {
+  "id": "TerrainKind:Hill",
+  "kind": "kind of ground",
+  "name": "Hill",
+  "description": "Rolling high ground, harder going than the plains below it."
+ },
+ {
+  "id": "TerrainKind:Mountain",
+  "kind": "kind of ground",
+  "name": "Mountain",
+  "description": "High, steep, cold peaks that most animals can't climb; only those adapted to the cold go up them."
+ },
+ {
+  "id": "TerrainKind:Barren",
+  "kind": "kind of ground",
+  "name": "Barren",
+  "description": "Bare rock and dust with no plants: the land as it was before life reached it."
+ },
+ {
+  "id": "TerrainKind:CoalSwamp",
+  "kind": "kind of ground",
+  "name": "CoalSwamp",
+  "description": "Hot swamp forests of giant clubmosses, horsetails and tree ferns: their buried trunks became the coal of the Carboniferous."
+ },
+ {
+  "id": "Stromatolite",
+  "kind": "sea-floor feature",
+  "name": "Stromatolite sea floor",
+  "description": "Domes and mounds built layer by layer by microbial mats, the first reefs and for most of Earth's history its most common sign of life."
+ },
+ {
+  "id": "disaster:Meteor fall",
+  "kind": "natural disaster",
+  "name": "Meteor fall",
+  "description": "A rock from space strikes the ground: the blast and the fire flatten everything around it. The biggest impacts, like the one that ended the age of dinosaurs, changed the whole planet."
+ },
+ {
+  "id": "disaster:Volcanic eruption",
+  "kind": "natural disaster",
+  "name": "Volcanic eruption",
+  "description": "A volcano blows out ash, bombs and lava. The tiles around it burn and are buried, but volcanic ash later makes some of the most fertile soil there is."
+ },
+ {
+  "id": "disaster:Tornado",
+  "kind": "natural disaster",
+  "name": "Tornado",
+  "description": "A whirling funnel of wind over open, temperate lowland. Animals in the air are thrown about the worst."
+ },
+ {
+  "id": "disaster:Sandstorm",
+  "kind": "natural disaster",
+  "name": "Sandstorm",
+  "description": "A wall of wind-blown sand sweeps across a desert, choking and scouring all in its path, hardest on fliers."
+ },
+ {
+  "id": "disaster:Blizzard",
+  "kind": "natural disaster",
+  "name": "Blizzard",
+  "description": "Freezing wind and driving snow where it is bitterly cold. It hits animals in the air hardest."
+ },
+ {
+  "id": "disaster:Flood",
+  "kind": "natural disaster",
+  "name": "Flood",
+  "description": "A great river bursts its banks and drowns the land along it, sweeping away what lives there."
+ },
+ {
+  "id": "disaster:Rockslide",
+  "kind": "natural disaster",
+  "name": "Rockslide",
+  "description": "Rock breaks away from steep slopes and crashes down onto the tiles below."
+ },
+ {
+  "id": "disaster:Earthquake",
+  "kind": "natural disaster",
+  "name": "Earthquake",
+  "description": "The crust slips along a fault and the ground shakes. It is the only disaster that reaches below the surface: burrowers and animals in caves suffer the most."
+ },
+ {
+  "id": "disaster:Tsunami",
+  "kind": "natural disaster",
+  "name": "Tsunami",
+  "description": "A wave raised by an undersea quake or landslide rolls in over a low coast. Animals in the water are hit hardest."
+ },
+ {
+  "id": "disaster:Glacier calving",
+  "kind": "natural disaster",
+  "name": "Glacier calving",
+  "description": "Great blocks of ice break off the front of a glacier into the sea, and the wave and the ice batter the coast."
+ },
+ {
+  "id": "disaster:Avalanche",
+  "kind": "natural disaster",
+  "name": "Avalanche",
+  "description": "Snow on a steep, cold mountainside gives way and pours down the slope, burying everything in its path."
+ }
+]

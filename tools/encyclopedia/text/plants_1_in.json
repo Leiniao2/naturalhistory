@@ -1,0 +1,1884 @@
+[
+ {
+  "id": "liverwort",
+  "commonName": "Thalloid liverwort",
+  "scientificName": "Marchantiophyta",
+  "group": "Liverwort",
+  "firstAge": "Ordovician",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Flat green lobes on damp ground: among the very first land plants."
+ },
+ {
+  "id": "cryptospore_moss",
+  "commonName": "Cryptospore plant",
+  "scientificName": "Cryptospore-producing embryophytes",
+  "group": "Early land plant",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Known only from their spores; tiny moss-like crusts."
+ },
+ {
+  "id": "hornwort",
+  "commonName": "Hornwort",
+  "scientificName": "Anthocerotophyta",
+  "group": "Hornwort",
+  "firstAge": "Silurian",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Flat thalli sprouting horn-shaped spore capsules."
+ },
+ {
+  "id": "cooksonia",
+  "commonName": "Cooksonia",
+  "scientificName": "Cooksonia pertoni",
+  "group": "Early vascular plant",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "The first known vascular plant: forked stems a few centimetres tall."
+ },
+ {
+  "id": "baragwanathia",
+  "commonName": "Baragwanathia",
+  "scientificName": "Baragwanathia longifolia",
+  "group": "Lycopsid",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "An early clubmoss with leafy stems."
+ },
+ {
+  "id": "early_moss",
+  "commonName": "True moss",
+  "scientificName": "Bryophyta",
+  "group": "Moss",
+  "firstAge": "Silurian",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland",
+   "Tundra",
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Cushions of moss on damp ground and rocks."
+ },
+ {
+  "id": "rhynia",
+  "commonName": "Rhynia",
+  "scientificName": "Rhynia gwynne-vaughanii",
+  "group": "Rhyniophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Leafless forked stems from the Rhynie chert hot springs."
+ },
+ {
+  "id": "aglaophyton",
+  "commonName": "Aglaophyton",
+  "scientificName": "Aglaophyton major",
+  "group": "Polysporangiophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Rhynie chert plant with water-conducting tissue but no leaves."
+ },
+ {
+  "id": "zosterophyllum",
+  "commonName": "Zosterophyllum",
+  "scientificName": "Zosterophyllum myretonianum",
+  "group": "Zosterophyll",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Clumps of stems with spore sacs along the sides."
+ },
+ {
+  "id": "psilophyton",
+  "commonName": "Psilophyton",
+  "scientificName": "Psilophyton dawsonii",
+  "group": "Trimerophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill",
+   "Barren"
+  ],
+  "description": "Branching stems up to half a metre: forerunner of ferns and seed plants."
+ },
+ {
+  "id": "asteroxylon",
+  "commonName": "Asteroxylon",
+  "scientificName": "Asteroxylon mackiei",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Leafy clubmoss of the Rhynie chert."
+ },
+ {
+  "id": "drepanophycus",
+  "commonName": "Drepanophycus",
+  "scientificName": "Drepanophycus spinaeformis",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill"
+  ],
+  "description": "Creeping clubmoss with spiny leaves."
+ },
+ {
+  "id": "leclercqia",
+  "commonName": "Leclercqia",
+  "scientificName": "Leclercqia complexa",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Herbaceous clubmoss with forked leaves."
+ },
+ {
+  "id": "pertica",
+  "commonName": "Pertica",
+  "scientificName": "Pertica quadrifaria",
+  "group": "Trimerophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill"
+  ],
+  "description": "Upright, much-branched stems nearly a metre tall."
+ },
+ {
+  "id": "rellimia",
+  "commonName": "Rellimia",
+  "scientificName": "Rellimia thomsonii",
+  "group": "Progymnosperm",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Shrubby progymnosperm."
+ },
+ {
+  "id": "elkinsia",
+  "commonName": "Elkinsia",
+  "scientificName": "Elkinsia polymorpha",
+  "group": "Seed fern",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "The oldest known seed plant."
+ },
+ {
+  "id": "archaeopteris",
+  "commonName": "Archaeopteris",
+  "scientificName": "Archaeopteris hibernica",
+  "group": "Progymnosperm",
+  "firstAge": "Devonian",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "Mossland",
+   "Wetland",
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "The first modern-looking tree, forming the first forests."
+ },
+ {
+  "id": "wattieza",
+  "commonName": "Wattieza",
+  "scientificName": "Wattieza givetiana (Eospermatopteris)",
+  "group": "Cladoxylopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "The earliest known tree: a pole with a crown of branches, Gilboa forest."
+ },
+ {
+  "id": "calamophyton",
+  "commonName": "Calamophyton",
+  "scientificName": "Calamophyton primaevum",
+  "group": "Cladoxylopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Small tree with a crown of finger-like branches."
+ },
+ {
+  "id": "protolepidodendron",
+  "commonName": "Protolepidodendron",
+  "scientificName": "Protolepidodendron scharyanum",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "A small early scale tree."
+ },
+ {
+  "id": "lepidodendron",
+  "commonName": "Scale tree",
+  "scientificName": "Lepidodendron aculeatum",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Giant club moss up to 40 m; its trunks became coal."
+ },
+ {
+  "id": "lepidophloios",
+  "commonName": "Lepidophloios",
+  "scientificName": "Lepidophloios laricinus",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp"
+  ],
+  "description": "Scale tree with a dense, drooping crown."
+ },
+ {
+  "id": "sigillaria",
+  "commonName": "Sigillaria",
+  "scientificName": "Sigillaria elegans",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Ribbed lycopsid trunk topped by tufts of grassy leaves."
+ },
+ {
+  "id": "calamites",
+  "commonName": "Calamites",
+  "scientificName": "Calamites carinatus",
+  "group": "Horsetail",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Tree-sized horsetail growing in thickets along rivers."
+ },
+ {
+  "id": "psaronius",
+  "commonName": "Psaronius",
+  "scientificName": "Psaronius (Marattiales)",
+  "group": "Tree fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie",
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Marattialean tree fern with a trunk wrapped in roots."
+ },
+ {
+  "id": "medullosa",
+  "commonName": "Medullosa",
+  "scientificName": "Medullosa noei",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Seed fern tree with huge fronds and seeds the size of eggs."
+ },
+ {
+  "id": "cordaites",
+  "commonName": "Cordaites",
+  "scientificName": "Cordaites principalis",
+  "group": "Cordaitale",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "CoalSwamp"
+  ],
+  "description": "Tall tree with strap-shaped leaves, related to conifers."
+ },
+ {
+  "id": "walchia",
+  "commonName": "Walchia",
+  "scientificName": "Walchia piniformis",
+  "group": "Conifer",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Desert"
+  ],
+  "description": "One of the first conifers, like a small Norfolk pine."
+ },
+ {
+  "id": "neuropteris",
+  "commonName": "Neuropteris",
+  "scientificName": "Neuropteris heterophylla",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "CoalSwamp",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Seed fern whose tongue-shaped leaflets are common coal-ball fossils."
+ },
+ {
+  "id": "alethopteris",
+  "commonName": "Alethopteris",
+  "scientificName": "Alethopteris serlii",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "CoalSwamp"
+  ],
+  "description": "Fern-like seed plant of the coal forests."
+ },
+ {
+  "id": "sphenophyllum",
+  "commonName": "Sphenophyllum",
+  "scientificName": "Sphenophyllum emarginatum",
+  "group": "Horsetail",
+  "firstAge": "Carboniferous",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Scrambling horsetail with wedge-shaped leaves in whorls."
+ },
+ {
+  "id": "botryopteris",
+  "commonName": "Botryopteris",
+  "scientificName": "Botryopteris forensis",
+  "group": "Fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "CoalSwamp",
+   "Rainforest"
+  ],
+  "description": "Small early fern, often growing on other plants."
+ },
+ {
+  "id": "selaginella",
+  "commonName": "Spikemoss",
+  "scientificName": "Selaginella",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie",
+   "Rainforest",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Low clubmoss lineage that survives today."
+ },
+ {
+  "id": "lycopodium",
+  "commonName": "Clubmoss",
+  "scientificName": "Lycopodium",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Tundra",
+   "Rainforest"
+  ],
+  "description": "Evergreen creeping clubmoss."
+ },
+ {
+  "id": "glossopteris",
+  "commonName": "Glossopteris",
+  "scientificName": "Glossopteris browniana",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Hill",
+   "Tundra"
+  ],
+  "description": "Tongue-leaved tree of Gondwana; its spread helped prove continental drift."
+ },
+ {
+  "id": "gangamopteris",
+  "commonName": "Gangamopteris",
+  "scientificName": "Gangamopteris cyclopteroides",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Early glossopterid of the cold southern lowlands."
+ },
+ {
+  "id": "gigantopteris",
+  "commonName": "Gigantopteris",
+  "scientificName": "Gigantopteris nicotianaefolia",
+  "group": "Gigantopterid",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Climbing seed plant with broad, net-veined leaves, in tropical Cathaysia."
+ },
+ {
+  "id": "ullmannia",
+  "commonName": "Ullmannia",
+  "scientificName": "Ullmannia bronnii",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Desert"
+  ],
+  "description": "Conifer of the dry Zechstein coasts."
+ },
+ {
+  "id": "voltzia",
+  "commonName": "Voltzia",
+  "scientificName": "Voltzia heterophylla",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Conifer of the Permian and Triassic."
+ },
+ {
+  "id": "taeniopteris",
+  "commonName": "Taeniopteris",
+  "scientificName": "Taeniopteris",
+  "group": "Cycadophyte",
+  "firstAge": "Permian",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Strap-leaved plant related to the cycads."
+ },
+ {
+  "id": "equisetites",
+  "commonName": "Giant horsetail",
+  "scientificName": "Equisetites arenaceus",
+  "group": "Horsetail",
+  "firstAge": "Permian",
+  "lastAge": "Jurassic",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Horsetails as thick as a wrist, lining Triassic rivers."
+ },
+ {
+  "id": "osmunda",
+  "commonName": "Royal fern",
+  "scientificName": "Osmunda",
+  "group": "Fern",
+  "firstAge": "Permian",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Royal ferns have barely changed in 200 million years."
+ },
+ {
+  "id": "lebachia",
+  "commonName": "Lebachia",
+  "scientificName": "Lebachia (Utrechtia)",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Early Permian walchian conifer."
+ },
+ {
+  "id": "dicroidium",
+  "commonName": "Dicroidium",
+  "scientificName": "Dicroidium odontopteroides",
+  "group": "Seed fern",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Seed fern tree that dominated southern Triassic forests."
+ },
+ {
+  "id": "araucarioxylon",
+  "commonName": "Araucarioxylon",
+  "scientificName": "Araucarioxylon arizonicum (Agathoxylon)",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "The great logs of the Petrified Forest, Arizona."
+ },
+ {
+  "id": "pleuromeia",
+  "commonName": "Pleuromeia",
+  "scientificName": "Pleuromeia sternbergii",
+  "group": "Lycopsid",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Desert",
+   "Hill",
+   "Barren"
+  ],
+  "description": "Unbranched lycopsid that spread over the world after the end-Permian extinction."
+ },
+ {
+  "id": "neocalamites",
+  "commonName": "Neocalamites",
+  "scientificName": "Neocalamites carrerei",
+  "group": "Horsetail",
+  "firstAge": "Triassic",
+  "lastAge": "Jurassic",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Triassic horsetail of river banks."
+ },
+ {
+  "id": "bjuvia",
+  "commonName": "Bjuvia",
+  "scientificName": "Bjuvia simplex",
+  "group": "Cycad",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "FernPrairie"
+  ],
+  "description": "One of the earliest true cycads."
+ },
+ {
+  "id": "baiera",
+  "commonName": "Baiera",
+  "scientificName": "Baiera furcata",
+  "group": "Ginkgophyte",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Ginkgo relative with deeply divided leaves."
+ },
+ {
+  "id": "cladophlebis",
+  "commonName": "Cladophlebis",
+  "scientificName": "Cladophlebis",
+  "group": "Fern",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Rainforest",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Common Mesozoic fern foliage."
+ },
+ {
+  "id": "schizoneura",
+  "commonName": "Schizoneura",
+  "scientificName": "Schizoneura gondwanensis",
+  "group": "Horsetail",
+  "firstAge": "Permian",
+  "lastAge": "Jurassic",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Gondwanan horsetail with split leaf sheaths."
+ },
+ {
+  "id": "lepidopteris",
+  "commonName": "Lepidopteris",
+  "scientificName": "Lepidopteris ottonis",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Jurassic",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Hill"
+  ],
+  "description": "Peltasperm seed fern."
+ },
+ {
+  "id": "yuccites",
+  "commonName": "Yuccites",
+  "scientificName": "Yuccites vogesiacus",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Hill"
+  ],
+  "description": "Strap-leaved Triassic conifer of dry ground."
+ },
+ {
+  "id": "araucaria_mirabilis",
+  "commonName": "Monkey-puzzle",
+  "scientificName": "Araucaria mirabilis",
+  "group": "Conifer",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Jurassic monkey-puzzle tree, fossilised cones from Cerro Cuadrado."
+ },
+ {
+  "id": "brachyphyllum",
+  "commonName": "Brachyphyllum",
+  "scientificName": "Brachyphyllum",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Desert"
+  ],
+  "description": "Scale-leaved conifer of dry Mesozoic coasts."
+ },
+ {
+  "id": "pagiophyllum",
+  "commonName": "Pagiophyllum",
+  "scientificName": "Pagiophyllum",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill"
+  ],
+  "description": "Conifer with stiff, awl-shaped leaves."
+ },
+ {
+  "id": "ginkgo_huttonii",
+  "commonName": "Jurassic ginkgo",
+  "scientificName": "Ginkgo huttonii",
+  "group": "Ginkgophyte",
+  "firstAge": "Jurassic",
+  "lastAge": "Jurassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Ginkgo with lobed fan leaves."
+ },
+ {
+  "id": "czekanowskia",
+  "commonName": "Czekanowskia",
+  "scientificName": "Czekanowskia",
+  "group": "Czekanowskiale",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "FernPrairie",
+   "Tundra"
+  ],
+  "description": "Deciduous ginkgo relative of cool, wet forests."
+ },
+ {
+  "id": "podozamites",
+  "commonName": "Podozamites",
+  "scientificName": "Podozamites lanceolatus",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Conifer with broad, flat leaves."
+ },
+ {
+  "id": "dicksonia",
+  "commonName": "Tree fern",
+  "scientificName": "Dicksonia",
+  "group": "Tree fern",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Soft tree ferns, alive today in Australia and New Zealand."
+ },
+ {
+  "id": "williamsonia",
+  "commonName": "Williamsonia",
+  "scientificName": "Williamsonia gigas",
+  "group": "Bennettitale",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Bennettitalean with flower-like cones."
+ },
+ {
+  "id": "cycadeoidea",
+  "commonName": "Cycadeoidea",
+  "scientificName": "Cycadeoidea",
+  "group": "Bennettitale",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Desert"
+  ],
+  "description": "Squat, barrel-trunked bennettitalean."
+ },
+ {
+  "id": "matonia",
+  "commonName": "Matonia",
+  "scientificName": "Matonia (Phlebopteris)",
+  "group": "Fern",
+  "firstAge": "Triassic",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Rainforest"
+  ],
+  "description": "Umbrella-fronded fern; a Jurassic fern-prairie dominant."
+ },
+ {
+  "id": "coniopteris",
+  "commonName": "Coniopteris",
+  "scientificName": "Coniopteris hymenophylloides",
+  "group": "Fern",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Fern of the Jurassic understory; the 'giant ferns' of dinosaur country."
+ },
+ {
+  "id": "equisetum",
+  "commonName": "Horsetail",
+  "scientificName": "Equisetum",
+  "group": "Horsetail",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie",
+   "Plain",
+   "Tundra"
+  ],
+  "description": "Living horsetails; their kind has been around since the Jurassic."
+ },
+ {
+  "id": "cycas",
+  "commonName": "Cycad",
+  "scientificName": "Cycas",
+  "group": "Cycad",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "FernPrairie",
+   "Savanna"
+  ],
+  "description": "Palm-like cycads, a group older than the dinosaurs."
+ },
+ {
+  "id": "sciadopitys",
+  "commonName": "Umbrella pine",
+  "scientificName": "Sciadopitys",
+  "group": "Conifer",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Rainforest"
+  ],
+  "description": "A living fossil, now only in Japan."
+ },
+ {
+  "id": "archaefructus",
+  "commonName": "Archaefructus",
+  "scientificName": "Archaefructus liaoningensis",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "One of the oldest flowering plants, a water plant from Liaoning."
+ },
+ {
+  "id": "montsechia",
+  "commonName": "Montsechia",
+  "scientificName": "Montsechia vidalii",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "An early aquatic flowering plant from Spain."
+ },
+ {
+  "id": "nymphaea",
+  "commonName": "Water lily",
+  "scientificName": "Nymphaea",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Water lilies are among the oldest flowering plant lineages."
+ },
+ {
+  "id": "magnolia",
+  "commonName": "Magnolia",
+  "scientificName": "Magnolia",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Plain",
+   "Hill",
+   "Rainforest"
+  ],
+  "description": "Magnolias were pollinated by beetles before bees existed."
+ },
+ {
+  "id": "platanus",
+  "commonName": "Sycamore",
+  "scientificName": "Platanus",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Plain"
+  ],
+  "description": "Plane trees along Cretaceous rivers."
+ },
+ {
+  "id": "sassafras",
+  "commonName": "Sassafras",
+  "scientificName": "Sassafras",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Plain",
+   "Hill"
+  ],
+  "description": "Laurel-family tree with mitten-shaped leaves."
+ },
+ {
+  "id": "liriodendron",
+  "commonName": "Tulip tree",
+  "scientificName": "Liriodendron",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Plain",
+   "Hill"
+  ],
+  "description": "Tall magnolia relative with tulip-like flowers."
+ },
+ {
+  "id": "sequoia",
+  "commonName": "Redwood",
+  "scientificName": "Sequoia",
+  "group": "Conifer",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland",
+   "Plain"
+  ],
+  "description": "Redwoods: the tallest trees on Earth."
+ },
+ {
+  "id": "metasequoia",
+  "commonName": "Dawn redwood",
+  "scientificName": "Metasequoia",
+  "group": "Conifer",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "FernPrairie",
+   "Plain",
+   "Tundra"
+  ],
+  "description": "Deciduous redwood; once covered the Arctic, now wild only in China."
+ },
+ {
+  "id": "frenelopsis",
+  "commonName": "Frenelopsis",
+  "scientificName": "Frenelopsis",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "Desert",
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Drought-hardy, jointed conifer of dry coasts."
+ },
+ {
+  "id": "weichselia",
+  "commonName": "Weichselia",
+  "scientificName": "Weichselia reticulata",
+  "group": "Fern",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Desert"
+  ],
+  "description": "Tough fern of Cretaceous coastal flats."
+ },
+ {
+  "id": "tempskya",
+  "commonName": "Tempskya",
+  "scientificName": "Tempskya",
+  "group": "Fern",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "False tree fern: its 'trunk' was a mass of stems and roots."
+ },
+ {
+  "id": "sabal",
+  "commonName": "Palmetto",
+  "scientificName": "Sabal",
+  "group": "Palm",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "Wetland",
+   "Plain",
+   "Savanna"
+  ],
+  "description": "Fan palms appear late in the Cretaceous."
+ },
+ {
+  "id": "nypa",
+  "commonName": "Nipa palm",
+  "scientificName": "Nypa fruticans",
+  "group": "Palm",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Mangrove palm; Eocene London was full of them."
+ },
+ {
+  "id": "early_flowers",
+  "commonName": "Early flowering herbs",
+  "scientificName": "Chloranthaceae",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Plain",
+   "Hill",
+   "Rainforest"
+  ],
+  "description": "Small herbs among the first flowering plants."
+ },
+ {
+  "id": "taxodium",
+  "commonName": "Bald cypress",
+  "scientificName": "Taxodium",
+  "group": "Conifer",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Plain",
+   "Rainforest"
+  ],
+  "description": "Swamp conifer with 'knees' poking out of the water."
+ },
+ {
+  "id": "quercus",
+  "commonName": "Oak",
+  "scientificName": "Quercus",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Savanna",
+   "Steppe"
+  ],
+  "description": "Oaks spread across the northern continents."
+ },
+ {
+  "id": "fagus",
+  "commonName": "Beech",
+  "scientificName": "Fagus",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "Smooth-barked trees of shady forests."
+ },
+ {
+  "id": "acer",
+  "commonName": "Maple",
+  "scientificName": "Acer",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Tundra"
+  ],
+  "description": "Maples, with winged seeds."
+ },
+ {
+  "id": "laurus",
+  "commonName": "Laurel",
+  "scientificName": "Laurus",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Plain",
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Evergreen laurel forests of the warm Eocene."
+ },
+ {
+  "id": "alnus",
+  "commonName": "Alder",
+  "scientificName": "Alnus",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Plain",
+   "Tundra"
+  ],
+  "description": "Alders grow with their roots in wet ground."
+ },
+ {
+  "id": "ficus",
+  "commonName": "Fig",
+  "scientificName": "Ficus",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "Savanna",
+   "Wetland"
+  ],
+  "description": "Figs and their wasps have evolved together for 60 million years."
+ },
+ {
+  "id": "rhizophora",
+  "commonName": "Red mangrove",
+  "scientificName": "Rhizophora",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Mangroves stand on stilt roots in salt water."
+ },
+ {
+  "id": "ginkgo_biloba",
+  "commonName": "Ginkgo",
+  "scientificName": "Ginkgo biloba",
+  "group": "Ginkgophyte",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Tundra"
+  ],
+  "description": "The last ginkgo: a living fossil."
+ },
+ {
+  "id": "early_grass",
+  "commonName": "Early grasses",
+  "scientificName": "Poaceae (bamboos and early grasses)",
+  "group": "Grass",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Savanna",
+   "Steppe",
+   "Tundra"
+  ],
+  "description": "Grasses existed but didn't form grasslands until the Neogene."
+ },
+ {
+  "id": "nothofagus",
+  "commonName": "Southern beech",
+  "scientificName": "Nothofagus",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Plain",
+   "Tundra",
+   "FernPrairie"
+  ],
+  "description": "Beeches of the southern continents, from Antarctica to Patagonia."
+ },
+ {
+  "id": "cinnamomum",
+  "commonName": "Camphor tree",
+  "scientificName": "Cinnamomum",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "Plain"
+  ],
+  "description": "Laurel-family tree of warm forests."
+ },
+ {
+  "id": "pinus",
+  "commonName": "Pine",
+  "scientificName": "Pinus",
+  "group": "Conifer",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Plain",
+   "Tundra",
+   "Steppe",
+   "FernPrairie"
+  ],
+  "description": "Pines: hardy conifers of poor soils and cold."
+ },
+ {
+  "id": "picea",
+  "commonName": "Spruce",
+  "scientificName": "Picea",
+  "group": "Conifer",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Tundra",
+   "Hill",
+   "Plain"
+  ],
+  "description": "The dark spruces of the boreal forest."
+ },
+ {
+  "id": "larix",
+  "commonName": "Larch",
+  "scientificName": "Larix",
+  "group": "Conifer",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Tundra",
+   "Hill"
+  ],
+  "description": "A conifer that drops its needles in winter."
+ },
+ {
+  "id": "abies",
+  "commonName": "Fir",
+  "scientificName": "Abies",
+  "group": "Conifer",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Tundra",
+   "Plain"
+  ],
+  "description": "Firs of cool mountain forests."
+ },
+ {
+  "id": "betula",
+  "commonName": "Birch",
+  "scientificName": "Betula",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Tundra",
+   "Plain",
+   "Hill"
+  ],
+  "description": "White-barked birches, first trees back after the ice."
+ },
+ {
+  "id": "eucalyptus",
+  "commonName": "Eucalyptus",
+  "scientificName": "Eucalyptus",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Plain",
+   "Hill",
+   "Steppe"
+  ],
+  "description": "Gum trees: fire-adapted Australian forests."
+ },
+ {
+  "id": "acacia",
+  "commonName": "Acacia",
+  "scientificName": "Vachellia (Acacia)",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Steppe",
+   "Desert"
+  ],
+  "description": "Flat-topped thorn trees of the savanna."
+ },
+ {
+  "id": "baobab",
+  "commonName": "Baobab",
+  "scientificName": "Adansonia digitata",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Steppe"
+  ],
+  "description": "Swollen trunks store water through the dry season."
+ },
+ {
+  "id": "ceiba",
+  "commonName": "Kapok tree",
+  "scientificName": "Ceiba pentandra",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Emergent giant towering over the rainforest canopy."
+ },
+ {
+  "id": "dipterocarp",
+  "commonName": "Dipterocarp",
+  "scientificName": "Shorea",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Tall trees of Southeast Asian rainforests."
+ },
+ {
+  "id": "bamboo",
+  "commonName": "Bamboo",
+  "scientificName": "Phyllostachys",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "Hill",
+   "Plain"
+  ],
+  "description": "Giant grasses that grow a metre a day."
+ },
+ {
+  "id": "phoenix",
+  "commonName": "Date palm",
+  "scientificName": "Phoenix dactylifera",
+  "group": "Palm",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Desert",
+   "Savanna",
+   "Wetland"
+  ],
+  "description": "Palm of desert oases."
+ },
+ {
+  "id": "cocos",
+  "commonName": "Coconut palm",
+  "scientificName": "Cocos nucifera",
+  "group": "Palm",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "Wetland",
+   "Savanna"
+  ],
+  "description": "Its floating nuts spread it to tropical shores worldwide."
+ },
+ {
+  "id": "themeda",
+  "commonName": "Red oat grass",
+  "scientificName": "Themeda triandra",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Savanna",
+   "Steppe",
+   "Plain"
+  ],
+  "description": "C4 grass of the African and Australian savannas."
+ },
+ {
+  "id": "stipa",
+  "commonName": "Feather grass",
+  "scientificName": "Stipa",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Plain",
+   "Desert"
+  ],
+  "description": "Feathery grass of the Eurasian steppe."
+ },
+ {
+  "id": "poa",
+  "commonName": "Meadow grass",
+  "scientificName": "Poa",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Tundra"
+  ],
+  "description": "Temperate meadow grasses."
+ },
+ {
+  "id": "andropogon",
+  "commonName": "Big bluestem",
+  "scientificName": "Andropogon gerardi",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Steppe",
+   "Savanna"
+  ],
+  "description": "Tall grass of the North American prairie."
+ },
+ {
+  "id": "triodia",
+  "commonName": "Spinifex",
+  "scientificName": "Triodia",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Steppe"
+  ],
+  "description": "Spiny hummock grass of Australia's deserts."
+ },
+ {
+  "id": "mammoth_steppe_grass",
+  "commonName": "Mammoth-steppe sedge",
+  "scientificName": "Carex (steppe sedges)",
+  "group": "Sedge",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Tundra"
+  ],
+  "description": "Grasses and sedges of the Ice Age mammoth steppe."
+ },
+ {
+  "id": "artemisia",
+  "commonName": "Sagebrush",
+  "scientificName": "Artemisia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Desert",
+   "Hill"
+  ],
+  "description": "Silvery, aromatic shrubs of dry plains."
+ },
+ {
+  "id": "calluna",
+  "commonName": "Heather",
+  "scientificName": "Calluna vulgaris",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Tundra",
+   "Plain"
+  ],
+  "description": "Purple-flowering heath of acid moorland."
+ },
+ {
+  "id": "larrea",
+  "commonName": "Creosote bush",
+  "scientificName": "Larrea tridentata",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Desert shrub; some clones are over 10,000 years old."
+ },
+ {
+  "id": "saguaro",
+  "commonName": "Saguaro",
+  "scientificName": "Carnegiea gigantea",
+  "group": "Cactus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Giant columnar cactus of the Sonoran Desert."
+ },
+ {
+  "id": "opuntia",
+  "commonName": "Prickly pear",
+  "scientificName": "Opuntia",
+  "group": "Cactus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Steppe",
+   "Savanna"
+  ],
+  "description": "Cactus with flat, padded stems."
+ },
+ {
+  "id": "welwitschia",
+  "commonName": "Welwitschia",
+  "scientificName": "Welwitschia mirabilis",
+  "group": "Gnetophyte",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Two strap leaves that grow for over a thousand years, Namib Desert."
+ },
+ {
+  "id": "euphorbia",
+  "commonName": "Candelabra spurge",
+  "scientificName": "Euphorbia candelabrum",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Savanna"
+  ],
+  "description": "African succulent that looks like a cactus."
+ },
+ {
+  "id": "dryas",
+  "commonName": "Mountain avens",
+  "scientificName": "Dryas octopetala",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra",
+   "Hill"
+  ],
+  "description": "Tundra flower that gave its name to the Younger Dryas cold snap."
+ },
+ {
+  "id": "salix_arctica",
+  "commonName": "Arctic willow",
+  "scientificName": "Salix arctica",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra"
+  ],
+  "description": "A willow that grows only a few centimetres tall."
+ },
+ {
+  "id": "eriophorum",
+  "commonName": "Cottongrass",
+  "scientificName": "Eriophorum",
+  "group": "Sedge",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra",
+   "Wetland"
+  ],
+  "description": "Sedge with cotton-white seed heads."
+ },
+ {
+  "id": "saxifraga",
+  "commonName": "Purple saxifrage",
+  "scientificName": "Saxifraga oppositifolia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra",
+   "Hill"
+  ],
+  "description": "One of the northernmost flowering plants."
+ },
+ {
+  "id": "sphagnum",
+  "commonName": "Peat moss",
+  "scientificName": "Sphagnum",
+  "group": "Moss",
+  "firstAge": "Permian",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Tundra"
+  ],
+  "description": "Builds peat bogs that store vast amounts of carbon."
+ },
+ {
+  "id": "phragmites",
+  "commonName": "Common reed",
+  "scientificName": "Phragmites australis",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Tall reed beds of marshes and lakes."
+ },
+ {
+  "id": "papyrus",
+  "commonName": "Papyrus",
+  "scientificName": "Cyperus papyrus",
+  "group": "Sedge",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Sedge of the Nile, made into the first paper."
+ },
+ {
+  "id": "typha",
+  "commonName": "Cattail",
+  "scientificName": "Typha",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Bulrushes with brown, sausage-shaped flower spikes."
+ }
+]

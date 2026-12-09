@@ -164,6 +164,7 @@ namespace NaturalHistory.World
         // the whole body; eels swing mostly the back half
         private const float SnakeWave = 0.85f;
         private const float EelWave   = 0.55f;
+        private const float ThrashWave = 0.75f; // nematodes (Drift with mapUndulate)
         // A resting snake's coil (fractions of its length): inner radius, ring spacing, head held up
         private static readonly Vector4 SnakeCoil = new(1f, 0.06f, 0.055f, 0.07f);
 
@@ -1061,8 +1062,10 @@ namespace NaturalHistory.World
                 {
                     case ColonyStyle.Drift:
                         pos.y        = span * R(0.35f, 0.5f);
-                        member.axis  = new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
-                        member.baseRotation = Quaternion.identity;
+                        // worms that wriggle (nematodes: mapUndulate) stay level, turning slowly as they
+                        // thrash; the rest tumble
+                        member.axis  = def.mapUndulate ? Vector3.up : new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
+                        member.baseRotation = def.mapUndulate ? Quaternion.Euler(0f, R(0f, 360f), 0f) : Quaternion.identity;
                         break;
                     case ColonyStyle.Swarm:
                         pos   *= 0.8f;
@@ -1170,10 +1173,13 @@ namespace NaturalHistory.World
                     // the straight model is bent into a travelling wave (see MapFeatureFlap.cginc)
                     var b    = mesh.bounds;
                     bool eel = style != ColonyStyle.Ground;
-                    member.undulateAmplitude = eel ? EelWave : SnakeWave;
+                    // a nematode drifting in water or soil water thrashes all the time in a deep S,
+                    // about once a second (it has no tail to swim with, only the whole body)
+                    bool thrash = style == ColonyStyle.Drift;
+                    member.undulateAmplitude = thrash ? ThrashWave : eel ? EelWave : SnakeWave;
                     member.undulateWaves     = eel ? 1f : 1.5f;
                     member.undulateInWater   = eel;
-                    member.undulateIdleBeat  = 0.4f;
+                    member.undulateIdleBeat  = thrash ? 1.1f : 0.4f;
                     member.bodyLength        = b.size.z * (span / meshSpan);
                     member.coils             = !eel;
                     member.coilShape         = SnakeCoil;

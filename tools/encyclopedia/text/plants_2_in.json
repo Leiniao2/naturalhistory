@@ -1,0 +1,1690 @@
+[
+ {
+  "id": "heliconia",
+  "commonName": "Heliconia",
+  "scientificName": "Heliconia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Lobster-claw flowers pollinated by hummingbirds."
+ },
+ {
+  "id": "rainforest_fern",
+  "commonName": "Bird's-nest fern",
+  "scientificName": "Asplenium nidus",
+  "group": "Fern",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Fern rosettes of the rainforest floor and branches."
+ },
+ {
+  "id": "wildflowers",
+  "commonName": "Meadow wildflowers",
+  "scientificName": "Asteraceae and kin",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Steppe"
+  ],
+  "description": "Daisies, clovers and their kin in the grass."
+ },
+ {
+  "id": "aloe",
+  "commonName": "Aloe",
+  "scientificName": "Aloe",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Savanna",
+   "Hill"
+  ],
+  "description": "Succulent rosettes of African dry lands."
+ },
+ {
+  "id": "protea",
+  "commonName": "King protea",
+  "scientificName": "Protea cynaroides",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Savanna",
+   "Steppe"
+  ],
+  "description": "Fire-adapted fynbos shrub; Proteaceae date back to Gondwana."
+ },
+ {
+  "id": "banksia",
+  "commonName": "Banksia",
+  "scientificName": "Banksia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Savanna",
+   "Hill",
+   "Steppe"
+  ],
+  "description": "Australian shrub with bottlebrush flower spikes."
+ },
+ {
+  "id": "ilex",
+  "commonName": "Holly",
+  "scientificName": "Ilex",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "Evergreen shrub of forest edges."
+ },
+ {
+  "id": "rhododendron",
+  "commonName": "Rhododendron",
+  "scientificName": "Rhododendron",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Plain"
+  ],
+  "description": "Flowering shrubs of mountain slopes."
+ },
+ {
+  "id": "green_algae",
+  "commonName": "Green algae",
+  "scientificName": "Chlorophyta",
+  "group": "Green alga",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Turf of green seaweed on sunlit seabed; land plants descend from green algae."
+ },
+ {
+  "id": "red_algae",
+  "commonName": "Red algae",
+  "scientificName": "Rhodophyta",
+  "group": "Red alga",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Red seaweeds, among the oldest complex algae."
+ },
+ {
+  "id": "ediacaran_matground",
+  "commonName": "Microbial matground",
+  "scientificName": "Cyanobacterial mats ('elephant skin' texture)",
+  "group": "Cyanobacteria",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed",
+   "Lakebed"
+  ],
+  "description": "Tough microbial mats that carpeted the Ediacaran seafloor, wrinkled like elephant skin; the first grazers and burrowers broke them up in the Cambrian."
+ },
+ {
+  "id": "stromatolites",
+  "commonName": "Stromatolites",
+  "scientificName": "Cyanobacterial mats",
+  "group": "Cyanobacteria",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed",
+   "Lakebed"
+  ],
+  "description": "Layered mounds built by cyanobacteria; rare today, as at Shark Bay."
+ },
+ {
+  "id": "epiphyton",
+  "commonName": "Epiphyton",
+  "scientificName": "Epiphyton",
+  "group": "Calcimicrobe",
+  "firstAge": "Cambrian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Bushy calcified microbes that built Cambrian reefs with archaeocyathids."
+ },
+ {
+  "id": "dasyclads",
+  "commonName": "Dasyclad algae",
+  "scientificName": "Dasycladales",
+  "group": "Green alga",
+  "firstAge": "Cambrian",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Little umbrella-shaped green algae of warm lagoons."
+ },
+ {
+  "id": "receptaculites",
+  "commonName": "Receptaculites",
+  "scientificName": "Receptaculites oweni",
+  "group": "Calcareous alga",
+  "firstAge": "Ordovician",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "The 'sunflower coral': a disc-shaped calcareous alga."
+ },
+ {
+  "id": "solenopora",
+  "commonName": "Solenopora",
+  "scientificName": "Solenopora",
+  "group": "Red alga",
+  "firstAge": "Ordovician",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified red alga that helped build Paleozoic reefs."
+ },
+ {
+  "id": "codiaceans",
+  "commonName": "Codiacean algae",
+  "scientificName": "Codiaceae",
+  "group": "Green alga",
+  "firstAge": "Ordovician",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified green algae whose fragments make carbonate sand."
+ },
+ {
+  "id": "phylloid_algae",
+  "commonName": "Phylloid algae",
+  "scientificName": "Anchicodium, Eugonophyllum and kin",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Potato-chip-shaped algae that formed Late Paleozoic mounds."
+ },
+ {
+  "id": "halimeda",
+  "commonName": "Halimeda",
+  "scientificName": "Halimeda",
+  "group": "Green alga",
+  "firstAge": "Triassic",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Segmented green alga; its plates pile up into sand banks."
+ },
+ {
+  "id": "caulerpa",
+  "commonName": "Caulerpa",
+  "scientificName": "Caulerpa",
+  "group": "Green alga",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "A creeping seaweed that is a single giant cell."
+ },
+ {
+  "id": "coralline_algae",
+  "commonName": "Coralline algae",
+  "scientificName": "Lithothamnion",
+  "group": "Red alga",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Pink, rock-hard crusts that cement coral reefs together."
+ },
+ {
+  "id": "thalassocharis",
+  "commonName": "Early seagrass",
+  "scientificName": "Thalassocharis",
+  "group": "Seagrass",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "One of the first flowering plants to return to the sea."
+ },
+ {
+  "id": "posidonia",
+  "commonName": "Neptune grass",
+  "scientificName": "Posidonia oceanica",
+  "group": "Seagrass",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Mediterranean seagrass; some meadows are thousands of years old."
+ },
+ {
+  "id": "zostera",
+  "commonName": "Eelgrass",
+  "scientificName": "Zostera marina",
+  "group": "Seagrass",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Seagrass meadows of cool coasts, nurseries for fish."
+ },
+ {
+  "id": "thalassia",
+  "commonName": "Turtle grass",
+  "scientificName": "Thalassia testudinum",
+  "group": "Seagrass",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Tropical seagrass grazed by turtles and manatees."
+ },
+ {
+  "id": "halophila",
+  "commonName": "Paddle weed",
+  "scientificName": "Halophila ovalis",
+  "group": "Seagrass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Small seagrass, food of dugongs."
+ },
+ {
+  "id": "sargassum",
+  "commonName": "Sargassum",
+  "scientificName": "Sargassum",
+  "group": "Brown alga",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Brown seaweed with air bladders; rafts of it float in the Sargasso Sea."
+ },
+ {
+  "id": "giant_kelp",
+  "commonName": "Giant kelp",
+  "scientificName": "Macrocystis pyrifera",
+  "group": "Brown alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Kelp forests up to 50 m tall along cool coasts."
+ },
+ {
+  "id": "laminaria",
+  "commonName": "Oarweed",
+  "scientificName": "Laminaria digitata",
+  "group": "Brown alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Kelp with broad, strap-like blades."
+ },
+ {
+  "id": "bladderwrack",
+  "commonName": "Bladderwrack",
+  "scientificName": "Fucus vesiculosus",
+  "group": "Brown alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Rockweed of the tidal shore, buoyed by air bladders."
+ },
+ {
+  "id": "freshwater_green_algae",
+  "commonName": "Freshwater green algae",
+  "scientificName": "Chlorophyta",
+  "group": "Green alga",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Films and tufts of simple green algae in lakes and ponds, long before any plant reached land."
+ },
+ {
+  "id": "spirogyra",
+  "commonName": "Filamentous algae",
+  "scientificName": "Spirogyra",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Slimy green threads in still fresh water; zygnematophyte algae like it leave no sure fossils before the late Palaeozoic."
+ },
+ {
+  "id": "chara",
+  "commonName": "Stonewort",
+  "scientificName": "Chara",
+  "group": "Charophyte",
+  "firstAge": "Silurian",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Whorled charophytes, the closest algal relatives of land plants."
+ },
+ {
+  "id": "palaeonitella",
+  "commonName": "Palaeonitella",
+  "scientificName": "Palaeonitella cranii",
+  "group": "Charophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "A stonewort from the Rhynie chert hot springs."
+ },
+ {
+  "id": "nitella",
+  "commonName": "Nitella",
+  "scientificName": "Nitella",
+  "group": "Charophyte",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Delicate, translucent stonewort."
+ },
+ {
+  "id": "isoetes",
+  "commonName": "Quillwort",
+  "scientificName": "Isoetes",
+  "group": "Lycopsid",
+  "firstAge": "Triassic",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Underwater clubmoss, the last relative of the giant scale trees."
+ },
+ {
+  "id": "potamogeton",
+  "commonName": "Pondweed",
+  "scientificName": "Potamogeton",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Rooted water plant with floating leaves."
+ },
+ {
+  "id": "vallisneria",
+  "commonName": "Tape grass",
+  "scientificName": "Vallisneria",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Ribbon-leaved underwater meadows of rivers and lakes."
+ },
+ {
+  "id": "elodea",
+  "commonName": "Waterweed",
+  "scientificName": "Elodea",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Bushy waterweed of ponds."
+ },
+ {
+  "id": "tortotubus",
+  "commonName": "Tortotubus",
+  "scientificName": "Tortotubus protuberans",
+  "group": "Fungus",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "The oldest known fungal threads, spreading through Ordovician soils."
+ },
+ {
+  "id": "glomus",
+  "commonName": "Arbuscular mycorrhiza",
+  "scientificName": "Glomeromycota",
+  "group": "Fungus",
+  "firstAge": "Ordovician",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Root partners of nearly all land plants, trading minerals for sugar."
+ },
+ {
+  "id": "prototaxites",
+  "commonName": "Prototaxites",
+  "scientificName": "Prototaxites loganii",
+  "group": "Fungus",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Giant fungal trunks up to 8 m tall, the largest living things on land."
+ },
+ {
+  "id": "palaeomyces",
+  "commonName": "Palaeomyces",
+  "scientificName": "Palaeomyces",
+  "group": "Fungus",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Fungi preserved inside the Rhynie chert plants."
+ },
+ {
+  "id": "winfrenatia",
+  "commonName": "Winfrenatia",
+  "scientificName": "Winfrenatia reticulata",
+  "group": "Lichen",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "The earliest known lichen: a fungus farming algae."
+ },
+ {
+  "id": "paleopyrenomycites",
+  "commonName": "Paleopyrenomycites",
+  "scientificName": "Paleopyrenomycites devonicus",
+  "group": "Fungus",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "An early sac fungus with flask-shaped fruiting bodies."
+ },
+ {
+  "id": "palaeancistrus",
+  "commonName": "Palaeancistrus",
+  "scientificName": "Palaeancistrus martinii",
+  "group": "Fungus",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Coal-forest fungus with clamp connections, an early mushroom relative."
+ },
+ {
+  "id": "palaeosclerotium",
+  "commonName": "Palaeosclerotium",
+  "scientificName": "Palaeosclerotium pusillum",
+  "group": "Fungus",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Small round fruiting bodies from the coal swamps."
+ },
+ {
+  "id": "reduviasporonites",
+  "commonName": "Reduviasporonites",
+  "scientificName": "Reduviasporonites",
+  "group": "Fungus",
+  "firstAge": "Permian",
+  "lastAge": "Triassic",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "The fungal spike of the great Permian extinction, rotting dead forests."
+ },
+ {
+  "id": "triassic_wood_rot",
+  "commonName": "Triassic wood-rot fungi",
+  "scientificName": "Agaricomycetes (wood rot)",
+  "group": "Fungus",
+  "firstAge": "Triassic",
+  "lastAge": "Jurassic",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "White-rot fungi breaking down fallen conifer logs."
+ },
+ {
+  "id": "phellinites",
+  "commonName": "Phellinites",
+  "scientificName": "Phellinites digiustoi",
+  "group": "Fungus",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "An early bracket fungus on Jurassic araucarias."
+ },
+ {
+  "id": "jurassic_cave_mould",
+  "commonName": "Cave mould",
+  "scientificName": "Ascomycota (cave moulds)",
+  "group": "Fungus",
+  "firstAge": "Jurassic",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "White moulds living on guano and debris in dark caves."
+ },
+ {
+  "id": "gondwanagaricites",
+  "commonName": "Gondwanagaricites",
+  "scientificName": "Gondwanagaricites magnificus",
+  "group": "Fungus",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "The oldest gilled mushroom known, from Brazil."
+ },
+ {
+  "id": "palaeoagaricites",
+  "commonName": "Palaeoagaricites",
+  "scientificName": "Palaeoagaricites antiquus",
+  "group": "Fungus",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A tiny mushroom preserved in Burmese amber."
+ },
+ {
+  "id": "archaeomarasmius",
+  "commonName": "Archaeomarasmius",
+  "scientificName": "Archaeomarasmius leggetti",
+  "group": "Fungus",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Delicate amber-preserved mushroom."
+ },
+ {
+  "id": "quatsinoporites",
+  "commonName": "Quatsinoporites",
+  "scientificName": "Quatsinoporites cranhamii",
+  "group": "Fungus",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A Cretaceous polypore bracket."
+ },
+ {
+  "id": "palaeoanellus",
+  "commonName": "Palaeoanellus",
+  "scientificName": "Palaeoanellus dimorphus",
+  "group": "Fungus",
+  "firstAge": "Cretaceous",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A predatory fungus with sticky rings for catching worms."
+ },
+ {
+  "id": "physarum",
+  "commonName": "Many-headed slime",
+  "scientificName": "Physarum polycephalum",
+  "group": "Slime mould",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "A single giant cell that solves mazes as it feeds."
+ },
+ {
+  "id": "ganoderma",
+  "commonName": "Reishi",
+  "scientificName": "Ganoderma lucidum",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Glossy red-brown lacquered bracket."
+ },
+ {
+  "id": "ophiocordyceps",
+  "commonName": "Zombie-ant fungus",
+  "scientificName": "Ophiocordyceps unilateralis",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Takes over ants and sprouts from their bodies."
+ },
+ {
+  "id": "cantharellus",
+  "commonName": "Chanterelle",
+  "scientificName": "Cantharellus cibarius",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Golden, funnel-shaped and smelling of apricots."
+ },
+ {
+  "id": "armillaria",
+  "commonName": "Honey fungus",
+  "scientificName": "Armillaria ostoyae",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "One of these is the largest organism on Earth."
+ },
+ {
+  "id": "tuber_melanosporum",
+  "commonName": "Black truffle",
+  "scientificName": "Tuber melanosporum",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Underground fruit body found by smell."
+ },
+ {
+  "id": "morchella",
+  "commonName": "Morel",
+  "scientificName": "Morchella esculenta",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Honeycombed cap on a hollow stem."
+ },
+ {
+  "id": "aleuria",
+  "commonName": "Orange peel fungus",
+  "scientificName": "Aleuria aurantia",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Bright orange cups on bare soil."
+ },
+ {
+  "id": "sarcoscypha",
+  "commonName": "Scarlet elf cup",
+  "scientificName": "Sarcoscypha coccinea",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Scarlet cups on mossy sticks in winter."
+ },
+ {
+  "id": "chlorociboria",
+  "commonName": "Green elfcup",
+  "scientificName": "Chlorociboria aeruginascens",
+  "group": "Fungus",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Stains the wood it lives in blue-green."
+ },
+ {
+  "id": "xanthoria",
+  "commonName": "Sunburst lichen",
+  "scientificName": "Xanthoria parietina",
+  "group": "Lichen",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Orange rosettes on rocks and bark."
+ },
+ {
+  "id": "amanita_muscaria",
+  "commonName": "Fly agaric",
+  "scientificName": "Amanita muscaria",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "The red, white-spotted toadstool of fairy tales."
+ },
+ {
+  "id": "boletus_edulis",
+  "commonName": "Porcini",
+  "scientificName": "Boletus edulis",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Fat brown cap over a sponge of pores."
+ },
+ {
+  "id": "coprinus_comatus",
+  "commonName": "Shaggy ink cap",
+  "scientificName": "Coprinus comatus",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Dissolves into black ink as it ripens."
+ },
+ {
+  "id": "lycoperdon",
+  "commonName": "Common puffball",
+  "scientificName": "Lycoperdon perlatum",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Puffs clouds of spores when raindrops hit it."
+ },
+ {
+  "id": "calvatia",
+  "commonName": "Giant puffball",
+  "scientificName": "Calvatia gigantea",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Can grow as big as a football."
+ },
+ {
+  "id": "geastrum",
+  "commonName": "Earthstar",
+  "scientificName": "Geastrum triplex",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A spore ball sitting on a star of split skin."
+ },
+ {
+  "id": "clathrus_ruber",
+  "commonName": "Red cage fungus",
+  "scientificName": "Clathrus ruber",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A hollow scarlet lattice that smells of rotting meat."
+ },
+ {
+  "id": "ramaria",
+  "commonName": "Golden coral fungus",
+  "scientificName": "Ramaria aurea",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Branches like a yellow sea coral."
+ },
+ {
+  "id": "clavaria_zollingeri",
+  "commonName": "Violet coral",
+  "scientificName": "Clavaria zollingeri",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Purple coral-like tufts in grassland."
+ },
+ {
+  "id": "hericium",
+  "commonName": "Lion's mane",
+  "scientificName": "Hericium erinaceus",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Cascades of white icicle spines."
+ },
+ {
+  "id": "laetiporus",
+  "commonName": "Chicken of the woods",
+  "scientificName": "Laetiporus sulphureus",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Sulphur-yellow shelves on old trees."
+ },
+ {
+  "id": "trametes",
+  "commonName": "Turkey tail",
+  "scientificName": "Trametes versicolor",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Banded fans like a turkey's tail."
+ },
+ {
+  "id": "fomes",
+  "commonName": "Tinder fungus",
+  "scientificName": "Fomes fomentarius",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Hoof-shaped brackets used to carry fire."
+ },
+ {
+  "id": "pleurotus",
+  "commonName": "Oyster mushroom",
+  "scientificName": "Pleurotus ostreatus",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Grey shelves that also catch tiny worms."
+ },
+ {
+  "id": "tuber_magnatum",
+  "commonName": "White truffle",
+  "scientificName": "Tuber magnatum",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "The most prized fungus in the world."
+ },
+ {
+  "id": "entoloma_hochstetteri",
+  "commonName": "Sky-blue mushroom",
+  "scientificName": "Entoloma hochstetteri",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A small mushroom of startling blue."
+ },
+ {
+  "id": "hygrocybe",
+  "commonName": "Scarlet waxcap",
+  "scientificName": "Hygrocybe coccinea",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Waxy scarlet caps of old meadows."
+ },
+ {
+  "id": "laccaria_amethystina",
+  "commonName": "Amethyst deceiver",
+  "scientificName": "Laccaria amethystina",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Violet all over when fresh."
+ },
+ {
+  "id": "macrolepiota",
+  "commonName": "Parasol mushroom",
+  "scientificName": "Macrolepiota procera",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A tall stem under a wide scaly parasol."
+ },
+ {
+  "id": "leucocoprinus",
+  "commonName": "Flowerpot parasol",
+  "scientificName": "Leucocoprinus birnbaumii",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Lemon-yellow mushrooms of warm soils."
+ },
+ {
+  "id": "panellus",
+  "commonName": "Bitter oyster",
+  "scientificName": "Panellus stipticus",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "Glows green in the dark."
+ },
+ {
+  "id": "mycena_chlorophos",
+  "commonName": "Glowing bonnet",
+  "scientificName": "Mycena chlorophos",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "Tiny bioluminescent caps lighting up cave floors."
+ },
+ {
+  "id": "omphalotus",
+  "commonName": "Jack-o'-lantern",
+  "scientificName": "Omphalotus olearius",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Orange and faintly glowing gills."
+ },
+ {
+  "id": "neonothopanus",
+  "commonName": "Coconut flower",
+  "scientificName": "Neonothopanus gardneri",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "One of the brightest glowing fungi."
+ },
+ {
+  "id": "aseroe",
+  "commonName": "Starfish fungus",
+  "scientificName": "Aseroe rubra",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Scarlet arms around a slimy, smelly heart."
+ },
+ {
+  "id": "phallus_indusiatus",
+  "commonName": "Veiled lady",
+  "scientificName": "Phallus indusiatus",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "A white lace skirt hanging from its cap."
+ },
+ {
+  "id": "fuligo",
+  "commonName": "Dog-vomit slime",
+  "scientificName": "Fuligo septica",
+  "group": "Slime mould",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Yellow slime that creeps across mulch."
+ },
+ {
+  "id": "stemonitis",
+  "commonName": "Chocolate tube slime",
+  "scientificName": "Stemonitis",
+  "group": "Slime mould",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Forests of tiny brown spore stalks."
+ },
+ {
+  "id": "cladonia",
+  "commonName": "Reindeer lichen",
+  "scientificName": "Cladonia rangiferina",
+  "group": "Lichen",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Spongy grey-white cushions grazed by reindeer."
+ },
+ {
+  "id": "penicillium",
+  "commonName": "Penicillium mould",
+  "scientificName": "Penicillium",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "Blue-green mould that gave us penicillin."
+ },
+ {
+  "id": "cave_glowworm_fungus",
+  "commonName": "Cave crust fungus",
+  "scientificName": "Hyphomycetes (cave crusts)",
+  "group": "Fungus",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "Pale crusts coating damp cave walls."
+ },
+ {
+  "id": "thrombolites",
+  "commonName": "Thrombolites",
+  "scientificName": "Thrombolites (clotted microbialites)",
+  "group": "Cyanobacteria",
+  "firstAge": "Cambrian",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Clotted microbial mounds that replaced stromatolites."
+ },
+ {
+  "id": "girvanella",
+  "commonName": "Girvanella",
+  "scientificName": "Girvanella",
+  "group": "Cyanobacteria",
+  "firstAge": "Cambrian",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified cyanobacterial tubes building early reefs."
+ },
+ {
+  "id": "renalcis",
+  "commonName": "Renalcis",
+  "scientificName": "Renalcis",
+  "group": "Cyanobacteria",
+  "firstAge": "Cambrian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Kidney-shaped calcimicrobes of Cambrian reefs."
+ },
+ {
+  "id": "margaretia",
+  "commonName": "Margaretia",
+  "scientificName": "Margaretia dorus",
+  "group": "Green alga",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Burgess Shale green alga with feathery branches."
+ },
+ {
+  "id": "dalyia",
+  "commonName": "Dalyia",
+  "scientificName": "Dalyia racemata",
+  "group": "Green alga",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Bushy Burgess Shale seaweed."
+ },
+ {
+  "id": "waputikia",
+  "commonName": "Waputikia",
+  "scientificName": "Waputikia ramosa",
+  "group": "Red alga",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "An early branching red alga."
+ },
+ {
+  "id": "cambrian_lake_mats",
+  "commonName": "Freshwater microbial mats",
+  "scientificName": "Cyanobacterial mats",
+  "group": "Cyanobacteria",
+  "firstAge": "Cambrian",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Slimy green mats carpeting lake beds."
+ },
+ {
+  "id": "mastopora",
+  "commonName": "Mastopora",
+  "scientificName": "Mastopora",
+  "group": "Green alga",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "A dasyclad alga shaped like a knobbly ball."
+ },
+ {
+  "id": "vermiporella",
+  "commonName": "Vermiporella",
+  "scientificName": "Vermiporella",
+  "group": "Green alga",
+  "firstAge": "Ordovician",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified green alga in tangled chains."
+ },
+ {
+  "id": "parka",
+  "commonName": "Parka",
+  "scientificName": "Parka decipiens",
+  "group": "Green alga",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Disc-shaped green alga of shallow fresh water."
+ },
+ {
+  "id": "medusaegraptus",
+  "commonName": "Medusaegraptus",
+  "scientificName": "Medusaegraptus",
+  "group": "Brown alga",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Ribbon-like Silurian seaweed."
+ },
+ {
+  "id": "protosalvinia",
+  "commonName": "Protosalvinia",
+  "scientificName": "Protosalvinia",
+  "group": "Brown alga",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Thick Devonian seaweed with spores like land plants."
+ },
+ {
+  "id": "nematothallus",
+  "commonName": "Nematothallus",
+  "scientificName": "Nematothallus",
+  "group": "Cyanobacteria",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Mysterious crusts of tubes on wet ground and pools."
+ },
+ {
+  "id": "archaeolithophyllum",
+  "commonName": "Archaeolithophyllum",
+  "scientificName": "Archaeolithophyllum",
+  "group": "Red alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Leafy red alga that built Carboniferous mounds."
+ },
+ {
+  "id": "ivanovia",
+  "commonName": "Ivanovia",
+  "scientificName": "Ivanovia",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Phylloid green alga with potato-crisp blades."
+ },
+ {
+  "id": "eugonophyllum",
+  "commonName": "Eugonophyllum",
+  "scientificName": "Eugonophyllum",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Leaf-like alga of Late Paleozoic shelves."
+ },
+ {
+  "id": "mizzia",
+  "commonName": "Mizzia",
+  "scientificName": "Mizzia",
+  "group": "Green alga",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Bead-chained dasyclad of Permian reefs."
+ },
+ {
+  "id": "gymnocodium",
+  "commonName": "Gymnocodium",
+  "scientificName": "Gymnocodium",
+  "group": "Red alga",
+  "firstAge": "Permian",
+  "lastAge": "Triassic",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified red alga in segmented chains."
+ },
+ {
+  "id": "diplopora",
+  "commonName": "Diplopora",
+  "scientificName": "Diplopora annulata",
+  "group": "Green alga",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Dasyclad that built Triassic carbonate platforms."
+ },
+ {
+  "id": "clypeina",
+  "commonName": "Clypeina",
+  "scientificName": "Clypeina jurassica",
+  "group": "Green alga",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Whorled dasyclad of Jurassic lagoons."
+ },
+ {
+  "id": "cayeuxia",
+  "commonName": "Cayeuxia",
+  "scientificName": "Cayeuxia",
+  "group": "Cyanobacteria",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Fan-shaped calcified bushes."
+ },
+ {
+  "id": "clavator",
+  "commonName": "Clavator",
+  "scientificName": "Clavatoraceae",
+  "group": "Green alga",
+  "firstAge": "Jurassic",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Extinct stoneworts with spiny fruiting cases."
+ },
+ {
+  "id": "ceratophyllum",
+  "commonName": "Hornwort",
+  "scientificName": "Ceratophyllum demersum",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Rootless whorls of fine leaves, an ancient flowering plant."
+ },
+ {
+  "id": "nelumbo",
+  "commonName": "Sacred lotus",
+  "scientificName": "Nelumbo nucifera",
+  "group": "Flowering plant",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Round leaves on long stalks rising from the mud."
+ },
+ {
+  "id": "acetabularia",
+  "commonName": "Mermaid's wineglass",
+  "scientificName": "Acetabularia",
+  "group": "Green alga",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "A single giant cell shaped like a tiny umbrella."
+ },
+ {
+  "id": "ulva",
+  "commonName": "Sea lettuce",
+  "scientificName": "Ulva lactuca",
+  "group": "Green alga",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Bright green sheets on rocky shores."
+ },
+ {
+  "id": "padina",
+  "commonName": "Peacock's tail",
+  "scientificName": "Padina pavonica",
+  "group": "Brown alga",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Banded fans dusted with lime."
+ },
+ {
+  "id": "valonia",
+  "commonName": "Bubble alga",
+  "scientificName": "Valonia ventricosa",
+  "group": "Green alga",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Glossy green spheres, among the largest single cells."
+ },
+ {
+  "id": "caulerpa_racemosa",
+  "commonName": "Sea grapes",
+  "scientificName": "Caulerpa racemosa",
+  "group": "Green alga",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Runners hung with little green beads."
+ },
+ {
+  "id": "bryopsis",
+  "commonName": "Feather alga",
+  "scientificName": "Bryopsis plumosa",
+  "group": "Green alga",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Soft green plumes."
+ }
+]

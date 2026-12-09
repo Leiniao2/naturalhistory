@@ -563,7 +563,7 @@ namespace NaturalHistory.Progression
             foreach (var node in tree.Nodes)
             {
                 if (!Known(node.task?.kind) || owned.Contains(node.id)) continue; // the free roots have none
-                if (!EvolutionData.CanAcquire(def, node, isFunction) || !ProgressionManager.AgeAllows(node)) continue;
+                if (!EvolutionData.CanAcquire(def, node, isFunction)) continue;
                 if (node.prerequisites.Any(id => !owned.Contains(id) && EvolutionData.Blocks(def, tree.Get(id), isFunction))) continue;
                 if (!Done(node, def, player)) continue;
                 owned.Add(node.id);

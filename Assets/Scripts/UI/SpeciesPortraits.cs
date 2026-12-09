@@ -13,7 +13,7 @@ namespace NaturalHistory.UI
     public static class SpeciesPortraits
     {
         private const int Size  = 256;
-        private const int Layer = 31; // only the portrait camera draws this layer, far below the map
+        internal const int Layer = 31; // only the portrait camera draws this layer, far below the map (EncyclopediaPictures too)
 
         private static readonly Dictionary<string, RenderTexture> cache = new();
         private static readonly Dictionary<string, Texture2D> paintings = new();
@@ -74,7 +74,7 @@ namespace NaturalHistory.UI
             return texture;
         }
 
-        private static Camera PortraitCamera()
+        internal static Camera PortraitCamera()
         {
             if (camera != null) return camera;
             var go = new GameObject("PortraitCamera") { hideFlags = HideFlags.HideAndDontSave };

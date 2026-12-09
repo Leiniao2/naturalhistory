@@ -228,7 +228,7 @@ namespace NaturalHistory.World
 
         // Medium and large algae: not crusts, mats, stromatolites or calcified microbes
         private static readonly HashSet<string> SeaweedForms = new(StringComparer.OrdinalIgnoreCase)
-            { "Algae", "Kelp", "SeaLettuce", "Ribbon", "Fan", "Feather", "Grape", "Bubble", "Fingers", "Tuft", "Whorl", "Rosette", "Wineglass", "Cushion" };
+            { "Algae", "Kelp", "SeaLettuce", "Ribbon", "Fan", "Feather", "Grape", "Bubble", "Fingers", "Tubes", "Tuft", "Whorl", "Rosette", "Wineglass", "Cushion" };
         public static bool IsSeaweed(PlantDefinition p) =>
             p != null && p.group != null && p.group.IndexOf("alga", StringComparison.OrdinalIgnoreCase) >= 0 && SeaweedForms.Contains(p.form ?? "");
 

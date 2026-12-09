@@ -227,13 +227,12 @@ namespace NaturalHistory.Evolution
             var progression = ProgressionManager.Instance;
             if (def == null || progression == null) return t; // trees not loaded yet: try again later
             innateGiven.Add(t);
-            var age = Enum.TryParse(def.firstAge, out GeologicalAge a) ? a : GeologicalAge.Quaternary;
             var (functions, behaviors) = EvolutionData.Innate(def);
             foreach (var ability in Abilities.Of(def))
             {
-                var unlock = ability.unlockFunctions.FirstOrDefault(id => Have(progression.Morphology, def, age, id, true, null));
+                var unlock = ability.unlockFunctions.FirstOrDefault(id => Have(progression.Morphology, def, id, true, null));
                 if (unlock != null) functions.Add(unlock);
-                else if (ability.unlockBehaviors.FirstOrDefault(id => Have(progression.Ethology, def, age, id, false, null)) is string b) behaviors.Add(b);
+                else if (ability.unlockBehaviors.FirstOrDefault(id => Have(progression.Ethology, def, id, false, null)) is string b) behaviors.Add(b);
             }
             switch (def.diet)
             {
@@ -244,24 +243,24 @@ namespace NaturalHistory.Evolution
                 case "Detritivore":   behaviors.Add("scavenging"); break;
                 case "Filter feeder": functions.Add("filter_apparatus"); break;
             }
-            foreach (var id in functions) Have(progression.Morphology, def, age, id, true, t.functions);
-            foreach (var id in behaviors) Have(progression.Ethology, def, age, id, false, t.behaviors);
+            foreach (var id in functions) Have(progression.Morphology, def, id, true, t.functions);
+            foreach (var id in behaviors) Have(progression.Ethology, def, id, false, t.behaviors);
             return t;
         }
 
-        // Whether the species can have item `id` by `age` with its prerequisites; adds them all to
+        // Whether the species can have item `id` with its prerequisites (items belong to no period:
+        // what decides is the species, EvolutionData.CanAcquire); adds them all to
         // `into` (null: only checks). A prerequisite its body plan can never have doesn't hold it
         // back (EvolutionData.Blocks).
-        private static bool Have(ProgressionTree tree, SpeciesDefinition def, GeologicalAge age, string id, bool isFunction, HashSet<string> into, int depth = 0)
+        private static bool Have(ProgressionTree tree, SpeciesDefinition def, string id, bool isFunction, HashSet<string> into, int depth = 0)
         {
             var node = tree.Get(id);
             if (node == null || depth > 30 || !EvolutionData.CanAcquire(def, node, isFunction)) return false;
-            if (Enum.TryParse(node.age, out GeologicalAge from) && from > age) return false;
             if (into != null && into.Contains(id)) return true;
             foreach (var pre in node.prerequisites)
             {
                 var p = tree.Get(pre);
-                if (p != null && EvolutionData.Blocks(def, p, isFunction) && !Have(tree, def, age, pre, isFunction, into, depth + 1)) return false;
+                if (p != null && EvolutionData.Blocks(def, p, isFunction) && !Have(tree, def, pre, isFunction, into, depth + 1)) return false;
             }
             into?.Add(id);
             return true;

@@ -1,0 +1,1726 @@
+[
+ {
+  "id": "pinus_pinea",
+  "commonName": "Stone pine",
+  "scientificName": "Pinus pinea",
+  "group": "Conifer",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Steppe",
+   "Plain"
+  ],
+  "description": "Umbrella-shaped pine with edible pine nuts."
+ },
+ {
+  "id": "sclerocarya",
+  "commonName": "Marula",
+  "scientificName": "Sclerocarya birrea",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna"
+  ],
+  "description": "Savanna tree whose yellow fruit elephants seek out."
+ },
+ {
+  "id": "brachystegia",
+  "commonName": "Miombo",
+  "scientificName": "Brachystegia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Hill"
+  ],
+  "description": "Woodland tree of central Africa; new leaves flush red and copper."
+ },
+ {
+  "id": "kigelia",
+  "commonName": "Sausage tree",
+  "scientificName": "Kigelia africana",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Wetland"
+  ],
+  "description": "Dark red flowers and huge sausage-shaped fruit hanging on ropes."
+ },
+ {
+  "id": "tamarindus",
+  "commonName": "Tamarind",
+  "scientificName": "Tamarindus indica",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Plain"
+  ],
+  "description": "Feathery-leaved savanna tree with brown, sticky pods."
+ },
+ {
+  "id": "hyphaene",
+  "commonName": "Doum palm",
+  "scientificName": "Hyphaene thebaica",
+  "group": "Palm",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Savanna",
+   "Desert",
+   "Wetland"
+  ],
+  "description": "Fan palm with forked trunks, along desert rivers like the Nile."
+ },
+ {
+  "id": "theobroma",
+  "commonName": "Cacao",
+  "scientificName": "Theobroma cacao",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Small understory tree with pods growing straight from its trunk."
+ },
+ {
+  "id": "bertholletia",
+  "commonName": "Brazil nut",
+  "scientificName": "Bertholletia excelsa",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Amazon giant whose heavy fruit is opened only by agoutis."
+ },
+ {
+  "id": "durio",
+  "commonName": "Durian",
+  "scientificName": "Durio",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Bat-pollinated tree with spiny, famously smelly fruit."
+ },
+ {
+  "id": "couroupita",
+  "commonName": "Cannonball tree",
+  "scientificName": "Couroupita guianensis",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Pink flowers and round fruit grow straight from its trunk."
+ },
+ {
+  "id": "salix_alba",
+  "commonName": "White willow",
+  "scientificName": "Salix alba",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Plain"
+  ],
+  "description": "Silvery willow of river banks."
+ },
+ {
+  "id": "olea",
+  "commonName": "Olive",
+  "scientificName": "Olea europaea",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Steppe",
+   "Plain"
+  ],
+  "description": "Gnarled, silver-leaved tree of the Mediterranean."
+ },
+ {
+  "id": "arbutus",
+  "commonName": "Strawberry tree",
+  "scientificName": "Arbutus unedo",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Plain"
+  ],
+  "description": "Evergreen with red bark and round, bumpy red fruit."
+ },
+ {
+  "id": "metrosideros",
+  "commonName": "Pohutukawa",
+  "scientificName": "Metrosideros excelsa",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Plain"
+  ],
+  "description": "New Zealand's 'Christmas tree' bursts into crimson flowers."
+ },
+ {
+  "id": "brachychiton",
+  "commonName": "Illawarra flame tree",
+  "scientificName": "Brachychiton acerifolius",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "Plain"
+  ],
+  "description": "Drops its leaves and covers itself in scarlet bells."
+ },
+ {
+  "id": "washingtonia",
+  "commonName": "Fan palm",
+  "scientificName": "Washingtonia filifera",
+  "group": "Palm",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "canopy",
+  "terrains": [
+   "Desert",
+   "Savanna"
+  ],
+  "description": "Desert palm of oases, wearing a skirt of dead leaves."
+ },
+ {
+  "id": "cenchrus",
+  "commonName": "Elephant grass",
+  "scientificName": "Cenchrus purpureus",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Savanna",
+   "Wetland"
+  ],
+  "description": "Very tall grass of African savannas and river banks."
+ },
+ {
+  "id": "festuca",
+  "commonName": "Fescue",
+  "scientificName": "Festuca",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Hill",
+   "Tundra",
+   "Plain"
+  ],
+  "description": "Fine-leaved tussock grass of cool steppes and mountains."
+ },
+ {
+  "id": "bouteloua",
+  "commonName": "Blue grama",
+  "scientificName": "Bouteloua gracilis",
+  "group": "Grass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Desert",
+   "Plain"
+  ],
+  "description": "Shortgrass of the prairies with eyelash-like seed heads."
+ },
+ {
+  "id": "tulipa",
+  "commonName": "Wild tulip",
+  "scientificName": "Tulipa",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Hill"
+  ],
+  "description": "Tulips come from the steppes and mountains of Central Asia."
+ },
+ {
+  "id": "papaver",
+  "commonName": "Corn poppy",
+  "scientificName": "Papaver rhoeas",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Steppe"
+  ],
+  "description": "Scarlet poppies of open, disturbed ground."
+ },
+ {
+  "id": "lupinus",
+  "commonName": "Lupin",
+  "scientificName": "Lupinus",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Tundra"
+  ],
+  "description": "Spires of blue-purple pea flowers."
+ },
+ {
+  "id": "helianthus",
+  "commonName": "Sunflower",
+  "scientificName": "Helianthus",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Steppe"
+  ],
+  "description": "Tall daisy of the American prairies whose heads follow the sun."
+ },
+ {
+  "id": "lavandula",
+  "commonName": "Lavender",
+  "scientificName": "Lavandula",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Steppe"
+  ],
+  "description": "Fragrant grey shrub of dry Mediterranean hills."
+ },
+ {
+  "id": "gentiana",
+  "commonName": "Gentian",
+  "scientificName": "Gentiana",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Tundra"
+  ],
+  "description": "Deep blue trumpets of mountain meadows."
+ },
+ {
+  "id": "vaccinium",
+  "commonName": "Bilberry",
+  "scientificName": "Vaccinium",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra",
+   "Hill",
+   "Plain"
+  ],
+  "description": "Low shrub with blue-black berries in heaths and forests."
+ },
+ {
+  "id": "betula_nana",
+  "commonName": "Dwarf birch",
+  "scientificName": "Betula nana",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra"
+  ],
+  "description": "Knee-high birch of the tundra; a sign of cold ice-age climates."
+ },
+ {
+  "id": "silene_acaulis",
+  "commonName": "Moss campion",
+  "scientificName": "Silene acaulis",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra",
+   "Hill"
+  ],
+  "description": "Tight cushion of tundra covered in pink flowers."
+ },
+ {
+  "id": "echinocactus",
+  "commonName": "Golden barrel cactus",
+  "scientificName": "Echinocactus grusonii",
+  "group": "Cactus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Round, golden-spined cactus of Mexican deserts."
+ },
+ {
+  "id": "agave",
+  "commonName": "Agave",
+  "scientificName": "Agave",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Steppe",
+   "Hill"
+  ],
+  "description": "Spiky rosette that flowers once, on a tall pole, then dies."
+ },
+ {
+  "id": "yucca",
+  "commonName": "Joshua tree",
+  "scientificName": "Yucca brevifolia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Branching tree yucca of the Mojave Desert."
+ },
+ {
+  "id": "fouquieria",
+  "commonName": "Ocotillo",
+  "scientificName": "Fouquieria splendens",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Bundle of thorny whips tipped with red flowers after rain."
+ },
+ {
+  "id": "tamarix",
+  "commonName": "Tamarisk",
+  "scientificName": "Tamarix",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Wetland",
+   "Steppe"
+  ],
+  "description": "Salt-tolerant shrub of desert rivers, clouded in pink flowers."
+ },
+ {
+  "id": "haloxylon",
+  "commonName": "Saxaul",
+  "scientificName": "Haloxylon",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Steppe"
+  ],
+  "description": "Leafless, twisted shrub of the Central Asian deserts."
+ },
+ {
+  "id": "lithops",
+  "commonName": "Living stones",
+  "scientificName": "Lithops",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Desert"
+  ],
+  "description": "Pairs of fat leaves that look like pebbles in the Namib sand."
+ },
+ {
+  "id": "iris_pseudacorus",
+  "commonName": "Yellow flag",
+  "scientificName": "Iris pseudacorus",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Iris with sword-like leaves and yellow flowers on pond edges."
+ },
+ {
+  "id": "eichhornia",
+  "commonName": "Water hyacinth",
+  "scientificName": "Pontederia crassipes",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Floating Amazon plant with lilac flower spikes."
+ },
+ {
+  "id": "sarracenia",
+  "commonName": "Trumpet pitcher",
+  "scientificName": "Sarracenia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Carnivorous bog plant whose tall pitchers drown insects."
+ },
+ {
+  "id": "nepenthes",
+  "commonName": "Monkey cup",
+  "scientificName": "Nepenthes",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Tropical vine with hanging pitchers that trap insects."
+ },
+ {
+  "id": "bromeliad",
+  "commonName": "Bromeliad",
+  "scientificName": "Bromeliaceae",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Rosettes of the American tropics that hold pools of water in their leaves."
+ },
+ {
+  "id": "rafflesia",
+  "commonName": "Corpse lily",
+  "scientificName": "Rafflesia arnoldii",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Leafless parasite with the world's largest single flower, smelling of rotting meat."
+ },
+ {
+  "id": "strelitzia",
+  "commonName": "Bird of paradise",
+  "scientificName": "Strelitzia reginae",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Savanna"
+  ],
+  "description": "Orange and blue flowers shaped like a bird's head."
+ },
+ {
+  "id": "digitalis",
+  "commonName": "Foxglove",
+  "scientificName": "Digitalis purpurea",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "Tall spikes of purple bells at forest edges."
+ },
+ {
+  "id": "enhalus",
+  "commonName": "Tape seagrass",
+  "scientificName": "Enhalus acoroides",
+  "group": "Seagrass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Long-leaved seagrass of tropical shallows, grazed by dugongs."
+ },
+ {
+  "id": "phyllospadix",
+  "commonName": "Surfgrass",
+  "scientificName": "Phyllospadix",
+  "group": "Seagrass",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Bright green seagrass of wave-beaten Pacific rocks."
+ },
+ {
+  "id": "penicillus",
+  "commonName": "Merman's shaving brush",
+  "scientificName": "Penicillus",
+  "group": "Green alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Chalky green alga shaped like a shaving brush."
+ },
+ {
+  "id": "udotea",
+  "commonName": "Mermaid's fan",
+  "scientificName": "Udotea",
+  "group": "Green alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Green alga with a stiff, chalky fan on a stalk."
+ },
+ {
+  "id": "nereocystis",
+  "commonName": "Bull-whip kelp",
+  "scientificName": "Nereocystis luetkeana",
+  "group": "Brown alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Kelp with a float the size of a fist at the end of a long whip-like stalk."
+ },
+ {
+  "id": "alaria",
+  "commonName": "Winged kelp",
+  "scientificName": "Alaria esculenta",
+  "group": "Brown alga",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Long, frilly-edged kelp of cold Atlantic coasts."
+ },
+ {
+  "id": "trapa",
+  "commonName": "Water chestnut",
+  "scientificName": "Trapa",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Floating rosette with horned nuts."
+ },
+ {
+  "id": "hydrilla",
+  "commonName": "Hydrilla",
+  "scientificName": "Hydrilla verticillata",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Fast-growing waterweed with whorls of small leaves."
+ },
+ {
+  "id": "cabomba",
+  "commonName": "Fanwort",
+  "scientificName": "Cabomba",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Water plant with fans of finely cut leaves."
+ },
+ {
+  "id": "ranunculus_aquatilis",
+  "commonName": "Water crowfoot",
+  "scientificName": "Ranunculus aquatilis",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Buttercup of streams with white flowers on the surface."
+ },
+ {
+  "id": "coprinites",
+  "commonName": "Coprinites",
+  "scientificName": "Coprinites dominicana",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "Neogene",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "An ink cap preserved in Miocene Dominican amber."
+ },
+ {
+  "id": "russula",
+  "commonName": "Sickener",
+  "scientificName": "Russula emetica",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Bright red brittlegill of pine woods."
+ },
+ {
+  "id": "lactarius_indigo",
+  "commonName": "Indigo milk cap",
+  "scientificName": "Lactarius indigo",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Blue mushroom that bleeds blue milk when cut."
+ },
+ {
+  "id": "craterellus",
+  "commonName": "Horn of plenty",
+  "scientificName": "Craterellus cornucopioides",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Black, trumpet-shaped mushroom of leaf litter."
+ },
+ {
+  "id": "mycena_luxcoeli",
+  "commonName": "Heaven's-light bonnet",
+  "scientificName": "Mycena lux-coeli",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave",
+   "Rock"
+  ],
+  "description": "Japanese bonnet that glows green on rainy nights."
+ },
+ {
+  "id": "pseudogymnoascus",
+  "commonName": "White-nose fungus",
+  "scientificName": "Pseudogymnoascus destructans",
+  "group": "Fungus",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Cave"
+  ],
+  "description": "Cold-loving cave mould that grows on the noses of hibernating bats."
+ },
+ {
+  "id": "usnea",
+  "commonName": "Old man's beard",
+  "scientificName": "Usnea",
+  "group": "Lichen",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Lichen that hangs from branches in grey-green tassels."
+ },
+ {
+  "id": "rhizocarpon",
+  "commonName": "Map lichen",
+  "scientificName": "Rhizocarpon geographicum",
+  "group": "Lichen",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Yellow-green crusts on bare rock; grows so slowly it is used to date glacier retreat."
+ },
+ {
+  "id": "triticum_dicoccoides",
+  "commonName": "Wild emmer",
+  "scientificName": "Triticum dicoccoides",
+  "group": "Grass",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Hill"
+  ],
+  "description": "Wild wheat of the Fertile Crescent, ancestor of the first farmed wheats."
+ },
+ {
+  "id": "spartina_anglica",
+  "commonName": "Common cordgrass",
+  "scientificName": "Spartina anglica",
+  "group": "Grass",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "A new species born in an English salt marsh in the 1890s."
+ },
+ {
+  "id": "emiliania",
+  "commonName": "Emiliania",
+  "scientificName": "Emiliania huxleyi",
+  "group": "Haptophyte alga",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "layer": "under",
+  "terrains": [
+   "DeepSeabed",
+   "Seabed"
+  ],
+  "description": "Chalk-plated plankton whose blooms whiten the sea; it appeared about 270,000 years ago."
+ },
+ {
+  "id": "trifolium",
+  "commonName": "Red clover",
+  "scientificName": "Trifolium pratense",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Steppe"
+  ],
+  "description": "Pea-family herb whose root nodules feed the soil with nitrogen."
+ },
+ {
+  "id": "achillea",
+  "commonName": "Yarrow",
+  "scientificName": "Achillea millefolium",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Steppe",
+   "Hill",
+   "Tundra"
+  ],
+  "description": "Feathery leaves under flat white flower heads; grows from steppe to tundra."
+ },
+ {
+  "id": "angelica",
+  "commonName": "Wild angelica",
+  "scientificName": "Angelica sylvestris",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Plain"
+  ],
+  "description": "Tall umbellifer of wet meadows and river banks."
+ },
+ {
+  "id": "ranunculus_acris",
+  "commonName": "Meadow buttercup",
+  "scientificName": "Ranunculus acris",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Glossy yellow cups; the buttercup family is one of the oldest of flowering herbs."
+ },
+ {
+  "id": "caltha",
+  "commonName": "Marsh marigold",
+  "scientificName": "Caltha palustris",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Tundra"
+  ],
+  "description": "Big golden buttercups of marshes and Arctic streams."
+ },
+ {
+  "id": "cirsium",
+  "commonName": "Thistle",
+  "scientificName": "Cirsium",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Plain",
+   "Hill"
+  ],
+  "description": "Spiny daisy-family herb with purple brush flowers that feed bees and finches."
+ },
+ {
+  "id": "allium",
+  "commonName": "Wild onion",
+  "scientificName": "Allium",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Hill",
+   "Desert"
+  ],
+  "description": "Bulbs of dry steppes and hills with round heads of small flowers."
+ },
+ {
+  "id": "lilium",
+  "commonName": "Lily",
+  "scientificName": "Lilium",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Plain"
+  ],
+  "description": "Tall stems of large, spotted flowers with petals swept back."
+ },
+ {
+  "id": "salvia",
+  "commonName": "Meadow sage",
+  "scientificName": "Salvia pratensis",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Hill",
+   "Plain"
+  ],
+  "description": "Mint-family herb whose hinged flowers dust bees with pollen."
+ },
+ {
+  "id": "lythrum",
+  "commonName": "Purple loosestrife",
+  "scientificName": "Lythrum salicaria",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Magenta spires lining ditches, lakeshores and fens."
+ },
+ {
+  "id": "verbascum",
+  "commonName": "Great mullein",
+  "scientificName": "Verbascum thapsus",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Steppe",
+   "Hill",
+   "Plain"
+  ],
+  "description": "A rosette of woolly leaves sending up one tall spike of yellow flowers."
+ },
+ {
+  "id": "solidago",
+  "commonName": "Goldenrod",
+  "scientificName": "Solidago",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Steppe",
+   "Wetland"
+  ],
+  "description": "Arching golden plumes over prairies and old fields in late summer."
+ },
+ {
+  "id": "rumex",
+  "commonName": "Sorrel",
+  "scientificName": "Rumex",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Tundra",
+   "Wetland"
+  ],
+  "description": "Docks and sorrels: broad leaves and rusty spikes of seeds."
+ },
+ {
+  "id": "urtica",
+  "commonName": "Stinging nettle",
+  "scientificName": "Urtica",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Wetland",
+   "Hill",
+   "Rainforest"
+  ],
+  "description": "Herbs with stinging hairs; nettle-family seeds are known from the Eocene."
+ },
+ {
+  "id": "papaver_radicatum",
+  "commonName": "Arctic poppy",
+  "scientificName": "Papaver radicatum",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Tundra",
+   "Hill"
+  ],
+  "description": "Yellow cups that turn with the sun to warm the insects inside."
+ },
+ {
+  "id": "kniphofia",
+  "commonName": "Red-hot poker",
+  "scientificName": "Kniphofia",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Savanna",
+   "Hill"
+  ],
+  "description": "African torch lilies, red above and yellow below, visited by sunbirds."
+ },
+ {
+  "id": "leonotis",
+  "commonName": "Lion's ear",
+  "scientificName": "Leonotis leonurus",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Savanna",
+   "Steppe"
+  ],
+  "description": "Tall mint of African grassland with whorls of furry orange flowers."
+ },
+ {
+  "id": "early_legumes",
+  "commonName": "Early legume herbs",
+  "scientificName": "Fabaceae",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Steppe",
+   "Savanna"
+  ],
+  "description": "The pea family appears in the Paleocene and spreads through open country."
+ },
+ {
+  "id": "soil_crust",
+  "commonName": "Biological soil crust",
+  "scientificName": "Cyanobacteria, algae and fungi",
+  "group": "Soil crust",
+  "firstAge": "Ordovician",
+  "lastAge": "",
+  "layer": "ground",
+  "terrains": [
+   "Barren",
+   "Mossland",
+   "Tundra"
+  ],
+  "description": "Dark, crumbly skins of cyanobacteria, algae and fungi that held the first soils together."
+ },
+ {
+  "id": "oman_sporangia",
+  "commonName": "Early sporangium plant",
+  "scientificName": "Cryptospore sporangia (Oman)",
+  "group": "Early land plant",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Tiny spore capsules from Ordovician Oman: the oldest known pieces of land plants themselves, not just their spores."
+ },
+ {
+  "id": "cooksonia_barrandei",
+  "commonName": "Cooksonia barrandei",
+  "scientificName": "Cooksonia barrandei",
+  "group": "Early vascular plant",
+  "firstAge": "Silurian",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "The oldest known Cooksonia, from 432-million-year-old rocks of Bohemia."
+ },
+ {
+  "id": "hedeia",
+  "commonName": "Hedeia",
+  "scientificName": "Hedeia corymbosa",
+  "group": "Early vascular plant",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Australian plant whose forked stems end in flat-topped clusters of spore sacs."
+ },
+ {
+  "id": "sciadophyton",
+  "commonName": "Sciadophyton",
+  "scientificName": "Sciadophyton steinmannii",
+  "group": "Gametophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Little stalked cups: the sexual generation of early plants, common in the Early Devonian Rhineland."
+ },
+ {
+  "id": "kidstonophyton",
+  "commonName": "Kidstonophyton",
+  "scientificName": "Kidstonophyton discoides",
+  "group": "Gametophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Male gametophyte of Rhynia, topped with a flat, sperm-bearing cup."
+ },
+ {
+  "id": "remyophyton",
+  "commonName": "Remyophyton",
+  "scientificName": "Remyophyton delicatum",
+  "group": "Rhyniophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Delicate rhyniophyte that spread by runners through the Rhynie hot-spring marsh."
+ },
+ {
+  "id": "huvenia",
+  "commonName": "Huvenia",
+  "scientificName": "Huvenia kleui",
+  "group": "Rhyniophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Rhynia-like plant of the Rhineland whose spore sacs sat on short side stalks."
+ },
+ {
+  "id": "stockmansella",
+  "commonName": "Stockmansella",
+  "scientificName": "Stockmansella langii",
+  "group": "Rhyniophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Creeping rhyniophyte of Belgian mudflats whose spore sacs broke off whole."
+ },
+ {
+  "id": "hicklingia",
+  "commonName": "Hicklingia",
+  "scientificName": "Hicklingia edwardii",
+  "group": "Early vascular plant",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill"
+  ],
+  "description": "A bushy tuft of forked stems with sporangia on short stalks, from Scotland."
+ },
+ {
+  "id": "dawsonites",
+  "commonName": "Dawsonites",
+  "scientificName": "Dawsonites arcuatus",
+  "group": "Trimerophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Trimerophyte with drooping clusters of paired spore sacs."
+ },
+ {
+  "id": "eophyllophyton",
+  "commonName": "Eophyllophyton",
+  "scientificName": "Eophyllophyton bellum",
+  "group": "Euphyllophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Among the first plants with true leaves: tiny forked fronds, from Yunnan."
+ },
+ {
+  "id": "serrulacaulis",
+  "commonName": "Serrulacaulis",
+  "scientificName": "Serrulacaulis furcatus",
+  "group": "Zosterophyll",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Hill"
+  ],
+  "description": "Zosterophyll with rows of tiny teeth along its stems, from New York."
+ },
+ {
+  "id": "discalis",
+  "commonName": "Discalis",
+  "scientificName": "Discalis longistipa",
+  "group": "Zosterophyll",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Spiny zosterophyll of Early Devonian Yunnan with stalked spore sacs."
+ },
+ {
+  "id": "adoketophyton",
+  "commonName": "Adoketophyton",
+  "scientificName": "Adoketophyton subverticillatum",
+  "group": "Zosterophyll",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Zosterophyll from Yunnan with its spore sacs in cones of fan-shaped bracts."
+ },
+ {
+  "id": "haskinsia",
+  "commonName": "Haskinsia",
+  "scientificName": "Haskinsia colophylla",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Middle Devonian clubmoss with arrow-shaped leaves."
+ },
+ {
+  "id": "colpodexylon",
+  "commonName": "Colpodexylon",
+  "scientificName": "Colpodexylon trifurcatum",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Clubmoss with three-forked leaves, from the Middle Devonian of New York."
+ },
+ {
+  "id": "duisbergia",
+  "commonName": "Duisbergia",
+  "scientificName": "Duisbergia mirabilis",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Odd unbranched Middle Devonian plant: a stout trunk densely set with leaves."
+ },
+ {
+  "id": "barinophyton",
+  "commonName": "Barinophyton",
+  "scientificName": "Barinophyton citrulliforme",
+  "group": "Barinophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland",
+   "CoalSwamp"
+  ],
+  "description": "Strange zosterophyll relative with spore sacs in long double rows."
+ },
+ {
+  "id": "iridopteris",
+  "commonName": "Iridopteris",
+  "scientificName": "Iridopteris eriensis",
+  "group": "Iridopteridale",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Small plant with whorls of branchlets, akin to Ibyka."
+ },
+ {
+  "id": "longostachys",
+  "commonName": "Longostachys",
+  "scientificName": "Longostachys latisporophyllus",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Middle Devonian scale tree of South China, several metres tall."
+ },
+ {
+  "id": "noeggerathia",
+  "commonName": "Noeggerathia",
+  "scientificName": "Noeggerathia foliosa",
+  "group": "Noeggerathiale",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "FernPrairie",
+   "CoalSwamp"
+  ],
+  "description": "Puzzling plant with fern-like fronds of broad leaflets and cones of spore-bearing scales."
+ },
+ {
+  "id": "selaginellites",
+  "commonName": "Selaginellites",
+  "scientificName": "Selaginellites crassicinctus",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Fossil spikemoss whose spores already came in big and small kinds."
+ },
+ {
+  "id": "sphenopteridium",
+  "commonName": "Sphenopteridium",
+  "scientificName": "Sphenopteridium pachyrrachis",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Early Carboniferous seed fern with finely divided fronds."
+ },
+ {
+  "id": "rhacopteris",
+  "commonName": "Rhacopteris",
+  "scientificName": "Rhacopteris",
+  "group": "Fern-like plant",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Fern-like foliage of Early Carboniferous uplands with fan-shaped leaflets."
+ },
+ {
+  "id": "tedelea",
+  "commonName": "Tedelea",
+  "scientificName": "Tedelea glabra",
+  "group": "Fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Low fern of the coal-swamp floor with clusters of spore sacs under its leaflets."
+ },
+ {
+  "id": "lygodium",
+  "commonName": "Climbing fern",
+  "scientificName": "Lygodium",
+  "group": "Fern",
+  "firstAge": "Cretaceous",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "A fern whose single fronds twine for metres up other plants."
+ },
+ {
+  "id": "smilax",
+  "commonName": "Greenbrier",
+  "scientificName": "Smilax",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Prickly vine climbing with tendrils, with clusters of dark berries."
+ },
+ {
+  "id": "vitis",
+  "commonName": "Grapevine",
+  "scientificName": "Vitis",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Woody vines draped over forest edges, hung with bunches of grapes; the grape family dates back to the Paleocene."
+ },
+ {
+  "id": "calamus",
+  "commonName": "Rattan",
+  "scientificName": "Calamus",
+  "group": "Flowering plant",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Climbing palms that haul themselves through the canopy on whips armed with hooks."
+ },
+ {
+  "id": "hedera",
+  "commonName": "Ivy",
+  "scientificName": "Hedera helix",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Evergreen ivy clinging to trunks with rows of tiny roots."
+ },
+ {
+  "id": "monstera",
+  "commonName": "Swiss cheese plant",
+  "scientificName": "Monstera deliciosa",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "An arum that climbs rainforest trunks, its huge leaves split and holed."
+ },
+ {
+  "id": "piper",
+  "commonName": "Pepper vine",
+  "scientificName": "Piper nigrum",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Climbing vine of Indian forests whose red berries dry into black pepper."
+ },
+ {
+  "id": "ficus_aurea",
+  "commonName": "Strangler fig",
+  "scientificName": "Ficus aurea",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "A fig that sprouts high on another tree and sends down roots that wrap and choke it."
+ },
+ {
+  "id": "entada",
+  "commonName": "Monkey ladder",
+  "scientificName": "Entada gigas",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest"
+  ],
+  "description": "Giant liana with twisted stems and the longest pods of any legume, up to two metres."
+ },
+ {
+  "id": "passiflora",
+  "commonName": "Passionflower",
+  "scientificName": "Passiflora",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Plain"
+  ],
+  "description": "Tendril vine with elaborate purple flowers, food plant of Heliconius butterflies."
+ },
+ {
+  "id": "pueraria",
+  "commonName": "Kudzu",
+  "scientificName": "Pueraria montana",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill",
+   "Rainforest"
+  ],
+  "description": "Fast-growing pea vine that smothers whole trees under a blanket of leaves."
+ },
+ {
+  "id": "clematis",
+  "commonName": "Old man's beard",
+  "scientificName": "Clematis vitalba",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "Woody climber hung with white flowers, then fluffy silver seed heads."
+ },
+ {
+  "id": "bougainvillea",
+  "commonName": "Bougainvillea",
+  "scientificName": "Bougainvillea spectabilis",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Thorny scrambler of Brazilian forests, smothered in magenta bracts."
+ },
+ {
+  "id": "wisteria_vine",
+  "commonName": "Chinese wisteria",
+  "scientificName": "Wisteria sinensis",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "Woody twiner that climbs high into trees and hangs them with violet flower sprays."
+ },
+ {
+  "id": "lonicera",
+  "commonName": "Honeysuckle",
+  "scientificName": "Lonicera periclymenum",
+  "group": "Flowering plant",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "layer": "climber",
+  "terrains": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "Twining climber of woodland edges with sweet, cream-and-yellow flowers that open for moths."
+ }
+]

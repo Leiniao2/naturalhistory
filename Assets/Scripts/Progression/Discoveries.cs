@@ -386,9 +386,8 @@ namespace NaturalHistory.Progression
                     if (nearest == null || evolution == null || progression == null) return null;
                     var def = nearest.Definition;
                     var traits = evolution.TraitsOf(def.id);
-                    var age = AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Ediacaran;
-                    var options = Available(progression.Morphology, def, traits.functions, true, age)
-                        .Select(n => (n, true)).Concat(Available(progression.Ethology, def, traits.behaviors, false, age).Select(n => (n, false))).ToList();
+                    var options = Available(progression.Morphology, def, traits.functions, true)
+                        .Select(n => (n, true)).Concat(Available(progression.Ethology, def, traits.behaviors, false).Select(n => (n, false))).ToList();
                     if (options.Count == 0) return null;
                     var (node, isFunction) = options[rng.Next(options.Count)];
                     (isFunction ? traits.functions : traits.behaviors).Add(node.id);
@@ -439,11 +438,10 @@ namespace NaturalHistory.Progression
             return null;
         }
 
-        // Items the species can acquire now: not had yet, its prerequisites had, its period begun
-        public static IEnumerable<TreeNodeDefinition> Available(ProgressionTree tree, SpeciesDefinition def, HashSet<string> owned, bool isFunction, GeologicalAge age) =>
+        // Items the species can acquire now: not had yet, its prerequisites had (items belong to no period)
+        public static IEnumerable<TreeNodeDefinition> Available(ProgressionTree tree, SpeciesDefinition def, HashSet<string> owned, bool isFunction) =>
             tree.Nodes.Where(n => n.cost > 0 && !owned.Contains(n.id)
                 && (n.prerequisites ?? new List<string>()).All(p => owned.Contains(p) || !EvolutionData.Blocks(def, tree.Get(p), isFunction))
-                && (!Enum.TryParse(n.age, true, out GeologicalAge from) || from <= age)
                 && EvolutionData.CanAcquire(def, n, isFunction));
 
         // A new group of `def` for the player on a free tile next to `by` (or under it) that suits it

@@ -13,29 +13,47 @@ namespace NaturalHistory.UI
     // larger covering the smaller, each naming the tile it is in), in the order life gained them,
     // each showing its best-known species. A click opens the evolution tree on the group's first
     // species; from there it is the same tree as anywhere, going back before the group and on
-    // after it, and Back (or the tab again) returns to the tiles.
+    // after it, and Back (or the tab again) returns to the tiles. As many tiles a row as the window
+    // is wide enough for, laid out again when it is resized.
     public partial class ZoologyPanel
     {
-        private const int   GroupColumns = 4;
+        private const int   DefaultGroupColumns = 5; // before the panel has a size
         private const float TileWidth    = 300f; // .zoology-group-tile in the USS
         private const float TileHeight   = 290f;
         private const float TileGap      = 22f;
 
         private bool ShowingGroups => full && focus == null && query.Length == 0;
 
+        private int groupColumns; // as the tiles were last laid out
+
+        private int GroupColumnsFit()
+        {
+            float w = scroll != null ? scroll.contentViewport.layout.width : float.NaN;
+            if (float.IsNaN(w) || w <= 0f) return DefaultGroupColumns;
+            return Mathf.Max(1, Mathf.FloorToInt((w / zoom - Padding * 2 + TileGap) / (TileWidth + TileGap)));
+        }
+
+        // Called once the scroll view exists: a new width re-flows the tiles
+        private void FlowGroupsOnResize() =>
+            scroll?.contentViewport.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                if (layer != null && ShowingGroups && GroupColumnsFit() != groupColumns) { Build(); Refresh(); }
+            });
+
         private void BuildGroups()
         {
             var groups = TreeGroups.All.Where(g => TreeGroups.Members(g).Count > 0).ToList();
             var owned = new HashSet<string>(Evolution != null ? Evolution.HumanSpecies : Enumerable.Empty<string>());
+            int perRow = groupColumns = GroupColumnsFit();
             for (int i = 0; i < groups.Count; i++)
             {
                 var tile = GroupTile(groups[i], owned);
-                tile.style.left = Padding + i % GroupColumns * (TileWidth + TileGap);
-                tile.style.top  = Padding + Toolbar + i / GroupColumns * (TileHeight + TileGap);
+                tile.style.left = Padding + i % perRow * (TileWidth + TileGap);
+                tile.style.top  = Padding + Toolbar + i / perRow * (TileHeight + TileGap);
                 layer.Add(tile);
             }
-            int rows = (groups.Count + GroupColumns - 1) / GroupColumns;
-            int columns = Mathf.Min(groups.Count, GroupColumns);
+            int rows = (groups.Count + perRow - 1) / perRow;
+            int columns = Mathf.Min(groups.Count, perRow);
             layerSize = new Vector2(Padding * 2 + columns * TileWidth + Mathf.Max(0, columns - 1) * TileGap,
                                     Padding * 2 + Toolbar + rows * TileHeight + Mathf.Max(0, rows - 1) * TileGap);
             layer.style.width  = layerSize.x;

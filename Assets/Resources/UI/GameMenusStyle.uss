@@ -2404,19 +2404,22 @@
 .setup-section { font-size: 24px; }
 
 .setup-realm {
-    width: 19%; /* five a row: all 25 realms on screen without scrolling */
-    height: 58px;
+    width: 24%; /* four a row */
+    height: 64px;
 }
 
 .setup-realm .band {
-    width: 24px;
-    height: 38px;
+    width: 26px;
+    height: 40px;
 }
 
-.setup-realm-name  { font-size: 18px; }
+.setup-realm-name  { font-size: 19px; }
 .setup-realm-taken { font-size: 15px; }
 
-.setup-realm-details { max-height: 230px; margin-top: 20px; }
+/* the cards take the room all their rows need, none cut off; the realm's abilities follow
+   right under them and fill the rest, so no empty gap before the buttons */
+.setup-realms { flex-grow: 0; flex-shrink: 0; }
+.setup-realm-details { max-height: none; flex-grow: 1; flex-shrink: 1; min-height: 0; margin-top: 20px; }
 .setup-realm-description { font-size: 19px; }
 .setup-realm-abilities   { font-size: 18px; margin-top: 8px; }
 .setup-realm-animals     { font-size: 18px; margin-top: 8px; }
@@ -3322,4 +3325,21 @@
     font-size: 14px;
     color: rgb(180, 190, 175);
     -unity-text-align: middle-left;
+}
+
+/* The three trees (Functions, Behaviors, Evolution): the title in the middle of the header, out
+   of the row, so Back, the progress and the close button keep their places on either side */
+#tree-overlay .tree-title,
+#zoology-overlay .tree-title {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    flex-grow: 0;
+    -unity-text-align: middle-center;
+}
+
+#tree-overlay .tree-progress,
+#zoology-overlay .tree-progress {
+    flex-grow: 1;
+    -unity-text-align: middle-right;
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace NaturalHistory.World
@@ -54,6 +55,7 @@ namespace NaturalHistory.World
                 case "Mat":          AddMats(b, rng, root, s * 2f, c); break;
                 case "Calcareous":   AddCoinChains(b, rng, root, s * 1.6f, c); break;
                 case "Fingers":      AddFingers(b, rng, root, s * 1.8f, c); break;
+                case "Tubes":        AddCalcTubes(b, rng, root, s * 1.8f, c); break;
                 case "Wineglass":    AddWineglasses(b, rng, root, s * 1.4f, c); break;
                 default: return AddMoreUnderFlora(b, rng, root, s, plant, c); // UnderFloraForms.cs
             }
@@ -488,26 +490,30 @@ namespace NaturalHistory.World
 
         static void AddFinger(Builder b, System.Random rng, Vector3 from, Vector3 dir, float length, float r, int depth, Color c)
         {
-            const int segs = 3;
+            // the finger's axis: eight short steps curling upward, a little to one side, as one
+            // smooth tube (shared rings, so the bends have no seams)
+            const int segs = 8;
             var side = Vector3.Cross(dir, Vector3.up);
             side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
             float bend = Range(rng, -0.2f, 0.2f);
-            var p = from;
-            for (int k = 0; k < segs; k++)
-            {
-                dir = (dir + Vector3.up * 0.22f + side * bend).normalized; // curling upward, a little to one side
-                var q = p + dir * length / segs;
-                float r1 = r * (1f - 0.03f * (k + 1));
-                AddLimb(b, p, q, r * (1f - 0.03f * k), r1, c * (depth == 0 && k == 0 ? 0.85f : 1f)); // darker by the holdfast
-                p = q;
-            }
-            r *= 0.91f;
             bool fork = depth == 0 ? rng.NextDouble() < 0.8 : depth == 1 && rng.NextDouble() < 0.35;
-            if (!fork)
+            var pts = new List<Vector3> { from };
+            var radii = new List<float> { r };
+            var p = from;
+            for (int k = 1; k <= segs; k++)
             {
-                AddBlob(b, rng, p + dir * r * 0.4f, r * 1.2f, 1.1f, 0, c * 1.05f); // the blunt, swollen tip
-                return;
+                dir = (dir + (Vector3.up * 0.22f + side * bend) * (3f / segs)).normalized;
+                p += dir * length / segs;
+                float t = k / (float)segs;
+                float rk = r * (1f - 0.09f * t);
+                if (!fork) rk *= 1f + 0.22f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.6f, 1f, t)); // the blunt, swollen tip
+                pts.Add(p);
+                radii.Add(rk);
             }
+            var foot = c * (depth == 0 ? 0.85f : 1f); // darker by the holdfast
+            SmoothTube(b, pts, radii, Gradient(foot, c * (fork ? 1f : 1.05f), pts.Count), !fork);
+            if (!fork) return;
+            r *= 0.91f;
             // forks in two, the branches spreading in a random plane round the finger
             var across = Quaternion.AngleAxis(Range(rng, 0f, 360f), dir) * side;
             float spread = Range(rng, 22f, 34f);
@@ -516,7 +522,140 @@ namespace NaturalHistory.World
                 var d = Quaternion.AngleAxis(k * spread, across) * dir;
                 AddFinger(b, rng, p, d, length * Range(rng, 0.6f, 0.8f), r, depth + 1, Shade(rng, c, 0.03f));
             }
-            AddBlob(b, rng, p, r * 1.02f, 1f, 0, c); // fills the crotch
+            SmoothBall(b, p, r * 1.08f, c); // fills the crotch
+        }
+
+        // Issinella and the like: a bundle of many slender, thin-walled lime tubes (the fossils are
+        // tubes a few tenths of a millimetre wide, seen in thin sections), rising together from one
+        // spot and fanning out a little, most straight or gently curved, some forking once in two.
+        // Incomplete cross-walls split each tube into short cells: faint bands and slight swellings
+        // along it. The tips are blunt, a little clubbed.
+        static void AddCalcTubes(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        {
+            int n = rng.Next(12, 19);
+            for (int i = 0; i < n; i++)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f);
+                float lean = Mathf.Sqrt((float)rng.NextDouble()) * 0.6f; // most near the middle stand upright
+                var outward = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var dir = (Vector3.up + outward * lean).normalized;
+                var from = root + outward * s * Range(rng, 0f, 0.06f);
+                AddCalcTube(b, rng, from, dir, s * Range(rng, 0.3f, 0.55f), s * Range(rng, 0.016f, 0.022f), true, Shade(rng, c, 0.06f));
+            }
+        }
+
+        static void AddCalcTube(Builder b, System.Random rng, Vector3 from, Vector3 dir, float length, float r, bool mayFork, Color c)
+        {
+            const int rows = 12;
+            var side = Vector3.Cross(dir, Vector3.up);
+            side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
+            float bend = Range(rng, -0.12f, 0.12f);
+            bool fork = mayFork && rng.NextDouble() < 0.35;
+            int end = fork ? Mathf.RoundToInt(rows * Range(rng, 0.45f, 0.7f)) : rows;
+            var pts = new List<Vector3>();
+            var radii = new List<float>();
+            var cols = new List<Color>();
+            var p = from;
+            for (int k = 0; k <= end; k++)
+            {
+                if (k > 0)
+                {
+                    dir = (dir + side * bend / rows).normalized;
+                    p += dir * length / rows;
+                }
+                float t = k / (float)rows;
+                bool septum = k % 2 == 0 && k > 0 && k < rows;
+                float rk = r * (septum ? 1.07f : 1f) * (1f + 0.25f * Mathf.InverseLerp(0.8f, 1f, t)); // septa; the clubbed tip
+                pts.Add(p);
+                radii.Add(rk);
+                cols.Add(c * (septum ? 0.86f : 1f) * Mathf.Lerp(0.85f, 1.05f, t)); // darker by the base
+            }
+            SmoothTube(b, pts, radii, cols.ToArray(), !fork, 8);
+            if (!fork) return;
+            var across = Quaternion.AngleAxis(Range(rng, 0f, 360f), dir) * side;
+            float spread = Range(rng, 14f, 24f);
+            float rest = length * (1f - end / (float)rows) * Range(rng, 0.9f, 1.15f);
+            for (int k = -1; k <= 1; k += 2)
+                AddCalcTube(b, rng, p, Quaternion.AngleAxis(k * spread, across) * dir, rest, r * 0.92f, false, c);
+            SmoothBall(b, p, r * 1.15f, c, 1); // the fork
+        }
+
+        static Color[] Gradient(Color c0, Color c1, int n)
+        {
+            var cols = new Color[n];
+            for (int k = 0; k < n; k++) cols[k] = Color.Lerp(c0, c1, k / Mathf.Max(1f, n - 1f));
+            return cols;
+        }
+
+        // A round tube along `pts` (radius `radii` at each), its rings sharing vertices and turned
+        // along the curve without twisting, so it bends smoothly; coloured `cols` ring by ring,
+        // with a rounded end at the last point if `cap`
+        static void SmoothTube(Builder b, List<Vector3> pts, List<float> radii, Color[] cols, bool cap, int sides = 12)
+        {
+            const int capRings = 3;
+            int n = pts.Count;
+            if (n < 2) return;
+            int rows = n + (cap ? capRings : 0);
+            var ring = new int[rows + 1, sides];
+            var center = new Vector3[rows + 1];
+            Vector3 u = Vector3.zero, tangent = Vector3.up;
+            for (int k = 0; k < n; k++)
+            {
+                tangent = (pts[Mathf.Min(k + 1, n - 1)] - pts[Mathf.Max(k - 1, 0)]).normalized;
+                u = k == 0 ? Vector3.Cross(tangent, Mathf.Abs(tangent.y) < 0.99f ? Vector3.up : Vector3.right).normalized
+                           : (u - tangent * Vector3.Dot(u, tangent)).normalized; // carried along, so the rings don't twist
+                var v = Vector3.Cross(tangent, u);
+                var col = cols[k];
+                for (int i = 0; i < sides; i++)
+                {
+                    float a = Mathf.PI * 2f * i / sides;
+                    var d = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                    ring[k, i] = b.AddVertex(pts[k] + d * radii[k], d, col);
+                }
+                center[k] = pts[k];
+            }
+            if (cap)
+            {
+                // a dome: rings closing in over the last point, then its tip
+                var end = pts[n - 1];
+                float rEnd = radii[n - 1];
+                var v = Vector3.Cross(tangent, u);
+                for (int j = 1; j <= capRings; j++)
+                {
+                    float phi = j / (capRings + 1f) * Mathf.PI * 0.5f;
+                    var at = end + tangent * rEnd * Mathf.Sin(phi);
+                    for (int i = 0; i < sides; i++)
+                    {
+                        float a = Mathf.PI * 2f * i / sides;
+                        var d = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                        ring[n - 1 + j, i] = b.AddVertex(at + d * rEnd * Mathf.Cos(phi), (d * Mathf.Cos(phi) + tangent * Mathf.Sin(phi)).normalized, cols[n - 1]);
+                    }
+                    center[n - 1 + j] = end;
+                }
+                int tip = b.AddVertex(end + tangent * rEnd, tangent, cols[n - 1]);
+                int last = n - 1 + capRings;
+                for (int i = 0; i < sides; i++) b.AddSharedTri(ring[last, i], ring[last, (i + 1) % sides], tip, end);
+            }
+            int top = cap ? n - 1 + capRings : n - 1;
+            for (int k = 0; k < top; k++)
+            {
+                var inside = (center[k] + center[k + 1]) * 0.5f;
+                for (int i = 0; i < sides; i++)
+                {
+                    int j = (i + 1) % sides;
+                    b.AddSharedTri(ring[k, i], ring[k, j], ring[k + 1, j], inside);
+                    b.AddSharedTri(ring[k, i], ring[k + 1, j], ring[k + 1, i], inside);
+                }
+            }
+        }
+
+        // A smooth, even ball (no lumps): where tubes meet
+        static void SmoothBall(Builder b, Vector3 center, float radius, Color c, int detail = 2)
+        {
+            var (dirs, faces) = Icosphere(detail);
+            var idx = new int[dirs.Length];
+            for (int i = 0; i < dirs.Length; i++) idx[i] = b.AddVertex(center + dirs[i] * radius, dirs[i], c);
+            for (int f = 0; f < faces.Length; f += 3) b.AddSharedTri(idx[faces[f]], idx[faces[f + 1]], idx[faces[f + 2]], center);
         }
 
         // Mermaid's wineglass: slender stalks topped with little ribbed umbrellas

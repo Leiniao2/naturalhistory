@@ -205,7 +205,7 @@ namespace NaturalHistory.Progression
         {
             if (tree.IsUnlocked(node.id)) return NodeState.Unlocked;
             if (!CanAcquire(tree, node)) return NodeState.Unavailable;
-            return PrerequisitesMet(tree, node) && AgeAllows(node) ? NodeState.Available : NodeState.Locked;
+            return PrerequisitesMet(tree, node) ? NodeState.Available : NodeState.Locked;
         }
 
         // Null when the node can be unlocked now, otherwise a player-facing reason.
@@ -219,7 +219,6 @@ namespace NaturalHistory.Progression
                 return Loc.F("The {0} can't acquire this: {1}", Loc.T(Species?.commonName ?? "species"), why);
             }
             if (!PrerequisitesMet(tree, node)) return Loc.F("Requires: {0}", string.Join(", ", MissingPrerequisites(tree, node)));
-            if (!AgeAllows(node))          return Loc.F("Available from the {0}", Loc.T(node.age));
             if (!TreeTasks.Done(node, Species, HumanIndex)) return Loc.F("Task: {0}", TreeTasks.Goal(node, Species, HumanIndex));
             return null;
         }
@@ -293,12 +292,5 @@ namespace NaturalHistory.Progression
             }
         }
 
-        // Age gating only applies once an AgeManager is running the geological clock.
-        public bool AgeAllowsNode(TreeNodeDefinition node) => AgeAllows(node);
-        public static bool AgeAllows(TreeNodeDefinition node)
-        {
-            if (AgeManager.Instance == null || string.IsNullOrEmpty(node.age)) return true;
-            return !Enum.TryParse<GeologicalAge>(node.age, out var required) || required <= AgeManager.Instance.CurrentAge;
-        }
     }
 }

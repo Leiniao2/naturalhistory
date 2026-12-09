@@ -1,0 +1,1774 @@
+[
+ {
+  "id": "botomaella",
+  "commonName": "Botomaella",
+  "scientificName": "Botomaella",
+  "group": "Calcimicrobe",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Fans of tiny calcified tubes in early Cambrian reefs."
+ },
+ {
+  "id": "tarthinia",
+  "commonName": "Tarthinia",
+  "scientificName": "Tarthinia",
+  "group": "Calcimicrobe",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Clustered chambers of lime, a cousin of Renalcis."
+ },
+ {
+  "id": "proaulopora",
+  "commonName": "Proaulopora",
+  "scientificName": "Proaulopora",
+  "group": "Calcimicrobe",
+  "firstAge": "Cambrian",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified microbial tubes of Cambrian and Ordovician reefs."
+ },
+ {
+  "id": "nuia",
+  "commonName": "Nuia",
+  "scientificName": "Nuia siberica",
+  "group": "Calcareous alga",
+  "firstAge": "Cambrian",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Tiny lime cylinders that piled up in Ordovician shoals."
+ },
+ {
+  "id": "wahpia",
+  "commonName": "Wahpia",
+  "scientificName": "Wahpia insolens",
+  "group": "Alga",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Rare branching seaweed of the Burgess Shale."
+ },
+ {
+  "id": "dictyophycus",
+  "commonName": "Dictyophycus",
+  "scientificName": "Dictyophycus gracilis",
+  "group": "Alga",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Burgess Shale alga with a net-like thallus."
+ },
+ {
+  "id": "marpolia",
+  "commonName": "Marpolia",
+  "scientificName": "Marpolia spissa",
+  "group": "Cyanobacterium",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Dense tufts of cyanobacterial filaments on the Burgess seafloor."
+ },
+ {
+  "id": "morania",
+  "commonName": "Morania",
+  "scientificName": "Morania confluens",
+  "group": "Cyanobacterium",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Dark slimy sheets of cyanobacteria, the commonest Burgess 'alga'."
+ },
+ {
+  "id": "dyad_spore_plant",
+  "commonName": "Dyad-spore plant",
+  "scientificName": "Dyadospora-producing embryophytes",
+  "group": "Early land plant",
+  "firstAge": "Ordovician",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Known from spores shed in pairs; a low crust on damp ground."
+ },
+ {
+  "id": "trilete_spore_plant",
+  "commonName": "Trilete-spore plant",
+  "scientificName": "Ambitisporites-producing plants",
+  "group": "Early land plant",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Its three-scarred spores mark the first steps towards vascular plants."
+ },
+ {
+  "id": "gloeocapsomorpha",
+  "commonName": "Gloeocapsomorpha",
+  "scientificName": "Gloeocapsomorpha prisca",
+  "group": "Alga",
+  "firstAge": "Ordovician",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Colonial microbe whose remains became the Estonian oil shale kukersite."
+ },
+ {
+  "id": "hedstroemia",
+  "commonName": "Hedstroemia",
+  "scientificName": "Hedstroemia",
+  "group": "Calcimicrobe",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified cyanobacterium with fan-shaped branching tubes."
+ },
+ {
+  "id": "ischadites",
+  "commonName": "Ischadites",
+  "scientificName": "Ischadites",
+  "group": "Receptaculitid",
+  "firstAge": "Ordovician",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Pear-shaped receptaculitid, probably a calcified green alga."
+ },
+ {
+  "id": "fisherites",
+  "commonName": "Fisherites",
+  "scientificName": "Fisherites reticulatus",
+  "group": "Receptaculitid",
+  "firstAge": "Ordovician",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Sunflower-patterned receptaculitid of Ordovician seafloors."
+ },
+ {
+  "id": "rhabdoporella",
+  "commonName": "Rhabdoporella",
+  "scientificName": "Rhabdoporella",
+  "group": "Dasyclad",
+  "firstAge": "Ordovician",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "One of the first truly calcified dasyclad algae."
+ },
+ {
+  "id": "coelosphaeridium",
+  "commonName": "Coelosphaeridium",
+  "scientificName": "Coelosphaeridium",
+  "group": "Dasyclad",
+  "firstAge": "Ordovician",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Ball-shaped dasyclad of the Baltic Ordovician."
+ },
+ {
+  "id": "apidium",
+  "commonName": "Apidium",
+  "scientificName": "Apidium",
+  "group": "Dasyclad",
+  "firstAge": "Ordovician",
+  "lastAge": "Ordovician",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Small club-shaped dasyclad of the Ordovician."
+ },
+ {
+  "id": "palaeoporella",
+  "commonName": "Palaeoporella",
+  "scientificName": "Palaeoporella",
+  "group": "Green alga",
+  "firstAge": "Ordovician",
+  "lastAge": "Silurian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Branched calcified green alga related to Halimeda."
+ },
+ {
+  "id": "tasmanites",
+  "commonName": "Tasmanites",
+  "scientificName": "Tasmanites",
+  "group": "Prasinophyte",
+  "firstAge": "Ordovician",
+  "lastAge": "Jurassic",
+  "layer": "under",
+  "terrains": [
+   "Seabed",
+   "DeepSeabed"
+  ],
+  "description": "Floating green-alga cysts that sank to form oil shales."
+ },
+ {
+  "id": "garwoodia",
+  "commonName": "Garwoodia",
+  "scientificName": "Garwoodia",
+  "group": "Calcimicrobe",
+  "firstAge": "Ordovician",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Bushy calcified filaments of Paleozoic reef flats."
+ },
+ {
+  "id": "eohostimella",
+  "commonName": "Eohostimella",
+  "scientificName": "Eohostimella heathana",
+  "group": "Early land plant",
+  "firstAge": "Silurian",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Spiny early Silurian stems from Maine, among the oldest land plant fossils."
+ },
+ {
+  "id": "caia",
+  "commonName": "Caia",
+  "scientificName": "Caia langii",
+  "group": "Rhyniophytoid",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Tiny forked stems ending in spore capsules."
+ },
+ {
+  "id": "aberlemnia",
+  "commonName": "Aberlemnia",
+  "scientificName": "Aberlemnia caledonica",
+  "group": "Rhyniophytoid",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Cooksonia-like plant with kidney-shaped sporangia."
+ },
+ {
+  "id": "yarravia",
+  "commonName": "Yarravia",
+  "scientificName": "Yarravia oblonga",
+  "group": "Early vascular plant",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland"
+  ],
+  "description": "Plant of the Australian Baragwanathia flora with clustered sporangia."
+ },
+ {
+  "id": "hostinella",
+  "commonName": "Hostinella",
+  "scientificName": "Hostinella",
+  "group": "Early vascular plant",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland",
+   "Barren"
+  ],
+  "description": "Naked forking stems, common in early land floras."
+ },
+ {
+  "id": "junggaria",
+  "commonName": "Junggaria",
+  "scientificName": "Junggaria spinosa",
+  "group": "Rhyniophytoid",
+  "firstAge": "Silurian",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland"
+  ],
+  "description": "Late Silurian rhyniophyte-like plant from Xinjiang."
+ },
+ {
+  "id": "bathurstia",
+  "commonName": "Bathurstia",
+  "scientificName": "Bathurstia denticulata",
+  "group": "Zosterophyll",
+  "firstAge": "Silurian",
+  "lastAge": "Silurian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Toothed zosterophyll from the Late Silurian of Arctic Canada."
+ },
+ {
+  "id": "distichophytum",
+  "commonName": "Distichophytum",
+  "scientificName": "Distichophytum",
+  "group": "Zosterophyll",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Zosterophyll with spore capsules in two neat rows."
+ },
+ {
+  "id": "nematasketum",
+  "commonName": "Nematasketum",
+  "scientificName": "Nematasketum diversiforme",
+  "group": "Nematophyte",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Tube-bodied nematophyte, possibly a fungus, on early land."
+ },
+ {
+  "id": "cosmochlaina",
+  "commonName": "Cosmochlaina",
+  "scientificName": "Cosmochlaina",
+  "group": "Nematophyte",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Cellular crusts of a nematophyte, perhaps lichen-like."
+ },
+ {
+  "id": "rothpletzella",
+  "commonName": "Rothpletzella",
+  "scientificName": "Rothpletzella",
+  "group": "Calcimicrobe",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Calcified microbe encrusting Silurian and Devonian reefs."
+ },
+ {
+  "id": "wetheredella",
+  "commonName": "Wetheredella",
+  "scientificName": "Wetheredella",
+  "group": "Calcimicrobe",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Small encrusting tubes in Silurian reef rocks."
+ },
+ {
+  "id": "sphaerocodium",
+  "commonName": "Sphaerocodium",
+  "scientificName": "Sphaerocodium",
+  "group": "Calcimicrobe",
+  "firstAge": "Silurian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Lime-coated nodules built by microbes on reef flats."
+ },
+ {
+  "id": "leptophloeum",
+  "commonName": "Leptophloeum",
+  "scientificName": "Leptophloeum rhombicum",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Diamond-scarred lycopsid tree spread across Late Devonian Gondwana."
+ },
+ {
+  "id": "lepidosigillaria",
+  "commonName": "Lepidosigillaria",
+  "scientificName": "Lepidosigillaria whitei",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Late Devonian scale tree from New York."
+ },
+ {
+  "id": "lepidodendropsis",
+  "commonName": "Lepidodendropsis",
+  "scientificName": "Lepidodendropsis",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Mossland",
+   "CoalSwamp"
+  ],
+  "description": "Scale tree of the latest Devonian and early coal swamps."
+ },
+ {
+  "id": "pseudobornia",
+  "commonName": "Pseudobornia",
+  "scientificName": "Pseudobornia ursina",
+  "group": "Horsetail",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Tree-sized sphenopsid of Bear Island, up to 20 m tall."
+ },
+ {
+  "id": "xinicaulis",
+  "commonName": "Xinicaulis",
+  "scientificName": "Xinicaulis lignescens",
+  "group": "Cladoxylopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "canopy",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Early tree whose trunk grew by tearing and repairing hundreds of wood strands."
+ },
+ {
+  "id": "gilboaphyton",
+  "commonName": "Gilboaphyton",
+  "scientificName": "Gilboaphyton",
+  "group": "Lycopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "climber",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Scrambling clubmoss that climbed the trunks of the Gilboa forest."
+ },
+ {
+  "id": "eviostachya",
+  "commonName": "Eviostachya",
+  "scientificName": "Eviostachya hoegii",
+  "group": "Horsetail",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Early sphenopsid with whorled branches and cones."
+ },
+ {
+  "id": "moresnetia",
+  "commonName": "Moresnetia",
+  "scientificName": "Moresnetia zalesskyi",
+  "group": "Seed fern",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Late Devonian seed plant with cupped seeds."
+ },
+ {
+  "id": "aneurophyton",
+  "commonName": "Aneurophyton",
+  "scientificName": "Aneurophyton germanicum",
+  "group": "Progymnosperm",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Woody shrub several metres tall, a forerunner of seed plants."
+ },
+ {
+  "id": "hyenia",
+  "commonName": "Hyenia",
+  "scientificName": "Hyenia elegans",
+  "group": "Cladoxylopsid",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Small plant with forked branchlets rising from a creeping stem."
+ },
+ {
+  "id": "taeniocrada",
+  "commonName": "Taeniocrada",
+  "scientificName": "Taeniocrada decheniana",
+  "group": "Early vascular plant",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Ribbon-stemmed plant growing in shallow Early Devonian water."
+ },
+ {
+  "id": "renalia",
+  "commonName": "Renalia",
+  "scientificName": "Renalia hueberi",
+  "group": "Early vascular plant",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Forked stems with kidney-shaped sporangia, from Gaspé."
+ },
+ {
+  "id": "lyonophyton",
+  "commonName": "Lyonophyton",
+  "scientificName": "Lyonophyton rhyniensis",
+  "group": "Gametophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Cup-topped sexual generation of Aglaophyton, from the Rhynie chert."
+ },
+ {
+  "id": "ventarura",
+  "commonName": "Ventarura",
+  "scientificName": "Ventarura lyonii",
+  "group": "Zosterophyll",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Zosterophyll of the Rhynie hot-spring flora."
+ },
+ {
+  "id": "crenaticaulis",
+  "commonName": "Crenaticaulis",
+  "scientificName": "Crenaticaulis verruculosus",
+  "group": "Zosterophyll",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Barren"
+  ],
+  "description": "Zosterophyll with toothed stems and coiled tips."
+ },
+ {
+  "id": "trimerophyton",
+  "commonName": "Trimerophyton",
+  "scientificName": "Trimerophyton robustius",
+  "group": "Trimerophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Mossland",
+   "Wetland"
+  ],
+  "description": "Stout three-forked stems topped with clusters of sporangia."
+ },
+ {
+  "id": "metzgeriothallus",
+  "commonName": "Metzgeriothallus",
+  "scientificName": "Metzgeriothallus sharonae",
+  "group": "Liverwort",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "Mossland"
+  ],
+  "description": "Ribbon-like Middle Devonian liverwort from New York."
+ },
+ {
+  "id": "pallaviciniites",
+  "commonName": "Pallaviciniites",
+  "scientificName": "Pallaviciniites devonicus",
+  "group": "Liverwort",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland"
+  ],
+  "description": "Leafy-winged thalloid liverwort of the Late Devonian."
+ },
+ {
+  "id": "archaeocalamites",
+  "commonName": "Archaeocalamites",
+  "scientificName": "Archaeocalamites radiatus",
+  "group": "Horsetail",
+  "firstAge": "Devonian",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Ribbed horsetail stems with forked leaves, a forerunner of Calamites."
+ },
+ {
+  "id": "eochara",
+  "commonName": "Eochara",
+  "scientificName": "Eochara wickendeni",
+  "group": "Charophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "The oldest known member of the stonewort order Charales."
+ },
+ {
+  "id": "sycidium",
+  "commonName": "Sycidium",
+  "scientificName": "Sycidium",
+  "group": "Charophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Charophyte with ribbed, lime-encased egg capsules."
+ },
+ {
+  "id": "moellerina",
+  "commonName": "Moellerina",
+  "scientificName": "Moellerina greenei",
+  "group": "Charophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Devonian stonewort with spiralled gyrogonites."
+ },
+ {
+  "id": "issinella",
+  "commonName": "Issinella",
+  "scientificName": "Issinella",
+  "group": "Calcareous alga",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Lime-walled tubular alga of Late Devonian shallow seas."
+ },
+ {
+  "id": "spongiophyton",
+  "commonName": "Spongiophyton",
+  "scientificName": "Spongiophyton",
+  "group": "Lichen",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Cave"
+  ],
+  "description": "Pitted, leathery thalli thought to be an early lichen."
+ },
+ {
+  "id": "cyanolichenomycites",
+  "commonName": "Cyanolichenomycites",
+  "scientificName": "Cyanolichenomycites devonicus",
+  "group": "Lichen",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Early Devonian lichen with cyanobacterial partners, from the Welsh Borderland."
+ },
+ {
+  "id": "nematoplexus",
+  "commonName": "Nematoplexus",
+  "scientificName": "Nematoplexus rhyniensis",
+  "group": "Nematophyte",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Tangled tubes of a nematophyte from the Rhynie chert."
+ },
+ {
+  "id": "palaeoblastocladia",
+  "commonName": "Palaeoblastocladia",
+  "scientificName": "Palaeoblastocladia milleri",
+  "group": "Chytrid fungus",
+  "firstAge": "Devonian",
+  "lastAge": "Devonian",
+  "layer": "under",
+  "terrains": [
+   "Rock",
+   "Lakebed"
+  ],
+  "description": "Tiny chytrid fungus living on dead Rhynie chert plants."
+ },
+ {
+  "id": "paralycopodites",
+  "commonName": "Paralycopodites",
+  "scientificName": "Paralycopodites brevifolius",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Scale tree that branched early into a broad crown; a coal-ball favourite."
+ },
+ {
+  "id": "synchysidendron",
+  "commonName": "Synchysidendron",
+  "scientificName": "Synchysidendron",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp"
+  ],
+  "description": "Scale tree of the Pennsylvanian peat swamps, long confused with Lepidodendron."
+ },
+ {
+  "id": "ulodendron",
+  "commonName": "Ulodendron",
+  "scientificName": "Ulodendron majus",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Lycopsid trunk marked with two rows of big round scars where branches fell away."
+ },
+ {
+  "id": "bothrodendron",
+  "commonName": "Bothrodendron",
+  "scientificName": "Bothrodendron punctatum",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "Hill"
+  ],
+  "description": "Smooth-barked scale tree with tiny, widely spaced leaf scars."
+ },
+ {
+  "id": "calamodendron",
+  "commonName": "Calamodendron",
+  "scientificName": "Calamodendron",
+  "group": "Horsetail",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Calamite with thick, banded wood: the woodiest of the tree horsetails."
+ },
+ {
+  "id": "pitus",
+  "commonName": "Pitus",
+  "scientificName": "Pitus primaeva",
+  "group": "Gymnosperm",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Big Early Carboniferous tree known from logs a metre thick buried in Scottish volcanic ash."
+ },
+ {
+  "id": "mesoxylon",
+  "commonName": "Mesoxylon",
+  "scientificName": "Mesoxylon",
+  "group": "Cordaitale",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Cordaitean shrub-tree of the coal swamps, perhaps growing in mangrove-like stands."
+ },
+ {
+  "id": "swillingtonia",
+  "commonName": "Swillingtonia",
+  "scientificName": "Swillingtonia denticulata",
+  "group": "Conifer",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Desert"
+  ],
+  "description": "Among the oldest known conifers, from Pennsylvanian Yorkshire."
+ },
+ {
+  "id": "megaphyton",
+  "commonName": "Megaphyton",
+  "scientificName": "Megaphyton",
+  "group": "Tree fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie",
+   "Wetland",
+   "Rainforest"
+  ],
+  "description": "Marattialean tree fern whose fronds grew in two rows down the trunk."
+ },
+ {
+  "id": "sutcliffia",
+  "commonName": "Sutcliffia",
+  "scientificName": "Sutcliffia insignis",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp"
+  ],
+  "description": "Medullosan seed fern with a strangely tangled stem."
+ },
+ {
+  "id": "noeggerathiopsis",
+  "commonName": "Noeggerathiopsis",
+  "scientificName": "Noeggerathiopsis hislopii",
+  "group": "Cordaitale",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Strap-leaved cordaite of the cold Gondwana lands as the great ice age waned."
+ },
+ {
+  "id": "cathaysiodendron",
+  "commonName": "Cathaysiodendron",
+  "scientificName": "Cathaysiodendron",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "CoalSwamp",
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Scale tree of the Cathaysian coal swamps of China."
+ },
+ {
+  "id": "odontopteris",
+  "commonName": "Odontopteris",
+  "scientificName": "Odontopteris",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "CoalSwamp",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Seed fern with broad, blunt leaflets joined at the base."
+ },
+ {
+  "id": "macroneuropteris",
+  "commonName": "Macroneuropteris",
+  "scientificName": "Macroneuropteris scheuchzeri",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Big-leafleted seed fern covered in fine hairs, common in coal shales."
+ },
+ {
+  "id": "eusphenopteris",
+  "commonName": "Eusphenopteris",
+  "scientificName": "Eusphenopteris",
+  "group": "Seed fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "Hill"
+  ],
+  "description": "Lacy foliage of scrambling lyginopterid seed ferns."
+ },
+ {
+  "id": "corynepteris",
+  "commonName": "Corynepteris",
+  "scientificName": "Corynepteris",
+  "group": "Fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Zygopterid fern with clusters of big spore sacs."
+ },
+ {
+  "id": "ankyropteris",
+  "commonName": "Ankyropteris",
+  "scientificName": "Ankyropteris",
+  "group": "Fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "Rainforest"
+  ],
+  "description": "Small fern that clambered over the trunks of tree ferns."
+ },
+ {
+  "id": "stauropteris",
+  "commonName": "Stauropteris",
+  "scientificName": "Stauropteris oldhamia",
+  "group": "Fern-like plant",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp"
+  ],
+  "description": "Leafless, bushy little fern relative of the coal-swamp floor."
+ },
+ {
+  "id": "polysporia",
+  "commonName": "Polysporia",
+  "scientificName": "Polysporia mirabilis",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp"
+  ],
+  "description": "Shrubby lycopsid with a cone on each branch tip."
+ },
+ {
+  "id": "paurodendron",
+  "commonName": "Paurodendron",
+  "scientificName": "Paurodendron fraipontii",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Tiny spikemoss-like lycopsid known from coal balls."
+ },
+ {
+  "id": "oxroadia",
+  "commonName": "Oxroadia",
+  "scientificName": "Oxroadia gracilis",
+  "group": "Lycopsid",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Small herbaceous lycopsid of Early Carboniferous Scotland."
+ },
+ {
+  "id": "senftenbergia",
+  "commonName": "Senftenbergia",
+  "scientificName": "Senftenbergia",
+  "group": "Fern",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Early relative of the climbing ferns (Schizaeales)."
+ },
+ {
+  "id": "dicranophyllum",
+  "commonName": "Dicranophyllum",
+  "scientificName": "Dicranophyllum gallicum",
+  "group": "Gymnosperm",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Desert",
+   "FernPrairie"
+  ],
+  "description": "Forked, needle-leaved plant of dry Late Paleozoic uplands."
+ },
+ {
+  "id": "muscites",
+  "commonName": "Muscites",
+  "scientificName": "Muscites bertrandii",
+  "group": "Moss",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "Hill"
+  ],
+  "description": "One of the few Carboniferous mosses known, from French coal measures."
+ },
+ {
+  "id": "hepaticites",
+  "commonName": "Hepaticites",
+  "scientificName": "Hepaticites kidstonii",
+  "group": "Liverwort",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "ground",
+  "terrains": [
+   "CoalSwamp",
+   "FernPrairie"
+  ],
+  "description": "Leafy liverwort from the Pennsylvanian coal measures."
+ },
+ {
+  "id": "paracalamites",
+  "commonName": "Paracalamites",
+  "scientificName": "Paracalamites",
+  "group": "Horsetail",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "CoalSwamp",
+   "Wetland"
+  ],
+  "description": "Horsetail of the cool Angaran and Gondwanan floodplains."
+ },
+ {
+  "id": "beresella",
+  "commonName": "Beresella",
+  "scientificName": "Beresella",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Tube-shaped dasyclad alga of Carboniferous shelf seas."
+ },
+ {
+  "id": "epimastopora",
+  "commonName": "Epimastopora",
+  "scientificName": "Epimastopora",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Dasyclad alga with a pitted sleeve of lime."
+ },
+ {
+  "id": "calcifolium",
+  "commonName": "Calcifolium",
+  "scientificName": "Calcifolium okense",
+  "group": "Alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Leaf-like calcareous alga of Russian Carboniferous seas."
+ },
+ {
+  "id": "aphralysia",
+  "commonName": "Aphralysia",
+  "scientificName": "Aphralysia",
+  "group": "Alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Encrusting alga that coated shells and grains."
+ },
+ {
+  "id": "mycocarpon",
+  "commonName": "Mycocarpon",
+  "scientificName": "Mycocarpon",
+  "group": "Fungus",
+  "firstAge": "Carboniferous",
+  "lastAge": "Carboniferous",
+  "layer": "under",
+  "terrains": [
+   "Rock"
+  ],
+  "description": "Tiny round fungal spore cases found in coal balls."
+ },
+ {
+  "id": "reinschia",
+  "commonName": "Reinschia",
+  "scientificName": "Reinschia australis",
+  "group": "Green alga",
+  "firstAge": "Carboniferous",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Lakebed"
+  ],
+  "description": "Oily colonial alga whose remains make torbanite, the boghead coal."
+ },
+ {
+  "id": "otovicia",
+  "commonName": "Otovicia",
+  "scientificName": "Otovicia hypnoides",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Desert",
+   "FernPrairie"
+  ],
+  "description": "Walchian conifer of the dry Early Permian of Europe."
+ },
+ {
+  "id": "ernestiodendron",
+  "commonName": "Ernestiodendron",
+  "scientificName": "Ernestiodendron filiciforme",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Early conifer with flat, fern-like sprays of needles."
+ },
+ {
+  "id": "pseudovoltzia",
+  "commonName": "Pseudovoltzia",
+  "scientificName": "Pseudovoltzia liebeana",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Desert",
+   "Wetland"
+  ],
+  "description": "Voltzian conifer of the Zechstein sea shores."
+ },
+ {
+  "id": "majonica",
+  "commonName": "Majonica",
+  "scientificName": "Majonica alpina",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "Desert"
+  ],
+  "description": "Small conifer from the Late Permian Bletterbach gorge in the Dolomites."
+ },
+ {
+  "id": "quadrocladus",
+  "commonName": "Quadrocladus",
+  "scientificName": "Quadrocladus",
+  "group": "Conifer",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill"
+  ],
+  "description": "Late Permian conifer with dense, short-needled shoots."
+ },
+ {
+  "id": "trichopitys",
+  "commonName": "Trichopitys",
+  "scientificName": "Trichopitys heteromorpha",
+  "group": "Ginkgophyte",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "The oldest known ginkgophyte, with thread-like forked leaves."
+ },
+ {
+  "id": "sphenobaiera",
+  "commonName": "Sphenobaiera",
+  "scientificName": "Sphenobaiera",
+  "group": "Ginkgophyte",
+  "firstAge": "Permian",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Ginkgo relative with wedge-shaped, deeply split leaves."
+ },
+ {
+  "id": "gigantonoclea",
+  "commonName": "Gigantonoclea",
+  "scientificName": "Gigantonoclea",
+  "group": "Gigantopterid",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "climber",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Gigantopterid with huge, net-veined leaves, climbing through Cathaysian forests."
+ },
+ {
+  "id": "crossozamia",
+  "commonName": "Crossozamia",
+  "scientificName": "Crossozamia",
+  "group": "Cycad",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "FernPrairie"
+  ],
+  "description": "Early cycad from the Permian of China."
+ },
+ {
+  "id": "supaia",
+  "commonName": "Supaia",
+  "scientificName": "Supaia thinnfeldioides",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Peltasperm seed fern of the dry red beds of the Grand Canyon."
+ },
+ {
+  "id": "comia",
+  "commonName": "Comia",
+  "scientificName": "Comia",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Seed fern of the Late Permian Angaran and Russian floras."
+ },
+ {
+  "id": "emplectopteris",
+  "commonName": "Emplectopteris",
+  "scientificName": "Emplectopteris triangularis",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Cathaysian seed fern that bore its seeds right on its leaflets."
+ },
+ {
+  "id": "trizygia",
+  "commonName": "Trizygia",
+  "scientificName": "Trizygia speciosa",
+  "group": "Horsetail",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Gondwanan sphenophyll with leaves in lopsided whorls of three pairs."
+ },
+ {
+  "id": "protosphagnum",
+  "commonName": "Protosphagnum",
+  "scientificName": "Protosphagnum nervatum",
+  "group": "Moss",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Angaran moss with cells like those of peat mosses."
+ },
+ {
+  "id": "tatarina",
+  "commonName": "Tatarina",
+  "scientificName": "Tatarina",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Desert",
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Peltasperm shrub of the dry Late Permian of Russia."
+ },
+ {
+  "id": "phylladoderma",
+  "commonName": "Phylladoderma",
+  "scientificName": "Phylladoderma",
+  "group": "Seed fern",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Thick-leaved peltasperm of the Late Permian Angaran floodplains."
+ },
+ {
+  "id": "lycopodiopsis",
+  "commonName": "Lycopodiopsis",
+  "scientificName": "Lycopodiopsis derbyi",
+  "group": "Lycopsid",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Lycopsid of the Permian Paraná Basin in Brazil."
+ },
+ {
+  "id": "pseudoctenis",
+  "commonName": "Pseudoctenis",
+  "scientificName": "Pseudoctenis",
+  "group": "Cycad",
+  "firstAge": "Permian",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest",
+   "FernPrairie",
+   "Hill"
+  ],
+  "description": "Cycad with long, comb-like leaves."
+ },
+ {
+  "id": "permocalculus",
+  "commonName": "Permocalculus",
+  "scientificName": "Permocalculus",
+  "group": "Red alga",
+  "firstAge": "Permian",
+  "lastAge": "Cretaceous",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Lime-crusted red alga of warm shelf seas from the Permian to the Cretaceous."
+ },
+ {
+  "id": "gyroporella",
+  "commonName": "Gyroporella",
+  "scientificName": "Gyroporella",
+  "group": "Green alga",
+  "firstAge": "Permian",
+  "lastAge": "Triassic",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Dasyclad alga with whorls of fine branches."
+ },
+ {
+  "id": "macroporella",
+  "commonName": "Macroporella",
+  "scientificName": "Macroporella",
+  "group": "Green alga",
+  "firstAge": "Permian",
+  "lastAge": "Triassic",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Dasyclad with a pitted, finger-like sleeve of lime."
+ },
+ {
+  "id": "pseudovermiporella",
+  "commonName": "Pseudovermiporella",
+  "scientificName": "Pseudovermiporella",
+  "group": "Alga",
+  "firstAge": "Permian",
+  "lastAge": "Permian",
+  "layer": "under",
+  "terrains": [
+   "Seabed"
+  ],
+  "description": "Encrusting, worm-like alga of Permian reefs."
+ },
+ {
+  "id": "voltziopsis",
+  "commonName": "Voltziopsis",
+  "scientificName": "Voltziopsis africana",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Southern voltzian conifer of the earliest Triassic."
+ },
+ {
+  "id": "heidiphyllum",
+  "commonName": "Heidiphyllum",
+  "scientificName": "Heidiphyllum elongatum",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Strap-leaved conifer that grew in dense stands along Gondwanan rivers."
+ },
+ {
+  "id": "rissikia",
+  "commonName": "Rissikia",
+  "scientificName": "Rissikia media",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Early podocarp-like conifer of Gondwana."
+ },
+ {
+  "id": "woodworthia",
+  "commonName": "Woodworthia",
+  "scientificName": "Woodworthia arizonica",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill"
+  ],
+  "description": "Petrified Forest conifer with short shoot traces all along its logs."
+ },
+ {
+  "id": "schilderia",
+  "commonName": "Schilderia",
+  "scientificName": "Schilderia adamanica",
+  "group": "Gymnosperm",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "canopy",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Petrified Forest tree with distinctive wood; its relatives are still debated."
+ },
+ {
+  "id": "ginkgoites",
+  "commonName": "Ginkgoites",
+  "scientificName": "Ginkgoites",
+  "group": "Ginkgophyte",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "FernPrairie",
+   "Hill",
+   "Wetland"
+  ],
+  "description": "Fossil ginkgo leaves with broad, lobed fans, found worldwide in the Mesozoic."
+ },
+ {
+  "id": "nilssonia",
+  "commonName": "Nilssonia",
+  "scientificName": "Nilssonia",
+  "group": "Cycad",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "canopy",
+  "terrains": [
+   "Rainforest",
+   "FernPrairie",
+   "Wetland"
+  ],
+  "description": "Cycad with long, ribbon-like leaves, common across the Mesozoic."
+ },
+ {
+  "id": "hirmeriella",
+  "commonName": "Hirmeriella",
+  "scientificName": "Hirmeriella muensteri",
+  "group": "Conifer",
+  "firstAge": "Triassic",
+  "lastAge": "Jurassic",
+  "layer": "canopy",
+  "terrains": [
+   "Desert",
+   "Hill",
+   "FernPrairie"
+  ],
+  "description": "Cheirolepid conifer whose pollen dominates the Triassic-Jurassic boundary."
+ },
+ {
+  "id": "pterophyllum",
+  "commonName": "Pterophyllum",
+  "scientificName": "Pterophyllum",
+  "group": "Bennettitale",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "Bennettitalean with neatly ranked, square-ended leaflets."
+ },
+ {
+  "id": "anomozamites",
+  "commonName": "Anomozamites",
+  "scientificName": "Anomozamites",
+  "group": "Bennettitale",
+  "firstAge": "Triassic",
+  "lastAge": "Cretaceous",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Wetland",
+   "Hill"
+  ],
+  "description": "Small bennettitalean shrub with short, uneven leaflets."
+ },
+ {
+  "id": "wielandiella",
+  "commonName": "Wielandiella",
+  "scientificName": "Wielandiella angustifolia",
+  "group": "Bennettitale",
+  "firstAge": "Triassic",
+  "lastAge": "Jurassic",
+  "layer": "ground",
+  "terrains": [
+   "FernPrairie",
+   "Hill"
+  ],
+  "description": "Slender, forking bennettitalean bush with small flower-like cones."
+ },
+ {
+  "id": "leptocycas",
+  "commonName": "Leptocycas",
+  "scientificName": "Leptocycas gracilis",
+  "group": "Cycad",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "description": "Slender-stemmed early cycad from Late Triassic North Carolina."
+ },
+ {
+  "id": "sanmiguelia",
+  "commonName": "Sanmiguelia",
+  "scientificName": "Sanmiguelia lewisii",
+  "group": "Seed plant",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "Wetland",
+   "FernPrairie"
+  ],
+  "description": "Puzzling plant with pleated, palm-like leaves, once claimed as a flowering plant."
+ },
+ {
+  "id": "xylopteris",
+  "commonName": "Xylopteris",
+  "scientificName": "Xylopteris",
+  "group": "Seed fern",
+  "firstAge": "Triassic",
+  "lastAge": "Triassic",
+  "layer": "ground",
+  "terrains": [
+   "Hill",
+   "Desert",
+   "FernPrairie"
+  ],
+  "description": "Corystosperm with fine, needle-like leaflets, a dry-ground cousin of Dicroidium."
+ }
+]

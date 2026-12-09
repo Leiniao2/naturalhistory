@@ -17,9 +17,11 @@ namespace NaturalHistory.UI
     // and the loading screen's tips), the geological periods (ages.json), the realms players
     // choose (factions.json: their abilities and iconic animals), the bioworks (bioworks.json),
     // the natural disasters (NaturalEvents), the ground (Grounds) and the plants (PlantCatalog).
-    // Each is a list with a
-    // search box over names; where the entries belong to periods (animals, items, plants) the
-    // periods run down the left (each with its entries, and All). The entry on the right shows its
+    // Each is a list with a search box over names; where the entries belong to periods (animals,
+    // plants) the periods run down the left (each with its entries, and All); the Functions and
+    // Behaviors items, which belong to no period (a species can have one whenever its body plan
+    // and way of life allow), have their categories there instead (Locomotion, Perception...).
+    // The entry on the right shows its
     // picture if it has one, names, facts and description; an animal's also shows how it fights
     // and the species it evolves from and into (click one to go there), and buttons open the
     // trees from it. Names of other entries in an entry's text (a terrain in a realm's ability, a
@@ -37,10 +39,12 @@ namespace NaturalHistory.UI
         {
             public string name, sub, english;   // shown name, the line under it, and the untranslated name (searched too)
             public int first = -1, last = -1;   // the GeologicalAge span it belongs to; -1: no period
+            public string category;             // the items' category (their tree branch), shown down the left instead of periods
             public SpeciesDefinition species;   // an animal's entry
             public Func<string> facts;          // the lines under the name
             public string description;          // already translated
             public Texture2D icon;              // a picture, if it has one (items)
+            public EncyclopediaPictures.Picture picture; // else a rendered model or a painting (plants, bioworks, ground, disasters)
             public Color? swatch;               // else a colour for its thumbnail (plants, ground)
         }
 
@@ -48,6 +52,7 @@ namespace NaturalHistory.UI
         private readonly ScrollView periods;
         private Tab tab = Tab.Animals;
         private int period = -1; // GeologicalAge shown, -1 = all
+        private string category; // the items' category shown, null = all (tabs with categories)
         private bool periodsCollapsed; // the period column folded to a thin strip, for a wider list
         private readonly ListView list;
         private readonly TextField search;
@@ -105,6 +110,7 @@ namespace NaturalHistory.UI
             search.RegisterValueChangedCallback(_ => Filter());
             foreach (var label in new[] { statsLabel, combatLabel, descriptionLabel })
                 label.RegisterCallback<UnityEngine.UIElements.Experimental.PointerUpLinkTagEvent>(ev => FollowLink(ev.linkID));
+            overlay.schedule.Execute(EncyclopediaPictures.Pump).Every(1); // the rows' pictures, a few a frame
             Loc.Changed += () =>
             {
                 entries.Clear(); picked.Clear(); current = null; linkTargets = null;
@@ -120,6 +126,7 @@ namespace NaturalHistory.UI
             var e = speciesId != null ? Of(Tab.Animals).FirstOrDefault(x => x.species.id == speciesId) : null;
             if (e != null) tab = Tab.Animals;
             if (e != null && !InPeriod(e)) period = e.first;
+            if (e != null && !InCategory(e)) category = null;
             if (e != null && !Matches(e)) search.SetValueWithoutNotify("");
             BuildTabs();
             Filter();
@@ -148,6 +155,7 @@ namespace NaturalHistory.UI
             if (current != null) picked[tab] = current;
             tab = t;
             current = null;
+            category = null;
             BuildTabs();
             Filter();
             Select(picked.TryGetValue(t, out var last) && shown.Contains(last) ? last : shown.FirstOrDefault());
@@ -175,6 +183,7 @@ namespace NaturalHistory.UI
         }
 
         private bool HasPeriods => Of(tab).Any(e => e.first >= 0);
+        private bool HasCategories => Of(tab).Any(e => e.category != null);
 
         // ---------- The tabs' entries ----------
 
@@ -194,21 +203,26 @@ namespace NaturalHistory.UI
             })
             .OrderBy(e => e.first).ThenBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
-        // Functions or Behaviors items, by the period they can first be had in, then by branch
-        private static List<Entry> Items(ProgressionTree tree, bool function) => tree.Nodes
-            .Select(n => new Entry
-            {
-                name = Loc.T(n.displayName), english = n.displayName,
-                sub = Loc.T(tree.BranchName(n.branch)) + "  ·  " + Loc.F("From the {0}", Loc.T(n.age)),
-                first = AgeIndex(n.age), last = (int)GeologicalAge.Quaternary,
-                icon = TraitIcons.Get(function, n.id), description = Loc.T(n.description),
-                facts = () => ItemFacts(tree, n),
-            })
-            .OrderBy(e => e.first).ThenBy(e => e.sub, StringComparer.CurrentCultureIgnoreCase).ThenBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        // Functions or Behaviors items, by category (their branch, in the tree's order), then by name
+        private static List<Entry> Items(ProgressionTree tree, bool function)
+        {
+            var order = tree.Branches.Select(b => b.id).ToList();
+            return tree.Nodes
+                .Select(n => (n, entry: new Entry
+                {
+                    name = Loc.T(n.displayName), english = n.displayName,
+                    sub = Loc.T(tree.BranchName(n.branch)), category = Loc.T(tree.BranchName(n.branch)),
+                    icon = TraitIcons.Get(function, n.id), description = Loc.T(n.description),
+                    facts = () => ItemFacts(tree, n),
+                }))
+                .OrderBy(x => order.IndexOf(x.n.branch) is int i && i >= 0 ? i : int.MaxValue)
+                .ThenBy(x => x.entry.name, StringComparer.CurrentCultureIgnoreCase)
+                .Select(x => x.entry).ToList();
+        }
 
         private static string ItemFacts(ProgressionTree tree, TreeNodeDefinition n)
         {
-            var lines = new List<string> { Loc.T(tree.BranchName(n.branch)), Loc.F("From the {0}", Loc.T(n.age)) };
+            var lines = new List<string> { Loc.T(tree.BranchName(n.branch)) };
             if (n.prerequisites is { Count: > 0 })
                 lines.Add(Loc.F("Needs: {0}", string.Join(", ", n.prerequisites.Select(id => Loc.T(tree.Get(id)?.displayName ?? id)))));
             if (n.cost <= 0 && (n.prerequisites == null || n.prerequisites.Count == 0)) lines.Add(Loc.T("Every species that can have it starts with it"));
@@ -334,7 +348,7 @@ namespace NaturalHistory.UI
             {
                 name = Loc.T(w.name), english = w.name, description = Loc.T(w.description),
                 sub = string.Join(", ", w.terrains.Select(Place)),
-                facts = () => BioworkFacts(w),
+                facts = () => BioworkFacts(w), picture = EncyclopediaPictures.Biowork(w),
             })
             .OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
@@ -365,7 +379,7 @@ namespace NaturalHistory.UI
                 {
                     name = Loc.T(NaturalEvents.Names[i]), english = NaturalEvents.Names[i],
                     description = i < NaturalEvents.Descriptions.Length ? Loc.T(NaturalEvents.Descriptions[i]) : "",
-                    facts = () => DisasterFacts(kind),
+                    facts = () => DisasterFacts(kind), picture = EncyclopediaPictures.Disaster(kind),
                 });
             }
             return list;
@@ -410,7 +424,8 @@ namespace NaturalHistory.UI
         // Every kind of ground, then the landforms on it and those of the sea floor
         private static List<Entry> Ground()
         {
-            var types = Resources.LoadAll<TerrainType>("Terrains").GroupBy(t => t.kind).ToDictionary(g => g.Key, g => g.First());
+            var types = Resources.LoadAll<TerrainType>("Terrains").GroupBy(t => t.kind) // (Plains has no colour of its own)
+                .ToDictionary(g => g.Key, g => g.FirstOrDefault(t => t.name == g.Key.ToString()) ?? g.First());
             var list = new List<Entry>();
             foreach (TerrainKind k in Enum.GetValues(typeof(TerrainKind)))
             {
@@ -419,13 +434,15 @@ namespace NaturalHistory.UI
                 {
                     name = EraFlora.DisplayName(k), english = k.ToString(), description = Loc.T(Grounds.Describe(k)),
                     sub = Loc.T(type != null && type.IsWater ? "Water" : "Land"),
-                    swatch = type != null ? type.color : null,
+                    swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
                 });
             }
             foreach (var f in Grounds.Features)
-                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Landform") });
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Landform"),
+                                     picture = EncyclopediaPictures.Feature(f.Key) });
             foreach (var f in Grounds.UnderFeatures)
-                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Under the surface") });
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Under the surface"),
+                                     picture = EncyclopediaPictures.Under(f.Key) });
             return list;
         }
 
@@ -434,7 +451,7 @@ namespace NaturalHistory.UI
             {
                 name = Loc.T(p.commonName), english = p.commonName + " " + p.scientificName + " " + Loc.T(p.group ?? ""),
                 sub = Span(p.firstAge, p.lastAge), first = (int)p.First, last = (int)p.Last,
-                swatch = p.Tint, description = Loc.T(p.description),
+                swatch = p.Tint, picture = EncyclopediaPictures.Plant(p), description = Loc.T(p.description),
                 facts = () => PlantFacts(p),
             })
             .OrderBy(e => e.first).ThenBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -469,11 +486,12 @@ namespace NaturalHistory.UI
         // In the period shown: it belongs to it (or has no period)
         private static bool AliveIn(Entry e, int age) => e.first < 0 || (e.first <= age && age <= e.last);
         private bool InPeriod(Entry e) => period < 0 || !HasPeriods || AliveIn(e, period);
+        private bool InCategory(Entry e) => category == null || !HasCategories || e.category == category;
 
         private void Filter()
         {
             shown.Clear();
-            shown.AddRange(Of(tab).Where(e => InPeriod(e) && Matches(e)));
+            shown.AddRange(Of(tab).Where(e => InPeriod(e) && InCategory(e) && Matches(e)));
             count.text = Loc.F(tab == Tab.Animals ? "{0} species" : "{0} entries", shown.Count);
             BuildPeriods();
             list.RefreshItems();
@@ -482,20 +500,28 @@ namespace NaturalHistory.UI
             else list.ClearSelection();
         }
 
-        // A fold button, then All and one button per period with how many of its entries match the
-        // search. Folded, only the button is left (the list keeps the period it shows). Not for
-        // tabs whose entries have no period.
+        // A fold button, then All and one button per period (or, for the items, per category) with
+        // how many of its entries match the search. Folded, only the button is left (the list keeps
+        // what it shows). Not for tabs whose entries have neither.
         private void BuildPeriods()
         {
             periods.Clear();
-            periods.style.display = HasPeriods ? DisplayStyle.Flex : DisplayStyle.None;
-            if (!HasPeriods) return;
+            bool categories = HasCategories;
+            periods.style.display = HasPeriods || categories ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!HasPeriods && !categories) return;
             periods.EnableInClassList("collapsed", periodsCollapsed);
             var fold = new Button(() => { periodsCollapsed = !periodsCollapsed; BuildPeriods(); })
-                { text = periodsCollapsed ? "▶" : "◀", tooltip = Loc.T("Periods") }.WithClass("encyclopedia-period-fold");
+                { text = periodsCollapsed ? "▶" : "◀", tooltip = Loc.T(categories ? "Categories" : "Periods") }.WithClass("encyclopedia-period-fold");
             periods.Add(fold);
             if (periodsCollapsed) return;
             var matching = Of(tab).Where(Matches).ToList();
+            if (categories)
+            {
+                AddFacet(null, Loc.T("All categories"), matching.Count, category == null);
+                foreach (var c in Of(tab).Select(e => e.category).Where(c => c != null).Distinct())
+                    AddFacet(c, c, matching.Count(e => e.category == c), category == c);
+                return;
+            }
             AddPeriod(-1, Loc.T("All periods"), matching.Count);
             foreach (GeologicalAge age in Enum.GetValues(typeof(GeologicalAge)))
                 AddPeriod((int)age, Loc.T(age.ToString()), matching.Count(e => AliveIn(e, (int)age)));
@@ -511,6 +537,24 @@ namespace NaturalHistory.UI
             periods.Add(button);
         }
 
+        private void AddFacet(string c, string label, int n, bool selected)
+        {
+            var button = new Button(() => SetCategory(c)).WithClass("encyclopedia-period");
+            button.Add(new Label(label) { pickingMode = PickingMode.Ignore });
+            button.Add(new Label(n.ToString()) { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-period-count"));
+            button.EnableInClassList("selected", selected);
+            button.EnableInClassList("empty", n == 0);
+            periods.Add(button);
+        }
+
+        private void SetCategory(string c)
+        {
+            if (c == category) return;
+            category = c;
+            Filter();
+            Select(current != null && shown.Contains(current) ? current : shown.FirstOrDefault());
+        }
+
         private void SetPeriod(int age)
         {
             if (age == period) return;
@@ -523,6 +567,7 @@ namespace NaturalHistory.UI
         {
             if (e == null) { Show(null); return; }
             if (!InPeriod(e)) { period = e.first; Filter(); }
+            if (!InCategory(e)) { category = null; Filter(); }
             if (!shown.Contains(e)) { search.SetValueWithoutNotify(""); Filter(); }
             int i = shown.IndexOf(e);
             Show(e);
@@ -546,17 +591,38 @@ namespace NaturalHistory.UI
             if (index < 0 || index >= shown.Count) return;
             var e = shown[index];
             var thumb = row.Q(className: "encyclopedia-thumb");
-            bool hasThumb = e.species != null || e.icon != null || e.swatch != null;
+            bool hasThumb = e.species != null || e.icon != null || e.picture != null || e.swatch != null;
             thumb.style.display = hasThumb ? DisplayStyle.Flex : DisplayStyle.None;
+            thumb.userData = e;
             thumb.style.backgroundImage = e.species != null ? Picture(e.species)
                                         : e.icon != null ? new StyleBackground(e.icon) : new StyleBackground(StyleKeyword.None);
-            thumb.style.backgroundColor = e.swatch is Color c ? new StyleColor(c) : new StyleColor(StyleKeyword.Null);
+            thumb.style.backgroundColor = e.picture == null && e.swatch is Color c ? new StyleColor(c) : new StyleColor(StyleKeyword.Null);
             thumb.EnableInClassList("icon", e.icon != null);
+            if (e.species == null && e.icon == null && e.picture != null) Thumb(thumb, e);
             row.Q<Label>(className: "encyclopedia-row-name").text = e.name;
             var sub = row.Q<Label>(className: "encyclopedia-row-age");
             sub.text = e.sub ?? "";
             sub.style.display = string.IsNullOrEmpty(e.sub) ? DisplayStyle.None : DisplayStyle.Flex;
         }
+
+        // The entry's picture once it is rendered (while its row still shows it); its swatch if none can be made
+        private static void Thumb(VisualElement thumb, Entry e)
+        {
+            void Set(Texture tex)
+            {
+                if (thumb.userData != e) return;
+                thumb.style.backgroundImage = ImageOf(tex);
+                thumb.style.backgroundColor = tex == null && e.swatch is Color c ? new StyleColor(c) : new StyleColor(StyleKeyword.Null);
+            }
+            if (e.picture.Soon(Set, () => thumb.userData == e) is Texture now) Set(now);
+        }
+
+        private static StyleBackground ImageOf(Texture tex) => tex switch
+        {
+            RenderTexture rt => UnityEngine.UIElements.Background.FromRenderTexture(rt),
+            Texture2D t      => UnityEngine.UIElements.Background.FromTexture2D(t),
+            _                => new StyleBackground(StyleKeyword.None),
+        };
 
         private static StyleBackground Picture(SpeciesDefinition def)
         {
@@ -582,10 +648,12 @@ namespace NaturalHistory.UI
             }
             if (e.species != null) { ShowSpecies(e.species); return; }
 
-            painting.style.display = e.icon != null ? DisplayStyle.Flex : DisplayStyle.None;
-            painting.style.backgroundImage = e.icon != null ? new StyleBackground(e.icon) : new StyleBackground(StyleKeyword.None);
-            painting.EnableInClassList("model-only", true);
-            painting.EnableInClassList("icon", true);
+            // an item's icon, a painting (filling the frame) or a rendered model
+            var picture = e.icon != null ? e.icon : e.picture?.Now();
+            painting.style.display = picture != null ? DisplayStyle.Flex : DisplayStyle.None;
+            painting.style.backgroundImage = ImageOf(picture);
+            painting.EnableInClassList("model-only", e.icon != null || e.picture is not { Painted: true });
+            painting.EnableInClassList("icon", e.icon != null);
             nameLabel.text = e.name;
             scientificLabel.text = "";
             var facts = e.facts?.Invoke() ?? e.sub ?? "";

@@ -1,0 +1,256 @@
+{
+ "Scale tree": {
+  "es": "Lepidodendron",
+  "it": "Lepidodendron",
+  "pt": "Lepidodendron"
+ },
+ "Royal fern": {
+  "ko": "고비"
+ },
+ "Monkey-puzzle": {
+  "zh": "奇异南洋杉",
+  "ja": "アラウカリア・ミラビリス",
+  "ko": "아라우카리아 미라빌리스",
+  "de": "Araucaria mirabilis",
+  "fr": "Araucaria mirabilis",
+  "es": "Araucaria mirabilis",
+  "it": "Araucaria mirabilis",
+  "pt": "Araucaria mirabilis",
+  "ru": "Араукария мирабилис"
+ },
+ "Cycad": {
+  "it": "Cycas",
+  "pt": "Cica"
+ },
+ "Umbrella pine": {
+  "fr": "Pin parasol du Japon",
+  "es": "Pino sombrilla japonés",
+  "pt": "Pinheiro-guarda-chuva-japonês",
+  "ru": "Сциадопитис"
+ },
+ "Sycamore": {
+  "ja": "プラタナス",
+  "de": "Platane",
+  "fr": "Platane",
+  "es": "Plátano de sombra"
+ },
+ "Palmetto": {
+  "ja": "サバル",
+  "de": "Sabalpalme",
+  "fr": "Sabal",
+  "es": "Sabal",
+  "it": "Sabal",
+  "pt": "Sabal"
+ },
+ "Kapok tree": {
+  "ja": "カポックノキ"
+ },
+ "Red oat grass": {
+  "ja": "メガルカヤ",
+  "ko": "솔새",
+  "de": "Kängurugras"
+ },
+ "Meadow grass": {
+  "pt": "Poa"
+ },
+ "Big bluestem": {
+  "ru": "Андропогон Жерара"
+ },
+ "Sagebrush": {
+  "ko": "쑥"
+ },
+ "Candelabra spurge": {
+  "ja": "ユーフォルビア・カンデラブルム",
+  "ko": "유포르비아 칸델라브룸"
+ },
+ "Purple saxifrage": {
+  "ja": "ムラサキクモマグサ"
+ },
+ "Paddle weed": {
+  "ko": "해호말",
+  "de": "Halophila"
+ },
+ "Oarweed": {
+  "ja": "ラミナリア・ディギタータ",
+  "ko": "라미나리아"
+ },
+ "Bladderwrack": {
+  "it": "Fucus vescicoloso"
+ },
+ "Stonewort": {
+  "ko": "차축조"
+ },
+ "Waterweed": {
+  "ja": "カナダモ",
+  "ko": "엘로데아"
+ },
+ "Scarlet elf cup": {
+  "it": "Peziza scarlatta"
+ },
+ "Green elfcup": {
+  "ja": "ロクショウグサレキンモドキ",
+  "ko": "좀녹청균"
+ },
+ "Earthstar": {
+  "ja": "エリマキツチガキ",
+  "ko": "테두리방귀버섯"
+ },
+ "Red cage fungus": {
+  "es": "Clatro rojo",
+  "it": "Clatro rosso"
+ },
+ "Golden coral fungus": {
+  "ko": "황금싸리버섯"
+ },
+ "Jack-o'-lantern": {
+  "ru": "Омфалотус масличный"
+ },
+ "Coconut flower": {
+  "zh": "椰花菇",
+  "ja": "ネオノトパヌス・ガルドネリ",
+  "ko": "네오노토파누스 가르드네리",
+  "de": "Neonothopanus gardneri",
+  "fr": "Neonothopanus gardneri",
+  "es": "Neonothopanus gardneri",
+  "it": "Neonothopanus gardneri",
+  "pt": "Flor-de-coco",
+  "ru": "Неонотопанус Гарднера"
+ },
+ "Starfish fungus": {
+  "fr": "Aseroë rouge"
+ },
+ "Feather alga": {
+  "fr": "Bryopsis plumeuse",
+  "es": "Bryopsis plumosa",
+  "it": "Bryopsis plumosa",
+  "pt": "Bryopsis plumosa",
+  "ru": "Бриопсис перистый"
+ },
+ "Water milfoil": {
+  "ja": "ホザキノフサモ",
+  "ko": "이삭물수세미"
+ },
+ "Water trumpet": {
+  "pt": "Cryptocoryne"
+ },
+ "Water moss": {
+  "ja": "クロカワゴケ",
+  "ko": "폰티날리스",
+  "de": "Gemeines Brunnenmoos",
+  "ru": "Фонтиналис противопожарный"
+ },
+ "Dead man's fingers": {
+  "ja": "ミル",
+  "ko": "청각",
+  "de": "Codium fragile",
+  "fr": "Codium fragile",
+  "ru": "Кодиум ломкий",
+  "es": "Codium fragile",
+  "it": "Codium fragile",
+  "pt": "Codium fragile"
+ },
+ "Bull kelp": {
+  "fr": "Durvillée antarctique",
+  "es": "Cochayuyo",
+  "ru": "Дурвиллея антарктическая",
+  "it": "Durvillaea antarctica",
+  "pt": "Durvillaea antarctica"
+ },
+ "Red sea plume": {
+  "ja": "カギケノリ",
+  "de": "Asparagopsis",
+  "fr": "Asparagopsis",
+  "es": "Asparagopsis",
+  "it": "Asparagopsis",
+  "pt": "Asparagopsis",
+  "ru": "Аспарагопсис"
+ },
+ "Scarlet temple": {
+  "ja": "アルテルナンテラ・レインキー",
+  "ko": "알테르난테라 레이네키",
+  "de": "Rotes Papageienblatt",
+  "fr": "Alternanthera reineckii",
+  "es": "Alternanthera reineckii",
+  "it": "Alternanthera reineckii",
+  "pt": "Alternanthera reineckii",
+  "ru": "Альтернантера Рейнека"
+ },
+ "Redbud": {
+  "ko": "캐나다박태기나무",
+  "es": "Ciclamor de Canadá",
+  "it": "Albero di Giuda canadese"
+ },
+ "Coral tree": {
+  "ja": "アメリカデイゴ",
+  "es": "Ceibo",
+  "pt": "Corticeira"
+ },
+ "Orchid tree": {
+  "ja": "ホンコンバウヒニア"
+ },
+ "Golden chain tree": {
+  "ko": "금사슬나무"
+ },
+ "Flame of the forest": {
+  "de": "Plossobaum"
+ },
+ "Silk-cotton tree in seed": {
+  "ja": "綿毛をつけたカポックノキ",
+  "ko": "솜털 맺힌 케이폭나무",
+  "it": "Ceiba carica di semi",
+  "ru": "Плодоносящая сейба"
+ },
+ "Tree wisteria": {
+  "zh": "紫藤",
+  "ja": "シナフジ",
+  "ko": "중국등나무",
+  "de": "Chinesischer Blauregen",
+  "fr": "Glycine de Chine",
+  "es": "Glicina china",
+  "it": "Glicine cinese",
+  "pt": "Glicínia-chinesa",
+  "ru": "Глициния китайская"
+ },
+ "Runcaria": {
+  "zh": "伦卡里亚"
+ },
+ "Moresnetia": {
+  "ru": "Морезнетия"
+ },
+ "Gigantonoclea": {
+  "ru": "Гигантоноклея"
+ },
+ "Mosquito fern": {
+  "es": "Azolla"
+ },
+ "Hickory": {
+  "pt": "Carya"
+ },
+ "Carnival candy slime": {
+  "de": "Kelchstäubling"
+ },
+ "Merman's shaving brush": {
+  "es": "Penicillus",
+  "it": "Penicillus",
+  "ru": "Пеницилус"
+ },
+ "Winged kelp": {
+  "de": "Flügeltang"
+ },
+ "Grapevine": {
+  "ko": "포도나무"
+ },
+ "Rattan": {
+  "ja": "トウ",
+  "ko": "라탄"
+ },
+ "Monkey ladder": {
+  "ru": "Энтада гигантская"
+ },
+ "Turtle grass": {
+  "zh": "泰来藻"
+ },
+ "Blue grama": {
+  "fr": "Boutelou gracieux"
+ }
+}
