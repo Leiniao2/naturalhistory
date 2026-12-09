@@ -7,9 +7,10 @@ using UnityEngine;
 
 namespace NaturalHistory.World
 {
-    // The wild animals of the map. The game starts with only the three founding protists: a group of
-    // each for every player (TerritoryManager) and a few wild groups of each far from the habitat
-    // centers. At the end of each turn, wild groups are born on BirthShare of the tiles out of the
+    // The wild animals of the map. A new game starts with StartShare of the map's tiles in wild
+    // groups, StartPerPeriod more for each period later it starts (StartWild): in the Ediacaran a
+    // few of each founding protist far from the habitat centers (the players have a group of each,
+    // TerritoryManager), then the period's animals, born as at the end of a turn. At the end of each turn, wild groups are born on BirthShare of the tiles out of the
     // human's sight and off every player's territory (so near the players too, just past what they
     // see), one on each such tile that something suits, alive in the period the map shows, able to
     // live and eat there with its niche free: often one of the players' species or a relative of one
@@ -30,7 +31,10 @@ namespace NaturalHistory.World
         private const int   AgeStartWild   = 3;  // a new period opens with this many times the wild groups it brought over
         private const int   AgeStartPasses = 8;  // …born in up to this many passes (each AgeStartWild times a turn's)
         private const int   FarFromCenters = 6;  // tiles from every habitat center, at least
-        private const int   WildFounders   = 3;  // wild groups of each founding protist at the start
+        private const int   WildFounders   = 3;  // wild groups of each founding protist at an Ediacaran start
+        private const float StartShare     = 0.016f; // of the map's tiles: the wild groups a game starting in the Ediacaran opens with
+        private const float StartPerPeriod = 0.006f; // …and this many more for each period later it starts
+        private const int   StartPasses    = 12;     // passes of births to get there (each AgeStartWild times a turn's)
         private const float KinShare       = 0.4f; // of the births, the players' species and their kin first
 
         private SpeciesColonies colonies;
@@ -38,6 +42,8 @@ namespace NaturalHistory.World
         private bool turnsHooked;
         private bool foundersDue; // a new map: the wild founders go out once the habitat centers are set
         private bool ageStartDue; // a new period's map is placed: its burst of wild births (AgeStart) is due
+        private bool startDue;     // a new game: its wild groups (StartWild) are due
+        private float startAt;     // (once the fog of war has caught up with the new map)
         private float ageStartAt;  // (once the fog of war has caught up with the new map)
         private GeologicalAge? lastAge; // the period the wild groups were last placed for
         // the game's own wild groups, set aside while Safari Mode fills the map with every species
@@ -89,7 +95,7 @@ namespace NaturalHistory.World
         private void Update() { if (!turnsHooked) HookTurns(); }
 
         // A new map (a new game or a loaded one): no wild groups from the old one
-        private void Forget() { pending.Clear(); foundersDue = true; ageStartDue = false; lastAge = AgeNow; }
+        private void Forget() { pending.Clear(); foundersDue = true; startDue = false; ageStartDue = false; lastAge = AgeNow; }
 
         private static GeologicalAge AgeNow => AgeManager.Instance != null ? AgeManager.Instance.CurrentAge : GeologicalAge.Ediacaran;
 
@@ -105,12 +111,33 @@ namespace NaturalHistory.World
         private void LateUpdate()
         {
             if (ageStartDue && Time.unscaledTime >= ageStartAt) { ageStartDue = false; AgeStart(); }
+            if (startDue && Time.unscaledTime >= startAt) { startDue = false; StartWild(); }
             if (!foundersDue || colonies == null || grid == null || !grid.IsGenerated) return;
             var territory = Territory.TerritoryManager.Instance;
             // (and not the old map's: their tiles were destroyed with it)
             if (territory == null || territory.Centers.Count == 0 || territory.Centers.Any(c => c.Cell == null)) return;
             foundersDue = false;
+            startDue = true; startAt = Time.unscaledTime + 0.5f;
+        }
+
+        // A new game's wild groups: StartShare of the tiles, StartPerPeriod more for each period after
+        // the Ediacaran it starts in; the founding protists first (only in the Ediacaran: later they
+        // are long gone from the wild, FromLongAgo), then births as at the end of a turn
+        private void StartWild()
+        {
+            if (colonies == null || grid == null || !grid.IsGenerated || SpeciesColonies.SafariMode) return;
             PlaceWildFounders();
+            int periods = Mathf.Max(0, (int)AgeNow - (int)GeologicalAge.Ediacaran);
+            int target = Mathf.RoundToInt(grid.Width * grid.Height * (StartShare + StartPerPeriod * periods));
+            int wild = colonies.Groups.Count(g => g != null && g.Owner == null), born = 0;
+            var rng = new System.Random(grid.WorldSeed ^ 0x2b9c);
+            for (int pass = 0; pass < StartPasses && wild + born < target; pass++)
+            {
+                int n = Births(rng, BirthShare * AgeStartWild, target - wild - born);
+                if (n == 0) break;
+                born += n;
+            }
+            Debug.Log($"[WildBirths] The game opens with {wild + born} wild groups (aimed at {target}).");
         }
 
         // A few wild groups of each founding protist, far from every habitat center
@@ -120,7 +147,7 @@ namespace NaturalHistory.World
             foreach (var id in Territory.TerritoryManager.Starters)
             {
                 var def = GameDataLoader.GetSpecies(id);
-                if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def)) continue;
+                if (def == null || string.IsNullOrEmpty(def.model) || !colonies.IsAliveNow(def) || FromLongAgo(def, AgeNow)) continue;
                 for (int i = 0; i < WildFounders; i++)
                 {
                     var cells = FarCells(def);
@@ -399,7 +426,7 @@ namespace NaturalHistory.World
         public void Restore(Save.SaveData data)
         {
             if (data?.wild == null || colonies == null) return;
-            foundersDue = false; // the saved game has its own wild groups
+            foundersDue = false; startDue = false; // the saved game has its own wild groups
             ageStartDue = false; lastAge = AgeNow;
             foreach (var g in colonies.Groups.Where(g => g != null && g.Owner == null).ToList()) colonies.DespawnColony(g);
             pending.Clear();
