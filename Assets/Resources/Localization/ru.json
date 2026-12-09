@@ -35503,6 +35503,38 @@
   {
    "k": "Needs DLC: {0}",
    "v": "Нужно DLC: {0}"
+  },
+  {
+   "k": "Geological periods",
+   "v": "Геологические периоды"
+  },
+  {
+   "k": "Realms",
+   "v": "Царства"
+  },
+  {
+   "k": "What a realm is",
+   "v": "Что такое царство"
+  },
+  {
+   "k": "Animals",
+   "v": "Животные"
+  },
+  {
+   "k": "Plants",
+   "v": "Растения"
+  },
+  {
+   "k": "Realm abilities:",
+   "v": "Способности царства:"
+  },
+  {
+   "k": "Neoproterozoic",
+   "v": "Неопротерозой"
+  },
+  {
+   "k": "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. It gives the player a name and colours, three abilities and its iconic animals.\n\nThe abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, never wild animals, and they work in every period.\n\nEach iconic animal belongs to a period: when that period begins, it brings you EP.",
+   "v": "Перед игрой каждый игрок выбирает царство: одно из великих биогеографических царств наших дней, континент прошлого или древний океан. Оно даёт игроку имя и цвета, три способности и своих знаковых животных.\n\nСпособности происходят из географии и истории царства. Большинство действует там, где стоят ваши животные: в холоде, в солёной воде, у рек, на побережьях, на определённой местности или на вашей территории. Другие приносят EP или меняют одно из правил игры. Их получают только ваши группы, но не дикие животные, и они действуют в каждом периоде.\n\nКаждое знаковое животное относится к периоду: когда он начинается, оно приносит вам EP."
   }
  ]
 }

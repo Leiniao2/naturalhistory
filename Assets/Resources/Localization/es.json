@@ -34551,6 +34551,38 @@
   {
    "k": "Needs DLC: {0}",
    "v": "Requiere DLC: {0}"
+  },
+  {
+   "k": "Geological periods",
+   "v": "Periodos geológicos"
+  },
+  {
+   "k": "Realms",
+   "v": "Reinos"
+  },
+  {
+   "k": "What a realm is",
+   "v": "Qué es un reino"
+  },
+  {
+   "k": "Animals",
+   "v": "Animales"
+  },
+  {
+   "k": "Plants",
+   "v": "Plantas"
+  },
+  {
+   "k": "Realm abilities:",
+   "v": "Habilidades del reino:"
+  },
+  {
+   "k": "Neoproterozoic",
+   "v": "Neoproterozoico"
+  },
+  {
+   "k": "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. It gives the player a name and colours, three abilities and its iconic animals.\n\nThe abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, never wild animals, and they work in every period.\n\nEach iconic animal belongs to a period: when that period begins, it brings you EP.",
+   "v": "Antes de una partida, cada jugador elige un reino: uno de los grandes reinos biogeográficos actuales, un continente del pasado o un océano antiguo. Le da al jugador un nombre y colores, tres habilidades y sus animales emblemáticos.\n\nLas habilidades vienen de la geografía y la historia del reino. La mayoría actúan donde están tus animales: en el frío, en agua salada, junto a los ríos, en las costas, en ciertos terrenos o en tu propio territorio. Otras dan EP o cambian una regla del juego. Solo las reciben tus propios grupos, nunca los animales salvajes, y funcionan en todos los periodos.\n\nCada animal emblemático pertenece a un periodo: cuando ese periodo empieza, te da EP."
   }
  ]
 }

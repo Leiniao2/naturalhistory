@@ -34643,6 +34643,38 @@
   {
    "k": "Needs DLC: {0}",
    "v": "DLC requis : {0}"
+  },
+  {
+   "k": "Geological periods",
+   "v": "Périodes géologiques"
+  },
+  {
+   "k": "Realms",
+   "v": "Domaines"
+  },
+  {
+   "k": "What a realm is",
+   "v": "Qu'est-ce qu'un domaine"
+  },
+  {
+   "k": "Animals",
+   "v": "Animaux"
+  },
+  {
+   "k": "Plants",
+   "v": "Plantes"
+  },
+  {
+   "k": "Realm abilities:",
+   "v": "Capacités du domaine :"
+  },
+  {
+   "k": "Neoproterozoic",
+   "v": "Néoprotérozoïque"
+  },
+  {
+   "k": "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. It gives the player a name and colours, three abilities and its iconic animals.\n\nThe abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, never wild animals, and they work in every period.\n\nEach iconic animal belongs to a period: when that period begins, it brings you EP.",
+   "v": "Avant une partie, chaque joueur choisit un domaine : l'un des grands domaines biogéographiques actuels, un continent du passé ou un océan ancien. Il donne au joueur un nom et des couleurs, trois capacités et ses animaux emblématiques.\n\nLes capacités viennent de la géographie et de l'histoire du domaine. La plupart agissent là où se trouvent vos animaux : dans le froid, en eau salée, au bord des rivières, sur les côtes, sur certains terrains ou dans votre propre territoire. D'autres rapportent des EP ou changent une règle du jeu. Seuls vos propres groupes en profitent, jamais les animaux sauvages, et elles agissent à chaque période.\n\nChaque animal emblématique appartient à une période : quand elle commence, il vous rapporte des EP."
   }
  ]
 }

@@ -14,19 +14,23 @@ namespace NaturalHistory.UI
     // The game's reference, from the main menu, the pause menu or the Evolution Tree. Tabs along
     // the top switch between what it covers: the animals (species.json), the Functions and
     // Behaviors items (morphology.json, ethology.json), the game's concepts (TutorialHints.Topics
-    // and the loading screen's tips), the bioworks (bioworks.json), the natural disasters
-    // (NaturalEvents), the ground (Grounds) and the plants (PlantCatalog). Each is a list with a
+    // and the loading screen's tips), the geological periods (ages.json), the realms players
+    // choose (factions.json: their abilities and iconic animals), the bioworks (bioworks.json),
+    // the natural disasters (NaturalEvents), the ground (Grounds) and the plants (PlantCatalog).
+    // Each is a list with a
     // search box over names; where the entries belong to periods (animals, items, plants) the
     // periods run down the left (each with its entries, and All). The entry on the right shows its
     // picture if it has one, names, facts and description; an animal's also shows how it fights
     // and the species it evolves from and into (click one to go there), and buttons open the
-    // trees from it. It is static: nothing in it depends on the game being played.
+    // trees from it. Names of other entries in an entry's text (a terrain in a realm's ability, a
+    // period in an animal's description...) are links in another colour: click one to go to its
+    // entry (Linked). It is static: nothing in it depends on the game being played.
     public class EncyclopediaPanel
     {
-        private enum Tab { Animals, Functions, Behaviors, Concepts, Bioworks, Disasters, Terrain, Plants }
+        private enum Tab { Animals, Functions, Behaviors, Concepts, Periods, Realms, Bioworks, Disasters, Terrain, Plants }
 
         private static readonly string[] TabNames =
-            { "Animals", "Functions", "Behaviors", "Game concepts", "Bioworks", "Natural disasters", "Terrain", "Plants" };
+            { "Animals", "Functions", "Behaviors", "Game concepts", "Geological periods", "Realms", "Bioworks", "Natural disasters", "Terrain", "Plants" };
 
         // One entry of a tab's list
         private sealed class Entry
@@ -52,6 +56,7 @@ namespace NaturalHistory.UI
         private readonly Dictionary<Tab, List<Entry>> entries = new();
         private readonly Dictionary<Tab, Entry> picked = new(); // the entry last shown in each tab
         private Entry current;
+        private List<(string text, Tab tab, Entry entry)> linkTargets; // what Linked links, longest names first
 
         private static ProgressionTree functions, behaviors; // own copies: no species' items ticked
 
@@ -98,9 +103,11 @@ namespace NaturalHistory.UI
                 if (e != null && e != current) Show(e);
             };
             search.RegisterValueChangedCallback(_ => Filter());
+            foreach (var label in new[] { statsLabel, combatLabel, descriptionLabel })
+                label.RegisterCallback<UnityEngine.UIElements.Experimental.PointerUpLinkTagEvent>(ev => FollowLink(ev.linkID));
             Loc.Changed += () =>
             {
-                entries.Clear(); picked.Clear(); current = null;
+                entries.Clear(); picked.Clear(); current = null; linkTargets = null;
                 if (IsOpen) { BuildTabs(); Filter(); Select(shown.FirstOrDefault()); }
             };
         }
@@ -156,6 +163,8 @@ namespace NaturalHistory.UI
                 Tab.Functions => Items(functions ??= ProgressionTree.Load("Functions", "Data/morphology"), true),
                 Tab.Behaviors => Items(behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology"), false),
                 Tab.Concepts  => Concepts(),
+                Tab.Periods   => Periods(),
+                Tab.Realms    => Realms(),
                 Tab.Bioworks  => BioworkEntries(),
                 Tab.Disasters => Disasters(),
                 Tab.Terrain   => Ground(),
@@ -228,6 +237,96 @@ namespace NaturalHistory.UI
                 description = string.Join("\n\n", LoadingScreen.Tips.Select(t => "•  " + Loc.T(t))),
             });
             return list;
+        }
+
+        // The geological periods, oldest first: when, what the world was like, what happened
+        private static List<Entry> Periods()
+        {
+            if (GameDataLoader.Ages == null) GameDataLoader.Initialize();
+            return GameDataLoader.Ages
+                .OrderBy(a => AgeIndex(a.id))
+                .Select(a => new Entry
+                {
+                    name = Loc.T(a.displayName), english = a.displayName,
+                    sub = Loc.F("{0} · {1:0.#}–{2:0.#} Ma", Loc.T(a.era), a.startMillionYearsAgo, a.endMillionYearsAgo),
+                    description = PeriodText(a),
+                    facts = () => PeriodFacts(a),
+                })
+                .ToList();
+        }
+
+        private static string PeriodText(AgeDefinition a)
+        {
+            var text = Loc.T(a.description);
+            if (a.keyEvents is { Count: > 0 })
+                text += "\n\n" + Loc.T("Key events") + "\n" + string.Join("\n", a.keyEvents.Select(e => "•  " + Loc.T(e)));
+            return text;
+        }
+
+        private static string PeriodFacts(AgeDefinition a)
+        {
+            var lines = new List<string>
+            {
+                Loc.F("{0} · {1:0.#}–{2:0.#} Ma", Loc.T(a.era), a.startMillionYearsAgo, a.endMillionYearsAgo),
+            };
+            var env = a.environmentalConditions;
+            if (env != null)
+            {
+                lines.Add(Loc.F("Climate: {0}", Loc.T(env.globalTemp)));
+                lines.Add(Loc.F("Sea level: {0}", Loc.T(env.seaLevel)));
+                lines.Add(Loc.F("Oxygen: {0}", Loc.T(env.oxygenLevel)));
+                lines.Add(Loc.F("Continents: {0}", Loc.T(env.landCoverage)));
+            }
+            if (!string.IsNullOrEmpty(a.vegetation)) lines.Add(Loc.F("Plants: {0}", Loc.T(a.vegetation)));
+            int age = AgeIndex(a.id);
+            int animals = GameDataLoader.Species.Count(d => d != null && AgeIndex(d.firstAge) <= age && age <= LastAgeIndex(d.lastAge));
+            int plants = PlantCatalog.All.Count(p => (int)p.First <= age && age <= (int)p.Last);
+            lines.Add(Loc.T("Animals") + ": " + Loc.F("{0} species", animals) + "  ·  " + Loc.T("Plants") + ": " + Loc.F("{0} species", plants));
+            return string.Join("\n", lines);
+        }
+
+        // What a realm is, then every realm players can choose: its abilities and iconic animals
+        private static List<Entry> Realms()
+        {
+            if (GameDataLoader.Factions == null) GameDataLoader.Initialize();
+            var list = new List<Entry>
+            {
+                new() { name = Loc.T("What a realm is"), english = "What a realm is", description = Loc.T(RealmIntro) },
+            };
+            foreach (var f in GameDataLoader.Factions)
+            {
+                var faction = f;
+                list.Add(new Entry
+                {
+                    name = Loc.T(f.displayName), english = f.displayName, sub = Loc.T(f.category ?? ""),
+                    swatch = ColorUtility.TryParseHtmlString(f.primaryColor ?? "", out var c) ? c : null,
+                    description = RealmText(faction),
+                    facts = () => Loc.T(faction.category ?? ""),
+                });
+            }
+            return list;
+        }
+
+        private const string RealmIntro =
+            "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. "
+            + "It gives the player a name and colours, three abilities and its iconic animals.\n\n"
+            + "The abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, "
+            + "on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, "
+            + "never wild animals, and they work in every period.\n\n"
+            + "Each iconic animal belongs to a period: when that period begins, it brings you EP.";
+
+        private static string RealmText(FactionDefinition f)
+        {
+            var text = Loc.T(f.description ?? "");
+            if (f.abilities is { Count: > 0 })
+                text += "\n\n" + Loc.T("Realm abilities:") + "\n"
+                      + string.Join("\n", f.abilities.Select(a => $"•  {Loc.T(a.name)}: {Loc.T(a.description)}"));
+            if (f.iconicAnimals is { Count: > 0 })
+                text += "\n\n" + Loc.T("Iconic animals") + "\n"
+                      + string.Join("\n", f.iconicAnimals.OrderBy(a => AgeIndex(a.age)).Select(a =>
+                            $"•  {Loc.T(a.name)} ({a.scientificName}), {Loc.T(a.age)}"
+                            + (a.bonusEvolutionPoints > 0 ? "  ·  " + Loc.F("+{0} EP", a.bonusEvolutionPoints) : "")));
+            return text;
         }
 
         private static List<Entry> BioworkEntries() => Bioworks.All
@@ -490,9 +589,9 @@ namespace NaturalHistory.UI
             nameLabel.text = e.name;
             scientificLabel.text = "";
             var facts = e.facts?.Invoke() ?? e.sub ?? "";
-            statsLabel.text = facts;
+            statsLabel.text = Linked(facts, e);
             statsLabel.style.display = string.IsNullOrEmpty(facts) ? DisplayStyle.None : DisplayStyle.Flex;
-            descriptionLabel.text = e.description ?? "";
+            descriptionLabel.text = Linked(e.description ?? "", e);
         }
 
         private void ShowSpecies(SpeciesDefinition def)
@@ -516,16 +615,16 @@ namespace NaturalHistory.UI
             if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", AnimalPanel.FormatSize(def.sizeCm)));
             if (def.habitats is { Count: > 0 })
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(AnimalPanel.HabitatName))));
-            statsLabel.text = string.Join("\n", lines);
+            statsLabel.text = Linked(string.Join("\n", lines), null);
             statsLabel.style.display = DisplayStyle.Flex;
             // the fight in larger type
             var stats = CombatStats.Of(def);
             var combat = new List<string> { Loc.F("HP {0}  ·  Attack {1}  ·  Defense {2}  ·  Actions {3}", stats.hp, stats.attack, stats.defense, stats.moves) };
             var abilities = Abilities.Describe(def, false);
             if (abilities.Length > 0) combat.Add(abilities);
-            combatLabel.text = string.Join("\n", combat);
+            combatLabel.text = Linked(string.Join("\n", combat), null);
             combatLabel.style.display = DisplayStyle.Flex;
-            descriptionLabel.text = Loc.T(def.description);
+            descriptionLabel.text = Linked(Loc.T(def.description), null);
 
             AddRelatives(Loc.T("Evolves from"), EvolutionData.To(def.id).Select(l => l.from));
             AddRelatives(Loc.T("Can evolve into"), EvolutionData.From(def.id).Select(l => l.to));
@@ -548,6 +647,91 @@ namespace NaturalHistory.UI
                 row.Add(chip);
             }
             relatives.Add(row);
+        }
+
+        // ---------- Links ----------
+
+        private const string LinkColour = "#86C5EE"; // set off from the text's warm white, no underline
+
+        // `text` with the names of other entries (the periods, realms, bioworks, natural disasters,
+        // kinds of ground and landforms) made links to them: the first time each appears, not
+        // `self`. Case doesn't matter; in scripts with spaces between words a name must be a
+        // whole word (or a plural with -s/-es), in Chinese and Japanese it can stand anywhere.
+        private string Linked(string text, Entry self)
+        {
+            if (string.IsNullOrEmpty(text)) return text;
+            var targets = LinkTargets();
+            var done = new HashSet<Entry>();
+            var sb = new System.Text.StringBuilder(text.Length + 64);
+            int i = 0;
+            while (i < text.Length)
+            {
+                if (text[i] == '<') // a tag already there: copy it as it is
+                {
+                    int close = text.IndexOf('>', i);
+                    if (close > i) { sb.Append(text, i, close - i + 1); i = close + 1; continue; }
+                }
+                int hit = -1, length = 0;
+                if (i == 0 || !WordChar(text[i - 1]) || !WordChar(text[i]))
+                    for (int t = 0; t < targets.Count; t++)
+                    {
+                        var (name, _, entry) = targets[t];
+                        if (entry == self || done.Contains(entry) || name.Length > text.Length - i) continue;
+                        if (string.Compare(text, i, name, 0, name.Length, StringComparison.OrdinalIgnoreCase) != 0) continue;
+                        if (!WholeWord(text, i + name.Length, name)) continue;
+                        hit = t; length = name.Length; break;
+                    }
+                if (hit < 0) { sb.Append(text[i]); i++; continue; }
+                done.Add(targets[hit].entry);
+                sb.Append("<link=\"").Append(hit).Append("\"><color=").Append(LinkColour).Append('>')
+                  .Append(text, i, length).Append("</color></link>");
+                i += length;
+            }
+            return sb.ToString();
+        }
+
+        // Letters of scripts that put spaces between words (not Chinese, Japanese or Korean, whose
+        // words run on or take endings)
+        private static bool WordChar(char c) => char.IsLetterOrDigit(c) && c < '\u2E80';
+
+        private static bool WholeWord(string text, int end, string name)
+        {
+            if (!WordChar(name[name.Length - 1]) || end >= text.Length || !WordChar(text[end])) return true;
+            // a plural: Deserts, Marshes
+            int extra = text[end] is 's' or 'S' ? 1 : end + 1 < text.Length && text[end] is 'e' or 'E' && text[end + 1] is 's' or 'S' ? 2 : 0;
+            return extra > 0 && (end + extra >= text.Length || !WordChar(text[end + extra]));
+        }
+
+        private List<(string text, Tab tab, Entry entry)> LinkTargets()
+        {
+            if (linkTargets != null) return linkTargets;
+            linkTargets = new List<(string, Tab, Entry)>();
+            foreach (var t in new[] { Tab.Periods, Tab.Realms, Tab.Bioworks, Tab.Disasters, Tab.Terrain })
+                foreach (var e in Of(t))
+                {
+                    if (t == Tab.Realms && e.english == "What a realm is") continue;
+                    foreach (var name in new[] { e.name, Loc.T(e.english ?? "") }.Distinct())
+                        if (!string.IsNullOrWhiteSpace(name) && name.Trim().Length >= 2) linkTargets.Add((name.Trim(), t, e));
+                }
+            // the longest first, so Pink salt lake wins over Salt lake
+            linkTargets = linkTargets.GroupBy(x => x.text, StringComparer.OrdinalIgnoreCase).Select(g => g.First())
+                                     .OrderByDescending(x => x.text.Length).ToList();
+            return linkTargets;
+        }
+
+        private void FollowLink(string id)
+        {
+            if (!int.TryParse(id, out int i) || linkTargets == null || i < 0 || i >= linkTargets.Count) return;
+            var (_, t, entry) = linkTargets[i];
+            if (t != tab)
+            {
+                if (current != null) picked[tab] = current;
+                tab = t;
+                current = null;
+                BuildTabs();
+                Filter();
+            }
+            Select(entry);
         }
     }
 }

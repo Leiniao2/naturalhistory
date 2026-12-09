@@ -39031,6 +39031,22 @@
   {
    "k": "Needs DLC: {0}",
    "v": "需要 DLC：{0}"
+  },
+  {
+   "k": "Geological periods",
+   "v": "地质年代"
+  },
+  {
+   "k": "Realms",
+   "v": "生物区"
+  },
+  {
+   "k": "What a realm is",
+   "v": "什么是生物区"
+  },
+  {
+   "k": "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. It gives the player a name and colours, three abilities and its iconic animals.\n\nThe abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, never wild animals, and they work in every period.\n\nEach iconic animal belongs to a period: when that period begins, it brings you EP.",
+   "v": "开局前，每位玩家选择一个生物区：当今的一个大生物地理界、一块过去的大陆，或一片古大洋。它决定玩家的名字和颜色，带来三项能力和它的标志性动物。\n\n这些能力来自生物区的地理和历史。多数在你的动物所在之处生效：寒冷之地、盐水中、河边、海岸、某些地形上，或你自己的领地内。另一些带来 EP，或改变一条游戏规则。只有你自己的群体能获得，野生动物不会；它们在每个时期都有效。\n\n每种标志性动物属于一个时期：那个时期开始时，它为你带来 EP。"
   }
  ]
 }
