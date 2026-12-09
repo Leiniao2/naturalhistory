@@ -14,7 +14,7 @@ namespace NaturalHistory.UI
     {
         public const string FileName = "Intro/intro.mp4"; // under StreamingAssets
         private const float HintDelay = 1.5f;      // seconds before "click to skip" fades in
-        private const float PrepareTimeout = 10f;  // a film that won't load is given up on
+        private const float PrepareTimeout = 15f;  // a film that won't load is given up on (seconds of running frames)
         private const float FadeSeconds = 0.6f;    // into the title screen
 
         private readonly VisualElement screen;
@@ -23,6 +23,7 @@ namespace NaturalHistory.UI
         private VideoPlayer player;
         private RenderTexture frame;
         private float startedAt, closingAt = -1f;
+        private float waited; // for the film to load, counting at most 0.1 s a frame: the map building behind it stalls the first frames for seconds
 
         public bool IsOpen => host != null;
 
@@ -84,6 +85,7 @@ namespace NaturalHistory.UI
             MusicManager.Hushed = true;
             startedAt = Time.unscaledTime;
             closingAt = -1f;
+            waited = 0f;
             return true;
         }
 
@@ -94,6 +96,7 @@ namespace NaturalHistory.UI
             vp.targetTexture = frame;
             screen.style.backgroundImage = Background.FromRenderTexture(frame);
             vp.Play();
+            startedAt = Time.unscaledTime; // the skip hint counts from the first picture
         }
 
         // Called every frame by GameMenus while it is open
@@ -109,7 +112,8 @@ namespace NaturalHistory.UI
                 return;
             }
             if (Input.anyKeyDown) { Skip(); return; } // keys; the mouse is the PointerDown above
-            if (!player.isPrepared && t > PrepareTimeout) { Debug.LogWarning("[IntroVideo] The film didn't load"); Close(); return; }
+            if (!player.isPrepared && (waited += Mathf.Min(Time.unscaledDeltaTime, 0.1f)) > PrepareTimeout)
+            { Debug.LogWarning($"[IntroVideo] The film didn't load: {player.url}"); Close(); return; }
             hint.style.opacity = Mathf.Clamp01((t - HintDelay) / 0.8f);
             screen.MarkDirtyRepaint(); // the render texture's new frame
         }

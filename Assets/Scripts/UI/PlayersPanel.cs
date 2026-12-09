@@ -18,7 +18,7 @@ namespace NaturalHistory.UI
     {
         private readonly VisualElement bar, factionOverlay, factionBand, factionAnimals, setupOverlay, setupList, setupYou;
         private readonly ScrollView setupRealms;
-        private readonly Label factionTitle, factionSubtitle, factionDescription, realmDescription, realmAbilities, realmAnimals;
+        private readonly Label factionTitle, factionSubtitle, factionDescription, realmAbilities;
         private readonly IntegerField setupCount; // competitors; typed or stepped with − / +
         private List<PlayerSetup> draft = new();
         private readonly StarterPicker starters;
@@ -70,9 +70,7 @@ namespace NaturalHistory.UI
             setupCount.RegisterValueChangedCallback(e => SetCompetitors(e.newValue));
             setupRealms        = root.Q<ScrollView>("setup-realms");
             setupYou           = root.Q("setup-you");
-            realmDescription   = root.Q<Label>("setup-realm-description");
             realmAbilities     = root.Q<Label>("setup-realm-abilities");
-            realmAnimals       = root.Q<Label>("setup-realm-animals");
             starters           = new StarterPicker(root, () => draft.Count > 0 ? draft[0] : null);
 
             root.Q<Button>("faction-close-button").clicked += CloseFaction;
@@ -289,13 +287,10 @@ namespace NaturalHistory.UI
             setupRealms.Add(cards);
             setupRealms.schedule.Execute(() => setupRealms.scrollOffset = offset); // once laid out again
 
+            // under the cards only the realm's abilities: its background and iconic animals are in the card's tooltip and the faction screen
             var mine = GameDataLoader.GetFaction(you.faction);
-            realmDescription.text = mine == null ? "" : $"{Loc.T(mine.displayName)}\n{Loc.T(mine.description)}";
             if (realmAbilities != null) realmAbilities.text = mine?.abilities == null || mine.abilities.Count == 0 ? "" :
-                Loc.T("Realm abilities:") + "\n" + string.Join("\n", mine.abilities.Select(a => $"• {Loc.T(a.name)}: {Loc.T(a.description)}"));
-            realmAnimals.text = mine == null || mine.iconicAnimals.Count == 0 ? "" :
-                Loc.F("Iconic animals: {0}", string.Join(", ", mine.iconicAnimals.OrderBy(x => AgeOrder(x.age))
-                    .Select(x => $"{Loc.T(x.name)} ({Loc.T(GameDataLoader.GetAge(x.age)?.displayName ?? x.age)})")));
+                $"{Loc.T(mine.displayName)} · {Loc.T("Realm abilities:")}" + "\n" + string.Join("\n", mine.abilities.Select(a => $"• {Loc.T(a.name)}: {Loc.T(a.description)}"));
         }
 
         // Your colours and name, under the realm cards
