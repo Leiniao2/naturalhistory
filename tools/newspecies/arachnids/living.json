@@ -1,0 +1,413 @@
+[
+ {
+  "id": "theraphosa_blondi",
+  "commonName": "Goliath Birdeater",
+  "scientificName": "Theraphosa blondi",
+  "kingdom": "Animalia",
+  "group": "Tarantula",
+  "firstAge": "Neogene",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Myriapod",
+   "Annelid",
+   "Amphibian",
+   "Lizard",
+   "Rodent"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 12,
+  "startingPopulation": 1500,
+  "playable": true,
+  "model": "Models/Species/GoliathBirdeater",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "mapHip": 0.31,
+  "colonySize": 2,
+  "mapScale": 1.2,
+  "mapAttack": "Bite",
+  "mapDefense": "Rear",
+  "attack": 4,
+  "defense": 5,
+  "hp": 11,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.6
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.3
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.4
+   }
+  ],
+  "description": "The heaviest spider alive, a brown, hairy tarantula of the rainforests of northern South America, with a body up to about 12 cm long, legs spanning up to 30 cm and a weight of up to 175 g. It lives in deep burrows in the damp forest floor and hunts at night for earthworms, insects and other small animals, now and then a frog, lizard or mouse, but rarely a bird despite its name. When threatened it hisses by rubbing its legs, rears up to show its 2 cm fangs, and kicks clouds of barbed, itching hairs off its abdomen."
+ },
+ {
+  "id": "latrodectus_mactans",
+  "commonName": "Southern Black Widow",
+  "scientificName": "Latrodectus mactans",
+  "kingdom": "Animalia",
+  "group": "Cobweb spider",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "Plain",
+   "Hill"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Beetle",
+   "Cockroach",
+   "Grasshopper",
+   "Myriapod",
+   "Chelicerate"
+  ],
+  "sizeCm": 1.3,
+  "startingPopulation": 20000,
+  "playable": true,
+  "model": "Models/Species/SouthernBlackWidow",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "mapHip": 0.26,
+  "colonySize": 3,
+  "mapScale": 1.1,
+  "mapAttack": "Bite",
+  "mapDefense": "Hide",
+  "attack": 7,
+  "defense": 2,
+  "hp": 4,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.95
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.85
+   },
+   {
+    "gene": "reproduction_rate",
+    "expression": 0.6
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.3
+   }
+  ],
+  "description": "A glossy black cobweb spider of the south-eastern United States: the female is about 1.3 cm long, with a red hourglass under her round abdomen, while the much smaller male seldom bites. She hangs upside down in a tangle of very strong silk close to the ground, under logs and stones and in woodpiles, and traps beetles, cockroaches, crickets and other crawling insects. Her venom is a nerve toxin that is very strong for so small an animal, causing painful muscle cramps but rarely killing a person."
+ },
+ {
+  "id": "portia_fimbriata",
+  "commonName": "Fringed Jumping Spider",
+  "scientificName": "Portia fimbriata",
+  "kingdom": "Animalia",
+  "group": "Jumping spider",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "Rainforest"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Orb-weaver spider",
+   "Cobweb spider",
+   "Jumping spider",
+   "Chelicerate",
+   "Insect"
+  ],
+  "sizeCm": 0.9,
+  "startingPopulation": 15000,
+  "playable": true,
+  "model": "Models/Species/FringedJumpingSpider",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "mapHip": 0.39,
+  "colonySize": 3,
+  "mapScale": 1.0,
+  "mapAttack": "Pounce",
+  "mapDefense": "Hide",
+  "attack": 6,
+  "defense": 2,
+  "hp": 3,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "vision_acuity",
+    "expression": 0.95
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.8
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.5
+   }
+  ],
+  "description": "A small jumping spider, 5-10 mm long, of the rainforests of northern Australia and South-east Asia, whose brown, tufted body and fringed legs make it look like a scrap of dead leaf. It hunts other spiders: it creeps into their webs and plucks the silk to imitate a trapped insect or a courting male, luring the owner within reach, and it stalks other jumping spiders from behind. Its huge front eyes give it sharp sight, and it plans long detours to reach prey it has spotted, among the most complex behaviour known in so small an animal."
+ },
+ {
+  "id": "argyroneta_aquatica",
+  "commonName": "Diving Bell Spider",
+  "scientificName": "Argyroneta aquatica",
+  "kingdom": "Animalia",
+  "group": "Diving bell spider",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Crustacean",
+   "Mayfly"
+  ],
+  "sizeCm": 1.5,
+  "startingPopulation": 10000,
+  "playable": true,
+  "model": "Models/Species/DivingBellSpider",
+  "mapStyle": "Swim",
+  "colonySize": 3,
+  "mapScale": 0.6,
+  "mapAttack": "Bite",
+  "mapDefense": "Hide",
+  "attack": 3,
+  "defense": 2,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "swimming_speed",
+    "expression": 0.5
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.75
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.5
+   },
+   {
+    "gene": "cold_tolerance",
+    "expression": 0.4
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.3
+   }
+  ],
+  "description": "The only spider that spends almost its whole life under water, in ponds, slow streams and marshes across Europe and northern Asia, 0.8-1.5 cm long. Among the water plants it spins a dome of silk and fills it with air carried down from the surface as a silvery film held by the hairs of its abdomen: a diving bell in which it eats, moults, mates and raises its young. From it, it darts out to seize water lice, insect larvae and other small water animals; unusually for spiders, the males are larger than the females."
+ },
+ {
+  "id": "galeodes_arabs",
+  "commonName": "Camel Spider",
+  "scientificName": "Galeodes arabs",
+  "kingdom": "Animalia",
+  "group": "Camel spider",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "habitats": [
+   "Desert",
+   "Steppe",
+   "Savanna"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Chelicerate",
+   "Scorpion",
+   "Myriapod",
+   "Lizard"
+  ],
+  "sizeCm": 6,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/CamelSpider",
+  "mapStyle": "Ground",
+  "mapGait": "Run",
+  "mapLegs": 4,
+  "mapHip": 0.37,
+  "colonySize": 2,
+  "mapScale": 1.1,
+  "mapAttack": "Bite",
+  "mapDefense": "Scatter",
+  "attack": 6,
+  "defense": 2,
+  "hp": 5,
+  "moves": 3,
+  "genes": [
+   {
+    "gene": "land_speed",
+    "expression": 0.95
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.9
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.9
+   },
+   {
+    "gene": "chemoreception",
+    "expression": 0.5
+   }
+  ],
+  "description": "A solifuge of the deserts of North Africa and the Middle East, an arachnid but not a true spider, sandy yellow and hairy, its body about 6 cm long and up to 15 cm across the legs. Its jaws are huge for its size, a pair of forward-pointing pincers that chop and crush prey; it has no venom. It is one of the fastest-running arachnids, hunting by night for insects, scorpions, spiders and even small lizards, feeling its way with long leg-like pedipalps whose sticky tips help it grab prey."
+ },
+ {
+  "id": "mastigoproctus_giganteus",
+  "commonName": "Giant Vinegaroon",
+  "scientificName": "Mastigoproctus giganteus",
+  "kingdom": "Animalia",
+  "group": "Vinegaroon",
+  "firstAge": "Carboniferous",
+  "lastAge": "",
+  "habitats": [
+   "Desert",
+   "Steppe",
+   "Plain"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Cockroach",
+   "Myriapod",
+   "Scorpion",
+   "Chelicerate"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 6,
+  "startingPopulation": 3000,
+  "playable": true,
+  "model": "Models/Species/GiantVinegaroon",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "mapHip": 0.33,
+  "colonySize": 2,
+  "mapScale": 1.0,
+  "mapAttack": "Snap",
+  "mapDefense": "Puff",
+  "attack": 4,
+  "defense": 6,
+  "hp": 7,
+  "moves": 1,
+  "genes": [
+   {
+    "gene": "armor_thickness",
+    "expression": 0.6
+   },
+   {
+    "gene": "toxin_production",
+    "expression": 0.6
+   },
+   {
+    "gene": "burrowing",
+    "expression": 0.6
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.75
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.6
+   }
+  ],
+  "description": "The largest whip scorpion, found from the southern United States to Mexico, with a dark brown to black body up to about 8 cm long. It has massive, spiny pincer-like pedipalps, long thin front legs used as feelers, and a slender whip-like tail but no sting. When threatened it sprays a mist from glands at the base of the tail, aimed at the attacker and made mostly of acetic acid, the acid of vinegar. It digs burrows and hunts at night for insects, millipedes, scorpions and other small animals, and the female carries her young on her back."
+ },
+ {
+  "id": "leiurus_quinquestriatus",
+  "commonName": "Deathstalker",
+  "scientificName": "Leiurus quinquestriatus",
+  "kingdom": "Animalia",
+  "group": "Scorpion",
+  "firstAge": "Paleogene",
+  "lastAge": "",
+  "habitats": [
+   "Desert",
+   "Steppe"
+  ],
+  "diet": "Carnivore",
+  "prey": [
+   "Insect",
+   "Cockroach",
+   "Beetle",
+   "Grasshopper",
+   "Chelicerate",
+   "Myriapod"
+  ],
+  "tags": [
+   "Burrower"
+  ],
+  "sizeCm": 9,
+  "startingPopulation": 5000,
+  "playable": true,
+  "model": "Models/Species/Deathstalker",
+  "mapStyle": "Ground",
+  "mapLegs": 4,
+  "mapHip": 0.14,
+  "colonySize": 2,
+  "mapScale": 1.0,
+  "mapAttack": "Sting",
+  "mapDefense": "Rear",
+  "attack": 8,
+  "defense": 3,
+  "hp": 4,
+  "moves": 2,
+  "genes": [
+   {
+    "gene": "toxin_production",
+    "expression": 0.98
+   },
+   {
+    "gene": "carnivory",
+    "expression": 0.8
+   },
+   {
+    "gene": "heat_tolerance",
+    "expression": 0.9
+   },
+   {
+    "gene": "camouflage",
+    "expression": 0.5
+   },
+   {
+    "gene": "parental_care",
+    "expression": 0.4
+   }
+  ],
+  "description": "A slender, straw-yellow scorpion of the deserts and dry scrub of North Africa and the Middle East, 8-11 cm long, with a darkened last tail segment and thin, weak-looking pincers. Its venom, a mix of nerve toxins, is among the most dangerous of any scorpion, extremely painful and sometimes deadly to children; it relies on its sting, not its claws, to overpower prey. It hides under stones and in burrows by day and hunts insects, spiders and other small invertebrates at night."
+ }
+]

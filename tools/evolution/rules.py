@@ -297,6 +297,15 @@ groups = {
  "Auk":BIRD,
  "Gamebird":BIRD,
  "Hoatzin":BIRD,
+ # arachnids batch: spiders and close relatives
+ "Mesothele spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Pelican spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Tarantula":ART+['Chelicerate','Terrestrial arthropod'],
+ "Cobweb spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Jumping spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Diving bell spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Camel spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Vinegaroon":ART+['Chelicerate','Terrestrial arthropod'],
 }
 # Tree items need any one of these tags, and none of the "!" ones (unlisted items need "Animal").
 # Each list names the clades that really have the item: a species can't take up a trait of
@@ -880,6 +889,13 @@ INNATE = {
  "Bee":          ([], ["eusociality","castes","wax_combs","waggle_dance","nectar_feeding_node"]),
  "Butterfly":    (["insect_wings"], ["nectar_feeding_node","seasonal_migration"]),
  "Orb-weaver spider": ([], ["silk_traps","ballooning"]),
+ "Cobweb spider": ([], ["silk_traps"]),
+ "Diving bell spider": ([], ["silk_traps"]),
+ "Jumping spider": ([], ["ambush_hunting"]),
+ "Pelican spider": ([], ["ambush_hunting"]),
+ "Mesothele spider": ([], ["ambush_hunting"]),
+ "Tarantula":    ([], ["ambush_hunting"]),
+ "Camel spider": ([], ["pursuit_hunting"]),
  "Beetle":       (["insect_wings"], []),
  "Fly":          (["insect_wings"], []),
  "Griffinfly":   (["insect_wings"], ["pursuit_hunting"]),

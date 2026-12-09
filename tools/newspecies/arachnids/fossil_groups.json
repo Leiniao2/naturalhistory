@@ -1,0 +1,10 @@
+{
+ "Mesothele spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Mesothelae'"
+ },
+ "Pelican spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Palpimanoidea'"
+ }
+}

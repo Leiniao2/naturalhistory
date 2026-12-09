@@ -496,6 +496,15 @@ GROUPS = {
     "Auk": NEOAVES + '/Charadriiformes/Alcidae',
     "Gamebird": AVES + '/Neognathae/Galloanserae/Galliformes',
     "Hoatzin": NEOAVES + '/Opisthocomiformes',
+    # arachnids batch: spiders and close relatives
+    "Mesothele spider": ARACH + '/Tetrapulmonata/Araneae/Mesothelae',
+    "Pelican spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Palpimanoidea',
+    "Tarantula": ARACH + '/Tetrapulmonata/Araneae/Mygalomorphae',
+    "Cobweb spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Theridiidae',
+    "Jumping spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Salticidae',
+    "Diving bell spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Dictynidae',
+    "Camel spider": ARACH + '/Solifugae',
+    "Vinegaroon": ARACH + '/Tetrapulmonata/Thelyphonida',
 }
 
 # Species of a group that sit elsewhere in the tree (the group lumps sub-clades together)

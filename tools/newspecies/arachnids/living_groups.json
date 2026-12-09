@@ -1,0 +1,26 @@
+{
+ "Tarantula": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Mygalomorphae'"
+ },
+ "Cobweb spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Theridiidae'"
+ },
+ "Jumping spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Salticidae'"
+ },
+ "Diving bell spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Dictynidae'"
+ },
+ "Camel spider": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Solifugae'"
+ },
+ "Vinegaroon": {
+  "tags": "ART+['Chelicerate','Terrestrial arthropod']",
+  "path": "ARACH + '/Tetrapulmonata/Thelyphonida'"
+ }
+}

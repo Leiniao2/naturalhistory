@@ -1,0 +1,52 @@
+{
+ "taxa": [
+  {
+   "name": "Mesothelae",
+   "parent": "Araneae",
+   "rank": "suborder"
+  },
+  {
+   "name": "Mygalomorphae",
+   "parent": "Araneae",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Avicularioidea",
+   "parent": "Mygalomorphae",
+   "rank": "clade"
+  },
+  {
+   "name": "Araneomorphae",
+   "parent": "Araneae",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Palpimanoidea",
+   "parent": "Araneomorphae",
+   "rank": "superfamily"
+  },
+  {
+   "name": "Chimerarachnidae",
+   "parent": "Uraraneida",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "palaeothele_montceauensis",
+   "taxon": "Mesothelae"
+  },
+  {
+   "id": "rosamygale_grauvogeli",
+   "taxon": "Avicularioidea"
+  },
+  {
+   "id": "jurarchaea_zherikhini",
+   "taxon": "Palpimanoidea"
+  },
+  {
+   "id": "chimerarachne_yingi",
+   "taxon": "Chimerarachnidae"
+  }
+ ]
+}

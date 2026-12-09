@@ -2225,7 +2225,7 @@
     "compound_eyes"
    ],
    "behaviors": [
-    "rolling_up"
+    "moulting_behaviour"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -4240,7 +4240,7 @@
    "to": "brontoscorpio_anglicus",
    "functions": [
     "exoskeleton",
-    "compound_eyes"
+    "blood_clotting"
    ],
    "behaviors": [
     "ritualised_fighting"
@@ -6025,6 +6025,20 @@
    "description": "Bivalves."
   },
   {
+   "from": "pulmonoscorpius_kirktonensis",
+   "to": "galeodes_arabs",
+   "functions": [
+    "jointed_limbs",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "silk_traps"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Arachnids came onto land."
+  },
+  {
    "from": "rhyniognatha_hirsti",
    "to": "mazothairos_enormis",
    "functions": [
@@ -6093,6 +6107,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Winged insects: the first animals to fly."
+  },
+  {
+   "from": "weygoldtina_anglica",
+   "to": "mastigoproctus_giganteus",
+   "functions": [
+    "exoskeleton",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "silk_traps"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders and their kin breathe with book lungs."
   },
   {
    "from": "mazothairos_enormis",
@@ -6171,7 +6199,7 @@
    "to": "bojophlebia_prokopi",
    "functions": [
     "insect_wings",
-    "compound_eyes"
+    "uric_acid"
    ],
    "behaviors": [
     "mass_dispersal"
@@ -6207,6 +6235,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Tetrapods: four limbs with digits."
+  },
+  {
+   "from": "weygoldtina_anglica",
+   "to": "palaeothele_montceauensis",
+   "functions": [
+    "uric_acid",
+    "blood_clotting"
+   ],
+   "behaviors": [
+    "silk_traps"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
   },
   {
    "from": "mazothairos_enormis",
@@ -7747,6 +7789,20 @@
    "description": "Insects."
   },
   {
+   "from": "weygoldtina_anglica",
+   "to": "rosamygale_grauvogeli",
+   "functions": [
+    "uric_acid",
+    "blood_clotting"
+   ],
+   "behaviors": [
+    "ballooning"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
+  },
+  {
    "from": "meganeuropsis_permiana",
    "to": "triadophlebia_madygenica",
    "functions": [
@@ -9111,6 +9167,20 @@
    "description": "Dragonflies and griffinflies."
   },
   {
+   "from": "nephila_jurassica",
+   "to": "jurarchaea_zherikhini",
+   "functions": [
+    "compound_eyes",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
+  },
+  {
    "from": "triamyxa_coprolithica",
    "to": "kalligramma_haeckeli",
    "functions": [
@@ -10258,6 +10328,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Flatworms."
+  },
+  {
+   "from": "weygoldtina_anglica",
+   "to": "chimerarachne_yingi",
+   "functions": [
+    "jointed_limbs",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders and their kin breathe with book lungs."
   },
   {
    "from": "leptolepis_coryphaenoides",
@@ -11636,6 +11720,20 @@
    "description": "Ray-finned fish took over the waters of the world."
   },
   {
+   "from": "pulmonoscorpius_kirktonensis",
+   "to": "leiurus_quinquestriatus",
+   "functions": [
+    "aestivation",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Arachnids came onto land."
+  },
+  {
    "from": "cretoxyrhina_mantelli",
    "to": "palaeorhincodon_wardi",
    "functions": [
@@ -11761,6 +11859,48 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Neopterans can fold their wings."
+  },
+  {
+   "from": "nephila_jurassica",
+   "to": "latrodectus_mactans",
+   "functions": [
+    "uric_acid",
+    "blood_clotting"
+   ],
+   "behaviors": [
+    "ballooning"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
+  },
+  {
+   "from": "nephila_jurassica",
+   "to": "portia_fimbriata",
+   "functions": [
+    "compound_eyes",
+    "uric_acid"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
+  },
+  {
+   "from": "nephila_jurassica",
+   "to": "argyroneta_aquatica",
+   "functions": [
+    "uric_acid",
+    "blood_clotting"
+   ],
+   "behaviors": [
+    "ballooning"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
   },
   {
    "from": "archaeolepis_mane",
@@ -12942,6 +13082,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Otophysans hear with a chain of bones linking the swim bladder to the ear."
+  },
+  {
+   "from": "rosamygale_grauvogeli",
+   "to": "theraphosa_blondi",
+   "functions": [
+    "uric_acid",
+    "blood_clotting"
+   ],
+   "behaviors": [
+    "nest_defence"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Spiders spin silk."
   },
   {
    "from": "manipulator_modificaputis",

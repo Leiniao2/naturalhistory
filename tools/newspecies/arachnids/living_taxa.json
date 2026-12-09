@@ -1,0 +1,94 @@
+{
+ "taxa": [
+  {
+   "name": "Mygalomorphae",
+   "parent": "Araneae",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Avicularioidea",
+   "parent": "Mygalomorphae",
+   "rank": "clade"
+  },
+  {
+   "name": "Theraphosidae",
+   "parent": "Avicularioidea",
+   "rank": "family"
+  },
+  {
+   "name": "Araneomorphae",
+   "parent": "Araneae",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Theridiidae",
+   "parent": "Araneomorphae",
+   "rank": "family"
+  },
+  {
+   "name": "Salticidae",
+   "parent": "Araneomorphae",
+   "rank": "family"
+  },
+  {
+   "name": "Dictynidae",
+   "parent": "Araneomorphae",
+   "rank": "family"
+  },
+  {
+   "name": "Solifugae",
+   "parent": "Arachnida",
+   "rank": "order"
+  },
+  {
+   "name": "Galeodidae",
+   "parent": "Solifugae",
+   "rank": "family"
+  },
+  {
+   "name": "Thelyphonida",
+   "parent": "Arachnida",
+   "rank": "order"
+  },
+  {
+   "name": "Thelyphonidae",
+   "parent": "Thelyphonida",
+   "rank": "family"
+  },
+  {
+   "name": "Buthidae",
+   "parent": "Scorpiones",
+   "rank": "family"
+  }
+ ],
+ "species": [
+  {
+   "id": "theraphosa_blondi",
+   "taxon": "Theraphosidae"
+  },
+  {
+   "id": "latrodectus_mactans",
+   "taxon": "Theridiidae"
+  },
+  {
+   "id": "portia_fimbriata",
+   "taxon": "Salticidae"
+  },
+  {
+   "id": "argyroneta_aquatica",
+   "taxon": "Dictynidae"
+  },
+  {
+   "id": "galeodes_arabs",
+   "taxon": "Galeodidae"
+  },
+  {
+   "id": "mastigoproctus_giganteus",
+   "taxon": "Thelyphonidae"
+  },
+  {
+   "id": "leiurus_quinquestriatus",
+   "taxon": "Buthidae"
+  }
+ ]
+}

@@ -7699,6 +7699,81 @@
    "name": "Opisthocomidae",
    "parent": "Opisthocomiformes",
    "rank": "family"
+  },
+  {
+   "name": "Mesothelae",
+   "parent": "Araneae",
+   "rank": "suborder"
+  },
+  {
+   "name": "Mygalomorphae",
+   "parent": "Araneae",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Avicularioidea",
+   "parent": "Mygalomorphae",
+   "rank": "clade"
+  },
+  {
+   "name": "Araneomorphae",
+   "parent": "Araneae",
+   "rank": "infraorder"
+  },
+  {
+   "name": "Palpimanoidea",
+   "parent": "Araneomorphae",
+   "rank": "superfamily"
+  },
+  {
+   "name": "Chimerarachnidae",
+   "parent": "Uraraneida",
+   "rank": "family"
+  },
+  {
+   "name": "Theraphosidae",
+   "parent": "Avicularioidea",
+   "rank": "family"
+  },
+  {
+   "name": "Theridiidae",
+   "parent": "Araneomorphae",
+   "rank": "family"
+  },
+  {
+   "name": "Salticidae",
+   "parent": "Araneomorphae",
+   "rank": "family"
+  },
+  {
+   "name": "Dictynidae",
+   "parent": "Araneomorphae",
+   "rank": "family"
+  },
+  {
+   "name": "Solifugae",
+   "parent": "Arachnida",
+   "rank": "order"
+  },
+  {
+   "name": "Galeodidae",
+   "parent": "Solifugae",
+   "rank": "family"
+  },
+  {
+   "name": "Thelyphonida",
+   "parent": "Arachnida",
+   "rank": "order"
+  },
+  {
+   "name": "Thelyphonidae",
+   "parent": "Thelyphonida",
+   "rank": "family"
+  },
+  {
+   "name": "Buthidae",
+   "parent": "Scorpiones",
+   "rank": "family"
   }
  ],
  "species": [
@@ -12429,6 +12504,50 @@
   {
    "id": "opisthocomus_hoazin",
    "taxon": "Opisthocomidae"
+  },
+  {
+   "id": "palaeothele_montceauensis",
+   "taxon": "Mesothelae"
+  },
+  {
+   "id": "rosamygale_grauvogeli",
+   "taxon": "Avicularioidea"
+  },
+  {
+   "id": "jurarchaea_zherikhini",
+   "taxon": "Palpimanoidea"
+  },
+  {
+   "id": "chimerarachne_yingi",
+   "taxon": "Chimerarachnidae"
+  },
+  {
+   "id": "theraphosa_blondi",
+   "taxon": "Theraphosidae"
+  },
+  {
+   "id": "latrodectus_mactans",
+   "taxon": "Theridiidae"
+  },
+  {
+   "id": "portia_fimbriata",
+   "taxon": "Salticidae"
+  },
+  {
+   "id": "argyroneta_aquatica",
+   "taxon": "Dictynidae"
+  },
+  {
+   "id": "galeodes_arabs",
+   "taxon": "Galeodidae"
+  },
+  {
+   "id": "mastigoproctus_giganteus",
+   "taxon": "Thelyphonidae"
+  },
+  {
+   "id": "leiurus_quinquestriatus",
+   "taxon": "Buthidae"
   }
  ]
 }

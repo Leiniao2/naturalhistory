@@ -492,6 +492,17 @@
    ]
   },
   {
+   "group": "Camel spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Camelid",
    "tags": [
     "Animal",
@@ -700,6 +711,17 @@
     "Fish",
     "Jawed",
     "Cartilaginous"
+   ]
+  },
+  {
+   "group": "Cobweb spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -939,6 +961,17 @@
    "tags": [
     "Animal",
     "Cnidarian"
+   ]
+  },
+  {
+   "group": "Diving bell spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -2024,6 +2057,17 @@
    ]
   },
   {
+   "group": "Jumping spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Kinetoplastid",
    "tags": [
     "Protist"
@@ -2431,6 +2475,17 @@
     "Amniote",
     "Reptile",
     "Basal amniote"
+   ]
+  },
+  {
+   "group": "Mesothele spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -3018,6 +3073,17 @@
     "Theropod",
     "Bird",
     "Crown bird"
+   ]
+  },
+  {
+   "group": "Pelican spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -4326,6 +4392,17 @@
    ]
   },
   {
+   "group": "Tarantula",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Tardigrade",
    "tags": [
     "Animal",
@@ -4689,6 +4766,17 @@
     "Animal",
     "Bilaterian",
     "Deuterostome"
+   ]
+  },
+  {
+   "group": "Vinegaroon",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod"
    ]
   },
   {
@@ -8480,6 +8568,55 @@
    "behaviors": [
     "silk_traps",
     "ballooning"
+   ]
+  },
+  {
+   "key": "Cobweb spider",
+   "functions": [],
+   "behaviors": [
+    "silk_traps"
+   ]
+  },
+  {
+   "key": "Diving bell spider",
+   "functions": [],
+   "behaviors": [
+    "silk_traps"
+   ]
+  },
+  {
+   "key": "Jumping spider",
+   "functions": [],
+   "behaviors": [
+    "ambush_hunting"
+   ]
+  },
+  {
+   "key": "Pelican spider",
+   "functions": [],
+   "behaviors": [
+    "ambush_hunting"
+   ]
+  },
+  {
+   "key": "Mesothele spider",
+   "functions": [],
+   "behaviors": [
+    "ambush_hunting"
+   ]
+  },
+  {
+   "key": "Tarantula",
+   "functions": [],
+   "behaviors": [
+    "ambush_hunting"
+   ]
+  },
+  {
+   "key": "Camel spider",
+   "functions": [],
+   "behaviors": [
+    "pursuit_hunting"
    ]
   },
   {
