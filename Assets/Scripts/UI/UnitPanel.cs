@@ -108,9 +108,9 @@ namespace NaturalHistory.UI
             {
                 var g = Copy?.group;
                 restTip.text = TerritoryManager.Keeps(g) && EvolutionManager.Instance != null
-                    ? Loc.F("Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+                    ? Loc.F("Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
                             TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome, EvolutionManager.Instance.FoundCost(g))
-                    : Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+                    : Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
                             TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome);
                 restTip.RemoveFromClassList("hidden");
                 restTip.BringToFront();

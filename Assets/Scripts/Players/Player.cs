@@ -21,6 +21,7 @@ namespace NaturalHistory.Players
         public int startRow = -1;
         public List<string> starters;  // the animals chosen to start with (StarterChoices); empty = picked for the player
         public List<int> centers;      // the player's habitat centers, column and row of each in turn (Player.Centers)
+        public List<int> centerLayers; // ... and the layer of each (MapLayer; missing in older saves: the surface)
         public bool hasCenters;        // false in saves from before more centers could be founded (the start cell is the one)
 
         public static PlayerSetup For(FactionDefinition faction, bool human) => new()
@@ -37,6 +38,7 @@ namespace NaturalHistory.Players
             var copy = (PlayerSetup)MemberwiseClone();
             copy.starters = starters != null ? new List<string>(starters) : null;
             copy.centers  = centers != null ? new List<int>(centers) : null;
+            copy.centerLayers = centerLayers != null ? new List<int>(centerLayers) : null;
             return copy;
         }
 
@@ -46,9 +48,28 @@ namespace NaturalHistory.Players
             var copy = Clone();
             copy.startCol = copy.startRow = -1;
             copy.centers = null;
+            copy.centerLayers = null;
             copy.hasCenters = false;
             return copy;
         }
+    }
+
+    // A habitat center's place: its tile and the layer of the map it is in (TerritoryManager). The
+    // start center is on the surface (StartLayer); a founded one in the layer its founder lived in,
+    // so a tile can have a center in each layer.
+    public readonly struct CenterSite : IEquatable<CenterSite>
+    {
+        public readonly HexCell Cell;
+        public readonly MapLayer Layer;
+
+        public CenterSite(HexCell cell, MapLayer layer) { Cell = cell; Layer = layer; }
+
+        // The layer it holds: the surface of a sea before the Devonian is the seabed's (Niches.HoldLayer)
+        public MapLayer HoldLayer => Niches.HoldLayer(Layer, Cell);
+
+        public bool Equals(CenterSite o) => Cell == o.Cell && Layer == o.Layer;
+        public override bool Equals(object o) => o is CenterSite c && Equals(c);
+        public override int GetHashCode() => ((Cell != null ? Cell.GetHashCode() : 0) * 3) ^ (int)Layer;
     }
 
     // One of the 1–10 players on the map. Comparable to a civilization in Civ: the faction gives
@@ -65,7 +86,9 @@ namespace NaturalHistory.Players
         public IReadOnlyList<string> Starters { get; } // chosen on the New Game screen; empty = picked for the player
         // Habitat centers (TerritoryManager): the start cell to begin with, more founded by the
         // player's animals, gone when a rival's animal walks in. Set when the map is made.
-        public List<HexCell> Centers { get; } = new();
+        public List<CenterSite> Centers { get; } = new();
+        public const MapLayer StartLayer = MapLayer.Surface;
+        public CenterSite StartSite => new(StartCell, StartLayer);
 
         public Player(int index, PlayerSetup setup)
         {
@@ -99,14 +122,16 @@ namespace NaturalHistory.Players
                 human          = IsHuman,
                 starters       = Starters.ToList(),
                 centers        = new List<int>(),
+                centerLayers   = new List<int>(),
                 hasCenters     = true,
             };
             if (StartCell != null) (setup.startCol, setup.startRow) = StartCell.Coordinates.ToOffsetCoordinates();
-            foreach (var c in Centers.Where(c => c != null))
+            foreach (var c in Centers.Where(c => c.Cell != null))
             {
-                var (col, row) = c.Coordinates.ToOffsetCoordinates();
+                var (col, row) = c.Cell.Coordinates.ToOffsetCoordinates();
                 setup.centers.Add(col);
                 setup.centers.Add(row);
+                setup.centerLayers.Add((int)c.Layer);
             }
             return setup;
         }

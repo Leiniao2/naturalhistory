@@ -27549,8 +27549,8 @@
    "v": "Основать"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Осесть здесь и основать новый центр обитания — дальше {0} клеток от любого другого: группа растворится в нём. Центр приносит {1} EP за ход, а ваши животные на его клетке восстанавливают HP вдвое быстрее. Животное соперника, вошедшее в центр, захватывает его."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Осесть здесь и основать новый центр обитания — дальше {0} клеток от любого другого в том же слое: группа растворится в нём. Центр приносит {1} EP за ход, а ваши животные на его клетке восстанавливают HP вдвое быстрее. Животное соперника, вошедшее в центр, захватывает его."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -34353,8 +34353,8 @@
    "v": "{0} основан (−{1} EP), группа остаётся: +{2} EP за ход"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Основать здесь новый центр обитания за {2} EP, дальше {0} клеток от любого другого: группа остаётся. Центр приносит {1} EP за ход, а ваши животные на его клетке лечатся вдвое быстрее. Животное соперника, вошедшее на него, захватывает его."
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Основать здесь новый центр обитания за {2} EP, дальше {0} клеток от любого другого в том же слое: группа остаётся. Центр приносит {1} EP за ход, а ваши животные на его клетке лечатся вдвое быстрее. Животное соперника, вошедшее на него, захватывает его."
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",

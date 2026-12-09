@@ -199,7 +199,7 @@ namespace NaturalHistory.World
         public static bool OnOwnGround(ColonyGroup g)
         {
             if (g?.Cell == null || g.Owner == null) return false;
-            if (TerritoryManager.Instance?.CenterAt(g.Cell)?.Owner == g.Owner) return true;
+            if (TerritoryManager.Instance?.CenterAt(g.Cell, g.HoldLayer)?.Owner == g.Owner) return true;
             return Bioworks.Instance?.At(g.Cell) is Biowork work && work.Owner == g.Owner;
         }
 

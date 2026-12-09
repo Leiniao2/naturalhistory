@@ -27557,8 +27557,8 @@
    "v": "Fundar"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Assentar-se aqui e fundar um novo centro de habitat, a mais de {0} casas de qualquer outro: o grupo desaparece nele. Um centro rende {1} EP por turno e seus animais na casa dele se curam duas vezes mais rápido. Um animal rival que entrar nele toma-o."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Assentar-se aqui e fundar um novo centro de habitat, a mais de {0} casas de qualquer outro da sua camada: o grupo desaparece nele. Um centro rende {1} EP por turno e seus animais na casa dele se curam duas vezes mais rápido. Um animal rival que entrar nele toma-o."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -33049,8 +33049,8 @@
    "v": "{0} fundado (−{1} EP), e o grupo fica: +{2} EP por turno"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Fundar aqui um novo centro de habitat por {2} EP, a mais de {0} casas de qualquer outro: o grupo fica. Um centro rende {1} EP por turno e seus animais na casa dele se curam duas vezes mais rápido. Um animal rival que entrar nele o toma."
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Fundar aqui um novo centro de habitat por {2} EP, a mais de {0} casas de qualquer outro da sua camada: o grupo fica. Um centro rende {1} EP por turno e seus animais na casa dele se curam duas vezes mais rápido. Um animal rival que entrar nele o toma."
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",

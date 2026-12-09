@@ -27557,8 +27557,8 @@
    "v": "Gründen"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Hier sesshaft werden und ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen entfernt: die Gruppe geht darin auf. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, übernimmt dieser es."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Hier sesshaft werden und ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen derselben Ebene entfernt: die Gruppe geht darin auf. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, übernimmt dieser es."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -32709,8 +32709,8 @@
    "v": "{0} gegründet (−{1} EP), die Gruppe bleibt: +{2} EP pro Runde"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Hier für {2} EP ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen entfernt: Die Gruppe bleibt. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, übernimmt er es."
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Hier für {2} EP ein neues Lebensraumzentrum gründen, mehr als {0} Felder von jedem anderen derselben Ebene entfernt: Die Gruppe bleibt. Ein Zentrum bringt jede Runde {1} EP, und deine Tiere auf seinem Feld heilen doppelt so schnell. Betritt es ein Tier eines Rivalen, übernimmt er es."
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",

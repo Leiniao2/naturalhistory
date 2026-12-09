@@ -27905,8 +27905,8 @@
    "v": "築く"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "ここに定住して新しい生息地センターを築きます（他のどのセンターからも{0}マスより離れていること）。この群れはセンターとなって消えます。センターは毎ターン{1} EPをもたらし、そのマスにいるあなたの動物はHPの回復が2倍になります。ライバルの動物が踏み込むと奪われます。"
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "ここに定住して新しい生息地センターを築きます（同じ層の他のどのセンターからも{0}マスより離れていること）。この群れはセンターとなって消えます。センターは毎ターン{1} EPをもたらし、そのマスにいるあなたの動物はHPの回復が2倍になります。ライバルの動物が踏み込むと奪われます。"
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -35765,8 +35765,8 @@
    "v": "{0}を築きました（−{1} EP）。群れは残ります：毎ターン+{2} EP"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "{2} EPでここに新しい生息地センターを築く（他のセンターから{0}マスより離れていること）：群れは残る。センターは毎ターン{1} EPをもたらし、そのマスにいる自分の動物は2倍の速さで回復する。ライバルの動物が入ると奪われる。"
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "{2} EPでここに新しい生息地センターを築く（同じ層の他のセンターから{0}マスより離れていること）：群れは残る。センターは毎ターン{1} EPをもたらし、そのマスにいる自分の動物は2倍の速さで回復する。ライバルの動物が入ると奪われる。"
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",

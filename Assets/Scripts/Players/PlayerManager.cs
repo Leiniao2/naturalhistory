@@ -152,10 +152,12 @@ namespace NaturalHistory.Players
                     for (int k = 0; k + 1 < (setups[i].centers?.Count ?? 0); k += 2)
                     {
                         var c = grid.GetCell(setups[i].centers[k], setups[i].centers[k + 1]);
-                        if (c != null && !player.Centers.Contains(c)) player.Centers.Add(c);
+                        var layers = setups[i].centerLayers;
+                        var site = new CenterSite(c, layers != null && k / 2 < layers.Count ? (MapLayer)layers[k / 2] : Player.StartLayer);
+                        if (c != null && !player.Centers.Contains(site)) player.Centers.Add(site);
                     }
-                else player.Centers.Add(player.StartCell);
-                bool home = player.Centers.Contains(player.StartCell); // its ball or banner stands only while that center does
+                else player.Centers.Add(player.StartSite);
+                bool home = player.Centers.Contains(player.StartSite); // its ball or banner stands only while that center does
 
                 if (player.IsHuman)
                 {
@@ -344,7 +346,7 @@ namespace NaturalHistory.Players
             foreach (var player in players)
             {
                 var old = player.StartCell;
-                if (old == null || !old.IsWater || !player.Centers.Contains(old)) continue; // (not once it was destroyed)
+                if (old == null || !old.IsWater || !player.Centers.Contains(player.StartSite)) continue; // (not once it was destroyed)
                 var occupied = new HashSet<HexCell>(colonies != null
                     ? colonies.Groups.Where(g => g != null && g.Owner?.Index == player.Index && g.Cell != null).Select(g => g.Cell)
                     : Enumerable.Empty<HexCell>());
@@ -358,14 +360,14 @@ namespace NaturalHistory.Players
                     var cell = grid.GetCell(q, r);
                     if (!territory.HoldsAny(cell, player) || !OpenStart(cell, false, true) || others.Contains(cell)) continue;
                     if (grid.GetNeighbors(cell).Any(others.Contains)) continue;
-                    if (territory.CenterWithin(cell, Territory.TerritoryManager.MinCenterGap, except: old) != null) continue; // as far from the other centers as a founded one
+                    if (territory.CenterWithin(cell, Territory.TerritoryManager.MinCenterGap, Player.StartLayer, except: player.StartSite) != null) continue; // as far from the other surface centers as a founded one
                     float score = WrappedDistance(old, cell) + (occupied.Contains(cell) ? 0f : 100f);
                     if (score < bestScore) { bestScore = score; best = cell; }
                 }
                 if (best == null) continue;
 
+                player.Centers[player.Centers.IndexOf(player.StartSite)] = new CenterSite(best, Player.StartLayer);
                 player.StartCell = best;
-                player.Centers[player.Centers.IndexOf(old)] = best;
                 cores[player].ExceptWith(grid.GetNeighbors(old).Append(old));
                 cores[player].UnionWith(grid.GetNeighbors(best).Append(best));
                 moved = true;

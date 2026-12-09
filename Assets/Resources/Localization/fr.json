@@ -27557,8 +27557,8 @@
    "v": "Fonder"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "S'installer ici pour fonder un nouveau centre d'habitat, à plus de {0} cases de tout autre : le groupe s'y fond et disparaît. Un centre rapporte {1} EP par tour et vos animaux sur sa case guérissent deux fois plus vite. Un animal adverse qui y entre s'en empare."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "S'installer ici pour fonder un nouveau centre d'habitat, à plus de {0} cases de tout autre de la même couche : le groupe s'y fond et disparaît. Un centre rapporte {1} EP par tour et vos animaux sur sa case guérissent deux fois plus vite. Un animal adverse qui y entre s'en empare."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -33493,8 +33493,8 @@
    "v": "{0} fondé (−{1} EP), et le groupe reste : +{2} EP par tour"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Fonder ici un nouveau centre d'habitat pour {2} EP, à plus de {0} cases de tout autre : le groupe reste. Un centre rapporte {1} EP par tour et tes animaux sur sa case guérissent deux fois plus vite. Un animal rival qui y entre s'en empare."
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Fonder ici un nouveau centre d'habitat pour {2} EP, à plus de {0} cases de tout autre de la même couche : le groupe reste. Un centre rapporte {1} EP par tour et tes animaux sur sa case guérissent deux fois plus vite. Un animal rival qui y entre s'en empare."
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",

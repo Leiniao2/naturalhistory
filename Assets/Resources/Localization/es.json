@@ -27557,8 +27557,8 @@
    "v": "Fundar"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Asentarse aquí y fundar un nuevo centro de hábitat, a más de {0} casillas de cualquier otro: el grupo desaparece en él. Un centro da {1} EP cada turno y tus animales en su casilla se curan el doble de rápido. Si entra un animal rival, se lo queda."
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Asentarse aquí y fundar un nuevo centro de hábitat, a más de {0} casillas de cualquier otro de su capa: el grupo desaparece en él. Un centro da {1} EP cada turno y tus animales en su casilla se curan el doble de rápido. Si entra un animal rival, se lo queda."
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -33401,8 +33401,8 @@
    "v": "{0} fundado (−{1} EP) y el grupo se queda: +{2} EP por turno"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "Fundar aquí un nuevo centro de hábitat por {2} EP, a más de {0} casillas de cualquier otro: el grupo se queda. Un centro da {1} EP cada turno y tus animales en su casilla se curan el doble de rápido. Si un animal rival entra en él, se lo queda."
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "Fundar aquí un nuevo centro de hábitat por {2} EP, a más de {0} casillas de cualquier otro de su capa: el grupo se queda. Un centro da {1} EP cada turno y tus animales en su casilla se curan el doble de rápido. Si un animal rival entra en él, se lo queda."
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",

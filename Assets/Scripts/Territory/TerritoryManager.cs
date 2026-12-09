@@ -26,13 +26,16 @@ namespace NaturalHistory.Territory
     //   - Wild animals never go onto a player's territory in their layer (SpeciesColonies.WildBarred);
     //     a rival player's animals do, though never onto a layer of a tile another side's group holds.
     //   - Every player starts with one colony of a species that fits their center, placed on the core.
-    //   - An animal can settle down to found another center where it stands (Found), more than
-    //     MinCenterGap tiles from every other one, anyone's; it is gone into the new center. Each
+    //   - An animal can settle down to found another center where it stands (Found), in the layer
+    //     it lives in, more than MinCenterGap tiles from every other one in that layer, anyone's (the
+    //     layers don't mind each other: a burrow's center can lie right under a surface one); it is
+    //     gone into the new center. Each
     //     center brings EP every turn (ProgressionManager.Income) and the player's animals on its
-    //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal on a center's
-    //     tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
+    //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal in a center's
+    //     layer of its tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
     //     which they can until that turn ends. The same goes for bioworks (Bioworks).
-    //   - A center's core is held in every layer: it is the player's home, from the burrows to the sky.
+    //   - A center's core is held in its own layer, and in the other layers too where no other
+    //     center's core is: it is the player's home, from the burrows to the sky.
     //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours, in the layer their
     //     builder lives in (a reef the seabed, a nest the surface).
     //
@@ -70,8 +73,8 @@ namespace NaturalHistory.Territory
         private readonly Dictionary<int, ColonyGroup> playerColonies = new();
         private readonly Dictionary<int, HexCell> lastColonyCell = new();
         private readonly Dictionary<int, string> lastColonySpecies = new();
-        private readonly Dictionary<HexCell, string> centerNames = new(); // kept, so a center keeps its name as others come and go
-        private readonly Dictionary<HexCell, (int player, int turn)> capturedAt = new(); // centers taken over: by whom, in which turn (Raze)
+        private readonly Dictionary<CenterSite, string> centerNames = new(); // kept, so a center keeps its name as others come and go
+        private readonly Dictionary<CenterSite, (int player, int turn)> capturedAt = new(); // centers taken over: by whom, in which turn (Raze)
         private int lastWorldSeed;
 
         private bool rebuildPending;
@@ -141,28 +144,30 @@ namespace NaturalHistory.Territory
                 centerNames.Clear();
             }
 
-            var all = playerManager.Players.SelectMany(p => p.Centers).Where(c => c != null).ToList();
+            var all = playerManager.Players.SelectMany(p => p.Centers).Where(c => c.Cell != null).ToList();
             foreach (var gone in centerNames.Keys.Where(c => !all.Contains(c)).ToList()) centerNames.Remove(gone);
             var taken = new HashSet<string>(centerNames.Values);
             foreach (var player in playerManager.Players)
             {
                 var start = player.StartCell;
                 if (start == null) continue;
-                foreach (var cell in player.Centers.Where(c => c != null))
+                foreach (var site in player.Centers.Where(c => c.Cell != null))
                 {
+                    var cell = site.Cell;
                     var core = CoreOf(cell);
-                    if (!centerNames.TryGetValue(cell, out var name))
+                    if (!centerNames.TryGetValue(site, out var name))
                     {
-                        centerNames[cell] = name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", Loc.T(player.Name)));
+                        centerNames[site] = name = HabitatNames.Pick(player.Faction?.id, core, taken, Loc.F("{0} Range", Loc.T(player.Name)));
                         taken.Add(name);
                     }
-                    centers.Add(new HabitatCenter(player, cell, Held(player, cell, core), name));
-                    labels.Add(CreateLabel(cell, Loc.T(name), player.Primary));
+                    int stacked = centers.Count(c => c.Cell == cell); // another layer's center on the tile: its name a line lower
+                    centers.Add(new HabitatCenter(player, site, Held(player, cell, core), name));
+                    labels.Add(CreateLabel(cell, Loc.T(name), player.Primary, stacked));
                     // the start center has the player's ball or banner (PlayerManager); founded ones a banner
-                    if (cell != start) labels.Add(PlayerMarker.Create(player, cell.transform, cell.transform.InverseTransformPoint(cell.SurfacePosition)).gameObject);
+                    if (!site.Equals(player.StartSite) && stacked == 0) labels.Add(PlayerMarker.Create(player, cell.transform, cell.transform.InverseTransformPoint(cell.SurfacePosition)).gameObject);
                 }
                 // (the start's surroundings when the player has no center left)
-                EnsureColony(player, CoreOf(player.Centers.FirstOrDefault(c => c != null) ?? start));
+                EnsureColony(player, CoreOf(player.Centers.FirstOrDefault(c => c.Cell != null).Cell ?? start));
             }
             RecomputeTerritory();
             if (focusDue) FocusOnYours();
@@ -354,7 +359,7 @@ namespace NaturalHistory.Territory
         {
             var others = new HashSet<HexCell>(playerManager.Players
                 .Where(p => p.Index != player.Index)
-                .SelectMany(p => p.Centers.Where(c => c != null).SelectMany(CoreOf)));
+                .SelectMany(p => p.Centers.Where(c => c.Cell != null).SelectMany(c => CoreOf(c.Cell))));
             var seen = new HashSet<HexCell>(core.Where(c => c != null));
             var ring = seen.ToList();
             for (int r = 1; r <= NearbyRings && ring.Count > 0; r++)
@@ -424,7 +429,7 @@ namespace NaturalHistory.Territory
 
         // ---------- Founding and losing centers ----------
 
-        public const int MinCenterGap = 3; // a new center must be more than this many tiles from every other
+        public const int MinCenterGap = 3; // a new center must be more than this many tiles from every other in its layer
 
         // A center founded or destroyed, for the human player to hear about (the message and where)
         public static event Action<string, HexCell> Reported;
@@ -449,15 +454,19 @@ namespace NaturalHistory.Territory
             return held;
         }
 
+        // The center on `cell` (in any layer), or the one in `layer` of it
         public HabitatCenter CenterAt(HexCell cell) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell);
+        public HabitatCenter CenterAt(HexCell cell, MapLayer layer) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell && c.Layer == layer);
 
         // Whether `cell` is the tile of one of `player`'s centers (their animals heal twice as fast there)
         public bool IsOwnCenter(HexCell cell, Player player) =>
             cell != null && player != null && centers.Any(c => c.Cell == cell && c.Owner.Index == player.Index);
 
-        // The nearest center at most `within` tiles from `cell`, anyone's (not `except`), or null
-        public HabitatCenter CenterWithin(HexCell cell, int within, HexCell except = null) =>
-            cell == null ? null : centers.Where(c => c.Cell != null && c.Cell != except && Distance(c.Cell, cell) <= within)
+        // The nearest center in `layer` at most `within` tiles from `cell`, anyone's (not `except`),
+        // or null: the other layers' centers don't count
+        public HabitatCenter CenterWithin(HexCell cell, int within, MapLayer layer, CenterSite? except = null) =>
+            cell == null ? null : centers.Where(c => c.Cell != null && c.Layer == Niches.HoldLayer(layer, cell) && !(except?.Equals(c.Site) ?? false)
+                                                     && Distance(c.Cell, cell) <= within)
                                          .OrderBy(c => Distance(c.Cell, cell)).FirstOrDefault();
 
         // Hex distance on the east–west cylinder
@@ -471,7 +480,7 @@ namespace NaturalHistory.Territory
         }
 
         // Why `group` can't found a habitat center where it stands, or null if it can: it needs an
-        // action left, the tile must be more than MinCenterGap from every center, and it can't be
+        // action left, the tile must be more than MinCenterGap from every center in the layer it lives in, and it can't be
         // the player's last animal
         public string FoundBlocker(ColonyGroup group)
         {
@@ -479,7 +488,7 @@ namespace NaturalHistory.Territory
             if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
             if (!group.HasActions()) return Loc.T("No actions left this turn");
             if (Bioworks.Instance?.At(group.Cell) is Biowork work) return Loc.F("Not on a {0}", Loc.T(work.Definition.name));
-            var near = CenterWithin(group.Cell, MinCenterGap);
+            var near = CenterWithin(group.Cell, MinCenterGap, group.HoldLayer);
             if (near != null) return Loc.F("Too close to {0}: habitat centers must be more than {1} tiles apart", Loc.T(near.Name), MinCenterGap);
             var evolution = EvolutionManager.Instance;
             if (Keeps(group))
@@ -501,10 +510,11 @@ namespace NaturalHistory.Territory
             if (message != null) return false;
             var owner = group.Owner;
             var cell  = group.Cell;
+            var layer = group.HoldLayer;
             Progression.TreeTasks.Count(group, "found"); // for its species' item tasks
             bool keeps = Keeps(group);
             int cost = keeps ? EvolutionManager.Instance.FoundCost(group) : 0;
-            owner.Centers.Add(cell);
+            owner.Centers.Add(new CenterSite(cell, layer));
             if (keeps)
             {
                 EvolutionManager.Instance.Pay(group, cost);
@@ -516,7 +526,7 @@ namespace NaturalHistory.Territory
                 colonies.DespawnColony(group);
             }
             Rebuild(); // names it and claims its core now, for the income shown
-            var name = Loc.T(CenterAt(cell)?.Name ?? "");
+            var name = Loc.T(CenterAt(cell, layer)?.Name ?? "");
             message = !owner.IsHuman ? null
                     : keeps ? Loc.F("{0} founded (−{1} EP), and the group stays: +{2} EP a turn", name, cost, CenterIncome)
                     : Loc.F("{0} founded: +{1} EP a turn", name, CenterIncome);
@@ -529,13 +539,14 @@ namespace NaturalHistory.Territory
 
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
 
-        // A rival player's animal on a center's tile takes it over (wild animals don't)
+        // A rival player's animal in a center's layer of its tile takes it over (wild animals don't)
         private void CheckInvaded()
         {
             if (colonies == null) return;
             foreach (var center in centers.ToList())
             {
-                var invader = colonies.GroupsAt(center.Cell).FirstOrDefault(g => g != null && g.Owner != null && g.Owner.Index != center.Owner.Index);
+                var invader = colonies.GroupsAt(center.Cell).FirstOrDefault(g => g != null && g.Owner != null && g.Owner.Index != center.Owner.Index
+                                                                                 && g.HoldLayer == center.Layer);
                 if (invader != null) CaptureCenter(center, invader.Owner);
             }
         }
@@ -544,13 +555,14 @@ namespace NaturalHistory.Territory
         private void CaptureCenter(HabitatCenter center, Player by)
         {
             var owner = center.Owner;
-            var cell  = center.Cell;
-            owner.Centers.Remove(cell);
-            if (!by.Centers.Contains(cell)) by.Centers.Add(cell);
-            capturedAt[cell] = (by.Index, Turn);
-            ClearMarks(owner, cell);
-            centers[centers.IndexOf(center)] = new HabitatCenter(by, cell, Held(by, cell, CoreOf(cell)), center.Name); // for the territory claimed right away
-            if (cell == by.StartCell) // back in its first owner's hands: their ball or banner again
+            var site  = center.Site;
+            var cell  = site.Cell;
+            owner.Centers.Remove(site);
+            if (!by.Centers.Contains(site)) by.Centers.Add(site);
+            capturedAt[site] = (by.Index, Turn);
+            ClearMarks(owner, site);
+            centers[centers.IndexOf(center)] = new HabitatCenter(by, site, Held(by, cell, CoreOf(cell)), center.Name); // for the territory claimed right away
+            if (site.Equals(by.StartSite)) // back in its first owner's hands: their ball or banner again
             {
                 if (by.IsHuman) FindAnyObjectByType<PlayerBall>()?.SetVisible(true);
                 else PlayerMarker.Create(by, cell);
@@ -561,12 +573,13 @@ namespace NaturalHistory.Territory
             else if (by.IsHuman) Reported?.Invoke(Loc.F("You took over {0} of {1}: it is your center now. Until this turn ends you can raze it instead (Raze).", name, Loc.T(owner.Name)), cell);
         }
 
-        // The name and the ball or banner on a center's tile, for a center that changes hands or is gone
-        private void ClearMarks(Player owner, HexCell cell)
+        // The name and the ball or banner on a center's tile, for a center that changes hands or is
+        // gone (those of another layer's center there come back with the rebuild that follows)
+        private void ClearMarks(Player owner, CenterSite site)
         {
-            foreach (Transform child in cell.transform)
+            foreach (Transform child in site.Cell.transform)
                 if (child.name == "HabitatName" || child.GetComponent<PlayerMarker>() != null) Destroy(child.gameObject);
-            if (owner.IsHuman && cell == owner.StartCell) FindAnyObjectByType<PlayerBall>()?.SetVisible(false);
+            if (owner.IsHuman && site.Equals(owner.StartSite)) FindAnyObjectByType<PlayerBall>()?.SetVisible(false);
         }
 
         // ---------- Razing what was taken ----------
@@ -576,8 +589,8 @@ namespace NaturalHistory.Territory
         public string RazeTarget(ColonyGroup group)
         {
             if (group?.Owner == null || group.Cell == null) return null;
-            var center = CenterAt(group.Cell);
-            if (center != null && center.Owner.Index == group.Owner.Index && capturedAt.TryGetValue(group.Cell, out var c)
+            var center = CenterAt(group.Cell, group.HoldLayer);
+            if (center != null && center.Owner.Index == group.Owner.Index && capturedAt.TryGetValue(center.Site, out var c)
                 && c.player == group.Owner.Index && c.turn == Turn) return center.Name;
             var work = Bioworks.Instance?.At(group.Cell);
             return work != null && work.Owner != null && work.Owner.Index == group.Owner.Index && work.TakenTurn == Turn
@@ -591,14 +604,14 @@ namespace NaturalHistory.Territory
             var what = RazeTarget(group);
             if (what == null) return false;
             var cell = group.Cell;
-            var center = CenterAt(cell);
-            if (center != null)
+            var center = CenterAt(cell, group.HoldLayer);
+            if (center != null && capturedAt.ContainsKey(center.Site))
             {
-                center.Owner.Centers.Remove(cell);
+                center.Owner.Centers.Remove(center.Site);
                 centers.Remove(center);
-                centerNames.Remove(cell);
-                capturedAt.Remove(cell);
-                ClearMarks(center.Owner, cell);
+                centerNames.Remove(center.Site);
+                capturedAt.Remove(center.Site);
+                ClearMarks(center.Owner, center.Site);
                 RequestRebuild();
             }
             else Bioworks.Instance.Raze(Bioworks.Instance.At(cell));
@@ -658,7 +671,10 @@ namespace NaturalHistory.Territory
                 }
 
             var result = NoOwners();
-            foreach (var center in centers)                       // 1. cores, in every layer
+            foreach (var center in centers)                       // 1. cores, in their own layer
+                foreach (var c in center.Core)
+                    if (c != null) result[(int)center.Layer].TryAdd(c, center.Owner);
+            foreach (var center in centers)                       //    ... and in the other layers, where no core is
                 foreach (var c in center.Core)
                     if (c != null)
                         foreach (var layer in Layers)
@@ -683,11 +699,11 @@ namespace NaturalHistory.Territory
 
         // Center name, lying on the near (south) side of the center hex so it doesn't cover the
         // banner or the player's unit. A child of the cell, so it follows the east–west wrap.
-        private static GameObject CreateLabel(HexCell cell, string text, Color color)
+        private static GameObject CreateLabel(HexCell cell, string text, Color color, int line = 0)
         {
             var label = PlayerMarker.CreateLabel(cell.transform, text, color, cell.SurfaceHeight + 0.08f);
             label.gameObject.name = "HabitatName";
-            label.transform.localPosition += new Vector3(0f, 0f, -0.42f);
+            label.transform.localPosition += new Vector3(0f, 0f, -0.42f - 0.16f * line);
             label.characterSize = 0.02f;
             label.fontStyle     = FontStyle.Italic;
             label.color         = Color.white;

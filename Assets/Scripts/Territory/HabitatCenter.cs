@@ -9,14 +9,16 @@ namespace NaturalHistory.Territory
     public class HabitatCenter
     {
         public Player Owner { get; }
-        public HexCell Cell { get; }
+        public CenterSite Site { get; }
+        public HexCell Cell => Site.Cell;
+        public MapLayer Layer => Site.HoldLayer; // the layer it is in (another layer of its tile can have a center of its own)
         public IReadOnlyList<HexCell> Core { get; } // Cell and its neighbours (two rings with vast_heartland, TerritoryManager)
         public string Name { get; }
 
-        public HabitatCenter(Player owner, HexCell cell, IReadOnlyList<HexCell> core, string name)
+        public HabitatCenter(Player owner, CenterSite site, IReadOnlyList<HexCell> core, string name)
         {
             Owner = owner;
-            Cell  = cell;
+            Site  = site;
             Core  = core;
             Name  = name;
         }

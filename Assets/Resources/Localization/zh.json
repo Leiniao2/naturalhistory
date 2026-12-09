@@ -28029,8 +28029,8 @@
    "v": "建立"
   },
   {
-   "k": "Settle down here into a new habitat center, more than {0} tiles from any other: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "在此定居，建立新的栖息中心（须距其他任何中心超过{0}格）：这群动物将融入中心而消失。每个中心每回合提供{1} EP，你的动物在中心所在格上回复HP速度加倍。对手的动物踏入中心即会将其占领。"
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "在此定居，建立新的栖息中心（须距同一层的其他任何中心超过{0}格）：这群动物将融入中心而消失。每个中心每回合提供{1} EP，你的动物在中心所在格上回复HP速度加倍。对手的动物踏入中心即会将其占领。"
   },
   {
    "k": "Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
@@ -37709,8 +37709,8 @@
    "v": "{0}已建立（−{1} EP），群体留下：每回合+{2} EP"
   },
   {
-   "k": "Found a new habitat center here, more than {0} tiles from any other, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-   "v": "花费 {2} EP 在此建立新的栖息中心（须与其他中心相距超过 {0} 格）：这群动物留下。中心每回合提供 {1} EP，你在该格的动物恢复速度翻倍。对手的动物走上去就会将其夺走。"
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
+   "v": "花费 {2} EP 在此建立新的栖息中心（须与同一层的其他中心相距超过 {0} 格）：这群动物留下。中心每回合提供 {1} EP，你在该格的动物恢复速度翻倍。对手的动物走上去就会将其夺走。"
   },
   {
    "k": "Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
