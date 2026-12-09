@@ -34495,6 +34495,58 @@
   {
    "k": "Megalodon Clam",
    "v": "Almeja Megalodon"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "Cada grupo en la casilla que golpea pierde todos sus PV"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "Cada grupo en la casilla bajo la ladera pierde todos sus PV"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "Cada grupo en las casillas de alrededor pierde el {0}% de sus PV"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "No alcanza a los animales bajo tierra ni bajo el mar"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "No alcanza a los animales que vuelan"
+  },
+  {
+   "k": "Wildfire",
+   "v": "Incendio forestal"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "El fuego corre por la vegetación seca de las tierras cálidas, hasta donde lo lleven las plantas: una casilla o toda una extensión de pradera o bosque. La tierra queda negra un tiempo antes de reverdecer."
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "Un incendio arrasa {0} casillas de {1}"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "Un incendio quema {0}"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "Cada grupo en las casillas quemadas pierde el {0}% de sus PV"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "Quema de 1 a {0} casillas, hasta donde lo lleven las plantas de alrededor"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "La tierra quemada queda negra un tiempo antes de que vuelvan las plantas"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "No alcanza a los animales bajo tierra ni a los que vuelan"
   }
  ]
 }

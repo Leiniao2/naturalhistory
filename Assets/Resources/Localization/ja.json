@@ -36859,6 +36859,58 @@
   {
    "k": "Megalodon Clam",
    "v": "メガロドン貝"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "中心のマスにいる群れはすべてのHPを失う"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "斜面の下のマスにいる群れはすべてのHPを失う"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "周りのマスにいる群れはHPの {0}% を失う"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "地下や海の下の動物には届かない"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "空を飛んでいる動物には届かない"
+  },
+  {
+   "k": "Wildfire",
+   "v": "山火事"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "暑く乾いた土地の植生を火が走り、植物が続く限り燃え広がる。1マスで済むこともあれば、草原や森が一面焼けることもある。焼けた土地はしばらく黒いままで、やがて再び緑に戻る。"
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "山火事が{1}の {0} マスを焼き払う"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "山火事が{0}を焼く"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "焼けたマスにいる群れはHPの {0}% を失う"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "周りの植物が続く限り、1〜{0} マスを焼く"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "焼けた土地はしばらく黒いままで、やがて植物が戻る"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "地下や空を飛ぶ動物には届かない"
   }
  ]
 }

@@ -34703,6 +34703,58 @@
   {
    "k": "Megalodon Clam",
    "v": "Bivalve Megalodon"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "Ogni gruppo sulla casella colpita perde tutti i PS"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "Ogni gruppo sulla casella sotto il pendio perde tutti i PS"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "Ogni gruppo sulle caselle intorno perde il {0}% dei PS"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "Non raggiunge gli animali sottoterra o sotto il mare"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "Non raggiunge gli animali in volo"
+  },
+  {
+   "k": "Wildfire",
+   "v": "Incendio"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "Il fuoco corre nella vegetazione secca delle terre calde, fin dove le piante lo portano: una casella o un'intera distesa di prateria o foresta. La terra resta nera per un po' prima di rinverdire."
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "Un incendio devasta {0} caselle di {1}"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "Un incendio brucia {0}"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "Ogni gruppo sulle caselle bruciate perde il {0}% dei PS"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "Brucia da 1 a {0} caselle, fin dove le piante intorno lo portano"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "La terra bruciata resta nera per un po' prima che le piante ricrescano"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "Non raggiunge gli animali sottoterra o in volo"
   }
  ]
 }

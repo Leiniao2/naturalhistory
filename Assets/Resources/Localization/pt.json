@@ -34143,6 +34143,58 @@
   {
    "k": "Megalodon Clam",
    "v": "Amêijoa Megalodon"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "Todo grupo na casa atingida perde todo o seu PV"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "Todo grupo na casa abaixo da encosta perde todo o seu PV"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "Todo grupo nas casas ao redor perde {0}% do seu PV"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "Não atinge animais sob a terra ou sob o mar"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "Não atinge animais em voo"
+  },
+  {
+   "k": "Wildfire",
+   "v": "Incêndio florestal"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "O fogo corre pela vegetação seca das terras quentes, até onde as plantas o levarem: uma casa ou toda uma extensão de campo ou floresta. A terra fica negra por um tempo antes de voltar a verdejar."
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "Um incêndio devasta {0} casas de {1}"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "Um incêndio queima {0}"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "Todo grupo nas casas queimadas perde {0}% do seu PV"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "Queima de 1 a {0} casas, até onde as plantas ao redor o levarem"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "A terra queimada fica negra por um tempo antes de as plantas voltarem"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "Não atinge animais sob a terra nem os que voam"
   }
  ]
 }

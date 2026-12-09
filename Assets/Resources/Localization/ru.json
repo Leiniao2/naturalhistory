@@ -35447,6 +35447,58 @@
   {
    "k": "Megalodon Clam",
    "v": "Двустворка мегалодон"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "Все группы на поражённой клетке теряют всё ОЗ"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "Все группы на клетке под склоном теряют всё ОЗ"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "Все группы на клетках вокруг теряют {0}% ОЗ"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "Не достаёт животных под землёй и под водой"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "Не достаёт летящих животных"
+  },
+  {
+   "k": "Wildfire",
+   "v": "Пожар"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "Огонь бежит по сухой растительности жарких мест, докуда его несут растения: одна клетка или целая полоса степи или леса. Выжженная земля какое-то время остаётся чёрной, прежде чем снова зазеленеть."
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "Пожар охватывает {0} клеток, местность «{1}»"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "Пожар выжигает местность «{0}»"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "Все группы на сгоревших клетках теряют {0}% ОЗ"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "Сжигает от 1 до {0} клеток, докуда его несут растения вокруг"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "Выжженная земля какое-то время остаётся чёрной, пока не отрастут растения"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "Не достаёт животных под землёй и в воздухе"
   }
  ]
 }

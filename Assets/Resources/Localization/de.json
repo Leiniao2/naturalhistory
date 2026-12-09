@@ -33803,6 +33803,58 @@
   {
    "k": "Megalodon Clam",
    "v": "Megalodon-Muschel"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "Jede Gruppe auf dem getroffenen Feld verliert alle LP"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "Jede Gruppe auf dem Feld unterhalb des Hangs verliert alle LP"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "Jede Gruppe auf den Feldern ringsum verliert {0} % ihrer LP"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "Tiere unter der Erde und unter dem Meer erreicht es nicht"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "Tiere in der Luft erreicht es nicht"
+  },
+  {
+   "k": "Wildfire",
+   "v": "Waldbrand"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "Feuer frisst sich in heißem, trockenem Land durch die Pflanzen, so weit sie es tragen: ein Feld oder ein ganzer Streifen Grasland oder Wald. Das Land bleibt eine Weile schwarz, bevor es wieder grünt."
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "Ein Flächenbrand erfasst {0} Felder: {1}"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "Ein Brand verheert: {0}"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "Jede Gruppe auf den verbrannten Feldern verliert {0} % ihrer LP"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "Er verbrennt 1 bis {0} Felder, so weit die Pflanzen ringsum ihn tragen"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "Das verbrannte Land bleibt eine Weile schwarz, bevor die Pflanzen nachwachsen"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "Tiere unter der Erde und in der Luft erreicht es nicht"
   }
  ]
 }

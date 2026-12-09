@@ -54,6 +54,7 @@ namespace NaturalHistory.Save
         public List<string> discoveries;        // grounds, plants and animals the human player has discovered (Progression/Discoveries); null in older saves              // each AI player's EP, by player index (Players/AiPlayers); null in older saves
         public string explored;                 // tiles the human player has explored, a bit per tile (FogOfWar); null in older saves
         public List<BioworkSave> bioworks;      // reefs, mounds, nests… built (World/Bioworks); null in older saves
+        public List<BurntSave> burnt;           // land a wildfire has burnt, and the turns until it grows back (World/BurntLand); null in older saves
         public List<TreeTaskSave> treeTasks;    // what each player's species have done toward their items' tasks (Progression/TreeTasks); null in older saves
 
         public DateTime SavedAt => DateTime.TryParse(savedAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t) ? t.ToLocalTime() : DateTime.MinValue;
@@ -277,6 +278,7 @@ namespace NaturalHistory.Save
             WildBirths.Instance?.Capture(data);
             data.explored = FogOfWar.Instance?.CaptureExplored();
             data.bioworks = Bioworks.Instance?.Capture();
+            data.burnt = BurntLand.Instance?.Capture();
             data.treeTasks = TreeTasks.Instance?.Capture();
             return data;
         }
@@ -319,6 +321,7 @@ namespace NaturalHistory.Save
             Discoveries.Instance?.Restore(data.discoveries);
             WildBirths.Instance?.Restore(data);       // and the wild groups
             Bioworks.Instance?.Restore(data.bioworks); // and the bioworks
+            BurntLand.Instance?.Restore(data.burnt);   // and the burnt land
             FogOfWar.Instance?.RestoreExplored(data.explored);
             TreeTasks.Instance?.Restore(data.treeTasks, data.turn); // the turn's own counts were in the save
         }

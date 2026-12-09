@@ -34587,6 +34587,58 @@
   {
    "k": "Megalodon Clam",
    "v": "Palourde Megalodon"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "Chaque groupe sur la case frappée perd tous ses PV"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "Chaque groupe sur la case au pied de la pente perd tous ses PV"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "Chaque groupe sur les cases autour perd {0} % de ses PV"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "Il n'atteint pas les animaux sous terre ni sous la mer"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "Il n'atteint pas les animaux en vol"
+  },
+  {
+   "k": "Wildfire",
+   "v": "Incendie"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "Le feu court dans la végétation sèche des pays chauds, aussi loin que les plantes le portent : une case ou toute une étendue de prairie ou de forêt. La terre reste noire un temps avant de reverdir."
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "Un incendie ravage {0} cases : {1}"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "Un incendie brûle : {0}"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "Chaque groupe sur les cases brûlées perd {0} % de ses PV"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "Il brûle de 1 à {0} cases, aussi loin que les plantes alentour le portent"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "La terre brûlée reste noire un temps avant que les plantes repoussent"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "Il n'atteint pas les animaux sous terre ni ceux qui volent"
   }
  ]
 }

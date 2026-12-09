@@ -9,29 +9,27 @@ using UnityEngine;
 
 namespace NaturalHistory.World
 {
-    // What a natural event (NaturalEvents.Struck) does to the animals on the tiles it hits: every
-    // group there loses a share of its maximum health, by default half. Some events hit one layer of
-    // life harder, up to three quarters: winds (tornadoes, sandstorms, blizzards) the fliers in the
-    // sky, tsunamis everything living in the water, earthquakes the animals underground. A group
-    // at 0 HP is wiped out.
+    // What a natural event (NaturalEvents.Struck) does to the animals on the tiles it hits. On the
+    // tile it strikes hardest (the event's own tile; for a rockslide or avalanche the tile below the
+    // slope) every group loses all its HP; on the rest of the tiles it hits (the ring around that
+    // one, and a flood's river, a tsunami's low coast, a calving glacier's sea) half its maximum HP,
+    // or three quarters for the layer an event hits hardest: winds (tornadoes, sandstorms,
+    // blizzards) the fliers and animals in the sky, tsunamis everything living in the water,
+    // earthquakes the animals underground and in the soil. A wildfire has no worst tile: every group
+    // on the tiles it burns loses half. Some layers are out of reach (Spared): animals on the wing
+    // only feel the winds, meteors and eruptions; the winds don't reach under the ground or the sea,
+    // nor fire under the ground. A group at 0 HP is wiped out.
     //
     // Hard times drive evolution: for each of its groups that lives through the event, a player
     // gains EP (SurvivorPoints, up to MaxPointsPerEvent an event), the human through
     // ProgressionManager, the AI players through AiPlayers.
     public class DisasterEffects : MonoBehaviour
     {
-        public const float Harder = 0.75f;          // the share for the layer an event hits hardest
+        public const float Impact = 1f;             // the share lost on the tile an event strikes hardest
+        public const float Ring   = 0.5f;           // the share lost on the other tiles it hits
+        public const float Harder = 0.75f;          // …and by the layer an event hits hardest there
         public const int SurvivorPoints = 8;        // EP per group of a player that lives through it
         public const int MaxPointsPerEvent = 24;
-
-        // Share of maximum HP lost by every group on the tiles hit
-        private static readonly Dictionary<Phenomenon, float> loss = new()
-        {
-            { Phenomenon.Meteor, 0.6f }, { Phenomenon.Eruption, 0.6f },
-            { Phenomenon.Tornado, 0.5f }, { Phenomenon.Sandstorm, 0.4f }, { Phenomenon.Blizzard, 0.4f },
-            { Phenomenon.Flood, 0.5f }, { Phenomenon.Rockslide, 0.5f }, { Phenomenon.Avalanche, 0.5f },
-            { Phenomenon.Earthquake, 0.5f }, { Phenomenon.Tsunami, 0.5f }, { Phenomenon.GlacierCalving, 0.3f },
-        };
 
         private NaturalEvents events;
 
@@ -54,24 +52,33 @@ namespace NaturalHistory.World
             if (events != null) events.Struck -= OnStruck;
         }
 
-        // The share every group on the tiles hit loses to `kind` (before LossFor's harder hits)
-        public static float BaseLoss(Phenomenon kind) => loss.TryGetValue(kind, out var s) ? s : 0.5f;
-
-        // The share `g` loses to `kind`
-        public static float LossFor(Phenomenon kind, ColonyGroup g)
+        // Whether `kind` can't reach `g` where it lives: animals on the wing only feel the winds,
+        // meteors and eruptions; the winds don't reach under the ground or the sea, nor fire under the ground
+        public static bool Spared(Phenomenon kind, ColonyGroup g)
         {
-            float share = loss.TryGetValue(kind, out var s) ? s : 0.5f;
-            bool harder = kind switch
-            {
-                Phenomenon.Tornado or Phenomenon.Sandstorm or Phenomenon.Blizzard => Niches.IsFlyer(g.Definition) || Niches.LayerOf(g.Niche) == MapLayer.Sky,
-                Phenomenon.Tsunami    => g.Cell != null && g.Cell.IsWater,
-                Phenomenon.Earthquake => g.Niche == Niche.Underground || Niches.InSoil(g.Definition),
-                _ => false,
-            };
-            return harder ? Mathf.Max(share, Harder) : share;
+            bool winds = kind is Phenomenon.Tornado or Phenomenon.Sandstorm or Phenomenon.Blizzard;
+            if (g.Niche == Niche.Air) return !(winds || kind is Phenomenon.Meteor or Phenomenon.Eruption);
+            return (winds || kind == Phenomenon.Wildfire) && Niches.LayerOf(g.Niche) == MapLayer.Under;
         }
 
-        private void OnStruck(Phenomenon kind, HexCell center, IReadOnlyList<HexCell> area)
+        // Whether `g` is in the layer `kind` hits hardest
+        public static bool HitHarder(Phenomenon kind, ColonyGroup g) => kind switch
+        {
+            Phenomenon.Tornado or Phenomenon.Sandstorm or Phenomenon.Blizzard => Niches.IsFlyer(g.Definition) || Niches.LayerOf(g.Niche) == MapLayer.Sky,
+            Phenomenon.Tsunami    => g.Cell != null && g.Cell.IsWater,
+            Phenomenon.Earthquake => g.Niche == Niche.Underground || Niches.InSoil(g.Definition),
+            _ => false,
+        };
+
+        // The share of its maximum HP `g` loses to `kind` (0 when spared)
+        public static float LossFor(Phenomenon kind, ColonyGroup g, HexCell impact)
+        {
+            if (Spared(kind, g)) return 0f;
+            if (g.Cell == impact) return Impact;
+            return HitHarder(kind, g) ? Harder : Ring;
+        }
+
+        private void OnStruck(Phenomenon kind, HexCell impact, IReadOnlyList<HexCell> area)
         {
             var colonies = SpeciesColonies.Instance;
             if (colonies == null || area == null) return;
@@ -86,7 +93,9 @@ namespace NaturalHistory.World
             foreach (var g in groups)
             {
                 if (RealmAbilities.Has(g.Owner, RealmAbilities.NoDisasters)) continue; // kellwasser_survivors
-                float dealt = g.Loss(g.MaxHp * LossFor(kind, g) * (1f - TraitBonuses.Effects(g).disasterResist)); // its items may soften it (whole points, ColonyGroup.Loss)
+                float share = LossFor(kind, g, impact);
+                if (share <= 0f) continue; // out of its reach: not hit, not a survivor either
+                float dealt = g.Loss(g.MaxHp * share * (1f - TraitBonuses.Effects(g).disasterResist)); // its items may soften it (whole points, ColonyGroup.Loss)
                 g.Hp -= dealt;
                 bool human = g.Owner != null && g.Owner.IsHuman;
                 if (human) humanLost++;
@@ -110,14 +119,14 @@ namespace NaturalHistory.World
                 if (humanPlayer != null && player == humanPlayer.Index)
                 {
                     ProgressionManager.Instance?.AddPoints(ep);
-                    NaturalEvents.Announce(Loc.F("Your animals lived through the {0}: hardship drives evolution (+{1} EP)", name, ep), center);
+                    NaturalEvents.Announce(Loc.F("Your animals lived through the {0}: hardship drives evolution (+{1} EP)", name, ep), impact ?? area[0]);
                 }
                 else AiPlayers.Instance?.AddPoints(player, ep);
             }
             if (humanWiped > 0)
-                NaturalEvents.Announce(Loc.F("The {0} wiped out {1} of your groups", name, humanWiped), center);
+                NaturalEvents.Announce(Loc.F("The {0} wiped out {1} of your groups", name, humanWiped), impact ?? area[0]);
             else if (humanLost > 0 && !survivors.ContainsKey(humanPlayer?.Index ?? -1))
-                NaturalEvents.Announce(Loc.F("The {0} hit {1} of your groups", name, humanLost), center);
+                NaturalEvents.Announce(Loc.F("The {0} hit {1} of your groups", name, humanLost), impact ?? area[0]);
         }
     }
 }

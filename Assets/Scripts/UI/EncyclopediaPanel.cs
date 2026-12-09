@@ -275,17 +275,34 @@ namespace NaturalHistory.UI
         private static string DisasterFacts(Phenomenon k)
         {
             int Pct(float f) => Mathf.RoundToInt(f * 100f);
-            var lines = new List<string> { Loc.F("Every group on the tiles it hits loses {0}% of its HP", Pct(DisasterEffects.BaseLoss(k))) };
-            int harder = Pct(Mathf.Max(DisasterEffects.BaseLoss(k), DisasterEffects.Harder));
+            bool slide = k is Phenomenon.Rockslide or Phenomenon.Avalanche;
+            var lines = k == Phenomenon.Wildfire
+                ? new List<string>
+                {
+                    Loc.F("Every group on the tiles it burns loses {0}% of its HP", Pct(DisasterEffects.Ring)),
+                    Loc.F("It burns 1 to {0} tiles, as far as the plants around carry it", NaturalEvents.MaxFire),
+                    Loc.T("The burnt land stays black for a while before the plants grow back"),
+                }
+                : new List<string>
+                {
+                    slide ? Loc.T("Every group on the tile below the slope loses all its HP") : Loc.T("Every group on the tile it strikes loses all its HP"),
+                    Loc.F("Every group on the tiles around it loses {0}% of its HP", Pct(DisasterEffects.Ring)),
+                };
+            int harder = Pct(DisasterEffects.Harder);
+            bool winds = false;
             switch (k)
             {
                 case Phenomenon.Tornado: case Phenomenon.Sandstorm: case Phenomenon.Blizzard:
+                    winds = true;
                     lines.Add(Loc.F("Fliers and animals in the sky lose {0}%", harder)); break;
                 case Phenomenon.Tsunami:
                     lines.Add(Loc.F("Animals in the water lose {0}%", harder)); break;
                 case Phenomenon.Earthquake:
                     lines.Add(Loc.F("Animals underground and in the soil lose {0}%", harder)); break;
             }
+            if (winds) lines.Add(Loc.T("It doesn't reach animals underground or under the sea"));
+            else if (k == Phenomenon.Wildfire) lines.Add(Loc.T("It doesn't reach animals underground or on the wing"));
+            else if (k is not (Phenomenon.Meteor or Phenomenon.Eruption)) lines.Add(Loc.T("It doesn't reach animals on the wing"));
             lines.Add(Loc.F("Each of a player's groups that lives through it earns {0} EP (at most {1} for one disaster)",
                             DisasterEffects.SurvivorPoints, DisasterEffects.MaxPointsPerEvent));
             return string.Join("\n", lines);

@@ -19,6 +19,7 @@ namespace NaturalHistory.World
         Tsunami,
         GlacierCalving,
         Avalanche,
+        Wildfire,
     }
 
     // Rare natural events: now and then, as a turn begins, one plays out on a suitable tile near
@@ -47,7 +48,7 @@ namespace NaturalHistory.World
         // Message for the player (e.g. a toast) and the tile it happened on
         public static event Action<string, HexCell> Announced;
         public event Action<Phenomenon, HexCell> Occurred;
-        // the kind, the tile it happened on and every tile it hits
+        // the kind, the tile it strikes hardest (ImpactOf) and every tile it hits (AreaOf, that one included)
         public event Action<Phenomenon, HexCell, IReadOnlyList<HexCell>> Struck;
 
         public static void Announce(string message, HexCell cell) => Announced?.Invoke(message, cell);
@@ -55,7 +56,7 @@ namespace NaturalHistory.World
         public static readonly string[] Names =
         {
             "Meteor fall", "Volcanic eruption", "Tornado", "Sandstorm", "Blizzard", "Flood",
-            "Rockslide", "Earthquake", "Tsunami", "Glacier calving", "Avalanche",
+            "Rockslide", "Earthquake", "Tsunami", "Glacier calving", "Avalanche", "Wildfire",
         };
 
         // What each is, for the encyclopedia, in the order of Names
@@ -72,10 +73,11 @@ namespace NaturalHistory.World
             "A wave raised by an undersea quake or landslide rolls in over a low coast. Animals in the water are hit hardest.",
             "Great blocks of ice break off the front of a glacier into the sea, and the wave and the ice batter the coast.",
             "Snow on a steep, cold mountainside gives way and pours down the slope, burying everything in its path.",
+            "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
         };
 
         // How often each kind is picked when it has somewhere to happen
-        private static readonly float[] Weights = { 0.5f, 1.4f, 1f, 1f, 1f, 1f, 1f, 0.8f, 0.5f, 0.8f, 0.9f };
+        private static readonly float[] Weights = { 0.5f, 1.4f, 1f, 1f, 1f, 1f, 1f, 0.8f, 0.5f, 0.8f, 0.9f, 1.2f };
 
         private HexGrid grid;
         private System.Random rng;
@@ -130,11 +132,26 @@ namespace NaturalHistory.World
         {
             if (turn <= 1 || grid == null || !grid.IsGenerated) return;
             if (!AutoEvents && !TestMode) return;
-            if (!TestMode && rng.NextDouble() >= GameOptions.DisasterChance) return;
+            // how many this turn: the expected number's whole part, and one more by chance for the rest
+            float expected = TestMode ? 1f : PerTurn;
+            int count = (int)expected + (rng.NextDouble() < expected - (int)expected ? 1 : 0);
+            if (count == 0) return;
             // the wind veers a little from turn to turn
             wind = Quaternion.Euler(0f, (float)(rng.NextDouble() * 60.0 - 30.0), 0f) * wind;
 
-            var sites = SitesNearCamera(1f);
+            // the first where the player is looking; any more anywhere on the map
+            var used = new HashSet<HexCell>();
+            PlayOne(SitesNearCamera(1f), used);
+            if (count > 1)
+            {
+                var all = SitesNearCamera(100f);
+                for (int i = 1; i < count; i++) PlayOne(all, used);
+            }
+        }
+
+        private void PlayOne(List<HexCell>[] sites, HashSet<HexCell> used)
+        {
+            for (int k = 0; k < sites.Length; k++) sites[k].RemoveAll(c => used.Contains(c) || (k == (int)Phenomenon.Wildfire && !Suits(Phenomenon.Wildfire, c)));
             float total = 0f;
             for (int k = 0; k < sites.Length; k++) if (sites[k].Count > 0) total += Weight(k);
             if (total <= 0f) return;
@@ -144,13 +161,29 @@ namespace NaturalHistory.World
                 if (sites[k].Count == 0) continue;
                 pick -= Weight(k);
                 if (pick > 0f) continue;
-                Play((Phenomenon)k, sites[k][rng.Next(sites[k].Count)]);
+                var c = sites[k][rng.Next(sites[k].Count)];
+                used.Add(c);
+                Play((Phenomenon)k, c);
                 return;
             }
         }
 
-        // How likely each kind is this turn: eruptions and meteors follow the geological record
-        // (more during large igneous provinces and impact showers, see EarthHistory)
+        // How many disasters to expect this turn: the New Game setting (a chance of one), multiplied
+        // in times of upheaval (the end-Permian, the Carnian, the end-Cretaceous...: EarthHistory.Upheaval)
+        // up to MaxBoost times, when several strike in one turn
+        private const float UpheavalBoost = 0.8f, MaxBoost = 10f;
+        public static float PerTurn
+        {
+            get
+            {
+                float ma = AgeManager.Instance != null ? AgeManager.Instance.MillionYearsAgo : 0f;
+                return GameOptions.DisasterChance * Mathf.Min(MaxBoost, 1f + UpheavalBoost * EarthHistory.Upheaval(ma));
+            }
+        }
+
+        // How likely each kind is this turn: eruptions, meteors, floods and fires follow the geological
+        // record (more during large igneous provinces, impact showers, the Carnian's wet spell and the
+        // great fires of the end-Permian and end-Cretaceous, see EarthHistory)
         private float Weight(int k)
         {
             float ma = AgeManager.Instance != null ? AgeManager.Instance.MillionYearsAgo : 0f;
@@ -158,6 +191,8 @@ namespace NaturalHistory.World
             {
                 Phenomenon.Eruption => Weights[k] * EarthHistory.Volcanism(ma),
                 Phenomenon.Meteor   => Weights[k] * EarthHistory.MeteorRate(ma),
+                Phenomenon.Flood    => Weights[k] * EarthHistory.FloodRate(ma),
+                Phenomenon.Wildfire => Weights[k] * EarthHistory.FireRate(ma),
                 _                   => Weights[k],
             };
         }
@@ -228,8 +263,42 @@ namespace NaturalHistory.World
                 case Phenomenon.Tsunami:    return PhenomenaUtil.IsSea(c) && LowCoast(c) != null;
                 case Phenomenon.GlacierCalving:
                     return land && t == TerrainKind.IceSheet && SeaNeighbor(c) != null;
+                case Phenomenon.Wildfire:
+                    return Burns(c) && Temperature(c) >= FireHeat && c.Moisture <= FireDryness;
             }
             return false;
+        }
+
+        // ---------- Wildfire ----------
+        // It starts where it is hot (FireHeat) and dry (FireDryness: the driest share of the map)
+        // on a tile with plants, and runs on through neighbouring tiles that burn (Burns) to a size
+        // picked from 1 to MaxFire, no further than the stretch of plants it is in.
+        private const float FireHeat = 16f, FireDryness = 0.45f, FireSpreadDryness = 0.7f;
+        public const int MaxFire = 15;
+
+        // Land with plants on it that will burn: not wet ground, ice, bare rock or a tile burnt already
+        private bool Burns(HexCell c) =>
+            PhenomenaUtil.IsLand(c) && !c.IsMountain && c.Plants.Count > 0 && c.Moisture <= FireSpreadDryness
+            && c.Terrain.kind is not (TerrainKind.Wetland or TerrainKind.CoalSwamp or TerrainKind.IceSheet or TerrainKind.Desert or TerrainKind.Barren or TerrainKind.MicrobialMat)
+            && (BurntLand.Instance == null || !BurntLand.Instance.IsBurnt(c));
+
+        private List<HexCell> fireArea; // the tiles the wildfire being played burns, in the order the fire reaches them
+
+        private List<HexCell> FireArea(HexCell start)
+        {
+            int size = rng.Next(1, MaxFire + 1);
+            var area = new List<HexCell> { start };
+            var front = new List<HexCell>();
+            void Spread(HexCell from) { foreach (var n in grid.GetNeighbors(from)) if (!area.Contains(n) && !front.Contains(n) && Burns(n)) front.Add(n); }
+            Spread(start);
+            while (area.Count < size && front.Count > 0)
+            {
+                var next = front[rng.Next(front.Count)];
+                front.Remove(next);
+                area.Add(next);
+                Spread(next);
+            }
+            return area;
         }
 
         private bool Snowy(HexCell c) => c.Terrain.kind == TerrainKind.IceSheet || Temperature(c) < 2f;
@@ -257,6 +326,7 @@ namespace NaturalHistory.World
 
         private void Play(Phenomenon kind, HexCell c)
         {
+            fireArea = kind == Phenomenon.Wildfire ? FireArea(c) : null;
             var go = new GameObject($"Phenomenon_{kind}");
             go.transform.SetParent(c.transform, false);
             int seed = rng.Next();
@@ -279,6 +349,7 @@ namespace NaturalHistory.World
                     fx = Add<TsunamiFx>(go, e => { e.coast = coast; e.flooded = LowLandAround(coast); });
                     seconds = 16f;
                     break;
+                case Phenomenon.Wildfire:   fx = Add<FireFx>(go, e => { e.area = fireArea; e.wind = local; }); seconds = 16f; break;
                 default:                    fx = Add<CalvingFx>(go, e => e.sea = SeaNeighbor(c)); break;
             }
             fx.Begin(grid, c, seconds, seed);
@@ -296,35 +367,44 @@ namespace NaturalHistory.World
                 Phenomenon.Earthquake     => Loc.T("An earthquake shakes the land"),
                 Phenomenon.Tsunami        => Loc.T("A tsunami strikes the coast!"),
                 Phenomenon.GlacierCalving => Loc.T("Ice breaks away from the glacier front"),
+                Phenomenon.Wildfire       => fireArea.Count > 1 ? Loc.F("A wildfire sweeps across {0} tiles of {1}", fireArea.Count, where) : Loc.F("A wildfire burns the {0}", where),
                 _                         => Loc.T("An avalanche roars down the mountain"),
             };
             Debug.Log($"[NaturalEvents] {kind} at {c}");
             Announced?.Invoke(msg, c);
             Occurred?.Invoke(kind, c);
-            Struck?.Invoke(kind, c, AreaOf(kind, c));
+            Struck?.Invoke(kind, ImpactOf(kind, c), AreaOf(kind, c));
         }
 
-        // The tiles an event hits: around its tile for meteors, eruptions, storms and earthquakes,
-        // the river's flooding tiles, a slide's tile and the one below, the sea and low coast a
-        // tsunami runs over, a calving glacier and the sea at its front
+        // The tile an event strikes hardest (DisasterEffects: everything there loses all its HP): its
+        // own tile, except that a rockslide or avalanche crashes onto the tile below the slope
+        private HexCell ImpactOf(Phenomenon kind, HexCell c) => kind switch
+        {
+            Phenomenon.Rockslide => LowerNeighbor(c, 2) ?? c,
+            Phenomenon.Avalanche => LowerNeighbor(c, 1) ?? c,
+            Phenomenon.Wildfire  => null, // a fire is as bad everywhere it burns
+            _ => c,
+        };
+
+        // The tiles an event hits: the tile it strikes hardest and the ring around it, and also the
+        // river's other flooding tiles, the low coast a tsunami runs over, the sea at a calving
+        // glacier's front (a slide's own tile is in the ring round the tile below)
         private List<HexCell> AreaOf(Phenomenon kind, HexCell c)
         {
             var area = new List<HexCell>();
             void Hit(HexCell x) { if (x != null && !area.Contains(x)) area.Add(x); }
+            if (kind == Phenomenon.Wildfire) { foreach (var x in fireArea ?? new List<HexCell> { c }) Hit(x); return area; }
+            foreach (var x in grid.GetCellsInRange(ImpactOf(kind, c), 1)) Hit(x);
             switch (kind)
             {
                 case Phenomenon.Flood: foreach (var x in FloodArea(c)) Hit(x); break;
-                case Phenomenon.Rockslide: Hit(c); Hit(LowerNeighbor(c, 2)); break;
-                case Phenomenon.Avalanche: Hit(c); Hit(LowerNeighbor(c, 1)); break;
-                case Phenomenon.GlacierCalving: Hit(c); Hit(SeaNeighbor(c)); break;
+                case Phenomenon.Rockslide: case Phenomenon.Avalanche: Hit(c); break;
+                case Phenomenon.GlacierCalving: Hit(SeaNeighbor(c)); break;
                 case Phenomenon.Tsunami:
-                    Hit(c);
-                    foreach (var n in grid.GetNeighbors(c)) if (PhenomenaUtil.IsSea(n)) Hit(n);
                     var coast = LowCoast(c);
                     Hit(coast);
                     if (coast != null) foreach (var x in LowLandAround(coast)) Hit(x);
                     break;
-                default: foreach (var x in grid.GetCellsInRange(c, 1)) Hit(x); break;
             }
             return area;
         }

@@ -41,6 +41,7 @@ namespace NaturalHistory.Climate
             (510f, 1.0f, 3f),   // Kalkarindji
             (372f, 1.0f, 3f),   // Viluy traps, Late Devonian
             (260f, 1.0f, 2f),   // Emeishan traps
+            (232f, 1.5f, 3f),   // Wrangellia, behind the Carnian Pluvial Episode
             (252f, 3.0f, 3f),   // Siberian Traps, end-Permian
             (201.5f, 2.5f, 2f), // Central Atlantic Magmatic Province
             (183f, 1.2f, 3f),   // Karoo–Ferrar
@@ -62,6 +63,32 @@ namespace NaturalHistory.Climate
             (66f, 6.0f, 1.5f),  // Chicxulub
             (35.5f, 2.5f, 2f),  // Popigai and Chesapeake Bay
         };
+
+        // The great wet spells: rivers in flood for a million years and more
+        private static readonly (float ma, float amount, float width)[] FloodPulses =
+        {
+            (233f, 3.0f, 2f),   // Carnian Pluvial Episode
+            (56f, 1.0f, 1f),    // Paleocene–Eocene Thermal Maximum: storms and floods in the heat
+        };
+
+        // Times the land burnt: charcoal in the rocks
+        private static readonly (float ma, float amount, float width)[] FirePulses =
+        {
+            (252f, 2.0f, 2f),   // end-Permian: the Siberian Traps' heat dried the land, and it burnt
+            (66f, 3.0f, 1.5f),  // end-Cretaceous: the Chicxulub impact set fires round the world
+            (56f, 1.0f, 1f),    // Paleocene–Eocene Thermal Maximum
+        };
+
+        // Multiplier on how often rivers flood (1 = an ordinary time)
+        public static float FloodRate(float ma) => 1f + Pulses(FloodPulses, ma);
+
+        // Multiplier on how often wildfires break out (1 = an ordinary time)
+        public static float FireRate(float ma) => 1f + Pulses(FirePulses, ma);
+
+        // How far beyond an ordinary time the planet is in upheaval: the extra eruptions, impacts,
+        // floods and fires added up (0 = ordinary). Disasters then come more often (NaturalEvents).
+        public static float Upheaval(float ma) =>
+            Pulses(VolcanicPulses, ma) + Pulses(ImpactPulses, ma) + Pulses(FloodPulses, ma) + Pulses(FirePulses, ma);
 
         // Multiplier on how often volcanoes erupt, and how many there are (1 = an ordinary time)
         public static float Volcanism(float ma) => 1f + Pulses(VolcanicPulses, ma) + 0.25f * Mathf.Clamp01((ClimateSystem.SampleHistory(ma).Co2Ppm - 500f) / 3000f);

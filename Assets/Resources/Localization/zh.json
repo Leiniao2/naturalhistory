@@ -38761,10 +38761,6 @@
    "v": "玩家每有一个群体挺过灾害，获得 {0} EP（每次灾害最多 {1}）"
   },
   {
-   "k": "Every group on the tiles it hits loses {0}% of its HP",
-   "v": "受灾地块上的每个群体损失 {0}% 生命值"
-  },
-  {
    "k": "Every species that can have it starts with it",
    "v": "所有能拥有它的物种一开始就有"
   },
@@ -38979,6 +38975,58 @@
   {
    "k": "Megalodon Clam",
    "v": "巨齿蛤"
+  },
+  {
+   "k": "Every group on the tile it strikes loses all its HP",
+   "v": "受灾中心地块上的每个群体损失全部生命值"
+  },
+  {
+   "k": "Every group on the tile below the slope loses all its HP",
+   "v": "山坡下方地块上的每个群体损失全部生命值"
+  },
+  {
+   "k": "Every group on the tiles around it loses {0}% of its HP",
+   "v": "周围地块上的每个群体损失 {0}% 生命值"
+  },
+  {
+   "k": "It doesn't reach animals underground or under the sea",
+   "v": "影响不到地下和海面以下的动物"
+  },
+  {
+   "k": "It doesn't reach animals on the wing",
+   "v": "影响不到空中飞行的动物"
+  },
+  {
+   "k": "Wildfire",
+   "v": "野火"
+  },
+  {
+   "k": "Fire runs through dry vegetation in hot country, as far as the plants carry it: one tile or a whole stretch of grassland or forest. It leaves the land black for a while before it greens again.",
+   "v": "火势在炎热干燥地区的植被中蔓延，植被延伸到哪里，火就烧到哪里：可能只有一个地块，也可能是一整片草原或森林。烧过的土地会焦黑一段时间，然后才重新变绿。"
+  },
+  {
+   "k": "A wildfire sweeps across {0} tiles of {1}",
+   "v": "野火席卷{1}的 {0} 个地块"
+  },
+  {
+   "k": "A wildfire burns the {0}",
+   "v": "野火烧过{0}"
+  },
+  {
+   "k": "Every group on the tiles it burns loses {0}% of its HP",
+   "v": "被烧到的地块上的每个群体损失 {0}% 生命值"
+  },
+  {
+   "k": "It burns 1 to {0} tiles, as far as the plants around carry it",
+   "v": "烧毁 1 到 {0} 个地块，取决于周围植被连成的范围"
+  },
+  {
+   "k": "The burnt land stays black for a while before the plants grow back",
+   "v": "烧过的土地会焦黑一段时间，之后植被才会长回来"
+  },
+  {
+   "k": "It doesn't reach animals underground or on the wing",
+   "v": "影响不到地下和空中飞行的动物"
   }
  ]
 }

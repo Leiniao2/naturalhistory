@@ -157,6 +157,7 @@ namespace NaturalHistory.World
             plantProps.Clear();
             groves.Clear();
             worked.Clear();
+            burnt.Clear();
             DestroyMesh(sharedHexMesh);
             sharedHexMesh = null;
             cells = null;
@@ -1154,7 +1155,11 @@ namespace NaturalHistory.World
         // A biowork (Bioworks) likewise grows the tile's plants again round its footprint in their place
         private readonly Dictionary<HexCell, (bool surface, bool under)> worked = new();
 
+        // A tile a wildfire has burnt (BurntLand) shows its charred stand instead, on the surface only
+        private readonly Dictionary<HexCell, (bool surface, bool under)> burnt = new();
+
         public void SetGrove(HexCell cell, bool surface, bool under) => SetHidden(groves, cell, surface, under);
+        public void SetBurnt(HexCell cell, bool on) => SetHidden(burnt, cell, on, false);
         public void SetWorkedPlants(HexCell cell, bool surface, bool under) => SetHidden(worked, cell, surface, under);
         public bool HasGrove(HexCell cell) => cell != null && groves.ContainsKey(cell);
 
@@ -1169,7 +1174,8 @@ namespace NaturalHistory.World
 
         private bool PlantsHidden(HexCell cell, bool under) =>
             (groves.TryGetValue(cell, out var g) && (under ? g.under : g.surface)) ||
-            (worked.TryGetValue(cell, out var w) && (under ? w.under : w.surface));
+            (worked.TryGetValue(cell, out var w) && (under ? w.under : w.surface)) ||
+            (!under && burnt.ContainsKey(cell));
 
         private void MarkPlantProp(HexCell cell, GameObject go, bool under)
         {
