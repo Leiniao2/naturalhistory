@@ -17,7 +17,7 @@ namespace NaturalHistory.Save
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2; // 2: packs
 
         public int version = CurrentVersion;
         public string savedAtUtc;          // ISO 8601
@@ -56,6 +56,7 @@ namespace NaturalHistory.Save
         public List<BioworkSave> bioworks;      // reefs, mounds, nests… built (World/Bioworks); null in older saves
         public List<BurntSave> burnt;           // land a wildfire has burnt, and the turns until it grows back (World/BurntLand); null in older saves
         public List<TreeTaskSave> treeTasks;    // what each player's species have done toward their items' tasks (Progression/TreeTasks); null in older saves
+        public List<string> packs;              // content packs the game was played with: "base" and DLC ids (Data/ContentPacks); null before version 2 (the base game only)
 
         public DateTime SavedAt => DateTime.TryParse(savedAtUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t) ? t.ToLocalTime() : DateTime.MinValue;
     }
@@ -217,11 +218,23 @@ namespace NaturalHistory.Save
                 done(false);
                 yield break;
             }
+            var missing = MissingPacks(data);
+            if (missing.Count > 0)
+            {
+                // its species and their links aren't in this game: refuse rather than drop them
+                Debug.LogError($"[SaveSystem] {file} needs content packs this game doesn't have: {string.Join(", ", missing)}.");
+                done(false);
+                yield break;
+            }
             var apply = Apply(data, budget);
             while (apply.MoveNext()) yield return apply.Current;
             Debug.Log($"[SaveSystem] Loaded {file} (seed {data.worldSeed}, turn {data.turn})");
             done(true);
         }
+
+        // The DLC packs a save was played with that this game doesn't have (the save list shows them
+        // and offers no Load)
+        public static List<string> MissingPacks(SaveData data) => ContentPacks.Missing(data?.packs);
 
         public static void Delete(string file)
         {
@@ -256,6 +269,7 @@ namespace NaturalHistory.Save
                 age        = AgeManager.Instance != null ? AgeManager.Instance.CurrentAge.ToString() : "",
                 settings   = GameOptions.Current,
                 hasSettings = true,
+                packs      = ContentPacks.EnabledIds(),
             };
 
             if (PlayerManager.Instance != null) data.players = PlayerManager.Instance.CurrentSetups();

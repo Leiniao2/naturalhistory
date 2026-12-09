@@ -24,7 +24,7 @@ namespace NaturalHistory.UI
         {
             if (species == null) return null;
             if (!paintings.TryGetValue(species.id, out var painting))
-                paintings[species.id] = painting = Resources.Load<Texture2D>($"Portraits/{species.id}");
+                paintings[species.id] = painting = ContentPacks.Load<Texture2D>($"Portraits/{species.id}");
             return painting;
         }
 
@@ -34,7 +34,7 @@ namespace NaturalHistory.UI
             if (cache.TryGetValue(species.id, out var cached) && cached != null) return cached;
 
             var prefab = World.SpeciesDetail.Hero(species); // the smoother close-up model, if there is one
-            if (prefab == null) prefab = Resources.Load<GameObject>(species.model);
+            if (prefab == null) prefab = ContentPacks.Load<GameObject>(species.model);
             if (prefab == null) return null;
             if (material == null) material = Resources.Load<Material>("Materials/MapFeatures");
 

@@ -33855,6 +33855,10 @@
   {
    "k": "It doesn't reach animals underground or on the wing",
    "v": "Tiere unter der Erde und in der Luft erreicht es nicht"
+  },
+  {
+   "k": "Needs DLC: {0}",
+   "v": "Benötigt DLC: {0}"
   }
  ]
 }

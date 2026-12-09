@@ -71,12 +71,15 @@ namespace NaturalHistory.Core
             current = code;
             table = new Dictionary<string, string>();
             if (code == "en") return;
-            var asset = Resources.Load<TextAsset>($"Localization/{code}");
-            if (asset == null) { Debug.LogWarning($"[Loc] Resources/Localization/{code}.json not found."); return; }
-            var file = JsonUtility.FromJson<LocFile>(asset.text);
-            if (file?.entries == null) return;
-            foreach (var e in file.entries)
-                if (!string.IsNullOrEmpty(e.k)) table[e.k] = e.v;
+            // the base game's translations, then each content pack's (Data/ContentPacks)
+            var files = NaturalHistory.Data.ContentPacks.Layers<LocFile>($"Localization/{code}");
+            if (files.Count == 0) { Debug.LogWarning($"[Loc] Resources/Localization/{code}.json not found."); return; }
+            foreach (var file in files)
+            {
+                var before = new HashSet<string>(table.Keys); // a pack can't change the base game's text
+                foreach (var e in file.entries ?? new List<LocEntry>())
+                    if (!string.IsNullOrEmpty(e.k) && !before.Contains(e.k)) table[e.k] = e.v;
+            }
         }
 
         private static string FromSystem() => Application.systemLanguage switch

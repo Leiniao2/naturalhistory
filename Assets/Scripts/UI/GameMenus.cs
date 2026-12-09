@@ -547,7 +547,7 @@ namespace NaturalHistory.UI
                     row.RegisterCallback<ClickEvent>(_ => { slotNewName.value = file; });
                     row.Add(new Button(() => SaveTo(file)) { text = Loc.T("Overwrite") }.WithClass("slot-button"));
                 }
-                else if (entry.Data != null)
+                else if (entry.Data != null && SaveSystem.MissingPacks(entry.Data).Count == 0)
                     row.Add(new Button(() => LoadFrom(file)) { text = Loc.T("Load") }.WithClass("slot-button"));
                 row.Add(new Button(() => { SaveSystem.Delete(file); RebuildSlots(); }) { text = Loc.T("Delete") }
                     .WithClass("slot-button").WithClass("danger"));
@@ -567,7 +567,9 @@ namespace NaturalHistory.UI
             var age  = string.IsNullOrEmpty(data.age) ? "" : $"  ·  {AgeName(data.age)}";
             var human   = data.players?.Find(p => p.human);
             var players = data.players is { Count: > 0 } ? "  ·  " + Loc.F("{0} + {1} AI", human?.name ?? "?", data.players.Count - 1) : "";
-            return $"{when}{turn}{age}{players}  ·  " + Loc.F("{0} EP", data.evolutionPoints);
+            var missing = SaveSystem.MissingPacks(data); // played with a DLC this game doesn't have: can't be loaded
+            var needs = missing.Count > 0 ? "  ·  " + Loc.F("Needs DLC: {0}", string.Join(", ", missing.ConvertAll(id => Loc.T(ContentPacks.NameOf(id))))) : "";
+            return $"{when}{turn}{age}{players}  ·  " + Loc.F("{0} EP", data.evolutionPoints) + needs;
         }
 
         private static string AgeName(string id) => Loc.T(GameDataLoader.GetAge(id)?.displayName ?? id);

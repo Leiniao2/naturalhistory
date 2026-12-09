@@ -22,7 +22,7 @@ namespace NaturalHistory.World
         private const float FeatherRowsPerLength = 34f;
 
         private static readonly HashSet<string> vividGroups  = new() { "Parrot", "Kingfisher", "Hummingbird" };
-        private static readonly HashSet<string> vividSpecies = new() { "mandarin_duck" };
+        // (and single species with mapVivid in species.json: the mandarin duck)
         // Birds whose loose feathers lie like hair (moa): drawn with a coat of strands, not feather rows
         private static readonly HashSet<string> hairFeatheredGroups = new() { "Moa" };
         private const float HairFeatherFur = 1.0f;
@@ -37,12 +37,8 @@ namespace NaturalHistory.World
             { "Cynodont therapsid", 0.7f },
         };
 
-        // Species that differ from their group: the Ice Age's woolly giants, the land-walking first whale
-        private static readonly Dictionary<string, float> speciesFur = new()
-        {
-            { "woolly_mammoth", 1.25f }, { "coelodonta_antiquitatis", 1.25f }, { "elasmotherium_sibiricum", 0.9f },
-            { "pakicetus_attocki", 0.8f }, { "ambulocetus_natans", 0.4f },
-        };
+        // Species that differ from their group set mapFur in species.json: the Ice Age's woolly
+        // giants (mammoth, woolly rhino, Elasmotherium), the land-walking first whales (Pakicetus, Ambulocetus)
 
         // (amount 0..1.25, strands per model unit); amount 0 = no fur
         public static Vector4 Of(SpeciesDefinition def, Mesh mesh)
@@ -57,13 +53,14 @@ namespace NaturalHistory.World
 
         // Plain-coloured birds: drawn with feathers
         public static bool Feathered(SpeciesDefinition def) =>
-            def != null && !vividSpecies.Contains(def.id) && (def.group == null || (!vividGroups.Contains(def.group) && !hairFeatheredGroups.Contains(def.group))) &&
+            def != null && !def.mapVivid && (def.group == null || (!vividGroups.Contains(def.group) && !hairFeatheredGroups.Contains(def.group))) &&
             System.Linq.Enumerable.Contains(EvolutionData.TagsOf(def), "Bird");
 
         public static float Amount(SpeciesDefinition def)
         {
             if (def == null) return 0f;
-            if (speciesFur.TryGetValue(def.id, out float f)) return f;
+            if (def.mapFur > 0f) return def.mapFur;
+            float f;
             if (def.group != null && hairFeatheredGroups.Contains(def.group)) return HairFeatherFur;
             if (def.group != null && groupFur.TryGetValue(def.group, out f)) return f;
             return System.Linq.Enumerable.Contains(EvolutionData.TagsOf(def), "Mammal") ? 1f : 0f;

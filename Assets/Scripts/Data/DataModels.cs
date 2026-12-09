@@ -243,6 +243,10 @@ namespace NaturalHistory.Data
         public float mapHip;          // Ground walkers/hoppers: hip height as a fraction of the model's height; 0 = 0.45
         public bool mapBackward;      // swims tail first (squid, ammonites jetting backwards)
         public bool mapUndulate;      // swims with a body wave instead of a tail wag (eels); Slither snakes always do
+        public string mapSwim;        // Swim only, against its group's way (SpeciesColonies): "Tail" wags the tail, "Fins" beats the fins instead; empty = the group's
+        public float mapFlex;         // how much the body bends along its length as it goes (radians at the tail); 0 = its group's
+        public float mapFur;          // amount of fur 0..1.25 against its group's (AnimalFur); 0 = its group's
+        public bool mapVivid;         // a bright-coloured bird shown with its painted colours, not feathers (AnimalFur)
         public string mapAttack;      // AttackStyle name (Charge, Bite, Pounce, Strike, Dive, Sting, Ram, Shock, Snap, Engulf, Lash); empty = from style and diet
         public string mapDefense;     // DefenseStyle name (Brace, Rear, Scatter, Coil, Hide, Ink, Tighten, Mob, Puff); empty = from style and size
         public int attack;            // combat stats (World/CombatStats): 0 = worked out from diet, genes, size and how it moves
@@ -257,6 +261,27 @@ namespace NaturalHistory.Data
     public class SpeciesCollection
     {
         public List<SpeciesDefinition> species;
+    }
+
+    // --- A content pack's additions to records it doesn't own (Packs/<id>/Data/patches.json) ---
+    // Only additions, so the base game plays the same without the pack: a DLC animal becomes prey
+    // of a base hunter, a host of a base parasite, or lives in one more faction's region.
+
+    [Serializable]
+    public class SpeciesPatch
+    {
+        public string id;                 // the species added to
+        public List<string> addPrey;
+        public List<string> addHosts;
+        public List<string> addHabitats;
+        public List<string> addTags;
+        public List<string> addRegions;   // faction ids (species_regions.json)
+    }
+
+    [Serializable]
+    public class PatchFile
+    {
+        public List<SpeciesPatch> species;
     }
 
     // --- Where species lived (species_regions.json) ---

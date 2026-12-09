@@ -36911,6 +36911,10 @@
   {
    "k": "It doesn't reach animals underground or on the wing",
    "v": "地下や空を飛ぶ動物には届かない"
+  },
+  {
+   "k": "Needs DLC: {0}",
+   "v": "DLCが必要：{0}"
   }
  ]
 }

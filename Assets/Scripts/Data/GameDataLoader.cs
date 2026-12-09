@@ -72,11 +72,40 @@ namespace NaturalHistory.Data
 
         private static void LoadSpecies()
         {
-            var asset = Resources.Load<TextAsset>("Data/species");
-            var collection = asset != null ? JsonUtility.FromJson<SpeciesCollection>(asset.text) : null;
-            Species = collection?.species ?? new List<SpeciesDefinition>();
+            // the base game's species, then each content pack's (ContentPacks); a pack can't replace one
+            var list = new List<SpeciesDefinition>();
             speciesById.Clear();
-            foreach (var s in Species) speciesById[s.id] = s;
+            foreach (var layer in ContentPacks.Layers<SpeciesCollection>("Data/species"))
+                foreach (var s in layer.species ?? new List<SpeciesDefinition>())
+                {
+                    if (s == null || string.IsNullOrEmpty(s.id)) continue;
+                    if (speciesById.ContainsKey(s.id)) { Debug.LogError($"[GameDataLoader] Species {s.id} is defined twice; the later one is left out."); continue; }
+                    speciesById[s.id] = s;
+                    list.Add(s);
+                }
+            Species = list;
+            regionsBySpecies = null;
+            foreach (var file in ContentPacks.PackLayers<PatchFile>("Data/patches"))
+                foreach (var p in file.species ?? new List<SpeciesPatch>())
+                {
+                    if (p?.id == null || !speciesById.TryGetValue(p.id, out var s))
+                    {
+                        Debug.LogWarning($"[GameDataLoader] A patch is for species {p?.id}, which isn't in this game; skipped.");
+                        continue;
+                    }
+                    s.prey     = Add(s.prey, p.addPrey);
+                    s.hosts    = Add(s.hosts, p.addHosts);
+                    s.habitats = Add(s.habitats, p.addHabitats);
+                    s.tags     = Add(s.tags, p.addTags);
+                }
+        }
+
+        private static List<string> Add(List<string> to, List<string> more)
+        {
+            if (more == null || more.Count == 0) return to;
+            to ??= new List<string>();
+            foreach (var m in more) if (!string.IsNullOrEmpty(m) && !to.Contains(m)) to.Add(m);
+            return to;
         }
 
         private static void LoadFactions()
@@ -117,10 +146,16 @@ namespace NaturalHistory.Data
             if (regionsBySpecies == null)
             {
                 regionsBySpecies = new Dictionary<string, List<string>>();
-                var asset = Resources.Load<TextAsset>("Data/species_regions");
-                var collection = asset != null ? JsonUtility.FromJson<SpeciesRegionCollection>(asset.text) : null;
-                foreach (var r in collection?.regions ?? new List<SpeciesRegions>())
-                    if (r.species != null) regionsBySpecies[r.species] = r.factions ?? new List<string>();
+                foreach (var layer in ContentPacks.Layers<SpeciesRegionCollection>("Data/species_regions"))
+                {
+                    var before = new HashSet<string>(regionsBySpecies.Keys); // a pack adds regions by its patches
+                    foreach (var r in layer.regions ?? new List<SpeciesRegions>())
+                        if (r.species != null && !before.Contains(r.species)) regionsBySpecies[r.species] = r.factions ?? new List<string>();
+                }
+                foreach (var file in ContentPacks.PackLayers<PatchFile>("Data/patches"))
+                    foreach (var p in file.species ?? new List<SpeciesPatch>())
+                        if (p?.id != null && p.addRegions != null)
+                            regionsBySpecies[p.id] = Add(regionsBySpecies.TryGetValue(p.id, out var had) ? new List<string>(had) : null, p.addRegions);
             }
             return speciesId != null && regionsBySpecies.TryGetValue(speciesId, out var list) ? list : System.Array.Empty<string>();
         }

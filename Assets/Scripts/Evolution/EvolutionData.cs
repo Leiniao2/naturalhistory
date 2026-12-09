@@ -436,7 +436,8 @@ namespace NaturalHistory.Evolution
             behaviorLife = new Dictionary<string, HashSet<string>>();
             links        = new List<EvolutionLink>();
 
-            var rules = Read<TraitRulesFile>("Data/trait_rules");
+            // the base game's rules and links, then each content pack's (ContentPacks)
+            var rules = Merge(ContentPacks.Layers<TraitRulesFile>("Data/trait_rules"));
             if (rules != null)
             {
                 Fill(groupTags,    rules.groups,    r => r.group);
@@ -452,9 +453,8 @@ namespace NaturalHistory.Evolution
                 geneInnate = rules.geneInnate ?? new List<GeneInnateRule>();
             }
 
-            var evolution = Read<EvolutionFile>("Data/evolution");
-            if (evolution?.links != null)
-                foreach (var l in evolution.links)
+            foreach (var evolution in ContentPacks.Layers<EvolutionFile>("Data/evolution"))
+                foreach (var l in evolution.links ?? new List<EvolutionLink>())
                 {
                     if (string.IsNullOrEmpty(l.from) || string.IsNullOrEmpty(l.to)) continue;
                     l.functions      ??= new List<string>();
@@ -473,12 +473,35 @@ namespace NaturalHistory.Evolution
                 if (!string.IsNullOrEmpty(key(r))) into[key(r)] = new HashSet<string>(r.tags ?? new List<string>());
         }
 
-        private static T Read<T>(string path) where T : class
+        // One set of rules from the base game's and the packs': every list joined, in load order
+        private static TraitRulesFile Merge(List<TraitRulesFile> layers)
         {
-            var asset = Resources.Load<TextAsset>(path);
-            if (asset == null) { Debug.LogError($"[EvolutionData] Missing Resources/{path}.json"); return null; }
-            try { return JsonUtility.FromJson<T>(asset.text); }
-            catch (Exception e) { Debug.LogError($"[EvolutionData] Could not parse {path}.json: {e.Message}"); return null; }
+            if (layers.Count == 0) { Debug.LogError("[EvolutionData] Missing Resources/Data/trait_rules.json"); return null; }
+            var all = layers[0];
+            for (int i = 1; i < layers.Count; i++)
+            {
+                var l = layers[i];
+                all.groups              = Join(all.groups, l.groups);
+                all.functions           = Join(all.functions, l.functions);
+                all.behaviors           = Join(all.behaviors, l.behaviors);
+                all.innate              = Join(all.innate, l.innate);
+                all.geneInnate          = Join(all.geneInnate, l.geneInnate);
+                all.functionLife        = Join(all.functionLife, l.functionLife);
+                all.behaviorLife        = Join(all.behaviorLife, l.behaviorLife);
+                all.speciesDeny         = Join(all.speciesDeny, l.speciesDeny);
+                all.speciesAllow        = Join(all.speciesAllow, l.speciesAllow);
+                all.speciesInnateAdd    = Join(all.speciesInnateAdd, l.speciesInnateAdd);
+                all.speciesInnateRemove = Join(all.speciesInnateRemove, l.speciesInnateRemove);
+            }
+            return all;
+        }
+
+        private static List<T> Join<T>(List<T> a, List<T> b)
+        {
+            if (b == null || b.Count == 0) return a;
+            if (a == null) return new List<T>(b);
+            a.AddRange(b);
+            return a;
         }
     }
 }

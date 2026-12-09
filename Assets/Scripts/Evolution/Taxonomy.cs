@@ -48,11 +48,13 @@ namespace NaturalHistory.Evolution
             if (taxa != null) return;
             taxa = new Dictionary<string, TaxonEntry>();
             speciesTaxon = new Dictionary<string, string>();
-            var asset = Resources.Load<TextAsset>("Data/taxonomy");
-            if (asset == null) return;
-            var file = JsonUtility.FromJson<TaxonomyFile>(asset.text);
-            foreach (var t in file.taxa) if (!string.IsNullOrEmpty(t.name)) taxa[t.name] = t;
-            foreach (var s in file.species) if (!string.IsNullOrEmpty(s.id)) speciesTaxon[s.id] = s.taxon;
+            // the base game's classification, then what each content pack adds to it (ContentPacks)
+            foreach (var file in ContentPacks.Layers<TaxonomyFile>("Data/taxonomy"))
+            {
+                var oldTaxa = new HashSet<string>(taxa.Keys); var oldSpecies = new HashSet<string>(speciesTaxon.Keys); // a pack only adds
+                foreach (var t in file.taxa ?? new List<TaxonEntry>()) if (!string.IsNullOrEmpty(t.name) && !oldTaxa.Contains(t.name)) taxa[t.name] = t;
+                foreach (var s in file.species ?? new List<SpeciesTaxon>()) if (!string.IsNullOrEmpty(s.id) && !oldSpecies.Contains(s.id)) speciesTaxon[s.id] = s.taxon;
+            }
         }
 
         // The groups a species is in, from the root down to the deepest

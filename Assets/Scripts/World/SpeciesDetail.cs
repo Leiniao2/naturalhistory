@@ -30,7 +30,7 @@ namespace NaturalHistory.World
         {
             if (!Eligible(def)) return null;
             if (!normalMaps.TryGetValue(def.model, out var map))
-                normalMaps[def.model] = map = Resources.Load<Texture2D>(def.model + "_N");
+                normalMaps[def.model] = map = ContentPacks.Load<Texture2D>(def.model + "_N");
             return map;
         }
 
@@ -62,11 +62,11 @@ namespace NaturalHistory.World
 
         // The close-up model, or null to use the map model
         public static GameObject Hero(SpeciesDefinition def) =>
-            Eligible(def) ? Resources.Load<GameObject>(def.model + "_Hero") : null;
+            Eligible(def) ? ContentPacks.Load<GameObject>(def.model + "_Hero") : null;
 
         private static Mesh LoadMesh(string path)
         {
-            var model = Resources.Load<GameObject>(path);
+            var model = ContentPacks.Load<GameObject>(path);
             var filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
             return filter != null ? filter.sharedMesh : null;
         }

@@ -180,17 +180,14 @@ namespace NaturalHistory.World
             "Placoderm", "Acanthodian", "Palaeospondylid", "Chimaera", "Mackerel shark", "Carpet shark",
             "Xenacanth shark", "Symmoriiform shark", "Eugeneodont", "Cladoselachian shark", "Hybodont shark",
             "Ichthyosaur", "Mosasaur", "Thalattosuchian", "Vetulicolian", "Chordate",
-            // single species (by id) in groups that otherwise swim another way
-            "onchopristis_numidus", "spathobatis_bugesiacus", // sawfish- and guitarfish-like rays: tail first, fins too
-            "acrophoca_longirostris",                         // a true seal: sweeps its hind flippers side to side
         };
-        // ...and fish that don't swim with the tail: the ray-shaped placoderm Gemuendina and the
-        // flattened petalodont Janassa beat their fins (wingBeat), the ocean sunfish sculls with its
-        // tall dorsal and anal fins (the whole-body wag stands in for that)
-        private static readonly HashSet<string> NotTailSwimmers = new()
-        {
-            "gemuendina_stuertzi", "janassa_bituminosa", "mola_mola",
-        };
+        // Single species that swim another way than their group say so in species.json: mapSwim
+        // "Tail" (the sawfish- and guitarfish-like rays Onchopristis and Spathobatis, the true seal
+        // Acrophoca sweeping its hind flippers) or "Fins" (below)
+        // ...and "Fins" for fish that don't swim with the tail: the ray-shaped placoderm Gemuendina and
+        // the flattened petalodont Janassa beat their fins (wingBeat), the ocean sunfish sculls with
+        // its tall dorsal and anal fins (the whole-body wag stands in for that)
+        private static bool SwimsWith(SpeciesDefinition def, string way) => string.Equals(def.mapSwim, way, System.StringComparison.OrdinalIgnoreCase);
         private static readonly HashSet<string> FlukeSwimmerGroups = new()
         {
             "Archaeocete whale", "Toothed whale", "Baleen whale", "Oceanic dolphin", "Sirenian",
@@ -811,7 +808,7 @@ namespace NaturalHistory.World
 
         private static Mesh LoadMesh(string path)
         {
-            var model = Resources.Load<GameObject>(path);
+            var model = ContentPacks.Load<GameObject>(path); // base game or a DLC pack
             var filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
             return filter != null ? filter.sharedMesh : null;
         }
@@ -845,10 +842,14 @@ namespace NaturalHistory.World
         private static readonly Dictionary<string, float> BodyFlex = new()
         {
             ["Lobopodian"] = 0.3f, ["Stem arthropod"] = 0.15f, ["Phyllocarid"] = 0.12f, ["Prawn"] = 0.12f, ["Scorpion"] = 0.12f,
-            // single species (by id) in groups that otherwise keep stiff
-            ["fuxianhuia_protensa"] = 0.15f, ["waptia_fieldensis"] = 0.12f, ["leanchoilia_superlata"] = 0.12f,
-            ["kylinxia_zhangi"] = 0.15f, ["tokummia_katalepsis"] = 0.1f, ["marrella_splendens"] = 0.08f,
+            // single species in groups that otherwise keep stiff set mapFlex in species.json
+            // (Fuxianhuia, Waptia, Leanchoilia, Kylinxia, Tokummia, Marrella)
         };
+        private static bool FlexOf(SpeciesDefinition def, out float flex)
+        {
+            flex = def.mapFlex;
+            return flex > 0f || BodyFlex.TryGetValue(def.group ?? "", out flex);
+        }
 
         private static readonly string[] CephalopodGroups = { "cephalopod", "Ammonite", "ammonite", "Belemnite", "Bactritid", "Vampyropod", "Squid", "Octopus", "Cuttlefish", "Nautil" };
         public static bool IsCephalopod(SpeciesDefinition def) =>
@@ -998,9 +999,11 @@ namespace NaturalHistory.World
             {
                 if (visibility != null) return visibility;
                 visibility = new Dictionary<string, float>();
-                var text = Resources.Load<TextAsset>("Data/model_visibility");
-                if (text != null)
-                    foreach (var e in JsonUtility.FromJson<VisibilityFile>(text.text).entries) visibility[e.model] = e.share;
+                foreach (var file in ContentPacks.Layers<VisibilityFile>("Data/model_visibility")) // the base game's, then the packs'
+                {
+                    var before = new HashSet<string>(visibility.Keys);
+                    foreach (var e in file.entries ?? new List<VisibilityEntry>()) if (!before.Contains(e.model)) visibility[e.model] = e.share;
+                }
                 return visibility;
             }
         }
@@ -1177,8 +1180,8 @@ namespace NaturalHistory.World
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, eel ? 0.75f : 0.2f));
                     if (member.coils) block.SetVector(CoilId, SnakeCoil);
                 }
-                else if (style == ColonyStyle.Swim && !def.mapBackward && !member.still && !NotTailSwimmers.Contains(def.id) &&
-                         (TailSwimmerGroups.Contains(def.group ?? "") || TailSwimmerGroups.Contains(def.id) || FlukeSwimmerGroups.Contains(def.group ?? "")))
+                else if (style == ColonyStyle.Swim && !def.mapBackward && !member.still && !SwimsWith(def, "Fins") &&
+                         (TailSwimmerGroups.Contains(def.group ?? "") || SwimsWith(def, "Tail") || FlukeSwimmerGroups.Contains(def.group ?? "")))
                 {
                     // the tail beats all the time, quicker for small fish; the front stays steady
                     var b     = mesh.bounds;
@@ -1192,7 +1195,7 @@ namespace NaturalHistory.World
                     if (fluke) block.SetFloat(UndulatePlaneId, 1f);
                 }
                 else if (style == ColonyStyle.Swim && Crawls(def) &&
-                         (BodyFlex.TryGetValue(def.id, out float flex) || BodyFlex.TryGetValue(def.group ?? "", out flex)))
+                         FlexOf(def, out float flex))
                 {
                     // a slow, even wave along the whole body, kept up while it hangs in place
                     var b = mesh.bounds;

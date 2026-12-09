@@ -140,7 +140,7 @@ namespace NaturalHistory.World
             if (builderMeshes.TryGetValue(path, out var mesh)) return mesh;
             foreach (var p in new[] { path + "_LOD2", path + "_LOD1", path })
             {
-                var model = Resources.Load<GameObject>(p);
+                var model = NaturalHistory.Data.ContentPacks.Load<GameObject>(p);
                 var filter = model != null ? model.GetComponentInChildren<MeshFilter>() : null;
                 if (filter != null && filter.sharedMesh != null && filter.sharedMesh.isReadable) { mesh = Plinthless(filter.sharedMesh); break; }
             }
