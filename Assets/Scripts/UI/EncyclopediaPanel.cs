@@ -4,29 +4,56 @@ using System.Linq;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.Evolution;
+using NaturalHistory.Progression;
+using NaturalHistory.World;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace NaturalHistory.UI
 {
-    // Every species of the game (species.json), from the pause menu or the Evolution Tree, sorted by
-    // period: the periods down the left (each with the species alive in it, and All), then that
-    // period's species, oldest first, with a search box over names; the entry on the right shows the
-    // species' painting (SpeciesPortraits.Painting), names, period, group, diet, size and habitats,
-    // its description, and the species it evolves from and into (click one to go there). A button
-    // opens the Evolution Tree from the species.
+    // The game's reference, from the main menu, the pause menu or the Evolution Tree. Tabs along
+    // the top switch between what it covers: the animals (species.json), the Functions and
+    // Behaviors items (morphology.json, ethology.json), the game's concepts (TutorialHints.Topics
+    // and the loading screen's tips), the bioworks (bioworks.json), the natural disasters
+    // (NaturalEvents), the ground (Grounds) and the plants (PlantCatalog). Each is a list with a
+    // search box over names; where the entries belong to periods (animals, items, plants) the
+    // periods run down the left (each with its entries, and All). The entry on the right shows its
+    // picture if it has one, names, facts and description; an animal's also shows how it fights
+    // and the species it evolves from and into (click one to go there), and buttons open the
+    // trees from it. It is static: nothing in it depends on the game being played.
     public class EncyclopediaPanel
     {
-        private readonly VisualElement overlay, painting, relatives;
+        private enum Tab { Animals, Functions, Behaviors, Concepts, Bioworks, Disasters, Terrain, Plants }
+
+        private static readonly string[] TabNames =
+            { "Animals", "Functions", "Behaviors", "Game concepts", "Bioworks", "Natural disasters", "Terrain", "Plants" };
+
+        // One entry of a tab's list
+        private sealed class Entry
+        {
+            public string name, sub, english;   // shown name, the line under it, and the untranslated name (searched too)
+            public int first = -1, last = -1;   // the GeologicalAge span it belongs to; -1: no period
+            public SpeciesDefinition species;   // an animal's entry
+            public Func<string> facts;          // the lines under the name
+            public string description;          // already translated
+            public Texture2D icon;              // a picture, if it has one (items)
+            public Color? swatch;               // else a colour for its thumbnail (plants, ground)
+        }
+
+        private readonly VisualElement overlay, painting, relatives, tabBar, treeButtons;
         private readonly ScrollView periods;
-        private int period = -1; // GeologicalAge shown, -1 = all; the game's current period when first opened
-        private bool openedOnce;
+        private Tab tab = Tab.Animals;
+        private int period = -1; // GeologicalAge shown, -1 = all
         private bool periodsCollapsed; // the period column folded to a thin strip, for a wider list
         private readonly ListView list;
         private readonly TextField search;
-        private readonly Label count, nameLabel, scientificLabel, statsLabel, combatLabel, ownedLabel, descriptionLabel;
-        private readonly List<SpeciesDefinition> shown = new();
-        private List<SpeciesDefinition> all;
-        private SpeciesDefinition current;
+        private readonly Label count, nameLabel, scientificLabel, statsLabel, combatLabel, descriptionLabel;
+        private readonly List<Entry> shown = new();
+        private readonly Dictionary<Tab, List<Entry>> entries = new();
+        private readonly Dictionary<Tab, Entry> picked = new(); // the entry last shown in each tab
+        private Entry current;
+
+        private static ProgressionTree functions, behaviors; // own copies: no species' items ticked
 
         public event Action<string> OpenTree; // the Evolution Tree from this species
         public event Action<string, bool> OpenTraits; // its Functions (true) or Behaviors tree
@@ -39,6 +66,7 @@ namespace NaturalHistory.UI
             overlay          = root.Q("encyclopedia-overlay");
             painting         = root.Q("encyclopedia-painting");
             relatives        = root.Q("encyclopedia-relatives");
+            tabBar           = root.Q("encyclopedia-tabs");
             periods          = root.Q<ScrollView>("encyclopedia-periods");
             list             = root.Q<ListView>("encyclopedia-list");
             search           = root.Q<TextField>("encyclopedia-search");
@@ -47,13 +75,13 @@ namespace NaturalHistory.UI
             scientificLabel  = root.Q<Label>("encyclopedia-scientific");
             statsLabel       = root.Q<Label>("encyclopedia-stats");
             combatLabel      = root.Q<Label>("encyclopedia-combat");
-            ownedLabel       = root.Q<Label>("encyclopedia-owned");
             descriptionLabel = root.Q<Label>("encyclopedia-description");
+            treeButtons      = overlay.Q(className: "encyclopedia-tree-buttons");
 
             root.Q<Button>("encyclopedia-close-button").clicked += Close;
-            root.Q<Button>("encyclopedia-tree-button").clicked += () => { if (current != null) OpenTree?.Invoke(current.id); };
-            root.Q<Button>("encyclopedia-functions-button").clicked += () => { if (current != null) OpenTraits?.Invoke(current.id, true); };
-            root.Q<Button>("encyclopedia-behaviors-button").clicked += () => { if (current != null) OpenTraits?.Invoke(current.id, false); };
+            root.Q<Button>("encyclopedia-tree-button").clicked += () => { if (current?.species != null) OpenTree?.Invoke(current.species.id); };
+            root.Q<Button>("encyclopedia-functions-button").clicked += () => { if (current?.species != null) OpenTraits?.Invoke(current.species.id, true); };
+            root.Q<Button>("encyclopedia-behaviors-button").clicked += () => { if (current?.species != null) OpenTraits?.Invoke(current.species.id, false); };
             // in the trees' colours, with their icons
             ThemedButtons.Apply(root.Q<Button>("encyclopedia-tree-button"), ThemedButtons.Theme.Evolution, null, UiIcons.Tree);
             ThemedButtons.Apply(root.Q<Button>("encyclopedia-functions-button"), ThemedButtons.Theme.Functions);
@@ -64,61 +92,273 @@ namespace NaturalHistory.UI
             list.itemsSource     = shown;
             list.makeItem        = MakeRow;
             list.bindItem        = BindRow;
-            list.selectionChanged += picked =>
+            list.selectionChanged += chosen =>
             {
-                var def = picked.OfType<SpeciesDefinition>().FirstOrDefault();
-                if (def != null && def != current) Show(def);
+                var e = chosen.OfType<Entry>().FirstOrDefault();
+                if (e != null && e != current) Show(e);
             };
             search.RegisterValueChangedCallback(_ => Filter());
-            Loc.Changed += () => { all = null; if (IsOpen) { Filter(); Show(current); } };
+            Loc.Changed += () =>
+            {
+                entries.Clear(); picked.Clear(); current = null;
+                if (IsOpen) { BuildTabs(); Filter(); Select(shown.FirstOrDefault()); }
+            };
         }
 
-        // speciesId: the entry to show, else the last one (or the first species)
+        // speciesId: the animal to show, else the entry last shown (or the first animal)
         public void Open(string speciesId = null)
         {
             search.textEdition.placeholder = Loc.T("Search");
             overlay.RemoveFromClassList("hidden");
-            overlay.Q(className: "encyclopedia-tree-buttons").style.display = InGame == null || InGame() ? DisplayStyle.Flex : DisplayStyle.None;
-            var def = speciesId != null ? GameDataLoader.GetSpecies(speciesId) : current;
-            if (!openedOnce && AgeManager.Instance != null) period = (int)AgeManager.Instance.CurrentAge;
-            openedOnce = true;
-            if (def != null && !InPeriod(def)) period = AgeIndex(def.firstAge);
-            if (def != null && !Matches(def)) search.SetValueWithoutNotify("");
+            var e = speciesId != null ? Of(Tab.Animals).FirstOrDefault(x => x.species.id == speciesId) : null;
+            if (e != null) tab = Tab.Animals;
+            if (e != null && !InPeriod(e)) period = e.first;
+            if (e != null && !Matches(e)) search.SetValueWithoutNotify("");
+            BuildTabs();
             Filter();
-            Select(def ?? shown.FirstOrDefault());
+            Select(e ?? current ?? shown.FirstOrDefault());
         }
 
         public void Close() => overlay.AddToClassList("hidden");
 
-        // ---------- List ----------
+        // ---------- Tabs ----------
+
+        private void BuildTabs()
+        {
+            tabBar.Clear();
+            foreach (Tab t in Enum.GetValues(typeof(Tab)))
+            {
+                var which = t;
+                var button = new Button(() => SetTab(which)) { text = Loc.T(TabNames[(int)t]) }.WithClass("encyclopedia-tab");
+                button.EnableInClassList("selected", t == tab);
+                tabBar.Add(button);
+            }
+        }
+
+        private void SetTab(Tab t)
+        {
+            if (t == tab) return;
+            if (current != null) picked[tab] = current;
+            tab = t;
+            current = null;
+            BuildTabs();
+            Filter();
+            Select(picked.TryGetValue(t, out var last) && shown.Contains(last) ? last : shown.FirstOrDefault());
+        }
+
+        // A tab's entries, built the first time they are wanted
+        private List<Entry> Of(Tab t)
+        {
+            if (entries.TryGetValue(t, out var list)) return list;
+            list = t switch
+            {
+                Tab.Animals   => Animals(),
+                Tab.Functions => Items(functions ??= ProgressionTree.Load("Functions", "Data/morphology"), true),
+                Tab.Behaviors => Items(behaviors ??= ProgressionTree.Load("Behaviors", "Data/ethology"), false),
+                Tab.Concepts  => Concepts(),
+                Tab.Bioworks  => BioworkEntries(),
+                Tab.Disasters => Disasters(),
+                Tab.Terrain   => Ground(),
+                _             => Plants(),
+            };
+            entries[t] = list;
+            return list;
+        }
+
+        private bool HasPeriods => Of(tab).Any(e => e.first >= 0);
+
+        // ---------- The tabs' entries ----------
 
         private static int AgeIndex(string age) => Enum.TryParse(age, true, out GeologicalAge a) ? (int)a : 0;
+        private static int LastAgeIndex(string age) => string.IsNullOrEmpty(age) ? (int)GeologicalAge.Quaternary : AgeIndex(age);
 
-        private List<SpeciesDefinition> All => all ??= GameDataLoader.Species
-            .OrderBy(s => AgeIndex(s.firstAge)).ThenBy(s => Loc.T(s.commonName), StringComparer.CurrentCultureIgnoreCase).ToList();
+        private static string Span(string first, string last) =>
+            string.IsNullOrEmpty(last) ? Loc.F("{0} – today", Loc.T(first))
+            : first == last ? Loc.T(first) : $"{Loc.T(first)} – {Loc.T(last)}";
 
-        private bool Matches(SpeciesDefinition def)
+        private static List<Entry> Animals() => GameDataLoader.Species
+            .Select(s => new Entry
+            {
+                species = s, name = Loc.T(s.commonName), english = s.commonName + " " + s.scientificName + " " + Loc.T(s.group ?? ""),
+                sub = Span(s.firstAge, s.lastAge), first = AgeIndex(s.firstAge), last = LastAgeIndex(s.lastAge),
+                description = Loc.T(s.description),
+            })
+            .OrderBy(e => e.first).ThenBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        // Functions or Behaviors items, by the period they can first be had in, then by branch
+        private static List<Entry> Items(ProgressionTree tree, bool function) => tree.Nodes
+            .Select(n => new Entry
+            {
+                name = Loc.T(n.displayName), english = n.displayName,
+                sub = Loc.T(tree.BranchName(n.branch)) + "  ·  " + Loc.F("From the {0}", Loc.T(n.age)),
+                first = AgeIndex(n.age), last = (int)GeologicalAge.Quaternary,
+                icon = TraitIcons.Get(function, n.id), description = Loc.T(n.description),
+                facts = () => ItemFacts(tree, n),
+            })
+            .OrderBy(e => e.first).ThenBy(e => e.sub, StringComparer.CurrentCultureIgnoreCase).ThenBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        private static string ItemFacts(ProgressionTree tree, TreeNodeDefinition n)
+        {
+            var lines = new List<string> { Loc.T(tree.BranchName(n.branch)), Loc.F("From the {0}", Loc.T(n.age)) };
+            if (n.prerequisites is { Count: > 0 })
+                lines.Add(Loc.F("Needs: {0}", string.Join(", ", n.prerequisites.Select(id => Loc.T(tree.Get(id)?.displayName ?? id)))));
+            if (n.cost <= 0 && (n.prerequisites == null || n.prerequisites.Count == 0)) lines.Add(Loc.T("Every species that can have it starts with it"));
+            var does = TraitBonuses.EffectLines(n.effects);
+            if (n.bonus != null)
+            {
+                // before the period's factor, which raises every species' stats
+                if (n.bonus.attack  != 0) does.Add(Loc.F("Attack +{0}", n.bonus.attack));
+                if (n.bonus.defense != 0) does.Add(Loc.F("Defense +{0}", n.bonus.defense));
+                if (n.bonus.hp      != 0) does.Add(Loc.F("HP +{0}", n.bonus.hp));
+                if (n.bonus.moves   != 0) does.Add(Loc.F("Actions +{0}", n.bonus.moves));
+            }
+            if (does.Count > 0) lines.Add(Loc.F("Gives: {0}", string.Join("  ·  ", does)));
+            return string.Join("\n", lines);
+        }
+
+        // The tutorial's topics, then the loading screen's tips together
+        private static List<Entry> Concepts()
+        {
+            var list = TutorialHints.Topics
+                .Select(t => new Entry { name = Loc.T(t.title), english = t.title, description = Loc.T(t.text) })
+                .ToList();
+            list.Add(new Entry
+            {
+                name = Loc.T("Tips"), english = "Tips",
+                description = string.Join("\n\n", LoadingScreen.Tips.Select(t => "•  " + Loc.T(t))),
+            });
+            return list;
+        }
+
+        private static List<Entry> BioworkEntries() => Bioworks.All
+            .Select(w => new Entry
+            {
+                name = Loc.T(w.name), english = w.name, description = Loc.T(w.description),
+                sub = string.Join(", ", w.terrains.Select(Place)),
+                facts = () => BioworkFacts(w),
+            })
+            .OrderBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        private static string Place(string terrain) => terrain == "Land" ? Loc.T("Land") : AnimalPanel.HabitatName(terrain);
+
+        private static string BioworkFacts(BioworkDefinition w)
+        {
+            var builders = w.groups.Select(Loc.T)
+                .Concat(w.species.Select(GameDataLoader.GetSpecies).Where(d => d != null).Select(d => Loc.T(d.commonName)))
+                .Concat(w.tags.Select(Loc.T)).ToList();
+            var lines = new List<string>();
+            if (builders.Count > 0) lines.Add(Loc.F("Built by: {0}", string.Join(", ", builders)));
+            if (w.terrains.Count > 0) lines.Add(Loc.F("Stands on: {0}", string.Join(", ", w.terrains.Select(Place))));
+            lines.Add(Bioworks.Effects(w));
+            if (w.wreckable) lines.Add(Loc.T("Its builders' hunters can wreck it"));
+            return string.Join("\n", lines);
+        }
+
+        private static List<Entry> Disasters()
+        {
+            var list = new List<Entry>();
+            foreach (Phenomenon k in Enum.GetValues(typeof(Phenomenon)))
+            {
+                int i = (int)k;
+                if (i >= NaturalEvents.Names.Length) continue;
+                var kind = k;
+                list.Add(new Entry
+                {
+                    name = Loc.T(NaturalEvents.Names[i]), english = NaturalEvents.Names[i],
+                    description = i < NaturalEvents.Descriptions.Length ? Loc.T(NaturalEvents.Descriptions[i]) : "",
+                    facts = () => DisasterFacts(kind),
+                });
+            }
+            return list;
+        }
+
+        private static string DisasterFacts(Phenomenon k)
+        {
+            int Pct(float f) => Mathf.RoundToInt(f * 100f);
+            var lines = new List<string> { Loc.F("Every group on the tiles it hits loses {0}% of its HP", Pct(DisasterEffects.BaseLoss(k))) };
+            int harder = Pct(Mathf.Max(DisasterEffects.BaseLoss(k), DisasterEffects.Harder));
+            switch (k)
+            {
+                case Phenomenon.Tornado: case Phenomenon.Sandstorm: case Phenomenon.Blizzard:
+                    lines.Add(Loc.F("Fliers and animals in the sky lose {0}%", harder)); break;
+                case Phenomenon.Tsunami:
+                    lines.Add(Loc.F("Animals in the water lose {0}%", harder)); break;
+                case Phenomenon.Earthquake:
+                    lines.Add(Loc.F("Animals underground and in the soil lose {0}%", harder)); break;
+            }
+            lines.Add(Loc.F("Each of a player's groups that lives through it earns {0} EP (at most {1} for one disaster)",
+                            DisasterEffects.SurvivorPoints, DisasterEffects.MaxPointsPerEvent));
+            return string.Join("\n", lines);
+        }
+
+        // Every kind of ground, then the landforms on it and those of the sea floor
+        private static List<Entry> Ground()
+        {
+            var types = Resources.LoadAll<TerrainType>("Terrains").GroupBy(t => t.kind).ToDictionary(g => g.Key, g => g.First());
+            var list = new List<Entry>();
+            foreach (TerrainKind k in Enum.GetValues(typeof(TerrainKind)))
+            {
+                types.TryGetValue(k, out var type);
+                list.Add(new Entry
+                {
+                    name = EraFlora.DisplayName(k), english = k.ToString(), description = Loc.T(Grounds.Describe(k)),
+                    sub = Loc.T(type != null && type.IsWater ? "Water" : "Land"),
+                    swatch = type != null ? type.color : null,
+                });
+            }
+            foreach (var f in Grounds.Features)
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Landform") });
+            foreach (var f in Grounds.UnderFeatures)
+                list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Under the surface") });
+            return list;
+        }
+
+        private static List<Entry> Plants() => PlantCatalog.All
+            .Select(p => new Entry
+            {
+                name = Loc.T(p.commonName), english = p.commonName + " " + p.scientificName + " " + Loc.T(p.group ?? ""),
+                sub = Span(p.firstAge, p.lastAge), first = (int)p.First, last = (int)p.Last,
+                swatch = p.Tint, description = Loc.T(p.description),
+                facts = () => PlantFacts(p),
+            })
+            .OrderBy(e => e.first).ThenBy(e => e.name, StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        private static string PlantFacts(PlantDefinition p)
+        {
+            var lines = new List<string>();
+            if (!string.IsNullOrEmpty(p.group)) lines.Add(Loc.T(p.group));
+            lines.Add(Span(p.firstAge, p.lastAge));
+            lines.Add(Loc.T(p.layer switch
+            {
+                "under"   => "Grows under water or underground",
+                "canopy"  => "A tree of the canopy",
+                "climber" => "A climber",
+                _         => "Grows on the ground",
+            }));
+            if (p.terrains is { Count: > 0 }) lines.Add(Loc.F("Habitats: {0}", string.Join(", ", p.terrains.Select(AnimalPanel.HabitatName))));
+            return string.Join("\n", lines);
+        }
+
+        // ---------- List ----------
+
+        private bool Matches(Entry e)
         {
             var q = search.value?.Trim();
             if (string.IsNullOrEmpty(q)) return true;
-            return Loc.T(def.commonName).IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0
-                || (def.commonName ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
-                || (def.scientificName ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
-                || Loc.T(def.group ?? "").IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0;
+            return e.name.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0
+                || (e.english ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
+                || (e.sub ?? "").IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0;
         }
 
-        private static int LastIndex(SpeciesDefinition def) =>
-            string.IsNullOrEmpty(def.lastAge) ? (int)GeologicalAge.Quaternary : AgeIndex(def.lastAge);
-
-        // Alive in the period shown: it appears in it or before, and is not gone before it
-        private static bool AliveIn(SpeciesDefinition def, int age) => AgeIndex(def.firstAge) <= age && age <= LastIndex(def);
-        private bool InPeriod(SpeciesDefinition def) => period < 0 || AliveIn(def, period);
+        // In the period shown: it belongs to it (or has no period)
+        private static bool AliveIn(Entry e, int age) => e.first < 0 || (e.first <= age && age <= e.last);
+        private bool InPeriod(Entry e) => period < 0 || !HasPeriods || AliveIn(e, period);
 
         private void Filter()
         {
             shown.Clear();
-            shown.AddRange(All.Where(d => InPeriod(d) && Matches(d)));
-            count.text = Loc.F("{0} species", shown.Count);
+            shown.AddRange(Of(tab).Where(e => InPeriod(e) && Matches(e)));
+            count.text = Loc.F(tab == Tab.Animals ? "{0} species" : "{0} entries", shown.Count);
             BuildPeriods();
             list.RefreshItems();
             int i = current != null ? shown.IndexOf(current) : -1;
@@ -126,20 +366,23 @@ namespace NaturalHistory.UI
             else list.ClearSelection();
         }
 
-        // A fold button, then All and one button per period with how many of its species match the
-        // search. Folded, only the button is left (the list keeps the period it shows).
+        // A fold button, then All and one button per period with how many of its entries match the
+        // search. Folded, only the button is left (the list keeps the period it shows). Not for
+        // tabs whose entries have no period.
         private void BuildPeriods()
         {
             periods.Clear();
+            periods.style.display = HasPeriods ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!HasPeriods) return;
             periods.EnableInClassList("collapsed", periodsCollapsed);
             var fold = new Button(() => { periodsCollapsed = !periodsCollapsed; BuildPeriods(); })
                 { text = periodsCollapsed ? "▶" : "◀", tooltip = Loc.T("Periods") }.WithClass("encyclopedia-period-fold");
             periods.Add(fold);
             if (periodsCollapsed) return;
-            var matching = All.Where(Matches).ToList();
+            var matching = Of(tab).Where(Matches).ToList();
             AddPeriod(-1, Loc.T("All periods"), matching.Count);
             foreach (GeologicalAge age in Enum.GetValues(typeof(GeologicalAge)))
-                AddPeriod((int)age, Loc.T(age.ToString()), matching.Count(d => AliveIn(d, (int)age)));
+                AddPeriod((int)age, Loc.T(age.ToString()), matching.Count(e => AliveIn(e, (int)age)));
         }
 
         private void AddPeriod(int age, string label, int n)
@@ -160,13 +403,13 @@ namespace NaturalHistory.UI
             Select(current != null && shown.Contains(current) ? current : shown.FirstOrDefault());
         }
 
-        private void Select(SpeciesDefinition def)
+        private void Select(Entry e)
         {
-            if (def == null) { Show(null); return; }
-            if (!InPeriod(def)) { period = AgeIndex(def.firstAge); Filter(); }
-            if (!shown.Contains(def)) { search.SetValueWithoutNotify(""); Filter(); }
-            int i = shown.IndexOf(def);
-            Show(def);
+            if (e == null) { Show(null); return; }
+            if (!InPeriod(e)) { period = e.first; Filter(); }
+            if (!shown.Contains(e)) { search.SetValueWithoutNotify(""); Filter(); }
+            int i = shown.IndexOf(e);
+            Show(e);
             list.SetSelectionWithoutNotify(new[] { i });
             list.ScrollToItem(i);
         }
@@ -185,64 +428,86 @@ namespace NaturalHistory.UI
         private void BindRow(VisualElement row, int index)
         {
             if (index < 0 || index >= shown.Count) return;
-            var def = shown[index];
-            row.Q(className: "encyclopedia-thumb").style.backgroundImage = Picture(def);
-            row.Q<Label>(className: "encyclopedia-row-name").text = Loc.T(def.commonName);
-            bool yours = EvolutionManager.Instance != null && EvolutionManager.Instance.HumanOwns(def.id);
-            row.Q<Label>(className: "encyclopedia-row-age").text = Span(def) + (yours ? "  ·  " + Loc.T("Yours") : "");
-            row.EnableInClassList("owned", yours);
+            var e = shown[index];
+            var thumb = row.Q(className: "encyclopedia-thumb");
+            bool hasThumb = e.species != null || e.icon != null || e.swatch != null;
+            thumb.style.display = hasThumb ? DisplayStyle.Flex : DisplayStyle.None;
+            thumb.style.backgroundImage = e.species != null ? Picture(e.species)
+                                        : e.icon != null ? new StyleBackground(e.icon) : new StyleBackground(StyleKeyword.None);
+            thumb.style.backgroundColor = e.swatch is Color c ? new StyleColor(c) : new StyleColor(StyleKeyword.Null);
+            thumb.EnableInClassList("icon", e.icon != null);
+            row.Q<Label>(className: "encyclopedia-row-name").text = e.name;
+            var sub = row.Q<Label>(className: "encyclopedia-row-age");
+            sub.text = e.sub ?? "";
+            sub.style.display = string.IsNullOrEmpty(e.sub) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         private static StyleBackground Picture(SpeciesDefinition def)
         {
             var tex = SpeciesPortraits.Painting(def);
             if (tex != null) return Background.FromTexture2D(tex);
-            return SpeciesPortraits.Get(def) is UnityEngine.RenderTexture rt ? Background.FromRenderTexture(rt) : new StyleBackground(StyleKeyword.None);
+            return SpeciesPortraits.Get(def) is RenderTexture rt ? Background.FromRenderTexture(rt) : new StyleBackground(StyleKeyword.None);
         }
-
-        private static string Span(SpeciesDefinition def) =>
-            string.IsNullOrEmpty(def.lastAge) ? Loc.F("{0} – today", Loc.T(def.firstAge))
-            : def.firstAge == def.lastAge ? Loc.T(def.firstAge) : $"{Loc.T(def.firstAge)} – {Loc.T(def.lastAge)}";
 
         // ---------- Entry ----------
 
-        private void Show(SpeciesDefinition def)
+        private void Show(Entry e)
         {
-            current = def;
+            current = e;
             relatives.Clear();
-            if (def == null)
+            combatLabel.text = "";
+            combatLabel.style.display = DisplayStyle.None;
+            treeButtons.style.display = DisplayStyle.None;
+            if (e == null)
             {
-                nameLabel.text = scientificLabel.text = statsLabel.text = combatLabel.text = ownedLabel.text = descriptionLabel.text = "";
-                painting.style.backgroundImage = new StyleBackground(StyleKeyword.None);
+                nameLabel.text = scientificLabel.text = statsLabel.text = descriptionLabel.text = "";
+                painting.style.display = DisplayStyle.None;
                 return;
             }
+            if (e.species != null) { ShowSpecies(e.species); return; }
 
+            painting.style.display = e.icon != null ? DisplayStyle.Flex : DisplayStyle.None;
+            painting.style.backgroundImage = e.icon != null ? new StyleBackground(e.icon) : new StyleBackground(StyleKeyword.None);
+            painting.EnableInClassList("model-only", true);
+            painting.EnableInClassList("icon", true);
+            nameLabel.text = e.name;
+            scientificLabel.text = "";
+            var facts = e.facts?.Invoke() ?? e.sub ?? "";
+            statsLabel.text = facts;
+            statsLabel.style.display = string.IsNullOrEmpty(facts) ? DisplayStyle.None : DisplayStyle.Flex;
+            descriptionLabel.text = e.description ?? "";
+        }
+
+        private void ShowSpecies(SpeciesDefinition def)
+        {
+            painting.style.display = DisplayStyle.Flex;
             painting.style.backgroundImage = Picture(def);
             painting.EnableInClassList("model-only", SpeciesPortraits.Painting(def) == null);
+            painting.EnableInClassList("icon", false);
             nameLabel.text       = Loc.T(def.commonName);
             scientificLabel.text = def.scientificName ?? "";
+            treeButtons.style.display = InGame == null || InGame() ? DisplayStyle.Flex : DisplayStyle.None;
 
-            var lines = new List<string> { Loc.T(def.group), Span(def) };
+            var lines = new List<string> { Loc.T(def.group), Span(def.firstAge, def.lastAge) };
             if (!string.IsNullOrEmpty(def.diet)) lines.Add(Loc.F("Diet: {0}", Loc.T(def.diet)));
-            lines.Add(World.Diets.Describe(def, int.MaxValue));
-            lines.AddRange(World.Diets.Enemies(def));
-            if (World.Bioworks.For(def) is World.BioworkDefinition work)
-                lines.Add(Loc.F("Builds: {0} ({1})", Loc.T(work.name), World.Bioworks.Effects(work)));
-            var wrecks = World.Bioworks.All.Where(w => World.Bioworks.Wrecks(def, w)).Select(w => Loc.T(w.name)).ToList();
+            lines.Add(Diets.Describe(def, int.MaxValue));
+            lines.AddRange(Diets.Enemies(def));
+            if (Bioworks.For(def) is BioworkDefinition work)
+                lines.Add(Loc.F("Builds: {0} ({1})", Loc.T(work.name), Bioworks.Effects(work)));
+            var wrecks = Bioworks.All.Where(w => Bioworks.Wrecks(def, w)).Select(w => Loc.T(w.name)).ToList();
             if (wrecks.Count > 0) lines.Add(Loc.F("Wrecks: {0}", string.Join(", ", wrecks)));
             if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", AnimalPanel.FormatSize(def.sizeCm)));
             if (def.habitats is { Count: > 0 })
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(AnimalPanel.HabitatName))));
             statsLabel.text = string.Join("\n", lines);
-            // the fight in larger type, then (a line's space below) how many you have
-            var stats = World.CombatStats.Of(def);
+            statsLabel.style.display = DisplayStyle.Flex;
+            // the fight in larger type
+            var stats = CombatStats.Of(def);
             var combat = new List<string> { Loc.F("HP {0}  ·  Attack {1}  ·  Defense {2}  ·  Actions {3}", stats.hp, stats.attack, stats.defense, stats.moves) };
-            var abilities = World.Abilities.Describe(def, EvolutionManager.Instance != null && EvolutionManager.Instance.HumanOwns(def.id));
+            var abilities = Abilities.Describe(def, false);
             if (abilities.Length > 0) combat.Add(abilities);
             combatLabel.text = string.Join("\n", combat);
-            var copies = EvolutionManager.Instance?.CopiesOf(Players.PlayerManager.Instance?.Human).Count(c => c.species == def.id) ?? 0;
-            ownedLabel.text = copies > 0 ? Loc.F(copies == 1 ? "You have {0} copy" : "You have {0} copies", copies) : "";
-            ownedLabel.style.display = copies > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            combatLabel.style.display = DisplayStyle.Flex;
             descriptionLabel.text = Loc.T(def.description);
 
             AddRelatives(Loc.T("Evolves from"), EvolutionData.To(def.id).Select(l => l.from));
@@ -257,7 +522,8 @@ namespace NaturalHistory.UI
             var row = new VisualElement().WithClass("encyclopedia-chips");
             foreach (var d in defs)
             {
-                var target = d;
+                var target = Of(Tab.Animals).FirstOrDefault(x => x.species == d);
+                if (target == null) continue;
                 var chip = new Button(() => Select(target)).WithClass("encyclopedia-chip");
                 chip.Add(new VisualElement { pickingMode = PickingMode.Ignore }.WithClass("encyclopedia-chip-thumb"));
                 chip.Q(className: "encyclopedia-chip-thumb").style.backgroundImage = Picture(d);

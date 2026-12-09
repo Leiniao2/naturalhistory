@@ -60,49 +60,57 @@ namespace NaturalHistory.UI
 
         // ---------- The tips, in the order they come up ----------
 
+        // The tips' titles and texts, in the order they come up (also the encyclopedia's game concepts)
+        public static readonly (string id, string title, string text)[] Topics =
+        {
+            ("tree", "The Evolution Tree",
+             "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree."),
+            ("start", "Your first creatures",
+             "You begin with three single-celled founders, one from each great branch of life, living around your habitat center. Guide them through 600 million years: spread out, compete, and evolve into the animals of later periods."),
+            ("layers", "Layers of the map",
+             "Every tile has layers: the sky, the surface, and below it the underground or the seabed. Animals live in one of them, and a layer shows only its own. Switch with the Sky, Surface and Underground buttons at the top (U and K on the keyboard) to find yours."),
+            ("select", "Select an animal",
+             "Click one of your groups to select it. On a tile with several animals, click again or press Tab to pick the next one."),
+            ("move", "Moving",
+             "The green tiles are where it can go this turn: each tile costs one action. Point at a tile to see the path and its cost, then click to move there. A group ringed in red can be attacked."),
+            ("end-turn", "Ending the turn",
+             "When your animals have used their actions, press Next Turn (or Enter). Each turn your habitat centers earn Evolution Points (EP); kills and sightings of new species earn more."),
+            ("reproduce", "Reproducing",
+             "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more."),
+            ("traits", "Functions and Behaviors",
+             "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires."),
+            ("evolve", "Ready to evolve",
+             "One of your groups can now evolve. Press Evolve on its card, or open the Evolution Tree to see every species it can become and what each needs. Later species are stronger: their attack, defense and health grow with each period."),
+            ("wild", "Wild relatives",
+             "Wild animals have appeared far away: close relatives of your species, evolved from the same ancestor. They compete with you for food and space, and some will fight."),
+            ("hunger", "Hunger",
+             "One of your groups has no food on its tile or next to it. Each turn it goes hungry it loses a quarter of its health: move it to where it can eat."),
+            ("period", "A new period",
+             "A new geological period has begun. The land, the climate and the wild animals change; your animals and territory carry on. New species can now evolve."),
+        };
+
         private void Define()
         {
             // first, so it shows the moment the Evolution Tree is first opened
-            Add("tree", "The Evolution Tree",
-                "Species on the right evolve from those on their left. The DNA button on a species you don't have yet evolves one of your animals into it: it glows gold when you can, and stays grey until you can (point at it to see what is missing). The book opens the species' encyclopedia entry; the circular arrow makes a species reappear: one you have lost, or one of the tree's key species. Click a species to see what it can become; the first tab shows the whole tree.",
-                () => Open("zoology-overlay"));
-            Add("start", "Your first creatures",
-                "You begin with three single-celled founders, one from each great branch of life, living around your habitat center. Guide them through 600 million years: spread out, compete, and evolve into the animals of later periods.",
-                () => MyGroups().Any());
-            Add("layers", "Layers of the map",
-                "Every tile has layers: the sky, the surface, and below it the underground or the seabed. Animals live in one of them, and a layer shows only its own. Switch with the Sky, Surface and Underground buttons at the top (U and K on the keyboard) to find yours.",
-                () => Seen("start") && MyGroups().Any());
-            Add("select", "Select an animal",
-                "Click one of your groups to select it. On a tile with several animals, click again or press Tab to pick the next one.",
-                () => Seen("layers") && !selectedOnce);
-            Add("move", "Moving",
-                "The green tiles are where it can go this turn: each tile costs one action. Point at a tile to see the path and its cost, then click to move there. A group ringed in red can be attacked.",
-                () => Selected() != null);
-            Add("end-turn", "Ending the turn",
-                "When your animals have used their actions, press Next Turn (or Enter). Each turn your habitat centers earn Evolution Points (EP); kills and sightings of new species earn more.",
-                () => MyGroups().Any(g => g.ActionsLeft < g.Stats.moves));
-            Add("reproduce", "Reproducing",
-                "Select a group and press Reproduce, then pick a neighbouring tile: a new group is born there, for EP by how strong the animal is. More groups hold more territory and earn more.",
-                () => Turn() >= 2 && MyGroups().Any(g => Points() >= EvolutionManager.ReproduceCostOf(g.Stats)));
-            Add("traits", "Functions and Behaviors",
-                "A species gains Functions and Behaviors by what it does: each item has a task (move so far, live through attacks, raise young, spend turns in water...), and once it is done the species has the item. Open the Functions and Behaviors trees to see the tasks. Evolving into another species needs certain items, so look at what the species you want to become requires.",
-                () => Turn() >= 3);
-            Add("evolve", "Ready to evolve",
-                "One of your groups can now evolve. Press Evolve on its card, or open the Evolution Tree to see every species it can become and what each needs. Later species are stronger: their attack, defense and health grow with each period.",
-                CanEvolveSomething);
-            Add("wild", "Wild relatives",
-                "Wild animals have appeared far away: close relatives of your species, evolved from the same ancestor. They compete with you for food and space, and some will fight.",
-                () => Turn() >= 2 && WildNewcomers());
-            Add("hunger", "Hunger",
-                "One of your groups has no food on its tile or next to it. Each turn it goes hungry it loses a quarter of its health: move it to where it can eat.",
-                () => MyGroups().Any(Diets.Starving));
-            Add("period", "A new period",
-                "A new geological period has begun. The land, the climate and the wild animals change; your animals and territory carry on. New species can now evolve.",
-                () => newPeriod);
+            Add("tree", () => Open("zoology-overlay"));
+            Add("start", () => MyGroups().Any());
+            Add("layers", () => Seen("start") && MyGroups().Any());
+            Add("select", () => Seen("layers") && !selectedOnce);
+            Add("move", () => Selected() != null);
+            Add("end-turn", () => MyGroups().Any(g => g.ActionsLeft < g.Stats.moves));
+            Add("reproduce", () => Turn() >= 2 && MyGroups().Any(g => Points() >= EvolutionManager.ReproduceCostOf(g.Stats)));
+            Add("traits", () => Turn() >= 3);
+            Add("evolve", CanEvolveSomething);
+            Add("wild", () => Turn() >= 2 && WildNewcomers());
+            Add("hunger", () => MyGroups().Any(Diets.Starving));
+            Add("period", () => newPeriod);
         }
 
-        private void Add(string id, string title, string text, Func<bool> due) =>
-            hints.Add(new Hint { id = id, title = title, text = text, due = due });
+        private void Add(string id, Func<bool> due)
+        {
+            var t = Array.Find(Topics, x => x.id == id);
+            hints.Add(new Hint { id = id, title = t.title, text = t.text, due = due });
+        }
 
         // ---------- State ----------
 

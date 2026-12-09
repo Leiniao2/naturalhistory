@@ -37811,6 +37811,238 @@
   {
    "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
    "v": "约{0}%的回合会发生一次自然灾害（火山喷发、洪水、风暴、陨石……）"
+  },
+  {
+   "k": "Display and graphics",
+   "v": "显示与画面"
+  },
+  {
+   "k": "Resolution",
+   "v": "分辨率"
+  },
+  {
+   "k": "Graphics quality",
+   "v": "画面质量"
+  },
+  {
+   "k": "Anti-aliasing",
+   "v": "抗锯齿"
+  },
+  {
+   "k": "Render scale",
+   "v": "渲染比例"
+  },
+  {
+   "k": "Frame rate limit",
+   "v": "帧率上限"
+  },
+  {
+   "k": "VSync",
+   "v": "垂直同步"
+  },
+  {
+   "k": "Off",
+   "v": "关闭"
+  },
+  {
+   "k": "Unlimited",
+   "v": "无限制"
+  },
+  {
+   "k": "{0} fps",
+   "v": "{0} 帧/秒"
+  },
+  {
+   "k": "Very Low",
+   "v": "极低"
+  },
+  {
+   "k": "Very High",
+   "v": "极高"
+  },
+  {
+   "k": "Ultra",
+   "v": "超高"
+  },
+  {
+   "k": "A climber",
+   "v": "攀援植物"
+  },
+  {
+   "k": "A great river bursts its banks and drowns the land along it, sweeping away what lives there.",
+   "v": "大河决堤，淹没沿岸的土地，把那里的生物一并卷走。"
+  },
+  {
+   "k": "A rock from space strikes the ground: the blast and the fire flatten everything around it. The biggest impacts, like the one that ended the age of dinosaurs, changed the whole planet.",
+   "v": "来自太空的岩石撞击地面，冲击波和大火把周围的一切夷为平地。最大的撞击，比如终结恐龙时代的那一次，改变了整个星球。"
+  },
+  {
+   "k": "A tree of the canopy",
+   "v": "林冠层的树木"
+  },
+  {
+   "k": "A volcano blows out ash, bombs and lava. The tiles around it burn and are buried, but volcanic ash later makes some of the most fertile soil there is.",
+   "v": "火山喷出火山灰、火山弹和熔岩，周围的地块被焚烧、掩埋；但火山灰日后会变成最肥沃的土壤之一。"
+  },
+  {
+   "k": "A wall of wind-blown sand sweeps across a desert, choking and scouring all in its path, hardest on fliers.",
+   "v": "狂风卷起的沙墙横扫沙漠，所经之处无不窒息、磨蚀，飞行动物受害最重。"
+  },
+  {
+   "k": "A wave raised by an undersea quake or landslide rolls in over a low coast. Animals in the water are hit hardest.",
+   "v": "海底地震或滑坡掀起的巨浪涌上低平的海岸，水中的动物受害最重。"
+  },
+  {
+   "k": "A whirling funnel of wind over open, temperate lowland. Animals in the air are thrown about the worst.",
+   "v": "在开阔的温带低地上形成的旋转风柱，空中的动物被抛甩得最厉害。"
+  },
+  {
+   "k": "Animals",
+   "v": "动物"
+  },
+  {
+   "k": "Animals in the water lose {0}%",
+   "v": "水中的动物损失 {0}%"
+  },
+  {
+   "k": "Animals underground and in the soil lose {0}%",
+   "v": "地下和土壤中的动物损失 {0}%"
+  },
+  {
+   "k": "Bare rock and dust with no plants: the land as it was before life reached it.",
+   "v": "只有裸岩和尘土、没有植物：生命登陆之前大地的模样。"
+  },
+  {
+   "k": "Bioworks",
+   "v": "生物建筑"
+  },
+  {
+   "k": "Built by: {0}",
+   "v": "建造者：{0}"
+  },
+  {
+   "k": "Each of a player's groups that lives through it earns {0} EP (at most {1} for one disaster)",
+   "v": "玩家每有一个群体挺过灾害，获得 {0} EP（每次灾害最多 {1}）"
+  },
+  {
+   "k": "Every group on the tiles it hits loses {0}% of its HP",
+   "v": "受灾地块上的每个群体损失 {0}% 生命值"
+  },
+  {
+   "k": "Every species that can have it starts with it",
+   "v": "所有能拥有它的物种一开始就有"
+  },
+  {
+   "k": "Fliers and animals in the sky lose {0}%",
+   "v": "飞行动物和空中的动物损失 {0}%"
+  },
+  {
+   "k": "Freezing wind and driving snow where it is bitterly cold. It hits animals in the air hardest.",
+   "v": "严寒之地的刺骨寒风和漫天大雪，对空中的动物打击最重。"
+  },
+  {
+   "k": "Game concepts",
+   "v": "游戏概念"
+  },
+  {
+   "k": "Gives: {0}",
+   "v": "效果：{0}"
+  },
+  {
+   "k": "Great blocks of ice break off the front of a glacier into the sea, and the wave and the ice batter the coast.",
+   "v": "巨大的冰块从冰川前缘崩落入海，掀起的浪和冰块冲击海岸。"
+  },
+  {
+   "k": "Grows on the ground",
+   "v": "生长在地面"
+  },
+  {
+   "k": "Grows under water or underground",
+   "v": "生长在水下或地下"
+  },
+  {
+   "k": "High, steep, cold peaks that most animals can't climb; only those adapted to the cold go up them.",
+   "v": "高耸、陡峭、寒冷的山峰，大多数动物上不去，只有适应寒冷的动物才能攀登。"
+  },
+  {
+   "k": "Hot swamp forests of giant clubmosses, horsetails and tree ferns: their buried trunks became the coal of the Carboniferous.",
+   "v": "由巨型石松、木贼和树蕨组成的炎热沼泽森林，被埋藏的树干变成了石炭纪的煤。"
+  },
+  {
+   "k": "Its builders' hunters can wreck it",
+   "v": "建造者的天敌可以摧毁它"
+  },
+  {
+   "k": "Lakes, rivers and shallow inland waters: fresh water, the way from the sea onto the land for many animals and plants.",
+   "v": "湖泊、河流和内陆浅水：淡水是许多动植物从海洋走上陆地的通道。"
+  },
+  {
+   "k": "Land",
+   "v": "陆地"
+  },
+  {
+   "k": "Landform",
+   "v": "地貌"
+  },
+  {
+   "k": "Low, gently rolling land, easy to cross, where much of the life on land gathers.",
+   "v": "低缓起伏、容易通行的土地，陆地上的生命大多聚集于此。"
+  },
+  {
+   "k": "Needs: {0}",
+   "v": "前置：{0}"
+  },
+  {
+   "k": "Plants",
+   "v": "植物"
+  },
+  {
+   "k": "Rock breaks away from steep slopes and crashes down onto the tiles below.",
+   "v": "岩石从陡坡上崩落，砸向下方的地块。"
+  },
+  {
+   "k": "Rolling high ground, harder going than the plains below it.",
+   "v": "起伏的高地，比山下的平原难走。"
+  },
+  {
+   "k": "Snow on a steep, cold mountainside gives way and pours down the slope, burying everything in its path.",
+   "v": "陡峭寒冷的山坡上积雪崩塌，倾泻而下，掩埋沿途的一切。"
+  },
+  {
+   "k": "Stands on: {0}",
+   "v": "可建于：{0}"
+  },
+  {
+   "k": "Terrain",
+   "v": "地形"
+  },
+  {
+   "k": "The crust slips along a fault and the ground shakes. It is the only disaster that reaches below the surface: burrowers and animals in caves suffer the most.",
+   "v": "地壳沿断层错动，大地震颤。这是唯一能波及地下的灾害：穴居动物和洞穴中的动物受害最重。"
+  },
+  {
+   "k": "The open sea, where life began and lived alone for most of Earth's history.",
+   "v": "开阔的大海：生命在这里起源，并在地球历史的大部分时间里只生活在这里。"
+  },
+  {
+   "k": "Tips",
+   "v": "小贴士"
+  },
+  {
+   "k": "Under the surface",
+   "v": "地表之下"
+  },
+  {
+   "k": "Water",
+   "v": "水域"
+  },
+  {
+   "k": "{0} entries",
+   "v": "{0} 条"
+  },
+  {
+   "k": "Click anywhere to skip",
+   "v": "点击任意处跳过"
   }
  ]
 }

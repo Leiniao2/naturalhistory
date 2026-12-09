@@ -469,21 +469,54 @@ namespace NaturalHistory.World
             }
         }
 
-        // Codium ("dead man's fingers"): thick, spongy, forking fingers
+        // Codium ("dead man's fingers") and the tubular calcareous algae (Issinella...): a tuft of
+        // round, spongy fingers fanning out from one holdfast, bending upward as they grow and
+        // forking once or twice, with blunt, slightly swollen tips. Each finger is a chain of short
+        // tubes, so it curves instead of kinking.
         static void AddFingers(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
-            for (int i = rng.Next(3, 6); i > 0; i--)
+            int n = rng.Next(4, 7);
+            float spin = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0; i < n; i++)
             {
-                var foot = root + Jitter(rng, s * 0.2f);
-                var mid  = foot + new Vector3(Range(rng, -0.25f, 0.25f), Range(rng, 0.3f, 0.5f), Range(rng, -0.25f, 0.25f)) * s;
-                AddLimb(b, foot, mid, s * 0.06f, s * 0.055f, Shade(rng, c, 0.05f));
-                for (int k = 0; k < 2; k++)
-                {
-                    var tip = mid + new Vector3(Range(rng, -0.25f, 0.25f), Range(rng, 0.25f, 0.4f), Range(rng, -0.25f, 0.25f)) * s;
-                    AddLimb(b, mid, tip, s * 0.055f, s * 0.05f, Shade(rng, c, 0.05f));
-                    AddBlob(b, rng, tip, s * 0.05f, 1f, 0, c);
-                }
+                float a = spin + i * Mathf.PI * 2f / n + Range(rng, -0.35f, 0.35f);
+                var outward = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var dir = (outward * Range(rng, 0.45f, 0.9f) + Vector3.up).normalized;
+                AddFinger(b, rng, root + outward * s * 0.03f, dir, s * Range(rng, 0.3f, 0.45f), s * Range(rng, 0.04f, 0.055f), 0, Shade(rng, c, 0.05f));
             }
+        }
+
+        static void AddFinger(Builder b, System.Random rng, Vector3 from, Vector3 dir, float length, float r, int depth, Color c)
+        {
+            const int segs = 3;
+            var side = Vector3.Cross(dir, Vector3.up);
+            side = side.sqrMagnitude > 1e-6f ? side.normalized : Vector3.right;
+            float bend = Range(rng, -0.2f, 0.2f);
+            var p = from;
+            for (int k = 0; k < segs; k++)
+            {
+                dir = (dir + Vector3.up * 0.22f + side * bend).normalized; // curling upward, a little to one side
+                var q = p + dir * length / segs;
+                float r1 = r * (1f - 0.03f * (k + 1));
+                AddLimb(b, p, q, r * (1f - 0.03f * k), r1, c * (depth == 0 && k == 0 ? 0.85f : 1f)); // darker by the holdfast
+                p = q;
+            }
+            r *= 0.91f;
+            bool fork = depth == 0 ? rng.NextDouble() < 0.8 : depth == 1 && rng.NextDouble() < 0.35;
+            if (!fork)
+            {
+                AddBlob(b, rng, p + dir * r * 0.4f, r * 1.2f, 1.1f, 0, c * 1.05f); // the blunt, swollen tip
+                return;
+            }
+            // forks in two, the branches spreading in a random plane round the finger
+            var across = Quaternion.AngleAxis(Range(rng, 0f, 360f), dir) * side;
+            float spread = Range(rng, 22f, 34f);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var d = Quaternion.AngleAxis(k * spread, across) * dir;
+                AddFinger(b, rng, p, d, length * Range(rng, 0.6f, 0.8f), r, depth + 1, Shade(rng, c, 0.03f));
+            }
+            AddBlob(b, rng, p, r * 1.02f, 1f, 0, c); // fills the crotch
         }
 
         // Mermaid's wineglass: slender stalks topped with little ribbed umbrellas

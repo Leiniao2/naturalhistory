@@ -34119,6 +34119,62 @@
   {
    "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
    "v": "자연재해(분화, 홍수, 폭풍, 운석 등)가 약 {0}%의 턴에 일어난다"
+  },
+  {
+   "k": "Display and graphics",
+   "v": "화면 및 그래픽"
+  },
+  {
+   "k": "Resolution",
+   "v": "해상도"
+  },
+  {
+   "k": "Graphics quality",
+   "v": "그래픽 품질"
+  },
+  {
+   "k": "Anti-aliasing",
+   "v": "안티에일리어싱"
+  },
+  {
+   "k": "Render scale",
+   "v": "렌더 스케일"
+  },
+  {
+   "k": "Frame rate limit",
+   "v": "프레임 속도 제한"
+  },
+  {
+   "k": "VSync",
+   "v": "수직 동기화"
+  },
+  {
+   "k": "Off",
+   "v": "끔"
+  },
+  {
+   "k": "Unlimited",
+   "v": "무제한"
+  },
+  {
+   "k": "{0} fps",
+   "v": "{0} fps"
+  },
+  {
+   "k": "Very Low",
+   "v": "매우 낮음"
+  },
+  {
+   "k": "Very High",
+   "v": "매우 높음"
+  },
+  {
+   "k": "Ultra",
+   "v": "울트라"
+  },
+  {
+   "k": "Click anywhere to skip",
+   "v": "클릭하여 건너뛰기"
   }
  ]
 }

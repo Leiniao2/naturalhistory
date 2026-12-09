@@ -36,13 +36,18 @@ namespace NaturalHistory.EditorTools
         private static void Shoot(string[] args)
         {
             // "volcano <form> [seed]" shoots a freshly built volcano prop instead (MapFeatureMeshes.CreateVolcano)
-            bool volcano = args[0] == "volcano";
+            // "plant <id> [seed]" shoots a seabed tile planted with that one species (MapFeatureMeshes.CreateUnderDetail)
+            bool volcano = args[0] == "volcano", plant = args[0] == "plant";
             var model = volcano ? null : Resources.Load<GameObject>(args[0]);
             var mesh = volcano
                 ? MapFeatureMeshes.CreateVolcano(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, 1.4f,
                                                  form: System.Enum.Parse<VolcanoForm>(args[1]))
+                : plant
+                ? MapFeatureMeshes.CreateUnderDetail(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, UnderKind.Seabed,
+                                                     System.Linq.Enumerable.First(PlantCatalog.All, p => p.id == args[1]), null)
                 : model != null ? model.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;
-            if (volcano) args = new[] { args[0] };
+            bool built = volcano || plant;
+            if (built) args = new[] { args[0] };
             var material = Resources.Load<Material>("Materials/MapFeatures");
             if (mesh == null || material == null) { File.WriteAllText("Temp/nh_species.txt", $"no mesh or material for {args[0]}"); return; }
 
@@ -89,6 +94,7 @@ namespace NaturalHistory.EditorTools
                     ("side",    W(b.center), 90f,  8f, MapSize * 2.4f),
                     ("quarter", W(b.center), 145f, 15f, MapSize * 2.4f),
                     ("head",    W(head),     120f, 10f, MapSize * 0.8f),
+                    ("top",     W(b.center), 150f, 50f, MapSize * (built ? 0.9f : 2.4f)), // as the map camera looks down
                 };
                 using var log = new StringWriter();
                 foreach (var v in views)
@@ -113,7 +119,7 @@ namespace NaturalHistory.EditorTools
                 Object.DestroyImmediate(camGo);
                 Object.DestroyImmediate(go);
                 Object.DestroyImmediate(tex);
-                if (volcano) Object.DestroyImmediate(mesh);
+                if (built) Object.DestroyImmediate(mesh);
             }
         }
     }

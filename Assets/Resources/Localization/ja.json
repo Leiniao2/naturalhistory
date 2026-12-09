@@ -35867,6 +35867,62 @@
   {
    "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
    "v": "自然災害（噴火、洪水、嵐、隕石など）がおよそ{0}%のターンで起こる"
+  },
+  {
+   "k": "Display and graphics",
+   "v": "画面とグラフィック"
+  },
+  {
+   "k": "Resolution",
+   "v": "解像度"
+  },
+  {
+   "k": "Graphics quality",
+   "v": "グラフィック品質"
+  },
+  {
+   "k": "Anti-aliasing",
+   "v": "アンチエイリアス"
+  },
+  {
+   "k": "Render scale",
+   "v": "レンダースケール"
+  },
+  {
+   "k": "Frame rate limit",
+   "v": "フレームレート上限"
+  },
+  {
+   "k": "VSync",
+   "v": "垂直同期"
+  },
+  {
+   "k": "Off",
+   "v": "オフ"
+  },
+  {
+   "k": "Unlimited",
+   "v": "無制限"
+  },
+  {
+   "k": "{0} fps",
+   "v": "{0} fps"
+  },
+  {
+   "k": "Very Low",
+   "v": "最低"
+  },
+  {
+   "k": "Very High",
+   "v": "最高"
+  },
+  {
+   "k": "Ultra",
+   "v": "ウルトラ"
+  },
+  {
+   "k": "Click anywhere to skip",
+   "v": "クリックでスキップ"
   }
  ]
 }

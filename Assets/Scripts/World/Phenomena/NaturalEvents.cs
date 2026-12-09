@@ -58,6 +58,22 @@ namespace NaturalHistory.World
             "Rockslide", "Earthquake", "Tsunami", "Glacier calving", "Avalanche",
         };
 
+        // What each is, for the encyclopedia, in the order of Names
+        public static readonly string[] Descriptions =
+        {
+            "A rock from space strikes the ground: the blast and the fire flatten everything around it. The biggest impacts, like the one that ended the age of dinosaurs, changed the whole planet.",
+            "A volcano blows out ash, bombs and lava. The tiles around it burn and are buried, but volcanic ash later makes some of the most fertile soil there is.",
+            "A whirling funnel of wind over open, temperate lowland. Animals in the air are thrown about the worst.",
+            "A wall of wind-blown sand sweeps across a desert, choking and scouring all in its path, hardest on fliers.",
+            "Freezing wind and driving snow where it is bitterly cold. It hits animals in the air hardest.",
+            "A great river bursts its banks and drowns the land along it, sweeping away what lives there.",
+            "Rock breaks away from steep slopes and crashes down onto the tiles below.",
+            "The crust slips along a fault and the ground shakes. It is the only disaster that reaches below the surface: burrowers and animals in caves suffer the most.",
+            "A wave raised by an undersea quake or landslide rolls in over a low coast. Animals in the water are hit hardest.",
+            "Great blocks of ice break off the front of a glacier into the sea, and the wave and the ice batter the coast.",
+            "Snow on a steep, cold mountainside gives way and pours down the slope, burying everything in its path.",
+        };
+
         // How often each kind is picked when it has somewhere to happen
         private static readonly float[] Weights = { 0.5f, 1.4f, 1f, 1f, 1f, 1f, 1f, 0.8f, 0.5f, 0.8f, 0.9f };
 

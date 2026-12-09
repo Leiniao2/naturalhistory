@@ -41,6 +41,7 @@ namespace NaturalHistory.UI
         private bool settingsFromPause; // reopen the pause menu when Settings closes
         private MiniMap miniMap;
         private MainMenu mainMenu;
+        private IntroVideo intro;
         private bool slotsAreForSaving;
         private bool turnEnded;          // the turn just begun follows End Turn, not a load
         private int autosaveFrame = -1;  // frame to autosave on, once the new turn has settled
@@ -228,6 +229,8 @@ namespace NaturalHistory.UI
             OnProgressionChanged();
             OnClimateUpdated();
             mainMenu.Show(); // the game opens on the title screen
+            intro = new IntroVideo(root);
+            intro.Play();    // the opening cinematic over it, skipped with a click or a key
         }
 
         // ---------- Autosave ----------
@@ -362,6 +365,7 @@ namespace NaturalHistory.UI
 
             // the title theme until the player is on the map (MusicManager)
             MusicManager.Title = loading.IsOpen || !mainMenu.InGame;
+            if (intro != null && intro.IsOpen) { intro.Update(); mainMenu.Update(); UpdateMapInput(); return; }
             if (loading.IsOpen) { loading.HandleKeys(); return; } // browsing species / Continue while it is up
             if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
             if (Input.GetKeyDown(KeyCode.BackQuote)) adminPanel.Toggle();
@@ -415,7 +419,7 @@ namespace NaturalHistory.UI
             if (cameraController != null) cameraController.enabled = !modal; // keep edge/WASD panning near the HUD
         }
 
-        private bool AnyModalOpen() => (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
+        private bool AnyModalOpen() => (intro != null && intro.IsOpen) || (loading != null && loading.IsOpen) || (unitPanel != null && unitPanel.CullOpen) || (discoveryPanel != null && discoveryPanel.IsOpen) || mainMenu.IsOpen || settings.IsOpen || IsOpen(pauseOverlay) || IsOpen(slotsOverlay) || treePanel.IsOpen || agePanel.IsOpen || zoologyPanel.IsOpen || encyclopedia.IsOpen
                                        || playersPanel.FactionOpen || playersPanel.SetupOpen;
 
         private bool PointerOverUI()

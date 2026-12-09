@@ -1,4 +1,8 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace NaturalHistory.Core
 {
@@ -7,11 +11,18 @@ namespace NaturalHistory.Core
     //  - Master volume scales everything heard (AudioListener.volume).
     //  - Music and sound effects volumes are for whatever plays music or effects: they should play
     //    at MusicVolume / EffectsVolume (the master volume is applied on top by the listener).
-    //  - Fullscreen switches between borderless fullscreen and a window (not in the Editor).
+    //  - Fullscreen switches between borderless fullscreen and a window, at the chosen resolution
+    //    (the screen's own until one is chosen). Neither applies in the Editor.
+    //  - Graphics: the quality level (QualitySettings), anti-aliasing and render scale (the URP
+    //    asset's; in the Editor put back as Play mode ends, so the asset isn't changed for good),
+    //    the frame rate limit (FrameRateLimiter) and vsync.
     public static class UserSettings
     {
         private const string MasterKey = "settings.masterVolume", MusicKey = "settings.musicVolume",
-                             EffectsKey = "settings.effectsVolume", FullscreenKey = "settings.fullscreen";
+                             EffectsKey = "settings.effectsVolume", FullscreenKey = "settings.fullscreen",
+                             WidthKey = "settings.width", HeightKey = "settings.height", QualityKey = "settings.quality",
+                             MsaaKey = "settings.msaa", ScaleKey = "settings.renderScale", FpsKey = "settings.fps",
+                             VSyncKey = "settings.vsync";
 
         public static event System.Action Changed;
 
@@ -20,11 +31,47 @@ namespace NaturalHistory.Core
         public static float EffectsVolume => PlayerPrefs.GetFloat(EffectsKey, 0.8f);
         public static bool  Fullscreen    => PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) == 1;
 
+        // ---- Graphics choices (the Settings panel's dropdowns list these) ----
+
+        public static readonly int[]    MsaaSamples  = { 1, 2, 4, 8 };            // "Off", 2×, 4×, 8×
+        public static readonly float[]  RenderScales = { 0.5f, 0.67f, 0.75f, 0.85f, 1f, 1.25f, 1.5f };
+        public static readonly int[]    FrameRates   = { 30, 60, 120, -1 };        // -1: no limit
+
+        public static Vector2Int Resolution => new(PlayerPrefs.GetInt(WidthKey, 0), PlayerPrefs.GetInt(HeightKey, 0)); // 0: the screen's own
+        public static int   Quality     => Mathf.Clamp(PlayerPrefs.GetInt(QualityKey, QualitySettings.GetQualityLevel()), 0, QualitySettings.names.Length - 1);
+        public static int   Msaa        => PlayerPrefs.GetInt(MsaaKey, Urp != null ? Urp.msaaSampleCount : 4);
+        public static float RenderScale => PlayerPrefs.GetFloat(ScaleKey, Urp != null ? Urp.renderScale : 1f);
+        public static int   FrameRate   => PlayerPrefs.GetInt(FpsKey, FrameRateLimiter.DefaultFps);
+        public static bool  VSync       => PlayerPrefs.GetInt(VSyncKey, 0) == 1;
+
+        // The screen sizes the display offers, biggest first, each once (refresh rates aside)
+        public static List<Vector2Int> Resolutions()
+        {
+            var list = Screen.resolutions.Select(r => new Vector2Int(r.width, r.height)).Distinct()
+                                         .OrderByDescending(r => r.x * r.y).ToList();
+            var own = new Vector2Int(Display.main.systemWidth, Display.main.systemHeight);
+            if (!list.Contains(own)) list.Insert(0, own);
+            return list;
+        }
+
+        // The resolution in use: the chosen one, or the screen's own
+        public static Vector2Int CurrentResolution
+        {
+            get
+            {
+                var r = Resolution;
+                return r.x > 0 && r.y > 0 ? r : new Vector2Int(Display.main.systemWidth, Display.main.systemHeight);
+            }
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void ApplyOnStart()
         {
             AudioListener.volume = MasterVolume;
-            if (PlayerPrefs.HasKey(FullscreenKey)) ApplyFullscreen(Fullscreen);
+            if (PlayerPrefs.HasKey(FullscreenKey) || PlayerPrefs.HasKey(WidthKey)) ApplyScreen();
+            if (PlayerPrefs.HasKey(QualityKey)) QualitySettings.SetQualityLevel(Quality, true);
+            ApplyUrp();
+            FrameRateLimiter.Apply(FrameRate, VSync); // after the quality level, which sets vsync its own way
         }
 
         public static void SetMasterVolume(float v)  { Save(MasterKey, v); AudioListener.volume = Mathf.Clamp01(v); }
@@ -34,21 +81,76 @@ namespace NaturalHistory.Core
         public static void SetFullscreen(bool on)
         {
             PlayerPrefs.SetInt(FullscreenKey, on ? 1 : 0);
-            PlayerPrefs.Save();
-            ApplyFullscreen(on);
-            Changed?.Invoke();
+            Commit();
+            ApplyScreen();
         }
 
-        private static void ApplyFullscreen(bool on)
+        public static void SetResolution(Vector2Int size)
+        {
+            PlayerPrefs.SetInt(WidthKey, size.x);
+            PlayerPrefs.SetInt(HeightKey, size.y);
+            Commit();
+            ApplyScreen();
+        }
+
+        public static void SetQuality(int level)
+        {
+            PlayerPrefs.SetInt(QualityKey, level);
+            Commit();
+            QualitySettings.SetQualityLevel(Quality, true);
+            ApplyUrp(); // (a level could bring its own pipeline asset)
+            FrameRateLimiter.Apply(FrameRate, VSync);
+        }
+
+        public static void SetMsaa(int samples)    { PlayerPrefs.SetInt(MsaaKey, samples); Commit(); ApplyUrp(); }
+        public static void SetRenderScale(float s) { PlayerPrefs.SetFloat(ScaleKey, s); Commit(); ApplyUrp(); }
+        public static void SetFrameRate(int fps)   { PlayerPrefs.SetInt(FpsKey, fps); Commit(); FrameRateLimiter.Apply(FrameRate, VSync); }
+        public static void SetVSync(bool on)       { PlayerPrefs.SetInt(VSyncKey, on ? 1 : 0); Commit(); FrameRateLimiter.Apply(FrameRate, VSync); }
+
+        private static void ApplyScreen()
         {
             if (Application.isEditor) return;
-            if (on) Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
-            else Screen.fullScreenMode = FullScreenMode.Windowed;
+            var size = CurrentResolution;
+            Screen.SetResolution(size.x, size.y, Fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
+        }
+
+        // ---- URP: anti-aliasing and render scale ----
+
+        private static UniversalRenderPipelineAsset Urp => (QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline) as UniversalRenderPipelineAsset;
+        private static UniversalRenderPipelineAsset saved;
+        private static int savedMsaa;
+        private static float savedScale;
+
+        private static void ApplyUrp()
+        {
+            var urp = Urp;
+            if (urp == null) return;
+            if (Application.isEditor && saved != urp)
+            {
+                // remember the asset's own values, to put back when Play mode ends
+                if (saved == null) Application.quitting += RestoreUrp;
+                else RestoreUrp();
+                saved = urp; savedMsaa = urp.msaaSampleCount; savedScale = urp.renderScale;
+            }
+            urp.msaaSampleCount = Msaa;
+            urp.renderScale     = Mathf.Clamp(RenderScale, 0.1f, 2f);
+        }
+
+        private static void RestoreUrp()
+        {
+            if (saved == null) return;
+            saved.msaaSampleCount = savedMsaa;
+            saved.renderScale     = savedScale;
         }
 
         private static void Save(string key, float v)
         {
             PlayerPrefs.SetFloat(key, Mathf.Clamp01(v));
+            Commit();
+        }
+
+        private static void Commit()
+        {
             PlayerPrefs.Save();
             Changed?.Invoke();
         }

@@ -34,3 +34,7 @@ __pycache__/
 
 # Suno WAV masters (kept locally; the game uses the OGG copies in Assets/Resources/Music)
 audio-src/**/*.wav
+
+# the opening cinematic (IntroVideo): videos stay out of git, see steam/README.md
+/Assets/StreamingAssets/Intro/*.mp4
+/Assets/StreamingAssets/Intro/*.mp4.meta

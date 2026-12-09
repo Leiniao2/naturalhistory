@@ -169,6 +169,18 @@
     min-height: 28px;
 }
 
+.settings-scroll {
+    max-height: 560px;
+    flex-shrink: 1;
+}
+
+.settings-section {
+    margin: 22px 0 2px 0;
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgb(200, 190, 160);
+}
+
 .settings-panel > .menu-button {
     margin-top: 18px;
 }
@@ -1838,6 +1850,38 @@
     border-radius: 4px;
 }
 
+/* the tabs under the header: what the encyclopedia shows */
+.encyclopedia-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+.encyclopedia-tab {
+    height: 40px;
+    min-width: 110px;
+    margin: 0 4px 4px 0;
+    padding: 2px 14px;
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(225, 228, 215);
+    background-color: rgb(40, 50, 42);
+    border-width: 0;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+    border-radius: 6px;
+}
+
+.encyclopedia-tab:hover {
+    background-color: rgb(56, 70, 58);
+}
+
+.encyclopedia-tab.selected {
+    background-color: rgb(63, 92, 62);
+    border-bottom-color: rgb(240, 210, 110);
+}
+
 .encyclopedia-body {
     flex-grow: 1;
     flex-direction: row;
@@ -1967,8 +2011,10 @@
     text-overflow: ellipsis;
 }
 
-.encyclopedia-row.owned .encyclopedia-row-name {
-    color: rgb(150, 210, 140);
+/* items' icons: whole, on a dark ground */
+.encyclopedia-thumb.icon {
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0.35);
 }
 
 .encyclopedia-entry {
@@ -2040,12 +2086,10 @@
     margin-bottom: 16px;
 }
 
-/* "You have n copies": a line's space below the abilities */
-.encyclopedia-owned {
-    font-size: 17px;
-    color: rgb(222, 218, 200);
-    margin-top: 6px;
-    margin-bottom: 16px;
+/* an item's icon instead of a painting: smaller */
+.encyclopedia-painting.icon {
+    width: 200px;
+    height: 200px;
 }
 
 .encyclopedia-tree-button {

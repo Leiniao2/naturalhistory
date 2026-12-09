@@ -19,7 +19,7 @@ namespace NaturalHistory.UI
     {
         // How the game works, a sentence each (translated in Localization/*.json). Keep these in step
         // with the rules: when a rule a tip states changes, change the tip (and its translations) too.
-        private static readonly string[] Tips =
+        internal static readonly string[] Tips =
         {
             "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
             "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",

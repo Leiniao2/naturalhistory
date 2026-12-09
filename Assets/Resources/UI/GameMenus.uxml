@@ -149,15 +149,24 @@
             </ui:VisualElement>
         </ui:VisualElement>
 
-        <!-- Settings (title screen and pause menu): language, volumes, fullscreen -->
+        <!-- Settings (title screen and pause menu): language, volumes; the display and graphics -->
         <ui:VisualElement name="settings-overlay" class="overlay hidden">
             <ui:VisualElement class="panel menu-panel settings-panel">
                 <ui:Label class="panel-title" text="Settings" />
-                <ui:DropdownField name="language-dropdown" class="language-dropdown settings-row" label="Language" />
-                <ui:Slider name="master-volume" class="settings-row" label="Master Volume" low-value="0" high-value="1" />
-                <ui:Slider name="music-volume" class="settings-row" label="Music" low-value="0" high-value="1" />
-                <ui:Slider name="effects-volume" class="settings-row" label="Sound Effects" low-value="0" high-value="1" />
-                <ui:Toggle name="fullscreen-toggle" class="settings-row" label="Fullscreen" />
+                <ui:ScrollView class="settings-scroll">
+                    <ui:DropdownField name="language-dropdown" class="language-dropdown settings-row" label="Language" />
+                    <ui:Slider name="master-volume" class="settings-row" label="Master Volume" low-value="0" high-value="1" />
+                    <ui:Slider name="music-volume" class="settings-row" label="Music" low-value="0" high-value="1" />
+                    <ui:Slider name="effects-volume" class="settings-row" label="Sound Effects" low-value="0" high-value="1" />
+                    <ui:Label class="settings-section" text="Display and graphics" />
+                    <ui:Toggle name="fullscreen-toggle" class="settings-row" label="Fullscreen" />
+                    <ui:DropdownField name="resolution-dropdown" class="language-dropdown settings-row" label="Resolution" />
+                    <ui:DropdownField name="quality-dropdown" class="language-dropdown settings-row" label="Graphics quality" />
+                    <ui:DropdownField name="msaa-dropdown" class="language-dropdown settings-row" label="Anti-aliasing" />
+                    <ui:DropdownField name="render-scale-dropdown" class="language-dropdown settings-row" label="Render scale" />
+                    <ui:DropdownField name="fps-dropdown" class="language-dropdown settings-row" label="Frame rate limit" />
+                    <ui:Toggle name="vsync-toggle" class="settings-row" label="VSync" />
+                </ui:ScrollView>
                 <ui:Button name="settings-back-button" class="menu-button" text="Back" />
             </ui:VisualElement>
         </ui:VisualElement>
@@ -304,7 +313,7 @@
             <ui:Label name="zoology-tip" class="zoology-tip hidden" text="" picking-mode="Ignore" />
         </ui:VisualElement>
 
-        <!-- Encyclopedia (EncyclopediaPanel): every species of the game, its painting and description -->
+        <!-- Encyclopedia (EncyclopediaPanel): the game's reference, a tab each for animals, items, concepts, bioworks, disasters, ground and plants -->
         <ui:VisualElement name="encyclopedia-overlay" class="overlay hidden">
             <ui:VisualElement class="panel tree-panel">
                 <ui:VisualElement class="tree-header">
@@ -313,6 +322,7 @@
                     <ui:Label name="encyclopedia-count" class="tree-progress" text="" />
                     <ui:Button name="encyclopedia-close-button" class="close-button" text="✕" />
                 </ui:VisualElement>
+                <ui:VisualElement name="encyclopedia-tabs" class="encyclopedia-tabs" />
                 <ui:VisualElement class="encyclopedia-body">
                     <ui:ScrollView name="encyclopedia-periods" class="encyclopedia-periods" />
                     <ui:ListView name="encyclopedia-list" class="encyclopedia-list" />
@@ -324,7 +334,6 @@
                                 <ui:Label name="encyclopedia-scientific" class="encyclopedia-scientific" text="" />
                                 <ui:Label name="encyclopedia-stats" class="encyclopedia-stats" text="" />
                                 <ui:Label name="encyclopedia-combat" class="encyclopedia-combat" text="" />
-                                <ui:Label name="encyclopedia-owned" class="encyclopedia-owned" text="" />
                                 <!-- in the HUD's order: Functions, Behaviors, Evolution Tree -->
                                 <ui:VisualElement class="encyclopedia-tree-buttons">
                                     <ui:Button name="encyclopedia-functions-button" class="hud-button encyclopedia-tree-button" text="Functions" />

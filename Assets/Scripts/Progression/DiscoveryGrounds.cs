@@ -47,6 +47,22 @@ namespace NaturalHistory.Progression
             [UnderFeature.Geothermal] = ("Shallow hydrothermal field", "White smokers, gas seeps and sulphur on a shallow sea floor, covered in bacterial mats."),
         };
 
+        // The rest of the ground, which has no discovery card: for the encyclopedia only
+        public static readonly Dictionary<TerrainKind, string> OtherTerrains = new()
+        {
+            [TerrainKind.SaltWater]  = "The open sea, where life began and lived alone for most of Earth's history.",
+            [TerrainKind.FreshWater] = "Lakes, rivers and shallow inland waters: fresh water, the way from the sea onto the land for many animals and plants.",
+            [TerrainKind.Plain]      = "Low, gently rolling land, easy to cross, where much of the life on land gathers.",
+            [TerrainKind.Hill]       = "Rolling high ground, harder going than the plains below it.",
+            [TerrainKind.Mountain]   = "High, steep, cold peaks that most animals can't climb; only those adapted to the cold go up them.",
+            [TerrainKind.Barren]     = "Bare rock and dust with no plants: the land as it was before life reached it.",
+            [TerrainKind.CoalSwamp]  = "Hot swamp forests of giant clubmosses, horsetails and tree ferns: their buried trunks became the coal of the Carboniferous.",
+        };
+
+        // Any kind of ground's introduction (English; Loc.T translates it)
+        public static string Describe(TerrainKind kind) =>
+            Terrains.TryGetValue(kind, out var g) ? g.text : OtherTerrains.TryGetValue(kind, out var t) ? t : "";
+
         public static Discoveries.Discovery Card(TerrainKind kind) => Make(Terrains[kind]);
         public static Discoveries.Discovery Card(TerrainFeature f)  => Make(Features[f]);
         public static Discoveries.Discovery Card(UnderFeature f)    => Make(UnderFeatures[f]);

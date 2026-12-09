@@ -20,9 +20,9 @@ namespace NaturalHistory.World
     // ProgressionManager, the AI players through AiPlayers.
     public class DisasterEffects : MonoBehaviour
     {
-        private const float Harder = 0.75f;          // the share for the layer an event hits hardest
-        private const int SurvivorPoints = 8;        // EP per group of a player that lives through it
-        private const int MaxPointsPerEvent = 24;
+        public const float Harder = 0.75f;          // the share for the layer an event hits hardest
+        public const int SurvivorPoints = 8;        // EP per group of a player that lives through it
+        public const int MaxPointsPerEvent = 24;
 
         // Share of maximum HP lost by every group on the tiles hit
         private static readonly Dictionary<Phenomenon, float> loss = new()
@@ -53,6 +53,9 @@ namespace NaturalHistory.World
         {
             if (events != null) events.Struck -= OnStruck;
         }
+
+        // The share every group on the tiles hit loses to `kind` (before LossFor's harder hits)
+        public static float BaseLoss(Phenomenon kind) => loss.TryGetValue(kind, out var s) ? s : 0.5f;
 
         // The share `g` loses to `kind`
         public static float LossFor(Phenomenon kind, ColonyGroup g)

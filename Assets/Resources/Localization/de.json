@@ -32811,6 +32811,62 @@
   {
    "k": "A natural disaster (an eruption, a flood, a storm, a meteor...) strikes in about {0}% of turns",
    "v": "Eine Naturkatastrophe (ein Ausbruch, eine Flut, ein Sturm, ein Meteorit …) ereignet sich in etwa {0} % der Runden"
+  },
+  {
+   "k": "Display and graphics",
+   "v": "Anzeige und Grafik"
+  },
+  {
+   "k": "Resolution",
+   "v": "Auflösung"
+  },
+  {
+   "k": "Graphics quality",
+   "v": "Grafikqualität"
+  },
+  {
+   "k": "Anti-aliasing",
+   "v": "Kantenglättung"
+  },
+  {
+   "k": "Render scale",
+   "v": "Renderskalierung"
+  },
+  {
+   "k": "Frame rate limit",
+   "v": "Bildratenbegrenzung"
+  },
+  {
+   "k": "VSync",
+   "v": "VSync"
+  },
+  {
+   "k": "Off",
+   "v": "Aus"
+  },
+  {
+   "k": "Unlimited",
+   "v": "Unbegrenzt"
+  },
+  {
+   "k": "{0} fps",
+   "v": "{0} fps"
+  },
+  {
+   "k": "Very Low",
+   "v": "Sehr niedrig"
+  },
+  {
+   "k": "Very High",
+   "v": "Sehr hoch"
+  },
+  {
+   "k": "Ultra",
+   "v": "Ultra"
+  },
+  {
+   "k": "Click anywhere to skip",
+   "v": "Zum Überspringen klicken"
   }
  ]
 }

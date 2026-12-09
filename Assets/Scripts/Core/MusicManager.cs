@@ -28,6 +28,9 @@ namespace NaturalHistory.Core
         // plays and the period's music waits
         public static bool Title { get; set; } = true;
 
+        // The opening cinematic is playing (IntroVideo): silent, the theme starts after it
+        public static bool Hushed { get; set; }
+
         private enum Role { Explore, Flourish, Tension }
 
         // Track names per period (GeologicalAge order), Explore / Flourish / Tension; null = none yet
@@ -109,11 +112,12 @@ namespace NaturalHistory.Core
             }
             else if (subscribedAge && AgeManager.Instance == null) { subscribedAge = false; }
 
-            if (Title && !theme) PlayTheme();
+            if (Hushed && theme) { a.Stop(); b.Stop(); theme = false; } // started before the film: again, faded in, after it
+            if (Title && !theme && !Hushed) PlayTheme();
             else if (!Title && theme) EnterGame();
 
             if (fade < 1f) fade = Mathf.MoveTowards(fade, 1f, Time.unscaledDeltaTime / fadeSeconds);
-            float v = UserSettings.MusicVolume;
+            float v = Hushed ? 0f : UserSettings.MusicVolume;
             a.volume = v * fade;
             b.volume = v * (1f - fade);
             if (fade >= 1f && b.isPlaying) b.Stop();
