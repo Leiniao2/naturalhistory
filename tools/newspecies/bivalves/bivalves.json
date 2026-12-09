@@ -1,0 +1,428 @@
+[
+  {
+    "id": "megalodon_cucullatus",
+    "commonName": "Megalodon Clam",
+    "scientificName": "Megalodon cucullatus",
+    "kingdom": "Animalia",
+    "group": "Heterodont clam",
+    "firstAge": "Devonian",
+    "lastAge": "Devonian",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 12,
+    "startingPopulation": 2500,
+    "playable": true,
+    "model": "Models/Species/MegalodonCucullatus",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 8,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.8
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.95
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.4
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A heavy, heart-shaped clam about 10-15 cm long from the warm Devonian reefs of Europe, its two swollen valves curling forward at the beaks like a pair of horns. The shell was so thick that a living one weighed several times what a modern clam its size does, and it lay half buried in lime mud on the reef flats. Its family later built whole banks of shell in the Triassic seas; this armour makes it one of the hardest animals of its time to crack."
+  },
+  {
+    "id": "myalina_subquadrata",
+    "commonName": "Myalina",
+    "scientificName": "Myalina subquadrata",
+    "kingdom": "Animalia",
+    "group": "Early bivalve",
+    "firstAge": "Carboniferous",
+    "lastAge": "Permian",
+    "habitats": [
+      "SaltWater",
+      "Wetland"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 8,
+    "startingPopulation": 6000,
+    "playable": true,
+    "model": "Models/Species/MyalinaSubquadrata",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 5,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.85
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.7
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.6
+      }
+    ],
+    "description": "A mussel-like bivalve about 5-10 cm long from the shallow Carboniferous and Permian seas of North America, with a thick, pointed, slightly twisted shell. It anchored itself to the sea floor and to its neighbours with byssus threads, as mussels do today, and lived in dense clusters in muddy, brackish bays. Packed together in beds, its groups shelter one another."
+  },
+  {
+    "id": "claraia_clarai",
+    "commonName": "Claraia",
+    "scientificName": "Claraia clarai",
+    "kingdom": "Animalia",
+    "group": "Early bivalve",
+    "firstAge": "Triassic",
+    "lastAge": "Triassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 4,
+    "startingPopulation": 30000,
+    "playable": true,
+    "model": "Models/Species/ClaraiaClarai",
+    "mapStyle": "Fixed",
+    "colonySize": 5,
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 3,
+    "hp": 4,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.95
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.8
+      },
+      {
+        "gene": "asexual_reproduction",
+        "expression": 0.2
+      }
+    ],
+    "description": "A small, thin, almost flat scallop-like bivalve about 3-5 cm across with fine concentric ribs. It is one of the first animals to come back after the end-Permian extinction, the worst in Earth's history: in the hot, oxygen-poor seas of the earliest Triassic it covered whole sea floors from China to the Alps and Greenland, where little else could live. Weak alone, it breeds fast and spreads everywhere."
+  },
+  {
+    "id": "plagiostoma_giganteum",
+    "commonName": "Giant File Clam",
+    "scientificName": "Plagiostoma giganteum",
+    "kingdom": "Animalia",
+    "group": "File clam",
+    "firstAge": "Jurassic",
+    "lastAge": "Jurassic",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 12,
+    "startingPopulation": 2500,
+    "playable": true,
+    "model": "Models/Species/PlagiostomaGiganteum",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 6,
+    "hp": 6,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.85
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.7
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.2
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      }
+    ],
+    "description": "A large, lopsided, fan-shaped file clam 10-15 cm long from the Early Jurassic seas of Europe, its broad, fairly flat valves covered with fine radiating lines and its hinge drawn out into a pair of small ears. It lay on the sea floor or was tied to it by a few byssus threads, filtering plankton through its gaping shell. Its large, solid valves are a common fossil in the limestones of England and Germany."
+  },
+  {
+    "id": "crassostrea_gigantissima",
+    "commonName": "Giant Oyster",
+    "scientificName": "Crassostrea gigantissima",
+    "kingdom": "Animalia",
+    "group": "Oyster",
+    "firstAge": "Paleogene",
+    "lastAge": "Paleogene",
+    "habitats": [
+      "SaltWater",
+      "Wetland"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 35,
+    "startingPopulation": 1500,
+    "playable": true,
+    "model": "Models/Species/CrassostreaGigantissima",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 8,
+    "hp": 9,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.9
+      },
+      {
+        "gene": "group_defense",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.6
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.6
+      }
+    ],
+    "description": "An enormous oyster from the warm Eocene coasts of the Gulf of Mexico, its long, thick, rough shell reaching 30-40 cm and weighing several kilograms. Like oysters today it cemented itself to its neighbours, building massive banks in brackish lagoons and river mouths. Its heavy, layered valves and the reefs they form make its groups very hard to dislodge."
+  },
+  {
+    "id": "pinna_nobilis",
+    "commonName": "Noble Pen Shell",
+    "scientificName": "Pinna nobilis",
+    "kingdom": "Animalia",
+    "group": "Pen shell",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 80,
+    "startingPopulation": 800,
+    "playable": true,
+    "model": "Models/Species/PinnaNobilis",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 4,
+    "hp": 7,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.9
+      },
+      {
+        "gene": "burrowing",
+        "expression": 0.5
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.5
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.5
+      }
+    ],
+    "description": "The largest bivalve of the Mediterranean, a long, wedge-shaped shell up to 1.2 m tall that stands upright in seagrass meadows with its pointed end buried in the sand. It anchors itself with a tuft of fine golden byssus threads, once woven into the rare and precious cloth called sea silk. Its thin, brittle shell gives way more easily than most, but it is tall and long-lived; today it is critically endangered after a parasite killed most of the population."
+  },
+  {
+    "id": "pinctada_margaritifera",
+    "commonName": "Black-lip Pearl Oyster",
+    "scientificName": "Pinctada margaritifera",
+    "kingdom": "Animalia",
+    "group": "Pearl oyster",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 20,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/PinctadaMargaritifera",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 6,
+    "hp": 5,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.7
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.7
+      },
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.7
+      }
+    ],
+    "description": "A large, flat, roughly round pearl oyster 15-25 cm across from the coral reefs and lagoons of the Indian Ocean and Pacific, its dark grey-green shell covered with rows of pale, flaky scales. Inside it is lined with shimmering mother-of-pearl edged in black, and it makes the famous black pearls of Tahiti around grains that get into its shell. It hangs from the reef by its byssus threads."
+  },
+  {
+    "id": "ensis_siliqua",
+    "commonName": "Pod Razor",
+    "scientificName": "Ensis siliqua",
+    "kingdom": "Animalia",
+    "group": "Razor clam",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 20,
+    "startingPopulation": 6000,
+    "playable": true,
+    "model": "Models/Species/EnsisSiliqua",
+    "mapStyle": "Fixed",
+    "tags": [
+      "Burrower"
+    ],
+    "mapDefense": "Hide",
+    "attack": 1,
+    "defense": 3,
+    "hp": 4,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "burrowing",
+        "expression": 0.95
+      },
+      {
+        "gene": "filter_feeding",
+        "expression": 0.8
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.7
+      }
+    ],
+    "description": "A long, straight, narrow clam about 15-20 cm long shaped like the handle of an old cut-throat razor, from the sandy beaches of the North Atlantic and Mediterranean. It lives upright in a deep burrow with only the tips of its short siphons at the surface, and at the slightest disturbance its powerful foot pulls it down into the sand faster than a person can dig. Its fragile shell is little use in a fight: it survives by not being there."
+  },
+  {
+    "id": "ctenoides_ales",
+    "commonName": "Disco Clam",
+    "scientificName": "Ctenoides ales",
+    "kingdom": "Animalia",
+    "group": "File clam",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Filter feeder",
+    "sizeCm": 7,
+    "startingPopulation": 3000,
+    "playable": true,
+    "model": "Models/Species/CtenoidesAles",
+    "mapStyle": "Swim",
+    "mapDefense": "Hide",
+    "attack": 2,
+    "defense": 4,
+    "hp": 4,
+    "moves": 2,
+    "genes": [
+      {
+        "gene": "filter_feeding",
+        "expression": 0.8
+      },
+      {
+        "gene": "toxin_production",
+        "expression": 0.5
+      },
+      {
+        "gene": "swimming_speed",
+        "expression": 0.4
+      },
+      {
+        "gene": "vision_acuity",
+        "expression": 0.3
+      }
+    ],
+    "description": "A small file clam about 5-8 cm across from crevices in the coral reefs of the Indo-Pacific, its bright red mantle fringed with long red tentacles. Along the mantle edge a strip of tissue full of tiny silica spheres reflects light, so it seems to flash on and off like a disco light as it rolls the edge in and out. The flashing warns off predators: its tentacles are laced with sulphuric acid, and it can swim away by clapping its valves."
+  },
+  {
+    "id": "calyptogena_magnifica",
+    "commonName": "Giant Vent Clam",
+    "scientificName": "Calyptogena magnifica",
+    "kingdom": "Animalia",
+    "group": "Vent clam",
+    "firstAge": "Quaternary",
+    "lastAge": "",
+    "habitats": [
+      "SaltWater"
+    ],
+    "diet": "Detritivore",
+    "sizeCm": 26,
+    "startingPopulation": 1500,
+    "playable": true,
+    "model": "Models/Species/CalyptogenaMagnifica",
+    "mapStyle": "Fixed",
+    "mapDefense": "Tighten",
+    "attack": 1,
+    "defense": 5,
+    "hp": 8,
+    "moves": 1,
+    "genes": [
+      {
+        "gene": "heat_tolerance",
+        "expression": 0.9
+      },
+      {
+        "gene": "armor_thickness",
+        "expression": 0.6
+      },
+      {
+        "gene": "reproduction_rate",
+        "expression": 0.4
+      },
+      {
+        "gene": "decomposition",
+        "expression": 0.5
+      }
+    ],
+    "description": "A large white clam up to 26 cm long that lives in clusters in the cracks of the deep sea floor round hydrothermal vents in the eastern Pacific, 2,500 m down. It barely eats: bacteria living in its thick gills turn the hydrogen sulphide seeping from the vents into food, and its blood is bright red with haemoglobin to carry the sulphide and oxygen they need. It grows fast for a deep-sea animal and is hard to kill, though it can only live where the vents flow."
+  }
+]

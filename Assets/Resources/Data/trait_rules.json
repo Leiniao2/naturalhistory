@@ -1576,6 +1576,15 @@
    ]
   },
   {
+   "group": "File clam",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
+   ]
+  },
+  {
    "group": "Flamingo",
    "tags": [
     "Animal",
@@ -3131,6 +3140,15 @@
    ]
   },
   {
+   "group": "Pearl oyster",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
+   ]
+  },
+  {
    "group": "Pelagornithid",
    "tags": [
     "Animal",
@@ -3175,6 +3193,15 @@
     "Arthropod",
     "Chelicerate",
     "Terrestrial arthropod"
+   ]
+  },
+  {
+   "group": "Pen shell",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -3676,6 +3703,15 @@
     "Jawed",
     "Cartilaginous",
     "Tail spine"
+   ]
+  },
+  {
+   "group": "Razor clam",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -4883,6 +4919,15 @@
     "Bilaterian",
     "Ecdysozoan",
     "Lobopodian"
+   ]
+  },
+  {
+   "group": "Vent clam",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {

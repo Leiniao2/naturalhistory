@@ -2444,6 +2444,27 @@
     },
     "Zalambdalestes": {
       "detail": "skin"
+    },
+    "MegalodonCucullatus": {
+      "detail": "shell"
+    },
+    "PlagiostomaGiganteum": {
+      "detail": "shell"
+    },
+    "CrassostreaGigantissima": {
+      "detail": "shell"
+    },
+    "PinnaNobilis": {
+      "detail": "shell"
+    },
+    "PinctadaMargaritifera": {
+      "detail": "shell"
+    },
+    "EnsisSiliqua": {
+      "detail": "shell"
+    },
+    "CalyptogenaMagnifica": {
+      "detail": "shell"
     }
   }
 }

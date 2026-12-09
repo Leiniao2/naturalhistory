@@ -5349,6 +5349,20 @@
    "description": "Insects."
   },
   {
+   "from": "panenka_canadensis",
+   "to": "megalodon_cucullatus",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
    "from": "panderichthys_rhombolepis",
    "to": "tiktaalik_roseae",
    "functions": [
@@ -5656,6 +5670,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Snails and slugs."
+  },
+  {
+   "from": "panenka_canadensis",
+   "to": "myalina_subquadrata",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
   },
   {
    "from": "devonobius_delta",
@@ -6011,14 +6039,14 @@
    "description": "Coleoids hid the shell inside the body."
   },
   {
-   "from": "panenka_canadensis",
+   "from": "megalodon_cucullatus",
    "to": "carbonicola_communis",
    "functions": [
     "haemocyanin",
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6729,14 +6757,14 @@
    "description": "Cartilaginous fish keep replacing their teeth all their lives."
   },
   {
-   "from": "panenka_canadensis",
+   "from": "myalina_subquadrata",
    "to": "shikamaia_akasakaensis",
    "functions": [
     "haemocyanin",
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7735,6 +7763,20 @@
   {
    "from": "shikamaia_akasakaensis",
    "to": "daonella_lommeli",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "daonella_lommeli",
+   "to": "claraia_clarai",
    "functions": [
     "haemocyanin",
     "open_circulation"
@@ -9193,6 +9235,20 @@
    "description": "Crabs, lobsters and prawns."
   },
   {
+   "from": "gryphaea_arcuata",
+   "to": "plagiostoma_giganteum",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
    "from": "weygoldtina_anglica",
    "to": "nephila_jurassica",
    "functions": [
@@ -10442,14 +10498,14 @@
    "description": "Rays flattened out to live on and above the sea floor."
   },
   {
-   "from": "gryphaea_arcuata",
+   "from": "plagiostoma_giganteum",
    "to": "platyceramus_platinus",
    "functions": [
     "haemocyanin",
-    "ganglia"
+    "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -10514,11 +10570,11 @@
    "description": "Ichthyodectiforms were big predatory teleosts."
   },
   {
-   "from": "carbonicola_communis",
+   "from": "megalodon_cucullatus",
    "to": "hippurites_radiosus",
    "functions": [
     "haemocyanin",
-    "ganglia"
+    "open_circulation"
    ],
    "behaviors": [
     "reef_building"
@@ -12027,14 +12083,14 @@
    "description": "Galeomorph sharks include the great hunters of the open sea."
   },
   {
-   "from": "hippurites_radiosus",
+   "from": "megalodon_cucullatus",
    "to": "venericardia_planicosta",
    "functions": [
     "haemocyanin",
     "ganglia"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -12053,6 +12109,20 @@
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Flatworms."
+  },
+  {
+   "from": "platyceramus_platinus",
+   "to": "crassostrea_gigantissima",
+   "functions": [
+    "aestivation",
+    "haemocyanin"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
   },
   {
    "from": "leptolepis_coryphaenoides",
@@ -15252,28 +15322,28 @@
    "description": "Crabs, lobsters and prawns."
   },
   {
-   "from": "platyceramus_platinus",
+   "from": "crassostrea_gigantissima",
    "to": "mytilus_edulis",
    "functions": [
     "haemocyanin",
     "open_circulation"
    ],
    "behaviors": [
-    "reef_building"
+    "rock_boring"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
    "description": "Bivalves."
   },
   {
-   "from": "mytilus_edulis",
+   "from": "crassostrea_gigantissima",
    "to": "magallana_gigas",
    "functions": [
     "haemocyanin",
     "open_circulation"
    ],
    "behaviors": [
-    "rock_boring"
+    "reef_building"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -15302,6 +15372,20 @@
    ],
    "behaviors": [
     "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "plagiostoma_giganteum",
+   "to": "ctenoides_ales",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "playing_dead"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -15474,6 +15558,48 @@
    "description": "Spiny-finned fish."
   },
   {
+   "from": "magallana_gigas",
+   "to": "pinna_nobilis",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "reef_building"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "magallana_gigas",
+   "to": "pinctada_margaritifera",
+   "functions": [
+    "haemocyanin",
+    "open_circulation"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "dreissena_polymorpha",
+   "to": "ensis_siliqua",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
    "from": "dreissena_polymorpha",
    "to": "teredo_navalis",
    "functions": [
@@ -15482,6 +15608,20 @@
    ],
    "behaviors": [
     "rock_boring"
+   ],
+   "grantFunctions": [],
+   "grantBehaviors": [],
+   "description": "Bivalves."
+  },
+  {
+   "from": "dreissena_polymorpha",
+   "to": "calyptogena_magnifica",
+   "functions": [
+    "haemocyanin",
+    "ganglia"
+   ],
+   "behaviors": [
+    "reef_building"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],

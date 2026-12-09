@@ -1,0 +1,22 @@
+{
+  "File clam": {
+    "tags": "B+['Mollusc','Bivalve']",
+    "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Limida'"
+  },
+  "Pen shell": {
+    "tags": "B+['Mollusc','Bivalve']",
+    "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Ostreida/Pinnidae'"
+  },
+  "Pearl oyster": {
+    "tags": "B+['Mollusc','Bivalve']",
+    "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Ostreida/Margaritidae'"
+  },
+  "Razor clam": {
+    "tags": "B+['Mollusc','Bivalve']",
+    "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Heterodonta/Adapedonta'"
+  },
+  "Vent clam": {
+    "tags": "B+['Mollusc','Bivalve']",
+    "path": "MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Heterodonta/Venerida/Vesicomyidae'"
+  }
+}

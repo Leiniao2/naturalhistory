@@ -505,6 +505,12 @@ GROUPS = {
     "Diving bell spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Dictynidae',
     "Camel spider": ARACH + '/Solifugae',
     "Vinegaroon": ARACH + '/Tetrapulmonata/Thelyphonida',
+    # added with the 10 new bivalves
+    "File clam": MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Limida',
+    "Pen shell": MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Ostreida/Pinnidae',
+    "Pearl oyster": MOLL + '/Conchifera/Bivalvia/Autobranchia/Pteriomorphia/Ostreida/Margaritidae',
+    "Razor clam": MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Heterodonta/Adapedonta',
+    "Vent clam": MOLL + '/Conchifera/Bivalvia/Autobranchia/Heteroconchia/Heterodonta/Venerida/Vesicomyidae',
     # added with batch 4 (insects)
     "Bristletail": INSECTA + '/Archaeognatha',
     "Silverfish": INSECTA + '/Zygentoma',

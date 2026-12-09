@@ -7776,6 +7776,61 @@
    "rank": "family"
   },
   {
+   "name": "Megalodontida",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Megalodontidae",
+   "parent": "Megalodontida",
+   "rank": "family"
+  },
+  {
+   "name": "Myalinidae",
+   "parent": "Myalinida",
+   "rank": "family"
+  },
+  {
+   "name": "Pterinopectinidae",
+   "parent": "Pectinida",
+   "rank": "family"
+  },
+  {
+   "name": "Limida",
+   "parent": "Pteriomorphia",
+   "rank": "order"
+  },
+  {
+   "name": "Limidae",
+   "parent": "Limida",
+   "rank": "family"
+  },
+  {
+   "name": "Pinnidae",
+   "parent": "Ostreida",
+   "rank": "family"
+  },
+  {
+   "name": "Margaritidae",
+   "parent": "Ostreida",
+   "rank": "family"
+  },
+  {
+   "name": "Adapedonta",
+   "parent": "Heterodonta",
+   "rank": "order"
+  },
+  {
+   "name": "Pharidae",
+   "parent": "Adapedonta",
+   "rank": "family"
+  },
+  {
+   "name": "Vesicomyidae",
+   "parent": "Venerida",
+   "rank": "family"
+  },
+  {
    "name": "Archaeognatha",
    "parent": "Insecta",
    "rank": "order"
@@ -12698,6 +12753,46 @@
   {
    "id": "leiurus_quinquestriatus",
    "taxon": "Buthidae"
+  },
+  {
+   "id": "megalodon_cucullatus",
+   "taxon": "Megalodontidae"
+  },
+  {
+   "id": "myalina_subquadrata",
+   "taxon": "Myalinidae"
+  },
+  {
+   "id": "claraia_clarai",
+   "taxon": "Pterinopectinidae"
+  },
+  {
+   "id": "plagiostoma_giganteum",
+   "taxon": "Limidae"
+  },
+  {
+   "id": "crassostrea_gigantissima",
+   "taxon": "Ostreidae"
+  },
+  {
+   "id": "pinna_nobilis",
+   "taxon": "Pinnidae"
+  },
+  {
+   "id": "pinctada_margaritifera",
+   "taxon": "Margaritidae"
+  },
+  {
+   "id": "ensis_siliqua",
+   "taxon": "Pharidae"
+  },
+  {
+   "id": "ctenoides_ales",
+   "taxon": "Limidae"
+  },
+  {
+   "id": "calyptogena_magnifica",
+   "taxon": "Vesicomyidae"
   },
   {
    "id": "dasyleptus_lucasi",

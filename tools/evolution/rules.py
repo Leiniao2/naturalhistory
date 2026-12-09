@@ -306,6 +306,12 @@ groups = {
  "Diving bell spider":ART+['Chelicerate','Terrestrial arthropod'],
  "Camel spider":ART+['Chelicerate','Terrestrial arthropod'],
  "Vinegaroon":ART+['Chelicerate','Terrestrial arthropod'],
+ # added with the 10 new bivalves
+ "File clam":B+['Mollusc','Bivalve'],
+ "Pen shell":B+['Mollusc','Bivalve'],
+ "Pearl oyster":B+['Mollusc','Bivalve'],
+ "Razor clam":B+['Mollusc','Bivalve'],
+ "Vent clam":B+['Mollusc','Bivalve'],
  # added with batch 4 (insects)
  "Bristletail":ART+['Insect','Terrestrial arthropod'],
  "Silverfish":ART+['Insect','Terrestrial arthropod'],
