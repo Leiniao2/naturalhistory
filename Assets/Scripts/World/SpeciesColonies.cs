@@ -287,7 +287,7 @@ namespace NaturalHistory.World
         public bool Shift(ColonyGroup group, MapLayer layer, bool free = false)
         {
             if (ShiftBlocker(group, layer, free) != null) return false;
-            Take(group, Niches.In(group.Definition, group.Cell, layer).Value);
+            Take(group, Niches.In(group, group.Cell, layer).Value);
             group.Resettle();
             if (free) return true;
             group.SpendActions(1);
@@ -305,7 +305,7 @@ namespace NaturalHistory.World
         public string ShiftBlocker(ColonyGroup group, MapLayer layer, bool free = false)
         {
             if (group == null || group.Definition == null || group.Cell == null || group.Layer == layer) return "";
-            var niche = Niches.In(group.Definition, group.Cell, layer);
+            var niche = Niches.In(group, group.Cell, layer);
             if (niche == null) return Loc.T("It can't go there from this tile");
             if (!free)
             {

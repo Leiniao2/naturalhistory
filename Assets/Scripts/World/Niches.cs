@@ -158,6 +158,31 @@ namespace NaturalHistory.World
             };
         }
 
+        // The same for a group: its species' items may open more layers to it (TraitEffects):
+        // underAccess down into the ground under land, skyAccess up into the sky, shallowSea out onto
+        // the shallow sea (at its surface)
+        public static Niche? In(ColonyGroup g, HexCell cell, MapLayer layer)
+        {
+            var def = g?.Definition;
+            var n = In(def, cell, layer);
+            if (n != null || def == null || cell == null) return n;
+            if (layer != MapLayer.Under && !UnderView.SurfaceOpen) return null;
+            var e = TraitBonuses.Effects(g);
+            var at = LayerOf(Of(def, cell));
+            bool onSurface = at == MapLayer.Surface || (e.shallowSea && ShallowSea(cell));
+            return layer switch
+            {
+                MapLayer.Under when e.underAccess && !cell.IsWater && at == MapLayer.Surface && !UnderView.Blocks(cell.Under) => Niche.Underground,
+                MapLayer.Sky when e.skyAccess && onSurface => cell.IsMountain ? Niche.Summit : Niche.Air,
+                MapLayer.Surface when e.shallowSea && ShallowSea(cell) && !LivesOnlyInWater(def) => Niche.SeaSurface,
+                _ => null,
+            };
+        }
+
+        // The sunlit shallow sea: salt water over a shallow seabed
+        public static bool ShallowSea(HexCell cell) =>
+            cell?.Terrain != null && cell.Terrain.kind == TerrainKind.SaltWater && cell.Under == UnderKind.Seabed;
+
         // The layer above / below (null at the top / bottom)
         public static MapLayer? Above(MapLayer layer) => layer switch { MapLayer.Under => MapLayer.Surface, MapLayer.Surface => MapLayer.Sky, _ => null };
         public static MapLayer? Below(MapLayer layer) => layer switch { MapLayer.Sky => MapLayer.Surface, MapLayer.Surface => MapLayer.Under, _ => null };

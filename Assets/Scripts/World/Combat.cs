@@ -90,7 +90,16 @@ namespace NaturalHistory.World
         // the group (FogOfWar.Reveals), AI players and wild animals don't go for it, and its attacks
         // are ambushes. Echolocation and electroreception see through it, for whoever has them; the
         // human goes for it when one of their groups with either is near enough to show it.
-        public static bool Cloaked(ColonyGroup g) => g?.Owner != null && TraitBonuses.Effects(g).cloak;
+        // Colouring of one kind of ground (forestCloak, snowCloak) hides it only there.
+        public static bool Cloaked(ColonyGroup g)
+        {
+            if (g == null) return false;
+            var e = TraitBonuses.Effects(g);
+            return e.cloak || (e.forestCloak && InForest(g.Cell)) || (e.snowCloak && OnSnow(g.Cell));
+        }
+        public static bool InForest(HexCell c) =>
+            c != null && (c.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle || c.Terrain?.kind == TerrainKind.Rainforest);
+        public static bool OnSnow(HexCell c) => c?.Terrain != null && c.Terrain.kind is TerrainKind.IceSheet or TerrainKind.Tundra;
         public static bool SeesThrough(ColonyGroup g) =>
             g != null && (Abilities.Has(g, Abilities.Echolocation) || Abilities.Has(g, Abilities.Electroreception));
         private static bool Unseen(ColonyGroup attacker, ColonyGroup g) =>
@@ -256,7 +265,7 @@ namespace NaturalHistory.World
             f.ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !acted
                        && !Abilities.Has(defender, Abilities.Vigilance) && !shield.ambushImmune && !AnimalActions.Alerted(defender);
             float back = f.ambush || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
+                                         * (1f + shield.counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist) * (TraitBonuses.Effects(attacker).counterHalf ? 0.5f : 1f);
             f.back = attacker.Loss(back + hurt, false);
             return f;
         }
@@ -426,7 +435,7 @@ namespace NaturalHistory.World
             bool ambush = (Abilities.Has(attacker, Abilities.Ambush) || (Cloaked(attacker) && !SeesThrough(defender))) && !attacker.ActedThisTurn;
             if (ambush && (Abilities.Has(defender, Abilities.Vigilance) || TraitBonuses.Effects(defender).ambushImmune || AnimalActions.Alerted(defender))) { ambush = false; notes.Add(Loc.F("the {0} saw the ambush coming", D)); }
             float back = ambush || roll || Parasitizes(attacker, defender) || AnimalActions.Sluggish(defender) ? 0f : BackDamage(defender, attacker) * (Abilities.Has(defender, Abilities.TailWeapon) ? 2f : 1f)
-                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist);
+                                       * (1f + TraitBonuses.Effects(defender).counterBoost) * (1f - TraitBonuses.Effects(attacker).counterResist) * (TraitBonuses.Effects(attacker).counterHalf ? 0.5f : 1f);
             if (ambush) notes.Add(Loc.T("an ambush: no counterattack"));
             else if (AnimalActions.Sluggish(defender)) notes.Add(Loc.F("the {0} was too sluggish to fight back", D));
             else if (Abilities.Has(defender, Abilities.TailWeapon)) notes.Add(Loc.F("the {0} swung its tail", D));

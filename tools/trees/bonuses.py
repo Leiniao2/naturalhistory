@@ -476,6 +476,38 @@ SIGNATURE = {
     "echolocating_ears": {"bigGame": True}, "beak": {"bigGame": True}, "tool_use": {"bigGame": True},
 }
 
+# Abilities added on top of what an item already does (its effects or flat stat stay):
+EXTRA = {
+    # half the HP lost to one kind of disaster (NaturalEvents.Phenomenon names)
+    "burrowing_escape": {"disasterHalf": ["Wildfire"]},      # it goes to ground as the fire passes over
+    "burrow_systems": {"disasterHalf": ["Meteor"], "underAccess": True}, # burrowers came through the Chicxulub impact
+    "diapause": {"disasterHalf": ["Eruption"]},              # dormant eggs wait out the ash
+    "nocturnal_refuge": {"disasterHalf": ["Tornado"]},       # sheltered when the wind comes
+    "dust_bathing": {"disasterHalf": ["Sandstorm"]},
+    "huddling": {"disasterHalf": ["Blizzard"]},              # emperor penguins
+    "rafting": {"disasterHalf": ["Flood"]},                  # fire ants' living rafts
+    "substrate_vibration": {"disasterHalf": ["Earthquake"]}, # it feels the first tremors
+    "infrasound": {"disasterHalf": ["Tsunami"]},             # it hears the wave coming
+    "altitudinal_migration": {"disasterHalf": ["Rockslide", "Avalanche"]},
+    "blubber": {"disasterHalf": ["GlacierCalving"]},
+    # into the ground under land (burrow_systems too), out into the shallow sea, up into the sky
+    "burrow_nests": {"underAccess": True},
+    "diving_reflex": {"shallowSea": True},
+    "salt_glands": {"shallowSea": True},                     # marine iguanas
+    "ballooning": {"skyAccess": True},                       # spiderlings on silk threads
+    "gliding": {"skyAccess": True},
+    # unseen on one kind of ground
+    "hiding": {"forestCloak": True}, "freezing": {"forestCloak": True},
+    "moulting_behaviour": {"snowCloak": True},               # ptarmigans and stoats turn white for winter
+    "fur_and_glands": {"snowCloak": True},                   # arctic foxes
+    # up mountains
+    "head_butting": {"mountainClimb": True},                 # wild goats
+    "winter_dens": {"mountainClimb": True},
+    # half the damage back when it attacks
+    "venom_glands": {"counterHalf": True},                   # a bite, then it lets go
+    "ambush_hunting": {"counterHalf": True},
+}
+
 
 def main():
     for tree in ("morphology", "ethology"):
@@ -489,7 +521,7 @@ def main():
             if not n["prerequisites"] or n["cost"] == 0:
                 continue
             if n["id"] in SIGNATURE:
-                n["effects"] = SIGNATURE[n["id"]]
+                n["effects"] = {**SIGNATURE[n["id"]], **EXTRA.get(n["id"], {})}
                 effects += 1
                 continue
             if n["id"] in FLAT:
@@ -501,12 +533,14 @@ def main():
                 effects += 1
             if n["id"] not in FLAT and n["id"] not in EFFECTS:
                 missing.append(n["id"])
+            if n["id"] in EXTRA:
+                n["effects"] = {**n.get("effects", {}), **EXTRA[n["id"]]}
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(tree, "effects:", effects, "flat stats:", flat, "nothing:", missing)
     known = set()
     for tree in ("morphology", "ethology"):
         known |= {n["id"] for n in json.loads((DATA / f"{tree}.json").read_text(encoding="utf-8"))["nodes"]}
-    stale = sorted(set(SIGNATURE) - known)
+    stale = sorted((set(SIGNATURE) | set(EXTRA)) - known)
     if stale:
         raise SystemExit(f"signature effects for unknown items: {stale}")
 

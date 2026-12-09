@@ -625,7 +625,9 @@ namespace NaturalHistory.World
             if (f.Count > 0) { var n = f[rng.Next(f.Count)]; traits.functions.Add(n.id); got.Add(Loc.T(n.displayName)); }
             var b = Discoveries.Available(progression.Ethology, def, traits.behaviors, false, age).ToList();
             if (b.Count > 0) { var n = b[rng.Next(b.Count)]; traits.behaviors.Add(n.id); got.Add(Loc.T(n.displayName)); }
-            if (got.Count == 0 || !player.IsHuman) return;
+            if (got.Count == 0) return;
+            progression.ItemsAcquired(); // the species' items are everyone's (EvolutionManager.TraitsOf): its groups' effects change
+            if (!player.IsHuman) return;
             progression.AddPoints(0);
             progression.Notify(Loc.F("{0}: your {1} gains {2}", Loc.T(NameOf(player, RandomTraits)), Loc.T(def.commonName), string.Join(", ", got)));
         }

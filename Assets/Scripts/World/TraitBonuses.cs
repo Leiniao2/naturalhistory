@@ -42,9 +42,10 @@ namespace NaturalHistory.World
         public const float MaxAttackBoost = 0.5f;
         private const int MaxBreedCooldown = 2, MaxVision = 2;
 
-        // What `owner`'s items of `def` do for its groups (all off for wild groups)
+        // What `owner`'s items of `def` do for its groups; wild groups (no owner) have the wild's
+        // items of their species (EvolutionManager.WildPlayer)
         public static TraitEffects Effects(SpeciesDefinition def, Players.Player owner) =>
-            def == null || owner == null ? None : Effects(def, owner.Index);
+            def == null ? None : Effects(def, owner?.Index ?? EvolutionManager.WildPlayer);
 
         // A group's: its species' items, and its player's realm abilities on its tile (RealmAbilities.For)
         public static TraitEffects Effects(ColonyGroup g)
@@ -141,6 +142,9 @@ namespace NaturalHistory.World
             sum.underMoves |= e.underMoves; sum.skyMoves |= e.skyMoves; sum.rainMoves |= e.rainMoves;
             sum.rainBreedFree |= e.rainBreedFree; sum.riverBreedFree |= e.riverBreedFree;
             sum.desertAdapted |= e.desertAdapted; sum.coldAdapted |= e.coldAdapted; sum.bigGame |= e.bigGame;
+            sum.underAccess |= e.underAccess; sum.shallowSea |= e.shallowSea; sum.skyAccess |= e.skyAccess;
+            sum.forestCloak |= e.forestCloak; sum.snowCloak |= e.snowCloak; sum.mountainClimb |= e.mountainClimb; sum.counterHalf |= e.counterHalf;
+            if (e.disasterHalf != null) foreach (var k in e.disasterHalf) if (!sum.disasterHalf.Contains(k)) sum.disasterHalf.Add(k);
             if (e.freeMove != null) foreach (var p in e.freeMove) if (!sum.freeMove.Contains(p)) sum.freeMove.Add(p);
             if (e.restoreAt != null) foreach (var p in e.restoreAt) if (!sum.restoreAt.Contains(p)) sum.restoreAt.Add(p);
         }
@@ -169,6 +173,15 @@ namespace NaturalHistory.World
             if (cell == null || places == null || places.Count == 0) return false;
             foreach (var p in places) if (TreeTasks.PlaceIs(cell, p)) return true;
             return false;
+        }
+
+        // The disasters' names in a sentence ("wildfires", "floods and tsunamis")
+        private static string DisasterList(List<string> kinds)
+        {
+            var names = new List<string>();
+            foreach (var k in kinds)
+                if (System.Enum.TryParse(k, out Phenomenon p)) names.Add(NaturalEvents.InSentence(Loc.T(NaturalEvents.Names[(int)p])));
+            return string.Join(Loc.T(", "), names);
         }
 
         // Signature effects: what the places are called on the cards ("forests", "caves")
@@ -227,20 +240,29 @@ namespace NaturalHistory.World
             if (e.desertAdapted)       lines.Add(Loc.T("Deserts aren't unsuited ground for it"));
             if (e.coldAdapted)         lines.Add(Loc.T("Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains"));
             if (e.bigGame)             lines.Add(Loc.F("Can attack animals up to {0} times smaller than itself", Mathf.RoundToInt(Combat.BigGameRatio)));
+            if (e.disasterHalf?.Count > 0) lines.Add(Loc.F("Loses half the HP to {0}", DisasterList(e.disasterHalf)));
+            if (e.underAccess)         lines.Add(Loc.T("Can go down into the ground under land"));
+            if (e.shallowSea)          lines.Add(Loc.T("Can go out into the shallow sea, unharmed"));
+            if (e.skyAccess)           lines.Add(Loc.T("Can rise into the sky"));
+            if (e.forestCloak)         lines.Add(Loc.T("Unseen in forests and jungle: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
+            if (e.snowCloak)           lines.Add(Loc.T("Unseen on ice and tundra: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
+            if (e.mountainClimb)       lines.Add(Loc.T("Can climb mountains"));
+            if (e.counterHalf)         lines.Add(Loc.T("Half the damage back when it attacks"));
             return lines;
         }
 
-        // The bonus `owner`'s groups of `def` get, era factor included (all zero for wild groups)
+        // The bonus `owner`'s groups of `def` get, era factor included (wild groups: the wild's items of it)
         public static CombatStats For(SpeciesDefinition def, Players.Player owner)
         {
             Hook();
-            if (def == null || owner == null) return default;
-            var key = (owner.Index, def.id);
+            if (def == null) return default;
+            int player = owner?.Index ?? EvolutionManager.WildPlayer;
+            var key = (player, def.id);
             if (cache.TryGetValue(key, out var known) && known.version == Version) return known.bonus;
 
             var sum = new TraitBonus();
             var progression = ProgressionManager.Instance;
-            var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(owner.Index, def.id) : null;
+            var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, def.id) : null;
             if (progression != null && traits != null)
             {
                 foreach (var id in traits.functions) Add(sum, progression.Morphology.Get(id));

@@ -882,7 +882,8 @@
         "at": "water"
       },
       "effects": {
-        "disasterResist": 0.25
+        "disasterResist": 0.25,
+        "shallowSea": true
       }
     },
     {
@@ -1674,7 +1675,8 @@
         "at": "bigger"
       },
       "effects": {
-        "poisonResist": 0.25
+        "poisonResist": 0.25,
+        "counterHalf": true
       }
     },
     {
@@ -2224,7 +2226,8 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2
+        "disasterResist": 0.2,
+        "shallowSea": true
       }
     },
     {
@@ -4323,7 +4326,8 @@
         "at": "cold"
       },
       "effects": {
-        "coldAdapted": true
+        "coldAdapted": true,
+        "snowCloak": true
       }
     },
     {
@@ -4437,7 +4441,10 @@
       },
       "effects": {
         "starveResist": 0.3,
-        "disasterResist": 0.15
+        "disasterResist": 0.15,
+        "disasterHalf": [
+          "GlacierCalving"
+        ]
       }
     },
     {
@@ -4669,7 +4676,8 @@
           "BroadleafForest",
           "ConiferForest",
           "Jungle"
-        ]
+        ],
+        "skyAccess": true
       }
     },
     {
@@ -4691,7 +4699,10 @@
         "at": "dry"
       },
       "effects": {
-        "disasterResist": 0.25
+        "disasterResist": 0.25,
+        "disasterHalf": [
+          "Eruption"
+        ]
       }
     },
     {

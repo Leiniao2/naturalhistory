@@ -214,10 +214,15 @@ namespace NaturalHistory.World
             Layer == MapLayer.Sky ? cell?.Terrain != null
             : (CanEnter(Definition, Style, cell) || ClimbsMountain(cell)) && !(Layer == MapLayer.Under && cell.Terrain != null && !cell.Terrain.IsWater && UnderView.Blocks(cell.Under));
 
-        // coldAdapted (an item's signature effect): a land animal goes up mountains too
-        private bool ClimbsMountain(HexCell cell) =>
-            cell != null && cell.IsMountain && Owner != null && Style == ColonyStyle.Ground && UnderView.LandOpen
-            && TraitBonuses.Effects(this).coldAdapted;
+        // coldAdapted or mountainClimb (items' signature effects): a land animal goes up mountains too;
+        // shallowSea: it wades and swims out into the shallow sea (at the surface)
+        private bool ClimbsMountain(HexCell cell)
+        {
+            if (cell == null || Style != ColonyStyle.Ground || !UnderView.LandOpen) return false;
+            var e = TraitBonuses.Effects(this);
+            if (cell.IsMountain) return e.coldAdapted || e.mountainClimb;
+            return e.shallowSea && Layer == MapLayer.Surface && Niches.ShallowSea(cell);
+        }
 
         // Whether a group of `def` moving in `style` can go onto `cell`. Other terrain its habitats
         // don't list it can enter, at a cost in HP (TerrainStress); mountains only mountain species.

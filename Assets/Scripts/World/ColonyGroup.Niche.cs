@@ -21,11 +21,11 @@ namespace NaturalHistory.World
         public MapLayer HoldLayer => Niches.HoldLayer(Layer, Cell);
 
         // The niche the group would take on `cell`: the one in its layer there, else its own there
-        public Niche NicheAt(HexCell cell) => Niches.In(Definition, cell, Layer) ?? Niches.Of(Definition, cell);
+        public Niche NicheAt(HexCell cell) => Niches.In(this, cell, Layer) ?? Niches.Of(Definition, cell);
 
         // The layer it can rise / sink to on its tile (null if none)
-        public MapLayer? LayerAbove => Niches.Above(Layer) is MapLayer up && Niches.In(Definition, Cell, up) != null ? up : null;
-        public MapLayer? LayerBelow => Niches.Below(Layer) is MapLayer down && Niches.In(Definition, Cell, down) != null ? down : null;
+        public MapLayer? LayerAbove => Niches.Above(Layer) is MapLayer up && Niches.In(this, Cell, up) != null ? up : null;
+        public MapLayer? LayerBelow => Niches.Below(Layer) is MapLayer down && Niches.In(this, Cell, down) != null ? down : null;
 
         // Back to its niche's spot on its tile after changing niche there
         internal void Resettle()

@@ -36947,6 +36947,38 @@
   {
    "k": "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. It gives the player a name and colours, three abilities and its iconic animals.\n\nThe abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, never wild animals, and they work in every period.\n\nEach iconic animal belongs to a period: when that period begins, it brings you EP.",
    "v": "ゲームの前に、各プレイヤーは生物区を選びます。現代の大きな生物地理区、過去の大陸、または古代の海のいずれかです。それがプレイヤーの名前と色、3つの能力、そして象徴的な動物を決めます。\n\n能力は生物区の地理と歴史に由来します。多くはあなたの動物がいる場所で働きます：寒冷地、塩水、川沿い、海岸、特定の地形、あるいは自分の縄張りの中です。ほかに EP をもたらしたり、ゲームのルールを1つ変えたりするものもあります。得られるのは自分のグループだけで、野生動物は得られません。どの時代でも有効です。\n\n象徴的な動物はそれぞれ1つの時代に属し、その時代が始まると EP をもたらします。"
+  },
+  {
+   "k": "Loses half the HP to {0}",
+   "v": "{0}によるHP減少が半分になる"
+  },
+  {
+   "k": "Can go down into the ground under land",
+   "v": "陸の下の地中に入れる"
+  },
+  {
+   "k": "Can go out into the shallow sea, unharmed",
+   "v": "浅い海に出られ、ダメージを受けない"
+  },
+  {
+   "k": "Can rise into the sky",
+   "v": "空の層へ上がれる"
+  },
+  {
+   "k": "Unseen in forests and jungle: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes",
+   "v": "森とジャングルでは見えない：他のプレイヤーからは見えず、AIや野生動物に狙われない。そこでの攻撃は待ち伏せになる"
+  },
+  {
+   "k": "Unseen on ice and tundra: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes",
+   "v": "氷原とツンドラでは見えない：他のプレイヤーからは見えず、AIや野生動物に狙われない。そこでの攻撃は待ち伏せになる"
+  },
+  {
+   "k": "Can climb mountains",
+   "v": "高い山に登れる"
+  },
+  {
+   "k": "Half the damage back when it attacks",
+   "v": "攻撃時の反撃ダメージが半分になる"
   }
  ]
 }

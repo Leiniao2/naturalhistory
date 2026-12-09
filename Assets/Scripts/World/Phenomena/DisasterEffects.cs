@@ -95,7 +95,9 @@ namespace NaturalHistory.World
                 if (RealmAbilities.Has(g.Owner, RealmAbilities.NoDisasters)) continue; // kellwasser_survivors
                 float share = LossFor(kind, g, impact);
                 if (share <= 0f) continue; // out of its reach: not hit, not a survivor either
-                float dealt = g.Loss(g.MaxHp * share * (1f - TraitBonuses.Effects(g).disasterResist)); // its items may soften it (whole points, ColonyGroup.Loss)
+                var e = TraitBonuses.Effects(g);
+                if (e.disasterHalf.Contains(kind.ToString())) share *= 0.5f; // an item made for this one (TraitEffects.disasterHalf)
+                float dealt = g.Loss(g.MaxHp * share * (1f - e.disasterResist)); // its items may soften it (whole points, ColonyGroup.Loss)
                 g.Hp -= dealt;
                 bool human = g.Owner != null && g.Owner.IsHuman;
                 if (human) humanLost++;

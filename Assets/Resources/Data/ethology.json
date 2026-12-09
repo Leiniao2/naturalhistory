@@ -131,7 +131,8 @@
         "at": "forest"
       },
       "effects": {
-        "killHeal": 0.15
+        "killHeal": 0.15,
+        "counterHalf": true
       }
     },
     {
@@ -506,7 +507,8 @@
         "count": 2
       },
       "effects": {
-        "guard": 0.1
+        "guard": 0.1,
+        "forestCloak": true
       }
     },
     {
@@ -529,7 +531,10 @@
         "count": 2
       },
       "effects": {
-        "underMoves": true
+        "underMoves": true,
+        "disasterHalf": [
+          "Wildfire"
+        ]
       }
     },
     {
@@ -599,7 +604,8 @@
         "at": "bigger"
       },
       "effects": {
-        "guard": 0.1
+        "guard": 0.1,
+        "forestCloak": true
       }
     },
     {
@@ -1829,6 +1835,9 @@
       },
       "bonus": {
         "attack": 1
+      },
+      "effects": {
+        "mountainClimb": true
       }
     },
     {
@@ -2039,7 +2048,10 @@
         "at": "land"
       },
       "effects": {
-        "ambushImmune": true
+        "ambushImmune": true,
+        "disasterHalf": [
+          "Earthquake"
+        ]
       }
     },
     {
@@ -2377,7 +2389,10 @@
         "or": "reproduce"
       },
       "effects": {
-        "vision": 1
+        "vision": 1,
+        "disasterHalf": [
+          "Tsunami"
+        ]
       }
     },
     {
@@ -2670,6 +2685,9 @@
       },
       "bonus": {
         "moves": 1
+      },
+      "effects": {
+        "skyAccess": true
       }
     },
     {
@@ -2835,7 +2853,10 @@
         ]
       },
       "effects": {
-        "disasterResist": 0.2
+        "disasterResist": 0.2,
+        "disasterHalf": [
+          "Flood"
+        ]
       }
     },
     {
@@ -2888,6 +2909,10 @@
         "freeMove": [
           "Mountain",
           "Hill"
+        ],
+        "disasterHalf": [
+          "Rockslide",
+          "Avalanche"
         ]
       }
     },
@@ -2944,7 +2969,11 @@
         "count": 1
       },
       "effects": {
-        "homeFury": true
+        "homeFury": true,
+        "disasterHalf": [
+          "Meteor"
+        ],
+        "underAccess": true
       }
     },
     {
@@ -3007,7 +3036,8 @@
         "count": 2
       },
       "effects": {
-        "underMoves": true
+        "underMoves": true,
+        "underAccess": true
       }
     },
     {
@@ -3363,7 +3393,8 @@
         "or": "heal"
       },
       "effects": {
-        "heal": 0.05
+        "heal": 0.05,
+        "snowCloak": true
       }
     },
     {
@@ -3588,7 +3619,10 @@
         "at": "crowd"
       },
       "effects": {
-        "disasterResist": 0.2
+        "disasterResist": 0.2,
+        "disasterHalf": [
+          "Blizzard"
+        ]
       }
     },
     {
@@ -3636,7 +3670,10 @@
         "at": "dry"
       },
       "effects": {
-        "poisonResist": 0.1
+        "poisonResist": 0.1,
+        "disasterHalf": [
+          "Sandstorm"
+        ]
       }
     },
     {
@@ -3913,7 +3950,10 @@
         ]
       },
       "effects": {
-        "guard": 0.1
+        "guard": 0.1,
+        "disasterHalf": [
+          "Tornado"
+        ]
       }
     },
     {
@@ -4080,7 +4120,8 @@
         "restoreAt": [
           "Cave",
           "Mountain"
-        ]
+        ],
+        "mountainClimb": true
       }
     },
     {

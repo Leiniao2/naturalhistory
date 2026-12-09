@@ -117,7 +117,6 @@ namespace NaturalHistory.Evolution
         private void ResetGame()
         {
             traits.Clear();
-            aiTraits.Clear();
             copies.Clear();
             evolved.Clear();
             everOwned.Clear();
@@ -173,20 +172,13 @@ namespace NaturalHistory.Evolution
 
         // ---------- Species items ----------
 
-        // AI players' items, per player and species: each player evolves its own copy of a species
-        // (all of them start with the same three), so what an AI acquires isn't the human's
-        private readonly Dictionary<(int player, string species), SpeciesTraits> aiTraits = new();
+        // One set of items per species for the whole map: whoever acquires an item (the human, an AI
+        // player) gives it to the species, so every group of it has it, every player's and the wild's.
+        // The wild doesn't acquire items itself. `player` is kept for the callers (task progress is
+        // per player, TreeTasks); WildPlayer stands for the wild in caches (TraitBonuses).
+        public const int WildPlayer = -2;
 
-        // A player's items of a species: the human's (player < 0 or the human) are TraitsOf's
-        public SpeciesTraits TraitsOf(int player, string speciesId)
-        {
-            if (player < 0 || Human == null || player == Human.Index) return TraitsOf(speciesId);
-            if (string.IsNullOrEmpty(speciesId)) return null;
-            if (aiTraits.TryGetValue((player, speciesId), out var t)) return Innate(t, speciesId);
-            t = NewTraits(speciesId);
-            aiTraits[(player, speciesId)] = t;
-            return t;
-        }
+        public SpeciesTraits TraitsOf(int player, string speciesId) => TraitsOf(speciesId);
 
         private SpeciesTraits TraitsFor(OwnedCopy copy, string speciesId) => TraitsOf(copy?.player ?? -1, speciesId);
 
@@ -836,10 +828,7 @@ namespace NaturalHistory.Evolution
             data.speciesTraits = traits.Select(kv => new SpeciesTraitsSave
             {
                 species = kv.Key, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
-            }).Concat(aiTraits.Select(kv => new SpeciesTraitsSave
-            {
-                player = kv.Key.player, species = kv.Key.species, functions = kv.Value.functions.ToList(), behaviors = kv.Value.behaviors.ToList(),
-            })).ToList();
+            }).ToList();
             data.copies = copies.Select(c =>
             {
                 var cell = c.group != null && c.group.Cell != null ? c.group.Cell : c.cell;
@@ -891,7 +880,6 @@ namespace NaturalHistory.Evolution
         public void Restore(Save.SaveData data)
         {
             traits.Clear();
-            aiTraits.Clear();
             copies.Clear();
             evolved.Clear();
             FocusSpecies = null;
@@ -909,7 +897,8 @@ namespace NaturalHistory.Evolution
                     t.functions.RemoveWhere(id => !EvolutionData.Keeps(def, id, true));
                     t.behaviors.RemoveWhere(id => !EvolutionData.Keeps(def, id, false));
                 }
-                if (s.player >= 0) aiTraits[(s.player, s.species)] = t;
+                // older saves kept each AI player's items apart: now they all go to the species
+                if (traits.TryGetValue(s.species, out var have)) { have.functions.UnionWith(t.functions); have.behaviors.UnionWith(t.behaviors); }
                 else traits[s.species] = t;
             }
             foreach (var c in data.copies ?? new List<CopySave>())
@@ -949,7 +938,7 @@ namespace NaturalHistory.Evolution
     [Serializable]
     public class SpeciesTraitsSave
     {
-        public int player = -1; // an AI player's (EvolutionManager.TraitsOf(player, …)); -1 the human's
+        public int player = -1; // older saves: an AI player's items (now merged into the species', EvolutionManager.TraitsOf); -1 the species'
         public string species;
         public List<string> functions = new();
         public List<string> behaviors = new();

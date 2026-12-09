@@ -42,7 +42,8 @@ namespace NaturalHistory.World
             }
         }
 
-        private bool WantsAir => CanFly && Niche == Niche.Air; // risen into the sky (SpeciesColonies.Shift)
+        // risen into the sky (SpeciesColonies.Shift): a flier, or one its items lift (TraitEffects.skyAccess)
+        private bool WantsAir => Niche == Niche.Air && (CanFly || (Grounded && TraitBonuses.Effects(this).skyAccess));
 
         private void UpdateAir(float dt)
         {

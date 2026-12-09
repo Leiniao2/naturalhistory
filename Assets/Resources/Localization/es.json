@@ -34583,6 +34583,38 @@
   {
    "k": "Before a game every player chooses a realm: one of the great biogeographic realms of today, a continent of the past or an ancient ocean. It gives the player a name and colours, three abilities and its iconic animals.\n\nThe abilities come from the realm's geography and history. Most work where your animals stand: in the cold, in salt water, by rivers, on coasts, on certain ground or in your own territory. Others bring EP or change a rule of the game. Only your own groups get them, never wild animals, and they work in every period.\n\nEach iconic animal belongs to a period: when that period begins, it brings you EP.",
    "v": "Antes de una partida, cada jugador elige un reino: uno de los grandes reinos biogeográficos actuales, un continente del pasado o un océano antiguo. Le da al jugador un nombre y colores, tres habilidades y sus animales emblemáticos.\n\nLas habilidades vienen de la geografía y la historia del reino. La mayoría actúan donde están tus animales: en el frío, en agua salada, junto a los ríos, en las costas, en ciertos terrenos o en tu propio territorio. Otras dan EP o cambian una regla del juego. Solo las reciben tus propios grupos, nunca los animales salvajes, y funcionan en todos los periodos.\n\nCada animal emblemático pertenece a un periodo: cuando ese periodo empieza, te da EP."
+  },
+  {
+   "k": "Loses half the HP to {0}",
+   "v": "Pierde la mitad de PV por: {0}"
+  },
+  {
+   "k": "Can go down into the ground under land",
+   "v": "Puede bajar al subsuelo bajo la tierra"
+  },
+  {
+   "k": "Can go out into the shallow sea, unharmed",
+   "v": "Puede adentrarse en el mar poco profundo sin daño"
+  },
+  {
+   "k": "Can rise into the sky",
+   "v": "Puede subir al cielo"
+  },
+  {
+   "k": "Unseen in forests and jungle: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes",
+   "v": "Invisible en bosques y selvas: los demás jugadores no lo ven allí y ni la IA ni los animales salvajes lo atacan; sus ataques allí son emboscadas"
+  },
+  {
+   "k": "Unseen on ice and tundra: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes",
+   "v": "Invisible en el hielo y la tundra: los demás jugadores no lo ven allí y ni la IA ni los animales salvajes lo atacan; sus ataques allí son emboscadas"
+  },
+  {
+   "k": "Can climb mountains",
+   "v": "Puede escalar montañas"
+  },
+  {
+   "k": "Half the damage back when it attacks",
+   "v": "La mitad del daño de vuelta al atacar"
   }
  ]
 }
