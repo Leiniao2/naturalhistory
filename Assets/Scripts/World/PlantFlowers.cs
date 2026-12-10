@@ -156,7 +156,7 @@ namespace NaturalHistory.World
             for (int k = 0; k < n - 2; k++)
             {
                 float a = turn + (k + 0.5f) * Mathf.PI * 2f / (n - 2);
-                Petal(b, center + up * r * 0.06f, new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)), up, r * 0.72f, r * 0.2f, 0.95f, petal, tip);
+                Petal(b, center + up * r * 0.06f, new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)), up, r * 0.72f, r * 0.2f, 0.7f, petal, tip);
             }
             Bead(b, center + up * r * 0.12f, new Vector3(0.26f, 0.12f, 0.26f) * r, GoldenHeart, up, 1);
             for (int k = 0; k < 10; k++) // stamens round the heart
@@ -221,7 +221,7 @@ namespace NaturalHistory.World
                 float a = turn + k * Mathf.PI * 2f / n;
                 var dir = u * Mathf.Cos(a) + v * Mathf.Sin(a);
                 bool inner = k % 2 == 1;
-                Petal(b, center + dir * r * 0.08f, dir, facing, r * (inner ? 0.9f : 1f), r * 0.46f, inner ? 1.6f : 1.15f, baseC, tipC, rows: 4);
+                Petal(b, center + dir * r * 0.08f, dir, facing, r * (inner ? 0.9f : 1f), r * 0.46f, inner ? 1.2f : 0.8f, baseC, tipC, rows: 4);
             }
             Bead(b, center + facing * r * 0.25f, new Vector3(0.1f, 0.3f, 0.1f) * r, new Color(0.86f, 0.80f, 0.55f), facing);
         }
