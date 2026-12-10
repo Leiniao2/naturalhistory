@@ -59,7 +59,6 @@ def one(mb, at, yaw, scale):
 
 def build():
     mb = nh.MeshBuilder()
-    ech.mud_patch(mb, 0.75, ((0.36, 0.32, 0.26), (0.46, 0.42, 0.34)))
     one(mb, (0.0, 0.0, 0.0), 0.0, 1.0)
     one(mb, (0.45, 0.3, 0.0), 2.2, 0.6)
     one(mb, (-0.45, 0.35, 0.0), -2.0, 0.5)

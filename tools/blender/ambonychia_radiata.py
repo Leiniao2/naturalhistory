@@ -6,7 +6,7 @@ A thick, strongly inflated clam about 4 cm tall, taller than long, with a pointe
 (umbo) at the top front from which strong, rounded ribs fan out over both valves to a
 broad, rounded lower margin. It stood upright on its edge, anchored to shells and other
 hard bits on the sea floor by a tuft of byssal threads from the front, filtering water
-between its gaping valves. Two shells of different sizes on mud. Buff with darker ribs.
+between its gaping valves. Two shells of different sizes. Buff with darker ribs.
 Pivot on the sea floor (z = 0), facing -Y.
 
 Usage:
@@ -59,7 +59,7 @@ def make(mb, m, seed):
         nh.transform(bm, Matrix.Translation((side * 0.006, 0, 0)))
         nh.transform(bm, m)
         mb.add(bm, col)
-    # byssal threads from the front, fanning down to the mud
+    # byssal threads from the front, fanning down to the sea floor
     rnd = kit.seeded(seed)
     root = m @ Vector((0, -0.30, -0.05))
     for k in range(7):
@@ -70,7 +70,6 @@ def make(mb, m, seed):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, 0.85)
     make(mb, Matrix.Translation((0.0, 0.0, 0.45)) @ Matrix.Rotation(0.25, 4, 'Z'), 1)
     make(mb, Matrix.Translation((0.48, 0.30, 0.25)) @ Matrix.Rotation(-0.6, 4, 'Z') @ Matrix.Scale(0.55, 4), 2)
     return kit.finish_fixed(mb, NAME)

@@ -1,7 +1,7 @@
 """
 Procedural Hazelia crateria (Middle Cambrian demosponge, Burgess Shale, British Columbia; named
 by Rigby in 1986) for the map: a wide, round, crater-like bowl on a short narrow base, its thin
-wall built of radial spicule tracts, on a little patch of dark mud.
+wall built of radial spicule tracts (only the sponge is modelled, no mud).
 
 Like the other Hazelia species it has a thin wall of tightly packed monaxon spicules in mainly
 radial, anastomosing tracts and a small basal attachment; this one is a broad cup ("crateria",
@@ -36,7 +36,7 @@ SPEC = nhz.HazeliaSpec(
     needles=(3, (0.04, 0.07)),
     bristles=(110, (0.025, 0.04)),
     holdfast=(0.10, 0.035),
-    mud=(0.6, 0.95),
+    mud=None,           # no mud patch: only the sponge
     body=(0.62, 0.58, 0.48),
     shade=(0.42, 0.39, 0.32),
     tract=(0.92, 0.90, 0.82),

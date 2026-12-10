@@ -2,7 +2,7 @@
 Procedural Riftia pachyptila (the giant tube worm of deep-sea hydrothermal vents in the
 eastern Pacific; tubes up to about 2 m long) for map colonies (Fixed).
 
-A clump of long, slightly curving, white chitinous tubes rising from dark basalt by a
+A clump of long, slightly curving, white chitinous tubes rising from the sea floor by a
 vent, each crowned with the worm's bright blood-red plume of gill filaments (red from
 haemoglobin, which carries sulphide to the bacteria living inside the worm). Fixed style:
 pivot on the seabed (z = 0).
@@ -24,8 +24,6 @@ import nh_b3_annelids_worm as aw  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 NAME = "RiftiaPachyptila"
-ROCK = (0.14, 0.13, 0.13)
-ROCK_B = (0.28, 0.24, 0.20)
 TUBE = (0.90, 0.89, 0.84)
 TUBE_B = (0.72, 0.70, 0.62)
 PLUME = (0.80, 0.08, 0.08)
@@ -42,7 +40,6 @@ def ringed(a, b, period=0.05):
 def build():
     rng = random.Random(3)
     mb = nh.MeshBuilder()
-    mb.add(aw.rock((0, 0, 0), (0.42, 0.36, 0.16), seed=2, amp=0.3), aw.mottled(ROCK, ROCK_B, 5.0))
     tubes = [(0.0, 0.0, 1.25, 0.0), (0.14, 0.08, 1.0, 0.6), (-0.13, 0.06, 1.1, 2.2), (0.06, -0.15, 0.85, 4.0),
              (-0.08, -0.12, 0.7, 3.1), (0.2, -0.06, 0.6, 5.3), (-0.2, -0.04, 0.5, 1.4)]
     for x, y, h, a in tubes:

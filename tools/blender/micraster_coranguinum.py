@@ -6,7 +6,7 @@ An irregular, burrowing sea urchin about 6 cm long: a heart-shaped test, broad a
 rounded behind, notched at the front where a deep groove runs from the top down to the
 mouth, a low dome with the apex a little forward, four paired petal-shaped bands of pores
 plus the front one in the groove, a flat underside, and a dense coat of short, fine spines
-lying back. Shown half sunk in pale chalky mud. Pale buff test, brownish spines, darker
+lying back. Pale buff test, brownish spines, darker
 petals (colours conjectural).
 Pivot on the sea floor (z = 0), faces -Y.
 
@@ -29,7 +29,6 @@ import nh_b2_cretaceous_inverts as iv  # noqa: E402
 TEST = (0.86, 0.78, 0.60)
 PETAL = (0.50, 0.36, 0.22)
 SPINE = (0.62, 0.46, 0.30)
-MUD = ((0.80, 0.78, 0.72), (0.90, 0.88, 0.82))
 
 FRONT = -math.pi / 2           # the -Y direction in the XY plane
 PETALS = [FRONT + math.radians(a) for a in (0, 50, -50, 150, -150)]
@@ -57,7 +56,6 @@ def color(th, t, z):
 
 def build():
     mb = nh.MeshBuilder()
-    iv.floor_patch(mb, 0.9, MUD[0], MUD[1], seed=1.5, height=0.03)
     R = 0.5
     prof = [(0.0, 0.0), (0.85 * R, 0.0)]
     for k in range(13):

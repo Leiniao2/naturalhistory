@@ -37,6 +37,8 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _Lash ("Flagella: beats per second (0 = still)", Float) = 0
         [HideInInspector] _Ooze ("Amoeba: amount, seed, pseudopods per second, on", Vector) = (0, 0, 0, 0)
         [HideInInspector] _OozeBody ("Amoeba: cell centre (object space), radius", Vector) = (0, 0, 0, 1)
+        [HideInInspector] _Arms ("Sea star: swing (radians), seed, strokes per second, lift", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _ArmsBody ("Sea star: disc centre (object space), arm reach", Vector) = (0, 0, 0, 1)
         [HideInInspector] _Jaw ("Jaw open (radians)", Float) = 0
         [HideInInspector] _JawBounds ("Mesh bounds: min y, size y, min z, size z", Vector) = (0, 1, 0, 1)
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
@@ -83,6 +85,8 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float,  _Lash)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Ooze)
             UNITY_DEFINE_INSTANCED_PROP(float4, _OozeBody)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Arms)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _ArmsBody)
             UNITY_DEFINE_INSTANCED_PROP(float,  _Jaw)
             UNITY_DEFINE_INSTANCED_PROP(float4, _JawBounds)
             UNITY_DEFINE_INSTANCED_PROP(float,  _DetailStrength)
@@ -112,6 +116,8 @@ Shader "NaturalHistory/MapFeature"
         #define _Lash           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Lash)
         #define _Ooze           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Ooze)
         #define _OozeBody       UNITY_ACCESS_INSTANCED_PROP(NHProps, _OozeBody)
+        #define _Arms           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Arms)
+        #define _ArmsBody       UNITY_ACCESS_INSTANCED_PROP(NHProps, _ArmsBody)
         #define _Jaw            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Jaw)
         #define _JawBounds      UNITY_ACCESS_INSTANCED_PROP(NHProps, _JawBounds)
         #define _DetailStrength UNITY_ACCESS_INSTANCED_PROP(NHProps, _DetailStrength)
@@ -201,6 +207,7 @@ Shader "NaturalHistory/MapFeature"
             NHMissingChannels(flex, band);
             ApplyJaw(positionOS, normalOS, alpha, lashSide.xy);
             ApplyOoze(positionOS);
+            ApplyArms(positionOS, normalOS);
             ApplyFlap(positionOS, normalOS);
             ApplyUndulate(positionOS, normalOS);
             ApplyStride(positionOS);

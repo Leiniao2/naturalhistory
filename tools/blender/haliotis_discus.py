@@ -2,16 +2,16 @@
 Procedural Japanese abalone (Haliotis discus, including the northern subspecies
 H. d. hannai) for the map, Fixed style.
 
-An adult clinging to a low rock crusted with pink coralline algae: an oval, fairly
+An adult abalone (the animal only, no rock): an oval, fairly
 convex ear-shaped shell about 15-20 cm long, its outside smooth apart from fine growth
 lines and low, broad spiral undulations - brownish green, mottled with olive and
 darker bands, eroded pinkish at the small posterior spire and spotted with coralline
 crust. A raised keel spirals out from the spire along the left side carrying a row of
 sealed holes that ends in four or five open respiratory holes (tremata) with raised
-rims. Under the shell the dark, almost black muscular foot grips the rock, and the
+rims. Under the shell the dark, almost black muscular foot spreads flat, and the
 dark olive epipodium frills out past the shell rim with slender tentacles; two
 cephalic tentacles reach forward from under the anterior margin (see nh_abalone.py).
-Faces -Y, pivot at the base of the rock (z = 0).
+Faces -Y, pivot under the sole of the foot (z = 0).
 
 Usage:
   blender --background --python tools/blender/haliotis_discus.py -- [--render out.png]
@@ -43,7 +43,7 @@ def build():
         growth_amp=0.004, rough=0.004, encrust=0.2,
         shell=SHELL, shell_dark=SHELL_DARK, spire=SPIRE, foot=FOOT, epipodium=EPIPODIUM,
         tentacle=TENTACLE, tentacle_tip=TENTACLE_TIP, stripes=0.0, frills=24, tentacles=40,
-        tentacle_len=0.07, foot_height=0.085)
+        tentacle_len=0.07, foot_height=0.085, rock=False)
 
 
 if __name__ == "__main__":

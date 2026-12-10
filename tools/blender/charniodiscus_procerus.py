@@ -4,7 +4,7 @@ Procedural Charniodiscus procerus (Ediacaran arboreomorph frond) for the map, Fi
 A tall, narrow, lance-shaped frond on a long bare stalk, anchored by a broad, ringed disc
 holdfast. The leaf has a strong central axis and simple primary branches running straight out
 to the margin, not the fractal rangeomorph branching of Charnia. Two fronds, one tall, one
-young. Greyish rose, darker branch furrows. Pivot at the base (z = 0), faces -Y.
+young (no microbial mat modelled, only the animals). Greyish rose, darker branch furrows. Pivot at the base (z = 0), faces -Y.
 
 Output: Assets/Resources/Models/Species/Charniodiscus.fbx
 """
@@ -72,7 +72,6 @@ def frond(mb, x, y, h, yaw):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.6)
     frond(mb, 0.0, 0.05, 1.7, 10)
     frond(mb, 0.36, -0.12, 0.85, -35)
     return ep.finish(mb, "Charniodiscus")

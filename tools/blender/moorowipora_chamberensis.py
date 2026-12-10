@@ -1,8 +1,7 @@
 """
 Procedural Moorowipora chamberensis (early Cambrian colonial coral, Moorowie Formation, Mt
 Chambers Gorge area, Flinders Ranges, South Australia) for the map: a pagoda-like colony rising
-from a narrow foot in stacked, overhanging tiers and ending in a low dome, planted on a little
-patch of reef rubble.
+from a narrow foot in stacked, overhanging tiers and ending in a low dome.
 
 The colony is cerioid: its corallites are packed tightly together, each a polygonal tube sharing
 its walls with its neighbours (with tabulae inside and short septal spines in the real fossil).
@@ -35,7 +34,6 @@ from mathutils import Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 
 SEED = 7
 SEGMENTS = 40         # around the colony body
@@ -202,7 +200,6 @@ def build():
     mb.add(body, body_col)
     n = corallites(mb, tree, rng)
     print(f"Moorowipora: {n} corallites")
-    nc.rubble(mb, rng, 0.26, 0.5, count=8, size=(0.05, 0.09))
     obj = mb.to_object("Moorowipora", roughness=0.85)
     nh.ground_to_zero(obj)
     return obj

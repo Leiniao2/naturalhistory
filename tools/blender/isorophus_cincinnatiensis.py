@@ -6,8 +6,8 @@ An echinoderm that lived stuck to shells on the sea floor: a low, flexible, coin
 disc of overlapping plates with a raised rim of small plates round its edge and five
 food grooves (ambulacra) curving out from the central mouth like the arms of a pinwheel,
 each roofed by a double row of tiny cover plates that opened to let tube feet catch
-food from the water. Shown attached to an old brachiopod shell lying on the mud. Orange-
-tan disc, reddish ambulacra. Pivot on the sea floor (z = 0), facing -Y.
+food from the water. Only the animal is modelled (no host shell or mud): the disc sits
+flat on the ground. Orange-tan disc, reddish ambulacra. Pivot on the sea floor (z = 0), facing -Y.
 
 Usage:
   blender --background --python tools/blender/isorophus_cincinnatiensis.py -- [--render out.png]
@@ -31,11 +31,9 @@ PLATE_DARK = (0.56, 0.40, 0.25)
 AMB = (0.70, 0.30, 0.20)
 AMB_LIGHT = (0.88, 0.52, 0.36)
 RIM = (0.90, 0.78, 0.58)
-HOST = (0.64, 0.64, 0.60)
-HOST_RIB = (0.50, 0.50, 0.46)
 
 RD = 0.40      # disc radius
-Z0 = 0.10      # disc base height (top of the host shell)
+Z0 = 0.0       # disc base height
 CURVE = 1.9    # ambulacral curvature (radians over the disc radius)
 
 
@@ -83,16 +81,6 @@ def col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, 0.9)
-    # host: an old, worn strophomenid brachiopod shell, convex up
-    def outline(a):
-        r = 1.0 / math.sqrt((math.cos(a) / 0.62) ** 2 + (math.sin(a) / 0.52) ** 2)
-        if math.sin(a) > 1e-3:
-            r = min(r, 0.2 / math.sin(a))
-        return r
-    hb = kit.valve(outline, 0.09, side=1, peak=(0, 0.3), power=0.6, frame=lambda u, v, w: (u, v, w + 0.02))
-    mb.add(hb, lambda co, n: nh.lerp(HOST, HOST_RIB, 0.5 * nh.smoothstep(0.6, 1.0,
-                                     0.5 + 0.5 * math.cos(math.atan2(co.x, 0.2 - co.y) * 60))))
     disc = kit.heightfield_disc(RD, h, n_r=36, n_a=120)
     nh.transform(disc, Matrix.Translation((0, 0, -0.01)))
     mb.add(disc, col)

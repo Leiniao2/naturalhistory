@@ -1,8 +1,7 @@
 """
 Procedural Obamus coronatus (Ediacaran, South Australia): a small, ring-shaped (torus) animal
-0.5-2 cm across with raised ridges winding spirally round the ring like a crown, sunk partly
-into the microbial mat. Buff-ochre ring with darker grooves on a dark green-brown mat
-patch. Fixed style: pivot on the seabed (z = 0).
+0.5-2 cm across with raised ridges winding spirally round the ring like a crown, lying on
+the microbial mat. Buff-ochre ring with darker grooves. Fixed style: pivot on the seabed (z = 0).
 
 Usage:
   blender --background --python tools/blender/obamus_coronatus.py -- [--render out.png]
@@ -23,7 +22,6 @@ from mathutils import Vector  # noqa: E402
 
 RING = (0.84, 0.66, 0.40)
 GROOVE = (0.46, 0.32, 0.18)
-MAT = (0.30, 0.34, 0.20)
 RIDGES = 18
 RM, RN = 0.4, 0.14
 
@@ -59,8 +57,6 @@ def build():
         ridge = math.cos(RIDGES * u + 2 * v)
         return nh.lerp(GROOVE, RING, nh.smoothstep(-0.6, 0.5, ridge))
     mb.add(bm, col)
-    mat = nh.uv_ellipsoid((0, 0, -0.02), (0.75, 0.75, 0.06), segments=32, rings=8)
-    mb.add(mat, kit.mottled(MAT, 0.25, 6))
     return ec.ground(mb.to_object("Obamus", roughness=0.6))
 
 

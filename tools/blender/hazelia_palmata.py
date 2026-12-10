@@ -1,7 +1,7 @@
 """
 Procedural Hazelia palmata (Middle Cambrian demosponge, Burgess Shale, British Columbia) for the
 map: a broad, flattened cup like a cupped hand ("palmata"), its margin divided into irregular
-finger-like lobes, rising from a small basal attachment on a little patch of dark mud.
+finger-like lobes, rising from a small basal attachment.
 
 Hazelia has a thin wall of tightly packed monaxon spicules in mainly radial, anastomosing
 tracts with a fine spicule net in the skin; in H. palmata the radial tracts project a couple
@@ -37,7 +37,7 @@ SPEC = nhz.HazeliaSpec(
     needles=(3, (0.05, 0.10)),
     bristles=(140, (0.03, 0.06)),
     holdfast=(0.09, 0.035),
-    mud=(0.35, 0.65),
+    mud=None,  # no mud lumps: the sponge only
     body=(0.78, 0.64, 0.44),
     shade=(0.55, 0.43, 0.29),
     tract=(0.93, 0.85, 0.68),

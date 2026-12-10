@@ -41,7 +41,6 @@ def crown_radius(v):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.4, ((0.36, 0.34, 0.30), (0.52, 0.48, 0.42)))
     for k in range(5):
         a = k / 5 * math.tau + 0.3
         mb.add(nh.tube([(0, 0, 0.03), (math.cos(a) * 0.12, math.sin(a) * 0.12, 0.02),

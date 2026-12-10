@@ -1,7 +1,6 @@
 """
 Procedural Protopharetra polymorpha (early Cambrian irregular archaeocyath, first described from
-Sardinia) for the map: a sprawling clump of crooked, budding cups grown together on a patch of
-lime mud and microbial crust.
+Sardinia) for the map: a sprawling clump of crooked, budding cups grown together.
 
 Protopharetra is an "irregular" archaeocyath: its double-walled cups are bent, lumpy and very
 variable in shape ("polymorpha"), they bud new cups from their sides so a single individual
@@ -10,9 +9,9 @@ curved, porous plates (taeniae) instead of neat straight septa. So, unlike nh_ar
 straight cups (whose lips show a regular wheel of septa), each cup here follows a wandering,
 crooked axis with an irregular cross-section and scattered pores, and its lip is broken into an
 irregular mesh of ridges and pits from a noise network rather than spokes. Three cups rise from
-the crust (one low and leaning, almost encrusting); buds branch off their flanks.
+the base (one low and leaning, almost encrusting); buds branch off their flanks.
 Living colours are unknown; a warm cream-tan calcite tone is used, darker in the pits.
-Fixed style: pivot at the base (z = 0). Seabed patch: nh_archaeo_reef.py.
+Fixed style: pivot at the base (z = 0).
 
 Usage:
   blender --background --python tools/blender/protopharetra_polymorpha.py -- [--render out.png]
@@ -165,15 +164,11 @@ PRIMARY = [
     ((0.22, 0.08, 0.0), (0.8, 0.3, 0.45), 0.45, 0.08, 0.15, 18, []),   # low, sprawling
 ]
 
-CLOTS = [(0.0, 0.0, 0.04, 0.16, 0.14, 0.06), (-0.28, 0.12, 0.04, 0.13, 0.12, 0.055),
-         (0.26, 0.1, 0.03, 0.15, 0.12, 0.05), (-0.05, -0.22, 0.02, 0.12, 0.08, 0.035),
-         (0.1, 0.28, 0.02, 0.1, 0.08, 0.035)]
 
 
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    nr.seabed(mb, rng, 0.6, CLOTS, pebbles=4)
     for base, d, length, r0, r1, sides, buds in PRIMARY:
         pts = crooked_path(rng, base, d, length, 10, 0.16)
         mb.add(cup(rng, pts, r0, r1, sides))

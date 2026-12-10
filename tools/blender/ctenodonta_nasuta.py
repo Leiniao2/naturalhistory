@@ -4,8 +4,8 @@ known bivalve with siphons) for map colonies (Fixed).
 
 Small, smooth clams 2-3 cm long, rounded and swollen in front and drawn out behind into a
 blunt "nose", pale ochre-brown with fine growth lines. They lived buried in the soft lime mud,
-the hind end up and short siphons drawing water down to the gills; one lies washed out on its
-side. Pivot on the sea floor, facing -Y.
+the hind end up and short siphons drawing water down to the gills; shown whole (no mud), three
+in that upright pose resting on their front ends and one lying on its side. Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/ctenodonta_nasuta.py -- [--render out.png]
@@ -50,17 +50,38 @@ def clam(mb, m, siphon=True):
                    0.032 * s, SIPHON, fringe=False, sides=8)
 
 
+def grounded(mb, part, *args, **kw):
+    """Build one shell into its own builder and set its lowest point on the floor (z = 0)."""
+    tmp = nh.MeshBuilder()
+    part(tmp, *args, **kw)
+    z0 = min(v.co.z for v in tmp.bm.verts)
+    for v in tmp.bm.verts:
+        v.co.z -= z0
+    mb.add(tmp.bm)
+
+
+def finish(mb):
+    obj = mb.to_object(NAME, roughness=0.55)
+    nh.ground_to_zero(obj)
+    vs = obj.data.vertices
+    cx = (min(v.co.x for v in vs) + max(v.co.x for v in vs)) / 2
+    cy = (min(v.co.y for v in vs) + max(v.co.y for v in vs)) / 2
+    for v in vs:
+        v.co.x -= cx
+        v.co.y -= cy
+    return obj
+
+
 def build():
     mb = nh.MeshBuilder()
-    sh.mud(mb, 0.9, ((0.40, 0.38, 0.34), (0.50, 0.47, 0.41)))
     for x, y, yaw, k in ((-0.28, -0.05, 30, 0.85), (0.22, 0.25, -40, 0.8), (0.30, -0.30, 100, 0.7)):
         m = (Matrix.Translation((x, y, -0.10)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(55), 4, "X") @ Matrix.Scale(k, 4))
-        clam(mb, m)
+        grounded(mb, clam, m)
     m = (Matrix.Translation((-0.15, -0.42, 0.07)) @ Matrix.Rotation(math.radians(-35), 4, "Z") @
          Matrix.Rotation(math.radians(-78), 4, "Y") @ Matrix.Scale(0.7, 4))
-    clam(mb, m, siphon=False)
-    return sh.finish_buried(mb, NAME, roughness=0.55)
+    grounded(mb, clam, m, siphon=False)
+    return finish(mb)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ Procedural Conotubus hemiannulatus (Ediacaran tubular animal) for the map, Fixed
 
 Small, curved tubes of soft, barely mineralised organic wall built as a stack of broad,
 nested funnels, each flaring out at its rim, so the tube looks like a pile of ice-cream cones.
-A clump rooted in the mat, leaning every way. Translucent amber-brown. Pivot at the base
+A clump of tubes leaning every way (no mat patch: the animals only). Translucent amber-brown. Pivot at the base
 (z = 0), faces -Y.
 
 Output: Assets/Resources/Models/Species/Conotubus.fbx
@@ -28,7 +28,7 @@ STYLE = cl.TubeStyle(
 
 
 def build():
-    return cl.cluster(STYLE, 17, count=9, radius=0.3, tilt=(10, 55), lying=1, fragments=1,
+    return cl.cluster(STYLE, 17, count=9, radius=0.3, tilt=(10, 55), lying=1, fragments=1, mat=False,
                       name="Conotubus")
 
 

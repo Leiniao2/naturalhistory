@@ -7,7 +7,8 @@ body (theca) a few centimetres long, flat underneath and gently domed on top, ar
 large plates, bearing a single jointed appendage, the aulacophore, at its front: a stout,
 ringed base, then a short stiff piece and a long tapering arm with a groove roofed by
 little cover plates, used to gather food (some even argue the animal was an early
-chordate relative). It lay on the soft sea floor with its arm curving down to the mud.
+chordate relative). It lay on the soft sea floor with its arm curving down to the mud (only the animal is
+modelled, no mud).
 Pale ochre with darker sutures. Pivot on the sea floor (z = 0), facing -Y.
 
 Usage:
@@ -95,7 +96,6 @@ def theca_col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, 0.85)
     mb.add(theca(), theca_col)
     # aulacophore: proximal ringed part, stylocone, then the long distal arm curving to the mud
     pts = [Vector((0, -0.40, 0.12)), Vector((0, -0.50, 0.13)), Vector((0, -0.58, 0.13))]

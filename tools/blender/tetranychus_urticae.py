@@ -1,16 +1,13 @@
 """
-Procedural two-spotted spider mite (Tetranychus urticae) colony on a leaf, for map colonies.
+Procedural two-spotted spider mite (Tetranychus urticae) colony, for map colonies.
 
-A small green bean-type leaf lies on the ground, its surface flecked with the pale stipples
-that spider-mite feeding leaves behind. On it, under a loose tent of fine white silk threads
-spun from vein to vein, stand an adult female and a smaller, narrower male beside a few round,
-pearly eggs. The mites are rounded, domed and pale yellow-green with the two big dark
+Under a loose tent of fine white silk threads of their own spinning stand an adult female and
+a smaller, narrower male (only the mites and their silk are modelled: no leaf, no eggs). The mites are rounded, domed and pale yellow-green with the two big dark
 blotches (food seen through the body wall) on either side of the back that give the species
 its name, two pairs of red eyespots at the front corners, rows of fine pale dorsal setae, a
 small gnathosoma with palps and eight pale legs ending in tiny claws.
 
-Fixed style, like the ladybird: faces -Y, pivot on the ground (lowest point of the leaf at
-z = 0).
+Fixed style, like the ladybird: faces -Y, pivot on the ground (feet at z = 0).
 
 Usage:
   blender --background --python tools/blender/tetranychus_urticae.py -- [--render out.png]
@@ -39,20 +36,8 @@ LEG_JOINT = (0.70, 0.68, 0.40)
 CLAW = (0.45, 0.40, 0.20)
 SETA = (0.96, 0.96, 0.86)
 SILK = (0.97, 0.97, 0.94)
-EGG = (0.93, 0.93, 0.82)
 
 HALF_LEN = 0.5
-
-
-def stipple(co):
-    """Pale feeding-damage speckles, densest around the mites in the middle of the leaf."""
-    near = nh.smoothstep(0.75, 0.15, math.hypot(co.x, co.y * 0.8))
-    s = nh.smoothstep(0.25, 0.55, noise.noise(Vector((co.x * 22, co.y * 22, 0.5))))
-    return 0.75 * s * (0.35 + 0.65 * near)
-
-
-LEAF = mite.Leaf(length=1.55, half_width=0.58, curl=0.07, stipple=stipple,
-                 stipple_color=(0.86, 0.88, 0.58))
 
 
 def spot(co, cx, cy, r):
@@ -102,14 +87,13 @@ def spider_mite(male=False):
     return mb
 
 
-def silk(mb, rng, height):
-    """Loose tent of fine threads strung between points on the leaf, over the mites."""
+def silk(mb, rng):
+    """Loose tent of fine threads strung between points on the ground round the mites."""
     def anchor():
         while True:
             x, y = rng.uniform(-0.5, 0.5), rng.uniform(-0.6, 0.6)
-            v = (y + LEAF.length * 0.5) / LEAF.length
-            if abs(x) < LEAF.width(v) * 0.85:
-                return Vector((x, y, height(x, y) + 0.004))
+            if (x / 0.46) ** 2 + (y / 0.66) ** 2 < 1.0:
+                return Vector((x, y, 0.004))
     for _ in range(22):
         a, b = anchor(), anchor()
         if (a - b).length < 0.3:
@@ -119,7 +103,7 @@ def silk(mb, rng, height):
         pts = [a, a.lerp(b, 0.2) + Vector((0, 0, lift * 0.75)) + wob, a.lerp(b, 0.5) + Vector((0, 0, lift)),
                a.lerp(b, 0.8) + Vector((0, 0, lift * 0.75)) - wob, b]
         mb.add(nh.tube(pts, [0.0026] * 5, sides=3), SILK)
-    # a few short threads dropping from the tent onto the leaf
+    # a few short threads dropping from the tent to the ground
     for _ in range(6):
         a = anchor()
         mb.add(nh.tube([a, a + Vector((rng.uniform(-0.05, 0.05), rng.uniform(-0.05, 0.05), rng.uniform(0.08, 0.14)))],
@@ -129,17 +113,9 @@ def silk(mb, rng, height):
 def build():
     rng = random.Random(7)
     mb = nh.MeshBuilder()
-    mite.leaf_patch(mb, LEAF, nu=12, nv=18)
-    h = LEAF.height
-
-    female_at = Vector((-0.06, 0.02, 0))
-    mite.place(spider_mite(), mb, (female_at.x, female_at.y, h(female_at.x, female_at.y)), yaw=-15, scale=0.42)
-    male_at = Vector((0.22, -0.36, 0))
-    mite.place(spider_mite(male=True), mb, (male_at.x, male_at.y, h(male_at.x, male_at.y)), yaw=35, scale=0.32)
-    for x, y in ((0.18, 0.30), (0.25, 0.24), (0.21, 0.38), (-0.28, -0.25)):
-        mb.add(nh.ellipsoid((x, y, h(x, y) + 0.03), (0.034, 0.034, 0.032), subdivisions=1),
-               lambda co, n: nh.lerp((0.75, 0.76, 0.62), EGG, nh.smoothstep(-0.5, 0.6, n.z)))
-    silk(mb, rng, h)
+    mite.place(spider_mite(), mb, (-0.06, 0.02, 0.0), yaw=-15, scale=0.42)
+    mite.place(spider_mite(male=True), mb, (0.22, -0.36, 0.0), yaw=35, scale=0.32)
+    silk(mb, rng)
 
     obj = mb.to_object("SpiderMite", roughness=0.45)
     nh.ground_to_zero(obj)

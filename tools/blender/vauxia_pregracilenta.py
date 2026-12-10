@@ -1,7 +1,7 @@
 """
 Procedural Vauxia pregracilenta (early Cambrian aspiculate demosponge, Chengjiang Biota, Yunnan)
 for the map: a low, irregular bush of tubular branches of very different sizes, rising from a
-broad, fan-like holdfast spread over a little patch of dark mud.
+broad, fan-like holdfast.
 
 Described in 2021 as one of the oldest Vauxia, the species was named for its likeness to the
 younger V. gracilenta: the same two-layered, spicule-free net skeleton, but with a distinctive
@@ -71,7 +71,7 @@ def holdfast():
 
 def build():
     return nv.build("VauxiaPregracilenta", BRANCHES, holdfast(), PALETTE, wall=0.028, voxel=0.0105,
-                    max_tris=MAX_TRIS, net_freq=40.0, seed=SEED, mud=(0.4, 0.6))
+                    max_tris=MAX_TRIS, net_freq=40.0, seed=SEED, mud=None)
 
 
 if __name__ == "__main__":

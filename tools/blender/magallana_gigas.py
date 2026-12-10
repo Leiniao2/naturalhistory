@@ -2,7 +2,7 @@
 Procedural Magallana gigas (Pacific oyster, native to Japan and Korea, now farmed and invasive
 worldwide) for map colonies (Fixed).
 
-A clump of elongate, irregular oysters 10-25 cm long cemented to each other and to a rock: the
+A clump of elongate, irregular oysters 10-25 cm long cemented to each other: the
 deep, cupped left valve below, the flatter right valve on top, both rough with stacked, frilly
 growth flakes and a few coarse radial flutes that make the margin wavy; chalky grey-white with
 purple-brown streaks. Pivot on the sea floor, facing -Y.
@@ -72,17 +72,15 @@ def oyster(mb, m, seed):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.mud(mb, 1.0, ((0.34, 0.32, 0.27), (0.46, 0.43, 0.36)))
-    sh.rock(mb, (0.0, 0.05, 0.0), (0.45, 0.40, 0.18), (0.42, 0.40, 0.36), (0.28, 0.27, 0.25), seed=5)
-    spots = [(0.0, -0.15, 0.22, 10, 25, 0, 0.75, 1), (0.30, 0.25, 0.22, -70, 35, 10, 0.65, 2),
-             (-0.32, 0.22, 0.20, 75, 40, -15, 0.6, 3), (-0.20, -0.45, 0.06, -30, 10, 0, 0.55, 4),
-             (0.42, -0.35, 0.07, 40, 15, 5, 0.5, 5), (0.05, 0.40, 0.30, 175, 55, 0, 0.55, 6)]
+    spots = [(0.0, -0.15, 0.08, 10, 25, 0, 0.75, 1), (0.30, 0.25, 0.08, -70, 35, 10, 0.65, 2),
+             (-0.32, 0.22, 0.06, 75, 40, -15, 0.6, 3), (-0.20, -0.45, 0.06, -30, 10, 0, 0.55, 4),
+             (0.42, -0.35, 0.07, 40, 15, 5, 0.5, 5), (0.05, 0.40, 0.16, 175, 55, 0, 0.55, 6)]
     for x, y, z, yaw, pitch, roll, k, seed in spots:
         m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(pitch), 4, "X") @ Matrix.Rotation(math.radians(roll), 4, "Y") @
              Matrix.Scale(k, 4))
         oyster(mb, m, seed)
-    return sh.finish_fixed(mb, NAME, roughness=0.75)
+    return sh.finish_buried(mb, NAME, roughness=0.75)
 
 
 if __name__ == "__main__":

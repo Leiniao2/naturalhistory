@@ -1,8 +1,8 @@
 """
 Procedural Streptelasma corniculum Hall, 1847 (Late Ordovician solitary rugose "horn coral",
 type species of Streptelasma, from the Trenton Limestone of New York) for the map: three
-horn-shaped corals of different ages lying on a patch of muddy sea floor, each resting on its
-convex side with the pointed tip in the mud and curving up so its cup opens to the water.
+horn-shaped corals of different ages lying on the sea floor, each resting on its
+convex side with the pointed tip down and curving up so its cup opens to the water.
 
 S. corniculum is a solitary coral: one polyp in a curved, cone-shaped (ceratoid) skeleton about
 1.5-2 cm across at the calice and several centimetres long, without attachment structures. The
@@ -40,7 +40,6 @@ import bmesh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 
 SEED = 9
 # horns: apex (x, y), heading (deg), length, rim radius, major septa, wall rings, polyp extended
@@ -69,7 +68,6 @@ DISC = (0.80, 0.46, 0.26)
 MOUTH = (0.45, 0.20, 0.12)
 TENTACLE = (0.92, 0.56, 0.32)
 TENTACLE_TIP = (1.0, 0.86, 0.66)
-MUD = (0.64, 0.58, 0.46)
 UP = Vector((0, 0, 1))
 WARP = Vector((1.7, 6.3, 4.1))
 
@@ -218,16 +216,11 @@ def polyp(mb, frame, rim_r, rng):
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    # muddy sea-floor patch the horns lie in
-    mud = nh.uv_ellipsoid((0, 0, 0), (0.80, 0.72, 0.035), segments=24, rings=6,
-                          deform=lambda n: 1.0 + 0.10 * noise.noise(n * 1.8 + WARP))
-    mb.add(mud, lambda co, n: tuple(x * (0.88 + 0.2 * noise.noise(co * 7 + WARP)) for x in MUD))
     for apex, heading, length, rim_r, septa, rings, extended in HORNS:
         bm, frame = horn(apex, heading, length, rim_r, septa, rings, rng)
         mb.add(bm)
         if extended:
             polyp(mb, frame, rim_r, rng)
-    nc.rubble(mb, rng, 0.70, 0.85, count=4, size=(0.035, 0.06))
     obj = mb.to_object("Streptelasma", roughness=0.75)
     nh.ground_to_zero(obj)
     return obj

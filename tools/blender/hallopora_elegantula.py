@@ -6,7 +6,7 @@ A colony of thousands of tiny filter-feeding zooids living in tubes packed into
 slender, cylindrical, forking stony branches a few millimetres thick, forming small
 bushy thickets a few centimetres high on the reef floor. The branch surfaces are
 covered with tiny round openings of the zooid tubes, with low, regularly spaced
-bumps (monticules). Shown as two bushy colonies on a patch of mud; tan-orange.
+bumps (monticules). Shown as two bushy colonies (no mud modelled); tan-orange.
 Fixed style: pivot on the sea floor, facing -Y.
 
 Usage:
@@ -63,7 +63,6 @@ def branch(mb, rnd, p, d, L, r, level):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.95, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
     rnd = random.Random(4)
     for x, y, k in ((-0.20, -0.10, 1.0), (0.40, 0.30, 0.75)):
         base = Vector((x, y, 0.0))

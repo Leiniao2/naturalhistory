@@ -5,8 +5,8 @@ common in the Silurian of Tennessee and also found in Europe) for map colonies (
 A thick, saucer- or meniscus-shaped sponge lying on the sea floor, its skeleton built
 of large calcite spicules shaped like six-rayed stars (with a seventh and eighth ray
 sticking up and down), packed loosely together so the star shapes cover the whole
-surface. Water was drawn in through its pores and filtered for food. Two saucers on
-a patch of pale reef mud, cream-grey with darker stars.
+surface. Water was drawn in through its pores and filtered for food. Two saucers
+(no mud modelled), cream-grey with darker stars.
 Fixed style: pivot on the sea floor, facing -Y.
 
 Usage:
@@ -68,7 +68,6 @@ def saucer(R, depth, thick, matrix, seed):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 1.0, ((0.48, 0.46, 0.40), (0.62, 0.60, 0.52)))
     rnd = random.Random(2)
     for x, y, R, tilt in ((-0.18, -0.10, 0.48, 6), (0.50, 0.38, 0.30, -10)):
         m = Matrix.Translation(Vector((x, y, 0.06))) @ Matrix.Rotation(math.radians(tilt), 4, "X")

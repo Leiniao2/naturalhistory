@@ -1,13 +1,12 @@
 """
-Procedural seven-spot ladybird (Coccinella septempunctata) on a leaf, for map colonies.
+Procedural seven-spot ladybird (Coccinella septempunctata) for map colonies.
 
-A broad, gently curled green leaf with raised veins lies on the ground; the beetle
-(about a third of the leaf's length) sits in the middle: glossy domed red elytra
+The beetle alone, standing on the ground: glossy domed red elytra
 with seven crisp black spots (three per wing case plus one shared behind the
 pronotum) built as thin caps that follow the dome, a black pronotum with white
 front corners, small black head, short legs and antennae. The gloss is baked into
 the vertex colours as a soft highlight, since the map shader is diffuse only.
-Faces -Y, pivot on the ground (lowest point of the leaf at z = 0).
+Faces -Y, pivot on the ground (feet at z = 0).
 
 Usage:
   blender --background --python tools/blender/seven_spot_ladybird.py -- [--flight] [--render out.png]
@@ -28,81 +27,15 @@ import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
 import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 import bmesh  # noqa: E402
-from mathutils import Matrix, Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 RED = (0.86, 0.07, 0.035)
 RED_DARK = (0.45, 0.02, 0.02)
 GLOSS = (1.0, 0.62, 0.55)
 BLACK = (0.025, 0.022, 0.022)
 WHITE = (0.93, 0.92, 0.88)
-LEAF = (0.22, 0.48, 0.10)
-LEAF_LIGHT = (0.42, 0.66, 0.18)
-LEAF_EDGE = (0.16, 0.36, 0.07)
-VEIN = (0.55, 0.74, 0.30)
 LIGHT_DIR = Vector((-0.45, -0.55, 0.70)).normalized()  # baked highlight direction
 
-LEAF_LEN, LEAF_W = 1.25, 0.32  # length along Y, half-width
-
-
-# ---------------------------------------------------------------- leaf
-
-def leaf_point(u, v):
-    """u in [-1, 1] across, v in [0, 1] from stalk to tip."""
-    w = LEAF_W * math.sin(math.pi * min(v * 1.05, 1.0)) ** 0.75 * (1.0 - 0.25 * v) + 0.01
-    x = u * w
-    y = -LEAF_LEN * 0.5 + v * LEAF_LEN
-    z = 0.10 * (abs(u) ** 2) * (w / LEAF_W)     # edges curl up
-    z += 0.10 * max(0.0, v - 0.75) ** 2 * 6     # tip lifts a little
-    z -= 0.012 * (1.0 - abs(u)) ** 3            # shallow groove along the midrib
-    z += 0.008 * noise.noise(Vector((x * 6, y * 6, 0.3)))
-    return Vector((x, y, z))
-
-
-def leaf_height(x, y):
-    v = min(1.0, max(0.0, (y + LEAF_LEN * 0.5) / LEAF_LEN))
-    w = LEAF_W * math.sin(math.pi * min(v * 1.05, 1.0)) ** 0.75 * (1.0 - 0.25 * v) + 0.01
-    return leaf_point(max(-1.0, min(1.0, x / w)), v).z
-
-
-def build_leaf(mb):
-    nu, nv = 14, 30
-    bm = bmesh.new()
-    top = [[bm.verts.new(leaf_point(-1 + 2 * i / nu, j / nv)) for i in range(nu + 1)] for j in range(nv + 1)]
-    bot = [[bm.verts.new(leaf_point(-1 + 2 * i / nu, j / nv) - Vector((0, 0, 0.012))) for i in range(nu + 1)]
-           for j in range(nv + 1)]
-    for j in range(nv):
-        for i in range(nu):
-            bm.faces.new([top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]])
-            bm.faces.new([bot[j][i], bot[j + 1][i], bot[j + 1][i + 1], bot[j][i + 1]])
-    for j in range(nv):  # side walls
-        bm.faces.new([top[j][0], bot[j][0], bot[j + 1][0], top[j + 1][0]])
-        bm.faces.new([top[j][nu], top[j + 1][nu], bot[j + 1][nu], bot[j][nu]])
-
-    def color(co, n):
-        v = (co.y + LEAF_LEN * 0.5) / LEAF_LEN
-        w = LEAF_W * math.sin(math.pi * min(v * 1.05, 1.0)) ** 0.75 * (1.0 - 0.25 * v) + 0.01
-        u = min(1.0, abs(co.x) / w)
-        c = nh.lerp(LEAF_LIGHT, LEAF, nh.smoothstep(0.0, 0.5, u))
-        c = nh.lerp(c, LEAF_EDGE, nh.smoothstep(0.75, 1.0, u))
-        return nh.lerp(c, LEAF_EDGE, 0.5) if n.z < -0.3 else c
-    mb.add(bm, color)
-
-    # raised veins: midrib plus curving side veins
-    lift = Vector((0, 0, 0.006))
-    mid = [leaf_point(0, v) + lift for v in (0.0, 0.2, 0.4, 0.6, 0.8, 0.97)]
-    mb.add(nh.tube(mid, [0.012, 0.011, 0.009, 0.007, 0.005, 0.0], sides=5), VEIN)
-    for k in range(6):
-        v0 = 0.12 + k * 0.13
-        for s in (-1, 1):
-            pts = [leaf_point(s * u, v0 + u * 0.12) + lift for u in (0.0, 0.3, 0.6, 0.85)]
-            mb.add(nh.tube(pts, [0.006, 0.005, 0.0035, 0.0], sides=4), VEIN)
-    # short stalk
-    base = leaf_point(0, 0)
-    mb.add(nh.tube([base, base + Vector((0.01, -0.08, -0.01)), base + Vector((0.03, -0.15, -0.006))],
-                   [0.014, 0.012, 0.010], sides=6), LEAF)
-
-
-# ---------------------------------------------------------------- beetle
 
 def dome_z(center, radii, x, y):
     dx, dy = (x - center.x) / radii[0], (y - center.y) / radii[1]
@@ -178,21 +111,18 @@ def build_beetle(mb, z0):
         a0 = hc + Vector((s * 0.030, -0.035, 0.008))
         mb.add(nh.tube([a0, a0 + Vector((s * 0.03, -0.04, 0.01)), a0 + Vector((s * 0.06, -0.06, 0.0))],
                        [0.004, 0.0035, 0.006], sides=4), BLACK)
-        # legs reaching down to the leaf
+        # legs reaching down to the ground
         for y, reach in ((-0.16, -0.05), (-0.06, 0.0), (0.05, 0.05)):
             hip = Vector((s * 0.08, y, z0 - 0.03))
             knee = Vector((s * 0.17, y + reach * 0.4, z0 - 0.02))
             foot = Vector((s * 0.20, y + reach, 0.0))
-            foot.z = leaf_height(foot.x, foot.y) + 0.004
             mb.add(nh.tube([hip, knee, foot], [0.010, 0.008, 0.005], sides=5), BLACK)
     return L
 
 
 def build():
     mb = nh.MeshBuilder()
-    build_leaf(mb)
-    surface = leaf_point(0, 0.48).z
-    build_beetle(mb, surface + 0.075)
+    build_beetle(mb, 0.075)
     obj = mb.to_object("SevenSpotLadybird", roughness=0.35)
     nh.ground_to_zero(obj)
     return obj

@@ -1,7 +1,7 @@
 """
 Procedural Selkirkia columbia (Burgess Shale tube-dwelling priapulid worm, ~7 cm).
 
-A tough, slightly tapering, faintly ringed tube set upright in a low mud mound, open at the
+A tough, slightly tapering, faintly ringed tube standing upright, open at the
 top; from it the worm thrusts out its turned-out proboscis: a pink, rounded, spiny head
 covered in rows of small backward-pointing hooks, with a ring of longer teeth round the
 mouth. Brown-grey tube, pink proboscis, ivory hooks. Fixed style: pivot on the seabed (z = 0).
@@ -27,7 +27,6 @@ TUBE_DARK = (0.34, 0.28, 0.22)
 WORM = (0.90, 0.58, 0.56)
 HOOK = (0.96, 0.90, 0.80)
 MOUTH = (0.30, 0.12, 0.12)
-MUD = (0.56, 0.50, 0.40)
 
 
 def build():
@@ -55,10 +54,6 @@ def build():
         a = k / 10 * math.tau
         p = mouth + Vector((math.cos(a) * 0.03, math.sin(a) * 0.03, 0))
         mb.add(ec.spike(p, p + Vector((math.cos(a) * 0.02, math.sin(a) * 0.02, 0.04)), r=0.006, sides=3), HOOK, smooth=False)
-    mound = nh.uv_ellipsoid((0, 0, 0), (0.28, 0.28, 0.07), segments=24, rings=8)
-    for v in mound.verts:
-        v.co.z = max(v.co.z, 0.0)
-    mb.add(mound, kit.mottled(MUD, 0.15, 8))
     return ec.ground(mb.to_object("Selkirkia", roughness=0.5))
 
 

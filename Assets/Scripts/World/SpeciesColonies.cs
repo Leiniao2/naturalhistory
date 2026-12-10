@@ -51,6 +51,9 @@ namespace NaturalHistory.World
         private const float MaxSpan              = 1f;   // in cells
         private const float SoftSpan             = 0.6f;
         private const float SoftRange            = 2f;
+        // Animals swimming in open water (Swim) aren't hemmed in by neighbours on land, so their cap
+        // is wider: a sunfish, a manta or a manatee about 1.6-1.8 cells, a blue whale about 2.2
+        private const float MaxSwimSpan          = 2.5f;
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
         // Drawn this much bigger than the soft cap leaves them, so they stand out as the giants they
         // were: the dinosaurs (not the birds) by default, and any species by species.json mapBoost
@@ -163,6 +166,11 @@ namespace NaturalHistory.World
         private static readonly int LashId     = Shader.PropertyToID("_Lash");
         private static readonly int OozeId     = Shader.PropertyToID("_Ooze");
         private static readonly int OozeBodyId = Shader.PropertyToID("_OozeBody");
+        private static readonly int ArmsId     = Shader.PropertyToID("_Arms");
+        private static readonly int ArmsBodyId = Shader.PropertyToID("_ArmsBody");
+        // Sea stars and brittle stars walk on their arms (MapFeatureFlap.cginc ApplyArms): brittle
+        // stars row quickly with wide strokes, sea stars step slowly with small ones
+        private static readonly HashSet<string> ArmWalkerGroups = new() { "Sea star", "Brittle star" };
         private static readonly int JawBoundsId = Shader.PropertyToID("_JawBounds");
         private static readonly int FlapSpanId = Shader.PropertyToID("_FlapSpan");
         private static readonly int FlapZoneId = Shader.PropertyToID("_FlapZone");
@@ -1001,7 +1009,9 @@ namespace NaturalHistory.World
             float microbe = IsMicrobe(def) ? MicrobeScale(age) : 1f;
             memberSpan = Mathf.Max(memberSpan * microbe, sizeSpan);
             if (def.mapScale > 0f) memberSpan *= def.mapScale; // per-model framing (tall perch, wide web...)
-            memberSpan = SoftCap(memberSpan) * Boost(def);
+            memberSpan = SoftCap(memberSpan, style == ColonyStyle.Swim ? MaxSwimSpan : MaxSpan) * Boost(def);
+            // swimmers wider than a tile: fewer of them, so the school doesn't pile up
+            if (memberSpan > MaxSpan) count = Mathf.Max(1, Mathf.RoundToInt(count * MaxSpan / memberSpan));
             float insect = InsectMinimums(def);
             float least = (style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan) * insect;
             memberSpan = Mathf.Max(memberSpan, least * microbe);
@@ -1041,12 +1051,12 @@ namespace NaturalHistory.World
 
         // Up to SoftSpan as it is; beyond, eased onto MaxSpan (never reaching it): SoftRange more
         // cells of size take it halfway there, so a fox (0.73), a lion (0.81), a T. rex (0.9) and
-        // a blue whale (0.93) still differ
-        private static float SoftCap(float span)
+        // a blue whale (0.93) still differ; swimmers ease onto MaxSwimSpan instead
+        private static float SoftCap(float span, float max)
         {
             if (span <= SoftSpan) return span;
             float over = span - SoftSpan;
-            return SoftSpan + (MaxSpan - SoftSpan) * over / (over + SoftRange);
+            return SoftSpan + (max - SoftSpan) * over / (over + SoftRange);
         }
 
         // How much a member `span` cells across must be enlarged for its silhouette to be `least`
@@ -1205,6 +1215,13 @@ namespace NaturalHistory.World
                     block.SetVector(OozeId, new Vector4(ColonyGroup.OozeAmount, member.phase, ColonyGroup.OozeRate, 1f));
                     block.SetVector(OozeBodyId, new Vector4(cellBounds.center.x, cellBounds.center.y, cellBounds.center.z,
                                                             Mathf.Max(cellBounds.extents.x, cellBounds.extents.z)));
+                }
+                if (ArmWalkerGroups.Contains(def.group ?? ""))
+                {
+                    var b = mesh.bounds;
+                    bool rows = def.group == "Brittle star";
+                    block.SetVector(ArmsId, new Vector4(rows ? 0.32f : 0.16f, member.phase, (rows ? 0.55f : 0.28f) * R(0.9f, 1.1f), rows ? 0.07f : 0.05f));
+                    block.SetVector(ArmsBodyId, new Vector4(b.center.x, b.min.y, b.center.z, Mathf.Max(b.extents.x, b.extents.z)));
                 }
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));

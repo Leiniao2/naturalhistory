@@ -2,8 +2,8 @@
 Procedural Heliophyllum halli (Middle Devonian solitary rugose "horn coral", Hamilton Group
 of New York and Ontario) for the map (Fixed style).
 
-A large horn coral, often 5-15 cm long: a curved, cone-shaped skeleton lying on the sea floor
-with its tip in the mud, the outer wall ringed by many fine growth lines grouped into bands
+A large horn coral, often 5-15 cm long: a curved, cone-shaped skeleton lying on its side,
+the outer wall ringed by many fine growth lines grouped into bands
 (counts of these daily and monthly lines showed that a Devonian year had about 400 days).
 The wide, deep cup is lined with very many thin radial septa (sixty or more), whose sides
 carry little ridges, so the calice looks like a sunburst ("helio-"). Built with the horn
@@ -21,9 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mathutils import noise  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 import streptelasma_corniculum as sc  # noqa: E402
 
 # horns: apex (x, y), heading (deg), length, rim radius, major septa, wall rings, polyp extended
@@ -43,21 +41,16 @@ sc.TENTACLE = (0.80, 0.58, 0.40)
 sc.TENTACLE_TIP = (0.98, 0.90, 0.72)
 sc.TENTACLES = 24
 sc.MINOR_REACH = 0.30
-MUD = (0.58, 0.54, 0.46)
 
 
 def build():
     rng = random.Random(11)
     mb = nh.MeshBuilder()
-    mud = nh.uv_ellipsoid((0, 0, 0), (1.0, 0.82, 0.04), segments=24, rings=6,
-                          deform=lambda n: 1.0 + 0.10 * noise.noise(n * 1.8 + sc.WARP))
-    mb.add(mud, lambda co, n: tuple(x * (0.88 + 0.2 * noise.noise(co * 7 + sc.WARP)) for x in MUD))
     for apex, heading, length, rim_r, septa, rings, extended in HORNS:
         bm, frame = sc.horn(apex, heading, length, rim_r, septa, rings, rng)
         mb.add(bm)
         if extended:
             sc.polyp(mb, frame, rim_r, rng)
-    nc.rubble(mb, rng, 0.85, 0.95, count=4, size=(0.04, 0.07))
     obj = mb.to_object("Heliophyllum", roughness=0.75)
     nh.ground_to_zero(obj)
     return obj

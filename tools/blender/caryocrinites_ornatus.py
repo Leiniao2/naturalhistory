@@ -43,7 +43,6 @@ R = 0.26
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.45, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
     for k in range(5):
         a = k / 5 * math.tau + 0.2
         d = Vector((math.cos(a), math.sin(a), 0))

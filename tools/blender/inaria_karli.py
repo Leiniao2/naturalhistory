@@ -1,7 +1,7 @@
 """
 Procedural Inaria karli (Ediacaran possible cnidarian) for the map, Fixed style.
 
-A soft, onion-shaped sac half sunk in the sand: a broad bulb divided into a few rounded lobes
+A soft, onion-shaped sac (in life half sunk in the sand): a broad bulb divided into a few rounded lobes
 by vertical grooves, narrowing into a slim, tubular neck with an opening at the top, like a
 simple sea anemone. Two individuals; translucent pinkish cream with darker grooves.
 Pivot at the base (z = 0), faces -Y.
@@ -52,7 +52,6 @@ def sac(H, R):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.6)
     for x, y, H, R, yaw in [(-0.05, 0.05, 1.1, 0.42, 0), (0.42, -0.25, 0.65, 0.25, 25)]:
         p = sac(H, R)
         ep.place(p[0], x, y, yaw, z=-0.06 * H)

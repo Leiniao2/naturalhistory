@@ -1,16 +1,15 @@
 """
 Procedural South African abalone or perlemoen (Haliotis midae) for the map, Fixed style.
 
-A large adult (up to about 20 cm) clinging to a low rock crusted with pink coralline
-algae: a thick, heavy, broadly oval ear-shaped shell whose outside is rugose - crossed
-by prominent wavy radial ridges that break up into knobs where they meet the growth
+A large adult (up to about 20 cm), the animal only (no rock): a thick, heavy, broadly
+oval ear-shaped shell whose outside is rugose - crossed by prominent wavy radial ridges that break up into knobs where they meet the growth
 undulations, crinkling the margin - brick-red to reddish brown, mottled darker and
 patched with coralline crust, the small spire eroded pale. The spiral keel along the
 left side carries a long row of sealed holes ending in six to eight open tremata. Under
-the shell the grey-brown foot grips the rock, and a broad, cream-grey, frilly epipodium
+the shell lies the grey-brown foot, and a broad, cream-grey, frilly epipodium
 spills well out past the rim with its banded tentacles - the "skirt" that makes a living
 perlemoen look ruffled (see nh_abalone.py).
-Faces -Y, pivot at the base of the rock (z = 0).
+Faces -Y, pivot at the sole of the foot (z = 0).
 
 Usage:
   blender --background --python tools/blender/haliotis_midae.py -- [--render out.png]
@@ -42,7 +41,7 @@ def build():
         growth_amp=0.008, rough=0.008, encrust=0.3,
         shell=SHELL, shell_dark=SHELL_DARK, spire=SPIRE, foot=FOOT, epipodium=EPIPODIUM,
         tentacle=TENTACLE, tentacle_tip=TENTACLE_TIP, stripes=0.5, frills=30, tentacles=50,
-        tentacle_len=0.085, foot_height=0.10)
+        tentacle_len=0.085, foot_height=0.10, rock=False)
 
 
 if __name__ == "__main__":

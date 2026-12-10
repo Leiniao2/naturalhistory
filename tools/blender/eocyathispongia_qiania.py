@@ -1,7 +1,6 @@
 """
 Procedural Eocyathispongia qiania (tiny Ediacaran sponge-grade fossil, Doushantuo Formation,
-Guizhou) for the map: three adjacent hollow tubes rising from one shared, lumpy base on a little
-patch of phosphatic grit.
+Guizhou) for the map: three adjacent hollow tubes rising from one shared, lumpy base.
 
 The real animal is only about 1.2 mm wide and 1.1 mm tall, with roughly those proportions here.
 The largest tube stands in the middle and opens into a wide outflow funnel; the two smaller
@@ -148,7 +147,6 @@ def build():
 
     out = nh.MeshBuilder()
     out.add(bm, color)
-    nc.rubble(out, rng, 0.38, 0.6, count=7, size=(0.04, 0.08))
     obj = out.to_object("Eocyathispongia", roughness=0.8)
     nh.ground_to_zero(obj)
     return obj

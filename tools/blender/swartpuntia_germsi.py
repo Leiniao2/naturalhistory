@@ -1,7 +1,6 @@
 """
 Procedural Swartpuntia germsi (Ediacaran petalonamid frond, Nama Group, Namibia) for the map:
-a broad, leaf-like frond held up on a long, smooth stalk that rises from a small bulb holdfast on
-a patch of microbial-mat seafloor.
+a broad, leaf-like frond held up on a long, smooth stalk that rises from a small bulb holdfast.
 
 The frond is made of three petaloid vanes joined along the stalk, which runs on through the
 frond as a raised midrib: two broad, round-tipped lateral vanes form the "leaf" seen from the
@@ -46,8 +45,6 @@ SEAM = (0.46, 0.36, 0.32)
 MIDRIB = (0.58, 0.47, 0.40)
 STALK = (0.56, 0.47, 0.40)
 HOLD = (0.48, 0.40, 0.33)
-MAT = (0.42, 0.40, 0.28)      # olive microbial mat
-SAND = (0.66, 0.60, 0.46)
 
 
 def vane_width(v, width):
@@ -111,24 +108,8 @@ def vane(width, tubes, cols, thick, z0, cup):
     return bm, vcol
 
 
-def seafloor(mb):
-    """Low, lumpy microbial-mat patch the stalk is rooted in."""
-    bm = nh.uv_ellipsoid((0.0, 0.0, -0.03), (0.48, 0.44, 0.05), 24, 8,
-                         deform=lambda n: 1.0 + 0.08 * noise.noise(n * 4.0 + Vector((3.0, 8.0, 1.0))))
-
-    def col(co, n):
-        m = noise.noise(co * 6.0) * 0.5 + 0.5
-        wrinkle = abs(noise.noise(co * 22.0))
-        c = nh.lerp(MAT, SAND, 0.3 + 0.4 * m)
-        c = nh.lerp(c, (0.30, 0.30, 0.20), nh.smoothstep(0.08, 0.0, wrinkle) * 0.5)  # "elephant skin"
-        return nh.lerp(c, SAND, nh.smoothstep(0.45, 0.72, math.hypot(co.x, co.y) / 0.48))
-
-    mb.add(bm, col)
-
-
 def build():
     mb = nh.MeshBuilder()
-    seafloor(mb)
     thick = 0.035
     for yaw, mirror, width, tubes, cols, cup in VANES:
         bm, vcol = vane(width, tubes, cols, thick, STALK_H, cup)
@@ -142,11 +123,11 @@ def build():
     pts = [(0, 0, -0.01), (0, 0, STALK_H * 0.35), (0, 0, STALK_H * 0.75), (0, 0, STALK_H),
            (0, 0, STALK_H + LEAF_L * 0.35), (0, 0, STALK_H + LEAF_L * 0.7), (0, 0, top)]
     mb.add(nh.tube(pts, [0.045, 0.036, 0.033, 0.034, 0.03, 0.022, 0.0], sides=10), STALK)
-    # small bulb holdfast, half buried in the mat
+    # small bulb holdfast
     mb.add(nh.uv_ellipsoid((0, 0, 0.0), (0.085, 0.085, 0.05), 14, 8,
                            deform=lambda n: 1.0 + 0.08 * noise.noise(n * 3.0)), HOLD)
     obj = mb.to_object("Swartpuntia", roughness=0.7)
-    for v in obj.data.vertices:  # flatten the buried underside of the mat
+    for v in obj.data.vertices:  # flatten the buried underside of the base
         v.co.z = max(v.co.z, -0.012)
     nh.ground_to_zero(obj)
     return obj

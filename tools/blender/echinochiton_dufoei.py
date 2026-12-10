@@ -39,7 +39,6 @@ LEN, WID = 0.62, 0.30   # half-length / half-width of the girdle
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, 0.95)
     z0 = 0.03
     # foot and girdle: a low oval slab with a soft, beaded edge
     mb.add(nh.uv_ellipsoid((0, 0, z0 + 0.03), (WID * 0.85, LEN * 0.92, 0.04), 24, 10), FOOT)

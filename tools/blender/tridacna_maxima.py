@@ -2,15 +2,15 @@
 Procedural small giant clam or elongate giant clam (Tridacna maxima) for the map,
 Fixed style.
 
-An adult about 20-30 cm long wedged into a reef crevice, its lower half sunk in a lump
-of coral rock crusted with pink coralline algae: the shell is elongate and
+An adult about 20-30 cm long, which lives wedged into a reef crevice; only the clam is
+modelled (no rock): the shell is elongate and
 asymmetric - the umbones sit well toward one end and the other end is drawn out - with
 many close-set ribs, each crest set with rows of short upturned fluted scales near the
 margin, whitish with a creamy-yellow tinge. The mantle is the showpiece: a brilliant
 blue and green, patterned with wavy darker streaks and pale dots, its broad wavy margin
 spreading out over the edge of the shell and fringed with a row of small eye spots,
 with a raised exhalant siphon and the slit-like inhalant aperture (see nh_tridacna.py).
-Pivot at the base of the rock (z = 0).
+Pivot at the base of the shell (z = 0).
 
 Usage:
   blender --background --python tools/blender/tridacna_maxima.py -- [--render out.png]
@@ -46,7 +46,7 @@ def build():
         mantle=MANTLE, mantle2=MANTLE2, pattern="streaks", pattern_col=STREAKS, pattern_scale=3.0,
         pattern_amt=0.7, edge_col=EDGE, edge_width=0.18, eye_col=EYES, eyes=48,
         over=0.13, droop=0.07, bulge=0.10, ruffle=0.03, mantle_frac=0.70, n_w=18, mantle_smooth=0.85,
-        seat="rock", embed=0.32)
+        seat=None)   # no rock: only the clam
 
 
 if __name__ == "__main__":

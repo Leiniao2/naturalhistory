@@ -5,8 +5,8 @@ for map colonies (Fixed style).
 A large, strange hexactinellid sponge up to about 30 cm across, shaped like an upturned
 glove or a crown: a broad, flat-topped central body with a wide opening (osculum) on top,
 and around its lower edge eight or so big, hollow, finger-like lobes that spread out and
-curve down to rest on the sea floor, holding the body up off the mud. Its thin wall was a
-lattice of fused glassy spicules. Fused body painted with a square spicule lattice. Pale
+curve down to rest on the sea floor, holding the body up off the mud (no mud modelled).
+Its thin wall was a lattice of fused glassy spicules. Fused body painted with a square spicule lattice. Pale
 straw-grey. Pivot on the sea floor (z = 0), facing -Y.
 
 Usage:
@@ -63,7 +63,6 @@ def build():
         mb.add(nh.tube(pts, [0.15, 0.14, 0.12, 0.10, 0.08], sides=12), WALL)
     fused = mb.fuse(voxel=0.02, smooth=6, max_tris=9000)
     out = nh.MeshBuilder()
-    kit.mud(out, 1.0)
     out.add(fused, lattice)
     # osculum: a dark, recessed opening with a pale rim on the flat top
     top = zc + 0.20

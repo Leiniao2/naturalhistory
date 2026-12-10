@@ -7,7 +7,7 @@ very thick and heavy, the deep lower valve built up of coarse stacked layers who
 stand out all round as rough steps; the flatter upper valve rough too. Chalky grey-white and
 buff with dull purple-brown and grey streaks, the old layer edges darker, a greenish film of
 algae on the oldest parts. They grow cemented to one another into a small bank: big shells lying
-across each other on the mud, younger ones fixed on top and rising steeply, a few dead valves
+across each other (no mud modelled, only the oysters), younger ones fixed on top and rising steeply, a few dead valves
 among them. Pivot on the sea floor, facing -Y.
 
 Usage:
@@ -33,7 +33,6 @@ STREAK = (0.40, 0.30, 0.30)
 EDGE = (0.32, 0.29, 0.25)
 ALGAE = (0.42, 0.46, 0.32)
 INSIDE = (0.88, 0.86, 0.82)
-MUD = ((0.38, 0.35, 0.29), (0.50, 0.46, 0.38))
 
 UMBO = (0.0, 0.62)
 
@@ -119,7 +118,6 @@ def dead_valve(mb, m, seed):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.mud(mb, 1.0, MUD, seed=6)
     # (x, y, z, yaw, pitch, roll, scale, seed): big old shells lying across each other, younger
     # ones cemented on top and rising steeply (hinge down, growing edge up)
     spots = [(-0.05, -0.20, 0.15, 70, 0, 4, 0.95, 1), (0.10, 0.18, 0.17, 105, -4, -6, 0.9, 2),

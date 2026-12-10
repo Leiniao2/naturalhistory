@@ -5,8 +5,8 @@ Wenlock-Ludlow of Europe and North Africa) for map colonies (Fixed).
 A small, strongly inflated, rounded clam with prominent, inrolled beaks near the front
 of the hinge, sculptured with strong radial ribs crossed by concentric growth furrows,
 which cut the ribs into rows of beads - the "interrupted" ribs of its name. Common in
-dark Silurian muds, where it may have lived attached by byssal threads. Three shells on
-a patch of dark mud, beaks up. Fixed style: pivot on the sea floor, facing -Y.
+dark Silurian muds, where it may have lived attached by byssal threads. Three shells,
+beaks up. Fixed style: pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/cardiola_interrupta.py -- [--render out.png]
@@ -68,7 +68,6 @@ def shell(matrix):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.95, ((0.22, 0.21, 0.19), (0.34, 0.32, 0.28)))
     for x, y, yaw, k in ((0.0, -0.15, 0, 1.0), (-0.48, 0.30, 70, 0.8), (0.46, 0.32, -50, 0.75)):
         m = Matrix.Translation(Vector((x, y, H * 0.75 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \
             @ Matrix.Scale(k, 4)

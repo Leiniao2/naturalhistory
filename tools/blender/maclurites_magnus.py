@@ -6,7 +6,7 @@ A big, heavy, low-spired snail several centimetres to over 8 cm across: its thic
 almost flat, with a flat upper face and a broad, rounded body whorl, finely marked by growth
 lines. Its trademark is the operculum, a very thick, horn-shaped calcareous lid on the back of the
 foot that sealed the large aperture like a trapdoor; when closed it may have also anchored the
-snail to the sea floor. Two snails rest on a patch of mud, one creeping with its foot and lid out,
+snail to the sea floor. Two snails, one creeping with its foot and lid out,
 one shut tight. Grey-buff shell, dark brown lid (colours conjectural). Built with nh_ord_shells.
 
 Usage:
@@ -63,7 +63,6 @@ def operculum(mb, m, open_):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 1.05, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
     for x, y, yaw, k, open_ in SNAILS:
         m = Matrix.Translation(Vector((x, y, 0.2 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \
             @ Matrix.Scale(k, 4)

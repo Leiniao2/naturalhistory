@@ -2,7 +2,7 @@
 Procedural Hiemalora stellaris (Ediacaran disc) for the map, Fixed style.
 
 A small domed disc ringed by a starburst of long, thin, tentacle-like rays lying out over the
-mat, like a little sea anemone or the holdfast of a frond. Three individuals; pale amber body,
+sea floor, like a little sea anemone or the holdfast of a frond. Three individuals; pale amber body,
 rosy rays. Pivot at the base (z = 0), faces -Y.
 
 Output: Assets/Resources/Models/Species/Hiemalora.fbx
@@ -52,7 +52,6 @@ def one(mb, x, y, R, rng):
 def build():
     rng = random.Random(6)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.85)
     one(mb, -0.05, 0.05, 0.2, rng)
     one(mb, 0.48, -0.25, 0.12, rng)
     one(mb, -0.42, -0.4, 0.1, rng)

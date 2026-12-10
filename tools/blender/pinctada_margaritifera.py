@@ -2,10 +2,11 @@
 Procedural Pinctada margaritifera (black-lip pearl oyster, Indo-Pacific reefs and lagoons; the
 oyster of the black pearls of Tahiti) for map colonies (Fixed).
 
-Three large, flat, roundish shells 15-25 cm across with a long straight hinge, hanging by their
-byssus from a lump of reef rock: dark grey-green outside, covered in concentric rows of pale,
+Three large, flat, roundish shells 15-25 cm across with a long straight hinge, shown resting
+on the sea floor with their byssus threads trailing (only the animals: in life they hang from
+reef rock, which is not modelled): dark grey-green outside, covered in concentric rows of pale,
 flaky, overlapping scales (lamellae) that radiate from the beak in pale streaks and stick out
-past the margin as a fringe of thin flat spines. The one on top gapes, showing the inside:
+past the margin as a fringe of thin flat spines. The one lying flat gapes, showing the inside:
 shimmering silvery mother-of-pearl ringed by a broad black lip, and the dark fringed mantle.
 Pivot on the sea floor, facing -Y.
 
@@ -112,23 +113,24 @@ def oyster(mb, m, gape, rnd):
 def build():
     mb = nh.MeshBuilder()
     rnd = sh.seeded(7)
-    sh.mud(mb, 1.0, ((0.72, 0.68, 0.58), (0.84, 0.80, 0.70)))
-    sh.rock(mb, (0.0, 0.15, 0.0), (0.62, 0.48, 0.36), (0.62, 0.56, 0.50), (0.40, 0.36, 0.34), seed=3)
-    sh.rock(mb, (0.55, -0.30, 0.0), (0.26, 0.22, 0.14), (0.66, 0.58, 0.52), (0.44, 0.40, 0.36), seed=8)
-    # one lying gaping on top of the rock, two hanging off its front and side on edge
-    m = (Matrix.Translation((0.02, 0.12, 0.38)) @ Matrix.Rotation(math.radians(-15), 4, "Z") @
-         Matrix.Rotation(math.radians(8), 4, "X") @ Matrix.Scale(0.8, 4))
-    oyster(mb, m, math.radians(26), rnd)
-    m = (Matrix.Translation((-0.30, -0.36, 0.38)) @ Matrix.Rotation(math.radians(20), 4, "Z") @
-         Matrix.Rotation(math.radians(-75), 4, "X") @ Matrix.Rotation(math.radians(180), 4, "Z") @
-         Matrix.Scale(0.75, 4))
-    oyster(mb, m, 0.0, rnd)
-    m = (Matrix.Translation((0.48, 0.12, 0.36)) @ Matrix.Rotation(math.radians(-80), 4, "Z") @
-         Matrix.Rotation(math.radians(-65), 4, "X") @ Matrix.Rotation(math.radians(180), 4, "Z") @
-         Matrix.Scale(0.68, 4))
-    oyster(mb, m, 0.0, rnd)
+    # one lying gaping, two leaning on edge beside it; each oyster is dropped so its lowest
+    # point rests on the sea floor (z = 0)
+    poses = [((Matrix.Translation((0.02, 0.12, 0.38)) @ Matrix.Rotation(math.radians(-15), 4, "Z") @
+               Matrix.Rotation(math.radians(8), 4, "X") @ Matrix.Scale(0.8, 4)), math.radians(26)),
+             ((Matrix.Translation((-0.30, -0.36, 0.38)) @ Matrix.Rotation(math.radians(20), 4, "Z") @
+               Matrix.Rotation(math.radians(-75), 4, "X") @ Matrix.Rotation(math.radians(180), 4, "Z") @
+               Matrix.Scale(0.75, 4)), 0.0),
+             ((Matrix.Translation((0.48, 0.12, 0.36)) @ Matrix.Rotation(math.radians(-80), 4, "Z") @
+               Matrix.Rotation(math.radians(-65), 4, "X") @ Matrix.Rotation(math.radians(180), 4, "Z") @
+               Matrix.Scale(0.68, 4)), 0.0)]
+    for m, gape in poses:
+        part = nh.MeshBuilder()
+        oyster(part, m, gape, rnd)
+        zmin = min(v.co.z for v in part.bm.verts)
+        for v in part.bm.verts:
+            v.co.z -= zmin
+        mb.add(part.bm)
     return sh.finish_fixed(mb, NAME, roughness=0.35)
-
 
 if __name__ == "__main__":
     nh.run(build, NAME, **sh.VIEWS)

@@ -7,8 +7,8 @@ thin, flattened, oval-to-subtriangular shell of two near-equal organophosphatic 
 dark brown, banded with fine concentric growth lines around the pointed posterior beak and
 paler at the thin margin - with a fringe of long setae radiating from the front and side
 margins, and a long, slender, faintly annulated fleshy pedicle (longer than the shell)
-leaving the beak. Three individuals stand up on their pedicles, anchored by small holdfasts
-in a patch of grey-olive Chengjiang mud, leaning apart so their valves and setae read from
+leaving the beak. Three individuals stand up on their pedicles, anchored by small holdfasts,
+leaning apart so their valves and setae read from
 above. Shared lingulid code lives in nh_brachiopod.py.
 
 Usage:
@@ -16,7 +16,7 @@ Usage:
 
 Output: Assets/Resources/Models/Species/LingulellaChengjiangensis.fbx
 
-Faces -Y; pivot at the base of the mud patch (z = 0).
+Faces -Y; pivot at the base of the pedicles (z = 0).
 """
 
 import math
@@ -32,7 +32,6 @@ import nh_model as nh  # noqa: E402
 import nh_brachiopod as br  # noqa: E402
 
 NAME = "LingulellaChengjiangensis"
-MUD = ((0.30, 0.30, 0.24), (0.46, 0.44, 0.35))
 SPEC = br.LingulidSpec(
     length=0.30, width=0.22, thick=0.022, widest=0.58, post_exp=1.1, ant_exp=2.1, fullness=1.7,
     growth_lines=7, n_len=26, n_around=24,
@@ -53,7 +52,8 @@ INDIVIDUALS = (
 def build():
     rng = random.Random(5)
     mb = nh.MeshBuilder()
-    height = br.seabed(mb, 0.44, MUD, seed=3, base=0.03, relief=0.012)
+    def height(x, y):          # flat sea floor at z = 0 (no sediment patch modelled)
+        return 0.0
     for i, ((x, y), bh, laz, lean, faz, k) in enumerate(INDIVIDUALS):
         spec = replace(SPEC, length=SPEC.length * k, width=SPEC.width * k,
                        pedicle_r=SPEC.pedicle_r * (0.8 + 0.2 * k))

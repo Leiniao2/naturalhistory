@@ -1,7 +1,7 @@
 """
 Procedural Vauxia gracilenta (middle Cambrian aspiculate demosponge, Burgess Shale, British
 Columbia) for the map: a slender, well-branched bush of tall, nearly cylindrical tubes rising
-from a small knobby holdfast on a little patch of dark mud.
+from a small knobby holdfast.
 
 Specimens range from unbranched to highly branched and reach about 8 cm tall; this is a
 mature, highly branched one. Each branch is deeply conical, almost cylindrical, with a simple
@@ -57,7 +57,7 @@ HOLDFAST = [((0.0, 0.0, 0.02), (0.13, 0.12, 0.06)), ((-0.07, -0.06, 0.015), (0.1
 
 def build():
     return nv.build("VauxiaGracilenta", BRANCHES, HOLDFAST, PALETTE, wall=0.028, voxel=0.0105,
-                    max_tris=MAX_TRIS, net_freq=40.0, seed=SEED)
+                    max_tris=MAX_TRIS, net_freq=40.0, seed=SEED, mud=None)
 
 
 if __name__ == "__main__":

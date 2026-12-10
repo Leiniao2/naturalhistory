@@ -6,7 +6,7 @@ Limestone of Japan: the thick central part of the shell, with its beaks, is draw
 both sides into enormous, thin, flat 'wings', so the whole shell looks like a boomerang
 lying on the sea floor, wings spread to stop it sinking into the soft lime mud. The
 valves gape slightly along the edge to show the mantle. Cream-grey shell with concentric
-growth bands, a darker commissure line and an olive-brown mantle edge. Mud patch base.
+growth bands, a darker commissure line and an olive-brown mantle edge. Only the animals are modelled (no mud).
 Faces -Y, pivot on the sea floor (Fixed style).
 
 Usage:
@@ -29,7 +29,6 @@ BAND = (0.58, 0.48, 0.36)
 UMBO = (0.74, 0.66, 0.52)
 LIP = (0.30, 0.26, 0.20)
 MANTLE = (0.46, 0.42, 0.22)
-MUD = ((0.46, 0.44, 0.38), (0.56, 0.53, 0.46))
 
 SPAN, DEPTH, THICK = 0.80, 0.27, 0.16
 SWEEP = 0.28
@@ -74,7 +73,6 @@ def build_shell(scale, at, yaw):
 
 def build():
     mb = nh.MeshBuilder()
-    oe.mud_patch(mb, 0.95, MUD, seed=6)
     for bm, col in build_shell(1.0, (0.0, 0.18, 0.0), math.radians(0)):
         mb.add(bm, col)
     for bm, col in build_shell(0.55, (0.20, -0.42, 0.0), math.radians(160)):

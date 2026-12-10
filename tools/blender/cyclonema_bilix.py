@@ -4,7 +4,7 @@ of Ohio, Indiana and Kentucky; shell about 2 cm high) for the map (Fixed style).
 
 A small turbiniform (top-shaped) gastropod: a few rounded whorls expanding quickly into
 a large body whorl and a round aperture, the whole shell covered in fine raised spiral
-cords crossed by growth lines. Three snails creep on a patch of mud, foot and
+cords crossed by growth lines. Three snails creep with foot and
 tentacles out. Buff shell with darker cords (colour conjectural). Built with
 nh_ord_shells.py.
 
@@ -29,7 +29,6 @@ SNAILS = ((0.0, -0.05, 200, 1.0), (-0.55, 0.40, 120, 0.8), (0.55, 0.35, 300, 0.7
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 1.0, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
     for x, y, yaw, k in SNAILS:
         m = Matrix.Translation(Vector((x, y, 0.62 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \
             @ Matrix.Scale(k, 4)

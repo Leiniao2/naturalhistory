@@ -7,7 +7,7 @@ of its five food-groove zones (ambulacra) has two columns of plates, but the zon
 them are just one column of plates wide. The plates carry short, stubby spines; the mouth
 is underneath and the anus on top. It crept over the sea floor grazing on algae and
 detritus. Built as a slightly flattened globe painted with its plate columns, spiny all
-over, on a patch of mud. Dull plum-red with paler ambulacra. Pivot on the sea floor
+over. Dull plum-red with paler ambulacra. Pivot on the sea floor
 (z = 0), facing -Y.
 
 Usage:
@@ -71,7 +71,6 @@ def col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, 0.75)
     mb.add(nh.ellipsoid(tuple(C), (RAD, RAD, RAD * 0.86), subdivisions=5), col)
     # spines: one per plate centre
     for zone in range(10):

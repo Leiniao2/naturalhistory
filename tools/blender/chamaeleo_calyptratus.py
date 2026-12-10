@@ -1,18 +1,18 @@
 """
-Procedural veiled chameleon (Chamaeleo calyptratus) gripping a branch, for map colonies.
+Procedural veiled chameleon (Chamaeleo calyptratus) for map colonies.
 
-An adult male walking along a short horizontal branch that sits on a forked post
-stuck in the ground. One seamless fused body: the laterally flattened, deep torso
-with an arched back, the head with its tall helmet-like casque, the cone-shaped
-turret eyes, the thin legs and the prehensile tail rolled into a tight coil below
-the end of the branch. Repainted procedurally: bright green with broad yellow-orange
+An adult male in a walking pose, its pincer-like feet still curled as if gripping a
+branch (only the animal is modelled: no branch or perch). One seamless fused body: the
+laterally flattened, deep torso with an arched back, the head with its tall helmet-like casque, the cone-shaped
+turret eyes, the thin legs and the prehensile tail rolled into a tight coil behind,
+resting on the ground. Repainted procedurally: bright green with broad yellow-orange
 bands and turquoise mottling on the flanks, a pale lateral stripe, yellow stripes up
 the casque and a banded tail.
 Crisp details on top: the dorsal crest of small cones from the neck to the tail
 base, the white gular and ventral crest, the tiny pupils at the tips of the eye
 turrets, and the zygodactyl feet, each split into two opposed toe bundles that
-clasp the branch from both sides.
-Faces -Y, pivot on the ground (foot of the post).
+clasp from both sides.
+Faces -Y, pivot on the ground (toe tips and tail coil at z = 0).
 
 Usage:
   blender --background --python tools/blender/chamaeleo_calyptratus.py -- [--render out.png]
@@ -41,27 +41,26 @@ WHITE = (0.92, 0.92, 0.82)
 PUPIL = (0.03, 0.03, 0.02)
 TOE = (0.40, 0.62, 0.24)
 CLAW = (0.70, 0.66, 0.50)
-BARK = (0.36, 0.25, 0.15)
-BARK_DARK = (0.22, 0.15, 0.09)
-LEAF = (0.30, 0.52, 0.18)
 
-BR_Z = 0.30          # branch axis height
-BR_R = 0.022         # branch radius
-BR_Y0, BR_Y1 = -0.42, 0.15
-TOP = BR_Z + BR_R    # top of the branch
+# The pose is built round an imaginary branch (no branch is modelled): the feet keep their
+# clasping grip, and ground_to_zero sets the toe tips and the tail coil on the ground.
+BR_Z = 0.30          # (imaginary) branch axis height
+BR_R = 0.022         # (imaginary) branch radius
+TOP = BR_Z + BR_R    # top of the (imaginary) branch
 
 BODY_C = Vector((0.0, 0.0, BR_Z + 0.16))
 HEAD_C = Vector((0.0, -0.205, BR_Z + 0.205))
 EYE_C = [Vector((sx * 0.033, -0.222, BR_Z + 0.218)) for sx in (1, -1)]
 
-# tail: from the hips back past the end of the branch, then rolled into a coil
-COIL_C = Vector((0.0, 0.25, BR_Z - 0.03))
+# tail: from the hips back and down, then rolled into a coil whose bottom rests on the ground
+# level with the toe tips
+COIL_C = Vector((0.0, 0.25, BR_Z + 0.05))
 COIL_R0 = 0.085
 
 
 def tail_points():
-    pts = [Vector((0, 0.12, BR_Z + 0.145)), Vector((0, 0.18, BR_Z + 0.115)),
-           Vector((0, 0.225, BR_Z + 0.075))]
+    pts = [Vector((0, 0.12, BR_Z + 0.145)), Vector((0, 0.17, BR_Z + 0.14)),
+           Vector((0, 0.205, BR_Z + 0.135))]
     n = 44
     turns = 2.15 * math.pi
     for k in range(n + 1):
@@ -264,37 +263,6 @@ def details(surf):
     return out
 
 
-# ---------------------------------------------------------------- perch
-
-def perch():
-    out = []
-    bark = lambda co, n: nh.lerp(BARK, BARK_DARK, 0.5 + 0.5 * noise.noise(
-        Vector((co.x * 30, co.y * 12, co.z * 30))))
-    branch = [Vector((0.006 * math.sin(t * 7.0), BR_Y0 + (BR_Y1 - BR_Y0) * t, BR_Z + 0.008 * math.sin(t * 4.0)))
-              for t in (k / 10 for k in range(11))]
-    # keep the section under the feet exactly on the axis
-    for p in branch:
-        if -0.2 < p.y < 0.16:
-            p.x, p.z = 0.0, BR_Z
-    rad = [BR_R * (1.05 - 0.15 * k / 10) for k in range(11)]
-    rad[0] = BR_R * 0.6
-    out.append((nh.tube(branch, rad, sides=9), bark))
-    # post stuck in the ground, joining the branch from below
-    post = [(0.02, -0.05, 0.0), (0.012, -0.07, 0.12), (0.0, -0.085, 0.22), (0.0, -0.09, BR_Z)]
-    out.append((nh.tube(post, [0.03, 0.026, 0.024, 0.022], sides=8), bark))
-    # small side twig with a couple of leaves near the front
-    tw = [(0.0, -0.34, BR_Z), (0.05, -0.39, BR_Z + 0.05), (0.09, -0.42, BR_Z + 0.11)]
-    out.append((nh.tube(tw, [0.010, 0.007, 0.0], sides=5), BARK))
-    for base, tip, side in (((0.05, -0.39, BR_Z + 0.05), (0.12, -0.36, BR_Z + 0.09), 1),
-                            ((0.09, -0.42, BR_Z + 0.11), (0.10, -0.50, BR_Z + 0.16), -1)):
-        b, t = Vector(base), Vector(tip)
-        d = t - b
-        w = d.cross(Vector((0, 0, 1))).normalized() * d.length * 0.28
-        leaf = nh.flat_panel([tuple(b), tuple(b + d * 0.4 + w), tuple(t), tuple(b + d * 0.4 - w)], 0.004)
-        out.append((leaf, LEAF))
-    return out
-
-
 def build():
     body = nh.MeshBuilder()
     for p in body_parts():
@@ -306,8 +274,6 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused, color=paint)
     for bm, col in extra:
-        mb.add(bm, col)
-    for bm, col in perch():
         mb.add(bm, col)
     obj = mb.to_object("VeiledChameleon", roughness=0.45)
     nh.ground_to_zero(obj)

@@ -1,7 +1,7 @@
 """
 Procedural Favosites gothlandicus Lamarck, 1816 (Silurian "honeycomb coral", type species of
 Favosites, originally from Gotland, Sweden) for the map: a massive, low-domed colony whose whole
-upper surface is a honeycomb of polygonal corallite openings, on a little patch of reef rubble.
+upper surface is a honeycomb of polygonal corallite openings.
 
 Favosites is a cerioid tabulate coral: its corallites are long, thin-walled prismatic tubes
 (about 2-3 mm across in F. gothlandicus) packed together like the cells of a honeycomb, sharing
@@ -37,7 +37,6 @@ from mathutils import Vector, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 
 SEED = 21
 SEGMENTS = 30         # around the colony body
@@ -219,7 +218,6 @@ def build():
     mb.add(body, body_col)
     n = corallites(mb, tree, rng)
     print(f"Favosites: {n} corallites")
-    nc.rubble(mb, rng, 0.62, 0.85, count=4, size=(0.05, 0.09))
     obj = mb.to_object("Favosites", roughness=0.85)
     nh.ground_to_zero(obj)
     return obj

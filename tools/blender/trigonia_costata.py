@@ -5,7 +5,9 @@ Thick, three-cornered shells 5-7 cm long: a high beak curled back at the front, 
 and lower margin, and a straight back edge running to a squared-off hind end. The flank carries
 strong, rounded concentric ribs (costae) that stop at a sharp keel; behind the keel lies a flat
 area with fine radial ribs. Trigoniids dug shallowly in clean sand with a strong foot, as their
-living relative Neotrigonia does: three shells half sunk in sand. Pivot on the sea floor, facing -Y.
+living relative Neotrigonia does: three shells set as if half sunk in sand
+(cut flat at the sea-floor level; no sand modelled, only the animals). Pivot on the sea floor,
+facing -Y.
 
 Usage:
   blender --background --python tools/blender/trigonia_costata.py -- [--render out.png]
@@ -69,7 +71,6 @@ def col(p, n):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.sand(mb, 0.95)
     for x, y, yaw, sink, k in ((0.0, -0.12, -35, 0.10, 1.0), (-0.45, 0.32, 40, 0.14, 0.75), (0.46, 0.34, -140, 0.12, 0.8)):
         m = (Matrix.Translation((x, y, 0.36 * k - sink)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(-8), 4, "Y") @ Matrix.Scale(k * 0.85, 4))

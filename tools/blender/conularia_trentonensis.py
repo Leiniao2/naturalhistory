@@ -7,8 +7,8 @@ pyramid of thin, flexible, phosphatic skeleton, several centimetres long. Each f
 fine, closely spaced transverse ribs that bend in a shallow chevron at a groove down the middle
 of the face, and the corners are sunk in deep grooves. The narrow end was fixed to a shell or the
 sea floor; at the wide end four triangular flaps could fold shut over the opening, and when open
-a crown of stinging tentacles reached out to catch prey. Three on a mud patch, one attached to a
-brachiopod shell, two with tentacles out (soft parts speculative). Golden-brown skeleton.
+a crown of stinging tentacles reached out to catch prey. Three, apex down on the sea floor (no
+mud or host shell modelled, only the animals), two with tentacles out (soft parts speculative). Golden-brown skeleton.
 
 Usage:
   blender --background --python tools/blender/conularia_trentonensis.py -- [--render out.png]
@@ -34,8 +34,6 @@ GROOVE = (0.30, 0.20, 0.10)
 INSIDE = (0.22, 0.12, 0.08)
 TENT = (0.92, 0.70, 0.62)
 TENT_TIP = (1.0, 0.92, 0.86)
-BRACH = (0.70, 0.66, 0.56)
-BRACH_RIB = (0.52, 0.48, 0.40)
 
 RINGS = 44
 PER_SIDE = 6          # vertices along each face
@@ -132,18 +130,11 @@ def tentacles(mb, m, height, r1, rng):
         mb.add(bm, lambda co, n, b0=b0, L=L: nh.lerp(TENT, TENT_TIP, nh.smoothstep(0.0, L * m.to_scale().x, (co - b0).length)))
 
 
-def brachiopod(mb, at, r):
-    bm = nh.ellipsoid(at, (r, r * 0.85, r * 0.35), subdivisions=3)
-    mb.add(bm, lambda co, n: nh.lerp(BRACH, BRACH_RIB, 0.5 + 0.5 * math.cos(math.atan2(co.y - at[1], co.x - at[0]) * 18)))
-
-
 def build():
     rng = random.Random(11)
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.9, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
-    brachiopod(mb, (-0.12, -0.05, 0.04), 0.16)
     # (x, y, z, tilt deg, yaw deg, height, open)
-    for x, y, z, tilt, yaw, h, open_ in ((-0.12, -0.05, 0.08, 14, 30, 1.25, True),
+    for x, y, z, tilt, yaw, h, open_ in ((-0.12, -0.05, 0.0, 14, 30, 1.25, True),
                                          (0.42, 0.30, 0.0, 28, 200, 0.95, True),
                                          (-0.45, 0.38, 0.07, 80, 120, 0.8, False)):
         m = Matrix.Translation(Vector((x, y, z))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \

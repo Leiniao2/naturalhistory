@@ -1,11 +1,11 @@
 """
 Procedural Namacalathus hermanastes (terminal-Ediacaran calcified goblet, Nama Group) for the
-map: a small cluster of goblets of different heights on a patch of microbial-mat seafloor.
+map: a small cluster of goblets of different heights.
 Each is a hollow, slightly squat, roughly spherical calcite cup with a large round opening on
 top (its rim curling a little inward) and a ring of round lateral windows around its sides -
 usually six, here one cup has five and one seven - set on a thin, gently curving stalk that
-flares into a small foot on the mat. The cup wall is a real two-sided shell, so the windows and
-the top opening look through into the shadowed interior. Pale cream calcite on a dark mat.
+flares into a small foot. The cup wall is a real two-sided shell, so the windows and
+the top opening look through into the shadowed interior. Pale cream calcite.
 Fixed style: pivot at the base (z = 0), stalks nearly upright so the map can sway them.
 
 Usage:
@@ -126,7 +126,7 @@ def cup(radius, windows, rng):
 
 
 def stalk(height, cup_bottom, rng):
-    """Thin, slightly curved stalk from a small foot on the mat up into the cup base."""
+    """Thin, slightly curved stalk from a small foot up into the cup base."""
     bend = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)) * height * 0.04
     pts, rad = [], []
     for k in range(6):
@@ -140,7 +140,6 @@ def stalk(height, cup_bottom, rng):
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    cl.seafloor(mb, 0.58)
     for x, y, h, r, windows, lean, yaw in GOBLETS:
         m = (Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
              @ Matrix.Rotation(math.radians(lean), 4, "X"))
@@ -150,7 +149,7 @@ def build():
         nf.add_colored(mb, bm, vcol)
         mb.add(nh.transform(stalk(h, cz - r * 0.8, rng), m), STALK)
     obj = mb.to_object("Namacalathus", roughness=0.7)
-    for v in obj.data.vertices:  # flatten the buried underside of the mat
+    for v in obj.data.vertices:  # flatten the buried feet
         v.co.z = max(v.co.z, -0.012)
     nh.ground_to_zero(obj)
     return obj

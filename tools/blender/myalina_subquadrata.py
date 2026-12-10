@@ -7,8 +7,7 @@ front tip, the straight hinge line runs back to a blunt corner and the hind end 
 squarish (subquadrate), so the outline is a fat wedge rather than Mytilus' slender teardrop. The
 heavy valves are swollen along a ridge from the beak and slightly twisted along their length.
 Olive-brown skin (periostracum) banded by darker growth lines, worn to grey at the beaks. They
-stand beak-down in the mud, leaning on one another, tied together and to the bottom by golden
-byssus threads. Pivot on the sea floor, facing -Y.
+stand beak-down, leaning on one another, tied together by golden byssus threads. Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/myalina_subquadrata.py -- [--render out.png]
@@ -33,7 +32,6 @@ GREY = (0.62, 0.60, 0.54)
 SEAM = (0.08, 0.06, 0.04)
 MANTLE = (0.70, 0.52, 0.30)
 BYSSUS = (0.72, 0.58, 0.28)
-MUD = ((0.44, 0.41, 0.35), (0.54, 0.51, 0.44))
 
 UMBO = (-0.56, 0.15)
 # beak at the front tip, straight hinge back to a blunt corner, broad squarish hind end
@@ -73,7 +71,6 @@ def myalina(mb, m, rnd, gape=0.0):
 def build():
     mb = nh.MeshBuilder()
     rnd = sh.seeded(8)
-    sh.mud(mb, 1.0, MUD, seed=4)
     # (x, y, z, yaw, tilt, roll, scale, gape): an untidy bed, some lying on a valve, some propped
     # up on their neighbours, beaks mostly toward the middle where the byssus ties them together
     spots = [(0.36, 0.06, 0.07, 120, 12, 82, 0.85, 0), (-0.32, 0.26, 0.07, -150, 10, -85, 0.85, 0),

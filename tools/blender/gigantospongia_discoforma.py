@@ -4,7 +4,7 @@ Procedural Gigantospongia discoforma (Middle Permian giant sponge) for map colon
 One of the largest sponges known from the Permian reefs of west Texas: a huge, thin,
 plate-like disc held up off the reef on a short, thick stalk, its upper surface pocked
 with many small exhalant openings (oscules) set in low radiating ridges, its rim gently
-wavy. Pale ochre-cream with darker pores. Rubble and mud base.
+wavy. Pale ochre-cream with darker pores.
 Faces -Y, pivot on the sea floor (Fixed style).
 
 Usage:
@@ -14,7 +14,6 @@ Output: Assets/Resources/Models/Species/Gigantospongia.fbx
 """
 
 import math
-import random
 import sys
 from pathlib import Path
 
@@ -22,14 +21,12 @@ import bmesh
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 import nh_ord_echino as oe  # noqa: E402
 
 TOP = (0.86, 0.74, 0.50)
 RIDGE = (0.94, 0.86, 0.64)
 PORE = (0.32, 0.22, 0.12)
 UNDER = (0.66, 0.54, 0.36)
-MUD = ((0.60, 0.56, 0.48), (0.70, 0.66, 0.56))
 R = 0.85
 H = 0.32          # height of the disc above the floor
 TH = 0.05
@@ -89,10 +86,7 @@ def top_col(co, n):
 
 
 def build():
-    rng = random.Random(3)
     mb = nh.MeshBuilder()
-    oe.mud_patch(mb, 0.95, MUD, seed=7)
-    nc.rubble(mb, rng, 0.55, 0.9, count=7, size=(0.05, 0.09))
     stalk = nh.tube([(0, 0, 0.0), (0.0, 0.0, H * 0.5), (0, 0, H + 0.02)], [0.16, 0.11, 0.14], sides=14)
     mb.add(stalk, lambda co, n: tuple(x * (0.9 + 0.15 * noise.noise(co * 20)) for x in UNDER))
     mb.add(disc(), top_col)

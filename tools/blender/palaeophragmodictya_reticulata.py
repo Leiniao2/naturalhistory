@@ -3,7 +3,8 @@ Procedural Palaeophragmodictya reticulata (Ediacaran possible glass sponge) for 
 
 A low, round dome sitting on the seabed, its surface netted with a raised lattice of fine
 spicule bundles: radial struts crossed by concentric rings, with a small opening at the top.
-One large and two small. Pale ivory lattice over a buff-grey body. Pivot at the base
+One large and two small (no mat
+or sediment modelled, only the animals). Pale ivory lattice over a buff-grey body. Pivot at the base
 (z = 0), faces -Y.
 
 Output: Assets/Resources/Models/Species/Palaeophragmodictya.fbx
@@ -43,7 +44,6 @@ def color(r, th, co):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.8)
     for x, y, R in [(-0.05, 0.05, 0.5), (0.5, -0.32, 0.22), (-0.45, -0.38, 0.17)]:
         d = ep.polar_disc(R, lambda r, th, R=R: height(r, th) * R, color, rings=int(26 * R / 0.5) + 8, segs=int(84 * R / 0.5) + 28)
         ep.place(d[0], x, y)

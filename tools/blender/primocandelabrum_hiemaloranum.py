@@ -3,7 +3,8 @@ Procedural Primocandelabrum hiemaloranum (Ediacaran rangeomorph) for the map, Fi
 
 A tall, candelabra-like frond: a long bare stalk rising from a ringed disc holdfast, crowned by
 a bushy head of branched rangeomorph frondlets that fan up and out like a shaving brush.
-Ochre-tan crown on a darker stalk. Pivot at the base (z = 0), faces -Y.
+Ochre-tan crown on a darker stalk.
+Only the animals are modelled (no microbial mat). Pivot at the base (z = 0), faces -Y.
 
 Output: Assets/Resources/Models/Species/Primocandelabrum.fbx
 """
@@ -73,7 +74,6 @@ def one(mb, x, y, h, rng):
 def build():
     rng = random.Random(8)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.6)
     one(mb, 0.0, 0.05, 1.6, rng)
     one(mb, 0.32, -0.22, 1.05, rng)
     return ep.finish(mb, "Primocandelabrum")

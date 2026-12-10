@@ -2,8 +2,8 @@
 Procedural Spirobranchus giganteus (the Christmas tree worm, a living serpulid tube worm
 of tropical coral reefs, about 4 cm long) for map colonies (Fixed).
 
-A rounded head of brain-like reef coral with several worms living in limy tubes bored
-into it; each shows only its two spiral crowns of feathery radioles, stacked like little
+A small group of worms (the coral head they bore into is not modelled): each shows the
+rim of its white limy tube and its two spiral crowns of feathery radioles, stacked like little
 Christmas trees, in bright and varied colours (red, orange, yellow, blue, white), with a
 spiny trapdoor (operculum) between them that shuts the tube when the worm pulls in.
 Fixed style: pivot on the seabed (z = 0).
@@ -25,8 +25,7 @@ import nh_b3_annelids_worm as aw  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 NAME = "SpirobranchusGiganteus"
-CORAL = (0.62, 0.56, 0.38)
-CORAL_B = (0.44, 0.40, 0.26)
+TUBE = (0.88, 0.86, 0.80)        # white limy tube
 OPER = (0.80, 0.74, 0.62)
 COLOURS = [((0.92, 0.18, 0.12), (1.0, 0.86, 0.80)), ((1.0, 0.62, 0.10), (1.0, 0.92, 0.60)),
            ((0.18, 0.36, 0.90), (0.80, 0.90, 1.0)), ((0.98, 0.86, 0.18), (1.0, 1.0, 0.80)),
@@ -53,15 +52,12 @@ def spiral_tree(mb, base, height, radius, col, tip, sg, turns=4.5):
 def build():
     rng = random.Random(5)
     mb = nh.MeshBuilder()
-    coral = nh.uv_ellipsoid((0, 0, 0), (0.55, 0.5, 0.36), segments=28, rings=14,
-                            deform=lambda n: 1 + 0.03 * math.sin(n.x * 40 + math.sin(n.y * 30) * 3))
-    for v in coral.verts:
-        v.co.z = max(v.co.z, 0.0)
-    mb.add(coral, lambda co, n: nh.lerp(CORAL, CORAL_B, 0.5 + 0.5 * math.sin(co.x * 60 + math.sin(co.y * 45) * 2)))
     spots = [(0.0, 0.0), (0.28, 0.12), (-0.24, 0.18), (0.1, -0.28), (-0.2, -0.22), (0.3, -0.2), (-0.05, 0.32)]
     for i, (x, y) in enumerate(spots):
-        zz = 0.36 * math.sqrt(max(0.0, 1 - (x / 0.55) ** 2 - (y / 0.5) ** 2))
-        base = Vector((x, y, zz - 0.01))
+        # the mouth of the worm's own limy tube, which flares a little at the rim
+        mb.add(nh.tube([Vector((x, y, 0.0)), Vector((x, y, 0.03)), Vector((x, y, 0.05))],
+                       [0.10, 0.095, 0.105], sides=14, cap_end=False), TUBE)
+        base = Vector((x, y, 0.04))
         col, tip = COLOURS[i % len(COLOURS)]
         h = rng.uniform(0.17, 0.21)
         a = rng.uniform(0, math.tau)

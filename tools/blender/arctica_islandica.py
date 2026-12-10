@@ -4,8 +4,9 @@ one shell 507 years old) for map colonies (Fixed).
 
 Thick, rounded clams about 10 cm across with a forward-curled beak, covered in a glossy
 black-brown skin (periostracum) banded by fine growth lines, worn chalky at the beak. They live
-buried in the sand with only the two short, fringed siphons showing at the surface: two dug in
-like that, one lying unearthed beside them. Pivot on the sea floor, facing -Y.
+buried in the sand with only the two short, fringed siphons showing at the surface: two set
+at that angle (cut flat at the sea-floor level, no sand modelled), one lying unearthed beside
+them. Only the animals are modelled. Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/arctica_islandica.py -- [--render out.png]
@@ -53,8 +54,7 @@ def quahog(mb, m, siphon=True):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.sand(mb, 1.0, ((0.58, 0.54, 0.44), (0.70, 0.66, 0.54)))
-    # buried: posterior end (+Y) up, mostly under the sand
+    # buried: posterior end (+Y) up, mostly below the sea floor (cut off by finish_buried)
     for x, y, yaw, k in ((-0.30, -0.10, 20, 0.85), (0.32, 0.30, -150, 0.75)):
         m = (Matrix.Translation((x, y, -0.16)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(60), 4, "X") @ Matrix.Scale(k, 4))

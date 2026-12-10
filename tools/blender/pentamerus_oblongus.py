@@ -5,10 +5,10 @@ America) for map colonies (Fixed style).
 
 A cluster of large, smooth, elongate-oval, strongly biconvex shells living as they are
 found in Silurian shell banks: upright, the big incurved beak of the deeper ventral valve
-sunk in the mud and the anterior commissure facing up. Each shell shows fine growth
+sunk in the mud and the anterior commissure facing up (whatever lies below the sea floor is flattened onto z = 0). Each shell shows fine growth
 bands, a dark commissure line where the two valves meet and a faint median ridge (the
-trace of the internal spondylium septum). Pale grey-buff shells on grey lime mud. Uses
-the seabed patch of nh_brachiopod.py. Faces -Y, pivot at the base of the mud patch.
+trace of the internal spondylium septum). Pale grey-buff shells. Faces -Y, pivot on the
+sea floor (z = 0).
 
 Usage:
   blender --background --python tools/blender/pentamerus_oblongus.py -- [--render out.png]
@@ -68,9 +68,8 @@ def shell(L=1.0, W=0.25, Dv=0.21, Dd=0.13):
 
 def build():
     mb = nh.MeshBuilder()
-    height = br.seabed(mb, 0.85, MUD, seed=5, base=0.03, relief=0.012, n_r=12, n_a=48, oval=0.85)
     for x, y, k, yaw, lean in SHELLS:
-        m = (Matrix.Translation(Vector((x, y, height(x, y) - 0.12 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
+        m = (Matrix.Translation(Vector((x, y, 0.03 - 0.12 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
              @ Matrix.Rotation(math.radians(lean), 4, "X") @ Matrix.Scale(k, 4))
         for bm, col in shell():
             nh.transform(bm, m)

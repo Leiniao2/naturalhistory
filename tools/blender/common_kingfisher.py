@@ -1,18 +1,18 @@
 """
-Procedural low-poly common kingfisher (Alcedo atthis) perched on a short post.
+Procedural low-poly common kingfisher (Alcedo atthis), sitting upright as if perched.
 
 Compact, chunky bird with a big head and a long black dagger bill; electric
 blue-turquoise crown (barred with paler spots), back and folded wings, a bright
 turquoise stripe down the back, orange-rufous underparts and cheek patch, white
-throat and neck patch, a very short dark-blue tail and tiny red feet. It sits on
-a brown stick that stands on the ground, so the whole prop rests at z = 0.
+throat and neck patch, a very short dark-blue tail and tiny red feet. Only the bird
+is modelled (no perch): it stands on its feet at z = 0.
 
 Usage:
   blender --background --python tools/blender/common_kingfisher.py -- [--flight] [--render out.png]
 
 Output: Assets/Resources/Models/Species/CommonKingfisher.fbx
-Faces -Y, pivot on the ground (foot of the post).
---flight: CommonKingfisherFlight.fbx, in flight (nh_flight), with no post: body level, dagger bill
+Faces -Y, pivot on the ground (under the feet).
+--flight: CommonKingfisherFlight.fbx, in flight (nh_flight): body level, dagger bill
 forward, short rounded wings spread (blue with turquoise-spotted coverts above, orange-buff
 below), the turquoise back stripe and rump showing, feet tucked; pivot at the body centre.
 """
@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
-from mathutils import Matrix, Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 BLUE = (0.02, 0.32, 0.62)        # wing / crown blue
 BLUE_DARK = (0.02, 0.16, 0.36)
@@ -35,28 +35,10 @@ WHITE = (0.96, 0.94, 0.88)
 BILL = (0.06, 0.05, 0.05)
 FEET = (0.90, 0.22, 0.15)
 EYE = (0.02, 0.02, 0.02)
-BARK = (0.36, 0.24, 0.14)
-BARK_DARK = (0.22, 0.14, 0.08)
 
-POST_TOP = 0.34
-BODY_C = Vector((0.0, 0.03, POST_TOP + 0.15))
-HEAD_C = Vector((0.0, -0.05, POST_TOP + 0.33))
-
-
-def post():
-    pts = [(0, 0.0, 0.0), (0.01, 0.0, 0.12), (0.0, 0.01, 0.24), (0.0, 0.0, POST_TOP)]
-    bm = nh.tube(pts, [0.05, 0.042, 0.038, 0.036], sides=7)
-
-    def color(co, n):
-        k = noise.noise(Vector((co.x * 9, co.y * 9, co.z * 22)))
-        return nh.lerp(BARK, BARK_DARK, 0.5 + 0.5 * k)
-    return bm, color
-
-
-def twig():
-    # a short side twig with a leaf so the post reads as a branch, not a pole
-    bm = nh.tube([(0.0, 0.0, 0.18), (0.07, -0.02, 0.23), (0.13, -0.03, 0.30)], [0.016, 0.011, 0.0], sides=5)
-    return bm, BARK
+FOOT_Z = 0.34      # height of the soles before grounding (the bird stands on its feet)
+BODY_C = Vector((0.0, 0.03, FOOT_Z + 0.15))
+HEAD_C = Vector((0.0, -0.05, FOOT_Z + 0.33))
 
 
 def body_color(co, n):
@@ -114,12 +96,6 @@ def wing(side):
 
 def build():
     mb = nh.MeshBuilder()
-    mb.add(*post())
-    mb.add(*twig())
-    # leaf on the twig
-    leaf = nh.flat_panel([(0.13, -0.03, 0.30), (0.17, -0.07, 0.33), (0.22, -0.06, 0.34), (0.18, -0.02, 0.31)], 0.006)
-    mb.add(leaf, (0.30, 0.55, 0.20), smooth=False)
-
     # Body: chunky, tilted upright, belly forward
     body = nh.ellipsoid((0, 0, 0), (0.1, 0.13, 0.13), subdivisions=4)
     nh.transform(body, Matrix.Rotation(math.radians(-25), 4, "X"))
@@ -139,14 +115,14 @@ def build():
     for sx in (-1, 1):
         mb.add(*wing(sx))
 
-    # Very short tail poking out below the wingtips
-    tail_pts = [BODY_C + Vector(p) for p in ((0, 0.09, -0.07), (0, 0.15, -0.13), (0, 0.19, -0.175), (0, 0.2, -0.19))]
+    # Very short tail poking out below the wingtips, its tip held just clear of the ground
+    tail_pts = [BODY_C + Vector(p) for p in ((0, 0.09, -0.07), (0, 0.15, -0.115), (0, 0.19, -0.135), (0, 0.2, -0.14))]
     mb.add(nh.tube(tail_pts, [0.038, 0.034, 0.028, 0.0], sides=6, scale_xy=(1.0, 0.35)), BLUE_DARK)
 
-    # Tiny red feet gripping the post top
+    # Tiny red feet, the lowest point of the model
     for sx in (-1, 1):
-        mb.add(nh.tube([(sx * 0.03, 0.0, POST_TOP + 0.05), (sx * 0.032, -0.015, POST_TOP + 0.015),
-                        (sx * 0.032, -0.045, POST_TOP + 0.005)], [0.014, 0.011, 0.0], sides=5), FEET)
+        mb.add(nh.tube([(sx * 0.03, 0.0, FOOT_Z + 0.05), (sx * 0.032, -0.015, FOOT_Z + 0.015),
+                        (sx * 0.032, -0.045, FOOT_Z + 0.005)], [0.014, 0.011, 0.0], sides=5), FEET)
 
     obj = mb.to_object("CommonKingfisher", roughness=0.45)
     nh.ground_to_zero(obj)

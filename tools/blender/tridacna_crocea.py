@@ -2,13 +2,12 @@
 Procedural crocus clam or boring clam (Tridacna crocea) for the map, Fixed style.
 
 The smallest giant clam, about 15 cm long, which bores into coral heads and sits
-embedded in the rock right up to its rim: a lump of reef rock, crusted with pink
-coralline algae and turf with a few small coral knobs, holding a short, triangular
-shell with low, close-set scaly ribs, of which only the scalloped margin shows. Filling
+embedded in the rock right up to its rim. Only the clam is modelled (no rock): a short,
+triangular shell with low, close-set scaly ribs and a scalloped margin. Filling
 the gape and spreading over the rim is the brilliant mantle - electric blue and purple,
 streaked with darker lines and an orange-gold band along its wavy edge, fringed with
 small eye spots, with the exhalant siphon raised near one end and the slit of the
-inhalant aperture in the middle (see nh_tridacna.py). Pivot at the base of the rock
+inhalant aperture in the middle (see nh_tridacna.py). Pivot at the base of the shell
 (z = 0).
 
 Usage:
@@ -44,7 +43,7 @@ def build():
         mantle=MANTLE, mantle2=MANTLE2, pattern="streaks", pattern_col=STREAKS, pattern_scale=3.5,
         pattern_amt=0.6, edge_col=EDGE, edge_width=0.16, eye_col=EYES, eyes=36,
         over=0.10, droop=0.03, bulge=0.10, ruffle=0.03, mantle_frac=0.66, n_w=14, mantle_smooth=0.75,
-        seat="rock", embed=0.93, rock_size=1.3, rock_round=2.4)
+        seat=None)   # no rock: only the clam (nh_tridacna adds a seat only for "rubble"/"rock")
 
 
 if __name__ == "__main__":

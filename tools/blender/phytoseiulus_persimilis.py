@@ -1,16 +1,13 @@
 """
-Procedural predatory mite (Phytoseiulus persimilis) hunting on a leaf, for map colonies.
+Procedural predatory mite (Phytoseiulus persimilis) for map colonies.
 
-A green leaf lies on the ground; on it runs a single predatory mite (larger relative to the leaf
-than the spider mites, so it reads at map scale) next to one of its oval, pinkish-orange eggs.
-The mite is shiny, bright orange-red and pear-shaped - narrow at the front, broad and rounded
+A single running predatory mite (the mite only: no leaf, no eggs). It is shiny, bright orange-red and pear-shaped - narrow at the front, broad and rounded
 behind - with no spots or eyespots, a smooth dorsal shield with a few long pale setae, a small
 gnathosoma with palps and long, slender, paler orange legs: the first pair reaching far
 forward and held high like feelers, the others spread wide in a running stance. Its gloss is
 baked into the vertex colours, since the map shader is diffuse only.
 
-Fixed style, like the ladybird: faces -Y, pivot on the ground (lowest point of the leaf at
-z = 0).
+Fixed style, like the ladybird: faces -Y, pivot on the ground (feet at z = 0).
 
 Usage:
   blender --background --python tools/blender/phytoseiulus_persimilis.py -- [--render out.png]
@@ -36,11 +33,7 @@ LEG = (0.98, 0.52, 0.20)
 LEG_JOINT = (0.80, 0.30, 0.08)
 CLAW = (0.45, 0.16, 0.05)
 SETA = (1.0, 0.88, 0.72)
-EGG = (1.0, 0.66, 0.42)
-EGG_SHADE = (0.82, 0.40, 0.22)
 
-LEAF = mite.Leaf(length=1.5, half_width=0.52, curl=0.08,
-                 green=(0.22, 0.47, 0.12), light=(0.36, 0.60, 0.18))
 HALF_LEN = 0.48
 
 
@@ -79,13 +72,7 @@ def predator():
 
 def build():
     mb = nh.MeshBuilder()
-    mite.leaf_patch(mb, LEAF, nu=12, nv=18)
-    h = LEAF.height
-    at = Vector((0.0, 0.0, 0))
-    mite.place(predator(), mb, (at.x, at.y, h(at.x, at.y)), yaw=-20, scale=0.5)
-    x, y = 0.2, 0.36
-    mb.add(nh.ellipsoid((x, y, h(x, y) + 0.045), (0.046, 0.062, 0.044), subdivisions=2),
-           lambda co, n: nh.lerp(EGG_SHADE, EGG, nh.smoothstep(-0.5, 0.6, n.z)))
+    mite.place(predator(), mb, (0.0, 0.0, 0.0), yaw=-20, scale=0.5)
     obj = mb.to_object("PredatoryMite", roughness=0.3)
     nh.ground_to_zero(obj)
     return obj

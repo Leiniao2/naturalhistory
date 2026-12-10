@@ -41,7 +41,6 @@ STEM_H = 0.85
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.35, ((0.40, 0.39, 0.35), (0.54, 0.52, 0.46)))
     # roots
     for k in range(6):
         a = k / 6 * math.tau + 0.3

@@ -1,7 +1,6 @@
 """
 Procedural Rangea schneiderhoehni (Ediacaran rangeomorph frond, Namibia) for the map: a single
-upright, spindle-shaped frond rising from a short bulbous base on a patch of microbial-mat
-seafloor.
+upright, spindle-shaped frond rising from a short bulbous base.
 
 Unlike Charnia's flat two-sided leaf, Rangea is reconstructed with SIX vanes radiating around a
 central axis like the fletching of an arrow (a six-pointed star seen from above). Each vane is a
@@ -42,8 +41,6 @@ BLADE = (0.72, 0.55, 0.35)
 FURROW = (0.30, 0.20, 0.12)   # deep primary furrows
 AXIS = (0.60, 0.45, 0.29)     # central axis
 BASE = (0.52, 0.40, 0.27)     # bulbous base
-MAT = (0.42, 0.40, 0.28)      # olive microbial mat
-SAND = (0.66, 0.60, 0.46)
 
 
 def vane_width(v, width):
@@ -112,24 +109,8 @@ def vane(length, width, thick, primaries, z0, off):
     return bm, vcol
 
 
-def seafloor(mb):
-    """Low, lumpy microbial-mat patch the frond is rooted in."""
-    bm = nh.uv_ellipsoid((0.0, 0.0, -0.03), (0.62, 0.56, 0.06), 28, 8,
-                         deform=lambda n: 1.0 + 0.08 * noise.noise(n * 4.0 + Vector((7.0, 1.0, 3.0))))
-
-    def col(co, n):
-        m = noise.noise(co * 6.0) * 0.5 + 0.5
-        wrinkle = abs(noise.noise(co * 22.0))
-        c = nh.lerp(MAT, SAND, 0.3 + 0.4 * m)
-        c = nh.lerp(c, (0.30, 0.30, 0.20), nh.smoothstep(0.08, 0.0, wrinkle) * 0.5)  # "elephant skin"
-        return nh.lerp(c, SAND, nh.smoothstep(0.45, 0.72, math.hypot(co.x, co.y) / 0.62))
-
-    mb.add(bm, col)
-
-
 def build():
     mb = nh.MeshBuilder()
-    seafloor(mb)
     base_h = HEIGHT * 0.07
     length = HEIGHT - base_h
     width = HEIGHT * 0.22
@@ -145,11 +126,11 @@ def build():
         pts.append((0.0, 0.0, base_h * 0.3 + (HEIGHT * 0.97 - base_h * 0.3) * t))
         rad.append(HEIGHT * (0.028 * (1 - t) + 0.006 * t) * (0.8 + 0.4 * math.sin(math.pi * t)) if k < 13 else 0.0)
     mb.add(nh.tube(pts, rad, sides=12), AXIS)
-    # short bulbous base sunk into the mat
+    # short bulbous base
     mb.add(nh.uv_ellipsoid((0, 0, base_h * 0.4), (HEIGHT * 0.06, HEIGHT * 0.06, base_h * 1.1), 14, 8,
                            deform=lambda n: 1.0 + 0.06 * noise.noise(n * 3.0)), BASE)
     obj = mb.to_object("Rangea", roughness=0.7)
-    for v in obj.data.vertices:  # flatten the buried underside of the mat
+    for v in obj.data.vertices:  # flatten the buried underside of the base
         v.co.z = max(v.co.z, -0.012)
     nh.ground_to_zero(obj)
     return obj

@@ -87,7 +87,6 @@ def prism(mb, cx, cy, polyp):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, R * 1.35)
     rnd = kit.seeded(5)
     w = S * math.sqrt(3)
     n = int(R / w) + 2

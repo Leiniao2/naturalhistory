@@ -1,7 +1,7 @@
 """
 Procedural Ventogyrus chistyakovi (Ediacaran petalonamid) for the map, Fixed style.
 
-A boat- or egg-shaped body with three-fold symmetry, standing half buried in the sand: three
+A boat- or egg-shaped body with three-fold symmetry, standing half buried in the sand (the buried part is cut flat at z = 0): three
 deep lengthwise grooves split it into three bulging vanes, and each vane is quilted into
 stacked, tube-like chambers that run around the body. Two individuals. Ochre-orange chambers,
 dark seams. Pivot at the base (z = 0), faces -Y.
@@ -54,7 +54,6 @@ def body(H, R):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.7)
     for x, y, H, R, yaw, lean in [(-0.05, 0.05, 1.5, 0.36, 0, 18), (0.45, -0.2, 0.9, 0.22, 70, -25)]:
         p = body(H, R)
         ep.place(p[0], x, y, yaw, lean)

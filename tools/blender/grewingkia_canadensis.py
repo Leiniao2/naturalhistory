@@ -4,7 +4,7 @@ the only large Ordovician horn coral, common in the Richmondian beds of Kentucky
 Ontario) for the map (Fixed style).
 
 A big, heavy horn coral, usually 4-8 cm and up to 13 cm long: a curved, thick-walled cone with
-strong growth wrinkles, lying on the soft sea floor with its tip in the mud. Its deep cup is
+strong growth wrinkles, lying on the soft sea floor (only the coral is modelled). Its deep cup is
 lined with many crowded septa (more than Streptelasma), whose inner ends twist together into a
 raised axial structure in the middle of the floor. Old shells are often encrusted by bryozoans.
 Built with the horn generator of streptelasma_corniculum.py (re-parametrised: more septa, larger,
@@ -25,7 +25,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 import streptelasma_corniculum as sc  # noqa: E402
 
 # horns: apex (x, y), heading (deg), length, rim radius, major septa, wall rings, polyp extended
@@ -46,7 +45,6 @@ sc.TENTACLE_TIP = (0.95, 0.92, 0.76)
 sc.TENTACLES = 20
 sc.MINOR_REACH = 0.42
 CRUST = (0.86, 0.80, 0.66)
-MUD = (0.60, 0.56, 0.48)
 
 
 def axial_boss(mb, frame, rim_r):
@@ -71,9 +69,6 @@ def crusts(mb, rng, horns):
 def build():
     rng = random.Random(5)
     mb = nh.MeshBuilder()
-    mud = nh.uv_ellipsoid((0, 0, 0), (0.95, 0.80, 0.04), segments=24, rings=6,
-                          deform=lambda n: 1.0 + 0.10 * noise.noise(n * 1.8 + sc.WARP))
-    mb.add(mud, lambda co, n: tuple(x * (0.88 + 0.2 * noise.noise(co * 7 + sc.WARP)) for x in MUD))
     for apex, heading, length, rim_r, septa, rings, extended in HORNS:
         bm, frame = sc.horn(apex, heading, length, rim_r, septa, rings, rng)
         mb.add(bm)
@@ -81,7 +76,6 @@ def build():
         if extended:
             sc.polyp(mb, frame, rim_r, rng)
     crusts(mb, rng, HORNS)
-    nc.rubble(mb, rng, 0.80, 0.95, count=4, size=(0.04, 0.07))
     obj = mb.to_object("GrewingkiaCanadensis", roughness=0.75)
     nh.ground_to_zero(obj)
     return obj

@@ -3,8 +3,8 @@ Procedural Cloudina carinata (terminal-Ediacaran tube animal) for the map: a clu
 cone-in-cone tubes like C. hartmannae, but ornamented - every flared collar carries
 longitudinal ridges (keels, "carinata") that line up from collar to collar down the tube and
 jut out past each rim as short spines, so the tubes look fluted and spiny instead of smooth-
-walled. Fewer, stouter tubes leaning out of a dark microbial mat, one toppled on its side and
-a broken collar stack beside it. Cream-white calcite on the olive-grey mat.
+walled. Fewer, stouter tubes leaning out from a common base, one toppled on its side and
+a broken collar stack beside it. Cream-white calcite.
 Fixed style: pivot at the base (z = 0). Shared tube/cluster code lives in nh_cloudina.py.
 
 Usage:
@@ -32,7 +32,7 @@ STYLE = cl.TubeStyle(
 
 def build():
     return cl.cluster(STYLE, SEED, count=10, radius=0.40, tilt=(10, 55), lying=1, fragments=1,
-                      name="CloudinaCarinata")
+                      name="CloudinaCarinata", mat=False)
 
 
 if __name__ == "__main__":

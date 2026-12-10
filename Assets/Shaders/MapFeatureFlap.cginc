@@ -246,6 +246,31 @@ void ApplyOoze(inout float3 p)
     p.y  -= d.y * 0.3 * saturate(grow) * _Ooze.x;               // a pseudopod is thinner than the cell
 }
 
+// Sea stars and brittle stars walking on their arms (SpeciesColonies, mapGait "Arms"): each arm
+// swings sideways about the disc and lifts a little as it swings forward, then is set down and
+// pulled back, the arms out of step round the disc (a wave running round it, so neighbouring arms
+// stroke in turn, as brittle stars row and sea stars step). The disc stays still; the swing grows
+// along the arm. _Arms: swing at the tips (radians), seed, strokes per second, lift (share of the
+// reach); _ArmsBody: the disc's centre in object space and the arms' reach. _Arms.x = 0: still.
+void ApplyArms(inout float3 p, inout float3 n)
+{
+    if (_Arms.x == 0) return;
+    float  reach = max(_ArmsBody.w, 1e-5);
+    float2 d     = p.xz - _ArmsBody.xz;
+    float  r     = length(d);
+    float  out_  = saturate(r / reach);
+    float  w     = smoothstep(0.15, 1.0, out_);
+    if (w <= 0) return;
+    float  rim   = atan2(d.x, d.y);
+    float  ph    = _Time.y * _Arms.z * 6.2831853 + _Arms.y - rim * 2;
+    float  a     = _Arms.x * w * sin(ph);
+    float  s = sin(a), c = cos(a);
+    float2 q     = float2(d.x * c - d.y * s, d.x * s + d.y * c);
+    p.xz = _ArmsBody.xz + q;
+    n.xz = float2(n.x * c - n.z * s, n.x * s + n.z * c);
+    p.y += _Arms.w * reach * w * w * saturate(cos(ph));          // lifted while it swings forward
+}
+
 // Gentle swaying in the water for MapFeature.shader; needs _Sway (amplitude, height of full sway,
 // speed, wavelength in world units). Only vertices with flex (uv3.x, set by MapFeatureMeshes on tall,
 // slender water plants: kelp, ribbon weeds, seagrass, feathery fronds; 0 at the foot, most at the

@@ -6,7 +6,8 @@ A productid lamp shell lying free on the sea floor: a huge, thick, strongly conv
 valve, much wider than long, with a straight hinge line drawn out into short ears, a broad
 incurved beak at the back and fine radial ribs crossed by concentric growth wrinkles; the
 flat to concave dorsal valve sits inside it like a lid, and the shell gapes slightly at the
-front to feed. Three shells of different sizes half-sunk in pale lime mud, cream to buff.
+front to feed. Three shells of different sizes, set as if half-sunk in lime mud (cut
+flat at the sea-floor level; no mud modelled, only the animals), cream to buff.
 Fixed style: faces -Y, pivot on the sea floor (z = 0).
 
 Usage:
@@ -73,12 +74,11 @@ SHELLS = ((0.0, -0.05, 0, 1.0), (-0.55, 0.42, 150, 0.7), (0.58, 0.36, -30, 0.6))
 
 def build():
     mb = nh.MeshBuilder()
-    height = br.seabed(mb, 1.05, MUD, seed=7, base=0.03, relief=0.012, n_r=12, n_a=48, oval=0.85)
     for x, y, yaw, k in SHELLS:
         w, l, h = 0.5 * k, 0.36 * k, 0.22 * k
         shell, beak = ventral(w, l, h)
         lid = nh.uv_ellipsoid((0, -l * 0.08, h * 0.08), (w * 0.86, l * 0.8, h * 0.05), 24, 8)
-        m = (Matrix.Translation(Vector((x, y, height(x, y) + 0.01)))
+        m = (Matrix.Translation(Vector((x, y, 0.01)))
              @ Matrix.Rotation(math.radians(yaw), 4, "Z"))
         for bm, c in ((shell, shell_colour(w, l, h)), (beak, SHELL), (lid, LID)):
             nh.transform(bm, m)

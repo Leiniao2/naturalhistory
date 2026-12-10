@@ -12,7 +12,8 @@ two daughters fused to its side. The few, thin pseudosepta leave wide chambers i
 the crowded partitions of Metaldetes), and the pores are staggered and thinned out so they look
 scattered. A 2022 restudy reinterpreted it as an anthaspidellid (lithistid) demosponge instead,
 but the cup shape stays the same. Living colours are unknown; a pale peach-cream is used.
-Fixed style: pivot at the base (z = 0). Shared cup builder: nh_archaeocyath.py.
+Only the animal is modelled (no rubble). Fixed style: pivot at the base (z = 0). Shared cup
+builder: nh_archaeocyath.py.
 
 Usage:
   blender --background --python tools/blender/antarcticocyathus_webersi.py -- [--render out.png]
@@ -59,7 +60,7 @@ STYLE = na.Style(
 
 
 def build():
-    return na.build_colony("Antarcticocyathus", CUPS, STYLE, random.Random(SEED))
+    return na.build_colony("Antarcticocyathus", CUPS, STYLE, random.Random(SEED), rubble=False)
 
 
 if __name__ == "__main__":

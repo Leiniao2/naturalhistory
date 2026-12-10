@@ -41,7 +41,7 @@ COLORS = {
 
 def build():
     return npr.build_sponge("ProtospongiaFenestrata", PROFILE, CELLS_AROUND, ribs=(0.026, 0.013),
-                            wall=0.035, colors=COLORS, seed=SEED, row_scale=1.1)
+                            wall=0.035, colors=COLORS, seed=SEED, row_scale=1.1, rubble=None)
 
 
 if __name__ == "__main__":

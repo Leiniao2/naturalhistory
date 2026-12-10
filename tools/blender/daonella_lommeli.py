@@ -5,7 +5,7 @@ for map colonies (Fixed).
 Thin, almost flat, half-moon shells 5-10 cm wide with a long straight hinge, the small beak in
 its middle, and fine radial ribs grouped in bundles fanning out to the curved margin. They lay
 in great numbers on dark, poorly oxygenated muddy sea floors, where their shells pave whole
-layers of rock: overlapping shells on a patch of black mud. Pivot on the sea floor, facing -Y.
+layers of rock: a few overlapping shells. Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/daonella_lommeli.py -- [--render out.png]
@@ -53,7 +53,6 @@ def col(p, n):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.mud(mb, 1.0, ((0.12, 0.12, 0.12), (0.20, 0.19, 0.18)))
     spots = [(0.0, -0.05, 0.030, 0, 0, 1.0), (-0.45, 0.28, 0.036, 50, 4, 0.75), (0.45, 0.30, 0.040, -40, -5, 0.8),
              (-0.40, -0.40, 0.030, -15, 3, 0.6), (0.42, -0.38, 0.034, 30, 6, 0.65), (0.05, 0.52, 0.045, 160, -4, 0.6)]
     for x, y, z, yaw, tilt, k in spots:

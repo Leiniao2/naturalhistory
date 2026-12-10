@@ -5,7 +5,7 @@ One of the strangest brachiopods, common on Permian reefs: instead of a neat two
 shell, the lower valve is a flat, leaf-shaped, oyster-like plate cemented to the reef,
 divided inside by a median ridge and rows of comb-like side ridges, and the thin upper
 valve is a lobed, fishbone-like lid that fits down between them. The lid lifted a little
-to filter water. Grey-cream shell with darker gaps, three shells on a reef patch.
+to filter water. Grey-cream shell with darker gaps, three shells side by side.
 Faces -Y, pivot on the sea floor (Fixed style).
 
 Usage:
@@ -15,7 +15,6 @@ Output: Assets/Resources/Models/Species/Leptodus.fbx
 """
 
 import math
-import random
 import sys
 from pathlib import Path
 
@@ -23,7 +22,6 @@ import bmesh
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector, Matrix, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 import nh_ord_echino as oe  # noqa: E402
 
 SHELL = (0.80, 0.76, 0.66)
@@ -31,7 +29,6 @@ SHELL_DARK = (0.56, 0.52, 0.44)
 GAP = (0.42, 0.30, 0.24)
 LID = (0.90, 0.86, 0.76)
 MANTLE = (0.86, 0.58, 0.46)
-MUD = ((0.62, 0.58, 0.50), (0.72, 0.68, 0.58))
 
 
 def outline_w(t):
@@ -96,10 +93,7 @@ def place(mb, parts, at, yaw, L):
 
 
 def build():
-    rng = random.Random(8)
     mb = nh.MeshBuilder()
-    oe.mud_patch(mb, 0.95, MUD, seed=2)
-    nc.rubble(mb, rng, 0.6, 0.9, count=6, size=(0.05, 0.09))
     place(mb, shell(0.95, math.radians(7)), (-0.30, 0.0, 0.0), math.radians(185), 0.95)
     place(mb, shell(0.60, math.radians(3)), (0.30, -0.30, 0.0), math.radians(30), 0.60)
     place(mb, shell(0.55, math.radians(10)), (0.32, 0.38, 0.0), math.radians(-150), 0.55)

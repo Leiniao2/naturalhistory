@@ -1,7 +1,7 @@
 """
 Procedural Aspidella terranovica (Ediacaran disc) for the map, Fixed style.
 
-A scatter of small, low, rounded discs sunk into the mat, each with a raised rim, a shallow
+A scatter of small, low, rounded discs, each with a raised rim, a shallow
 moat, a central boss and fine radial creases, the buried holdfast-like bodies that crowd
 Newfoundland's oldest seafloors. Seven discs of different sizes; grey-buff with darker creases.
 Pivot at the base (z = 0), faces -Y.
@@ -42,7 +42,6 @@ def color(r, th, co):
 def build():
     rng = random.Random(3)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.85)
     spots = [(0.0, 0.0, 0.26)]
     while len(spots) < 7:
         a, rr = rng.uniform(0, math.tau), rng.uniform(0.25, 0.62)

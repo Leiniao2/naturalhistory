@@ -56,7 +56,7 @@ STYLE = na.Style(
 
 
 def build():
-    return na.build_colony("Metaldetes", CUPS, STYLE, random.Random(SEED))
+    return na.build_colony("Metaldetes", CUPS, STYLE, random.Random(SEED), rubble=False)
 
 
 if __name__ == "__main__":

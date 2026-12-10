@@ -7,8 +7,8 @@ nearly straight along the front (the long, flattened anterior slope) and broadly
 with the beak near the front end of a short straight hinge drawn out into two small ears. The
 broad valves are only gently convex and covered in very fine radiating lines crossed by a few
 growth stops. The valves gape slightly along the front, showing a dark mantle edge. Creamy
-white with faint buff rays and grey growth bands. Two lie on the blue-grey lime mud of the Lias
-sea floor, one tied down by a few byssus threads. Pivot on the sea floor, facing -Y.
+white with faint buff rays and grey growth bands. Two lie on the sea floor, one tied down by a few
+byssus threads (no mud or gravel modelled, only the animals). Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/plagiostoma_giganteum.py -- [--render out.png]
@@ -33,7 +33,6 @@ GROWTH = (0.56, 0.54, 0.50)
 BEAK = (0.96, 0.94, 0.88)
 MANTLE = (0.36, 0.24, 0.18)
 BYSSUS = (0.68, 0.56, 0.30)
-MUD = ((0.42, 0.44, 0.43), (0.54, 0.55, 0.52))
 
 UMBO = (-0.20, 0.44)
 HINGE = (0.0, 0.44)
@@ -94,12 +93,10 @@ def plagiostoma(mb, m, rnd, gape):
 def build():
     mb = nh.MeshBuilder()
     rnd = sh.seeded(17)
-    sh.mud(mb, 1.0, MUD, seed=12)
     for x, y, yaw, tilt, k, gape in ((-0.08, -0.04, 15, -3, 1.05, 2.5), (0.56, 0.42, -130, 2, 0.55, 1.5)):
         m = (Matrix.Translation((x, y, 0.10 * k)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(tilt), 4, "Y") @ Matrix.Scale(k, 4))
         plagiostoma(mb, m, rnd, math.radians(gape))
-    sh.gravel(mb, 0.9, ((0.36, 0.38, 0.37), (0.60, 0.60, 0.56)), rnd, n=10, size=(0.02, 0.04))
     return sh.finish_fixed(mb, NAME, roughness=0.5)
 
 

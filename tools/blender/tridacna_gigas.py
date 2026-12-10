@@ -1,8 +1,8 @@
 """
 Procedural giant clam (Tridacna gigas) for the map, Fixed style.
 
-The largest living bivalve, an adult about a metre long lying hinge-down on a sandy
-reef flat among coral rubble: two enormous, heavy, chalky grey-white valves fouled
+The largest living bivalve, an adult about a metre long lying hinge-down (in life on a sandy
+reef flat among coral rubble; only the clam is modelled): two enormous, heavy, chalky grey-white valves fouled
 green-brown toward the base, each folded into four or five huge rounded ribs with
 smooth backs (no fluted scales), whose crests lobe out into big rounded scallops so
 the wide gape between the valves zig-zags from end to end. Out of it bulges the fleshy
@@ -42,7 +42,7 @@ def build():
         shell=SHELL, shell_dark=SHELL_DARK, fouling=FOULING, foul=0.55,
         mantle=MANTLE, mantle2=MANTLE2, pattern="spots", pattern_col=SPOTS, pattern_scale=9.0,
         pattern_amt=0.8, edge_col=EDGE, edge_width=0.12, eye_col=EYES, eyes=70,
-        over=0.03, droop=0.02, bulge=0.08, ruffle=0.015, mantle_frac=0.62, n_w=22, mantle_smooth=0.0, seat="rubble")
+        over=0.03, droop=0.02, bulge=0.08, ruffle=0.015, mantle_frac=0.62, n_w=22, mantle_smooth=0.0, seat=None)
 
 
 if __name__ == "__main__":

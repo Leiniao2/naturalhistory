@@ -7,7 +7,7 @@ lying on its side, one face covered in a few large plates, with conspicuous pore
 diamond-shaped breathing structures) on the plates; two long, slender, jointed brachioles reaching
 forward from the mouth end to gather food; and a flexible, muscular stem, thick near the theca and
 tapering behind, that it may have used to push itself across the mud. Pale grey-buff plates
-with darker sutures and rhombs (colour conjectural). Two animals on a mud patch.
+with darker sutures and rhombs (colour conjectural). Two animals (no mud modelled).
 
 Usage:
   blender --background --python tools/blender/pleurocystites_squamosus.py -- [--render out.png]
@@ -103,7 +103,6 @@ def animal(mb, m, rng):
 def build():
     rng = random.Random(4)
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 1.15, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
     for x, y, yaw, k in ((-0.15, -0.25, 15, 1.0), (0.45, 0.35, 200, 0.7)):
         m = Matrix.Translation(Vector((x, y, 0.0))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Scale(k, 4)
         animal(mb, m, rng)

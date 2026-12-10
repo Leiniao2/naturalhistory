@@ -1,7 +1,6 @@
 """
 Procedural Leptomitus zitteli (early Cambrian protomonaxonid demosponge, Parker Slate, Vermont)
-for the map: one tall, slender, thin-walled tube rising from a small rounded holdfast on a
-little patch of dark mud, its open top crowned by a fringe of protruding spicules.
+for the map: one tall, slender, thin-walled tube rising from a small rounded holdfast, its open top crowned by a fringe of protruding spicules.
 
 The species is an elongate tubular sponge: the lectotype is about 7 cm long and narrows from
 about 10 mm to 2 mm along its length, and a later specimen reaches 12 cm while only 2-4 mm
@@ -32,7 +31,6 @@ import bmesh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_vauxia as nv  # noqa: E402  (mud_patch)
 
 SEED = 5
 HEIGHT = 1.75
@@ -148,7 +146,6 @@ def build():
         mb.add(nh.tube([base, mid, tip], [0.006, 0.004, 0.0], sides=5, cap_start=True),
                lambda co, n, b=base, l=length: nh.lerp(STRAW, SPICULE, min(1.0, (co - b).length / l + 0.3)))
 
-    nv.mud_patch(mb, rng, 0.22, 0.42, count=7, size=(0.035, 0.07))
     obj = mb.to_object("LeptomitusZitteli", roughness=0.7)
     nh.ground_to_zero(obj)
     return obj

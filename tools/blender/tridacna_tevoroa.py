@@ -2,7 +2,7 @@
 Procedural devil clam (Tridacna tevoroa) for the map, Fixed style.
 
 A giant clam of deep, dim reef slopes (roughly 25-200 m) around Tonga and Fiji, about
-40-50 cm long, resting on coral rubble: a relatively thin, light shell, broadly oval,
+40-50 cm long: a relatively thin, light shell, broadly oval,
 cream-white with a faint pinkish tinge, with six or seven low, broad ribs whose backs
 carry fine radial riblets and no fluted scales, the thin margin only gently scalloped.
 Living where little light reaches, its mantle is dull - drab olive-brown with darker
@@ -42,7 +42,7 @@ def build():
         mantle=MANTLE, mantle2=MANTLE2, pattern="mottle", pattern_col=PATCHES, pattern_scale=4.0,
         pattern_amt=0.9, edge_col=EDGE, edge_width=0.10, eye_col=EYES, eyes=44,
         over=0.035, droop=0.015, bulge=0.05, ruffle=0.01, mantle_frac=0.64, n_w=16, mantle_smooth=0.8,
-        seat="rubble")
+        seat=None)
 
 
 if __name__ == "__main__":

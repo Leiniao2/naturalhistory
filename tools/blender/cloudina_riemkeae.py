@@ -2,9 +2,9 @@
 Procedural Cloudina riemkeae (terminal-Ediacaran tube animal, Nama Group) for the map: the
 small, slender Cloudina - a dense tuft of many thin cone-in-cone tubes (only about 0.3-1.3 mm
 wide, versus 2.5-6.5 mm in C. hartmannae), each a long stack of small, gently flared calcite
-collars, crowding up out of a dark microbial mat and leaning every which way, with toppled tubes
+collars, crowding up from the sea floor and leaning every which way, with toppled tubes
 lying among them. Much finer and more numerous than the hartmannae clump, so it reads as a
-bristly white turf rather than a few stout tubes. Cream-white on the olive-grey mat.
+bristly white turf rather than a few stout tubes. Cream-white; the microbial mat is not modelled.
 Fixed style: pivot at the base (z = 0). Shared tube/cluster code lives in nh_cloudina.py.
 
 Usage:
@@ -30,7 +30,7 @@ STYLE = cl.TubeStyle(
 
 def build():
     return cl.cluster(STYLE, SEED, count=19, radius=0.30, tilt=(5, 45), lying=3, fragments=0,
-                      name="CloudinaRiemkeae")
+                      name="CloudinaRiemkeae", mat=False)
 
 
 if __name__ == "__main__":

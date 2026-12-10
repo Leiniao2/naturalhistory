@@ -1,7 +1,7 @@
 """
 Procedural Thectardis avalonensis (Ediacaran possible sponge) for the map, Fixed style.
 
-Tall, slender inverted cones, point down in the sediment and widening upward to an open,
+Tall, slender inverted cones, point down and widening upward to an open,
 rimmed top, a simple sponge-like shape that may have pumped water up through its walls and
 out of the top. A stand of three cones; olive-grey with fine pores, dark open top.
 Pivot at the base (z = 0), faces -Y.
@@ -50,7 +50,6 @@ def cone(H, R):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.55)
     for x, y, H, R, yaw, lean in [(0.0, 0.05, 1.5, 0.24, 0, 4), (0.3, -0.18, 1.0, 0.17, 30, -8), (-0.28, -0.12, 0.72, 0.13, 60, 10)]:
         p = cone(H, R)
         ep.place(p[0], x, y, yaw, lean, z=-0.05)

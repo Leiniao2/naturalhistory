@@ -1,7 +1,7 @@
 """
 Procedural Cambroctoconus kyrgyzstanicus (middle Cambrian, Stage 5 / Amgan, Sauk Tanga, Alay
 Range, Kyrgyzstan) for the map: a little group of slender, horn-shaped octagonal cups with
-strongly ribbed corners and deep calyces, standing on a patch of shelly sediment.
+strongly ribbed corners and deep calyces, each on its own small holdfast.
 
 Described by Peel (in Geyer et al. 2014) from bituminous coquinoid limestones at Sauk Tanga.
 The diagnosis, as summarised later (Peel 2017), is a trochoidal (horn-shaped) corallum about
@@ -34,10 +34,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 import nh_cambroctoconus as cc  # noqa: E402
 
 SEED = 4
@@ -76,12 +75,6 @@ def build():
                                septa="spines", septum_len=0.30, rot=rng.uniform(0, 0.8), seed=i * 2.3)
         mb.add(bm)
         mb.add(*cc.holdfast((x, y, 0.0), 0.06 + 0.25 * r_rim, PAL, height=0.035, seed=i * 1.9))
-    # shelly, bituminous lime-mud patch
-    patch = nh.ellipsoid((0.04, 0.0, -0.03), (0.52, 0.50, 0.05), subdivisions=2,
-                         deform=lambda n: 1.0 + 0.15 * noise.noise(n * 2.0 + Vector((2, 9, 4))))
-    mb.add(patch, lambda co, n: nh.lerp((0.36, 0.33, 0.29), (0.48, 0.44, 0.38),
-                                        0.5 + 0.5 * noise.noise(co * 11)))
-    nc.rubble(mb, rng, 0.25, 0.55, count=7, size=(0.03, 0.06))
     obj = mb.to_object("CambroctoconusKyrgyzstanicus", roughness=0.8)
     nh.ground_to_zero(obj)
     return obj

@@ -1,13 +1,13 @@
 """
 Procedural Cyclomedusa davidi (Ediacaran concentric disc) for the map: a low, flat, roughly
-circular disc lying on a patch of wrinkled microbial-mat seafloor, with a smaller disc beside it.
+circular disc lying on the seafloor, with a smaller disc beside it.
 
 Once taken for a fossil jellyfish (hence the name), Cyclomedusa is now usually read as the
 holdfast of a frond or a microbial structure, so it is modelled as a sessile, slightly domed
 pad: a raised central boss ringed by a groove, then many concentric ridges that get lower and
 broader toward the margin, crossed by faint radial grooves, all a little irregular. The disc is a
 polar grid displaced by that profile, with a flat buried underside; vertex colours darken the
-furrows and lighten the ridge crests. Muted ochre-tan on an olive-grey mat.
+furrows and lighten the ridge crests. Muted ochre-tan.
 Fixed style: pivot at the base (z = 0).
 
 Usage:
@@ -40,7 +40,6 @@ DISC = (0.66, 0.52, 0.36)
 FURROW = (0.38, 0.28, 0.19)   # ring grooves
 BOSS = (0.74, 0.58, 0.40)
 MAT = (0.42, 0.40, 0.28)      # olive microbial mat
-SAND = (0.66, 0.60, 0.46)
 
 
 def profile(r, a, seed):
@@ -66,7 +65,7 @@ def disc(cx, cy, radius, nr, na, seed):
     """Polar-grid disc: displaced top surface plus a flat, buried underside."""
     bm = bmesh.new()
     vcol = {}
-    z0 = mat_height(cx, cy) + 0.004                       # sit on the mat surface
+    z0 = 0.004                                            # sit on the sea floor
     centre = bm.verts.new((cx, cy, z0 + profile(0.0, 0.0, seed)[0] * radius))
     vcol[centre] = BOSS
     rings = []
@@ -106,39 +105,14 @@ def disc(cx, cy, radius, nr, na, seed):
     return bm, vcol
 
 
-MAT_C, MAT_R = (0.12, 0.1, -0.02), (1.0, 0.86, 0.035)   # microbial-mat patch ellipsoid
-
-
-def mat_height(x, y):
-    """Top of the (undeformed) mat ellipsoid at (x, y)."""
-    d = ((x - MAT_C[0]) / MAT_R[0]) ** 2 + ((y - MAT_C[1]) / MAT_R[1]) ** 2
-    return MAT_C[2] + MAT_R[2] * math.sqrt(max(0.0, 1.0 - d))
-
-
-def seafloor(mb):
-    """Low, lumpy microbial-mat patch with 'elephant skin' wrinkles."""
-    bm = nh.uv_ellipsoid(MAT_C, MAT_R, 32, 8,
-                         deform=lambda n: 1.0 + 0.04 * noise.noise(n * 4.0 + Vector((5.0, 2.0, 9.0))))
-
-    def col(co, n):
-        m = noise.noise(co * 5.0) * 0.5 + 0.5
-        wrinkle = abs(noise.noise(co * 18.0))
-        c = nh.lerp(MAT, SAND, 0.3 + 0.4 * m)
-        c = nh.lerp(c, (0.30, 0.30, 0.20), nh.smoothstep(0.08, 0.0, wrinkle) * 0.5)
-        return nh.lerp(c, SAND, nh.smoothstep(0.5, 0.8, math.hypot((co.x - 0.12) / 1.0, (co.y - 0.1) / 0.86)))
-
-    mb.add(bm, col)
-
-
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    seafloor(mb)
     for cx, cy, radius, nr, na in DISCS:
         bm, vcol = disc(cx, cy, radius, nr, na, rng.uniform(0, 50))
         nf.add_colored(mb, bm, vcol)
     obj = mb.to_object("Cyclomedusa", roughness=0.75)
-    for v in obj.data.vertices:  # flatten the buried undersides of the mat and discs
+    for v in obj.data.vertices:  # flatten the buried undersides of the discs
         v.co.z = max(v.co.z, -0.012)
     nh.ground_to_zero(obj)
     return obj

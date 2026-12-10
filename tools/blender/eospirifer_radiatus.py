@@ -7,8 +7,8 @@ An early "winged" lamp shell, but with only short, rounded wings: a moderately w
 hinge line, a rounded, transversely oval outline, a deep ventral valve with a curved
 beak and a low triangular interarea, a smooth, broad fold and sulcus at the front, and
 many fine, low radiating ribs (costellae) on the flanks - hence "radiatus". Inside, a
-pair of spiral supports held its feeding tentacles. Three shells lying on grey reef mud,
-one gaping to show its spiralia. Built with nh_brachiopod.spiriferid.
+pair of spiral supports held its feeding tentacles. Three shells lying on the sea floor
+(no mud modelled, only the animals), one gaping to show its spiralia. Built with nh_brachiopod.spiriferid.
 Fixed style: pivot on the sea floor, facing -Y.
 
 Usage:
@@ -50,19 +50,18 @@ GREY = ((0.66, 0.64, 0.58), (0.45, 0.44, 0.40))   # greyer shells mixed in
 
 def build():
     mb = nh.MeshBuilder()
-    height = br.seabed(mb, 0.95, MUD, seed=11, base=0.03, relief=0.012, n_r=12, n_a=48, oval=0.8)
     for i, (x, y, yaw, tilt, gape, spir, k, grey) in enumerate(SHELLS):
         spec = replace(SPEC, width=SPEC.width * k, length=SPEC.length * k, dorsal_h=SPEC.dorsal_h * k,
                        ventral_h=SPEC.ventral_h * k, fold_h=SPEC.fold_h * k, uplift=SPEC.uplift * k,
                        rib_amp=SPEC.rib_amp * k, beak=SPEC.beak * k, interarea=SPEC.interarea * k,
                        shell=nh.lerp(SPEC.shell, GREY[0], grey), shell_dark=nh.lerp(SPEC.shell_dark, GREY[1], grey))
         parts = br.spiriferid(spec, seed=i + 1, gape=math.radians(gape), spiralia=spir)
-        # shell centre sits a little in front of the beak; rest it on the mud, slightly sunk
+        # shell centre sits a little in front of the beak; rest it on the ground (z = 0)
         rot = Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(tilt), 4, "X")
         centre = Matrix.Translation(Vector((0, spec.length * 0.4, 0)))
         m = rot @ centre
         zmin = min((m @ v.co).z for bm, _c in parts for v in bm.verts)
-        m = Matrix.Translation(Vector((x, y, height(x, y) - zmin - 0.025 * k))) @ m
+        m = Matrix.Translation(Vector((x, y, -zmin))) @ m
         br.place(mb, parts, m)
     return br.finish(mb, NAME, roughness=0.65)
 

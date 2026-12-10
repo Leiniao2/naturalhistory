@@ -3,7 +3,7 @@ Procedural Triticispongia diagonata (early Cambrian hexactinellid glass sponge f
 Mehl & Reitner in Steiner et al., 1993) for the map: a small, ovoid, wheat-grain-shaped
 ("Triticum" = wheat) thin-walled sac with a narrow osculum at its tip, its wall a diagonal
 lattice of cross-shaped spicules ("diagonata"), a few long spicules sticking out of the wall
-and a short tuft at the base, on a little patch of dark mud.
+and a short tuft at the base.
 
 Compared with Diagoniella (an elongate open cone on a long root tuft) this is a closed,
 plump grain: widest a little below the middle, tapering to a small rounded osculum, with a
@@ -70,7 +70,7 @@ def build():
         top = out * 0.02 + Vector((0, 0, LIFT + 0.06))
         tip = out * rng.uniform(0.1, 0.17) + Vector((0, 0, rng.uniform(0.0, 0.01)))
         nds.spicule(mb, [top, top.lerp(tip, 0.5) + Vector((0, 0, -0.01)), tip], 0.007, SPIC_BASE, SPIC_TIP, sides=3)
-    return nds.finish(mb, "Triticispongia", rng, mud=(0.3, 0.5), mud_count=6, mud_size=(0.03, 0.06))
+    return nds.finish(mb, "Triticispongia", rng, mud=None)
 
 
 if __name__ == "__main__":

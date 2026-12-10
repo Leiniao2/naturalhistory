@@ -5,8 +5,8 @@ Procedural Fordilla troyensis (Early Cambrian), the earliest known bivalve, for 
 A tiny clam, about 4 mm long: two smooth, thin, laterally compressed valves of equal
 size, longer than high, with the beaks (umbones) set forward and low, a straight hinge
 along the top and fine concentric growth lines. The valves gape a little along the
-bottom, where a pale muscular foot reaches down into the sediment; the shell sits half
-sunk in a low mound of sand. Colours are speculative: a pale horn-brown shell with
+bottom, where a pale muscular foot reaches down and forward; the shell stands on its
+lower edge. Colours are speculative: a pale horn-brown shell with
 darker growth bands.
 
 Usage:
@@ -28,13 +28,11 @@ SHELL = (0.78, 0.66, 0.48)
 SHELL_DARK = (0.52, 0.40, 0.28)
 BEAK = (0.62, 0.50, 0.36)
 FOOT = (0.92, 0.74, 0.62)
-SAND = (0.80, 0.74, 0.60)
-SAND_DARK = (0.66, 0.60, 0.48)
 
 LENGTH = 0.62   # half-length of the shell (along Y)
 HEIGHT = 0.42   # half-height (along Z)
 WIDTH = 0.24    # half-width across both valves (along X)
-BASE_Z = 0.30   # centre height of the shell above the ground (half sunk)
+BASE_Z = 0.30   # centre height of the shell (re-grounded on its lowest point)
 BEAK_Y = -0.26  # beaks forward of the middle
 GAPE = 0.035    # the valves stand apart this much along the bottom
 
@@ -81,20 +79,9 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(*shell())
 
-    # the foot pushes down out of the gape into the sand, toward the front
+    # the foot pushes down out of the gape, toward the front
     foot = [(0, -0.10, BASE_Z - 0.20), (0, -0.22, BASE_Z - 0.34), (0, -0.34, BASE_Z - 0.40), (0, -0.44, BASE_Z - 0.40)]
     mb.add(nh.tube(foot, [0.06, 0.07, 0.06, 0.0], sides=10, scale_xy=(0.7, 1.0)), FOOT)
-
-    # a low mound of sand the clam sits in
-    def mound(n):
-        return 1.0 + 0.06 * math.sin(n.x * 9.0) * math.cos(n.y * 7.0)
-
-    sand = nh.ellipsoid((0, 0, 0.0), (0.62, 0.95, 0.20), subdivisions=3, deform=mound)
-
-    def sand_col(co, n):
-        return nh.lerp(SAND_DARK, SAND, nh.smoothstep(-0.05, 0.15, co.z))
-
-    mb.add(sand, sand_col)
 
     obj = mb.to_object("Fordilla", roughness=0.6)
     nh.ground_to_zero(obj)

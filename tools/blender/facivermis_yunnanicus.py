@@ -1,8 +1,7 @@
 """
 Procedural Facivermis yunnanicus (early Cambrian luolishaniid lobopodian, Chengjiang, ~7 cm).
 
-A slender, annulated, worm-like body standing up out of a short tube set in a low mud
-mound: its swollen, legless rear end is lodged in the tube, while the front carries five
+A slender, annulated, worm-like body standing up out of a short tube: its swollen, legless rear end is lodged in the tube, while the front carries five
 pairs of long, slender, spiny arms raised up and out like a feeding basket round a small
 head. Pinkish flesh with paler spines, a grey-brown tube. Fixed style: pivot on the
 seabed (z = 0).
@@ -27,7 +26,6 @@ BODY = (0.84, 0.56, 0.50)
 DARK = (0.60, 0.34, 0.30)
 SPINE = (0.96, 0.88, 0.76)
 TUBE = (0.48, 0.42, 0.34)
-MUD = (0.56, 0.50, 0.40)
 
 
 def axis(t):
@@ -61,10 +59,6 @@ def build():
                                     r=0.003, sides=3), SPINE, smooth=False)
     tube = nh.tube([(0, 0, -0.02), (0, 0, 0.12), (0, 0, 0.2)], [0.085, 0.09, 0.095], sides=14)
     mb.add(tube, kit.mottled(TUBE, 0.2, 18))
-    mound = nh.uv_ellipsoid((0, 0, 0), (0.3, 0.3, 0.08), segments=24, rings=8)
-    for v in mound.verts:
-        v.co.z = max(v.co.z, 0.0)
-    mb.add(mound, kit.mottled(MUD, 0.15, 8))
     return ec.ground(mb.to_object("Facivermis", roughness=0.55))
 
 

@@ -3,11 +3,12 @@ Procedural Goniophyllum pyramidale (mid-Silurian solitary rugose coral of Gotlan
 Wenlock Limestone of England, a few centimetres tall) for map colonies (Fixed style).
 
 A four-sided "box coral": a solitary corallite shaped like an upside-down square pyramid,
-tip in the sediment, with growth wrinkles across its flat faces and a deep square calice
+tip down on the sea floor, with growth wrinkles across its flat faces and a deep square calice
 that could be shut with four triangular lid plates (an operculum of one large and three
 smaller plates) - an armoured door for the polyp. The group shows one coral with its lids
 lifted and the polyp's ring of tentacles out, and two with their lids shut. Grey-buff
-skeleton, darker lids, pink-orange polyp. Faces -Y, pivot on the ground.
+skeleton, darker lids, pink-orange polyp. Only the corals are modelled (no sediment), each
+standing on its tip. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/goniophyllum_pyramidale.py -- [--render out.png]
@@ -108,9 +109,8 @@ CORALS = ((0.0, -0.05, 0.0, 10, 0, True, 1.0), (-0.40, 0.30, 0.0, -14, 25, False
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 1.0, ((0.42, 0.40, 0.34), (0.56, 0.53, 0.46)))
     for x, y, z, tilt, yaw, open_lids, k in CORALS:
-        m = Matrix.Translation(Vector((x, y, -0.10 * k))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \
+        m = Matrix.Translation(Vector((x, y, z))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \
             @ Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Scale(k, 4)
         corallite(mb, m, open_lids)
     obj = mb.to_object(NAME, roughness=0.6)

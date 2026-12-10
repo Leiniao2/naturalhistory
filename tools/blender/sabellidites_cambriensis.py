@@ -2,7 +2,7 @@
 Procedural Sabellidites cambriensis (latest Ediacaran tube worm) for the map, Fixed style.
 
 Long, thin, flexible tubes of tough organic material, finely ringed and bending as they rise
-from the mat or lie sprawled over it, built by a small worm-like animal that may be one of
+from the sea floor or lie sprawled on it, built by a small worm-like animal that may be one of
 the first annelids. A tangle of eleven tubes; dark chestnut with paler rings and open tops.
 Pivot at the base (z = 0), faces -Y.
 
@@ -52,7 +52,6 @@ def tube(rng, start, d, L, r, n=18):
 def build():
     rng = random.Random(14)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.65)
     for i in range(11):
         a, rr = rng.uniform(0, math.tau), rng.uniform(0, 0.42)
         p = (math.cos(a) * rr, math.sin(a) * rr, 0.0)

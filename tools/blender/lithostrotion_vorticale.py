@@ -6,7 +6,8 @@ A low, rounded fasciculate colony: a dense bundle of several dozen slender, cyli
 corallites growing up side by side from a shared base on the sea floor, some splitting into
 two, each tube ringed with fine growth wrinkles. Every open top shows a cup with radiating
 septa and a raised central columella, and the living polyp spreads a crown of short orange-
-brown tentacles. Tan / grey-brown stony tubes. Faces -Y, pivot on the ground.
+brown tentacles. Tan / grey-brown stony tubes. Only the colony is modelled (no sea-floor patch). Faces -Y,
+pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/lithostrotion_vorticale.py -- [--render out.png]
@@ -31,8 +32,6 @@ SEPTA = (0.80, 0.72, 0.58)
 POLYP = (0.82, 0.46, 0.18)
 POLYP_TIP = (0.95, 0.75, 0.45)
 BASE = (0.40, 0.36, 0.30)
-SEABED = (0.52, 0.50, 0.42)
-SEABED_DARK = (0.38, 0.37, 0.32)
 R = 0.036   # corallite radius
 
 
@@ -79,10 +78,6 @@ def build():
     rng = random.Random(3)
     mb = nh.MeshBuilder()
 
-    def bed(n):
-        return 1.0 + 0.12 * noise.noise(n * 2.5)
-    mb.add(nh.ellipsoid((0, 0, 0.01), (0.70, 0.64, 0.05), subdivisions=3, deform=bed),
-           lambda co, n: nh.lerp(SEABED_DARK, SEABED, 0.5 + 0.5 * noise.noise(co * 8.0)))
     # shared base of old, dead corallite stumps
     mb.add(nh.ellipsoid((0, 0, 0.05), (0.42, 0.38, 0.09), 2, deform=lambda n: 1 + 0.1 * noise.noise(n * 4)), BASE)
 

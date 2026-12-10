@@ -1,7 +1,7 @@
 """
 Procedural Charnia masoni (Ediacaran rangeomorph frond) for the map: a small cluster of three
-upright, leaf-shaped fronds of different heights, each on a short stalk rising from a buried
-disc holdfast on a patch of microbial-mat seafloor.
+upright, leaf-shaped fronds of different heights, each on a short stalk rising from a
+disc holdfast.
 
 Each frond is two half-blades either side of a raised central axis. A half-blade is a grid laid
 along its primary branches - oblique ridges that sweep up and out from the axis, offset by half
@@ -42,7 +42,6 @@ FURROW = (0.34, 0.18, 0.12)   # deep primary furrows
 AXIS = (0.66, 0.42, 0.29)     # central axis / stalk
 STALK = (0.58, 0.38, 0.27)
 DISC = (0.52, 0.40, 0.30)
-MAT = (0.42, 0.40, 0.28)      # olive microbial mat
 SAND = (0.66, 0.60, 0.46)
 
 # (x, y, height, yaw degrees, lean degrees) for each frond in the cluster
@@ -168,25 +167,9 @@ def place(bm, x, y, yaw, lean):
     return bm
 
 
-def seafloor(mb, rng):
-    """Low, lumpy microbial-mat patch the cluster is rooted in."""
-    bm = nh.uv_ellipsoid((0.0, 0.12, -0.03), (0.72, 0.58, 0.06), 28, 8,
-                         deform=lambda n: 1.0 + 0.08 * noise.noise(n * 4.0 + Vector((2.0, 5.0, 1.0))))
-
-    def col(co, n):
-        m = noise.noise(co * 6.0) * 0.5 + 0.5
-        wrinkle = abs(noise.noise(co * 22.0))
-        c = nh.lerp(MAT, SAND, 0.3 + 0.4 * m)
-        c = nh.lerp(c, (0.30, 0.30, 0.20), nh.smoothstep(0.08, 0.0, wrinkle) * 0.5)  # "elephant skin" wrinkles
-        return nh.lerp(c, SAND, nh.smoothstep(0.45, 0.72, math.hypot(co.x, co.y - 0.12) / 0.72))
-
-    mb.add(bm, col)
-
-
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    seafloor(mb, rng)
     for x, y, h, yaw, lean in FRONDS:
         parts, axis, stalk, disc, disc_r = frond(mb, h, rng)
         for bm, vcol in parts:
@@ -198,7 +181,7 @@ def build():
         mb.add(place(disc, x, y, yaw, 0.0),
                lambda co, n, x=x, y=y, f=f: f(Vector((co.x - x, co.y - y, co.z)), n))
     obj = mb.to_object("Charnia", roughness=0.7)
-    for v in obj.data.vertices:  # flatten the buried undersides of the mat and holdfasts
+    for v in obj.data.vertices:  # flatten the buried undersides of the holdfasts
         v.co.z = max(v.co.z, -0.012)
     nh.ground_to_zero(obj)
     return obj

@@ -108,7 +108,8 @@ def crinoid(name, stem_h=1.2, stem_r=0.035, cup_h=0.12, arm_len=0.55, forks=2, s
             body=(0.72, 0.62, 0.66), dark=(0.46, 0.36, 0.42), arm=(0.80, 0.68, 0.70),
             mud=((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)), sway=0.08):
     mb = nh.MeshBuilder()
-    mud_patch(mb, 0.35, mud)
+    if mud:  # mud=None leaves out the sediment patch (the animal only)
+        mud_patch(mb, 0.35, mud)
     # holdfast: a few root-like radix branches
     for k in range(5):
         a = k / 5 * math.tau + 0.3
@@ -170,9 +171,12 @@ def crinoid(name, stem_h=1.2, stem_r=0.035, cup_h=0.12, arm_len=0.55, forks=2, s
 
 def seastar(name, R=0.75, r_disc=0.22, arm_w=0.16, height=0.08,
             plate=(0.82, 0.62, 0.44), plate_dark=(0.58, 0.38, 0.24), marginal=(0.90, 0.76, 0.58),
-            mud=((0.36, 0.34, 0.30), (0.50, 0.47, 0.41))):
+            mud=None):
+    """A five-armed sea star resting on the sea floor (z = 0); mud=(colour, colour) also lays a
+    patch of sediment under it (off by default: only the animal is modelled)."""
     mb = nh.MeshBuilder()
-    mud_patch(mb, R * 1.15, mud)
+    if mud:
+        mud_patch(mb, R * 1.15, mud)
     z0 = 0.02
     # disc
     mb.add(nh.ellipsoid((0, 0, z0 + height * 0.3), (r_disc, r_disc, height * 0.8), subdivisions=3),

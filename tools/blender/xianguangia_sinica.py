@@ -1,14 +1,14 @@
 """
 Procedural Xianguangia sinica (early Cambrian, Chengjiang biota, Yunnan, ~518 Ma) for the map: a
-little group of anemone-like polyps on a patch of mud, each a ribbed column on a bowl-shaped
+little group of anemone-like polyps, each a ribbed column on a bowl-shaped
 basal disc, crowned by eighteen long, feathery tentacles.
 
 Described by Chen & Erdtmann (1991) and long reconstructed as a sea-anemone-like stem
 anthozoan; later work (Zhao et al. 2019, and a 2023 study of 88 specimens) argued it is instead
 a sessile, suspension-feeding relative of comb jellies, so its affinity is debated. The anatomy
 modelled here is the part both readings agree on:
-  * a bowl-shaped basal attachment disc, probably partly buried in the sediment (shown sunk
-    into a low mud mound);
+  * a bowl-shaped basal attachment disc, probably partly buried in the sediment (the sediment
+    is not modelled; each disc rests on z = 0);
   * a cylindrical 'column', slightly widening upward, with eighteen longitudinal ridges: the
     2023 study found that the column is formed by the sheathed lower parts of the eighteen
     tentacles, so each ridge here runs up into one tentacle;
@@ -19,7 +19,7 @@ modelled here is the part both readings agree on:
     the polyps are shown open, tentacles arching out and drooping at the tips, and one closed,
     its tentacles gathered upward into a tight bundle (pinnules hidden).
 Colours are unknown; muted salmon-buff with paler, cream pinnules.
-Fixed style: pivot at the base of the mud mound (z = 0).
+Fixed style: pivot at the base of the polyps (z = 0).
 
 Usage:
   blender --background --python tools/blender/xianguangia_sinica.py -- [--render out.png]
@@ -45,7 +45,6 @@ SIDES = 36            # column segments around (two per tentacle sheath)
 COL_H = 0.55          # column height above the basal disc
 COL_R0, COL_R1 = 0.075, 0.10   # column radius at the base and at the crown
 DISC_R = 0.14         # basal disc radius
-MOUND_Z = 0.05        # mud surface height (the basal discs sit just below it)
 TENT_LEN = 0.52
 TENT_STEPS = 5
 PINNULES = 8          # per side, per tentacle
@@ -64,8 +63,6 @@ MOUTH = (0.42, 0.24, 0.20)
 TENT_BASE = (0.76, 0.56, 0.44)
 TENT_TIP = (0.90, 0.78, 0.64)
 PINNULE = (0.93, 0.86, 0.74)      # pale, cream fringe
-MUD = (0.40, 0.34, 0.27)
-MUD_LIGHT = (0.53, 0.46, 0.36)
 
 
 def ridge(a):
@@ -190,26 +187,17 @@ def polyp(rng, opened):
     return mb.bm
 
 
-def mound(rng):
-    seed = Vector((rng.random() * 40, rng.random() * 40, 3.0))
-    bm = nh.uv_ellipsoid((0.06, -0.12, 0.0), (0.72, 0.62, MOUND_Z), segments=28, rings=6,
-                         deform=lambda n: 1.0 + 0.12 * noise.noise(n * 2.0 + seed))
-
-    def color(co, n):
-        return nh.lerp(MUD, MUD_LIGHT, 0.5 + 0.5 * noise.noise(co * 10 + seed))
-    return bm, color
-
-
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    mb.add(*mound(rng))
     for x, y, s, opened, az, lean in POLYPS:
         bm = polyp(rng, opened)
         axis = Vector((-math.sin(math.radians(az)), math.cos(math.radians(az)), 0))
-        m = (Matrix.Translation((x, y, MOUND_Z - 0.02)) @ Matrix.Rotation(math.radians(lean), 4, axis)
+        m = (Matrix.Translation((x, y, 0.0)) @ Matrix.Rotation(math.radians(lean), 4, axis)
              @ Matrix.Rotation(rng.uniform(0, math.tau), 4, "Z") @ Matrix.Scale(s, 4))
         nh.transform(bm, m)
+        zmin = min(v.co.z for v in bm.verts)   # each basal disc rests on the floor
+        nh.transform(bm, Matrix.Translation((0, 0, -zmin)))
         mb.add(bm)
     obj = mb.to_object("Xianguangia", roughness=0.5)
     nh.ground_to_zero(obj)

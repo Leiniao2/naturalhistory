@@ -1,7 +1,7 @@
 """
 Procedural Nailiana elegans (early Cambrian stem-group anthozoan, Chengjiang biota, Yunnan)
-for the map: a slender, sea-anemone-like polyp whose lower column is dug into a low mound of
-mud, crowned by eight long, unbranched, prehensile tentacles.
+for the map: a slender, sea-anemone-like polyp whose lower column tapers to a narrow, burrowing
+base, crowned by eight long, unbranched, prehensile tentacles.
 
 Not a sponge: Ou et al. (2022, The Innovation) described it as a soft-bodied polyp in the stem
 lineage of Anthozoa, from the Yu'anshan Member (Heilinpu Formation, Cambrian Stage 3, ~520 Ma)
@@ -10,14 +10,14 @@ description:
   * a slender, extensible, gently bending cylindrical column with 6-12 fine longitudinal
     grooves (10 here, in relief and as darker lines);
   * the aboral end tapering into the sediment (the column probably anchored the animal by
-    peristaltic burrowing), shown as a narrow base sunk into a small mud mound;
+    peristaltic burrowing), shown as a narrow, rounded base (the sediment is not modelled);
   * the upper column swollen around the gastric cavity (often preserved dark in the fossils,
     hinted here by a slightly darker, warmer band);
   * a circular oral disc with a raised central mouth protuberance, ringed by a single whorl of
     eight long, smooth, tapering tentacles: some arch out and droop, some hang loose, as if
     groping for prey (one fossil holds a lingulid brachiopod in its tentacles).
 Colours are unknown; pale salmon-buff, like many living anemones, with a darker mouth.
-Fixed style: pivot at the base of the mud mound (z = 0).
+Fixed style: pivot at the base of the column (z = 0).
 
 Usage:
   blender --background --python tools/blender/nailiana_elegans.py -- [--render out.png]
@@ -42,7 +42,7 @@ SIDES = 40            # column segments around
 GROOVES = 10          # longitudinal striae on the column (6-12 in the fossils)
 GROOVE_DEPTH = 0.07   # as a fraction of the radius
 BEND = 0.16           # sideways offset of the oral end (column leans and curves)
-MOUND_Z = 0.07        # mud surface height around the column
+STAIN_Z = 0.07        # top of the darker, mud-stained lower column
 # column profile (radius, height): narrow buried aboral end -> slender trunk -> gastric bulge
 # -> oral margin -> oral disc -> mouth protuberance
 PROFILE = [
@@ -67,8 +67,6 @@ DISC = (0.94, 0.74, 0.62)         # oral disc
 MOUTH = (0.52, 0.24, 0.20)        # mouth protuberance
 TENT_BASE = (0.90, 0.64, 0.52)
 TENT_TIP = (0.98, 0.90, 0.82)
-MUD = (0.42, 0.35, 0.26)
-MUD_LIGHT = (0.56, 0.48, 0.36)
 
 
 def bend(p):
@@ -123,7 +121,7 @@ def column():
         if z > 0.9 and n.z > 0.3:
             # oral disc and mouth protuberance
             return nh.lerp(DISC, MOUTH, nh.smoothstep(0.05, 0.03, r))
-        c = nh.lerp(COLUMN_LOW, COLUMN, nh.smoothstep(MOUND_Z, 0.35, z))
+        c = nh.lerp(COLUMN_LOW, COLUMN, nh.smoothstep(STAIN_Z, 0.35, z))
         c = nh.lerp(c, GUT, 0.55 * nh.smoothstep(0.55, 0.68, z) * nh.smoothstep(0.88, 0.78, z))
         g = groove(a) * nh.smoothstep(0.88, 0.8, z)
         return nh.lerp(c, GROOVE, 0.7 * g)
@@ -158,21 +156,9 @@ def tentacle(rng, a, length, elev0, curl, side_curl):
     return bm, color
 
 
-def mound(rng):
-    seed = Vector((rng.random() * 40, rng.random() * 40, 3.0))
-    bm = nh.ellipsoid((0.0, 0.0, 0.0), (0.30, 0.27, MOUND_Z), subdivisions=3,
-                      deform=lambda n: 1.0 + 0.15 * noise.noise(n * 2.0 + seed))
-
-    def color(co, n):
-        k = 0.5 + 0.5 * noise.noise(co * 12 + seed)
-        return nh.lerp(MUD, MUD_LIGHT, k)
-    return bm, color
-
-
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    mb.add(*mound(rng))
     mb.add(*column())
     off = rng.uniform(0, math.tau)
     for i, (length, e0, curl, sc) in enumerate(TENTACLES):

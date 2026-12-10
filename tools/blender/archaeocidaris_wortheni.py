@@ -5,8 +5,8 @@ urchin with a test about 5 cm across) for map colonies (Fixed style).
 A round, somewhat flattened purple-brown test: five narrow ambulacral zones of small plates
 alternate with five broad interambulacra, each of two columns of large plates; every large
 plate carries one big rounded tubercle with a long, stout, buff spine banded darker and
-covered in small thorns. Far fewer but much longer spines than a modern urchin. It stands on
-a small patch of sandy sea floor. Faces -Y, pivot on the ground.
+covered in small thorns. Far fewer but much longer spines than a modern urchin. It rests on
+its short lower spines. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/archaeocidaris_wortheni.py -- [--render out.png]
@@ -35,9 +35,6 @@ TUBERCLE = (0.72, 0.56, 0.48)
 SPINE_A = (0.70, 0.56, 0.36)
 SPINE_B = (0.34, 0.22, 0.14)
 THORN = (0.80, 0.68, 0.48)
-SAND = (0.62, 0.56, 0.42)
-SAND_DARK = (0.44, 0.40, 0.30)
-SHELL = (0.82, 0.78, 0.68)
 
 
 def tp(d):
@@ -52,15 +49,9 @@ def build():
     rng = random.Random(7)
     mb = nh.MeshBuilder()
 
-    # sandy seabed patch with a few shell bits
-    def sand_def(n):
-        return 1.0 + 0.12 * noise.noise(n * 3.0)
-    mb.add(nh.ellipsoid((0, 0, 0.02), (0.62, 0.58, 0.05), subdivisions=3, deform=sand_def),
-           lambda co, n: nh.lerp(SAND_DARK, SAND, 0.5 + 0.5 * noise.noise(co * 9.0)))
-    for k in range(5):
-        a = rng.uniform(0, math.tau)
-        rr = rng.uniform(0.38, 0.55)
-        mb.add(nh.ellipsoid((math.cos(a) * rr, math.sin(a) * rr, 0.06), (0.035, 0.025, 0.012), 1), SHELL)
+    for _ in range(5):          # keep the spine randomness as before (was a scatter of shell bits)
+        rng.uniform(0, math.tau)
+        rng.uniform(0.38, 0.55)
 
     # test: interambulacra purple-brown, ambulacra paler narrow bands
     def test_col(co, n):

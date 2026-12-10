@@ -5,7 +5,8 @@ colonies (Fixed).
 A heavy, thick, swollen clam 8-12 cm across, rounded-triangular and a little oblique, with the
 beak curled forward and about 20 broad, flat-topped radial ribs separated by narrow grooves; the
 shell cream to light brown. It lived shallowly dug into the sand of warm Eocene seas, filtering
-water: three shells standing in the sand. Pivot on the sea floor, facing -Y.
+water: three shells standing half dug in (the parts below the sea floor flattened just under
+z = 0). Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/venericardia_planicosta.py -- [--render out.png]
@@ -54,7 +55,6 @@ def col(p, n):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.sand(mb, 0.95, ((0.62, 0.58, 0.46), (0.72, 0.68, 0.56)))
     for x, y, yaw, sink, k in ((0.0, -0.12, -40, 0.10, 1.0), (-0.48, 0.30, 35, 0.16, 0.75), (0.46, 0.34, -130, 0.12, 0.8)):
         m = (Matrix.Translation((x, y, 0.40 * k - sink)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(-6), 4, "Y") @ Matrix.Scale(k * 0.8, 4))

@@ -6,8 +6,9 @@ Long, straight, narrow, parallel-sided shells 15-20 cm long and about seven time
 wide, like the handle of a cut-throat razor, both ends squarely rounded and the valves gaping a
 little at each end: glossy olive-yellow, split by a diagonal line from the beak (near the front
 end) to the far corner: above it brown-olive with dark transverse growth bands, below it pale
-yellow with fine lines along the shell. Four stand upright half out of the sand, the short,
-fused cream siphons with fringed brown tips at their tops; one lies on the sand beside them.
+yellow with fine lines along the shell. Four stand upright as if half out of the sand (cut flat at
+the sea-floor level, no sand modelled), the short, fused cream siphons with fringed brown tips
+at their tops; one lies on its side beside them. Only the animals are modelled.
 Pivot on the sea floor, facing -Y.
 
 Usage:
@@ -75,14 +76,13 @@ def razor(mb, m, siphon=True):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.sand(mb, 1.0, ((0.74, 0.68, 0.52), (0.84, 0.78, 0.62)))
     up = Matrix.Rotation(math.radians(90), 4, "X")      # posterior (+u) up
     for x, y, yaw, lean, k in ((-0.30, -0.20, 10, 4, 1.0), (0.10, 0.18, 70, -6, 0.9),
                                (-0.52, 0.36, -30, 8, 0.85), (0.40, -0.05, 120, 5, 0.8)):
         m = (Matrix.Translation((x, y, 0.06 * k)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(lean), 4, "Y") @ up @ Matrix.Scale(k, 4))
         razor(mb, m)
-    # one dug out, lying on its side on the sand
+    # one dug out, lying on its side
     m = (Matrix.Translation((0.05, -0.55, 0.06)) @ Matrix.Rotation(math.radians(-75), 4, "Z") @
          Matrix.Rotation(math.radians(90), 4, "Y") @ Matrix.Scale(0.85, 4))
     razor(mb, m, siphon=False)

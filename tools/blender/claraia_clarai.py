@@ -5,8 +5,8 @@ again after the end-Permian extinction; China, the Alps, Greenland) for map colo
 Small, thin, almost flat, round scallop-like shells 3-5 cm across: a short straight hinge with
 a small ear in front (the right valve notched beneath it for the byssus) and a low, rounded
 wing behind, the beak barely raised, the surface covered in fine concentric growth ribs. Pale
-buff-grey with darker grey-brown rings, the beak a little rosier. Many lie scattered flat on a
-dark, oxygen-poor black mud floor where little else lives, a few single valves among them
+buff-grey with darker grey-brown rings, the beak a little rosier. Many lie scattered flat (in life on a
+dark, oxygen-poor black mud floor where little else lives), a few single valves among them
 lying hollow side up. Pivot on the sea floor, facing -Y.
 
 Usage:
@@ -29,8 +29,6 @@ BUFF = (0.80, 0.74, 0.62)
 RING = (0.50, 0.44, 0.38)
 ROSY = (0.74, 0.62, 0.56)
 INSIDE = (0.88, 0.85, 0.80)
-MUD = ((0.11, 0.11, 0.10), (0.19, 0.18, 0.16))
-FLAKE = (0.24, 0.23, 0.20)
 
 UMBO = (-0.04, 0.34)
 # round, the hinge a short straight line on top, a little fuller behind (+u)
@@ -98,8 +96,6 @@ def loose_valve(mb, m):
 
 def build():
     mb = nh.MeshBuilder()
-    rnd = sh.seeded(21)
-    sh.mud(mb, 1.0, MUD, seed=9)
     # (x, y, yaw, tilt, scale): scattered flat, a few overlapping
     spots = [(0.00, -0.05, 10, 0, 0.46), (0.42, 0.18, -60, 4, 0.40), (-0.40, 0.25, 75, -3, 0.42),
              (0.30, -0.45, 140, 2, 0.36), (-0.35, -0.38, -120, 3, 0.38), (0.05, 0.50, 200, -4, 0.36),
@@ -113,7 +109,6 @@ def build():
         m = (Matrix.Translation((x, y, 0.035)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Scale(k, 4))
         loose_valve(mb, m)
-    sh.gravel(mb, 0.9, (FLAKE, (0.18, 0.17, 0.15)), rnd, n=10, size=(0.015, 0.03))
     return sh.finish_fixed(mb, NAME, roughness=0.55)
 
 

@@ -1,7 +1,7 @@
 """
 Procedural Cambroctoconus orientalis (middle Cambrian, Drumian, Shandong Province, China) for the
 map: a small, crudely lobed cluster of octagonal, cone-shaped calcareous cups budding from one
-another, each with eight-fold septa in its calyx, on a little patch of reef rubble.
+another, each with eight-fold septa in its calyx.
 
 Park et al. (2011, Nature Communications) described it from coralomorph-sponge-microbial reefs
 of the Zhangxia (Changhia) Formation and proposed it as a stem-group cnidarian whose eight-fold
@@ -34,10 +34,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 import nh_cambroctoconus as cc  # noqa: E402
 
 SEED = 11
@@ -86,12 +85,6 @@ def build():
                                septa="paired", septum_len=0.52, rot=rng.uniform(0, 0.8), seed=i * 3.1)
         mb.add(bm)
     mb.add(*cc.holdfast((0.0, 0.0, 0.0), 0.17, PAL, height=0.05, seed=2.0))
-    # low microbial crust the colony is cemented to, then reef rubble
-    crust = nh.ellipsoid((0.02, 0.0, -0.02), (0.34, 0.30, 0.06), subdivisions=2,
-                         deform=lambda n: 1.0 + 0.2 * noise.noise(n * 2.5 + Vector((4, 1, 7))))
-    mb.add(crust, lambda co, n: nh.lerp((0.46, 0.42, 0.36), (0.58, 0.54, 0.46),
-                                        0.5 + 0.5 * noise.noise(co * 9)))
-    nc.rubble(mb, rng, 0.32, 0.55, count=6, size=(0.04, 0.07))
     obj = mb.to_object("CambroctoconusOrientalis", roughness=0.8)
     nh.ground_to_zero(obj)
     return obj

@@ -6,7 +6,8 @@ up to about 50 cm across made of separate, ribbed tubular branches that fork aga
 again, each ending in a large round cup (corallite) 1-2 cm wide with radiating septa. In
 life each cup held one big fleshy polyp with a ring of tentacles that caught plankton, and
 algae in its tissues fed it with sunlight. Painted cream skeleton with olive-brown polyps
-and pale-tipped tentacles. Fixed style: pivot on the sea floor, faces -Y.
+and pale-tipped tentacles. Only the colony is modelled (no rubble).
+Fixed style: pivot on the sea floor, faces -Y.
 
 Usage:
   blender --background --python tools/blender/thecosmilia_trichotoma.py -- [--render out.png]
@@ -69,7 +70,9 @@ def branch(mb, rng, base, d, length, r, depth):
 def build():
     rng = random.Random(11)
     mb = nh.MeshBuilder()
-    coral.rubble(mb, rng, 0.05, 0.55, count=10)
+    # no rubble (only the colony is modelled); still draw it into a throwaway builder so the
+    # random stream, and with it the colony's shape, stays as before
+    coral.rubble(nh.MeshBuilder(), rng, 0.05, 0.55, count=10)
     for i in range(3):
         a = i / 3 * math.tau + 0.4
         d = Vector((math.cos(a) * 0.35, math.sin(a) * 0.35, 1.0)).normalized()

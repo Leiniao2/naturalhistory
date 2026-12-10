@@ -9,7 +9,7 @@ osculum. Up to about 4 cm tall.
 The fins are built of overlapping flanges, drawn as a saw-toothed outer edge with a fine ring
 banding; the wall between the columns shows faint horizontal "ladder" bundles of spicules. The
 fins are offset 45 degrees from the front so a front view shows the tetraradial cross clearly.
-The root tip sits in a small mound of dark mud. Pale cream fins over a tan body with a dark
+Only the sponge is modelled (no mud): it stands on its root tip. Pale cream fins over a tan body with a dark
 osculum; the living colour is unknown.
 Fixed style: pivot at the base (z = 0), upright.
 
@@ -30,11 +30,10 @@ import bmesh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_vauxia as nv  # noqa: E402  (mud_patch)
 
 SEED = 9
 HEIGHT = 1.45
-Z0 = 0.03            # root tip height (inside the mud mound)
+Z0 = 0.03            # root tip height (ground_to_zero puts the tip at z = 0)
 SIDES = 32
 RINGS = 26
 WALL = 0.02
@@ -52,7 +51,6 @@ FIN_EDGE = (0.98, 0.96, 0.90)
 FIN_LINE = (0.66, 0.58, 0.44)
 VENT = (0.18, 0.13, 0.09)
 RIM = (0.90, 0.84, 0.70)
-MOUND = (0.34, 0.31, 0.27)
 
 
 def radius(t):
@@ -175,10 +173,6 @@ def build():
         for s in (-1, 1):
             mb.add(*fin(phi + s * SPLIT, rng), smooth=False)
         mb.add(*marginal_spicule(phi, rng))
-    # small mound of mud holding the root tip
-    mb.add(nh.ellipsoid((0, 0, 0.0), (0.12, 0.11, 0.05), subdivisions=2,
-                        deform=lambda n: 1.0 + 0.12 * noise.noise(n * 2.5 + warp)), MOUND)
-    nv.mud_patch(mb, rng, 0.25, 0.45, count=6, size=(0.035, 0.065))
     obj = mb.to_object("Takakkawia", roughness=0.7)
     nh.ground_to_zero(obj)
     return obj

@@ -1526,6 +1526,7 @@
       "model": "Models/Species/OceanSunfish",
       "mapStyle": "Swim",
       "mapSwim": "Fins",
+      "mapScale": 1.15,
       "colonySize": 1,
       "genes": [
         { "gene": "clutch_size", "expression": 0.95 },
@@ -1864,6 +1865,7 @@
       "playable": true,
       "model": "Models/Species/Earthworm",
       "mapStyle": "Ground",
+      "mapGait": "Slither",
       "colonySize": 3,
       "mapScale": 0.6,
       "genes": [
@@ -30658,6 +30660,7 @@
       "playable": true,
       "model": "Models/Species/MegascolidesAustralis",
       "mapStyle": "Ground",
+      "mapGait": "Slither",
       "colonySize": 2,
       "mapScale": 0.9,
       "mapDefense": "Hide",

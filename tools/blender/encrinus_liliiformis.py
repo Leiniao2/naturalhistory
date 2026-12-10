@@ -5,7 +5,7 @@ The classic "stone lily" of the German Muschelkalk sea, about 240 million years 
 stem of round, coin-like columnals, a small bowl-shaped cup and a crown of ten thick arms,
 each made of a double zig-zag row of plates, which closed together into a tulip-like bud and
 opened into a fan to strain food from the current. Shown half open. Fixed, pivot on the
-ground (on a patch of shelly mud).
+ground (at the base of its small root-like holdfast).
 
 Output: Assets/Resources/Models/Species/Encrinus.fbx
 """
@@ -35,7 +35,6 @@ def arm_col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.32, ((0.40, 0.37, 0.30), (0.58, 0.54, 0.44)))
     for k in range(4):        # small holdfast
         a = k / 4 * math.tau + 0.4
         mb.add(nh.tube([(0, 0, 0.03), (math.cos(a) * 0.08, math.sin(a) * 0.08, 0.015),

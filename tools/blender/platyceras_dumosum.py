@@ -5,8 +5,8 @@ Procedural Platyceras dumosum (Devonian sea snail, eastern North America) for th
 A cap-shaped, loosely coiled snail about 4 cm across: barely more than one whorl that
 flares quickly into a wide, irregular aperture, its shell set with long hollow spines.
 Platyceras snails lived perched on the cups of crinoids, over the crinoid's anus, feeding on
-its waste for their whole adult life; fossils are often found still in place. Here one sits
-on the calyx of a short-stalked crinoid with its arms folded. Cream shell with rusty spines
+its waste for their whole adult life; fossils are often found still in place. Shown alone
+(the snail only, no host), resting on its aperture. Cream shell with rusty spines
 (colour conjectural). Built with nh_ord_echino.py.
 
 Usage:
@@ -27,8 +27,6 @@ import nh_ord_echino as ec  # noqa: E402
 SHELL = (0.86, 0.78, 0.60)
 CORD = (0.66, 0.54, 0.38)
 SPINE = (0.62, 0.36, 0.20)
-CRINOID = (0.56, 0.44, 0.52)
-CRINOID_DARK = (0.36, 0.26, 0.34)
 
 
 
@@ -49,33 +47,14 @@ def shell_color(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, 0.75, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
-    # crinoid host: short stem, plated calyx, folded arm stubs
-    stem = [Vector((0.03 * math.sin(t * 3), 0, 0.02 + 0.55 * t)) for t in [i / 8 for i in range(9)]]
-    mb.add(nh.tube(stem, [0.07] * 9, sides=6), ec._columnal_color(CRINOID, CRINOID_DARK), smooth=False)
-    for k in range(5):
-        a = k / 5 * math.tau
-        mb.add(nh.tube([(0, 0, 0.04), (math.cos(a) * 0.18, math.sin(a) * 0.18, 0.02), (math.cos(a + 0.4) * 0.3, math.sin(a + 0.4) * 0.3, 0.01)],
-                       [0.05, 0.03, 0.0], sides=5), CRINOID_DARK)
-    top = stem[-1]
-    mb.add(nh.tube([top, top + Vector((0, 0, 0.12)), top + Vector((0, 0, 0.26))], [0.08, 0.2, 0.25], sides=10),
-           lambda co, n: nh.lerp(CRINOID, CRINOID_DARK, 0.5 * nh.smoothstep(0.6, 1.0, abs(math.sin(math.atan2(co.y, co.x) * 2.5)))))
-    for k in range(5):
-        a = k / 5 * math.tau + 0.6
-        b = top + Vector((math.cos(a) * 0.22, math.sin(a) * 0.22, 0.24))
-        mb.add(nh.tube([b, b + Vector((math.cos(a) * 0.08, math.sin(a) * 0.08, 0.12)), b + Vector((math.cos(a) * 0.04, math.sin(a) * 0.04, 0.24))],
-                       [0.06, 0.05, 0.0], sides=6), CRINOID)
-    cup_top = top + Vector((0, 0, 0.26))
-    mb.add(nh.ellipsoid(tuple(cup_top), (0.24, 0.24, 0.06), 2), CRINOID_DARK)
-
-    # the snail on top of the cup, aperture clamped down onto the calyx
+    # the snail alone, resting on its wide, downward-opening aperture
     N = 30
     pts, radii = [], []
     for i in range(N + 1):
         c, r, _phi = coil(i / N)
         pts.append(c)
         radii.append(r if i else 0.0)
-    off = cup_top + Vector((-0.36, 0.0, 0.02))
+    off = Vector((-0.36, 0.0, 0.0))
     sb = nh.tube(pts, radii, sides=16, cap_start=False, cap_end=True)
     nh.transform(sb, Matrix.Translation(off))
     mb.add(sb, shell_color)

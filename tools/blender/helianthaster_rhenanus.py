@@ -33,7 +33,6 @@ ARMS, R, R_DISC, ARM_W, H = 16, 0.82, 0.13, 0.042, 0.05
 
 def build():
     mb = nh.MeshBuilder()
-    ec.mud_patch(mb, R * 1.12, ((0.36, 0.34, 0.30), (0.50, 0.47, 0.41)))
     z0 = 0.02
     mb.add(nh.ellipsoid((0, 0, z0 + H * 0.4), (R_DISC * 1.05, R_DISC * 1.05, H * 0.9), subdivisions=3),
            lambda co, n: nh.lerp(DISC, PLATE_DARK, 0.4 + 0.3 * noise.noise(co * 30)))

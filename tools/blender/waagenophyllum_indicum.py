@@ -5,7 +5,7 @@ A typical reef-building rugose coral of the warm Tethys Ocean: a bushy (phaceloi
 of many slender, cylindrical corallites a few millimetres thick that branch and grow
 upward side by side, each ending in a cup with radiating septa around a small central
 column, from which the polyp spread its tentacles. Cream-tan walls with fine growth
-wrinkles, darker cups, a few polyps out (orange-pink). Mud patch base.
+wrinkles, darker cups, a few polyps out (orange-pink). Only the colony is modelled (no mud).
 Faces -Y, pivot on the sea floor (Fixed style).
 
 Usage:
@@ -30,7 +30,6 @@ CUP = (0.30, 0.22, 0.16)
 SEPTUM = (0.92, 0.88, 0.78)
 POLYP = (0.92, 0.55, 0.42)
 POLYP_TIP = (0.98, 0.85, 0.70)
-MUD = ((0.58, 0.54, 0.46), (0.70, 0.66, 0.56))
 
 
 def wall_col(co, n):
@@ -87,7 +86,6 @@ def grow(mb, rng, base, direction, length, r, depth):
 def build():
     rng = random.Random(11)
     mb = nh.MeshBuilder()
-    oe.mud_patch(mb, 0.70, MUD, seed=4)
     for i in range(22):
         a = rng.uniform(0, math.tau)
         rr = 0.40 * math.sqrt(rng.random())

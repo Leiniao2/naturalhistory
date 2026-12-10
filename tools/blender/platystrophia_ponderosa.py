@@ -6,7 +6,7 @@ Cincinnatian of Ohio, Indiana and Kentucky; shell up to about 4-5 cm wide) for t
 A large, thick, strongly biconvex brachiopod: a straight hinge line a little wider than
 the rounded body with short pointed ears, a few coarse, sharp-crested ribs on each flank,
 a high median fold on the dorsal valve with a deep matching sulcus in the ventral one,
-and a zig-zag commissure where the ribs interlock. Three shells lie on a patch of mud.
+and a zig-zag commissure where the ribs interlock. Three shells lie on the sea floor.
 Grey-buff (colour conjectural). Built with nh_brachiopod.spiriferid (like
 mucrospirifer_mucronatus.py), which handles strophic, ribbed, folded shells.
 
@@ -46,7 +46,8 @@ SHELLS = (
 
 def build():
     mb = nh.MeshBuilder()
-    height = br.seabed(mb, 0.95, MUD, seed=5, base=0.03, relief=0.012, n_r=12, n_a=48, oval=0.8)
+    def height(x, y):          # flat sea floor at z = 0 (no sediment patch modelled)
+        return 0.0
     for i, (x, y, yaw, tilt, gape, k) in enumerate(SHELLS):
         spec = replace(SPEC, width=SPEC.width * k, length=SPEC.length * k, dorsal_h=SPEC.dorsal_h * k,
                        ventral_h=SPEC.ventral_h * k, fold_h=SPEC.fold_h * k, uplift=SPEC.uplift * k,

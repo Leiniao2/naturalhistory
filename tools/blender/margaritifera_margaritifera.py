@@ -3,9 +3,9 @@ Procedural Margaritifera margaritifera (freshwater pearl mussel, clean rivers of
 north-east North America; can live over 100 years) for map colonies (Fixed).
 
 Big, thick, elongate mussels 10-15 cm long, kidney-shaped with a slightly hollowed lower edge,
-dull brown-black with eroded beaks, standing half dug into the gravel and sand of a fast river
-bed, front end down, the gaping hind end up with the brown, fringed inhalant opening and the
-smooth exhalant opening of the mantle showing. Pivot on the river bed, facing -Y.
+dull brown-black with eroded beaks, shown whole (no river bed) in their life pose:
+front end down, the gaping hind end up with the brown, fringed inhalant opening and the
+smooth exhalant opening of the mantle showing. Pivot on the ground (z = 0), facing -Y.
 
 Usage:
   blender --background --python tools/blender/margaritifera_margaritifera.py -- [--render out.png]
@@ -57,16 +57,35 @@ def mussel(mb, m):
                 mb.add(nh.ellipsoid(tuple(q), (0.015 * s,) * 3, subdivisions=1), MANTLE)
 
 
+def grounded(mb, part, *args, **kw):
+    """Build one shell into its own builder and set its lowest point on the floor (z = 0)."""
+    tmp = nh.MeshBuilder()
+    part(tmp, *args, **kw)
+    z0 = min(v.co.z for v in tmp.bm.verts)
+    for v in tmp.bm.verts:
+        v.co.z -= z0
+    mb.add(tmp.bm)
+
+
+def finish(mb):
+    obj = mb.to_object(NAME, roughness=0.65)
+    nh.ground_to_zero(obj)
+    vs = obj.data.vertices
+    cx = (min(v.co.x for v in vs) + max(v.co.x for v in vs)) / 2
+    cy = (min(v.co.y for v in vs) + max(v.co.y for v in vs)) / 2
+    for v in vs:
+        v.co.x -= cx
+        v.co.y -= cy
+    return obj
+
+
 def build():
     mb = nh.MeshBuilder()
-    rnd = sh.seeded(8)
-    sh.mud(mb, 1.0, ((0.46, 0.42, 0.34), (0.58, 0.54, 0.44)))
-    sh.gravel(mb, 1.0, [(0.52, 0.50, 0.46), (0.40, 0.38, 0.34), (0.62, 0.56, 0.46), (0.30, 0.30, 0.28)], rnd, n=45)
     for x, y, yaw, k in ((-0.35, -0.05, 25, 0.95), (0.05, 0.25, -10, 0.85), (0.40, -0.20, 40, 0.9), (0.0, -0.45, 70, 0.7)):
         m = (Matrix.Translation((x, y, -0.10)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(48), 4, "X") @ Matrix.Translation((0, -0.05, 0)) @ Matrix.Scale(k, 4))
-        mussel(mb, m)
-    return sh.finish_buried(mb, NAME, roughness=0.65)
+        grounded(mb, mussel, m)
+    return finish(mb)
 
 
 if __name__ == "__main__":

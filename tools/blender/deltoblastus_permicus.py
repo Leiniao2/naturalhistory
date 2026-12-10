@@ -6,7 +6,7 @@ cup (theca) of a few large plates on a short stalk, with five petal-like food gr
 (ambulacra) running down from the top, each edged by a fringe of fine, upright
 brachioles that strained food from the water. In Deltoblastus the large deltoid plates
 between the petals make the top look like a five-pointed star. Pinkish-buff plates,
-darker ambulacra, pale brachioles. A small group on a mud patch.
+darker ambulacra, pale brachioles. A small group.
 Faces -Y, pivot on the sea floor (Fixed style).
 
 Usage:
@@ -32,7 +32,6 @@ AMB = (0.54, 0.30, 0.26)
 POREL = (0.30, 0.16, 0.14)
 BRACH = (0.96, 0.90, 0.78)
 STEM = (0.72, 0.58, 0.46)
-MUD = ((0.58, 0.54, 0.46), (0.68, 0.64, 0.54))
 
 
 def theca_r(n):
@@ -98,7 +97,6 @@ def blastoid(mb, rng, base, stem_h, R, lean):
 def build():
     rng = random.Random(4)
     mb = nh.MeshBuilder()
-    oe.mud_patch(mb, 0.80, MUD, seed=5)
     blastoid(mb, rng, (-0.12, 0.05, 0.015), 0.32, 0.20, (0.10, -0.12))
     blastoid(mb, rng, (0.32, -0.20, 0.015), 0.20, 0.15, (-0.15, 0.20))
     blastoid(mb, rng, (0.20, 0.42, 0.015), 0.12, 0.12, (0.25, 0.10))

@@ -1,6 +1,6 @@
 """
 Procedural Coscinocyathus dianthus (early Cambrian regular archaeocyath, Sardinia) for the map:
-a small group of solitary, conical, double-walled cups on a patch of lime mud and microbial crust.
+a small group of solitary, conical, double-walled cups.
 
 Coscinocyathus is the textbook "regular" archaeocyath: an inverted cone with a porous outer wall
 and a porous inner wall, the ring-shaped intervallum between them divided by straight, porous
@@ -12,7 +12,7 @@ chambers; the inner wall encloses the open central cavity. Unlike nh_archaeocyat
   * the two intact cups behind show, seen from above, the flower-like ring of septa around the
     dark cavity, with the top tabula just below the rim closing the chambers.
 Living colours are unknown; a cool pale grey calcite tone is used, darker in the chambers.
-Fixed style: pivot at the base (z = 0). Seabed patch: nh_archaeo_reef.py.
+Fixed style: pivot at the base (z = 0). Painter/finish helpers: nh_archaeo_reef.py.
 
 Usage:
   blender --background --python tools/blender/coscinocyathus_dianthus.py -- [--render out.png]
@@ -229,15 +229,9 @@ CUPS = [
         sides=22, septa=11, rings=9, tabulae=(0.88,)),
 ]
 
-CLOTS = [(0.02, -0.08, 0.05, 0.15, 0.14, 0.07), (-0.34, 0.22, 0.05, 0.12, 0.12, 0.06),
-         (0.33, 0.25, 0.04, 0.11, 0.11, 0.06), (-0.15, 0.05, 0.03, 0.14, 0.1, 0.05),
-         (0.2, 0.05, 0.03, 0.12, 0.09, 0.045), (-0.25, -0.2, 0.02, 0.09, 0.07, 0.035)]
-
-
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    nr.seabed(mb, rng, 0.62, CLOTS)
     for c in CUPS:
         mb.add(cup(c, rng))
     return nr.finish(mb, "Coscinocyathus")

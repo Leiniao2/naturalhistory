@@ -7,7 +7,7 @@ axis (a central column wound by a heavy screw thread, the part that fossilises a
 "Archimedes screw") from whose thread a thin, lacy frond spirals outwards and slightly
 upwards like a spiral staircase, widest low down and narrowing toward the top. The frond is
 painted as a fenestrate net: pale tan-pink strands round darker window holes. Faces -Y,
-pivot on the ground.
+pivot on the ground. Only the colony is modelled (no sea-floor patch).
 
 Usage:
   blender --background --python tools/blender/archimedes_wortheni.py -- [--render out.png]
@@ -29,8 +29,6 @@ AXIS = (0.86, 0.83, 0.74)
 AXIS_DARK = (0.66, 0.62, 0.54)
 STRAND = (0.88, 0.70, 0.62)
 HOLE = (0.42, 0.26, 0.24)
-SEABED = (0.52, 0.50, 0.42)
-SEABED_DARK = (0.38, 0.37, 0.32)
 
 H = 1.25          # axis height
 Z0 = 0.06
@@ -73,10 +71,6 @@ def helix_point(a, r, rise=0.0):
 def build():
     mb = nh.MeshBuilder()
 
-    def bed(n):
-        return 1.0 + 0.12 * noise.noise(n * 2.5)
-    mb.add(nh.ellipsoid((0, 0, 0.01), (0.55, 0.50, 0.05), subdivisions=3, deform=bed),
-           lambda co, n: nh.lerp(SEABED_DARK, SEABED, 0.5 + 0.5 * noise.noise(co * 8.0)))
 
     # holdfast roots and the central column
     for k in range(5):

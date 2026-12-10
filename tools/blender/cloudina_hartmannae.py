@@ -2,10 +2,11 @@
 Procedural Cloudina hartmannae (terminal-Ediacaran tube animal, Nama Group) for the map: a
 small reef-like clump of the classic cone-in-cone tubes - each a stack of nested, moderately
 flared calcite collars set slightly off-centre on one another, so the tube is wavy-walled and
-gently curved - leaning every which way out of a dark microbial mat, with a few toppled tubes
+gently curved - leaning every which way from a common base, with a few toppled tubes
 and broken collar stacks lying around. Some tubes bud a daughter tube from inside a collar,
 and a few carry a dark drill hole (the bore holes read as possible early predation).
-Tubes several times longer than wide, cream-white on the olive-grey mat.
+Tubes several times longer than wide, cream-white. Only the animals are modelled (no
+microbial mat).
 Fixed style: pivot at the base (z = 0). Shared tube/cluster code lives in nh_cloudina.py.
 
 Usage:
@@ -31,7 +32,7 @@ STYLE = cl.TubeStyle(
 
 def build():
     return cl.cluster(STYLE, SEED, count=9, radius=0.34, tilt=(5, 50), lying=1, fragments=2,
-                      name="CloudinaHartmannae")
+                      name="CloudinaHartmannae", mat=False)
 
 
 if __name__ == "__main__":

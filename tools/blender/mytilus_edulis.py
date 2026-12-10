@@ -2,8 +2,8 @@
 Procedural Mytilus edulis (blue mussel, North Atlantic coasts) for map colonies (Fixed).
 
 A clump of wedge-shaped mussels, 5-10 cm long, pointed at the beak end and broadly rounded
-behind, glossy blue-black with violet-brown growth bands and worn pale violet beaks, tied to a
-rock and to each other by golden byssus threads, the shells slightly agape at the rounded end
+behind, glossy blue-black with violet-brown growth bands and worn pale violet beaks, tied to
+each other by golden byssus threads, the shells slightly agape at the rounded end
 showing the brown fringed mantle. Pivot on the sea floor, facing -Y.
 
 Usage:
@@ -54,17 +54,15 @@ def mussel(mb, m, rnd):
 def build():
     mb = nh.MeshBuilder()
     rnd = sh.seeded(4)
-    sh.mud(mb, 1.0, ((0.30, 0.28, 0.24), (0.42, 0.38, 0.32)))
-    sh.rock(mb, (0.05, 0.1, 0.0), (0.55, 0.45, 0.22), (0.46, 0.44, 0.40), (0.32, 0.30, 0.28), seed=2)
-    spots = [(-0.05, -0.15, 0.30, 15, 30, 1.0), (0.35, 0.10, 0.26, -40, 20, 0.9), (-0.40, 0.18, 0.24, 60, 35, 0.85),
-             (0.10, 0.42, 0.24, 160, 25, 0.8), (-0.45, -0.35, 0.10, -20, 40, 0.75), (0.48, -0.32, 0.10, 30, 45, 0.7),
-             (-0.12, 0.30, 0.38, 110, 55, 0.7)]
+    spots = [(-0.05, -0.15, 0.12, 15, 30, 1.0), (0.35, 0.10, 0.09, -40, 20, 0.9), (-0.40, 0.18, 0.08, 60, 35, 0.85),
+             (0.10, 0.42, 0.08, 160, 25, 0.8), (-0.45, -0.35, 0.10, -20, 40, 0.75), (0.48, -0.32, 0.10, 30, 45, 0.7),
+             (-0.12, 0.30, 0.20, 110, 55, 0.7)]
     for x, y, z, yaw, pitch, k in spots:
         m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(pitch), 4, "X") @ Matrix.Rotation(math.radians(80), 4, "Y") @
              Matrix.Scale(k * 0.6, 4))
         mussel(mb, m, rnd)
-    return sh.finish_fixed(mb, NAME, roughness=0.35)
+    return sh.finish_buried(mb, NAME, roughness=0.35)
 
 
 if __name__ == "__main__":

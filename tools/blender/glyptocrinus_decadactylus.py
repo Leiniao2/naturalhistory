@@ -23,5 +23,5 @@ import nh_ord_echino as ec  # noqa: E402
 if __name__ == "__main__":
     nh.run(lambda: ec.crinoid("GlyptocrinusDecadactylus", forks=2, stem_h=1.3, stem_r=0.03, arm_len=0.62,
                               spread=0.45, cup_h=0.24, body=(0.62, 0.58, 0.66), dark=(0.38, 0.34, 0.44),
-                              arm=(0.76, 0.72, 0.80), sway=0.05),
+                              arm=(0.76, 0.72, 0.80), sway=0.05, mud=None),
            "GlyptocrinusDecadactylus", **ec.VIEWS)

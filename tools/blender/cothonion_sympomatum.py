@@ -1,7 +1,7 @@
 """
 Procedural Cothonion sympomatum (Cambrian operculate coral, Australia and North Greenland) for
 the map: a small clustered corallum of horn-shaped cups, each capped by a hinged lid
-(operculum), on a little patch of rubble.
+(operculum), on a small attachment lump.
 
 Cothonion is one of the oldest coral-like cnidarians with a calcareous skeleton. Its corallum is
 a cluster of cup-shaped corallites: new corallites bud from the side of a parent and curve up
@@ -32,7 +32,6 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 
 SEED = 5
 SIDES = 20           # around each corallite (2 per septum)
@@ -216,13 +215,12 @@ def build():
         if open_deg >= 25:
             tentacles(mb, top, rt, rng, min(1.0, open_deg / 60))
 
-    # small attachment lump and rubble
+    # small attachment lump
     base = nh.MeshBuilder()
     for x, y, s in ((0.0, 0.0, 0.16), (0.08, -0.06, 0.11), (-0.07, 0.05, 0.1)):
         base.add(nh.ellipsoid((x, y, 0.0), (s, s * 0.9, s * 0.45), subdivisions=3), WALL_DARK)
     lump = base.fuse(voxel=0.03, smooth=6, max_tris=400)
     mb.add(lump, lambda co, n: nh.lerp(WALL_DARK, (0.45, 0.40, 0.34), 0.5 + 0.3 * noise.noise(co * 10)))
-    nc.rubble(mb, rng, 0.45, 0.7, count=7, size=(0.04, 0.08))
     obj = mb.to_object("Cothonion", roughness=0.7)
     nh.ground_to_zero(obj)
     return obj

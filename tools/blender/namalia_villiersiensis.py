@@ -1,7 +1,8 @@
 """
 Procedural Namalia villiersiensis (Ediacaran petalonamid) for the map, Fixed style.
 
-Small, upright, cup- to bag-shaped animals partly buried in the sand, their walls quilted
+Small, upright, cup- to bag-shaped animals partly buried in the sand (cut flat at
+the sea-floor level; no sand or mat modelled, only the animals), their walls quilted
 into narrow, tube-like chambers that zig-zag in chevrons up the sides, open at the top.
 A cluster of four. Sandy grey-tan with darker chamber seams. Pivot at the base (z = 0),
 faces -Y.
@@ -53,7 +54,6 @@ def cup(H, R):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.65)
     for x, y, H, R, yaw, lean in [(0, 0.05, 1.0, 0.3, 0, 4), (0.4, -0.15, 0.7, 0.22, 40, -10),
                                   (-0.38, -0.12, 0.6, 0.2, 80, 12), (0.05, 0.42, 0.5, 0.16, 20, 8)]:
         p = cup(H, R)

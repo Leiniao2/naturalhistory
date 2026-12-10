@@ -2,7 +2,7 @@
 Procedural Dreissena polymorpha (zebra mussel, native to the Black and Caspian Sea basins,
 invasive in Europe and North America) for map colonies (Fixed).
 
-A dense crust of small mussels, 2-3 cm long, covering a stone on a lake or river bed: each
+A dense, low clump of small mussels, 2-3 cm long, as they crust a lake or river bed: each
 shell a pointed triangle with a flat underside and a sharp keel, cream to tan crossed by the
 dark brown zigzag stripes that give it its name, glued on by byssus threads and packed so
 thickly that they grow on top of one another. Pivot on the bed, facing -Y.
@@ -44,8 +44,6 @@ def col(p, n):
 def build():
     mb = nh.MeshBuilder()
     rnd = sh.seeded(11)
-    sh.mud(mb, 0.95, ((0.36, 0.33, 0.26), (0.48, 0.44, 0.34)))
-    sh.rock(mb, (0.0, 0.0, 0.0), (0.62, 0.52, 0.30), (0.50, 0.48, 0.44), (0.34, 0.32, 0.30), seed=7)
     n = 0
     tries = 0
     placed = []
@@ -57,15 +55,15 @@ def build():
         if any((Vector((x, y)) - q).length < 0.15 for q in placed):
             continue
         placed.append(Vector((x, y)))
-        z = 0.30 * math.sqrt(max(0.0, 1 - r * r)) + 0.03
-        tilt = math.atan2(r, max(0.05, 1 - r)) * 0.9      # follow the slope of the stone
+        z = 0.08 * math.sqrt(max(0.0, 1 - r * r)) + 0.03   # a low mound, piled on one another
+        tilt = math.atan2(r, max(0.05, 1 - r)) * 0.3      # lean outward a little
         k = rnd.uniform(0.15, 0.21)
         m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(a + math.pi / 2, 4, "Z") @
              Matrix.Rotation(-tilt, 4, "Y") @ Matrix.Rotation(rnd.uniform(-1.2, 1.2), 4, "Z") @
              Matrix.Rotation(math.radians(70), 4, "Y") @ Matrix.Scale(k * 2.0, 4))
         sh.clam(mb, m, OUT, 0.13, col, peak=(-0.35, 0.05), power=0.45, n_r=6, n_a=24, inner=False)
         n += 1
-    return sh.finish_fixed(mb, NAME, roughness=0.45)
+    return sh.finish_buried(mb, NAME, roughness=0.45)
 
 
 if __name__ == "__main__":

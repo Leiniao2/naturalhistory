@@ -2,7 +2,7 @@
 Procedural Uncus dzaugisi (Ediacaran, South Australia; the oldest known ecdysozoan, a
 roundworm-like burrower). A long, thin, smooth worm a few centimetres long, curved like a
 hook (uncus) at its front end, with fine annulations, a slightly blunter head with a small
-mouth and a tapering tail, half emerging from a short stretch of its sandy burrow. Pale
+mouth and a tapering tail. Pale
 pinkish cream. Swim style: pivot at the body centre, faces -Y.
 
 Usage:
@@ -18,13 +18,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_edicam as ec  # noqa: E402
-import nh_edi_kit as kit  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 SKIN = (0.90, 0.72, 0.64)
 RING = (0.70, 0.50, 0.44)
 MOUTH = (0.35, 0.18, 0.15)
-BURROW = (0.56, 0.48, 0.34)
 
 
 def build():
@@ -51,10 +49,6 @@ def build():
         p, q = pts[i], pts[i + 1]
         mb.add(nh.tube([p, p.lerp(q, 0.25)], [radii[i] * 1.06, radii[i] * 1.06], sides=10), RING)
     mb.add(nh.ellipsoid(pts[0] + (pts[0] - pts[1]).normalized() * 0.012, (0.012, 0.012, 0.012), subdivisions=2), MOUTH)
-    # a short open burrow mound the tail disappears into
-    tail = pts[-12]
-    mound = nh.uv_ellipsoid(tuple(tail + Vector((0, 0.16, -0.045))), (0.17, 0.3, 0.05), segments=14, rings=8)
-    mb.add(mound, kit.mottled(BURROW, 0.15, 20))
     return ec.centre(mb.to_object("Uncus", roughness=0.4))
 
 

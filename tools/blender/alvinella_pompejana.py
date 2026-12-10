@@ -3,8 +3,8 @@ Procedural Alvinella pompejana (the Pompeii worm, a living bristle worm about 13
 that builds papery tubes on the walls of hot black-smoker chimneys at deep-sea vents; its
 tail end sits in water of up to about 80 degrees C) for map colonies (Fixed).
 
-A chunk of dark, sulphide-crusted chimney with orange-yellow mineral streaks, covered in
-grey-white papery tubes; from each tube a worm peers out, showing its tuft of bright red
+A clump of grey-white papery tubes cemented together at the base and fanning out and up
+(the chimney they grow on is not modelled); from each tube a worm peers out, showing its tuft of bright red
 gill tentacles and the start of its back, shaggy with a white fleece of bacteria.
 Fixed style: pivot on the seabed (z = 0).
 
@@ -25,8 +25,6 @@ import nh_b3_annelids_worm as aw  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 NAME = "AlvinellaPompejana"
-CHIM = (0.14, 0.12, 0.11)
-CHIM_B = (0.62, 0.42, 0.16)
 TUBE = (0.80, 0.78, 0.72)
 TUBE_B = (0.62, 0.60, 0.54)
 WORM = (0.86, 0.62, 0.56)
@@ -37,19 +35,14 @@ GILL = (0.88, 0.12, 0.12)
 def build():
     rng = random.Random(11)
     mb = nh.MeshBuilder()
-    # chimney: a tapering, lumpy column
-    for i, (z, rx) in enumerate(((0.0, 0.36), (0.3, 0.3), (0.6, 0.24), (0.85, 0.18))):
-        mb.add(aw.rock((0.02 * i, 0.0, z), (rx, rx * 0.9, 0.24), seed=i + 4, amp=0.25, flat_base=(i == 0)),
-               aw.mottled(CHIM, CHIM_B, 4.0, seed=i))
-    # tubes on the chimney wall, pointing out and a little up
+    # a clump of tubes cemented together at the base, fanning out and up
     for k in range(14):
-        a = k / 14 * 2.3 * math.tau + rng.uniform(-0.2, 0.2)
-        z = rng.uniform(0.15, 0.85)
-        rad = 0.34 - 0.2 * z
+        a = k * 2.39996 + rng.uniform(-0.2, 0.2)
+        rr = 0.055 * math.sqrt(k + 0.5)
         o = Vector((math.cos(a), math.sin(a), 0.0))
-        base = Vector((0, 0, z)) + o * (rad * 0.75)
-        d = (o + Vector((0, 0, 0.6))).normalized()
-        top = base + d * 0.26
+        base = o * rr
+        d = (o * (0.25 + 0.9 * rr) + Vector((0, 0, 1.0))).normalized()
+        top = base + d * rng.uniform(0.42, 0.62)
         mb.add(nh.tube([base, base.lerp(top, 0.5), top], [0.05, 0.052, 0.056], sides=8, cap_end=False),
                aw.mottled(TUBE, TUBE_B, 18.0, seed=k))
         # worm front: fleece-covered back, red gill tuft at the mouth

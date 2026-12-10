@@ -51,7 +51,6 @@ def color(r, th, co):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.9)
     d = ep.polar_disc(0.62, height, color, rings=36, segs=110)
     ep.place(d[0], -0.1, 0.05)
     ep.add(mb, d)

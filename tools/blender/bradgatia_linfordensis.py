@@ -46,7 +46,6 @@ def frondlet(length, width, prim):
 def build():
     rng = random.Random(4)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.75)
     n = 9
     for i in range(n):
         yaw = i / n * 360 + rng.uniform(-10, 10)

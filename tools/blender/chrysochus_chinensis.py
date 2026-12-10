@@ -1,13 +1,12 @@
 """
-Procedural Chrysochus chinensis (a metallic leaf beetle) on a dogbane stem, for map colonies.
+Procedural Chrysochus chinensis (a metallic leaf beetle), for map colonies.
 
-A short upright reddish-green stem with opposite pairs of long oval leaves; the
-beetle sits on top of a near-horizontal upper leaf so the map camera sees it.
+The beetle alone, standing on its legs (it lives and feeds on dogbane, not modelled).
 Oblong, rounded beetle with a brilliant metallic sheen baked into the vertex
 colours by surface direction (blue-green on top, cobalt on the flanks, violet
 low down, plus a soft highlight) and finely punctured elytra; dark blue-black
 beaded antennae and legs.
-Faces -Y, pivot on the ground (stem base at z = 0).
+Faces -Y, pivot on the ground (feet at z = 0).
 
 Usage:
   blender --background --python tools/blender/chrysochus_chinensis.py -- [--render out.png]
@@ -21,7 +20,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-import bmesh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
 TOP = (0.06, 0.62, 0.50)      # blue-green on top
@@ -30,64 +28,13 @@ LOW = (0.42, 0.12, 0.62)      # violet low on the sides
 SHINE = (0.70, 0.98, 0.92)
 DARK = (0.05, 0.05, 0.12)     # antennae, legs
 PIT = 0.55                    # puncture darkening
-STEM = (0.30, 0.45, 0.16)
-STEM_RED = (0.45, 0.16, 0.10)
-LEAF = (0.20, 0.42, 0.12)
-LEAF_LIGHT = (0.36, 0.58, 0.20)
-LEAF_UNDER = (0.38, 0.52, 0.30)
-VEIN = (0.58, 0.70, 0.42)
 LIGHT_DIR = Vector((-0.45, -0.55, 0.70)).normalized()
-
-
-# ---------------------------------------------------------------- leaves and stem
-
-def leaf_local(u, v, length, width):
-    """Leaf surface in its own frame: base at the origin, tip along +Y. u in [-1, 1], v in [0, 1]."""
-    w = width * math.sin(math.pi * min(v * 1.02, 1.0)) ** 0.7 * (1.0 - 0.2 * v) + 0.004
-    z = 0.10 * width * u * u - 0.03 * length * v * v + 0.006 * noise.noise(Vector((u * 3, v * 5, 1.7)))
-    return Vector((u * w, v * length, z))
-
-
-def leaf_mesh(length, width):
-    mb = nh.MeshBuilder()
-    nu, nv = 8, 18
-    bm = bmesh.new()
-    top = [[bm.verts.new(leaf_local(-1 + 2 * i / nu, j / nv, length, width)) for i in range(nu + 1)]
-           for j in range(nv + 1)]
-    bot = [[bm.verts.new(leaf_local(-1 + 2 * i / nu, j / nv, length, width) - Vector((0, 0, 0.008)))
-            for i in range(nu + 1)] for j in range(nv + 1)]
-    for j in range(nv):
-        for i in range(nu):
-            bm.faces.new([top[j][i], top[j][i + 1], top[j + 1][i + 1], top[j + 1][i]])
-            bm.faces.new([bot[j][i], bot[j + 1][i], bot[j + 1][i + 1], bot[j][i + 1]])
-        bm.faces.new([top[j][0], bot[j][0], bot[j + 1][0], top[j + 1][0]])
-        bm.faces.new([top[j][nu], top[j + 1][nu], bot[j + 1][nu], bot[j][nu]])
-
-    def color(co, n):
-        if n.z < -0.3:
-            return LEAF_UNDER
-        return nh.lerp(LEAF_LIGHT, LEAF, nh.smoothstep(0.0, width * 0.6, abs(co.x)))
-    mb.add(bm, color)
-    lift = Vector((0, 0, 0.004))
-    mid = [leaf_local(0, v, length, width) + lift for v in (0.0, 0.25, 0.5, 0.75, 0.97)]
-    mb.add(nh.tube(mid, [0.007, 0.006, 0.005, 0.0035, 0.0], sides=4), VEIN)
-    return mb
 
 
 def placed(mb_local, matrix):
     bm = mb_local.bm
     nh.transform(bm, matrix)
     return bm
-
-
-def leaf_matrix(attach, yaw, pitch):
-    """Leaf frame -> model: base at `attach`, pointing out at `yaw`, raised by `pitch` degrees."""
-    return (Matrix.Translation(attach) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
-            @ Matrix.Rotation(math.radians(pitch), 4, "X"))
-
-
-def stem_point(t):
-    return Vector((0.025 * math.sin(t * 2.2), 0.02 * t, 0.86 * t))
 
 
 # ---------------------------------------------------------------- beetle
@@ -139,26 +86,8 @@ def beetle_mesh():
 
 def build():
     mb = nh.MeshBuilder()
-    # stem
-    pts = [stem_point(t) for t in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)]
-    mb.add(nh.tube(pts, [0.026, 0.022, 0.019, 0.016, 0.013, 0.0], sides=8),
-           lambda co, n: nh.lerp(STEM_RED, STEM, nh.smoothstep(0.0, 0.5, co.z)))
-    # opposite pairs of leaves, alternating direction up the stem
-    pairs = [(0.32, 20, 0.40, 0.11, 32), (0.58, 110, 0.48, 0.13, 14), (0.82, 30, 0.26, 0.07, 45)]
-    beetle_leaf = None
-    for t, yaw, length, width, pitch in pairs:
-        at = stem_point(t)
-        for side in (0, 180):
-            m = leaf_matrix(at, yaw + side, pitch if not (t == 0.58 and side == 0) else 6)
-            mb.add(placed(leaf_mesh(length, width), m))
-            if t == 0.58 and side == 0:
-                beetle_leaf = (m, length)
-    m, length = beetle_leaf
-    surface = leaf_local(0, 0.45, length, 0.13).z
-    slope = math.atan2(leaf_local(0, 0.55, length, 0.13).z - leaf_local(0, 0.35, length, 0.13).z, length * 0.2)
-    beetle_m = (m @ Matrix.Translation(Vector((0.0, length * 0.45, surface)))
-                @ Matrix.Rotation(slope, 4, "X") @ Matrix.Scale(0.85, 4))
-    mb.add(placed(beetle_mesh(), beetle_m))
+    # the beetle alone, turned to face -Y (its own frame has the head toward +Y)
+    mb.add(placed(beetle_mesh(), Matrix.Rotation(math.pi, 4, "Z")))
     obj = mb.to_object("ChrysochusChinensis", roughness=0.3)
     nh.ground_to_zero(obj)
     return obj

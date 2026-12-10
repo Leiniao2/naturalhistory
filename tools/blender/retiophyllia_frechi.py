@@ -5,7 +5,7 @@ One of the first modern-type (scleractinian) reef corals, common in the Late Tri
 of the Northern Calcareous Alps, about 210 million years ago: a bushy, "phaceloid" colony of
 separate, finger-thick tubes that branch again and again and grow upward side by side, each
 tube ending in a cup with a star of radiating septa where one polyp sat. Fixed, pivot on the
-ground (on a little rubble).
+ground (base of the colony at z = 0).
 
 Output: Assets/Resources/Models/Species/Retiophyllia.fbx
 """
@@ -18,7 +18,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_coral as nc  # noqa: E402
 
 TUBE = (0.80, 0.70, 0.52)
 TUBE_DARK = (0.52, 0.42, 0.28)
@@ -73,7 +72,6 @@ def grow(mb, rng, p, d, length, r, depth, tips):
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    nc.rubble(mb, rng, 0.25, 0.45, count=8)
     mb.add(nh.ellipsoid((0, 0, 0.0), (0.24, 0.24, 0.06), subdivisions=2,
                         deform=lambda n: 1.0 + 0.2 * noise.noise(n * 3.0)), TUBE_DARK)
     tips = []

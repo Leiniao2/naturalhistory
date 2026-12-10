@@ -68,7 +68,6 @@ def build():
     mb.add(nh.ellipsoid((0, 0, 0.03), (0.16, 0.16, 0.06), 2), BASE)
     fused = mb.fuse(voxel=0.016, smooth=4, max_tris=12000)
     out = nh.MeshBuilder()
-    kit.mud(out, 0.6)
     out.add(fused, col)
     return kit.finish_fixed(out, NAME, roughness=0.7)
 

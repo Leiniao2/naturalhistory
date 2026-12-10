@@ -105,7 +105,7 @@ def build(name, *, seed=1, length=1.4, height=0.9, inflation=0.36, spread=1.85,
       over/droop: how far the mantle edge reaches out over the shell margin and hangs down.
       mantle_smooth: 0 = the mantle edge follows the zig-zag margin, 1 = it runs smoothly
         over the rib lobes (species whose mantle spreads over the shell edge).
-      seat: "rubble" (on sand) or "rock" (bored into a coral lump; embed 0..1 of the height);
+      seat: "rubble" (on sand), "rock" (bored into a coral lump; embed 0..1 of the height) or None (the clam only);
         rock_size scales the lump, rock_round sets its profile (low = domed, high = flat-topped)."""
     rng = random.Random(seed)
     sv = Vector((rng.random() * 30, rng.random() * 30, rng.random() * 30))

@@ -47,7 +47,6 @@ def frond(length, prim):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.65)
     for x, y, h, yaw, lean, prim in [(0, 0.05, 1.5, 8, 6, 6), (0.36, 0.2, 1.05, -40, 10, 5), (-0.33, 0.18, 0.8, 55, 12, 5)]:
         p = frond(h, prim)
         ep.place(p[0], x, y, yaw, -lean)

@@ -103,7 +103,6 @@ def outline(a):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, R * 1.15)
     # sample the star outline per angle and use it to shape a heightfield disc
     star = kit.heightfield_disc(1.0, lambda x, y: h(x, y), n_r=26, n_a=200, outline=outline)
     mb.add(star, col)

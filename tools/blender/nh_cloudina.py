@@ -155,12 +155,14 @@ def seafloor(mb, radius, seed=(2.0, 5.0, 1.0)):
     mb.add(bm, col)
 
 
-def cluster(style, seed, count, radius, tilt=(15, 65), lying=0, name="Cloudina", fragments=0):
+def cluster(style, seed, count, radius, tilt=(15, 65), lying=0, name="Cloudina", fragments=0, mat=True):
     """A reef-like clump: `count` tubes rooted on the mat leaning every which way, `lying` tubes
-    toppled onto the mat, and `fragments` broken collar stacks scattered around."""
+    toppled onto the mat, and `fragments` broken collar stacks scattered around. mat=False leaves
+    out the microbial-mat patch (the animals only)."""
     rng = random.Random(seed)
     mb = nh.MeshBuilder()
-    seafloor(mb, radius * 1.25)
+    if mat:
+        seafloor(mb, radius * 1.25)
     parts, bores = [], []
     roots = []
     for i in range(count):

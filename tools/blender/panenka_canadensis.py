@@ -5,7 +5,7 @@ Praecardiidae) for map colonies (Fixed).
 Big, round, strongly swollen thin-shelled clams about 6-8 cm across with the beaks in the middle
 of the hinge, covered by many fine, crowded radial ribs. They lay reclined on the soft mud of
 the Devonian sea floor on one valve, the gape just clear of the mud, filtering water: three
-shells tilted on a patch of grey mud. Pivot on the sea floor, facing -Y.
+shells tilted as they lay (no mud modelled, only the animals). Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/panenka_canadensis.py -- [--render out.png]
@@ -53,7 +53,6 @@ def col(p, n):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.mud(mb, 0.95, ((0.32, 0.31, 0.29), (0.44, 0.42, 0.39)))
     for x, y, yaw, lean, k in ((0.05, -0.25, -30, 60, 1.0), (-0.50, 0.35, 60, 55, 0.7), (0.45, 0.40, -120, 62, 0.75)):
         m = (Matrix.Translation((x, y, 0.20 * k)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(lean), 4, "Y") @ Matrix.Scale(k * 0.75, 4))

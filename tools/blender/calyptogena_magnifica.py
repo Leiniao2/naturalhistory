@@ -2,11 +2,12 @@
 Procedural Calyptogena magnifica (giant vent clam, hydrothermal vents of the East Pacific Rise,
 2,500 m down) for map colonies (Fixed).
 
-A cluster of big, elongate-oval clams up to 26 cm long wedged in the cracks between dark, glassy
-basalt pillows: thick, chalky white valves, fairly smooth but for fine concentric growth lines,
+A cluster of big, elongate-oval clams up to 26 cm long (in life wedged in the cracks between
+basalt pillows; only the clams are modelled): thick, chalky white valves, fairly smooth but for fine concentric growth lines,
 with a thin flaking yellow-brown skin left only at the margins and rusty sulphide stains, the
 beak toward the front end. A few gape a little along the ventral margin with the big, blood-red
-foot (red with haemoglobin) poking out into the crack.
+foot (red with haemoglobin) poking out and curling down.
+Parts below the sea floor are flattened just under z = 0.
 Pivot on the sea floor, facing -Y.
 
 Usage:
@@ -31,8 +32,6 @@ SKIN = (0.52, 0.44, 0.30)
 RUST = (0.56, 0.34, 0.18)
 FOOT = (0.72, 0.04, 0.05)
 FOOT_DARK = (0.45, 0.02, 0.04)
-BASALT = (0.12, 0.12, 0.13)
-BASALT_DARK = (0.04, 0.04, 0.05)
 
 # elongate oval in a working space; v (height) squeezed by SQUEEZE afterwards. Beak at -u, dorsal +v.
 OUT = sh.outline_from_pts([(0.62, 0.0), (0.55, 0.42), (0.30, 0.60), (-0.05, 0.64), (-0.35, 0.58),
@@ -73,13 +72,7 @@ def clam(mb, m, foot=False):
 
 def build():
     mb = nh.MeshBuilder()
-    sh.mud(mb, 1.0, ((0.16, 0.15, 0.14), (0.26, 0.24, 0.20)))
-    # basalt pillows either side of a crack running along Y
-    for c, r, seed in (((-0.62, 0.30, 0.0), (0.36, 0.42, 0.20), 4), ((-0.58, -0.40, 0.0), (0.34, 0.36, 0.17), 5),
-                       ((0.62, 0.15, 0.0), (0.34, 0.50, 0.19), 11), ((0.56, -0.60, 0.0), (0.30, 0.30, 0.15), 6),
-                       ((0.0, 0.82, 0.0), (0.26, 0.18, 0.12), 8)):
-        sh.rock(mb, c, r, BASALT, BASALT_DARK, seed=seed)
-    # clams in the crack, ventral margin (and foot) down
+    # clams in a row, ventral margin (and foot) down
     spots = [(0.06, -0.36, 0.16, 8, -62, 0.62, True), (-0.10, 0.22, 0.17, 172, 10, 0.66, False),
              (0.12, 0.30, 0.20, -12, 55, 0.56, True), (-0.30, -0.02, 0.30, 190, -30, 0.50, False),
              (0.36, -0.12, 0.30, 15, 40, 0.48, False), (-0.22, -0.72, 0.12, 40, -70, 0.50, True),
@@ -87,7 +80,12 @@ def build():
     for x, y, z, yaw, roll, k, foot in spots:
         m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(roll), 4, "Y") @ Matrix.Scale(k, 4))
-        clam(mb, m, foot)
+        # rest each shell on the floor (with no basalt to wedge them, none may float)
+        probe = nh.MeshBuilder()
+        clam(probe, m)
+        zmin = min(v.co.z for v in probe.bm.verts)
+        probe.bm.free()
+        clam(mb, Matrix.Translation((0, 0, -zmin)) @ m, foot)
     return sh.finish_buried(mb, NAME, roughness=0.6)
 
 

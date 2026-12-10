@@ -2,7 +2,7 @@
 Procedural Mackenzia costalis (Burgess Shale anemone-like cnidarian, up to ~15 cm).
 
 An upright, elongate, soft sac with a rounded top and a slightly flared base attached to
-a shell fragment on the seabed; long longitudinal ribs (the "costae") run down its body.
+the seabed; long longitudinal ribs (the "costae") run down its body.
 At the top, a ring of short, stubby tentacles round the mouth. Translucent olive-ochre
 with darker ribs, pale tentacles. Fixed: pivot on the seabed.
 
@@ -22,7 +22,6 @@ from mathutils import Vector, Matrix  # noqa: E402
 BODY = (0.76, 0.66, 0.40)
 RIB = (0.48, 0.40, 0.22)
 TENT = (0.92, 0.84, 0.66)
-SHELL = (0.62, 0.58, 0.52)
 
 
 def build():
@@ -48,9 +47,6 @@ def build():
     top = nh.uv_ellipsoid((0.0, 0, H), (0.12, 0.12, 0.07), segments=24, rings=8)
     mb.add(top, BODY)
     kit.crown(mb, (0, 0, H + 0.04), 0.09, 14, 0.12, 0.022, TENT, spread=40, droop=-0.2)
-    sh = nh.uv_ellipsoid((0, 0, 0), (0.32, 0.26, 0.06), segments=16, rings=6)
-    nh.transform(sh, Matrix.Translation((0.04, 0, 0.0)))
-    mb.add(sh, SHELL)
     return ec.ground(mb.to_object("Mackenzia", roughness=0.5))
 
 

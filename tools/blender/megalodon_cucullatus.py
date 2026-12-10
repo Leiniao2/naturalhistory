@@ -6,8 +6,8 @@ A heavy, very thick, swollen, heart-shaped clam 10-15 cm long: the two valves ar
 the shell is nearly as wide as it is long, and their beaks rise high above the hinge and curl
 forward and down like a pair of ram's horns, set apart from each other. Smooth but for coarse
 concentric growth steps; dull ivory-cream with grey-brown growth bands, the beaks worn chalky
-white. They lie half buried in pale lime mud on the reef flat, beaks up and forward, among a few
-lumps of coral rubble. Pivot on the sea floor, facing -Y.
+white. They lie half buried in the reef-flat mud, beaks up and forward (cut flat at the sea-floor
+level; no mud or rubble modelled, only the animals). Pivot on the sea floor, facing -Y.
 
 Usage:
   blender --background --python tools/blender/megalodon_cucullatus.py -- [--render out.png]
@@ -30,9 +30,6 @@ IVORY = (0.78, 0.68, 0.52)
 BAND = (0.46, 0.34, 0.22)
 CHALK = (0.94, 0.92, 0.86)
 SEAM = (0.30, 0.26, 0.20)
-MUD = ((0.80, 0.78, 0.68), (0.90, 0.88, 0.78))
-RUBBLE = (0.74, 0.70, 0.60)
-RUBBLE_DARK = (0.56, 0.52, 0.44)
 
 UMBO = (-0.20, 0.30)
 OUT = sh.outline_from_pts([(-0.24, 0.42), (-0.42, 0.22), (-0.48, -0.06), (-0.36, -0.34), (-0.06, -0.46),
@@ -71,17 +68,11 @@ def megalodon(mb, m):
 
 def build():
     mb = nh.MeshBuilder()
-    rnd = sh.seeded(11)
-    sh.mud(mb, 1.0, MUD, seed=7)
-    # half buried, ventral margin down in the mud, beaks up and toward the viewer
+    # half buried, ventral margin down below the sea floor, beaks up and toward the viewer
     for x, y, yaw, k in ((-0.05, -0.05, -15, 0.95), (0.52, 0.42, 140, 0.6)):
         m = (Matrix.Translation((x, y, 0.02)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(-8), 4, "Y") @ Matrix.Scale(k, 4))
         megalodon(mb, m)
-    for i, (x, y, s) in enumerate(((-0.62, 0.35, 0.12), (0.55, -0.40, 0.09), (-0.45, -0.60, 0.07),
-                                   (0.05, 0.62, 0.08))):
-        sh.rock(mb, (x, y, 0.0), (s * 1.3, s, s * 0.7), RUBBLE, RUBBLE_DARK, seed=3 + i, sub=2)
-    sh.gravel(mb, 0.9, (RUBBLE, (0.86, 0.84, 0.76), RUBBLE_DARK), rnd, n=14, size=(0.02, 0.04))
     return sh.finish_buried(mb, NAME, roughness=0.55)
 
 

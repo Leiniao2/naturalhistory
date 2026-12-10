@@ -6,7 +6,7 @@ A reef-building rudist: the right (lower) valve is a tall, thick, horn-shaped co
 ribbed lengthwise and cemented upright in the sea floor, with the three characteristic
 longitudinal furrows (over the internal pillars); the left (upper) valve is a low, flat
 lid riddled with radial pores, through which it strained food. A small clump of three of
-different heights, set in carbonate mud. Grey-cream shell, darker growth lines, a brown
+different heights. Grey-cream shell, darker growth lines, a brown
 lid and a hint of greenish mantle at the gape (colours conjectural).
 Pivot on the sea floor (z = 0), faces -Y.
 
@@ -30,7 +30,6 @@ SHELL_DARK = (0.56, 0.50, 0.42)
 LID = (0.50, 0.38, 0.26)
 PORE = (0.22, 0.16, 0.12)
 MANTLE = (0.40, 0.48, 0.30)
-MUD = ((0.62, 0.58, 0.48), (0.74, 0.70, 0.60))
 
 
 def horn(mb, base, height, r_top, lean, seed):
@@ -74,7 +73,6 @@ def horn(mb, base, height, r_top, lean, seed):
 
 def build():
     mb = nh.MeshBuilder()
-    iv.floor_patch(mb, 0.55, MUD[0], MUD[1], seed=4.0)
     horn(mb, (0.0, 0.05, 0.0), 0.95, 0.17, (0.05, -0.04), 0.0)
     horn(mb, (0.22, -0.12, 0.0), 0.62, 0.13, (0.12, 0.25), 1.0)
     horn(mb, (-0.22, -0.08, 0.0), 0.45, 0.11, (0.15, -0.3), 2.0)

@@ -2,7 +2,7 @@
 Procedural Pentremites pyriformis (Early Carboniferous of North America, a blastoid
 echinoderm with a cup 2-3 cm long on a short stem) for map colonies (Fixed style).
 
-A small cluster of three on a patch of limy sea floor. Each has a jointed stem holding up
+A small cluster of three. Each has a jointed stem holding up
 a pear-shaped, five-sided cup (narrow at the stem, broadest high up, flat-topped), with five
 broad petal-shaped food grooves (ambulacra) running down from the star-shaped summit,
 finely ribbed crosswise and coloured rust-orange against the cream plates, small dark
@@ -34,8 +34,6 @@ SPIRACLE = (0.10, 0.07, 0.05)
 STEM = (0.70, 0.62, 0.48)
 STEM_DARK = (0.50, 0.43, 0.32)
 BRACH = (0.92, 0.70, 0.45)
-SEABED = (0.50, 0.50, 0.44)
-SEABED_DARK = (0.36, 0.37, 0.33)
 
 
 def theca_radius(t):
@@ -157,10 +155,6 @@ def build():
     rng = random.Random(5)
     mb = nh.MeshBuilder()
 
-    def bed(n):
-        return 1.0 + 0.15 * noise.noise(n * 2.5)
-    mb.add(nh.ellipsoid((0, 0, 0.01), (0.62, 0.55, 0.05), subdivisions=3, deform=bed),
-           lambda co, n: nh.lerp(SEABED_DARK, SEABED, 0.5 + 0.5 * noise.noise(co * 8.0)))
     one(mb, rng, (0.0, -0.08, 0.04), 0.42, 0.50, (math.radians(-6), math.radians(4)))
     one(mb, rng, (0.30, 0.18, 0.04), 0.26, 0.38, (math.radians(8), math.radians(14)))
     one(mb, rng, (-0.30, 0.20, 0.04), 0.18, 0.32, (math.radians(10), math.radians(-16)))

@@ -7,7 +7,7 @@ back (its widest part) and a rounded front margin; the lower valve gently convex
 one nested inside it, so the whole shell is barely thicker than a coin. Covered in very
 fine radiating ribs, alternately strong and weak (hence alternata), crossed by faint growth
 lines. It lay loose on the soft sea floor, its wide, flat shell keeping it from sinking.
-A large and a small shell on a patch of mud. Grey-tan. Pivot on the sea floor (z = 0),
+A large and a small shell. Grey-tan. Pivot on the sea floor (z = 0),
 facing -Y.
 
 Usage:
@@ -72,7 +72,6 @@ def shell(mb, cx, cy, scale, rot):
 
 def build():
     mb = nh.MeshBuilder()
-    kit.mud(mb, 0.95)
     shell(mb, -0.12, 0.05, 1.0, 0.0)
     shell(mb, 0.55, -0.45, 0.45, 0.9)
     return kit.finish_fixed(mb, NAME)
