@@ -68,7 +68,10 @@ namespace NaturalHistory.World
     // roosts, warrens, nesting grounds. A species that can build one (its group, the species itself
     // or one of its tags is listed, and it lives on ground the work stands on) has a Build action:
     // the group is used up in building it (as founding a habitat center), on a tile whose ground and
-    // climate suit the work, that has no work or center yet.
+    // climate suit the work, that has no work or center yet, in the range of one of its player's
+    // habitat centers (TerritoryManager.RangeOf). The tiles the work holds join that center's
+    // range, so it brings the center their landforms and plants too (HabitatCenter). Wild animals
+    // don't build.
     //
     // Each work, for its owner: their animals on its tile take less damage (Combat.Damage) and heal
     // faster (ColonyGroup.BeginTurn), it brings EP every turn (ProgressionManager.Income,
@@ -78,8 +81,8 @@ namespace NaturalHistory.World
     // its tile and next to it (FoodWeb.HasFood). Some have more: a web stops other animals entering
     // its tile for the turn (RealmAbilities.Halts), a glowworm grotto stings the animals round it.
     //
-    // Wild groups that can build now and then build one too: a wild work draws wild animals, born
-    // round it, of the diets it feeds or of its builders. Any player's animal on a wild work claims
+    // A wild work (from older games, when wild groups built too) draws wild animals, born round
+    // it, of the diets it feeds or of its builders. Any player's animal on a wild work claims
     // it, a rival player's animal on a player's work takes it over (either may raze it instead until
     // that turn ends, TerritoryManager.Raze), and a hunter of its builders
     // (their group, species or tag on its prey list) that isn't its owner's wrecks a reef, a nest
@@ -96,9 +99,7 @@ namespace NaturalHistory.World
 
         private const float MaxShelter = 0.6f;
         private const float MaxDoubledShelter = 0.8f; // great_carbonate_bank's doubled shelter stops here
-        private const float WildBuildChance = 0.04f; // a turn, for each wild group that builds something
         private const float WildBirthChance = 0.25f; // a turn, for each wild work: a wild group born round it
-        private const int   WildWorksPerTiles = 60;  // at most one wild work for so many tiles
 
         // ---------- Definitions ----------
 
@@ -189,6 +190,7 @@ namespace NaturalHistory.World
             if (def.snare) parts.Add(Loc.T("other animals entering it are held there for the turn"));
             if (def.sting > 0f) parts.Add(Loc.F("other animals on it and next to it lose {0}% HP a turn", Pct(def.sting)));
             parts.Add(Loc.T("holds the tiles around it"));
+            parts.Add(Loc.T("widens its habitat center's range"));
             var next = new List<string>();
             if (def.clusterIncome != 0) next.Add(Loc.F("{0} EP", Signed(def.clusterIncome)));
             if (def.clusterDefense != 0f) next.Add(Loc.F("{0}% damage taken", Signed(-Pct(def.clusterDefense))));
@@ -309,27 +311,29 @@ namespace NaturalHistory.World
 
         // ---------- Building ----------
 
-        // Why `group` can't build here, or null if it can: its species must build something, the
-        // tile must suit it and have no work or habitat center yet, the group needs an action left,
-        // and it can't be the player's last animal
+        // Why `group` can't build here, or null if it can: its species must build something, it
+        // must be a player's (wild animals don't build), the tile must suit it, have no work or
+        // habitat center yet and lie in the range of one of the player's centers, the group needs
+        // an action left, and it can't be the player's last animal
         public string Blocker(ColonyGroup group)
         {
             if (group?.Cell == null || group.Definition == null) return Loc.T("Nothing selected");
             var def = For(group.Definition);
             if (def == null) return Loc.T("This animal builds nothing");
-            if (group.Owner != null)
-            {
-                if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
-                if (!group.HasActions()) return Loc.T("No actions left this turn");
-            }
+            if (group.Owner == null) return Loc.T("Wild animals don't build");
+            if (group.JustBorn) return Loc.T("New this turn: it can act from the next turn");
+            if (!group.HasActions()) return Loc.T("No actions left this turn");
             var here = At(group.Cell);
             if (here != null) return Loc.F("There is already a {0} here", Loc.T(here.Definition.name));
-            if (Territory.TerritoryManager.Instance?.CenterAt(group.Cell) != null) return Loc.T("Not on a habitat center");
+            var territory = Territory.TerritoryManager.Instance;
+            if (territory?.CenterAt(group.Cell) != null) return Loc.T("Not on a habitat center");
+            if (territory != null && territory.RangeOf(group.Cell, group.Owner) == null)
+                return Loc.T("Only in the range of one of your habitat centers");
             if (!Suits(def, group.Cell)) return Loc.F("A {0} can't be built on this ground", Loc.T(def.name));
             int climate = Climate(def, group.Cell);
             if (climate != 0) return Loc.F(climate > 0 ? "Too hot here for a {0}" : "Too cold here for a {0}", Loc.T(def.name));
             var evolution = EvolutionManager.Instance;
-            if (group.Owner != null && evolution != null && !RealmAbilities.Has(group.Owner, RealmAbilities.KeepBuilders)
+            if (evolution != null && !RealmAbilities.Has(group.Owner, RealmAbilities.KeepBuilders)
                 && evolution.CopiesOf(group.Owner).Count(c => c.group != null) <= 1)
                 return Loc.T("Your last animal can't build");
             return null;
@@ -490,21 +494,7 @@ namespace NaturalHistory.World
             var colonies = SpeciesColonies.Instance;
             if (colonies == null || grid == null || !grid.IsGenerated || SpeciesColonies.SafariMode) return;
             var rng = new System.Random(grid.WorldSeed ^ (turn * 4513) ^ 0x2b0c);
-            WildBuild(colonies, rng);
             DrawWildLife(colonies, rng);
-        }
-
-        // Now and then a wild group that can build something builds it where it stands, away from other works
-        private void WildBuild(SpeciesColonies colonies, System.Random rng)
-        {
-            int cap = grid.Width * grid.Height / WildWorksPerTiles;
-            foreach (var g in colonies.Groups.Where(g => g != null && g.Owner == null && g.Cell != null).ToList())
-            {
-                if (works.Count(w => w.Owner == null) >= cap) return;
-                if (rng.NextDouble() > WildBuildChance || For(g.Definition) == null) continue;
-                if (grid.GetNeighbors(g.Cell).Any(c => At(c) != null)) continue;
-                if (Blocker(g) == null) Build(g, out _);
-            }
         }
 
         // A wild work draws wild animals: a group of the diets it feeds, or of its builders, alive

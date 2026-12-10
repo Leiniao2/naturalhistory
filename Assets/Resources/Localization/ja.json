@@ -38955,6 +38955,82 @@
   {
    "k": "Unseen on ice and tundra",
    "v": "氷原とツンドラで姿を隠す"
+  },
+  {
+   "k": "Wild animals don't build",
+   "v": "野生動物は建造しない"
+  },
+  {
+   "k": "Only in the range of one of your habitat centers",
+   "v": "自分の生息地の中心の範囲内でのみ"
+  },
+  {
+   "k": "widens its habitat center's range",
+   "v": "その生息地の中心の範囲を広げる"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {1} EP: the group stays. A rival's animal walking onto it takes it over.",
+   "v": "ここに新しい生息地センターを{1} EPで築きます（同じ層の他のどのセンターからも{0}マスより離れていること）。群れは残ります。ライバルの動物が踏み込むと奪われます。"
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A rival's animal walking onto it takes it over.",
+   "v": "ここに定住して新しい生息地センターを築きます（同じ層の他のどのセンターからも{0}マスより離れていること）。この群れはセンターとなって消えます。ライバルの動物が踏み込むと奪われます。"
+  },
+  {
+   "k": "Here: {0} landforms ({1}): +{2} EP each turn. {3} plant species: your resting animals in its range heal {4}% more of their HP a turn. Bioworks built in its range widen it.",
+   "v": "ここでは：地形{0}種類（{1}）：毎ターン+{2} EP。植物{3}種：範囲内で待機中のあなたの動物は毎ターンHPを{4}%多く回復します。範囲内に築いた構造物は範囲を広げます。"
+  },
+  {
+   "k": "In the range of {0} ({1}): {2} landforms, +{3} EP a turn · {4} plant species, resting animals heal {5}% more",
+   "v": "{0}（{1}）の範囲：地形{2}種類、毎ターン+{3} EP · 植物{4}種、待機中の動物は{5}%多く回復"
+  },
+  {
+   "k": "A group heals a tenth of its HP a turn when stationed, more in the range of one of your habitat centers (the more plant species grow there, the more), and faster on one of your bioworks.",
+   "v": "群れは待機中、毎ターンHPの10分の1を回復する。自分の生息地の中心の範囲内ではさらに多く（植物の種類が多いほど多い）、自分の構造物の上でも速く回復する。"
+  },
+  {
+   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it.",
+   "v": "生息地の中心は毎ターンEPを稼ぎ、範囲内の異なる地形が多いほど多くなる（浅い海、深海、湖、平原、丘陵、川、洞窟、礁、火山…）。またそのマスと周囲6マスを占める。"
+  },
+  {
+   "k": "Pick where to found a habitat center: varied land earns it more EP, and many plant species heal your animals faster in its range.",
+   "v": "生息地の中心は場所を選ぼう：変化に富んだ地形はより多くのEPを、豊かな植物は範囲内での動物の回復を速める。"
+  },
+  {
+   "k": "Bioworks can only be built in the range of one of your habitat centers, and the tiles they hold join that center's range, with their landforms and plants. Wild animals don't build.",
+   "v": "構造物は自分の生息地の中心の範囲内にしか築けず、それが占めるマスはその地形や植物とともにその中心の範囲に加わる。野生動物は建造しない。"
+  },
+  {
+   "k": "Shallow sea",
+   "v": "浅い海"
+  },
+  {
+   "k": "Deep sea",
+   "v": "深海"
+  },
+  {
+   "k": "Lake",
+   "v": "湖"
+  },
+  {
+   "k": "Hills",
+   "v": "丘陵"
+  },
+  {
+   "k": "Mountains",
+   "v": "山地"
+  },
+  {
+   "k": "River",
+   "v": "川"
+  },
+  {
+   "k": "Seamount",
+   "v": "海山"
+  },
+  {
+   "k": "Hydrothermal field",
+   "v": "熱水域"
   }
  ]
 }

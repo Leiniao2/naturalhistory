@@ -16,7 +16,8 @@ namespace NaturalHistory.Progression
     // comes with a task its species carries out (TreeTasks). EP are spent on evolving and reproducing.
     //
     // The human player's EP:
-    //  - each turn, PointsPerCenter for every habitat center they have, and what their bioworks bring (Bioworks)
+    //  - each turn, what each of their habitat centers brings for the landforms in its range
+    //    (HabitatCenter.Points), and what their bioworks bring (Bioworks)
     //  - KillReward for wiping out a foreign group (Combat), DiscoveryReward the first time a wild or
     //    other player's species comes into sight (FogOfWar; not in Safari Mode)
     //  - spent on evolving, at prices that grow with the periods (EpCosts), and on reproducing
@@ -26,7 +27,6 @@ namespace NaturalHistory.Progression
         public static ProgressionManager Instance { get; private set; }
 
         [SerializeField] private int startingPoints = 20;
-        [SerializeField] private int pointsPerCenter = 5; // per habitat center, each turn
 
         public const int KillReward      = 3; // EP for wiping out a foreign group of average Ediacaran strength (see KillRewardFor)
         public const int DiscoveryReward = 2;
@@ -40,9 +40,8 @@ namespace NaturalHistory.Progression
         public SpeciesDefinition Species  { get; private set; } // whose items the trees show; null = none bound
         public int EvolutionPoints { get; private set; }
         public int StartingPoints => startingPoints;
-        public int PointsPerCenter => pointsPerCenter;
 
-        // EP the next turn brings: PointsPerCenter for each of the human player's habitat centers,
+        // EP the next turn brings: what each of the human player's habitat centers brings (TerritoryManager.Income),
         // scaled by the difficulty (GameOptions.IncomeShare) and grown with the periods like the
         // prices (EpCosts.Factor: ×1 in the Ediacaran, ×1.6 in the Cambrian, ×2.6 in the Ordovician...)
         // EP for wiping out `loser`: KillReward for a group of about Ediacaran average strength
@@ -62,8 +61,8 @@ namespace NaturalHistory.Progression
             get
             {
                 var territory = TerritoryManager.Instance;
-                int centers = territory == null ? 1 : territory.Centers.Count(c => c.Owner != null && c.Owner.IsHuman);
-                return Mathf.RoundToInt(pointsPerCenter * centers * GameOptions.IncomeShare * EpCosts.Factor) // fewer on harder difficulties
+                var human = Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null;
+                return (territory != null ? territory.Income(human) : 0) // fewer on harder difficulties
                      + (EvolutionManager.Instance != null ? World.TraitBonuses.Income(-1, EvolutionManager.Instance.HumanSpecies) : 0) // items that earn EP
                      + World.RealmAbilities.Income(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null) // and realm abilities
                      + World.Bioworks.Income(Players.PlayerManager.Instance != null ? Players.PlayerManager.Instance.Human : null); // and bioworks

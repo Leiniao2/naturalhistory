@@ -30,16 +30,21 @@ namespace NaturalHistory.Territory
     //   - An animal can settle down to found another center where it stands (Found), in the layer
     //     it lives in, more than MinCenterGap tiles from every other one in that layer, anyone's (the
     //     layers don't mind each other: a burrow's center can lie right under a surface one); it is
-    //     gone into the new center. Each
-    //     center brings EP every turn (ProgressionManager.Income) and the player's animals on its
-    //     tile heal twice as fast (ColonyGroup.BeginTurn). A rival player's animal in a center's
+    //     gone into the new center. Where it stands matters: each center brings EP every turn
+    //     (ProgressionManager.Income) for the landforms in its range, and the player's resting
+    //     animals in its range heal more for the plant species there (HabitatCenter, ColonyGroup.BeginTurn).
+    //   - A center's range is its core and, for each of its owner's bioworks built in the range, the
+    //     work's tile and the six around it, so the works widen it and bring it more landforms and
+    //     plants (RangeOf). Bioworks can only be built in one's own centers' ranges (Bioworks.Blocker).
+    //     A rival player's animal in a center's
     //     layer of its tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
     //     which they can until that turn ends. The same goes for bioworks (Bioworks).
     //   - A center's core is held in its own layer, and in the other layers too where no other
     //     center's core is: it is the player's home, from the burrows to the sky (but for the layers
     //     other sides' groups live in, as above).
     //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours, in the layer their
-    //     builder lives in (a reef the seabed, a nest the surface).
+    //     builder lives in (a reef the seabed, a nest the surface), and those tiles join the range of
+    //     the center they were built in.
     //
     // Other players' cores are never taken, but for the layers of their tiles a group of yours lives in.
     // Where two players' colonies claim the same layer of a
@@ -457,11 +462,21 @@ namespace NaturalHistory.Territory
             return held;
         }
 
+        // `player`'s center whose range (HabitatCenter.Range) `cell` is in, the one that heals most
+        // where two ranges meet (centers of different layers on the same ground), or null
+        public HabitatCenter RangeOf(HexCell cell, Player player) =>
+            cell == null || player == null ? null
+                : centers.Where(c => c.Owner.Index == player.Index && c.InRange(cell)).OrderByDescending(c => c.HealShare).FirstOrDefault();
+
+        // How much more of its HP a resting animal of `player`'s on `cell` heals a turn, for the
+        // plants of the center whose range it is in
+        public float HealShareAt(HexCell cell, Player player) => RangeOf(cell, player)?.HealShare ?? 0f;
+
         // The center on `cell` (in any layer), or the one in `layer` of it
         public HabitatCenter CenterAt(HexCell cell) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell);
         public HabitatCenter CenterAt(HexCell cell, MapLayer layer) => cell == null ? null : centers.FirstOrDefault(c => c.Cell == cell && c.Layer == layer);
 
-        // Whether `cell` is the tile of one of `player`'s centers (their animals heal twice as fast there)
+        // Whether `cell` is the tile of one of `player`'s centers
         public bool IsOwnCenter(HexCell cell, Player player) =>
             cell != null && player != null && centers.Any(c => c.Cell == cell && c.Owner.Index == player.Index);
 
@@ -529,16 +544,34 @@ namespace NaturalHistory.Territory
                 colonies.DespawnColony(group);
             }
             Rebuild(); // names it and claims its core now, for the income shown
-            var name = Loc.T(CenterAt(cell, layer)?.Name ?? "");
+            var center = CenterAt(cell, layer);
+            var name = Loc.T(center?.Name ?? "");
+            int income = center != null ? IncomeOf(center) : 0;
             message = !owner.IsHuman ? null
-                    : keeps ? Loc.F("{0} founded (−{1} EP), and the group stays: +{2} EP a turn", name, cost, CenterIncome)
-                    : Loc.F("{0} founded: +{1} EP a turn", name, CenterIncome);
+                    : keeps ? Loc.F("{0} founded (−{1} EP), and the group stays: +{2} EP a turn", name, cost, income)
+                    : Loc.F("{0} founded: +{1} EP a turn", name, income);
             return true;
         }
 
-        // EP a center brings each turn: PointsPerCenter, by difficulty, grown with the periods (as ProgressionManager.Income)
-        public static int CenterIncome =>
-            Mathf.RoundToInt((ProgressionManager.Instance != null ? ProgressionManager.Instance.PointsPerCenter : 5) * GameOptions.IncomeShare * EpCosts.Factor);
+        // EP a center brings each turn for the landforms in its range (HabitatCenter.Points), by
+        // difficulty for the human player, grown with the periods (as a biowork's)
+        public static int IncomeOf(HabitatCenter center) =>
+            center == null ? 0 : Bioworks.IncomeFor(center.Points, center.Owner != null && center.Owner.IsHuman);
+
+        // EP a turn all of `player`'s centers bring
+        public int Income(Player player) =>
+            player == null ? 0 : Bioworks.IncomeFor(centers.Where(c => c.Owner.Index == player.Index).Sum(c => c.Points), player.IsHuman);
+
+        // What a center `player` founded on `cell` would start with: its core's landforms and plant
+        // species, its EP a turn and its healing (for the Found button's tip)
+        public (List<string> landforms, int plants, int income, float heal) Preview(HexCell cell, Player player)
+        {
+            if (cell == null || grid == null) return (new List<string>(), 0, 0, 0f);
+            var core = Held(player, cell, CoreOf(cell)).Where(c => c != null).ToList();
+            var landforms = HabitatCenter.LandformsOf(core);
+            int plants = HabitatCenter.PlantsOf(core);
+            return (landforms, plants, Bioworks.IncomeFor(HabitatCenter.PointsFor(landforms.Count), player != null && player.IsHuman), HabitatCenter.HealFor(plants));
+        }
 
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
 
@@ -673,6 +706,7 @@ namespace NaturalHistory.Territory
                         if (c != null && !wild.Contains((c, layer))) set.Add((c, layer));
                 }
 
+            WidenRanges();
             var result = NoOwners();
             // a layer of a core tile that a wild group or another player's group lives in isn't the
             // center's: it stays neutral (wild) or goes to that player (2.-4. below)
@@ -698,6 +732,34 @@ namespace NaturalHistory.Territory
                     result[(int)g.HoldLayer].TryAdd(g.Cell, g.Owner);
 
             ApplyOwners(result);
+        }
+
+        // Each center's range: its core, and the tile and neighbours of every biowork of its owner's
+        // standing in the range, a work's tiles joining the range in turn (works built on them widen
+        // it further). A work in two of its owner's ranges (centers of different layers over the same
+        // ground) widens the one in its own layer, else the first.
+        private void WidenRanges()
+        {
+            var ranges = centers.ToDictionary(c => c, c => new HashSet<HexCell>(c.Core.Where(x => x != null)));
+            var works = Bioworks.Instance != null
+                ? Bioworks.Instance.Works.Where(w => w.Cell != null && w.Owner != null).ToList()
+                : new List<Biowork>();
+            bool grew = works.Count > 0;
+            while (grew)
+            {
+                grew = false;
+                foreach (var work in works.ToList())
+                {
+                    var into = centers.Where(c => c.Owner.Index == work.Owner.Index && ranges[c].Contains(work.Cell))
+                                      .OrderBy(c => c.Layer == work.Layer ? 0 : 1).FirstOrDefault();
+                    if (into == null) continue;
+                    works.Remove(work);
+                    foreach (var n in grid.GetNeighbors(work.Cell).Prepend(work.Cell))
+                        if (n != null) ranges[into].Add(n);
+                    grew = true;
+                }
+            }
+            foreach (var (center, range) in ranges) center.SetRange(range);
         }
 
         private void ApplyOwners(Dictionary<HexCell, Player>[] result)

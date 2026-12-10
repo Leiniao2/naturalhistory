@@ -37207,6 +37207,82 @@
   {
    "k": "Unseen on ice and tundra",
    "v": "빙원과 툰드라에서 보이지 않음"
+  },
+  {
+   "k": "Wild animals don't build",
+   "v": "야생 동물은 짓지 않는다"
+  },
+  {
+   "k": "Only in the range of one of your habitat centers",
+   "v": "내 서식지 중심의 범위 안에서만"
+  },
+  {
+   "k": "widens its habitat center's range",
+   "v": "서식지 중심의 범위를 넓힌다"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {1} EP: the group stays. A rival's animal walking onto it takes it over.",
+   "v": "이곳에 {1} EP로 새 서식 중심지를 세웁니다(같은 층의 다른 모든 중심지에서 {0}칸보다 멀어야 함). 무리는 남습니다. 경쟁자의 동물이 들어오면 빼앗깁니다."
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A rival's animal walking onto it takes it over.",
+   "v": "이곳에 정착해 새 서식 중심지를 세웁니다(같은 층의 다른 모든 중심지에서 {0}칸보다 멀어야 함). 이 무리는 중심지가 되어 사라집니다. 경쟁자의 동물이 들어오면 빼앗깁니다."
+  },
+  {
+   "k": "Here: {0} landforms ({1}): +{2} EP each turn. {3} plant species: your resting animals in its range heal {4}% more of their HP a turn. Bioworks built in its range widen it.",
+   "v": "여기: 지형 {0}가지({1}): 매 턴 +{2} EP. 식물 {3}종: 범위 안에서 주둔한 내 동물은 매 턴 HP를 {4}% 더 회복합니다. 범위 안에 지은 구조물은 범위를 넓힙니다."
+  },
+  {
+   "k": "In the range of {0} ({1}): {2} landforms, +{3} EP a turn · {4} plant species, resting animals heal {5}% more",
+   "v": "{0}({1})의 범위: 지형 {2}가지, 매 턴 +{3} EP · 식물 {4}종, 주둔한 동물은 {5}% 더 회복"
+  },
+  {
+   "k": "A group heals a tenth of its HP a turn when stationed, more in the range of one of your habitat centers (the more plant species grow there, the more), and faster on one of your bioworks.",
+   "v": "무리는 주둔하면 매 턴 체력의 10분의 1을 회복한다. 내 서식지 중심의 범위 안에서는 더 많이(식물 종이 많을수록 더), 내 구조물 위에서도 더 빨리 회복한다."
+  },
+  {
+   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it.",
+   "v": "서식지 중심은 매 턴 EP를 벌며, 범위 안의 서로 다른 지형마다 더 많이 번다(얕은 바다, 심해, 호수, 평원, 구릉, 강, 동굴, 초, 화산…). 또한 그 칸과 주변 여섯 칸을 차지한다."
+  },
+  {
+   "k": "Pick where to found a habitat center: varied land earns it more EP, and many plant species heal your animals faster in its range.",
+   "v": "서식지 중심의 자리를 잘 고르자: 다양한 지형은 EP를 더 주고, 풍부한 식물은 범위 안에서 동물의 회복을 빠르게 한다."
+  },
+  {
+   "k": "Bioworks can only be built in the range of one of your habitat centers, and the tiles they hold join that center's range, with their landforms and plants. Wild animals don't build.",
+   "v": "구조물은 내 서식지 중심의 범위 안에만 지을 수 있고, 구조물이 차지하는 칸은 그 지형과 식물과 함께 그 중심의 범위에 들어간다. 야생 동물은 짓지 않는다."
+  },
+  {
+   "k": "Shallow sea",
+   "v": "얕은 바다"
+  },
+  {
+   "k": "Deep sea",
+   "v": "심해"
+  },
+  {
+   "k": "Lake",
+   "v": "호수"
+  },
+  {
+   "k": "Hills",
+   "v": "구릉"
+  },
+  {
+   "k": "Mountains",
+   "v": "산지"
+  },
+  {
+   "k": "River",
+   "v": "강"
+  },
+  {
+   "k": "Seamount",
+   "v": "해산"
+  },
+  {
+   "k": "Hydrothermal field",
+   "v": "열수 지대"
   }
  ]
 }

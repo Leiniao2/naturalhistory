@@ -31,9 +31,10 @@ namespace NaturalHistory.World
     public partial class ColonyGroup
     {
         public const float HealPerTurn = 0.1f; // of the maximum HP (twice that with Regeneration)
-        public const float CenterHealFactor = 2f; // all healing, on the tile of one of the owner's habitat centers
 
-        public bool OnOwnCenter => Territory.TerritoryManager.Instance != null && Territory.TerritoryManager.Instance.IsOwnCenter(Cell, Owner);
+        // More of its HP healed a turn at rest in the range of one of its owner's habitat centers,
+        // for the plant species there (HabitatCenter.HealShare)
+        public float CenterHeal => Territory.TerritoryManager.Instance != null ? Territory.TerritoryManager.Instance.HealShareAt(Cell, Owner) : 0f;
 
         // The species' stats plus what its owner's Functions and Behaviors items add (TraitBonuses),
         // and its realm's relict_ark HP (RealmAbilities.RelictShare), worked out again when those
@@ -194,7 +195,7 @@ namespace NaturalHistory.World
                 ActionsLeft += TraitBonuses.SignatureMoves;
             if (HeldTurns > 0) { HeldTurns--; ActionsLeft = 0; AttacksLeft = 0; }
             float heal = (rested ? (HealPerTurn + effects.heal) * (Abilities.Has(this, Abilities.Regeneration) ? 2f : 1f) : 0f) + effects.fieldHeal;
-            if (OnOwnCenter) heal *= CenterHealFactor;
+            if (rested) heal += CenterHeal;
             heal *= Bioworks.HealFactor(this); // faster on the tile of its owner's biowork
             // hungry: dormancy sleeps it off, blubber halves the loss
             // moments for its species' item tasks (Progression/TreeTasks): food found again after going
