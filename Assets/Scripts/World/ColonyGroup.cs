@@ -623,6 +623,19 @@ namespace NaturalHistory.World
             rot = m.groundTilt * rot;
         }
 
+        // Animals inside a host lie still and twitch now and then: once every 5 to 9 seconds (each
+        // member its own rhythm), a twist one way and back over a second; 0 the rest of the time
+        private static float Twitch(float t, float phase)
+        {
+            float period = 5f + 4f * Mathf.Repeat(phase * 0.73f, 1f);
+            float x = Mathf.Repeat(t / period + phase / (Mathf.PI * 2f), 1f) * period;
+            return x < 1f ? Mathf.Sin(x * Mathf.PI * 2f) : 0f;
+        }
+
+        // The twitch as a turn of the body (worms that bend, mapUndulate, twitch by bending instead)
+        private static Quaternion TwitchTurn(Member m, float t) =>
+            m.undulateAmplitude > 0f ? Quaternion.identity : Quaternion.Euler(0f, Twitch(t, m.phase) * 12f, 0f);
+
         // Drives legs and body waves from the ground the animal actually covered since last frame,
         // so feet don't slide and a snake's body follows its own track.
         private static void Locomote(Member m, float dt, float travel)
@@ -682,6 +695,7 @@ namespace NaturalHistory.World
                 float cycles = m.undulateInWater ? v * 1.4f / wavelength + m.undulateIdleBeat : v / wavelength;
                 m.undulatePhase += cycles * dt * Mathf.PI * 2f;
                 float amp = m.undulateAmplitude * (m.undulateInWater ? 0.6f + 0.4f * effort : 0.4f + 0.6f * effort);
+                if (m.still) amp *= Mathf.Abs(Twitch(Time.time, m.phase)); // a worm inside a host only wriggles now and then
                 m.block.SetFloat(UndulateId, amp);
                 m.block.SetFloat(UndulatePhaseId, m.undulatePhase);
                 if (m.coils)
@@ -867,6 +881,11 @@ namespace NaturalHistory.World
                 case ColonyStyle.Drift when m.microbe != Microbe.None:
                     MicrobeTravel(m, t, forward, ref pos, out rot);
                     break;
+                case ColonyStyle.Drift when m.still:
+                    // inside a host: carried along level, without tumbling
+                    pos += forward * (lunge * 0.08f);
+                    rot = TwitchTurn(m, t) * m.baseRotation;
+                    break;
                 case ColonyStyle.Drift:
                     // microbes don't face anywhere; they keep tumbling as they drift along
                     pos += Vector3.up * (Mathf.Sin(t * 0.8f + p) * 0.02f) + forward * (lunge * 0.08f);
@@ -888,6 +907,11 @@ namespace NaturalHistory.World
                     break;
                 case ColonyStyle.Drift when m.microbe != Microbe.None:
                     MicrobeIdle(m, t, dt, out pos, out rot);
+                    break;
+                case ColonyStyle.Drift when m.still:
+                    // inside a host: lies still, now and then giving a twitch
+                    pos = m.basePosition;
+                    rot = TwitchTurn(m, t) * m.baseRotation;
                     break;
                 case ColonyStyle.Drift:
                     rot = Quaternion.AngleAxis(t * 12f + m.phase * 57f, m.axis) * m.baseRotation;

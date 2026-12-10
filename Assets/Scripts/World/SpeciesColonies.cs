@@ -118,6 +118,12 @@ namespace NaturalHistory.World
         };
         private static bool RestsStill(SpeciesDefinition def) => def != null && StillGroups.Contains(def.group ?? "");
 
+        // Animals living inside a host (tapeworms, flukes, parasitic nematodes, follicle mites): they
+        // lie still in the tile, level, and only twitch now and then (ColonyGroup.Twitch) instead of
+        // tumbling or wandering
+        private static bool LivesInside(SpeciesDefinition def, ColonyStyle style) =>
+            def != null && def.kingdom == "Animalia" && def.diet == "Parasite" && (style == ColonyStyle.Drift || def.group == "Fluke");
+
         // Four-legged walkers with legs out to the sides (lizards, salamanders, crocodiles, early
         // synapsids and tetrapods): the trunk swings from side to side with their steps
         private static readonly HashSet<string> SprawlingGroups = new()
@@ -1101,9 +1107,10 @@ namespace NaturalHistory.World
                     case ColonyStyle.Drift:
                         pos.y        = span * R(0.35f, 0.5f);
                         // worms that wriggle (nematodes: mapUndulate) stay level, turning slowly as they
-                        // thrash; the rest tumble
-                        member.axis  = def.mapUndulate ? Vector3.up : new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
-                        member.baseRotation = def.mapUndulate ? Quaternion.Euler(0f, R(0f, 360f), 0f) : Quaternion.identity;
+                        // thrash; the rest tumble, but those inside a host lie level (LivesInside)
+                        bool level = def.mapUndulate || LivesInside(def, style);
+                        member.axis  = level ? Vector3.up : new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
+                        member.baseRotation = level ? Quaternion.Euler(0f, R(0f, 360f), 0f) : Quaternion.identity;
                         // protists swim with their flagella or crawl on pseudopods (ColonyGroup.Microbes)
                         member.microbe = ColonyGroup.MicrobeOf(def, mesh, out oozes, out member.swimAxis);
                         if (member.microbe == ColonyGroup.Microbe.None) break;
@@ -1141,7 +1148,7 @@ namespace NaturalHistory.World
                         break;
                 }
                 member.basePosition = pos;
-                member.still = RestsStill(def);
+                member.still = RestsStill(def) || LivesInside(def, style);
 
                 var go = new GameObject(def.id);
                 go.transform.SetParent(root, false);
