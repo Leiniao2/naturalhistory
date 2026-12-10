@@ -93,6 +93,7 @@ namespace NaturalHistory.Data
         public List<string> prerequisites;
         public List<string> unlocksGenes; // gene ids from genes.json
         public string description;
+        public string lore;               // the longer natural-history account the Encyclopedia shows after the description
         public TraitBonus bonus;          // flat stats the player's groups of a species with it gain (World/TraitBonuses); few items have one
         public TraitEffects effects;      // what else it does for them (World/TraitBonuses.Effects); most items have one
         public NaturalHistory.Progression.TreeTask task; // what the species has to do to acquire it (Progression/TreeTasks); null for the free roots
@@ -331,6 +332,7 @@ namespace NaturalHistory.Data
         public string primaryColor;       // hex, e.g. "#2F6DB5"
         public string secondaryColor;
         public string description;
+        public string lore;               // the longer account of its history and life the Encyclopedia shows after the description
         public FactionPersonality personality; // how its AI plays (Players/AiPlayers)
         public List<IconicAnimalDefinition> iconicAnimals;
         public List<RealmAbilityDefinition> abilities; // shown when choosing a realm

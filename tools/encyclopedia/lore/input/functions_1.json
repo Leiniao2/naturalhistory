@@ -1,0 +1,579 @@
+[
+ {
+  "kind": "function",
+  "id": "nerve_net",
+  "name": "Nerve Net",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "A diffuse web of neurons, like a jellyfish's."
+ },
+ {
+  "kind": "function",
+  "id": "nerve_cords",
+  "name": "Nerve Cords",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [
+   "Nerve Net"
+  ],
+  "description": "Nerves bundled into cords along the body."
+ },
+ {
+  "kind": "function",
+  "id": "cephalisation",
+  "name": "Cephalisation",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [
+   "Nerve Cords"
+  ],
+  "description": "Nerve tissue gathers at the front, next to the senses."
+ },
+ {
+  "kind": "function",
+  "id": "ganglia",
+  "name": "Ganglia",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [
+   "Nerve Cords"
+  ],
+  "description": "Clusters of neurons in each segment that process signals locally."
+ },
+ {
+  "kind": "function",
+  "id": "chemoreceptors",
+  "name": "Chemoreceptors",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [
+   "Nerve Net"
+  ],
+  "description": "Smell and taste: detecting dissolved chemicals."
+ },
+ {
+  "kind": "function",
+  "id": "compound_eyes",
+  "name": "Compound Eyes",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [
+   "Cephalisation"
+  ],
+  "description": "Hundreds of lenses, each seeing a pixel: the eyes of trilobites and insects."
+ },
+ {
+  "kind": "function",
+  "id": "dorsal_nerve_cord",
+  "name": "Spinal Cord",
+  "branch": "Nervous System",
+  "from": "Ediacaran",
+  "needs": [
+   "Cephalisation"
+  ],
+  "description": "A hollow nerve cord along the back: the chordate spinal cord."
+ },
+ {
+  "kind": "function",
+  "id": "camera_eyes",
+  "name": "Camera Eyes",
+  "branch": "Nervous System",
+  "from": "Ordovician",
+  "needs": [
+   "Spinal Cord"
+  ],
+  "description": "A lens focuses an image on the retina (vertebrates, cephalopods)."
+ },
+ {
+  "kind": "function",
+  "id": "three_part_brain",
+  "name": "Three-part Brain",
+  "branch": "Nervous System",
+  "from": "Ordovician",
+  "needs": [
+   "Spinal Cord"
+  ],
+  "description": "Forebrain, midbrain and hindbrain, each with its own jobs."
+ },
+ {
+  "kind": "function",
+  "id": "giant_axons",
+  "name": "Giant Axons",
+  "branch": "Nervous System",
+  "from": "Ordovician",
+  "needs": [
+   "Ganglia"
+  ],
+  "description": "Extra-wide nerve fibres for lightning-fast escapes (squid)."
+ },
+ {
+  "kind": "function",
+  "id": "lateral_line_organ",
+  "name": "Lateral Line",
+  "branch": "Nervous System",
+  "from": "Ordovician",
+  "needs": [
+   "Spinal Cord"
+  ],
+  "description": "Senses water movement along the flanks."
+ },
+ {
+  "kind": "function",
+  "id": "myelin",
+  "name": "Myelin",
+  "branch": "Nervous System",
+  "from": "Silurian",
+  "needs": [
+   "Three-part Brain"
+  ],
+  "description": "Insulated nerves carry signals far faster; first seen in jawed fish."
+ },
+ {
+  "kind": "function",
+  "id": "cerebellum",
+  "name": "Cerebellum",
+  "branch": "Nervous System",
+  "from": "Silurian",
+  "needs": [
+   "Three-part Brain"
+  ],
+  "description": "Coordinates movement and balance (jawed vertebrates)."
+ },
+ {
+  "kind": "function",
+  "id": "electroreceptors",
+  "name": "Electroreceptors",
+  "branch": "Nervous System",
+  "from": "Devonian",
+  "needs": [
+   "Lateral Line"
+  ],
+  "description": "Sense the faint electric fields of hidden prey."
+ },
+ {
+  "kind": "function",
+  "id": "pallium",
+  "name": "Pallium",
+  "branch": "Nervous System",
+  "from": "Devonian",
+  "needs": [
+   "Cerebellum"
+  ],
+  "description": "A forebrain roof that combines the senses: the ancestor of the cortex."
+ },
+ {
+  "kind": "function",
+  "id": "eardrums",
+  "name": "Eardrums",
+  "branch": "Nervous System",
+  "from": "Triassic",
+  "needs": [
+   "Lateral Line"
+  ],
+  "description": "Membranes that pick up sound in air."
+ },
+ {
+  "kind": "function",
+  "id": "large_brain",
+  "name": "Large Brain",
+  "branch": "Nervous System",
+  "from": "Triassic",
+  "needs": [
+   "Pallium"
+  ],
+  "description": "More brain per kilo of body (early mammals and birds)."
+ },
+ {
+  "kind": "function",
+  "id": "neocortex",
+  "name": "Neocortex",
+  "branch": "Nervous System",
+  "from": "Jurassic",
+  "needs": [
+   "Large Brain"
+  ],
+  "description": "Six-layered cortex for flexible behaviour (mammals)."
+ },
+ {
+  "kind": "function",
+  "id": "echolocating_ears",
+  "name": "Echolocating Ears",
+  "branch": "Nervous System",
+  "from": "Paleogene",
+  "needs": [
+   "Eardrums"
+  ],
+  "description": "Hearing returning echoes of your own calls (bats, toothed whales)."
+ },
+ {
+  "kind": "function",
+  "id": "prefrontal_cortex",
+  "name": "Prefrontal Cortex",
+  "branch": "Nervous System",
+  "from": "Neogene",
+  "needs": [
+   "Neocortex"
+  ],
+  "description": "Planning and self-control (great apes)."
+ },
+ {
+  "kind": "function",
+  "id": "fluid_circulation",
+  "name": "Fluid Circulation",
+  "branch": "Circulatory System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Body fluid is moved around by body movement and beating cilia."
+ },
+ {
+  "kind": "function",
+  "id": "pulsing_vessel",
+  "name": "Pulsing Vessel",
+  "branch": "Circulatory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Fluid Circulation"
+  ],
+  "description": "A muscular tube that squeezes blood along."
+ },
+ {
+  "kind": "function",
+  "id": "open_circulation",
+  "name": "Open Circulation",
+  "branch": "Circulatory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Pulsing Vessel"
+  ],
+  "description": "Blood bathes the organs directly (arthropods, most molluscs)."
+ },
+ {
+  "kind": "function",
+  "id": "closed_circulation",
+  "name": "Closed Circulation",
+  "branch": "Circulatory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Pulsing Vessel"
+  ],
+  "description": "Blood stays inside vessels and moves faster (annelids, vertebrates)."
+ },
+ {
+  "kind": "function",
+  "id": "haemocyanin",
+  "name": "Haemocyanin",
+  "branch": "Circulatory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Open Circulation"
+  ],
+  "description": "Copper-based blue blood that carries oxygen."
+ },
+ {
+  "kind": "function",
+  "id": "haemoglobin",
+  "name": "Haemoglobin",
+  "branch": "Circulatory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Closed Circulation"
+  ],
+  "description": "Iron-based red pigment that carries oxygen."
+ },
+ {
+  "kind": "function",
+  "id": "red_blood_cells",
+  "name": "Red Blood Cells",
+  "branch": "Circulatory System",
+  "from": "Ordovician",
+  "needs": [
+   "Haemoglobin"
+  ],
+  "description": "Haemoglobin packed into cells carries far more oxygen."
+ },
+ {
+  "kind": "function",
+  "id": "two_chambered_heart",
+  "name": "Two-chambered Heart",
+  "branch": "Circulatory System",
+  "from": "Ordovician",
+  "needs": [
+   "Closed Circulation"
+  ],
+  "description": "An atrium and a ventricle (fish)."
+ },
+ {
+  "kind": "function",
+  "id": "three_hearts",
+  "name": "Three Hearts",
+  "branch": "Circulatory System",
+  "from": "Ordovician",
+  "needs": [
+   "Closed Circulation"
+  ],
+  "description": "Extra hearts pump blood through the gills (cephalopods)."
+ },
+ {
+  "kind": "function",
+  "id": "capillaries",
+  "name": "Capillaries",
+  "branch": "Circulatory System",
+  "from": "Ordovician",
+  "needs": [
+   "Closed Circulation"
+  ],
+  "description": "Vessels one cell thick bring oxygen right up to every tissue."
+ },
+ {
+  "kind": "function",
+  "id": "blood_clotting",
+  "name": "Blood Clotting",
+  "branch": "Circulatory System",
+  "from": "Silurian",
+  "needs": [
+   "Red Blood Cells"
+  ],
+  "description": "Clotting proteins seal a wound before too much blood is lost."
+ },
+ {
+  "kind": "function",
+  "id": "hepatic_portal",
+  "name": "Hepatic Portal Vein",
+  "branch": "Circulatory System",
+  "from": "Silurian",
+  "needs": [
+   "Two-chambered Heart"
+  ],
+  "description": "Blood from the gut passes through the liver before reaching the body."
+ },
+ {
+  "kind": "function",
+  "id": "three_chambered_heart",
+  "name": "Three-chambered Heart",
+  "branch": "Circulatory System",
+  "from": "Devonian",
+  "needs": [
+   "Two-chambered Heart"
+  ],
+  "description": "Two atria keep lung blood and body blood partly apart (amphibians)."
+ },
+ {
+  "kind": "function",
+  "id": "coronary_arteries",
+  "name": "Coronary Arteries",
+  "branch": "Circulatory System",
+  "from": "Devonian",
+  "needs": [
+   "Three-chambered Heart"
+  ],
+  "description": "The heart muscle gets a blood supply of its own, so it can work harder."
+ },
+ {
+  "kind": "function",
+  "id": "accessory_hearts",
+  "name": "Accessory Hearts",
+  "branch": "Circulatory System",
+  "from": "Carboniferous",
+  "needs": [
+   "Open Circulation"
+  ],
+  "description": "Extra pumps push blood into the wings, legs and antennae (insects)."
+ },
+ {
+  "kind": "function",
+  "id": "four_chambered_heart",
+  "name": "Four-chambered Heart",
+  "branch": "Circulatory System",
+  "from": "Triassic",
+  "needs": [
+   "Three-chambered Heart"
+  ],
+  "description": "Fully separate lung and body circuits (archosaurs, mammals)."
+ },
+ {
+  "kind": "function",
+  "id": "high_blood_pressure",
+  "name": "High Blood Pressure",
+  "branch": "Circulatory System",
+  "from": "Jurassic",
+  "needs": [
+   "Four-chambered Heart"
+  ],
+  "description": "Enough pressure to push blood up a sauropod's long neck."
+ },
+ {
+  "kind": "function",
+  "id": "countercurrent_exchange",
+  "name": "Countercurrent Heat Exchange",
+  "branch": "Circulatory System",
+  "from": "Cretaceous",
+  "needs": [
+   "Four-chambered Heart"
+  ],
+  "description": "Outgoing warm blood heats returning cold blood in flippers and legs."
+ },
+ {
+  "kind": "function",
+  "id": "diving_reflex",
+  "name": "Diving Reflex",
+  "branch": "Circulatory System",
+  "from": "Paleogene",
+  "needs": [
+   "Four-chambered Heart"
+  ],
+  "description": "On long dives the heart slows and blood goes to the brain (whales, seals)."
+ },
+ {
+  "kind": "function",
+  "id": "myoglobin_stores",
+  "name": "Myoglobin Stores",
+  "branch": "Circulatory System",
+  "from": "Paleogene",
+  "needs": [
+   "Diving Reflex"
+  ],
+  "description": "Muscles packed with oxygen-storing myoglobin."
+ },
+ {
+  "kind": "function",
+  "id": "skin_breathing",
+  "name": "Skin Breathing",
+  "branch": "Respiratory System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Oxygen diffuses in through a thin body wall."
+ },
+ {
+  "kind": "function",
+  "id": "gills",
+  "name": "Gills",
+  "branch": "Respiratory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Skin Breathing"
+  ],
+  "description": "Feathery surfaces for taking oxygen from water."
+ },
+ {
+  "kind": "function",
+  "id": "pharyngeal_slits",
+  "name": "Pharyngeal Slits",
+  "branch": "Respiratory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Gills"
+  ],
+  "description": "Slits in the throat that let water flow out past the gills."
+ },
+ {
+  "kind": "function",
+  "id": "book_gills",
+  "name": "Book Gills",
+  "branch": "Respiratory System",
+  "from": "Ordovician",
+  "needs": [
+   "Gills"
+  ],
+  "description": "Stacked gill plates (horseshoe crabs, sea scorpions)."
+ },
+ {
+  "kind": "function",
+  "id": "gill_arches",
+  "name": "Gill Arches",
+  "branch": "Respiratory System",
+  "from": "Ordovician",
+  "needs": [
+   "Pharyngeal Slits"
+  ],
+  "description": "Bony or cartilage arches support the gills."
+ },
+ {
+  "kind": "function",
+  "id": "tracheae",
+  "name": "Tracheae",
+  "branch": "Respiratory System",
+  "from": "Silurian",
+  "needs": [
+   "Skin Breathing"
+  ],
+  "description": "Air tubes run straight to the tissues (insects, millipedes)."
+ },
+ {
+  "kind": "function",
+  "id": "spiracles",
+  "name": "Spiracles",
+  "branch": "Respiratory System",
+  "from": "Silurian",
+  "needs": [
+   "Tracheae"
+  ],
+  "description": "Closable openings to the tracheae that save water."
+ },
+ {
+  "kind": "function",
+  "id": "book_lungs",
+  "name": "Book Lungs",
+  "branch": "Respiratory System",
+  "from": "Silurian",
+  "needs": [
+   "Book Gills"
+  ],
+  "description": "Air-breathing gill plates (scorpions, spiders)."
+ },
+ {
+  "kind": "function",
+  "id": "gill_cover",
+  "name": "Gill Cover",
+  "branch": "Respiratory System",
+  "from": "Silurian",
+  "needs": [
+   "Gill Arches"
+  ],
+  "description": "A bony flap that pumps water over the gills."
+ },
+ {
+  "kind": "function",
+  "id": "lungs",
+  "name": "Lungs",
+  "branch": "Respiratory System",
+  "from": "Devonian",
+  "needs": [
+   "Gill Arches"
+  ],
+  "description": "Air sacs off the gut let fish gulp air in stagnant water."
+ },
+ {
+  "kind": "function",
+  "id": "swim_bladder",
+  "name": "Swim Bladder",
+  "branch": "Respiratory System",
+  "from": "Devonian",
+  "needs": [
+   "Lungs"
+  ],
+  "description": "The lung becomes a gas float for buoyancy (ray-finned fish)."
+ },
+ {
+  "kind": "function",
+  "id": "throat_pumping",
+  "name": "Throat Pumping",
+  "branch": "Respiratory System",
+  "from": "Devonian",
+  "needs": [
+   "Lungs"
+  ],
+  "description": "Gulping air in with the floor of the mouth (amphibians)."
+ },
+ {
+  "kind": "function",
+  "id": "larynx",
+  "name": "Larynx",
+  "branch": "Respiratory System",
+  "from": "Carboniferous",
+  "needs": [
+   "Lungs"
+  ],
+  "description": "A valve that guards the airway; later the voice box."
+ }
+]

@@ -8,6 +8,7 @@
       "primaryColor": "#6A5ACD",
       "secondaryColor": "#F2E6C9",
       "description": "Europe, Asia north of the Himalayas and North Africa: the largest realm on Earth.",
+      "lore": "The Palearctic reaches from the Atlantic shores of Europe and North Africa across Siberia to Japan, bounded in the south by the Sahara, the Arabian deserts and the Himalayas. It was pieced together from old blocks: Baltica and Siberia were welded along the Urals at the end of the Paleozoic, and in the Paleogene and Neogene the northward push of Africa and India raised the Alps and the Himalayas. Its climates run from Arctic tundra and endless taiga through broadleaf forest and steppe to Mediterranean scrub and hot desert. In the Quaternary ice ages a cold grassland, the mammoth steppe, stretched from Spain across Siberia to the Yukon, grazed by woolly mammoths, woolly rhinoceroses and saiga. Typical animals today include the brown bear, wolf, red deer, wild boar and Eurasian lynx, in forests of oak, beech, birch and larch.",
       "personality": {
         "style": "Expansionist",
         "aggression": 0.5,
@@ -74,6 +75,7 @@
       "primaryColor": "#2F6DB5",
       "secondaryColor": "#E8D44D",
       "description": "North America, Greenland and the Mexican highlands.",
+      "lore": "The Nearctic covers North America from the Arctic islands and Greenland south to the Mexican highlands. Its core is Laurentia, one of the oldest pieces of continental crust, onto which younger terranes were added along both coasts, and for much of the Cretaceous a shallow sea, the Western Interior Seaway, split it in two. Its climates range from polar desert and tundra through boreal forest and temperate woodland to the grasslands of the Great Plains and hot deserts. Its rocks hold some of the richest dinosaur beds on Earth, home of Allosaurus and Tyrannosaurus, and horses, camels and the dog family all evolved here before crossing to Asia over the Bering land bridge. Endemics include the pronghorn, the mountain beaver and the wild turkey, beneath giant sequoias and coast redwoods.",
       "personality": {
         "style": "Balanced",
         "aggression": 0.5,
@@ -140,6 +142,7 @@
       "primaryColor": "#E08A1E",
       "secondaryColor": "#1F6E43",
       "description": "The Indian subcontinent, Indochina, southern China and the Sunda islands (also called Indomalayan).",
+      "lore": "The Indomalayan realm runs from the Indian subcontinent through Indochina and southern China to the Sunda islands of Sumatra, Java and Borneo, ending at Wallace's Line. It joins two histories: India, a fragment of Gondwana, drifted north across the Tethys and struck Asia about 50 million years ago in the Paleogene, raising the Himalayas and the Tibetan Plateau, while the Sunda Shelf became dry land joining the islands whenever ice-age seas fell. Its climate is warm and ruled by the monsoon, with rainforest, monsoon forest and mangrove. The early whale relative Indohyus lived in India, and Sivapithecus, a relative of the orangutan, in the Neogene Siwalik Hills. Characteristic animals today include tigers, Asian elephants, orangutans, gibbons and tree shrews, beneath towering dipterocarp trees.",
       "personality": {
         "style": "Evolver",
         "aggression": 0.4,
@@ -206,6 +209,7 @@
       "primaryColor": "#C8502A",
       "secondaryColor": "#F1C232",
       "description": "Africa south of the Sahara, Madagascar and southern Arabia.",
+      "lore": "The Afrotropic realm covers Africa south of the Sahara, Madagascar and the southern tip of Arabia. Much of it rests on ancient cratons more than two and a half billion years old; it lay at the heart of Gondwana until South America drew away in the Cretaceous, and since the Neogene the East African Rift has been slowly tearing the continent open. Savanna dominates, set between equatorial rainforest, the Namib and Kalahari deserts and the fynbos of the Cape. The Karoo rocks record the Permian world of Gorgonops and the Jurassic Massospondylus, and the Rift valleys hold early humans such as Lucy's species, Australopithecus afarensis. Living endemics include giraffes, hippos, aardvarks, elephant shrews and the lemurs of Madagascar.",
       "personality": {
         "style": "Predator",
         "aggression": 0.85,
@@ -272,6 +276,7 @@
       "primaryColor": "#2EA34A",
       "secondaryColor": "#F2D43D",
       "description": "South and Central America, the Caribbean and southern Florida.",
+      "lore": "The Neotropic covers South and Central America, the Caribbean islands and the southern tip of Florida. South America broke from Africa in the Cretaceous as the South Atlantic opened, then lay cut off from North America for most of the Cenozoic, evolving its own sloths, armadillos, hoofed notoungulates and terror birds, until the Isthmus of Panama closed about three million years ago and animals streamed between the Americas in the Great American Interchange. The Andes run down its western side, and the Amazon basin holds the largest rainforest on Earth. Its fossils include the early dinosaur Herrerasaurus, the giant titanosaur Argentinosaurus and the huge snake Titanoboa. Today it is the richest realm in species, home of hummingbirds, sloths, anteaters, New World monkeys and poison frogs.",
       "personality": {
         "style": "Evolver",
         "aggression": 0.4,
@@ -345,6 +350,7 @@
       "primaryColor": "#B3261E",
       "secondaryColor": "#F4E3B5",
       "description": "Australia, New Guinea, New Zealand and nearby islands east of Wallace's Line.",
+      "lore": "Australasia covers Australia, New Guinea, New Zealand and the islands east of Wallace's Line. Australia holds some of the oldest rocks on Earth and the Ediacara Hills that gave the Ediacaran its name; it was part of Gondwana until it parted from Antarctica in the Paleogene and drifted north towards Asia, isolated for tens of millions of years. Its climate runs from tropical rainforest in New Guinea and Queensland to the vast dry interior. Fossils include the lobe-finned fish Gogonasus from the Devonian Gogo reef, the plant-eating dinosaur Muttaburrasaurus and giant flightless mihirung birds such as Dromornis. Its isolation produced the marsupials, from kangaroos to the rhino-sized Diprotodon, the egg-laying monotremes, birds of paradise and forests of eucalyptus.",
       "personality": {
         "style": "Cautious",
         "aggression": 0.3,
@@ -411,6 +417,7 @@
       "primaryColor": "#14A3A3",
       "secondaryColor": "#FFFFFF",
       "description": "Polynesia, Micronesia and Fiji: volcanic islands and atolls of the Pacific.",
+      "lore": "The Oceanian realm is the scatter of volcanic islands and coral atolls across the tropical Pacific: Polynesia, Micronesia and Fiji. Most of its islands rose over hotspots or along subduction zones and are geologically young; as the volcanoes cooled and slowly sank, their fringing reefs kept growing upwards until only a ring of coral was left around a lagoon, the process Charles Darwin first explained. The climate is warm, humid and oceanic, broken by cyclones. Few animals ever crossed the open sea to reach these islands, mostly those that fly, swim or raft, and these radiated into many local forms: fruit doves, land snails, Hawaiian honeycreepers and the Nēnē goose. The coconut crab, the largest land arthropod, forages along the shores, and reef-building corals, a lineage that goes back to the Triassic, frame every atoll.",
       "personality": {
         "style": "Isolationist",
         "aggression": 0.2,
@@ -477,6 +484,7 @@
       "primaryColor": "#DCE6EF",
       "secondaryColor": "#2C4A6B",
       "description": "Antarctica and the sub-Antarctic islands. Ice-free and forested for most of its history.",
+      "lore": "The Antarctic realm is the ice-covered continent and the sub-Antarctic islands around it, such as South Georgia and the Kerguelen. For most of its history it was free of ice: as the polar heart of Gondwana it carried Glossopteris forests in the Permian and later conifers and southern beeches, and Lystrosaurus and the crested dinosaur Cryolophosaurus lived there. Only after Australia and South America pulled away and a current began to circle the continent, cutting it off from warm water, did the great ice sheets grow, from about 34 million years ago at the end of the Paleogene. Today it is the coldest, driest and windiest land on Earth, yet the Southern Ocean around it teems with krill that feed whales, seals and penguins. The Paleogene penguin Palaeeudyptes klekowskii probably stood taller than a person, far above today's emperor penguin.",
       "personality": {
         "style": "Cautious",
         "aggression": 0.25,
@@ -543,6 +551,7 @@
       "primaryColor": "#8E3B46",
       "secondaryColor": "#E9C46A",
       "description": "The ancient core of North America, straddling the equator in the early Paleozoic.",
+      "lore": "Laurentia is the ancient core of North America: the Canadian Shield and the platforms around it, together with Greenland and the far northwest of Scotland. In the Cambrian and Ordovician it lay astride the equator, and warm shallow seas flooded much of it, laying down vast banks of limestone and dolomite. On its western margin the Burgess Shale of British Columbia preserved the soft-bodied animals of the Cambrian, among them Anomalocaris and Hallucigenia, while its Ordovician seas held giant trilobites such as Isotelus. As the Iapetus Ocean closed, Laurentia collided with Avalonia and Baltica in the Silurian and Devonian to form Euramerica, and sea scorpions such as Eurypterus swarmed in its salty Silurian lagoons.",
       "personality": {
         "style": "Expansionist",
         "aggression": 0.5,
@@ -609,6 +618,7 @@
       "primaryColor": "#1D3557",
       "secondaryColor": "#A8DADC",
       "description": "Scandinavia, the Baltic and western Russia, which drifted from cold southern seas to the tropics.",
+      "lore": "Baltica is the old continent beneath Scandinavia, the Baltic region and European Russia, built around the Precambrian rocks of the Baltic and Ukrainian shields. In the early Cambrian it lay in cool southern latitudes, and over the next hundred million years it drifted and rotated north into the tropics, a journey traced in its fossils as cold-water trilobite faunas gave way to warm-water reefs. The Cambrian alum shales of Sweden are crowded with the tiny Agnostus, and the Ordovician limestones around St Petersburg yield superb trilobites such as Asaphus kowalewskii, its eyes on long stalks. In the Silurian it closed the Iapetus against Laurentia, raising the Caledonian mountains and forming Euramerica; jawless fishes such as Tremataspis lived in its shallow seas, and in the Devonian Panderichthys, a close relative of the first tetrapods, swam in the coastal waters of what is now Latvia.",
       "personality": {
         "style": "Balanced",
         "aggression": 0.45,
@@ -675,6 +685,7 @@
       "primaryColor": "#6E2C8A",
       "secondaryColor": "#F4A261",
       "description": "A microcontinent (eastern Newfoundland, Nova Scotia, England, Wales, Belgium) that crossed the Iapetus Ocean.",
+      "lore": "Avalonia was a microcontinent that broke away from the northern margin of Gondwana early in the Ordovician and drifted north across the Iapetus Ocean. Its pieces now lie in eastern Newfoundland, Nova Scotia and New England, southern Ireland, England, Wales and Belgium. At Mistaken Point in Newfoundland its seafloor preserves some of the oldest known large complex organisms, the frond-like rangeomorphs of the Ediacaran, and its Cambrian rocks yield the giant trilobite Paradoxides. Ogygiocarella swarmed in the Ordovician seas of Wales, and the Silurian reef limestone of Dudley is famous for the trilobite Calymene, the Dudley bug. Avalonia docked with Baltica late in the Ordovician and with Laurentia in the Silurian, part of the Caledonian collision; later the coal forests of Nova Scotia preserved Hylonomus, one of the first reptiles, inside hollow tree stumps of the Carboniferous.",
       "personality": {
         "style": "Opportunist",
         "aggression": 0.6,
@@ -741,6 +752,7 @@
       "primaryColor": "#5C6B73",
       "secondaryColor": "#E63946",
       "description": "The Siberian craton, later the heart of Angaraland and the Siberian Traps.",
+      "lore": "Siberia is the ancient craton beneath central Siberia, between the Yenisei and Lena rivers. In the Cambrian it was an island continent in the tropics, and its shallow seas hosted some of the first animal reefs, built by archaeocyathan sponges and microbes, now exposed in the Lena Pillars. Late in the Paleozoic it collided with the Kazakh blocks and Baltica, raising the Urals and joining Pangaea as the heart of Angaraland. At the end of the Permian the Siberian Traps poured out millions of cubic kilometres of basalt, and the gases they released are thought to have driven the end-Permian mass extinction, the greatest in Earth's history. In the lands along its southern edge the small feathered plant-eater Kulindadromeus lived in the Jurassic and Psittacosaurus in the Cretaceous, and in the Quaternary Siberia was the heart of the mammoth steppe, roamed by woolly rhinoceroses.",
       "personality": {
         "style": "Predator",
         "aggression": 0.8,
@@ -807,6 +819,7 @@
       "primaryColor": "#A4161A",
       "secondaryColor": "#FFD23F",
       "description": "The North and South China blocks and Indochina, islands in the Paleo-Tethys.",
+      "lore": "Cathaysia here stands for the blocks of eastern Asia, North China, South China and Indochina, which rifted from the edge of Gondwana and drifted as islands in the Paleo-Tethys before docking with one another and with Asia between the late Paleozoic and the Jurassic. In the Cambrian, South China lay in the tropics, and the Chengjiang biota of Yunnan preserves its soft-bodied animals in exquisite detail, among them Myllokunmingia, one of the earliest known vertebrates. Its Silurian seas yield Guiyu, the oldest near-complete bony fish, and its Triassic seas the small marine reptile Keichousaurus. Thick limestones laid down in these warm seas now form the karst towers of Guilin and Guizhou. In the Cretaceous the lakes of Liaoning buried feathered dinosaurs such as Sinosauropteryx, the first dinosaur found with a coat of feathers.",
       "personality": {
         "style": "Evolver",
         "aggression": 0.45,
@@ -873,6 +886,7 @@
       "primaryColor": "#5B7F1E",
       "secondaryColor": "#3E2723",
       "description": "The great southern supercontinent: South America, Africa, Antarctica, India and Australia.",
+      "lore": "Gondwana was the great southern supercontinent, uniting South America, Africa, Arabia, Madagascar, India, Antarctica and Australia. It was assembled around 550 million years ago, at the close of the Ediacaran, as oceans such as the Mozambique Ocean closed, and through much of the Paleozoic it stretched from the tropics to the South Pole, where great ice sheets grew in the late Ordovician and again in the Carboniferous and Permian. Its Ordovician coastal seas held some of the earliest jawless fishes, such as Sacabambaspis of Bolivia. It joined Pangaea in the Carboniferous, and the same Permian and Triassic animals and plants, Mesosaurus, Lystrosaurus, Cynognathus and the seed fern Glossopteris, are found across its now scattered pieces, evidence that helped prove continental drift. From the Jurassic onwards it broke apart, and in the Cretaceous Spinosaurus hunted fish along the rivers of its African part.",
       "personality": {
         "style": "Expansionist",
         "aggression": 0.55,
@@ -939,6 +953,7 @@
       "primaryColor": "#264653",
       "secondaryColor": "#E76F51",
       "description": "Laurussia, the Old Red Sandstone continent formed when Laurentia, Baltica and Avalonia collided.",
+      "lore": "Euramerica, also called Laurussia or the Old Red Sandstone continent, formed in the Silurian and Devonian when Laurentia, Baltica and Avalonia collided as the Iapetus Ocean closed, raising the Caledonian mountains from Norway through Scotland to the northern Appalachians. It lay across the equator, and rivers pouring off the new mountains spread the red sands and muds of the Old Red Sandstone, where it rests on tilted older rocks at Siccar Point James Hutton read the vast age of the Earth. Its seas held armoured fishes such as Dunkleosteus, and on its shores lobe-finned fishes such as Tiktaalik led the way towards life on land. In the Carboniferous its swampy lowlands became the great coal forests, home of the giant millipede Arthropleura and the griffinfly Meganeura, before it merged with Gondwana into Pangaea.",
       "personality": {
         "style": "Predator",
         "aggression": 0.75,
@@ -1005,6 +1020,7 @@
       "primaryColor": "#8D6E63",
       "secondaryColor": "#FFB74D",
       "description": "The supercontinent that joined nearly all land from the late Paleozoic to the Early Jurassic.",
+      "lore": "Pangaea was the supercontinent that gathered nearly all the Earth's land, assembled as Euramerica and Gondwana collided in the Carboniferous and Siberia joined along the Urals by the end of the Paleozoic. Stretching almost from pole to pole and ringed by the single world ocean Panthalassa, it had a vast interior far from any sea, much of it hot desert, while strong seasonal megamonsoons swept its coasts. Because animals could walk across it, faunas were remarkably alike from place to place: the sail-backed Dimetrodon and the armoured pareiasaur Scutosaurus in the Permian, and the slender early dinosaur Coelophysis in the Triassic. It came through the end-Permian extinction largely intact, then began to tear apart in the Late Triassic and Early Jurassic as the central Atlantic opened, in the age of Dilophosaurus, splitting into Laurasia and Gondwana.",
       "personality": {
         "style": "Conqueror",
         "aggression": 0.9,
@@ -1071,6 +1087,7 @@
       "primaryColor": "#3A5A40",
       "secondaryColor": "#DAD7CD",
       "description": "The northern supercontinent left after Pangaea split: North America and Eurasia.",
+      "lore": "Laurasia was the northern supercontinent left when Pangaea split apart in the Jurassic, made of North America, Europe and most of Asia. Shallow seas repeatedly flooded it and cut it into islands, so that Jurassic Europe was an archipelago, and the North Atlantic opened gradually through the Cretaceous and Paleogene, though land bridges across the Arctic and the Bering region joined its parts again and again. Its seasonal, often temperate forests sheltered Megalosaurus, the first dinosaur ever named, and the Cretaceous deserts of Mongolia the small dromaeosaur Velociraptor. After the dinosaurs, its Paleogene mammals included the huge-skulled Andrewsarchus and Paraceratherium, a hornless rhinoceros and one of the largest land mammals that ever lived. Many animals and plants that spread across it are still shared by the northern continents today, from beavers and brown bears to oaks and pines.",
       "personality": {
         "style": "Balanced",
         "aggression": 0.55,
@@ -1137,6 +1154,7 @@
       "primaryColor": "#0077B6",
       "secondaryColor": "#90E0EF",
       "description": "The warm tropical ocean between Laurasia and Gondwana; its remnant is the Mediterranean.",
+      "lore": "The Tethys was the warm ocean that opened as a great wedge between Laurasia to the north and Gondwana to the south, widening from the late Paleozoic as the older Paleo-Tethys closed behind a string of drifting blocks. Lying in the tropics, it was fringed by reefs and carbonate platforms, and for most of the Mesozoic seaways along it let marine life pass between the oceans. Its shores and shelves preserve the long-necked Tanystropheus of Triassic Monte San Giorgio, the ichthyosaurs of the Jurassic of England and Germany, and Mosasaurus, named from the Cretaceous chalk of Maastricht. As Africa, Arabia and India pushed north in the Cenozoic it was squeezed shut, raising the Alps, the Zagros and the Himalayas; early whales such as Basilosaurus swam in its last seas in the Paleogene, and the Mediterranean, Black and Caspian seas are its remnants.",
       "personality": {
         "style": "Evolver",
         "aggression": 0.4,
@@ -1203,6 +1221,7 @@
       "primaryColor": "#14213D",
       "secondaryColor": "#FCA311",
       "description": "The world ocean surrounding Pangaea; the ancestor of the Pacific.",
+      "lore": "Panthalassa was the world ocean that surrounded Pangaea, covering perhaps two-thirds of the globe, and the ancestor of today's Pacific. Almost all of its floor has been lost, swallowed beneath the continents at the subduction zones that still ring the Pacific as the Ring of Fire, so its history is read mostly from fragments scraped onto its margins and from the shallow seas along its edges. Its waters were home to the giant straight-shelled nautiloid Cameroceras in the Ordovician, the whorl-toothed Helicoprion in the Permian, and the whale-sized ichthyosaur Shonisaurus, found in the Triassic rocks of Nevada. In the Jurassic, Leedsichthys, known from England and Chile and one of the largest fishes ever, strained plankton like a whale shark. When Pangaea broke apart, Panthalassa shrank as the Atlantic and Indian oceans grew, but it survives as the Pacific, still the largest ocean on Earth.",
       "personality": {
         "style": "Predator",
         "aggression": 0.85,
@@ -1269,6 +1288,7 @@
       "primaryColor": "#1B1B1B",
       "secondaryColor": "#B8C4C2",
       "description": "A mostly sunken continent that split from Gondwana; New Zealand is its peak.",
+      "lore": "Zealandia is a mostly sunken continent of some five million square kilometres, of which only New Zealand, New Caledonia and a few small islands stand above the sea. It rifted from the eastern margin of Gondwana in the Late Cretaceous, as the Tasman Sea opened about 80 million years ago, and then slowly subsided; around 25 million years ago it may have been almost entirely drowned, though how much land survived is still debated, and New Zealand's mountains were later pushed up along the Alpine Fault. Its rocks hold the long-necked Cretaceous plesiosaur Tuarangisaurus, and the Miocene St Bathans fauna of the Neogene includes the giant parrot Heracles. Isolation left it with no native land mammals except bats and no snakes, so birds took their place: the moa, the largest of which could reach over three metres with its neck raised, were hunted by Haast's eagle, the largest eagle known, and the tuatara and kiwi survive there as relicts.",
       "personality": {
         "style": "Isolationist",
         "aggression": 0.2,
@@ -1335,6 +1355,7 @@
       "primaryColor": "#1F4E5F",
       "secondaryColor": "#F2CC8F",
       "description": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+      "lore": "The Iapetus Ocean opened late in the Ediacaran, as Laurentia rifted away from Baltica and the edge of Gondwana, and at its widest it separated them by thousands of kilometres. Its two shores had such different faunas that Cambrian trilobites on either side are quite unlike each other, and this contrast, along a line now traced across Scotland, Ireland and Newfoundland, was one of the first clues that a vanished ocean had once lain between them. Graptolite colonies such as the tuning-fork Didymograptus drifted in its plankton, and straight-shelled nautiloids such as Endoceras, several metres long, hunted in its Ordovician waters. As Avalonia and Baltica approached Laurentia it narrowed, closing in the Silurian and early Devonian and raising the Caledonian and Appalachian mountains; the small jawless fish Birkenia swam in Scottish waters near its last shores. It is named after the Titan Iapetus, father of Atlas, as the forerunner of the Atlantic.",
       "personality": {
         "style": "Balanced",
         "aggression": 0.45,
@@ -1394,6 +1415,7 @@
       "primaryColor": "#3D2C8D",
       "secondaryColor": "#F9C74F",
       "description": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+      "lore": "The Rheic Ocean opened early in the Ordovician, about 480 million years ago, as Avalonia and other slivers rifted from the northern edge of Gondwana and drifted away, leaving a widening ocean between Gondwana to the south and Laurussia to the north. In the Devonian its warm shelves carried great reefs of corals and stromatoporoid sponges, and the Devonian rocks of Morocco on its southern side yield spectacular trilobites such as the trident-headed Walliserops and some of the earliest coiled ammonoids, such as Anetoceras. Armoured placoderms and early sharks such as Cladoselache hunted in its waters. Late in the Devonian the Kellwasser events, spells of low oxygen recorded as black shales, struck its reefs and their animals hard. Its closing in the Carboniferous, as Gondwana collided with Laurussia, raised the Variscan mountains and the southern Appalachians and welded Pangaea together. It is named after Rhea, sister of Iapetus in Greek myth.",
       "personality": {
         "style": "Predator",
         "aggression": 0.7,
@@ -1453,6 +1475,7 @@
       "primaryColor": "#4A4E69",
       "secondaryColor": "#C9ADA7",
       "description": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+      "lore": "The Ural Ocean lay between Baltica and Siberia, with the Kazakh blocks, through much of the Paleozoic, and as it closed from the late Carboniferous into the Permian the collision raised the Ural Mountains, the seam that still divides Europe from Asia. It was one of the last oceans to close in the making of Pangaea, and for a time a narrow seaway along its line linked the Arctic seas with the Tethys. On the western slopes, rivers from the young mountains spread the red beds of the Perm region, which gave the Permian its name when Roderick Murchison described them in 1841. These red beds and their equivalents across European Russia preserve a rich fauna of therapsids: the horned plant-eater Estemmenosuchus, the long-skulled predator Titanophoneus and the sabre-toothed Inostrancevia, one of the largest gorgonopsians. The Urals today are old and worn down, rich in minerals and clothed in taiga.",
       "personality": {
         "style": "Conqueror",
         "aggression": 0.75,
@@ -1512,6 +1535,7 @@
       "primaryColor": "#355C7D",
       "secondaryColor": "#F8B195",
       "description": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+      "lore": "The Mozambique Ocean lay between the western and eastern halves of what would become Gondwana, between the cratons of Africa on one side and those of India, Madagascar and East Antarctica on the other. As it closed, between roughly 650 and 550 million years ago, the collision raised the East African Orogen, a mountain belt perhaps as great as the Himalayas, whose worn-down roots now run from Arabia through East Africa and Madagascar into Antarctica, and Gondwana was assembled. On the shallow shelves of this age, preserved in the Nama Group of Namibia, lived some of the first animals with mineral skeletons: the tube-builder Cloudina, whose shells bear some of the oldest known drill holes made by predators, and the goblet-shaped Namacalathus, which built small reefs together with microbes. Soft-bodied Ediacarans such as the sand-filled, bag-shaped Ernietta and the vaned Pteridinium lay half-buried in the sand nearby.",
       "personality": {
         "style": "Cautious",
         "aggression": 0.3,
@@ -1578,6 +1602,7 @@
       "primaryColor": "#2B4162",
       "secondaryColor": "#E0A458",
       "description": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+      "lore": "The Mongol-Okhotsk Ocean was a long gulf of Panthalassa reaching deep into Asia between the Siberian craton to the north and the blocks of Mongolia and North China to the south. As those blocks swung against Siberia it closed from west to east like a pair of scissors, from the late Paleozoic until about the Middle or Late Jurassic, and its suture now runs from central Mongolia to the Sea of Okhotsk. Near the closing gulf, in what are now Liaoning, Hebei and Inner Mongolia, volcanic ash falling into lakes buried the Middle to Late Jurassic Yanliao biota, preserving forests of conifers, ginkgos and cycad-like plants and their animals in remarkable detail. Among them are the beaver-like swimming mammaliaform Castorocauda, the feathered, four-winged Anchiornis, the pterosaur Darwinopterus, which blends early and advanced features, and Juramaia, possibly the earliest known relative of placental mammals.",
       "personality": {
         "style": "Opportunist",
         "aggression": 0.65,

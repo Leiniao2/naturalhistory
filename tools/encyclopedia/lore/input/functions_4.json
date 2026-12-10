@@ -1,0 +1,572 @@
+[
+ {
+  "kind": "function",
+  "id": "feathered_wings",
+  "name": "Feathered Wings",
+  "branch": "Locomotor System",
+  "from": "Jurassic",
+  "needs": [
+   "Upright Stance",
+   "Hollow Bones"
+  ],
+  "description": "Arms lined with flight feathers, as on Archaeopteryx."
+ },
+ {
+  "kind": "function",
+  "id": "phagocytes",
+  "name": "Phagocytes",
+  "branch": "Immune System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Wandering cells that engulf bacteria and debris."
+ },
+ {
+  "kind": "function",
+  "id": "antimicrobial_peptides",
+  "name": "Antimicrobial Peptides",
+  "branch": "Immune System",
+  "from": "Ediacaran",
+  "needs": [
+   "Phagocytes"
+  ],
+  "description": "Small proteins that punch holes in bacteria."
+ },
+ {
+  "kind": "function",
+  "id": "pattern_receptors",
+  "name": "Pattern Recognition",
+  "branch": "Immune System",
+  "from": "Ediacaran",
+  "needs": [
+   "Phagocytes"
+  ],
+  "description": "Receptors that recognise molecules common to many microbes."
+ },
+ {
+  "kind": "function",
+  "id": "encapsulation",
+  "name": "Encapsulation",
+  "branch": "Immune System",
+  "from": "Ediacaran",
+  "needs": [
+   "Phagocytes"
+  ],
+  "description": "Parasites too big to swallow are walled off inside a capsule of cells."
+ },
+ {
+  "kind": "function",
+  "id": "complement",
+  "name": "Complement System",
+  "branch": "Immune System",
+  "from": "Ediacaran",
+  "needs": [
+   "Pattern Recognition"
+  ],
+  "description": "Blood proteins that tag invaders and burst them open."
+ },
+ {
+  "kind": "function",
+  "id": "melanisation",
+  "name": "Melanisation",
+  "branch": "Immune System",
+  "from": "Ordovician",
+  "needs": [
+   "Encapsulation"
+  ],
+  "description": "Invaders are smothered in melanin (insects, crustaceans)."
+ },
+ {
+  "kind": "function",
+  "id": "inflammation",
+  "name": "Inflammation",
+  "branch": "Immune System",
+  "from": "Ordovician",
+  "needs": [
+   "Complement System"
+  ],
+  "description": "Heat, swelling and a rush of defender cells to a wound."
+ },
+ {
+  "kind": "function",
+  "id": "variable_receptors",
+  "name": "Variable Receptors",
+  "branch": "Immune System",
+  "from": "Ordovician",
+  "needs": [
+   "Pattern Recognition"
+  ],
+  "description": "An adaptive immune system of its own, built from different genes (lampreys, hagfish)."
+ },
+ {
+  "kind": "function",
+  "id": "adaptive_immunity",
+  "name": "Adaptive Immunity",
+  "branch": "Immune System",
+  "from": "Silurian",
+  "needs": [
+   "Inflammation"
+  ],
+  "description": "Lymphocytes reshuffle their genes to recognise almost any invader (jawed vertebrates)."
+ },
+ {
+  "kind": "function",
+  "id": "antibodies",
+  "name": "Antibodies",
+  "branch": "Immune System",
+  "from": "Silurian",
+  "needs": [
+   "Adaptive Immunity"
+  ],
+  "description": "Y-shaped proteins that lock on to one particular invader."
+ },
+ {
+  "kind": "function",
+  "id": "thymus",
+  "name": "Thymus",
+  "branch": "Immune System",
+  "from": "Silurian",
+  "needs": [
+   "Adaptive Immunity"
+  ],
+  "description": "A gland where T cells learn to tell self from foreign."
+ },
+ {
+  "kind": "function",
+  "id": "mhc",
+  "name": "MHC Molecules",
+  "branch": "Immune System",
+  "from": "Silurian",
+  "needs": [
+   "Thymus"
+  ],
+  "description": "Molecules that show fragments of invaders to T cells."
+ },
+ {
+  "kind": "function",
+  "id": "spleen",
+  "name": "Spleen",
+  "branch": "Immune System",
+  "from": "Silurian",
+  "needs": [
+   "Adaptive Immunity"
+  ],
+  "description": "Filters the blood and stores immune cells."
+ },
+ {
+  "kind": "function",
+  "id": "lymphatic_system",
+  "name": "Lymphatic System",
+  "branch": "Immune System",
+  "from": "Devonian",
+  "needs": [
+   "Spleen"
+  ],
+  "description": "Vessels that return fluid and carry immune cells."
+ },
+ {
+  "kind": "function",
+  "id": "immune_memory",
+  "name": "Immune Memory",
+  "branch": "Immune System",
+  "from": "Devonian",
+  "needs": [
+   "Antibodies"
+  ],
+  "description": "A second infection is beaten faster than the first."
+ },
+ {
+  "kind": "function",
+  "id": "bone_marrow",
+  "name": "Bone Marrow",
+  "branch": "Immune System",
+  "from": "Devonian",
+  "needs": [
+   "Spleen"
+  ],
+  "description": "Blood and immune cells are made inside the bones (tetrapods)."
+ },
+ {
+  "kind": "function",
+  "id": "fever",
+  "name": "Fever",
+  "branch": "Immune System",
+  "from": "Permian",
+  "needs": [
+   "Inflammation"
+  ],
+  "description": "Raising body temperature to slow down pathogens."
+ },
+ {
+  "kind": "function",
+  "id": "maternal_antibodies",
+  "name": "Maternal Antibodies",
+  "branch": "Immune System",
+  "from": "Triassic",
+  "needs": [
+   "Antibodies"
+  ],
+  "description": "Mothers pass their protection on through the egg or milk."
+ },
+ {
+  "kind": "function",
+  "id": "lymph_nodes",
+  "name": "Lymph Nodes",
+  "branch": "Immune System",
+  "from": "Cretaceous",
+  "needs": [
+   "Lymphatic System"
+  ],
+  "description": "Filter stations where immune cells meet invaders (mammals)."
+ },
+ {
+  "kind": "function",
+  "id": "germinal_centres",
+  "name": "Germinal Centres",
+  "branch": "Immune System",
+  "from": "Cretaceous",
+  "needs": [
+   "Lymph Nodes"
+  ],
+  "description": "Antibodies are fine-tuned to fit their target better and better (mammals)."
+ },
+ {
+  "kind": "function",
+  "id": "epidermis",
+  "name": "Epidermis",
+  "branch": "Integumentary System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "A protective outer layer of cells."
+ },
+ {
+  "kind": "function",
+  "id": "mucus_coat",
+  "name": "Mucus Coat",
+  "branch": "Integumentary System",
+  "from": "Ediacaran",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Slippery slime that protects the skin and eases movement."
+ },
+ {
+  "kind": "function",
+  "id": "chitin_cuticle",
+  "name": "Chitin Cuticle",
+  "branch": "Integumentary System",
+  "from": "Ediacaran",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "A tough skin made of a sugar polymer."
+ },
+ {
+  "kind": "function",
+  "id": "spines",
+  "name": "Spines",
+  "branch": "Integumentary System",
+  "from": "Ediacaran",
+  "needs": [
+   "Chitin Cuticle"
+  ],
+  "description": "Sharp projections deter predators (Wiwaxia, Hallucigenia)."
+ },
+ {
+  "kind": "function",
+  "id": "chromatophores",
+  "name": "Chromatophores",
+  "branch": "Integumentary System",
+  "from": "Ordovician",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Pigment cells that can change colour."
+ },
+ {
+  "kind": "function",
+  "id": "dermal_armour",
+  "name": "Dermal Armour",
+  "branch": "Integumentary System",
+  "from": "Ordovician",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Bony plates in the skin (early jawless fish)."
+ },
+ {
+  "kind": "function",
+  "id": "placoid_scales",
+  "name": "Placoid Scales",
+  "branch": "Integumentary System",
+  "from": "Silurian",
+  "needs": [
+   "Dermal Armour"
+  ],
+  "description": "Tiny tooth-like scales that cut drag (sharks)."
+ },
+ {
+  "kind": "function",
+  "id": "bioluminescence",
+  "name": "Bioluminescence",
+  "branch": "Integumentary System",
+  "from": "Silurian",
+  "needs": [
+   "Chromatophores"
+  ],
+  "description": "Making light with a chemical reaction."
+ },
+ {
+  "kind": "function",
+  "id": "waterproof_cuticle",
+  "name": "Waterproof Cuticle",
+  "branch": "Integumentary System",
+  "from": "Silurian",
+  "needs": [
+   "Chitin Cuticle"
+  ],
+  "description": "A wax layer stops the body drying out on land."
+ },
+ {
+  "kind": "function",
+  "id": "toxic_skin",
+  "name": "Toxic Skin",
+  "branch": "Integumentary System",
+  "from": "Carboniferous",
+  "needs": [
+   "Mucus Coat"
+  ],
+  "description": "Skin glands that make poison (amphibians)."
+ },
+ {
+  "kind": "function",
+  "id": "keratin_scales",
+  "name": "Keratin Scales",
+  "branch": "Integumentary System",
+  "from": "Carboniferous",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Dry, waterproof scales (reptiles)."
+ },
+ {
+  "kind": "function",
+  "id": "osteoderms",
+  "name": "Osteoderms",
+  "branch": "Integumentary System",
+  "from": "Permian",
+  "needs": [
+   "Keratin Scales",
+   "Dermal Armour"
+  ],
+  "description": "Bony plates under the scales (crocodiles, ankylosaurs)."
+ },
+ {
+  "kind": "function",
+  "id": "protofeathers",
+  "name": "Protofeathers",
+  "branch": "Integumentary System",
+  "from": "Triassic",
+  "needs": [
+   "Keratin Scales"
+  ],
+  "description": "Fuzzy filaments for insulation."
+ },
+ {
+  "kind": "function",
+  "id": "fur_and_glands",
+  "name": "Fur and Glands",
+  "branch": "Integumentary System",
+  "from": "Triassic",
+  "needs": [
+   "Keratin Scales"
+  ],
+  "description": "Insulating hair and skin glands (mammals)."
+ },
+ {
+  "kind": "function",
+  "id": "feathers",
+  "name": "Feathers",
+  "branch": "Integumentary System",
+  "from": "Jurassic",
+  "needs": [
+   "Protofeathers"
+  ],
+  "description": "Vaned feathers for warmth, display and flight."
+ },
+ {
+  "kind": "function",
+  "id": "structural_colour",
+  "name": "Structural Colour",
+  "branch": "Integumentary System",
+  "from": "Jurassic",
+  "needs": [
+   "Feathers"
+  ],
+  "description": "Iridescent colour from microscopic structure instead of pigment."
+ },
+ {
+  "kind": "function",
+  "id": "horns",
+  "name": "Horns",
+  "branch": "Integumentary System",
+  "from": "Cretaceous",
+  "needs": [
+   "Keratin Scales"
+  ],
+  "description": "Keratin-sheathed bony horns (ceratopsians, later antelopes and cattle)."
+ },
+ {
+  "kind": "function",
+  "id": "sweat_glands",
+  "name": "Sweat Glands",
+  "branch": "Integumentary System",
+  "from": "Paleogene",
+  "needs": [
+   "Fur and Glands"
+  ],
+  "description": "Cooling by evaporation."
+ },
+ {
+  "kind": "function",
+  "id": "blubber",
+  "name": "Blubber",
+  "branch": "Integumentary System",
+  "from": "Paleogene",
+  "needs": [
+   "Fur and Glands"
+  ],
+  "description": "A thick fat layer insulates in cold seas."
+ },
+ {
+  "kind": "function",
+  "id": "quills",
+  "name": "Quills",
+  "branch": "Integumentary System",
+  "from": "Paleogene",
+  "needs": [
+   "Fur and Glands"
+  ],
+  "description": "Hairs hardened into spines (porcupines, hedgehogs)."
+ },
+ {
+  "kind": "function",
+  "id": "warning_colours",
+  "name": "Warning Colours",
+  "branch": "Integumentary System",
+  "from": "Carboniferous",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Bright colours that advertise poison."
+ },
+ {
+  "kind": "function",
+  "id": "countershading",
+  "name": "Countershading",
+  "branch": "Integumentary System",
+  "from": "Devonian",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Dark above and pale below, so the body looks flat."
+ },
+ {
+  "kind": "function",
+  "id": "ink_cloud",
+  "name": "Ink Cloud",
+  "branch": "Integumentary System",
+  "from": "Carboniferous",
+  "needs": [
+   "Chromatophores"
+  ],
+  "description": "A cloud of ink covers the escape (cephalopods)."
+ },
+ {
+  "kind": "function",
+  "id": "chemical_spray",
+  "name": "Chemical Spray",
+  "branch": "Integumentary System",
+  "from": "Permian",
+  "needs": [
+   "Epidermis"
+  ],
+  "description": "Spraying irritants (bombardier beetles, later skunks)."
+ },
+ {
+  "kind": "function",
+  "id": "mimicry",
+  "name": "Mimicry",
+  "branch": "Integumentary System",
+  "from": "Jurassic",
+  "needs": [
+   "Warning Colours"
+  ],
+  "description": "Harmless species copying dangerous ones."
+ },
+ {
+  "kind": "function",
+  "id": "tail_weapons",
+  "name": "Tail Weapons",
+  "branch": "Locomotor System",
+  "from": "Jurassic",
+  "needs": [
+   "Bilateral Body"
+  ],
+  "description": "Clubs and spikes swung at attackers (stegosaurs, ankylosaurs)."
+ },
+ {
+  "kind": "function",
+  "id": "hermaphroditism",
+  "name": "Hermaphroditism",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Broadcast Spawning"
+  ],
+  "description": "Both sexes in one body (snails, worms)."
+ },
+ {
+  "kind": "function",
+  "id": "colonial_living",
+  "name": "Colonial Living",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Budding"
+  ],
+  "description": "Clones joined into one colony (corals, graptolites)."
+ },
+ {
+  "kind": "function",
+  "id": "gliding",
+  "name": "Gliding",
+  "branch": "Locomotor System",
+  "from": "Permian",
+  "needs": [
+   "Bilateral Body"
+  ],
+  "description": "Leaping and gliding between trees."
+ },
+ {
+  "kind": "function",
+  "id": "diapause",
+  "name": "Diapause",
+  "branch": "Endocrine System",
+  "from": "Silurian",
+  "needs": [
+   "Hormone Signalling"
+  ],
+  "description": "Development pauses until conditions improve."
+ },
+ {
+  "kind": "function",
+  "id": "electric_organs",
+  "name": "Electric Organs",
+  "branch": "Nervous System",
+  "from": "Cretaceous",
+  "needs": [
+   "Electroreceptors"
+  ],
+  "description": "Muscle turned into living batteries that discharge to stun prey (electric eels, torpedo rays)."
+ }
+]

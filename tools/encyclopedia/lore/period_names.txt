@@ -1,0 +1,10 @@
+en: Ediacaran, Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian, Triassic, Jurassic, Cretaceous, Paleogene, Neogene, Quaternary
+zh: 埃迪卡拉纪, 寒武纪, 奥陶纪, 志留纪, 泥盆纪, 石炭纪, 二叠纪, 三叠纪, 侏罗纪, 白垩纪, 古近纪, 新近纪, 第四纪
+ja: エディアカラ紀, カンブリア紀, オルドビス紀, シルル紀, デボン紀, 石炭紀, ペルム紀, 三畳紀, ジュラ紀, 白亜紀, 古第三紀, 新第三紀, 第四紀
+ko: 에디아카라기, 캄브리아기, 오르도비스기, 실루리아기, 데본기, 석탄기, 페름기, 트라이아스기, 쥐라기, 백악기, 팔레오기, 네오기, 제4기
+de: Ediacarium, Kambrium, Ordovizium, Silur, Devon, Karbon, Perm, Trias, Jura, Kreide, Paläogen, Neogen, Quartär
+fr: Édiacarien, Cambrien, Ordovicien, Silurien, Dévonien, Carbonifère, Permien, Trias, Jurassique, Crétacé, Paléogène, Néogène, Quaternaire
+es: Ediacárico, Cámbrico, Ordovícico, Silúrico, Devónico, Carbonífero, Pérmico, Triásico, Jurásico, Cretácico, Paleógeno, Neógeno, Cuaternario
+it: Ediacarano, Cambriano, Ordoviciano, Siluriano, Devoniano, Carbonifero, Permiano, Triassico, Giurassico, Cretaceo, Paleogene, Neogene, Quaternario
+pt: Ediacarano, Cambriano, Ordoviciano, Siluriano, Devoniano, Carbonífero, Permiano, Triássico, Jurássico, Cretáceo, Paleogeno, Neogeno, Quaternário
+ru: Эдиакарий, Кембрий, Ордовик, Силур, Девон, Карбон, Пермь, Триас, Юра, Мел, Палеоген, Неоген, Четвертичный период

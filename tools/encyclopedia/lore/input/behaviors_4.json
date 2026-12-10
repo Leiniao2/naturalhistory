@@ -1,0 +1,504 @@
+[
+ {
+  "kind": "behavior",
+  "id": "colonial_nesting",
+  "name": "Colonial Nesting",
+  "branch": "Nest-building Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Nest Defence"
+  ],
+  "description": "Nesting in large, defended colonies."
+ },
+ {
+  "kind": "behavior",
+  "id": "woven_nests",
+  "name": "Woven Nests",
+  "branch": "Nest-building Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Nesting"
+  ],
+  "description": "Weaving nests from plant fibres."
+ },
+ {
+  "kind": "behavior",
+  "id": "mud_nests",
+  "name": "Mud Nests",
+  "branch": "Nest-building Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Nesting"
+  ],
+  "description": "Nests plastered together from pellets of mud (swallows, potter wasps)."
+ },
+ {
+  "kind": "behavior",
+  "id": "paper_nests",
+  "name": "Paper Nests",
+  "branch": "Nest-building Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Provisioned Cells"
+  ],
+  "description": "Chewed wood pulp shaped into hanging combs (paper wasps)."
+ },
+ {
+  "kind": "behavior",
+  "id": "termite_mounds",
+  "name": "Termite Mounds",
+  "branch": "Nest-building Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Burrow Systems"
+  ],
+  "description": "Climate-controlled mound cities."
+ },
+ {
+  "kind": "behavior",
+  "id": "wax_combs",
+  "name": "Wax Combs",
+  "branch": "Nest-building Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Provisioned Cells"
+  ],
+  "description": "Building combs of hexagonal wax cells (bees)."
+ },
+ {
+  "kind": "behavior",
+  "id": "bubble_nests",
+  "name": "Bubble Nests",
+  "branch": "Nest-building Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Nesting"
+  ],
+  "description": "Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas)."
+ },
+ {
+  "kind": "behavior",
+  "id": "bowers",
+  "name": "Bowers",
+  "branch": "Nest-building Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Woven Nests"
+  ],
+  "description": "Decorated display structures (bowerbirds)."
+ },
+ {
+  "kind": "behavior",
+  "id": "dam_building",
+  "name": "Dam Building",
+  "branch": "Nest-building Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Burrow Systems"
+  ],
+  "description": "Engineering ponds with dams (beavers)."
+ },
+ {
+  "kind": "behavior",
+  "id": "self_cleaning",
+  "name": "Self-cleaning",
+  "branch": "Maintenance Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Wiping sediment and fouling off the body with cilia or limbs."
+ },
+ {
+  "kind": "behavior",
+  "id": "moulting_behaviour",
+  "name": "Moulting Behaviour",
+  "branch": "Maintenance Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Self-cleaning"
+  ],
+  "description": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards)."
+ },
+ {
+  "kind": "behavior",
+  "id": "basking",
+  "name": "Basking",
+  "branch": "Maintenance Behaviour",
+  "from": "Devonian",
+  "needs": [
+   "Self-cleaning"
+  ],
+  "description": "Warming up in the sun before becoming active."
+ },
+ {
+  "kind": "behavior",
+  "id": "shade_seeking",
+  "name": "Shade Seeking",
+  "branch": "Maintenance Behaviour",
+  "from": "Devonian",
+  "needs": [
+   "Basking"
+  ],
+  "description": "Moving into shade or burrows to avoid overheating."
+ },
+ {
+  "kind": "behavior",
+  "id": "antenna_grooming",
+  "name": "Antenna Grooming",
+  "branch": "Maintenance Behaviour",
+  "from": "Devonian",
+  "needs": [
+   "Self-cleaning"
+  ],
+  "description": "Cleaning antennae and legs with special combs (insects)."
+ },
+ {
+  "kind": "behavior",
+  "id": "scratching",
+  "name": "Scratching",
+  "branch": "Maintenance Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Self-cleaning"
+  ],
+  "description": "Scratching itchy skin with a hind foot."
+ },
+ {
+  "kind": "behavior",
+  "id": "skin_rubbing",
+  "name": "Rubbing",
+  "branch": "Maintenance Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Scratching"
+  ],
+  "description": "Rubbing against rocks and trees to scrape off parasites."
+ },
+ {
+  "kind": "behavior",
+  "id": "mud_wallowing",
+  "name": "Mud Wallowing",
+  "branch": "Maintenance Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Rubbing"
+  ],
+  "description": "Coating the skin with mud to cool off and keep insects away."
+ },
+ {
+  "kind": "behavior",
+  "id": "wound_licking",
+  "name": "Wound Licking",
+  "branch": "Maintenance Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Scratching"
+  ],
+  "description": "Licking wounds clean: saliva kills bacteria."
+ },
+ {
+  "kind": "behavior",
+  "id": "panting",
+  "name": "Panting",
+  "branch": "Maintenance Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Shade Seeking"
+  ],
+  "description": "Cooling off by breathing fast."
+ },
+ {
+  "kind": "behavior",
+  "id": "preening",
+  "name": "Preening",
+  "branch": "Maintenance Behaviour",
+  "from": "Jurassic",
+  "needs": [
+   "Scratching"
+  ],
+  "description": "Straightening and oiling feathers with the beak."
+ },
+ {
+  "kind": "behavior",
+  "id": "huddling",
+  "name": "Huddling",
+  "branch": "Maintenance Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Basking"
+  ],
+  "description": "Pressing together to keep warm (penguins, mice)."
+ },
+ {
+  "kind": "behavior",
+  "id": "cleaning_stations",
+  "name": "Cleaning Stations",
+  "branch": "Maintenance Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Self-cleaning"
+  ],
+  "description": "Cleaner fish and shrimp service visiting 'clients'."
+ },
+ {
+  "kind": "behavior",
+  "id": "dust_bathing",
+  "name": "Dust Bathing",
+  "branch": "Maintenance Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Preening"
+  ],
+  "description": "Rolling in dust to remove excess oil and parasites."
+ },
+ {
+  "kind": "behavior",
+  "id": "bathing",
+  "name": "Bathing",
+  "branch": "Maintenance Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Preening"
+  ],
+  "description": "Splashing in water to clean feathers or fur."
+ },
+ {
+  "kind": "behavior",
+  "id": "nest_sanitation",
+  "name": "Nest Sanitation",
+  "branch": "Maintenance Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Self-cleaning"
+  ],
+  "description": "Carrying waste and dead nestmates out of the nest (bees, birds)."
+ },
+ {
+  "kind": "behavior",
+  "id": "anting",
+  "name": "Anting",
+  "branch": "Maintenance Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Preening"
+  ],
+  "description": "Rubbing ants into the feathers for their formic acid."
+ },
+ {
+  "kind": "behavior",
+  "id": "latrines",
+  "name": "Latrines",
+  "branch": "Maintenance Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Nest Sanitation"
+  ],
+  "description": "Using fixed dung sites away from food and young."
+ },
+ {
+  "kind": "behavior",
+  "id": "self_medication",
+  "name": "Self-medication",
+  "branch": "Maintenance Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Wound Licking"
+  ],
+  "description": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots)."
+ },
+ {
+  "kind": "behavior",
+  "id": "quiescence",
+  "name": "Quiescence",
+  "branch": "Resting Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Periods of stillness that save energy."
+ },
+ {
+  "kind": "behavior",
+  "id": "daily_rhythm",
+  "name": "Daily Rhythm",
+  "branch": "Resting Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Quiescence"
+  ],
+  "description": "An internal clock sets the times for activity and rest."
+ },
+ {
+  "kind": "behavior",
+  "id": "shelter_resting",
+  "name": "Resting in Shelter",
+  "branch": "Resting Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Quiescence"
+  ],
+  "description": "Resting in crevices or burrows out of sight."
+ },
+ {
+  "kind": "behavior",
+  "id": "sleep",
+  "name": "Sleep",
+  "branch": "Resting Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Daily Rhythm"
+  ],
+  "description": "Deep, reversible rest with the senses turned down."
+ },
+ {
+  "kind": "behavior",
+  "id": "mucus_cocoon",
+  "name": "Mucus Cocoon",
+  "branch": "Resting Behaviour",
+  "from": "Devonian",
+  "needs": [
+   "Resting in Shelter"
+  ],
+  "description": "Sleeping inside a bubble of mucus (parrotfish, lungfish)."
+ },
+ {
+  "kind": "behavior",
+  "id": "deep_sleep",
+  "name": "Deep Sleep",
+  "branch": "Resting Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Sleep"
+  ],
+  "description": "Slow-wave sleep that restores the brain."
+ },
+ {
+  "kind": "behavior",
+  "id": "nocturnal_refuge",
+  "name": "Nocturnal Refuge",
+  "branch": "Resting Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Daily Rhythm"
+  ],
+  "description": "Active only at night (early mammals)."
+ },
+ {
+  "kind": "behavior",
+  "id": "roosting",
+  "name": "Roosting",
+  "branch": "Resting Behaviour",
+  "from": "Jurassic",
+  "needs": [
+   "Resting in Shelter"
+  ],
+  "description": "Resting high off the ground, out of reach of predators."
+ },
+ {
+  "kind": "behavior",
+  "id": "dreaming_sleep",
+  "name": "Dreaming Sleep",
+  "branch": "Resting Behaviour",
+  "from": "Jurassic",
+  "needs": [
+   "Deep Sleep"
+  ],
+  "description": "REM sleep that consolidates memories (mammals, birds)."
+ },
+ {
+  "kind": "behavior",
+  "id": "half_brain_sleep",
+  "name": "Half-brain Sleep",
+  "branch": "Resting Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Deep Sleep"
+  ],
+  "description": "One half of the brain sleeps while the other keeps watch (dolphins, ducks)."
+ },
+ {
+  "kind": "behavior",
+  "id": "communal_roosts",
+  "name": "Communal Roosts",
+  "branch": "Resting Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Roosting"
+  ],
+  "description": "Sleeping together in large numbers."
+ },
+ {
+  "kind": "behavior",
+  "id": "hanging_roost",
+  "name": "Hanging Roost",
+  "branch": "Resting Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Roosting"
+  ],
+  "description": "Resting upside down, ready to drop into flight (bats)."
+ },
+ {
+  "kind": "behavior",
+  "id": "crepuscular_activity",
+  "name": "Dawn and Dusk Activity",
+  "branch": "Resting Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Daily Rhythm"
+  ],
+  "description": "Active in twilight, between the day and night shifts of predators."
+ },
+ {
+  "kind": "behavior",
+  "id": "winter_dens",
+  "name": "Winter Dens",
+  "branch": "Resting Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Resting in Shelter"
+  ],
+  "description": "Sheltering in a den through the cold months (bears)."
+ },
+ {
+  "kind": "behavior",
+  "id": "sleeping_nests",
+  "name": "Sleeping Nests",
+  "branch": "Resting Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Roosting"
+  ],
+  "description": "Building a fresh bed in the trees every night (great apes)."
+ },
+ {
+  "kind": "behavior",
+  "id": "sleeping_on_the_wing",
+  "name": "Sleeping on the Wing",
+  "branch": "Resting Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Half-brain Sleep"
+  ],
+  "description": "Sleeping in flight (swifts, frigatebirds)."
+ },
+ {
+  "kind": "behavior",
+  "id": "sentinels",
+  "name": "Sentinels",
+  "branch": "Resting Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Communal Roosts"
+  ],
+  "description": "One keeps watch while the rest sleep or feed (meerkats)."
+ },
+ {
+  "kind": "behavior",
+  "id": "rafting_rest",
+  "name": "Resting in Rafts",
+  "branch": "Resting Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Communal Roosts"
+  ],
+  "description": "Floating together, holding on to each other or to kelp (sea otters)."
+ }
+]

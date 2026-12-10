@@ -1,0 +1,636 @@
+[
+ {
+  "kind": "species",
+  "id": "dickinsonia_costata",
+  "name": "Dickinsonia",
+  "scientificName": "Dickinsonia costata",
+  "group": "Proarticulate",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 30,
+  "diet": "Detritivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A flat, ribbed oval, usually a few centimetres to about 20 cm long (the giant 1.4 m specimens are usually placed in Dickinsonia rex), that grazed microbial mats; fat molecules in its fossils show it was an animal."
+ },
+ {
+  "kind": "species",
+  "id": "yorgia_waggoneri",
+  "name": "Yorgia",
+  "scientificName": "Yorgia waggoneri",
+  "group": "Proarticulate",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 25,
+  "diet": "Detritivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A broad, quilted Ediacaran animal that left trails of feeding marks on the mats."
+ },
+ {
+  "kind": "species",
+  "id": "spriggina_floundersi",
+  "name": "Spriggina",
+  "scientificName": "Spriggina floundersi",
+  "group": "Proarticulate",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 3,
+  "diet": "Detritivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A small segmented animal with a horseshoe-shaped head, once thought to be an early arthropod."
+ },
+ {
+  "kind": "species",
+  "id": "kimberella_quadrata",
+  "name": "Kimberella",
+  "scientificName": "Kimberella quadrata",
+  "group": "Stem mollusc",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 10,
+  "diet": "Herbivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A slug-like animal that scraped microbial mats with a toothed proboscis; perhaps an early relative of molluscs."
+ },
+ {
+  "kind": "species",
+  "id": "ikaria_wariootia",
+  "name": "Ikaria",
+  "scientificName": "Ikaria wariootia",
+  "group": "Early bilaterian",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 0.5,
+  "diet": "Detritivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A grain-sized burrower, one of the earliest known bilaterian animals, with a front, a back and a gut."
+ },
+ {
+  "kind": "species",
+  "id": "charnia_masoni",
+  "name": "Charnia",
+  "scientificName": "Charnia masoni",
+  "group": "Rangeomorph",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 30,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A deep-sea frond anchored by a disc; the first Precambrian fossil recognised, found in Charnwood Forest."
+ },
+ {
+  "kind": "species",
+  "id": "tribrachidium_heraldicum",
+  "name": "Tribrachidium",
+  "scientificName": "Tribrachidium heraldicum",
+  "group": "Trilobozoan",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 3,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A disc with three curved arms: a body plan found in no living animal."
+ },
+ {
+  "kind": "species",
+  "id": "cloudina_hartmannae",
+  "name": "Cloudina",
+  "scientificName": "Cloudina hartmannae",
+  "group": "Tubular animal",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 1,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "Stacked cone-in-cone tubes: one of the first animals with a mineral skeleton and the first reef builder."
+ },
+ {
+  "kind": "species",
+  "id": "anomalocaris",
+  "name": "Anomalocaris",
+  "scientificName": "Anomalocaris canadensis",
+  "group": "Radiodont",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "sizeCm": 38,
+  "diet": "Carnivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A Cambrian apex predator from the Burgess Shale: a stem-group arthropod with grasping frontal appendages and large compound eyes."
+ },
+ {
+  "kind": "species",
+  "id": "pikaia",
+  "name": "Pikaia",
+  "scientificName": "Pikaia gracilens",
+  "group": "Chordate",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "sizeCm": 4,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "An early chordate with a notochord and zig-zag muscle blocks, related to the ancestors of all vertebrates."
+ },
+ {
+  "kind": "species",
+  "id": "haikouichthys",
+  "name": "Haikouichthys",
+  "scientificName": "Haikouichthys ercaicunensis",
+  "group": "Jawless vertebrate",
+  "firstAge": "Cambrian",
+  "lastAge": "Cambrian",
+  "sizeCm": 2.5,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "One of the earliest known vertebrates, from the Chengjiang biota of China: a tiny jawless fish with eyes and a skull of cartilage."
+ },
+ {
+  "kind": "species",
+  "id": "paramecium",
+  "name": "Paramecium",
+  "scientificName": "Paramecium caudatum",
+  "group": "Ciliate",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "sizeCm": 0.025,
+  "diet": "Filter feeder",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "description": "A slipper-shaped ciliate about a quarter of a millimetre long, rowing through ponds on thousands of beating cilia and sweeping bacteria into its oral groove. Like most protists it leaves no fossils; it stands in for the ancient freshwater plankton."
+ },
+ {
+  "kind": "species",
+  "id": "amoeba",
+  "name": "Proteus amoeba",
+  "scientificName": "Amoeba proteus",
+  "group": "Amoebozoan",
+  "firstAge": "Ediacaran",
+  "lastAge": "",
+  "sizeCm": 0.07,
+  "diet": "Omnivore",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "description": "A shapeless single cell that crawls by flowing into finger-like pseudopods and engulfs bacteria, algae and smaller protists whole. Soft-bodied amoebae leave almost no fossil record, so it stands in for the ancient protists of every age."
+ },
+ {
+  "kind": "species",
+  "id": "wandering_albatross",
+  "name": "Wandering Albatross",
+  "scientificName": "Diomedea exulans",
+  "group": "Seabird",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 120,
+  "diet": "Carnivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "The bird with the longest wingspan alive, over three metres. It can glide for hours over the Southern Ocean without flapping, feeding on squid and fish, and returns to sub-Antarctic islands to raise a single chick every two years."
+ },
+ {
+  "kind": "species",
+  "id": "joro_spider",
+  "name": "Joro Spider",
+  "scientificName": "Trichonephila clavata",
+  "group": "Orb-weaver spider",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 2.5,
+  "diet": "Carnivore",
+  "habitats": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "A large golden orb-weaver from East Asia, now spreading across the south-eastern United States. Females spin webs up to a metre across from golden silk; young spiders disperse by 'ballooning' on silk threads carried by the wind."
+ },
+ {
+  "kind": "species",
+  "id": "common_kingfisher",
+  "name": "Common Kingfisher",
+  "scientificName": "Alcedo atthis",
+  "group": "Kingfisher",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 16,
+  "diet": "Carnivore",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "description": "A sparrow-sized bird of Eurasian rivers and lakes that watches from a low perch, then plunges headfirst into the water after small fish. Its brilliant blue is structural colour, made by light scattering in the feathers rather than by pigment."
+ },
+ {
+  "kind": "species",
+  "id": "american_avocet",
+  "name": "American Avocet",
+  "scientificName": "Recurvirostra americana",
+  "group": "Shorebird",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 45,
+  "diet": "Carnivore",
+  "habitats": [
+   "Wetland"
+  ],
+  "description": "A long-legged shorebird of western North American wetlands that sweeps its upturned bill from side to side through shallow water to catch insects and crustaceans. Its head and neck turn cinnamon in the breeding season."
+ },
+ {
+  "kind": "species",
+  "id": "superb_lyrebird",
+  "name": "Superb Lyrebird",
+  "scientificName": "Menura novaehollandiae",
+  "group": "Songbird",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 90,
+  "diet": "Carnivore",
+  "habitats": [
+   "Rainforest",
+   "Hill"
+  ],
+  "description": "A ground-dwelling songbird of south-eastern Australian forests, famous for mimicry: displaying males copy other birds, and even chainsaws and camera shutters, while fanning a lacy silver tail over their heads."
+ },
+ {
+  "kind": "species",
+  "id": "red_kangaroo",
+  "name": "Red Kangaroo",
+  "scientificName": "Osphranter rufus",
+  "group": "Marsupial",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 140,
+  "diet": "Herbivore",
+  "habitats": [
+   "Savanna",
+   "Steppe",
+   "Desert"
+  ],
+  "description": "The largest living marsupial, hopping across the Australian interior at up to 60 km/h on springy tendons that recycle energy with every bound. The joey is born the size of a bean and grows for months in its mother's pouch."
+ },
+ {
+  "kind": "species",
+  "id": "sunbittern",
+  "name": "Sunbittern",
+  "scientificName": "Eurypyga helias",
+  "group": "Eurypygiform bird",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 46,
+  "diet": "Carnivore",
+  "habitats": [
+   "Rainforest",
+   "FreshWater"
+  ],
+  "description": "A heron-like bird of forest streams in Central and South America. Finely barred and well hidden at rest, it startles predators by spreading its wings into a display of two huge 'sunburst' eyespots."
+ },
+ {
+  "kind": "species",
+  "id": "mandarin_duck",
+  "name": "Mandarin Duck",
+  "scientificName": "Aix galericulata",
+  "group": "Waterfowl",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 45,
+  "diet": "Omnivore",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "description": "A perching duck of wooded lakes and rivers in East Asia that nests in tree holes; the ducklings leap to the ground soon after hatching. The drake's upright orange 'sails' and whiskers make it one of the most ornate ducks in the world."
+ },
+ {
+  "kind": "species",
+  "id": "white_tailed_deer",
+  "name": "White-tailed Deer",
+  "scientificName": "Odocoileus virginianus",
+  "group": "Deer",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 180,
+  "diet": "Herbivore",
+  "habitats": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "The most widespread large mammal of the Americas, from Canada to Peru. When alarmed it bounds away with its tail raised, flashing the white underside as a warning to the herd. Bucks regrow their antlers every year."
+ },
+ {
+  "kind": "species",
+  "id": "lion",
+  "name": "Lion",
+  "scientificName": "Panthera leo",
+  "group": "Big cat",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 200,
+  "diet": "Carnivore",
+  "habitats": [
+   "Savanna",
+   "Plain"
+  ],
+  "description": "The only truly social cat: prides of related females hunt together while males defend the territory. Lions ranged across Africa, Eurasia and the Americas during the Pleistocene; today they survive in sub-Saharan Africa and India's Gir Forest."
+ },
+ {
+  "kind": "species",
+  "id": "olive_baboon",
+  "name": "Olive Baboon",
+  "scientificName": "Papio anubis",
+  "group": "Primate",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 80,
+  "diet": "Omnivore",
+  "habitats": [
+   "Savanna",
+   "Hill"
+  ],
+  "description": "A large, adaptable monkey of African savannas and woodland that lives in troops of up to 150 with complex social ranks. It eats almost anything, from grass and fruit to insects and the occasional small antelope."
+ },
+ {
+  "kind": "species",
+  "id": "american_manatee",
+  "name": "American Manatee",
+  "scientificName": "Trichechus manatus",
+  "group": "Sirenian",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 350,
+  "diet": "Herbivore",
+  "habitats": [
+   "SaltWater",
+   "FreshWater"
+  ],
+  "description": "A slow, gentle grazer of warm coasts and rivers from Florida to Brazil that can eat a tenth of its body weight in seagrass a day. Sea cows are distant relatives of elephants; their lineage goes back to the Eocene."
+ },
+ {
+  "kind": "species",
+  "id": "giant_otter",
+  "name": "Giant Otter",
+  "scientificName": "Pteronura brasiliensis",
+  "group": "Mustelid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 170,
+  "diet": "Carnivore",
+  "habitats": [
+   "FreshWater",
+   "Wetland"
+  ],
+  "description": "The longest member of the weasel family, up to 1.8 m, living in noisy family groups along Amazonian rivers. Each otter's creamy throat patch is unique, and families together will chase off caimans."
+ },
+ {
+  "kind": "species",
+  "id": "mobula_alfredi",
+  "name": "Reef Manta Ray",
+  "scientificName": "Mobula alfredi",
+  "group": "Ray",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 400,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A gentle giant of tropical Indo-Pacific reefs, up to 5 m across, that filters plankton by gliding with its mouth wide open and its head fins unrolled. Mantas visit 'cleaning stations' where small fish pick parasites from their skin."
+ },
+ {
+  "kind": "species",
+  "id": "mola_mola",
+  "name": "Ocean Sunfish",
+  "scientificName": "Mola mola",
+  "group": "Bony fish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 180,
+  "diet": "Carnivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "One of the heaviest bony fish, over two tonnes, shaped like a swimming head with tall fins and no real tail. It eats mostly jellyfish, basks on its side at the surface to warm up, and a female can carry 300 million eggs."
+ },
+ {
+  "kind": "species",
+  "id": "ornate_butterflyfish",
+  "name": "Ornate Butterflyfish",
+  "scientificName": "Chaetodon ornatissimus",
+  "group": "Reef fish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 18,
+  "diet": "Carnivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A small reef fish of the Indian and Pacific Oceans that feeds almost only on coral polyps, usually in faithful pairs. The black bar through its eye hides the real eye from predators."
+ },
+ {
+  "kind": "species",
+  "id": "moorish_idol",
+  "name": "Moorish Idol",
+  "scientificName": "Zanclus cornutus",
+  "group": "Reef fish",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 22,
+  "diet": "Omnivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A striking reef fish of the Indo-Pacific with bold black, white and yellow bands, a long snout for picking sponges from crevices, and a trailing white dorsal filament. It is the only living member of its family."
+ },
+ {
+  "kind": "species",
+  "id": "brain_coral",
+  "name": "Brain Coral",
+  "scientificName": "Diploria labyrinthiformis",
+  "group": "Stony coral",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 120,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A slow-growing Caribbean coral whose boulder-shaped colonies are covered in maze-like grooves, each groove lined with polyps. Large heads can be several hundred years old and help build the backbone of the reef."
+ },
+ {
+  "kind": "species",
+  "id": "staghorn_coral",
+  "name": "Staghorn Coral",
+  "scientificName": "Acropora cervicornis",
+  "group": "Stony coral",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 200,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A branching Caribbean coral that grows in dense antler-like thickets, sheltering huge numbers of reef fish. Broken branches can regrow into new colonies. Once dominant on Caribbean reefs, it is now critically endangered."
+ },
+ {
+  "kind": "species",
+  "id": "monarch_butterfly",
+  "name": "Monarch Butterfly",
+  "scientificName": "Danaus plexippus",
+  "group": "Butterfly",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 5,
+  "diet": "Herbivore",
+  "habitats": [
+   "Plain",
+   "Steppe"
+  ],
+  "description": "A North American butterfly whose caterpillars feed on milkweed and store its toxins, so the bright orange adults are poisonous to birds. Each autumn millions migrate up to 4,000 km to overwinter in the mountain forests of Mexico."
+ },
+ {
+  "kind": "species",
+  "id": "seven_spot_ladybird",
+  "name": "Seven-spot Ladybird",
+  "scientificName": "Coccinella septempunctata",
+  "group": "Beetle",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 0.7,
+  "diet": "Carnivore",
+  "habitats": [
+   "Plain",
+   "Steppe"
+  ],
+  "description": "Europe's most familiar ladybird, which can eat thousands of aphids in its lifetime. Its red-and-black colours warn predators of bitter alkaloids it oozes from its leg joints when disturbed. Adults overwinter in clusters."
+ },
+ {
+  "kind": "species",
+  "id": "chrysochus_chinensis",
+  "name": "Chrysochus Leaf Beetle",
+  "scientificName": "Chrysochus chinensis",
+  "group": "Beetle",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 1.2,
+  "diet": "Herbivore",
+  "habitats": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "A brilliantly metallic leaf beetle of East Asia that feeds on dogbane and milkweed relatives, tolerating their toxic sap. Its shining blue-green colour comes from microscopic layers in the wing cases rather than pigment."
+ },
+ {
+  "kind": "species",
+  "id": "lumbricus_terrestris",
+  "name": "Common Earthworm",
+  "scientificName": "Lumbricus terrestris",
+  "group": "Annelid",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 20,
+  "diet": "Detritivore",
+  "habitats": [
+   "Plain",
+   "Hill"
+  ],
+  "description": "A large European earthworm that digs vertical burrows up to two metres deep and drags fallen leaves down into them at night. Its feeding and burrowing mix and aerate the soil; Darwin called earthworms some of the most important animals in history."
+ },
+ {
+  "kind": "species",
+  "id": "american_alligator",
+  "name": "American Alligator",
+  "scientificName": "Alligator mississippiensis",
+  "group": "Crocodilian",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 400,
+  "diet": "Carnivore",
+  "habitats": [
+   "Wetland",
+   "FreshWater"
+  ],
+  "description": "A large crocodilian of the swamps and rivers of the south-eastern United States, with a broad rounded snout. Females guard their nests and carry the hatchlings in their jaws. Its genus goes back over 30 million years to the Oligocene."
+ },
+ {
+  "kind": "species",
+  "id": "crotalus_mitchellii",
+  "name": "Speckled Rattlesnake",
+  "scientificName": "Crotalus mitchellii",
+  "group": "Pit viper",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 100,
+  "diet": "Carnivore",
+  "habitats": [
+   "Desert"
+  ],
+  "description": "A rattlesnake of the deserts of the south-western United States and north-west Mexico whose speckled colours match the local rock, from pale granite to dark lava. Heat-sensing pits on its face let it strike warm-blooded prey in the dark."
+ },
+ {
+  "kind": "species",
+  "id": "purple_sea_urchin",
+  "name": "Purple Sea Urchin",
+  "scientificName": "Strongylocentrotus purpuratus",
+  "group": "Echinoderm",
+  "firstAge": "Quaternary",
+  "lastAge": "",
+  "sizeCm": 10,
+  "diet": "Herbivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A spiny grazer of the kelp forests of North America's Pacific coast that scrapes algae with a five-toothed jaw. Where sea otters, its main predator, disappear, urchin swarms can mow kelp forests down to bare 'urchin barrens'."
+ },
+ {
+  "kind": "species",
+  "id": "parvancorina_sagitta",
+  "name": "Arrow Parvancorina",
+  "scientificName": "Parvancorina sagitta",
+  "group": "Parvancorinomorph",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 1.5,
+  "diet": "Detritivore",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A narrower species of Parvancorina described from Ediacaran rocks on the White Sea coast of Russia; its name means 'arrow'. Like its Australian relative it bore a raised anchor-shaped ridge on its back."
+ },
+ {
+  "kind": "species",
+  "id": "cloudina_carinata",
+  "name": "Ridged Cloudina",
+  "scientificName": "Cloudina carinata",
+  "group": "Tubular animal",
+  "firstAge": "Ediacaran",
+  "lastAge": "Ediacaran",
+  "sizeCm": 1,
+  "diet": "Filter feeder",
+  "habitats": [
+   "SaltWater"
+  ],
+  "description": "A Cloudina from the latest Ediacaran of Spain whose stacked funnel-shaped collars bear longitudinal ridges, giving the tube a fluted, spiny look. These ornamented tubes are among the oldest mineralised animal skeletons known."
+ }
+]

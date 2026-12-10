@@ -1,0 +1,505 @@
+[
+ {
+  "kind": "behavior",
+  "id": "light_signals",
+  "name": "Light Signals",
+  "branch": "Communication Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Colour Signals"
+  ],
+  "description": "Flashing light codes (deep-sea fish, later fireflies)."
+ },
+ {
+  "kind": "behavior",
+  "id": "stridulation",
+  "name": "Stridulation",
+  "branch": "Communication Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Substrate Vibration"
+  ],
+  "description": "Rubbing body parts together to chirp."
+ },
+ {
+  "kind": "behavior",
+  "id": "display_postures",
+  "name": "Display Postures",
+  "branch": "Communication Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Colour Signals"
+  ],
+  "description": "Showing size and colour to settle disputes without fighting."
+ },
+ {
+  "kind": "behavior",
+  "id": "scent_marking",
+  "name": "Scent Marking",
+  "branch": "Communication Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Pheromones"
+  ],
+  "description": "Marking territory with scent."
+ },
+ {
+  "kind": "behavior",
+  "id": "vocal_communication",
+  "name": "Vocal Communication",
+  "branch": "Communication Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Stridulation"
+  ],
+  "description": "Calls made with the voice."
+ },
+ {
+  "kind": "behavior",
+  "id": "alarm_calls",
+  "name": "Alarm Calls",
+  "branch": "Communication Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Vocal Communication"
+  ],
+  "description": "Warning the group that a predator is near."
+ },
+ {
+  "kind": "behavior",
+  "id": "electric_signals",
+  "name": "Electric Signals",
+  "branch": "Communication Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Chemical Signals"
+  ],
+  "description": "Talking with electric pulses (weakly electric fish)."
+ },
+ {
+  "kind": "behavior",
+  "id": "waggle_dance",
+  "name": "Waggle Dance",
+  "branch": "Communication Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Substrate Vibration"
+  ],
+  "description": "Dancing the direction of food to the hive (honeybees)."
+ },
+ {
+  "kind": "behavior",
+  "id": "learned_song",
+  "name": "Learned Song",
+  "branch": "Communication Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Vocal Communication"
+  ],
+  "description": "Songs copied from adults (songbirds)."
+ },
+ {
+  "kind": "behavior",
+  "id": "facial_expressions",
+  "name": "Facial Expressions",
+  "branch": "Communication Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Display Postures"
+  ],
+  "description": "Faces that show mood (mammals)."
+ },
+ {
+  "kind": "behavior",
+  "id": "duets",
+  "name": "Duets",
+  "branch": "Communication Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Learned Song"
+  ],
+  "description": "Pairs singing together in time."
+ },
+ {
+  "kind": "behavior",
+  "id": "referential_calls",
+  "name": "Referential Calls",
+  "branch": "Communication Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Alarm Calls"
+  ],
+  "description": "Different alarms for eagle, snake and leopard (vervet monkeys)."
+ },
+ {
+  "kind": "behavior",
+  "id": "infrasound",
+  "name": "Infrasound",
+  "branch": "Communication Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Vocal Communication"
+  ],
+  "description": "Calls too low for us to hear that carry for kilometres (elephants)."
+ },
+ {
+  "kind": "behavior",
+  "id": "whale_song",
+  "name": "Whale Song",
+  "branch": "Communication Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Learned Song"
+  ],
+  "description": "Long songs that change from year to year."
+ },
+ {
+  "kind": "behavior",
+  "id": "gestures",
+  "name": "Gestures",
+  "branch": "Communication Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Facial Expressions"
+  ],
+  "description": "Meaningful hand and body movements (great apes)."
+ },
+ {
+  "kind": "behavior",
+  "id": "language",
+  "name": "Language",
+  "branch": "Communication Behaviour",
+  "from": "Quaternary",
+  "needs": [
+   "Referential Calls",
+   "Gestures"
+  ],
+  "description": "Open-ended symbolic speech."
+ },
+ {
+  "kind": "behavior",
+  "id": "taxis",
+  "name": "Taxis",
+  "branch": "Migratory Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Steering toward food and away from danger by following gradients."
+ },
+ {
+  "kind": "behavior",
+  "id": "light_following",
+  "name": "Light Following",
+  "branch": "Migratory Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Taxis"
+  ],
+  "description": "Moving toward or away from light."
+ },
+ {
+  "kind": "behavior",
+  "id": "home_range",
+  "name": "Home Range",
+  "branch": "Migratory Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Taxis"
+  ],
+  "description": "Staying in and returning to a familiar area."
+ },
+ {
+  "kind": "behavior",
+  "id": "vertical_migration",
+  "name": "Daily Vertical Migration",
+  "branch": "Migratory Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Light Following"
+  ],
+  "description": "Rising at night and sinking by day (plankton)."
+ },
+ {
+  "kind": "behavior",
+  "id": "facing_current",
+  "name": "Facing the Current",
+  "branch": "Migratory Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Taxis"
+  ],
+  "description": "Holding position against flowing water."
+ },
+ {
+  "kind": "behavior",
+  "id": "land_excursions",
+  "name": "Land Excursions",
+  "branch": "Migratory Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Home Range"
+  ],
+  "description": "Short trips out of the water onto land."
+ },
+ {
+  "kind": "behavior",
+  "id": "seasonal_migration",
+  "name": "Seasonal Migration",
+  "branch": "Migratory Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Home Range"
+  ],
+  "description": "Moving with the seasons."
+ },
+ {
+  "kind": "behavior",
+  "id": "sun_compass",
+  "name": "Sun Compass",
+  "branch": "Migratory Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Light Following"
+  ],
+  "description": "Navigating by the sun's position."
+ },
+ {
+  "kind": "behavior",
+  "id": "mass_dispersal",
+  "name": "Mass Dispersal Flights",
+  "branch": "Migratory Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Land Excursions"
+  ],
+  "description": "Swarms take off together to settle new ground."
+ },
+ {
+  "kind": "behavior",
+  "id": "ballooning",
+  "name": "Ballooning",
+  "branch": "Migratory Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Mass Dispersal Flights"
+  ],
+  "description": "Drifting on the wind on silk threads (spiders)."
+ },
+ {
+  "kind": "behavior",
+  "id": "landmark_maps",
+  "name": "Landmark Maps",
+  "branch": "Migratory Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Home Range"
+  ],
+  "description": "Learning landmarks to find the way home."
+ },
+ {
+  "kind": "behavior",
+  "id": "natal_homing",
+  "name": "Natal Homing",
+  "branch": "Migratory Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Seasonal Migration"
+  ],
+  "description": "Returning to the place of birth to breed (salmon, turtles)."
+ },
+ {
+  "kind": "behavior",
+  "id": "magnetic_navigation",
+  "name": "Magnetic Navigation",
+  "branch": "Migratory Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Natal Homing"
+  ],
+  "description": "Steering by the Earth's magnetic field."
+ },
+ {
+  "kind": "behavior",
+  "id": "path_integration",
+  "name": "Path Integration",
+  "branch": "Migratory Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Sun Compass"
+  ],
+  "description": "Counting steps and turns to head straight home (ants)."
+ },
+ {
+  "kind": "behavior",
+  "id": "star_navigation",
+  "name": "Star Navigation",
+  "branch": "Migratory Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Sun Compass"
+  ],
+  "description": "Steering by the stars (migrating birds)."
+ },
+ {
+  "kind": "behavior",
+  "id": "ocean_migration",
+  "name": "Ocean Migration",
+  "branch": "Migratory Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Magnetic Navigation"
+  ],
+  "description": "Journeys of thousands of kilometres every year (whales, terns)."
+ },
+ {
+  "kind": "behavior",
+  "id": "rafting",
+  "name": "Rafting",
+  "branch": "Migratory Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Land Excursions"
+  ],
+  "description": "Crossing oceans on floating vegetation (monkeys to South America)."
+ },
+ {
+  "kind": "behavior",
+  "id": "nomadic_herds",
+  "name": "Nomadic Herds",
+  "branch": "Migratory Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Seasonal Migration"
+  ],
+  "description": "Following the rains and the grass (wildebeest)."
+ },
+ {
+  "kind": "behavior",
+  "id": "altitudinal_migration",
+  "name": "Altitudinal Migration",
+  "branch": "Migratory Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Seasonal Migration"
+  ],
+  "description": "Up the mountain in summer, down in winter."
+ },
+ {
+  "kind": "behavior",
+  "id": "settling",
+  "name": "Settling",
+  "branch": "Nest-building Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Choosing a good spot on the sea floor to settle."
+ },
+ {
+  "kind": "behavior",
+  "id": "tube_building",
+  "name": "Tube Building",
+  "branch": "Nest-building Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Settling"
+  ],
+  "description": "Building a protective tube to live in."
+ },
+ {
+  "kind": "behavior",
+  "id": "burrow_systems",
+  "name": "Burrow Systems",
+  "branch": "Nest-building Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Settling"
+  ],
+  "description": "Digging tunnels in the sediment."
+ },
+ {
+  "kind": "behavior",
+  "id": "reef_building",
+  "name": "Reef Building",
+  "branch": "Nest-building Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Tube Building"
+  ],
+  "description": "Building reefs together (archaeocyathids, later corals)."
+ },
+ {
+  "kind": "behavior",
+  "id": "rock_boring",
+  "name": "Rock Boring",
+  "branch": "Nest-building Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Burrow Systems"
+  ],
+  "description": "Drilling homes into rock and wood."
+ },
+ {
+  "kind": "behavior",
+  "id": "burrow_nests",
+  "name": "Burrow Nests",
+  "branch": "Nest-building Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Burrow Systems"
+  ],
+  "description": "Raising young underground."
+ },
+ {
+  "kind": "behavior",
+  "id": "silk_shelters",
+  "name": "Silk Shelters",
+  "branch": "Nest-building Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Tube Building"
+  ],
+  "description": "Spinning silk retreats and cocoons."
+ },
+ {
+  "kind": "behavior",
+  "id": "nesting",
+  "name": "Nesting",
+  "branch": "Nest-building Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Burrow Nests"
+  ],
+  "description": "Building a nest for eggs and young."
+ },
+ {
+  "kind": "behavior",
+  "id": "nest_defence",
+  "name": "Nest Defence",
+  "branch": "Nest-building Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Nesting"
+  ],
+  "description": "Fighting off nest raiders."
+ },
+ {
+  "kind": "behavior",
+  "id": "provisioned_cells",
+  "name": "Provisioned Cells",
+  "branch": "Nest-building Behaviour",
+  "from": "Jurassic",
+  "needs": [
+   "Burrow Nests"
+  ],
+  "description": "Sealed cells stocked with food for the larvae (wasps)."
+ },
+ {
+  "kind": "behavior",
+  "id": "incubation",
+  "name": "Incubation",
+  "branch": "Nest-building Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Nesting"
+  ],
+  "description": "Sitting on the eggs to keep them warm."
+ }
+]

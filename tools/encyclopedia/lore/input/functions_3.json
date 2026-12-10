@@ -1,0 +1,584 @@
+[
+ {
+  "kind": "function",
+  "id": "antifreeze_proteins",
+  "name": "Antifreeze Proteins",
+  "branch": "Endocrine System",
+  "from": "Ordovician",
+  "needs": [
+   "Insulin Signalling"
+  ],
+  "description": "Proteins that stop ice crystals forming in the blood."
+ },
+ {
+  "kind": "function",
+  "id": "thyroid",
+  "name": "Thyroid",
+  "branch": "Endocrine System",
+  "from": "Ordovician",
+  "needs": [
+   "Pituitary Gland"
+  ],
+  "description": "Iodine hormones set the metabolic rate."
+ },
+ {
+  "kind": "function",
+  "id": "stress_hormones",
+  "name": "Stress Hormones",
+  "branch": "Endocrine System",
+  "from": "Silurian",
+  "needs": [
+   "Pituitary Gland"
+  ],
+  "description": "Adrenaline and cortisol: the fight-or-flight response."
+ },
+ {
+  "kind": "function",
+  "id": "sex_hormones",
+  "name": "Sex Hormones",
+  "branch": "Endocrine System",
+  "from": "Silurian",
+  "needs": [
+   "Pituitary Gland"
+  ],
+  "description": "Testosterone and oestrogen shape adult bodies."
+ },
+ {
+  "kind": "function",
+  "id": "juvenile_hormone",
+  "name": "Juvenile Hormone",
+  "branch": "Endocrine System",
+  "from": "Carboniferous",
+  "needs": [
+   "Moulting Hormone"
+  ],
+  "description": "Keeps insects as larvae until it is time to change."
+ },
+ {
+  "kind": "function",
+  "id": "metamorphosis_hormones",
+  "name": "Metamorphosis Trigger",
+  "branch": "Endocrine System",
+  "from": "Carboniferous",
+  "needs": [
+   "Thyroid"
+  ],
+  "description": "A thyroid surge turns tadpoles into frogs."
+ },
+ {
+  "kind": "function",
+  "id": "aestivation",
+  "name": "Aestivation",
+  "branch": "Endocrine System",
+  "from": "Permian",
+  "needs": [
+   "Stress Hormones"
+  ],
+  "description": "Sleeping through droughts, like lungfish in mud cocoons."
+ },
+ {
+  "kind": "function",
+  "id": "raised_metabolism",
+  "name": "Raised Metabolism",
+  "branch": "Endocrine System",
+  "from": "Permian",
+  "needs": [
+   "Thyroid"
+  ],
+  "description": "Faster cells for sustained activity (therapsids)."
+ },
+ {
+  "kind": "function",
+  "id": "prolactin",
+  "name": "Prolactin",
+  "branch": "Endocrine System",
+  "from": "Triassic",
+  "needs": [
+   "Pituitary Gland"
+  ],
+  "description": "The hormone behind brooding and milk."
+ },
+ {
+  "kind": "function",
+  "id": "endothermy_node",
+  "name": "Endothermy",
+  "branch": "Endocrine System",
+  "from": "Triassic",
+  "needs": [
+   "Raised Metabolism"
+  ],
+  "description": "Warm-blooded: body heat comes from metabolism."
+ },
+ {
+  "kind": "function",
+  "id": "torpor",
+  "name": "Torpor",
+  "branch": "Endocrine System",
+  "from": "Jurassic",
+  "needs": [
+   "Endothermy"
+  ],
+  "description": "A daily drop in body temperature to save energy."
+ },
+ {
+  "kind": "function",
+  "id": "brown_fat",
+  "name": "Brown Fat",
+  "branch": "Endocrine System",
+  "from": "Cretaceous",
+  "needs": [
+   "Endothermy"
+  ],
+  "description": "Fat that burns to make heat."
+ },
+ {
+  "kind": "function",
+  "id": "oxytocin_bonding",
+  "name": "Oxytocin Bonding",
+  "branch": "Endocrine System",
+  "from": "Cretaceous",
+  "needs": [
+   "Prolactin"
+  ],
+  "description": "The hormone of pair bonds and mother–young attachment."
+ },
+ {
+  "kind": "function",
+  "id": "hibernation_node",
+  "name": "Hibernation",
+  "branch": "Endocrine System",
+  "from": "Paleogene",
+  "needs": [
+   "Torpor"
+  ],
+  "description": "Weeks-long deep torpor through the winter."
+ },
+ {
+  "kind": "function",
+  "id": "broadcast_spawning",
+  "name": "Broadcast Spawning",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Releasing eggs and sperm into the sea."
+ },
+ {
+  "kind": "function",
+  "id": "budding",
+  "name": "Budding",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Broadcast Spawning"
+  ],
+  "description": "Growing copies of yourself."
+ },
+ {
+  "kind": "function",
+  "id": "planktonic_larvae",
+  "name": "Planktonic Larvae",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Broadcast Spawning"
+  ],
+  "description": "Drifting young that spread far."
+ },
+ {
+  "kind": "function",
+  "id": "yolky_eggs",
+  "name": "Yolky Eggs",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Broadcast Spawning"
+  ],
+  "description": "Bigger eggs with stored food."
+ },
+ {
+  "kind": "function",
+  "id": "regeneration_node",
+  "name": "Regeneration",
+  "branch": "Reproductive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Budding"
+  ],
+  "description": "Regrowing lost body parts."
+ },
+ {
+  "kind": "function",
+  "id": "internal_fertilisation",
+  "name": "Internal Fertilisation",
+  "branch": "Reproductive System",
+  "from": "Silurian",
+  "needs": [
+   "Yolky Eggs"
+  ],
+  "description": "Sperm is delivered inside the female."
+ },
+ {
+  "kind": "function",
+  "id": "spermatophores",
+  "name": "Spermatophores",
+  "branch": "Reproductive System",
+  "from": "Silurian",
+  "needs": [
+   "Yolky Eggs"
+  ],
+  "description": "Sperm packets left for the female to pick up."
+ },
+ {
+  "kind": "function",
+  "id": "parthenogenesis",
+  "name": "Parthenogenesis",
+  "branch": "Reproductive System",
+  "from": "Silurian",
+  "needs": [
+   "Budding"
+  ],
+  "description": "Females reproduce without males."
+ },
+ {
+  "kind": "function",
+  "id": "claspers",
+  "name": "Claspers",
+  "branch": "Reproductive System",
+  "from": "Devonian",
+  "needs": [
+   "Internal Fertilisation"
+  ],
+  "description": "Fin organs for mating (sharks, placoderms)."
+ },
+ {
+  "kind": "function",
+  "id": "egg_cases",
+  "name": "Egg Cases",
+  "branch": "Reproductive System",
+  "from": "Devonian",
+  "needs": [
+   "Yolky Eggs"
+  ],
+  "description": "Tough capsules that protect the embryo (mermaid's purses)."
+ },
+ {
+  "kind": "function",
+  "id": "aquatic_larvae",
+  "name": "Aquatic Larvae",
+  "branch": "Reproductive System",
+  "from": "Devonian",
+  "needs": [
+   "Planktonic Larvae"
+  ],
+  "description": "Tadpoles: amphibian young grow up in the water."
+ },
+ {
+  "kind": "function",
+  "id": "live_birth",
+  "name": "Live Birth",
+  "branch": "Reproductive System",
+  "from": "Devonian",
+  "needs": [
+   "Internal Fertilisation"
+  ],
+  "description": "Young develop inside the mother (placoderms, ichthyosaurs)."
+ },
+ {
+  "kind": "function",
+  "id": "amniotic_egg",
+  "name": "Amniotic Egg",
+  "branch": "Reproductive System",
+  "from": "Carboniferous",
+  "needs": [
+   "Internal Fertilisation"
+  ],
+  "description": "An egg with its own membranes and water supply, so it can be laid on land."
+ },
+ {
+  "kind": "function",
+  "id": "complete_metamorphosis",
+  "name": "Complete Metamorphosis",
+  "branch": "Reproductive System",
+  "from": "Carboniferous",
+  "needs": [
+   "Planktonic Larvae"
+  ],
+  "description": "Larva, pupa and adult (beetles, flies, butterflies)."
+ },
+ {
+  "kind": "function",
+  "id": "temperature_sex",
+  "name": "Temperature Sex Determination",
+  "branch": "Reproductive System",
+  "from": "Permian",
+  "needs": [
+   "Amniotic Egg"
+  ],
+  "description": "Nest temperature decides the sex of the young (crocodiles, turtles)."
+ },
+ {
+  "kind": "function",
+  "id": "hard_eggshell",
+  "name": "Hard Eggshell",
+  "branch": "Reproductive System",
+  "from": "Jurassic",
+  "needs": [
+   "Amniotic Egg"
+  ],
+  "description": "Calcified shells (dinosaurs, birds)."
+ },
+ {
+  "kind": "function",
+  "id": "mammary_glands",
+  "name": "Mammary Glands",
+  "branch": "Reproductive System",
+  "from": "Triassic",
+  "needs": [
+   "Amniotic Egg"
+  ],
+  "description": "Milk for the young."
+ },
+ {
+  "kind": "function",
+  "id": "placenta",
+  "name": "Placenta",
+  "branch": "Reproductive System",
+  "from": "Cretaceous",
+  "needs": [
+   "Mammary Glands"
+  ],
+  "description": "The embryo is fed through the womb wall."
+ },
+ {
+  "kind": "function",
+  "id": "pouch",
+  "name": "Pouch",
+  "branch": "Reproductive System",
+  "from": "Cretaceous",
+  "needs": [
+   "Mammary Glands"
+  ],
+  "description": "Tiny newborns finish growing in a pouch (marsupials)."
+ },
+ {
+  "kind": "function",
+  "id": "long_childhood",
+  "name": "Long Childhood",
+  "branch": "Reproductive System",
+  "from": "Neogene",
+  "needs": [
+   "Placenta"
+  ],
+  "description": "Slow growth gives time for a bigger brain to develop."
+ },
+ {
+  "kind": "function",
+  "id": "bilateral_body",
+  "name": "Bilateral Body",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "A front, a back and two mirrored sides: the body plan of most animals."
+ },
+ {
+  "kind": "function",
+  "id": "muscle_bands",
+  "name": "Muscle Bands",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Bilateral Body"
+  ],
+  "description": "Long and circular muscles for crawling, wriggling and burrowing."
+ },
+ {
+  "kind": "function",
+  "id": "segmentation",
+  "name": "Segmentation",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Bilateral Body"
+  ],
+  "description": "The body is built from repeated segments that can specialise independently."
+ },
+ {
+  "kind": "function",
+  "id": "coelom",
+  "name": "Body Cavity",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Bilateral Body"
+  ],
+  "description": "A fluid-filled cavity that cushions the organs and works as a hydrostatic skeleton."
+ },
+ {
+  "kind": "function",
+  "id": "exoskeleton",
+  "name": "Exoskeleton",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Segmentation"
+  ],
+  "description": "A hard outer cuticle that protects the body and anchors the muscles."
+ },
+ {
+  "kind": "function",
+  "id": "jointed_limbs",
+  "name": "Jointed Limbs",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Exoskeleton",
+   "Muscle Bands"
+  ],
+  "description": "Hinged legs inside the exoskeleton: the arthropod toolkit."
+ },
+ {
+  "kind": "function",
+  "id": "notochord",
+  "name": "Notochord",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Body Cavity"
+  ],
+  "description": "A stiff, flexible rod along the back: the first chordate skeleton."
+ },
+ {
+  "kind": "function",
+  "id": "myomeres",
+  "name": "Myomeres",
+  "branch": "Locomotor System",
+  "from": "Ediacaran",
+  "needs": [
+   "Notochord",
+   "Muscle Bands"
+  ],
+  "description": "Zig-zag muscle blocks that bend the body from side to side: fish-style swimming."
+ },
+ {
+  "kind": "function",
+  "id": "vertebral_column",
+  "name": "Vertebrae",
+  "branch": "Locomotor System",
+  "from": "Ordovician",
+  "needs": [
+   "Notochord"
+  ],
+  "description": "Blocks of cartilage or bone protect the nerve cord and stiffen the back."
+ },
+ {
+  "kind": "function",
+  "id": "tail_fin",
+  "name": "Tail Fin",
+  "branch": "Locomotor System",
+  "from": "Ordovician",
+  "needs": [
+   "Myomeres"
+  ],
+  "description": "A broad tail turns side-to-side bending into thrust."
+ },
+ {
+  "kind": "function",
+  "id": "paired_fins",
+  "name": "Paired Fins",
+  "branch": "Locomotor System",
+  "from": "Silurian",
+  "needs": [
+   "Tail Fin"
+  ],
+  "description": "Fins on both sides give steering, braking and lift."
+ },
+ {
+  "kind": "function",
+  "id": "endochondral_bone",
+  "name": "Internal Bone",
+  "branch": "Locomotor System",
+  "from": "Silurian",
+  "needs": [
+   "Vertebrae"
+  ],
+  "description": "Bone that replaces cartilage: the inner skeleton of bony fish and their descendants."
+ },
+ {
+  "kind": "function",
+  "id": "terrestrial_legs",
+  "name": "Terrestrial Legs",
+  "branch": "Locomotor System",
+  "from": "Silurian",
+  "needs": [
+   "Jointed Limbs"
+  ],
+  "description": "Legs that hold the body up out of water: the first land millipedes."
+ },
+ {
+  "kind": "function",
+  "id": "lobe_fins",
+  "name": "Lobe Fins",
+  "branch": "Locomotor System",
+  "from": "Devonian",
+  "needs": [
+   "Paired Fins"
+  ],
+  "description": "Fleshy fins with a bony core, the starting point for legs."
+ },
+ {
+  "kind": "function",
+  "id": "digits",
+  "name": "Digits",
+  "branch": "Locomotor System",
+  "from": "Devonian",
+  "needs": [
+   "Lobe Fins"
+  ],
+  "description": "Fingers and toes at the end of the limb (Acanthostega had eight)."
+ },
+ {
+  "kind": "function",
+  "id": "weight_bearing_girdles",
+  "name": "Weight-bearing Girdles",
+  "branch": "Locomotor System",
+  "from": "Devonian",
+  "needs": [
+   "Internal Bone"
+  ],
+  "description": "Shoulder and hip girdles strong enough to carry the body out of water."
+ },
+ {
+  "kind": "function",
+  "id": "insect_wings",
+  "name": "Insect Wings",
+  "branch": "Locomotor System",
+  "from": "Carboniferous",
+  "needs": [
+   "Terrestrial Legs"
+  ],
+  "description": "Thin outgrowths of the thorax: the first animals to fly."
+ },
+ {
+  "kind": "function",
+  "id": "upright_stance",
+  "name": "Upright Stance",
+  "branch": "Locomotor System",
+  "from": "Triassic",
+  "needs": [
+   "Digits",
+   "Weight-bearing Girdles"
+  ],
+  "description": "Legs held under the body for efficient running and breathing."
+ },
+ {
+  "kind": "function",
+  "id": "hollow_bones",
+  "name": "Hollow Bones",
+  "branch": "Locomotor System",
+  "from": "Triassic",
+  "needs": [
+   "Internal Bone"
+  ],
+  "description": "Air-filled bones are light and strong (dinosaurs, pterosaurs, birds)."
+ }
+]

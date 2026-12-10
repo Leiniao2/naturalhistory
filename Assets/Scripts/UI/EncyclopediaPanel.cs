@@ -212,7 +212,7 @@ namespace NaturalHistory.UI
                 {
                     name = Loc.T(n.displayName), english = n.displayName,
                     sub = Loc.T(tree.BranchName(n.branch)), category = Loc.T(tree.BranchName(n.branch)),
-                    icon = TraitIcons.Get(function, n.id), description = Loc.T(n.description),
+                    icon = TraitIcons.Get(function, n.id), description = WithMore(n.description, n.lore),
                     facts = () => ItemFacts(tree, n),
                 }))
                 .OrderBy(x => order.IndexOf(x.n.branch) is int i && i >= 0 ? i : int.MaxValue)
@@ -329,9 +329,13 @@ namespace NaturalHistory.UI
             + "never wild animals, and they work in every period.\n\n"
             + "Each iconic animal belongs to a period: when that period begins, it brings you EP.";
 
+        // A short description and, if there is one, the longer account after it (traits, realms, bioworks)
+        private static string WithMore(string description, string lore) =>
+            string.IsNullOrEmpty(lore) ? Loc.T(description) : Loc.T(description) + "\n\n" + Loc.T(lore);
+
         private static string RealmText(FactionDefinition f)
         {
-            var text = Loc.T(f.description ?? "");
+            var text = WithMore(f.description ?? "", f.lore);
             if (f.abilities is { Count: > 0 })
                 text += "\n\n" + Loc.T("Realm abilities:") + "\n"
                       + string.Join("\n", f.abilities.Select(a => $"•  {Loc.T(a.name)}: {Loc.T(a.description)}"));
@@ -346,7 +350,7 @@ namespace NaturalHistory.UI
         private static List<Entry> BioworkEntries() => Bioworks.All
             .Select(w => new Entry
             {
-                name = Loc.T(w.name), english = w.name, description = Loc.T(w.description),
+                name = Loc.T(w.name), english = w.name, description = WithMore(w.description, w.lore),
                 sub = string.Join(", ", w.terrains.Select(Place)),
                 facts = () => BioworkFacts(w), picture = EncyclopediaPictures.Biowork(w),
             })

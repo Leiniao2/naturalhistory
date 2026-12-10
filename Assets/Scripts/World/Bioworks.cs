@@ -15,6 +15,7 @@ namespace NaturalHistory.World
     public class BioworkDefinition
     {
         public string id, name, description;
+        public string lore;                   // the longer account the Encyclopedia shows after the description
         public List<string> groups = new();   // species.json groups that build it
         public List<string> species = new();  // and single species
         public List<string> tags = new();     // and species with one of these species.json tags or clade tags (trait_rules.json)

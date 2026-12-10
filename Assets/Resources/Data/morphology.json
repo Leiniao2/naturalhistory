@@ -62,7 +62,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "A diffuse web of neurons, like a jellyfish's."
+      "description": "A diffuse web of neurons, like a jellyfish's.",
+      "lore": "In a nerve net the neurons are linked in a loose mesh spread through the body wall, with no brain or central cord, so a signal started at one point spreads outwards in every direction. Cnidarians such as jellyfish, sea anemones and hydras work this way, and comb jellies have a similar net that may have evolved separately. It is thought to be among the oldest kinds of nervous system, probably present in the first animals of the Ediacaran, and it is enough for slow, whole-body responses such as a polyp pulling in its tentacles."
     },
     {
       "id": "nerve_cords",
@@ -77,6 +78,7 @@
       ],
       "unlocksGenes": [],
       "description": "Nerves bundled into cords along the body.",
+      "lore": "Gathering nerves into longitudinal cords gives a fast through-line for signals running from one end of a body to the other, which a diffuse net cannot provide. Flatworms have a ladder-like pair of cords joined by cross-connections, roundworms have cords along the back and belly, and annelids and arthropods carry a ventral nerve cord beneath the gut. Cords probably arose with the first bilaterally symmetrical animals, whose crawling trails already mark the seafloors of the Ediacaran.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -98,6 +100,7 @@
       ],
       "unlocksGenes": [],
       "description": "Nerve tissue gathers at the front, next to the senses.",
+      "lore": "Cephalisation is the evolution of a head: eyes, smell and touch receptors and the nerve cells that read them crowd together at the end of the body that meets the world first. It goes hand in hand with bilateral symmetry and moving forward, and even a flatworm has paired eyespots over a small brain-like cluster of neurons. Brains are preserved in some Cambrian fossils, such as the arthropod Fuxianhuia from the Chengjiang beds of China, and the trend reaches its height in insects, octopuses and vertebrates.",
       "task": {
         "kind": "eat",
         "count": 2
@@ -119,6 +122,7 @@
       ],
       "unlocksGenes": [],
       "description": "Clusters of neurons in each segment that process signals locally.",
+      "lore": "A ganglion is a knot of nerve cell bodies, and in segmented animals the nerve cord swells into a pair of them in each segment, so that much of the work of walking, swimming or breathing is handled close to the muscles involved. This is why a headless cockroach can still stand and kick, and why a leech's chain of segmental ganglia keeps its body rippling. Molluscs also use large ganglia, and those of the sea hare Aplysia were used to work out the cellular basis of memory.",
       "task": {
         "kind": "attack",
         "count": 2
@@ -142,6 +146,7 @@
         "chemoreception"
       ],
       "description": "Smell and taste: detecting dissolved chemicals.",
+      "lore": "Chemoreception is probably the oldest sense of all: even bacteria swim towards food by tracking chemicals, and every animal phylum has receptors that respond to dissolved or airborne molecules. In water the line between smell and taste blurs, but on land smell detects scents at a distance while taste tests what touches the mouth. Male silk moths find mates by catching a few molecules of female scent on their feathery antennae, sharks track faint traces of blood, and salmon return to the stream of their birth by its smell.",
       "task": {
         "kind": "eat",
         "count": 2
@@ -165,6 +170,7 @@
         "vision_acuity"
       ],
       "description": "Hundreds of lenses, each seeing a pixel: the eyes of trilobites and insects.",
+      "lore": "A compound eye is built from many repeated units called ommatidia, each with its own lens and a few light-sensitive cells, together producing a mosaic image that is coarse but superb at detecting motion. Compound eyes are among the oldest eyes known: a trilobite from Estonia about 530 million years old preserves them, and the Cambrian predator Anomalocaris had eyes with more than 16,000 lenses. Trilobites built their lenses from crystal calcite, while dragonflies today carry up to about 30,000 facets.",
       "task": {
         "kind": "escape",
         "count": 1,
@@ -187,6 +193,7 @@
       ],
       "unlocksGenes": [],
       "description": "A hollow nerve cord along the back: the chordate spinal cord.",
+      "lore": "Chordates carry their main nerve cord along the back, above the gut, and it is hollow because it forms in the embryo when a strip of skin folds up into a tube. Lancelets and the tadpole-like larvae of sea squirts have one, and in vertebrates its front end swells into the brain while the rest becomes the spinal cord. It is already present in Cambrian chordates such as Pikaia and the early fish Haikouichthys, and it is mirrored by the solid cord that runs along the belly of insects and worms.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -208,6 +215,7 @@
       ],
       "unlocksGenes": [],
       "description": "A lens focuses an image on the retina (vertebrates, cephalopods).",
+      "lore": "A camera eye works like a camera: light enters through an opening, a lens bends it to a sharp focus, and a sheet of photoreceptors, the retina, records the image. Vertebrates and cephalopods evolved such eyes independently, and the octopus version has its nerves behind the retina, so it lacks the blind spot of the vertebrate eye. The earliest vertebrates of the Cambrian already had paired eyes, and today the largest of all belong to giant and colossal squid, at roughly 27 centimetres across.",
       "task": {
         "kind": "attack",
         "count": 2,
@@ -230,6 +238,7 @@
       ],
       "unlocksGenes": [],
       "description": "Forebrain, midbrain and hindbrain, each with its own jobs.",
+      "lore": "Every vertebrate brain develops from three swellings at the front of the neural tube. The forebrain handles smell and, in later lineages, memory and learning; the midbrain processes vision and orientation through the optic tectum; and the hindbrain runs breathing, heartbeat and balance. Lampreys and hagfish already show the same plan, so it was probably present in the first vertebrates of the Cambrian, and the different weight given to each part is a record of how each lineage lives.",
       "task": {
         "kind": "kill",
         "count": 2
@@ -251,6 +260,7 @@
       ],
       "unlocksGenes": [],
       "description": "Extra-wide nerve fibres for lightning-fast escapes (squid).",
+      "lore": "The speed of a nerve impulse rises with the width of the fibre, so animals that need an instant escape grow a few enormously thick axons. In squid, giant axons up to about a millimetre across fire the whole mantle at once for a jet-propelled getaway, and in the 1950s Hodgkin and Huxley used them to work out how nerve impulses are generated, earning a Nobel Prize. Earthworms, crayfish with their tail-flip and fish with their large Mauthner cells use the same trick.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -275,6 +285,7 @@
         "lateral_line"
       ],
       "description": "Senses water movement along the flanks.",
+      "lore": "The lateral line is a row of tiny sense organs, the neuromasts, set in canals or pits along a fish's flanks and head, each with hair cells whose jelly-covered tips bend as water moves past. It lets fish feel the wake of prey and predators, keep station in a school, and detect obstacles in the dark: blind cavefish navigate largely by it. Grooves for it already cross the bony head shields of early jawless fish, it persists in aquatic amphibians, and its hair cells are close kin of those in our inner ear.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -297,6 +308,7 @@
       ],
       "unlocksGenes": [],
       "description": "Insulated nerves carry signals far faster; first seen in jawed fish.",
+      "lore": "Myelin is a fatty sheath wrapped in many layers around a nerve fibre by supporting cells, leaving small gaps along its length; the impulse leaps from gap to gap instead of creeping along, so a thin myelinated fibre can match or beat a giant bare one. Jawed vertebrates have it but lampreys and hagfish do not, and it probably arose among early jawed fish such as placoderms around the Silurian. In mammals the fastest fibres carry signals at over 100 metres per second, and some shrimps and copepods evolved similar sheaths on their own.",
       "task": {
         "kind": "escape",
         "count": 4
@@ -318,6 +330,7 @@
       ],
       "unlocksGenes": [],
       "description": "Coordinates movement and balance (jawed vertebrates).",
+      "lore": "The cerebellum sits at the back of the hindbrain and compares the movements the body intends with the movements it actually makes, smoothing them, keeping balance and learning skilled actions. A true cerebellum is found in jawed vertebrates, while in lampreys it is at most a small band of tissue. It is unusually large in some fish: the elephantnose fishes of Africa, which sense the world with weak electric fields, have a vast one, and in humans it holds well over half of all the brain's neurons.",
       "task": {
         "kind": "climb",
         "count": 6
@@ -341,6 +354,7 @@
         "electroreception"
       ],
       "description": "Sense the faint electric fields of hidden prey.",
+      "lore": "Every living muscle leaks a tiny electric field into water, and electroreceptors pick it up. In sharks and rays they are the ampullae of Lorenzini, jelly-filled pores on the snout sensitive to fields of a few billionths of a volt per centimetre, enough to find a flatfish buried in sand. The sense is ancient, found in lampreys, sturgeons, lungfish and coelacanths, was lost in most bony fish and later re-evolved in catfish and in the electric knifefishes, while the platypus and echidnas carry their own version in bill and snout.",
       "task": {
         "kind": "eat",
         "count": 3,
@@ -363,6 +377,7 @@
       ],
       "unlocksGenes": [],
       "description": "A forebrain roof that combines the senses: the ancestor of the cortex.",
+      "lore": "The pallium is the roof of the forebrain, where information from several senses is brought together and memories are laid down. All vertebrates have one, even lampreys, though in ray-finned fish it develops by folding outwards rather than inwards. In mammals it gives rise to the cerebral cortex and hippocampus; in birds it forms densely packed clusters of neurons that, despite lacking cortical layers, support the problem-solving of crows and parrots, a reminder that intelligence can be built in more than one way.",
       "task": {
         "kind": "kill",
         "count": 4
@@ -384,6 +399,7 @@
       ],
       "unlocksGenes": [],
       "description": "Membranes that pick up sound in air.",
+      "lore": "Air is much thinner than body tissue, so most airborne sound bounces off an animal; an eardrum is a thin membrane that vibrates with it and passes the motion through tiny bones to the fluid-filled inner ear. Early tetrapods had a stout stapes that braced the skull, and true eardrums evolved separately in frogs, in the reptile and bird lineage and in mammals, probably mostly during the Triassic. Mammals later recruited two former jaw bones into a three-bone chain, and insects such as crickets, cicadas and moths evolved eardrums of their own many times.",
       "task": {
         "kind": "escape",
         "count": 3,
@@ -406,6 +422,7 @@
       ],
       "unlocksGenes": [],
       "description": "More brain per kilo of body (early mammals and birds).",
+      "lore": "Brain size grows with body size, so biologists compare animals by how much brain they have for their weight, and by this measure mammals and birds stand far above other vertebrates. In the mammal line, enlargement came in steps through the Triassic and Jurassic; small early forms such as Hadrocodium already had a relatively big brain, driven at first, it seems, by smell and the touch of hair. Feathered dinosaurs close to birds show a similar rise. The price is steep, for the human brain is about 2 per cent of body weight but uses about a fifth of its energy.",
       "task": {
         "kind": "kill",
         "count": 3,
@@ -428,6 +445,7 @@
       ],
       "unlocksGenes": [],
       "description": "Six-layered cortex for flexible behaviour (mammals).",
+      "lore": "The neocortex is a sheet of grey matter, six cell layers thick, covering the forebrain of mammals and found in no other animals; reptiles have a simpler three-layered cortex in its place. Its columns of neurons handle senses, movement and association in a flexible, learnable way. In small mammals such as mice it is smooth, but in primates, elephants and whales it folds into ridges and grooves to fit more area into the skull. It is thought to have arisen in the earliest mammals of the Triassic or Jurassic.",
       "task": {
         "kind": "groups",
         "count": 7
@@ -451,6 +469,7 @@
         "echolocation"
       ],
       "description": "Hearing returning echoes of your own calls (bats, toothed whales).",
+      "lore": "Echolocators send out calls and build a picture of their surroundings from the echoes, which demands ears tuned to very high frequencies and a brain able to time returns to fractions of a millisecond. Most bats call at roughly 20 to 200 kilohertz, while toothed whales focus clicks through the fatty melon on the forehead and hear them through fat in the lower jaw. Both arose in the Paleogene: bats such as Icaronycteris were echolocating about 50 million years ago, and the ability appeared in toothed whales by the Oligocene.",
       "task": {
         "kind": "attack",
         "count": 5,
@@ -477,6 +496,7 @@
       ],
       "unlocksGenes": [],
       "description": "Planning and self-control (great apes).",
+      "lore": "The prefrontal cortex is the front part of the frontal lobe, and it holds goals in mind, plans sequences of actions and holds back impulses that would get in the way. All primates have a granular prefrontal region that other mammals seem to lack, and in great apes and humans it is extensive and densely connected, supporting tool use, tactical deception and long-term planning. Great apes spread through Africa and Eurasia in the Neogene, beginning with forms such as Proconsul; how unusually large the human prefrontal cortex really is remains debated.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -501,7 +521,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "Body fluid is moved around by body movement and beating cilia."
+      "description": "Body fluid is moved around by body movement and beating cilia.",
+      "lore": "The simplest animals have no heart or blood vessels at all, and rely on diffusion helped along by currents. Sponges drive water through their channels with the beating flagella of their collar cells, jellyfish and sea anemones circulate fluid through a branching gut cavity, and flatworms keep their bodies thin so that no cell lies far from the surface. Such systems work only over short distances, which is why animals of the Ediacaran without a heart were mostly small, flat or built around water-filled spaces."
     },
     {
       "id": "pulsing_vessel",
@@ -516,6 +537,7 @@
       ],
       "unlocksGenes": [],
       "description": "A muscular tube that squeezes blood along.",
+      "lore": "Before there were chambered hearts, blood was moved by vessels whose walls contracted in waves, squeezing the fluid along like toothpaste in a tube. An earthworm's long dorsal vessel still works this way, helped by five pairs of muscular loops around the gut often called its hearts, and lancelets have no heart at all, only pulsating vessels. The heart of a sea squirt is a simple tube that periodically reverses the direction of its beat, and the vertebrate heart itself begins in the embryo as a straight, pulsing tube.",
       "task": {
         "kind": "close_call",
         "count": 1
@@ -537,6 +559,7 @@
       ],
       "unlocksGenes": [],
       "description": "Blood bathes the organs directly (arthropods, most molluscs).",
+      "lore": "In an open circulatory system the heart pumps blood, here called haemolymph, out through a few vessels that end abruptly, so it washes over the organs in a body cavity before seeping back to the heart. An insect's heart is a tube along the back with slit-like valves that draw the haemolymph back in. Pressures are low and flow is slow, but the system is cheap to run and doubles as a hydraulic skeleton: spiders extend their legs largely by pumping fluid into them, and a snail's foot swells the same way.",
       "task": {
         "kind": "defend",
         "count": 2
@@ -558,6 +581,7 @@
       ],
       "unlocksGenes": [],
       "description": "Blood stays inside vessels and moves faster (annelids, vertebrates).",
+      "lore": "In a closed circulatory system blood never leaves its vessels: it travels out through arteries, through fine capillaries and back in veins, while oxygen and food pass through the vessel walls. Because the circuit is sealed it can run at higher pressure and speed, and blood can be sent where it is needed by narrowing or widening particular vessels. Earthworms and other annelids, ribbon worms, vertebrates and, unusually among molluscs, the fast-swimming cephalopods all have one, and it evolved more than once.",
       "task": {
         "kind": "attack",
         "count": 2
@@ -579,6 +603,7 @@
       ],
       "unlocksGenes": [],
       "description": "Copper-based blue blood that carries oxygen.",
+      "lore": "Haemocyanin carries oxygen using two copper atoms, and turns from colourless to blue when loaded, giving octopuses, squid, snails, crabs, spiders, scorpions and horseshoe crabs their blue blood. Unlike haemoglobin it floats free in the blood as huge molecular assemblies rather than inside cells. Molluscs and arthropods evolved their haemocyanins separately from different ancestral proteins. It holds less oxygen than haemoglobin, but some forms work well in cold, oxygen-poor water, and Antarctic octopuses tune theirs to the icy sea.",
       "task": {
         "kind": "eat",
         "count": 1,
@@ -601,6 +626,7 @@
       ],
       "unlocksGenes": [],
       "description": "Iron-based red pigment that carries oxygen.",
+      "lore": "Haemoglobin is a protein built around iron-containing haem groups that bind oxygen where it is plentiful and release it where it is scarce, turning blood bright red when loaded. Globins are an ancient protein family found in bacteria, plants and animals, and haemoglobin-type blood pigments evolved many times. Earthworms carry giant haemoglobin molecules dissolved in their blood, the larvae of some midges, known as bloodworms, are red with it in stagnant mud, and the hydrothermal-vent tubeworm Riftia uses its haemoglobin to carry sulphide as well as oxygen.",
       "task": {
         "kind": "heal",
         "count": 2
@@ -622,6 +648,7 @@
       ],
       "unlocksGenes": [],
       "description": "Haemoglobin packed into cells carries far more oxygen.",
+      "lore": "Packing haemoglobin inside cells lets blood carry far more of it without becoming thick and syrupy, and lets each cell keep its own chemistry tuned for picking up and releasing oxygen. Vertebrate red blood cells probably appeared with the first vertebrates; those of fish, amphibians, reptiles and birds keep their nucleus, while mammals' are small biconcave discs that lose theirs as they mature. Some worms and blood clams evolved red cells independently, and the Antarctic icefishes have given them up entirely, living on oxygen dissolved in clear blood.",
       "task": {
         "kind": "climb",
         "count": 5
@@ -643,6 +670,7 @@
       ],
       "unlocksGenes": [],
       "description": "An atrium and a ventricle (fish).",
+      "lore": "A fish heart is a series of chambers in a line: a thin-walled sinus venosus collects returning blood, a single atrium primes the thick, muscular ventricle, and an elastic bulb or cone smooths the outflow towards the gills. Blood passes the heart only once per circuit, going from heart to gills to body and back, so it reaches the body at fairly low pressure after losing much of its push in the gill capillaries. This single circulation suits life in water, where the body is supported and the gills meet oxygen directly, and it dates back to the earliest vertebrates.",
       "task": {
         "kind": "rival",
         "count": 3
@@ -664,6 +692,7 @@
       ],
       "unlocksGenes": [],
       "description": "Extra hearts pump blood through the gills (cephalopods).",
+      "lore": "Octopuses, squid and cuttlefish have a main systemic heart that drives oxygenated blood to the body, plus two branchial hearts at the base of the gills that boost venous blood through them. The extra pumps make up for the low pressure left after blood has crossed the body's vessels and for haemocyanin's modest oxygen capacity, supporting the bursts of jet-propelled swimming these active hunters rely on. In octopuses the systemic heart is reported to pause during swimming, one suggested reason why they prefer to crawl.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -686,6 +715,7 @@
       ],
       "unlocksGenes": [],
       "description": "Vessels one cell thick bring oxygen right up to every tissue.",
+      "lore": "Capillaries are the finest blood vessels, with walls a single cell thick and a bore so narrow that red blood cells pass in single file, often having to bend to squeeze through. Spread through every tissue in vast networks, they bring blood within a few cells' width of almost every living cell, which is where oxygen, nutrients and wastes actually change hands. Vertebrates, annelids and cephalopods all have capillary beds, and active tissues such as muscle and brain are the most densely supplied.",
       "task": {
         "kind": "heal",
         "count": 2
@@ -707,6 +737,7 @@
       ],
       "unlocksGenes": [],
       "description": "Clotting proteins seal a wound before too much blood is lost.",
+      "lore": "When a vessel tears, clotting turns liquid blood into a plug within minutes. In vertebrates a cascade of enzymes, each activating the next, ends with thrombin cutting the soluble protein fibrinogen into sticky fibrin threads that knit platelets or thrombocytes into a seal. Lampreys have a simpler version of the cascade, and further factors were added in jawed vertebrates and mammals. Invertebrates clot by other routes, such as the blood cells of horseshoe crabs, while leeches, ticks and vampire bats produce anticoagulants to keep their meals flowing.",
       "task": {
         "kind": "close_call",
         "count": 2
@@ -728,6 +759,7 @@
       ],
       "unlocksGenes": [],
       "description": "Blood from the gut passes through the liver before reaching the body.",
+      "lore": "The hepatic portal vein collects blood from the stomach, intestines, spleen and pancreas and carries it to the liver before it returns to the heart. This lets the liver take its first share of absorbed sugars, storing them as glycogen, and deal with toxins and drugs before they reach the rest of the body, the reason many medicines taken by mouth are partly broken down before they act. Every vertebrate has one, from hagfish to humans, and lancelets have a comparable vessel to their gut pouch, suggesting a very ancient origin.",
       "task": {
         "kind": "cure",
         "count": 2
@@ -749,6 +781,7 @@
       ],
       "unlocksGenes": [],
       "description": "Two atria keep lung blood and body blood partly apart (amphibians).",
+      "lore": "With two atria and a single ventricle, the heart of amphibians and most reptiles receives oxygen-rich blood from the lungs and oxygen-poor blood from the body separately, then pumps both from one chamber. Ridges inside the ventricle and careful timing keep the two streams surprisingly apart, and the arrangement allows blood to bypass the lungs during breath-holding or diving, as turtles do. Lungfish already have a partly divided atrium, and the plan probably arose among the air-breathing fish and first tetrapods of the Devonian.",
       "task": {
         "kind": "cross",
         "count": 5
@@ -770,6 +803,7 @@
       ],
       "unlocksGenes": [],
       "description": "The heart muscle gets a blood supply of its own, so it can work harder.",
+      "lore": "Heart muscle works without rest, and a thin heart can feed itself from the blood flowing through its chambers, but a thick, powerful wall cannot. Coronary arteries branch over the heart's surface to supply its outer, compact muscle with oxygen-rich blood. Sharks and active bony fish such as tuna and salmon have them, while many sluggish fish rely mostly on the spongy inner muscle bathed by passing blood. In birds and mammals the whole heart depends on them, which is why a blocked coronary artery causes a heart attack.",
       "task": {
         "kind": "rival",
         "count": 4
@@ -791,6 +825,7 @@
       ],
       "unlocksGenes": [],
       "description": "Extra pumps push blood into the wings, legs and antennae (insects).",
+      "lore": "An insect's main heart, the dorsal vessel, cannot push haemolymph far into long, narrow appendages, so many insects have small extra pumps of their own. Pulsatile organs at the base of the antennae push fluid out along them, separate pumps drive haemolymph through the veins of the wings, keeping them alive and flexible, and some insects have pumps in their legs. Winged insects first appear in the fossil record in the Carboniferous, and wing hearts are thought to have evolved alongside flight.",
       "task": {
         "kind": "defend",
         "count": 4
@@ -812,6 +847,7 @@
       ],
       "unlocksGenes": [],
       "description": "Fully separate lung and body circuits (archosaurs, mammals).",
+      "lore": "A four-chambered heart has a wall right down the middle, so the right side pumps oxygen-poor blood to the lungs at low pressure while the left side drives oxygen-rich blood round the body at high pressure, with no mixing. It evolved twice: once in the mammal line and once among archosaurs, the group of crocodiles and birds, and dinosaurs very probably had it too. Crocodiles keep a small connection between their two main arteries and can divert blood away from their lungs during long dives.",
       "task": {
         "kind": "kill",
         "count": 4
@@ -833,6 +869,7 @@
       ],
       "unlocksGenes": [],
       "description": "Enough pressure to push blood up a sauropod's long neck.",
+      "lore": "Lifting blood to a head held high above the heart takes pressure, and the taller the neck, the more is needed. A giraffe's heart produces roughly twice the blood pressure of a human's, and tight skin and thick-walled vessels in its legs keep fluid from pooling there. For sauropods such as Brachiosaurus, whose heads may have stood several metres above the heart, the pressure needed would have been far higher still, so some researchers argue they mostly held their necks low, a question still debated.",
       "task": {
         "kind": "climb",
         "count": 9
@@ -854,6 +891,7 @@
       ],
       "unlocksGenes": [],
       "description": "Outgoing warm blood heats returning cold blood in flippers and legs.",
+      "lore": "Where an artery and a vein run side by side in opposite directions, heat leaks from the warm outgoing blood into the cold returning blood, so warmth is recycled into the body instead of being lost at the extremities. Whale flippers and flukes, penguin feet, the legs of wading birds and Arctic foxes all use such networks, sometimes elaborated into a dense mesh called a rete mirabile. Tuna, mako sharks and leatherback turtles use the same principle in reverse to keep their swimming muscles warmer than the sea. It has evolved independently many times.",
       "task": {
         "kind": "reproduce",
         "count": 4,
@@ -876,6 +914,7 @@
       ],
       "unlocksGenes": [],
       "description": "On long dives the heart slows and blood goes to the brain (whales, seals).",
+      "lore": "When an air-breathing vertebrate dives, its heart slows sharply and blood vessels to the skin, gut and many muscles clamp shut, so the limited oxygen on board is saved for the brain and heart. Seals can also squeeze extra red blood cells out of a large spleen as they go down. The reflex exists in all air-breathing vertebrates, even humans, whose heart slows when the face is plunged into cold water, but it reaches its peak in whales and seals: Cuvier's beaked whale has been recorded on dives of more than two hours.",
       "task": {
         "kind": "eat",
         "count": 4,
@@ -899,6 +938,7 @@
       ],
       "unlocksGenes": [],
       "description": "Muscles packed with oxygen-storing myoglobin.",
+      "lore": "Myoglobin is haemoglobin's single-unit relative, holding oxygen inside muscle cells and releasing it as the muscle works. Deep-diving mammals pack their muscles with roughly ten times as much as land mammals, making whale and seal meat so dark it looks almost black. Their myoglobin carries an increased surface charge that keeps the molecules from clumping at such high concentrations, a trait that can be traced back through the evolution of whales and seals. Seals in fact store most of their oxygen in blood and muscle, and dive after breathing out.",
       "task": {
         "kind": "kill",
         "count": 3,
@@ -918,7 +958,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "Oxygen diffuses in through a thin body wall."
+      "description": "Oxygen diffuses in through a thin body wall.",
+      "lore": "For a small or flat animal, oxygen can simply diffuse in through the body surface, provided the skin is thin and kept moist. Flatworms and earthworms breathe this way, and the lungless salamanders, the largest family of salamanders, have no lungs at all and rely on skin and mouth lining. The Lake Titicaca water frog hangs in baggy folds of skin to enlarge its breathing surface. Because diffusion works only over tiny distances, many Ediacaran organisms such as Dickinsonia were probably thin and flat for this reason."
     },
     {
       "id": "gills",
@@ -933,6 +974,7 @@
       ],
       "unlocksGenes": [],
       "description": "Feathery surfaces for taking oxygen from water.",
+      "lore": "Gills are thin, folded or feathery outgrowths that offer a large surface to the water, with blood flowing just beneath it. Water holds far less oxygen than air, so the best gills pump blood against the direction of the water flow, letting fish extract a large share of the oxygen passing by. Gills evolved independently in many groups: molluscs carry comb-like ctenidia in the mantle cavity, crustaceans tuck them under the carapace, polychaete worms bear them along the body, and the axolotl keeps the feathery external gills of a larval salamander all its life.",
       "task": {
         "kind": "escape",
         "count": 1,
@@ -955,6 +997,7 @@
       ],
       "unlocksGenes": [],
       "description": "Slits in the throat that let water flow out past the gills.",
+      "lore": "Pharyngeal slits are openings in the wall of the throat that let water taken in through the mouth flow out the sides, and they are a hallmark of deuterostomes, found in acorn worms, sea squirts, lancelets and vertebrates. In the earliest forms they probably served filter feeding, straining food particles from the water, and only later carried gills in fish. Fossil acorn worms such as Spartobranchus from the Cambrian Burgess Shale already show them. In human embryos the same pouches form briefly and go on to build parts of the ear, tonsils and glands of the neck.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -977,6 +1020,7 @@
       ],
       "unlocksGenes": [],
       "description": "Stacked gill plates (horseshoe crabs, sea scorpions).",
+      "lore": "Book gills are flattened plates on the underside of the abdomen, each made of a stack of thin leaves like the pages of a book, with blood flowing between them. In horseshoe crabs they sit on flap-like abdominal limbs that beat rhythmically, both ventilating the gills and helping the animal swim, as juveniles do upside down. Horseshoe crabs go back at least to the late Ordovician, when Lunataspis lived in what is now Canada, and sea scorpions probably breathed with similar gill tracts, though how theirs worked is debated.",
       "task": {
         "kind": "escape",
         "count": 1,
@@ -999,6 +1043,7 @@
       ],
       "unlocksGenes": [],
       "description": "Bony or cartilage arches support the gills.",
+      "lore": "Gill arches are hoops of cartilage or bone set in the throat between the gill slits, holding the gill filaments in place and carrying the blood vessels that serve them. On their inner side many fish bear gill rakers that strain food, and some, such as cichlids and moray eels, have turned the rear arches into a second set of throat jaws. In the earliest jawed fish the front arch is thought to have become the jaws themselves, and in land animals the arches were rebuilt into the hyoid, parts of the larynx and the bones of the middle ear.",
       "task": {
         "kind": "eat",
         "count": 2,
@@ -1021,6 +1066,7 @@
       ],
       "unlocksGenes": [],
       "description": "Air tubes run straight to the tissues (insects, millipedes).",
+      "lore": "Instead of carrying oxygen in blood, insects pipe air straight to their tissues through a branching network of tubes called tracheae, lined with cuticle and stiffened by spiral rings, ending in fine tracheoles that reach individual cells. Millipedes, centipedes and some arachnids have tracheae too, and velvet worms evolved their own. Because air moves through such tubes mostly by diffusion, it may limit insect size, and the giant Carboniferous insects such as Meganeura are often linked, though not without debate, to the higher oxygen levels of that time.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -1043,6 +1089,7 @@
       ],
       "unlocksGenes": [],
       "description": "Closable openings to the tracheae that save water.",
+      "lore": "Spiracles are the small openings along the sides of an insect's thorax and abdomen through which air enters the tracheae, and most can be shut by valves and muscles. Closing them cuts the loss of water vapour, which is crucial for small animals on dry land, and many insects open them only in bursts. The oldest known air-breathing land animal, the millipede Pneumodesmus from the Silurian of Scotland, about 425 million years old, already shows spiracles. Mosquito larvae breathe through a spiracle-tipped siphon at the water surface.",
       "task": {
         "kind": "cross",
         "count": 3
@@ -1064,6 +1111,7 @@
       ],
       "unlocksGenes": [],
       "description": "Air-breathing gill plates (scorpions, spiders).",
+      "lore": "A book lung is an air-filled pocket in the abdomen holding a stack of thin, blood-filled leaves separated by tiny struts that keep the air spaces open. Scorpions have four pairs, tarantulas and their relatives two, and most other spiders one pair supplemented by tracheae. Book lungs are thought to derive from the book gills of aquatic ancestors, like those of horseshoe crabs, turned inwards to stay moist on land. They are already preserved in trigonotarbids, extinct spider-like arachnids from the early Devonian Rhynie chert of Scotland.",
       "task": {
         "kind": "cross",
         "count": 4
@@ -1085,6 +1133,7 @@
       ],
       "unlocksGenes": [],
       "description": "A bony flap that pumps water over the gills.",
+      "lore": "The gill cover, or operculum, is a hinged flap of bone over the gill chamber of bony fish. Working together with the mouth, it forms a two-stroke pump: the mouth draws water in, then the cover swings out and closes to pull it across the gills, so a fish can breathe while resting motionless. Sharks lack a bony cover, and many must swim to force water through separate gill slits. Bony fish with gill covers are known from the Silurian, among them Guiyu from China, and the cover can also signal, as when a Siamese fighting fish flares it at a rival.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -1109,6 +1158,7 @@
         "cold_tolerance"
       ],
       "description": "Air sacs off the gut let fish gulp air in stagnant water.",
+      "lore": "Lungs began as an outpocketing of the gut in early bony fish, letting them gulp air when warm, stagnant water ran short of oxygen. Living lungfish still rely on them: the African species can survive the drying of their pools for months, sealed in a cocoon of mucus within the mud, and bichirs, gars and bowfins also breathe air. The coelacanth keeps only a small fat-filled remnant. Lungs were well established by the Devonian, when lobe-finned fish such as Tiktaalik began to explore the shallows and the first tetrapods followed them onto land.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -1131,6 +1181,7 @@
       ],
       "unlocksGenes": [],
       "description": "The lung becomes a gas float for buoyancy (ray-finned fish).",
+      "lore": "In most ray-finned fish the ancestral lung became a gas-filled float, the swim bladder, letting a fish hover at a chosen depth without effort. In carp and salmon it stays connected to the gut by a duct and is filled by gulping air, while in perch-like fish it is sealed and inflated by a gas gland fed by a countercurrent network of capillaries. Croakers and toadfish drum on it to make sound, and in carp and catfish small bones link it to the inner ear to improve hearing. Sharks lack one and rely on an oily liver instead.",
       "task": {
         "kind": "escape",
         "count": 3,
@@ -1153,6 +1204,7 @@
       ],
       "unlocksGenes": [],
       "description": "Gulping air in with the floor of the mouth (amphibians).",
+      "lore": "Frogs and salamanders fill their lungs by buccal pumping: with the nostrils open they lower the floor of the mouth to draw air in, then close the nostrils and raise the floor to push it into the lungs under pressure. Lungfish gulp air in much the same way, and the first tetrapods of the Devonian, such as Acanthostega, probably did too, before ribs and later a diaphragm allowed amniotes to suck air in by expanding the chest. Monitor lizards still use throat pumping to top up their lungs while running.",
       "task": {
         "kind": "cross",
         "count": 6
@@ -1174,6 +1226,7 @@
       ],
       "unlocksGenes": [],
       "description": "A valve that guards the airway; later the voice box.",
+      "lore": "The larynx began as a muscular valve at the entrance to the airway, keeping water and food out of the lungs, much as the simple sphincter of lungfish and bichirs still does. In tetrapods it gained supporting cartilages derived from the old gill arches and folds of tissue that vibrate in the airflow, so frogs, crocodiles and mammals all call with it. Mammals added a lid, the epiglottis, over the opening. Birds are the exception: they sing with a separate organ, the syrinx, deep in the chest where the windpipe divides.",
       "task": {
         "kind": "reproduce",
         "count": 3,
@@ -1196,6 +1249,7 @@
       ],
       "unlocksGenes": [],
       "description": "Expanding the ribcage to draw air in (amniotes).",
+      "lore": "Rib breathing, or costal aspiration, uses the muscles between the ribs to swing the ribcage outwards, lowering the pressure in the chest so that air is sucked into the lungs. It freed the throat from pumping air in gulps, as frogs still do, and allowed deeper breaths for an active life on land. It probably arose with the first amniotes in the Carboniferous, such as Hylonomus, and is still used by lizards, crocodiles and mammals; turtles, locked in their shells, had to find other ways.",
       "task": {
         "kind": "rival",
         "count": 5
@@ -1217,6 +1271,7 @@
       ],
       "unlocksGenes": [],
       "description": "A muscle sheet for powerful breathing (synapsids).",
+      "lore": "The diaphragm is a dome of muscle separating the chest from the belly; when it contracts and flattens, the chest cavity enlarges and air is pulled deep into the lungs. Only mammals have a true diaphragm, and it lets them keep breathing hard while running. When it evolved is debated: the loss of ribs in the lower back of Triassic cynodonts such as Thrinaxodon is often taken as a sign of it, and some researchers think it began earlier, among Permian therapsids.",
       "task": {
         "kind": "kill",
         "count": 3,
@@ -1239,6 +1294,7 @@
       ],
       "unlocksGenes": [],
       "description": "Scrolled nose bones that warm and moisten the air (warm-blooded animals).",
+      "lore": "Turbinates are thin, scroll-like bones inside the nose, covered in a moist lining rich in blood vessels. Air breathed in is warmed and moistened as it passes over them, and on the way out much of the heat and water is caught again, a saving that matters most for animals that breathe fast to fuel a warm body. Mammals and birds both have them. Ridges for similar structures in the snouts of some Permian therapsids have been read as an early sign of warm-bloodedness, though this is debated.",
       "task": {
         "kind": "kill",
         "count": 3,
@@ -1261,6 +1317,7 @@
       ],
       "unlocksGenes": [],
       "description": "Air flows one way through the lungs (dinosaurs, birds).",
+      "lore": "Birds have a set of thin-walled air sacs, usually nine, that work as bellows for stiff, compact lungs, so that fresh air flows one way through fine tubes called parabronchi both when the bird breathes in and when it breathes out. This makes bird lungs the most efficient of any land vertebrate, letting bar-headed geese fly over the Himalaya. Extensions of the sacs also hollow out bones, and such air-filled bones show that theropods, sauropods and pterosaurs had a similar system, with roots in the Triassic.",
       "task": {
         "kind": "climb",
         "count": 10
@@ -1282,6 +1339,7 @@
       ],
       "unlocksGenes": [],
       "description": "Breathing from a film of air held under water (water beetles).",
+      "lore": "Some aquatic insects breathe from a thin layer of air held against the body by dense, water-repelling hairs. As the insect uses up oxygen, more diffuses into the air film from the surrounding water, so the film works like a gill. In a true plastron, as in riffle beetles and the water bug Aphelocheirus, the film is held so firmly that it never needs renewing. Diving beetles carry a larger bubble under their wing cases that must be refreshed at the surface, and the diving bell spider uses a similar trick.",
       "task": {
         "kind": "escape",
         "count": 3,
@@ -1304,6 +1362,7 @@
       ],
       "unlocksGenes": [],
       "description": "The twin voice box of birds.",
+      "lore": "The syrinx is the voice organ of birds, lying deep in the chest where the windpipe splits into the two bronchi, rather than in the throat like the larynx of mammals. Membranes set vibrating by the passing air are tuned by small muscles on each side, and in many songbirds the two halves work independently, so a single bird can sing two notes at once. The oldest fossil syrinx belongs to Vegavis, a relative of ducks and geese from the end of the Cretaceous in Antarctica; none has been found in non-avian dinosaurs.",
       "task": {
         "kind": "reproduce",
         "count": 7
@@ -1325,6 +1384,7 @@
       ],
       "unlocksGenes": [],
       "description": "A folded chamber above the gills for breathing air (gouramis).",
+      "lore": "The labyrinth organ is a chamber above the gills packed with thin, folded plates of bone covered in tissue rich in blood vessels, through which a fish absorbs oxygen from air gulped at the surface. It is found in the anabantoid fishes of Asia and Africa, such as gouramis, Siamese fighting fish and the climbing perch. It lets them live in warm, stagnant ponds, swamps and rice paddies where the water holds little oxygen, and many species rely on it so much that they drown if kept from the surface.",
       "task": {
         "kind": "famine",
         "count": 2,
@@ -1348,7 +1408,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "A sac with one opening, like a sea anemone's."
+      "description": "A sac with one opening, like a sea anemone's.",
+      "lore": "A blind gut is a digestive cavity with a single opening that serves as both mouth and anus. Food is taken in, partly broken down in the cavity and then absorbed by the cells lining it, and the leftovers are expelled the way they came in. Sea anemones, corals, jellyfish, hydras and most flatworms feed like this. It is thought to be the oldest kind of gut, probably present in the first animals with mouths by the Ediacaran, but it means only one meal can be dealt with at a time."
     },
     {
       "id": "through_gut",
@@ -1363,6 +1424,7 @@
       ],
       "unlocksGenes": [],
       "description": "A mouth at one end and an anus at the other.",
+      "lore": "A through-gut is a tube running from mouth to anus, so food travels in one direction and passes a sequence of specialised regions for storing, grinding, digesting and absorbing. An animal with one can keep eating while earlier meals are still being processed, instead of waiting to empty a sac. It is typical of bilaterian animals, from worms to vertebrates, and the fossil tubes of Cloudina and its relatives from the end of the Ediacaran preserve some of the oldest known guts of this kind; many Cambrian fossils show guts still filled with sediment.",
       "task": {
         "kind": "famine",
         "count": 1
@@ -1386,6 +1448,7 @@
         "filter_feeding"
       ],
       "description": "Mucus nets or gill rakers strain food from water.",
+      "lore": "Filter feeders strain small particles out of the water with sieves of mucus, tentacles or comb-like structures. Sea squirts and lancelets trap food on a sheet of mucus made by a groove called the endostyle, which in vertebrates became the thyroid gland, while fishes such as herring and the basking shark sieve plankton with their gill rakers. Filter feeding is very ancient: some Cambrian animals, such as the radiodont Tamisiocaris, already had fine-meshed feeding limbs for sweeping up plankton.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -1418,6 +1481,7 @@
       ],
       "unlocksGenes": [],
       "description": "A rasping tongue-ribbon (molluscs).",
+      "lore": "The radula is a flexible ribbon covered in rows of tiny, backward-pointing teeth, run over a cartilage support like a conveyor belt to scrape algae, rasp flesh or drill through shells. Worn teeth at the front are constantly replaced from behind. Almost all molluscs have one except the bivalves; the iron-reinforced teeth of limpets are among the strongest biological materials known, and in cone snails a single tooth has become a venomous harpoon. Radula-like mouthparts already appear in Cambrian fossils such as Odontogriphus and Wiwaxia.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -1448,6 +1512,7 @@
       ],
       "unlocksGenes": [],
       "description": "Biting jaws of arthropods.",
+      "lore": "Mandibles are the paired biting jaws of insects, crustaceans, centipedes and millipedes, which together form the group Mandibulata; spiders and scorpions use chelicerae instead. Each mandible is a modified limb whose base became a hard, toothed blade that swings sideways against its partner to cut, crush or grind. They range from the grinding mandibles of crabs to the leaf-cutting blades of ants and the antler-like jaws of male stag beetles. Mandibulate arthropods already appear among small crustacean-like fossils of the Cambrian.",
       "task": {
         "kind": "attack",
         "count": 2
@@ -1471,6 +1536,7 @@
         "carnivory"
       ],
       "description": "Hinged jaws made from gill arches, so prey can be grabbed.",
+      "lore": "Jaws are thought to have evolved from the front pair of the arches that support the gills, which became a hinged upper and lower jaw able to bite and seize. Before them, fishes could only suck or scrape up their food, as jawless lampreys and hagfish still do. The oldest jawed fishes come from the Silurian of China, among them placoderms such as Entelognathus and Qilinyu, whose jaw bones already resemble our own. Jaws opened the way to active predation and to the huge variety of feeding in nearly all later vertebrates.",
       "task": {
         "kind": "attack",
         "count": 4
@@ -1492,6 +1558,7 @@
       ],
       "unlocksGenes": [],
       "description": "A muscular stomach that grinds food.",
+      "lore": "A gizzard is a thick-walled, muscular part of the stomach that grinds food mechanically, often with the help of swallowed grit, doing the work that teeth do in other animals. Birds have a powerful gizzard lined with a tough, horny layer, and crocodilians, earthworms and some fishes such as mullets and gizzard shads have one too, while many insects have a toothed grinding chamber in the foregut. It suits animals that cannot chew, letting them swallow seeds, shells or tough plants whole.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -1530,6 +1597,7 @@
       ],
       "unlocksGenes": [],
       "description": "An acidic stomach digests large prey (jawed vertebrates).",
+      "lore": "Glands in the stomach wall secrete hydrochloric acid and the enzyme pepsin, which together kill bacteria and break down proteins, so that large pieces of prey can be stored and digested. A true acid stomach is found only in jawed vertebrates; lampreys and hagfish have none, and it probably arose together with jaws in the Silurian. Curiously, many fishes such as carp and pufferfishes, as well as the platypus and echidnas, later lost it along with their genes for pepsin. Vultures have some of the most acidic stomachs known.",
       "task": {
         "kind": "eat",
         "count": 4
@@ -1552,6 +1620,7 @@
       ],
       "unlocksGenes": [],
       "description": "Hard teeth for gripping and cutting.",
+      "lore": "Teeth are hard structures made of dentine, often capped with enamel or a similar tissue, anchored to the jaws for gripping, cutting or crushing. In vertebrates they are thought to be related to the tooth-like scales of the skin, though whether teeth first grew from the outside in or from the inside out is still debated. Tooth whorls of Qianodus from the early Silurian of China, about 439 million years old, are among the oldest known teeth of jawed vertebrates, and Devonian placoderms such as Compagopiscis already had true teeth.",
       "task": {
         "kind": "attack",
         "count": 4
@@ -1573,6 +1642,7 @@
       ],
       "unlocksGenes": [],
       "description": "A corkscrew intestine packs in more surface (sharks).",
+      "lore": "The spiral valve is a fold of the intestine wall that winds like a corkscrew or a rolled scroll, forcing food along a long path through a short gut and greatly enlarging the surface that absorbs nutrients. It is found in sharks, rays and chimaeras, and also in older lineages of bony fishes such as sturgeons, gars, bichirs, lungfishes and the coelacanth. Spiral coprolites, fossil droppings shaped by such a valve, are common in Paleozoic rocks, showing how ancient the design is. Most teleost fishes have instead a longer, looped intestine.",
       "task": {
         "kind": "eat",
         "count": 2,
@@ -1595,6 +1665,7 @@
       ],
       "unlocksGenes": [],
       "description": "Lost teeth are replaced all through life (sharks, reptiles).",
+      "lore": "Most toothed vertebrates replace their teeth again and again throughout life, a pattern called polyphyodonty. Sharks have rows of new teeth moving forward like a conveyor belt and may shed thousands in a lifetime, while crocodilians grow each new tooth beneath the old one, ready to take its place. Mammals broke with this ancient pattern and usually have only two sets, milk teeth and adult teeth, though elephants and manatees bring new molars forward from the back of the jaw. Continuous replacement was already present in early sharks and their relatives by the Devonian.",
       "task": {
         "kind": "attack",
         "count": 3,
@@ -1619,6 +1690,7 @@
         "herbivory"
       ],
       "description": "Microbes in an enlarged gut break down plant fibre.",
+      "lore": "Animals cannot digest cellulose on their own, so many plant eaters house microbes in an enlarged caecum or colon beyond the stomach, where plant fibre is fermented into fatty acids that the host then absorbs. Horses, rhinoceroses, elephants, rabbits, koalas and green iguanas all digest this way; rabbits even eat their own soft droppings to give the food a second pass. The broad, barrel-shaped bodies of early plant-eating tetrapods such as Diadectes and Edaphosaurus suggest that this kind of digestion probably began in the late Carboniferous and Permian.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -1648,6 +1720,7 @@
       ],
       "unlocksGenes": [],
       "description": "Incisors, canines and molars for different jobs.",
+      "lore": "Most reptiles and fishes have rows of similar, peg-like teeth, but mammals have a heterodont dentition: chisel-like incisors for nipping, pointed canines for gripping and stabbing, and premolars and molars for slicing and grinding. The pattern began among synapsids in the Permian. The name Dimetrodon means 'two measures of teeth', and therapsids such as the sabre-toothed gorgonopsians had clear incisors, canines and cheek teeth. Teeth of different shapes allowed precise chewing, a key to meeting the high energy needs of mammals.",
       "task": {
         "kind": "eat",
         "count": 5
@@ -1669,6 +1742,7 @@
       ],
       "unlocksGenes": [],
       "description": "Glands that make venom, delivered by fangs, stings or grooved teeth (scorpions, centipedes, snakes).",
+      "lore": "Venom glands produce mixtures of toxins, mostly proteins, that are injected through a sting, fangs or grooved teeth to subdue prey or deter enemies. Scorpions carry their glands in the tail sting, centipedes in a pair of modified front legs called forcipules, and vipers and cobras in modified salivary glands of the upper jaw connected to hollow or grooved fangs. Venom has evolved many times, also in cone snails, the Gila monster, some shrews and the spurs of the male platypus. Scorpions and centipedes already lived in the Silurian, though venom itself rarely leaves a fossil trace.",
       "task": {
         "kind": "subdue",
         "count": 1,
@@ -1692,6 +1766,7 @@
       ],
       "unlocksGenes": [],
       "description": "A bony roof to the mouth: breathe while chewing.",
+      "lore": "The secondary palate is a shelf of bone separating the nasal passage from the mouth, so that air can flow to the throat even while the mouth is full of food. It lets mammals chew their food thoroughly and their young suckle and breathe at the same time. It developed step by step among synapsids, with partial shelves in Permian therocephalians and a nearly complete bony palate in Triassic cynodonts such as Thrinaxodon. Crocodilians evolved one independently, which helps them breathe through their nostrils while their open jaws are under water.",
       "task": {
         "kind": "eat",
         "count": 6
@@ -1713,6 +1788,7 @@
       ],
       "unlocksGenes": [],
       "description": "Swallowed stones grind food (sauropods, birds).",
+      "lore": "Gastroliths are stones swallowed on purpose and kept in a muscular stomach, where they help to grind food or, in some swimmers, may serve as ballast. Chickens, ostriches and many other birds swallow grit, and crocodiles carry stones whose purpose is still debated. Polished stones found with skeletons of plesiosaurs, the small horned dinosaur Psittacosaurus and plant-eating theropods such as Caudipteryx show the habit is old, although sauropods seem to have had too few stones to grind food and probably relied on their huge guts instead.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -1741,6 +1817,7 @@
       ],
       "unlocksGenes": [],
       "description": "A toothless keratin beak (turtles, birds, ceratopsians).",
+      "lore": "A beak is a horny sheath of keratin, called the rhamphotheca, covering the bones of the jaws and often replacing teeth. It keeps growing throughout life and can be shaped into nutcrackers, probes, hooks or sieves. Beaks evolved many times: in Permian dicynodonts, in turtles, in horned and duck-billed dinosaurs, in some pterosaurs and in birds, where toothlessness arose more than once. The Jurassic theropod Limusaurus lost its teeth as it grew up, and Confuciusornis of the Early Cretaceous was one of the first toothless birds.",
       "task": {
         "kind": "reproduce",
         "count": 3,
@@ -1769,6 +1846,7 @@
       ],
       "unlocksGenes": [],
       "description": "Molars that both slice and crush (mammals).",
+      "lore": "Mammal molars carry several pointed cusps arranged so that upper and lower teeth fit together precisely. In the tribosphenic molar, the ancestral pattern of marsupials and placentals, crests on the front of the lower tooth shear like scissors while an upper cusp, the protocone, grinds into a basin behind it like a pestle in a mortar. Tribosphenic-like teeth appear in the Jurassic, for example in Asfaltomylos from Argentina, though whether they arose more than once is debated. Human molars are a modified version of the same plan.",
       "task": {
         "kind": "eat",
         "count": 6
@@ -1790,6 +1868,7 @@
       ],
       "unlocksGenes": [],
       "description": "Hundreds of stacked teeth grind tough plants (hadrosaurs).",
+      "lore": "A dental battery is a block of many small teeth packed tightly into columns, with replacement teeth stacked beneath each working tooth, so that the grinding surface never wears away. Duck-billed dinosaurs such as Edmontosaurus could have more than a thousand teeth in their jaws at once, worn into a single rough, file-like surface, and studies of their tooth tissues show they were more complex than those of horses or cows. Horned dinosaurs such as Triceratops had slicing batteries, and the sauropod Nigersaurus replaced each tooth about every two weeks. They were among the finest plant processors of the Cretaceous.",
       "task": {
         "kind": "reproduce",
         "count": 4,
@@ -1817,6 +1896,7 @@
       ],
       "unlocksGenes": [],
       "description": "A many-chambered stomach for chewing the cud (ruminants).",
+      "lore": "Ruminants such as cattle, sheep, deer, giraffes and antelopes have a stomach of four chambers. In the first two, the rumen and reticulum, vast numbers of bacteria, protists and fungi ferment plant fibre, and partly digested food is brought back up as cud to be chewed again; it then passes through the omasum to the abomasum, the true acid stomach, where many of the microbes are themselves digested. Ruminants arose in the Eocene, in the Paleogene, as small hornless animals such as Archaeomeryx, and a fermenting foregut evolved separately in camels, kangaroos and the hoatzin.",
       "task": {
         "kind": "famine",
         "count": 2,
@@ -1841,7 +1921,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "Waste simply leaks out through the thin body wall."
+      "description": "Waste simply leaks out through the thin body wall.",
+      "lore": "In the simplest animals, wastes such as ammonia and carbon dioxide pass straight out of the cells into the surrounding water, with no special organs at all. This works only when every cell lies close to the surface, as in sponges, placozoans, jellyfish and sea anemones, whose bodies are thin or threaded with water channels. The flat bodies of Ediacaran organisms such as Dickinsonia probably relied on diffusion too. Larger, thicker animals needed circulating fluids and kidneys, because over longer distances diffusion becomes far too slow."
     },
     {
       "id": "osmoconformity",
@@ -1856,6 +1937,7 @@
       ],
       "unlocksGenes": [],
       "description": "Body fluids as salty as the sea, so there is no water balance to fight for (most marine invertebrates).",
+      "lore": "Osmoconformers keep their body fluids at about the same overall salt concentration as the seawater around them, so water neither floods in nor drains out and little energy is spent on water balance. Most marine invertebrates live this way, from jellyfish and sea stars to octopuses and spider crabs, and so do hagfish, the only vertebrates whose blood is as salty as the sea. The cost is that they cannot cope with fresh or brackish water: echinoderms, strict osmoconformers, have never colonised rivers or lakes.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -1878,6 +1960,7 @@
       ],
       "unlocksGenes": [],
       "description": "Paired tubules in each segment filter the body fluid (worms).",
+      "lore": "Nephridia are paired excretory tubules repeated in each body segment of annelid worms. In an earthworm, each one begins as a ciliated funnel opening into the body cavity of the segment in front, draws in fluid, recovers useful salts along a coiled tube and releases dilute urine through a small pore in the side of the body. Similar organs serve as the kidneys of molluscs and many other invertebrates. They let animals with a fluid-filled body cavity control its make-up and remove nitrogen waste segment by segment.",
       "task": {
         "kind": "cure",
         "count": 1
@@ -1899,6 +1982,7 @@
       ],
       "unlocksGenes": [],
       "description": "Beating cilia draw fluid into fine tubules (flatworms).",
+      "lore": "Flame cells are the working ends of the simplest kidneys, called protonephridia. Each is a closed cup holding a tuft of beating cilia, whose flicker under the microscope reminded early naturalists of a candle flame; the beating draws body fluid through fine slits into a network of tubules that leads to pores on the body surface. They are found in flatworms such as planarians, in rotifers and in the larvae of many marine worms. In freshwater planarians their main job is pumping out the water that constantly seeps into the body.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -1921,6 +2005,7 @@
       ],
       "unlocksGenes": [],
       "description": "Toxic ammonia is flushed away with plenty of water: cheap in the sea.",
+      "lore": "Breaking down proteins releases nitrogen, most simply in the form of ammonia, which is very toxic but dissolves easily and costs almost no energy to make. Animals living in water, from sea anemones and crabs to most bony fishes and tadpoles, simply let it diffuse away through their gills or skin, where it is diluted at once. This is probably the oldest way of getting rid of nitrogen, but it needs plenty of water, so animals that moved onto land had to turn ammonia into the less toxic urea or uric acid instead.",
       "task": {
         "kind": "cure",
         "count": 1,
@@ -1943,6 +2028,7 @@
       ],
       "unlocksGenes": [],
       "description": "Kidney-like glands at the base of the antennae (crustaceans).",
+      "lore": "The antennal glands, known as green glands in crayfish and lobsters, are a pair of kidney-like organs in the head that open at the base of the second antennae. Each consists of an end sac, where blood fluid is filtered, and a coiled channel that reclaims salts before the urine leaves the body. Many other crustaceans use a similar pair of maxillary glands further back instead. In freshwater crayfish the glands produce dilute urine to bail out excess water, while most of the nitrogen waste leaves as ammonia through the gills.",
       "task": {
         "kind": "heal",
         "count": 1,
@@ -1965,6 +2051,7 @@
       ],
       "unlocksGenes": [],
       "description": "The first vertebrate kidney: a few tubules just behind the head.",
+      "lore": "The pronephros, or head kidney, is the first kidney to form in every vertebrate embryo: a few tubules just behind the head that drain into a duct running back along the body. It serves as the working kidney in the larvae of fishes and in amphibian tadpoles, but in most adults it is replaced by kidneys lying further back, and in mammals it barely functions before it disappears. In many bony fishes the adult head kidney survives as an organ that makes blood and immune cells. Its presence in all vertebrates suggests that the earliest ones already had it.",
       "task": {
         "kind": "found",
         "count": 1,
@@ -1987,6 +2074,7 @@
       ],
       "unlocksGenes": [],
       "description": "Kidneys filter waste out of the blood.",
+      "lore": "In a filtering kidney, blood pressure forces fluid out of knots of tiny capillaries, the glomeruli, into cup-shaped capsules; the filtrate then flows along tubules that reclaim sugar, salts and water and leave waste behind. This clears the blood of many substances at once and gives fine control over the body's water. Freshwater fishes use it to pour out large amounts of dilute urine, while some marine fishes such as anglerfish and toadfish have lost their glomeruli altogether. Glomeruli are present even in hagfish, so the design is older than the first jawed fishes of the Silurian.",
       "task": {
         "kind": "found",
         "count": 1,
@@ -2009,6 +2097,7 @@
       ],
       "unlocksGenes": [],
       "description": "Tubules pull waste out of the body fluid into the gut (insects, spiders).",
+      "lore": "Malpighian tubules are slender, blind-ended tubes that float in the body fluid of insects and open into the gut where the midgut meets the hindgut. Their walls pump potassium and other salts into the tube, water and wastes such as uric acid follow, and the mixture passes into the hindgut, where most of the water and salt is taken back. Insects, millipedes and centipedes have them, and spiders and scorpions evolved similar tubes independently. Named after Marcello Malpighi, who described them in the 17th century, they helped arthropods colonise dry land from the Silurian onwards.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2031,6 +2120,7 @@
       ],
       "unlocksGenes": [],
       "description": "Cells in the gills pump salt in or out, for life in fresh or salt water.",
+      "lore": "Ionocytes, once called chloride cells, are cells in the gills of fishes crowded with mitochondria and with ion pumps such as sodium-potassium ATPase. In the sea, where a fish constantly loses water and gains salt, it drinks seawater and these cells push the excess salt back out; in fresh water they work the other way, taking up scarce salts from the dilute water. Salmon and eels, which migrate between rivers and the sea, remodel these cells under the control of hormones such as cortisol and prolactin. Crabs and other crustaceans have similar salt-moving cells in their gills.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2056,6 +2146,7 @@
       ],
       "unlocksGenes": [],
       "description": "A liver that breaks down poisons and worn-out blood for disposal.",
+      "lore": "The vertebrate liver is a large gland that processes almost everything absorbed from the gut. Its enzymes, such as the cytochrome P450 family, make poisons, drugs and plant chemicals easier to excrete, and it turns the pigment of worn-out red blood cells into bilirubin, which leaves the body in bile and colours the droppings. In land vertebrates it also converts ammonia into urea. Koalas depend on it to cope with toxic eucalyptus leaves. All living vertebrates, even lampreys and hagfish, have a liver, so it is at least as old as the first jawless fishes.",
       "task": {
         "kind": "cure",
         "count": 1,
@@ -2083,6 +2174,7 @@
       ],
       "unlocksGenes": [],
       "description": "Stores urine and lets water be taken back (tetrapods).",
+      "lore": "A urinary bladder is a stretchy sac that stores urine before release, and in many tetrapods it doubles as a water reserve, since water can be drawn back from it into the body. Desert tortoises and some burrowing frogs survive long droughts this way, the frogs carrying a large share of their body weight as dilute urine. Mammals, turtles, many lizards and amphibians have a bladder, but snakes, crocodilians and almost all birds lack one. In tetrapods the bladder grows out of the cloaca, while the bladders of fishes are built differently.",
       "task": {
         "kind": "found",
         "count": 1,
@@ -2105,6 +2197,7 @@
       ],
       "unlocksGenes": [],
       "description": "Ammonia is turned into urea, which is less toxic and needs less water (amphibians, sharks).",
+      "lore": "Urea is made in the liver by a chain of reactions, the urea cycle, which joins ammonia with carbon dioxide; it was the first metabolic cycle ever discovered, by Hans Krebs and Kurt Henseleit in 1932. Urea is far less toxic than ammonia and can be held in the body or concentrated in urine, so less water is lost. Mammals, adult frogs and many turtles shed nitrogen this way; tadpoles switch from ammonia to urea as they become frogs, and lungfish do the same when they lie dormant in dried mud. Sharks, rays and the coelacanth even keep urea in their blood on purpose, to match the saltiness of seawater.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2127,6 +2220,7 @@
       ],
       "unlocksGenes": [],
       "description": "A gland that pumps out excess salt (sharks).",
+      "lore": "The rectal gland is a small, finger-shaped gland that opens into the end of the intestine of sharks and rays. These fishes match the saltiness of seawater mainly with urea rather than salt, so they still take in too much sodium chloride with their food and through their gills; the gland pumps it out as a fluid roughly as salty as the sea. Its role was discovered in the spiny dogfish in 1960. Bull sharks, which swim far up rivers, reduce its activity in fresh water, where they need to keep salt rather than lose it.",
       "task": {
         "kind": "eat",
         "count": 2,
@@ -2149,6 +2243,7 @@
       ],
       "unlocksGenes": [],
       "description": "Almost every drop of water is recovered from the waste (desert beetles).",
+      "lore": "In many insects the rectum is the last checkpoint for water: thick rectal pads pump salts back into the body, water follows, and the droppings leave almost dry. Mealworm beetles and other darkling beetles go further with a cryptonephridial system, in which the ends of the Malpighian tubules are wrapped tightly against the rectum inside a sheath, drawing out water so strongly that mealworm larvae can even absorb water vapour from moist air. Such systems help darkling beetles thrive in deserts such as the Namib, where liquid water is extremely scarce.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -2172,6 +2267,7 @@
       ],
       "unlocksGenes": [],
       "description": "Water-saving solid waste (reptiles, birds, insects).",
+      "lore": "Uric acid is a nitrogen waste that barely dissolves in water, so it can be excreted as a white paste or dry pellets with very little loss of water. Birds, lizards, snakes, insects and land snails all rely on it; the white part of a bird dropping is mostly uric acid, and great deposits of seabird guano were once mined as fertiliser. It is especially useful inside a shelled egg, where waste cannot be flushed away and is stored safely as crystals. It probably became important among early reptiles in the Carboniferous and Permian, as their lives moved onto ever drier land.",
       "task": {
         "kind": "reproduce",
         "count": 3,
@@ -2194,6 +2290,7 @@
       ],
       "unlocksGenes": [],
       "description": "A compact kidney with many more filtering units (amniotes).",
+      "lore": "The metanephros is the permanent kidney of reptiles, birds and mammals, the third and last kidney to form in the embryo, behind the earlier head kidney and middle kidney. It grows from a bud of the old kidney duct, which becomes the ureter, and packs vast numbers of filtering units, the nephrons, into a compact organ; a human kidney holds around a million of them. Because it has its own ureter, the old duct is left free to carry sperm in males. It arose with the first amniotes in the Carboniferous, as they became independent of water.",
       "task": {
         "kind": "found",
         "count": 1,
@@ -2216,6 +2313,7 @@
       ],
       "unlocksGenes": [],
       "description": "Glands that get rid of excess salt (marine reptiles, seabirds).",
+      "lore": "Salt glands secrete a very concentrated salt solution, far saltier than any urine these animals can make, which lets them drink seawater or eat salty prey. Seabirds such as albatrosses and petrels have them above the eyes, and the brine drips from their nostrils; sea turtles shed salty tears, marine iguanas sneeze out salt, sea snakes have them under the tongue and saltwater crocodiles on the tongue. They evolved independently many times. In the Jurassic, the marine crocodile relatives called metriorhynchids already had large salt glands in the snout, known from fossil skulls.",
       "task": {
         "kind": "eat",
         "count": 3,
@@ -2243,6 +2341,7 @@
       ],
       "unlocksGenes": [],
       "description": "Concentrated urine saves water (mammals, birds).",
+      "lore": "The loop of Henle is a hairpin bend in the kidney tubules of mammals and of some nephrons in birds, named after the German anatomist Friedrich Henle. Salt is pumped out of its rising limb into the surrounding tissue, making it so salty that water is drawn out of the nearby collecting ducts, a countercurrent system that makes urine several times more concentrated than blood. The longer the loops, the stronger the effect: Australian hopping mice produce the most concentrated urine known. Mammals and birds evolved it independently, though when cannot be read from fossils.",
       "task": {
         "kind": "famine",
         "count": 2,
@@ -2267,6 +2366,7 @@
         "heat_tolerance"
       ],
       "description": "Kidneys so efficient the animal never needs to drink (kangaroo rats).",
+      "lore": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene.",
       "task": {
         "kind": "found",
         "count": 1,
@@ -2292,7 +2392,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "Cells release chemical messages carried in body fluids."
+      "description": "Cells release chemical messages carried in body fluids.",
+      "lore": "Hormones are chemical messengers released by cells into the body fluids, which carry them to distant cells bearing matching receptors. Compared with nerves they act slowly but reach the whole body, coordinating growth, feeding, moulting and reproduction. Peptide signals related to those of nervous systems occur even in Trichoplax, a tiny placozoan with no nerves or organs, and hormone families such as those of oxytocin and vasopressin are shared by worms, insects and vertebrates alike. Chemical signalling of this kind probably goes back to the first animals of the Ediacaran."
     },
     {
       "id": "neurosecretory_cells",
@@ -2307,6 +2408,7 @@
       ],
       "unlocksGenes": [],
       "description": "Nerve cells that release hormones.",
+      "lore": "Neurosecretory cells are nerve cells that, instead of signalling only to their neighbours across a synapse, release hormones into the blood or body fluid. Ernst and Berta Scharrer first described them in fish brains in the 1920s and 1930s, at first against much doubt. In vertebrates such cells in the hypothalamus make oxytocin and vasopressin and command the pituitary; in insects, brain cells release hormones from the corpora cardiaca that steer moulting and metabolism. Similar cells in the marine bristle worm Platynereis suggest that this system predates the split between the ancestors of annelids and vertebrates.",
       "task": {
         "kind": "reproduce",
         "count": 2
@@ -2328,6 +2430,7 @@
       ],
       "unlocksGenes": [],
       "description": "Hormones that control growth and the use of sugar.",
+      "lore": "Insulin and its relatives, the insulin-like peptides and growth factors, tell cells when food is plentiful, so that they take up sugar, store energy and grow. In vertebrates insulin is made in the islets of the pancreas, while in insects such as fruit flies it comes from cells in the brain. The system is ancient and shared across animals: in the nematode worm Caenorhabditis elegans, mutations in its insulin receptor can roughly double lifespan. Some cone snails even release insulin into the water to make fish sluggish before engulfing them.",
       "task": {
         "kind": "famine",
         "count": 1
@@ -2349,6 +2452,7 @@
       ],
       "unlocksGenes": [],
       "description": "Ecdysone decides when an arthropod moults.",
+      "lore": "Ecdysone is a steroid hormone that sets off moulting in insects, crustaceans and other arthropods. When a brain hormone signals that the time is right, the prothoracic glands of insects, or the Y-organs of crustaceans, release ecdysone, which is converted into its active form and switches on the genes that loosen the old cuticle and build a new one. In insects a second hormone, juvenile hormone, decides whether the moult produces a larger larva, a pupa or an adult. Some plants, such as certain ferns, make ecdysone-like compounds that may disrupt the growth of insects that eat them.",
       "task": {
         "kind": "heal",
         "count": 2
@@ -2370,6 +2474,7 @@
       ],
       "unlocksGenes": [],
       "description": "The master gland under the brain.",
+      "lore": "The pituitary is a pea-sized gland hanging beneath the brain and linked to the hypothalamus above it. Its front part grows from the roof of the embryo's mouth and releases hormones that control growth, the thyroid, the stress response, milk production and the sex glands; its back part is an outgrowth of the brain that releases oxytocin and vasopressin. All living vertebrates, including lampreys and hagfish, have one, so their common ancestor must already have had it, before the jawless fishes of the Cambrian and Ordovician. A pit in the mouth of the lancelet, Hatschek's pit, may be a distant relative.",
       "task": {
         "kind": "reproduce",
         "count": 2
@@ -2391,6 +2496,7 @@
       ],
       "unlocksGenes": [],
       "description": "Melatonin keeps track of day length and season.",
+      "lore": "The pineal gland is a small outgrowth of the roof of the brain that releases the hormone melatonin during darkness. Because winter nights are longer, the length of the nightly melatonin signal tells the body the time of year, and animals such as sheep and hamsters use it to time breeding and seasonal changes of coat. In lampreys, many fishes, frogs and lizards the pineal or the related parietal organ still senses light directly, and in the tuatara it forms a third eye beneath the skin. Many early vertebrates, from armoured jawless fishes to Permian therapsids, had an opening in the skull roof for such an eye.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2415,6 +2521,7 @@
         "cold_tolerance"
       ],
       "description": "Proteins that stop ice crystals forming in the blood.",
+      "lore": "Antifreeze proteins bind to the surface of tiny ice crystals and stop them growing, lowering the freezing point of body fluids by a degree or two without changing their melting point. The best-known examples are the Antarctic notothenioid fishes, whose antifreeze glycoproteins evolved from a digestive enzyme gene as the Southern Ocean cooled in the Paleogene and Neogene. Arctic cod evolved almost identical proteins independently, and winter flounder, many insects and even plants have their own versions.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2440,6 +2547,7 @@
       ],
       "unlocksGenes": [],
       "description": "Iodine hormones set the metabolic rate.",
+      "lore": "The thyroid is a gland in the throat that takes up iodine and builds it into the hormones thyroxine and triiodothyronine, which act on almost every cell to set the pace of metabolism, growth and development. It evolved from the endostyle, a mucus-making groove in the throat of filter-feeding chordates that already bound iodine: lancelets still have one, and larval lampreys turn theirs into a true thyroid as they metamorphose. Every living vertebrate, from sharks to humans, has a thyroid.",
       "task": {
         "kind": "groups",
         "count": 5
@@ -2461,6 +2569,7 @@
       ],
       "unlocksGenes": [],
       "description": "Adrenaline and cortisol: the fight-or-flight response.",
+      "lore": "When danger strikes, nerves and glands flood the body with adrenaline, which speeds the heart, widens the airways and releases sugar into the blood within seconds. Slower-acting glucocorticoids such as cortisol, or corticosterone in birds and many reptiles, follow over minutes to keep energy flowing and damp down inflammation. In fish these hormones come from scattered tissue near the kidney; in mammals they meet in the adrenal glands. The system is shared by all vertebrates, though chronic stress that keeps it switched on harms growth and health.",
       "task": {
         "kind": "close_call",
         "count": 2
@@ -2482,6 +2591,7 @@
       ],
       "unlocksGenes": [],
       "description": "Testosterone and oestrogen shape adult bodies.",
+      "lore": "Sex hormones are steroids made from cholesterol in the testes and ovaries, released when the pituitary signals that it is time to breed. They build the features that set adult males and females apart: the antlers of deer, the mane of a lion, the bright breeding colours of sticklebacks and many birds, and the swelling of the oviducts before egg-laying. Androgens, oestrogens and progestins work in much the same way in all jawed vertebrates, and lampreys use related steroids, so the system is very old.",
       "task": {
         "kind": "reproduce",
         "count": 3
@@ -2503,6 +2613,7 @@
       ],
       "unlocksGenes": [],
       "description": "Keeps insects as larvae until it is time to change.",
+      "lore": "Juvenile hormone is a small fatty molecule made by a pair of glands behind the insect brain, the corpora allata. Each moult is triggered by the moulting hormone ecdysone, but while juvenile hormone is high the insect simply moults into a bigger larva; only when its level falls does the next moult produce a pupa or an adult. Vincent Wigglesworth uncovered this in the 1930s using the bug Rhodnius. In adults the same hormone controls egg production, and in honeybees it helps decide which workers stay in the hive and which go out to forage.",
       "task": {
         "kind": "reproduce",
         "count": 4
@@ -2524,6 +2635,7 @@
       ],
       "unlocksGenes": [],
       "description": "A thyroid surge turns tadpoles into frogs.",
+      "lore": "In 1912 Friedrich Gudernatsch fed frog tadpoles on horse thyroid and watched them turn into tiny froglets far too early: the first proof that thyroid hormone drives metamorphosis. As the hormone rises, the tail is broken down and absorbed, legs grow, gills give way to lungs and the long plant-eating gut shortens into that of a predator. The same signal makes the eye of a young flatfish migrate across its head. Axolotls make too little of it and stay as aquatic larvae for life unless given thyroid hormone.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2548,6 +2660,7 @@
         "heat_tolerance"
       ],
       "description": "Sleeping through droughts, like lungfish in mud cocoons.",
+      "lore": "Aestivation is the summer counterpart of hibernation: a deep slowdown that carries an animal through heat and drought. African lungfish burrow into drying mud, wrap themselves in a cocoon of hardened mucus and breathe air through a small opening, surviving for months or even years until the rains return. Spadefoot toads, Australian water-holding frogs and many land snails do much the same. Fossil burrows of lungfish such as Gnathorhiza in Permian rocks of North America show that the habit is ancient.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -2571,6 +2684,7 @@
       ],
       "unlocksGenes": [],
       "description": "Faster cells for sustained activity (therapsids).",
+      "lore": "A faster metabolism means cells packed with more mitochondria and membranes that leak ions, so that the body burns fuel steadily even at rest; thyroid hormone is one of its main regulators. It pays for sustained activity: long walks, fast growth and the ability to keep going where a reptile would have to stop and recover. Bone tissue that grew fast and oxygen isotopes in fossil bones suggest that Permian therapsids, including dicynodonts and early cynodonts, had already raised their metabolic rates above those of other reptiles, though how far is still debated.",
       "task": {
         "kind": "escape",
         "count": 3,
@@ -2593,6 +2707,7 @@
       ],
       "unlocksGenes": [],
       "description": "The hormone behind brooding and milk.",
+      "lore": "Prolactin is a pituitary hormone with a surprisingly long and varied career. In fish its oldest job is to help the body hold on to salt in fresh water, and in discus fish it makes the parents' skin produce a nourishing mucus that the young feed on. In birds it triggers brooding, the bare brood patch and, in pigeons and doves, the crop milk fed to squabs. In mammals it drives milk production and is linked to parental care in both mothers and, in some species, fathers.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -2620,6 +2735,7 @@
         "endothermy"
       ],
       "description": "Warm-blooded: body heat comes from metabolism.",
+      "lore": "Endotherms keep their bodies warm with heat made inside, mainly by mitochondria in the liver, heart, brain and muscles, and hold their temperature steady with insulation such as fur or feathers. It costs a great deal, roughly five to ten times the food a lizard of the same size needs, but allows activity by night, in cold climates and over long distances. Mammals and birds evolved it independently, probably both starting in the Triassic among cynodonts and early archosaurs. Tuna, lamnid sharks and the opah warm parts of their bodies too.",
       "task": {
         "kind": "reproduce",
         "count": 3,
@@ -2645,6 +2761,7 @@
       ],
       "unlocksGenes": [],
       "description": "A daily drop in body temperature to save energy.",
+      "lore": "Torpor is a controlled shutdown that lasts hours rather than weeks: body temperature, heart rate and breathing fall sharply, cutting energy use by well over half. Hummingbirds, which burn energy faster than almost any other animal, often go torpid on cold nights to avoid starving before dawn. Mouse lemurs, many small bats, dunnarts, mice and swifts use it too. Its wide spread among small mammals and birds suggests the ability is very old, perhaps nearly as old as endothermy itself.",
       "task": {
         "kind": "famine",
         "count": 3
@@ -2666,6 +2783,7 @@
       ],
       "unlocksGenes": [],
       "description": "Fat that burns to make heat.",
+      "lore": "Brown fat owes its colour to dense mitochondria that carry a special protein, UCP1, which lets protons leak back across the inner membrane so that food energy is released as heat instead of being stored. This non-shivering heat warms newborn mammals, including human babies, and rewarms hibernators such as ground squirrels and bats when they wake. Heat-making UCP1 appears to be a feature of placental mammals, probably arising near their Cretaceous origin; pigs lost it and keep warm by other means.",
       "task": {
         "kind": "heal",
         "count": 3,
@@ -2688,6 +2806,7 @@
       ],
       "unlocksGenes": [],
       "description": "The hormone of pair bonds and mother–young attachment.",
+      "lore": "Oxytocin is a tiny hormone of nine amino acids, made in the hypothalamus and released from the pituitary. It contracts the womb during birth and squeezes milk out during suckling, and in the brain it helps a ewe recognise and accept her own lamb and helps female prairie voles bond with a single partner. Related peptides such as isotocin in fish and mesotocin in birds, reptiles and amphibians shape social and reproductive behaviour too, so the family is far older than mammals.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -2715,6 +2834,7 @@
         "hibernation"
       ],
       "description": "Weeks-long deep torpor through the winter.",
+      "lore": "In hibernation an animal strings together long bouts of deep torpor, lasting days to weeks, through the winter. Body temperature may fall to a few degrees above freezing, and in the Arctic ground squirrel even slightly below it, while the heart beats only a few times a minute; brief arousals every week or two break the bouts. Dormice, hedgehogs, marmots and many bats hibernate, and the common poorwill is the only bird known to do so. Growth marks in the tusks of Triassic Lystrosaurus from Antarctica suggest something similar may be very old.",
       "task": {
         "kind": "famine",
         "count": 2,
@@ -2736,7 +2856,8 @@
       "unlocksGenes": [
         "reproduction_rate"
       ],
-      "description": "Releasing eggs and sperm into the sea."
+      "description": "Releasing eggs and sperm into the sea.",
+      "lore": "Broadcast spawners release eggs and sperm into open water and leave fertilisation to chance and currents. To beat the odds they spawn in vast numbers and in synchrony: on the Great Barrier Reef many coral species release their bundles on the same few nights after a spring full moon, turning the sea into a pink snowstorm. Sea urchins, sponges, many clams and fish such as cod breed this way too. It is probably the oldest way animals reproduced, likely used by many Ediacaran organisms."
     },
     {
       "id": "budding",
@@ -2753,6 +2874,7 @@
         "asexual_reproduction"
       ],
       "description": "Growing copies of yourself.",
+      "lore": "In budding a new individual grows out of the parent's body as a small outgrowth and either breaks free, as in Hydra, or stays attached to build a colony, as in corals, bryozoans and many sponges. Because each bud is a genetic copy, a well-suited animal can multiply quickly without finding a mate. Some of the oldest animals did something similar: the Ediacaran frond Fractofusus seems to have spread across the seafloor by runner-like stolons as well as by drifting offspring. Many budding animals still reproduce sexually too.",
       "task": {
         "kind": "reproduce",
         "count": 2
@@ -2774,6 +2896,7 @@
       ],
       "unlocksGenes": [],
       "description": "Drifting young that spread far.",
+      "lore": "Many marine animals hatch as tiny larvae that look nothing like their parents and drift among the plankton for days to months, carried by currents for tens or even hundreds of kilometres before settling. Examples include the ciliated trochophore of worms and molluscs, the nauplius of barnacles and other crustaceans, and the long-armed pluteus of sea urchins. Most die on the way, but the survivors colonise new places and avoid competing with adults. This strategy is found across so many groups that it is thought to be very ancient.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2798,6 +2921,7 @@
         "clutch_size"
       ],
       "description": "Bigger eggs with stored food.",
+      "lore": "Every egg-layer faces a trade-off: many tiny eggs, or a few large ones packed with yolk, a store of fat and protein that feeds the embryo until it can feed itself. Yolky eggs let young hatch larger and better developed, often skipping the vulnerable floating larval stage altogether. In vertebrates the yolk protein vitellogenin is made in the liver and carried to the ovary in the blood, and in insects a similar protein comes from the fat body. The ostrich egg's yolk is often called the largest single cell alive.",
       "task": {
         "kind": "reproduce",
         "count": 2
@@ -2821,6 +2945,7 @@
         "regeneration"
       ],
       "description": "Regrowing lost body parts.",
+      "lore": "Some animals can regrow lost parts by reactivating growth programmes from the embryo, often from a mass of reprogrammed cells called a blastema. Planarian flatworms can rebuild a whole body from a tiny fragment, starfish regrow arms, and axolotls rebuild limbs, tail, spinal cord and even parts of the heart and brain. Lizards regrow tails, though with a cartilage rod instead of vertebrae. Fossils of the early Permian amphibian Micromelerpeton show regenerated limbs, so the ability is ancient; mammals have largely lost it.",
       "task": {
         "kind": "close_call",
         "count": 1
@@ -2842,6 +2967,7 @@
       ],
       "unlocksGenes": [],
       "description": "Sperm is delivered inside the female.",
+      "lore": "Internal fertilisation means sperm meets egg inside the female's body, so far fewer gametes are wasted and the egg can be wrapped in membranes, a shell or kept inside the mother before it is laid. It evolved many times, in insects, spiders, snails, sharks, reptiles and mammals among others. The oldest direct evidence in vertebrates comes from Devonian placoderms: the Gogo fish Materpiscis was preserved with an embryo inside, and Microbrachius had paired mating organs, though the habit may be older still.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2864,6 +2990,7 @@
       ],
       "unlocksGenes": [],
       "description": "Sperm packets left for the female to pick up.",
+      "lore": "A spermatophore is a capsule or packet of sperm that the male hands over or deposits instead of mating directly. Male scorpions glue one to the ground and lead the female over it in a courtship dance; most newts and salamanders drop a jelly-based packet for the female to take up into her cloaca; springtails leave stalked droplets on the soil; and squid and octopuses pass theirs with a modified arm. Because it needs no water and no penis, it was probably one of the first ways land arthropods managed to breed.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2886,6 +3013,7 @@
       ],
       "unlocksGenes": [],
       "description": "Females reproduce without males.",
+      "lore": "In parthenogenesis an egg develops into a new individual without being fertilised, so a lone female can found a whole population. Aphids alternate all-female summer generations with sexual ones in autumn, and bdelloid rotifers seem to have done without males for tens of millions of years. Some whiptail lizards are all-female species born of hybrids, and Komodo dragons, pythons and captive sharks have surprised keepers with virgin births. In honeybees and ants unfertilised eggs become males.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -2908,6 +3036,7 @@
       ],
       "unlocksGenes": [],
       "description": "Fin organs for mating (sharks, placoderms).",
+      "lore": "Claspers are rod-like extensions of the pelvic fins in male sharks, rays and chimaeras, stiffened by cartilage and grooved to channel sperm. During mating the male rotates one forward and inserts it into the female's cloaca, often gripping her with his teeth to hold on; male chimaeras even carry an extra clasper on the forehead. Placoderms had claspers too, as separate bony structures behind the pelvic fins: in the Devonian Microbrachius they are among the earliest evidence of copulation in vertebrates.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2930,6 +3059,7 @@
       ],
       "unlocksGenes": [],
       "description": "Tough capsules that protect the embryo (mermaid's purses).",
+      "lore": "Many skates, catsharks, horn sharks and chimaeras lay each egg in a tough capsule made of protein fibres, secreted by a gland in the oviduct. Curly tendrils or sticky threads anchor it to seaweed or rocks while the embryo grows inside on its yolk for months, in some species more than a year, with water pumped through small slits by the embryo's tail. Empty cases washed up on beaches are the familiar mermaid's purses. Spiral fossil egg capsules called Palaeoxyris, known from the Carboniferous onward, are thought to be from ancient sharks.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2952,6 +3082,7 @@
       ],
       "unlocksGenes": [],
       "description": "Tadpoles: amphibian young grow up in the water.",
+      "lore": "Most amphibians lay their eggs in water, and the young live there as larvae before taking to land. Frog tadpoles are mostly filter-feeders or grazers with internal gills and a long coiled gut, while salamander larvae are small predators with feathery external gills. Fossil branchiosaurs and the larvae of other temnospondyls from Carboniferous and Permian lakes show the same external gills, so this two-stage life is very old. Many insects, such as dragonflies, mayflies and mosquitoes, also spend their youth in water.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2974,6 +3105,7 @@
       ],
       "unlocksGenes": [],
       "description": "Young develop inside the mother (placoderms, ichthyosaurs).",
+      "lore": "In live-bearing animals the embryo develops inside the mother and is born as an active young, safe from egg predators and from cold. The Devonian placoderm Materpiscis was fossilised with an embryo still attached by what looks like an umbilical cord, and ichthyosaurs are known from many skeletons with unborn young; the Triassic Chaohusaurus even shows one emerging. Today many sharks, guppies, vipers, skinks and almost all mammals give birth to live young, and in squamates it has evolved over a hundred separate times, often in cold climates.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -2998,6 +3130,7 @@
         "clutch_size"
       ],
       "description": "An egg with its own membranes and water supply, so it can be laid on land.",
+      "lore": "The amniotic egg carries its own life-support system: the amnion encloses the embryo in a private pond, the yolk sac feeds it, the allantois stores its waste, and the chorion lines the shell and exchanges gases with the air. Free of the need for water, reptiles, birds and mammals could breed far from lakes and streams. The first known amniotes, such as Hylonomus from fossil tree stumps at Joggins in Nova Scotia, lived in the Carboniferous about 312 million years ago, although the oldest fossil eggs are much younger, probably because early eggshells were soft.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -3021,6 +3154,7 @@
       ],
       "unlocksGenes": [],
       "description": "Larva, pupa and adult (beetles, flies, butterflies).",
+      "lore": "In complete metamorphosis the young hatch as larvae, such as grubs, maggots or caterpillars, that look and live nothing like the adult, then rebuild themselves inside a pupa. There much of the larval body is broken down while groups of cells set aside since the embryo, the imaginal discs, grow into wings, legs and eyes. Because larvae and adults eat different things, they do not compete. Beetles, flies, wasps, ants, bees, butterflies and moths all develop this way and make up most insect species; the oldest known larva of this kind is from the late Carboniferous.",
       "task": {
         "kind": "reproduce",
         "count": 3
@@ -3043,6 +3177,7 @@
       ],
       "unlocksGenes": [],
       "description": "Nest temperature decides the sex of the young (crocodiles, turtles).",
+      "lore": "In many reptiles the sex of the young is not fixed by chromosomes but by the temperature of the nest during a critical part of incubation. In most turtles warm nests produce females and cool ones males, while in crocodilians, and in some lizards such as the leopard gecko, the pattern is more complex. The tuatara uses it too. As the climate warms, some sea turtle beaches now produce almost only females, as at Raine Island on the Great Barrier Reef. How early the system arose is debated, but it may be very old in reptiles.",
       "task": {
         "kind": "reproduce",
         "count": 4
@@ -3064,6 +3199,7 @@
       ],
       "unlocksGenes": [],
       "description": "Calcified shells (dinosaurs, birds).",
+      "lore": "A hard eggshell is a layer of calcium carbonate crystals over the shell membranes, strong enough to bear a sitting parent yet pierced by thousands of tiny pores, around ten thousand in a hen's egg, that let oxygen in and carbon dioxide out. Birds, crocodilians and many dinosaurs lay eggs of calcite, turtles of aragonite. Clutches of the sauropodomorph Massospondylus from the Early Jurassic of South Africa are among the oldest hard-shelled eggs, and the earliest dinosaur eggs may have been soft, so hard shells probably evolved more than once.",
       "task": {
         "kind": "reproduce",
         "count": 3,
@@ -3086,6 +3222,7 @@
       ],
       "unlocksGenes": [],
       "description": "Milk for the young.",
+      "lore": "Mammary glands are modified skin glands that make milk, a rich mix of fats, sugars, proteins and antibodies that lets a mother feed her young from her own body. They may first have evolved to keep thin-shelled eggs moist and protected, a role milk-like secretions may still play in the egg-laying platypus and echidnas, which lack nipples and ooze milk onto patches of skin. Tooth replacement in Triassic and Early Jurassic mammaliaforms such as Morganucodon suggests their young were already suckling, so lactation probably predates true mammals.",
       "task": {
         "kind": "reproduce",
         "count": 5
@@ -3107,6 +3244,7 @@
       ],
       "unlocksGenes": [],
       "description": "The embryo is fed through the womb wall.",
+      "lore": "The placenta is an organ built jointly by mother and embryo, in which their blood supplies come close enough to pass oxygen, food, antibodies and waste without mixing. In placental mammals it supports long pregnancies, and part of it is made with syncytin, a protein borrowed from viruses that infected mammal ancestors long ago. Early eutherians such as Eomaia from the Cretaceous of China, about 125 million years ago, belong near the root of the group. Placenta-like organs also evolved in some sharks and in skinks such as Pseudemoia.",
       "task": {
         "kind": "reproduce",
         "count": 6
@@ -3128,6 +3266,7 @@
       ],
       "unlocksGenes": [],
       "description": "Tiny newborns finish growing in a pouch (marsupials).",
+      "lore": "Marsupials give birth after a very short pregnancy to tiny, embryo-like young: a newborn red kangaroo weighs under a gram. Using its strong forelimbs it crawls through the mother's fur to a teat, latches on and finishes developing there, usually inside a fold of skin, the pouch. In kangaroos the pouch opens forwards, while in burrowing wombats it opens backwards to keep out soil. Some marsupials have only a shallow fold or none at all, and echidnas grow a temporary pouch for their egg. Metatherians, the marsupial lineage, are known from the Cretaceous.",
       "task": {
         "kind": "reproduce",
         "count": 6
@@ -3149,6 +3288,7 @@
       ],
       "unlocksGenes": [],
       "description": "Slow growth gives time for a bigger brain to develop.",
+      "lore": "Some animals delay adulthood for years, growing slowly while they learn from parents and others how to find food, avoid danger and live in a group. Elephants, orcas, great apes, ravens and parrots all have long childhoods, and humans have the longest of all, with a slow-growing body that leaves energy for a large, learning brain. Growth lines in fossil teeth suggest that australopiths and early Homo matured faster than people do today, so the fully human childhood probably appeared late, in the Quaternary.",
       "task": {
         "kind": "reproduce",
         "count": 4,
@@ -3171,7 +3311,8 @@
         "swimming_speed",
         "burrowing"
       ],
-      "description": "A front, a back and two mirrored sides: the body plan of most animals."
+      "description": "A front, a back and two mirrored sides: the body plan of most animals.",
+      "lore": "Bilaterian animals have a head end and a tail end, a back and a belly, and a left side that mirrors the right. Moving head first favoured gathering sense organs and nerves at the front, the start of a brain, and a through-gut from mouth to anus. Branching trails and burrows in late Ediacaran rocks show such animals were already crawling about, and the rice-grain-sized Ikaria from South Australia may be one of their makers; Kimberella was probably bilaterian too. Sea stars are radial as adults, but their larvae are bilateral."
     },
     {
       "id": "muscle_bands",
@@ -3186,6 +3327,7 @@
       ],
       "unlocksGenes": [],
       "description": "Long and circular muscles for crawling, wriggling and burrowing.",
+      "lore": "Many soft-bodied animals move with two sets of muscles working against each other: circular bands that squeeze the body thin and long, and lengthwise bands that pull it short and fat. Pushing on the fluid inside the body, they send waves along it, as when an earthworm creeps by peristalsis or a ribbon worm stretches into a crevice. Trace fossils such as Treptichnus, the probing burrows that mark the base of the Cambrian, and simpler trails from the late Ediacaran show worm-like animals were already moving this way.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -3207,6 +3349,7 @@
       ],
       "unlocksGenes": [],
       "description": "The body is built from repeated segments that can specialise independently.",
+      "lore": "A segmented body is built from a chain of repeated units, each with its own set of muscles, nerves and often limbs or organs. Repetition makes it easy to evolve: in arthropods, groups of segments fused into specialised regions such as the head, thorax and abdomen of insects, and individual limbs became antennae, jaws, legs or gills. Annelid worms, arthropods and vertebrates, with their repeated vertebrae and muscle blocks, are all segmented, though whether this has a single origin is debated. Trilobites from the Cambrian show it clearly.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -3228,6 +3371,7 @@
       ],
       "unlocksGenes": [],
       "description": "A fluid-filled cavity that cushions the organs and works as a hydrostatic skeleton.",
+      "lore": "The coelom is a body cavity lined by tissue and filled with fluid, lying between the gut and the body wall. It lets the gut move independently of the body, gives organs room to grow, and in soft-bodied animals acts as a hydrostatic skeleton: in earthworms each segment has its own fluid-filled compartment, so the worm can stiffen one part while lengthening another and burrow through soil. In humans it survives as the spaces around the lungs, heart and gut, and in starfish part of it became the water-vascular system that works the tube feet.",
       "task": {
         "kind": "defend",
         "count": 2
@@ -3251,6 +3395,7 @@
         "armor_thickness"
       ],
       "description": "A hard outer cuticle that protects the body and anchors the muscles.",
+      "lore": "An exoskeleton is armour worn on the outside: in arthropods it is a cuticle of chitin and protein, hardened in crustaceans and trilobites with calcium carbonate, with muscles attached to its inner surface. It protects against predators and drying out, but it cannot grow, so the animal must moult, splitting the old cuticle and expanding a new soft one before it hardens, a dangerous few hours. Armoured arthropods appear in great numbers in the Cambrian, and trilobites, whose calcite shells fossilise well, left one of the richest records of any animal group.",
       "task": {
         "kind": "defend",
         "count": 2
@@ -3275,6 +3420,7 @@
         "land_speed"
       ],
       "description": "Hinged legs inside the exoskeleton: the arthropod toolkit.",
+      "lore": "Arthropod means jointed foot: each leg is a series of hard tubes linked by flexible membranes, moved by muscles inside the tubes. This simple design proved endlessly adaptable, becoming walking legs, swimming paddles, pincers, mouthparts, antennae and even the spinnerets of spiders. Cambrian lobopodians such as Hallucigenia, with soft stubby legs, and Kerygmachela show steps on the way to it, and trilobites and their relatives already carried rows of jointed limbs, often branched into a walking leg and a gill-bearing branch.",
       "task": {
         "kind": "attack",
         "count": 3
@@ -3298,6 +3444,7 @@
         "lateral_line"
       ],
       "description": "A stiff, flexible rod along the back: the first chordate skeleton.",
+      "lore": "The notochord is a rod of swollen, fluid-filled cells wrapped in a tough fibrous sheath, running along the back beneath the nerve cord. Like a pressurised hose it resists squashing yet bends from side to side, giving muscles something to pull against. Lancelets keep one for life, sea squirt larvae have one in their tails, and Cambrian chordates such as Pikaia from the Burgess Shale and the early fish Haikouichthys from Chengjiang had them. In most vertebrates it is replaced by the backbone, surviving only as the soft centres of the discs between vertebrae.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -3320,6 +3467,7 @@
       ],
       "unlocksGenes": [],
       "description": "Zig-zag muscle blocks that bend the body from side to side: fish-style swimming.",
+      "lore": "Myomeres are blocks of muscle arranged in a row down each side of the body, separated by sheets of connective tissue. Contracting one after another, first on one side and then the other, they send a wave of bending down the body that pushes against the water. In lancelets they are simple V shapes, in fish more complex W shapes that span several vertebrae and give extra pull; the flakes of a cooked fish fillet are myomeres. Pikaia and the early fish of the Cambrian already show them.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -3341,6 +3489,7 @@
       ],
       "unlocksGenes": [],
       "description": "Blocks of cartilage or bone protect the nerve cord and stiffen the back.",
+      "lore": "Vertebrae are a chain of blocks around and beneath the nerve cord, each with an arch on top that shields the spinal cord and often a solid body below that takes over the job of the notochord. The first vertebral elements were probably small cartilage arches like those of living lampreys; sharks have cartilage vertebrae stiffened with minerals, while fully bony spines became common in Devonian and Carboniferous fish and early tetrapods. In land animals the column divided into neck, trunk, hip and tail regions; almost all mammals, giraffes included, have seven neck vertebrae.",
       "task": {
         "kind": "rival",
         "count": 3
@@ -3362,6 +3511,7 @@
       ],
       "unlocksGenes": [],
       "description": "A broad tail turns side-to-side bending into thrust.",
+      "lore": "A tail fin enlarges the surface at the end of the body so that each sideways sweep pushes more water backwards. Ordovician jawless fish such as Arandaspis and Sacabambaspis already had one, though they were clumsy swimmers. Sharks and sturgeons have an uneven, heterocercal tail with the spine running into the upper lobe, which also gives lift; most bony fish have an evenly forked homocercal tail, and fast swimmers such as tuna a stiff crescent. Ichthyosaurs evolved a fish-like tail anew, while whales beat horizontal flukes up and down.",
       "task": {
         "kind": "eat",
         "count": 2,
@@ -3386,6 +3536,7 @@
         "electroreception"
       ],
       "description": "Fins on both sides give steering, braking and lift.",
+      "lore": "Paired fins grow from the sides of the body, a pectoral pair behind the head and usually a pelvic pair further back. Angled like hydroplanes they steer, brake, stop the fish rolling and help it hover. Silurian and Devonian osteostracans such as Cephalaspis had only the front pair, while early jawed fish, including the Silurian placoderm Entelognathus, had both. They became the starting point for every later limb, from the wings of flying fish to the arms and legs of tetrapods.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -3408,6 +3559,7 @@
       ],
       "unlocksGenes": [],
       "description": "Bone that replaces cartilage: the inner skeleton of bony fish and their descendants.",
+      "lore": "Endochondral bone forms by replacing a cartilage model: the skeleton is first laid down in cartilage and then gradually turned into bone, with growth plates near the ends of long bones allowing them to keep lengthening. Earlier vertebrates had only dermal bone in their armour and a thin bony crust around cartilage. True endochondral bone is a hallmark of bony fish such as the Silurian Guiyu from China and their descendants, the tetrapods. Sharks and rays have cartilage skeletons, though fossils suggest their ancestors may have had more bone.",
       "task": {
         "kind": "close_call",
         "count": 2
@@ -3429,6 +3581,7 @@
       ],
       "unlocksGenes": [],
       "description": "Legs that hold the body up out of water: the first land millipedes.",
+      "lore": "On land there is no water to buoy the body, so legs must hold it up as well as move it. Millipede-like arthropods were among the first to manage this: Pneumodesmus from Scotland, around 425 million years old at the end of the Silurian, though its age has been debated, is the oldest known animal with spiracles for breathing air. Early arachnids such as trigonotarbids soon followed. By the Carboniferous the millipede relative Arthropleura grew over two metres long, the largest land invertebrate known.",
       "task": {
         "kind": "cross",
         "count": 4
@@ -3452,6 +3605,7 @@
         "climbing"
       ],
       "description": "Fleshy fins with a bony core, the starting point for legs.",
+      "lore": "Lobe-finned fish carry their fins on fleshy stalks supported by a chain of bones that join the body at a single shoulder or hip bone, the same pattern as our upper arm and thigh. The oldest known, such as Guiyu, date from the late Silurian, and in the Devonian they included Eusthenopteron and Tiktaalik, a 375-million-year-old fish with a neck, a wrist-like joint and fins strong enough to prop itself up. Living lobe-fins are the coelacanths, rediscovered alive in 1938, and the lungfishes; tetrapods are their descendants.",
       "task": {
         "kind": "eat",
         "count": 3,
@@ -3474,6 +3628,7 @@
       ],
       "unlocksGenes": [],
       "description": "Fingers and toes at the end of the limb (Acanthostega had eight).",
+      "lore": "Digits grew from the far end of the lobe-fin skeleton, made by switching on genes, such as Hoxd13, that fish use for the outer part of their fins. The first tetrapods were not five-toed: Acanthostega had eight digits on each hand, Ichthyostega seven toes on its hind foot, and Tulerpeton six, all in the Devonian, and these early limbs probably worked as paddles in shallow water. Trackways from Zachełmie in Poland, about 395 million years old, may record even earlier digited animals, though this is debated. Five digits became the rule only in the Carboniferous.",
       "task": {
         "kind": "cross",
         "count": 7
@@ -3495,6 +3650,7 @@
       ],
       "unlocksGenes": [],
       "description": "Shoulder and hip girdles strong enough to carry the body out of water.",
+      "lore": "Girdles are the frames of bone that attach the limbs to the body: the shoulder girdle in front and the pelvis behind. In fish the shoulder girdle is fixed to the back of the skull and the small pelvis floats in the muscles, which is fine in water but useless for walking. In early tetrapods the shoulder girdle came free of the skull, giving the first neck, already seen in Tiktaalik, while the pelvis grew larger and, in Ichthyostega and Acanthostega, was linked to the backbone by a sacral rib, so that the hind legs could push the body forward.",
       "task": {
         "kind": "cross",
         "count": 3,
@@ -3519,6 +3675,7 @@
         "flight_capability"
       ],
       "description": "Thin outgrowths of the thorax: the first animals to fly.",
+      "lore": "Insect wings are thin double sheets of cuticle growing from the thorax, stiffened by veins that carry blood, nerves and air tubes. Insects were the first animals to fly, about a hundred million years before pterosaurs: the earliest winged fossils come from the Carboniferous, roughly 325 million years ago, and their origin, whether from flaps on the back, leg segments or both, is still debated. In the oxygen-rich late Carboniferous, griffinflies such as Meganeura reached wingspans of about 70 cm. Later, the ability to fold the wings flat let insects hide in crevices and leaf litter.",
       "task": {
         "kind": "escape",
         "count": 3,
@@ -3549,6 +3706,7 @@
       ],
       "unlocksGenes": [],
       "description": "Legs held under the body for efficient running and breathing.",
+      "lore": "Early tetrapods and most modern lizards sprawl, with upper limbs sticking out sideways and the body swinging from side to side as they walk, which squeezes first one lung and then the other and makes it hard to run and breathe at once. In the Triassic two groups independently tucked their legs beneath the body: archosaurs, including dinosaurs and predators such as Postosuchus, and the cynodont ancestors of mammals. With the body carried on pillar-like legs, strides lengthened and breathing could continue at speed. Crocodiles can still switch to a semi-upright high walk.",
       "task": {
         "kind": "kill",
         "count": 3,
@@ -3571,6 +3729,7 @@
       ],
       "unlocksGenes": [],
       "description": "Air-filled bones are light and strong (dinosaurs, pterosaurs, birds).",
+      "lore": "In birds, pterosaurs and saurischian dinosaurs, air sacs connected to the lungs invade the bones, hollowing them out from inside. The thin walls are often braced by internal struts, giving strength for little weight: pterosaur wing bones had walls only about a millimetre thick, and the vertebrae of giant sauropods were honeycombed with air spaces that made their long necks possible. This skeletal pneumaticity appeared in the Late Triassic and may have evolved more than once. Diving birds such as penguins have lost much of it.",
       "task": {
         "kind": "climb",
         "count": 8
@@ -3593,6 +3752,7 @@
       ],
       "unlocksGenes": [],
       "description": "Arms lined with flight feathers, as on Archaeopteryx.",
+      "lore": "In a feathered wing the long flight feathers are anchored to the bones of the hand and forearm, and their vanes are asymmetric, so each feather twists into an efficient aerofoil on the downstroke. Archaeopteryx from the Late Jurassic of Germany, about 150 million years ago, already had them, and Microraptor in the Cretaceous of China carried flight feathers on its legs as well. Wings like these probably first served for display or brooding before they were used to glide and finally to fly.",
       "task": {
         "kind": "climb",
         "count": 11
@@ -3611,7 +3771,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "Wandering cells that engulf bacteria and debris."
+      "description": "Wandering cells that engulf bacteria and debris.",
+      "lore": "Phagocytes are cells that crawl through tissues and wrap themselves around bacteria, dead cells and other particles, sealing them in a bubble that is then flooded with digestive enzymes and reactive oxygen. They were discovered in 1882 by Ilya Metchnikov, who pushed rose thorns into transparent starfish larvae and watched mobile cells swarm around them. Sponges, corals, insects and vertebrates all have them, and the habit of eating particles is inherited from single-celled ancestors, making this the oldest line of animal defence."
     },
     {
       "id": "antimicrobial_peptides",
@@ -3626,6 +3787,7 @@
       ],
       "unlocksGenes": [],
       "description": "Small proteins that punch holes in bacteria.",
+      "lore": "Antimicrobial peptides are short chains of amino acids, often carrying a positive charge that draws them to the negatively charged membranes of bacteria, where they gather and open leaks that kill the cell. Cecropins were first found in the blood of the cecropia moth, magainins in the skin of the African clawed frog, and defensins guard the gut and skin of humans. Even hydras and sponges make them, and because they attack the membrane itself, bacteria find it hard to evolve resistance.",
       "task": {
         "kind": "heal",
         "count": 1
@@ -3647,6 +3809,7 @@
       ],
       "unlocksGenes": [],
       "description": "Receptors that recognise molecules common to many microbes.",
+      "lore": "Pattern recognition receptors sit on and inside cells and bind molecular signatures that bacteria, fungi and viruses cannot easily change, such as the lipopolysaccharide of bacterial walls, flagellin or double-stranded viral RNA. The best known are the Toll receptors, discovered in fruit flies, and the related Toll-like receptors of vertebrates, work honoured by the Nobel Prize in 2011. Sea anemones and corals already have them and sea urchins carry more than 200 such genes, so they probably date back to the earliest animals.",
       "task": {
         "kind": "cure",
         "count": 1
@@ -3668,6 +3831,7 @@
       ],
       "unlocksGenes": [],
       "description": "Parasites too big to swallow are walled off inside a capsule of cells.",
+      "lore": "When an intruder is far larger than any single blood cell, such as the egg of a parasitoid wasp inside a caterpillar or a worm larva in a snail, the host's blood cells flatten themselves around it in many layers until it is sealed off and starved of oxygen. In fruit fly larvae special cells called lamellocytes form the capsule, and in insects it is often blackened by melanin as it closes. Molluscs use the same tactic against the larvae of flukes, and the arms race between wasps and their hosts is one of the best studied in immunology.",
       "task": {
         "kind": "cure",
         "count": 1
@@ -3689,6 +3853,7 @@
       ],
       "unlocksGenes": [],
       "description": "Blood proteins that tag invaders and burst them open.",
+      "lore": "The complement system is a cascade of more than 30 proteins dissolved in the blood. Once triggered by a microbe or by an antibody, each protein activates the next, coating the intruder with fragments that mark it for phagocytes and finally assembling a ring-shaped membrane attack complex that punches a hole through its wall. Its central protein, C3, has relatives in sea anemones, corals and sea urchins, so a simpler form of the system is probably very ancient, later expanded in vertebrates.",
       "task": {
         "kind": "close_call",
         "count": 1
@@ -3710,6 +3875,7 @@
       ],
       "unlocksGenes": [],
       "description": "Invaders are smothered in melanin (insects, crustaceans).",
+      "lore": "In insects, crustaceans and many other invertebrates a wound or an invader triggers an enzyme cascade around phenoloxidase, which turns phenols into toxic quinones and then into black melanin. The pigment hardens over wounds, coats bacteria and smothers parasites that have been encapsulated, which is why the dark spots on an injured crayfish or a beetle's healed scratch look black. Resistant strains of mosquitoes can kill malaria parasites this way, entombing them in melanin in the gut wall.",
       "task": {
         "kind": "defend",
         "count": 3
@@ -3731,6 +3897,7 @@
       ],
       "unlocksGenes": [],
       "description": "Heat, swelling and a rush of defender cells to a wound.",
+      "lore": "Inflammation is the body's emergency response to injury or infection: small blood vessels widen and leak, so the area grows red, warm and swollen, while signalling molecules such as histamine call white blood cells out of the blood and into the tissue. The Roman writer Celsus already listed its four classic signs, redness, heat, swelling and pain. All vertebrates show it, from sharks to mammals, and it is vital for clearing microbes and starting repair, although when it fails to switch off it damages the body itself.",
       "task": {
         "kind": "heal",
         "count": 2
@@ -3752,6 +3919,7 @@
       ],
       "unlocksGenes": [],
       "description": "An adaptive immune system of its own, built from different genes (lampreys, hagfish).",
+      "lore": "Lampreys and hagfish, the living jawless vertebrates, have lymphocytes much like ours, but their receptors are not antibodies. Each cell builds a unique variable lymphocyte receptor by copying modules of leucine-rich repeats into its gene, a process discovered only in 2004. One type is even released into the blood like an antibody. Because jawed vertebrates use unrelated genes for the same task, adaptive immunity probably evolved twice, independently, more than 500 million years ago.",
       "task": {
         "kind": "cure",
         "count": 2
@@ -3773,6 +3941,7 @@
       ],
       "unlocksGenes": [],
       "description": "Lymphocytes reshuffle their genes to recognise almost any invader (jawed vertebrates).",
+      "lore": "In jawed vertebrates each young B or T lymphocyte cuts and rejoins segments of its receptor genes at random, a process called V(D)J recombination, so that millions of cells carry millions of different receptors and some will fit almost any invader. The cutting enzymes, RAG1 and RAG2, appear to descend from a jumping gene that invaded an early ancestor, and related genes have been found in the lancelet. Sharks already have the full system, so it arose in the first jawed fishes, probably by the Silurian.",
       "task": {
         "kind": "cure",
         "count": 2
@@ -3794,6 +3963,7 @@
       ],
       "unlocksGenes": [],
       "description": "Y-shaped proteins that lock on to one particular invader.",
+      "lore": "An antibody is built from two heavy and two light protein chains folded into a Y: the tips of the two arms carry the variable region that grips one particular shape on an invader, while the stem tells phagocytes and complement what to do next. Antibodies neutralise toxins and viruses, clump bacteria together and mark them for destruction. Sharks, the oldest living jawed vertebrates, already make them, including a strange form with heavy chains only, a design camels and llamas evolved again on their own.",
       "task": {
         "kind": "cure",
         "count": 2,
@@ -3816,6 +3986,7 @@
       ],
       "unlocksGenes": [],
       "description": "A gland where T cells learn to tell self from foreign.",
+      "lore": "The thymus is the school of the T cells. Young lymphocytes arrive from the blood-forming tissue, test their new receptors on the gland's own cells, and almost all of them die there: those that cannot recognise the body's MHC molecules, and those that react too strongly against its own proteins. Its role was shown only in 1961 by Jacques Miller. Every jawed vertebrate from sharks onwards has a thymus, lampreys have thymus-like tissue in their gill pouches, and in humans the gland shrinks after puberty.",
       "task": {
         "kind": "cure",
         "count": 2
@@ -3837,6 +4008,7 @@
       ],
       "unlocksGenes": [],
       "description": "Molecules that show fragments of invaders to T cells.",
+      "lore": "MHC molecules are display racks on the cell surface. Class I molecules, found on nearly every cell, show fragments of the proteins being made inside, so killer T cells can spot a cell taken over by a virus; class II molecules on specialist immune cells show fragments of swallowed microbes to helper T cells. The genes are the most variable in the vertebrate genome, which is why transplanted organs are rejected, and mice and sticklebacks even choose mates by the smell of their MHC. They exist in all jawed vertebrates, though the Atlantic cod has lost class II entirely.",
       "task": {
         "kind": "reproduce",
         "count": 5
@@ -3858,6 +4030,7 @@
       ],
       "unlocksGenes": [],
       "description": "Filters the blood and stores immune cells.",
+      "lore": "The spleen is a soft, blood-filled organ in the abdomen. Its red pulp sieves the blood, removing old or damaged red cells and bacteria, while its white pulp is packed with lymphocytes that respond to infections carried in the bloodstream. Sharks and all other jawed vertebrates have one, whereas lampreys keep only scattered spleen-like tissue in the gut wall. Diving seals use a huge spleen as a reservoir, squeezing extra red blood cells into circulation at the start of a long dive.",
       "task": {
         "kind": "close_call",
         "count": 2
@@ -3879,6 +4052,7 @@
       ],
       "unlocksGenes": [],
       "description": "Vessels that return fluid and carry immune cells.",
+      "lore": "Blood plasma constantly seeps out of the capillaries into the tissues, and the lymphatic system is a second network of thin vessels that collects this fluid and returns it to the veins, carrying immune cells and absorbed fats from the gut along the way. Without it, tissues would swell with water. Frogs, salamanders and many reptiles move lymph with small pulsing lymph hearts, which mammals have lost in favour of valves and muscle movement. Bony fishes have lymphatic vessels too, so the system is old, though its early history in fishes is still debated.",
       "task": {
         "kind": "heal",
         "count": 4
@@ -3900,6 +4074,7 @@
       ],
       "unlocksGenes": [],
       "description": "A second infection is beaten faster than the first.",
+      "lore": "After an infection, a few of the B and T cells that fought it survive as long-lived memory cells, so that if the same microbe returns they multiply at once and the second response is faster and stronger, often before any illness is felt. The Greek historian Thucydides noticed that survivors of the plague of Athens did not catch it again, and Edward Jenner turned the idea into vaccination with cowpox in 1796. True memory belongs to jawed vertebrates, although insects show a weaker, debated form of immune priming.",
       "task": {
         "kind": "cure",
         "count": 3
@@ -3921,6 +4096,7 @@
       ],
       "unlocksGenes": [],
       "description": "Blood and immune cells are made inside the bones (tetrapods).",
+      "lore": "In mammals, birds, reptiles and amphibians the soft tissue inside the long bones produces red blood cells, platelets and most white cells from a small pool of stem cells. Fishes do this elsewhere: bony fishes in the head kidney, sharks in special organs beside the gonads and gullet. Scans of the limb bones of Devonian lobe-finned fishes such as Eusthenopteron suggest the move of blood formation into the bones may have begun before vertebrates left the water, perhaps because bone shields the delicate stem cells.",
       "task": {
         "kind": "close_call",
         "count": 2
@@ -3942,6 +4118,7 @@
       ],
       "unlocksGenes": [],
       "description": "Raising body temperature to slow down pathogens.",
+      "lore": "In a fever, signalling molecules released during infection act on the brain's thermostat in the hypothalamus and reset it higher, so the body shivers and conserves heat until its temperature rises by a few degrees. The heat slows many bacteria and viruses and speeds up immune cells. Cold-blooded animals do it too: infected desert iguanas, fishes and even crickets seek out warmer places, a behavioural fever that raises their survival, which suggests the response is very ancient.",
       "task": {
         "kind": "cure",
         "count": 3
@@ -3963,6 +4140,7 @@
       ],
       "unlocksGenes": [],
       "description": "Mothers pass their protection on through the egg or milk.",
+      "lore": "A newborn animal has not yet met the germs of its world, so many mothers lend it their own antibodies to cover the first weeks of life. Birds pack them into the egg yolk, fishes into their eggs, and humans and other primates pass them across the placenta before birth. Cows, horses and pigs cannot do this through their placenta, so their young depend on the first milk, colostrum, whose antibodies the newborn gut absorbs intact for only a day or so.",
       "task": {
         "kind": "reproduce",
         "count": 6
@@ -3984,6 +4162,7 @@
       ],
       "unlocksGenes": [],
       "description": "Filter stations where immune cells meet invaders (mammals).",
+      "lore": "Lymph nodes are bean-shaped filters strung along the lymph vessels, where fluid from the tissues passes through a mesh crowded with B cells, T cells and antigen-presenting cells. Because lymph from an infected area drains into the nearest node, rare immune cells that recognise the invader meet it there and multiply, which is why glands in the neck swell during a sore throat. Humans have several hundred. Well-developed nodes are almost unique to mammals, although ducks and some other waterbirds have a few simple ones.",
       "task": {
         "kind": "cure",
         "count": 4
@@ -4005,6 +4184,7 @@
       ],
       "unlocksGenes": [],
       "description": "Antibodies are fine-tuned to fit their target better and better (mammals).",
+      "lore": "Germinal centres are short-lived hubs that form inside lymph nodes and the spleen during an infection. B cells there deliberately mutate the genes of their antibodies with the enzyme AID, then compete for scraps of the invader held by follicular dendritic cells and for help from T cells, and only those whose antibodies bind best survive. Round after round, this Darwinian selection in miniature, called affinity maturation, makes antibodies far more precise. Fishes and frogs also mutate their antibodies but lack organised centres, and their antibodies improve much less.",
       "task": {
         "kind": "cure",
         "count": 4
@@ -4023,7 +4203,8 @@
       "age": "Ediacaran",
       "prerequisites": [],
       "unlocksGenes": [],
-      "description": "A protective outer layer of cells."
+      "description": "A protective outer layer of cells.",
+      "lore": "The epidermis is the sheet of tightly joined cells that covers an animal and separates its body from the outside world. In jellyfish and sea anemones it is a single layer that also holds stinging cells and nerves; in vertebrates it is many cells deep and constantly renewed from below, and on land its outer cells fill with keratin and die to form a tough, water-resistant surface. Almost every other skin feature, from scales and feathers to glands and hair, grows out of it."
     },
     {
       "id": "mucus_coat",
@@ -4038,6 +4219,7 @@
       ],
       "unlocksGenes": [],
       "description": "Slippery slime that protects the skin and eases movement.",
+      "lore": "Mucus is water thickened by mucins, large proteins loaded with sugars, and many animals coat their skin in it. Snails and slugs glide on a ribbon of it, fishes use it to cut drag and to trap bacteria and parasites, and some parrotfish wrap themselves in a mucus cocoon to sleep. The champion is the hagfish, which can release so much slime when attacked that it clogs the gills of a shark. Mucus covered soft-bodied animals long before shells, scales or hair existed.",
       "task": {
         "kind": "defend",
         "count": 2
@@ -4059,6 +4241,7 @@
       ],
       "unlocksGenes": [],
       "description": "A tough skin made of a sugar polymer.",
+      "lore": "Chitin is a long chain of modified glucose units, after cellulose the most abundant natural polymer on Earth. Woven with proteins it forms the cuticle of insects, spiders and crustaceans, flexible at the joints and hardened elsewhere, in crabs and lobsters further stiffened with calcium carbonate. Because it cannot grow, the animal must moult it to get bigger. Chitin also stiffens the bristles of worms and the pen of squid, and has been detected chemically in sponges from the Cambrian Burgess Shale.",
       "task": {
         "kind": "defend",
         "count": 2
@@ -4080,6 +4263,7 @@
       ],
       "unlocksGenes": [],
       "description": "Sharp projections deter predators (Wiwaxia, Hallucigenia).",
+      "lore": "Spines make an animal awkward or painful to swallow, and they appeared early in the history of animals. In the Cambrian, Wiwaxia was clad in overlapping scales with two rows of tall blades, and the lobopodian Hallucigenia carried paired spines along its back, so odd that it was first reconstructed upside down, walking on them. Later came the three-pronged trident of the trilobite Walliserops, the spines of sea urchins and the inflatable spiny ball of the porcupinefish.",
       "task": {
         "kind": "defend",
         "count": 2,
@@ -4104,6 +4288,7 @@
         "camouflage"
       ],
       "description": "Pigment cells that can change colour.",
+      "lore": "Chromatophores are pigment-bearing cells in the skin. In fishes, frogs and lizards, granules of black, yellow or red pigment spread out or clump together under the control of hormones and nerves, so a flounder can match the sea floor within minutes, while reflective cells add silvery and blue tones. Squid, octopuses and cuttlefish have chromatophore organs instead: elastic sacs of pigment pulled open by tiny muscles wired to the brain, letting them flash patterns in a fraction of a second.",
       "task": {
         "kind": "escape",
         "count": 2
@@ -4127,6 +4312,7 @@
         "armor_thickness"
       ],
       "description": "Bony plates in the skin (early jawless fish).",
+      "lore": "Dermal armour is bone that forms directly in the skin, and it is probably the oldest bone of all. The first vertebrates to carry it were jawless fishes of the Ordovician such as Arandaspis in Australia and Sacabambaspis in Bolivia, covered by plates and small scales of bone capped with dentine. In the Silurian and Devonian, heterostracans and osteostracans like Cephalaspis bore solid head shields, and the jawed placoderms, including the giant Dunkleosteus, were armoured too. Parts of our own skull still derive from such plates.",
       "task": {
         "kind": "defend",
         "count": 2,
@@ -4149,6 +4335,7 @@
       ],
       "unlocksGenes": [],
       "description": "Tiny tooth-like scales that cut drag (sharks).",
+      "lore": "Placoid scales, or dermal denticles, are built like miniature teeth, with a pulp cavity, a layer of dentine and a hard enamel-like cap. On fast sharks they bear fine ridges aligned with the flow that are thought to reduce drag by calming turbulence near the skin, an idea copied in racing swimsuits. Sharks and rays have them, and shark teeth are essentially enlarged denticles in the mouth. Scales of this type are known from the Silurian and possibly earlier, and dried sharkskin was once used as sandpaper.",
       "task": {
         "kind": "defend",
         "count": 2,
@@ -4171,6 +4358,7 @@
       ],
       "unlocksGenes": [],
       "description": "Making light with a chemical reaction.",
+      "lore": "Bioluminescence is light made by a chemical reaction in which an enzyme, luciferase, oxidises a fuel molecule, luciferin, releasing energy as cold light. Fireflies flash to court, dinoflagellates make breaking waves glow, deep-sea anglerfish dangle lures lit by symbiotic bacteria, and the Hawaiian bobtail squid uses bacterial light on its belly to erase its own shadow. Most deep-sea animals can glow, the ability has evolved independently dozens of times, and one study suggests that soft corals may already have glowed in the Cambrian.",
       "task": {
         "kind": "escape",
         "count": 1,
@@ -4196,6 +4384,7 @@
       ],
       "unlocksGenes": [],
       "description": "A wax layer stops the body drying out on land.",
+      "lore": "On land the greatest danger to a small animal is drying out, and arthropods solved it with a thin outer film of waxes and long-chain hydrocarbons laid over the chitin of the cuticle. It cuts water loss through the body surface dramatically, letting insects, spiders and scorpions live in deserts. The same hydrocarbons double as scent badges by which ants recognise nestmates. Such a seal was needed by the first land animals, including the trigonotarbid arachnids found in late Silurian rocks of England.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -4227,6 +4416,7 @@
         "toxin_production"
       ],
       "description": "Skin glands that make poison (amphibians).",
+      "lore": "Amphibian skin is studded with granular glands that can secrete powerful poisons. The golden poison frog of Colombia carries batrachotoxin taken from its insect diet, cane toads ooze bufotoxins from glands behind the head, fire salamanders make samandarin, and the rough-skinned newt holds enough tetrodotoxin to kill many predators, though local garter snakes have evolved resistance in a famous arms race. Amphibians appeared in the Carboniferous, but how early their ancestors became toxic is unknown.",
       "task": {
         "kind": "defend",
         "count": 2,
@@ -4249,6 +4439,7 @@
       ],
       "unlocksGenes": [],
       "description": "Dry, waterproof scales (reptiles).",
+      "lore": "Reptile scales are folds of the epidermis hardened with keratin proteins, including a family found only in reptiles and birds, so they form a dry, tough, waterproof coat that frees the animal from damp places. Unlike fish scales they contain no bone and are not shed singly: snakes slough the whole outer layer in one piece, lizards in flakes. They appeared with the first reptiles of the Carboniferous such as Hylonomus, and survive today on the legs and feet of birds.",
       "task": {
         "kind": "reproduce",
         "count": 1,
@@ -4275,6 +4466,7 @@
       ],
       "unlocksGenes": [],
       "description": "Bony plates under the scales (crocodiles, ankylosaurs).",
+      "lore": "Osteoderms are plates of bone that grow in the deeper layer of the skin beneath the scales. Crocodiles carry rows of them along the back, where they stiffen the body, help absorb heat from the sun and may even store calcium for eggshells. They evolved many times: in Triassic aetosaurs, in the heavily armoured ankylosaurs of the Jurassic and Cretaceous, in Gila monsters and some frogs, and among mammals in armadillos and the car-sized glyptodonts of the Quaternary.",
       "task": {
         "kind": "close_call",
         "count": 2
@@ -4296,6 +4488,7 @@
       ],
       "unlocksGenes": [],
       "description": "Fuzzy filaments for insulation.",
+      "lore": "Protofeathers are simple hollow filaments, sometimes branched into tufts, that covered many dinosaurs like hair. The first to be found, in 1996, were on Sinosauropteryx from the Cretaceous of China, and pigment granules preserved in them show a ginger and white banded tail. Similar fuzz occurs on the plant-eater Kulindadromeus from the Jurassic of Siberia and on the 9-metre tyrannosaur Yutyrannus, and pterosaurs had comparable pycnofibres, so such filaments may go back to a Triassic common ancestor, though this is still debated.",
       "task": {
         "kind": "reproduce",
         "count": 2,
@@ -4320,6 +4513,7 @@
         "parental_care"
       ],
       "description": "Insulating hair and skin glands (mammals).",
+      "lore": "Hair is a filament of keratin growing from a follicle, and a coat of it traps a layer of still air that keeps a warm-blooded body from losing heat. Mammal skin is also rich in glands: oily sebaceous glands that waterproof the fur, scent glands for signalling and the mammary glands that feed the young. Castorocauda from the Jurassic of China preserves dense fur with guard hairs, and whisker pits on the snouts of Triassic cynodonts hint that hair may be even older, though this is debated.",
       "task": {
         "kind": "heal",
         "count": 2,
@@ -4345,6 +4539,7 @@
         "endothermy"
       ],
       "description": "Vaned feathers for warmth, display and flight.",
+      "lore": "A vaned feather has a central shaft with rows of barbs on each side, and the barbs bear tiny hooked barbules that zip together into a light, firm surface that can be preened back into shape. Feathers like these appeared among the theropod dinosaurs: Anchiornis from the Jurassic of China, about 160 million years ago, was cloaked in them and had a reddish crest, and oviraptorosaurs such as Caudipteryx used fans of them for display. Their first uses were probably insulation, display and covering eggs, long before flight.",
       "task": {
         "kind": "climb",
         "count": 7
@@ -4366,6 +4561,7 @@
       ],
       "unlocksGenes": [],
       "description": "Iridescent colour from microscopic structure instead of pigment.",
+      "lore": "Structural colour is produced not by pigment but by layers or lattices finer than a wavelength of light, which reflect some colours strongly and cancel others. The shimmer of peacock and hummingbird feathers comes from stacked rods of melanin, the blue of a blue jay from a spongy keratin network, and the metallic sheen of jewel beetles and Morpho butterflies from layered cuticle. Flattened melanin granules in fossils suggest that Caihong from the Jurassic of China and Microraptor in the Cretaceous were already iridescent.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -4391,6 +4587,7 @@
       ],
       "unlocksGenes": [],
       "description": "Keratin-sheathed bony horns (ceratopsians, later antelopes and cattle).",
+      "lore": "A true horn is a core of bone growing from the skull and covered by a permanent sheath of keratin, unlike antlers, which are bare bone shed each year, or rhinoceros horns, which are solid keratin without a bony core. Cattle, antelopes, goats and sheep carry true horns and use them mainly in contests between males and in defence. Horned dinosaurs of the Cretaceous such as Triceratops had brow horns about a metre long whose bony cores were probably sheathed in keratin in much the same way.",
       "task": {
         "kind": "rival",
         "count": 4
@@ -4412,6 +4609,7 @@
       ],
       "unlocksGenes": [],
       "description": "Cooling by evaporation.",
+      "lore": "Sweat glands secrete a watery fluid onto the skin, and as it evaporates it carries heat away. Humans have a few million eccrine glands across the body and can lose more than a litre of sweat an hour, which together with bare skin lets them run long distances in the heat. Horses also sweat heavily, their sweat foaming with a protein called latherin, whereas dogs sweat mainly through their paw pads and cool off by panting. The red skin secretion of hippos, sometimes called blood sweat, is not true sweat but a sunscreen.",
       "task": {
         "kind": "kill",
         "count": 2,
@@ -4434,6 +4632,7 @@
       ],
       "unlocksGenes": [],
       "description": "A thick fat layer insulates in cold seas.",
+      "lore": "Blubber is a thick layer of fat laced with collagen fibres that lies just under the skin of whales, seals, walruses and sea cows. It insulates far better than fur in water, smooths the body into a streamlined shape, adds buoyancy and serves as an energy store during long fasts, as when humpback whales migrate to breed. The bowhead whale of the Arctic has blubber up to about half a metre thick. It evolved as mammals returned to the sea, in the whales of the Paleogene and later in seals.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -4460,6 +4659,7 @@
       ],
       "unlocksGenes": [],
       "description": "Hairs hardened into spines (porcupines, hedgehogs).",
+      "lore": "Quills are hairs grown into stiff, sharp spines of keratin. A North American porcupine carries about 30,000 of them, loosely attached and tipped with microscopic backward-facing barbs that drive them deeper into an attacker's flesh; contrary to legend they cannot be thrown. Hedgehogs instead roll into a spiny ball, and spines also evolved in tenrecs and echidnas. Old World and New World porcupines acquired their quills independently, and Spinolestes, a small mammal from the Cretaceous of Spain, already had spines on its back.",
       "task": {
         "kind": "defend",
         "count": 4,
@@ -4484,6 +4684,7 @@
         "toxin_production"
       ],
       "description": "Bright colours that advertise poison.",
+      "lore": "Instead of hiding, some poisonous or foul-tasting animals advertise themselves with bold, contrasting patterns of red, yellow, orange and black, a strategy called aposematism. A predator that tries one quickly learns to avoid all that look alike, and some birds avoid such colours by instinct. Alfred Russel Wallace first proposed this explanation to Darwin in 1867 for brightly coloured caterpillars. Familiar examples are wasps, ladybirds, monarch butterflies, poison dart frogs and coral snakes.",
       "task": {
         "kind": "defend",
         "count": 4
@@ -4505,6 +4706,7 @@
       ],
       "unlocksGenes": [],
       "description": "Dark above and pale below, so the body looks flat.",
+      "lore": "Light from above makes any rounded body bright on top and shadowed beneath, which shows its shape. Countershading reverses this: a darker back and paler belly cancel the shading, so the animal looks flat and blends in, while in water the dark back also matches the depths seen from above and the pale belly the bright surface seen from below. The painter Abbott Thayer described it in 1896. Sharks, penguins, mackerel and deer show it, fossil pigments reveal it in the dinosaur Psittacosaurus, and the upside-down catfish, which swims belly up, has it reversed.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -4527,6 +4729,7 @@
       ],
       "unlocksGenes": [],
       "description": "A cloud of ink covers the escape (cephalopods).",
+      "lore": "Most squid, cuttlefish and octopuses carry an ink sac beside the gut that can squirt a mixture of melanin and mucus through the funnel. Octopus ink spreads into a dark screen, while many squid release compact blobs, called pseudomorphs, roughly their own size, which a predator attacks while the real animal changes colour and jets away. The ink also seems to dull a predator's senses of smell and taste. Fossil ink sacs from the Jurassic are so well preserved that their ink has been used to draw, and the pigment sepia is named after the cuttlefish.",
       "task": {
         "kind": "escape",
         "count": 1,
@@ -4549,6 +4752,7 @@
       ],
       "unlocksGenes": [],
       "description": "Spraying irritants (bombardier beetles, later skunks).",
+      "lore": "Some animals defend themselves by spraying irritating chemicals at attackers. The bombardier beetle stores hydroquinones and hydrogen peroxide in its abdomen and mixes them with enzymes in a reaction chamber, firing a pulsing jet at about 100 degrees Celsius that it can aim in almost any direction. Vinegaroons spray acetic acid, some termite soldiers squirt sticky glue from a nozzle on the head, and among mammals skunks can hit a face at several metres with foul sulphur compounds from their anal glands.",
       "task": {
         "kind": "defend",
         "count": 4
@@ -4570,6 +4774,7 @@
       ],
       "unlocksGenes": [],
       "description": "Harmless species copying dangerous ones.",
+      "lore": "In Batesian mimicry, named after Henry Walter Bates who studied Amazonian butterflies, a harmless species copies the warning colours of a dangerous one, as hoverflies copy wasps and scarlet kingsnakes copy coral snakes. In Müllerian mimicry, described by Fritz Müller, several distasteful species share one pattern so that predators learn it faster. The mimic octopus of Indonesia impersonates lionfish, sea snakes and flatfish. Imitation is old: a hangingfly from the Jurassic of China mimicked ginkgo leaves.",
       "task": {
         "kind": "escape",
         "count": 5
@@ -4591,6 +4796,7 @@
       ],
       "unlocksGenes": [],
       "description": "Clubs and spikes swung at attackers (stegosaurs, ankylosaurs).",
+      "lore": "Some armoured plant-eaters turned the tail into a weapon. Stegosaurus from the Late Jurassic carried four long spikes at the tip, nicknamed the thagomizer after a cartoon, and a tail vertebra of Allosaurus pierced by a wound that matches one shows they were used. Ankylosaurs of the Cretaceous swung a heavy bony club, and Zuul bears injuries suggesting rivals clubbed one another. The Jurassic sauropod Shunosaurus also had a small tail club, and much later the glyptodont Doedicurus wielded a spiked one.",
       "task": {
         "kind": "use",
         "count": 3,
@@ -4617,6 +4823,7 @@
       ],
       "unlocksGenes": [],
       "description": "Both sexes in one body (snails, worms).",
+      "lore": "A hermaphrodite produces both eggs and sperm, either at the same time or one after the other. Earthworms and garden snails are simultaneous hermaphrodites that exchange sperm when they mate, which doubles the chance of finding a partner when mates are scarce; some flatworms even duel with their penises to decide who becomes the mother. Clownfish start as males and the largest becomes female, while many wrasses change the other way. The mangrove killifish can even fertilise itself, unique among vertebrates.",
       "task": {
         "kind": "reproduce",
         "count": 2
@@ -4638,6 +4845,7 @@
       ],
       "unlocksGenes": [],
       "description": "Clones joined into one colony (corals, graptolites).",
+      "lore": "Many animals multiply by budding off clones that stay attached, forming a colony of connected individuals called zooids that share food and sometimes divide labour. Reef-building corals and bryozoans live this way, and in the Portuguese man o' war different zooids specialise as float, tentacles, stomachs and reproductive parts. Graptolites, colonial relatives of acorn worms, drifted in the seas from the Cambrian to the Carboniferous and evolved so quickly that geologists use them to date Ordovician and Silurian rocks.",
       "task": {
         "kind": "groups",
         "count": 4
@@ -4659,6 +4867,7 @@
       ],
       "unlocksGenes": [],
       "description": "Leaping and gliding between trees.",
+      "lore": "Gliders stretch a membrane or flattened body into a wing to travel from tree to tree without flapping. The first known vertebrate glider was Coelurosauravus of the Late Permian, whose wings were supported by long rods of bone growing from the body wall; the Triassic Kuehneosaurus and today's Draco lizards use lengthened ribs instead. Gliding mammals include flying squirrels, sugar gliders and colugos, and Volaticotherium already glided in the Jurassic. Flying frogs, flying fish and even paradise tree snakes glide too.",
       "task": {
         "kind": "escape",
         "count": 2,
@@ -4693,6 +4902,7 @@
       ],
       "unlocksGenes": [],
       "description": "Development pauses until conditions improve.",
+      "lore": "Diapause is a programmed pause in development, triggered by hormones in response to cues such as shortening days, that lets an animal wait out winter, drought or a lack of food. Many insects overwinter as eggs or pupae in diapause, brine shrimp eggs survive years dry, and the embryos of African annual killifish lie dormant in the mud of dried-up pools. In mammals the early embryo itself can pause before implanting, a delay used by kangaroos, bears, seals and the roe deer, so that birth comes at a good season.",
       "task": {
         "kind": "famine",
         "count": 1,
@@ -4715,6 +4925,7 @@
       ],
       "unlocksGenes": [],
       "description": "Muscle turned into living batteries that discharge to stun prey (electric eels, torpedo rays).",
+      "lore": "Electric organs are stacks of flattened cells called electrocytes, in most species derived from muscle, wired so that their small voltages add up like batteries in series. The South American electric eel, actually a knifefish, can discharge up to about 860 volts to stun prey, and torpedo rays and the African electric catfish also deliver strong shocks. Many weakly electric fishes, such as elephantfishes in Africa and knifefishes in South America, use low pulses to sense their surroundings and to communicate. Electric organs evolved independently at least six times in fishes.",
       "cost": 14,
       "tier": 6,
       "row": 0,

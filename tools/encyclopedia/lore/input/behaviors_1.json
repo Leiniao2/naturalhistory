@@ -1,0 +1,503 @@
+[
+ {
+  "kind": "behavior",
+  "id": "foraging",
+  "name": "Foraging",
+  "branch": "Foraging Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Searching the sea floor for food."
+ },
+ {
+  "kind": "behavior",
+  "id": "scavenging",
+  "name": "Scavenging",
+  "branch": "Foraging Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Foraging"
+  ],
+  "description": "Feeding on the dead."
+ },
+ {
+  "kind": "behavior",
+  "id": "active_predation",
+  "name": "Active Predation",
+  "branch": "Foraging Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Foraging"
+  ],
+  "description": "Hunting other animals (Anomalocaris)."
+ },
+ {
+  "kind": "behavior",
+  "id": "ambush_hunting",
+  "name": "Ambush Hunting",
+  "branch": "Foraging Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Active Predation"
+  ],
+  "description": "Waiting hidden and striking at passing prey."
+ },
+ {
+  "kind": "behavior",
+  "id": "patch_foraging",
+  "name": "Patch Foraging",
+  "branch": "Foraging Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Foraging"
+  ],
+  "description": "Moving on when a food patch runs low."
+ },
+ {
+  "kind": "behavior",
+  "id": "pursuit_hunting",
+  "name": "Pursuit Hunting",
+  "branch": "Foraging Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Active Predation"
+  ],
+  "description": "Chasing prey down in open water."
+ },
+ {
+  "kind": "behavior",
+  "id": "plant_feeding",
+  "name": "Plant Feeding",
+  "branch": "Foraging Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Patch Foraging"
+  ],
+  "description": "Eating land plants."
+ },
+ {
+  "kind": "behavior",
+  "id": "silk_traps",
+  "name": "Silk Traps",
+  "branch": "Foraging Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Ambush Hunting"
+  ],
+  "description": "Webs and trip-lines of silk."
+ },
+ {
+  "kind": "behavior",
+  "id": "omnivory_node",
+  "name": "Omnivory",
+  "branch": "Foraging Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Scavenging",
+   "Plant Feeding"
+  ],
+  "description": "Eating whatever is available."
+ },
+ {
+  "kind": "behavior",
+  "id": "stalking",
+  "name": "Stalking",
+  "branch": "Foraging Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Ambush Hunting"
+  ],
+  "description": "Creeping up on prey unseen."
+ },
+ {
+  "kind": "behavior",
+  "id": "pack_hunting",
+  "name": "Pack Hunting",
+  "branch": "Foraging Behaviour",
+  "from": "Jurassic",
+  "needs": [
+   "Stalking"
+  ],
+  "description": "Hunting together to take bigger prey."
+ },
+ {
+  "kind": "behavior",
+  "id": "nectar_feeding_node",
+  "name": "Nectar Feeding",
+  "branch": "Foraging Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Plant Feeding"
+  ],
+  "description": "Drinking nectar and carrying pollen between flowers."
+ },
+ {
+  "kind": "behavior",
+  "id": "fruit_eating",
+  "name": "Fruit Eating",
+  "branch": "Foraging Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Plant Feeding"
+  ],
+  "description": "Eating fruit and spreading the seeds."
+ },
+ {
+  "kind": "behavior",
+  "id": "food_caching",
+  "name": "Food Caching",
+  "branch": "Foraging Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Patch Foraging"
+  ],
+  "description": "Hiding food for later (squirrels, jays)."
+ },
+ {
+  "kind": "behavior",
+  "id": "fungus_farming",
+  "name": "Fungus Farming",
+  "branch": "Foraging Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Plant Feeding"
+  ],
+  "description": "Growing fungus gardens for food (leafcutter ants, termites)."
+ },
+ {
+  "kind": "behavior",
+  "id": "grass_grazing",
+  "name": "Grass Grazing",
+  "branch": "Foraging Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Plant Feeding"
+  ],
+  "description": "Grazing the new grasslands in herds."
+ },
+ {
+  "kind": "behavior",
+  "id": "tool_use",
+  "name": "Tool Use",
+  "branch": "Foraging Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Food Caching"
+  ],
+  "description": "Using objects as tools."
+ },
+ {
+  "kind": "behavior",
+  "id": "persistence_hunting",
+  "name": "Persistence Hunting",
+  "branch": "Foraging Behaviour",
+  "from": "Quaternary",
+  "needs": [
+   "Pursuit Hunting"
+  ],
+  "description": "Running prey to exhaustion (humans)."
+ },
+ {
+  "kind": "behavior",
+  "id": "withdrawal",
+  "name": "Withdrawal Reflex",
+  "branch": "Antipredator Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Pulling back into a tube or shell when touched."
+ },
+ {
+  "kind": "behavior",
+  "id": "hiding",
+  "name": "Hiding",
+  "branch": "Antipredator Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Withdrawal Reflex"
+  ],
+  "description": "Keeping still in cover."
+ },
+ {
+  "kind": "behavior",
+  "id": "burrowing_escape",
+  "name": "Burrowing Escape",
+  "branch": "Antipredator Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Withdrawal Reflex"
+  ],
+  "description": "Digging into the sediment to escape."
+ },
+ {
+  "kind": "behavior",
+  "id": "rolling_up",
+  "name": "Rolling Up",
+  "branch": "Antipredator Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Withdrawal Reflex"
+  ],
+  "description": "Curling into an armoured ball (trilobites, pill bugs)."
+ },
+ {
+  "kind": "behavior",
+  "id": "autotomy",
+  "name": "Autotomy",
+  "branch": "Antipredator Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Withdrawal Reflex"
+  ],
+  "description": "Dropping a limb or tail to escape."
+ },
+ {
+  "kind": "behavior",
+  "id": "freezing",
+  "name": "Freezing",
+  "branch": "Antipredator Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Hiding"
+  ],
+  "description": "Staying motionless so predators lose interest."
+ },
+ {
+  "kind": "behavior",
+  "id": "startle_escape",
+  "name": "Startle Escape",
+  "branch": "Antipredator Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Withdrawal Reflex"
+  ],
+  "description": "A lightning-fast flick of the body away from danger (fish)."
+ },
+ {
+  "kind": "behavior",
+  "id": "playing_dead",
+  "name": "Playing Dead",
+  "branch": "Antipredator Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Freezing"
+  ],
+  "description": "Going limp until the predator gives up."
+ },
+ {
+  "kind": "behavior",
+  "id": "eyespot_display",
+  "name": "Eyespot Display",
+  "branch": "Antipredator Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Freezing"
+  ],
+  "description": "Flashing fake eyes to startle attackers."
+ },
+ {
+  "kind": "behavior",
+  "id": "group_vigilance",
+  "name": "Group Vigilance",
+  "branch": "Antipredator Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Freezing"
+  ],
+  "description": "Many eyes: some watch while others feed."
+ },
+ {
+  "kind": "behavior",
+  "id": "mobbing",
+  "name": "Mobbing",
+  "branch": "Antipredator Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Group Vigilance"
+  ],
+  "description": "Ganging up to drive a predator away."
+ },
+ {
+  "kind": "behavior",
+  "id": "distraction_display",
+  "name": "Distraction Display",
+  "branch": "Antipredator Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Playing Dead"
+  ],
+  "description": "Faking a broken wing to lure predators from the nest."
+ },
+ {
+  "kind": "behavior",
+  "id": "stotting",
+  "name": "Stotting",
+  "branch": "Antipredator Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Startle Escape"
+  ],
+  "description": "Leaping high to show predators you are too fit to chase."
+ },
+ {
+  "kind": "behavior",
+  "id": "selfish_herd",
+  "name": "Selfish Herd",
+  "branch": "Antipredator Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Hiding"
+  ],
+  "description": "Pushing into the middle of the group so others are on the outside."
+ },
+ {
+  "kind": "behavior",
+  "id": "spawning_aggregations",
+  "name": "Spawning Aggregations",
+  "branch": "Reproductive Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Gathering in one place to spawn."
+ },
+ {
+  "kind": "behavior",
+  "id": "synchronised_spawning",
+  "name": "Synchronised Spawning",
+  "branch": "Reproductive Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Spawning Aggregations"
+  ],
+  "description": "Spawning together on a cue from the moon or temperature."
+ },
+ {
+  "kind": "behavior",
+  "id": "egg_sites",
+  "name": "Choosing Egg Sites",
+  "branch": "Reproductive Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Spawning Aggregations"
+  ],
+  "description": "Laying eggs in safe places."
+ },
+ {
+  "kind": "behavior",
+  "id": "mate_guarding",
+  "name": "Mate Guarding",
+  "branch": "Reproductive Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Spawning Aggregations"
+  ],
+  "description": "Staying close to a mate to keep rivals away."
+ },
+ {
+  "kind": "behavior",
+  "id": "egg_guarding",
+  "name": "Egg Guarding",
+  "branch": "Reproductive Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Choosing Egg Sites"
+  ],
+  "description": "Staying with the eggs to drive off egg-eaters."
+ },
+ {
+  "kind": "behavior",
+  "id": "sperm_competition",
+  "name": "Sperm Competition",
+  "branch": "Reproductive Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Mate Guarding"
+  ],
+  "description": "Rival males compete after mating, inside the female."
+ },
+ {
+  "kind": "behavior",
+  "id": "courtship",
+  "name": "Courtship",
+  "branch": "Reproductive Behaviour",
+  "from": "Carboniferous",
+  "needs": [
+   "Mate Guarding"
+  ],
+  "description": "Rituals that persuade a mate."
+ },
+ {
+  "kind": "behavior",
+  "id": "nuptial_gifts",
+  "name": "Nuptial Gifts",
+  "branch": "Reproductive Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Courtship"
+  ],
+  "description": "Offering food to a mate."
+ },
+ {
+  "kind": "behavior",
+  "id": "female_choice",
+  "name": "Female Choice",
+  "branch": "Reproductive Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Courtship"
+  ],
+  "description": "Females choose the best-looking or best-sounding male."
+ },
+ {
+  "kind": "behavior",
+  "id": "courtship_dance",
+  "name": "Courtship Dance",
+  "branch": "Reproductive Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Courtship"
+  ],
+  "description": "Elaborate dances performed for a mate."
+ },
+ {
+  "kind": "behavior",
+  "id": "feeding_young",
+  "name": "Feeding the Young",
+  "branch": "Reproductive Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Egg Guarding"
+  ],
+  "description": "Bringing food to the young."
+ },
+ {
+  "kind": "behavior",
+  "id": "pair_bonds",
+  "name": "Pair Bonds",
+  "branch": "Reproductive Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Courtship"
+  ],
+  "description": "Staying with one partner for a season or for life."
+ },
+ {
+  "kind": "behavior",
+  "id": "leks",
+  "name": "Leks",
+  "branch": "Reproductive Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Courtship Dance"
+  ],
+  "description": "Males display side by side while females choose."
+ },
+ {
+  "kind": "behavior",
+  "id": "biparental_care",
+  "name": "Biparental Care",
+  "branch": "Reproductive Behaviour",
+  "from": "Jurassic",
+  "needs": [
+   "Feeding the Young"
+  ],
+  "description": "Both parents raise the young."
+ }
+]

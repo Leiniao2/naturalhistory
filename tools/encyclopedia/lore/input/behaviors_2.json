@@ -1,0 +1,503 @@
+[
+ {
+  "kind": "behavior",
+  "id": "mouthbrooding",
+  "name": "Mouthbrooding",
+  "branch": "Reproductive Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Egg Guarding"
+  ],
+  "description": "Sheltering eggs and fry in the mouth (cichlids)."
+ },
+ {
+  "kind": "behavior",
+  "id": "alloparenting",
+  "name": "Alloparenting",
+  "branch": "Reproductive Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Biparental Care"
+  ],
+  "description": "Aunts, siblings and others help raise the young."
+ },
+ {
+  "kind": "behavior",
+  "id": "brood_parasitism",
+  "name": "Brood Parasitism",
+  "branch": "Reproductive Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Feeding the Young"
+  ],
+  "description": "Tricking others into raising your chicks (cuckoos)."
+ },
+ {
+  "kind": "behavior",
+  "id": "teaching",
+  "name": "Teaching",
+  "branch": "Reproductive Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Alloparenting"
+  ],
+  "description": "Showing the young how to do things on purpose."
+ },
+ {
+  "kind": "behavior",
+  "id": "aggregation",
+  "name": "Aggregation",
+  "branch": "Social Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Gathering where conditions are good."
+ },
+ {
+  "kind": "behavior",
+  "id": "schooling",
+  "name": "Schooling",
+  "branch": "Social Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Aggregation"
+  ],
+  "description": "Swimming in coordinated groups for safety."
+ },
+ {
+  "kind": "behavior",
+  "id": "kin_recognition",
+  "name": "Kin Recognition",
+  "branch": "Social Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Aggregation"
+  ],
+  "description": "Telling relatives from strangers by smell or sight."
+ },
+ {
+  "kind": "behavior",
+  "id": "family_groups",
+  "name": "Family Groups",
+  "branch": "Social Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Aggregation"
+  ],
+  "description": "Parents and young stay together."
+ },
+ {
+  "kind": "behavior",
+  "id": "herding",
+  "name": "Herding",
+  "branch": "Social Behaviour",
+  "from": "Triassic",
+  "needs": [
+   "Schooling"
+  ],
+  "description": "Moving and feeding in herds (dinosaurs)."
+ },
+ {
+  "kind": "behavior",
+  "id": "eusociality",
+  "name": "Eusociality",
+  "branch": "Social Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Family Groups"
+  ],
+  "description": "Sterile workers serve a breeding queen (termites, ants)."
+ },
+ {
+  "kind": "behavior",
+  "id": "castes",
+  "name": "Castes",
+  "branch": "Social Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Eusociality"
+  ],
+  "description": "Soldiers, workers and nurses, each built for its job."
+ },
+ {
+  "kind": "behavior",
+  "id": "social_hierarchy",
+  "name": "Social Hierarchy",
+  "branch": "Social Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Herding"
+  ],
+  "description": "A pecking order settles who gets what."
+ },
+ {
+  "kind": "behavior",
+  "id": "cooperative_breeding",
+  "name": "Cooperative Breeding",
+  "branch": "Social Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Family Groups"
+  ],
+  "description": "Helpers raise young that are not their own."
+ },
+ {
+  "kind": "behavior",
+  "id": "creches",
+  "name": "Crèches",
+  "branch": "Social Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Family Groups"
+  ],
+  "description": "Young gathered together in nurseries."
+ },
+ {
+  "kind": "behavior",
+  "id": "social_grooming",
+  "name": "Social Grooming",
+  "branch": "Social Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Social Hierarchy"
+  ],
+  "description": "Cleaning each other to build bonds."
+ },
+ {
+  "kind": "behavior",
+  "id": "superorganism",
+  "name": "Superorganism",
+  "branch": "Social Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Castes"
+  ],
+  "description": "A colony acting as one body (army ants)."
+ },
+ {
+  "kind": "behavior",
+  "id": "coalitions",
+  "name": "Coalitions",
+  "branch": "Social Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Social Hierarchy"
+  ],
+  "description": "Allies band together to rise in rank."
+ },
+ {
+  "kind": "behavior",
+  "id": "fission_fusion",
+  "name": "Fission–fusion Groups",
+  "branch": "Social Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Coalitions"
+  ],
+  "description": "Groups split and merge day by day (chimpanzees, elephants)."
+ },
+ {
+  "kind": "behavior",
+  "id": "reciprocal_altruism",
+  "name": "Reciprocal Altruism",
+  "branch": "Social Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Social Grooming"
+  ],
+  "description": "Helping those who help you (vampire bats sharing blood)."
+ },
+ {
+  "kind": "behavior",
+  "id": "mixed_species_flocks",
+  "name": "Mixed-species Flocks",
+  "branch": "Social Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Herding"
+  ],
+  "description": "Different species forage together for safety."
+ },
+ {
+  "kind": "behavior",
+  "id": "matriarchs",
+  "name": "Matriarchs",
+  "branch": "Social Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Fission–fusion Groups"
+  ],
+  "description": "Old females lead the group with remembered knowledge."
+ },
+ {
+  "kind": "behavior",
+  "id": "traditions",
+  "name": "Traditions",
+  "branch": "Social Behaviour",
+  "from": "Quaternary",
+  "needs": [
+   "Matriarchs"
+  ],
+  "description": "Behaviour passed down the generations (whale songs, chimp tool kits)."
+ },
+ {
+  "kind": "behavior",
+  "id": "large_societies",
+  "name": "Large Societies",
+  "branch": "Social Behaviour",
+  "from": "Quaternary",
+  "needs": [
+   "Traditions",
+   "Reciprocal Altruism"
+  ],
+  "description": "Cooperation among many unrelated individuals."
+ },
+ {
+  "kind": "behavior",
+  "id": "aggression",
+  "name": "Aggression",
+  "branch": "Agonistic Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Pushing, nipping or chasing a rival away from food or space."
+ },
+ {
+  "kind": "behavior",
+  "id": "retreat",
+  "name": "Retreat",
+  "branch": "Agonistic Behaviour",
+  "from": "Ediacaran",
+  "needs": [
+   "Aggression"
+  ],
+  "description": "Backing off from a stronger rival before getting hurt."
+ },
+ {
+  "kind": "behavior",
+  "id": "overgrowth_fights",
+  "name": "Overgrowth Contests",
+  "branch": "Agonistic Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Aggression"
+  ],
+  "description": "Sessile animals fight for space by overgrowing or stinging their neighbours (corals)."
+ },
+ {
+  "kind": "behavior",
+  "id": "threat_display",
+  "name": "Threat Display",
+  "branch": "Agonistic Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Aggression"
+  ],
+  "description": "Spreading fins, gaping or rearing up to look bigger instead of fighting."
+ },
+ {
+  "kind": "behavior",
+  "id": "submission",
+  "name": "Submission Signals",
+  "branch": "Agonistic Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Retreat"
+  ],
+  "description": "Showing that you give up, so the winner stops attacking."
+ },
+ {
+  "kind": "behavior",
+  "id": "territoriality",
+  "name": "Territoriality",
+  "branch": "Agonistic Behaviour",
+  "from": "Devonian",
+  "needs": [
+   "Aggression"
+  ],
+  "description": "Claiming and defending an area."
+ },
+ {
+  "kind": "behavior",
+  "id": "ritualised_fighting",
+  "name": "Ritualised Fighting",
+  "branch": "Agonistic Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Threat Display"
+  ],
+  "description": "Contests with rules: pushing and wrestling that rarely cause injury."
+ },
+ {
+  "kind": "behavior",
+  "id": "rival_assessment",
+  "name": "Assessing Rivals",
+  "branch": "Agonistic Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Threat Display"
+  ],
+  "description": "Judging a rival's strength before deciding whether to fight."
+ },
+ {
+  "kind": "behavior",
+  "id": "winner_effect",
+  "name": "Winner and Loser Effects",
+  "branch": "Agonistic Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Submission Signals"
+  ],
+  "description": "Winning makes an animal bolder; losing makes it cautious."
+ },
+ {
+  "kind": "behavior",
+  "id": "male_combat",
+  "name": "Male Combat",
+  "branch": "Agonistic Behaviour",
+  "from": "Permian",
+  "needs": [
+   "Ritualised Fighting"
+  ],
+  "description": "Shoving, wrestling and butting rivals."
+ },
+ {
+  "kind": "behavior",
+  "id": "dear_enemy",
+  "name": "Dear Enemy Effect",
+  "branch": "Agonistic Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Territoriality"
+  ],
+  "description": "Known neighbours are tolerated; fights are saved for strangers."
+ },
+ {
+  "kind": "behavior",
+  "id": "head_butting",
+  "name": "Head Butting",
+  "branch": "Agonistic Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Male Combat"
+  ],
+  "description": "Dome-headed clashes (pachycephalosaurs, later rams)."
+ },
+ {
+  "kind": "behavior",
+  "id": "siblicide",
+  "name": "Siblicide",
+  "branch": "Agonistic Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Aggression"
+  ],
+  "description": "The strongest chick kills its nestmates (eagles, boobies)."
+ },
+ {
+  "kind": "behavior",
+  "id": "food_stealing",
+  "name": "Food Stealing",
+  "branch": "Agonistic Behaviour",
+  "from": "Cretaceous",
+  "needs": [
+   "Aggression"
+  ],
+  "description": "Robbing other animals of their catch (skuas)."
+ },
+ {
+  "kind": "behavior",
+  "id": "harems",
+  "name": "Harems",
+  "branch": "Agonistic Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Male Combat"
+  ],
+  "description": "One male defends a group of females."
+ },
+ {
+  "kind": "behavior",
+  "id": "infanticide",
+  "name": "Infanticide",
+  "branch": "Agonistic Behaviour",
+  "from": "Paleogene",
+  "needs": [
+   "Harems"
+  ],
+  "description": "A male taking over a group kills his rival's young (lions)."
+ },
+ {
+  "kind": "behavior",
+  "id": "antler_tournaments",
+  "name": "Antler Tournaments",
+  "branch": "Agonistic Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Male Combat"
+  ],
+  "description": "Ritual antler fights (deer)."
+ },
+ {
+  "kind": "behavior",
+  "id": "rutting_season",
+  "name": "Rutting Season",
+  "branch": "Agonistic Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Male Combat"
+  ],
+  "description": "A short, intense mating season."
+ },
+ {
+  "kind": "behavior",
+  "id": "border_patrols",
+  "name": "Border Patrols",
+  "branch": "Agonistic Behaviour",
+  "from": "Neogene",
+  "needs": [
+   "Territoriality"
+  ],
+  "description": "Groups patrol and raid the edges of their range (chimpanzees, wolves)."
+ },
+ {
+  "kind": "behavior",
+  "id": "chemical_signals",
+  "name": "Chemical Signals",
+  "branch": "Communication Behaviour",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Leaving chemical traces for others to detect."
+ },
+ {
+  "kind": "behavior",
+  "id": "pheromones",
+  "name": "Pheromones",
+  "branch": "Communication Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Chemical Signals"
+  ],
+  "description": "Chemical messages to your own species."
+ },
+ {
+  "kind": "behavior",
+  "id": "substrate_vibration",
+  "name": "Substrate Vibration",
+  "branch": "Communication Behaviour",
+  "from": "Ordovician",
+  "needs": [
+   "Chemical Signals"
+  ],
+  "description": "Tapping signals through the ground or a web."
+ },
+ {
+  "kind": "behavior",
+  "id": "colour_signals",
+  "name": "Colour Signals",
+  "branch": "Communication Behaviour",
+  "from": "Silurian",
+  "needs": [
+   "Chemical Signals"
+  ],
+  "description": "Changing or showing colours to send messages."
+ }
+]

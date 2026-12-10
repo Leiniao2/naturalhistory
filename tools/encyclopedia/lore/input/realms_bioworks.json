@@ -1,0 +1,708 @@
+[
+ {
+  "kind": "realm",
+  "id": "palearctic",
+  "name": "Palearctic Realm",
+  "category": "Modern realm",
+  "description": "Europe, Asia north of the Himalayas and North Africa: the largest realm on Earth.",
+  "abilities": [
+   "Fertile Crescent",
+   "Mammoth Steppe",
+   "Silk Road Corridor"
+  ],
+  "iconicAnimals": [
+   "Plateosaurus (Triassic)",
+   "Archaeopteryx (Jurassic)",
+   "Iguanodon (Cretaceous)",
+   "Woolly mammoth (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "nearctic",
+  "name": "Nearctic Realm",
+  "category": "Modern realm",
+  "description": "North America, Greenland and the Mexican highlands.",
+  "abilities": [
+   "Bone Wars",
+   "Great Plains",
+   "Bering Land Bridge"
+  ],
+  "iconicAnimals": [
+   "Allosaurus (Jurassic)",
+   "Tyrannosaurus (Cretaceous)",
+   "Dawn horse (Paleogene)",
+   "Sabre-toothed cat (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "oriental",
+  "name": "Indomalayan Realm",
+  "category": "Modern realm",
+  "description": "The Indian subcontinent, Indochina, southern China and the Sunda islands (also called Indomalayan).",
+  "abilities": [
+   "Humid Recovery",
+   "Rainforest Maze",
+   "Himalaya"
+  ],
+  "iconicAnimals": [
+   "Rajasaurus (Cretaceous)",
+   "Indohyus (Paleogene)",
+   "Sivapithecus (Neogene)",
+   "Tiger (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "afrotropic",
+  "name": "Afrotropic Realm",
+  "category": "Modern realm",
+  "description": "Africa south of the Sahara, Madagascar and southern Arabia.",
+  "abilities": [
+   "Ancient Craton",
+   "Calving Season",
+   "Sahara Pump"
+  ],
+  "iconicAnimals": [
+   "Gorgonops (Permian)",
+   "Massospondylus (Jurassic)",
+   "Lucy's kind (Neogene)",
+   "African bush elephant (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "neotropic",
+  "name": "Neotropic Realm",
+  "category": "Modern realm",
+  "description": "South and Central America, the Caribbean and southern Florida.",
+  "abilities": [
+   "Endless Forms",
+   "Amazon Rivers",
+   "Garden of Species"
+  ],
+  "iconicAnimals": [
+   "Herrerasaurus (Triassic)",
+   "Argentinosaurus (Cretaceous)",
+   "Titanoboa (Paleogene)",
+   "Terror bird (Neogene)",
+   "Giant ground sloth (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "australasia",
+  "name": "Australasia Realm",
+  "category": "Modern realm",
+  "description": "Australia, New Guinea, New Zealand and nearby islands east of Wallace's Line.",
+  "abilities": [
+   "Ediacara Hills",
+   "Billabongs",
+   "Wallace Line"
+  ],
+  "iconicAnimals": [
+   "Gogonasus (Devonian)",
+   "Muttaburrasaurus (Cretaceous)",
+   "Thunder bird (Neogene)",
+   "Diprotodon (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "oceanian",
+  "name": "Oceanian Realm",
+  "category": "Modern realm",
+  "description": "Polynesia, Micronesia and Fiji: volcanic islands and atolls of the Pacific.",
+  "abilities": [
+   "Living Atolls",
+   "Rafting",
+   "Island Radiation"
+  ],
+  "iconicAnimals": [
+   "Reef-building corals (Triassic)",
+   "Megalodon (Neogene)",
+   "Coconut crab (Quaternary)",
+   "Nēnē (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "antarctic",
+  "name": "Antarctic Realm",
+  "category": "Modern realm",
+  "description": "Antarctica and the sub-Antarctic islands. Ice-free and forested for most of its history.",
+  "abilities": [
+   "Southern Ocean Upwelling",
+   "Ice Fortress",
+   "Polar Night"
+  ],
+  "iconicAnimals": [
+   "Lystrosaurus (Triassic)",
+   "Cryolophosaurus (Jurassic)",
+   "Colossus penguin (Paleogene)",
+   "Emperor penguin (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "laurentia",
+  "name": "Laurentia Realm",
+  "category": "Paleocontinent",
+  "description": "The ancient core of North America, straddling the equator in the early Paleozoic.",
+  "abilities": [
+   "Burgess Shale",
+   "Great Carbonate Bank",
+   "Canadian Shield"
+  ],
+  "iconicAnimals": [
+   "Anomalocaris (Cambrian)",
+   "Hallucigenia (Cambrian)",
+   "Isotelus (Ordovician)",
+   "Sea scorpion (Silurian)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "baltica",
+  "name": "Baltica Realm",
+  "category": "Paleocontinent",
+  "description": "Scandinavia, the Baltic and western Russia, which drifted from cold southern seas to the tropics.",
+  "abilities": [
+   "Drifter",
+   "Linnaeus' Catalogue",
+   "Baltic Amber"
+  ],
+  "iconicAnimals": [
+   "Agnostus (Cambrian)",
+   "Stalk-eyed trilobite (Ordovician)",
+   "Tremataspis (Silurian)",
+   "Panderichthys (Devonian)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "avalonia",
+  "name": "Avalonia Realm",
+  "category": "Paleocontinent",
+  "description": "A microcontinent (eastern Newfoundland, Nova Scotia, England, Wales, Belgium) that crossed the Iapetus Ocean.",
+  "abilities": [
+   "Mistaken Point",
+   "Opportunist",
+   "Caledonian Collision"
+  ],
+  "iconicAnimals": [
+   "Paradoxides (Cambrian)",
+   "Ogygiocarella (Ordovician)",
+   "Dudley bug (Silurian)",
+   "Hylonomus (Carboniferous)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "siberia",
+  "name": "Siberia Realm",
+  "category": "Paleocontinent",
+  "description": "The Siberian craton, later the heart of Angaraland and the Siberian Traps.",
+  "abilities": [
+   "Cold Hunting Grounds",
+   "Siberian Traps",
+   "Extinction Survivors"
+  ],
+  "iconicAnimals": [
+   "Archaeocyathids (Cambrian)",
+   "Kulindadromeus (Jurassic)",
+   "Psittacosaurus (Cretaceous)",
+   "Woolly rhinoceros (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "cathaysia",
+  "name": "Cathaysia Realm",
+  "category": "Paleocontinent",
+  "description": "The North and South China blocks and Indochina, islands in the Paleo-Tethys.",
+  "abilities": [
+   "Chengjiang",
+   "Karst",
+   "Terrane Assembly"
+  ],
+  "iconicAnimals": [
+   "Myllokunmingia (Cambrian)",
+   "Guiyu (Silurian)",
+   "Keichousaurus (Triassic)",
+   "Sinosauropteryx (Cretaceous)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "gondwana",
+  "name": "Gondwana Realm",
+  "category": "Paleocontinent",
+  "description": "The great southern supercontinent: South America, Africa, Antarctica, India and Australia.",
+  "abilities": [
+   "Continental Jigsaw",
+   "Vast Heartland",
+   "Widespread Species"
+  ],
+  "iconicAnimals": [
+   "Sacabambaspis (Ordovician)",
+   "Mesosaurus (Permian)",
+   "Cynognathus (Triassic)",
+   "Spinosaurus (Cretaceous)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "euramerica",
+  "name": "Euramerica Realm",
+  "category": "Paleocontinent",
+  "description": "Laurussia, the Old Red Sandstone continent formed when Laurentia, Baltica and Avalonia collided.",
+  "abilities": [
+   "Old Red Sandstone",
+   "Landfall Pioneers",
+   "Hutton's Unconformity"
+  ],
+  "iconicAnimals": [
+   "Dunkleosteus (Devonian)",
+   "Tiktaalik (Devonian)",
+   "Arthropleura (Carboniferous)",
+   "Meganeura (Carboniferous)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "pangaea",
+  "name": "Pangaea Realm",
+  "category": "Paleocontinent",
+  "description": "The supercontinent that joined nearly all land from the late Paleozoic to the Early Jurassic.",
+  "abilities": [
+   "Recovery Pioneers",
+   "Megamonsoon Interior",
+   "Open Continent"
+  ],
+  "iconicAnimals": [
+   "Dimetrodon (Permian)",
+   "Scutosaurus (Permian)",
+   "Coelophysis (Triassic)",
+   "Dilophosaurus (Jurassic)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "laurasia",
+  "name": "Laurasia Realm",
+  "category": "Paleocontinent",
+  "description": "The northern supercontinent left after Pangaea split: North America and Eurasia.",
+  "abilities": [
+   "Holarctic",
+   "Temperate Woodland",
+   "Northern Seasons"
+  ],
+  "iconicAnimals": [
+   "Megalosaurus (Jurassic)",
+   "Velociraptor (Cretaceous)",
+   "Andrewsarchus (Paleogene)",
+   "Paraceratherium (Paleogene)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "tethys",
+  "name": "Tethys Realm",
+  "category": "Ancient ocean",
+  "description": "The warm tropical ocean between Laurasia and Gondwana; its remnant is the Mediterranean.",
+  "abilities": [
+   "Warm Seaway",
+   "Seaway Exchange",
+   "Mediterranean Remnant"
+  ],
+  "iconicAnimals": [
+   "Tanystropheus (Triassic)",
+   "Ichthyosaurus (Jurassic)",
+   "Mosasaurus (Cretaceous)",
+   "Basilosaurus (Paleogene)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "panthalassa",
+  "name": "Panthalassa Realm",
+  "category": "Ancient ocean",
+  "description": "The world ocean surrounding Pangaea; the ancestor of the Pacific.",
+  "abilities": [
+   "World Ocean",
+   "Ink and Lightning",
+   "Ring of Fire"
+  ],
+  "iconicAnimals": [
+   "Cameroceras (Ordovician)",
+   "Helicoprion (Permian)",
+   "Shonisaurus (Triassic)",
+   "Leedsichthys (Jurassic)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "zealandia",
+  "name": "Zealandia Realm",
+  "category": "Paleocontinent",
+  "description": "A mostly sunken continent that split from Gondwana; New Zealand is its peak.",
+  "abilities": [
+   "Fragment of Gondwana",
+   "Relict Ark",
+   "No Snakes"
+  ],
+  "iconicAnimals": [
+   "Tuarangisaurus (Cretaceous)",
+   "Heracles (Neogene)",
+   "Giant moa (Quaternary)",
+   "Haast's eagle (Quaternary)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "iapetus",
+  "name": "Iapetus Realm",
+  "category": "Ancient ocean",
+  "description": "The ocean between Laurentia, Baltica and Avalonia, 600 to 420 million years ago; its closing raised the Caledonian and Appalachian mountains.",
+  "abilities": [
+   "Graptolite Drift",
+   "Giant Nautiloids",
+   "Iapetus Suture"
+  ],
+  "iconicAnimals": [
+   "Didymograptus (Ordovician)",
+   "Endoceras (Ordovician)",
+   "Birkenia (Silurian)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "rheic",
+  "name": "Rheic Realm",
+  "category": "Ancient ocean",
+  "description": "The ocean between Gondwana and Laurussia, 480 to 300 million years ago; its closing welded Pangaea together.",
+  "abilities": [
+   "Reef Crevices",
+   "Armoured Fishes",
+   "Kellwasser Survivors"
+  ],
+  "iconicAnimals": [
+   "Walliserops (Devonian)",
+   "Anetoceras (Devonian)",
+   "Cladoselache (Devonian)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "ural",
+  "name": "Ural Realm",
+  "category": "Paleocontinent",
+  "description": "Where Baltica met Siberia: the Ural Ocean between them closed about 300 million years ago and raised the Ural Mountains, the seam between Europe and Asia.",
+  "abilities": [
+   "Uralian Seaway",
+   "Last Stitch of Pangaea",
+   "Red Beds of Perm"
+  ],
+  "iconicAnimals": [
+   "Estemmenosuchus (Permian)",
+   "Titanophoneus (Permian)",
+   "Inostrancevia (Permian)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "mozambique",
+  "name": "Mozambique Ocean Realm",
+  "category": "Ancient ocean",
+  "description": "The ocean whose closing, about 550 million years ago, assembled Gondwana and raised the East African mountains; the first animal skeletons grew on its shores.",
+  "abilities": [
+   "First Predators",
+   "Nama Reefs",
+   "Gondwana Assembly"
+  ],
+  "iconicAnimals": [
+   "Cloudina (Ediacaran)",
+   "Namacalathus (Ediacaran)",
+   "Ernietta (Ediacaran)",
+   "Pteridinium (Ediacaran)"
+  ]
+ },
+ {
+  "kind": "realm",
+  "id": "mongolokhotsk",
+  "name": "Mongol-Okhotsk Realm",
+  "category": "Ancient ocean",
+  "description": "A gulf of Panthalassa between Siberia and Mongolia–North China that closed from west to east like scissors until the Jurassic; the Yanliao forests grew on its shores.",
+  "abilities": [
+   "Closing Gulf",
+   "Closing Jaws",
+   "Yanliao Forests"
+  ],
+  "iconicAnimals": [
+   "Castorocauda (Jurassic)",
+   "Anchiornis (Jurassic)",
+   "Darwinopterus (Jurassic)",
+   "Juramaia (Jurassic)"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "tube_reef",
+  "name": "Tube reef",
+  "description": "A thicket of tiny mineral tubes, the first reefs built by animals, in the last seas of the Ediacaran. Its animals hide among the tubes.",
+  "builtBy": [
+   "Tubular animal"
+  ],
+  "terrains": [
+   "SaltWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "sponge_reef",
+  "name": "Sponge reef",
+  "description": "Sponges and archaeocyathans grown into mounds and walls on the seabed. They strain the water clean and shelter small animals.",
+  "builtBy": [
+   "Sponge",
+   "Demosponge",
+   "Archaeocyath"
+  ],
+  "terrains": [
+   "SaltWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "coral_reef",
+  "name": "Coral reef",
+  "description": "Generations of corals built on one another's skeletons into a reef, the richest place in the sea. Its crevices shelter animals and it feeds a crowd of grazers and filter feeders.",
+  "builtBy": [
+   "Coral",
+   "Coralomorph",
+   "Rugose coral",
+   "Tabulate coral",
+   "Stony coral"
+  ],
+  "terrains": [
+   "SaltWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "crinoid_garden",
+  "name": "Crinoid garden",
+  "description": "A meadow of sea lilies and lace-like bryozoans swaying on the seabed. Over millions of years their skeletons piled up into whole layers of limestone.",
+  "builtBy": [
+   "Crinoid",
+   "Bryozoan"
+  ],
+  "terrains": [
+   "SaltWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "foram_bank",
+  "name": "Nummulite bank",
+  "description": "Banks of coin-sized shells of giant single-celled foraminifera, heaped up in warm shallow seas. The limestone of the pyramids of Giza is made of them.",
+  "builtBy": [
+   "Foraminifer"
+  ],
+  "terrains": [
+   "SaltWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "brachiopod_bank",
+  "name": "Brachiopod bank",
+  "description": "Lamp shells crowded on the seabed, the shellfish of the Paleozoic seas. In the Permian, Leptodus and its kin even grew into reefs.",
+  "builtBy": [
+   "Lingulid brachiopod",
+   "Spiriferid brachiopod",
+   "Productid brachiopod",
+   "Orthide brachiopod",
+   "Pentamerid brachiopod",
+   "Strophomenid brachiopod"
+  ],
+  "terrains": [
+   "SaltWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "shell_bank",
+  "name": "Shell bank",
+  "description": "Bivalves cemented on top of one another into banks and reefs, as oysters do today and the rudists did in the warm Cretaceous seas. Hard shelter, and calm water to recover in.",
+  "builtBy": [
+   "Rudist",
+   "Giant clam",
+   "Scallop",
+   "Early bivalve",
+   "Bivalve"
+  ],
+  "terrains": [
+   "SaltWater",
+   "FreshWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "bioturbated_seabed",
+  "name": "Bioturbated seabed",
+  "description": "Mud dug through and through by burrowing animals, the Cambrian substrate revolution that ended the age of microbial mats. Burrows hide their makers and stir food into the water.",
+  "builtBy": [
+   "Burrower"
+  ],
+  "terrains": [
+   "SaltWater",
+   "FreshWater"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "termite_mound",
+  "name": "Termite mound",
+  "description": "A tower of earth taller than a person, cooled by its own air shafts, with fungus gardens inside that feed millions of termites.",
+  "builtBy": [
+   "Termite"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "ant_nest",
+  "name": "Ant nest",
+  "description": "Chambers and tunnels deep in the ground, with the fungus gardens of leafcutter ants. A colony defends it with its life.",
+  "builtBy": [
+   "Ant"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "beehive",
+  "name": "Beehive",
+  "description": "Combs of wax in a hollow tree, filled with honey and pollen. Its stores see the colony through hard times.",
+  "builtBy": [
+   "Bee",
+   "Early bee"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "spider_web",
+  "name": "Spider web",
+  "description": "Orb webs of silk strung between plants, stronger for their weight than steel. Whatever blunders into them is held fast.",
+  "builtBy": [
+   "Orb-weaver spider",
+   "attercopus_fimbriunguis"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "glowworm_grotto",
+  "name": "Glowworm grotto",
+  "description": "A damp cave whose ceiling glitters with the blue lights of fungus gnat larvae, each hanging sticky threads to catch what the light draws in.",
+  "builtBy": [
+   "arachnocampa_luminosa"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "beaver_pond",
+  "name": "Beaver pond",
+  "description": "A dam of logs and mud that floods a valley into a pond, with the family's lodge in the middle. A whole wetland grows up around it.",
+  "builtBy": [
+   "castoroides_ohioensis",
+   "castorocauda_lutrasimilis"
+  ],
+  "terrains": [
+   "FreshWater",
+   "Wetland",
+   "Plain"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "gator_hole",
+  "name": "Gator hole",
+  "description": "A pool dug and kept open by a crocodilian. In the dry season it is the last water for miles, and the whole wetland's life crowds round it.",
+  "builtBy": [
+   "Crocodilian"
+  ],
+  "terrains": [
+   "FreshWater",
+   "Wetland"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "wallow",
+  "name": "Wallow",
+  "description": "Waterholes dug in dry riverbeds by elephants' tusks and feet, and mud wallows trampled by hippos and bison. Other animals drink there long after the diggers have gone.",
+  "builtBy": [
+   "Proboscidean",
+   "Hippopotamid",
+   "bison_priscus"
+  ],
+  "terrains": [
+   "Land",
+   "FreshWater",
+   "Wetland"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "bat_roost",
+  "name": "Bat roost",
+  "description": "A cave where bats hang in their thousands. Their guano feeds a whole cave world of beetles, millipedes and moulds.",
+  "builtBy": [
+   "Bat"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "burrow_warren",
+  "name": "Burrow warren",
+  "description": "A maze of burrows dug into the ground, cool in the heat and safe from predators: the spiral burrows of Diictodon, the tunnels of mole rats and armadillos.",
+  "builtBy": [
+   "lystrosaurus_murrayi",
+   "Burrower"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ },
+ {
+  "kind": "biowork",
+  "id": "nesting_ground",
+  "name": "Nesting ground",
+  "description": "Nests packed side by side, where the colony lays its eggs and raises its young together: Maiasaura on the plains of Montana, penguins and flamingos today. Their droppings feed the water around them.",
+  "builtBy": [
+   "Flamingo",
+   "maiasaura_peeblesorum"
+  ],
+  "terrains": [
+   "Land"
+  ]
+ }
+]

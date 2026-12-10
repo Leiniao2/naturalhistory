@@ -1,0 +1,579 @@
+[
+ {
+  "kind": "function",
+  "id": "rib_breathing",
+  "name": "Rib Breathing",
+  "branch": "Respiratory System",
+  "from": "Carboniferous",
+  "needs": [
+   "Throat Pumping"
+  ],
+  "description": "Expanding the ribcage to draw air in (amniotes)."
+ },
+ {
+  "kind": "function",
+  "id": "diaphragm",
+  "name": "Diaphragm",
+  "branch": "Respiratory System",
+  "from": "Permian",
+  "needs": [
+   "Rib Breathing"
+  ],
+  "description": "A muscle sheet for powerful breathing (synapsids)."
+ },
+ {
+  "kind": "function",
+  "id": "turbinates",
+  "name": "Turbinates",
+  "branch": "Respiratory System",
+  "from": "Permian",
+  "needs": [
+   "Diaphragm"
+  ],
+  "description": "Scrolled nose bones that warm and moisten the air (warm-blooded animals)."
+ },
+ {
+  "kind": "function",
+  "id": "air_sacs",
+  "name": "Air Sacs",
+  "branch": "Respiratory System",
+  "from": "Triassic",
+  "needs": [
+   "Rib Breathing"
+  ],
+  "description": "Air flows one way through the lungs (dinosaurs, birds)."
+ },
+ {
+  "kind": "function",
+  "id": "plastron_gill",
+  "name": "Bubble Gill",
+  "branch": "Respiratory System",
+  "from": "Cretaceous",
+  "needs": [
+   "Spiracles"
+  ],
+  "description": "Breathing from a film of air held under water (water beetles)."
+ },
+ {
+  "kind": "function",
+  "id": "syrinx",
+  "name": "Syrinx",
+  "branch": "Respiratory System",
+  "from": "Cretaceous",
+  "needs": [
+   "Air Sacs"
+  ],
+  "description": "The twin voice box of birds."
+ },
+ {
+  "kind": "function",
+  "id": "labyrinth_organ",
+  "name": "Labyrinth Organ",
+  "branch": "Respiratory System",
+  "from": "Paleogene",
+  "needs": [
+   "Gill Cover"
+  ],
+  "description": "A folded chamber above the gills for breathing air (gouramis)."
+ },
+ {
+  "kind": "function",
+  "id": "blind_gut",
+  "name": "Blind Gut",
+  "branch": "Digestive System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "A sac with one opening, like a sea anemone's."
+ },
+ {
+  "kind": "function",
+  "id": "through_gut",
+  "name": "Through-gut",
+  "branch": "Digestive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Blind Gut"
+  ],
+  "description": "A mouth at one end and an anus at the other."
+ },
+ {
+  "kind": "function",
+  "id": "filter_apparatus",
+  "name": "Filter Apparatus",
+  "branch": "Digestive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Through-gut"
+  ],
+  "description": "Mucus nets or gill rakers strain food from water."
+ },
+ {
+  "kind": "function",
+  "id": "radula",
+  "name": "Radula",
+  "branch": "Digestive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Through-gut"
+  ],
+  "description": "A rasping tongue-ribbon (molluscs)."
+ },
+ {
+  "kind": "function",
+  "id": "mandibles",
+  "name": "Mandibles",
+  "branch": "Digestive System",
+  "from": "Ediacaran",
+  "needs": [
+   "Through-gut"
+  ],
+  "description": "Biting jaws of arthropods."
+ },
+ {
+  "kind": "function",
+  "id": "jaws",
+  "name": "Jaws",
+  "branch": "Digestive System",
+  "from": "Silurian",
+  "needs": [
+   "Filter Apparatus"
+  ],
+  "description": "Hinged jaws made from gill arches, so prey can be grabbed."
+ },
+ {
+  "kind": "function",
+  "id": "gizzard",
+  "name": "Gizzard",
+  "branch": "Digestive System",
+  "from": "Silurian",
+  "needs": [
+   "Through-gut"
+  ],
+  "description": "A muscular stomach that grinds food."
+ },
+ {
+  "kind": "function",
+  "id": "acid_stomach",
+  "name": "Acid Stomach",
+  "branch": "Digestive System",
+  "from": "Silurian",
+  "needs": [
+   "Jaws"
+  ],
+  "description": "An acidic stomach digests large prey (jawed vertebrates)."
+ },
+ {
+  "kind": "function",
+  "id": "teeth",
+  "name": "Teeth",
+  "branch": "Digestive System",
+  "from": "Silurian",
+  "needs": [
+   "Jaws"
+  ],
+  "description": "Hard teeth for gripping and cutting."
+ },
+ {
+  "kind": "function",
+  "id": "spiral_valve",
+  "name": "Spiral Valve",
+  "branch": "Digestive System",
+  "from": "Silurian",
+  "needs": [
+   "Acid Stomach"
+  ],
+  "description": "A corkscrew intestine packs in more surface (sharks)."
+ },
+ {
+  "kind": "function",
+  "id": "tooth_replacement",
+  "name": "Tooth Replacement",
+  "branch": "Digestive System",
+  "from": "Devonian",
+  "needs": [
+   "Teeth"
+  ],
+  "description": "Lost teeth are replaced all through life (sharks, reptiles)."
+ },
+ {
+  "kind": "function",
+  "id": "hindgut_fermentation",
+  "name": "Hindgut Fermentation",
+  "branch": "Digestive System",
+  "from": "Permian",
+  "needs": [
+   "Acid Stomach"
+  ],
+  "description": "Microbes in an enlarged gut break down plant fibre."
+ },
+ {
+  "kind": "function",
+  "id": "differentiated_teeth",
+  "name": "Differentiated Teeth",
+  "branch": "Digestive System",
+  "from": "Permian",
+  "needs": [
+   "Teeth"
+  ],
+  "description": "Incisors, canines and molars for different jobs."
+ },
+ {
+  "kind": "function",
+  "id": "venom_glands",
+  "name": "Venom Glands",
+  "branch": "Digestive System",
+  "from": "Silurian",
+  "needs": [
+   "Through-gut"
+  ],
+  "description": "Glands that make venom, delivered by fangs, stings or grooved teeth (scorpions, centipedes, snakes)."
+ },
+ {
+  "kind": "function",
+  "id": "secondary_palate",
+  "name": "Secondary Palate",
+  "branch": "Digestive System",
+  "from": "Triassic",
+  "needs": [
+   "Differentiated Teeth"
+  ],
+  "description": "A bony roof to the mouth: breathe while chewing."
+ },
+ {
+  "kind": "function",
+  "id": "gastroliths",
+  "name": "Gastroliths",
+  "branch": "Digestive System",
+  "from": "Jurassic",
+  "needs": [
+   "Gizzard"
+  ],
+  "description": "Swallowed stones grind food (sauropods, birds)."
+ },
+ {
+  "kind": "function",
+  "id": "beak",
+  "name": "Beak",
+  "branch": "Digestive System",
+  "from": "Jurassic",
+  "needs": [
+   "Teeth"
+  ],
+  "description": "A toothless keratin beak (turtles, birds, ceratopsians)."
+ },
+ {
+  "kind": "function",
+  "id": "cusped_molars",
+  "name": "Cusped Molars",
+  "branch": "Digestive System",
+  "from": "Jurassic",
+  "needs": [
+   "Differentiated Teeth"
+  ],
+  "description": "Molars that both slice and crush (mammals)."
+ },
+ {
+  "kind": "function",
+  "id": "dental_batteries",
+  "name": "Dental Batteries",
+  "branch": "Digestive System",
+  "from": "Cretaceous",
+  "needs": [
+   "Tooth Replacement"
+  ],
+  "description": "Hundreds of stacked teeth grind tough plants (hadrosaurs)."
+ },
+ {
+  "kind": "function",
+  "id": "rumen",
+  "name": "Rumen",
+  "branch": "Digestive System",
+  "from": "Paleogene",
+  "needs": [
+   "Hindgut Fermentation"
+  ],
+  "description": "A many-chambered stomach for chewing the cud (ruminants)."
+ },
+ {
+  "kind": "function",
+  "id": "diffusion_waste",
+  "name": "Diffusion",
+  "branch": "Excretory System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Waste simply leaks out through the thin body wall."
+ },
+ {
+  "kind": "function",
+  "id": "osmoconformity",
+  "name": "Osmoconformity",
+  "branch": "Excretory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Diffusion"
+  ],
+  "description": "Body fluids as salty as the sea, so there is no water balance to fight for (most marine invertebrates)."
+ },
+ {
+  "kind": "function",
+  "id": "nephridia",
+  "name": "Nephridia",
+  "branch": "Excretory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Diffusion"
+  ],
+  "description": "Paired tubules in each segment filter the body fluid (worms)."
+ },
+ {
+  "kind": "function",
+  "id": "flame_cells",
+  "name": "Flame Cells",
+  "branch": "Excretory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Diffusion"
+  ],
+  "description": "Beating cilia draw fluid into fine tubules (flatworms)."
+ },
+ {
+  "kind": "function",
+  "id": "ammonia_excretion",
+  "name": "Ammonia Excretion",
+  "branch": "Excretory System",
+  "from": "Ediacaran",
+  "needs": [
+   "Nephridia"
+  ],
+  "description": "Toxic ammonia is flushed away with plenty of water: cheap in the sea."
+ },
+ {
+  "kind": "function",
+  "id": "antennal_glands",
+  "name": "Antennal Glands",
+  "branch": "Excretory System",
+  "from": "Ordovician",
+  "needs": [
+   "Nephridia"
+  ],
+  "description": "Kidney-like glands at the base of the antennae (crustaceans)."
+ },
+ {
+  "kind": "function",
+  "id": "pronephros",
+  "name": "Head Kidney",
+  "branch": "Excretory System",
+  "from": "Ordovician",
+  "needs": [
+   "Nephridia"
+  ],
+  "description": "The first vertebrate kidney: a few tubules just behind the head."
+ },
+ {
+  "kind": "function",
+  "id": "glomerular_kidney",
+  "name": "Filtering Kidney",
+  "branch": "Excretory System",
+  "from": "Silurian",
+  "needs": [
+   "Head Kidney"
+  ],
+  "description": "Kidneys filter waste out of the blood."
+ },
+ {
+  "kind": "function",
+  "id": "malpighian_tubules",
+  "name": "Malpighian Tubules",
+  "branch": "Excretory System",
+  "from": "Silurian",
+  "needs": [
+   "Nephridia"
+  ],
+  "description": "Tubules pull waste out of the body fluid into the gut (insects, spiders)."
+ },
+ {
+  "kind": "function",
+  "id": "gill_salt_cells",
+  "name": "Gill Salt Cells",
+  "branch": "Excretory System",
+  "from": "Silurian",
+  "needs": [
+   "Ammonia Excretion"
+  ],
+  "description": "Cells in the gills pump salt in or out, for life in fresh or salt water."
+ },
+ {
+  "kind": "function",
+  "id": "detox_liver",
+  "name": "Detoxifying Liver",
+  "branch": "Excretory System",
+  "from": "Silurian",
+  "needs": [
+   "Ammonia Excretion"
+  ],
+  "description": "A liver that breaks down poisons and worn-out blood for disposal."
+ },
+ {
+  "kind": "function",
+  "id": "urinary_bladder",
+  "name": "Urinary Bladder",
+  "branch": "Excretory System",
+  "from": "Devonian",
+  "needs": [
+   "Filtering Kidney"
+  ],
+  "description": "Stores urine and lets water be taken back (tetrapods)."
+ },
+ {
+  "kind": "function",
+  "id": "urea_cycle",
+  "name": "Urea",
+  "branch": "Excretory System",
+  "from": "Devonian",
+  "needs": [
+   "Filtering Kidney"
+  ],
+  "description": "Ammonia is turned into urea, which is less toxic and needs less water (amphibians, sharks)."
+ },
+ {
+  "kind": "function",
+  "id": "rectal_gland",
+  "name": "Rectal Gland",
+  "branch": "Excretory System",
+  "from": "Devonian",
+  "needs": [
+   "Gill Salt Cells"
+  ],
+  "description": "A gland that pumps out excess salt (sharks)."
+ },
+ {
+  "kind": "function",
+  "id": "water_saving_rectum",
+  "name": "Water-saving Rectum",
+  "branch": "Excretory System",
+  "from": "Carboniferous",
+  "needs": [
+   "Malpighian Tubules"
+  ],
+  "description": "Almost every drop of water is recovered from the waste (desert beetles)."
+ },
+ {
+  "kind": "function",
+  "id": "uric_acid",
+  "name": "Uric Acid Waste",
+  "branch": "Excretory System",
+  "from": "Carboniferous",
+  "needs": [
+   "Urea"
+  ],
+  "description": "Water-saving solid waste (reptiles, birds, insects)."
+ },
+ {
+  "kind": "function",
+  "id": "metanephros",
+  "name": "Back Kidney",
+  "branch": "Excretory System",
+  "from": "Carboniferous",
+  "needs": [
+   "Filtering Kidney"
+  ],
+  "description": "A compact kidney with many more filtering units (amniotes)."
+ },
+ {
+  "kind": "function",
+  "id": "salt_glands",
+  "name": "Salt Glands",
+  "branch": "Excretory System",
+  "from": "Triassic",
+  "needs": [
+   "Gill Salt Cells"
+  ],
+  "description": "Glands that get rid of excess salt (marine reptiles, seabirds)."
+ },
+ {
+  "kind": "function",
+  "id": "loop_of_henle",
+  "name": "Loop of Henle",
+  "branch": "Excretory System",
+  "from": "Jurassic",
+  "needs": [
+   "Back Kidney"
+  ],
+  "description": "Concentrated urine saves water (mammals, birds)."
+ },
+ {
+  "kind": "function",
+  "id": "desert_kidneys",
+  "name": "Desert Kidneys",
+  "branch": "Excretory System",
+  "from": "Neogene",
+  "needs": [
+   "Loop of Henle"
+  ],
+  "description": "Kidneys so efficient the animal never needs to drink (kangaroo rats)."
+ },
+ {
+  "kind": "function",
+  "id": "hormone_signalling",
+  "name": "Hormone Signalling",
+  "branch": "Endocrine System",
+  "from": "Ediacaran",
+  "needs": [],
+  "description": "Cells release chemical messages carried in body fluids."
+ },
+ {
+  "kind": "function",
+  "id": "neurosecretory_cells",
+  "name": "Neurosecretory Cells",
+  "branch": "Endocrine System",
+  "from": "Ediacaran",
+  "needs": [
+   "Hormone Signalling"
+  ],
+  "description": "Nerve cells that release hormones."
+ },
+ {
+  "kind": "function",
+  "id": "insulin_signalling",
+  "name": "Insulin Signalling",
+  "branch": "Endocrine System",
+  "from": "Ediacaran",
+  "needs": [
+   "Hormone Signalling"
+  ],
+  "description": "Hormones that control growth and the use of sugar."
+ },
+ {
+  "kind": "function",
+  "id": "moulting_hormone",
+  "name": "Moulting Hormone",
+  "branch": "Endocrine System",
+  "from": "Ediacaran",
+  "needs": [
+   "Neurosecretory Cells"
+  ],
+  "description": "Ecdysone decides when an arthropod moults."
+ },
+ {
+  "kind": "function",
+  "id": "pituitary",
+  "name": "Pituitary Gland",
+  "branch": "Endocrine System",
+  "from": "Ordovician",
+  "needs": [
+   "Neurosecretory Cells"
+  ],
+  "description": "The master gland under the brain."
+ },
+ {
+  "kind": "function",
+  "id": "pineal_clock",
+  "name": "Pineal Clock",
+  "branch": "Endocrine System",
+  "from": "Ordovician",
+  "needs": [
+   "Neurosecretory Cells"
+  ],
+  "description": "Melatonin keeps track of day length and season."
+ }
+]

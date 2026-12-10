@@ -106,7 +106,7 @@
       "colonySize": 3,
       "mapScale": 0.6,
       "genes": [],
-      "description": "A flat, ribbed oval, usually a few centimetres to about 20 cm long (the giant 1.4 m specimens are usually placed in Dickinsonia rex), that grazed microbial mats; fat molecules in its fossils show it was an animal."
+      "description": "One of the best-known animals of the Ediacaran, found in rocks about 558 to 550 million years old in South Australia and on the White Sea coast of Russia. Its body was a flat, ribbed oval, usually a few centimetres to about 20 cm long; the giant specimens of up to 1.4 m are usually placed in Dickinsonia rex. It had no known mouth or gut and probably digested the microbial mats it lay on through its underside, then moved on, leaving faint feeding prints. Long mistaken for a lichen or a giant single cell, it was shown to be an animal in 2018 by cholesterol-type fat molecules preserved in its fossils."
     },
     {
       "id": "yorgia_waggoneri",
@@ -128,7 +128,7 @@
       "colonySize": 3,
       "mapScale": 0.6,
       "genes": [],
-      "description": "A broad, quilted Ediacaran animal that left trails of feeding marks on the mats."
+      "description": "A broad, quilted animal of the Ediacaran, best known from rocks about 555 million years old on the White Sea coast of Russia, and also reported from South Australia. Its flat, rounded body reached about 25 cm and was divided into many fine segments that were offset between the left and right sides rather than paired. It seems to have lain on the microbial mats, digested them through its underside and then shifted along, leaving trails of feeding marks; some fossils end in the body of the animal that made them. Like Dickinsonia, it is thought to belong to the proarticulates, an extinct group of early animals with no living descendants."
     },
     {
       "id": "spriggina_floundersi",
@@ -150,7 +150,7 @@
       "colonySize": 4,
       "mapScale": 0.55,
       "genes": [],
-      "description": "A small segmented animal with a horseshoe-shaped head, once thought to be an early arthropod."
+      "description": "A small segmented animal of the Ediacaran, about 3 cm long, found in rocks some 555 million years old in the Ediacara Hills of South Australia. Its body was a row of chevron-shaped segments behind a horseshoe-shaped head shield, which led many researchers to see it as an early arthropod or a relative of the trilobites. Closer study showed that its segments are offset from side to side rather than paired, and no legs or eyes have ever been found, so its true place among early animals is still debated. It is named after the geologist Reg Sprigg, who discovered the Ediacara fossils, and it is the official fossil emblem of South Australia."
     },
     {
       "id": "kimberella_quadrata",
@@ -172,7 +172,7 @@
       "colonySize": 4,
       "mapScale": 0.55,
       "genes": [],
-      "description": "A slug-like animal that scraped microbial mats with a toothed proboscis; perhaps an early relative of molluscs."
+      "description": "A slug-like animal of the Ediacaran, up to about 10–15 cm long, known from hundreds of fossils about 555 million years old on the White Sea coast of Russia and from South Australia. It had a soft, oval body under a tough, unmineralised shell-like covering, a muscular foot and a frilled margin. It fed by scraping microbial mats with a toothed proboscis, leaving fan-shaped sets of paired scratch marks beside some of its fossils. First mistaken for a box jellyfish, it is now seen as perhaps an early relative of molluscs, and it is one of the strongest cases for a bilaterian animal before the Cambrian."
     },
     {
       "id": "ikaria_wariootia",
@@ -194,7 +194,7 @@
       "colonySize": 4,
       "mapScale": 0.5,
       "genes": [],
-      "description": "A grain-sized burrower, one of the earliest known bilaterian animals, with a front, a back and a gut."
+      "description": "A grain-sized burrower of the Ediacaran, described in 2020 from rocks about 555 million years old at Nilpena in South Australia. It was only about 2 to 7 mm long, roughly the size and shape of a grain of rice, and is known from impressions found at the ends of tiny burrows. One of the earliest known bilaterian animals, it had a front, a back and a gut, and it probably wriggled through the sediment just beneath the microbial mats, eating organic matter as it went. Its burrows had been known for decades before the animal itself was identified, and it may resemble the ancestor of most living animals."
     },
     {
       "id": "charnia_masoni",
@@ -216,7 +216,7 @@
       "colonySize": 3,
       "mapScale": 0.45,
       "genes": [],
-      "description": "A deep-sea frond anchored by a disc; the first Precambrian fossil recognised, found in Charnwood Forest."
+      "description": "A feather-like frond of the Ediacaran, found in rocks about 562 million years old in Charnwood Forest, Leicestershire, England, and later in Newfoundland, Russia and elsewhere. It stood up to about 30 cm or more in deep, quiet water far below the reach of light, anchored to the seafloor by a disc. Its frond was built of repeated branches that divided again in a self-similar, fractal pattern, typical of the extinct rangeomorphs, and it probably took in food particles or dissolved nutrients from the water. Spotted by the schoolgirl Tina Negus and then by the schoolboy Roger Mason in the 1950s, it was the first fossil recognised as Precambrian, proving that complex life existed before the Cambrian."
     },
     {
       "id": "tribrachidium_heraldicum",
@@ -238,7 +238,7 @@
       "colonySize": 4,
       "mapScale": 0.5,
       "genes": [],
-      "description": "A disc with three curved arms: a body plan found in no living animal."
+      "description": "A small, button-like animal of the Ediacaran, a few centimetres across, known from rocks about 555 million years old in South Australia and on the White Sea coast of Russia. Its domed disc bore three curved, hooked arms that swirled out from the centre, giving it threefold symmetry: a body plan found in no living animal. Computer models of water flowing over it suggest that its shape steered particles towards the centre, so it was probably a suspension feeder that lived fixed to the seafloor. It belongs to the trilobozoans, an extinct Ediacaran group whose relationship to later animals remains unknown."
     },
     {
       "id": "cloudina_hartmannae",
@@ -260,7 +260,7 @@
       "colonySize": 3,
       "mapScale": 0.45,
       "genes": [],
-      "description": "Stacked cone-in-cone tubes: one of the first animals with a mineral skeleton and the first reef builder."
+      "description": "A tiny tube-dwelling animal of the latest Ediacaran, about 550 to 539 million years ago, first described from the Nama Group of Namibia and since found on almost every continent. Its tube, a few millimetres wide and up to a few centimetres long, was built of stacked cone-in-cone collars of calcium carbonate, making it one of the first animals with a mineral skeleton. In Namibia its tubes grew cemented together into small reefs, perhaps the first reefs built by animals. Some tubes from China carry small round bore-holes, among the oldest evidence of predators attacking prey. What kind of animal made the tube is still unknown, though a worm-like filter feeder is often suggested."
     },
     {
       "id": "trilobite",
@@ -311,7 +311,7 @@
         { "gene": "carnivory", "expression": 0.8 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "A Cambrian apex predator from the Burgess Shale: a stem-group arthropod with grasping frontal appendages and large compound eyes."
+      "description": "The best-known radiodont, an apex predator of the Cambrian seas about 508 million years ago, first found in the Burgess Shale of British Columbia, Canada. Recent estimates put large individuals at about 38 cm long, giants among the animals of their time. It swam by rippling rows of flaps along its sides, spotted prey with large compound eyes on stalks, and seized it with a pair of spiny grasping appendages in front of a round mouth ringed with plates. Its grasping appendages were first described in 1892 as the tail of a shrimp-like animal, and only in the 1980s was it realised that they belonged to a single large predator. It is a stem-group arthropod, an early offshoot of the lineage that led to insects, spiders and crustaceans."
     },
     {
       "id": "opabinia",
@@ -386,7 +386,7 @@
         { "gene": "filter_feeding", "expression": 0.6 },
         { "gene": "lateral_line", "expression": 0.2 }
       ],
-      "description": "An early chordate with a notochord and zig-zag muscle blocks, related to the ancestors of all vertebrates."
+      "description": "An early chordate from the Burgess Shale of British Columbia, Canada, about 508 million years old, in the middle of the Cambrian. It was a small, flattened, ribbon-like swimmer about 4 cm long, with a tiny head bearing a pair of tentacles, a notochord stiffening its back and a series of zig-zag muscle blocks along its body. It probably swam by side-to-side undulation and filtered small food particles from the water. First described by Charles Walcott in 1911 as a worm, it was made famous by Stephen Jay Gould as a possible ancestor of vertebrates; it is now seen as related to, rather than directly ancestral to, the ancestors of all vertebrates."
     },
     {
       "id": "haikouichthys",
@@ -410,7 +410,7 @@
         { "gene": "vision_acuity", "expression": 0.3 },
         { "gene": "lateral_line", "expression": 0.3 }
       ],
-      "description": "One of the earliest known vertebrates, from the Chengjiang biota of China: a tiny jawless fish with eyes and a skull of cartilage."
+      "description": "One of the earliest known vertebrates, a tiny jawless fish about 2.5 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, early in the Cambrian. Described in 1999, it had a distinct head with a pair of eyes and a skull of cartilage, a row of gill pouches, zig-zag muscle blocks and a fin along its back. It probably swam near the seafloor, taking in small food particles. Hundreds of specimens are now known, and together with its close relative Myllokunmingia it shows that the vertebrate lineage had already appeared during the Cambrian explosion of animal life."
     },
     {
       "id": "cameroceras",
@@ -483,7 +483,7 @@
         { "gene": "asexual_reproduction", "expression": 0.8 },
         { "gene": "reproduction_rate", "expression": 0.8 }
       ],
-      "description": "A slipper-shaped ciliate about a quarter of a millimetre long, rowing through ponds on thousands of beating cilia and sweeping bacteria into its oral groove. Like most protists it leaves no fossils; it stands in for the ancient freshwater plankton."
+      "description": "A slipper-shaped ciliate about a quarter of a millimetre long, common in ponds, ditches and slow streams around the world. Its single cell is covered in thousands of cilia that beat in coordinated waves, rowing it along as it spins on its long axis and sweeping bacteria into its oral groove, where they are packed into food vacuoles. It has two kinds of nucleus, a large one that runs the cell and a small one used when two cells exchange genes, and contractile vacuoles that pump out excess water. Like most protists it leaves no fossils; it stands in for the ancient freshwater plankton."
     },
     {
       "id": "amoeba",
@@ -510,7 +510,7 @@
         { "gene": "chemoreception", "expression": 0.4 },
         { "gene": "regeneration", "expression": 0.5 }
       ],
-      "description": "A shapeless single cell that crawls by flowing into finger-like pseudopods and engulfs bacteria, algae and smaller protists whole. Soft-bodied amoebae leave almost no fossil record, so it stands in for the ancient protists of every age."
+      "description": "A large freshwater amoeba, up to about 0.7 mm across and just visible to the naked eye, that lives on the bottom of ponds and slow streams. Its shapeless single cell crawls by flowing into finger-like pseudopods and engulfs bacteria, algae and smaller protists whole, enclosing each in a food vacuole. It reproduces simply by dividing in two, and a contractile vacuole pumps out the water that constantly seeps in. Its name comes from Proteus, the shape-changing sea god of Greek myth. Soft-bodied amoebae leave almost no fossil record, so it stands in for the ancient protists of every age."
     },
     {
       "id": "choanoflagellate",
@@ -1056,7 +1056,7 @@
         { "gene": "cold_tolerance", "expression": 0.6 },
         { "gene": "parental_care", "expression": 0.8 }
       ],
-      "description": "The bird with the longest wingspan alive, over three metres. It can glide for hours over the Southern Ocean without flapping, feeding on squid and fish, and returns to sub-Antarctic islands to raise a single chick every two years."
+      "description": "The bird with the longest wingspan alive, regularly over three metres from tip to tip. It spends most of its life over the Southern Ocean, where it can glide for hours without flapping by dynamic soaring, using the stronger wind a little above the waves, and tracked birds have covered thousands of kilometres in a few days. It feeds on squid and fish, often seizing them at the surface at night. Pairs usually stay together for life and return to sub-Antarctic islands such as South Georgia to raise a single chick, which takes about a year to fledge, so they breed only every two years. Many are drowned on longline fishing hooks, and the species is listed as vulnerable."
     },
     {
       "id": "giant_panda",
@@ -1158,7 +1158,7 @@
         { "gene": "reproduction_rate", "expression": 0.7 },
         { "gene": "camouflage", "expression": 0.3 }
       ],
-      "description": "A large golden orb-weaver from East Asia, now spreading across the south-eastern United States. Females spin webs up to a metre across from golden silk; young spiders disperse by 'ballooning' on silk threads carried by the wind."
+      "description": "A large golden orb-weaver native to Japan, Korea, China and Taiwan, and now spreading across the south-eastern United States, where it was first noticed in Georgia around 2013. Females have bodies up to about 2.5 cm long, banded in yellow and blue-black with red marks underneath, while the males are far smaller. Females spin webs up to a metre across from golden silk, often with extra layers in front and behind, and catch flying insects in them. Young spiders disperse by 'ballooning' on silk threads carried by the wind, which helps explain how fast the species is spreading. Its name comes from the Jorōgumo, a spider spirit of Japanese folklore."
     },
     {
       "id": "nephila_jurassica",
@@ -1213,7 +1213,7 @@
         { "gene": "swimming_speed", "expression": 0.3 },
         { "gene": "carnivory", "expression": 0.7 }
       ],
-      "description": "A sparrow-sized bird of Eurasian rivers and lakes that watches from a low perch, then plunges headfirst into the water after small fish. Its brilliant blue is structural colour, made by light scattering in the feathers rather than by pigment."
+      "description": "A sparrow-sized bird, about 16 cm long, of rivers, streams and lakes across Europe, Asia and North Africa. It watches from a low perch, then plunges headfirst into the water after small fish, and often beats its catch against a branch before swallowing it head first. Its brilliant blue back is structural colour, made by light scattering in the feathers rather than by pigment, while its orange underparts are coloured by pigment. Pairs dig nest tunnels up to about a metre long into earth banks beside the water and may raise two or more broods a year. Hard winters that freeze the water can kill large numbers of them."
     },
     {
       "id": "american_avocet",
@@ -1242,7 +1242,7 @@
         { "gene": "group_defense", "expression": 0.5 },
         { "gene": "carnivory", "expression": 0.5 }
       ],
-      "description": "A long-legged shorebird of western North American wetlands that sweeps its upturned bill from side to side through shallow water to catch insects and crustaceans. Its head and neck turn cinnamon in the breeding season."
+      "description": "A long-legged shorebird of western North American wetlands, about 45 cm long, with boldly black-and-white wings, long blue-grey legs and a thin, upturned bill. It feeds by sweeping the bill from side to side through shallow water or soft mud to catch insects and crustaceans, often wading in loose groups. Its head and neck turn cinnamon in the breeding season and pale grey in winter. It nests on open ground near shallow, often salty lakes and marshes, and the adults noisily mob any intruder that comes near. Most spend the winter along the coasts of California and the Gulf of Mexico and in Mexico."
     },
     {
       "id": "superb_lyrebird",
@@ -1269,7 +1269,7 @@
         { "gene": "parental_care", "expression": 0.4 },
         { "gene": "carnivory", "expression": 0.5 }
       ],
-      "description": "A ground-dwelling songbird of south-eastern Australian forests, famous for mimicry: displaying males copy other birds, and even chainsaws and camera shutters, while fanning a lacy silver tail over their heads."
+      "description": "A large ground-dwelling songbird of the wet forests of south-eastern Australia; the male reaches about 90 cm, much of it his long tail. It is famous for mimicry: displaying males copy the songs of many other birds, and even chainsaws and camera shutters, while fanning a lacy silver tail over their heads on a cleared mound of earth. It rakes through leaf litter and soil with its strong feet for insects, worms, spiders and other small animals. Lyrebirds belong to one of the oldest branches of the songbird family tree, and the female builds a domed nest and raises a single chick on her own. The bird appears on Australia's ten-cent coin."
     },
     {
       "id": "red_kangaroo",
@@ -1297,7 +1297,7 @@
         { "gene": "heat_tolerance", "expression": 0.7 },
         { "gene": "parental_care", "expression": 0.7 }
       ],
-      "description": "The largest living marsupial, hopping across the Australian interior at up to 60 km/h on springy tendons that recycle energy with every bound. The joey is born the size of a bean and grows for months in its mother's pouch."
+      "description": "The largest living marsupial: big males stand about 1.5 m tall and can weigh over 80 kg, while the females are much smaller. It lives in the dry open plains and scrub of the Australian interior, hopping at up to 60 km/h on springy tendons that store and recycle energy with every bound, so that hopping faster costs it little extra effort. It grazes on grasses and low plants, mostly from dusk through the night, and can live on very little drinking water. The joey is born the size of a bean after about a month's pregnancy, crawls into its mother's pouch and grows there for months, and the female can keep a dormant embryo in reserve until the pouch is free."
     },
     {
       "id": "sunbittern",
@@ -1326,7 +1326,7 @@
         { "gene": "carnivory", "expression": 0.6 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "A heron-like bird of forest streams in Central and South America. Finely barred and well hidden at rest, it startles predators by spreading its wings into a display of two huge 'sunburst' eyespots."
+      "description": "A heron-like bird of forest streams and rivers in Central and South America, about 46 cm long, and the only member of its family. Finely barred in grey, brown and black, it is well hidden at rest as it walks slowly along the banks, stabbing at fish, insects, crabs and frogs. When threatened it spreads its wings into a display of two huge chestnut-and-gold 'sunburst' eyespots that look like the eyes of a much larger animal, and it uses the same display in courtship. Despite its looks it is not related to herons: its closest living relative is thought to be the kagu of New Caledonia, and the pair are probably remnants of an ancient lineage from the southern continents."
     },
     {
       "id": "mandarin_duck",
@@ -1355,7 +1355,7 @@
         { "gene": "omnivory", "expression": 0.6 },
         { "gene": "climbing", "expression": 0.3 }
       ],
-      "description": "A perching duck of wooded lakes and rivers in East Asia that nests in tree holes; the ducklings leap to the ground soon after hatching. The drake's upright orange 'sails' and whiskers make it one of the most ornate ducks in the world."
+      "description": "A perching duck of wooded lakes and rivers in East Asia, about 45 cm long, native to eastern Russia, China, Korea and Japan, with introduced populations in Britain and elsewhere. It nests in tree holes, sometimes high above the ground; the ducklings leap to the ground soon after hatching, landing unharmed on their light, downy bodies, and the mother leads them to water. The drake's upright orange 'sails', which are enlarged wing feathers, its orange whiskers and bold head pattern make it one of the most ornate ducks in the world, while the female is soft grey-brown. It eats seeds, acorns, water plants, insects and snails. In China and Korea a pair of mandarin ducks is a traditional symbol of a faithful marriage."
     },
     {
       "id": "white_tailed_deer",
@@ -1380,7 +1380,7 @@
         { "gene": "vision_acuity", "expression": 0.5 },
         { "gene": "group_defense", "expression": 0.4 }
       ],
-      "description": "The most widespread large mammal of the Americas, from Canada to Peru. When alarmed it bounds away with its tail raised, flashing the white underside as a warning to the herd. Bucks regrow their antlers every year."
+      "description": "The most widespread large mammal of the Americas, ranging from southern Canada to Peru. Its size varies greatly across that range, from big northern bucks of over 100 kg to the tiny Key deer of the Florida Keys. It browses on leaves, twigs, acorns, fruit and many other plants and thrives where forest meets open fields. When alarmed it bounds away with its tail raised, flashing the white underside as a warning to the herd. Bucks regrow their antlers every year and shed them after the autumn rut, and the fawns are spotted for camouflage in the undergrowth. Where wolves and cougars have gone, it can become so numerous that it changes forests by eating their young trees."
     },
     {
       "id": "lion",
@@ -1406,7 +1406,7 @@
         { "gene": "land_speed", "expression": 0.7 },
         { "gene": "heat_tolerance", "expression": 0.6 }
       ],
-      "description": "The only truly social cat: prides of related females hunt together while males defend the territory. Lions ranged across Africa, Eurasia and the Americas during the Pleistocene; today they survive in sub-Saharan Africa and India's Gir Forest."
+      "description": "The only truly social cat: a pride of related females and their cubs shares a territory with a coalition of one or more males, the females doing most of the hunting together while the males defend the territory and proclaim it with roars heard kilometres away. A large male weighs around 190 kg, and only males grow a mane. Lions take large prey such as wildebeest, zebras and buffalo, often at night, and readily steal kills from hyenas. During the Pleistocene, lions and their close relatives, the cave lion of Eurasia and the American lion, ranged across Africa, Eurasia and the Americas; today they survive in sub-Saharan Africa and India's Gir Forest, and the species is listed as vulnerable."
     },
     {
       "id": "olive_baboon",
@@ -1432,7 +1432,7 @@
         { "gene": "climbing", "expression": 0.6 },
         { "gene": "land_speed", "expression": 0.5 }
       ],
-      "description": "A large, adaptable monkey of African savannas and woodland that lives in troops of up to 150 with complex social ranks. It eats almost anything, from grass and fruit to insects and the occasional small antelope."
+      "description": "A large, adaptable monkey of African savannas, woodland and hills, the most widespread of the baboons, found in a broad belt from Mali to Ethiopia and Tanzania. Its coat looks olive-grey from afar, and males, about twice as heavy as females, have a cape-like mane and long canine teeth. It lives in troops of up to 150 with complex social ranks: females inherit their rank from their mothers, while males fight and form alliances and friendships to gain status. It eats almost anything, from grass, roots, seeds and fruit to insects and the occasional small antelope. Troops sleep in tall trees or on cliffs, out of reach of leopards and lions."
     },
     {
       "id": "american_manatee",
@@ -1456,7 +1456,7 @@
         { "gene": "heat_tolerance", "expression": 0.6 },
         { "gene": "parental_care", "expression": 0.7 }
       ],
-      "description": "A slow, gentle grazer of warm coasts and rivers from Florida to Brazil that can eat a tenth of its body weight in seagrass a day. Sea cows are distant relatives of elephants; their lineage goes back to the Eocene."
+      "description": "A slow, gentle grazer of warm coasts, estuaries and rivers from Florida and the Caribbean to Brazil, up to about 3.5 m long and often over 500 kg. It can eat a tenth of its body weight in seagrass and other water plants a day, and its molars are replaced from behind throughout life, moving forward like a conveyor belt as the front ones wear out. Manatees cannot tolerate cold water, and in winter they gather in warm springs and even the outflows of power stations. Sea cows are distant relatives of elephants; their lineage goes back to the Eocene, early in the Paleogene. Collisions with boats are one of the main threats to the species today."
     },
     {
       "id": "giant_otter",
@@ -1481,7 +1481,7 @@
         { "gene": "group_defense", "expression": 0.7 },
         { "gene": "vision_acuity", "expression": 0.5 }
       ],
-      "description": "The longest member of the weasel family, up to 1.8 m, living in noisy family groups along Amazonian rivers. Each otter's creamy throat patch is unique, and families together will chase off caimans."
+      "description": "The longest member of the weasel family, up to 1.8 m including its flattened, paddle-like tail, living in noisy family groups along the rivers, lakes and swamps of the Amazon and neighbouring basins of South America. A group is usually a breeding pair with their offspring of several years, which help to raise each new litter, and they communicate with a rich repertoire of calls. Each otter's creamy throat patch is unique, and they hunt fish such as characins and catfish by day, each eating several kilos a day. Families together will chase off caimans. Hunted close to extinction for its velvety fur in the 20th century, it is now endangered but has recovered in some protected areas."
     },
     {
       "id": "mobula_alfredi",
@@ -1507,7 +1507,7 @@
         { "gene": "electroreception", "expression": 0.5 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "A gentle giant of tropical Indo-Pacific reefs, up to 5 m across, that filters plankton by gliding with its mouth wide open and its head fins unrolled. Mantas visit 'cleaning stations' where small fish pick parasites from their skin."
+      "description": "A gentle giant of tropical and subtropical Indo-Pacific reefs and coasts, up to about 5 m across, and one of the largest rays. It filters plankton by gliding with its mouth wide open and its head fins unrolled to funnel water in, sometimes turning slow somersaults over a rich patch of food. It was only recognised as a species separate from the larger oceanic manta in 2009. Mantas visit 'cleaning stations' where small fish pick parasites from their skin, and individuals can be told apart by the unique spot patterns on their bellies. Females usually bear a single large pup after a pregnancy of about a year, so populations recover slowly from fishing, and the species is listed as vulnerable."
     },
     {
       "id": "mola_mola",
@@ -1533,7 +1533,7 @@
         { "gene": "carnivory", "expression": 0.5 },
         { "gene": "cold_tolerance", "expression": 0.4 }
       ],
-      "description": "One of the heaviest bony fish, over two tonnes, shaped like a swimming head with tall fins and no real tail. It eats mostly jellyfish, basks on its side at the surface to warm up, and a female can carry 300 million eggs."
+      "description": "One of the heaviest bony fish, reaching over two tonnes, shaped like a swimming head with tall fins and no real tail: in place of a tail it has a stiff, rudder-like flap called the clavus. It swims by beating its tall dorsal and anal fins together and dives hundreds of metres into cold water to feed, mostly on jellyfish and other soft, gelatinous animals. Between dives it basks on its side at the surface to warm up, which also lets seabirds and small fish pick parasites from its skin. A female can carry 300 million eggs, more than any other known vertebrate, and the young grow from tiny, spiky larvae into giants many million times heavier."
     },
     {
       "id": "ornate_butterflyfish",
@@ -1559,7 +1559,7 @@
         { "gene": "vision_acuity", "expression": 0.6 },
         { "gene": "lateral_line", "expression": 0.6 }
       ],
-      "description": "A small reef fish of the Indian and Pacific Oceans that feeds almost only on coral polyps, usually in faithful pairs. The black bar through its eye hides the real eye from predators."
+      "description": "A small reef fish of the tropical Indian and Pacific Oceans, about 18 cm long, white with slanting orange stripes along its flat, disc-shaped body and black bars across its face. It feeds almost only on coral polyps, nipping at living coral with its small mouth, and usually lives in faithful pairs that patrol a feeding territory on the reef together. The black bar through its eye hides the real eye from predators, which are thought to be confused about which end of the fish is the head. Because it depends on living coral, it vanishes when reefs bleach and die, and its numbers are used as a sign of reef health."
     },
     {
       "id": "moorish_idol",
@@ -1586,7 +1586,7 @@
         { "gene": "lateral_line", "expression": 0.6 },
         { "gene": "group_defense", "expression": 0.4 }
       ],
-      "description": "A striking reef fish of the Indo-Pacific with bold black, white and yellow bands, a long snout for picking sponges from crevices, and a trailing white dorsal filament. It is the only living member of its family."
+      "description": "A striking reef fish of the Indo-Pacific, found from East Africa across to Hawaii and the Pacific coast of the Americas, about 22 cm long, with bold black, white and yellow bands across its tall, flat body. Its long, tube-like snout is used for picking sponges and other small invertebrates from crevices, and its dorsal fin trails a long, curving white filament. It is the only living member of its family, the Zanclidae, and is a close relative of the surgeonfishes. Its larvae drift in the open ocean for a long time before settling, which helps explain its vast range, and adults often swim in pairs or small groups."
     },
     {
       "id": "quetzalcoatlus",
@@ -1717,7 +1717,7 @@
         { "gene": "reproduction_rate", "expression": 0.3 },
         { "gene": "heat_tolerance", "expression": 0.4 }
       ],
-      "description": "A slow-growing Caribbean coral whose boulder-shaped colonies are covered in maze-like grooves, each groove lined with polyps. Large heads can be several hundred years old and help build the backbone of the reef."
+      "description": "A slow-growing reef-building coral of the Caribbean, the Gulf of Mexico and Bermuda, whose boulder-shaped colonies are covered in maze-like grooves, each groove lined with polyps. Large heads grow well over a metre across, can be several hundred years old and help build the backbone of the reef. Like other stony corals it lays down a skeleton of calcium carbonate and relies on single-celled algae living in its tissues, which feed it with sugars made from sunlight, while at night the polyps extend their tentacles to catch plankton. Brain corals belong to the scleractinians, the stony corals that appeared in the Triassic. In recent years it has suffered badly from bleaching and from stony coral tissue loss disease."
     },
     {
       "id": "staghorn_coral",
@@ -1742,7 +1742,7 @@
         { "gene": "reproduction_rate", "expression": 0.7 },
         { "gene": "heat_tolerance", "expression": 0.2 }
       ],
-      "description": "A branching Caribbean coral that grows in dense antler-like thickets, sheltering huge numbers of reef fish. Broken branches can regrow into new colonies. Once dominant on Caribbean reefs, it is now critically endangered."
+      "description": "A branching Caribbean coral that grows fast, often 10–20 cm a year, into dense antler-like thickets in shallow, sunlit water, sheltering huge numbers of reef fish and invertebrates. Broken branches can regrow into new colonies, its main way of spreading after storms, and this ability is used today to grow fragments in coral nurseries and replant damaged reefs. Like other reef corals it depends on algae living in its tissues, so it needs clear, warm water. Once dominant on Caribbean reefs, it was devastated from the late 1970s onward by white-band disease, together with hurricanes, bleaching and pollution, and is now critically endangered. Acropora corals like it are the main reef builders of today and have a fossil record going back to the Paleogene."
     },
     {
       "id": "monarch_butterfly",
@@ -1769,7 +1769,7 @@
         { "gene": "nectar_feeding", "expression": 0.8 },
         { "gene": "cold_tolerance", "expression": 0.4 }
       ],
-      "description": "A North American butterfly whose caterpillars feed on milkweed and store its toxins, so the bright orange adults are poisonous to birds. Each autumn millions migrate up to 4,000 km to overwinter in the mountain forests of Mexico."
+      "description": "A North American butterfly with a wingspan of about 10 cm, whose caterpillars feed only on milkweed and store its toxins, so the bright orange-and-black adults are poisonous to birds; the similar-looking viceroy butterfly shares the same warning pattern. Each autumn millions of monarchs from eastern North America migrate up to 4,000 km to overwinter in the fir forests of the mountains of central Mexico, clustering by the thousand on single trees. No single butterfly makes the whole round trip: the journey north in spring takes several generations, and the migrants find their way using a sun compass in their antennae and brain. Western populations overwinter in groves along the coast of California."
     },
     {
       "id": "otodus_megalodon",
@@ -1821,7 +1821,7 @@
         { "gene": "flight_capability", "expression": 0.5 },
         { "gene": "hibernation", "expression": 0.6 }
       ],
-      "description": "Europe's most familiar ladybird, which can eat thousands of aphids in its lifetime. Its red-and-black colours warn predators of bitter alkaloids it oozes from its leg joints when disturbed. Adults overwinter in clusters."
+      "description": "Europe's most familiar ladybird, about 7 mm long, with a domed red back marked with seven black spots; it is also found across Asia and North Africa and has been introduced to North America. Both the adults and the spiny grey larvae are voracious predators of aphids, and a single beetle can eat thousands in its lifetime, which makes it a welcome ally of gardeners and farmers. Its red-and-black colours warn predators of bitter alkaloids it oozes from its leg joints when disturbed, a defence known as reflex bleeding. Adults overwinter in clusters in sheltered spots such as grass tussocks, leaf litter and cracks in bark, waking in spring to breed."
     },
     {
       "id": "chrysochus_chinensis",
@@ -1846,7 +1846,7 @@
         { "gene": "camouflage", "expression": 0.2 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "A brilliantly metallic leaf beetle of East Asia that feeds on dogbane and milkweed relatives, tolerating their toxic sap. Its shining blue-green colour comes from microscopic layers in the wing cases rather than pigment."
+      "description": "A brilliantly metallic leaf beetle of East Asia, about 1 to 1.3 cm long, with a rounded, shining body. The adults feed on the leaves of dogbane and milkweed relatives, tolerating the toxic sap that deters most other insects, and the larvae live in the soil, feeding on the roots of the same plants. Its shining blue-green colour comes from microscopic layers in the wing cases rather than pigment, which reflect light much as a soap bubble does, so the colour shifts with the angle of view. Its close North American relative, the dogbane beetle Chrysochus auratus, lives in much the same way. It belongs to the leaf beetles, one of the largest of all beetle families, with tens of thousands of species."
     },
     {
       "id": "lumbricus_terrestris",
@@ -1871,7 +1871,7 @@
         { "gene": "regeneration", "expression": 0.5 },
         { "gene": "cold_tolerance", "expression": 0.5 }
       ],
-      "description": "A large European earthworm that digs vertical burrows up to two metres deep and drags fallen leaves down into them at night. Its feeding and burrowing mix and aerate the soil; Darwin called earthworms some of the most important animals in history."
+      "description": "A large European earthworm, up to about 20–25 cm long, now carried by people to North America and many other parts of the world. It digs vertical burrows up to two metres deep and at night comes to the surface to drag fallen leaves down into them, where they soften before it eats them. Its feeding and burrowing mix and aerate the soil, carry organic matter downwards and help rainwater soak in, so it shapes the very soil that plants grow in. It breathes through its moist skin, has no eyes but can sense light, and each worm is both male and female. Darwin, who studied worms for decades, called earthworms some of the most important animals in history; in northern forests that had none since the ice ages, introduced worms are now changing the forest floor."
     },
     {
       "id": "american_alligator",
@@ -1896,7 +1896,7 @@
         { "gene": "swimming_speed", "expression": 0.6 },
         { "gene": "parental_care", "expression": 0.6 }
       ],
-      "description": "A large crocodilian of the swamps and rivers of the south-eastern United States, with a broad rounded snout. Females guard their nests and carry the hatchlings in their jaws. Its genus goes back over 30 million years to the Oligocene."
+      "description": "A large crocodilian of the swamps, rivers and lakes of the south-eastern United States, with a broad, rounded snout; big males reach over 4 m. It eats fish, turtles, birds and mammals, and in cold snaps it can survive in iced-over ponds by keeping its nostrils poking through the ice. Females build mounds of rotting plants in which the heat of decay incubates the eggs, and the nest temperature decides the sex of the young; the mothers guard their nests and carry the hatchlings to the water in their jaws. The 'gator holes' it digs hold water through droughts and help many other animals survive. Hunted close to extinction by the mid-20th century, it recovered under protection. Its genus goes back over 30 million years to the Oligocene, in the Paleogene."
     },
     {
       "id": "green_iguana",
@@ -1947,7 +1947,7 @@
         { "gene": "heat_tolerance", "expression": 0.8 },
         { "gene": "carnivory", "expression": 0.8 }
       ],
-      "description": "A rattlesnake of the deserts of the south-western United States and north-west Mexico whose speckled colours match the local rock, from pale granite to dark lava. Heat-sensing pits on its face let it strike warm-blooded prey in the dark."
+      "description": "A rattlesnake of the deserts of the south-western United States and north-west Mexico, about 1 m long, whose speckled colours match the local rock, from pale granite to dark lava, so well that each population tends to resemble the ground it lives on. It hunts mostly by ambush among rocks and brush, striking rodents, lizards and birds, and the heat-sensing pits on its face let it strike warm-blooded prey in the dark. Like all rattlesnakes it warns intruders with a rattle of loose, interlocking segments at the tip of its tail, gaining a new segment each time it sheds its skin, and it gives birth to live young. Recent studies have split the speckled rattlesnakes into several species, and the populations of the United States are now often called Crotalus pyrrhus."
     },
     {
       "id": "green_sea_turtle",
@@ -1999,7 +1999,7 @@
         { "gene": "reproduction_rate", "expression": 0.8 },
         { "gene": "regeneration", "expression": 0.6 }
       ],
-      "description": "A spiny grazer of the kelp forests of North America's Pacific coast that scrapes algae with a five-toothed jaw. Where sea otters, its main predator, disappear, urchin swarms can mow kelp forests down to bare 'urchin barrens'."
+      "description": "A spiny grazer of the kelp forests of North America's Pacific coast, from Alaska to Baja California, about 10 cm across including its purple spines. It scrapes algae with a five-toothed jaw, known as Aristotle's lantern, and usually feeds on drifting pieces of kelp while sheltering in hollows it slowly grinds into the rock. Where sea otters, its main predator, disappear, urchin swarms can mow kelp forests down to bare 'urchin barrens', a classic example of how removing one predator can transform a whole ecosystem. It can live for decades and is a famous laboratory animal for studying how embryos develop. Sea urchins are echinoderms, a group whose fossil record goes back to the Cambrian."
     },
     {
       "id": "tedania_ignis",
@@ -5520,7 +5520,7 @@
       "colonySize": 5,
       "mapScale": 0.5,
       "genes": [],
-      "description": "A narrower species of Parvancorina described from Ediacaran rocks on the White Sea coast of Russia; its name means 'arrow'. Like its Australian relative it bore a raised anchor-shaped ridge on its back."
+      "description": "A narrower species of Parvancorina described from Ediacaran rocks, about 555 million years old, on the White Sea coast of Russia; its name, sagitta, means 'arrow' in Latin. It was a small, shield-shaped animal only a centimetre or so long, more slender and pointed than its relative. Like its Australian relative Parvancorina minchami it bore a raised anchor-shaped ridge on its back, with a curved bar across the front and a long ridge down the middle, and faint paired bands on either side. Fossils of Parvancorina often lie aligned in the same direction, suggesting that it faced into the currents on the seafloor. Some researchers see it as an early relative of the arthropods, but its true affinities are uncertain."
     },
     {
       "id": "cloudina_riemkeae",
@@ -5560,7 +5560,7 @@
       "colonySize": 3,
       "mapScale": 0.45,
       "genes": [],
-      "description": "A Cloudina from the latest Ediacaran of Spain whose stacked funnel-shaped collars bear longitudinal ridges, giving the tube a fluted, spiny look. These ornamented tubes are among the oldest mineralised animal skeletons known."
+      "description": "A Cloudina from the latest Ediacaran of Spain, about 550 to 539 million years ago, described in 2010 from rocks of the Ibor Group in Extremadura. Its tube, a few millimetres wide, was built of stacked funnel-shaped collars of calcium carbonate whose edges bear longitudinal ridges, giving the tube a fluted, spiny look. These ornamented tubes are among the oldest mineralised animal skeletons known, and the ridges may have strengthened the tube or helped it stand in the sediment. Like the other species of Cloudina it lived in shallow seas shortly before the Cambrian explosion, probably filtering food from the water, though what kind of animal built the tube remains unknown."
     },
     {
       "id": "namacalathus_hermanastes",
