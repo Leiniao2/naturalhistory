@@ -42,6 +42,7 @@ namespace NaturalHistory.World
                 case "Pitcher":   HerbPitcher(b, rng, root, s, petal); break;
                 case "Nepenthes": HerbNepenthes(b, rng, root, s, petal); break;
                 case "Bromeliad": HerbBromeliad(b, rng, root, s, petal); break;
+                case "Tank":      HerbBromeliad(b, rng, root, s, petal, pineapple: false); break;
                 case "Rafflesia": HerbRafflesia(b, rng, root, s, petal); break;
                 case "Protea":    HerbProtea(b, rng, root, s, petal); break;
                 case "Chloranthus": HerbChloranthus(b, rng, root, s, petal); break;
@@ -544,8 +545,9 @@ namespace NaturalHistory.World
             }
         }
 
-        // Bromeliads: a stiff star of strap leaves, the inner ones blushing, round a bright spike
-        static void HerbBromeliad(Builder b, System.Random rng, Vector3 root, float s, Color petal)
+        // Bromeliads: a stiff star of strap leaves, the inner ones blushing, round the pineapple's fruit
+        // or (tank bromeliads: Guzmania, Aechmea, Vriesea) a spike of bright bracts
+        static void HerbBromeliad(Builder b, System.Random rng, Vector3 root, float s, Color petal, bool pineapple = true)
         {
             int n = rng.Next(10, 15);
             float start = Turn(rng);
@@ -557,7 +559,15 @@ namespace NaturalHistory.World
                 Blade(b, root + Vector3.up * 0.004f * s, Around(a) * (inner ? 0.5f : 1f) + Vector3.up * (inner ? 1f : 0.55f),
                       (inner ? 0.06f : 0.085f) * s, 0.013f * s, 0.012f * s, Vary(rng, c), LeafCut.Strap);
             }
-            BromeliadFruit(b, rng, root + Vector3.up * 0.01f * s, s, petal); // the fruit, as a pineapple's, on its stalk above red bracts
+            if (pineapple) { BromeliadFruit(b, rng, root + Vector3.up * 0.01f * s, s, petal); return; } // the fruit on its stalk above red bracts
+            var foot = root + Vector3.up * 0.01f * s;
+            var top = Stem(b, rng, foot, 0.075f * s, 0.004f * s, 0.03f, HerbStem);
+            for (int k = 0; k < 12; k++) // bracts overlapping up the spike, smaller toward the top
+            {
+                float t = k / 11f;
+                Blade(b, Vector3.Lerp(foot + Vector3.up * 0.02f * s, top, t), Around(start + k * 2.4f) * 0.55f + Vector3.up,
+                      Mathf.Lerp(0.034f, 0.012f, t) * s, 0.009f * s, 0.002f * s, Vary(rng, petal, 0.05f));
+            }
         }
 
         // Corpse lily: one enormous five-lobed flower on the forest floor, warted white, among vines

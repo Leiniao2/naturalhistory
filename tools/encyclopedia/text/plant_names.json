@@ -1496,23 +1496,6 @@
   }
  },
  {
-  "id": "early_grass",
-  "commonName": "Early grasses",
-  "scientificName": "Poaceae (bamboos and early grasses)",
-  "group": "Grass",
-  "names": {
-   "zh": "早期禾草",
-   "ja": "初期のイネ科植物",
-   "ko": "초기 볏과 식물",
-   "de": "Frühe Gräser",
-   "fr": "Premières graminées",
-   "es": "Primeras gramíneas",
-   "it": "Prime graminacee",
-   "pt": "Gramíneas primitivas",
-   "ru": "Ранние злаки"
-  }
- },
- {
   "id": "nothofagus",
   "commonName": "Southern beech",
   "scientificName": "Nothofagus",
@@ -1853,23 +1836,6 @@
   }
  },
  {
-  "id": "mammoth_steppe_grass",
-  "commonName": "Mammoth-steppe sedge",
-  "scientificName": "Carex (steppe sedges)",
-  "group": "Sedge",
-  "names": {
-   "zh": "猛犸草原莎草",
-   "ja": "マンモスステップのスゲ",
-   "ko": "매머드 스텝 사초",
-   "de": "Mammutsteppen-Segge",
-   "fr": "Laîche de la steppe à mammouths",
-   "es": "Juncia de la estepa del mamut",
-   "it": "Carice della steppa dei mammut",
-   "pt": "Junça da estepe-dos-mamutes",
-   "ru": "Осока мамонтовой степи"
-  }
- },
- {
   "id": "artemisia",
   "commonName": "Sagebrush",
   "scientificName": "Artemisia",
@@ -2156,23 +2122,6 @@
    "it": "Felce nido d'uccello",
    "pt": "Samambaia-ninho-de-passarinho",
    "ru": "Асплениум гнездовой"
-  }
- },
- {
-  "id": "wildflowers",
-  "commonName": "Meadow wildflowers",
-  "scientificName": "Asteraceae and kin",
-  "group": "Flowering plant",
-  "names": {
-   "zh": "草甸野花",
-   "ja": "草原の野花",
-   "ko": "초원 들꽃",
-   "de": "Wiesenblumen",
-   "fr": "Fleurs des prés",
-   "es": "Flores silvestres de pradera",
-   "it": "Fiori di prato",
-   "pt": "Flores silvestres do prado",
-   "ru": "Луговые цветы"
   }
  },
  {
@@ -2703,23 +2652,6 @@
   }
  },
  {
-  "id": "glomus",
-  "commonName": "Arbuscular mycorrhiza",
-  "scientificName": "Glomeromycota",
-  "group": "Fungus",
-  "names": {
-   "zh": "丛枝菌根",
-   "ja": "アーバスキュラー菌根",
-   "ko": "수지상 균근",
-   "de": "Arbuskuläre Mykorrhiza",
-   "fr": "Mycorhize arbusculaire",
-   "es": "Micorriza arbuscular",
-   "it": "Micorriza arbuscolare",
-   "pt": "Micorriza arbuscular",
-   "ru": "Арбускулярная микориза"
-  }
- },
- {
   "id": "prototaxites",
   "commonName": "Prototaxites",
   "scientificName": "Prototaxites loganii",
@@ -2839,23 +2771,6 @@
   }
  },
  {
-  "id": "triassic_wood_rot",
-  "commonName": "Triassic wood-rot fungi",
-  "scientificName": "Agaricomycetes (wood rot)",
-  "group": "Fungus",
-  "names": {
-   "zh": "三叠纪木腐菌",
-   "ja": "三畳紀の木材腐朽菌",
-   "ko": "트라이아스기 목재부후균",
-   "de": "Holzfäulepilze der Trias",
-   "fr": "Champignons lignivores du Trias",
-   "es": "Hongos de pudrición de la madera del Triásico",
-   "it": "Funghi lignivori del Triassico",
-   "pt": "Fungos de podridão da madeira do Triássico",
-   "ru": "Триасовые дереворазрушающие грибы"
-  }
- },
- {
   "id": "phellinites",
   "commonName": "Phellinites",
   "scientificName": "Phellinites digiustoi",
@@ -2870,23 +2785,6 @@
    "it": "Phellinites",
    "pt": "Phellinites",
    "ru": "Феллинитес"
-  }
- },
- {
-  "id": "jurassic_cave_mould",
-  "commonName": "Cave mould",
-  "scientificName": "Ascomycota (cave moulds)",
-  "group": "Fungus",
-  "names": {
-   "zh": "洞穴霉菌",
-   "ja": "洞窟のカビ",
-   "ko": "동굴 곰팡이",
-   "de": "Höhlenschimmel",
-   "fr": "Moisissure des grottes",
-   "es": "Moho de cueva",
-   "it": "Muffa delle grotte",
-   "pt": "Bolor de caverna",
-   "ru": "Пещерная плесень"
   }
  },
  {
@@ -3672,23 +3570,6 @@
   }
  },
  {
-  "id": "cave_glowworm_fungus",
-  "commonName": "Cave crust fungus",
-  "scientificName": "Hyphomycetes (cave crusts)",
-  "group": "Fungus",
-  "names": {
-   "zh": "洞穴壳菌",
-   "ja": "洞窟の背着生菌",
-   "ko": "동굴 껍질균",
-   "de": "Höhlen-Krustenpilz",
-   "fr": "Champignon encroûtant des grottes",
-   "es": "Hongo costroso de cueva",
-   "it": "Fungo crostoso delle grotte",
-   "pt": "Fungo crostoso de caverna",
-   "ru": "Пещерный корковый гриб"
-  }
- },
- {
   "id": "thrombolites",
   "commonName": "Thrombolites",
   "scientificName": "Thrombolites (clotted microbialites)",
@@ -4048,7 +3929,7 @@
  {
   "id": "clavator",
   "commonName": "Clavator",
-  "scientificName": "Clavatoraceae",
+  "scientificName": "Clavator harrisii",
   "group": "Green alga",
   "names": {
    "zh": "棒轮藻",
@@ -11356,23 +11237,6 @@
   }
  },
  {
-  "id": "bromeliad",
-  "commonName": "Bromeliad",
-  "scientificName": "Bromeliaceae",
-  "group": "Flowering plant",
-  "names": {
-   "zh": "凤梨",
-   "ja": "ブロメリア",
-   "ko": "브로멜리아드",
-   "de": "Bromelie",
-   "fr": "Broméliacée",
-   "es": "Bromelia",
-   "it": "Bromelia",
-   "pt": "Bromélia",
-   "ru": "Бромелия"
-  }
- },
- {
   "id": "rafflesia",
   "commonName": "Corpse lily",
   "scientificName": "Rafflesia arnoldii",
@@ -12067,23 +11931,6 @@
    "it": "Coda di leone",
    "pt": "Rabo-de-leão",
    "ru": "Леонотис"
-  }
- },
- {
-  "id": "soil_crust",
-  "commonName": "Biological soil crust",
-  "scientificName": "Cyanobacteria, algae and fungi",
-  "group": "Soil crust",
-  "names": {
-   "zh": "生物土壤结皮",
-   "ja": "生物土壌クラスト",
-   "ko": "생물토양피각",
-   "de": "Biologische Bodenkruste",
-   "fr": "Croûte biologique du sol",
-   "es": "Costra biológica del suelo",
-   "it": "Crosta biologica del suolo",
-   "pt": "Crosta biológica do solo",
-   "ru": "Биологическая почвенная корка"
   }
  },
  {
@@ -13257,6 +13104,397 @@
    "it": "Lupinella",
    "pt": "Sanfeno",
    "ru": "Эспарцет виколистный"
+  }
+ },
+ {
+  "id": "changii_indicum",
+  "commonName": "Changii",
+  "scientificName": "Changii indicum",
+  "group": "Grass",
+  "names": {
+   "zh": "张氏草",
+   "ja": "チャンギイ",
+   "ko": "창기이",
+   "de": "Changii",
+   "fr": "Changii",
+   "es": "Changii",
+   "it": "Changii",
+   "pt": "Changii",
+   "ru": "Чангии"
+  }
+ },
+ {
+  "id": "deschampsia_cespitosa",
+  "commonName": "Tufted hair-grass",
+  "scientificName": "Deschampsia cespitosa",
+  "group": "Grass",
+  "names": {
+   "zh": "发草",
+   "ja": "ヒロハノコメススキ",
+   "ko": "좀새풀",
+   "de": "Rasen-Schmiele",
+   "fr": "Canche cespiteuse",
+   "es": "Deschampsia cespitosa",
+   "it": "Migliarino maggiore",
+   "pt": "Deschampsia cespitosa",
+   "ru": "Щучка дернистая"
+  }
+ },
+ {
+  "id": "leymus_chinensis",
+  "commonName": "Sheepgrass",
+  "scientificName": "Leymus chinensis",
+  "group": "Grass",
+  "names": {
+   "zh": "羊草",
+   "ja": "シナテンキグサ",
+   "ko": "중국갯보리",
+   "de": "Chinesischer Strandroggen",
+   "fr": "Élyme de Chine",
+   "es": "Centeno silvestre chino",
+   "it": "Elimo cinese",
+   "pt": "Centeio-selvagem-chinês",
+   "ru": "Вострец китайский"
+  }
+ },
+ {
+  "id": "hyparrhenia_rufa",
+  "commonName": "Jaragua grass",
+  "scientificName": "Hyparrhenia rufa",
+  "group": "Grass",
+  "names": {
+   "zh": "红苞茅",
+   "ja": "ジャラグア",
+   "ko": "자라구아그래스",
+   "de": "Jaraguágras",
+   "fr": "Jaragua",
+   "es": "Pasto jaraguá",
+   "it": "Erba jaragua",
+   "pt": "Capim-jaraguá",
+   "ru": "Гипаррения рыжая"
+  }
+ },
+ {
+  "id": "carex_duriuscula",
+  "commonName": "Needleleaf sedge",
+  "scientificName": "Carex duriuscula",
+  "group": "Sedge",
+  "names": {
+   "zh": "寸草",
+   "ja": "カレクス・ドゥリウスクラ",
+   "ko": "바늘잎사초",
+   "de": "Nadelblättrige Segge",
+   "fr": "Laîche à feuilles d’aiguille",
+   "es": "Juncia de hoja de aguja",
+   "it": "Carice aghiforme",
+   "pt": "Junça-de-folha-de-agulha",
+   "ru": "Осока твердоватая"
+  }
+ },
+ {
+  "id": "kobresia_myosuroides",
+  "commonName": "Bellard's kobresia",
+  "scientificName": "Kobresia myosuroides",
+  "group": "Sedge",
+  "names": {
+   "zh": "嵩草",
+   "ja": "ヒゲハリスゲ",
+   "ko": "좀바늘사초",
+   "de": "Nacktried",
+   "fr": "Élyne queue-de-souris",
+   "es": "Kobresia",
+   "it": "Elina",
+   "pt": "Kobresia",
+   "ru": "Кобрезия мышехвостниковидная"
+  }
+ },
+ {
+  "id": "leucanthemum_vulgare",
+  "commonName": "Oxeye daisy",
+  "scientificName": "Leucanthemum vulgare",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "滨菊",
+   "ja": "フランスギク",
+   "ko": "프랑스국화",
+   "de": "Margerite",
+   "fr": "Marguerite commune",
+   "es": "Margarita",
+   "it": "Margherita",
+   "pt": "Margarida",
+   "ru": "Нивяник обыкновенный"
+  }
+ },
+ {
+  "id": "taraxacum_officinale",
+  "commonName": "Dandelion",
+  "scientificName": "Taraxacum officinale",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "蒲公英",
+   "ja": "セイヨウタンポポ",
+   "ko": "서양민들레",
+   "de": "Löwenzahn",
+   "fr": "Pissenlit",
+   "es": "Diente de león",
+   "it": "Tarassaco",
+   "pt": "Dente-de-leão",
+   "ru": "Одуванчик лекарственный"
+  }
+ },
+ {
+  "id": "centaurea_scabiosa",
+  "commonName": "Greater knapweed",
+  "scientificName": "Centaurea scabiosa",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "大矢车菊",
+   "ja": "セントーレア・スカビオサ",
+   "ko": "센타우레아 스카비오사",
+   "de": "Skabiosen-Flockenblume",
+   "fr": "Centaurée scabieuse",
+   "es": "Centaurea escabiosa",
+   "it": "Fiordaliso vedovino",
+   "pt": "Centáurea-escabiosa",
+   "ru": "Василёк шероховатый"
+  }
+ },
+ {
+  "id": "knautia_arvensis",
+  "commonName": "Field scabious",
+  "scientificName": "Knautia arvensis",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "田野孀草",
+   "ja": "クナウティア・アルウェンシス",
+   "ko": "크나우티아 아르벤시스",
+   "de": "Acker-Witwenblume",
+   "fr": "Knautie des champs",
+   "es": "Escabiosa de campo",
+   "it": "Ambretta comune",
+   "pt": "Escabiosa-dos-campos",
+   "ru": "Короставник полевой"
+  }
+ },
+ {
+  "id": "ananas_comosus",
+  "commonName": "Pineapple",
+  "scientificName": "Ananas comosus",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "菠萝",
+   "ja": "パイナップル",
+   "ko": "파인애플",
+   "de": "Ananas",
+   "fr": "Ananas",
+   "es": "Piña",
+   "it": "Ananas",
+   "pt": "Abacaxi",
+   "ru": "Ананас"
+  }
+ },
+ {
+  "id": "guzmania_lingulata",
+  "commonName": "Scarlet star",
+  "scientificName": "Guzmania lingulata",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "果子蔓",
+   "ja": "グズマニア・リングラタ",
+   "ko": "구즈마니아",
+   "de": "Guzmanie",
+   "fr": "Guzmania",
+   "es": "Guzmania",
+   "it": "Guzmania",
+   "pt": "Guzmânia",
+   "ru": "Гузмания язычковая"
+  }
+ },
+ {
+  "id": "aechmea_fasciata",
+  "commonName": "Urn plant",
+  "scientificName": "Aechmea fasciata",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "蜻蜓凤梨",
+   "ja": "シマサンゴアナナス",
+   "ko": "에크메아 파스키아타",
+   "de": "Lanzenrosette",
+   "fr": "Aechmea",
+   "es": "Aechmea",
+   "it": "Aechmea",
+   "pt": "Equimea",
+   "ru": "Эхмея полосатая"
+  }
+ },
+ {
+  "id": "vriesea_splendens",
+  "commonName": "Flaming sword",
+  "scientificName": "Vriesea splendens",
+  "group": "Flowering plant",
+  "names": {
+   "zh": "莺哥凤梨",
+   "ja": "トラフアナナス",
+   "ko": "브리세아 스플렌덴스",
+   "de": "Flammendes Schwert",
+   "fr": "Épée de feu",
+   "es": "Espada de fuego",
+   "it": "Spada di fuoco",
+   "pt": "Espada-de-fogo",
+   "ru": "Вриезия блестящая"
+  }
+ },
+ {
+  "id": "palaeoglomus_grayi",
+  "commonName": "Palaeoglomus",
+  "scientificName": "Palaeoglomus grayi",
+  "group": "Fungus",
+  "names": {
+   "zh": "古球囊霉",
+   "ja": "パレオグロムス",
+   "ko": "팔레오글로무스",
+   "de": "Palaeoglomus",
+   "fr": "Palaeoglomus",
+   "es": "Palaeoglomus",
+   "it": "Palaeoglomus",
+   "pt": "Palaeoglomus",
+   "ru": "Палеогломус"
+  }
+ },
+ {
+  "id": "glomites_rhyniensis",
+  "commonName": "Glomites",
+  "scientificName": "Glomites rhyniensis",
+  "group": "Fungus",
+  "names": {
+   "zh": "似球囊霉",
+   "ja": "グロミテス",
+   "ko": "글로미테스",
+   "de": "Glomites",
+   "fr": "Glomites",
+   "es": "Glomites",
+   "it": "Glomites",
+   "pt": "Glomites",
+   "ru": "Гломитес"
+  }
+ },
+ {
+  "id": "rhizophagus_irregularis",
+  "commonName": "Rhizophagus",
+  "scientificName": "Rhizophagus irregularis",
+  "group": "Fungus",
+  "names": {
+   "zh": "根内根孢囊霉",
+   "ja": "リゾファガス",
+   "ko": "리조파구스",
+   "de": "Rhizophagus",
+   "fr": "Rhizophagus",
+   "es": "Rhizophagus",
+   "it": "Rhizophagus",
+   "pt": "Rhizophagus",
+   "ru": "Ризофагус"
+  }
+ },
+ {
+  "id": "histoplasma_capsulatum",
+  "commonName": "Histoplasma",
+  "scientificName": "Histoplasma capsulatum",
+  "group": "Fungus",
+  "names": {
+   "zh": "荚膜组织胞浆菌",
+   "ja": "ヒストプラズマ",
+   "ko": "히스토플라스마",
+   "de": "Histoplasma",
+   "fr": "Histoplasma",
+   "es": "Histoplasma",
+   "it": "Histoplasma",
+   "pt": "Histoplasma",
+   "ru": "Гистоплазма"
+  }
+ },
+ {
+  "id": "fusarium_solani",
+  "commonName": "Fusarium",
+  "scientificName": "Fusarium solani",
+  "group": "Fungus",
+  "names": {
+   "zh": "茄病镰刀菌",
+   "ja": "フザリウム",
+   "ko": "푸사리움",
+   "de": "Fusarium",
+   "fr": "Fusarium",
+   "es": "Fusarium",
+   "it": "Fusarium",
+   "pt": "Fusarium",
+   "ru": "Фузариум"
+  }
+ },
+ {
+  "id": "ochroconis_lascauxensis",
+  "commonName": "Ochroconis",
+  "scientificName": "Ochroconis lascauxensis",
+  "group": "Fungus",
+  "names": {
+   "zh": "赭霉",
+   "ja": "オクロコニス",
+   "ko": "오크로코니스",
+   "de": "Ochroconis",
+   "fr": "Ochroconis",
+   "es": "Ochroconis",
+   "it": "Ochroconis",
+   "pt": "Ochroconis",
+   "ru": "Охроконис"
+  }
+ },
+ {
+  "id": "microcoleus_vaginatus",
+  "commonName": "Microcoleus",
+  "scientificName": "Microcoleus vaginatus",
+  "group": "Cyanobacterium",
+  "names": {
+   "zh": "具鞘微鞘藻",
+   "ja": "ミクロコレウス",
+   "ko": "미크로콜레우스",
+   "de": "Microcoleus",
+   "fr": "Microcoleus",
+   "es": "Microcoleus",
+   "it": "Microcoleus",
+   "pt": "Microcoleus",
+   "ru": "Микроколеус"
+  }
+ },
+ {
+  "id": "nostoc_commune",
+  "commonName": "Star jelly",
+  "scientificName": "Nostoc commune",
+  "group": "Cyanobacterium",
+  "names": {
+   "zh": "地木耳",
+   "ja": "イシクラゲ",
+   "ko": "구슬말",
+   "de": "Gemeine Zitteralge",
+   "fr": "Nostoc commun",
+   "es": "Nostoc común",
+   "it": "Nostoc comune",
+   "pt": "Nostoc comum",
+   "ru": "Носток обыкновенный"
+  }
+ },
+ {
+  "id": "syntrichia_caninervis",
+  "commonName": "Desert moss",
+  "scientificName": "Syntrichia caninervis",
+  "group": "Moss",
+  "names": {
+   "zh": "齿肋赤藓",
+   "ja": "砂漠のコケ",
+   "ko": "사막이끼",
+   "de": "Wüstenmoos",
+   "fr": "Mousse du désert",
+   "es": "Musgo del desierto",
+   "it": "Muschio del deserto",
+   "pt": "Musgo-do-deserto",
+   "ru": "Пустынный мох"
   }
  }
 ]

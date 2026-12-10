@@ -2596,30 +2596,100 @@
    "description": "The ginkgo (Ginkgo biloba) is the only living member of a group of seed plants that goes back to the Permian and was widespread in the age of dinosaurs; fossil leaves almost identical to its fan-shaped, notched leaves are found in Paleogene rocks across the Northern Hemisphere. Wild ginkgos survive only in a few mountain areas of China, but the tree has been planted around temples for centuries. Its pollen makes swimming sperm, discovered in 1896 in Japan, and ginkgos near the centre of the Hiroshima blast in 1945 survived and still grow."
   },
   {
-   "id": "early_grass",
-   "commonName": "Early grasses",
-   "scientificName": "Poaceae (bamboos and early grasses)",
+   "id": "changii_indicum",
+   "commonName": "Changii",
+   "scientificName": "Changii indicum",
    "group": "Grass",
-   "firstAge": "Paleogene",
-   "lastAge": "",
+   "firstAge": "Cretaceous",
+   "lastAge": "Cretaceous",
    "layer": "ground",
    "terrains": [
-    "Plain",
-    "Hill",
-    "Savanna",
-    "Steppe",
-    "Tundra"
+    "Wetland",
+    "Plain"
    ],
    "forests": [],
    "form": "Grass",
-   "fruit": "#D8C068",
+   "fruit": "#C8B060",
    "fruitForm": "Seed",
-   "tall": 0.85,
-   "wide": 0.95,
+   "tall": 0.8,
+   "wide": 0.9,
    "lookBasis": "inferred",
-   "tint": "#D0E8A0",
-   "size": 0.9,
-   "description": "The grass family (Poaceae) is older than its grasslands: silica bodies from grass leaves have been found in dinosaur dung from the latest Cretaceous of India, and Paleogene grasses were mostly plants of forest edges, shade and wetlands, among them the bamboos. Grasses grow from the base of the leaf rather than the tip, so they recover when grazed, and their leaves are stiffened with silica. Only in the Neogene, as climates cooled and dried, did grasses spread into the open grasslands and savannas that cover much of the land today."
+   "tint": "#C0D890",
+   "size": 0.7,
+   "description": "Changii indicum is a fossil grass of the rice tribe (Oryzeae), described in 2011 from silica bodies and leaf cuticle found in dinosaur dung of the latest Cretaceous Lameta Formation of central India, about 66 million years old. The sauropods that grazed it show that grasses were already part of dinosaur food, and its place among the rice relatives means the grass family had begun to diversify well before the end of the Cretaceous. Like living Oryzeae, it probably grew in damp, low ground."
+  },
+  {
+   "id": "deschampsia_cespitosa",
+   "commonName": "Tufted hair-grass",
+   "scientificName": "Deschampsia cespitosa",
+   "group": "Grass",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Tundra",
+    "Hill",
+    "Wetland",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Grass",
+   "shape": "Tall",
+   "fruit": "#B890A8",
+   "fruitForm": "Seed",
+   "tall": 1.05,
+   "wide": 1.1,
+   "lookBasis": "known",
+   "tint": "#B8C890",
+   "size": 1.0,
+   "description": "Deschampsia cespitosa, tufted hair-grass, is one of the most widespread grasses on Earth, growing in damp meadows, moorland, mountain grassland and Arctic tundra across the Northern Hemisphere and on mountains of the south. It forms dense tussocks of rough, dark green leaves, over which rise airy, silvery-purple flower heads up to a metre or more tall. It thrives on wet, poor and even metal-polluted soils, and its tussocks give shelter to insects, voles and nesting birds."
+  },
+  {
+   "id": "leymus_chinensis",
+   "commonName": "Sheepgrass",
+   "scientificName": "Leymus chinensis",
+   "group": "Grass",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Steppe",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Grass",
+   "fruit": "#C8B880",
+   "fruitForm": "Seed",
+   "tall": 0.95,
+   "wide": 1.2,
+   "lookBasis": "known",
+   "tint": "#A8C0A8",
+   "size": 1.0,
+   "description": "Leymus chinensis, sheepgrass or Chinese wildrye, is the dominant grass of the eastern Eurasian steppe, from Mongolia and Inner Mongolia to north-east China and the Russian Far East. It spreads by long underground runners into wide swards of stiff, grey-green leaves 30 to 90 cm tall, and tolerates cold, drought and salty, alkaline soils. It is among the most important forage grasses of the Mongolian Plateau, grazed by sheep, horses, Mongolian gazelles and other steppe animals."
+  },
+  {
+   "id": "hyparrhenia_rufa",
+   "commonName": "Jaragua grass",
+   "scientificName": "Hyparrhenia rufa",
+   "group": "Grass",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Savanna",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Grass",
+   "shape": "Tall",
+   "fruit": "#B85A30",
+   "fruitForm": "Seed",
+   "tall": 1.35,
+   "wide": 0.95,
+   "lookBasis": "known",
+   "tint": "#C8B070",
+   "size": 1.3,
+   "description": "Hyparrhenia rufa, jaragua grass or thatching grass, is a tall tussock grass of the African savannas, growing up to 2.5 m or more in seasonally wet grasslands and open woodland south of the Sahara. Its leafy stems end in branched heads of reddish, paired spikelets that turn rusty brown as they ripen in the dry season, when the grass burns readily in savanna fires and sprouts again from the base. It is widely used for thatching and has spread as a pasture grass to tropical America."
   },
   {
    "id": "nothofagus",
@@ -3163,9 +3233,9 @@
    "description": "Spinifex (Triodia) is a genus of about 70 hummock grasses found only in Australia, where its grasslands cover roughly a fifth of the arid continent. Its leaves are rolled into stiff, needle-sharp tubes that save water, and the plants grow into domed hummocks that die out in the middle and spread outward as rings. Many species ooze a sticky resin, which Aboriginal peoples have long heated and used as a strong glue for fixing stone points to spears, and the hummocks shelter lizards and small marsupials from heat and predators."
   },
   {
-   "id": "mammoth_steppe_grass",
-   "commonName": "Mammoth-steppe sedge",
-   "scientificName": "Carex (steppe sedges)",
+   "id": "carex_duriuscula",
+   "commonName": "Needleleaf sedge",
+   "scientificName": "Carex duriuscula",
    "group": "Sedge",
    "firstAge": "Quaternary",
    "lastAge": "",
@@ -3178,12 +3248,36 @@
    "form": "Grass",
    "fruit": "#B87A38",
    "fruitForm": "Seed",
-   "tall": 0.85,
-   "wide": 1.1,
+   "tall": 0.7,
+   "wide": 1.2,
    "lookBasis": "known",
    "tint": "#C8D098",
-   "size": 0.9,
-   "description": "Sedges (Carex), grasses and many herbs made up the mammoth steppe, the vast cold, dry grassland that in the Quaternary Ice Ages stretched from Spain across Siberia to Yukon. Sedges are grass-like plants with solid, often triangular stems, and their tough tufts survived bitter winters on thin, frozen soils. This productive grassland fed mammoths, woolly rhinos, bison and horses; ancient DNA shows that flowering herbs were also key food, and the biome vanished as the climate warmed."
+   "size": 0.8,
+   "description": "Carex duriuscula, the needleleaf sedge, is a small sedge of dry steppes and cold grasslands from Siberia and Mongolia to the western prairies of North America. It spreads by thin runners into low swards of stiff, thread-like leaves only 5 to 20 cm tall, with small brownish flower spikes in spring. It is typical of the relict steppes of Yakutia, which preserve the plants of the Ice Age mammoth steppe, the cold, dry grassland that fed mammoths, woolly rhinos, bison and horses across northern Eurasia."
+  },
+  {
+   "id": "kobresia_myosuroides",
+   "commonName": "Bellard's kobresia",
+   "scientificName": "Kobresia myosuroides",
+   "group": "Sedge",
+   "firstAge": "Quaternary",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Tundra",
+    "Hill",
+    "Steppe"
+   ],
+   "forests": [],
+   "form": "Grass",
+   "fruit": "#8A6A40",
+   "fruitForm": "Seed",
+   "tall": 0.75,
+   "wide": 0.85,
+   "lookBasis": "known",
+   "tint": "#B0A870",
+   "size": 0.7,
+   "description": "Kobresia myosuroides, Bellard's kobresia, is a small, densely tufted sedge of wind-swept ridges, dry tundra and alpine meadows around the Northern Hemisphere, from the Alps and the Himalaya to Siberia, Alaska and the Rocky Mountains. Its wiry leaves, a few centimetres to about 30 cm tall, grow in firm turfs that hold thin, frozen soils together, and its slender brown flower spikes look like a mouse's tail. It was common on the cold steppes of the Ice Ages, and on the Tibetan Plateau its relatives form vast pastures for yaks."
   },
   {
    "id": "artemisia",
@@ -3585,9 +3679,81 @@
    "description": "The bird's-nest fern is a spleenwort (family Aspleniaceae) of the Old World tropics, from East Africa through Asia to Australia and Polynesia. It grows on branches or rocks as a rosette of glossy, undivided fronds up to about 1.5 m long, forming a basket that catches falling leaves and rain; as the litter rots, it feeds the fern. Spores ripen in long lines under the fronds. In Borneo, big nest ferns were found to hold so many small animals that they may double the estimate of animal biomass in the canopy."
   },
   {
-   "id": "wildflowers",
-   "commonName": "Meadow wildflowers",
-   "scientificName": "Asteraceae and kin",
+   "id": "leucanthemum_vulgare",
+   "commonName": "Oxeye daisy",
+   "scientificName": "Leucanthemum vulgare",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "blossom": "#F8F6EE",
+   "shape": "Daisy",
+   "tall": 1.05,
+   "wide": 0.95,
+   "lookBasis": "known",
+   "tint": "#F8F6EE",
+   "size": 0.8,
+   "description": "Leucanthemum vulgare, the oxeye daisy, is a perennial of the daisy family (Asteraceae) that grows in meadows, grassy banks and roadsides across Europe and temperate Asia, and has spread to North America, Australia and beyond. On stems up to about 80 cm tall it bears single flower heads 3 to 6 cm across, with white rays around a yellow centre; what looks like one flower is a head of hundreds of tiny florets. It is visited by many bees, beetles and hoverflies, and is one of the most familiar flowers of hay meadows."
+  },
+  {
+   "id": "taraxacum_officinale",
+   "commonName": "Dandelion",
+   "scientificName": "Taraxacum officinale",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Hill",
+    "Steppe",
+    "Tundra"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "blossom": "#F4CC20",
+   "shape": "Daisy",
+   "tall": 0.7,
+   "wide": 1.1,
+   "lookBasis": "known",
+   "tint": "#F4CC20",
+   "size": 0.6,
+   "description": "Taraxacum officinale, the common dandelion, is a perennial of the daisy family that grows almost everywhere in the temperate world, from lawns and pastures to mountain meadows. A rosette of deeply toothed leaves sends up hollow stalks, each with a bright yellow head of over a hundred florets that ripens into the familiar \u2018clock\u2019 of seeds on parachutes, carried by the wind for kilometres. Most dandelions set seed without pollination, as clones of their mother, yet their early flowers are an important food for bees in spring."
+  },
+  {
+   "id": "centaurea_scabiosa",
+   "commonName": "Greater knapweed",
+   "scientificName": "Centaurea scabiosa",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Plain",
+    "Steppe",
+    "Hill"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "blossom": "#B040A0",
+   "shape": "Thistle",
+   "tall": 1.1,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "tint": "#B040A0",
+   "size": 0.9,
+   "description": "Centaurea scabiosa, greater knapweed, is a sturdy perennial of the daisy family that grows in dry grassland, chalk downs and steppe from Europe to Siberia. Its branched stems, up to about a metre tall, carry deeply divided leaves and large purple flower heads 3 to 5 cm across, the outer florets enlarged into a ragged fringe above a ball of overlapping, black-fringed scales. It is a magnet for bumblebees and butterflies, and goldfinches feed on its seeds in autumn."
+  },
+  {
+   "id": "knautia_arvensis",
+   "commonName": "Field scabious",
+   "scientificName": "Knautia arvensis",
    "group": "Flowering plant",
    "firstAge": "Neogene",
    "lastAge": "",
@@ -3599,13 +3765,14 @@
    ],
    "forests": [],
    "form": "Flower",
-   "shape": "Meadow",
-   "tall": 1.0,
-   "wide": 1.0,
+   "blossom": "#A890D0",
+   "shape": "Allium",
+   "tall": 1.05,
+   "wide": 0.9,
    "lookBasis": "known",
-   "tint": "#FFFFFF",
-   "size": 1.0,
-   "description": "Meadow wildflowers are the many small flowering herbs that grow among grasses: daisies, dandelions and knapweeds of the daisy family (Asteraceae), clovers and vetches of the pea family, buttercups and campions. The daisy family is one of the largest plant families, with over 30,000 species; what looks like one daisy flower is a head of hundreds of tiny florets. They spread with open grasslands in the Neogene, pollinated by bees, butterflies and hoverflies, while clovers enrich the soil with nitrogen fixed by bacteria in their root nodules."
+   "tint": "#A890D0",
+   "size": 0.8,
+   "description": "Knautia arvensis, field scabious, is a perennial of the honeysuckle family (Caprifoliaceae) that grows in dry meadows, field margins and grassy slopes across Europe and western Asia. On hairy stems up to about a metre tall it bears flat, pincushion-like heads of lilac-blue florets, 3 to 4 cm across, the outer ones larger. Its flowers are visited by many bees and butterflies, and one solitary bee, Andrena hattorfiana, collects pollen from scabious flowers alone."
   },
   {
    "id": "aloe",
@@ -4414,12 +4581,12 @@
    "description": "Tortotubus protuberans is among the oldest known fossils of a land fungus, about 440 million years old, from around the boundary between the Ordovician and the Silurian. It is known only from microscopic fossil filaments freed from the rock with acid. Its threads branched and bundled into cords, much like the mycelial cords that modern mushroom-forming fungi use to spread through soil and leaf litter. Fungi like it were probably already rotting the debris of the first small land plants, helping to make the earliest soils."
   },
   {
-   "id": "glomus",
-   "commonName": "Arbuscular mycorrhiza",
-   "scientificName": "Glomeromycota",
+   "id": "palaeoglomus_grayi",
+   "commonName": "Palaeoglomus",
+   "scientificName": "Palaeoglomus grayi",
    "group": "Fungus",
    "firstAge": "Ordovician",
-   "lastAge": "",
+   "lastAge": "Ordovician",
    "layer": "under",
    "terrains": [
     "Rock"
@@ -4427,11 +4594,51 @@
    "forests": [],
    "form": "Mycelium",
    "tall": 0.75,
-   "wide": 1.2,
+   "wide": 0.95,
+   "lookBasis": "inferred",
+   "tint": "#F0E6D0",
+   "size": 1.0,
+   "description": "Palaeoglomus grayi is the oldest known fossil fungus related to the living arbuscular mycorrhizal fungi (Glomeromycota), found in Ordovician dolomite of Wisconsin, USA, about 460 million years old, and named in 2002. It survives as branched, unwalled threads and round spores like those of living Glomus, freed from the rock with acid. It lived at a time when the only land plants were liverwort-like and moss-like, and supports the idea that such fungi helped the first plants take root on land by bringing them water and minerals."
+  },
+  {
+   "id": "glomites_rhyniensis",
+   "commonName": "Glomites",
+   "scientificName": "Glomites rhyniensis",
+   "group": "Fungus",
+   "firstAge": "Devonian",
+   "lastAge": "Devonian",
+   "layer": "under",
+   "terrains": [
+    "Rock"
+   ],
+   "forests": [],
+   "form": "Mycelium",
+   "tall": 1.0,
+   "wide": 1.1,
    "lookBasis": "known",
    "tint": "#F4ECD8",
    "size": 1.1,
-   "description": "Arbuscular mycorrhizal fungi (Glomeromycota) live inside the roots of roughly seven in ten land plant species, including most crops. Their threads enter root cells and branch into tiny tree-shaped arbuscules, where they trade phosphorus and water from the soil for the plant's sugars and fats; they cannot live without a host. Similar fossil spores and threads are known from the Ordovician of Wisconsin, about 460 million years old, and arbuscules are preserved in Devonian Rhynie chert plants. This partnership probably helped plants conquer land."
+   "description": "Glomites rhyniensis is an arbuscular mycorrhizal fungus preserved inside the stems of the early land plant Aglaophyton in the Rhynie chert of Scotland, an Early Devonian hot-spring deposit about 407 million years old. Its threads run between the plant's cells and branch inside them into tiny tree-shaped arbuscules, exactly like those of living mycorrhizal fungi, where fungus and plant traded minerals for sugars. Described in 1995, it is the oldest direct proof of this partnership, now shared by most land plants."
+  },
+  {
+   "id": "rhizophagus_irregularis",
+   "commonName": "Rhizophagus",
+   "scientificName": "Rhizophagus irregularis",
+   "group": "Fungus",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "under",
+   "terrains": [
+    "Rock"
+   ],
+   "forests": [],
+   "form": "Mycelium",
+   "tall": 1.05,
+   "wide": 1.3,
+   "lookBasis": "known",
+   "tint": "#F8F0E0",
+   "size": 1.1,
+   "description": "Rhizophagus irregularis is a common arbuscular mycorrhizal fungus found in soils worldwide, forming partnerships with the roots of thousands of plant species, including wheat, maize, rice and potatoes. Its threads reach far through the soil, carrying phosphorus and water into the roots, while inside root cells it forms tree-shaped arbuscules where it receives sugars and fats it cannot make itself. Its genome, read in 2013, showed that it reproduces only by spores, with no known sex, and it is sold widely as a soil inoculant."
   },
   {
    "id": "prototaxites",
@@ -4576,26 +4783,6 @@
    "description": "Reduviasporonites is a microfossil made of short chains of rounded cells, found in rocks from the end of the Permian, about 252 million years ago, around the world. At the level of the great Permian extinction it suddenly becomes extremely common, a so-called fungal spike, and many researchers read it as fungi feasting on the wood of dying forests as plant life collapsed. Others have argued that the chains are the remains of algae instead. Either way, it marks one of the darkest moments in the history of life on land."
   },
   {
-   "id": "triassic_wood_rot",
-   "commonName": "Triassic wood-rot fungi",
-   "scientificName": "Agaricomycetes (wood rot)",
-   "group": "Fungus",
-   "firstAge": "Triassic",
-   "lastAge": "Jurassic",
-   "layer": "under",
-   "terrains": [
-    "Rock"
-   ],
-   "forests": [],
-   "form": "Bracket",
-   "tall": 0.85,
-   "wide": 1.1,
-   "lookBasis": "inferred",
-   "tint": "#8A6A48",
-   "size": 1.0,
-   "description": "Triassic wood-rot fungi were mushroom-forming fungi (Agaricomycetes) that decayed fallen logs, known not from their own bodies but from the damage they left in fossil wood. Petrified Triassic conifer trunks, for example from Antarctica, show pockets and spindle-shaped hollows where white-rot fungi digested lignin, the tough substance that stiffens wood, just as living species do. Genetic studies suggest the enzymes that break down lignin evolved about 300 million years ago, and some argue this helped end the great age of coal formation."
-  },
-  {
    "id": "phellinites",
    "commonName": "Phellinites",
    "scientificName": "Phellinites digiustoi",
@@ -4616,11 +4803,11 @@
    "description": "Phellinites digiustoi is a fossil bracket fungus, a polypore, from the Jurassic of Patagonia in Argentina, preserved in petrified wood of araucarian conifers, relatives of the living monkey-puzzle tree. Its woody, shelf-like fruiting body has a lower surface of tiny pores, through which spores were shed, and in its structure it closely resembles living brackets of the genus Phellinus, after which it was named. It is one of the oldest known bracket fungi, showing that wood-rotting polypores were already at work in the forests of the dinosaurs."
   },
   {
-   "id": "jurassic_cave_mould",
-   "commonName": "Cave mould",
-   "scientificName": "Ascomycota (cave moulds)",
+   "id": "histoplasma_capsulatum",
+   "commonName": "Histoplasma",
+   "scientificName": "Histoplasma capsulatum",
    "group": "Fungus",
-   "firstAge": "Jurassic",
+   "firstAge": "Neogene",
    "lastAge": "",
    "layer": "under",
    "terrains": [
@@ -4628,12 +4815,12 @@
    ],
    "forests": [],
    "form": "Mycelium",
-   "tall": 1.15,
-   "wide": 1.1,
-   "lookBasis": "inferred",
+   "tall": 1.1,
+   "wide": 1.15,
+   "lookBasis": "known",
    "tint": "#F0F0E8",
    "size": 1.2,
-   "description": "Cave moulds are sac fungi (Ascomycota) that live in the dark of caves, where no plant can grow, feeding on bat and bird droppings, dead insects, roots and debris washed in from outside. They spread as pale, cottony films of threads and powdery spores carried by air currents and visiting animals. Such fungi leave almost no fossils, so their history is little known. One cave ascomycete, Pseudogymnoascus destructans, causes white-nose syndrome, which has killed millions of hibernating bats in North America since 2006."
+   "description": "Histoplasma capsulatum is a sac fungus that lives in soil and cave floors enriched by bat and bird droppings, in the Americas, Africa and Asia, and is especially common in the Ohio and Mississippi river valleys. In the cool, damp dark it grows as a white, cottony mould that sheds tiny spores; breathed in by people or animals, these turn into yeasts that can multiply inside the lungs. The disease it causes, histoplasmosis, is known to cavers as \u2018cave disease\u2019, and most infections pass without symptoms."
   },
   {
    "id": "gondwanagaricites",
@@ -5568,9 +5755,9 @@
    "description": "Penicillium is a large genus of sac-fungus moulds (Ascomycota), found worldwide in soil, on rotting fruit and plant debris and in damp caves and buildings. Its thread-like hyphae raise tiny brush-shaped stalks, the \u2018penicillus\u2019 that gives it its name, which shed chains of blue-green spores into the air. In 1928 Alexander Fleming noticed that a Penicillium mould on one of his bacterial plates killed the bacteria around it, the discovery of penicillin; other species ripen Roquefort and Camembert cheese."
   },
   {
-   "id": "cave_glowworm_fungus",
-   "commonName": "Cave crust fungus",
-   "scientificName": "Hyphomycetes (cave crusts)",
+   "id": "fusarium_solani",
+   "commonName": "Fusarium",
+   "scientificName": "Fusarium solani",
    "group": "Fungus",
    "firstAge": "Quaternary",
    "lastAge": "",
@@ -5580,12 +5767,32 @@
    ],
    "forests": [],
    "form": "Mycelium",
-   "tall": 0.7,
-   "wide": 1.2,
-   "lookBasis": "inferred",
-   "tint": "#E0DCC8",
+   "tall": 0.95,
+   "wide": 1.25,
+   "lookBasis": "known",
+   "tint": "#E8E4D4",
    "size": 1.0,
-   "description": "Cave crusts are thin, pale films of moulds of many kinds, once lumped together as \u2018Hyphomycetes\u2019: fungi that spread as bare threads and make asexual spores without any fruiting body. In caves around the world they coat damp walls, rotting wood and bat guano, living in the dark on organic matter washed or carried in, and are grazed by springtails and mites. They can harm caves too: after 2001 mould outbreaks, first white then black stains, spread across the walls of the Lascaux cave in France and threatened its Ice Age paintings."
+   "description": "Fusarium solani is a common soil mould, a sac fungus that feeds on dead plant matter and sometimes attacks living plants, animals and people. It grows as pale, cottony threads and produces curved, canoe-shaped spores. In 2001 a white bloom of Fusarium solani, together with bacteria, spread over the floor and walls of the Lascaux cave in France after a new air-conditioning system was installed, and it took years of treatment to bring it under control and protect the cave's Ice Age paintings."
+  },
+  {
+   "id": "ochroconis_lascauxensis",
+   "commonName": "Ochroconis",
+   "scientificName": "Ochroconis lascauxensis",
+   "group": "Fungus",
+   "firstAge": "Quaternary",
+   "lastAge": "",
+   "layer": "under",
+   "terrains": [
+    "Cave"
+   ],
+   "forests": [],
+   "form": "Mycelium",
+   "tall": 0.8,
+   "wide": 1.2,
+   "lookBasis": "known",
+   "tint": "#4A4438",
+   "size": 0.9,
+   "description": "Ochroconis lascauxensis is a dark-coloured mould discovered on the walls of the Lascaux cave in France and described as a new species in 2012. Its melanin-rich threads spread as black stains over the limestone after the treatments against an earlier white mould outbreak, and they appeared close to the cave's famous Palaeolithic paintings. It feeds on organic matter in the cave, including residues of the biocides used against the earlier bloom, and is studied as a warning of how fragile cave ecosystems are."
   },
   {
    "id": "thrombolites",
@@ -6010,9 +6217,9 @@
   {
    "id": "clavator",
    "commonName": "Clavator",
-   "scientificName": "Clavatoraceae",
+   "scientificName": "Clavator harrisii",
    "group": "Green alga",
-   "firstAge": "Jurassic",
+   "firstAge": "Cretaceous",
    "lastAge": "Cretaceous",
    "layer": "under",
    "terrains": [
@@ -6025,7 +6232,7 @@
    "lookBasis": "inferred",
    "tint": "#90B860",
    "size": 1.0,
-   "description": "Clavator belongs to the Clavatoraceae, an extinct family of stoneworts, charophyte green algae, that lived in freshwater lakes and marshes from the Late Jurassic through the Cretaceous. Like living Chara, they were whorled, lime-encrusted plants a few tens of centimetres tall, but their female egg cells were wrapped in a distinctive calcified case, the utricle, often ridged or spiny and only about a millimetre across. These tiny cases are common fossils, and they are used to date and correlate lake and lagoon deposits across Europe and beyond."
+   "description": "Clavator harrisii is an extinct stonewort, a charophyte green alga of the family Clavatoraceae, that lived in freshwater lakes and marshes of the Early Cretaceous, widespread in Europe and also found in North Africa and Asia. Like living Chara, it was a whorled, lime-encrusted plant a few tens of centimetres tall, but its egg cells were wrapped in a distinctive calcified case, the utricle, only about a millimetre across and marked with fan-shaped ridges. These tiny cases are common fossils and are used to date and correlate Early Cretaceous lake deposits."
   },
   {
    "id": "ceratophyllum",
@@ -16328,9 +16535,32 @@
    "description": "Nepenthes is a genus of about 170 species of carnivorous climbing plants, most of them in the rainforests and mountains of Borneo, Sumatra and the Philippines, with outliers from Madagascar to northern Australia. The pitchers form at the ends of leaf tendrils, with a slippery rim and a pool of digestive fluid. The largest, of N. rajah, hold up to 3.5 litres and occasionally drown a rodent. Some Bornean species have turned to tree shrews instead, which lick their lids for nectar and leave droppings that feed the plant."
   },
   {
-   "id": "bromeliad",
-   "commonName": "Bromeliad",
-   "scientificName": "Bromeliaceae",
+   "id": "ananas_comosus",
+   "commonName": "Pineapple",
+   "scientificName": "Ananas comosus",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Rainforest",
+    "Savanna"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "blossom": "#C83040",
+   "shape": "Bromeliad",
+   "tall": 1.05,
+   "wide": 1.15,
+   "lookBasis": "known",
+   "tint": "#C83040",
+   "size": 0.7,
+   "description": "Ananas comosus, the pineapple, is a ground-living bromeliad native to the savannas and dry forests of South America, probably first domesticated in what is now Brazil and Paraguay. It forms a rosette of stiff, spiny strap leaves about a metre across, from whose heart rises a spike of purple flowers above red bracts; the flowers fuse as they ripen into a single fruit crowned by a tuft of leaves. Columbus's crew met it on Guadeloupe in 1493, and it is now grown throughout the tropics."
+  },
+  {
+   "id": "guzmania_lingulata",
+   "commonName": "Scarlet star",
+   "scientificName": "Guzmania lingulata",
    "group": "Flowering plant",
    "firstAge": "Neogene",
    "lastAge": "",
@@ -16340,14 +16570,58 @@
    ],
    "forests": [],
    "form": "Flower",
-   "blossom": "#E83050",
-   "shape": "Bromeliad",
-   "tall": 0.9,
-   "wide": 1.15,
+   "blossom": "#E83030",
+   "shape": "Tank",
+   "tall": 0.95,
+   "wide": 1.0,
    "lookBasis": "known",
-   "tint": "#E83050",
+   "tint": "#E83030",
    "size": 0.6,
-   "description": "The bromeliads, family Bromeliaceae, are some 3,500 species of flowering plants found almost only in the American tropics, from forest canopies to deserts and Andean peaks; the pineapple and Spanish moss are both bromeliads. Many grow perched on trees, and in \u2018tank\u2019 species the overlapping leaves form a cup that holds rainwater, absorbed through special scales on the leaves. These tiny pools are home to insect larvae, crabs and the tadpoles of poison frogs. One species alone grows wild in West Africa."
+   "description": "Guzmania lingulata, the scarlet star, is a bromeliad of humid forests from Central America and the Caribbean to Bolivia and Brazil, growing mostly perched on tree branches. Its glossy strap leaves form a vase that holds rainwater, and from its centre rises a star of bright red bracts that last for weeks around small white flowers. The water in its tank is home to insect larvae and tiny frogs, and its seeds have silky parachutes like a dandelion's, which carry them from tree to tree."
+  },
+  {
+   "id": "aechmea_fasciata",
+   "commonName": "Urn plant",
+   "scientificName": "Aechmea fasciata",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Rainforest"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "blossom": "#F070A0",
+   "shape": "Tank",
+   "tall": 1.0,
+   "wide": 1.1,
+   "lookBasis": "known",
+   "tint": "#F070A0",
+   "size": 0.7,
+   "description": "Aechmea fasciata, the urn plant or silver vase, is a bromeliad of the Atlantic Forest of south-eastern Brazil, where it grows on trees and rocks. Its broad, grey-green leaves, banded with silvery scales that absorb water, form a deep urn that collects rain and fallen debris, and a dense head of pink, spiny bracts rises from its centre with small blue flowers that turn red. Each rosette flowers once and then dies, leaving offsets around its base, and it is one of the most popular bromeliads in cultivation."
+  },
+  {
+   "id": "vriesea_splendens",
+   "commonName": "Flaming sword",
+   "scientificName": "Vriesea splendens",
+   "group": "Flowering plant",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Rainforest"
+   ],
+   "forests": [],
+   "form": "Flower",
+   "blossom": "#F05020",
+   "shape": "Tank",
+   "tall": 1.15,
+   "wide": 0.95,
+   "lookBasis": "known",
+   "tint": "#F05020",
+   "size": 0.7,
+   "description": "Vriesea splendens, the flaming sword, is a bromeliad of the rainforests of northern South America, from Venezuela to the Guianas and Trinidad, growing perched on trees in damp shade. Its smooth leaves, banded crosswise in dark purple, form a water-holding tank, and from it rises a flat, sword-shaped spike of overlapping scarlet bracts up to 60 cm tall, from which small yellow flowers peep out. Its tank pools provide breeding sites for mosquitoes, beetles and the tadpoles of some frogs."
   },
   {
    "id": "rafflesia",
@@ -16517,7 +16791,7 @@
    "lookBasis": "known",
    "pose": "Droop",
    "tint": "#9A7A40",
-   "size": 0.93,
+   "size": 1.4,
    "description": "Nereocystis luetkeana is a brown alga, not a plant, one of the giant kelps of the north-east Pacific coast from Alaska to central California. Each year a new one grows from a microscopic stage to a hollow stalk up to 30 metres or more, crowned by a gas-filled float that holds up a bunch of long blades at the surface; the gas in the float includes carbon monoxide. Its forests shelter rockfish, sea otters and urchins, but in northern California most of them vanished after 2014 as urchin numbers exploded."
   },
   {
@@ -17333,27 +17607,73 @@
    "description": "Onobrychis viciifolia, sainfoin, is a perennial of the pea family from dry grasslands and steppes of south-western Asia, grown as fodder across Europe since at least the 16th century. Its stems, up to 80 cm tall, carry leaves with many paired leaflets and dense upright spikes of pink flowers striped with deeper red. Tannins in its leaves protect grazing animals from bloat and gut worms, and its name, from French, means \u2018healthy hay\u2019."
   },
   {
-   "id": "soil_crust",
-   "commonName": "Biological soil crust",
-   "scientificName": "Cyanobacteria, algae and fungi",
-   "group": "Soil crust",
-   "firstAge": "Ordovician",
+   "id": "microcoleus_vaginatus",
+   "commonName": "Microcoleus",
+   "scientificName": "Microcoleus vaginatus",
+   "group": "Cyanobacterium",
+   "firstAge": "Neogene",
    "lastAge": "",
    "layer": "ground",
    "terrains": [
-    "Barren",
-    "Mossland",
-    "Tundra"
+    "Desert",
+    "Steppe",
+    "Barren"
    ],
    "forests": [],
    "form": "Moss",
    "shape": "Crust",
-   "tall": 0.8,
+   "tall": 0.9,
    "wide": 1.2,
    "lookBasis": "known",
-   "tint": "#A8A070",
+   "tint": "#5A5A40",
    "size": 0.8,
-   "description": "A biological soil crust is not a single organism but a living skin a few millimetres thick, made of cyanobacteria, green algae, fungi, lichens and mosses, that covers bare ground in deserts, steppes and polar regions; today it covers roughly a tenth of Earth's land. Sticky filaments of cyanobacteria bind sand and dust grains together, resisting wind and water erosion, while the crust fixes carbon and nitrogen. Such crusts probably carpeted damp ground before plants and helped form the first soils. A single footprint can take decades to heal."
+   "description": "Microcoleus vaginatus is a filamentous cyanobacterium, the main builder of biological soil crusts in deserts and dry grasslands around the world. Bundles of its threads, wrapped in a sticky sheath, glide through the top millimetres of soil and bind sand and dust grains into a dark crust that resists wind and water erosion. Dry for most of the year, it revives within minutes of rain and moves up to the surface to photosynthesise. Such crusts cover roughly a tenth of Earth's land, and a single footprint can take decades to heal."
+  },
+  {
+   "id": "nostoc_commune",
+   "commonName": "Star jelly",
+   "scientificName": "Nostoc commune",
+   "group": "Cyanobacterium",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Tundra",
+    "Steppe",
+    "Plain"
+   ],
+   "forests": [],
+   "form": "Moss",
+   "shape": "Thalloid",
+   "tall": 0.85,
+   "wide": 1.0,
+   "lookBasis": "known",
+   "tint": "#6A7030",
+   "size": 0.8,
+   "description": "Nostoc commune is a cyanobacterium found on bare soil, gravel and rock from polar deserts to the tropics. Its colonies are olive-brown, crinkled sheets of jelly that dry to brittle black flakes, then swell within minutes after rain into slippery blobs, which appear so suddenly that they were long called \u2018star jelly\u2019 or thought to fall from the sky. It fixes nitrogen from the air, enriching poor soils, survives decades dried out, and in parts of China and South America it is gathered as food."
+  },
+  {
+   "id": "syntrichia_caninervis",
+   "commonName": "Desert moss",
+   "scientificName": "Syntrichia caninervis",
+   "group": "Moss",
+   "firstAge": "Neogene",
+   "lastAge": "",
+   "layer": "ground",
+   "terrains": [
+    "Desert",
+    "Steppe"
+   ],
+   "forests": [],
+   "form": "Moss",
+   "shape": "Cushion",
+   "tall": 0.8,
+   "wide": 0.95,
+   "lookBasis": "known",
+   "accent": "#E8E4D8",
+   "tint": "#8A8A50",
+   "size": 0.7,
+   "description": "Syntrichia caninervis is a small moss of dry lands, from the deserts of western North America and Central Asia to the Antarctic, and a key part of biological soil crusts. Its leaves end in long white hair points that collect dew and reflect sunlight, and when dry they twist tightly around the stem, turning the cushions dark; with rain they unfurl green within seconds. It can survive years of drought, deep freezing and strong radiation, and has been proposed as a pioneer plant for Mars."
   },
   {
    "id": "oman_sporangia",
