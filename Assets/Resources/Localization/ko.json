@@ -37133,6 +37133,54 @@
    "v": "동아프리카 조산대"
   },
   {
+   "k": "{0} climate",
+   "v": "{0} 기후"
+  },
+  {
+   "k": "Have a group underground, on the seabed, or on a hill or mountain",
+   "v": "무리 하나를 지하나 해저, 또는 언덕이나 산에 두기"
+  },
+  {
+   "k": "Groups underground or on high ground",
+   "v": "지하나 고지대에 있는 무리"
+  },
+  {
+   "k": "Have a group next to another group of its species",
+   "v": "무리 하나를 같은 종의 다른 무리 옆에 두기"
+  },
+  {
+   "k": "Groups next to their own kind",
+   "v": "같은 종 옆에 있는 무리"
+  },
+  {
+   "k": "Acquire a Behaviors item",
+   "v": "행동 하나 얻기"
+  },
+  {
+   "k": "Behaviors acquired",
+   "v": "얻은 행동"
+  },
+  {
+   "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "매 턴 +1 EP, 새 시대가 시작될 때마다 +40 EP (EP는 다른 보상처럼 시대와 함께 늘어남)."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+   "v": "화산, 지열 지대, 열수구 위나 그 옆에서: 공격 +20%, 받는 피해 −20%."
+  },
+  {
+   "k": "Stone Forest",
+   "v": "석림"
+  },
+  {
+   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+   "v": "당신의 육상 동물은 육지 아래 땅속으로 들어갈 수 있으며, 그곳은 부적합한 땅이 아닙니다."
+  },
+  {
+   "k": "Chloranthus",
+   "v": "금속란"
+  },
+  {
    "k": "Barely live through {0} attacks",
    "v": "공격을 간신히 {0}회 버티기"
   },

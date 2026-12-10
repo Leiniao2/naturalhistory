@@ -28,10 +28,11 @@ namespace NaturalHistory.World
             : Of(group.Definition, cell, group.Layer);
 
         // Items' signature effects (TraitEffects): deserts, or tundra, ice and mountains, are no hardship;
-        // mountainClimb (items, himalaya): mountains and mountain country
+        // mountainClimb (items, himalaya): mountains and mountain country; stone_forest: underground, under land
         private static bool Adapted(ColonyGroup group, HexCell cell)
         {
             if (cell?.Terrain == null) return false;
+            if (group.Layer == MapLayer.Under && !cell.IsWater && RealmAbilities.Has(group.Owner, RealmAbilities.StoneForest)) return true;
             var e = TraitBonuses.Effects(group);
             var kind = cell.Terrain.kind;
             return (e.desertAdapted && kind == TerrainKind.Desert)

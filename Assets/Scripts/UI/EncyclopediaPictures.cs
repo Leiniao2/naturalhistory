@@ -9,8 +9,8 @@ using UnityEngine;
 namespace NaturalHistory.UI
 {
     // Pictures for the encyclopedia's entries that have no species model: a plant species alone on
-    // a patch of its ground (MapFeatureMeshes.CreateSpecimen), a biowork's model on a tile of
-    // ground or sea bed, a tile of each kind of ground with its usual plants or props, the
+    // a patch of its ground (MapFeatureMeshes.CreateSpecimen), a biowork's painting
+    // (Resources/UI/Bioworks/<id>), else its model on a tile of ground or sea bed, a tile of each kind of ground with its usual plants or props, the
     // landforms and sea-floor features on a tile, and the natural disasters' paintings
     // (Resources/UI/Disasters/<name>), else the tile they usually strike. Rendered as
     // SpeciesPortraits renders the animals (its camera and layer, the map's material, transparent
@@ -84,7 +84,7 @@ namespace NaturalHistory.UI
             bool sea = w.terrains.Count > 0 && w.terrains.TrueForAll(t => t is "SaltWater" or "FreshWater");
             var work = MapFeatureMeshes.CreateBiowork(w.id, Rng(w.id), 1f, GeologicalAge.Quaternary, sea);
             return work == null ? null : new List<Mesh> { Tile(sea ? Seabed : LandGround, 0.08f, -0.005f), work };
-        });
+        }, $"UI/Bioworks/{w.id}"); // its painting, if there is one
 
         public static Picture Ground(TerrainKind kind) => new($"ground|{kind}", TileView, () =>
         {
@@ -167,7 +167,7 @@ namespace NaturalHistory.UI
                 _ => Ground(TerrainKind.Plain), // meteor fall, tornado, flood
             };
             string name = (int)k < NaturalEvents.Names.Length ? NaturalEvents.Names[(int)k].ToLowerInvariant().Replace(' ', '_') : null;
-            return new Picture(tile.Key, tile.View, tile.Build, name);
+            return new Picture(tile.Key, tile.View, tile.Build, name == null ? null : $"UI/Disasters/{name}");
         }
 
         // ---------- Rendering ----------
@@ -363,10 +363,10 @@ namespace NaturalHistory.UI
             });
         }
 
-        private static Texture2D LoadPainting(string name)
+        private static Texture2D LoadPainting(string path)
         {
-            if (!paintings.TryGetValue(name, out var painting))
-                paintings[name] = painting = Resources.Load<Texture2D>($"UI/Disasters/{name}");
+            if (!paintings.TryGetValue(path, out var painting))
+                paintings[path] = painting = Resources.Load<Texture2D>(path);
             return painting;
         }
     }

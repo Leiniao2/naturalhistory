@@ -148,8 +148,8 @@
       "description": "Smell and taste: detecting dissolved chemicals.",
       "lore": "Chemoreception is probably the oldest sense of all: even bacteria swim towards food by tracking chemicals, and every animal phylum has receptors that respond to dissolved or airborne molecules. In water the line between smell and taste blurs, but on land smell detects scents at a distance while taste tests what touches the mouth. Male silk moths find mates by catching a few molecules of female scent on their feathery antennae, sharks track faint traces of blood, and salmon return to the stream of their birth by its smell.",
       "task": {
-        "kind": "eat",
-        "count": 2
+        "kind": "kin",
+        "count": 1
       },
       "effects": {
         "starveResist": 0.25
@@ -3329,8 +3329,8 @@
       "description": "Long and circular muscles for crawling, wriggling and burrowing.",
       "lore": "Many soft-bodied animals move with two sets of muscles working against each other: circular bands that squeeze the body thin and long, and lengthwise bands that pull it short and fat. Pushing on the fluid inside the body, they send waves along it, as when an earthworm creeps by peristalsis or a ribbon worm stretches into a crevice. Trace fossils such as Treptichnus, the probing burrows that mark the base of the Cambrian, and simpler trails from the late Ediacaran show worm-like animals were already moving this way.",
       "task": {
-        "kind": "escape",
-        "count": 2
+        "kind": "behavior",
+        "count": 1
       },
       "effects": {
         "counterResist": 0.1

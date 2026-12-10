@@ -26,9 +26,11 @@ namespace NaturalHistory.World
     //    and the tile it left is blacked out (Ink: nobody sees into it or attacks it) until the end
     //    of the next turn.
     //  - Otherwise the defender loses (attacker's attack / defender's defense) × the attacker's era
-    //    factor (CombatStats.Era) × (attacker's size / defender's size) HP and, if it survives, the
-    //    attacker takes back (defender's defense / attacker's attack) × the defender's era factor ×
-    //    (defender's size / attacker's size); a group at 0 HP is wiped out.
+    //    factor (CombatStats.Era) × (attacker's size / defender's size) × FightScale HP and, if it
+    //    survives, the attacker takes back (defender's defense / attacker's attack) × the defender's
+    //    era factor × (defender's size / attacker's size) × FightScale; a group at 0 HP is wiped out.
+    //    FightScale is the same both ways, so it sets how many blows a fight takes (about BlowShare
+    //    of the HP a blow between equals, in every period) and not who wins.
     //  - A group attacks at most once a turn, and attacking uses up the rest of its actions.
     // Each turn every group gets its actions back and heals a little, or, finding no food on its tile
     // or next to it, loses HP and may starve to death (BeginTurn, Diets).
@@ -153,11 +155,12 @@ namespace NaturalHistory.World
             && FoodWeb.IsPrey(attacker.Definition, defender.Definition);
 
         // The blow: the attacker's attack / the defender's defense × the attacker's era factor
-        // (CombatStats.Era: HP grows with the era too, so equals need as many blows in every period,
-        // and a later species hits an earlier one all the harder), harder with its player's realm
+        // (CombatStats.Era: a later species hits an earlier one all the harder) × FightScale (how
+        // many blows a fight takes), harder with its player's realm
         // abilities (RealmAbilities.AttackBoost), softer on the defender's own biowork (Bioworks.Shelter)
         public static float Damage(ColonyGroup from, ColonyGroup to) =>
             AttackOf(from, to) / Mathf.Max(1f, DefenseOf(to)) * CombatStats.Era(from.Definition) * BlowRatio(from, to) * Difficulty(from, to)
+            * FightScale(from, to)
             * (1f + RealmAbilities.AttackBoost(from, to))
             * (1f - Bioworks.Shelter(to)); // less on the tile of the defender's own biowork
 
@@ -165,7 +168,22 @@ namespace NaturalHistory.World
         // era factor, so a strong attack on a weak defender costs little and a feeble one on a
         // well-defended foe costs a lot
         public static float BackDamage(ColonyGroup defender, ColonyGroup attacker) =>
-            DefenseOf(defender) / Mathf.Max(1f, AttackOf(attacker, defender)) * CombatStats.Era(defender.Definition) * BlowRatio(defender, attacker) * Difficulty(defender, attacker);
+            DefenseOf(defender) / Mathf.Max(1f, AttackOf(attacker, defender)) * CombatStats.Era(defender.Definition) * BlowRatio(defender, attacker) * Difficulty(defender, attacker)
+            * FightScale(defender, attacker);
+
+        // Share of its HP an even blow takes (equal animals, attack = defense in their period: about
+        // three or four blows to a fight)
+        public const float BlowShare = 0.3f;
+
+        // How hard both of two fighters' blows land, the same either way (so it changes how many
+        // blows a fight takes, never who wins it or by how much): BlowShare × the square root of their
+        // maximum HP over their era factors, times their periods' CombatStats.Pace. HP grows with the
+        // era and with items (TraitBonuses: a vertebrate has a dozen HP items from the start), attack
+        // much less, so a blow grown with the era alone took a twentieth of a late animal's HP
+        public static float FightScale(ColonyGroup a, ColonyGroup b) =>
+            BlowShare * Mathf.Sqrt(Mathf.Max(1, a.MaxHp) * Mathf.Max(1, b.MaxHp)
+                                   * CombatStats.Pace(a.Definition) * CombatStats.Pace(b.Definition)
+                                   / (CombatStats.Era(a.Definition) * CombatStats.Era(b.Definition)));
 
         // Signature effects of the groups' items (TraitEffects) that change attack and defense in a fight:
         //  - kinStrength / kinGuard: +KinBonus attack / defense (grown with the era like the items' flat

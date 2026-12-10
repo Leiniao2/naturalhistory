@@ -42,7 +42,7 @@ namespace NaturalHistory.World
                 }
                 default:
                     AddGroundPlant(b, rng, root, 1f, p, 1f);
-                    ground = p.form switch { "WaterLily" => PondWater, "Cactus" or "Succulent" => Sand, _ => SpecimenEarth };
+                    ground = p.form switch { "WaterLily" or "FloatingFern" => PondWater, "Cactus" or "Succulent" => Sand, _ => SpecimenEarth };
                     break;
             }
             if (b.VertexCount == 0) return null;
@@ -58,16 +58,18 @@ namespace NaturalHistory.World
             return b.ToMesh($"Specimen_{p.id}");
         }
 
-        // A bare stake for a climber to grow on: a trunk forking into a few short branches at the top
+        // A support for a climber to grow on, plainly not a tree: a slim, weathered post with a
+        // cross of laths at the top, like a garden trellis (a vine has no trunk of its own)
+        static readonly Color TrellisWood = new(0.64f, 0.60f, 0.52f);
         static void AddStake(Builder b, Vector3 root, float h)
         {
-            var fork = root + Vector3.up * h * 0.75f;
-            AddLimb(b, root, fork, 0.022f, 0.016f, Bark);
-            AddLimb(b, fork, root + Vector3.up * h, 0.016f, 0.008f, Bark);
-            for (int k = 0; k < 4; k++)
+            var top = root + Vector3.up * h;
+            AddLimb(b, root, top, 0.009f, 0.008f, TrellisWood);
+            for (int k = 0; k < 2; k++)
             {
                 float a = k * Mathf.PI * 0.5f + 0.4f;
-                AddLimb(b, fork, fork + new Vector3(Mathf.Cos(a) * 0.14f, h * 0.2f, Mathf.Sin(a) * 0.14f), 0.012f, 0.005f, Bark);
+                var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 0.15f;
+                AddLimb(b, top - Vector3.up * 0.03f - d, top - Vector3.up * 0.03f + d, 0.005f, 0.005f, TrellisWood);
             }
         }
     }

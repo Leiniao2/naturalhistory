@@ -113,7 +113,7 @@ namespace NaturalHistory.Save
         {
             var human = PlayerManager.Instance != null ? PlayerManager.Instance.Human : null;
             var parts = new List<string>();
-            if (human != null && !string.IsNullOrEmpty(human.Name)) parts.Add(human.Name);
+            if (human != null && !string.IsNullOrEmpty(human.Name)) parts.Add(Loc.T(human.Name));
             if (AgeManager.Instance != null)
             {
                 var id = AgeManager.Instance.CurrentAge.ToString();
@@ -226,8 +226,14 @@ namespace NaturalHistory.Save
                 done(false);
                 yield break;
             }
-            var apply = Apply(data, budget);
-            while (apply.MoveNext()) yield return apply.Current;
+            // nothing the load does is new: no tasks counted, items acquired, discoveries or rewards (TurnManager.Restoring)
+            TurnManager.BeginRestoring();
+            try
+            {
+                var apply = Apply(data, budget);
+                while (apply.MoveNext()) yield return apply.Current;
+            }
+            finally { TurnManager.EndRestoring(); }
             Debug.Log($"[SaveSystem] Loaded {file} (seed {data.worldSeed}, turn {data.turn})");
             done(true);
         }

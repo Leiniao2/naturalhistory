@@ -31,23 +31,105 @@ namespace NaturalHistory.EditorTools
             catch (System.Exception e) { File.WriteAllText("Temp/nh_species.txt", e.ToString()); }
         }
 
+        private static Mesh PlantTile(string[] args)
+        {
+            var rng = new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1);
+            var p = System.Linq.Enumerable.First(PlantCatalog.All, x => x.id == args[1]);
+            if (args.Length > 3 && args[3] == "specimen") return MapFeatureMeshes.CreateSpecimen(p, rng); // the encyclopedia's picture
+            string where = p.terrains != null && p.terrains.Count > 0 ? p.terrains[0] : "";
+            switch (p.layer)
+            {
+                case "under":
+                    var kind = where switch { "Lakebed" => UnderKind.Lakebed, "Cave" => UnderKind.Cave, "Rock" => UnderKind.Rock, "DeepSeabed" => UnderKind.DeepSeabed, _ => UnderKind.Seabed };
+                    return MapFeatureMeshes.CreateUnderDetail(rng, 1f, kind, p, null);
+                case "canopy":
+                    return MapFeatureMeshes.CreatePlantStand(rng, 1f, p, null, null);
+                case "climber":
+                    var host = System.Linq.Enumerable.FirstOrDefault(PlantCatalog.All, x => x.layer == "canopy" && x.form == "Broadleaf" && x != p);
+                    return MapFeatureMeshes.CreatePlantStand(rng, 1f, host, null, null, climber: p);
+                default:
+                    return MapFeatureMeshes.CreatePlantGround(rng, 1f, p, null, System.Enum.TryParse(where, out TerrainKind t) ? t : TerrainKind.Plain);
+            }
+        }
+
+        // "feature Karst <terrain> [seed] [form]": a karst tile on a bare hex top of that terrain (Hill: sloping
+        // down to its rim, as a hill tile standing above its neighbours). With a form (TowerForest, PeakCluster,
+        // StoneForest, Haystacks, Sinkhole) seeds from [seed] on are tried until CreateKarst picks that form.
+        private static Mesh FeatureTile(string[] args)
+        {
+            bool hill = args.Length > 2 && args[2] == "Hill";
+            int seed = args.Length > 3 ? int.Parse(args[3]) : 1;
+            string form = args.Length > 4 ? "Karst" + args[4] : null;
+            const float size = 1f, apothem = size * 0.8660254f * 0.985f, drop = 0.07f * size;
+            float Ground(Vector2 p)
+            {
+                if (!hill) return 0f;
+                float d = 0f;
+                for (int e = 0; e < 3; e++)
+                {
+                    float ang = (60f * e + 30f) * Mathf.Deg2Rad;
+                    d = Mathf.Max(d, Mathf.Abs(p.x * Mathf.Sin(ang) + p.y * Mathf.Cos(ang)));
+                }
+                return -drop * Mathf.Clamp01(Mathf.InverseLerp(apothem * 0.6f, apothem, d));
+            }
+            Mesh feature = null;
+            for (int tries = 0; tries < 200; tries++, seed++)
+            {
+                if (feature != null) Object.DestroyImmediate(feature);
+                feature = MapFeatureMeshes.CreateKarst(new System.Random(seed), size, Ground, false, 0.8f);
+                if (form == null || feature.name == form) break;
+            }
+            // the tile top: a hex lattice, painted as hill grass
+            var verts = new System.Collections.Generic.List<Vector3>();
+            var cols = new System.Collections.Generic.List<Color>();
+            var tris = new System.Collections.Generic.List<int>();
+            const int n = 24;
+            float R = apothem / 0.8660254f;
+            for (int sx = 0; sx < 6; sx++)
+            {
+                float a0 = sx * Mathf.PI / 3f, a1 = (sx + 1) * Mathf.PI / 3f;
+                var c0 = new Vector2(Mathf.Sin(a0), Mathf.Cos(a0)) * R; var c1 = new Vector2(Mathf.Sin(a1), Mathf.Cos(a1)) * R;
+                for (int i = 0; i < n; i++)
+                for (int j = 0; j < n - i; j++)
+                {
+                    Vector2 P(int u, int v) => (c0 * u + c1 * v) / n;
+                    void Tri(Vector2 x, Vector2 y, Vector2 z)
+                    {
+                        foreach (var q in new[] { x, y, z }) { verts.Add(new Vector3(q.x, Ground(q), q.y)); cols.Add(new Color(0.42f, 0.55f, 0.27f)); tris.Add(verts.Count - 1); }
+                    }
+                    Tri(P(i, j), P(i + 1, j), P(i, j + 1));
+                    if (j < n - i - 1) Tri(P(i + 1, j), P(i + 1, j + 1), P(i, j + 1));
+                }
+            }
+            var top = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            top.SetVertices(verts); top.SetColors(cols); top.SetTriangles(tris, 0); top.RecalculateNormals();
+            var mesh = new Mesh { name = feature.name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.CombineMeshes(new[] { new CombineInstance { mesh = feature, transform = Matrix4x4.identity }, new CombineInstance { mesh = top, transform = Matrix4x4.identity } });
+            File.WriteAllText("Temp/nh_feature.txt", $"{feature.name} seed {seed} tris {feature.triangles.Length / 3}");
+            Object.DestroyImmediate(feature); Object.DestroyImmediate(top);
+            return mesh;
+        }
+
         private static float Arg(string[] a, int i, float fallback) =>
             a.Length > i && float.TryParse(a[i], NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : fallback;
 
         private static void Shoot(string[] args)
         {
             // "volcano <form> [seed]" shoots a freshly built volcano prop instead (MapFeatureMeshes.CreateVolcano)
-            // "plant <id> [seed]" shoots a seabed tile planted with that one species (MapFeatureMeshes.CreateUnderDetail)
-            bool volcano = args[0] == "volcano", plant = args[0] == "plant";
+            // "plant <id> [seed]" shoots a tile planted with that one species, the way its layer is built:
+            // under-layer plants on their bed (MapFeatureMeshes.CreateUnderDetail), trees as a stand
+            // (CreatePlantStand), climbers on a stand of broadleaf trees, the rest as ground cover (CreatePlantGround);
+            // "plant <id> <seed> specimen" the encyclopedia's picture of one plant (CreateSpecimen)
+            // "feature Karst <terrain> [seed] [form]" shoots a karst tile on a bare hex top (FeatureTile)
+            bool volcano = args[0] == "volcano", plant = args[0] == "plant", feature = args[0] == "feature";
             var model = volcano ? null : Resources.Load<GameObject>(args[0]);
             var mesh = volcano
                 ? MapFeatureMeshes.CreateVolcano(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, 1.4f,
                                                  form: System.Enum.Parse<VolcanoForm>(args[1]))
-                : plant
-                ? MapFeatureMeshes.CreateUnderDetail(new System.Random(args.Length > 2 ? int.Parse(args[2]) : 1), 1f, UnderKind.Seabed,
-                                                     System.Linq.Enumerable.First(PlantCatalog.All, p => p.id == args[1]), null)
+                : plant ? PlantTile(args)
+                : feature ? FeatureTile(args)
                 : model != null ? model.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;
-            bool built = volcano || plant;
+            bool built = volcano || plant || feature;
             if (built) args = new[] { args[0] };
             var material = Resources.Load<Material>("Materials/MapFeatures");
             if (mesh == null || material == null) { File.WriteAllText("Temp/nh_species.txt", $"no mesh or material for {args[0]}"); return; }

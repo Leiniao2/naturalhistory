@@ -252,7 +252,7 @@ namespace NaturalHistory.World
                         foreach (var p in Spots(1, 1, 0.25f)) AddTreeFern(b, rng, At(p), size * Range(rng, 0.6f, 0.8f));
                     if (age == GeologicalAge.Cretaceous) // the first flowers
                         foreach (var p in Spots(0, 3, 0.06f))
-                            AddBlob(b, rng, At(p) + Vector3.up * 0.02f * size, 0.016f * size, 1f, 0, FlowerColors[rng.Next(FlowerColors.Length)]);
+                            SmallFlower(b, rng, At(p) + Vector3.up * 0.02f * size, 0.016f * size, Vector3.up, FlowerColors[rng.Next(FlowerColors.Length)], GoldenHeart);
                     break;
                 case TerrainKind.CoalSwamp:
                     foreach (var p in Spots(1, 2, 0.18f)) AddPond(b, rng, At(p) + Vector3.up * 0.004f, size * Range(rng, 0.06f, 0.1f), SwampWater);
@@ -279,7 +279,7 @@ namespace NaturalHistory.World
                         AddBlob(b, rng, At(p) + Vector3.up * 0.01f * size, size * Range(rng, 0.035f, 0.05f), 0.7f, 0, Shade(rng, Shrub));
                     foreach (var p in Spots(1, 3, 0.1f)) AddTuft(b, rng, At(p), size, Grass);
                     foreach (var p in Spots(0, 3, 0.06f))
-                        AddBlob(b, rng, At(p) + Vector3.up * 0.02f * size, 0.018f * size, 1f, 0, FlowerColors[rng.Next(FlowerColors.Length)]);
+                        SmallFlower(b, rng, At(p) + Vector3.up * 0.02f * size, 0.018f * size, Vector3.up, FlowerColors[rng.Next(FlowerColors.Length)], GoldenHeart);
                     break;
                 default:
                     return CreateDetail(rng, size, kind);
@@ -550,6 +550,7 @@ namespace NaturalHistory.World
                 case "Flower":         AddHerb(b, rng, root, size * m, plant); break; // by its shape (HerbShapes.cs)
                 case "Reed":           AddReeds(b, rng, root, size * m); break;
                 case "WaterLily":      AddWaterLilies(b, rng, root, size * m, plant.Tint); break;
+                case "FloatingFern":   AddAzolla(b, rng, root, size * m, plant.Tint); break;
                 case "Succulent":      AddSucculent(b, rng, root, size * 0.18f * m); break; // desert plants drawn big enough to read from above
                 case "Cactus":         AddCactus(b, rng, root, size * 0.42f * m); break;
                 case "Cycad":          AddCycad(b, rng, root, size * 0.8f * m); break;
@@ -569,7 +570,7 @@ namespace NaturalHistory.World
         {
             "Grass" => 1f, "Reed" => 1f, "Cooksonia" => 1f, "Horsetail" => 0.8f, "Flower" => 0.9f,
             "GroundFern" => 0.6f, "Clubmoss" => 0.4f, "Shrub" => 0.25f,
-            "Moss" or "Succulent" or "Cactus" or "Cycad" or "Bennettitalean" or "WaterLily" => 0f,
+            "Moss" or "Succulent" or "Cactus" or "Cycad" or "Bennettitalean" or "WaterLily" or "FloatingFern" => 0f,
             _ => 1f, // tufts
         };
 
@@ -661,16 +662,32 @@ namespace NaturalHistory.World
             AddBlob(b, rng, centre + facing * 0.08f * r, 0.36f * r, 0.45f, 1, heart);
         }
 
+        // Water lily pads: round leaves lying flat on the water, each with its notch, and now and
+        // then a flower open among them (PlantFlowers.WaterLilyFlower), white or pink
         static void AddWaterLilies(Builder b, System.Random rng, Vector3 root, float size, Color flower)
         {
-            for (int i = rng.Next(2, 4); i > 0; i--)
+            for (int i = rng.Next(3, 5); i > 0; i--)
             {
-                var c   = root + new Vector3(Range(rng, -0.04f, 0.04f), 0.004f, Range(rng, -0.04f, 0.04f)) * size;
-                var rim = Ring(rng, c, 0.03f * size, 7, 0.15f);
+                var c   = root + new Vector3(Range(rng, -0.05f, 0.05f), 0.004f, Range(rng, -0.05f, 0.05f)) * size;
+                float r = Range(rng, 0.022f, 0.032f) * size;
                 var pad = Shade(rng, L(LilyPad));
-                for (int k = 0; k < rim.Length; k++) b.AddTri(c, rim[k], rim[(k + 1) % rim.Length], pad, c - Vector3.up);
-                if (rng.NextDouble() < 0.6)
-                    AddBlob(b, rng, c + Vector3.up * 0.01f * size, 0.011f * size, 0.7f, 0, flower.r > 0.99f && flower.g > 0.99f ? new Color(0.98f, 0.85f, 0.9f) : flower);
+                const int segs = 16;
+                float notch = Range(rng, 0f, Mathf.PI * 2f);
+                for (int k = 0; k < segs; k++)
+                {
+                    float a0 = notch + 0.35f + k * (Mathf.PI * 2f - 0.7f) / segs, a1 = notch + 0.35f + (k + 1) * (Mathf.PI * 2f - 0.7f) / segs;
+                    var p0 = c + new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * r;
+                    var p1 = c + new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * r;
+                    var pc = pad * (k % 2 == 0 ? 1f : 0.97f); pc.a = 1f;
+                    b.AddTri(c, p0, p1, pc, c - Vector3.up);
+                }
+            }
+            for (int i = rng.NextDouble() < 0.75 ? rng.Next(1, 3) : 0; i > 0; i--)
+            {
+                var c = root + new Vector3(Range(rng, -0.04f, 0.04f), 0.006f, Range(rng, -0.04f, 0.04f)) * size;
+                var petal = flower.r > 0.99f && flower.g > 0.99f && flower.b > 0.99f
+                    ? (rng.NextDouble() < 0.6 ? new Color(0.99f, 0.98f, 0.96f) : new Color(0.97f, 0.66f, 0.80f)) : flower;
+                WaterLilyFlower(b, rng, c, Range(rng, 0.016f, 0.022f) * size, petal);
             }
         }
 

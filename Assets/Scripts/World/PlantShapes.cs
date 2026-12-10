@@ -56,7 +56,10 @@ namespace NaturalHistory.World
                 }
                 case "Oval":
                 case "Tall": // alder, sassafras / tulip tree: narrow upright crowns
-                case "Flowering": // magnolia: an oval crown dotted with big pale blossoms
+                case "Blossoming": // magnolias in spring: bare branches and big goblet flowers, no leaves yet
+                    AddBloomingMagnolia(b, rng, root, s);
+                    break;
+                case "Flowering": // an oval crown dotted with big pale blossoms
                 {
                     float tall = shape == "Tall" ? 1.25f : 1f;
                     float h = s * Range(rng, 0.7f, 0.8f) * tall;
@@ -602,8 +605,7 @@ namespace NaturalHistory.World
                     for (int k = 0, m = rng.Next(1, 3); k < m; k++)
                     {
                         var p = at + new Vector3(Range(rng, -1f, 1f), Range(rng, -0.3f, 0.6f), Range(rng, -1f, 1f)) * 0.018f * s;
-                        AddGem(b, p, new Vector3(0.017f, 0.008f, 0.017f) * s, petal * Range(rng, 0.92f, 1.08f), b.Normal(v));
-                        if (k == 0) AddGem(b, p + b.Normal(v) * 0.005f * s, Vector3.one * 0.005f * s, heart, b.Normal(v));
+                        SmallFlower(b, rng, p, 0.017f * s, (b.Normal(v) + Vector3.up).normalized, petal * Range(rng, 0.92f, 1.08f), heart);
                     }
                 }
             }
@@ -752,25 +754,8 @@ namespace NaturalHistory.World
             return Mathf.Abs(c.r / sum - crownColor.r / k) + Mathf.Abs(c.g / sum - crownColor.g / k) + Mathf.Abs(c.b / sum - crownColor.b / k) < 0.12f;
         }
 
-        // Tiny body (8 triangles): cheap enough to scatter hundreds of flowers and fruit. Shaded
-        // smooth (each corner's normal points out from the middle), so it reads as a little round
-        // bud or berry rather than a cut gem. `radii` along (side, axis, side) with the axis turned to `up`.
-        static void AddGem(Builder b, Vector3 center, Vector3 radii, Color color, Vector3 up)
-        {
-            var rot = Quaternion.FromToRotation(Vector3.up, up.sqrMagnitude > 1e-6f ? up.normalized : Vector3.up);
-            var px = center + rot * new Vector3(radii.x, 0f, 0f);
-            var nx = center - rot * new Vector3(radii.x, 0f, 0f);
-            var pz = center + rot * new Vector3(0f, 0f, radii.z);
-            var nz = center - rot * new Vector3(0f, 0f, radii.z);
-            var py = center + rot * new Vector3(0f, radii.y, 0f);
-            var ny = center - rot * new Vector3(0f, radii.y, 0f);
-            Vector3 N(Vector3 p) => (p - center).normalized;
-            var lit = color * 1.06f; var mid = color * 0.95f; var dark = color * 0.84f; // lit above, shaded below
-            void Tri(Vector3 a, Vector3 c, Vector3 e, Color ce) => b.AddSmoothTri(a, c, e, N(a), N(c), N(e), mid, mid, ce, center);
-            Tri(px, pz, py, lit);  Tri(pz, nx, py, lit);
-            Tri(nx, nz, py, lit);  Tri(nz, px, py, lit);
-            Tri(px, pz, ny, dark); Tri(pz, nx, ny, dark);
-            Tri(nx, nz, ny, dark); Tri(nz, px, ny, dark);
-        }
+        // A small round body: berries, nuts, buds, cones, bubbles (`radii` along (side, axis, side)
+        // with the axis turned to `up`). Once a cut gem of 8 facets; now a smooth bead (PlantFlowers.cs).
+        static void AddGem(Builder b, Vector3 center, Vector3 radii, Color color, Vector3 up) => Bead(b, center, radii, color, up);
     }
 }

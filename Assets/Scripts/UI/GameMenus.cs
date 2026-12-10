@@ -536,9 +536,10 @@ namespace NaturalHistory.UI
                 var row  = new VisualElement { userData = entry.File }.WithClass("slot-row");
 
                 var info = new VisualElement().WithClass("slot-info");
-                info.Add(new Label(entry.IsAuto ? Loc.T("Autosave") + (entry.Data is { turn: > 0 } ? "  ·  " + Loc.F("Turn {0}", entry.Data.turn) : "") : entry.File)
+                info.Add(new Label(entry.IsAuto ? Loc.T("Autosave") + (entry.Data is { turn: > 0 } ? "  ·  " + Loc.F("Turn {0}", entry.Data.turn) : "") : DisplayName(entry.File))
                     .WithClass("slot-name"));
-                info.Add(new Label(Describe(entry)).WithClass("slot-detail"));
+                // the second line is only when it was saved; why it can't be loaded, if so, on hover
+                info.Add(new Label(entry.SavedAt.ToString("yyyy-MM-dd HH:mm")) { tooltip = Problem(entry) }.WithClass("slot-detail"));
                 row.Add(info);
 
                 var file = entry.File;
@@ -558,21 +559,19 @@ namespace NaturalHistory.UI
             if (slotsAreForSaving) RefreshNewSave();
         }
 
-        private static string Describe(SaveEntry entry)
+        // Why a save can't be loaded ("" if it can): unreadable, or played with a DLC this game doesn't have
+        private static string Problem(SaveEntry entry)
         {
-            var data = entry.Data;
-            var when = entry.SavedAt.ToString("yyyy-MM-dd HH:mm");
-            if (data == null) return when + "  ·  " + Loc.T("Unreadable");
-            var turn = data.turn > 0 && !entry.IsAuto ? "  ·  " + Loc.F("Turn {0}", data.turn) : "";
-            var age  = string.IsNullOrEmpty(data.age) ? "" : $"  ·  {AgeName(data.age)}";
-            var human   = data.players?.Find(p => p.human);
-            var players = data.players is { Count: > 0 } ? "  ·  " + Loc.F("{0} + {1} AI", human?.name ?? "?", data.players.Count - 1) : "";
-            var missing = SaveSystem.MissingPacks(data); // played with a DLC this game doesn't have: can't be loaded
-            var needs = missing.Count > 0 ? "  ·  " + Loc.F("Needs DLC: {0}", string.Join(", ", missing.ConvertAll(id => Loc.T(ContentPacks.NameOf(id))))) : "";
-            return $"{when}{turn}{age}{players}  ·  " + Loc.F("{0} EP", data.evolutionPoints) + needs;
+            if (entry.Data == null) return Loc.T("Unreadable");
+            var missing = SaveSystem.MissingPacks(entry.Data);
+            return missing.Count > 0 ? Loc.F("Needs DLC: {0}", string.Join(", ", missing.ConvertAll(id => Loc.T(ContentPacks.NameOf(id))))) : "";
         }
 
-        private static string AgeName(string id) => Loc.T(GameDataLoader.GetAge(id)?.displayName ?? id);
+        // A save's name as shown: each " - " part of a suggested name ("Gondwana Realm - Ediacaran -
+        // Turn 12", made in whatever language was set then) in the current language where it is a
+        // known English text, such as a faction's name; names the player typed are left as they are
+        private static string DisplayName(string file) =>
+            string.Join(" - ", System.Array.ConvertAll(file.Split(new[] { " - " }, System.StringSplitOptions.None), Loc.T));
 
         private void SaveTo(string name)
         {

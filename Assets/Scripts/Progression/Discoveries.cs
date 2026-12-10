@@ -130,6 +130,7 @@ namespace NaturalHistory.Progression
             var grid = HexGrid.Instance;
             if (g == null || g.Owner != human || human == null || g.Cell == null || from == null || grid == null || SpeciesColonies.SafariMode) return;
             if (baselineDue || Time.unscaledTime < baselineUntil) return; // still the opening
+            if (TurnManager.Restoring) return; // a save being put back: nothing is found by it
             int bonus = Abilities.VisionBonus(g) + TraitBonuses.Effects(g).vision; // as FogOfWar.Vision(g), so only the new ring counts
             var before = new HashSet<HexCell>(grid.GetCellsInRange(from, FogOfWar.Vision(g.Definition, from, !g.CanMove) + bonus));
             var fresh = grid.GetCellsInRange(g.Cell, FogOfWar.Vision(g)).Where(c => c != null && !before.Contains(c)).ToList();

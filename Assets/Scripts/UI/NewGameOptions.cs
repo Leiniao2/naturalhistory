@@ -16,6 +16,7 @@ namespace NaturalHistory.UI
         private readonly Label sizeNote, landNote, lengthNote, startNote, difficultyNote, disasterNote;
         private DropdownField startField;
         private readonly List<string> ageIds = new();
+        private readonly List<(TextElement element, string text)> texts = new(); // titles and choices, put in the language again by Refresh
 
         public NewGameOptions(VisualElement root)
         {
@@ -52,12 +53,12 @@ namespace NaturalHistory.UI
         private VisualElement Row(string title, string[] names, List<Button> buttons, System.Action<int> pick, Label note)
         {
             var row = new VisualElement().WithClass("setup-option-row");
-            row.Add(new Label(Loc.T(title)).WithClass("setup-option-label"));
+            row.Add(Text(new Label(), title).WithClass("setup-option-label"));
             var group = new VisualElement().WithClass("setup-option-group");
             for (int i = 0; i < names.Length; i++)
             {
                 int index = i;
-                var b = new Button(() => pick(index)) { text = Loc.T(names[i]) }.WithClass("setup-option");
+                var b = Text(new Button(() => pick(index)), names[i]).WithClass("setup-option");
                 buttons.Add(b);
                 group.Add(b);
             }
@@ -66,14 +67,27 @@ namespace NaturalHistory.UI
             return row;
         }
 
+        private T Text<T>(T element, string text) where T : TextElement
+        {
+            element.text = Loc.T(text);
+            texts.Add((element, text));
+            return element;
+        }
+
+        private List<string> AgeNames()
+        {
+            var names = new List<string>();
+            foreach (var a in GameDataLoader.Ages) names.Add($"{Loc.T(a.displayName)}  ({a.startMillionYearsAgo:0.#} Ma)");
+            return names;
+        }
+
         private VisualElement StartRow()
         {
             var row = new VisualElement().WithClass("setup-option-row");
-            row.Add(new Label(Loc.T("Starting period")).WithClass("setup-option-label"));
+            row.Add(Text(new Label(), "Starting period").WithClass("setup-option-label"));
             if (GameDataLoader.Ages == null) GameDataLoader.Initialize();
-            var names = new List<string>();
-            foreach (var a in GameDataLoader.Ages) { ageIds.Add(a.id); names.Add($"{Loc.T(a.displayName)}  ({a.startMillionYearsAgo:0.#} Ma)"); }
-            startField = new DropdownField(names, Mathf.Max(0, ageIds.IndexOf(GameOptions.Next.startAge))).WithClass("setup-option-dropdown");
+            foreach (var a in GameDataLoader.Ages) ageIds.Add(a.id);
+            startField = new DropdownField(AgeNames(), Mathf.Max(0, ageIds.IndexOf(GameOptions.Next.startAge))).WithClass("setup-option-dropdown");
             startField.RegisterValueChangedCallback(_ =>
             {
                 var n = GameOptions.Next;
@@ -87,10 +101,12 @@ namespace NaturalHistory.UI
             return row;
         }
 
-        // Highlights the current choices and explains them
+        // Highlights the current choices and explains them, in the current language
         public void Refresh()
         {
             if (box == null) return;
+            foreach (var (element, text) in texts) element.text = Loc.T(text);
+            if (startField != null) startField.choices = AgeNames();
             var next = GameOptions.Next;
             int size = GameOptions.MapSizeTier(next), difficulty = GameOptions.DifficultyTier(next);
             for (int i = 0; i < sizeButtons.Count; i++) sizeButtons[i].EnableInClassList("selected", i == size);

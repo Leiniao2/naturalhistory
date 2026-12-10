@@ -660,7 +660,7 @@
         {
           "id": "drifter",
           "name": "Drifter",
-          "description": "+10 EP each time a new period begins (EP grow with the period, like every reward).",
+          "description": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
           "early": true
         },
         {
@@ -800,7 +800,7 @@
         {
           "id": "siberian_traps",
           "name": "Siberian Traps",
-          "description": "On or next to volcanoes, geothermal fields and vents: +10% attack, 10% less damage taken.",
+          "description": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
           "early": false
         },
         {
@@ -865,9 +865,9 @@
           "early": true
         },
         {
-          "id": "karst",
-          "name": "Karst",
-          "description": "Underground in caves and rock: 20% less damage taken, can't be ambushed.",
+          "id": "stone_forest",
+          "name": "Stone Forest",
+          "description": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
           "early": false
         },
         {

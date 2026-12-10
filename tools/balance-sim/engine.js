@@ -16,6 +16,7 @@
     balanceSpread: 0.5,   // CombatStats.BalanceSpread
     balance: true,        // draw each period toward its median (CombatStats.Balanced)
     maxSizeRatio: 10,     // Combat.MaxSizeRatio
+    blowShare: 0.3,       // Combat.BlowShare: share of HP a blow between equals takes
     starveLoss: 0.25,     // Diets.StarveLoss
     healPerTurn: 0.1,     // ColonyGroup.HealPerTurn
     stressHarsh: 0.2, stressWater: 0.15, stressOther: 0.1, // TerrainStress
@@ -59,7 +60,7 @@
   // ---------- species stats (CombatStats) ----------
   let rawCache = new Map(), statCache = new Map(), bpCache = new Map(), medians = null;
 
-  function invalidate() { rawCache = new Map(); statCache = new Map(); bpCache = new Map(); medians = null; abilityCache = new Map(); }
+  function invalidate() { rawCache = new Map(); statCache = new Map(); bpCache = new Map(); medians = null; paces = null; abilityCache = new Map(); }
 
   function field(def, k) {
     const o = overrides[def.id];
@@ -111,6 +112,27 @@
       }
     }
     return medians.get(age) || 0;
+  }
+
+  // CombatStats.Pace: 1 / the median attack / defense of the period's species that move about
+  let paces = null;
+  function paceOf(age) {
+    if (!paces) {
+      paces = new Map();
+      const groups = new Map();
+      for (const d of D.species) {
+        if (!d.style || ["Fixed", "Drift", "Float"].includes(d.style)) continue;
+        if (!groups.has(d.age)) groups.set(d.age, []);
+        const r = raw(d);
+        groups.get(d.age).push(r.attack / Math.max(1, r.defense));
+      }
+      for (const [a, xs] of groups) {
+        xs.sort((x, y) => x - y);
+        const n = xs.length;
+        paces.set(a, 1 / Math.max(0.1, n % 2 ? xs[n >> 1] : 0.5 * (xs[n / 2 - 1] + xs[n / 2])));
+      }
+    }
+    return paces.get(age) || 1;
   }
 
   function balancedPower(def, visiting) {
@@ -395,8 +417,12 @@
         for (const o of this.groupsAt(t)) if (o !== g && o !== except && o.side === g.side) return true;
       return false;
     }
-    damage(from, to) { return from.stats.attack / Math.max(1, to.stats.defense) * era(from.def) * this.blowRatio(from, to); }
-    backDamage(d, a) { return d.stats.defense / Math.max(1, a.stats.attack) * era(d.def) * this.blowRatio(d, a); }
+    damage(from, to) { return from.stats.attack / Math.max(1, to.stats.defense) * era(from.def) * this.blowRatio(from, to) * this.fightScale(from, to); }
+    backDamage(d, a) { return d.stats.defense / Math.max(1, a.stats.attack) * era(d.def) * this.blowRatio(d, a) * this.fightScale(d, a); }
+    // Combat.FightScale: the same both ways, so it sets how many blows a fight takes, not who wins
+    fightScale(a, b) {
+      return P.blowShare * Math.sqrt(Math.max(1, a.stats.hp) * Math.max(1, b.stats.hp) * paceOf(a.def.age) * paceOf(b.def.age) / (era(a.def) * era(b.def)));
+    }
 
     // Combat.Predict: what an attack would do, with no chance in it. moved: it gets there by moving first
     predict(a, d, moved) {
@@ -837,7 +863,7 @@
     P, DEFAULTS, AGES, byId, terrainByKind, abilityById,
     setOverrides(o) { overrides = o || {}; invalidate(); },
     getOverrides: () => overrides,
-    invalidate, roundHE, era, power, raw, statsOf, abilitiesOf, medianOf, balancedPower,
+    invalidate, roundHE, era, power, raw, statsOf, abilitiesOf, medianOf, balancedPower, paceOf,
     nicheOf, layerOfNiche, isHost, canEnter, canPlace, fitsHabitat, stressOf, foodSource, isPrey, isWaterKind, styleOf,
     Game, aiPhase, autoPlay, duel, matchup, meetingGround, has,
   };

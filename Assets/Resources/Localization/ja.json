@@ -38881,6 +38881,54 @@
    "v": "東アフリカ造山帯"
   },
   {
+   "k": "{0} climate",
+   "v": "{0}気候"
+  },
+  {
+   "k": "Have a group underground, on the seabed, or on a hill or mountain",
+   "v": "群れを地下か海底、または丘や山に置く"
+  },
+  {
+   "k": "Groups underground or on high ground",
+   "v": "地下や高地にいる群れ"
+  },
+  {
+   "k": "Have a group next to another group of its species",
+   "v": "群れを同じ種の別の群れの隣に置く"
+  },
+  {
+   "k": "Groups next to their own kind",
+   "v": "同じ種の隣にいる群れ"
+  },
+  {
+   "k": "Acquire a Behaviors item",
+   "v": "行動を1つ獲得する"
+  },
+  {
+   "k": "Behaviors acquired",
+   "v": "獲得した行動"
+  },
+  {
+   "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "毎ターン +1 EP、新しい時代が始まるたびに +40 EP（EP は他の報酬と同じく時代とともに増える）。"
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+   "v": "火山・地熱地帯・熱水噴出孔の上か隣で：攻撃 +20%、受けるダメージ −20%。"
+  },
+  {
+   "k": "Stone Forest",
+   "v": "石林"
+  },
+  {
+   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+   "v": "あなたの陸の動物は陸の下の地中に入れ、そこは不向きな土地になりません。"
+  },
+  {
+   "k": "Chloranthus",
+   "v": "チャラン（センリョウ科）"
+  },
+  {
    "k": "Barely live through {0} attacks",
    "v": "瀕死で攻撃を{0}回生き延びる"
   },

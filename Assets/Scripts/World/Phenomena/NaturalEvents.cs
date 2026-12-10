@@ -131,6 +131,7 @@ namespace NaturalHistory.World
         private void OnTurnBegin(int turn)
         {
             if (turn <= 1 || grid == null || !grid.IsGenerated) return;
+            if (TurnManager.Restoring) return; // loading a save: its turn's disasters have struck already
             if (!AutoEvents && !TestMode) return;
             // how many this turn: the expected number's whole part, and one more by chance for the rest
             float expected = TestMode ? 1f : PerTurn;

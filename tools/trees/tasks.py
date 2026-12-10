@@ -10,7 +10,8 @@ it for, counted when it happens, never by sitting somewhere for some turns.
     quarter of its HP); poison or infection thrown off, food found again after going hungry, a
     bad wound rested off; a birth, a biowork built, a center settled; crossing between water and
     land, climbing onto a hill, reaching a new kind of ground; a special action used; most groups
-    at once; another item (the one brings the other on at once)
+    at once; another item (the one brings the other on at once); once: a group underground, on the
+    seabed or on high ground, a group next to another of its species, a Behaviors item
   - where or how (at), checked as it happens: in water, fresh water, on land, in the cold, in dry
     country, on open plains, in forest, on high ground; at home or away from its territory; next
     to another of its groups; while starving; badly wounded; against a bigger animal; near some
@@ -46,7 +47,11 @@ KIND = {
     "reproduce": 0.4, "build": 0.25, "found": 0.12, "action": 0.5, "use": 0.4, "groups": 0.0, "item": 0.0,
     # going places
     "cross": 0.5, "climb": 0.6, "range": 0.25,
+    # where its groups are, what it has (once is enough): a group underground, on the seabed or on
+    # high ground; a group next to another of its species; a Behaviors item beyond the free roots
+    "burrow": 0.0, "kin": 0.0, "behavior": 0.0,
 }
+ONCE = {"burrow", "kin", "behavior"}
 AT_FACTOR = 0.6  # a moment that has to happen somewhere, or some way, is rarer
 AT = {"water", "fresh", "land", "cold", "dry", "plains", "forest", "rough",
       "home", "away", "crowd", "hungry", "wounded", "bigger", "plants", "place"}
@@ -62,7 +67,7 @@ CLIFFS = ["Mountain", "Mesa", "Canyon", "Karst", "Danxia", "WhiteCliffs"]
 T = {
     # ================================================================ Functions (morphology)
     # nervous
-    "nerve_cords": "escape", "chemoreceptors": "eat", "cephalisation": "eat", "ganglia": "attack",
+    "nerve_cords": "escape", "chemoreceptors": "kin", "cephalisation": "eat", "ganglia": "attack",  # chemoreceptors: smelling its own kind
     "compound_eyes": ("escape", "bigger"),                       # seeing the big one coming
     "dorsal_nerve_cord": "escape", "giant_axons": ("escape", "wounded"),
     "three_part_brain": "kill", "camera_eyes": ("attack", "bigger"),
@@ -130,7 +135,7 @@ T = {
     "sweat_glands": ("kill", "dry"), "blubber": ("famine", "cold"),  # a store against lean times
     "structural_colour": ("item", ["courtship_dance"], "reproduce"),
     # locomotor
-    "muscle_bands": "escape", "segmentation": "escape", "coelom": "defend",
+    "muscle_bands": "behavior", "segmentation": "escape", "coelom": "defend",  # muscle bands: to carry out a behavior
     "tail_weapons": ("use", ["tail_sweep", "tail_slap"], "defend"),
     "gliding": ("escape", "plants", ["Conifer", "Lycopsid", "Cordaitale", "Seed fern", "Gigantopterid"]),
     "exoskeleton": "defend", "notochord": "escape", "jointed_limbs": "attack", "myomeres": "escape",
@@ -167,7 +172,7 @@ T = {
     "head_butting": ("item", ["horns"], "rival"), "antler_tournaments": ("item", ["horns"], "rival"),
     "rutting_season": ("reproduce", "cold"), "infanticide": ("kill", "away"),
     # antipredator
-    "hiding": "escape", "burrowing_escape": "escape", "rolling_up": ("item", ["exoskeleton", "dermal_armour"], "defend"),
+    "hiding": "escape", "burrowing_escape": "burrow", "rolling_up": ("item", ["exoskeleton", "dermal_armour"], "defend"),  # burrowing: down a hole or up a hill
     "autotomy": ("escape", "wounded"), "startle_escape": ("item", ["giant_axons"], "escape"),
     "freezing": ("defend", "bigger"), "selfish_herd": ("defend", "crowd"), "stotting": ("escape", "plains"),
     "playing_dead": ("escape", "wounded"), "group_vigilance": ("escape", "crowd"),
@@ -250,6 +255,8 @@ T = {
 def count(kind, cost, at):
     if kind == "groups":
         return 3 + round(cost / 4)  # groups alive at once: 4 for the first items, up to 8
+    if kind in ONCE:
+        return 1
     return max(1, round(cost * KIND[kind] * (AT_FACTOR if at else 1.0)))
 
 

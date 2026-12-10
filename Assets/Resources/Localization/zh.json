@@ -27825,10 +27825,6 @@
    "v": "漂移者"
   },
   {
-   "k": "+10 EP each time a new period begins (EP grow with the period, like every reward).",
-   "v": "每进入一个新时期 +10 EP（EP 随时期增长，与其他奖励相同）。"
-  },
-  {
    "k": "Baltic Amber",
    "v": "琥珀封存"
   },
@@ -27857,10 +27853,6 @@
    "v": "在均温低于 5 °C 的格：攻击 +10%。"
   },
   {
-   "k": "On or next to volcanoes, geothermal fields and vents: +10% attack, 10% less damage taken.",
-   "v": "在火山、地热、热液格及其相邻格：攻击 +10%，受到伤害 −10%。"
-  },
-  {
    "k": "Extinction Survivors",
    "v": "大灭绝幸存者"
   },
@@ -27871,10 +27863,6 @@
   {
    "k": "Karst",
    "v": "喀斯特"
-  },
-  {
-   "k": "Underground in caves and rock: 20% less damage taken, can't be ambushed.",
-   "v": "在地下的洞穴和岩层：受到伤害 −20%，免疫伏击。"
   },
   {
    "k": "Terrane Assembly",
@@ -40907,6 +40895,66 @@
   {
    "k": "East African Orogen",
    "v": "东非造山带"
+  },
+  {
+   "k": "Have a group underground, on the seabed, or on a hill or mountain",
+   "v": "让一个群体处于地下、海底，或丘陵、山地上"
+  },
+  {
+   "k": "Groups underground or on high ground",
+   "v": "地下或高地上的群体"
+  },
+  {
+   "k": "Have a group next to another group of its species",
+   "v": "让一个群体紧邻同物种的另一个群体"
+  },
+  {
+   "k": "Groups next to their own kind",
+   "v": "紧邻同类的群体"
+  },
+  {
+   "k": "Acquire a Behaviors item",
+   "v": "获得一项行为"
+  },
+  {
+   "k": "Behaviors acquired",
+   "v": "已获得的行为"
+  },
+  {
+   "k": "{0} climate",
+   "v": "{0}气候"
+  },
+  {
+   "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "每回合 +1 EP，每进入一个新时期再 +40 EP（EP 随时期增长，与其他奖励相同）。"
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+   "v": "在火山、地热、热液格及其相邻格：攻击 +20%，受到伤害 −20%。"
+  },
+  {
+   "k": "Stone Forest",
+   "v": "石林"
+  },
+  {
+   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+   "v": "你的陆生动物可以进入陆地下方的地下层，且在那里不算不适宜的地块。"
+  },
+  {
+   "k": "Chloranthus",
+   "v": "金粟兰"
+  },
+  {
+   "k": "+10 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "每进入一个新时期 +10 EP（EP 随时期增长，与其他奖励相同）。"
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +10% attack, 10% less damage taken.",
+   "v": "在火山、地热、热液格及其相邻格：攻击 +10%，受到伤害 −10%。"
+  },
+  {
+   "k": "Underground in caves and rock: 20% less damage taken, can't be ambushed.",
+   "v": "在地下的洞穴和岩层：受到伤害 −20%，免疫伏击。"
   },
   {
    "k": "Barely live through {0} attacks",

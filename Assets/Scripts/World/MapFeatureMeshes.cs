@@ -565,7 +565,7 @@ namespace NaturalHistory.World
                 case TerrainKind.Plain:
                     foreach (var p in Spots(5, 9, 0.1f)) AddTuft(b, rng, At(p), size, Grass);
                     foreach (var p in Spots(0, 4, 0.06f))
-                        AddBlob(b, rng, At(p) + Vector3.up * 0.02f * size, 0.018f * size, 1f, 0, FlowerColors[rng.Next(FlowerColors.Length)]);
+                        SmallFlower(b, rng, At(p) + Vector3.up * 0.02f * size, 0.018f * size, Vector3.up, FlowerColors[rng.Next(FlowerColors.Length)], GoldenHeart);
                     break;
                 case TerrainKind.Savanna:
                     foreach (var p in Spots(0, 2, 0.3f)) AddAcacia(b, rng, At(p), size);

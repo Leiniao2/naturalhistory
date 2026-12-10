@@ -94,32 +94,35 @@ namespace NaturalHistory.World
             var leanDir = new Vector3(Mathf.Sin(leanA), 0f, Mathf.Cos(leanA));
             var axis = new Vector2(Mathf.Sin(stretchA), Mathf.Cos(stretchA));
 
-            // ledges: the ring just above each is pulled down level with the one below, so the step is
-            // a flat shelf, and everything above it is narrower
-            var ledgeRing = new HashSet<int>();
-            for (int l = 0; l < s.ledges; l++) ledgeRing.Add(Mathf.Clamp(Mathf.RoundToInt(Range(rng, 0.25f, 0.75f) * K), 2, K - 3));
+            // ledges: soft shelves where the tower narrows, deepest on one side and fading round it, so
+            // it steps in like a weathered tower rather than a stack of drums; jungle grows on them
+            var ledges = new List<(float at, float by, float dir)>();
+            for (int l = 0; l < s.ledges; l++) ledges.Add((Range(rng, 0.25f, 0.72f), Range(rng, 0.78f, 0.9f), Range(rng, 0f, Mathf.PI * 2f)));
+            // rings crowd toward the top, where the profile rounds over
             var ty = new float[K + 1];
-            var narrow = new float[K + 1];
-            float n = 1f;
-            for (int k = 0; k <= K; k++)
-            {
-                bool shelf = ledgeRing.Contains(k);
-                if (shelf) n *= Range(rng, 0.8f, 0.88f);
-                narrow[k] = n;
-                ty[k] = shelf ? ty[k - 1] + 0.15f / K : k / (float)K;
-            }
+            for (int k = 0; k <= K; k++) ty[k] = 1f - Mathf.Pow(1f - k / (float)K, 1.35f);
 
-            float Profile(float t, int k)
+            // haystack profile: steep flanks rounding smoothly into the top (1 - t^e)^½, the rounder the
+            // bigger `dome`; a pointed spire goes straight in to its tip
+            float e = Mathf.Lerp(5f, 1.6f, Mathf.InverseLerp(0.15f, 0.55f, s.dome));
+            float Profile(float t, float a)
             {
                 float body  = Mathf.Lerp(1f, s.taper, t);
                 float notch = 1f - s.notch * Mathf.Exp(-Sq((t - s.notchAt) / 0.06f));
-                float cap = 1f, d0 = 1f - s.dome;
-                if (t > d0)
+                float cap;
+                if (s.sharp)
                 {
-                    float u = (t - d0) / s.dome;
-                    cap = s.sharp ? 1f - u : Mathf.Sqrt(Mathf.Max(0f, 1f - u * u));
+                    float d0 = 1f - s.dome;
+                    cap = t > d0 ? 1f - (t - d0) / s.dome : 1f;
                 }
-                return body * notch * narrow[k] * Mathf.Max(cap, 0.05f);
+                else cap = Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow(t, e)));
+                float narrow = 1f;
+                foreach (var (lt, by, dir) in ledges)
+                {
+                    float side = Mathf.Clamp01(0.45f + 0.75f * Mathf.Cos(a - dir));
+                    narrow *= Mathf.Lerp(1f, by, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(lt - 0.03f, lt + 0.05f, t)) * side);
+                }
+                return body * notch * narrow * Mathf.Max(cap, 0.05f);
             }
 
             var g = new Vector3[K + 1, S];
@@ -128,7 +131,6 @@ namespace NaturalHistory.World
             {
                 float t = ty[k];
                 mid[k] = new Vector3(at.x, footY + t * s.height, at.y) + leanDir * s.lean * s.height * t * t;
-                float prof = Profile(t, k);
                 float twist = Mathf.PerlinNoise(seed, t * 2f) * 2f;
                 for (int i = 0; i < S; i++)
                 {
@@ -136,9 +138,11 @@ namespace NaturalHistory.World
                     var dir = new Vector2(Mathf.Sin(a), Mathf.Cos(a));
                     dir += axis * Vector2.Dot(dir, axis) * (s.stretch - 1f);
                     float wob = 1f + 0.36f * (Mathf.PerlinNoise(seed + Mathf.Cos(a) * 1.3f + t * 0.9f, seed + Mathf.Sin(a) * 1.3f) - 0.5f);
+                    // bulges and overhangs up the face
+                    float bulge = s.sharp ? 1f : 1f + 0.22f * (Mathf.PerlinNoise(seed * 1.3f + Mathf.Cos(a) * 1.8f, seed + Mathf.Sin(a) * 1.8f + t * 3.5f) - 0.5f);
                     float fl  = 1f - s.flute * Mathf.Pow(0.5f + 0.5f * Mathf.Cos(a * s.flutes + twist), 3f);
-                    float rr  = s.radius * prof * wob * fl;
-                    float jy  = k > 0 && k < K && !ledgeRing.Contains(k) ? Range(rng, -0.3f, 0.3f) * s.height / K : 0f;
+                    float rr  = s.radius * Profile(t, a) * wob * bulge * fl;
+                    float jy  = k > 0 && k < K ? Range(rng, -0.25f, 0.25f) * (ty[k] - ty[k - 1]) * s.height : 0f;
                     g[k, i] = mid[k] + new Vector3(dir.x, 0f, dir.y) * rr + Vector3.up * jy;
                 }
             }
@@ -148,9 +152,10 @@ namespace NaturalHistory.World
             Color Rock(int i, float t)
             {
                 float streak = Mathf.PerlinNoise(seed + i * 0.83f, t * 1.3f + seed * 0.3f);
-                var c = Color.Lerp(s.rock, LimestonePale, Mathf.PerlinNoise(seed * 0.5f + i * 0.4f, t * 3f) * 0.55f);
-                if (streak > 0.6f) c = Color.Lerp(c, KarstStain, Mathf.InverseLerp(0.6f, 0.85f, streak) * 0.75f * s.stains);
-                else if (streak < 0.32f) c = Color.Lerp(c, KarstOchre, Mathf.InverseLerp(0.32f, 0.1f, streak) * 0.55f * s.stains);
+                // grey-white limestone: pale on the open faces, a few dark and ochre streaks where water runs
+                var c = Color.Lerp(s.rock, LimestonePale, 0.45f + Mathf.PerlinNoise(seed * 0.5f + i * 0.4f, t * 3f) * 0.5f);
+                if (streak > 0.64f) c = Color.Lerp(c, KarstStain, Mathf.InverseLerp(0.64f, 0.88f, streak) * 0.55f * s.stains);
+                else if (streak < 0.3f) c = Color.Lerp(c, KarstOchre, Mathf.InverseLerp(0.3f, 0.1f, streak) * 0.45f * s.stains);
                 if (t < s.notchAt + 0.05f) c *= 0.8f; // wet and shaded in the undercut
                 return c * Range(rng, 0.95f, 1.05f);
             }
@@ -166,12 +171,12 @@ namespace NaturalHistory.World
                 var nrm = Vector3.Cross(p1 - p0, p3 - p0).normalized;
                 if (Vector3.Dot(nrm, c - inside) < 0f) nrm = -nrm;
                 float t = (ty[k] + ty[k + 1]) * 0.5f;
-                bool top   = t > 1f - s.dome * 0.55f && nrm.y > 0.25f && !s.sharp;
-                bool vines = nrm.y > -0.1f && t > 0.15f && Mathf.PerlinNoise(seed * 1.7f + i * 1.9f, t * 5f) > 0.74f;
+                bool top   = !s.sharp && nrm.y > 0.25f && t > 1f - s.dome * (0.45f + 0.6f * Mathf.PerlinNoise(seed + i * 0.7f, 3.1f)); // a ragged edge to the green cap
+                bool vines = nrm.y > -0.1f && t > 0.15f && Mathf.PerlinNoise(seed * 1.7f + i * 1.9f, t * 5f) > 0.68f;
                 bool green = nrm.y > s.cover || top || (vines && s.cover < 0.8f);
-                var col = green ? Green() * (vines && !top && nrm.y <= s.cover ? 0.8f : 1f) : Rock(i, t);
-                b.AddTri(p0, p1, p2, col, inside, 0.4f);
-                b.AddTri(p0, p2, p3, col, inside, 0.4f);
+                var col = green ? Green() : Rock(i, t);
+                b.AddTri(p0, p1, p2, col, inside, 0.3f);
+                b.AddTri(p0, p2, p3, col, inside, 0.3f);
                 if (green && nrm.y > 0.3f) spots.Add((c, nrm));
             }
             // close the top
@@ -181,18 +186,19 @@ namespace NaturalHistory.World
 
             // leaf clumps on the shelves and the top
             if (s.jungle <= 0f) return;
-            int clumps = Mathf.RoundToInt(Mathf.Min(spots.Count, (6 + s.height / size * 30f) * s.jungle));
+            int clumps = Mathf.RoundToInt(Mathf.Min(spots.Count, (4 + s.height / size * 22f) * s.jungle));
             for (int c = 0; c < clumps; c++)
             {
                 var (p, nr) = spots[rng.Next(spots.Count)];
                 float r = s.radius * Range(rng, 0.18f, 0.32f);
                 AddBlob(b, rng, p + nr * r * 0.4f, r, 0.75f, 1, Green());
             }
-            if (!s.sharp)
-                for (int c = rng.Next(2, 5); c > 0; c--)
+            if (!s.sharp) // a few crowns over the rounded top, sitting on it rather than heaped on the tip
+                for (int c = rng.Next(2, 4); c > 0; c--)
                 {
-                    var p = mid[K] + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * s.radius * s.taper * 0.4f;
-                    AddBlob(b, rng, p, s.radius * Range(rng, 0.25f, 0.4f), 0.7f, 1, Green());
+                    int k = K - 1 - rng.Next(0, Mathf.Max(1, K / 5)), i = rng.Next(S);
+                    var nr = (g[k, i] - mid[k]).normalized + Vector3.up;
+                    AddBlob(b, rng, g[k, i] + nr.normalized * s.radius * 0.06f, s.radius * Range(rng, 0.2f, 0.3f), 0.7f, 1, Green());
                 }
         }
 
@@ -204,7 +210,8 @@ namespace NaturalHistory.World
             var span = c - a;
             var side = Vector3.Cross(Vector3.up, span).normalized;
             float seed = Range(rng, 0f, 100f);
-            var rings = new Vector3[segs + 1, 4];
+            const int E = 8; // a rounded section, not a square beam
+            var rings = new Vector3[segs + 1, E];
             var mids = new Vector3[segs + 1];
             for (int k = 0; k <= segs; k++)
             {
@@ -217,15 +224,16 @@ namespace NaturalHistory.World
                 float w  = width * (1f + 0.6f * (1f - arc));
                 if (k == 0 || k == segs) m -= Vector3.up * 0.03f * size; // the feet run into the ground
                 mids[k] = m + outward * th * 0.5f;
-                rings[k, 0] = m - side * w * 0.5f;
-                rings[k, 1] = m + side * w * 0.5f;
-                rings[k, 2] = m + side * w * 0.5f + outward * th;
-                rings[k, 3] = m - side * w * 0.5f + outward * th;
+                for (int e = 0; e < E; e++)
+                {
+                    float ang = (e + 0.5f) * Mathf.PI * 2f / E, wob = 0.9f + 0.2f * Mathf.PerlinNoise(seed + e * 1.1f, u * 5f);
+                    rings[k, e] = mids[k] + side * (Mathf.Cos(ang) * w * 0.5f * wob) + outward * (Mathf.Sin(ang) * th * 0.5f * wob);
+                }
             }
             for (int k = 0; k < segs; k++)
-            for (int e = 0; e < 4; e++)
+            for (int e = 0; e < E; e++)
             {
-                int f = (e + 1) % 4;
+                int f = (e + 1) % E;
                 Vector3 p0 = rings[k, e], p1 = rings[k, f], p2 = rings[k + 1, f], p3 = rings[k + 1, e];
                 var inside = (mids[k] + mids[k + 1]) * 0.5f;
                 var nrm = Vector3.Cross(p1 - p0, p3 - p0).normalized;
@@ -318,17 +326,41 @@ namespace NaturalHistory.World
             float a = size * 0.8660254f;
             var river = EdgeToEdge(rng, size, 28);
             var towers = new List<(Vector2 p, float r)>();
-            foreach (var p in HexScatter(rng, rng.Next(5, 9), a * 0.72f, 0.2f * size, new List<Vector2>()))
+            // clumps of towers of mixed heights, each led by one tall one, the smaller ones crowding its
+            // foot, sometimes a lone one between; each clump stands on a low wooded mound of its own scree
+            foreach (var c in HexScatter(rng, rng.Next(3, 5), a * 0.62f, 0.26f * size, new List<Vector2>()))
             {
-                float r = size * Range(rng, 0.06f, 0.1f);
-                if (DistToLine(river, p) < r + 0.05f * size) continue;
-                towers.Add((p, r));
-                AddSpire(b, rng, size, p, FootY(ground, p, r), new Spire
+                float tall = size * Range(rng, 0.34f, 0.5f);
+                int want = rng.NextDouble() < 0.3 ? 1 : rng.Next(2, 5), placed = 0;
+                float reach = 0f;
+                for (int tries = 0; tries < want * 4 && placed < want; tries++)
                 {
-                    radius = r, height = size * Range(rng, 0.24f, 0.46f), taper = Range(rng, 0.6f, 0.85f), dome = Range(rng, 0.2f, 0.35f),
-                    notch = Range(rng, 0.08f, 0.18f), ledges = rng.Next(1, 4), lean = Range(rng, 0f, 0.08f),
-                    flutes = rng.Next(5, 9), flute = Range(rng, 0.05f, 0.12f), cover = Range(rng, 0.5f, 0.62f),
-                });
+                    float ang = Range(rng, 0f, Mathf.PI * 2f);
+                    var p = placed == 0 ? c : c + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * size * Range(rng, 0.07f, 0.15f);
+                    float r = size * (placed == 0 ? Range(rng, 0.07f, 0.09f) : Range(rng, 0.045f, 0.075f));
+                    if (!InHex(p, a * 0.84f) || DistToLine(river, p) < r + 0.04f * size) continue;
+                    if (towers.Exists(t => (t.p - p).magnitude < (t.r + r) * 0.8f)) continue;
+                    float h = placed == 0 ? tall : tall * Range(rng, 0.35f, 0.8f);
+                    towers.Add((p, r));
+                    placed++;
+                    reach = Mathf.Max(reach, (p - c).magnitude + r);
+                    AddSpire(b, rng, size, p, FootY(ground, p, r), new Spire
+                    {
+                        radius = r, height = h, taper = Range(rng, 0.6f, 0.8f), dome = Range(rng, 0.3f, 0.5f),
+                        notch = Range(rng, 0.06f, 0.16f), ledges = rng.Next(1, 3), lean = Range(rng, 0f, 0.1f),
+                        flutes = rng.Next(6, 10), flute = Range(rng, 0.05f, 0.1f), cover = Range(rng, 0.5f, 0.6f),
+                        stretch = Range(rng, 1f, 1.25f),
+                    });
+                }
+                if (placed > 0) // the mound: forest over the scree at the clump's foot, merging into the hill
+                    AddMound(b, rng, size, c, reach * 1.45f, size * Range(rng, 0.045f, 0.065f), ground);
+                if (placed > 1 && rng.NextDouble() < 0.35) // a pool at the clump's foot
+                {
+                    float ang = Range(rng, 0f, Mathf.PI * 2f);
+                    var q = c + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * (reach * 1.3f + 0.03f * size);
+                    if (InHex(q, a * 0.55f) && DistToLine(river, q) > 0.08f * size)
+                        AddPond(b, rng, new Vector3(q.x, ground(q) + 0.004f * size, q.y), size * Range(rng, 0.03f, 0.045f), Shade(rng, GorgeRiver, 0.05f));
+                }
             }
             // now and then a natural arch (Moon Hill)
             if (rng.NextDouble() < 0.3)
@@ -368,6 +400,38 @@ namespace NaturalHistory.World
                     var q = p + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * r * Range(rng, 1.05f, 1.3f);
                     AddBlob(b, rng, new Vector3(q.x, ground(q) + 0.012f * size, q.y), size * Range(rng, 0.02f, 0.032f), 0.8f, 1, JungleClump(rng));
                 }
+        }
+
+        // A low wooded mound of scree round a clump of towers: it follows the ground and swells gently out
+        // of it (no lip), grass at its edge going over to jungle on its crown
+        static void AddMound(Builder b, System.Random rng, float size, Vector2 at, float r, float h, System.Func<Vector2, float> ground)
+        {
+            const int S = 14, K = 5;
+            float seed = Range(rng, 0f, 100f);
+            var crown = JungleClump(rng);
+            var g = new Vector3[K + 1, S];
+            var col = new Color[K + 1];
+            for (int k = 0; k <= K; k++)
+            {
+                float u = 1f - k / (K + 1f); // 1 at the edge, toward 0 at the middle
+                col[k] = Color.Lerp(crown, Shade(rng, Color.Lerp(HillGrass, KarstJungle[1], 0.35f), 0.04f), u * u);
+                for (int i = 0; i < S; i++)
+                {
+                    float a = i * Mathf.PI * 2f / S;
+                    float wob = 1f + 0.3f * (Mathf.PerlinNoise(seed + Mathf.Cos(a) * 1.2f, seed + Mathf.Sin(a) * 1.2f) - 0.5f);
+                    var q = at + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * r * wob * u;
+                    g[k, i] = new Vector3(q.x, ground(q) + h * Sq(1f - u * u) - (k == 0 ? 0.004f * size : 0f), q.y);
+                }
+            }
+            var inside = new Vector3(at.x, ground(at) - h, at.y);
+            for (int k = 0; k < K; k++)
+            for (int i = 0; i < S; i++)
+            {
+                int j = (i + 1) % S;
+                b.AddQuad(g[k, i], g[k, j], g[k + 1, j], g[k + 1, i], Color.Lerp(col[k], col[k + 1], 0.5f) * Range(rng, 0.96f, 1.04f), inside);
+            }
+            var top = new Vector3(at.x, ground(at) + h, at.y);
+            for (int i = 0; i < S; i++) b.AddTri(g[K, i], g[K, (i + 1) % S], top, col[K], inside);
         }
 
         static bool InHex(Vector2 p, float apothem)
@@ -488,7 +552,11 @@ namespace NaturalHistory.World
                 float e = Edge(p), d = (p - pit).magnitude;
                 float wall = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(e - 0.012f * size, e + 0.02f * size, d));
                 float bumps = 0.85f + 0.3f * Mathf.PerlinNoise(seed + p.x / size * 4f, seed + p.y / size * 4f);
-                return H * wall * bumps * RimFade(p, size);
+                // a rounded, lobed outline falling away in a slope, not a hex block with walls
+                float ang = Mathf.Atan2(p.x, p.y);
+                float lobe = a * (0.82f + 0.14f * Mathf.PerlinNoise(seed * 0.7f + Mathf.Cos(ang), seed * 0.7f + Mathf.Sin(ang)));
+                float round = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(lobe, lobe - 0.22f * size, p.magnitude));
+                return H * wall * bumps * round * RimFade(p, size);
             }
             AddHeightField(b, size, 40, Plateau, ground, (m, h, nrm) =>
             {

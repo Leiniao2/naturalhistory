@@ -44,6 +44,8 @@ namespace NaturalHistory.World
         private const float AssemblyShare = 0.5f; // gondwana_assembly: each habitat center brings this much more
         private const int SmallIsland = 12;    // tiles of land, at most (island_radiation)
         private const int RivalDistance = 5;   // fragment_of_gondwana: no rival's group this close
+        private const int DriftIncome = 1, DriftReward = 40; // drifter: EP a turn, and at each new period (Ediacaran EP)
+        public const string StoneForest = "stone_forest";
 
         // ---------- Who has what ----------
 
@@ -137,10 +139,11 @@ namespace NaturalHistory.World
                 case "cold_hunting_grounds": if (Temperature(cell) >= 5f) return false;
                                              e.attackBoost += 0.1f * s; return true;
                 case "siberian_traps":       if (!Hot(cell) && !Neighbors(cell).Any(Hot)) return false;
-                                             e.attackBoost += 0.1f * s; e.guard += 0.1f * s; return true;
+                                             e.attackBoost += 0.2f * s; e.guard += 0.2f * s; return true;
                 // Cathaysia
-                case "karst":                if (!land || g.Layer != MapLayer.Under || cell.Under is not (UnderKind.Cave or UnderKind.Rock)) return false;
-                                             e.guard += 0.2f * s; e.ambushImmune = true; return true;
+                // stone_forest: land animals go down into the ground under land, and it is no hardship for them there (TerrainStress)
+                case StoneForest:            if (!land) return false;
+                                             e.underAccess = true; return true;
                 // Gondwana
                 case "continental_jigsaw":   e.friendGuard += 0.1f * s; return true;
                 case "widespread_species":   if (GroupsOf(g.Owner, g.Definition) < 4) return false;
@@ -408,16 +411,17 @@ namespace NaturalHistory.World
 
         // ---------- EP ----------
 
-        // EP a turn: terrane_assembly (1 for each other player whose territory borders it, up to 2,
-        // grown with the periods like the prices) and gondwana_assembly (AssemblyShare more of what
+        // EP a turn: drifter (DriftIncome), terrane_assembly (1 for each other player whose territory
+        // borders it, up to 2; both grown with the periods like the prices) and gondwana_assembly (AssemblyShare more of what
         // each habitat center brings, TerritoryManager.CenterIncome)
         public static int Income(Player player)
         {
             if (player?.Faction?.abilities == null) return 0;
             Hook();
-            float terrane = Share(player, "terrane_assembly"), gondwana = Share(player, "gondwana_assembly");
-            if (terrane <= 0f && gondwana <= 0f) return 0;
+            float terrane = Share(player, "terrane_assembly"), gondwana = Share(player, "gondwana_assembly"), drift = Share(player, "drifter");
+            if (terrane <= 0f && gondwana <= 0f && drift <= 0f) return 0;
             int ep = 0;
+            if (drift > 0f) ep += Mathf.RoundToInt(drift * DriftIncome * EpCosts.Factor);
             if (terrane > 0f) ep += Mathf.RoundToInt(terrane * Mathf.Min(TerritoryOf(player).borders, 2) * EpCosts.Factor);
             if (gondwana > 0f && TerritoryManager.Instance != null)
                 ep += Mathf.RoundToInt(gondwana * AssemblyShare * TerritoryManager.CenterIncome
@@ -489,7 +493,7 @@ namespace NaturalHistory.World
             foreach (var p in players)
             {
                 float drift = Share(p, "drifter");
-                if (drift > 0f) Give(p, EpCosts.Of(Mathf.RoundToInt(10 * drift)), "drifter");
+                if (drift > 0f) Give(p, EpCosts.Of(Mathf.RoundToInt(DriftReward * drift)), "drifter");
                 float heal = 0.5f * Share(p, "extinction_survivors");
                 if (heal > 0f) HealAll(p, heal);
             }
@@ -617,6 +621,7 @@ namespace NaturalHistory.World
         public static void NewIndividual(Player player, string speciesId)
         {
             if (!Has(player, RandomTraits)) return;
+            if (TurnManager.Restoring) return; // a save being put back: its animals are no new ones (their items are the save's)
             var evolution = EvolutionManager.Instance;
             var progression = ProgressionManager.Instance;
             var def = GameDataLoader.GetSpecies(speciesId);

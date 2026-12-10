@@ -315,7 +315,7 @@ namespace NaturalHistory.Players
         private void OnTurnBegin(int turn)
         {
             // Animals of the opening period wake up with the first turn of a game (not when loading)
-            if (turn == GameStartTurn && AgeManager.Instance != null) ActivateAnimals(AgeManager.Instance.CurrentAge);
+            if (turn == GameStartTurn && AgeManager.Instance != null && !TurnManager.Restoring) ActivateAnimals(AgeManager.Instance.CurrentAge);
         }
 
         private void OnAgeTransition(GeologicalAge from, GeologicalAge to)

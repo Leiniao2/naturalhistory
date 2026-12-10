@@ -36181,6 +36181,54 @@
    "v": "Ostafrikanisches Orogen"
   },
   {
+   "k": "{0} climate",
+   "v": "Klima: {0}"
+  },
+  {
+   "k": "Have a group underground, on the seabed, or on a hill or mountain",
+   "v": "Eine Gruppe unter der Erde, am Meeresgrund oder auf einem Hügel oder Berg haben"
+  },
+  {
+   "k": "Groups underground or on high ground",
+   "v": "Gruppen unter der Erde oder im Hochland"
+  },
+  {
+   "k": "Have a group next to another group of its species",
+   "v": "Eine Gruppe neben einer anderen Gruppe ihrer Art haben"
+  },
+  {
+   "k": "Groups next to their own kind",
+   "v": "Gruppen neben ihresgleichen"
+  },
+  {
+   "k": "Acquire a Behaviors item",
+   "v": "Ein Verhalten erwerben"
+  },
+  {
+   "k": "Behaviors acquired",
+   "v": "Erworbene Verhalten"
+  },
+  {
+   "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "+1 EP pro Runde und +40 EP zu Beginn jedes neuen Zeitalters (EP wachsen mit den Zeitaltern, wie jede Belohnung)."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+   "v": "Auf oder neben Vulkanen, Geothermalfeldern und Quellen: +20 % Angriff, 20 % weniger erlittener Schaden."
+  },
+  {
+   "k": "Stone Forest",
+   "v": "Steinwald"
+  },
+  {
+   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+   "v": "Deine Landtiere können unter Landfeldern in den Boden gehen, und dort ist es für sie kein ungeeignetes Gelände."
+  },
+  {
+   "k": "Chloranthus",
+   "v": "Chloranthus"
+  },
+  {
    "k": "Barely live through {0} attacks",
    "v": "{0} Angriffe knapp überleben"
   },

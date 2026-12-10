@@ -4,6 +4,7 @@ using System.Linq;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
 using NaturalHistory.Evolution;
+using NaturalHistory.Players;
 using NaturalHistory.Progression;
 using NaturalHistory.World;
 using UnityEngine;
@@ -44,6 +45,7 @@ namespace NaturalHistory.UI
             public Func<string> facts;          // the lines under the name
             public string description;          // already translated
             public Texture2D icon;              // a picture, if it has one (items)
+            public Texture2D rowIcon;           // a picture for its row only (the periods' icons, the realms' emblems)
             public EncyclopediaPictures.Picture picture; // else a rendered model or a painting (plants, bioworks, ground, disasters)
             public Color? swatch;               // else a colour for its thumbnail (plants, ground)
         }
@@ -263,7 +265,7 @@ namespace NaturalHistory.UI
                 {
                     name = Loc.T(a.displayName), english = a.displayName,
                     sub = Loc.F("{0} · {1:0.#}–{2:0.#} Ma", Loc.T(a.era), a.startMillionYearsAgo, a.endMillionYearsAgo),
-                    description = PeriodText(a),
+                    rowIcon = PeriodIcons.Get(a.id), description = PeriodText(a),
                     facts = () => PeriodFacts(a),
                 })
                 .ToList();
@@ -314,6 +316,7 @@ namespace NaturalHistory.UI
                 {
                     name = Loc.T(f.displayName), english = f.displayName, sub = Loc.T(f.category ?? ""),
                     swatch = ColorUtility.TryParseHtmlString(f.primaryColor ?? "", out var c) ? c : null,
+                    rowIcon = Emblems.Load(f.id),
                     description = RealmText(faction),
                     facts = () => Loc.T(faction.category ?? ""),
                 });
@@ -627,14 +630,15 @@ namespace NaturalHistory.UI
             if (index < 0 || index >= shown.Count) return;
             var e = shown[index];
             var thumb = row.Q(className: "encyclopedia-thumb");
-            bool hasThumb = e.species != null || e.icon != null || e.picture != null || e.swatch != null;
+            var icon = e.icon != null ? e.icon : e.rowIcon;
+            bool hasThumb = e.species != null || icon != null || e.picture != null || e.swatch != null;
             thumb.style.display = hasThumb ? DisplayStyle.Flex : DisplayStyle.None;
             thumb.userData = e;
             thumb.style.backgroundImage = e.species != null ? Picture(e.species)
-                                        : e.icon != null ? new StyleBackground(e.icon) : new StyleBackground(StyleKeyword.None);
-            thumb.style.backgroundColor = e.picture == null && e.swatch is Color c ? new StyleColor(c) : new StyleColor(StyleKeyword.Null);
-            thumb.EnableInClassList("icon", e.icon != null);
-            if (e.species == null && e.icon == null && e.picture != null) Thumb(thumb, e);
+                                        : icon != null ? new StyleBackground(icon) : new StyleBackground(StyleKeyword.None);
+            thumb.style.backgroundColor = icon == null && e.picture == null && e.swatch is Color c ? new StyleColor(c) : new StyleColor(StyleKeyword.Null);
+            thumb.EnableInClassList("icon", icon != null);
+            if (e.species == null && icon == null && e.picture != null) Thumb(thumb, e);
             row.Q<Label>(className: "encyclopedia-row-name").text = e.name;
             var sub = row.Q<Label>(className: "encyclopedia-row-age");
             sub.text = e.sub ?? "";

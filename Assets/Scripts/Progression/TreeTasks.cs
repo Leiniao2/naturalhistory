@@ -45,13 +45,16 @@ namespace NaturalHistory.Progression
     //    lived through, getaways, fights with equals, close calls; poison thrown off, food found
     //    again after hunger, bad wounds rested off; births, bioworks built, centers settled;
     //    crossings between water and land, climbs, new kinds of ground; special actions used;
-    //    the most groups at once; another item (the one brings the other on at once)
+    //    the most groups at once; another item (the one brings the other on at once); and, looked
+    //    at each turn and as groups move, a group under the ground or seabed or on high ground, a
+    //    group next to another of its species, a Behaviors item had
     //  - where or how (Contexts), looked at only when the moment happens: in water, in the cold,
     //    at home, next to a friend, while starving, against a bigger animal, near some plants or
     //    some place on or next to its tile...
     //
-    // Nothing is looked at turn by turn, and nothing remembers tiles: a species keeps a count for
-    // each moment and moment-with-place its items ask for, and the kinds of ground it has been on.
+    // Little is looked at turn by turn (the most groups, where they are), and nothing remembers
+    // tiles: a species keeps a count for each moment and moment-with-place its items ask for, and
+    // the kinds of ground it has been on.
     // Once an item's task is done, its prerequisites are had and its period has begun, the species
     // has it, at once, and the items after it follow if theirs are done too. A moment a species
     // can't have (prey for a grazer, land for a sea creature) gives way to another (Kind.fallback);
@@ -96,6 +99,10 @@ namespace NaturalHistory.Progression
             ["cross"]      = new("Cross between water and land {0} times",           "Shore crossings",        "range",     d => Moves(d) && OnLand(d) && InWater(d)),
             ["climb"]      = new("Climb onto a hill or mountain {0} times",          "Climbs",                 "range",     d => Moves(d) && Lives(d, "Hill", "Mountain")),
             ["range"]      = new("Reach {0} kinds of ground it has never been on",   "New kinds of ground",    "defend",    Moves),
+            // where its groups are, or what it has, looked at each turn and as groups move (Stand)
+            ["burrow"]     = new("Have a group underground, on the seabed, or on a hill or mountain", "Groups underground or on high ground", "escape", CanBurrow),
+            ["kin"]        = new("Have a group next to another group of its species", "Groups next to their own kind"),
+            ["behavior"]   = new("Acquire a Behaviors item",                         "Behaviors acquired"),
             // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
             ["item"]       = new("Acquire {1}",                                      "{1}"),
             ["use"]        = new("Use {1} {0} times",                                "Uses of {1}"),
@@ -283,6 +290,10 @@ namespace NaturalHistory.Progression
         private static bool Lives(SpeciesDefinition d, params string[] kinds) => d.habitats != null && kinds.Any(d.habitats.Contains);
         private static bool InWater(SpeciesDefinition d) => Lives(d, "SaltWater", "FreshWater");
         private static bool OnLand(SpeciesDefinition d) => d.habitats != null && d.habitats.Any(h => h != "SaltWater" && h != "FreshWater");
+        // can get onto the seabed or into the soil (Bottom), or onto high ground
+        private static bool CanBurrow(SpeciesDefinition d) =>
+            Niches.OnSeabed(d) || Niches.InSoil(d) || Niches.IsBurrower(d) || Lives(d, "Hill", "Mountain")
+            || (InWater(d) && d.sizeCm >= 1f && Niches.MainDiet(d) is Niche.Herbivore or Niche.Scavenger); // bottom grazers and scavengers
         private static bool Hunts(SpeciesDefinition d) => FoodWeb.SourceOf(d) is FoodWeb.FoodSource.Prey or FoodWeb.FoodSource.ForageOrPrey;
         private static bool HasActions(SpeciesDefinition d) =>
             AnimalActions.All.Any(a => a.species.Contains(d.id) || a.groups.Contains(d.group ?? "")
@@ -341,7 +352,9 @@ namespace NaturalHistory.Progression
 
         private void LateUpdate()
         {
-            if (dirty.Count > 0) Flush();
+            if (dirty.Count == 0) return;
+            if (TurnManager.Restoring) { dirty.Clear(); return; } // a save being put back: nothing is acquired by it
+            Flush();
         }
 
         // ---------- Counting ----------
@@ -354,6 +367,7 @@ namespace NaturalHistory.Progression
         public static void Count(ColonyGroup g, string kind, ColonyGroup foe = null, HexCell at = null)
         {
             if (Instance == null || g == null || g.Owner == null || g.Definition == null) return;
+            if (TurnManager.Restoring) return; // a save being put back (a group's turn begun again as it returns, ColonyGroup.RestoreCombat): its counts are the save's
             var key = (g.Owner.Index, g.Definition.id);
             Instance.Add(key, kind, 1);
             var cell = at ?? g.Cell;
@@ -384,6 +398,7 @@ namespace NaturalHistory.Progression
         public static void Moved(ColonyGroup g, HexCell from, IReadOnlyList<HexCell> path)
         {
             if (Instance == null || g == null || g.Owner == null || g.Definition == null || path == null) return;
+            if (TurnManager.Restoring) return;
             var key = (g.Owner.Index, g.Definition.id);
             if (!Instance.grounds.TryGetValue(key, out var seen)) Instance.grounds[key] = seen = new HashSet<string>();
             if (from != null) NewGround(seen, from);
@@ -396,6 +411,7 @@ namespace NaturalHistory.Progression
                 if (NewGround(seen, next)) Count(g, "range", null, next);
                 prev = next;
             }
+            Instance.Stand(key);
             // moving off after being attacked this turn or the last: it got away
             if (g.LastAttackedTurn >= Turn - 1 && (!Instance.escapedFrom.TryGetValue(g, out int t) || t != g.LastAttackedTurn))
             {
@@ -416,7 +432,7 @@ namespace NaturalHistory.Progression
         // Each turn: the most groups each species has had at once (the one count kept by turn)
         private void OnTurnBegin(int turn)
         {
-            if (turn <= countedTurn) return;
+            if (turn <= countedTurn || TurnManager.Restoring) return; // (loading: Restore sets the turn and its counts)
             countedTurn = turn;
             var colonies = SpeciesColonies.Instance;
             if (colonies == null) return;
@@ -427,8 +443,45 @@ namespace NaturalHistory.Progression
                 var key = (g.Owner.Index, g.Definition.id);
                 groups[key] = (groups.TryGetValue(key, out int n) ? n : 0) + 1;
             }
-            foreach (var (key, n) in groups) Peak(key, "groups", n);
+            foreach (var (key, n) in groups) { Peak(key, "groups", n); Stand(key); }
             Flush();
+        }
+
+        // Where a species' groups are and what it has, kept as the most at once: its groups under
+        // the ground or on the seabed or lakebed (not swimming in the water) or on a hill or mountain ("burrow"), its groups
+        // on or next to the tile of another group of its species, anyone's or wild ("kin"), and the
+        // Behaviors items it has beyond the free roots, innate ones too ("behavior")
+        private void Stand((int player, string species) key)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null) return;
+            int burrowed = 0, kin = 0;
+            bool kinDone = Have(key.player, key.species, "kin") > 0;
+            foreach (var g in colonies.Groups)
+            {
+                if (g == null || g.Owner == null || g.Definition == null || g.Cell == null) continue;
+                if (g.Owner.Index != key.player || g.Definition.id != key.species) continue;
+                if (Bottom(g) || Rough(g.Cell)) burrowed++;
+                if (!kinDone && KinNear(g)) kin++;
+            }
+            Peak(key, "burrow", burrowed);
+            if (!kinDone) Peak(key, "kin", kin);
+            Peak(key, "behavior", Behaviors(key.player, key.species));
+        }
+
+        // On the seabed or lakebed or in the soil: not the open water of the under layer (plankton, swimmers)
+        private static bool Bottom(ColonyGroup g) =>
+            g.Niche is Niche.Underground or Niche.Benthic or Niche.Grazer || (g.Niche == Niche.FilterFeeder && Niches.OnSeabed(g.Definition));
+
+        private static bool KinNear(ColonyGroup g) =>
+            Near(g.Cell).Any(c => SpeciesColonies.Instance.GroupsAt(c).Any(o => o != null && o != g && o.Definition != null && o.Definition.id == g.Definition.id));
+
+        // The Behaviors items a species has that aren't free roots (those have no task)
+        private static int Behaviors(int player, string species)
+        {
+            var traits = EvolutionManager.Instance != null ? EvolutionManager.Instance.TraitsOf(player, species) : null;
+            var ethology = ProgressionManager.Instance != null ? ProgressionManager.Instance.Ethology : null;
+            return traits == null || ethology == null ? 0 : traits.behaviors.Count(id => Known(ethology.Get(id)?.task?.kind));
         }
 
         // ---------- Tasks ----------
@@ -489,6 +542,8 @@ namespace NaturalHistory.Progression
                     return traits != null && what.Any(id => traits.functions.Contains(id) || traits.behaviors.Contains(id)) ? 1 : 0;
                 case "use":
                     return what.Sum(id => Have(player, def?.id, "use:" + id));
+                case "behavior": // as it is now, so items acquired together follow at once
+                    return def == null ? 0 : Behaviors(player, def.id);
                 default:
                     return Have(player, def?.id, Key(kind, at, what));
             }

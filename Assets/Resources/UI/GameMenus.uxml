@@ -42,8 +42,11 @@
         <!-- Top-centre: turn, period, date -->
         <ui:VisualElement name="date-bar" class="date-bar">
             <ui:Button name="age-button" class="age-button">
-                <ui:Label name="age-label" class="age-label" text="Cambrian" picking-mode="Ignore" />
-                <ui:Label name="date-label" class="date-label" text="538.8 Ma · Turn 1" picking-mode="Ignore" />
+                <ui:VisualElement name="age-icon" class="age-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="age-text" picking-mode="Ignore">
+                    <ui:Label name="age-label" class="age-label" text="Cambrian" picking-mode="Ignore" />
+                    <ui:Label name="date-label" class="date-label" text="538.8 Ma · Turn 1" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:Button>
         </ui:VisualElement>
 

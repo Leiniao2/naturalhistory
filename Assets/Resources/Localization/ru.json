@@ -37825,6 +37825,54 @@
    "v": "Восточно-Африканский ороген"
   },
   {
+   "k": "{0} climate",
+   "v": "Климат: {0}"
+  },
+  {
+   "k": "Have a group underground, on the seabed, or on a hill or mountain",
+   "v": "Иметь группу под землёй, на морском дне или на холме или горе"
+  },
+  {
+   "k": "Groups underground or on high ground",
+   "v": "Группы под землёй или на возвышенности"
+  },
+  {
+   "k": "Have a group next to another group of its species",
+   "v": "Иметь группу рядом с другой группой своего вида"
+  },
+  {
+   "k": "Groups next to their own kind",
+   "v": "Группы рядом с сородичами"
+  },
+  {
+   "k": "Acquire a Behaviors item",
+   "v": "Получить одно поведение"
+  },
+  {
+   "k": "Behaviors acquired",
+   "v": "Полученные виды поведения"
+  },
+  {
+   "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "+1 EP каждый ход и +40 EP в начале каждого нового периода (EP растут с периодами, как и все награды)."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+   "v": "На вулканах, геотермальных полях и источниках или рядом с ними: +20% к атаке, на 20% меньше получаемого урона."
+  },
+  {
+   "k": "Stone Forest",
+   "v": "Каменный лес"
+  },
+  {
+   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+   "v": "Ваши наземные животные могут уходить под землю под сушей, и там им не приходится тяжело."
+  },
+  {
+   "k": "Chloranthus",
+   "v": "Хлорантус"
+  },
+  {
    "k": "Barely live through {0} attacks",
    "v": "Едва пережить {0} атак(и)"
   },

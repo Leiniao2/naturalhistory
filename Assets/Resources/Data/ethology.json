@@ -548,8 +548,8 @@
       "description": "Digging into the sediment to escape.",
       "lore": "Escape burrowing means digging rapidly into sand or mud to get out of a predator's reach. Burrowing began in the late Ediacaran with small, shallow tunnels, and early in the Cambrian burrows quickly became deeper and more complex, a change often linked to the rise of predators. Sediments of many ages also preserve escape traces left by animals that dug upwards after being buried. Razor clams, which pull themselves down with a muscular foot, mole crabs and sand eels are fast modern escapers, vanishing into the sand in seconds.",
       "task": {
-        "kind": "escape",
-        "count": 2
+        "kind": "burrow",
+        "count": 1
       },
       "effects": {
         "underMoves": true,

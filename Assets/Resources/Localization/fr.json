@@ -36965,6 +36965,54 @@
    "v": "Orogène est-africain"
   },
   {
+   "k": "{0} climate",
+   "v": "Climat : {0}"
+  },
+  {
+   "k": "Have a group underground, on the seabed, or on a hill or mountain",
+   "v": "Avoir un groupe sous terre, sur le fond marin, ou sur une colline ou une montagne"
+  },
+  {
+   "k": "Groups underground or on high ground",
+   "v": "Groupes sous terre ou en hauteur"
+  },
+  {
+   "k": "Have a group next to another group of its species",
+   "v": "Avoir un groupe à côté d'un autre groupe de son espèce"
+  },
+  {
+   "k": "Groups next to their own kind",
+   "v": "Groupes à côté de leurs semblables"
+  },
+  {
+   "k": "Acquire a Behaviors item",
+   "v": "Acquérir un comportement"
+  },
+  {
+   "k": "Behaviors acquired",
+   "v": "Comportements acquis"
+  },
+  {
+   "k": "+1 EP every turn, and +40 EP each time a new period begins (EP grow with the period, like every reward).",
+   "v": "+1 EP par tour, et +40 EP à chaque début de nouvelle période (les EP croissent avec la période, comme toute récompense)."
+  },
+  {
+   "k": "On or next to volcanoes, geothermal fields and vents: +20% attack, 20% less damage taken.",
+   "v": "Sur ou à côté des volcans, champs géothermiques et sources hydrothermales : +20 % d'attaque, 20 % de dégâts subis en moins."
+  },
+  {
+   "k": "Stone Forest",
+   "v": "Forêt de pierre"
+  },
+  {
+   "k": "Your land animals can go down into the ground under land tiles, and it is no hardship for them there.",
+   "v": "Vos animaux terrestres peuvent descendre dans le sous-sol sous les cases de terre, et ce n'est pas un terrain inadapté pour eux."
+  },
+  {
+   "k": "Chloranthus",
+   "v": "Chloranthus"
+  },
+  {
    "k": "Barely live through {0} attacks",
    "v": "Survivre de justesse à {0} attaques"
   },

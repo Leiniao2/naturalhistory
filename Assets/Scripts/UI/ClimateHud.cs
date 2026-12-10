@@ -10,6 +10,7 @@ namespace NaturalHistory.UI
     // period button opens), and the selected tile's climate.
     public class ClimateHud
     {
+        private readonly VisualElement ageIcon;
         private readonly Label ageLabel, dateLabel, worldStats, worldNote, tileTitle, tileZone, tileStats;
         private readonly VisualElement tilePanel;
         private readonly Button endTurnButton;
@@ -23,12 +24,14 @@ namespace NaturalHistory.UI
         public ClimateHud(VisualElement root)
         {
             ageLabel      = root.Q<Label>("age-label");
+            ageIcon       = root.Q("age-icon");
             dateLabel     = root.Q<Label>("date-label");
             worldStats    = root.Q<Label>("world-stats");
             worldNote     = root.Q<Label>("world-note");
             tilePanel     = root.Q("tile-panel");
             tileTitle     = root.Q<Label>("tile-title");
             tileZone      = root.Q<Label>("tile-zone");
+            tileZone.style.display = DisplayStyle.None; // the climate zone isn't shown: no rule uses it
             tileStats     = root.Q<Label>("tile-stats");
             endTurnButton = root.Q<Button>("end-turn-button");
             // Next animal awaiting orders, or End Turn when none do (UnitCycle); Shift+click ends it regardless
@@ -48,6 +51,9 @@ namespace NaturalHistory.UI
             if (ages != null && ages.CurrentAgeData != null)
             {
                 ageLabel.text  = Loc.T(ages.IsPresentDay ? "Present day" : ages.CurrentAgeData.displayName);
+                var icon = PeriodIcons.Get(ages.CurrentAge.ToString()); // the present day: the Quaternary's
+                ageIcon.style.display = icon != null ? DisplayStyle.Flex : DisplayStyle.None;
+                ageIcon.style.backgroundImage = icon != null ? new StyleBackground(icon) : new StyleBackground(StyleKeyword.None);
                 dateLabel.text = ages.IsPresentDay
                     ? Loc.F("0 Ma · Turn {0}", ages.CurrentTurn)
                     : Loc.F("{0} · Turn {1} / {2}", FormatMa(ages.MillionYearsAgo), // the turn within this period, of its turns
@@ -116,7 +122,7 @@ namespace NaturalHistory.UI
             var terrainName = cell.Terrain != null ? Loc.T(EraFlora.DisplayName(cell.Terrain.kind)) : "?";
             if (cell.IsHighMountain) terrainName = Loc.T("High mountain"); // above the clouds (HexGrid.HighMountains)
             tileTitle.text = $"{(landform != null ? $"{landform} ({terrainName})" : terrainName)}  ·  ({col}, {row})";
-            tileZone.text  = Loc.T(ClimateSystem.ZoneName(t.Zone));
+            tileZone.text  = ""; // no climate zone: no rule uses it, and "Tropical rainforest" read as a second terrain beside "Rainforest"
             // Named species on the tile; otherwise a description (bare rock, reefs, oases…)
             var flora = cell.Plants.Count > 0 ? string.Join(", ", System.Linq.Enumerable.Select(cell.Plants, p => Loc.T(p.Label)))
                       : HexGrid.Instance != null ? Loc.T(EraFlora.FloraOf(cell, HexGrid.Instance.DisplayedAge)) : null;

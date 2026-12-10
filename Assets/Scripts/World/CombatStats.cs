@@ -25,7 +25,8 @@ namespace NaturalHistory.World
     //    (10%) stronger than every species it evolves from (evolution.json), so evolving never
     //    makes a player's animal weaker; attack, defense and hp are scaled together for both
     // Size itself counts in every fight (Combat): damage grows with the attacker's size over the
-    // defender's, and animals more than ten times apart in size can't fight at all.
+    // defender's, and animals more than ten times apart in size can't fight at all. How many blows a
+    // fight takes is set by Combat.FightScale (with Pace here), not by these numbers' size.
     public struct CombatStats
     {
         public int attack, defense, hp, moves;
@@ -107,6 +108,28 @@ namespace NaturalHistory.World
             }
             return periodMedian.TryGetValue(age ?? "", out var m) ? m : 0f;
         }
+
+        // How hard blows land in the species' first period: 1 / the median attack / defense of that
+        // period's species that move about (not fixed, drifting or floating), so equals trade blows of
+        // the same share of their HP in every period, whether its animals are mostly armoured
+        // (Cambrian) or mostly hunters (Triassic). Combat.FightScale; 1 before the data is loaded
+        public static float Pace(SpeciesDefinition def)
+        {
+            if (periodPace == null)
+            {
+                if (GameDataLoader.Species == null || GameDataLoader.Species.Count == 0) return 1f;
+                periodPace = new Dictionary<string, float>();
+                foreach (var period in GameDataLoader.Species.Where(d => d.mapStyle is not (null or "" or "Fixed" or "Drift" or "Float")).GroupBy(d => d.firstAge ?? ""))
+                {
+                    var ratios = period.Select(d => { var r = Raw(d); return (float)r.attack / Mathf.Max(1, r.defense); }).OrderBy(x => x).ToList();
+                    int n = ratios.Count;
+                    float median = n % 2 == 1 ? ratios[n / 2] : 0.5f * (ratios[n / 2 - 1] + ratios[n / 2]);
+                    periodPace[period.Key] = 1f / Mathf.Max(0.1f, median);
+                }
+            }
+            return def != null && periodPace.TryGetValue(def.firstAge ?? "", out var p) ? p : 1f;
+        }
+        private static Dictionary<string, float> periodPace;
 
         // EraGrowth to the power of `period` (Ediacaran = 0): what a species first seen then is grown by
         public static float EraAt(int period) => Mathf.Pow(EraGrowth, period);

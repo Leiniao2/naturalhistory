@@ -13,6 +13,17 @@ namespace NaturalHistory.Core
 
         public int CurrentTurn { get; private set; }
 
+        // A saved game is being put back (Save/SaveSystem.Apply), and for the frame after, while the
+        // players' groups are put back on the map (TerritoryManager) and the fog is drawn: nothing
+        // that happens then is new, so nothing is counted, acquired, discovered or rewarded. The
+        // turn the save restarts brings its own events again (the AI players' and wild animals'
+        // moves); only what the load itself does is silent.
+        public static bool Restoring => restoring || Time.frameCount <= restoredFrame + 1;
+        private static bool restoring;
+        private static int restoredFrame = -10;
+        public static void BeginRestoring() => restoring = true;
+        public static void EndRestoring() { restoring = false; restoredFrame = Time.frameCount; }
+
         private List<ITurnListener> listeners = new();
 
         private void Awake()

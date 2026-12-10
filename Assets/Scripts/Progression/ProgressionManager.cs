@@ -151,7 +151,7 @@ namespace NaturalHistory.Progression
                 found.Add(g.Definition);
             }
             if (found.Count == 0) return;
-            if (Discoveries.Instance != null) return; // a discovery card and its reward instead (Discoveries)
+            if (Discoveries.Instance != null || TurnManager.Restoring) return; // a discovery card and its reward instead (Discoveries)
             int ep = found.Count * DiscoveryReward;
             EvolutionPoints += ep;
             Changed?.Invoke();
@@ -182,6 +182,7 @@ namespace NaturalHistory.Progression
 
         private void Reward(int baseEp, string message, string who = null)
         {
+            if (TurnManager.Restoring) return; // a save being put back: what is seen then was seen already (older saves: known from now)
             int ep = EpCosts.Of(baseEp);
             EvolutionPoints += ep;
             Changed?.Invoke();

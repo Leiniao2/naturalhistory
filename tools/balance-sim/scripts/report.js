@@ -36,8 +36,10 @@ function duelReport(a, b) {
   w(`- ${a.zh}：攻 ${sa.attack} 防 ${sa.defense} 血 ${sa.hp}；${b.zh}：攻 ${sb.attack} 防 ${sb.defense} 血 ${sb.hp}`);
   w(`- 体型比 ${a.zh}/${b.zh} = ${f2(a.sizeCm / b.sizeCm)}（超过 10 倍或不到 1/10 则不能交战，除非能整只吞下）`);
   w(`- ${a.zh} 能吞下 ${b.zh}？${N.isPrey(a, b) ? '在猎物清单上' : '不在清单'}；${b.zh} 能吞下 ${a.zh}？${N.isPrey(b, a) ? '在猎物清单上' : '不在清单'}`);
-  const dmg = (x, y, sx, sy) => `${sx.attack}/${sy.defense} × 时代 ${f2(N.era(x))} × 体型比 ${f2(x.sizeCm / y.sizeCm)} = ${f2(sx.attack / Math.max(1, sy.defense) * N.era(x) * x.sizeCm / y.sizeCm)}`;
-  const back = (y, x, sy, sx) => `${sy.defense}/${sx.attack} × 时代 ${f2(N.era(y))} × 体型比 ${f2(y.sizeCm / x.sizeCm)} = ${f2(sy.defense / Math.max(1, sx.attack) * N.era(y) * y.sizeCm / x.sizeCm)}`;
+  // Combat.FightScale: the same both ways
+  const fs = (x, y, sx, sy) => P.blowShare * Math.sqrt(Math.max(1, sx.hp) * Math.max(1, sy.hp) * N.paceOf(x.age) * N.paceOf(y.age) / (N.era(x) * N.era(y)));
+  const dmg = (x, y, sx, sy) => `${sx.attack}/${sy.defense} × 时代 ${f2(N.era(x))} × 体型比 ${f2(x.sizeCm / y.sizeCm)} × 节奏 ${f2(fs(x, y, sx, sy))} = ${f2(sx.attack / Math.max(1, sy.defense) * N.era(x) * x.sizeCm / y.sizeCm * fs(x, y, sx, sy))}`;
+  const back = (y, x, sy, sx) => `${sy.defense}/${sx.attack} × 时代 ${f2(N.era(y))} × 体型比 ${f2(y.sizeCm / x.sizeCm)} × 节奏 ${f2(fs(y, x, sy, sx))} = ${f2(sy.defense / Math.max(1, sx.attack) * N.era(y) * y.sizeCm / x.sizeCm * fs(y, x, sy, sx))}`;
   w(`- 公式：${a.zh} 打 ${b.zh} 伤害 = 攻/防 × 时代 × 体型比 = ${dmg(a, b, sa, sb)}；${b.zh} 的反击 = 防/攻 × 时代 × 体型比 = ${back(b, a, sb, sa)}`);
   w(`- 公式：${b.zh} 打 ${a.zh} 伤害 = ${dmg(b, a, sb, sa)}；${a.zh} 的反击 = ${back(a, b, sa, sb)}`);
   w(`- （之后再乘能力修正：缩壳 ×0.5、伪装 ×0.7、冲锋 ×1.5 等；伤害按整数扣，小数累积到下一次）`);

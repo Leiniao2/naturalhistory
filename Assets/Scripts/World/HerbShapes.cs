@@ -44,6 +44,7 @@ namespace NaturalHistory.World
                 case "Bromeliad": HerbBromeliad(b, rng, root, s, petal); break;
                 case "Rafflesia": HerbRafflesia(b, rng, root, s, petal); break;
                 case "Protea":    HerbProtea(b, rng, root, s, petal); break;
+                case "Chloranthus": HerbChloranthus(b, rng, root, s, petal); break;
                 case "Sprig":     HerbSprig(b, rng, root, s, mixed ? new Color(0.94f, 0.93f, 0.82f) : petal); break;
                 case "Buttercup": HerbButtercup(b, rng, root, s, petal); break;
                 case "Umbel":     HerbUmbel(b, rng, root, s, petal); break;

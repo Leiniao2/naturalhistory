@@ -110,7 +110,7 @@ namespace NaturalHistory.Core
             if (ages.Count == 0) return;
             var previous = CurrentAge;
             // Only a normal one-turn step announces a new period (not starting or loading a save)
-            bool stepped = CurrentTurn > 0 && turn == CurrentTurn + 1;
+            bool stepped = CurrentTurn > 0 && turn == CurrentTurn + 1 && !TurnManager.Restoring;
 
             CurrentTurn     = Mathf.Max(1, turn);
             int index       = AgeIndexAt(CurrentTurn);

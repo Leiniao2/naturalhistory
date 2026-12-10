@@ -431,9 +431,11 @@ namespace NaturalHistory.World
             }
         }
 
-        // Lotus and water lilies: long stalks reaching up to round leaves and the odd flower
+        // Lotus: long stalks reaching up to round leaves, and taller ones holding flowers and buds
+        // above them (PlantFlowers.LotusFlower, LotusBud)
         static void AddLotus(Builder b, System.Random rng, Vector3 root, float h, Color c)
         {
+            float tallest = 0f;
             for (int i = rng.Next(3, 5); i > 0; i--)
             {
                 var foot = root + Jitter(rng, h * 0.15f);
@@ -441,8 +443,15 @@ namespace NaturalHistory.World
                 AddLimb(b, foot, top, h * 0.012f, h * 0.01f, c * 0.75f);
                 float r = h * Range(rng, 0.14f, 0.22f);
                 AddBlob(b, rng, top, r, 0.1f, 0, Shade(rng, c, 0.06f));
-                if (rng.NextDouble() < 0.35)
-                    AddGem(b, top + Vector3.up * r * 0.25f, new Vector3(0.35f, 0.4f, 0.35f) * r, new Color(0.98f, 0.62f, 0.78f), Vector3.up);
+                tallest = Mathf.Max(tallest, top.y - root.y);
+            }
+            for (int i = rng.NextDouble() < 0.8 ? rng.Next(1, 3) : 0; i > 0; i--)
+            {
+                var foot = root + Jitter(rng, h * 0.12f);
+                var top  = foot + new Vector3(Range(rng, -0.08f, 0.08f) * h, tallest + Range(rng, 0.12f, 0.25f) * h, Range(rng, -0.08f, 0.08f) * h);
+                AddLimb(b, foot, top, h * 0.01f, h * 0.008f, c * 0.75f);
+                if (rng.NextDouble() < 0.7) LotusFlower(b, rng, top, h * Range(rng, 0.12f, 0.16f));
+                else LotusBud(b, rng, top, h * Range(rng, 0.09f, 0.12f));
             }
         }
 
