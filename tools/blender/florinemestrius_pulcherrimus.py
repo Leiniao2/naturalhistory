@@ -25,8 +25,8 @@ BAND_D = (0.15, 0.09, 0.05)
 BAND_L = (0.78, 0.58, 0.28)
 EYE = (0.35, 0.10, 0.05)
 LEG = (0.30, 0.20, 0.10)
-WING = (0.82, 0.80, 0.70)
-VEIN = (0.25, 0.17, 0.09)
+WING = (0.76, 0.75, 0.68)        # glassy, faintly smoky: see-through (nh_model.WING_ALPHA)
+VEIN = (0.22, 0.16, 0.10)
 A0, A1 = 0.04, 0.34
 
 
@@ -57,13 +57,20 @@ def build():
             k = h + Vector((s * 0.06, d, -0.04))
             a = k + Vector((s * 0.01, 0.07, -0.05))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.04, -0.01))], [0.010, 0.009, 0.006, 0.004], LEG, tarsi=3, claw=False)
-    # long narrow wing with the slanting diagonal veins of nemestrinids
-    veins = [[(0, 0.1), (0.95, 0.12)], [(0.1, 0.3), (0.9, 0.35)]]
-    for k in range(5):
-        u = 0.25 + 0.13 * k
-        veins.append([(u, 0.3), (u + 0.12, 0.9)])
+    # long narrow clear wing: a fly's few veins, and over them the slanting diagonal veins of
+    # nemestrinids (the branches of the hind veins bent round to run obliquely back to the
+    # margin side by side), each a little bent and unevenly spaced
+    import random
+    rnd = random.Random(7)
+    diag, u = [], 0.30
+    while u < 0.80:
+        top, run = 0.30 + rnd.uniform(-0.03, 0.03), 0.11 + rnd.uniform(-0.02, 0.025)
+        bow = rnd.uniform(0.01, 0.025)
+        diag.append([(u + run * t + bow * (t - t * t), top + (0.93 - top) * t) for t in (0.0, 0.25, 0.5, 0.75, 1.0)])
+        u += rnd.uniform(0.07, 0.12)
     ik.place_wing(mb, lambda: ik.wing(0.56, ik.ellipse_chord(0.13, offset=0.25, tip_round=0.3, root=0.3, skew=0.2), WING,
-                                      nu=16, nv=5, veins=veins, vein_col=VEIN, vein_w=0.003),
+                                      nu=16, nv=5, veins=diag, vein_col=VEIN, vein_w=0.0022, clear=True,
+                                      venation=dict(preset="sparse", n_long=5, cross=0.2, samples=40), seed=9),
                   hinge=(0.08, -0.10, 0.06), sweep=24, lift=10)
     return ik.flier_finish(mb, "Florinemestrius", roughness=0.5)
 

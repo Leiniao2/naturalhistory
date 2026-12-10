@@ -4,7 +4,8 @@ million years old; a social paper wasp) for map colonies (Swarm style).
 
 A large paper wasp: a broad head with kidney-shaped eyes, strong mandibles and long antennae, a
 compact black thorax, a short, narrow waist and a spindle-shaped gaster banded black and
-yellow, legs dangling in flight and smoky amber wings with a dark stigma.
+yellow, legs dangling in flight and smoky amber, see-through wings (nh_model.WING_ALPHA) with
+the few big cells of a wasp's venation (nh_venation "sparse") and a solid dark stigma.
 Built with nh_b3_insects_fossil_kit.hymenopteran. Faces -Y, pivot at the body centre.
 
 Output: Assets/Resources/Models/Species/Palaeovespa.fbx
@@ -25,6 +26,8 @@ P = dict(
     fore=(0.66, 0.17, -0.06), hind=(0.52, 0.13, 0.12),
     fore_col=k.hymen_wing((0.64, 0.52, 0.32), (0.30, 0.20, 0.10), (0.18, 0.10, 0.05), smoke=0.3),
     hind_col=k.hymen_wing((0.70, 0.60, 0.40), (0.30, 0.20, 0.10), (0.70, 0.60, 0.40)),
+    clear=True, vein=(0.22, 0.13, 0.06), vein_w=0.0024,
+    fore_ven="sparse", hind_ven=dict(preset="sparse", n_long=4, cross=0.2),
 )
 
 if __name__ == "__main__":

@@ -37,8 +37,9 @@ PALE_BAND = (0.88, 0.70, 0.40)
 LEG = (0.20, 0.13, 0.07)
 LEG_JOINT = (0.13, 0.085, 0.045)
 POLLEN = (0.98, 0.58, 0.08)
-MEMBRANE = (0.80, 0.82, 0.80)
-VEIN = (0.42, 0.36, 0.28)
+MEMBRANE = (0.70, 0.70, 0.67)    # clear, faintly smoky grey (see-through: nh_model.WING_ALPHA)
+VEIN = (0.24, 0.18, 0.12)        # main veins: dark brown
+VEIN_PALE = (0.40, 0.35, 0.29)   # crossveins: finer and greyer
 
 HEAD = Vector((0.0, -0.36, 0.02))
 THORAX = Vector((0.0, -0.17, 0.04))
@@ -202,26 +203,6 @@ def build_legs(mb):
 
 # ---------------------------------------------------------------- wings
 
-def v2(p):
-    return Vector((p[0], p[1]))
-
-
-def ribbon(points, w, thickness):
-    """Flat vein strip (top and bottom sheets only)."""
-    pts = [v2(p) for p in points]
-    bm = bmesh.new()
-    rows = []
-    for i, p in enumerate(pts):
-        d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        nrm = Vector((-d.y, d.x))
-        l, r = p + nrm * w, p - nrm * w
-        rows.append([bm.verts.new((q.x, q.y, z)) for q in (l, r) for z in (thickness / 2, -thickness / 2)])
-    for (lt, lb, rt, rb), (lt2, lb2, rt2, rb2) in zip(rows, rows[1:]):
-        bm.faces.new([lt, rt, rt2, lt2])
-        bm.faces.new([lb, lb2, rb2, rb])
-    return bm
-
-
 def wing_outline(length, width, n=12):
     """Rounded oval wing, root at the origin, x outward, -y forward (leading edge fairly straight)."""
     lead, trail = [], []
@@ -235,24 +216,130 @@ def wing_outline(length, width, n=12):
     return lead + trail[-2::-1]
 
 
-def build_wing(length, width, veins):
-    outline = wing_outline(length, width)
-    parts = [(nh.flat_panel([(x, y, 0) for x, y in outline], 0.004), MEMBRANE)]
-    for pts in veins:
-        parts.append((ribbon([(x * length, y * width) for x, y in pts], 0.0026, 0.006), VEIN))
+# Shared by the other bee, wasp, ant and fly models (melittosphex_burmensis, titanomyrma_gigantea,
+# glossina_oligocena, mosquito): their few-celled wings follow their own real vein plan, which
+# nh_venation's generic networks don't give, so the veins are laid out by hand in the wing's
+# (u, v) space and then made irregular by one smooth random warp (so joints stay joined).
+
+def laid_veins(lines, seed, amp=(0.020, 0.030)):
+    """lines: [(control points [(u, v)], width factor)] in a wing's (u, v) space (u root 0 .. tip
+    1, v leading edge 0 .. trailing edge 1). Returns [(points [(u, v)], width)]: each run as a
+    smooth curve through its points, then all warped by the same smooth noise field (seeded):
+    the cells come out uneven and the veins gently bent, not ruled, while veins that meet still
+    meet. The leading edge stays on the leading edge."""
+    def warp(u, v):
+        p = Vector((u * 3.1, v * 3.1, seed * 0.731))
+        du = noise.noise(p) + 0.5 * noise.noise(p * 2.3 + Vector((5.2, 1.3, 0)))
+        dv = noise.noise(p + Vector((17.0, 3.0, 0))) + 0.5 * noise.noise(p * 2.3 + Vector((9.1, 7.7, 0)))
+        keep = nh.smoothstep(0.0, 0.06, v) * nh.smoothstep(0.0, 0.06, 1.0 - v)
+        return (max(0.0, u + du * amp[0] * min(1.0, u * 8.0)), min(1.0, max(0.0, v + dv * amp[1] * keep)))
+
+    out = []
+    for ctrl, w in lines:
+        c = [Vector(q) for q in ctrl]
+        c = [c[0] * 2 - c[1]] + c + [c[-1] * 2 - c[-2]]
+        pts = []
+        for i in range(1, len(c) - 2):
+            p0, p1, p2, p3 = c[i - 1], c[i], c[i + 1], c[i + 2]
+            k = max(2, int((p2 - p1).length / 0.035))
+            for j in range(k):
+                t = j / k
+                pts.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                                  + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+        pts.append(c[-2])
+        out.append(([warp(q.x, q.y) for q in pts], w))
+    return out
+
+
+def vein_ribbon(points, w0, w1, thickness, normal=(0.0, 0.0, 1.0)):
+    """Tapered flat strip along a polyline of 3D points lying in a wing whose face points along
+    `normal`: a top and a bottom sheet, no side walls (cheap)."""
+    nz = Vector(normal).normalized()
+    pts = [Vector(p) for p in points]
+    bm = bmesh.new()
+    rows = []
+    for i, p in enumerate(pts):
+        d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)])
+        side = d.cross(nz).normalized()
+        w = w0 + (w1 - w0) * i / max(len(pts) - 1, 1)
+        rows.append([bm.verts.new(q + nz * z) for q in (p + side * w, p - side * w)
+                     for z in (thickness / 2, -thickness / 2)])
+    for (lt, lb, rt, rb), (lt2, lb2, rt2, rb2) in zip(rows, rows[1:]):
+        bm.faces.new([lt, rt, rt2, lt2])
+        bm.faces.new([lb, lb2, rb2, rb])
+    return bm
+
+
+def vein_parts(pos, lines, seed, half_width, col, col_fine, thickness=0.006, normal=(0.0, 0.0, 1.0),
+               amp=(0.020, 0.030)):
+    """[(bmesh, colour)]: the veins `lines` (see laid_veins) as fine ribbons on the wing
+    pos(u, v) -> 3D point. Width factor 1 = half_width; thinner veins are paler (col_fine)."""
+    parts = []
+    for pts, w in laid_veins(lines, seed, amp):
+        hw = half_width * (0.35 + 0.65 * min(w, 3.0))
+        parts.append((vein_ribbon([pos(u, v) for u, v in pts], hw, hw * 0.75, thickness, normal),
+                      nh.lerp(col_fine, col, min(1.0, max(0.0, (w - 0.3) / 0.7)))))
     return parts
 
 
-FORE_VEINS = [  # leading edge, radial and cubital veins, one closing crossvein
-    [(0.02, -0.08), (0.30, -0.22), (0.62, -0.26)],
-    [(0.04, 0.02), (0.35, -0.06), (0.62, -0.10)],
-    [(0.05, 0.12), (0.32, 0.14), (0.55, 0.12)],
-    [(0.55, -0.10), (0.55, 0.12)],
+# Honey bee venation (Apis): the thick costa and subcosta+radius running to the dark stigma, the
+# long narrow marginal cell along the front to near the tip, three submarginal cells under it
+# (the third bounded by a curved vein), the median and cubital veins with two discoidal cells,
+# the anal vein; the outer third of the wing is free of veins.
+APIS_FORE = [
+    ([(0.0, 0.0), (0.25, 0.0), (0.46, 0.0)], 1.3),                               # costa
+    ([(0.01, 0.06), (0.20, 0.08), (0.42, 0.05), (0.47, 0.01)], 1.1),               # Sc + R
+    ([(0.44, 0.012), (0.51, 0.015)], 1.6),                                         # stigma
+    ([(0.50, 0.012), (0.70, 0.018), (0.87, 0.05)], 0.7),                           # R1 (marginal cell)
+    ([(0.40, 0.06), (0.52, 0.11), (0.66, 0.13), (0.78, 0.11), (0.87, 0.05)], 0.75),  # Rs
+    ([(0.01, 0.12), (0.16, 0.25), (0.31, 0.37)], 0.9),                             # M + Cu
+    ([(0.31, 0.37), (0.35, 0.22), (0.40, 0.06)], 0.85),                            # basal vein
+    ([(0.31, 0.37), (0.47, 0.385), (0.62, 0.40), (0.75, 0.40)], 0.7),              # M
+    ([(0.75, 0.40), (0.88, 0.44)], 0.3),                                           # M fading out
+    ([(0.52, 0.11), (0.55, 0.25), (0.535, 0.385)], 0.55),                          # 1rs-m
+    ([(0.64, 0.13), (0.645, 0.27), (0.655, 0.40)], 0.55),                          # 2rs-m
+    ([(0.77, 0.115), (0.72, 0.26), (0.75, 0.40)], 0.55),                           # 3rs-m (curved)
+    ([(0.31, 0.37), (0.45, 0.52), (0.60, 0.60), (0.70, 0.64)], 0.7),               # Cu
+    ([(0.70, 0.64), (0.81, 0.71)], 0.3),                                           # Cu fading out
+    ([(0.49, 0.385), (0.515, 0.555)], 0.5),                                        # 1m-cu
+    ([(0.655, 0.40), (0.675, 0.625)], 0.5),                                        # 2m-cu
+    ([(0.03, 0.24), (0.18, 0.50), (0.34, 0.74)], 0.6),                             # anal vein
+    ([(0.21, 0.30), (0.25, 0.55)], 0.45),                                          # cu-a
 ]
-HIND_VEINS = [
-    [(0.02, -0.06), (0.40, -0.20), (0.72, -0.22)],
-    [(0.05, 0.12), (0.40, 0.10), (0.65, 0.18)],
+APIS_HIND = [
+    ([(0.0, 0.02), (0.30, 0.03), (0.52, 0.0)], 1.0),                               # C + Sc + R
+    ([(0.30, 0.04), (0.55, 0.12), (0.80, 0.15)], 0.6),                             # Rs
+    ([(0.01, 0.12), (0.20, 0.30), (0.36, 0.42)], 0.85),                            # M + Cu
+    ([(0.36, 0.42), (0.55, 0.46), (0.74, 0.53)], 0.55),                            # M
+    ([(0.36, 0.42), (0.53, 0.62), (0.66, 0.73)], 0.5),                             # Cu
+    ([(0.40, 0.075), (0.40, 0.25), (0.36, 0.42)], 0.55),                           # rs-m
+    ([(0.03, 0.26), (0.17, 0.55), (0.28, 0.72)], 0.45),                            # anal vein
+    ([(0.19, 0.30), (0.22, 0.51)], 0.4),                                           # cu-a
 ]
+
+
+def build_wing(length, width, lines, seed):
+    """[(bmesh, colour, alpha)] for one right wing: a clear, faintly smoky membrane
+    (nh_model.WING_ALPHA, see-through in game) under the fine brown veins `lines`."""
+    outline = wing_outline(length, width)
+    n = len(outline) // 2
+    lead, trail = outline[:n + 1], outline[n:][::-1]
+
+    def at(edge, x):
+        for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+            if x <= x1:
+                t = 0.0 if x1 - x0 < 1e-9 else max(0.0, min(1.0, (x - x0) / (x1 - x0)))
+                return y0 + (y1 - y0) * t
+        return edge[-1][1]
+
+    def pos(u, v):
+        x = lead[0][0] + u * (lead[-1][0] - lead[0][0]) * 0.98
+        f, b = at(lead, x), at(trail, x)
+        return Vector((x, f + (b - f) * v, 0.0))
+
+    parts = [(nh.flat_panel([(x, y, 0) for x, y in outline], 0.004), MEMBRANE, nh.WING_ALPHA)]
+    parts += [(bm, c, 1.0) for bm, c in vein_parts(pos, lines, seed, 0.0020, VEIN, VEIN_PALE)]
+    return parts
 
 
 def place(parts, mb, mirror, hinge, sweep_deg, lift_deg):
@@ -261,11 +348,11 @@ def place(parts, mb, mirror, hinge, sweep_deg, lift_deg):
          @ Matrix.Rotation(math.radians(sweep_deg), 4, "Z"))
     if mirror:
         m = Matrix.Scale(-1, 4, Vector((1, 0, 0))) @ m
-    for bm, col in parts:
+    for bm, col, alpha in parts:
         nh.transform(bm, m)
         if mirror:
             bmesh.ops.reverse_faces(bm, faces=bm.faces)
-        mb.add(bm, col, smooth=False)
+        mb.add(bm, col, smooth=False, alpha=alpha)
 
 
 def build():
@@ -275,9 +362,9 @@ def build():
     build_abdomen(mb)
     build_legs(mb)
     for mirror in (False, True):
-        place(build_wing(0.50, 0.17, FORE_VEINS), mb, mirror,
+        place(build_wing(0.50, 0.17, APIS_FORE, 11 + mirror), mb, mirror,
               hinge=(0.06, -0.19, 0.13), sweep_deg=28, lift_deg=32)
-        place(build_wing(0.34, 0.12, HIND_VEINS), mb, mirror,
+        place(build_wing(0.34, 0.12, APIS_HIND, 13 + mirror), mb, mirror,
               hinge=(0.06, -0.12, 0.12), sweep_deg=40, lift_deg=26)
     obj = mb.to_object("HoneyBee", roughness=0.5)
     centre = Vector((0.0, -0.08, 0.02))

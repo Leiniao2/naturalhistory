@@ -26,8 +26,8 @@ GREEN = (0.35, 0.68, 0.18)
 BLUE = (0.20, 0.55, 0.92)
 BLACK = (0.04, 0.04, 0.05)
 EYE = (0.12, 0.45, 0.50)
-MEMBRANE = (0.86, 0.88, 0.82)
-VEIN = (0.25, 0.22, 0.16)
+MEMBRANE = (0.80, 0.82, 0.78)    # clear, faintly grey (see-through: nh_model.WING_ALPHA)
+VEIN = (0.20, 0.18, 0.14)
 STIGMA = (0.55, 0.38, 0.12)
 
 
@@ -47,14 +47,18 @@ def body_col(co, n):
 
 
 def wing_col(u, v):
-    if 0.84 < u < 0.92 and v < 0.25:
+    if stigma(u, v):
         return STIGMA
     return nh.lerp(MEMBRANE, (0.85, 0.80, 0.62), (1 - u) * 0.15)
 
 
-def veins(n=4):
-    return [[(0, 0.04), (1, 0.06)], [(0, 0.25), (0.98, 0.25)], [(0.05, 0.5), (0.9, 0.55)]] + \
-           [[(0.12 + 0.11 * k, 0.04), (0.14 + 0.11 * k, 0.9)] for k in range(8)]
+def stigma(u, v):
+    return 0.85 < u < 0.92 and v < 0.13  # on the membrane grid's faces and corners
+
+
+# clear membranes (see-through) under a dense irregular net of fine dark veins
+FORE_VEINS = dict(preset="odonata", cross=0.036, max_cross=600)
+HIND_VEINS = dict(preset="odonata", n_long=11, cross=0.037, max_cross=600)
 
 
 def build():
@@ -74,10 +78,12 @@ def build():
             ik.leg(mb, [h, k, a, a + Vector((0, -0.02, -0.01))], [0.007, 0.006, 0.005, 0.003], BLACK, tarsi=2, claw=False)
     mb.add(nh.uv_ellipsoid((0, -0.355, -0.01), (0.04, 0.02, 0.03), 8, 6), (0.75, 0.80, 0.30))  # pale face
     ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.13, offset=0.2, tip_round=0.2, root=0.5), wing_col,
-                                      nu=16, nv=4, veins=veins(), vein_col=VEIN, vein_w=0.0018),
+                                      nu=36, nv=8, vein_col=VEIN, vein_w=0.0016, clear=True, solid=stigma,
+                                      venation=FORE_VEINS, seed=11),
                   hinge=(0.035, -0.19, 0.05), sweep=-6, lift=4)
     ik.place_wing(mb, lambda: ik.wing(0.60, ik.ellipse_chord(0.17, offset=0.15, tip_round=0.2, root=0.9), wing_col,
-                                      nu=16, nv=4, veins=veins(), vein_col=VEIN, vein_w=0.0018),
+                                      nu=36, nv=8, vein_col=VEIN, vein_w=0.0016, clear=True, solid=stigma,
+                                      venation=HIND_VEINS, seed=12),
                   hinge=(0.035, -0.11, 0.045), sweep=6, lift=3)
     return ik.flier_finish(mb, "EmperorDragonfly", roughness=0.4)
 

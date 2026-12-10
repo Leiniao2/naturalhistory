@@ -4,8 +4,9 @@ stingless bee) for map colonies (Swarm style).
 
 A tiny, stocky stingless bee about 4 mm long: a broad dark head with large eyes and elbowed
 antennae, a rounded, hairy, dark brown thorax, a short, rounded gaster with pale bands, and
-broad hind legs carrying lumps of pollen or sticky tree resin in their baskets; clear wings
-with a dark stigma. Built with nh_b3_insects_fossil_kit.hymenopteran.
+broad hind legs carrying lumps of pollen or sticky tree resin in their baskets; clear, see-through
+wings (nh_model.WING_ALPHA) with the weak, reduced venation of stingless bees (a few veins
+near the front, nh_venation "sparse") and a solid dark stigma. Built with nh_b3_insects_fossil_kit.hymenopteran.
 Faces -Y, pivot at the body centre.
 
 Output: Assets/Resources/Models/Species/Proplebeia.fbx
@@ -26,6 +27,8 @@ P = dict(
     fore=(0.55, 0.19, -0.05), hind=(0.42, 0.14, 0.10),
     fore_col=k.hymen_wing((0.78, 0.76, 0.70), (0.30, 0.24, 0.16), (0.20, 0.14, 0.08)),
     hind_col=k.hymen_wing((0.80, 0.78, 0.72), (0.30, 0.24, 0.16), (0.80, 0.78, 0.72)),
+    clear=True, vein=(0.30, 0.24, 0.16), vein_w=0.0020,
+    fore_ven=dict(preset="sparse", n_long=4, cross=0.22), hind_ven=dict(preset="sparse", n_long=3, cross=0.3),
     voxel=0.008,
 )
 

@@ -126,11 +126,17 @@ def compound_eye(mb, c, radii, col=EYE, sheen=None, sub=2):
 
 # ---------------------------------------------------------------- wings
 
-def wing(span, chord, col, nu=14, nv=6, thickness=0.004, veins=(), vein_col=None, vein_w=0.004, bend=None):
+def wing(span, chord, col, nu=14, nv=6, thickness=0.004, veins=(), vein_col=None, vein_w=0.004, bend=None,
+         clear=False, venation=None, seed=1, solid=None):
     """A membrane grid in wing space: x 0..span outward, y = chord(u) -> (front y, back y) with
     the leading edge at the more negative y. col: rgb or fn(u, v) -> rgb. veins: lists of (u, v)
-    points drawn as thin raised ribbons. bend(u, v) -> z offset (droop, camber). Returns a
-    coloured bmesh in wing space (place it with place_wing)."""
+    points drawn as thin raised ribbons. bend(u, v) -> z offset (droop, camber). clear: a
+    see-through membrane (nh_model.WING_ALPHA), for membranous wings (not tegmina or elytra).
+    venation: a nh_venation preset name or dict of its keywords: an irregular network of veins
+    (forking, uneven crossveins, small cells in wide fields) laid out for this wing, as fine
+    ribbons through the membrane (the tip's margin gets a vein of its own); any `veins` given too
+    are drawn the same way over it; seed varies it. solid(u, v) -> bool: patches of a clear membrane drawn opaque
+    (a pterostigma, dark spots or bands), at the membrane grid's resolution. Returns a coloured bmesh in wing space (place it with place_wing)."""
     tmp = nh.MeshBuilder()
     bm = bmesh.new()
     grid = []
@@ -176,15 +182,114 @@ def wing(span, chord, col, nu=14, nv=6, thickness=0.004, veins=(), vein_col=None
         f, b = chord(u)
         v = max(0.0, min(1.0, (co.y - f) / (b - f) if abs(b - f) > 1e-6 else 0.0))
         return cfn(u, v)
-    tmp.add(bm, by_pos, smooth=False)
+    tmp.add(bm, by_pos, smooth=False, alpha=nh.WING_ALPHA if clear else 1.0)
+    if clear and solid is not None:  # opaque patches: whole membrane faces, by their centre
+        for f in tmp.bm.faces:
+            co = f.calc_center_median()
+            u = max(0.0, min(1.0, co.x / span))
+            fr, bk = chord(u)
+            v = max(0.0, min(1.0, (co.y - fr) / (bk - fr) if abs(bk - fr) > 1e-6 else 0.0))
+            if solid(u, v):
+                for lp in f.loops:
+                    c = lp[tmp.col]
+                    lp[tmp.col] = (c[0], c[1], c[2], 1.0)
     vc = vein_col or (0.15, 0.12, 0.08)
-    for vein in veins:
-        pts = [pos(u, v) + Vector((0, 0, thickness * 0.55)) for u, v in vein]
-        rb = ribbon(pts, vein_w, thickness * 0.6)
-        tmp.add(rb, vc, smooth=False)
-        pts = [pos(u, v) - Vector((0, 0, thickness * 0.55)) for u, v in vein]
-        tmp.add(ribbon(pts, vein_w, thickness * 0.6), vc, smooth=False)
+    if venation is not None:
+        import nh_venation
+        kw = {"preset": venation} if isinstance(venation, str) else dict(venation)
+        if kw.get("preset"):  # a preset tuned by the keywords given with it (veins() lets the preset win)
+            kw = dict(nh_venation.PRESETS[kw.pop("preset")], **kw)
+        vpos, margin = _tip_morph(pos, chord, span, zb)
+        lines = [(pts, w, vpos) for pts, w in nh_venation.veins(vpos, seed=seed, **kw)]
+        if margin:  # the vein round the tip: the costa carried on round to the trailing edge
+            lines.append((margin, 0.7, vpos))
+        # hand-laid veins given as well: drawn the same way over the network (a species' own
+        # peculiar veins, e.g. the diagonal vein of a tangle-veined fly), in plain wing (u, v)
+        lines += [(vein, 0.9, pos) for vein in veins]
+    else:
+        lines = [(vein, 1.0, pos) for vein in veins]
+    tol = max(vein_w * 0.5, span * 0.0015)
+    for vein, w, vp in lines:
+        vcol = vc if callable(vc) else nh.lerp(vc, nh.lerp(vc, (0.5, 0.5, 0.5), 0.3), 1.0 - min(1.0, w))
+        if venation is None:  # the hand-laid veins, raised on both faces
+            for side in (1, -1):
+                pts = [pos(u, v) + Vector((0, 0, side * thickness * 0.55)) for u, v in vein]
+                tmp.add(ribbon(pts, vein_w, thickness * 0.6), vcol, smooth=False)
+            continue
+        # one ribbon through the membrane, standing proud of both faces (it shows through it anyway)
+        pts = [vp(u, v) for u, v in vein]
+        if len(pts) == 3 and w < 0.5:  # a crossvein: kinked a little, not zigzagging across a big cell
+            a, m, b = pts
+            ab = b - a
+            foot = a + ab * ((m - a).dot(ab) / max(ab.length_squared, 1e-12))
+            d = m - foot
+            if d.length > 0.15 * ab.length:
+                pts[1] = foot + d * (0.15 * ab.length / d.length)
+        pts = _simplify(pts, tol)
+        tmp.add(ribbon(pts, vein_w * (0.35 + 0.65 * w), thickness * 1.8), vcol, smooth=False)
     return tmp.bm
+
+
+def _tip_morph(pos, chord, span, zb, keep=0.6):
+    """The wing space nh_venation lays the veins out in, for a wing whose tip rounds off to a
+    point (ellipse_chord): pos(u, v) with the u = 1 line not that point but the rounded margin
+    round the tip, from where the chord has narrowed to `keep` of its widest round to the trailing
+    edge there, so the veins reaching the tip end spread round its margin instead of bunching into
+    a dark knot. Returns (pos, the margin round the tip as (u, v) points or None if the tip is square)."""
+    us = [i / 60 for i in range(61)]
+    ws = [chord(u)[1] - chord(u)[0] for u in us]
+    wmax = max(ws)
+    uc = 1.0
+    for u, w in zip(us, ws):
+        if u > 0.3 and w < keep * wmax:
+            uc = u
+            break
+    if uc >= 0.999:
+        return pos, None
+    # the margin round the tip, arc-length parametrised: front edge from uc to the tip, back again
+    k = 16
+    outline = [Vector((u * span, chord(u)[0])) for u in (uc + (1 - uc) * i / k for i in range(k + 1))] + \
+              [Vector((u * span, chord(u)[1])) for u in (1 - (1 - uc) * i / k for i in range(k + 1))]
+    cum = [0.0]
+    for a, b in zip(outline, outline[1:]):
+        cum.append(cum[-1] + (b - a).length)
+    L = max(cum[-1], 1e-9)
+
+    def arc(v):
+        d = max(0.0, min(1.0, v)) * L
+        for i in range(len(cum) - 1):
+            if cum[i + 1] >= d:
+                t = 0.0 if cum[i + 1] - cum[i] < 1e-12 else (d - cum[i]) / (cum[i + 1] - cum[i])
+                return outline[i].lerp(outline[i + 1], t)
+        return outline[-1]
+
+    def vpos(u, v):
+        p = pos(u * uc, v)
+        q = pos(uc, v)
+        a = arc(v)
+        t = nh.smoothstep(0.45, 1.0, u)
+        x, y = p.x + (a.x - q.x) * t, p.y + (a.y - q.y) * t
+        uu = max(0.0, min(1.0, x / span))
+        f, b = chord(uu)
+        return Vector((x, y, zb(uu, max(0.0, min(1.0, (y - f) / (b - f) if abs(b - f) > 1e-6 else 0.0)))))
+    return vpos, [(1.0, i / 24) for i in range(25)]
+
+
+def _simplify(pts, tol):
+    """Douglas-Peucker: drop the points of a polyline within tol of the line through its neighbours."""
+    if len(pts) < 3:
+        return pts
+    a, b = pts[0], pts[-1]
+    ab = b - a
+    ll = ab.length_squared
+    best, bi = -1.0, 0
+    for i in range(1, len(pts) - 1):
+        d = (pts[i] - a) if ll < 1e-18 else (pts[i] - a) - ab * ((pts[i] - a).dot(ab) / ll)
+        if d.length > best:
+            best, bi = d.length, i
+    if best <= tol:
+        return [a, b]
+    return _simplify(pts[:bi + 1], tol)[:-1] + _simplify(pts[bi:], tol)
 
 
 def ribbon(points, w, thickness):

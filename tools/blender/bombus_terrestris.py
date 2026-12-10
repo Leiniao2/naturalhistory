@@ -25,8 +25,8 @@ YELLOW = (0.88, 0.66, 0.12)
 BUFF = (0.92, 0.86, 0.70)
 LEG = (0.07, 0.06, 0.05)
 POLLEN = (0.95, 0.60, 0.10)
-WING = (0.55, 0.50, 0.42)
-VEIN = (0.20, 0.15, 0.10)
+WING = (0.46, 0.40, 0.32)        # smoky brown, see-through (nh_model.WING_ALPHA)
+VEIN = (0.17, 0.12, 0.08)
 
 
 def fur(c, co, n):
@@ -71,12 +71,14 @@ def build():
             ik.leg(mb, [h, k, a, a + Vector((0, 0.05, -0.01))], [0.016, 0.014, 0.010, 0.005], LEG, tarsi=3, claw=False)
             if ln > 0.1:  # pollen basket on the hind leg
                 mb.add(nh.uv_ellipsoid(k.lerp(a, 0.55), (0.028, 0.04, 0.03), 8, 6), ik.shade(POLLEN, 0.3))
-    fv = [[(0, 0.08), (0.9, 0.12)], [(0.05, 0.4), (0.85, 0.45)], [(0.35, 0.1), (0.5, 0.7)], [(0.55, 0.12), (0.65, 0.6)]]
+    # clear membranes with the few veins of a bee: a strong front margin, a handful of closed cells
+    fore_veins = dict(preset="sparse", samples=40)
+    hind_veins = dict(preset="sparse", n_long=4, cross=0.22, samples=32)
     ik.place_wing(mb, lambda: ik.wing(0.42, ik.ellipse_chord(0.13, offset=0.25, tip_round=0.3, root=0.35), WING,
-                                      nu=12, nv=5, veins=fv, vein_col=VEIN, vein_w=0.003),
+                                      nu=12, nv=5, vein_col=VEIN, vein_w=0.0024, clear=True, venation=fore_veins, seed=3),
                   hinge=(0.09, -0.13, 0.10), sweep=24, lift=22)
     ik.place_wing(mb, lambda: ik.wing(0.30, ik.ellipse_chord(0.09, offset=0.25, tip_round=0.3, root=0.4), WING,
-                                      nu=10, nv=4, veins=fv[:2], vein_col=VEIN, vein_w=0.003),
+                                      nu=10, nv=4, vein_col=VEIN, vein_w=0.0022, clear=True, venation=hind_veins, seed=4),
                   hinge=(0.09, -0.06, 0.09), sweep=36, lift=18)
     return ik.flier_finish(mb, "BuffTailedBumblebee", roughness=0.8)
 

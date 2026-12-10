@@ -26,7 +26,8 @@ from mathutils import Vector  # noqa: E402
 BLACK = (0.05, 0.04, 0.03)
 YELLOW = (0.85, 0.66, 0.15)
 RED = (0.75, 0.18, 0.06)
-MEMBRANE = (0.86, 0.86, 0.80)
+MEMBRANE = (0.80, 0.80, 0.75)    # clear, see-through (nh_model.WING_ALPHA); the spots opaque
+VEIN = (0.14, 0.11, 0.08)
 SPOT = (0.08, 0.06, 0.05)
 
 
@@ -39,6 +40,15 @@ def wing_col(u, v):
     if abs(u - 0.15) < 0.03 and v < 0.5:
         return SPOT
     return MEMBRANE
+
+
+def spot(u, v):
+    return wing_col(u, v) == SPOT
+
+
+# long veins forking toward the tip and a sprinkling of crossveins
+FORE_VEINS = dict(n_long=7, forks=0.7, cross=0.09, open_cells=3.0, depth=0, wobble=0.010, samples=36)
+HIND_VEINS = dict(FORE_VEINS, n_long=6)
 
 
 def build():
@@ -70,10 +80,12 @@ def build():
             a = k + Vector((s * 0.01, 0.05, -0.05))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.007, 0.006, 0.005, 0.003], YELLOW, tarsi=3, claw=False)
     ik.place_wing(mb, lambda: ik.wing(0.42, ik.ellipse_chord(0.10, offset=0.3, tip_round=0.3, root=0.4), wing_col,
-                                      nu=20, nv=4, thickness=0.004),
+                                      nu=30, nv=6, thickness=0.004, clear=True, solid=spot, vein_col=VEIN,
+                                      vein_w=0.0016, venation=FORE_VEINS, seed=121),
                   hinge=(0.03, -0.10, 0.04), sweep=-2, lift=8)
     ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.095, offset=0.3, tip_round=0.3, root=0.4), wing_col,
-                                      nu=20, nv=4, thickness=0.004),
+                                      nu=30, nv=6, thickness=0.004, clear=True, solid=spot, vein_col=VEIN,
+                                      vein_w=0.0016, venation=HIND_VEINS, seed=122),
                   hinge=(0.03, -0.03, 0.035), sweep=16, lift=6)
     return ik.flier_finish(mb, "CommonScorpionfly", roughness=0.45)
 

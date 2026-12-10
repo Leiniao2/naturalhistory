@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_flight  # noqa: E402
 import nh_model as nh  # noqa: E402
+import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
@@ -197,14 +198,53 @@ def build():
     return obj
 
 
-MEMBRANE = (0.62, 0.46, 0.32)
-MEMBRANE_VEIN = (0.36, 0.24, 0.16)
+MEMBRANE = (0.64, 0.52, 0.40)       # thin, light amber-brown: see-through (nh_model.WING_ALPHA)
+MEMBRANE_ROOT = (0.48, 0.34, 0.22)
+VEIN = (0.24, 0.15, 0.09)
+VEIN_PALE = (0.40, 0.30, 0.22)
+
+# A ladybird's hind wing veins in (u, v) (u root 0 .. tip 1, v leading 0 .. trailing edge 1):
+# strong costal and radial veins along the front to the small radial cell at mid-span, only
+# faint, broken ones beyond it (where the wing folds at rest), and the media, cubitus and
+# anal veins fanning back to the trailing edge.
+HIND_VEINS = [
+    ([(0.0, 0.0), (0.40, 0.0), (0.54, 0.02)], 1.2),                               # C + Sc
+    ([(0.01, 0.08), (0.28, 0.09), (0.50, 0.06)], 1.1),                            # R
+    ([(0.50, 0.06), (0.57, 0.11), (0.53, 0.17), (0.45, 0.15)], 0.7),              # the radial cell
+    ([(0.57, 0.08), (0.70, 0.08), (0.82, 0.12)], 0.3),                            # RA beyond the fold
+    ([(0.53, 0.17), (0.72, 0.30), (0.90, 0.46)], 0.3),                            # RP
+    ([(0.02, 0.20), (0.30, 0.40), (0.52, 0.62), (0.66, 0.86)], 0.6),              # MP
+    ([(0.40, 0.10), (0.38, 0.22), (0.35, 0.36)], 0.5),                            # r-m
+    ([(0.02, 0.30), (0.22, 0.60), (0.34, 0.92)], 0.55),                           # CuA
+    ([(0.02, 0.40), (0.10, 0.68), (0.16, 0.95)], 0.45),                           # AA
+]
 
 
 def hind_wing_color(t, c, top):
-    """Thin, translucent-looking brown membrane, darker along the leading-edge veins."""
-    vein = 1 - nh.smoothstep(0.08, 0.22, c)
-    return nh.lerp(MEMBRANE, MEMBRANE_VEIN, max(vein * (1 - nh.smoothstep(0.7, 0.95, t)), 0.15 if not top else 0.0))
+    """Thin, see-through amber-brown membrane, darker toward the root."""
+    return nh.lerp(MEMBRANE_ROOT, MEMBRANE, nh.smoothstep(0.0, 0.25, t))
+
+
+def hind_wing(mb, side, seed):
+    """One membranous hind wing spread far out beyond the wing cases (nh_flight loft, see-through),
+    with its veins as fine ribbons on it (apis_mellifera.vein_parts)."""
+    keys = dict(leading=((0.0, -0.06), (0.45, -0.08), (0.85, -0.03), (1.0, 0.06)),
+                chord=((0.0, 0.16), (0.45, 0.2), (0.85, 0.16), (1.0, 0.05)),
+                dihedral=((0.0, 0.0), (0.45, 0.04), (1.0, 0.06)),
+                thickness=((0.0, 0.012), (1.0, 0.004)))
+    half_span, root_x, y0, z0 = 0.56, 0.06, 0.02, 0.035
+    bm, col = nh_flight.make_wing(side, half_span, hind_wing_color, root_x=root_x, y0=y0, z0=z0, **keys)
+    mb.add(bm, col, alpha=nh.WING_ALPHA)
+
+    def pos(u, v):
+        t = u * 0.97
+        c = 0.02 + 0.96 * v
+        th = nh_flight.interp(keys["thickness"], t) * nh_flight.airfoil(c)
+        z = z0 + nh_flight.interp(keys["dihedral"], t) + th * 0.32  # mid-way between the faces
+        return Vector((side * (root_x + t * (half_span - root_x)),
+                       y0 + nh_flight.interp(keys["leading"], t) + nh_flight.interp(keys["chord"], t) * c, z))
+    for vbm, vcol in bee.vein_parts(pos, HIND_VEINS, seed, 0.0024, VEIN, VEIN_PALE, thickness=0.016):
+        mb.add(vbm, vcol, smooth=False)
 
 
 def elytron(mb, side):
@@ -257,11 +297,7 @@ def build_flight():
 
     # The membranous hind wings, spread far out beyond the wing cases (~1.1 across)
     for side in (1, -1):
-        mb.add(*nh_flight.make_wing(side, 0.56, hind_wing_color, root_x=0.06, y0=0.02, z0=0.035,
-                                    leading=((0.0, -0.06), (0.45, -0.08), (0.85, -0.03), (1.0, 0.06)),
-                                    chord=((0.0, 0.16), (0.45, 0.2), (0.85, 0.16), (1.0, 0.05)),
-                                    dihedral=((0.0, 0.0), (0.45, 0.04), (1.0, 0.06)),
-                                    thickness=((0.0, 0.012), (1.0, 0.004))))
+        hind_wing(mb, side, 61 + side)
 
     return mb.to_object("SevenSpotLadybirdFlight", roughness=0.35)
 

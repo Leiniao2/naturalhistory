@@ -3,8 +3,10 @@ Procedural Gigatitan vulcanicus (Late Triassic titanopteran insect, ~40 cm wings
 
 One of the giant "titan" insects of Madygen in Kyrgyzstan, relatives of grasshoppers and
 crickets: a long body, a small head with long thread-like antennae, long, spiny, grasping
-forelegs for seizing other insects, and two pairs of large wings. The forewings carried a
-broad, ribbed patch that was probably rubbed to make loud sounds or flashed as a display.
+forelegs for seizing other insects, and two pairs of large wings. The forewings, leathery and opaque with a fine irregular vein
+net (nh_venation "tegmen"), carried a broad, ribbed patch that was probably rubbed to make loud
+sounds or flashed as a display; the broad hind wings are a see-through membrane
+(nh_model.WING_ALPHA) with a fan of radiating veins and crossveins (nh_venation "fan").
 In flight, wings spread. Faces -Y, pivot at the body centre (flier).
 
 Output: Assets/Resources/Models/Species/Gigatitan.fbx
@@ -15,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mathutils import Vector  # noqa: E402
+from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_car_palaeodicty as pd  # noqa: E402
 
@@ -33,22 +35,22 @@ HIND_MARK = (0.40, 0.30, 0.20)
 
 def fore_col(u, v):
     c = nh.lerp(FORE_VEIN, FORE, nh.smoothstep(0.0, 0.15, u))
-    # ribbed sound/display patch near the base of the forewing
+    # ribbed sound/display patch near the base of the forewing (ribs of uneven spacing)
     if 0.12 < u < 0.38 and 0.3 < v < 0.9:
-        rib = 0.5 + 0.5 * math.sin(u * 140.0)
+        rib = 0.5 + 0.5 * math.sin(u * 140.0 + 2.0 * noise.noise(Vector((u * 8.0, v * 4.0, 0.5))))
         c = nh.lerp(c, PATCH, 0.6 + 0.3 * rib)
-    if v < 0.1 or abs(v - 0.5) < 0.04:
-        c = nh.lerp(c, FORE_VEIN, 0.6)
     return c
 
 
 def hind_col(u, v):
     c = nh.lerp(FORE_VEIN, HIND, nh.smoothstep(0.0, 0.12, u))
     m = math.exp(-((u - 0.75) / 0.12) ** 2) * math.exp(-((v - 0.45) / 0.3) ** 2)
-    c = nh.lerp(c, HIND_MARK, 0.7 * m)
-    if v < 0.08:
-        c = nh.lerp(c, FORE_VEIN, 0.6)
-    return c
+    return nh.lerp(c, HIND_MARK, 0.7 * m)
+
+
+FORE_VENATION = dict(preset="tegmen", n_long=9, cross=0.026)
+HIND_VENATION = dict(preset="fan", n_long=14, cross=0.034)
+HIND_VEIN = (0.24, 0.22, 0.14)
 
 
 def leg(mb, sx, pts, r, spines=0):
@@ -86,8 +88,13 @@ def build():
         leg(mb, sx, [(0.04, -0.18, -0.04), (0.14, -0.16, -0.06), (0.20, -0.10, -0.14)], 0.012)
         leg(mb, sx, [(0.04, -0.10, -0.04), (0.16, 0.02, -0.04), (0.22, 0.14, -0.13)], 0.013)
         # wings: narrower forewing in front, broad fan-like hind wing
-        for root_y, chord, sweep, span, col in ((-0.24, 0.16, 2, 0.75, fore_col), (-0.15, 0.26, 10, 0.70, hind_col)):
-            w = pd.wing_grid((0.04, root_y, 0.04), span, chord, sweep, col, nu=18, nv=7, th=0.005)
+        # (the forewing an opaque tegmen, the hind wing a clear membrane)
+        for root_y, chord, sweep, span, col, clear, ven, vc in (
+                (-0.24, 0.16, 2, 0.75, fore_col, False, FORE_VENATION, FORE_VEIN),
+                (-0.15, 0.26, 10, 0.70, hind_col, True, HIND_VENATION, HIND_VEIN)):
+            w = pd.wing_grid((0.04, root_y, 0.04), span, chord, sweep, col, nu=24 if clear else 30, nv=7,
+                             th=0.005 if not clear else 0.004, clear=clear, venation=ven, vein_col=vc, vein_w=0.0013,
+                             seed=3 + clear + 2 * (sx > 0))
             mb.add(pd.mirror(w) if sx < 0 else w, smooth=False)
     obj = mb.to_object("Gigatitan", roughness=0.5)
     vs = obj.data.vertices

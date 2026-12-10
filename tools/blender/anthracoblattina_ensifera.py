@@ -41,6 +41,7 @@ SPEC = rc.Spec(
         Vein((0.03, 0.22), 212, 2, 203, 222, 0.0, 0.0, bow=-0.05, width=0.0026),   # A
     ],
     wing_col=(0.50, 0.26, 0.12), wing_base_col=(0.32, 0.15, 0.07), vein_col=(0.20, 0.09, 0.04),
+    wobble=0.014, net=0.040, seed=2,  # irregular veins and a fine net of uneven crossveins
     pron_y=-0.30, pron_rx=0.185, pron_ry=0.140, pron_front=2.2, pron_hind=3.6, pron_taper=0.22,
     pron_col=(0.26, 0.12, 0.06), pron_rim=(0.62, 0.42, 0.24), pron_rim_at=0.84,
     body_col=(0.24, 0.12, 0.06), body_band_col=(0.45, 0.28, 0.14), abd_len=0.62, body_rx=0.14,

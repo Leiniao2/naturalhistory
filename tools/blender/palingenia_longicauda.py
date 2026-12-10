@@ -25,8 +25,8 @@ from mathutils import Vector  # noqa: E402
 
 YELLOW = (0.72, 0.56, 0.28)
 BROWN = (0.36, 0.24, 0.12)
-WING = (0.64, 0.58, 0.46)
-VEIN = (0.30, 0.24, 0.15)
+WING = (0.58, 0.53, 0.44)        # smoky brownish, see-through (nh_model.WING_ALPHA)
+VEIN = (0.26, 0.20, 0.13)
 
 
 def body_col(co, n):
@@ -61,11 +61,15 @@ def build():
             k = h + Vector((s * 0.05, 0.02, -0.03))
             a = k + Vector((s * 0.01, 0.05, -0.03))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.03, 0.0))], [0.006, 0.005, 0.004, 0.003], YELLOW, tarsi=2, claw=False)
-    fv = [[(0, 0.05), (1, 0.08)]] + [[(0, 0.12 + 0.1 * k), (0.95 - 0.08 * k, 0.5 + 0.06 * k)] for k in range(6)]
-    ik.place_wing(mb, lambda: ik.wing(0.55, fore_chord, WING, nu=14, nv=6, veins=fv, vein_col=VEIN, vein_w=0.002),
+    # a mayfly's dense veins: many long veins fanning to the margin with intercalaries between
+    # them and many crossveins
+    fore_veins = dict(preset="net", n_long=9, forks=0.9, samples=44)
+    ik.place_wing(mb, lambda: ik.wing(0.55, fore_chord, WING, nu=14, nv=6, vein_col=VEIN, vein_w=0.0017, clear=True,
+                                      venation=fore_veins, seed=61),
                   hinge=(0.03, -0.14, 0.04), sweep=6, lift=30)
     ik.place_wing(mb, lambda: ik.wing(0.18, ik.ellipse_chord(0.10, offset=0.2, tip_round=0.5, root=0.6), WING,
-                                      nu=6, nv=4),
+                                      nu=6, nv=4, vein_col=VEIN, vein_w=0.0015, clear=True,
+                                      venation=dict(preset="net", n_long=5, cross=0.05, samples=28), seed=62),
                   hinge=(0.03, -0.03, 0.03), sweep=30, lift=24)
     return ik.flier_finish(mb, "TiszaMayfly", roughness=0.5)
 

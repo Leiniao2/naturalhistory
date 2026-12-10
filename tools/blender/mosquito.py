@@ -2,7 +2,10 @@
 Procedural low-poly mosquito (Culicidae, Aedes-style) in flight, for swarms over wetland tiles.
 
 Round head with big dark compound eyes, long straight proboscis, bushy antennae,
-humped thorax, slender banded abdomen, two narrow glassy wings in a shallow V,
+humped thorax, slender banded abdomen, two narrow glassy wings in a shallow V (see-through
+membranes, nh_model.WING_ALPHA, with a mosquito's fine dark scaly veins: the costa all round
+the margin, the forked second radial and medial veins and the cubitus and anal vein reaching
+the trailing edge, only two crossveins; laid out with apis_mellifera.vein_parts),
 tiny halteres and six long jointed legs (hind pair raised). Faces -Y, pivot at
 the body centre.
 
@@ -19,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
+import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 
 # Palette
 BODY_DARK = (0.10, 0.09, 0.10)
@@ -27,8 +31,29 @@ THORAX = (0.30, 0.25, 0.20)
 SCALE_WHITE = (0.85, 0.85, 0.82)  # Aedes-style pale bands
 EYE = (0.05, 0.05, 0.07)
 EYE_SHEEN = (0.18, 0.16, 0.22)
-WING_EDGE = (0.45, 0.50, 0.58)
-WING = (0.78, 0.84, 0.92)
+WING_EDGE = (0.50, 0.52, 0.55)
+WING = (0.72, 0.74, 0.76)        # glassy grey: see-through (nh_model.WING_ALPHA)
+VEIN = (0.12, 0.11, 0.11)        # dark-scaled veins
+VEIN_PALE = (0.28, 0.27, 0.27)
+
+# Culicid wing veins in (u, v): u root 0 .. tip 1, v leading edge 0 .. trailing edge 1.
+WING_VEINS = [
+    ([(0.0, 0.0), (0.50, 0.0), (0.90, 0.0)], 1.2),                                # costa ...
+    ([(0.90, 0.0), (0.975, 0.2), (0.985, 0.6), (0.95, 1.0), (0.80, 1.0)], 0.45),   # ... round the tip
+    ([(0.01, 0.06), (0.25, 0.07), (0.50, 0.0)], 0.6),                             # Sc
+    ([(0.02, 0.10), (0.40, 0.12), (0.75, 0.06), (0.88, 0.0)], 0.9),               # R1
+    ([(0.30, 0.14), (0.52, 0.22), (0.66, 0.25)], 0.7),                            # Rs, R2+3
+    ([(0.66, 0.25), (0.84, 0.16), (0.94, 0.05)], 0.6),                            # R2
+    ([(0.66, 0.25), (0.86, 0.30), (0.97, 0.32)], 0.6),                            # R3
+    ([(0.52, 0.22), (0.78, 0.42), (0.975, 0.62)], 0.6),                           # R4+5
+    ([(0.02, 0.16), (0.30, 0.38), (0.58, 0.52), (0.68, 0.56)], 0.7),              # M
+    ([(0.68, 0.56), (0.84, 0.70), (0.93, 0.92)], 0.55),                           # M1+2
+    ([(0.68, 0.56), (0.78, 0.80), (0.84, 1.0)], 0.55),                            # M3+4
+    ([(0.565, 0.235), (0.58, 0.515)], 0.4),                                       # r-m
+    ([(0.02, 0.22), (0.30, 0.55), (0.52, 0.80), (0.62, 1.0)], 0.6),               # CuA
+    ([(0.48, 0.48), (0.50, 0.74)], 0.4),                                          # m-cu
+    ([(0.03, 0.30), (0.26, 0.72), (0.40, 1.0)], 0.5),                             # anal vein
+]
 LEG = (0.14, 0.12, 0.12)
 LEG_BAND = (0.80, 0.80, 0.78)
 HALTERE = (0.70, 0.62, 0.45)
@@ -160,16 +185,27 @@ def build_wings(mb):
         # sweep back ~48°, lift into a shallow V (~18°)
         sweep = Matrix.Rotation(math.radians(48 * sx), 4, "Z")
         dihedral = Matrix.Rotation(math.radians(18 * sx), 4, "Y")
-        nh.transform(bm, sweep @ dihedral)
         root = Vector((sx * 0.06, root_y, THORAX_C.z + 0.09))
-        nh.transform(bm, Matrix.Translation(root))
+        place = Matrix.Translation(root) @ sweep @ dihedral
+        nh.transform(bm, place)
 
         def col(co, n, root=root):
             d = (co - root).length / 0.72
-            # darker veins near the leading edge / root, glassy pale toward the edge
-            return nh.lerp(WING_EDGE, WING, nh.smoothstep(0.0, 0.5, d))
+            # a little darker at the root, glassy toward the edge
+            return nh.lerp(WING_EDGE, WING, nh.smoothstep(0.0, 0.3, d))
 
-        mb.add(bm, col, smooth=False)
+        mb.add(bm, col, smooth=False, alpha=nh.WING_ALPHA)
+
+        def pos(u, v, sx=sx, place=place):
+            length, width = 0.70, 0.10
+            t = u * 0.985
+            f = -width * 0.35 * math.sin(math.pi * min(1.0, t * 1.05)) * (1.0 - 0.3 * t)
+            b = width * 0.65 * math.sin(math.pi * min(1.0, t)) ** 0.8 * (0.6 + 0.4 * t)
+            return place @ Vector((sx * t * length, f + (b - f) * v, 0.0))
+        normal = (sweep @ dihedral).to_3x3() @ Vector((0, 0, 1))
+        for vbm, vcol in bee.vein_parts(pos, WING_VEINS, 51 + sx, 0.0019, VEIN, VEIN_PALE, thickness=0.008,
+                                        normal=normal, amp=(0.015, 0.025)):
+            mb.add(vbm, vcol, smooth=False)
 
     # halteres: tiny knobbed stalks behind the wings
     for sx in (-1, 1):

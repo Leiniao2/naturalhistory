@@ -4,8 +4,9 @@ Procedural synchronous firefly (Photinus carolinus) in flight, lantern lit, for 
 Slim, soft-bodied brownish-black beetle. The broad, flat pronotum shield hides
 the head from above: pale yellow around the rim, a rosy-red flush on each side
 and a black spot down the middle. In flight the leathery elytra (dark brown with
-thin pale yellow edges) are raised up and out like a V, and the smoky,
-lightly veined hind wings spread flat beneath them. The abdomen hangs below,
+thin pale yellow edges) are raised up and out like a V, and the smoky hind wings
+spread flat beneath them: see-through membranes (nh_model.WING_ALPHA) with a beetle's
+few fine veins (apis_mellifera.vein_parts). The abdomen hangs below,
 dark grey-brown with pinkish side margins, and ends in the creamy-yellow lantern
 segments. The lantern is coloured above 1.0 (like the game's lava) so it stays
 bright under the map's shading: Unity sees (1.45, 1.32, 0.50) there.
@@ -26,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
+import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 from mathutils import Matrix, Vector  # noqa: E402
 
 BLACK = (0.05, 0.045, 0.04)
@@ -40,8 +42,24 @@ LANTERN_BASE = (1.0, 0.96, 0.55)  # painted colour, replaced by LANTERN after ex
 LANTERN = (1.45, 1.32, 0.50)      # > 1: stays bright under shading (target value in the FBX)
 EYE = (0.10, 0.10, 0.11)
 LEG = (0.12, 0.09, 0.07)
-MEMBRANE = (0.50, 0.47, 0.45)
-VEIN = (0.28, 0.24, 0.20)
+MEMBRANE = (0.56, 0.53, 0.50)     # smoky grey, see-through (nh_model.WING_ALPHA)
+VEIN = (0.20, 0.17, 0.14)
+VEIN_PALE = (0.34, 0.31, 0.28)
+
+# Hind wing veins in (u, v) (u root 0 .. tip 1, v leading 0 .. trailing edge 1): strong costal
+# and radial veins along the front to the radial cell at mid-span, faint broken ones beyond the
+# fold, the media, cubitus and anal veins fanning back to the trailing edge.
+HIND_VEINS = [
+    ([(0.0, 0.0), (0.40, 0.0), (0.52, 0.02)], 1.2),                               # C + Sc
+    ([(0.01, 0.08), (0.28, 0.10), (0.48, 0.07)], 1.1),                            # R
+    ([(0.48, 0.07), (0.55, 0.12), (0.51, 0.19), (0.43, 0.17)], 0.7),              # the radial cell
+    ([(0.55, 0.09), (0.70, 0.09), (0.84, 0.14)], 0.3),                            # RA beyond the fold
+    ([(0.51, 0.19), (0.70, 0.33), (0.88, 0.50)], 0.3),                            # RP
+    ([(0.02, 0.20), (0.30, 0.42), (0.50, 0.64), (0.62, 0.88)], 0.6),              # MP
+    ([(0.38, 0.11), (0.36, 0.25), (0.34, 0.385)], 0.5),                           # r-m
+    ([(0.02, 0.30), (0.20, 0.60), (0.32, 0.92)], 0.55),                           # CuA
+    ([(0.02, 0.40), (0.10, 0.68), (0.15, 0.95)], 0.45),                           # AA
+]
 
 PRONOTUM = Vector((0.0, -0.27, 0.03))
 HEAD = Vector((0.0, -0.32, -0.005))
@@ -151,18 +169,6 @@ def elytron(side):
     return out
 
 
-def ribbon(points, w, thickness):
-    """Flat vein strip along a 2D polyline."""
-    pts = [Vector((p[0], p[1])) for p in points]
-    left, right = [], []
-    for i, p in enumerate(pts):
-        d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        nrm = Vector((-d.y, d.x))
-        left.append(p + nrm * w)
-        right.append(p - nrm * w)
-    return nh.flat_panel([(p.x, p.y, 0.0) for p in left + right[::-1]], thickness)
-
-
 def hind_wing(mb, side):
     length, width = 0.50, 0.15
     lead, trail = [], []
@@ -176,20 +182,30 @@ def hind_wing(mb, side):
         lead.append((x, -w * 0.3))
         trail.append((x, w * 0.7))
     outline = lead + trail[-2::-1]
-    parts = [(nh.flat_panel([(x, y, 0) for x, y in outline], 0.004), MEMBRANE)]
-    for vein in ([(0.02, -0.02), (0.25, -0.035), (0.45, -0.03)], [(0.03, 0.03), (0.22, 0.05), (0.40, 0.06)],
-                 [(0.04, 0.07), (0.2, 0.1), (0.32, 0.12)]):
-        parts.append((ribbon(vein, 0.004, 0.006), VEIN))
+    parts = [(nh.flat_panel([(x, y, 0) for x, y in outline], 0.004), MEMBRANE, nh.WING_ALPHA)]
+
+    def at(edge, x):
+        for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+            if x <= x1:
+                t = 0.0 if x1 - x0 < 1e-9 else max(0.0, min(1.0, (x - x0) / (x1 - x0)))
+                return y0 + (y1 - y0) * t
+        return edge[-1][1]
+
+    def pos(u, v):
+        x = lead[0][0] + u * (lead[-1][0] - lead[0][0]) * 0.98
+        f, b = at(lead, x), at(trail, x)
+        return Vector((x, f + (b - f) * v, 0.0))
+    parts += [(bm, c, 1.0) for bm, c in bee.vein_parts(pos, HIND_VEINS, 71 + side, 0.0022, VEIN, VEIN_PALE)]
     m = (Matrix.Translation((0.05, -0.13, 0.05))
          @ Matrix.Rotation(math.radians(-12), 4, "Y")
          @ Matrix.Rotation(math.radians(22), 4, "Z"))
     if side < 0:
         m = Matrix.Scale(-1, 4, Vector((1, 0, 0))) @ m
-    for bm, col in parts:
+    for bm, col, alpha in parts:
         nh.transform(bm, m)
         if side < 0:
             bmesh.ops.reverse_faces(bm, faces=bm.faces)
-        mb.add(bm, col, smooth=False)
+        mb.add(bm, col, smooth=False, alpha=alpha)
 
 
 # ---------------------------------------------------------------- glow

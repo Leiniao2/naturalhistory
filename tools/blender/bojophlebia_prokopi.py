@@ -3,8 +3,9 @@ Procedural Bojophlebia prokopi (Late Carboniferous of the Czech Republic, a gian
 palaeopteran insect with a wingspan of about 45 cm) for map colonies (Soar style).
 
 In level flight with both pairs of wings held straight out (it could not fold them back):
-broad forewings and nearly as large, rounded hindwings, smoky brown with many dark
-longitudinal veins, fine crossveins and a few dark spots; a slender dark body with a small
+broad forewings and nearly as large, rounded hindwings: a see-through smoky brown membrane
+(nh_model.WING_ALPHA) with a dense, irregular net of dark veins (many forking longitudinal
+veins, uneven crossveins and small cells, nh_venation) and a few dark clouds; a slender dark body with a small
 head, big eyes and short antennae (no beak, unlike the palaeodictyopterans), a stout thorax
 with the legs tucked under, a long ringed abdomen and three long, thin tail filaments in
 the mayfly manner. Wing helpers from nh_car_palaeodicty. Faces -Y, pivot at the body centre.
@@ -28,13 +29,14 @@ NAME = "Bojophlebia"
 BODY = (0.16, 0.12, 0.09)
 BODY_MARK = (0.42, 0.30, 0.18)
 EYE = (0.05, 0.05, 0.06)
-WING = (0.62, 0.52, 0.40)
+WING = (0.56, 0.50, 0.42)        # smoky, see-through
 WING_ROOT = (0.36, 0.26, 0.17)
-VEIN = (0.20, 0.14, 0.09)
+VEIN = (0.14, 0.10, 0.07)
 SPOT = (0.24, 0.17, 0.11)
+VENATION = dict(preset="net", n_long=12, forks=0.7, cross=0.024, open_cells=2.6, depth=2)
 
 R = 0.04
-NU, NV = 30, 15
+NU, NV = 26, 8
 L = 0.62
 Y_HEAD = -0.30
 
@@ -42,14 +44,7 @@ Y_HEAD = -0.30
 def wing_col(hind):
     def c(u, v):
         col = nh.lerp(WING_ROOT, WING, nh.smoothstep(0.0, 0.25, u))
-        # longitudinal veins
-        j, i = round(v * NV), round(u * NU)
-        if j % 3 == 0 or v < 0.08:
-            col = nh.lerp(col, VEIN, 0.75)
-        # cross-veins
-        elif i % 5 == 0:
-            col = nh.lerp(col, VEIN, 0.4)
-        # dark spots / clouds
+        # dark spots / clouds (the veins are real ribbons: VENATION)
         for (su, sv) in ((0.55, 0.35), (0.8, 0.6), (0.35, 0.7)):
             m = math.exp(-(((u - su) / 0.08) ** 2 + ((v - sv) / 0.18) ** 2))
             col = nh.lerp(col, SPOT, 0.7 * m)
@@ -94,7 +89,8 @@ def build():
         for root_y, chord, sweep, sp, hind in ((Y_HEAD + L * 0.10, 0.22, -4, span, False),
                                                (Y_HEAD + L * 0.27, 0.24, 8, span * 0.86, True)):
             w = pd.wing_grid((x0, root_y, R * 0.4), sp - x0, chord, sweep, wing_col(hind), nu=NU, nv=NV,
-                             th=0.006, lead_curve=0.10 if not hind else 0.0)
+                             th=0.004, lead_curve=0.10 if not hind else 0.0, clear=True, venation=VENATION,
+                             seed=1 + hind + 2 * (sx > 0), vein_col=VEIN, vein_w=0.0015)
             mb.add(pd.mirror(w) if sx < 0 else w, smooth=False)
 
     obj = mb.to_object(NAME, roughness=0.5)

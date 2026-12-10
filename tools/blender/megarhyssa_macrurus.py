@@ -24,8 +24,8 @@ RUST = (0.55, 0.22, 0.07)
 DARK = (0.12, 0.06, 0.03)
 YELLOW = (0.95, 0.78, 0.22)
 LEG = (0.80, 0.55, 0.18)
-WING = (0.82, 0.66, 0.36)
-VEIN = (0.35, 0.18, 0.06)
+WING = (0.74, 0.60, 0.36)        # amber-tinted, see-through (nh_model.WING_ALPHA)
+VEIN = (0.30, 0.17, 0.07)
 A0, A1 = -0.02, 0.34
 
 
@@ -68,17 +68,20 @@ def build():
             k = h + Vector((s * 0.06, d, -0.03))
             a = k + Vector((s * 0.01, 0.09, -0.04))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.05, -0.01))], [0.008, 0.007, 0.005, 0.003], LEG, tarsi=4, claw=False)
-    fv = [[(0, 0.08), (0.75, 0.1)], [(0.1, 0.4), (0.9, 0.45)], [(0.3, 0.1), (0.55, 0.75)], [(0.6, 0.12), (0.75, 0.6)]]
+    def stigma(u, v):
+        return 0.64 < u < 0.72 and v < 0.15           # on the membrane grid's faces and corners
 
     def wcol(u, v):
-        if 0.62 < u < 0.72 and v < 0.15:
-            return DARK                               # wing spot (pterostigma)
+        if stigma(u, v):
+            return DARK                               # wing spot (pterostigma), opaque
         return WING
     ik.place_wing(mb, lambda: ik.wing(0.48, ik.ellipse_chord(0.11, offset=0.25, tip_round=0.3, root=0.3), wcol,
-                                      nu=14, nv=5, veins=fv, vein_col=VEIN, vein_w=0.0025),
+                                      nu=20, nv=7, vein_col=VEIN, vein_w=0.0019, clear=True, solid=stigma,
+                                      venation=dict(preset="sparse", n_long=6, cross=0.14, samples=40), seed=51),
                   hinge=(0.035, -0.17, 0.04), sweep=16, lift=14)
     ik.place_wing(mb, lambda: ik.wing(0.34, ik.ellipse_chord(0.08, offset=0.25, tip_round=0.3, root=0.35), WING,
-                                      nu=10, nv=4, veins=fv[:2], vein_col=VEIN, vein_w=0.0025),
+                                      nu=10, nv=4, vein_col=VEIN, vein_w=0.0018, clear=True,
+                                      venation=dict(preset="sparse", n_long=4, cross=0.2, samples=32), seed=52),
                   hinge=(0.035, -0.11, 0.035), sweep=30, lift=10)
     return ik.flier_finish(mb, "GiantIchneumon", roughness=0.45)
 

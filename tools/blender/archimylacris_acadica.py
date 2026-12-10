@@ -7,7 +7,8 @@ translucent rim; behind it the two long leathery forewings (tegmina) lie folded
 flat over the abdomen, the left overlapping the right, each a brown slab with
 thicker dark vein ribbons on top (subcosta and radius running along the broad
 costal field, branching media and cubitus fanning out to the tip, and the
-curved anal veins of the clavus), so the venation stays crisp. Long thin
+curved anal veins of the clavus), so the venation stays crisp; the veins wander a little and
+a fine net of uneven crossveins joins them (nh_roachoid.irregular_veins), not a ruled pattern. Long thin
 antennae sweep forward from under the pronotum, the six legs splay out with
 flattened femora and spiny tibiae, and a pair of beaded cerci sticks out
 behind the wing tips. Faces -Y, pivot on the ground (feet at z = 0).
@@ -24,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
+import nh_roachoid as rc  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
@@ -165,10 +167,12 @@ def build_wing():
         x, y = wing_point(math.radians(deg))
         return Vector((WING_CX + (x - WING_CX) * 0.96, WING_CY + (y - WING_CY) * 0.97))
 
+    lines = []
+
     def vein(a, b, w0, w1, bow=0.0):
         a, b = Vector(a), Vector(b)
         ctrl = a.lerp(b, 0.5) + Vector((bow, 0.0))
-        parts.append((ribbon(bezier(a, ctrl, b), w0, w1, T_VEIN), VEIN))
+        lines.append((bezier(a, ctrl, b), w0, w1))
 
     y0 = WING_Y0 + 0.05
     # subcosta: short, curving out into the broad costal field
@@ -196,7 +200,9 @@ def build_wing():
     vein((WING_W * 0.22, y0), cl, 0.0042, 0.0028, bow=0.02)
     for k, deg in enumerate((205, 214, 223)):
         vein((WING_W * (0.16 - k * 0.025), y0 + 0.01), end(deg), 0.0026, 0.0016, bow=0.008)
-    return parts
+    # drawn wandering a little, with a fine net of uneven crossveins between them
+    return parts + rc.irregular_veins(lines, [Vector(p[:2]) for p in outline], VEIN, WING_W, WING_LEN, 0.014,
+                                      0.040, seed=5)
 
 
 def place_wing(mb, parts, mirror, lift):

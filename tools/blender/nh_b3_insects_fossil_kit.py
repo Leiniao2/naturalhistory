@@ -70,19 +70,36 @@ def antenna(mb, root, direction, length, r, col, curl=0.25, n=8, beads=False, si
             mb.add(nh.ellipsoid(tuple(p), (r * 1.4,) * 3, 1), col)
 
 
-def wing(root, span, chord_fn, colour, lead_fn=None, nu=18, nv=6, th=0.005, lift=0.02, sx=1):
+def wing(root, span, chord_fn, colour, lead_fn=None, nu=18, nv=6, th=0.005, lift=0.02, sx=1, clear=False,
+         venation=None, seed=1, vein_col=None, vein_w=None, opaque=None, max_cross=None):
     """Flat wing along +X (sx=-1 mirrors it to the left). chord_fn(u) is the width at u, lead_fn(u)
-    the leading edge's y offset from root (default 0). Returns a bmesh with its own Col layer."""
+    the leading edge's y offset from root (default 0). Returns a bmesh with its own Col layer.
+
+    clear: a see-through membrane (nh_model.WING_ALPHA), for membranous wings (not tegmina).
+    venation: a nh_venation preset name or dict of its keywords: an irregular vein network (forking
+    veins, uneven crossveins, small cells in wide fields; seed varies it) drawn as fine ribbons
+    standing proud of both faces, in vein_col (default: a darkened membrane colour), half width
+    vein_w (default 0.0024 x span). opaque(u, v) > 0 marks pigmented patches (bands, spots, a
+    stigma) that stay solid on a clear membrane, with smooth edges (see membrane())."""
+    def pos(u, v):
+        c = max(chord_fn(u), 1e-4)
+        lead = root[1] + (lead_fn(u) if lead_fn else 0.0)
+        return Vector((root[0] + span * u, lead + c * v, root[2] + lift * span * u * u))
+
+    if clear or venation is not None or opaque is not None:
+        bm = membrane(pos, nu, nv, colour, th, clear=clear, opaque=opaque)
+        if venation is not None:
+            bm = add_veins(bm, pos, venation, seed, vein_col or _vein_default(colour), vein_w or 0.0024 * span, th,
+                           max_cross=max_cross, pale=None if clear else _darkish(vein_col or _vein_default(colour)))
+        if sx < 0:
+            mirror_x(bm)
+        return bm
     bm = bmesh.new()
     col = bm.loops.layers.color.new("Col")
     grid = []
     for i in range(nu + 1):
         u = i / nu
-        c = max(chord_fn(u), 1e-4)
-        lead = root[1] + (lead_fn(u) if lead_fn else 0.0)
-        x = root[0] + span * u
-        z = root[2] + lift * span * u * u
-        grid.append([bm.verts.new((sx * x, lead + c * j / nv, z)) for j in range(nv + 1)])
+        grid.append([bm.verts.new(pos(u, j / nv) * Vector((sx, 1, 1))) for j in range(nv + 1)])
     for i in range(nu):
         for j in range(nv):
             q = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
@@ -94,6 +111,225 @@ def wing(root, span, chord_fn, colour, lead_fn=None, nu=18, nv=6, th=0.005, lift
     bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=th)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return bm
+
+
+# ---------------------------------------------------------------- membranes and veins
+# Shared by wing() and nh_car_palaeodicty.wing_grid: a membrane sheet over a wing's (u, v) frame
+# (pos(u, v) -> point, u root -> tip, v leading -> trailing edge), see-through where clear, with
+# pigmented patches cut out along smooth contours, and an nh_venation vein network over it.
+
+def _vein_default(colour):
+    c = colour(0.5, 0.5)
+    return tuple(x * 0.35 for x in c)
+
+
+def _darkish(vein_col):
+    """The fine veins' colour on an opaque (leathery) wing: a little lighter than the main ones,
+    not the grey used over a clear membrane."""
+    return tuple(min(1.0, c * 1.3) for c in vein_col)
+
+
+def mirror_x(bm):
+    for v in bm.verts:
+        v.co.x = -v.co.x
+    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    return bm
+
+
+SUB = 2  # membrane(): how finely the cells a solid patch's outline crosses are split
+
+
+def membrane(pos, nu, nv, colour, th, clear=True, opaque=None):
+    """A two-sided membrane sheet (top and bottom faces th apart, rimmed) on an nu x nv grid of the
+    wing's (u, v) frame, coloured colour(u, v). clear: its vertex alpha is nh_model.WING_ALPHA
+    (the map shader draws it see-through). opaque(u, v) -> float: where > 0 the membrane stays
+    solid (alpha 1): each grid cell the contour crosses is subdivided SUB x SUB and split along
+    it (marching squares), so a band or spot gets a smooth outline without a finer grid
+    everywhere. Returns a bmesh with a Col layer."""
+    bm = bmesh.new()
+    col = bm.loops.layers.color.new("Col")
+    up = Vector((0, 0, th / 2))
+    A = nh.WING_ALPHA if clear else 1.0
+    cache = {}
+    bottom = {}
+
+    def vert(u, v):
+        key = (round(u, 5), round(v, 5))
+        if key not in cache:
+            p = pos(u, v)
+            t, b = bm.verts.new(p + up), bm.verts.new(p - up)
+            cache[key] = (t, b)
+            bottom[t] = b
+            uvs[t] = uvs[b] = (u, v)
+        return cache[key]
+
+    uvs = {}
+    faces = []  # (list of cache entries, alpha)
+    if opaque is None:
+        for i in range(nu):
+            for j in range(nv):
+                faces.append(([vert(a / nu, b / nv) for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))], A))
+    else:
+        val = {}
+
+        def at(u, v):
+            key = (round(u, 5), round(v, 5))
+            if key not in val:
+                val[key] = opaque(u, v)
+            return val[key]
+
+        def cell(u0, v0, du, dv, refine):
+            cs = [(u0, v0), (u0 + du, v0), (u0 + du, v0 + dv), (u0, v0 + dv)]
+            vv = [at(*c) for c in cs]
+            ins = [x > 0 for x in vv]
+            if all(ins) or not any(ins):
+                faces.append(([vert(*c) for c in cs], 1.0 if ins[0] else A))
+                return
+            if refine:  # the contour crosses this cell: split it finer first, for a smoother outline
+                for a in range(SUB):
+                    for b in range(SUB):
+                        cell(u0 + du * a / SUB, v0 + dv * b / SUB, du / SUB, dv / SUB, False)
+                return
+            for want, alpha in ((True, 1.0), (False, A)):
+                poly = []
+                for k in range(4):
+                    (ua, va), (ub, vb) = cs[k], cs[(k + 1) % 4]
+                    if ins[k] == want:
+                        poly.append(vert(ua, va))
+                    if ins[k] != ins[(k + 1) % 4]:
+                        t = min(0.97, max(0.03, vv[k] / (vv[k] - vv[(k + 1) % 4])))
+                        poly.append(vert(ua + (ub - ua) * t, va + (vb - va) * t))
+                if len(poly) >= 3:
+                    faces.append((poly, alpha))
+
+        for i in range(nu):
+            for j in range(nv):
+                cell(i / nu, j / nv, 1 / nu, 1 / nv, True)
+    for poly, alpha in faces:
+        for side in (0, 1):
+            vs = [e[side] for e in poly]
+            if side:
+                vs = vs[::-1]
+            try:
+                f = bm.faces.new(vs)
+            except ValueError:
+                continue
+            for l in f.loops:
+                c = colour(*uvs[l.vert])
+                l[col] = (c[0], c[1], c[2], alpha)
+    # rims round the outline
+    tops = set(bottom)
+    for e in [e for e in bm.edges if e.is_boundary and all(v in tops for v in e.verts)]:
+        f0 = e.link_faces[0]
+        a, b = e.verts
+        # keep the rim's winding opposite to the top face's use of the edge
+        la = next(l for l in f0.loops if l.vert is a)
+        if la.link_loop_next.vert is not b:
+            a, b = b, a
+        try:
+            f = bm.faces.new([b, a, bottom[a], bottom[b]])
+        except ValueError:
+            continue
+        alpha = f0.loops[0][col][3]
+        for l in f.loops:
+            c = f0.loops[0][col]
+            l[col] = (c[0], c[1], c[2], alpha)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def outline_frame(outline):
+    """A wing (u, v) frame over a folded wing lying along the body, given its outline (a closed
+    list of (x, y, z), x >= 0): u from the outline's front (least y) to its back, v from the outer
+    edge (the costa of a folded wing, v 0) in to the inner edge (v 1); z from a plane fitted
+    through the outline. Returns pos(u, v) -> Vector, for add_veins / veins_over."""
+    pts = [Vector(p) for p in outline]
+    y0, y1 = min(p.y for p in pts), max(p.y for p in pts)
+    # least-squares plane z = a + b x + c y
+    n = len(pts)
+    sx, sy, sz = sum(p.x for p in pts), sum(p.y for p in pts), sum(p.z for p in pts)
+    sxx, syy, sxy = sum(p.x * p.x for p in pts), sum(p.y * p.y for p in pts), sum(p.x * p.y for p in pts)
+    sxz, syz = sum(p.x * p.z for p in pts), sum(p.y * p.z for p in pts)
+    from mathutils import Matrix
+    m = Matrix(((n, sx, sy), (sx, sxx, sxy), (sy, sxy, syy)))
+    try:
+        a, b, c = m.inverted() @ Vector((sz, sxz, syz))
+    except ValueError:
+        a, b, c = sz / n, 0.0, 0.0
+
+    def span_at(y):
+        xs = []
+        for i in range(n):
+            p, q = pts[i], pts[(i + 1) % n]
+            if (p.y - y) * (q.y - y) <= 0 and p.y != q.y:
+                xs.append(p.x + (q.x - p.x) * (y - p.y) / (q.y - p.y))
+        return (min(xs), max(xs)) if len(xs) >= 2 else (0.0, 0.0)
+
+    def pos(u, v):
+        y = y0 + (y1 - y0) * min(0.995, max(0.005, u))
+        xi, xo = span_at(y)
+        x = xo + (xi - xo) * v
+        return Vector((x, y, a + b * x + c * y))
+    return pos
+
+
+def veins_over(mb, pos, venation, seed, vein_col, vein_w, th, mirror=False, max_cross=None):
+    """Adds an nh_venation vein network in pos's (u, v) frame to mb as raised ribbons th thick
+    (thicker than the wing panel under them, so they stand proud of both faces); mirror: x -> -x
+    (the left wing)."""
+    bm = bmesh.new()
+    bm.loops.layers.color.new("Col")
+    bm = add_veins(bm, pos, venation, seed, vein_col, vein_w, th / 1.7, max_cross=max_cross, pale=_darkish(vein_col))
+    if mirror:
+        mirror_x(bm)
+    mb.add(bm, None, smooth=False)
+
+
+def vein_ribbon(pts, w0, w1, th):
+    """A tapered flat strip along a 3D polyline lying in a wing (top and bottom sheets th apart, no
+    side walls: cheap)."""
+    bm = bmesh.new()
+    pts = [Vector(p) for p in pts]
+    rows = []
+    for i, p in enumerate(pts):
+        d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+        d = Vector((d.x, d.y, 0.0))
+        d = d.normalized() if d.length > 1e-9 else Vector((1, 0, 0))
+        n = Vector((-d.y, d.x, 0.0))
+        w = w0 + (w1 - w0) * i / max(len(pts) - 1, 1)
+        rows.append([bm.verts.new(p + n * w * s + Vector((0, 0, z))) for s in (1, -1) for z in (th / 2, -th / 2)])
+    for (lt, lb, rt, rb), (lt2, lb2, rt2, rb2) in zip(rows, rows[1:]):
+        bm.faces.new([lt, rt, rt2, lt2])
+        bm.faces.new([lb, lb2, rb2, rb])
+    return bm
+
+
+def add_veins(bm, pos, venation, seed, vein_col, vein_w, th, max_cross=None, pale=None):
+    """bm (a membrane, Col layer kept) plus an nh_venation network laid out in pos's (u, v) frame:
+    main veins vein_col, the finer branches, intercalaries and crossveins thinner and greyer
+    (toward `pale`, default a grey of vein_col). venation: a preset name, or a dict of keywords,
+    which may name a "preset" for the defaults. Long veins are thinned to every sixth sample
+    (shorter ones every third), crossveins drawn straight.
+    Returns a new bmesh (bm is consumed)."""
+    import nh_venation
+    kw = {"preset": venation} if isinstance(venation, str) else dict(venation)
+    if "preset" in kw:  # nh_venation lets a preset override the keywords: apply them on top here
+        kw = dict(nh_venation.PRESETS[kw.pop("preset")], **kw)
+    if max_cross is not None:
+        kw["max_cross"] = max_cross
+    pale = pale or nh.lerp(vein_col, (0.42, 0.42, 0.40), 0.45)
+    out = nh.MeshBuilder()
+    out.add(bm, None, smooth=False)
+    for pts, w in nh_venation.veins(pos, seed=seed, **kw):
+        if len(pts) > 6:
+            k = 6 if len(pts) > 30 else 3
+            pts = pts[::k] + ([pts[-1]] if (len(pts) - 1) % k else [])
+        elif len(pts) == 3 and w < 0.4:  # a crossvein: straight is enough (2 rows, not 3)
+            pts = [pts[0], pts[2]]
+        width = vein_w * (0.3 + 0.7 * min(w, 1.25))
+        c = nh.lerp(pale, vein_col, min(1.0, max(0.0, (w - 0.3) / 0.5)))
+        out.add(vein_ribbon([pos(u, v) for u, v in pts], width, width * 0.75, th * 1.7), c, smooth=False)
+    return out.bm
 
 
 def round_chord(c0, cmax, peak=0.45, tip=0.25):
@@ -220,7 +456,9 @@ class Walker:
 def hymenopteran(name, p):
     """A flying sawfly, wasp or bee: head with eyes and antennae, mesosoma, an optional narrow waist
     (petiole) and a banded gaster, legs hanging below, two pairs of wings spread (forewing much
-    larger, with a dark stigma). p: dict of the keys used below."""
+    larger, with a dark stigma). p: dict of the keys used below; for see-through wings with real
+    veins: clear=True, fore_ven / hind_ven (nh_venation presets or keyword dicts, e.g. "sparse"),
+    vein (colour), vein_w (half width), and the forewing's stigma stays solid."""
     mb = nh.MeshBuilder()
     head_r, th_r, g_r = p["head_r"], p["thorax_r"], p["gaster_r"]
     hy, ty = -0.30, -0.17
@@ -257,10 +495,17 @@ def hymenopteran(name, p):
             gy1 = gy0 + p["gaster_len"]
             tube_col(mb, [(0, gy1 - 0.02, -0.01), (0, gy1 + p["ovipositor"], -0.03)], [0.006, 0.0], p["antenna"], sides=4)
         fw, hw = p["fore"], p["hind"]
+        kw = {}
+        if p.get("clear"):
+            kw = dict(clear=True, vein_col=p.get("vein", (0.18, 0.13, 0.08)), th=0.0035)
+        fkw = dict(kw, venation=p.get("fore_ven"), seed=1 + 2 * (s > 0), vein_w=p.get("vein_w", 0.0024) * fw[0] / 0.6)
+        hkw = dict(kw, venation=p.get("hind_ven"), seed=2 + 2 * (s > 0), vein_w=p.get("vein_w", 0.0024) * 0.8 * hw[0] / 0.6)
+        if p.get("clear"):
+            fkw["opaque"] = lambda u, v: gauss(u, v, 0.62, 0.05, 0.07, 0.12) - 0.4  # the pigmented stigma
         mb.add(wing((th_r * 0.6, ty - th_r * 0.55, th_r * 0.6), fw[0], round_chord(fw[1] * 0.3, fw[1], 0.5, 0.35),
-                    p["fore_col"], lead_fn=lambda u: fw[2] * u, nu=16, nv=5, sx=s), smooth=False)
+                    p["fore_col"], lead_fn=lambda u: fw[2] * u, nu=16, nv=5, sx=s, **fkw), smooth=False)
         mb.add(wing((th_r * 0.6, ty + th_r * 0.35, th_r * 0.5), hw[0], round_chord(hw[1] * 0.3, hw[1], 0.5, 0.35),
-                    p["hind_col"], lead_fn=lambda u: hw[2] * u, nu=14, nv=4, sx=s), smooth=False)
+                    p["hind_col"], lead_fn=lambda u: hw[2] * u, nu=14, nv=4, sx=s, **hkw), smooth=False)
     return finish_flier(mb, name, half_body=th_r * 1.2)
 
 

@@ -5,8 +5,12 @@ Parametric palaeodictyopteran (beaked Palaeozoic insects) for the "car" batch
 In level flight: a head with a downturned piercing-sucking beak, a thorax carrying a pair of
 small flat prothoracic winglets in front of the two pairs of long wings held straight out
 (they could not fold them back), a long ringed abdomen and two long cerci. Wings are
-gridded, solidified sheets so a colour pattern (bands / spots / veins) can be painted per
-vertex. Faces -Y, pivot at the body centre (flier).
+gridded sheets so a colour pattern (bands / spots) can be painted per vertex; with
+Spec.venation they get the dense, irregular archaic venation (nh_venation: many forking long
+veins, uneven crossveins and a net of small cells, as in the archedictyon) as fine ribbons,
+and with Spec.clear a see-through smoky membrane (nh_model.WING_ALPHA), the pattern marks
+staying solid where Spec.solid_marks (pigmented bands and spots, with smooth edges).
+Faces -Y, pivot at the body centre (flier).
 """
 
 import math
@@ -16,6 +20,7 @@ import bmesh
 from mathutils import Vector, noise
 
 import nh_model as nh
+import nh_b3_insects_fossil_kit as fk
 
 
 @dataclass
@@ -37,28 +42,41 @@ class Spec:
     bands: tuple = (0.35, 0.62, 0.85)
     vein: tuple = (0.30, 0.24, 0.16)
     eye: tuple = (0.12, 0.10, 0.08)
+    # wing membrane and venation (defaults: the old opaque painted wings)
+    clear: bool = False          # see-through membrane (nh_model.WING_ALPHA)
+    venation: object = None      # nh_venation preset name or keyword dict: real vein ribbons
+    vein_w: float = 0.0015       # vein half width, x span
+    solid_marks: bool = False    # pattern marks stay solid (pigment) on a clear membrane
+    mark_edge: float = 0.5       # mark strength where a solid mark's edge runs
+    max_cross: int = None        # crossvein cap per wing (nh_venation default 380)
+    grid: tuple = (28, 8)        # membrane grid (nu, nv) with venation: the pattern's resolution
+    seed: int = 1
 
 
-def wing_grid(root, span, chord, sweep_deg, colour, nu=16, nv=6, th=0.006, lead_curve=0.15):
+def wing_grid(root, span, chord, sweep_deg, colour, nu=16, nv=6, th=0.006, lead_curve=0.15, clear=False,
+              venation=None, seed=1, vein_col=None, vein_w=None, opaque=None, max_cross=None):
     """Wing along +X from root (x, y, z); leading edge at -Y. Returns bmesh with 'Col' colours
-    given by colour(u, v)."""
-    bm = bmesh.new()
-    col = bm.loops.layers.color.new("Col")
+    given by colour(u, v). clear / venation / opaque (u, v) > 0 for solid patches: as
+    nh_b3_insects_fossil_kit.wing (a see-through membrane, an irregular nh_venation vein network
+    in vein_col, half width vein_w)."""
     sw = math.tan(math.radians(sweep_deg))
-    grid = []
-    for i in range(nu + 1):
-        u = i / nu
+
+    def pos(u, v):
         x = root[0] + span * u
         c = chord * (0.55 + 0.45 * math.sin(math.pi * min(1.0, 0.25 + u * 0.85))) * (1 - 0.65 * u ** 6)
         lead = root[1] + sw * span * u - lead_curve * chord * u * u
-        row = []
-        for j in range(nv + 1):
-            v = j / nv
-            y = lead + c * v
-            z = root[2] + 0.02 * span * u * u
-            row.append(bm.verts.new((x, y, z)))
-        grid.append(row)
-    uv = {}
+        return Vector((x, lead + c * v, root[2] + 0.02 * span * u * u))
+
+    if clear or venation is not None or opaque is not None:
+        bm = fk.membrane(pos, nu, nv, colour, th, clear=clear, opaque=opaque)
+        if venation is not None:
+            vc = vein_col or fk._vein_default(colour)
+            bm = fk.add_veins(bm, pos, venation, seed, vc, vein_w or 0.0024 * span, th, max_cross=max_cross,
+                              pale=None if clear else fk._darkish(vc))
+        return bm
+    bm = bmesh.new()
+    col = bm.loops.layers.color.new("Col")
+    grid = [[bm.verts.new(pos(i / nu, j / nv)) for j in range(nv + 1)] for i in range(nu + 1)]
     for i in range(nu):
         for j in range(nv):
             f = bm.faces.new([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]])
@@ -80,21 +98,48 @@ def mirror(bm):
     return bm
 
 
-def wing_colour(sp):
-    def c(u, v):
-        base = nh.lerp(sp.wing_root, sp.wing, nh.smoothstep(0.0, 0.2, u))
-        m = 0.0
+def wing_mark(sp):
+    """The pattern's strength (0..1) at (u, v). With venation (the newer, realistic wings) the
+    bands and spots are made irregular: edges roughened by noise, each spot of its own size and
+    a little off the grid."""
+    import random
+    rough = sp.venation is not None
+    rnd = random.Random(sp.seed * 31 + 5)
+    spots = []
+    for b in sp.bands:
+        for vv in (0.3, 0.7):
+            if rough:
+                spots.append((b + rnd.uniform(-0.03, 0.03), vv + rnd.uniform(-0.07, 0.07),
+                              0.06 * rnd.uniform(0.7, 1.15), 0.2 * rnd.uniform(0.65, 1.1)))
+            else:
+                spots.append((b, vv, 0.06, 0.2))
+
+    def m(u, v):
+        out = 0.0
+        wob = noise.noise(Vector((u * 9.0, v * 6.0, sp.seed * 0.7))) if rough else 0.0
         if sp.pattern == "bands":
             for b in sp.bands:
-                m = max(m, math.exp(-((u - b) / 0.05) ** 2))
+                w = 0.05 * (1.0 + 0.25 * noise.noise(Vector((b * 7.0, v * 3.0, 1.3)))) if rough else 0.05
+                out = max(out, math.exp(-((u - b + 0.03 * wob) / w) ** 2))
         elif sp.pattern == "spots":
-            for b in sp.bands:
-                for vv in (0.3, 0.7):
-                    m = max(m, math.exp(-(((u - b) / 0.06) ** 2 + ((v - vv) / 0.2) ** 2)))
+            for su, sv, ru, rv in spots:
+                out = max(out, math.exp(-(((u - su + 0.02 * wob) / ru) ** 2 + ((v - sv) / rv) ** 2)))
         elif sp.pattern == "smoky":
-            m = 0.6 + 0.3 * noise.noise(Vector((u * 6, v * 3, 0.3)))
-        col = nh.lerp(base, sp.mark, min(1.0, m))
-        if v < 0.08:  # thick leading-edge veins
+            out = 0.6 + 0.3 * noise.noise(Vector((u * 6, v * 3, 0.3)))
+        return min(1.0, out)
+    return m
+
+
+def wing_colour(sp):
+    mark = wing_mark(sp)
+
+    def c(u, v):
+        base = nh.lerp(sp.wing_root, sp.wing, nh.smoothstep(0.0, 0.2, u))
+        m = mark(u, v)
+        if sp.solid_marks:  # full pigment inside the solid patch's edge, a narrow fade outside it
+            m = nh.smoothstep(sp.mark_edge - 0.22, sp.mark_edge + 0.06, m)
+        col = nh.lerp(base, sp.mark, m)
+        if sp.venation is None and v < 0.08:  # thick leading-edge veins (painted when not drawn)
             col = nh.lerp(col, sp.vein, 0.7)
         return col
     return c
@@ -139,15 +184,26 @@ def build(sp):
                             (sx * sp.body_r * 2.0, y + 0.06, -sp.body_r * 2.0)], [sp.body_r * 0.2, sp.body_r * 0.15, sp.body_r * 0.08],
                            sides=4), sp.body)
     wc = wing_colour(sp)
+    mark = wing_mark(sp)
     x0 = sp.body_r * 0.9
+    ven = sp.venation is not None
+    kw = dict(clear=sp.clear, venation=sp.venation, vein_col=sp.vein, vein_w=sp.vein_w * sp.span,
+              max_cross=sp.max_cross)
+    if sp.solid_marks:
+        kw["opaque"] = lambda u, v: mark(u, v) - sp.mark_edge
     for sx in (-1, 1):
-        for root_y, chord, sweep, span in ((y_head + L * 0.12, sp.chord, -2, sp.span),
-                                           (y_head + L * 0.28, sp.hind_chord, 6, sp.span * 0.93)):
-            w = wing_grid((x0, root_y, sp.body_r * 0.4), span - x0, chord, sweep, wc, th=sp.span * 0.006)
+        for k, (root_y, chord, sweep, span) in enumerate(((y_head + L * 0.12, sp.chord, -2, sp.span),
+                                                          (y_head + L * 0.28, sp.hind_chord, 6, sp.span * 0.93))):
+            w = wing_grid((x0, root_y, sp.body_r * 0.4), span - x0, chord, sweep, wc,
+                          th=sp.span * (0.004 if ven else 0.006), nu=sp.grid[0] if ven else 16,
+                          nv=sp.grid[1] if ven else 6, seed=sp.seed + k + 2 * (sx > 0), **kw)
             mb.add(mirror(w) if sx < 0 else w, smooth=False)
-        # prothoracic winglet
+        # prothoracic winglet: a small veined lobe when it is big enough to show its veins
+        big = ven and sp.winglet > 0.05
         wl = wing_grid((x0 * 0.8, y_head + L * 0.04, sp.body_r * 0.4), sp.winglet, sp.winglet * 0.55, 20,
-                       lambda u, v: nh.lerp(sp.wing_root, sp.mark, 0.3), nu=4, nv=2, th=sp.span * 0.006, lead_curve=0.0)
+                       lambda u, v: nh.lerp(sp.wing_root, sp.mark, 0.3), nu=4, nv=2, th=sp.span * 0.006, lead_curve=0.0,
+                       clear=sp.clear and big, venation=dict(preset="net", n_long=4, cross=0.09) if big else None,
+                       vein_col=sp.vein, vein_w=sp.vein_w * sp.span * 0.8, seed=sp.seed + 7)
         mb.add(mirror(wl) if sx < 0 else wl, smooth=False)
     obj = mb.to_object(sp.name, roughness=0.5)
     vs = obj.data.vertices

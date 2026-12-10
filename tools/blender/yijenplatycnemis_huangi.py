@@ -28,7 +28,7 @@ from mathutils import Vector, Matrix  # noqa: E402
 DARK = (0.12, 0.10, 0.08)
 RING = (0.75, 0.62, 0.38)
 THORAX = (0.40, 0.30, 0.16)
-WING = (0.80, 0.82, 0.80)
+WING = (0.78, 0.80, 0.78)        # clear, see-through (nh_model.WING_ALPHA)
 STIG = (0.15, 0.10, 0.06)
 VEIN = (0.25, 0.22, 0.18)
 POD = (0.92, 0.90, 0.82)
@@ -36,8 +36,16 @@ STRIPE = (0.10, 0.08, 0.06)
 EYE = (0.30, 0.22, 0.10)
 
 
+def stigma(u, v):
+    return 0.84 < u < 0.91 and v < 0.26  # on the membrane grid's faces and corners (nu=32, nv=8)
+
+
+# a damselfly's net: fewer long veins than a dragonfly's, mostly simple four-sided cells
+VENATION = dict(preset="odonata", n_long=7, cross=0.052, depth=1, open_cells=3.0, samples=40)
+
+
 def wing_col(u, v):
-    if 0.82 < u < 0.90 and v < 0.45:
+    if stigma(u, v):
         return STIG
     return nh.lerp(WING, (0.70, 0.72, 0.70), u * 0.3)
 
@@ -96,11 +104,10 @@ def build():
                     return POD
             pod(mb, knee, foot, 0.05 if k == 2 else 0.035, fn)
     stalk = dict(offset=0.3, tip_round=0.25, root=0.12)
-    vs = [[(0.02, 0.25), (1, 0.3)], [(0.3, 0.6), (1, 0.6)]]
-    ik.place_wing(mb, lambda: ik.wing(0.50, ik.ellipse_chord(0.09, **stalk), wing_col, nu=16, nv=4,
-                                      veins=vs, vein_col=VEIN, vein_w=0.0018), hinge=(0.03, -0.10, 0.04), sweep=-4, lift=6)
-    ik.place_wing(mb, lambda: ik.wing(0.48, ik.ellipse_chord(0.09, **stalk), wing_col, nu=16, nv=4,
-                                      veins=vs, vein_col=VEIN, vein_w=0.0018), hinge=(0.03, -0.05, 0.04), sweep=10, lift=4)
+    ik.place_wing(mb, lambda: ik.wing(0.50, ik.ellipse_chord(0.09, **stalk), wing_col, nu=32, nv=8, clear=True, solid=stigma,
+                                      venation=VENATION, seed=111, vein_col=VEIN, vein_w=0.0015), hinge=(0.03, -0.10, 0.04), sweep=-4, lift=6)
+    ik.place_wing(mb, lambda: ik.wing(0.48, ik.ellipse_chord(0.09, **stalk), wing_col, nu=32, nv=8, clear=True, solid=stigma,
+                                      venation=VENATION, seed=112, vein_col=VEIN, vein_w=0.0015), hinge=(0.03, -0.05, 0.04), sweep=10, lift=4)
     return ik.flier_finish(mb, "Yijenplatycnemis", roughness=0.4)
 
 

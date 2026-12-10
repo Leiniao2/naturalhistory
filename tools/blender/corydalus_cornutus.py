@@ -39,9 +39,10 @@ def wing_col(u, v):
     return c
 
 
-def veins():
-    return [[(0, 0.08), (1, 0.12)], [(0, 0.3), (0.98, 0.3)], [(0.05, 0.55), (0.92, 0.6)], [(0.1, 0.8), (0.8, 0.85)]] + \
-           [[(0.12 + 0.1 * k, 0.08), (0.14 + 0.1 * k, 0.92)] for k in range(8)]
+# smoky see-through membranes (nh_model.WING_ALPHA) under a net of fine dark veins: many
+# crossveins, the longitudinal veins forking toward the margin
+FORE_VEINS = dict(preset="net", n_long=8, samples=48, max_cross=600)
+HIND_VEINS = dict(preset="net", n_long=9, samples=48, max_cross=600)
 
 
 def build():
@@ -67,10 +68,10 @@ def build():
             a = k + Vector((s * 0.01, 0.05, -0.04))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.009, 0.008, 0.006, 0.003], BROWN, tarsi=3, claw=False)
     ik.place_wing(mb, lambda: ik.wing(0.70, ik.ellipse_chord(0.19, offset=0.2, tip_round=0.3, root=0.4, skew=0.1), wing_col,
-                                      nu=16, nv=6, veins=veins(), vein_col=VEIN, vein_w=0.0022),
+                                      nu=16, nv=6, vein_col=VEIN, vein_w=0.0019, clear=True, venation=FORE_VEINS, seed=21),
                   hinge=(0.04, -0.12, 0.03), sweep=4, lift=6)
     ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.21, offset=0.15, tip_round=0.3, root=0.55, skew=0.1), wing_col,
-                                      nu=16, nv=6, veins=veins(), vein_col=VEIN, vein_w=0.0022),
+                                      nu=16, nv=6, vein_col=VEIN, vein_w=0.0019, clear=True, venation=HIND_VEINS, seed=22),
                   hinge=(0.04, -0.02, 0.025), sweep=18, lift=4)
     return ik.flier_finish(mb, "EasternDobsonfly", roughness=0.55)
 

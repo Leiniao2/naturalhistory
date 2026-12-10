@@ -20,7 +20,11 @@ archimylacris_acadica.py (which stays a standalone script):
     180 = middle of the inner margin). Colour patterns are thin "decal" slabs
     between membrane and veins (bands, longitudinal stripes, spots), laid out in
     wing (u, v) space: u from base (0) to apex (1), v from the inner margin (0)
-    to the costal margin (1). The left tegmen overlaps the right.
+    to the costal margin (1). The left tegmen overlaps the right. The tegmina are
+    leathery and opaque; with Spec.wobble / Spec.net the veins are not ruled: each
+    wanders a little (a smooth displacement field, so branches stay on their stems)
+    and a fine net of uneven, slanting crossveins (reticulate()) fills the fields
+    between them, as in the fossils.
   * Pronotum: a domed superellipse disc (separate front / hind squareness, a
     taper that narrows the front) with a pale rim and an optional dark marking.
   * Faces -Y, pivot on the ground (feet at z = 0). All six legs stay below the
@@ -29,10 +33,11 @@ archimylacris_acadica.py (which stays a standalone script):
 """
 
 import math
+import random
 from dataclasses import dataclass, field
 
 import bmesh
-from mathutils import Vector
+from mathutils import Vector, noise
 
 import nh_model as nh
 
@@ -88,6 +93,10 @@ class Spec:
     veins: list = field(default_factory=default_veins)
     decals: list = field(default_factory=list)   # ("region", u0, u1, v0, v1, col) | ("stripe", [(u, v)...], w0, w1, col) | ("spot", (u, v), r, col)
     vein_scale: float = 1.0
+    wobble: float = 0.0           # veins wander by up to this (x wing_w) instead of running ruled
+    net: float = 0.0              # >0: fine crossveins between the veins, about this far apart (x wing_len)
+    net_col: tuple = None         # their colour (default: vein_col)
+    seed: int = 1
     wing_col: tuple = (0.46, 0.30, 0.15)
     wing_base_col: tuple = (0.30, 0.18, 0.09)
     vein_col: tuple = (0.17, 0.10, 0.05)
@@ -247,11 +256,12 @@ def build_wing(s):
                     for k in range(8)]
             parts.append((nh.flat_panel(disc, t), col))
 
-    # venation
+    # venation (collected, then drawn: made irregular first when s.wobble / s.net ask for it)
     k = s.vein_scale
+    lines = []
 
     def vein(pts, w0, w1):
-        parts.append((ribbon(pts, w0 * k, w1 * k, T_VEIN), s.vein_col))
+        lines.append((pts, w0 * k, w1 * k))
 
     for f in s.veins:
         a = w.uv(*f.start)
@@ -279,7 +289,98 @@ def build_wing(s):
                 tw = br[2].lerp(br[3], 0.4)
                 vein(bezier(tw, tw.lerp(w.end(ang + f.twig), 0.5), w.end(ang + f.twig), 2),
                      f.width * 0.42, f.width * 0.32)
+    parts += irregular_veins(lines, w.outline, s.vein_col, s.wing_w, s.wing_len, s.wobble, s.net, s.seed,
+                             net_col=s.net_col, net_w=0.0016 * k)
     return parts
+
+
+def irregular_veins(lines, outline, vein_col, wing_w, wing_len, wobble, net, seed, net_col=None, net_w=0.0016):
+    """[(bmesh, colour)] ribbons for a tegmen's veins lines [(2D points, w0, w1)]: moved by a
+    smooth noise field (wander, amplitude wobble x wing_w) and joined by a fine net of uneven
+    crossveins about net x wing_len apart (reticulate; none if net is 0). Also used by
+    archimylacris_acadica.py."""
+    if wobble:
+        lines = wander(lines, wobble * wing_w, wing_len * 0.18, seed)
+    parts = [(ribbon(pts, w0, w1, T_VEIN), vein_col) for pts, w0, w1 in lines]
+    if net:
+        col = net_col or vein_col
+        for pts in reticulate([p for p, _, _ in lines], outline, net * wing_len, seed):
+            parts.append((ribbon(pts, net_w, net_w * 0.8, T_VEIN - 0.0012), col))
+    return parts
+
+
+def wander(lines, amp, scale, seed):
+    """lines [(points, w0, w1)], resampled every ~scale/6 and moved by a smooth 2D noise field of
+    amplitude amp (the same field for all, so a branch stays joined to its stem)."""
+    off = Vector((seed * 3.7, seed * 1.3, 0.5))
+
+    def disp(p):
+        q = Vector((p.x / scale, p.y / scale, 0.0)) + off
+        return Vector((noise.noise(q), noise.noise(q + Vector((17.1, 5.3, 2.0))))) * amp
+
+    out = []
+    for pts, w0, w1 in lines:
+        pts = [Vector((p[0], p[1])) for p in pts]
+        dense = [pts[0]]
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int((b - a).length / (scale / 6)))
+            dense += [a.lerp(b, (i + 1) / n) for i in range(n)]
+        out.append(([p + disp(p) for p in dense], w0, w1))
+    return out
+
+
+def _hit(p, q, a, b):
+    """Where segment p-q crosses a-b, as the fraction along p-q, or None."""
+    r, e = q - p, b - a
+    den = r.x * e.y - r.y * e.x
+    if abs(den) < 1e-12:
+        return None
+    t = ((a.x - p.x) * e.y - (a.y - p.y) * e.x) / den
+    u = ((a.x - p.x) * r.y - (a.y - p.y) * r.x) / den
+    return t if 0.0 < t <= 1.0 and 0.0 <= u <= 1.0 else None
+
+
+def reticulate(polylines, outline, step, seed, reach=3.2):
+    """Crossveins [(a, kink, b)] for a vein net: walking along every vein at uneven spacing
+    (about `step`), a crossvein runs, slanting this way or that and kinked a little, to the
+    nearest other vein (or the margin) on one side or the other, if that is within reach x step:
+    the fields fill with small uneven cells, very wide ones stay open. polylines: lists of 2D
+    points; outline: closed."""
+    rnd = random.Random(seed * 7919 + 11)
+    lines = [[Vector((p[0], p[1])) for p in pl] for pl in polylines]
+    segs = [(a, b, i) for i, pl in enumerate(lines) for a, b in zip(pl, pl[1:])]
+    o = [Vector((p[0], p[1])) for p in outline]
+    segs += [(o[i], o[(i + 1) % len(o)], -1) for i in range(len(o))]
+    out = []
+    for i, pl in enumerate(lines):
+        cum = [0.0]
+        for a, b in zip(pl, pl[1:]):
+            cum.append(cum[-1] + (b - a).length)
+        at = step * rnd.uniform(0.2, 1.0)
+        j = 0
+        while at < cum[-1] - step * 0.2:
+            while cum[j + 1] < at:
+                j += 1
+            a, b = pl[j], pl[j + 1]
+            d = (b - a).normalized()
+            p = a.lerp(b, (at - cum[j]) / max(cum[j + 1] - cum[j], 1e-9))
+            at += step * rnd.uniform(0.55, 1.5)
+            ang = math.radians(rnd.uniform(-30, 30))
+            n = Vector((-d.y, d.x)) * rnd.choice((1, -1))
+            n = Vector((n.x * math.cos(ang) - n.y * math.sin(ang), n.x * math.sin(ang) + n.y * math.cos(ang)))
+            q = p + n * step * reach
+            best = None
+            for sa, sb, k in segs:
+                if k != i:
+                    t = _hit(p, q, sa, sb)
+                    if t is not None and (best is None or t < best):
+                        best = t
+            if best is not None and best * step * reach > step * 0.25:
+                e = p.lerp(q, best)
+                # kinked a little along the vein, so the cells come out as uneven polygons
+                m = p.lerp(e, rnd.uniform(0.35, 0.65)) + d * (e - p).length * rnd.uniform(-0.35, 0.35)
+                out.append((p, m, e))
+    return out
 
 
 def place_wing(mb, s, parts, mirror, lift):

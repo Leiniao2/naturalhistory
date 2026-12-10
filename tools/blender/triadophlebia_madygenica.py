@@ -3,7 +3,8 @@ Procedural Triadophlebia madygenica (Middle-Late Triassic Madygen Formation, Kyr
 triadophlebiomorph, a stem relative of dragonflies) for map colonies (Swarm style).
 
 A dragonfly-like hunter with a wingspan of about 7.5 cm: four long, narrow, stalked
-(petiolate) clear wings with a dense dark vein net, a dark wing-spot near each tip, a large
+(petiolate) clear wings (see-through, nh_model.WING_ALPHA) with a dense, irregular dark vein
+net (nh_venation "odonata"), a solid dark wing-spot near each tip, a large
 head with big compound eyes, a stout thorax and a long, slender, banded abdomen. Legs tucked
 into a basket under the thorax. Faces -Y, pivot at the body centre (flier).
 
@@ -21,18 +22,20 @@ BODY = (0.20, 0.30, 0.20)
 BAND = (0.62, 0.55, 0.28)
 DARK = (0.08, 0.08, 0.06)
 EYE = (0.32, 0.18, 0.10)
-WING = (0.76, 0.78, 0.68)
-VEIN = (0.30, 0.30, 0.24)
+WING = (0.70, 0.72, 0.68)        # faintly smoky glass
+VEIN = (0.16, 0.16, 0.13)
+
+
+def stigma(u, v):
+    return k.gauss(u, v, 0.86, 0.06, 0.045, 0.13)
 
 
 def wcol(u, v):
     c = nh.lerp(VEIN, WING, nh.smoothstep(0.0, 0.12, u))
-    if v < 0.12:
-        c = nh.lerp(c, VEIN, 0.8)
-    if (int(u * 24) + int(v * 5)) % 2 == 0:  # the dense vein net, as a faint checker of cells
-        c = nh.lerp(c, VEIN, 0.18)
-    m = k.gauss(u, v, 0.86, 0.08, 0.05, 0.18)  # pterostigma
-    return nh.lerp(c, DARK, min(1.0, m * 1.4))
+    return nh.lerp(c, DARK, min(1.0, stigma(u, v) * 1.4))
+
+
+VENATION = dict(preset="odonata", n_long=8, cross=0.034)
 
 
 def petiolate(cmax):
@@ -60,10 +63,11 @@ def build():
         k.tube_col(mb, [(s * 0.012, 0.62, 0.0), (s * 0.03, 0.68, 0.01)], [0.008, 0.0], DARK, sides=4)  # appendages
     k.tucked_legs(mb, (-0.27, -0.23, -0.19), 0.025, -0.04, 0.05, 0.007, DARK, back=-0.03)
     for s in (-1, 1):
-        mb.add(k.wing((0.035, -0.26, 0.03), 0.78, petiolate(0.12), wcol, lead_fn=lambda u: -0.01 * u, nu=24, nv=5, sx=s),
-               smooth=False)
-        mb.add(k.wing((0.035, -0.19, 0.03), 0.74, petiolate(0.13), wcol, lead_fn=lambda u: 0.03 * u, nu=24, nv=5, sx=s),
-               smooth=False)
+        for root, span, chord, lead, seed in (((0.035, -0.26, 0.03), 0.78, 0.12, -0.01, 1),
+                                              ((0.035, -0.19, 0.03), 0.74, 0.13, 0.03, 2)):
+            mb.add(k.wing(root, span, petiolate(chord), wcol, lead_fn=lambda u, d=lead: d * u, nu=24, nv=5, sx=s,
+                          th=0.003, clear=True, venation=VENATION, seed=seed + (s > 0) * 2, vein_col=VEIN,
+                          vein_w=0.0016, opaque=lambda u, v: stigma(u, v) - 0.5), smooth=False)
     return k.finish_flier(mb, "Triadophlebia", half_body=0.05)
 
 

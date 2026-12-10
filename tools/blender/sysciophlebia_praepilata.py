@@ -50,6 +50,7 @@ SPEC = rc.Spec(
         ("region", 0.04, 0.30, 0.04, 0.30, DARK),     # clavus
     ],
     wing_col=(0.82, 0.72, 0.50), wing_base_col=(0.60, 0.48, 0.30), vein_col=(0.30, 0.20, 0.10),
+    wobble=0.014, net=0.040, seed=4,  # irregular veins and a fine net of uneven crossveins
     pron_y=-0.31, pron_rx=0.200, pron_ry=0.150, pron_dome=0.040, pron_front=2.0, pron_hind=2.2,
     pron_col=(0.20, 0.12, 0.06), pron_rim=(0.86, 0.76, 0.54), pron_rim_at=0.72,
     body_col=(0.16, 0.10, 0.05), body_band_col=(0.55, 0.44, 0.28), abd_len=0.70, body_rx=0.15,

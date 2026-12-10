@@ -3,7 +3,11 @@ Procedural Glossina oligocena (tsetse fly, late Eocene-early Oligocene, Florissa
 Colorado) for map swarms. A robust, housefly-like blood-sucking fly about 1.5 cm long: big
 red-brown compound eyes, a long, stiff, piercing proboscis held straight forward, a grey-brown
 striped thorax, a tan abdomen with dark bands, and long brownish wings folded flat over the
-back one on top of the other like closed scissors (shown just parted, as in take-off).
+back one on top of the other like closed scissors (shown just parted, as in take-off): clear,
+faintly brown see-through membranes (nh_model.WING_ALPHA) with a tsetse's fine veins - the
+costa round the front to the tip, long radial veins, and the medial vein's sharp forward bend
+that gives the discal cell its butcher's-cleaver ("hatchet") shape, the mark of Glossina
+(laid out with apis_mellifera.vein_parts).
 Faces -Y, pivot at the body centre (Swarm).
 
 Usage:
@@ -19,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
+import apis_mellifera as bee  # noqa: E402  (the shared few-celled wing veins)
 
 DARK = (0.12, 0.10, 0.08)
 THORAX = (0.42, 0.36, 0.28)
@@ -27,8 +32,26 @@ ABD = (0.62, 0.48, 0.30)
 BAND = (0.22, 0.15, 0.09)
 EYE = (0.45, 0.14, 0.08)
 EYE_SHEEN = (0.70, 0.35, 0.22)
-WING = (0.62, 0.55, 0.42)
-VEIN = (0.30, 0.24, 0.16)
+WING = (0.64, 0.60, 0.52)        # clear, faintly brown: see-through (nh_model.WING_ALPHA)
+WING_ROOT = (0.50, 0.42, 0.30)
+VEIN = (0.20, 0.15, 0.10)
+VEIN_PALE = (0.34, 0.28, 0.21)
+
+# Tsetse wing veins in (u, v): u root 0 .. tip 1, v 0 on the costal (outer, when folded) edge.
+VEINS = [
+    ([(0.0, 0.0), (0.45, 0.0), (0.93, 0.03)], 1.2),                               # costa
+    ([(0.01, 0.05), (0.16, 0.05), (0.27, 0.0)], 0.6),                             # Sc
+    ([(0.01, 0.08), (0.25, 0.09), (0.43, 0.0)], 0.9),                             # R1
+    ([(0.10, 0.10), (0.42, 0.13), (0.68, 0.09), (0.88, 0.02)], 0.75),             # R2+3
+    ([(0.10, 0.10), (0.42, 0.22), (0.74, 0.24), (0.96, 0.22)], 0.75),             # R4+5
+    ([(0.02, 0.16), (0.28, 0.34), (0.52, 0.43), (0.57, 0.36), (0.61, 0.31),       # M, with the
+      (0.78, 0.36), (0.96, 0.44)], 0.7),                                          #   hatchet bend
+    ([(0.40, 0.205), (0.42, 0.385)], 0.5),                                        # r-m
+    ([(0.02, 0.22), (0.28, 0.48), (0.55, 0.60), (0.78, 0.86)], 0.7),              # CuA1
+    ([(0.61, 0.31), (0.585, 0.47), (0.60, 0.615)], 0.5),                          # dm-cu
+    ([(0.02, 0.30), (0.17, 0.60), (0.30, 0.88)], 0.55),                           # CuA2 + A1
+    ([(0.15, 0.50), (0.20, 0.64)], 0.4),                                          # closing the cup cell
+]
 LEG = (0.30, 0.24, 0.17)
 
 HEAD = Vector((0.0, -0.36, 0.05))
@@ -95,18 +118,21 @@ def build():
             clean.pop()
         clean = [(x * sx, y, zz) for x, y, zz in clean]
         bm = nh.flat_panel(clean, thickness=0.005)
-        nh.transform(bm, Matrix.Rotation(math.radians(-ang * sx), 4, "Z"))
-        root = Vector((sx * 0.005, -0.1, z))
-        nh.transform(bm, Matrix.Translation(root))
+        place = Matrix.Translation(Vector((sx * 0.005, -0.1, z))) @ Matrix.Rotation(math.radians(-ang * sx), 4, "Z")
+        nh.transform(bm, place)
+        root = place @ Vector((0, 0, 0))
 
-        def wc(co, nrm, root=root, sx=sx):
-            q = co - root
-            c = WING
-            # dark longitudinal veins and the 'hatchet' cell
-            if abs((q.x * sx) - 0.05 - q.y * 0.08) < 0.006 or abs((q.x * sx) - 0.025 - q.y * 0.02) < 0.005:
-                c = VEIN
-            return nh.lerp(c, VEIN, 0.25 * nh.smoothstep(0.0, 0.2, -q.y + 0.1))
-        mb.add(bm, wc, smooth=False)
+        def wc(co, nrm, root=root):
+            return nh.lerp(WING_ROOT, WING, nh.smoothstep(0.0, 0.16, (co - root).length))
+        mb.add(bm, wc, smooth=False, alpha=nh.WING_ALPHA)
+
+        def pos(u, v, sx=sx, place=place):
+            t = u * 0.97
+            outer = W * math.sin(math.pi * min(1.0, t * 1.02)) ** 0.7 * (0.5 + 0.5 * t)
+            inner = -W * 0.25 * math.sin(math.pi * t)
+            return place @ Vector((sx * (outer + (inner - outer) * v), t * L, 0.0))
+        for vbm, col in bee.vein_parts(pos, VEINS, 41 + sx, 0.0021, VEIN, VEIN_PALE, thickness=0.007):
+            mb.add(vbm, col, smooth=False)
     obj = mb.to_object("GlossinaOligocena", roughness=0.4)
     vs = obj.data.vertices
     lo = Vector((min(v.co.x for v in vs), min(v.co.y for v in vs), min(v.co.z for v in vs)))

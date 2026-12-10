@@ -4,8 +4,9 @@ palaeodictyopteran insect) for map colonies (Swarm style).
 
 Its hallmark is a very long, slender sucking beak, over 3 cm, held down and back under the
 body, on a small head with long antennae. Small prothoracic winglets sit in front of two pairs
-of long, rather narrow wings held flat out: amber-brown membrane with dark vein lines and
-smoky tips. Long forelegs reach forward; slim ringed abdomen with two cerci.
+of long, rather narrow wings held flat out: a see-through amber-brown membrane
+(nh_model.WING_ALPHA) with smoky tips and a dense, irregular archaic vein net (nh_venation:
+forking long veins, uneven crossveins, small cells). Long forelegs reach forward; slim ringed abdomen with two cerci.
 Faces -Y, pivot at the body centre (flier).
 
 Output: Assets/Resources/Models/Species/Eugereon.fbx
@@ -21,17 +22,16 @@ import nh_b3_insects_fossil_kit as k  # noqa: E402
 BODY = (0.20, 0.14, 0.09)
 RING = (0.48, 0.34, 0.18)
 BEAK = (0.12, 0.08, 0.05)
-WING = (0.70, 0.52, 0.30)
+WING = (0.62, 0.50, 0.36)        # amber-brown, smoky, see-through
 ROOT = (0.35, 0.24, 0.14)
-VEIN = (0.22, 0.14, 0.08)
+VEIN = (0.16, 0.10, 0.06)
 TIP = (0.18, 0.12, 0.08)
+VENATION = dict(preset="net", n_long=9, forks=0.8, cross=0.034, open_cells=2.6, depth=2)
 
 
 def wcol(u, v):
     c = nh.lerp(ROOT, WING, nh.smoothstep(0.0, 0.2, u))
-    if abs(v - 0.33) < 0.035 or abs(v - 0.62) < 0.03 or v < 0.07:
-        c = nh.lerp(c, VEIN, 0.7)
-    return nh.lerp(c, TIP, nh.smoothstep(0.72, 0.95, u) * 0.85)
+    return nh.lerp(c, TIP, nh.smoothstep(0.72, 0.95, u) * 0.7)
 
 
 def build():
@@ -59,10 +59,12 @@ def build():
             k.tube_col(mb, [(s * 0.03, y, -0.035), (s * 0.08, y + 0.01, -0.07), (s * 0.07, y + 0.07, -0.11)],
                        [0.008, 0.007, 0.003], BODY, sides=5)
         # wings: forewing narrower, hind wing broader at the base
+        veined = dict(clear=True, venation=VENATION, vein_col=VEIN, vein_w=0.0014, th=0.0035, max_cross=130, nu=20,
+                      nv=5)
         mb.add(k.wing((0.04, -0.215, 0.015), 0.95, k.round_chord(0.06, 0.15, 0.4, 0.35), wcol,
-                      lead_fn=lambda u: 0.015 * u, sx=s), smooth=False)
+                      lead_fn=lambda u: 0.015 * u, sx=s, seed=1 + 2 * (s > 0), **veined), smooth=False)
         mb.add(k.wing((0.04, -0.14, 0.01), 0.88, k.round_chord(0.10, 0.18, 0.3, 0.35), wcol,
-                      lead_fn=lambda u: 0.05 * u, sx=s), smooth=False)
+                      lead_fn=lambda u: 0.05 * u, sx=s, seed=2 + 2 * (s > 0), **veined), smooth=False)
         # small prothoracic winglet
         mb.add(k.wing((0.03, -0.265, 0.02), 0.09, lambda u: 0.045 * (1 - 0.5 * u), lambda u, v: ROOT, nu=3, nv=2,
                       lead_fn=lambda u: 0.02 * u, sx=s), smooth=False)

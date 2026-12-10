@@ -24,23 +24,25 @@ from mathutils import Vector  # noqa: E402
 BODY = (0.13, 0.08, 0.05)
 NECK = (0.30, 0.18, 0.08)
 LEG = (0.50, 0.36, 0.18)
-MEMBRANE = (0.80, 0.84, 0.82)
+MEMBRANE = (0.76, 0.79, 0.77)
 STIGMA = (0.12, 0.08, 0.05)
 VEIN = (0.14, 0.10, 0.07)
 
 
+def stigma(u, v):
+    return 0.69 < u < 0.86 and v < 0.21  # on the membrane grid's faces and corners
+
+
 def wing_col(u, v):
-    if 0.72 < u < 0.84 and v < 0.28:
+    if stigma(u, v):
         return STIGMA
     return MEMBRANE
 
 
-def veins():
-    out = [[(0, 0.08), (0.98, 0.15)], [(0, 0.3), (0.95, 0.45)], [(0.05, 0.6), (0.9, 0.75)]]
-    for k in range(7):
-        u = 0.15 + 0.11 * k
-        out.append([(u, 0.1), (u + 0.04, 0.85)])
-    return out
+# clear see-through membranes (nh_model.WING_ALPHA) with a net of fine dark veins, the dark
+# pterostigma opaque; fore and hind wings differ a little
+FORE_VEINS = dict(preset="net", n_long=7, cross=0.048, samples=40)
+HIND_VEINS = dict(preset="net", n_long=6, cross=0.050, samples=40)
 
 
 def build():
@@ -68,12 +70,13 @@ def build():
             k = h + Vector((s * 0.05, d, -0.03))
             a = k + Vector((s * 0.01, 0.06, -0.04))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.006, 0.006, 0.004, 0.003], LEG, tarsi=3, claw=False)
-    vs = veins()
     ik.place_wing(mb, lambda: ik.wing(0.44, ik.ellipse_chord(0.10, offset=0.3, tip_round=0.3, root=0.35), wing_col,
-                                      nu=20, nv=5, veins=vs, vein_col=VEIN, vein_w=0.0025),
+                                      nu=20, nv=5, vein_col=VEIN, vein_w=0.0019, clear=True, solid=stigma,
+                                      venation=FORE_VEINS, seed=31),
                   hinge=(0.03, -0.07, 0.04), sweep=4, lift=6)
     ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.095, offset=0.3, tip_round=0.3, root=0.35), wing_col,
-                                      nu=20, nv=5, veins=vs, vein_col=VEIN, vein_w=0.0025),
+                                      nu=20, nv=5, vein_col=VEIN, vein_w=0.0019, clear=True, solid=stigma,
+                                      venation=HIND_VEINS, seed=32),
                   hinge=(0.03, 0.0, 0.035), sweep=20, lift=4)
     return ik.flier_finish(mb, "Juroraphidia", roughness=0.45)
 

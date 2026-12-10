@@ -43,6 +43,7 @@ SPEC = rc.Spec(
     ],
     decals=[("region", 0.03, 0.62, 0.80, 1.0, PALE)],
     wing_col=(0.26, 0.15, 0.08), wing_base_col=(0.18, 0.10, 0.05), vein_col=(0.10, 0.06, 0.03),
+    wobble=0.014, net=0.040, seed=1,  # irregular veins and a fine net of uneven crossveins
     pron_y=-0.31, pron_rx=0.225, pron_ry=0.165, pron_dome=0.046, pron_front=2.0, pron_hind=4.0,
     pron_taper=-0.06, pron_col=(0.16, 0.10, 0.06), pron_rim=(0.66, 0.54, 0.36), pron_rim_at=0.78,
     pron_mark="disc", pron_mark_col=(0.08, 0.05, 0.03),

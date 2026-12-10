@@ -334,6 +334,9 @@
     "CaliforniaCondor": {
       "detail": "skin"
     },
+    "CalyptogenaMagnifica": {
+      "detail": "shell"
+    },
     "Camarasaurus": {
       "detail": "scales",
       "mapSize": 1024,
@@ -510,6 +513,9 @@
     "Crassigyrinus": {
       "detail": "skin"
     },
+    "CrassostreaGigantissima": {
+      "detail": "shell"
+    },
     "Cretoxyrhina": {
       "detail": "skin",
       "mapSize": 1024,
@@ -587,6 +593,9 @@
     },
     "Dendrerpeton": {
       "detail": "skin"
+    },
+    "DesertLocust": {
+      "detail": "shell"
     },
     "Desmatodon": {
       "detail": "skin"
@@ -764,6 +773,9 @@
     },
     "EnhydriodonDikikae": {
       "detail": "skin"
+    },
+    "EnsisSiliqua": {
+      "detail": "shell"
     },
     "EntelognathusPrimordialis": {
       "detail": "shell"
@@ -1406,6 +1418,9 @@
       "mapSize": 1024,
       "hero": true
     },
+    "MegalodonCucullatus": {
+      "detail": "shell"
+    },
     "MegalograptusOhioensis": {
       "detail": "shell"
     },
@@ -1728,6 +1743,12 @@
     "PhysornisFortis": {
       "detail": "skin"
     },
+    "PinctadaMargaritifera": {
+      "detail": "shell"
+    },
+    "PinnaNobilis": {
+      "detail": "shell"
+    },
     "Placerias": {
       "detail": "skin",
       "mapSize": 1024,
@@ -1735,6 +1756,9 @@
     },
     "Placodus": {
       "detail": "scales"
+    },
+    "PlagiostomaGiganteum": {
+      "detail": "shell"
     },
     "PlainsZebra": {
       "detail": "skin"
@@ -2444,27 +2468,6 @@
     },
     "Zalambdalestes": {
       "detail": "skin"
-    },
-    "MegalodonCucullatus": {
-      "detail": "shell"
-    },
-    "PlagiostomaGiganteum": {
-      "detail": "shell"
-    },
-    "CrassostreaGigantissima": {
-      "detail": "shell"
-    },
-    "PinnaNobilis": {
-      "detail": "shell"
-    },
-    "PinctadaMargaritifera": {
-      "detail": "shell"
-    },
-    "EnsisSiliqua": {
-      "detail": "shell"
-    },
-    "CalyptogenaMagnifica": {
-      "detail": "shell"
     }
   }
 }

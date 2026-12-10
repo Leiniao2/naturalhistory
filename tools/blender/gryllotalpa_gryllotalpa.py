@@ -14,6 +14,7 @@ Usage:
 Output: Assets/Resources/Models/Species/MoleCricket.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -72,6 +73,24 @@ def build():
         ((0.07, -0.04), (0.17, 0.12, BASE + 0.08), (0.20, 0.24, 0.025), (0.21, 0.30), 2,
          (0.025, 0.02, 0.01, 0.005)),
     ], HIP, LEG, radii=(0.016, 0.013, 0.008, 0.005), tarsi=3, spines=3)
+    # the forewings' veins: a leathery tegmen (opaque) draped over the top of each, with the
+    # long dark veins and the irregular net between them of a cricket's forewing
+    rx, ry, rz = 0.07, 0.13, 0.018
+    span = 2 * ry * 0.95
+
+    def teg_chord(u):
+        hw = max(0.95 * rx * math.sqrt(max(0.0, 1 - (2 * u - 1) ** 2)), rx * 0.03)
+        return (-hw, hw)
+
+    def teg_dome(u, v):  # the ellipsoid's top, as a lift over the wing plane (its equator)
+        f, b = teg_chord(u)
+        dx, dy = -(f + (b - f) * v), u * span - span / 2
+        return rz * math.sqrt(max(0.0, 1 - (dx / rx) ** 2 - (dy / ry) ** 2)) + 0.003
+
+    ik.place_wing(mb, lambda: ik.wing(span, teg_chord, lambda u, v: ik.darker(WING, 1.08 - 0.12 * v), nu=12, nv=6,
+                                      thickness=0.002, bend=teg_dome, vein_col=(0.20, 0.13, 0.07), vein_w=0.0015,
+                                      venation=dict(preset="tegmen", n_long=6, cross=0.075, depth=1, samples=28), seed=141),
+                  hinge=(0.05, 0.02 - span / 2, BASE + 0.135), sweep=90)
     return ik.ground_finish(mb, "MoleCricket", HIP, roughness=0.6, feet=feet[-4:])
 
 

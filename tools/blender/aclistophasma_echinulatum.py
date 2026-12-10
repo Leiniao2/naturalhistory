@@ -4,7 +4,7 @@ million years old; an early stick insect) for map colonies (Ground style, mapLeg
 
 A long, slender stick insect about 5.6 cm long with short antennae, long legs whose femora
 carry rows of spines, wings folded flat along the back (short leathery forewings and long
-hind wings), and a fringe of flat, leaf-like side extensions on the abdominal segments edged
+hind wings, opaque, with irregular dark veins from nh_venation "tegmen"), and a fringe of flat, leaf-like side extensions on the abdominal segments edged
 with little spicules, giving it the outline of a fern frond. Green-brown with paler lobes.
 Faces -Y, pivot on the ground.
 
@@ -52,13 +52,19 @@ def build():
                 k.tube_col(w.mb, [p, p + Vector((s * 0.012, 0.004, 0.0))], [0.003, 0.0], DARK, sides=3)
             k.tube_col(w.mb, [tip, tip + Vector((s * 0.01, 0.01, 0))], [0.003, 0.0], DARK, sides=3)
     # wings folded along the back: short forewing, long hind wing band reaching mid-abdomen
-    wc = k.veined(WING, VEIN, VEIN, cross=60.0)
+    wc = k.veined(WING, VEIN, VEIN)
     for s in (-1, 1):
         hw = [(0, -0.16, zc + 0.03), (s * 0.034, -0.13, zc + 0.028), (s * 0.03, 0.30, zc + 0.024), (0, 0.34, zc + 0.03)]
         w.mb.add(nh.flat_panel(hw if s > 0 else list(reversed(hw)), thickness=0.006),
                  lambda co, n: wc(min(1.0, (co.y + 0.16) / 0.5), 0.5))
+        k.veins_over(w.mb, k.outline_frame([(abs(x), y, z) for x, y, z in hw]),
+                     dict(preset="tegmen", n_long=4, cross=0.06, depth=1), 5 + (s > 0), VEIN, 0.0012, 0.0095,
+                     mirror=s < 0, max_cross=50)
         fw = [(0, -0.20, zc + 0.04), (s * 0.04, -0.17, zc + 0.036), (s * 0.034, -0.06, zc + 0.034), (0, -0.04, zc + 0.04)]
         w.mb.add(nh.flat_panel(fw if s > 0 else list(reversed(fw)), thickness=0.008), k.shade((0.28, 0.24, 0.12)))
+        k.veins_over(w.mb, k.outline_frame([(abs(x), y, z) for x, y, z in fw]),
+                     dict(preset="tegmen", n_long=4, cross=0.08, depth=1), 7 + (s > 0), (0.14, 0.12, 0.06), 0.0012,
+                     0.012, mirror=s < 0, max_cross=30)
         k.antenna(w.mb, (s * 0.01, -0.57, zc + 0.01), (s * 0.4, -1.0, 0.1), 0.09, 0.004, DARK, curl=0.05)
         k.tube_col(w.mb, [(s * 0.005, 0.60, zc), (s * 0.02, 0.62, zc + 0.005)], [0.005, 0.0], DARK, sides=4)  # cerci
     # long legs: forelegs far forward beside the head, hind legs far back; spiny femora

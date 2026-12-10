@@ -49,6 +49,10 @@ def smoothstep(e0, e1, x):
 # (Other marks: jaws 0.5..0.995, bare skin 0.3, tree crowns < 0.02.)
 HORN_ALPHA = 0.11
 IVORY_ALPHA = 0.17
+# Insect wing membranes: vertex alpha marking the parts the MapFeature shader draws see-through
+# (ClipMembrane: a screen-door dither, the shader being opaque); the veins over them stay solid.
+# nh_venation lays out the veins. MeshBuilder.add(..., alpha=WING_ALPHA).
+WING_ALPHA = 0.42
 
 
 def horn_gradient(root, tip, base_col, tip_col, start=0.15):

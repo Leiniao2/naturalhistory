@@ -64,12 +64,17 @@ def build():
             a = k + Vector((s * 0.01, 0.08, -0.03))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.05, -0.005))], [0.008, 0.007, 0.005, 0.003], LEG, tarsi=4, claw=False,
                    spines=2, spine_col=(0.2, 0.14, 0.08))
-    veins = [[(0, 0.2), (0.95, 0.25)], [(0.05, 0.55), (0.95, 0.6)], [(0.4, 0.3), (0.9, 0.85)]]
+    # hairy, opaque wings: a caddisfly's long, forking veins with few crossveins, fine and only a
+    # little darker than the hairs, so they show faintly through the mottling
+    fore_veins = dict(n_long=7, forks=0.8, cross=0.12, open_cells=99.0, depth=0, wobble=0.010, samples=40)
+    hind_veins = dict(n_long=8, forks=0.6, cross=0.16, open_cells=99.0, depth=0, wobble=0.010, samples=36)
     ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.18, offset=0.25, tip_round=0.25, root=0.35, skew=0.4), fore_col,
-                                      nu=20, nv=8, veins=veins, vein_col=(0.30, 0.22, 0.14), vein_w=0.003, thickness=0.006),
+                                      nu=20, nv=8, vein_col=(0.34, 0.28, 0.22), vein_w=0.0017, thickness=0.006,
+                                      venation=fore_veins, seed=71),
                   hinge=(0.04, -0.13, 0.04), sweep=10, lift=6)
     ik.place_wing(mb, lambda: ik.wing(0.52, ik.ellipse_chord(0.22, offset=0.2, tip_round=0.35, root=0.3, skew=0.2), hind_col,
-                                      nu=16, nv=6, thickness=0.005),
+                                      nu=16, nv=6, thickness=0.005, vein_col=(0.52, 0.46, 0.38), vein_w=0.0014,
+                                      venation=hind_veins, seed=72),
                   hinge=(0.035, -0.06, 0.03), sweep=28, lift=4)
     return ik.flier_finish(mb, "GreatRedSedge", roughness=0.7)
 

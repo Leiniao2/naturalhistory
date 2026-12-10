@@ -3,9 +3,12 @@ Procedural monarch butterfly (Danaus plexippus) for map swarms.
 
 Mid-flap, wings open in a shallow V. Each wing is a stack of concentric thin
 slabs so the pattern stays crisp on both sides without a dense grid: a black
-base, the bright orange field inset from it, bold black veins radiating from
-the root, then the two rows of small white spots in the black border and the
-orange spots near the forewing tip. Black body with white dots, clubbed
+base, the bright orange field inset from it, the bold black veins (the real
+nymphalid plan, gently and unevenly curved: the closed discal cell with its
+angled end, the radial veins branching off its front - three on one stalk
+toward the apex - the medial veins from its end, the cubital veins from its back
+and the anal vein from the root; see venation()), then the two rows of small white
+spots in the black border and the orange spots near the forewing tip. Black body with white dots, clubbed
 antennae, legs tucked under the thorax.
 Faces -Y, pivot at the body centre (flier).
 
@@ -16,6 +19,7 @@ Output: Assets/Resources/Models/Species/MonarchButterfly.fbx
 """
 
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -99,31 +103,80 @@ def ribbon(points, w0, w1, thickness):
     return slab([tuple(p) for p in left + right[::-1]], thickness)
 
 
-def curve(a, b, bend, n=6):
-    """Points from a to b bowed sideways by `bend` (fraction of the length)."""
-    a, b = v2(a), v2(b)
-    d = b - a
-    nrm = Vector((-d.y, d.x))
-    return [tuple(a + d * t + nrm * (bend * 4 * t * (1 - t))) for t in (i / (n - 1) for i in range(n))]
+def along(pts, t):
+    """The point a fraction t of the way along a polyline (by length)."""
+    pts = [v2(p) for p in pts]
+    seg = [(b - a).length for a, b in zip(pts, pts[1:])]
+    d = max(0.0, min(1.0, t)) * sum(seg)
+    for i, sl in enumerate(seg):
+        if d <= sl or i == len(seg) - 1:
+            return pts[i].lerp(pts[i + 1], min(1.0, d / sl) if sl > 0 else 0.0)
+        d -= sl
+    return pts[-1]
 
 
-def build_wing(outline, outer, anchor, k, cell_end, veins, apex_spots=()):
-    """Returns [(bmesh, colour)] for one right wing, in wing space.
-    veins: (outline index, edge, t) - each vein runs from point t along the discal cell's
-    front ('f') or back ('b') edge out to that margin point, like the real wing venation."""
+def margin_point(outline, idx):
+    """Point on the outline at a fractional index (between outline[i] and outline[i + 1])."""
+    i = min(int(idx), len(outline) - 2)
+    return v2(outline[i]).lerp(v2(outline[i + 1]), idx - i)
+
+
+def venation(outline, root, cell_f, cell_b, veins, seed, col=BLACK, w=(0.0075, 0.0058, 0.0034),
+             thickness=T_VEIN):
+    """[(bmesh, colour)]: a butterfly's veins in wing space. The discal cell runs from `root` to
+    its front corner cell_f and back corner cell_b and is closed by the angled discocellular
+    vein; veins: (margin index (fractional), base, t[, bend]) each run out to the margin from a
+    point a fraction t along their base: 'f' / 'b' the cell's front / back edge, 'e' its closing
+    vein, 'r' the root, or an int k - branching off the k-th vein of the list. Every vein is
+    bowed and wavers a little by its own amount (seeded), so the plan is the real one but never
+    ruled. w: half widths of the cell's veins, and of the others at their base and tip."""
+    rnd = random.Random(seed)
+
+    def bow(a, b, bend, n=8):
+        a, b = v2(a), v2(b)
+        d = b - a
+        nrm = Vector((-d.y, d.x))
+        wave = rnd.uniform(-0.035, 0.035)
+        return [a + d * t + nrm * (bend * 4 * t * (1 - t) + wave * math.sin(2 * math.pi * t) * t * (1 - t) * 4)
+                for t in (i / (n - 1) for i in range(n))]
+
+    root, cell_f, cell_b = v2(root), v2(cell_f), v2(cell_b)
+    front = bow(root, cell_f, -0.04 + rnd.uniform(-0.015, 0.015))
+    back = bow(root, cell_b, 0.10 + rnd.uniform(-0.02, 0.02))
+    mid = cell_f.lerp(cell_b, 0.5 + rnd.uniform(-0.1, 0.1)).lerp(root, 0.10 + rnd.uniform(0.0, 0.06))
+    end = [cell_f, cell_f.lerp(mid, 0.5), mid, mid.lerp(cell_b, 0.5), cell_b]
+    edges = {"f": front, "b": back, "e": end, "r": [root, root]}
+    parts = [(ribbon(front, w[0], w[0] * 0.85, thickness), col), (ribbon(back, w[0], w[0] * 0.85, thickness), col),
+             (ribbon(end, w[0] * 0.75, w[0] * 0.75, thickness), col)]
+    drawn = []
+    for spec in veins:
+        idx, base, t = spec[:3]
+        bend = spec[3] if len(spec) > 3 else rnd.uniform(-0.05, 0.05)
+        src = drawn[base] if isinstance(base, int) else edges[base]
+        pts = bow(along(src, t), margin_point(outline, idx), bend)
+        drawn.append(pts)
+        w0 = w[1] * (0.8 if isinstance(base, int) else 1.0)
+        parts.append((ribbon(pts, w0, w[2], thickness), col))
+    return parts
+
+
+# Monarch veins: Sc, R1, R2; R3-R5 on one stalk to the apex; M1-M3; Cu1, Cu2; 2A
+FORE_VEINS = [(2.3, "f", 0.30), (3.0, "f", 0.55), (3.6, "f", 0.80), (5.0, "f", 1.0, 0.03),
+              (4.3, 3, 0.45), (6.0, 3, 0.30), (7.0, "e", 0.10), (8.0, "e", 0.55), (9.0, "e", 1.0),
+              (10.0, "b", 0.80), (11.0, "b", 0.48), (12.4, "r", 0.0, 0.06)]
+HIND_VEINS = [(1.6, "f", 0.25, -0.08), (3.0, "f", 1.0), (4.0, "e", 0.15), (5.0, "e", 0.6), (6.0, "e", 1.0),
+              (7.0, "b", 0.75), (8.0, "b", 0.42), (9.0, "r", 0.0, 0.05), (10.0, "r", 0.0, 0.08)]
+
+
+def build_wing(outline, outer, anchor, k, cell, veins, seed, apex_spots=()):
+    """Returns [(bmesh, colour)] for one right wing, in wing space. cell: the discal cell's
+    front and back corners; veins: see venation()."""
     parts = [(slab(outline, T_BASE), BLACK)]
     field = inset(outline, anchor, k)
     parts.append((slab(field, T_ORANGE), lambda co, n: nh.lerp(ORANGE, ORANGE_DEEP,
                                                                max(0.0, 1.0 - co.length / 0.25))))
     root = v2(anchor) * 0.6 + v2(outline[0]) * 0.4
-    cell = {"f": curve(root, cell_end, 0.10, 8), "b": curve(root, cell_end, -0.10, 8)}
-    for edge in cell.values():
-        parts.append((ribbon(edge, 0.0085, 0.0065, T_VEIN), BLACK))
-    for idx, edge, t in veins:
-        pts = cell[edge]
-        base = v2(pts[min(int(t * (len(pts) - 1)), len(pts) - 1)])
-        tip = v2(outline[idx])
-        parts.append((ribbon(curve(base, tip, 0.02 if edge == "f" else -0.02), 0.0070, 0.0042, T_VEIN), BLACK))
+    parts += venation(outline, root, cell[0], cell[1], veins, seed)
     # white spots: two rows in the black border along the outer margin
     lo, hi = outer
     margin = outline[lo:hi + 1]
@@ -182,17 +235,15 @@ def build_body(mb):
 def build():
     mb = nh.MeshBuilder()
     build_body(mb)
-    fore_veins = [(2, "f", 0.45), (3, "f", 0.75), (4, "f", 1.0), (5, "f", 1.0), (7, "b", 1.0),
-                  (9, "b", 1.0), (10, "b", 0.7), (12, "b", 0.4), (13, "b", 0.15)]
-    hind_veins = [(2, "f", 0.35), (3, "f", 0.7), (4, "f", 1.0), (5, "f", 1.0), (6, "b", 1.0),
-                  (7, "b", 1.0), (8, "b", 0.75), (9, "b", 0.45), (10, "b", 0.2)]
     apex = [((0.468, -0.312), 0.015, ORANGE), ((0.505, -0.285), 0.013, ORANGE),
             ((0.532, -0.248), 0.012, ORANGE), ((0.432, -0.312), 0.010, ORANGE),
             ((0.500, -0.212), 0.009, WHITE)]
     for mirror in (False, True):
-        place(build_wing(FOREWING, FORE_OUTER, FORE_ANCHOR, FORE_INSET, (0.30, -0.13), fore_veins, apex),
+        place(build_wing(FOREWING, FORE_OUTER, FORE_ANCHOR, FORE_INSET, ((0.31, -0.165), (0.29, -0.085)),
+                         FORE_VEINS, 1 + mirror, apex),
               mb, mirror, lift_deg=22, hinge=(0.025, -0.025, 0.020), sweep_deg=-4)
-        place(build_wing(HINDWING, HIND_OUTER, HIND_ANCHOR, HIND_INSET, (0.21, 0.13), hind_veins),
+        place(build_wing(HINDWING, HIND_OUTER, HIND_ANCHOR, HIND_INSET, ((0.22, 0.075), (0.20, 0.165)),
+                         HIND_VEINS, 3 + mirror),
               mb, mirror, lift_deg=16, hinge=(0.025, 0.005, 0.010), sweep_deg=2)
     return mb.to_object("MonarchButterfly", roughness=0.5)
 

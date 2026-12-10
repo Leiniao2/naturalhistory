@@ -3,9 +3,10 @@ Procedural Meganeura monyi (Carboniferous griffinfly) in level flight, for map c
 
 A giant dragonfly-like insect: huge compound eyes meeting on top of the head,
 a boxy forward-tilted thorax, a long ringed abdomen with paired cerci, and four
-long narrow wings held flat out. Each wing is a pale glassy membrane slab with
-thicker dark vein ribbons on top (the dense longitudinal veins plus a ladder of
-crossveins), so the venation stays crisp on both sides. Spiny legs are folded
+long narrow wings held flat out. Each wing is a smoky see-through membrane slab
+(nh_model.WING_ALPHA) threaded with fine vein ribbons standing proud of both faces:
+an irregular net of forking longitudinal veins, uneven crossveins and small polygonal
+cells (nh_venation), not a ruled ladder. Spiny legs are folded
 forward into a catching basket under the thorax.
 Faces -Y, pivot at the body centre (flier).
 
@@ -30,11 +31,13 @@ STRIPE = (0.62, 0.52, 0.24)      # ochre markings
 EYE = (0.10, 0.16, 0.14)
 EYE_SHEEN = (0.30, 0.42, 0.36)
 LEG = (0.09, 0.07, 0.05)
-MEMBRANE = (0.72, 0.75, 0.70)
+MEMBRANE = (0.62, 0.64, 0.62)    # smoky grey, and see-through (nh_model.WING_ALPHA)
 MEMBRANE_ROOT = (0.58, 0.46, 0.26)
-VEIN = (0.16, 0.12, 0.08)
+VEIN = (0.20, 0.18, 0.15)        # main veins: dark grey-brown
+VEIN_PALE = (0.38, 0.37, 0.34)   # crossveins: greyer and finer
 
-T_MEMBRANE, T_VEIN = 0.004, 0.0075
+T_MEMBRANE, T_VEIN = 0.004, 0.0060
+VEIN_W = 0.0019                  # half width of a main vein
 
 HEAD = Vector((0.0, -0.425, 0.035))
 THORAX = Vector((0.0, -0.27, 0.03))
@@ -178,34 +181,35 @@ def wing_edges(length, chord, base_chord, n=18):
 
 
 def build_wing(length, chord, base_chord, n_long, n_cross, seed):
-    """[(bmesh, colour)] for one right wing in wing space (root at the origin)."""
+    """[(bmesh, colour, alpha)] for one right wing in wing space (root at the origin): a smoky,
+    see-through membrane (nh_model.WING_ALPHA) under an irregular net of fine veins
+    (nh_venation "odonata": n_long main veins forking toward the margin, uneven crossveins and
+    small polygonal cells in the wide fields; n_cross scales how close the crossveins are)."""
+    import nh_venation
     lead, trail = wing_edges(length, chord, base_chord)
     outline = lead + trail[::-1]
+    back = trail + [lead[-1]]
+
+    def at(edge, x):
+        for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+            if x <= x1:
+                t = 0.0 if x1 - x0 < 1e-9 else max(0.0, min(1.0, (x - x0) / (x1 - x0)))
+                return y0 + (y1 - y0) * t
+        return edge[-1][1]
+
+    def pos(u, v):
+        x = lead[0][0] + u * (lead[-1][0] - lead[0][0])
+        f, b = at(lead, x), at(back, x)
+        return (x, f + (b - f) * v)
 
     def membrane_col(co, n):  # evaluated after placing: |x| is the distance out from the body
         return nh.lerp(MEMBRANE_ROOT, MEMBRANE, nh.smoothstep(0.03, 0.03 + length * 0.18, abs(co.x)))
 
-    parts = [(slab(outline, T_MEMBRANE), membrane_col)]
-    # costa: a heavier vein along the leading edge
-    parts.append((ribbon(lead[:-2:2], 0.0050, 0.0030, T_VEIN), VEIN))
-    # longitudinal veins fanning out from the root between the edges
-    rails = [lead[:-2]]
-    m = len(lead) - 2
-    for k in range(1, n_long + 1):
-        f = (k / (n_long + 1)) ** 1.15
-        pts = [(a[0], a[1] + (b[1] - a[1]) * f) for a, b in zip(lead[:m], trail[:m])]
-        rails.append(pts)
-        parts.append((ribbon(pts[::2], 0.0028, 0.0016, T_VEIN), VEIN))
-    # crossveins scattered between neighbouring veins
-    import random
-    rnd = random.Random(seed)
-    for _ in range(n_cross):
-        j = rnd.randrange(len(rails) - 1)
-        i = rnd.randrange(2, m - 1)
-        t = rnd.random()
-        a = v2(rails[j][i]).lerp(v2(rails[j][i + 1]), t)
-        b = v2(rails[j + 1][i]).lerp(v2(rails[j + 1][i + 1]), t)
-        parts.append((ribbon([tuple(a), tuple(b)], 0.0014, 0.0014, T_VEIN), VEIN))
+    parts = [(slab(outline, T_MEMBRANE), membrane_col, nh.WING_ALPHA)]
+    kw = dict(nh_venation.PRESETS["odonata"], n_long=n_long + 4, cross=0.022 * 24.0 / max(n_cross, 1))
+    for pts, w in nh_venation.veins(pos, seed=seed, **kw):
+        width = VEIN_W * (0.3 + 0.7 * w)
+        parts.append((ribbon([pos(u, v) for u, v in pts], width, width * 0.8, T_VEIN), nh.lerp(VEIN_PALE, VEIN, min(1.0, w)), 1.0))
     return parts
 
 
@@ -215,11 +219,11 @@ def place(parts, mb, mirror, hinge, sweep_deg, dihedral_deg):
          @ Matrix.Rotation(math.radians(sweep_deg), 4, "Z"))
     if mirror:
         m = Matrix.Scale(-1, 4, Vector((1, 0, 0))) @ m
-    for bm, col in parts:
+    for bm, col, alpha in parts:
         nh.transform(bm, m)
         if mirror:
             bmesh.ops.reverse_faces(bm, faces=bm.faces)
-        mb.add(bm, col, smooth=False)
+        mb.add(bm, col, smooth=False, alpha=alpha)
 
 
 def build():
@@ -231,11 +235,11 @@ def build():
     fore = build_wing(0.80, 0.115, 0.115, 6, 22, 1)
     hind = build_wing(0.76, 0.120, 0.200, 6, 22, 2)
     for mirror in (False, True):
-        place([(bm.copy(), c) for bm, c in fore], mb, mirror,
+        place([(bm.copy(), c, a) for bm, c, a in fore], mb, mirror,
               hinge=(0.025, -0.300, 0.095), sweep_deg=-5, dihedral_deg=4)
-        place([(bm.copy(), c) for bm, c in hind], mb, mirror,
+        place([(bm.copy(), c, a) for bm, c, a in hind], mb, mirror,
               hinge=(0.025, -0.225, 0.090), sweep_deg=5, dihedral_deg=3)
-    for bm, _ in fore + hind:
+    for bm, _, _ in fore + hind:
         bm.free()
     obj = mb.to_object("Meganeura", roughness=0.4)
     centre = Vector((0.0, (HEAD.y - 0.08 + ABD_START.y + ABD_LEN + 0.07) / 2, 0.03))

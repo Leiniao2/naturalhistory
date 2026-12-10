@@ -25,7 +25,7 @@ BLACK = (0.07, 0.06, 0.06)
 GREY = (0.42, 0.40, 0.36)
 LEG = (0.10, 0.08, 0.07)
 EYE = (0.20, 0.16, 0.10)
-WING = (0.42, 0.32, 0.22)
+WING = (0.44, 0.35, 0.25)        # smoky brown, see-through (nh_model.WING_ALPHA)
 VEIN = (0.15, 0.10, 0.06)
 A0, A1 = 0.02, 0.48
 
@@ -68,10 +68,11 @@ def build():
             a = k + Vector((s * 0.01, fwd, -0.07))
             ik.leg(mb, [h, k, a, a + Vector((0, fwd * 0.6 - 0.01, 0.02))], [0.013, 0.012, 0.009, 0.004], LEG, tarsi=4,
                    claw=True, spines=3)
-    fv = [[(0, 0.1), (0.95, 0.12)], [(0.05, 0.4), (0.92, 0.5)], [(0.3, 0.2), (0.6, 0.85)], [(0.65, 0.2), (0.85, 0.75)]]
     ik.place_wing(mb, lambda: ik.wing(0.55, ik.ellipse_chord(0.13, offset=0.25, tip_round=0.3, root=0.3, skew=0.2),
                                       lambda u, v: ik.darker(WING, 1.0 - 0.3 * u),
-                                      nu=14, nv=5, veins=fv, vein_col=VEIN, vein_w=0.003),
+                                      nu=14, nv=5, vein_col=VEIN, vein_w=0.0021, clear=True,
+                                      # a fly's few veins: long veins, a handful of closed cells
+                                      venation=dict(preset="sparse", n_long=6, cross=0.15, samples=40), seed=91),
                   hinge=(0.06, -0.12, 0.06), sweep=22, lift=12)
     return ik.flier_finish(mb, "GiantRobberFly", roughness=0.5)
 

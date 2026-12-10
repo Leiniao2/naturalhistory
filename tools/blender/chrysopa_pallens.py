@@ -4,11 +4,11 @@ Procedural green lacewing (Chrysopa pallens) in flight, for map swarms.
 A delicate pale green insect: small head with big golden-copper compound eyes,
 a row of tiny black spots on the face, long thread-like antennae swept forward,
 a narrow thorax and a long slender abdomen. Four large oval wings are spread
-flat, the forewings slightly longer and swept forward. Each wing is a pale
-whitish-green membrane slab (the clear membrane, made a little opaque) with
-thicker green vein ribbons on both sides: the costa with its ladder of costal
-crossveins, the radial veins, the two step-like rows of gradate veins and the
-forked veins running out to the margin. Thin pale legs hang under the thorax.
+flat, the forewings slightly longer and swept forward. Each wing is a clear,
+faintly green see-through membrane (nh_model.WING_ALPHA) threaded with fine green
+vein ribbons: an irregular net (nh_venation "net") of long veins forking toward the
+margin, uneven crossveins and small cells, each wing its own. Thin pale legs hang
+under the thorax.
 Faces -Y, pivot at the body centre (flier).
 
 Usage:
@@ -18,7 +18,6 @@ Output: Assets/Resources/Models/Species/GreenLacewing.fbx
 """
 
 import math
-import random
 import sys
 from pathlib import Path
 
@@ -35,9 +34,9 @@ EYE = (0.78, 0.50, 0.14)
 EYE_SHEEN = (0.96, 0.78, 0.38)
 ANTENNA = (0.62, 0.66, 0.36)
 LEG = (0.62, 0.80, 0.42)
-MEMBRANE = (0.82, 0.93, 0.76)    # glassy membrane, shown as a pale whitish green
-VEIN = (0.36, 0.66, 0.22)
-VEIN_DARK = (0.22, 0.46, 0.14)
+MEMBRANE = (0.74, 0.82, 0.70)    # glassy, faintly green: see-through (nh_model.WING_ALPHA)
+VEIN = (0.30, 0.52, 0.18)        # main veins: green, as in the living insect
+VEIN_DARK = (0.30, 0.40, 0.22)   # crossveins: finer, duller
 
 T_MEMBRANE, T_VEIN = 0.003, 0.006
 
@@ -162,69 +161,35 @@ def wing_edges(length, chord, n=24):
     return lead, trail
 
 
-def lerp2(a, b, f):
-    return (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
-
-
 def build_wing(length, chord, seed):
-    """[(bmesh, colour)] for one right wing in wing space (root at the origin)."""
+    """[(bmesh, colour, alpha)] for one right wing in wing space (root at the origin): a clear,
+    faintly green see-through membrane (nh_model.WING_ALPHA) under an irregular net of fine green
+    veins (nh_venation "net": the long veins forking toward the margin, uneven crossveins - the
+    costal ladder, the stepped gradate rows - and small cells, not a ruled ladder)."""
+    import nh_venation
     lead, trail = wing_edges(length, chord)
-    n = len(lead) - 1
     outline = lead + trail[::-1][1:-1]
-    parts = [(slab(outline, T_MEMBRANE), MEMBRANE)]
-    rnd = random.Random(seed)
+    back = trail[:-1] + [lead[-1]]
 
-    # vein rails between the leading edge (f=0) and the trailing edge (f=1)
-    def rail(f, i0=0, i1=n):
-        return [lerp2(lead[i], trail[i], f) for i in range(i0, i1 + 1)]
+    def at(edge, x):
+        for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
+            if x <= x1:
+                t = 0.0 if x1 - x0 < 1e-9 else max(0.0, min(1.0, (x - x0) / (x1 - x0)))
+                return y0 + (y1 - y0) * t
+        return edge[-1][1]
 
-    costa = rail(0.0, 0, n - 1)
-    sub = rail(0.10, 0, n - 3)
-    radius = rail(0.20, 0, n - 2)
-    parts.append((ribbon(costa, 0.0040, 0.0022, T_VEIN), VEIN))
-    parts.append((ribbon(sub[::2] + sub[-1:], 0.0030, 0.0018, T_VEIN), VEIN))
-    parts.append((ribbon(radius[::2] + radius[-1:], 0.0032, 0.0018, T_VEIN), VEIN))
-    # ladder of costal crossveins between the costa and the subcosta
-    for i in range(1, n - 3):
-        for t in (0.0,):
-            a = v2(costa[i]).lerp(v2(costa[i + 1]), t)
-            b = v2(sub[i]).lerp(v2(sub[i + 1]), t)
-            parts.append((ribbon([tuple(a), tuple(b)], 0.0012, 0.0012, T_VEIN), VEIN))
-    # radial sector: veins branching off the radius and running back to the margin
-    long_f = [0.36, 0.52, 0.68, 0.84]
-    rails = [radius]
-    for k, f in enumerate(long_f):
-        i0 = 1 + k
-        pts = [radius[i0]] + rail(f, i0 + 2, n - 1 - (k > 1))
-        rails.append(pts)
-        parts.append((ribbon(pts[:1] + pts[1::2] + pts[-1:], 0.0026, 0.0014, T_VEIN), VEIN))
-    # cubitus along the hind part of the wing base
-    cub = rail(0.92, 0, int(n * 0.55))
-    parts.append((ribbon(cub[::2], 0.0026, 0.0014, T_VEIN), VEIN))
-    # crossveins and two stepped rows of gradate veins between the longitudinal veins
-    for j in range(len(long_f)):
-        a_rail, b_rail = rails[j], rails[j + 1]
-        for g in (0.45, 0.70):
-            ia = min(int(len(a_rail) * g) + j, len(a_rail) - 2)
-            ib = min(int(len(b_rail) * g) + j, len(b_rail) - 2)
-            parts.append((ribbon([a_rail[ia], b_rail[ib]], 0.0013, 0.0013, T_VEIN), VEIN_DARK))
-        for _ in range(3):
-            t = rnd.uniform(0.15, 0.95)
-            ia = min(int(len(a_rail) * t), len(a_rail) - 1)
-            ib = min(int(len(b_rail) * t), len(b_rail) - 1)
-            parts.append((ribbon([a_rail[ia], b_rail[ib]], 0.0011, 0.0011, T_VEIN), VEIN))
-    # small forks running out to the hind margin and round the tip
-    for i in range(3, n, 2):
-        base = lerp2(lead[i], trail[i], 0.84 if i > n * 0.45 else 0.92)
-        tip = trail[i]
-        mid = lerp2(base, tip, 0.55)
-        parts.append((ribbon([base, mid], 0.0011, 0.0011, T_VEIN), VEIN))
-        for d in (-1, 1):
-            end = (tip[0] + d * 0.011, tip[1])
-            parts.append((ribbon([mid, end], 0.0010, 0.0008, T_VEIN), VEIN))
-    for i in range(n - 4, n):
-        base = lerp2(lead[i], trail[i], 0.3)
-        parts.append((ribbon([radius[min(i, len(radius) - 1)], lead[i + 1]], 0.0011, 0.0009, T_VEIN), VEIN))
+    def pos(u, v):
+        x = lead[0][0] + u * (lead[-1][0] - lead[0][0]) * 0.985
+        f, b = at(lead, x), at(back, x)
+        return (x, f + (b - f) * v)
+
+    parts = [(slab(outline, T_MEMBRANE), MEMBRANE, nh.WING_ALPHA)]
+    for pts, w in nh_venation.veins(pos, seed=seed, **dict(nh_venation.PRESETS["net"], cross=0.07), max_cross=400):
+        if len(pts) > 6:  # long veins: every 6th sample is smooth enough, and keeps the swarm light
+            pts = pts[:-1:6] + pts[-1:]
+        width = 0.0021 * (0.35 + 0.65 * min(1.0, w))
+        parts.append((ribbon([pos(u, v) for u, v in pts], width, width * 0.8, T_VEIN),
+                      nh.lerp(VEIN_DARK, VEIN, min(1.0, w)), 1.0))
     return parts
 
 
@@ -234,11 +199,11 @@ def place(parts, mb, mirror, hinge, sweep_deg, dihedral_deg):
          @ Matrix.Rotation(math.radians(sweep_deg), 4, "Z"))
     if mirror:
         m = Matrix.Scale(-1, 4, Vector((1, 0, 0))) @ m
-    for bm, col in parts:
+    for bm, col, alpha in parts:
         nh.transform(bm, m)
         if mirror:
             bmesh.ops.reverse_faces(bm, faces=bm.faces)
-        mb.add(bm, col, smooth=False)
+        mb.add(bm, col, smooth=False, alpha=alpha)
 
 
 def build():
@@ -247,15 +212,11 @@ def build():
     build_thorax(mb)
     build_abdomen(mb)
     build_legs(mb)
-    fore = build_wing(0.56, 0.20, 1)
-    hind = build_wing(0.50, 0.17, 2)
-    for mirror in (False, True):
-        place([(bm.copy(), c) for bm, c in fore], mb, mirror,
+    for mirror in (False, True):  # each wing its own vein net
+        place(build_wing(0.56, 0.20, 1 + 2 * mirror), mb, mirror,
               hinge=(0.018, -0.180, 0.030), sweep_deg=-12, dihedral_deg=8)
-        place([(bm.copy(), c) for bm, c in hind], mb, mirror,
+        place(build_wing(0.50, 0.17, 2 + 2 * mirror), mb, mirror,
               hinge=(0.018, -0.135, 0.026), sweep_deg=8, dihedral_deg=6)
-    for bm, _ in fore + hind:
-        bm.free()
     obj = mb.to_object("GreenLacewing", roughness=0.4)
     centre = Vector((0.0, (HEAD.y - 0.03 + ABD_START.y + ABD_LEN) / 2, 0.01))
     for v in obj.data.vertices:

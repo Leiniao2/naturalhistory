@@ -27,8 +27,8 @@ ORANGE = (0.95, 0.62, 0.10)
 BROWN = (0.16, 0.08, 0.04)
 THORAX = (0.10, 0.06, 0.04)
 LEG = (0.62, 0.36, 0.12)
-WING = (0.80, 0.68, 0.45)
-VEIN = (0.30, 0.18, 0.08)
+WING = (0.66, 0.52, 0.32)        # smoky amber-brown, see-through (nh_model.WING_ALPHA)
+VEIN = (0.26, 0.15, 0.07)
 EYE = (0.08, 0.05, 0.03)
 ABD0, ABD1 = 0.02, 0.50
 
@@ -74,12 +74,14 @@ def build():
             k = h + Vector((s * 0.07, d, -0.04))
             a = k + Vector((s * 0.01, 0.07, -0.06))
             ik.leg(mb, [h, k, a, a + Vector((0, 0.05, -0.01))], [0.014, 0.012, 0.009, 0.005], LEG, tarsi=3)
-    fv = [[(0, 0.08), (1, 0.12)], [(0, 0.35), (0.8, 0.35)], [(0.1, 0.65), (0.7, 0.6)], [(0.55, 0.12), (0.6, 0.6)]]
+    # a wasp's few veins: a strong front margin, the long veins closing a handful of big cells
+    fore_veins = dict(preset="sparse", samples=40)
+    hind_veins = dict(preset="sparse", n_long=4, cross=0.22, samples=32)
     ik.place_wing(mb, lambda: ik.wing(0.58, ik.ellipse_chord(0.16, offset=0.25, tip_round=0.3, root=0.35), WING,
-                                      nu=12, nv=5, veins=fv, vein_col=VEIN, vein_w=0.003),
+                                      nu=12, nv=5, vein_col=VEIN, vein_w=0.0022, clear=True, venation=fore_veins, seed=101),
                   hinge=(0.07, -0.20, 0.09), sweep=22, lift=22)
     ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.12, offset=0.25, tip_round=0.3, root=0.4), WING,
-                                      nu=10, nv=4, veins=fv[:2], vein_col=VEIN, vein_w=0.003),
+                                      nu=10, nv=4, vein_col=VEIN, vein_w=0.0020, clear=True, venation=hind_veins, seed=102),
                   hinge=(0.07, -0.12, 0.08), sweep=34, lift=18)
     return ik.flier_finish(mb, "GiantHornet", roughness=0.45)
 

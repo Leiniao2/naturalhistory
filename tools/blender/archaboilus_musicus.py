@@ -77,8 +77,9 @@ def build():
     # tent of leafy forewings over the back, reaching well past the abdomen
     ik.place_wing(mb, lambda: ik.wing(0.78, ik.ellipse_chord(0.20, offset=0.97, tip_round=0.3, root=0.7),
                                       teg_col, nu=16, nv=6,
-                                      veins=[[(0, 0.2), (1, 0.25)], [(0, 0.45), (0.98, 0.5)], [(0, 0.7), (0.9, 0.7)]],
-                                      vein_col=VEIN, vein_w=0.003),
+                                      vein_col=VEIN, vein_w=0.0022,
+                                      # leathery tegmina (opaque): long veins and a fine irregular net
+                                      venation=dict(preset="tegmen", samples=48, max_cross=500), seed=5),
                   hinge=(0.0, -0.22, BASE + 0.18), sweep=90, lift=-55)
     return ik.ground_finish(mb, "Archaboilus", HIP, roughness=0.5, feet=feet)
 

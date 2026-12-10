@@ -4,7 +4,8 @@ Procedural Protereisma permianum (Early Permian mayfly, wingspan ~2-3 cm) for ma
 A Permian 'proto-mayfly' from Kansas: unlike living mayflies its fore and hind wings were
 almost the same size and shape, held out to the sides, with a dense net of veins; a slim,
 ringed abdomen ends in three long tail filaments, the head has big eyes and short
-antennae, and the legs are slender. Smoky, glassy wings with brown veins, amber body.
+antennae, and the legs are slender. Smoky, glassy see-through wings (nh_model.WING_ALPHA)
+with an irregular net of fine brown veins (nh_venation "net"), amber body.
 Reuses the wing grid of nh_car_palaeodicty. Faces -Y, pivot at the body centre (Swarm).
 
 Usage:
@@ -25,19 +26,15 @@ import nh_car_palaeodicty as pd  # noqa: E402
 BODY = (0.46, 0.30, 0.14)
 BODY_RING = (0.70, 0.52, 0.26)
 EYE = (0.10, 0.08, 0.07)
-WING = (0.80, 0.80, 0.74)
+WING = (0.72, 0.72, 0.68)        # smoky glass, see-through
 WING_ROOT = (0.55, 0.42, 0.24)
-VEIN = (0.36, 0.26, 0.14)
+VEIN = (0.26, 0.18, 0.10)
+VENATION = dict(preset="net", n_long=8, cross=0.042)
 L, BR = 0.62, 0.032
 
 
 def wing_col(u, v):
-    c = nh.lerp(WING_ROOT, WING, nh.smoothstep(0.0, 0.18, u))
-    net = max(math.exp(-(((u * 14) % 1.0 - 0.5) / 0.12) ** 2), math.exp(-(((v * 6) % 1.0 - 0.5) / 0.15) ** 2))
-    c = nh.lerp(c, VEIN, 0.35 * net)
-    if v < 0.1:
-        c = nh.lerp(c, VEIN, 0.75)
-    return c
+    return nh.lerp(WING_ROOT, WING, nh.smoothstep(0.0, 0.18, u))
 
 
 def build():
@@ -71,7 +68,9 @@ def build():
     span = 0.62
     for sx in (-1, 1):
         for root_y, chord, sweep, sp in ((yh + L * 0.10, 0.17, 4, span), (yh + L * 0.24, 0.16, 12, span * 0.92)):
-            w = pd.wing_grid((x0, root_y, BR * 0.4), sp - x0, chord, sweep, wing_col, th=0.004)
+            w = pd.wing_grid((x0, root_y, BR * 0.4), sp - x0, chord, sweep, wing_col, th=0.003, nu=12, nv=4,
+                             clear=True, venation=VENATION, seed=1 + (sp < span) + 2 * (sx > 0), vein_col=VEIN,
+                             vein_w=0.0011, max_cross=90)
             mb.add(pd.mirror(w) if sx < 0 else w, smooth=False)
     obj = mb.to_object("Protereisma", roughness=0.45)
     vs = obj.data.vertices

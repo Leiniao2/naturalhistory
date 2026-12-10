@@ -24,7 +24,7 @@ from mathutils import Vector  # noqa: E402
 
 DARK = (0.10, 0.07, 0.05)
 ORANGE = (0.85, 0.35, 0.10)
-WING = (0.42, 0.40, 0.36)
+WING = (0.46, 0.44, 0.40)        # smoky grey, see-through (nh_model.WING_ALPHA)
 VEIN = (0.10, 0.08, 0.06)
 LEG = (0.16, 0.11, 0.07)
 
@@ -33,10 +33,9 @@ def wing_col(u, v):
     return nh.lerp(WING, (0.55, 0.52, 0.47), v * 0.6)
 
 
-def veins(n=5):
-    out = [[(0, 0.08 + 0.17 * k), (1.0 - 0.05 * k, 0.12 + 0.17 * k)] for k in range(n)]
-    out += [[(0.2 + 0.15 * k, 0.05), (0.25 + 0.15 * k, 0.95)] for k in range(5)]
-    return out
+# a dense net of dark veins: long veins forking toward the margin, many uneven crossveins
+FORE_VEINS = dict(preset="net", n_long=7, samples=48, max_cross=600)
+HIND_VEINS = dict(preset="net", n_long=10, samples=48, max_cross=600)  # the broad fan behind
 
 
 def build():
@@ -59,10 +58,12 @@ def build():
             ik.leg(mb, [h, k, a, a + Vector((0, 0.04, -0.02))], [0.012, 0.01, 0.007, 0.004], LEG, tarsi=3, claw=False)
     # hind wings: broad; forewings: long, narrower, ahead
     ik.place_wing(mb, lambda: ik.wing(0.58, ik.ellipse_chord(0.26, offset=0.2, tip_round=0.3, root=0.5, skew=0.05),
-                                      wing_col, nu=14, nv=6, veins=veins(6), vein_col=VEIN, vein_w=0.0025),
+                                      wing_col, nu=14, nv=6, vein_col=VEIN, vein_w=0.0019, clear=True,
+                                      venation=HIND_VEINS, seed=82),
                   hinge=(0.05, -0.10, 0.04), sweep=10, lift=6)
     ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.16, offset=0.3, tip_round=0.25, root=0.55),
-                                      wing_col, nu=14, nv=5, veins=veins(4), vein_col=VEIN, vein_w=0.0025),
+                                      wing_col, nu=14, nv=5, vein_col=VEIN, vein_w=0.0019, clear=True,
+                                      venation=FORE_VEINS, seed=81),
                   hinge=(0.05, -0.20, 0.05), sweep=-8, lift=9)
     return ik.flier_finish(mb, "Salmonfly", roughness=0.5)
 

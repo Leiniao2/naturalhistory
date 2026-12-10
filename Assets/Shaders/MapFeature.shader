@@ -9,7 +9,10 @@
 // hair on mammals (MapFeatureFur.cginc; World/AnimalFur sets it per renderer). Leaf clumps (vertex
 // colour alpha 0) get a procedural leaf texture (MapFeatureLeaves.cginc). _Jaw swings a marked
 // lower jaw open about its hinge (ApplyJaw; ColonyGroup.Jaw drives it). Horn and ivory (vertex
-// colour alpha 0.08..0.2) take no coat and have their own sheen (MapFeatureFur HornKind).
+// colour alpha 0.08..0.2) take no coat and have their own sheen (MapFeatureFur HornKind). Insect
+// wing membranes (vertex colour alpha 0.40..0.445, nh_model.WING_ALPHA) are see-through: the
+// shader is opaque, so a fixed screen-door pattern leaves out part of their pixels in every pass
+// (ClipMembrane), and the solid veins over them show against what lies behind.
 Shader "NaturalHistory/MapFeature"
 {
     Properties
@@ -112,6 +115,16 @@ Shader "NaturalHistory/MapFeature"
         #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
         TEXTURE2D(_DetailNormal);
         SAMPLER(sampler_DetailNormal);
+
+        // Insect wing membranes: drop the pixels of a 4x4 ordered dither above `keep` (a share)
+        static const float NHBayer[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+        bool IsMembrane(half alpha) { return alpha > 0.40 && alpha < 0.445; }
+        void ClipMembrane(half alpha, float2 pixel, float keep)
+        {
+            if (!IsMembrane(alpha)) return;
+            uint2 q = uint2(pixel) & 3;
+            clip(keep - (NHBayer[q.y * 4 + q.x] + 0.5) / 16.0);
+        }
 
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
@@ -217,6 +230,7 @@ Shader "NaturalHistory/MapFeature"
             half4 frag(Varyings i) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
+                ClipMembrane(i.color.a, i.positionCS.xy, 0.45);
                 float3 n = normalize(i.normalWS);
                 if (_DetailStrength > 0)
                 {
@@ -281,7 +295,13 @@ Shader "NaturalHistory/MapFeature"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            float4 vert(Attributes v) : SV_POSITION
+            struct ShadowVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                half   alpha      : COLOR;
+            };
+
+            ShadowVaryings vert(Attributes v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
                 NHAnimate(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide, v.flex, v.band);
@@ -293,10 +313,13 @@ Shader "NaturalHistory/MapFeature"
                 float3 lightDir = _LightDirection;
             #endif
                 float4 posCS = TransformWorldToHClip(ApplyShadowBias(posWS, normalWS, lightDir));
-                return ApplyShadowClamping(posCS);
+                ShadowVaryings o;
+                o.positionCS = ApplyShadowClamping(posCS);
+                o.alpha      = v.color.a;
+                return o;
             }
 
-            half4 frag() : SV_Target { return 0; }
+            half4 frag(ShadowVaryings i) : SV_Target { ClipMembrane(i.alpha, i.positionCS.xy, 0.3); return 0; } // a membrane casts a faint shadow
             ENDHLSL
         }
 
@@ -322,14 +345,23 @@ Shader "NaturalHistory/MapFeature"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
-            float4 vert(Attributes v) : SV_POSITION
+            struct DepthVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                half   alpha      : COLOR;
+            };
+
+            DepthVaryings vert(Attributes v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
                 float3 normalOS = float3(0, 1, 0);
                 NHAnimate(v.positionOS.xyz, normalOS, v.color.a, v.lashSide, v.flex, v.band);
-                return TransformObjectToHClip(v.positionOS.xyz);
+                DepthVaryings o;
+                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                o.alpha      = v.color.a;
+                return o;
             }
-            half4 frag() : SV_Target { return 0; }
+            half4 frag(DepthVaryings i) : SV_Target { ClipMembrane(i.alpha, i.positionCS.xy, 0.45); return 0; } // as the colour pass
             ENDHLSL
         }
     }

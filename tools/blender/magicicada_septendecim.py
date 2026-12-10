@@ -25,13 +25,23 @@ from mathutils import Vector  # noqa: E402
 BLACK = (0.04, 0.035, 0.03)
 RED = (0.85, 0.10, 0.04)
 ORANGE = (0.95, 0.48, 0.08)
-MEMBRANE = (0.80, 0.82, 0.80)
+MEMBRANE = (0.78, 0.80, 0.77)
+
+
+def costa(u, v):
+    return v < 0.13  # on the membrane grid's faces and corners (nv=8)
 
 
 def fore_col(u, v):
-    if v < 0.12:
-        return ORANGE                               # orange costal edge
+    if costa(u, v):
+        return ORANGE                               # orange costal edge (opaque)
     return MEMBRANE
+
+
+# glassy see-through membranes (nh_model.WING_ALPHA) with the cicada's few bright orange veins:
+# the long veins forking into the row of cells round the tip, a few crossveins
+FORE_VEINS = dict(preset="sparse", n_long=6, forks=0.6, cross=0.13, samples=40)
+HIND_VEINS = dict(preset="sparse", n_long=5, forks=0.4, cross=0.16, samples=32)
 
 
 def build():
@@ -56,14 +66,13 @@ def build():
             ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.011, 0.01, 0.007, 0.004], ORANGE, tarsi=2, claw=False)
     for x, y in ((0, -0.26), (-0.02, -0.24), (0.02, -0.24)):
         mb.add(nh.uv_ellipsoid((x, y + 0.01, 0.095), (0.008, 0.008, 0.006), 6, 4), RED)
-    veins_f = [[(0, 0.1), (1, 0.15)], [(0.0, 0.3), (0.45, 0.35), (0.98, 0.4)], [(0.0, 0.5), (0.5, 0.6), (0.96, 0.7)],
-               [(0.45, 0.35), (0.5, 0.6)], [(0.6, 0.15), (0.6, 0.9)], [(0.8, 0.15), (0.78, 0.9)]]
     ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.22, offset=0.2, tip_round=0.35, root=0.3, skew=0.25), fore_col,
-                                      nu=14, nv=6, veins=veins_f, vein_col=ORANGE, vein_w=0.003),
+                                      nu=14, nv=8, vein_col=ORANGE, vein_w=0.0024, clear=True, solid=costa,
+                                      venation=FORE_VEINS, seed=41),
                   hinge=(0.09, -0.16, 0.08), sweep=8, lift=10)
-    veins_h = [[(0, 0.1), (1, 0.2)], [(0, 0.4), (0.9, 0.5)], [(0.5, 0.15), (0.5, 0.9)]]
     ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.18, offset=0.2, tip_round=0.4, root=0.4, skew=0.2), MEMBRANE,
-                                      nu=10, nv=5, veins=veins_h, vein_col=ORANGE, vein_w=0.003),
+                                      nu=10, nv=5, vein_col=ORANGE, vein_w=0.0022, clear=True,
+                                      venation=HIND_VEINS, seed=42),
                   hinge=(0.08, -0.06, 0.06), sweep=25, lift=6)
     # the dark "W" near the forewing tips, as small dark marks on both wings
     return ik.flier_finish(mb, "PeriodicalCicada", roughness=0.45)
