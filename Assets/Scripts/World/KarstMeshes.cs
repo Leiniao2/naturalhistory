@@ -1214,93 +1214,117 @@ namespace NaturalHistory.World
             AddKarstFloor(b, rng, size, ground, towers.ConvertAll(t => (t.p, t.r * 0.9f)));
         }
 
-        // ---- Great stone forest (Shilin): groves of thick pale grey limestone blades over most of the
-        //      tile, sheer and deeply fluted, tapering only near their rounded or sharp tops, dark only
-        //      in the grooves; split by narrow winding corridors along the rock's curving joints, with
-        //      massive pillars here and there, clearings, trees in the corridors and a pool
+        // ---- Great stone forest (Shilin): ragged groves of tall limestone pillars over the whole
+        //      tile, out to its edges, of every build (stout columns, horns, thin fins), some alone,
+        //      some grown together in clumps, with winding lanes and glades between; their tops are
+        //      broken and uneven: lumpy crowns of knobs and horns of different heights, blunt rounded
+        //      tops, flat broken tables. Grey pavement, soil pockets and trees between, a pool
 
         static void AddGrandStoneForest(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
-            const int MaxBlades = 54;
             float a = size * 0.8660254f, seed = Range(rng, 0f, 100f);
-            float th = Range(rng, 0f, Mathf.PI);
-            var u = new Vector2(Mathf.Sin(th), Mathf.Cos(th)); var v = new Vector2(u.y, -u.x);
-            float sx = size * Range(rng, 0.15f, 0.19f), sy = size * Range(rng, 0.1f, 0.12f), gap = size * Range(rng, 0.016f, 0.022f);
-            float tall = size * Range(rng, 0.3f, 0.38f);
-            var groves = HexScatter(rng, rng.Next(3, 5), a * 0.46f, 0.28f * size, new List<Vector2>());
-            var reach = groves.ConvertAll(_ => size * Range(rng, 0.3f, 0.4f));
-            float Noise(Vector2 p, float f, float o) => Mathf.PerlinNoise(seed + o + p.x / size * f, seed - o + p.y / size * f);
+            float th = Range(rng, 0f, Mathf.PI); // the main joints: fins mostly run along them, loosely
+            var u = new Vector2(Mathf.Sin(th), Mathf.Cos(th));
+            float tall = size * Range(rng, 1.28f, 1.52f);
+            // several groves over the whole tile (the forest runs on into the next tile)
+            var groves = HexScatter(rng, rng.Next(4, 6), a * 0.8f, 0.34f * size, new List<Vector2>());
+            var reach = groves.ConvertAll(_ => size * Range(rng, 0.2f, 0.3f));
             float Grove(Vector2 p)
             {
                 float m = -1f;
                 for (int i = 0; i < groves.Count; i++)
                 {
                     var d = p - groves[i];
-                    m = Mathf.Max(m, 1f - d.magnitude / (reach[i] * (1f + 0.4f * (Noise(d, 6f, i) - 0.5f))));
+                    float rag = 1f + 0.6f * (Mathf.PerlinNoise(seed + d.x / size * 5f, seed + d.y / size * 5f) - 0.5f);
+                    m = Mathf.Max(m, 1f - d.magnitude / (reach[i] * rag));
                 }
                 return m;
             }
-            // a pool in a glade among the groves (Sword Peak Pond)
+            // a pool in a glade at the edge of a grove (Sword Peak Pond)
             Vector2? pool = null; float poolR = size * Range(rng, 0.07f, 0.09f);
             if (rng.NextDouble() < 0.75)
             {
                 float ang = Range(rng, 0f, Mathf.PI * 2f);
-                var q = groves[0] + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * reach[0] * 0.55f;
+                var q = groves[0] + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * reach[0] * 0.7f;
                 if (InHex(q, a * 0.7f)) pool = q;
             }
-            // the blocks between the joints: rows along u that bend and wander, spacing varying, each
-            // row's cross-joints staggered; clearings where a broad noise says so
-            var blocks = new List<(Vector2 c, float g, float along)>();
-            int nb = Mathf.CeilToInt(a * 1.3f / Mathf.Min(sx, sy));
-            for (int j = -nb; j <= nb; j++)
+
+            // the pillars: scattered loosely through the groves (lanes left open by a winding band of
+            // noise), now and then a clump of two or three grown together; each stays on the tile
+            var pillars = new List<(Vector2 p, float r, float g)>();
+            int want = rng.Next(22, 30);
+            bool Clear(Vector2 p, float r, float spread) =>
+                InHex(p, a * 0.97f - r * 1.3f) && !(pool is Vector2 pp && (p - pp).magnitude < poolR + r + 0.01f * size)
+                && !pillars.Exists(o => (o.p - p).magnitude < (o.r + r) * spread);
+            for (int tries = 0; tries < 600 && pillars.Count < want; tries++)
             {
-                float shift = Range(rng, 0f, sx);
-                for (int i = -nb; i <= nb; i++)
-                {
-                    float x = i * sx + shift + Range(rng, -0.12f, 0.12f) * sx;
-                    float bend = Mathf.Sin(x / size * 4.5f + j * 0.7f + seed) * sy * 0.45f;     // the joint curves
-                    var c = u * x + v * (j * sy * (0.9f + 0.25f * Noise(new Vector2(x, j), 3f, 5f)) + bend);
-                    if (!InHex(c, a * 0.82f)) continue;
-                    float g = Grove(c);
-                    if (g <= 0f || Noise(c, 3.5f, 23f) > 0.7f) continue;                          // outside, or a clearing
-                    if (pool is Vector2 pp && (c - pp).magnitude < poolR + 0.025f * size) continue;
-                    float slope = Mathf.Cos(x / size * 4.5f + j * 0.7f + seed) * 4.5f / size * sy * 0.45f; // the row's heading here
-                    blocks.Add((c, g, th + Mathf.Atan(slope)));
-                }
-            }
-            blocks.Sort((x, y) => y.g.CompareTo(x.g)); // the tallest first, so the cap trims the low edges
-            int blades = 0;
-            var holes = new List<(Vector2 p, float r)>();
-            foreach (var (c, g, along) in blocks)
-            {
-                if (blades >= MaxBlades) break;
-                if (rng.NextDouble() < 0.06) continue; // a gap: the floor's trees grow there
-                bool massive = rng.NextDouble() < 0.08;
-                float hgt = tall * (0.35f + 0.65f * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(g * 1.5f))) * (0.7f + 0.5f * Noise(c, 7f, 41f)) * (massive ? 1.2f : 1f);
-                float thin = (sy - gap) * 0.5f * Range(rng, 0.8f, 0.95f) * (massive ? 1.5f : 1f);
-                float len = (sx - gap) * 0.5f * Range(rng, 0.8f, 1f) * (massive ? 1.2f : 1f);
-                bool sharp = rng.NextDouble() < 0.6;
-                var rock = Shade(rng, Color.Lerp(Limestone, LimestonePale, Range(rng, 0f, 0.35f)), 0.04f);
-                float foot = FootY(ground, c, thin);
-                holes.Add((c, Mathf.Min(thin, len) * 0.9f));
-                AddSpire(b, rng, size, c, foot, new Spire
-                {
-                    radius = thin, height = hgt, sharp = sharp, dome = sharp ? Range(rng, 0.18f, 0.3f) : Range(rng, 0.14f, 0.24f), taper = Range(rng, 0.85f, 0.95f),
-                    notch = Range(rng, 0.04f, 0.1f), notchAt = 0.04f, ledges = 0, lean = Range(rng, 0f, 0.025f),
-                    flutes = rng.Next(7, 11), flute = Range(rng, 0.16f, 0.24f), stretch = Mathf.Max(1f, len / thin), stretchAngle = along,
-                    cover = 0.97f, stains = 0.35f, grooveStain = 0.75f, pale = 0.9f, jungle = 0f, rock = rock, sides = 14, rings = 9,
-                });
-                blades++;
-                // a sharp crest breaks up into a horn or two
-                if (sharp && hgt > tall * 0.5f && rng.NextDouble() < 0.6)
-                {
-                    var dir = new Vector2(Mathf.Sin(along), Mathf.Cos(along));
-                    var q = c + dir * Range(rng, -0.6f, 0.6f) * len;
-                    AddSpire(b, rng, size, q, foot + hgt * Range(rng, 0.55f, 0.7f), new Spire
+                var p = new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)) * a * 0.95f;
+                float g = Grove(p);
+                if (g <= 0.05f) continue;
+                if (Mathf.Abs(Mathf.PerlinNoise(seed + p.x / size * 4f, seed * 0.5f + p.y / size * 4f) - 0.5f) < 0.06f) continue; // a lane
+                float r = size * Range(rng, 0.045f, 0.075f) * Mathf.Lerp(0.85f, 1.25f, g);
+                if (!Clear(p, r, Range(rng, 1.3f, 2.2f))) continue;
+                pillars.Add((p, r, g));
+                if (rng.NextDouble() < 0.3)
+                    for (int k = rng.Next(1, 3); k > 0; k--)
                     {
-                        radius = thin * Range(rng, 0.45f, 0.6f), height = hgt * Range(rng, 0.3f, 0.45f), sharp = true, dome = 0.6f, taper = 0.85f,
-                        notch = 0f, ledges = 0, lean = Range(rng, 0f, 0.1f), flutes = 4, flute = 0.2f, stretch = 1.3f, stretchAngle = along,
-                        cover = 0.97f, stains = 0.35f, grooveStain = 0.75f, pale = 0.9f, jungle = 0f, rock = rock, sides = 8, rings = 4,
+                        float ang = Range(rng, 0f, Mathf.PI * 2f), r2 = r * Range(rng, 0.55f, 0.85f);
+                        var q = p + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * (r + r2) * 0.75f;
+                        if (Clear(q, r2, 0.6f) && pillars.TrueForAll(o => o.p == p || (o.p - q).magnitude > (o.r + r2) * 1.2f))
+                            pillars.Add((q, r2, g));
+                    }
+            }
+            var holes = new List<(Vector2 p, float r)>();
+            foreach (var (p, r, g) in pillars)
+            {
+                holes.Add((p, r * 0.9f));
+                // most stand tall, a few low stumps among them
+                float hgt = tall * (0.65f + 0.35f * Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(g * 2f)))
+                          * (0.7f + 0.5f * Mathf.PerlinNoise(seed + p.x / size * 7f, seed - p.y / size * 7f)) * (rng.NextDouble() < 0.15 ? Range(rng, 0.4f, 0.6f) : Range(rng, 0.85f, 1.15f));
+                hgt = Mathf.Clamp(hgt, r * 6f, r * 22f); // no needles
+                float foot = FootY(ground, p, r);
+                var rock = Shade(rng, Color.Lerp(CliffGrey, KarstStain, Range(rng, 0f, 0.3f)), 0.06f);
+                bool fin = rng.NextDouble() < 0.22;
+                float stretch = fin ? Range(rng, 1.6f, 2.4f) : Range(rng, 1f, 1.35f);
+                float stretchAngle = fin ? th + Range(rng, -0.5f, 0.5f) : Range(rng, 0f, Mathf.PI);
+                var along = new Vector2(Mathf.Sin(stretchAngle), Mathf.Cos(stretchAngle));
+                double top = rng.NextDouble();
+                bool table = top < 0.25;          // snapped off: a flat, broken table
+                bool knob  = !table && top < 0.5; // weathered round: a blunt knob, perhaps a stub on it
+                // the shaft, its shoulders rounding in under the top
+                float body = hgt * (table ? Range(rng, 0.9f, 0.97f) : knob ? Range(rng, 0.85f, 0.95f) : Range(rng, 0.8f, 0.88f));
+                float taper = Range(rng, 0.82f, 0.95f); // wide right up to the top
+                AddSpire(b, rng, size, p, foot, new Spire
+                {
+                    radius = fin ? r * 0.8f : r, height = body, sharp = false,
+                    dome = table ? Range(rng, 0.02f, 0.05f) : knob ? Range(rng, 0.2f, 0.35f) : Range(rng, 0.05f, 0.1f), taper = taper, // (above 0.15 it rounds in from low down)
+                    notch = Range(rng, 0.04f, 0.14f), notchAt = Range(rng, 0.04f, 0.3f), ledges = rng.Next(0, 2), lean = Range(rng, 0f, 0.006f), // upright: the crown sits on its axis
+                    flutes = rng.Next(5, 9), flute = Range(rng, 0.12f, 0.28f), stretch = stretch, stretchAngle = stretchAngle,
+                    cover = 0.97f, stains = 1.6f, pale = 0.35f, jungle = 0f, rock = rock, sides = 10, rings = 8,
+                });
+                // the crown: knobs and horns of different heights and builds rising off the top (a
+                // fin's along its length); a knob or a table gets at most a stub or two
+                float topR = r * taper * (fin ? 0.8f : 1f);
+                int horns = table ? (rng.NextDouble() < 0.5 ? 1 : 0) : knob ? rng.Next(0, 2) : rng.Next(3, 6);
+                float spin = Range(rng, 0f, Mathf.PI * 2f);
+                float rest = hgt - body;
+                for (int k = 0; k < horns; k++)
+                {
+                    bool small = table || knob;
+                    float hr = topR * (small ? Range(rng, 0.3f, 0.45f) : Range(rng, 0.32f, 0.52f));
+                    float hh = small ? Range(rng, 0.03f, 0.06f) * hgt : rest * (k == 0 ? Range(rng, 1f, 1.6f) : Range(rng, 0.3f, 1f)); // ragged: no two alike
+                    // within the top, so no horn overhangs the shaft's edge
+                    float room = Mathf.Max(0f, topR * 0.85f - hr);
+                    var off = fin ? along * Range(rng, -1f, 1f) * Mathf.Max(0f, topR * stretch * 0.75f - hr)
+                            : small ? new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)) * room * 0.5f
+                            : new Vector2(Mathf.Cos(spin + k * Mathf.PI * 2f / horns), Mathf.Sin(spin + k * Mathf.PI * 2f / horns)) * room * Range(rng, 0.5f, 1f); // round the rim
+                    bool sharp = rng.NextDouble() < 0.3;
+                    AddSpire(b, rng, size, p + off, foot + body * Range(rng, 0.8f, 0.88f), new Spire
+                    {
+                        radius = hr, height = hh + body * 0.16f, sharp = sharp, dome = sharp ? Range(rng, 0.3f, 0.5f) : Range(rng, 0.16f, 0.35f),
+                        taper = Range(rng, 0.7f, 0.9f), notch = 0f, ledges = 0, lean = Range(rng, 0.02f, 0.08f),
+                        flutes = rng.Next(4, 7), flute = Range(rng, 0.12f, 0.22f), stretch = fin ? Range(rng, 1.2f, 1.6f) : Range(rng, 1f, 1.1f), stretchAngle = fin ? stretchAngle : float.NaN,
+                        cover = 0.97f, stains = 1.6f, pale = 0.35f, jungle = 0f, rock = rock * Range(rng, 0.96f, 1.04f), sides = 9, rings = 6,
                     });
                 }
             }
@@ -1308,16 +1332,25 @@ namespace NaturalHistory.World
             {
                 AddPond(b, rng, new Vector3(pc.x, ground(pc) + 0.012f * size, pc.y), poolR, Shade(rng, Color.Lerp(GorgeRiver, CenoteBlue, 0.4f), 0.05f));
                 holes.Add((pc, poolR * 1.05f));
-                // a blade standing in the water
-                AddSpire(b, rng, size, pc + u * poolR * 0.35f, ground(pc) - 0.01f * size, new Spire
+                // a pillar standing in the water, its top split in two
+                var bp = pc + u * poolR * 0.35f;
+                float ph = tall * Range(rng, 0.55f, 0.7f), pr = size * 0.04f;
+                AddSpire(b, rng, size, bp, ground(pc) - 0.01f * size, new Spire
                 {
-                    radius = sy * 0.4f, height = tall * Range(rng, 0.75f, 0.95f), sharp = true, dome = 0.3f, taper = 0.9f, notch = 0.15f, notchAt = 0.06f,
-                    ledges = 0, lean = 0.03f, flutes = 8, flute = 0.2f, stretch = 1.6f, stretchAngle = th, cover = 0.97f, stains = 0.35f, grooveStain = 0.75f,
-                    pale = 0.9f, jungle = 0f, rock = Limestone, sides = 14, rings = 9,
+                    radius = pr, height = ph * 0.8f, sharp = false, dome = 0.25f, taper = 0.8f, notch = 0.15f, notchAt = 0.06f,
+                    ledges = 0, lean = 0.02f, flutes = 6, flute = 0.25f, stretch = 1.6f, stretchAngle = th, cover = 0.97f, stains = 1.6f, jungle = 0f,
+                    rock = CliffGrey, pale = 0.35f, sides = 12, rings = 8,
                 });
+                for (int k = 0; k < 2; k++)
+                    AddSpire(b, rng, size, bp + u * (k == 0 ? -0.35f : 0.4f) * pr, ground(pc) + ph * 0.72f, new Spire
+                    {
+                        radius = pr * Range(rng, 0.45f, 0.6f), height = ph * (k == 0 ? 0.28f : 0.18f), sharp = k == 0, dome = 0.55f, taper = 0.75f,
+                        notch = 0f, ledges = 0, lean = Range(rng, 0.03f, 0.08f), flutes = 4, flute = 0.2f, stretch = 1.2f, stretchAngle = th,
+                        cover = 0.97f, stains = 1.6f, pale = 0.35f, jungle = 0f, rock = CliffGrey, sides = 9, rings = 6,
+                    });
             }
-            // pavement, soil pockets and trees in the corridors and round the groves
-            AddKarstFloor(b, rng, size, ground, holes, 0.5f, 44);
+            // grey pavement, soil pockets and forest in the lanes and round the groves
+            AddKarstFloor(b, rng, size, ground, holes);
         }
 
         // ---- Drowned towers: sheer towers out of a shallow sea, undercut by the waves at the waterline
