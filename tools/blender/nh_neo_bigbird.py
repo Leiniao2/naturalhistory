@@ -56,6 +56,11 @@ class Spec:
     eye_col: tuple = EYE
     jaw: bool = True             # the beak opens on the map (nh.cut_mouth / mark_jaw)
     hair: float = 0.0            # loose hair-like plumage, 0..1 (0 = none)
+    eye_r: float = 0.2           # eye radius, of head_r
+    eye_lid: bool = True         # False: wide open, no hood over it
+    eye_ring: tuple = None       # colour of the ring round the eye (lashes); default darker skin
+    paint: object = None         # paint(co, normal, colour) -> colour or None: the species' own
+                                 # colouring of the body, before the eyes and claws go on
     hair_len: float = 0.16       # how far the skirt's locks hang below the body
 
 
@@ -162,6 +167,8 @@ def build(s):
                     k = s.hair * (0.16 * streak + 0.06 * fleck)                  # brightness, +-22 %
                     hue = s.hair * 0.05 * noise.noise(q * 0.5 + Vector((7.3, 1.1, 4.2)))
                     c = (min(1.0, c[0] * (1 + k + hue)), min(1.0, c[1] * (1 + k)), min(1.0, c[2] * (1 + k - hue)))
+            if s.paint is not None:
+                c = s.paint(p, nrm, c) or c
             l[col] = (c[0], c[1], c[2], 1.0)
     mb = nh.MeshBuilder()
     mb.add(fused)
@@ -171,7 +178,7 @@ def build(s):
     for sx in (-1, 1):
         out = Vector((sx * 0.9, -0.3, 0.25)).normalized()
         e = hc + Vector((sx * s.head_r * 0.85, -s.head_r * 0.3, s.head_r * 0.22))
-        nh.eye(mb, e, out, s.head_r * 0.2, head_skin, iris=s.eye_col)
+        nh.eye(mb, e, out, s.head_r * s.eye_r, head_skin, iris=s.eye_col, lid=s.eye_lid, socket=s.eye_ring)
     for tip, d, r in claws:
         mb.add(nh.tube([tuple(tip - d * r * 0.3), tuple(tip + d * r * 1.2 + Vector((0, 0, -r * 0.3)))], [r * 0.3, 0.0],
                        sides=6), CLAW)

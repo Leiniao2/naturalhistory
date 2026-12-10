@@ -29,13 +29,17 @@ SPEC = q.Spec(
     name="StruthioCamelus",
     hip=1.05, body=(0.27, 0.42, 0.30), body_tilt=8, leg_r=0.07,
     neck=((0, -0.34, 0.25), (0, -0.44, 0.75), (0, -0.50, 1.15)), neck_r=(0.10, 0.05, 0.045),
-    head_r=0.06, beak_len=0.10, beak_h=0.045, hook=0.0, wing=0.30, tail=0.16,
+    head_r=0.075, beak_len=0.11, beak_h=0.045, hook=0.0, wing=0.30, tail=0.16,
     feather=(0.07, 0.06, 0.06), dark=(0.04, 0.04, 0.04), pale=(0.95, 0.93, 0.88),
     head_col=(0.82, 0.56, 0.50),
-    beak_col=(0.78, 0.66, 0.52), leg_col=(0.84, 0.58, 0.52), eye_col=(0.25, 0.16, 0.08), stride=0.34, shag=0.025,
+    beak_col=(0.78, 0.66, 0.52), leg_col=(0.84, 0.58, 0.52), eye_col=(0.40, 0.25, 0.11), stride=0.34, shag=0.025,
+    # an ostrich's eyes are huge (5 cm, the largest of any land animal), wide open and ringed by
+    # black lashes: big enough to read on the map
+    eye_r=0.30, eye_lid=False, eye_ring=(0.10, 0.07, 0.07),
 )
 
 
+# painted on the body before the eyes go on (Spec.paint), so they keep their own colours
 def paint(co, n, c):
     hip = SPEC.hip
     # bare pinkish neck and thighs, white plumes on the wing tips and tail
@@ -50,9 +54,11 @@ def paint(co, n, c):
     return None
 
 
+SPEC.paint = paint
+
+
 def build():
-    obj = q.build(SPEC)
-    return kit.repaint(obj, paint)
+    return q.build(SPEC)
 
 
 if __name__ == "__main__":

@@ -33,6 +33,10 @@ namespace NaturalHistory.World
 
         private bool Grounded => Style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed;
 
+        // a Soar flier modelled on its perch (SpeciesColonies: a flight model and Soar): on the wing
+        // only while it travels or strikes, or up in the sky
+        private bool Perches => Style == ColonyStyle.Soar && members.Count > 0 && members[0].perched;
+
         private bool CanFly
         {
             get
@@ -48,7 +52,7 @@ namespace NaturalHistory.World
         private void UpdateAir(float dt)
         {
             bool glide = Gliding;
-            float to = WantsAir || glide && !trip.arrived ? 1f : 0f;
+            float to = WantsAir || (Perches && (Niche == Niche.Air || trip != null)) || glide && !trip.arrived ? 1f : 0f;
             air = Mathf.MoveTowards(air, to, dt / (glide ? GlideLaunch : TakeOffTime));
         }
 

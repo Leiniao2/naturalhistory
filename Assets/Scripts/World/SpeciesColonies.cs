@@ -52,6 +52,10 @@ namespace NaturalHistory.World
         private const float SoftSpan             = 0.6f;
         private const float SoftRange            = 2f;
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
+        // Drawn this much bigger than the soft cap leaves them, so they stand out as the giants they
+        // were: the dinosaurs (not the birds) by default, and any species by species.json mapBoost
+        // (Quetzalcoatlus, Protoceratops); they may spill a little over their tile
+        private const float DinosaurBoost        = 1.25f;
         // Whatever the real size or framing, nothing is drawn smaller than this, so even a
         // half-millimetre water bear or a perched kingfisher reads clearly on its tile. Swarms have
         // many members flying close together, so each can be a little smaller.
@@ -997,7 +1001,7 @@ namespace NaturalHistory.World
             float microbe = IsMicrobe(def) ? MicrobeScale(age) : 1f;
             memberSpan = Mathf.Max(memberSpan * microbe, sizeSpan);
             if (def.mapScale > 0f) memberSpan *= def.mapScale; // per-model framing (tall perch, wide web...)
-            memberSpan = SoftCap(memberSpan);
+            memberSpan = SoftCap(memberSpan) * Boost(def);
             float insect = InsectMinimums(def);
             float least = (style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan) * insect;
             memberSpan = Mathf.Max(memberSpan, least * microbe);
@@ -1025,6 +1029,14 @@ namespace NaturalHistory.World
             if (def == null || def.sizeCm <= 0f || !Evolution.EvolutionData.TagsOf(def).Contains("Insect")) return 1f;
             float t = Mathf.InverseLerp(Mathf.Log(SmallInsectCm), Mathf.Log(LargeInsectCm), Mathf.Log(def.sizeCm));
             return Mathf.Lerp(SmallInsectScale, 1f, t);
+        }
+
+        // How much bigger than the soft cap leaves it `def` is drawn (DinosaurBoost, mapBoost)
+        private static float Boost(SpeciesDefinition def)
+        {
+            if (def.mapBoost > 0f) return def.mapBoost;
+            var tags = Evolution.EvolutionData.TagsOf(def);
+            return tags.Contains("Dinosaur") && !tags.Contains("Bird") ? DinosaurBoost : 1f;
         }
 
         // Up to SoftSpan as it is; beyond, eased onto MaxSpan (never reaching it): SoftRange more
@@ -1098,6 +1110,9 @@ namespace NaturalHistory.World
             float meshSpan = anyAxis ? Mathf.Max(size.x, size.y, size.z) : Mathf.Max(size.x, size.z);
             float schoolSpeed = rng.NextDouble() < 0.5 ? 0.18f : -0.18f; // Swim: radians per second
             float halfSpan = Mathf.Max(-mesh.bounds.min.x, mesh.bounds.max.x);
+            // a flier modelled sitting on its perch (a kingfisher on its stump), with a flight model:
+            // it sits still there, and takes to the air only to travel, strike or rise into the sky
+            bool perched = style == ColonyStyle.Soar && !string.IsNullOrEmpty(def.flightModel);
             float flapAmplitude = style switch
             {
                 ColonyStyle.Soar  => SoarFlap,
@@ -1141,6 +1156,10 @@ namespace NaturalHistory.World
                     case ColonyStyle.Swarm:
                         pos   *= 0.8f;
                         pos.y  = SwarmHeight + R(-0.12f, 0.12f);
+                        break;
+                    case ColonyStyle.Soar when perched:
+                        pos.y          = -mesh.bounds.min.y * (span / meshSpan); // on the ground
+                        member.perched = true;
                         break;
                     case ColonyStyle.Soar:
                         pos.y         = SoarHeight + span * 0.3f + R(-0.1f, 0.15f); // big wings fly higher
@@ -1193,7 +1212,7 @@ namespace NaturalHistory.World
                 block.SetVector(CreatureId, CreatureFlags(mesh));
                 SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def)); // baked scales/wrinkles, if the species has them
                 if (ColonyGroup.HasJaw(mesh)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(mesh)); } // its mouth opens (ColonyGroup.Jaw)
-                if (def.wingBeat > 0f && flapAmplitude > 0f)
+                if (def.wingBeat > 0f && flapAmplitude > 0f && !perched)
                 {
                     block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * halfSpan);
                     block.SetFloat(FlapSpanId, halfSpan);
@@ -1207,7 +1226,7 @@ namespace NaturalHistory.World
                         block.SetVector(FlapZoneId, new Vector4(b.max.z - def.finZone[1] * len, b.max.z - def.finZone[0] * len, 0.05f * len, 1f));
                     }
                 }
-                else if (style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed && Niches.IsFlyer(def))
+                else if (perched || style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed && Niches.IsFlyer(def))
                 {
                     // a flier that walks, swims or sits in its colony: still in the colony, beating
                     // its wings once it takes off in the sky view (ColonyGroup.Flight)
