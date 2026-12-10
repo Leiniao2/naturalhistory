@@ -441,10 +441,16 @@ namespace NaturalHistory.Evolution
             return EpCosts.Of(ReappearBase + ReappearPerBranch * EvolutionData.From(speciesId).Count());
         }
 
-        // None of it now, its period has come, and once had or a (playable) key species or root of the tree
+        // None of it now, its period has come, and once had, or a (playable) key species or root of
+        // the tree whose first period is over (one that has only just appeared can't be called back
+        // yet: it isn't gone), or another's (bering_land_bridge)
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
-            && (EverOwned(speciesId) || ((EvolutionData.IsKeySpecies(speciesId) || EvolutionData.IsRoot(speciesId) || OthersHave(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
+            && (EverOwned(speciesId) || ((KeyOfPast(def) || OthersHave(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
+
+        // A key species or root of the tree, in a later period than its first (HasAppeared a period back)
+        private static bool KeyOfPast(SpeciesDefinition def) =>
+            (EvolutionData.IsKeySpecies(def.id) || EvolutionData.IsRoot(def.id)) && HasAppeared(def, -1);
 
         // bering_land_bridge: a species another player has on the map now
         private bool OthersHave(string speciesId) =>

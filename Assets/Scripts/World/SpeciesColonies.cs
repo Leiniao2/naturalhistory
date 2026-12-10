@@ -143,6 +143,8 @@ namespace NaturalHistory.World
         private const float SwimFlap  = 0.35f;
         private static readonly int FlapRootId = Shader.PropertyToID("_FlapRoot");
         private static readonly int LashId     = Shader.PropertyToID("_Lash");
+        private static readonly int OozeId     = Shader.PropertyToID("_Ooze");
+        private static readonly int OozeBodyId = Shader.PropertyToID("_OozeBody");
         private static readonly int JawBoundsId = Shader.PropertyToID("_JawBounds");
         private static readonly int FlapSpanId = Shader.PropertyToID("_FlapSpan");
         private static readonly int FlapZoneId = Shader.PropertyToID("_FlapZone");
@@ -1058,6 +1060,7 @@ namespace NaturalHistory.World
                     phase        = R(0f, Mathf.PI * 2f),
                     baseRotation = Quaternion.Euler(0f, R(0f, 360f), 0f),
                 };
+                bool oozes = false;
                 switch (style)
                 {
                     case ColonyStyle.Drift:
@@ -1066,6 +1069,14 @@ namespace NaturalHistory.World
                         // thrash; the rest tumble
                         member.axis  = def.mapUndulate ? Vector3.up : new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
                         member.baseRotation = def.mapUndulate ? Quaternion.Euler(0f, R(0f, 360f), 0f) : Quaternion.identity;
+                        // protists swim with their flagella or crawl on pseudopods (ColonyGroup.Microbes)
+                        member.microbe = ColonyGroup.MicrobeOf(def, mesh, out oozes, out member.swimAxis);
+                        if (member.microbe == ColonyGroup.Microbe.None) break;
+                        member.radius   = colonyRadius * 1.1f;
+                        member.lashRate = FlagellaMeshes.Rate(mesh);
+                        if (member.microbe == ColonyGroup.Microbe.Flagellate) { member.speed = span * R(0.6f, 0.9f); break; }
+                        member.speed = span * R(0.1f, 0.16f);
+                        pos.y = -mesh.bounds.min.y * (span / meshSpan) * 0.95f; // on the floor
                         break;
                     case ColonyStyle.Swarm:
                         pos   *= 0.8f;
@@ -1108,7 +1119,14 @@ namespace NaturalHistory.World
                 mr.sharedMaterial = material;
                 if (!CastsShadow(def)) mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 var block = new MaterialPropertyBlock();
-                if (FlagellaMeshes.Beats(mesh)) block.SetFloat(LashId, FlagellaMeshes.Rate(mesh));
+                if (FlagellaMeshes.Beats(mesh) && member.microbe != ColonyGroup.Microbe.Amoeba) block.SetFloat(LashId, FlagellaMeshes.Rate(mesh)); // an amoeba's fine pseudopods don't whip
+                if (oozes)
+                {
+                    var cellBounds = mesh.bounds;
+                    block.SetVector(OozeId, new Vector4(ColonyGroup.OozeAmount, member.phase, ColonyGroup.OozeRate, 1f));
+                    block.SetVector(OozeBodyId, new Vector4(cellBounds.center.x, cellBounds.center.y, cellBounds.center.z,
+                                                            Mathf.Max(cellBounds.extents.x, cellBounds.extents.z)));
+                }
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
                 block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));

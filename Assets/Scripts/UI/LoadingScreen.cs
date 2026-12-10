@@ -105,7 +105,7 @@ namespace NaturalHistory.UI
             "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
             "The Evolution Tree's first tab has a tile for each major group of the classification: click one to open the tree at its first species, then click a species to open its branch.",
             "The Back button at the top left of the Evolution Tree takes you to the page you were on before.",
-            "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: you can bring them back with Reappear even if you never had them.",
+            "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: once their first period is over, you can bring them back with Reappear even if you never had them.",
             "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
             "Each habitat center earns EP every turn, and holds its tile and the six around it.",
             "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",

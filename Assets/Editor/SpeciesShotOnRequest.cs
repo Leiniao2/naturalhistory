@@ -10,7 +10,8 @@ namespace NaturalHistory.EditorTools
     // or not) render one model with the map's material, the way the game draws it, to
     // Temp/nh_species_<view>.png: side, three-quarter and a close-up of the head, lit by the open
     // scene's sun and sky (as SpeciesPoseShots). The request is
-    // one line: "<model path under Resources> [fur amount] [feathers 0/1] [jaw open, radians]",
+    // one line: "<model path under Resources> [fur amount] [feathers 0/1] [jaw open, radians] [amoeba
+    // shape: the shader's _Ooze seed, a moment of its crawl (ColonyGroup.Microbes)]",
     // e.g. "Models/Species/DinornisRobustus 1.25 0 0.5". The objects it adds to the open scene for the shot are removed again.
     [InitializeOnLoad]
     public static class SpeciesShotOnRequest
@@ -58,6 +59,11 @@ namespace NaturalHistory.EditorTools
             block.SetVector("_Fur", feathers > 0.5f ? new Vector4(0f, 0f, 1f, 34f / length) : new Vector4(fur, fur > 0f ? 70f / length : 0f, 0f, 0f));
             block.SetVector("_JawBounds", ColonyGroup.JawBounds(mesh));
             block.SetFloat("_Jaw", jaw);
+            if (args.Length > 4)
+            {
+                block.SetVector("_Ooze", new Vector4(ColonyGroup.OozeAmount, Arg(args, 4, 0f), 0f, 1f));
+                block.SetVector("_OozeBody", new Vector4(b.center.x, b.center.y, b.center.z, Mathf.Max(b.extents.x, b.extents.z)));
+            }
 
             block.SetVector("_Creature", SpeciesColonies.CreatureFlags(mesh));
             var normalMap = feathers > 0.5f ? null : Resources.Load<Texture2D>(args[0] + "_N"); // SpeciesDetail.ApplyNormalMap

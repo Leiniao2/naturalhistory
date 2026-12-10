@@ -3,7 +3,7 @@
 // _Flap bends everything beyond |x| > _FlapRoot (object space) up or down about the body's long
 // axis, so a single static mesh can beat its wings or fins; _Stride swings everything below the hips
 // back and forth as legs; _Undulate / _Coil bend a straight body into a travelling wave or a
-// resting coil (snakes, eels), or beat a fish's tail (whales' flukes: up and down, _UndulatePlane); _Lash whips flagella and cilia (protists). ColonyGroup
+// resting coil (snakes, eels), or beat a fish's tail (whales' flukes: up and down, _UndulatePlane); _Lash whips flagella and cilia (protists); _Ooze reshapes an amoeba as it crawls. ColonyGroup
 // drives them per renderer. _Sway rocks tall props gently back and forth, more toward the top
 // (water plants on the seabed: HexGrid.Under uses a material with it set). _Fur draws a coat of
 // hair on mammals (MapFeatureFur.cginc; World/AnimalFur sets it per renderer). Leaf clumps (vertex
@@ -32,6 +32,8 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _Creature ("Animal: softer own shadow, mesh has no uv2, no uv3", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Fur ("Fur: amount, strands per unit, feathers, feather rows per unit", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Lash ("Flagella: beats per second (0 = still)", Float) = 0
+        [HideInInspector] _Ooze ("Amoeba: amount, seed, pseudopods per second, on", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _OozeBody ("Amoeba: cell centre (object space), radius", Vector) = (0, 0, 0, 1)
         [HideInInspector] _Jaw ("Jaw open (radians)", Float) = 0
         [HideInInspector] _JawBounds ("Mesh bounds: min y, size y, min z, size z", Vector) = (0, 1, 0, 1)
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
@@ -73,6 +75,8 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float4, _Sway)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Fur)
             UNITY_DEFINE_INSTANCED_PROP(float,  _Lash)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Ooze)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _OozeBody)
             UNITY_DEFINE_INSTANCED_PROP(float,  _Jaw)
             UNITY_DEFINE_INSTANCED_PROP(float4, _JawBounds)
             UNITY_DEFINE_INSTANCED_PROP(float,  _DetailStrength)
@@ -97,6 +101,8 @@ Shader "NaturalHistory/MapFeature"
         #define _Sway           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Sway)
         #define _Fur            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Fur)
         #define _Lash           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Lash)
+        #define _Ooze           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Ooze)
+        #define _OozeBody       UNITY_ACCESS_INSTANCED_PROP(NHProps, _OozeBody)
         #define _Jaw            UNITY_ACCESS_INSTANCED_PROP(NHProps, _Jaw)
         #define _JawBounds      UNITY_ACCESS_INSTANCED_PROP(NHProps, _JawBounds)
         #define _DetailStrength UNITY_ACCESS_INSTANCED_PROP(NHProps, _DetailStrength)
@@ -126,6 +132,7 @@ Shader "NaturalHistory/MapFeature"
         {
             NHMissingChannels(flex, band);
             ApplyJaw(positionOS, normalOS, alpha, lashSide.xy);
+            ApplyOoze(positionOS);
             ApplyFlap(positionOS, normalOS);
             ApplyUndulate(positionOS, normalOS);
             ApplyStride(positionOS);

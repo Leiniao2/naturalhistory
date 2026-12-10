@@ -32885,8 +32885,8 @@
    "v": "Кнопка «Назад» в левом верхнем углу древа эволюции возвращает на предыдущую страницу."
   },
   {
-   "k": "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: you can bring them back with Reappear even if you never had them.",
-   "v": "Первый вид каждой крупной группы и несколько знаковых животных, например дикинсония и галлюцигения, — ключевые: их можно вернуть кнопкой «Возвращение», даже если у вас их никогда не было."
+   "k": "The first species of each major group, and a few landmark animals such as Dickinsonia and Hallucigenia, are key species: once their first period is over, you can bring them back with Reappear even if you never had them.",
+   "v": "Первый вид каждой крупной группы и несколько знаковых животных, например дикинсония и галлюцигения, — ключевые: когда их первый период закончится, их можно вернуть кнопкой «Возвращение», даже если у вас их никогда не было."
   },
   {
    "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",

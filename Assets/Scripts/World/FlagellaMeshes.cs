@@ -36,11 +36,18 @@ namespace NaturalHistory.World
 
         private static readonly Dictionary<Mesh, Mesh> cache = new(), armCache = new();
         private static readonly Dictionary<Mesh, float> rates = new();
+        private static readonly Dictionary<Mesh, Vector3> ways = new();
 
         public static bool Beats(Mesh mesh) => Rate(mesh) > 0f;
 
         // Waves per second for the shader's _Lash, 0 for a mesh with nothing marked
         public static float Rate(Mesh mesh) => mesh != null && rates.TryGetValue(mesh, out var r) ? r : 0f;
+
+        // The way the flagella point from the cell body (object space, unit; their lengths added up),
+        // or for a coat of cilia the cell's long axis; zero for a mesh with nothing marked. A cell
+        // swims along it, flagella first or (pushed, as a choanoflagellate) flagella behind
+        // (ColonyGroup.Microbes)
+        public static Vector3 Way(Mesh mesh) => mesh != null && ways.TryGetValue(mesh, out var w) ? w : Vector3.zero;
 
         // The mesh with its flagella marked, or the mesh itself if it has none (or can't be read)
         public static Mesh For(Mesh source) => Marked(source, cache, false);
@@ -181,6 +188,9 @@ namespace NaturalHistory.World
             mesh.name = source.name + (arms ? " (writhing)" : cilia ? " (rowing)" : " (beating)");
             mesh.SetUVs(0, side);
             mesh.SetUVs(3, flex); // x (wind) stays 0
+            var way = Vector3.zero;
+            if (!coat) foreach (var l in limbs) way += l.axis * l.length;
+            ways[mesh] = way.sqrMagnitude > 1e-8f ? way.normalized : lengthwise;
             return mesh;
         }
     }
