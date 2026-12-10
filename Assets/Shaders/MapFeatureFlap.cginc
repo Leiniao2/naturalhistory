@@ -211,6 +211,41 @@ void ApplyLash(inout float3 p, float3 side, float4 lash)
     p += side * (wave * f * (0.35 + 0.65 * f));
 }
 
+// An amoeba crawling (ColonyGroup.Microbes): the cell never keeps one shape. Blunt pseudopods
+// bulge out of its rim, mostly ahead (+z, the way it crawls), swell, and are drawn back in as new
+// ones form elsewhere, four at a time out of step; the rear (the uroid) gathers in and the rim
+// ripples. Each pseudopod reaches out flat, over the floor, so the bulges are greatest round the
+// cell's middle and fade over its top and bottom. _Ooze: amount (share of the cell's radius),
+// seed, pseudopods per second, on; _OozeBody: the cell's centre in object space and its radius.
+void ApplyOoze(inout float3 p)
+{
+    if (_Ooze.w < 0.5) return;
+    float  r    = max(_OozeBody.w, 1e-5);
+    float3 d    = p - _OozeBody.xyz;
+    float2 flat = d.xz / r;
+    float  reach = length(flat);
+    if (reach < 1e-4) return;
+    float2 dir  = flat / reach;
+    float  t    = _Time.y * _Ooze.z + _Ooze.y;
+    float  grow = 0;
+    [unroll] for (int k = 0; k < 4; k++)
+    {
+        float cyc  = t + k * 0.25;
+        float c    = floor(cyc), f = cyc - c;
+        float h    = frac(sin(c * 12.9898 + k * 78.233 + _Ooze.y * 3.7) * 43758.5453);
+        float a    = (h - 0.5) * (k == 0 ? 1.2 : 3.4); // the first straight ahead, the rest anywhere in front and to the sides
+        float size = sin(f * 3.14159265);
+        float lobe = pow(saturate(dot(dir, float2(sin(a), cos(a)))), 7);
+        grow += size * size * lobe * (k == 0 ? 1.0 : 0.7);
+    }
+    float rim = atan2(dir.x, dir.y);
+    grow -= 0.3 * pow(saturate(-dir.y), 3);                     // the uroid drawn in behind
+    grow += 0.07 * sin(rim * 3 + t * 2.1) + 0.05 * sin(rim * 5 - t * 1.4);
+    float middle = saturate(1 - abs(d.y) / r * 1.4);
+    p.xz += dir * (_Ooze.x * grow * middle * reach * r);
+    p.y  -= d.y * 0.3 * saturate(grow) * _Ooze.x;               // a pseudopod is thinner than the cell
+}
+
 // Gentle swaying in the water for MapFeature.shader; needs _Sway (amplitude, height of full sway,
 // speed, wavelength in world units). Only vertices with flex (uv3.x, set by MapFeatureMeshes on tall,
 // slender water plants: kelp, ribbon weeds, seagrass, feathery fronds; 0 at the foot, most at the

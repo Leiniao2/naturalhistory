@@ -127,6 +127,13 @@ namespace NaturalHistory.World
             public float limbRate;          // cycles per second when settled; 0 = none
             public float limbPhase;
 
+            // Single cells that swim with flagella or crawl on pseudopods (ColonyGroup.Microbes)
+            public Microbe microbe;
+            public Vector3 swimAxis = Vector3.forward; // the way it swims, in its mesh's space
+            public float   lashRate;                   // its flagella's beats per second
+            public float   turnTo;                     // the heading it is turning to
+            public bool    microbeInit;
+
             // Jumping (frogs, kangaroos): instead of gliding with its pose, the animal sits still
             // until the pose has moved on, then leaps in an arc to where the pose will be on landing
             public bool  jumps;
@@ -857,6 +864,9 @@ namespace NaturalHistory.World
                     rot = hq * Quaternion.Euler(0f, Mathf.Sin(t * 1.9f + p) * 15f, 0f);
                     break;
                 }
+                case ColonyStyle.Drift when m.microbe != Microbe.None:
+                    MicrobeTravel(m, t, forward, ref pos, out rot);
+                    break;
                 case ColonyStyle.Drift:
                     // microbes don't face anywhere; they keep tumbling as they drift along
                     pos += Vector3.up * (Mathf.Sin(t * 0.8f + p) * 0.02f) + forward * (lunge * 0.08f);
@@ -875,6 +885,9 @@ namespace NaturalHistory.World
             {
                 case ColonyStyle.Ground:
                     Wander(m, t, dt, out pos, out rot);
+                    break;
+                case ColonyStyle.Drift when m.microbe != Microbe.None:
+                    MicrobeIdle(m, t, dt, out pos, out rot);
                     break;
                 case ColonyStyle.Drift:
                     rot = Quaternion.AngleAxis(t * 12f + m.phase * 57f, m.axis) * m.baseRotation;
