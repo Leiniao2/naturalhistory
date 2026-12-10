@@ -37075,6 +37075,34 @@
   {
    "k": "Traveller's joy",
    "v": "클레마티스 비탈바"
+  },
+  {
+   "k": "Plants that grow here: {0} species",
+   "v": "이곳에서 자라는 식물: {0}종"
+  },
+  {
+   "k": "Its first plants: {0}",
+   "v": "최초의 식물: {0}"
+  },
+  {
+   "k": "Animals that live here: {0} species, e.g. {1}",
+   "v": "이곳에 사는 동물: {0}종, 예: {1}"
+  },
+  {
+   "k": "Forms forests: {0}",
+   "v": "숲을 이룸: {0}"
+  },
+  {
+   "k": "Grows in forests: {0}",
+   "v": "숲에서 자람: {0}"
+  },
+  {
+   "k": "Plant eaters that share its habitats: {0} species",
+   "v": "서식지가 겹치는 초식 동물: {0}종"
+  },
+  {
+   "k": "Its look on the map is inferred from its nearest relatives",
+   "v": "지도 위의 모습은 가까운 친척에게서 추정한 것이다"
   }
  ]
 }

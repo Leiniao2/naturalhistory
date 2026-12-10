@@ -40851,6 +40851,34 @@
   {
    "k": "Traveller's joy",
    "v": "葡萄叶铁线莲"
+  },
+  {
+   "k": "Plants that grow here: {0} species",
+   "v": "在此生长的植物：{0} 种"
+  },
+  {
+   "k": "Its first plants: {0}",
+   "v": "最早的植物出现于：{0}"
+  },
+  {
+   "k": "Animals that live here: {0} species, e.g. {1}",
+   "v": "在此生活的动物：{0} 种，例如{1}"
+  },
+  {
+   "k": "Forms forests: {0}",
+   "v": "构成森林：{0}"
+  },
+  {
+   "k": "Grows in forests: {0}",
+   "v": "生长于森林：{0}"
+  },
+  {
+   "k": "Plant eaters that share its habitats: {0} species",
+   "v": "与它栖息地重叠的植食动物：{0} 种"
+  },
+  {
+   "k": "Its look on the map is inferred from its nearest relatives",
+   "v": "它在地图上的外观是根据近亲推测的"
   }
  ]
 }

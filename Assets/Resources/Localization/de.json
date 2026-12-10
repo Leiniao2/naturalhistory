@@ -36123,6 +36123,34 @@
   {
    "k": "A small Carboniferous shark known only from tiny three-cusped teeth, first described in 1933 from marine rocks about 320 million years old in Oklahoma, USA, and at first mistaken for a conodont. It belongs to the Bransonelliformes, early relatives of the eel-like xenacanth sharks, and its teeth suggest a body well under a metre long. Its body is reconstructed here after xenacanths, with a long, low dorsal fin and a tapering tail.",
    "v": "Ein kleiner Hai des Karbons, nur von winzigen dreispitzigen Zähnen bekannt, zuerst 1933 aus etwa 320 Millionen Jahre alten marinen Gesteinen in Oklahoma (USA) beschrieben und anfangs für einen Conodonten gehalten. Er gehört zu den Bransonelliformes, frühen Verwandten der aalartigen Xenacanthiden, und seine Zähne deuten auf einen Körper von deutlich unter einem Meter Länge hin. Sein Körper ist hier nach Xenacanthiden rekonstruiert, mit einer langen, niedrigen Rückenflosse und einem sich verjüngenden Schwanz."
+  },
+  {
+   "k": "Plants that grow here: {0} species",
+   "v": "Pflanzen, die hier wachsen: {0} Arten"
+  },
+  {
+   "k": "Its first plants: {0}",
+   "v": "Erste Pflanzen: {0}"
+  },
+  {
+   "k": "Animals that live here: {0} species, e.g. {1}",
+   "v": "Tiere, die hier leben: {0} Arten, z. B. {1}"
+  },
+  {
+   "k": "Forms forests: {0}",
+   "v": "Bildet Wälder: {0}"
+  },
+  {
+   "k": "Grows in forests: {0}",
+   "v": "Wächst in Wäldern: {0}"
+  },
+  {
+   "k": "Plant eaters that share its habitats: {0} species",
+   "v": "Pflanzenfresser in denselben Lebensräumen: {0} Arten"
+  },
+  {
+   "k": "Its look on the map is inferred from its nearest relatives",
+   "v": "Sein Aussehen auf der Karte ist von den nächsten Verwandten abgeleitet"
   }
  ]
 }

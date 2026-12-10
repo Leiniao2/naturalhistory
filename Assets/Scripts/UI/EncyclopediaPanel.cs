@@ -434,11 +434,13 @@ namespace NaturalHistory.UI
             foreach (TerrainKind k in Enum.GetValues(typeof(TerrainKind)))
             {
                 types.TryGetValue(k, out var type);
+                var kind = k;
+                string sub = Loc.T(type != null && type.IsWater ? "Water" : "Land");
                 list.Add(new Entry
                 {
                     name = EraFlora.DisplayName(k), english = k.ToString(), description = Loc.T(Grounds.Describe(k)),
-                    sub = Loc.T(type != null && type.IsWater ? "Water" : "Land"),
-                    swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
+                    sub = sub, swatch = type != null ? type.color : null, picture = EncyclopediaPictures.Ground(k),
+                    facts = () => GroundFacts(kind, sub),
                 });
             }
             foreach (var f in Grounds.Features)
@@ -448,6 +450,25 @@ namespace NaturalHistory.UI
                 list.Add(new Entry { name = Loc.T(f.Value.name), english = f.Value.name, description = Loc.T(f.Value.text), sub = Loc.T("Under the surface"),
                                      picture = EncyclopediaPictures.Under(f.Key) });
             return list;
+        }
+
+        // Land or water, and the plants and animals that live on this kind of ground (their habitats)
+        private static string GroundFacts(TerrainKind k, string sub)
+        {
+            var lines = new List<string> { sub };
+            string id = k.ToString();
+            var plants = PlantCatalog.All.Where(p => p.terrains != null && p.terrains.Contains(id)).ToList();
+            var animals = GameDataLoader.Species.Where(d => d?.habitats != null && d.habitats.Contains(id)).ToList();
+            if (plants.Count > 0)
+            {
+                lines.Add(Loc.F("Plants that grow here: {0} species", plants.Count));
+                int first = plants.Min(p => (int)p.First);
+                lines.Add(Loc.F("Its first plants: {0}", Loc.T(((GeologicalAge)first).ToString())));
+            }
+            if (animals.Count > 0)
+                lines.Add(Loc.F("Animals that live here: {0} species, e.g. {1}", animals.Count,
+                    string.Join(", ", animals.OrderBy(d => d.id.GetHashCode()).Take(4).Select(d => Loc.T(d.commonName)))));
+            return string.Join("\n", lines);
         }
 
         private static List<Entry> Plants() => PlantCatalog.All
@@ -473,6 +494,17 @@ namespace NaturalHistory.UI
                 _         => "Grows on the ground",
             }));
             if (p.terrains is { Count: > 0 }) lines.Add(Loc.F("Habitats: {0}", string.Join(", ", p.terrains.Select(AnimalPanel.HabitatName))));
+            if (p.forests is { Count: > 0 })
+                lines.Add(Loc.F(p.IsCanopy ? "Forms forests: {0}" : "Grows in forests: {0}",
+                    string.Join(", ", p.forests.Select(f => Loc.T(f switch { "Broadleaf" => "Broadleaf forest", "Conifer" => "Conifer forest", _ => "Jungle" })))));
+            // the animals that eat plants where it grows, in its time (FoodWeb: plant eaters find food where their habitat grows)
+            var eaters = p.terrains is { Count: > 0 }
+                ? GameDataLoader.Species.Count(d => d?.habitats != null && d.diet is "Herbivore" or "Omnivore" && d.habitats.Any(h => p.terrains.Contains(h))
+                                                    && Enum.TryParse(d.firstAge, true, out GeologicalAge f) && f <= p.Last
+                                                    && (!Enum.TryParse(d.lastAge, true, out GeologicalAge l) || l >= p.First))
+                : 0;
+            if (eaters > 0) lines.Add(Loc.F("Plant eaters that share its habitats: {0} species", eaters));
+            if (p.lookBasis == "inferred") lines.Add(Loc.T("Its look on the map is inferred from its nearest relatives"));
             return string.Join("\n", lines);
         }
 

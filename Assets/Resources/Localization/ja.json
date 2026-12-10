@@ -38823,6 +38823,34 @@
   {
    "k": "Traveller's joy",
    "v": "クレマチス・ウィタルバ"
+  },
+  {
+   "k": "Plants that grow here: {0} species",
+   "v": "ここに生える植物：{0} 種"
+  },
+  {
+   "k": "Its first plants: {0}",
+   "v": "最初の植物：{0}"
+  },
+  {
+   "k": "Animals that live here: {0} species, e.g. {1}",
+   "v": "ここに暮らす動物：{0} 種（例：{1}）"
+  },
+  {
+   "k": "Forms forests: {0}",
+   "v": "森林をつくる：{0}"
+  },
+  {
+   "k": "Grows in forests: {0}",
+   "v": "森林に生える：{0}"
+  },
+  {
+   "k": "Plant eaters that share its habitats: {0} species",
+   "v": "生息地が重なる植物食の動物：{0} 種"
+  },
+  {
+   "k": "Its look on the map is inferred from its nearest relatives",
+   "v": "マップ上の姿は近縁種から推定したもの"
   }
  ]
 }
