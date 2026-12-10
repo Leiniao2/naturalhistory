@@ -59,7 +59,7 @@ namespace NaturalHistory.World
                     for (int i = 0, n = rng.Next(14, 20); i < n; i++)
                     {
                         float a = Range(rng, 0f, Mathf.PI * 2f), y = Mathf.Lerp(root.y + 0.03f * h, crownBase, Range(rng, 0f, 1f));
-                        AddBlob(b, rng, Around(a, trunk * 1.25f, y), Range(rng, 0.018f, 0.026f) * s, 0.6f, 0, leaf * Range(rng, 0.85f, 1.1f));
+                        LeafSprig(b, rng, Around(a, trunk * 1.1f, y), new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)), Range(rng, 0.018f, 0.026f) * s, leaf);
                     }
                     break;
                 }
@@ -76,23 +76,35 @@ namespace NaturalHistory.World
                 }
                 case "Curtain":
                 {
+                    // a blanket of leaves laid over the outside of the crown, each pointing out and a
+                    // little down, and leafy strands hanging from its rim (kudzu, grape, clematis)
                     var c = new Vector3(root.x, (crownBase + top) * 0.5f, root.z);
                     var radii = new Vector3(rim, (top - crownBase) * 0.55f, rim);
-                    for (int i = 0, n = rng.Next(8, 12); i < n; i++) // the blanket over the crown
+                    for (int i = 0, n = rng.Next(70, 100); i < n; i++)
                     {
-                        float a = Range(rng, 0f, Mathf.PI * 2f), y = Range(rng, -0.1f, 0.9f), k = Mathf.Sqrt(1f - y * y);
-                        AddBlob(b, rng, c + Vector3.Scale(new Vector3(Mathf.Cos(a) * k, y, Mathf.Sin(a) * k), radii),
-                                Range(rng, 0.04f, 0.06f) * s, 0.6f, 0, leaf * Range(rng, 0.9f, 1.12f));
+                        float a = Range(rng, 0f, Mathf.PI * 2f), y = Range(rng, -0.15f, 0.95f), k = Mathf.Sqrt(Mathf.Max(0f, 1f - y * y));
+                        var dir = new Vector3(Mathf.Cos(a) * k, y, Mathf.Sin(a) * k);
+                        var at = c + Vector3.Scale(dir, radii) * Range(rng, 0.98f, 1.08f);
+                        var point = (new Vector3(dir.x, 0f, dir.z).normalized * 0.8f + Vector3.down * 0.5f + Vector3.up * Mathf.Max(0f, y) * 0.9f).normalized;
+                        Blade(b, at, point, Range(rng, 0.03f, 0.042f) * s, Range(rng, 0.016f, 0.022f) * s, 0.006f * s, Vary(rng, leaf, 0.1f));
                     }
-                    for (int i = 0, n = rng.Next(3, 5); i < n; i++) // drapes hanging from its rim
+                    for (int i = 0, n = rng.Next(5, 9); i < n; i++) // strands hanging from the rim
                     {
                         float a = a0 + i * Mathf.PI * 2f / n + Range(rng, -0.3f, 0.3f);
-                        float y0 = c.y, y1 = Mathf.Max(root.y + 0.1f * h, crownBase - Range(rng, 0.2f, 0.45f) * h);
-                        float r = 0.045f * s;
-                        for (float y = y0; y > y1; y -= r * 1.5f)
+                        float y0 = c.y - radii.y * 0.1f, y1 = Mathf.Max(root.y + 0.08f * h, crownBase - Range(rng, 0.15f, 0.45f) * h);
+                        var prev = Around(a, rim * 0.97f, y0);
+                        int steps = Mathf.Max(2, Mathf.RoundToInt((y0 - y1) / (0.03f * s)));
+                        for (int k = 1; k <= steps; k++)
                         {
-                            float t = (y0 - y) / Mathf.Max(y0 - y1, 1e-4f);
-                            AddBlob(b, rng, Around(a, rim * Mathf.Lerp(0.95f, 0.8f, t), y), r * Mathf.Lerp(1f, 0.7f, t), 1.4f, 0, leaf * Range(rng, 0.85f, 1.05f));
+                            float t = k / (float)steps;
+                            var p = Around(a + Mathf.Sin(t * 3f + a) * 0.06f, rim * Mathf.Lerp(0.97f, 0.9f, t), Mathf.Lerp(y0, y1, t));
+                            AddLimb(b, prev, p, 0.0025f * s, 0.002f * s, stem);
+                            var outward = new Vector3(p.x - root.x, 0f, p.z - root.z).normalized;
+                            var side = Vector3.Cross(Vector3.up, outward);
+                            float leafLen = Mathf.Lerp(0.034f, 0.024f, t) * s;
+                            Blade(b, p, (outward + side * 0.8f + Vector3.down * 0.4f).normalized, leafLen, leafLen * 0.55f, 0.004f * s, Vary(rng, leaf, 0.1f));
+                            Blade(b, p, (outward - side * 0.8f + Vector3.down * 0.4f).normalized, leafLen, leafLen * 0.55f, 0.004f * s, Vary(rng, leaf, 0.1f));
+                            prev = p;
                         }
                     }
                     break;
@@ -172,7 +184,7 @@ namespace NaturalHistory.World
                 if (leafR > 0f && k % 2 == 0)
                 {
                     var outward = new Vector3(p.x - root.x, 0f, p.z - root.z).normalized;
-                    AddBlob(b, rng, p + outward * leafR * 0.6f, leafR * Range(rng, 0.8f, 1.2f), 0.6f, 0, leaf * Range(rng, 0.88f, 1.1f));
+                    LeafSprig(b, rng, p, outward, leafR * Range(rng, 0.9f, 1.25f), leaf);
                 }
                 prev = p;
             }
@@ -189,8 +201,20 @@ namespace NaturalHistory.World
             for (int k = 1; k <= 3; k++)
             {
                 var at = k < 2 ? Vector3.Lerp(top, mid, k * 0.5f + 0.25f) : Vector3.Lerp(mid, end, (k - 1) * 0.5f);
-                AddBlob(b, rng, at + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * leafR * 0.5f,
-                        leafR * Range(rng, 0.8f, 1.2f), 0.7f, 0, leaf * Range(rng, 0.88f, 1.1f));
+                LeafSprig(b, rng, at, new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)).normalized, leafR * Range(rng, 0.9f, 1.25f), leaf);
+            }
+        }
+
+        // A few leaves fanning out from one point of a vine's stem, facing `outward` (once a leafy blob)
+        static void LeafSprig(Builder b, System.Random rng, Vector3 at, Vector3 outward, float size, Color leaf)
+        {
+            if (outward.sqrMagnitude < 1e-6f) outward = Vector3.forward;
+            var side = Vector3.Cross(Vector3.up, outward).normalized;
+            for (int k = -1; k <= 1; k++)
+            {
+                var dir = (outward + side * k * 0.7f + Vector3.down * 0.25f + Vector3.up * (k == 0 ? 0.3f : 0f)).normalized;
+                float len = size * Range(rng, 1.1f, 1.5f);
+                Blade(b, at, dir, len, len * 0.5f, size * 0.15f, Vary(rng, leaf, 0.1f));
             }
         }
     }

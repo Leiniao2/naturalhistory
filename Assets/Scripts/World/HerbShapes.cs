@@ -45,6 +45,7 @@ namespace NaturalHistory.World
                 case "Rafflesia": HerbRafflesia(b, rng, root, s, petal); break;
                 case "Protea":    HerbProtea(b, rng, root, s, petal); break;
                 case "Chloranthus": HerbChloranthus(b, rng, root, s, petal); break;
+                case "Avens":     HerbAvens(b, rng, root, s); break;
                 case "Sprig":     HerbSprig(b, rng, root, s, mixed ? new Color(0.94f, 0.93f, 0.82f) : petal); break;
                 case "Buttercup": HerbButtercup(b, rng, root, s, petal); break;
                 case "Umbel":     HerbUmbel(b, rng, root, s, petal); break;
@@ -506,7 +507,7 @@ namespace NaturalHistory.World
                 Blade(b, root + Vector3.up * 0.004f * s, Around(a) * (inner ? 0.5f : 1f) + Vector3.up * (inner ? 1f : 0.55f),
                       (inner ? 0.06f : 0.085f) * s, 0.013f * s, 0.012f * s, Vary(rng, c));
             }
-            FlowerSpike(b, rng, root + Vector3.up * 0.03f * s, root + Vector3.up * 0.09f * s, 0.012f * s, 10, petal, 0.2f);
+            BromeliadFruit(b, rng, root + Vector3.up * 0.01f * s, s, petal); // the fruit, as a pineapple's, on its stalk above red bracts
         }
 
         // Corpse lily: one enormous five-lobed flower on the forest floor, warted white, among vines

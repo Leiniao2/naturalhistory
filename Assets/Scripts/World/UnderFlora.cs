@@ -598,9 +598,12 @@ namespace NaturalHistory.World
 
         // A round tube along `pts` (radius `radii` at each), its rings sharing vertices and turned
         // along the curve without twisting, so it bends smoothly; coloured `cols` ring by ring,
-        // with a rounded end at the last point if `cap`
-        static void SmoothTube(Builder b, List<Vector3> pts, List<float> radii, Color[] cols, bool cap, int sides = 12)
+        // with a rounded end at the last point if `cap`; `ribs` > 0 fluting it into `ribCount` ribs
+        // standing out by that share of the radius (cacti)
+        static void SmoothTube(Builder b, List<Vector3> pts, List<float> radii, Color[] cols, bool cap, int sides = 12, float ribs = 0f, int ribCount = 0)
         {
+            float Rib(float a) => 1f + ribs * Mathf.Cos(ribCount * a);
+            Vector3 RibNormal(Vector3 d, Vector3 around, float a) => ribs <= 0f ? d : (d + around * (ribs * ribCount * Mathf.Sin(ribCount * a) / Rib(a))).normalized;
             const int capRings = 3;
             int n = pts.Count;
             if (n < 2) return;
@@ -619,7 +622,8 @@ namespace NaturalHistory.World
                 {
                     float a = Mathf.PI * 2f * i / sides;
                     var d = u * Mathf.Cos(a) + v * Mathf.Sin(a);
-                    ring[k, i] = b.AddVertex(pts[k] + d * radii[k], d, col);
+                    var around = v * Mathf.Cos(a) - u * Mathf.Sin(a);
+                    ring[k, i] = b.AddVertex(pts[k] + d * radii[k] * Rib(a), RibNormal(d, around, a), col);
                 }
                 center[k] = pts[k];
             }
@@ -637,7 +641,8 @@ namespace NaturalHistory.World
                     {
                         float a = Mathf.PI * 2f * i / sides;
                         var d = u * Mathf.Cos(a) + v * Mathf.Sin(a);
-                        ring[n - 1 + j, i] = b.AddVertex(at + d * rEnd * Mathf.Cos(phi), (d * Mathf.Cos(phi) + tangent * Mathf.Sin(phi)).normalized, cols[n - 1]);
+                        float rib = 1f + (Rib(a) - 1f) * Mathf.Cos(phi);
+                        ring[n - 1 + j, i] = b.AddVertex(at + d * rEnd * rib * Mathf.Cos(phi), (d * Mathf.Cos(phi) + tangent * Mathf.Sin(phi)).normalized, cols[n - 1]);
                     }
                     center[n - 1 + j] = end;
                 }

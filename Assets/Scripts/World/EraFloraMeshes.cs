@@ -551,14 +551,20 @@ namespace NaturalHistory.World
                 case "Reed":           AddReeds(b, rng, root, size * m); break;
                 case "WaterLily":      AddWaterLilies(b, rng, root, size * m, plant.Tint); break;
                 case "FloatingFern":   AddAzolla(b, rng, root, size * m, plant.Tint); break;
-                case "Succulent":      AddSucculent(b, rng, root, size * 0.18f * m); break; // desert plants drawn big enough to read from above
-                case "Cactus":         AddCactus(b, rng, root, size * 0.42f * m); break;
+                case "Succulent": // desert plants drawn big enough to read from above
+                    if (plant.shape == "Pads") AddPricklyPear(b, rng, root, size * 0.3f * m, plant); // (flowers and fruit its own)
+                    else AddSucculent(b, rng, root, size * 0.18f * m);
+                    break;
+                case "Cactus":
+                    if (plant.shape == "Barrel") AddBarrelCactus(b, rng, root, size * 0.2f * m);
+                    else AddRibbedCactus(b, rng, root, size * 0.42f * m);
+                    break;
                 case "Cycad":          AddCycad(b, rng, root, size * 0.8f * m); break;
                 case "Bennettitalean": AddBennettitalean(b, rng, root, size * 0.8f * m); break;
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
-            if (plant.form != "Flower") // (herbs grow their own flowers)
+            if (plant.form != "Flower" && plant.shape != "Pads") // (herbs and prickly pears grow their own flowers)
                 AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
             ApplyShape(b, rng, from, root, plant);
             MakeFlexible(b, from, root, Flexibility(plant.form), size);

@@ -56,6 +56,12 @@ namespace NaturalHistory.World
                 }
                 case "Oval":
                 case "Tall": // alder, sassafras / tulip tree: narrow upright crowns
+                case "Silk": // pink silk tree: a flat umbrella of feathery leaves under pink powder puffs
+                    AddSilkTree(b, rng, root, s);
+                    break;
+                case "Redbud": // redbud in spring: bare branches thick with small magenta flowers
+                    AddBloomingRedbud(b, rng, root, s, new Color(0.80f, 0.34f, 0.64f));
+                    break;
                 case "Blossoming": // magnolias in spring: bare branches and big goblet flowers, no leaves yet
                     AddBloomingMagnolia(b, rng, root, s);
                     break;

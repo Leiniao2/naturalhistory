@@ -122,15 +122,15 @@ namespace NaturalHistory.World
 
         // A small open flower of five petals round a golden or pale heart, facing `facing`: the
         // blossom dotted over a tree's crown (cherries, apples, hawthorn, magnolia-likes)
-        static void SmallFlower(Builder b, System.Random rng, Vector3 center, float r, Vector3 facing, Color petal, Color heart)
+        static void SmallFlower(Builder b, System.Random rng, Vector3 center, float r, Vector3 facing, Color petal, Color heart, int petals = 5)
         {
             var (u, v) = Across(facing);
             float turn = Range(rng, 0f, Mathf.PI * 2f);
-            for (int k = 0; k < 5; k++)
+            for (int k = 0; k < petals; k++)
             {
-                float a = turn + k * Mathf.PI * 0.4f;
+                float a = turn + k * Mathf.PI * 2f / petals;
                 var dir = u * Mathf.Cos(a) + v * Mathf.Sin(a);
-                Petal(b, center + dir * r * 0.12f, dir, facing, r, r * 0.42f, 0.25f, petal * Range(rng, 0.95f, 1.04f), petal, oneSided: true, rows: 3);
+                Petal(b, center + dir * r * 0.12f, dir, facing, r, r * (petals > 5 ? 0.34f : 0.42f), 0.25f, petal * Range(rng, 0.95f, 1.04f), petal, oneSided: true, rows: 3);
             }
             Bead(b, center + facing.normalized * r * 0.12f, new Vector3(0.28f, 0.16f, 0.28f) * r, heart, facing);
         }
