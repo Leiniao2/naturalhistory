@@ -55,6 +55,7 @@ namespace NaturalHistory.Save
         public string explored;                 // tiles the human player has explored, a bit per tile (FogOfWar); null in older saves
         public List<BioworkSave> bioworks;      // reefs, mounds, nests… built (World/Bioworks); null in older saves
         public List<BurntSave> burnt;           // land a wildfire has burnt, and the turns until it grows back (World/BurntLand); null in older saves
+        public List<CraterSave> craters;        // meteor craters on the land, and the turns until the plants grow back round them (World/MeteorCraters); null in older saves
         public List<TreeTaskSave> treeTasks;    // what each player's species have done toward their items' tasks (Progression/TreeTasks); null in older saves
         public List<string> packs;              // content packs the game was played with: "base" and DLC ids (Data/ContentPacks); null before version 2 (the base game only)
 
@@ -299,6 +300,7 @@ namespace NaturalHistory.Save
             data.explored = FogOfWar.Instance?.CaptureExplored();
             data.bioworks = Bioworks.Instance?.Capture();
             data.burnt = BurntLand.Instance?.Capture();
+            data.craters = MeteorCraters.Instance?.Capture();
             data.treeTasks = TreeTasks.Instance?.Capture();
             return data;
         }
@@ -342,6 +344,7 @@ namespace NaturalHistory.Save
             WildBirths.Instance?.Restore(data);       // and the wild groups
             Bioworks.Instance?.Restore(data.bioworks); // and the bioworks
             BurntLand.Instance?.Restore(data.burnt);   // and the burnt land
+            MeteorCraters.Instance?.Restore(data.craters); // and the meteor craters
             FogOfWar.Instance?.RestoreExplored(data.explored);
             TreeTasks.Instance?.Restore(data.treeTasks, data.turn); // the turn's own counts were in the save
         }

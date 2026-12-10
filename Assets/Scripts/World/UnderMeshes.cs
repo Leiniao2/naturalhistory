@@ -25,7 +25,7 @@ namespace NaturalHistory.World
         static readonly Color Seagrass    = new(0.30f, 0.55f, 0.25f);
         static readonly Color KelpBrown   = new(0.50f, 0.42f, 0.18f);
         static readonly Color AlgaeGreen  = new(0.35f, 0.58f, 0.25f);
-        static readonly Color CorallinePink = new(0.85f, 0.55f, 0.62f);
+        static readonly Color CorallinePink = new(0.78f, 0.4f, 0.48f);
         static readonly Color Charophyte  = new(0.40f, 0.58f, 0.30f);
 
         // The tile's ground in the under layer: formations for caves and soil, water plants (main and
@@ -335,7 +335,7 @@ namespace NaturalHistory.World
             {
                 case "Seagrass":     AddSeagrass(b, rng, root, size * 0.09f * m); break;
                 case "Kelp":         AddKelp(b, rng, root, size * 0.35f * m); break;
-                case "Coralline":    AddCoralline(b, rng, root, size * 0.04f * m); break;
+                case "Coralline":    AddCoralline(b, rng, root, Mathf.Min(size * 0.04f * m, CorallineMaxR * size)); break;
                 case "Charophyte":   AddCharophyte(b, rng, root, size * 0.08f * m); break;
                 case "Stromatolite": AddStromatolites(b, rng, root, size * 0.04f * m, stromatoliteTint); break;
                 default:
@@ -400,14 +400,37 @@ namespace NaturalHistory.World
             AddFrondRosette(b, rng, root, rng.Next(3, 6), r * 2.2f, r * 1.5f, r * 0.3f, r * 0.5f, color * 0.95f);
         }
 
-        // Pink, knobbly crusts of coralline algae (or calcimicrobes)
+        // Coralline red algae and their stony kin (Solenopora, calcimicrobes): a low crust spread over
+        // the bottom, knobbly with clustered nodules, its rose-red stone banded darker by its growth
+        // layers. Kept to the size of a stone on the bed: as smooth, pale half-balls, bigger than the
+        // plants around them, they read as white boulders.
+        const float CorallineMaxR = 0.11f; // of the cell
         static void AddCoralline(Builder b, System.Random rng, Vector3 root, float r)
         {
-            var color = Shade(rng, L(CorallinePink));
-            for (int i = rng.Next(3, 7); i > 0; i--)
+            var stone = Shade(rng, L(CorallinePink) * 0.82f, 0.06f);
+            int from = b.VertexCount;
+            // the crust: a few flat, overlapping sheets
+            for (int i = rng.Next(2, 4); i > 0; i--)
             {
-                var at = root + new Vector3(Range(rng, -1.2f, 1.2f), 0f, Range(rng, -1.2f, 1.2f)) * r;
-                AddBlob(b, rng, at, r * Range(rng, 0.4f, 0.8f), 0.45f, 0, color * Range(rng, 0.9f, 1.1f));
+                var at = root + new Vector3(Range(rng, -0.5f, 0.5f), -0.15f, Range(rng, -0.5f, 0.5f)) * r;
+                AddBlob(b, rng, at, r * Range(rng, 0.8f, 1.15f), 0.2f, 1, stone * 0.85f);
+            }
+            // the nodules: knobs of all sizes clustered towards the middle, the small ones on the big
+            int knobs = rng.Next(6, 11);
+            for (int i = 0; i < knobs; i++)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f), d = Mathf.Sqrt(Range(rng, 0f, 1f)) * 0.85f * r;
+                float kr = r * (i < 2 ? Range(rng, 0.38f, 0.5f) : Range(rng, 0.14f, 0.3f));
+                var at = root + new Vector3(Mathf.Cos(a) * d, 0.08f * r + kr * 0.45f * (i < 2 ? 1f : 1.6f), Mathf.Sin(a) * d);
+                AddBlob(b, rng, at, kr, Range(rng, 0.7f, 0.95f), 1, stone * Range(rng, 0.92f, 1.08f));
+            }
+            // growth layers: darker bands round the knobs, like a tree's rings
+            float phase = Range(rng, 0f, 6.3f);
+            for (int i = from; i < b.VertexCount; i++)
+            {
+                float y = (b.Vertex(i).y - root.y) / r;
+                float band = Mathf.SmoothStep(0f, 1f, Mathf.Sin(y * 16f + phase) * 2f + 0.5f);
+                b.SetVertexColor(i, b.VertexColor(i) * Mathf.Lerp(0.8f, 1f, band));
             }
         }
 

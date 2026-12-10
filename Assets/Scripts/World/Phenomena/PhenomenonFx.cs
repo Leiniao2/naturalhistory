@@ -12,7 +12,7 @@ namespace NaturalHistory.World
     // plus point lights and camera shake for the violent moments. An effect is a child of the tile
     // it happens on, so it follows the east-west wrap; positions are in that tile's space (x, z from
     // its centre, y up from its base).
-    public abstract class PhenomenonFx : MonoBehaviour
+    public abstract partial class PhenomenonFx : MonoBehaviour
     {
         protected struct Part
         {
@@ -22,8 +22,8 @@ namespace NaturalHistory.World
 
         private static readonly int ColorId = Shader.PropertyToID("_Color");
         private static Mesh puffMesh, chunkMesh, discMesh, ballMesh;
-        private static Mesh[] rockMeshes;
-        private static Material material, smokeMaterial, glowMaterial;
+        private static Mesh[] rockMeshes, clumpMeshes;
+        private static Material material, smokeMaterial, glowMaterial, waterMaterial;
         private readonly List<Light> lights = new();
         private MaterialPropertyBlock block;
 
@@ -48,6 +48,9 @@ namespace NaturalHistory.World
         // Angular, faceted boulders of radius ~1 (several shapes, so no two rocks match)
         internal static Mesh Rock(int i) => (rockMeshes ??= CreateRocks(8))[((i % 8) + 8) % 8];
 
+        // Lumpy, lopsided billows of radius ~1 for Smoke parts (dust clouds that should not read as balls)
+        internal static Mesh Clump(int i) => (clumpMeshes ??= CreateClumps(6))[((i % 6) + 6) % 6];
+
         public void Begin(HexGrid grid, HexCell cell, float duration, int seed)
         {
             this.grid     = grid;
@@ -59,6 +62,7 @@ namespace NaturalHistory.World
             material      ??= Resources.Load<Material>("Materials/MapFeatures");
             smokeMaterial ??= Resources.Load<Material>("Materials/FxSmoke");
             glowMaterial  ??= Resources.Load<Material>("Materials/FxGlow");
+            waterMaterial ??= Resources.Load<Material>("Materials/FxWater");
             startTime = Time.time;
             Build();
             Animate(0f, 0f);
@@ -132,6 +136,17 @@ namespace NaturalHistory.World
 
         // An additive glow part of any shape (its vertex colours are kept)
         protected Part AddGlowPart(Mesh mesh, string name = "Glow") => AddPart(mesh, glowMaterial, name);
+
+        // Soft parts of the lumpy Clump shapes, each a different one
+        protected Part[] AddClumps(int count, string name = "Clump")
+        {
+            var list = new Part[count];
+            for (int i = 0; i < count; i++) list[i] = AddPart(Clump(rng.Next(6)), smokeMaterial, name);
+            return list;
+        }
+
+        // A see-through water part (FxWater: vertex alpha is its opacity)
+        protected Part AddWaterPart(Mesh mesh, string name = "Water") => AddPart(mesh, waterMaterial, name);
 
         // Additive glow (fire, lava, flashes); the colour's alpha scales the brightness
         protected Part[] AddGlow(int count, string name = "Glow")

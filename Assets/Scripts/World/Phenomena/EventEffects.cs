@@ -37,25 +37,66 @@ namespace NaturalHistory.World
         public static readonly Color Spray     = new(0.92f, 0.96f, 1f);
     }
 
-    // ---- Meteor: a fireball streaks down, a blinding flash and shockwave, a mushroom of dust,
-    // glowing debris and a smoking crater (a towering splash on water)
+    // ---- Meteor: a fireball streaks down, shedding a few fragments that fall alongside it; a
+    // blinding flash and shockwave, a mushroom of dust, glowing debris, and on land a big crater
+    // with smaller ones round it where the fragments struck, which stay (MeteorCraters); on water
+    // towering splashes
 
     public class MeteorFx : PhenomenonFx
     {
         public Vector3 wind = Vector3.right;
         private const float Fall = 1.8f; // seconds until impact
         private Part head;
-        private Part[] core, fire, smoke, flash, ring, cloud, debris, embers, crater, pool;
+        private Part[] core, fire, smoke, flash, ring, cloud, debris, embers, pool;
         private Light light;
         private Vector3 impact, entry;
         private bool water, shaken;
         private Vector3[] ringDir, debrisVel, cloudOff;
 
+        // the fragments: each falls beside the main mass on its own line and lands a moment after it
+        private int craterSeed;
+        private Fragment[] frags;
+        private sealed class Fragment
+        {
+            public Vector3 target, entry;
+            public float lands, size;
+            public bool landed;
+            public Part head, glow, flash, pool;
+            public Part[] trail, dust;
+            public Vector3[] dustDir;
+        }
+
         protected override void Build()
         {
             water  = cell.IsWater;
-            impact = OnGround(new Vector3(R(-0.2f, 0.2f), 0f, R(-0.2f, 0.2f)) * s);
+            craterSeed = rng.Next();
+            var craters = MeteorCraters.Layout(craterSeed, s); // on land the craters lie here (on water the splashes)
+            impact = OnGround(new Vector3(craters[0].at.x, 0f, craters[0].at.y));
             entry  = impact - wind * 2.6f * s + Vector3.up * 3.2f * s;
+            frags = new Fragment[craters.Count - 1];
+            for (int i = 0; i < frags.Length; i++)
+            {
+                var c = craters[i + 1];
+                var f = frags[i] = new Fragment
+                {
+                    target = OnGround(new Vector3(c.at.x, 0f, c.at.y)),
+                    lands  = Fall + R(0.08f, 0.45f),
+                    size   = c.radius / (0.08f * s),
+                };
+                f.entry   = f.target - wind * 2.6f * s + Vector3.up * 3.2f * s + Vector3.Cross(Vector3.up, wind) * R(-0.15f, 0.15f) * s;
+                f.head    = AddRocks(1, "Fragment")[0];
+                f.glow    = AddGlow(1, "FragmentGlow")[0];
+                f.trail   = AddGlow(5, "FragmentTrail");
+                f.flash   = AddGlow(1, "FragmentFlash")[0];
+                f.pool    = AddGlow(1, "FragmentPool")[0];
+                f.dust    = AddClumps(7, water ? "FragmentSpray" : "FragmentDust");
+                f.dustDir = new Vector3[f.dust.Length];
+                for (int k = 0; k < f.dust.Length; k++)
+                {
+                    float a = (k + R(-0.3f, 0.3f)) / f.dust.Length * Mathf.PI * 2f;
+                    f.dustDir[k] = new Vector3(Mathf.Cos(a), R(0.3f, 1f), Mathf.Sin(a));
+                }
+            }
             head   = AddRocks(1, "Meteor")[0];
             core   = AddGlow(2, "Fireball");
             fire   = AddGlow(16, "Fire");
@@ -65,7 +106,6 @@ namespace NaturalHistory.World
             cloud  = AddSmoke(16, water ? "Spray" : "Mushroom");
             debris = AddRocks(12, "Debris");
             embers = AddGlow(12, "Ember");
-            crater = water ? new Part[0] : AddRocks(10, "Crater");
             pool   = water ? new Part[0] : AddGlow(1, "MoltenPool");
             light  = AddLight(new Color(1f, 0.7f, 0.4f), 5f);
 
@@ -90,6 +130,7 @@ namespace NaturalHistory.World
 
         protected override void Animate(float u, float t)
         {
+            foreach (var x in frags) AnimateFragment(x, t);
             if (t < Fall)
             {
                 float f = t / Fall;
@@ -116,12 +157,16 @@ namespace NaturalHistory.World
                 foreach (var x in cloud) Hide(x);
                 foreach (var x in debris) Hide(x);
                 foreach (var x in embers) Hide(x);
-                foreach (var x in crater) Hide(x);
                 foreach (var x in pool) Hide(x);
                 return;
             }
 
-            if (!shaken) { shaken = true; Shake(impact, 2.2f, 1.4f); }
+            if (!shaken)
+            {
+                shaken = true;
+                Shake(impact, 2.2f, 1.4f);
+                if (!water) { MeteorCraters.Instance?.Add(cell, craterSeed); MeteorCraters.Instance?.Reveal(cell, 0); }
+            }
             Hide(head);
             foreach (var x in core) Hide(x);
             float a = t - Fall;
@@ -180,16 +225,62 @@ namespace NaturalHistory.World
                 Show(embers[i], p, 0.06f * s, FxColors.Flame, water ? 0f : heat * 0.8f);
             }
 
-            // crater: a raised rim of blackened rock round a molten pool that dims and crusts over
-            for (int i = 0; i < crater.Length; i++)
-            {
-                float ang = i / (float)crater.Length * Mathf.PI * 2f;
-                var p = OnGround(impact + new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang)) * 0.14f * s, 0.008f * s);
-                Show(crater[i], p, new Vector3(0.06f, 0.035f, 0.05f) * s * Ramp(a, 0f, 0.25f) * fade,
-                     Color.Lerp(FxColors.Ember, FxColors.Basalt, Ramp(a, 0.5f, 3f)), Quaternion.Euler(0f, ang * Mathf.Rad2Deg, 15f));
-            }
+            // the crater's floor glowing red hot, dimming as it crusts over
             foreach (var x in pool)
-                Show(x, impact + Vector3.up * 0.01f * s, new Vector3(0.16f, 0.03f, 0.16f) * s, FxColors.Lava, 0.9f * (1f - Ramp(a, 0.5f, left)), Quaternion.identity);
+                Show(x, impact + Vector3.up * 0.015f * s, new Vector3(0.14f, 0.03f, 0.14f) * s, FxColors.Lava, 0.9f * (1f - Ramp(a, 0.5f, left)), Quaternion.identity);
+        }
+
+        // (in case a piece never got to land, the frame rate being what it was)
+        protected override void End()
+        {
+            if (water || MeteorCraters.Instance == null) return;
+            if (!MeteorCraters.Instance.HasCraters(cell)) MeteorCraters.Instance.Add(cell, craterSeed);
+            for (int i = 0; i <= frags.Length; i++) MeteorCraters.Instance.Reveal(cell, i);
+        }
+
+        // A fragment: a small fireball on its own line, then a smaller flash, a burst of dust (or
+        // spray), its crater and a glowing floor
+        private void AnimateFragment(Fragment f, float t)
+        {
+            float k = f.size;
+            if (t < f.lands)
+            {
+                float fr = t / f.lands;
+                var p = Vector3.Lerp(f.entry, f.target, fr * fr * 0.45f + fr * 0.55f);
+                Show(f.head, p, Vector3.one * 0.03f * s * k, FxColors.Ember, Quaternion.Euler(t * 500f, t * 260f, 0f));
+                Show(f.glow, p, 0.12f * s * k * (1f + 0.15f * Mathf.Sin(t * 61f)), FxColors.Flame, 0.85f * Ramp(fr, 0.05f, 0.2f));
+                for (int i = 0; i < f.trail.Length; i++)
+                {
+                    float fb = Mathf.Max(0f, fr - (i + 1) * 0.03f);
+                    var q = Vector3.Lerp(f.entry, f.target, fb * fb * 0.45f + fb * 0.55f);
+                    float w = 1f - i / (float)f.trail.Length;
+                    Show(f.trail[i], q, (0.03f + 0.06f * w) * s * k, Color.Lerp(FxColors.Ember, FxColors.Flame, w), w * 0.8f * Ramp(fr, 0.05f, 0.2f));
+                }
+                Hide(f.flash); Hide(f.pool);
+                foreach (var d in f.dust) Hide(d);
+                return;
+            }
+            if (!f.landed)
+            {
+                f.landed = true;
+                Shake(f.target, 0.8f * k, 0.6f);
+                if (!water) MeteorCraters.Instance?.Reveal(cell, System.Array.IndexOf(frags, f) + 1);
+            }
+            float a = t - f.lands, left = duration - f.lands;
+            Hide(f.head); Hide(f.glow);
+            foreach (var x in f.trail) Hide(x);
+            Show(f.flash, f.target + Vector3.up * 0.05f * s, Mathf.Lerp(0.15f, 0.55f, Ramp(a, 0f, 0.25f)) * s * k, FxColors.WhiteHot, 1f - Ramp(a, 0.05f, 0.6f));
+            for (int i = 0; i < f.dust.Length; i++)
+            {
+                var d = f.dustDir[i];
+                float out_ = (1f - Mathf.Exp(-a * 2.5f)) * 0.3f * s * k;
+                var p = f.target + new Vector3(d.x, 0f, d.z) * out_ + Vector3.up * d.y * out_ * 1.4f + wind * a * 0.03f * s;
+                if (water) p.y = Mathf.Lerp(p.y, f.target.y, Ramp(a, 0.8f, 2f));
+                Show(f.dust[i], p, Vector3.one * (0.08f + 0.06f * Ramp(a, 0f, 2f)) * s * k, water ? FxColors.Spray : Color.Lerp(FxColors.DarkSmoke * 2f, FxColors.Dust, d.y),
+                     0.85f * Ramp(a, 0f, 0.1f) * (1f - Ramp(a, 1f, water ? 2.2f : 3.5f)), Quaternion.Euler(0f, i * 61f + a * 15f, 0f));
+            }
+            if (water) Hide(f.pool);
+            else Show(f.pool, f.target + Vector3.up * 0.012f * s, new Vector3(0.06f, 0.02f, 0.06f) * s * k, FxColors.Lava, 0.85f * (1f - Ramp(a, 0.3f, left)), Quaternion.identity);
         }
     }
 
@@ -502,30 +593,46 @@ namespace NaturalHistory.World
     }
 
     // ---- Sandstorm: a towering, billowing wall of sand rolls across the desert, sand streaming
-    // along the ground ahead of it
+    // along the ground ahead of it. The wall is built of lumpy, lopsided clumps of dust of all
+    // sizes, stretched by the wind and churning as they go, with ragged wisps torn off its top and
+    // sides, so it reads as a boiling cloud rather than a heap of balls.
 
     public class SandstormFx : PhenomenonFx
     {
         public Vector3 wind = Vector3.right;
-        private Part[] wall, streaks;
-        private Vector3[] home, streakHome;
-        private float[] size, spin, streakOffset;
+        private Part[] wall, wisps, streaks;
+        private Vector3[] home, stretch, wispHome, streakHome;
+        private float[] size, spin, tilt, wispOffset, streakOffset;
 
         protected override void Build()
         {
-            wall    = AddSmoke(60, "SandWall");
+            wall    = AddClumps(64, "SandWall");
+            wisps   = AddClumps(22, "Wisp");
             streaks = AddSmoke(24, "Streak");
-            home = new Vector3[wall.Length];
-            size = new float[wall.Length];
-            spin = new float[wall.Length];
+            home    = new Vector3[wall.Length];
+            stretch = new Vector3[wall.Length];
+            size    = new float[wall.Length];
+            spin    = new float[wall.Length];
+            tilt    = new float[wall.Length];
             var across = Vector3.Cross(Vector3.up, wind);
             for (int i = 0; i < wall.Length; i++)
             {
-                // a band 3 cells wide and 0.9 deep, tallest at the front (a haboob's leading wall)
-                float depth = R(0f, 1f);
-                home[i] = across * R(-1.5f, 1.5f) * s - wind * depth * 0.9f * s + Vector3.up * R(0f, 1f) * (1.0f - 0.55f * depth) * s;
-                size[i] = R(0.28f, 0.5f) * s;
-                spin[i] = R(-40f, 40f);
+                // a band 3 cells wide and 0.9 deep, tallest at the front (a haboob's leading wall),
+                // its top uneven: towering heads here, lower saddles there
+                float depth = R(0f, 1f), side = R(-1.5f, 1.5f);
+                float crest = 0.75f + 0.35f * Mathf.Sin(side * 2.3f + 0.7f) + 0.2f * Mathf.Sin(side * 5.1f);
+                home[i] = across * side * s - wind * depth * 0.9f * s + Vector3.up * Mathf.Pow(R(0f, 1f), 0.8f) * crest * (1.0f - 0.55f * depth) * s;
+                size[i] = (R(0f, 1f) < 0.25f ? R(0.42f, 0.62f) : R(0.16f, 0.4f)) * s;
+                stretch[i] = new Vector3(R(0.8f, 1.3f), R(0.6f, 1f), R(1.1f, 1.7f)); // drawn out along the wind
+                spin[i] = R(-35f, 35f);
+                tilt[i] = R(-25f, 25f);
+            }
+            wispHome   = new Vector3[wisps.Length];
+            wispOffset = new float[wisps.Length];
+            for (int i = 0; i < wisps.Length; i++)
+            {
+                wispHome[i]   = across * R(-1.6f, 1.6f) * s + Vector3.up * R(0.5f, 1.1f) * s;
+                wispOffset[i] = R(0f, 1f);
             }
             streakHome   = new Vector3[streaks.Length];
             streakOffset = new float[streaks.Length];
@@ -540,24 +647,41 @@ namespace NaturalHistory.World
         {
             var front = Vector3.Lerp(-wind * 1.9f * s, wind * 2.1f * s, u);
             float env = Envelope(u, 0.12f, 0.2f);
+            var across = Vector3.Cross(Vector3.up, wind);
+            var facing = Quaternion.LookRotation(wind);
             for (int i = 0; i < wall.Length; i++)
             {
-                // puffs at the front roll up and over, the way a dust wall curls
+                // clumps at the front roll up and over, the way a dust wall curls, and all of them
+                // churn: turning, swelling and shrinking out of step
                 float roll = Mathf.Sin(t * 1.4f + i * 0.9f);
-                var p = front + home[i] + wind * roll * 0.06f * s + Vector3.Cross(Vector3.up, wind) * Mathf.Cos(t * 1.1f + i) * 0.05f * s;
-                p.y = Ground(p) + home[i].y + 0.05f * s * roll;
+                float swell = 1f + 0.16f * Mathf.Sin(t * 0.9f + i * 2.3f);
+                var p = front + home[i] + wind * roll * 0.07f * s + across * Mathf.Cos(t * 1.1f + i) * 0.06f * s;
+                p.y = Ground(p) + home[i].y + 0.06f * s * roll;
                 float frontness = 1f - Mathf.Clamp01(Vector3.Dot(-home[i], wind) / (0.9f * s));
-                var col = Color.Lerp(FxColors.Sand * 0.75f, FxColors.Sand * 1.05f, 0.5f + 0.5f * Mathf.Sin(i)) * Mathf.Lerp(0.85f, 1f, home[i].y / s);
-                Show(wall[i], p, size[i] * (1f + 0.1f * roll), col, env * Mathf.Lerp(0.45f, 0.9f, frontness));
+                var col = Color.Lerp(FxColors.Sand * 0.72f, FxColors.Sand * 1.05f, 0.5f + 0.5f * Mathf.Sin(i * 1.7f)) * Mathf.Lerp(0.82f, 1f, home[i].y / s);
+                var turn = facing * Quaternion.Euler(roll * 12f, tilt[i] + Mathf.Sin(t * 0.5f + i) * 10f, spin[i] * t + i * 53f); // tumbling about the wind
+                Show(wall[i], p, stretch[i] * size[i] * swell, col, env * Mathf.Lerp(0.42f, 0.88f, frontness), turn);
+            }
+            // wisps torn off the top and the flanks, streaming ahead and thinning out
+            for (int i = 0; i < wisps.Length; i++)
+            {
+                float c = Mathf.Repeat(t / 3.2f + wispOffset[i], 1f);
+                var p = front + wispHome[i] + wind * Mathf.Lerp(-0.3f, 0.7f, c) * s + Vector3.up * c * 0.15f * s;
+                p.y += Ground(p);
+                float k = R01(i) * 0.5f + 0.5f;
+                Show(wisps[i], p, new Vector3(0.5f, 0.28f, 1.1f) * (0.16f + 0.12f * k) * s * (0.7f + 0.6f * c), FxColors.Sand * 0.95f,
+                     0.45f * env * Mathf.Sin(c * Mathf.PI), facing * Quaternion.Euler(0f, 0f, i * 47f + t * 20f));
             }
             for (int i = 0; i < streaks.Length; i++)
             {
                 float c = Mathf.Repeat(t / 1.4f + streakOffset[i], 1f);
                 var p = front + streakHome[i] + wind * Mathf.Lerp(0.1f, 0.9f, c) * s;
                 p.y = Ground(p) + 0.03f * s;
-                Show(streaks[i], p, new Vector3(0.2f, 0.035f, 0.08f) * s, FxColors.Sand, 0.6f * env * Mathf.Sin(c * Mathf.PI), Quaternion.LookRotation(wind));
+                Show(streaks[i], p, new Vector3(0.2f, 0.035f, 0.08f) * s, FxColors.Sand, 0.6f * env * Mathf.Sin(c * Mathf.PI), facing);
             }
         }
+
+        private static float R01(int i) => Mathf.Repeat(Mathf.Sin(i * 12.9898f) * 43758.5453f, 1f);
     }
 
     // ---- Blizzard: thick driving snow and a white-out haze sweep over the tile, with spindrift
@@ -619,66 +743,81 @@ namespace NaturalHistory.World
         }
     }
 
-    // ---- Flood: churning brown water spreads over the river's tiles, foaming and carrying logs,
-    // then drains away
+    // ---- Flood: the river bursts its banks: muddy water spills out of the channel and spreads over
+    // the floodplain, tile after tile, swirling, foaming and carrying logs, laps there a while, then
+    // drains back towards the river and leaves the ground dark with wet silt (as Civilization's
+    // river floods do: the land's own shape shows through the water, whose edge is a soft curve)
 
     public class FloodFx : PhenomenonFx
     {
         public List<HexCell> area = new();
         public Vector3 flow = Vector3.right; // downstream
-        private Part[] sheets, foam, swirl, logs;
+        private WaterSheet sheet;
+        private Part[] foam, swirl, logs;
         private Vector3[] centres;
-        private float level;
+        private float[] delay, reach;
 
         protected override void Build()
         {
             if (area.Count == 0) area.Add(cell);
             centres = new Vector3[area.Count];
-            level = float.MaxValue;
-            float highest = float.MinValue;
+            delay   = new float[area.Count];
+            reach   = new float[area.Count];
             for (int i = 0; i < area.Count; i++)
             {
                 centres[i] = Toward(area[i]);
-                level   = Mathf.Min(level, area[i].SurfaceHeight);
-                highest = Mathf.Max(highest, area[i].SurfaceHeight);
+                delay[i]   = i == 0 ? 0f : R(0.07f, 0.16f); // the river's own tile first, then the plain around it
             }
-            level = Mathf.Lerp(level, highest, 0.5f);
-            sheets = AddParts(Disc, area.Count, "Floodwater");
-            foam   = AddSmoke(26, "Foam");
-            swirl  = AddSmoke(14, "Silt");
-            logs   = AddRocks(12, "Log");
+            sheet = AddWaterSheet(area, flow, 0.014f);
+            sheet.water = new Color(0.47f, 0.42f, 0.3f, 0.84f);
+            sheet.foam  = new Color(0.86f, 0.82f, 0.7f, 0.92f);
+            sheet.silt  = new Color(0.24f, 0.19f, 0.12f, 0.5f);
+            foam  = AddSmoke(30, "Foam");
+            swirl = AddSmoke(16, "Silt");
+            logs  = AddRocks(12, "Log");
         }
+
+        // Whether a point over tile k is under the water now (a little inside its edge)
+        private bool Wet(int k, Vector3 p, float margin) => (p - centres[k]).magnitude / s < reach[k] - margin;
 
         protected override void Animate(float u, float t)
         {
-            float rise = Envelope(u, 0.2f, 0.3f);
-            float y = level + Mathf.Lerp(-0.03f, 0.1f, rise) * s;
-            for (int i = 0; i < sheets.Length; i++)
-                Show(sheets[i], new Vector3(centres[i].x, y + 0.004f * s * Mathf.Sin(t * 2f + i), centres[i].z), new Vector3(1.0f, 1f, 1.0f) * s * Ramp(rise, 0f, 0.12f),
-                     Color.Lerp(FxColors.Muddy, FxColors.Debris * 1.3f, 0.35f + 0.1f * Mathf.Sin(t + i)), Quaternion.identity);
+            for (int k = 0; k < reach.Length; k++)
+            {
+                float rise  = Ramp(u, 0.03f + delay[k], 0.3f + delay[k]);
+                float drain = Ramp(u, 0.6f + delay[k] * 0.3f, 0.88f);
+                reach[k] = 1.05f * rise * (1f - drain) + 0.03f * Mathf.Sin(t * 1.3f + k) * rise * (1f - drain); // laps back and forth
+            }
+            sheet.siltLeft = Ramp(u, 0.45f, 0.7f) * (1f - Ramp(u, 0.94f, 1f));
+            sheet.Apply(i => reach[sheet.tile[i]] - sheet.fromTile[i] + 0.14f * sheet.noise[i]);
+
+            float lift = 0.02f * s;
             // white water racing downstream
             for (int i = 0; i < foam.Length; i++)
             {
-                var c = centres[i % centres.Length];
-                float k = Mathf.Repeat(t / 2.5f + i * 0.37f, 1f);
-                var p = c + Quaternion.Euler(0f, i * 67f, 0f) * Vector3.forward * 0.4f * s + flow * (k - 0.5f) * 0.9f * s;
-                Show(foam[i], new Vector3(p.x, y + 0.01f * s, p.z), new Vector3(0.1f, 0.02f, 0.05f) * s, FxColors.Foam,
-                     0.85f * Mathf.Sin(k * Mathf.PI) * rise, Quaternion.LookRotation(flow));
+                int k = i % centres.Length;
+                float c = Mathf.Repeat(t / 2.5f + i * 0.37f, 1f);
+                var p = centres[k] + Quaternion.Euler(0f, i * 67f, 0f) * Vector3.forward * 0.4f * s + flow * (c - 0.5f) * 0.9f * s;
+                Show(foam[i], OnGround(p, lift), new Vector3(0.1f, 0.02f, 0.05f) * s, FxColors.Foam,
+                     Wet(k, p, 0.12f) ? 0.85f * Mathf.Sin(c * Mathf.PI) : 0f, Quaternion.LookRotation(flow));
             }
+            // clouds of silt churning in the water
             for (int i = 0; i < swirl.Length; i++)
             {
-                var c = centres[i % centres.Length];
+                int k = i % centres.Length;
                 float a = t * 0.8f + i * 1.9f;
-                var p = c + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 0.25f * s + flow * Mathf.Sin(t * 0.3f + i) * 0.2f * s;
-                Show(swirl[i], new Vector3(p.x, y + 0.006f * s, p.z), new Vector3(0.16f, 0.015f, 0.16f) * s, FxColors.Debris, 0.5f * rise, Quaternion.identity);
+                var p = centres[k] + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 0.25f * s + flow * Mathf.Sin(t * 0.3f + i) * 0.2f * s;
+                Show(swirl[i], OnGround(p, lift * 0.5f), new Vector3(0.16f, 0.015f, 0.16f) * s, FxColors.Debris,
+                     Wet(k, p, 0.15f) ? 0.45f : 0f, Quaternion.identity);
             }
             // logs and branches tumbling along
             for (int i = 0; i < logs.Length; i++)
             {
-                var c = centres[i % centres.Length];
-                float k = Mathf.Repeat(t / 7f + i * 0.21f, 1f);
-                var p = c + Quaternion.Euler(0f, i * 113f, 0f) * Vector3.forward * 0.3f * s + flow * (k - 0.5f) * 1.0f * s;
-                Show(logs[i], new Vector3(p.x, y + 0.008f * s * Mathf.Sin(t * 3f + i), p.z), new Vector3(0.012f, 0.012f, 0.06f) * s * rise,
+                int k = i % centres.Length;
+                float c = Mathf.Repeat(t / 7f + i * 0.21f, 1f);
+                var p = centres[k] + Quaternion.Euler(0f, i * 113f, 0f) * Vector3.forward * 0.3f * s + flow * (c - 0.5f) * 1.0f * s;
+                float afloat = Wet(k, p, 0.1f) ? 1f : 0f;
+                Show(logs[i], OnGround(p, lift + 0.008f * s * Mathf.Sin(t * 3f + i)), new Vector3(0.012f, 0.012f, 0.06f) * s * afloat,
                      FxColors.Wood, Quaternion.Euler(Mathf.Sin(t * 2f + i) * 15f, t * 25f + i * 50f, t * 90f));
             }
         }
@@ -701,20 +840,22 @@ namespace NaturalHistory.World
             var d = Toward(toward);
             from = d.normalized * 0.1f * s;
             to   = d * 1.1f;
-            rocks = AddRocks(snow ? 16 : 24, snow ? "SnowBlock" : "Boulder");
-            cloud = AddSmoke(snow ? 34 : 24, snow ? "Powder" : "Dust");
+            rocks = AddRocks(snow ? 16 : 46, snow ? "SnowBlock" : "Boulder");
+            cloud = AddSmoke(snow ? 34 : 30, snow ? "Powder" : "Dust");
             offset = new float[rocks.Length + cloud.Length];
             lane   = new float[offset.Length];
             sizes  = new float[rocks.Length];
             for (int i = 0; i < offset.Length; i++) { offset[i] = R(0f, 0.3f); lane[i] = R(-1f, 1f); }
-            for (int i = 0; i < sizes.Length; i++) sizes[i] = (snow ? R(0.02f, 0.04f) : R(0.018f, 0.06f)) * s;
+            // boulders: a few huge blocks among many big ones and the rubble between them
+            for (int i = 0; i < sizes.Length; i++)
+                sizes[i] = (snow ? R(0.02f, 0.04f) : i % 7 == 0 ? R(0.1f, 0.14f) : i % 3 == 0 ? R(0.03f, 0.05f) : R(0.05f, 0.09f)) * s;
         }
 
         // Position `k` (0..1) of the way down the slide in lane `l` (-1..1 across its width)
         private Vector3 Along(float k, float l)
         {
             var across = Vector3.Cross(Vector3.up, (to - from).normalized);
-            float width = Mathf.Lerp(0.12f, 0.4f, k) * s;          // fans out at the bottom
+            float width = Mathf.Lerp(0.15f, snow ? 0.4f : 0.5f, k) * s; // fans out at the bottom
             var p = Vector3.Lerp(from, to, k) + across * l * width;
             return OnGround(p);
         }
@@ -729,8 +870,9 @@ namespace NaturalHistory.World
                 k = 1f - (1f - k) * (1f - k);                          // fast at first, slowing at the foot
                 float bounce = Mathf.Abs(Mathf.Sin(k * 10f + i)) * 0.07f * s * (1f - k);
                 var p = Along(k, lane[i]) + Vector3.up * (sizes[i] * 0.6f + bounce);
+                float roll = Mathf.Clamp(0.05f * s / sizes[i], 0.35f, 1.5f);  // the big blocks tumble slower
                 Show(rocks[i], p, Vector3.one * sizes[i] * Ramp(u, offset[i], offset[i] + 0.02f) * fade,
-                     snow ? FxColors.Snow : FxColors.Rock * (0.75f + 0.25f * Mathf.Sin(i * 1.3f)), Quaternion.Euler(k * 900f, i * 37f, k * 400f));
+                     snow ? FxColors.Snow : FxColors.Rock * (0.75f + 0.25f * Mathf.Sin(i * 1.3f)), Quaternion.Euler(k * 900f * roll, i * 37f, k * 400f * roll));
             }
             for (int i = 0; i < cloud.Length; i++)
             {
@@ -809,7 +951,7 @@ namespace NaturalHistory.World
         protected override bool ShowsUnderground => true;
 
         protected override void End() => Restore();
-        private void OnDestroy() => Restore();
+        protected override void OnDestroy() { base.OnDestroy(); Restore(); }
 
         private void Restore()
         {
@@ -832,9 +974,11 @@ namespace NaturalHistory.World
         public HexCell coast;                 // the land tile the wave strikes
         public List<HexCell> flooded = new(); // low coastal tiles the surge runs over
         private Part wave;
-        private Part[] spray, sheets, surgeFoam;
+        private Part[] spray, surgeFoam;
+        private WaterSheet sheet;
         private Vector3 dir, across, shore;
         private Vector3[] sheetAt;
+        private float front; // how far inland the surge has run, in cells from the shoreline
         private bool slammed;
         private static Mesh waveMesh;
 
@@ -846,11 +990,20 @@ namespace NaturalHistory.World
             shore  = d * 0.5f;
             wave      = AddPart(waveMesh ??= CreateWave(), "Wave");
             spray     = AddSmoke(30, "Spray");
-            sheets    = AddParts(Disc, flooded.Count, "Surge");
-            surgeFoam = AddSmoke(20, "SurgeFoam");
+            surgeFoam = AddSmoke(24, "SurgeFoam");
             sheetAt = new Vector3[flooded.Count];
             for (int i = 0; i < flooded.Count; i++) sheetAt[i] = Toward(flooded[i]);
+            if (flooded.Count > 0)
+            {
+                sheet = AddWaterSheet(flooded, dir, 0.016f);
+                sheet.water = new Color(0.3f, 0.4f, 0.4f, 0.86f); // sea water churned up with sand and mud
+                sheet.foam  = new Color(1.1f, 1.12f, 1.12f, 0.95f);
+                sheet.silt  = new Color(0.22f, 0.2f, 0.16f, 0.45f);
+            }
         }
+
+        // How far inland of the shoreline a point lies, in cells
+        private float Inland(Vector3 p) => Vector3.Dot(p - shore, dir) / s;
 
         protected override void Animate(float u, float t)
         {
@@ -876,20 +1029,22 @@ namespace NaturalHistory.World
                 float size = (0.05f + 0.1f * approach + 0.12f * breakK) * s * taper * (0.7f + 0.6f * puff);
                 Show(spray[i], p, size, FxColors.Spray, taper * (0.4f + 0.5f * approach) * (1f - puff * 0.6f) * (1f - Ramp(u, 0.75f, 0.95f)));
             }
-            // water racing over the low coast, rising with the surge and draining back
-            for (int i = 0; i < sheets.Length; i++)
-            {
-                float y = flooded[i].SurfaceHeight + Mathf.Lerp(-0.03f, 0.07f, surge) * s;
-                Show(sheets[i], new Vector3(sheetAt[i].x, y, sheetAt[i].z), new Vector3(1f, 1f, 1f) * s * Ramp(surge, 0f, 0.1f),
-                     Color.Lerp(FxColors.Sea, FxColors.Muddy, 0.45f), Quaternion.identity);
-            }
-            for (int i = 0; i < surgeFoam.Length && sheets.Length > 0; i++)
+            // water racing in over the low coast, its front a ragged line of foam, then draining back
+            // to the sea, the far reaches first, leaving the ground soaked
+            if (sheet == null) return;
+            float run  = Ramp(u, 0.46f, 0.62f);              // in fast...
+            float back = Ramp(u, 0.7f, 0.94f);               // ...and out slowly
+            front = Mathf.Lerp(-0.3f, 2.4f, run * (1f - back)) + 0.04f * Mathf.Sin(t * 2.1f) * run * (1f - back);
+            sheet.siltLeft = Ramp(u, 0.6f, 0.8f) * (1f - Ramp(u, 0.95f, 1f));
+            sheet.Apply(i => front - Inland(sheet.at[i]) + 0.18f * sheet.noise[i]);
+            for (int i = 0; i < surgeFoam.Length; i++)
             {
                 var c = sheetAt[i % sheetAt.Length];
                 float k = Mathf.Repeat(t / 2f + i * 0.31f, 1f);
                 var p = c + Quaternion.Euler(0f, i * 71f, 0f) * Vector3.forward * 0.35f * s + dir * (k - 0.3f) * 0.5f * s;
-                float y = flooded[i % flooded.Count].SurfaceHeight + 0.08f * s * surge;
-                Show(surgeFoam[i], new Vector3(p.x, y, p.z), new Vector3(0.12f, 0.025f, 0.07f) * s, FxColors.Foam, 0.85f * surge * Mathf.Sin(k * Mathf.PI), Quaternion.LookRotation(dir));
+                bool wet = Inland(p) < front - 0.1f;
+                Show(surgeFoam[i], OnGround(p, 0.03f * s), new Vector3(0.12f, 0.025f, 0.07f) * s, FxColors.Foam,
+                     wet ? 0.85f * Mathf.Sin(k * Mathf.PI) * (1f - back) : 0f, Quaternion.LookRotation(dir));
             }
         }
 

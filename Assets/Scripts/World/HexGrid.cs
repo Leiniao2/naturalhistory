@@ -158,6 +158,7 @@ namespace NaturalHistory.World
             groves.Clear();
             worked.Clear();
             burnt.Clear();
+            cratered.Clear();
             DestroyMesh(sharedHexMesh);
             sharedHexMesh = null;
             cells = null;
@@ -1160,6 +1161,10 @@ namespace NaturalHistory.World
 
         public void SetGrove(HexCell cell, bool surface, bool under) => SetHidden(groves, cell, surface, under);
         public void SetBurnt(HexCell cell, bool on) => SetHidden(burnt, cell, on, false);
+
+        // A meteor's blast (MeteorCraters) likewise flattens the tile's plants for a while, on the surface only
+        private readonly Dictionary<HexCell, (bool surface, bool under)> cratered = new();
+        public void SetCratered(HexCell cell, bool on) => SetHidden(cratered, cell, on, false);
         public void SetWorkedPlants(HexCell cell, bool surface, bool under) => SetHidden(worked, cell, surface, under);
         public bool HasGrove(HexCell cell) => cell != null && groves.ContainsKey(cell);
 
@@ -1175,7 +1180,7 @@ namespace NaturalHistory.World
         private bool PlantsHidden(HexCell cell, bool under) =>
             (groves.TryGetValue(cell, out var g) && (under ? g.under : g.surface)) ||
             (worked.TryGetValue(cell, out var w) && (under ? w.under : w.surface)) ||
-            (!under && burnt.ContainsKey(cell));
+            (!under && (burnt.ContainsKey(cell) || cratered.ContainsKey(cell)));
 
         private void MarkPlantProp(HexCell cell, GameObject go, bool under)
         {
