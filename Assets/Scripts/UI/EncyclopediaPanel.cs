@@ -312,7 +312,8 @@ namespace NaturalHistory.UI
             if (GameDataLoader.Factions == null) GameDataLoader.Initialize();
             var list = new List<Entry>
             {
-                new() { name = Loc.T("What a realm is"), english = "What a realm is", description = Loc.T(RealmIntro) },
+                new() { name = Loc.T("What a realm is"), english = "What a realm is", description = Loc.T(RealmIntro),
+                        picture = EncyclopediaPictures.Realm("modern") }, // today's realms, each in its colour
             };
             foreach (var f in GameDataLoader.Factions)
             {
@@ -322,6 +323,7 @@ namespace NaturalHistory.UI
                     name = Loc.T(f.displayName), english = f.displayName, sub = Loc.T(f.category ?? ""),
                     swatch = ColorUtility.TryParseHtmlString(f.primaryColor ?? "", out var c) ? c : null,
                     rowIcon = Emblems.Load(f.id),
+                    picture = EncyclopediaPictures.Realm(f.id), // its range map, or the reconstruction of its age
                     description = RealmText(faction),
                     facts = () => Loc.T(faction.category ?? ""),
                 });
@@ -718,6 +720,7 @@ namespace NaturalHistory.UI
             painting.style.backgroundImage = ImageOf(picture);
             painting.EnableInClassList("model-only", e.icon != null || e.picture is not { Painted: true });
             painting.EnableInClassList("icon", e.icon != null);
+            painting.EnableInClassList("map", e.icon == null && e.picture is { Map: true });
             nameLabel.text = e.name;
             scientificLabel.text = "";
             var facts = e.facts?.Invoke() ?? e.sub ?? "";
@@ -732,6 +735,7 @@ namespace NaturalHistory.UI
             painting.style.backgroundImage = Picture(def);
             painting.EnableInClassList("model-only", SpeciesPortraits.Painting(def) == null);
             painting.EnableInClassList("icon", false);
+            painting.EnableInClassList("map", false);
             nameLabel.text       = Loc.T(def.commonName);
             scientificLabel.text = def.scientificName ?? "";
             treeButtons.style.display = InGame == null || InGame() ? DisplayStyle.Flex : DisplayStyle.None;

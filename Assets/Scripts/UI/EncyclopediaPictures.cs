@@ -47,6 +47,8 @@ namespace NaturalHistory.UI
             // a painted scene (filling the frame), not a model
             public Texture2D Painting => painting == null ? null : LoadPainting(painting);
             public bool Painted => Painting != null;
+            // a map (2:1), fitted whole into the frame, not cropped
+            public bool Map { get; internal set; }
 
             // rendered now if need be; null if none can be made
             public Texture Now() => Painting != null ? Painting : Get(this);
@@ -169,6 +171,9 @@ namespace NaturalHistory.UI
             string name = (int)k < NaturalEvents.Names.Length ? NaturalEvents.Names[(int)k].ToLowerInvariant().Replace(' ', '_') : null;
             return new Picture(tile.Key, tile.View, tile.Build, name == null ? null : $"UI/Disasters/{name}");
         }
+
+        // A realm's range map (Resources/UI/Realms/<id>, made by tools/realm_maps), shown whole; none if missing
+        public static Picture Realm(string id) => new($"realm|{id}", TileView, () => null, $"UI/Realms/{id}") { Map = true };
 
         // ---------- Rendering ----------
 
