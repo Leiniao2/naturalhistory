@@ -88,7 +88,7 @@ namespace NaturalHistory.World
             switch (id)
             {
                 // Palearctic
-                case "silk_road_corridor":   e.territoryFreeMove = true; return true; // (MoveRange, TraitBonuses.FreeStep)
+                case "silk_road_corridor":   e.centerFreeMove = true; return true; // (MoveRange, TraitBonuses.FreeStep)
                 case "mammoth_steppe":       if (!land || Temperature(cell) >= 5f) return false;
                                              e.guard += 0.15f * s; e.starveResist += 0.3f * s; return true;
                 // Nearctic
@@ -99,8 +99,8 @@ namespace NaturalHistory.World
                 case "humid_recovery":       e.fieldHeal += 0.05f * s; return true;
                 case "rainforest_maze":      if (biome is not (TerrainKind.Rainforest or TerrainKind.Wetland)) return false;
                                              e.guard += 0.15f * s; e.ambushImmune = true; return true;
-                case "himalaya":             if (!Highland(cell)) return false;
-                                             e.guard += 0.15f * s; return true;
+                case "himalaya":             if (!land) return false; // land animals up mountains, no hardship there (ColonyGroup.ClimbsMountain, TerrainStress)
+                                             e.mountainClimb = true; return true;
                 // Afrotropic (homeGuard: Combat checks the territory; friendGuard: a friend next to it)
                 case "ancient_craton":       e.homeGuard += 0.1f * s; return true;
                 case "sahara_pump":          if (!land || !DesertEdge(cell)) return false;
@@ -252,7 +252,6 @@ namespace NaturalHistory.World
         private static float Temperature(HexCell cell) => ClimateSystem.Instance != null ? ClimateSystem.Instance.Get(cell).TemperatureC : 14f;
         private static bool Salt(HexCell cell) => cell.Terrain != null && cell.Terrain.kind == TerrainKind.SaltWater;
         private static bool ShallowSeabed(HexCell cell) => cell.IsWater && cell.Under == UnderKind.Seabed;
-        private static bool Highland(HexCell cell) => cell.Biome is TerrainKind.Hill or TerrainKind.Mountain;
         // as HexGrid judges dry country
         private static bool Dry(HexCell cell) => cell.Moisture < 0.3f || cell.Biome is TerrainKind.Desert or TerrainKind.Savanna or TerrainKind.Steppe;
         // volcanoes and geothermal fields on land, seamounts, vents and geothermal fields under the sea
@@ -387,10 +386,15 @@ namespace NaturalHistory.World
             return list;
         }
 
-        // landfall_pioneers: groups that came ashore from the water this turn or the last, and when
+        // landfall_pioneers: groups that came ashore from the water, and when. It lasts that turn, until
+        // the group's player moves again, so the rivals' answer to the landing meets it: the AI players
+        // and the wild animals act as a turn begins (AiPlayers.Thinking) and the human after them, so a
+        // human's group keeps it through the next turn's AI moves, an AI player's through the human's.
         private static readonly Dictionary<ColonyGroup, int> ashore = new();
 
-        private static bool CameAshore(ColonyGroup g) => ashore.TryGetValue(g, out int turn) && turn >= CurrentTurn - 1;
+        private static bool CameAshore(ColonyGroup g) =>
+            ashore.TryGetValue(g, out int turn)
+            && (turn == CurrentTurn || (turn == CurrentTurn - 1 && g.Owner != null && g.Owner.IsHuman && AiPlayers.Instance != null && AiPlayers.Instance.Thinking));
 
         private static void OnTravelled(ColonyGroup g, HexCell from)
         {
@@ -422,7 +426,7 @@ namespace NaturalHistory.World
         }
 
         // What a milestone's EP are multiplied by: burgess_shale for meeting each rival, landfall_pioneers for the first landfall
-        public static float ContactShare(Player player) => 1f + 0.6f * Share(player, "burgess_shale");
+        public static float ContactShare(Player player) => 1f + 2f * Share(player, "burgess_shale"); // three times as much
         public static float LandfallShare(Player player) => 1f + Share(player, "landfall_pioneers");
 
         // One of the player's groups was wiped out (Combat, DisasterEffects): baltic_amber's EP
@@ -536,7 +540,7 @@ namespace NaturalHistory.World
                     if (other == null || other.Cell == null || other.Owner == null || other.Owner.Index == p.Index) continue;
                     if (!mine.Any(g => territory.Distance(g.Cell, other.Cell) < FogOfWar.Vision(g))) continue;
                     if (progression.FirstTime($"#ai-met:{p.Index}:{other.Owner.Index}"))
-                        Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * 0.6f * contact)), "burgess_shale");
+                        Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * 2f * contact)), "burgess_shale");
                 }
             }
         }

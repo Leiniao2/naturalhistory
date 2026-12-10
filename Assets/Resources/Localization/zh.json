@@ -40879,6 +40879,38 @@
   {
    "k": "Its look on the map is inferred from its nearest relatives",
    "v": "它在地图上的外观是根据近亲推测的"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action.",
+   "v": "在己方栖息中心及相邻格移动不消耗行动。"
+  },
+  {
+   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
+   "v": "己方陆生动物可以登上山脉（即高空层的山顶），山地对它们不算环境不适宜的地块。"
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm.",
+   "v": "与每个对手势力首次接触获得的 EP 变为三倍。"
+  },
+  {
+   "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
+   "v": "首次登陆获得的 EP 翻倍；从水中上岸的群体在当回合受到伤害 −30%。"
+  },
+  {
+   "k": "Permafrost Plains",
+   "v": "冻土平原"
+  },
+  {
+   "k": "Taconic Arc",
+   "v": "塔康岛弧"
+  },
+  {
+   "k": "Long Isolation",
+   "v": "漫长孤立"
+  },
+  {
+   "k": "East African Orogen",
+   "v": "东非造山带"
   }
  ]
 }

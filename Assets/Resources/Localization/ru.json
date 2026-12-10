@@ -37795,6 +37795,38 @@
   {
    "k": "Its look on the map is inferred from its nearest relatives",
    "v": "Его облик на карте восстановлен по ближайшим родственникам"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action.",
+   "v": "Перемещение на свои центры обитания и соседние с ними клетки не тратит действий."
+  },
+  {
+   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
+   "v": "Ваши наземные животные могут подниматься в горы (вершины небесного слоя), и горы для них никогда не бывают неподходящей местностью."
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm.",
+   "v": "Втрое больше EP за первый контакт с каждым соперничающим царством."
+  },
+  {
+   "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
+   "v": "Двойные EP за первый выход на сушу; группы, вышедшие из воды на берег, получают на 30% меньше урона в этот ход."
+  },
+  {
+   "k": "Permafrost Plains",
+   "v": "Мерзлотные равнины"
+  },
+  {
+   "k": "Taconic Arc",
+   "v": "Таконская островная дуга"
+  },
+  {
+   "k": "Long Isolation",
+   "v": "Долгая изоляция"
+  },
+  {
+   "k": "East African Orogen",
+   "v": "Восточно-Африканский ороген"
   }
  ]
 }

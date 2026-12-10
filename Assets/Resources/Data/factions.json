@@ -55,14 +55,14 @@
         },
         {
           "id": "mammoth_steppe",
-          "name": "Mammoth Steppe",
+          "name": "Permafrost Plains",
           "description": "On land averaging below 5 °C: 15% less damage taken, 30% less HP lost to hunger.",
           "early": false
         },
         {
           "id": "silk_road_corridor",
           "name": "Silk Road Corridor",
-          "description": "Moving within your own territory takes no action (at most twice as many tiles a turn).",
+          "description": "Moving onto your habitat centers and the tiles next to them takes no action.",
           "early": true
         }
       ]
@@ -196,7 +196,7 @@
         {
           "id": "himalaya",
           "name": "Himalaya",
-          "description": "On hills and mountains: 15% less damage taken.",
+          "description": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
           "early": false
         }
       ]
@@ -593,7 +593,7 @@
         {
           "id": "burgess_shale",
           "name": "Burgess Shale",
-          "description": "60% more EP for first contact with each rival realm.",
+          "description": "Three times the EP for first contact with each rival realm.",
           "early": true
         },
         {
@@ -1001,7 +1001,7 @@
         {
           "id": "landfall_pioneers",
           "name": "Landfall Pioneers",
-          "description": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn and the next.",
+          "description": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
           "early": false
         },
         {
@@ -1341,7 +1341,7 @@
         },
         {
           "id": "no_snakes",
-          "name": "No Snakes",
+          "name": "Long Isolation",
           "description": "On land: 50% less harm from poison and infection.",
           "early": false
         }
@@ -1389,13 +1389,13 @@
       "abilities": [
         {
           "id": "graptolite_drift",
-          "name": "Graptolite Drift",
+          "name": "Dob's Linn",
           "description": "In salt water, reproducing costs 25% less EP.",
           "early": true
         },
         {
           "id": "giant_nautiloids",
-          "name": "Giant Nautiloids",
+          "name": "Taconic Arc",
           "description": "In salt water, a group heals 20% of its max HP when it wipes out a foe.",
           "early": true
         },
@@ -1455,7 +1455,7 @@
         },
         {
           "id": "armoured_fishes",
-          "name": "Armoured Fishes",
+          "name": "Hunsrück Slate",
           "description": "In water: 20% less damage taken back when attacking.",
           "early": true
         },
@@ -1576,7 +1576,7 @@
       "abilities": [
         {
           "id": "first_predators",
-          "name": "First Predators",
+          "name": "East African Orogen",
           "description": "On the seabed, eating prey doesn't end a group's turn.",
           "early": true
         },

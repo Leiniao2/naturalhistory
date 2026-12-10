@@ -36,7 +36,7 @@ namespace NaturalHistory.World
         {
             if (path == null) return 0;
             var e = TraitBonuses.Effects(group);
-            if ((e.freeMove == null || e.freeMove.Count == 0) && !e.centerFreeMove && !e.territoryFreeMove) return path.Count;
+            if ((e.freeMove == null || e.freeMove.Count == 0) && !e.centerFreeMove) return path.Count;
             int n = 0;
             foreach (var c in path) if (!TraitBonuses.FreeStep(group, c, e)) n++;
             return n;
@@ -69,7 +69,7 @@ namespace NaturalHistory.World
             // an item's signature effect (TraitEffects.freeMove): moving onto some ground takes no action,
             // up to FreeTilesShare times the actions in tiles a turn
             var effects = TraitBonuses.Effects(group);
-            bool anyFree = reach > 0 && ((effects.freeMove != null && effects.freeMove.Count > 0) || effects.centerFreeMove || effects.territoryFreeMove);
+            bool anyFree = reach > 0 && ((effects.freeMove != null && effects.freeMove.Count > 0) || effects.centerFreeMove);
             int maxTiles = anyFree ? reach * FreeTilesShare : reach;
             var tiles = new Dictionary<HexCell, int> { [group.Cell] = 0 };
             range.steps[group.Cell] = 0;

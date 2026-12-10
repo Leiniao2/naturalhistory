@@ -38851,6 +38851,38 @@
   {
    "k": "Its look on the map is inferred from its nearest relatives",
    "v": "マップ上の姿は近縁種から推定したもの"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action.",
+   "v": "自分の生息地センターとその隣のマスへの移動は行動を消費しない。"
+  },
+  {
+   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
+   "v": "自分の陸生動物は山（上空層の山頂）に登れ、山はその動物にとって不適な土地にならない。"
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm.",
+   "v": "各ライバル勢力との初接触で得る EP が 3 倍になる。"
+  },
+  {
+   "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
+   "v": "初めて上陸したときの EP が 2 倍。水中から上陸した群れはそのターン、受けるダメージが 30% 減る。"
+  },
+  {
+   "k": "Permafrost Plains",
+   "v": "永久凍土の平原"
+  },
+  {
+   "k": "Taconic Arc",
+   "v": "タコニック島弧"
+  },
+  {
+   "k": "Long Isolation",
+   "v": "長き孤立"
+  },
+  {
+   "k": "East African Orogen",
+   "v": "東アフリカ造山帯"
   }
  ]
 }

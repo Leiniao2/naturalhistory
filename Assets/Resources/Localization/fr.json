@@ -36935,6 +36935,38 @@
   {
    "k": "Its look on the map is inferred from its nearest relatives",
    "v": "Son apparence sur la carte est déduite de ses plus proches parents"
+  },
+  {
+   "k": "Moving onto your habitat centers and the tiles next to them takes no action.",
+   "v": "Se déplacer sur tes centres d'habitat et les cases voisines ne coûte aucune action."
+  },
+  {
+   "k": "Your land animals can go up mountains (the summits of the sky layer), and mountains are never unsuited ground for them.",
+   "v": "Tes animaux terrestres peuvent gravir les montagnes (les sommets de la couche du ciel), et les montagnes ne sont jamais un terrain inadapté pour eux."
+  },
+  {
+   "k": "Three times the EP for first contact with each rival realm.",
+   "v": "Trois fois plus d'EP pour le premier contact avec chaque royaume rival."
+  },
+  {
+   "k": "Double EP for first setting foot on land; groups coming ashore from the water take 30% less damage that turn.",
+   "v": "EP doublés pour la première arrivée sur la terre ferme ; les groupes qui sortent de l'eau subissent 30 % de dégâts en moins ce tour-là."
+  },
+  {
+   "k": "Permafrost Plains",
+   "v": "Plaines du pergélisol"
+  },
+  {
+   "k": "Taconic Arc",
+   "v": "Arc taconique"
+  },
+  {
+   "k": "Long Isolation",
+   "v": "Long isolement"
+  },
+  {
+   "k": "East African Orogen",
+   "v": "Orogène est-africain"
   }
  ]
 }

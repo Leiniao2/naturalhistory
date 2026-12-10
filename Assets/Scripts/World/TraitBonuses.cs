@@ -138,7 +138,7 @@ namespace NaturalHistory.World
             sum.foundKeeps |= e.foundKeeps; sum.tame |= e.tame; sum.kinGuard |= e.kinGuard; sum.kinStrength |= e.kinStrength;
             sum.breedEveryTurn |= e.breedEveryTurn; sum.kinBreedRefund |= e.kinBreedRefund; sum.evolveHalf |= e.evolveHalf;
             sum.kinFury |= e.kinFury; sum.homeFury |= e.homeFury; sum.speciesFinds |= e.speciesFinds; sum.groundFinds |= e.groundFinds;
-            sum.cloak |= e.cloak; sum.centerFreeMove |= e.centerFreeMove; sum.territoryFreeMove |= e.territoryFreeMove; sum.fungusFood |= e.fungusFood;
+            sum.cloak |= e.cloak; sum.centerFreeMove |= e.centerFreeMove; sum.fungusFood |= e.fungusFood;
             sum.underMoves |= e.underMoves; sum.skyMoves |= e.skyMoves; sum.rainMoves |= e.rainMoves;
             sum.rainBreedFree |= e.rainBreedFree; sum.riverBreedFree |= e.riverBreedFree;
             sum.desertAdapted |= e.desertAdapted; sum.coldAdapted |= e.coldAdapted; sum.bigGame |= e.bigGame;
@@ -157,10 +157,8 @@ namespace NaturalHistory.World
         {
             if (cell == null || e == null) return false;
             if (OnPlace(cell, e.freeMove)) return true;
-            if ((!e.centerFreeMove && !e.territoryFreeMove) || g?.Owner == null || Territory.TerritoryManager.Instance == null) return false;
+            if (!e.centerFreeMove || g?.Owner == null || Territory.TerritoryManager.Instance == null) return false;
             var territory = Territory.TerritoryManager.Instance;
-            if (e.territoryFreeMove && territory.OwnerOf(g, cell) is { } holder && holder.Index == g.Owner.Index) return true;
-            if (!e.centerFreeMove) return false;
             if (territory.IsOwnCenter(cell, g.Owner)) return true;
             var grid = HexGrid.Instance;
             if (grid != null) foreach (var n in grid.GetNeighbors(cell)) if (n != null && territory.IsOwnCenter(n, g.Owner)) return true;

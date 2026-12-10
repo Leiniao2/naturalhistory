@@ -27,7 +27,8 @@ namespace NaturalHistory.World
             : Adapted(group, cell) ? 0f
             : Of(group.Definition, cell, group.Layer);
 
-        // Items' signature effects (TraitEffects): deserts, or tundra, ice and mountains, are no hardship
+        // Items' signature effects (TraitEffects): deserts, or tundra, ice and mountains, are no hardship;
+        // mountainClimb (items, himalaya): mountains and mountain country
         private static bool Adapted(ColonyGroup group, HexCell cell)
         {
             if (cell?.Terrain == null) return false;
@@ -35,6 +36,7 @@ namespace NaturalHistory.World
             var kind = cell.Terrain.kind;
             return (e.desertAdapted && kind == TerrainKind.Desert)
                 || (e.coldAdapted && (kind is TerrainKind.Tundra or TerrainKind.IceSheet or TerrainKind.Mountain || cell.IsMountain))
+                || (e.mountainClimb && (kind == TerrainKind.Mountain || cell.IsMountain || cell.Biome == TerrainKind.Mountain))
                 || (e.shallowSea && Niches.ShallowSea(cell));
         }
 
