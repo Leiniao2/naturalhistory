@@ -90,12 +90,14 @@ namespace NaturalHistory.World
         // the group (FogOfWar.Reveals), AI players and wild animals don't go for it, and its attacks
         // are ambushes. Echolocation and electroreception see through it, for whoever has them; the
         // human goes for it when one of their groups with either is near enough to show it.
-        // Colouring of one kind of ground (forestCloak, snowCloak) hides it only there.
+        // Colouring of one kind of ground (forestCloak, snowCloak) hides it only there, the
+        // camouflage ability (Abilities) on any ground of its own habitats.
         public static bool Cloaked(ColonyGroup g)
         {
             if (g == null) return false;
             var e = TraitBonuses.Effects(g);
-            return e.cloak || (e.forestCloak && InForest(g.Cell)) || (e.snowCloak && OnSnow(g.Cell));
+            return e.cloak || (e.forestCloak && InForest(g.Cell)) || (e.snowCloak && OnSnow(g.Cell))
+                || (Abilities.Has(g, Abilities.Camouflage) && SpeciesColonies.FitsHabitat(g.Definition, g.Cell));
         }
         public static bool InForest(HexCell c) =>
             c != null && (c.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle || c.Terrain?.kind == TerrainKind.Rainforest);
@@ -242,9 +244,7 @@ namespace NaturalHistory.World
             if (Abilities.Has(attacker, Abilities.PackHunting) && FriendNear(attacker, defender.Cell, defender)) dealt *= 1.5f;
             if (Abilities.Has(attacker, Abilities.Charge) && acted) dealt *= 1.5f;
             dealt *= AnimalActions.AttackFactor(attacker);
-            bool senses = Abilities.Has(attacker, Abilities.Echolocation) || Abilities.Has(attacker, Abilities.Electroreception);
             float guard = 1f;
-            if (Abilities.Has(defender, Abilities.Camouflage) && !senses) guard *= 0.7f;
             if (Abilities.Has(defender, Abilities.Burrow) && !Abilities.Has(attacker, Abilities.Electroreception)) guard *= 0.5f;
             if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) guard *= 0.5f;
             else if (Abilities.Has(defender, Abilities.RollUp) && !crush) guard *= 0.6f;
@@ -355,9 +355,7 @@ namespace NaturalHistory.World
             if (roll) { dealt *= 1.5f; notes.Add(Loc.F("the {0} rolled with it in its jaws", A)); }
             if (AnimalActions.AttackFactor(attacker) < 1f) { dealt *= AnimalActions.AttackFactor(attacker); notes.Add(Loc.F("the {0} was cowed", A)); }
 
-            bool senses = Abilities.Has(attacker, Abilities.Echolocation) || Abilities.Has(attacker, Abilities.Electroreception);
             float guard = 1f;
-            if (Abilities.Has(defender, Abilities.Camouflage) && !senses) { guard *= 0.7f; notes.Add(Loc.F("the {0} was hard to see", D)); }
             if (Abilities.Has(defender, Abilities.Burrow) && !Abilities.Has(attacker, Abilities.Electroreception)) { guard *= 0.5f; notes.Add(Loc.F("the {0} dived into its burrow", D)); }
             if (Abilities.Has(defender, Abilities.ShellRetreat) && !crush) { guard *= 0.5f; notes.Add(Loc.F("the {0} pulled into its shell", D)); }
             else if (Abilities.Has(defender, Abilities.RollUp) && !crush) { guard *= 0.6f; notes.Add(Loc.F("the {0} rolled up", D)); }

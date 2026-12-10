@@ -7121,8 +7121,8 @@
    "v": "멀리서 먹이를 발견함: 시야가 1칸 늘어난다."
   },
   {
-   "k": "Blends into its surroundings: attacks on it deal 30% less damage, unless the attacker hunts by echolocation or electric sense.",
-   "v": "주변에 녹아듦: 받는 피해가 30% 줄어든다. 단, 공격자가 반향정위나 전기 감각으로 사냥하면 제외."
+   "k": "Blends into its surroundings: in its own habitats other players can't see it, AI players and wild animals don't attack it and its attacks are ambushes. Echolocation and electroreception see through it.",
+   "v": "주변에 녹아듦: 자신의 서식지에서는 다른 플레이어에게 보이지 않고, AI와 야생동물이 공격하지 않으며, 공격은 매복이 된다. 반향정위와 전기 감각에는 들킨다."
   },
   {
    "k": "Burrow",
@@ -7247,10 +7247,6 @@
   {
    "k": "the {0} charged",
    "v": "{0}이(가) 돌진했다"
-  },
-  {
-   "k": "the {0} was hard to see",
-   "v": "{0}은(는) 눈에 띄기 어려웠다"
   },
   {
    "k": "the {0} dived into its burrow",
@@ -32257,8 +32253,8 @@
    "v": "반향정위와 전기 감각은 한 칸 더 멀리 보고 위장한 동물을 찾아낸다. 전기 감각은 굴에 숨은 동물도 찾아낸다."
   },
   {
-   "k": "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
-   "v": "위장, 굴 파기, 껍질 속으로 숨기는 모두 받는 피해를 줄인다."
+   "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
+   "v": "위장은 자신의 서식지에서 동물을 적의 눈으로부터 숨겨 준다. 굴 파기와 껍질 속으로 숨기는 받는 피해를 줄인다."
   },
   {
    "k": "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",

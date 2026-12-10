@@ -7121,8 +7121,8 @@
    "v": "遠くから獲物を見つける：視界が1タイル広がる。"
   },
   {
-   "k": "Blends into its surroundings: attacks on it deal 30% less damage, unless the attacker hunts by echolocation or electric sense.",
-   "v": "周囲に溶け込む：受けるダメージが30%減少。ただし攻撃側が反響定位か電気感覚で狩る場合を除く。"
+   "k": "Blends into its surroundings: in its own habitats other players can't see it, AI players and wild animals don't attack it and its attacks are ambushes. Echolocation and electroreception see through it.",
+   "v": "周囲に溶け込む：自分の生息地では他のプレイヤーから見えず、AIや野生動物に攻撃されず、攻撃は待ち伏せになる。反響定位と電気受容には見破られる。"
   },
   {
    "k": "Burrow",
@@ -7247,10 +7247,6 @@
   {
    "k": "the {0} charged",
    "v": "{0}が突進した"
-  },
-  {
-   "k": "the {0} was hard to see",
-   "v": "{0}は見つけにくかった"
   },
   {
    "k": "the {0} dived into its burrow",
@@ -34005,8 +34001,8 @@
    "v": "反響定位と電気受容は1マス遠くまで見通し、カモフラージュした動物を見つける。電気受容は穴に潜った動物も見つける。"
   },
   {
-   "k": "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
-   "v": "カモフラージュ、穴掘り、殻に籠ることは、いずれも受けるダメージを減らす。"
+   "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
+   "v": "カモフラージュは自分の生息地で動物を敵の目から隠す。穴掘りと殻に籠ることは受けるダメージを減らす。"
   },
   {
    "k": "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",

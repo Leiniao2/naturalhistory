@@ -7121,8 +7121,8 @@
    "v": "能远远发现猎物：视野多一格。"
   },
   {
-   "k": "Blends into its surroundings: attacks on it deal 30% less damage, unless the attacker hunts by echolocation or electric sense.",
-   "v": "与环境融为一体：受到的攻击伤害减少30%，除非攻击者靠回声定位或电感应捕猎。"
+   "k": "Blends into its surroundings: in its own habitats other players can't see it, AI players and wild animals don't attack it and its attacks are ambushes. Echolocation and electroreception see through it.",
+   "v": "与环境融为一体：在自己的栖息地里，其他玩家看不见它，AI 和野生动物不会攻击它，它的攻击算作伏击。回声定位和电感受能识破。"
   },
   {
    "k": "Burrow",
@@ -7247,10 +7247,6 @@
   {
    "k": "the {0} charged",
    "v": "{0}发动了冲锋"
-  },
-  {
-   "k": "the {0} was hard to see",
-   "v": "{0}难以被发现"
   },
   {
    "k": "the {0} dived into its burrow",
@@ -35953,8 +35949,8 @@
    "v": "回声定位和电感受能多看一格，并能发现伪装的动物；电感受还能发现穴居动物。"
   },
   {
-   "k": "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
-   "v": "伪装、穴居和缩壳都能减少受到的伤害。"
+   "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
+   "v": "伪装能让动物在自己的栖息地里躲过敌人的眼睛；穴居和缩壳能减少受到的伤害。"
   },
   {
    "k": "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",

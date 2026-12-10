@@ -42,7 +42,8 @@ namespace NaturalHistory.World
     //  shed a limb                  survives one killing blow at 1 HP
     //  echolocation, electroreception, keen eyes   see a tile further (FogOfWar); the first two see
     //                               through camouflage, electroreception through burrows too
-    //  camouflage, burrow, shell retreat           less damage taken (a shell: no swallowing whole)
+    //  camouflage                   unseen in its own habitats, like protective colouring (Combat.Cloaked)
+    //  burrow, shell retreat        less damage taken (a shell: no swallowing whole)
     //  herd, school                 less damage taken with a friend next to it
     //  vigilance                    can't be ambushed
     //  charge                       more damage after moving that turn

@@ -7129,8 +7129,8 @@
    "v": "Avista presas de longe: vê uma casa mais longe."
   },
   {
-   "k": "Blends into its surroundings: attacks on it deal 30% less damage, unless the attacker hunts by echolocation or electric sense.",
-   "v": "Mistura-se ao ambiente: ataques contra ele causam 30% menos dano, a menos que o atacante cace por ecolocalização ou eletrorrecepção."
+   "k": "Blends into its surroundings: in its own habitats other players can't see it, AI players and wild animals don't attack it and its attacks are ambushes. Echolocation and electroreception see through it.",
+   "v": "Mistura-se ao ambiente: em seus próprios habitats os outros jogadores não o veem, a IA e os animais selvagens não o atacam e seus ataques são emboscadas. Ecolocalização e eletrorrecepção o detectam."
   },
   {
    "k": "Burrow",
@@ -7255,10 +7255,6 @@
   {
    "k": "the {0} charged",
    "v": "{0} investiu"
-  },
-  {
-   "k": "the {0} was hard to see",
-   "v": "{0} era difícil de ver"
   },
   {
    "k": "the {0} dived into its burrow",
@@ -31317,8 +31313,8 @@
    "v": "A ecolocalização e a eletrorrecepção veem uma casa mais longe e encontram animais camuflados; a eletrorrecepção também encontra os que estão em tocas."
   },
   {
-   "k": "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
-   "v": "Camuflagem, toca e uma carapaça onde se recolher significam todas menos dano sofrido."
+   "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
+   "v": "A camuflagem esconde um animal dos inimigos em seus próprios habitats; toca e uma carapaça onde se recolher significam menos dano sofrido."
   },
   {
    "k": "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",

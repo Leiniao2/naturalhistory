@@ -348,7 +348,7 @@
   {
    "id": "camouflage",
    "name": "Camouflage",
-   "description": "Blends into its surroundings: attacks on it deal 30% less damage, unless the attacker hunts by echolocation or electric sense.",
+   "description": "Blends into its surroundings: in its own habitats other players can't see it, AI players and wild animals don't attack it and its attacks are ambushes. Echolocation and electroreception see through it.",
    "unlockFunctions": [
     "chromatophores"
    ],

@@ -83,7 +83,7 @@ namespace NaturalHistory.UI
             "Animals that can regenerate heal twice as fast.",
             "An animal that can shed a limb survives one killing blow with 1 HP.",
             "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
-            "Camouflage, burrowing and a shell to retreat into all mean less damage taken.",
+            "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
             "Dormancy and blubber help an animal through hunger: it loses less HP, or none, with no food.",
             "Prolific breeders can reproduce every two turns.",
             "Swarms and blood feeders can attack animals of any bigger size.",
