@@ -24,7 +24,6 @@ namespace NaturalHistory.World
         static readonly Color WormPlume   = new(0.95f, 0.15f, 0.15f);
         static readonly Color Seagrass    = new(0.30f, 0.55f, 0.25f);
         static readonly Color KelpBrown   = new(0.50f, 0.42f, 0.18f);
-        static readonly Color AlgaeGreen  = new(0.35f, 0.58f, 0.25f);
         static readonly Color CorallinePink = new(0.78f, 0.4f, 0.48f);
         static readonly Color Charophyte  = new(0.40f, 0.58f, 0.30f);
 
@@ -333,13 +332,13 @@ namespace NaturalHistory.World
             int from = b.VertexCount;
             switch (plant.form)
             {
-                case "Seagrass":     AddSeagrass(b, rng, root, size * 0.09f * m); break;
-                case "Kelp":         AddKelp(b, rng, root, size * 0.35f * m); break;
-                case "Coralline":    AddCoralline(b, rng, root, Mathf.Min(size * 0.04f * m, CorallineMaxR * size)); break;
+                case "Seagrass":     AddSeagrass(b, rng, root, size * 0.09f * m, plant.id); break;
+                case "Kelp":         AddKelp(b, rng, root, size * 0.35f * m, plant.id); break;
+                case "Coralline":    AddCoralline(b, rng, root, Mathf.Min(size * 0.04f * m, CorallineMaxR * size), plant); break;
                 case "Charophyte":   AddCharophyte(b, rng, root, size * 0.08f * m); break;
                 case "Stromatolite": AddStromatolites(b, rng, root, size * 0.04f * m, stromatoliteTint); break;
                 default:
-                    if (!AddUnderFlora(b, rng, root, size, plant, m)) AddAlgae(b, rng, root, size * 0.035f * m); // fungi and more water plants: UnderFlora.cs
+                    AddUnderFlora(b, rng, root, size, plant, m); // fungi, algae and more water plants: UnderFlora.cs, UnderFloraForms.cs
                     break;
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
@@ -350,66 +349,191 @@ namespace NaturalHistory.World
             leafTint = Color.white;
         }
 
-        // Meadow of thin, slightly curving blades
-        static void AddSeagrass(Builder b, System.Random rng, Vector3 root, float h)
+        // Seagrass and the meadow-forming water plants (blades: UnderFloraForms.cs): shoots of long,
+        // curved strap leaves of uneven length from a creeping rhizome, all bending a little one way;
+        // paddle weed's pairs of oval leaves on stalks; Thalassodendron's upright stems crowned with
+        // fans of leaves; quillwort's tuft of stiff quills
+        static void AddSeagrass(Builder b, System.Random rng, Vector3 root, float h, string id)
         {
             var color = Shade(rng, L(Seagrass));
-            for (int i = rng.Next(8, 14); i > 0; i--)
+            float a = Range(rng, 0f, Mathf.PI * 2f);
+            var run = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+            var flow = Quaternion.AngleAxis(Range(rng, -60f, 60f), Vector3.up) * Vector3.Cross(Vector3.up, run); // the way the leaves bend
+            switch (id)
             {
-                var foot = root + new Vector3(Range(rng, -0.5f, 0.5f), 0f, Range(rng, -0.5f, 0.5f)) * h;
-                var lean = new Vector3(Range(rng, -0.3f, 0.3f), 0f, Range(rng, -0.3f, 0.3f)) * h;
-                var mid  = foot + Vector3.up * 0.55f * h + lean * 0.4f;
-                var tip  = foot + Vector3.up * Range(rng, 0.8f, 1.1f) * h + lean;
-                AddLimb(b, foot, mid, 0.04f * h, 0.035f * h, color);
-                AddLimb(b, mid, tip, 0.035f * h, 0.005f * h, color * 1.06f);
-            }
-        }
-
-        // Kelp: a few tall, swaying stipes with blades along them and a float at the top
-        static void AddKelp(Builder b, System.Random rng, Vector3 root, float h)
-        {
-            for (int i = rng.Next(2, 5); i > 0; i--)
-            {
-                var foot  = root + new Vector3(Range(rng, -0.08f, 0.08f), 0f, Range(rng, -0.08f, 0.08f)) * h;
-                var color = Shade(rng, L(KelpBrown));
-                float phase = Range(rng, 0f, Mathf.PI * 2f);
-                var dir   = new Vector3(Mathf.Sin(phase), 0f, Mathf.Cos(phase));
-                var prev  = foot;
-                int segs  = 5;
-                for (int k = 1; k <= segs; k++)
+                case "isoetes": // quillwort: a tuft of stiff, rounded quills, curving out a little
+                    for (int i = rng.Next(14, 20); i > 0; i--)
+                    {
+                        float q = Range(rng, 0f, Mathf.PI * 2f);
+                        var outward = new Vector3(Mathf.Cos(q), 0f, Mathf.Sin(q));
+                        var spine = Spine(rng, root, Vector3.up + outward * Range(rng, 0.1f, 0.6f), h * Range(rng, 0.5f, 0.8f), 4, outward * 0.6f, 0.15f);
+                        AddBlade(b, spine, Halves(spine, Vector3.Cross(Vector3.up, outward), 0f, t => 0.025f * h * (1f - 0.8f * t)),
+                                 color * 0.8f, color * 1.1f, BladeUnder, 3, 0f, 1f, 0.9f);
+                    }
+                    return;
+                case "halophila": // paddle weed: pairs of small oval leaves on stalks along the runner
                 {
-                    float t = k / (float)segs;
-                    var p = foot + Vector3.up * h * t * Range(rng, 0.85f, 1.05f) + dir * Mathf.Sin(t * 3f + phase) * 0.08f * h;
-                    AddLimb(b, prev, p, 0.012f * h, 0.01f * h, color);
-                    if (k > 1) AddBlob(b, rng, p + dir * 0.03f * h, 0.05f * h, 0.3f, 0, color * 1.08f); // blade
-                    prev = p;
+                    var runner = Spine(rng, root - run * 0.5f * h, run, h, 6, flow * Range(rng, -0.8f, 0.8f), 0.2f);
+                    for (int k = 0; k < runner.Length; k++) runner[k].y = root.y + 0.01f * h;
+                    AddBlade(b, runner, Halves(runner, flow, 0f, t => 0.012f * h), color * 0.7f, color * 0.8f, BladeUnder, 2);
+                    for (int k = 1; k < runner.Length; k++)
+                        for (int sgn = -1; sgn <= 1; sgn += 2)
+                        {
+                            var d = (Vector3.up * 1.2f + Vector3.Cross(Vector3.up, run) * sgn + Random3(rng) * 0.3f).normalized;
+                            var spine = Spine(rng, runner[k], d, h * Range(rng, 0.3f, 0.4f), 5, -Vector3.up * 0.5f, 0.1f);
+                            AddBlade(b, spine, Halves(spine, Vector3.Cross(Vector3.up, d), 0f,
+                                                      t => t < 0.4f ? 0.008f * h : 0.075f * h * Mathf.Sin(Mathf.PI * (t - 0.4f) / 0.6f) + 0.004f * h),
+                                     color * 0.85f, color * 1.1f, BladeUnder, 3, 0f, 1f, 0.15f);
+                        }
+                    return;
                 }
-                AddBlob(b, rng, prev, 0.025f * h, 1f, 0, color * 1.15f); // gas float
+                case "thalassodendron": // upright, woody stems, each ending in a fan of curved leaves
+                    for (int i = rng.Next(3, 6); i > 0; i--)
+                    {
+                        var foot = root + Jitter(rng, 0.4f * h);
+                        var stem = Spine(rng, foot, Vector3.up + Random3(rng) * 0.2f, h * Range(rng, 0.5f, 0.8f), 4, Random3(rng) * 0.3f, 0.2f);
+                        AddStem(b, stem, 0.018f * h, 0.014f * h, L(KelpBrown) * 0.7f, L(KelpBrown) * 0.8f);
+                        var top = stem[stem.Length - 1];
+                        for (int k = rng.Next(5, 8); k > 0; k--)
+                        {
+                            var d = (Vector3.up + flow * Range(rng, -0.2f, 1f) + Random3(rng) * 0.4f).normalized;
+                            var spine = Spine(rng, top, d, h * Range(rng, 0.35f, 0.6f), 6, flow * 1.2f - Vector3.up * 0.5f, 0.2f);
+                            AddBlade(b, spine, Halves(spine, Vector3.Cross(Vector3.up, d), Range(rng, -0.6f, 0.6f),
+                                                      t => 0.035f * h * Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow(t, 6f)))),
+                                     color * 0.85f, color * 1.1f, BladeUnder, 3, 0.1f, 2f, 0.2f);
+                        }
+                    }
+                    return;
+            }
+            // strap-leaved: shoots of two to four leaves along the rhizome, each leaf long, curved and
+            // of its own length, the tip rounded (eelgrass, Posidonia, turtle grass, tape grass...)
+            float reach = id is "vallisneria" or "enhalus" or "posidonia" ? 1.35f : 1f;
+            float wide = id is "thalassia" or "enhalus" ? 1.4f : id is "zostera" or "phyllospadix" ? 0.75f : 1f;
+            for (int i = rng.Next(5, 8); i > 0; i--)
+            {
+                var foot = root + run * Range(rng, -0.55f, 0.55f) * h + flow * Range(rng, -0.25f, 0.25f) * h;
+                for (int k = rng.Next(2, 5); k > 0; k--)
+                {
+                    var d = (Vector3.up + flow * Range(rng, -0.1f, 0.35f) + Random3(rng) * 0.18f).normalized;
+                    float len = h * Range(rng, 0.55f, 1.35f) * reach, w = 0.032f * h * wide * Range(rng, 0.85f, 1.15f);
+                    var spine = Spine(rng, foot, d, len, 6, flow * Range(rng, 0.3f, 1.6f) + Random3(rng) * 0.3f, 0.15f);
+                    AddBlade(b, spine, Halves(spine, Quaternion.AngleAxis(Range(rng, -30f, 30f), Vector3.up) * Vector3.Cross(Vector3.up, flow),
+                                              Range(rng, -0.9f, 0.9f), t => w * Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow(t, 8f)))),
+                             color * Range(rng, 0.7f, 0.8f), color * Range(rng, 1f, 1.15f), BladeUnder, 2);
+                }
             }
         }
 
-        // Turf of seaweed: low lumps with a few short fronds
-        static void AddAlgae(Builder b, System.Random rng, Vector3 root, float r)
+        // Kelps (blades and weeds: UnderFloraForms.cs):
+        //   giant kelp   stipes rising to the surface and leaning over with the current, set all the
+        //                way with wavy blades, each on a small gas bulb
+        //   laminaria    oarweed: a stiff stipe ending in one broad blade split into many straps
+        //   nereocystis  bull kelp: a long whip of a stipe ending in a single round float, from which
+        //                long ribbon blades stream away
+        //   sargassum    a bushy, branched weed with small toothed leaflets and berry-like floats
+        static void AddKelp(Builder b, System.Random rng, Vector3 root, float h, string id)
         {
-            var color = Shade(rng, L(AlgaeGreen));
-            for (int i = rng.Next(3, 6); i > 0; i--)
+            var color = Shade(rng, L(KelpBrown));
+            float a = Range(rng, 0f, Mathf.PI * 2f);
+            var flow = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)); // the way the current bends it
+            switch (id)
             {
-                var at = root + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * r;
-                AddBlob(b, rng, at + Vector3.up * 0.3f * r, r * Range(rng, 0.5f, 0.9f), 0.6f, 0, color * Range(rng, 0.9f, 1.1f));
+                case "sargassum":    AddWeed(b, rng, root, h * 0.9f, color, Sargassum); return;
+                case "buthotrephis": AddWeed(b, rng, root, h * 0.8f, color, KelpWeed); return;
             }
-            AddFrondRosette(b, rng, root, rng.Next(3, 6), r * 2.2f, r * 1.5f, r * 0.3f, r * 0.5f, color * 0.95f);
+            AddHoldfast(b, rng, root, 0.07f * h, color * 0.6f);
+            if (id == "nereocystis")
+            {
+                for (int i = rng.Next(1, 3); i > 0; i--)
+                {
+                    var stipe = Spine(rng, root, Vector3.up + flow * Range(rng, 0.1f, 0.3f), h * Range(rng, 0.75f, 1f), 10, flow * Range(rng, 0.3f, 0.8f), 0.3f);
+                    AddStem(b, stipe, 0.007f * h, 0.016f * h, color * 0.75f, color * 0.95f); // thickening up to the float
+                    var top = stipe[stipe.Length - 1];
+                    Bead(b, top, Vector3.one * 0.055f * h, color * 1.12f, Vector3.up, 1); // the float
+                    for (int k = rng.Next(8, 13); k > 0; k--)
+                    {
+                        var d = (flow + Random3(rng) * 0.6f + Vector3.up * 0.2f).normalized;
+                        float w = h * Range(rng, 0.026f, 0.036f);
+                        var spine = Spine(rng, top, d, h * Range(rng, 0.3f, 0.5f), 8, flow * 0.8f - Vector3.up * 0.6f, 0.5f);
+                        AddBlade(b, spine, Halves(spine, Vector3.Cross(Vector3.up, d), Range(rng, -1.5f, 1.5f),
+                                                  t => w * Mathf.Lerp(0.4f, 1f, Mathf.Min(1f, t * 4f)) * (1f - 0.8f * t * t)),
+                                 color * 0.95f, color * 1.1f, BladeUnder, 3, 0.4f, 3f, 0.1f, Range(rng, 0f, 6.3f));
+                    }
+                }
+                return;
+            }
+            if (id == "giant_kelp")
+            {
+                for (int i = rng.Next(2, 4); i > 0; i--)
+                {
+                    var stipe = Spine(rng, root + Jitter(rng, 0.08f * h), Vector3.up + Random3(rng) * 0.15f, h * Range(rng, 0.85f, 1.05f), 10,
+                                      flow * Range(rng, 0.8f, 1.6f), 0.3f);
+                    AddStem(b, stipe, 0.008f * h, 0.006f * h, color * 0.75f, color * 0.9f);
+                    float side = 1f;
+                    for (int k = 1; k < stipe.Length; k++, side = -side)
+                    {
+                        var tan = (stipe[k] - stipe[k - 1]).normalized;
+                        var across = Vector3.Cross(tan, flow);
+                        across = across.sqrMagnitude > 1e-6f ? across.normalized : Vector3.Cross(tan, Vector3.right).normalized;
+                        var bulb = stipe[k] + across * side * 0.015f * h;
+                        Bead(b, bulb, new Vector3(0.012f, 0.02f, 0.012f) * h, color * 1.15f, across * side + tan); // the gas bulb at the blade's foot
+                        var d = (across * side + tan * 0.9f + flow * 0.3f).normalized;
+                        float w = h * Range(rng, 0.032f, 0.045f) * Mathf.Lerp(1f, 0.7f, k / (float)stipe.Length);
+                        var spine = Spine(rng, bulb, d, h * Range(rng, 0.22f, 0.3f), 6, flow * 0.6f - Vector3.up * 0.4f, 0.4f);
+                        AddBlade(b, spine, Halves(spine, Vector3.Cross(d, Vector3.Cross(tan, d)), Range(rng, -0.8f, 0.8f),
+                                                  t => w * Mathf.Sin(Mathf.PI * Mathf.Pow(Mathf.Max(0.04f, t), 0.6f))),
+                                 color * 0.9f, color * 1.1f, BladeUnder, 3, 0.45f, 2.5f, 0.15f, Range(rng, 0f, 6.3f));
+                    }
+                }
+                return;
+            }
+            // oarweed (and other kelps): a stiff stipe, then a broad blade split into straps
+            for (int i = rng.Next(1, 4); i > 0; i--)
+            {
+                var foot = root + Jitter(rng, 0.12f * h);
+                var stipe = Spine(rng, foot, Vector3.up + Random3(rng) * 0.25f, h * Range(rng, 0.3f, 0.45f), 4, flow * 0.3f, 0.2f);
+                AddStem(b, stipe, 0.016f * h, 0.012f * h, color * 0.7f, color * 0.85f);
+                var top = stipe[stipe.Length - 1];
+                var tan = (top - stipe[stipe.Length - 2]).normalized;
+                var across = Vector3.Cross(tan, flow).normalized;
+                int n = rng.Next(5, 9);
+                for (int k = 0; k < n; k++) // the straps fanning out from the top of the stipe
+                {
+                    float f = (k + 0.5f) / n - 0.5f;
+                    var d = (tan + across * f * 1.4f + flow * Range(rng, 0.1f, 0.4f)).normalized;
+                    float w = h * Range(rng, 0.03f, 0.045f) * (1.1f - Mathf.Abs(f));
+                    var spine = Spine(rng, top + across * f * 0.04f * h, d, h * Range(rng, 0.4f, 0.6f) * (1f - 0.4f * Mathf.Abs(f)), 8,
+                                      flow * Range(rng, 0.6f, 1.2f) - Vector3.up * 0.5f + Random3(rng) * 0.3f, 0.3f);
+                    AddBlade(b, spine, Halves(spine, across, Range(rng, -0.6f, 0.6f), t => w * Mathf.Lerp(0.7f, 1f, Mathf.Min(1f, t * 5f)) * Mathf.Pow(1f - t, 0.6f)),
+                             color * 0.85f, color * 1.1f, BladeUnder, 3, 0.2f, 2f, 0.05f, Range(rng, 0f, 6.3f));
+                }
+            }
         }
 
         // Coralline red algae and their stony kin (Solenopora, calcimicrobes): a low crust spread over
         // the bottom, knobbly with clustered nodules, its rose-red stone banded darker by its growth
         // layers. Kept to the size of a stone on the bed: as smooth, pale half-balls, bigger than the
-        // plants around them, they read as white boulders.
+        // plants around them, they read as white boulders. The coralline red algae add jointed,
+        // branching pink tufts (coralline algae also knobbly rhodolith balls), the calcimicrobes tiny
+        // limy bushes; Receptaculites is a saucer patterned like a sunflower's head.
         const float CorallineMaxR = 0.11f; // of the cell
-        static void AddCoralline(Builder b, System.Random rng, Vector3 root, float r)
+        static void AddCoralline(Builder b, System.Random rng, Vector3 root, float r, PlantDefinition plant)
         {
-            var stone = Shade(rng, L(CorallinePink) * 0.82f, 0.06f);
-            int from = b.VertexCount;
+            var color = Shade(rng, L(CorallinePink));
+            if (plant.id == "receptaculites")
+            {
+                var col = Color.Lerp(color, Lime, 0.3f);
+                AddCoin(b, root + Vector3.up * 0.12f * r - Vector3.forward * 1.3f * r * 0.85f, Vector3.forward, Vector3.right, 1.3f * r, col, col * 0.8f, kidney: false);
+                for (int k = 0; k < 34; k++) // the spiral rows of plates
+                {
+                    float q = k * 2.39996f, d = Mathf.Sqrt((k + 0.5f) / 34f) * 1.15f * r;
+                    Bead(b, root + new Vector3(Mathf.Cos(q) * d, 0.3f * r, Mathf.Sin(q) * d), new Vector3(0.11f, 0.05f, 0.11f) * r, Shade(rng, col * 1.05f, 0.06f), Vector3.up);
+                }
+                return;
+            }
             // the crust: a few flat, overlapping sheets
+            var stone = color * 0.82f;
+            int from = b.VertexCount;
             for (int i = rng.Next(2, 4); i > 0; i--)
             {
                 var at = root + new Vector3(Range(rng, -0.5f, 0.5f), -0.15f, Range(rng, -0.5f, 0.5f)) * r;
@@ -432,26 +556,54 @@ namespace NaturalHistory.World
                 float band = Mathf.SmoothStep(0f, 1f, Mathf.Sin(y * 16f + phase) * 2f + 0.5f);
                 b.SetVertexColor(i, b.VertexColor(i) * Mathf.Lerp(0.8f, 1f, band));
             }
+            if (plant.group == "Red alga")
+            {
+                for (int i = rng.Next(1, 3); i > 0; i--) // jointed, branching tufts
+                    AddCoinChains(b, rng, root + Jitter(rng, 1.1f * r), 2.2f * r, color * 1.05f);
+                if (plant.id == "coralline_algae")
+                    for (int i = rng.Next(1, 3); i > 0; i--) // rhodoliths: free, knobbly balls
+                    {
+                        var at = root + Jitter(rng, 1.3f * r) + Vector3.up * 0.25f * r;
+                        Bead(b, at, Vector3.one * 0.28f * r, color, Vector3.up, 1);
+                        for (int k = 0; k < 8; k++)
+                            Bead(b, at + Random3(rng).normalized * 0.26f * r, Vector3.one * 0.08f * r, color * 1.05f, Random3(rng));
+                    }
+            }
+            else if (plant.group is "Calcimicrobe" or "Cyanobacteria")
+                for (int i = rng.Next(2, 4); i > 0; i--) // tiny bushes of calcified threads
+                    AddWeed(b, rng, root + Jitter(rng, 1.1f * r), 1.6f * r, Color.Lerp(color, Lime, 0.4f), Bushy);
         }
 
-        // Stonewort: little jointed stems with whorls of branchlets
+        // Stonewort: jointed stems with whorls of jointed branchlets curving in at each node, shorter
+        // toward the tip, now and then an orange oogonium at a node (blades: UnderFloraForms.cs)
         static void AddCharophyte(Builder b, System.Random rng, Vector3 root, float h)
         {
             var color = Shade(rng, L(Charophyte));
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
                 var foot = root + new Vector3(Range(rng, -0.4f, 0.4f), 0f, Range(rng, -0.4f, 0.4f)) * h;
-                var prev = foot;
-                for (int k = 1; k <= 3; k++)
+                int nodes = rng.Next(4, 6);
+                var stem = Spine(rng, foot, Vector3.up + Random3(rng) * 0.2f, h * Range(rng, 0.85f, 1.15f), nodes, Random3(rng) * 0.5f, 0.3f);
+                AddStem(b, stem, 0.018f * h, 0.014f * h, color * 0.8f, color * 0.95f);
+                for (int k = 1; k < stem.Length; k++)
                 {
-                    var p = foot + Vector3.up * h * k / 3f;
-                    AddLimb(b, prev, p, 0.03f * h, 0.025f * h, color);
-                    for (int w = 0; w < 5; w++)
+                    var tan = (stem[k] - stem[k - 1]).normalized;
+                    var u = Vector3.Cross(tan, Vector3.right).normalized;
+                    Bead(b, stem[k], Vector3.one * 0.024f * h, color * 0.9f, tan); // the node
+                    float t = k / (float)nodes, len = h * Range(rng, 0.34f, 0.42f) * (1f - 0.5f * t);
+                    for (int w = 0, n = rng.Next(6, 9); w < n; w++)
                     {
-                        float a = w * Mathf.PI * 2f / 5f + k;
-                        AddLimb(b, p, p + new Vector3(Mathf.Sin(a) * 0.25f, 0.12f, Mathf.Cos(a) * 0.25f) * h, 0.012f * h, 0.004f * h, color * 1.05f);
+                        var radial = Quaternion.AngleAxis(w * 360f / n + k * 20f + Range(rng, -10f, 10f), tan) * u;
+                        var d = (radial + tan * Range(rng, 0.3f, 0.6f)).normalized;
+                        var joint = stem[k] + d * len * 0.5f;
+                        var d2 = (d + tan * 0.9f).normalized; // bent in at the joint
+                        var leg1 = new[] { stem[k], joint };
+                        var leg2 = new[] { joint, joint + d2 * len * 0.5f };
+                        AddBlade(b, leg1, Halves(leg1, Vector3.Cross(tan, radial), 1.2f, x => 0.011f * h), color * 0.9f, color, BladeUnder, 2);
+                        AddBlade(b, leg2, Halves(leg2, Vector3.Cross(tan, radial), 1.2f, x => 0.011f * h * (1f - 0.6f * x)), color, color * 1.1f, BladeUnder, 2);
                     }
-                    prev = p;
+                    if (k < stem.Length - 1 && rng.NextDouble() < 0.3) // an oogonium
+                        Bead(b, stem[k] + u * 0.03f * h, new Vector3(0.016f, 0.024f, 0.016f) * h, new Color(0.85f, 0.45f, 0.15f), tan);
                 }
             }
         }

@@ -83,31 +83,72 @@ namespace NaturalHistory.World
             b.AddTri(p0, p1, p2, Tone(c, 0.78f), mid + n);
         }
 
-        // A pointed leaf from `foot` along `dir`, `width` at its widest (40% along), its tip
-        // dropping `droop` below the straight line
-        static void Blade(Builder b, Vector3 foot, Vector3 dir, float length, float width, float droop, Color c)
+        // Leaf outlines (Blade): where along the midrib the margin's two corners stand and how wide
+        // each is (of `width`), so a leaf reads as lanceolate, ovate or strap-shaped, not a wedge
+        enum LeafCut { Lance, Ovate, Obovate, Strap }
+
+        static (float t1, float w1, float t2, float w2, float mid) Outline(LeafCut cut) => cut switch
+        {
+            LeafCut.Ovate   => (0.24f, 1f, 0.6f, 0.78f, 0.42f),   // broad near the foot: docks, foxgloves, sunflowers
+            LeafCut.Obovate => (0.36f, 0.8f, 0.72f, 1f, 0.55f),   // broad near the tip: clover leaflets, proteas
+            LeafCut.Strap   => (0.16f, 0.9f, 0.76f, 0.78f, 0.48f), // long and even: orchids, bromeliads, tulips, paddles
+            _               => (0.3f, 1f, 0.66f, 0.6f, 0.47f),    // lanceolate, tapering to a long point
+        };
+
+        // A leaf from `foot` along `dir`, `width` at its widest, its tip dropping `droop` below the
+        // straight line. The midrib bends (rising a little, then drooping, and curving to one side),
+        // the blade folds along it and twists toward the tip, and the margin runs through two
+        // corners a side, so it has an outline rather than being one triangle; `wavy` ripples the
+        // margin up and down (docks, nettles, thistles). Each leaf varies a little in size, angle,
+        // twist and curl, by where it grows. 12 triangles, both sides (the underside darker).
+        static void Blade(Builder b, Vector3 foot, Vector3 dir, float length, float width, float droop, Color c,
+                          LeafCut cut = LeafCut.Lance, bool wavy = false)
         {
             dir.Normalize();
+            float h1 = Hash01(foot + dir * 0.37f), h2 = Hash01(foot * 1.7f - dir), h3 = Hash01(dir * 3.1f + foot * 0.6f);
+            length *= 0.88f + 0.24f * h1;
+            width  *= 0.85f + 0.3f * h2;
+            droop  *= 0.75f + 0.5f * h3;
+            dir = Quaternion.AngleAxis((h3 - 0.5f) * 26f, Vector3.up) * dir; // no two leaves of a whorl quite alike
             var side = Vector3.Cross(Vector3.up, dir);
-            side = (side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized) * width;
-            var mid  = foot + dir * length * 0.4f + Vector3.down * droop * 0.25f;
-            var tip  = foot + dir * length + Vector3.down * droop;
-            var vein = mid + Vector3.up * width * 0.15f; // a slight fold along the midrib
-            Sheet(b, foot, mid + side, vein, c);
-            Sheet(b, vein, mid + side, tip, Tone(c, 0.94f));
-            Sheet(b, foot, vein, mid - side, Tone(c, 1.04f));
-            Sheet(b, vein, tip, mid - side, Tone(c, 0.98f));
+            side = side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized;
+            var face = Vector3.Cross(dir, side).normalized; // the blade's upper side
+            if (face.y < 0f) face = -face;
+            float twist = (h2 - 0.5f) * 1.3f, curl = (h1 - 0.5f) * 0.3f * length, fold = width * 0.22f;
+            Vector3 Rib(float t) => foot + dir * length * t + Vector3.up * length * 0.06f * Mathf.Sin(t * Mathf.PI)
+                                    + Vector3.down * droop * t * t + side * curl * t * t;
+            var (t1, w1, t2, w2, tm) = Outline(cut);
+            Vector3 Edge(float t, float w, float sgn, float ripple)
+            {
+                float tw = twist * t;
+                var across = side * Mathf.Cos(tw) + face * Mathf.Sin(tw);
+                return Rib(t) + across * (w * width * sgn) - face * fold + Vector3.up * ripple;
+            }
+            float wave = wavy ? width * 0.35f : 0f;
+            var mid = Rib(tm);
+            var tip = Rib(1f);
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var e1 = Edge(t1, w1, k, wave * k);
+                var e2 = Edge(t2, w2, k, -wave * k);
+                var col = Tone(c, k < 0 ? 1.04f : 0.97f); // the two halves catch the light differently
+                Sheet(b, foot, e1, mid, Tone(col, 0.94f)); // a little darker toward the stalk
+                Sheet(b, mid, e1, e2, col);
+                Sheet(b, mid, e2, tip, Tone(col, 1.03f));
+            }
         }
 
         // Leaves spreading low around a point, rising `lift` (fraction of their length) toward the tip
-        static void LeafRosette(Builder b, System.Random rng, Vector3 root, int count, float length, float width, float lift, float droop, Color c)
+        static void LeafRosette(Builder b, System.Random rng, Vector3 root, int count, float length, float width, float lift, float droop, Color c,
+                                LeafCut cut = LeafCut.Lance, bool wavy = false)
         {
             float start = Turn(rng);
             for (int i = 0; i < count; i++)
             {
                 float a = start + i * Mathf.PI * 2f / count + Range(rng, -0.25f, 0.25f);
                 float k = Range(rng, 0.75f, 1.1f);
-                Blade(b, root + Vector3.up * 0.002f, Around(a) + Vector3.up * lift, length * k, width * k, droop * k, Vary(rng, c));
+                Blade(b, root + Vector3.up * 0.002f, Around(a) + Vector3.up * lift * Range(rng, 0.7f, 1.3f), length * k, width * k,
+                      droop * k * Range(rng, 0.7f, 1.3f), Vary(rng, c), cut, wavy);
             }
         }
 
@@ -214,7 +255,7 @@ namespace NaturalHistory.World
             var top = Stem(b, rng, root, h, 0.008f * s, 0.06f, Vary(rng, HerbStem));
             float a = Turn(rng);
             for (int i = 0; i < 4; i++, a += 2.4f)
-                Blade(b, Vector3.Lerp(root, top, 0.25f + i * 0.17f), Around(a) + Vector3.up * 0.2f, 0.09f * s, 0.04f * s, 0.03f * s, Vary(rng, HerbLeaf));
+                Blade(b, Vector3.Lerp(root, top, 0.25f + i * 0.17f), Around(a) + Vector3.up * 0.2f, 0.09f * s, 0.04f * s, 0.03f * s, Vary(rng, HerbLeaf), LeafCut.Ovate);
             var face = (Around(Turn(rng)) + Vector3.up * 0.9f).normalized;
             AddFlowerHead(b, rng, top, Range(rng, 0.075f, 0.09f) * s, Vary(rng, petal, 0.04f), new Color(0.30f, 0.18f, 0.08f), face);
             if (rng.NextDouble() < 0.5)
@@ -240,7 +281,7 @@ namespace NaturalHistory.World
         // Foxglove: a rosette of broad leaves and a tall stem of bells all on one side
         static void HerbBells(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(5, 8), 0.08f * s, 0.028f * s, 0.25f, 0.015f * s, HerbDark);
+            LeafRosette(b, rng, root, rng.Next(5, 8), 0.08f * s, 0.028f * s, 0.25f, 0.015f * s, HerbDark, LeafCut.Ovate);
             for (int i = rng.Next(1, 3); i > 0; i--)
             {
                 var foot = Spread(rng, root, 0.02f * s);
@@ -280,7 +321,7 @@ namespace NaturalHistory.World
                 var foot = Spread(rng, root, 0.03f * s);
                 float a = Turn(rng);
                 for (int k = rng.Next(2, 4); k > 0; k--, a += 2.3f)
-                    Blade(b, foot, Around(a) * 0.5f + Vector3.up, 0.11f * s, 0.022f * s, 0.04f * s, Vary(rng, HerbGrey));
+                    Blade(b, foot, Around(a) * 0.5f + Vector3.up, 0.11f * s, 0.022f * s, 0.04f * s, Vary(rng, HerbGrey), LeafCut.Strap);
                 var top = Stem(b, rng, foot, Range(rng, 0.16f, 0.22f) * s, 0.005f * s, 0.05f, HerbStem);
                 Cup(b, rng, top, Vector3.up, 0.024f * s, 0.05f * s, 6, -0.1f, Vary(rng, petal));
             }
@@ -289,7 +330,7 @@ namespace NaturalHistory.World
         // Poppies: wiry stems with wide open bowls of four petals round a black heart, and a nodding bud
         static void HerbPoppy(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(4, 7), 0.045f * s, 0.012f * s, 0.4f, 0.006f * s, HerbGrey);
+            LeafRosette(b, rng, root, rng.Next(4, 7), 0.045f * s, 0.012f * s, 0.4f, 0.006f * s, HerbGrey, LeafCut.Lance, true); // (cut and ruffled)
             for (int i = rng.Next(2, 5); i > 0; i--)
             {
                 var foot = Spread(rng, root, 0.035f * s);
@@ -320,7 +361,7 @@ namespace NaturalHistory.World
         // Mountain avens: a low mat of small leaves with white flowers on short stalks, and silky seed plumes
         static void HerbMat(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(9, 13), 0.045f * s, 0.012f * s, 0.05f, 0.002f * s, HerbDark);
+            LeafRosette(b, rng, root, rng.Next(9, 13), 0.045f * s, 0.012f * s, 0.05f, 0.002f * s, HerbDark, LeafCut.Strap, true); // (scalloped)
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
                 var top = Stem(b, rng, Spread(rng, root, 0.035f * s), Range(rng, 0.03f, 0.06f) * s, 0.003f * s, 0.2f, HerbStem);
@@ -347,7 +388,7 @@ namespace NaturalHistory.World
             float a = Turn(rng);
             var top = foot + Vector3.up * stalk + Around(a) * stalk * 0.25f;
             AddLimb(b, foot, top, 0.004f * length * 3f, 0.0025f * length * 3f, Tone(c, 0.85f));
-            Blade(b, top, Around(a) * 0.55f + Vector3.up, length, width, length * 0.25f, Vary(rng, c));
+            Blade(b, top, Around(a) * 0.55f + Vector3.up, length, width, length * 0.25f, Vary(rng, c), LeafCut.Strap);
         }
 
         // Heliconia: paddle leaves and stalks of red, gold-tipped bracts zigzagging up
@@ -418,11 +459,20 @@ namespace NaturalHistory.World
                 var top = Stem(b, rng, foot, Range(rng, 0.12f, 0.2f) * s, 0.005f * s, 0.1f, HerbStem);
                 var dir = Around(Turn(rng));
                 var side = Vector3.Cross(Vector3.up, dir) * 0.03f * s;
-                var tip = top + dir * 0.07f * s + Vector3.down * 0.025f * s;
-                var back = top - dir * 0.028f * s + Vector3.down * 0.008f * s;
                 var c = Vary(rng, HerbLeaf);
-                Sheet(b, top, back + side, tip, c); // two back lobes and the point
-                Sheet(b, top, tip, back - side, Tone(c, 0.94f));
+                // an arrowhead: the point drooping, broad shoulders, and two back lobes flaring
+                // either side of the stalk, the blade folded a little along its midrib
+                var mid = top + dir * 0.032f * s + Vector3.up * 0.003f * s;
+                var tip = top + dir * 0.075f * s + Vector3.down * 0.026f * s;
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    var shoulder = top + dir * 0.022f * s + side * k * Range(rng, 0.9f, 1.1f) + Vector3.down * 0.007f * s;
+                    var lobe = top - dir * 0.03f * s + side * k * 0.75f + Vector3.down * 0.012f * s;
+                    var col = Tone(c, k < 0 ? 1.04f : 0.96f);
+                    Sheet(b, top, lobe, shoulder, Tone(col, 0.92f));
+                    Sheet(b, top, shoulder, mid, col);
+                    Sheet(b, mid, shoulder, tip, Tone(col, 1.03f));
+                }
             }
             var at = Spread(rng, root, 0.02f * s);
             var head = Stem(b, rng, at, 0.1f * s, 0.005f * s, 0.1f, HerbStem);
@@ -435,7 +485,7 @@ namespace NaturalHistory.World
         {
             float a = Turn(rng);
             for (int k = rng.Next(2, 4); k > 0; k--, a += 2.2f)
-                Blade(b, root, Around(a) + Vector3.up * 0.3f, 0.07f * s, 0.016f * s, 0.02f * s, Vary(rng, HerbDark));
+                Blade(b, root, Around(a) + Vector3.up * 0.3f, 0.07f * s, 0.016f * s, 0.02f * s, Vary(rng, HerbDark), LeafCut.Strap);
             for (int i = rng.Next(1, 3); i > 0; i--)
             {
                 var dir = Around(Turn(rng));
@@ -479,7 +529,7 @@ namespace NaturalHistory.World
         // Monkey cups: a scrambling leafy stem with pitchers hanging from tendrils
         static void HerbNepenthes(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root + Vector3.up * 0.03f * s, rng.Next(6, 9), 0.07f * s, 0.018f * s, 0.15f, 0.02f * s, HerbLeaf);
+            LeafRosette(b, rng, root + Vector3.up * 0.03f * s, rng.Next(6, 9), 0.07f * s, 0.018f * s, 0.15f, 0.02f * s, HerbLeaf, LeafCut.Strap);
             AddLimb(b, root, root + Vector3.up * 0.04f * s, 0.005f * s, 0.004f * s, HerbStem);
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
@@ -505,7 +555,7 @@ namespace NaturalHistory.World
                 bool inner = k >= n - 4;
                 var c = inner ? Color.Lerp(HerbLeaf, petal, 0.6f) : HerbLeaf;
                 Blade(b, root + Vector3.up * 0.004f * s, Around(a) * (inner ? 0.5f : 1f) + Vector3.up * (inner ? 1f : 0.55f),
-                      (inner ? 0.06f : 0.085f) * s, 0.013f * s, 0.012f * s, Vary(rng, c));
+                      (inner ? 0.06f : 0.085f) * s, 0.013f * s, 0.012f * s, Vary(rng, c), LeafCut.Strap);
             }
             BromeliadFruit(b, rng, root + Vector3.up * 0.01f * s, s, petal); // the fruit, as a pineapple's, on its stalk above red bracts
         }
@@ -550,7 +600,7 @@ namespace NaturalHistory.World
                 var top = Stem(b, rng, foot, Range(rng, 0.13f, 0.2f) * s, 0.006f * s, 0.15f, new Color(0.40f, 0.30f, 0.24f));
                 float a = Turn(rng);
                 for (int k = 0; k < 5; k++, a += 2.4f)
-                    Blade(b, Vector3.Lerp(foot, top, 0.3f + k * 0.13f), Around(a) + Vector3.up * 0.8f, 0.045f * s, 0.014f * s, 0.005f * s, Vary(rng, HerbWoolly));
+                    Blade(b, Vector3.Lerp(foot, top, 0.3f + k * 0.13f), Around(a) + Vector3.up * 0.8f, 0.045f * s, 0.014f * s, 0.005f * s, Vary(rng, HerbWoolly), LeafCut.Obovate);
                 var face = (Vector3.up + Around(Turn(rng)) * 0.4f).normalized;
                 Cup(b, rng, top, face, 0.045f * s, 0.03f * s, 12, 0.45f, Tone(Vary(rng, petal), 1.15f)); // wide open, so the pink inside shows
                 FlowerBall(b, rng, top + face * 0.014f * s, 0.016f * s, 26, 0.0075f * s, new Color(0.97f, 0.93f, 0.86f), -0.2f);
@@ -568,8 +618,8 @@ namespace NaturalHistory.World
                 for (int k = 0; k < 3; k++, a += 1.6f)
                 {
                     var at = Vector3.Lerp(foot, top, 0.3f + k * 0.22f);
-                    Blade(b, at, Around(a) + Vector3.up * 0.3f, 0.04f * s, 0.012f * s, 0.006f * s, Vary(rng, HerbLeaf));
-                    Blade(b, at, Around(a + Mathf.PI) + Vector3.up * 0.3f, 0.04f * s, 0.012f * s, 0.006f * s, Vary(rng, HerbLeaf));
+                    Blade(b, at, Around(a) + Vector3.up * 0.3f, 0.04f * s, 0.012f * s, 0.006f * s, Vary(rng, HerbLeaf), LeafCut.Ovate);
+                    Blade(b, at, Around(a + Mathf.PI) + Vector3.up * 0.3f, 0.04f * s, 0.012f * s, 0.006f * s, Vary(rng, HerbLeaf), LeafCut.Ovate);
                 }
                 for (int k = rng.Next(4, 7); k > 0; k--)
                     AddGem(b, top + new Vector3(Range(rng, -1f, 1f), Range(rng, -0.3f, 0.8f), Range(rng, -1f, 1f)) * 0.012f * s,
@@ -580,7 +630,7 @@ namespace NaturalHistory.World
         // Buttercups and marsh marigolds: lobed leaves low, glossy open cups of five petals on thin stems
         static void HerbButtercup(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(5, 8), 0.04f * s, 0.02f * s, 0.25f, 0.006f * s, HerbLeaf);
+            LeafRosette(b, rng, root, rng.Next(5, 8), 0.04f * s, 0.02f * s, 0.25f, 0.006f * s, HerbLeaf, LeafCut.Obovate, true); // (lobed)
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
                 var top = Stem(b, rng, Spread(rng, root, 0.03f * s), Range(rng, 0.07f, 0.14f) * s, 0.0028f * s, 0.25f, HerbStem);
@@ -672,7 +722,7 @@ namespace NaturalHistory.World
                 float a = Turn(rng);
                 var c = Vary(rng, HerbLeaf);
                 for (int k = 0; k < 3; k++, a += Mathf.PI * 2f / 3f) // trefoil
-                    Blade(b, at, Around(a) + Vector3.up * 0.1f, 0.018f * s, 0.009f * s, 0.002f * s, c);
+                    Blade(b, at, Around(a) + Vector3.up * 0.1f, 0.018f * s, 0.009f * s, 0.002f * s, c, LeafCut.Obovate);
             }
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
@@ -684,7 +734,7 @@ namespace NaturalHistory.World
         // Thistles: spiny grey leaves and branched stems topped by purple brushes on green bulbs
         static void HerbThistle(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(6, 9), 0.07f * s, 0.014f * s, 0.3f, 0.012f * s, HerbGrey);
+            LeafRosette(b, rng, root, rng.Next(6, 9), 0.07f * s, 0.016f * s, 0.3f, 0.012f * s, HerbGrey, LeafCut.Lance, true); // (spiny-lobed)
             var top = Stem(b, rng, root, Range(rng, 0.18f, 0.26f) * s, 0.006f * s, 0.06f, HerbGrey);
             for (int i = rng.Next(2, 5); i > 0; i--)
             {
@@ -741,7 +791,7 @@ namespace NaturalHistory.World
         // Mullein: a big woolly rosette and a single stout spike packed with yellow flowers
         static void HerbMullein(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(6, 9), 0.08f * s, 0.032f * s, 0.15f, 0.006f * s, HerbWoolly);
+            LeafRosette(b, rng, root, rng.Next(6, 9), 0.08f * s, 0.032f * s, 0.15f, 0.006f * s, HerbWoolly, LeafCut.Ovate);
             float h = Range(rng, 0.28f, 0.38f) * s;
             var top = Stem(b, rng, root, h, 0.008f * s, 0.04f, HerbWoolly);
             FlowerSpike(b, rng, Vector3.Lerp(root, top, 0.4f), top, 0.014f * s, 22, petal, 0.2f);
@@ -775,7 +825,7 @@ namespace NaturalHistory.World
         // Docks and sorrels: broad leaves and branched spikes of rusty seed clusters
         static void HerbDock(Builder b, System.Random rng, Vector3 root, float s, Color petal)
         {
-            LeafRosette(b, rng, root, rng.Next(5, 8), 0.07f * s, 0.022f * s, 0.35f, 0.01f * s, HerbLeaf);
+            LeafRosette(b, rng, root, rng.Next(5, 8), 0.07f * s, 0.022f * s, 0.35f, 0.01f * s, HerbLeaf, LeafCut.Strap, true); // (wavy-edged)
             for (int i = rng.Next(1, 3); i > 0; i--)
             {
                 var foot = Spread(rng, root, 0.02f * s);
@@ -804,8 +854,8 @@ namespace NaturalHistory.World
                     var at = Vector3.Lerp(foot, top, 0.25f + k * 0.22f);
                     float len = Mathf.Lerp(0.045f, 0.025f, k / 3f) * s;
                     var c = Vary(rng, k == 3 ? HerbLeaf : HerbDark);
-                    Blade(b, at, Around(a) + Vector3.up * 0.2f, len, len * 0.35f, len * 0.25f, c);
-                    Blade(b, at, Around(a + Mathf.PI) + Vector3.up * 0.2f, len, len * 0.35f, len * 0.25f, c);
+                    Blade(b, at, Around(a) + Vector3.up * 0.2f, len, len * 0.35f, len * 0.25f, c, LeafCut.Ovate, true); // (toothed)
+                    Blade(b, at, Around(a + Mathf.PI) + Vector3.up * 0.2f, len, len * 0.35f, len * 0.25f, c, LeafCut.Ovate, true);
                 }
             }
         }

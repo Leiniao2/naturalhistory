@@ -194,6 +194,8 @@
             <ui:VisualElement class="panel tree-panel">
                 <ui:VisualElement class="tree-header">
                     <ui:Label name="tree-title" class="panel-title tree-title" text="Functions" />
+                    <!-- dims the items whose names don't match, opens the branch of the first that does (TreePanel) -->
+                    <ui:TextField name="tree-search" class="encyclopedia-search tree-search" />
                     <ui:Label name="tree-progress" class="tree-progress" text="" />
                     <ui:Label name="tree-ep-label" class="ep-label" text="EP 0" />
                     <ui:Button name="tree-close-button" class="close-button" text="✕" />

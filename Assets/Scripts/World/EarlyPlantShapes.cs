@@ -312,15 +312,27 @@ namespace NaturalHistory.World
                 var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
                 var side = new Vector3(-dir.z, 0f, dir.x);
                 var c = root + Vector3.up * 0.02f * r;
-                var mid = c + dir * 0.55f * r + Vector3.up * 0.05f * r;
+                float len = Range(rng, 0.45f, 0.62f);
+                var mid = c + dir * len * r + Vector3.up * 0.05f * r;
                 var col = color * Range(rng, 0.9f, 1.1f);
-                b.AddTri(c, mid + side * 0.22f * r, mid - side * 0.22f * r, col, below);
-                for (int k = -1; k <= 1; k += 2) // each lobe forks in two
+                // a strap widening from the middle, its margins a little raised and wavy
+                b.AddQuad(c + side * 0.07f * r, mid + side * 0.2f * r + Vector3.up * 0.03f * r, mid - side * 0.2f * r + Vector3.up * 0.03f * r,
+                          c - side * 0.07f * r, col * 0.92f, below);
+                for (int k = -1; k <= 1; k += 2) // each lobe forks in two, each fork notched at its end
                 {
-                    var d2 = (dir + side * 0.45f * k).normalized;
+                    var d2 = (dir + side * Range(rng, 0.3f, 0.6f) * k).normalized;
                     var s2 = new Vector3(-d2.z, 0f, d2.x);
-                    var tip = mid + d2 * 0.45f * r * Range(rng, 0.8f, 1.1f);
-                    b.AddQuad(mid + side * 0.2f * r * k, mid, tip - s2 * 0.12f * r, tip + s2 * 0.12f * r, col * 1.04f, below);
+                    float l2 = 0.45f * r * Range(rng, 0.75f, 1.1f), w2 = Range(rng, 0.1f, 0.14f) * r;
+                    var tip = mid + d2 * l2 + Vector3.up * 0.04f * r; // the growing ends turn up a little
+                    var inner = mid + Vector3.up * 0.03f * r;
+                    var outer = mid + side * 0.2f * r * k + Vector3.up * 0.03f * r;
+                    var tipIn = tip - s2 * w2 * k;
+                    var tipOut = tip + s2 * w2 * k + Vector3.up * 0.02f * r;
+                    var notch = tip - d2 * 0.07f * r;
+                    var cc = col * Range(rng, 1f, 1.08f);
+                    b.AddTri(outer, inner, notch, cc, below);
+                    b.AddTri(inner, tipIn, notch, cc * 1.05f, below);
+                    b.AddTri(outer, notch, tipOut, cc * 0.96f, below);
                 }
             }
         }

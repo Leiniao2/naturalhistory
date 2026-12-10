@@ -503,8 +503,8 @@ namespace NaturalHistory.World
             }
         }
 
-        // Slightly curved trunk topped by drooping fronds.
-        static void AddPalm(Builder b, System.Random rng, Vector3 root, float s)
+        // Slightly curved trunk topped by a crown of leaves: arching feather fronds, fans or banana paddles.
+        static void AddPalm(Builder b, System.Random rng, Vector3 root, float s, PalmKind kind = PalmKind.Feather)
         {
             float h   = s * Range(rng, 0.42f, 0.55f);
             var lean  = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)).normalized * 0.12f * h;
@@ -513,20 +513,93 @@ namespace NaturalHistory.World
             AddLimb(b, root - Vector3.up * 0.01f, mid, 0.018f * s, 0.014f * s, PalmTrunk);
             AddLimb(b, mid, crown, 0.014f * s, 0.011f * s, PalmTrunk * 1.1f);
 
-            int fronds  = rng.Next(6, 9);
-            float start = Range(rng, 0f, 360f);
+            float start = Range(rng, 0f, Mathf.PI * 2f);
             var color   = Shade(rng, L(PalmLeaf));
-            for (int i = 0; i < fronds; i++)
+            switch (kind)
             {
-                float a  = (start + i * 360f / fronds + Range(rng, -12f, 12f)) * Mathf.Deg2Rad;
-                var dir  = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
-                var side = Vector3.Cross(Vector3.up, dir) * 0.035f * s;
-                float len = Range(rng, 0.17f, 0.22f) * s;
-                var bend = crown + dir * len * 0.55f + Vector3.up * 0.03f * s;
-                var tip  = crown + dir * len - Vector3.up * Range(rng, 0.06f, 0.1f) * s;
-                var below = crown - Vector3.up * 0.2f * s; // fronds face up
-                b.AddTri(crown, bend + side, bend - side, color, below);
-                b.AddTri(bend + side, tip, bend - side, color * 0.9f, below);
+                case PalmKind.Fan: // palmettos, doum, Washingtonia: a ball of pleated fans on stiff stalks, old ones hanging dead below
+                    for (int i = 0, n = rng.Next(10, 14); i < n; i++)
+                    {
+                        float a = start + i * 2.4f, e = Range(rng, -0.25f, 0.9f);
+                        var dir = new Vector3(Mathf.Sin(a) * Mathf.Cos(e), Mathf.Sin(e), Mathf.Cos(a) * Mathf.Cos(e));
+                        FanLeaf(b, crown, dir, Range(rng, 0.06f, 0.09f) * s, Range(rng, 0.095f, 0.12f) * s, 1.3f, 9, 0.03f * s, color * Range(rng, 0.9f, 1.1f));
+                    }
+                    for (int i = rng.Next(2, 4); i > 0; i--) // last year's fans, brown, hanging against the trunk
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f);
+                        var dir = new Vector3(Mathf.Sin(a) * 0.45f, -1f, Mathf.Cos(a) * 0.45f);
+                        FanLeaf(b, crown - Vector3.up * 0.01f * s, dir, 0.02f * s, 0.07f * s, 0.9f, 7, 0.01f * s, Shade(rng, PalmDead));
+                    }
+                    break;
+                case PalmKind.Banana: // bananas: broad, ribbed paddles arching out from the top of the stem
+                    for (int i = 0, n = rng.Next(6, 9); i < n; i++)
+                    {
+                        float a = start + i * 2.4f;
+                        AddFrond(b, crown, new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)), Range(rng, 0.17f, 0.23f) * s, Range(rng, 0.05f, 0.11f) * s,
+                                 Range(rng, 0.06f, 0.11f) * s, 0.055f * s, color * Range(rng, 0.92f, 1.1f), FrondCut.Entire);
+                    }
+                    break;
+                default: // feather palms: long arching fronds of leaflets drooping toward their tips, and a few young ones upright in the middle
+                    for (int i = 0, n = rng.Next(8, 11); i < n; i++)
+                    {
+                        float a = start + (i + Range(rng, -0.15f, 0.15f)) * Mathf.PI * 2f / n;
+                        AddFrond(b, crown, new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)), Range(rng, 0.19f, 0.25f) * s, Range(rng, 0.02f, 0.06f) * s,
+                                 Range(rng, 0.08f, 0.14f) * s, 0.055f * s, color * Range(rng, 0.9f, 1.08f), FrondCut.Pinnate, 6);
+                    }
+                    for (int i = rng.Next(2, 4); i > 0; i--)
+                    {
+                        float a = Range(rng, 0f, Mathf.PI * 2f);
+                        AddFrond(b, crown, new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)), 0.11f * s, 0.1f * s, 0.01f * s, 0.03f * s, color * 1.12f, FrondCut.Pinnate, 4);
+                    }
+                    break;
+            }
+        }
+
+        // Feather palms (the default), fan palms, bananas (AddPalm)
+        enum PalmKind { Feather, Fan, Banana }
+        static readonly Color PalmDead = new(0.52f, 0.42f, 0.28f);
+
+        // A fan leaf: a stalk from `foot` along `dir`, ending in a pleated fan of `rays` stiff
+        // segments spreading `spread` radians either side, split apart toward the rim and drooping at
+        // their tips (fan palms, Psygmophyllum, Hausmannia). One-sided, facing up, its corners
+        // shared: 2 × rays + 3 vertices.
+        static void FanLeaf(Builder b, Vector3 foot, Vector3 dir, float stalk, float radius, float spread, int rays, float droop, Color color)
+        {
+            dir.Normalize();
+            var side = Vector3.Cross(Vector3.up, dir);
+            side = side.sqrMagnitude < 1e-4f ? Vector3.right : side.normalized;
+            var up = Vector3.Cross(dir, side).normalized;
+            if (up.y < 0f) up = -up;
+            var hub = foot + dir * stalk;
+            var below = hub - up * radius;
+            color.a = 1f;
+            // the stalk, a thin sliver
+            int f0 = b.AddVertex(foot, up, color * 0.75f);
+            int h0 = b.AddVertex(hub + side * radius * 0.07f, up, color * 0.8f);
+            int h1 = b.AddVertex(hub - side * radius * 0.07f, up, color * 0.8f);
+            b.AddSharedTri(f0, h0, h1, below);
+            int centre = b.AddVertex(hub, up, color * 0.8f);
+            float twist = (Hash01(foot * 3.7f + dir) - 0.5f) * 0.5f;
+            int prev = -1;
+            for (int k = 0; k < rays; k++)
+            {
+                float t = k / (rays - 1f), th = Mathf.Lerp(-spread, spread, t) + twist;
+                var ray = dir * Mathf.Cos(th) + side * Mathf.Sin(th);
+                float edge = Mathf.Abs(th) / Mathf.Max(spread, 1e-3f);
+                float len = radius * (0.92f + 0.13f * Hash01(hub * 9f + ray)) * Mathf.Lerp(1f, 0.85f, edge * edge);
+                var tipPos = hub + ray * len - Vector3.up * droop * (0.6f + 0.4f * edge);
+                // pleats: neighbouring segments tilted alternately, so the fan reads ribbed
+                var n = (up + ray * (droop / Mathf.Max(radius, 1e-4f)) + Vector3.Cross(up, ray) * (k % 2 == 0 ? 0.3f : -0.3f)).normalized;
+                int tip = b.AddVertex(tipPos, n, color * (k % 2 == 0 ? 1.08f : 0.96f));
+                if (prev >= 0)
+                {
+                    float tm = (k - 0.5f) / (rays - 1f), thm = Mathf.Lerp(-spread, spread, tm) + twist;
+                    var mid = dir * Mathf.Cos(thm) + side * Mathf.Sin(thm);
+                    int notch = b.AddVertex(hub + mid * radius * 0.68f - Vector3.up * droop * 0.3f, up, color * 0.88f); // split toward the rim
+                    b.AddSharedTri(centre, prev, notch, below);
+                    b.AddSharedTri(centre, notch, tip, below);
+                }
+                prev = tip;
             }
         }
 
@@ -677,26 +750,89 @@ namespace NaturalHistory.World
             }
         }
 
-        // A few thin blades fanning out from one spot.
+        // A tuft of grass: a few curved blades of different heights, leaning out from one spot.
         static void AddTuft(Builder b, System.Random rng, Vector3 root, float size, Color color)
         {
             color = Shade(rng, color);
-            for (int i = rng.Next(3, 5); i > 0; i--)
+            float a0 = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0, n = rng.Next(4, 7); i < n; i++)
             {
-                var tip = root + new Vector3(Range(rng, -0.025f, 0.025f), Range(rng, 0.05f, 0.08f), Range(rng, -0.025f, 0.025f)) * size;
-                AddLimb(b, root, tip, 0.008f * size, 0.001f * size, color);
+                float a = a0 + i * 2.4f + Range(rng, -0.4f, 0.4f);
+                var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                GrassBlade(b, root + dir * Range(rng, 0f, 0.012f) * size, dir, Range(rng, 0.045f, 0.09f) * size, Range(rng, 0.15f, 0.85f),
+                           0.0055f * size, color * Range(rng, 0.88f, 1.1f));
+            }
+        }
+
+        // A grass blade: a flat strip tapering from `width` either side of its midline to a point,
+        // rising `height` and bowing over toward `dir` by `lean` (0 upright, 1 arching right over),
+        // twisting a little as it goes so it shows both its face and its edge. Both sides drawn (the
+        // map culls back faces), darker at the foot and paler at the tip, its corners shared: 14
+        // vertices, 10 triangles (a limb was 36 and 12).
+        static void GrassBlade(Builder b, Vector3 foot, Vector3 dir, float height, float lean, float width, Color color)
+        {
+            dir = new Vector3(dir.x, 0f, dir.z);
+            dir = dir.sqrMagnitude < 1e-6f ? Vector3.forward : dir.normalized;
+            var side0 = new Vector3(dir.z, 0f, -dir.x);
+            float twist = (Hash01(foot * 5.3f + dir) - 0.5f) * 1.6f;
+            color.a = 1f;
+            Vector3 At(float t) => foot + Vector3.up * height * (t - 0.45f * lean * lean * t * t * t) + dir * height * lean * 0.75f * t * t;
+            var tip = At(1f);
+            var tipColor = Color.Lerp(color, new Color(0.85f, 0.82f, 0.5f), 0.18f) * 1.1f;
+            tipColor.a = 1f;
+            for (int face = 0; face < 2; face++)
+            {
+                float sgn = face == 0 ? 1f : -1f;
+                int start = b.VertexCount;
+                var behind = new Vector3[3];
+                for (int i = 0; i < 3; i++)
+                {
+                    float t = i * 0.38f, w = width * (1f - t * 0.75f);
+                    var along = (At(t + 0.05f) - At(Mathf.Max(0f, t - 0.05f))).normalized;
+                    var across = Quaternion.AngleAxis(twist * t * Mathf.Rad2Deg, along) * side0;
+                    across = (across - along * Vector3.Dot(across, along)).normalized;
+                    var n = Vector3.Cross(along, across).normalized * sgn;
+                    var nl = (n + Vector3.up * 0.3f).normalized; // a little toward the sky, as leaves
+                    var c = color * Mathf.Lerp(0.72f, 1.02f, t / 0.76f);
+                    c.a = 1f;
+                    var at = At(t);
+                    b.AddVertex(at + across * w, nl, c);
+                    b.AddVertex(at - across * w, nl, c);
+                    behind[i] = at - n * height;
+                }
+                int top = b.AddVertex(tip, (Vector3.Cross((tip - At(0.9f)).normalized, side0).normalized * sgn + Vector3.up * 0.3f).normalized, tipColor);
+                for (int i = 0; i < 2; i++)
+                {
+                    int l0 = start + i * 2, r0 = l0 + 1, l1 = l0 + 2, r1 = l0 + 3;
+                    b.AddSharedTri(l0, r0, r1, behind[i]);
+                    b.AddSharedTri(l0, r1, l1, behind[i]);
+                }
+                b.AddSharedTri(start + 4, start + 5, top, behind[2]);
             }
         }
 
         static void AddReeds(Builder b, System.Random rng, Vector3 root, float size)
         {
-            for (int i = rng.Next(4, 7); i > 0; i--)
+            var reed = Shade(rng, L(Reed));
+            float a0 = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0, n = rng.Next(5, 9); i < n; i++)
             {
+                float a = a0 + i * 2.4f + Range(rng, -0.4f, 0.4f);
+                var dir = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
                 var foot = root + new Vector3(Range(rng, -0.03f, 0.03f), 0f, Range(rng, -0.03f, 0.03f)) * size;
-                var tip  = foot + new Vector3(Range(rng, -0.015f, 0.015f), Range(rng, 0.1f, 0.16f), Range(rng, -0.015f, 0.015f)) * size;
-                AddLimb(b, foot, tip, 0.006f * size, 0.002f * size, Shade(rng, L(Reed)));
+                GrassBlade(b, foot, dir, Range(rng, 0.1f, 0.16f) * size, Range(rng, 0.05f, 0.45f), 0.0045f * size, reed * Range(rng, 0.9f, 1.1f));
+            }
+            if (rng.NextDouble() < 0.6) // a flowering stem standing above the leaves, its plume nodding
+            {
+                var foot = root + new Vector3(Range(rng, -0.015f, 0.015f), 0f, Range(rng, -0.015f, 0.015f)) * size;
+                var top = foot + new Vector3(Range(rng, -0.02f, 0.02f), Range(rng, 0.15f, 0.19f), Range(rng, -0.02f, 0.02f)) * size;
+                AddLimb(b, foot, top, 0.0025f * size, 0.0018f * size, reed * 0.95f);
+                var nod = (top - foot).normalized + new Vector3(Range(rng, -0.6f, 0.6f), 0f, Range(rng, -0.6f, 0.6f));
+                AddLimb(b, top, top + nod.normalized * 0.035f * size, 0.006f * size, 0.002f * size, Shade(rng, ReedPlume));
             }
         }
+
+        static readonly Color ReedPlume = new(0.55f, 0.42f, 0.32f);
 
         // Angular, half-buried stone (low-detail blob with strong jitter).
         static void AddRock(Builder b, System.Random rng, Vector3 root, float radius, Color color) =>
@@ -791,30 +927,45 @@ namespace NaturalHistory.World
             AddCone(b, rng, root + Vector3.up * 0.86f * h + lean, 0.025f * s, 0.14f * h, tipColor);
         }
 
-        // One skirt of boughs: a cone whose rim alternates between drooping tips and tucked-in notches.
+        // One tier of boughs: sprays of needles radiating from the trunk, arching out and drooping at
+        // their tips, each with a feathered outline (spreading where its side shoots are, notched in
+        // toward the end) and paler new growth at the tip, the tier below showing between them. Seen
+        // from above (the map camera), so one-sided, facing up, its corners shared: 6 vertices and 4
+        // triangles a spray (the solid cone was ~96 and 32 a tier).
         static void AddBoughTier(Builder b, System.Random rng, Vector3 center, float radius, float height, Color color)
         {
-            int points = 2 * rng.Next(7, 10);
-            float rot  = Range(rng, 0f, 360f);
+            int sprays = rng.Next(8, 12);
+            float rot  = Range(rng, 0f, Mathf.PI * 2f);
             var apex   = center + new Vector3(Range(rng, -0.05f, 0.05f) * radius, height, Range(rng, -0.05f, 0.05f) * radius);
-            var hub    = center + Vector3.up * 0.1f * height; // underside meets the trunk here
-            var inside = center + Vector3.up * 0.3f * height;
-
-            var rim = new Vector3[points];
-            for (int i = 0; i < points; i++)
+            var light  = Color.Lerp(color, new Color(0.62f, 0.78f, 0.36f), 0.3f) * 1.12f;
+            for (int i = 0; i < sprays; i++)
             {
-                float a  = (rot + i * 360f / points) * Mathf.Deg2Rad;
-                bool tip = i % 2 == 0;
-                float r  = radius * (tip ? Range(rng, 0.9f, 1.1f) : Range(rng, 0.62f, 0.72f));
-                float y  = tip ? -height * Range(rng, 0.18f, 0.3f) : 0f;
-                rim[i] = center + new Vector3(Mathf.Sin(a) * r, y, Mathf.Cos(a) * r);
-            }
-            for (int i = 0; i < points; i++)
-            {
-                var p0 = rim[i];
-                var p1 = rim[(i + 1) % points];
-                b.AddTri(p0, p1, apex, color * Range(rng, 0.92f, 1.08f), inside, ao: 0.35f);
-                b.AddTri(p0, p1, hub, color * 0.6f, inside);
+                float a = rot + (i + Range(rng, -0.3f, 0.3f)) * Mathf.PI * 2f / sprays;
+                var dir  = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var side = new Vector3(dir.z, 0f, -dir.x);
+                float r = radius * Range(rng, 0.88f, 1.12f), w = r * Range(rng, 0.24f, 0.31f), tilt = Range(rng, -0.25f, 0.25f) * height;
+                var foot = apex - Vector3.up * height * 0.12f + dir * r * 0.05f;
+                var mid  = center + dir * r * 0.42f + Vector3.up * height * Range(rng, 0.5f, 0.6f);
+                var end  = center + dir * r * 0.72f + Vector3.up * height * Range(rng, 0.12f, 0.25f);
+                var tip  = center + dir * r - Vector3.up * height * Range(rng, 0.15f, 0.34f);
+                var l1 = mid + side * w + Vector3.up * tilt * 0.5f; var r1 = mid - side * w - Vector3.up * tilt * 0.5f;
+                var l2 = end + side * w * 0.65f + Vector3.up * tilt * 0.3f; var r2 = end - side * w * 0.65f - Vector3.up * tilt * 0.3f;
+                var n = Vector3.Cross(tip - foot, side).normalized;
+                if (n.y < 0f) n = -n;
+                var nl = (n + side * 0.4f).normalized; var nr = (n - side * 0.4f).normalized; // rounded across, not flat
+                var c = color * Range(rng, 0.9f, 1.1f);
+                c.a = 1f;
+                var tipC = Color.Lerp(c, light, Range(rng, 0.4f, 0.8f));
+                tipC.a = 1f;
+                int f  = b.AddVertex(foot, n, c * 0.75f); // in the shade of the tier above
+                int il = b.AddVertex(l1, nl, c); int ir = b.AddVertex(r1, nr, c * 0.94f);
+                int ol = b.AddVertex(l2, nl, c * 0.9f); int or_ = b.AddVertex(r2, nr, c * 0.86f); // the outline notched in toward the tip
+                int t = b.AddVertex(tip, (n + dir * 0.3f).normalized, tipC); // the paler new growth
+                var below = mid - n * r;
+                b.AddSharedTri(f, il, ir, below);
+                b.AddSharedTri(il, ol, or_, below);
+                b.AddSharedTri(il, or_, ir, below);
+                b.AddSharedTri(ol, t, or_, below);
             }
         }
 

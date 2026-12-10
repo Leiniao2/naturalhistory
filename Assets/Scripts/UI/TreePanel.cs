@@ -19,6 +19,9 @@ namespace NaturalHistory.UI
     // left, its name, state and the bonus it gives the species' groups (TraitBonuses) in the middle,
     // and an Acquire icon button on the right, lit when it can be acquired now, whose tip says what
     // it costs and needs.
+    // A search box in the header finds items by name (shown or English; failing that, by their
+    // description) across the tree's branches: what it found ringed in gold, the rest faded, the
+    // first branch with a match opened, each tab counting what it found; Enter selects the first.
     public class TreePanel
     {
         private const float ColumnWidth = 400f;
@@ -46,6 +49,9 @@ namespace NaturalHistory.UI
         private readonly Dictionary<string, VisualElement> nodeViews = new();
         private VisualElement lines;
         private readonly Label tip; // follows the pointer over an Acquire button (as in the Evolution Tree)
+        private readonly TextField search;
+        private readonly ScrollView scroll;
+        private HashSet<string> found; // the ids the search found; null while there's no search
 
         private ProgressionTree tree;
         private TreeNodeDefinition selected;
@@ -77,15 +83,86 @@ namespace NaturalHistory.UI
             root.Q<Button>("tree-close-button").clicked += Close;
             evolveButton.clicked += OnEvolveClicked;
             evolveButton.style.display = DisplayStyle.None; // items come by their tasks (TreeTasks), not bought
+
+            scroll = root.Q<ScrollView>("tree-scroll");
+            search = root.Q<TextField>("tree-search");
+            search.maxLength = 60;
+            search.RegisterValueChangedCallback(_ => Search());
+            // Enter selects the first item found (the panel is modal, so the game's hotkeys are off while it's open)
+            search.RegisterCallback<KeyDownEvent>(e =>
+            {
+                if (e.keyCode is not (KeyCode.Return or KeyCode.KeypadEnter) || found == null) return;
+                var first = Ordered(found).FirstOrDefault(n => n.branch == branch);
+                if (first == null) return;
+                selected = first;
+                Refresh();
+                ScrollTo(first);
+            }, TrickleDown.TrickleDown);
+        }
+
+        // ---------- Search ----------
+
+        private string Query => search.value?.Trim() ?? "";
+
+        private static bool Has(string text, string q) =>
+            !string.IsNullOrEmpty(text) && text.IndexOf(q, System.StringComparison.CurrentCultureIgnoreCase) >= 0;
+
+        // The items whose names have the query in them; if none, those whose descriptions do
+        private HashSet<string> Find(string q)
+        {
+            var names = tree.Nodes.Where(n => Has(Loc.T(n.displayName), q) || Has(n.displayName, q)).Select(n => n.id).ToHashSet();
+            if (names.Count > 0) return names;
+            return tree.Nodes.Where(n => Has(Loc.T(n.description), q) || Has(n.description, q)).Select(n => n.id).ToHashSet();
+        }
+
+        // In the tree's order: by branch tab, then column, then row
+        private IEnumerable<TreeNodeDefinition> Ordered(HashSet<string> ids)
+        {
+            var order = tree.Branches.Select(b => b.id).ToList();
+            return tree.Nodes.Where(n => ids.Contains(n.id))
+                       .OrderBy(n => order.IndexOf(n.branch)).ThenBy(n => n.tier).ThenBy(n => n.row);
+        }
+
+        private void Search()
+        {
+            if (tree == null) return;
+            var q = Query;
+            found = q.Length > 0 ? Find(q) : null;
+            // the branch shown has nothing found: the first that has
+            if (found != null && !BranchNodes.Any(n => found.Contains(n.id)) && Ordered(found).FirstOrDefault() is { } first)
+            {
+                branch = first.branch;
+                branchByTree[tree] = branch;
+                if (selected != null && selected.branch != branch) selected = null;
+                Build();
+            }
+            Refresh();
+            var top = found != null ? Ordered(found).FirstOrDefault(n => n.branch == branch) : null;
+            if (top != null) ScrollTo(top);
+        }
+
+        private void ClearSearch()
+        {
+            found = null;
+            search.SetValueWithoutNotify("");
+        }
+
+        // Once laid out, the item in view
+        private void ScrollTo(TreeNodeDefinition node)
+        {
+            if (scroll == null || !nodeViews.TryGetValue(node.id, out var view)) return;
+            scroll.schedule.Execute(() => { if (view.panel != null) scroll.ScrollTo(view); }).StartingIn(30);
         }
 
         public void Open(ProgressionTree newTree)
         {
             if (newTree == null) return;
+            search.textEdition.placeholder = Loc.T("Search");
             if (tree != newTree)
             {
                 tree = newTree;
                 selected = null;
+                ClearSearch(); // a search of the other tree
                 BuildTabs();
                 builtFor = Progression?.Species;
                 branch = branchByTree.TryGetValue(tree, out var last) ? last : tree.Branches.FirstOrDefault()?.id;
@@ -121,7 +198,8 @@ namespace NaturalHistory.UI
                 Build();
             }
             int acquirable = tree.Nodes.Count(n => Progression.CanAcquire(tree, n));
-            progressLabel.text = Loc.F("{0} / {1} acquired", tree.Nodes.Count(n => tree.IsUnlocked(n.id)), acquirable);
+            progressLabel.text = found is { Count: 0 } ? Loc.F("Nothing matches \"{0}\"", Query)
+                               : Loc.F("{0} / {1} acquired", tree.Nodes.Count(n => tree.IsUnlocked(n.id)), acquirable);
             RefreshTabs();
 
             foreach (var node in tree.Nodes)
@@ -133,6 +211,8 @@ namespace NaturalHistory.UI
                 view.EnableInClassList("locked",    state == NodeState.Locked);
                 view.EnableInClassList("unavailable", state == NodeState.Unavailable);
                 view.EnableInClassList("selected",  node == selected);
+                view.EnableInClassList("search-match", found != null && found.Contains(node.id));
+                view.EnableInClassList("search-dim",   found != null && !found.Contains(node.id));
                 view.Q<Label>(className: "node-cost").text = state switch
                 {
                     NodeState.Unlocked    => "✓  " + Loc.T("Acquired"),
@@ -180,7 +260,11 @@ namespace NaturalHistory.UI
             {
                 if (!tabViews.TryGetValue(b.id, out var tab)) continue;
                 var members = tree.Nodes.Where(n => n.branch == b.id && Progression.CanAcquire(tree, n)).ToList();
-                tab.Q<Label>(className: "branch-tab-count").text = $"{members.Count(n => tree.IsUnlocked(n.id))}/{members.Count}";
+                int hits = found == null ? 0 : tree.Nodes.Count(n => n.branch == b.id && found.Contains(n.id));
+                tab.Q<Label>(className: "branch-tab-count").text = found != null ? Loc.F("{0} found", hits)
+                                                                 : $"{members.Count(n => tree.IsUnlocked(n.id))}/{members.Count}";
+                tab.EnableInClassList("search-hit", found != null && hits > 0);
+                tab.EnableInClassList("search-dim", found != null && hits == 0);
                 tab.EnableInClassList("selected", b.id == branch);
                 tab.EnableInClassList("has-available", members.Any(n => Progression.UnlockBlocker(tree, n) == null));
             }

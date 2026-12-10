@@ -70,7 +70,7 @@ namespace NaturalHistory.World
                     {
                         float a = a0 + i * 2.4f + Range(rng, -0.3f, 0.3f), y = Mathf.Lerp(root.y + 0.12f * h, crownBase, i / (float)n);
                         var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                        AddFrond(b, Around(a, trunk, y), dir, 0.09f * s, 0.01f * s, 0.04f * s, 0.045f * s, L(VineDark) * Range(rng, 0.9f, 1.15f));
+                        AddFrond(b, Around(a, trunk, y), dir, 0.09f * s, 0.01f * s, 0.04f * s, 0.045f * s, L(VineDark) * Range(rng, 0.9f, 1.15f), FrondCut.Pinnate); // (split, as a grown monstera's)
                     }
                     break;
                 }
@@ -137,8 +137,8 @@ namespace NaturalHistory.World
                         var foot = Around(a, trunk * 2.2f, root.y - 0.01f);
                         var edge = Around(a + Range(rng, -0.4f, 0.4f), rim * 0.85f, Mathf.Lerp(crownBase, top, rattan ? 1.05f : 0.45f));
                         AddLimb(b, foot, edge, (rattan ? 0.005f : 0.008f) * s, 0.004f * s, stem);
-                        if (rattan) AddFrondRosette(b, rng, edge + up * 0.06f * h, rng.Next(5, 8), 0.14f * s, 0.05f * s, 0.06f * s, 0.012f * s, L(RattanLeaf));
-                        else        AddFrondRosette(b, rng, edge, rng.Next(4, 6), 0.1f * s, 0.0f, 0.07f * s, 0.022f * s, L(FernGreen) * Range(rng, 0.95f, 1.1f));
+                        if (rattan) AddFrondRosette(b, rng, edge + up * 0.06f * h, rng.Next(5, 8), 0.14f * s, 0.05f * s, 0.06f * s, 0.012f * s, L(RattanLeaf), FrondCut.Pinnate);
+                        else        AddFrondRosette(b, rng, edge, rng.Next(4, 6), 0.1f * s, 0.0f, 0.07f * s, 0.022f * s, L(FernGreen) * Range(rng, 0.95f, 1.1f), FrondCut.Pinnate);
                     }
                     break;
                 }

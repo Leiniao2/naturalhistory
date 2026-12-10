@@ -3005,6 +3005,18 @@
 .theme-evolution .zoology-node.owned { background-color: rgb(46, 110, 60); border-color: rgb(125, 205, 125); }
 .theme-evolution .zoology-node.ready { background-color: rgb(72, 122, 50); border-color: rgb(195, 232, 110); }
 
+/* The Functions and Behaviors trees' search (TreePanel): the items it found ringed in gold as in
+   the Evolution Tree, the rest faded back; branch tabs with nothing found faded too, the count
+   under each tab's name then how many it found there */
+.tree-search { width: 280px; }
+.tree-panel .tree-canvas .tree-node.search-match {
+    border-color: rgb(255, 225, 120);
+    border-width: 3px;
+}
+.tree-panel .tree-canvas .tree-node.search-dim { opacity: 0.22; }
+.tree-panel .branch-tab.search-dim { opacity: 0.4; }
+.tree-panel .branch-tab.search-hit .branch-tab-count { color: rgb(255, 225, 120); }
+
 /* ---------- The three trees' buttons in their colours (ThemedButtons) ----------
    Functions blue, Behaviors purple, Evolution green, wherever they are (HUD, the animal's card, the
    Encyclopedia); the glow while something can be done there is drawn in code. */

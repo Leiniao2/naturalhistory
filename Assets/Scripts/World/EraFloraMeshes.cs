@@ -512,10 +512,15 @@ namespace NaturalHistory.World
                 case "Archaeopteris":  AddArchaeopteris(b, rng, root, s); break;
                 case "Wattieza":       AddWattieza(b, rng, root, s); break;
                 case "Conifer":        AddShapedConifer(b, rng, root, s, plant.shape); break;
-                case "Palm":           AddPalm(b, rng, root, s * 1.15f); break;
+                case "Palm":           AddPalm(b, rng, root, s * 1.15f, plant.id switch
+                                       {
+                                           "sabal" or "mauritia" or "hyphaene" or "washingtonia" => PalmKind.Fan,
+                                           "musa" => PalmKind.Banana,
+                                           _ => PalmKind.Feather,
+                                       }); break;
                 case "Acacia":         AddAcacia(b, rng, root, s); break;
                 case "Baobab":         AddBaobab(b, rng, root, s); break;
-                case "Mangrove":       AddMangrove(b, rng, root, s); break;
+                case "Mangrove":       AddMangrove(b, rng, root, s, plant.id == "avicennia"); break; // (grey mangrove: breathing roots, not stilts)
                 case "Bamboo":         AddBamboo(b, rng, root, s); break;
                 default:               AddShapedBroadleaf(b, rng, root, s, plant.shape); break;
             }
@@ -700,7 +705,7 @@ namespace NaturalHistory.World
         // Rosette of thick, upturned leaves (aloes, Welwitschia, prickly pear pads)
         static void AddSucculent(Builder b, System.Random rng, Vector3 root, float s)
         {
-            AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(5, 9), s, s * 0.7f, s * 0.15f, s * 0.22f, Shade(rng, L(SucculentGreen)));
+            AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(5, 9), s, s * 0.7f, s * 0.15f, s * 0.22f, Shade(rng, L(SucculentGreen)), FrondCut.Entire);
         }
 
         // Columnar cactus with a couple of upturned arms; `h` is its height
@@ -741,19 +746,161 @@ namespace NaturalHistory.World
             }
         }
 
-        // Mangrove: a leafy crown standing on arching stilt roots
-        static void AddMangrove(Builder b, System.Random rng, Vector3 root, float s)
+        // Mangrove roots: pale weathered brown-grey, well lighter than the dark tidal mud, so they
+        // read from the map camera
+        static readonly Color PropRoot     = new(0.78f, 0.68f, 0.56f);
+        static readonly Color MangroveBark = new(0.58f, 0.49f, 0.40f);
+        static readonly Color PencilRoot   = new(0.80f, 0.76f, 0.66f);
+        static readonly Color PencilTip    = new(0.90f, 0.88f, 0.78f);
+
+        // Mangroves. Red mangrove (Rhizophora): a leafy crown held up off the mud on a tangle of
+        // arching prop roots springing from the trunk at several heights, some forking again at the
+        // knee, with a few drop roots hanging straight down from low branches. Grey mangrove
+        // (Avicennia, `pencils`): a low, spreading tree standing on the mud, ringed by hundreds of
+        // pencil-like breathing roots poking up along its buried cable roots.
+        static void AddMangrove(Builder b, System.Random rng, Vector3 root, float s, bool pencils)
         {
-            float lift = 0.1f * s;
-            var hub = root + Vector3.up * lift;
-            var bark = Shade(rng, Bark * 1.2f);
-            for (int i = rng.Next(4, 7); i > 0; i--)
+            if (pencils)
             {
-                float a  = Range(rng, 0f, Mathf.PI * 2f);
-                var foot = root + new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)) * 0.09f * s - Vector3.up * 0.01f;
-                AddLimb(b, foot, hub, 0.008f * s, 0.01f * s, bark);
+                AddBroadleaf(b, rng, root, s * 0.85f, new Color(0.30f, 0.42f, 0.28f), new Color(0.42f, 0.52f, 0.36f));
+                int cables = rng.Next(7, 10);
+                float a0 = Range(rng, 0f, Mathf.PI * 2f);
+                for (int c = 0; c < cables; c++)
+                {
+                    float a = a0 + (c + Range(rng, -0.3f, 0.3f)) * Mathf.PI * 2f / cables, reach = Range(rng, 0.22f, 0.32f) * s;
+                    for (int i = 0, n = rng.Next(5, 8); i < n; i++)
+                    {
+                        float t = Mathf.Lerp(0.2f, 1f, (i + Range(rng, 0f, 0.8f)) / n);
+                        float wob = a + Range(rng, -0.18f, 0.18f) + 0.25f * t; // the cable roots wander a little
+                        var at = root + new Vector3(Mathf.Sin(wob), 0f, Mathf.Cos(wob)) * reach * t;
+                        Pencil(b, rng, at, Range(rng, 0.05f, 0.095f) * s * Mathf.Lerp(1.1f, 0.75f, t), Range(rng, 0.006f, 0.0085f) * s);
+                    }
+                }
+                return;
+            }
+
+            float lift = Range(rng, 0.15f, 0.19f) * s;
+            var hub = root + Vector3.up * lift;
+            var bark = Shade(rng, MangroveBark);
+            var pale = Shade(rng, PropRoot, 0.06f);
+            AddLimb(b, root + Vector3.up * 0.05f * s, hub, 0.02f * s, 0.022f * s, bark); // the trunk's foot, held up in the roots
+            int roots = rng.Next(12, 16);
+            float turn = Range(rng, 0f, Mathf.PI * 2f);
+            var pts = new Vector3[5];
+            for (int i = 0; i < roots; i++)
+            {
+                float a = turn + (i + Range(rng, -0.35f, 0.35f)) * Mathf.PI * 2f / roots;
+                var outward = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var aside = new Vector3(outward.z, 0f, -outward.x) * Range(rng, -0.25f, 0.25f);
+                float from = Range(rng, 0.07f, 0.95f) * lift + 0.04f * s; // the higher they spring, the further they reach
+                float reach = Range(rng, 0.13f, 0.19f) * s + from * 0.45f;
+                var p0 = root + Vector3.up * from + outward * 0.016f * s;
+                var p1 = p0 + outward * 0.06f * s + Vector3.up * 0.03f * s;          // springing out and a little up
+                var p2 = root + (outward + aside) * reach * 0.8f + Vector3.up * from * 0.75f; // the knee
+                var p3 = root + (outward + aside * 1.5f) * reach - Vector3.up * 0.015f * s;   // into the mud
+                for (int k = 0; k < pts.Length; k++) pts[k] = Bezier(p0, p1, p2, p3, k / (pts.Length - 1f));
+                var col = pale * Range(rng, 0.92f, 1.06f);
+                MangroveRoot(b, pts, 0.0085f * s, 0.006f * s, col);
+                if (rng.NextDouble() < 0.45) // forking at the knee into a second arch further out
+                {
+                    var knee = Bezier(p0, p1, p2, p3, 0.55f);
+                    var o2 = (outward + new Vector3(outward.z, 0f, -outward.x) * Range(rng, -0.6f, 0.6f)).normalized;
+                    var q3 = root + o2 * reach * Range(rng, 1.25f, 1.45f) - Vector3.up * 0.015f * s;
+                    var q1 = knee + o2 * 0.04f * s + Vector3.up * 0.012f * s;
+                    var q2 = Vector3.Lerp(knee, q3, 0.7f) + Vector3.up * knee.y * 0.35f;
+                    for (int k = 0; k < pts.Length; k++) pts[k] = Bezier(knee, q1, q2, q3, k / (pts.Length - 1f));
+                    MangroveRoot(b, pts, 0.006f * s, 0.0045f * s, col * 0.97f);
+                }
+            }
+            // low branches letting down drop roots, straight into the mud
+            var drop = new Vector3[3];
+            for (int i = rng.Next(2, 4); i > 0; i--)
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f);
+                var outward = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var fork = hub + Vector3.up * Range(rng, 0.08f, 0.12f) * s;
+                var end = fork + outward * Range(rng, 0.13f, 0.17f) * s + Vector3.up * 0.04f * s;
+                AddLimb(b, fork, end, 0.011f * s, 0.007f * s, bark);
+                drop[0] = end;
+                drop[1] = new Vector3(end.x, root.y + (end.y - root.y) * 0.5f, end.z) + outward * 0.012f * s;
+                drop[2] = new Vector3(end.x, root.y - 0.015f * s, end.z) + outward * 0.02f * s;
+                MangroveRoot(b, drop, 0.0045f * s, 0.0055f * s, pale * 0.95f);
             }
             AddBroadleaf(b, rng, hub, s * 0.8f, new Color(0.18f, 0.40f, 0.20f), new Color(0.28f, 0.50f, 0.24f));
+        }
+
+        static Vector3 Bezier(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
+        {
+            float u = 1f - t;
+            return p0 * (u * u * u) + p1 * (3f * u * u * t) + p2 * (3f * u * t * t) + p3 * (t * t * t);
+        }
+
+        // A smooth five-sided root along `pts`, its corners shared from ring to ring (a fraction of
+        // the vertices of a chain of AddLimbs), its radius running from r0 to r1, mottled like bark
+        static void MangroveRoot(Builder b, Vector3[] pts, float r0, float r1, Color color)
+        {
+            const int sides = 5;
+            int start = b.VertexCount, n = pts.Length;
+            var prevU = Vector3.zero;
+            for (int i = 0; i < n; i++)
+            {
+                var along = (pts[Mathf.Min(i + 1, n - 1)] - pts[Mathf.Max(i - 1, 0)]).normalized;
+                var u = i == 0 ? Vector3.Cross(along, Mathf.Abs(along.y) < 0.95f ? Vector3.up : Vector3.right)
+                               : prevU - along * Vector3.Dot(prevU, along); // carried along, so the tube doesn't twist
+                u.Normalize();
+                var v = Vector3.Cross(along, u);
+                prevU = u;
+                float r = Mathf.Lerp(r0, r1, i / (n - 1f));
+                for (int k = 0; k < sides; k++)
+                {
+                    float a = k * Mathf.PI * 2f / sides;
+                    var d = u * Mathf.Cos(a) + v * Mathf.Sin(a);
+                    var c = color * (0.86f + 0.24f * Hash01(pts[i] * 7f + d)) * Mathf.Lerp(0.9f, 1.08f, 0.5f + 0.5f * d.y); // lit on top
+                    c.a = 1f;
+                    b.AddVertex(pts[i] + d * r, (d + Vector3.up * 0.5f).normalized, c); // (normals tipped skyward: thin roots catch the light)
+                }
+            }
+            for (int i = 0; i < n - 1; i++)
+            {
+                var inside = (pts[i] + pts[i + 1]) * 0.5f;
+                for (int k = 0; k < sides; k++)
+                {
+                    int a = start + i * sides + k, c = start + i * sides + (k + 1) % sides;
+                    b.AddSharedTri(a, c, c + sides, inside);
+                    b.AddSharedTri(a, c + sides, a + sides, inside);
+                }
+            }
+        }
+
+        // One of a grey mangrove's breathing roots: a pencil `h` tall poking up out of the mud,
+        // darker where the tide wets it and pale toward its tip
+        static void Pencil(Builder b, System.Random rng, Vector3 foot, float h, float r)
+        {
+            float a0 = Range(rng, 0f, Mathf.PI * 0.5f);
+            var lean = new Vector3(Range(rng, -0.12f, 0.12f), 0f, Range(rng, -0.12f, 0.12f)) * h;
+            int start = b.VertexCount;
+            var col = Shade(rng, PencilRoot, 0.06f);
+            for (int ring = 0; ring < 2; ring++)
+            {
+                float y = ring == 0 ? -0.15f * h : 0.7f * h, rr = ring == 0 ? r : r * 0.8f;
+                var c = ring == 0 ? col * 0.82f : col;
+                c.a = 1f;
+                for (int k = 0; k < 4; k++)
+                {
+                    float a = a0 + k * Mathf.PI * 0.5f;
+                    var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    b.AddVertex(foot + Vector3.up * y + lean * (y / h) + d * rr, (d + Vector3.up * 0.6f).normalized, c);
+                }
+            }
+            int apex = b.AddVertex(foot + Vector3.up * h + lean, Vector3.up, PencilTip);
+            var inside = foot + Vector3.up * h * 0.4f + lean * 0.4f;
+            for (int k = 0; k < 4; k++)
+            {
+                int a = start + k, c = start + (k + 1) % 4;
+                b.AddSharedTri(a, c, c + 4, inside);
+                b.AddSharedTri(a, c + 4, a + 4, inside);
+                b.AddSharedTri(a + 4, c + 4, apex, inside);
+            }
         }
 
         // Bamboo: a clump of jointed stalks with leafy tops
@@ -779,10 +926,18 @@ namespace NaturalHistory.World
 
         // ---- Plants ----
 
+        // How a land frond (AddFrond) is cut: Plain, the smooth strap the water plants use; Entire, an
+        // undivided leaf folded along its midrib (succulents, bird's-nest ferns, monstera); Fan,
+        // the same broadening to a rounded end (Psygmophyllum, Hausmannia); Pinnate, leaflets in
+        // pairs down a rachis (ferns, cycads, rattan, needle sprays)
+        enum FrondCut { Plain, Entire, Fan, Pinnate }
+
         // Arching leaf from `root` along horizontal `dir`: rises, then droops to a pointed tip.
         // Faces point up (the camera looks down on them).
-        static void AddFrond(Builder b, Vector3 root, Vector3 dir, float length, float rise, float droop, float width, Color color)
+        static void AddFrond(Builder b, Vector3 root, Vector3 dir, float length, float rise, float droop, float width, Color color,
+                             FrondCut cut = FrondCut.Plain, int pinnae = 0)
         {
+            if (cut != FrondCut.Plain) { ShapedFrond(b, root, dir, length, rise, droop, width, color, cut, pinnae); return; }
             var side  = Vector3.Cross(Vector3.up, dir).normalized * width;
             var p1    = root + dir * length * 0.35f + Vector3.up * rise;
             var p2    = root + dir * length * 0.7f + Vector3.up * (rise * 0.7f - droop * 0.3f);
@@ -821,15 +976,129 @@ namespace NaturalHistory.World
             }
         }
 
+        // A land frond with a proper outline (FrondCut): the same arching midrib as AddFrond, but
+        // curling a little to one side and twisting toward the tip, by where it grows, so a rosette
+        // of them isn't a ring of identical wedges. Entire and Fan leaves are folded up along the
+        // midrib (the two halves shaded apart); Pinnate ones are a row of leaflets swept toward the
+        // tip, each darker at its foot than at its point, so they read one by one (`pinnae` pairs
+        // of them, 7 if 0).
+        static void ShapedFrond(Builder b, Vector3 root, Vector3 dir, float length, float rise, float droop, float width, Color color, FrondCut cut,
+                                int pinnae = 0)
+        {
+            float h1 = Hash01(root + dir * 0.41f), h2 = Hash01(root * 1.3f + dir * 2.7f);
+            var side0 = Vector3.Cross(Vector3.up, dir);
+            side0 = side0.sqrMagnitude < 1e-6f ? Vector3.right : side0.normalized;
+            float curl = (h1 - 0.5f) * 0.3f * length, twist = (h2 - 0.5f) * 1.0f;
+            var p1    = root + dir * length * 0.35f + Vector3.up * rise;
+            var p2    = root + dir * length * 0.7f + Vector3.up * (rise * 0.7f - droop * 0.3f) + side0 * curl * 0.4f;
+            var tip   = root + dir * length + Vector3.up * (rise * 0.2f - droop) + side0 * curl;
+            var below = root + dir * length * 0.5f - Vector3.up * length;
+            Vector3 At(float t) => t < 0.5f
+                ? Vector3.Lerp(Vector3.Lerp(root, p1, t * 2f), Vector3.Lerp(p1, p2, t * 2f), t * 2f)
+                : Vector3.Lerp(Vector3.Lerp(p1, p2, t * 2f - 1f), Vector3.Lerp(p2, tip, t * 2f - 1f), t * 2f - 1f);
+            Vector3 Along(float t)
+            {
+                var d = At(Mathf.Min(1f, t + 0.05f)) - At(Mathf.Max(0f, t - 0.05f));
+                return d.sqrMagnitude < 1e-12f ? dir : d.normalized;
+            }
+            Vector3 Across(float t)
+            {
+                var along = Along(t);
+                var a = Quaternion.AngleAxis(twist * t * Mathf.Rad2Deg, along) * side0;
+                return (a - along * Vector3.Dot(a, along)).normalized;
+            }
+            Vector3 Up(Vector3 along, Vector3 across)
+            {
+                var n = Vector3.Cross(along, across);
+                if (n.y < 0f) n = -n;
+                return (n.normalized + Vector3.up * 0.35f).normalized; // a little towards the sky, as AddFrond
+            }
+
+            if (cut == FrondCut.Pinnate)
+            {
+                // the leaflets: the longest a third of the way up, shortening to a small terminal one
+                float Width(float t) => t < 0.35f ? Mathf.Lerp(0.45f, 1f, Mathf.Sin(t / 0.35f * Mathf.PI * 0.5f))
+                                                  : Mathf.Lerp(1f, 0.15f, (t - 0.35f) / 0.65f);
+                int segs = pinnae > 0 ? pinnae + 1 : fineDetail ? 12 : 8;
+                for (int i = 0; i < segs - 1; i++)
+                {
+                    float t0 = i / (float)segs, t1 = (i + 1) / (float)segs, tm = (t0 + t1) * 0.5f;
+                    var b0 = At(t0); var b1 = At(t1);
+                    var along = Along(tm); var across = Across(tm);
+                    var n0 = Up(Along(t0), Across(t0)); var n1 = Up(Along(t1), Across(t1));
+                    var col = color * Mathf.Lerp(1f, 0.9f, tm);
+                    for (int k = -1; k <= 1; k += 2)
+                    {
+                        float w = width * Width(tm) * (0.9f + 0.2f * Hash01(b0 * 3f + across * k));
+                        // each leaflet swept toward the tip and drooping a little at its point
+                        var point = At(tm) + along * length * 0.7f / segs + across * (w * k) - Vector3.up * w * 0.28f;
+                        var np = (Up(along, across) + across * (0.3f * k)).normalized;
+                        b.AddSmoothTri(b0, point, b1, n0, np, n1, col * 0.86f, col * 1.08f, col * 0.9f, below);
+                    }
+                }
+                float tl = (segs - 1) / (float)segs;
+                var foot = At(tl); var ac = Across(tl);
+                float wl = width * Width(tl) * 0.55f;
+                var nl = Up(Along(tl), ac); var nt = Up(Along(1f), Across(1f));
+                b.AddSmoothTri(foot + ac * wl, At(1f), foot - ac * wl, nl, nt, nl, color * 0.86f, color * 0.98f, color * 0.86f, below); // the end leaflet
+                return;
+            }
+
+            // undivided: lanceolate (Entire), or broadening to a rounded end (Fan). Shaded as one
+            // smooth, gently domed blade (the margins curving down a little, rippling, and darker; a
+            // paler midrib down the middle) rather than two flat halves; the corners shared, 3 a
+            // station
+            float Outline(float t) => cut == FrondCut.Fan
+                ? (t < 0.75f ? Mathf.Lerp(0.1f, 1f, Mathf.Pow(t / 0.75f, 1.5f)) : Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow((t - 0.75f) / 0.25f, 2f))))
+                : (t < 0.3f ? Mathf.Lerp(0.3f, 1f, Mathf.Sin(t / 0.3f * Mathf.PI * 0.5f)) : Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow((t - 0.3f) / 0.7f, 2f)), 0.7f)); // full-bodied, then a short point
+            int n = fineDetail ? 8 : 6;
+            float phase = h1 * 6.28f;
+            var col0 = color; col0.a = 1f;
+            int start = b.VertexCount;
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)n;
+                var m = At(t); var along = Along(t); var across = Across(t);
+                var up = Up(along, across);
+                float w = width * Outline(t);
+                var c = col0 * Mathf.Lerp(1f, 0.88f, t);
+                c.a = 1f;
+                b.AddVertex(m + up * w * 0.08f, up, Color.Lerp(c, Color.white, 0.12f) * 1.04f); // the midrib
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    float ripple = Mathf.Sin(t * 11f + phase + k) * 0.1f;
+                    var e = m + across * (w * k) - up * w * (0.12f - ripple);
+                    var ce = c * 0.88f; ce.a = 1f;
+                    b.AddVertex(e, (up + across * (0.35f * k)).normalized, ce);
+                }
+            }
+            int tipV = b.AddVertex(At(1f), Up(Along(1f), Across(1f)), col0 * 0.85f);
+            for (int i = 0; i < n; i++)
+            {
+                int m0 = start + i * 3, l0 = m0 + 1, r0 = m0 + 2;
+                if (i == n - 1)
+                {
+                    b.AddSharedTri(m0, l0, tipV, below);
+                    b.AddSharedTri(m0, tipV, r0, below);
+                    break;
+                }
+                int m1 = m0 + 3, l1 = m1 + 1, r1 = m1 + 2;
+                b.AddSharedTri(m0, l0, l1, below); b.AddSharedTri(m0, l1, m1, below);
+                b.AddSharedTri(m0, m1, r1, below); b.AddSharedTri(m0, r1, r0, below);
+            }
+        }
+
         // Fronds radiating evenly from one point, with random spacing and length.
-        static void AddFrondRosette(Builder b, System.Random rng, Vector3 center, int count, float length, float rise, float droop, float width, Color color)
+        static void AddFrondRosette(Builder b, System.Random rng, Vector3 center, int count, float length, float rise, float droop, float width, Color color,
+                                    FrondCut cut = FrondCut.Plain)
         {
             float start = Range(rng, 0f, 360f);
             for (int i = 0; i < count; i++)
             {
                 float a = (start + i * 360f / count + Range(rng, -12f, 12f)) * Mathf.Deg2Rad;
                 float k = Range(rng, 0.8f, 1.1f);
-                AddFrond(b, center, new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)), length * k, rise * k, droop * k, width, color * Range(rng, 0.9f, 1.08f));
+                float w = cut == FrondCut.Plain ? width : width * Range(rng, 0.85f, 1.15f); // (the water plants' draws unchanged)
+                AddFrond(b, center, new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a)), length * k, rise * k, droop * k, w, color * Range(rng, 0.9f, 1.08f), cut);
             }
         }
 
@@ -853,7 +1122,7 @@ namespace NaturalHistory.World
             var trunk = Shade(rng, FernTrunk);
             AddLimb(b, root - Vector3.up * 0.01f, crown, 0.026f * s, 0.02f * s, trunk);
             AddBlob(b, rng, crown - Vector3.up * 0.015f * s, 0.03f * s, 0.8f, 0, trunk * 1.2f); // old frond bases
-            AddFrondRosette(b, rng, crown, rng.Next(9, 13), 0.21f * s, 0.04f * s, 0.08f * s, 0.035f * s, Shade(rng, L(FernGreen)));
+            AddFrondRosette(b, rng, crown, rng.Next(9, 13), 0.21f * s, 0.04f * s, 0.08f * s, 0.035f * s, Shade(rng, L(FernGreen)), FrondCut.Pinnate);
             AddFrondRosette(b, rng, crown, rng.Next(2, 4), 0.07f * s, 0.07f * s, 0f, 0.014f * s, L(FernLight)); // unrolling fiddleheads
         }
 
@@ -861,7 +1130,7 @@ namespace NaturalHistory.World
         static void AddGroundFern(Builder b, System.Random rng, Vector3 root, float s)
         {
             var color = Color.Lerp(L(FernDark), L(FernGreen), Range(rng, 0.4f, 1f));
-            AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(6, 10), s, s * Range(rng, 0.35f, 0.55f), s * 0.25f, s * 0.16f, color);
+            AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(6, 10), s, s * Range(rng, 0.35f, 0.55f), s * 0.25f, s * 0.16f, color, FrondCut.Pinnate);
         }
 
         // Cycad: a stout, scaly trunk with a stiff rosette of fronds and a cone in the middle.
@@ -870,7 +1139,7 @@ namespace NaturalHistory.World
             float h = s * Range(rng, 0.06f, 0.16f);
             var top = root + Vector3.up * h;
             AddLimb(b, root - Vector3.up * 0.01f, top, 0.04f * s, 0.034f * s, Shade(rng, CycadTrunk));
-            AddFrondRosette(b, rng, top, rng.Next(9, 14), 0.14f * s, 0.07f * s, 0.03f * s, 0.022f * s, Shade(rng, L(CycadLeaf)));
+            AddFrondRosette(b, rng, top, rng.Next(9, 14), 0.14f * s, 0.07f * s, 0.03f * s, 0.022f * s, Shade(rng, L(CycadLeaf)), FrondCut.Pinnate);
             AddCone(b, rng, top - Vector3.up * 0.005f * s, 0.02f * s, 0.045f * s, Shade(rng, CycadCone));
         }
 
@@ -956,12 +1225,13 @@ namespace NaturalHistory.World
         {
             float h = s * Range(rng, 0.6f, 0.8f);
             AddLimb(b, root - Vector3.up * 0.01f, root + Vector3.up * 0.9f * h, 0.032f * s, 0.012f * s, Shade(rng, Bark));
-            int tiers = rng.Next(4, 6);
+            int tiers = rng.Next(5, 8);
             for (int i = 0; i < tiers; i++)
             {
                 float t    = i / (float)(tiers - 1);
-                var center = root + Vector3.up * Mathf.Lerp(0.3f, 0.82f, t) * h;
-                AddBoughTier(b, rng, center, Mathf.Lerp(0.17f, 0.07f, t) * s * Range(rng, 0.9f, 1.1f), Mathf.Lerp(0.12f, 0.1f, t) * h,
+                var center = root + Vector3.up * Mathf.Lerp(0.28f, 0.84f, t) * h;
+                // a tier of flat, fern-like branch systems held out level, drooping at the ends
+                AddBoughTier(b, rng, center, Mathf.Lerp(0.19f, 0.08f, t) * s * Range(rng, 0.9f, 1.1f), Mathf.Lerp(0.1f, 0.08f, t) * h,
                              Color.Lerp(L(FernDark), L(FernGreen), t));
             }
         }

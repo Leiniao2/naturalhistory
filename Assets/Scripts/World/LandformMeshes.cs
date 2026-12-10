@@ -273,43 +273,244 @@ namespace NaturalHistory.World
 
         static readonly Color DryShrub = new(0.42f, 0.44f, 0.26f);
 
-        // ---- White cliffs: chalk downland rising toward the sea and ending in sheer white walls
-        //      banded with flint, with fallen chalk blocks in the surf
+        // ---- White cliffs, after Dover: gently rolling green downland ending in sheer white chalk
+        //      faces, fluted with gullies and banded with thin dark flint; the line of the cliffs
+        //      bends into bays and round headlands and is notched where dry valleys reach it. At the
+        //      foot a strip of shingle with fallen blocks, then the milky turquoise of chalk-laden
+        //      shallows. Built on a polar grid round the tile's centre, so the clifftop is one crisp
+        //      edge (a lattice would zigzag); the cliffs run down into the corners where the coast
+        //      meets land, and the downs fade into the ground inland.
 
         public static Mesh CreateWhiteCliffs(System.Random rng, float size, bool[] seaEdges, float seaY, System.Func<Vector2, float> ground)
         {
             var b = new Builder();
             float a = size * 0.8660254f;
-            float H = size * Range(rng, 0.12f, 0.18f);
+            float H = size * Range(rng, 0.24f, 0.29f);
             float seed = Range(rng, 0f, 100f);
-            float Height(Vector2 p)
+            var sea = new bool[6];
+            bool any = false;
+            for (int e = 0; e < 6; e++) any |= sea[e] = seaEdges != null && e < seaEdges.Length && seaEdges[e];
+            if (!any) sea[3] = true; // (no sea next to it: face south, as the encyclopedia shows it)
+
+            Color chalk = ChalkWhite * 1.04f, flint = Flint * 0.62f, talus = new(0.84f, 0.84f, 0.80f);
+            Color grass = Downland, grassDry = new(0.56f, 0.60f, 0.34f), drape = Downland * 0.85f;
+            Color shingle = new(0.70f, 0.68f, 0.62f), shallows = new(0.56f, 0.82f, 0.78f);
+
+            const int N = 120; // columns round the centre (3° each)
+            const float step = 360f / N;
+            // rings of the downland out to the cliff edge, fewer points round the inner ones so the
+            // triangles stay about as wide as they are long (no starburst round the centre)
+            var radii  = new[] { 0f, 0.22f, 0.44f, 0.62f, 0.78f, 0.92f, 1f };
+            var counts = new[] { 1, 15, 30, 60, N, N, N };
+            int last = radii.Length - 1;
+            static Vector2 Dir(float deg) => new(Mathf.Sin(deg * Mathf.Deg2Rad), Mathf.Cos(deg * Mathf.Deg2Rad));
+            int EdgeAt(float deg) => Mathf.Min(5, Mathf.FloorToInt(Mathf.Repeat(deg, 360f) / 60f));
+            float Rim(float deg) => 0.985f * a / Mathf.Cos((Mathf.Repeat(deg, 360f) - (60f * EdgeAt(deg) + 30f)) * Mathf.Deg2Rad);
+            float De(Vector2 p, int e) => a - Vector2.Dot(p, Dir(60f * e + 30f)); // distance in from edge e's line
+
+            // The downs: rising toward the sea in a gently rolling plateau behind the cliffs, sinking
+            // into the ground inland and toward the land at either end of the coast
+            float Seaward(Vector2 p)
             {
-                float m = 0f;
+                float notS = 1f, l = 1f; // (a smooth union over the sea edges: no crease where two meet)
                 for (int e = 0; e < 6; e++)
-                {
-                    if (!seaEdges[e]) continue;
-                    float ang = (60f * e + 30f) * Mathf.Deg2Rad;
-                    float de = a - (p.x * Mathf.Sin(ang) + p.y * Mathf.Cos(ang));
-                    m = Mathf.Max(m, 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.05f * a, 0.6f * a, de)));
-                }
-                return H * m * (0.85f + 0.3f * Mathf.PerlinNoise(seed + p.x / size * 3f, seed + p.y / size * 3f));
+                    if (sea[e]) notS *= Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.3f * a, 1.35f * a, De(p, e)));
+                    else        l = Mathf.Min(l, Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.6f * a, De(p, e))));
+                return (1f - notS) * l;
             }
-            AddHeightField(b, size, 20, Height, ground, (m, h, nrm) =>
+            // Which columns face the sea, and how far each column boundary is from where the coast
+            // meets land (the cliffs run into the tile's corner there)
+            var colSea = new bool[N];
+            for (int c = 0; c < N; c++) colSea[c] = sea[EdgeAt((c + 0.5f) * step)];
+            var turns = new List<int>();
+            for (int i = 0; i < N; i++) if (colSea[(i + N - 1) % N] != colSea[i]) turns.Add(i);
+            var bSea = new bool[N];
+            var w = new float[N];  // 1 at a turn to land: the cliff line meets the rim
+            var rc = new float[N]; // radius of the cliff edge (the rim where there is no cliff)
+            var rcBase = new float[N]; // the same without the fluting, for the rings inside
+            for (int i = 0; i < N; i++)
             {
-                if (nrm.y > 0.6f) return Shade(rng, Downland, 0.07f);                                 // grassy downs on top
-                bool flint = Mathf.Repeat(m.y / size * 40f, 1f) < 0.12f;
-                return Shade(rng, flint ? Flint : ChalkWhite, 0.03f);
-            }, p => seaEdges[Mathf.FloorToInt(Mathf.Repeat(Mathf.Atan2(p.x, p.y) * Mathf.Rad2Deg, 360f) / 60f) % 6] ? seaY : ground(p)); // sheer to the sea, flush inland
-            // fallen chalk blocks at the foot
-            for (int e = 0; e < 6; e++)
+                float deg = i * step;
+                bSea[i] = colSea[(i + N - 1) % N] || colSea[i];
+                float near = 999f;
+                foreach (int t in turns) { int d = Mathf.Abs(i - t); near = Mathf.Min(near, Mathf.Min(d, N - d) * step); }
+                w[i] = 1f - Mathf.SmoothStep(0f, 1f, near / 20f);
+                if (!bSea[i]) { rc[i] = rcBase[i] = Rim(deg); continue; }
+                // bays and headlands, buttresses, and the vertical fluting: the boundaries stand
+                // irregularly in and out, with now and then a deeper gully
+                float k = 0.845f + 0.15f * (Mathf.PerlinNoise(seed + deg / 360f * 5f, seed * 0.3f) - 0.5f)
+                                 + 0.06f * (Mathf.PerlinNoise(seed * 1.9f + deg / 360f * 22f, 0.5f) - 0.5f);
+                float flute = ((i % 2 == 0 ? 0.4f : -0.4f) + 1.6f * (Mathf.PerlinNoise(seed * 3f + i * 0.9f, 0.2f) - 0.5f)) * 0.006f * size;
+                if (rng.NextDouble() < 0.12) flute -= 0.008f * size;
+                float tall = Seaward(Dir(deg) * Rim(deg) * k); // (none where the cliff dwindles: it would saw the slope)
+                flute *= tall * tall;
+                rc[i]     = Mathf.Lerp(Rim(deg) * k + flute, Rim(deg), w[i]);
+                rcBase[i] = Mathf.Lerp(Rim(deg) * k, Rim(deg), w[i]);
+            }
+
+            // Dry valleys running down to the cliffs, notching the clifftop
+            var valleys = new List<(Vector2 dir, float reach, float depth, float width)>();
+            int seaCols = 0; foreach (bool s in colSea) if (s) seaCols++;
+            for (int v = 0, tries = 0; v < seaCols / 22 && tries < 40; tries++)
             {
-                if (!seaEdges[e]) continue;
-                float ang = (60f * e + 30f) * Mathf.Deg2Rad;
-                var dir = new Vector3(Mathf.Sin(ang), 0f, Mathf.Cos(ang));
-                var along = Vector3.Cross(Vector3.up, dir);
-                for (int i = rng.Next(2, 5); i > 0; i--)
-                    AddRock(b, rng, dir * a * Range(rng, 1.02f, 1.1f) + along * Range(rng, -0.4f, 0.4f) * size + Vector3.up * seaY,
-                            size * Range(rng, 0.02f, 0.045f), ChalkWhite * 0.95f);
+                int i = rng.Next(N);
+                if (!colSea[i] || w[i] > 0.05f) continue;
+                valleys.Add((Dir(i * step), rc[i], Range(rng, 0.3f, 0.42f), Range(rng, 0.08f, 0.12f) * size));
+                v++;
+            }
+
+            float Valley(Vector2 p)
+            {
+                float v = 1f;
+                foreach (var (d, reach, depth, width) in valleys)
+                {
+                    float along = Vector2.Dot(p, d);
+                    if (along <= 0f) continue;
+                    float perp = Mathf.Abs(p.x * d.y - p.y * d.x) / width;
+                    v *= 1f - depth * Mathf.Exp(-perp * perp) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.5f, 1f, along / reach));
+                }
+                return v;
+            }
+            float Roll(Vector2 p) => 0.88f + 0.16f * Mathf.PerlinNoise(seed + p.x / size * 2.4f, seed + p.y / size * 2.4f);
+            // lip: how far the ground rounds off over the cliff edge. Where the downs die away they
+            // sink just under the ground, so they meet it along a smooth line, not the grid's steps.
+            float Top(Vector2 p, float lip)
+            {
+                float g = ground(p), s = Seaward(p);
+                return (1f - s) * (g - 0.006f * size) + s * Mathf.Max(g, H * Roll(p) * Valley(p) - lip);
+            }
+
+            var ring  = new Vector3[radii.Length][];
+            var ringH = new float[radii.Length][];
+            for (int j = 0; j < radii.Length; j++)
+            {
+                int n = counts[j];
+                ring[j] = new Vector3[n]; ringH[j] = new float[n];
+                for (int k = 0; k < n; k++)
+                {
+                    int i = k * (N / n);
+                    var p = Dir(i * step) * radii[j] * (j == last ? rc[i] : rcBase[i]);
+                    float lip = bSea[i] ? (1f - w[i]) * (j == last ? 0.014f : j == last - 1 ? 0.004f : 0f) * size : 0f;
+                    float y = Top(p, lip);
+                    ring[j][k] = new Vector3(p.x, y, p.y);
+                    ringH[j][k] = y - ground(p);
+                }
+            }
+
+            // the downland top (where it stands above the tile's own ground)
+            void TopTri(int ja, int ka, int jb, int kb, int jc, int kc)
+            {
+                float under = -0.001f * size; // (wholly under the ground)
+                if (ringH[ja][ka] < under && ringH[jb][kb] < under && ringH[jc][kc] < under) return;
+                Vector3 p0 = ring[ja][ka], p1 = ring[jb][kb], p2 = ring[jc][kc];
+                var m = (p0 + p1 + p2) / 3f;
+                float dry = Mathf.PerlinNoise(seed * 1.3f + m.x / size * 5f, seed * 0.4f + m.z / size * 5f);
+                b.AddTri(p0, p1, p2, Shade(rng, Color.Lerp(grass, grassDry, Mathf.Clamp01(dry * 1.4f - 0.55f)), 0.015f), m - Vector3.up * size);
+            }
+            for (int j = 0; j < last; j++)
+            {
+                int n0 = counts[j], n1 = counts[j + 1], ratio = n1 / n0, half = ratio / 2;
+                if (n0 == 1) { for (int q = 0; q < n1; q++) TopTri(0, 0, 1, q, 1, (q + 1) % n1); continue; }
+                for (int k = 0; k < n0; k++)
+                {
+                    // each segment of the inner ring fans out to the `ratio` segments outside it
+                    int kn = (k + 1) % n0, o = k * ratio;
+                    if (ratio == 1 && k % 2 == 1) // (quads split alternately, so slopes don't come out sawtoothed)
+                    {
+                        TopTri(j, k, j + 1, o, j + 1, (o + 1) % n1);
+                        TopTri(j, k, j + 1, (o + 1) % n1, j, kn);
+                        continue;
+                    }
+                    for (int q = 0; q < half; q++) TopTri(j, k, j + 1, o + q, j + 1, o + q + 1);
+                    TopTri(j, k, j + 1, (o + half) % n1, j, kn);
+                    for (int q = half; q < ratio; q++) TopTri(j, kn, j + 1, o + q, j + 1, (o + q + 1) % n1);
+                }
+            }
+
+            // The chalk faces: each column from the clifftop down through the grass draped over the lip,
+            // two thin flint bands (level, as the beds lie) and a short apron of fallen chalk at the foot
+            float refFoot = 0f; int footCount = 0;
+            for (int i = 0; i < N; i++) if (bSea[i] && w[i] < 0.5f) { refFoot += ground(Dir(i * step) * rc[i]); footCount++; }
+            refFoot = footCount > 0 ? refFoot / footCount : 0f;
+            float[] outset = { 0f, 0.001f, 0.002f, 0.002f, 0.003f, 0.003f, 0.004f, 0.028f };
+            Vector3[] Levels(int i)
+            {
+                float deg = i * step;
+                var d = Dir(deg);
+                float rim = Rim(deg), top = ring[last][i].y;
+                float foot = ground(d * Mathf.Min(rc[i] + 0.028f * size, rim)) - 0.01f * size;
+                float h = Mathf.Max(0f, top - foot);
+                float wob = (Mathf.PerlinNoise(seed * 0.7f + deg / 360f * 8f, 3.3f) - 0.5f) * 0.012f * size;
+                var y = new float[8];
+                // the grass's lip: a thin crisp edge, here and there hanging down in a tongue
+                float drapeDepth = Mathf.Max(0.003f, 0.032f * (Mathf.PerlinNoise(seed * 2.1f + deg / 360f * 16f, 1.7f) * 1.8f - 0.75f)) * size;
+                y[0] = top; y[1] = top - Mathf.Min(drapeDepth * (1f - w[i]) + 0.001f * size, 0.3f * h);
+                y[2] = refFoot + 0.6f * H + wob; y[3] = y[2] - 0.0045f * size;
+                y[4] = refFoot + 0.34f * H + wob; y[5] = y[4] - 0.0045f * size;
+                y[6] = foot + 0.12f * h; y[7] = foot;
+                for (int k = 2; k <= 5; k++) y[k] = Mathf.Max(Mathf.Min(y[k], y[k - 1]), y[6]);
+                y[6] = Mathf.Min(y[6], y[5]);
+                var v = new Vector3[8];
+                for (int k = 0; k < 8; k++)
+                {
+                    var q = d * Mathf.Min(rc[i] + outset[k] * size, rim);
+                    v[k] = new Vector3(q.x, y[k], q.y);
+                }
+                return v;
+            }
+            var levels = new Vector3[N][];
+            for (int i = 0; i < N; i++) if (bSea[i]) levels[i] = Levels(i);
+            for (int c = 0; c < N; c++)
+            {
+                if (!colSea[c]) continue;
+                int i0 = c, i1 = (c + 1) % N;
+                Vector3[] l0 = levels[i0], l1 = levels[i1];
+                var mid = Dir((c + 0.5f) * step) * (0.5f * (rc[i0] + rc[i1]) - 0.2f * size);
+                var inside = new Vector3(mid.x, 0.5f * (l0[0].y + l0[7].y), mid.y);
+                float tone = Range(rng, 0.96f, 1.03f);
+                for (int k = 0; k < 7; k++)
+                {
+                    if (l0[k].y - l0[k + 1].y < 1e-4f && l1[k].y - l1[k + 1].y < 1e-4f) continue;
+                    Color col = k switch
+                    {
+                        0 => Shade(rng, drape, 0.05f),
+                        2 or 4 => rng.NextDouble() < 0.25 ? chalk * tone * 0.97f : Shade(rng, flint, 0.08f), // nodules in broken lines
+                        6 => Shade(rng, talus, 0.03f),
+                        _ => Shade(rng, chalk * tone, 0.02f),
+                    };
+                    b.AddQuad(l0[k], l1[k], l1[k + 1], l0[k + 1], col, inside);
+                }
+            }
+
+            // Shingle at the foot, then the milky shallows out to the tile's edge
+            Vector3 Shore(int i, float r)
+            {
+                var q = Dir(i * step) * Mathf.Min(r, Rim(i * step));
+                return new Vector3(q.x, Mathf.Max(ground(q), seaY) + 0.002f * size, q.y);
+            }
+            for (int c = 0; c < N; c++)
+            {
+                if (!colSea[c]) continue;
+                int i0 = c, i1 = (c + 1) % N;
+                float[] at = { 0.026f * size, 0.065f * size, 99f };
+                for (int s = 0; s < 2; s++)
+                {
+                    Vector3 a0 = Shore(i0, rc[i0] + at[s]), a1 = Shore(i1, rc[i1] + at[s]);
+                    Vector3 c0 = Shore(i0, rc[i0] + at[s + 1]), c1 = Shore(i1, rc[i1] + at[s + 1]);
+                    if ((c0 - a0).sqrMagnitude < 1e-8f && (c1 - a1).sqrMagnitude < 1e-8f) continue;
+                    var m = (a0 + a1 + c0 + c1) / 4f;
+                    b.AddQuad(a0, a1, c1, c0, Shade(rng, s == 0 ? shingle : shallows, 0.04f), m - Vector3.up * size);
+                }
+                // fallen chalk blocks on the shingle and in the shallows
+                float rim = Rim((c + 0.5f) * step), r0 = 0.5f * (rc[i0] + rc[i1]);
+                if (w[i0] < 0.3f && rng.NextDouble() < 0.14)
+                {
+                    float rad = size * Range(rng, 0.014f, 0.028f);
+                    float r = Mathf.Min(r0 + Range(rng, 0.035f, 0.08f) * size, rim - rad * 1.2f);
+                    var q = Dir((c + Range(rng, 0.2f, 0.8f)) * step) * r;
+                    if (r > r0 + rad * 0.5f)
+                        AddRock(b, rng, new Vector3(q.x, Mathf.Max(ground(q), seaY), q.y), rad, chalk * 0.95f);
+                }
             }
             return b.ToMesh("WhiteCliffs");
         }

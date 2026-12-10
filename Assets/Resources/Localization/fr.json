@@ -37115,6 +37115,14 @@
   {
    "k": "Hydrothermal field",
    "v": "Champ hydrothermal"
+  },
+  {
+   "k": "{0} found",
+   "v": "{0} trouvés"
+  },
+  {
+   "k": "{0} entries",
+   "v": "{0} entrées"
   }
  ]
 }

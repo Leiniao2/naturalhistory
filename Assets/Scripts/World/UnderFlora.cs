@@ -43,13 +43,13 @@ namespace NaturalHistory.World
                 // ---- Water plants and algae ----
                 case "Fan":          AddFans(b, rng, root, s * 1.4f, c); break;
                 case "Bubble":       AddBubbles(b, rng, root, s, c); break;
-                case "SeaLettuce":   AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(6, 10), s * 1.6f, s * Range(rng, 0.4f, 1.0f), s * 0.3f, s * 0.9f, Shade(rng, c)); break;
-                case "Feather":      AddFeathers(b, rng, root, s * 2f, c); break;
-                case "Grape":        AddGrapes(b, rng, root, s * 1.6f, c); break;
-                case "Tuft":         AddTufts(b, rng, root, s * 1.8f, c); break;
+                case "SeaLettuce":   AddSeaSheets(b, rng, root, s * 1.4f, c, plant.id); break; // UnderFloraForms.cs
+                case "Feather":      AddFeathers(b, rng, root, s * 2f, c, plant.group == "Flowering plant"); break;
+                case "Grape":        AddGrapes(b, rng, root, s * 1.6f, c, plant.id); break;
+                case "Tuft":         AddWeedTuft(b, rng, root, s * 1.8f, c, plant.id); break;
                 case "Ribbon":       AddRibbons(b, rng, root, size * 0.2f * m, c); break;
                 case "Whorl":        AddWhorls(b, rng, root, s * 2.6f, c); break;
-                case "Rosette":      AddFrondRosette(b, rng, root + Vector3.up * 0.003f, rng.Next(7, 11), s * 2.2f, s * 2.4f, s * 0.6f, s * 0.45f, Shade(rng, c)); break;
+                case "Rosette":      AddWaterRosette(b, rng, root, s, c, plant.id); break;
                 case "Lotus":        AddLotus(b, rng, root, s * 3f, c); break;
                 case "Cushion":      for (int i = rng.Next(4, 8); i > 0; i--) AddBlob(b, rng, root + Jitter(rng, s), s * Range(rng, 0.35f, 0.6f), 0.55f, 0, Shade(rng, c)); break;
                 case "Mat":          AddMats(b, rng, root, s * 2f, c); break;
@@ -296,37 +296,24 @@ namespace NaturalHistory.World
 
         // ---- Water plants ----
 
-        // A thin sheet seen from both sides (fan blades, lily pads)
-        static void AddSheet(Builder b, Vector3 a, Vector3 b1, Vector3 c1, Color color)
-        {
-            var n = Vector3.Cross(b1 - a, c1 - a).normalized * 0.001f;
-            var mid = (a + b1 + c1) / 3f;
-            b.AddTri(a, b1, c1, color, mid - n);
-            b.AddTri(a, b1, c1, color * 0.85f, mid + n);
-        }
-
-        // Padina and phylloid algae: rounded fans on short stalks
+        // Padina, Udotea and the phylloid fans: rounded, gently cupped fans on short stalks, wavy at
+        // the edge and faintly banded in rings (AddBlade, UnderFloraForms.cs)
         static void AddFans(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
-                var foot = root + Jitter(rng, s * 0.6f);
+                var foot = root + Jitter(rng, s * 0.5f);
                 float face = Range(rng, 0f, 6.3f);
                 var fwd = new Vector3(Mathf.Cos(face), 0f, Mathf.Sin(face));
-                var side = Vector3.Cross(Vector3.up, fwd);
-                var hub = foot + Vector3.up * s * 0.15f;
-                AddLimb(b, foot, hub, s * 0.03f, s * 0.025f, c * 0.8f);
-                int n = fineDetail ? 14 : 7;
-                var prev = Vector3.zero;
-                float r = s * Range(rng, 0.45f, 0.7f);
+                var hub = foot + (Vector3.up + fwd * Range(rng, -0.3f, 0.3f)) * s * Range(rng, 0.08f, 0.15f);
+                AddLimb(b, foot, hub, s * 0.025f, s * 0.02f, c * 0.75f);
+                float r = s * Range(rng, 0.4f, 0.65f), spread = Mathf.Tan(Range(rng, 0.8f, 1.2f)), ph = Range(rng, 0f, 6.3f);
+                var dir = (Vector3.up + fwd * Range(rng, -0.35f, 0.35f) + Random3(rng) * 0.12f).normalized;
+                var spine = Spine(rng, hub, dir, r, 7, fwd * Range(rng, -0.5f, 0.5f), 0.1f);
+                var half = Halves(spine, Vector3.Cross(Vector3.up, fwd), Range(rng, -0.3f, 0.3f), t =>
+                    r * Mathf.Max(0.03f, Mathf.Min(t * spread, Mathf.Sqrt(Mathf.Max(0f, 1f - t * t)))) * (1f + 0.08f * Mathf.Sin(ph + t * 9f)));
                 var col = Shade(rng, c, 0.08f);
-                for (int k = 0; k <= n; k++)
-                {
-                    float a = Mathf.Lerp(-1.2f, 1.2f, k / (float)n);
-                    var p = hub + (Vector3.up * Mathf.Cos(a) + side * Mathf.Sin(a)) * r + fwd * Mathf.Sin(k * 1.7f) * r * 0.08f;
-                    if (k > 0) AddSheet(b, hub, prev, p, Mathf.CeilToInt(k * 7f / n) % 2 == 0 ? col : col * 0.92f); // the 7 bands of a Padina fan
-                    prev = p;
-                }
+                AddBlade(b, spine, half, col * 0.8f, col * 1.08f, BladeUnder, 7, 0.18f, 2.5f, -0.45f, ph, bands: true);
             }
         }
 
@@ -342,90 +329,186 @@ namespace NaturalHistory.World
             }
         }
 
-        // Feather algae and bladderworts: plumes of fine side branchlets along a stem
-        static void AddFeathers(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        // Feather algae (Caulerpa, Bryopsis) and the feathery water plants. The algae: soft, curving
+        // plumes rising from a creeping runner, each a midrib set with two rows of fine, flat pinnules,
+        // longest low down and shortest at the tip. The flowering ones (Cabomba, bladderwort, water
+        // crowfoot): sinuous stems with pairs of finely divided, fan-like leaves at each node.
+        static void AddFeathers(Builder b, System.Random rng, Vector3 root, float s, Color c, bool flowering)
         {
-            for (int i = rng.Next(3, 6); i > 0; i--)
+            if (flowering) { AddFeatheryStems(b, rng, root, s, c); return; }
+            float a = Range(rng, 0f, Mathf.PI * 2f);
+            var run = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+            var runner = Spine(rng, root - run * s * 0.35f, run, s * 0.75f, 6, Vector3.Cross(Vector3.up, run) * Range(rng, -0.8f, 0.8f), 0.2f);
+            for (int k = 0; k < runner.Length; k++) runner[k].y = root.y + 0.008f * s; // creeping along the bed
+            AddBlade(b, runner, Halves(runner, Vector3.Cross(Vector3.up, run), 0f, t => 0.012f * s), c * 0.7f, c * 0.8f, BladeUnder, 2);
+            for (int i = 0, n = rng.Next(4, 7); i < n; i++)
             {
-                var foot = root + Jitter(rng, s * 0.3f);
-                var tip  = foot + new Vector3(Range(rng, -0.25f, 0.25f), Range(rng, 0.7f, 1f), Range(rng, -0.25f, 0.25f)) * s;
+                var foot = runner[Mathf.Clamp(Mathf.RoundToInt((i + Range(rng, 0.2f, 0.8f)) / n * (runner.Length - 1)), 0, runner.Length - 1)];
+                var dir = (Vector3.up + Random3(rng) * 0.35f).normalized;
+                float len = s * Range(rng, 0.5f, 0.85f);
+                var spine = Spine(rng, foot, dir, len, 6, new Vector3(Range(rng, -0.6f, 0.6f), 0f, Range(rng, -0.6f, 0.6f)), 0.3f);
+                var face = Quaternion.AngleAxis(Range(rng, 0f, 360f), Vector3.up) * Vector3.right;
+                var half = Halves(spine, face, Range(rng, -0.6f, 0.6f), t => 0.012f * s * (1f - 0.5f * t));
                 var col = Shade(rng, c, 0.06f);
-                AddLimb(b, foot, tip, s * 0.02f, s * 0.01f, col);
-                var axis = (tip - foot).normalized;
-                var side = Vector3.Cross(axis, Vector3.forward).normalized;
-                for (int k = 1; k < 8; k++)
+                AddBlade(b, spine, half, col * 0.75f, col, BladeUnder, 3);
+                const int m = 12; // pinnules a side
+                for (int k = 1; k <= m; k++)
                 {
-                    var at = Vector3.Lerp(foot, tip, k / 8f);
-                    float len = s * 0.2f * (1f - k / 9f);
-                    AddLimb(b, at, at + (side + axis * 0.5f).normalized * len, s * 0.008f, s * 0.003f, col * 1.05f);
-                    AddLimb(b, at, at + (-side + axis * 0.5f).normalized * len, s * 0.008f, s * 0.003f, col * 1.05f);
+                    float t = k / (m + 1f), fk = t * (spine.Length - 1);
+                    int k0 = Mathf.Min((int)fk, spine.Length - 2);
+                    var at  = Vector3.Lerp(spine[k0], spine[k0 + 1], fk - k0);
+                    var tan = (spine[k0 + 1] - spine[k0]).normalized;
+                    var ac  = half[k0].normalized;
+                    var nrm = Vector3.Cross(tan, ac);
+                    float plen = len * 0.28f * (1f - 0.7f * t) * Range(rng, 0.85f, 1.1f), w = 0.018f * s * (1f - 0.4f * t);
+                    for (int sgn = -1; sgn <= 1; sgn += 2)
+                    {
+                        var d = (ac * sgn + tan * 0.7f).normalized;
+                        var ps = Spine(rng, at, d, plen, 2, tan * 0.6f, 0.2f);
+                        AddBlade(b, ps, Halves(ps, Vector3.Cross(nrm, d), 0f, u => w * (1f - 0.85f * u)), col * Mathf.Lerp(0.85f, 1.05f, t), col * 1.12f, BladeUnder, 2);
+                    }
                 }
             }
         }
 
-        // Sea grapes and Neptune's necklace: stalks hung with round beads
-        static void AddGrapes(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        static void AddFeatheryStems(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
-            for (int i = rng.Next(3, 6); i > 0; i--)
-            {
-                var foot = root + Jitter(rng, s * 0.4f);
-                var tip  = foot + new Vector3(Range(rng, -0.3f, 0.3f), Range(rng, 0.5f, 0.9f), Range(rng, -0.3f, 0.3f)) * s;
-                AddLimb(b, foot, tip, s * 0.015f, s * 0.01f, c * 0.8f);
-                for (int k = 2; k < 9; k++)
-                    AddBlob(b, rng, Vector3.Lerp(foot, tip, k / 9f) + Jitter(rng, s * 0.03f), s * 0.055f, 1f, 0, Shade(rng, c, 0.06f));
-            }
-        }
-
-        // Finely branched red and brown seaweeds
-        static void AddTufts(Builder b, System.Random rng, Vector3 root, float s, Color c)
-        {
-            for (int i = rng.Next(5, 9); i > 0; i--)
+            for (int i = rng.Next(2, 5); i > 0; i--)
             {
                 var foot = root + Jitter(rng, s * 0.25f);
-                var mid  = foot + new Vector3(Range(rng, -0.25f, 0.25f), Range(rng, 0.35f, 0.5f), Range(rng, -0.25f, 0.25f)) * s;
-                var col  = Shade(rng, c, 0.08f);
-                AddLimb(b, foot, mid, s * 0.02f, s * 0.014f, col);
-                for (int k = rng.Next(2, 4); k > 0; k--)
-                    AddLimb(b, mid, mid + new Vector3(Range(rng, -0.25f, 0.25f), Range(rng, 0.25f, 0.45f), Range(rng, -0.25f, 0.25f)) * s, s * 0.012f, s * 0.004f, col * 1.08f);
+                var spine = Spine(rng, foot, Vector3.up + Random3(rng) * 0.25f, s * Range(rng, 0.7f, 1f), 7, Random3(rng) * 0.8f, 0.4f);
+                var pts = new List<Vector3>(spine);
+                var radii = new List<float>();
+                foreach (var _ in spine) radii.Add(0.008f * s);
+                var col = Shade(rng, c, 0.06f);
+                SmoothTube(b, pts, radii, Gradient(col * 0.7f, col * 0.9f, pts.Count), false, 5);
+                for (int k = 1; k < spine.Length; k++) // a pair of leaves at each node, each pair turned a quarter from the last
+                {
+                    var tan = (spine[k] - spine[k - 1]).normalized;
+                    var u = Vector3.Cross(tan, Vector3.right).normalized;
+                    u = Quaternion.AngleAxis(k * 90f + Range(rng, -15f, 15f), tan) * u;
+                    float size = s * Range(rng, 0.13f, 0.17f) * (1f - 0.4f * k / spine.Length);
+                    for (int sgn = -1; sgn <= 1; sgn += 2)
+                    {
+                        var d = (u * sgn + tan * 0.35f).normalized;
+                        var nrm = Vector3.Cross(d, Vector3.Cross(tan, d)).normalized;
+                        for (int f = 0; f < 4; f++) // the leaf's fine divisions, fanning out
+                        {
+                            var fd = Quaternion.AngleAxis(Mathf.Lerp(-45f, 45f, f / 3f) + Range(rng, -8f, 8f), nrm) * d;
+                            var ps = Spine(rng, spine[k], fd, size * Range(rng, 0.8f, 1.1f), 2, tan * 0.8f, 0.4f);
+                            AddBlade(b, ps, Halves(ps, Vector3.Cross(nrm, fd), 0f, t => 0.011f * s * (1f - 0.7f * t)), col * 0.95f, col * 1.12f, BladeUnder, 2);
+                        }
+                    }
+                }
             }
         }
 
-        // Strap kelps and wakame: long wavy blades rising from a holdfast
+        // Sea grapes, Neptune's necklace and the bead-chain dasyclads. Sea grapes: curving upright
+        // branches from a creeping runner, hung all round with glossy beads on tiny stalks, crowded at
+        // the top. Neptune's necklace: drooping, forking chains of swollen, olive beads pinched at the
+        // joints. The rest (Mizzia, Cymopolia...): forking chains of limy beads, rising.
+        static void AddGrapes(Builder b, System.Random rng, Vector3 root, float s, Color c, string id)
+        {
+            if (id == "caulerpa_racemosa")
+            {
+                float a = Range(rng, 0f, Mathf.PI * 2f);
+                var run = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                var runner = Spine(rng, root - run * s * 0.35f, run, s * 0.7f, 5, Vector3.Cross(Vector3.up, run) * Range(rng, -0.8f, 0.8f), 0.2f);
+                for (int k = 0; k < runner.Length; k++) runner[k].y = root.y + 0.01f * s;
+                AddStem(b, runner, 0.012f * s, 0.012f * s, c * 0.7f, c * 0.75f);
+                for (int i = 1; i < runner.Length; i++)
+                {
+                    var stem = Spine(rng, runner[i], Vector3.up + Random3(rng) * 0.3f, s * Range(rng, 0.35f, 0.6f), 4, Random3(rng) * 0.5f, 0.3f);
+                    AddStem(b, stem, 0.01f * s, 0.008f * s, c * 0.75f, c * 0.85f);
+                    for (int k = 0, n = rng.Next(8, 12); k < n; k++) // the grapes, spiralling up the branch
+                    {
+                        float t = Mathf.Lerp(0.25f, 1f, k / (n - 1f)), fk = t * (stem.Length - 1);
+                        int k0 = Mathf.Min((int)fk, stem.Length - 2);
+                        var at = Vector3.Lerp(stem[k0], stem[k0 + 1], fk - k0);
+                        var tan = (stem[k0 + 1] - stem[k0]).normalized;
+                        var d = Quaternion.AngleAxis(k * 137.5f, tan) * Vector3.Cross(tan, Vector3.right).normalized;
+                        float r = s * Range(rng, 0.035f, 0.05f);
+                        Bead(b, at + (d * 1.4f + tan * 0.5f).normalized * r * 1.5f, Vector3.one * r, Shade(rng, c * 1.1f, 0.06f), d, 1);
+                    }
+                }
+                return;
+            }
+            bool necklace = id == "hormosira";
+            for (int i = rng.Next(3, 6); i > 0; i--)
+            {
+                var dir = (Vector3.up + Random3(rng) * (necklace ? 0.6f : 0.4f)).normalized;
+                int budget = rng.Next(9, 14);
+                AddBeadChain(b, rng, root + Jitter(rng, s * 0.2f), dir, s * Range(rng, 0.04f, 0.055f), 0, ref budget, necklace, c);
+            }
+        }
+
+        static void AddBeadChain(Builder b, System.Random rng, Vector3 at, Vector3 dir, float r, int k, ref int budget, bool necklace, Color c)
+        {
+            for (; budget > 0 && k < 10; k++)
+            {
+                budget--;
+                float len = r * (necklace ? 1.5f : 1.15f);
+                var col = necklace ? Shade(rng, c, 0.06f) : Color.Lerp(Color.Lerp(c, Lime, 0.4f), c * 1.05f, Mathf.Clamp01(k / 3f)) * Range(rng, 0.94f, 1.06f);
+                Bead(b, at + dir * len, new Vector3(r, len, r), col, dir, 1);
+                at += dir * len * 1.9f;
+                if (k > 0 && rng.NextDouble() < 0.3) // forks
+                {
+                    var axis = Vector3.Cross(dir, Random3(rng)).normalized;
+                    float sp = Range(rng, 20f, 35f);
+                    AddBeadChain(b, rng, at, Quaternion.AngleAxis(sp, axis) * dir, r * 0.95f, k + 1, ref budget, necklace, c);
+                    dir = Quaternion.AngleAxis(-sp, axis) * dir;
+                }
+                // stiff enough to stand (Neptune's necklace droops by its pose, PlantLooks.cs)
+                dir = (dir + Random3(rng) * 0.2f + (necklace ? Vector3.up * 0.1f : Vector3.up * 0.08f)).normalized;
+                r *= Range(rng, 0.92f, 1.02f);
+            }
+        }
+
+        // Strap kelps, wakame and the ribbon-like fossils: long blades from a holdfast, each a short
+        // stipe widening into a strap with a midrib and frilly, wavy margins, twisting as it rises and
+        // tapering to a ragged tip (AddBlade, UnderFloraForms.cs)
         static void AddRibbons(Builder b, System.Random rng, Vector3 root, float h, Color c)
         {
-            AddBlob(b, rng, root, h * 0.06f, 0.5f, 0, c * 0.6f); // holdfast
+            Bead(b, root + Vector3.up * 0.01f * h, new Vector3(0.07f, 0.035f, 0.07f) * h, c * 0.55f, Vector3.up, 1); // holdfast
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
                 float a = Range(rng, 0f, 6.3f);
-                var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                var outward = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                var dir = (Vector3.up + outward * Range(rng, 0.1f, 0.45f)).normalized;
+                float len = h * Range(rng, 0.75f, 1.1f), wid = h * Range(rng, 0.045f, 0.07f), ph = Range(rng, 0f, 6.3f);
+                var spine = Spine(rng, root, dir, len, 12, outward * Range(rng, 0.3f, 0.9f) + Random3(rng) * 0.4f, 0.6f);
+                var half = Halves(spine, Vector3.Cross(Vector3.up, outward), Range(rng, -2.5f, 2.5f), t =>
+                    wid * Mathf.Lerp(0.2f, 1f, Mathf.SmoothStep(0f, 1f, (t - 0.06f) / 0.16f))
+                        * Mathf.Pow(Mathf.Min(1f, (1f - t) / 0.35f), 0.7f) * (1f + 0.12f * Mathf.Sin(ph + t * 13f)));
                 var col = Shade(rng, c, 0.08f);
-                var prev = root;
-                for (int k = 1; k <= 4; k++)
-                {
-                    float t = k / 4f;
-                    var p = root + Vector3.up * h * t * Range(rng, 0.85f, 1f) + dir * (t * 0.25f + Mathf.Sin(t * 5f + a) * 0.06f) * h;
-                    AddFrond(b, prev, (p - prev).normalized, (p - prev).magnitude * 1.05f, 0f, 0f, h * 0.07f, col * (0.9f + 0.1f * t));
-                    prev = p;
-                }
+                AddBlade(b, spine, half, col * 0.7f, col * 1.05f, BladeUnder, 5, 0.5f, 6f, 0.3f, ph);
             }
         }
 
-        // Hornwort, milfoil and dasyclads: upright stems ringed with whorls of needles
+        // Hornwort, milfoil, waterweed and dasyclads: gently curving upright stems ringed with whorls of
+        // narrow leaves angled upward, the whorls shorter and crowded toward the tip
         static void AddWhorls(Builder b, System.Random rng, Vector3 root, float h, Color c)
         {
             for (int i = rng.Next(3, 6); i > 0; i--)
             {
                 var foot = root + Jitter(rng, h * 0.25f);
-                var tip  = foot + new Vector3(Range(rng, -0.1f, 0.1f), Range(rng, 0.8f, 1f), Range(rng, -0.1f, 0.1f)) * h;
-                var col  = Shade(rng, c, 0.06f);
-                AddLimb(b, foot, tip, h * 0.012f, h * 0.008f, col * 0.85f);
-                for (int k = 1; k <= 6; k++)
+                var spine = Spine(rng, foot, Vector3.up + Random3(rng) * 0.15f, h * Range(rng, 0.8f, 1.05f), 8, Random3(rng) * 0.5f, 0.3f);
+                var col = Shade(rng, c, 0.06f);
+                var radii = new List<float>();
+                foreach (var _ in spine) radii.Add(h * 0.009f);
+                SmoothTube(b, new List<Vector3>(spine), radii, Gradient(col * 0.75f, col * 0.9f, spine.Length), false, 5);
+                for (int k = 1; k < spine.Length; k++)
                 {
-                    var at = Vector3.Lerp(foot, tip, k / 6.5f);
-                    for (int w = 0; w < 6; w++)
+                    var tan = (spine[k] - spine[k - 1]).normalized;
+                    var u = Vector3.Cross(tan, Vector3.right).normalized;
+                    float t = k / (spine.Length - 1f), len = h * Range(rng, 0.13f, 0.17f) * (1f - 0.5f * t);
+                    for (int w = 0; w < 5; w++)
                     {
-                        float a = w * Mathf.PI / 3f + k * 0.5f;
-                        AddLimb(b, at, at + new Vector3(Mathf.Cos(a) * 0.12f, 0.05f, Mathf.Sin(a) * 0.12f) * h, h * 0.006f, h * 0.002f, col);
+                        var radial = Quaternion.AngleAxis(w * 72f + k * 36f + Range(rng, -12f, 12f), tan) * u;
+                        var d = (radial + tan * Range(rng, 0.35f, 0.7f)).normalized;
+                        var ps = Spine(rng, spine[k], d, len, 2, tan * 0.9f, 0.3f);
+                        AddBlade(b, ps, Halves(ps, Vector3.Cross(tan, radial), 0f, x => h * 0.02f * Mathf.Sin(Mathf.PI * (0.2f + 0.8f * x))),
+                                 col * 0.9f, col * 1.12f, BladeUnder, 3);
                     }
                 }
             }
@@ -464,19 +547,21 @@ namespace NaturalHistory.World
                 AddGem(b, root + Jitter(rng, s) + Vector3.up * s * 0.06f, Vector3.one * s * 0.03f, Color.Lerp(c, Color.white, 0.6f), Vector3.up);
         }
 
-        // Halimeda and calcified red algae: branching chains of stony discs
+        // The calcified, jointed algae (Corallina, Amphiroa, Gymnocodium...): from one holdfast, many
+        // branching chains of small stony segments, chalky white low down (AddCoinChain, UnderFloraForms.cs)
         static void AddCoinChains(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
-            for (int i = rng.Next(3, 6); i > 0; i--)
+            Bead(b, root + Vector3.up * 0.008f * s, new Vector3(0.05f, 0.025f, 0.05f) * s, Color.Lerp(c, Lime, 0.5f) * 0.65f, Vector3.up, 1); // holdfast
+            int chains = rng.Next(5, 8);
+            float spin = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0; i < chains; i++)
             {
-                var at  = root + Jitter(rng, s * 0.3f);
-                var dir = new Vector3(Range(rng, -0.4f, 0.4f), 1f, Range(rng, -0.4f, 0.4f)).normalized;
-                for (int k = 0; k < 6; k++)
-                {
-                    at += dir * s * 0.13f;
-                    AddBlob(b, rng, at, s * 0.08f, 0.35f, 0, Shade(rng, c, 0.06f) * (1f + 0.03f * k));
-                    dir = (dir + new Vector3(Range(rng, -0.4f, 0.4f), 0.1f, Range(rng, -0.4f, 0.4f))).normalized;
-                }
+                float a = spin + (i + Range(rng, -0.3f, 0.3f)) * Mathf.PI * 2f / chains;
+                var outward = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                var dir = (Vector3.up + outward * Range(rng, 0.2f, 1f)).normalized;
+                var across = Quaternion.AngleAxis(Range(rng, -60f, 60f), dir) * Vector3.Cross(Vector3.up, outward);
+                int budget = rng.Next(8, 13);
+                AddCoinChain(b, rng, root + Vector3.up * 0.01f * s, dir, across, s * Range(rng, 0.035f, 0.05f), 0, ref budget, c);
             }
         }
 
@@ -672,15 +757,30 @@ namespace NaturalHistory.World
             for (int f = 0; f < faces.Length; f += 3) b.AddSharedTri(idx[faces[f]], idx[faces[f + 1]], idx[faces[f + 2]], center);
         }
 
-        // Mermaid's wineglass: slender stalks topped with little ribbed umbrellas
+        // Mermaid's wineglass: slender, gently curving stalks, each topped with a ribbed umbrella of
+        // radiating rays joined side by side, cupped a little, paler at the rim
         static void AddWineglasses(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
             for (int i = rng.Next(5, 9); i > 0; i--)
             {
                 var foot = root + Jitter(rng, s * 0.5f);
-                var top  = foot + new Vector3(Range(rng, -0.1f, 0.1f), Range(rng, 0.5f, 0.8f), Range(rng, -0.1f, 0.1f)) * s;
-                AddLimb(b, foot, top, s * 0.012f, s * 0.01f, c * 0.85f);
-                AddCap(b, rng, top, s * Range(rng, 0.1f, 0.15f), s * 0.03f, Shade(rng, c, 0.05f), c * 0.8f, droop: -0.6f);
+                var stalk = Spine(rng, foot, Vector3.up + Random3(rng) * 0.15f, s * Range(rng, 0.5f, 0.8f), 4, Random3(rng) * 0.4f, 0.2f);
+                AddStem(b, stalk, s * 0.011f, s * 0.009f, c * 0.75f, c * 0.9f);
+                var top = stalk[stalk.Length - 1];
+                var up = (top - stalk[stalk.Length - 2]).normalized;
+                var u = Vector3.Cross(up, Vector3.right).normalized;
+                float R = s * Range(rng, 0.14f, 0.2f), cup = Range(rng, 0.2f, 0.45f);
+                var col = Shade(rng, c, 0.05f);
+                const int rays = 14;
+                for (int k = 0; k < rays; k++)
+                {
+                    var radial = Quaternion.AngleAxis(k * 360f / rays, up) * u;
+                    var d = (radial + up * cup).normalized;
+                    var ray = Spine(rng, top, d, R, 2, up * 0.3f, 0f);
+                    float w = R * Mathf.PI / rays;
+                    AddBlade(b, ray, Halves(ray, Vector3.Cross(up, radial), 0f, t => w * Mathf.Lerp(0.15f, 1.05f, t)), col * 0.85f, Color.Lerp(col, Color.white, 0.2f),
+                             BladeUnder, 3, 0f, 1f, 0.25f);
+                }
             }
         }
     }

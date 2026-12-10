@@ -109,7 +109,12 @@ namespace NaturalHistory.UI
                 var e = chosen.OfType<Entry>().FirstOrDefault();
                 if (e != null && e != current) Show(e);
             };
-            search.RegisterValueChangedCallback(_ => Filter());
+            search.RegisterValueChangedCallback(e => Searched(e.previousValue));
+            // Enter shows the first result (the modal panel already keeps the game's hotkeys off)
+            search.RegisterCallback<KeyDownEvent>(e =>
+            {
+                if (e.keyCode is KeyCode.Return or KeyCode.KeypadEnter && shown.Count > 0) Select(shown[0]);
+            }, TrickleDown.TrickleDown);
             foreach (var label in new[] { statsLabel, combatLabel, descriptionLabel })
                 label.RegisterCallback<UnityEngine.UIElements.Experimental.PointerUpLinkTagEvent>(ev => FollowLink(ev.linkID));
             overlay.schedule.Execute(EncyclopediaPictures.Pump).Every(1); // the rows' pictures, a few a frame
@@ -513,13 +518,30 @@ namespace NaturalHistory.UI
 
         // ---------- List ----------
 
-        private bool Matches(Entry e)
+        private string Query => search.value?.Trim() ?? "";
+
+        private static bool Has(string text, string q) => !string.IsNullOrEmpty(text) && text.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0;
+
+        // Its names (shown, untranslated) or the line under them have the search in them
+        private bool NameMatches(Entry e)
         {
-            var q = search.value?.Trim();
-            if (string.IsNullOrEmpty(q)) return true;
-            return e.name.IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0
-                || (e.english ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
-                || (e.sub ?? "").IndexOf(q, StringComparison.CurrentCultureIgnoreCase) >= 0;
+            var q = Query;
+            return q.Length == 0 || Has(e.name, q) || Has(e.english, q) || Has(e.sub, q);
+        }
+
+        // ...or its description does (listed after those whose names match)
+        private bool Matches(Entry e) => NameMatches(e) || Has(e.description, Query);
+
+        // Typing searches the whole tab: starting a search shows every period or category again
+        // (the column's counts then say where the matches are, and clicking one narrows them down).
+        // The entry on the right follows the first match once the one shown no longer matches.
+        private void Searched(string before)
+        {
+            if (string.IsNullOrWhiteSpace(before) && Query.Length > 0) { period = -1; category = null; }
+            Filter();
+            if (shown.Count == 0) return;
+            if (current == null || !shown.Contains(current)) Select(shown[0]);
+            else list.ScrollToItem(shown.IndexOf(current));
         }
 
         // In the period shown: it belongs to it (or has no period)
@@ -530,7 +552,9 @@ namespace NaturalHistory.UI
         private void Filter()
         {
             shown.Clear();
-            shown.AddRange(Of(tab).Where(e => InPeriod(e) && InCategory(e) && Matches(e)));
+            var found = Of(tab).Where(e => InPeriod(e) && InCategory(e) && Matches(e)).ToList();
+            shown.AddRange(found.Where(NameMatches));
+            if (Query.Length > 0) shown.AddRange(found.Where(e => !NameMatches(e)));
             count.text = Loc.F(tab == Tab.Animals ? "{0} species" : "{0} entries", shown.Count);
             BuildPeriods();
             list.RefreshItems();

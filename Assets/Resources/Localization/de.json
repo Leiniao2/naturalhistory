@@ -36331,6 +36331,14 @@
   {
    "k": "Hydrothermal field",
    "v": "Hydrothermalfeld"
+  },
+  {
+   "k": "{0} found",
+   "v": "{0} gefunden"
+  },
+  {
+   "k": "{0} entries",
+   "v": "{0} Einträge"
   }
  ]
 }

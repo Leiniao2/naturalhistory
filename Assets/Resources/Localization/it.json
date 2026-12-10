@@ -37231,6 +37231,14 @@
   {
    "k": "Hydrothermal field",
    "v": "Campo idrotermale"
+  },
+  {
+   "k": "{0} found",
+   "v": "{0} trovati"
+  },
+  {
+   "k": "{0} entries",
+   "v": "{0} voci"
   }
  ]
 }

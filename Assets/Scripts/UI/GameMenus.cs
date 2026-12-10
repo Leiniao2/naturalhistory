@@ -359,6 +359,10 @@ namespace NaturalHistory.UI
             agePanel.Open();
         }
 
+        // A text box (a search, a save name) has the keyboard
+        private bool Typing() =>
+            root.panel?.focusController?.focusedElement is VisualElement v && (v is TextField || v.GetFirstAncestorOfType<TextField>() != null);
+
         private void Update()
         {
             if (root == null) return;
@@ -368,7 +372,7 @@ namespace NaturalHistory.UI
             if (intro != null && intro.IsOpen) { intro.Update(); mainMenu.Update(); UpdateMapInput(); return; }
             if (loading.IsOpen) { loading.HandleKeys(); return; } // browsing species / Continue while it is up
             if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
-            if (Input.GetKeyDown(KeyCode.BackQuote)) adminPanel.Toggle();
+            if (Input.GetKeyDown(KeyCode.BackQuote) && !Typing()) adminPanel.Toggle();
             if (Input.GetKeyDown(KeyCode.U) && !AnyModalOpen()) UnderView.Toggle();    // the layer under sea level
             if (Input.GetKeyDown(KeyCode.K) && !AnyModalOpen()) UnderView.ToggleSky(); // the sky layer
             if (Input.GetKeyDown(KeyCode.Tab) && !AnyModalOpen()) SpeciesColonies.Instance?.CycleFocus(); // the selected tile's next animal
