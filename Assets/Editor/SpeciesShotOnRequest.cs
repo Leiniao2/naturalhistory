@@ -121,6 +121,8 @@ namespace NaturalHistory.EditorTools
             // (CreatePlantStand), climbers on a stand of broadleaf trees, the rest as ground cover (CreatePlantGround);
             // "plant <id> <seed> specimen" the encyclopedia's picture of one plant (CreateSpecimen)
             // "feature Karst <terrain> [seed] [form]" shoots a karst tile on a bare hex top (FeatureTile)
+            // "wildfire <u> [tiles] [seed] [forest|grass]" shoots a wildfire on the open scene's map (WildfireShot)
+            if (args[0] == "wildfire") { WildfireShot.Shoot(args); return; }
             bool volcano = args[0] == "volcano", plant = args[0] == "plant", feature = args[0] == "feature";
             var model = volcano ? null : Resources.Load<GameObject>(args[0]);
             var mesh = volcano

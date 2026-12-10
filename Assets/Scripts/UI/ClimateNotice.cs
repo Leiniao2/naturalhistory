@@ -80,6 +80,9 @@ namespace NaturalHistory.UI
             if (!string.IsNullOrEmpty(message)) show(message);
         }
 
+        // The picture of the last change described (Resources/UI/Changes/<name>), null if none stood out
+        public string Picture { get; private set; }
+
         private string Describe()
         {
             int flooded = 0, emerged = 0, desert = 0, ice = 0, forest = 0;
@@ -93,6 +96,15 @@ namespace NaturalHistory.UI
                 ice    += (now.ice    ? 1 : 0) - (was.ice    ? 1 : 0);
                 forest += (now.forest ? 1 : 0) - (was.forest ? 1 : 0);
             }
+
+            // the picture for the biggest change (Resources/UI/Changes, for the cover screen), or none
+            int sea = flooded - emerged;
+            var biggest = new[] { (Mathf.Abs(sea), sea > 0 ? "change_sea_rise" : "change_sea_fall"),
+                                  (Mathf.Abs(desert), desert > 0 ? "change_desert_spread" : "change_desert_shrink"),
+                                  (Mathf.Abs(ice), ice > 0 ? "change_ice_spread" : "change_ice_retreat"),
+                                  (Mathf.Abs(forest), forest > 0 ? "change_forest_grow" : "change_forest_loss") }
+                .OrderByDescending(x => x.Item1).First();
+            Picture = biggest.Item1 > 0 ? biggest.Item2 : null;
 
             var parts = new List<string>();
             if (flooded > emerged) parts.Add(Loc.F("the sea rose and flooded {0} land tiles", flooded - emerged));

@@ -123,10 +123,17 @@ namespace NaturalHistory.Climate
         }
 
         // Whether the map should be re-dressed: the climate has moved enough to show
+        // (within a period). The steps are three times what first showed (0.012 sea, 0.025 warmth…):
+        // a redraw stalls the game for a moment and puts up a screen, so the map now catches up with
+        // the climate about a fifth as often (some 15 times in a whole game instead of 76; the
+        // redraw always shows the date's full climate, so the change over a period is the same, in
+        // fewer, larger steps). The count follows the climate, not the turns, so game length barely
+        // changes it.
+        private const float RedrawStep = 3f;
         public static bool Differs(WorldGenerator.Conditions a, WorldGenerator.Conditions b) =>
-            Mathf.Abs(a.sea - b.sea) > 0.012f || Mathf.Abs(a.warmth - b.warmth) > 0.025f ||
-            Mathf.Abs(a.aridity - b.aridity) > 0.04f || Mathf.Abs(a.vegetation - b.vegetation) > 0.15f ||
-            Mathf.Abs(a.volcanism - b.volcanism) > 0.5f;
+            Mathf.Abs(a.sea - b.sea) > 0.012f * RedrawStep || Mathf.Abs(a.warmth - b.warmth) > 0.025f * RedrawStep ||
+            Mathf.Abs(a.aridity - b.aridity) > 0.04f * RedrawStep || Mathf.Abs(a.vegetation - b.vegetation) > 0.15f * RedrawStep ||
+            Mathf.Abs(a.volcanism - b.volcanism) > 0.5f * RedrawStep;
 
         private static GlobalClimate SampleHistory(float ma) => ClimateSystem.SampleHistory(ma);
     }

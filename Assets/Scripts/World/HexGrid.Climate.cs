@@ -31,12 +31,17 @@ namespace NaturalHistory.World
         private GeologicalAge pinnedAge;
         public void PinDate(GeologicalAge age, float millionYearsAgo) { pinnedAge = age; pinnedDate = millionYearsAgo; }
 
-        // The date shown: AgeManager's once a game is running, else the start of the period
+        // Whether the map changes within a period as its climate moves (sea level, deserts, ice…), or
+        // only when a new period begins. Off: each period's map is drawn once, for its start, and
+        // stays as it is until the next (mid-period redraws stalled the game).
+        public static bool RedrawWithinPeriod = false;
+
+        // The date shown: AgeManager's once a game is running (with RedrawWithinPeriod), else the start of the period
         private float DateFor(GeologicalAge age)
         {
             if (pinnedDate >= 0f && age == pinnedAge) return pinnedDate;
             var ages = AgeManager.Instance;
-            if (Application.isPlaying && ages != null && ages.CurrentTurn > 0 && ages.CurrentAge == age) return ages.MillionYearsAgo;
+            if (RedrawWithinPeriod && Application.isPlaying && ages != null && ages.CurrentTurn > 0 && ages.CurrentAge == age) return ages.MillionYearsAgo;
             if (GameDataLoader.Ages == null) GameDataLoader.Initialize();
             return GameDataLoader.GetAge(age.ToString())?.startMillionYearsAgo ?? 0f;
         }
@@ -56,12 +61,46 @@ namespace NaturalHistory.World
             UpdateCellMeshes();
         }
 
+        // Set by the UI (GameMenus): puts a screen up over the map for a redraw within a period and
+        // runs the work once it is on display, so the stall it causes isn't seen. False if it can't
+        // now (a game loading, the title screen): the map is then redrawn at once.
+        public static System.Func<System.Action, bool> CoverRedraw;
+        // A redraw within a period is waiting for its screen (the computer players and the autosave wait for it)
+        public bool RedrawPending { get; private set; }
+
         // Re-dress for a new period, or the same one when its climate has moved enough
         private void OnTimeChanged()
         {
+            if (cells == null || AgeManager.Instance == null || RedrawPending) return;
+            var age = AgeManager.Instance.CurrentAge;
+            if (age == DisplayedAge && (!RedrawWithinPeriod || !NeedsRedraw(age))) return;
+            if (age == DisplayedAge && Application.isPlaying && CoverRedraw != null && !TurnManager.Restoring)
+            {
+                RedrawPending = true;
+                if (CoverRedraw(RedrawCovered)) return;
+                RedrawPending = false;
+            }
+            Redraw(age);
+        }
+
+        // Within a period: only when the climate has moved enough, and only if a tile would show it
+        private bool NeedsRedraw(GeologicalAge age)
+        {
+            var now = ConditionsFor(age);
+            return EarthHistory.Differs(DisplayedConditions, now) && WorldGenerator.WouldReshape(cells, now);
+        }
+
+        private void RedrawCovered()
+        {
+            RedrawPending = false;
             if (cells == null || AgeManager.Instance == null) return;
             var age = AgeManager.Instance.CurrentAge;
-            if (age == DisplayedAge && !EarthHistory.Differs(DisplayedConditions, ConditionsFor(age))) return;
+            if (age == DisplayedAge && !NeedsRedraw(age)) return;
+            Redraw(age);
+        }
+
+        private void Redraw(GeologicalAge age)
+        {
             TerrainChanging?.Invoke(); // before the tiles change (UI/ClimateNotice compares)
             DressForAge(age);
             Debug.Log($"[HexGrid] Map now shows the {age} at {DisplayedMillionYearsAgo:0.#} Ma");

@@ -1,104 +1,226 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace NaturalHistory.World
 {
     // ---- Wildfire: the fire catches on the first tile and runs on through the others in the order
-    // it reaches them (NaturalEvents.FireArea); on each, a line of flames flickers, embers rise and a
-    // column of dark smoke leans downwind, then the flames die and pale smoke drifts off the char.
+    // it reaches them (NaturalEvents.FireArea), a front of flames licking across the ground: every
+    // tongue catches when the front reaches its spot (the time from the nearest tile already
+    // burning, so the front runs on unbroken from tile to tile), blazes and dies down behind it.
+    // Tall crown fire in forests, a low, quick line of flames in grass; sparks rise and swirl
+    // downwind; black smoke billows up in columns leaning downwind, paler off the smouldering char
+    // after; an orange light flickers over the burning part. As the flames pass a tile it turns to
+    // char (BurntLand.Scorch). The flames, sparks and smoke are quads animated on the GPU
+    // (Resources/Shaders/FxFire): two draws for the whole fire.
 
     public class FireFx : PhenomenonFx
     {
         public List<HexCell> area = new();
         public Vector3 wind = Vector3.right;
 
-        private const int FlamesPerTile = 14, SmokePerTile = 5, EmbersPerTile = 4;
-        private Part[] flames, smoke, embers;
-        private Vector3[] centres, flameAt;
-        private float[] lit, burnFor; // when each tile catches (0..1 of the effect) and for how long it burns
+        private const float SpreadPerTile = 0.2f;  // of the effect: the front's time from one tile's centre to the next
+        private const float MaxSpread = 0.45f;     // the front reaches the farthest tile by then
+        private const float ScorchAfter = 0.1f;    // a tile turns to char this long after the front reaches its centre
+
+        private static Material fireMaterial, smokeMaterial;
+        private static readonly int FireId = Shader.PropertyToID("_Fire"), WindId = Shader.PropertyToID("_Wind");
+        private MaterialPropertyBlock fxBlock;
+        private Part flames, smoke;
+        private Vector3[] centres;
+        private float[] lit;       // when the front reaches each tile's centre (0..1 of the effect)
+        private bool[] scorched;
+        private float spread;      // the front's time per centre-to-centre distance
+        private float distance;    // centre to centre
         private Light glow;
+        public readonly List<HexCell> Scorched = new(); // the tiles the flames have passed so far
 
         protected override void Build()
         {
             if (area == null || area.Count == 0) area = new List<HexCell> { cell };
             int n = area.Count;
             centres = new Vector3[n];
+            for (int i = 0; i < n; i++) centres[i] = Toward(area[i]);
+            distance = Mathf.Sqrt(3f) * s;
+
+            // the front's time to each tile: hops from the first, through the burning tiles
+            var hops = new int[n];
+            for (int i = 1; i < n; i++) hops[i] = int.MaxValue;
+            var queue = new Queue<int>();
+            queue.Enqueue(0);
+            while (queue.Count > 0)
+            {
+                int a = queue.Dequeue();
+                for (int b = 0; b < n; b++)
+                    if (hops[b] == int.MaxValue && (centres[a] - centres[b]).magnitude < distance * 1.2f) { hops[b] = hops[a] + 1; queue.Enqueue(b); }
+            }
+            int far = 0;
+            for (int i = 0; i < n; i++) { if (hops[i] == int.MaxValue) hops[i] = i; far = Mathf.Max(far, hops[i]); } // (unconnected: in order)
+            spread = far > 0 ? Mathf.Min(SpreadPerTile, MaxSpread / far) : 0.3f; // one tile: from its centre out over a third
             lit = new float[n];
-            burnFor = new float[n];
-            for (int i = 0; i < n; i++)
-            {
-                centres[i] = Toward(area[i]);
-                lit[i] = n == 1 ? 0f : 0.45f * i / (n - 1); // the last tile catches a little before halfway
-                burnFor[i] = R(0.35f, 0.5f);
-            }
-            flames = AddGlow(n * FlamesPerTile, "Flame");
-            smoke  = AddSmoke(n * SmokePerTile, "FireSmoke");
-            embers = AddGlow(n * EmbersPerTile, "Ember");
-            flameAt = new Vector3[flames.Length];
-            for (int i = 0; i < flames.Length; i++)
-            {
-                float a = R(0f, Mathf.PI * 2f), r = Mathf.Sqrt(R(0f, 1f)) * 0.6f * s;
-                var p = centres[i / FlamesPerTile] + new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
-                flameAt[i] = OnGround(p);
-            }
+            scorched = new bool[n];
+            for (int i = 0; i < n; i++) lit[i] = hops[i] * spread;
+
+            BuildMeshes();
             glow = AddLight(new Color(1f, 0.5f, 0.18f), 3f + 0.4f * n);
         }
 
-        // How strongly tile i burns at u: catches, blazes, dies down
-        private float Burning(int i, float u) => Envelope(Mathf.InverseLerp(lit[i], lit[i] + burnFor[i], u), 0.15f, 0.45f)
-                                               * (u >= lit[i] && u <= lit[i] + burnFor[i] ? 1f : 0f);
+        // When the front reaches a point: from the nearest tile burning first, a little ragged
+        private float Ignite(Vector3 p)
+        {
+            float best = float.MaxValue;
+            for (int j = 0; j < centres.Length; j++)
+                best = Mathf.Min(best, lit[j] + (p - centres[j]).magnitude / distance * spread);
+            return best;
+        }
+
+        private static bool Forested(HexCell c) => c.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
+
+        private void BuildMeshes()
+        {
+            if (fireMaterial == null || smokeMaterial == null)
+            {
+                var shader = Resources.Load<Shader>("Shaders/FxFire") ?? Shader.Find("NaturalHistory/FxFire");
+                if (shader == null) return;
+                fireMaterial = new Material(shader) { name = "FireFlames", hideFlags = HideFlags.DontSave, renderQueue = 3010 };
+                fireMaterial.SetFloat("_SrcBlend", (float)BlendMode.One);
+                fireMaterial.SetFloat("_DstBlend", (float)BlendMode.One);
+                smokeMaterial = new Material(shader) { name = "FireSmoke", hideFlags = HideFlags.DontSave, renderQueue = 3000 };
+                smokeMaterial.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                smokeMaterial.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            }
+            var fire = new Quads();
+            var puffs = new Quads();
+            for (int i = 0; i < area.Count; i++)
+            {
+                bool forest = Forested(area[i]);
+                int tongues = forest ? 40 : 46;
+                for (int k = 0; k < tongues; k++)
+                {
+                    var p = OnGround(centres[i] + InHex());
+                    float catches = Ignite(p) + R(-0.02f, 0.03f);
+                    // crown fire: tall tongues among the trees, a few towering; grass: low and quick
+                    float size = forest ? (k % 7 == 0 ? R(0.9f, 1.3f) : R(0.45f, 0.8f)) : R(0.18f, 0.34f);
+                    float life = forest ? R(0.28f, 0.45f) : R(0.16f, 0.26f);
+                    fire.Add(p, 0f, catches, size, life, true, rng);
+                }
+                for (int k = 0; k < 26; k++) // sparks
+                {
+                    var p = OnGround(centres[i] + InHex(), 0.03f * s);
+                    fire.Add(p, 1f, Ignite(p), R(0.008f, 0.016f), forest ? 0.4f : 0.26f, false, rng);
+                }
+                for (int k = 0; k < (forest ? 32 : 22); k++) // smoke
+                {
+                    var p = OnGround(centres[i] + InHex() * 0.8f);
+                    puffs.Add(p, 2f, Ignite(p), forest ? R(0.3f, 0.5f) : R(0.22f, 0.36f), forest ? 0.42f : 0.3f, false, rng);
+                }
+            }
+            flames = AddPart(fire.ToMesh("FireFlames", s), fireMaterial, "Flames");
+            smoke  = AddPart(puffs.ToMesh("FireSmoke", s), smokeMaterial, "Smoke");
+            fxBlock = new MaterialPropertyBlock();
+        }
+
+        // A random spot on a tile, out to its rim (so the flames of burning neighbours meet)
+        private Vector3 InHex()
+        {
+            for (int tries = 0; ; tries++)
+            {
+                var p = new Vector3(R(-1f, 1f), 0f, R(-1f, 1f)) * s;
+                if (tries > 20 || Inside(p, s * 0.98f)) return p;
+            }
+        }
+
+        // Within a pointy-top hexagon of this radius round the centre
+        private static bool Inside(Vector3 p, float radius)
+        {
+            for (int e = 0; e < 3; e++)
+                if (Mathf.Abs(Vector3.Dot(p, PhenomenaUtil.EdgeDirection(e))) > radius * 0.8660254f) return false;
+            return true;
+        }
+
+        protected override void End()
+        {
+            foreach (var part in new[] { flames, smoke })
+                if (part.transform != null && part.transform.TryGetComponent<MeshFilter>(out var f)) Destroy(f.sharedMesh);
+        }
+
+        private sealed class Quads
+        {
+            private readonly List<Vector3> pos = new();
+            private readonly List<Vector4> uv0 = new(), uv1 = new();
+            private readonly List<int> tris = new();
+
+            public void Add(Vector3 at, float kind, float ignite, float size, float life, bool upright, System.Random rng)
+            {
+                float seed = (float)rng.NextDouble();
+                int b = pos.Count;
+                float y0 = upright ? 0f : -1f;
+                foreach (var c in new[] { new Vector2(-1f, y0), new Vector2(1f, y0), new Vector2(1f, 1f), new Vector2(-1f, 1f) })
+                {
+                    pos.Add(at);
+                    uv0.Add(new Vector4(c.x, c.y, kind, seed));
+                    uv1.Add(new Vector4(ignite, size, life, 0f));
+                }
+                tris.AddRange(new[] { b, b + 2, b + 1, b, b + 3, b + 2 });
+            }
+
+            public Mesh ToMesh(string name, float s)
+            {
+                var m = new Mesh { name = name, hideFlags = HideFlags.DontSave, indexFormat = IndexFormat.UInt32 };
+                m.SetVertices(pos);
+                m.SetUVs(0, uv0);
+                m.SetUVs(1, uv1);
+                m.SetTriangles(tris, 0);
+                m.RecalculateBounds();
+                var bounds = m.bounds;
+                bounds.Expand(new Vector3(3f, 4f, 3f) * s); // the shader moves the quads up and downwind
+                m.bounds = bounds;
+                return m;
+            }
+        }
+
+        // How strongly tile i burns at u (as the shader's flames on it do, more or less)
+        private float Burning(int i, float u)
+        {
+            float k = (u - lit[i]) / 0.42f;
+            return k < 0f || k > 1f ? 0f : Mathf.SmoothStep(0f, 1f, k / 0.12f) * (1f - Mathf.SmoothStep(0f, 1f, (k - 0.45f) / 0.55f));
+        }
 
         protected override void Animate(float u, float t)
         {
-            var downwind = new Vector3(wind.x, 0f, wind.z).normalized;
+            if (flames.renderer == null) return;
+            var downwind = transform.TransformDirection(new Vector3(wind.x, 0f, wind.z).normalized);
+            fxBlock.SetVector(FireId, new Vector4(u, t, s, duration));
+            fxBlock.SetVector(WindId, downwind);
+            foreach (var part in new[] { flames, smoke })
+            {
+                part.renderer.enabled = true; // (the base hides them again in the under view)
+                part.renderer.SetPropertyBlock(fxBlock);
+            }
+
             float total = 0f;
             var centre = Vector3.zero;
-            for (int i = 0; i < flames.Length; i++)
-            {
-                int tile = i / FlamesPerTile;
-                float b = Burning(tile, u);
-                if (b <= 0.01f) { Hide(flames[i]); continue; }
-                float flicker = 0.75f + 0.25f * Mathf.Sin(t * 13f + i * 2.3f) + 0.1f * Mathf.Sin(t * 29f + i);
-                float h = 0.24f * s * b * flicker;
-                var p = flameAt[i] + Vector3.up * h * 0.5f + downwind * h * 0.25f;
-                Show(flames[i], p, new Vector3(0.07f * s, h, 0.07f * s), i % 3 == 0 ? FxColors.WhiteHot : FxColors.Flame,
-                     0.9f * b, Quaternion.FromToRotation(Vector3.up, (Vector3.up + downwind * 0.35f).normalized));
-            }
             for (int i = 0; i < area.Count; i++)
             {
                 float b = Burning(i, u);
                 total += b;
                 centre += centres[i] * b;
-            }
-            // smoke: dark over the flames, paler as a tile burns out, leaning downwind as it rises
-            for (int i = 0; i < smoke.Length; i++)
-            {
-                int tile = i / SmokePerTile;
-                float since = u - lit[tile];
-                if (since < 0f) { Hide(smoke[i]); continue; }
-                float b = Burning(tile, u);
-                float after = Mathf.Clamp01(1f - (u - lit[tile] - burnFor[tile]) / 0.4f); // pale smoke drifting off after
-                float strength = Mathf.Max(b, 0.5f * after);
-                if (strength <= 0.01f) { Hide(smoke[i]); continue; }
-                float k = Mathf.Repeat(t / 4f + i * 0.23f, 1f);
-                var p = centres[tile] + Vector3.up * (area[tile].SurfaceHeight + (0.08f + 0.9f * k) * s) + downwind * k * 0.6f * s
-                        + new Vector3(Mathf.Sin(i * 1.7f), 0f, Mathf.Cos(i * 2.3f)) * 0.15f * s;
-                var color = Color.Lerp(FxColors.Smoke, FxColors.DarkSmoke, b);
-                Show(smoke[i], p, (0.12f + 0.25f * k) * s, color * PuffBoost, 0.55f * strength * (1f - k * 0.7f));
-            }
-            for (int i = 0; i < embers.Length; i++)
-            {
-                int tile = i / EmbersPerTile;
-                float b = Burning(tile, u);
-                if (b <= 0.01f) { Hide(embers[i]); continue; }
-                float k = Mathf.Repeat(t / 1.8f + i * 0.31f, 1f);
-                var p = centres[tile] + Vector3.up * (area[tile].SurfaceHeight + 0.05f * s + 0.5f * k * s) + downwind * k * 0.3f * s
-                        + new Vector3(Mathf.Sin(t * 3f + i), 0f, Mathf.Cos(t * 2.6f + i)) * 0.2f * s;
-                Show(embers[i], p, 0.018f * s, FxColors.Ember * 2f, b * (1f - k));
+                if (!scorched[i] && u >= lit[i] + ScorchAfter)
+                {
+                    scorched[i] = true;
+                    Scorched.Add(area[i]);
+                    if (BurntLand.Instance != null) BurntLand.Instance.Scorch(area[i]);
+                }
             }
             if (total > 0.01f)
-                SetLight(glow, centre / total + Vector3.up * (cell.SurfaceHeight + 0.15f * s), 2.5f * Mathf.Min(1f, total) * (0.85f + 0.15f * Mathf.Sin(t * 11f)));
+            {
+                float flicker = 0.8f + 0.12f * Mathf.Sin(t * 11f) + 0.08f * Mathf.Sin(t * 27f + 1.3f);
+                SetLight(glow, centre / total + Vector3.up * (cell.SurfaceHeight + 0.2f * s), 3f * Mathf.Min(1.2f, total) * flicker);
+            }
             else SetLight(glow, Vector3.zero, 0f);
         }
+
+        // Editor renders (SpeciesShotOnRequest "wildfire"): the fire as it is at u
+        public void PoseAt(float u) => Animate(u, u * duration);
     }
 }

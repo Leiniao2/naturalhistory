@@ -27341,6 +27341,14 @@
    "v": "気候が変化した（{0} 百万年前）"
   },
   {
+   "k": "The land is changing…",
+   "v": "大地が変わりつつある…"
+  },
+  {
+   "k": "The land has changed",
+   "v": "大地が変わった"
+  },
+  {
    "k": "{0} of your groups had to move: its tile no longer suits it",
    "v": "あなたの {0} 群は元のマスが合わなくなり、近くへ移った"
   },
@@ -38957,6 +38965,30 @@
    "v": "氷原とツンドラで姿を隠す"
   },
   {
+   "k": "A {0} can only be built underground",
+   "v": "{0}は地下にしか作れません"
+  },
+  {
+   "k": "A {0} can only be built in hills or mountains",
+   "v": "{0}は丘陵か山地にしか作れません"
+  },
+  {
+   "k": "Only in hills and mountains",
+   "v": "丘陵と山地のみ"
+  },
+  {
+   "k": "Built underground, by its builders in the ground",
+   "v": "地下に作られる（地下層にいる作り手が作る）"
+  },
+  {
+   "k": "{0} found",
+   "v": "{0} 件"
+  },
+  {
+   "k": "{0} entries",
+   "v": "{0} 項目"
+  },
+  {
    "k": "Wild animals don't build",
    "v": "野生動物は建造しない"
   },
@@ -39031,14 +39063,6 @@
   {
    "k": "Hydrothermal field",
    "v": "熱水域"
-  },
-  {
-   "k": "{0} found",
-   "v": "{0} 件"
-  },
-  {
-   "k": "{0} entries",
-   "v": "{0} 項目"
   }
  ]
 }

@@ -124,13 +124,19 @@ namespace NaturalHistory.UI
             adminPanel   = new AdminPanel(root);
             unitPanel    = new UnitPanel(root);
             attackPreview = new AttackPreview(root);
-            climateNotice = new ClimateNotice(m => ShowToast(m, 8f), () => loading != null && loading.IsOpen);
+            // over a redraw within a period the notice goes on the screen covering it, else in a toast
+            climateNotice = new ClimateNotice(m => { if (loading.Covering) loading.Describe(m, climateNotice.Picture); else ShowToast(m, 8f); },
+                                              () => loading != null && loading.IsOpen && !loading.Covering);
             unitCycle    = new UnitCycle(root);
             animalPanel  = new AnimalPanel(root);
             newGameOptions = new NewGameOptions(root);
             zoologyPanel = new ZoologyPanel(root);
             loading      = new LoadingScreen(root, this);
             loading.Closed += () => { foreach (var m in heldToasts) ShowToast(m); heldToasts.Clear(); };
+            // the stall of a redraw within a period happens under the loading screen (never while a
+            // game loads or is made, or behind the title screen: the map is then redrawn at once)
+            HexGrid.CoverRedraw = work => mainMenu != null && mainMenu.InGame && !mainMenu.IsOpen && !loading.IsOpen &&
+                                          loading.Cover("The land is changing…", work);
             discoveryPanel = new DiscoveryPanel(root);
             TurnWait.Init(root, this);
             encyclopedia = new EncyclopediaPanel(root);
@@ -303,6 +309,7 @@ namespace NaturalHistory.UI
             mainMenu?.Dispose();
             CameraController.IsPointerOverUI = null;
             MovePathView.MapCovered = null;
+            HexGrid.CoverRedraw = null;
             NaturalEvents.Announced -= OnPhenomenon;
             Combat.Reported -= OnPhenomenon;
             Territory.TerritoryManager.Reported -= OnPhenomenon;
@@ -368,9 +375,9 @@ namespace NaturalHistory.UI
             if (root == null) return;
 
             // the title theme until the player is on the map (MusicManager)
-            MusicManager.Title = loading.IsOpen || !mainMenu.InGame;
+            MusicManager.Title = (loading.IsOpen && !loading.Covering) || !mainMenu.InGame;
             if (intro != null && intro.IsOpen) { intro.Update(); mainMenu.Update(); UpdateMapInput(); return; }
-            if (loading.IsOpen) { loading.HandleKeys(); return; } // browsing species / Continue while it is up
+            if (loading.IsOpen) { loading.HandleKeys(); if (loading.Covering) climateNotice.Update(); return; } // browsing species / Continue while it is up
             if (Input.GetKeyDown(KeyCode.Escape)) HandleEscape();
             if (Input.GetKeyDown(KeyCode.BackQuote) && !Typing()) adminPanel.Toggle();
             if (Input.GetKeyDown(KeyCode.U) && !AnyModalOpen()) UnderView.Toggle();    // the layer under sea level

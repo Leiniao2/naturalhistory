@@ -126,6 +126,8 @@ namespace NaturalHistory.Players
         {
             yield return null;
             yield return null;
+            // a redraw of the map within the period is waiting for its screen: play on the new map
+            while (HexGrid.Instance != null && HexGrid.Instance.RedrawPending) yield return null;
             var play = Play(turn);
             while (true)
             {

@@ -9,25 +9,28 @@ namespace NaturalHistory.World
     [System.Serializable]
     public class BurntSave { public int col, row, turns; }
 
-    // The land a wildfire (NaturalEvents: Phenomenon.Wildfire) has burnt: each tile it burnt loses its
-    // plants (HexGrid.SetBurnt hides them) and shows a charred stand instead, one shared model for
-    // grassland and open ground (MapFeatureMeshes.CreateBurntGrass) and one for forest tiles
-    // (CreateBurntForest), until the plants grow back RegrowTurns turns later. A burnt tile doesn't
-    // burn again before then. Forgotten when the map is made again (another period); a save keeps it.
+    // The land a wildfire (NaturalEvents: Phenomenon.Wildfire) has burnt: each tile it burnt gets a
+    // skin of char and ash over its ground (HexCell.SetCharred with TerrainSurfaces/Charred, blending
+    // into the neighbours like any ground texture, so a burnt stretch runs on unbroken and fades
+    // into the green round it) and its own plants stand charred on it (HexGrid.SetBurnt: black
+    // trunks, most leaves gone, the rest brown). The ground's embers and the plants' glow on the turn
+    // it burnt, fading over the next; the plants green up a little in the last turns, and the tile
+    // is back to its own ground RegrowTurns turns later. A burnt tile doesn't burn again before then.
+    // The fire (FireFx) scorches each tile as its flames pass (Scorch). Forgotten when the map is made
+    // again (another period); a save keeps it.
     public class BurntLand : MonoBehaviour
     {
         public const int RegrowTurns = 8;
-        private const float ShowAfter = 7f; // seconds: the black ground shows once the flames have passed
+        private const float ShowAfter = 16f; // seconds: by then the fire (FireFx) has passed every tile; scorches any it hasn't
 
         public static BurntLand Instance { get; private set; }
 
-        private sealed class Burnt { public int turns; public GameObject view; }
+        private sealed class Burnt { public int turns; public bool shown; }
         private readonly Dictionary<HexCell, Burnt> burnt = new();
         private HexGrid grid;
         private NaturalEvents events;
         private bool turnsHooked;
-        private static Mesh grassMesh, forestMesh;
-        private static Material material;
+        private static Texture2D charred;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -37,7 +40,7 @@ namespace NaturalHistory.World
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { grassMesh = null; forestMesh = null; material = null; }
+        private static void ResetStatics() => charred = null;
 
         private void Awake() => Instance = this;
 
@@ -69,7 +72,13 @@ namespace NaturalHistory.World
         private IEnumerator ShowLater(List<HexCell> tiles)
         {
             yield return new WaitForSeconds(ShowAfter);
-            foreach (var c in tiles) if (c != null && burnt.TryGetValue(c, out var b) && b.view == null) Show(c, b);
+            foreach (var c in tiles) Scorch(c);
+        }
+
+        // The flames have passed this tile (FireFx): it turns black now if the fire marked it
+        public void Scorch(HexCell cell)
+        {
+            if (cell != null && burnt.TryGetValue(cell, out var b) && !b.shown) Show(cell, b);
         }
 
         // The plants grow back
@@ -77,41 +86,40 @@ namespace NaturalHistory.World
         {
             foreach (var (cell, b) in burnt.ToList())
                 if (--b.turns <= 0) Clear(cell);
+                else if (b.shown) Show(cell, b); // the embers die down, the plants green up
         }
 
         // Another map, or this one made again for another period: the tiles and their plants are new
         private void OnGenerated()
         {
-            foreach (var b in burnt.Values) if (b.view != null) Destroy(b.view);
-            burnt.Clear();
+            burnt.Clear(); // (the new tiles have their own ground and plants)
         }
+
+        // Embers glow on the turn it burnt and a little on the next; the plants stay black until the
+        // last two turns, when some leaves are back
+        private static float Embers(int turns) => turns >= RegrowTurns ? 1f : turns == RegrowTurns - 1 ? 0.3f : 0f;
+        private static float Charring(int turns) => turns > 2 ? 1f : 0.55f;
 
         private void Show(HexCell cell, Burnt b)
         {
+            if (grid == null) grid = HexGrid.Instance;
             if (grid == null) return;
-            material ??= Resources.Load<Material>("Materials/MapFeatures");
-            if (material == null) return;
-            bool forest = cell.Feature is TerrainFeature.BroadleafForest or TerrainFeature.ConiferForest or TerrainFeature.Jungle;
-            var mesh = forest ? forestMesh ??= Keep(MapFeatureMeshes.CreateBurntForest(new System.Random(41), grid.CellSize))
-                              : grassMesh ??= Keep(MapFeatureMeshes.CreateBurntGrass(new System.Random(43), grid.CellSize));
-            var go = new GameObject(mesh.name);
-            go.transform.SetParent(cell.transform, false);
-            go.transform.localPosition = Vector3.up * cell.SurfaceHeight;
-            go.transform.localRotation = Quaternion.Euler(0f, 60f * Random.Range(0, 6), 0f); // shared, so turned to vary
-            go.AddComponent<MeshFilter>().sharedMesh = mesh;
-            go.AddComponent<MeshRenderer>().sharedMaterial = material;
-            b.view = go;
-            grid.SetBurnt(cell, true);
+            charred ??= Resources.Load<Texture2D>("TerrainSurfaces/Charred");
+            b.shown = true;
+            bool fresh = !cell.Charred;
+            cell.SetCharred(charred, Embers(b.turns));
+            if (fresh) grid.RefreshEdgeBlends(cell);
+            grid.SetBurnt(cell, Charring(b.turns), Embers(b.turns));
         }
-
-        private static Mesh Keep(Mesh m) { m.hideFlags = HideFlags.DontSave; return m; }
 
         private void Clear(HexCell cell)
         {
             if (!burnt.TryGetValue(cell, out var b)) return;
-            if (b.view != null) Destroy(b.view);
             burnt.Remove(cell);
-            grid?.SetBurnt(cell, false);
+            if (!b.shown || grid == null) return;
+            cell.SetCharred(null, 0f);
+            grid.RefreshEdgeBlends(cell);
+            grid.SetBurnt(cell, 0f, 0f);
         }
 
         public List<BurntSave> Capture() =>

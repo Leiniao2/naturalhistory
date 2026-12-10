@@ -427,7 +427,7 @@ namespace NaturalHistory.World
                     case TerrainFeature.Danxia:  mesh = Track(MapFeatureMeshes.CreateDanxia(rng, cellSize, p => LocalGround(cell, p)));  unique = true; others++; break;
                     case TerrainFeature.Karst: // drowned towers rise from a sea floor below the water (surface at 0, as for fjords)
                         mesh = Track(cell.IsWater ? MapFeatureMeshes.CreateKarst(rng, cellSize, _ => -0.05f * cellSize, true)
-                                                  : MapFeatureMeshes.CreateKarst(rng, cellSize, p => LocalGround(cell, p), false, cell.Moisture));
+                                                  : MapFeatureMeshes.CreateKarst(rng, cellSize, p => LocalGround(cell, p), false, cell.Moisture, cell.Terrain.kind));
                         unique = true; others++; break;
                     case TerrainFeature.SaltLake:
                     case TerrainFeature.PinkSaltLake:
@@ -760,6 +760,10 @@ namespace NaturalHistory.World
             if (counts.Count > 0) Debug.Log("[HexGrid] Landforms — " + string.Join(", ", System.Linq.Enumerable.Select(counts, kv => $"{kv.Value} {kv.Key}")));
         }
 
+        // Warm, wet limestone country: karst on the surface (LandformFor) and caves below it (GenerateUnder)
+        private bool KarstCountry(HexCell cell, int q, int r) =>
+            !cell.IsWater && Latitude(r) < 0.45f && cell.Moisture > 0.5f && TileRoll(q, r, 2) < 0.07f;
+
         private float TileRoll(int q, int r, int salt)
         {
             uint h = (uint)(WorldSeed * 73856093) ^ (uint)(q * 19349663) ^ (uint)(r * 83492791) ^ (uint)(salt * 2654435761u);
@@ -818,9 +822,9 @@ namespace NaturalHistory.World
             if (cell.Feature != TerrainFeature.None && !forest) return TerrainFeature.None;
             bool dry = kind is TerrainKind.Desert or TerrainKind.Steppe or TerrainKind.Barren
                     || (kind is TerrainKind.Savanna or TerrainKind.Hill or TerrainKind.Plain && cell.Moisture < 0.3f);
-            bool wetWarm = lat < 0.45f && cell.Moisture > 0.5f && kind is TerrainKind.Hill or TerrainKind.Plain or TerrainKind.Rainforest or TerrainKind.Savanna;
+            bool karstGround = kind is TerrainKind.Hill or TerrainKind.Plain or TerrainKind.Rainforest or TerrainKind.Savanna;
 
-            if (wetWarm && TileRoll(q, r, 2) < 0.07f) return TerrainFeature.Karst; // towers rise out of the forest too
+            if (karstGround && KarstCountry(cell, q, r)) return TerrainFeature.Karst; // towers rise out of the forest too
             if (forest) return TerrainFeature.None;
             if (age >= GeologicalAge.Cretaceous && sea > 0 && cell.Elevation < CliffElevation && lat > 0.25f && lat < 0.7f
                 && kind is TerrainKind.Plain or TerrainKind.Hill or TerrainKind.Steppe && TileRoll(q, r, 3) < 0.14f)
@@ -1024,39 +1028,54 @@ namespace NaturalHistory.World
                 mountain.material.HasProperty("_BaseMap"))
                 Shader.SetGlobalTexture("_CliffTex", mountain.material.GetTexture("_BaseMap"));
 
-            var textures = new Texture[6];
-            var tints    = new Vector4[6];
-            var scales   = new float[6];
-            var recolors = new Vector4[6];
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
             {
                 yield return null;
-                var cell = cells[q, r];
-                if (cell.Terrain == null) continue;
-                System.Array.Clear(textures, 0, 6);
-                System.Array.Clear(tints, 0, 6);
-                System.Array.Clear(scales, 0, 6);
-                System.Array.Clear(recolors, 0, 6);
-
-                var neighbors = EdgeNeighbors(cell);
-                for (int edge = 0; edge < 6; edge++)
-                {
-                    var n = neighbors[edge];
-                    if (n == null || n.Terrain == null) continue;
-                    if (n.IsWater != cell.IsWater)
-                    {
-                        if (cell.IsWater) tints[edge] = new Vector4(0f, 0f, 0f, -1f); // shore: the water shader's foam
-                        continue;
-                    }
-                    var tint = n.BlendTint;
-                    textures[edge] = n.BlendTexture;
-                    tints[edge]    = new Vector4(tint.r, tint.g, tint.b, 1f);
-                    scales[edge]   = n.BlendTiling;
-                    recolors[edge] = n.GroundRecolor;
-                }
-                cell.SetEdgeBlends(textures, tints, scales, recolors);
+                UpdateEdgeBlend(cells[q, r]);
             }
+        }
+
+        // A tile's ground changed after the map was made (a wildfire's char, BurntLand): it and its
+        // neighbours blend into each other again
+        public void RefreshEdgeBlends(HexCell cell)
+        {
+            if (cell == null) return;
+            UpdateEdgeBlend(cell);
+            foreach (var n in GetNeighbors(cell)) UpdateEdgeBlend(n);
+        }
+
+        private readonly Texture[] blendTextures = new Texture[6];
+        private readonly Vector4[] blendTints    = new Vector4[6];
+        private readonly float[]   blendScales   = new float[6];
+        private readonly Vector4[] blendRecolors = new Vector4[6];
+
+        private void UpdateEdgeBlend(HexCell cell)
+        {
+            var textures = blendTextures; var tints = blendTints; var scales = blendScales; var recolors = blendRecolors;
+            if (cell == null || cell.Terrain == null) return;
+            System.Array.Clear(textures, 0, 6);
+            System.Array.Clear(tints, 0, 6);
+            System.Array.Clear(scales, 0, 6);
+            System.Array.Clear(recolors, 0, 6);
+
+            var neighbors = EdgeNeighbors(cell);
+            for (int edge = 0; edge < 6; edge++)
+            {
+                var n = neighbors[edge];
+                if (n == null || n.Terrain == null) continue;
+                if (n.IsWater != cell.IsWater)
+                {
+                    if (cell.IsWater) tints[edge] = new Vector4(0f, 0f, 0f, -1f); // shore: the water shader's foam
+                    continue;
+                }
+                var tint = n.BlendTint;
+                textures[edge] = n.BlendTexture;
+                tints[edge]    = new Vector4(tint.r, tint.g, tint.b, 1f);
+                scales[edge]   = n.BlendTiling;
+                recolors[edge] = n.GroundRecolor;
+            }
+            cell.SetEdgeBlends(textures, tints, scales, recolors);
         }
 
         // Neighbour across each edge of a cell (edge e faces 60e + 30 degrees clockwise from +Z),
@@ -1156,15 +1175,33 @@ namespace NaturalHistory.World
         // A biowork (Bioworks) likewise grows the tile's plants again round its footprint in their place
         private readonly Dictionary<HexCell, (bool surface, bool under)> worked = new();
 
-        // A tile a wildfire has burnt (BurntLand) shows its charred stand instead, on the surface only
-        private readonly Dictionary<HexCell, (bool surface, bool under)> burnt = new();
+        // A tile a wildfire has burnt (BurntLand): its plants stand there charred, on the surface only
+        // (MapFeature _Burn: x how charred, y how much their embers still glow)
+        private readonly Dictionary<HexCell, Vector4> burnt = new();
+        private static readonly int BurnId = Shader.PropertyToID("_Burn");
 
         public void SetGrove(HexCell cell, bool surface, bool under) => SetHidden(groves, cell, surface, under);
-        public void SetBurnt(HexCell cell, bool on) => SetHidden(burnt, cell, on, false);
-
         // A meteor's blast (MeteorCraters) likewise flattens the tile's plants for a while, on the surface only
         private readonly Dictionary<HexCell, (bool surface, bool under)> cratered = new();
         public void SetCratered(HexCell cell, bool on) => SetHidden(cratered, cell, on, false);
+
+        public void SetBurnt(HexCell cell, float charred, float embers)
+        {
+            if (cell == null) return;
+            var burn = new Vector4(Mathf.Clamp01(charred), Mathf.Clamp01(embers), 0f, 0f);
+            if (burn.x > 0f) burnt[cell] = burn; else burnt.Remove(cell);
+            foreach (var go in featureObjects) BurnPlantProp(go, cell, burn);
+        }
+
+        private void BurnPlantProp(GameObject go, HexCell cell, Vector4 burn)
+        {
+            if (go == null || go.transform.parent != cell.transform || !plantProps.Contains(go)) return;
+            if (!go.TryGetComponent<MeshRenderer>(out var r)) return;
+            var block = new MaterialPropertyBlock();
+            r.GetPropertyBlock(block);
+            block.SetVector(BurnId, burn);
+            r.SetPropertyBlock(block);
+        }
         public void SetWorkedPlants(HexCell cell, bool surface, bool under) => SetHidden(worked, cell, surface, under);
         public bool HasGrove(HexCell cell) => cell != null && groves.ContainsKey(cell);
 
@@ -1180,12 +1217,13 @@ namespace NaturalHistory.World
         private bool PlantsHidden(HexCell cell, bool under) =>
             (groves.TryGetValue(cell, out var g) && (under ? g.under : g.surface)) ||
             (worked.TryGetValue(cell, out var w) && (under ? w.under : w.surface)) ||
-            (!under && (burnt.ContainsKey(cell) || cratered.ContainsKey(cell)));
+            (!under && cratered.ContainsKey(cell));
 
         private void MarkPlantProp(HexCell cell, GameObject go, bool under)
         {
             plantProps.Add(go);
             if (PlantsHidden(cell, under)) HidePlantProp(go, cell, true);
+            if (!under && burnt.TryGetValue(cell, out var burn)) BurnPlantProp(go, cell, burn);
         }
 
         // The renderer only: the under view turns the props' objects on and off

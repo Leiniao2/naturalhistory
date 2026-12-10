@@ -8706,7 +8706,7 @@
   },
   {
    "k": "A river bursts its banks",
-   "v": "河水决堤"
+   "v": "河水泛滥"
   },
   {
    "k": "A river-dwelling theropod that hunted fish.",
@@ -18174,7 +18174,7 @@
   },
   {
    "k": "Not a worm but the larva of a fungus gnat found only in New Zealand, living on cave ceilings and in damp, sheltered forest gullies. Each larva rests in a hammock of silk and mucus and lowers dozens of silk threads beaded with sticky droplets, then glows blue-green from the tip of its body to lure small flying insects into them. The larval stage lasts months, while the adult flies cannot feed and live only a few days. The glowworm grottos of the Waitomo Caves are famous for them.",
-   "v": "它不是蠕虫，而是新西兰特有的一种蕈蚊的幼虫，生活在洞穴顶部和潮湿隐蔽的林间沟谷中。每只幼虫栖息在由丝和黏液织成的吊床上，垂下数十根挂满黏液珠的丝线，再从身体末端发出蓝绿色的光，引诱小型飞虫自投罗网。幼虫期长达数月，而成虫无法进食，只能存活几天。怀托摩洞穴的萤火虫洞便因它们而闻名。"
+   "v": "它不是蠕虫，而是新西兰特有的一种蕈蚊的幼虫，生活在洞穴顶部和潮湿隐蔽的林间沟谷中。每只幼虫栖息在由丝和黏液织成的吊床上，垂下数十根挂满黏液珠的丝线，再从身体末端发出蓝绿色的光，引诱小型飞虫自投罗网。幼虫期长达数月，而成虫无法进食，只能存活几天。怀托摩洞穴的荧光洞便因它们而闻名。"
   },
   {
    "k": "Not for this species",
@@ -27465,6 +27465,14 @@
    "v": "气候发生了变化（{0} 百万年前）"
   },
   {
+   "k": "The land is changing…",
+   "v": "大地正在变化…"
+  },
+  {
+   "k": "The land has changed",
+   "v": "大地已经改变"
+  },
+  {
    "k": "{0} of your groups had to move: its tile no longer suits it",
    "v": "你的 {0} 群动物原地块已不适合，被迁到了附近"
   },
@@ -28326,7 +28334,7 @@
   },
   {
    "k": "Glowworm grotto",
-   "v": "萤火虫洞"
+   "v": "荧光洞"
   },
   {
    "k": "Gator hole",
@@ -40618,7 +40626,7 @@
   },
   {
    "k": "Glowworm grottoes are caves and damp, shaded gullies lit by the larvae of fungus gnats of the genus Arachnocampa, found only in New Zealand and Australia. Each larva lives in a mucus tube on the ceiling and lowers dozens of silk threads beaded with sticky droplets, while a blue-green light from its tail, made by a chemical reaction, lures midges and moths into them. The adult gnat cannot feed and lives only a few days. The Waitomo Caves of New Zealand, lit by Arachnocampa luminosa, are the most famous glowworm grotto.",
-   "v": "萤火虫洞是被扁角菌蚊属（Arachnocampa）幼虫点亮的洞穴和潮湿阴暗的峡谷，这类菌蚊只分布在新西兰和澳大利亚。每只幼虫住在洞顶的黏液管里，垂下数十根挂满黏珠的丝线，尾部借化学反应发出蓝绿色的光，把摇蚊和飞蛾引到丝上。成虫无法进食，只能活几天。新西兰的怀托摩洞由新西兰扁角菌蚊（Arachnocampa luminosa）照亮，是最著名的萤火虫洞。"
+   "v": "荧光洞是被扁角菌蚊属（Arachnocampa）幼虫点亮的洞穴和潮湿阴暗的峡谷，这类菌蚊只分布在新西兰和澳大利亚。每只幼虫住在洞顶的黏液管里，垂下数十根挂满黏珠的丝线，尾部借化学反应发出蓝绿色的光，把摇蚊和飞蛾引到丝上。成虫无法进食，只能活几天。新西兰的怀托摩洞由新西兰扁角菌蚊（Arachnocampa luminosa）照亮，是最著名的荧光洞。"
   },
   {
    "k": "Beaver ponds form where beavers fell trees and pile branches, stones and mud across a stream into a dam, flooding the land behind to make a safe pond around their lodge, whose entrance lies underwater. The ponds trap silt, raise the water table and create wetlands for fish, frogs, insects and birds; the longest known dam, in Canada's Wood Buffalo National Park, is about 850 m long. The bear-sized giant beaver Castoroides of Ice Age North America lived in such wetlands but probably did not fell trees.",
@@ -40985,6 +40993,26 @@
    "v": "在冰原和苔原上隐身"
   },
   {
+   "k": "A {0} can only be built underground",
+   "v": "{0}只能建在地下"
+  },
+  {
+   "k": "A {0} can only be built in hills or mountains",
+   "v": "{0}只能建在丘陵或山地"
+  },
+  {
+   "k": "Only in hills and mountains",
+   "v": "仅限丘陵和山地"
+  },
+  {
+   "k": "Built underground, by its builders in the ground",
+   "v": "建在地下，由地下层的建造者建造"
+  },
+  {
+   "k": "{0} found",
+   "v": "找到 {0} 个"
+  },
+  {
    "k": "Wild animals don't build",
    "v": "野生动物不会建造"
   },
@@ -41059,10 +41087,6 @@
   {
    "k": "Hydrothermal field",
    "v": "热液区"
-  },
-  {
-   "k": "{0} found",
-   "v": "找到 {0} 个"
   }
  ]
 }

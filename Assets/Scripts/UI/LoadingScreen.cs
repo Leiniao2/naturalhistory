@@ -15,6 +15,8 @@ namespace NaturalHistory.UI
     // stays responsive), then waits for Continue so the player can finish reading, and takes it down.
     // Below the species, a tip on how the game works (Tips), a new one every TipSeconds.
     // Keys: Enter or Space continues.
+    // Cover: the same screen over a redraw of the map within a period (HexGrid.CoverRedraw), with
+    // what changed under the title (ClimateNotice), fading out by itself once it has been read.
     public class LoadingScreen
     {
         // How the game works, a sentence each (translated in Localization/*.json). Keep these in step
@@ -161,12 +163,15 @@ namespace NaturalHistory.UI
         private float tipShownAt;
 
         private readonly VisualElement overlay, art, portrait;
-        private readonly Label title, speciesName, speciesMeta, speciesText, tipHead, tip;
+        private readonly Label title, speciesName, speciesMeta, speciesText, tipHead, tip, change;
         private readonly MonoBehaviour host;
         private readonly Button continueButton;
         private bool running, waiting;
+        private string changeText; // Cover: what changed, once known (Describe)
+        private string changePicture; // and a painting of it (Resources/UI/Changes), if any
 
         public bool IsOpen => !overlay.ClassListContains("hidden");
+        public bool Covering { get; private set; } // up over a redraw of the map (Cover), not a load
         public event Action Closed; // the map is on show again (messages held back meanwhile can go out)
 
         public LoadingScreen(VisualElement root, MonoBehaviour host)
@@ -183,6 +188,11 @@ namespace NaturalHistory.UI
             tipHead     = root.Q<Label>("loading-tip-head");
             tip         = root.Q<Label>("loading-tip");
             continueButton.clicked += () => waiting = false;
+            // what changed, under the title (Cover)
+            change = new Label { pickingMode = PickingMode.Ignore };
+            change.AddToClassList("loading-change");
+            change.AddToClassList("hidden");
+            title.parent.Insert(title.parent.IndexOf(title) + 1, change);
         }
 
         // Keys while it is up (GameMenus.Update has no other use for them then)
@@ -207,9 +217,39 @@ namespace NaturalHistory.UI
 
         private static IEnumerator Once(Action work) { work(); yield break; }
 
-        private IEnumerator Show(string titleKey, Func<IEnumerator> work)
+        // Over a redraw of the map within a period: up, drawn, then the work, then what changed
+        // (Describe) for a while, then it fades out. False if the screen is busy.
+        public bool Cover(string titleKey, Action work)
+        {
+            if (running) return false;
+            host.StartCoroutine(CoverSteps(titleKey, work));
+            return true;
+        }
+
+        // What changed (ClimateNotice), shown while the screen covers a redraw
+        public void Describe(string text, string picture = null)
+        {
+            changeText = text;
+            changePicture = picture;
+        }
+
+        private const int DescribeFrames = 8;    // ClimateNotice reports a few frames after the change
+        private const float FadeSeconds = 0.6f;
+
+        private IEnumerator CoverSteps(string titleKey, Action work)
+        {
+            Covering = true;
+            changeText = null;
+            changePicture = null;
+            var show = Show(titleKey, () => Once(work), covered: true);
+            while (show.MoveNext()) yield return show.Current;
+        }
+
+        private IEnumerator Show(string titleKey, Func<IEnumerator> work, bool covered = false)
         {
             running = true;
+            overlay.style.opacity = 1f;
+            change.AddToClassList("hidden");
             title.text = Loc.T(titleKey);
             var rng = new System.Random();
             var tex = MenuArt.Next()?.Load(); // dealt from the same deck as the title screen's
@@ -236,6 +276,7 @@ namespace NaturalHistory.UI
                 yield return null;
             }
             yield return null; // the map's groups and territory settle in the frame after
+            if (covered) { var after = AfterCover(); while (after.MoveNext()) yield return after.Current; yield break; }
             // ready: the player can read on, and goes in with Continue
             title.text = Loc.T("Ready");
             continueButton.RemoveFromClassList("hidden");
@@ -244,6 +285,40 @@ namespace NaturalHistory.UI
             overlay.AddToClassList("hidden");
             Closed?.Invoke();
             running = false;
+        }
+
+        // The redraw is done: what changed, Continue (or Enter / Space) or a reading time, then a fade
+        private IEnumerator AfterCover()
+        {
+            for (int i = 0; i < DescribeFrames && changeText == null; i++) yield return null;
+            title.text = Loc.T("The land has changed");
+            // the painting of the biggest change, in place of the title-screen art
+            if (!string.IsNullOrEmpty(changePicture) && Resources.Load<Texture2D>("UI/Changes/" + changePicture) is Texture2D pic)
+                art.style.backgroundImage = new StyleBackground(pic);
+            if (!string.IsNullOrEmpty(changeText))
+            {
+                change.text = changeText;
+                change.RemoveFromClassList("hidden");
+            }
+            continueButton.RemoveFromClassList("hidden");
+            waiting = true;
+            float until = Time.unscaledTime + Mathf.Clamp(2.5f + (changeText?.Length ?? 0) * 0.04f, 3f, 9f);
+            while (waiting && Time.unscaledTime < until) yield return null;
+            waiting = false;
+            continueButton.AddToClassList("hidden");
+            for (float t = 0f; t < FadeSeconds; t += Time.unscaledDeltaTime)
+            {
+                overlay.style.opacity = 1f - t / FadeSeconds;
+                yield return null;
+            }
+            overlay.AddToClassList("hidden");
+            overlay.style.opacity = 1f;
+            change.AddToClassList("hidden");
+            changeText = null;
+            changePicture = null;
+            Covering = false;
+            running = false;
+            Closed?.Invoke();
         }
 
         private void NextTip()

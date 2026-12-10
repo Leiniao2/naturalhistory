@@ -2621,6 +2621,18 @@
     margin-bottom: 18px;
 }
 
+/* what changed, when the screen covers a redraw of the map within a period (LoadingScreen.Cover) */
+.loading-change {
+    max-width: 900px;
+    font-size: 21px;
+    color: rgb(236, 230, 210);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    margin-top: -6px;
+    margin-bottom: 22px;
+}
+
 .loading-bar {
     width: 520px;
     height: 10px;
@@ -3374,3 +3386,9 @@
 .age-button { flex-direction: row; justify-content: center; }
 .age-icon { width: 50px; height: 50px; margin-right: 12px; flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
 .age-text { align-items: center; }
+
+/* a realm's map (2:1), shown whole */
+.encyclopedia-painting.map {
+    height: 223px;
+    -unity-background-scale-mode: scale-to-fit;
+}

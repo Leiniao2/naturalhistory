@@ -27029,6 +27029,14 @@
    "v": "Il clima è cambiato ({0} milioni di anni fa)"
   },
   {
+   "k": "The land is changing…",
+   "v": "La terra sta cambiando…"
+  },
+  {
+   "k": "The land has changed",
+   "v": "La terra è cambiata"
+  },
+  {
    "k": "{0} of your groups had to move: its tile no longer suits it",
    "v": "{0} dei tuoi gruppi ha dovuto spostarsi: la sua casella non è più adatta"
   },
@@ -37157,6 +37165,30 @@
    "v": "Invisibile sul ghiaccio e nella tundra"
   },
   {
+   "k": "A {0} can only be built underground",
+   "v": "{0} si può costruire solo sottoterra"
+  },
+  {
+   "k": "A {0} can only be built in hills or mountains",
+   "v": "{0} si può costruire solo in colline o montagne"
+  },
+  {
+   "k": "Only in hills and mountains",
+   "v": "Solo in colline e montagne"
+  },
+  {
+   "k": "Built underground, by its builders in the ground",
+   "v": "Costruito sottoterra, dai suoi costruttori nel suolo"
+  },
+  {
+   "k": "{0} found",
+   "v": "{0} trovati"
+  },
+  {
+   "k": "{0} entries",
+   "v": "{0} voci"
+  },
+  {
    "k": "Wild animals don't build",
    "v": "Gli animali selvatici non costruiscono"
   },
@@ -37231,14 +37263,6 @@
   {
    "k": "Hydrothermal field",
    "v": "Campo idrotermale"
-  },
-  {
-   "k": "{0} found",
-   "v": "{0} trovati"
-  },
-  {
-   "k": "{0} entries",
-   "v": "{0} voci"
   }
  ]
 }

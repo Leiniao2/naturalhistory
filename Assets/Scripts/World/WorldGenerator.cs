@@ -153,12 +153,7 @@ namespace NaturalHistory.World
             {
                 if (cell == null || !cell.HasInputs) continue;
                 var g = cell.Inputs;
-                bool land = g.e >= waterT;
-                int level = !land ? 0 : g.level > 0 ? g.level : 1; // an exposed shelf is low coastal plain
-                float temp = Temperature(g, level, c);
-                var kind = ClassifyTerrain(g.e, land ? g.rugged : 0f, g.m, temp, c);
-                if (!land && kind == TerrainKind.IceSheet) { land = true; level = 1; } // the sea frozen into a polar ice cap
-                var feature = ChooseFeature(kind, g.m, temp, g.f, c);
+                var (land, level, kind, feature) = Classify(g, c, waterT);
                 if (cell.IsWater == land || cell.Elevation != level) coastChanged |= cell.IsWater == land;
                 if (terrainCache.TryGetValue(kind, out var terrain)) cell.SetTerrain(terrain);
                 cell.SetElevation(level);
@@ -169,6 +164,31 @@ namespace NaturalHistory.World
                 cell.SetClimate(kind, feature, g.m);
             }
             return coastChanged;
+        }
+
+        // Whether Reshape for these conditions would change any tile (land or water, level, climate
+        // kind or feature); nothing is changed. A shift in the climate too small to move a tile
+        // isn't worth redrawing the map for (HexGrid.OnTimeChanged).
+        public static bool WouldReshape(HexCell[,] cells, Conditions c)
+        {
+            float waterT = WaterThreshold + c.sea;
+            foreach (var cell in cells)
+            {
+                if (cell == null || !cell.HasInputs || cell.Terrain == null) continue;
+                var (land, level, kind, feature) = Classify(cell.Inputs, c, waterT);
+                if (cell.IsWater == land || cell.Elevation != level || cell.Biome != kind || cell.BiomeFeature != feature) return true;
+            }
+            return false;
+        }
+
+        private static (bool land, int level, TerrainKind kind, TerrainFeature feature) Classify(CellInputs g, Conditions c, float waterT)
+        {
+            bool land = g.e >= waterT;
+            int level = !land ? 0 : g.level > 0 ? g.level : 1; // an exposed shelf is low coastal plain
+            float temp = Temperature(g, level, c);
+            var kind = ClassifyTerrain(g.e, land ? g.rugged : 0f, g.m, temp, c);
+            if (!land && kind == TerrainKind.IceSheet) { land = true; level = 1; } // the sea frozen into a polar ice cap
+            return (land, level, kind, ChooseFeature(kind, g.m, temp, g.f, c));
         }
 
         // Shares of the map (elevation rank) and of the land (ruggedness rank)

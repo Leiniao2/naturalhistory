@@ -196,6 +196,7 @@ namespace NaturalHistory.World
         {
             get
             {
+                if (charTexture != null) return charTexture;       // burnt (SetCharred)
                 if (surfaceTexture != null) return surfaceTexture; // the ground material of this region (SetSurface)
                 var mat = meshRenderer != null && meshRenderer.sharedMaterial != null ? meshRenderer.sharedMaterial : Terrain?.material;
                 return mat != null && mat.HasProperty(BaseMapId) ? mat.GetTexture(BaseMapId) : null;
@@ -237,13 +238,15 @@ namespace NaturalHistory.World
         public void SetEdgeBlends(Texture[] textures, Vector4[] tints, float[] scales, Vector4[] recolors)
         {
             if (meshRenderer == null) return;
-            meshRenderer.GetPropertyBlock(propBlock);
+            // while the under view shows (a wildfire's char changing a neighbour), into the surface's saved block
+            var block = ShowingUnder && surfaceBlock != null ? surfaceBlock : propBlock;
+            if (block == propBlock) meshRenderer.GetPropertyBlock(propBlock);
             for (int e = 0; e < 6; e++)
-                propBlock.SetTexture(EdgeTexIds[e], textures[e] != null ? textures[e] : Texture2D.whiteTexture);
-            propBlock.SetVectorArray(EdgeTintsId, tints);
-            propBlock.SetFloatArray(EdgeScaleId, scales);
-            propBlock.SetVectorArray(EdgeRecolorId, recolors);
-            meshRenderer.SetPropertyBlock(propBlock);
+                block.SetTexture(EdgeTexIds[e], textures[e] != null ? textures[e] : Texture2D.whiteTexture);
+            block.SetVectorArray(EdgeTintsId, tints);
+            block.SetFloatArray(EdgeScaleId, scales);
+            block.SetVectorArray(EdgeRecolorId, recolors);
+            if (block == propBlock) meshRenderer.SetPropertyBlock(propBlock);
         }
 
         public void SetTintVariation(Color tint)
@@ -261,6 +264,7 @@ namespace NaturalHistory.World
         public void SetSurface(Texture ground, Texture cliff)
         {
             surfaceTexture = ground;
+            charTexture = null; // the map made again: no fire has burnt it yet
             if (meshRenderer == null) return;
             meshRenderer.GetPropertyBlock(propBlock);
             var own = meshRenderer.sharedMaterial != null && meshRenderer.sharedMaterial.HasProperty(BaseMapId) ? meshRenderer.sharedMaterial.GetTexture(BaseMapId) : null;
@@ -273,7 +277,9 @@ namespace NaturalHistory.World
 
         // The sand/soil recolour last set by SetGroundLook (kept while the under view hides it), so
         // props can match the ground's colour (WaterfallFx)
-        public Vector4 GroundRecolor { get; private set; }
+        public Vector4 GroundRecolor => charTexture != null ? Vector4.zero : groundRecolor;
+        private Vector4 groundRecolor;
+        private float groundFlood;
 
         static readonly int RecolorId   = Shader.PropertyToID("_Recolor");
         static readonly int CliffTintId = Shader.PropertyToID("_CliffTint");
@@ -287,7 +293,8 @@ namespace NaturalHistory.World
         // flood: how much of the ground shows wet hollows and pools (floodplains, deltas).
         public void SetGroundLook(Vector4 recolor, Color cliff, Vector4 shore, float flood = 0f)
         {
-            GroundRecolor = recolor;
+            groundRecolor = recolor;
+            groundFlood = flood;
             if (meshRenderer == null) return;
             meshRenderer.GetPropertyBlock(propBlock);
             propBlock.SetFloat(FloodId, flood);
@@ -295,6 +302,35 @@ namespace NaturalHistory.World
             propBlock.SetColor(CliffTintId, cliff);
             propBlock.SetVector(ShoreId, shore);
             meshRenderer.SetPropertyBlock(propBlock);
+        }
+
+        // ---------- Burnt ground ----------
+
+        static readonly int EmbersId = Shader.PropertyToID("_Embers");
+        private Texture charTexture;
+
+        public bool Charred => charTexture != null;
+
+        // A wildfire's char laid over the tile's own ground (BurntLand), like a desert's dune sand:
+        // ground = the char texture, embers 0..1 how much its orange specks still glow; ground null
+        // puts the tile's own ground back (its surface texture, recolour and floodplain wetness).
+        // HexGrid.RefreshEdgeBlends then lets the neighbours blend into it. While the under view
+        // shows, the surface's saved block is changed instead, so it comes back burnt.
+        public void SetCharred(Texture ground, float embers)
+        {
+            charTexture = ground;
+            if (meshRenderer == null) return;
+            var block = ShowingUnder ? surfaceBlock : propBlock;
+            if (block == null) return;
+            if (!ShowingUnder) meshRenderer.GetPropertyBlock(block);
+            var mat = ShowingUnder ? surfaceMaterial : meshRenderer.sharedMaterial;
+            var own = mat != null && mat.HasProperty(BaseMapId) ? mat.GetTexture(BaseMapId) : null;
+            var tex = ground != null ? ground : surfaceTexture != null ? surfaceTexture : own;
+            if (tex != null) block.SetTexture(BaseMapId, tex);
+            block.SetVector(RecolorId, ground != null ? Vector4.zero : groundRecolor);
+            block.SetFloat(FloodId, ground != null ? 0f : groundFlood);
+            block.SetFloat(EmbersId, ground != null ? Mathf.Clamp01(embers) : 0f);
+            if (!ShowingUnder) meshRenderer.SetPropertyBlock(block);
         }
 
         // ---------- Under view ----------

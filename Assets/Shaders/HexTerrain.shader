@@ -96,6 +96,7 @@ Shader "NaturalHistory/HexTerrain"
             float  _HexApothem;
             float  _HexBlendWidth;
             float  _AntiTile;  // 1 on under-view seabed/lakebed tiles (HexCell.ShowUnder): hide the texture's repetition
+            float  _Embers;    // a tile still smouldering after a wildfire (HexCell.SetCharred): the char texture's orange specks glow
 
             struct Attributes
             {
@@ -190,6 +191,8 @@ Shader "NaturalHistory/HexTerrain"
                 float2 suv = uv * _BaseMap_ST.xy + _BaseMap_ST.zw;
                 float2 suvDx = ddx(p.xz * _BaseMap_ST.xy), suvDy = ddy(p.xz * _BaseMap_ST.xy); // the top projection's, for Relief
                 half3 albedo = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, suv).rgb;
+                // embers: the pure orange-red specks of the char texture (Charred.png), nothing else is that red
+                half ember = _Embers > 0 && top ? saturate((albedo.r - albedo.g * 1.8 - 0.08) * 5.0) * _Embers : 0;
                 // Anti-tiling: mix in a copy turned 37° and scaled 0.79, the mix wandering over the
                 // floor, so a small repeating pattern (mats, stromatolites) shows no rows or stripes
                 if (top && _AntiTile > 0.5)
@@ -297,6 +300,13 @@ Shader "NaturalHistory/HexTerrain"
                     n = normalize(n + float3(-slope.x, 0, -slope.y));
                 }
                 half3 color = albedo * NHLambertLight(i.positionWS, n, ao);
+                if (ember > 0)
+                {
+                    float2 q = floor(i.positionWS.xz * 9.0);
+                    half seed = frac(sin(dot(q, float2(12.9898, 78.233))) * 43758.5453);
+                    half flicker = 0.45 + 0.55 * saturate(sin(_Time.y * (1.5 + 2.5 * seed) + seed * 50.0) * 0.5 + 0.5);
+                    color += half3(2.4, 0.6, 0.1) * ember * flicker * (1.0 - blendEdge * 0.8);
+                }
                 return half4(MixFog(color, i.fogFactor), 1);
             }
             ENDHLSL

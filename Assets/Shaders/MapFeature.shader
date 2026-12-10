@@ -42,6 +42,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _StencilRef ("Stencil: 1 for animals, so borders skip them", Int) = 0
         [HideInInspector] [Normal] _DetailNormal ("Detail normal map (species <Model>_N, UV channel 1)", 2D) = "bump" {}
         [HideInInspector] _DetailStrength ("Detail normal strength (0 = off)", Float) = 0
+        [HideInInspector] _Burn ("Burnt by a wildfire: charred, embers glowing", Vector) = (0, 0, 0, 0)
     }
 
     SubShader
@@ -86,6 +87,7 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float4, _Creature)   // animals (SpeciesColonies.CreatureFlags): see NHAnimate, frag
             UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitA) // seabed props (HexGrid.Seabed)
             UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitB)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Burn)       // burnt plants (HexGrid.SetBurnt): see BurntAway, BurnShade
         UNITY_INSTANCING_BUFFER_END(NHProps)
         #define _Color          UNITY_ACCESS_INSTANCED_PROP(NHProps, _Color)
         #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
@@ -112,6 +114,7 @@ Shader "NaturalHistory/MapFeature"
         #define _Creature       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Creature)
         #define _GroundFitA     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitA)
         #define _GroundFitB     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitB)
+        #define _Burn           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Burn)
         #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
         TEXTURE2D(_DetailNormal);
         SAMPLER(sampler_DetailNormal);
@@ -129,6 +132,36 @@ Shader "NaturalHistory/MapFeature"
         #include "MapFeatureFlap.cginc"
         #include "MapFeatureFur.cginc"
         #include "MapFeatureLeaves.cginc"
+
+        // Plants a wildfire has burnt (BurntLand -> HexGrid.SetBurnt; _Burn.x how charred, _Burn.y
+        // embers still glowing): most of the leaf clumps are gone, whole clumps at a time (the leaf
+        // texture's clump cells, in object space before any bending, so every pass agrees), the
+        // rest shrivelled brown-black; trunks, stems and grass are black char with glowing embers.
+        bool BurntAway(float3 posOS, half alpha)
+        {
+            if (_Burn.x <= 0 || alpha >= 0.02) return false;
+            float freq = _NHLeafFreq > 0.0 ? _NHLeafFreq : 400.0;
+            float clump = LeafCells(posOS * freq * 0.22 + 5.3).z;
+            float bits  = LeafCells(posOS * freq * 0.55 + 1.7).z;
+            return clump < 0.94 * _Burn.x || bits < 0.5 * _Burn.x;
+        }
+
+        void BurnShade(float3 posOS, half alpha, inout half3 albedo, out half3 glow)
+        {
+            glow = 0;
+            if (_Burn.x <= 0) return;
+            float freq = _NHLeafFreq > 0.0 ? _NHLeafFreq : 400.0;
+            float3 c = LeafCells(posOS * freq * 0.35 + 3.1);
+            half lum = dot(albedo, half3(0.3, 0.5, 0.2));
+            if (alpha < 0.02) // the leaves left: scorched brown to black
+                albedo = lerp(albedo, lerp(half3(0.035, 0.028, 0.024), half3(0.2, 0.1, 0.04), c.z * c.z * c.z) * (0.7 + 0.6 * lum), _Burn.x);
+            else              // wood and stems: charcoal, cracked into a grain of darker and greyer bits
+                albedo = lerp(albedo, half3(0.045, 0.04, 0.037) * (0.7 + 0.9 * c.z) * (0.85 + 0.3 * saturate(lum)), _Burn.x);
+            // embers in a few of the cracks of the charred wood, flickering
+            half crack = smoothstep(0.06, 0.0, c.y - c.x) * step(0.82, c.z) * (alpha < 0.02 ? 0.0 : 1.0);
+            half flicker = 0.55 + 0.45 * sin(_Time.y * (2.0 + 3.0 * c.z) + c.z * 40.0);
+            glow = half3(2.2, 0.55, 0.08) * crack * flicker * _Burn.y;
+        }
 
         // All the vertex animation, in object space. band.y > 0.5: banded rock, which never bends.
         // A mesh without the uv2 (band) or uv3 (flex) channel doesn't read zeros there on every
@@ -231,6 +264,7 @@ Shader "NaturalHistory/MapFeature"
             {
                 UNITY_SETUP_INSTANCE_ID(i);
                 ClipMembrane(i.color.a, i.positionCS.xy, 0.45);
+                if (BurntAway(i.furPos, i.color.a)) clip(-1);
                 float3 n = normalize(i.normalWS);
                 if (_DetailStrength > 0)
                 {
@@ -245,6 +279,8 @@ Shader "NaturalHistory/MapFeature"
                 else if (i.band.y > 0.5) albedo *= BandColor(i.band);
                 albedo *= FurShade(i.furPos, i.furNormal, i.color.a);
                 albedo *= LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
+                half3 burnGlow;
+                BurnShade(i.furPos, i.color.a, albedo, burnGlow);
 
                 // Lambert, or with _Fur the wrapped light and sheen of a coat (feathers scatter the
                 // light much as fur does: a softer version of it)
@@ -261,7 +297,7 @@ Shader "NaturalHistory/MapFeature"
                 half3 direct = (FurLight(albedo, n, main.direction, view, coat) + HornLight(n, main.direction, view, horn))
                              * main.color * (shadow * ao.x);
                 half3 other  = albedo * (NHAdditionalLambert(i.positionWS, n) * ao.x + SampleSH(n) * ao.y);
-                return half4(MixFog(direct + other, i.fogFactor), 1);
+                return half4(MixFog(direct + other + burnGlow, i.fogFactor), 1);
             }
             ENDHLSL
         }
@@ -299,11 +335,16 @@ Shader "NaturalHistory/MapFeature"
             {
                 float4 positionCS : SV_POSITION;
                 half   alpha      : COLOR;
+                float3 posOS      : TEXCOORD0; // before bending, for BurntAway
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             ShadowVaryings vert(Attributes v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
+                ShadowVaryings o;
+                UNITY_TRANSFER_INSTANCE_ID(v, o);
+                o.posOS = v.positionOS.xyz;
                 NHAnimate(v.positionOS.xyz, v.normalOS, v.color.a, v.lashSide, v.flex, v.band);
                 float3 posWS    = TransformObjectToWorld(v.positionOS.xyz);
                 float3 normalWS = TransformObjectToWorldNormal(v.normalOS);
@@ -313,13 +354,18 @@ Shader "NaturalHistory/MapFeature"
                 float3 lightDir = _LightDirection;
             #endif
                 float4 posCS = TransformWorldToHClip(ApplyShadowBias(posWS, normalWS, lightDir));
-                ShadowVaryings o;
                 o.positionCS = ApplyShadowClamping(posCS);
                 o.alpha      = v.color.a;
                 return o;
             }
 
-            half4 frag(ShadowVaryings i) : SV_Target { ClipMembrane(i.alpha, i.positionCS.xy, 0.3); return 0; } // a membrane casts a faint shadow
+            half4 frag(ShadowVaryings i) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(i);
+                ClipMembrane(i.alpha, i.positionCS.xy, 0.3); // a membrane casts a faint shadow
+                if (BurntAway(i.posOS, i.alpha)) clip(-1);
+                return 0;
+            }
             ENDHLSL
         }
 
@@ -349,19 +395,29 @@ Shader "NaturalHistory/MapFeature"
             {
                 float4 positionCS : SV_POSITION;
                 half   alpha      : COLOR;
+                float3 posOS      : TEXCOORD0; // before bending, for BurntAway
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             DepthVaryings vert(Attributes v)
             {
                 UNITY_SETUP_INSTANCE_ID(v);
                 float3 normalOS = float3(0, 1, 0);
-                NHAnimate(v.positionOS.xyz, normalOS, v.color.a, v.lashSide, v.flex, v.band);
                 DepthVaryings o;
+                UNITY_TRANSFER_INSTANCE_ID(v, o);
+                o.posOS = v.positionOS.xyz;
+                NHAnimate(v.positionOS.xyz, normalOS, v.color.a, v.lashSide, v.flex, v.band);
                 o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
                 o.alpha      = v.color.a;
                 return o;
             }
-            half4 frag(DepthVaryings i) : SV_Target { ClipMembrane(i.alpha, i.positionCS.xy, 0.45); return 0; } // as the colour pass
+            half4 frag(DepthVaryings i) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(i);
+                ClipMembrane(i.alpha, i.positionCS.xy, 0.45); // as the colour pass
+                if (BurntAway(i.posOS, i.alpha)) clip(-1);
+                return 0;
+            }
             ENDHLSL
         }
     }

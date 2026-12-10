@@ -55,6 +55,13 @@ namespace NaturalHistory.World
             land.Sort((a, b) => b.v.CompareTo(a.v));
             var caves = new HashSet<HexCell>();
             for (int i = 0; i < land.Count * CaveShare; i++) caves.Add(land[i].cell);
+            // and always under karst country, so a karst tile's caves go on below it
+            var karst = new HashSet<HexCell>();
+            foreach (var (cell, _) in land)
+            {
+                var (q, r) = cell.Coordinates.ToOffsetCoordinates();
+                if (KarstCountry(cell, q, r)) { karst.Add(cell); caves.Add(cell); }
+            }
 
             foreach (var cell in cells)
             {
@@ -84,7 +91,7 @@ namespace NaturalHistory.World
                     // Underground lakes: now and then (more often near surface lakes and wetlands) an
                     // inland tile holds groundwater, a basin of dark water in the plateau with nothing
                     // growing in it. Otherwise the land below is plain dry ground: no drowned valleys.
-                    if (!coast && odd < (lake ? -0.3f : -0.4f)) kind = UnderKind.Lakebed;
+                    if (!coast && !karst.Contains(cell) && odd < (lake ? -0.3f : -0.4f)) kind = UnderKind.Lakebed;
                 }
                 cell.SetUnder(kind, UnderFeature.None);
                 if (kind is UnderKind.Seabed or UnderKind.DeepSeabed) sea.Add((cell, Noise(cell, 0.35f, volcanoOff) + (kind == UnderKind.DeepSeabed ? 0.1f : 0f)));
