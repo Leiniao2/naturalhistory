@@ -18,10 +18,23 @@ namespace NaturalHistory.EditorTools
     [InitializeOnLoad]
     public static class EncyclopediaShotOnRequest
     {
-        private const string Request = "Temp/nh_encyclopedia.request", Out = "Temp/nh_encyclopedia";
+        private const string Request = "Temp/nh_encyclopedia.request";
+        private static string Out = "Temp/nh_encyclopedia"; // (-shotsOut <folder> from the command line: Temp goes when Unity quits)
         private const int Cols = 6, Thumb = 200;
 
         static EncyclopediaShotOnRequest() => EditorApplication.update += Tick;
+
+        // From the command line: Unity -batchmode -projectPath . -executeMethod
+        // NaturalHistory.EditorTools.EncyclopediaShotOnRequest.RunBatch -quit -shots "<what the request would list>"
+        public static void RunBatch()
+        {
+            var args = System.Environment.GetCommandLineArgs();
+            int i = System.Array.IndexOf(args, "-shots"), o = System.Array.IndexOf(args, "-shotsOut");
+            if (o >= 0 && o + 1 < args.Length) Out = args[o + 1];
+            Directory.CreateDirectory("Temp");
+            File.WriteAllText(Request, i >= 0 && i + 1 < args.Length ? args[i + 1] : "");
+            Tick();
+        }
 
         private static void Tick()
         {
@@ -43,14 +56,17 @@ namespace NaturalHistory.EditorTools
                         .Concat(Grounds.UnderFeatures.Keys.Select(f => ("under " + f, EncyclopediaPictures.Under(f)))));
                 if (all || args.Remove("disasters"))
                     Sheet("disasters", System.Enum.GetValues(typeof(Phenomenon)).Cast<Phenomenon>().Select(k => (k.ToString(), EncyclopediaPictures.Disaster(k))));
-                if (args.Count > 0)
-                    Sheet("picked", args.Select(id => PlantCatalog.All.FirstOrDefault(p => p.id == id)).Where(p => p != null)
-                                        .Select(p => ($"{p.layer} {p.form} {p.id}", EncyclopediaPictures.Plant(p))));
+                if (args.Count > 0) // "<id>" one plant, "stand:<id>" a forest tile of it
+                    Sheet("picked", args.Select(a => (stand: a.StartsWith("stand:"), plant: PlantCatalog.All.FirstOrDefault(p => p.id == (a.StartsWith("stand:") ? a.Substring(6) : a))))
+                                        .Where(x => x.plant != null)
+                                        .Select(x => ($"{(x.stand ? "stand" : x.plant.layer)} {x.plant.form} {x.plant.id}",
+                                                      x.stand ? EncyclopediaPictures.Stand(x.plant) : EncyclopediaPictures.Plant(x.plant))), full: true);
             }
             catch (System.Exception e) { File.WriteAllText($"{Out}/error.txt", e.ToString()); }
         }
 
-        private static void Sheet(string name, IEnumerable<(string what, EncyclopediaPictures.Picture picture)> shots)
+        // full: each picture also saved whole, <name>_<n>.png
+        private static void Sheet(string name, IEnumerable<(string what, EncyclopediaPictures.Picture picture)> shots, bool full = false)
         {
             var list = shots.ToList();
             int rows = Mathf.Max(1, (list.Count + Cols - 1) / Cols);
@@ -67,6 +83,7 @@ namespace NaturalHistory.EditorTools
                 log.Add($"{i}: {what}: {(tex == null ? "none" : $"{tex.width}x{tex.height}{(picture.Painted ? " painting" : "")}")} {time.ElapsedMilliseconds} ms");
                 if (tex == null) continue;
                 var read = Readable(tex);
+                if (full) File.WriteAllBytes($"{Out}/{name}_{i}.png", read.EncodeToPNG());
                 int col = i % Cols, row = rows - 1 - i / Cols;
                 for (int y = 0; y < Thumb; y++)
                 for (int x = 0; x < Thumb; x++)

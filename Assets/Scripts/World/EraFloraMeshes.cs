@@ -22,7 +22,6 @@ namespace NaturalHistory.World
         static readonly Color Horsetail      = new(0.38f, 0.52f, 0.22f);
         static readonly Color Moss           = new(0.30f, 0.46f, 0.16f);
         static readonly Color MossLight      = new(0.46f, 0.56f, 0.20f);
-        static readonly Color Sporangium     = new(0.62f, 0.45f, 0.20f);
         static readonly Color Rhynia         = new(0.42f, 0.54f, 0.24f);
         static readonly Color Glossopteris   = new(0.32f, 0.42f, 0.18f);
         static readonly Color GinkgoLeaf     = new(0.50f, 0.62f, 0.24f);
@@ -316,9 +315,10 @@ namespace NaturalHistory.World
             bool dense = canopy.form is "Palm" or "TreeFern" or "Calamites" or "Bamboo" or "Cycad" or "Mangrove" or "Lycopsid" or "Sigillaria";
             float apothem = 0.8660254f * size;
             smallBlobRadius = 0.09f * size;
-            // fewer, bigger trees, so each one reads as a tree with its own crown, blossom and fruit;
-            // the one nearest the middle is a big old tree of the dominant species
-            var trees = HexScatter(rng, Thinner(dense ? rng.Next(18, 24) : rng.Next(12, 16)), apothem * 0.95f, (dense ? 0.15f : 0.2f) * size * LandGap, new List<Vector2>(),
+            // a handful of trees, so each one reads as a tree with its own crown, blossom, fruit or
+            // spore cones (built in that much more detail: EarlyTrees.cs); the one nearest the middle
+            // is a big old tree of the dominant species
+            var trees = HexScatter(rng, dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (dense ? 0.17f : 0.22f) * size, new List<Vector2>(),
                                    0.2f * size * canopy.size, 0.35f * size * canopy.size); // (round a biowork: its crown clear of it, and of the view to it)
             int feature = 0;
             for (int i = 1; i < trees.Count; i++) if (trees[i].sqrMagnitude < trees[feature].sqrMagnitude) feature = i;
@@ -426,20 +426,20 @@ namespace NaturalHistory.World
         };
         static (float size, float density) AgeBoost(GeologicalAge age) => age switch
         {
-            <= GeologicalAge.Silurian      => (2.0f, 1.6f),
-            GeologicalAge.Devonian         => (1.7f, 1.5f),
-            GeologicalAge.Carboniferous    => (1.35f, 1.3f),
+            // (the first land plants a little fewer than they were (1.6 / 1.5 / 1.3) and bigger, each
+            // drawn in more detail with its spore sacs or cones)
+            <= GeologicalAge.Silurian      => (2.1f, 1.3f),
+            GeologicalAge.Devonian         => (1.85f, 1.2f),
+            GeologicalAge.Carboniferous    => (1.4f, 1.15f),
             GeologicalAge.Permian          => (1.25f, 1.2f),
             GeologicalAge.Triassic         => (1.1f, 1.1f),
             _                              => (1f, 0.5f), // Jurassic on: plants are big enough to see, so half as many
         };
-        // Land tiles in every period: 1.5x the trees, plants and flowers, packed
-        // a little closer so they all fit in the hex
+        // Land tiles in every period: 1.5x the ground plants and flowers, packed a little closer
+        // so they all fit in the hex (trees are a fixed handful a tile: CreatePlantStand)
         const float LandDensity = 1.5f;
         static readonly float LandGap = 1f / Mathf.Sqrt(LandDensity);
         static int Denser(int count) => Mathf.RoundToInt(count * AgeDensity * LandDensity);
-        // trees only ever get fewer than the base count from the age (later periods), never more
-        static int Thinner(int count) => Mathf.Max(1, Mathf.RoundToInt(count * Mathf.Min(AgeDensity, 1f) * LandDensity));
 
         // Where no plant may stand (a biowork's footprint, Bioworks): set while a tile's plants are
         // rebuilt round one, null otherwise
@@ -496,6 +496,7 @@ namespace NaturalHistory.World
         {
             int from = b.VertexCount;
             leafTint = plant.Tint;
+            SetSpores(plant);                           // its spore sacs' and cones' colour (EarlyTrees.cs)
             hasCrown = TryColor(plant.crown, out crownColor); // all-pink, red or purple crowns (PlantShapes.cs)
             switch (plant.form)
             {
@@ -527,10 +528,11 @@ namespace NaturalHistory.World
             b.StretchUp(from, root, WoodyStretch);      // trees stand taller over the ground plants
             ApplyAccent(b, from, plant);                // the species' own look (PlantLooks.cs)
             PaintCrown(b, from);                        // see PlantShapes.cs
-            AddFruitAndBlossom(b, rng, from, s, plant);
+            if (!DrawsOwnSpores(plant)) AddFruitAndBlossom(b, rng, from, s, plant);
             ApplyShape(b, rng, from, root, plant);
             hasCrown = false;
             leafTint = Color.white;
+            ClearSpores();
         }
 
         // One clump of a ground species; `size` is the cell size, `scale` an extra factor
@@ -543,6 +545,7 @@ namespace NaturalHistory.World
             float m = plant.size * scale * AgeSize * HerbScale * Range(rng, 0.8f, 1.15f);
             int from = b.VertexCount;
             leafTint = plant.form == "Flower" ? Color.white : plant.Tint; // flowers: the tint is the petal colour
+            SetSpores(plant);
             switch (plant.form)
             {
                 case "GroundFern":     AddShapedGroundFern(b, rng, root, size * 0.09f * m, plant.shape); break;
@@ -569,11 +572,12 @@ namespace NaturalHistory.World
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
-            if (plant.form != "Flower" && plant.shape != "Pads") // (herbs and prickly pears grow their own flowers)
+            if (plant.form != "Flower" && plant.shape != "Pads" && !DrawsOwnSpores(plant)) // (herbs and prickly pears grow their own flowers)
                 AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
             ApplyShape(b, rng, from, root, plant);
             MakeFlexible(b, from, root, Flexibility(plant.form), size);
             leafTint = Color.white;
+            ClearSpores();
         }
 
         // How much a ground plant's form bends in the wind (0 = stiff)
@@ -622,13 +626,28 @@ namespace NaturalHistory.World
         }
 
         // Clubmoss / spikemoss: upright little stems densely clad in tiny leaves
+        // (stems rising from a creeping base, each a bottle brush of tiny leaves, forking once near
+        // the top; with spore cones known, a cone on the tips)
         static void AddClubmoss(Builder b, System.Random rng, Vector3 root, float h)
         {
-            for (int i = rng.Next(4, 8); i > 0; i--)
+            var leaf = L(LycopsidLeaf);
+            for (int i = rng.Next(4, 7); i > 0; i--)
             {
-                var foot = root + new Vector3(Range(rng, -0.5f, 0.5f), 0f, Range(rng, -0.5f, 0.5f)) * h;
-                var tip  = foot + new Vector3(Range(rng, -0.15f, 0.15f) * h, Range(rng, 0.6f, 1f) * h, Range(rng, -0.15f, 0.15f) * h);
-                AddBlob(b, rng, (foot + tip) * 0.5f, 0.12f * h, 4f, 0, Shade(rng, L(LycopsidLeaf)));
+                var foot = root + new Vector3(Range(rng, -0.45f, 0.45f), 0f, Range(rng, -0.45f, 0.45f)) * h;
+                var fork = foot + new Vector3(Range(rng, -0.1f, 0.1f) * h, Range(rng, 0.4f, 0.6f) * h, Range(rng, -0.1f, 0.1f) * h);
+                var col = Shade(rng, leaf);
+                Stick(b, foot - Vector3.up * 0.01f * h, fork, 0.035f * h, col * 0.8f);
+                LeafyShoot(b, rng, foot, (fork - foot).normalized, (fork - foot).magnitude, col, 0.9f);
+                float a = Range(rng, 0f, Mathf.PI * 2f);
+                var side = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    if (k == 1 && rng.NextDouble() < 0.35) continue; // not every stem forks
+                    var d = (Vector3.up + side * k * 0.45f).normalized;
+                    float len = Range(rng, 0.3f, 0.45f) * h;
+                    LeafyShoot(b, rng, fork, d, len, col * 1.08f, 0.9f);
+                    if (showCones) Strobilus(b, rng, fork + d * len * 0.9f, d, 0.22f * h, 0.045f * h, Shade(rng, Sporangium, 0.08f));
+                }
             }
         }
 
@@ -1143,117 +1162,6 @@ namespace NaturalHistory.World
             AddCone(b, rng, top - Vector3.up * 0.005f * s, 0.02f * s, 0.045f * s, Shade(rng, CycadCone));
         }
 
-        // Lepidodendron, the giant club moss of the coal swamps: a tall, straight pole whose crown
-        // forks again and again into leafy shoots.
-        static void AddLepidodendron(Builder b, System.Random rng, Vector3 root, float s)
-        {
-            float h  = s * Range(rng, 0.7f, 0.95f);
-            var bark = Shade(rng, LycopsidBark);
-            var top  = root + new Vector3(Range(rng, -0.02f, 0.02f) * h, h, Range(rng, -0.02f, 0.02f) * h);
-            AddLimb(b, root - Vector3.up * 0.01f, top, 0.034f * s, 0.022f * s, bark);
-            AddCone(b, rng, root - Vector3.up * 0.01f * s, 0.05f * s, 0.06f * s, bark * 0.9f); // flared base
-            AddForks(b, rng, top, Vector3.up, 0.13f * s, 0.02f * s, 3, Range(rng, 0f, Mathf.PI * 2f), bark, s);
-        }
-
-        // Splits into two branches, each splitting again at right angles, ending in leaf tufts.
-        static void AddForks(Builder b, System.Random rng, Vector3 from, Vector3 dir, float length, float radius, int depth, float yaw, Color bark, float s)
-        {
-            var axis = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
-            for (int k = -1; k <= 1; k += 2)
-            {
-                float angle = Range(rng, 28f, 40f) * Mathf.Deg2Rad;
-                var d  = (dir * Mathf.Cos(angle) + axis * (k * Mathf.Sin(angle))).normalized;
-                var to = from + d * length * Range(rng, 0.85f, 1.1f);
-                AddLimb(b, from, to, radius, radius * 0.75f, bark);
-                if (depth > 1) AddForks(b, rng, to, d, length * 0.75f, radius * 0.72f, depth - 1, yaw + Mathf.PI * 0.5f, bark, s);
-                else AddBlob(b, rng, to + d * 0.02f * s, 0.032f * s, 1.3f, 0, Shade(rng, L(LycopsidLeaf)));
-            }
-        }
-
-        // Sigillaria: a thick ribbed pole (sometimes forked once) topped by brushes of grassy leaves.
-        static void AddSigillaria(Builder b, System.Random rng, Vector3 root, float s)
-        {
-            float h  = s * Range(rng, 0.5f, 0.7f);
-            var bark = Shade(rng, LycopsidBark * 1.08f);
-            var top  = root + Vector3.up * h;
-            AddLimb(b, root - Vector3.up * 0.01f, top, 0.04f * s, 0.032f * s, bark);
-            if (rng.NextDouble() < 0.4)
-            {
-                float yaw = Range(rng, 0f, Mathf.PI * 2f);
-                var axis  = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
-                for (int k = -1; k <= 1; k += 2)
-                {
-                    var tip = top + Vector3.up * 0.12f * s + axis * (k * 0.07f * s);
-                    AddLimb(b, top, tip, 0.028f * s, 0.024f * s, bark);
-                    AddLeafSpray(b, rng, tip, 0.1f * s, rng.Next(10, 14), L(LycopsidLeaf));
-                }
-            }
-            else AddLeafSpray(b, rng, top, 0.12f * s, rng.Next(13, 18), L(LycopsidLeaf));
-        }
-
-        // Calamites, the tree-sized horsetail: a jointed stem with whorls of needle leaves at each node.
-        static void AddCalamites(Builder b, System.Random rng, Vector3 root, float s)
-        {
-            float h   = s * Range(rng, 0.45f, 0.7f);
-            int nodes = rng.Next(5, 8);
-            var stem  = Shade(rng, CalamitesStem);
-            var prev  = root - Vector3.up * 0.01f;
-            for (int i = 1; i <= nodes; i++)
-            {
-                float t = i / (float)nodes;
-                var p   = root + Vector3.up * h * t;
-                float r = Mathf.Lerp(0.022f, 0.01f, t) * s;
-                AddLimb(b, prev, p, r * 1.05f, r, i % 2 == 0 ? stem : stem * 0.88f);
-                prev = p;
-                if (i < 2) continue;
-                int whorl  = rng.Next(6, 9);
-                float len  = Mathf.Lerp(0.1f, 0.035f, t) * s;
-                float rot  = Range(rng, 0f, Mathf.PI * 2f);
-                for (int k = 0; k < whorl; k++)
-                {
-                    float a = rot + k * Mathf.PI * 2f / whorl;
-                    var dir = new Vector3(Mathf.Sin(a) * 0.85f, 0.5f, Mathf.Cos(a) * 0.85f).normalized;
-                    AddLimb(b, p, p + dir * len, 0.005f * s, 0.001f * s, Shade(rng, L(Horsetail)));
-                }
-            }
-            AddCone(b, rng, prev, 0.01f * s, 0.04f * s, stem * 1.1f);
-        }
-
-        // Archaeopteris (Late Devonian), the first modern-looking tree: a conifer-like trunk with
-        // flat, fern-like branch systems.
-        static void AddArchaeopteris(Builder b, System.Random rng, Vector3 root, float s)
-        {
-            float h = s * Range(rng, 0.6f, 0.8f);
-            AddLimb(b, root - Vector3.up * 0.01f, root + Vector3.up * 0.9f * h, 0.032f * s, 0.012f * s, Shade(rng, Bark));
-            int tiers = rng.Next(5, 8);
-            for (int i = 0; i < tiers; i++)
-            {
-                float t    = i / (float)(tiers - 1);
-                var center = root + Vector3.up * Mathf.Lerp(0.28f, 0.84f, t) * h;
-                // a tier of flat, fern-like branch systems held out level, drooping at the ends
-                AddBoughTier(b, rng, center, Mathf.Lerp(0.19f, 0.08f, t) * s * Range(rng, 0.9f, 1.1f), Mathf.Lerp(0.1f, 0.08f, t) * h,
-                             Color.Lerp(L(FernDark), L(FernGreen), t));
-            }
-        }
-
-        // Wattieza (Middle Devonian), the earliest known tree: a pole with a shaving-brush crown of branches.
-        static void AddWattieza(Builder b, System.Random rng, Vector3 root, float s)
-        {
-            float h = s * Range(rng, 0.4f, 0.55f);
-            var top = root + Vector3.up * h;
-            AddLimb(b, root - Vector3.up * 0.01f, top, 0.03f * s, 0.024f * s, Shade(rng, FernTrunk * 1.2f));
-            int branches = rng.Next(8, 11);
-            float rot = Range(rng, 0f, Mathf.PI * 2f);
-            for (int k = 0; k < branches; k++)
-            {
-                float a = rot + k * Mathf.PI * 2f / branches, e = Range(rng, 0.7f, 1.2f);
-                var dir = new Vector3(Mathf.Sin(a) * Mathf.Cos(e), Mathf.Sin(e), Mathf.Cos(a) * Mathf.Cos(e));
-                var tip = top + dir * 0.09f * s * Range(rng, 0.8f, 1.15f);
-                AddLimb(b, top, tip, 0.008f * s, 0.005f * s, Shade(rng, L(FernGreen) * 0.8f));
-                AddBlob(b, rng, tip, 0.022f * s, 0.8f, 0, Shade(rng, L(FernGreen)));
-            }
-        }
-
         // Cordaites: a tall, slender trunk with a few branches ending in clusters of strap-shaped leaves.
         static void AddCordaites(Builder b, System.Random rng, Vector3 root, float s)
         {
@@ -1339,7 +1247,7 @@ namespace NaturalHistory.World
                 var foot = root + new Vector3(Range(rng, -0.4f, 0.4f), 0f, Range(rng, -0.4f, 0.4f)) * height;
                 var tip  = foot + new Vector3(Range(rng, -0.1f, 0.1f) * height, Range(rng, 0.6f, 1f) * height, Range(rng, -0.1f, 0.1f) * height);
                 AddLimb(b, foot - Vector3.up * 0.005f, tip, 0.06f * height, 0.03f * height, Shade(rng, color));
-                AddCone(b, rng, tip, 0.04f * height, 0.1f * height, Shade(rng, Sporangium)); // spore cone
+                Strobilus(b, rng, tip, (tip - foot).normalized, 0.11f * height, 0.04f * height, Shade(rng, Sporangium, 0.08f)); // spore cone
             }
         }
 
@@ -1361,7 +1269,7 @@ namespace NaturalHistory.World
                 {
                     var tip = fork + side * k + Vector3.up * 0.4f * h;
                     AddLimb(b, fork, tip, 0.06f * h, 0.05f * h, green);
-                    AddBlob(b, rng, tip, 0.1f * h, 1f, 0, Shade(rng, Sporangium));
+                    SporeBall(b, rng, tip, 0.1f * h, 1f);
                 }
             }
         }

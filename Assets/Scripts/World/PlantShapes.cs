@@ -584,6 +584,7 @@ namespace NaturalHistory.World
             bool bloom = TryColor(plant.blossom, out var petal);
             bool fruit = TryColor(plant.fruit, out var fruitColor);
             if (!bloom && !fruit) return;
+            s *= 1.2f; // a fifth bigger than they were, so a tile's few trees show them off
 
             var top = new List<int>();   // leafy, facing up
             var side = new List<int>();  // leafy, facing out or down
@@ -606,7 +607,7 @@ namespace NaturalHistory.World
             {
                 // flowers in little clusters over the upper crown, each with a paler or golden heart
                 var heart = petal.grayscale > 0.6f ? new Color(0.98f, 0.82f, 0.25f) : Color.Lerp(petal, Color.white, 0.6f);
-                for (int i = 0, n = rng.Next(14, 22); i < n; i++)
+                for (int i = 0, n = rng.Next(18, 28); i < n; i++)
                 {
                     int v = Pick(rng.NextDouble() < 0.75 ? top : side);
                     var at = b.Vertex(v) + b.Normal(v) * 0.01f * s;
@@ -688,6 +689,28 @@ namespace NaturalHistory.World
                         int v = Pick(top);
                         var at = b.Vertex(v) + Vector3.up * 0.016f * s;
                         AddGem(b, at, new Vector3(0.009f, 0.02f, 0.009f) * s, fruitColor * Range(rng, 0.9f, 1.15f), Vector3.up);
+                    }
+                    break;
+                case "Sori": // ferns: rows of ripe spore clusters on the fronds (shown on top, to be seen from above)
+                    for (int i = 0, n = rng.Next(16, 26); i < n; i++)
+                    {
+                        int v = Pick(top);
+                        var nrm = b.Normal(v);
+                        var (u, w) = Across(nrm);
+                        var at = b.Vertex(v) + nrm * 0.003f * s;
+                        for (int k = 0, m = rng.Next(2, 4); k < m; k++)
+                            AddGem(b, at + (u * (k - 1) * 0.011f + w * Range(rng, -0.004f, 0.004f)) * s, new Vector3(0.005f, 0.0025f, 0.005f) * s,
+                                   fruitColor * Range(rng, 0.9f, 1.1f), nrm);
+                    }
+                    break;
+                case "Sporangia": // the first land plants, mosses and liverworts: capsules on slender stalks
+                    for (int i = 0, n = rng.Next(5, 9); i < n; i++)
+                    {
+                        int v = Pick(top);
+                        var at = b.Vertex(v);
+                        var tip = at + (Vector3.up + new Vector3(Range(rng, -0.25f, 0.25f), 0f, Range(rng, -0.25f, 0.25f))).normalized * Range(rng, 0.025f, 0.04f) * s;
+                        AddLimb(b, at, tip, 0.0012f * s, 0.001f * s, Color.Lerp(fruitColor, new Color(0.45f, 0.35f, 0.2f), 0.5f));
+                        AddGem(b, tip, new Vector3(0.005f, 0.008f, 0.005f) * s, fruitColor * Range(rng, 0.9f, 1.1f), Vector3.up);
                     }
                     break;
                 case "Pod": // long hanging pods (kapok, acacia, glossopterids)

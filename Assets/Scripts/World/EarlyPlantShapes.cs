@@ -55,7 +55,7 @@ namespace NaturalHistory.World
                         var foot = root + new Vector3(Range(rng, -0.6f, 0.6f), 0.2f, Range(rng, -0.6f, 0.6f)) * r;
                         var tip  = foot + new Vector3(Range(rng, -0.15f, 0.15f), Range(rng, 0.9f, 1.4f), Range(rng, -0.15f, 0.15f)) * r;
                         AddLimb(b, foot, tip, 0.025f * r, 0.02f * r, Shade(rng, HornTip));
-                        AddBlob(b, rng, tip, 0.1f * r, 1.6f, 0, Shade(rng, Sporangium));
+                        SporeBall(b, rng, tip, 0.1f * r, 1.6f);
                     }
                     break;
                 default: // "Cushion"
@@ -91,7 +91,7 @@ namespace NaturalHistory.World
                         AddBlob(b, rng, at, 0.09f * h, 0.8f, 0, green * 0.85f); // lumpy base
                         var tip = at + new Vector3(Range(rng, -0.1f, 0.1f) * h, Range(rng, 0.45f, 0.7f) * h, Range(rng, -0.1f, 0.1f) * h);
                         AddLimb(b, at, tip, 0.05f * h, 0.04f * h, green);
-                        AddBlob(b, rng, tip, 0.08f * h, 1.4f, 0, Shade(rng, Sporangium));
+                        SporeBall(b, rng, tip, 0.08f * h, 1.4f);
                     }
                     break;
                 }
@@ -132,7 +132,7 @@ namespace NaturalHistory.World
                             float a = Range(rng, 0f, Mathf.PI * 2f);
                             var end = at + new Vector3(Mathf.Cos(a) * 0.12f * h, 0.05f * h, Mathf.Sin(a) * 0.12f * h);
                             AddLimb(b, at, end, 0.03f * h, 0.025f * h, green);
-                            AddBlob(b, rng, end, 0.1f * h, 0.55f, 0, Shade(rng, Sporangium));
+                            SporeBall(b, rng, end, 0.1f * h, 0.55f);
                         }
                     }
                     break;
@@ -149,8 +149,7 @@ namespace NaturalHistory.World
                             var tip = fork + side * k + up * 0.35f * h;
                             AddLimb(b, fork, tip, 0.055f * h, 0.045f * h, green);
                             for (int c = 0, m = rng.Next(4, 7); c < m; c++)
-                                AddBlob(b, rng, tip + new Vector3(Range(rng, -1f, 1f), Range(rng, 0f, 0.8f), Range(rng, -1f, 1f)) * 0.06f * h,
-                                        0.055f * h, 1.3f, 0, Shade(rng, Sporangium));
+                                SporeBall(b, rng, tip + new Vector3(Range(rng, -1f, 1f), Range(rng, 0f, 0.8f), Range(rng, -1f, 1f)) * 0.06f * h, 0.055f * h, 1.3f);
                         }
                     }
                     break;
@@ -194,7 +193,7 @@ namespace NaturalHistory.World
                         for (int k = 0; k < 5; k++)
                         {
                             var at = Vector3.Lerp(foot, tip, 0.55f + k * 0.09f);
-                            AddBlob(b, rng, at + (k % 2 == 0 ? side : -side), 0.055f * h, 0.8f, 0, Shade(rng, Sporangium));
+                            SporeBall(b, rng, at + (k % 2 == 0 ? side : -side), 0.055f * h, 0.8f);
                         }
                     }
                     break;
@@ -216,7 +215,7 @@ namespace NaturalHistory.World
                     AddBlob(b, rng, root + up * 0.06f * h, 0.14f * h, 0.6f, 0, Shade(rng, Bark) * 1.2f); // bulb-like base
                     AddLimb(b, root, tip, 0.09f * h, 0.07f * h, Shade(rng, Bark) * 1.3f);
                     AddLeafSpray(b, rng, tip, 0.35f * h, rng.Next(10, 15), leafy);
-                    AddCone(b, rng, tip, 0.06f * h, 0.2f * h, Shade(rng, Sporangium));
+                    Strobilus(b, rng, tip, Vector3.up, 0.22f * h, 0.06f * h, Shade(rng, Sporangium, 0.08f));
                     break;
                 }
                 case "Quill": // quillwort-like (Annalepis, Isoetes): a squat corm with a tuft of long, stiff leaves
@@ -258,8 +257,7 @@ namespace NaturalHistory.World
                             var end = at + new Vector3(Mathf.Cos(a) * reach, 0.12f * h, Mathf.Sin(a) * reach);
                             AddLimb(b, at, end, 0.02f * h, 0.012f * h, stem);
                             for (int s = 0; s < 3; s++)
-                                AddBlob(b, rng, end + new Vector3(Range(rng, -1f, 1f), Range(rng, -0.6f, 0.2f), Range(rng, -1f, 1f)) * 0.03f * h,
-                                        0.025f * h, 1.6f, 0, Shade(rng, Sporangium));
+                                SporeBall(b, rng, end + new Vector3(Range(rng, -1f, 1f), Range(rng, -0.6f, 0.2f), Range(rng, -1f, 1f)) * 0.03f * h, 0.025f * h, 1.6f);
                         }
                     }
                     break;
@@ -342,7 +340,7 @@ namespace NaturalHistory.World
         {
             var tip = foot + axis;
             AddLimb(b, foot, tip, radius, radius * 0.8f, green);
-            if (levels == 0) { AddBlob(b, rng, tip + axis.normalized * sac * 0.5f, sac * 0.5f, squash, 0, Shade(rng, Sporangium)); return; }
+            if (levels == 0) { SporeBall(b, rng, tip + axis.normalized * sac * 0.5f, sac * 0.5f, squash); return; }
             float a = Range(rng, 0f, Mathf.PI * 2f);
             var side = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * axis.magnitude * 0.45f;
             for (int k = -1; k <= 1; k += 2)

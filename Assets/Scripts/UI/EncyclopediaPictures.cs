@@ -79,6 +79,16 @@ namespace NaturalHistory.UI
         public static Picture Plant(PlantDefinition p) =>
             new($"plant|{p.id}", PlantView, () => One(MapFeatureMeshes.CreateSpecimen(p, Rng(p.id))));
 
+        // A forest tile of one canopy species over its period's commonest understory, as the map
+        // builds it in the species' first period (the encyclopedia render tool's "stand:<id>")
+        public static Picture Stand(PlantDefinition p) => new($"stand|{p.id}", TileView, () =>
+        {
+            var age = p.First;
+            var under = Typical(age, q => q.layer == "ground" && q.terrains.Exists(t => p.terrains.Contains(t))).FirstOrDefault();
+            var stand = InAge(age, () => MapFeatureMeshes.CreatePlantStand(Rng(p.id), 1f, p, null, under));
+            return new List<Mesh> { Tile(LandGround, 0.08f, -0.005f), stand };
+        });
+
         public static Picture Biowork(BioworkDefinition w) => new($"work|{w.id}", TileView, () =>
         {
             // sea works on a tile of sea bed, the rest (and the beaver pond's and gator hole's
