@@ -69,6 +69,14 @@ namespace NaturalHistory.World
         // ...but never past this (in cells): a long slim body (a lizard, a millipede) has a small
         // silhouette for its length too, yet its length already shows
         private const float MaxVisibleSpan       = 1f;
+        // Small insects (ants, termites, mosquitoes, ladybirds, fleas) are held up by the minimums
+        // above and, being thin, enlarged for their silhouette too, which drew a 2 mm ant a whole
+        // tile wide, bigger than a 7 cm cockroach. For insects the minimums are cut to a third up
+        // to SmallInsectCm, easing back to the full minimums at LargeInsectCm (on a log scale), so
+        // the bigger insects, which their real size already holds up, are drawn as before.
+        private const float SmallInsectScale     = 1f / 3f;
+        private const float SmallInsectCm        = 1.5f;
+        private const float LargeInsectCm        = 8f;
         private const float ReserveSpan          = 0.9f; // bigger than this: keep neighbouring tiles free
         // Each species shows several wild colonies spread over its habitat, so browsing the map shows
         // the age's diversity everywhere, not only once near the start. Ages with few species get more
@@ -990,7 +998,8 @@ namespace NaturalHistory.World
             memberSpan = Mathf.Max(memberSpan * microbe, sizeSpan);
             if (def.mapScale > 0f) memberSpan *= def.mapScale; // per-model framing (tall perch, wide web...)
             memberSpan = SoftCap(memberSpan);
-            float least = style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan;
+            float insect = InsectMinimums(def);
+            float least = (style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan) * insect;
             memberSpan = Mathf.Max(memberSpan, least * microbe);
             if (memberSpan < MinVertebrateSpan && Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate"))
             {
@@ -1001,12 +1010,21 @@ namespace NaturalHistory.World
             boost = VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan * (least / MinSpan) * microbe);
             if (boost > 1f)
             {
-                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan), MaxSpan);
+                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan * insect), MaxSpan);
                 boost = enlarged / memberSpan;
                 count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(boost)));
                 memberSpan = enlarged;
             }
             return memberSpan;
+        }
+
+        // What the minimum sizes are multiplied by for this species: SmallInsectScale for small
+        // insects, back to 1 for big ones and everything else
+        private static float InsectMinimums(SpeciesDefinition def)
+        {
+            if (def == null || def.sizeCm <= 0f || !Evolution.EvolutionData.TagsOf(def).Contains("Insect")) return 1f;
+            float t = Mathf.InverseLerp(Mathf.Log(SmallInsectCm), Mathf.Log(LargeInsectCm), Mathf.Log(def.sizeCm));
+            return Mathf.Lerp(SmallInsectScale, 1f, t);
         }
 
         // Up to SoftSpan as it is; beyond, eased onto MaxSpan (never reaching it): SoftRange more

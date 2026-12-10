@@ -69,19 +69,23 @@ def veins(pos, seed=1, preset=None, n_long=8, forks=0.5, cross=0.03, open_cells=
             s = max(0.0, min(1.0, (u - u0) / max(u_end - u0, 1e-4)))
             bend = s ** (1.2 if fan else 1.7)
             v = v0 + (v_end - v0) * bend
-            v += noise.noise(Vector((u * 4.0, k * 1.7, seed * 0.37))) * wobble * math.sin(math.pi * s)
+            v += (noise.noise(Vector((u * 4.0, k * 1.7, seed * 0.37))) * wobble
+                  + noise.noise(Vector((u * 1.3, k * 2.9 + 5.1, seed * 0.53))) * wobble * 1.8) * math.sin(math.pi * s)
             vs.append(max(0.0, min(1.0, v if u <= u_end else v_end)))
         return vs
 
     rails = []  # (v(u) list, drawn from u, drawn to u, width)
+    # uneven fields: each vein's place at the root and its end on the margin jittered by up to a
+    # third of the gap to its neighbours, so no two fields are the same width
+    jit = [rnd.uniform(-0.35, 0.35) for _ in range(n_long)]
     for k in range(n_long):
-        f = (k + 1) / (n_long + 1)
+        f = (k + 1 + jit[k]) / (n_long + 1)
         v0 = (0.04 + 0.30 * f ** 1.2) if fan else (0.03 + 0.55 * f ** 1.3)
         # where it ends: the front ones near the tip, the back ones along the trailing edge
         if f < 0.55:
-            u_end, v_end = 1.0, min(1.0, f * 1.25 + rnd.uniform(-0.03, 0.03))
+            u_end, v_end = 1.0, min(1.0, f * 1.25 + rnd.uniform(-0.06, 0.06))
         else:
-            u_end, v_end = 1.0 - (f - 0.55) / 0.45 * (0.55 if fan else 0.72) + rnd.uniform(-0.03, 0.03), 1.0
+            u_end, v_end = 1.0 - (f - 0.55) / 0.45 * (0.55 if fan else 0.72) + rnd.uniform(-0.07, 0.07), 1.0
         vs = curve(v0, u_end, v_end, k)
         rails.append((vs, 0.02, u_end, 1.0 if k < 3 else 0.8))
         if rnd.random() < forks and k > 0:  # a fork toward the margin: a branch behind it
@@ -109,6 +113,7 @@ def veins(pos, seed=1, preset=None, n_long=8, forks=0.5, cross=0.03, open_cells=
             out.append((pts, w))
 
     budget = [max_cross]
+    ends = {}  # crossveins' ends on each vein (by id of its v list), for the stagger
 
     def gap(a, b, i):
         return (P(U[i], b[i]) - P(U[i], a[i])).length
@@ -118,29 +123,50 @@ def veins(pos, seed=1, preset=None, n_long=8, forks=0.5, cross=0.03, open_cells=
         leaving fields too wide for one crossvein to a vein run down their middle."""
         wide = lambda i: where(i) and level < depth and gap(a, b, i) > open_cells * step
         if any(wide(i) for i in range(len(U))):
-            t0 = rnd.uniform(0.42, 0.58)
-            mid = [a[i] + (b[i] - a[i]) * (t0 + noise.noise(Vector((U[i] * 3.0, level * 2.3 + t0 * 7, seed))) * 0.12)
+            t0 = rnd.uniform(0.36, 0.64)
+            mid = [a[i] + (b[i] - a[i]) * (t0 + noise.noise(Vector((U[i] * 3.0, level * 2.3 + t0 * 7, seed))) * 0.22)
                    for i in range(len(U))]
             run = [(U[i], mid[i]) for i in range(len(U)) if wide(i)]
             if len(run) > 2:
                 out.append((run, 0.45))
             ladder(a, mid, level + 1, wide)
             ladder(mid, b, level + 1, wide)
-        travelled, next_at = 0.0, step * rnd.uniform(0.3, 1.0)
+        # Not a ruled ladder: each field has its own density and lean, the spacing drifts along it,
+        # every crossvein slants and bows its own way, now and then one is missing, and they keep
+        # clear of the crossveins on the other side of the shared vein, so the cells are staggered
+        # like bricks and read as uneven polygons rather than a screen.
+        dens = rnd.uniform(0.75, 1.3)
+        lean = rnd.uniform(-0.35, 0.35)
+        ua = [u for u, _ in ends.get(id(a), [])]
+        mine = ends.setdefault(id(b), [])
+
+        def spacing(i):
+            return step * dens * rnd.uniform(0.55, 1.6) * (1.0 + 0.35 * noise.noise(Vector((U[i] * 2.2, level * 3.1 + dens * 5, seed * 0.71))))
+        travelled, next_at = 0.0, spacing(0) * rnd.uniform(0.3, 1.0)
         for i in range(1, len(U)):
             travelled += (P(U[i], a[i]) - P(U[i - 1], a[i - 1])).length
             if travelled < next_at:
                 continue
-            next_at = travelled + step * rnd.uniform(0.6, 1.45)
-            if not where(i) or wide(i) or U[i] < 0.04:
+            next_at = travelled + spacing(i)
+            if not where(i) or wide(i) or U[i] < 0.04 or rnd.random() < 0.07:
                 continue
             g = gap(a, b, i)
             if g < step * 0.3:
                 continue
-            j = max(0, min(len(U) - 1, i + rnd.choice((-1, 0, 0, 0, 1))))  # slanting now and then
-            du = rnd.uniform(-0.25, 0.25) * step / span
-            m = ((U[i] + U[j]) / 2 + du, (a[i] + b[j]) / 2)
-            out.append(([(U[i], a[i]), m, (U[j], b[j])], 0.3))
+            # stagger: off a crossvein just across vein a
+            near = [u for u in ua if abs(u - U[i]) * span < step * 0.3]
+            if near:
+                i = max(1, min(len(U) - 1, i + (1 if U[i] >= near[0] else -1)))
+            # slant: the far end shifted along the wing by up to ~35 degrees, plus the field's lean
+            du_end = (lean + rnd.uniform(-0.45, 0.45)) * g / span
+            uj = max(U[0], min(U[-1], U[i] + du_end))
+            j = min(range(len(U)), key=lambda q: abs(U[q] - uj))
+            if not where(j):
+                j = i
+            bow = rnd.uniform(-0.3, 0.3) * g / span
+            m = ((U[i] + U[j]) / 2 + bow, a[i] + (b[j] - a[i]) * rnd.uniform(0.35, 0.65))
+            out.append(([(U[i], a[i]), m, (U[j], b[j])], 0.3 * rnd.uniform(0.8, 1.2)))
+            mine.append((U[j], b[j]))
             budget[0] -= 1
             if budget[0] <= 0:
                 return
