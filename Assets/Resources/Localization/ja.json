@@ -39063,6 +39063,34 @@
   {
    "k": "Hydrothermal field",
    "v": "熱水域"
+  },
+  {
+   "k": "A sandstorm sweeps across {0} tiles of {1}",
+   "v": "砂嵐が{1}の {0} マスを吹き抜ける"
+  },
+  {
+   "k": "A blizzard rages across {0} tiles of {1}",
+   "v": "猛吹雪が{1}の {0} マスに吹き荒れる"
+  },
+  {
+   "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
+   "v": "吹き抜けた他のマスにいる群れはHPの {0}% を失う"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
+   "v": "凍てつく土地が続く限り、{0}〜{1} マスを吹き抜ける"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the desert runs",
+   "v": "砂漠が続く限り、{0}〜{1} マスを吹き抜ける"
+  },
+  {
+   "k": "Snow lies on the plants it swept over for {0} turns",
+   "v": "吹き抜けたマスの植物には {0} ターンの間雪が積もる"
+  },
+  {
+   "k": "Sand and dust coat the plants it swept over for {0} turns",
+   "v": "吹き抜けたマスの植物は {0} ターンの間砂埃をかぶる"
   }
  ]
 }

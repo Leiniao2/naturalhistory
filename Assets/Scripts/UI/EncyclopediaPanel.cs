@@ -403,12 +403,25 @@ namespace NaturalHistory.UI
         {
             int Pct(float f) => Mathf.RoundToInt(f * 100f);
             bool slide = k is Phenomenon.Rockslide or Phenomenon.Avalanche;
+            bool storm = k is Phenomenon.Blizzard or Phenomenon.Sandstorm;
             var lines = k == Phenomenon.Wildfire
                 ? new List<string>
                 {
                     Loc.F("Every group on the tiles it burns loses {0}% of its HP", Pct(DisasterEffects.Ring)),
                     Loc.F("It burns 1 to {0} tiles, as far as the plants around carry it", NaturalEvents.MaxFire),
                     Loc.T("The burnt land stays black for a while before the plants grow back"),
+                }
+                : storm
+                ? new List<string>
+                {
+                    Loc.T("Every group on the tile it strikes loses all its HP"),
+                    Loc.F("Every group on the other tiles it sweeps over loses {0}% of its HP", Pct(DisasterEffects.Ring)),
+                    k == Phenomenon.Blizzard
+                        ? Loc.F("It sweeps over {0} to {1} tiles, as far as the freezing land runs", NaturalEvents.MinStorm, NaturalEvents.MaxStorm)
+                        : Loc.F("It sweeps over {0} to {1} tiles, as far as the desert runs", NaturalEvents.MinStorm, NaturalEvents.MaxStorm),
+                    k == Phenomenon.Blizzard
+                        ? Loc.F("Snow lies on the plants it swept over for {0} turns", StormTraces.Turns)
+                        : Loc.F("Sand and dust coat the plants it swept over for {0} turns", StormTraces.Turns),
                 }
                 : new List<string>
                 {

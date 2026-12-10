@@ -603,8 +603,10 @@ namespace NaturalHistory.World
 
         private void RedrawAll() { foreach (var w in works) Show(w); }
 
-        // The work's model on its tile (BioworkMeshes); in the sea a reef shows from above and on the seabed
+        // The work's model on its tile (BioworkMeshes); in the sea a reef shows from above and on the
+        // seabed, but a worked sea or lake floor only down there, in the under view
         private static Material material;
+        private static readonly HashSet<string> FloorOnly = new() { "bioturbated_seabed" };
 
         private void Show(Biowork work)
         {
@@ -621,12 +623,13 @@ namespace NaturalHistory.World
             int seed = grid.WorldSeed ^ (work.Col * 7919 + work.Row * 104729) ^ work.Definition.id.GetHashCode();
             bool sea = cell.IsWater;
             var look = BioworkLook.For(work.Definition, work.Builder);
-            var surfaceMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed), grid.CellSize, age, sea,
+            bool floorOnly = sea && FloorOnly.Contains(work.Definition.id); // nothing of it on the water's surface
+            var surfaceMesh = floorOnly ? null : MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed), grid.CellSize, age, sea,
                                                              sea ? null : p => grid.GroundAt(cell, p), look);
             var surface = Part(root.transform, "Surface", cell.SurfaceHeight, surfaceMesh);
             GameObject under = null;
             Mesh underMesh = null;
-            if (sea && cell.Terrain.kind == TerrainKind.SaltWater)
+            if (sea && (cell.Terrain.kind == TerrainKind.SaltWater || floorOnly))
             {
                 underMesh = MapFeatureMeshes.CreateBiowork(work.Definition.id, new System.Random(seed + 1), grid.CellSize, age, sea, null, look);
                 under = Part(root.transform, "Under", grid.UnderSurface(cell), underMesh);

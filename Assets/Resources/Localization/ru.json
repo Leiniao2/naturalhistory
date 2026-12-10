@@ -38007,6 +38007,34 @@
   {
    "k": "Hydrothermal field",
    "v": "Гидротермальное поле"
+  },
+  {
+   "k": "A sandstorm sweeps across {0} tiles of {1}",
+   "v": "Песчаная буря проносится над {0} клетками, местность «{1}»"
+  },
+  {
+   "k": "A blizzard rages across {0} tiles of {1}",
+   "v": "Метель бушует над {0} клетками, местность «{1}»"
+  },
+  {
+   "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
+   "v": "Все группы на остальных клетках, над которыми она проходит, теряют {0}% ОЗ"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
+   "v": "Проходит над {0}–{1} клетками, докуда тянется мёрзлая земля"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the desert runs",
+   "v": "Проходит над {0}–{1} клетками, докуда тянется пустыня"
+  },
+  {
+   "k": "Snow lies on the plants it swept over for {0} turns",
+   "v": "Снег лежит на растениях, над которыми она прошла, {0} ходов"
+  },
+  {
+   "k": "Sand and dust coat the plants it swept over for {0} turns",
+   "v": "Песок и пыль покрывают растения, над которыми она прошла, {0} ходов"
   }
  ]
 }

@@ -12,7 +12,8 @@ namespace NaturalHistory.World
     // What a natural event (NaturalEvents.Struck) does to the animals on the tiles it hits. On the
     // tile it strikes hardest (the event's own tile; for a rockslide or avalanche the tile below the
     // slope) every group loses all its HP; on the rest of the tiles it hits (the ring around that
-    // one, and a flood's river, a tsunami's low coast, a calving glacier's sea) half its maximum HP,
+    // one, and a flood's river, a tsunami's low coast, a calving glacier's sea; for a sandstorm or
+    // blizzard, the other tiles it sweeps over instead of the ring) half its maximum HP,
     // or three quarters for the layer an event hits hardest: winds (tornadoes, sandstorms,
     // blizzards) the fliers and animals in the sky, tsunamis everything living in the water,
     // earthquakes the animals underground and in the soil. A wildfire has no worst tile: every group

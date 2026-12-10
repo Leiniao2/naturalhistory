@@ -158,6 +158,7 @@ namespace NaturalHistory.World
             groves.Clear();
             worked.Clear();
             burnt.Clear();
+            coated.Clear();
             cratered.Clear();
             DestroyMesh(sharedHexMesh);
             sharedHexMesh = null;
@@ -1202,6 +1203,33 @@ namespace NaturalHistory.World
             block.SetVector(BurnId, burn);
             r.SetPropertyBlock(block);
         }
+
+        // Snow or dust a storm left on a tile's plants (StormTraces), on the surface only (MapFeature
+        // _Coat: rgb its colour, a how much; _CoatHow: x how much reaches faces that don't face up,
+        // y its strongest cover)
+        private readonly Dictionary<HexCell, (Vector4 coat, Vector4 how)> coated = new();
+        private static readonly int CoatId = Shader.PropertyToID("_Coat"), CoatHowId = Shader.PropertyToID("_CoatHow");
+
+        public void SetCoat(HexCell cell, Color colour, float amount, float sides, float strength)
+        {
+            if (cell == null) return;
+            var coat = new Vector4(colour.r, colour.g, colour.b, Mathf.Clamp01(amount));
+            var how  = new Vector4(sides, strength, 0f, 0f);
+            if (coat.w > 0f) coated[cell] = (coat, how); else coated.Remove(cell);
+            foreach (var go in featureObjects) CoatPlantProp(go, cell, coat, how);
+        }
+
+        private void CoatPlantProp(GameObject go, HexCell cell, Vector4 coat, Vector4 how)
+        {
+            if (go == null || go.transform.parent != cell.transform || !plantProps.Contains(go)) return;
+            if (!go.TryGetComponent<MeshRenderer>(out var r)) return;
+            var block = new MaterialPropertyBlock();
+            r.GetPropertyBlock(block);
+            block.SetVector(CoatId, coat);
+            block.SetVector(CoatHowId, how);
+            r.SetPropertyBlock(block);
+        }
+
         public void SetWorkedPlants(HexCell cell, bool surface, bool under) => SetHidden(worked, cell, surface, under);
         public bool HasGrove(HexCell cell) => cell != null && groves.ContainsKey(cell);
 
@@ -1224,6 +1252,7 @@ namespace NaturalHistory.World
             plantProps.Add(go);
             if (PlantsHidden(cell, under)) HidePlantProp(go, cell, true);
             if (!under && burnt.TryGetValue(cell, out var burn)) BurnPlantProp(go, cell, burn);
+            if (!under && coated.TryGetValue(cell, out var coat)) CoatPlantProp(go, cell, coat.coat, coat.how);
         }
 
         // The renderer only: the under view turns the props' objects on and off

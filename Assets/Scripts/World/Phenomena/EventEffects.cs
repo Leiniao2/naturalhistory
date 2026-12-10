@@ -592,37 +592,119 @@ namespace NaturalHistory.World
         }
     }
 
-    // ---- Sandstorm: a towering, billowing wall of sand rolls across the desert, sand streaming
-    // along the ground ahead of it. The wall is built of lumpy, lopsided clumps of dust of all
-    // sizes, stretched by the wind and churning as they go, with ragged wisps torn off its top and
-    // sides, so it reads as a boiling cloud rather than a heap of balls.
+    // ---- Storms (sandstorms, blizzards): what both share. They sweep over a stretch of tiles
+    // (NaturalEvents.StormArea, the event's own tile first): their centres in this tile's space, how
+    // they lie along and across the wind, and the snow or dust they leave on each tile's plants as
+    // they pass (StormTraces.Settle).
 
-    public class SandstormFx : PhenomenonFx
+    public abstract class StormFx : PhenomenonFx
     {
+        public List<HexCell> area = new();
         public Vector3 wind = Vector3.right;
-        private Part[] wall, wisps, streaks;
-        private Vector3[] home, stretch, wispHome, streakHome;
+        protected Vector3[] centres;
+        protected Vector3 across;           // the wind turned a quarter: across the storm's path
+        protected float alongMin, alongMax; // the tiles' centres along the wind
+        protected float acrossMin, acrossMax;
+
+        protected void Footprint()
+        {
+            if (area == null || area.Count == 0) area = new List<HexCell> { cell };
+            wind = new Vector3(wind.x, 0f, wind.z);
+            wind = wind.sqrMagnitude > 1e-6f ? wind.normalized : Vector3.right;
+            across = Vector3.Cross(Vector3.up, wind);
+            centres = new Vector3[area.Count];
+            alongMin = acrossMin = float.MaxValue;
+            alongMax = acrossMax = float.MinValue;
+            for (int i = 0; i < area.Count; i++)
+            {
+                centres[i] = Toward(area[i]);
+                float a = Vector3.Dot(centres[i], wind), c = Vector3.Dot(centres[i], across);
+                alongMin  = Mathf.Min(alongMin, a);  alongMax  = Mathf.Max(alongMax, a);
+                acrossMin = Mathf.Min(acrossMin, c); acrossMax = Mathf.Max(acrossMax, c);
+            }
+        }
+
+        protected float Along(int i) => Vector3.Dot(centres[i], wind);
+
+        // 0 for the tile furthest upwind, 1 for the one furthest downwind
+        protected float Downwind(int i) => alongMax - alongMin < 0.01f * s ? 0f : (Along(i) - alongMin) / (alongMax - alongMin);
+
+        // 1 over the storm's tiles, fading to 0 within `margin` beyond their rims
+        protected float Over(Vector3 p, float margin)
+        {
+            float best = float.MaxValue;
+            for (int i = 0; i < centres.Length; i++)
+            {
+                float dx = p.x - centres[i].x, dz = p.z - centres[i].z;
+                best = Mathf.Min(best, dx * dx + dz * dz);
+            }
+            return 1f - Ramp(Mathf.Sqrt(best), 0.85f * s, 0.85f * s + margin);
+        }
+
+        // A random spot on a tile, out to `reach` of its rim, from its centre
+        protected Vector3 InHex(float reach)
+        {
+            for (int tries = 0; ; tries++)
+            {
+                var p = new Vector3(R(-1f, 1f), 0f, R(-1f, 1f)) * s * reach;
+                bool inside = true;
+                for (int e = 0; e < 3; e++)
+                    if (Mathf.Abs(Vector3.Dot(p, PhenomenaUtil.EdgeDirection(e))) > s * reach * 0.8660254f) inside = false;
+                if (inside || tries > 20) return p;
+            }
+        }
+
+        // `amount` (0..1) of the storm's snow or dust has settled on tile i's plants by now
+        protected void Settle(int i, float amount)
+        {
+            if (StormTraces.Instance != null) StormTraces.Instance.Settle(area[i], amount);
+        }
+
+        protected override void End()
+        {
+            for (int i = 0; i < area.Count; i++) Settle(i, 1f);
+        }
+    }
+
+    // ---- Sandstorm: a towering, billowing wall of sand rolls across the desert, as wide as the
+    // stretch it sweeps over, sand streaming along the ground ahead of it and the air behind it
+    // left thick with dust. The wall is built of lumpy, lopsided clumps of dust of all sizes,
+    // stretched by the wind and churning as they go, with ragged wisps torn off its top and sides,
+    // so it reads as a boiling cloud rather than a heap of balls. It shows only over the storm's
+    // tiles and a little beyond, and leaves their plants dusty (StormTraces) as it passes.
+
+    public class SandstormFx : StormFx
+    {
+        private Part[] wall, wisps, streaks, haze;
+        private Vector3[] home, stretch, wispHome, streakHome, hazeHome;
         private float[] size, spin, tilt, wispOffset, streakOffset;
+        private int[] hazeTile;
+        private float startAlong, endAlong;
 
         protected override void Build()
         {
-            wall    = AddClumps(64, "SandWall");
-            wisps   = AddClumps(22, "Wisp");
-            streaks = AddSmoke(24, "Streak");
+            Footprint();
+            float lo = acrossMin - 1.3f * s, hi = acrossMax + 1.3f * s, width = (hi - lo) / s;
+            startAlong = alongMin - 1.9f * s;
+            endAlong   = alongMax + 2.1f * s;
+
+            wall    = AddClumps(Mathf.Clamp(Mathf.RoundToInt(26f * width), 64, 200), "SandWall");
+            wisps   = AddClumps(Mathf.Clamp(Mathf.RoundToInt(8f * width), 22, 60), "Wisp");
+            streaks = AddSmoke(Mathf.Clamp(Mathf.RoundToInt(10f * width), 24, 80), "Streak");
+            haze    = AddClumps(area.Count * 4, "DustHaze");
             home    = new Vector3[wall.Length];
             stretch = new Vector3[wall.Length];
             size    = new float[wall.Length];
             spin    = new float[wall.Length];
             tilt    = new float[wall.Length];
-            var across = Vector3.Cross(Vector3.up, wind);
             for (int i = 0; i < wall.Length; i++)
             {
-                // a band 3 cells wide and 0.9 deep, tallest at the front (a haboob's leading wall),
-                // its top uneven: towering heads here, lower saddles there
-                float depth = R(0f, 1f), side = R(-1.5f, 1.5f);
-                float crest = 0.75f + 0.35f * Mathf.Sin(side * 2.3f + 0.7f) + 0.2f * Mathf.Sin(side * 5.1f);
-                home[i] = across * side * s - wind * depth * 0.9f * s + Vector3.up * Mathf.Pow(R(0f, 1f), 0.8f) * crest * (1.0f - 0.55f * depth) * s;
-                size[i] = (R(0f, 1f) < 0.25f ? R(0.42f, 0.62f) : R(0.16f, 0.4f)) * s;
+                // a band across the whole path and 1.1 cells deep, tallest at the front (a haboob's
+                // leading wall), its top uneven: towering heads here, lower saddles there
+                float depth = R(0f, 1f), side = R(lo, hi) / s;
+                float crest = 0.95f + 0.4f * Mathf.Sin(side * 2.3f + 0.7f) + 0.25f * Mathf.Sin(side * 5.1f);
+                home[i] = across * side * s - wind * depth * 1.1f * s + Vector3.up * Mathf.Pow(R(0f, 1f), 0.8f) * crest * (1.0f - 0.55f * depth) * s;
+                size[i] = (R(0f, 1f) < 0.25f ? R(0.45f, 0.7f) : R(0.18f, 0.44f)) * s;
                 stretch[i] = new Vector3(R(0.8f, 1.3f), R(0.6f, 1f), R(1.1f, 1.7f)); // drawn out along the wind
                 spin[i] = R(-35f, 35f);
                 tilt[i] = R(-25f, 25f);
@@ -631,23 +713,31 @@ namespace NaturalHistory.World
             wispOffset = new float[wisps.Length];
             for (int i = 0; i < wisps.Length; i++)
             {
-                wispHome[i]   = across * R(-1.6f, 1.6f) * s + Vector3.up * R(0.5f, 1.1f) * s;
+                wispHome[i]   = across * R(lo - 0.1f * s, hi + 0.1f * s) + Vector3.up * R(0.6f, 1.3f) * s;
                 wispOffset[i] = R(0f, 1f);
             }
             streakHome   = new Vector3[streaks.Length];
             streakOffset = new float[streaks.Length];
             for (int i = 0; i < streaks.Length; i++)
             {
-                streakHome[i]   = across * R(-1.4f, 1.4f) * s;
+                streakHome[i]   = across * R(lo + 0.1f * s, hi - 0.1f * s);
                 streakOffset[i] = R(0f, 1f);
+            }
+            // the dust hanging in the air over each tile once the wall has passed
+            hazeHome = new Vector3[haze.Length];
+            hazeTile = new int[haze.Length];
+            for (int i = 0; i < haze.Length; i++)
+            {
+                hazeTile[i] = i / 4;
+                hazeHome[i] = centres[hazeTile[i]] + InHex(0.75f) + Vector3.up * R(0.12f, 0.45f) * s;
             }
         }
 
         protected override void Animate(float u, float t)
         {
-            var front = Vector3.Lerp(-wind * 1.9f * s, wind * 2.1f * s, u);
-            float env = Envelope(u, 0.12f, 0.2f);
-            var across = Vector3.Cross(Vector3.up, wind);
+            float frontAlong = Mathf.Lerp(startAlong, endAlong, u);
+            var front = wind * frontAlong;
+            float env = Envelope(u, 0.1f, 0.18f);
             var facing = Quaternion.LookRotation(wind);
             for (int i = 0; i < wall.Length; i++)
             {
@@ -657,90 +747,160 @@ namespace NaturalHistory.World
                 float swell = 1f + 0.16f * Mathf.Sin(t * 0.9f + i * 2.3f);
                 var p = front + home[i] + wind * roll * 0.07f * s + across * Mathf.Cos(t * 1.1f + i) * 0.06f * s;
                 p.y = Ground(p) + home[i].y + 0.06f * s * roll;
-                float frontness = 1f - Mathf.Clamp01(Vector3.Dot(-home[i], wind) / (0.9f * s));
+                float frontness = 1f - Mathf.Clamp01(Vector3.Dot(-home[i], wind) / (1.1f * s));
                 var col = Color.Lerp(FxColors.Sand * 0.72f, FxColors.Sand * 1.05f, 0.5f + 0.5f * Mathf.Sin(i * 1.7f)) * Mathf.Lerp(0.82f, 1f, home[i].y / s);
                 var turn = facing * Quaternion.Euler(roll * 12f, tilt[i] + Mathf.Sin(t * 0.5f + i) * 10f, spin[i] * t + i * 53f); // tumbling about the wind
-                Show(wall[i], p, stretch[i] * size[i] * swell, col, env * Mathf.Lerp(0.42f, 0.88f, frontness), turn);
+                Show(wall[i], p, stretch[i] * size[i] * swell, col, env * Over(p, 1.1f * s) * Mathf.Lerp(0.42f, 0.88f, frontness), turn);
             }
             // wisps torn off the top and the flanks, streaming ahead and thinning out
             for (int i = 0; i < wisps.Length; i++)
             {
                 float c = Mathf.Repeat(t / 3.2f + wispOffset[i], 1f);
-                var p = front + wispHome[i] + wind * Mathf.Lerp(-0.3f, 0.7f, c) * s + Vector3.up * c * 0.15f * s;
+                var p = front + wispHome[i] + wind * Mathf.Lerp(-0.3f, 0.8f, c) * s + Vector3.up * c * 0.15f * s;
                 p.y += Ground(p);
                 float k = R01(i) * 0.5f + 0.5f;
-                Show(wisps[i], p, new Vector3(0.5f, 0.28f, 1.1f) * (0.16f + 0.12f * k) * s * (0.7f + 0.6f * c), FxColors.Sand * 0.95f,
-                     0.45f * env * Mathf.Sin(c * Mathf.PI), facing * Quaternion.Euler(0f, 0f, i * 47f + t * 20f));
+                Show(wisps[i], p, new Vector3(0.5f, 0.28f, 1.1f) * (0.18f + 0.14f * k) * s * (0.7f + 0.6f * c), FxColors.Sand * 0.95f,
+                     0.45f * env * Over(p, 1.1f * s) * Mathf.Sin(c * Mathf.PI), facing * Quaternion.Euler(0f, 0f, i * 47f + t * 20f));
             }
             for (int i = 0; i < streaks.Length; i++)
             {
                 float c = Mathf.Repeat(t / 1.4f + streakOffset[i], 1f);
-                var p = front + streakHome[i] + wind * Mathf.Lerp(0.1f, 0.9f, c) * s;
+                var p = front + streakHome[i] + wind * Mathf.Lerp(0.1f, 1.0f, c) * s;
                 p.y = Ground(p) + 0.03f * s;
-                Show(streaks[i], p, new Vector3(0.2f, 0.035f, 0.08f) * s, FxColors.Sand, 0.6f * env * Mathf.Sin(c * Mathf.PI), facing);
+                Show(streaks[i], p, new Vector3(0.2f, 0.035f, 0.08f) * s, FxColors.Sand, 0.6f * env * Over(p, 0.6f * s) * Mathf.Sin(c * Mathf.PI), facing);
             }
+            // behind the wall the air stays thick with dust, drifting downwind, until the storm blows out
+            float blowOut = 1f - Ramp(u, 0.8f, 1f);
+            for (int i = 0; i < haze.Length; i++)
+            {
+                int tile = hazeTile[i];
+                float passed = Ramp(frontAlong - Along(tile), -0.2f * s, 0.9f * s);
+                var p = hazeHome[i] + wind * Mathf.Sin(t * 0.3f + i) * 0.25f * s + across * Mathf.Cos(t * 0.23f + i * 1.3f) * 0.1f * s;
+                p.y = Ground(p) + hazeHome[i].y;
+                Show(haze[i], p, new Vector3(0.8f, 0.4f, 1.1f) * 0.6f * s, FxColors.Sand * 0.85f, 0.32f * passed * blowOut,
+                     facing * Quaternion.Euler(0f, 0f, i * 61f + t * 6f));
+            }
+            // the dust settles on each tile's plants as the wall goes over it
+            for (int i = 0; i < area.Count; i++) Settle(i, Ramp(frontAlong - Along(i), -0.6f * s, 0.9f * s));
         }
 
         private static float R01(int i) => Mathf.Repeat(Mathf.Sin(i * 12.9898f) * 43758.5453f, 1f);
     }
 
-    // ---- Blizzard: thick driving snow and a white-out haze sweep over the tile, with spindrift
-    // racing along the ground
+    // ---- Blizzard: it sweeps in from upwind over the whole stretch, tile after tile: a low, heavy
+    // ceiling of snow cloud, dense driving snow slanting down out of it, a white-out haze, gusts of
+    // snow streaming past and spindrift racing along the ground; it leaves the plants of every tile
+    // white with snow (StormTraces), and dies away tile by tile the way it came.
 
-    public class BlizzardFx : PhenomenonFx
+    public class BlizzardFx : StormFx
     {
-        public Vector3 wind = Vector3.right;
-        private Part[] flakes, haze, drift;
-        private Vector3[] flakeHome, hazeHome;
-        private float[] flakeOffset;
+        private const float Sweep = 0.25f;   // of the effect: the storm reaches the tile furthest downwind by then
+        private const int HazePer = 7, CloudPer = 5, DriftPer = 6, GustPer = 3;
+        private Part[] flakes, haze, cloud, drift, gusts;
+        private Vector3[] flakeHome, hazeHome, cloudHome, driftHome, gustHome;
+        private float[] flakeOffset, flakeShare, gustOffset, arrive;
+        private float[] envs;  // how hard it blows over each tile this frame (Local)
+        private int[] flakeTile;
+        private int perTile;
 
         protected override void Build()
         {
-            flakes = AddSmoke(140, "Snow");
-            haze   = AddSmoke(18, "WhiteOut");
-            drift  = AddSmoke(16, "Spindrift");
+            Footprint();
+            int n = area.Count;
+            arrive = new float[n];
+            envs   = new float[n];
+            for (int i = 0; i < n; i++) arrive[i] = Downwind(i) * Sweep;
+
+            perTile = Mathf.Clamp(720 / n, 70, 180);
+            flakes = AddSmoke(perTile * n, "Snow");
+            haze   = AddSmoke(HazePer * n, "WhiteOut");
+            cloud  = AddClumps(CloudPer * n, "SnowCloud");
+            drift  = AddSmoke(DriftPer * n, "Spindrift");
+            gusts  = AddClumps(GustPer * n, "Gust");
+
             flakeHome   = new Vector3[flakes.Length];
             flakeOffset = new float[flakes.Length];
+            flakeShare  = new float[flakes.Length];
+            flakeTile   = new int[flakes.Length];
             for (int i = 0; i < flakes.Length; i++)
             {
-                float a = R(0f, Mathf.PI * 2f), d = Mathf.Sqrt(R(0f, 1f)) * 1.3f * s;
-                flakeHome[i]   = new Vector3(Mathf.Cos(a) * d, 0f, Mathf.Sin(a) * d);
+                flakeTile[i]   = i / perTile;
+                flakeShare[i]  = (i % perTile) / (float)perTile; // the snow thickens and thins flake by flake
+                flakeHome[i]   = centres[flakeTile[i]] + InHex(1.05f);
                 flakeOffset[i] = R(0f, 1f);
             }
             hazeHome = new Vector3[haze.Length];
             for (int i = 0; i < haze.Length; i++)
+                hazeHome[i] = centres[i / HazePer] + InHex(0.85f) + Vector3.up * R(0.1f, 0.75f) * s;
+            cloudHome = new Vector3[cloud.Length];
+            for (int i = 0; i < cloud.Length; i++)
+                cloudHome[i] = centres[i / CloudPer] + InHex(0.9f) + Vector3.up * R(1.3f, 1.55f) * s;
+            driftHome = new Vector3[drift.Length];
+            for (int i = 0; i < drift.Length; i++)
+                driftHome[i] = centres[i / DriftPer] + InHex(0.9f);
+            gustHome   = new Vector3[gusts.Length];
+            gustOffset = new float[gusts.Length];
+            for (int i = 0; i < gusts.Length; i++)
             {
-                float a = R(0f, Mathf.PI * 2f), d = Mathf.Sqrt(R(0f, 1f)) * 1.1f * s;
-                hazeHome[i] = new Vector3(Mathf.Cos(a) * d, R(0.1f, 0.6f) * s, Mathf.Sin(a) * d);
+                gustHome[i]   = centres[i / GustPer] + across * R(-0.6f, 0.6f) * s + Vector3.up * R(0.25f, 0.8f) * s;
+                gustOffset[i] = R(0f, 1f);
             }
         }
 
+        // How hard the storm blows over tile i at u: in as it arrives, out the way it came
+        private float Local(int i, float u) => Ramp(u, arrive[i], arrive[i] + 0.12f) * (1f - Ramp(u, arrive[i] + 0.6f, arrive[i] + 0.75f));
+
         protected override void Animate(float u, float t)
         {
-            float env = Envelope(u, 0.15f, 0.2f);
+            for (int i = 0; i < envs.Length; i++) envs[i] = Local(i, u);
+            var slant  = Quaternion.LookRotation(wind + Vector3.down * 0.45f);
+            var facing = Quaternion.LookRotation(wind);
+
             for (int i = 0; i < flakes.Length; i++)
             {
-                float c = Mathf.Repeat(t / 1.3f + flakeOffset[i], 1f);    // top → ground, driven sideways
-                var p = flakeHome[i] - wind * 0.6f * s + wind * c * 1.2f * s
-                      + new Vector3(Mathf.Sin(t * 3f + i), 0f, Mathf.Cos(t * 2.7f + i)) * 0.02f * s;
-                p.y = Ground(p) + (1f - c) * 1.1f * s;
-                bool shown = i < flakes.Length * env;
-                Show(flakes[i], p, new Vector3(0.016f, 0.016f, 0.03f) * s, FxColors.Snow, shown ? 0.95f : 0f, Quaternion.LookRotation(wind + Vector3.down * 0.6f));
+                float c = Mathf.Repeat(t / 0.95f + flakeOffset[i], 1f);    // top → ground, driven hard sideways
+                var p = flakeHome[i] - wind * 0.8f * s + wind * c * 1.6f * s
+                      + new Vector3(Mathf.Sin(t * 3f + i), 0f, Mathf.Cos(t * 2.7f + i)) * 0.03f * s;
+                p.y = Ground(p) + (1f - c) * 1.35f * s;
+                bool shown = flakeShare[i] < envs[flakeTile[i]];
+                Show(flakes[i], p, new Vector3(0.018f, 0.018f, 0.045f) * s, FxColors.Snow, shown ? 0.95f : 0f, slant);
             }
             for (int i = 0; i < haze.Length; i++)
             {
-                var p = hazeHome[i] + wind * Mathf.Sin(t * 0.4f + i) * 0.2f * s;
+                var p = hazeHome[i] + wind * Mathf.Sin(t * 0.5f + i) * 0.25f * s;
                 p.y = Ground(p) + hazeHome[i].y;
-                Show(haze[i], p, 0.5f * s, FxColors.Snow, 0.3f * env);
+                Show(haze[i], p, (0.6f + 0.1f * Mathf.Sin(t * 0.7f + i)) * s, FxColors.Snow, 0.36f * envs[i / HazePer]);
+            }
+            for (int i = 0; i < cloud.Length; i++)
+            {
+                // the ceiling rolls on downwind, churning
+                var p = cloudHome[i] + wind * Mathf.Repeat(t * 0.08f + i * 0.37f, 1f) * 0.5f * s - wind * 0.25f * s;
+                p.y = Ground(cloudHome[i]) + cloudHome[i].y;
+                var col = Color.Lerp(FxColors.Storm * 1.9f, FxColors.Snow * 0.82f, R01(i));
+                Show(cloud[i], p, new Vector3(0.75f, 0.28f, 0.95f) * (0.55f + 0.25f * R01(i + 7)) * s, col, 0.8f * envs[i / CloudPer],
+                     facing * Quaternion.Euler(0f, i * 41f, t * 4f + i * 29f));
             }
             for (int i = 0; i < drift.Length; i++)
             {
-                float c = Mathf.Repeat(t / 2.2f + i / (float)drift.Length, 1f);
-                var p = flakeHome[i * 7] - wind * 0.7f * s + wind * c * 1.4f * s;
+                float c = Mathf.Repeat(t / 1.8f + i / (float)DriftPer + R01(i) * 0.3f, 1f);
+                var p = driftHome[i] - wind * 0.7f * s + wind * c * 1.4f * s;
                 p.y = Ground(p) + 0.03f * s;
-                Show(drift[i], p, new Vector3(0.22f, 0.06f, 0.14f) * s, FxColors.Snow, 0.7f * env * Mathf.Sin(c * Mathf.PI), Quaternion.LookRotation(wind));
+                Show(drift[i], p, new Vector3(0.24f, 0.06f, 0.16f) * s, FxColors.Snow, 0.75f * envs[i / DriftPer] * Mathf.Sin(c * Mathf.PI), facing);
             }
+            for (int i = 0; i < gusts.Length; i++)
+            {
+                // long streamers of blown snow racing past at mid height
+                float c = Mathf.Repeat(t / 1.5f + gustOffset[i], 1f);
+                var p = gustHome[i] + wind * Mathf.Lerp(-0.9f, 0.9f, c) * s;
+                p.y = Ground(p) + gustHome[i].y - c * 0.15f * s;
+                Show(gusts[i], p, new Vector3(0.22f, 0.1f, 0.85f) * s, FxColors.Snow * 0.95f, 0.42f * envs[i / GustPer] * Mathf.Sin(c * Mathf.PI),
+                     facing * Quaternion.Euler(0f, 0f, i * 53f + t * 30f));
+            }
+            // the snow builds up on each tile's plants while the storm is over it
+            for (int i = 0; i < area.Count; i++) Settle(i, Ramp(u, arrive[i] + 0.05f, arrive[i] + 0.6f));
         }
+
+        private static float R01(int i) => Mathf.Repeat(Mathf.Sin(i * 12.9898f) * 43758.5453f, 1f);
     }
 
     // ---- Flood: the river bursts its banks: muddy water spills out of the channel and spreads over

@@ -43,6 +43,8 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] [Normal] _DetailNormal ("Detail normal map (species <Model>_N, UV channel 1)", 2D) = "bump" {}
         [HideInInspector] _DetailStrength ("Detail normal strength (0 = off)", Float) = 0
         [HideInInspector] _Burn ("Burnt by a wildfire: charred, embers glowing", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _Coat ("Snow or dust left by a storm: colour, amount", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _CoatHow ("Storm coat: reach onto faces that don't face up, strongest cover", Vector) = (0, 1, 0, 0)
     }
 
     SubShader
@@ -88,6 +90,8 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitA) // seabed props (HexGrid.Seabed)
             UNITY_DEFINE_INSTANCED_PROP(float4, _GroundFitB)
             UNITY_DEFINE_INSTANCED_PROP(float4, _Burn)       // burnt plants (HexGrid.SetBurnt): see BurntAway, BurnShade
+            UNITY_DEFINE_INSTANCED_PROP(float4, _Coat)       // snow or dust on plants (HexGrid.SetCoat): see CoatShade
+            UNITY_DEFINE_INSTANCED_PROP(float4, _CoatHow)
         UNITY_INSTANCING_BUFFER_END(NHProps)
         #define _Color          UNITY_ACCESS_INSTANCED_PROP(NHProps, _Color)
         #define _Flap           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Flap)
@@ -115,6 +119,8 @@ Shader "NaturalHistory/MapFeature"
         #define _GroundFitA     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitA)
         #define _GroundFitB     UNITY_ACCESS_INSTANCED_PROP(NHProps, _GroundFitB)
         #define _Burn           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Burn)
+        #define _Coat           UNITY_ACCESS_INSTANCED_PROP(NHProps, _Coat)
+        #define _CoatHow        UNITY_ACCESS_INSTANCED_PROP(NHProps, _CoatHow)
         #define NH_GROUNDFIT_DECLARED // MapFeatureFlap.cginc: don't declare _GroundFitA/B again
         TEXTURE2D(_DetailNormal);
         SAMPLER(sampler_DetailNormal);
@@ -161,6 +167,22 @@ Shader "NaturalHistory/MapFeature"
             half crack = smoothstep(0.06, 0.0, c.y - c.x) * step(0.82, c.z) * (alpha < 0.02 ? 0.0 : 1.0);
             half flicker = 0.55 + 0.45 * sin(_Time.y * (2.0 + 3.0 * c.z) + c.z * 40.0);
             glow = half3(2.2, 0.55, 0.08) * crack * flicker * _Burn.y;
+        }
+
+        // Snow or dust a storm has left on plants (StormTraces -> HexGrid.SetCoat; _Coat.rgb its
+        // colour, _Coat.a how much is left; _CoatHow.x how much of it clings to faces that don't face
+        // up, .y its strongest cover): snow lies white on the tops, dust coats more evenly but thinner.
+        // It lies in drifts (clump cells in object space, as BurntAway), and as it goes the thin
+        // places clear first. `shade` (the leaf texture's) keeps a little of the leaves showing through.
+        void CoatShade(float3 posOS, float3 normalWS, half shade, inout half3 albedo)
+        {
+            if (_Coat.a <= 0) return;
+            float freq   = _NHLeafFreq > 0.0 ? _NHLeafFreq : 400.0;
+            float drift  = LeafCells(posOS * freq * 0.16 + 9.7).z;
+            float facing = lerp(_CoatHow.x, 1.0, saturate(normalWS.y * 1.6 - 0.15));
+            float left   = saturate((0.6 + 0.6 * drift - (1.0 - _Coat.a)) * 2.0);
+            half cover   = saturate(facing * left) * _CoatHow.y;
+            albedo = lerp(albedo, _Coat.rgb * lerp(1.0, shade, 0.5) * (0.92 + 0.12 * drift), cover);
         }
 
         // All the vertex animation, in object space. band.y > 0.5: banded rock, which never bends.
@@ -278,9 +300,11 @@ Shader "NaturalHistory/MapFeature"
                 if (i.band.y > 2.5) RockDetail(i.positionWS, i.band.x, n, albedo); // mountain rock (MapFeatureFlap)
                 else if (i.band.y > 0.5) albedo *= BandColor(i.band);
                 albedo *= FurShade(i.furPos, i.furNormal, i.color.a);
-                albedo *= LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
+                half leafShade = LeafShade(i.furPos, i.furNormal, i.color.a < 0.02 ? 1.0 : 0.0); // tree crowns (MapFeatureLeaves)
+                albedo *= leafShade;
                 half3 burnGlow;
                 BurnShade(i.furPos, i.color.a, albedo, burnGlow);
+                CoatShade(i.furPos, n, leafShade, albedo);
 
                 // Lambert, or with _Fur the wrapped light and sheen of a coat (feathers scatter the
                 // light much as fur does: a softer version of it)

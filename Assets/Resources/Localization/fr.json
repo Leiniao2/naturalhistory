@@ -37147,6 +37147,34 @@
   {
    "k": "Hydrothermal field",
    "v": "Champ hydrothermal"
+  },
+  {
+   "k": "A sandstorm sweeps across {0} tiles of {1}",
+   "v": "Une tempête de sable balaie {0} cases : {1}"
+  },
+  {
+   "k": "A blizzard rages across {0} tiles of {1}",
+   "v": "Un blizzard fait rage sur {0} cases : {1}"
+  },
+  {
+   "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
+   "v": "Chaque groupe sur les autres cases qu'il balaie perd {0} % de ses PV"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
+   "v": "Il balaie de {0} à {1} cases, aussi loin que s'étend la terre gelée"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the desert runs",
+   "v": "Il balaie de {0} à {1} cases, aussi loin que s'étend le désert"
+  },
+  {
+   "k": "Snow lies on the plants it swept over for {0} turns",
+   "v": "La neige reste sur les plantes qu'il a balayées pendant {0} tours"
+  },
+  {
+   "k": "Sand and dust coat the plants it swept over for {0} turns",
+   "v": "Sable et poussière couvrent les plantes qu'il a balayées pendant {0} tours"
   }
  ]
 }

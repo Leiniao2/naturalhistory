@@ -339,6 +339,35 @@ namespace NaturalHistory.World
             return area;
         }
 
+        // ---------- Sandstorms and blizzards ----------
+        // A storm sweeps on from its tile over the neighbouring tiles of the ground it needs (Suits),
+        // mostly downwind, to a size picked from MinStorm to MaxStorm, no further than that ground runs.
+        public const int MinStorm = 3, MaxStorm = 10;
+        public const float StormSeconds = 18f;
+
+        private List<HexCell> stormArea; // the tiles the storm being played sweeps over, its own first
+
+        private List<HexCell> StormArea(Phenomenon kind, HexCell start)
+        {
+            int size = rng.Next(MinStorm, MaxStorm + 1);
+            var area = new List<HexCell> { start };
+            var front = new List<HexCell>();
+            void Spread(HexCell from) { foreach (var n in grid.GetNeighbors(from)) if (!area.Contains(n) && !front.Contains(n) && Suits(kind, n)) front.Add(n); }
+            float Downwind(HexCell x) => Vector3.Dot(PhenomenaUtil.Offset(grid, start, x), wind);
+            Spread(start);
+            while (area.Count < size && front.Count > 0)
+            {
+                // of two tiles it could reach, the one further downwind: it runs on with the wind
+                var a = front[rng.Next(front.Count)];
+                var b = front[rng.Next(front.Count)];
+                var next = Downwind(b) > Downwind(a) ? b : a;
+                front.Remove(next);
+                area.Add(next);
+                Spread(next);
+            }
+            return area;
+        }
+
         private bool Snowy(HexCell c) => c.Terrain.kind == TerrainKind.IceSheet || Temperature(c) < 2f;
 
         private HexCell LowerNeighbor(HexCell c, int drop)
@@ -365,6 +394,7 @@ namespace NaturalHistory.World
         private void Play(Phenomenon kind, HexCell c)
         {
             fireArea = kind == Phenomenon.Wildfire ? FireArea(c) : null;
+            stormArea = kind is Phenomenon.Blizzard or Phenomenon.Sandstorm ? StormArea(kind, c) : null;
             var go = new GameObject($"Phenomenon_{kind}");
             go.transform.SetParent(c.transform, false);
             int seed = rng.Next();
@@ -376,8 +406,8 @@ namespace NaturalHistory.World
                 case Phenomenon.Meteor:     fx = Add<MeteorFx>(go, m => m.wind = local); seconds = 7f; break;
                 case Phenomenon.Eruption:   fx = Add<EruptionFx>(go, e => e.wind = local); seconds = 16f; break;
                 case Phenomenon.Tornado:    fx = Add<TornadoFx>(go, e => e.wind = local); break;
-                case Phenomenon.Sandstorm:  fx = Add<SandstormFx>(go, e => e.wind = local); break;
-                case Phenomenon.Blizzard:   fx = Add<BlizzardFx>(go, e => e.wind = local); break;
+                case Phenomenon.Sandstorm:  fx = Add<SandstormFx>(go, e => { e.area = stormArea; e.wind = local; }); seconds = StormSeconds; break;
+                case Phenomenon.Blizzard:   fx = Add<BlizzardFx>(go, e => { e.area = stormArea; e.wind = local; }); seconds = StormSeconds; break;
                 case Phenomenon.Flood:      fx = Add<FloodFx>(go, e => { e.area = FloodArea(c); e.flow = Downstream(c); }); seconds = 16f; break;
                 case Phenomenon.Rockslide:  fx = Add<SlideFx>(go, e => { e.toward = LowerNeighbor(c, 2); e.snow = false; }); seconds = 9f; break;
                 case Phenomenon.Avalanche:  fx = Add<SlideFx>(go, e => { e.toward = LowerNeighbor(c, 1); e.snow = true; }); seconds = 10f; break;
@@ -398,8 +428,8 @@ namespace NaturalHistory.World
                 Phenomenon.Meteor         => c.IsWater ? Loc.T("A meteor plunges into the water!") : Loc.F("A meteor strikes the {0}!", where),
                 Phenomenon.Eruption       => Loc.T("A volcano erupts!"),
                 Phenomenon.Tornado        => Loc.F("A tornado tears across the {0}", where),
-                Phenomenon.Sandstorm      => Loc.T("A sandstorm sweeps the desert"),
-                Phenomenon.Blizzard       => Loc.F("A blizzard rages over the {0}", where),
+                Phenomenon.Sandstorm      => stormArea.Count > 1 ? Loc.F("A sandstorm sweeps across {0} tiles of {1}", stormArea.Count, where) : Loc.T("A sandstorm sweeps the desert"),
+                Phenomenon.Blizzard       => stormArea.Count > 1 ? Loc.F("A blizzard rages across {0} tiles of {1}", stormArea.Count, where) : Loc.F("A blizzard rages over the {0}", where),
                 Phenomenon.Flood          => Loc.T("A river bursts its banks"),
                 Phenomenon.Rockslide      => Loc.T("A rockslide thunders down the slope"),
                 Phenomenon.Earthquake     => Loc.T("An earthquake shakes the land"),
@@ -426,12 +456,14 @@ namespace NaturalHistory.World
 
         // The tiles an event hits: the tile it strikes hardest and the ring around it, and also the
         // river's other flooding tiles, the low coast a tsunami runs over, the sea at a calving
-        // glacier's front (a slide's own tile is in the ring round the tile below)
+        // glacier's front (a slide's own tile is in the ring round the tile below). A wildfire hits
+        // the tiles it burns, a sandstorm or blizzard those it sweeps over (its own tile first).
         private List<HexCell> AreaOf(Phenomenon kind, HexCell c)
         {
             var area = new List<HexCell>();
             void Hit(HexCell x) { if (x != null && !area.Contains(x)) area.Add(x); }
             if (kind == Phenomenon.Wildfire) { foreach (var x in fireArea ?? new List<HexCell> { c }) Hit(x); return area; }
+            if (kind is Phenomenon.Blizzard or Phenomenon.Sandstorm) { foreach (var x in stormArea ?? new List<HexCell> { c }) Hit(x); return area; }
             foreach (var x in grid.GetCellsInRange(ImpactOf(kind, c), 1)) Hit(x);
             switch (kind)
             {

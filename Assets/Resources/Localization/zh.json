@@ -41087,6 +41087,34 @@
   {
    "k": "Hydrothermal field",
    "v": "热液区"
+  },
+  {
+   "k": "A sandstorm sweeps across {0} tiles of {1}",
+   "v": "沙尘暴席卷{1}的 {0} 个地块"
+  },
+  {
+   "k": "A blizzard rages across {0} tiles of {1}",
+   "v": "暴风雪肆虐{1}的 {0} 个地块"
+  },
+  {
+   "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
+   "v": "它扫过的其他地块上的每个群体损失 {0}% 生命值"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
+   "v": "扫过 {0} 到 {1} 个地块，取决于冰冻之地连成的范围"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the desert runs",
+   "v": "扫过 {0} 到 {1} 个地块，取决于沙漠连成的范围"
+  },
+  {
+   "k": "Snow lies on the plants it swept over for {0} turns",
+   "v": "它扫过的植被上会积雪 {0} 回合"
+  },
+  {
+   "k": "Sand and dust coat the plants it swept over for {0} turns",
+   "v": "它扫过的植被上会蒙上沙尘 {0} 回合"
   }
  ]
 }

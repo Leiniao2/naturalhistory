@@ -36363,6 +36363,34 @@
   {
    "k": "Hydrothermal field",
    "v": "Hydrothermalfeld"
+  },
+  {
+   "k": "A sandstorm sweeps across {0} tiles of {1}",
+   "v": "Ein Sandsturm fegt über {0} Felder: {1}"
+  },
+  {
+   "k": "A blizzard rages across {0} tiles of {1}",
+   "v": "Ein Schneesturm tobt über {0} Feldern: {1}"
+  },
+  {
+   "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
+   "v": "Jede Gruppe auf den übrigen Feldern, über die er zieht, verliert {0} % ihrer LP"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
+   "v": "Er zieht über {0} bis {1} Felder, so weit das gefrorene Land reicht"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the desert runs",
+   "v": "Er zieht über {0} bis {1} Felder, so weit die Wüste reicht"
+  },
+  {
+   "k": "Snow lies on the plants it swept over for {0} turns",
+   "v": "Auf den Pflanzen, über die er zog, liegt {0} Runden lang Schnee"
+  },
+  {
+   "k": "Sand and dust coat the plants it swept over for {0} turns",
+   "v": "Sand und Staub bedecken die Pflanzen, über die er zog, {0} Runden lang"
   }
  ]
 }

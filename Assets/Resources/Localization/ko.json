@@ -37315,6 +37315,34 @@
   {
    "k": "Hydrothermal field",
    "v": "열수 지대"
+  },
+  {
+   "k": "A sandstorm sweeps across {0} tiles of {1}",
+   "v": "모래폭풍이 {1}의 {0}칸을 휩씁니다"
+  },
+  {
+   "k": "A blizzard rages across {0} tiles of {1}",
+   "v": "눈보라가 {1}의 {0}칸에 휘몰아칩니다"
+  },
+  {
+   "k": "Every group on the other tiles it sweeps over loses {0}% of its HP",
+   "v": "휩쓸고 지나간 다른 칸의 모든 무리는 체력의 {0}%를 잃습니다"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the freezing land runs",
+   "v": "얼어붙은 땅이 이어지는 만큼 {0}~{1}칸을 휩씁니다"
+  },
+  {
+   "k": "It sweeps over {0} to {1} tiles, as far as the desert runs",
+   "v": "사막이 이어지는 만큼 {0}~{1}칸을 휩씁니다"
+  },
+  {
+   "k": "Snow lies on the plants it swept over for {0} turns",
+   "v": "휩쓸고 지나간 칸의 식물에는 {0}턴 동안 눈이 쌓여 있습니다"
+  },
+  {
+   "k": "Sand and dust coat the plants it swept over for {0} turns",
+   "v": "휩쓸고 지나간 칸의 식물은 {0}턴 동안 모래먼지를 뒤집어씁니다"
   }
  ]
 }
