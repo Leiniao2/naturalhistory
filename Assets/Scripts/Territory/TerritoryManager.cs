@@ -15,8 +15,9 @@ namespace NaturalHistory.Territory
     //
     //   - A center is founded on every player's start hex and is named after a park or landmark of
     //     the player's faction that matches its surroundings (HabitatNames).
-    //   - Its 7 hexes (the center and its neighbours) always belong to the player (19 with the
-    //     vast_heartland realm ability).
+    //   - Its 7 hexes (the center and its neighbours) belong to the player (19 with the
+    //     vast_heartland realm ability), except a layer of a hex that a wild group lives in (neutral)
+    //     or another player's group (theirs).
     //   - Each layer of the map (sky, surface, and the underground or seabed) has a territory of its
     //     own: holding the ground doesn't hold the sky above it or the burrows below.
     //   - Every colony of the player's claims the hex it stands on (only that one) in the layer it
@@ -35,11 +36,13 @@ namespace NaturalHistory.Territory
     //     layer of its tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
     //     which they can until that turn ends. The same goes for bioworks (Bioworks).
     //   - A center's core is held in its own layer, and in the other layers too where no other
-    //     center's core is: it is the player's home, from the burrows to the sky.
+    //     center's core is: it is the player's home, from the burrows to the sky (but for the layers
+    //     other sides' groups live in, as above).
     //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours, in the layer their
     //     builder lives in (a reef the seabed, a nest the surface).
     //
-    // Other players' cores are never taken. Where two players' colonies claim the same layer of a
+    // Other players' cores are never taken, but for the layers of their tiles a group of yours lives in.
+    // Where two players' colonies claim the same layer of a
     // hex, whoever held it keeps it; otherwise the player listed first gets it.
     public class TerritoryManager : MonoBehaviour
     {
@@ -671,14 +674,17 @@ namespace NaturalHistory.Territory
                 }
 
             var result = NoOwners();
+            // a layer of a core tile that a wild group or another player's group lives in isn't the
+            // center's: it stays neutral (wild) or goes to that player (2.-4. below)
+            bool Free(HexCell c, Player owner, MapLayer layer) => colonies == null || !colonies.HeldByOther(c, owner, layer);
             foreach (var center in centers)                       // 1. cores, in their own layer
                 foreach (var c in center.Core)
-                    if (c != null) result[(int)center.Layer].TryAdd(c, center.Owner);
+                    if (c != null && Free(c, center.Owner, center.Layer)) result[(int)center.Layer].TryAdd(c, center.Owner);
             foreach (var center in centers)                       //    ... and in the other layers, where no core is
                 foreach (var c in center.Core)
                     if (c != null)
                         foreach (var layer in Layers)
-                            result[(int)layer].TryAdd(c, center.Owner);
+                            if (Free(c, center.Owner, layer)) result[(int)layer].TryAdd(c, center.Owner);
             foreach (var (player, set) in wanted)                 // 2. layers of hexes the player already held
                 foreach (var (c, layer) in set)
                     if (!result[(int)layer].ContainsKey(c) && owners[(int)layer].TryGetValue(c, out var prev) && prev?.Index == player.Index)
@@ -686,6 +692,10 @@ namespace NaturalHistory.Territory
             foreach (var (player, set) in wanted)                 // 3. the rest, in player order
                 foreach (var (c, layer) in set)
                     result[(int)layer].TryAdd(c, player);
+            var cores = new HashSet<HexCell>(centers.SelectMany(center => center.Core).Where(c => c != null));
+            foreach (var g in all)                                // 4. a player's group inside someone else's core shows its
+                if (g.Owner != null && g.Cell != null && cores.Contains(g.Cell)) //    colours there, centers of its own or not
+                    result[(int)g.HoldLayer].TryAdd(g.Cell, g.Owner);
 
             ApplyOwners(result);
         }

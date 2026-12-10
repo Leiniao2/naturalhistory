@@ -37131,6 +37131,34 @@
   {
    "k": "East African Orogen",
    "v": "동아프리카 조산대"
+  },
+  {
+   "k": "Barely live through {0} attacks",
+   "v": "공격을 간신히 {0}회 버티기"
+  },
+  {
+   "k": "Rest off a bad wound {0} times",
+   "v": "중상을 쉬어서 회복하기 {0}회"
+  },
+  {
+   "k": "in fresh water or wetlands",
+   "v": "민물이나 습지에서"
+  },
+  {
+   "k": "in the cold",
+   "v": "추운 곳에서"
+  },
+  {
+   "k": "Unseen by its colours",
+   "v": "보호색으로 들키지 않음"
+  },
+  {
+   "k": "Unseen in forests and jungle",
+   "v": "숲과 정글에서 보이지 않음"
+  },
+  {
+   "k": "Unseen on ice and tundra",
+   "v": "빙원과 툰드라에서 보이지 않음"
   }
  ]
 }

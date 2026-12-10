@@ -139,7 +139,7 @@ namespace NaturalHistory.UI
                     NodeState.Unavailable => NotForText(node),
                     _                     => HowToGet(node),
                 };
-                view.Q<Label>(className: "trait-node-bonus").text = BonusText(node);
+                view.Q<Label>(className: "trait-node-bonus").text = state == NodeState.Unavailable ? "" : BonusText(node, brief: true); // not its item: nothing to tell
             }
             lines.MarkDirtyRepaint();
             RefreshDetails();
@@ -301,9 +301,9 @@ namespace NaturalHistory.UI
         // What the item does for the species whose trees these are: its effects ("Heals 5% more of
         // its HP when resting", World.TraitBonuses.EffectLines), then any flat stats ("Attack +1",
         // era factor included)
-        private string BonusText(TreeNodeDefinition node, string separator = "  ·  ")
+        private string BonusText(TreeNodeDefinition node, string separator = "  ·  ", bool brief = false)
         {
-            var parts = World.TraitBonuses.EffectLines(node.effects);
+            var parts = World.TraitBonuses.EffectLines(node.effects, brief);
             var b = World.TraitBonuses.Scaled(node, Progression.Species);
             if (b != null)
             {
@@ -319,6 +319,7 @@ namespace NaturalHistory.UI
         private string AcquireTip(TreeNodeDefinition node)
         {
             var lines = new List<string> { Loc.T(node.displayName), Loc.T(node.description) };
+            if (!Progression.CanAcquire(tree, node)) { lines.Add(""); lines.Add(NotForText(node)); return string.Join("\n", lines); } // no task or effect for it
             var bonus = BonusText(node, "\n   ");
             if (bonus != "") lines.Add(Loc.F("Your groups of it: {0}", "\n   " + bonus));
             lines.Add("");
@@ -368,6 +369,12 @@ namespace NaturalHistory.UI
                 .ToList();
             var blocker = Progression.UnlockBlocker(tree, selected);
             var meta = Loc.T(tree.BranchName(selected.branch));
+            if (!Progression.CanAcquire(tree, selected)) // not its item: no task or effect for it
+            {
+                detailsMeta.text = meta + "\n" + NotForText(selected);
+                evolveButton.SetEnabled(false);
+                return;
+            }
             var task = TreeTasks.Goal(selected, Progression.Species, ProgressionManager.HumanIndex);
             if (task != "" && !tree.IsUnlocked(selected.id)) meta += "  ·  " + Loc.F("Task: {0}", task);
             var bonusText = BonusText(selected);
@@ -379,7 +386,7 @@ namespace NaturalHistory.UI
                 .Where(ab => (function ? ab.unlockFunctions : ab.unlockBehaviors).Contains(selected.id))
                 .Select(ab => Loc.T(ab.name)).ToList();
             if (abilities.Count > 0) meta += "  ·  " + Loc.F("Unlocks ability: {0}", string.Join(", ", abilities));
-            if (blocker != null) meta += $"\n{blocker}";
+            if (blocker != null && blocker != Loc.F("Task: {0}", task)) meta += $"\n{blocker}"; // (the task is already there)
             detailsMeta.text = meta;
 
             evolveButton.SetEnabled(blocker == null);

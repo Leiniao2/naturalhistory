@@ -187,7 +187,8 @@ namespace NaturalHistory.World
             string.Join(Loc.T(" or "), System.Linq.Enumerable.Distinct(System.Linq.Enumerable.Select(places, TreeTasks.PlaceName)));
 
         // One item's effects for the cards, one phrase each ("Heals 5% more when resting")
-        public static List<string> EffectLines(TraitEffects e)
+        // brief: the cards' short form of the long rules (hidden by its colours), the rest as they are
+        public static List<string> EffectLines(TraitEffects e, bool brief = false)
         {
             var lines = new List<string>();
             if (e == null) return lines;
@@ -227,7 +228,8 @@ namespace NaturalHistory.World
             if (e.homeFury)            lines.Add(Loc.T("Twice the attack on your own habitat centers and bioworks"));
             if (e.speciesFinds)        lines.Add(Loc.T("One more reward for each new species it discovers"));
             if (e.groundFinds)         lines.Add(Loc.T("One more reward for each new kind of ground it discovers"));
-            if (e.cloak)               lines.Add(Loc.T("Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it"));
+            if (e.cloak && brief)      lines.Add(Loc.T("Unseen by its colours"));
+            else if (e.cloak)          lines.Add(Loc.T("Protective colouring: other players can't see it and AI players and wild animals don't attack it; its attacks are ambushes. Echolocation and electroreception see through it"));
             if (e.centerFreeMove)      lines.Add(Loc.T("Moving onto your habitat centers and the tiles next to them takes no action"));
             if (e.fungusFood)          lines.Add(Loc.T("Fungi on or next to its tile are food: it doesn't go hungry there"));
             if (e.underMoves)          lines.Add(Loc.F("+{0} actions on a turn it starts underground or on the seabed", SignatureMoves));
@@ -242,8 +244,10 @@ namespace NaturalHistory.World
             if (e.underAccess)         lines.Add(Loc.T("Can go down into the ground under land"));
             if (e.shallowSea)          lines.Add(Loc.T("Can go out into the shallow sea, unharmed"));
             if (e.skyAccess)           lines.Add(Loc.T("Can rise into the sky"));
-            if (e.forestCloak)         lines.Add(Loc.T("Unseen in forests and jungle: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
-            if (e.snowCloak)           lines.Add(Loc.T("Unseen on ice and tundra: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
+            if (e.forestCloak && brief) lines.Add(Loc.T("Unseen in forests and jungle"));
+            else if (e.forestCloak)    lines.Add(Loc.T("Unseen in forests and jungle: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
+            if (e.snowCloak && brief)  lines.Add(Loc.T("Unseen on ice and tundra"));
+            else if (e.snowCloak)      lines.Add(Loc.T("Unseen on ice and tundra: other players can't see it there and AI players and wild animals don't attack it; its attacks there are ambushes"));
             if (e.mountainClimb)       lines.Add(Loc.T("Can climb mountains"));
             if (e.counterHalf)         lines.Add(Loc.T("Half the damage back when it attacks"));
             return lines;

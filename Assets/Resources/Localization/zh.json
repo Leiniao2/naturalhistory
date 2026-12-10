@@ -40907,6 +40907,34 @@
   {
    "k": "East African Orogen",
    "v": "东非造山带"
+  },
+  {
+   "k": "Barely live through {0} attacks",
+   "v": "九死一生挺过攻击 {0} 次"
+  },
+  {
+   "k": "Rest off a bad wound {0} times",
+   "v": "重伤时休养 {0} 次"
+  },
+  {
+   "k": "in fresh water or wetlands",
+   "v": "在淡水或湿地"
+  },
+  {
+   "k": "in the cold",
+   "v": "在寒冷之地"
+  },
+  {
+   "k": "Unseen by its colours",
+   "v": "保护色：难以被发现"
+  },
+  {
+   "k": "Unseen in forests and jungle",
+   "v": "在森林和丛林中隐身"
+  },
+  {
+   "k": "Unseen on ice and tundra",
+   "v": "在冰原和苔原上隐身"
   }
  ]
 }

@@ -37823,6 +37823,34 @@
   {
    "k": "East African Orogen",
    "v": "Восточно-Африканский ороген"
+  },
+  {
+   "k": "Barely live through {0} attacks",
+   "v": "Едва пережить {0} атак(и)"
+  },
+  {
+   "k": "Rest off a bad wound {0} times",
+   "v": "Отлежаться после тяжёлой раны {0} раз(а)"
+  },
+  {
+   "k": "in fresh water or wetlands",
+   "v": "в пресной воде или на болотах"
+  },
+  {
+   "k": "in the cold",
+   "v": "в холоде"
+  },
+  {
+   "k": "Unseen by its colours",
+   "v": "Незаметен благодаря окраске"
+  },
+  {
+   "k": "Unseen in forests and jungle",
+   "v": "Незаметен в лесах и джунглях"
+  },
+  {
+   "k": "Unseen on ice and tundra",
+   "v": "Незаметен на льду и в тундре"
   }
  ]
 }

@@ -37079,6 +37079,34 @@
   {
    "k": "East African Orogen",
    "v": "Orogene dell'Africa orientale"
+  },
+  {
+   "k": "Barely live through {0} attacks",
+   "v": "Sopravvivere per un soffio a {0} attacchi"
+  },
+  {
+   "k": "Rest off a bad wound {0} times",
+   "v": "Riprendersi da una brutta ferita {0} volte"
+  },
+  {
+   "k": "in fresh water or wetlands",
+   "v": "in acqua dolce o nelle zone umide"
+  },
+  {
+   "k": "in the cold",
+   "v": "al freddo"
+  },
+  {
+   "k": "Unseen by its colours",
+   "v": "Invisibile grazie ai suoi colori"
+  },
+  {
+   "k": "Unseen in forests and jungle",
+   "v": "Invisibile nelle foreste e nella giungla"
+  },
+  {
+   "k": "Unseen on ice and tundra",
+   "v": "Invisibile sul ghiaccio e nella tundra"
   }
  ]
 }

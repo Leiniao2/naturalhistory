@@ -408,7 +408,7 @@ namespace NaturalHistory.World
                 _                         => Loc.T("An avalanche roars down the mountain"),
             };
             Debug.Log($"[NaturalEvents] {kind} at {c}");
-            Announced?.Invoke(msg, c);
+            if (DisasterEffects.HumanFeels(kind)) Announced?.Invoke(msg, c); // not to those it can't reach (only underground, say)
             Occurred?.Invoke(kind, c);
             Struck?.Invoke(kind, ImpactOf(kind, c), AreaOf(kind, c));
         }

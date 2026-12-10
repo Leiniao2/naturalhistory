@@ -61,6 +61,30 @@ namespace NaturalHistory.World
             return (winds || kind == Phenomenon.Wildfire) && Niches.LayerOf(g.Niche) == MapLayer.Under;
         }
 
+        // Whether `kind` reaches any animal in `layer` (as Spared): the sky only the winds, meteors and
+        // eruptions; under the ground or the sea everything but the winds and fire
+        public static bool Reaches(Phenomenon kind, MapLayer layer)
+        {
+            bool winds = kind is Phenomenon.Tornado or Phenomenon.Sandstorm or Phenomenon.Blizzard;
+            return layer switch
+            {
+                MapLayer.Sky   => winds || kind is Phenomenon.Meteor or Phenomenon.Eruption,
+                MapLayer.Under => !(winds || kind == Phenomenon.Wildfire),
+                _              => true,
+            };
+        }
+
+        // Whether the human player would care: one of their groups lives in a layer `kind` reaches (the
+        // surface and the sky count as one view, as for discoveries); with no groups, always
+        public static bool HumanFeels(Phenomenon kind)
+        {
+            var colonies = SpeciesColonies.Instance;
+            if (colonies == null || SpeciesColonies.SafariMode) return true;
+            var layers = colonies.Groups.Where(g => g != null && g.Owner != null && g.Owner.IsHuman).Select(g => g.Layer).Distinct().ToList();
+            if (layers.Count == 0) return true;
+            return layers.Any(l => l == MapLayer.Under ? Reaches(kind, MapLayer.Under) : Reaches(kind, MapLayer.Surface) || Reaches(kind, MapLayer.Sky));
+        }
+
         // Whether `g` is in the layer `kind` hits hardest
         public static bool HitHarder(Phenomenon kind, ColonyGroup g) => kind switch
         {

@@ -146,10 +146,12 @@ namespace NaturalHistory.World
 
         // Whether a soil or seabed species can live below this tile: not in solid bedrock, and
         // seabed dwellers only under water: on a seabed or lakebed, or in a sea cave (not in the
-        // rock below the land, or a buried headland's rock under the sea)
+        // rock below the land, or a buried headland's rock under the sea); nor do the animals of the
+        // water below the surface live over a buried headland: that layer of the tile is solid rock
         public static bool FitsBelow(SpeciesDefinition def, HexCell cell) =>
-            (!Niches.InSoil(def) && !Niches.OnSeabed(def)) ||
-            (!Blocks(cell.Under) && (!Niches.OnSeabed(def) || IsWaterBed(cell.Under) || (cell.IsWater && cell.Under == UnderKind.Cave)));
+            ((!Niches.InSoil(def) && !Niches.OnSeabed(def)) ||
+             (!Blocks(cell.Under) && (!Niches.OnSeabed(def) || IsWaterBed(cell.Under) || (cell.IsWater && cell.Under == UnderKind.Cave))))
+            && !(cell.IsWater && cell.Under == UnderKind.Rock && !Niches.InSoil(def) && Niches.LayerOf(Niches.Of(def, cell)) == MapLayer.Under);
 
         public static string Name(UnderKind kind) => Loc.T(kind switch
         {

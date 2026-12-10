@@ -38879,6 +38879,34 @@
   {
    "k": "East African Orogen",
    "v": "東アフリカ造山帯"
+  },
+  {
+   "k": "Barely live through {0} attacks",
+   "v": "瀕死で攻撃を{0}回生き延びる"
+  },
+  {
+   "k": "Rest off a bad wound {0} times",
+   "v": "深手を休んで癒す（{0}回）"
+  },
+  {
+   "k": "in fresh water or wetlands",
+   "v": "淡水か湿地で"
+  },
+  {
+   "k": "in the cold",
+   "v": "寒冷地で"
+  },
+  {
+   "k": "Unseen by its colours",
+   "v": "保護色で見つかりにくい"
+  },
+  {
+   "k": "Unseen in forests and jungle",
+   "v": "森林とジャングルで姿を隠す"
+  },
+  {
+   "k": "Unseen on ice and tundra",
+   "v": "氷原とツンドラで姿を隠す"
   }
  ]
 }

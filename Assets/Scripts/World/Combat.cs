@@ -614,6 +614,7 @@ namespace NaturalHistory.World
             wild.Clear(); // a turn on, the wild groups that were going to come back have
             var colonies = SpeciesColonies.Instance;
             if (colonies == null) return;
+            colonies.EvictUnsuited(); // wild groups the ground changed under move off or are gone
             foreach (var g in colonies.Groups.ToList())
             {
                 if (g == null) continue;

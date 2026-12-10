@@ -84,10 +84,10 @@ namespace NaturalHistory.Progression
             ["defend"]     = new("Live through {0} attacks",                         "Attacks lived through"),
             ["escape"]     = new("Get away from an attacker {0} times",              "Escapes",                "defend",    Moves),
             ["rival"]      = new("Fight an animal its own size {0} times",           "Fights with equals"),
-            ["close_call"] = new("Live through an attack with under a quarter of its HP left, {0} times", "Close calls", "defend"),
+            ["close_call"] = new("Barely live through {0} attacks", "Close calls", "defend"),
             ["cure"]       = new("Throw off poison or infection {0} times",          "Poisonings thrown off"),
             ["famine"]     = new("Find food again after going hungry, {0} times",    "Hungry spells ended"),
-            ["heal"]       = new("Rest off a bad wound (under half HP) {0} times",   "Wounds rested off"),
+            ["heal"]       = new("Rest off a bad wound {0} times",   "Wounds rested off"),
             ["reproduce"]  = new("Reproduce {0} times",                              "Births"),
             ["groups"]     = new("Have {0} groups of it at once",                    "Most groups at once"),
             ["build"]      = new("Build {0} bioworks",                               "Bioworks built",         "reproduce", d => Bioworks.For(d) != null),
@@ -116,10 +116,10 @@ namespace NaturalHistory.Progression
         private static readonly Dictionary<string, Context> Contexts = new()
         {
             ["water"]   = new("in water",                                   (d, _) => InWater(d),       (g, c, _, _) => c.IsWater),
-            ["fresh"]   = new("in fresh water, a wetland or by a river",    (d, _) => Lives(d, "FreshWater", "Wetland"),
+            ["fresh"]   = new("in fresh water or wetlands",                 (d, _) => Lives(d, "FreshWater", "Wetland"),
                               (g, c, _, _) => KindOf(c) is TerrainKind.FreshWater or TerrainKind.Wetland || c.HasRiver || c.Floodplain),
             ["land"]    = new("on land",                                    (d, _) => OnLand(d),        (g, c, _, _) => !c.IsWater),
-            ["cold"]    = new("in the cold (tundra, ice, mountains or polar seas)", (d, _) => InWater(d) || Lives(d, "Tundra", "IceSheet", "Mountain"),
+            ["cold"]    = new("in the cold", (d, _) => InWater(d) || Lives(d, "Tundra", "IceSheet", "Mountain"),
                               (g, c, _, _) => KindOf(c) is TerrainKind.Tundra or TerrainKind.IceSheet or TerrainKind.Mountain || c.IsMountain
                                              || (c.IsWater && c.HasInputs && c.Inputs.lat > 0.6f)),
             ["dry"]     = new("in desert, barrens or steppe",               (d, _) => Lives(d, "Desert", "Barren", "Steppe"),
@@ -208,6 +208,8 @@ namespace NaturalHistory.Progression
             return widened[t] = w;
         }
 
+        private const int MaxNames = 2; // a task names no more than this many plants, places or items
+
         // What a task with `what` is shown as: "grass or sedges", "a syrinx or larynx"...; a broad
         // kind of plants it counts whole by its name
         private static string Names(string kind, List<string> what)
@@ -225,6 +227,7 @@ namespace NaturalHistory.Progression
                 "place" => Loc.T(PlaceNames.TryGetValue(w, out var name) ? name : w),
                 _       => Loc.T(w),
             }).Distinct().ToList();
+            if (names.Count > MaxNames) return string.Join(Loc.T(" or "), names.Take(MaxNames)) + "…"; // the rest: in the item's own text
             return string.Join(Loc.T(" or "), names);
         }
 
@@ -514,13 +517,13 @@ namespace NaturalHistory.Progression
             return goal + $" ({Mathf.Min(need, Progress(node, def, player, kind, at))}/{need})";
         }
 
-        // "Escapes (in water) 1/3"
+        // "Escapes · in water 1/3"
         public static string Short(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
             var (kind, at, need) = Resolve(node, def, player);
             if (kind == null) return "";
             var label = Loc.F(Kinds[kind].label, need, Names(kind, What(node.task)));
-            if (at != null) label = Loc.F("{0} ({1})", label, Where(node, at));
+            if (at != null) label += " · " + Where(node, at);
             return $"{label} {Mathf.Min(need, Progress(node, def, player, kind, at))}/{need}";
         }
 

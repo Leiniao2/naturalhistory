@@ -265,6 +265,32 @@ namespace NaturalHistory.World
             return true;
         }
 
+        // Wild groups left where they can't live (the ground changed under them, a layer they can't
+        // be in): each moves to a neighbouring tile that suits it, or, with none, is gone.
+        // Combat.BeginTurn, every turn. Returns how many were removed.
+        public int EvictUnsuited()
+        {
+            int gone = 0;
+            var grid = HexGrid.Instance;
+            if (grid == null) return 0;
+            foreach (var g in groups.ToList())
+            {
+                if (g == null || g.Owner != null || g.Cell == null || g.IsBusy || Suits(g, g.Cell)) continue;
+                var to = grid.GetNeighbors(g.Cell).FirstOrDefault(n => n != null && ColonyGroup.CanPlace(g.Definition, n) && Suits(g, n)
+                                                                      && OpenTo(n, g) && NicheFreeFor(n, g));
+                if (to != null && g.CanMove && Flee(g, to)) continue;
+                Debug.Log($"[SpeciesColonies] {g.Definition?.commonName} can't live on {g.Cell.name} any more and has nowhere to go: removed");
+                DespawnColony(g);
+                gone++;
+            }
+            return gone;
+        }
+
+        // Whether g can be on `cell` at all: colonies fixed in place where they could be placed, the
+        // others where they could go (unlisted ground is only a cost in HP, TerrainStress: that stays)
+        private static bool Suits(ColonyGroup g, HexCell cell) =>
+            g.Style == ColonyStyle.Fixed ? ColonyGroup.CanPlace(g.Definition, cell) : g.CanEnter(cell);
+
         private void Occupy(ColonyGroup group)
         {
             Take(group, group.NicheAt(group.Cell)); // in the layer it was in, where the new tile has it
@@ -585,6 +611,15 @@ namespace NaturalHistory.World
             {
                 clickFrame = Time.frameCount;
                 var group = selected;
+                // another animal of yours clicked (in the layer in view) is picked, not a tile to move
+                // the selected one onto: it used to walk there and report what it found on the way
+                var mine = again ? null : UnderView.Focus.Current(cell);
+                if (mine != null && mine != group && (SafariMode || (mine.Owner != null && mine.Owner.IsHuman)) && mine.CanAttack && !mine.IsBusy)
+                {
+                    cycleStart = mine;
+                    Select(mine);
+                    return;
+                }
                 if (marked.Contains(cell) && range != null)
                 {
                     // A tile with a foreign group it can fight is an attack (Combat: the biggest one
