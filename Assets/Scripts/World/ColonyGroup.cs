@@ -108,6 +108,7 @@ namespace NaturalHistory.World
             public float gaitSpeed;       // smoothed ground speed, cells per second
             public float runAmplitude;    // Run gait: stride at a full gallop; 0 = never gallops
             public float runBlend;        // 0 walking .. 1 galloping
+            public float maxCadence;      // strides a second it keeps to at most while walking (more when galloping); 0 = no limit
             public int   legPairs;
             public bool  sprawls;         // four-legged walkers with legs out to the sides (lizards, early synapsids): the trunk wags side to side
             public Vector3 lastPosition;
@@ -379,8 +380,8 @@ namespace NaturalHistory.World
             {
                 ColonyGait.Hop     => Definition != null && Definition.mapLegs == 1 ? 1.45f : 1.0f, // bounding bipeds / frogs, which rest between leaps
                 ColonyGait.Slither => 0.9f,
-                ColonyGait.Run     => Mathf.Lerp(1.6f, 1.35f, Mathf.InverseLerp(0.4f, 2.5f, MemberSpan)),
-                _                  => Mathf.Lerp(1.2f, 0.95f, Mathf.InverseLerp(0.4f, 2.5f, MemberSpan)),
+                ColonyGait.Run     => Mathf.Clamp(LegSpeed(true), MinLegTravel, Mathf.Lerp(1.6f, 1.35f, Mathf.InverseLerp(0.4f, 2.5f, MemberSpan))),
+                _                  => Mathf.Clamp(LegSpeed(false), MinLegTravel, Mathf.Lerp(1.2f, 0.95f, Mathf.InverseLerp(0.4f, 2.5f, MemberSpan))),
             },
             ColonyStyle.Soar  => 1.6f,
             ColonyStyle.Swarm => 1.3f,
@@ -389,6 +390,27 @@ namespace NaturalHistory.World
             ColonyStyle.Drift => 0.75f,
             _                 => 1.1f,
         }) * (Definition != null && SlowGroups.Contains(Definition.group) ? SlowFactor : 1f);
+
+        // Walkers and runners travel no faster than their legs carry them at a natural pace: their
+        // longest stride (MaxWalkStride, or the gallop) at their comfortable stride rate
+        // (Member.maxCadence), so a small animal doesn't scurry across a tile with tiny steps like
+        // an insect; never slower than MinLegTravel, so a move doesn't drag
+        private const float MaxWalkStride = 0.7f;
+        private const float MinLegTravel  = 0.35f; // cells per second
+
+        private float LegSpeed(bool run)
+        {
+            float v = float.MaxValue;
+            foreach (var m in members)
+            {
+                if (m.strideAmplitude <= 0f || m.maxCadence <= 0f || m.jumps) continue;
+                bool gallop = run && m.runAmplitude > 0f;
+                float duty  = gallop ? 0.4f : m.legPairs == 2 ? 0.75f : 0.6f;
+                float amp   = gallop ? m.runAmplitude : MaxWalkStride;
+                v = Mathf.Min(v, 2f * m.legLength * Mathf.Tan(amp) / duty * m.maxCadence * (gallop ? 1.3f : 1f));
+            }
+            return v;
+        }
 
         // Animals famous for being slow keep a slow pace on the map
         private static readonly HashSet<string> SlowGroups = new() { "Tree sloth", "Land snail", "Sea snail", "Sea star", "Tortoise", "Tardigrade" };
@@ -679,6 +701,14 @@ namespace NaturalHistory.World
                 float duty = Mathf.Lerp(m.legPairs == 2 ? 0.75f : 0.6f, 0.4f, m.runBlend);
                 m.block.SetVector(StrideModeId, new Vector4(m.legPairs, 0f, m.runBlend, duty));
                 float strideLength = 2f * m.legLength * Mathf.Tan(amplitude) / duty;
+                float cadence = m.maxCadence * (1f + 0.3f * m.runBlend);
+                if (cadence > 0f && m.gaitSpeed > strideLength * cadence)
+                {
+                    // faster than its legs comfortably cycle: longer strides rather than pattering
+                    float reach = Mathf.Max(amplitude, m.runAmplitude > 0f ? m.runAmplitude : MaxWalkStride);
+                    amplitude    = Mathf.Min(reach, Mathf.Atan(m.gaitSpeed * duty / (2f * Mathf.Max(m.legLength, 1e-4f) * cadence)));
+                    strideLength = 2f * m.legLength * Mathf.Tan(amplitude) / duty;
+                }
                 m.stridePhase += v * dt / Mathf.Max(strideLength, 1e-4f) * Mathf.PI * 2f;
                 m.strideFactor = Mathf.Clamp01(m.gaitSpeed / Mathf.Max(m.legLength * 1.5f, 1e-4f));
                 m.block.SetFloat(StrideId, amplitude * m.strideFactor);

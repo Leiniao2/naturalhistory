@@ -138,6 +138,12 @@ namespace NaturalHistory.World
                     }
                     break;
                 }
+                case "Banyan": // banyan figs: a vast crown, aerial roots and pillar trunks (PlantShapesFine.cs)
+                    AddBanyan(b, rng, root, s);
+                    break;
+                case "Flame": // flame tree: a wide flat umbrella, scarlet on top (PlantShapesFine.cs)
+                    AddFlameTree(b, rng, root, s);
+                    break;
                 case "Layered": // southern beech: flat, horizontal sprays in tiers up the trunk
                 {
                     float h = s * Range(rng, 0.62f, 0.72f);
@@ -313,6 +319,9 @@ namespace NaturalHistory.World
             var up   = Vector3.up;
             switch (shape)
             {
+                case "Broom": // joint pine: a broom of jointed green stems (PlantShapesFine.cs)
+                    AddJointPine(b, rng, root, r);
+                    break;
                 case "Twiggy": // sagebrush, creosote: bare twigs ending in small grey-green tufts
                 case "Banksia": // with upright golden flower cones
                     for (int i = 0, n = rng.Next(4, 7); i < n; i++)

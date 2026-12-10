@@ -69,7 +69,10 @@ SPEC = pt.Spec(
                  foot=(0.04, 0.045, 0.014), toe_len=0.035, toe_r=0.010, toe_fan=70, claw=0.4),
     hind=pt.Limb(y=0.20, z=0.19, x=0.12, upper=0.12, lower=0.12, sprawl=0.7, r=0.048,
                  foot=(0.042, 0.05, 0.014), toe_len=0.04, toe_r=0.010, claw=0.4),
-    eye=(0.09, -0.52, 0.33, 0.022), nostril=(0.05, -0.685, 0.255),
+    # big orbits on the sides of the box-like skull, about midway along it, under a bony rim;
+    # bronze iris with a horizontal pupil, as in living frogs and salamanders
+    eye=(0.12, -0.49, 0.30, 0.032), eye_col=(0.42, 0.30, 0.12), pupil="bar", brow=0.4, eye_sink=0.5,
+    nostril=(0.05, -0.685, 0.255),
     back=(0.40, 0.22, 0.14), flank=(0.56, 0.32, 0.20), belly=(0.82, 0.68, 0.40), mark=(0.22, 0.12, 0.08),
     pattern="spots", pattern_freq=14.0, pattern_amount=0.4,
     fused=fused, voxel=0.006, max_tris=9000, scale_bumps=1.3, drop=0.06,

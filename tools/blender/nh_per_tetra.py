@@ -200,6 +200,9 @@ class Spec:
     hind: Optional[Limb] = None
     eye: tuple = (0.05, -0.6, 0.4, 0.02)          # x, y, z, radius (mirrored)
     eye_col: tuple = (0.70, 0.52, 0.15)
+    pupil: str = "round"                           # round, or "bar": an amphibian's horizontal pupil
+    brow: float = 0.0                              # > 0: a bony rim over the eye, this many eye radii thick
+    eye_sink: float = 0.45                         # how far the eye sits into the skin, in eye radii
     nostril: Optional[tuple] = None                # x, y, z (mirrored)
     back: tuple = (0.35, 0.28, 0.20)
     flank: tuple = (0.50, 0.40, 0.28)
@@ -386,10 +389,20 @@ def details(mb, spec, surf):
     for sx in (1, -1):
         # put the eye on the skin by casting inward from the side
         loc, _n = surf.hit((sx * (ex + 0.3), ey, ez), (-sx, 0, 0))
-        e = V((sx * ex, ey, ez)) if loc is None else loc + V((-sx * er * 0.45, 0, 0))
+        e = V((sx * ex, ey, ez)) if loc is None else loc + V((-sx * er * spec.eye_sink, 0, 0))
         mb.add(nh.ellipsoid(e, (er, er * 1.1, er), subdivisions=2), spec.eye_col)
-        mb.add(nh.ellipsoid(e + V((sx * er * 0.7, -er * 0.15, 0)), (er * 0.38, er * 0.5, er * 0.62),
-                            subdivisions=1), (0.02, 0.02, 0.02))
+        if spec.pupil == "bar":
+            # a horizontal, lens-shaped pupil lying on the eye's outer face, looking out to the side
+            mb.add(nh.ellipsoid(e + V((sx * er * 0.86, -er * 0.05, 0)), (er * 0.2, er * 0.62, er * 0.3),
+                                subdivisions=1), (0.02, 0.02, 0.02))
+        else:
+            mb.add(nh.ellipsoid(e + V((sx * er * 0.7, -er * 0.15, 0)), (er * 0.38, er * 0.5, er * 0.62),
+                                subdivisions=1), (0.02, 0.02, 0.02))
+        if spec.brow > 0:
+            # the bony rim of the orbit, overhanging the top of the eye in the colour of the skull
+            b = spec.brow * er
+            mb.add(nh.ellipsoid(e + V((-sx * er * 0.2, 0, er * 0.72)), (er * 0.85, er * 1.3, b),
+                                subdivisions=2), nh.lerp(spec.back, spec.flank, 0.5))
         if spec.nostril:
             nx, ny, nz = spec.nostril
             mb.add(nh.ellipsoid((sx * nx, ny, nz), (er * 0.3, er * 0.35, er * 0.25), subdivisions=1),

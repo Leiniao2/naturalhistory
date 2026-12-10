@@ -190,7 +190,7 @@ namespace NaturalHistory.EditorTools
                         return MapFeatureMeshes.CreatePlantGround(rng, 1f, P("poa"), P("festuca"), TerrainKind.Plain, sparse: id == "nesting_ground");
                     default: // the sea
                         bool modern = age >= GeologicalAge.Paleogene; // (red and green algae are painted on the floor, not modelled)
-                        return MapFeatureMeshes.CreateUnderDetail(rng, 1f, UnderKind.Seabed, modern ? P("thalassia") : P("dasyclads"), modern ? P("posidonia") : P("solenopora"));
+                        return MapFeatureMeshes.CreateUnderDetail(rng, 1f, UnderKind.Seabed, modern ? P("thalassia") : P("rhabdoporella"), modern ? P("posidonia") : P("solenopora"));
                 }
             }
             finally { MapFeatureMeshes.SetPlantKeepOut(null); }

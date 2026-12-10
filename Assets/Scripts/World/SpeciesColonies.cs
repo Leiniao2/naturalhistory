@@ -226,7 +226,7 @@ namespace NaturalHistory.World
         private static readonly int UndulatePlaneId = Shader.PropertyToID("_UndulatePlane");
 
         // Leg swing at full stride (radians); hoppers kick both legs together, further
-        private const float WalkStride = 0.42f;
+        private const float WalkStride = 0.5f;  // a walk of about 1.4 hip heights a step, as real quadrupeds take
         private const float HopStride  = 0.6f;
         private const float RunStride  = 0.8f; // galloping: about twice the walking stride
 
@@ -1281,6 +1281,13 @@ namespace NaturalHistory.World
                         member.jumpPause  = bounds ? 0f : 0.25f;
                     }
                     member.legLength       = (hipY - b.min.y) * (span / meshSpan);
+                    // how many strides a second its legs can comfortably make: animals of different
+                    // sizes walk alike (the same Froude number) at about 1.1 / sqrt(hip height in m)
+                    // strides a second, from the real hip height; sprawlers (salamanders, lizards)
+                    // plod slower. Kept between a big animal's slow stride and a quick trot, so small
+                    // animals take longer steps instead of pattering (ColonyGroup.Locomote)
+                    float realHip = member.legLength / Mathf.Max(span, 1e-4f) * Mathf.Max(def.sizeCm, 1f) / 100f;
+                    member.maxCadence = Mathf.Clamp(1.1f / Mathf.Sqrt(Mathf.Max(realHip, 0.005f)), 0.7f, 2.4f) * (member.sprawls ? 0.75f : 1f);
                 }
                 if (style == ColonyStyle.Ground && gait == ColonyGait.Slither || def.mapUndulate)
                 {

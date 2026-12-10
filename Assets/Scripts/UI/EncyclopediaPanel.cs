@@ -33,7 +33,7 @@ namespace NaturalHistory.UI
         private enum Tab { Animals, Functions, Behaviors, Concepts, Periods, Realms, Bioworks, Disasters, Terrain, Plants }
 
         private static readonly string[] TabNames =
-            { "Animals", "Functions", "Behaviors", "Game concepts", "Geological periods", "Realms", "Bioworks", "Natural disasters", "Terrain", "Plants" };
+            { "Animals", "Functions", "Behaviors", "Game concepts", "Geological periods", "Realms", "Bioworks", "Natural disasters", "Terrain", "Vegetation" }; // plants, algae, fungi, lichens and microbial mats
 
         // One entry of a tab's list
         private sealed class Entry
@@ -302,7 +302,7 @@ namespace NaturalHistory.UI
             int age = AgeIndex(a.id);
             int animals = GameDataLoader.Species.Count(d => d != null && AgeIndex(d.firstAge) <= age && age <= LastAgeIndex(d.lastAge));
             int plants = PlantCatalog.All.Count(p => (int)p.First <= age && age <= (int)p.Last);
-            lines.Add(Loc.T("Animals") + ": " + Loc.F("{0} species", animals) + "  ·  " + Loc.T("Plants") + ": " + Loc.F("{0} species", plants));
+            lines.Add(Loc.T("Animals") + ": " + Loc.F("{0} species", animals) + "  ·  " + Loc.T("Vegetation") + ": " + Loc.F("{0} species", plants));
             return string.Join("\n", lines);
         }
 

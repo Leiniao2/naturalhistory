@@ -37,11 +37,11 @@ namespace NaturalHistory.World
                 case "SlimeMold":    AddMycelium(b, rng, root, s * 2f, c, nodes: true); break;
                 case "Stalks":       AddStalks(b, rng, root, s, c); break;
                 case "Lichen":       AddLichen(b, rng, root, s, c); break;
-                case "Truffle":      AddTruffles(b, rng, root, s, c); break;
+                case "Truffle":      AddTruffles(b, rng, root, s, c, plant.id); break;
                 case "Prototaxites": AddPrototaxites(b, rng, root, size * 0.2f * m, c); break; // about half a tile tall (m includes the under-layer size boost)
 
                 // ---- Water plants and algae ----
-                case "Fan":          AddFans(b, rng, root, s * 1.4f, c); break;
+                case "Fan":          if (plant.id == "padina") AddPadina(b, rng, root, s * 1.4f, c); else AddFans(b, rng, root, s * 1.4f, c); break;
                 case "Bubble":       AddBubbles(b, rng, root, s, c); break;
                 case "SeaLettuce":   AddSeaSheets(b, rng, root, s * 1.4f, c, plant.id); break; // UnderFloraForms.cs
                 case "Feather":      AddFeathers(b, rng, root, s * 2f, c, plant.group == "Flowering plant"); break;
@@ -279,19 +279,291 @@ namespace NaturalHistory.World
                 AddGem(b, root + Jitter(rng, s) + Vector3.up * 0.1f * s, new Vector3(0.07f, 0.04f, 0.07f) * s, c * 0.6f, Vector3.up);
         }
 
-        static void AddTruffles(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        // Truffles dug up from a patch of turned soil: knobbly, roughly round tubers half sunk in it,
+        // the black truffle's skin covered in small polygonal pyramid warts (the white truffle's
+        // nearly smooth), and often one cut open on top, showing its marbled flesh: dark (or ochre)
+        // threaded with white veins. Mycocarpon's little spore balls: plain lumps, none cut.
+        static void AddTruffles(Builder b, System.Random rng, Vector3 root, float s, Color c, string id)
         {
-            AddBlob(b, rng, root, s * 0.7f, 0.25f, 0, new Color(0.36f, 0.27f, 0.2f)); // turned-over soil
-            for (int i = rng.Next(2, 5); i > 0; i--)
-                AddBlob(b, rng, root + Jitter(rng, s * 0.5f) + Vector3.up * s * 0.05f, s * Range(rng, 0.15f, 0.25f), 0.85f, 0, Shade(rng, c, 0.08f));
+            var soil = new Color(0.36f, 0.27f, 0.2f);
+            AddBlob(b, rng, root, s * 0.6f, 0.15f, 0, soil); // turned-over soil
+            for (int i = rng.Next(3, 6); i > 0; i--) // crumbs thrown up round it
+                AddBlob(b, rng, root + Jitter(rng, s * 0.85f) + Vector3.up * s * 0.02f, s * Range(rng, 0.05f, 0.1f), 0.7f, 0, soil * Range(rng, 0.85f, 1.1f), angular: true);
+            var (warts, flesh, cuts) = id switch
+            {
+                "tuber_melanosporum" => (0.16f, new Color(0.20f, 0.13f, 0.14f), true),
+                "tuber_magnatum"     => (0.03f, new Color(0.74f, 0.60f, 0.46f), true),
+                _                    => (0.05f, c, false),
+            };
+            int n = rng.Next(2, 4);
+            float a0 = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0; i < n; i++)
+            {
+                float r = s * (i == 0 ? Range(rng, 0.26f, 0.32f) : Range(rng, 0.16f, 0.24f));
+                bool cut = cuts && i == n - 1 && rng.NextDouble() < 0.8;
+                float a = a0 + i * 2.3f + Range(rng, -0.3f, 0.3f);
+                var at = root + (i == 0 ? Jitter(rng, s * 0.08f) : new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * s * Range(rng, 0.42f, 0.52f));
+                // whole ones half sunk in the soil; the cut half lies on it, cut face up and turned to the light
+                var off = at - root;
+                at.y += 0.1f * s * Mathf.Sqrt(Mathf.Max(0f, 1f - off.sqrMagnitude / (0.36f * s * s))) + (cut ? r * 0.3f : r * Range(rng, 0.3f, 0.5f));
+                var cutFace = (Vector3.up + Jitter(rng, 0.5f)).normalized;
+                int detail = i == 0 && fineDetail ? 2 : 1;
+                WartyTuber(b, rng, at, r, Shade(rng, c, 0.06f), warts * (detail == 2 ? 0.6f : 1f), detail, cut ? cutFace : Vector3.zero, flesh);
+            }
         }
 
-        // Prototaxites: a giant, branchless fungal trunk of the Silurian and Devonian
+        // For each corner of an icosphere, the faces round it in order (the Goldberg-style warts of a
+        // truffle are built on these: one pyramid per corner, its base through the faces' middles)
+        static readonly int[][][] wartRings = new int[3][][];
+        static int[][] WartRings(int detail)
+        {
+            if (wartRings[detail] != null) return wartRings[detail];
+            var (dirs, faces) = Icosphere(detail);
+            var around = new List<int>[dirs.Length];
+            for (int i = 0; i < dirs.Length; i++) around[i] = new List<int>();
+            for (int f = 0; f < faces.Length; f += 3)
+                for (int k = 0; k < 3; k++) around[faces[f + k]].Add(f / 3);
+            var rings = new int[dirs.Length][];
+            for (int v = 0; v < dirs.Length; v++)
+            {
+                // sort the faces by angle round the corner's direction
+                var d = dirs[v];
+                var u = Vector3.Cross(d, Mathf.Abs(d.y) < 0.9f ? Vector3.up : Vector3.right).normalized;
+                var w = Vector3.Cross(d, u);
+                var list = around[v];
+                list.Sort((p, q) =>
+                {
+                    Vector3 Mid(int f) => dirs[faces[f * 3]] + dirs[faces[f * 3 + 1]] + dirs[faces[f * 3 + 2]];
+                    var mp = Mid(p); var mq = Mid(q);
+                    return Mathf.Atan2(Vector3.Dot(mp, w), Vector3.Dot(mp, u)).CompareTo(Mathf.Atan2(Vector3.Dot(mq, w), Vector3.Dot(mq, u)));
+                });
+                rings[v] = list.ToArray();
+            }
+            return wartRings[detail] = rings;
+        }
+
+        // A knobbly tuber of radius r: a lumpy ball tiled with flat-faced polygonal pyramids, `warts`
+        // high (× r). With `cut` (the cut face's normal), sliced through its middle: everything beyond
+        // the cut is pressed flat onto it and painted as flesh marbled with white veins.
+        static void WartyTuber(Builder b, System.Random rng, Vector3 center, float r, Color skin, float warts, int detail, Vector3 cut, Color flesh)
+        {
+            var (dirs, faces) = Icosphere(detail);
+            var rings = WartRings(detail);
+            // the lumps: a few broad swellings and a dent
+            var lobe = new Vector3[4]; var amp = new float[4];
+            for (int k = 0; k < 4; k++) { lobe[k] = Random3(rng).normalized; amp[k] = k == 3 ? -Range(rng, 0.08f, 0.15f) : Range(rng, 0.1f, 0.25f); }
+            float squash = Range(rng, 0.8f, 0.95f);
+            Vector3 Surface(Vector3 d, float lift)
+            {
+                float k = 1f + lift;
+                for (int l = 0; l < 4; l++) { float t = Mathf.Max(0f, Vector3.Dot(d, lobe[l])); k += amp[l] * t * t * t; }
+                var p = d * r * k;
+                p.y *= squash;
+                return p;
+            }
+            bool sliced = cut.sqrMagnitude > 0.5f;
+            Vector3 Clip(Vector3 p) => sliced && Vector3.Dot(p, cut) > 0f ? p - cut * Vector3.Dot(p, cut) : p;
+            bool OnCut(Vector3 p) => sliced && Mathf.Abs(Vector3.Dot(p, cut)) < r * 1e-3f;
+            // the cut face, in its own two directions: the flesh mottled, a thin rind round the edge
+            var cu = sliced ? Vector3.Cross(cut, Mathf.Abs(cut.y) < 0.9f ? Vector3.up : Vector3.right).normalized : Vector3.right;
+            var cw = Vector3.Cross(cut, cu);
+            float seed = Range(rng, 0f, 50f);
+            Color Marble(Vector3 p)
+            {
+                float x = Vector3.Dot(p, cu) / r, y = Vector3.Dot(p, cw) / r;
+                if (x * x + y * y > 0.8f) return skin * 1.1f;
+                return flesh * (0.85f + 0.3f * Mathf.PerlinNoise(seed + x * 2.5f, seed + y * 2.5f));
+            }
+            var mids = new Vector3[faces.Length / 3];
+            for (int f = 0; f < mids.Length; f++)
+                mids[f] = Surface((dirs[faces[f * 3]] + dirs[faces[f * 3 + 1]] + dirs[faces[f * 3 + 2]]).normalized, -warts * 0.25f);
+            for (int v = 0; v < dirs.Length; v++)
+            {
+                var ring = rings[v];
+                float hgt = warts * Range(rng, 0.6f, 1.2f);
+                var apex = Clip(Surface(dirs[v], hgt * 0.75f));
+                var tip = skin * Range(rng, 1.05f, 1.35f); // the warts' points catch the light
+                var foot = skin * 0.8f;
+                for (int k = 0; k < ring.Length; k++)
+                {
+                    var p0 = Clip(mids[ring[k]]); var p1 = Clip(mids[ring[(k + 1) % ring.Length]]);
+                    var nrm = Vector3.Cross(p1 - p0, apex - p0);
+                    if (nrm.sqrMagnitude < 1e-16f) continue;
+                    nrm.Normalize();
+                    if (OnCut(p0) && OnCut(p1) && OnCut(apex))
+                    {
+                        b.AddSmoothTri(center + p0, center + p1, center + apex, cut, cut, cut, Marble(p0), Marble(p1), Marble(apex), center - cut * r);
+                        continue;
+                    }
+                    if (Vector3.Dot(nrm, apex) < 0f) nrm = -nrm;
+                    float shade = 1f - 0.3f * (0.5f - 0.5f * nrm.y); // darker underneath
+                    b.AddSmoothTri(center + p0, center + p1, center + apex, nrm, nrm, nrm, foot * shade, foot * shade, tip * shade, center);
+                }
+            }
+            if (!sliced) return;
+            // the cut face: a disc just over the flattened half
+            const int segs = 16, rows = 4;
+            var grid = new int[rows + 1, segs];
+            int mid = b.AddVertex(center + cut * r * 0.004f, cut, Marble(Vector3.zero));
+            for (int q = 1; q <= rows; q++)
+                for (int j = 0; j < segs; j++)
+                {
+                    float a = j * Mathf.PI * 2f / segs;
+                    var edge = Clip(Surface((cu * Mathf.Cos(a) + cw * Mathf.Sin(a)).normalized, -warts * 0.3f));
+                    var p = edge * (q / (float)rows) * 0.97f + cut * r * 0.004f;
+                    grid[q, j] = b.AddVertex(center + p, cut, Marble(p));
+                }
+            var below = center - cut * r;
+            for (int j = 0; j < segs; j++)
+            {
+                int j1 = (j + 1) % segs;
+                b.AddSharedTri(mid, grid[1, j], grid[1, j1], below);
+                for (int q = 1; q < rows; q++)
+                {
+                    b.AddSharedTri(grid[q, j], grid[q + 1, j], grid[q + 1, j1], below);
+                    b.AddSharedTri(grid[q, j], grid[q + 1, j1], grid[q, j1], below);
+                }
+            }
+            // the marbling: white veins winding in from the rind, branching now and then
+            var vein = new Color(0.92f, 0.89f, 0.82f);
+            float vw = r * 0.065f;
+            for (int k = 0, nv = rng.Next(6, 9); k < nv; k++)
+            {
+                float a = k * Mathf.PI * 2f / nv + Range(rng, -0.3f, 0.3f);
+                var p = Clip(Surface((cu * Mathf.Cos(a) + cw * Mathf.Sin(a)).normalized, -warts * 0.3f)) * 0.9f;
+                float head = a + Mathf.PI + Range(rng, -0.7f, 0.7f);
+                for (int step = 0, steps = rng.Next(4, 7); step < steps; step++)
+                {
+                    head += Range(rng, -0.8f, 0.8f);
+                    var q = p + (cu * Mathf.Cos(head) + cw * Mathf.Sin(head)) * r * Range(rng, 0.14f, 0.22f);
+                    if (Vector3.Dot(q, q) > r * r * 0.85f) { head += Mathf.PI * 0.6f; continue; } // turned back by the rind
+                    VeinStrip(b, center + cut * r * 0.008f, p, q, cut, vw * (1f - step * 0.1f), vein, below);
+                    if (rng.NextDouble() < 0.3) // a short side vein
+                    {
+                        float side = head + Range(rng, 0.7f, 1.3f) * (rng.NextDouble() < 0.5 ? -1f : 1f);
+                        VeinStrip(b, center + cut * r * 0.008f, q, q + (cu * Mathf.Cos(side) + cw * Mathf.Sin(side)) * r * 0.13f, cut, vw * 0.6f, vein, below);
+                    }
+                    p = q;
+                }
+            }
+        }
+
+        // A flat strip from p to q (offsets from `at`) lying on a plane of normal n
+        static void VeinStrip(Builder b, Vector3 at, Vector3 p, Vector3 q, Vector3 n, float w, Color c, Vector3 below)
+        {
+            var across = Vector3.Cross(n, q - p).normalized * w * 0.5f;
+            int i0 = b.AddVertex(at + p - across, n, c), i1 = b.AddVertex(at + p + across, n, c);
+            int i2 = b.AddVertex(at + q + across * 0.8f, n, c), i3 = b.AddVertex(at + q - across * 0.8f, n, c);
+            b.AddSharedTri(i0, i1, i2, below);
+            b.AddSharedTri(i0, i2, i3, below);
+        }
+
+        // Prototaxites: a giant fungal trunk of the Silurian and Devonian, up to 8 m tall and a metre
+        // thick, towering over knee-high plants. A swollen foot, a trunk tapering and bending gently
+        // up to a blunt, rounded top, its skin banded pale and dark in layers (its growth rings
+        // showing through) and split by long fissures; now and then a second, shorter trunk forks
+        // from low down. No two alike: lean, girth, taper, bands and cracks all vary.
         static void AddPrototaxites(Builder b, System.Random rng, Vector3 root, float h, Color c)
         {
-            var top = root + new Vector3(Range(rng, -0.04f, 0.04f), 1f, Range(rng, -0.04f, 0.04f)) * h;
-            Banded(b, rng, root - Vector3.up * 0.005f, top, h * 0.075f, h * 0.06f, c, c * 0.82f, 7);
-            AddBlob(b, rng, top, h * 0.07f, 0.8f, 0, c * 1.05f);
+            float r = h * Range(rng, 0.085f, 0.11f), a = Range(rng, 0f, Mathf.PI * 2f);
+            var lean = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * Range(rng, 0.03f, 0.13f);
+            FungalTrunk(b, rng, root - Vector3.up * 0.01f * h, h, r, lean, c, true);
+            if (rng.NextDouble() < 0.3)
+            {
+                float a2 = a + Range(rng, 2f, 4.3f);
+                var out2 = new Vector3(Mathf.Cos(a2), 0f, Mathf.Sin(a2));
+                FungalTrunk(b, rng, root + out2 * r * 0.75f + Vector3.up * h * Range(rng, 0.05f, 0.12f),
+                            h * Range(rng, 0.4f, 0.62f), r * Range(rng, 0.55f, 0.7f), out2 * Range(rng, 0.2f, 0.32f), c, false);
+            }
+        }
+
+        // One Prototaxites trunk from `foot`, `h` tall, `r` its radius above the foot, bending by
+        // `lean` (× h at the top): rings of shared vertices, so it shades round, closed by a dome
+        static void FungalTrunk(Builder b, System.Random rng, Vector3 foot, float h, float r, Vector3 lean, Color c, bool bulb)
+        {
+            const int sides = 12, body = 14, dome = 3;
+            int rings = body + dome;
+            float ph = Range(rng, 0f, 6.3f), taper = Range(rng, 0.6f, 0.8f), twist = Range(rng, -0.25f, 0.25f);
+            // the long fissures: where round the trunk, from and to what height, how deep
+            int nf = rng.Next(3, 6);
+            var fa = new float[nf]; var f0 = new float[nf]; var f1 = new float[nf]; var fd = new float[nf];
+            for (int k = 0; k < nf; k++)
+            {
+                fa[k] = Range(rng, 0f, Mathf.PI * 2f); f0[k] = Range(rng, 0f, 0.45f);
+                f1[k] = Mathf.Min(0.98f, f0[k] + Range(rng, 0.3f, 0.65f)); fd[k] = Range(rng, 0.16f, 0.28f);
+            }
+            // the bands: a tone for each ring, pale and dark layers of uneven width
+            var tone = new float[rings];
+            for (int k = 0; k < rings; k++)
+                tone[k] = 0.5f + 0.45f * Mathf.Sin(k * 2.3f + ph) + Range(rng, -0.25f, 0.25f);
+            var pale = Color.Lerp(c, Color.white, 0.3f);
+            var dark = c * 0.6f;
+            float topR = r * taper;
+            Vector3 Axis(float t) => foot + Vector3.up * h * t + lean * h * t * t
+                                   + new Vector3(Mathf.Sin(ph + t * 5f), 0f, Mathf.Cos(ph * 1.3f + t * 4f)) * r * 0.18f * t;
+            var P = new Vector3[rings, sides];
+            var C = new Color[rings, sides];
+            var centre = new Vector3[rings];
+            for (int k = 0; k < rings; k++)
+            {
+                float t, rad;
+                Vector3 ax;
+                if (k < body)
+                {
+                    t = k / (body - 1f);
+                    // a swollen foot, a slow taper, and faint ridges where the layers stand out
+                    rad = r * Mathf.Lerp(1f, taper, t) * (bulb ? 1f + 0.5f * Mathf.Exp(-t * 11f) : 1f + 0.15f * Mathf.Exp(-t * 11f))
+                        * (1f + 0.045f * Mathf.Sin(t * 26f + ph));
+                    ax = Axis(t);
+                }
+                else // the blunt, rounded top
+                {
+                    float q = (k - body + 1f) / (dome + 0.6f) * Mathf.PI * 0.5f;
+                    t = 1f;
+                    rad = topR * Mathf.Cos(q);
+                    ax = Axis(1f) + Vector3.up * topR * 0.75f * Mathf.Sin(q);
+                }
+                centre[k] = ax;
+                var band = Color.Lerp(dark, pale, Mathf.Clamp01(tone[k]));
+                if (k < 2) band = Color.Lerp(band, dark * 0.75f, 0.5f); // soil-stained foot
+                for (int j = 0; j < sides; j++)
+                {
+                    float a = j * Mathf.PI * 2f / sides + twist * t;
+                    float dip = 0f;
+                    for (int f = 0; f < nf; f++)
+                    {
+                        if (k >= body || t < f0[f] || t > f1[f]) continue;
+                        float d = Mathf.Abs(Mathf.DeltaAngle(a * Mathf.Rad2Deg, fa[f] * Mathf.Rad2Deg)) * Mathf.Deg2Rad;
+                        float along = Mathf.Sin((t - f0[f]) / (f1[f] - f0[f]) * Mathf.PI); // closing at both ends
+                        dip = Mathf.Max(dip, fd[f] * along * Mathf.Clamp01(1f - d / 0.42f));
+                    }
+                    float rr = rad * (1f - dip) * (k < rings - 1 ? Range(rng, 0.96f, 1.04f) : 1f);
+                    P[k, j] = ax + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * rr;
+                    C[k, j] = Color.Lerp(band, dark * 0.45f, dip * 5f) * Range(rng, 0.95f, 1.05f);
+                }
+            }
+            // normals from the surface itself, so the fissures and ridges shade as relief
+            var idx = new int[rings, sides];
+            for (int k = 0; k < rings; k++)
+                for (int j = 0; j < sides; j++)
+                {
+                    var around = P[k, (j + 1) % sides] - P[k, (j + sides - 1) % sides];
+                    var upward = P[Mathf.Min(k + 1, rings - 1), j] - P[Mathf.Max(k - 1, 0), j];
+                    var n = Vector3.Cross(upward, around).normalized;
+                    if (Vector3.Dot(n, P[k, j] - centre[k]) < 0f) n = -n;
+                    idx[k, j] = b.AddVertex(P[k, j], n, C[k, j]);
+                }
+            for (int k = 0; k < rings - 1; k++)
+                for (int j = 0; j < sides; j++)
+                {
+                    int j1 = (j + 1) % sides;
+                    var inside = (centre[k] + centre[k + 1]) * 0.5f;
+                    b.AddSharedTri(idx[k, j], idx[k, j1], idx[k + 1, j1], inside);
+                    b.AddSharedTri(idx[k, j], idx[k + 1, j1], idx[k + 1, j], inside);
+                }
+            var apex = b.AddVertex(centre[rings - 1] + Vector3.up * topR * 0.04f, Vector3.up, Color.Lerp(pale, c, 0.4f));
+            for (int j = 0; j < sides; j++)
+                b.AddSharedTri(idx[rings - 1, j], idx[rings - 1, (j + 1) % sides], apex, centre[rings - 1] - Vector3.up * topR);
         }
 
         // ---- Water plants ----
@@ -314,6 +586,85 @@ namespace NaturalHistory.World
                     r * Mathf.Max(0.03f, Mathf.Min(t * spread, Mathf.Sqrt(Mathf.Max(0f, 1f - t * t)))) * (1f + 0.08f * Mathf.Sin(ph + t * 9f)));
                 var col = Shade(rng, c, 0.08f);
                 AddBlade(b, spine, half, col * 0.8f, col * 1.08f, BladeUnder, 7, 0.18f, 2.5f, -0.45f, ph, bands: true);
+            }
+        }
+
+        // Padina, peacock's tail: a tuft of thin, cupped fans splaying out from a small holdfast, each
+        // a funnel opened out into a fan and split from the rim into two to four lobes, olive to
+        // yellow-brown with concentric bands of white lime and fine hairs, its outer edge rolled in
+        static void AddPadina(Builder b, System.Random rng, Vector3 root, float s, Color c)
+        {
+            var up = Vector3.up;
+            var pale = Color.Lerp(c, Lime, 0.65f);  // the chalky bands
+            var hair = Color.Lerp(c, c * 0.55f, 0.6f); // the darker rows of hairs between them
+            var rim = Color.Lerp(c, Color.white, 0.35f);
+            AddBlob(b, rng, root + up * 0.015f * s, s * 0.07f, 0.6f, 0, c * 0.55f); // holdfast
+            float[] rowT = { 0.08f, 0.25f, 0.42f, 0.58f, 0.74f, 0.89f, 1f };
+            int rows = rowT.Length;
+            float spin = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0, n = rng.Next(3, 6); i < n; i++)
+            {
+                float face = spin + i * Mathf.PI * 2f / n + Range(rng, -0.4f, 0.4f);
+                var outward = new Vector3(Mathf.Cos(face), 0f, Mathf.Sin(face));
+                var hub = root + outward * s * (i == 0 ? 0f : Range(rng, 0.04f, 0.09f)) + up * s * Range(rng, 0.05f, 0.12f);
+                AddLimb(b, root, hub, s * 0.018f, s * 0.014f, c * 0.65f);
+                // the fan's plane: up its middle (leaning out from the tuft) and across; its hollow faces `cupTo`
+                float lean = i == 0 ? Range(rng, 0f, 0.2f) : Range(rng, 0.6f, 1.05f); // one standing up in the middle, the rest opening out like petals
+                var axis = (up * Mathf.Cos(lean) + outward * Mathf.Sin(lean)).normalized;
+                var side = Vector3.Cross(up, outward).normalized;
+                var cupTo = Vector3.Cross(axis, side).normalized; // (up and in: the hollow faces the light)
+                                float R = s * Range(rng, 0.38f, 0.6f) * (i == 0 ? 1.15f : 1f), span = Range(rng, 1.4f, 2.1f), cup = Range(rng, 0.12f, 0.3f);
+                int lobes = rng.Next(2, 5), cols = lobes >= 3 ? 3 : 4;
+                var cuts = new float[lobes + 1];
+                for (int l = 0; l <= lobes; l++)
+                    cuts[l] = -span * 0.5f + span * l / lobes + (l > 0 && l < lobes ? Range(rng, -0.12f, 0.12f) : 0f);
+                var shade = Shade(rng, Color.white, 0.08f);
+                for (int l = 0; l < lobes; l++)
+                {
+                    float lr = R * Range(rng, 0.82f, 1.05f), wob = Range(rng, 0f, 6.3f);
+                    var P = new Vector3[rows, cols];
+                    var C = new Color[rows];
+                    for (int k = 0; k < rows; k++)
+                    {
+                        float t = rowT[k];
+                        float gap = 0.045f * Mathf.Clamp01((t - 0.45f) / 0.55f); // the splits open toward the rim
+                        float fa = cuts[l] + (l > 0 ? gap : 0f), fb = cuts[l + 1] - (l < lobes - 1 ? gap : 0f);
+                        bool edge = k == rows - 1;
+                        C[k] = (edge ? rim : k % 2 == 1 ? pale : k > 1 && k % 4 == 2 ? hair : c) * shade;
+                        for (int j = 0; j < cols; j++)
+                        {
+                            float u = j / (cols - 1f), f = Mathf.Lerp(fa, fb, u);
+                            var radial = axis * Mathf.Cos(f) + side * Mathf.Sin(f);
+                            // each lobe's end rounded, its margin a little wavy
+                            float rr = lr * Mathf.Min(t, 0.93f) * (1f - 0.12f * (2f * u - 1f) * (2f * u - 1f) * t) * (1f + 0.05f * Mathf.Sin(wob + f * 7f));
+                            float across = f / (span * 0.5f);
+                            var p = hub + radial * rr + cupTo * cup * rr * across * across; // curling forward at the sides: a funnel opened out
+                            if (edge) p += cupTo * R * 0.07f - radial * R * 0.02f; // the rolled-in rim
+                            P[k, j] = p;
+                        }
+                    }
+                    var front = new int[rows, cols];
+                    var back = new int[rows, cols];
+                    for (int k = 0; k < rows; k++)
+                        for (int j = 0; j < cols; j++)
+                        {
+                            var nn = Vector3.Cross(P[Mathf.Min(k + 1, rows - 1), j] - P[Mathf.Max(k - 1, 0), j],
+                                                   P[k, Mathf.Min(j + 1, cols - 1)] - P[k, Mathf.Max(j - 1, 0)]);
+                            nn = nn.sqrMagnitude > 1e-18f ? nn.normalized : cupTo;
+                            if (Vector3.Dot(nn, cupTo) < 0f) nn = -nn;
+                            front[k, j] = b.AddVertex(P[k, j], nn, C[k]);
+                            back[k, j] = b.AddVertex(P[k, j], -nn, C[k] * 0.9f);
+                        }
+                    for (int k = 0; k < rows - 1; k++)
+                        for (int j = 0; j < cols - 1; j++)
+                        {
+                            var mid = (P[k, j] + P[k + 1, j + 1]) * 0.5f;
+                            b.AddSharedTri(front[k, j], front[k, j + 1], front[k + 1, j + 1], mid - cupTo);
+                            b.AddSharedTri(front[k, j], front[k + 1, j + 1], front[k + 1, j], mid - cupTo);
+                            b.AddSharedTri(back[k, j], back[k, j + 1], back[k + 1, j + 1], mid + cupTo);
+                            b.AddSharedTri(back[k, j], back[k + 1, j + 1], back[k + 1, j], mid + cupTo);
+                        }
+                }
             }
         }
 

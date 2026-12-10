@@ -318,7 +318,10 @@ namespace NaturalHistory.World
             // a handful of trees, so each one reads as a tree with its own crown, blossom, fruit or
             // spore cones (built in that much more detail: EarlyTrees.cs); the one nearest the middle
             // is a big old tree of the dominant species
-            var trees = HexScatter(rng, dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (dense ? 0.17f : 0.22f) * size, new List<Vector2>(),
+            // (banyans and flame trees: only three or four, grown big, each with its own spreading
+            // crown, aerial roots or bloom: BigTree, PlantShapesFine.cs)
+            bool big = BigTree(canopy);
+            var trees = HexScatter(rng, big ? rng.Next(3, 5) : dense ? rng.Next(9, 13) : rng.Next(7, 10), apothem * 0.95f, (big ? 0.5f : dense ? 0.17f : 0.22f) * size, new List<Vector2>(),
                                    0.2f * size * canopy.size, 0.35f * size * canopy.size); // (round a biowork: its crown clear of it, and of the view to it)
             int feature = 0;
             for (int i = 1; i < trees.Count; i++) if (trees[i].sqrMagnitude < trees[feature].sqrMagnitude) feature = i;
@@ -326,7 +329,8 @@ namespace NaturalHistory.World
             {
                 var p = trees[i];
                 var plant = i != feature && canopy2 != null && rng.NextDouble() < 0.3 ? canopy2 : canopy;
-                float s = size * plant.size * (dense ? Range(rng, 0.75f, 1f) : Range(rng, 0.85f, 1.15f)) * (i == feature ? 1.35f : 1f);
+                float s = size * plant.size * (dense ? Range(rng, 0.75f, 1f) : Range(rng, 0.85f, 1.15f)) * (i == feature ? (big ? 1.15f : 1.35f) : 1f)
+                        * (big && BigTree(plant) ? 1.2f : 1f);
                 int from = b.VertexCount;
                 AddCanopyPlant(b, rng, new Vector3(p.x, 0f, p.y), s, plant);
                 if (climber != null && (i == feature || rng.NextDouble() < ClimberShare))
@@ -572,7 +576,7 @@ namespace NaturalHistory.World
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
-            if (plant.form != "Flower" && plant.shape != "Pads" && !DrawsOwnSpores(plant)) // (herbs and prickly pears grow their own flowers)
+            if (plant.form != "Flower" && plant.shape is not ("Pads" or "Broom") && !DrawsOwnSpores(plant)) // (herbs, prickly pears and joint pines grow their own flowers and cones)
                 AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
             ApplyShape(b, rng, from, root, plant);
             MakeFlexible(b, from, root, Flexibility(plant.form), size);

@@ -290,13 +290,12 @@ namespace NaturalHistory.World
                 case "halimeda":               AddHalimeda(b, rng, root, s * 1.5f, c); return;
                 case "bladderwrack":           AddWeed(b, rng, root, s * 1.6f, c, Wrack); return;
                 case "spirogyra":              AddFilamentCloud(b, rng, root, s * 1.6f, c); return;
-                case "freshwater_green_algae": AddWeed(b, rng, root, s * 2f, c, Cladophora); AddFilamentCloud(b, rng, root, s * 1.2f, c, small: true); return;
-                case "codiaceans":             AddFingers(b, rng, root, s * 1.7f, c); return;
-                case "phylloid_algae":         AddSheets(b, rng, root, s * 1.5f, c, rng.Next(5, 8), 0.7f, 0.34f, 1f, 0.3f, 1.2f, crease: -0.5f, stalk: 0.25f, scatter: 0.35f); return;
-                case "green_algae":
-                    AddSheets(b, rng, root, s * 1.5f, c, rng.Next(5, 8), 0.75f, 0.42f, 0.4f, 0.45f, 2f);
-                    AddWeed(b, rng, root + Jitter(rng, s * 0.5f), s * 0.9f, c * 0.9f, Cladophora);
-                    return;
+                case "cladophora_glomerata":   AddWeed(b, rng, root, s * 2f, c, Cladophora); AddFilamentCloud(b, rng, root, s * 1.2f, c, small: true); return;
+                case "cladophora_rupestris":   AddWeed(b, rng, root, s * 1.7f, c, Cladophora); return;
+                case "flabellophyton":         AddWeed(b, rng, root, s * 1.5f, c, Cladophora); return; // a fan of fine threads
+                case "anchicodium":            AddSheets(b, rng, root, s * 1.5f, c, rng.Next(5, 8), 0.7f, 0.34f, 1f, 0.3f, 1.2f, crease: -0.5f, stalk: 0.25f, scatter: 0.35f); return;
+                case "buthotrephis":           AddWeed(b, rng, root, s * 1.8f, c, Wrack); return;       // large, repeatedly forking fronds
+                case "waputikia":              AddWeed(b, rng, root, s * 1.4f, c * 0.9f, IrishMoss); return; // small, forking red thallus
             }
             switch (plant.group)
             {
