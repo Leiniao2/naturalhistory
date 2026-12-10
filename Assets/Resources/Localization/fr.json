@@ -37039,6 +37039,82 @@
   {
    "k": "Unseen on ice and tundra",
    "v": "Invisible sur la glace et la toundra"
+  },
+  {
+   "k": "Wild animals don't build",
+   "v": "Les animaux sauvages ne construisent pas"
+  },
+  {
+   "k": "Only in the range of one of your habitat centers",
+   "v": "Seulement dans l'aire de l'un de tes centres d'habitat"
+  },
+  {
+   "k": "widens its habitat center's range",
+   "v": "agrandit l'aire de son centre d'habitat"
+  },
+  {
+   "k": "Found a new habitat center here, more than {0} tiles from any other in its layer, for {1} EP: the group stays. A rival's animal walking onto it takes it over.",
+   "v": "Fonder ici un nouveau centre d'habitat, à plus de {0} cases de tout autre de la même couche, pour {1} EP : le groupe reste. Un animal adverse qui y entre s'en empare."
+  },
+  {
+   "k": "Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A rival's animal walking onto it takes it over.",
+   "v": "S'installer ici pour fonder un nouveau centre d'habitat, à plus de {0} cases de tout autre de la même couche : le groupe s'y fond et disparaît. Un animal adverse qui y entre s'en empare."
+  },
+  {
+   "k": "Here: {0} landforms ({1}): +{2} EP each turn. {3} plant species: your resting animals in its range heal {4}% more of their HP a turn. Bioworks built in its range widen it.",
+   "v": "Ici : {0} reliefs ({1}) : +{2} EP par tour. {3} espèces de plantes : tes animaux stationnés dans son aire récupèrent {4} % de PV en plus par tour. Les ouvrages bâtis dans son aire l'agrandissent."
+  },
+  {
+   "k": "In the range of {0} ({1}): {2} landforms, +{3} EP a turn · {4} plant species, resting animals heal {5}% more",
+   "v": "Dans l'aire de {0} ({1}) : {2} reliefs, +{3} EP par tour · {4} espèces de plantes, les animaux stationnés récupèrent {5} % de plus"
+  },
+  {
+   "k": "A group heals a tenth of its HP a turn when stationed, more in the range of one of your habitat centers (the more plant species grow there, the more), and faster on one of your bioworks.",
+   "v": "Un groupe stationné récupère un dixième de ses PV par tour, davantage dans l'aire de l'un de tes centres d'habitat (d'autant plus qu'il y pousse d'espèces de plantes), et plus vite sur l'un de tes ouvrages."
+  },
+  {
+   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it.",
+   "v": "Chaque centre d'habitat rapporte des EP à chaque tour, davantage pour chaque relief différent de son aire (mer, mer profonde, lac, plaine, collines, rivières, grottes, récifs, volcans...), et tient sa case et les six autour."
+  },
+  {
+   "k": "Pick where to found a habitat center: varied land earns it more EP, and many plant species heal your animals faster in its range.",
+   "v": "Choisis bien où fonder un centre d'habitat : un relief varié lui rapporte plus d'EP, et beaucoup d'espèces de plantes soignent plus vite tes animaux dans son aire."
+  },
+  {
+   "k": "Bioworks can only be built in the range of one of your habitat centers, and the tiles they hold join that center's range, with their landforms and plants. Wild animals don't build.",
+   "v": "Les ouvrages ne se bâtissent que dans l'aire de l'un de tes centres d'habitat, et les cases qu'ils tiennent rejoignent l'aire de ce centre, avec leurs reliefs et leurs plantes. Les animaux sauvages ne construisent pas."
+  },
+  {
+   "k": "Shallow sea",
+   "v": "Mer peu profonde"
+  },
+  {
+   "k": "Deep sea",
+   "v": "Mer profonde"
+  },
+  {
+   "k": "Lake",
+   "v": "Lac"
+  },
+  {
+   "k": "Hills",
+   "v": "Collines"
+  },
+  {
+   "k": "Mountains",
+   "v": "Montagnes"
+  },
+  {
+   "k": "River",
+   "v": "Rivière"
+  },
+  {
+   "k": "Seamount",
+   "v": "Mont sous-marin"
+  },
+  {
+   "k": "Hydrothermal field",
+   "v": "Champ hydrothermal"
   }
  ]
 }

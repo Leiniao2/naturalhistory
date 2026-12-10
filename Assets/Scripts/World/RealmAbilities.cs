@@ -413,7 +413,7 @@ namespace NaturalHistory.World
 
         // EP a turn: drifter (DriftIncome), terrane_assembly (1 for each other player whose territory
         // borders it, up to 2; both grown with the periods like the prices) and gondwana_assembly (AssemblyShare more of what
-        // each habitat center brings, TerritoryManager.CenterIncome)
+        // each habitat center brings, TerritoryManager.Income)
         public static int Income(Player player)
         {
             if (player?.Faction?.abilities == null) return 0;
@@ -424,8 +424,7 @@ namespace NaturalHistory.World
             if (drift > 0f) ep += Mathf.RoundToInt(drift * DriftIncome * EpCosts.Factor);
             if (terrane > 0f) ep += Mathf.RoundToInt(terrane * Mathf.Min(TerritoryOf(player).borders, 2) * EpCosts.Factor);
             if (gondwana > 0f && TerritoryManager.Instance != null)
-                ep += Mathf.RoundToInt(gondwana * AssemblyShare * TerritoryManager.CenterIncome
-                                       * TerritoryManager.Instance.Centers.Count(c => c.Owner != null && c.Owner.Index == player.Index));
+                ep += Mathf.RoundToInt(gondwana * AssemblyShare * TerritoryManager.Instance.Income(player));
             return ep;
         }
 

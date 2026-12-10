@@ -15,8 +15,8 @@ namespace NaturalHistory.Players
     // The computer players and the wild animals, each turn (after the turn's actions come back,
     // Combat.BeginTurn).
     //
-    // AI players play by the human's rules: they earn EP the same way (StartingPoints, PointsPerCenter
-    // for each habitat center every turn, KillReward for wiping out a foreign group), spend it on their
+    // AI players play by the human's rules: they earn EP the same way (StartingPoints, what
+    // each habitat center brings every turn for its landforms, KillReward for wiping out a foreign group), spend it on their
     // species' tree items (shared by everyone's groups of the species, EvolutionManager.TraitsOf), on evolving and on reproducing,
     // and their groups have the same actions. How they play comes from their faction's personality
     // (factions.json "personality"): aggression (attacking other players, then wild animals), expansion
@@ -178,12 +178,10 @@ namespace NaturalHistory.Players
 
         private static int Income(Player p)
         {
-            var progression = ProgressionManager.Instance;
             var territory = TerritoryManager.Instance;
-            int centers = territory == null ? 1 : territory.Centers.Count(c => c.Owner == p);
             var evolution = EvolutionManager.Instance;
             int items = evolution != null ? TraitBonuses.Income(p.Index, evolution.CopiesOf(p).Select(c => c.species)) : 0; // items that earn EP
-            return Mathf.RoundToInt((progression != null ? progression.PointsPerCenter : 5) * centers * EpCosts.Factor) + items // grows with the periods, as for the human
+            return (territory != null ? territory.Income(p) : 0) + items // its centers' landforms, grown with the periods, as for the human
                  + RealmAbilities.Income(p) // realm abilities that earn EP
                  + Bioworks.Income(p);      // and bioworks
         }
@@ -278,11 +276,14 @@ namespace NaturalHistory.Players
             if (territory == null || player == null) return false;
             if (Evolution.CopiesOf(player).Count(c => c.group != null) < 2 + 2 * player.Centers.Count) return false;
             if (rng.NextDouble() > 0.1 + 0.3 * mood.expansion) return false;
+            // rather where the land is varied: a center earns for each landform in its range
+            if (rng.NextDouble() > territory.Preview(copy.group.Cell, player).landforms.Count / 3.0) return false;
             return territory.FoundBlocker(copy.group) == null && territory.Found(copy.group, out _);
         }
 
-        // Builds the group's biowork (Bioworks) where it stands once the player has animals to
-        // spare (three groups or more), now and then: next to its own of the same kind if they
+        // Builds the group's biowork (Bioworks) where it stands, if that is in the range of one of
+        // the player's habitat centers, once the player has animals to spare (three groups or more),
+        // now and then: next to its own of the same kind if they
         // help each other (clusterIncome, clusterDefense), away from them if they don't
         private bool TryBuild(OwnedCopy copy, FactionPersonality mood)
         {

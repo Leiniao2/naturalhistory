@@ -91,7 +91,7 @@ namespace NaturalHistory.UI
                 return;
             }
             var layer = UnderView.Layer;
-            var occupants = WorkLine(cell) + NicheLines(cell, layer);
+            var occupants = CenterLine(cell) + WorkLine(cell) + NicheLines(cell, layer);
             // also redraw when groups come and go, or the view switches layer
             if (cell == shownCell && occupants == shownNiches && layer == shownLayer) return;
             shownCell   = cell;
@@ -163,6 +163,22 @@ namespace NaturalHistory.UI
             tileTitle.text = $"{Loc.F("Sky over {0}", terrainName)}  ·  ({col}, {row})";
             tileZone.text  = "";
             tileStats.text = occupants.TrimStart('\n');
+        }
+
+        // The habitat center whose range the tile is in (the human player's first), once explored:
+        // what its landforms and plants bring
+        private static string CenterLine(HexCell cell)
+        {
+            var territory = NaturalHistory.Territory.TerritoryManager.Instance;
+            if (territory == null || !FogOfWar.IsExplored(cell)) return "";
+            var human = NaturalHistory.Players.PlayerManager.Instance != null ? NaturalHistory.Players.PlayerManager.Instance.Human : null;
+            var center = territory.RangeOf(cell, human);
+            if (center == null) foreach (var c in territory.Centers) if (c.InRange(cell)) { center = c; break; }
+            if (center == null) return "";
+            var whose = center.Owner.IsHuman ? Loc.T("yours") : Loc.T(center.Owner.Name);
+            return "\n" + Loc.F("In the range of {0} ({1}): {2} landforms, +{3} EP a turn · {4} plant species, resting animals heal {5}% more",
+                                Loc.T(center.Name), whose, center.Landforms.Count, NaturalHistory.Territory.TerritoryManager.IncomeOf(center),
+                                center.PlantSpecies, Mathf.RoundToInt(center.HealShare * 100f));
         }
 
         // The biowork on the tile (World/Bioworks), whose and what it does, once the tile is explored

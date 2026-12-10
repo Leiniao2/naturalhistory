@@ -107,11 +107,12 @@ namespace NaturalHistory.UI
             foundButton.RegisterCallback<PointerEnterEvent>(e =>
             {
                 var g = Copy?.group;
-                restTip.text = TerritoryManager.Keeps(g) && EvolutionManager.Instance != null
-                    ? Loc.F("Found a new habitat center here, more than {0} tiles from any other in its layer, for {2} EP: the group stays. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-                            TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome, EvolutionManager.Instance.FoundCost(g))
-                    : Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A center brings {1} EP each turn and your animals on its tile heal twice as fast. A rival's animal walking onto it takes it over.",
-                            TerritoryManager.MinCenterGap, TerritoryManager.CenterIncome);
+                restTip.text = (TerritoryManager.Keeps(g) && EvolutionManager.Instance != null
+                    ? Loc.F("Found a new habitat center here, more than {0} tiles from any other in its layer, for {1} EP: the group stays. A rival's animal walking onto it takes it over.",
+                            TerritoryManager.MinCenterGap, EvolutionManager.Instance.FoundCost(g))
+                    : Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A rival's animal walking onto it takes it over.",
+                            TerritoryManager.MinCenterGap))
+                    + "\n" + SiteLine(g);
                 restTip.RemoveFromClassList("hidden");
                 restTip.BringToFront();
                 PlaceTip(root, e.position);
@@ -256,11 +257,12 @@ namespace NaturalHistory.UI
             var copy = Copy;
             if (copy?.group == null || TerritoryManager.Instance == null) return;
             var def = GameDataLoader.GetSpecies(copy.species);
+            int income = TerritoryManager.Instance.Preview(copy.group.Cell, copy.group.Owner).income;
             cullText.text = TerritoryManager.Keeps(copy.group) && EvolutionManager.Instance != null
                 ? Loc.F("Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
-                        Loc.T(def != null ? def.commonName : copy.species), TerritoryManager.CenterIncome, EvolutionManager.Instance.FoundCost(copy.group))
+                        Loc.T(def != null ? def.commonName : copy.species), income, EvolutionManager.Instance.FoundCost(copy.group))
                 : Loc.F("Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
-                        Loc.T(def != null ? def.commonName : copy.species), TerritoryManager.CenterIncome);
+                        Loc.T(def != null ? def.commonName : copy.species), income);
             cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
             cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Found");
             cullConfirm.RemoveFromClassList("hidden");
@@ -470,7 +472,18 @@ namespace NaturalHistory.UI
         }
 
         private static float HealShare(ColonyGroup g) =>
-            ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) * (g.OnOwnCenter ? ColonyGroup.CenterHealFactor : 1f) * Bioworks.HealFactor(g);
+            (ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) + g.CenterHeal) * Bioworks.HealFactor(g);
+
+        // What a center founded where `g` stands would have: the landforms around it, for its EP,
+        // and the plant species, for its healing
+        private static string SiteLine(ColonyGroup g)
+        {
+            var territory = TerritoryManager.Instance;
+            if (g?.Cell == null || territory == null) return "";
+            var (landforms, plants, income, heal) = territory.Preview(g.Cell, g.Owner);
+            return Loc.F("Here: {0} landforms ({1}): +{2} EP each turn. {3} plant species: your resting animals in its range heal {4}% more of their HP a turn. Bioworks built in its range widen it.",
+                         landforms.Count, string.Join(", ", landforms.Select(Loc.T)), income, plants, Mathf.RoundToInt(heal * 100f));
+        }
 
         private void ShowTree(ProgressionTree tree)
         {
