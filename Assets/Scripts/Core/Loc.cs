@@ -39,7 +39,11 @@ namespace NaturalHistory.Core
         {
             if (string.IsNullOrEmpty(english)) return english;
             EnsureLoaded();
-            return table != null && table.TryGetValue(english, out var text) && !string.IsNullOrEmpty(text) ? text : english;
+            if (table != null && table.TryGetValue(english, out var text) && !string.IsNullOrEmpty(text)) return text;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            LocAudit.Miss(english, current);
+#endif
+            return english;
         }
 
         // English format string with {0}, {1}... placeholders, translated then filled in

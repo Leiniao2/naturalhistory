@@ -35070,7 +35070,7 @@
   },
   {
    "k": "Telonemidae",
-   "v": "太龙虫科"
+   "v": "泰罗虫科"
   },
   {
    "k": "Temnodontosauridae",
@@ -41579,6 +41579,354 @@
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
    "v": "同一层的中心之间必须相隔超过 {0} 格。对手的动物踏入即会将其夺走。"
+  },
+  {
+   "k": "Telonemia",
+   "v": "泰罗虫门"
+  },
+  {
+   "k": "Telonemea",
+   "v": "泰罗虫纲"
+  },
+  {
+   "k": "Telonemida",
+   "v": "泰罗虫目"
+  },
+  {
+   "k": "Gyrista",
+   "v": "旋鞭毛门"
+  },
+  {
+   "k": "Peniculida",
+   "v": "膜口目"
+  },
+  {
+   "k": "Tubulinea",
+   "v": "管叶足纲"
+  },
+  {
+   "k": "Percolozoa",
+   "v": "渗滤虫门"
+  },
+  {
+   "k": "Schizopyrenida",
+   "v": "裂核目"
+  },
+  {
+   "k": "Tubothalamea",
+   "v": "管室纲"
+  },
+  {
+   "k": "Polycystinea",
+   "v": "多囊纲"
+  },
+  {
+   "k": "Rotaliida",
+   "v": "轮虫目"
+  },
+  {
+   "k": "Trepomonadea",
+   "v": "曲滴虫纲"
+  },
+  {
+   "k": "Plectronocerida",
+   "v": "短棒角石目"
+  },
+  {
+   "k": "Verongida",
+   "v": "沃龙海绵目"
+  },
+  {
+   "k": "Reticulosida",
+   "v": "网海绵目"
+  },
+  {
+   "k": "Tabulaconida",
+   "v": "板锥珊瑚目"
+  },
+  {
+   "k": "Corynexochida",
+   "v": "褶颊虫目"
+  },
+  {
+   "k": "Prioniodontida",
+   "v": "锯齿刺目"
+  },
+  {
+   "k": "Tarphycerida",
+   "v": "盘角石目"
+  },
+  {
+   "k": "Uraraneida",
+   "v": "乌拉蛛目"
+  },
+  {
+   "k": "Symmoriiformes",
+   "v": "胸脊鲨目"
+  },
+  {
+   "k": "Leptictida",
+   "v": "细鼩兽目"
+  },
+  {
+   "k": "Sachitida",
+   "v": "骨片虫目"
+  },
+  {
+   "k": "Megasecoptera",
+   "v": "巨翅目"
+  },
+  {
+   "k": "Lysorophia",
+   "v": "短咬螈目"
+  },
+  {
+   "k": "Oegophiurida",
+   "v": "古蛇尾目"
+  },
+  {
+   "k": "Machaeridia",
+   "v": "鳞甲虫目"
+  },
+  {
+   "k": "Synziphosurina",
+   "v": "拟鲎目"
+  },
+  {
+   "k": "Nectaspida",
+   "v": "纳罗虫目"
+  },
+  {
+   "k": "Uintacrinida",
+   "v": "犹因他海百合目"
+  },
+  {
+   "k": "Vendiamorpha",
+   "v": "文德虫纲"
+  },
+  {
+   "k": "Myalinida",
+   "v": "肌蛤目"
+  },
+  {
+   "k": "Stylophora",
+   "v": "海果纲"
+  },
+  {
+   "k": "Mitrata",
+   "v": "冠海果目"
+  },
+  {
+   "k": "Phlebolepidiformes",
+   "v": "脉鳞鱼目"
+  },
+  {
+   "k": "Oncocerida",
+   "v": "卵角石目"
+  },
+  {
+   "k": "Praecardiida",
+   "v": "先心蛤目"
+  },
+  {
+   "k": "Hemicosmitida",
+   "v": "半球海林檎目"
+  },
+  {
+   "k": "Holothuroidea",
+   "v": "海参纲"
+  },
+  {
+   "k": "Holothuriida",
+   "v": "海参目"
+  },
+  {
+   "k": "Holothuriidae",
+   "v": "海参科"
+  },
+  {
+   "k": "Hystricidae",
+   "v": "豪猪科"
+  },
+  {
+   "k": "Megalodontida",
+   "v": "巨齿蛤目"
+  },
+  {
+   "k": "Megalodontidae",
+   "v": "巨齿蛤科"
+  },
+  {
+   "k": "Myalinidae",
+   "v": "肌蛤科"
+  },
+  {
+   "k": "Pterinopectinidae",
+   "v": "翼海扇科"
+  },
+  {
+   "k": "Limida",
+   "v": "狐蛤目"
+  },
+  {
+   "k": "Limidae",
+   "v": "狐蛤科"
+  },
+  {
+   "k": "Pinnidae",
+   "v": "江珧科"
+  },
+  {
+   "k": "Margaritidae",
+   "v": "珍珠贝科"
+  },
+  {
+   "k": "Adapedonta",
+   "v": "竹蛏目"
+  },
+  {
+   "k": "Pharidae",
+   "v": "刀蛏科"
+  },
+  {
+   "k": "Vesicomyidae",
+   "v": "囊蛤科"
+  },
+  {
+   "k": "Lobose amoebae crawl on broad, tube-shaped pseudopods.",
+   "v": "叶足变形虫靠宽大的管状伪足爬行。"
+  },
+  {
+   "k": "Archamoebae live in places poor in oxygen and have lost their mitochondria.",
+   "v": "古变形虫生活在缺氧的环境里，已经失去了线粒体。"
+  },
+  {
+   "k": "{0:0.#} m",
+   "v": "{0:0.#} 米"
+  },
+  {
+   "k": "{0:0.#} cm",
+   "v": "{0:0.#} 厘米"
+  },
+  {
+   "k": "{0:0.##} mm",
+   "v": "{0:0.##} 毫米"
+  },
+  {
+   "k": "Efficiency and speed of aquatic movement. High expression enables deep-sea and open-ocean colonization.",
+   "v": "在水中移动的效率和速度。表达越高，越能开拓深海和远洋。"
+  },
+  {
+   "k": "Speed and endurance on terrestrial terrain. Critical for escaping predators and covering large home ranges.",
+   "v": "在陆地上的速度和耐力。对逃离捕食者和巡游大片领地至关重要。"
+  },
+  {
+   "k": "Ability to achieve and sustain powered flight. Opens access to aerial and cliff terrain.",
+   "v": "实现并维持主动飞行的能力。可以进入空中和悬崖地形。"
+  },
+  {
+   "k": "Ability to excavate and inhabit underground tunnels. Provides shelter and access to subsurface food.",
+   "v": "挖掘并栖居地下隧道的能力。提供庇护，也能吃到地下的食物。"
+  },
+  {
+   "k": "Arboreal movement and grip strength. Enables exploitation of forest canopy niches.",
+   "v": "在树上活动的能力和抓握力。可以利用森林树冠层的生态位。"
+  },
+  {
+   "k": "Preference and adaptation for consuming animal tissue. High expression increases predation efficiency but requires prey population.",
+   "v": "偏好并适应以动物组织为食。表达越高捕食效率越高，但需要足够的猎物种群。"
+  },
+  {
+   "k": "Adaptation for digesting plant material. Expands enormously with terrestrial plant colonization.",
+   "v": "适应消化植物。随着植物登上陆地而大大扩展。"
+  },
+  {
+   "k": "Dietary flexibility to consume both plant and animal matter. Provides resilience when one food source declines.",
+   "v": "食性灵活，植物和动物都吃。一种食物减少时更有韧性。"
+  },
+  {
+   "k": "Ability to extract plankton and microorganisms from water. Very efficient in nutrient-rich marine zones.",
+   "v": "从水中滤取浮游生物和微生物的能力。在营养丰富的海域非常高效。"
+  },
+  {
+   "k": "Detritivore ability — consuming dead organic matter. Primarily relevant for Fungi kingdom species.",
+   "v": "食碎屑的能力：以死去的有机物为食。主要与真菌界的物种有关。"
+  },
+  {
+   "k": "Specialization in consuming floral nectar. Enables mutualistic pollination relationships with plant species.",
+   "v": "专门以花蜜为食。能与植物建立互利的传粉关系。"
+  },
+  {
+   "k": "Speed of population recovery. High expression enables rapid recovery after population crashes.",
+   "v": "种群恢复的速度。表达越高，种群崩溃后恢复得越快。"
+  },
+  {
+   "k": "Number of offspring produced per reproductive cycle. High clutch = high population ceiling but more resource demand.",
+   "v": "每个繁殖周期产生的后代数量。窝数越大，种群上限越高，但需要的资源也越多。"
+  },
+  {
+   "k": "Investment in offspring survival after birth. High expression trades quantity for quality — fewer but more viable young.",
+   "v": "出生后为后代存活付出的投入。表达越高越重质不重量：后代更少，但更容易存活。"
+  },
+  {
+   "k": "Ability to reproduce without a mate. Powerful colonizer trait — allows single individual to found a new population.",
+   "v": "不需要配偶就能繁殖的能力。强大的拓殖性状：单个个体就能建立新种群。"
+  },
+  {
+   "k": "Physical protection via exoskeleton, shell, or dermal armor. Reduces predation loss but increases metabolic cost.",
+   "v": "靠外骨骼、贝壳或皮甲提供的物理保护。减少被捕食的损失，但增加代谢消耗。"
+  },
+  {
+   "k": "Chemical defense via venom, poison, or noxious secretions. Deters predators and can be used offensively.",
+   "v": "靠毒液、毒素或有害分泌物进行化学防御。能吓退捕食者，也能用于进攻。"
+  },
+  {
+   "k": "Visual concealment in the environment. Reduces both predation risk and prey detection — dual-edged trait.",
+   "v": "在环境中隐藏自己。既降低被捕食的风险，也降低发现猎物的能力：一把双刃剑。"
+  },
+  {
+   "k": "Coordinated pack, herd, or colony behavior for mutual protection. Scales with population size — stronger when populous.",
+   "v": "以兽群、畜群或群落的协同行为互相保护。随种群规模增强：数量越多越强。"
+  },
+  {
+   "k": "Ability to regrow lost tissue or limbs. Reduces mortality from injury.",
+   "v": "重新长出失去的组织或肢体的能力。降低因受伤而死亡的几率。"
+  },
+  {
+   "k": "Sharpness and range of visual detection. Critical for both predators and prey in open terrain.",
+   "v": "视觉的清晰度和探测范围。在开阔地形中，对捕食者和猎物都至关重要。"
+  },
+  {
+   "k": "Sound-based navigation and prey detection. Effective in dark, dense, or aquatic environments.",
+   "v": "用声音导航和探测猎物。在黑暗、茂密或水中的环境里很有效。"
+  },
+  {
+   "k": "Detection of electric fields generated by muscle contractions. Dominant sense in murky aquatic environments.",
+   "v": "探测肌肉收缩产生的电场。在浑浊的水中是最主要的感觉。"
+  },
+  {
+   "k": "Sensitivity to chemical signals — smell and taste. Used for prey detection, mate finding, and territory marking.",
+   "v": "对化学信号（嗅觉和味觉）的敏感度。用于寻找猎物、寻找配偶和标记领地。"
+  },
+  {
+   "k": "Pressure wave detection system in aquatic species. Enables schooling behavior and detecting approaching threats.",
+   "v": "水生动物感知压力波的系统。能结群游动，也能察觉逼近的威胁。"
+  },
+  {
+   "k": "Ability to survive and function in cold environments. Required to colonize Tundra and IceSheet terrain.",
+   "v": "在寒冷环境中存活和活动的能力。开拓苔原和冰盖地形所必需。"
+  },
+  {
+   "k": "Resistance to high temperatures and arid conditions. Required to colonize Desert terrain.",
+   "v": "耐受高温和干旱的能力。开拓沙漠地形所必需。"
+  },
+  {
+   "k": "Internal heat regulation — warm-bloodedness. Enables activity in cold climates but requires far higher food intake.",
+   "v": "由体内调节体温，即温血。能在寒冷气候中活动，但需要多得多的食物。"
+  },
+  {
+   "k": "Ability to enter dormancy during food-scarce cold periods. Dramatically reduces winter mortality.",
+   "v": "在食物匮乏的寒冷时期进入休眠的能力。大大降低冬季死亡率。"
   }
  ]
 }
