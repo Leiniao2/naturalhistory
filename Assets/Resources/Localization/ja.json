@@ -35105,7 +35105,7 @@
    "v": "同じ種の動物への攻撃が3倍"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
+   "k": "Twice the attack on your own centers and bioworks",
    "v": "自分の生息地センターや建造物の上では攻撃が2倍"
   },
   {
@@ -35473,12 +35473,12 @@
    "v": "ゲームの前に、各プレイヤーは生物区を選びます。現代の大きな生物地理区、過去の大陸、または古代の海のいずれかです。それがプレイヤーの名前と色、3つの能力、そして象徴的な動物を決めます。\n\n能力は生物区の地理と歴史に由来します。多くはあなたの動物がいる場所で働きます：寒冷地、塩水、川沿い、海岸、特定の地形、あるいは自分の縄張りの中です。ほかに EP をもたらしたり、ゲームのルールを1つ変えたりするものもあります。得られるのは自分のグループだけで、野生動物は得られません。どの時代でも有効です。\n\n象徴的な動物はそれぞれ1つの時代に属し、その時代が始まると EP をもたらします。"
   },
   {
-   "k": "Loses half the HP to {0}",
+   "k": "Half the harm from {0}",
    "v": "{0}によるHP減少が半分になる"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "陸の下の地中に入れる"
+   "k": "Can go underground",
+   "v": "地中に入れる"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",

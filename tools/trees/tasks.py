@@ -42,11 +42,11 @@ KIND = {
     "attack": 0.5, "kill": 0.3, "eat": 0.4, "subdue": 0.3, "defend": 0.5, "escape": 0.4,
     "rival": 0.4, "close_call": 0.2,
     # the body pulling through
-    "cure": 0.25, "famine": 0.2, "heal": 0.3,
+    "cure": 0.12, "famine": 0.2, "heal": 0.3,  # cure: only venom, stings and disease poison a group
     # life events
     "reproduce": 0.4, "build": 0.25, "found": 0.12, "action": 0.5, "use": 0.4, "groups": 0.0, "item": 0.0,
     # going places
-    "cross": 0.5, "climb": 0.6, "range": 0.25,
+    "cross": 0.5, "climb": 0.3, "range": 0.25,  # climb: each step up onto high ground
     # where its groups are, what it has (once is enough): a group underground, on the seabed or on
     # high ground; a group next to another of its species; a Behaviors item beyond the free roots
     "burrow": 0.0, "kin": 0.0, "behavior": 0.0,
@@ -73,7 +73,7 @@ T = {
     "three_part_brain": "kill", "camera_eyes": ("attack", "bigger"),
     "lateral_line_organ": ("escape", "water"), "myelin": "escape", "cerebellum": "climb",
     "electroreceptors": ("eat", "water"), "pallium": "kill", "eardrums": ("escape", "land"),
-    "large_brain": ("kill", "bigger"),                           # an expensive organ needs rich food
+    "large_brain": "range",                                      # big brains cope with new, changing surroundings
     "neocortex": "groups", "echolocating_ears": ("attack", "place", ["Cave", "Karst"]),
     "prefrontal_cortex": ("item", ["coalitions", "social_hierarchy", "tool_use"], "rival"),
     "electric_organs": ("subdue", "water"),
@@ -82,7 +82,7 @@ T = {
     "haemocyanin": ("eat", "cold"),                              # copper blood works in cold, thin water
     "haemoglobin": "heal", "two_chambered_heart": "rival", "three_hearts": ("escape", "water"),
     "capillaries": "heal", "accessory_hearts": "defend", "red_blood_cells": "climb",
-    "hepatic_portal": "cure", "three_chambered_heart": "cross", "blood_clotting": "close_call",
+    "hepatic_portal": "famine", "three_chambered_heart": "cross", "blood_clotting": "close_call",  # hepatic portal: the liver stores the gut's food for lean times
     "four_chambered_heart": "kill", "coronary_arteries": "rival",
     "countercurrent_exchange": ("reproduce", "cold"), "high_blood_pressure": "climb",
     "diving_reflex": ("eat", "water"), "myoglobin_stores": ("kill", "water"),
@@ -110,16 +110,16 @@ T = {
     # excretory
     "osmoconformity": ("reproduce", "water"), "nephridia": "cure", "flame_cells": ("reproduce", "fresh"),
     "antennal_glands": ("heal", "water"), "ammonia_excretion": ("cure", "water"), "pronephros": ("found", "fresh"),
-    "malpighian_tubules": ("reproduce", "dry"), "detox_liver": ("cure", "place", ["Vents", "Geothermal", "Volcano"]),
+    "malpighian_tubules": ("reproduce", "dry"), "detox_liver": "eat",  # clearing the toxins of what it eats
     "gill_salt_cells": ("reproduce", "place", ["Coast"]), "glomerular_kidney": ("found", "fresh"),
     "water_saving_rectum": ("famine", "dry"), "rectal_gland": ("eat", "water"), "urea_cycle": ("reproduce", "dry"),
     "urinary_bladder": ("found", "dry"), "metanephros": ("found", "dry"),
     "salt_glands": ("eat", "place", ["Coast", "SaltLake"]), "uric_acid": ("reproduce", "dry"),
-    "loop_of_henle": ("famine", "dry"), "desert_kidneys": ("found", "place", ["Desert", "SaltLake", "Mesa", "Canyon"]),
+    "loop_of_henle": ("famine", "dry"), "desert_kidneys": ("range", "dry"),  # spreading into dry country
     # immune: wounds, poison and infection lived through
     "antimicrobial_peptides": "heal", "pattern_receptors": "cure", "encapsulation": "cure",
     "variable_receptors": "cure", "complement": "close_call", "melanisation": "defend", "inflammation": "heal",
-    "fever": "cure", "adaptive_immunity": "cure", "thymus": "cure", "antibodies": ("cure", "crowd"),
+    "fever": "cure", "adaptive_immunity": "cure", "thymus": "famine", "antibodies": ("cure", "crowd"),  # thymus: shrinks when food runs short
     "spleen": "close_call", "mhc": "reproduce",                  # mates chosen by their MHC
     "immune_memory": "cure", "lymphatic_system": "heal", "bone_marrow": "close_call",
     "maternal_antibodies": "reproduce", "lymph_nodes": "cure", "germinal_centres": "cure",
@@ -132,7 +132,7 @@ T = {
     "placoid_scales": ("defend", "water"), "toxic_skin": ("defend", "fresh"), "osteoderms": "close_call",
     "protofeathers": ("reproduce", "cold"), "fur_and_glands": ("heal", "cold"), "horns": "rival",
     "ink_cloud": ("escape", "water"), "mimicry": "escape", "quills": ("defend", "bigger"), "feathers": "climb",
-    "sweat_glands": ("kill", "dry"), "blubber": ("famine", "cold"),  # a store against lean times
+    "sweat_glands": ("escape", "plains"), "blubber": ("famine", "cold"),  # sweat: cooling on a long run in open country; blubber: a store against lean times
     "structural_colour": ("item", ["courtship_dance"], "reproduce"),
     # locomotor
     "muscle_bands": "behavior", "segmentation": "escape", "coelom": "defend",  # muscle bands: to carry out a behavior
@@ -151,26 +151,26 @@ T = {
     "lungs": ("famine", "fresh"),                                # gulping air in stagnant fresh water
     "throat_pumping": "cross", "swim_bladder": ("escape", "water"), "larynx": ("reproduce", "crowd"),
     "labyrinth_organ": ("famine", "place", ["Wetland", "CoalSwamp"]), "rib_breathing": "rival",
-    "diaphragm": ("kill", "land"), "air_sacs": "climb", "turbinates": ("kill", "cold"), "syrinx": "reproduce",
+    "diaphragm": ("kill", "land"), "air_sacs": "climb", "turbinates": "attack", "syrinx": "reproduce",  # turbinates: breathing hard in a warm-blooded chase
     # reproductive
-    "budding": "reproduce", "planktonic_larvae": ("reproduce", "water"), "yolky_eggs": "reproduce",
-    "hermaphroditism": "reproduce", "parthenogenesis": ("reproduce", "away"), "regeneration_node": "close_call", "spermatophores": ("reproduce", "crowd"),
-    "internal_fertilisation": ("reproduce", "land"), "egg_cases": ("reproduce", "water"),
-    "aquatic_larvae": ("reproduce", "fresh"), "complete_metamorphosis": "reproduce", "colonial_living": "groups",
+    "budding": "kin", "planktonic_larvae": ("reproduce", "water"), "yolky_eggs": "famine",  # buds stay by the parent; yolk: the young's food store
+    "hermaphroditism": "found", "parthenogenesis": ("reproduce", "away"), "regeneration_node": "close_call", "spermatophores": ("reproduce", "crowd"),  # hermaphrodites: any one they meet is a mate, so a few can settle new ground
+    "internal_fertilisation": "rival", "egg_cases": ("defend", "water"),  # males vie to mate; capsules guard the embryo
+    "aquatic_larvae": ("reproduce", "fresh"), "complete_metamorphosis": "range", "colonial_living": "groups",  # winged adults spread far from where the larvae fed
     "live_birth": ("reproduce", "cold"),                         # live bearers do best where eggs would chill
     "claspers": ("reproduce", "water"), "amniotic_egg": ("reproduce", "land"), "hard_eggshell": ("reproduce", "dry"),
-    "temperature_sex": "reproduce", "mammary_glands": "reproduce", "pouch": "reproduce", "placenta": "reproduce",
-    "long_childhood": ("reproduce", "crowd"),
+    "temperature_sex": "build", "mammary_glands": "reproduce", "pouch": "defend", "placenta": "reproduce",  # the dug nest's warmth sets the sex; the young kept safe through attacks
+    "long_childhood": ("item", ["feeding_young", "large_brain"], "reproduce"),  # young fed for years while a big brain grows
 
     # ================================================================ Behaviors (ethology)
     # agonistic
     "retreat": "escape", "overgrowth_fights": "rival", "threat_display": ("use", ["threat_display"], "defend"),
     "territoriality": ("rival", "home"), "siblicide": ("reproduce", "hungry"), "food_stealing": ("attack", "hungry"),
     "submission": ("rival", "wounded"), "ritualised_fighting": "rival", "rival_assessment": "rival",
-    "dear_enemy": ("rival", "home"), "border_patrols": ("kill", "home"), "winner_effect": "kill",
+    "dear_enemy": ("rival", "home"), "border_patrols": ("defend", "home"), "winner_effect": "kill",
     "male_combat": ("use", ["kick", "threat_display"], "rival"), "harems": "groups",
     "head_butting": ("item", ["horns"], "rival"), "antler_tournaments": ("item", ["horns"], "rival"),
-    "rutting_season": ("reproduce", "cold"), "infanticide": ("kill", "away"),
+    "rutting_season": ("reproduce", "cold"), "infanticide": ("attack", "crowd"),  # males who take over a group together kill the ousted one's young
     # antipredator
     "hiding": "escape", "burrowing_escape": "burrow", "rolling_up": ("item", ["exoskeleton", "dermal_armour"], "defend"),  # burrowing: down a hole or up a hill
     "autotomy": ("escape", "wounded"), "startle_escape": ("item", ["giant_axons"], "escape"),
@@ -202,28 +202,28 @@ T = {
     "pack_hunting": ("use", ["howl"], "kill"),
     # maintenance
     "moulting_behaviour": ("item", ["moulting_hormone"], "heal"), "basking": ("heal", "cold"),
-    "antenna_grooming": "cure", "scratching": "cure", "cleaning_stations": ("cure", "place", ["Reef"]),
+    "antenna_grooming": "cure", "scratching": "cure", "cleaning_stations": ("cure", "water"),
     "nest_sanitation": ("cure", "home"), "shade_seeking": ("heal", "dry"), "wound_licking": "heal",
     "skin_rubbing": "cure", "preening": ("item", ["feathers"], "heal"), "huddling": ("heal", "crowd"),
-    "latrines": ("cure", "home"), "self_medication": ("cure", "plants", ["Flowering plant"]),
-    "panting": ("escape", "dry"), "anting": ("cure", "forest"), "mud_wallowing": ("use", ["wallow"], "heal"),
-    "dust_bathing": ("cure", "dry"), "bathing": ("cure", "place", ["River", "FreshWater", "Oasis"]),
+    "latrines": ("defend", "home"), "self_medication": ("heal", "forest"),  # latrines: also the border's scent marks; self-medication: bitter forest leaves and clay
+    "panting": ("escape", "dry"), "anting": "eat", "mud_wallowing": ("use", ["wallow"], "heal"),  # anting: picking up ants
+    "dust_bathing": "kin", "bathing": ("heal", "fresh"),  # dust baths are taken together
     # migration
     "light_following": "escape", "home_range": "found", "facing_current": ("eat", "place", ["River"]),
     "vertical_migration": ("escape", "water"), "land_excursions": "cross", "seasonal_migration": ("famine", "away"),
-    "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "range"), "landmark_maps": ("found", "place", CLIFFS),
+    "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "range"), "landmark_maps": ("eat", "away"),  # finding the way back from a far foraging trip
     "mass_dispersal": "groups", "natal_homing": ("reproduce", "place", ["River"]), "path_integration": ("found", "away"),
     "star_navigation": "range", "rafting": ("cross", "place", ["Coast"]),
     "nomadic_herds": ("use", ["stampede"], "found"), "altitudinal_migration": "climb", "ballooning": "range",
     "magnetic_navigation": "range", "ocean_migration": ("range", "water"),
     # nest building: building its bioworks (a reef, a mound, a web, a nest...)
-    "tube_building": "build", "burrow_systems": "build", "reef_building": "build", "rock_boring": "build",
+    "tube_building": "defend", "burrow_systems": "burrow", "reef_building": "build", "rock_boring": ("defend", "water"),  # tubes and bored holes to pull back into
     "burrow_nests": "build", "silk_shelters": "build", "termite_mounds": ("build", "dry"),
-    "dam_building": ("build", "place", ["River"]), "provisioned_cells": "build", "nesting": "build",
-    "mud_nests": ("build", "fresh"), "incubation": ("reproduce", "place", ["Volcano", "Geothermal"]),
+    "dam_building": ("build", "place", ["River"]), "provisioned_cells": "subdue", "nesting": "build",  # prey stung still and sealed in for the larvae
+    "mud_nests": ("build", "fresh"), "incubation": ("reproduce", "home"),
     "nest_defence": ("defend", "home"), "woven_nests": ("build", "plants", ["Grass", "Sedge", "Palm"]),
-    "paper_nests": ("build", "forest"), "wax_combs": "build", "bubble_nests": ("build", "fresh"),
-    "colonial_nesting": ("build", "crowd"), "bowers": ("build", "forest"),
+    "paper_nests": ("build", "forest"), "wax_combs": "groups", "bubble_nests": ("build", "fresh"),  # combs house a great colony
+    "colonial_nesting": ("build", "crowd"), "bowers": ("reproduce", "forest"),  # built to win a mate
     # reproductive
     "synchronised_spawning": ("reproduce", "crowd"), "egg_sites": ("reproduce", "home"),
     "mate_guarding": ("rival", "crowd"), "egg_guarding": ("defend", "home"), "sperm_competition": ("reproduce", "crowd"),
@@ -233,11 +233,11 @@ T = {
     "brood_parasitism": ("reproduce", "away"), "leks": "groups", "alloparenting": ("defend", "crowd"),
     "teaching": ("eat", "crowd"),
     # resting
-    "daily_rhythm": "heal", "shelter_resting": ("heal", "place", ["Reef", "Cave"]), "sleep": "heal",
-    "mucus_cocoon": ("famine", "dry"), "nocturnal_refuge": ("escape", "place", ["Cave", "Karst"] + FORESTS),
+    "daily_rhythm": "heal", "shelter_resting": "burrow", "sleep": "heal",
+    "mucus_cocoon": ("famine", "dry"), "nocturnal_refuge": ("escape", "forest"),
     "roosting": ("heal", "crowd"), "crepuscular_activity": "escape",
-    "winter_dens": ("famine", "place", ["Cave", "Mountain", "Hill"]), "deep_sleep": "heal",
-    "hanging_roost": ("heal", "place", ["Cave", "Karst"]), "communal_roosts": ("heal", "crowd"),
+    "winter_dens": ("famine", "home"), "deep_sleep": "heal",  # winter dens: the lean season sat out in its own den
+    "hanging_roost": ("defend", "forest"), "communal_roosts": ("heal", "crowd"),  # hanging roosts: out of reach in caves and trees
     "sleeping_nests": ("build", "plants", ["Flowering plant", "Palm"]), "dreaming_sleep": "heal",
     "half_brain_sleep": ("escape", "water"), "rafting_rest": ("heal", "water"), "sentinels": ("defend", "crowd"),
     "sleeping_on_the_wing": ("item", ["feathered_wings"], "range"),
@@ -245,7 +245,7 @@ T = {
     "schooling": ("escape", "crowd"), "kin_recognition": ("reproduce", "crowd"), "family_groups": "reproduce",
     "herding": ("defend", "plains"), "cooperative_breeding": ("reproduce", "crowd"), "eusociality": "groups",
     "creches": ("defend", "crowd"), "mixed_species_flocks": ("escape", "crowd"), "social_hierarchy": "rival",
-    "castes": "groups", "coalitions": ("attack", "crowd"), "social_grooming": ("cure", "crowd"),
+    "castes": "groups", "coalitions": ("attack", "crowd"), "social_grooming": ("heal", "crowd"),
     "superorganism": "groups", "fission_fusion": ("found", "away"), "reciprocal_altruism": ("famine", "crowd"),
     "matriarchs": ("famine", "dry"),                             # the old ones know the way to water
     "traditions": "groups", "large_societies": "groups",

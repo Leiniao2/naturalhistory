@@ -28490,7 +28490,7 @@
   },
   {
    "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
-   "v": "As tarefas dos traços desta espécie são {0}% mais curtas e evoluí-la custa {0}% menos EP"
+   "v": "Tarefas da espécie {0}% mais curtas; evoluí-la custa {0}% menos EP"
   },
   {
    "k": "Bougainvillea",
@@ -31810,7 +31810,7 @@
   },
   {
    "k": "To get it: {0}",
-   "v": "Para obtê-lo: {0}"
+   "v": "Requer: {0}"
   },
   {
    "k": "Ready to acquire",
@@ -31826,11 +31826,11 @@
   },
   {
    "k": "ferns and spore trees",
-   "v": "samambaias e árvores de esporos"
+   "v": "samambaias, árvores de esporos"
   },
   {
    "k": "early seed plants",
-   "v": "primeiras plantas com sementes"
+   "v": "primeiras espermatófitas"
   },
   {
    "k": "conifers and cycads",
@@ -32294,7 +32294,7 @@
   },
   {
    "k": "Hungry spells ended",
-   "v": "Fomes superadas"
+   "v": "Fomes"
   },
   {
    "k": "Rest off a bad wound (under half HP) {0} times",
@@ -32425,8 +32425,8 @@
    "v": "Ataque triplo contra animais da própria espécie"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
-   "v": "Ataque dobrado nos seus próprios centros de habitat e bioconstruções"
+   "k": "Twice the attack on your own centers and bioworks",
+   "v": "Ataque dobrado nos seus centros e bioconstruções"
   },
   {
    "k": "One more reward for each new species it discovers",
@@ -32502,7 +32502,7 @@
   },
   {
    "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
-   "v": "Tundra, gelo e montanhas não são terreno inadequado para ele, e ele pode subir montanhas"
+   "v": "Tundra, gelo e montanhas lhe são adequados; pode subir montanhas"
   },
   {
    "k": "Can attack animals up to {0} times smaller than itself",
@@ -32793,12 +32793,12 @@
    "v": "Antes de uma partida, cada jogador escolhe um reino: um dos grandes reinos biogeográficos de hoje, um continente do passado ou um oceano antigo. Ele dá ao jogador um nome e cores, três habilidades e seus animais emblemáticos.\n\nAs habilidades vêm da geografia e da história do reino. A maioria age onde seus animais estão: no frio, em água salgada, junto aos rios, nas costas, em certos terrenos ou no seu próprio território. Outras dão EP ou mudam uma regra do jogo. Só os seus próprios grupos as recebem, nunca os animais selvagens, e elas valem em todos os períodos.\n\nCada animal emblemático pertence a um período: quando esse período começa, ele lhe traz EP."
   },
   {
-   "k": "Loses half the HP to {0}",
-   "v": "Perde metade do PV por: {0}"
+   "k": "Half the harm from {0}",
+   "v": "Metade do dano por {0}"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "Pode descer ao subsolo sob a terra"
+   "k": "Can go underground",
+   "v": "Pode ir ao subsolo"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",
@@ -37199,6 +37199,118 @@
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
    "v": "Os centros de uma camada têm de estar a mais de {0} casas uns dos outros. Um animal rival que entre nele toma-o."
+  },
+  {
+   "k": "Alga",
+   "v": "Alga"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "Benetital"
+  },
+  {
+   "k": "Brown alga",
+   "v": "Alga parda"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "Calcimicróbio"
+  },
+  {
+   "k": "Conifer",
+   "v": "Conífera"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "Cordaital"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "Cianobactérias"
+  },
+  {
+   "k": "Early land plant",
+   "v": "Planta terrestre primitiva"
+  },
+  {
+   "k": "Fern",
+   "v": "Samambaia"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "Planta com flores"
+  },
+  {
+   "k": "Fungus",
+   "v": "Fungo"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "Gigantopterídea"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "Ginkgófita"
+  },
+  {
+   "k": "Grass",
+   "v": "Gramínea"
+  },
+  {
+   "k": "Green alga",
+   "v": "Alga verde"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "Haptófita"
+  },
+  {
+   "k": "Lichen",
+   "v": "Líquen"
+  },
+  {
+   "k": "Liverwort",
+   "v": "Hepática"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "Licófita"
+  },
+  {
+   "k": "Moss",
+   "v": "Musgo"
+  },
+  {
+   "k": "Palm",
+   "v": "Palmeira"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "Prasinófita"
+  },
+  {
+   "k": "Red alga",
+   "v": "Alga vermelha"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "Riniófita"
+  },
+  {
+   "k": "Sedge",
+   "v": "Junça"
+  },
+  {
+   "k": "Seed fern",
+   "v": "Samambaia com sementes"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "Trimerófita"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "Zosterófila"
   }
  ]
 }

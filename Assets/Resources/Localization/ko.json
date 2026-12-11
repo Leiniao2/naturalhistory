@@ -33357,7 +33357,7 @@
    "v": "같은 종의 동물에게 공격 3배"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
+   "k": "Twice the attack on your own centers and bioworks",
    "v": "내 서식 중심지와 건축물 위에서 공격 2배"
   },
   {
@@ -33725,12 +33725,12 @@
    "v": "게임을 시작하기 전에 모든 플레이어는 생물구를 고릅니다. 오늘날의 큰 생물지리구, 과거의 대륙, 또는 고대의 바다 가운데 하나입니다. 생물구는 플레이어의 이름과 색, 세 가지 능력과 상징 동물을 정합니다.\n\n능력은 생물구의 지리와 역사에서 나옵니다. 대부분은 동물이 서 있는 곳에서 작동합니다: 추운 곳, 바닷물, 강가, 해안, 특정 지형, 또는 자신의 영역 안. EP를 주거나 게임 규칙 하나를 바꾸는 능력도 있습니다. 자신의 무리만 받으며 야생 동물은 받지 않고, 모든 시대에 작동합니다.\n\n상징 동물은 각각 한 시대에 속하며, 그 시대가 시작되면 EP를 줍니다."
   },
   {
-   "k": "Loses half the HP to {0}",
+   "k": "Half the harm from {0}",
    "v": "{0}(으)로 잃는 체력이 절반"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "육지 아래 땅속으로 들어갈 수 있음"
+   "k": "Can go underground",
+   "v": "땅속으로 들어갈 수 있음"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",

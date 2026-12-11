@@ -6998,11 +6998,11 @@
   },
   {
    "k": "{0}% less HP lost when it finds no food",
-   "v": "{0}% weniger LP-Verlust ohne Nahrung"
+   "v": "Hunger: {0}% weniger LP-Verlust"
   },
   {
    "k": "{0}% less harm from disasters",
-   "v": "{0}% weniger Schaden durch Katastrophen"
+   "v": "{0}% weniger Katastrophenschaden"
   },
   {
    "k": "{0}% less damage taken",
@@ -17238,7 +17238,7 @@
   },
   {
    "k": "Meteor fall",
-   "v": "Meteoriteneinschlag"
+   "v": "Meteoritenfall"
   },
   {
    "k": "Metoposaurus",
@@ -28490,7 +28490,7 @@
   },
   {
    "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
-   "v": "Die Aufgaben dieser Art sind {0}% kürzer und ihre Evolution kostet {0}% weniger EP"
+   "v": "Aufgaben der Art {0}% kürzer, ihre Evolution {0}% weniger EP"
   },
   {
    "k": "Bougainvillea",
@@ -31466,7 +31466,7 @@
   },
   {
    "k": "To get it: {0}",
-   "v": "So erhältst du es: {0}"
+   "v": "Dafür: {0}"
   },
   {
    "k": "Ready to acquire",
@@ -31954,7 +31954,7 @@
   },
   {
    "k": "Hungry spells ended",
-   "v": "Hungerzeiten überstanden"
+   "v": "Hunger"
   },
   {
    "k": "Rest off a bad wound (under half HP) {0} times",
@@ -32006,7 +32006,7 @@
   },
   {
    "k": "on open plains, steppe or savanna",
-   "v": "auf offenen Ebenen, in Steppe oder Savanne"
+   "v": "auf Ebenen, in Steppe oder Savanne"
   },
   {
    "k": "in forest or swamp",
@@ -32026,7 +32026,7 @@
   },
   {
    "k": "next to another of your groups",
-   "v": "neben einer anderen deiner Gruppen"
+   "v": "neben einer eigenen Gruppe"
   },
   {
    "k": "while starving",
@@ -32042,7 +32042,7 @@
   },
   {
    "k": "near {1}",
-   "v": "in der Nähe von {1}"
+   "v": "bei {1}"
   },
   {
    "k": "Settling a habitat center costs EP instead of the group, which stays",
@@ -32085,8 +32085,8 @@
    "v": "Dreifacher Angriff gegen Tiere der eigenen Art"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
-   "v": "Doppelter Angriff auf deinen eigenen Lebensraumzentren und Biobauten"
+   "k": "Twice the attack on your own centers and bioworks",
+   "v": "Angriff ×2 auf eigenen Zentren und Biobauten"
   },
   {
    "k": "One more reward for each new species it discovers",
@@ -32162,7 +32162,7 @@
   },
   {
    "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
-   "v": "Tundra, Eis und Gebirge sind für es kein ungeeignetes Gelände, und es kann Berge erklimmen"
+   "v": "Tundra, Eis und Gebirge sind ihm nicht ungeeignet; kann Berge erklimmen"
   },
   {
    "k": "Can attack animals up to {0} times smaller than itself",
@@ -32453,12 +32453,12 @@
    "v": "Vor einem Spiel wählt jeder Spieler ein Reich: eines der großen biogeografischen Reiche von heute, einen Kontinent der Vergangenheit oder einen urzeitlichen Ozean. Es gibt dem Spieler Namen und Farben, drei Fähigkeiten und seine typischen Tiere.\n\nDie Fähigkeiten stammen aus Geografie und Geschichte des Reichs. Die meisten wirken dort, wo deine Tiere stehen: in der Kälte, im Salzwasser, an Flüssen, an Küsten, auf bestimmtem Gelände oder in deinem eigenen Gebiet. Andere bringen EP oder ändern eine Spielregel. Nur deine eigenen Gruppen erhalten sie, nie wilde Tiere, und sie wirken in jeder Periode.\n\nJedes typische Tier gehört zu einer Periode: Wenn diese beginnt, bringt es dir EP."
   },
   {
-   "k": "Loses half the HP to {0}",
-   "v": "Halber LP-Verlust durch: {0}"
+   "k": "Half the harm from {0}",
+   "v": "Schaden ÷2: {0}"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "Kann unter dem Land in den Boden gehen"
+   "k": "Can go underground",
+   "v": "Kann unter die Erde"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",
@@ -36859,6 +36859,118 @@
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
    "v": "Zentren einer Ebene müssen mehr als {0} Felder auseinanderliegen. Betritt ein Tier eines Rivalen das Zentrum, übernimmt es dieses."
+  },
+  {
+   "k": "Alga",
+   "v": "Alge"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "Bennettitee"
+  },
+  {
+   "k": "Brown alga",
+   "v": "Braunalge"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "Kalkmikrobe"
+  },
+  {
+   "k": "Conifer",
+   "v": "Nadelbaum"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "Cordaite"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "Cyanobakterien"
+  },
+  {
+   "k": "Early land plant",
+   "v": "Frühe Landpflanze"
+  },
+  {
+   "k": "Fern",
+   "v": "Farn"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "Blütenpflanze"
+  },
+  {
+   "k": "Fungus",
+   "v": "Pilz"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "Gigantopteride"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "Ginkgogewächs"
+  },
+  {
+   "k": "Grass",
+   "v": "Gras"
+  },
+  {
+   "k": "Green alga",
+   "v": "Grünalge"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "Haptophyt"
+  },
+  {
+   "k": "Lichen",
+   "v": "Flechte"
+  },
+  {
+   "k": "Liverwort",
+   "v": "Lebermoos"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "Bärlapp"
+  },
+  {
+   "k": "Moss",
+   "v": "Moos"
+  },
+  {
+   "k": "Palm",
+   "v": "Palme"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "Prasinophyt"
+  },
+  {
+   "k": "Red alga",
+   "v": "Rotalge"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "Rhyniophyt"
+  },
+  {
+   "k": "Sedge",
+   "v": "Segge"
+  },
+  {
+   "k": "Seed fern",
+   "v": "Samenfarn"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "Trimerophyt"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "Zosterophyll"
   }
  ]
 }

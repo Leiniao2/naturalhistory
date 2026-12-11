@@ -333,7 +333,7 @@
       "lore": "The cerebellum sits at the back of the hindbrain and compares the movements the body intends with the movements it actually makes, smoothing them, keeping balance and learning skilled actions. A true cerebellum is found in jawed vertebrates, while in lampreys it is at most a small band of tissue. It is unusually large in some fish: the elephantnose fishes of Africa, which sense the world with weak electric fields, have a vast one, and in humans it holds well over half of all the brain's neurons.",
       "task": {
         "kind": "climb",
-        "count": 6
+        "count": 3
       },
       "effects": {
         "counterResist": 0.15
@@ -424,9 +424,8 @@
       "description": "More brain per kilo of body (early mammals and birds).",
       "lore": "Brain size grows with body size, so biologists compare animals by how much brain they have for their weight, and by this measure mammals and birds stand far above other vertebrates. In the mammal line, enlargement came in steps through the Triassic and Jurassic; small early forms such as Hadrocodium already had a relatively big brain, driven at first, it seems, by smell and the touch of hair. Feathered dinosaurs close to birds show a similar rise. The price is steep, for the human brain is about 2 per cent of body weight but uses about a fifth of its energy.",
       "task": {
-        "kind": "kill",
-        "count": 3,
-        "at": "bigger"
+        "kind": "range",
+        "count": 4
       },
       "effects": {
         "evolveDiscount": 0.1
@@ -651,7 +650,7 @@
       "lore": "Packing haemoglobin inside cells lets blood carry far more of it without becoming thick and syrupy, and lets each cell keep its own chemistry tuned for picking up and releasing oxygen. Vertebrate red blood cells probably appeared with the first vertebrates; those of fish, amphibians, reptiles and birds keep their nucleus, while mammals' are small biconcave discs that lose theirs as they mature. Some worms and blood clams evolved red cells independently, and the Antarctic icefishes have given them up entirely, living on oxygen dissolved in clear blood.",
       "task": {
         "kind": "climb",
-        "count": 5
+        "count": 2
       },
       "bonus": {
         "hp": 2
@@ -761,7 +760,7 @@
       "description": "Blood from the gut passes through the liver before reaching the body.",
       "lore": "The hepatic portal vein collects blood from the stomach, intestines, spleen and pancreas and carries it to the liver before it returns to the heart. This lets the liver take its first share of absorbed sugars, storing them as glycogen, and deal with toxins and drugs before they reach the rest of the body, the reason many medicines taken by mouth are partly broken down before they act. Every vertebrate has one, from hagfish to humans, and lancelets have a comparable vessel to their gut pouch, suggesting a very ancient origin.",
       "task": {
-        "kind": "cure",
+        "kind": "famine",
         "count": 2
       },
       "effects": {
@@ -872,7 +871,7 @@
       "lore": "Lifting blood to a head held high above the heart takes pressure, and the taller the neck, the more is needed. A giraffe's heart produces roughly twice the blood pressure of a human's, and tight skin and thick-walled vessels in its legs keep fluid from pooling there. For sauropods such as Brachiosaurus, whose heads may have stood several metres above the heart, the pressure needed would have been far higher still, so some researchers argue they mostly held their necks low, a question still debated.",
       "task": {
         "kind": "climb",
-        "count": 9
+        "count": 4
       },
       "bonus": {
         "hp": 2
@@ -1296,9 +1295,8 @@
       "description": "Scrolled nose bones that warm and moisten the air (warm-blooded animals).",
       "lore": "Turbinates are thin, scroll-like bones inside the nose, covered in a moist lining rich in blood vessels. Air breathed in is warmed and moistened as it passes over them, and on the way out much of the heat and water is caught again, a saving that matters most for animals that breathe fast to fuel a warm body. Mammals and birds both have them. Ridges for similar structures in the snouts of some Permian therapsids have been read as an early sign of warm-bloodedness, though this is debated.",
       "task": {
-        "kind": "kill",
-        "count": 3,
-        "at": "cold"
+        "kind": "attack",
+        "count": 8
       },
       "effects": {
         "coldAdapted": true
@@ -1320,7 +1318,7 @@
       "lore": "Birds have a set of thin-walled air sacs, usually nine, that work as bellows for stiff, compact lungs, so that fresh air flows one way through fine tubes called parabronchi both when the bird breathes in and when it breathes out. This makes bird lungs the most efficient of any land vertebrate, letting bar-headed geese fly over the Himalaya. Extensions of the sacs also hollow out bones, and such air-filled bones show that theropods, sauropods and pterosaurs had a similar system, with roots in the Triassic.",
       "task": {
         "kind": "climb",
-        "count": 10
+        "count": 5
       },
       "effects": {
         "skyMoves": true
@@ -2148,14 +2146,8 @@
       "description": "A liver that breaks down poisons and worn-out blood for disposal.",
       "lore": "The vertebrate liver is a large gland that processes almost everything absorbed from the gut. Its enzymes, such as the cytochrome P450 family, make poisons, drugs and plant chemicals easier to excrete, and it turns the pigment of worn-out red blood cells into bilirubin, which leaves the body in bile and colours the droppings. In land vertebrates it also converts ammonia into urea. Koalas depend on it to cope with toxic eucalyptus leaves. All living vertebrates, even lampreys and hagfish, have a liver, so it is at least as old as the first jawless fishes.",
       "task": {
-        "kind": "cure",
-        "count": 1,
-        "at": "place",
-        "what": [
-          "Vents",
-          "Geothermal",
-          "Volcano"
-        ]
+        "kind": "eat",
+        "count": 3
       },
       "effects": {
         "poisonResist": 0.35
@@ -2368,15 +2360,9 @@
       "description": "Kidneys so efficient the animal never needs to drink (kangaroo rats).",
       "lore": "Kangaroo rats of the North American deserts can live their whole lives without drinking. Their kidneys, with exceptionally long loops of Henle, make urine several times more concentrated than human urine, and they obtain nearly all their water from breaking down the dry seeds they eat, while cool nasal passages recapture moisture from each breath and they shelter in humid burrows by day. The physiologist Knut Schmidt-Nielsen showed how they manage in the 1950s. Gerbils, jerboas and Australian hopping mice have similar kidneys, which probably evolved as deserts spread during the Neogene.",
       "task": {
-        "kind": "found",
-        "count": 1,
-        "at": "place",
-        "what": [
-          "Desert",
-          "SaltLake",
-          "Mesa",
-          "Canyon"
-        ]
+        "kind": "range",
+        "count": 3,
+        "at": "dry"
       },
       "effects": {
         "desertAdapted": true
@@ -2876,8 +2862,8 @@
       "description": "Growing copies of yourself.",
       "lore": "In budding a new individual grows out of the parent's body as a small outgrowth and either breaks free, as in Hydra, or stays attached to build a colony, as in corals, bryozoans and many sponges. Because each bud is a genetic copy, a well-suited animal can multiply quickly without finding a mate. Some of the oldest animals did something similar: the Ediacaran frond Fractofusus seems to have spread across the seafloor by runner-like stolons as well as by drifting offspring. Many budding animals still reproduce sexually too.",
       "task": {
-        "kind": "reproduce",
-        "count": 2
+        "kind": "kin",
+        "count": 1
       },
       "effects": {
         "foundKeeps": true
@@ -2923,8 +2909,8 @@
       "description": "Bigger eggs with stored food.",
       "lore": "Every egg-layer faces a trade-off: many tiny eggs, or a few large ones packed with yolk, a store of fat and protein that feeds the embryo until it can feed itself. Yolky eggs let young hatch larger and better developed, often skipping the vulnerable floating larval stage altogether. In vertebrates the yolk protein vitellogenin is made in the liver and carried to the ovary in the blood, and in insects a similar protein comes from the fat body. The ostrich egg's yolk is often called the largest single cell alive.",
       "task": {
-        "kind": "reproduce",
-        "count": 2
+        "kind": "famine",
+        "count": 1
       },
       "effects": {
         "breedDiscount": 0.2
@@ -2969,9 +2955,8 @@
       "description": "Sperm is delivered inside the female.",
       "lore": "Internal fertilisation means sperm meets egg inside the female's body, so far fewer gametes are wasted and the egg can be wrapped in membranes, a shell or kept inside the mother before it is laid. It evolved many times, in insects, spiders, snails, sharks, reptiles and mammals among others. The oldest direct evidence in vertebrates comes from Devonian placoderms: the Gogo fish Materpiscis was preserved with an embryo inside, and Microbrachius had paired mating organs, though the habit may be older still.",
       "task": {
-        "kind": "reproduce",
-        "count": 1,
-        "at": "land"
+        "kind": "rival",
+        "count": 2
       },
       "effects": {
         "breedCooldown": 1
@@ -3061,7 +3046,7 @@
       "description": "Tough capsules that protect the embryo (mermaid's purses).",
       "lore": "Many skates, catsharks, horn sharks and chimaeras lay each egg in a tough capsule made of protein fibres, secreted by a gland in the oviduct. Curly tendrils or sticky threads anchor it to seaweed or rocks while the embryo grows inside on its yolk for months, in some species more than a year, with water pumped through small slits by the embryo's tail. Empty cases washed up on beaches are the familiar mermaid's purses. Spiral fossil egg capsules called Palaeoxyris, known from the Carboniferous onward, are thought to be from ancient sharks.",
       "task": {
-        "kind": "reproduce",
+        "kind": "defend",
         "count": 2,
         "at": "water"
       },
@@ -3156,8 +3141,8 @@
       "description": "Larva, pupa and adult (beetles, flies, butterflies).",
       "lore": "In complete metamorphosis the young hatch as larvae, such as grubs, maggots or caterpillars, that look and live nothing like the adult, then rebuild themselves inside a pupa. There much of the larval body is broken down while groups of cells set aside since the embryo, the imaginal discs, grow into wings, legs and eyes. Because larvae and adults eat different things, they do not compete. Beetles, flies, wasps, ants, bees, butterflies and moths all develop this way and make up most insect species; the oldest known larva of this kind is from the late Carboniferous.",
       "task": {
-        "kind": "reproduce",
-        "count": 3
+        "kind": "range",
+        "count": 2
       },
       "effects": {
         "evolveDiscount": 0.1,
@@ -3179,8 +3164,8 @@
       "description": "Nest temperature decides the sex of the young (crocodiles, turtles).",
       "lore": "In many reptiles the sex of the young is not fixed by chromosomes but by the temperature of the nest during a critical part of incubation. In most turtles warm nests produce females and cool ones males, while in crocodilians, and in some lizards such as the leopard gecko, the pattern is more complex. The tuatara uses it too. As the climate warms, some sea turtle beaches now produce almost only females, as at Raine Island on the Great Barrier Reef. How early the system arose is debated, but it may be very old in reptiles.",
       "task": {
-        "kind": "reproduce",
-        "count": 4
+        "kind": "build",
+        "count": 3
       },
       "effects": {
         "breedDiscount": 0.15
@@ -3268,8 +3253,8 @@
       "description": "Tiny newborns finish growing in a pouch (marsupials).",
       "lore": "Marsupials give birth after a very short pregnancy to tiny, embryo-like young: a newborn red kangaroo weighs under a gram. Using its strong forelimbs it crawls through the mother's fur to a teat, latches on and finishes developing there, usually inside a fold of skin, the pouch. In kangaroos the pouch opens forwards, while in burrowing wombats it opens backwards to keep out soil. Some marsupials have only a shallow fold or none at all, and echidnas grow a temporary pouch for their egg. Metatherians, the marsupial lineage, are known from the Cretaceous.",
       "task": {
-        "kind": "reproduce",
-        "count": 6
+        "kind": "defend",
+        "count": 7
       },
       "effects": {
         "freeBreed": true
@@ -3290,9 +3275,13 @@
       "description": "Slow growth gives time for a bigger brain to develop.",
       "lore": "Some animals delay adulthood for years, growing slowly while they learn from parents and others how to find food, avoid danger and live in a group. Elephants, orcas, great apes, ravens and parrots all have long childhoods, and humans have the longest of all, with a slow-growing body that leaves energy for a large, learning brain. Growth lines in fossil teeth suggest that australopiths and early Homo matured faster than people do today, so the fully human childhood probably appeared late, in the Quaternary.",
       "task": {
-        "kind": "reproduce",
-        "count": 4,
-        "at": "crowd"
+        "kind": "item",
+        "count": 1,
+        "what": [
+          "feeding_young",
+          "large_brain"
+        ],
+        "or": "reproduce"
       },
       "effects": {
         "evolveDiscount": 0.15
@@ -3732,7 +3721,7 @@
       "lore": "In birds, pterosaurs and saurischian dinosaurs, air sacs connected to the lungs invade the bones, hollowing them out from inside. The thin walls are often braced by internal struts, giving strength for little weight: pterosaur wing bones had walls only about a millimetre thick, and the vertebrae of giant sauropods were honeycombed with air spaces that made their long necks possible. This skeletal pneumaticity appeared in the Late Triassic and may have evolved more than once. Diving birds such as penguins have lost much of it.",
       "task": {
         "kind": "climb",
-        "count": 8
+        "count": 4
       },
       "effects": {
         "skyMoves": true
@@ -3755,7 +3744,7 @@
       "lore": "In a feathered wing the long flight feathers are anchored to the bones of the hand and forearm, and their vanes are asymmetric, so each feather twists into an efficient aerofoil on the downstroke. Archaeopteryx from the Late Jurassic of Germany, about 150 million years ago, already had them, and Microraptor in the Cretaceous of China carried flight feathers on its legs as well. Wings like these probably first served for display or brooding before they were used to glide and finally to fly.",
       "task": {
         "kind": "climb",
-        "count": 11
+        "count": 6
       },
       "bonus": {
         "moves": 1
@@ -3922,7 +3911,7 @@
       "lore": "Lampreys and hagfish, the living jawless vertebrates, have lymphocytes much like ours, but their receptors are not antibodies. Each cell builds a unique variable lymphocyte receptor by copying modules of leucine-rich repeats into its gene, a process discovered only in 2004. One type is even released into the blood like an antibody. Because jawed vertebrates use unrelated genes for the same task, adaptive immunity probably evolved twice, independently, more than 500 million years ago.",
       "task": {
         "kind": "cure",
-        "count": 2
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.15
@@ -3944,7 +3933,7 @@
       "lore": "In jawed vertebrates each young B or T lymphocyte cuts and rejoins segments of its receptor genes at random, a process called V(D)J recombination, so that millions of cells carry millions of different receptors and some will fit almost any invader. The cutting enzymes, RAG1 and RAG2, appear to descend from a jumping gene that invaded an early ancestor, and related genes have been found in the lancelet. Sharks already have the full system, so it arose in the first jawed fishes, probably by the Silurian.",
       "task": {
         "kind": "cure",
-        "count": 2
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.2
@@ -3966,7 +3955,7 @@
       "lore": "An antibody is built from two heavy and two light protein chains folded into a Y: the tips of the two arms carry the variable region that grips one particular shape on an invader, while the stem tells phagocytes and complement what to do next. Antibodies neutralise toxins and viruses, clump bacteria together and mark them for destruction. Sharks, the oldest living jawed vertebrates, already make them, including a strange form with heavy chains only, a design camels and llamas evolved again on their own.",
       "task": {
         "kind": "cure",
-        "count": 2,
+        "count": 1,
         "at": "crowd"
       },
       "effects": {
@@ -3988,7 +3977,7 @@
       "description": "A gland where T cells learn to tell self from foreign.",
       "lore": "The thymus is the school of the T cells. Young lymphocytes arrive from the blood-forming tissue, test their new receptors on the gland's own cells, and almost all of them die there: those that cannot recognise the body's MHC molecules, and those that react too strongly against its own proteins. Its role was shown only in 1961 by Jacques Miller. Every jawed vertebrate from sharks onwards has a thymus, lampreys have thymus-like tissue in their gill pouches, and in humans the gland shrinks after puberty.",
       "task": {
-        "kind": "cure",
+        "kind": "famine",
         "count": 2
       },
       "effects": {
@@ -4077,7 +4066,7 @@
       "lore": "After an infection, a few of the B and T cells that fought it survive as long-lived memory cells, so that if the same microbe returns they multiply at once and the second response is faster and stronger, often before any illness is felt. The Greek historian Thucydides noticed that survivors of the plague of Athens did not catch it again, and Edward Jenner turned the idea into vaccination with cowpox in 1796. True memory belongs to jawed vertebrates, although insects show a weaker, debated form of immune priming.",
       "task": {
         "kind": "cure",
-        "count": 3
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.2
@@ -4121,7 +4110,7 @@
       "lore": "In a fever, signalling molecules released during infection act on the brain's thermostat in the hypothalamus and reset it higher, so the body shivers and conserves heat until its temperature rises by a few degrees. The heat slows many bacteria and viruses and speeds up immune cells. Cold-blooded animals do it too: infected desert iguanas, fishes and even crickets seek out warmer places, a behavioural fever that raises their survival, which suggests the response is very ancient.",
       "task": {
         "kind": "cure",
-        "count": 3
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.15
@@ -4165,7 +4154,7 @@
       "lore": "Lymph nodes are bean-shaped filters strung along the lymph vessels, where fluid from the tissues passes through a mesh crowded with B cells, T cells and antigen-presenting cells. Because lymph from an infected area drains into the nearest node, rare immune cells that recognise the invader meet it there and multiply, which is why glands in the neck swell during a sore throat. Humans have several hundred. Well-developed nodes are almost unique to mammals, although ducks and some other waterbirds have a few simple ones.",
       "task": {
         "kind": "cure",
-        "count": 4
+        "count": 2
       },
       "effects": {
         "fieldHeal": 0.03
@@ -4187,7 +4176,7 @@
       "lore": "Germinal centres are short-lived hubs that form inside lymph nodes and the spleen during an infection. B cells there deliberately mutate the genes of their antibodies with the enzyme AID, then compete for scraps of the invader held by follicular dendritic cells and for help from T cells, and only those whose antibodies bind best survive. Round after round, this Darwinian selection in miniature, called affinity maturation, makes antibodies far more precise. Fishes and frogs also mutate their antibodies but lack organised centres, and their antibodies improve much less.",
       "task": {
         "kind": "cure",
-        "count": 4
+        "count": 2
       },
       "effects": {
         "poisonResist": 0.15
@@ -4542,7 +4531,7 @@
       "lore": "A vaned feather has a central shaft with rows of barbs on each side, and the barbs bear tiny hooked barbules that zip together into a light, firm surface that can be preened back into shape. Feathers like these appeared among the theropod dinosaurs: Anchiornis from the Jurassic of China, about 160 million years ago, was cloaked in them and had a reddish crest, and oviraptorosaurs such as Caudipteryx used fans of them for display. Their first uses were probably insulation, display and covering eggs, long before flight.",
       "task": {
         "kind": "climb",
-        "count": 7
+        "count": 3
       },
       "effects": {
         "disasterResist": 0.15
@@ -4611,9 +4600,9 @@
       "description": "Cooling by evaporation.",
       "lore": "Sweat glands secrete a watery fluid onto the skin, and as it evaporates it carries heat away. Humans have a few million eccrine glands across the body and can lose more than a litre of sweat an hour, which together with bare skin lets them run long distances in the heat. Horses also sweat heavily, their sweat foaming with a protein called latherin, whereas dogs sweat mainly through their paw pads and cool off by panting. The red skin secretion of hippos, sometimes called blood sweat, is not true sweat but a sunscreen.",
       "task": {
-        "kind": "kill",
-        "count": 2,
-        "at": "dry"
+        "kind": "escape",
+        "count": 3,
+        "at": "plains"
       },
       "effects": {
         "disasterResist": 0.15
@@ -4825,8 +4814,8 @@
       "description": "Both sexes in one body (snails, worms).",
       "lore": "A hermaphrodite produces both eggs and sperm, either at the same time or one after the other. Earthworms and garden snails are simultaneous hermaphrodites that exchange sperm when they mate, which doubles the chance of finding a partner when mates are scarce; some flatworms even duel with their penises to decide who becomes the mother. Clownfish start as males and the largest becomes female, while many wrasses change the other way. The mangrove killifish can even fertilise itself, unique among vertebrates.",
       "task": {
-        "kind": "reproduce",
-        "count": 2
+        "kind": "found",
+        "count": 1
       },
       "effects": {
         "breedCooldown": 1

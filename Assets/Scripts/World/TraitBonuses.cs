@@ -225,7 +225,7 @@ namespace NaturalHistory.World
             if (e.kinBreedRefund)      lines.Add(Loc.T("Reproducing next to another of your groups of its species costs no EP"));
             if (e.evolveHalf)          lines.Add(Loc.T("Evolving this species costs half the EP"));
             if (e.kinFury)             lines.Add(Loc.T("Three times the attack on animals of its own species"));
-            if (e.homeFury)            lines.Add(Loc.T("Twice the attack on your own habitat centers and bioworks"));
+            if (e.homeFury)            lines.Add(Loc.T("Twice the attack on your own centers and bioworks"));
             if (e.speciesFinds)        lines.Add(Loc.T("One more reward for each new species it discovers"));
             if (e.groundFinds)         lines.Add(Loc.T("One more reward for each new kind of ground it discovers"));
             if (e.cloak && brief)      lines.Add(Loc.T("Unseen by its colours"));
@@ -240,8 +240,8 @@ namespace NaturalHistory.World
             if (e.desertAdapted)       lines.Add(Loc.T("Deserts aren't unsuited ground for it"));
             if (e.coldAdapted)         lines.Add(Loc.T("Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains"));
             if (e.bigGame)             lines.Add(Loc.F("Can attack animals up to {0} times smaller than itself", Mathf.RoundToInt(Combat.BigGameRatio)));
-            if (e.disasterHalf?.Count > 0) lines.Add(Loc.F("Loses half the HP to {0}", DisasterList(e.disasterHalf)));
-            if (e.underAccess)         lines.Add(Loc.T("Can go down into the ground under land"));
+            if (e.disasterHalf?.Count > 0) lines.Add(Loc.F("Half the harm from {0}", DisasterList(e.disasterHalf)));
+            if (e.underAccess)         lines.Add(Loc.T("Can go underground"));
             if (e.shallowSea)          lines.Add(Loc.T("Can go out into the shallow sea, unharmed"));
             if (e.skyAccess)           lines.Add(Loc.T("Can rise into the sky"));
             if (e.forestCloak && brief) lines.Add(Loc.T("Unseen in forests and jungle"));

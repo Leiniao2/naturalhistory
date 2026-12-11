@@ -28490,7 +28490,7 @@
   },
   {
    "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
-   "v": "I compiti degli elementi di questa specie sono più brevi del {0}% e farla evolvere costa il {0}% di EP in meno"
+   "v": "Compiti della specie più brevi del {0}%; evolverla costa il {0}% di EP in meno"
   },
   {
    "k": "Bougainvillea",
@@ -32374,7 +32374,7 @@
   },
   {
    "k": "To get it: {0}",
-   "v": "Per ottenerlo: {0}"
+   "v": "Serve: {0}"
   },
   {
    "k": "Ready to acquire",
@@ -32985,8 +32985,8 @@
    "v": "Triplo attacco contro animali della sua stessa specie"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
-   "v": "Doppio attacco sui tuoi centri di habitat e biocostruzioni"
+   "k": "Twice the attack on your own centers and bioworks",
+   "v": "Doppio attacco sui tuoi centri e biocostruzioni"
   },
   {
    "k": "One more reward for each new species it discovers",
@@ -33062,7 +33062,7 @@
   },
   {
    "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
-   "v": "Tundra, ghiaccio e montagne non sono terreno inadatto per lui, e può salire sulle montagne"
+   "v": "Tundra, ghiaccio e montagne gli sono adatti; può salire sui monti"
   },
   {
    "k": "Can attack animals up to {0} times smaller than itself",
@@ -33353,12 +33353,12 @@
    "v": "Prima di una partita ogni giocatore sceglie un dominio: uno dei grandi domini biogeografici di oggi, un continente del passato o un oceano antico. Dà al giocatore un nome e dei colori, tre abilità e i suoi animali simbolo.\n\nLe abilità vengono dalla geografia e dalla storia del dominio. Quasi tutte agiscono dove si trovano i tuoi animali: al freddo, in acqua salata, lungo i fiumi, sulle coste, su certi terreni o nel tuo territorio. Altre danno EP o cambiano una regola del gioco. Le ottengono solo i tuoi gruppi, mai gli animali selvatici, e valgono in ogni periodo.\n\nOgni animale simbolo appartiene a un periodo: quando quel periodo inizia, ti porta EP."
   },
   {
-   "k": "Loses half the HP to {0}",
-   "v": "Perde metà dei PS per: {0}"
+   "k": "Half the harm from {0}",
+   "v": "Metà danni da {0}"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "Può scendere nel sottosuolo sotto la terraferma"
+   "k": "Can go underground",
+   "v": "Può andare sottoterra"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",
@@ -37759,6 +37759,118 @@
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
    "v": "I centri di uno stesso strato devono distare più di {0} caselle. Un animale rivale che vi entra lo conquista."
+  },
+  {
+   "k": "Alga",
+   "v": "Alga"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "Bennettitale"
+  },
+  {
+   "k": "Brown alga",
+   "v": "Alga bruna"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "Calcimicrobo"
+  },
+  {
+   "k": "Conifer",
+   "v": "Conifera"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "Cordaitale"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "Cianobatteri"
+  },
+  {
+   "k": "Early land plant",
+   "v": "Pianta terrestre primitiva"
+  },
+  {
+   "k": "Fern",
+   "v": "Felce"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "Pianta da fiore"
+  },
+  {
+   "k": "Fungus",
+   "v": "Fungo"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "Gigantopteride"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "Ginkgofita"
+  },
+  {
+   "k": "Grass",
+   "v": "Graminacea"
+  },
+  {
+   "k": "Green alga",
+   "v": "Alga verde"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "Aptofita"
+  },
+  {
+   "k": "Lichen",
+   "v": "Lichene"
+  },
+  {
+   "k": "Liverwort",
+   "v": "Epatica"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "Licopodiofita"
+  },
+  {
+   "k": "Moss",
+   "v": "Muschio"
+  },
+  {
+   "k": "Palm",
+   "v": "Palma"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "Prasinofita"
+  },
+  {
+   "k": "Red alga",
+   "v": "Alga rossa"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "Riniofita"
+  },
+  {
+   "k": "Sedge",
+   "v": "Carice"
+  },
+  {
+   "k": "Seed fern",
+   "v": "Felce con semi"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "Trimerofita"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "Zosterofillo"
   }
  ]
 }

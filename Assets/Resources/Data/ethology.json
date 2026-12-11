@@ -1457,8 +1457,8 @@
       "description": "Cleaning each other to build bonds.",
       "lore": "Social grooming, or allogrooming, means cleaning another animal's fur, feathers or skin. Besides removing parasites, it calms the groomed animal and builds bonds: in monkeys and apes it releases endorphins, and grooming is traded for support in fights, tolerance at food or access to mates. Some baboons spend a fifth of their day grooming. Impala take turns nibbling ticks from each other's necks, and many birds preen their partners. Robin Dunbar proposed that human language took over grooming's role as groups grew larger.",
       "task": {
-        "kind": "cure",
-        "count": 2,
+        "kind": "heal",
+        "count": 3,
         "at": "crowd"
       },
       "effects": {
@@ -2004,9 +2004,9 @@
       "description": "A male taking over a group kills his rival's young (lions).",
       "lore": "When a new male takes over a group, killing the young sired by his predecessor brings the mothers back into breeding condition sooner, so that he can father his own offspring. Male lions that take over a pride often kill cubs under about nine months old, and Sarah Hrdy's studies of Hanuman langurs in India in the 1970s showed the same pattern in primates. Females fight back by defending their young, mating with several males to confuse paternity, or, in mice, ending a pregnancy when a strange male appears.",
       "task": {
-        "kind": "kill",
-        "count": 3,
-        "at": "away"
+        "kind": "attack",
+        "count": 4,
+        "at": "crowd"
       },
       "effects": {
         "kinFury": true
@@ -2076,8 +2076,8 @@
       "description": "Groups patrol and raid the edges of their range (chimpanzees, wolves).",
       "lore": "Some group-living animals defend their range collectively, walking its edges and attacking outsiders. Chimpanzee males patrol in silent single file and may kill members of neighbouring communities: at Ngogo in Uganda such killings over a decade let the community annex new land, and at Gombe in the 1970s one community wiped out another. Grey wolf packs scent-mark their borders, and fights between packs are a leading natural cause of death for wolves in Yellowstone.",
       "task": {
-        "kind": "kill",
-        "count": 2,
+        "kind": "defend",
+        "count": 4,
         "at": "home"
       },
       "effects": {
@@ -2823,17 +2823,9 @@
       "description": "Learning landmarks to find the way home.",
       "lore": "Many animals find their way by learning the landmarks around a goal. In a classic experiment, Niko Tinbergen ringed a digger wasp's burrow with pine cones and then moved them while she was away, and she returned to the centre of the cones rather than her nest. Clark's nutcrackers bury thousands of seeds and find many of them months later using landmarks, and food-storing birds have an enlarged hippocampus, the brain region where mammals' place cells map space.",
       "task": {
-        "kind": "found",
-        "count": 1,
-        "at": "place",
-        "what": [
-          "Mountain",
-          "Mesa",
-          "Canyon",
-          "Karst",
-          "Danxia",
-          "WhiteCliffs"
-        ]
+        "kind": "eat",
+        "count": 2,
+        "at": "away"
       },
       "effects": {
         "groundFinds": true
@@ -3030,7 +3022,7 @@
       "lore": "Altitudinal migrants travel up and down mountains rather than across continents, moving to high pastures in summer and back to sheltered valleys when snow arrives. Elk and bighorn sheep in the Rocky Mountains follow the green-up of fresh plants uphill each spring, many Himalayan birds descend thousands of metres in winter, and in the tropics resplendent quetzals and some hummingbirds move between elevations following fruit and flowers. Because the distances are short, it is less studied than long-distance migration.",
       "task": {
         "kind": "climb",
-        "count": 8
+        "count": 4
       },
       "effects": {
         "freeMove": [
@@ -3071,8 +3063,8 @@
       "description": "Building a protective tube to live in.",
       "lore": "Many soft-bodied animals protect themselves by living in a tube they make, secreting it from their own body or gluing it together from sand and debris. Serpulid worms secrete chalky tubes, honeycomb worms cement sand grains into reef-like masses, the giant tube worms of hydrothermal vents build tubes of chitin, and caddisfly larvae build portable cases of pebbles or plant pieces held together with silk. The tiny cone-in-cone tubes of Cloudina, from the late Ediacaran, are among the oldest known animal skeletons.",
       "task": {
-        "kind": "build",
-        "count": 1
+        "kind": "defend",
+        "count": 2
       },
       "effects": {
         "homeGuard": 0.15
@@ -3095,7 +3087,7 @@
       "description": "Digging tunnels in the sediment.",
       "lore": "Digging into sediment offers shelter from predators and access to buried food. The start of the Cambrian is defined by the first appearance of the complex branching burrow Treptichnus pedum, and burrowing animals soon churned up the firm microbial mats of the sea floor, a change called the Cambrian substrate revolution. Today lugworms live in U-shaped burrows, ghost shrimps dig sprawling galleries, and naked mole-rats tunnel for kilometres beneath African grasslands.",
       "task": {
-        "kind": "build",
+        "kind": "burrow",
         "count": 1
       },
       "effects": {
@@ -3143,8 +3135,9 @@
       "description": "Drilling homes into rock and wood.",
       "lore": "Some animals make homes by drilling into rock, shell or wood, a process called bioerosion. Piddock clams grind holes by rocking their ridged shells, date mussels dissolve limestone with acid secretions, boring sponges etch networks of chambers in shells and coral, and sea urchins scrape out hollows in rocky shores. Shipworms, which are really clams, tunnel through wood and digest it with the help of bacteria. Borings called Trypanites became common on hard sea floors during the Ordovician.",
       "task": {
-        "kind": "build",
-        "count": 2
+        "kind": "defend",
+        "count": 2,
+        "at": "water"
       },
       "effects": {
         "underMoves": true
@@ -3257,7 +3250,7 @@
       "description": "Sealed cells stocked with food for the larvae (wasps).",
       "lore": "Many solitary wasps and bees build a cell, stock it with food, lay an egg and seal it, so that the larva grows up alone with everything it needs. Mud daubers and potter wasps shape cells of mud and pack them with paralysed spiders or caterpillars, while mason bees fill theirs with a loaf of pollen and nectar. Some sand wasps of the genus Ammophila keep several nests at once and bring fresh prey to each larva as it grows. Fossil brood cells, probably made by bees, are known from ancient soils of the Cretaceous onward.",
       "task": {
-        "kind": "build",
+        "kind": "subdue",
         "count": 3
       },
       "effects": {
@@ -3281,11 +3274,7 @@
       "task": {
         "kind": "reproduce",
         "count": 3,
-        "at": "place",
-        "what": [
-          "Volcano",
-          "Geothermal"
-        ]
+        "at": "home"
       },
       "effects": {
         "breedCooldown": 1
@@ -3426,8 +3415,8 @@
       "description": "Building combs of hexagonal wax cells (bees).",
       "lore": "Young honeybee workers secrete flakes of wax from glands under the abdomen, chew them soft and shape them into back-to-back sheets of six-sided cells. The hexagon packs the most storage into the least wax, as Darwin admired, and the same cells serve as cradles for larvae and jars for honey and pollen. Bumblebees make rough wax pots, and stingless bees mix wax with plant resin. Honeybees of the genus Apis are known as fossils from the Paleogene.",
       "task": {
-        "kind": "build",
-        "count": 4
+        "kind": "groups",
+        "count": 7
       },
       "effects": {
         "starveResist": 0.25
@@ -3471,8 +3460,8 @@
       "description": "Decorated display structures (bowerbirds).",
       "lore": "Male bowerbirds of Australia and New Guinea build elaborate structures of sticks that are not nests at all but stages for courtship; the female later builds a plain nest and raises the young alone. The satin bowerbird makes an avenue of two stick walls and decorates it with blue objects, while the Vogelkop bowerbird builds a roofed hut around a sapling with heaps of flowers and fruit. Great bowerbirds arrange pebbles by size to create a forced perspective. Females choose mates largely on bower quality.",
       "task": {
-        "kind": "build",
-        "count": 2,
+        "kind": "reproduce",
+        "count": 4,
         "at": "forest"
       },
       "effects": {
@@ -3608,7 +3597,7 @@
       "lore": "An insect's antennae are covered in fine sensory hairs for smell and touch, and they quickly get coated with dust, pollen and the insect's own waxy secretions. Ants, bees and wasps pull each antenna through a notched comb on the front leg, closed by a spur like a clip, while cockroaches and crickets draw theirs through their mouthparts. Experiments with cockroaches show that unwashed antennae become clogged and detect odours less well. Insects first appear in the Devonian.",
       "task": {
         "kind": "cure",
-        "count": 2
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.1
@@ -3630,7 +3619,7 @@
       "lore": "Scratching with a hind foot removes irritants, loose skin and parasites from places the mouth cannot reach, such as the head and neck. It is widespread among four-limbed animals: dogs, cats, deer, birds and even turtles do it, and birds differ by family in whether they bring the foot over or under the wing. The rhythmic movement is produced largely by circuits in the spinal cord, so the scratch reflex works even without the brain, which made it a classic subject of nerve research in dogs and turtles.",
       "task": {
         "kind": "cure",
-        "count": 2
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.1
@@ -3652,7 +3641,7 @@
       "lore": "Large animals that cannot reach every part of their body with mouth or feet rub themselves against trees, rocks and the ground to scrape off ticks, flies and shedding skin. Elephants, rhinos and bears use favourite rubbing trees, which bears also mark with their scent, and on the North American prairies boulders were polished smooth by generations of bison. Killer whales off British Columbia rub their bodies on smooth pebble beaches, perhaps to remove dead skin. Repeated rubbing can wear away bark and kill trees.",
       "task": {
         "kind": "cure",
-        "count": 2
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.1
@@ -3801,10 +3790,7 @@
       "task": {
         "kind": "cure",
         "count": 1,
-        "at": "place",
-        "what": [
-          "Reef"
-        ]
+        "at": "water"
       },
       "effects": {
         "poisonResist": 0.15,
@@ -3826,9 +3812,8 @@
       "description": "Rolling in dust to remove excess oil and parasites.",
       "lore": "Chickens, sparrows, quail, larks and many other birds scrape a hollow in dry soil, then wriggle, toss dust through their spread feathers and finally shake it all out. The dust soaks up excess preen oil and stale skin lipids and helps dislodge feather lice and mites, and chickens kept without dust bathe vigorously as soon as they can. Mammals do it too: chinchillas roll in fine volcanic dust that keeps their dense fur from matting, and wallowing bison once dotted the prairies with bare hollows.",
       "task": {
-        "kind": "cure",
-        "count": 2,
-        "at": "dry"
+        "kind": "kin",
+        "count": 1
       },
       "effects": {
         "poisonResist": 0.1,
@@ -3852,14 +3837,9 @@
       "description": "Splashing in water to clean feathers or fur.",
       "lore": "Most birds bathe in shallow water, crouching and fluttering to splash droplets through the plumage, then fly to a perch to shake and preen. Wetting the feathers seems to make them easier to straighten and helps keep them in condition; starlings deprived of baths fly less well and become more cautious. Many mammals also bathe: tigers lie in pools to keep cool, and the Japanese macaques of Jigokudani soak in hot springs in winter, a habit linked to lower stress hormones.",
       "task": {
-        "kind": "cure",
+        "kind": "heal",
         "count": 2,
-        "at": "place",
-        "what": [
-          "River",
-          "FreshWater",
-          "Oasis"
-        ]
+        "at": "fresh"
       },
       "effects": {
         "restoreAt": [
@@ -3907,9 +3887,8 @@
       "description": "Rubbing ants into the feathers for their formic acid.",
       "lore": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
       "task": {
-        "kind": "cure",
-        "count": 2,
-        "at": "forest"
+        "kind": "eat",
+        "count": 5
       },
       "effects": {
         "poisonResist": 0.15
@@ -3930,8 +3909,8 @@
       "description": "Using fixed dung sites away from food and young.",
       "lore": "Depositing dung at fixed spots keeps food, burrows and young away from parasite eggs and germs, and the dung piles also carry scent messages to neighbours. Badgers dig latrine pits along territory borders, white rhinos and vicuñas share large dung middens, and rock hyraxes use the same rock ledges for thousands of years, leaving layered middens that scientists use to study past climates. The habit is ancient: communal latrines left by plant-eating dicynodonts in Argentina date back to the Triassic.",
       "task": {
-        "kind": "cure",
-        "count": 2,
+        "kind": "defend",
+        "count": 3,
         "at": "home"
       },
       "effects": {
@@ -3953,12 +3932,9 @@
       "description": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots).",
       "lore": "Some animals seem to treat their own illnesses. Sick chimpanzees in Tanzania chew the bitter pith of Vernonia, a plant with anti-parasite compounds, and swallow rough, hairy leaves whole, which sweep nodular worms out of the gut. Macaws and other parrots in the Amazon gather at riverbank clay licks; the clay may bind plant toxins in their diet, though it may also supply scarce sodium. In 2022 a wild Sumatran orangutan was seen treating a face wound with a chewed medicinal plant.",
       "task": {
-        "kind": "cure",
+        "kind": "heal",
         "count": 2,
-        "at": "plants",
-        "what": [
-          "Flowering plant"
-        ]
+        "at": "forest"
       },
       "effects": {
         "poisonResist": 0.35
@@ -4014,13 +3990,8 @@
       "description": "Resting in crevices or burrows out of sight.",
       "lore": "Resting animals are easy prey, so many retreat to a crevice, burrow or den where they cannot be seen or reached. Octopuses squeeze into rock dens and may block the entrance with stones and shells, spiny lobsters crowd into crevices with their antennae pointing out, and many reef fish wedge themselves among corals at night. Shallow resting hollows left by trilobites, known as Rusophycus, are found in rocks from the Cambrian onward and show that the habit is very old.",
       "task": {
-        "kind": "heal",
-        "count": 1,
-        "at": "place",
-        "what": [
-          "Reef",
-          "Cave"
-        ]
+        "kind": "burrow",
+        "count": 1
       },
       "effects": {
         "restoreAt": [
@@ -4113,14 +4084,7 @@
       "task": {
         "kind": "escape",
         "count": 2,
-        "at": "place",
-        "what": [
-          "Cave",
-          "Karst",
-          "BroadleafForest",
-          "ConiferForest",
-          "Jungle"
-        ]
+        "at": "forest"
       },
       "effects": {
         "guard": 0.1,
@@ -4235,13 +4199,9 @@
       "description": "Resting upside down, ready to drop into flight (bats).",
       "lore": "Bats rest upside down, hanging by the claws of their hind feet. A tendon-locking mechanism in the toes keeps them clenched without muscular effort, so a bat can sleep, and even stay hanging after death, without tiring. Since their wings cannot easily lift them from the ground, dropping from a perch is the quickest way into flight, and hanging lets them use ceilings of caves and tree hollows out of reach of predators. The earliest known bats, such as Onychonycteris, come from the Paleogene.",
       "task": {
-        "kind": "heal",
-        "count": 2,
-        "at": "place",
-        "what": [
-          "Cave",
-          "Karst"
-        ]
+        "kind": "defend",
+        "count": 4,
+        "at": "forest"
       },
       "effects": {
         "restoreAt": [
@@ -4289,12 +4249,7 @@
       "task": {
         "kind": "famine",
         "count": 1,
-        "at": "place",
-        "what": [
-          "Cave",
-          "Mountain",
-          "Hill"
-        ]
+        "at": "home"
       },
       "effects": {
         "restoreAt": [

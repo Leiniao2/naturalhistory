@@ -178,13 +178,16 @@ namespace NaturalHistory.Progression
             return false;
         }
 
-        // An item of either tree by id, and whether it is a Function
+        // An item of either tree by id, and whether it is a Function (without a game, as in the
+        // editor's tools, from the trees loaded on their own)
+        private static ProgressionTree looseMorphology, looseEthology;
         private static (TreeNodeDefinition node, bool isFunction) ItemNode(string id)
         {
             var progression = ProgressionManager.Instance;
-            if (progression == null) return (null, false);
-            var f = progression.Morphology.Get(id);
-            return f != null ? (f, true) : (progression.Ethology.Get(id), false);
+            var morphology = progression != null ? progression.Morphology : looseMorphology ??= ProgressionTree.Load("Functions", "Data/morphology");
+            var ethology   = progression != null ? progression.Ethology   : looseEthology   ??= ProgressionTree.Load("Behaviors", "Data/ethology");
+            var f = morphology.Get(id);
+            return f != null ? (f, true) : (ethology.Get(id), false);
         }
         // Broad kinds of plants: a task that lists two or more groups of one counts the whole kind
         // and names it as one (What, Names), so the gizzard's is "early land plants or algae", not
@@ -552,12 +555,8 @@ namespace NaturalHistory.Progression
         public static int Have(int player, string species, string kind) =>
             Instance != null && species != null && kind != null && Instance.counts.TryGetValue((player, species), out var c) && c.TryGetValue(kind, out int n) ? n : 0;
 
-        // The task as `def` has it (Resolve) and how far it has come, for tools (Editor/TreeSimOnRequest)
-        public static (string kind, string at, int have, int need) ProgressOf(TreeNodeDefinition node, SpeciesDefinition def, int player)
-        {
-            var (kind, at, need) = Resolve(node, def, player);
-            return kind == null ? (null, null, 0, 0) : (kind, at, Progress(node, def, player, kind, at), need);
-        }
+        // The task `def` has for `node` before any item makes it cheaper, for tools (Editor/TreeTheoryExport)
+        public static (string kind, string at, int need) TaskFor(TreeNodeDefinition node, SpeciesDefinition def) => Resolve(node, def, -1);
 
         public static bool Done(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {

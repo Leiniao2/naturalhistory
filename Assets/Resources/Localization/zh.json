@@ -37037,7 +37037,7 @@
    "v": "对同种动物攻击力 ×3"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
+   "k": "Twice the attack on your own centers and bioworks",
    "v": "位于己方栖息中心或生物建筑上时攻击力翻倍"
   },
   {
@@ -37489,12 +37489,12 @@
    "v": "开局前，每位玩家选择一个生物区：当今的一个大生物地理界、一块过去的大陆，或一片古大洋。它决定玩家的名字和颜色，带来三项能力和它的标志性动物。\n\n这些能力来自生物区的地理和历史。多数在你的动物所在之处生效：寒冷之地、盐水中、河边、海岸、某些地形上，或你自己的领地内。另一些带来 EP，或改变一条游戏规则。只有你自己的群体能获得，野生动物不会；它们在每个时期都有效。\n\n每种标志性动物属于一个时期：那个时期开始时，它为你带来 EP。"
   },
   {
-   "k": "Loses half the HP to {0}",
+   "k": "Half the harm from {0}",
    "v": "受{0}伤害减半"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "可以进入陆地下方的地下层"
+   "k": "Can go underground",
+   "v": "可以进入地下层"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",

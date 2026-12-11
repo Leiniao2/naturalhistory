@@ -6998,11 +6998,11 @@
   },
   {
    "k": "{0}% less HP lost when it finds no food",
-   "v": "{0}% de PV perdus en moins sans nourriture"
+   "v": "Faim : {0}% de PV perdus en moins"
   },
   {
    "k": "{0}% less harm from disasters",
-   "v": "{0}% de dégâts en moins des catastrophes"
+   "v": "Catastrophes : {0}% de dégâts en moins"
   },
   {
    "k": "{0}% less damage taken",
@@ -28490,7 +28490,7 @@
   },
   {
    "k": "This species' item tasks are {0}% shorter and evolving it costs {0}% less EP",
-   "v": "Les tâches des éléments de cette espèce sont {0}% plus courtes et la faire évoluer coûte {0}% de EP en moins"
+   "v": "Tâches de l'espèce {0}% plus courtes, évolution {0}% moins chère en EP"
   },
   {
    "k": "Bougainvillea",
@@ -32258,7 +32258,7 @@
   },
   {
    "k": "To get it: {0}",
-   "v": "Pour l'obtenir : {0}"
+   "v": "Requis : {0}"
   },
   {
    "k": "Ready to acquire",
@@ -32274,11 +32274,11 @@
   },
   {
    "k": "ferns and spore trees",
-   "v": "fougères et arbres à spores"
+   "v": "fougères, arbres à spores"
   },
   {
    "k": "early seed plants",
-   "v": "premières plantes à graines"
+   "v": "premières spermatophytes"
   },
   {
    "k": "conifers and cycads",
@@ -32738,7 +32738,7 @@
   },
   {
    "k": "Hungry spells ended",
-   "v": "Disettes surmontées"
+   "v": "Disettes"
   },
   {
    "k": "Rest off a bad wound (under half HP) {0} times",
@@ -32786,7 +32786,7 @@
   },
   {
    "k": "in desert, barrens or steppe",
-   "v": "dans le désert, les terres arides ou la steppe"
+   "v": "en désert, terres arides ou steppe"
   },
   {
    "k": "on open plains, steppe or savanna",
@@ -32869,8 +32869,8 @@
    "v": "Triple attaque contre les animaux de sa propre espèce"
   },
   {
-   "k": "Twice the attack on your own habitat centers and bioworks",
-   "v": "Double attaque sur tes propres centres d'habitat et bioconstructions"
+   "k": "Twice the attack on your own centers and bioworks",
+   "v": "Attaque ×2 sur tes centres et bioconstructions"
   },
   {
    "k": "One more reward for each new species it discovers",
@@ -32946,7 +32946,7 @@
   },
   {
    "k": "Tundra, ice and mountains aren't unsuited ground for it, and it can climb mountains",
-   "v": "La toundra, la glace et les montagnes ne sont pas un terrain inadapté pour lui, et il peut gravir les montagnes"
+   "v": "Toundra, glace et montagnes lui conviennent ; peut gravir les montagnes"
   },
   {
    "k": "Can attack animals up to {0} times smaller than itself",
@@ -33237,12 +33237,12 @@
    "v": "Avant une partie, chaque joueur choisit un domaine : l'un des grands domaines biogéographiques actuels, un continent du passé ou un océan ancien. Il donne au joueur un nom et des couleurs, trois capacités et ses animaux emblématiques.\n\nLes capacités viennent de la géographie et de l'histoire du domaine. La plupart agissent là où se trouvent vos animaux : dans le froid, en eau salée, au bord des rivières, sur les côtes, sur certains terrains ou dans votre propre territoire. D'autres rapportent des EP ou changent une règle du jeu. Seuls vos propres groupes en profitent, jamais les animaux sauvages, et elles agissent à chaque période.\n\nChaque animal emblématique appartient à une période : quand elle commence, il vous rapporte des EP."
   },
   {
-   "k": "Loses half the HP to {0}",
-   "v": "Perd moitié moins de PV face à : {0}"
+   "k": "Half the harm from {0}",
+   "v": "Dégâts ÷2 : {0}"
   },
   {
-   "k": "Can go down into the ground under land",
-   "v": "Peut descendre sous terre sous les terres"
+   "k": "Can go underground",
+   "v": "Peut aller sous terre"
   },
   {
    "k": "Can go out into the shallow sea, unharmed",
@@ -37643,6 +37643,118 @@
   {
    "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
    "v": "Les centres d'un même niveau doivent être à plus de {0} cases les uns des autres. Un animal rival qui y entre le prend."
+  },
+  {
+   "k": "Alga",
+   "v": "Algue"
+  },
+  {
+   "k": "Bennettitale",
+   "v": "Bennettitale"
+  },
+  {
+   "k": "Brown alga",
+   "v": "Algue brune"
+  },
+  {
+   "k": "Calcimicrobe",
+   "v": "Calcimicrobe"
+  },
+  {
+   "k": "Conifer",
+   "v": "Conifère"
+  },
+  {
+   "k": "Cordaitale",
+   "v": "Cordaïtale"
+  },
+  {
+   "k": "Cyanobacteria",
+   "v": "Cyanobactéries"
+  },
+  {
+   "k": "Early land plant",
+   "v": "Plante terrestre primitive"
+  },
+  {
+   "k": "Fern",
+   "v": "Fougère"
+  },
+  {
+   "k": "Flowering plant",
+   "v": "Plante à fleurs"
+  },
+  {
+   "k": "Fungus",
+   "v": "Champignon"
+  },
+  {
+   "k": "Gigantopterid",
+   "v": "Gigantoptéridale"
+  },
+  {
+   "k": "Ginkgophyte",
+   "v": "Ginkgophyte"
+  },
+  {
+   "k": "Grass",
+   "v": "Graminée"
+  },
+  {
+   "k": "Green alga",
+   "v": "Algue verte"
+  },
+  {
+   "k": "Haptophyte alga",
+   "v": "Haptophyte"
+  },
+  {
+   "k": "Lichen",
+   "v": "Lichen"
+  },
+  {
+   "k": "Liverwort",
+   "v": "Hépatique"
+  },
+  {
+   "k": "Lycopsid",
+   "v": "Lycophyte"
+  },
+  {
+   "k": "Moss",
+   "v": "Mousse"
+  },
+  {
+   "k": "Palm",
+   "v": "Palmier"
+  },
+  {
+   "k": "Prasinophyte",
+   "v": "Prasinophyte"
+  },
+  {
+   "k": "Red alga",
+   "v": "Algue rouge"
+  },
+  {
+   "k": "Rhyniophyte",
+   "v": "Rhyniophyte"
+  },
+  {
+   "k": "Sedge",
+   "v": "Laîche"
+  },
+  {
+   "k": "Seed fern",
+   "v": "Fougère à graines"
+  },
+  {
+   "k": "Trimerophyte",
+   "v": "Trimérophyte"
+  },
+  {
+   "k": "Zosterophyll",
+   "v": "Zostérophylle"
   }
  ]
 }
