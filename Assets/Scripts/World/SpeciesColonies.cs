@@ -30,7 +30,8 @@ namespace NaturalHistory.World
     // tools/blender/nh_model.py; they are rescaled from their mesh bounds, so file units don't matter.
     public class SpeciesColonies : MonoBehaviour
     {
-        // count, size (longest dimension, in cells), spread radius from the cell centre
+        // count, size (no longer used: MemberSpan sizes every member from its real length), spread
+        // radius from the cell centre
         private static readonly Dictionary<ColonyStyle, (int count, float span, float radius)> Layouts = new()
         {
             [ColonyStyle.Drift]  = (7, 0.32f, 0.36f),
@@ -42,31 +43,24 @@ namespace NaturalHistory.World
             [ColonyStyle.Swim]   = (5, 0.26f, 0.32f),
         };
 
-        // Map size grows with real body size (sqrt of length in metres), so a T. rex towers over a
-        // lion; small animals keep their style's minimum size so they stay visible.
-        private const float SizeSpanPerSqrtMetre = 0.8f;
-        // Nothing is drawn wider than a tile: from SoftSpan on, bigger animals still come out bigger,
-        // but less and less so, closing in on MaxSpan (SoftCap), so a lion, a T. rex and a whale
-        // keep their order without spilling over onto the next tiles
-        private const float MaxSpan              = 1f;   // in cells
+        // Map size grows with real body size (the cube root of length in metres, so 1 m is drawn
+        // SizeSpanPerMetre cells), so a T. rex towers over a lion; the cube root rather than the
+        // square root keeps the small from shrinking away and the big from all hitting SoftCap.
+        // The same for every animal, with one minimum size (MinSpan) and one rule for body shape
+        // (the slender are enlarged for their silhouette).
+        private const float SizeSpanPerMetre     = 0.8f;
+        // Nothing is drawn wider than MaxSpan, swimmers and the mapBoost giants included: from
+        // SoftSpan on, bigger animals still come out bigger, but less and less so, closing in on
+        // MaxSpan (SoftCap), so a lion, a T. rex and a whale keep their order without spilling far
+        // over onto the next tiles
+        private const float MaxSpan              = 1.5f; // in cells
         private const float SoftSpan             = 0.6f;
         private const float SoftRange            = 2f;
-        // Animals swimming in open water (Swim) aren't hemmed in by neighbours on land, so their cap
-        // is wider: a sunfish, a manta or a manatee about 1.6-1.8 cells, a blue whale about 2.2
-        private const float MaxSwimSpan          = 2.5f;
+        private const float TileSpan             = 1f;   // a tile's width, in cells
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
-        // Drawn this much bigger than the soft cap leaves them, so they stand out as the giants they
-        // were: the dinosaurs (not the birds) by default, and any species by species.json mapBoost
-        // (Quetzalcoatlus, Protoceratops); they may spill a little over their tile
-        private const float DinosaurBoost        = 1.25f;
-        // Whatever the real size or framing, nothing is drawn smaller than this, so even a
-        // half-millimetre water bear or a perched kingfisher reads clearly on its tile. Swarms have
-        // many members flying close together, so each can be a little smaller.
-        private const float MinSpan              = 0.42f;
-        private const float MinSwarmSpan         = 0.32f;
-        // Vertebrates, however small (a shrew, a small lizard, a minnow), are drawn at least this
-        // big, with fewer members on the tile for it, so their shape still reads at a glance
-        private const float MinVertebrateSpan    = 0.55f;
+        // Whatever the real size or framing, nothing is drawn smaller than this, the same for every
+        // animal, flying or not, insect, vertebrate or microbe, in every age
+        private const float MinSpan              = 0.25f;
         // ...and however thin its body (a brittle star's five thin arms, a sea lily's fronds, a
         // stick insect), its silhouette is drawn at least about this big: a model is enlarged, up to
         // MaxVisibleBoost times and MaxVisibleSpan, until a square as big as its largest silhouette (from above or the
@@ -76,14 +70,12 @@ namespace NaturalHistory.World
         // ...but never past this (in cells): a long slim body (a lizard, a millipede) has a small
         // silhouette for its length too, yet its length already shows
         private const float MaxVisibleSpan       = 1f;
-        // Small insects (ants, termites, mosquitoes, ladybirds, fleas) are held up by the minimums
-        // above and, being thin, enlarged for their silhouette too, which drew a 2 mm ant a whole
-        // tile wide, bigger than a 7 cm cockroach. For insects the minimums are cut to a third up
-        // to SmallInsectCm, easing back to the full minimums at LargeInsectCm (on a log scale), so
-        // the bigger insects, which their real size already holds up, are drawn as before.
-        private const float SmallInsectScale     = 1f / 3f;
-        private const float SmallInsectCm        = 1.5f;
-        private const float LargeInsectCm        = 8f;
+        // ...and only for the very slender (worms, snakes, leeches, long thin millipedes):
+        // enlarging every thin-legged or long-tailed body by its silhouette drew a lion or a
+        // Velociraptor bigger than an elephant. Slender: a mesh at least this many times
+        // longer than its next dimension, a snake's slither, or an invertebrate's body wave (the
+        // coiled worms measure short).
+        private const float SlenderElongation    = 5f;
         private const float ReserveSpan          = 0.9f; // bigger than this: keep neighbouring tiles free
         // Each species shows several wild colonies spread over its habitat, so browsing the map shows
         // the age's diversity everywhere, not only once near the start. Ages with few species get more
@@ -111,19 +103,13 @@ namespace NaturalHistory.World
         private const double RareShare          = 0.5;  // of each period's species, chosen at random, shown as one group only
         private const int TilesPerCopy           = 6;   // a species with little habitat gets fewer copies
         private const int MaxBigCopies           = 10;  // animals spilling over their tile (ReserveSpan)
-        // Sizes are relative to the age: an age whose biggest animal is small is drawn zoomed in, as
-        // if that animal were this long, so a Cambrian trilobite reads clearly next to Anomalocaris
-        // and gets smaller again once dinosaurs and whales set the scale. Zoomed-in groups show
-        // fewer members (see AgeZoom). The zoom eases off gently: from EarlyAgeZoom in the ages of
-        // the smallest animals to LateAgeZoom once big ones set the scale, under 40% less.
-        private const float AgeReferenceCm       = 600f;
-        private const float MaxAgeZoom           = 3f;
-        private const float EarlyAgeZoom         = 4f;
-        private const float LateAgeZoom          = 2.5f;
-        // Microbes (protists, and animals under a millimetre such as water bears and mites) keep the
-        // minimum size up to the Cambrian, then shrink as bigger life sets the scale, down to
-        // LateMicrobeScale of it from the Devonian on.
-        private const float LateMicrobeScale     = 0.7f;
+        // Sizes are relative to the age: the early ages of small animals are drawn zoomed in, so a
+        // Cambrian trilobite reads clearly next to Anomalocaris, and the zoom shrinks smoothly over
+        // all thirteen periods, from EarlyAgeZoom in the Ediacaran to 1 in the Quaternary (AgeZoom).
+        // Zoomed-in groups show fewer members.
+        private const float EarlyAgeZoom         = 3.5f;
+        private const GeologicalAge ZoomFadeFrom = GeologicalAge.Ediacaran;
+        private const GeologicalAge ZoomFadeTo   = GeologicalAge.Quaternary;
         // Shelled snails and cephalopods with an outer shell rest where they are when settled,
         // swaying a little, rather than circling or wandering about the tile
         private static readonly HashSet<string> StillGroups = new()
@@ -151,9 +137,6 @@ namespace NaturalHistory.World
             "Varanopid synapsid",
         };
 
-        private static bool IsMicrobe(SpeciesDefinition def) => def.kingdom == "Protista" || def.sizeCm < 0.1f;
-        private static float MicrobeScale(GeologicalAge age) =>
-            Mathf.Lerp(1f, LateMicrobeScale, Mathf.InverseLerp((float)GeologicalAge.Cambrian, (float)GeologicalAge.Devonian, (float)age));
 
         private const float SoarHeight  = 0.75f;
         private const float SwarmHeight = 0.35f;
@@ -852,22 +835,15 @@ namespace NaturalHistory.World
             return true;
         }
 
-        // How much the age's animals are enlarged: enough that its biggest mapped species is drawn as
-        // if it were AgeReferenceCm long (map size grows with the square root of length), between 1
-        // (ages with big animals keep real relative sizes) and MaxAgeZoom, then eased onto
-        // LateAgeZoom..EarlyAgeZoom so the scale shrinks under 40% over the whole history.
-        private static readonly Dictionary<GeologicalAge, float> ageZooms = new();
+        // How much the age's animals are enlarged: EarlyAgeZoom at ZoomFadeFrom, easing smoothly
+        // (smoothstep over the periods) down to 1 at ZoomFadeTo, every period a little less than the
+        // one before. (Following each age's biggest animal jumped from about 2.3 in the Cambrian to 1
+        // in the Ordovician; holding the later ages at 2.5 pressed them all against SoftCap, so a
+        // rabbit and an elephant came out nearly the same size.)
         private static float AgeZoom(GeologicalAge age)
         {
-            if (ageZooms.TryGetValue(age, out float zoom)) return zoom;
-            float largest = 0f;
-            foreach (var def in GameDataLoader.Species)
-                if (!string.IsNullOrEmpty(def.model) && AliveIn(def, age)) largest = Mathf.Max(largest, def.sizeCm);
-            float raw = largest > 0f ? Mathf.Clamp(Mathf.Sqrt(AgeReferenceCm / largest), 1f, MaxAgeZoom) : 1f;
-            // 1..MaxAgeZoom eased onto LateAgeZoom..EarlyAgeZoom, keeping the ages' order
-            zoom = LateAgeZoom * Mathf.Pow(raw, Mathf.Log(EarlyAgeZoom / LateAgeZoom) / Mathf.Log(MaxAgeZoom));
-            ageZooms[age] = zoom;
-            return zoom;
+            float t = Mathf.InverseLerp((float)ZoomFadeFrom, (float)ZoomFadeTo, (float)age);
+            return Mathf.Lerp(EarlyAgeZoom, 1f, Mathf.SmoothStep(0f, 1f, t));
         }
 
         private static Mesh LoadMesh(string path)
@@ -996,35 +972,23 @@ namespace NaturalHistory.World
         // ...and how much it was enlarged for its silhouette (`boost`, 1 if not)
         public static float MemberSpan(SpeciesDefinition def, Mesh mesh, ColonyStyle style, GeologicalAge age, ref int count, out float boost)
         {
-            var (_, memberSpan, _) = Layouts[style];
             if (def.colonySize > 0) count = def.colonySize;
             // big birds and pterosaurs (pelicans, condors, flamingos, Pteranodon...): one to a tile
             bool flier = style == ColonyStyle.Soar || !string.IsNullOrEmpty(def.flightModel);
             if (flier && def.sizeCm >= LargeFlierCm) count = 1;
             float zoom = AgeZoom(age);
             count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(zoom))); // bigger members, fewer of them
-            float sizeSpan = SizeSpanPerSqrtMetre * Mathf.Sqrt(Mathf.Max(def.sizeCm, 0f) / 100f) * zoom;
-            // microbes are held up only by the minimum size, so they would look the same in every age;
-            // instead they shrink after the Cambrian (MicrobeScale)
-            float microbe = IsMicrobe(def) ? MicrobeScale(age) : 1f;
-            memberSpan = Mathf.Max(memberSpan * microbe, sizeSpan);
+            float memberSpan = LengthSpan(def) * zoom;
             if (def.mapScale > 0f) memberSpan *= def.mapScale; // per-model framing (tall perch, wide web...)
-            memberSpan = SoftCap(memberSpan, style == ColonyStyle.Swim ? MaxSwimSpan : MaxSpan) * Boost(def);
-            // swimmers wider than a tile: fewer of them, so the school doesn't pile up
-            if (memberSpan > MaxSpan) count = Mathf.Max(1, Mathf.RoundToInt(count * MaxSpan / memberSpan));
-            float insect = InsectMinimums(def);
-            float least = (style == ColonyStyle.Swarm ? MinSwarmSpan : MinSpan) * insect;
-            memberSpan = Mathf.Max(memberSpan, least * microbe);
-            if (memberSpan < MinVertebrateSpan && Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate"))
-            {
-                count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(MinVertebrateSpan / memberSpan)));
-                memberSpan = MinVertebrateSpan;
-            }
-            // thin bodies: enlarged until their silhouette reads (fewer members for it, as above)
-            boost = VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan * (least / MinSpan) * microbe);
+            memberSpan = Mathf.Min(SoftCap(memberSpan) * Boost(def), MaxSpan);
+            // wider than a tile: fewer of them, so the group doesn't pile up
+            if (memberSpan > TileSpan) count = Mathf.Max(1, Mathf.RoundToInt(count * TileSpan / memberSpan));
+            memberSpan = Mathf.Max(memberSpan, MinSpan);
+            // slender bodies: enlarged until their silhouette reads (fewer members for it, as above)
+            boost = Slender(def, mesh) ? VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan) : 1f;
             if (boost > 1f)
             {
-                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan * insect), MaxSpan);
+                float enlarged = Mathf.Min(memberSpan * boost, Mathf.Max(memberSpan, MaxVisibleSpan), MaxSpan);
                 boost = enlarged / memberSpan;
                 count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(boost)));
                 memberSpan = enlarged;
@@ -1032,31 +996,34 @@ namespace NaturalHistory.World
             return memberSpan;
         }
 
-        // What the minimum sizes are multiplied by for this species: SmallInsectScale for small
-        // insects, back to 1 for big ones and everything else
-        private static float InsectMinimums(SpeciesDefinition def)
-        {
-            if (def == null || def.sizeCm <= 0f || !Evolution.EvolutionData.TagsOf(def).Contains("Insect")) return 1f;
-            float t = Mathf.InverseLerp(Mathf.Log(SmallInsectCm), Mathf.Log(LargeInsectCm), Mathf.Log(def.sizeCm));
-            return Mathf.Lerp(SmallInsectScale, 1f, t);
-        }
+        // Map size from real length before the age's zoom: the cube root of length
+        private static float LengthSpan(SpeciesDefinition def) =>
+            SizeSpanPerMetre * Mathf.Pow(Mathf.Max(def.sizeCm, 0f) / 100f, 1f / 3f);
 
-        // How much bigger than the soft cap leaves it `def` is drawn (DinosaurBoost, mapBoost)
-        private static float Boost(SpeciesDefinition def)
-        {
-            if (def.mapBoost > 0f) return def.mapBoost;
-            var tags = Evolution.EvolutionData.TagsOf(def);
-            return tags.Contains("Dinosaur") && !tags.Contains("Bird") ? DinosaurBoost : 1f;
-        }
+        // How much bigger than the soft cap leaves it `def` is drawn: species.json mapBoost, else 1
+        private static float Boost(SpeciesDefinition def) => def.mapBoost > 0f ? def.mapBoost : 1f;
 
         // Up to SoftSpan as it is; beyond, eased onto MaxSpan (never reaching it): SoftRange more
-        // cells of size take it halfway there, so a fox (0.73), a lion (0.81), a T. rex (0.9) and
-        // a blue whale (0.93) still differ; swimmers ease onto MaxSwimSpan instead
-        private static float SoftCap(float span, float max)
+        // cells of size take it halfway there, so a wolf, a lion, an elephant and a blue whale
+        // still differ
+        private static float SoftCap(float span)
         {
             if (span <= SoftSpan) return span;
             float over = span - SoftSpan;
-            return SoftSpan + (max - SoftSpan) * over / (over + SoftRange);
+            return SoftSpan + (MaxSpan - SoftSpan) * over / (over + SoftRange);
+        }
+
+        // Whether `def` is slender enough to be enlarged for its silhouette (SlenderElongation)
+        private static bool Slender(SpeciesDefinition def, Mesh mesh)
+        {
+            if (string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase)) return true;
+            if (def.mapUndulate && !Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate")) return true;
+            if (mesh == null) return false;
+            var size = mesh.bounds.size;
+            float a = size.x, b = size.y, c = size.z;
+            float longest = Mathf.Max(a, Mathf.Max(b, c));
+            float middle = a + b + c - longest - Mathf.Min(a, Mathf.Min(b, c));
+            return middle > 0f && longest / middle >= SlenderElongation;
         }
 
         // How much a member `span` cells across must be enlarged for its silhouette to be `least`
