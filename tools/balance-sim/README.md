@@ -5,6 +5,8 @@
 - `export_data.py`：把 species / abilities / evolution / trait_rules 和中文翻译导出成 `data.js`。**改了游戏数据之后要重新运行**：`python3 tools/balance-sim/export_data.py`
 - `engine.js`：移植的战斗规则，和 `CombatStats.cs`、`Combat.cs`、`ColonyGroup.Stats.cs`、`FoodWeb.cs`、`TerrainStress.cs`、`Niches.cs` 对应。C# 那边改了公式，这里也要同步改。
 - `ui.js` / `index.html`：界面。
+- `scripts/snapshots.js`：每个时代取早/中/晚三个时间点，当时活着的动物两两单挑，对照真实生物学（体型、猎物清单、祖先后代）标出不平衡，输出 `snapshots.md` / `snapshots.json`；`--try` 试改数值，`--base` 和上一次对比。流程见 `.claude/skills/stat-balance/SKILL.md`。
+- `apply_stats.py`：把试好的 attack/defense/hp/moves 写回 species.json，只改这几行，不动文件格式。
 
 ## 四个页面
 
