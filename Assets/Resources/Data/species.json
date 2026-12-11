@@ -13618,7 +13618,7 @@
       "model": "Models/Species/TeleocerasMajor",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.26,
+      "mapHip": 0.17,
       "colonySize": 2,
       "genes": [
         { "gene": "herbivory", "expression": 0.9 },
@@ -14224,7 +14224,7 @@
       "mapStyle": "Ground",
       "mapFur": 0.9,
       "mapLegs": 2,
-      "mapHip": 0.32,
+      "mapHip": 0.27,
       "colonySize": 1,
       "mapAttack": "Charge",
       "genes": [
@@ -14252,7 +14252,7 @@
       "mapStyle": "Ground",
       "mapFur": 1.25,
       "mapLegs": 2,
-      "mapHip": 0.33,
+      "mapHip": 0.34,
       "colonySize": 1,
       "mapAttack": "Charge",
       "genes": [
