@@ -5,7 +5,8 @@ The game looks every on-screen text up by its English (Core/Loc.cs); a text miss
 Resources/Localization/<lang>.json is shown in English. This lists, per language:
   data     display fields of Resources/Data/*.json (names, descriptions, groups...) not translated
   code     string literals passed to Loc.T / Loc.F in Assets/Scripts not translated
-  same     translations identical to the English (left untranslated)
+  same     translations identical to the English (left untranslated); in fr/de/es/it/pt a
+           taxon's Latin name and a one-word genus or place name may stay as they are
   latin    Chinese/Japanese/Korean translations that still hold an English phrase (scientific
            names in brackets are fine: only runs with English words like "the", "of" count)
 
@@ -35,6 +36,13 @@ HIDDEN = {'realms.json'}
 def load_table(lang):
     d = json.load(open(os.path.join(RES, 'Localization', lang + '.json'), encoding='utf-8'))
     return {e['k']: e['v'] for e in d['entries']}
+
+
+LATIN_SCRIPT = {'fr', 'de', 'es', 'it', 'pt'}
+
+
+def taxon_names():
+    return {t['name'] for t in json.load(open(os.path.join(RES, 'Data', 'taxonomy.json'), encoding='utf-8'))['taxa']}
 
 
 def data_texts():
@@ -92,9 +100,11 @@ def main():
     table = load_table(a.lang)
     cjk = a.lang in ('zh', 'ja', 'ko', 'zh-TW')
     report = {}
-    report['data'] = {k: w for k, w in data_texts().items() if k not in table}
+    keep = taxon_names() if a.lang in LATIN_SCRIPT else set()
+    report['data'] = {k: w for k, w in data_texts().items() if k not in table and k not in keep}
     report['code'] = {k: w for k, w in code_texts().items() if k not in table and re.search('[A-Za-z]{2}', k)}
-    report['same'] = {k: '' for k, v in table.items() if v == k and re.search('[A-Za-z]{3}', k)}
+    report['same'] = {k: '' for k, v in table.items() if v == k and re.search('[A-Za-z]{3}', k) and k not in keep
+                      and not (a.lang in LATIN_SCRIPT and re.fullmatch(r"[A-Z][\w'\-]*", k))}  # a genus or place name reads the same
     if cjk:
         report['latin'] = {k: v for k, v in table.items() if v != k and any(ENGLISH.search(r) for r in LATIN_RUN.findall(v))}
     for kind, items in report.items():
