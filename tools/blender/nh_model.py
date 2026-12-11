@@ -594,9 +594,18 @@ def open_jaw_preview(obj, angle):
         v.co.z = hz - f * s_ + u * c
 
 
+# --views for --render, as (azimuth°, elevation°): the usual angles of reference photos
+NAMED_VIEWS = {
+    "side": (-90, 4), "right": (90, 4), "front": (0, 6), "back": (180, 8),
+    "quarter": (-40, 14), "rearquarter": (-140, 14), "top": (0, 88), "low": (-35, -4),
+}
+
+
 def run(build, name, **preview):
     """Factory-reset, build() -> obj, export, and optionally render (--render out.png; with
-    --open <radians> the jaw is shown open, after the export). Quality flags: see export_fbx."""
+    --open <radians> the jaw is shown open, after the export; --views side,front,... picks the
+    views by name, NAMED_VIEWS, written out_0.png, out_1.png... in that order). Quality flags:
+    see export_fbx."""
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()
@@ -608,4 +617,11 @@ def run(build, name, **preview):
         preview = dict(preview, focus=(jaw_hinge(obj) + Vector((0, -size * 0.06, 0)), size * 0.12),
                        views=((-90, 5), (-40, 15)))
     if "--render" in argv:
-        render_preview(obj, argv[argv.index("--render") + 1], **preview)
+        out = argv[argv.index("--render") + 1]
+        if "--views" in argv:  # named views for comparing with photos (the model-iterate skill)
+            preview = dict(preview, views=[NAMED_VIEWS[v] for v in argv[argv.index("--views") + 1].split(",")])
+            img = bpy.data.images.get(f"{name}_N")
+            if img is not None:  # baked this run (--bake/--quality): show the skin detail too
+                import nh_quality
+                nh_quality.use_normal_map(obj, img)
+        render_preview(obj, out, **preview)

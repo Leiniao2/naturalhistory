@@ -18,7 +18,8 @@ only the legs swing on the map. build() prints the belly / height fraction to us
 as mapHip.
 
 Species scripts may pass `extra(b, L)` (more shells before fusing) and
-`details(mb, L, surf)` (crisp parts after fusing) for anatomy the Spec can't express.
+`details(mb, L, surf)` (crisp parts after fusing) for anatomy the Spec can't express, and
+`surface(bm, L)` to sculpt the fused skin before painting (heavy hide folds: skin_fold()).
 """
 
 import math
@@ -443,6 +444,36 @@ def displace(bm, s):
     bm.normal_update()
 
 
+def skin_fold(bm, path, depth, width, lip=0.6, x_min=0.0, x_max=9.0, z_min=-1.0):
+    """Carves one heavy skin fold into the fused surface (for a species' surface hook): a groove
+    along `path`, a polyline of (y, z) points in the side view, applied on both flanks where
+    x_min <= |x| <= x_max and z >= z_min, with a rolled lip of skin hanging over it on the left
+    of the path direction (lip = its height as a fraction of depth). width = groove half-width."""
+    segs = [(Vector(a), Vector(b)) for a, b in zip(path, path[1:])]
+    reach = width * 3.5
+    for v in bm.verts:
+        ax = abs(v.co.x)
+        if ax < x_min or ax > x_max or v.co.z < z_min:
+            continue
+        q = Vector((v.co.y, v.co.z))
+        best, side = 1e9, 0.0
+        for a, b in segs:
+            ab = b - a
+            t = max(0.0, min(1.0, (q - a).dot(ab) / max(ab.length_squared, 1e-9)))
+            dist = (q - (a + ab * t)).length
+            if dist < best:
+                best = dist
+                side = 1.0 if ab.x * (q - a).y - ab.y * (q - a).x > 0 else -1.0
+        if best > reach:
+            continue
+        fade = 1.0
+        if x_min > 0:
+            fade = nh.smoothstep(x_min, x_min + width * 3, ax)
+        groove = -math.exp(-(best / width) ** 2)
+        roll = lip * math.exp(-((best - width * 1.6) / (width * 1.1)) ** 2) if side > 0 else 0.0
+        v.co += v.normal * (depth * fade * (groove + roll))
+
+
 # ---------------------------------------------------------------- crisp details
 
 class Surface:
@@ -482,7 +513,7 @@ def details(mb, L, surf):
                     mb.add(shell, horn_paint(s, hn, root, tip), alpha=horn_alpha(hn))
 
 
-def build(s, extra=None, more=None):
+def build(s, extra=None, more=None, surface=None):
     L = Layout(s)
     b = nh.MeshBuilder()
     torso(b, L)
@@ -497,6 +528,9 @@ def build(s, extra=None, more=None):
         extra(b, L)
     fused = b.fuse(voxel=s.voxel, smooth=5, smooth_factor=0.5, max_tris=s.max_tris)
     displace(fused, s)
+    if surface:  # species-specific sculpting of the fused skin (folds, creases): surface(bm, L)
+        surface(fused, L)
+        fused.normal_update()
     surf = Surface(fused)
     belly, _n = surf.hit((0, 0.0, -0.5), (0, 0, 1))
     mb = nh.MeshBuilder()
@@ -531,6 +565,6 @@ def build(s, extra=None, more=None):
     return obj
 
 
-def main(spec, extra=None, more=None):
-    nh.run(lambda: build(spec, extra, more), spec.name, ground=spec.ground,
+def main(spec, extra=None, more=None, surface=None):
+    nh.run(lambda: build(spec, extra, more, surface), spec.name, ground=spec.ground,
            views=((35, 20), (-90, 5), (150, 35)))

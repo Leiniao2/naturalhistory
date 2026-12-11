@@ -45,7 +45,7 @@
       "hero": true
     },
     "AfricanElephant": {
-      "detail": "skin",
+      "detail": "wrinkle",
       "mapSize": 1024,
       "hero": true
     },
@@ -273,7 +273,7 @@
       "detail": "skin"
     },
     "BisonPriscus": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },
@@ -475,7 +475,7 @@
       "detail": "skin"
     },
     "CoelodontaAntiquitatis": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },
@@ -587,7 +587,7 @@
       "hero": true
     },
     "DeinotheriumGiganteum": {
-      "detail": "skin",
+      "detail": "wrinkle",
       "mapSize": 1024,
       "hero": true
     },
@@ -741,7 +741,7 @@
       "hero": true
     },
     "ElasmotheriumSibiricum": {
-      "detail": "skin",
+      "detail": "hide",
       "mapSize": 1024,
       "hero": true
     },
@@ -963,7 +963,7 @@
       "detail": "scales"
     },
     "GomphotheriumAngustidens": {
-      "detail": "skin",
+      "detail": "wrinkle",
       "mapSize": 1024,
       "hero": true
     },
@@ -1099,7 +1099,7 @@
       "detail": "scales"
     },
     "HyracodonNebraskensis": {
-      "detail": "skin"
+      "detail": "hide"
     },
     "HystrixCristata": {
       "detail": "skin"
@@ -1678,7 +1678,7 @@
       "detail": "scales"
     },
     "ParaceratheriumTransouralicum": {
-      "detail": "skin",
+      "detail": "hide",
       "mapSize": 1024,
       "hero": true
     },
@@ -1773,7 +1773,7 @@
       "hero": true
     },
     "PlatybelodonGrangeri": {
-      "detail": "skin",
+      "detail": "wrinkle",
       "mapSize": 1024,
       "hero": true
     },
@@ -2246,7 +2246,7 @@
       "hero": true
     },
     "TeleocerasMajor": {
-      "detail": "skin",
+      "detail": "hide",
       "mapSize": 1024,
       "hero": true
     },
@@ -2401,7 +2401,7 @@
       "detail": "skin"
     },
     "UrtinotheriumIncisivum": {
-      "detail": "skin",
+      "detail": "hide",
       "mapSize": 1024,
       "hero": true
     },
@@ -2450,7 +2450,7 @@
       "detail": "scales"
     },
     "WoollyMammoth": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },

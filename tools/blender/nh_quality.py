@@ -10,7 +10,10 @@ nh_model.run() calls this when any of these flags follow "--" on the command lin
   --hero            also export <Model>_Hero.fbx: the map model subdivided once (smoother
                     silhouette, capped at 20k-60k triangles) for close-ups (encyclopedia, store shots)
   --quality         LODs + normal map, plus the hero model where quality.json says "hero": true
-  --detail <style>  surface detail baked into the normal map: skin, scales, shell, none
+  --detail <style>  surface detail baked into the normal map: skin, scales, shell, none, or for the
+                    big mammals wrinkle (elephants, hippos: a network of deep cracks, rings round
+                    legs and trunk), hide (rhinos: heavy folds over pebbly tubercles) or fur (bison,
+                    mammoths, shaggy coats: strands hanging in clumps)
   --map-size <px>   normal map size
                     (--detail, --map-size and the hero flag default to quality.json per model)
   --out <dir>       write everything here instead of Assets/Resources/Models/Species
@@ -33,7 +36,7 @@ import bmesh
 from mathutils import Vector, noise
 
 FLAGS = ("--lods", "--bake", "--hero", "--quality", "--compare")
-STYLES = ("skin", "scales", "shell", "none")
+STYLES = ("skin", "scales", "shell", "none", "wrinkle", "hide", "fur")
 
 LOD_RATIOS = (0.35, 0.12)       # of LOD0's triangles
 LOD_MIN_TRIS = (400, 150)       # never decimate below these
@@ -186,8 +189,15 @@ def displace(obj, style):
             soft.update(p.vertices)
     mesh.calc_loop_triangles()
     normals = [v.normal.copy() for v in mesh.vertices]
+    bare = set()  # wrinkle/fur: leave tusks and horns (vertex alpha < 0.2) smooth
+    col = mesh.color_attributes.get("Col") if style in ("wrinkle", "fur") else None
+    if col is not None and col.domain == "CORNER":
+        for loop in mesh.loops:
+            if col.data[loop.index].color[3] < 0.2:
+                bare.add(loop.vertex_index)
+    height = max(obj.dimensions.z, 1e-6)
     for v in mesh.vertices:
-        if v.index not in soft:
+        if v.index not in soft or v.index in bare:
             continue
         p = v.co / size
         if style == "scales":
@@ -201,6 +211,52 @@ def displace(obj, style):
             d, _pts = noise.voronoi(p * 160.0, distance_metric="DISTANCE", exponent=2.5)
             pits = -_smoothstep(0.25, 0.0, d[0])
             h = 0.45 * rings + 0.6 * pits
+        elif style == "wrinkle":
+            # elephant skin: a fine network of shallow cracks (small cells, thin grooves, fading in
+            # smoother patches) over soft broad folds, crossed by wavy horizontal creases - the
+            # zero lines of a vertically squashed noise - that deepen on the upright parts (legs,
+            # trunk) and toward the ground, where they become the rings round the legs
+            warp = p + Vector((noise.noise(p * 9.0), noise.noise(p * 9.0 + Vector((5.2, 1.3, 0))), 0.0)) * 0.01
+            d, _pts = noise.voronoi(Vector((warp.x, warp.y, warp.z * 0.8)) * 75.0, distance_metric="DISTANCE", exponent=2.5)
+            cracks = -_smoothstep(0.09, 0.0, d[1] - d[0])
+            patch = 0.4 + 0.6 * _smoothstep(-0.35, 0.35, noise.noise(p * 5.0 + Vector((0, 0, 7.3))))
+            upright = 1.0 - abs(normals[v.index].z)
+            low = _smoothstep(0.55, 0.30, v.co.z / height)
+            c = abs(noise.noise(Vector((warp.x * 7.0, warp.y * 7.0, warp.z * 70.0)) + Vector((2.7, 0, 0))))
+            creases = -_smoothstep(0.14, 0.0, c) * upright * upright * (0.55 + 0.75 * low)
+            folds = noise.fractal(p * 6.0, 1.0, 2.0, 2, noise_basis="PERLIN_ORIGINAL")
+            h = 0.3 * folds + 0.65 * patch * cracks + 1.1 * creases + 0.35
+            h += 0.06 * noise.noise(p * 400.0)
+            h *= 1.3
+        elif style == "hide":
+            # thick rhino hide: a network of fine creases dividing the skin into small polygonal
+            # plates, each covered in domed tubercles (the big folds are in the geometry: random
+            # big folds here read as plates of lumpy noise)
+            warp = p + Vector((noise.noise(p * 11.0), noise.noise(p * 11.0 + Vector((4.7, 2.1, 0))), 0.0)) * 0.01
+            d, _pts = noise.voronoi(warp * 60.0, distance_metric="DISTANCE", exponent=2.5)
+            net = -_smoothstep(0.09, 0.0, d[1] - d[0])
+            d, _pts = noise.voronoi(warp * 140.0, distance_metric="DISTANCE", exponent=2.5)
+            fine = -_smoothstep(0.07, 0.0, d[1] - d[0])
+            d, _pts = noise.voronoi(p * 260.0, distance_metric="DISTANCE", exponent=2.5)
+            pebbles = _smoothstep(0.0, 0.3, d[1] - d[0]) * (1.0 - 0.6 * min(d[0], 1.0))
+            upright = 1.0 - abs(normals[v.index].z)
+            ring = math.sin(p.z * 2 * math.pi * 60.0 + 2.5 * noise.noise(p * 10.0))
+            rings = -_smoothstep(0.6, 1.0, ring) * upright ** 3   # horizontal creases on legs, neck sides
+            h = 0.9 * net + 0.45 * fine + 0.45 * pebbles + 0.5 * rings + 0.15 * noise.fractal(p * 20.0, 1.0, 2.0, 2)
+            h *= 1.3
+        elif style == "fur":
+            # a coat: fine strands running down (stretched noise), gathered into clumps and locks
+            n = normals[v.index]
+            # (strands a few texels wide at 1024 px: finer ones alias into a speckled noise)
+            across = Vector((p.x, p.y, p.z * 0.08))  # stretched along the hang of the hair
+            strands = noise.noise(across * 160.0)
+            d, _pts = noise.voronoi(Vector((p.x * 32.0, p.y * 32.0, p.z * 5.0)), distance_metric="DISTANCE", exponent=2.0)
+            clumps = _smoothstep(0.0, 0.35, d[1] - d[0]) - 0.5
+            flat_top = abs(n.z)  # on the back the hair lies along the body instead
+            along = Vector((p.x * 150.0, p.y * 12.0, p.z * 150.0))
+            strands = strands * (1.0 - flat_top) + noise.noise(along) * flat_top
+            h = 0.55 * strands + 0.8 * clumps + 0.3 * noise.fractal(p * 16.0, 1.0, 2.0, 2)
+            h *= 1.4
         else:  # skin: soft folds plus fine creases
             folds = noise.fractal(p * 18.0, 1.0, 2.0, 3, noise_basis="PERLIN_ORIGINAL")
             creases = -abs(noise.noise(p * 75.0, noise_basis="PERLIN_ORIGINAL"))

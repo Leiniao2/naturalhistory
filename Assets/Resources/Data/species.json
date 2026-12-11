@@ -18814,7 +18814,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.45,
+      "mapHip": 0.41,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "attack": 2,

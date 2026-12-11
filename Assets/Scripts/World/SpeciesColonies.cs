@@ -53,9 +53,9 @@ namespace NaturalHistory.World
         // SoftSpan on, bigger animals still come out bigger, but less and less so, closing in on
         // MaxSpan (SoftCap), so a lion, a T. rex and a whale keep their order without spilling far
         // over onto the next tiles
-        private const float MaxSpan              = 2f;   // in cells
-        private const float SoftSpan             = 0.6f;
-        private const float SoftRange            = 2f;
+        private const float MaxSpan              = 4f;   // in cells
+        private const float SoftSpan             = 1f;
+        private const float SoftRange            = 4f;
         private const float TileSpan             = 1f;   // a tile's width, in cells
         private const float LargeFlierCm         = 90f;  // fliers this long or longer stand alone on their tile
         // Whatever the real size or framing, nothing is drawn smaller than this, the same for every
@@ -105,9 +105,11 @@ namespace NaturalHistory.World
         private const int MaxBigCopies           = 10;  // animals spilling over their tile (ReserveSpan)
         // Sizes are relative to the age: the early ages of small animals are drawn zoomed in, so a
         // Cambrian trilobite reads clearly next to Anomalocaris, and the zoom shrinks smoothly over
-        // all thirteen periods, from EarlyAgeZoom in the Ediacaran to 1 in the Quaternary (AgeZoom).
-        // Zoomed-in groups show fewer members.
+        // all thirteen periods, from EarlyAgeZoom in the Ediacaran to LateAgeZoom in the Quaternary
+        // (AgeZoom); even the late ages are drawn well over life size against the map, so animals
+        // read at the usual camera height. Zoomed-in groups show fewer members.
         private const float EarlyAgeZoom         = 3.5f;
+        private const float LateAgeZoom          = 2.5f;
         private const GeologicalAge ZoomFadeFrom = GeologicalAge.Ediacaran;
         private const GeologicalAge ZoomFadeTo   = GeologicalAge.Quaternary;
         // Shelled snails and cephalopods with an outer shell rest where they are when settled,
@@ -836,14 +838,15 @@ namespace NaturalHistory.World
         }
 
         // How much the age's animals are enlarged: EarlyAgeZoom at ZoomFadeFrom, easing smoothly
-        // (smoothstep over the periods) down to 1 at ZoomFadeTo, every period a little less than the
-        // one before. (Following each age's biggest animal jumped from about 2.3 in the Cambrian to 1
-        // in the Ordovician; holding the later ages at 2.5 pressed them all against SoftCap, so a
-        // rabbit and an elephant came out nearly the same size.)
+        // (smoothstep over the periods) down to LateAgeZoom at ZoomFadeTo, every period a little less
+        // than the one before. (Following each age's biggest animal jumped from about 2.3 in the
+        // Cambrian to 1 in the Ordovician. LateAgeZoom 2.5 once pressed everything against a 1-cell
+        // SoftCap, a rabbit nearly as big as an elephant; with MaxSpan 4 and SoftSpan 1 a rabbit is
+        // about 1.3 cells, a wolf 1.7, an elephant 2.2 and a blue whale 2.6.)
         private static float AgeZoom(GeologicalAge age)
         {
             float t = Mathf.InverseLerp((float)ZoomFadeFrom, (float)ZoomFadeTo, (float)age);
-            return Mathf.Lerp(EarlyAgeZoom, 1f, Mathf.SmoothStep(0f, 1f, t));
+            return Mathf.Lerp(EarlyAgeZoom, LateAgeZoom, Mathf.SmoothStep(0f, 1f, t));
         }
 
         private static Mesh LoadMesh(string path)

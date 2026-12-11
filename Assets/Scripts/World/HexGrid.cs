@@ -266,6 +266,7 @@ namespace NaturalHistory.World
                 if (cell.HasRiver && feature == TerrainFeature.Oasis) feature = TerrainFeature.None; // no pond where a river runs through
                 cell.SetFeature(feature);
             }
+            if (IceLayout() != meshedIce) UpdateCellMeshes(); // the period's ice differs from the shapes built: its seams and shelves
             yield return null;
             var landforms = PlaceLandformsSteps(age);
             while (landforms.MoveNext()) yield return null;
@@ -712,6 +713,10 @@ namespace NaturalHistory.World
                 case TerrainKind.Desert:
                 case TerrainKind.Barren:
                     return Color.white * jitter; // the sand or rock colour itself comes from SetGroundLook
+                case TerrainKind.IceSheet:
+                    // no jitter: an ice tile's shelf lies beside its neighbours' over the sea, with no
+                    // blend between them to hide a difference (HexGrid.IceMargin)
+                    return Color.Lerp(new Color(0.95f, 0.99f, 1.02f), new Color(1.02f, 1.0f, 0.97f), regional);
                 default:
                     return Color.Lerp(new Color(0.88f, 1.0f, 0.95f), new Color(1.1f, 1.0f, 0.86f), regional) * jitter;
             }
@@ -1312,6 +1317,7 @@ namespace NaturalHistory.World
             var edges   = new float[6];
             var joined  = new bool[6];
             var cliff   = new bool[6];
+            var flush   = new bool[6];
             var key     = new System.Text.StringBuilder();
             for (int r = 0; r < height; r++)
             for (int q = 0; q < width; q++)
@@ -1352,8 +1358,13 @@ namespace NaturalHistory.World
                     {
                         bool shore = Water(n[e]);
                         cliff[e]  = Sea(n[e]) && !Low(cell); // only the open sea cuts cliffs; lake shores slope down
-                        edges[e]  = Step(n[e]) ? h : Land(n[e]) ? (h + n[e].SurfaceHeight) * 0.5f : shore && !cliff[e] ? n[e].SurfaceHeight + ShoreLip : h;
+                        edges[e]  = Step(n[e]) ? h : Land(n[e]) ? (h + n[e].SurfaceHeight) * 0.5f : shore && !cliff[e] && !(IsIce(cell) && Sea(n[e])) ? n[e].SurfaceHeight + ShoreLip : h;
                         joined[e] = cell.IsMountain && Land(n[e]) && n[e].IsMountain && !Step(n[e]);
+                        // an ice sheet is one surface (no groove between its tiles, nor where it meets other
+                        // land: the edge blend frays it into the tundra), and its low coasts run on into
+                        // the shelf over the sea (HexGrid.IceMargin)
+                        if ((IsIce(cell) || IsIce(n[e])) && Land(n[e]) && !Step(n[e])) joined[e] = true;
+                        flush[e] = IsIce(cell) && Sea(n[e]) && !cliff[e];
                     }
                     for (int i = 0; i < 6; i++)
                     {
@@ -1369,7 +1380,10 @@ namespace NaturalHistory.World
                         // (at the lower of the waters meeting there, so a beach runs down to the sea
                         // even where a lake is next to it; the rule depends only on the cells sharing the corner)
                         float waterY = Mathf.Min(Water(a) ? a.SurfaceHeight : 9f, Water(b) ? b.SurfaceHeight : 9f);
-                        corners[i] = wet && !cliffTop ? waterY + ShoreLip : sum / count;
+                        // (an ice coast keeps its height out over the sea: its shelf falls to the water,
+                        // HexGrid.IceMargin; not where other land shares the corner, which slopes to the shore)
+                        bool shelf = IsIce(cell) && (Sea(a) || Sea(b)) && !(Land(a) && !IsIce(a)) && !(Land(b) && !IsIce(b));
+                        corners[i] = wet && !cliffTop && !shelf ? waterY + ShoreLip : sum / count;
                     }
 
                     var rim = new float[12];
@@ -1379,22 +1393,26 @@ namespace NaturalHistory.World
                         rim[2 * i]     = corners[i];
                         rim[2 * i + 1] = edges[i];
                         key.Append(',').Append(Mathf.RoundToInt(corners[i] * 10000f))
-                           .Append(',').Append(Mathf.RoundToInt(edges[i] * 10000f)).Append(joined[i] ? 'j' : cliff[i] ? 'c' : '-');
+                           .Append(',').Append(Mathf.RoundToInt(edges[i] * 10000f)).Append(joined[i] ? 'j' : cliff[i] ? 'c' : flush[i] ? 'f' : '-');
                     }
                     cell.SetRimHeights(rim);
                     string landKey = key.ToString();
                     if (!meshCache.TryGetValue(landKey, out mesh))
                     {
-                        mesh = HexMeshGenerator.CreateSloped(cellSize * TileRadius, cellSize, h, TileSolid, corners, edges, joined, cliff);
+                        mesh = HexMeshGenerator.CreateSloped(cellSize * TileRadius, cellSize, h, TileSolid, corners, edges, joined, cliff, flush);
                         mesh.hideFlags = HideFlags.DontSave;
                         meshCache[landKey] = mesh;
                     }
                 }
                 var mf = cell.GetComponent<MeshFilter>();
                 var mc = cell.GetComponent<MeshCollider>();
-                if (mf != null) { mf.sharedMesh = mesh; updated++; }
+                // ice by the sea is drawn with its shelf, but clicked on its own hex
+                var shown = IsIce(cell) ? IceShelfMesh(cell, mesh, key.ToString(), EdgeNeighbors(cell)) ?? mesh : mesh;
+                if (mf != null) { mf.sharedMesh = shown; updated++; }
                 if (mc != null) mc.sharedMesh = mesh;
             }
+            meshedIce = IceLayout();
+            PruneShelves();
             Debug.Log($"[HexGrid] UpdateCellMeshes — updated {updated} cells, {meshCache.Count} unique tile meshes");
             if (UnderView.On) { ShowSeabedRelief(true); ShowPlateau(true); } // tiles were just reset to the surface: back to the seabed and plateau
         }

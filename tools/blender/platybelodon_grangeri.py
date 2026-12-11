@@ -7,9 +7,9 @@ like barrel body on pillar legs, the back sloping down from high withers to
 lower hips, a long, low head with small rounded ears. The lower jaw (the
 mandibular symphysis) is drawn out into a long, broad, flat shovel, a shallow
 trough that widens toward the front and ends in two flat, wide, plate-like lower
-incisors set side by side as its cutting edge. A broad, flattened trunk leaves
-the face and lies in the trough of the shovel along its whole length, tip just
-behind the incisors. A pair of short upper tusks curve down beside it. A thin
+incisors set side by side as its cutting edge. The jaw angles well down from the
+face. A thick, slightly flattened trunk leaves the face, rests in the trough of
+the shovel and droops over its cutting edge. A pair of short upper tusks curve down beside it. A thin
 tail ends in a tuft of dark hair.
 
 Body, legs, head, lower jaw and trunk are built from overlapping parts and fused
@@ -163,9 +163,9 @@ def spow(v, e):
 # control point: (y, z, half-width, half-thickness, trough depth). It widens and flattens into a
 # spatulate shovel toward the tip.
 
-JAW = [(-0.70, 0.98, 0.15, 0.13, 0.00), (-0.86, 0.88, 0.14, 0.10, 0.02), (-1.02, 0.79, 0.145, 0.075, 0.03),
-       (-1.20, 0.70, 0.165, 0.058, 0.034), (-1.38, 0.62, 0.19, 0.048, 0.032), (-1.52, 0.565, 0.205, 0.042, 0.026),
-       (-1.565, 0.55, 0.20, 0.036, 0.02)]
+JAW = [(-0.70, 0.98, 0.16, 0.15, 0.00), (-0.85, 0.84, 0.15, 0.12, 0.02), (-0.99, 0.71, 0.155, 0.09, 0.03),
+       (-1.15, 0.58, 0.18, 0.072, 0.036), (-1.31, 0.47, 0.215, 0.056, 0.034), (-1.44, 0.395, 0.24, 0.05, 0.028),
+       (-1.485, 0.375, 0.235, 0.042, 0.02)]
 JAW_S = [Vector(p) for p in catmull([(0.0, *row) for row in JAW], 6)]  # (x, y, z, w, h, d)
 JAW_PATH = [s.to_3d() for s in JAW_S]
 JAW_F = frames(JAW_PATH)
@@ -183,25 +183,29 @@ def shovel_top(i):
 def trunk_path():
     """The broad trunk: out of the face, down, then lying in the trough of the shovel."""
     pts, radii = [Vector((0, -0.84, 1.17)), Vector((0, -0.94, 1.06)), Vector((0, -1.00, 0.95))], [0.115, 0.108, 0.10]
-    first = next(i for i, s in enumerate(JAW_S) if s[1] < -1.07)
-    last = next(i for i, s in enumerate(JAW_S) if s[1] < -1.38)
+    first = next(i for i, s in enumerate(JAW_S) if s[1] < -1.04)
+    last = next(i for i, s in enumerate(JAW_S) if s[1] < -1.32)
     for i in range(first, last + 1, 3):
         top, up = shovel_top(i)
-        r = 0.098 - 0.012 * (i - first) / max(1, last - first)
+        r = 0.088 - 0.010 * (i - first) / max(1, last - first)
         pts.append(top + up * (r * TRUNK_FLAT + TRUNK_GAP))
         radii.append(r)
-    top, up = shovel_top(last + 2)  # a rounded, slightly swollen tip lying on the shovel
-    fwd = JAW_F[last][1]
+    # past the cutting edge the trunk leaves the shovel and droops over it, the tip curling back
+    top, up = shovel_top(len(JAW_S) - 1)
+    fwd = JAW_F[-1][1]
     r = radii[-1]
-    pts += [top + up * (r * TRUNK_FLAT * 0.9 + TRUNK_GAP) + fwd * 0.01, top + up * (r * TRUNK_FLAT * 0.6 + TRUNK_GAP) + fwd * 0.03]
-    radii += [r * 0.85, r * 0.45]
+    down = Vector((0, 0, -1))
+    lip = top + up * (r * TRUNK_FLAT + TRUNK_GAP + 0.02) + fwd * 0.06
+    pts += [lip, lip + fwd * 0.07 + down * 0.07, lip + fwd * 0.08 + down * 0.16, lip + fwd * 0.05 + down * 0.22]
+    radii += [r * 0.95, r * 0.88, r * 0.8, r * 0.6]
     dense = catmull([(*p, r) for p, r in zip(pts, radii)], 3)
     return [d.xyz for d in dense], [d.w for d in dense]
 
 
-TRUNK_FLAT = 0.42  # thickness / width of the flattened trunk
+TRUNK_FLAT = 0.72  # thickness / width of the (slightly flattened) trunk
 TRUNK, TRUNK_R = trunk_path()
 
+FLOOR = -0.22  # the legs reach down to here (the body was first drawn on legs this much shorter)
 LEGS = {  # name: (x, y, stride) — walking: left-front and right-hind forward
     "lf": (-0.21, -0.30, -0.10), "rf": (0.21, -0.30, 0.06),
     "lh": (-0.21, 0.50, 0.05), "rh": (0.21, 0.50, -0.10),
@@ -217,10 +221,15 @@ def torso(b):
     b.add(oriented((0, -0.24, 1.30), (0.15, 0.22, 0.09)))           # withers peak
     b.add(oriented((0, 0.48, 0.90), (0.30, 0.28, 0.28)))            # rump, well below the shoulders
     b.add(oriented((0, 0.50, 1.11), (0.13, 0.15, 0.06)))            # hip bones
-    b.add(oriented((0, 0.08, 0.66), (0.29, 0.46, 0.15)))            # belly
+    b.add(oriented((0, 0.08, 0.62), (0.31, 0.48, 0.17)))            # belly, deep
     for s in (-1, 1):
         b.add(oriented((s * 0.21, -0.32, 1.00), (0.15, 0.23, 0.30), pitch=-10))  # shoulder
         b.add(oriented((s * 0.20, 0.48, 0.90), (0.15, 0.25, 0.27), pitch=10))    # haunch
+
+
+def lz(z, top):
+    """Height on a leg first drawn from z=0 up to top, stretched down to the real ground FLOOR."""
+    return FLOOR + z * (top - FLOOR) / top
 
 
 def leg(b, name):
@@ -228,22 +237,24 @@ def leg(b, name):
     front = y < 0
     top = 0.95 if front else 0.86
     knee_z = 0.47 if front else 0.49
-    r_top, r_knee, r_foot = (0.15, 0.115, 0.12) if front else (0.16, 0.11, 0.11)
+    r_top, r_knee, r_foot = (0.20, 0.15, 0.15) if front else (0.21, 0.145, 0.142)
     knee_y = y + stride * 0.5 + (0.0 if front else -0.03)
-    pts = [(x * 0.95, y, top), (x, y + stride * 0.15, 0.71), (x, knee_y, knee_z),
-           (x, y + stride * 0.85, 0.24), (x, y + stride, 0.07), (x, y + stride, 0.0)]
+    pts = [(x * 0.95, y, top), (x, y + stride * 0.15, lz(0.71, top)), (x, knee_y, lz(knee_z, top)),
+           (x, y + stride * 0.85, lz(0.24, top)), (x, y + stride, FLOOR + 0.07), (x, y + stride, FLOOR)]
     radii = [r_top, r_top * 0.88, r_knee, r_knee * 0.93, r_foot, r_foot * 1.05]
     b.add(smooth_tube(pts, radii, steps=3, sides=18))
-    b.add(oriented((x, knee_y - (0.02 if front else -0.02), knee_z), (r_knee * 1.05, r_knee * 1.0, 0.085)))
-    b.add(oriented((x, y + stride - 0.01, 0.05), (r_foot * 1.12, r_foot * 1.18, 0.055)))  # round foot pad
+    if front:  # the elbow point behind the upper arm
+        b.add(oriented((x, y + stride * 0.15 + 0.08, lz(0.66, top)), (r_knee * 0.85, r_knee * 0.8, 0.07)))
+    b.add(oriented((x, knee_y - (0.02 if front else -0.02), lz(knee_z, top)), (r_knee * 1.02, r_knee * 0.98, 0.07)))
+    b.add(oriented((x, y + stride - 0.01, FLOOR + 0.05), (r_foot * 1.12, r_foot * 1.18, 0.055)))  # round foot pad
 
 
 def head(b):
     # a long, low skull (no tall elephant dome), held forward
-    b.add(oriented((0, -0.67, 1.16), (0.22, 0.30, 0.19), pitch=-18, segments=24, rings=16))  # cranium
+    b.add(oriented((0, -0.67, 1.18), (0.24, 0.30, 0.22), pitch=-18, segments=24, rings=16))  # cranium
     b.add(oriented((0, -0.84, 1.17), (0.16, 0.15, 0.13), pitch=-35))                         # face, trunk base
     for s in (-1, 1):
-        b.add(oriented((s * 0.07, -0.79, 1.24), (0.09, 0.11, 0.065), pitch=-25))  # low forehead bulges
+        b.add(oriented((s * 0.08, -0.77, 1.27), (0.10, 0.12, 0.075), pitch=-25))  # forehead bulges
         b.add(oriented((s * 0.13, -0.84, 1.07), (0.07, 0.09, 0.07)))            # upper-tusk sheaths
         b.add(oriented((s * 0.15, -0.72, 0.98), (0.07, 0.15, 0.09), pitch=-25))  # cheeks / jaw muscles
     b.add(smooth_tube([(0, -0.48, 1.08), (0, -0.64, 1.16)], [0.27, 0.25], steps=1, sides=18))  # neck
@@ -317,11 +328,11 @@ def wrinkles(p, n):
         ring = 0.5 + 0.5 * math.sin(s * 120.0 + noise.noise(p * 8.0) * 1.5)
         w = max(w, nh.smoothstep(0.72, 0.98, ring) * nh.smoothstep(0.04, 0.16, s))
     w = max(w, 0.55 * cracks(p, 9.0, 0.06), 0.4 * cracks(p, 24.0, 0.06))
-    if p.z < 0.72:  # horizontal folds round the knees and ankles
+    if p.z < 0.42:  # horizontal folds round the knees and ankles (the knees sit near z=0.25)
         for x, y, stride in LEGS.values():
             if math.hypot(p.x - x, p.y - (y + stride * 0.5)) < 0.21:
                 band = 0.5 + 0.5 * math.sin(p.z * 90.0 + noise.noise(p * 6.0) * 2.0)
-                w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.08, 0.2, p.z))
+                w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.08, 0.2, p.z - FLOOR))
     if -0.62 < p.y < -0.42 and p.z > 0.85:  # vertical folds on the neck behind the head
         w = max(w, 0.8 * nh.smoothstep(0.8, 0.97, 0.5 + 0.5 * math.sin(p.y * 150.0 + p.z * 8.0)))
     return w
@@ -344,7 +355,7 @@ def skin_color(p, n):
     c = nh.lerp(SKIN, SKIN_DUST, 0.45 * nh.smoothstep(0.5, 0.95, n.z) * nh.smoothstep(1.0, 1.3, p.z))
     c = nh.lerp(c, SKIN_DARK, 0.45 * nh.smoothstep(-0.3, -0.85, n.z))
     c = nh.lerp(c, SKIN_DARK, 0.8 * wrinkles(p, n))
-    c = nh.lerp(c, SKIN_DUST, 0.35 * nh.smoothstep(0.33, 0.05, p.z))  # mud on the lower legs
+    c = nh.lerp(c, SKIN_DUST, 0.35 * nh.smoothstep(0.33, 0.05, p.z - FLOOR))  # mud on the lower legs
     if p.y < -0.9 and not on_trunk(p)[0]:
         # the shovel: a darker, wetter trough round the trunk, mud along the cutting edge
         i, h, _x = jaw_param(p)
@@ -377,8 +388,10 @@ def ear(mb, s):
         v.co.z += 0.018 * math.sin(math.pi * min(1.0, u / 0.29)) - 0.02 * (u / 0.29) ** 3 + 0.006 * math.sin(w * 9.0)
     rot = Matrix(((0, 0, s), (1, 0, 0), (0, 1, 0))).to_4x4()  # local x=back, y=up, z=out -> world
     nh.transform(bm, rot)
-    nh.transform(bm, Matrix.Rotation(math.radians(-s * 22), 4, "Z"))
-    nh.transform(bm, Matrix.Translation(Vector((s * 0.20, -0.60, 1.19))))
+    nh.transform(bm, Matrix.Scale(1.2, 4))
+    nh.transform(bm, Matrix.Rotation(math.radians(-12), 4, "X"))      # top tipped back
+    nh.transform(bm, Matrix.Rotation(math.radians(-s * 14), 4, "Z"))  # laid back along the neck
+    nh.transform(bm, Matrix.Translation(Vector((s * 0.215, -0.60, 1.14))))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     def color(co, n):
@@ -416,11 +429,11 @@ def incisors(mb):
     for s in (-1, 1):
         def section(i, a, s=s):
             t = i / (m - 1)
-            w = 0.084 - 0.004 * t                                # half-width of one plate
+            w = 0.098 - 0.004 * t                                # half-width of one plate
             h = PLATE_H * (1.0 if t < 0.85 else 0.5)              # bevelled cutting edge
             x = w * spow(math.cos(a), 0.4)
             z = h * spow(math.sin(a), 0.9) + 0.008 * (x / w) ** 2  # following the trough's curve
-            return s * (0.088 + x * 0.985), z
+            return s * (0.102 + x * 0.985), z
         bm = bmesh.new()
         rings = []
         last_lift = 0.0
@@ -464,7 +477,7 @@ def build():
         leg(b, name)
     head(b)
     tail(b)
-    fused = b.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
+    fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.5)
     sculpt(fused)
     fused = relax_folds(decimate(fused, BODY_TRIS))
 
@@ -479,11 +492,11 @@ def build():
     incisors(mb)
     for name, (x, y, stride) in LEGS.items():  # toenails: 4 on the front feet, 3 on the hind feet
         front = y < 0
-        r = 0.12 if front else 0.11
+        r = 0.15 if front else 0.142
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.12
-            mb.add(oriented((cx, cy, 0.035), (0.032, 0.019, 0.025), yaw=math.degrees(a), segments=10, rings=6), NAIL)
+            mb.add(oriented((cx, cy, FLOOR + 0.035), (0.036, 0.021, 0.027), yaw=math.degrees(a), segments=10, rings=6), NAIL)
     for k in range(7):  # tail tuft
         a = k / 7 * math.tau
         base = Vector((0.02, 0.81, 0.62))

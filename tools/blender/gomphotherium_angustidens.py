@@ -2,10 +2,10 @@
 Procedural Gomphotherium angustidens (Middle Miocene of Europe) for map colonies.
 
 The classic "four-tusker" gomphothere, a bull mid-stride: smaller and longer
-than an elephant, with a long, low barrel body, a nearly level back, and
-shorter pillar legs ending in round feet with pale toenails. The head is held
+than an elephant, with a long barrel body, a nearly level back, and
+pillar legs ending in round feet with pale toenails. The head is held
 low and is long and flat-browed (no tall elephant dome). Its long lower jaw
-juts far forward like a spout and carries a pair of short, straight lower
+angles down and forward like a spout and carries a pair of short, straight lower
 tusks at its tip; the trunk lies along the top of that jaw, runs out past the
 lower tusks and then droops down, curling forward at the tip. A long pair of
 upper tusks leaves the face beside the jaw, curves down and then sweeps
@@ -116,18 +116,38 @@ def seg_param(path, p):
 
 # ---------------------------------------------------------------- anatomy
 
+FLOOR = -0.30     # the legs reach down to here (the body was first drawn on legs this much shorter)
+JAW_HINGE = (-0.72, 0.80)
+JAW_DIP = math.radians(20)  # the long lower jaw angles this much further down than first drawn
+
+
+def dip(pt, w=1.0):
+    """pt turned down about the jaw hinge by JAW_DIP (times w)."""
+    x, y, z = pt
+    f, dz = JAW_HINGE[0] - y, z - JAW_HINGE[1]
+    c, s = math.cos(JAW_DIP * w), math.sin(JAW_DIP * w)
+    return (x, JAW_HINGE[0] - (f * c + dz * s), JAW_HINGE[1] + dz * c - f * s)
+
+
+def dip_trunk(pt):
+    f = JAW_HINGE[0] - pt[1]
+    return dip(pt, max(0.0, min(1.0, (f - 0.24) / 0.22)))
+
+
 # the trunk leaves the face, lies along the top of the long lower jaw, runs out past the
 # lower tusks and droops down in front of them, the tip curling forward
-TRUNK = [(0, -0.96, 1.00), (0, -1.06, 0.90), (0, -1.18, 0.83), (0, -1.34, 0.80),
-         (0, -1.50, 0.79), (0, -1.62, 0.75), (0, -1.68, 0.63), (0, -1.68, 0.50),
+TRUNK = [(0, -0.96, 1.00), (0, -1.06, 0.91), (0, -1.18, 0.86), (0, -1.34, 0.83),
+         (0, -1.50, 0.81), (0, -1.62, 0.76), (0, -1.68, 0.63), (0, -1.68, 0.50),
          (0, -1.70, 0.40), (0, -1.75, 0.36)]
+TRUNK = [dip_trunk(q) for q in TRUNK]
 TRUNK_R = [0.11, 0.088, 0.072, 0.064, 0.060, 0.056, 0.051, 0.047, 0.044, 0.041]
 
 # the long lower jaw (mandibular symphysis): a deep jaw angle under the cheeks narrowing
 # into a forward spout that holds the lower tusks
-JAW = [(0, -0.72, 0.80), (0, -0.90, 0.74), (0, -1.08, 0.69), (0, -1.24, 0.665), (0, -1.36, 0.655),
-       (0, -1.42, 0.652)]
-JAW_R = [0.15, 0.12, 0.095, 0.08, 0.07, 0.035]
+JAW = [(0, -0.72, 0.80), (0, -0.90, 0.74), (0, -1.08, 0.69), (0, -1.24, 0.665), (0, -1.38, 0.655),
+       (0, -1.46, 0.652)]
+JAW = [dip(q) for q in JAW]
+JAW_R = [0.16, 0.14, 0.12, 0.105, 0.09, 0.05]
 
 LEGS = {  # name: (x, y, stride) -- walking: left-front and right-hind forward
     "lf": (-0.21, -0.38, -0.10), "rf": (0.21, -0.38, 0.06),
@@ -150,19 +170,26 @@ def torso(b):
         b.add(oriented((s * 0.20, 0.58, 0.87), (0.15, 0.26, 0.30), pitch=10))    # haunch
 
 
+def lz(z, top):
+    """Height on a leg first drawn from z=0 up to top, stretched down to the real ground FLOOR."""
+    return FLOOR + z * (top - FLOOR) / top
+
+
 def leg(b, name):
     x, y, stride = LEGS[name]
     front = y < 0
     top = 0.82 if front else 0.80
     knee_z = 0.42 if front else 0.44
-    r_top, r_knee, r_foot = (0.15, 0.115, 0.12) if front else (0.16, 0.11, 0.11)
+    r_top, r_knee, r_foot = (0.19, 0.14, 0.145) if front else (0.20, 0.135, 0.135)
     knee_y = y + stride * 0.5 + (0.0 if front else -0.03)
-    pts = [(x * 0.95, y, top), (x, y + stride * 0.15, 0.62), (x, knee_y, knee_z),
-           (x, y + stride * 0.85, 0.21), (x, y + stride, 0.065), (x, y + stride, 0.0)]
+    pts = [(x * 0.95, y, top), (x, y + stride * 0.15, lz(0.62, top)), (x, knee_y, lz(knee_z, top)),
+           (x, y + stride * 0.85, lz(0.21, top)), (x, y + stride, FLOOR + 0.065), (x, y + stride, FLOOR)]
     radii = [r_top, r_top * 0.88, r_knee, r_knee * 0.93, r_foot, r_foot * 1.05]
     b.add(smooth_tube(pts, radii, steps=3, sides=18))
-    b.add(oriented((x, knee_y - (0.02 if front else -0.02), knee_z), (r_knee * 1.05, r_knee * 1.0, 0.08)))
-    b.add(oriented((x, y + stride - 0.01, 0.05), (r_foot * 1.12, r_foot * 1.18, 0.05)))  # round foot pad
+    if front:  # the elbow point behind the upper arm
+        b.add(oriented((x, y + stride * 0.15 + 0.08, lz(0.66, top)), (r_knee * 0.85, r_knee * 0.8, 0.07)))
+    b.add(oriented((x, knee_y - (0.02 if front else -0.02), lz(knee_z, top)), (r_knee * 1.02, r_knee * 0.98, 0.07)))
+    b.add(oriented((x, y + stride - 0.01, FLOOR + 0.05), (r_foot * 1.12, r_foot * 1.18, 0.05)))  # round foot pad
 
 
 def head(b):
@@ -178,7 +205,7 @@ def head(b):
     b.add(oriented((0, -0.70, 0.80), (0.13, 0.12, 0.11)))              # throat under the jaw angle
     # the long lower jaw, a little wider than deep
     b.add(smooth_tube(JAW, JAW_R, steps=4, sides=18, scale_xy=(1.05, 0.95)))
-    b.add(oriented((0, -1.36, 0.645), (0.08, 0.07, 0.07)))             # rounded jaw tip round the tusk roots
+    b.add(oriented(dip((0, -1.40, 0.645)), (0.10, 0.08, 0.08), pitch=-math.degrees(JAW_DIP)))             # rounded jaw tip round the tusk roots
     b.add(smooth_tube(TRUNK, TRUNK_R, steps=4, sides=16))
 
 
@@ -199,17 +226,17 @@ def wrinkles(p, n):
     """0..1 crease depth at p."""
     w = 0.0
     d, s = seg_param(TRUNK, p)
-    if d < 0.13 and p.y < -0.98 and p.z > 0.76 - (0.5 if p.y < -1.55 else 0.0):
+    if d < 0.13 and p.y < -0.98 and (d < 0.09 or p.z > 0.6):
         ring = 0.5 + 0.5 * math.sin(s * 120.0 + noise.noise(p * 8.0) * 1.5)
         w = max(w, nh.smoothstep(0.75, 0.98, ring) * nh.smoothstep(0.03, 0.14, s))
     # cracked-mud network everywhere, coarse and fine
     w = max(w, 0.55 * cracks(p, 9.0, 0.06), 0.4 * cracks(p, 24.0, 0.06))
     # horizontal folds around the knees and ankles
-    if p.z < 0.65:
+    if p.z < 0.42:  # (the knees sit near z=0.25)
         for x, y, stride in LEGS.values():
             if math.hypot(p.x - x, p.y - (y + stride * 0.5)) < 0.21:
                 band = 0.5 + 0.5 * math.sin(p.z * 95.0 + noise.noise(p * 6.0) * 2.0)
-                w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.07, 0.18, p.z))
+                w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.07, 0.18, p.z - FLOOR))
     # vertical folds on the neck behind the head
     if -0.66 < p.y < -0.48 and p.z > 0.85 and abs(p.x) < 0.24:
         w = max(w, 0.8 * nh.smoothstep(0.8, 0.97, 0.5 + 0.5 * math.sin(p.y * 150.0 + p.z * 8.0)))
@@ -236,7 +263,7 @@ def skin_color(p, n):
     c = nh.lerp(SKIN, SKIN_DUST, 0.4 * nh.smoothstep(0.5, 0.95, n.z) * nh.smoothstep(0.95, 1.2, p.z))
     c = nh.lerp(c, SKIN_DARK, 0.45 * nh.smoothstep(-0.3, -0.85, n.z))
     c = nh.lerp(c, SKIN_DARK, 0.8 * wrinkles(p, n))
-    c = nh.lerp(c, SKIN_DUST, 0.35 * nh.smoothstep(0.30, 0.04, p.z))   # mud on the lower legs
+    c = nh.lerp(c, SKIN_DUST, 0.35 * nh.smoothstep(0.30, 0.04, p.z - FLOOR))   # mud on the lower legs
     m = noise.noise(p * 5.0)
     return tuple(max(0.0, v * (1.0 + 0.08 * m)) for v in c)
 
@@ -287,14 +314,14 @@ def tusk(mb, pts, rad):
 def tusks(mb):
     for s in (-1, 1):
         # upper pair: long, down out of the face, then sweeping forward and up
-        tusk(mb, [(s * 0.14, -0.90, 0.92), (s * 0.16, -0.99, 0.76), (s * 0.17, -1.10, 0.62),
-                  (s * 0.17, -1.26, 0.54), (s * 0.165, -1.44, 0.53), (s * 0.155, -1.60, 0.58),
-                  (s * 0.145, -1.72, 0.66), (s * 0.14, -1.79, 0.73)],
+        tusk(mb, [(s * 0.14, -0.90, 0.92), (s * 0.16, -0.99, 0.80), (s * 0.17, -1.10, 0.70),
+                  (s * 0.175, -1.26, 0.615), (s * 0.175, -1.42, 0.565), (s * 0.17, -1.58, 0.545),
+                  (s * 0.16, -1.71, 0.55), (s * 0.155, -1.80, 0.57)],
              [0.052, 0.050, 0.047, 0.043, 0.037, 0.029, 0.018, 0.0])
         # lower pair: short and straight, side by side out of the tip of the long jaw
-        tusk(mb, [(s * 0.036, -1.30, 0.645), (s * 0.040, -1.44, 0.64), (s * 0.044, -1.56, 0.635),
-                  (s * 0.046, -1.61, 0.635)],
-             [0.030, 0.029, 0.023, 0.0])
+        tusk(mb, [dip(q) for q in [(s * 0.042, -1.30, 0.645), (s * 0.046, -1.46, 0.64), (s * 0.05, -1.60, 0.635),
+                                    (s * 0.052, -1.68, 0.635)]],
+             [0.042, 0.041, 0.032, 0.0])
 
 
 class Parts(nh.MeshBuilder):
@@ -311,7 +338,7 @@ def build():
         leg(b, name)
     head(b)
     tail(b)
-    fused = b.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
+    fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.5)
     sculpt(fused)
     fused = decimate(fused, BODY_TRIS)
 
@@ -326,11 +353,11 @@ def build():
     # toenails: 4 on the front feet, 3 on the hind feet
     for name, (x, y, stride) in LEGS.items():
         front = y < 0
-        r = 0.12 if front else 0.11
+        r = 0.145 if front else 0.135
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.12
-            mb.add(oriented((cx, cy, 0.033), (0.032, 0.019, 0.025), yaw=math.degrees(a), segments=10, rings=6), NAIL)
+            mb.add(oriented((cx, cy, FLOOR + 0.033), (0.035, 0.021, 0.027), yaw=math.degrees(a), segments=10, rings=6), NAIL)
     # tail tuft
     for k in range(7):
         a = k / 7 * math.tau

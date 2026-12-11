@@ -118,35 +118,53 @@ def seg_param(p, path):
 
 # thick, muscular trunk, shorter than an elephant's: hangs from the end of the long snout in
 # front of the chin down to about the height of the tusk tips, the tip turned a little forward
-TRUNK = [(0, -1.23, 1.47), (0, -1.33, 1.385), (0, -1.385, 1.26), (0, -1.405, 1.12),
-         (0, -1.41, 0.98), (0, -1.415, 0.85), (0, -1.425, 0.74), (0, -1.46, 0.675)]
-TRUNK_R = [0.13, 0.115, 0.104, 0.096, 0.089, 0.083, 0.078, 0.072]
+TRUNK = [(0, -1.23, 1.47), (0, -1.31, 1.385), (0, -1.345, 1.26), (0, -1.355, 1.12),
+         (0, -1.355, 0.98), (0, -1.36, 0.85), (0, -1.375, 0.74), (0, -1.41, 0.665)]
+TRUNK_R = [0.16, 0.14, 0.122, 0.108, 0.097, 0.088, 0.080, 0.073]
 
 # the front of the lower jaw: the symphysis, bending sharply down into the chin
 JAW = [(0, -0.98, 1.27), (0, -1.06, 1.23), (0, -1.11, 1.15), (0, -1.12, 1.08)]
 JAW_R = [0.125, 0.12, 0.11, 0.10]
 
 LEGS = {  # name: (x, y, stride) - walking: left-front and right-hind forward
-    "lf": (-0.23, -0.40, -0.11), "rf": (0.23, -0.40, 0.07),
-    "lh": (-0.22, 0.44, 0.06), "rh": (0.22, 0.44, -0.11),
+    "lf": (-0.27, -0.50, -0.11), "rf": (0.27, -0.50, 0.07),
+    "lh": (-0.27, 0.54, 0.06), "rh": (0.27, 0.54, -0.11),
 }
-LEG_TOP = 1.42     # where the legs vanish into the body
+HEAD_DY = -0.12    # the head and everything on it sits this far forward (and HEAD_DZ lower) than first drawn
+HEAD_DZ = -0.08
+TRUNK_S = [(x, y + HEAD_DY, z + HEAD_DZ) for x, y, z in TRUNK]
+JAW_S = [(x, y + HEAD_DY, z + HEAD_DZ) for x, y, z in JAW]
+
+
+class Shifted:
+    """Adds parts to a builder moved forward by HEAD_DY."""
+
+    def __init__(self, b):
+        self.b = b
+
+    def add(self, bm, *args, **kw):
+        nh.transform(bm, Matrix.Translation(Vector((0, HEAD_DY, HEAD_DZ))))
+        self.b.add(bm, *args, **kw)
+LEG_TOP = 1.30     # where the legs vanish into the body
 BACK = 1.84        # top of the withers
 
 
 def torso(b):
     def barrel(n):
         return 1.0 + 0.05 * max(0.0, -n.z)          # slight belly sag
-    # short, deep, level body standing high on the legs
-    b.add(oriented((0, 0.04, 1.48), (0.35, 0.60, 0.36), pitch=-2, segments=28, rings=20, deform=barrel))
-    b.add(oriented((0, -0.34, 1.52), (0.34, 0.32, 0.38)))             # deep chest
-    b.add(oriented((0, -0.34, 1.76), (0.16, 0.24, 0.09)))             # withers, the high point
-    b.add(oriented((0, 0.42, 1.46), (0.31, 0.28, 0.33)))              # rump
-    b.add(oriented((0, 0.44, 1.70), (0.14, 0.16, 0.08)))              # hip bones, a little lower
-    b.add(oriented((0, 0.0, 1.20), (0.27, 0.42, 0.13)))               # belly, carried high
+    # a very deep, broad barrel (deeper than the legs below it are long), about as long as the
+    # animal is tall; the back falls gently from the withers to the rump
+    b.add(oriented((0, 0.02, 1.32), (0.50, 0.74, 0.52), pitch=-2, segments=32, rings=24, deform=barrel))
+    b.add(oriented((0, -0.40, 1.34), (0.47, 0.40, 0.50)))             # deep chest
+    b.add(oriented((0, -0.40, 1.68), (0.28, 0.38, 0.16)))             # withers, the high point
+    b.add(oriented((0, 0.46, 1.34), (0.45, 0.36, 0.44)))              # rump
+    b.add(oriented((0, 0.46, 1.58), (0.30, 0.32, 0.16)))              # croup, a little lower
+    b.add(oriented((0, 0.0, 0.96), (0.40, 0.52, 0.18)))               # belly, low and full
     for s in (-1, 1):
-        b.add(oriented((s * 0.22, -0.38, 1.40), (0.13, 0.22, 0.28), pitch=-8))   # shoulder blade
-        b.add(oriented((s * 0.21, 0.44, 1.44), (0.14, 0.24, 0.30), pitch=10))    # haunch
+        b.add(oriented((s * 0.28, -0.48, 1.26), (0.16, 0.28, 0.38), pitch=-8))   # shoulder blade
+        b.add(oriented((s * 0.27, 0.52, 1.24), (0.17, 0.30, 0.40), pitch=10))    # haunch
+    # the nape: one smooth slope from the withers down onto the low-slung head (no step or collar)
+    b.add(oriented((0, -0.70, 1.54), (0.27, 0.26, 0.18), pitch=14))
 
 
 def leg(b, name):
@@ -154,37 +172,36 @@ def leg(b, name):
     front = y < 0
     fy = y + stride
     if front:
-        # long straight column: upper arm, elbow at the belly line, long forearm, wrist, foot
-        pts = [(x * 0.95, y + 0.02, LEG_TOP), (x, y + stride * 0.15 + 0.02, 1.08), (x, y + stride * 0.45, 0.72),
-               (x, y + stride * 0.8, 0.36), (x, fy, 0.08), (x, fy, 0.0)]
-        radii = [0.155, 0.13, 0.115, 0.102, 0.11, 0.115]
-        b.add(oriented((x * 1.03, y - 0.01, 1.22), (0.13, 0.16, 0.20), pitch=-8))            # upper arm muscle
-        b.add(oriented((x, y + stride * 0.15 + 0.08, 1.06), (0.09, 0.08, 0.08)))            # elbow point
-        b.add(oriented((x, y + stride * 0.4, 0.80), (0.115, 0.115, 0.18)))                  # forearm muscle
-        b.add(oriented((x, y + stride * 0.8 - 0.01, 0.38), (0.105, 0.105, 0.06)))           # wrist
+        # a massive pillar: thick upper arm, the elbow at the belly line, forearm, wrist, foot
+        pts = [(x * 0.95, y + 0.02, LEG_TOP), (x, y + stride * 0.15 + 0.02, 0.86), (x, y + stride * 0.45, 0.58),
+               (x, y + stride * 0.8, 0.30), (x, fy, 0.08), (x, fy, 0.0)]
+        radii = [0.23, 0.19, 0.165, 0.15, 0.155, 0.165]
+        b.add(oriented((x * 1.03, y - 0.01, 1.08), (0.21, 0.26, 0.32), pitch=-8))            # upper arm muscle
+        b.add(oriented((x, y + stride * 0.15 + 0.09, 0.84), (0.13, 0.12, 0.10)))            # elbow point
+        b.add(oriented((x, y + stride * 0.4, 0.62), (0.165, 0.16, 0.18)))                   # forearm muscle
     else:
-        # hind leg: thigh, knee low on the shank, slightly angled lower leg, hock
-        pts = [(x * 0.95, y, LEG_TOP), (x, y + stride * 0.2 - 0.02, 1.05), (x, y + stride * 0.5 - 0.05, 0.74),
-               (x, y + stride * 0.8 + 0.01, 0.36), (x, fy, 0.08), (x, fy, 0.0)]
-        radii = [0.165, 0.135, 0.116, 0.10, 0.105, 0.108]
-        b.add(oriented((x * 1.02, y + 0.02, 1.18), (0.135, 0.19, 0.26), pitch=12))          # thigh
-        b.add(oriented((x, y + stride * 0.5 - 0.07, 0.76), (0.11, 0.105, 0.08)))            # knee
-        b.add(oriented((x, y + stride * 0.8 + 0.03, 0.38), (0.095, 0.10, 0.06)))            # hock
-    b.add(smooth_tube(pts, radii, steps=3, sides=18))
+        # hind leg: heavy thigh, the knee forward at the belly line, lower leg, hock
+        pts = [(x * 0.95, y, LEG_TOP), (x, y + stride * 0.2 - 0.02, 0.88), (x, y + stride * 0.5 - 0.05, 0.58),
+               (x, y + stride * 0.8 + 0.01, 0.30), (x, fy, 0.08), (x, fy, 0.0)]
+        radii = [0.24, 0.19, 0.165, 0.148, 0.152, 0.16]
+        b.add(oriented((x * 1.02, y + 0.02, 1.05), (0.22, 0.30, 0.40), pitch=12))           # thigh
+        b.add(oriented((x, y + stride * 0.5 - 0.09, 0.62), (0.15, 0.12, 0.10)))            # knee
+    b.add(smooth_tube(pts, radii, steps=3, sides=20))
     # round, slightly spreading foot pad
     b.add(oriented((x, fy - 0.01, 0.05), (radii[-1] * 1.12, radii[-1] * 1.2, 0.055)))
 
 
 def head(b):
+    b = Shifted(b)
     # long, low, flat skull carried below the back line, with no forehead dome
     def flat_top(n):
         return 1.0 - 0.12 * max(0.0, n.z) ** 2
-    b.add(oriented((0, -0.80, 1.47), (0.25, 0.27, 0.25), pitch=-6, segments=24, rings=16, deform=flat_top))  # cranium
-    b.add(oriented((0, -1.03, 1.50), (0.18, 0.30, 0.12), pitch=-4, deform=flat_top))      # long flat forehead
-    b.add(oriented((0, -1.20, 1.45), (0.145, 0.11, 0.115), pitch=-25))                     # snout, trunk base
+    b.add(oriented((0, -0.80, 1.46), (0.28, 0.29, 0.28), pitch=-6, segments=24, rings=16, deform=flat_top))  # cranium
+    b.add(oriented((0, -1.03, 1.50), (0.20, 0.30, 0.135), pitch=-4, deform=flat_top))      # long flat forehead
+    b.add(oriented((0, -1.20, 1.45), (0.165, 0.12, 0.13), pitch=-25))                     # snout, trunk base
     for s in (-1, 1):
-        b.add(oriented((s * 0.15, -0.90, 1.36), (0.085, 0.17, 0.09), pitch=-10))           # cheeks
-        b.add(oriented((s * 0.20, -0.72, 1.45), (0.07, 0.10, 0.14)))                       # jaw muscle / temple
+        b.add(oriented((s * 0.17, -0.90, 1.36), (0.09, 0.17, 0.10), pitch=-10))           # cheeks
+        b.add(oriented((s * 0.22, -0.72, 1.45), (0.08, 0.11, 0.15)))                       # jaw muscle / temple
     # lower jaw, bending down at its tip
     # short, deep mandible under the head; its front (the symphysis) bends sharply down into a
     # solid chin, and the tusks leave it right below the mouth
@@ -195,11 +212,11 @@ def head(b):
     b.add(smooth_tube([(0, -0.48, 1.55), (0, -0.66, 1.50)], [0.29, 0.26], steps=1, sides=18, scale_xy=(0.95, 1.0)))
     b.add(smooth_tube(TRUNK, TRUNK_R, steps=4, sides=16, scale_xy=(1.08, 1.0)))
     # nostril pad at the tip
-    b.add(oriented((0, -1.47, 0.675), (0.072, 0.035, 0.066), pitch=35))
+    b.add(oriented((0, -1.42, 0.665), (0.072, 0.035, 0.066), pitch=35))
 
 
 def tail(b):
-    pts = [(0, 0.66, 1.60), (0, 0.74, 1.44), (0, 0.76, 1.22), (0.02, 0.75, 1.04)]
+    pts = [(0, 0.80, 1.58), (0, 0.88, 1.42), (0, 0.90, 1.22), (0.02, 0.89, 1.04)]
     b.add(smooth_tube(pts, [0.042, 0.026, 0.018, 0.014], steps=3, sides=8))
 
 
@@ -214,8 +231,8 @@ def cracks(p, scale, width):
 def wrinkles(p, n):
     """0..1 crease depth at p."""
     w = 0.0
-    d, s = seg_param(p, TRUNK)
-    if d < 0.15 and p.y < -1.2:
+    d, s = seg_param(p, TRUNK_S)
+    if d < 0.15 and p.y < -1.2 + HEAD_DY:
         # fewer, softer rings than an elephant's trunk: thick and muscular
         ring = 0.5 + 0.5 * math.sin(s * 85.0 + noise.noise(p * 8.0) * 1.5)
         w = max(w, 0.85 * nh.smoothstep(0.72, 0.98, ring) * nh.smoothstep(0.06, 0.2, s))
@@ -223,15 +240,15 @@ def wrinkles(p, n):
     # folds round the wrists, knees and ankles
     if p.z < 1.0:
         for x, y, stride in LEGS.values():
-            if math.hypot(p.x - x, p.y - (y + stride * 0.6)) < 0.2:
+            if math.hypot(p.x - x, p.y - (y + stride * 0.6)) < 0.24:
                 band = 0.5 + 0.5 * math.sin(p.z * 80.0 + noise.noise(p * 6.0) * 2.0)
-                near = max(1.0 - abs(p.z - 0.37) / 0.16, 1.0 - abs(p.z - 0.75) / 0.14, 1.0 - p.z / 0.14)
+                near = max(1.0 - abs(p.z - 0.30) / 0.14, 1.0 - abs(p.z - 0.60) / 0.14, 1.0 - p.z / 0.14)
                 w = max(w, 0.9 * nh.smoothstep(0.75, 0.97, band) * nh.smoothstep(0.0, 0.5, near))
     # vertical folds on the short neck behind the head
-    if -0.70 < p.y < -0.48 and 1.25 < p.z < 1.66:
-        w = max(w, 0.8 * nh.smoothstep(0.8, 0.97, 0.5 + 0.5 * math.sin(p.y * 140.0 + p.z * 8.0)))
+    if -0.70 + HEAD_DY < p.y < -0.48 + HEAD_DY and 1.25 + HEAD_DZ < p.z < 1.66 + HEAD_DZ:
+        w = max(w, 0.45 * nh.smoothstep(0.8, 0.97, 0.5 + 0.5 * math.sin(p.y * 140.0 + p.z * 8.0)))
     # creases round the mouth and the bend of the jaw
-    dj, sj = seg_param(p, JAW)
+    dj, sj = seg_param(p, JAW_S)
     if dj < 0.14 and sj > 0.3:
         w = max(w, 0.6 * nh.smoothstep(0.8, 0.97, 0.5 + 0.5 * math.sin(sj * 50.0)))
     return w
@@ -278,11 +295,12 @@ def ear(mb, s):
     for v in bm.verts:  # cupped, the rim curling in
         u, w = v.co.x, v.co.y
         v.co.z += 0.022 * math.sin(math.pi * min(1.0, u / 0.29)) - 0.012 * (u / 0.29) ** 3 + 0.006 * math.sin(w * 9.0)
+    nh.transform(bm, Matrix.Scale(1.35, 4))
     rot = Matrix(((0, 0, s), (1, 0, 0), (0, 1, 0))).to_4x4()   # local x=back, y=up, z=out -> world
     nh.transform(bm, rot)
     nh.transform(bm, Matrix.Rotation(math.radians(-15), 4, "X"))      # top tipped back
-    nh.transform(bm, Matrix.Rotation(math.radians(-s * 18), 4, "Z"))  # laid back, a little off the neck
-    nh.transform(bm, Matrix.Translation(Vector((s * 0.235, -0.70, 1.49))))
+    nh.transform(bm, Matrix.Rotation(math.radians(-s * 8), 4, "Z"))   # laid back, close against the head
+    nh.transform(bm, Matrix.Translation(Vector((s * 0.27, -0.70 + HEAD_DY, 1.49 + HEAD_DZ))))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     def color(co, n):
@@ -291,7 +309,7 @@ def ear(mb, s):
         vein = 1.0 - nh.smoothstep(0.0, 0.12, noise.cell(co * 14.0))
         return nh.lerp(c, SKIN_DARK, 0.45 * vein)
     mb.add(bm, color)
-    mb.add(oriented((s * 0.215, -0.70, 1.46), (0.04, 0.05, 0.10), yaw=-s * 20, segments=12, rings=8), skin_color)
+    mb.add(oriented((s * 0.25, -0.70 + HEAD_DY, 1.46 + HEAD_DZ), (0.04, 0.05, 0.10), yaw=-s * 20, segments=12, rings=8), skin_color)
 
 
 TUSK_PATH = [(0.05, -1.12, 1.13), (0.07, -1.15, 1.01), (0.10, -1.14, 0.89), (0.13, -1.09, 0.78),
@@ -302,7 +320,7 @@ TUSK_R = [0.068, 0.067, 0.063, 0.056, 0.046, 0.032, 0.0]
 def tusks(mb):
     """The signature: thick lower tusks curving down and back from the chin."""
     for s in (-1, 1):
-        pts = [(s * x, y, z) for x, y, z in TUSK_PATH]
+        pts = [(s * x, y + HEAD_DY, z + HEAD_DZ) for x, y, z in TUSK_PATH]
         color = nh.horn_gradient(pts[0], pts[-1], nh.contrast(IVORY_BASE, SKIN, 0.3), IVORY, start=0.05)
         mb.add(smooth_tube(pts, TUSK_R, steps=5, sides=14), color, alpha=nh.IVORY_ALPHA)
 
@@ -321,7 +339,7 @@ def build():
         leg(b, name)
     head(b)
     tail(b)
-    fused = b.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
+    fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.5)
     sculpt(fused)
     fused = decimate(fused, BODY_TRIS)
 
@@ -330,24 +348,30 @@ def build():
     for s in (-1, 1):
         ear(mb, s)
         # small eyes far back on the long head, with a wrinkled lid ring
-        mb.add(oriented((s * 0.205, -0.93, 1.47), (0.022, 0.03, 0.022), yaw=s * 25), SKIN_DARK)
-        mb.add(oriented((s * 0.214, -0.938, 1.47), (0.014, 0.02, 0.016), yaw=s * 25), EYE)
+        mb.add(oriented((s * 0.232, -0.93 + HEAD_DY, 1.47 + HEAD_DZ), (0.022, 0.03, 0.022), yaw=s * 25), SKIN_DARK)
+        mb.add(oriented((s * 0.241, -0.938 + HEAD_DY, 1.47 + HEAD_DZ), (0.014, 0.02, 0.016), yaw=s * 25), EYE)
     tusks(mb)
     # toenails: 4 on the front feet, 3 on the hind feet
     for name, (x, y, stride) in LEGS.items():
         front = y < 0
-        r = 0.112 if front else 0.106
+        r = 0.168 if front else 0.162
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.15
-            mb.add(oriented((cx, cy, 0.035), (0.031, 0.019, 0.025), yaw=math.degrees(a), segments=10, rings=6), NAIL)
+            mb.add(oriented((cx, cy, 0.035), (0.036, 0.022, 0.028), yaw=math.degrees(a), segments=10, rings=6), NAIL)
     # tail tuft
     for k in range(7):
         a = k / 7 * math.tau
-        base = Vector((0.02, 0.75, 1.06))
+        base = Vector((0.02, 0.89, 1.06))
         mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.022, math.sin(a) * 0.018, -0.10))],
                        [0.007, 0.0], sides=4), HAIR)
 
+    # the finished head (with tusks, ears, eyes) a little bigger, blending in along the nape
+    pivot = Vector((0, -0.72 + HEAD_DY * 0.5, 1.45))
+    for v in mb.bm.verts:
+        w = nh.smoothstep(-0.70, -0.92, v.co.y)
+        v.co = v.co + (v.co - pivot) * (0.14 * w)
+    mb.bm.normal_update()
     obj = mb.to_object("DeinotheriumGiganteum", roughness=0.85)
     nh.ground_to_zero(obj)
     return obj

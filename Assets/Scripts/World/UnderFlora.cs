@@ -29,7 +29,7 @@ namespace NaturalHistory.World
                 case "Bracket":      AddBrackets(b, rng, root, s, c); break;
                 case "Puffball":     AddPuffballs(b, rng, root, s, c); break;
                 case "Earthstar":    AddEarthstars(b, rng, root, s, c); break;
-                case "Lattice":      AddLattice(b, rng, root, s, c); break;
+                case "Lattice":      if (plant.id == "phallus_indusiatus") AddVeiledLadies(b, rng, root, s, c); else AddLattice(b, rng, root, s, c); break;
                 case "CoralFungus":  AddCoralFungus(b, rng, root, s, c); break;
                 case "Cup":          for (int i = rng.Next(3, 6); i > 0; i--) AddCup(b, rng, root + Jitter(rng, s * 1.2f), s * Range(rng, 0.35f, 0.6f), Shade(rng, c)); break;
                 case "Morel":        AddMorels(b, rng, root, s, c); break;
@@ -181,24 +181,160 @@ namespace NaturalHistory.World
             }
         }
 
-        // Cage fungus: a hollow lattice ball
+        // Cage fungus (Clathrus): a hollow, egg-shaped cage of thick spongy red arms round a dozen
+        // five-sided holes (the arms meet at an icosahedron's face centres), standing in the torn
+        // white egg it hatched from
         static void AddLattice(Builder b, System.Random rng, Vector3 root, float s, Color c)
         {
             float r = s * 0.45f;
             var centre = root + Vector3.up * r * 0.95f;
-            for (int ring = 0; ring < 3; ring++)
+            var turn = Quaternion.Euler(Range(rng, -10f, 10f), Range(rng, 0f, 360f), Range(rng, -10f, 10f));
+            var (dirs, faces) = Icosphere(0);
+            int nf = faces.Length / 3;
+            var node = new Vector3[nf];
+            for (int f = 0; f < nf; f++)
             {
-                var axis = Quaternion.Euler(ring * 60f, ring * 40f, 0f);
-                const int n = 8;
-                for (int k = 0; k < n; k++)
+                var d = (dirs[faces[3 * f]] + dirs[faces[3 * f + 1]] + dirs[faces[3 * f + 2]]).normalized;
+                node[f] = centre + turn * (new Vector3(d.x, d.y * 1.12f, d.z) * r * Range(rng, 0.9f, 1.08f)); // a little uneven, not a crystal
+            }
+            float arm = r * 0.15f;
+            for (int f = 0; f < nf; f++)
+            for (int g = f + 1; g < nf; g++)
+            {
+                int shared = 0;
+                for (int x = 0; x < 3; x++)
+                for (int y = 0; y < 3; y++)
+                    if (faces[3 * f + x] == faces[3 * g + y]) shared++;
+                if (shared == 2) AddLimb(b, node[f], node[g], arm * Range(rng, 0.85f, 1.1f), arm * Range(rng, 0.85f, 1.1f), Shade(rng, c, 0.06f));
+            }
+            for (int f = 0; f < nf; f++) AddBlob(b, rng, node[f], arm * 1.1f, 1f, 0, Shade(rng, c, 0.06f), angular: true); // the arms' joints
+            AddBlob(b, rng, root + Vector3.up * r * 0.12f, r * 0.55f, 0.45f, 0, new Color(0.92f, 0.9f, 0.86f)); // the egg (volva)
+        }
+
+        static readonly Color VeilGleba = new(0.31f, 0.26f, 0.15f);
+
+        // Veiled lady (Phallus indusiatus): a tall white stalk from a pinkish egg cup, a conical cap
+        // of olive-brown, honeycombed spore slime with a white rim round the hole at its tip, and
+        // a white lace skirt hanging from under the cap and flaring like a crinoline almost to the
+        // ground, its meshes fine at the top and opening out lower down
+        static void AddVeiledLadies(Builder b, System.Random rng, Vector3 root, float s, Color white)
+        {
+            float a = Range(rng, 0f, Mathf.PI * 2f);
+            var apart = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * s * 0.45f; // a second one a skirt's width away
+            bool two = rng.NextDouble() < 0.5;
+            AddVeiledLady(b, rng, root + (two ? apart : Vector3.zero), s * Range(rng, 0.9f, 1.1f), white);
+            if (two) AddVeiledLady(b, rng, root - apart, s * Range(rng, 0.65f, 0.85f), white);
+        }
+
+        static void AddVeiledLady(Builder b, System.Random rng, Vector3 foot, float s, Color white)
+        {
+            var up = Vector3.up;
+            float h = 1.15f * s; // the stalk's top, where the cap sits
+            var lean = new Vector3(Range(rng, -0.06f, 0.06f), 0f, Range(rng, -0.06f, 0.06f)) * s;
+            Vector3 Axis(float y) => foot + up * y + lean * (y / h);
+            AddBlob(b, rng, foot + up * 0.04f * s, 0.13f * s, 0.55f, 0, Color.Lerp(white, new Color(0.86f, 0.70f, 0.70f), 0.4f)); // the egg cup (volva)
+            AddLimb(b, foot, Axis(h), 0.1f * s, 0.09f * s, Color.Lerp(white, Color.white, 0.7f) * 1.1f); // thick, spongy and bright
+
+            // the cap: a lathed bell, its slime a net of lighter ridges round dark pits
+            float capR = 0.17f * s, capH = 0.27f * s, capY = h - 0.03f * s;
+            int sides = fineDetail ? 16 : 8, rows = fineDetail ? 10 : 5;
+            var pr = new float[rows];
+            var py = new float[rows];
+            for (int j = 0; j < rows; j++) // a bell: a slight lip at the rim, rounding in to the blunt tip
+            {
+                float t = (float)j / (rows - 1);
+                py[j] = t;
+                pr[j] = j == 0 ? 0.94f : 1.03f - 0.1f * t - 0.55f * t * t * t * t;
+            }
+            var idx = new int[rows, sides];
+            float rot = Range(rng, 0f, Mathf.PI * 2f);
+            for (int j = 0; j < rows; j++)
+            {
+                int j0 = Mathf.Max(0, j - 1), j1 = Mathf.Min(rows - 1, j + 1);
+                float dr = (pr[j1] - pr[j0]) * capR, dy = (py[j1] - py[j0]) * capH;
+                for (int i = 0; i < sides; i++)
                 {
-                    float a0 = k * Mathf.PI * 2f / n, a1 = (k + 1) * Mathf.PI * 2f / n;
-                    var q0 = centre + axis * new Vector3(Mathf.Cos(a0), 0f, Mathf.Sin(a0)) * r;
-                    var q1 = centre + axis * new Vector3(Mathf.Cos(a1), 0f, Mathf.Sin(a1)) * r;
-                    AddLimb(b, q0, q1, r * 0.09f, r * 0.09f, Shade(rng, c, 0.06f));
+                    float a = rot + i * Mathf.PI * 2f / sides;
+                    var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                    var n = (d * dy - up * dr).normalized;
+                    bool ridge = (i & 1) == 0 || (j & 1) == 0; // dark pits ringed by lighter ridges
+                    var col = ridge ? VeilGleba * 1.6f : VeilGleba * Range(rng, 0.55f, 0.7f);
+                    idx[j, i] = b.AddVertex(Axis(capY + py[j] * capH) + d * pr[j] * capR, n, col);
                 }
             }
-            AddBlob(b, rng, root + Vector3.up * r * 0.1f, r * 0.45f, 0.4f, 0, new Color(0.92f, 0.9f, 0.86f)); // the egg it hatched from
+            for (int j = 0; j + 1 < rows; j++)
+            {
+                var mid = Axis(capY + (py[j] + py[j + 1]) * 0.5f * capH);
+                for (int i = 0; i < sides; i++)
+                {
+                    int i1 = (i + 1) % sides;
+                    b.AddSharedTri(idx[j, i], idx[j, i1], idx[j + 1, i1], mid);
+                    b.AddSharedTri(idx[j, i], idx[j + 1, i1], idx[j + 1, i], mid);
+                }
+            }
+            var apex = Axis(capY + capH);
+            AddLimb(b, apex - up * 0.015f * s, apex + up * 0.012f * s, 0.038f * s, 0.032f * s, white); // the white rim round the hole at the tip
+
+            // the skirt: a honeycomb net (rings of knots, every other knot tied to the one below it,
+            // the rows' ties staggered, as bricks), its knots jittered so the meshes come out
+            // uneven five- to seven-sided cells, now and then two merged or one split; the rows
+            // close together under the cap and further apart lower down, where the net hangs
+            // looser, in a few soft folds, ending above the ground
+            int net = fineDetail ? 30 : 12, bands = fineDetail ? 12 : 5;
+            float top = capY + 0.03f * s, hem = 0.3f * s, hemR = 0.47f * s, topR = capR * 0.9f;
+            var knot = new Vector3[bands + 1, net];
+            float turn = Range(rng, 0f, Mathf.PI * 2f), foldAt = Range(rng, 0f, Mathf.PI * 2f);
+            int folds = rng.Next(4, 6);
+            for (int k = 0; k <= bands; k++)
+            {
+                float t = Mathf.Pow((float)k / bands, 1.3f), gap = (hem - top) / bands;
+                for (int i = 0; i < net; i++)
+                {
+                    float a = turn + (i + (k > 0 ? Range(rng, -0.3f, 0.3f) : 0f)) * Mathf.PI * 2f / net;
+                    float rr = (topR + (hemR - topR) * (0.3f * t + 0.7f * t * t)) * (k > 0 ? Range(rng, 0.95f, 1.05f) : 1f)
+                               * (1f + 0.14f * t * Mathf.Sin(a * folds + foldAt)); // hanging in a few soft folds
+                    float y = top + (hem - top) * t + (k > 0 && k < bands ? Range(rng, -0.3f, 0.3f) * gap * t : 0f);
+                    if (k == bands) y += Range(rng, -0.4f, 0.4f) * gap; // a ragged hem
+                    knot[k, i] = Axis(y) + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * rr;
+                }
+            }
+            var lace = Color.Lerp(white, Color.white, 0.7f);
+            for (int k = 0; k <= bands; k++)
+            {
+                float th = s * (0.018f + 0.012f * k / bands); // the lace is of flattened tubes: ribbons, white on both faces
+                for (int i = 0; i < net; i++)
+                {
+                    int i1 = (i + 1) % net;
+                    bool inner = k > 0 && k < bands;
+                    // along the ring (sometimes left out: two cells merged; the hem's ragged)
+                    if (k == 0 || (inner && rng.NextDouble() > 0.07) || (k == bands && rng.NextDouble() < 0.75))
+                        AddLace(b, Axis, knot[k, i], knot[k, i1], th, lace);
+                    if (k == bands) continue;
+                    if (((i + k) & 1) == 0) AddLace(b, Axis, knot[k, i], knot[k + 1, i], th, lace); // the ties down, staggered
+                    else if (rng.NextDouble() < 0.07) AddLace(b, Axis, knot[k, i], knot[k + 1, i1], th, lace); // a cell split in two
+                }
+            }
+        }
+
+        // One thread of a lace net round an upright axis: a flat ribbon `w` wide facing out from the
+        // axis (and in, on its back), so the net shows as bright strands rather than dark sticks
+        static void AddLace(Builder b, System.Func<float, Vector3> axis, Vector3 from, Vector3 to, float w, Color color)
+        {
+            var mid = (from + to) * 0.5f;
+            var o = mid - axis(mid.y);
+            o.y = 0f;
+            // lit as if facing up (both faces): a lace this fine glows white all round rather than
+            // showing a shaded side
+            var n = (o.normalized * 0.45f + Vector3.up).normalized;
+            var side = Vector3.Cross(to - from, n).normalized * w * 0.5f;
+            Vector3 a = from - side, b1 = from + side, c = to + side, d = to - side;
+            foreach (var f in new[] { 1f, -1f })
+            {
+                var inside = mid - o.normalized * f * w;
+                var col = f > 0 ? color : color * 0.95f;
+                b.AddSmoothTri(a, b1, c, n, n, n, col, col, col, inside);
+                b.AddSmoothTri(a, c, d, n, n, n, col, col, col, inside);
+            }
         }
 
         static void AddCoralFungus(Builder b, System.Random rng, Vector3 root, float s, Color c)

@@ -104,9 +104,12 @@ namespace NaturalHistory.World
         // and e+1). joined[e] = the edge reaches the full cell boundary (cellRadius) with no wall
         // and no rim darkening, so the ground runs straight into that neighbour. cliff[e] = the edge
         // drops to the sea: its wall becomes a broken rock face (see AddCliff) instead of a flat side.
+        // flush[e] = the edge reaches the cell boundary, undarkened, as a joined one does, but keeps
+        // its wall (an ice coast, continued by its shelf over the sea: HexGrid.IceMargin).
         public static Mesh CreateSloped(float tileRadius, float cellRadius, float height, float solid,
-                                        float[] cornerHeights, float[] edgeHeights, bool[] joined, bool[] cliff = null)
+                                        float[] cornerHeights, float[] edgeHeights, bool[] joined, bool[] cliff = null, bool[] flush = null)
         {
+            bool Full(int e) => joined[e] || (flush != null && flush[e]);
             var mesh = new Mesh { name = "HexTileSloped" };
 
             var dirs = new Vector3[6];
@@ -121,15 +124,15 @@ namespace NaturalHistory.World
             var rimDark = new bool[12]; // false → keep the shader's rim darkening off here
             for (int i = 0; i < 6; i++)
             {
-                bool full = joined[(i + 5) % 6] || joined[i];
+                bool full = Full((i + 5) % 6) || Full(i);
                 rim[2 * i]     = dirs[i] * (full ? cellRadius : tileRadius) + Vector3.up * cornerHeights[i];
-                rimDark[2 * i] = !(joined[(i + 5) % 6] && joined[i]);
+                rimDark[2 * i] = !(Full((i + 5) % 6) && Full(i));
             }
             for (int e = 0; e < 6; e++)
             {
                 var mid = (rim[2 * e] + rim[(2 * e + 2) % 12]) * 0.5f;
                 rim[2 * e + 1]     = new Vector3(mid.x, edgeHeights[e], mid.z);
-                rimDark[2 * e + 1] = !joined[e];
+                rimDark[2 * e + 1] = !Full(e);
             }
 
             var verts = new List<Vector3>();

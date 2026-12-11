@@ -370,6 +370,18 @@ class Parts(nh.MeshBuilder):
         super().add(src, color, smooth)
 
 
+HEAD_SCALE, HEAD_PIVOT = 1.32, Vector((0, -0.64, 0.47))
+
+
+def bigger_head(bm):
+    """The finished head (with its eyes, ears, tusks) scaled up about the neck, blending in along it:
+    the long, deep head of the skeleton, about a third of the body's length."""
+    for v in bm.verts:
+        w = nh.smoothstep(-0.54, -0.74, v.co.y)
+        v.co = v.co + (v.co - HEAD_PIVOT) * ((HEAD_SCALE - 1.0) * w)
+    bm.normal_update()
+
+
 def build():
     b = Parts()
     torso(b)
@@ -398,6 +410,7 @@ def build():
             cx, cy = x + math.sin(a) * r * 1.06, y + stride - 0.012 - math.cos(a) * r * 1.14
             mb.add(oriented((cx, cy, 0.018), (0.019, 0.012, 0.013), yaw=math.degrees(a), segments=8, rings=5), NAIL)
 
+    bigger_head(mb.bm)
     obj = mb.to_object("MoeritheriumLyonsi", roughness=0.55)
     nh.ground_to_zero(obj)
     return obj
