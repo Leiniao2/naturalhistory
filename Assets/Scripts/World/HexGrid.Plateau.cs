@@ -13,6 +13,7 @@ namespace NaturalHistory.World
         private const float GroundwaterDip = 0.22f; // underground lakes lie this far below the plateau, in basins
 
         private readonly Dictionary<HexCell, Mesh> landSurfaceMeshes = new();
+        private readonly Dictionary<HexCell, Mesh> landSurfaceColliders = new(); // not always the drawn mesh (ice shelves, HexGrid.IceMargin)
         private readonly Dictionary<int, Mesh> plateauMeshCache = new();
 
         // Lake-blue groundwater under the land (HexGrid.UnderTint; its stromatolites take it too)
@@ -53,6 +54,7 @@ namespace NaturalHistory.World
                 if (on)
                 {
                     if (mf.sharedMesh != null && mf.sharedMesh.name != "Plateau") landSurfaceMeshes[cell] = mf.sharedMesh; // remember the surface tile
+                    if (mc != null && mc.sharedMesh != null && mc.sharedMesh.name != "Plateau") landSurfaceColliders[cell] = mc.sharedMesh;
                     var m = SmoothTileMesh(cell, false); // one smooth plateau, walled at the coast (HexGrid.Seabed)
                     mf.sharedMesh = m;
                     if (mc != null) mc.sharedMesh = m;
@@ -60,10 +62,10 @@ namespace NaturalHistory.World
                 else if (landSurfaceMeshes.TryGetValue(cell, out var s) && s != null)
                 {
                     mf.sharedMesh = s;
-                    if (mc != null) mc.sharedMesh = s;
+                    if (mc != null) mc.sharedMesh = landSurfaceColliders.TryGetValue(cell, out var sc) && sc != null ? sc : s;
                 }
             }
-            if (!on) landSurfaceMeshes.Clear();
+            if (!on) { landSurfaceMeshes.Clear(); landSurfaceColliders.Clear(); }
         }
     }
 }

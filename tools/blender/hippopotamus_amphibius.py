@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mathutils import Vector  # noqa: E402,F401
+from mathutils import Matrix, Vector  # noqa: E402,F401
 import nh_model as nh  # noqa: E402
 import nh_neo_quad as q  # noqa: E402
 
@@ -31,19 +31,57 @@ def nose(mb, L, surf, size=0.022, col=(0.05, 0.04, 0.04)):
     mb.add(nh.ellipsoid(tuple(p), (size, size * 0.72, size * 0.72), subdivisions=2), col)
 
 
+def boxy(p):
+    """deform for nh.ellipsoid: a superellipsoid (p = 2 round, higher = squarer box with soft edges)."""
+    def f(n):
+        return 1.0 / (abs(n.x) ** p + abs(n.y) ** p + abs(n.z) ** p) ** (1.0 / p)
+    return f
+
+
 def hippo_extra(b, L):
-    """Bulbous upper-lip pads and raised eye turrets on the top of the head."""
+    """The hippo's shape: one smooth barrel (no waist between chest and hips) sagging low between
+    the short legs, a massive boxy head angled down, its broad squared muzzle swollen by the
+    upper-lip pads, raised eye turrets and nostrils on top, round jowls behind the jaw and heavy
+    rolls of skin under the throat."""
     s = L.s
     HL = s.head_len
+    gy, gz = s.girth
+    c = s.coat
+    # barrel and low belly
+    b.add(nh.ellipsoid((0, -0.04, L.axis_z(0) + gz * 0.06), (gy * 1.12, s.length * 0.80, gz * 1.03), subdivisions=3), c)
+    b.add(nh.ellipsoid((0, L.yh - 0.05, L.zh + gz * 0.02), (gy * 1.02, 0.42, gz * 1.0), subdivisions=3), c)   # rump, no groove
+    b.add(nh.ellipsoid((0, 0.05, L.axis_z(0) - gz * 0.35), (gy * 0.95, s.length * 0.5, gz * 0.75), subdivisions=3), c)
+    # muzzle: a broad squared box (flat top, square front), wider than the skull, with the
+    # upper-lip pads flaring out and down at its sides and the nostril mounds on top at the front
+    rot = Matrix((Vector((1, 0, 0)), L.F, L.U)).transposed()   # local x across, y along the head, z up the head
+    b.add(nh.ellipsoid(L.h(0.80, 0, -0.06), (0.25, 0.17, 0.15), subdivisions=4, rotation=rot, deform=boxy(4.0)), c)
     for sx in (-1, 1):
-        b.add(nh.ellipsoid(L.h(0.85, sx * 0.20, -0.03), (0.09, 0.09, 0.09)), s.coat)
-        b.add(nh.ellipsoid(L.h(0.36, sx * s.head_r[0] / HL * 0.55, s.head_r[1] / HL * 0.75), (0.05, 0.05, 0.04)), s.coat)
-        b.add(nh.ellipsoid(L.h(0.98, sx * 0.08, 0.13), (0.03, 0.025, 0.025)), s.coat)   # nostril bumps
+        b.add(nh.ellipsoid(L.h(0.74, sx * 0.30, -0.26), (0.11, 0.17, 0.13), subdivisions=3, rotation=rot,
+                           deform=boxy(2.6)), c)                                                  # lip pad
+        b.add(nh.ellipsoid(L.h(0.92, sx * 0.13, 0.17), (0.05, 0.045, 0.035)), c)                 # nostril mound
+        b.add(nh.ellipsoid(L.h(0.36, sx * s.head_r[0] / HL * 0.72, s.head_r[1] / HL * 0.62), (0.055, 0.055, 0.04)), c)  # eye turret
+        b.add(nh.ellipsoid(L.h(0.08, sx * 0.25, 0.36), (0.04, 0.03, 0.06)), c)   # small round ear, set high and far back
+        b.add(nh.ellipsoid(L.h(0.30, sx * s.head_r[0] / HL * 0.7, -0.30), (0.13, 0.20, 0.16)), c)   # jowl
+    b.add(nh.ellipsoid(L.h(0.55, 0, -0.34), (0.22, 0.32, 0.15), rotation=rot, deform=boxy(2.5)), c)   # deep lower jaw
+    # legs: one smooth tapering column each over the builder's muscles, so they read as pillars
+    for x, y, zt, r in ((-gy * 0.62, L.ys, s.leg_f, s.leg_r[0]), (gy * 0.62, L.ys, s.leg_f, s.leg_r[0]),
+                        (-gy * 0.62, L.yh, s.leg_h, s.leg_r[1]), (gy * 0.62, L.yh, s.leg_h, s.leg_r[1])):
+        b.add(nh.tube([(x * 0.8, y, zt + gz * 0.6), (x, y, zt * 0.95), (x, y, zt * 0.5), (x, y, r * 0.7)],
+                      [r * 0.9, r * 1.55, r * 1.3, r * 1.12], sides=14), c)
+        b.add(nh.ellipsoid((x, y - r * 0.1, r * 0.55), (r * 1.22, r * 1.28, r * 0.6), subdivisions=3), c)   # round foot
+    # the short, immensely thick neck, as rounded masses (a wide tube's end cap would stick out flat)
+    n0, n1 = L.neck0, L.head0
+    b.add(nh.ellipsoid(tuple(n0.lerp(n1, 0.4) - Vector((0, 0, gz * 0.35))), (gy * 0.95, 0.24, gz * 0.80), subdivisions=3), c)
+    # throat rolls
+    n0, n1 = L.neck0, L.head0
+    for k, t in enumerate((0.25, 0.7)):
+        p = n0.lerp(n1, t) - Vector((0, 0, s.neck_r[1] * 0.75))
+        b.add(nh.ellipsoid(tuple(p), (s.neck_r[0] * 0.85, 0.07, 0.10)), c)
 
 
 def hippo_details(mb, L, surf):
     for sx in (-1, 1):
-        root = Vector(L.h(0.86, sx * 0.13, -0.16))
+        root = Vector(L.h(0.84, sx * 0.24, -0.26))
         base, tipc = q.ivory_colours(L.s, {})
         tip = q.tube_tip(root, (sx * 0.15, -0.3, 1), 0.10, (0, -0.4, 0))
         mb.add(q.bent_tube(root, (sx * 0.15, -0.3, 1), 0.10, 0.022, bend=(0, -0.4, 0), tip_r=0.006),
@@ -57,20 +95,21 @@ def pink(co, n, c, s):
     k = 0.0
     if t > 0.25 and (d - L.F * d.dot(L.F)).length < s.head_r[1] * 2.2:
         k = 0.22 * nh.smoothstep(0.25, 0.9, t)
+        k += 0.25 * nh.smoothstep(0.1, -0.5, n.z) * nh.smoothstep(0.2, 0.5, t)   # pink lips and cheeks
     k = max(k, 0.55 * nh.smoothstep(-0.3, -0.8, n.z))
     return nh.lerp(c, (0.78, 0.50, 0.45), k)
 
 
 SPEC = q.Spec(
     name="HippopotamusAmphibius",
-    leg_f=0.22, leg_h=0.22, length=1.00, girth=(0.36, 0.36), belly=1.15,
-    leg_r=(0.10, 0.11), leg_taper=0.85, foot="pillar", foot_r=1.0, stride=0.07,
-    neck_len=0.12, neck_angle=8, neck_r=(0.32, 0.28),
-    head_len=0.50, head_r=(0.22, 0.20), snout_r=(0.20, 0.15), head_pitch=18, cranium=1.0, jaw=1.3,
-    eye_t=0.36, eye_u=0.95,
-    ears="round", ear_size=0.05,
-    tail_len=0.14, tail_r=0.04, tail_droop=0.8,
-    coat=(0.44, 0.38, 0.38), dark=(0.30, 0.26, 0.27), pale=(0.70, 0.55, 0.50), countershade=0.5,
+    leg_f=0.29, leg_h=0.30, length=1.05, girth=(0.38, 0.37), belly=1.15,
+    leg_r=(0.105, 0.115), leg_taper=0.85, foot="pillar", foot_r=1.0, stride=0.07,
+    neck_len=0.14, neck_angle=-15, neck_r=(0.24, 0.26),
+    head_len=0.56, head_r=(0.23, 0.21), snout_r=(0.17, 0.13), head_pitch=50, cranium=1.0, jaw=1.3,
+    eye_t=0.36, eye_u=0.6, eye_r=0.042,
+    ears="none",
+    tail_len=0.16, tail_r=0.04, tail_droop=0.85, tail_tuft=0.025,
+    coat=(0.42, 0.36, 0.37), dark=(0.30, 0.26, 0.28), pale=(0.70, 0.55, 0.52), countershade=0.5,
     pattern=pink, extra=hippo_extra, extra_details=hippo_details,
     shag=0.0, voxel=0.022,
 )

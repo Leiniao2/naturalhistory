@@ -3,7 +3,7 @@ Procedural Phiomia serridens (Fayum, Egypt; late Eocene - early Oligocene, ~37-3
 colonies.
 
 An early proboscidean about 2.5 m long and 1.2 m at the shoulder: a pig-to-tapir-sized animal
-with a long, deep body on short pillar legs, a short neck and a long, low head. There is no long
+with a deep body on fairly long pillar legs, a short neck and a long, low head. There is no long
 trunk, only a short, mobile, tapir-like proboscis (the nose fused with the upper lip) that droops
 over the mouth. A pair of short upper tusks curves down and a little forward at the sides of the
 proboscis base, and the long lower jaw ends in two flat, spoon-like lower incisor tusks jutting
@@ -115,8 +115,9 @@ def dist_to_polyline(p, pts):
 # ---------------------------------------------------------------- anatomy
 
 # short tapir-like proboscis: out of the face, forward over the jaw, drooping at the tip
-PROBOSCIS = [(0, -1.14, 0.85), (0, -1.24, 0.81), (0, -1.31, 0.765), (0, -1.355, 0.715), (0, -1.37, 0.68)]
-PROBOSCIS_R = [0.10, 0.088, 0.077, 0.068, 0.06]
+PROBOSCIS = [(0, -1.14, 0.85), (0, -1.25, 0.815), (0, -1.34, 0.775), (0, -1.41, 0.725), (0, -1.45, 0.675),
+             (0, -1.47, 0.64)]
+PROBOSCIS_R = [0.10, 0.088, 0.078, 0.07, 0.063, 0.057]
 PROBOSCIS_FLAT = (1.2, 0.88)  # broader than deep, like a tapir's
 _TIP, _AXIS = Vector(PROBOSCIS[-1]), (Vector(PROBOSCIS[-1]) - Vector(PROBOSCIS[-2])).normalized()
 NOSTRILS = [_TIP + _AXIS * 0.035 + Vector((s * 0.026, -0.022, 0.0)) for s in (-1, 1)]
@@ -159,7 +160,7 @@ def leg(b, name):
     front = y < 0
     top = SHOULDER_Z if front else 0.76
     knee_z = KNEE_Z[0] if front else KNEE_Z[1]
-    r_top, r_knee, r_foot = (0.13, 0.092, 0.098) if front else (0.14, 0.088, 0.092)
+    r_top, r_knee, r_foot = (0.155, 0.112, 0.116) if front else (0.165, 0.108, 0.11)
     knee_y = y + stride * 0.5 + (0.0 if front else -0.03)
     pts = [(x * 0.95, y, top), (x, y + stride * 0.15, 0.54), (x, knee_y, knee_z),
            (x, y + stride * 0.85, 0.15), (x, y + stride, 0.05), (x, y + stride, 0.0)]
@@ -303,8 +304,8 @@ def tusks(mb):
     tint = nh.contrast(IVORY_BASE, SKIN, 0.3)
     for s in (-1, 1):
         # short upper tusks: out of the sockets beside the proboscis, down and a little forward
-        pts = [(s * 0.078, -1.22, 0.73), (s * 0.088, -1.27, 0.67), (s * 0.093, -1.32, 0.615), (s * 0.094, -1.365, 0.575)]
-        rad = [0.028, 0.025, 0.018, 0.0]
+        pts = [(s * 0.078, -1.22, 0.73), (s * 0.09, -1.27, 0.665), (s * 0.096, -1.33, 0.605), (s * 0.097, -1.40, 0.565)]
+        rad = [0.032, 0.029, 0.021, 0.0]
         mb.add(smooth_tube(pts, rad, steps=4, sides=12),
                nh.horn_gradient(pts[0], pts[-1], tint, IVORY, start=0.1), alpha=nh.IVORY_ALPHA)
         # flat spoon-like lower incisors, side by side, out of the front of the jaw
@@ -322,14 +323,15 @@ def tusks(mb):
         mb.add(bm, nh.horn_gradient(tuple(root), tuple(tip), tint, IVORY, start=0.2), alpha=nh.IVORY_ALPHA)
 
 
-HEAD_SCALE, HEAD_PIVOT = 1.16, Vector((0, -0.78, 0.86))
-LEG_SCALE, LEG_TOP, LEG_BLEND = 0.86, 0.40, 0.20
+HEAD_SCALE, HEAD_PIVOT = 1.28, Vector((0, -0.78, 0.86))
+LEG_SCALE, LEG_TOP, LEG_BLEND = 1.05, 0.40, 0.20
+BACK_SCALE, RUMP_RISE = 0.86, 0.06
 
 
 def proportions(bm):
     """Final proportions on the finished mesh (body and details alike): a bigger, longer head
-    (scaled about the back of the skull, blending in along the neck) and shorter legs (the
-    lower legs squashed, blending back to full scale under the belly)."""
+    (scaled about the back of the skull, blending in along the neck) and longer legs (the
+    lower legs stretched, blending back to full scale under the belly)."""
     def leg_z(z):
         if z <= LEG_TOP:
             return z * LEG_SCALE
@@ -340,7 +342,9 @@ def proportions(bm):
         p = v.co
         w = nh.smoothstep(-0.66, -0.86, p.y)
         p = p + (p - HEAD_PIVOT) * ((HEAD_SCALE - 1.0) * w)
-        v.co = Vector((p.x, p.y, leg_z(p.z)))
+        z = p.z + RUMP_RISE * nh.smoothstep(0.0, 0.55, p.y) * nh.smoothstep(0.55, 0.95, p.z)  # arched loins
+        y = p.y * BACK_SCALE if p.y > 0.0 else p.y  # a shorter back half
+        v.co = Vector((p.x, y, leg_z(z)))
     bm.normal_update()
 
 
@@ -371,7 +375,7 @@ def build():
     # nails: 4 on the front feet, 3 on the hind feet
     for name, (x, y, stride) in LEGS.items():
         front = y < 0
-        r = 0.098 if front else 0.092
+        r = 0.116 if front else 0.11
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.15

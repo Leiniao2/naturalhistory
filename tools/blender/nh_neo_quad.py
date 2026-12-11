@@ -94,6 +94,8 @@ class Spec:
     mane: float = 0.0            # height of an upright mane / shaggy neck crest
     beard: float = 0.0           # throat hair / dewlap
     shag: float = 0.0            # fur displacement amplitude (0.004 = sleek, 0.02 = shaggy)
+    shag_mask: object = None     # fn(co, spec) -> 0..1 factor on shag per vertex (None = 1 everywhere)
+    eye_r: float = 0.0           # eye radius override (0 = max(0.016, head_r[1] * 0.2))
     lips: float = 0.0            # prehensile upper lip / short proboscis bulb (Macrauchenia, rhino)
     coat: tuple = (0.55, 0.42, 0.30)
     dark: tuple = (0.35, 0.26, 0.19)
@@ -426,6 +428,33 @@ class Surface:
         return loc, normal
 
 
+def set_eye(mb, at, out, r, skin, forward, iris=(0.30, 0.19, 0.09)):
+    """An eye set into the head: the glossy brown eyeball sunk into the skin with only its front
+    showing, a black pupil and a catchlight, a slightly darker ring of skin flush round it and a
+    thin upper-lid rim. Every part is oriented to the skin's normal at the eye (nh.eye's parts
+    are axis-aligned, so on the side of a head its socket and lid stood out sideways as flat
+    dark discs, like sunglasses)."""
+    at, out = Vector(at), Vector(out).normalized()
+    up = Vector((0, 0, 1))
+    up_t = up - out * up.dot(out)
+    if up_t.length < 1e-4:
+        up_t = Vector(forward) - out * Vector(forward).dot(out)
+    up_t.normalize()
+    side = up_t.cross(out).normalized()
+    rot = Matrix((side, up_t, out)).transposed()   # local x: along the skin, y: up the skin, z: outward
+    ring = tuple(c * 0.62 for c in skin)
+    mb.add(nh.ellipsoid(tuple(at - out * r * 0.42), (r * 1.3, r * 1.15, r * 0.45), subdivisions=2, rotation=rot), ring)
+    centre = at - out * r * 0.55
+    mb.add(nh.ellipsoid(tuple(centre), (r * 0.92,) * 3, subdivisions=3), iris)
+    fwd = Vector(forward) - out * Vector(forward).dot(out)
+    look = (out * 0.85 + (fwd.normalized() if fwd.length > 1e-4 else side) * 0.3).normalized()
+    mb.add(nh.ellipsoid(tuple(centre + look * r * 0.62), (r * 0.42,) * 3, subdivisions=2), (0.01, 0.01, 0.01))
+    mb.add(nh.ellipsoid(tuple(centre + (look + up_t * 0.5).normalized() * r * 0.9), (r * 0.15,) * 3, subdivisions=1),
+           (0.95, 0.95, 0.92))
+    mb.add(nh.ellipsoid(tuple(at + up_t * r * 0.72 - out * r * 0.12), (r * 1.15, r * 0.36, r * 0.28), subdivisions=2,
+                        rotation=rot), tuple(c * 0.8 for c in skin))   # upper lid: a thin rim, nearly flush
+
+
 def details(mb, L, surf):
     s = L.s
     HL = s.head_len
@@ -433,7 +462,9 @@ def details(mb, L, surf):
         o = Vector(L.h(s.eye_t, 0, s.head_r[1] / HL * s.eye_u))
         p, n = surf.hit(o, (sx, 0, 0.0))  # from inside the skull: skips ears, horns, tusks
         er = max(0.016, s.head_r[1] * 0.2)  # (was a tiny dark ball: a single pixel on the map)
-        nh.eye(mb, p, n, er, s.skin or s.coat)
+        if s.eye_r > 0:
+            er = s.eye_r
+        set_eye(mb, p, n, er, s.skin or s.coat, L.F)
     for t in s.tusks:
         root = Vector(L.h(t["t"], t.get("s", 0), t.get("u", 0)))
         base, tipc = ivory_colours(s, t)
@@ -603,6 +634,8 @@ def build(s):
             if v.co.z < 0.03:
                 continue
             a = s.shag * (0.6 + 0.4 * noise.noise(v.co * 9.0)) * max(0.0, noise.noise(Vector((v.co.x * 30, v.co.y * 30, v.co.z * 8))))
+            if s.shag_mask:
+                a *= s.shag_mask(v.co, s)
             v.co += v.normal * a + Vector((0, 0, -a * 0.6))
         fused.normal_update()
     col = fused.loops.layers.color.get("Col")

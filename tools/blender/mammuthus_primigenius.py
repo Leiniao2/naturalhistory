@@ -11,7 +11,8 @@ until the tips nearly cross.
 The body is fused from overlapping parts into one seamless surface, then the
 coat is displaced into clumped, downward-flowing locks: short on the face and
 trunk, long and shaggy on the flanks, the belly skirt and the upper legs,
-which is extended by an extra hanging skirt volume. The coat is painted dark
+which is extended by a lofted hair curtain hanging to about knee height
+(long vertical locks with a ragged hem). The coat is painted dark
 reddish brown with lighter golden tips and a darker underfur, the trunk tip
 and foot soles are bare grey skin. Tusks, eyes and toenails are crisp details.
 Faces -Y, pivot on the ground.
@@ -32,12 +33,12 @@ import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
-COAT = (0.36, 0.21, 0.11)        # dark reddish brown
-COAT_TIP = (0.58, 0.40, 0.22)    # sun-bleached golden tips of the guard hairs
-UNDERFUR = (0.18, 0.10, 0.06)    # dark gaps between the locks
+COAT = (0.24, 0.145, 0.08)        # dark reddish brown
+COAT_TIP = (0.46, 0.30, 0.16)    # sun-bleached golden tips of the guard hairs
+UNDERFUR = (0.09, 0.055, 0.035)    # dark gaps between the locks
 SKIN = (0.30, 0.27, 0.25)        # bare grey skin at the trunk tip and soles
-IVORY = (0.95, 0.92, 0.84)       # clean pale tusk tips
-IVORY_BASE = (0.78, 0.67, 0.46)  # yellowed, worn ivory at the sockets
+IVORY = (0.90, 0.84, 0.68)       # clean pale tusk tips
+IVORY_BASE = (0.70, 0.57, 0.36)  # yellowed, worn ivory at the sockets
 NAIL = (0.55, 0.50, 0.42)
 EYE = (0.06, 0.04, 0.03)
 
@@ -104,40 +105,84 @@ class Parts(nh.MeshBuilder):
 # ---------------------------------------------------------------- anatomy
 
 TRUNK = [(0, -0.90, 1.22), (0, -1.00, 1.06), (0, -1.04, 0.85), (0, -1.04, 0.62),
-         (0, -1.03, 0.42), (0, -1.05, 0.28), (0, -1.09, 0.20)]
-TRUNK_R = [0.13, 0.11, 0.09, 0.075, 0.064, 0.056, 0.05]
+         (0, -1.03, 0.42), (0, -1.05, 0.26), (0, -1.09, 0.14), (0, -1.16, 0.085), (0, -1.22, 0.10)]
+TRUNK_R = [0.16, 0.13, 0.11, 0.095, 0.085, 0.077, 0.07, 0.064, 0.058]
 
 LEGS = {  # name: (x, y, stride, top z) — walking: left-front and right-hind forward
-    "lf": (-0.21, -0.34, -0.09, 1.05), "rf": (0.21, -0.34, 0.06, 1.05),
-    "lh": (-0.20, 0.44, 0.05, 0.86), "rh": (0.20, 0.44, -0.09, 0.86),
+    "lf": (-0.24, -0.34, -0.09, 1.05), "rf": (0.24, -0.34, 0.06, 1.05),
+    "lh": (-0.23, 0.44, 0.05, 0.82), "rh": (0.23, 0.44, -0.09, 0.82),
 }
 
 
+# body cross-sections, chest to rump: y, half width, back line z, belly line z, where the section
+# is widest (0 belly .. 1 back). The tall hump over the front legs, the back sloping straight
+# down to the low hips; below the belly line the hair hangs as a curtain to about knee height
+# (SKIRT: y, half width at the hem, hem z), narrowing a little toward the hem.
+BODY = [
+    (-0.62, 0.20, 1.40, 0.98, 0.50),
+    (-0.50, 0.31, 1.56, 0.76, 0.50),
+    (-0.36, 0.38, 1.63, 0.68, 0.45),
+    (-0.20, 0.40, 1.56, 0.64, 0.42),
+    (0.00, 0.40, 1.42, 0.62, 0.42),
+    (0.20, 0.385, 1.27, 0.64, 0.45),
+    (0.34, 0.34, 1.15, 0.68, 0.48),
+    (0.45, 0.30, 1.05, 0.70, 0.45),
+    (0.54, 0.23, 0.94, 0.72, 0.45),
+    (0.60, 0.13, 0.84, 0.74, 0.45),
+    (0.63, 0.04, 0.78, 0.76, 0.45),
+]
+SKIRT = [
+    (-0.52, 0.22, 0.62), (-0.40, 0.35, 0.40), (-0.20, 0.38, 0.33), (0.00, 0.39, 0.32),
+    (0.20, 0.37, 0.33), (0.36, 0.32, 0.37), (0.48, 0.24, 0.48), (0.55, 0.15, 0.60), (0.59, 0.05, 0.68),
+]
+
+
+def loft(stations, sides=36, steps=4):
+    """Closed body through elliptical cross-sections (y, half width, top z, bottom z, widest)."""
+    rows = catmull(stations, steps)
+    bm = bmesh.new()
+    rings = []
+    for y, w, zt, zb, wide in rows:
+        zw = zb + (zt - zb) * wide
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            c, s = math.cos(a), math.sin(a)
+            x = math.copysign(abs(c) ** 0.92, c) * w
+            x *= 1.0 - 0.30 * max(0.0, s) ** 1.6               # the back slopes off a spine ridge
+            z = zw + (zt - zw) * s if s >= 0 else zw + (zw - zb) * s
+            ring.append(bm.verts.new((x, y, z)))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def torso(b):
-    b.add(oriented((0, 0.02, 1.00), (0.35, 0.58, 0.40), pitch=-8, segments=28, rings=20))  # barrel, sloping
-    b.add(oriented((0, -0.30, 1.16), (0.34, 0.32, 0.42)))           # deep chest
-    b.add(oriented((0, -0.34, 1.34), (0.26, 0.34, 0.24), pitch=18))  # fatty shoulder hump, sloping back
-    b.add(oriented((0, 0.38, 0.92), (0.30, 0.26, 0.32)))            # low rump
-    b.add(oriented((0, 0.02, 0.70), (0.29, 0.45, 0.16)))            # belly
+    b.add(loft(BODY))
     for s in (-1, 1):
-        b.add(oriented((s * 0.21, -0.36, 1.08), (0.15, 0.23, 0.32), pitch=-10))  # shoulder
-        b.add(oriented((s * 0.20, 0.42, 0.90), (0.14, 0.22, 0.27), pitch=10))    # haunch
+        b.add(oriented((s * 0.23, -0.36, 1.10), (0.15, 0.22, 0.32), pitch=-10))  # shoulder
+        b.add(oriented((s * 0.19, 0.40, 0.80), (0.12, 0.18, 0.22), pitch=10))    # haunch
 
 
 def skirt(b):
-    """Long hair hanging below the flanks and belly: extra volume that the coat fills."""
-    b.add(oriented((0, -0.02, 0.62), (0.36, 0.52, 0.14)))
-    for s in (-1, 1):
-        b.add(oriented((s * 0.30, -0.06, 0.78), (0.08, 0.50, 0.22), pitch=-6))
-        b.add(oriented((s * 0.26, -0.40, 0.70), (0.09, 0.14, 0.24)))  # hair over the forearms
-        b.add(oriented((s * 0.24, 0.42, 0.64), (0.08, 0.14, 0.20)))   # breeches over the thighs
+    """Long hair hanging below the flanks and belly: a curtain to about knee height."""
+    # its top stays buried in the body: well under the back line, which drops steeply at the rump
+    top = lambda y: min(1.10, 1.10 - 2.2 * max(0.0, y - 0.30))
+    st = [(y, w * 0.98, top(y), z, 0.62) for y, w, z in SKIRT]
+    b.add(loft(st, sides=28))
 
 
 def leg(b, name):
     x, y, stride, top = LEGS[name]
     front = y < 0
     knee_z = 0.48 if front else 0.44
-    r_top, r_knee, r_foot = (0.15, 0.12, 0.12) if front else (0.155, 0.115, 0.11)
+    r_top, r_knee, r_foot = (0.16, 0.135, 0.135) if front else (0.165, 0.13, 0.125)
     knee_y = y + stride * 0.5 + (0.0 if front else -0.03)
     pts = [(x * 0.95, y, top), (x, y + stride * 0.15, (top + knee_z) * 0.5), (x, knee_y, knee_z),
            (x, y + stride * 0.85, 0.25), (x, y + stride, 0.07), (x, y + stride, 0.0)]
@@ -161,7 +206,7 @@ def head(b):
 
 
 def tail(b):
-    pts = [(0, 0.60, 1.02), (0, 0.66, 0.92), (0, 0.68, 0.80)]
+    pts = [(0, 0.60, 0.84), (0, 0.65, 0.74), (0, 0.66, 0.62)]
     b.add(smooth_tube(pts, [0.04, 0.03, 0.025], steps=3, sides=8))
 
 
@@ -179,23 +224,25 @@ def hair_length(p):
         return 0.0                                       # bare feet
     head = nh.smoothstep(-0.75, -0.55, p.y) if p.z > 1.0 else 1.0
     low = nh.smoothstep(1.35, 0.75, p.z)                 # longest on the flanks and skirt
-    legs = nh.smoothstep(0.15, 0.55, p.z)                # short on the lower legs
+    legs = 0.35 + 0.65 * nh.smoothstep(0.15, 0.50, p.z)  # shorter on the lower legs
     hump = nh.smoothstep(1.35, 1.6, p.z) * 0.5           # shaggy hump and dome
-    return (0.012 + 0.07 * low * legs + 0.03 * hump) * (0.35 + 0.65 * head)
+    return (0.010 + 0.035 * low * legs + 0.02 * hump) * (0.35 + 0.65 * head)
 
 
 def lock_pattern(p, n):
-    """0..1 clumped strands running along FLOW projected into the surface."""
+    """0..1 long locks: ridges running along FLOW projected into the surface (straight down on the
+    flanks), one every ~6 cm, a little wavy, with finer strands between them."""
     f = FLOW - n * FLOW.dot(n)
     if f.length < 1e-4:
         f = Vector((0, 1, 0)) - n * n.y
     f.normalize()
     across = f.cross(n)
-    u = p.dot(across) * 26.0
-    w = p.dot(f) * 3.0
-    clump = 0.5 + 0.5 * math.sin(u * 2.4 + 3.0 * noise.noise(Vector((u * 0.3, w, 2.1))))
-    fine = 0.5 + 0.5 * noise.noise(Vector((u * 2.2, w * 1.4, 7.7)))
-    return clump ** 1.4 * 0.75 + fine * 0.25, f
+    u = p.dot(across)
+    w = p.dot(f)
+    phase = u * 110.0 + 2.2 * noise.noise(Vector((u * 5.0, w * 1.2, 2.1)))
+    clump = (0.5 + 0.5 * math.sin(phase)) ** 1.5
+    fine = 0.5 + 0.5 * noise.noise(Vector((u * 260.0, w * 6.0, 7.7)))
+    return clump * 0.75 + fine * 0.25, f
 
 
 def displace(bm):
@@ -208,14 +255,17 @@ def displace(bm):
             moves[v] = Vector((0, 0, 0))
             continue
         pat, f = lock_pattern(p, n)
-        d = n * amt * (0.25 + 0.75 * pat) + FLOW * amt * 0.6 * pat
-        d += n * amt * 0.35 * noise.noise(p * 3.0)
+        d = n * amt * (0.3 + 0.7 * pat) + FLOW * amt * 0.25 * pat
+        d += n * amt * 0.25 * noise.noise(p * 3.0)
+        if p.z < 0.80 and n.z < -0.15:
+            # the ragged hem: the lock tips hang down below the curtain
+            tip = pat * pat * (0.55 + 0.45 * noise.noise(p * 9.0 + Vector((0, 0, 3.3))))
+            d.z -= 0.10 * tip * nh.smoothstep(-0.15, -0.6, n.z)
         moves[v] = d
     for v, d in moves.items():
         v.co += d
     hair = [v for v in bm.verts if hair_length(v.co) > 0.02]
-    for _ in range(2):
-        bmesh.ops.smooth_vert(bm, verts=hair, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bmesh.ops.smooth_vert(bm, verts=hair, factor=0.4, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bm.normal_update()
 
 
@@ -252,9 +302,9 @@ def tusks(mb):
     for s in (-1, 1):
         # out and down from the sockets, sweeping forward and up, then curling inward
         pts = [(s * 0.12, -0.85, 1.07), (s * 0.15, -0.95, 0.90), (s * 0.24, -1.08, 0.74),
-               (s * 0.36, -1.24, 0.70), (s * 0.44, -1.40, 0.80), (s * 0.43, -1.53, 1.00),
-               (s * 0.32, -1.58, 1.18), (s * 0.18, -1.52, 1.28)]
-        rad = [0.058, 0.055, 0.051, 0.046, 0.040, 0.032, 0.020, 0.0]
+               (s * 0.36, -1.24, 0.70), (s * 0.44, -1.40, 0.80), (s * 0.42, -1.54, 1.02),
+               (s * 0.28, -1.60, 1.20), (s * 0.12, -1.54, 1.30), (s * 0.03, -1.44, 1.29)]
+        rad = [0.072, 0.068, 0.062, 0.055, 0.047, 0.037, 0.026, 0.014, 0.0]
         # ivory, set well off the dark coat: yellowed root to a clean tip (the gradient runs out
         # to the forward-most bend; the inward curl beyond it stays clean)
         color = nh.horn_gradient(pts[0], pts[4], nh.contrast(IVORY_BASE, COAT, 0.3), IVORY, start=0.05)
@@ -280,7 +330,7 @@ def build():
     tusks(mb)
     for name, (x, y, stride, top) in LEGS.items():
         front = y < 0
-        r = 0.12 if front else 0.11
+        r = 0.135 if front else 0.125
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.12
@@ -288,7 +338,7 @@ def build():
     # tail tuft of long dark hair
     for k in range(7):
         a = k / 7 * math.tau
-        base = Vector((0, 0.69, 0.82))
+        base = Vector((0, 0.665, 0.64))
         mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.03, 0.02 + math.sin(a) * 0.02, -0.14))],
                        [0.012, 0.0], sides=4), UNDERFUR)
 
