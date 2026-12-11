@@ -304,8 +304,8 @@ namespace NaturalHistory.World
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
             PaintCrown(b, from);
-            AddFruitAndBlossom(b, rng, from, s, plant);
             ApplyShape(b, rng, from, root, plant, posed: false);
+            AddFruitAndBlossom(b, rng, from, s, plant); // (after the shape, so the fruit isn't stretched with it)
             hasCrown = false;
             leafTint = Color.white;
         }

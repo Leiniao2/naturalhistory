@@ -532,8 +532,8 @@ namespace NaturalHistory.World
             b.StretchUp(from, root, WoodyStretch);      // trees stand taller over the ground plants
             ApplyAccent(b, from, plant);                // the species' own look (PlantLooks.cs)
             PaintCrown(b, from);                        // see PlantShapes.cs
-            if (!DrawsOwnSpores(plant)) AddFruitAndBlossom(b, rng, from, s, plant);
             ApplyShape(b, rng, from, root, plant);
+            if (!DrawsOwnSpores(plant)) AddFruitAndBlossom(b, rng, from, s, plant); // (after the shape, so the fruit isn't stretched with it)
             hasCrown = false;
             leafTint = Color.white;
             ClearSpores();
@@ -543,6 +543,8 @@ namespace NaturalHistory.World
         // Herbs, flowers, succulents and the rest of the ground layer are drawn this much bigger, so
         // they (and their flowers and fruit) read from the map camera
         const float HerbScale = 2f;
+        // the most a ground plant's fruit scale may be, in multiples of the plant's height
+        const float GroundFruitScale = 2.5f;
 
         static void AddGroundPlant(Builder b, System.Random rng, Vector3 root, float size, PlantDefinition plant, float scale)
         {
@@ -576,9 +578,15 @@ namespace NaturalHistory.World
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }
             ApplyAccent(b, from, plant); // the species' own look (PlantLooks.cs)
-            if (plant.form != "Flower" && plant.shape is not ("Pads" or "Broom") && !DrawsOwnSpores(plant)) // (herbs, prickly pears and joint pines grow their own flowers and cones)
-                AddFruitAndBlossom(b, rng, from, size * 0.8f * m, plant); // (big enough to see on the low plants)
             ApplyShape(b, rng, from, root, plant);
+            if (plant.form != "Flower" && plant.shape is not ("Pads" or "Broom") && !DrawsOwnSpores(plant)) // (herbs, prickly pears and joint pines grow their own flowers and cones)
+            {
+                // after the shape, so the fruit isn't stretched with it; big enough to see on the low
+                // plants, but never out of proportion to a small one
+                float top = 0f;
+                for (int i = from; i < b.VertexCount; i++) top = Mathf.Max(top, b.Vertex(i).y - root.y);
+                AddFruitAndBlossom(b, rng, from, Mathf.Min(size * 0.8f * m, top * GroundFruitScale), plant);
+            }
             MakeFlexible(b, from, root, Flexibility(plant.form), size);
             leafTint = Color.white;
             ClearSpores();

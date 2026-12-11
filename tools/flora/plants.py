@@ -1254,7 +1254,7 @@ EARLY_SHAPES = {
  "archaeosigillaria": "Leafy", "chaloneria": "Pole", "bathurstia": "Lateral", "distichophytum": "Lateral",
  "ventarura": "Lateral", "crenaticaulis": "Spiny", "polysporia": "Leafy", "paurodendron": "Leafy", "oxroadia": "Leafy",
  "lycopodiopsis": "Leafy", "annalepis": "Quill", "serrulacaulis": "Spiny", "discalis": "Spiny", "adoketophyton": "Lateral",
- "haskinsia": "Leafy", "colpodexylon": "Leafy", "duisbergia": "Pole", "barinophyton": "Lateral", "selaginellites": "Creeping",
+ "haskinsia": "Leafy", "colpodexylon": "Leafy", "duisbergia": "Column", "barinophyton": "Lateral", "selaginellites": "Creeping",
  # Horsetail
  "pertica": "Branching", "sphenophyllum": "Whorled", "equisetites": "Jointed", "neocalamites": "Jointed", "schizoneura": "Jointed",
  "equisetum": "Jointed", "ibyka": "Whorled", "phyllotheca": "Whorled",
@@ -1384,9 +1384,9 @@ REPRO = {
  # spore cones
  "drepanophycus": {"fruit": "#E0B03C", "fruitForm": "Strobilus"}, "leclercqia": {"fruit": "#E8BC48", "fruitForm": "Strobilus"},
  "haskinsia": {"fruit": "#DCA838", "fruitForm": "Strobilus"}, "colpodexylon": {"fruit": "#E4B040", "fruitForm": "Strobilus"},
- "duisbergia": {"fruit": "#D0A040", "fruitForm": "Strobilus"}, "longostachys": {"fruit": "#D8A440", "fruitForm": "Strobilus"},
+ "longostachys": {"fruit": "#D8A440", "fruitForm": "Strobilus"},
  "selaginellites": {"fruit": "#ECC85C", "fruitForm": "Strobilus"}, "pseudosporochnus": {"fruit": "#E0A83C", "fruitForm": "Strobilus"},
- "ibyka": {"fruit": "#D8A040", "fruitForm": "Strobilus"}, "iridopteris": {"fruit": "#DCA848", "fruitForm": "Strobilus"},
+ "ibyka": {"fruit": "#D8A040", "fruitForm": "Strobilus"},
  "noeggerathia": {"fruit": "#D0A040", "fruitForm": "Strobilus"}, "sanmiguelia": {"fruit": "#D09A40", "fruitForm": "Strobilus"},
  # ferns: ripe sori on the fronds (Osmunda-type fertile fronds cinnamon)
  "osmunda": {"fruit": "#C8742C", "fruitForm": "Sori"}, "todites": {"fruit": "#C06A28", "fruitForm": "Sori"},

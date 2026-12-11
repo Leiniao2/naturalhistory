@@ -796,6 +796,8 @@ namespace NaturalHistory.World
 
         // A small round body: berries, nuts, buds, cones, bubbles (`radii` along (side, axis, side)
         // with the axis turned to `up`). Once a cut gem of 8 facets; now a smooth bead (PlantFlowers.cs).
-        static void AddGem(Builder b, Vector3 center, Vector3 radii, Color color, Vector3 up) => Bead(b, center, radii, color, up);
+        // (fruit big enough to see get a rounder bead: 80 faces rather than 20)
+        static void AddGem(Builder b, Vector3 center, Vector3 radii, Color color, Vector3 up) =>
+            Bead(b, center, radii, color, up, Mathf.Max(radii.x, Mathf.Max(radii.y, radii.z)) >= 0.004f ? 1 : 0);
     }
 }

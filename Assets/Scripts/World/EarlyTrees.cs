@@ -50,7 +50,7 @@ namespace NaturalHistory.World
                 "Lycopsid" or "Sigillaria" or "Calamites" or "Archaeopteris" or "Wattieza" => true,
                 "Cooksonia" => p.shape is not ("Cup" or "Horn"),
                 "Clubmoss"  => p.shape is "Lateral" or "Pole" or "Leafy" or "" or null,
-                "Horsetail" => p.shape is "Branching" or "Jointed" or "" or null,
+                "Horsetail" => p.shape is "Branching" or "Jointed" or "Whorled" or "" or null,
                 "Moss"      => p.shape == "Capsule",
                 _ => false,
             };

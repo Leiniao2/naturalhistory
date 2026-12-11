@@ -13,7 +13,8 @@ namespace NaturalHistory.World
     //              sporangia on side stalks), Cluster (Yarravia, Hedeia: tips in tight clusters of sporangia)
     //   Clubmoss   Leafy (default), Spiny (Sawdonia: spiny stems with coiled tips), Lateral
     //              (Zosterophyllum: spore sacs along the stem tops), Creeping (Drepanophycus),
-    //              Pole (Pleuromeia: one stout stem, a leaf tuft and a cone), Quill (Annalepis: quillwort-like)
+    //              Pole (Pleuromeia: one stout stem, a leaf tuft and a cone), Column (Duisbergia: a stout
+    //              stem leafy from bottom to top), Quill (Annalepis: quillwort-like)
     //   Horsetail  Jointed (default), Branching (trimerophytes: side branches ending in sporangia
     //              clusters), Whorled (sphenophylls, Annularia: rings of leaves at the joints), Naked (Hostinella:
     //              bare forking stems, no sporangia known)
@@ -218,6 +219,31 @@ namespace NaturalHistory.World
                     Strobilus(b, rng, tip, Vector3.up, 0.22f * h, 0.06f * h, Shade(rng, Sporangium, 0.08f));
                     break;
                 }
+                case "Column": // Duisbergia: a stout unbranched trunk, swollen at the foot, clothed from bottom to top in long strap leaves
+                {
+                    var tip = root + up * Range(rng, 0.9f, 1.05f) * h + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * 0.03f * h;
+                    var trunk = Shade(rng, Bark) * 1.25f;
+                    AddBlob(b, rng, root + up * 0.05f * h, 0.13f * h, 0.55f, 0, trunk); // the swollen base
+                    var waist = Vector3.Lerp(root, tip, 0.5f);
+                    AddLimb(b, root, waist, 0.085f * h, 0.07f * h, trunk);
+                    AddLimb(b, waist, tip, 0.07f * h, 0.045f * h, trunk);
+                    // leaves in a tight spiral (the golden angle apart): the lowest, oldest ones spread
+                    // and droop and are going brown, those above rise ever more steeply
+                    var old = Color.Lerp(leafy, Shade(rng, Bark) * 1.6f, 0.45f);
+                    float a0 = Turn(rng);
+                    for (int i = 0, n = rng.Next(46, 58); i < n; i++)
+                    {
+                        float t = 0.1f + 0.86f * i / (n - 1f);
+                        var at = Vector3.Lerp(root, tip, t);
+                        var outward = Around(a0 + i * 2.39996f);
+                        float len = Mathf.Lerp(0.42f, 0.3f, t) * h;
+                        Blade(b, at + outward * Mathf.Lerp(0.08f, 0.045f, t) * h, outward + up * Mathf.Lerp(0.15f, 1.7f, t * t), len,
+                              0.03f * h, Mathf.Lerp(0.22f, 0.04f, t) * len, Vary(rng, Color.Lerp(old, leafy, Mathf.Clamp01(t * 2.2f))), LeafCut.Strap);
+                    }
+                    for (int i = 0, n = rng.Next(6, 9); i < n; i++) // a tight tuft of young leaves at the top
+                        Blade(b, tip, Around(a0 + i * 2.39996f) + up * 3f, 0.26f * h, 0.025f * h, 0.02f * h, Vary(rng, leafy * 1.08f), LeafCut.Strap);
+                    break;
+                }
                 case "Quill": // quillwort-like (Annalepis, Isoetes): a squat corm with a tuft of long, stiff leaves
                 {
                     var corm = root + up * 0.05f * h;
@@ -261,7 +287,7 @@ namespace NaturalHistory.World
                         }
                     }
                     break;
-                case "Whorled": // jointed stems with a ring of small leaves at every joint
+                case "Whorled": // jointed stems with a ring of small, once-forked leaves at every joint, a slender cone on top
                     for (int i = rng.Next(3, 6); i > 0; i--)
                     {
                         var foot = root + new Vector3(Range(rng, -0.35f, 0.35f), 0f, Range(rng, -0.35f, 0.35f)) * h;
@@ -275,9 +301,16 @@ namespace NaturalHistory.World
                             for (int s = 0, n = rng.Next(6, 9); s < n; s++)
                             {
                                 float a = a0 + s * Mathf.PI * 2f / n;
-                                AddLimb(b, at, at + new Vector3(Mathf.Cos(a) * r, -0.02f * h, Mathf.Sin(a) * r), 0.018f * h, 0.006f * h, stem * 1.08f);
+                                var fork = at + new Vector3(Mathf.Cos(a) * r * 0.6f, 0.01f * h, Mathf.Sin(a) * r * 0.6f);
+                                AddLimb(b, at, fork, 0.016f * h, 0.01f * h, stem * 1.08f);
+                                for (int f = -1; f <= 1; f += 2)
+                                {
+                                    float af = a + f * 0.28f;
+                                    AddLimb(b, fork, fork + new Vector3(Mathf.Cos(af) * r * 0.45f, -0.015f * h, Mathf.Sin(af) * r * 0.45f), 0.01f * h, 0.004f * h, stem * 1.1f);
+                                }
                             }
                         }
+                        if (showCones) Strobilus(b, rng, tip, (tip - foot).normalized, 0.14f * h, 0.03f * h, Shade(rng, Sporangium, 0.08f));
                     }
                     break;
                 case "Naked": // bare, forking stems with no spore cones known (Hostinella, Eohostimella)
@@ -299,39 +332,64 @@ namespace NaturalHistory.World
             }
         }
 
-        // Flat, forking lobes lying on the ground round `root` (liverworts, hornwort thalli)
+        // Flat, forking lobes lying on the ground round `root` (liverworts, hornwort thalli): ribbons
+        // with some thickness, a raised midrib and rounded edges, forking twice, overlapping a little
         static void Thallus(Builder b, System.Random rng, Vector3 root, float r, int lobes, Color color)
         {
-            float a0 = Range(rng, 0f, Mathf.PI * 2f);
-            var below = root - Vector3.up;
+            float a0 = Turn(rng);
             for (int i = 0; i < lobes; i++)
             {
                 float a = a0 + (i + Range(rng, -0.2f, 0.2f)) * Mathf.PI * 2f / lobes;
-                var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                var side = new Vector3(-dir.z, 0f, dir.x);
-                var c = root + Vector3.up * 0.02f * r;
-                float len = Range(rng, 0.45f, 0.62f);
-                var mid = c + dir * len * r + Vector3.up * 0.05f * r;
-                var col = color * Range(rng, 0.9f, 1.1f);
-                // a strap widening from the middle, its margins a little raised and wavy
-                b.AddQuad(c + side * 0.07f * r, mid + side * 0.2f * r + Vector3.up * 0.03f * r, mid - side * 0.2f * r + Vector3.up * 0.03f * r,
-                          c - side * 0.07f * r, col * 0.92f, below);
-                for (int k = -1; k <= 1; k += 2) // each lobe forks in two, each fork notched at its end
+                ThallusLobe(b, rng, root + Vector3.up * Range(rng, 0.005f, 0.03f) * r, Around(a), Range(rng, 0.28f, 0.36f) * r,
+                            Range(rng, 0.16f, 0.2f) * r, 2, color * Range(rng, 0.9f, 1.1f));
+            }
+        }
+
+        // One ribbon of a thallus from `foot` along `dir`, `width` across, then forking `levels` more
+        // times; the last forks end in a rounded, notched tip that turns up a little
+        static void ThallusLobe(Builder b, System.Random rng, Vector3 foot, Vector3 dir, float len, float width, int levels, Color c)
+        {
+            var up = Vector3.up;
+            var side = new Vector3(-dir.z, 0f, dir.x);
+            float thick = width * 0.3f;
+            var end = foot + dir * len + up * len * (levels == 0 ? 0.3f : 0.1f); // arching up off the ground, more so at the tips
+            for (int s = 0; s < 2; s++)
+            {
+                float t0 = s * 0.5f, t1 = t0 + 0.5f;
+                var c0 = Vector3.Lerp(foot, end, t0); var c1 = Vector3.Lerp(foot, end, t1);
+                float w0 = width * Mathf.Lerp(0.42f, 0.5f, t0), w1 = width * Mathf.Lerp(0.42f, 0.5f, t1);
+                var below = (c0 + c1) * 0.5f - up * thick;
+                var top0 = c0 + up * thick; var top1 = c1 + up * thick;
+                for (int k = -1; k <= 1; k += 2)
                 {
-                    var d2 = (dir + side * Range(rng, 0.3f, 0.6f) * k).normalized;
-                    var s2 = new Vector3(-d2.z, 0f, d2.x);
-                    float l2 = 0.45f * r * Range(rng, 0.75f, 1.1f), w2 = Range(rng, 0.1f, 0.14f) * r;
-                    var tip = mid + d2 * l2 + Vector3.up * 0.04f * r; // the growing ends turn up a little
-                    var inner = mid + Vector3.up * 0.03f * r;
-                    var outer = mid + side * 0.2f * r * k + Vector3.up * 0.03f * r;
-                    var tipIn = tip - s2 * w2 * k;
-                    var tipOut = tip + s2 * w2 * k + Vector3.up * 0.02f * r;
-                    var notch = tip - d2 * 0.07f * r;
-                    var cc = col * Range(rng, 1f, 1.08f);
-                    b.AddTri(outer, inner, notch, cc, below);
-                    b.AddTri(inner, tipIn, notch, cc * 1.05f, below);
-                    b.AddTri(outer, notch, tipOut, cc * 0.96f, below);
+                    // the margins a little raised and wavy
+                    var e0 = c0 + side * w0 * k + up * thick * (0.45f + 0.25f * Mathf.Sin(t0 * 9f + k));
+                    var e1 = c1 + side * w1 * k + up * thick * (0.45f + 0.25f * Mathf.Sin(t1 * 9f + k));
+                    b.AddQuad(top0, e0, e1, top1, Tone(c, k < 0 ? 1.04f : 0.96f), below);              // the upper face, either side of the midrib
+                    b.AddQuad(e0, c0 + side * w0 * k, c1 + side * w1 * k, e1, Tone(c, 0.78f), (c0 + c1) * 0.5f); // its edge
                 }
+            }
+            if (levels > 0)
+            {
+                float spread = Range(rng, 0.35f, 0.55f);
+                for (int k = -1; k <= 1; k += 2)
+                    ThallusLobe(b, rng, end, Quaternion.AngleAxis(k * spread * Mathf.Rad2Deg, up) * dir, len * Range(rng, 0.75f, 0.95f),
+                                width * 0.86f, levels - 1, c * Range(rng, 1f, 1.06f));
+                return;
+            }
+            // the growing tip: rounded, with a notch in the middle
+            float w = width * 0.5f;
+            var topEnd = end + up * thick;
+            var notch = topEnd - dir * w * 0.3f;
+            for (int k = -1; k <= 1; k += 2)
+            {
+                var edge = end + side * w * k + up * thick * 0.45f;
+                var round = end + dir * w * 0.55f + side * w * 0.6f * k + up * thick * 0.6f;
+                var cc = Tone(c, k < 0 ? 1.08f : 1f);
+                b.AddTri(topEnd, edge, round, cc, end - up * thick);
+                b.AddTri(topEnd, round, notch, cc, end - up * thick);
+                b.AddTri(edge, round, end + side * w * k, Tone(c, 0.78f), end);
+                b.AddTri(round, end + dir * w * 0.55f + side * w * 0.6f * k, end + side * w * k, Tone(c, 0.78f), end);
             }
         }
 
