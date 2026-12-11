@@ -53,7 +53,7 @@ namespace NaturalHistory.World
         // SoftSpan on, bigger animals still come out bigger, but less and less so, closing in on
         // MaxSpan (SoftCap), so a lion, a T. rex and a whale keep their order without spilling far
         // over onto the next tiles
-        private const float MaxSpan              = 1.5f; // in cells
+        private const float MaxSpan              = 2f;   // in cells
         private const float SoftSpan             = 0.6f;
         private const float SoftRange            = 2f;
         private const float TileSpan             = 1f;   // a tile's width, in cells
