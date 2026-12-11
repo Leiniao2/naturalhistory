@@ -573,6 +573,30 @@ namespace NaturalHistory.Territory
             return (landforms, plants, Bioworks.IncomeFor(HabitatCenter.PointsFor(landforms.Count), player != null && player.IsHuman), HabitatCenter.HealFor(plants));
         }
 
+        // The territory a center `player` founded in `layer` of `cell` would hold, as RecomputeTerritory
+        // claims cores: its core's tiles in its own layer (own) and in the other layers (other, a tile
+        // once for each layer), but for the layers another side's group lives in and the tiles of
+        // other players' cores; and how many of those aren't the player's yet (fresh). For the Found button's tip.
+        public (int own, int other, int fresh) ClaimPreview(HexCell cell, MapLayer layer, Player player)
+        {
+            if (cell == null || grid == null || player == null) return default;
+            int own = 0, other = 0, fresh = 0;
+            foreach (var c in Held(player, cell, CoreOf(cell)))
+            {
+                if (c == null) continue;
+                bool rivalCore = centers.Any(k => k.Owner.Index != player.Index && k.Core.Contains(c));
+                foreach (var l in Layers)
+                {
+                    if (colonies != null && colonies.HeldByOther(c, player, l)) continue;
+                    // a rival's core goes first in its own layer, and in the others for all but ours
+                    if (rivalCore && (l != layer || centers.Any(k => k.Owner.Index != player.Index && k.Layer == l && k.Core.Contains(c)))) continue;
+                    if (l == layer) own++; else other++;
+                    if (OwnerOf(c, l)?.Index != player.Index) fresh++;
+                }
+            }
+            return (own, other, fresh);
+        }
+
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
 
         // A rival player's animal in a center's layer of its tile takes it over (wild animals don't)

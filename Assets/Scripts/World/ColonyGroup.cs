@@ -96,7 +96,7 @@ namespace NaturalHistory.World
             public Mesh[] lodMeshes;    // { LOD0, LOD1, LOD2 } swapped by screen size (ColonyGroup.Lod); null = no LODs
             public int lodLevel;
             public bool showingFlight;
-            public bool perched;        // a Soar flier modelled on its perch: sits still when settled (ColonyGroup.Flight)
+            public bool perched;        // a Soar or Swarm flier modelled on its perch or the ground: sits still when settled (ColonyGroup.Flight)
             public float flapPhase;     // accumulated, so the beat can speed up without a jump
 
             // Legs (Ground walkers and hoppers): the shader swings everything below the hips. The
@@ -955,7 +955,7 @@ namespace NaturalHistory.World
                                                             Mathf.Sin(t * 0.9f + m.phase * 2f) * 5f);
                     pos = m.basePosition + Vector3.up * (Mathf.Sin(t * 1.3f + m.phase) * 0.006f);
                     break;
-                case ColonyStyle.Soar when m.perched:
+                case ColonyStyle.Soar or ColonyStyle.Swarm when m.perched:
                     // sits on its perch, now and then turning a little to look about
                     pos = m.basePosition;
                     rot = m.baseRotation * Quaternion.Euler(0f, Mathf.Sin(t * 0.35f + m.phase * 3f) * 12f, 0f);

@@ -8,10 +8,14 @@ tip. The pronotum is black and rounded; the glossy elytra are chestnut brown. El
 antennae end in a comb-like club. Long black legs with spined tibiae.
 Faces -Y, pivot on the ground (feet at z = 0).
 
-Usage:
-  blender --background --python tools/blender/lucanus_cervus.py -- [--render out.png]
+--female: the female (StagBeetleFemale.fbx, species.json femaleModel), drawn at the male's scale
+beside him: smaller (about 4 cm), with a narrow head no wider than the pronotum, short, stout,
+ordinary black-brown mandibles, and darker, blacker elytra.
 
-Output: Assets/Resources/Models/Species/StagBeetle.fbx
+Usage:
+  blender --background --python tools/blender/lucanus_cervus.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/StagBeetle.fbx (StagBeetleFemale.fbx)
 """
 
 import math
@@ -22,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_b3_insects_living_kit as ik  # noqa: E402
-from mathutils import Vector  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 BLACK = (0.05, 0.035, 0.03)
 CHESTNUT = (0.36, 0.13, 0.05)
@@ -31,10 +35,17 @@ LEG = (0.06, 0.04, 0.035)
 BASE = 0.07
 HIP = BASE + 0.012
 
+FEMALE = "--female" in sys.argv
+NAME = "StagBeetleFemale" if FEMALE else "StagBeetle"
+FEMALE_SIZE = 0.8                      # her body against his (without his mandibles)
+CHESTNUT_F = (0.065, 0.032, 0.022)     # her elytra: dark brown-black
+MANDIBLE_F = (0.10, 0.05, 0.03)
+
 
 def build():
     mb = nh.MeshBuilder()
-    el = ik.shade(CHESTNUT, gloss=0.6, under=0.4, power=12, hi_col=(0.85, 0.55, 0.40))
+    el = ik.shade(CHESTNUT_F if FEMALE else CHESTNUT, gloss=0.6, under=0.4, power=12,
+                  hi_col=(0.40, 0.33, 0.30) if FEMALE else (0.85, 0.55, 0.40))  # her gloss not chestnut
     blk = ik.shade(BLACK, gloss=0.5, under=0.3, power=10)
     # elytra: long, parallel-sided, flattish
     mb.add(ik.body([(0, 0.0, BASE + 0.06, 0.0, 0.0), (0, 0.02, BASE + 0.07, 0.15, 0.07),
@@ -45,12 +56,29 @@ def build():
     mb.add(ik.body([(0, -0.14, BASE + 0.06, 0.0, 0.0), (0, -0.13, BASE + 0.065, 0.13, 0.06),
                     (0, -0.06, BASE + 0.07, 0.16, 0.075), (0, 0.01, BASE + 0.065, 0.14, 0.065),
                     (0, 0.03, BASE + 0.06, 0.0, 0.0)], sides=24, power=2.6), blk)
-    # head: broad, flat, wider than the pronotum, with raised side keels
-    mb.add(ik.body([(0, -0.31, BASE + 0.05, 0.0, 0.0), (0, -0.30, BASE + 0.055, 0.15, 0.04),
-                    (0, -0.23, BASE + 0.06, 0.19, 0.05), (0, -0.16, BASE + 0.06, 0.15, 0.045),
-                    (0, -0.13, BASE + 0.055, 0.0, 0.0)], sides=22, power=2.8), blk)
+    if FEMALE:
+        # her head: small and rounded, narrower than the pronotum, with short stout jaws
+        mb.add(ik.body([(0, -0.26, BASE + 0.05, 0.0, 0.0), (0, -0.25, BASE + 0.055, 0.10, 0.04),
+                        (0, -0.20, BASE + 0.06, 0.12, 0.05), (0, -0.15, BASE + 0.06, 0.11, 0.045),
+                        (0, -0.13, BASE + 0.055, 0.0, 0.0)], sides=22, power=2.6), blk)
+        mand = ik.shade(MANDIBLE_F, gloss=0.5, under=0.3, power=10)
+        for s in (-1, 1):
+            pts = [Vector((s * 0.05, -0.25, BASE + 0.045)), Vector((s * 0.065, -0.30, BASE + 0.045)),
+                   Vector((s * 0.035, -0.335, BASE + 0.045))]
+            mb.add(kit.limb(pts, [0.022, 0.016, 0.006], sides=7), mand)
+            ik.compound_eye(mb, (s * 0.11, -0.23, BASE + 0.06), (0.016, 0.018, 0.015))
+            a0 = Vector((s * 0.09, -0.25, BASE + 0.06))
+            el_ = a0 + Vector((s * 0.05, -0.06, 0.02))
+            ik.antenna(mb, [a0, a0.lerp(el_, 0.5), el_], 0.006, 0.006, LEG, segs=3)
+            ik.antenna(mb, [el_, el_ + Vector((s * 0.025, -0.025, 0.0)), el_ + Vector((s * 0.05, -0.04, 0.0))], 0.005, 0.005,
+                       (0.12, 0.06, 0.03), segs=6, club=4, club_r=0.01)
+    else:
+        # head: broad, flat, wider than the pronotum, with raised side keels
+        mb.add(ik.body([(0, -0.31, BASE + 0.05, 0.0, 0.0), (0, -0.30, BASE + 0.055, 0.15, 0.04),
+                        (0, -0.23, BASE + 0.06, 0.19, 0.05), (0, -0.16, BASE + 0.06, 0.15, 0.045),
+                        (0, -0.13, BASE + 0.055, 0.0, 0.0)], sides=22, power=2.8), blk)
     mand = ik.shade(MANDIBLE, gloss=0.6, under=0.3, power=12, hi_col=(0.95, 0.65, 0.5))
-    for s in (-1, 1):
+    for s in (-1, 1) if not FEMALE else ():
         # mandible: out, forward, then curving in, with a mid tooth and a forked tip
         pts = [Vector((s * 0.09, -0.30, BASE + 0.05)), Vector((s * 0.15, -0.40, BASE + 0.07)),
                Vector((s * 0.15, -0.52, BASE + 0.10)), Vector((s * 0.10, -0.62, BASE + 0.12)),
@@ -79,8 +107,12 @@ def build():
             foot = Vector((s * fx, fy, 0.0))
             ik.leg(mb, [hip, knee, ankle, foot], [0.02, 0.017, 0.011, 0.005], LEG, tarsi=4, spines=3)
             feet.append((pair, foot))
-    return ik.ground_finish(mb, "StagBeetle", HIP, roughness=0.35, feet=feet)
+    if FEMALE:  # smaller all over, in the male's frame (feet stay on z = 0)
+        nh.transform(mb.bm, Matrix.Scale(FEMALE_SIZE, 4))
+        feet = [(pair, foot * FEMALE_SIZE) for pair, foot in feet]
+        return ik.ground_finish(mb, NAME, HIP * FEMALE_SIZE, roughness=0.35, feet=feet)
+    return ik.ground_finish(mb, NAME, HIP, roughness=0.35, feet=feet)
 
 
 if __name__ == "__main__":
-    nh.run(build, "StagBeetle", **ik.GROUND_VIEWS)
+    nh.run(build, NAME, **ik.GROUND_VIEWS)

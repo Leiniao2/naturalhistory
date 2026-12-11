@@ -14,10 +14,14 @@ voxel-remeshed surface with a little fur displacement; eyes, glands, nostrils,
 hooves, dewclaws, ears and antlers are crisp details on top.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/white_tailed_deer.py -- [--render out.png]
+--female: the doe (WhiteTailedDeerFemale.fbx, species.json femaleModel), drawn at the buck's
+scale beside him: no antlers (nor their burrs), a slimmer neck, and a little smaller overall
+(FEMALE_SCALE).
 
-Output: Assets/Resources/Models/Species/WhiteTailedDeer.fbx
+Usage:
+  blender --background --python tools/blender/white_tailed_deer.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/WhiteTailedDeer.fbx (WhiteTailedDeerFemale.fbx)
 """
 
 import math
@@ -40,6 +44,10 @@ ANTLER = (0.50, 0.40, 0.28)
 ANTLER_TIP = (0.76, 0.68, 0.54)
 EYE = (0.03, 0.02, 0.02)
 EYE_SHINE = (0.85, 0.85, 0.85)
+
+FEMALE = "--female" in sys.argv
+FEMALE_SCALE = 0.9  # a doe stands a little lower and is lighter than a buck
+NAME = "WhiteTailedDeerFemale" if FEMALE else "WhiteTailedDeer"
 
 
 # ---------------------------------------------------------------- shape helpers
@@ -155,7 +163,8 @@ def build():
         throat = nh.smoothstep(1.02, 1.08, co.z) * nh.smoothstep(0.0, -0.45, n.y + n.z * 0.3)
         return nh.lerp(c, WHITE, throat)
     body.add(nh.tube([(0, -0.18, 0.80), (0, -0.28, 0.88), (0, -0.37, 0.98), (0, -0.43, 1.10), (0, -0.46, 1.18)],
-                     [0.15, 0.13, 0.092, 0.072, 0.065], sides=18), neck_color)
+                     [0.13, 0.11, 0.08, 0.064, 0.06] if FEMALE else [0.15, 0.13, 0.092, 0.072, 0.065],
+                     sides=18), neck_color)  # the doe's neck slimmer (no rut swelling)
 
     # Head: skull, brow ridges over the eye sockets, cheeks, long muzzle, chin, nose pad
     def head_color(co, n):
@@ -221,6 +230,8 @@ def build():
                 mb.add(nh.tube([b, b + Vector((0, 0.008, -0.012)), b + Vector((0, 0.012, -0.022))],
                                [0.006, 0.005, 0.0], sides=5), HOOF, alpha=nh.HORN_ALPHA)
 
+        if FEMALE:
+            continue  # the doe has no antlers
         # antlers: burr at the pedicle, main beam back/out/up then forward, tapered tines
         # bone: darker than the tan coat at the burr, weathering pale up the tines
         antler_base = nh.contrast(ANTLER, COAT)
@@ -241,12 +252,14 @@ def build():
             mb.add(nh.tube([b, b.lerp(t, 0.2), mid, t.lerp(b, 0.15), t], [r, r * 0.9, r * 0.7, r * 0.35, 0.0], sides=8),
                    antler_color, alpha=nh.IVORY_ALPHA)
 
-    obj = mb.to_object("WhiteTailedDeer")
+    obj = mb.to_object(NAME)
     nh.ground_to_zero(obj)
+    if FEMALE:
+        obj.data.transform(Matrix.Scale(FEMALE_SCALE, 4))  # about the pivot on the ground
     return obj
 
 
 if __name__ == "__main__":
-    nh.run(build, "WhiteTailedDeer", ground=(0.38, 0.48, 0.26), views=((35, 25), (-90, 8), (20, 65), (200, 20)))
+    nh.run(build, NAME, ground=(0.38, 0.48, 0.26), views=((35, 25), (-90, 8), (20, 65), (200, 20)))
     if "--render" in sys.argv:
         render_closeups(sys.argv[sys.argv.index("--render") + 1], (0, -0.58, 1.30), 0.7, ((30, 10), (-80, 5)))

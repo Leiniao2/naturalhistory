@@ -37635,6 +37635,126 @@
   {
    "k": "Not applicable to this species: {0}",
    "v": "Non applicabile a questa specie: {0}"
+  },
+  {
+   "k": "Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.",
+   "v": "Radere al suolo {0}, conquistato in questo turno, invece di tenerlo: sparirà per sempre, per te e per il suo vecchio proprietario. Solo fino alla fine di questo turno."
+  },
+  {
+   "k": "Do away with this group for good, and get {0} EP back (what reproducing it costs).",
+   "v": "Eliminare per sempre questo gruppo e riavere {0} EP (quanto costa riprodurlo)."
+  },
+  {
+   "k": "Found a new habitat center here with this group of {0}?",
+   "v": "Fondare qui un nuovo centro di habitat con questo gruppo di {0}?"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here?",
+   "v": "Stabilire qui questo gruppo di {0} in un nuovo centro di habitat?"
+  },
+  {
+   "k": "Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+   "v": "Avere piccoli: un nuovo gruppo di {0} su una casella libera a tua scelta ({1} libere ora), per {2} EP."
+  },
+  {
+   "k": "Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+   "v": "Aprire l'albero evolutivo su questo gruppo, per farlo evolvere in una specie discendente ({0} di {1} pronte ora)."
+  },
+  {
+   "k": "Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn.",
+   "v": "Saltare questo turno: al prossimo animale in attesa di ordini. Può ancora ricevere ordini in questo turno."
+  },
+  {
+   "k": "On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.",
+   "v": "Al prossimo animale in attesa di ordini ({0} in attesa). Maiusc+clic o Maiusc+Invio termina comunque il turno."
+  },
+  {
+   "k": "End the turn: the world moves on, and you get {0} EP.",
+   "v": "Terminare il turno: il mondo va avanti e ricevi {0} EP."
+  },
+  {
+   "k": "Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.",
+   "v": "Mostrare lo strato {0}. Ogni strato ha animali e territorio propri: tenere il suolo non tiene il cielo sopra né le tane sotto."
+  },
+  {
+   "k": "Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+   "v": "Aprire l'albero evolutivo: da dove vengono le tue specie e in cosa possono evolversi ({0} dei tuoi gruppi possono evolversi ora)."
+  },
+  {
+   "k": "Geologic time: this period, the world's climate and the periods ahead.",
+   "v": "Tempo geologico: questo periodo, il clima del mondo e i periodi a venire."
+  },
+  {
+   "k": "The pause menu: save, load, settings and the encyclopedia (Esc).",
+   "v": "Il menu di pausa: salva, carica, impostazioni e l'enciclopedia (Esc)."
+  },
+  {
+   "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "Aprire le funzioni di {0}: le parti del corpo e le funzioni che acquisisce superandone i compiti ({1} di {2} acquisite)."
+  },
+  {
+   "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "Aprire i comportamenti di {0}: i comportamenti che acquisisce superandone i compiti ({1} di {2} acquisiti)."
+  },
+  {
+   "k": "Can't found a center here: {0}",
+   "v": "Impossibile fondare un centro qui: {0}"
+  },
+  {
+   "k": "Cost: {0} EP, and the group stays.",
+   "v": "Costo: {0} EP, e il gruppo resta."
+  },
+  {
+   "k": "Cost: this group, which settles down into the center for good.",
+   "v": "Costo: questo gruppo, che si stabilisce nel centro per sempre."
+  },
+  {
+   "k": "+{0} EP each turn",
+   "v": "+{0} EP a turno"
+  },
+  {
+   "k": "+{0} EP each turn, for the {1} landforms around it ({2})",
+   "v": "+{0} EP a turno, per le {1} forme del terreno intorno ({2})"
+  },
+  {
+   "k": "(+{0} of it from {1})",
+   "v": "(di cui +{0} da {1})"
+  },
+  {
+   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
+   "v": "Territorio: {0} caselle nello strato {1} e {2} negli altri ({3} non ancora tue)"
+  },
+  {
+   "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",
+   "v": "{0} specie di piante: i tuoi animali in stazione nella sua area recuperano il {1}% di PV in più a turno"
+  },
+  {
+   "k": "On its tile every animal is fed and takes no harm from unsuited ground",
+   "v": "Sulla sua casella ogni animale è nutrito e non subisce danni da terreno inadatto"
+  },
+  {
+   "k": "Bioworks can be built in its range, and widen it",
+   "v": "Nella sua area si possono costruire opere, che la allargano"
+  },
+  {
+   "k": "{0}: your young can be born on it and next to it",
+   "v": "{0}: i tuoi piccoli possono nascere su di esso e accanto"
+  },
+  {
+   "k": "{0}: your animals next to it are fed too",
+   "v": "{0}: anche i tuoi animali accanto sono nutriti"
+  },
+  {
+   "k": "{0}: moving onto it and the tiles next to it takes no action",
+   "v": "{0}: muoversi su di esso e sulle caselle vicine non costa azioni"
+  },
+  {
+   "k": "{0}: your animals on it and next to it take {1}% less damage",
+   "v": "{0}: i tuoi animali su di esso e accanto subiscono il {1}% di danni in meno"
+  },
+  {
+   "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
+   "v": "I centri di uno stesso strato devono distare più di {0} caselle. Un animale rivale che vi entra lo conquista."
   }
  ]
 }

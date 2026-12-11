@@ -39435,6 +39435,126 @@
   {
    "k": "Not applicable to this species: {0}",
    "v": "この種には適用されない：{0}"
+  },
+  {
+   "k": "Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.",
+   "v": "このターンに奪った{0}を、保持せずに破壊する：あなたにとっても元の持ち主にとっても永久に失われる。このターンが終わるまでのみ可能。"
+  },
+  {
+   "k": "Do away with this group for good, and get {0} EP back (what reproducing it costs).",
+   "v": "この群れを永久に処分し、{0} EPを取り戻す（繁殖にかかる分）。"
+  },
+  {
+   "k": "Found a new habitat center here with this group of {0}?",
+   "v": "この{0}の群れで、ここに新しい生息地センターを築きますか？"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here?",
+   "v": "この{0}の群れをここに定住させ、新しい生息地センターにしますか？"
+  },
+  {
+   "k": "Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+   "v": "子を産む：選んだ空きマスに{0}の新しい群れ（いま空きマス{1}）、{2} EP。"
+  },
+  {
+   "k": "Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+   "v": "この群れで進化系統樹を開き、子孫の種へ進化させる（いま可能{0}／{1}）。"
+  },
+  {
+   "k": "Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn.",
+   "v": "このターンは待機：命令待ちの次の動物へ。このターン中はまだ命令できる。"
+  },
+  {
+   "k": "On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.",
+   "v": "命令待ちの次の動物へ（残り{0}）。Shift+クリックまたはShift+Enterで、それでもターンを終える。"
+  },
+  {
+   "k": "End the turn: the world moves on, and you get {0} EP.",
+   "v": "ターンを終える：世界が進み、{0} EPを得る。"
+  },
+  {
+   "k": "Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.",
+   "v": "{0}の層を表示する。層ごとに動物と縄張りがある：地上を押さえても、その上の空や下の巣穴は押さえられない。"
+  },
+  {
+   "k": "Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+   "v": "進化系統樹を開く：あなたの種の由来と進化先（いま進化できる群れ{0}）。"
+  },
+  {
+   "k": "Geologic time: this period, the world's climate and the periods ahead.",
+   "v": "地質時代：現在の時代、世界の気候、これからの時代。"
+  },
+  {
+   "k": "The pause menu: save, load, settings and the encyclopedia (Esc).",
+   "v": "ポーズメニュー：セーブ、ロード、設定、百科事典（Esc）。"
+  },
+  {
+   "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "{0}の機能を開く：課題を果たすことで獲得する体の部位と機能（獲得済み{1}／{2}）。"
+  },
+  {
+   "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "{0}の行動を開く：課題を果たすことで獲得する行動（獲得済み{1}／{2}）。"
+  },
+  {
+   "k": "Can't found a center here: {0}",
+   "v": "ここにはセンターを築けない：{0}"
+  },
+  {
+   "k": "Cost: {0} EP, and the group stays.",
+   "v": "コスト：{0} EP、群れは残る。"
+  },
+  {
+   "k": "Cost: this group, which settles down into the center for good.",
+   "v": "コスト：この群れ。センターに永久に定住する。"
+  },
+  {
+   "k": "+{0} EP each turn",
+   "v": "毎ターン+{0} EP"
+  },
+  {
+   "k": "+{0} EP each turn, for the {1} landforms around it ({2})",
+   "v": "毎ターン+{0} EP、周囲の地形{1}種類による（{2}）"
+  },
+  {
+   "k": "(+{0} of it from {1})",
+   "v": "（うち+{0}は{1}による）"
+  },
+  {
+   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
+   "v": "縄張り：{1}の層で{0}マス、他の層で{2}（うち{3}はまだあなたのものではない）"
+  },
+  {
+   "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",
+   "v": "植物{0}種：範囲内で待機中のあなたの動物は毎ターンHPを{1}%多く回復する"
+  },
+  {
+   "k": "On its tile every animal is fed and takes no harm from unsuited ground",
+   "v": "そのマスでは、どの動物も餌に困らず、合わない地形による害も受けない"
+  },
+  {
+   "k": "Bioworks can be built in its range, and widen it",
+   "v": "範囲内に構造物を築ける。構造物は範囲を広げる"
+  },
+  {
+   "k": "{0}: your young can be born on it and next to it",
+   "v": "{0}：あなたの子はその上と隣のマスで生まれられる"
+  },
+  {
+   "k": "{0}: your animals next to it are fed too",
+   "v": "{0}：その隣にいるあなたの動物も餌に困らない"
+  },
+  {
+   "k": "{0}: moving onto it and the tiles next to it takes no action",
+   "v": "{0}：その上と隣のマスへの移動は行動を消費しない"
+  },
+  {
+   "k": "{0}: your animals on it and next to it take {1}% less damage",
+   "v": "{0}：その上と隣にいるあなたの動物が受けるダメージが{1}%減る"
+  },
+  {
+   "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
+   "v": "同じ層のセンター同士は{0}マスより離れていなければならない。ライバルの動物が踏み込むと奪われる。"
   }
  ]
 }

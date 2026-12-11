@@ -10,10 +10,14 @@ tuft gets the same treatment. Colour is painted procedurally afterwards, then
 crisp eyes, nose leather and whiskers are added on top.
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/lion.py -- [--render out.png]
+--female: the lioness (LionFemale.fbx, species.json femaleModel), drawn at the lion's scale
+beside him: no mane (plain tawny on the neck and chest), a slimmer neck, and the whole animal a
+little smaller (FEMALE_SCALE); the tail tuft stays.
 
-Output: Assets/Resources/Models/Species/Lion.fbx
+Usage:
+  blender --background --python tools/blender/lion.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/Lion.fbx (LionFemale.fbx)
 """
 
 import math
@@ -24,7 +28,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
+
+FEMALE = "--female" in sys.argv
+FEMALE_SCALE = 0.88  # a lioness is about this much shorter than a lion (and a third lighter)
+NAME = "LionFemale" if FEMALE else "Lion"
 
 COAT = (0.78, 0.58, 0.31)       # tawny gold
 COAT_DARK = (0.62, 0.43, 0.21)  # back line, ear backs
@@ -54,8 +62,10 @@ FACE = Vector((0, -1.06, 0.95))  # where the mane's locks start flowing from
 def front_leg(b, x, stride):
     """Shoulder blade, triceps, forearm and a big paw; stride moves the paw along y."""
     s = math.copysign(1, x)
-    # shoulder blade, raised a little above the back line
-    b.add(nh.tube([(x * 0.85, -0.34, 0.93), (x * 1.05, -0.47, 0.62)], [0.075, 0.08], sides=12,
+    # shoulder blade, raised a little above the back line (lower on the lioness, where no mane
+    # covers its top edge)
+    top = (x * 0.8, -0.36, 0.86) if FEMALE else (x * 0.85, -0.34, 0.93)
+    b.add(nh.tube([top, (x * 1.05, -0.47, 0.62)], [0.06 if FEMALE else 0.075, 0.08], sides=12,
                   scale_xy=(0.55, 1.0)), TAG_COAT)
     b.add(nh.ellipsoid((x * 1.08, -0.47, 0.55), (0.09, 0.11, 0.14)), TAG_COAT)        # triceps
     b.add(nh.tube([(x * 1.08, -0.50, 0.62), (x, -0.42, 0.38)], [0.10, 0.08], sides=12), TAG_COAT)  # upper arm
@@ -94,7 +104,8 @@ def torso(b):
     b.add(nh.ellipsoid((0, 0.12, 0.66), (0.18, 0.32, 0.20), subdivisions=4), TAG_COAT)   # loin, tucked
     b.add(nh.ellipsoid((0, 0.06, 0.50), (0.14, 0.27, 0.09)), TAG_COAT)                   # loose belly skin
     b.add(nh.ellipsoid((0, 0.42, 0.70), (0.19, 0.22, 0.20), subdivisions=4), TAG_COAT)   # croup
-    b.add(nh.tube([(0, -0.40, 0.80), (0, -0.62, 0.92), (0, -0.82, 0.97)], [0.19, 0.17, 0.14], sides=14),
+    neck_r = [0.16, 0.14, 0.12] if FEMALE else [0.19, 0.17, 0.14]  # the lioness's slimmer, sleeker neck
+    b.add(nh.tube([(0, -0.40, 0.80), (0, -0.62, 0.92), (0, -0.82, 0.97)], neck_r, sides=14),
           TAG_COAT)                                                                     # neck
 
 
@@ -283,7 +294,8 @@ def build():
     hind_leg(b, -0.15, 0.08)
     hind_leg(b, 0.15, -0.10)
     head(b)
-    mane_volume(b)
+    if not FEMALE:
+        mane_volume(b)
     tail(b)
     fused = b.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
     tags = vertex_tags(fused)
@@ -294,10 +306,12 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused)
     details(mb)
-    obj = mb.to_object("Lion")
+    obj = mb.to_object(NAME)
     nh.ground_to_zero(obj)
+    if FEMALE:
+        obj.data.transform(Matrix.Scale(FEMALE_SCALE, 4))  # about the pivot on the ground
     return obj
 
 
 if __name__ == "__main__":
-    nh.run(build, "Lion", ground=(0.55, 0.50, 0.30), views=((35, 25), (-90, 8), (20, 65)))
+    nh.run(build, NAME, ground=(0.55, 0.50, 0.30), views=((35, 25), (-90, 8), (20, 65)))

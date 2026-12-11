@@ -238,6 +238,9 @@ namespace NaturalHistory.Data
         public bool playable;
         public string model;          // optional Resources path of a map model, e.g. "Models/Species/ActinophrysSol"
         public string flightModel;    // optional: the same animal in flight, wings spread, for a flier that rests on the ground or water (shown when it takes off in the sky view)
+        public string femaleModel;    // optional: the female, where the sexes look very different (a peahen beside the peacock of "model"); every second member of a group is drawn with it
+        public string femaleFlightModel; // optional: the female's flightModel
+        public float femaleMapHip;    // the female's mapHip, where her model's height differs from the male's in shape (no train, no antlers); 0 = mapHip
         public bool mapGlide;         // Ground fliers that only glide (Coelurosauravus, Draco-like lizards): walk on level ground and uphill, glide down to lower tiles, never beat their wings
         public string mapStyle;       // ColonyStyle name: Drift, Fixed, Float, Ground, Soar, Swarm, Swim (default Drift)
         public string mapGait;        // Ground only: Walk (default), Hop, Slither or Run (gallops when travelling)

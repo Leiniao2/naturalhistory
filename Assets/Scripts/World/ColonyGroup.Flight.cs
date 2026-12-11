@@ -13,6 +13,10 @@ namespace NaturalHistory.World
     // secretarybird...) pace about their tile on foot, but go to another tile on the wing: they take
     // off, fly there in formation and land (Trip.fly), as a kingfisher leaves its perch.
     //
+    // Perchers (a Soar or Swarm style with a flight model: kingfishers, ladybirds, tsetse flies)
+    // sit still on the ground in their resting pose, wings folded or wing cases shut, and take off
+    // also to travel to another tile or to strike.
+    //
     // Gliders (species.json mapGlide: Coelurosauravus, Icarosaurus, Volaticotherium...) live on the
     // ground the same way and walk wherever the way is level or uphill; only when a move ends on a
     // lower tile do they launch, wings spread, and glide down to it in a straight, falling line
@@ -45,9 +49,10 @@ namespace NaturalHistory.World
 
         private bool Grounded => Style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed;
 
-        // a Soar flier modelled on its perch (SpeciesColonies: a flight model and Soar): on the wing
-        // only while it travels or strikes, or up in the sky
-        private bool Perches => Style == ColonyStyle.Soar && members.Count > 0 && members[0].perched;
+        // a Soar or Swarm flier modelled on its perch or the ground (SpeciesColonies: a flight model
+        // and Soar or Swarm; kingfishers, ladybirds): on the wing only while it travels or strikes,
+        // or up in the sky
+        private bool Perches => Style is ColonyStyle.Soar or ColonyStyle.Swarm && members.Count > 0 && members[0].perched;
 
         private bool CanFly
         {

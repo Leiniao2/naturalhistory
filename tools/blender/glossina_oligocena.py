@@ -11,9 +11,12 @@ that gives the discal cell its butcher's-cleaver ("hatchet") shape, the mark of 
 Faces -Y, pivot at the body centre (Swarm).
 
 Usage:
-  blender --background --python tools/blender/glossina_oligocena.py -- [--render out.png]
+  blender --background --python tools/blender/glossina_oligocena.py -- [--flight] [--render out.png]
 
 Output: Assets/Resources/Models/Species/GlossinaOligocena.fbx
+--flight: GlossinaOligocenaFlight.fbx, the same fly in flight: the wings spread out to the sides
+along X, a little swept back (what the map's wing beat swings), legs hanging loosely, the body
+tilted a little nose up.
 """
 
 import math
@@ -59,7 +62,7 @@ THX = Vector((0.0, -0.14, 0.06))
 ABD0 = Vector((0.0, 0.05, 0.03))
 
 
-def build():
+def build(flight=False):
     mb = nh.MeshBuilder()
     # head with large compound eyes
     mb.add(nh.uv_ellipsoid(HEAD, (0.085, 0.06, 0.075), segments=12, rings=8), THORAX)
@@ -92,15 +95,21 @@ def build():
             c = nh.lerp(c, BAND, 0.85)
         return nh.lerp(c, DARK, max(0.0, -n.z) * 0.3)
     mb.add(nh.uv_ellipsoid(ABD0 + Vector((0, 0.16, 0)), (0.1, 0.2, 0.065), segments=20, rings=14), abd)
-    # six legs
+    # six legs: standing, or in flight hanging loosely below the body, the hind pair trailing
     for sx in (-1, 1):
         for k, (dy, fy) in enumerate(((-0.2, -0.32), (-0.13, -0.08), (-0.06, 0.18))):
             hip = Vector((sx * 0.07, dy, 0.0))
-            knee = Vector((sx * 0.2, (dy + fy) * 0.5, 0.04))
-            foot = Vector((sx * 0.25, fy, -0.12))
+            if flight:
+                knee = Vector((sx * 0.12, dy + 0.03 * k, -0.07))
+                foot = Vector((sx * 0.10, dy + 0.06 + 0.07 * k, -0.17))
+            else:
+                knee = Vector((sx * 0.2, (dy + fy) * 0.5, 0.04))
+                foot = Vector((sx * 0.25, fy, -0.12))
             mb.add(nh.tube([hip, knee, foot], [0.014, 0.011, 0.006], sides=4), LEG)
-    # wings: folded flat over the abdomen, one over the other, just parted (scissors)
-    for sx, z, ang in ((1, 0.115, 6), (-1, 0.107, 6)):
+    # wings: folded flat over the abdomen, one over the other, just parted (scissors); in flight
+    # swung out from the shoulders to the sides, a little swept back
+    wings = ((1, 0.12, 72), (-1, 0.12, 72)) if flight else ((1, 0.115, 6), (-1, 0.107, 6))
+    for sx, z, ang in wings:
         pts = []
         n = 16
         L, W = 0.62, 0.13
@@ -118,7 +127,8 @@ def build():
             clean.pop()
         clean = [(x * sx, y, zz) for x, y, zz in clean]
         bm = nh.flat_panel(clean, thickness=0.005)
-        place = Matrix.Translation(Vector((sx * 0.005, -0.1, z))) @ Matrix.Rotation(math.radians(-ang * sx), 4, "Z")
+        shoulder = Vector((sx * 0.06, -0.17, z)) if flight else Vector((sx * 0.005, -0.1, z))
+        place = Matrix.Translation(shoulder) @ Matrix.Rotation(math.radians(-ang * sx), 4, "Z")
         nh.transform(bm, place)
         root = place @ Vector((0, 0, 0))
 
@@ -133,7 +143,9 @@ def build():
             return place @ Vector((sx * (outer + (inner - outer) * v), t * L, 0.0))
         for vbm, col in bee.vein_parts(pos, VEINS, 41 + sx, 0.0021, VEIN, VEIN_PALE, thickness=0.007):
             mb.add(vbm, col, smooth=False)
-    obj = mb.to_object("GlossinaOligocena", roughness=0.4)
+    if flight:
+        nh.transform(mb.bm, Matrix.Rotation(math.radians(-8), 4, "X"))  # a little nose up
+    obj = mb.to_object("GlossinaOligocenaFlight" if flight else "GlossinaOligocena", roughness=0.4)
     vs = obj.data.vertices
     lo = Vector((min(v.co.x for v in vs), min(v.co.y for v in vs), min(v.co.z for v in vs)))
     hi = Vector((max(v.co.x for v in vs), max(v.co.y for v in vs), max(v.co.z for v in vs)))
@@ -144,4 +156,8 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, "GlossinaOligocena", background=(0.30, 0.40, 0.30), views=((35, 30), (-90, 5), (0, 80)))
+    if "--flight" in sys.argv:
+        nh.run(lambda: build(flight=True), "GlossinaOligocenaFlight", background=(0.30, 0.40, 0.30),
+               views=((35, 25), (20, 70), (180, -35)))
+    else:
+        nh.run(build, "GlossinaOligocena", background=(0.30, 0.40, 0.30), views=((35, 30), (-90, 5), (0, 80)))

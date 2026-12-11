@@ -8,8 +8,9 @@ echinococcus_granulosus.py, spirometra_mansoni.py).
     between).
   * Paths: the worm's midline as an evenly sampled polyline. spiral_path() coils the
     ribbon outwards from the scolex (the turns spread as the ribbon widens, so they never
-    touch), meander_path() folds it back and forth in loops, curve_path() follows control
-    points. A real worm is metres long; coiling or folding it keeps the model compact so it
+    touch), meander_path() folds it back and forth in loops, serpentine_path() lays it out
+    stretched in long, gently S-waved runs with broad folds (the way it lies in the gut),
+    undulate() adds soft ripples up and down, curve_path() follows control points. A real worm is metres long; coiling or folding it keeps the model compact so it
     reads at map scale. The front end (neck and scolex) can lift off the coil.
   * strobila(): the flat ribbon swept along the path, proglottid by proglottid. Each
     proglottid is narrower at its front than at its back, so the margins have the typical
@@ -161,6 +162,61 @@ def meander_path(length, width_at, lane=1.4, gap=0.02, step=0.008, wiggle=0.04, 
         d = -d
         lane_i += 1
     return pts
+
+
+def serpentine_path(length, width_at, span=1.6, spacing=0.2, amp=0.3, waves=1.5, step=0.006,
+                    smooth=0.06, seed=0.0):
+    """The ribbon lying stretched out the way it lies in the gut: long, gently wavy runs along X
+    joined by broad, rounded folds, never a tight coil. span: length of a run; spacing: distance
+    between neighbouring runs (each fold's diameter; keep it well above the ribbon width);
+    amp: sideways S-wave amplitude as a fraction of spacing; waves: S-waves per run (an odd
+    number of half-waves keeps neighbouring runs in step). The runs vary a little in length,
+    spacing and phase, and the whole line is smoothed over `smooth`
+    so runs flow into folds without kinks. Pass it through warp() for a less regular lie."""
+    ctrl = []
+    y, d, s, i = 0.0, 1, 0.0, 0
+    while s < length + 0.3:
+        r = noise.noise(Vector((i * 1.7, seed, 0.3)))
+        ln = span * (1.0 + 0.2 * r)
+        gap = spacing * (1.0 + 0.18 * noise.noise(Vector((i * 2.3, seed, 1.1))))
+        # neighbouring runs wave roughly in step (as a folded ribbon does), never quite alike
+        ph = d * (seed * 0.7) + 0.7 * noise.noise(Vector((i * 0.9, seed, 2.7)))
+        x0 = -d * ln / 2 + d * 0.06 * span * r
+        n = max(4, int(ln / step))
+        for k in range(n):
+            t = k / n
+            env = math.sin(math.pi * t) ** 0.6   # waves die down into the folds
+            ctrl.append(Vector((x0 + d * ln * t,
+                                y + amp * spacing * env * math.sin(math.tau * waves * t + ph), 0.0)))
+        rr = gap / 2
+        cx = x0 + d * ln
+        m = max(6, int(math.pi * rr / step))
+        for k in range(m):
+            a = -math.pi / 2 + math.pi * k / m
+            ctrl.append(Vector((cx + d * rr * 1.25 * math.cos(a), y + rr + rr * math.sin(a), 0.0)))
+        s += ln + math.pi * rr * 1.1
+        y += gap
+        d = -d
+        i += 1
+    # moving-average smoothing (by point count, the points being evenly spaced)
+    win = max(1, int(smooth / step))
+    out = []
+    for k in range(len(ctrl)):
+        a, b = max(0, k - win), min(len(ctrl), k + win + 1)
+        out.append(sum(ctrl[a:b], Vector()) / (b - a))
+    return out
+
+
+def undulate(pts, amount=0.012, wavelength=0.35, seed=0.0):
+    """Soft up-and-down ripples along the ribbon (a limp, flexible worm lying on an uneven gut
+    lining, not a stiff tube resting on a table)."""
+    path = Path(pts)
+    out = []
+    for p, s in zip(path.pts, path.cum):
+        z = amount * (math.sin(math.tau * s / wavelength + seed)
+                      + 0.6 * noise.noise(Vector((s * 2.6 / wavelength, seed, 0.9))))
+        out.append(Vector((p.x, p.y, p.z + z)))
+    return out
 
 
 def tangle_path(length, width_at, radius=0.6, curl=0.25, bias=0.12, steer=8.0, step=0.008,

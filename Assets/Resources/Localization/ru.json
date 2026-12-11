@@ -38379,6 +38379,126 @@
   {
    "k": "Not applicable to this species: {0}",
    "v": "Не применимо к этому виду: {0}"
+  },
+  {
+   "k": "Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.",
+   "v": "Разрушить {0}, захваченный в этот ход, вместо того чтобы оставить себе: он исчезнет навсегда — и для вас, и для прежнего владельца. Только до конца этого хода."
+  },
+  {
+   "k": "Do away with this group for good, and get {0} EP back (what reproducing it costs).",
+   "v": "Навсегда избавиться от этой группы и вернуть {0} EP (столько стоит её размножение)."
+  },
+  {
+   "k": "Found a new habitat center here with this group of {0}?",
+   "v": "Основать здесь новый центр обитания этой группой ({0})?"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here?",
+   "v": "Поселить эту группу ({0}) здесь в новом центре обитания?"
+  },
+  {
+   "k": "Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+   "v": "Потомство: новая группа ({0}) на выбранной вами свободной клетке (сейчас свободно: {1}), за {2} EP."
+  },
+  {
+   "k": "Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+   "v": "Открыть эволюционное древо для этой группы, чтобы она эволюционировала в вид-потомок (готово сейчас: {0} из {1})."
+  },
+  {
+   "k": "Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn.",
+   "v": "Пропустить этот ход: к следующему животному, ждущему приказов. Ему всё ещё можно отдать приказ в этот ход."
+  },
+  {
+   "k": "On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.",
+   "v": "К следующему животному, ждущему приказов (ждут: {0}). Shift+щелчок или Shift+Enter всё равно завершает ход."
+  },
+  {
+   "k": "End the turn: the world moves on, and you get {0} EP.",
+   "v": "Завершить ход: мир идёт дальше, а вы получаете {0} EP."
+  },
+  {
+   "k": "Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.",
+   "v": "Показать слой «{0}». У каждого слоя свои животные и своя территория: владея землёй, вы не владеете небом над ней и норами под ней."
+  },
+  {
+   "k": "Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+   "v": "Открыть эволюционное древо: откуда произошли ваши виды и во что они могут эволюционировать (могут эволюционировать сейчас групп: {0})."
+  },
+  {
+   "k": "Geologic time: this period, the world's climate and the periods ahead.",
+   "v": "Геологическое время: этот период, климат мира и грядущие периоды."
+  },
+  {
+   "k": "The pause menu: save, load, settings and the encyclopedia (Esc).",
+   "v": "Меню паузы: сохранение, загрузка, настройки и энциклопедия (Esc)."
+  },
+  {
+   "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "Открыть функции вида «{0}»: части тела и функции, которые он обретает, выполняя их задачи (обретено {1} из {2})."
+  },
+  {
+   "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "Открыть поведение вида «{0}»: формы поведения, которые он обретает, выполняя их задачи (обретено {1} из {2})."
+  },
+  {
+   "k": "Can't found a center here: {0}",
+   "v": "Здесь нельзя основать центр: {0}"
+  },
+  {
+   "k": "Cost: {0} EP, and the group stays.",
+   "v": "Цена: {0} EP, и группа остаётся."
+  },
+  {
+   "k": "Cost: this group, which settles down into the center for good.",
+   "v": "Цена: эта группа, которая навсегда поселяется в центре."
+  },
+  {
+   "k": "+{0} EP each turn",
+   "v": "+{0} EP за ход"
+  },
+  {
+   "k": "+{0} EP each turn, for the {1} landforms around it ({2})",
+   "v": "+{0} EP за ход за формы рельефа вокруг — {1} ({2})"
+  },
+  {
+   "k": "(+{0} of it from {1})",
+   "v": "(из них +{0} благодаря «{1}»)"
+  },
+  {
+   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
+   "v": "Территория: {0} клеток на слое «{1}» и {2} на остальных (ещё не ваши: {3})"
+  },
+  {
+   "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",
+   "v": "Видов растений — {0}: ваши животные на стоянке в его пределах восстанавливают на {1}% ОЗ больше за ход"
+  },
+  {
+   "k": "On its tile every animal is fed and takes no harm from unsuited ground",
+   "v": "На его клетке любое животное сыто и не страдает от неподходящей местности"
+  },
+  {
+   "k": "Bioworks can be built in its range, and widen it",
+   "v": "В его пределах можно строить постройки, и они расширяют их"
+  },
+  {
+   "k": "{0}: your young can be born on it and next to it",
+   "v": "{0}: ваше потомство может рождаться на нём и рядом с ним"
+  },
+  {
+   "k": "{0}: your animals next to it are fed too",
+   "v": "{0}: ваши животные рядом с ним тоже сыты"
+  },
+  {
+   "k": "{0}: moving onto it and the tiles next to it takes no action",
+   "v": "{0}: перемещение на него и соседние клетки не тратит действий"
+  },
+  {
+   "k": "{0}: your animals on it and next to it take {1}% less damage",
+   "v": "{0}: ваши животные на нём и рядом получают на {1}% меньше урона"
+  },
+  {
+   "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
+   "v": "Центры одного слоя должны быть дальше {0} клеток друг от друга. Животное соперника, вошедшее в центр, захватывает его."
   }
  ]
 }

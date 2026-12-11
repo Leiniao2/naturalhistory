@@ -10,10 +10,14 @@ olive-yellow scattered with black spots (they darken in humid air); legs long, b
 with hooked claws.
 Faces -Y, pivot on the ground (feet at z = 0).
 
-Usage:
-  blender --background --python tools/blender/dynastes_hercules.py -- [--render out.png]
+--female: the female (HerculesBeetleFemale.fbx, species.json femaleModel), drawn at the male's
+scale beside him: much shorter (about 6-7 cm, no horns at all), a lower, rougher pronotum, and
+dull dark brown-black elytra, finely pitted and set with short reddish-brown hairs.
 
-Output: Assets/Resources/Models/Species/HerculesBeetle.fbx
+Usage:
+  blender --background --python tools/blender/dynastes_hercules.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/HerculesBeetle.fbx (HerculesBeetleFemale.fbx)
 """
 
 import math
@@ -24,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_b3_insects_living_kit as ik  # noqa: E402
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
 
 BLACK = (0.035, 0.03, 0.028)
 OLIVE = (0.62, 0.55, 0.22)
@@ -34,6 +38,12 @@ HAIR = (0.50, 0.24, 0.10)
 BASE = 0.08
 HIP = BASE + 0.012
 EL0, EL1 = -0.02, 0.50
+
+FEMALE = "--female" in sys.argv
+NAME = "HerculesBeetleFemale" if FEMALE else "HerculesBeetle"
+FEMALE_SIZE = 0.8                       # her body against his (without his horns)
+HEN_DARK = (0.09, 0.06, 0.045)          # her dull brown-black
+HEN_HAIR = (0.30, 0.16, 0.08)
 
 
 def gloss_black(co, n):
@@ -52,7 +62,19 @@ def elytra_col(co, n):
     return nh.lerp(c, (1, 1, 0.9), max(0.0, n.dot(ik.LIGHT_DIR)) ** 12 * 0.4)
 
 
+def rough_col(co, n):
+    """The female's dull, pitted, hairy brown-black: dark punctures and reddish hair tufts."""
+    v = Vector(co)
+    c = nh.lerp(HEN_DARK, HEN_HAIR, max(0.0, noise.noise(v * 40.0)) * 0.9)
+    if noise.noise(v * 70.0 + Vector((5, 1, 2))) > 0.35:
+        c = (0.03, 0.02, 0.015)                    # pits
+    c = nh.lerp(c, nh.lerp(c, (0, 0, 0), 0.5), max(0.0, -n.z) * 0.5)
+    return nh.lerp(c, (0.8, 0.7, 0.6), max(0.0, n.dot(ik.LIGHT_DIR)) ** 6 * 0.12)
+
+
 def build():
+    if FEMALE:
+        return build_female()
     mb = nh.MeshBuilder()
     # elytra: broad high dome
     mb.add(ik.body([(0, EL0, BASE + 0.07, 0.0, 0.0), (0, EL0 + 0.02, BASE + 0.09, 0.18, 0.10),
@@ -85,6 +107,11 @@ def build():
         ik.antenna(mb, [(s * 0.06, -0.30, BASE + 0.035), (s * 0.10, -0.34, BASE + 0.03), (s * 0.12, -0.35, BASE + 0.04)],
                    0.006, 0.006, (0.25, 0.12, 0.06), segs=5, club=2, club_r=0.013)
     feet = []
+    add_legs(mb, feet, BLACK)
+    return ik.ground_finish(mb, NAME, HIP, roughness=0.3, feet=feet)
+
+
+def add_legs(mb, feet, col):
     legs = [(-0.15, (0.24, -0.20, 0.14), (0.32, -0.30), 0),
             (0.03, (0.27, -0.02, 0.13), (0.38, 0.02), 1),
             (0.14, (0.26, 0.22, 0.14), (0.32, 0.46), 2)]
@@ -94,10 +121,34 @@ def build():
             knee = Vector((s * kx, ky, BASE + kz))
             ankle = Vector((s * (fx - 0.03), fy - (0.06 if pair == 0 else -0.04 if pair == 2 else 0.0), 0.03))
             foot = Vector((s * fx, fy, 0.0))
-            ik.leg(mb, [hip, knee, ankle, foot], [0.024, 0.02, 0.013, 0.006], BLACK, tarsi=4, spines=2)
+            ik.leg(mb, [hip, knee, ankle, foot], [0.024, 0.02, 0.013, 0.006], col, tarsi=4, spines=2)
             feet.append((pair, foot))
-    return ik.ground_finish(mb, "HerculesBeetle", HIP, roughness=0.3, feet=feet)
+
+
+def build_female():
+    """No horns: the same broad, domed body, lower in front, dull and hairy; the head a plain
+    rounded shield with a tiny bump."""
+    mb = nh.MeshBuilder()
+    mb.add(ik.body([(0, EL0, BASE + 0.07, 0.0, 0.0), (0, EL0 + 0.02, BASE + 0.09, 0.18, 0.10),
+                    (0, 0.12, BASE + 0.10, 0.22, 0.13), (0, 0.32, BASE + 0.09, 0.21, 0.12),
+                    (0, 0.46, BASE + 0.06, 0.13, 0.08), (0, EL1, BASE + 0.04, 0.0, 0.0)], sides=28, power=2.2),
+           lambda co, n: (0.02, 0.015, 0.01) if abs(co.x) < 0.006 and co.z > BASE + 0.15 else rough_col(co, n))
+    mb.add(ik.body([(0, -0.19, BASE + 0.06, 0.0, 0.0), (0, -0.17, BASE + 0.07, 0.13, 0.07),
+                    (0, -0.09, BASE + 0.085, 0.18, 0.10), (0, 0.0, BASE + 0.085, 0.18, 0.10),
+                    (0, 0.03, BASE + 0.08, 0.0, 0.0)], sides=24, power=2.1), rough_col)
+    mb.add(nh.uv_ellipsoid((0, -0.235, BASE + 0.05), (0.07, 0.06, 0.045), 16, 10), rough_col)
+    mb.add(nh.uv_ellipsoid((0, -0.255, BASE + 0.085), (0.015, 0.015, 0.012), 8, 6), rough_col)  # the small head tubercle
+    for s in (-1, 1):
+        ik.compound_eye(mb, (s * 0.06, -0.245, BASE + 0.055), (0.017, 0.019, 0.015))
+        ik.antenna(mb, [(s * 0.055, -0.28, BASE + 0.035), (s * 0.09, -0.32, BASE + 0.03), (s * 0.11, -0.33, BASE + 0.04)],
+                   0.006, 0.006, (0.25, 0.12, 0.06), segs=5, club=2, club_r=0.012)
+    feet = []
+    add_legs(mb, feet, HEN_DARK)
+    # smaller all over, in the male's frame (feet stay on z = 0)
+    nh.transform(mb.bm, Matrix.Scale(FEMALE_SIZE, 4))
+    feet = [(pair, foot * FEMALE_SIZE) for pair, foot in feet]
+    return ik.ground_finish(mb, NAME, HIP * FEMALE_SIZE, roughness=0.6, feet=feet)
 
 
 if __name__ == "__main__":
-    nh.run(build, "HerculesBeetle", **ik.GROUND_VIEWS)
+    nh.run(build, NAME, **ik.GROUND_VIEWS)

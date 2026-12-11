@@ -8,13 +8,17 @@ purple-maroon breast with two bold white-and-black vertical bars, warm buff
 flanks, a dark olive-brown back and a raised tail.
 
 Usage:
-  blender --background --python tools/blender/mandarin_duck.py -- [--flight] [--render out.png]
+  blender --background --python tools/blender/mandarin_duck.py -- [--flight] [--female] [--render out.png]
 
 Output: Assets/Resources/Models/Species/MandarinDuck.fbx
 Faces -Y, pivot at the WATERLINE (z = 0); only the keel sits below it. ~0.55 long.
 --flight: MandarinDuckFlight.fbx, in flight (nh_flight): neck stretched out level, the sails
 laid flat, feet tucked under the tail, fast pointed wings spread (dark olive-brown, a blue-green
 speculum with a white trailing edge), pivot at the body centre.
+--female: the duck (MandarinDuckFemale.fbx / MandarinDuckFemaleFlight.fbx, species.json
+femaleModel / femaleFlightModel), the same shape without sails or crest: a soft grey head with a
+white eye-ring and a thin white stripe running back from it, a pale throat, a greyish bill with a
+pale nail, grey-brown back, a brown breast and flanks dappled with pale spots, a whitish belly.
 """
 
 import math
@@ -43,6 +47,16 @@ BILL = (0.90, 0.08, 0.08)
 NAIL = (0.99, 0.88, 0.78)
 EYE = (0.05, 0.03, 0.02)
 BLUE = (0.16, 0.22, 0.52)
+
+FEMALE = "--female" in sys.argv
+HEN_GREY = (0.46, 0.45, 0.43)
+HEN_CROWN = (0.30, 0.29, 0.27)
+HEN_BROWN = (0.42, 0.34, 0.25)
+HEN_BACK = (0.30, 0.27, 0.21)
+HEN_SPOT = (0.86, 0.80, 0.68)
+HEN_BELLY = (0.90, 0.88, 0.82)
+HEN_BILL = (0.48, 0.44, 0.42)
+HEN_NAIL = (0.80, 0.66, 0.58)
 
 BODY_C = Vector((0.0, 0.01, 0.032))
 BODY_R = (0.098, 0.245, 0.068)
@@ -112,6 +126,53 @@ def head_color(co, n):
     return crown if d.z > band_z else face
 
 
+def hen_body_color(co, n):
+    # brown breast and flanks dappled with pale spots, whitish low on the belly
+    col = HEN_BROWN
+    spot = math.sin(co.y * 75.0 + co.z * 20.0) * math.sin(co.z * 85.0 + co.x * 40.0)
+    if co.z < BODY_C.z + 0.05 and co.y < 0.12 and spot > 0.45:
+        col = nh.lerp(col, HEN_SPOT, 0.8)
+    col = nh.lerp(col, HEN_BELLY, nh.smoothstep(BODY_C.z - 0.01, BODY_C.z - 0.05, co.z) * nh.smoothstep(0.1, -0.05, co.y))
+    # plain grey-brown back, darker rump and tail coverts
+    col = nh.lerp(col, HEN_BACK, nh.smoothstep(0.78, 0.93, n.z))
+    col = nh.lerp(col, OLIVE_DARK, nh.smoothstep(0.15, 0.21, co.y) * 0.7)
+    return nh.lerp(col, BUFF_DARK, nh.smoothstep(0.004, -0.015, co.z) * 0.5)
+
+
+def hen_head_color(co, n):
+    d = co - HEAD
+    # soft grey, darker on the crown, a pale throat and chin
+    col = nh.lerp(HEN_GREY, HEN_CROWN, nh.smoothstep(0.01, 0.035, d.z))
+    return nh.lerp(col, HEN_BELLY, nh.smoothstep(-0.015, -0.04, d.z) * nh.smoothstep(0.02, -0.03, d.y) * 0.8)
+
+
+def inside_hen_head(p):
+    d = p - HEAD
+    return (d.x / HEAD_R[0]) ** 2 + (d.y / HEAD_R[1]) ** 2 + (d.z / HEAD_R[2]) ** 2 < 1.0
+
+
+def build_hen_head(mb):
+    """The duck's head at HEAD: round, no crest, a white eye-ring and stripe, a grey bill."""
+    # the slight bushy nape of the duck: a soft swelling, not the drake's crest
+    mb.add(nh.ellipsoid(HEAD, HEAD_R, subdivisions=3), hen_head_color)
+    mb.add(nh.ellipsoid(HEAD + Vector((0, 0.022, -0.006)), (0.036, 0.046, 0.04), subdivisions=3), hen_head_color)
+    for sx in (-1, 1):
+        eye = surface_point(inside_hen_head, HEAD + Vector((0, -0.02, 0.004)), (sx, -0.25, 0))
+        out = Vector((sx, -0.25, 0)).normalized()
+        # white eye-ring, then the thin white stripe curving back and down from it
+        mb.add(nh.ellipsoid(eye - out * 0.005, (0.0125, 0.0125, 0.0125), subdivisions=2), WHITE)
+        pts = []
+        for k in range(5):
+            t = k / 4
+            p = surface_point(inside_hen_head, HEAD + Vector((0, -0.006 + 0.058 * t, 0.003 - 0.014 * t)), (sx, 0, 0.05))
+            pts.append(p + Vector((sx * 0.001, 0, 0)))
+        mb.add(nh.tube(pts, [0.006, 0.0055, 0.005, 0.004, 0.0], sides=6, scale_xy=(0.3, 1.0)), WHITE)
+        mb.add(nh.ellipsoid(eye, (0.009, 0.009, 0.009), subdivisions=1), EYE)
+    bill = [HEAD + Vector((0, -0.045, -0.006)), HEAD + Vector((0, -0.07, -0.013)), HEAD + Vector((0, -0.088, -0.02))]
+    mb.add(nh.tube(bill, [0.017, 0.012, 0.007], sides=6, scale_xy=(1.0, 0.7)), HEN_BILL)
+    mb.add(nh.ellipsoid(HEAD + Vector((0, -0.09, -0.02)), (0.008, 0.006, 0.005), subdivisions=1), HEN_NAIL)
+
+
 def make_sail(side):
     """Fan-shaped upright feather: straight leading edge, curved notched outer edge, dark trailing rim.
     Outline is (y_back, height) in the feather's own plane."""
@@ -138,7 +199,7 @@ def build():
     for v in body.verts:
         if v.co.y > 0.1:
             v.co.z += (v.co.y - 0.1) ** 2 * 2.2
-    mb.add(body, body_color)
+    mb.add(body, hen_body_color if FEMALE else body_color)
 
     # Raised, pointed tail
     mb.add(nh.tube([(0, 0.2, 0.07), (0, 0.26, 0.1), (0, 0.31, 0.13)], [0.035, 0.022, 0.0], sides=8,
@@ -150,6 +211,14 @@ def build():
             return nh.lerp(OLIVE, BLUE, nh.smoothstep(0.12, 0.16, co.y) * nh.smoothstep(0.4, -0.1, n.z))
         mb.add(nh.ellipsoid((sx * 0.03, 0.1, 0.086), (0.03, 0.125, 0.018), subdivisions=3,
                             rotation=Matrix.Rotation(sx * 0.15, 3, "Y")), wing_col)
+
+    if FEMALE:
+        # the duck: no breast bars or sails; a grey-brown neck, the plain head
+        neck = [(0, -0.14, 0.05), (0, -0.175, 0.09), (0, -0.195, 0.125), (0, -0.207, 0.15)]
+        mb.add(nh.tube(neck, [0.055, 0.045, 0.04, 0.038], sides=12, cap_start=False),
+               lambda co, n: nh.lerp(HEN_BROWN, HEN_GREY, nh.smoothstep(0.07, 0.13, co.z)))
+        build_hen_head(mb)
+        return mb.to_object("MandarinDuckFemale", roughness=0.55)
 
     # Two bold white bars edged in black on each side of the breast, hugging the body surface
     for sx in (-1, 1):
@@ -282,12 +351,12 @@ def build_flight():
     for v in body.verts:
         if v.co.y > 0.1:
             v.co.z += (v.co.y - 0.1) ** 2 * 0.8
-    mb.add(body, body_color)
+    mb.add(body, hen_body_color if FEMALE else body_color)
     mb.add(nh.tube([(0, 0.2, 0.05), (0, 0.27, 0.06), (0, 0.33, 0.065)], [0.035, 0.022, 0.0], sides=8,
                    scale_xy=(1.0, 0.4)), OLIVE_DARK)
 
-    # The white breast bars, as on the swimming bird
-    for sx in (-1, 1):
+    # The white breast bars and the sails, as on the swimming bird (not on the duck)
+    for sx in (-1, 1) if not FEMALE else ():
         for y0 in (-0.118, -0.092):
             for col, rad, out in ((BLACK, 0.017, -0.007), (WHITE, 0.0115, 0.002)):
                 pts = [surface_point(inside_body, Vector((0, y0, -0.002 + 0.092 * k / 6)), (sx, 0, 0)) + Vector((sx * out, 0, 0))
@@ -295,7 +364,7 @@ def build_flight():
                 mb.add(nh.tube(pts, [rad * (0.5 if k in (0, 6) else 1.0) for k in range(7)], sides=6, scale_xy=(0.35, 1.0)), col)
 
     # The sails laid down flat against the back
-    for sx in (-1, 1):
+    for sx in (-1, 1) if not FEMALE else ():
         for bm, col in make_sail(sx):
             nh.transform(bm, Matrix.Translation((0, 0, 0.085)) @ Matrix.Scale(0.3, 4, (0, 0, 1)) @ Matrix.Translation((0, 0, -0.085)))
             mb.add(bm, col, smooth=False)
@@ -304,9 +373,10 @@ def build_flight():
     shift = Vector((0, -0.12, -0.095))
     neck = [(0, -0.17, 0.045), (0, -0.23, 0.055), (0, -0.29, 0.065), (0, -0.315, 0.068)]
     mb.add(nh.tube(neck, [0.05, 0.043, 0.039, 0.038], sides=12, cap_start=False),
-           lambda co, n: nh.lerp(MAROON, ORANGE, nh.smoothstep(-0.2, -0.27, co.y)))
+           lambda co, n: nh.lerp(HEN_BROWN, HEN_GREY, nh.smoothstep(-0.2, -0.27, co.y)) if FEMALE else
+           nh.lerp(MAROON, ORANGE, nh.smoothstep(-0.2, -0.27, co.y)))
     head = nh.MeshBuilder()
-    build_head(head)
+    (build_hen_head if FEMALE else build_head)(head)
     nh.transform(head.bm, Matrix.Translation(shift))
     mb.add(head.bm)
 
@@ -325,11 +395,13 @@ def build_flight():
 
     # pivot at the body centre
     nh.transform(mb.bm, Matrix.Translation(-BODY_C))
-    return mb.to_object("MandarinDuckFlight", roughness=0.55)
+    return mb.to_object(NAME + "Flight", roughness=0.55)
 
+
+NAME = "MandarinDuckFemale" if FEMALE else "MandarinDuck"
 
 if __name__ == "__main__":
     if "--flight" in sys.argv:
-        nh.run(build_flight, "MandarinDuckFlight", views=((35, 25), (20, 70), (180, -35)))
+        nh.run(build_flight, NAME + "Flight", views=((35, 25), (20, 70), (180, -35)))
     else:
-        nh.run(build, "MandarinDuck", ground=(0.22, 0.42, 0.50), views=((40, 25), (-90, 5), (25, 65)))
+        nh.run(build, NAME, ground=(0.22, 0.42, 0.50), views=((40, 25), (-90, 5), (25, 65)))

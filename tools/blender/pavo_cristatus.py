@@ -10,14 +10,20 @@ shimmering green-bronze fan studded with "eyes" (deep blue centres ringed turquo
 bronze). Built with nh_pal_bird.py (+ nh_birds_ratites_kit.py for the train and crest).
 Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/pavo_cristatus.py -- [--render out.png]
+--female: the peahen (PavoCristatusFemale.fbx, species.json femaleModel), drawn at the peacock's
+scale beside him: a little smaller, brown-grey with fine pale scalloping above, a whitish face
+and throat with a dark stripe through the eye, a metallic green lower neck, a whitish belly, a
+short brown tail with no train and a small brown crest edged green.
 
-Output: Assets/Resources/Models/Species/PavoCristatus.fbx
+Usage:
+  blender --background --python tools/blender/pavo_cristatus.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/PavoCristatus.fbx (PavoCristatusFemale.fbx)
 """
 
 import math
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,14 +43,31 @@ WHITE = (0.95, 0.95, 0.92)
 
 SPEC = nb.Spec(
     name="PavoCristatus",
-    body=(0.13, 0.24, 0.15), body_z=0.55, body_pitch=4,
-    neck_len=0.30, neck_r=0.055, neck_lean=12, head_r=0.055,
+    body=(0.13, 0.24, 0.15), body_z=0.41, body_pitch=4,
+    neck_len=0.23, neck_r=0.055, neck_lean=16, head_r=0.057,
     beak_len=0.06, beak_h=0.03, beak_w=0.025, beak_hook=0.1,
-    leg_len=0.42, leg_r=0.022, thigh_r=0.06, toe_len=0.08,
+    leg_len=0.28, leg_r=0.024, thigh_r=0.07, toe_len=0.08,
     wing=0.24, tail=0.0,
     plumage=BLUE, back=GREEN, pale=BLUE_DEEP, head_col=BLUE, wing_col=WING,
     beak_col=(0.72, 0.66, 0.55), leg_col=(0.55, 0.52, 0.50), eye_r=0.012, shaggy=0.3,
     voxel=0.008, max_tris=7000, ground=(0.45, 0.42, 0.30),
+)
+
+# the peahen: brown-grey, whitish below and on the face, a metallic green lower neck
+HEN_BROWN = (0.40, 0.33, 0.25)
+HEN_DARK = (0.24, 0.19, 0.14)
+HEN_PALE = (0.86, 0.82, 0.74)
+HEN_GREEN = (0.10, 0.40, 0.30)
+HEN_WING = (0.46, 0.38, 0.28)
+
+HEN = replace(
+    SPEC, name="PavoCristatusFemale",
+    body=(0.13, 0.215, 0.145), body_z=0.38, body_pitch=2,
+    neck_len=0.21, neck_r=0.052, neck_lean=16, head_r=0.054, beak_len=0.055, beak_h=0.028, beak_w=0.023,
+    leg_len=0.26, leg_r=0.022, thigh_r=0.065, toe_len=0.075,
+    wing=0.22, tail=0.08,
+    plumage=HEN_BROWN, back=HEN_DARK, pale=HEN_PALE, head_col=HEN_GREEN, wing_col=HEN_WING,
+    shaggy=0.3,
 )
 
 LEAN = math.radians(18)   # the fan leans back from vertical
@@ -91,14 +114,77 @@ def feather(root, d, perp, n, length, width):
     return shells
 
 
+def head_of(obj, spec):
+    """The head centre of a finished nb.build() bird."""
+    vs = obj.data.vertices
+    head_y = min(v.co.y for v in vs) + spec.beak_len + spec.head_r * 0.75
+    near = [v.co.z for v in vs if abs(v.co.y - head_y) < 0.02]
+    return Vector((0, head_y, max(near) - spec.head_r))
+
+
+def crest(mb, head, r, length, shaft, tip):
+    """A little fan of bare shafts with coloured tips on top of the head."""
+    for k in range(6):
+        a = math.radians(-25 + 10 * k)
+        r0 = head + Vector((0, r * 0.1, r * 0.8))
+        end = r0 + Vector((length * math.sin(a * 1.6), 0.02 * length / 0.09, length * math.cos(a * 1.6)))
+        mb.add(nh.tube([tuple(r0), tuple(end)], [0.003, 0.002], sides=4), shaft)
+        mb.add(nh.ellipsoid(tuple(end), (0.006, 0.012, 0.010), subdivisions=1), tip)
+
+
+def build_hen():
+    s = HEN
+    obj = nb.build(s)
+    bx, by, bz = s.body
+    head = head_of(obj, s)
+    neck_base = s.body_z + bz * 0.35
+
+    def paint(co, n, c):
+        if abs(c[0] - s.beak_col[0]) < 0.03 and abs(c[2] - s.beak_col[2]) < 0.03:
+            return None
+        if co.z < s.leg_len * 0.8:
+            return None
+        d = co - head
+        on_head = d.length < s.head_r * 1.5
+        if on_head:
+            # brown crown and nape; whitish face and throat with a dark stripe through the eye
+            if d.z > s.head_r * 0.45 or d.y > s.head_r * 0.6:
+                return HEN_BROWN
+            if abs(co.x) > s.head_r * 0.45 and abs(d.z - s.head_r * 0.15) < s.head_r * 0.13 and d.y > -s.head_r * 0.7:
+                return HEN_DARK
+            return HEN_PALE
+        if co.z > neck_base + bz * 0.25 and co.y < -by * 0.55:
+            # the neck: pale throat running down into metallic green, browner at the nape
+            green = nh.lerp(HEN_GREEN, (0.05, 0.25, 0.20), 0.5 * max(0.0, noise.noise(co * 70)))
+            green = nh.lerp(green, HEN_BROWN, nh.smoothstep(0.3, 0.8, n.y))
+            return nh.lerp(green, HEN_PALE, nh.smoothstep(head.z - s.head_r * 2.2, head.z - s.head_r * 0.8, co.z))
+        # whitish belly and breast below; brown-grey above, finely scalloped paler
+        if n.z < -0.25 and co.y < by * 0.5:
+            return nh.lerp(HEN_PALE, HEN_BROWN, 0.25 * max(0.0, noise.noise(co * 60)))
+        if abs(c[0] - HEN_WING[0]) < 0.06 and abs(c[2] - HEN_WING[2]) < 0.06:
+            bar = math.sin(co.y * 120) > 0.5
+            col = nh.lerp(HEN_WING, HEN_DARK, 0.45 if bar else 0.0)
+            return nh.lerp(col, (0.30, 0.22, 0.14), nh.smoothstep(by * 0.4, by * 0.9, co.y))
+        scallop = math.sin(co.y * 150 + math.sin(co.x * 120) * 2.0) > 0.6
+        base = nh.lerp(HEN_BROWN, (0.20, 0.24, 0.18), nh.smoothstep(-by * 0.2, -by * 0.7, co.y) * 0.6)  # a green-glossed dark breast
+        col = nh.lerp(base, (0.62, 0.55, 0.44), 0.35 if scallop else 0.0)
+        return nh.lerp(col, HEN_DARK, 0.25 * max(0.0, noise.noise(co * 50)))
+    kit.repaint(obj, paint)
+
+    mb = nh.MeshBuilder()
+    # the short, broad, rounded brown tail (no train), a third of the body's length, held level
+    tail = nh.ellipsoid((0, 0, 0), (0.06, 0.08, 0.016), subdivisions=3, rotation=Matrix.Rotation(-0.08, 3, "X"))
+    nh.transform(tail, Matrix.Translation((0, by * 0.85 + 0.05, s.body_z + bz * 0.2)))
+    mb.add(tail, lambda co, n: nh.lerp(HEN_DARK, HEN_BROWN, 0.4 * max(0.0, noise.noise(co * 60))))
+    # a small crest of chestnut plumes
+    crest(mb, head, s.head_r, 0.06, (0.30, 0.24, 0.18), (0.42, 0.28, 0.16))
+    return kit.attach(obj, mb)
+
+
 def build():
     obj = nb.build(SPEC)
     bx, by, bz = SPEC.body
-    vs = obj.data.vertices
-    ymin = min(v.co.y for v in vs)
-    head_y = ymin + SPEC.beak_len + SPEC.head_r * 0.75
-    near = [v.co.z for v in vs if abs(v.co.y - head_y) < 0.02]
-    head = Vector((0, head_y, max(near) - SPEC.head_r))
+    head = head_of(obj, SPEC)
 
     def paint(co, n, c):
         if abs(c[0] - SPEC.beak_col[0]) < 0.03 and abs(c[2] - SPEC.beak_col[2]) < 0.03:
@@ -145,14 +231,12 @@ def build():
         for bm, col in feather(root + fan_n * 0.012, d, perp, nn, length, 0.064):
             mb.add(bm, col)
     # crest: a little fan of bare shafts with blue tips
-    for k in range(6):
-        a = math.radians(-25 + 10 * k)
-        r0 = head + Vector((0, SPEC.head_r * 0.1, SPEC.head_r * 0.8))
-        tip = r0 + Vector((0.09 * math.sin(a * 1.6), 0.02, 0.09 * math.cos(a * 1.6)))
-        mb.add(nh.tube([tuple(r0), tuple(tip)], [0.003, 0.002], sides=4), (0.15, 0.20, 0.30))
-        mb.add(nh.ellipsoid(tuple(tip), (0.006, 0.012, 0.010), subdivisions=1), BLUE)
+    crest(mb, head, SPEC.head_r, 0.09, (0.15, 0.20, 0.30), BLUE)
     return kit.attach(obj, mb)
 
 
 if __name__ == "__main__":
-    nh.run(build, SPEC.name, ground=SPEC.ground, views=((35, 20), (-90, 5), (150, 35)))
+    if "--female" in sys.argv:
+        nh.run(build_hen, HEN.name, ground=HEN.ground, views=((35, 20), (-90, 5), (150, 35)))
+    else:
+        nh.run(build, SPEC.name, ground=SPEC.ground, views=((35, 20), (-90, 5), (150, 35)))

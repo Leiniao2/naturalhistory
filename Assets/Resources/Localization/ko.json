@@ -37687,6 +37687,126 @@
   {
    "k": "Not applicable to this species: {0}",
    "v": "이 종에는 적용되지 않음: {0}"
+  },
+  {
+   "k": "Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.",
+   "v": "이번 턴에 빼앗은 {0}을(를) 차지하지 않고 파괴한다: 나에게도 원래 주인에게도 영영 사라진다. 이번 턴이 끝날 때까지만 가능."
+  },
+  {
+   "k": "Do away with this group for good, and get {0} EP back (what reproducing it costs).",
+   "v": "이 무리를 영영 없애고 {0} EP를 돌려받는다(번식에 드는 만큼)."
+  },
+  {
+   "k": "Found a new habitat center here with this group of {0}?",
+   "v": "이 {0} 무리로 이곳에 새 서식 중심지를 세울까요?"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here?",
+   "v": "이 {0} 무리를 이곳에 정착시켜 새 서식 중심지로 만들까요?"
+  },
+  {
+   "k": "Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+   "v": "새끼 낳기: 고른 빈 칸에 {0}의 새 무리(지금 빈 칸 {1}개), {2} EP."
+  },
+  {
+   "k": "Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+   "v": "이 무리로 진화 계통수를 열어 후손 종으로 진화시킨다(지금 가능 {0}/{1})."
+  },
+  {
+   "k": "Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn.",
+   "v": "이번 턴 쉬기: 명령을 기다리는 다음 동물로. 이번 턴에 여전히 명령할 수 있다."
+  },
+  {
+   "k": "On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.",
+   "v": "명령을 기다리는 다음 동물로(대기 {0}). Shift+클릭 또는 Shift+Enter로 그래도 턴을 끝낸다."
+  },
+  {
+   "k": "End the turn: the world moves on, and you get {0} EP.",
+   "v": "턴 끝내기: 세계가 흘러가고 {0} EP를 얻는다."
+  },
+  {
+   "k": "Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.",
+   "v": "{0} 층을 보여 준다. 층마다 동물과 영역이 따로 있다: 땅을 차지해도 그 위의 하늘이나 아래의 굴은 차지하지 못한다."
+  },
+  {
+   "k": "Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+   "v": "진화 계통수 열기: 내 종의 기원과 진화할 수 있는 종(지금 진화할 수 있는 무리 {0})."
+  },
+  {
+   "k": "Geologic time: this period, the world's climate and the periods ahead.",
+   "v": "지질 시대: 이번 시대, 세계의 기후, 다가올 시대."
+  },
+  {
+   "k": "The pause menu: save, load, settings and the encyclopedia (Esc).",
+   "v": "일시 정지 메뉴: 저장, 불러오기, 설정, 백과사전(Esc)."
+  },
+  {
+   "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "{0}의 기능 열기: 과제를 해내며 얻는 몸의 부위와 기능(획득 {1}/{2})."
+  },
+  {
+   "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "{0}의 행동 열기: 과제를 해내며 얻는 행동(획득 {1}/{2})."
+  },
+  {
+   "k": "Can't found a center here: {0}",
+   "v": "여기에는 중심지를 세울 수 없음: {0}"
+  },
+  {
+   "k": "Cost: {0} EP, and the group stays.",
+   "v": "비용: {0} EP, 무리는 남는다."
+  },
+  {
+   "k": "Cost: this group, which settles down into the center for good.",
+   "v": "비용: 이 무리. 중심지에 영영 정착한다."
+  },
+  {
+   "k": "+{0} EP each turn",
+   "v": "매 턴 +{0} EP"
+  },
+  {
+   "k": "+{0} EP each turn, for the {1} landforms around it ({2})",
+   "v": "매 턴 +{0} EP, 주변 지형 {1}가지 덕분({2})"
+  },
+  {
+   "k": "(+{0} of it from {1})",
+   "v": "(그중 +{0}은 {1} 덕분)"
+  },
+  {
+   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
+   "v": "영역: {1} 층에서 {0}칸, 다른 층에서 {2}칸(그중 {3}칸은 아직 내 것이 아님)"
+  },
+  {
+   "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",
+   "v": "식물 {0}종: 범위 안에서 주둔한 내 동물은 매 턴 HP를 {1}% 더 회복한다"
+  },
+  {
+   "k": "On its tile every animal is fed and takes no harm from unsuited ground",
+   "v": "그 칸에서는 모든 동물이 먹이 걱정이 없고 맞지 않는 지형의 피해도 받지 않는다"
+  },
+  {
+   "k": "Bioworks can be built in its range, and widen it",
+   "v": "범위 안에 구조물을 지을 수 있으며, 구조물은 범위를 넓힌다"
+  },
+  {
+   "k": "{0}: your young can be born on it and next to it",
+   "v": "{0}: 내 새끼가 그 칸과 옆 칸에서 태어날 수 있다"
+  },
+  {
+   "k": "{0}: your animals next to it are fed too",
+   "v": "{0}: 그 옆에 있는 내 동물도 먹이 걱정이 없다"
+  },
+  {
+   "k": "{0}: moving onto it and the tiles next to it takes no action",
+   "v": "{0}: 그 칸과 옆 칸으로 이동할 때 행동을 쓰지 않는다"
+  },
+  {
+   "k": "{0}: your animals on it and next to it take {1}% less damage",
+   "v": "{0}: 그 칸과 옆 칸에 있는 내 동물은 피해를 {1}% 덜 받는다"
+  },
+  {
+   "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
+   "v": "같은 층의 중심지끼리는 {0}칸보다 멀리 떨어져야 한다. 경쟁자의 동물이 들어오면 빼앗긴다."
   }
  ]
 }

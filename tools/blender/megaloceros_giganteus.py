@@ -9,13 +9,18 @@ short tail. Coat reconstructed from cave paintings: pale fawn with a dark
 collar band across the shoulders and a dark stripe down the hump.
 Built with nh_neo_quad.py. Faces -Y, pivot on the ground.
 
-Usage:
-  blender --background --python tools/blender/megaloceros_giganteus.py -- [--render out.png]
+--female: the hind (MegalocerosGiganteusFemale.fbx, species.json femaleModel), drawn at the
+stag's scale beside him: no antlers, about a tenth smaller, a slimmer neck without the throat
+beard, a lower shoulder hump, the collar band fainter (as on the cave paintings of hinds).
 
-Output: Assets/Resources/Models/Species/MegalocerosGiganteus.fbx
+Usage:
+  blender --background --python tools/blender/megaloceros_giganteus.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/MegalocerosGiganteus.fbx (MegalocerosGiganteusFemale.fbx)
 """
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,5 +41,17 @@ SPEC = q.Spec(
     pattern=q.collar((0.28, 0.20, 0.13), -0.75, -0.42, amount=0.8), shag=0.006, voxel=0.017,
 )
 
+HIND = replace(
+    SPEC, name="MegalocerosGiganteusFemale",
+    leg_f=0.84, leg_h=0.82, length=0.72, girth=(0.175, 0.23),
+    hump=0.30,
+    leg_r=(0.05, 0.06),
+    neck_len=0.42, neck_r=(0.14, 0.085),
+    head_len=0.38, head_r=(0.075, 0.09), snout_r=(0.04, 0.05),
+    ear_size=0.095, beard=0.0, tail_len=0.13,
+    antler=0.0,
+    pattern=q.collar((0.28, 0.20, 0.13), -0.75, -0.42, amount=0.45),
+)
+
 if __name__ == "__main__":
-    q.main(SPEC)
+    q.main(HIND if "--female" in sys.argv else SPEC)

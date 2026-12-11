@@ -67,6 +67,8 @@ namespace NaturalHistory.World
 
         private static string NameOf(Player player, string id) =>
             player?.Faction?.abilities?.FirstOrDefault(a => a.id == id)?.name ?? id;
+        // ... in the player's language, for the UI
+        public static string Name(Player player, string id) => Loc.T(NameOf(player, id));
 
         // ---------- Where a group stands ----------
 
@@ -426,6 +428,17 @@ namespace NaturalHistory.World
             if (gondwana > 0f && TerritoryManager.Instance != null)
                 ep += Mathf.RoundToInt(gondwana * AssemblyShare * TerritoryManager.Instance.Income(player));
             return ep;
+        }
+
+        // gondwana_assembly: how many more EP a turn Income would bring once a new habitat center
+        // bringing `income` is founded (for the Found button's tip)
+        public const string GondwanaAssembly = "gondwana_assembly";
+        public static int AssemblyExtra(Player player, int income)
+        {
+            float gondwana = Share(player, GondwanaAssembly);
+            if (gondwana <= 0f || TerritoryManager.Instance == null) return 0;
+            int now = TerritoryManager.Instance.Income(player);
+            return Mathf.RoundToInt(gondwana * AssemblyShare * (now + income)) - Mathf.RoundToInt(gondwana * AssemblyShare * now);
         }
 
         // What a milestone's EP are multiplied by: burgess_shale for meeting each rival, landfall_pioneers for the first landfall

@@ -36735,6 +36735,126 @@
   {
    "k": "Not applicable to this species: {0}",
    "v": "Für diese Art nicht anwendbar: {0}"
+  },
+  {
+   "k": "Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.",
+   "v": "{0} zerstören, das du in dieser Runde übernommen hast, statt es zu behalten: Es ist für immer weg, für dich und für seinen alten Besitzer. Nur bis diese Runde endet."
+  },
+  {
+   "k": "Do away with this group for good, and get {0} EP back (what reproducing it costs).",
+   "v": "Diese Gruppe für immer aufgeben und {0} EP zurückerhalten (was ihre Vermehrung kostet)."
+  },
+  {
+   "k": "Found a new habitat center here with this group of {0}?",
+   "v": "Hier mit dieser Gruppe {0} ein neues Lebensraumzentrum gründen?"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here?",
+   "v": "Diese Gruppe {0} hier in einem neuen Lebensraumzentrum sesshaft machen?"
+  },
+  {
+   "k": "Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+   "v": "Nachwuchs: eine neue Gruppe {0} auf einem freien Feld deiner Wahl (gerade {1} frei), für {2} EP."
+  },
+  {
+   "k": "Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+   "v": "Den Stammbaum für diese Gruppe öffnen, um sie zu einer Nachfahrenart zu entwickeln ({0} von {1} jetzt bereit)."
+  },
+  {
+   "k": "Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn.",
+   "v": "Diese Runde aussetzen: weiter zum nächsten Tier, das auf Befehle wartet. Es kann in dieser Runde trotzdem noch Befehle bekommen."
+  },
+  {
+   "k": "On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.",
+   "v": "Weiter zum nächsten Tier, das auf Befehle wartet ({0} warten). Umschalt+Klick oder Umschalt+Enter beendet die Runde trotzdem."
+  },
+  {
+   "k": "End the turn: the world moves on, and you get {0} EP.",
+   "v": "Runde beenden: Die Welt zieht weiter, und du erhältst {0} EP."
+  },
+  {
+   "k": "Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.",
+   "v": "Die Ebene {0} zeigen. Jede Ebene hat eigene Tiere und ein eigenes Gebiet: Wer den Boden hält, hält nicht den Himmel darüber oder die Baue darunter."
+  },
+  {
+   "k": "Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+   "v": "Den Stammbaum öffnen: woher deine Arten stammen und wozu sie sich entwickeln können ({0} deiner Gruppen können sich jetzt entwickeln)."
+  },
+  {
+   "k": "Geologic time: this period, the world's climate and the periods ahead.",
+   "v": "Erdzeitalter: diese Periode, das Klima der Welt und die kommenden Perioden."
+  },
+  {
+   "k": "The pause menu: save, load, settings and the encyclopedia (Esc).",
+   "v": "Das Pausenmenü: Speichern, Laden, Einstellungen und die Enzyklopädie (Esc)."
+  },
+  {
+   "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "Die Funktionen von {0} öffnen: die Körperteile und Funktionen, die es erwirbt, indem es ihre Aufgaben erfüllt ({1} von {2} erworben)."
+  },
+  {
+   "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "Das Verhalten von {0} öffnen: die Verhaltensweisen, die es erwirbt, indem es ihre Aufgaben erfüllt ({1} von {2} erworben)."
+  },
+  {
+   "k": "Can't found a center here: {0}",
+   "v": "Hier kann kein Zentrum gegründet werden: {0}"
+  },
+  {
+   "k": "Cost: {0} EP, and the group stays.",
+   "v": "Kosten: {0} EP, und die Gruppe bleibt."
+  },
+  {
+   "k": "Cost: this group, which settles down into the center for good.",
+   "v": "Kosten: diese Gruppe, die sich für immer im Zentrum niederlässt."
+  },
+  {
+   "k": "+{0} EP each turn",
+   "v": "+{0} EP jede Runde"
+  },
+  {
+   "k": "+{0} EP each turn, for the {1} landforms around it ({2})",
+   "v": "+{0} EP jede Runde, für die {1} Landschaftsformen ringsum ({2})"
+  },
+  {
+   "k": "(+{0} of it from {1})",
+   "v": "(davon +{0} durch {1})"
+  },
+  {
+   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
+   "v": "Gebiet: {0} Felder in der Ebene {1} und {2} in den anderen ({3} noch nicht deine)"
+  },
+  {
+   "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",
+   "v": "{0} Pflanzenarten: deine verharrenden Tiere in seinem Bereich heilen jede Runde {1} % mehr ihrer LP"
+  },
+  {
+   "k": "On its tile every animal is fed and takes no harm from unsuited ground",
+   "v": "Auf seinem Feld ist jedes Tier satt und nimmt keinen Schaden durch ungeeigneten Boden"
+  },
+  {
+   "k": "Bioworks can be built in its range, and widen it",
+   "v": "In seinem Bereich können Bauwerke errichtet werden, und sie erweitern ihn"
+  },
+  {
+   "k": "{0}: your young can be born on it and next to it",
+   "v": "{0}: Dein Nachwuchs kann auf ihm und daneben geboren werden"
+  },
+  {
+   "k": "{0}: your animals next to it are fed too",
+   "v": "{0}: Deine Tiere daneben sind ebenfalls satt"
+  },
+  {
+   "k": "{0}: moving onto it and the tiles next to it takes no action",
+   "v": "{0}: Bewegung auf das Zentrum und die Felder daneben kostet keine Aktion"
+  },
+  {
+   "k": "{0}: your animals on it and next to it take {1}% less damage",
+   "v": "{0}: Deine Tiere auf ihm und daneben erleiden {1} % weniger Schaden"
+  },
+  {
+   "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
+   "v": "Zentren einer Ebene müssen mehr als {0} Felder auseinanderliegen. Betritt ein Tier eines Rivalen das Zentrum, übernimmt es dieses."
   }
  ]
 }

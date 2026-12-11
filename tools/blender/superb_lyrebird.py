@@ -6,10 +6,14 @@ the classic lyre: two broad S-curved outer feathers banded chestnut with pale
 notches, framing a fan of fine silvery filamentous plumes that arch outward.
 The tail leans back a little so it still reads from a high map camera.
 
-Usage:
-  blender --background --python tools/blender/superb_lyrebird.py -- [--render out.png]
+--female: the female (SuperbLyrebirdFemale.fbx, species.json femaleModel), drawn at the male's
+scale beside him: a little smaller and plainer brown, her long tail of ordinary broad brown
+feathers (no lyre-shaped outer feathers, no silvery filamentous fan) trailing back and down.
 
-Output: Assets/Resources/Models/Species/SuperbLyrebird.fbx (faces -Y, pivot at the feet)
+Usage:
+  blender --background --python tools/blender/superb_lyrebird.py -- [--female] [--render out.png]
+
+Output: Assets/Resources/Models/Species/SuperbLyrebird.fbx (SuperbLyrebirdFemale.fbx; faces -Y, pivot at the feet)
 """
 
 import math
@@ -35,6 +39,12 @@ NOTCH = (0.86, 0.78, 0.62)     # pale translucent notches in the lyrate feathers
 FEATHER_EDGE = (0.16, 0.08, 0.04)
 SILVER = (0.86, 0.88, 0.92)
 SILVER_DARK = (0.48, 0.50, 0.56)
+
+FEMALE = "--female" in sys.argv
+NAME = "SuperbLyrebirdFemale" if FEMALE else "SuperbLyrebird"
+HEN_TAIL = (0.27, 0.17, 0.10)
+HEN_TAIL_DARK = (0.17, 0.10, 0.06)
+HEN_SCALE = 0.93               # the female is a little smaller
 
 TAIL_TILT = math.radians(-22)  # lean the tail back (+Y) so it shows from above
 TAIL_BASE = Vector((0.0, 0.24, 0.50))
@@ -138,6 +148,29 @@ def build():
             mb.add(nh.tube([foot, (foot + tip) / 2 + Vector((0, 0, 0.01)), tip], [0.016, 0.012, 0.0], sides=4), LEG)
         mb.add(nh.tube([foot, foot + Vector((0, 0.07, -0.005))], [0.012, 0.0], sides=4), LEG)  # hind toe
 
+    if FEMALE:
+        # ---- her plain tail: a long, narrow fan of broad brown feathers trailing back and a
+        # little down from the rump, the outer ones shorter
+        count = 8
+        for i in range(count):
+            u = (i + 0.5) / count * 2 - 1       # -1..1 across the tail
+            length = 0.62 - 0.12 * abs(u) + rng.uniform(-0.02, 0.02)
+            ctrl = [(u * 0.03, 0.22, 0.52 + 0.004 * i),
+                    (u * 0.08, 0.22 + length * 0.35, 0.50),
+                    (u * 0.15, 0.22 + length * 0.7, 0.43),
+                    (u * 0.20, 0.22 + length, 0.35)]
+            path = bezier(*ctrl, 10)
+            widths = [0.04 + 0.04 * math.sin(min(1.0, k / 8) * math.pi * 0.6) for k in range(10)]
+            widths[-1] = 0.045
+            mb.add(ribbon(path, widths, thickness=0.012, plane_normal=Vector((0, -0.25, 1)).normalized()),
+                   param_color(path, lambda t, co: nh.lerp(HEN_TAIL, HEN_TAIL_DARK, nh.smoothstep(0.7, 1.0, t))),
+                   smooth=False)
+        obj = mb.to_object(NAME)
+        nh.ground_to_zero(obj)
+        for v in obj.data.vertices:
+            v.co *= HEN_SCALE
+        return obj
+
     # ---- tail: two lyrate outer feathers
     for sx in (-1, 1):
         ctrl = [(sx * 0.03, 0.24, 0.50), (sx * 0.30, 0.30, 0.75), (sx * 0.06, 0.34, 1.15), (sx * 0.24, 0.30, 1.42)]
@@ -195,5 +228,5 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, "SuperbLyrebird", ground=(0.25, 0.38, 0.22),
+    nh.run(build, NAME, ground=(0.25, 0.38, 0.22),
            views=((35, 25), (-90, 8), (20, 65)))

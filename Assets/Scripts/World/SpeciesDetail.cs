@@ -26,11 +26,13 @@ namespace NaturalHistory.World
             def != null && !string.IsNullOrEmpty(def.model) && def.kingdom != "Protista" &&
             !SpeciesColonies.IsCephalopod(def) && string.IsNullOrEmpty(def.flightModel);
 
-        public static Texture2D NormalMap(SpeciesDefinition def)
+        // `model`: another model of the species (its femaleModel) instead of its own
+        public static Texture2D NormalMap(SpeciesDefinition def, string model = null)
         {
             if (!Eligible(def)) return null;
-            if (!normalMaps.TryGetValue(def.model, out var map))
-                normalMaps[def.model] = map = ContentPacks.Load<Texture2D>(def.model + "_N");
+            model ??= def.model;
+            if (!normalMaps.TryGetValue(model, out var map))
+                normalMaps[model] = map = ContentPacks.Load<Texture2D>(model + "_N");
             return map;
         }
 
@@ -39,23 +41,24 @@ namespace NaturalHistory.World
         public static float Strength(SpeciesDefinition def) => AnimalFur.Feathered(def) ? 0f : 1f;
 
         // Sets the detail normal map on a renderer's property block (strength 0 when there is none)
-        public static void ApplyNormalMap(MaterialPropertyBlock block, SpeciesDefinition def, float strength = 1f)
+        public static void ApplyNormalMap(MaterialPropertyBlock block, SpeciesDefinition def, float strength = 1f, string model = null)
         {
-            var map = NormalMap(def);
+            var map = NormalMap(def, model);
             if (map != null) block.SetTexture(DetailNormalId, map);
             block.SetFloat(DetailStrengthId, map != null ? strength : 0f);
         }
 
         // { LOD0, LOD1, LOD2 } (LOD2 may be missing), or null when the species has no LODs
-        public static Mesh[] Lods(SpeciesDefinition def, Mesh lod0)
+        public static Mesh[] Lods(SpeciesDefinition def, Mesh lod0, string model = null)
         {
             if (!Eligible(def) || lod0 == null) return null;
-            if (!lods.TryGetValue(def.model, out var set))
+            model ??= def.model;
+            if (!lods.TryGetValue(model, out var set))
             {
-                var lod1 = LoadMesh(def.model + "_LOD1");
-                var lod2 = LoadMesh(def.model + "_LOD2");
+                var lod1 = LoadMesh(model + "_LOD1");
+                var lod2 = LoadMesh(model + "_LOD2");
                 set = lod1 == null ? null : lod2 == null ? new[] { lod0, lod1 } : new[] { lod0, lod1, lod2 };
-                lods[def.model] = set;
+                lods[model] = set;
             }
             return set;
         }

@@ -855,9 +855,16 @@ namespace NaturalHistory.World
 
         // A protist's mesh with its flagella and cilia marked so they beat, a cephalopod's with its
         // arms and tentacles marked so they writhe (FlagellaMeshes)
-        private static Mesh LoadMesh(SpeciesDefinition def)
+        private static Mesh LoadMesh(SpeciesDefinition def) => LoadMesh(def, def.model);
+
+        // ...its female's (species.json femaleModel), prepared the same way; null if it has none
+        private static Mesh FemaleMesh(SpeciesDefinition def) =>
+            string.IsNullOrEmpty(def.femaleModel) ? null : LoadMesh(def, def.femaleModel);
+
+        private static Mesh LoadMesh(SpeciesDefinition def, string model)
         {
-            var mesh = LoadMesh(def.model);
+            var mesh = LoadMesh(model);
+            if (mesh == null) return null;
             return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : IsCephalopod(def) ? FlagellaMeshes.ForArms(mesh)
                  : Crawls(def) ? LimbMeshes.For(mesh, FusedLegs(def)) : mesh;
         }
@@ -1087,9 +1094,13 @@ namespace NaturalHistory.World
             float meshSpan = anyAxis ? Mathf.Max(size.x, size.y, size.z) : Mathf.Max(size.x, size.z);
             float schoolSpeed = rng.NextDouble() < 0.5 ? 0.18f : -0.18f; // Swim: radians per second
             float halfSpan = Mathf.Max(-mesh.bounds.min.x, mesh.bounds.max.x);
-            // a flier modelled sitting on its perch (a kingfisher on its stump), with a flight model:
-            // it sits still there, and takes to the air only to travel, strike or rise into the sky
-            bool perched = style == ColonyStyle.Soar && !string.IsNullOrEmpty(def.flightModel);
+            // a flier modelled sitting on its perch (a kingfisher on its stump, a beetle on the ground
+            // with its wing cases shut), with a flight model: it sits still there, and takes to the
+            // air only to travel, strike or rise into the sky
+            bool perched = style is ColonyStyle.Soar or ColonyStyle.Swarm && !string.IsNullOrEmpty(def.flightModel);
+            // the female and her flight model, where she looks quite different (species.json femaleModel)
+            var femaleMesh   = FemaleMesh(def);
+            var femaleFlight = femaleMesh != null && !string.IsNullOrEmpty(def.femaleFlightModel) ? LoadMesh(def.femaleFlightModel) : null;
             float flapAmplitude = style switch
             {
                 ColonyStyle.Soar  => SoarFlap,
@@ -1100,6 +1111,11 @@ namespace NaturalHistory.World
 
             for (int i = 0; i < count; i++)
             {
+                // every second member the female where the sexes differ (stable across redraws);
+                // drawn at the male's scale, so she keeps her size beside him
+                bool female = femaleMesh != null && (i & 1) == 1;
+                var body    = female ? femaleMesh : mesh;
+                float bodyHalf = female ? Mathf.Max(-body.bounds.min.x, body.bounds.max.x) : halfSpan;
                 // One member in the middle, the rest scattered around it
                 float angle = (i / (float)Mathf.Max(1, count - 1) + R(-0.06f, 0.06f)) * Mathf.PI * 2f;
                 float dist  = i == 0 ? 0f : colonyRadius * R(0.55f, 1f);
@@ -1122,20 +1138,20 @@ namespace NaturalHistory.World
                         member.axis  = level ? Vector3.up : new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
                         member.baseRotation = level ? Quaternion.Euler(0f, R(0f, 360f), 0f) : Quaternion.identity;
                         // protists swim with their flagella or crawl on pseudopods (ColonyGroup.Microbes)
-                        member.microbe = ColonyGroup.MicrobeOf(def, mesh, out oozes, out member.swimAxis);
+                        member.microbe = ColonyGroup.MicrobeOf(def, body, out oozes, out member.swimAxis);
                         if (member.microbe == ColonyGroup.Microbe.None) break;
                         member.radius   = colonyRadius * 1.1f;
-                        member.lashRate = FlagellaMeshes.Rate(mesh);
+                        member.lashRate = FlagellaMeshes.Rate(body);
                         if (member.microbe == ColonyGroup.Microbe.Flagellate) { member.speed = span * R(0.6f, 0.9f); break; }
                         member.speed = span * R(0.1f, 0.16f);
-                        pos.y = -mesh.bounds.min.y * (span / meshSpan) * 0.95f; // on the floor
+                        pos.y = -body.bounds.min.y * (span / meshSpan) * 0.95f; // on the floor
                         break;
-                    case ColonyStyle.Swarm:
+                    case ColonyStyle.Swarm when !perched:
                         pos   *= 0.8f;
                         pos.y  = SwarmHeight + R(-0.12f, 0.12f);
                         break;
-                    case ColonyStyle.Soar when perched:
-                        pos.y          = -mesh.bounds.min.y * (span / meshSpan); // on the ground
+                    case ColonyStyle.Soar or ColonyStyle.Swarm when perched:
+                        pos.y          = -body.bounds.min.y * (span / meshSpan); // on the ground
                         member.perched = true;
                         break;
                     case ColonyStyle.Soar:
@@ -1147,7 +1163,7 @@ namespace NaturalHistory.World
                     case ColonyStyle.Swim:
                         // the whole school circles the same way, about three quarters above the
                         // surface (the opaque tile would hide anything deeper), at slightly different depths
-                        pos.y         = (-mesh.bounds.min.y - 0.25f * size.y) * (span / meshSpan) + R(0f, 0.02f);
+                        pos.y         = (-body.bounds.min.y - 0.25f * body.bounds.size.y) * (span / meshSpan) + R(0f, 0.02f);
                         member.radius = i == 0 ? colonyRadius * 0.35f : dist;
                         member.speed  = schoolSpeed * R(0.9f, 1.1f);
                         member.phase  = angle;
@@ -1170,42 +1186,42 @@ namespace NaturalHistory.World
                 go.transform.localRotation = member.baseRotation;
                 go.transform.localScale    = Vector3.one * (span / meshSpan);
                 var filter = go.AddComponent<MeshFilter>();
-                filter.sharedMesh = mesh;
+                filter.sharedMesh = body;
                 var mr = go.AddComponent<MeshRenderer>(); // no collider: clicks reach the hex below
                 mr.sharedMaterial = material;
                 if (!CastsShadow(def)) mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 var block = new MaterialPropertyBlock();
-                if (FlagellaMeshes.Beats(mesh) && member.microbe != ColonyGroup.Microbe.Amoeba) block.SetFloat(LashId, FlagellaMeshes.Rate(mesh)); // an amoeba's fine pseudopods don't whip
+                if (FlagellaMeshes.Beats(body) && member.microbe != ColonyGroup.Microbe.Amoeba) block.SetFloat(LashId, FlagellaMeshes.Rate(body)); // an amoeba's fine pseudopods don't whip
                 if (oozes)
                 {
-                    var cellBounds = mesh.bounds;
+                    var cellBounds = body.bounds;
                     block.SetVector(OozeId, new Vector4(ColonyGroup.OozeAmount, member.phase, ColonyGroup.OozeRate, 1f));
                     block.SetVector(OozeBodyId, new Vector4(cellBounds.center.x, cellBounds.center.y, cellBounds.center.z,
                                                             Mathf.Max(cellBounds.extents.x, cellBounds.extents.z)));
                 }
                 if (ArmWalkerGroups.Contains(def.group ?? ""))
                 {
-                    var b = mesh.bounds;
+                    var b = body.bounds;
                     bool rows = def.group == "Brittle star";
                     block.SetVector(ArmsId, new Vector4(rows ? 0.32f : 0.16f, member.phase, (rows ? 0.55f : 0.28f) * R(0.9f, 1.1f), rows ? 0.07f : 0.05f));
                     block.SetVector(ArmsBodyId, new Vector4(b.center.x, b.min.y, b.center.z, Mathf.Max(b.extents.x, b.extents.z)));
                 }
                 float v = R(0.92f, 1.06f);
                 block.SetColor("_Color", new Color(v, v * R(0.97f, 1.02f), v * R(0.94f, 1.0f)));
-                block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, mesh));
-                block.SetVector(CreatureId, CreatureFlags(mesh));
-                SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def)); // baked scales/wrinkles, if the species has them
-                if (ColonyGroup.HasJaw(mesh)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(mesh)); } // its mouth opens (ColonyGroup.Jaw)
+                block.SetVector(AnimalFur.FurId, AnimalFur.Of(def, body));
+                block.SetVector(CreatureId, CreatureFlags(body));
+                SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def), female ? def.femaleModel : null); // baked scales/wrinkles, if the species has them
+                if (ColonyGroup.HasJaw(body)) { member.hasJaw = true; block.SetVector(JawBoundsId, ColonyGroup.JawBounds(body)); } // its mouth opens (ColonyGroup.Jaw)
                 if (def.wingBeat > 0f && flapAmplitude > 0f && !perched)
                 {
-                    block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * halfSpan);
-                    block.SetFloat(FlapSpanId, halfSpan);
+                    block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * bodyHalf);
+                    block.SetFloat(FlapSpanId, bodyHalf);
                     member.flapRate      = def.wingBeat * R(0.9f, 1.1f) * Mathf.PI * 2f;
                     member.flapAmplitude = member.airFlapAmplitude = def.wingFlap > 0f ? def.wingFlap : flapAmplitude;
                     if (def.finZone is { Length: 2 })
                     {
                         // fractions from the snout (max z: models face +Z) to the tail
-                        var b = mesh.bounds;
+                        var b = body.bounds;
                         float len = b.size.z;
                         block.SetVector(FlapZoneId, new Vector4(b.max.z - def.finZone[1] * len, b.max.z - def.finZone[0] * len, 0.05f * len, 1f));
                     }
@@ -1220,11 +1236,11 @@ namespace NaturalHistory.World
                     // a flier that walks, swims or sits in its colony: still in the colony, beating
                     // its wings once it takes off in the sky view (ColonyGroup.Flight)
                     // its flight model, wings spread, is swapped in on take-off and beats them
-                    var flight = string.IsNullOrEmpty(def.flightModel) ? null : LoadMesh(def.flightModel);
-                    float wingHalf = flight != null ? Mathf.Max(-flight.bounds.min.x, flight.bounds.max.x) : halfSpan;
+                    var flight = female && femaleFlight != null ? femaleFlight : string.IsNullOrEmpty(def.flightModel) ? null : LoadMesh(def.flightModel);
+                    float wingHalf = flight != null ? Mathf.Max(-flight.bounds.min.x, flight.bounds.max.x) : bodyHalf;
                     block.SetFloat(FlapRootId, (def.wingRoot > 0f ? def.wingRoot : 0.15f) * wingHalf);
                     block.SetFloat(FlapSpanId, wingHalf);
-                    member.restMesh         = mesh;
+                    member.restMesh         = body;
                     member.flightMesh       = flight;
                     member.flapRate         = (def.wingBeat > 0f ? def.wingBeat : 2.5f) * R(0.9f, 1.1f) * Mathf.PI * 2f;
                     member.flapAmplitude    = 0f;
@@ -1233,8 +1249,11 @@ namespace NaturalHistory.World
                 if (style == ColonyStyle.Ground && gait != ColonyGait.Slither)
                 {
                     // everything below the hips swings as legs (see MapFeatureFlap.cginc)
-                    var b      = mesh.bounds;
-                    float hipY = b.min.y + (def.mapHip > 0f ? def.mapHip : 0.45f) * b.size.y;
+                    // (the female's own femaleMapHip where her height differs in shape, not just size:
+                    // a peahen without the peacock's train, a doe without antlers)
+                    var b      = body.bounds;
+                    float hip  = female && def.femaleMapHip > 0f ? def.femaleMapHip : def.mapHip;
+                    float hipY = b.min.y + (hip > 0f ? hip : 0.45f) * b.size.y;
                     block.SetVector(StrideLegsId, new Vector4(hipY, hipY - b.min.y, b.min.z, b.max.z));
                     block.SetVector(StrideModeId, new Vector4(def.mapLegs > 0 ? def.mapLegs : 2, gait == ColonyGait.Hop ? 1f : 0f, 0f, 0f));
                     member.strideAmplitude = gait == ColonyGait.Hop ? HopStride : WalkStride;
@@ -1264,7 +1283,7 @@ namespace NaturalHistory.World
                 if (style == ColonyStyle.Ground && gait == ColonyGait.Slither || def.mapUndulate)
                 {
                     // the straight model is bent into a travelling wave (see MapFeatureFlap.cginc)
-                    var b    = mesh.bounds;
+                    var b    = body.bounds;
                     bool eel = style != ColonyStyle.Ground;
                     // a nematode drifting in water or soil water thrashes all the time in a deep S,
                     // about once a second (it has no tail to swim with, only the whole body)
@@ -1283,7 +1302,7 @@ namespace NaturalHistory.World
                          (TailSwimmerGroups.Contains(def.group ?? "") || SwimsWith(def, "Tail") || FlukeSwimmerGroups.Contains(def.group ?? "")))
                 {
                     // the tail beats all the time, quicker for small fish; the front stays steady
-                    var b     = mesh.bounds;
+                    var b     = body.bounds;
                     bool fluke = FlukeSwimmerGroups.Contains(def.group ?? "");
                     member.undulateAmplitude = fluke ? FlukeWave : FishWave;
                     member.undulateWaves     = fluke ? 0.6f : 0.85f;
@@ -1297,7 +1316,7 @@ namespace NaturalHistory.World
                          FlexOf(def, out float flex))
                 {
                     // a slow, even wave along the whole body, kept up while it hangs in place
-                    var b = mesh.bounds;
+                    var b = body.bounds;
                     member.undulateAmplitude = flex;
                     member.undulateWaves     = 1f;
                     member.undulateInWater   = true;
@@ -1305,7 +1324,7 @@ namespace NaturalHistory.World
                     member.bodyLength        = b.size.z * (span / meshSpan);
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, 0.4f));
                 }
-                if (LimbMeshes.Crawls(mesh))
+                if (LimbMeshes.Crawls(body))
                 {
                     // legs and antennae (ColonyGroup.Limbs): quicker for small animals, each out of step
                     member.limbRate  = LimbMeshes.Beats / Mathf.Sqrt(Mathf.Clamp(span, 0.15f, 2f));
@@ -1318,7 +1337,7 @@ namespace NaturalHistory.World
                 member.renderer  = mr;
                 member.filter    = filter;
                 member.block     = block;
-                member.lodMeshes = SpeciesDetail.Lods(def, mesh);
+                member.lodMeshes = SpeciesDetail.Lods(def, body, female ? def.femaleModel : null);
                 if (member.limbRate > 0f) member.lodMeshes = LimbMeshes.For(member.lodMeshes, FusedLegs(def));
                 group.AddMember(member);
             }

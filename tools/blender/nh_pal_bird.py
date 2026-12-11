@@ -51,6 +51,8 @@ class Spec:
     beak_col: tuple = (0.75, 0.68, 0.5)
     leg_col: tuple = (0.45, 0.40, 0.32)
     eye_r: float = 0.02
+    eye_fn: object = None              # optional fn(mb, centre, sx, spec, head_centre) drawing an eye instead of the ring and ball
+    beak_fn: object = None             # optional fn(builder, spec, beak_base) adding a beak (in beak_col) instead of the default
     shaggy: float = 0.5
     voxel: float = 0.014
     max_tris: int = 12000
@@ -95,7 +97,10 @@ def build(s):
         pts.append(tuple(bb + Vector((0, -s.beak_len * u, -drop))))
         # deep at the base, narrowing to a pointed tip: a wedge, not a cone or a muzzle
         radii.append(max(s.voxel * 1.2, s.beak_h * 0.55 * (1 - u) ** 0.75))
-    b.add(nh.tube(pts, radii, sides=20, scale_xy=(s.beak_w / s.beak_h * s.beak_flat, 1.0)), s.beak_col)
+    if s.beak_fn is not None:
+        s.beak_fn(b, s, bb)
+    else:
+        b.add(nh.tube(pts, radii, sides=20, scale_xy=(s.beak_w / s.beak_h * s.beak_flat, 1.0)), s.beak_col)
     # folded wings along the flanks
     if s.wing > 0:
         for sx in (-1, 1):
@@ -160,6 +165,9 @@ def build(s):
     mb.add(fused)
     for sx in (-1, 1):
         e = hc + Vector((sx * s.head_r * 0.72, -s.head_r * 0.35, s.head_r * 0.2))
+        if s.eye_fn is not None:
+            s.eye_fn(mb, e, sx, s, hc)
+            continue
         mb.add(nh.ellipsoid(tuple(e), (s.eye_r * 1.3,) * 3, subdivisions=2), EYE_RING)
         mb.add(nh.ellipsoid(tuple(e + Vector((sx * s.eye_r * 0.5, 0, 0))), (s.eye_r,) * 3, subdivisions=2), EYE)
     obj = mb.to_object(s.name)

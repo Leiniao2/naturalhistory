@@ -1410,6 +1410,10 @@
       "mapSize": 1024,
       "hero": true
     },
+    "MegalocerosGiganteusFemale": {
+      "detail": "skin",
+      "mapSize": 1024
+    },
     "MegalochelysAtlas": {
       "detail": "scales"
     },
@@ -2204,6 +2208,9 @@
       "detail": "skin"
     },
     "SuperbLyrebird": {
+      "detail": "skin"
+    },
+    "SuperbLyrebirdFemale": {
       "detail": "skin"
     },
     "Supersaurus": {

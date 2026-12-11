@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using NaturalHistory.Core;
 using NaturalHistory.Data;
@@ -104,21 +105,8 @@ namespace NaturalHistory.UI
             });
             restButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
             restButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
-            foundButton.RegisterCallback<PointerEnterEvent>(e =>
-            {
-                var g = Copy?.group;
-                restTip.text = (TerritoryManager.Keeps(g) && EvolutionManager.Instance != null
-                    ? Loc.F("Found a new habitat center here, more than {0} tiles from any other in its layer, for {1} EP: the group stays. A rival's animal walking onto it takes it over.",
-                            TerritoryManager.MinCenterGap, EvolutionManager.Instance.FoundCost(g))
-                    : Loc.F("Settle down here into a new habitat center, more than {0} tiles from any other in its layer: the group is gone into it. A rival's animal walking onto it takes it over.",
-                            TerritoryManager.MinCenterGap))
-                    + "\n" + SiteLine(g);
-                restTip.RemoveFromClassList("hidden");
-                restTip.BringToFront();
-                PlaceTip(root, e.position);
-            });
-            foundButton.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
-            foundButton.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+            // what a center here would bring (greyed out, BreedTip says why not, with the same)
+            Hint(foundButton, () => FoundTip(Copy?.group, null));
 
             // Build: the group builds its species' biowork where it stands and is used up in it (after a yes)
             buildButton = new Button(AskBuild) { name = "unit-build" };
@@ -141,6 +129,8 @@ namespace NaturalHistory.UI
             razeButton = new Button(AskRaze) { name = "unit-raze" };
             razeButton.AddToClassList("unit-button");
             buildButton.parent.Insert(buildButton.parent.IndexOf(buildButton) + 1, razeButton);
+            Hint(razeButton, () => TerritoryManager.Instance?.RazeTarget(Copy?.group) is string what
+                ? Loc.F("Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.", Loc.T(what)) : null);
 
             // Rise / Sink: into the layer above or below on its tile, for those that can (fliers
             // into the sky, air-breathers of the water to the surface, burrowers into the ground);
@@ -155,6 +145,9 @@ namespace NaturalHistory.UI
             cullButton = new Button(AskCull) { name = "unit-cull" };
             cullButton.AddToClassList("unit-button");
             restButton.parent.Insert(restButton.parent.IndexOf(restButton) + 1, cullButton);
+            Hint(cullButton, () => Copy?.group != null && Evolution != null
+                ? Loc.F("Do away with this group for good, and get {0} EP back (what reproducing it costs).", Evolution.CullRefund(Copy)) : null);
+            HintOthers();
             cullConfirm = new VisualElement();
             cullConfirm.AddToClassList("overlay");
             cullConfirm.AddToClassList("hidden");
@@ -257,12 +250,12 @@ namespace NaturalHistory.UI
             var copy = Copy;
             if (copy?.group == null || TerritoryManager.Instance == null) return;
             var def = GameDataLoader.GetSpecies(copy.species);
-            int income = TerritoryManager.Instance.Preview(copy.group.Cell, copy.group.Owner).income;
-            cullText.text = TerritoryManager.Keeps(copy.group) && EvolutionManager.Instance != null
-                ? Loc.F("Found a new habitat center here for {2} EP? The group of {0} stays; the center brings {1} EP each turn.",
-                        Loc.T(def != null ? def.commonName : copy.species), income, EvolutionManager.Instance.FoundCost(copy.group))
-                : Loc.F("Settle this group of {0} down into a new habitat center here? The group will be gone; the center brings {1} EP each turn.",
-                        Loc.T(def != null ? def.commonName : copy.species), income);
+            var name = Loc.T(def != null ? def.commonName : copy.species);
+            cullText.text = (TerritoryManager.Keeps(copy.group)
+                                ? Loc.F("Found a new habitat center here with this group of {0}?", name)
+                                : Loc.F("Settle this group of {0} down into a new habitat center here?", name))
+                          + "\n\n" + FoundTip(copy.group, null);
+            restTip.AddToClassList("hidden");
             cullConfirm.Q<Button>("unit-cull-no").text  = Loc.T("Cancel");
             cullConfirm.Q<Button>("unit-cull-yes").text = Loc.T("Found");
             cullConfirm.RemoveFromClassList("hidden");
@@ -370,7 +363,7 @@ namespace NaturalHistory.UI
                 at = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(mouse.x, Screen.height - mouse.y));
                 foreach (var (button, blocker) in new[] { (reproduceButton, breedBlocker), (riseButton, riseBlocker), (sinkButton, sinkBlocker), (foundButton, foundBlocker), (buildButton, buildBlocker) })
                     if (!string.IsNullOrEmpty(blocker) && !button.enabledSelf && button.resolvedStyle.display == DisplayStyle.Flex && button.worldBound.Contains(at))
-                        why = blocker;
+                        why = button == foundButton ? FoundTip(Copy.group, blocker) : blocker; // a center: what it would bring all the same
                 over = why != null;
             }
             if (over)
@@ -467,23 +460,120 @@ namespace NaturalHistory.UI
             var size = restTip.layout.size;
             float x = pointer.x + 16f, y = pointer.y - (float.IsNaN(size.y) ? 40f : size.y) - 12f;
             if (!float.IsNaN(size.x) && x + size.x > area.xMax - 8f) x = pointer.x - size.x - 16f;
+            if (y < area.yMin) y = pointer.y + 24f; // no room above (the buttons along the top): below it
             restTip.style.left = x - area.xMin;
             restTip.style.top  = Mathf.Max(0f, y - area.yMin);
         }
 
-        private static float HealShare(ColonyGroup g) =>
-            (ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) + g.CenterHeal) * Bioworks.HealFactor(g);
+        // A tip that follows the pointer over `target`, if `text` has one (UI Toolkit's own tooltips
+        // only show in the Editor). A greyed-out button gets no pointer events: BreedTip says why instead.
+        private void Hint(VisualElement target, Func<string> text)
+        {
+            if (target == null) return;
+            target.RegisterCallback<PointerEnterEvent>(e =>
+            {
+                var t = text();
+                if (string.IsNullOrEmpty(t)) return;
+                restTip.text = t;
+                restTip.RemoveFromClassList("hidden");
+                restTip.BringToFront();
+                PlaceTip(root, e.position);
+            });
+            target.RegisterCallback<PointerMoveEvent>(e => PlaceTip(root, e.position));
+            target.RegisterCallback<PointerLeaveEvent>(_ => restTip.AddToClassList("hidden"));
+        }
 
-        // What a center founded where `g` stands would have: the landforms around it, for its EP,
-        // and the plant species, for its healing
-        private static string SiteLine(ColonyGroup g)
+        // What the other buttons do: the unit panel's own, and the HUD's nearby (the turn button,
+        // the layers, the trees, the period and the menu)
+        private void HintOthers()
+        {
+            string Species() => Copy != null ? Loc.T(GameDataLoader.GetSpecies(Copy.species)?.commonName ?? Copy.species) : null;
+            Hint(root.Q("unit-functions"), () => Copy != null ? TreeTip(ProgressionManager.Instance?.Morphology, Species()) : null);
+            Hint(root.Q("unit-behaviors"), () => Copy != null ? TreeTip(ProgressionManager.Instance?.Ethology, Species()) : null);
+            Hint(reproduceButton, () =>
+            {
+                if (Copy?.group == null || Evolution == null) return null;
+                return Loc.F("Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+                             Species(), Evolution.ReproduceCells(Copy).Count, Evolution.ReproduceCostFor(Copy));
+            });
+            Hint(evolveButton, () =>
+            {
+                if (Copy == null || Evolution == null) return null;
+                var links = EvolutionData.From(Copy.species).ToList();
+                return Loc.F("Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+                             links.Count(l => Evolution.CanEvolve(l, Copy)), links.Count);
+            });
+            Hint(skipButton, () => Loc.T("Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn."));
+
+            Hint(root.Q("end-turn-button"), () =>
+            {
+                int waiting = UnitCycle.Instance != null ? UnitCycle.Instance.PendingCount : 0;
+                return waiting > 0
+                    ? Loc.F("On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.", waiting)
+                    : Loc.F("End the turn: the world moves on, and you get {0} EP.", ProgressionManager.Instance != null ? ProgressionManager.Instance.Income : 0);
+            });
+            foreach (var (name, layer) in new[] { ("sky-button", MapLayer.Sky), ("surface-button", MapLayer.Surface), ("under-button", MapLayer.Under) })
+                Hint(root.Q(name), () => Loc.F("Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.", LayerName(layer)));
+            string Focused() => ProgressionManager.Instance?.Species is SpeciesDefinition s ? Loc.T(s.commonName) : null;
+            Hint(root.Q("morphology-button"), () => TreeTip(ProgressionManager.Instance?.Morphology, Focused()));
+            Hint(root.Q("ethology-button"), () => TreeTip(ProgressionManager.Instance?.Ethology, Focused()));
+            Hint(root.Q("zoology-button"), () => Loc.F("Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+                                                       ThemedButtons.HumanCopies.Count(c => ThemedButtons.EvolutionReady(new[] { c }))));
+            Hint(root.Q("age-button"), () => Loc.T("Geologic time: this period, the world's climate and the periods ahead."));
+            Hint(root.Q("menu-button"), () => Loc.T("The pause menu: save, load, settings and the encyclopedia (Esc)."));
+        }
+
+        // A Functions / Behaviors tree's button: what it opens, and how far the species has come in it
+        private static string TreeTip(ProgressionTree tree, string species)
+        {
+            var p = ProgressionManager.Instance;
+            if (p == null || tree == null || species == null) return null;
+            var its = tree.Nodes.Where(n => p.CanAcquire(tree, n)).ToList();
+            int had = its.Count(n => tree.IsUnlocked(n.id));
+            return tree == p.Morphology
+                ? Loc.F("Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).", species, had, its.Count)
+                : Loc.F("Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).", species, had, its.Count);
+        }
+
+        // What founding a center where `g` stands would bring, and cost (and why it can't, `blocker`):
+        // the Found button's tip and its confirmation
+        private static string FoundTip(ColonyGroup g, string blocker)
         {
             var territory = TerritoryManager.Instance;
-            if (g?.Cell == null || territory == null) return "";
-            var (landforms, plants, income, heal) = territory.Preview(g.Cell, g.Owner);
-            return Loc.F("Here: {0} landforms ({1}): +{2} EP each turn. {3} plant species: your resting animals in its range heal {4}% more of their HP a turn. Bioworks built in its range widen it.",
-                         landforms.Count, string.Join(", ", landforms.Select(Loc.T)), income, plants, Mathf.RoundToInt(heal * 100f));
+            if (g?.Cell == null || g.Owner == null || territory == null) return blocker;
+            var owner = g.Owner;
+            var lines = new List<string>();
+            if (blocker != null) lines.Add(Loc.F("Can't found a center here: {0}", blocker));
+            lines.Add(TerritoryManager.Keeps(g)
+                ? Loc.F("Cost: {0} EP, and the group stays.", EvolutionManager.Instance.FoundCost(g))
+                : Loc.T("Cost: this group, which settles down into the center for good."));
+            var (landforms, plants, income, heal) = territory.Preview(g.Cell, owner);
+            int extra = RealmAbilities.AssemblyExtra(owner, income); // gondwana_assembly
+            var ep = landforms.Count == 0 ? Loc.F("+{0} EP each turn", income + extra)
+                   : Loc.F("+{0} EP each turn, for the {1} landforms around it ({2})", income + extra, landforms.Count, string.Join(", ", landforms.Select(Loc.T)));
+            if (extra > 0) ep += " " + Loc.F("(+{0} of it from {1})", extra, RealmAbilities.Name(owner, RealmAbilities.GondwanaAssembly));
+            lines.Add(ep);
+            var (own, other, fresh) = territory.ClaimPreview(g.Cell, g.HoldLayer, owner);
+            lines.Add(Loc.F("Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)", own, LayerName(g.HoldLayer), other, fresh));
+            if (plants > 0)
+                lines.Add(Loc.F("{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn", plants, Mathf.RoundToInt(heal * 100f)));
+            lines.Add(Loc.T("On its tile every animal is fed and takes no harm from unsuited ground")); // Diets, TerrainStress
+            lines.Add(Loc.T("Bioworks can be built in its range, and widen it"));
+            // realm abilities that hang on the centers
+            if (RealmAbilities.Has(owner, RealmAbilities.Holarctic))
+                lines.Add(Loc.F("{0}: your young can be born on it and next to it", RealmAbilities.Name(owner, RealmAbilities.Holarctic)));
+            if (RealmAbilities.Has(owner, RealmAbilities.FedAround))
+                lines.Add(Loc.F("{0}: your animals next to it are fed too", RealmAbilities.Name(owner, RealmAbilities.FedAround)));
+            if (RealmAbilities.Has(owner, "silk_road_corridor"))
+                lines.Add(Loc.F("{0}: moving onto it and the tiles next to it takes no action", RealmAbilities.Name(owner, "silk_road_corridor")));
+            if (RealmAbilities.Has(owner, "canadian_shield"))
+                lines.Add(Loc.F("{0}: your animals on it and next to it take {1}% less damage", RealmAbilities.Name(owner, "canadian_shield"), 25)); // (its guard, RealmAbilities.Apply)
+            lines.Add(Loc.F("Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.", TerritoryManager.MinCenterGap));
+            return string.Join("\n", lines);
         }
+
+        private static float HealShare(ColonyGroup g) =>
+            (ColonyGroup.HealPerTurn * (Abilities.Has(g, Abilities.Regeneration) ? 2f : 1f) + g.CenterHeal) * Bioworks.HealFactor(g);
 
         private void ShowTree(ProgressionTree tree)
         {

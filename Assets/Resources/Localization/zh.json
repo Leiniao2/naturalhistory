@@ -41459,6 +41459,126 @@
   {
    "k": "Not applicable to this species: {0}",
    "v": "不适用于该物种：{0}"
+  },
+  {
+   "k": "Raze {0}, taken over this turn, instead of keeping it: it is gone for good, for you and for its old owner. Only until this turn ends.",
+   "v": "摧毁本回合夺得的{0}，而不是保留它：它将永远消失，对你和它的原主人都是如此。仅限本回合结束前。"
+  },
+  {
+   "k": "Do away with this group for good, and get {0} EP back (what reproducing it costs).",
+   "v": "永久除掉这群，并取回 {0} EP（即繁殖它的花费）。"
+  },
+  {
+   "k": "Found a new habitat center here with this group of {0}?",
+   "v": "用这群{0}在此建立新的栖息中心？"
+  },
+  {
+   "k": "Settle this group of {0} down into a new habitat center here?",
+   "v": "让这群{0}在此定居，成为新的栖息中心？"
+  },
+  {
+   "k": "Have young: a new group of {0} on a free tile you pick ({1} free now), for {2} EP.",
+   "v": "繁殖：在你选的空格上产生一群新的{0}（现有 {1} 个空格），花费 {2} EP。"
+  },
+  {
+   "k": "Open the Evolution Tree on this group, to evolve it into a descendant species ({0} of {1} ready now).",
+   "v": "为这群打开进化树，演化成后代物种（现在可进化 {0}/{1}）。"
+  },
+  {
+   "k": "Sit this turn out: on to the next animal awaiting orders. It can still be given orders this turn.",
+   "v": "本回合按兵不动：转到下一只等待命令的动物。本回合仍可给它下命令。"
+  },
+  {
+   "k": "On to the next animal awaiting orders ({0} waiting). Shift+click or Shift+Enter ends the turn regardless.",
+   "v": "转到下一只等待命令的动物（还有 {0} 个）。Shift+点击或 Shift+Enter 则直接结束回合。"
+  },
+  {
+   "k": "End the turn: the world moves on, and you get {0} EP.",
+   "v": "结束回合：世界向前推进，你获得 {0} EP。"
+  },
+  {
+   "k": "Show the {0} layer. Each layer has animals and territory of its own: holding the ground doesn't hold the sky above it or the burrows below.",
+   "v": "显示{0}层。每一层都有自己的动物和领地：占据地面并不占据其上的天空或其下的洞穴。"
+  },
+  {
+   "k": "Open the Evolution Tree: where your species come from and what they can evolve into ({0} of your groups can evolve now).",
+   "v": "打开进化树：你的物种从何而来、能演化成什么（现在有 {0} 群可以进化）。"
+  },
+  {
+   "k": "Geologic time: this period, the world's climate and the periods ahead.",
+   "v": "地质年代：当前时代、世界气候以及之后的时代。"
+  },
+  {
+   "k": "The pause menu: save, load, settings and the encyclopedia (Esc).",
+   "v": "暂停菜单：保存、读取、设置和百科（Esc）。"
+  },
+  {
+   "k": "Open the Functions tree of the {0}: the body parts and functions it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "打开{0}的形态：它通过完成任务获得的身体部位和功能（已获得 {1}/{2}）。"
+  },
+  {
+   "k": "Open the Behaviors tree of the {0}: the behaviors it acquires by living through their tasks ({1} of {2} acquired).",
+   "v": "打开{0}的行为：它通过完成任务获得的行为（已获得 {1}/{2}）。"
+  },
+  {
+   "k": "Can't found a center here: {0}",
+   "v": "无法在此建立中心：{0}"
+  },
+  {
+   "k": "Cost: {0} EP, and the group stays.",
+   "v": "花费：{0} EP，这群会留下。"
+  },
+  {
+   "k": "Cost: this group, which settles down into the center for good.",
+   "v": "花费：这群动物，它们将永远定居在中心里。"
+  },
+  {
+   "k": "+{0} EP each turn",
+   "v": "每回合+{0} EP"
+  },
+  {
+   "k": "+{0} EP each turn, for the {1} landforms around it ({2})",
+   "v": "每回合+{0} EP，来自周围的{1}种地貌（{2}）"
+  },
+  {
+   "k": "(+{0} of it from {1})",
+   "v": "（其中+{0}来自{1}）"
+  },
+  {
+   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
+   "v": "领地：{1}层{0}格，其他层{2}格（其中{3}格尚不属于你）"
+  },
+  {
+   "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",
+   "v": "{0}种植物：你停驻在其范围内的动物每回合多回复{1}%的HP"
+  },
+  {
+   "k": "On its tile every animal is fed and takes no harm from unsuited ground",
+   "v": "在其格子上，所有动物都不会挨饿，也不受不适地形的伤害"
+  },
+  {
+   "k": "Bioworks can be built in its range, and widen it",
+   "v": "其范围内可以建造生物建造，并会扩大范围"
+  },
+  {
+   "k": "{0}: your young can be born on it and next to it",
+   "v": "{0}：你的幼崽可以在它上面及相邻格出生"
+  },
+  {
+   "k": "{0}: your animals next to it are fed too",
+   "v": "{0}：在它旁边的你的动物也不会挨饿"
+  },
+  {
+   "k": "{0}: moving onto it and the tiles next to it takes no action",
+   "v": "{0}：移动到它及相邻格不消耗行动"
+  },
+  {
+   "k": "{0}: your animals on it and next to it take {1}% less damage",
+   "v": "{0}：你在它上面及相邻格的动物受到的伤害减少{1}%"
+  },
+  {
+   "k": "Centers in a layer must be more than {0} tiles apart. A rival's animal walking onto it takes it over.",
+   "v": "同一层的中心之间必须相隔超过 {0} 格。对手的动物踏入即会将其夺走。"
   }
  ]
 }
