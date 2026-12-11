@@ -552,6 +552,13 @@ namespace NaturalHistory.Progression
         public static int Have(int player, string species, string kind) =>
             Instance != null && species != null && kind != null && Instance.counts.TryGetValue((player, species), out var c) && c.TryGetValue(kind, out int n) ? n : 0;
 
+        // The task as `def` has it (Resolve) and how far it has come, for tools (Editor/TreeSimOnRequest)
+        public static (string kind, string at, int have, int need) ProgressOf(TreeNodeDefinition node, SpeciesDefinition def, int player)
+        {
+            var (kind, at, need) = Resolve(node, def, player);
+            return kind == null ? (null, null, 0, 0) : (kind, at, Progress(node, def, player, kind, at), need);
+        }
+
         public static bool Done(TreeNodeDefinition node, SpeciesDefinition def, int player)
         {
             var (kind, at, need) = Resolve(node, def, player);
