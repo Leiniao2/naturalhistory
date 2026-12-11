@@ -1,5 +1,7 @@
 """
-Procedural Schistocerca gregaria (desert locust, mature gregarious adult) in flight, for map swarms.
+Procedural Schistocerca gregaria (desert locust, mature gregarious adult) for map colonies: at
+rest on the ground (DesertLocust: the map shows it so, hopping now and then) and in flight
+(--flight: DesertLocustFlight, swapped in when it takes off to fly to another tile).
 
 A large grasshopper, 6-8 cm long; swarming adults turn bright lemon yellow when mature, mottled
 here and there with a deeper yellow-brown.
@@ -21,12 +23,16 @@ here and there with a deeper yellow-brown.
     dark brown spots, finely net-veined (nh_venation "tegmen"); behind them the broad clear
     fan-shaped hindwings that do most of the work, faintly tinted and drawn see-through by the
     map shader (WING_ALPHA), with fine grey radiating veins and uneven crossveins ("fan").
-Faces -Y, pivot at the body centre (flier).
+At rest: standing on its front and middle legs, the hind legs cocked for the jump (femur raised
+behind, tibia folded down to the ground), the tegmina folded back over the abdomen like a roof
+and reaching past its tip, the hindwings folded away under them. In flight: front and middle
+legs tucked up, hind legs trailing, all four wings spread.
+Faces -Y; at rest the pivot is on the ground (feet at z = 0), in flight at the body centre.
 
 Usage:
-  blender --background --python tools/blender/schistocerca_gregaria.py -- [--quality] [--render out.png]
+  blender --background --python tools/blender/schistocerca_gregaria.py -- [--flight] [--quality] [--render out.png]
 
-Output: Assets/Resources/Models/Species/DesertLocust.fbx
+Output: Assets/Resources/Models/Species/DesertLocust.fbx (DesertLocustFlight.fbx with --flight)
 """
 
 import math
@@ -38,7 +44,7 @@ import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_b3_insects_living_kit as ik  # noqa: E402
 import bmesh  # noqa: E402
-from mathutils import Vector, noise  # noqa: E402
+from mathutils import Matrix, Vector, noise  # noqa: E402
 
 YELLOW = (0.93, 0.78, 0.13)        # mature gregarious lemon yellow
 YELLOW_DEEP = (0.74, 0.54, 0.10)   # the darker yellow-brown mottling
@@ -508,11 +514,14 @@ def femur_P(hip, knee, s_):
     return P
 
 
-def build_hind_leg(mb, s):
-    hip = Vector((s * 0.050, -0.115, -0.040))
-    knee = Vector((s * 0.112, 0.262, -0.040))
-    ankle = Vector((s * 0.102, -0.015, -0.090))
-    foot = Vector((s * 0.098, 0.075, -0.108))
+# hind leg joints (right side; x is mirrored): in flight trailing folded along the abdomen, at
+# rest cocked for the jump, the femur raised behind and the tibia folded down to the ground
+HIND_FLIGHT = ((0.050, -0.115, -0.040), (0.112, 0.262, -0.040), (0.102, -0.015, -0.090), (0.098, 0.075, -0.108))
+HIND_REST = ((0.050, -0.115, -0.040), (0.118, 0.228, 0.078), (0.128, 0.050, -0.152), (0.126, 0.140, -0.166))
+
+
+def build_hind_leg(mb, s, joints=HIND_FLIGHT):
+    hip, knee, ankle, foot = (Vector((s * x, y, z)) for x, y, z in joints)
     us = [i / 76 for i in range(77)]
     P = femur_P(hip, knee, s)
     bm, uvm = surface(P, us, 24, pole0=True, pole1=True)
@@ -560,6 +569,16 @@ def build_hind_leg(mb, s):
     tarsus(mb, ankle, foot, 0.0075, lambda co, n: lit((0.86, 0.72, 0.30), n))
     # coxa / trochanter joining the body
     mb.add(nh.uv_ellipsoid(hip + Vector((-s * 0.006, 0.0, 0.002)), (0.022, 0.026, 0.020), 10, 6), lambda co, n: lit(YELLOW, n))
+
+
+def build_legs_rest(mb):
+    """Standing: front and middle legs splayed down to the ground, hind legs cocked."""
+    for s in (-1, 1):
+        small_leg(mb, s, (s * 0.032, -0.300, -0.042), (s * 0.078, -0.348, -0.080),
+                  (s * 0.090, -0.330, -0.150), (s * 0.094, -0.284, -0.166), 0.0105, 0.0072)
+        small_leg(mb, s, (s * 0.040, -0.205, -0.048), (s * 0.104, -0.214, -0.078),
+                  (s * 0.124, -0.168, -0.150), (s * 0.130, -0.116, -0.166), 0.0115, 0.0078)
+        build_hind_leg(mb, s, HIND_REST)
 
 
 def build_legs(mb):
@@ -620,15 +639,50 @@ def build_wings(mb):
                   hinge=(0.042, -0.180, 0.060), sweep=-5, lift=7, pitch=4)
 
 
+def build_wings_rest(mb):
+    """The tegmina folded back over the abdomen, meeting along the back and sloping down the
+    flanks like a roof, drooping a little toward the tips, which reach past the abdomen; the
+    hindwings lie folded under them, out of sight."""
+    for mirror in (False, True):
+        bm = ik.wing(0.80, ik.ellipse_chord(0.122, offset=0.32, tip_round=0.20, root=0.50, skew=0.08),
+                     tegmen_col, nu=48, nv=9, thickness=0.004,
+                     bend=lambda u, v: 0.006 * math.sin(math.pi * v) + 0.004 * u * u,
+                     venation=dict(n_long=7, forks=0.7, cross=0.034, open_cells=2.4, depth=2, wobble=0.010, samples=20, max_cross=400), seed=3,
+                     vein_col=TEG_VEIN, vein_w=0.0014)
+        m = (Matrix.Translation(Vector((0.020, -0.175, 0.066)))
+             @ Matrix.Rotation(math.radians(-5.0), 4, "X")      # droop toward the tips (they point back, +y)
+             @ Matrix.Rotation(math.radians(86.0), 4, "Z")      # swept right back along the body
+             @ Matrix.Rotation(math.radians(38.0), 4, "X"))     # rolled so the costal edge hangs down the flank
+        nh.transform(bm, m)
+        if mirror:
+            nh.transform(bm, Matrix.Scale(-1, 4, Vector((1, 0, 0))))
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        mb.add(bm, None, smooth=False)
+
+
 def build():
+    """At rest on the ground (the map's model)."""
+    mb = nh.MeshBuilder()
+    build_body(mb)
+    build_pronotum(mb)
+    build_head(mb)
+    build_legs_rest(mb)
+    build_wings_rest(mb)
+    return ik.ground_finish(mb, "DesertLocust", hip=-0.045, roughness=0.45)
+
+
+def build_flight():
     mb = nh.MeshBuilder()
     build_body(mb)
     build_pronotum(mb)
     build_head(mb)
     build_legs(mb)
     build_wings(mb)
-    return ik.flier_finish(mb, "DesertLocust", roughness=0.45)
+    return ik.flier_finish(mb, "DesertLocustFlight", roughness=0.45)
 
 
 if __name__ == "__main__":
-    nh.run(build, "DesertLocust", **ik.FLIER_VIEWS)
+    if "--flight" in sys.argv:
+        nh.run(build_flight, "DesertLocustFlight", **ik.FLIER_VIEWS)
+    else:
+        nh.run(build, "DesertLocust", **ik.GROUND_VIEWS)

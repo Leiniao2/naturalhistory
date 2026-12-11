@@ -1209,6 +1209,11 @@ namespace NaturalHistory.World
                         float len = b.size.z;
                         block.SetVector(FlapZoneId, new Vector4(b.max.z - def.finZone[1] * len, b.max.z - def.finZone[0] * len, 0.05f * len, 1f));
                     }
+                    else if (def.wingAbove > 0f)
+                    {
+                        var b = mesh.bounds;
+                        block.SetVector(FlapZoneId, new Vector4(b.min.y + def.wingAbove * b.size.y, 0f, 0.04f * b.size.y, 2f));
+                    }
                 }
                 else if (perched || style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed && Niches.IsFlyer(def))
                 {

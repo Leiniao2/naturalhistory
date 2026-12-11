@@ -195,6 +195,7 @@ namespace NaturalHistory.World
             public float marchEnd;  // trip time when the last leg ends
             public bool struck, arrived;
             public bool glide;      // a glider going down to a lower tile: airborne for the way (ColonyGroup.Flight)
+            public bool fly;        // a wader or other walking flier going to another tile: on the wing for the way (ColonyGroup.Flight)
         }
 
         public IReadOnlyList<Member> Members => members;
@@ -321,7 +322,8 @@ namespace NaturalHistory.World
             Progression.TreeTasks.Moved(this, Cell, path); // tiles moved, for its species' item tasks
 
             var t = new Trip { destination = prev, glide = GlidesDown(points[0].y, points[points.Count - 1].y) };
-            t.legs.Add(MakeLeg(points, t.glide ? GlideSpeed : TravelSpeed()));
+            t.fly = !t.glide && FliesAcross;
+            t.legs.Add(MakeLeg(points, t.glide ? GlideSpeed : t.fly ? FlySpeed : TravelSpeed()));
             Begin(t);
             Cell = prev;
             return true;
@@ -335,8 +337,8 @@ namespace NaturalHistory.World
             var offset = GridStep(Cell, target);
             var points = new List<Vector3> { Spot + Vector3.up * Cell.SurfaceHeight, new Vector3(offset.x, target.SurfaceHeight, offset.z) + Spot };
             tripFrom = Cell;
-            var t = new Trip { destination = target };
-            t.legs.Add(MakeLeg(points, TravelSpeed() * 1.6f));
+            var t = new Trip { destination = target, fly = FliesAcross };
+            t.legs.Add(MakeLeg(points, t.fly ? FlySpeed : TravelSpeed() * 1.6f));
             Begin(t);
             Cell = target;
             return true;
@@ -427,7 +429,7 @@ namespace NaturalHistory.World
 
         private void Begin(Trip t)
         {
-            float time = SetOffDelay;
+            float time = SetOffDelay + (t.fly ? FlyTakeOffDelay : 0f); // (a flier is off the ground before it goes)
             foreach (var leg in t.legs)
             {
                 leg.startTime = time;

@@ -9,6 +9,10 @@ namespace NaturalHistory.World
     // the group moves to another tile, landing again when they sink back. The lift to the cloud deck
     // (DepthOffset, set by HexGrid.ShowGroupsForView) still comes on top.
     //
+    // Waders and other walking fliers with a flight model (flamingos, the shoebill, avocets, the
+    // secretarybird...) pace about their tile on foot, but go to another tile on the wing: they take
+    // off, fly there in formation and land (Trip.fly), as a kingfisher leaves its perch.
+    //
     // Gliders (species.json mapGlide: Coelurosauravus, Icarosaurus, Volaticotherium...) live on the
     // ground the same way and walk wherever the way is level or uphill; only when a move ends on a
     // lower tile do they launch, wings spread, and glide down to it in a straight, falling line
@@ -31,6 +35,14 @@ namespace NaturalHistory.World
 
         private bool Gliding => trip != null && trip.glide;
 
+        // a walking flier with a flight model, which flies rather than walks from tile to tile
+        private bool FliesAcross => CanFly && !Glider && Style == ColonyStyle.Ground && Layer == MapLayer.Surface
+                                    && members.Count > 0 && members[0].flightMesh != null;
+        private const float FlySpeed        = 1.5f; // cells per second on the wing
+        private const float FlyTakeOffDelay = 0.6f; // seconds it rises before it sets off
+
+        private bool FlyingAcross => trip != null && trip.fly && !trip.arrived;
+
         private bool Grounded => Style is ColonyStyle.Ground or ColonyStyle.Float or ColonyStyle.Fixed;
 
         // a Soar flier modelled on its perch (SpeciesColonies: a flight model and Soar): on the wing
@@ -52,7 +64,7 @@ namespace NaturalHistory.World
         private void UpdateAir(float dt)
         {
             bool glide = Gliding;
-            float to = WantsAir || (Perches && (Niche == Niche.Air || trip != null)) || glide && !trip.arrived ? 1f : 0f;
+            float to = WantsAir || (Perches && (Niche == Niche.Air || trip != null)) || glide && !trip.arrived || FlyingAcross ? 1f : 0f;
             air = Mathf.MoveTowards(air, to, dt / (glide ? GlideLaunch : TakeOffTime));
         }
 

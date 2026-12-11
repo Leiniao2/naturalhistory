@@ -21,7 +21,7 @@ Shader "NaturalHistory/MapFeature"
         _Flap ("Wing angle (radians)", Float) = 0
         _FlapRoot ("Wing root (half body width)", Float) = 0
         _FlapSpan ("Wing tip (half span)", Float) = 1
-        [HideInInspector] _FlapZone ("Wing zone: z from, z to, fade, on", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _FlapZone ("Wing zone: z from, z to, fade, on (2: above height x)", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Stride ("Leg swing (radians)", Float) = 0
         [HideInInspector] _StridePhase ("Leg cycle phase", Float) = 0
         [HideInInspector] _StrideLegs ("Hip height, leg length, leg z min, leg z max", Vector) = (0, 1, -1, 1)

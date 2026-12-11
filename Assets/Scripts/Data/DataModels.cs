@@ -248,6 +248,7 @@ namespace NaturalHistory.Data
         public float wingRoot;        // body half-width as a fraction of the model's half-span (what stays still); 0 = 0.15
         public float wingFlap;        // fin/wing beat amplitude in radians; 0 = the map style's default
         public float[] finZone;       // optional [from, to]: only this stretch of the body beats, as fractions of its length from the snout (0) to the tail (1)
+        public float wingAbove;       // optional: only what lies above this height beats, as a fraction of the model's height (wings over a back, not legs splayed beneath); 0 = all
         public int mapLegs;           // Ground walkers/hoppers: pairs of legs (1 = biped, 2 = quadruped, 3 = insect); 0 = 2
         public float mapHip;          // Ground walkers/hoppers: hip height as a fraction of the model's height; 0 = 0.45
         public bool mapBackward;      // swims tail first (squid, ammonites jetting backwards)

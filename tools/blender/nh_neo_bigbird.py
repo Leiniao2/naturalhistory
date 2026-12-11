@@ -62,6 +62,11 @@ class Spec:
     paint: object = None         # paint(co, normal, colour) -> colour or None: the species' own
                                  # colouring of the body, before the eyes and claws go on
     hair_len: float = 0.16       # how far the skirt's locks hang below the body
+    beak_wide: float = 0.0       # > 0: a broad, flat bill this many times as wide as deep, keeping
+                                 # its width to a rounded tip (an ostrich's), not a tapering cone
+    lashes: int = 0              # > 0: this many black lashes along each upper lid (and a short
+                                 # row on the lower), curling out from a wide-open eye
+    lash_col: tuple = (0.03, 0.025, 0.02)
 
 
 def build(s):
@@ -95,8 +100,14 @@ def build(s):
         y = -s.beak_len * t
         z = -s.hook * s.beak_h * 0.8 * nh.smoothstep(0.7, 1.0, t) ** 1.2 - s.beak_h * 0.1 * t
         bpts.append(tuple(base + Vector((0, y, z))))
-        br.append(max(s.beak_h * 0.5 * (1 - 0.55 * t ** 2.0) * (1 - 0.6 * nh.smoothstep(0.8, 1.0, t)), s.voxel * 0.6))
-    b.add(nh.tube(bpts, br, sides=12, scale_xy=(0.45 if s.hook > 0.3 else 0.8, 1.0)), BEAK)
+        if s.beak_wide > 0:  # broad and flat to a rounded, spoon-like tip
+            br.append(max(s.beak_h * 0.5 * (1 - 0.15 * t) * math.sqrt(max(0.0, 1 - nh.smoothstep(0.78, 1.0, t) ** 2)), s.voxel * 0.6))
+        else:
+            br.append(max(s.beak_h * 0.5 * (1 - 0.55 * t ** 2.0) * (1 - 0.6 * nh.smoothstep(0.8, 1.0, t)), s.voxel * 0.6))
+    if s.beak_wide > 0:
+        b.add(nh.tube(bpts, br, sides=14, scale_xy=(s.beak_wide, 1.0)), BEAK)
+    else:
+        b.add(nh.tube(bpts, br, sides=12, scale_xy=(0.45 if s.hook > 0.3 else 0.8, 1.0)), BEAK)
     # wings folded on the flanks
     if s.wing > 0:
         for sx in (-1, 1):
@@ -130,7 +141,7 @@ def build(s):
     tip_t = 0.7 if s.hook > 0.3 else 0.95
     gape_hinge = hc + Vector((0, -s.head_r * 0.55, -s.head_r * 0.15))
     gape_tip = Vector(bpts[round(tip_t * n)])
-    beak_w = s.beak_h * 0.5 * (0.45 if s.hook > 0.3 else 0.8)
+    beak_w = s.beak_h * 0.5 * (s.beak_wide if s.beak_wide > 0 else 0.45 if s.hook > 0.3 else 0.8)
     reach = 1.0 if s.hook > 0.3 else 1.25
     if s.jaw:
         nh.cut_mouth(fused, gape_hinge, gape_tip, beak_w, reach=reach)
@@ -179,6 +190,8 @@ def build(s):
         out = Vector((sx * 0.9, -0.3, 0.25)).normalized()
         e = hc + Vector((sx * s.head_r * 0.85, -s.head_r * 0.3, s.head_r * 0.22))
         nh.eye(mb, e, out, s.head_r * s.eye_r, head_skin, iris=s.eye_col, lid=s.eye_lid, socket=s.eye_ring)
+        if s.lashes > 0:
+            add_lashes(mb, e, out, s.head_r * s.eye_r, s.lashes, s.lash_col)
     for tip, d, r in claws:
         mb.add(nh.tube([tuple(tip - d * r * 0.3), tuple(tip + d * r * 1.2 + Vector((0, 0, -r * 0.3)))], [r * 0.3, 0.0],
                        sides=6), CLAW)
@@ -190,6 +203,29 @@ def build(s):
     belly = s.hip - 0.7 * bh  # underside of the body, where the legs come out
     print(f"{s.name}: hip at {s.hip:.3f}, height {top:.3f}, mapHip ~ {belly / top:.2f} (legs leave the body; hip joint {s.hip / top:.2f})")
     return obj
+
+
+def add_lashes(mb, at, out, r, count, col):
+    """Lashes round a wide-open eye (at, out, r as nh.eye): a row of fine black bristles along the
+    upper lid, longest over the middle, sweeping out and up and curling at the tips, and a short,
+    sparse row under the eye."""
+    out = Vector(out).normalized()
+    up = (Vector((0, 0, 1)) - out * out.z).normalized()
+    side = out.cross(up).normalized()
+    centre = Vector(at) - out * r * 0.3
+
+    def row(n, upper, length, thick, spread):
+        for k in range(n):
+            a = -spread + 2 * spread * k / max(1, n - 1)          # along the lid, radians from the top
+            radial = (up * math.cos(a) + side * math.sin(a)) * (1 if upper else -1)
+            base = centre + radial * r * 1.05 + out * r * 0.55
+            ln = r * length * (0.55 + 0.45 * math.cos(a * 1.1))    # longest over the middle
+            mid = base + (radial * 0.4 + out * 0.9).normalized() * ln * 0.55
+            tip = mid + (radial * 0.85 + out * 0.35).normalized() * ln * 0.45  # curling up at the tip
+            mb.add(nh.tube([tuple(base), tuple(mid), tuple(tip)], [r * thick, r * thick * 0.7, 0.0], sides=4), col)
+
+    row(count, True, 0.85, 0.07, 1.05)
+    row(max(3, count // 3), False, 0.45, 0.05, 0.9)
 
 
 def shag_plumage(fused, s, head):
