@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
 using Steamworks;
 #endif
 
@@ -88,7 +88,7 @@ namespace NaturalHistory.Data
         // Steam running, ask it as well
         private static bool Owned(Pack p)
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             var steam = NaturalHistory.Steam.SteamManager.Instance;
             if (p.steamAppId != 0 && steam != null && steam.IsSteamInitialized)
                 return SteamApps.BIsDlcInstalled(new AppId_t(p.steamAppId));

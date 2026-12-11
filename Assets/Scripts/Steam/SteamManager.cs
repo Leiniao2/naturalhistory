@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
 using Steamworks;
 #endif
 
@@ -18,6 +18,13 @@ namespace NaturalHistory.Steam
 
         public bool IsSteamInitialized { get; private set; }
 
+        // Before the first scene, so content packs (ContentPacks.Owned) can already ask Steam
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Bootstrap()
+        {
+            if (Instance == null) new GameObject("SteamManager").AddComponent<SteamManager>();
+        }
+
         private void Awake()
         {
             if (Instance != null && Instance != this) { Destroy(gameObject); return; }
@@ -28,7 +35,7 @@ namespace NaturalHistory.Steam
 
         private void InitializeSteam()
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             if (!Packsize.Test())
             {
                 Debug.LogError("[SteamManager] Packsize test failed — wrong Steamworks.NET assembly.");
@@ -52,20 +59,20 @@ namespace NaturalHistory.Steam
                 Debug.LogError($"[SteamManager] Could not load steam_api: {e.Message}");
             }
 #else
-            Debug.Log("[SteamManager] Steamworks not enabled (STEAMWORKS_ENABLED not defined).");
+            Debug.Log("[SteamManager] Steamworks not enabled (STEAMWORKS_NET not defined).");
 #endif
         }
 
         private void Update()
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             if (IsSteamInitialized) SteamAPI.RunCallbacks();
 #endif
         }
 
         private void OnDestroy()
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             if (IsSteamInitialized) SteamAPI.Shutdown();
 #endif
         }
@@ -74,7 +81,7 @@ namespace NaturalHistory.Steam
 
         public void UnlockAchievement(string achievementId)
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             if (!IsSteamInitialized) return;
             SteamUserStats.SetAchievement(achievementId);
             SteamUserStats.StoreStats();
@@ -86,7 +93,7 @@ namespace NaturalHistory.Steam
 
         public void SaveToCloud(string filename, byte[] data)
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             if (!IsSteamInitialized) return;
             SteamRemoteStorage.FileWrite(filename, data, data.Length);
             Debug.Log($"[SteamManager] Cloud save written: {filename} ({data.Length} bytes)");
@@ -95,7 +102,7 @@ namespace NaturalHistory.Steam
 
         public byte[] LoadFromCloud(string filename)
         {
-#if STEAMWORKS_ENABLED
+#if STEAMWORKS_NET
             if (!IsSteamInitialized) return null;
             if (!SteamRemoteStorage.FileExists(filename)) return null;
             int size = SteamRemoteStorage.GetFileSize(filename);

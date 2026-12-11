@@ -255,6 +255,7 @@ namespace NaturalHistory.Data
         public string mapSwim;        // Swim only, against its group's way (SpeciesColonies): "Tail" wags the tail, "Fins" beats the fins instead; empty = the group's
         public float mapFlex;         // how much the body bends along its length as it goes (radians at the tail); 0 = its group's
         public float mapFur;          // amount of fur 0..1.25 against its group's (AnimalFur); 0 = its group's
+        public bool mapPushed;        // a flagellate that swims with its flagella trailing, pushing the cell along (ColonyGroup.Microbes)
         public bool mapVivid;         // a bright-coloured bird shown with its painted colours, not feathers (AnimalFur)
         public string mapAttack;      // AttackStyle name (Charge, Bite, Pounce, Strike, Dive, Sting, Ram, Shock, Snap, Engulf, Lash); empty = from style and diet
         public string mapDefense;     // DefenseStyle name (Brace, Rear, Scatter, Coil, Hide, Ink, Tighten, Mob, Puff); empty = from style and size

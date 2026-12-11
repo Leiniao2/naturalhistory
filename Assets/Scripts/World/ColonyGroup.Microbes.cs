@@ -24,9 +24,6 @@ namespace NaturalHistory.World
         private static readonly HashSet<string> AmoebaGroups = new()
             { "Amoebozoan", "Archamoeba", "Heterolobosean", "Vampyrellid", "Testate amoeba" };
         private static readonly HashSet<string> KeepShape = new() { "Vampyrellid", "Testate amoeba" };
-        // swim with the flagella trailing behind the cell, which they push along
-        private static readonly HashSet<string> Pushed = new()
-            { "choanoflagellate", "thecamonas_trahens", "malawimonas_jakobiformis", "telonema_subtile", "giardia_duodenalis" };
 
         public const float OozeRate   = 0.22f; // pseudopods formed per second (the shader's _Ooze.z)
         public const float OozeAmount = 0.35f; // how far one reaches out, as a share of the cell's radius
@@ -47,7 +44,7 @@ namespace NaturalHistory.World
             }
             if (!FlagellateGroups.Contains(def.group) || !FlagellaMeshes.Beats(mesh)) return Microbe.None;
             way = FlagellaMeshes.Way(mesh);
-            if (Pushed.Contains(def.id)) way = -way;
+            if (def.mapPushed) way = -way; // flagella trailing behind, pushing the cell along
             return Microbe.Flagellate;
         }
 
