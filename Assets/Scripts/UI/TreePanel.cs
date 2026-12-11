@@ -364,11 +364,11 @@ namespace NaturalHistory.UI
             }
         }
 
-        // Red cards: why the species can never have it (its body plan, or how it lives)
+        // Red cards: not for this species (and how it would need to live, if that's the reason)
         private string NotForText(TreeNodeDefinition node)
         {
             var why = EvolutionData.WhyNot(Progression.Species, node, tree == Progression.Morphology);
-            return "✗  " + (why == "" ? Loc.T("Not for this species") : Loc.F("Not for this species: {0}", why));
+            return "✗  " + (why == "" ? Loc.T("Not applicable to this species") : Loc.F("Not applicable to this species: {0}", why));
         }
 
         // Blue cards: what is still needed to get it, in order: the items before it, its task

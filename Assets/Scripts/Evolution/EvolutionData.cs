@@ -264,11 +264,12 @@ namespace NaturalHistory.Evolution
         private static bool Suits(SpeciesDefinition species, string id, bool isFunction) =>
             Listed(speciesAllow, species, id, isFunction) || !(isFunction ? functionLife : behaviorLife).TryGetValue(id, out var needs) || needs.All(n => n.Split('|').Any(c => Lives(species, c)));
 
-        // Why `species` can't acquire `node`, for the tree ("" if it can)
+        // What the species would need to live like to acquire `node`, for the tree: "" if it can, or
+        // if nothing about how it lives would change that (the item just isn't for this species)
         public static string WhyNot(SpeciesDefinition species, TreeNodeDefinition node, bool isFunction)
         {
             if (species == null || node == null || CanAcquire(species, node, isFunction)) return "";
-            if (!CanHave(species, node.id, isFunction)) return Core.Loc.T("Not in its body plan");
+            if (!CanHave(species, node.id, isFunction)) return "";
             var unmet = Unmet(species, node.id, isFunction);
             return unmet == null ? "" : string.Join("; ", unmet.Select(n => string.Join(Core.Loc.T(" or "), n.Split('|').Select(c => Core.Loc.T(NeedText(c))))));
         }

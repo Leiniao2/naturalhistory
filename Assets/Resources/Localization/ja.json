@@ -39427,6 +39427,14 @@
   {
    "k": "Clavator harrisii is an extinct stonewort, a charophyte green alga of the family Clavatoraceae, that lived in freshwater lakes and marshes of the Early Cretaceous, widespread in Europe and also found in North Africa and Asia. Like living Chara, it was a whorled, lime-encrusted plant a few tens of centimetres tall, but its egg cells were wrapped in a distinctive calcified case, the utricle, only about a millimetre across and marked with fan-shaped ridges. These tiny cases are common fossils and are used to date and correlate Early Cretaceous lake deposits.",
    "v": "クラヴァトル（Clavator harrisii）は絶滅したシャジクモ類、すなわちクラヴァトル科（Clavatoraceae）に属する車軸藻類の緑藻で、前期白亜紀の淡水の湖や沼地に生き、ヨーロッパに広く分布し、北アフリカやアジアからも見つかっている。現生のシャジクモ（Chara）と同じく、輪生する枝をもち石灰をまとった高さ数十センチの植物だったが、卵細胞は特徴的な石灰質の殻、ユートリクルに包まれていた。この殻は直径わずか1ミリほどで、扇形の隆起が刻まれている。この小さな殻はありふれた化石で、前期白亜紀の湖成堆積物の年代決定や対比に使われている。"
+  },
+  {
+   "k": "Not applicable to this species",
+   "v": "この種には適用されない"
+  },
+  {
+   "k": "Not applicable to this species: {0}",
+   "v": "この種には適用されない：{0}"
   }
  ]
 }

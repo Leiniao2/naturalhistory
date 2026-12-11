@@ -215,8 +215,8 @@ namespace NaturalHistory.Progression
             if (tree.IsUnlocked(node.id))  return Loc.T("Already acquired");
             if (!CanAcquire(tree, node))
             {
-                var why = EvolutionData.WhyNot(Species, node, tree == Morphology); // its body plan, or how it lives
-                return Loc.F("The {0} can't acquire this: {1}", Loc.T(Species?.commonName ?? "species"), why);
+                var why = EvolutionData.WhyNot(Species, node, tree == Morphology); // how it would need to live, if that's the reason
+                return why == "" ? Loc.T("Not applicable to this species") : Loc.F("Not applicable to this species: {0}", why);
             }
             if (!PrerequisitesMet(tree, node)) return Loc.F("Requires: {0}", string.Join(", ", MissingPrerequisites(tree, node)));
             if (!TreeTasks.Done(node, Species, HumanIndex)) return Loc.F("Task: {0}", TreeTasks.Goal(node, Species, HumanIndex));
