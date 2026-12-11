@@ -102,8 +102,13 @@ This matches play: players start a period with its roots and evolve deeper.
 
 **Listed prey 10× or more the hunter's size.** Fix these first; the first run found 824 such pairs.
 
-- The swallow rule has no size cap. That is by design: the user confirmed it, so don't propose a cap.
-- A too-broad prey token therefore lets a small hunter eat a giant outright:
+- Since 2026-12-11 the swallow rule has a size cap (`FoodWeb.MaxPreySize`). The biggest prey a hunter can take, by length, is its own length times:
+  - a share by the prey's kind: mammals 1.5, other tetrapods 1, fish 0.5, worms 2, everything else 1;
+  - a reach for the hunter: swarm 10, pack hunting or web 2, venom, stinging cells or constriction 1.5, or species.json `preyReach` for a real specialist.
+
+  Sessile prey is grazed whatever its size.
+- Too-broad lists still matter: they decide which fights happen, and with `preyReach` or swarms they can still reach absurd prey.
+- Before the cap (the first run), a too-broad prey token let a small hunter eat a giant outright:
   - "Ungulate" takes in whales;
   - "Insect" takes in Meganeura;
   - "Marine arthropod" takes in Anomalocaris.

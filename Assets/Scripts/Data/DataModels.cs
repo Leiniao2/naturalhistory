@@ -234,6 +234,7 @@ namespace NaturalHistory.Data
         public string mainDiet;       // omnivores: what they mostly eat, Herbivore, Carnivore or Scavenger, which picks their niche (see World/Niches)
         public List<string> tags;     // extra layers it shows in (see World/Niches): Flyer, Surfacer, Burrower, Pollinator
         public float sizeCm;
+        public float preyReach;       // hunters that take prey bigger than their kind can (a drilling snail, a venom-injecting larva): × on FoodWeb.MaxPreySize; 0 = none
         public int startingPopulation;
         public bool playable;
         public string model;          // optional Resources path of a map model, e.g. "Models/Species/ActinophrysSol"

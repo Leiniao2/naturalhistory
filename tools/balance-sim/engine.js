@@ -273,10 +273,31 @@
   }
   const isAnimal = def => def.kingdom === "Animalia" || def.kingdom === "Protista";
   const tokenMatches = (tok, def) => tok.toLowerCase() === def.id.toLowerCase() || tok.toLowerCase() === (def.group || "").toLowerCase();
-  // FoodWeb.IsPrey: on the prey list (species id, species group or clade tag), nothing else
-  function isPrey(hunter, other) {
+  // FoodWeb.IsPrey: on the prey list (species id, species group or clade tag) and no bigger than
+  // the hunter can take (FoodWeb.MaxPreySize), nothing else
+  function listed(hunter, other) {
     if (!other || other.id === hunter.id || !isAnimal(other)) return false;
     return hunter.prey.some(p => tokenMatches(p, other) || (other.clades || []).includes(p.toLowerCase()));
+  }
+  function preyShare(prey) { // FoodWeb.PreyShare
+    const c = prey.clades || [];
+    if (c.includes("mammal")) return 1.5;
+    if (c.includes("tetrapod")) return 1;
+    if (c.includes("vertebrate") || c.includes("fish")) return 0.5;
+    if (c.includes("worm") || (prey.group || "").toLowerCase() === "annelid") return 2;
+    return 1;
+  }
+  function hunterReach(hunter) { // FoodWeb.HunterReach
+    let k = Math.max(1, hunter.preyReach || 0);
+    for (const a of abilitiesOf(hunter))
+      k = Math.max(k, a === "swarm" ? 10 : a === "pack_hunting" || a === "sticky_web" ? 2
+        : a === "venom" || a === "stinging_cells" || a === "constriction" ? 1.5 : 1);
+    return k;
+  }
+  const maxPreySize = (hunter, prey) => styleOf(prey) === "Fixed" ? Infinity // grazed, not swallowed
+    : Math.max(hunter.sizeCm, 0.0001) * preyShare(prey) * hunterReach(hunter);
+  function isPrey(hunter, other) {
+    return listed(hunter, other) && other.sizeCm <= maxPreySize(hunter, other);
   }
 
   // FoodWeb.IsHost: on the parasite's host list (species id, species group or clade tag)
@@ -864,7 +885,7 @@
     setOverrides(o) { overrides = o || {}; invalidate(); },
     getOverrides: () => overrides,
     invalidate, roundHE, era, power, raw, statsOf, abilitiesOf, medianOf, balancedPower, paceOf,
-    nicheOf, layerOfNiche, isHost, canEnter, canPlace, fitsHabitat, stressOf, foodSource, isPrey, isWaterKind, styleOf,
+    nicheOf, layerOfNiche, isHost, canEnter, canPlace, fitsHabitat, stressOf, foodSource, isPrey, listed, maxPreySize, preyShare, hunterReach, isWaterKind, styleOf,
     Game, aiPhase, autoPlay, duel, matchup, meetingGround, has,
   };
 })(typeof window !== "undefined" ? window : globalThis);

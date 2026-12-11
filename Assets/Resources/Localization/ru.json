@@ -32425,8 +32425,12 @@
    "v": "Для размножения нужны действие, EP и подходящая свободная клетка рядом, после чего животное три хода отдыхает. Наведите на серую кнопку, чтобы увидеть, чего не хватает."
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "Хищники заглатывают добычу целиком, какого бы размера она ни была, и восстанавливают её оставшиеся ОЗ, если их не остановят шипы, раковина или сворачивание в клубок."
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "Хищники заглатывают целиком добычу, с которой могут справиться, и восстанавливают её оставшиеся ОЗ, если их не остановят шипы, раковина или сворачивание в клубок; с добычей покрупнее приходится сражаться, как с любым другим животным."
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "Хищник справляется только с добычей определённого размера: с рыбой до половины своей длины, с млекопитающими до полутора длин, с большинством другой добычи — до своей длины. Охота стаей, яд и паутина позволяют брать добычу крупнее, а кораллы и других прикреплённых животных можно объедать независимо от размера."
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

@@ -33805,8 +33805,12 @@
    "v": "繁殖には行動1回、EP、そして隣に適した空きマスが必要で、その後3ターンは繁殖できない。灰色のボタンにカーソルを合わせると、何が足りないかわかる。"
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "捕食者は獲物を大きさにかかわらず丸呑みし、獲物の残りHP分回復する。ただしトゲや殻、体を丸めることで防がれる。"
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "捕食者は手に負える獲物を丸呑みし、獲物の残りHP分回復する。ただしトゲや殻、体を丸めることで防がれる。大きすぎる獲物とは、ほかの動物と同じように戦うことになる。"
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "捕食者が狩れる獲物の大きさには限りがある。魚は自分の体長の半分まで、哺乳類は1.5倍まで、その他の多くの獲物は自分と同じ長さまで。群れでの狩り、毒、クモの巣があればもっと大きな獲物も狩れる。サンゴのように固着して動かない動物は、大きさに関係なくかじって食べられる。"
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

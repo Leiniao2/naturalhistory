@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NaturalHistory.Data;
+using UnityEngine;
 
 namespace NaturalHistory.World
 {
@@ -9,8 +10,9 @@ namespace NaturalHistory.World
     //  - plant, fungus, plankton and detritus eaters need a tile whose type fits (their habitats),
     //    since that is where their food grows: a zebra can't go into the desert or tundra
     //  - hunters need a group of their prey on the tile or next to it: only what their "prey" list
-    //    names (species ids, species groups or clade tags such as Insect or Cephalopod); a hunter
-    //    with no list eats nothing, and nothing is found "all over its habitat"
+    //    names (species ids, species groups or clade tags such as Insect or Cephalopod), and only
+    //    as big as the hunter can take (MaxPreySize); a hunter with no list eats nothing, and
+    //    nothing is found "all over its habitat"
     //  - omnivores manage with either (plants of their habitat, or their listed prey)
     //  - scavengers need some other animals on the tile or next to it
     //  - a biowork feeds the diets it lists on its tile and next to it, anyone's animals (Bioworks)
@@ -61,14 +63,56 @@ namespace NaturalHistory.World
             };
         }
 
-        // Whether `other` is on the hunter's prey list (species ids, species groups or clade tags,
-        // EvolutionData.TagsOf), whatever the two animals' diets and sizes. Nothing else is prey.
-        public static bool IsPrey(SpeciesDefinition hunter, SpeciesDefinition other)
+        // Whether the hunter can take `other`: it is on the hunter's prey list (species ids, species
+        // groups or clade tags, EvolutionData.TagsOf), whatever the two animals' diets, and no
+        // bigger than the hunter can manage (MaxPreySize). Nothing else is prey.
+        public static bool IsPrey(SpeciesDefinition hunter, SpeciesDefinition other) =>
+            Listed(hunter, other) && other.sizeCm <= MaxPreySize(hunter, other);
+
+        // On the prey list, whatever its size
+        public static bool Listed(SpeciesDefinition hunter, SpeciesDefinition other)
         {
             if (hunter?.prey == null || other == null || other.id == hunter.id || !IsAnimal(other)) return false;
             foreach (var p in hunter.prey)
                 if (Matches(p, other) || HasTag(other, p)) return true;
             return false;
+        }
+
+        // The biggest of `prey`'s kind the hunter can take, in body length (sizeCm): its own length ×
+        // a share by what the prey is (PreyShare), × more for a hunter that kills things bigger than
+        // itself (HunterReach). A listed animal over it is no prey: neither eaten nor food.
+        // Prey that can't move off (map style Fixed: corals, sponges, sea lilies…) is grazed, not
+        // swallowed, so its size doesn't count.
+        public static float MaxPreySize(SpeciesDefinition hunter, SpeciesDefinition prey) =>
+            prey.mapStyle == "Fixed" ? float.MaxValue
+            : Mathf.Max(hunter.sizeCm, 0.0001f) * PreyShare(prey) * HunterReach(hunter);
+
+        //  mammals 1.5 (a big cat takes prey about its own length, a little more); birds, reptiles and
+        //  amphibians 1; fish 0.5 (swallowed whole, so the gape decides); worms 2 (long and thin);
+        //  insects, other invertebrates and microbes 1
+        public static float PreyShare(SpeciesDefinition prey)
+        {
+            if (HasTag(prey, "Mammal")) return 1.5f;
+            if (HasTag(prey, "Tetrapod")) return 1f;
+            if (HasTag(prey, "Vertebrate") || HasTag(prey, "Fish")) return 0.5f;
+            if (HasTag(prey, "Worm") || Same(prey.group, "Annelid")) return 2f;
+            return 1f;
+        }
+
+        //  a swarm × 10; pack hunting × 2; a web × 2; venom, stinging cells or constriction × 1.5;
+        //  species.json "preyReach" for a real specialist (the strongest counts)
+        public static float HunterReach(SpeciesDefinition hunter)
+        {
+            float k = Mathf.Max(1f, hunter.preyReach);
+            foreach (var a in Abilities.Of(hunter))
+                k = Mathf.Max(k, a.id switch
+                {
+                    Abilities.Swarm => 10f,
+                    Abilities.PackHunting or Abilities.StickyWeb => 2f,
+                    Abilities.Venom or Abilities.StingingCells or Abilities.Constriction => 1.5f,
+                    _ => 1f,
+                });
+            return k;
         }
 
         private static bool HasTag(SpeciesDefinition def, string tag)

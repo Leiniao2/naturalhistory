@@ -14,9 +14,10 @@ namespace NaturalHistory.World
     //    The tile's biggest such group defends first; the next only once it has been wiped out.
     //  - Animals more than MaxSizeRatio times apart in size can't fight: the attack can't be made,
     //    unless the defender is on the attacker's prey list.
-    //  - An animal attacking something on its prey list (FoodWeb.IsPrey; whatever the two eat or
-    //    how big they are) eats it: the prey is wiped out whatever its HP, and the hunter heals by
-    //    the HP the prey had left (up to its maximum).
+    //  - An animal attacking its prey (FoodWeb.IsPrey: on its prey list, and no bigger than it can
+    //    take for that kind of prey, MaxPreySize) eats it: the prey is wiped out whatever its HP,
+    //    and the hunter heals by the HP the prey had left (up to its maximum). A listed animal too
+    //    big to take is fought like any other.
     //  - A parasite (diet "Parasite", blood feeders included) attacking a tile goes for the biggest
     //    of its hosts there (FoodWeb.IsHost), in any layer and whatever its size, and never eats
     //    it: the host loses a share of its HP (at least HostShare of its maximum) and cannot
@@ -83,7 +84,7 @@ namespace NaturalHistory.World
         }
 
         // Sizes close enough to fight, a swarm or blood feeder going for something bigger (Abilities),
-        // or the attacker's prey, whatever its size, if it can be swallowed whole (Unswallowable)
+        // or the attacker's prey (FoodWeb.IsPrey: small enough to take), if it can be swallowed whole (Unswallowable)
         public static bool CanFight(ColonyGroup attacker, ColonyGroup defender) =>
             SizesMatch(attacker, defender) || Overwhelms(attacker, defender) || Swallows(attacker, defender)
             || Parasitizes(attacker, defender) || BigGame(attacker, defender);
@@ -149,7 +150,7 @@ namespace NaturalHistory.World
         private static bool Overwhelms(ColonyGroup attacker, ColonyGroup defender) =>
             SizeRatio(attacker, defender) < 1f && (Abilities.Has(attacker, Abilities.Swarm) || Abilities.Has(attacker, Abilities.BloodFeeding));
 
-        // The defender is on the attacker's prey list (the list alone decides: FoodWeb.IsPrey)
+        // The defender is the attacker's prey: on its list and small enough to take (FoodWeb.IsPrey)
         public static bool IsPredation(ColonyGroup attacker, ColonyGroup defender) =>
             attacker?.Definition != null && defender?.Definition != null
             && FoodWeb.IsPrey(attacker.Definition, defender.Definition);

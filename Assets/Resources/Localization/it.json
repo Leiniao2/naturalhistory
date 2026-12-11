@@ -31681,8 +31681,12 @@
    "v": "Riprodursi richiede un'azione, EP e una casella libera adatta accanto, poi l'animale riposa tre turni. Punta un pulsante grigio per vedere cosa manca."
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "I cacciatori inghiottono le prede intere, di qualunque taglia, e guariscono dei PV che restavano loro, a meno che spine, un guscio o l'appallottolarsi non lo impediscano."
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "I cacciatori inghiottono intere le prede che riescono a sopraffare e guariscono dei PV che restavano loro, a meno che spine, un guscio o l'appallottolarsi non lo impediscano; una preda troppo grande si combatte come qualsiasi altro animale."
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "Un cacciatore sopraffà solo prede di una certa taglia: pesci fino a metà della sua lunghezza, mammiferi fino a una volta e mezza, la maggior parte delle altre prede fino alla sua stessa lunghezza. La caccia in branco, il veleno e le ragnatele arrivano più lontano, e coralli e altri animali fissi vengono brucati qualunque sia la loro taglia."
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

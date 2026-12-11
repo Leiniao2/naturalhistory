@@ -30773,8 +30773,12 @@
    "v": "Fortpflanzung braucht eine Aktion, EP und ein freies passendes Feld daneben, danach ruht das Tier drei Runden. Zeige auf eine ausgegraute Schaltfläche, um zu sehen, was fehlt."
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "Jäger verschlingen ihre Beute im Ganzen, egal wie groß, und heilen um deren verbleibende LP, außer Stacheln, ein Panzer oder Einrollen halten sie auf."
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "Jäger verschlingen Beute, die sie bewältigen können, im Ganzen und heilen um deren verbleibende LP, außer Stacheln, ein Panzer oder Einrollen halten sie auf; zu große Beute bekämpfen sie wie jedes andere Tier."
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "Ein Jäger bewältigt nur Beute bis zu einer gewissen Größe: Fische bis zur Hälfte seiner Länge, Säugetiere bis zum Anderthalbfachen, die meiste andere Beute bis zu seiner eigenen Länge. Jagd im Rudel, Gift und Netze reichen weiter, und Korallen und andere festsitzende Tiere werden unabhängig von ihrer Größe abgeweidet."
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

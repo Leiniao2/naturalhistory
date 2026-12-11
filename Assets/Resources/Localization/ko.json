@@ -32057,8 +32057,12 @@
    "v": "번식에는 행동 1회, EP, 그리고 옆에 알맞은 빈칸이 필요하며, 그 뒤 3턴 동안은 다시 번식할 수 없다. 회색 버튼에 마우스를 올리면 무엇이 부족한지 알 수 있다."
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "포식자는 크기와 상관없이 먹이를 통째로 삼키고 먹이의 남은 체력만큼 회복한다. 다만 가시, 껍데기, 몸 말기로 막을 수 있다."
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "포식자는 감당할 수 있는 먹이를 통째로 삼키고 먹이의 남은 체력만큼 회복한다. 다만 가시, 껍데기, 몸 말기로 막을 수 있다. 너무 큰 먹이와는 다른 동물처럼 맞서 싸워야 한다."
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "포식자가 잡을 수 있는 먹이의 크기에는 한계가 있다. 물고기는 자기 몸길이의 절반까지, 포유류는 1.5배까지, 그 밖의 대부분의 먹이는 자기 몸길이까지다. 무리 사냥, 독, 거미줄이 있으면 더 큰 먹이도 잡을 수 있고, 산호처럼 한곳에 붙어 사는 동물은 크기와 상관없이 뜯어 먹을 수 있다."
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

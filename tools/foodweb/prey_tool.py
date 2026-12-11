@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prey lists for hunters (species.json "prey"), the only food a hunter can take (FoodWeb.IsPrey).
+"""Prey lists for hunters (species.json "prey"), the only food a hunter can take (FoodWeb.IsPrey),
+and only as big as it can take (FoodWeb.MaxPreySize: by the prey's kind and the hunter's abilities).
 
 A prey token is one of:
   - a species id                       e.g. "triceratops_horridus"
@@ -68,8 +69,49 @@ def is_animal(s):
     return s.get("kingdom") in ("Animalia", "Protista")
 
 
-def prey_alive(h, sp, tags, a):
-    """Species of h's prey alive in period a that share an environment with it (or fly)."""
+_abilities = None
+
+
+def abilities_of(s):
+    """Abilities.Of: the ability ids a species has (by species, group, tags or gene)"""
+    global _abilities
+    if _abilities is None:
+        with open(os.path.join(DATA, "abilities.json"), encoding="utf-8") as f:
+            _abilities = json.load(f)["abilities"]
+    genes = {g["gene"]: g["expression"] for g in s.get("genes", [])}
+    stags = s.get("tags") or []
+    return {a["id"] for a in _abilities
+            if s["id"] in a.get("species", []) or s.get("group", "") in a.get("groups", [])
+            or any(t in stags for t in a.get("tags", []))
+            or (a.get("gene") and genes.get(a["gene"], 0) >= a.get("minGene", 0))}
+
+
+def prey_share(s, tags):
+    """FoodWeb.PreyShare: how big of this kind of prey, as a share of the hunter's length"""
+    t = set(tags.get(s["group"].lower(), []))
+    if "mammal" in t: return 1.5
+    if "tetrapod" in t: return 1.0
+    if "vertebrate" in t or "fish" in t: return 0.5
+    if "worm" in t or s["group"].lower() == "annelid": return 2.0
+    return 1.0
+
+
+def hunter_reach(h):
+    """FoodWeb.HunterReach"""
+    ab = abilities_of(h)
+    return max([1.0, h.get("preyReach") or 0] + [10.0 for a in ab if a == "swarm"] + [2.0 for a in ab if a in ("pack_hunting", "sticky_web")]
+               + [1.5 for a in ab if a in ("venom", "stinging_cells", "constriction")])
+
+
+def takes(h, s, tags):
+    """FoodWeb.IsPrey's size half: s no bigger than h can take (FoodWeb.MaxPreySize)"""
+    if s.get("mapStyle") == "Fixed":  # grazed, not swallowed
+        return True
+    return s["sizeCm"] <= max(h["sizeCm"], 0.0001) * prey_share(s, tags) * hunter_reach(h)
+
+
+def prey_alive(h, sp, tags, a, sized=True):
+    """Species of h's prey alive in period a (sized: only those small enough for it to take)."""
     out = []
     for s in sp:
         if s["id"] == h["id"] or not is_animal(s):
@@ -77,6 +119,8 @@ def prey_alive(h, sp, tags, a):
         if not (age(s, "firstAge") <= a <= age(s, "lastAge")):
             continue
         if not any(matches(p, s, tags) for p in h.get("prey", [])):
+            continue
+        if sized and not takes(h, s, tags):
             continue
         out.append(s)
     return out
@@ -124,7 +168,9 @@ def check(strict=False, lists=None, only=None):
             alive = prey_alive(h, sp, tags, a)
             shared = [s for s in alive if envs(s) & envs(h) or s.get("mapStyle") in ("Soar", "Swarm") or h.get("mapStyle") in ("Soar", "Swarm")]
             if not shared and (strict or h["diet"] == "Carnivore"):
-                print(f"NO PREY ALIVE: {h['id']} in {AGES[a]} (prey {prey})"); problems += 1
+                big = prey_alive(h, sp, tags, a, sized=False)
+                why = f"; listed but too big: {', '.join(s['id'] for s in big[:5])}" if big else ""
+                print(f"NO PREY ALIVE: {h['id']} in {AGES[a]} (prey {prey}{why})"); problems += 1
     print(f"{problems} problem(s)")
     return problems
 

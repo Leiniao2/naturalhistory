@@ -31565,8 +31565,12 @@
    "v": "Se reproduire demande une action, des EP et une case libre adaptée à côté, puis l'animal se repose trois tours. Pointe un bouton grisé pour voir ce qui manque."
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "Les chasseurs avalent leurs proies entières, quelle que soit leur taille, et récupèrent les PV qu'il leur restait, sauf si des épines, une coquille ou une mise en boule les en empêchent."
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "Les chasseurs avalent entières les proies qu'ils peuvent maîtriser et récupèrent les PV qu'il leur restait, sauf si des épines, une coquille ou une mise en boule les en empêchent ; une proie trop grande se combat comme n'importe quel autre animal."
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "Un chasseur ne maîtrise que des proies d'une certaine taille : les poissons jusqu'à la moitié de sa longueur, les mammifères jusqu'à une fois et demie, la plupart des autres proies jusqu'à sa propre longueur. La chasse en meute, le venin et les toiles permettent d'aller plus loin, et les coraux et autres animaux fixés sont broutés quelle que soit leur taille."
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

@@ -31117,8 +31117,12 @@
    "v": "Reproduzir-se exige uma ação, EP e uma casa livre adequada ao lado, e depois o animal descansa três turnos. Aponta para um botão cinzento para ver o que falta."
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "Os caçadores engolem as presas inteiras, seja qual for o tamanho, e curam-se com os PV que lhes restavam, a menos que espinhos, uma concha ou enrolar-se os impeçam."
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "Os caçadores engolem inteiras as presas que conseguem dominar e curam-se com os PV que lhes restavam, a menos que espinhos, uma concha ou enrolar-se os impeçam; uma presa grande demais é combatida como qualquer outro animal."
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "Um caçador só domina presas de certo tamanho: peixes até metade do seu comprimento, mamíferos até uma vez e meia, a maioria das outras presas até o seu próprio comprimento. A caça em grupo, o veneno e as teias vão mais longe, e corais e outros animais fixos são pastados seja qual for o seu tamanho."
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

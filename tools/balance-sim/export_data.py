@@ -74,6 +74,7 @@ def main():
             "diet": s.get("diet", ""),
             "mainDiet": s.get("mainDiet", ""),
             "sizeCm": s.get("sizeCm", 1),
+            "preyReach": s.get("preyReach", 0),
             "style": s.get("mapStyle") or "",
             "genes": {g["gene"]: g["expression"] for g in s.get("genes", [])},
             "tags": s.get("tags", []),

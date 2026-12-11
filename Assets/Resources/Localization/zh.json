@@ -35741,8 +35741,12 @@
    "v": "繁殖需要一次行动、足够的 EP，以及旁边一块适合它的空地，之后要隔三回合才能再繁殖。鼠标移到变灰的按钮上，可以看到还缺什么。"
   },
   {
-   "k": "Hunters swallow their prey whole, whatever its size, and heal by the HP it had left, unless spines, a shell or rolling up stop them.",
-   "v": "猎食者会把猎物整个吞下，不论猎物多大，并回复猎物剩余的生命值；但棘刺、硬壳或蜷成一团能阻止它们。"
+   "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
+   "v": "猎食者会把能对付的猎物整个吞下，并回复猎物剩余的生命值，但棘刺、硬壳或蜷成一团能阻止它们；太大的猎物则要像其他动物一样正面交战。"
+  },
+  {
+   "k": "A hunter only takes prey it can manage: fish up to half its length, mammals up to one and a half times, most other prey up to its own. Pack hunting, venom and webs reach further, and corals and other animals fixed in place are grazed whatever their size.",
+   "v": "猎食者只能对付一定大小的猎物：鱼最多是自身体长的一半，哺乳动物最多一倍半，其他大多数猎物最多和自己一样长。群体狩猎、毒液和蛛网能对付更大的猎物；珊瑚等固着不动的动物不论多大都能啃食。"
   },
   {
    "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",

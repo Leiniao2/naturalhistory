@@ -221,8 +221,8 @@ for (const r of runs) {
 }
 
 // ---------------- listed prey far bigger than the hunter ----------------
-// The swallow rule has no size cap (by design), so a prey list that is too broad (a clade tag such
-// as "Ungulate" taking in whales) lets a small hunter eat a giant outright. List every such match.
+// Prey a hunter can still take (FoodWeb.IsPrey, size cap included) at 10× its length or more: only
+// through a swarm, a big preyReach or sessile prey. Each should be a real specialist; list them.
 {
   const big = [];
   for (const h of D.species) for (const p of D.species) {
@@ -230,9 +230,9 @@ for (const r of runs) {
     big.push({ h, p, via: h.prey.find(t => [p.id.toLowerCase(), (p.group || '').toLowerCase()].includes(t.toLowerCase())) || 'clade tag' });
   }
   const hunters = new Set(big.map(b => b.h.id));
-  w(`## Listed prey 10× or more the hunter's size: ${big.length} pairs, ${hunters.size} hunters`);
+  w(`## Prey taken at 10× or more the hunter's size: ${big.length} pairs, ${hunters.size} hunters`);
   w('');
-  w('Eaten outright whatever the size (the prey list decides). Real ones can stay (pack hunters, giant prey\'s young); the rest come from a too-broad token: fix the list from the real diet (tools/foodweb/prey_tool.py).');
+  w('Taken despite the size cap (FoodWeb.MaxPreySize): by a swarm, a species.json preyReach, or sessile prey grazed whatever its size. Each should be a real specialist (army ants, a venom-injecting larva, a coral grazer); otherwise fix the list or the reach from the real diet (tools/foodweb/prey_tool.py).');
   w('');
   for (const id of [...hunters].slice(0, 80)) {
     const l = big.filter(b => b.h.id === id), h = l[0].h;
