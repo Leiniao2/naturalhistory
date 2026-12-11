@@ -128,7 +128,9 @@ void ApplyStride(inout float3 p)
 //      above 1 = fish: the swing goes as u^w, so the front of the body stays nearly rigid and the
 //      tail does the beating);
 //   1: a flat resting coil (spiral, inner radius _Coil.y and ring spacing _Coil.z as fractions of
-//      the length) with the head held up by _Coil.w lengths above the middle of it.
+//      the length) with the head held up by _Coil.w lengths above the middle of it; a negative
+//      _Coil.w rears the front -_Coil.w of the body straight up instead (cobras: species.json mapRear): a
+//      column standing out of the coil, the hood facing forward, the head level on top.
 // In between the coil loosens into the wave, so a snake uncoils and sets off continuously.
 // _UndulatePlane 1 bends the body up and down instead of side to side (whales and sirenians beat
 // their flukes vertically): x and y swap roles, with the centre line through the pivot, which is
@@ -159,10 +161,18 @@ void ApplyUndulate(inout float3 p, inout float3 n)
     // Reference direction that faces +z: the body's average heading when stretched out, the
     // head's when coiled, so an uncoiling snake points its head the way it goes and the body
     // unwinds behind it instead of the whole coil spinning
+    float rear = clamp(-_Coil.w, 0, 0.45) * _Coil.x; // the reared front, as a fraction of the length
     float mean = 0, head = 0;
     [unroll] for (int i = 0; i < 16; i++) mean += BodyHeading((i + 0.5) / 16);
-    [unroll] for (int k = 0; k < 4; k++)  head += BodyHeading((k + 0.5) / 4 * 0.1);
+    [unroll] for (int k = 0; k < 4; k++)  head += BodyHeading(rear + (k + 0.5) / 4 * 0.1);
     mean = lerp(mean / 16, head / 4, _Coil.x);
+
+    // reared: the column's part of the body is laid at its foot on the coil (u moved on to it),
+    // raised by how far it is up the column; the head (the front RearHead) lies level on top
+    const float RearHead = 0.05;
+    float up  = clamp(rear - max(u, RearHead), 0, rear);
+    float col = rear > 0 ? (1 - smoothstep(rear - 0.02, rear + 0.01, u)) * smoothstep(RearHead - 0.015, RearHead + 0.015, u) : 0;
+    u += up;
 
     // centre line from the middle of the body (which stays at the pivot) to this point
     const int steps = 20;
@@ -176,12 +186,15 @@ void ApplyUndulate(inout float3 p, inout float3 n)
     float a  = BodyHeading(u) - mean;
     float2 t = float2(sin(a), -cos(a)); // along the body, toward the tail
     float2 side = float2(cos(a), sin(a));
-    float2 q = c + side * p.x;
-    float rise = _Coil.x * _Coil.w * len * (1 - smoothstep(0.02, 0.15, u));
-    p = float3(q.x, p.y + rise, _UndulateBody.y - 0.5 * len + q.y);
+    // in the column the back faces backward (toward the tail) and the body's length goes up
+    float2 q = c + side * p.x + t * p.y * col;
+    float rise = rear > 0 ? up * len : _Coil.x * _Coil.w * len * (1 - smoothstep(0.02, 0.15, u));
+    p = float3(q.x, p.y * (1 - col) + rise, _UndulateBody.y - 0.5 * len + q.y);
 
     float3 m = n;
-    n = normalize(float3(m.x * side.x - m.z * t.x, m.y, m.x * side.y - m.z * t.y));
+    float3 lying    = float3(m.x * side.x - m.z * t.x, m.y, m.x * side.y - m.z * t.y);
+    float3 standing = float3(m.x * side.x + m.y * t.x, m.z, m.x * side.y + m.y * t.y);
+    n = normalize(lerp(lying, standing, col));
     if (vertical) { p.xy = p.yx; n.xy = n.yx; }
 }
 

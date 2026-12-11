@@ -7,7 +7,8 @@ elapid that eats mainly other snakes (its genus name means "snake-eater").
 When threatened it spreads a long, relatively narrow hood and can rear a third
 of its body off the ground. Olive to dark brown with narrow pale yellowish
 cross-bands, a cream throat, a broad head with large shields and dark eyes.
-Shown with the hood spread (the game bends the body into the slither wave).
+Shown with the hood spread (the game bends the body into the slither wave; at rest it
+coils and rears its front third straight up out of the coil, species.json mapRear).
 Built with nh_pal_snake.py. Faces -Y, pivot on the ground.
 
 Usage:

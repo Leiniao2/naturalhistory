@@ -25,6 +25,7 @@ SPEC = q.Spec(
     stature=1.65, leg=0.46, arm=0.42, shoulder=0.16, hip=0.125, chest=0.12, belly=1.1, bulk=1.3,
     head=0.078, muzzle=0.35, brow=0.8, stoop=3, toe_splay=0.0, fur=0.0,
     hair=(0.40, 0.22, 0.12), skin=(0.80, 0.62, 0.50), wrap=(0.42, 0.30, 0.18), shag=0.004, voxel=0.014,
+    sclera=(0.88, 0.84, 0.78), eye=0.15, eye_sink=0.05, nose=1.0,
 )
 
 if __name__ == "__main__":

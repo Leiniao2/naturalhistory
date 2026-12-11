@@ -1039,12 +1039,18 @@ namespace NaturalHistory.World
         {
             if (mesh == null || !Visibility.TryGetValue(def.model ?? "", out float share) || share <= 0f) return 1f;
             var size = mesh.bounds.size;
-            float meshSpan = style is ColonyStyle.Drift or ColonyStyle.Swarm ? Mathf.Max(size.x, size.y, size.z) : Mathf.Max(size.x, size.z);
+            float meshSpan = MeshSpan(def, size, style is ColonyStyle.Drift or ColonyStyle.Swarm);
             float longest = Mathf.Max(size.x, size.y, size.z);
             if (meshSpan <= 0f) return 1f;
             float visible = span * share * longest / meshSpan;
             return visible >= least ? 1f : Mathf.Min(least / visible, MaxVisibleBoost);
         }
+
+        // What of a model's size is the species' sizeCm: the longest side for microbes and swarms,
+        // the footprint for the rest, but the height for animals standing upright (mapUpright: a
+        // person's size is their height, and their footprint, a shoulder's width, made them giants)
+        private static float MeshSpan(SpeciesDefinition def, Vector3 size, bool anyAxis) =>
+            anyAxis ? Mathf.Max(size.x, size.y, size.z) : def.mapUpright ? size.y : Mathf.Max(size.x, size.z);
 
         // Data/model_visibility.json: per model, the side of a square as big as its largest
         // silhouette (from above, the side or the front) over its longest dimension
@@ -1088,10 +1094,11 @@ namespace NaturalHistory.World
             Occupy(group);
 
             // Microbes and swarms are sized by their longest dimension; everything else by its
-            // footprint, so hanging tentacles or tall poses don't shrink the animal.
+            // footprint, so hanging tentacles or tall poses don't shrink the animal; upright ones by
+            // their height (MeshSpan).
             var size = mesh.bounds.size;
             bool anyAxis = style is ColonyStyle.Drift or ColonyStyle.Swarm;
-            float meshSpan = anyAxis ? Mathf.Max(size.x, size.y, size.z) : Mathf.Max(size.x, size.z);
+            float meshSpan = MeshSpan(def, size, anyAxis);
             float schoolSpeed = rng.NextDouble() < 0.5 ? 0.18f : -0.18f; // Swim: radians per second
             float halfSpan = Mathf.Max(-mesh.bounds.min.x, mesh.bounds.max.x);
             // a flier modelled sitting on its perch (a kingfisher on its stump, a beetle on the ground
@@ -1295,8 +1302,9 @@ namespace NaturalHistory.World
                     member.bodyLength        = b.size.z * (span / meshSpan);
                     member.coils             = !eel;
                     member.coilShape         = SnakeCoil;
+                    if (def.mapRear > 0f) member.coilShape.w = -def.mapRear; // a cobra rears out of its coil (the shader's negative head rise)
                     block.SetVector(UndulateBodyId, new Vector4(b.min.z, b.max.z, member.undulateWaves, eel ? 0.75f : 0.2f));
-                    if (member.coils) block.SetVector(CoilId, SnakeCoil);
+                    if (member.coils) block.SetVector(CoilId, member.coilShape);
                 }
                 else if (style == ColonyStyle.Swim && !def.mapBackward && !member.still && !SwimsWith(def, "Fins") &&
                          (TailSwimmerGroups.Contains(def.group ?? "") || SwimsWith(def, "Tail") || FlukeSwimmerGroups.Contains(def.group ?? "")))

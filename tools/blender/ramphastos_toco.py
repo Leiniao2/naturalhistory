@@ -78,14 +78,33 @@ def bill_color(co, n):
     if t > 0.80:
         return BLACK                                  # the black spot at the tip
     col = nh.lerp(ORANGE, ORANGE_RED, nh.smoothstep(0.3, 0.8, t))
-    if co[2] > H.z + 0.02 - t * 0.04:                 # the redder ridge
+    if co[2] > H.z + 0.02 - bill_drop(min(max(t, 0.0), 1.0)) - t * 0.03:  # the redder ridge, along the arch
         col = nh.lerp(col, (0.90, 0.20, 0.03), 0.6)
     return col
 
 
+ARCH, HOOK = 0.24, 0.05
+
+
+def bill_drop(t):
+    """How far the bill's centre line has dropped below its base at t (0 base .. 1 tip)."""
+    return ARCH * BILL_LEN * t ** 1.6 + HOOK * BILL_LEN * nh.smoothstep(0.75, 1.0, t)
+
+
+def arched_bill(base, length, r0, r1, n=16):
+    """The toco's bill: its ridge arches down evenly from the forehead to the tip (a steady
+    curve, not a straight cone that droops at the end), staying deep for most of its length,
+    with the tip hooked down a little more."""
+    pts, rr = [], []
+    for i in range(n + 1):
+        t = i / n
+        pts.append(tuple(base + Vector((0, -length * t * (1 - 0.06 * t), -bill_drop(t)))))
+        rr.append(r0 + (r1 - r0) * t ** 1.35)
+    return nh.tube(pts, rr, sides=12, scale_xy=(0.5, 1.0))
+
+
 def details(mb):
-    bm, _ = kit.straight_bill(H + Vector((0, -0.045, 0.004)), BILL_LEN, 0.054, 0.010, curve=0.14,
-                              scale_xy=(0.5, 1.0), n=12)
+    bm = arched_bill(H + Vector((0, -0.045, 0.004)), BILL_LEN, 0.054, 0.010)
     mb.add(bm, bill_color, alpha=nh.HORN_ALPHA)
     for sx in (-1, 1):
         at = H + Vector((sx * 0.036, -0.026, 0.014))

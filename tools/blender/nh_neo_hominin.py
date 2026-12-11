@@ -51,6 +51,10 @@ class Spec:
     stride: float = 0.16
     bulk: float = 1.0            # limb thickness
     shag: float = 0.006
+    sclera: tuple = None         # whites showing round the iris (human eyes; None = all iris, as apes')
+    eye: float = 0.13            # eye radius / head radius
+    eye_sink: float = 0.0        # how far the eyes sit back under the brow (head radii)
+    nose: float = 0.0            # a projecting nose between and below the eyes (0 = none)
     voxel: float = 0.012
     max_tris: int = 9000
 
@@ -84,6 +88,10 @@ def build(s):
     if s.brow > 0:
         b.add(nh.tube([tuple(hc + Vector((sx * hr * 0.42, -hr * 0.82, hr * 0.18))) for sx in (-1, 0, 1)],
                       [hr * 0.12 * s.brow + 0.004] * 3, sides=8), SKIN)
+    if s.nose > 0:  # bridge and a broad, fleshy tip
+        b.add(nh.tube([tuple(hc + Vector((0, -hr * 1.0, -hr * 0.05))), tuple(hc + Vector((0, -hr * (1.0 + 0.3 * s.nose), -hr * 0.42)))],
+                      [hr * 0.09, hr * 0.13 * s.nose], sides=8), SKIN)
+        b.add(nh.ellipsoid(tuple(hc + Vector((0, -hr * (1.02 + 0.3 * s.nose), -hr * 0.46))), (hr * 0.2 * s.nose, hr * 0.14 * s.nose, hr * 0.12 * s.nose)), SKIN)
     for sx in (-1, 1):
         b.add(nh.ellipsoid(tuple(hc + Vector((sx * hr * 0.82, hr * 0.05, -hr * 0.1))), (hr * 0.1, hr * 0.18, hr * 0.24)),
               SKIN)
@@ -139,8 +147,13 @@ def build(s):
     mb = nh.MeshBuilder()
     mb.add(fused)
     for sx in (-1, 1):
-        e = hc + Vector((sx * hr * 0.30, -hr * 1.04, hr * 0.0))
-        nh.eye(mb, e, Vector((sx * 0.35, -1, 0)), hr * 0.13, s.skin,
+        e = hc + Vector((sx * hr * 0.30, -hr * (1.04 - s.eye_sink), -hr * 0.6 * s.eye_sink))
+        out = Vector((sx * 0.35, -1, 0)).normalized()
+        r = hr * s.eye
+        if s.sclera:  # an almond of white wider than the iris, so the eye reads at a glance
+            mb.add(nh.ellipsoid(tuple(e - out * r * 0.1 + Vector((-sx * r * 0.12, 0, 0))), (r * 1.4, r * 0.6, r * 0.7),
+                                subdivisions=3), s.sclera)
+        nh.eye(mb, e, out, r * (0.82 if s.sclera else 1.0), s.skin,
                forward=(0, -1, 0))  # facing forward, like ours
     obj = mb.to_object(s.name)
     nh.ground_to_zero(obj)
