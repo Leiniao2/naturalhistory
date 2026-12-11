@@ -1,0 +1,1915 @@
+{
+ "opabinia": [
+  "Annelid",
+  "Priapulid worm",
+  "Acorn worm",
+  "Worm",
+  "marrella_splendens",
+  "canadaspis_perfecta"
+ ],
+ "physalia_physalis": [
+  "Arrow worm",
+  "Jawless vertebrate",
+  "panderodus_gracilis",
+  "Ostracod",
+  "Phyllocarid",
+  "Galeaspid",
+  "Acanthodian",
+  "andreolepis_hedei",
+  "eosteus_chongqingensis",
+  "Palaeospondylid",
+  "Prawn",
+  "mimipiscis_toombsi",
+  "palmatolepis_gigas",
+  "syllipsimopodi_bideni",
+  "echinochimaera_meltoni",
+  "goniatites_crenistria",
+  "perrinites_hilli",
+  "palaeoniscum_freieslebeni",
+  "thoracopterus_magnificus",
+  "ceratites_nodosus",
+  "Early teleost",
+  "Crab",
+  "nipponites_mirabilis",
+  "aturia_ziczac",
+  "Krill",
+  "Reef fish",
+  "Flying fish",
+  "limacina_helicina"
+ ],
+ "redlichia": [
+  "Annelid",
+  "Priapulid worm",
+  "Hyolith",
+  "Trilobite",
+  "Lobopodian",
+  "Worm",
+  "Brachiopod",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata"
+ ],
+ "orthoceras_regulare": [
+  "Trilobite",
+  "Crustacean",
+  "Annelid",
+  "Priapulid worm",
+  "Graptolite",
+  "Worm",
+  "furca_mauritanica",
+  "Aglaspidid"
+ ],
+ "lituites_lituus": [
+  "Trilobite",
+  "Crustacean",
+  "Annelid",
+  "Worm",
+  "furca_mauritanica",
+  "Aglaspidid"
+ ],
+ "onychopterella_augusti": [
+  "Trilobite",
+  "Crustacean",
+  "Annelid",
+  "Worm",
+  "furca_mauritanica",
+  "Aglaspidid",
+  "Chasmataspidid"
+ ],
+ "plectronoceras_cambrense": [
+  "Annelid",
+  "agnostus_pisiformis",
+  "marrella_splendens",
+  "Macrostomid flatworm",
+  "Loriciferan",
+  "Radiolarian"
+ ],
+ "cothonion_sympomatum": [
+  "Radiolarian",
+  "Ciliate",
+  "agnostus_pisiformis"
+ ],
+ "nailiana_elegans": [
+  "Lingulid brachiopod",
+  "lingulella_chengjiangensis",
+  "Annelid",
+  "Brachiopod",
+  "Worm",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "yunnanoascus_haikouensis": [
+  "Radiolarian",
+  "Ciliate",
+  "agnostus_pisiformis",
+  "isoxys_auritus"
+ ],
+ "sanctacaris_uniformis": [
+  "Trilobite",
+  "Priapulid worm",
+  "Annelid",
+  "Worm",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata"
+ ],
+ "ottoia_prolifica": [
+  "Hyolith",
+  "haplophrentis_carinatus",
+  "Priapulid worm",
+  "Lingulid brachiopod",
+  "Annelid",
+  "Brachiopod",
+  "Worm",
+  "wiwaxia_corrugata",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "waptia_fieldensis": [
+  "Annelid",
+  "Lobopodian",
+  "Worm",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "leanchoilia_superlata": [
+  "Annelid",
+  "Priapulid worm",
+  "Worm",
+  "canadaspis_perfecta",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "olenoides_serratus": [
+  "Annelid",
+  "Priapulid worm",
+  "Hyolith",
+  "Worm",
+  "Brachiopod",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "lyrarapax_unguispinus": [
+  "Annelid",
+  "Lobopodian",
+  "Worm",
+  "canadaspis_perfecta",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "tokummia_katalepsis": [
+  "Annelid",
+  "Priapulid worm",
+  "Worm",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "capinatator_praetermissus": [
+  "Jawless vertebrate",
+  "Annelid",
+  "Worm",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis"
+ ],
+ "nectocaris_pteryx": [
+  "Annelid",
+  "Worm",
+  "canadaspis_perfecta",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "isoxys_auritus": [
+  "Annelid",
+  "Worm",
+  "marrella_splendens",
+  "agnostus_pisiformis"
+ ],
+ "selkirkia_columbia": [
+  "Annelid",
+  "Priapulid worm",
+  "Hyolith",
+  "Worm",
+  "Brachiopod",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "haootia_quadriformis": [
+  "Early bilaterian",
+  "Parvancorinomorph",
+  "praecambridium_sigillum",
+  "vendia_sokolovi",
+  "dickinsonia_menneri",
+  "spriggina_floundersi",
+  "marywadea_ovata",
+  "Ciliate"
+ ],
+ "vendoconularia_triradiata": [
+  "Ciliate",
+  "ikaria_wariootia",
+  "uncus_dzaugisi",
+  "praecambridium_sigillum",
+  "vendia_sokolovi",
+  "dickinsonia_menneri"
+ ],
+ "stanleycaris_hirpex": [
+  "Annelid",
+  "Lobopodian",
+  "Worm",
+  "marrella_splendens",
+  "canadaspis_perfecta",
+  "isoxys_auritus",
+  "naraoia_compacta",
+  "waptia_fieldensis",
+  "leanchoilia_superlata",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "naraoia_compacta": [
+  "Annelid",
+  "Priapulid worm",
+  "Worm",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "kylinxia_zhangi": [
+  "Annelid",
+  "Lobopodian",
+  "Worm",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis",
+  "elrathia_kingii"
+ ],
+ "mollisonia_plenovenatrix": [
+  "Annelid",
+  "Priapulid worm",
+  "Worm",
+  "marrella_splendens",
+  "isoxys_auritus",
+  "agnostus_pisiformis"
+ ],
+ "ctenorhabdotus_capulus": [
+  "Radiolarian",
+  "Ciliate",
+  "agnostus_pisiformis",
+  "marrella_splendens"
+ ],
+ "pseudobiceros_hancockanus": [
+  "Bryozoan",
+  "Ostracod",
+  "plumulites_bengtsoni",
+  "cyclonema_bilix",
+  "euomphalopterus_alatus",
+  "poleumita_discors",
+  "bellerophon_vasulites",
+  "murchisonia_bilineata",
+  "esconites_zelus",
+  "myalina_subquadrata",
+  "claraia_clarai",
+  "spirobranchus_giganteus",
+  "mytilus_edulis"
+ ],
+ "archimylacris_acadica": [
+  "Early holometabolan",
+  "Silverfish"
+ ],
+ "archimylacris_eggintoni": [
+  "Early holometabolan",
+  "Silverfish"
+ ],
+ "progonoblattina_clarkii": [
+  "Early holometabolan",
+  "Silverfish"
+ ],
+ "sysciophlebia_praepilata": [
+  "Early holometabolan",
+  "Silverfish"
+ ],
+ "anthracoblattina_ensifera": [
+  "Early holometabolan",
+  "Silverfish"
+ ],
+ "hylonomus_lyelli": [
+  "Insect",
+  "Roachoid",
+  "latzelia_primordialis"
+ ],
+ "petrolacosaurus_kansensis": [
+  "Insect",
+  "Roachoid",
+  "latzelia_primordialis"
+ ],
+ "anthracodromeus_longipes": [
+  "Insect",
+  "Roachoid",
+  "latzelia_primordialis"
+ ],
+ "brachydectes_newberryi": [
+  "Insect",
+  "Crustacean",
+  "latzelia_primordialis"
+ ],
+ "eosteus_chongqingensis": [
+  "Ostracod",
+  "Annelid",
+  "Worm"
+ ],
+ "fanjingshania_renovata": [
+  "Ostracod",
+  "Annelid",
+  "Worm"
+ ],
+ "xiushanosteus_mirabilis": [
+  "Ostracod",
+  "Annelid",
+  "Worm"
+ ],
+ "proscorpius_osborni": [
+  "Ostracod",
+  "Annelid",
+  "Worm"
+ ],
+ "offacolus_kingi": [
+  "Ostracod",
+  "Macrostomid flatworm"
+ ],
+ "bunodes_lunula": [
+  "Annelid",
+  "Early bivalve",
+  "Ostracod",
+  "Worm",
+  "Bivalve"
+ ],
+ "deiphon_forbesi": [
+  "Ostracod",
+  "Graptolite"
+ ],
+ "guiyu_oneiros": [
+  "Crustacean",
+  "Annelid",
+  "Galeaspid",
+  "Trilobite",
+  "Worm"
+ ],
+ "psarolepis_romeri": [
+  "Crustacean",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Galeaspid"
+ ],
+ "tungsenia_paradoxa": [
+  "Crustacean",
+  "Conodont",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Palaeospondylid"
+ ],
+ "bransonella_tridentata": [
+  "Crustacean",
+  "Cephalopod",
+  "Trilobite",
+  "Horseshoe crab",
+  "elonichthys_peltigerus",
+  "rhabdoderma_elegans"
+ ],
+ "eurypterus_remipes": [
+  "Crustacean",
+  "Annelid",
+  "Trilobite",
+  "Worm"
+ ],
+ "parioscorpio_venator": [
+  "Ostracod",
+  "Annelid",
+  "Worm",
+  "deiphon_forbesi",
+  "encrinurus_punctatus"
+ ],
+ "dawsonoceras_annulatum": [
+  "Trilobite",
+  "Crustacean",
+  "Annelid",
+  "Worm"
+ ],
+ "phragmoceras_ventricosum": [
+  "Trilobite",
+  "Crustacean",
+  "Annelid",
+  "Worm"
+ ],
+ "palaeotarbus_jerami": [
+  "Myriapod",
+  "Mite",
+  "Springtail",
+  "Insect"
+ ],
+ "palaeocharinus_rhyniensis": [
+  "Springtail",
+  "Mite",
+  "Early insect",
+  "Harvestman",
+  "Insect"
+ ],
+ "attercopus_fimbriunguis": [
+  "Springtail",
+  "Mite",
+  "Early insect",
+  "Trigonotarbid",
+  "Insect"
+ ],
+ "devonobius_delta": [
+  "Springtail",
+  "Mite",
+  "Early insect",
+  "Trigonotarbid",
+  "Uraraneid",
+  "Harvestman",
+  "Insect"
+ ],
+ "eophalangium_sheari": [
+  "Springtail",
+  "Mite",
+  "Early insect",
+  "Insect"
+ ],
+ "strudiella_devonica": [
+  "Nematode",
+  "Mite"
+ ],
+ "eusthenopteron_foordi": [
+  "cheirolepis_trailli",
+  "bothriolepis_canadensis",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Coelacanth",
+  "Lungfish",
+  "Palaeospondylid"
+ ],
+ "panderichthys_rhombolepis": [
+  "cheirolepis_trailli",
+  "bothriolepis_canadensis",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Lungfish"
+ ],
+ "holoptychius_nobilissimus": [
+  "cheirolepis_trailli",
+  "bothriolepis_canadensis",
+  "coccosteus_cuspidatus",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Lungfish"
+ ],
+ "ventastega_curonica": [
+  "cheirolepis_trailli",
+  "bothriolepis_canadensis",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Lungfish"
+ ],
+ "tulerpeton_curtum": [
+  "cheirolepis_trailli",
+  "bothriolepis_canadensis",
+  "Acanthodian",
+  "Crustacean",
+  "Lungfish",
+  "Myriapod",
+  "Early insect",
+  "Insect"
+ ],
+ "antarctilamna_prisca": [
+  "groenlandaspis_antarcticus",
+  "bothriolepis_canadensis",
+  "Acanthodian",
+  "Lungfish",
+  "cheirolepis_trailli"
+ ],
+ "onychodus_jandemarrai": [
+  "materpiscis_attenboroughi",
+  "mcnamaraspis_kaprios",
+  "mimipiscis_toombsi",
+  "gogonasus_andrewsae",
+  "Lungfish",
+  "Acanthodian"
+ ],
+ "cheirolepis_trailli": [
+  "palaeospondylus_gunni",
+  "Palaeospondylid",
+  "Acanthodian",
+  "Lungfish",
+  "Jawless vertebrate"
+ ],
+ "coccosteus_cuspidatus": [
+  "cheirolepis_trailli",
+  "palaeospondylus_gunni",
+  "Acanthodian",
+  "Lungfish",
+  "bothriolepis_canadensis"
+ ],
+ "acanthostega_gunnari": [
+  "cheirolepis_trailli",
+  "Acanthodian",
+  "Crustacean",
+  "Palaeospondylid",
+  "Lungfish"
+ ],
+ "mcnamaraspis_kaprios": [
+  "Palaeospondylid",
+  "Acanthodian",
+  "Crustacean",
+  "mimipiscis_toombsi",
+  "gogonasus_andrewsae",
+  "Conodont"
+ ],
+ "gogonasus_andrewsae": [
+  "Crustacean",
+  "mimipiscis_toombsi",
+  "Palaeospondylid",
+  "Conodont",
+  "Acanthodian"
+ ],
+ "miguashaia_bureaui": [
+  "Crustacean",
+  "Jawless vertebrate",
+  "Acanthodian",
+  "Conodont"
+ ],
+ "materpiscis_attenboroughi": [
+  "Crustacean",
+  "Gastropod",
+  "Spiriferid brachiopod",
+  "Trilobite",
+  "Brittle star",
+  "Brachiopod"
+ ],
+ "gemuendina_stuertzi": [
+  "Crustacean",
+  "Trilobite",
+  "Brittle star",
+  "Gastropod",
+  "mimetaster_hexagonalis"
+ ],
+ "griphognathus_whitei": [
+  "Trilobite",
+  "Spiriferid brachiopod",
+  "Crustacean",
+  "Gastropod",
+  "Brittle star",
+  "Brachiopod",
+  "Echinoderm"
+ ],
+ "helianthaster_rhenanus": [
+  "Brittle star",
+  "cupressocrinites_crassus",
+  "Gastropod",
+  "Spiriferid brachiopod",
+  "Sponge",
+  "Trilobite",
+  "Brachiopod"
+ ],
+ "palaeoisopus_problematicus": [
+  "cupressocrinites_crassus",
+  "Rugose coral",
+  "Sponge",
+  "Cnidarian"
+ ],
+ "phacops_latifrons": [
+  "Crustacean",
+  "Foraminifer"
+ ],
+ "walliserops_trifurcatus": [
+  "Crustacean",
+  "Foraminifer"
+ ],
+ "waeringoscorpio_hefteri": [
+  "Crustacean",
+  "mimetaster_hexagonalis",
+  "phacops_latifrons",
+  "dicranurus_monstrosus"
+ ],
+ "schinderhannes_bartelsi": [
+  "Crustacean",
+  "Conodont",
+  "mimetaster_hexagonalis",
+  "phacops_latifrons",
+  "walliserops_trifurcatus",
+  "dicranurus_monstrosus"
+ ],
+ "palmatolepis_gigas": [
+  "Foraminifer"
+ ],
+ "palaeopalaemon_newberryi": [
+  "Foraminifer",
+  "Gastropod"
+ ],
+ "weinbergina_opitzi": [
+  "Gastropod",
+  "Crustacean",
+  "Foraminifer",
+  "mimetaster_hexagonalis"
+ ],
+ "mimipiscis_toombsi": [
+  "Crustacean",
+  "Conodont",
+  "Palaeospondylid"
+ ],
+ "groenlandaspis_antarcticus": [
+  "Crustacean",
+  "Gastropod"
+ ],
+ "westlothiana_lizziae": [
+  "Insect",
+  "latzelia_primordialis",
+  "Trigonotarbid",
+  "Whip spider"
+ ],
+ "eucritta_melanolimnetes": [
+  "Insect",
+  "Scorpion",
+  "latzelia_primordialis",
+  "Trigonotarbid"
+ ],
+ "gigantoscorpio_willsi": [
+  "elonichthys_peltigerus",
+  "Insect",
+  "latzelia_primordialis",
+  "acantherpestes_major",
+  "Crustacean"
+ ],
+ "pederpes_finneyae": [
+  "elonichthys_peltigerus",
+  "rhabdoderma_elegans",
+  "Crustacean",
+  "Insect",
+  "Myriapod"
+ ],
+ "amphibamus_grandiceps": [
+  "Roachoid",
+  "Early holometabolan",
+  "Silverfish",
+  "Bristletail",
+  "Crustacean",
+  "latzelia_primordialis"
+ ],
+ "eophrynus_prestvicii": [
+  "Roachoid",
+  "Silverfish",
+  "Early holometabolan",
+  "Bristletail",
+  "latzelia_primordialis"
+ ],
+ "weygoldtina_anglica": [
+  "Roachoid",
+  "Silverfish",
+  "Early holometabolan",
+  "Bristletail"
+ ],
+ "palaeothele_montceauensis": [
+  "archimylacris_acadica",
+  "archimylacris_eggintoni",
+  "sysciophlebia_praepilata",
+  "Silverfish",
+  "Early holometabolan",
+  "Bristletail",
+  "Trigonotarbid"
+ ],
+ "latzelia_primordialis": [
+  "Roachoid",
+  "Silverfish",
+  "Early holometabolan",
+  "Bristletail",
+  "Trigonotarbid",
+  "Whip spider"
+ ],
+ "helenodora_inopinata": [
+  "Roachoid",
+  "Silverfish",
+  "Early holometabolan",
+  "Bristletail",
+  "Whip spider",
+  "Trigonotarbid"
+ ],
+ "akmonistion_zangerli": [
+  "elonichthys_peltigerus",
+  "rhabdoderma_elegans",
+  "Cephalopod",
+  "Crustacean",
+  "Chimaera"
+ ],
+ "falcatus_falcatus": [
+  "elonichthys_peltigerus",
+  "rhabdoderma_elegans",
+  "Crustacean",
+  "Cephalopod"
+ ],
+ "stethacanthus_altonensis": [
+  "elonichthys_peltigerus",
+  "rhabdoderma_elegans",
+  "Lungfish",
+  "Cephalopod",
+  "Crustacean"
+ ],
+ "iniopteryx_rushlaui": [
+  "Crustacean",
+  "Cephalopod",
+  "elonichthys_peltigerus",
+  "rhabdoderma_elegans"
+ ],
+ "tullimonstrum_gregarium": [
+  "Crustacean",
+  "elonichthys_peltigerus"
+ ],
+ "essexella_asherae": [
+  "Crustacean",
+  "elonichthys_peltigerus"
+ ],
+ "syllipsimopodi_bideni": [
+  "elonichthys_peltigerus",
+  "Crustacean"
+ ],
+ "rhabdoderma_elegans": [
+  "elonichthys_peltigerus",
+  "Crustacean"
+ ],
+ "elonichthys_peltigerus": [
+  "Crustacean",
+  "Insect"
+ ],
+ "sagenodus_inaequalis": [
+  "Crustacean",
+  "Bivalve",
+  "elonichthys_peltigerus",
+  "Insect"
+ ],
+ "keraterpeton_galvani": [
+  "Crustacean",
+  "Insect",
+  "elonichthys_peltigerus"
+ ],
+ "spinoaequalis_schultzei": [
+  "elonichthys_peltigerus",
+  "Crustacean",
+  "Insect"
+ ],
+ "esconites_zelus": [
+  "Crustacean",
+  "Polyclad flatworm",
+  "Macrostomid flatworm"
+ ],
+ "schmidtea_mediterranea": [
+  "Ostracod",
+  "Macrostomid flatworm",
+  "Rotifer",
+  "Caddisfly",
+  "halicephalobus_mephisto"
+ ],
+ "bipalium_kewense": [
+  "Annelid",
+  "lumbricus_terrestris",
+  "Gastropod",
+  "Insect"
+ ],
+ "galeodes_arabs": [
+  "Roachoid",
+  "Cockroach",
+  "Silverfish",
+  "Bristletail",
+  "Early holometabolan",
+  "Early insect",
+  "Holometabolous",
+  "Termite",
+  "Grasshopper",
+  "Cricket",
+  "Mantis",
+  "True bug",
+  "Cicada",
+  "Stonefly",
+  "Earwig",
+  "Trigonotarbid",
+  "Whip spider",
+  "Mesothele spider",
+  "Tarantula",
+  "Cobweb spider",
+  "Jumping spider",
+  "Orb-weaver spider",
+  "leiurus_quinquestriatus",
+  "latzelia_primordialis",
+  "phrynosoma_cornutum",
+  "xianglong_zhaoi",
+  "megachirella_wachtleri"
+ ],
+ "mastigoproctus_giganteus": [
+  "Roachoid",
+  "Cockroach",
+  "Silverfish",
+  "Bristletail",
+  "Early holometabolan",
+  "Early insect",
+  "Holometabolous",
+  "Termite",
+  "Grasshopper",
+  "Cricket",
+  "Mantis",
+  "True bug",
+  "Cicada",
+  "Stonefly",
+  "Earwig",
+  "Trigonotarbid",
+  "Whip spider",
+  "Mesothele spider",
+  "Tarantula",
+  "Cobweb spider",
+  "Jumping spider",
+  "Orb-weaver spider",
+  "leiurus_quinquestriatus",
+  "latzelia_primordialis"
+ ],
+ "echinochimaera_meltoni": [
+  "Crustacean",
+  "Trilobite",
+  "Productid brachiopod",
+  "Echinoderm",
+  "Horseshoe crab",
+  "Brachiopod"
+ ],
+ "nephila_jurassica": [
+  "Fly",
+  "Butterfly",
+  "Beetle",
+  "Cicada",
+  "Caddisfly",
+  "Scorpionfly",
+  "Mayfly",
+  "Dragonfly",
+  "Stonefly",
+  "Snakefly",
+  "Aphid",
+  "Grasshopper",
+  "Cricket"
+ ],
+ "water_bear": [
+  "Ciliate",
+  "Testate amoeba",
+  "amoeba",
+  "acanthamoeba_castellanii",
+  "Rotifer",
+  "caenorhabditis_elegans",
+  "Tardigrade"
+ ],
+ "wyoteuthis_linsterorum": [
+  "Early teleost",
+  "Crustacean"
+ ],
+ "pterodactylus_antiquus": [
+  "Early teleost",
+  "Crustacean",
+  "Insect"
+ ],
+ "tshekardocoleus_magnus": [
+  "Early insect",
+  "Bristletail",
+  "Silverfish",
+  "schmidtea_mediterranea"
+ ],
+ "varanops_brevirostris": [
+  "Early reptile",
+  "Seymouriamorph",
+  "cacops_aspidephorus",
+  "platyhystrix_rugosus",
+  "Lepospondyl",
+  "Caseid synapsid"
+ ],
+ "diplocaulus_magnicornis": [
+  "Acanthodian",
+  "Lungfish",
+  "protereisma_permianum",
+  "Crustacean",
+  "Bony fish",
+  "Insect"
+ ],
+ "nothosaurus_mirabilis": [
+  "Bony fish",
+  "Cephalopod",
+  "Sauropterygian",
+  "mixosaurus_cornalianus"
+ ],
+ "anchiornis_huxleyi": [
+  "Lizard",
+  "Early teleost",
+  "Insect",
+  "Squamate"
+ ],
+ "rhamphorhynchus_muensteri": [
+  "Early teleost",
+  "Crustacean"
+ ],
+ "dimorphodon_macronyx": [
+  "Insect",
+  "Lizard",
+  "Rhynchocephalian",
+  "Early mammaliaform",
+  "Early teleost",
+  "Squamate"
+ ],
+ "castorocauda_lutrasimilis": [
+  "Early teleost",
+  "Crustacean",
+  "Insect"
+ ],
+ "hybodus_hauffianus": [
+  "Belemnite",
+  "Ammonite",
+  "Early teleost",
+  "dapedium_politum",
+  "aspidorhynchus_acutirostris",
+  "lepidotes_gigas",
+  "Crustacean",
+  "Cephalopod"
+ ],
+ "mesolimulus_walchi": [
+  "Bivalve",
+  "Annelid",
+  "Crustacean",
+  "Tube worm",
+  "Polyclad flatworm"
+ ],
+ "aeger_tipularius": [
+  "Early teleost",
+  "Crustacean"
+ ],
+ "velociraptor_mongoliensis": [
+  "protoceratops_andrewsi",
+  "Pterosaur",
+  "Multituberculate",
+  "Eutherian mammal",
+  "Lizard"
+ ],
+ "microraptor_gui": [
+  "Avialan",
+  "Lizard",
+  "Early metatherian",
+  "Eutherian mammal",
+  "Insect",
+  "Bird"
+ ],
+ "sinosauropteryx_prima": [
+  "Lizard",
+  "Early metatherian",
+  "Eutherian mammal",
+  "Multituberculate",
+  "Insect"
+ ],
+ "confuciusornis_sanctus": [
+  "Insect"
+ ],
+ "repenomamus_giganticus": [
+  "psittacosaurus_mongoliensis",
+  "Lizard",
+  "Early metatherian",
+  "Eutherian mammal"
+ ],
+ "najash_rionegrina": [
+  "Lizard",
+  "Multituberculate",
+  "Early metatherian",
+  "Eutherian mammal"
+ ],
+ "vegavis_iaai": [
+  "Crustacean",
+  "Insect"
+ ],
+ "utahraptor_ostrommaysi": [
+  "Ornithopod dinosaur",
+  "Ankylosaur",
+  "Ornithischian",
+  "nigersaurus_taqueti",
+  "saltasaurus_loricatus"
+ ],
+ "kaprosuchus_saharicus": [
+  "Theropod dinosaur",
+  "Ornithopod dinosaur",
+  "Theropod",
+  "Ornithischian",
+  "nigersaurus_taqueti"
+ ],
+ "ichthyornis_dispar": [
+  "Crustacean",
+  "Belemnite",
+  "nipponites_mirabilis"
+ ],
+ "beelzebufo_ampinga": [
+  "Lizard",
+  "Insect",
+  "Eutherian mammal",
+  "Multituberculate"
+ ],
+ "halszkaraptor_escuilliei": [
+  "Crustacean",
+  "Insect"
+ ],
+ "docofossor_brachydactylus": [
+  "Beetle",
+  "Cockroach",
+  "Cricket",
+  "Earwig",
+  "Silverfish",
+  "Scorpionfly",
+  "True bug",
+  "Annelid"
+ ],
+ "hovasaurus_boulei": [
+  "Bony fish",
+  "Acanthodian",
+  "protereisma_permianum",
+  "Crustacean",
+  "Insect"
+ ],
+ "belemnitella_americana": [
+  "Crustacean"
+ ],
+ "haidomyrmex_cerberus": [
+  "manipulator_modificaputis",
+  "aethiocarenus_burmanicus",
+  "Aphid",
+  "mosquito",
+  "melittosphex_burmensis"
+ ],
+ "sanajeh_indicus": [
+  "saltasaurus_loricatus",
+  "Lizard"
+ ],
+ "didelphodon_vorax": [
+  "Gastropod",
+  "Crustacean",
+  "Lizard"
+ ],
+ "rugosodon_eurasiaticus": [
+  "Insect",
+  "Annelid"
+ ],
+ "pleurosaurus_goldfussi": [
+  "Early teleost",
+  "Crustacean"
+ ],
+ "karaurus_sharovi": [
+  "Insect",
+  "Annelid",
+  "Crustacean"
+ ],
+ "prosalirus_bitis": [
+  "Aphid",
+  "Silverfish",
+  "Earwig",
+  "Flea",
+  "Scorpionfly",
+  "Caddisfly",
+  "Butterfly",
+  "Fly"
+ ],
+ "ichthyosaurus_communis": [
+  "Early teleost",
+  "dapedium_politum",
+  "Belemnite",
+  "Cephalopod"
+ ],
+ "aspidorhynchus_acutirostris": [
+  "Early teleost",
+  "Crustacean"
+ ],
+ "spathobatis_bugesiacus": [
+  "Prawn",
+  "Lobster",
+  "Crustacean",
+  "Bivalve",
+  "Early teleost"
+ ],
+ "undina_penicillata": [
+  "Early teleost",
+  "Crustacean",
+  "Belemnite",
+  "Cephalopod"
+ ],
+ "xenacanthus_decheni": [
+  "Acanthodian",
+  "Bony fish",
+  "archegosaurus_decheni",
+  "Lepospondyl",
+  "Crustacean"
+ ],
+ "palaeoniscum_freieslebeni": [
+  "Crustacean",
+  "Acanthodian"
+ ],
+ "platyhystrix_rugosus": [
+  "Insect",
+  "Lepospondyl",
+  "Early reptile"
+ ],
+ "procynosuchus_delaharpeae": [
+  "Insect",
+  "Bony fish",
+  "Early reptile"
+ ],
+ "thoracopterus_magnificus": [
+  "Crustacean",
+  "Foraminifer",
+  "Macrostomid flatworm"
+ ],
+ "eunice_aphroditois": [
+  "Reef fish",
+  "Early teleost",
+  "dapedium_politum",
+  "Prawn",
+  "Crustacean",
+  "Polyclad flatworm"
+ ],
+ "scarabaeides_deperditus": [
+  "Mayfly",
+  "Stonefly",
+  "Caddisfly",
+  "Proto-frog",
+  "True bug"
+ ],
+ "archidermapteron_martynovi": [
+  "Aphid",
+  "Silverfish",
+  "boreus_hyemalis"
+ ],
+ "manipulator_modificaputis": [
+  "Aphid",
+  "mosquito",
+  "melittosphex_burmensis",
+  "aethiocarenus_burmanicus",
+  "Mite"
+ ],
+ "santanmantis_axelrodi": [
+  "Aphid",
+  "mosquito",
+  "florinemestrius_pulcherrimus",
+  "melittosphex_burmensis",
+  "boreus_hyemalis"
+ ],
+ "hymenopus_coronatus": [
+  "Bee",
+  "Fly",
+  "Butterfly",
+  "Social insect"
+ ],
+ "vespa_mandarinia": [
+  "Bee",
+  "apis_mellifera",
+  "Social insect",
+  "Beetle",
+  "Mantis",
+  "Fly"
+ ],
+ "rosamygale_grauvogeli": [
+  "Springtail",
+  "Mite",
+  "Aphid",
+  "triamyxa_coprolithica",
+  "triassoxyela_foveolata",
+  "Silverfish",
+  "Myriapod",
+  "Beetle"
+ ],
+ "chimerarachne_yingi": [
+  "Mite",
+  "Springtail",
+  "Aphid",
+  "mosquito",
+  "melittosphex_burmensis",
+  "aethiocarenus_burmanicus"
+ ],
+ "longipteryx_chaoyangensis": [
+  "Insect",
+  "Dragonfly"
+ ],
+ "yanornis_martini": [
+  "Insect",
+  "Crustacean"
+ ],
+ "archaboilus_musicus": [
+  "Aphid",
+  "Silverfish",
+  "Earwig",
+  "Scorpionfly",
+  "Caddisfly",
+  "Butterfly",
+  "Cicada"
+ ],
+ "aethiocarenus_burmanicus": [
+  "Mite",
+  "Springtail",
+  "Aphid"
+ ],
+ "yijenplatycnemis_huangi": [
+  "Fly",
+  "Mayfly",
+  "Aphid"
+ ],
+ "gryllotalpa_gryllotalpa": [
+  "lumbricus_terrestris",
+  "Ant",
+  "Termite",
+  "Aphid",
+  "mosquito"
+ ],
+ "platymeris_biguttatus": [
+  "Beetle",
+  "Cockroach",
+  "Myriapod",
+  "Cricket"
+ ],
+ "juroraphidia_longicollum": [
+  "Aphid",
+  "Silverfish",
+  "boreus_hyemalis",
+  "Mite"
+ ],
+ "dytiscus_marginalis": [
+  "Mayfly",
+  "Stonefly",
+  "Caddisfly",
+  "Dragonfly",
+  "Damselfly",
+  "mosquito",
+  "Proto-frog",
+  "Tree frog"
+ ],
+ "euroleon_nostras": [
+  "Ant",
+  "Aphid",
+  "Termite"
+ ],
+ "satanas_gigas": [
+  "Bee",
+  "Social wasp",
+  "Fly",
+  "Grasshopper"
+ ],
+ "morganucodon_watsoni": [
+  "Early beetle",
+  "Beetle",
+  "Cockroach",
+  "Bristletail",
+  "Silverfish",
+  "Scorpionfly",
+  "Earwig"
+ ],
+ "juramaia_sinensis": [
+  "Beetle",
+  "Cockroach",
+  "Cricket",
+  "Earwig",
+  "Silverfish",
+  "Scorpionfly",
+  "Cicada",
+  "Grasshopper",
+  "Butterfly"
+ ],
+ "plesiosaurus_dolichodeirus": [
+  "Early teleost",
+  "dapedium_politum",
+  "Belemnite",
+  "Ammonite",
+  "Cephalopod"
+ ],
+ "smilodon_gracilis": [
+  "Equid",
+  "Deer",
+  "Camelid",
+  "Ground sloth",
+  "Proboscidean",
+  "Bovid",
+  "Xenarthran",
+  "Pronghorn"
+ ],
+ "machairodus_aphanistus": [
+  "Equid",
+  "Giraffid",
+  "Proboscidean",
+  "Rhinocerotoid",
+  "Pig",
+  "Bovid",
+  "Deer"
+ ],
+ "andrewsarchus_mongoliensis": [
+  "Brontothere",
+  "Rhinocerotoid",
+  "Dinocerate",
+  "Mollusc"
+ ],
+ "hyaenodon_horridus": [
+  "Equid",
+  "Oreodont",
+  "Protoceratid",
+  "Entelodont",
+  "hyracodon_nebraskensis",
+  "Lagomorph",
+  "Rodent"
+ ],
+ "archaeotherium_mortoni": [
+  "Oreodont",
+  "Equid",
+  "Protoceratid",
+  "Lagomorph",
+  "Rodent"
+ ],
+ "pakicetus_attocki": [
+  "Bony fish",
+  "Raoellid",
+  "Rodent"
+ ],
+ "ambulocetus_natans": [
+  "Bony fish",
+  "Raoellid",
+  "Condylarth",
+  "Equid"
+ ],
+ "leptictidium_nasutum": [
+  "Insect",
+  "Ant",
+  "Lizard",
+  "Rodent",
+  "Social insect"
+ ],
+ "hoplophoneus_primaevus": [
+  "Oreodont",
+  "Equid",
+  "Protoceratid",
+  "hyracodon_nebraskensis"
+ ],
+ "miacis_parvivorus": [
+  "Rodent",
+  "Lagomorph",
+  "Lizard",
+  "Insect"
+ ],
+ "daeodon_shoshonensis": [
+  "Equid",
+  "Oreodont",
+  "Camelid",
+  "Protoceratid",
+  "Rhinocerotoid"
+ ],
+ "amphicyon_ingens": [
+  "Equid",
+  "Camelid",
+  "Rhinocerotoid",
+  "Protoceratid"
+ ],
+ "thylacosmilus_atrox": [
+  "Notoungulate",
+  "Litoptern",
+  "Rodent"
+ ],
+ "phorusrhacos_longissimus": [
+  "Litoptern",
+  "Notoungulate",
+  "Rodent"
+ ],
+ "kelenken_guillermoi": [
+  "Litoptern",
+  "Notoungulate",
+  "Rodent"
+ ],
+ "argentavis_magnificens": [
+  "Rodent",
+  "Litoptern",
+  "Notoungulate"
+ ],
+ "dinocrocuta_gigantea": [
+  "Equid",
+  "Giraffid",
+  "Rhinocerotoid",
+  "Proboscidean"
+ ],
+ "deinogalerix_koenigswaldi": [
+  "Insect",
+  "ceratogaulus_hatcheri",
+  "Land snail",
+  "Gastropod"
+ ],
+ "barbourofelis_fricki": [
+  "Equid",
+  "Camelid",
+  "Rhinocerotoid",
+  "Proboscidean",
+  "Protoceratid"
+ ],
+ "simbakubwa_kutokaafrika": [
+  "Proboscidean",
+  "Rhinocerotoid",
+  "Giraffid",
+  "Great ape",
+  "Primate"
+ ],
+ "pachycrocuta_brevirostris": [
+  "Deer",
+  "Equid",
+  "Bovid",
+  "Giraffid",
+  "Camelid",
+  "Rhinocerotoid",
+  "Hippopotamid",
+  "Proboscidean"
+ ],
+ "acinonyx_pardinensis": [
+  "Equid",
+  "Deer",
+  "Bovid",
+  "Giraffid",
+  "Camelid"
+ ],
+ "neivamyrmex_ectopus": [
+  "Ant",
+  "Termite"
+ ],
+ "physornis_fortis": [
+  "Rodent",
+  "Notoungulate",
+  "Litoptern",
+  "Marsupial"
+ ],
+ "sarkastodon_mongoliensis": [
+  "Brontothere",
+  "Rhinocerotoid",
+  "Entelodont",
+  "Side-necked turtle",
+  "Turtle"
+ ],
+ "boverisuchus_magnifrontis": [
+  "Equid",
+  "Primate",
+  "Leptictid",
+  "Rodent",
+  "Lizard"
+ ],
+ "titanomyrma_gigantea": [
+  "Termite",
+  "Fly",
+  "Beetle",
+  "Cricket",
+  "Cockroach",
+  "Aphid"
+ ],
+ "epicyon_haydeni": [
+  "Equid",
+  "Camelid",
+  "Protoceratid",
+  "Rhinocerotoid"
+ ],
+ "mesonyx_obtusidens": [
+  "Equid",
+  "Condylarth",
+  "Rodent",
+  "Lagomorph"
+ ],
+ "primobucco_mcgrewi": [
+  "Insect",
+  "Butterfly"
+ ],
+ "eopelobates_wagneri": [
+  "Beetle",
+  "Ant",
+  "Termite",
+  "Fly",
+  "Cricket",
+  "Grasshopper",
+  "Cockroach"
+ ],
+ "harpactocarcinus_punctulatus": [
+  "turritella_imbricataria",
+  "Heterodont clam"
+ ],
+ "aturia_ziczac": [
+  "Crustacean",
+  "knightia_eocaena",
+  "phareodus_encaustus",
+  "megapiranha_paranensis"
+ ],
+ "bolinus_brandaris": [
+  "Mussel",
+  "Oyster",
+  "Heterodont clam",
+  "Scallop",
+  "Sea snail"
+ ],
+ "palaeovespa_florissantia": [
+  "Fly",
+  "Butterfly",
+  "Bee"
+ ],
+ "gerris_lacustris": [
+  "mosquito",
+  "glossina_oligocena",
+  "Aphid",
+  "Termite",
+  "Caddisfly"
+ ],
+ "eciton_burchellii": [
+  "Ant",
+  "Termite",
+  "Social insect",
+  "gryllotalpa_gryllotalpa",
+  "Cockroach",
+  "Grasshopper"
+ ],
+ "theraphosa_blondi": [
+  "Insect",
+  "Myriapod",
+  "lumbricus_terrestris",
+  "Tree frog",
+  "phrynosoma_cornutum",
+  "brown_rat"
+ ],
+ "latrodectus_mactans": [
+  "scarabaeus_sacer",
+  "brachinus_crepitans",
+  "photinus_carolinus",
+  "seven_spot_ladybird",
+  "Cockroach",
+  "Grasshopper",
+  "Ant",
+  "Fly",
+  "Myriapod",
+  "Jumping spider"
+ ],
+ "portia_fimbriata": [
+  "Orb-weaver spider",
+  "Cobweb spider",
+  "Jumping spider",
+  "mosquito"
+ ],
+ "argyroneta_aquatica": [
+  "mosquito",
+  "Caddisfly",
+  "Stonefly"
+ ],
+ "platypus": [
+  "Insect",
+  "Fly",
+  "Crustacean",
+  "Annelid",
+  "Leech",
+  "Bivalve"
+ ],
+ "wandering_albatross": [
+  "Bony fish",
+  "Flying fish",
+  "Krill",
+  "Crustacean"
+ ],
+ "joro_spider": [
+  "Fly",
+  "Butterfly",
+  "Bee",
+  "Social insect",
+  "Cicada",
+  "True bug",
+  "chrysochus_chinensis"
+ ],
+ "common_kingfisher": [
+  "salmo_salar",
+  "Fly",
+  "Insect",
+  "Prawn"
+ ],
+ "superb_lyrebird": [
+  "Insect",
+  "Beetle",
+  "Annelid",
+  "lumbricus_terrestris"
+ ],
+ "lion": [
+  "Equid",
+  "Bovid",
+  "Giraffid",
+  "Deer",
+  "Hippopotamid",
+  "Proboscidean",
+  "Primate",
+  "Ostrich",
+  "Pig",
+  "Bird"
+ ],
+ "olive_baboon": [
+  "Insect",
+  "Bovid",
+  "Rodent"
+ ],
+ "mola_mola": [
+  "Jellyfish",
+  "Siphonophore",
+  "Crustacean",
+  "Bony fish"
+ ],
+ "seven_spot_ladybird": [
+  "Aphid",
+  "tetranychus_urticae"
+ ],
+ "american_alligator": [
+  "Bony fish",
+  "Turtle",
+  "Rodent",
+  "myocastor_coypus",
+  "Deer",
+  "white_tailed_deer",
+  "Waterfowl",
+  "Crustacean",
+  "Gastropod",
+  "Amphibian",
+  "Bird"
+ ],
+ "delphinus_delphis": [
+  "Bony fish",
+  "Flying fish"
+ ],
+ "pan_troglodytes": [
+  "Primate",
+  "Termite",
+  "Ant",
+  "Bee",
+  "Bovid",
+  "Pig",
+  "Social insect"
+ ],
+ "red_king_crab": [
+  "Echinoderm",
+  "purple_sea_urchin",
+  "Bivalve",
+  "Gastropod",
+  "Annelid",
+  "Polychaete",
+  "Crustacean"
+ ],
+ "anthopleura_sola": [
+  "Prawn",
+  "Krill",
+  "Mussel",
+  "Reef fish"
+ ],
+ "western_rock_lobster": [
+  "Gastropod",
+  "Bivalve",
+  "Annelid",
+  "Crustacean"
+ ],
+ "red_eyed_tree_frog": [
+  "Fly",
+  "Butterfly",
+  "Cricket",
+  "Grasshopper"
+ ],
+ "jaguar": [
+  "Deer",
+  "Crocodilian",
+  "Sea turtle",
+  "Tortoise",
+  "Primate",
+  "Rodent",
+  "Tree sloth",
+  "Bony fish",
+  "Lizard",
+  "green_iguana",
+  "Equid",
+  "Mustelid",
+  "Turtle",
+  "Xenarthran",
+  "Squamate",
+  "Carnivoran"
+ ],
+ "brown_rat": [
+  "Insect",
+  "Land snail",
+  "Waterfowl",
+  "Shorebird",
+  "Gastropod"
+ ],
+ "photinus_carolinus": [
+  "helix_pomatia",
+  "lumbricus_terrestris"
+ ],
+ "varanus_komodoensis": [
+  "Deer",
+  "Bovid",
+  "Equid",
+  "Pig",
+  "Rodent",
+  "varanus_komodoensis",
+  "Squamate"
+ ],
+ "chrysopa_pallens": [
+  "Aphid",
+  "Mite",
+  "tetranychus_urticae"
+ ],
+ "arachnocampa_luminosa": [
+  "Fly",
+  "mosquito",
+  "Mayfly",
+  "Caddisfly",
+  "Stonefly"
+ ],
+ "whitmania_pigra": [
+  "Freshwater snail",
+  "Land snail",
+  "Fly",
+  "Insect",
+  "lumbricus_terrestris"
+ ],
+ "phytoseiulus_persimilis": [
+  "tetranychus_urticae"
+ ],
+ "solenopsis_invicta": [
+  "Insect",
+  "Ant",
+  "Termite",
+  "Social insect",
+  "lumbricus_terrestris",
+  "Hard tick"
+ ],
+ "linepithema_humile": [
+  "Ant",
+  "cathedral_termite",
+  "apis_mellifera"
+ ],
+ "monomorium_pharaonis": [
+  "mosquito",
+  "Aphid",
+  "cathedral_termite"
+ ],
+ "tapinoma_melanocephalum": [
+  "mosquito",
+  "Aphid",
+  "cathedral_termite"
+ ],
+ "smilodon_populator": [
+  "Ground sloth",
+  "Equid",
+  "Deer",
+  "Proboscidean",
+  "Camelid",
+  "Litoptern",
+  "macrauchenia_patachonica",
+  "Notoungulate",
+  "toxodon_platensis",
+  "Xenarthran"
+ ],
+ "arctodus_simus": [
+  "Bovid",
+  "Equid",
+  "Camelid",
+  "Deer",
+  "Ground sloth",
+  "Proboscidean",
+  "Xenarthran"
+ ],
+ "homo_neanderthalensis": [
+  "Deer",
+  "megaloceros_giganteus",
+  "Equid",
+  "Bovid",
+  "bison_priscus",
+  "Proboscidean",
+  "woolly_mammoth",
+  "Rhinocerotoid",
+  "coelodonta_antiquitatis",
+  "Pig",
+  "Bony fish",
+  "Bivalve",
+  "delphinus_delphis"
+ ],
+ "chironex_fleckeri": [
+  "Prawn",
+  "Krill",
+  "Reef fish"
+ ],
+ "conus_geographus": [
+  "Reef fish"
+ ],
+ "canis_lupus": [
+  "Deer",
+  "Bovid",
+  "Equid",
+  "Rodent",
+  "Pronghorn"
+ ],
+ "aenocyon_dirus": [
+  "Equid",
+  "Bovid",
+  "Camelid",
+  "Deer",
+  "Ground sloth",
+  "Xenarthran"
+ ],
+ "ursus_maritimus": [
+  "Pinniped",
+  "eschrichtius_robustus",
+  "Waterfowl",
+  "Deer",
+  "Carnivoran",
+  "Bird"
+ ],
+ "aptenodytes_forsteri": [
+  "Krill",
+  "Bony fish",
+  "Crustacean"
+ ],
+ "salmo_salar": [
+  "Krill",
+  "Prawn",
+  "Crustacean",
+  "Bony fish",
+  "Fly",
+  "Insect"
+ ],
+ "ambystoma_mexicanum": [
+  "lumbricus_terrestris",
+  "Fly",
+  "Insect",
+  "Prawn",
+  "Gastropod"
+ ],
+ "alpheus_heterochaelis": [
+  "Krill",
+  "arenicola_marina"
+ ],
+ "toxotes_jaculatrix": [
+  "Insect",
+  "Prawn"
+ ],
+ "myxine_glutinosa": [
+  "Bony fish",
+  "Annelid",
+  "Polychaete",
+  "Crustacean"
+ ],
+ "brachinus_crepitans": [
+  "Aphid",
+  "mosquito"
+ ],
+ "aphrodita_aculeata": [
+  "True crab",
+  "Prawn",
+  "Krill",
+  "arenicola_marina"
+ ],
+ "platydemus_manokwari": [
+  "Land snail",
+  "lissachatina_fulica",
+  "Land slug",
+  "lumbricus_terrestris"
+ ],
+ "glaucus_atlanticus": [
+  "Siphonophore"
+ ],
+ "pinguinus_impennis": [
+  "Bony fish",
+  "Crustacean"
+ ]
+}

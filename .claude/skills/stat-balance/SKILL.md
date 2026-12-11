@@ -97,8 +97,19 @@ This matches play: players start a period with its roots and evolve deeper.
 - **too-strong:** wins ≥ 80% of its duels.
 - **weak-hunter:** a carnivore or omnivore winning ≤ 15%.
 - **beats its hunter / loses to its prey:** a pair from a real prey list where the prey wins ≥ 75%.
-- **loses to its ancestor:** an evolved animal that loses ≥ 75% to its own ancestor.
+- **loses to its ancestor:** an evolved animal that loses ≥ 75% to its own ancestor of the same diet. Sessile descendants are skipped.
 - **beats far bigger / loses to far smaller:** a hunter at least 5× bigger loses ≥ 75% to an animal with no defensive ability.
+
+**Listed prey 10× or more the hunter's size.** Fix these first; the first run found 824 such pairs.
+
+- The swallow rule has no size cap. That is by design: the user confirmed it, so don't propose a cap.
+- A too-broad prey token therefore lets a small hunter eat a giant outright:
+  - "Ungulate" takes in whales;
+  - "Insect" takes in Meganeura;
+  - "Marine arthropod" takes in Anomalocaris.
+- These swallows also cause most of the too-strong and prey-beats-hunter flags.
+- Fix the lists from real diets with `tools/foodweb/prey_tool.py` (`check-file`, then `apply`). For many hunters, split them by period among parallel agents. Each agent writes a `{id: [tokens]}` file plus notes with sources, and you apply them.
+- Then re-run before touching any stats.
 
 **Per-moment sections.** Top and bottom six, with stats as played (A/D/HP/M after era and balancing). ⟲ marks a survivor. Then the pair checks.
 
@@ -158,6 +169,17 @@ The new report ends with **Change from the base run**: flags per moment, and the
 - no moment gained flags;
 - the overview columns didn't get worse;
 - nothing unrelated moved, beyond what its real biology supports.
+
+To see why one animal wins or loses, run `node tools/balance-sim/scripts/probe.js <id> [Period] [N]`. It shows the animal's stats as played and where they come from, then its N worst duels, marking prey and hunters. Prefix it with `TRY=try.json` to test edits.
+
+Causes found in the first run (2026-12-11, `reports/balance-2026-12-11.md`) that stats can't fix:
+
+- **Era factor by first period.** It buries survivors and inflates late-appearing tiny animals. `--survivors-now` runs the alternative rule as an experiment.
+- **Lineage floor.** It inflates small descendants, such as snails, scorpions and amoebas.
+- **Ink cloud.** An inker dodges every blow from a hunter without echolocation or electroreception.
+- **Size is length.** A squid's tentacles, an octopus's arm span or a ribbon worm's length overstate its bulk.
+
+Report these instead of forcing stats.
 
 A species barely moving after an edit means the lineage floor or the median pull holds it (see the levers above). To see the maths for one species or one duel, blow by blow, use `scripts/report.js`. To click through fights, open `tools/balance-sim/index.html`.
 

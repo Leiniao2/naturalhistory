@@ -163,6 +163,12 @@ def apply(files):
             out.append(block); continue
         line = '\n      "prey": ' + json.dumps(prey, ensure_ascii=False) + ","
         if old:
+            if not old.group(0).endswith(","):  # the block's last field: no comma after it
+                line = line[:-1]
+                if not prey:  # dropping the last field: take the comma off the field before
+                    head = block[:old.start()].rstrip(",")
+                    block = head + block[old.end():]
+                    out.append(block); continue
             block = block[:old.start()] + (line if prey else "") + block[old.end():]
         elif prey:
             d = re.search(r'\n      "diet": "[^"]*",', block)

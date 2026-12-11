@@ -17,6 +17,7 @@
 // --base OLD.json  compare with an earlier run (flag counts, biggest score changes)
 // --try  O.json    {"species_id": {"attack": 6, "defense": 4, "hp": 9, "moves": 2}, ...}: raw
 //                  species.json values (before the era factor) to test without editing species.json
+// --survivors-now  rule experiment: survivors scaled to the period being played (see below)
 globalThis.window = globalThis;
 const fs = require('fs'), path = require('path');
 const dir = path.join(__dirname, '..');
@@ -62,11 +63,12 @@ function moments(a) {
 }
 
 const cache = new Map(); // a duel's result doesn't depend on the moment
+let duels = 0;
 function fight(x, y) {
   const k = x.id < y.id ? x.id + '|' + y.id : y.id + '|' + x.id;
   if (!cache.has(k)) {
     const [p, q] = x.id < y.id ? [x, y] : [y, x];
-    const m = N.matchup(p, q);
+    const m = N.matchup(p, q); duels++;
     cache.set(k, m.score == null ? { none: m.why } : {
       s: m.score, // p's score
       init: m.r1.result !== m.r2.result && m.r1.result !== 'draw' && m.r2.result !== 'draw', // whoever strikes first wins
@@ -96,7 +98,7 @@ function snapshot(a, name, pool, survivors) {
       if (sh > 0.25) continue; // h loses this one clearly
       if (h.diet === 'Parasite' || p.diet === 'Parasite') continue; // parasites feed on hosts far bigger than themselves by rule
       if (N.isPrey(h, p)) flags.push({ kind: 'prey-beats-hunter', hunter: h.id, prey: p.id, s: sh });
-      else if (ancestorsOf(h.id).has(p.id) && !surv.has(h.id)) flags.push({ kind: 'ancestor-beats-descendant', desc: h.id, anc: p.id, s: sh });
+      else if (ancestorsOf(h.id).has(p.id) && !surv.has(h.id) && N.styleOf(h) !== 'Fixed' && h.diet === p.diet) flags.push({ kind: 'ancestor-beats-descendant', desc: h.id, anc: p.id, s: sh });
       else if (h.sizeCm >= 5 * p.sizeCm && ['Carnivore', 'Omnivore'].includes(h.diet) && N.styleOf(p) !== 'Fixed'
         && !N.abilitiesOf(p).length) flags.push({ kind: 'small-beats-big', big: h.id, small: p.id, ratio: h.sizeCm / p.sizeCm, s: sh });
     }
@@ -133,11 +135,17 @@ function snapshot(a, name, pool, survivors) {
   };
 }
 
+// --survivors-now: a rule experiment, not the game's rule. Survivors take the era factor (and period
+// balancing) of the period being played instead of the period they first appeared in.
+const NOW = argv.includes('--survivors-now');
 const runs = [];
 for (let a = 0; a < D.ages.length; a++) {
   if (ONLY && !ONLY.includes(D.ages[a])) continue;
   const m = moments(a);
+  const firsts = NOW ? m.survivors.map(s => [s, s.age]) : [];
+  if (NOW) { for (const [s] of firsts) s.age = a; N.invalidate(); cache.clear(); }
   for (const name of ['early', 'mid', 'late']) runs.push(snapshot(a, name, m[name], m.survivors));
+  if (NOW) { for (const [s, age] of firsts) s.age = age; N.invalidate(); cache.clear(); }
 }
 
 // ---------------- report ----------------
@@ -148,7 +156,7 @@ const L = [];
 const w = s => L.push(s);
 w('# Balance snapshots: 1v1 all-against-all, early/mid/late of each period');
 w('');
-w(`Engine: tools/balance-sim/engine.js (port of the C# combat rules). Duels without food or terrain stress; both strike-first orders. Score = wins + ½ draws over the duels it could fight. Stats shown as attack/defense/HP/moves after the era factor and period balancing.${opt('try') ? ` **With test overrides from ${opt('try')}.**` : ''}`);
+w(`${NOW ? '**Rule experiment --survivors-now: survivors scaled to the period being played (not the game\'s rule).** ' : ''}Engine: tools/balance-sim/engine.js (port of the C# combat rules). Duels without food or terrain stress; both strike-first orders. Score = wins + ½ draws over the duels it could fight. Stats shown as attack/defense/HP/moves after the era factor and period balancing.${opt('try') ? ` **With test overrides from ${opt('try')}.**` : ''}`);
 w('');
 w('## Overview');
 w('');
@@ -212,6 +220,29 @@ for (const r of runs) {
   }
 }
 
+// ---------------- listed prey far bigger than the hunter ----------------
+// The swallow rule has no size cap (by design), so a prey list that is too broad (a clade tag such
+// as "Ungulate" taking in whales) lets a small hunter eat a giant outright. List every such match.
+{
+  const big = [];
+  for (const h of D.species) for (const p of D.species) {
+    if (h === p || !(h.age <= lastOf(p) && p.age <= lastOf(h)) || p.sizeCm < 10 * h.sizeCm || !N.isPrey(h, p)) continue;
+    big.push({ h, p, via: h.prey.find(t => [p.id.toLowerCase(), (p.group || '').toLowerCase()].includes(t.toLowerCase())) || 'clade tag' });
+  }
+  const hunters = new Set(big.map(b => b.h.id));
+  w(`## Listed prey 10× or more the hunter's size: ${big.length} pairs, ${hunters.size} hunters`);
+  w('');
+  w('Eaten outright whatever the size (the prey list decides). Real ones can stay (pack hunters, giant prey\'s young); the rest come from a too-broad token: fix the list from the real diet (tools/foodweb/prey_tool.py).');
+  w('');
+  for (const id of [...hunters].slice(0, 80)) {
+    const l = big.filter(b => b.h.id === id), h = l[0].h;
+    w(`- ${nm(id)} ${h.sizeCm} cm: ${l.slice(0, 6).map(b => `${b.p.en} ${b.p.sizeCm} cm (${b.via})`).join(', ')}${l.length > 6 ? ` … ${l.length} in all` : ''}`);
+  }
+  if (hunters.size > 80) w(`- … ${hunters.size - 80} more hunters`);
+  w('');
+  globalThis.__bigPrey = big.length;
+}
+
 // ---------------- compare with a base run ----------------
 if (opt('base')) {
   const base = JSON.parse(fs.readFileSync(opt('base'), 'utf8'));
@@ -240,5 +271,5 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'snapshots.json'), JSON.stringify(runs));
 fs.writeFileSync(path.join(OUT, 'snapshots.md'), L.join('\n'));
 const tot = runs.reduce((t, r) => t + r.flags.length, 0);
-console.log(`${runs.length} snapshots, ${cache.size} distinct duels, ${tot} flags → ${path.join(OUT, 'snapshots.md')}`);
+console.log(`${runs.length} snapshots, ${duels} distinct duels, ${tot} flags, ${globalThis.__bigPrey} listed prey ≥10× the hunter → ${path.join(OUT, 'snapshots.md')}`);
 for (const r of runs) console.log(`${r.age.padEnd(13)} ${r.moment.padEnd(5)} n=${String(r.n).padStart(3)} fight ${pct(r.reach).padStart(4)} draw ${pct(r.draws).padStart(4)} init ${pct(r.initiative).padStart(4)} surv/new ${pct(r.survivorScore).padStart(4)}/${pct(r.newScore).padStart(4)} rho ${r.sizeRho == null ? '  — ' : r.sizeRho.toFixed(2).padStart(5)} flags ${r.flags.length}`);
