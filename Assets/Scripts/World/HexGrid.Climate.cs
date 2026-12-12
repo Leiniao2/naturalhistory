@@ -52,13 +52,24 @@ namespace NaturalHistory.World
         // the shoreline moved.
         private void ApplyClimate(GeologicalAge age)
         {
+            var steps = ApplyClimateSteps(age);
+            while (steps.MoveNext()) { }
+        }
+
+        // The same in steps (a yield between them; GenerateSteps decides whether to give the frame back)
+        private System.Collections.Generic.IEnumerator<object> ApplyClimateSteps(GeologicalAge age)
+        {
             DisplayedMillionYearsAgo = DateFor(age);
             DisplayedConditions = EarthHistory.ConditionsAt(DisplayedMillionYearsAgo, age);
-            if (!WorldGenerator.Reshape(cells, DisplayedConditions)) return;
+            if (!WorldGenerator.Reshape(cells, DisplayedConditions)) yield break;
+            yield return null;
             RefreshSurfaceHeights(); // the flooded and emerged tiles' new heights, before the seabed is shaped
             GenerateRivers(WorldSeed);
+            yield return null;
             GenerateUnder(WorldSeed);
-            UpdateCellMeshes();
+            yield return null;
+            var meshes = UpdateCellMeshesSteps();
+            while (meshes.MoveNext()) yield return null;
         }
 
         // Set by the UI (GameMenus): puts a screen up over the map for a redraw within a period and

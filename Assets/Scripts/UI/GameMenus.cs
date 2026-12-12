@@ -235,8 +235,8 @@ namespace NaturalHistory.UI
             OnProgressionChanged();
             OnClimateUpdated();
             mainMenu.Show(); // the game opens on the title screen
-            intro = new IntroVideo(root);
-            intro.Play();    // the opening cinematic over it, skipped with a click or a key
+            intro = new IntroVideo(root) { Ready = () => GameManager.Instance == null || GameManager.Instance.Started };
+            intro.Play();    // the opening cinematic over it, skipped with a click or a key (it waits for the game behind it to begin)
         }
 
         // ---------- Autosave ----------

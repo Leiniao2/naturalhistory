@@ -28,15 +28,20 @@ namespace NaturalHistory.Core
             TransitionTo(GameState.MainMenu);
 
             // There is no main menu scene yet: when the game scene is opened directly, start
-            // playing. Wait one frame so every Start() (map generation, listeners) has run.
+            // playing. Wait one frame so every Start() (listeners) has run.
             if (FindAnyObjectByType<World.HexGrid>() != null) StartCoroutine(BeginPlayNextFrame());
+            else Started = true;
         }
 
         private System.Collections.IEnumerator BeginPlayNextFrame()
         {
             yield return null;
             BeginPlay();
+            Started = true;
         }
+
+        // The game opened straight into play has begun behind the title screen (the opening film waits for it)
+        public bool Started { get; private set; }
 
         public void StartNewGame()
         {

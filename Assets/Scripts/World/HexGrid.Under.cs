@@ -291,6 +291,13 @@ namespace NaturalHistory.World
 
         private void DressUnder(GeologicalAge age)
         {
+            var steps = DressUnderSteps(age);
+            while (steps.MoveNext()) { }
+        }
+
+        // The same in steps: the props of the under view (when it is on) are built a tile at a time
+        private IEnumerator<object> DressUnderSteps(GeologicalAge age)
+        {
             var plants = new PlantPlanner(age, WorldSeed, cellSize, WrapWidth, Track);
             var seabed = new List<(HexCell cell, PlantDefinition main, PlantDefinition second)>();
             var lakebed = new List<(HexCell cell, PlantDefinition main, PlantDefinition second)>();
@@ -309,7 +316,11 @@ namespace NaturalHistory.World
             foreach (var (cell, main, second) in lakebed) cell.SetUnderPlants(main, second);
             ThinSeaDeserts(age); // HexGrid.Barren
             underDirty = true;
-            if (UnderView.On) ApplyUnderView();
+            if (!UnderView.On) yield break;
+            yield return null;
+            var props = BuildUnderPropsSteps();
+            while (props.MoveNext()) yield return null;
+            ApplyUnderView();
         }
 
         // Algal turf covers far more of the seabed, most of all in warm water: at least twice the
@@ -355,12 +366,18 @@ namespace NaturalHistory.World
 
         private void BuildUnderProps()
         {
+            var steps = BuildUnderPropsSteps();
+            while (steps.MoveNext()) { }
+        }
+
+        private IEnumerator<object> BuildUnderPropsSteps()
+        {
             foreach (var go in underObjects) if (go != null) { if (Application.isPlaying) Destroy(go); else DestroyImmediate(go); }
             plantProps.ExceptWith(underObjects);
             underObjects.Clear();
             underDirty = false;
             if (featureMaterial == null) featureMaterial = Resources.Load<Material>("Materials/MapFeatures");
-            if (featureMaterial == null) return;
+            if (featureMaterial == null) yield break;
 
             var rng = new System.Random(WorldSeed ^ 0x5EABED);
             var plants = new PlantPlanner(DisplayedAge, WorldSeed, cellSize, WrapWidth, Track);
@@ -377,6 +394,7 @@ namespace NaturalHistory.World
             }
             foreach (var cell in cells)
             {
+                yield return null;
                 if (cell.Terrain == null) continue;
                 if (!cell.IsWater && WaterBed(cell.Under)) continue; // underground lakes: open dark water, nothing growing
                 bool rock = cell.Under == UnderKind.Bedrock;

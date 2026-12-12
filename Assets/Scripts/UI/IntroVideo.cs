@@ -10,6 +10,9 @@ namespace NaturalHistory.UI
     // time the game starts. A click or any key skips straight to the title screen. The film is
     // StreamingAssets/Intro/intro.mp4 (made by tools/intro/make_intro.swift); without it the game
     // just opens on the title screen. The music waits until it is over (MusicManager.Hushed).
+    // It starts once the game behind the title screen has begun (Ready), so that work's stall
+    // falls on the black screen before the first picture rather than in the film; if the film
+    // ends or is skipped first, it holds on "Creating the world…" until then.
     public class IntroVideo
     {
         public const string FileName = "Intro/intro.mp4"; // under StreamingAssets
@@ -28,6 +31,8 @@ namespace NaturalHistory.UI
         public bool IsOpen => host != null;
 
         public event System.Action Finished;
+        public System.Func<bool> Ready; // whether the film can play and the title screen be shown (null: always)
+        private bool rolling; // the film has started
 
         public IntroVideo(VisualElement root)
         {
@@ -55,9 +60,28 @@ namespace NaturalHistory.UI
         public bool Play()
         {
             string path = Path.Combine(Application.streamingAssetsPath, FileName);
-            if (!File.Exists(path)) return false;
+            bool film = File.Exists(path);
+            if (!film && (Ready == null || Ready())) return false;
 
             host = new GameObject("IntroVideo");
+            if (film) Load(path);
+            hint.text = Loc.T("Click anywhere to skip");
+            hint.style.opacity = 0f;
+            screen.style.opacity = 1f;
+            screen.style.backgroundImage = StyleKeyword.None;
+            screen.style.display = DisplayStyle.Flex;
+            screen.BringToFront();
+            MusicManager.Hushed = true;
+            startedAt = Time.unscaledTime;
+            closingAt = -1f;
+            waited = 0f;
+            rolling = false;
+            if (!film) Skip(); // straight to waiting for the world
+            return true;
+        }
+
+        private void Load(string path)
+        {
             var audio = host.AddComponent<AudioSource>();
             audio.playOnAwake = false;
             player = host.AddComponent<VideoPlayer>();
@@ -73,20 +97,8 @@ namespace NaturalHistory.UI
             player.SetTargetAudioSource(0, audio);
             player.prepareCompleted += OnPrepared;
             player.loopPointReached += _ => Skip();
-            player.errorReceived += (_, message) => { Debug.LogWarning($"[IntroVideo] {message}"); Close(); };
+            player.errorReceived += (_, message) => { Debug.LogWarning($"[IntroVideo] {message}"); Skip(); };
             player.Prepare();
-
-            hint.text = Loc.T("Click anywhere to skip");
-            hint.style.opacity = 0f;
-            screen.style.opacity = 1f;
-            screen.style.backgroundImage = StyleKeyword.None;
-            screen.style.display = DisplayStyle.Flex;
-            screen.BringToFront();
-            MusicManager.Hushed = true;
-            startedAt = Time.unscaledTime;
-            closingAt = -1f;
-            waited = 0f;
-            return true;
         }
 
         private void OnPrepared(VideoPlayer vp)
@@ -94,10 +106,9 @@ namespace NaturalHistory.UI
             if (vp != player) return;
             frame = new RenderTexture((int)vp.width, (int)vp.height, 0) { name = "IntroVideoFrame" };
             vp.targetTexture = frame;
-            screen.style.backgroundImage = Background.FromRenderTexture(frame);
-            vp.Play();
-            startedAt = Time.unscaledTime; // the skip hint counts from the first picture
         }
+
+        private bool IsReady => Ready == null || Ready();
 
         // Called every frame by GameMenus while it is open
         public void Update()
@@ -106,15 +117,31 @@ namespace NaturalHistory.UI
             float t = Time.unscaledTime - startedAt;
             if (closingAt >= 0f)
             {
+                if (!IsReady)
+                {
+                    closingAt = Time.unscaledTime; // the fade starts once it is
+                    screen.style.backgroundImage = StyleKeyword.None;
+                    hint.text = Loc.T("Creating the world…");
+                    hint.style.opacity = 1f;
+                    return;
+                }
                 float f = (Time.unscaledTime - closingAt) / FadeSeconds;
                 screen.style.opacity = 1f - f;
                 if (f >= 1f) Close();
                 return;
             }
             if (Input.anyKeyDown) { Skip(); return; } // keys; the mouse is the PointerDown above
+            if (!rolling && player.isPrepared && frame != null && IsReady)
+            {
+                rolling = true;
+                screen.style.backgroundImage = Background.FromRenderTexture(frame);
+                player.Play();
+                startedAt = Time.unscaledTime; // the skip hint counts from the first picture
+                t = 0f;
+            }
             if (!player.isPrepared && (waited += Mathf.Min(Time.unscaledDeltaTime, 0.1f)) > PrepareTimeout)
-            { Debug.LogWarning($"[IntroVideo] The film didn't load: {player.url}"); Close(); return; }
-            hint.style.opacity = Mathf.Clamp01((t - HintDelay) / 0.8f);
+            { Debug.LogWarning($"[IntroVideo] The film didn't load: {player.url}"); Skip(); return; }
+            hint.style.opacity = rolling ? Mathf.Clamp01((t - HintDelay) / 0.8f) : 0f;
             screen.MarkDirtyRepaint(); // the render texture's new frame
         }
 
@@ -123,7 +150,7 @@ namespace NaturalHistory.UI
         {
             if (!IsOpen || closingAt >= 0f) return;
             closingAt = Time.unscaledTime;
-            player.Pause();
+            if (player != null) player.Pause();
             MusicManager.Hushed = false; // the theme fades in under the fade-out
         }
 

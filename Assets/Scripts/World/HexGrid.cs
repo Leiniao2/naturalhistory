@@ -86,9 +86,10 @@ namespace NaturalHistory.World
         private void Start()
         {
             if (!Application.isPlaying) return;
-            if (cellPrefab != null && defaultTerrain != null)
-                Generate();
-            else
+            // No map yet: the title screen covers it, and New Game or Load makes one under the
+            // loading screen (PlayerManager.StartNewGameSteps, SaveSystem), so the opening film
+            // isn't held up or stalled by building one nobody sees
+            if (cellPrefab == null || defaultTerrain == null)
                 Debug.LogWarning("[HexGrid] Assign cellPrefab and defaultTerrain in the Inspector before entering Play mode.");
             if (AgeManager.Instance != null) AgeManager.Instance.TimeChanged += OnTimeChanged;
             UnderView.Changed += ApplyUnderView;
@@ -250,7 +251,8 @@ namespace NaturalHistory.World
         // DressForAge in steps (a yield between them; GenerateSteps decides whether to give the frame back)
         private System.Collections.Generic.IEnumerator<object> DressSteps(GeologicalAge age)
         {
-            ApplyClimate(age); // sea level, deserts, tundra, forests, volcanoes of the date (HexGrid.Climate)
+            var climate = ApplyClimateSteps(age); // sea level, deserts, tundra, forests, volcanoes of the date (HexGrid.Climate)
+            while (climate.MoveNext()) yield return null;
             yield return null;
             DisplayedAge = age;
             terrainTypes ??= LoadTerrainTypes();
@@ -279,7 +281,8 @@ namespace NaturalHistory.World
             while (features.MoveNext()) yield return null;
             var blends = UpdateEdgeBlendsSteps();
             while (blends.MoveNext()) yield return null;
-            DressUnder(age);
+            var under = DressUnderSteps(age);
+            while (under.MoveNext()) yield return null;
             CountShares();
         }
 
@@ -1414,7 +1417,11 @@ namespace NaturalHistory.World
             meshedIce = IceLayout();
             PruneShelves();
             Debug.Log($"[HexGrid] UpdateCellMeshes — updated {updated} cells, {meshCache.Count} unique tile meshes");
-            if (UnderView.On) { ShowSeabedRelief(true); ShowPlateau(true); } // tiles were just reset to the surface: back to the seabed and plateau
+            if (!UnderView.On) yield break;
+            yield return null; // tiles were just reset to the surface: back to the seabed and plateau
+            ShowSeabedRelief(true);
+            yield return null;
+            ShowPlateau(true);
         }
 
         // Height of a land tile's top surface above its own top face at a point given relative to
