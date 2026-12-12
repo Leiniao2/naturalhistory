@@ -8,7 +8,7 @@
   "needs": [
    "Colour Signals"
   ],
-  "description": "Flashing light codes (deep-sea fish, later fireflies)."
+  "description": "Flashing light codes."
  },
  {
   "kind": "behavior",
@@ -74,18 +74,18 @@
   "needs": [
    "Chemical Signals"
   ],
-  "description": "Talking with electric pulses (weakly electric fish)."
+  "description": "Talking with electric pulses."
  },
  {
   "kind": "behavior",
   "id": "waggle_dance",
-  "name": "Waggle Dance",
+  "name": "Direction Dance",
   "branch": "Communication Behaviour",
   "from": "Paleogene",
   "needs": [
    "Substrate Vibration"
   ],
-  "description": "Dancing the direction of food to the hive (honeybees)."
+  "description": "Dancing the way to food for nestmates."
  },
  {
   "kind": "behavior",
@@ -96,7 +96,7 @@
   "needs": [
    "Vocal Communication"
   ],
-  "description": "Songs copied from adults (songbirds)."
+  "description": "Songs copied from adults."
  },
  {
   "kind": "behavior",
@@ -107,7 +107,7 @@
   "needs": [
    "Display Postures"
   ],
-  "description": "Faces that show mood (mammals)."
+  "description": "Faces that show mood."
  },
  {
   "kind": "behavior",
@@ -129,7 +129,7 @@
   "needs": [
    "Alarm Calls"
   ],
-  "description": "Different alarms for eagle, snake and leopard (vervet monkeys)."
+  "description": "Different alarm calls for different predators."
  },
  {
   "kind": "behavior",
@@ -140,12 +140,12 @@
   "needs": [
    "Vocal Communication"
   ],
-  "description": "Calls too low for us to hear that carry for kilometres (elephants)."
+  "description": "Calls too low for us to hear that carry for kilometres."
  },
  {
   "kind": "behavior",
   "id": "whale_song",
-  "name": "Whale Song",
+  "name": "Long Songs",
   "branch": "Communication Behaviour",
   "from": "Neogene",
   "needs": [
@@ -162,7 +162,7 @@
   "needs": [
    "Facial Expressions"
   ],
-  "description": "Meaningful hand and body movements (great apes)."
+  "description": "Meaningful hand and body movements."
  },
  {
   "kind": "behavior",
@@ -216,7 +216,7 @@
   "needs": [
    "Light Following"
   ],
-  "description": "Rising at night and sinking by day (plankton)."
+  "description": "Rising at night and sinking by day."
  },
  {
   "kind": "behavior",
@@ -282,7 +282,7 @@
   "needs": [
    "Mass Dispersal Flights"
   ],
-  "description": "Drifting on the wind on silk threads (spiders)."
+  "description": "Drifting on the wind on silk threads."
  },
  {
   "kind": "behavior",
@@ -304,7 +304,7 @@
   "needs": [
    "Seasonal Migration"
   ],
-  "description": "Returning to the place of birth to breed (salmon, turtles)."
+  "description": "Returning to the place of birth to breed."
  },
  {
   "kind": "behavior",
@@ -326,7 +326,7 @@
   "needs": [
    "Sun Compass"
   ],
-  "description": "Counting steps and turns to head straight home (ants)."
+  "description": "Counting steps and turns to head straight home."
  },
  {
   "kind": "behavior",
@@ -337,7 +337,7 @@
   "needs": [
    "Sun Compass"
   ],
-  "description": "Steering by the stars (migrating birds)."
+  "description": "Steering by the stars."
  },
  {
   "kind": "behavior",
@@ -348,7 +348,7 @@
   "needs": [
    "Magnetic Navigation"
   ],
-  "description": "Journeys of thousands of kilometres every year (whales, terns)."
+  "description": "Journeys of thousands of kilometres every year."
  },
  {
   "kind": "behavior",
@@ -359,7 +359,7 @@
   "needs": [
    "Land Excursions"
   ],
-  "description": "Crossing oceans on floating vegetation (monkeys to South America)."
+  "description": "Crossing oceans on floating vegetation."
  },
  {
   "kind": "behavior",
@@ -370,7 +370,7 @@
   "needs": [
    "Seasonal Migration"
   ],
-  "description": "Following the rains and the grass (wildebeest)."
+  "description": "Following the rains and the grass."
  },
  {
   "kind": "behavior",
@@ -423,7 +423,7 @@
   "needs": [
    "Tube Building"
   ],
-  "description": "Building reefs together (archaeocyathids, later corals)."
+  "description": "Building reefs together."
  },
  {
   "kind": "behavior",
@@ -489,7 +489,7 @@
   "needs": [
    "Burrow Nests"
   ],
-  "description": "Sealed cells stocked with food for the larvae (wasps)."
+  "description": "Sealed cells stocked with food for the larvae."
  },
  {
   "kind": "behavior",

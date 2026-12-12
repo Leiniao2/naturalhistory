@@ -1933,10 +1933,6 @@
    "v": "抗菌肽是由氨基酸组成的短链，通常带正电荷，因而被带负电的细菌细胞膜吸引，在膜上聚集并打开漏洞，使细胞死亡。天蚕素最早发现于惜古比天蚕蛾的血液中，爪蟾素发现于非洲爪蟾的皮肤，而防御素守护着人类的肠道和皮肤。就连水螅和海绵也能制造抗菌肽；由于它们直接攻击细胞膜，细菌很难进化出抗性。"
   },
   {
-   "k": "Antlers are branched bones that male deer grow afresh each year under a skin called velvet, harden before the breeding season and shed afterwards; in reindeer, females grow them too. Rival red deer stags lock antlers and push and twist, testing strength with less risk than goring, though wounds and fatal entanglements still happen. The earliest antlered deer appeared in the Miocene of the Neogene, and the Irish elk of the Quaternary carried antlers up to about 3.6 metres across.",
-   "v": "鹿角是雄鹿每年重新长出的分叉骨骼，生长时外面包着一层称为鹿茸皮的皮肤，在繁殖季前硬化，之后脱落；驯鹿的雌性也长角。相互竞争的马鹿雄鹿把角抵在一起推搡扭转，以比用角刺对方更低的风险较量力气，不过受伤乃至鹿角缠结致死的情况仍会发生。最早长角的鹿出现在新近纪的中新世，第四纪的大角鹿的角展宽度可达约3.6米。"
-  },
-  {
    "k": "Aphid",
    "v": "蚜虫"
   },
@@ -8301,10 +8297,6 @@
    "v": "喷出墨云掩护逃跑（头足类）。"
   },
   {
-   "k": "A colony acting as one body (army ants).",
-   "v": "群体如同一个整体般行动（行军蚁）。"
-  },
-  {
    "k": "A compact kidney with many more filtering units (amniotes).",
    "v": "紧凑的肾脏，拥有多得多的过滤单位（羊膜动物）。"
   },
@@ -8461,10 +8453,6 @@
    "v": "晶状体将影像聚焦在视网膜上（脊椎动物、头足类）。"
   },
   {
-   "k": "A lightning-fast flick of the body away from danger (fish).",
-   "v": "身体闪电般一甩，躲开危险（鱼类）。"
-  },
-  {
    "k": "A liver that breaks down poisons and worn-out blood for disposal.",
    "v": "分解毒素和衰老血细胞以便排出的肝脏。"
   },
@@ -8499,10 +8487,6 @@
   {
    "k": "A lungfish about half a metre long from a Late Devonian reef in Western Australia, about 380 million years ago. Instead of the broad tooth plates of most lungfishes it had a long, flattened, duck-bill-like snout lined with small bony bumps, which it probably used to root about the reef and crush shelled animals. Its body was clad in thick, shiny bony scales that made it very hard to bite through, though it was a slow swimmer.",
    "v": "一种体长约半米的肺鱼，来自约3.8亿年前西澳大利亚的晚泥盆世礁石。它没有大多数肺鱼那样宽阔的齿板，而是长着一个扁长、形似鸭嘴的吻部，上面布满细小的骨质突起，很可能用来在礁石间翻找并压碎带壳动物。它全身覆盖着厚实而有光泽的骨质鳞片，极难咬穿，不过游得很慢。"
-  },
-  {
-   "k": "A male taking over a group kills his rival's young (lions).",
-   "v": "接管群体的雄性杀死对手的幼崽（狮子）。"
   },
   {
    "k": "A many-chambered stomach for chewing the cud (ruminants).",
@@ -9617,10 +9601,6 @@
    "v": "在晨昏时活动，避开昼行与夜行掠食者的交接班。"
   },
   {
-   "k": "Active only at night (early mammals).",
-   "v": "只在夜间活动（早期哺乳动物）。"
-  },
-  {
    "k": "Active since the {0}",
    "v": "自{0}起活跃"
   },
@@ -10241,10 +10221,6 @@
    "v": "反捕食行为"
   },
   {
-   "k": "Antler Tournaments",
-   "v": "鹿角角力"
-  },
-  {
    "k": "Anurognathus",
    "v": "蛙嘴翼龙"
   },
@@ -10801,10 +10777,6 @@
    "v": "行为"
   },
   {
-   "k": "Behaviour passed down the generations (whale songs, chimp tool kits).",
-   "v": "代代相传的行为（鲸歌、黑猩猩的工具组合）。"
-  },
-  {
    "k": "Belemnite",
    "v": "箭石"
   },
@@ -11117,10 +11089,6 @@
    "v": "波维里鳄"
   },
   {
-   "k": "Bowers",
-   "v": "求偶亭"
-  },
-  {
    "k": "Brabant Massif",
    "v": "布拉班特地块"
   },
@@ -11233,24 +11201,12 @@
    "v": "出芽生殖"
   },
   {
-   "k": "Building a fresh bed in the trees every night (great apes).",
-   "v": "每晚在树上搭建新的床铺（大猿）。"
-  },
-  {
    "k": "Building a nest for eggs and young.",
    "v": "为卵和幼崽筑巢。"
   },
   {
    "k": "Building a protective tube to live in.",
    "v": "建造一根保护性的管子居住其中。"
-  },
-  {
-   "k": "Building combs of hexagonal wax cells (bees).",
-   "v": "用六边形蜡质巢室建造巢脾（蜜蜂）。"
-  },
-  {
-   "k": "Building reefs together (archaeocyathids, later corals).",
-   "v": "共同建造礁体（古杯类，后来的珊瑚）。"
   },
   {
    "k": "Builth Wells",
@@ -11497,10 +11453,6 @@
    "v": "用声音发出的鸣叫。"
   },
   {
-   "k": "Calls too low for us to hear that carry for kilometres (elephants).",
-   "v": "人耳听不到、可传播数公里的低频叫声（大象）。"
-  },
-  {
    "k": "Camargue",
    "v": "卡马格"
   },
@@ -11603,10 +11555,6 @@
   {
    "k": "Carnivory",
    "v": "肉食性"
-  },
-  {
-   "k": "Carrying waste and dead nestmates out of the nest (bees, birds).",
-   "v": "把废物和死去的同巢个体搬出巢外（蜜蜂、鸟类）。"
   },
   {
    "k": "Castes",
@@ -11765,10 +11713,6 @@
    "v": "栗"
   },
   {
-   "k": "Chewed wood pulp shaped into hanging combs (paper wasps).",
-   "v": "将嚼碎的木浆塑成悬挂的巢脾（马蜂）。"
-  },
-  {
    "k": "Chichibu",
    "v": "秩父"
   },
@@ -11893,16 +11837,8 @@
    "v": "棒轮藻"
   },
   {
-   "k": "Cleaner fish and shrimp service visiting 'clients'.",
-   "v": "清洁鱼和清洁虾为来访的“顾客”服务。"
-  },
-  {
    "k": "Cleaning Stations",
    "v": "清洁站"
-  },
-  {
-   "k": "Cleaning antennae and legs with special combs (insects).",
-   "v": "用专门的梳状结构清洁触角和足（昆虫）。"
   },
   {
    "k": "Cleaning each other to build bonds.",
@@ -12321,10 +12257,6 @@
    "v": "反荫蔽"
   },
   {
-   "k": "Counting steps and turns to head straight home (ants).",
-   "v": "计算步数与转向，径直返回巢穴（蚂蚁）。"
-  },
-  {
    "k": "Courbaril",
    "v": "孪叶豆"
   },
@@ -12405,10 +12337,6 @@
    "v": "鳄形类"
   },
   {
-   "k": "Crossing oceans on floating vegetation (monkeys to South America).",
-   "v": "乘漂浮的植物横渡大洋（猴类抵达南美洲）。"
-  },
-  {
    "k": "Crossozamia",
    "v": "缨状苏铁"
   },
@@ -12435,10 +12363,6 @@
   {
    "k": "Ctenis",
    "v": "篦羽叶"
-  },
-  {
-   "k": "Curling into an armoured ball (trilobites, pill bugs).",
-   "v": "蜷成一个带甲的球（三叶虫、鼠妇）。"
   },
   {
    "k": "Cusped Molars",
@@ -12537,10 +12461,6 @@
    "v": "拟丹尼蕨"
   },
   {
-   "k": "Dancing the direction of food to the hive (honeybees).",
-   "v": "用舞蹈向蜂巢同伴指示食物方向（蜜蜂）。"
-  },
-  {
    "k": "Danube Delta",
    "v": "多瑙河三角洲"
   },
@@ -12623,10 +12543,6 @@
   {
    "k": "Decomposition",
    "v": "分解"
-  },
-  {
-   "k": "Decorated display structures (bowerbirds).",
-   "v": "装饰华丽的展示结构（园丁鸟）。"
   },
   {
    "k": "Deep Sleep",
@@ -12787,10 +12703,6 @@
   {
    "k": "Dicynodont therapsid",
    "v": "二齿兽类"
-  },
-  {
-   "k": "Different alarms for eagle, snake and leopard (vervet monkeys).",
-   "v": "对鹰、蛇和豹发出不同的警报（黑长尾猴）。"
   },
   {
    "k": "Different species forage together for safety.",
@@ -12957,10 +12869,6 @@
    "v": "玛丽·安宁在莱姆里杰斯采集到的海豚形海生爬行动物。"
   },
   {
-   "k": "Dome-headed clashes (pachycephalosaurs, later rams).",
-   "v": "用圆顶头部相撞（肿头龙，后来的公羊）。"
-  },
-  {
    "k": "Donezella",
    "v": "顿涅茨藻"
   },
@@ -13003,10 +12911,6 @@
   {
    "k": "Drepanosaurus",
    "v": "镰龙"
-  },
-  {
-   "k": "Drifting on the wind on silk threads (spiders).",
-   "v": "借丝线随风飘荡（蜘蛛）。"
   },
   {
    "k": "Drifting young that spread far.",
@@ -13289,10 +13193,6 @@
    "v": "东柯克顿"
   },
   {
-   "k": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots).",
-   "v": "吃苦味植物或黏土来对抗寄生虫和毒素（黑猩猩、鹦鹉）。"
-  },
-  {
    "k": "Eating fruit and spreading the seeds.",
    "v": "吃果实并传播种子。"
   },
@@ -13439,10 +13339,6 @@
   {
    "k": "Endressinia",
    "v": "恩德雷斯花"
-  },
-  {
-   "k": "Engineering ponds with dams (beavers).",
-   "v": "筑坝营造池塘（河狸）。"
   },
   {
    "k": "Enhydriodon",
@@ -13727,10 +13623,6 @@
   {
    "k": "Ezhovo",
    "v": "叶若沃"
-  },
-  {
-   "k": "Faces that show mood (mammals).",
-   "v": "能表现情绪的面部（哺乳动物）。"
   },
   {
    "k": "Facial Expressions",
@@ -14049,10 +13941,6 @@
    "v": "亮出假眼吓退攻击者。"
   },
   {
-   "k": "Flashing light codes (deep-sea fish, later fireflies).",
-   "v": "闪烁光信号（深海鱼，后来的萤火虫）。"
-  },
-  {
    "k": "Fleshy fins with a bony core, the starting point for legs.",
    "v": "带骨质内核的肉质鳍，腿的起点。"
   },
@@ -14079,14 +13967,6 @@
   {
    "k": "Flinders Ranges",
    "v": "弗林德斯山脉"
-  },
-  {
-   "k": "Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas).",
-   "v": "用黏液泡沫做成漂浮的筏来承载卵（丝足鱼、斗鱼）。"
-  },
-  {
-   "k": "Floating together, holding on to each other or to kelp (sea otters).",
-   "v": "聚在一起漂浮，互相抓住或抓住海藻（海獭）。"
   },
   {
    "k": "Flood",
@@ -14135,10 +14015,6 @@
   {
    "k": "Flying fish escape predators by gliding on enlarged fins.",
    "v": "飞鱼借助增大的鳍滑翔，躲避掠食者。"
-  },
-  {
-   "k": "Following the rains and the grass (wildebeest).",
-   "v": "追随雨水和青草（角马）。"
   },
   {
    "k": "Food Caching",
@@ -14885,24 +14761,12 @@
    "v": "群体警戒"
   },
   {
-   "k": "Groups patrol and raid the edges of their range (chimpanzees, wolves).",
-   "v": "群体在领地边缘巡逻和袭击（黑猩猩、狼）。"
-  },
-  {
-   "k": "Groups split and merge day by day (chimpanzees, elephants).",
-   "v": "群体每天分分合合（黑猩猩、大象）。"
-  },
-  {
    "k": "Groups, colonies, hierarchies and traditions.",
    "v": "群体、集群、等级与传统。"
   },
   {
    "k": "Growing copies of yourself.",
    "v": "长出自己的复制体。"
-  },
-  {
-   "k": "Growing fungus gardens for food (leafcutter ants, termites).",
-   "v": "培育真菌园作为食物（切叶蚁、白蚁）。"
   },
   {
    "k": "Grès à Voltzia",
@@ -15169,10 +15033,6 @@
    "v": "帮手抚育并非自己亲生的幼崽。"
   },
   {
-   "k": "Helping those who help you (vampire bats sharing blood).",
-   "v": "帮助那些帮过你的个体（吸血蝠分享血液）。"
-  },
-  {
    "k": "Hemlock",
    "v": "铁杉"
   },
@@ -15255,14 +15115,6 @@
   {
    "k": "Hiding",
    "v": "躲藏"
-  },
-  {
-   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
-   "v": "蜕去旧的表皮或皮肤，有时整张蜕下，并在新的一层变硬前躲藏起来（节肢动物、蛇、蜥蜴）。"
-  },
-  {
-   "k": "Hiding food for later (squirrels, jays).",
-   "v": "把食物藏起来留待以后（松鼠、松鸦）。"
   },
   {
    "k": "Hiding, fleeing, fighting back and bluffing.",
@@ -15539,10 +15391,6 @@
   {
    "k": "Hunsrück Slate",
    "v": "洪斯吕克板岩"
-  },
-  {
-   "k": "Hunting other animals (Anomalocaris).",
-   "v": "捕猎其他动物（奇虾）。"
   },
   {
    "k": "Hunting together to take bigger prey.",
@@ -15963,10 +15811,6 @@
   {
    "k": "Joshua tree",
    "v": "短叶丝兰"
-  },
-  {
-   "k": "Journeys of thousands of kilometres every year (whales, terns).",
-   "v": "每年数千公里的旅程（鲸、燕鸥）。"
   },
   {
    "k": "Judging a rival's strength before deciding whether to fight.",
@@ -17289,10 +17133,6 @@
    "v": "草甸野花"
   },
   {
-   "k": "Meaningful hand and body movements (great apes).",
-   "v": "有含义的手部与身体动作（大猿）。"
-  },
-  {
    "k": "Mediterranean",
    "v": "地中海气候"
   },
@@ -17729,10 +17569,6 @@
    "v": "口、牙齿、胃与肠道。"
   },
   {
-   "k": "Moving and feeding in herds (dinosaurs).",
-   "v": "成群移动和进食（恐龙）。"
-  },
-  {
    "k": "Moving into shade or burrows to avoid overheating.",
    "v": "躲进阴凉处或洞穴以免过热。"
   },
@@ -18015,10 +17851,6 @@
   {
    "k": "Nesting in large, defended colonies.",
    "v": "在大型、有守卫的集群中营巢。"
-  },
-  {
-   "k": "Nests plastered together from pellets of mud (swallows, potter wasps).",
-   "v": "用泥丸糊成的巢（燕子、蜾蠃）。"
   },
   {
    "k": "Neuropteris",
@@ -18363,14 +18195,6 @@
   {
    "k": "On or next to {0}",
    "v": "位于{0}上或旁边"
-  },
-  {
-   "k": "One half of the brain sleeps while the other keeps watch (dolphins, ducks).",
-   "v": "一半大脑睡眠，另一半保持警觉（海豚、鸭）。"
-  },
-  {
-   "k": "One keeps watch while the rest sleep or feed (meerkats).",
-   "v": "一个放哨，其余睡觉或觅食（狐獴）。"
   },
   {
    "k": "One male defends a group of females.",
@@ -19705,10 +19529,6 @@
    "v": "现今"
   },
   {
-   "k": "Pressing together to keep warm (penguins, mice).",
-   "v": "挤在一起保暖（企鹅、老鼠）。"
-  },
-  {
    "k": "Priapulid worm",
    "v": "鳃曳动物"
   },
@@ -19987,10 +19807,6 @@
   {
    "k": "Quit to Desktop",
    "v": "退出到桌面"
-  },
-  {
-   "k": "REM sleep that consolidates memories (mammals, birds).",
-   "v": "巩固记忆的快速眼动睡眠（哺乳动物、鸟类）。"
   },
   {
    "k": "Radiodont",
@@ -20285,20 +20101,12 @@
    "v": "在隐蔽的缝隙或洞穴中休息。"
   },
   {
-   "k": "Resting upside down, ready to drop into flight (bats).",
-   "v": "倒挂休息，随时可落下起飞（蝙蝠）。"
-  },
-  {
    "k": "Resume",
    "v": "继续"
   },
   {
    "k": "Retreat",
    "v": "撤退"
-  },
-  {
-   "k": "Returning to the place of birth to breed (salmon, turtles).",
-   "v": "返回出生地繁殖（鲑鱼、海龟）。"
   },
   {
    "k": "Rhabdoporella",
@@ -20377,16 +20185,8 @@
    "v": "随森林扩张而上升（估计 17–21%）"
   },
   {
-   "k": "Rising at night and sinking by day (plankton).",
-   "v": "夜间上浮、白天下沉（浮游生物）。"
-  },
-  {
    "k": "Rissikia",
    "v": "里西基杉"
-  },
-  {
-   "k": "Ritual antler fights (deer).",
-   "v": "仪式化的鹿角争斗（鹿）。"
   },
   {
    "k": "Ritualised Fighting",
@@ -20407,10 +20207,6 @@
   {
    "k": "Roachoid",
    "v": "原蜚蠊"
-  },
-  {
-   "k": "Robbing other animals of their catch (skuas).",
-   "v": "抢夺其他动物的猎获物（贼鸥）。"
   },
   {
    "k": "Rock Boring",
@@ -20481,10 +20277,6 @@
    "v": "在岩石和树干上蹭，刮掉寄生虫。"
   },
   {
-   "k": "Rubbing ants into the feathers for their formic acid.",
-   "v": "把蚂蚁揉进羽毛，利用其蚁酸。"
-  },
-  {
    "k": "Rubbing body parts together to chirp.",
    "v": "摩擦身体部位发出鸣声。"
   },
@@ -20515,10 +20307,6 @@
   {
    "k": "Runcaria",
    "v": "伦卡里亚"
-  },
-  {
-   "k": "Running prey to exhaustion (humans).",
-   "v": "追跑猎物直至其力竭（人类）。"
   },
   {
    "k": "Rutting Season",
@@ -20861,10 +20649,6 @@
    "v": "海鸟"
   },
   {
-   "k": "Sealed cells stocked with food for the larvae (wasps).",
-   "v": "储满食物供幼虫食用的封闭巢室（胡蜂）。"
-  },
-  {
    "k": "Searching the sea floor for food.",
    "v": "在海底搜寻食物。"
   },
@@ -20957,10 +20741,6 @@
    "v": "来自埃及鲸鱼谷的蛇形早期鲸类。"
   },
   {
-   "k": "Sessile animals fight for space by overgrowing or stinging their neighbours (corals).",
-   "v": "固着动物通过覆盖生长或刺伤邻居来争夺空间（珊瑚）。"
-  },
-  {
    "k": "Settling",
    "v": "定居"
   },
@@ -21027,14 +20807,6 @@
   {
    "k": "Shatsky Rise",
    "v": "沙茨基海隆"
-  },
-  {
-   "k": "Sheltering eggs and fry in the mouth (cichlids).",
-   "v": "把卵和鱼苗含在口中保护（慈鲷）。"
-  },
-  {
-   "k": "Sheltering in a den through the cold months (bears).",
-   "v": "在巢穴中度过寒冷的月份（熊）。"
   },
   {
    "k": "Shennongjia",
@@ -21273,14 +21045,6 @@
    "v": "睡巢"
   },
   {
-   "k": "Sleeping in flight (swifts, frigatebirds).",
-   "v": "在飞行中睡觉（雨燕、军舰鸟）。"
-  },
-  {
-   "k": "Sleeping inside a bubble of mucus (parrotfish, lungfish).",
-   "v": "在黏液泡中睡觉（鹦嘴鱼、肺鱼）。"
-  },
-  {
    "k": "Sleeping on the Wing",
    "v": "飞行中睡眠"
   },
@@ -21421,10 +21185,6 @@
    "v": "鸣禽通过学习掌握鸣唱；琴鸟几乎什么声音都能模仿。"
   },
   {
-   "k": "Songs copied from adults (songbirds).",
-   "v": "模仿成年个体学会的歌（鸣禽）。"
-  },
-  {
    "k": "Soom Shale",
    "v": "苏姆页岩"
   },
@@ -21555,10 +21315,6 @@
   {
    "k": "Spiti Valley",
    "v": "斯皮提河谷"
-  },
-  {
-   "k": "Splashing in water to clean feathers or fur.",
-   "v": "在水中扑腾以清洁羽毛或皮毛。"
   },
   {
    "k": "Spleen",
@@ -21717,10 +21473,6 @@
    "v": "依据地球磁场导航。"
   },
   {
-   "k": "Steering by the stars (migrating birds).",
-   "v": "依据星辰导航（候鸟）。"
-  },
-  {
    "k": "Steering toward food and away from danger by following gradients.",
    "v": "沿着梯度趋向食物、远离危险。"
   },
@@ -21769,10 +21521,6 @@
    "v": "草原"
   },
   {
-   "k": "Sterile workers serve a breeding queen (termites, ants).",
-   "v": "不育的工职个体侍奉一位繁殖的蚁后（白蚁、蚂蚁）。"
-  },
-  {
    "k": "Stethacanthus",
    "v": "胸脊鲨"
   },
@@ -21799,10 +21547,6 @@
   {
    "k": "Stotting",
    "v": "弹跳示威"
-  },
-  {
-   "k": "Straightening and oiling feathers with the beak.",
-   "v": "用喙整理羽毛并涂油。"
   },
   {
    "k": "Strawberry tree",
@@ -22035,10 +21779,6 @@
   {
    "k": "Taimyr",
    "v": "泰梅尔"
-  },
-  {
-   "k": "Talking with electric pulses (weakly electric fish).",
-   "v": "用电脉冲交流（弱电鱼）。"
   },
   {
    "k": "Tallgrass Prairie",
@@ -22641,10 +22381,6 @@
    "v": "盘古系分裂后留下的北方超大陆：北美洲和欧亚大陆。"
   },
   {
-   "k": "The strongest chick kills its nestmates (eagles, boobies).",
-   "v": "最强壮的雏鸟杀死同巢兄弟（鹰、鲣鸟）。"
-  },
-  {
    "k": "The supercontinent that joined nearly all land from the late Paleozoic to the Early Jurassic.",
    "v": "从晚古生代到早侏罗世几乎连接了所有陆地的超大陆。"
   },
@@ -22987,10 +22723,6 @@
   {
    "k": "Trichopitys",
    "v": "毛状叶"
-  },
-  {
-   "k": "Tricking others into raising your chicks (cuckoos).",
-   "v": "骗其他鸟替自己抚养雏鸟（杜鹃）。"
   },
   {
    "k": "Trigger",
@@ -23469,10 +23201,6 @@
    "v": "魏林蝎"
   },
   {
-   "k": "Waggle Dance",
-   "v": "摇摆舞"
-  },
-  {
    "k": "Wahpia",
    "v": "瓦皮藻"
   },
@@ -23723,10 +23451,6 @@
   {
    "k": "Weygoldtina",
    "v": "魏氏鞭蛛"
-  },
-  {
-   "k": "Whale Song",
-   "v": "鲸歌"
   },
   {
    "k": "Whales and dolphins evolved from hoofed mammals that returned to the sea.",
@@ -41931,6 +41655,282 @@
   {
    "k": "Ability to enter dormancy during food-scarce cold periods. Dramatically reduces winter mortality.",
    "v": "在食物匮乏的寒冷时期进入休眠的能力。大大降低冬季死亡率。"
+  },
+  {
+   "k": "Trials of Strength",
+   "v": "角力"
+  },
+  {
+   "k": "Rivals lock horns or heads and shove to test strength.",
+   "v": "对手以角或头相抵推挤，较量力气。"
+  },
+  {
+   "k": "Many rivals settle a dispute not by fighting to kill but by a ritual trial of strength: they lock horns, antlers or heads and push and twist until one gives way. Wild sheep and goats, antelopes, deer and bison clash like this, giraffes swing their necks against each other, and stag beetles wrestle with their jaws. The contest shows who is stronger at far less risk than a real fight, though wounds and fatal entanglements still happen. Healed wounds on the frills of horned dinosaurs suggest that such contests were already fought in the Mesozoic.",
+   "v": "许多对手解决争端时并不以死相拼，而是进行仪式化的角力：它们把角、鹿角或头抵在一起推搡扭转，直到一方退让。野绵羊和野山羊、羚羊、鹿和野牛都这样相互冲撞，长颈鹿用脖子互相甩击，锹甲则用大颚扭打。这种较量能分出强弱，而风险远低于真正的搏斗，不过受伤乃至角缠结致死的情况仍会发生。角龙类颈盾上愈合的伤痕表明，这样的较量早在中生代就已出现。"
+  },
+  {
+   "k": "Hunting other animals.",
+   "v": "捕猎其他动物。"
+  },
+  {
+   "k": "Hiding food for later.",
+   "v": "把食物藏起来留待以后。"
+  },
+  {
+   "k": "Growing fungus gardens for food.",
+   "v": "培育真菌园作为食物。"
+  },
+  {
+   "k": "Running prey to exhaustion.",
+   "v": "追跑猎物直至其力竭。"
+  },
+  {
+   "k": "Curling into an armoured ball.",
+   "v": "蜷成一个带甲的球。"
+  },
+  {
+   "k": "A lightning-fast flick of the body away from danger.",
+   "v": "身体闪电般一甩，躲开危险。"
+  },
+  {
+   "k": "Sheltering eggs and young in the mouth.",
+   "v": "把卵和幼体含在口中保护。"
+  },
+  {
+   "k": "Tricking others into raising your young.",
+   "v": "骗其他动物替你抚养后代。"
+  },
+  {
+   "k": "Moving and feeding in herds.",
+   "v": "成群移动和进食。"
+  },
+  {
+   "k": "Sterile workers serve a breeding queen.",
+   "v": "不育的工职个体侍奉一位繁殖的蚁后。"
+  },
+  {
+   "k": "A colony acting as one body.",
+   "v": "群体如同一个整体般行动。"
+  },
+  {
+   "k": "Groups split and merge day by day.",
+   "v": "群体每天分分合合。"
+  },
+  {
+   "k": "Helping those who help you.",
+   "v": "帮助那些帮过你的个体。"
+  },
+  {
+   "k": "Behaviour passed down the generations.",
+   "v": "代代相传的行为。"
+  },
+  {
+   "k": "Sessile animals fight for space by overgrowing or stinging their neighbours.",
+   "v": "固着动物通过覆盖生长或刺伤邻居来争夺空间。"
+  },
+  {
+   "k": "Rivals ram each other head-on.",
+   "v": "对手迎头相撞。"
+  },
+  {
+   "k": "The strongest of a brood kills its siblings.",
+   "v": "同窝中最强壮的幼崽杀死兄弟姐妹。"
+  },
+  {
+   "k": "Robbing other animals of their catch.",
+   "v": "抢夺其他动物的猎获物。"
+  },
+  {
+   "k": "A male taking over a group kills his rival's young.",
+   "v": "接管群体的雄性杀死对手的幼崽。"
+  },
+  {
+   "k": "Groups patrol and raid the edges of their range.",
+   "v": "群体在领地边缘巡逻和袭击。"
+  },
+  {
+   "k": "Flashing light codes.",
+   "v": "闪烁光信号。"
+  },
+  {
+   "k": "Talking with electric pulses.",
+   "v": "用电脉冲交流。"
+  },
+  {
+   "k": "Dancing the way to food for nestmates.",
+   "v": "用舞蹈向同巢伙伴指明食物方向。"
+  },
+  {
+   "k": "Songs copied from adults.",
+   "v": "模仿成年个体学会的歌。"
+  },
+  {
+   "k": "Faces that show mood.",
+   "v": "能表现情绪的面部。"
+  },
+  {
+   "k": "Different alarm calls for different predators.",
+   "v": "针对不同捕食者发出不同的警报叫声。"
+  },
+  {
+   "k": "Calls too low for us to hear that carry for kilometres.",
+   "v": "人耳听不到、可传播数公里的低频叫声。"
+  },
+  {
+   "k": "Meaningful hand and body movements.",
+   "v": "有含义的手部与身体动作。"
+  },
+  {
+   "k": "Rising at night and sinking by day.",
+   "v": "夜间上浮、白天下沉。"
+  },
+  {
+   "k": "Drifting on the wind on silk threads.",
+   "v": "借丝线随风飘荡。"
+  },
+  {
+   "k": "Returning to the place of birth to breed.",
+   "v": "返回出生地繁殖。"
+  },
+  {
+   "k": "Counting steps and turns to head straight home.",
+   "v": "计算步数与转向，径直返回巢穴。"
+  },
+  {
+   "k": "Steering by the stars.",
+   "v": "依据星辰导航。"
+  },
+  {
+   "k": "Journeys of thousands of kilometres every year.",
+   "v": "每年数千公里的旅程。"
+  },
+  {
+   "k": "Crossing oceans on floating vegetation.",
+   "v": "乘漂浮的植物横渡大洋。"
+  },
+  {
+   "k": "Following the rains and the grass.",
+   "v": "追随雨水和青草。"
+  },
+  {
+   "k": "Building reefs together.",
+   "v": "共同建造礁体。"
+  },
+  {
+   "k": "Sealed cells stocked with food for the larvae.",
+   "v": "储满食物供幼虫食用的封闭巢室。"
+  },
+  {
+   "k": "Nests plastered together from pellets of mud.",
+   "v": "用泥丸糊成的巢。"
+  },
+  {
+   "k": "Chewed wood pulp shaped into hanging combs.",
+   "v": "将嚼碎的木浆塑成悬挂的巢脾。"
+  },
+  {
+   "k": "Building combs of hexagonal wax cells.",
+   "v": "用六边形蜡质巢室建造巢脾。"
+  },
+  {
+   "k": "Floating rafts of mucus bubbles that hold the eggs.",
+   "v": "用黏液泡沫做成漂浮的筏来承载卵。"
+  },
+  {
+   "k": "Building decorated structures to win mates.",
+   "v": "建造装饰过的展示建筑来吸引配偶。"
+  },
+  {
+   "k": "Engineering ponds with dams.",
+   "v": "筑坝营造池塘。"
+  },
+  {
+   "k": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens.",
+   "v": "蜕去旧的表皮或皮肤，有时整张蜕下，并在新的一层变硬前躲藏起来。"
+  },
+  {
+   "k": "Cleaning antennae and legs with special combs.",
+   "v": "用专门的梳状结构清洁触角和足。"
+  },
+  {
+   "k": "Pressing together to keep warm.",
+   "v": "挤在一起保暖。"
+  },
+  {
+   "k": "Cleaners pick parasites off visiting 'clients'.",
+   "v": "清洁者为来访的“顾客”啄除寄生虫。"
+  },
+  {
+   "k": "Carrying waste and dead nestmates out of the nest.",
+   "v": "把废物和死去的同巢个体搬出巢外。"
+  },
+  {
+   "k": "Rubbing ants into the body coat for their formic acid.",
+   "v": "把蚂蚁揉进体表，利用其蚁酸。"
+  },
+  {
+   "k": "Eating bitter plants or clay to fight parasites and toxins.",
+   "v": "吃苦味植物或黏土来对抗寄生虫和毒素。"
+  },
+  {
+   "k": "Sleeping inside a bubble of mucus.",
+   "v": "在黏液泡中睡觉。"
+  },
+  {
+   "k": "Active only at night.",
+   "v": "只在夜间活动。"
+  },
+  {
+   "k": "REM sleep that consolidates memories.",
+   "v": "巩固记忆的快速眼动睡眠。"
+  },
+  {
+   "k": "One half of the brain sleeps while the other keeps watch.",
+   "v": "一半大脑睡眠，另一半保持警觉。"
+  },
+  {
+   "k": "Resting upside down, ready to drop into flight.",
+   "v": "倒挂休息，随时可落下起飞。"
+  },
+  {
+   "k": "Sheltering in a den through the cold months.",
+   "v": "在巢穴中度过寒冷的月份。"
+  },
+  {
+   "k": "Building a fresh bed in the trees every night.",
+   "v": "每晚在树上搭建新的床铺。"
+  },
+  {
+   "k": "Sleeping in flight.",
+   "v": "在飞行中睡觉。"
+  },
+  {
+   "k": "One keeps watch while the rest sleep or feed.",
+   "v": "一个放哨，其余睡觉或觅食。"
+  },
+  {
+   "k": "Floating together, holding on to each other or to kelp.",
+   "v": "聚在一起漂浮，互相抓住或抓住海藻。"
+  },
+  {
+   "k": "Direction Dance",
+   "v": "指路舞"
+  },
+  {
+   "k": "Long Songs",
+   "v": "长歌"
+  },
+  {
+   "k": "Decorated Displays",
+   "v": "装饰展台"
+  },
+  {
+   "k": "Straightening and oiling the body coat with the mouth.",
+   "v": "用嘴梳理体表并抹油。"
+  },
+  {
+   "k": "Splashing in water to clean the body coat.",
+   "v": "在水中拍打以清洁体表。"
   }
  ]
 }

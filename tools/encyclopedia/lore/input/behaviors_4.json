@@ -30,7 +30,7 @@
   "needs": [
    "Nesting"
   ],
-  "description": "Nests plastered together from pellets of mud (swallows, potter wasps)."
+  "description": "Nests plastered together from pellets of mud."
  },
  {
   "kind": "behavior",
@@ -41,7 +41,7 @@
   "needs": [
    "Provisioned Cells"
   ],
-  "description": "Chewed wood pulp shaped into hanging combs (paper wasps)."
+  "description": "Chewed wood pulp shaped into hanging combs."
  },
  {
   "kind": "behavior",
@@ -63,7 +63,7 @@
   "needs": [
    "Provisioned Cells"
   ],
-  "description": "Building combs of hexagonal wax cells (bees)."
+  "description": "Building combs of hexagonal wax cells."
  },
  {
   "kind": "behavior",
@@ -74,18 +74,18 @@
   "needs": [
    "Nesting"
   ],
-  "description": "Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas)."
+  "description": "Floating rafts of mucus bubbles that hold the eggs."
  },
  {
   "kind": "behavior",
   "id": "bowers",
-  "name": "Bowers",
+  "name": "Decorated Displays",
   "branch": "Nest-building Behaviour",
   "from": "Neogene",
   "needs": [
    "Woven Nests"
   ],
-  "description": "Decorated display structures (bowerbirds)."
+  "description": "Building decorated structures to win mates."
  },
  {
   "kind": "behavior",
@@ -96,7 +96,7 @@
   "needs": [
    "Burrow Systems"
   ],
-  "description": "Engineering ponds with dams (beavers)."
+  "description": "Engineering ponds with dams."
  },
  {
   "kind": "behavior",
@@ -116,7 +116,7 @@
   "needs": [
    "Self-cleaning"
   ],
-  "description": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards)."
+  "description": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens."
  },
  {
   "kind": "behavior",
@@ -149,7 +149,7 @@
   "needs": [
    "Self-cleaning"
   ],
-  "description": "Cleaning antennae and legs with special combs (insects)."
+  "description": "Cleaning antennae and legs with special combs."
  },
  {
   "kind": "behavior",
@@ -215,7 +215,7 @@
   "needs": [
    "Scratching"
   ],
-  "description": "Straightening and oiling feathers with the beak."
+  "description": "Straightening and oiling the body coat with the mouth."
  },
  {
   "kind": "behavior",
@@ -226,7 +226,7 @@
   "needs": [
    "Basking"
   ],
-  "description": "Pressing together to keep warm (penguins, mice)."
+  "description": "Pressing together to keep warm."
  },
  {
   "kind": "behavior",
@@ -237,7 +237,7 @@
   "needs": [
    "Self-cleaning"
   ],
-  "description": "Cleaner fish and shrimp service visiting 'clients'."
+  "description": "Cleaners pick parasites off visiting 'clients'."
  },
  {
   "kind": "behavior",
@@ -259,7 +259,7 @@
   "needs": [
    "Preening"
   ],
-  "description": "Splashing in water to clean feathers or fur."
+  "description": "Splashing in water to clean the body coat."
  },
  {
   "kind": "behavior",
@@ -270,7 +270,7 @@
   "needs": [
    "Self-cleaning"
   ],
-  "description": "Carrying waste and dead nestmates out of the nest (bees, birds)."
+  "description": "Carrying waste and dead nestmates out of the nest."
  },
  {
   "kind": "behavior",
@@ -281,7 +281,7 @@
   "needs": [
    "Preening"
   ],
-  "description": "Rubbing ants into the feathers for their formic acid."
+  "description": "Rubbing ants into the body coat for their formic acid."
  },
  {
   "kind": "behavior",
@@ -303,7 +303,7 @@
   "needs": [
    "Wound Licking"
   ],
-  "description": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots)."
+  "description": "Eating bitter plants or clay to fight parasites and toxins."
  },
  {
   "kind": "behavior",
@@ -356,7 +356,7 @@
   "needs": [
    "Resting in Shelter"
   ],
-  "description": "Sleeping inside a bubble of mucus (parrotfish, lungfish)."
+  "description": "Sleeping inside a bubble of mucus."
  },
  {
   "kind": "behavior",
@@ -378,7 +378,7 @@
   "needs": [
    "Daily Rhythm"
   ],
-  "description": "Active only at night (early mammals)."
+  "description": "Active only at night."
  },
  {
   "kind": "behavior",
@@ -400,7 +400,7 @@
   "needs": [
    "Deep Sleep"
   ],
-  "description": "REM sleep that consolidates memories (mammals, birds)."
+  "description": "REM sleep that consolidates memories."
  },
  {
   "kind": "behavior",
@@ -411,7 +411,7 @@
   "needs": [
    "Deep Sleep"
   ],
-  "description": "One half of the brain sleeps while the other keeps watch (dolphins, ducks)."
+  "description": "One half of the brain sleeps while the other keeps watch."
  },
  {
   "kind": "behavior",
@@ -433,7 +433,7 @@
   "needs": [
    "Roosting"
   ],
-  "description": "Resting upside down, ready to drop into flight (bats)."
+  "description": "Resting upside down, ready to drop into flight."
  },
  {
   "kind": "behavior",
@@ -455,7 +455,7 @@
   "needs": [
    "Resting in Shelter"
   ],
-  "description": "Sheltering in a den through the cold months (bears)."
+  "description": "Sheltering in a den through the cold months."
  },
  {
   "kind": "behavior",
@@ -466,7 +466,7 @@
   "needs": [
    "Roosting"
   ],
-  "description": "Building a fresh bed in the trees every night (great apes)."
+  "description": "Building a fresh bed in the trees every night."
  },
  {
   "kind": "behavior",
@@ -477,7 +477,7 @@
   "needs": [
    "Half-brain Sleep"
   ],
-  "description": "Sleeping in flight (swifts, frigatebirds)."
+  "description": "Sleeping in flight."
  },
  {
   "kind": "behavior",
@@ -488,7 +488,7 @@
   "needs": [
    "Communal Roosts"
   ],
-  "description": "One keeps watch while the rest sleep or feed (meerkats)."
+  "description": "One keeps watch while the rest sleep or feed."
  },
  {
   "kind": "behavior",
@@ -499,6 +499,6 @@
   "needs": [
    "Communal Roosts"
   ],
-  "description": "Floating together, holding on to each other or to kelp (sea otters)."
+  "description": "Floating together, holding on to each other or to kelp."
  }
 ]

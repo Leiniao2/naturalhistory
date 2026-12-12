@@ -1,6 +1,6 @@
 ---
 name: tree-iterate
-description: Iteratively tune the Functions (morphology.json) and Behaviors (ethology.json) tree items by theory, not by playing - export who can have each item and the task each species really has (the game's own rules, batch mode, no UI), estimate how many turns each task takes for each species in its period and mark the hard items with species and period, rethink those tasks from natural history without making them more complex and keeping each branch's tasks varied (not all the same moment), then check every card's text in all 10 languages fits the card (no block over 3 lines) from font metrics and shorten what doesn't; repeat until clean. Use when items are "hard to get", tasks need balancing, or tree card text overflows.
+description: Iteratively tune the Functions (morphology.json) and Behaviors (ethology.json) tree items by theory, not by playing - export who can have each item and the task each species really has (the game's own rules, batch mode, no UI), estimate how many turns each task takes for each species in its period and mark the hard items with species and period, keep every Behaviors item free of any particular animal (names, descriptions, tasks), rethink those tasks from natural history without making them more complex and keeping each branch's tasks varied (not all the same moment), then check every card's text in all 10 languages fits the card (no block over 3 lines) from font metrics and shorten what doesn't; repeat until clean. Use when items are "hard to get", tasks need balancing, or tree card text overflows.
 ---
 
 # Tree iterate: estimate, fix tasks, fit the text
@@ -98,6 +98,43 @@ Keep the short comment beside the entry saying why (at the end of the line: a `#
 of a line comments out the entries after it, and `tasks.py` then reports them as having no task). A new place or plant name in a goal needs its
 translation in all 9 files (step 3). Export again and re-run `theory.py`: the item should leave the
 hard list; one that stays needs a reason in the log.
+
+## 2b. No behaviour tied to an animal
+
+Behaviors are what any lineage can evolve, so no item in the Behaviors tree (ethology.json) may
+be about a particular animal. Its name, description and task name the behaviour itself, never a
+species, genus or group (deer, ants, cuckoos, pachycephalosaurs...), nor a body part only one
+group has (antlers, a dome skull, feathers). No example animals in brackets after the
+description either. Examples: "Antler Tournaments / 鹿角角力 / Ritual antler fights (deer)"
+became "Trials of Strength / 角力 / Rivals lock horns or heads and shove to test strength";
+"Waggle Dance (honeybees)" became "Direction Dance / Dancing the way to food for nestmates";
+"Whale Song" became "Long Songs"; "Bowers (bowerbirds)" became "Decorated Displays". The lore
+is natural history and may tell of the real animals known for the behaviour. Functions organs
+(morphology.json) are anatomy and may name the groups that have them. Check every round:
+
+```sh
+python3 -I - <<'EOF'
+import json, re
+W = r"(?i)\b(antlers?|deer|ants?|bees?|wasps?|apes?|whales?|birds?|fish|chicks?|fry|feathers?|\\w+saurs?)\b"
+def walk(o):
+    if isinstance(o, dict):
+        if "displayName" in o and "tier" in o:
+            t = o["displayName"] + " | " + o.get("description", "")
+            if re.search(r"[(（]", t) or re.search(W, t):
+                print(o["id"], "|", t)
+        for v in o.values(): walk(v)
+    elif isinstance(o, list):
+        for v in o: walk(v)
+walk(json.load(open("Assets/Resources/Data/ethology.json")))
+EOF
+```
+
+Read each hit. A word can be fine as material or habitat, not the animal doing it ("Anting":
+rubbing ants on the body; "Cleaner fish" is not fine). Fix the rest by rewording. Change
+`displayName`, `description` (and the lore if it is about one animal) in the JSON, in
+`tools/trees/build_trees.py`, in `tools/encyclopedia/lore/input|out` (names also appear in
+`needs`), in `tools/trait_icons/prompts.json`, and the keys in all 9 localization files
+(`loc.py`, remove the old key). Keep the `id`, because saves and tasks refer to it.
 
 ## 3. Fit the card text in every language
 

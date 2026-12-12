@@ -1288,7 +1288,7 @@
    "id": "b_active_predation",
    "tree": "ethology",
    "item": "active_predation",
-   "prompt": "Active Predation: a silhouette illustration of the animal behaviour \"Active Predation\" (Foraging Behaviour). Hunting other animals (Anomalocaris). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Active Predation: a silhouette illustration of the animal behaviour \"Active Predation\" (Foraging Behaviour). Hunting other animals. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_ambush_hunting",
@@ -1354,13 +1354,13 @@
    "id": "b_food_caching",
    "tree": "ethology",
    "item": "food_caching",
-   "prompt": "Food Caching: a silhouette illustration of the animal behaviour \"Food Caching\" (Foraging Behaviour). Hiding food for later (squirrels, jays). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Food Caching: a silhouette illustration of the animal behaviour \"Food Caching\" (Foraging Behaviour). Hiding food for later. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_fungus_farming",
    "tree": "ethology",
    "item": "fungus_farming",
-   "prompt": "Fungus Farming: a silhouette illustration of the animal behaviour \"Fungus Farming\" (Foraging Behaviour). Growing fungus gardens for food (leafcutter ants, termites). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Fungus Farming: a silhouette illustration of the animal behaviour \"Fungus Farming\" (Foraging Behaviour). Growing fungus gardens for food. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_grass_grazing",
@@ -1378,7 +1378,7 @@
    "id": "b_persistence_hunting",
    "tree": "ethology",
    "item": "persistence_hunting",
-   "prompt": "Persistence Hunting: a silhouette illustration of the animal behaviour \"Persistence Hunting\" (Foraging Behaviour). Running prey to exhaustion (humans). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Persistence Hunting: a silhouette illustration of the animal behaviour \"Persistence Hunting\" (Foraging Behaviour). Running prey to exhaustion. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_withdrawal",
@@ -1402,7 +1402,7 @@
    "id": "b_rolling_up",
    "tree": "ethology",
    "item": "rolling_up",
-   "prompt": "Rolling Up: a silhouette illustration of the animal behaviour \"Rolling Up\" (Antipredator Behaviour). Curling into an armoured ball (trilobites, pill bugs). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Rolling Up: a silhouette illustration of the animal behaviour \"Rolling Up\" (Antipredator Behaviour). Curling into an armoured ball. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_autotomy",
@@ -1420,7 +1420,7 @@
    "id": "b_startle_escape",
    "tree": "ethology",
    "item": "startle_escape",
-   "prompt": "Startle Escape: a silhouette illustration of the animal behaviour \"Startle Escape\" (Antipredator Behaviour). A lightning-fast flick of the body away from danger (fish). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Startle Escape: a silhouette illustration of the animal behaviour \"Startle Escape\" (Antipredator Behaviour). A lightning-fast flick of the body away from danger. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_playing_dead",
@@ -1552,7 +1552,7 @@
    "id": "b_mouthbrooding",
    "tree": "ethology",
    "item": "mouthbrooding",
-   "prompt": "Mouthbrooding: a silhouette illustration of the animal behaviour \"Mouthbrooding\" (Reproductive Behaviour). Sheltering eggs and fry in the mouth (cichlids). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Mouthbrooding: a silhouette illustration of the animal behaviour \"Mouthbrooding\" (Reproductive Behaviour). Sheltering eggs and young in the mouth. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_alloparenting",
@@ -1564,7 +1564,7 @@
    "id": "b_brood_parasitism",
    "tree": "ethology",
    "item": "brood_parasitism",
-   "prompt": "Brood Parasitism: a silhouette illustration of the animal behaviour \"Brood Parasitism\" (Reproductive Behaviour). Tricking others into raising your chicks (cuckoos). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Brood Parasitism: a silhouette illustration of the animal behaviour \"Brood Parasitism\" (Reproductive Behaviour). Tricking others into raising your young. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_teaching",
@@ -1600,13 +1600,13 @@
    "id": "b_herding",
    "tree": "ethology",
    "item": "herding",
-   "prompt": "Herding: a silhouette illustration of the animal behaviour \"Herding\" (Social Behaviour). Moving and feeding in herds (dinosaurs). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Herding: a silhouette illustration of the animal behaviour \"Herding\" (Social Behaviour). Moving and feeding in herds. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_eusociality",
    "tree": "ethology",
    "item": "eusociality",
-   "prompt": "Eusociality: a silhouette illustration of the animal behaviour \"Eusociality\" (Social Behaviour). Sterile workers serve a breeding queen (termites, ants). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Eusociality: a silhouette illustration of the animal behaviour \"Eusociality\" (Social Behaviour). Sterile workers serve a breeding queen. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_castes",
@@ -1642,7 +1642,7 @@
    "id": "b_superorganism",
    "tree": "ethology",
    "item": "superorganism",
-   "prompt": "Superorganism: a silhouette illustration of the animal behaviour \"Superorganism\" (Social Behaviour). A colony acting as one body (army ants). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Superorganism: a silhouette illustration of the animal behaviour \"Superorganism\" (Social Behaviour). A colony acting as one body. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_coalitions",
@@ -1654,13 +1654,13 @@
    "id": "b_fission_fusion",
    "tree": "ethology",
    "item": "fission_fusion",
-   "prompt": "Fission–fusion Groups: a silhouette illustration of the animal behaviour \"Fission–fusion Groups\" (Social Behaviour). Groups split and merge day by day (chimpanzees, elephants). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Fission–fusion Groups: a silhouette illustration of the animal behaviour \"Fission–fusion Groups\" (Social Behaviour). Groups split and merge day by day. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_reciprocal_altruism",
    "tree": "ethology",
    "item": "reciprocal_altruism",
-   "prompt": "Reciprocal Altruism: a silhouette illustration of the animal behaviour \"Reciprocal Altruism\" (Social Behaviour). Helping those who help you (vampire bats sharing blood). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Reciprocal Altruism: a silhouette illustration of the animal behaviour \"Reciprocal Altruism\" (Social Behaviour). Helping those who help you. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_mixed_species_flocks",
@@ -1678,7 +1678,7 @@
    "id": "b_traditions",
    "tree": "ethology",
    "item": "traditions",
-   "prompt": "Traditions: a silhouette illustration of the animal behaviour \"Traditions\" (Social Behaviour). Behaviour passed down the generations (whale songs, chimp tool kits). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Traditions: a silhouette illustration of the animal behaviour \"Traditions\" (Social Behaviour). Behaviour passed down the generations. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_large_societies",
@@ -1702,7 +1702,7 @@
    "id": "b_overgrowth_fights",
    "tree": "ethology",
    "item": "overgrowth_fights",
-   "prompt": "Overgrowth Contests: a silhouette illustration of the animal behaviour \"Overgrowth Contests\" (Agonistic Behaviour). Sessile animals fight for space by overgrowing or stinging their neighbours (corals). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Overgrowth Contests: a silhouette illustration of the animal behaviour \"Overgrowth Contests\" (Agonistic Behaviour). Sessile animals fight for space by overgrowing or stinging their neighbours. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_threat_display",
@@ -1756,19 +1756,19 @@
    "id": "b_head_butting",
    "tree": "ethology",
    "item": "head_butting",
-   "prompt": "Head Butting: a silhouette illustration of the animal behaviour \"Head Butting\" (Agonistic Behaviour). Dome-headed clashes (pachycephalosaurs, later rams). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Head Butting: a silhouette illustration of the animal behaviour \"Head Butting\" (Agonistic Behaviour). Rivals ram each other head-on. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_siblicide",
    "tree": "ethology",
    "item": "siblicide",
-   "prompt": "Siblicide: a silhouette illustration of the animal behaviour \"Siblicide\" (Agonistic Behaviour). The strongest chick kills its nestmates (eagles, boobies). The animals shown only as flat solid-colour silhouettes, caught in the act. Show two downy chicks of the same species in one nest (eagle or booby), the slightly bigger chick pecking its smaller sibling; no adult bird in the picture."
+   "prompt": "Siblicide: a silhouette illustration of the animal behaviour \"Siblicide\" (Agonistic Behaviour). The strongest of a brood kills its siblings. The animals shown only as flat solid-colour silhouettes, caught in the act. Show two downy chicks of the same species in one nest (eagle or booby), the slightly bigger chick pecking its smaller sibling; no adult bird in the picture."
   },
   {
    "id": "b_food_stealing",
    "tree": "ethology",
    "item": "food_stealing",
-   "prompt": "Food Stealing: a silhouette illustration of the animal behaviour \"Food Stealing\" (Agonistic Behaviour). Robbing other animals of their catch (skuas). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Food Stealing: a silhouette illustration of the animal behaviour \"Food Stealing\" (Agonistic Behaviour). Robbing other animals of their catch. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_harems",
@@ -1780,13 +1780,13 @@
    "id": "b_infanticide",
    "tree": "ethology",
    "item": "infanticide",
-   "prompt": "Infanticide: a silhouette illustration of the animal behaviour \"Infanticide\" (Agonistic Behaviour). A male taking over a group kills his rival's young (lions). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Infanticide: a silhouette illustration of the animal behaviour \"Infanticide\" (Agonistic Behaviour). A male taking over a group kills his rival's young. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_antler_tournaments",
    "tree": "ethology",
    "item": "antler_tournaments",
-   "prompt": "Antler Tournaments: a silhouette illustration of the animal behaviour \"Antler Tournaments\" (Agonistic Behaviour). Ritual antler fights (deer). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Trials of Strength: a silhouette illustration of the animal behaviour \"Trials of Strength\" (Agonistic Behaviour). Rivals lock horns or heads and shove to test strength. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_rutting_season",
@@ -1798,7 +1798,7 @@
    "id": "b_border_patrols",
    "tree": "ethology",
    "item": "border_patrols",
-   "prompt": "Border Patrols: a silhouette illustration of the animal behaviour \"Border Patrols\" (Agonistic Behaviour). Groups patrol and raid the edges of their range (chimpanzees, wolves). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Border Patrols: a silhouette illustration of the animal behaviour \"Border Patrols\" (Agonistic Behaviour). Groups patrol and raid the edges of their range. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_chemical_signals",
@@ -1828,7 +1828,7 @@
    "id": "b_light_signals",
    "tree": "ethology",
    "item": "light_signals",
-   "prompt": "Light Signals: a silhouette illustration of the animal behaviour \"Light Signals\" (Communication Behaviour). Flashing light codes (deep-sea fish, later fireflies). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Light Signals: a silhouette illustration of the animal behaviour \"Light Signals\" (Communication Behaviour). Flashing light codes. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_stridulation",
@@ -1864,25 +1864,25 @@
    "id": "b_electric_signals",
    "tree": "ethology",
    "item": "electric_signals",
-   "prompt": "Electric Signals: a silhouette illustration of the animal behaviour \"Electric Signals\" (Communication Behaviour). Talking with electric pulses (weakly electric fish). The animals shown only as flat solid-colour silhouettes, caught in the act. Show two elephantnose fish (a fish with a long downcurved trunk-like chin, a forked tail fin and a small dorsal fin set far back), seen from the side, facing each other, clearly fish-shaped, with a few thin concentric pulse rings in the light grey between their heads."
+   "prompt": "Electric Signals: a silhouette illustration of the animal behaviour \"Electric Signals\" (Communication Behaviour). Talking with electric pulses. The animals shown only as flat solid-colour silhouettes, caught in the act. Show two elephantnose fish (a fish with a long downcurved trunk-like chin, a forked tail fin and a small dorsal fin set far back), seen from the side, facing each other, clearly fish-shaped, with a few thin concentric pulse rings in the light grey between their heads."
   },
   {
    "id": "b_waggle_dance",
    "tree": "ethology",
    "item": "waggle_dance",
-   "prompt": "Waggle Dance: a silhouette illustration of the animal behaviour \"Waggle Dance\" (Communication Behaviour). Dancing the direction of food to the hive (honeybees). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Direction Dance: a silhouette illustration of the animal behaviour \"Direction Dance\" (Communication Behaviour). Dancing the way to food for nestmates. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_learned_song",
    "tree": "ethology",
    "item": "learned_song",
-   "prompt": "Learned Song: a silhouette illustration of the animal behaviour \"Learned Song\" (Communication Behaviour). Songs copied from adults (songbirds). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Learned Song: a silhouette illustration of the animal behaviour \"Learned Song\" (Communication Behaviour). Songs copied from adults. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_facial_expressions",
    "tree": "ethology",
    "item": "facial_expressions",
-   "prompt": "Facial Expressions: a silhouette illustration of the animal behaviour \"Facial Expressions\" (Communication Behaviour). Faces that show mood (mammals). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Facial Expressions: a silhouette illustration of the animal behaviour \"Facial Expressions\" (Communication Behaviour). Faces that show mood. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_duets",
@@ -1894,25 +1894,25 @@
    "id": "b_referential_calls",
    "tree": "ethology",
    "item": "referential_calls",
-   "prompt": "Referential Calls: a silhouette illustration of the animal behaviour \"Referential Calls\" (Communication Behaviour). Different alarms for eagle, snake and leopard (vervet monkeys). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Referential Calls: a silhouette illustration of the animal behaviour \"Referential Calls\" (Communication Behaviour). Different alarm calls for different predators. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_infrasound",
    "tree": "ethology",
    "item": "infrasound",
-   "prompt": "Infrasound: a silhouette illustration of the animal behaviour \"Infrasound\" (Communication Behaviour). Calls too low for us to hear that carry for kilometres (elephants). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Infrasound: a silhouette illustration of the animal behaviour \"Infrasound\" (Communication Behaviour). Calls too low for us to hear that carry for kilometres. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_whale_song",
    "tree": "ethology",
    "item": "whale_song",
-   "prompt": "Whale Song: a silhouette illustration of the animal behaviour \"Whale Song\" (Communication Behaviour). Long songs that change from year to year. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Long Songs: a silhouette illustration of the animal behaviour \"Long Songs\" (Communication Behaviour). Long songs that change from year to year. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_gestures",
    "tree": "ethology",
    "item": "gestures",
-   "prompt": "Gestures: a silhouette illustration of the animal behaviour \"Gestures\" (Communication Behaviour). Meaningful hand and body movements (great apes). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Gestures: a silhouette illustration of the animal behaviour \"Gestures\" (Communication Behaviour). Meaningful hand and body movements. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_language",
@@ -1942,7 +1942,7 @@
    "id": "b_vertical_migration",
    "tree": "ethology",
    "item": "vertical_migration",
-   "prompt": "Daily Vertical Migration: a silhouette illustration of the animal behaviour \"Daily Vertical Migration\" (Migratory Behaviour). Rising at night and sinking by day (plankton). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Daily Vertical Migration: a silhouette illustration of the animal behaviour \"Daily Vertical Migration\" (Migratory Behaviour). Rising at night and sinking by day. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_facing_current",
@@ -1978,7 +1978,7 @@
    "id": "b_ballooning",
    "tree": "ethology",
    "item": "ballooning",
-   "prompt": "Ballooning: a silhouette illustration of the animal behaviour \"Ballooning\" (Migratory Behaviour). Drifting on the wind on silk threads (spiders). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Ballooning: a silhouette illustration of the animal behaviour \"Ballooning\" (Migratory Behaviour). Drifting on the wind on silk threads. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_landmark_maps",
@@ -1990,7 +1990,7 @@
    "id": "b_natal_homing",
    "tree": "ethology",
    "item": "natal_homing",
-   "prompt": "Natal Homing: a silhouette illustration of the animal behaviour \"Natal Homing\" (Migratory Behaviour). Returning to the place of birth to breed (salmon, turtles). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Natal Homing: a silhouette illustration of the animal behaviour \"Natal Homing\" (Migratory Behaviour). Returning to the place of birth to breed. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_magnetic_navigation",
@@ -2002,31 +2002,31 @@
    "id": "b_path_integration",
    "tree": "ethology",
    "item": "path_integration",
-   "prompt": "Path Integration: a silhouette illustration of the animal behaviour \"Path Integration\" (Migratory Behaviour). Counting steps and turns to head straight home (ants). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Path Integration: a silhouette illustration of the animal behaviour \"Path Integration\" (Migratory Behaviour). Counting steps and turns to head straight home. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_star_navigation",
    "tree": "ethology",
    "item": "star_navigation",
-   "prompt": "Star Navigation: a silhouette illustration of the animal behaviour \"Star Navigation\" (Migratory Behaviour). Steering by the stars (migrating birds). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Star Navigation: a silhouette illustration of the animal behaviour \"Star Navigation\" (Migratory Behaviour). Steering by the stars. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_ocean_migration",
    "tree": "ethology",
    "item": "ocean_migration",
-   "prompt": "Ocean Migration: a silhouette illustration of the animal behaviour \"Ocean Migration\" (Migratory Behaviour). Journeys of thousands of kilometres every year (whales, terns). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Ocean Migration: a silhouette illustration of the animal behaviour \"Ocean Migration\" (Migratory Behaviour). Journeys of thousands of kilometres every year. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_rafting",
    "tree": "ethology",
    "item": "rafting",
-   "prompt": "Rafting: a silhouette illustration of the animal behaviour \"Rafting\" (Migratory Behaviour). Crossing oceans on floating vegetation (monkeys to South America). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Rafting: a silhouette illustration of the animal behaviour \"Rafting\" (Migratory Behaviour). Crossing oceans on floating vegetation. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_nomadic_herds",
    "tree": "ethology",
    "item": "nomadic_herds",
-   "prompt": "Nomadic Herds: a silhouette illustration of the animal behaviour \"Nomadic Herds\" (Migratory Behaviour). Following the rains and the grass (wildebeest). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Nomadic Herds: a silhouette illustration of the animal behaviour \"Nomadic Herds\" (Migratory Behaviour). Following the rains and the grass. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_altitudinal_migration",
@@ -2056,7 +2056,7 @@
    "id": "b_reef_building",
    "tree": "ethology",
    "item": "reef_building",
-   "prompt": "Reef Building: a silhouette illustration of the animal behaviour \"Reef Building\" (Nest-building Behaviour). Building reefs together (archaeocyathids, later corals). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Reef Building: a silhouette illustration of the animal behaviour \"Reef Building\" (Nest-building Behaviour). Building reefs together. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_rock_boring",
@@ -2092,7 +2092,7 @@
    "id": "b_provisioned_cells",
    "tree": "ethology",
    "item": "provisioned_cells",
-   "prompt": "Provisioned Cells: a silhouette illustration of the animal behaviour \"Provisioned Cells\" (Nest-building Behaviour). Sealed cells stocked with food for the larvae (wasps). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Provisioned Cells: a silhouette illustration of the animal behaviour \"Provisioned Cells\" (Nest-building Behaviour). Sealed cells stocked with food for the larvae. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_incubation",
@@ -2116,13 +2116,13 @@
    "id": "b_mud_nests",
    "tree": "ethology",
    "item": "mud_nests",
-   "prompt": "Mud Nests: a silhouette illustration of the animal behaviour \"Mud Nests\" (Nest-building Behaviour). Nests plastered together from pellets of mud (swallows, potter wasps). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Mud Nests: a silhouette illustration of the animal behaviour \"Mud Nests\" (Nest-building Behaviour). Nests plastered together from pellets of mud. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_paper_nests",
    "tree": "ethology",
    "item": "paper_nests",
-   "prompt": "Paper Nests: a silhouette illustration of the animal behaviour \"Paper Nests\" (Nest-building Behaviour). Chewed wood pulp shaped into hanging combs (paper wasps). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Paper Nests: a silhouette illustration of the animal behaviour \"Paper Nests\" (Nest-building Behaviour). Chewed wood pulp shaped into hanging combs. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_termite_mounds",
@@ -2134,25 +2134,25 @@
    "id": "b_wax_combs",
    "tree": "ethology",
    "item": "wax_combs",
-   "prompt": "Wax Combs: a silhouette illustration of the animal behaviour \"Wax Combs\" (Nest-building Behaviour). Building combs of hexagonal wax cells (bees). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Wax Combs: a silhouette illustration of the animal behaviour \"Wax Combs\" (Nest-building Behaviour). Building combs of hexagonal wax cells. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_bubble_nests",
    "tree": "ethology",
    "item": "bubble_nests",
-   "prompt": "Bubble Nests: a silhouette illustration of the animal behaviour \"Bubble Nests\" (Nest-building Behaviour). Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Bubble Nests: a silhouette illustration of the animal behaviour \"Bubble Nests\" (Nest-building Behaviour). Floating rafts of mucus bubbles that hold the eggs. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_bowers",
    "tree": "ethology",
    "item": "bowers",
-   "prompt": "Bowers: a silhouette illustration of the animal behaviour \"Bowers\" (Nest-building Behaviour). Decorated display structures (bowerbirds). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Decorated Displays: a silhouette illustration of the animal behaviour \"Decorated Displays\" (Nest-building Behaviour). Building decorated structures to win mates. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_dam_building",
    "tree": "ethology",
    "item": "dam_building",
-   "prompt": "Dam Building: a silhouette illustration of the animal behaviour \"Dam Building\" (Nest-building Behaviour). Engineering ponds with dams (beavers). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Dam Building: a silhouette illustration of the animal behaviour \"Dam Building\" (Nest-building Behaviour). Engineering ponds with dams. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_self_cleaning",
@@ -2164,7 +2164,7 @@
    "id": "b_moulting_behaviour",
    "tree": "ethology",
    "item": "moulting_behaviour",
-   "prompt": "Moulting Behaviour: a silhouette illustration of the animal behaviour \"Moulting Behaviour\" (Maintenance Behaviour). Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Moulting Behaviour: a silhouette illustration of the animal behaviour \"Moulting Behaviour\" (Maintenance Behaviour). Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_basking",
@@ -2182,7 +2182,7 @@
    "id": "b_antenna_grooming",
    "tree": "ethology",
    "item": "antenna_grooming",
-   "prompt": "Antenna Grooming: a silhouette illustration of the animal behaviour \"Antenna Grooming\" (Maintenance Behaviour). Cleaning antennae and legs with special combs (insects). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Antenna Grooming: a silhouette illustration of the animal behaviour \"Antenna Grooming\" (Maintenance Behaviour). Cleaning antennae and legs with special combs. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_scratching",
@@ -2218,19 +2218,19 @@
    "id": "b_preening",
    "tree": "ethology",
    "item": "preening",
-   "prompt": "Preening: a silhouette illustration of the animal behaviour \"Preening\" (Maintenance Behaviour). Straightening and oiling feathers with the beak. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Preening: a silhouette illustration of the animal behaviour \"Preening\" (Maintenance Behaviour). Straightening and oiling the body coat with the mouth. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_huddling",
    "tree": "ethology",
    "item": "huddling",
-   "prompt": "Huddling: a silhouette illustration of the animal behaviour \"Huddling\" (Maintenance Behaviour). Pressing together to keep warm (penguins, mice). The animals shown only as flat solid-colour silhouettes, caught in the act. Show four or five emperor penguins pressed tightly together, EACH WITH ITS OWN HEAD AND BEAK visible on top of its own body, no headless or merged bodies."
+   "prompt": "Huddling: a silhouette illustration of the animal behaviour \"Huddling\" (Maintenance Behaviour). Pressing together to keep warm. The animals shown only as flat solid-colour silhouettes, caught in the act. Show four or five emperor penguins pressed tightly together, EACH WITH ITS OWN HEAD AND BEAK visible on top of its own body, no headless or merged bodies."
   },
   {
    "id": "b_cleaning_stations",
    "tree": "ethology",
    "item": "cleaning_stations",
-   "prompt": "Cleaning Stations: a silhouette illustration of the animal behaviour \"Cleaning Stations\" (Maintenance Behaviour). Cleaner fish and shrimp service visiting 'clients'. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Cleaning Stations: a silhouette illustration of the animal behaviour \"Cleaning Stations\" (Maintenance Behaviour). Cleaners pick parasites off visiting 'clients'. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_dust_bathing",
@@ -2242,19 +2242,19 @@
    "id": "b_bathing",
    "tree": "ethology",
    "item": "bathing",
-   "prompt": "Bathing: a silhouette illustration of the animal behaviour \"Bathing\" (Maintenance Behaviour). Splashing in water to clean feathers or fur. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Bathing: a silhouette illustration of the animal behaviour \"Bathing\" (Maintenance Behaviour). Splashing in water to clean the body coat. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_nest_sanitation",
    "tree": "ethology",
    "item": "nest_sanitation",
-   "prompt": "Nest Sanitation: a silhouette illustration of the animal behaviour \"Nest Sanitation\" (Maintenance Behaviour). Carrying waste and dead nestmates out of the nest (bees, birds). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Nest Sanitation: a silhouette illustration of the animal behaviour \"Nest Sanitation\" (Maintenance Behaviour). Carrying waste and dead nestmates out of the nest. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_anting",
    "tree": "ethology",
    "item": "anting",
-   "prompt": "Anting: a silhouette illustration of the animal behaviour \"Anting\" (Maintenance Behaviour). Rubbing ants into the feathers for their formic acid. The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Anting: a silhouette illustration of the animal behaviour \"Anting\" (Maintenance Behaviour). Rubbing ants into the body coat for their formic acid. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_latrines",
@@ -2266,7 +2266,7 @@
    "id": "b_self_medication",
    "tree": "ethology",
    "item": "self_medication",
-   "prompt": "Self-medication: a silhouette illustration of the animal behaviour \"Self-medication\" (Maintenance Behaviour). Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Self-medication: a silhouette illustration of the animal behaviour \"Self-medication\" (Maintenance Behaviour). Eating bitter plants or clay to fight parasites and toxins. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_quiescence",
@@ -2296,7 +2296,7 @@
    "id": "b_mucus_cocoon",
    "tree": "ethology",
    "item": "mucus_cocoon",
-   "prompt": "Mucus Cocoon: a silhouette illustration of the animal behaviour \"Mucus Cocoon\" (Resting Behaviour). Sleeping inside a bubble of mucus (parrotfish, lungfish). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Mucus Cocoon: a silhouette illustration of the animal behaviour \"Mucus Cocoon\" (Resting Behaviour). Sleeping inside a bubble of mucus. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_deep_sleep",
@@ -2308,7 +2308,7 @@
    "id": "b_nocturnal_refuge",
    "tree": "ethology",
    "item": "nocturnal_refuge",
-   "prompt": "Nocturnal Refuge: a silhouette illustration of the animal behaviour \"Nocturnal Refuge\" (Resting Behaviour). Active only at night (early mammals). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Nocturnal Refuge: a silhouette illustration of the animal behaviour \"Nocturnal Refuge\" (Resting Behaviour). Active only at night. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_roosting",
@@ -2320,13 +2320,13 @@
    "id": "b_dreaming_sleep",
    "tree": "ethology",
    "item": "dreaming_sleep",
-   "prompt": "Dreaming Sleep: a silhouette illustration of the animal behaviour \"Dreaming Sleep\" (Resting Behaviour). REM sleep that consolidates memories (mammals, birds). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Dreaming Sleep: a silhouette illustration of the animal behaviour \"Dreaming Sleep\" (Resting Behaviour). REM sleep that consolidates memories. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_half_brain_sleep",
    "tree": "ethology",
    "item": "half_brain_sleep",
-   "prompt": "Half-brain Sleep: a silhouette illustration of the animal behaviour \"Half-brain Sleep\" (Resting Behaviour). One half of the brain sleeps while the other keeps watch (dolphins, ducks). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Half-brain Sleep: a silhouette illustration of the animal behaviour \"Half-brain Sleep\" (Resting Behaviour). One half of the brain sleeps while the other keeps watch. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_communal_roosts",
@@ -2338,7 +2338,7 @@
    "id": "b_hanging_roost",
    "tree": "ethology",
    "item": "hanging_roost",
-   "prompt": "Hanging Roost: a silhouette illustration of the animal behaviour \"Hanging Roost\" (Resting Behaviour). Resting upside down, ready to drop into flight (bats). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Hanging Roost: a silhouette illustration of the animal behaviour \"Hanging Roost\" (Resting Behaviour). Resting upside down, ready to drop into flight. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_crepuscular_activity",
@@ -2350,31 +2350,31 @@
    "id": "b_winter_dens",
    "tree": "ethology",
    "item": "winter_dens",
-   "prompt": "Winter Dens: a silhouette illustration of the animal behaviour \"Winter Dens\" (Resting Behaviour). Sheltering in a den through the cold months (bears). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Winter Dens: a silhouette illustration of the animal behaviour \"Winter Dens\" (Resting Behaviour). Sheltering in a den through the cold months. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_sleeping_nests",
    "tree": "ethology",
    "item": "sleeping_nests",
-   "prompt": "Sleeping Nests: a silhouette illustration of the animal behaviour \"Sleeping Nests\" (Resting Behaviour). Building a fresh bed in the trees every night (great apes). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Sleeping Nests: a silhouette illustration of the animal behaviour \"Sleeping Nests\" (Resting Behaviour). Building a fresh bed in the trees every night. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_sleeping_on_the_wing",
    "tree": "ethology",
    "item": "sleeping_on_the_wing",
-   "prompt": "Sleeping on the Wing: a silhouette illustration of the animal behaviour \"Sleeping on the Wing\" (Resting Behaviour). Sleeping in flight (swifts, frigatebirds). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Sleeping on the Wing: a silhouette illustration of the animal behaviour \"Sleeping on the Wing\" (Resting Behaviour). Sleeping in flight. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_sentinels",
    "tree": "ethology",
    "item": "sentinels",
-   "prompt": "Sentinels: a silhouette illustration of the animal behaviour \"Sentinels\" (Resting Behaviour). One keeps watch while the rest sleep or feed (meerkats). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Sentinels: a silhouette illustration of the animal behaviour \"Sentinels\" (Resting Behaviour). One keeps watch while the rest sleep or feed. The animals shown only as flat solid-colour silhouettes, caught in the act."
   },
   {
    "id": "b_rafting_rest",
    "tree": "ethology",
    "item": "rafting_rest",
-   "prompt": "Resting in Rafts: a silhouette illustration of the animal behaviour \"Resting in Rafts\" (Resting Behaviour). Floating together, holding on to each other or to kelp (sea otters). The animals shown only as flat solid-colour silhouettes, caught in the act."
+   "prompt": "Resting in Rafts: a silhouette illustration of the animal behaviour \"Resting in Rafts\" (Resting Behaviour). Floating together, holding on to each other or to kelp. The animals shown only as flat solid-colour silhouettes, caught in the act."
   }
  ]
 }

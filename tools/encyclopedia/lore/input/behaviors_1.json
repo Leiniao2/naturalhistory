@@ -28,7 +28,7 @@
   "needs": [
    "Foraging"
   ],
-  "description": "Hunting other animals (Anomalocaris)."
+  "description": "Hunting other animals."
  },
  {
   "kind": "behavior",
@@ -150,7 +150,7 @@
   "needs": [
    "Patch Foraging"
   ],
-  "description": "Hiding food for later (squirrels, jays)."
+  "description": "Hiding food for later."
  },
  {
   "kind": "behavior",
@@ -161,7 +161,7 @@
   "needs": [
    "Plant Feeding"
   ],
-  "description": "Growing fungus gardens for food (leafcutter ants, termites)."
+  "description": "Growing fungus gardens for food."
  },
  {
   "kind": "behavior",
@@ -194,7 +194,7 @@
   "needs": [
    "Pursuit Hunting"
   ],
-  "description": "Running prey to exhaustion (humans)."
+  "description": "Running prey to exhaustion."
  },
  {
   "kind": "behavior",
@@ -236,7 +236,7 @@
   "needs": [
    "Withdrawal Reflex"
   ],
-  "description": "Curling into an armoured ball (trilobites, pill bugs)."
+  "description": "Curling into an armoured ball."
  },
  {
   "kind": "behavior",
@@ -269,7 +269,7 @@
   "needs": [
    "Withdrawal Reflex"
   ],
-  "description": "A lightning-fast flick of the body away from danger (fish)."
+  "description": "A lightning-fast flick of the body away from danger."
  },
  {
   "kind": "behavior",

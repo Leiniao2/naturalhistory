@@ -105,7 +105,7 @@
       "unlocksGenes": [
         "carnivory"
       ],
-      "description": "Hunting other animals (Anomalocaris).",
+      "description": "Hunting other animals.",
       "lore": "Active predators seek out, catch and eat other animals. Predation probably began in the late Ediacaran: the small shelly tubes of Cloudina sometimes carry neat bore holes, thought to have been drilled by an unknown attacker. In the Cambrian it became widespread, with radiodonts such as Anomalocaris seizing prey with spiny frontal appendages, and the arms race that followed is often seen as a driver of the Cambrian explosion, favouring shells, spines, eyes and burrowing.",
       "task": {
         "kind": "eat",
@@ -383,7 +383,7 @@
         "patch_foraging"
       ],
       "unlocksGenes": [],
-      "description": "Hiding food for later (squirrels, jays).",
+      "description": "Hiding food for later.",
       "lore": "Food caching is the storing of food in hidden places to eat later, a buffer against lean seasons. Squirrels bury nuts one by one, while jays, nutcrackers and chickadees hide thousands of seeds and remember where most of them are; Clark's nutcrackers can find their caches many months later. Forgotten caches help oaks, pines and other trees to spread, so cachers are important seed dispersers. The habit has evolved independently in many lines of mammals and birds, and also in insects such as harvester ants.",
       "task": {
         "kind": "famine",
@@ -406,7 +406,7 @@
         "plant_feeding"
       ],
       "unlocksGenes": [],
-      "description": "Growing fungus gardens for food (leafcutter ants, termites).",
+      "description": "Growing fungus gardens for food.",
       "lore": "A few insects grow fungi as crops, feeding them plant material and eating the fungus that grows. Attine ants began farming fungi in South America roughly 55 to 60 million years ago, in the Paleogene, and leafcutter ants such as Atta now cut fresh leaves to feed vast gardens tended by millions of workers. Macrotermitine termites in Africa and Asia grow Termitomyces fungi inside their mounds, and ambrosia beetles farm fungi in tunnels bored into wood. These partnerships are forms of agriculture far older than human farming.",
       "task": {
         "kind": "build",
@@ -482,7 +482,7 @@
         "pursuit_hunting"
       ],
       "unlocksGenes": [],
-      "description": "Running prey to exhaustion (humans).",
+      "description": "Running prey to exhaustion.",
       "lore": "Persistence hunting means chasing prey over long distances, often in the heat of the day, until it collapses from exhaustion. Humans are unusually well built for it, with long legs, springy tendons and arches, and the ability to cool down by sweating freely while running. It has been recorded among San hunters of the Kalahari and Rarámuri runners of Mexico, and some researchers argue it helped shape Homo during the Quaternary, though how important it really was is debated. Wolves and African wild dogs also wear prey down in long chases.",
       "task": {
         "kind": "kill",
@@ -570,7 +570,7 @@
         "withdrawal"
       ],
       "unlocksGenes": [],
-      "description": "Curling into an armoured ball (trilobites, pill bugs).",
+      "description": "Curling into an armoured ball.",
       "lore": "Rolling up, or enrolment, protects the soft underside by curling the body into a tight armoured ball. Trilobites did this from the Cambrian onwards, and many are fossilised fully rolled up, with interlocking notches and ridges that held the head and tail shields closed. Today pill woodlice, pill millipedes, three-banded armadillos and pangolins defend themselves the same way, and the armadillo girdled lizard of South Africa bites its own tail to form an armoured ring.",
       "task": {
         "kind": "item",
@@ -644,7 +644,7 @@
         "withdrawal"
       ],
       "unlocksGenes": [],
-      "description": "A lightning-fast flick of the body away from danger (fish).",
+      "description": "A lightning-fast flick of the body away from danger.",
       "lore": "The startle escape, known in fish as the C-start, is a reflexive lunge away from a sudden threat. It is triggered by a pair of giant nerve cells in the hindbrain, the Mauthner cells, which fire within a few thousandths of a second and bend the body into a C shape before it springs away. Mauthner cells occur in lampreys as well as in bony fishes and tadpoles, suggesting the circuit is very old among vertebrates. Crayfish have a comparable system, using giant nerve fibres to flip their tail and shoot backwards, and squid jet away using giant axons.",
       "task": {
         "kind": "item",
@@ -1143,7 +1143,7 @@
         "egg_guarding"
       ],
       "unlocksGenes": [],
-      "description": "Sheltering eggs and fry in the mouth (cichlids).",
+      "description": "Sheltering eggs and young in the mouth.",
       "lore": "In mouthbrooding fish a parent picks up the fertilised eggs and carries them in its mouth until they hatch, often taking the fry back inside when danger threatens. Female cichlids of the African Great Lakes may go without food for weeks while brooding, and male cardinalfishes and sea catfishes do the same job. Cichlid fossils go back to the Eocene of the Paleogene. Few eggs are laid, but far more of them survive than in open spawners.",
       "task": {
         "kind": "reproduce",
@@ -1189,7 +1189,7 @@
         "feeding_young"
       ],
       "unlocksGenes": [],
-      "description": "Tricking others into raising your chicks (cuckoos).",
+      "description": "Tricking others into raising your young.",
       "lore": "Brood parasites lay their eggs in the nests of other species and leave the hosts to rear the young. The common cuckoo's eggs often mimic the host's, and its newly hatched chick heaves the host's eggs out of the nest; honeyguide chicks kill their nestmates with a hooked bill. Cowbirds, whydahs and the black-headed duck do the same, and so do cuckoo bumblebees and the cuckoo catfish of Lake Tanganyika, which slips its eggs among those of mouthbrooding cichlids. Hosts fight back by learning to reject odd eggs, driving an evolutionary arms race.",
       "task": {
         "kind": "reproduce",
@@ -1318,7 +1318,7 @@
         "schooling"
       ],
       "unlocksGenes": [],
-      "description": "Moving and feeding in herds (dinosaurs).",
+      "description": "Moving and feeding in herds.",
       "lore": "A herd is a group of animals that moves and feeds together, gaining extra eyes for spotting danger and the safety of numbers, since each animal tries to keep others between itself and a predator. Wildebeest, bison and caribou form herds of thousands. Among dinosaurs, a nesting ground of the early sauropodomorph Mussaurus in Patagonia, from the Early Jurassic, shows animals grouped by age, the oldest clear sign of herding; parallel trackways and bonebeds of ceratopsians such as Centrosaurus suggest later herds.",
       "task": {
         "kind": "defend",
@@ -1341,7 +1341,7 @@
         "family_groups"
       ],
       "unlocksGenes": [],
-      "description": "Sterile workers serve a breeding queen (termites, ants).",
+      "description": "Sterile workers serve a breeding queen.",
       "lore": "Eusocial animals live in colonies with overlapping generations, shared care of the young and a division between a few breeders and many sterile or non-breeding workers. Ants, termites, many bees and wasps are eusocial, and so are snapping shrimps of the genus Synalpheus and the naked mole-rat of East Africa. Termites, which evolved from cockroach-like ancestors, and ants both appear in Cretaceous amber, already with distinct workers and reproductives.",
       "task": {
         "kind": "groups",
@@ -1477,7 +1477,7 @@
         "castes"
       ],
       "unlocksGenes": [],
-      "description": "A colony acting as one body (army ants).",
+      "description": "A colony acting as one body.",
       "lore": "A superorganism is a colony so tightly integrated that it behaves like a single body, with workers acting as cells and queens as its reproductive organs; the American entomologist William Morton Wheeler used the image in 1911. Army ants show it vividly: Eciton burchellii colonies of hundreds of thousands sweep the forest floor in raids, then link their bodies into a living nest, the bivouac. Genetic studies suggest the army ant way of life arose in the Cretaceous, and colonies reproduce by splitting.",
       "task": {
         "kind": "groups",
@@ -1522,7 +1522,7 @@
         "coalitions"
       ],
       "unlocksGenes": [],
-      "description": "Groups split and merge day by day (chimpanzees, elephants).",
+      "description": "Groups split and merge day by day.",
       "lore": "In fission–fusion societies the members of a community seldom all gather at once; they travel in subgroups whose size and make-up change by the hour or day. The term was coined by Hans Kummer for hamadryas baboons, and the pattern is typical of chimpanzees, bonobos, spider monkeys, elephants, spotted hyenas and bottlenose dolphins. Splitting up when food is scarce and gathering when it is plentiful reduces competition, but it demands good memory for many relationships.",
       "task": {
         "kind": "found",
@@ -1545,7 +1545,7 @@
         "social_grooming"
       ],
       "unlocksGenes": [],
-      "description": "Helping those who help you (vampire bats sharing blood).",
+      "description": "Helping those who help you.",
       "lore": "Reciprocal altruism, described by Robert Trivers in 1971, is helping another at a cost in the expectation that the favour will be returned. Its best-known case is the common vampire bat: a bat that fails to find blood for two or three nights can starve, and roost-mates regurgitate blood to feed it. Experiments show that bats which have shared before are more likely to receive. How common true reciprocity is among animals is still debated, because kinship or immediate gain often explain the help as well.",
       "task": {
         "kind": "famine",
@@ -1614,7 +1614,7 @@
         "matriarchs"
       ],
       "unlocksGenes": [],
-      "description": "Behaviour passed down the generations (whale songs, chimp tool kits).",
+      "description": "Behaviour passed down the generations.",
       "lore": "A tradition is behaviour that spreads by social learning and persists over generations, so that populations of one species can differ in culture. Chimpanzee communities across Africa use different tool kits, cracking nuts with stone hammers in some forests but not others, and excavated stone tools at Taï show the habit is thousands of years old. Humpback whale songs pass from population to population across the South Pacific, and Japanese macaques on Koshima have washed sweet potatoes since a young female began in the 1950s.",
       "task": {
         "kind": "groups",
@@ -1694,7 +1694,7 @@
         "aggression"
       ],
       "unlocksGenes": [],
-      "description": "Sessile animals fight for space by overgrowing or stinging their neighbours (corals).",
+      "description": "Sessile animals fight for space by overgrowing or stinging their neighbours.",
       "lore": "Animals fixed to the seabed cannot run, so they compete for space by growing over, stinging or digesting their neighbours. Reef corals extend long sweeper tentacles packed with stinging cells and push digestive filaments onto adjacent colonies, killing a strip of tissue; sea anemones inflate stinging knobs called acrorhagi against rival clones. Bryozoans, sponges and sea squirts overgrow one another on rocks and shells, and such overgrowth is preserved on fossil shells and hardgrounds from the Ordovician onwards.",
       "task": {
         "kind": "rival",
@@ -1904,7 +1904,7 @@
         "male_combat"
       ],
       "unlocksGenes": [],
-      "description": "Dome-headed clashes (pachycephalosaurs, later rams).",
+      "description": "Rivals ram each other head-on.",
       "lore": "Some animals settle contests by ramming heads. Bighorn sheep and musk oxen charge and collide with a crack heard far away, protected by thick horn bases, a double-layered skull roof and strong neck muscles. The Late Cretaceous pachycephalosaurs, such as Pachycephalosaurus and Stegoceras, had thick bony domes, and healed lesions on many of them suggest they did butt heads or flanks, although how they fought is still debated. In the Permian, the thick-skulled Moschops was probably an even earlier head-pusher.",
       "task": {
         "kind": "item",
@@ -1933,7 +1933,7 @@
         "aggression"
       ],
       "unlocksGenes": [],
-      "description": "The strongest chick kills its nestmates (eagles, boobies).",
+      "description": "The strongest of a brood kills its siblings.",
       "lore": "In siblicide one young animal kills its brother or sister, usually soon after hatching. Verreaux's eagles and masked boobies lay two eggs, but the first chick nearly always kills or ejects the second, which acts as insurance in case the first egg fails. In blue-footed boobies and great egrets it happens only when food runs short. Sand tiger shark embryos go further, eating their siblings in the womb until one survives in each uterus, and spotted hyena twins are born with teeth and often fight hard.",
       "task": {
         "kind": "reproduce",
@@ -1956,7 +1956,7 @@
         "aggression"
       ],
       "unlocksGenes": [],
-      "description": "Robbing other animals of their catch (skuas).",
+      "description": "Robbing other animals of their catch.",
       "lore": "Food stealing, or kleptoparasitism, lets an animal feed on prey that another has caught. Skuas and jaegers chase terns and gulls in flight until they drop or disgorge their catch, frigatebirds harass boobies in the same way, and bald eagles rob ospreys of fish. On the African savanna, spotted hyenas and lions steal kills from each other, and small Argyrodes spiders live in the webs of larger spiders, pilfering trapped insects.",
       "task": {
         "kind": "attack",
@@ -2001,7 +2001,7 @@
         "harems"
       ],
       "unlocksGenes": [],
-      "description": "A male taking over a group kills his rival's young (lions).",
+      "description": "A male taking over a group kills his rival's young.",
       "lore": "When a new male takes over a group, killing the young sired by his predecessor brings the mothers back into breeding condition sooner, so that he can father his own offspring. Male lions that take over a pride often kill cubs under about nine months old, and Sarah Hrdy's studies of Hanuman langurs in India in the 1970s showed the same pattern in primates. Females fight back by defending their young, mating with several males to confuse paternity, or, in mice, ending a pregnancy when a strange male appears.",
       "task": {
         "kind": "attack",
@@ -2014,7 +2014,7 @@
     },
     {
       "id": "antler_tournaments",
-      "displayName": "Antler Tournaments",
+      "displayName": "Trials of Strength",
       "branch": "agonistic",
       "tier": 4,
       "row": 2,
@@ -2024,8 +2024,8 @@
         "male_combat"
       ],
       "unlocksGenes": [],
-      "description": "Ritual antler fights (deer).",
-      "lore": "Antlers are branched bones that male deer grow afresh each year under a skin called velvet, harden before the breeding season and shed afterwards; in reindeer, females grow them too. Rival red deer stags lock antlers and push and twist, testing strength with less risk than goring, though wounds and fatal entanglements still happen. The earliest antlered deer appeared in the Miocene of the Neogene, and the Irish elk of the Quaternary carried antlers up to about 3.6 metres across.",
+      "description": "Rivals lock horns or heads and shove to test strength.",
+      "lore": "Many rivals settle a dispute not by fighting to kill but by a ritual trial of strength: they lock horns, antlers or heads and push and twist until one gives way. Wild sheep and goats, antelopes, deer and bison clash like this, giraffes swing their necks against each other, and stag beetles wrestle with their jaws. The contest shows who is stronger at far less risk than a real fight, though wounds and fatal entanglements still happen. Healed wounds on the frills of horned dinosaurs suggest that such contests were already fought in the Mesozoic.",
       "task": {
         "kind": "item",
         "count": 1,
@@ -2073,7 +2073,7 @@
         "territoriality"
       ],
       "unlocksGenes": [],
-      "description": "Groups patrol and raid the edges of their range (chimpanzees, wolves).",
+      "description": "Groups patrol and raid the edges of their range.",
       "lore": "Some group-living animals defend their range collectively, walking its edges and attacking outsiders. Chimpanzee males patrol in silent single file and may kill members of neighbouring communities: at Ngogo in Uganda such killings over a decade let the community annex new land, and at Gombe in the 1970s one community wiped out another. Grey wolf packs scent-mark their borders, and fights between packs are a leading natural cause of death for wolves in Yellowstone.",
       "task": {
         "kind": "defend",
@@ -2184,7 +2184,7 @@
         "colour_signals"
       ],
       "unlocksGenes": [],
-      "description": "Flashing light codes (deep-sea fish, later fireflies).",
+      "description": "Flashing light codes.",
       "lore": "Animals make their own light when the enzyme luciferase oxidises a substrate called luciferin, and this bioluminescence has evolved independently many dozens of times. Male fireflies flash species-specific codes and females answer, while Photuris females copy the replies of other species to lure males in and eat them. In the deep sea, lanternfish carry patterns of photophores that identify their species, and flashlight fish blink light organs full of bacteria. Fireflies are known from Cretaceous amber.",
       "task": {
         "kind": "item",
@@ -2332,7 +2332,7 @@
         "chemical_signals"
       ],
       "unlocksGenes": [],
-      "description": "Talking with electric pulses (weakly electric fish).",
+      "description": "Talking with electric pulses.",
       "lore": "Two unrelated groups of freshwater fish, the elephantfish (mormyrids) of Africa and the knifefish of South America, evolved weak electric organs independently, usually from modified muscle. Each species fires pulses or waves with its own shape and rhythm, which special electroreceptors in the skin pick up, so fish can tell species, sex and even individuals apart in murky water at night. Glass knifefish shift their frequency when a neighbour's signal is too close, so that they do not jam each other.",
       "task": {
         "kind": "item",
@@ -2348,7 +2348,7 @@
     },
     {
       "id": "waggle_dance",
-      "displayName": "Waggle Dance",
+      "displayName": "Direction Dance",
       "branch": "communication",
       "tier": 2,
       "row": 4,
@@ -2358,7 +2358,7 @@
         "substrate_vibration"
       ],
       "unlocksGenes": [],
-      "description": "Dancing the direction of food to the hive (honeybees).",
+      "description": "Dancing the way to food for nestmates.",
       "lore": "A honeybee forager returning from a rich patch of flowers runs in a figure of eight on the vertical comb, waggling her abdomen in the straight middle run. The angle of that run from vertical gives the direction of the food relative to the sun, and its length gives the distance; in the dark hive, followers read it by touch and vibration. Karl von Frisch decoded the dance and shared a Nobel Prize in 1973. Fossil honeybees are known from the Paleogene of Europe.",
       "task": {
         "kind": "found",
@@ -2384,7 +2384,7 @@
         "vocal_communication"
       ],
       "unlocksGenes": [],
-      "description": "Songs copied from adults (songbirds).",
+      "description": "Songs copied from adults.",
       "lore": "Only a few groups of animals learn their sounds by copying others: among birds, the songbirds, parrots and hummingbirds. A young songbird memorises the songs of adults during a sensitive period, then practises a rambling subsong until its own matches the memory, using a dedicated network of brain nuclei. Because songs are copied, they form local dialects, as in white-crowned sparrows. Songbirds are thought to have arisen in Australia during the Paleogene before spreading worldwide.",
       "task": {
         "kind": "item",
@@ -2412,7 +2412,7 @@
         "display_postures"
       ],
       "unlocksGenes": [],
-      "description": "Faces that show mood (mammals).",
+      "description": "Faces that show mood.",
       "lore": "Mammals have a layer of mimetic muscles under the skin of the face that can wrinkle the nose, lift the lips, raise the brows and move the ears. Primates use them most: chimpanzees show a relaxed open-mouth play face, and their silent bared-teeth display is thought to share its origin with the human smile. Horses have been found to use around seventeen distinct facial movements, and Charles Darwin compared expressions across species in a book of 1872.",
       "task": {
         "kind": "rival",
@@ -2458,7 +2458,7 @@
         "alarm_calls"
       ],
       "unlocksGenes": [],
-      "description": "Different alarms for eagle, snake and leopard (vervet monkeys).",
+      "description": "Different alarm calls for different predators.",
       "lore": "Some alarm calls name the kind of danger, not just its presence. In classic playback experiments, Kenya's vervet monkeys ran into trees on hearing the leopard call, looked up and dived into bushes at the eagle call, and stood up to scan the ground at the snake call. Meerkats, chickens and prairie dogs also have predator-specific calls, and Japanese tits give a special call for snakes that makes others search the ground for a snake-like object.",
       "task": {
         "kind": "defend",
@@ -2482,7 +2482,7 @@
         "vocal_communication"
       ],
       "unlocksGenes": [],
-      "description": "Calls too low for us to hear that carry for kilometres (elephants).",
+      "description": "Calls too low for us to hear that carry for kilometres.",
       "lore": "Infrasound is sound below about 20 hertz, lower than human ears can detect, and because long waves lose little energy it travels far. Elephants rumble at these frequencies to keep in touch with family groups kilometres away, and they may also pick up the vibrations through the ground with their feet; the calls were discovered by Katy Payne in 1984. Blue and fin whales send even lower pulses across ocean basins, and the hollow crest of Parasaurolophus probably produced deep resonant calls.",
       "task": {
         "kind": "use",
@@ -2502,7 +2502,7 @@
     },
     {
       "id": "whale_song",
-      "displayName": "Whale Song",
+      "displayName": "Long Songs",
       "branch": "communication",
       "tier": 5,
       "row": 2,
@@ -2540,7 +2540,7 @@
         "facial_expressions"
       ],
       "unlocksGenes": [],
-      "description": "Meaningful hand and body movements (great apes).",
+      "description": "Meaningful hand and body movements.",
       "lore": "Great apes use dozens of distinct gestures, from an outstretched open hand to beg for food to a branch shake that invites sex or a slap on the ground that starts play. Unlike most animal signals, these are aimed at a particular partner: a chimpanzee checks that the other is looking, and repeats or switches gestures until it gets a response. Bonobos and chimpanzees share many gestures with the same meanings, and some researchers think gesture was a stepping stone towards language.",
       "task": {
         "kind": "reproduce",
@@ -2644,7 +2644,7 @@
         "light_following"
       ],
       "unlocksGenes": [],
-      "description": "Rising at night and sinking by day (plankton).",
+      "description": "Rising at night and sinking by day.",
       "lore": "Every evening, copepods, krill, jellyfish, squid and lanternfish rise hundreds of metres towards the surface to feed in darkness, and at dawn they sink back into the dim depths where visual hunters cannot see them. This diel vertical migration is the largest daily movement of animals on Earth by mass. Navy sonar operators in the Second World War first saw the migrating animals as a false sea floor, the deep scattering layer, that moved up and down with the day.",
       "task": {
         "kind": "escape",
@@ -2795,7 +2795,7 @@
         "mass_dispersal"
       ],
       "unlocksGenes": [],
-      "description": "Drifting on the wind on silk threads (spiders).",
+      "description": "Drifting on the wind on silk threads.",
       "lore": "A ballooning spider climbs to a high point, stands on tiptoe, raises its abdomen and lets out silk threads that lift it into the air. Wind carries it, and experiments suggest the Earth's atmospheric electric field also helps to pull the silk upwards. Charles Darwin saw spiders landing on the Beagle far out at sea, and ballooners are among the first animals to reach new volcanic islands. Spider mites and the caterpillars of some moths also travel this way.",
       "task": {
         "kind": "range",
@@ -2843,7 +2843,7 @@
         "seasonal_migration"
       ],
       "unlocksGenes": [],
-      "description": "Returning to the place of birth to breed (salmon, turtles).",
+      "description": "Returning to the place of birth to breed.",
       "lore": "Natal homing is returning to the place where an animal was born or hatched in order to breed there. Pacific salmon spend years at sea, then find their home river and follow the smell of their birth stream, imprinted when they were young, back to the very gravel bed where they hatched. Green turtles cross the Atlantic to nest on Ascension Island, and loggerheads seem to memorise the magnetic signature of their natal beach. Many seabirds, such as albatrosses, also return to the colony where they hatched.",
       "task": {
         "kind": "reproduce",
@@ -2891,7 +2891,7 @@
         "sun_compass"
       ],
       "unlocksGenes": [],
-      "description": "Counting steps and turns to head straight home (ants).",
+      "description": "Counting steps and turns to head straight home.",
       "lore": "In path integration an animal keeps a running total of every distance and turn it makes, so that at any moment it knows the straight line back to its start. Sahara desert ants of the genus Cataglyphis wander far over featureless sand in search of food, then run straight home; when researchers fitted ants with stilts after they reached food, the ants overshot the nest, proving that they count steps. Bees measure distance by the flow of images past their eyes, and mammals such as gerbils also integrate their path.",
       "task": {
         "kind": "found",
@@ -2914,7 +2914,7 @@
         "sun_compass"
       ],
       "unlocksGenes": [],
-      "description": "Steering by the stars (migrating birds).",
+      "description": "Steering by the stars.",
       "lore": "Many songbirds migrate at night and can steer by the stars. In planetarium experiments in the 1960s, Stephen Emlen showed that indigo buntings learn, as nestlings, which part of the sky the stars turn around, and later use that celestial pole to find north, rather than relying on fixed constellations. Even dung beetles use the stars: on moonless nights, African Scarabaeus satyrus rolls its ball in a straight line by keeping the bright band of the Milky Way in view.",
       "task": {
         "kind": "range",
@@ -2936,7 +2936,7 @@
         "magnetic_navigation"
       ],
       "unlocksGenes": [],
-      "description": "Journeys of thousands of kilometres every year (whales, terns).",
+      "description": "Journeys of thousands of kilometres every year.",
       "lore": "Some animals cross whole oceans every year between feeding and breeding grounds. Arctic terns fly from Arctic breeding colonies to the Antarctic pack ice and back, a winding route that tracking shows averages roughly 70,000 kilometres a year, while grey whales travel between Arctic feeding waters and the lagoons of Mexico. Leatherback turtles cross the Pacific to feed on jellyfish, and European eels are thought to spawn in the Sargasso Sea. Whales themselves first appeared in the Paleogene.",
       "task": {
         "kind": "range",
@@ -2959,7 +2959,7 @@
         "land_excursions"
       ],
       "unlocksGenes": [],
-      "description": "Crossing oceans on floating vegetation (monkeys to South America).",
+      "description": "Crossing oceans on floating vegetation.",
       "lore": "Animals can be carried across the sea on mats of floating vegetation and uprooted trees torn loose by floods and storms. New World monkeys and caviomorph rodents, the group of guinea pigs and capybaras, are thought to have reached South America from Africa this way in the Paleogene, when the Atlantic was narrower, and lemurs probably rafted to Madagascar. In 1995 a hurricane carried a group of green iguanas on a raft of logs to the Caribbean island of Anguilla.",
       "task": {
         "kind": "cross",
@@ -2988,7 +2988,7 @@
         "seasonal_migration"
       ],
       "unlocksGenes": [],
-      "description": "Following the rains and the grass (wildebeest).",
+      "description": "Following the rains and the grass.",
       "lore": "Where rain falls unevenly, grazers must keep moving to find fresh grass. In the Serengeti and Masai Mara, around a million and a quarter wildebeest, with zebras and gazelles, follow a great loop each year, timed by the rains; most calves are born within a few weeks on the southern short-grass plains, so that predators cannot eat them all. Mongolian gazelles and saiga antelope wander similarly across Asian steppes. Such herds became possible as grasslands spread through the Neogene.",
       "task": {
         "kind": "use",
@@ -3110,7 +3110,7 @@
         "tube_building"
       ],
       "unlocksGenes": [],
-      "description": "Building reefs together (archaeocyathids, later corals).",
+      "description": "Building reefs together.",
       "lore": "Reefs are built when generations of animals lay their skeletons on those of their ancestors. Cloudina formed small reef-like mounds in the late Ediacaran, and cup-shaped archaeocyathid sponges built the first true animal reefs in the early Cambrian before vanishing. Stromatoporoids and tabulate and rugose corals followed in the Ordovician to Devonian, rudist clams in the Cretaceous, and since the Triassic the stony corals with their symbiotic algae, builders of today's Great Barrier Reef.",
       "task": {
         "kind": "build",
@@ -3247,7 +3247,7 @@
         "burrow_nests"
       ],
       "unlocksGenes": [],
-      "description": "Sealed cells stocked with food for the larvae (wasps).",
+      "description": "Sealed cells stocked with food for the larvae.",
       "lore": "Many solitary wasps and bees build a cell, stock it with food, lay an egg and seal it, so that the larva grows up alone with everything it needs. Mud daubers and potter wasps shape cells of mud and pack them with paralysed spiders or caterpillars, while mason bees fill theirs with a loaf of pollen and nectar. Some sand wasps of the genus Ammophila keep several nests at once and bring fresh prey to each larva as it grows. Fossil brood cells, probably made by bees, are known from ancient soils of the Cretaceous onward.",
       "task": {
         "kind": "subdue",
@@ -3343,7 +3343,7 @@
         "nesting"
       ],
       "unlocksGenes": [],
-      "description": "Nests plastered together from pellets of mud (swallows, potter wasps).",
+      "description": "Nests plastered together from pellets of mud.",
       "lore": "Wet mud, carried pellet by pellet and pressed into shape, dries into a hard shell that sticks to rock, bark or walls. Barn swallows and house martins build cups and domes from hundreds of beakfuls mixed with saliva and grass, and the rufous hornero of South America makes an oven-shaped nest. Potter wasps model tiny clay jars for single eggs, and mud daubers line up tube-shaped cells. Because mud must be gathered near water, builders often nest in colonies beside ponds and puddles.",
       "task": {
         "kind": "build",
@@ -3366,7 +3366,7 @@
         "provisioned_cells"
       ],
       "unlocksGenes": [],
-      "description": "Chewed wood pulp shaped into hanging combs (paper wasps).",
+      "description": "Chewed wood pulp shaped into hanging combs.",
       "lore": "Paper wasps, yellowjackets and hornets scrape fibres from dead wood and plant stems, chew them with saliva into a pulp and spread it in thin strips that dry into paper. With it they build combs of six-sided cells hanging from a single stalk, which in yellowjackets and hornets are wrapped in many layers of insulating envelope. In the 18th century René-Antoine de Réaumur, watching wasps, suggested making human paper from wood. The vespid wasps that build these nests go back to the Cretaceous.",
       "task": {
         "kind": "build",
@@ -3412,7 +3412,7 @@
         "provisioned_cells"
       ],
       "unlocksGenes": [],
-      "description": "Building combs of hexagonal wax cells (bees).",
+      "description": "Building combs of hexagonal wax cells.",
       "lore": "Young honeybee workers secrete flakes of wax from glands under the abdomen, chew them soft and shape them into back-to-back sheets of six-sided cells. The hexagon packs the most storage into the least wax, as Darwin admired, and the same cells serve as cradles for larvae and jars for honey and pollen. Bumblebees make rough wax pots, and stingless bees mix wax with plant resin. Honeybees of the genus Apis are known as fossils from the Paleogene.",
       "task": {
         "kind": "groups",
@@ -3434,7 +3434,7 @@
         "nesting"
       ],
       "unlocksGenes": [],
-      "description": "Floating rafts of mucus bubbles that hold the eggs (gouramis, bettas).",
+      "description": "Floating rafts of mucus bubbles that hold the eggs.",
       "lore": "In many labyrinth fishes the male gulps air at the surface and blows bubbles coated in sticky saliva, building a floating raft among plants. After spawning he catches the sinking eggs in his mouth, spits them into the foam and guards the nest, returning any egg or newly hatched fry that falls. Siamese fighting fish, gouramis and paradise fish nest this way in warm, still, oxygen-poor waters of Asia, where the raft keeps the eggs near the airy surface. Some frogs whip up foam nests in a similar way.",
       "task": {
         "kind": "build",
@@ -3447,7 +3447,7 @@
     },
     {
       "id": "bowers",
-      "displayName": "Bowers",
+      "displayName": "Decorated Displays",
       "branch": "nest_building",
       "tier": 5,
       "row": 3,
@@ -3457,7 +3457,7 @@
         "woven_nests"
       ],
       "unlocksGenes": [],
-      "description": "Decorated display structures (bowerbirds).",
+      "description": "Building decorated structures to win mates.",
       "lore": "Male bowerbirds of Australia and New Guinea build elaborate structures of sticks that are not nests at all but stages for courtship; the female later builds a plain nest and raises the young alone. The satin bowerbird makes an avenue of two stick walls and decorates it with blue objects, while the Vogelkop bowerbird builds a roofed hut around a sapling with heaps of flowers and fruit. Great bowerbirds arrange pebbles by size to create a forced perspective. Females choose mates largely on bower quality.",
       "task": {
         "kind": "reproduce",
@@ -3480,7 +3480,7 @@
         "burrow_systems"
       ],
       "unlocksGenes": [],
-      "description": "Engineering ponds with dams (beavers).",
+      "description": "Engineering ponds with dams.",
       "lore": "Beavers fell trees with their ever-growing incisors and pile branches, mud and stones across streams, flooding the land to make a pond in which their lodge's entrances lie safely under water. The North American and Eurasian beavers are the only living builders; one dam in Wood Buffalo National Park, Canada, is about 850 m long. The ponds trap sediment, raise the water table and create wetlands for many other species. Chewed wood from Ellesmere Island shows beavers were building in the Neogene, about 4 million years ago.",
       "task": {
         "kind": "build",
@@ -3520,7 +3520,7 @@
         "self_cleaning"
       ],
       "unlocksGenes": [],
-      "description": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens (arthropods, snakes, lizards).",
+      "description": "Shedding the old cuticle or skin, sometimes in one piece, and hiding away while the new one hardens.",
       "lore": "Animals with a stiff cuticle, from arthropods to nematode worms, can only grow by splitting the old one and pulling free, a process triggered by hormones called ecdysteroids. Until the new cuticle hardens they are soft and helpless, so crabs and insects hide away, and many eat the cast skin to recover its minerals and proteins. Fossil moults of trilobites and other arthropods are common from the Cambrian on. Snakes shed their skin in one piece, starting at the lips and rubbing against rough surfaces.",
       "task": {
         "kind": "item",
@@ -3593,7 +3593,7 @@
         "self_cleaning"
       ],
       "unlocksGenes": [],
-      "description": "Cleaning antennae and legs with special combs (insects).",
+      "description": "Cleaning antennae and legs with special combs.",
       "lore": "An insect's antennae are covered in fine sensory hairs for smell and touch, and they quickly get coated with dust, pollen and the insect's own waxy secretions. Ants, bees and wasps pull each antenna through a notched comb on the front leg, closed by a spur like a clip, while cockroaches and crickets draw theirs through their mouthparts. Experiments with cockroaches show that unwashed antennae become clogged and detect odours less well. Insects first appear in the Devonian.",
       "task": {
         "kind": "cure",
@@ -3733,7 +3733,7 @@
         "scratching"
       ],
       "unlocksGenes": [],
-      "description": "Straightening and oiling feathers with the beak.",
+      "description": "Straightening and oiling the body coat with the mouth.",
       "lore": "Birds spend hours each day drawing feathers through the bill, which zips the tiny hooked barbules back together, removes lice and mites, and aligns each feather in place. Most also squeeze oil from the preen gland above the tail and spread it over the plumage, keeping feathers supple and, in many birds, helping with waterproofing. Mates and flock members preen each other, which strengthens their bonds. Preening is probably as old as complex feathers, which appear in Jurassic dinosaurs.",
       "task": {
         "kind": "item",
@@ -3759,7 +3759,7 @@
         "basking"
       ],
       "unlocksGenes": [],
-      "description": "Pressing together to keep warm (penguins, mice).",
+      "description": "Pressing together to keep warm.",
       "lore": "By pressing together, animals reduce the share of each body exposed to the cold and can save a large part of the energy they would spend keeping warm. Male emperor penguins incubating eggs through the Antarctic winter form huddles of thousands that slowly shuffle, so that each bird takes turns at the windy edge. Mice, voles, bats and newborn rabbits huddle in nests and roosts, and some lizards and snakes cluster in winter dens. The habit is likely to be as ancient as warm-blooded animals themselves.",
       "task": {
         "kind": "heal",
@@ -3785,7 +3785,7 @@
         "self_cleaning"
       ],
       "unlocksGenes": [],
-      "description": "Cleaner fish and shrimp service visiting 'clients'.",
+      "description": "Cleaners pick parasites off visiting 'clients'.",
       "lore": "On coral reefs, cleaner fish and shrimps set up fixed stations where larger fish, turtles and even manta rays queue and hold still, opening mouths and gills to be picked clean of parasites and dead skin. The bluestreak cleaner wrasse of the Indo-Pacific and the neon gobies of the Caribbean are the best known cleaners. Cleaners sometimes cheat by biting off healthy mucus, and clients respond by chasing them or leaving, which keeps the partnership honest. Reefs from which cleaners are removed lose fish.",
       "task": {
         "kind": "cure",
@@ -3834,7 +3834,7 @@
         "preening"
       ],
       "unlocksGenes": [],
-      "description": "Splashing in water to clean feathers or fur.",
+      "description": "Splashing in water to clean the body coat.",
       "lore": "Most birds bathe in shallow water, crouching and fluttering to splash droplets through the plumage, then fly to a perch to shake and preen. Wetting the feathers seems to make them easier to straighten and helps keep them in condition; starlings deprived of baths fly less well and become more cautious. Many mammals also bathe: tigers lie in pools to keep cool, and the Japanese macaques of Jigokudani soak in hot springs in winter, a habit linked to lower stress hormones.",
       "task": {
         "kind": "heal",
@@ -3861,7 +3861,7 @@
         "self_cleaning"
       ],
       "unlocksGenes": [],
-      "description": "Carrying waste and dead nestmates out of the nest (bees, birds).",
+      "description": "Carrying waste and dead nestmates out of the nest.",
       "lore": "A crowded nest quickly becomes a breeding ground for disease, so many nest-builders take out the rubbish. Honeybee undertakers carry dead nestmates out of the hive, and hygienic workers sniff out and remove diseased or mite-infested brood. Leafcutter ants keep their refuse in separate dumps tended by older workers who never return to the fungus garden. Songbird nestlings produce droppings wrapped in a mucous membrane, a faecal sac that the parents carry away or swallow.",
       "task": {
         "kind": "cure",
@@ -3884,7 +3884,7 @@
         "preening"
       ],
       "unlocksGenes": [],
-      "description": "Rubbing ants into the feathers for their formic acid.",
+      "description": "Rubbing ants into the body coat for their formic acid.",
       "lore": "Over 200 bird species, mostly songbirds such as jays, crows and starlings, have been seen anting. Some pick up ants in the bill and wipe them along their feathers, while others spread their wings over an ant nest and let the ants swarm over them. The ants used are mostly kinds that spray formic acid rather than sting. Why birds do it is still debated: the acid may kill feather lice and mites or fungi, may soothe the skin during moult, or may simply empty the ants before they are eaten.",
       "task": {
         "kind": "eat",
@@ -3929,7 +3929,7 @@
         "wound_licking"
       ],
       "unlocksGenes": [],
-      "description": "Eating bitter plants or clay to fight parasites and toxins (chimpanzees, parrots).",
+      "description": "Eating bitter plants or clay to fight parasites and toxins.",
       "lore": "Some animals seem to treat their own illnesses. Sick chimpanzees in Tanzania chew the bitter pith of Vernonia, a plant with anti-parasite compounds, and swallow rough, hairy leaves whole, which sweep nodular worms out of the gut. Macaws and other parrots in the Amazon gather at riverbank clay licks; the clay may bind plant toxins in their diet, though it may also supply scarce sodium. In 2022 a wild Sumatran orangutan was seen treating a face wound with a chewed medicinal plant.",
       "task": {
         "kind": "heal",
@@ -4034,7 +4034,7 @@
         "shelter_resting"
       ],
       "unlocksGenes": [],
-      "description": "Sleeping inside a bubble of mucus (parrotfish, lungfish).",
+      "description": "Sleeping inside a bubble of mucus.",
       "lore": "Many parrotfish and some wrasses spend each night wrapped in a transparent cocoon of mucus that they secrete from glands under the gill covers. Experiments show that the cocoon keeps off blood-sucking gnathiid isopods, and it may also mask the fish's scent from night-hunting moray eels. African lungfish make a different cocoon: when their pools dry out they burrow into the mud and seal themselves in hardened mucus, surviving for months or even years. Fossil lungfish burrows show this habit goes back at least to the Permian.",
       "task": {
         "kind": "famine",
@@ -4079,7 +4079,7 @@
         "daily_rhythm"
       ],
       "unlocksGenes": [],
-      "description": "Active only at night (early mammals).",
+      "description": "Active only at night.",
       "lore": "The first mammals of the Triassic and Jurassic were small and mostly active at night, probably keeping out of the way of daytime reptiles and dinosaurs. This long nocturnal bottleneck is thought to explain why many mammals still rely on smell, hearing and whiskers more than sight, and why most see fewer colours than birds and reptiles. Studies of eye sockets hint that night activity began even earlier among their synapsid ancestors. Only after the dinosaurs died out did many mammals shift to daytime.",
       "task": {
         "kind": "escape",
@@ -4128,7 +4128,7 @@
         "deep_sleep"
       ],
       "unlocksGenes": [],
-      "description": "REM sleep that consolidates memories (mammals, birds).",
+      "description": "REM sleep that consolidates memories.",
       "lore": "In rapid-eye-movement or REM sleep the brain becomes almost as active as when awake, the eyes dart under closed lids and most muscles go limp, so the vivid dreams of this stage are not acted out. It is found in mammals and birds; the platypus shows unusually large amounts of it. In sleeping rats, the brain cells that fired while running a maze replay the same pattern, which supports a role for sleep in memory. REM-like phases have also been described in bearded dragons and cuttlefish, but whether they are the same thing is debated.",
       "task": {
         "kind": "heal",
@@ -4150,7 +4150,7 @@
         "deep_sleep"
       ],
       "unlocksGenes": [],
-      "description": "One half of the brain sleeps while the other keeps watch (dolphins, ducks).",
+      "description": "One half of the brain sleeps while the other keeps watch.",
       "lore": "In unihemispheric sleep one half of the brain shows the slow waves of deep sleep while the other stays awake, and the eye linked to the waking half usually stays open. Dolphins and other toothed whales sleep this way so they can keep surfacing to breathe and watch for danger, and fur seals do it when resting at sea. Mallards sleeping at the end of a row keep the outward-facing eye open more often, turning one half of the brain into a lookout. Frigatebirds use it in flight.",
       "task": {
         "kind": "escape",
@@ -4196,7 +4196,7 @@
         "roosting"
       ],
       "unlocksGenes": [],
-      "description": "Resting upside down, ready to drop into flight (bats).",
+      "description": "Resting upside down, ready to drop into flight.",
       "lore": "Bats rest upside down, hanging by the claws of their hind feet. A tendon-locking mechanism in the toes keeps them clenched without muscular effort, so a bat can sleep, and even stay hanging after death, without tiring. Since their wings cannot easily lift them from the ground, dropping from a perch is the quickest way into flight, and hanging lets them use ceilings of caves and tree hollows out of reach of predators. The earliest known bats, such as Onychonycteris, come from the Paleogene.",
       "task": {
         "kind": "defend",
@@ -4244,7 +4244,7 @@
         "shelter_resting"
       ],
       "unlocksGenes": [],
-      "description": "Sheltering in a den through the cold months (bears).",
+      "description": "Sheltering in a den through the cold months.",
       "lore": "Bears spend the cold months in dens dug into hillsides, under tree roots or in caves, living for up to half a year without eating, drinking or passing urine. Unlike small hibernators, their body temperature drops only a few degrees, and they recycle the nitrogen in urea to save muscle and lose little bone strength. Pregnant females give birth to tiny cubs in the den and nurse them until spring. Caves across Europe hold the bones of thousands of cave bears that died during their winter sleep in the Quaternary.",
       "task": {
         "kind": "famine",
@@ -4271,7 +4271,7 @@
         "roosting"
       ],
       "unlocksGenes": [],
-      "description": "Building a fresh bed in the trees every night (great apes).",
+      "description": "Building a fresh bed in the trees every night.",
       "lore": "Chimpanzees, bonobos, gorillas and orangutans build a fresh sleeping platform almost every evening, bending and weaving branches into a springy bed in a few minutes. Orangutans sometimes add pillows, blankets and leafy roofs against rain, while heavy gorillas often nest on the ground. In Uganda chimpanzees prefer the firm, springy wood of one particular tree. A raised nest probably helps them sleep more soundly, away from predators and biting insects, and nest building may have begun with the great apes of the Neogene.",
       "task": {
         "kind": "build",
@@ -4298,7 +4298,7 @@
         "half_brain_sleep"
       ],
       "unlocksGenes": [],
-      "description": "Sleeping in flight (swifts, frigatebirds).",
+      "description": "Sleeping in flight.",
       "lore": "A few birds spend so long in the air that they must sleep while flying. Tiny data loggers showed that some common swifts stay airborne for ten months without landing, and alpine swifts for over six months. Brain recordings from great frigatebirds over the ocean revealed that they sleep in bursts of a few seconds, mostly while circling upward in rising air, sometimes with one half of the brain and sometimes with both, totalling well under an hour a day. On land the same birds sleep for hours.",
       "task": {
         "kind": "item",
@@ -4324,7 +4324,7 @@
         "communal_roosts"
       ],
       "unlocksGenes": [],
-      "description": "One keeps watch while the rest sleep or feed (meerkats).",
+      "description": "One keeps watch while the rest sleep or feed.",
       "lore": "In some social animals one member stands guard on a high point while the others feed, rest or dig. A meerkat sentinel climbs a bush or termite mound and gives a soft, steady watchman's song while all is quiet, then distinct alarm calls for birds of prey and for ground predators. Sentinels are usually animals that have already eaten their fill, so guarding may serve their own safety as much as the group's. Dwarf mongooses, Arabian babblers and Florida scrub jays also post sentinels.",
       "task": {
         "kind": "defend",
@@ -4347,7 +4347,7 @@
         "communal_roosts"
       ],
       "unlocksGenes": [],
-      "description": "Floating together, holding on to each other or to kelp (sea otters).",
+      "description": "Floating together, holding on to each other or to kelp.",
       "lore": "Sea otters rest floating on their backs in groups called rafts, which in places can number in the hundreds. To avoid drifting apart or out to sea while they sleep, they often wrap themselves in strands of kelp anchored to the seabed, and mothers and pups, or partners, may hold paws. Lacking blubber, otters depend on extremely dense fur and spend much of their resting time grooming it to keep air trapped in it. Seabirds such as puffins and shearwaters also gather in rafts on the water to rest.",
       "task": {
         "kind": "heal",

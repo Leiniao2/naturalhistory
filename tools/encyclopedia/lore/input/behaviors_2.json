@@ -8,7 +8,7 @@
   "needs": [
    "Egg Guarding"
   ],
-  "description": "Sheltering eggs and fry in the mouth (cichlids)."
+  "description": "Sheltering eggs and young in the mouth."
  },
  {
   "kind": "behavior",
@@ -30,7 +30,7 @@
   "needs": [
    "Feeding the Young"
   ],
-  "description": "Tricking others into raising your chicks (cuckoos)."
+  "description": "Tricking others into raising your young."
  },
  {
   "kind": "behavior",
@@ -94,7 +94,7 @@
   "needs": [
    "Schooling"
   ],
-  "description": "Moving and feeding in herds (dinosaurs)."
+  "description": "Moving and feeding in herds."
  },
  {
   "kind": "behavior",
@@ -105,7 +105,7 @@
   "needs": [
    "Family Groups"
   ],
-  "description": "Sterile workers serve a breeding queen (termites, ants)."
+  "description": "Sterile workers serve a breeding queen."
  },
  {
   "kind": "behavior",
@@ -171,7 +171,7 @@
   "needs": [
    "Castes"
   ],
-  "description": "A colony acting as one body (army ants)."
+  "description": "A colony acting as one body."
  },
  {
   "kind": "behavior",
@@ -193,7 +193,7 @@
   "needs": [
    "Coalitions"
   ],
-  "description": "Groups split and merge day by day (chimpanzees, elephants)."
+  "description": "Groups split and merge day by day."
  },
  {
   "kind": "behavior",
@@ -204,7 +204,7 @@
   "needs": [
    "Social Grooming"
   ],
-  "description": "Helping those who help you (vampire bats sharing blood)."
+  "description": "Helping those who help you."
  },
  {
   "kind": "behavior",
@@ -237,7 +237,7 @@
   "needs": [
    "Matriarchs"
   ],
-  "description": "Behaviour passed down the generations (whale songs, chimp tool kits)."
+  "description": "Behaviour passed down the generations."
  },
  {
   "kind": "behavior",
@@ -280,7 +280,7 @@
   "needs": [
    "Aggression"
   ],
-  "description": "Sessile animals fight for space by overgrowing or stinging their neighbours (corals)."
+  "description": "Sessile animals fight for space by overgrowing or stinging their neighbours."
  },
  {
   "kind": "behavior",
@@ -379,7 +379,7 @@
   "needs": [
    "Male Combat"
   ],
-  "description": "Dome-headed clashes (pachycephalosaurs, later rams)."
+  "description": "Rivals ram each other head-on."
  },
  {
   "kind": "behavior",
@@ -390,7 +390,7 @@
   "needs": [
    "Aggression"
   ],
-  "description": "The strongest chick kills its nestmates (eagles, boobies)."
+  "description": "The strongest of a brood kills its siblings."
  },
  {
   "kind": "behavior",
@@ -401,7 +401,7 @@
   "needs": [
    "Aggression"
   ],
-  "description": "Robbing other animals of their catch (skuas)."
+  "description": "Robbing other animals of their catch."
  },
  {
   "kind": "behavior",
@@ -423,18 +423,18 @@
   "needs": [
    "Harems"
   ],
-  "description": "A male taking over a group kills his rival's young (lions)."
+  "description": "A male taking over a group kills his rival's young."
  },
  {
   "kind": "behavior",
   "id": "antler_tournaments",
-  "name": "Antler Tournaments",
+  "name": "Trials of Strength",
   "branch": "Agonistic Behaviour",
   "from": "Neogene",
   "needs": [
    "Male Combat"
   ],
-  "description": "Ritual antler fights (deer)."
+  "description": "Rivals lock horns or heads and shove to test strength."
  },
  {
   "kind": "behavior",
@@ -456,7 +456,7 @@
   "needs": [
    "Territoriality"
   ],
-  "description": "Groups patrol and raid the edges of their range (chimpanzees, wolves)."
+  "description": "Groups patrol and raid the edges of their range."
  },
  {
   "kind": "behavior",
