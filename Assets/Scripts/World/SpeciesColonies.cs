@@ -1163,7 +1163,7 @@ namespace NaturalHistory.World
                         member.axis  = level ? Vector3.up : new Vector3(R(-1f, 1f), 1f, R(-1f, 1f)).normalized;
                         member.baseRotation = level ? Quaternion.Euler(0f, R(0f, 360f), 0f) : Quaternion.identity;
                         // protists swim with their flagella or crawl on pseudopods (ColonyGroup.Microbes)
-                        member.microbe = ColonyGroup.MicrobeOf(def, body, out oozes, out member.swimAxis);
+                        member.microbe = ColonyGroup.MicrobeOf(def, body, out oozes, out member.swimAxis, out member.microbeRolls);
                         if (member.microbe == ColonyGroup.Microbe.None) break;
                         member.radius   = colonyRadius * 1.1f;
                         member.lashRate = FlagellaMeshes.Rate(body);

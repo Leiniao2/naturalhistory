@@ -132,6 +132,7 @@ namespace NaturalHistory.World
             // Single cells that swim with flagella or crawl on pseudopods (ColonyGroup.Microbes)
             public Microbe microbe;
             public Vector3 swimAxis = Vector3.forward; // the way it swims, in its mesh's space
+            public bool    microbeRolls;               // a free swimmer: rolls about that axis on the move
             public float   lashRate;                   // its flagella's beats per second
             public float   turnTo;                     // the heading it is turning to
             public bool    microbeInit;
