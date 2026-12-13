@@ -282,16 +282,17 @@ namespace NaturalHistory.World
             _                                   => Vector3.zero,
         };
 
-        public static string Name(Niche niche) => Loc.T(niche switch
+        // bounds: with the size limit of the size-bound niches ("Microbes (<1 cm)")
+        public static string Name(Niche niche, bool bounds = true) => Loc.T(niche switch
         {
-            Niche.Microbe      => "Microbes (<1 cm)",
+            Niche.Microbe      => bounds ? "Microbes (<1 cm)" : "Microbes",
             Niche.Herbivore    => "Herbivores",
             Niche.Carnivore    => "Carnivores",
             Niche.Scavenger    => "Scavengers",
             Niche.Pollinator   => "Pollinators",
             Niche.SeaSurface   => "Sea surface",
             Niche.Underground  => "Underground",
-            Niche.Plankton     => "Plankton (<1 cm)",
+            Niche.Plankton     => bounds ? "Plankton (<1 cm)" : "Plankton",
             Niche.FilterFeeder => "Filter feeders",
             Niche.Predator     => "Predators",
             Niche.Benthic      => "Bottom dwellers",

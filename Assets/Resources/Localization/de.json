@@ -36971,6 +36971,30 @@
   {
    "k": "Splashing in water to clean the body coat.",
    "v": "Im Wasser planschen, um das Körperkleid zu reinigen."
+  },
+  {
+   "k": "{0} m",
+   "v": "{0} m"
+  },
+  {
+   "k": "{0} cm",
+   "v": "{0} cm"
+  },
+  {
+   "k": "{0} mm",
+   "v": "{0} mm"
+  },
+  {
+   "k": "{0} µm",
+   "v": "{0} µm"
+  },
+  {
+   "k": "Microbes",
+   "v": "Mikroben"
+  },
+  {
+   "k": "Plankton",
+   "v": "Plankton"
   }
  ]
 }

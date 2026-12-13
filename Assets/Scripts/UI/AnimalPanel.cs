@@ -100,14 +100,14 @@ namespace NaturalHistory.UI
             var owner = g.Owner == null ? Loc.T("Wild") : g.Owner.IsHuman ? Loc.T("Yours") : Loc.T(g.Owner.Name);
             var lines = new List<string>
             {
-                Loc.F("Niche: {0}", Niches.Name(g.Niche)),
+                Loc.F("Niche: {0}", Niches.Name(g.Niche, bounds: false)), // the size line below says how small
                 Loc.F("Owner: {0}", owner),
                 Loc.F("HP {0}/{1}  ·  Attack {2}  ·  Defense {3}  ·  Actions {4}", UnityEngine.Mathf.CeilToInt(g.Hp), g.MaxHp, g.Stats.attack, g.Stats.defense, g.MaxActions),
             };
             if (!string.IsNullOrEmpty(def.diet)) lines.Add(Loc.F("Diet: {0}", Loc.T(def.diet)));
             lines.Add(Diets.Describe(def));
             if (Diets.Starving(g)) lines.Add(Loc.F("No food on its tile or next to it: loses {0}% HP a turn", Mathf.RoundToInt(Diets.StarveLoss * 100f)));
-            if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", FormatSize(def.sizeCm)));
+            if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", SizeOf(def)));
             if (def.habitats != null && def.habitats.Count > 0)
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(h => HabitatName(h)))));
             var status = Abilities.Status(g);
@@ -122,11 +122,26 @@ namespace NaturalHistory.UI
         internal static string HabitatName(string habitat) =>
             System.Enum.TryParse(habitat, out TerrainKind kind) ? EraFlora.DisplayName(kind) : habitat;
 
-        internal static string FormatSize(float cm) => cm switch
+        // The measured range when the data has one (sizeRange, e.g. "5–7 µm"), else its size
+        internal static string SizeOf(SpeciesDefinition def) =>
+            def.sizeRange is { Length: 2 } r && r[0] > 0f && r[1] >= r[0] ? FormatSize(r[0], r[1]) : FormatSize(def.sizeCm);
+
+        internal static string FormatSize(float cm) => FormatSize(cm, cm);
+
+        // A size, or a range in one unit: m, cm, mm, or µm for what only a microscope shows; the unit
+        // the lower end reads at least 1 in, unless the upper end would reach 1000 ("2–16 mm", "0.2–1 mm")
+        private static readonly (string key, float scale, float from)[] Units =
+            { ("{0} µm", 10000f, 0f), ("{0} mm", 10f, 0.1f), ("{0} cm", 1f, 1f), ("{0} m", 0.01f, 100f) };
+
+        internal static string FormatSize(float minCm, float maxCm)
         {
-            >= 100f => Loc.F("{0:0.#} m", cm / 100f),
-            >= 1f   => Loc.F("{0:0.#} cm", cm),
-            _       => Loc.F("{0:0.##} mm", cm * 10f),
-        };
+            int u = Units.Length - 1;
+            while (u > 0 && minCm < Units[u].from) u--;
+            while (u < Units.Length - 1 && maxCm * Units[u].scale >= 1000f) u++;
+            var (key, scale, _) = Units[u];
+            static string Num(float v) => v.ToString(v >= 100f ? "0" : v >= 10f ? "0.#" : "0.##");
+            string lo = Num(minCm * scale), hi = Num(maxCm * scale);
+            return Loc.F(key, lo == hi ? hi : $"{lo}–{hi}");
+        }
     }
 }

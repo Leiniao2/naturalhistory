@@ -761,7 +761,7 @@ namespace NaturalHistory.UI
                 lines.Add(Loc.F("Builds: {0} ({1})", Loc.T(work.name), Bioworks.Effects(work)));
             var wrecks = Bioworks.All.Where(w => Bioworks.Wrecks(def, w)).Select(w => Loc.T(w.name)).ToList();
             if (wrecks.Count > 0) lines.Add(Loc.F("Wrecks: {0}", string.Join(", ", wrecks)));
-            if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", AnimalPanel.FormatSize(def.sizeCm)));
+            if (def.sizeCm > 0f) lines.Add(Loc.F("Size: {0}", AnimalPanel.SizeOf(def)));
             if (def.habitats is { Count: > 0 })
                 lines.Add(Loc.F("Habitats: {0}", string.Join(", ", def.habitats.Select(AnimalPanel.HabitatName))));
             statsLabel.text = Linked(string.Join("\n", lines), null);
