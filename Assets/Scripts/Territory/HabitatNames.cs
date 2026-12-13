@@ -49,13 +49,16 @@ namespace NaturalHistory.Territory
         private enum Realm { Land, Sea, Lake }
 
         // Best match for `area` (the center hex first, then its neighbours) among the faction's names
-        // not in `taken`; `fallback` if none fits. A name has to make sense where the center is:
+        // not in `taken`. A name should make sense where the center is:
         //  - it suits the center hex's realm: at sea it is a sea, reef or coast; on a lake a lake or
         //    wetland; on land a land name (never a pure sea, nor a lake without one in the area)
         //  - best, every one of its tags is found in the area; else at least half of them, but no
         //    water it names (ocean, reef, lake, coast) may be missing
         // Within the better of the two, the score per name is the matching hexes summed over its
         // tags, divided by the number of tags; ties go to the name listed first (the better-known one).
+        // If none fits, the closest of the faction's names still free (one of the right realm first),
+        // and once all are taken the first one numbered (II, III...): every center has a real place
+        // name. `fallback` only for a faction without names.
         public static string Pick(string factionId, IReadOnlyList<HexCell> area, ISet<string> taken, string fallback)
         {
             EnsureLoaded();
@@ -82,7 +85,23 @@ namespace NaturalHistory.Territory
                 float score = entry.tags.Sum(t => counts.TryGetValue(t, out int c) ? c : 0) / (float)entry.tags.Count;
                 if (tier > bestTier || (tier == bestTier && score > bestScore)) { bestTier = tier; bestScore = score; best = entry.name; }
             }
-            return best ?? fallback;
+            if (best != null) return best;
+            // none fits: the closest free one, of the right realm if any
+            float closest = -1f;
+            foreach (var entry in names)
+            {
+                if (string.IsNullOrEmpty(entry.name) || taken.Contains(entry.name)) continue;
+                var tags = entry.tags ?? new List<string>();
+                float score = (Suits(tags, realm, counts) ? 1000f : 0f) + tags.Sum(t => counts.TryGetValue(t, out int c) ? c : 0);
+                if (score > closest) { closest = score; best = entry.name; }
+            }
+            if (best != null) return best;
+            var first = names.FirstOrDefault(n => !string.IsNullOrEmpty(n.name))?.name;
+            if (first == null) return fallback;
+            string[] numerals = { "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
+            foreach (var n in numerals)
+                if (!taken.Contains($"{first} {n}")) return $"{first} {n}";
+            return fallback;
         }
 
         private static readonly HashSet<string> WaterTags = new() { "ocean", "reef", "lake", "coast" };

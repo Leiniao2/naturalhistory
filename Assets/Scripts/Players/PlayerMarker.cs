@@ -182,6 +182,29 @@ namespace NaturalHistory.Players
             go.AddComponent<FaceCamera>();
             return mesh;
         }
+
+        // A dark outline round a label (eight copies of it a little out of place, drawn behind it),
+        // so light text reads on light ground; call after its text, size and style are set
+        public static void Outline(TextMesh label, Color color, float width = 0.06f)
+        {
+            var main = label.GetComponent<MeshRenderer>();
+            main.sortingOrder = 1;
+            float d = width * label.characterSize * label.fontSize * 0.1f;
+            for (int i = 0; i < 8; i++)
+            {
+                float a = i * Mathf.PI / 4f;
+                var go = new GameObject("Outline");
+                go.transform.SetParent(label.transform, false);
+                go.transform.localPosition = new Vector3(Mathf.Cos(a) * d, Mathf.Sin(a) * d, 0.001f);
+                var copy = go.AddComponent<TextMesh>();
+                copy.font = label.font; copy.text = label.text; copy.fontSize = label.fontSize;
+                copy.characterSize = label.characterSize; copy.fontStyle = label.fontStyle;
+                copy.anchor = label.anchor; copy.alignment = label.alignment; copy.color = color;
+                var r = go.GetComponent<MeshRenderer>();
+                r.sharedMaterial = main.sharedMaterial;
+                r.sortingOrder = 0;
+            }
+        }
     }
 
     // Keeps a label turned toward the camera

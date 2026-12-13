@@ -441,6 +441,7 @@ namespace NaturalHistory.Territory
 
         // A center founded or destroyed, for the human player to hear about (the message and where)
         public static event Action<string, HexCell> Reported;
+        public static event Action<HabitatCenter, SpeciesDefinition> Founded; // any player's, and the species that settled (the turn log)
 
         private List<HexCell> CoreOf(HexCell cell)
         {
@@ -529,6 +530,7 @@ namespace NaturalHistory.Territory
             var owner = group.Owner;
             var cell  = group.Cell;
             var layer = group.HoldLayer;
+            var founder = group.Definition;
             Progression.TreeTasks.Count(group, "found"); // for its species' item tasks
             bool keeps = Keeps(group);
             int cost = keeps ? EvolutionManager.Instance.FoundCost(group) : 0;
@@ -547,6 +549,7 @@ namespace NaturalHistory.Territory
             var center = CenterAt(cell, layer);
             var name = Loc.T(center?.Name ?? "");
             int income = center != null ? IncomeOf(center) : 0;
+            if (center != null) Founded?.Invoke(center, founder);
             message = !owner.IsHuman ? null
                     : keeps ? Loc.F("{0} founded (−{1} EP), and the group stays: +{2} EP a turn", name, cost, income)
                     : Loc.F("{0} founded: +{1} EP a turn", name, income);
@@ -783,14 +786,17 @@ namespace NaturalHistory.Territory
 
         // Center name, lying on the near (south) side of the center hex so it doesn't cover the
         // banner or the player's unit. A child of the cell, so it follows the east–west wrap.
+        // The center's name under its tile: white, larger than before and bold, with a dark outline
+        // (PlayerMarker.Outline) so it reads over any ground, animal or plant
         private static GameObject CreateLabel(HexCell cell, string text, Color color, int line = 0)
         {
             var label = PlayerMarker.CreateLabel(cell.transform, text, color, cell.SurfaceHeight + 0.08f);
             label.gameObject.name = "HabitatName";
-            label.transform.localPosition += new Vector3(0f, 0f, -0.42f - 0.16f * line);
-            label.characterSize = 0.02f;
-            label.fontStyle     = FontStyle.Italic;
+            label.transform.localPosition += new Vector3(0f, 0f, -0.42f - 0.22f * line);
+            label.characterSize = 0.03f;
+            label.fontStyle     = FontStyle.Bold;
             label.color         = Color.white;
+            PlayerMarker.Outline(label, new Color(0.05f, 0.07f, 0.08f, 0.9f));
             return label.gameObject;
         }
     }
