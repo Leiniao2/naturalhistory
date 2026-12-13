@@ -1006,7 +1006,7 @@ namespace NaturalHistory.World
 
         // Map size from real length before the age's zoom: the cube root of length, anything under
         // MinLengthCm (microbes, mites, tiny worms) counted as that long
-        private const float MinLengthCm = 1f;
+        private const float MinLengthCm = 0.1f;
         // (`share`: of its length, a coiled snake's coil)
         private static float LengthSpan(SpeciesDefinition def, float share = 1f) =>
             SizeSpanPerMetre * Mathf.Pow(Mathf.Max(def.sizeCm * share, MinLengthCm) / 100f, 1f / 3f);

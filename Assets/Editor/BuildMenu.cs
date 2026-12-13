@@ -44,6 +44,23 @@ namespace NaturalHistory.Editor
             return Build(BuildTarget.StandaloneWindows64, path);
         }
 
+        // Only one Mac app is kept under Builds/, the one just built, so an old copy (moved or
+        // duplicated in Finder: "Natural History 3.app") can't be opened by mistake
+        static void RemoveOtherApps(string keep)
+        {
+            var root = Path.GetFullPath(BuildRoot);
+            var kept = Path.GetFullPath(keep).TrimEnd(Path.DirectorySeparatorChar);
+            if (!Directory.Exists(root)) return;
+            foreach (var app in Directory.GetDirectories(root, "*.app", SearchOption.AllDirectories))
+            {
+                var full = Path.GetFullPath(app).TrimEnd(Path.DirectorySeparatorChar);
+                if (full == kept || full.StartsWith(kept + Path.DirectorySeparatorChar)) continue;
+                if (!Directory.Exists(full)) continue; // inside one already removed
+                Directory.Delete(full, true);
+                Debug.Log($"[BuildMenu] Removed old build {full}");
+            }
+        }
+
         static bool Build(BuildTarget target, string path)
         {
             PanelSettingsAsset.Ensure(); // the menus' text needs it (see PanelSettingsAsset)
@@ -67,6 +84,7 @@ namespace NaturalHistory.Editor
             {
                 Debug.Log($"[BuildMenu] {target} build succeeded: {Path.GetFullPath(path)} " +
                           $"({summary.totalSize / (1024 * 1024)} MB, {summary.totalTime.TotalSeconds:F0}s)");
+                if (target == BuildTarget.StandaloneOSX) RemoveOtherApps(path);
                 if (!Application.isBatchMode) EditorUtility.RevealInFinder(path);
                 return true;
             }
