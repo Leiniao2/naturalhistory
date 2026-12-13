@@ -3,8 +3,8 @@ Procedural low-poly Burgessochaeta setigera (Burgess Shale polychaete worm).
 
 A slim bristle worm of about two dozen segments in a gentle wave; each segment
 carries a pair of fleshy parapodia with two fan-shaped bundles of long, fine
-chaetae (bristles) splaying sideways; a small rounded head lobe with a pair of
-long, thin tentacles curving forward. Ochre-pink body, pale golden bristles.
+chaetae (bristles) in narrow broom-like tufts swept slightly back; a small rounded head lobe
+with a pair of long, thin tentacles held forward, close together. Ochre-pink body, pale golden bristles.
 Faces -Y, pivot at the body centre (Swim).
 
 Output: Assets/Resources/Models/Species/Burgessochaeta.fbx
@@ -29,7 +29,7 @@ Y0, Y1, SEG = -0.5, 0.55, 24
 
 
 def wave_x(y):
-    return 0.06 * math.sin(y * 5.5)
+    return 0.085 * math.sin(y * 5.5)
 
 
 def build():
@@ -40,7 +40,7 @@ def build():
         y = Y0 + (Y1 - Y0) * i / n
         t = i / n
         pts.append((wave_x(y), y, 0.0))
-        radii.append(0.04 * (1 - 0.6 * t ** 2) * (0.85 if i % 2 == 0 else 1.0))
+        radii.append(0.035 * (1 - 0.6 * t ** 2) * (0.92 if i % 2 == 0 else 1.0))
     radii[-1] = 0.0
     mb.add(nh.tube(pts, radii, sides=8, scale_xy=(1.0, 0.75)),
            ec.banded(BODY, BODY_DARK, BELLY, Y0, (Y1 - Y0) / SEG, amount=0.6))
@@ -48,23 +48,28 @@ def build():
     for i in range(SEG):
         t = (i + 0.5) / SEG
         y = Y0 + (Y1 - Y0) * t
-        r = 0.04 * (1 - 0.6 * t ** 2)
+        r = 0.035 * (1 - 0.6 * t ** 2)
         x0 = wave_x(y)
-        dx = 0.33 * math.cos(y * 5.5)  # body direction (slope of the wave)
+        dx = 0.085 * 5.5 * math.cos(y * 5.5)  # body direction (slope of the wave)
         for s in (-1, 1):
             root = Vector((x0 + s * r * 0.8, y, 0.0))
-            tip = root + Vector((s * 0.04, -s * 0.04 * dx * 0, 0.0))
+            tip = root + Vector((s * 0.045, 0.0, 0.0))
             mb.add(nh.tube([root, tip], [0.016, 0.01], sides=5), PARA)
-            for k in range(5):
-                for lvl in (-1, 1):
-                    a = math.radians(-35 + 17.5 * k)
-                    d = Vector((s * math.cos(a), math.sin(a) * 0.6, lvl * 0.25)).normalized()
-                    mb.add(nh.tube([tip, tip + d * (0.09 * (1 - 0.4 * t))], [0.0035, 0.0], sides=3, cap_start=False),
+            # two narrow broom-like tufts per parapodium (notopodial above, neuropodial below),
+            # long and swept a little back, as in the fossils and the ROM reconstruction
+            fwd = Vector((dx, 1.0, 0.0)).normalized()
+            out = Vector((s * fwd.y, -s * fwd.x, 0.0))
+            for lvl in (-1, 1):
+                for k in range(6):
+                    a = math.radians(-16 + 32 * k / 5)
+                    d = (out * math.cos(a) + fwd * (math.sin(a) + 0.28) + Vector((0, 0, lvl * 0.3))).normalized()
+                    L = 0.13 * (1 - 0.35 * t) * (0.85 + 0.15 * math.cos(k * 1.3))
+                    mb.add(nh.tube([tip, tip + d * L], [0.003, 0.0], sides=3, cap_start=False),
                            CHAETA, smooth=False)
     for s in (-1, 1):
         b = Vector((wave_x(Y0) + s * 0.015, Y0 - 0.06, 0.01))
-        mb.add(nh.tube([b, b + Vector((s * 0.04, -0.1, 0.02)), b + Vector((s * 0.1, -0.2, 0.0)),
-                        b + Vector((s * 0.12, -0.28, -0.02))], [0.008, 0.006, 0.004, 0.0], sides=4), BODY)
+        mb.add(nh.tube([b, b + Vector((s * 0.012, -0.08, 0.015)), b + Vector((s * 0.03, -0.16, 0.01)),
+                        b + Vector((s * 0.05, -0.22, -0.005))], [0.0055, 0.0045, 0.003, 0.0], sides=5), BODY)
     return ec.centre(mb.to_object("Burgessochaeta", roughness=0.45))
 
 

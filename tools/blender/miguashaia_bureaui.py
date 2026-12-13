@@ -25,61 +25,66 @@ from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_early_fish as ef  # noqa: E402
 import nh_dev_fish as df  # noqa: E402
+import titanichthys_agassizi as ta  # noqa: E402  (aerofoil fins: foil, crescent)
 
 NAME = "Miguashaia"
 
-BACK = (0.10, 0.14, 0.22)
-FLANK = (0.20, 0.28, 0.40)
-BELLY = (0.50, 0.58, 0.66)
-BLOTCH = (0.86, 0.88, 0.84)
-HEAD = (0.22, 0.30, 0.42)
-HEAD_TOP = (0.12, 0.16, 0.24)
-SUTURE = (0.16, 0.14, 0.09)
+BACK = (0.16, 0.22, 0.24)
+FLANK = (0.34, 0.42, 0.40)
+BELLY = (0.74, 0.74, 0.62)
+BLOTCH = (0.80, 0.78, 0.40)
+HEAD = (0.36, 0.42, 0.42)
+HEAD_TOP = (0.18, 0.24, 0.26)
+SUTURE = (0.14, 0.14, 0.10)
 MOUTH = (0.10, 0.07, 0.05)
 TOOTH = (0.92, 0.88, 0.76)
-FIN = (0.16, 0.22, 0.32)
-FIN_EDGE = (0.44, 0.54, 0.64)
-RAY = (0.06, 0.08, 0.12)
+FIN = (0.56, 0.34, 0.28)
+FIN_EDGE = (0.70, 0.34, 0.28)
+RAY = (0.32, 0.18, 0.14)
 
+# Coelacanth trunk (Bogdanov restoration of M. bureaui, Commons "Miguashaia DB112"; living
+# Latimeria for the cross-section): depth ~0.24 of the length at the first dorsal, width
+# ~0.6 of the depth, head ~0.25 of the length with a deep, blunt snout; long tapering
+# peduncle, the axis rising a little into the heterocercal tail.
 PROF = ef.Profile([
-    (-0.80, 0.012, 0.030, 0.020, -0.012),
-    (-0.76, 0.052, 0.090, 0.070, -0.010),
-    (-0.68, 0.090, 0.140, 0.120, -0.006),
-    (-0.56, 0.114, 0.180, 0.165, 0.000),
-    (-0.40, 0.120, 0.200, 0.190, 0.004),
-    (-0.20, 0.112, 0.190, 0.180, 0.006),
-    (0.00, 0.094, 0.160, 0.150, 0.010),
-    (0.20, 0.064, 0.110, 0.100, 0.016),
-    (0.36, 0.040, 0.066, 0.060, 0.024),
-    (0.52, 0.022, 0.034, 0.030, 0.034),
-    (0.70, 0.010, 0.014, 0.012, 0.046),
-    (0.80, 0.002, 0.003, 0.003, 0.052),
-], power=lambda y: 2.4 if y < -0.45 else 2.1)
+    (-0.80, 0.014, 0.018, 0.022, -0.050),
+    (-0.775, 0.042, 0.050, 0.060, -0.048),
+    (-0.72, 0.070, 0.084, 0.098, -0.038),
+    (-0.62, 0.094, 0.124, 0.136, -0.022),
+    (-0.48, 0.110, 0.166, 0.164, -0.006),
+    (-0.30, 0.118, 0.198, 0.178, 0.004),
+    (-0.10, 0.108, 0.180, 0.162, 0.008),
+    (0.10, 0.086, 0.140, 0.126, 0.014),
+    (0.28, 0.060, 0.096, 0.086, 0.024),
+    (0.44, 0.038, 0.058, 0.052, 0.040),
+    (0.60, 0.022, 0.032, 0.028, 0.062),
+    (0.72, 0.010, 0.014, 0.012, 0.082),
+    (0.80, 0.002, 0.003, 0.003, 0.096),
+], power=2.05)
 
-Y_HEAD = -0.46
+Y_HEAD = -0.40
 
 
 def mouth_z(y):
-    return PROF.CZ(y) - PROF.HB(y) * 0.25
+    return PROF.CZ(y) - PROF.HB(y) * 0.35
 
 
 def head_color(co, n):
     u, v = PROF.rel(co)
     c = nh.lerp(HEAD, HEAD_TOP, nh.smoothstep(0.0, 0.9, v))
-    c = nh.lerp(c, BELLY, nh.smoothstep(-0.3, -0.85, v) * 0.6)
+    c = nh.lerp(c, BELLY, nh.smoothstep(-0.3, -0.85, v) * 0.7)
     phi = ef.phi_of(PROF, co)
-    seeds = [(-0.74, 0.3), (-0.64, 0.25), (-0.56, 0.3), (-0.50, 0.9), (-0.58, 1.4), (-0.50, 1.8), (-0.66, 1.9)]
-    c = nh.lerp(c, SUTURE, 0.6 * ef.plates(seeds, co.y, phi, sy=1.0, sphi=0.06, width=0.010))
-    # gill cover edge
-    c = nh.lerp(c, SUTURE, 0.8 * (1.0 - nh.smoothstep(0.004, 0.012, abs(co.y - (Y_HEAD - 0.015 - 0.02 * abs(v))))))
+    seeds = [(-0.74, 0.3), (-0.64, 0.25), (-0.54, 0.3), (-0.48, 0.9), (-0.56, 1.4), (-0.46, 1.8), (-0.64, 1.9)]
+    c = nh.lerp(c, SUTURE, 0.5 * ef.plates(seeds, co.y, phi, sy=1.0, sphi=0.06, width=0.010))
+    # rounded operculum edge
+    c = nh.lerp(c, SUTURE, 0.8 * (1.0 - nh.smoothstep(0.004, 0.012, abs(co.y - (Y_HEAD - 0.015 - 0.04 * v * v)))))
     return c
 
 
 def scale_color(co, u, v):
     c = ef.countershade(v, BACK, FLANK, BELLY)
-    c = nh.lerp(c, BLOTCH, 0.85 * nh.smoothstep(0.36, 0.46, ef.mottle(co, 26.0, 9.0)))
-    # silvery band along the lateral line
-    return nh.lerp(c, (0.70, 0.68, 0.56), 0.3 * (1.0 - nh.smoothstep(0.03, 0.10, abs(v - 0.05))))
+    # scattered pale yellowish spots (restoration; colours inferred)
+    return nh.lerp(c, BLOTCH, 0.7 * nh.smoothstep(0.40, 0.50, ef.mottle(co, 30.0, 9.0)) * nh.smoothstep(-0.6, 0.0, v))
 
 
 def lobe_paint(t, co):
@@ -87,34 +92,56 @@ def lobe_paint(t, co):
 
 
 def fins(mb):
+    """Coelacanth fin set, all aerofoil sections (ta.foil): a rayed, swept first dorsal over
+    the pectoral-pelvic gap; lobed second dorsal and anal fins opposite each other; lobed
+    leaf-shaped pectorals (low, behind the operculum) and pelvics; heterocercal tail with a
+    narrow epichordal fringe and a larger, back-swept hypochordal lobe, no supplementary lobe."""
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
-    # first dorsal: a tall rayed fan
-    df.web(mb, PROF, -0.24, -0.10, lambda u: (0.08 * u + 0.04, 0.15 * df.bump(u, 0.5, 0.2) + 0.006), rays(6),
-           side=1, n=ef.ray_cols(6), rows=2)
-    # lobed second dorsal and anal fins
-    for side, ang in ((1, math.pi / 2), (-1, -math.pi / 2)):
-        df.lobed_fin(mb, PROF, 1, 0.22, ang, (0.0, 0.75, side * 0.65), 0.15, 0.026, lobe_paint, rays(4),
-                     web_w=0.04, cols=ef.ray_cols(4), toward=(0, 1.0, -side * 0.6))
-    # asymmetric tail: a bigger upper lobe, no central tassel
-    df.web(mb, PROF, 0.42, 0.80, lambda u: (0.14 * u, 0.20 * df.bump(u, 0.8, 0.05) * (1 - 0.1 * u) + 0.005), rays(9),
-           side=1, n=ef.ray_cols(9), rows=3)
-    df.web(mb, PROF, 0.44, 0.76, lambda u: (0.10 * u, -(0.14 * df.bump(u, 0.8, 0.05) + 0.005)), rays(7),
-           side=-1, n=ef.ray_cols(7), rows=3)
+    fpaint = lambda n: (lambda s_, c, co: rays(n)(c, s_, co))  # noqa: E731
+    up = Vector((0, 0, 1))
+    # first dorsal: tall, falcate, rayed
+    y0, y1 = -0.20, -0.04
+    r = Vector((0, y0, PROF.top(y0) - 0.012))
+    lead, trail = ta.crescent(0.26, 0.03, 0.06, y1 - y0, 0.24)
+    ta.foil(mb, r, Vector((0, y1 - y0, PROF.top(y1) - PROF.top(y0))), up, lead, trail,
+            lambda q: 0.026 * (1 - q) + 0.004, fpaint(7), ns=10, nc=8)
+    # lobed second dorsal (+1) and anal (-1)
+    for sgn, y, dv, span in ((1, 0.16, (0, 0.65, 1.0), 0.21), (-1, 0.22, (0, 0.7, -1.0), 0.17)):
+        root = Vector((0, y, (PROF.top(y) - 0.006) if sgn > 0 else (PROF.bot(y) + 0.006)))
+        d = Vector(dv).normalized()
+        ef.lobe(mb, root, root + d * 0.075, 0.030, lobe_paint, sides=10, flat=0.55, up=(0, 1, 0))
+        lead, trail = ta.crescent(span, 0.02, 0.02, 0.11, 0.17)
+        ta.foil(mb, root - Vector((0, 0.03, 0)), Vector((0, 1, 0)), d, lead, trail,
+                lambda q: 0.018 * (1 - q) + 0.003, fpaint(5), ns=10, nc=8)
+    # heterocercal tail: narrow epichordal lobe on the slightly rising axis, larger hypochordal
+    for sgn, y0, h, sw, c0 in ((1, 0.44, 0.10, 0.34, 0.30), (-1, 0.38, 0.20, 0.38, 0.34)):
+        y1 = 0.79
+        z0 = PROF.top(y0) - 0.006 if sgn > 0 else PROF.bot(y0) + 0.006
+        z1 = PROF.top(y1) - 0.002 if sgn > 0 else PROF.bot(y1) + 0.002
+        lead, trail = ta.crescent(h, 0.03, 0.03 if sgn > 0 else -0.03, y1 - y0, sw)
+        span = up * sgn + Vector((0, 0.5 if sgn > 0 else 0.7, 0))
+        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), span, lead, trail,
+                lambda q: 0.020 * (1 - q) + 0.004, fpaint(9), ns=10, nc=12)
     for s in (1, -1):
-        df.lobed_fin(mb, PROF, s, -0.40, -0.5, (0.6, 0.6, -0.35), 0.24, 0.032, lobe_paint, rays(5),
-                     web_w=0.06, cols=ef.ray_cols(5))
-        df.lobed_fin(mb, PROF, s, 0.02, -1.25, (0.45, 0.8, -0.4), 0.17, 0.024, lobe_paint, rays(4),
-                     web_w=0.045, cols=ef.ray_cols(4))
+        for y, ang, dv, lobe_l, r0, span, c0 in ((-0.34, -0.70, (0.75, 0.55, -0.35), 0.09, 0.030, 0.23, 0.11),
+                                                 (0.02, -1.25, (0.30, 0.65, -0.65), 0.08, 0.026, 0.18, 0.10)):
+            root = PROF.point(y, ang, -0.004)
+            root.x *= s
+            d = Vector((dv[0] * s, dv[1], dv[2])).normalized()
+            ef.lobe(mb, root, root + d * lobe_l, r0, lobe_paint, sides=10, flat=0.55)
+            lead, trail = ta.crescent(span, 0.02, -0.04, c0, c0 * 0.45)
+            ta.foil(mb, root + d * 0.012 - Vector((0, 0.014, 0)), Vector((0, 1, 0)), d, lead, trail,
+                    lambda q: 0.016 * (1 - q) + 0.003, fpaint(5), ns=10, nc=8)
 
 
 def build():
     mb = nh.MeshBuilder()
-    ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=16, na=26, grow=0.004)
-    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 44, 20, scale_color, lift=0.004, fade_y=(0.45, 0.75))
+    ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=18, na=28, grow=0.004)
+    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 56, 24, scale_color, lift=0.004, fade_y=(0.50, 0.76))
     fins(mb)
-    ef.mouth_line(mb, PROF, -0.79, -0.58, mouth_z, MOUTH, grow=0.005)
+    ef.mouth_line(mb, PROF, -0.79, -0.60, mouth_z, MOUTH, grow=0.005)
     df.teeth(mb, PROF, -0.78, -0.62, mouth_z, 5, 0.014, TOOTH)
-    ef.surface_eye(mb, PROF, -0.66, 0.50, 0.036, (0.9, -0.3, 0.3), iris=(0.62, 0.70, 0.40))
+    ef.surface_eye(mb, PROF, -0.68, 0.52, 0.030, (0.9, -0.3, 0.3), iris=(0.62, 0.70, 0.40))
     return df.finish(mb, NAME)
 
 

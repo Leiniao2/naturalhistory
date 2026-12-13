@@ -1,11 +1,19 @@
 """
-Procedural Acrophoca longirostris (Late Miocene of Peru) for map colonies:
-the "swan-necked seal", a slender early relative of the monk seals.
+Procedural Acrophoca longirostris (Late Miocene, Pisco Formation of Peru and Bahia Inglesa
+Formation of Chile) for map colonies (Swim style): the "swan-necked seal", a slender basal
+monk seal (Monachinae). See tools/dossiers/animals/acrophoca_longirostris.md.
 
-A seal about 1.5-2 m long with an unusually long neck and a long, narrow,
-pointed snout for snapping fish, a slim body, long fore-flippers and trailing
-hind flippers. Shown with a mottled grey coat, darker above. Adapted from
-allodesmus_kernensis.py. Faces -Y, pivot at the body centre.
+A true (earless) seal about 1.5-1.8 m long: a slim spindle body with round-egg cross-sections;
+a long, thick neck (cervicals ~21% of the vertebral column against 17-19% in living seals) rising
+to a long, low skull with a narrow pointed rostrum (skull ~17% of body length), large eyes
+about 60% of the way back along the skull, no ear flaps; short phocid fore-flippers (a clawed
+paddle held down and back against the chest); large hind flippers trailing behind the stubby
+tail, each widening into a fan whose outer digits are longest (bilobed trailing edge), held in a
+shallow V. Grey above, pale cream below with faint dark spots (colour inferred from monk and
+leopard seals and the Commons life restoration).
+
+Adapted from allodesmus_kernensis.py (lofted body, aerofoil flippers), with phocid limbs.
+Faces -Y, pivot at the body centre (swimmer).
 
 Usage:
   blender --background --python tools/blender/acrophoca_longirostris.py -- [--render out.png]
@@ -18,63 +26,281 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-BACK = (0.22, 0.23, 0.25)
-FLANK = (0.42, 0.43, 0.45)
-BELLY = (0.72, 0.71, 0.68)
-FLIP = (0.15, 0.15, 0.16)
-NOSE = (0.06, 0.05, 0.04)
-WHISKER = (0.85, 0.80, 0.70)
+BACK = (0.26, 0.26, 0.28)
+FLANK = (0.44, 0.43, 0.45)
+BELLY = (0.78, 0.75, 0.68)
+FLIP = (0.33, 0.32, 0.34)
+CLAW = (0.07, 0.06, 0.05)
+NOSE = (0.05, 0.045, 0.04)
+WHISKER = (0.62, 0.60, 0.56)
+
+# body stations: (y, centre z, half-width, half-height up, half-height down)
+# snout tip y=-0.80, tail tip y=+0.53; hind flippers reach ~+0.80 (total ~1.6 units)
+STATIONS = [
+    (-0.802, 0.168, 0.005, 0.005, 0.005),
+    (-0.794, 0.168, 0.016, 0.014, 0.016),
+    (-0.775, 0.168, 0.023, 0.022, 0.025),   # narrow, low rostrum
+    (-0.740, 0.169, 0.029, 0.029, 0.032),
+    (-0.700, 0.171, 0.034, 0.034, 0.036),
+    (-0.665, 0.174, 0.042, 0.041, 0.041),   # in front of the orbits
+    (-0.630, 0.176, 0.056, 0.047, 0.043),   # orbits / zygomatic arches
+    (-0.595, 0.175, 0.064, 0.055, 0.050),   # braincase, widest part of the head
+    (-0.560, 0.168, 0.062, 0.058, 0.056),   # occiput / throat
+    (-0.520, 0.154, 0.060, 0.060, 0.062),   # long neck, rising to the head
+    (-0.470, 0.130, 0.066, 0.068, 0.072),
+    (-0.420, 0.106, 0.073, 0.075, 0.080),
+    (-0.365, 0.080, 0.090, 0.092, 0.098),
+    (-0.300, 0.054, 0.114, 0.114, 0.120),   # shoulders
+    (-0.220, 0.038, 0.134, 0.132, 0.138),
+    (-0.130, 0.030, 0.146, 0.142, 0.146),   # chest
+    (-0.030, 0.028, 0.150, 0.144, 0.146),   # deepest, mid-trunk
+    (0.080, 0.030, 0.140, 0.134, 0.134),
+    (0.190, 0.032, 0.120, 0.114, 0.116),
+    (0.290, 0.036, 0.092, 0.088, 0.086),
+    (0.370, 0.038, 0.068, 0.064, 0.060),    # pelvis
+    (0.440, 0.040, 0.050, 0.044, 0.040),
+    (0.490, 0.041, 0.034, 0.030, 0.027),    # tail base, hind flippers attach
+    (0.520, 0.042, 0.016, 0.014, 0.012),
+    (0.535, 0.042, 0.0, 0.0, 0.0),
+]
+
+
+def _catmull(p0, p1, p2, p3, t):
+    t2, t3 = t * t, t * t * t
+    return tuple(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3)
+                 for a, b, c, d in zip(p0, p1, p2, p3))
+
+
+def _resample(rows, per=4):
+    out = []
+    n = len(rows)
+    for i in range(n - 1):
+        p0, p1, p2, p3 = rows[max(i - 1, 0)], rows[i], rows[i + 1], rows[min(i + 2, n - 1)]
+        for k in range(per):
+            out.append(_catmull(p0, p1, p2, p3, k / per))
+    out.append(rows[-1])
+    return out
+
+
+def _skin(bm, rings, sides):
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1 and len(b) == 1:
+            continue
+        if len(a) == 1:
+            for k in range(sides):
+                bm.faces.new([a[0], b[(k + 1) % sides], b[k]])
+        elif len(b) == 1:
+            for k in range(sides):
+                bm.faces.new([a[k], a[(k + 1) % sides], b[0]])
+        else:
+            for k in range(sides):
+                bm.faces.new([a[k], a[(k + 1) % sides], b[(k + 1) % sides], b[k]])
+    if len(rings[0]) > 1:
+        bm.faces.new(list(reversed(rings[0])))
+    if len(rings[-1]) > 1:
+        bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+
+def loft_body(sides=36):
+    """Closed loft through STATIONS with egg-shaped (ellipse, fuller below) cross-sections."""
+    bm = bmesh.new()
+    rows = _resample(STATIONS, 4)
+    rings = []
+    for (y, zc, hw, hu, hd) in rows:
+        if hw <= 1e-5:
+            rings.append([bm.verts.new((0, y, zc))])
+            continue
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            s, c = math.sin(a), math.cos(a)
+            h = hu if s > 0 else hd
+            w = hw * (1.0 + 0.05 * max(0.0, -s) * (1 - abs(s)))   # flanks bulge a little low down
+            ring.append(bm.verts.new((c * w, y, zc + s * h)))
+        rings.append(ring)
+    _skin(bm, rings, sides)
+    return bm
+
+
+TE_HALF = 0.0055
+
+
+def _naca(x, th):
+    return 5 * th * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4)
+
+
+def foil(stations, n_chord=10):
+    """Aerofoil loft. stations: (leading-edge point, chord vector LE->TE, thickness normal, thickness ratio)."""
+    bm = bmesh.new()
+    xs = [(1 - math.cos(math.pi * i / n_chord)) / 2 for i in range(n_chord + 1)]
+    rings = []
+    for le, ch, nrm, th in stations:
+        le, ch, nrm = Vector(le), Vector(ch), Vector(nrm).normalized()
+        c = ch.length
+        if c < 1e-5:
+            rings.append([bm.verts.new(le)])
+            continue
+        top = [le + ch * x + nrm * max(_naca(x, th) * c, TE_HALF) for x in xs]
+        bot = [le + ch * x - nrm * max(_naca(x, th) * c, TE_HALF) for x in xs]
+        loop = top + list(reversed(bot[1:-1]))
+        rings.append([bm.verts.new(p) for p in loop])
+    _skin(bm, rings, 2 * n_chord)
+    return bm
+
+
+def _smooth_rows(rows, per=3):
+    flat = [tuple(le) + tuple(ch) + tuple(nr) + (th,) for le, ch, nr, th in rows]
+    out = _resample(flat, per)
+    return [(r[0:3], r[3:6], r[6:9], r[9]) for r in out]
+
+
+# fore-flipper axis: from the elbow (inside the chest) down, back and a little out to the tip
+FORE_ROOT = Vector((0.085, -0.255, -0.075))
+FORE_TIP = Vector((0.170, -0.040, -0.180))
+
+
+def fore_flipper(sx):
+    """Short phocid fore-flipper: a clawed paddle held down and back against the chest
+    (free length ~0.19, ~12% of body length; widest at the digits, rounded tip)."""
+    root = Vector((sx * FORE_ROOT.x, FORE_ROOT.y, FORE_ROOT.z))
+    tip = Vector((sx * FORE_TIP.x, FORE_TIP.y, FORE_TIP.z))
+    axis = tip - root
+    # flat side faces out and a little down; chord runs across the paddle from the
+    # leading (front/lower) edge to the trailing (rear/upper) edge
+    nrm = Vector((sx * 1.0, 0.0, -0.35)).normalized()
+    across = axis.cross(nrm).normalized()
+    if across.y < 0:
+        across = -across
+    spec = [  # (t along the axis, chord, thickness ratio)
+        (0.00, 0.070, 0.42),
+        (0.20, 0.068, 0.32),
+        (0.42, 0.072, 0.24),
+        (0.62, 0.078, 0.19),   # digits spread: widest
+        (0.76, 0.072, 0.17),
+        (0.87, 0.056, 0.16),
+        (0.94, 0.036, 0.16),
+        (0.985, 0.014, 0.16),
+        (1.00, 0.0, 0.16),
+    ]
+    rows = []
+    for t, c, th in spec:
+        centre = root + axis * t
+        le = centre - across * (c * 0.40)
+        rows.append((tuple(le), tuple(across * c), tuple(nrm), th))
+    return foil(_smooth_rows(rows[:-1], 3) + [rows[-1]], n_chord=8)
+
+
+def _hind_frame(sx):
+    """Hind flipper: trailing behind, spread ~13 deg out from the midline, its plane tilted
+    ~40 deg (outer edge down) as when the pair sweeps side to side."""
+    along = Vector((sx * 0.22, 1.0, -0.03)).normalized()
+    across = Vector((sx * 1.0, 0.0, -0.85)).normalized()
+    across = (across - along * across.dot(along)).normalized()
+    nrm = along.cross(across).normalized()
+    if nrm.z < 0:
+        nrm = -nrm
+    return along, across, nrm
+
+
+HIND_ROOT_Y = 0.470
+
+
+def hind_flipper(sx):
+    """Hind flipper ~0.30 long, ankle chord 0.05 widening to a 0.15 fan at the digits."""
+    along, across, nrm = _hind_frame(sx)
+    root = Vector((sx * 0.030, HIND_ROOT_Y, 0.040))
+    spec = [  # (distance along, chord, thickness)
+        (0.00, 0.055, 0.55),
+        (0.05, 0.058, 0.42),
+        (0.11, 0.072, 0.28),
+        (0.17, 0.098, 0.19),
+        (0.22, 0.125, 0.15),
+        (0.26, 0.145, 0.13),
+        (0.285, 0.150, 0.12),
+        (0.300, 0.140, 0.12),
+        (0.304, 0.0, 0.12),
+    ]
+    rows = []
+    for d, c, th in spec:
+        centre = root + along * d
+        le = centre - across * (c * 0.5)
+        rows.append((tuple(le), tuple(across * c), tuple(nrm), th))
+    return foil(_smooth_rows(rows[:-1], 3) + [rows[-1]], n_chord=8)
+
+
+def hind_toes(b, sx):
+    """Five digit lobes on the trailing edge, the outer two (I and V) longest: a bilobed fan."""
+    along, across, nrm = _hind_frame(sx)
+    root = Vector((sx * 0.030, HIND_ROOT_Y, 0.040))
+    for k in range(5):
+        u = k / 4.0 - 0.5                      # -0.5 inner edge .. +0.5 outer edge
+        reach = 0.020 + 0.050 * (abs(u) * 2) ** 1.6
+        base = root + along * 0.270 + across * (u * 0.130)
+        p = base + along * (reach * 0.5)
+        n = 6
+        pts = [tuple(base + along * (reach * i / (n - 1))) for i in range(n)]
+        rad = [0.014, 0.0135, 0.013, 0.012, 0.010, 0.006]
+        b.add(nh.tube(pts, rad, sides=8, scale_xy=(1.0, 0.45), ), FLIP)
+        del p
 
 
 def body_parts(b):
-    # spindle body: chest deepest, tapering to the hips
-    pts = [(0, -0.42, 0.02), (0, -0.28, 0.0), (0, -0.05, 0.0), (0, 0.22, 0.0), (0, 0.45, 0.01), (0, 0.60, 0.02)]
-    rad = [0.11, 0.15, 0.16, 0.13, 0.08, 0.045]
-    b.add(nh.tube(pts, rad, sides=18, scale_xy=(1.0, 0.92)), FLANK)
-    # long neck, raised a little
-    b.add(nh.tube([(0, -0.40, 0.02), (0, -0.58, 0.07), (0, -0.74, 0.11), (0, -0.84, 0.12)], [0.11, 0.08, 0.065, 0.06], sides=16), FLANK)
-    # head: rounded cranium, short tapering muzzle
-    b.add(nh.ellipsoid((0, -0.90, 0.12), (0.065, 0.09, 0.062)), FLANK)
-    b.add(nh.tube([(0, -0.94, 0.115), (0, -1.04, 0.10), (0, -1.12, 0.09)], [0.045, 0.03, 0.02], sides=14), FLANK)
-    b.add(nh.ellipsoid((0, -1.00, 0.085), (0.03, 0.09, 0.022)), FLANK)                       # lower jaw
+    b.add(loft_body(), FLANK)
     for sx in (-1, 1):
-        b.add(nh.ellipsoid((sx * 0.022, -1.05, 0.095), (0.016, 0.03, 0.016)), FLANK)            # whisker pads
-        # fore-flipper: broad, long, swept back and down
-        sh = Vector((sx * 0.13, -0.26, -0.07))
-        el = Vector((sx * 0.24, -0.18, -0.13))
-        tip = Vector((sx * 0.48, 0.06, -0.20))
-        b.add(nh.tube([tuple(sh), tuple(el), tuple(el.lerp(tip, 0.5)), tuple(tip)], [0.06, 0.065, 0.07, 0.015],
-                      sides=12, scale_xy=(1.0, 0.22)), FLIP)
-        # hind flippers trailing backwards, toes spread in a fan
-        hip = Vector((sx * 0.04, 0.55, 0.0))
-        ft = Vector((sx * 0.11, 0.80, 0.01))
-        b.add(nh.tube([tuple(hip), tuple(hip.lerp(ft, 0.4)), tuple(hip.lerp(ft, 0.8)), tuple(ft)],
-                      [0.045, 0.045, 0.06, 0.05], sides=10, scale_xy=(1.0, 0.25)), FLIP)
+        b.add(fore_flipper(sx), FLIP)
+        b.add(hind_flipper(sx), FLIP)
+        hind_toes(b, sx)
+    # lower jaw: a slim swell under the long rostrum
+    b.add(nh.ellipsoid((0, -0.700, 0.144), (0.026, 0.085, 0.016), subdivisions=3), FLANK)
 
-def _rot_z(a):
-    from mathutils import Matrix
-    return Matrix.Rotation(a, 3, "Z")
+
+def mouth_z(y):
+    return 0.155 + (y + 0.80) * 0.08
 
 
 def paint(co, n, c):
-    if c[0] < 0.17 and c[1] < 0.12:       # flippers stay dark
-        return FLIP
-    k = nh.smoothstep(-0.55, 0.1, n.z)
+    if abs(c[0] - FLIP[0]) < 0.03 and abs(c[2] - FLIP[2]) < 0.03:
+        col = FLIP
+        if co.z < -0.12 or co.y > 0.50:
+            col = nh.lerp(FLIP, BACK, 0.4)
+        return col
+    k = nh.smoothstep(-0.55, 0.15, n.z)
     col = nh.lerp(BELLY, FLANK, k)
-    col = nh.lerp(col, BACK, nh.smoothstep(0.3, 0.9, n.z))
-    col = nh.lerp(col, BACK, 0.7 * nh.smoothstep(0.25, 0.45, noise.noise(co * 14.0)))
-    if co.y < -1.02:
-        col = nh.lerp(col, BACK, 0.4)
+    col = nh.lerp(col, BACK, nh.smoothstep(0.35, 0.9, n.z))
+    # faint dark spots, most visible on the pale flanks and throat
+    sp = nh.smoothstep(0.42, 0.55, noise.noise(co * 22.0))
+    col = nh.lerp(col, (0.33, 0.32, 0.33), 0.55 * sp * (1.0 - nh.smoothstep(0.3, 0.8, n.z)))
+    col = nh.lerp(col, BACK, 0.18 * max(0.0, noise.noise(co * 6.0)))
+    if co.y < -0.70 and n.z > -0.2:   # slightly darker muzzle
+        col = nh.lerp(col, BACK, 0.3)
+    if -0.80 < co.y < -0.64 and abs(co.z - mouth_z(co.y)) < 0.004 and abs(co.x) > 0.010:
+        col = NOSE                     # mouth line
     return col
+
+
+NECK_LIFT = 0.065      # head raised on the long neck (swan-necked carriage)
+ROSTRUM_STRETCH = 0.040
+
+
+def head_pose(co):
+    """Raise the head on the neck (bending only the neck, y -0.56..-0.34) and lengthen the
+    rostrum in front of the orbits; applied to every vertex, so eyes and whiskers follow."""
+    y = co.y
+    t = min(1.0, max(0.0, (-0.34 - y) / 0.22))
+    t = t * t * (3 - 2 * t)
+    r = min(1.0, max(0.0, (-0.645 - y) / 0.155))
+    return Vector((co.x, y - ROSTRUM_STRETCH * r, co.z + NECK_LIFT * t))
 
 
 def build():
     b = nh.MeshBuilder()
     body_parts(b)
-    fused = b.fuse(voxel=0.010, smooth=8, smooth_factor=0.5, max_tris=9000)
+    fused = b.fuse(voxel=0.0070, smooth=6, smooth_factor=0.5, max_tris=9400)
     col = fused.loops.layers.color.get("Col")
     fused.normal_update()
     for f in fused.faces:
@@ -85,17 +311,32 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused)
     for sx in (-1, 1):
-        # very large eyes
-        nh.eye(mb, (sx * 0.052, -0.93, 0.14), (sx * 0.85, -0.35, 0.35), 0.019, FLANK,
-               iris=(0.05, 0.04, 0.03))
-        mb.add(nh.ellipsoid((sx * 0.045, -0.86, 0.165), (0.01, 0.01, 0.016), subdivisions=1), FLANK)  # ear stub
-        for k in range(4):
-            a = -0.3 + 0.2 * k
-            p0 = Vector((sx * 0.03, -1.06, 0.095 - 0.006 * k))
-            p1 = p0 + Vector((sx * 0.07 * math.cos(a), 0.02, -0.02 + 0.02 * math.sin(a)))
-            mb.add(nh.tube([tuple(p0), tuple(p1)], [0.0025, 0.0], sides=3), WHISKER)
-    mb.add(nh.ellipsoid((0, -1.125, 0.095), (0.015, 0.01, 0.01), subdivisions=2), NOSE)
+        # large phocid eyes, set high on the side of the head, ~60% back along the skull
+        nh.eye(mb, (sx * 0.036, -0.640, 0.197), (sx * 0.85, -0.25, 0.40), 0.018, FLANK,
+               iris=(0.04, 0.035, 0.03))
+        # five dark claws at the fore-flipper digit tips
+        root = Vector((sx * FORE_ROOT.x, FORE_ROOT.y, FORE_ROOT.z))
+        tip = Vector((sx * FORE_TIP.x, FORE_TIP.y, FORE_TIP.z))
+        axis = (tip - root).normalized()
+        nrm = Vector((sx * 1.0, 0.0, -0.35)).normalized()
+        across = axis.cross(nrm).normalized()
+        if across.y < 0:
+            across = -across
+        for k in range(5):
+            u = (k - 1.6) / 4.0
+            p0 = root + (tip - root) * (0.90 - 0.07 * abs(u * 2)) + across * (u * 0.050) + nrm * 0.004
+            p1 = p0 + axis * 0.020
+            mb.add(nh.tube([tuple(p0), tuple(p1)], [0.0035, 0.0], sides=5), CLAW)
+        for k in range(5):
+            a = -0.35 + 0.17 * k
+            p0 = Vector((sx * 0.019, -0.778 + 0.007 * k, 0.160 - 0.003 * k))
+            p1 = p0 + Vector((sx * 0.060 * math.cos(a), 0.026, -0.012 + 0.018 * math.sin(a)))
+            mb.add(nh.tube([tuple(p0), tuple(p1)], [0.0009, 0.0], sides=3), WHISKER)
+        mb.add(nh.ellipsoid((sx * 0.0065, -0.799, 0.178), (0.004, 0.004, 0.003), subdivisions=1), NOSE)  # nostril
+    mb.add(nh.ellipsoid((0, -0.797, 0.174), (0.012, 0.007, 0.009), subdivisions=2), NOSE)
     obj = mb.to_object("AcrophocaLongirostris")
+    for v in obj.data.vertices:
+        v.co = head_pose(v.co)
     corners = [Vector(c) for c in obj.bound_box]
     c = sum(corners, Vector()) / 8
     for v in obj.data.vertices:

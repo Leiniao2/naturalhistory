@@ -1,0 +1,58 @@
+# Epicyon haydeni (Epicyon)
+
+## 1. Identity
+- Epicyon haydeni Leidy 1858; Canidae, Borophaginae ("bone-crushing dogs"). Largest canid known.
+- A heavy, deep-chested, wolf-shaped dog with a big, lion-/hyena-like head. Closest living look-alikes:
+  grey wolf (body), spotted hyena (head, bone-cracking build).
+
+## 2. Age
+- PBDB (taxa/single, E. haydeni): fea 16.3 / lla 4.7 Ma (Burdigalian-Zanclean range of occurrences);
+  Wikipedia: genus Clarendonian-Hemphillian 12-5 Ma, E. haydeni 10-5 Ma. Game: Neogene-Neogene. OK.
+
+## 3. Size
+- Shoulder height ~90 cm (Wikipedia); total length ~2.4 m incl. tail (Wikipedia; Guinness 2024 "eight-foot");
+  mass ~100-125 kg typical, largest ~170 kg (Wang, Tedford & Taylor 1999 via Wikipedia).
+- Head-body ~1.6-1.8 m. sizeCm 170 (head-body scale, compare wolf 150, dire wolf 170) is acceptable; not changed.
+
+## 4. Sexes and life stages
+- No known dimorphism in the fossils; a generic adult is modelled.
+
+## 5. Body plan and proportions (restoration side view + LACM 7756 mount)
+- Nose-to-rump : shoulder height ~1.9 (restoration), wolf ~1.6; model ~1.7 (compromise; less cursorial than a wolf).
+- Belly clearance ~0.45 of shoulder height (restoration); model ~0.44 (builder mapHip 0.44).
+- Head ~0.20 of nose-to-rump; skull deep, domed forehead, broad zygomata, short deep muzzle (E. saevus UFPH 835
+  skull; LACM mount skull). Model head axis 0.37 with depth scale 1.22: depth at cheeks ~0.6 L, muzzle ~0.38 L.
+- Back nearly level, withers slightly higher; thick neck holding head at about shoulder level, muzzle slightly down.
+- Digitigrade, 4 functional toes per foot, blunt claws; legs moderately long and robust.
+- Ears: smallish, rounded-triangular, upright (restoration; inferred). Tail medium (~0.3 body), bushy (inferred).
+- Eyes mid-side, forward of the cheek, under the brow.
+
+## 6. Surface
+- Fur (inferred), short to medium; shaggy displacement + skin normal map. No geometry-level folds needed.
+
+## 7. Colour (inferred, follows the Commons restoration)
+- Tawny-brown body with a greyish wash over neck, shoulders and back; cream cheeks, lips, throat and belly;
+  dark grey-brown lower legs; black nose.
+
+## 8. Posture and movement
+- Walk/trot; mount posed galloping. Map: Ground, mapLegs 2 (pairs), mapHip 0.44 (matches model belly 0.44). OK.
+- Social status uncertain (pack hunting vs solitary-social); colonySize 2 fine.
+
+## 9. Physiology and ecology
+- Hypercarnivore/bone-cracker (coprolites full of bone); hunted/scavenged horses, camels. Plains/savanna of North
+  America (Florida to California, north to Alberta).
+
+## 10. References
+- Side (life): https://commons.wikimedia.org/wiki/File:Epicyon_haydeni_3.jpg and File:Epicyon_haydeni.jpg (same
+  artist, mirror poses) - side profile, best reference.
+- Skeleton side: https://commons.wikimedia.org/wiki/File:Epicyon_haydeni_skeleton_(white_background).jpg (LACM mount).
+- Skeleton three-quarter: File:Epicyon_haydeni_skeleton.jpg, File:Epicyon_haydeni_NHMLA.jpg, File:Epicyon_haydeni_LACM.jpg.
+- Skull: File:Epicyon_saevus_FLMNH.jpg (lateral), File:Epicyon_haydeni_lower_jaw_right_side_NHMLA.jpg / _top_ (dorsal jaw).
+- Second life restoration source (not downloadable): Roman Uchytel / SPL stock images (side, running).
+- Front: no Epicyon front view found (Commons + web search); used spotted hyena front photo
+  File:Crocuta_crocuta_-_front.jpg as analog (broad head about as wide as the chest).
+- Top: no top view found (Commons searches rate-limited / no hits, web search); inferred from skeleton width and wolf/hyena.
+- Wikipedia: https://en.wikipedia.org/wiki/Epicyon ; Florida Museum species page; PBDB.
+
+## 11. Data problems
+- None clear-cut. Description ("largest dog", ~170 kg, bone-crushing borophagine, horses/camels) is consistent.

@@ -1,13 +1,14 @@
 """
-Procedural low-poly Leanchoilia superlata (Burgess Shale "great-appendage" arthropod).
+Procedural Leanchoilia superlata (Burgess Shale "great-appendage" arthropod, ~5 cm).
 
-A slim, arched body: a short head shield with a downturned snout, eleven
-tergites whose pleurae curve down into pointed tips, and a lanceolate telson
-fringed with small spines; flap-like swimming exopods along the sides. Its
-signature great appendages: a pair of stout jointed arms folded forward from
-under the head, each branching into three long, whip-like flagella that sweep
-forward and back. Reddish tan with darker tergite margins.
-Faces -Y, pivot at the body centre (Swim).
+After the 3D reconstruction of Haug et al. 2012 (BMC Evol Biol 12:162, fig. dorsal/front/
+lateral) and Jun's restoration: a short head shield ending in a downturned rostrum, eleven
+tergites arched like a roof whose broad pleurae droop steeply over the limbs and end in
+short backward points; two pairs of small eyes under the shield; a lanceolate telson fringed with spines; a dense fringe of setose
+exopod flaps hanging down and back below the body; and the signature great appendages -
+a long peduncle reaching forward from under the head, an elbow, and three distal podomeres
+each drawn out into a long whip-like flagellum (about as long as the body).
+Reddish tan with darker tergite margins (colour inferred). Faces -Y, pivot at the body centre (Swim).
 
 Output: Assets/Resources/Models/Species/Leanchoilia.fbx
 """
@@ -22,60 +23,114 @@ import nh_edicam as ec  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
 SHELL = (0.74, 0.46, 0.30)
-SHELL_DARK = (0.46, 0.24, 0.14)
-FLAP = (0.84, 0.60, 0.44)
-APP = (0.68, 0.38, 0.24)
-WHIP = (0.88, 0.70, 0.52)
-EYE = (0.06, 0.04, 0.04)
+SHELL_DARK = (0.48, 0.26, 0.15)
+FLAP = (0.88, 0.66, 0.48)
+APP = (0.66, 0.38, 0.24)
+WHIP = (0.90, 0.74, 0.56)
+EYE = (0.05, 0.03, 0.03)
+
+NSEG = 11
+Y_HEAD, Y0, Y1 = -0.44, -0.30, 0.30
+
+
+def tw(t):
+    """Half-width of tergite t (0 = first, 1 = eleventh): widest about a third back."""
+    return 0.155 * (0.82 + 0.18 * math.sin(math.pi * min(1.0, t * 1.6))) * (1 - 0.62 * t ** 1.8)
 
 
 def arch(y):
-    return 0.04 * math.cos(y * 2.2)
+    """Dorsal midline height: highest over the front trunk, sloping down to the telson."""
+    u = (y - Y_HEAD) / (0.5 - Y_HEAD)
+    return 0.05 * math.sin(math.pi * min(1.0, max(0.0, u * 1.25))) - 0.02 * u
 
 
 def build():
     mb = nh.MeshBuilder()
-    mb.add(ec.plate(-0.42, 0.14, 0.11, 0.07, z=arch(-0.42)), SHELL)
-    # snout
-    mb.add(nh.tube([(0, -0.5, arch(-0.5)), (0, -0.58, arch(-0.5) - 0.03), (0, -0.62, arch(-0.5) - 0.07)],
-                   [0.04, 0.025, 0.0], sides=6), SHELL)
-    n = 11
-    for i in range(n):
-        t = i / (n - 1)
-        y = -0.32 + i * 0.07
-        w = 0.15 - 0.06 * t ** 1.5
-        mb.add(ec.plate(y, w, 0.05, 0.065, z=arch(y), edge_droop=1.4),
-               lambda co, nn, w=w: nh.lerp(SHELL, SHELL_DARK, nh.smoothstep(0.6, 1.0, abs(co.x) / w)))
+    seg = (Y1 - Y0) / NSEG
+    # soft body core under the tergites, so the roof never shows daylight
+    mb.add(ec.segmented_trunk(Y_HEAD + 0.05, Y1 + 0.02, NSEG, lambda t: 0.07 * (1 - 0.6 * t), flat=0.75,
+                              sides=12, z_fn=lambda y: arch(y) - 0.045), APP)
+    # head shield: a domed cap, its front drawn down into a short rostrum
+    mb.add(ec.plate(Y_HEAD + 0.075, 0.125, 0.10, 0.05, z=arch(Y_HEAD + 0.07) + 0.01, segments=18, rings=9,
+                    edge_droop=2.8), SHELL)
+    mb.add(nh.tube([(0, Y_HEAD + 0.02, arch(Y_HEAD) + 0.04), (0, Y_HEAD - 0.03, arch(Y_HEAD) + 0.01),
+                    (0, Y_HEAD - 0.05, arch(Y_HEAD) - 0.035)], [0.03, 0.016, 0.0], sides=8), SHELL)
+    # eleven roof-like tergites with steeply drooping pleurae ending in backward points
+    for i in range(NSEG):
+        t = i / (NSEG - 1)
+        y = Y0 + (i + 0.5) * seg
+        w = tw(t)
+        h = 0.042 * (1 - 0.3 * t)
+        tg = ec.plate(0.0, w, seg * 1.3, h, segments=20, rings=8, edge_droop=3.4)
+        # imbricate: rear edge raised so each tergite's front tucks under the one before
+        nh.transform(tg, Matrix.Translation((0, y, arch(y) - 0.004 * i)) @ Matrix.Rotation(math.radians(13), 4, "X"))
+        mb.add(tg,
+               lambda co, n, w=w: nh.lerp(SHELL, SHELL_DARK, nh.smoothstep(0.55, 1.0, abs(co.x) / w)))
         for s in (-1, 1):
-            p = Vector((s * w * 0.9, y, arch(y) - 0.06))
-            mb.add(ec.spike(p + Vector((-s * 0.02, -0.01, 0.03)), p + Vector((s * 0.015, 0.03, -0.035)),
-                            r=0.016, sides=4), SHELL_DARK, smooth=False)
-            f = ec.paddle(0.12 - 0.04 * t, 0.025, n=8, thickness=0.005)
-            nh.transform(f, Matrix.Rotation(math.radians(-25), 4, "Y") @ Matrix.Rotation(math.radians(-15), 4, "Z"))
-            ec.mirror(f, s)
-            nh.transform(f, Matrix.Translation((s * w * 0.6, y, arch(y) - 0.05)))
-            mb.add(f, FLAP, smooth=False)
-    # telson
-    ty = 0.45
-    tel = nh.flat_panel([(0, ty - 0.02, 0), (0.045, ty + 0.06, 0), (0.0, ty + 0.25, 0), (-0.045, ty + 0.06, 0)],
-                        thickness=0.02)
-    nh.transform(tel, Matrix.Translation((0, 0, arch(ty))))
-    mb.add(tel, SHELL_DARK, smooth=False)
-    # great appendages: peduncle forward, then three flagella
+            base = Vector((s * w * 0.9, y + seg * 0.3, arch(y) + h - h * 3.4 * 0.81 - 0.01))
+            tip = base + Vector((s * 0.03, 0.045 + 0.02 * t, -0.012))
+            mb.add(ec.spike(base, tip, r=0.014, sides=5), SHELL_DARK)
     for s in (-1, 1):
-        b = Vector((s * 0.05, -0.46, arch(-0.46) - 0.05))
-        k = b + Vector((s * 0.1, -0.1, 0.01))
-        h = k + Vector((s * 0.02, -0.12, 0.04))
-        mb.add(nh.tube([b, k, h], [0.03, 0.024, 0.018], sides=6), APP)
+        for i in range(NSEG):
+            t = i / (NSEG - 1)
+            y = Y0 + (i + 0.35) * seg
+            w = tw(t)
+            z = arch(y) - 0.07
+            # setose exopod flap hanging down and back, parallel to the body side
+            f = ec.paddle(0.21 * (1 - 0.35 * t), 0.03, n=12, taper=0.45, thickness=0.004, comb=1)
+            nh.transform(f, Matrix.Rotation(math.radians(28), 4, "X") @ Matrix.Rotation(math.radians(64), 4, "Y"))
+            ec.mirror(f, s)
+            nh.transform(f, Matrix.Translation((s * w * 0.5, y, z)))
+            mb.add(f, FLAP)
+            # short jointed endopod
+            r0 = Vector((s * 0.03, y, z + 0.01))
+            ft = Vector((s * w * 0.5, y + 0.01, z - 0.08 * (1 - 0.3 * t)))
+            mb.add(ec.jointed_leg([r0, r0.lerp(ft, 0.5) + Vector((s * 0.015, 0, 0.012)), ft], 0.008, 0.003,
+                                  sides=5), APP)
+        # two pairs of small eyes under the front corners of the head shield
+        for ex, ey, ez in ((0.055, 0.035, -0.015), (0.075, 0.06, -0.03)):
+            mb.add(nh.uv_ellipsoid((s * ex, Y_HEAD + ey, arch(Y_HEAD) + ez), (0.015, 0.017, 0.014),
+                                   segments=10, rings=6), EYE)
+        # great appendage: peduncle forward and a little down, elbow, distal part rising
+        b = Vector((s * 0.035, Y_HEAD + 0.06, arch(Y_HEAD) - 0.06))
+        p1 = b + Vector((s * 0.035, -0.09, -0.035))
+        p2 = p1 + Vector((s * 0.01, -0.10, -0.005))
+        p3 = p2 + Vector((s * 0.005, -0.025, 0.035))
+        mb.add(nh.tube([b, p1, p2], [0.022, 0.019, 0.017], sides=8), APP)
+        mb.add(nh.uv_ellipsoid(p2, (0.019, 0.019, 0.019), segments=8, rings=5), APP)
+        mb.add(nh.tube([p2, p3], [0.016, 0.013], sides=8), APP)
         for j in range(3):
-            ang = math.radians(-40 + 45 * j) * s
-            d = Vector((math.sin(ang), -math.cos(ang), 0.0))
-            pts = [h]
-            for q in range(1, 6):
-                u = q / 5
-                pts.append(h + d * 0.55 * u + Vector((s * 0.12 * u * u, 0.25 * u * u * (j - 0.5), 0.05 * math.sin(u * 3))))
-            mb.add(nh.tube(pts, [0.012, 0.009, 0.007, 0.005, 0.003, 0.0], sides=4), WHIP)
-        mb.add(nh.ellipsoid((s * 0.06, -0.5, arch(-0.5) + 0.0), (0.018, 0.018, 0.016), subdivisions=1), EYE)
+            root = p2.lerp(p3, 0.35 + 0.32 * j)
+            yaw = s * math.radians(-10 + 16 * j)
+            lift = math.radians(42 - 14 * j)
+            L = 0.58 + 0.06 * j
+            pts, rad = [root], [0.010]
+            p = root
+            for q in range(1, 9):
+                u = q / 8
+                pitch = lift * (1 - 2.0 * u)          # rising, then curving down and outward
+                yy = yaw + s * math.radians(14) * u * u
+                d = Vector((math.sin(yy) * math.cos(pitch), -math.cos(yy) * math.cos(pitch), math.sin(pitch)))
+                p = p + d * (L / 8)
+                pts.append(p.copy())
+                rad.append(0.009 * (1 - u) + 0.0012)
+            rad[-1] = 0.0
+            mb.add(nh.tube(pts, rad, sides=5), WHIP)
+    # lanceolate telson fringed with marginal spines, slightly upturned
+    ty = Y1 + 0.005
+    tz = arch(ty) - 0.01
+    out = [(0, ty, 0), (0.035, ty + 0.03, 0), (0.042, ty + 0.08, 0), (0.028, ty + 0.15, 0), (0.0, ty + 0.21, 0),
+           (-0.028, ty + 0.15, 0), (-0.042, ty + 0.08, 0), (-0.035, ty + 0.03, 0)]
+    tel = nh.flat_panel(out, thickness=0.014)
+    nh.transform(tel, Matrix.Translation((0, 0, tz)) @ Matrix.Rotation(math.radians(-6), 4, "X"))
+    mb.add(tel, SHELL_DARK)
+    for k in range(5):
+        u = (k + 1) / 6
+        yk = ty + 0.03 + 0.15 * u
+        xk = 0.042 * math.sin(math.pi * (0.25 + 0.75 * u)) + 0.002
+        for s in (-1, 1):
+            b = Vector((s * xk, yk, tz + 0.01 * u))
+            mb.add(ec.spike(b, b + Vector((s * 0.022, 0.02, 0.0)), r=0.004, sides=4), SHELL_DARK)
     return ec.centre(mb.to_object("Leanchoilia", roughness=0.45))
 
 

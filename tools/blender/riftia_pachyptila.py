@@ -38,34 +38,49 @@ def ringed(a, b, period=0.05):
 
 
 def build():
-    rng = random.Random(3)
+    # a dense vent clump: many tubes (about 4 cm across, up to ~1.5-2 m long) packed at the
+    # base and splaying out, gently sinuous, of mixed lengths; each topped by the white collar
+    # (vestimentum) and a blood-red feathery plume of gill lamellae ~ 4-5 tube widths long
+    rng = random.Random(7)
     mb = nh.MeshBuilder()
-    tubes = [(0.0, 0.0, 1.25, 0.0), (0.14, 0.08, 1.0, 0.6), (-0.13, 0.06, 1.1, 2.2), (0.06, -0.15, 0.85, 4.0),
-             (-0.08, -0.12, 0.7, 3.1), (0.2, -0.06, 0.6, 5.3), (-0.2, -0.04, 0.5, 1.4)]
+    n_tubes = 17
+    tubes = []
+    for i in range(n_tubes):
+        ang = i * 2.39996 + rng.uniform(-0.2, 0.2)
+        rad = 0.035 + 0.17 * math.sqrt(i / n_tubes)
+        h = 1.32 - 0.75 * (i / n_tubes) ** 0.8 + rng.uniform(-0.12, 0.12)
+        tubes.append((rad * math.cos(ang), rad * math.sin(ang), h, ang))
     for x, y, h, a in tubes:
-        lean = Vector((math.cos(a), math.sin(a), 0)) * 0.18 * h
-        ctrl = [Vector((x, y, 0.02)), Vector((x, y, h * 0.4)) + lean * 0.3, Vector((x, y, h)) + lean]
-        pts = aw.resample(aw.spline(ctrl, 10), 14)
-        r = 0.035
-        mb.add(nh.tube(pts, [r * (1.0 - 0.1 * i / 13) for i in range(14)], sides=10, cap_end=False),
-               ringed(TUBE, TUBE_B, 0.06))
+        out = Vector((x, y, 0.0))
+        out = out.normalized() if out.length > 1e-6 else Vector((1, 0, 0))
+        lean = out * (0.10 + 0.12 * rng.random()) * h
+        wob = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)) * 0.05 * h
+        ctrl = [Vector((x, y, 0.0)), Vector((x, y, h * 0.3)) + lean * 0.2 + wob,
+                Vector((x, y, h * 0.65)) + lean * 0.55 - wob * 0.6, Vector((x, y, h)) + lean]
+        pts = aw.resample(aw.spline(ctrl, 10), 16)
+        r = 0.02 + 0.006 * rng.random()
+        mb.add(nh.tube(pts, [r * (1.12 - 0.12 * i / 15) for i in range(16)], sides=12, cap_end=False),
+               ringed(TUBE, TUBE_B, 0.07))
         top, prev = pts[-1], pts[-2]
         d = (top - prev).normalized()
-        mb.add(nh.tube([top - d * 0.02, top + d * 0.02], [r * 0.95, r * 0.9], sides=10), COLLAR)
-        # plume: a red cylinder of gill lamellae, frilled
-        p0, p1 = top + d * 0.01, top + d * (0.22 + 0.06 * rng.random())
-        mb.add(nh.tube([p0, p0.lerp(p1, 0.4), p1], [r * 0.85, r * 1.1, r * 0.5], sides=10),
-               lambda co, n, a=p0, b=p1: nh.lerp(PLUME, PLUME_B, max(0, min(1, (co - a).length / (b - a).length))))
-        side = d.cross(Vector((1, 0, 0))).normalized()
-        for k in range(16):
-            ang = k / 16 * math.tau + rng.random() * 0.3
-            o = (side * math.cos(ang) + d.cross(side) * math.sin(ang))
-            for j in range(4):
-                u = 0.12 + 0.24 * j
-                q = p0.lerp(p1, u) + o * r * 0.7
-                L = r * (1.3 - 0.6 * u)
-                mb.add(aw.blade(q, q + o * L + d * r * 0.9, r * 0.45, thick=0.3),
-                       nh.lerp(PLUME, PLUME_B, u), smooth=False)
+        # white collar (vestimentum) just showing above the tube lip
+        mb.add(nh.tube([top - d * 0.01, top + d * 0.03], [r * 0.95, r * 0.9], sides=10), COLLAR)
+        # plume: a smooth, elongate blood-red tongue of tightly packed gill lamellae, slightly
+        # flattened, of two halves with a shallow groove between them, curving over to one side
+        L = r * (8.0 + 3.0 * rng.random())
+        bend = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0.0))
+        bend = (bend - d * bend.dot(d)).normalized() if bend.length > 1e-6 else out
+        side = d.cross(bend).normalized()
+        p0 = top + d * 0.025
+        path = []
+        for k in range(7):
+            t = k / 6
+            path.append(p0 + d * (L * t) + bend * (L * 0.35 * t * t))
+        radii = [r * f for f in (1.0, 1.25, 1.32, 1.25, 1.05, 0.7, 0.14)]
+        col = (lambda co, n, a=p0: nh.lerp(PLUME_B, PLUME, max(0.0, min(1.0, (co - a).length / (L * 0.5)))))
+        for sg in (1, -1):
+            pts_h = [q + side * sg * r * 0.42 for q in path]
+            mb.add(nh.tube(pts_h, [x * 0.72 for x in radii], sides=10), col)
     return aw.ground(mb.to_object(NAME, roughness=0.5))
 
 

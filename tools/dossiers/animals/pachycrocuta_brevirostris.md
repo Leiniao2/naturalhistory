@@ -1,0 +1,58 @@
+# Pachycrocuta brevirostris (giant short-faced hyena)
+
+## 1. Identity
+Pachycrocuta brevirostris, giant short-faced hyena; Hyaenidae (true hyena). The largest undisputed hyena, a
+lioness-sized bone-cracker. Closest living look-alike: spotted hyena (Crocuta crocuta), scaled up and more robust.
+
+## 2. Age
+Genus Pliocene-Middle Pleistocene, 5.33-0.5 Ma; P. brevirostris from ~2.6-2 Ma; extinct in Europe ~0.8 Ma, East
+Asia (Zhoukoudian) to >=0.5 Ma (Wikipedia, Pachycrocuta). Game: Neogene -> Quaternary: matches.
+
+## 3. Size
+Shoulder 90-100 cm (two Zhoukoudian adults), European ones maybe larger; mass averaged ~100-110 kg, large
+individuals ~150 kg (Wikipedia; chasingsabretooths / M. Anton: "shoulder height of about 1 m").
+Head-body ~150-170 cm (scaled from Anton skeletal, body length ~1.6 x shoulder height). sizeCm 170: OK.
+
+## 4. Sexes and life stages
+No known dimorphism in fossils (Crocuta females slightly larger). Modelled: generic adult.
+
+## 5. Body plan and proportions (Anton skeletal diagram + life restoration, cross-checked on Crocuta photos/mount)
+- nose-to-tail-tip length : shoulder height ~1.75; head-body : shoulder ~1.6. Model overall 1.89 : 1.12 (1.69).
+- back highest at the withers, slopes down to a lower rump (rump ~85-90% of withers height).
+- distal limbs short (short tibia: carcass carrying/dismembering); forelimbs longer than hind; digitigrade, 4 toes.
+- belly clearance ~0.40 of height (model 0.38 per builder).
+- head ~0.24 of head-body length; very deep, domed skull with a high sagittal crest (Musee Crozatier and
+  Pachycrocuta_brevirostris.JPG skulls), short broad blunt muzzle (brevirostris), massive mandible.
+- neck long and well muscled, head carried low-forward.
+- ears: medium, rounded-pointed (Anton), round in Crocuta; tail short-medium, bushy, dark brush.
+- eyes small, mid-side under a brow.
+
+## 6. Surface
+Fur short over body, longer crest along neck/withers (geometry: slight ridge only), bushy tail (geometry).
+Normal map: skin/fur fine detail.
+
+## 7. Colour (inferred)
+Anton restoration: tawny-orange back, pale greyish belly/inner legs, narrow dark transverse bars on flanks,
+dark spots on lower legs, dark muzzle, dark tail brush. Crocuta: sandy with dark spots. Model follows Anton.
+
+## 8. Posture and movement
+Walk/trot like Crocuta, long-distance carrying of carcass parts; clans; scavenger/kleptoparasite of sabretooths.
+Map: Ground, mapLegs 2, mapHip 0.40 (builder suggests 0.38; kept), colonySize 2: OK.
+
+## 9. Physiology and ecology
+Bone-cracking premolars; coprolites known (Orce). Savanna/steppe of Africa, Europe, Asia.
+
+## 10. References
+- Anton life restoration, side (best side profile): https://chasingsabretooths.wordpress.com/wp-content/uploads/2016/01/pachycrocuta-life.jpg
+- Anton skeletal diagram, side: https://chasingsabretooths.wordpress.com/wp-content/uploads/2016/01/pachycrocuta-skeleton.jpg
+- Commons skulls (side/three-quarter): Musee_Crozatier_Pachycrocuta.jpg, Pachycrocuta_brevirostris_1.JPG, Pachycrocuta_brevirostris.JPG, P. b. licenti holotype
+- Commons mandible Orce: Pachycrocuta_brevirostris_Orce_pic1.jpg
+- Crocuta photos: Crocuta_crocuta_-_front.jpg (front), Hyena_Standing_in_Profile (side), Crocuta_crocuta_Masai_Mara_Kenya (three-quarter), Crocuta_crocuta_-Ngorongoro...-8 (three-quarter)
+- Hyene_des_cavernes.jpg: Crocuta spelaea mount (side, second skeleton source)
+- Wikipedia https://en.wikipedia.org/wiki/Pachycrocuta ; Pachycrocuta_NT.jpg (Nobu Tamura restoration; download rate-limited)
+- No top view found (Commons and web search for hyena dorsal/aerial); inferred from the Crocuta mount and front photo: narrow
+  chest, shoulders wider than loins, rounded trunk.
+
+## 11. Data problems
+- description "up to 110 kg" -> "around 110 kg" (110 kg is the average estimate; large ones ~150 kg). Fixed in species.json and 9 translations.
+- No other issues.

@@ -30,18 +30,18 @@ import nh_archaeocyath as na  # noqa: E402
 SEED = 7
 CUPS = [
     # parent cup: tall, widening steadily upward
-    na.Cup(base=(0.0, 0.0), height=1.15, radii=(0.11, 0.15, 0.19, 0.22, 0.245, 0.26, 0.268, 0.27),
-           lean=(0.02, 0.05), sides=36, septa=18, rings=16),
+    na.Cup(base=(0.0, 0.0), height=1.3, radii=(0.035, 0.1, 0.15, 0.19, 0.218, 0.236, 0.246, 0.25),
+           lean=(0.02, 0.05), sides=48, septa=24, rings=28),
     # daughters budded from the foot of the parent, leaning out
-    na.Cup(base=(-0.19, -0.08), height=0.74, radii=(0.08, 0.11, 0.14, 0.165, 0.18, 0.19, 0.196, 0.2),
-           lean=(-0.2, -0.08), sides=32, septa=16, rings=14),
-    na.Cup(base=(0.19, -0.1), height=0.54, radii=(0.07, 0.10, 0.12, 0.14, 0.152, 0.16, 0.166, 0.17),
-           lean=(0.18, -0.12), sides=28, septa=14, rings=12),
+    na.Cup(base=(-0.19, -0.08), height=0.8, radii=(0.03, 0.075, 0.11, 0.135, 0.152, 0.162, 0.168, 0.17),
+           lean=(-0.22, -0.08), sides=40, septa=20, rings=20),
+    na.Cup(base=(0.19, -0.1), height=0.56, radii=(0.025, 0.06, 0.088, 0.108, 0.12, 0.128, 0.133, 0.135),
+           lean=(0.2, -0.12), sides=32, septa=16, rings=14),
 ]
 
 STYLE = na.Style(
     pores="rows",
-    pore_depth=0.07,
+    pore_depth=0.045,
     rib_depth=0.05,
     body=(0.88, 0.62, 0.34),       # warm ochre-orange
     body_dark=(0.68, 0.42, 0.22),

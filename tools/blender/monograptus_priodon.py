@@ -30,8 +30,8 @@ AMBER_DARK = (0.42, 0.24, 0.10)
 THREAD = (0.90, 0.82, 0.64)
 
 LEN = 1.7
-THECAE = 22
-BEND = 0.18
+THECAE = 34
+BEND = 0.05
 
 
 def fusellar(co, n):
@@ -52,7 +52,7 @@ def axis(t):
 def build():
     mb = nh.MeshBuilder()
     pts = [axis(i / 20)[0] for i in range(21)]
-    mb.add(nh.tube(pts, [0.016 + 0.012 * i / 20 for i in range(21)], sides=6), fusellar)
+    mb.add(nh.tube(pts, [0.022 + 0.012 * i / 20 for i in range(21)], sides=10), fusellar)
     # sicula at the proximal end and the nema thread running on beyond it
     p0, tan0, down0 = axis(0.0)
     mb.add(nh.tube([p0 + tan0 * 0.02, p0 - tan0 * 0.05 + down0 * 0.03, p0 - tan0 * 0.10 + down0 * 0.08],
@@ -60,18 +60,33 @@ def build():
     p1, tan1, _ = axis(1.0)
     mb.add(nh.tube([p1, p1 + tan1 * 0.15 + Vector((0, 0, 0.03)), p1 + tan1 * 0.35 + Vector((0, 0, 0.02))],
                    [0.006, 0.005, 0.0], sides=4, cap_start=False), THREAD)
-    # hooked thecae along the lower side, growing a little larger distally
+    # hooked thecae along the lower (ventral) side, comb-like: each theca leaves the common
+    # canal leaning distally, rises at right angles to the stipe, then its apertural part
+    # curls back through ~200 degrees into a lobate hook (the "priodon" saw-tooth). Proximal
+    # thecae are smaller and less hooked (YPM IP 236717 isolated 3D stipes).
     for k in range(THECAE):
-        t = (k + 0.6) / (THECAE + 0.2)
+        t = (k + 0.7) / (THECAE + 0.3)
         base, tan, down = axis(t)
-        g = 0.75 + 0.4 * t
-        a = base + down * 0.015
-        b = a + tan * 0.035 * g + down * 0.045 * g
-        c = b + tan * 0.035 * g + down * 0.02 * g
-        h = c - tan * 0.02 * g + Vector((0, 0, 0)) - down * 0.022 * g   # hook curling back
-        mb.add(nh.tube([a, b, c, h], [0.022 * g, 0.026 * g, 0.022 * g, 0.012 * g], sides=6,
-                       cap_start=False), fusellar)
-        mb.add(nh.ellipsoid(tuple(h), (0.013 * g,) * 3, 1), AMBER_DARK)
+        g = 0.55 + 0.55 * min(1.0, t * 1.8)
+        hook = 0.55 + 0.45 * min(1.0, t * 2.0)
+        h = 0.072 * g
+        pts, rad = [], []
+        n = 9
+        for m in range(n):
+            u = m / (n - 1)
+            if u < 0.5:      # straight-ish shaft, leaning distally
+                w = u / 0.5
+                p = base + down * (0.008 + h * w) + tan * (0.012 * g * w)
+            else:            # curl back over toward the proximal side
+                w = (u - 0.5) / 0.5
+                ang = math.pi * 1.15 * hook * w
+                r = 0.024 * g
+                c0 = base + down * (0.008 + h) + tan * (0.012 * g - r)
+                p = c0 + tan * (r * math.cos(ang)) + down * (r * math.sin(ang))
+            pts.append(p)
+            rad.append((0.026 - 0.008 * u) * g)
+        mb.add(nh.tube(pts, rad, sides=7, cap_start=False), fusellar)
+        mb.add(nh.ellipsoid(tuple(pts[-1]), (0.015 * g,) * 3, 1), AMBER_DARK)
     obj = mb.to_object(NAME, roughness=0.35)
     corners = [Vector(c) for c in obj.bound_box]
     centre = sum(corners, Vector()) / 8

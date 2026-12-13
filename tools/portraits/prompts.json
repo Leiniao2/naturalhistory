@@ -2172,9 +2172,9 @@
    "prompt": "Cryptoclidus (Cryptoclidus eurymerus), a plesiosaur, about 4 m long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A long-necked plesiosaur about 4 metres long from the Middle Jurassic Oxford Clay of England, about 165 million years old. Its small, flat head carried many long, thin, interlocking teeth that formed a trap for small fish and squid-like cephalopods."
   },
   {
-   "id": "metriorhynchus_superciliosus",
-   "name": "Metriorhynchus",
-   "prompt": "Metriorhynchus (Metriorhynchus superciliosus), a thalattosuchian, about 3 m long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A fully marine relative of crocodiles, about 3 metres long, from the Middle to Late Jurassic seas of Europe, about 165-160 million years old."
+   "id": "thalattosuchus_superciliosus",
+   "name": "Thalattosuchus",
+   "prompt": "Thalattosuchus (Thalattosuchus superciliosus), a thalattosuchian, about 3 m long, in a bright sunlit sea with violet dusk-lit water, Jurassic. Appearance: A fully marine relative of crocodiles, long known as Metriorhynchus, about 3 metres long, from the Middle to Late Jurassic seas of Europe, about 165-160 million years old."
   },
   {
    "id": "dakosaurus_maximus",
@@ -2189,7 +2189,7 @@
   {
    "id": "lepidotes_gigas",
    "name": "Lepidotes",
-   "prompt": "Lepidotes (Lepidotes gigas), a bony fish, about 1 m long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: A heavily armoured ray-finned fish of the Early Jurassic, a relative of today's gars, about one metre long. Its body was covered in thick, shiny, diamond-shaped ganoid scales set in diagonal rows."
+   "prompt": "Lepidotes (Lepidotes gigas), a bony fish, about 75 cm long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: A heavily armoured ray-finned fish of the Early Jurassic, a relative of today's gars, up to about 75 cm long. Its body was covered in thick, shiny, diamond-shaped ganoid scales set in diagonal rows."
   },
   {
    "id": "hildoceras_bifrons",

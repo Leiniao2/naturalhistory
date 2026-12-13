@@ -47,12 +47,15 @@ SPEC = th.Spec(
     name="Lesothosaurus",
     paint=kit.paint(back=(0.30, 0.30, 0.18), flank=(0.52, 0.48, 0.30), belly=(0.86, 0.82, 0.66),
                     stripe=(0.20, 0.18, 0.10), freq=22.0, y_range=(0.3, 2.0), extra=markings),
-    body_len=0.42, body_hw=0.12, body_hh=0.16, tail_len=1.6, tail_lift=0.08,
-    neck_len=0.3, neck_angle=38, neck_r=0.055, head_len=0.22, head_h=0.1, head_w=0.065, snout_taper=0.6,
-    head_pitch=-6, jaw_h=0.035, jaw_open=4, teeth=7, tooth_len=0.009, tooth_color=TOOTH,
-    thigh_r=0.09, shin_r=0.042, meta_r=0.027, toe_len=0.13, stride=0.16,
-    arm_len=0.17, arm_r=0.024, fingers=4, finger_len=0.04,
-    eye_r=0.024, voxel=0.01, max_tris=9000, detail=beak,
+    # hip height = 1 (~0.29 m: femur ~10.5, tibia ~13, metatarsus ~7 cm, flexed); length 1 m
+    # = ~3.4 hip heights; skull ~0.1 of the length, tail ~0.55; neck carried low and level-ish,
+    # head about at back height; short arms (~40% of the leg)
+    body_len=0.74, body_hw=0.15, body_hh=0.23, tail_len=1.95, tail_lift=0.06,
+    neck_len=0.38, neck_angle=24, neck_r=0.066, head_len=0.29, head_h=0.175, head_w=0.095, snout_taper=0.72,
+    head_pitch=-8, jaw_h=0.045, jaw_open=4, teeth=7, tooth_len=0.006, tooth_color=TOOTH,
+    thigh_r=0.13, shin_r=0.056, meta_r=0.034, toe_len=0.19, stride=0.17,
+    arm_len=0.45, arm_r=0.036, fingers=5, finger_len=0.07,
+    eye_r=0.036, voxel=0.012, max_tris=11000, detail=beak,
 )
 
 if __name__ == "__main__":

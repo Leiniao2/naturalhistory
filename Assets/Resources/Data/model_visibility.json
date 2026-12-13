@@ -1051,7 +1051,7 @@
             "body": 0.656000018119812
         },
         {
-            "model": "Models/Species/ChalicotheriumGrande",
+            "model": "Models/Species/AnisodonGrande",
             "share": 0.6150000095367432,
             "body": 0.8619999885559082
         },
@@ -3641,7 +3641,7 @@
             "body": 0.7900000214576721
         },
         {
-            "model": "Models/Species/Metriorhynchus",
+            "model": "Models/Species/Thalattosuchus",
             "share": 0.2879999876022339,
             "body": 0.8059999942779541
         },

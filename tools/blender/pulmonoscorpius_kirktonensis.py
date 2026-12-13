@@ -211,5 +211,206 @@ def build():
     return obj
 
 
+# ---------------------------------------------------------------- kirktonensis (this script's own run)
+# The functions above stay as they were: gigantoscorpio_willsi.py builds Gigantoscorpio with
+# build(). Pulmonoscorpius itself is built by build_kirk(), after the Kirkton reconstructions
+# (Jeram 1994; Dunlop & Garwood 2024 top view): a slender, long-bodied scorpion, not a squat
+# Pandinus. Proportions of the carapace-to-telson length (top-view reconstruction): carapace
+# 0.18 (width/length 0.75, narrower in front), mesosoma 0.39 (max width 0.16 of body length),
+# metasoma 0.37 (five slender segments), telson 0.06; slender pedipalps with long thin chelae;
+# leg span about 0.85 of body length.
+
+K_BODY = (0.20, 0.12, 0.07)
+K_DARK = (0.06, 0.04, 0.03)
+K_RIM = (0.36, 0.23, 0.13)
+K_CLAW = (0.26, 0.13, 0.07)
+K_LEG = (0.30, 0.20, 0.11)
+K_BASE = 0.065
+
+
+def loft_y(rows, sides=20, belly=0.6):
+    """Egg cross-sections along the body: rows of (y, z centre, half-width, half-height);
+    the belly half is flattened by `belly`. Closed with a pole at each end."""
+    import bmesh
+    bm = bmesh.new()
+    rings = []
+    for y, z, w, h in rows:
+        if w <= 1e-6:
+            rings.append([bm.verts.new((0.0, y, z))])
+            continue
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            c, sn = math.cos(a), math.sin(a)
+            ring.append(bm.verts.new((w * c * (1.0 - 0.06 * sn), y, z + h * sn * (belly if sn < 0 else 1.0))))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        if len(a) == 1:
+            for k in range(sides):
+                bm.faces.new([a[0], b[(k + 1) % sides], b[k]])
+        elif len(b) == 1:
+            for k in range(sides):
+                bm.faces.new([a[k], a[(k + 1) % sides], b[0]])
+        else:
+            for k in range(sides):
+                j = (k + 1) % sides
+                bm.faces.new([a[k], a[j], b[j], b[k]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def k_prosoma(mb):
+    y0, y1 = -0.40, -0.22            # front and hind margins
+    rows = [(y0 - 0.004, K_BASE + 0.030, 0.0, 0.0)]
+    for i in range(9):
+        t = i / 8
+        w = 0.046 + 0.022 * t ** 0.8          # trapezoid: narrower in front
+        h = 0.026 + 0.010 * math.sin(t * math.pi * 0.9)
+        rows.append((y0 + t * (y1 - y0), K_BASE + 0.030, w * (0.82 if i == 0 else 1.0), h * (0.8 if i == 0 else 1.0)))
+    rows.append((y1 + 0.006, K_BASE + 0.030, 0.0, 0.0))
+
+    def col(co, n):
+        g = glossy(K_BODY, K_DARK, 0.35)(co, n)
+        if abs(co.x) < 0.006 and n.z > 0.6:   # median furrow
+            g = K_DARK
+        return g
+    mb.add(loft_y(rows, 20), col)
+    # median eye tubercle a third back from the front, lateral eyes at the front corners
+    t = Vector((0, y0 + 0.055, K_BASE + 0.052))
+    mb.add(nh.uv_ellipsoid(t, (0.013, 0.016, 0.007), 8, 5), K_DARK)
+    for s in (-1, 1):
+        mb.add(nh.uv_ellipsoid(t + Vector((s * 0.006, -0.002, 0.004)), (0.0045, 0.005, 0.0035), 6, 4), EYE)
+        for k in range(3):
+            mb.add(nh.uv_ellipsoid(Vector((s * (0.040 - k * 0.005), y0 + 0.012 + k * 0.004, K_BASE + 0.046)),
+                                   (0.003, 0.003, 0.0025), 6, 4), EYE)
+        # chelicerae under the front edge
+        mb.add(nh.uv_ellipsoid(Vector((s * 0.014, y0 - 0.010, K_BASE + 0.022)), (0.011, 0.018, 0.010), 8, 5), K_CLAW)
+
+
+K_MESO_W = [0.064, 0.070, 0.075, 0.077, 0.076, 0.072, 0.058]   # half widths of tergites I-VII
+
+
+def k_mesosoma(mb):
+    y0, y1 = -0.225, 0.17
+    L = (y1 - y0) / 7
+    rows = [(y0 - 0.004, K_BASE + 0.028, 0.0, 0.0)]
+    for i, w in enumerate(K_MESO_W):
+        a = y0 + i * L
+        w_next = K_MESO_W[i + 1] if i < 6 else 0.040
+        # each tergite rises to an overlapping hind rim, then steps down to the next one
+        for f, kw, kh in ((0.02, 0.93, 0.80), (0.35, 0.97, 0.93), (0.80, 1.00, 1.00), (0.96, 1.01, 1.02)):
+            ww = w + (w_next - w) * f * 0.6
+            rows.append((a + f * L, K_BASE + 0.030, ww * kw, 0.040 * kh * (0.85 if i == 6 else 1.0)))
+    rows.append((y1 + 0.002, K_BASE + 0.028, 0.034, 0.022))
+    rows.append((y1 + 0.006, K_BASE + 0.028, 0.0, 0.0))
+
+    def col(co, n):
+        g = glossy(K_BODY, K_DARK, 0.35)(co, n)
+        f = ((co.y - y0) / L) % 1.0
+        if n.z > 0.15:
+            g = nh.lerp(g, K_RIM, 0.7 * nh.smoothstep(0.78, 0.97, f))
+        if abs(co.x) < 0.005 and n.z > 0.7:
+            g = K_DARK
+        return nh.lerp(g, K_RIM, 0.35 * nh.smoothstep(-0.2, -0.7, n.z))   # paler sternites
+    mb.add(loft_y(rows, 22, belly=0.7), col)
+
+
+K_TAIL = [(0.165, 0.093), (0.24, 0.105), (0.31, 0.13), (0.37, 0.18), (0.40, 0.24), (0.39, 0.29),
+          (0.35, 0.315), (0.31, 0.31)]
+
+
+def k_metasoma(mb):
+    ctrl = [Vector((0.0, y, z)) for y, z in K_TAIL]
+    ctrl = [ctrl[0] * 2 - ctrl[1]] + ctrl + [ctrl[-1] * 2 - ctrl[-2]]
+    path = []
+    for i in range(1, len(ctrl) - 2):
+        p0, p1, p2, p3 = ctrl[i - 1:i + 3]
+        for k in range(10):
+            t = k / 10
+            path.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
+                               + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    path.append(ctrl[-2])
+    acc = [0.0]
+    for a, b in zip(path, path[1:]):
+        acc.append(acc[-1] + (b - a).length)
+
+    def at(s):
+        for i in range(1, len(acc)):
+            if acc[i] >= s:
+                t = (s - acc[i - 1]) / max(acc[i] - acc[i - 1], 1e-6)
+                return path[i - 1].lerp(path[i], t)
+        return path[-1]
+
+    lens = [0.064, 0.068, 0.072, 0.078, 0.090]
+    scale = acc[-1] * 0.86 / sum(lens)
+    s0 = 0.0
+    for i, L in enumerate(lens):
+        L *= scale
+        pts = [at(s0 + L * f) for f in (0.0, 0.12, 0.5, 0.88, 1.0)]
+        r = 0.030 - i * 0.0018
+        mb.add(nh.tube(pts, [r * 0.78, r * 0.97, r, r * 0.95, r * 0.78], sides=12, scale_xy=(1.0, 0.86)),
+               lambda co, n: nh.lerp(glossy(K_BODY, K_DARK, 0.35)(co, n), K_CLAW, 0.2))
+        s0 += L
+    # telson: an elongate vesicle and a gently curved aculeus
+    v0 = at(s0 + 0.004)
+    fwd = (path[-1] - v0).normalized()
+    mb.add(nh.tube([v0, v0 + fwd * 0.02, v0 + fwd * 0.045, v0 + fwd * 0.07],
+                   [0.019, 0.024, 0.021, 0.010], sides=10), glossy(K_CLAW, K_DARK, 0.4))
+    down = Vector((0, 0.15, -1.0)).normalized()
+    a0 = v0 + fwd * 0.066
+    mb.add(nh.tube([a0, a0 + fwd * 0.022 + down * 0.004, a0 + fwd * 0.038 + down * 0.016,
+                    a0 + fwd * 0.044 + down * 0.034], [0.009, 0.006, 0.0035, 0.0], sides=6), K_DARK)
+
+
+def k_pedipalps(mb):
+    for s in (-1, 1):
+        root = Vector((s * 0.030, -0.395, K_BASE + 0.022))
+        # femur swung out sideways (top-view reconstruction), patella and chela reaching forward
+        troch = root + Vector((s * 0.040, -0.016, 0.012))
+        femur = troch + Vector((s * 0.105, -0.012, 0.024))
+        patella = femur + Vector((s * 0.008, -0.105, 0.004))
+        jointed(mb, [root, troch, femur, patella], [0.013, 0.015, 0.016, 0.018],
+                [glossy(K_CLAW), glossy(K_CLAW), glossy(K_CLAW)], sides=8)
+        # long, slender chela: hand barely wider than the patella, long thin fingers
+        d = Vector((-s * 0.10, -1.0, -0.05)).normalized()
+        hand_c = patella + d * 0.060
+        mb.add(nh.tube([patella, patella + d * 0.018, hand_c, patella + d * 0.105],
+                       [0.018, 0.030, 0.031, 0.021], sides=12, scale_xy=(1.0, 0.70)), glossy(K_CLAW, gloss=0.5))
+        base = patella + d * 0.100
+        side = Vector((s, 0, 0))
+        # long fingers curving in toward the midline at the tips
+        fixed = [base - side * 0.010, base + d * 0.060 - side * 0.012, base + d * 0.110 - side * 0.004 - Vector((s * 0.012, 0, 0))]
+        movable = [base + side * 0.010, base + d * 0.060 + side * 0.008, base + d * 0.106 - Vector((s * 0.014, 0, 0))]
+        mb.add(nh.tube(fixed, [0.011, 0.007, 0.0], sides=6), FINGER)
+        mb.add(nh.tube(movable, [0.011, 0.007, 0.0], sides=6), FINGER)
+
+
+def k_legs(mb):
+    # (attach y, forward reach, splay) for legs I..IV: long and slender, the hind pairs reaching back
+    legs = [(-0.355, -0.14, 0.30), (-0.315, -0.04, 0.35), (-0.275, 0.08, 0.37), (-0.235, 0.21, 0.38)]
+    for s in (-1, 1):
+        for y, reach, splay in legs:
+            hip = Vector((s * 0.040, y, K_BASE + 0.012))
+            knee = Vector((s * splay * 0.50, y + reach * 0.42, K_BASE + 0.085))
+            ankle = Vector((s * splay * 0.86, y + reach * 0.82, K_BASE + 0.022))
+            foot = Vector((s * splay, y + reach, 0.0))
+            jointed(mb, [hip, knee, ankle, foot], [0.015, 0.013, 0.009, 0.003],
+                    [glossy(K_LEG), glossy(K_LEG), LEG_TIP], sides=6)
+
+
+def build_kirk():
+    mb = nh.MeshBuilder()
+    k_prosoma(mb)
+    k_mesosoma(mb)
+    k_metasoma(mb)
+    k_pedipalps(mb)
+    k_legs(mb)
+    obj = mb.to_object("Pulmonoscorpius", roughness=0.4)
+    nh.ground_to_zero(obj)
+    zs = [v.co.z for v in obj.data.vertices]
+    print(f"height {max(zs):.3f}, hip {K_BASE + 0.012:.3f} -> mapHip {(K_BASE + 0.012) / max(zs):.2f}")
+    return obj
+
+
 if __name__ == "__main__":
-    nh.run(build, "Pulmonoscorpius", ground=(0.30, 0.26, 0.18), views=((35, 30), (0, 75), (-90, 10)))
+    nh.run(build_kirk, "Pulmonoscorpius", ground=(0.30, 0.26, 0.18), views=((35, 30), (0, 75), (-90, 10)))

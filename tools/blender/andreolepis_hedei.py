@@ -51,18 +51,18 @@ FIN_EDGE = (0.78, 0.76, 0.64)
 RAY = (0.30, 0.27, 0.17)
 
 PROF = ef.Profile([
-    (-0.80, 0.010, 0.012, 0.012, -0.004),
-    (-0.78, 0.040, 0.052, 0.045, 0.000),
-    (-0.73, 0.068, 0.088, 0.078, 0.006),
-    (-0.65, 0.090, 0.112, 0.100, 0.010),
+    (-0.80, 0.006, 0.008, 0.008, -0.010),
+    (-0.775, 0.026, 0.034, 0.030, -0.006),
+    (-0.72, 0.054, 0.070, 0.064, 0.002),
+    (-0.65, 0.082, 0.102, 0.094, 0.009),
     (-0.52, 0.102, 0.128, 0.114, 0.012),
     (-0.35, 0.100, 0.126, 0.112, 0.014),
     (-0.15, 0.088, 0.112, 0.100, 0.018),
     (0.05, 0.068, 0.088, 0.078, 0.026),
     (0.22, 0.046, 0.060, 0.052, 0.040),
     (0.34, 0.032, 0.040, 0.034, 0.062),
-    (0.56, 0.016, 0.020, 0.016, 0.140),
-    (0.80, 0.003, 0.005, 0.004, 0.250),
+    (0.56, 0.016, 0.020, 0.016, 0.165),
+    (0.80, 0.003, 0.005, 0.004, 0.310),
 ], power=lambda y: 2.3 if y < -0.55 else 2.1)
 
 Y_HEAD = -0.56
@@ -111,8 +111,9 @@ def fins(mb):
         u = i / (n - 1)
         y = 0.30 + 0.50 * u
         axis.append((0.0, y, PROF.bot(y) + 0.004))
-        L = 0.26 * math.sin(math.pi * min(1.0, u * 1.02) ** 0.7) ** 1.1 * (1 - 0.4 * u) + 0.003
-        edge.append((0.0, y + 0.65 * L, PROF.bot(y) - L))
+        # swept-back pointed lower lobe, then a shallow notch and a narrow web to the tip
+        L = 0.27 * math.sin(math.pi * min(1.0, u * 1.02) ** 0.62) ** 1.4 * (1 - 0.72 * u) + 0.003
+        edge.append((0.0, y + 0.95 * L, PROF.bot(y) - L))
     ef.caudal_web(mb, axis, edge, rays(10), rows=3)
 
     for s in (1, -1):
@@ -127,12 +128,12 @@ def fins(mb):
 def build():
     mb = nh.MeshBuilder()
     ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=14, na=24, grow=0.004)
-    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.80, 42, 18, scale_color, lift=0.003, shine=0.30,
+    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.80, 66, 28, scale_color, lift=0.003, shine=0.30,
                    fade_y=(0.45, 0.75))
     fins(mb)
     ef.mouth_line(mb, PROF, -0.79, -0.645, mouth_z, MOUTH, grow=0.005)
     # large eye far forward
-    ef.surface_eye(mb, PROF, EYE_Y, 0.30, 0.036, (0.95, -0.25, 0.15), iris=(0.78, 0.70, 0.45))
+    ef.surface_eye(mb, PROF, EYE_Y, 0.32, 0.031, (0.95, -0.25, 0.15), iris=(0.78, 0.70, 0.45))
     obj = mb.to_object(NAME, roughness=0.35)
     vs = obj.data.vertices
     ys, zs = [v.co.y for v in vs], [v.co.z for v in vs]

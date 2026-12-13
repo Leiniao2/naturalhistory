@@ -1,11 +1,17 @@
 """
-Procedural Ophiacodon retroversus (Early Permian ophiacodontid synapsid, ~2 m) for map colonies.
+Procedural Ophiacodon retroversus (latest Carboniferous - Early Permian ophiacodontid synapsid,
+~2 m) for map colonies.
 
-A long-bodied, semi-aquatic early synapsid with a very long, tall and narrow skull (about
-a quarter of its body length) lined with many sharp teeth, a long body on fairly long,
-sprawling legs and a long tail. Dark olive-brown with faint darker cross-bands and a
-yellowish belly.
-Built with nh_per_tetra. Faces -Y, pivot on the ground.
+A large, long-headed basal synapsid without a sail: the longest skull of any early synapsid
+(~0.21 of the total length), tall and narrow, its top rising in a smooth convex curve from a deep,
+blunt, rounded snout to the high skull roof over the orbits, which sit far back; the jaws lined
+with many small, sharp, nearly uniform teeth. A short neck, a long, deep trunk on sturdy
+sprawling legs (hind legs longer than the fore legs, broad clawed feet) and a long tapering tail
+(~0.44 of the length). Olive-brown above with darker bands, a yellowish belly (inferred).
+
+Built on dimetrodon_grandis.py (its loft, sculpt, toe, claw and paint helpers are reused; its
+tables are replaced only inside this process, so the Dimetrodon / Sphenacodon models don't
+change) with no sail. Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/ophiacodon_retroversus.py -- [--render out.png]
@@ -13,50 +19,179 @@ Usage:
 Output: Assets/Resources/Models/Species/Ophiacodon.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_per_tetra as pt  # noqa: E402
+import nh_model as nh  # noqa: E402
+import dimetrodon_grandis as base  # noqa: E402
+from mathutils import Vector, Matrix  # noqa: E402
 
-SPEC = pt.Spec(
-    name="Ophiacodon",
-    torso=[
-        (-0.50, 0.33, 0.07, 0.08),
-        (-0.40, 0.32, 0.12, 0.13),
-        (-0.22, 0.31, 0.15, 0.15),
-        (0.00, 0.31, 0.15, 0.15),
-        (0.18, 0.30, 0.12, 0.12),
-        (0.32, 0.28, 0.085, 0.09),
-        (0.55, 0.21, 0.055, 0.06),
-        (0.80, 0.14, 0.035, 0.035),
-        (1.00, 0.09, 0.018, 0.018),
-        (1.12, 0.07, 0.0, 0.0),
-    ],
-    head=[
-        (-0.50, 0.37, 0.072, 0.085),
-        (-0.60, 0.375, 0.068, 0.080),
-        (-0.72, 0.35, 0.052, 0.062),
-        (-0.84, 0.322, 0.040, 0.048),
-        (-0.92, 0.305, 0.028, 0.034),
-        (-0.95, 0.30, 0.0, 0.0),
-    ],
-    jaw=[
-        (-0.53, 0.295, 0.062, 0.035),
-        (-0.70, 0.280, 0.044, 0.024),
-        (-0.88, 0.272, 0.028, 0.016),
-        (-0.93, 0.272, 0.0, 0.0),
-    ],
-    teeth=[(-0.91, -0.62, 15, 0.018, 0.0045, True), (-0.90, -0.64, 12, 0.012, 0.004, False)],
-    fore=pt.Limb(y=-0.30, z=0.25, x=0.11, upper=0.17, lower=0.19, sprawl=0.72, r=0.045,
-                 foot=(0.040, 0.050, 0.018), toe_len=0.045, toe_r=0.009),
-    hind=pt.Limb(y=0.16, z=0.25, x=0.10, upper=0.19, lower=0.20, sprawl=0.7, r=0.055,
-                 foot=(0.045, 0.060, 0.018), toe_len=0.055, toe_r=0.010),
-    eye=(0.05, -0.60, 0.40, 0.017), nostril=(0.022, -0.92, 0.325),
-    back=(0.22, 0.22, 0.15), flank=(0.34, 0.32, 0.21), belly=(0.74, 0.66, 0.42), mark=(0.12, 0.11, 0.08),
-    pattern="bands", pattern_freq=18.0, pattern_amount=0.5,
-    voxel=0.0075, max_tris=11000, drop=0.05,
-)
+base.NAME = NAME = "Ophiacodon"
+base.BACK = (0.26, 0.25, 0.15)       # olive-brown
+base.FLANK = (0.40, 0.37, 0.22)
+base.BELLY = (0.76, 0.66, 0.40)      # yellowish
+base.BAND = (0.15, 0.14, 0.09)
+base.LEG = (0.34, 0.31, 0.19)
+FLANK, LEG = base.FLANK, base.LEG
+oriented, loft, densify, profile, row_at = base.oriented, base.loft, base.densify, base.profile, base.row_at
+
+# ---------------------------------------------------------------- anatomy
+
+# longer trunk than Dimetrodon (shoulder-hip ~0.29 of total length: FMNH O. mirus and AMNH
+# O. retroversus mounts), a little deeper; same long tail
+HIP_SHIFT = 0.12
+
+
+def _stretch(y):
+    if y < -0.40:
+        return y
+    if y <= 0.34:
+        return -0.40 + (y + 0.40) * (1.0 + HIP_SHIFT / 0.74)
+    return y + HIP_SHIFT
+
+
+base.TORSO = [((c[0], _stretch(c[1]), c[2]), a * 0.96, b * (1.06 if c[1] < 0.34 else 1.0))
+              for c, a, b in base.TORSO]
+
+# skull (y, top z, tooth-margin z, half width): ~0.50 long; upper skull ~0.4 of its length deep at
+# the orbits, the top a smooth convex curve down to a deep, blunt, rounded snout; narrow (width
+# ~0.3 of length); orbits far back (~0.7 of skull length from the tip)
+# (AMNH O. retroversus skull mount, Ophiacodon_retroversus.png / (head).png, FMNH O. mirus mount)
+base.SKULL_ROWS = [
+    (-0.52, 0.540, 0.330, 0.074),
+    (-0.58, 0.570, 0.312, 0.079),
+    (-0.64, 0.574, 0.302, 0.073),
+    (-0.70, 0.566, 0.298, 0.064),
+    (-0.77, 0.550, 0.296, 0.057),
+    (-0.84, 0.530, 0.295, 0.052),
+    (-0.90, 0.510, 0.296, 0.049),
+    (-0.95, 0.490, 0.298, 0.046),
+    (-0.99, 0.466, 0.302, 0.041),
+    (-1.012, 0.438, 0.306, 0.033),
+    (-1.026, 0.400, 0.310, 0.020),
+    (-1.032, 0.360, 0.312, 0.006),
+]
+base.JAW_ROWS = [  # long, slim lower jaw, deeper at the back (y, top z, bottom z, half width)
+    (-0.52, 0.335, 0.235, 0.070),
+    (-0.60, 0.310, 0.240, 0.066),
+    (-0.70, 0.298, 0.248, 0.057),
+    (-0.80, 0.294, 0.254, 0.048),
+    (-0.90, 0.294, 0.258, 0.040),
+    (-0.97, 0.297, 0.256, 0.036),
+    (-1.008, 0.301, 0.258, 0.028),
+    (-1.024, 0.303, 0.272, 0.010),
+]
+base.HINGE = Vector((0.0, -0.57, 0.315))
+base.JAW_ROT = (Matrix.Translation(base.HINGE) @ Matrix.Rotation(math.radians(3), 4, "X")
+                @ Matrix.Translation(-base.HINGE))
+base.EYE_Y = EYE_Y = -0.665
+
+
+def limbs(b):
+    """Dimetrodon's sprawling 'high walk' limbs; hind legs set back with the longer trunk and a
+    little longer than the fore legs; broad clawed feet."""
+    LEG_DATA = base.LEG_DATA
+    h = HIP_SHIFT
+    for s in (-1, 1):
+        sh = Vector((s * 0.12, -0.40, 0.29))
+        el = Vector((s * 0.26, -0.42, 0.215))
+        wr = Vector((s * 0.275, -0.47, 0.035))
+        b.add(nh.tube([sh, el], [0.068, 0.050], sides=14), LEG)
+        b.add(oriented((s * 0.20, -0.41, 0.26), (0.072, 0.054, 0.054)), LEG)
+        b.add(oriented(el, (0.048, 0.048, 0.050)), LEG)
+        b.add(nh.tube([el, el.lerp(wr, 0.5) + Vector((s * 0.008, 0, 0)), wr], [0.048, 0.040, 0.031], sides=12), LEG)
+        hand = Vector((s * 0.285, -0.50, 0.022))
+        b.add(oriented(hand, (0.050, 0.060, 0.024)), LEG)
+        LEG_DATA.append((s, hand, (-40, -18, 4, 26, 50), (0.050, 0.064, 0.070, 0.064, 0.046), 0.013))
+        hip = Vector((s * 0.11, 0.18 + h, 0.30))
+        kn = Vector((s * 0.30, 0.12 + h, 0.225))
+        an = Vector((s * 0.32, 0.20 + h, 0.038))
+        b.add(nh.tube([hip, kn], [0.090, 0.058], sides=14), LEG)
+        b.add(oriented((s * 0.19, 0.17 + h, 0.275), (0.095, 0.075, 0.072), yaw=-s * 8), LEG)
+        b.add(oriented(kn, (0.055, 0.055, 0.058)), LEG)
+        b.add(nh.tube([kn, kn.lerp(an, 0.5), an], [0.055, 0.046, 0.034], sides=12), LEG)
+        foot = Vector((s * 0.33, 0.17 + h, 0.022))
+        b.add(oriented(foot, (0.057, 0.074, 0.024), yaw=-s * 20), LEG)
+        LEG_DATA.append((s, foot, (-28, -8, 12, 32, 58), (0.062, 0.082, 0.095, 0.086, 0.058), 0.0145))
+
+
+def teeth(mb, surf, jaw_surf):
+    """Many small, sharp, nearly uniform teeth; a slightly larger 'canine' pair in the maxilla."""
+    cone = base.cone
+    up = []
+    y = -1.020
+    while y < -0.62:
+        k = 1.0 - nh.smoothstep(-0.95, -0.62, y) * 0.5
+        ln = 0.016 * k + (0.012 if abs(y + 0.925) < 0.012 else 0.0)
+        up.append((y, ln, 0.0042 * k + (0.0018 if abs(y + 0.925) < 0.012 else 0.0)))
+        y += 0.0145
+    for y, ln, r in up:
+        _top, bot, w = row_at(base.SKULL_ROWS, y)
+        for sx in (1, -1):
+            loc, _n = surf.hit((sx * w * 0.80, y, bot - 0.1), (0, 0, 1))
+            if loc is None or loc.z > bot + 0.06:
+                continue
+            mb.add(cone(loc + Vector((0, 0, 0.006)), Vector((loc.x + sx * 0.002, y + 0.1 * ln, loc.z - ln)), r),
+                   base.TOOTH, smooth=False)
+    up_dir = base.JAW_ROT.to_3x3() @ Vector((0, 0, 1))
+    y = -1.0
+    while y < -0.66:
+        top, _bot, w = row_at(base.JAW_ROWS, y)
+        for sx in (1, -1):
+            o = base.JAW_ROT @ Vector((sx * w * 0.86 * 0.6, y, top + 0.1))
+            loc, _n = jaw_surf.hit(o, -up_dir)
+            if loc is None:
+                continue
+            mb.add(cone(loc - up_dir * 0.006, loc + up_dir * 0.011 + Vector((-sx * 0.002, -0.003, 0)), 0.0038),
+                   base.TOOTH, smooth=False)
+        y += 0.017
+
+
+def head_details(mb):
+    top, _bot, w = row_at(base.SKULL_ROWS, EYE_Y)
+    for sx in (1, -1):
+        e = Vector((sx * w * 0.80, EYE_Y, top - 0.042))
+        mb.add(nh.ellipsoid(e, (0.017, 0.021, 0.017), subdivisions=2), base.EYE)
+        mb.add(nh.ellipsoid(e + Vector((sx * 0.011, -0.002, 0)), (0.006, 0.010, 0.011), subdivisions=1), base.PUPIL)
+        t2, _b2, w2 = row_at(base.SKULL_ROWS, -1.016)
+        mb.add(nh.ellipsoid((sx * w2 * 0.66, -1.020, t2 - 0.020), (0.005, 0.008, 0.007), subdivisions=1), base.PUPIL)
+    mb.add(oriented((0, -0.80, 0.300), (0.036, 0.20, 0.009), pitch=-2, segments=14, rings=6), base.MOUTH)
+
+
+def build():
+    base.LEG_DATA.clear()
+    b = nh.MeshBuilder()
+    b.add(loft(densify(base.TORSO, 4), sides=24, power=2.1), FLANK)
+    b.add(loft(densify(profile(base.SKULL_ROWS), 3), sides=22, power=2.4), FLANK)
+    b.add(oriented((0, -0.57, 0.36), (0.072, 0.08, 0.075)), FLANK)                    # throat
+    for sx in (1, -1):
+        b.add(oriented((sx * 0.055, EYE_Y, row_at(base.SKULL_ROWS, EYE_Y)[0] - 0.034), (0.026, 0.040, 0.026)), FLANK)
+        b.add(oriented((sx * 0.056, -0.56, 0.43), (0.040, 0.06, 0.06)), FLANK)        # temporal muscle
+        b.add(oriented((sx * 0.08, -0.40, 0.30), (0.08, 0.10, 0.10)), FLANK)          # chest
+        b.add(oriented((sx * 0.07, 0.26 + HIP_SHIFT, 0.30), (0.06, 0.16, 0.08)), FLANK)  # tail-base muscle
+    limbs(b)
+    claw_tips = base.toes(b)
+    fused = b.fuse(voxel=0.0072, smooth=5, smooth_factor=0.5)
+    base.sculpt(fused)
+    fused = base.decimate(fused, 15000)
+
+    jb = nh.MeshBuilder()
+    jb.add(loft(densify(profile(base.JAW_ROWS, 0.88), 3), sides=16, power=2.3), FLANK)
+    jfused = nh.transform(base.decimate(jb.fuse(voxel=0.0055, smooth=4, smooth_factor=0.5), 1800), base.JAW_ROT)
+
+    surf, jaw_surf = base.Surface(fused), base.Surface(jfused)
+    mb = nh.MeshBuilder()
+    teeth(mb, surf, jaw_surf)
+    mb.add(fused, base.body_paint)
+    mb.add(jfused, lambda co, n: nh.lerp(base.body_paint(co, n), base.BELLY, 0.35 * nh.smoothstep(0.0, -0.8, n.z)))
+    head_details(mb)
+    base.claws(mb, claw_tips)
+    obj = mb.to_object(NAME, roughness=0.65)
+    nh.ground_to_zero(obj)
+    return obj
+
 
 if __name__ == "__main__":
-    pt.main(SPEC)
+    nh.run(build, NAME, ground=(0.46, 0.38, 0.26), views=((35, 22), (-90, 6), (25, 65)))

@@ -3195,7 +3195,7 @@
       "mapStyle": "Ground",
       "mapAttack": "Strike",
       "mapLegs": 4,
-      "mapHip": 0.16,
+      "mapHip": 0.23,
       "colonySize": 2,
       "genes": [
         { "gene": "toxin_production", "expression": 0.8 },
@@ -5450,14 +5450,14 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Detritivore",
-      "sizeCm": 8,
+      "sizeCm": 20,
       "startingPopulation": 300,
       "playable": true,
       "model": "Models/Species/DickinsoniaTenuis",
       "mapStyle": "Swim",
       "colonySize": 4,
       "genes": [],
-      "description": "A narrow, elongated species of Dickinsonia from the Ediacara Hills of South Australia, with very many fine segments packed either side of its midline. Like its broader relatives it was a flat, soft-bodied animal that lay on the microbial mats of the shallow Ediacaran seafloor and probably fed on them through its underside."
+      "description": "A large species of Dickinsonia from the Ediacara Hills of South Australia, with very many fine segments packed either side of its midline; it averaged bigger than D. costata, and the largest reached over 80 cm. Like its relatives it was a flat, soft-bodied animal that lay on the microbial mats of the shallow Ediacaran seafloor and probably fed on them through its underside."
     },
     {
       "id": "dickinsonia_menneri",
@@ -6580,7 +6580,7 @@
       "model": "Models/Species/SmilodonGracilis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.37,
+      "mapHip": 0.34,
       "mapGait": "Run",
       "colonySize": 1,
       "genes": [
@@ -8293,7 +8293,7 @@
         { "gene": "lateral_line", "expression": 0.4 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "A slender, eel-like jawless fish about 17 cm long from the early Silurian of Lesmahagow, Scotland, about 430 million years ago. Its body was soft and only lightly scaled, with a long fin fold along each side, a round mouth, large eyes and a row of gill openings. It may be a relative of the anaspids or of the lampreys, and it probably sucked up small food from the water or the sea floor."
+      "description": "A slender, eel-like jawless fish about 17 cm long from the early Silurian of Lesmahagow, Scotland, about 430 million years ago. Its body was soft and only lightly scaled, with a small dorsal and anal fin near the tail, a round mouth, large eyes and a row of gill openings. It may be a relative of the anaspids or of the lampreys, and it probably sucked up small food from the water or the sea floor."
     },
     {
       "id": "loganellia_scotica",
@@ -10085,7 +10085,7 @@
       "model": "Models/Species/Coelophysis",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.68,
+      "mapHip": 0.72,
       "colonySize": 3,
       "genes": [
         { "gene": "carnivory", "expression": 0.8 },
@@ -10163,7 +10163,7 @@
       "model": "Models/Species/Effigia",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.62,
+      "mapHip": 0.72,
       "colonySize": 2,
       "genes": [
         { "gene": "herbivory", "expression": 0.75 },
@@ -10879,7 +10879,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 1,
-      "mapHip": 0.55,
+      "mapHip": 0.74,
       "colonySize": 3,
       "mapDefense": "Scatter",
       "genes": [
@@ -11141,9 +11141,9 @@
       "description": "A long-necked plesiosaur about 4 metres long from the Middle Jurassic Oxford Clay of England, about 165 million years old. Its small, flat head carried many long, thin, interlocking teeth that formed a trap for small fish and squid-like cephalopods. It swam by 'flying' through the water with four long, pointed flippers. Many fine skeletons were dug from brick pits around Peterborough."
     },
     {
-      "id": "metriorhynchus_superciliosus",
-      "commonName": "Metriorhynchus",
-      "scientificName": "Metriorhynchus superciliosus",
+      "id": "thalattosuchus_superciliosus",
+      "commonName": "Thalattosuchus",
+      "scientificName": "Thalattosuchus superciliosus",
       "kingdom": "Animalia",
       "group": "Thalattosuchian",
       "firstAge": "Jurassic",
@@ -11154,7 +11154,7 @@
       "sizeCm": 300,
       "startingPopulation": 30,
       "playable": true,
-      "model": "Models/Species/Metriorhynchus",
+      "model": "Models/Species/Thalattosuchus",
       "mapStyle": "Swim",
       "colonySize": 2,
       "genes": [
@@ -11163,7 +11163,7 @@
         { "gene": "heat_tolerance", "expression": 0.5 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "A fully marine relative of crocodiles, about 3 metres long, from the Middle to Late Jurassic seas of Europe, about 165-160 million years old. It had lost the bony armour of its land cousins and had paddle-like limbs and a shark-like tail fin with the larger lobe pointing down. Its long, narrow snout held conical teeth for catching fish and cephalopods. Salt glands in its head let it live at sea without fresh water."
+      "description": "A fully marine relative of crocodiles, long known as Metriorhynchus, about 3 metres long, from the Middle to Late Jurassic seas of Europe, about 165-160 million years old. It had lost the bony armour of its land cousins and had paddle-like limbs and a shark-like tail fin with the larger lobe pointing down. Its long, narrow snout held conical teeth for catching fish and cephalopods. Salt glands in its head let it live at sea without fresh water."
     },
     {
       "id": "dakosaurus_maximus",
@@ -11213,7 +11213,7 @@
         { "gene": "electroreception", "expression": 0.6 },
         { "gene": "lateral_line", "expression": 0.6 }
       ],
-      "description": "A hybodont shark about 2 metres long from the Early Jurassic Posidonia Shale of Holzmaden, Germany, about 182 million years old. Hybodonts were a long-lived side branch of the sharks, with a stout, grooved bony spine in front of each of their two dorsal fins and a mix of pointed and crushing teeth. One famous skeleton has the remains of about 250 belemnites in its stomach. Males carried hooked spines on the head, probably used in mating."
+      "description": "A hybodont shark about 2 metres long from the Early Jurassic Posidonia Shale of Holzmaden, Germany, about 182 million years old. Hybodonts were a long-lived side branch of the sharks, with a stout, grooved bony spine in front of each of their two dorsal fins and a mix of pointed and crushing teeth. One famous skeleton has the remains of more than 100 belemnites in its stomach. Males carried hooked spines on the head, probably used in mating."
     },
     {
       "id": "lepidotes_gigas",
@@ -11226,7 +11226,7 @@
       "habitats": ["SaltWater", "FreshWater"],
       "diet": "Carnivore",
       "prey": ["Bivalve", "Gastropod", "Crustacean"],
-      "sizeCm": 100,
+      "sizeCm": 75,
       "startingPopulation": 200,
       "playable": true,
       "model": "Models/Species/Lepidotes",
@@ -11238,7 +11238,7 @@
         { "gene": "swimming_speed", "expression": 0.4 },
         { "gene": "lateral_line", "expression": 0.5 }
       ],
-      "description": "A heavily armoured ray-finned fish of the Early Jurassic, a relative of today's gars, about one metre long. Its body was covered in thick, shiny, diamond-shaped ganoid scales set in diagonal rows. Rows of button-like teeth in its small mouth crushed snails and shellfish, and its fossils are common in the Toarcian rocks of Germany and England. Such teeth were once sold as 'toadstones', believed to protect against poison."
+      "description": "A heavily armoured ray-finned fish of the Early Jurassic, a relative of today's gars, up to about 75 cm long. Its body was covered in thick, shiny, diamond-shaped ganoid scales set in diagonal rows. Rows of button-like teeth in its small mouth crushed snails and shellfish, and its fossils are common in the Toarcian rocks of Germany and England. Such teeth were once sold as 'toadstones', believed to protect against poison."
     },
     {
       "id": "hildoceras_bifrons",
@@ -13402,7 +13402,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.5,
+      "mapHip": 0.42,
       "colonySize": 3,
       "mapDefense": "Rear",
       "genes": [
@@ -13429,7 +13429,7 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.52,
+      "mapHip": 0.44,
       "colonySize": 3,
       "mapDefense": "Rear",
       "genes": [
@@ -17309,7 +17309,7 @@
       "model": "Models/Species/BarbourofelisFricki",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.29,
+      "mapHip": 0.41,
       "colonySize": 1,
       "mapAttack": "Pounce",
       "attack": 9,
@@ -17414,7 +17414,7 @@
         { "gene": "decomposition", "expression": 0.5 },
         { "gene": "land_speed", "expression": 0.4 }
       ],
-      "description": "The largest hyena that ever lived, about lion-sized at up to 110 kg, ranging across Africa and Eurasia from the Late Pliocene to the Middle Pleistocene. Its short, broad muzzle and huge teeth gave it a bone-cracking bite, and it probably stole kills from sabre-toothed cats as well as hunting for itself. It lived and fought in clans."
+      "description": "The largest hyena that ever lived, about lion-sized at around 110 kg, ranging across Africa and Eurasia from the Late Pliocene to the Middle Pleistocene. Its short, broad muzzle and huge teeth gave it a bone-cracking bite, and it probably stole kills from sabre-toothed cats as well as hunting for itself. It lived and fought in clans."
     },
     {
       "id": "enhydriodon_dikikae",
@@ -17587,7 +17587,7 @@
       "model": "Models/Species/AcinonyxPardinensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.49,
+      "mapHip": 0.58,
       "mapGait": "Run",
       "colonySize": 1,
       "attack": 6,
@@ -20438,7 +20438,7 @@
       "model": "Models/Species/Silesaurus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.6,
+      "mapHip": 0.66,
       "mapGait": "Run",
       "colonySize": 3,
       "mapDefense": "Scatter",
@@ -23697,7 +23697,7 @@
       "lastAge": "Ediacaran",
       "habitats": ["SaltWater"],
       "diet": "Filter feeder",
-      "sizeCm": 6,
+      "sizeCm": 2,
       "startingPopulation": 350,
       "playable": true,
       "model": "Models/Species/Anfesta",
@@ -23713,7 +23713,7 @@
         { "gene": "armor_thickness", "expression": 0.3 },
         { "gene": "reproduction_rate", "expression": 0.4 }
       ],
-      "description": "A domed disc up to about 6 cm wide from the White Sea coast of Russia, about 555 million years old. Three broad, curved tubes crossed by fine ridges radiated from its centre, giving it the three-fold symmetry of the trilobozoans, a group with no living members. It lay on the seabed, probably feeding on particles in the water."
+      "description": "A domed disc about 2 cm wide from the White Sea coast of Russia, about 555 million years old. Three broad, curved tubes crossed by fine ridges radiated from its centre, giving it the three-fold symmetry of the trilobozoans, a group with no living members. It lay on the seabed, probably feeding on particles in the water."
     },
     {
       "id": "arkarua_adami",
@@ -24268,7 +24268,7 @@
       "model": "Models/Species/Kayentatherium",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.35,
+      "mapHip": 0.45,
       "colonySize": 3,
       "mapDefense": "Hide",
       "attack": 2,
@@ -25091,13 +25091,13 @@
       "lastAge": "Neogene",
       "habitats": ["Plain", "Savanna", "Steppe"],
       "diet": "Herbivore",
-      "sizeCm": 180,
+      "sizeCm": 250,
       "startingPopulation": 120,
       "playable": true,
       "model": "Models/Species/NesodonImbricatus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.37,
+      "mapHip": 0.34,
       "colonySize": 2,
       "attack": 3,
       "defense": 4,
@@ -25108,7 +25108,7 @@
         { "gene": "group_defense", "expression": 0.5 },
         { "gene": "heat_tolerance", "expression": 0.4 }
       ],
-      "description": "A heavy, tapir-sized grazer from the Early Miocene of Patagonia, an early member of the toxodonts, hoofed mammals found only in South America. It had a barrel-shaped body on short legs and a big head with chisel-like front teeth and ever-growing cheek teeth for chewing tough plants. Many skeletons, from calves to adults, are known."
+      "description": "A heavy plant-eater, bigger than a tapir, from the Early Miocene of Patagonia, an early member of the toxodonts, hoofed mammals found only in South America. It had a barrel-shaped body on short legs and a big head with chisel-like front teeth and ever-growing cheek teeth for chewing tough plants. Many skeletons, from calves to adults, are known."
     },
     {
       "id": "squalodon_calvertensis",
@@ -25179,7 +25179,7 @@
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
       "prey": ["Bony fish", "Cephalopod"],
-      "sizeCm": 180,
+      "sizeCm": 150,
       "startingPopulation": 100,
       "playable": true,
       "model": "Models/Species/AcrophocaLongirostris",
@@ -25500,7 +25500,7 @@
         { "gene": "swimming_speed", "expression": 0.4 },
         { "gene": "reproduction_rate", "expression": 0.6 }
       ],
-      "description": "A small marrellomorph arthropod a few centimetres across, a late cousin of the Cambrian Marrella. Its rounded head shield bore three pairs of long, forked and branching spines that gave it a lacy, star-like outline, and under it a short, many-segmented body carried feathery legs. It probably fed on detritus just above the sea floor."
+      "description": "A small marrellomorph arthropod a few centimetres across from the Early Ordovician Fezouata sea of Morocco, a late cousin of the Cambrian Marrella. Its small head shield bore three pairs of long, backward-curving spines, each fringed on both edges with many fine side spines, which gave it a lacy, feathery outline, and under it a many-segmented body carried feathery legs. It probably fed on detritus just above the sea floor."
     },
     {
       "id": "triarthrus_eatoni",
@@ -27484,7 +27484,7 @@
       "habitats": ["Plain", "Hill"],
       "diet": "Carnivore",
       "prey": ["Dinocephalian therapsid", "tapinocephalus_atherstonei", "moschops_capensis", "Pareiasaur", "Dicynodont therapsid"],
-      "sizeCm": 200,
+      "sizeCm": 150,
       "startingPopulation": 40,
       "playable": true,
       "model": "Models/Species/Lycosuchus",
@@ -27503,7 +27503,7 @@
         { "gene": "vision_acuity", "expression": 0.5 },
         { "gene": "endothermy", "expression": 0.25 }
       ],
-      "description": "A large therocephalian about 2 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time. Its name means wolf crocodile: it had a long, wolf-like body and a long snout with two pairs of long canine teeth side by side, a new tooth growing in beside the old one. It hunted the big plant eaters of its world."
+      "description": "A large therocephalian about 1.5 metres long from the Middle Permian of South Africa, around 262 million years ago, one of the top predators of its time. Its name means wolf crocodile: it had a lean, wolf-like body and a short, broad snout with two pairs of long canine teeth side by side, a new tooth growing in beside the old one. It hunted the big plant eaters of its world."
     },
     {
       "id": "procynosuchus_delaharpeae",
@@ -28540,7 +28540,7 @@
         { "gene": "vision_acuity", "expression": 0.4 },
         { "gene": "swimming_speed", "expression": 0.4 }
       ],
-      "description": "The most scorpion-like sea scorpion, about 10-15 cm long, from the Late Silurian of New York and Ontario. It had a small head, a very broad, bulging body and a short, narrow tail held curled up over its back, ending in a curved, sting-like spike. Its two long, spiny front pairs of legs formed a trap for prey on the sea floor."
+      "description": "The most scorpion-like sea scorpion, about 10-15 cm long, from mid-Silurian rocks of Scotland. It had a small head, a very broad, bulging body and a short, narrow tail held curled up over its back, ending in a curved, sting-like spike. Unlike its larger relatives, its legs seem to have lacked spines; it hunted small animals on the sea floor."
     },
     {
       "id": "brontoscorpio_anglicus",
@@ -29543,7 +29543,7 @@
       "mapStyle": "Ground",
       "mapDefense": "Brace",
       "mapLegs": 2,
-      "mapHip": 0.57,
+      "mapHip": 0.65,
       "colonySize": 3,
       "attack": 3,
       "defense": 3,
@@ -29649,7 +29649,7 @@
         { "gene": "heat_tolerance", "expression": 0.6 },
         { "gene": "land_speed", "expression": 0.4 }
       ],
-      "description": "A plant-eating relative of crocodiles, about 2.5 metres long, from the Middle Triassic of Hunan, China, about 245 million years ago. It had no teeth at all, only a sharp horny beak (its species name, adentus, means \"toothless\"), and a tall sail of long spines along its back. Many skeletons were found together, so it probably lived in groups."
+      "description": "A plant-eating relative of crocodiles, about 2.5 metres long, from the Middle Triassic of Hunan, China, about 238 million years ago. It had no teeth at all, only a sharp horny beak (its species name, adentus, means \"toothless\"), and a tall sail of long spines along its back. Many skeletons were found together, so it probably lived in groups."
     },
     {
       "id": "riojasaurus_incertus",

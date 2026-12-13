@@ -51,6 +51,7 @@ class Spec:
     max_cross: int = None        # crossvein cap per wing (nh_venation default 380)
     grid: tuple = (28, 8)        # membrane grid (nu, nv) with venation: the pattern's resolution
     seed: int = 1
+    abd_taper: float = 0.45      # abdomen radius lost from base to tip (0.45: the old slim taper)
 
 
 def wing_grid(root, span, chord, sweep_deg, colour, nu=16, nv=6, th=0.006, lead_curve=0.15, clear=False,
@@ -160,7 +161,7 @@ def build(sp):
     for i in range(n):
         t = i / (n - 1)
         y = y_head + L * 0.38 + t * L * 0.62
-        r = sp.body_r * (1.0 - 0.45 * t)
+        r = sp.body_r * (1.0 - sp.abd_taper * t)
         body.add(nh.ellipsoid((0, y, 0.0), (r, L * 0.045, r * 0.9), 2), sp.body_mark if i % 2 else sp.body)
     fused = body.fuse(voxel=sp.body_r * 0.25, smooth=3, max_tris=3000)
     mb.add(fused)

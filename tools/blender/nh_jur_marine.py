@@ -1,6 +1,6 @@
 """
 Parametric marine reptile for the Jurassic batch (cryptoclidus_eurymerus.py,
-metriorhynchus_superciliosus.py, dakosaurus_maximus.py).
+thalattosuchus_superciliosus.py, dakosaurus_maximus.py).
 
 The body is one Spine loft (tail tip -> body -> neck -> snout) fused with flipper roots;
 flippers are thin subdivided hydrofoil panels, the tail fin a vertical blade; teeth and

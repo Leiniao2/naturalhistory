@@ -39,12 +39,12 @@ SPEC = th.Spec(
     name="Limusaurus",
     paint=kit.paint(back=(0.36, 0.33, 0.26), flank=(0.60, 0.56, 0.46), belly=(0.90, 0.88, 0.80),
                     stripe=(0.26, 0.23, 0.18), freq=26.0, y_range=(0.2, 1.8), stripe_amt=0.6),
-    body_len=0.46, body_hw=0.12, body_hh=0.17, tail_len=1.5, tail_lift=0.05,
-    neck_len=0.5, neck_angle=50, neck_r=0.05, head_len=0.2, head_h=0.11, head_w=0.06, snout_taper=0.35,
+    body_len=0.46, body_hw=0.12, body_hh=0.17, tail_len=1.8, tail_lift=0.04,
+    neck_len=0.52, neck_angle=50, neck_r=0.05, head_len=0.2, head_h=0.11, head_w=0.06, snout_taper=0.35,
     head_pitch=-12, jaw_h=0.045, jaw_open=3, teeth=0,
     thigh_r=0.1, shin_r=0.042, meta_r=0.026, toe_len=0.13, stride=0.18,
-    arm_len=0.12, arm_r=0.022, fingers=2, finger_len=0.02,
-    eye_r=0.028, eye_color=(0.85, 0.62, 0.15), voxel=0.009, max_tris=9000, detail=beak,
+    arm_len=0.12, arm_r=0.022, fingers=3, finger_len=0.02,
+    eye_r=0.022, eye_color=(0.85, 0.62, 0.15), voxel=0.009, max_tris=9000, detail=beak,
 )
 
 if __name__ == "__main__":

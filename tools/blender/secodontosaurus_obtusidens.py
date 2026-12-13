@@ -1,12 +1,16 @@
 """
-Procedural Secodontosaurus obtusidens (Early Permian sphenacodontid, ~2 m) for map colonies.
+Procedural Secodontosaurus obtusidens (Early Permian sphenacodontid, ~2-2.5 m) for map colonies.
 
-The "fox-faced" sail-back of the Texas red beds, a close relative of Dimetrodon: a long, low,
-very narrow snout with blade-like teeth (good for snatching prey out of crevices and burrows),
-a tall sail of skin carried on long neural spines along the back, a long tail and sprawling
-legs. Greyish-tan body with darker cross-bands; the sail is reddish-orange with dark spines
-and a pale rim.
-Built with nh_per_tetra (sail added as crisp membrane + spines). Faces -Y, pivot on the ground.
+The "fox-faced" sail-back of the Texas red beds, a close relative of Dimetrodon: a tall sail of
+skin on long neural spines from the neck to the hips (about 1.6 times the trunk depth), a short
+neck, a robust body on short sprawling legs and a long tail - but a long, low, very narrow skull
+(MCZ 1124, ~27 cm) whose snout tapers to a slim tip, with slender jaws and many small, similar
+blade-like teeth instead of Dimetrodon's big fangs; the orbits sit high and far back.
+Greyish-tan body with darker cross-bands; the sail reddish-orange with dark spines and a pale rim.
+
+Built on dimetrodon_grandis.py, like sphenacodon_ferox.py: its tables and a few functions are
+replaced only inside this process, so the Dimetrodon models don't change. Faces -Y, pivot on the
+ground.
 
 Usage:
   blender --background --python tools/blender/secodontosaurus_obtusidens.py -- [--render out.png]
@@ -20,88 +24,121 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-import nh_per_tetra as pt  # noqa: E402
-from mathutils import Vector as V  # noqa: E402
+import dimetrodon_grandis as base  # noqa: E402
+from mathutils import Vector, Matrix  # noqa: E402
 
-SAIL = (0.72, 0.34, 0.16)
-SAIL_RIM = (0.90, 0.78, 0.55)
-SPINE = (0.30, 0.20, 0.14)
-Y0, Y1 = -0.34, 0.30
-TORSO = [
-    (-0.42, 0.30, 0.07, 0.07),
-    (-0.34, 0.30, 0.12, 0.11),
-    (-0.15, 0.30, 0.14, 0.12),
-    (0.05, 0.30, 0.13, 0.115),
-    (0.22, 0.29, 0.11, 0.10),
-    (0.34, 0.27, 0.08, 0.075),
-    (0.60, 0.19, 0.045, 0.04),
-    (0.90, 0.11, 0.022, 0.02),
-    (1.12, 0.06, 0.006, 0.006),
-    (1.16, 0.055, 0.0, 0.0),
+base.NAME = NAME = "Secodontosaurus"
+base.BACK = (0.40, 0.34, 0.26)       # greyish tan
+base.FLANK = (0.56, 0.49, 0.38)
+base.BELLY = (0.82, 0.76, 0.62)
+base.BAND = (0.23, 0.18, 0.13)
+base.LEG = (0.46, 0.40, 0.31)
+base.SAIL = (0.72, 0.36, 0.17)       # reddish-orange membrane
+base.SAIL_LOW = (0.40, 0.30, 0.22)
+base.SAIL_TOP = (0.90, 0.78, 0.55)   # pale rim
+base.SPINE = (0.28, 0.19, 0.13)
+row_at = base.row_at
+
+# a slimmer, slightly smaller-bodied animal than D. grandis
+base.TORSO = [(c, a * 0.90, b * 0.94) for c, a, b in base.TORSO]
+
+# skull (y, top z, tooth-margin z, half width): ~0.42 long, low (upper skull depth ~0.4 of its
+# length at the back, only ~0.12 at mid-snout) and very narrow, the snout tapering evenly to a
+# slim tip; no notch or big fangs (Wikipedia / MCZ 1124; Secodontosaurus BW, obtus1DB heads)
+base.SKULL_ROWS = [
+    (-0.56, 0.470, 0.335, 0.070),
+    (-0.60, 0.486, 0.322, 0.073),
+    (-0.64, 0.482, 0.315, 0.066),    # orbits
+    (-0.68, 0.462, 0.312, 0.054),
+    (-0.73, 0.432, 0.310, 0.042),
+    (-0.79, 0.404, 0.309, 0.034),
+    (-0.85, 0.385, 0.309, 0.030),
+    (-0.90, 0.371, 0.310, 0.027),
+    (-0.94, 0.357, 0.311, 0.023),
+    (-0.965, 0.343, 0.313, 0.016),
+    (-0.978, 0.328, 0.315, 0.006),
 ]
+base.JAW_ROWS = [  # slender lower jaw (y, top z, bottom z, half width)
+    (-0.56, 0.340, 0.262, 0.066),
+    (-0.63, 0.318, 0.266, 0.058),
+    (-0.70, 0.312, 0.276, 0.045),
+    (-0.78, 0.310, 0.284, 0.034),
+    (-0.86, 0.310, 0.288, 0.028),
+    (-0.92, 0.311, 0.290, 0.023),
+    (-0.957, 0.313, 0.293, 0.016),
+    (-0.971, 0.314, 0.298, 0.006),
+]
+# skull length ~0.15 of the total (27 cm skull, 2-2.5 m; Secodontosaurus BW ~0.13-0.15): the rows
+# above are drawn 0.42 long and compressed fore-aft about the back of the skull
 
 
-def sail_h(y):
-    t = (y - Y0) / (Y1 - Y0)
-    return 0.42 * math.sin(math.pi * min(1.0, max(0.0, t)) ** 0.9)
+def sy(y):
+    return -0.56 + (y + 0.56) * SKULL_K
 
 
-def crisp(mb, spec):
-    n = 16
-    levels = (0.0, 0.15, 0.35, 0.6, 0.85, 0.93, 1.0)
-    cols = (SPINE, SAIL, SAIL, SAIL, SAIL, SAIL_RIM, SAIL_RIM)
-    ys = [Y0 + (Y1 - Y0) * i / n for i in range(n + 1)]
-    bases = []
-    for y in ys:
-        z, hw, hh, _x = pt.rows_at(spec.torso, y)
-        bases.append(z + hh - 0.01)
+SKULL_K = 0.85
+base.SKULL_ROWS = [(sy(y), t, m, w) for y, t, m, w in base.SKULL_ROWS]
+base.JAW_ROWS = [(sy(y), t, b, w) for y, t, b, w in base.JAW_ROWS]
+base.HINGE = Vector((0.0, -0.60, 0.322))
+base.JAW_ROT = (Matrix.Translation(base.HINGE) @ Matrix.Rotation(math.radians(3), 4, "X")
+                @ Matrix.Translation(-base.HINGE))
+base.EYE_Y = EYE_Y = sy(-0.640)
 
-    def at(i, t):
-        return V((0, ys[i], bases[i] + (sail_h(ys[i]) + 0.015) * t))
-    for k in range(len(levels) - 1):
-        lo = [at(i, levels[k]) for i in range(n + 1)]
-        hi = [at(i, levels[k + 1]) for i in range(n + 1)]
-        c0, c1, t0, t1 = cols[k], cols[k + 1], levels[k], levels[k + 1]
-
-        def scol(co, nrm, c0=c0, c1=c1, t0=t0, t1=t1):
-            j = min(range(n + 1), key=lambda i: abs(ys[i] - co.y))
-            h = sail_h(ys[j]) + 0.015
-            t = (co.z - bases[j]) / max(h, 1e-4)
-            return nh.lerp(c0, c1, nh.smoothstep(t0, t1, t))
-        for i in range(n):
-            mb.add(pt.membrane([lo[i], lo[i + 1], hi[i + 1], hi[i]], 0.008), scol, smooth=False)
-    for i in range(1, n):
-        mb.add(nh.tube([at(i, 0) + V((0, 0, -0.01)), at(i, 1)], [0.007, 0.003], sides=5), SPINE)
+# sail: Dimetrodon's outline, a little lower relative to the body (Secodontosaurus BW / obtus1DB)
+_sail_height = base.sail_height
+base.sail_height = lambda y: 0.82 * _sail_height(y)
 
 
-SPEC = pt.Spec(
-    name="Secodontosaurus",
-    torso=TORSO,
-    head=[
-        (-0.40, 0.34, 0.065, 0.07),
-        (-0.50, 0.34, 0.055, 0.065),
-        (-0.62, 0.32, 0.035, 0.045),
-        (-0.78, 0.30, 0.025, 0.033),
-        (-0.88, 0.29, 0.018, 0.026),
-        (-0.90, 0.288, 0.0, 0.0),
-    ],
-    jaw=[
-        (-0.44, 0.265, 0.05, 0.022),
-        (-0.66, 0.26, 0.025, 0.016),
-        (-0.87, 0.262, 0.014, 0.012),
-        (-0.895, 0.262, 0.0, 0.0),
-    ],
-    teeth=[(-0.89, -0.52, 16, 0.014, 0.0035, True)],
-    fangs=[(0.022, -0.80, 0.28, 0.04, 0.007, 0.004)],
-    fore=pt.Limb(y=-0.28, z=0.24, x=0.11, upper=0.13, lower=0.15, sprawl=0.75, r=0.04,
-                 foot=(0.035, 0.045, 0.013), toe_len=0.04, toe_r=0.009),
-    hind=pt.Limb(y=0.24, z=0.24, x=0.10, upper=0.14, lower=0.15, sprawl=0.65, r=0.046,
-                 foot=(0.038, 0.052, 0.013), toe_len=0.045, toe_r=0.0095),
-    eye=(0.05, -0.53, 0.37, 0.015), nostril=(0.015, -0.89, 0.30),
-    back=(0.42, 0.36, 0.28), flank=(0.56, 0.49, 0.38), belly=(0.82, 0.76, 0.64), mark=(0.24, 0.18, 0.13),
-    pattern="bands", pattern_freq=24.0, pattern_amount=0.6,
-    crisp=crisp, voxel=0.0065, max_tris=10000, drop=0.04,
-)
+def teeth(mb, surf, jaw_surf):
+    """Many small, similar, blade-like teeth; the front upper ones slant back, the front lower
+    ones forward."""
+    cone = base.cone
+    y = sy(-0.968)
+    while y < -0.64:
+        k = 1.0 - 0.45 * nh.smoothstep(sy(-0.90), -0.64, y)
+        ln, r = 0.015 * k, 0.0036 * k
+        slant = 0.006 if y < sy(-0.90) else 0.0015
+        _top, bot, w = row_at(base.SKULL_ROWS, y)
+        for sx in (1, -1):
+            loc, _n = surf.hit((sx * w * 0.80, y, bot - 0.1), (0, 0, 1))
+            if loc is None or loc.z > bot + 0.05:
+                continue
+            mb.add(cone(loc + Vector((0, 0, 0.005)), Vector((loc.x + sx * 0.001, y + slant, loc.z - ln)), r),
+                   base.TOOTH, smooth=False)
+        y += 0.0135 * SKULL_K
+    up_dir = base.JAW_ROT.to_3x3() @ Vector((0, 0, 1))
+    y = sy(-0.955)
+    while y < -0.67:
+        top, _bot, w = row_at(base.JAW_ROWS, y)
+        slant = -0.005 if y < sy(-0.90) else -0.0015
+        for sx in (1, -1):
+            o = base.JAW_ROT @ Vector((sx * w * 0.86 * 0.6, y, top + 0.1))
+            loc, _n = jaw_surf.hit(o, -up_dir)
+            if loc is None:
+                continue
+            mb.add(cone(loc - up_dir * 0.005, loc + up_dir * 0.010 + Vector((0, slant, 0)), 0.0032),
+                   base.TOOTH, smooth=False)
+        y += 0.0145 * SKULL_K
+
+
+def head_details(mb):
+    top, _bot, w = row_at(base.SKULL_ROWS, EYE_Y)
+    for sx in (1, -1):
+        e = Vector((sx * w * 0.80, EYE_Y, top - 0.036))
+        mb.add(nh.ellipsoid(e, (0.016, 0.020, 0.016), subdivisions=2), base.EYE)
+        mb.add(nh.ellipsoid(e + Vector((sx * 0.011, -0.002, 0)), (0.005, 0.009, 0.010), subdivisions=1), base.PUPIL)
+        t2, _b2, w2 = row_at(base.SKULL_ROWS, sy(-0.962))
+        mb.add(nh.ellipsoid((sx * w2 * 0.66, sy(-0.966), t2 - 0.010), (0.004, 0.007, 0.005), subdivisions=1), base.PUPIL)
+    mb.add(base.oriented((0, sy(-0.78), 0.311), (0.024, 0.17 * SKULL_K, 0.006), pitch=-1, segments=14, rings=6), base.MOUTH)
+
+
+# triangle budget (~20k): a coarser sail grid and a lighter body mesh than D. grandis
+_membrane, _decimate = base.sail_membrane, base.decimate
+base.sail_membrane = lambda: _membrane(cols=64, rows=6)
+base.decimate = lambda bm, n: _decimate(bm, 14000 if n == 17500 else n)
+base.teeth = teeth
+base.head_details = head_details
+
 
 if __name__ == "__main__":
-    pt.main(SPEC)
+    nh.run(base.build, NAME, ground=(0.46, 0.38, 0.26), views=((35, 22), (-90, 6), (25, 65)))

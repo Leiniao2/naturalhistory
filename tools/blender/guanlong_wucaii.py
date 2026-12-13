@@ -30,8 +30,10 @@ CREST_EDGE = (0.55, 0.16, 0.08)
 
 def extras(ctx):
     out = []
-    # fan-shaped crest, tallest above the eye-snout midpoint
-    for t, z in ((0.18, 0.0), (0.24, 0.07), (0.34, 0.14), (0.46, 0.17), (0.58, 0.15), (0.7, 0.10), (0.82, 0.05), (0.9, 0.0)):
+    # long, thin midline crest from the nostrils back over the eyes, tallest at the back,
+    # ending in a short backward-pointing prong (IVPP V14531 adult skull)
+    for t, z in ((0.17, 0.0), (0.08, 0.035), (-0.02, 0.07), (0.06, 0.088), (0.16, 0.105), (0.28, 0.105), (0.42, 0.098),
+                 (0.56, 0.088), (0.7, 0.075), (0.82, 0.052), (0.9, 0.028), (0.96, 0.0)):
         top, bot, w = ctx.head_row(t)
         p = ctx.head(t, z=top - 0.015 + z)
         out.append((p.y, p.z))
@@ -51,10 +53,10 @@ SPEC = th.Spec(
     name="Guanlong",
     paint=kit.paint(back=(0.36, 0.20, 0.11), flank=(0.66, 0.50, 0.32), belly=(0.92, 0.86, 0.72),
                     spots=(0.22, 0.13, 0.08), spot_scale=22.0, spot_amt=0.55, extra=fuzz),
-    body_len=0.5, body_hw=0.12, body_hh=0.19, tail_len=1.6,
-    neck_len=0.42, neck_angle=40, neck_r=0.065, head_len=0.42, head_h=0.14, head_w=0.075, snout_taper=0.5,
+    body_len=0.52, body_hw=0.125, body_hh=0.2, tail_len=2.1, tail_lift=0.02,
+    neck_len=0.4, neck_angle=26, neck_r=0.065, head_len=0.36, head_h=0.14, head_w=0.075, snout_taper=0.5,
     thigh_r=0.11, shin_r=0.055, meta_r=0.034, toe_len=0.15,
-    teeth=10, tooth_len=0.025,
+    teeth=10, tooth_len=0.016, jaw_open=4, head_pitch=-5,
     arm_len=0.42, arm_r=0.035, fingers=3, finger_len=0.1,
     extras=extras,
 )

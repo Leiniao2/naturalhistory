@@ -333,28 +333,32 @@ APIS_HIND = [
 APIS_HAMULI = (0.47, 0.62, 20)   # along the hindwing's leading edge: from, to (x), count
 
 
-def build_wing(length, outline, lines, seed, stigma=None, hamuli=None):
+def build_wing(length, outline, lines, seed, stigma=None, hamuli=None, membrane=MEMBRANE, vein=VEIN,
+               vein_fine=VEIN_FINE, stigma_col=STIGMA, vein_w=0.0050, amp=(0.006, 0.004), patches=()):
     """[(bmesh, colour, alpha)] for one right wing, root at the origin, x outward, -y forward:
     a clear, faintly smoky membrane (nh_model.WING_ALPHA, see-through in game) under crisp dark
     veins `lines` (laid_veins, in wing lengths), plus an optional filled pterostigma and a row of
-    hamuli (from, to, count) on the leading edge."""
+    hamuli (from, to, count) on the leading edge. The other bees, wasps, flies and cicadas with
+    hand-laid venation (bombus_terrestris, vespa_mandarinia, ...) pass their own colours, vein
+    half-width (in wing lengths), warp amplitude and extra opaque patches [(outline, colour)]."""
     y0 = 0.05  # the root's middle sits on the hinge
 
     def pos(x, y):
         return Vector((x * length, (y - y0) * length, 0.0))
 
-    parts = [(nh.flat_panel([pos(x, y) for x, y in outline], 0.004), MEMBRANE, nh.WING_ALPHA)]
+    parts = [(nh.flat_panel([pos(x, y) for x, y in outline], 0.004), membrane, nh.WING_ALPHA)]
     # a barely bent layout: the Apis wing is very regular, so the shared warp is kept small
-    parts += [(bm, c, 1.0) for bm, c in vein_parts(pos, lines, seed, 0.0050 * length, VEIN, VEIN_FINE,
-                                                     amp=(0.006, 0.004))]
+    parts += [(bm, c, 1.0) for bm, c in vein_parts(pos, lines, seed, vein_w * length, vein, vein_fine, amp=amp)]
     if stigma:
-        parts.append((nh.flat_panel([pos(x, y) for x, y in stigma], 0.0062), STIGMA, 1.0))
+        parts.append((nh.flat_panel([pos(x, y) for x, y in stigma], 0.0062), stigma_col, 1.0))
+    for poly, col in patches:
+        parts.append((nh.flat_panel([pos(x, y) for x, y in poly], 0.0058), col, 1.0))
     if hamuli:
         x0, x1, count = hamuli
         for i in range(count):
             x = x0 + (x1 - x0) * i / (count - 1)
             hook = [pos(x, 0.004), pos(x + 0.002, -0.008), pos(x + 0.009, -0.011)]  # forward, then bent outward
-            parts.append((vein_ribbon(hook, 0.0016 * length, 0.0009 * length, 0.005), VEIN, 1.0))
+            parts.append((vein_ribbon(hook, 0.0016 * length, 0.0009 * length, 0.005), vein, 1.0))
     return parts
 
 

@@ -38,10 +38,10 @@ def extras(ctx):
     for i in range(34):
         s = 0.12 + 0.62 * i / 33
         p, up = sp.top(s, inset=0.1)
-        ln = 0.07 + 0.06 * (1 - abs(s - 0.55) * 2.2)
-        for dx in (-0.012, 0.012):
+        ln = 0.10 + 0.09 * (1 - abs(s - 0.55) * 2.2)
+        for dx in (-0.018, 0.018):
             b = p + Vector((dx, 0, 0))
-            crisp.append((kit.cone(b, b + (up + Vector((dx * 8, 0.6, 0))).normalized() * ln, 0.004, sides=3), BRISTLE))
+            crisp.append((kit.cone(b, b + (up + Vector((dx * 8, 0.6, 0))).normalized() * ln, 0.006, sides=3), BRISTLE))
     return [], crisp
 
 
@@ -55,28 +55,31 @@ def details(mb, ctx):
     # the tusks: a big lower canine rising in front of the upper one, and an upper one
     for sx in (1, -1):
         top, bot, w = ctx.head_row(0.78)
-        b = ctx.head(0.8, x=sx * w * 0.9, z=-0.02)
-        tip = b + ctx.head_dir((sx * 0.004, -0.006, 0.055))
-        kit.teeth(mb, [(b, tip, 0.01)], nh.horn_gradient(b, tip, TUSK, TUSK_TIP), alpha=nh.IVORY_ALPHA)
-        b = ctx.head(0.74, x=sx * w * 0.92, z=0.005)
-        tip = b + ctx.head_dir((sx * 0.003, 0.004, -0.04))
-        kit.teeth(mb, [(b, tip, 0.009)], nh.horn_gradient(b, tip, TUSK, TUSK_TIP), alpha=nh.IVORY_ALPHA)
+        b = ctx.head(0.8, x=sx * w * 0.9, z=-0.034)
+        tip = b + ctx.head_dir((sx * 0.007, -0.01, 0.09))
+        kit.teeth(mb, [(b, tip, 0.016)], nh.horn_gradient(b, tip, TUSK, TUSK_TIP), alpha=nh.IVORY_ALPHA)
+        b = ctx.head(0.74, x=sx * w * 0.92, z=0.008)
+        tip = b + ctx.head_dir((sx * 0.005, 0.007, -0.065))
+        kit.teeth(mb, [(b, tip, 0.014)], nh.horn_gradient(b, tip, TUSK, TUSK_TIP), alpha=nh.IVORY_ALPHA)
 
 
 def mask(co, n, c):
-    return nh.lerp(c, (0.16, 0.10, 0.07), 0.35 * nh.smoothstep(-0.7, -0.8, co.y) * nh.smoothstep(-0.4, 0.3, n.z))
+    return nh.lerp(c, (0.16, 0.10, 0.07), 0.35 * nh.smoothstep(-1.1, -1.25, co.y) * nh.smoothstep(-0.4, 0.3, n.z))
 
 
 SPEC = th.Spec(
     name="Heterodontosaurus",
     paint=kit.paint(back=(0.36, 0.20, 0.11), flank=(0.56, 0.36, 0.20), belly=(0.90, 0.84, 0.70),
-                    stripe=(0.85, 0.76, 0.58), freq=26.0, y_range=(-0.4, 1.6), stripe_amt=0.55, extra=mask),
-    body_len=0.42, body_hw=0.12, body_hh=0.16, tail_len=1.55, tail_lift=0.05,
-    neck_len=0.28, neck_angle=40, neck_r=0.055, head_len=0.22, head_h=0.11, head_w=0.065, snout_taper=0.55,
-    head_pitch=-8, jaw_h=0.04, jaw_open=8, teeth=6, tooth_len=0.01,
-    thigh_r=0.09, shin_r=0.042, meta_r=0.027, toe_len=0.13, stride=0.17,
-    arm_len=0.24, arm_r=0.028, fingers=5, finger_len=0.06,
-    eye_r=0.024, voxel=0.009, max_tris=10000, extras=extras, detail=details,
+                    stripe=(0.85, 0.76, 0.58), freq=17.0, y_range=(-0.7, 2.1), stripe_amt=0.55, extra=mask),
+    # hip height = 1 (~0.31 m: femur 11.2 + tibia 14.5 + metatarsus 7.5 cm, flexed); length 1.18 m
+    # = ~3.3 hip heights (skeletal: hip ~0.3 of length) (skull ~0.1, tail ~0.55 of the length); neck carried low, head about
+    # level with the back
+    body_len=0.72, body_hw=0.15, body_hh=0.2, tail_len=1.85, tail_lift=0.08,
+    neck_len=0.42, neck_angle=22, neck_r=0.072, head_len=0.34, head_h=0.17, head_w=0.10, snout_taper=0.62,
+    head_pitch=-10, jaw_h=0.055, jaw_open=3, teeth=0, tooth_len=0.016,
+    thigh_r=0.14, shin_r=0.062, meta_r=0.036, toe_len=0.22, stride=0.17,
+    arm_len=0.5, arm_r=0.045, fingers=5, finger_len=0.13,
+    eye_r=0.028, voxel=0.013, max_tris=11000, extras=extras, detail=details,
 )
 
 if __name__ == "__main__":

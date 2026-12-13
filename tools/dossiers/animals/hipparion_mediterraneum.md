@@ -1,0 +1,75 @@
+# Hipparion mediterraneum
+
+## 1. Identity
+- Hipparion mediterraneum (Roth & Wagner 1855); Equidae, Hipparionini. A slender, medium-sized
+  three-toed horse of the Late Miocene (Turolian) of Greece and Turkey (Pikermi, Samos, Dytiko).
+  Several authors (Bernor and co-workers) place it in *Cremohipparion* (the Paris MNHN mount is
+  labelled "Cremohipparion mediterraneum"); Koufos and the Greek school keep *Hipparion*. Genus
+  assignment is disputed; game name kept.
+- Living look-alike: Przewalski's horse / wild ass (a gracile pony-sized wild equid).
+
+## 2. Age
+- Hipparion s.s. Late Miocene, ~9.9-5.3 Ma (Wikipedia); H. mediterraneum Turolian MN11-13, ~8-7 Ma
+  at Pikermi/Samos. PBDB genus range 23.0-0.01 Ma reflects the old wide genus concept.
+  Game Neogene-Neogene: matches.
+
+## 3. Size
+- Hipparion: ~1.4 m at the shoulder, 135-200 kg depending on species (Wikipedia). H. mediterraneum
+  is a medium, slender-limbed form (slender metapodials; Koufos 1987, Dytiko/Pikermi comparisons).
+  Head-body length for a ~1.25-1.4 m-tall equid is ~1.8-2.1 m. Game sizeCm 170 is at the low
+  end but plausible for this gracile species; not changed (no species-specific length found).
+
+## 4. Sexes and life stages
+- No measurable dimorphism known from the fossils (equids: stallions slightly larger, bigger
+  canines). Modelled: adult, sex-neutral.
+
+## 5. Body plan and proportions (skeleton mounts NNHM / MNHN Paris; Przewalski's horse photos)
+- Withers height ~ body length (point of shoulder to buttock), as in horses; model: withers
+  ~1.28, trunk ~1.35 (model units).
+- Chest depth ~0.42-0.45 of withers height; legs ~0.55-0.58 (slender mounts). Model: chest bottom
+  0.70 / withers 1.28 = 0.55 leg, chest depth 0.45.
+- Head long and heavy: skull ~0.45 of withers height (both mounts); eye set far back, just in front
+  of the ears; deep preorbital (facial) fossa (normal-map scale). Model head 0.56 / 1.28 = 0.44.
+- Neck deep at the base, wedge-shaped, held ~45 deg; raised withers; rounded croup slightly lower
+  than withers.
+- Unguligrade, three toes per foot: central hoof bears weight, two small lateral toes held off the
+  ground behind the fetlock (Wikipedia; mounts).
+- Ears medium, pointed. Tail: long hair (inferred from equids).
+- Front view: oval chest, legs straight under the body; top view: oval trunk widest at the ribs,
+  narrower neck, long head. No top-view photo found (Wikimedia rate-limited; stock sites not
+  usable); top silhouette inferred from horse anatomy and the skeleton mounts.
+
+## 6. Surface
+- Short sleek coat; upright mane (wild equids). Geometry: mane crest, forelock, tail hair, side toes.
+  Normal map: fine skin.
+
+## 7. Colour (inferred)
+- Dun/yellow-brown with a dark dorsal stripe, dark upright mane and tail, darker lower legs, paler
+  belly and muzzle, faint leg barring (primitive dun pattern of wild equids). Unknown in the fossil.
+
+## 8. Posture and movement
+- Cursorial grazer/mixed feeder of open woodland-savanna; walk/trot/gallop; small herds.
+  Game: mapStyle Ground, mapGait Run, colonySize 3: fine. mapHip 0.5 -> 0.42 (new model belly
+  height 0.68 / height 1.64).
+
+## 9. Physiology and ecology
+- Hypsodont cheek teeth (~60 mm crown), isolated protocone; grazer to mixed feeder. Herbivore: matches.
+
+## 10. References
+- https://en.wikipedia.org/wiki/Hipparion - size, age, toes, facial fossa.
+- https://paleobiodb.org/data1.2/taxa/single.json?name=Hipparion&show=app - age range.
+- Koufos papers (Pikermi hipparions; Nikiti 2; Lower Axios) via ResearchGate search - slender
+  metapodials, taxonomy.
+- Commons "Hipparion NNHM.jpg" - mounted skeleton, side/three-quarter (head size, leg length).
+- Commons "Hipparion brachypus skeleton and Cremohipparion mediterraneum" (MNHN Paris) - mount,
+  second angle.
+- iNaturalist Przewalski's horse photos (living proxy): side
+  https://inaturalist-open-data.s3.amazonaws.com/photos/532873739/medium.jpg ; front
+  https://inaturalist-open-data.s3.amazonaws.com/photos/340770377/medium.jpg ; three-quarter
+  https://static.inaturalist.org/photos/317430833/medium.jpg
+- Top view: none found (see 5).
+
+## 11. Data problems
+- mapHip 0.5 -> 0.42 (matches rebuilt model).
+- Genus Hipparion vs Cremohipparion: disputed, left as is (open question).
+- sizeCm 170: plausible, unchanged.

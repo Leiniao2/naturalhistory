@@ -39,13 +39,14 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 import nh_model as nh  # noqa: E402
 
 SEED = 21
-SEGMENTS = 30         # around the colony body
-SAMPLES = 20          # along the profile
-CELL = 0.155          # corallite spacing (centre to centre)
+SEGMENTS = 56         # around the colony body
+SAMPLES = 34          # along the profile
+CELL = 0.092          # corallite spacing (centre to centre)
 CELL_R = 0.59         # hexagon radius as a fraction of CELL (0.577 = touching)
 WALL_IN = 0.84        # inner edge of the pale wall band, as a fraction of the hexagon radius
-PROUD = 0.011         # how far the cup rims sit above the body surface
-CENTRE_PROUD = 0.0045 # ...and the cup centres (lower than the rims: a pit)
+PROUD = 0.015         # how far the cup rims sit above the body surface
+CENTRE_PROUD = 0.0070 # ...and the cup centres (lower than the rims: a pit)
+CROWN_R = 0.30        # inside this radius the crown gets a flat hex lattice
 MIN_NZ = -0.05        # no corallites on surfaces facing further down than this
 # (r, z) profile from the foot to the crown: narrow foot, flaring underside, rounded margin, dome
 PROFILE = [
@@ -53,11 +54,11 @@ PROFILE = [
     (0.73, 0.28), (0.70, 0.38), (0.62, 0.51), (0.48, 0.63), (0.28, 0.71), (0.00, 0.74),
 ]
 LEAN = Vector((0.04, 0.03, 0.0))   # crown offset at the top
-LOBES = 0.07                        # lumpiness of the outline
+LOBES = 0.13                        # lumpiness of the outline (irregular mound, not a lathe dome)
 
 WALL = (0.93, 0.89, 0.78)      # pale cream corallite walls (the body colour)
 RIM = (0.90, 0.84, 0.70)       # cup rims
-PIT = (0.24, 0.15, 0.09)       # dark inside the corallite
+PIT = (0.40, 0.29, 0.19)       # dark inside the corallite
 POLYP = (0.42, 0.36, 0.18)     # small olive-brown polyp disc in the centre
 EPITHECA = (0.70, 0.60, 0.45)  # bare underside
 WRINKLE = (0.52, 0.42, 0.30)   # growth wrinkles on the epitheca
@@ -95,7 +96,8 @@ def surface(p, a, top_z):
     h = p.y / top_z
     d = Vector((math.cos(a), math.sin(a), 0.0))
     lump = 1.0 + LOBES * noise.noise(d * 1.4 + Vector((0, 0, h * 1.5)) + WARP)
-    return d * p.x * lump + Vector((0, 0, p.y)) + LEAN * h * h
+    bump = 0.10 * h * noise.noise(d * p.x * 3.5 + Vector((0, 0, h * 1.2)) + WARP * 1.7)   # secondary knobs on the crown
+    return d * p.x * lump + Vector((0, 0, p.y * (1.0 + bump))) + LEAN * h * h
 
 
 def lathe(profile, segments):
@@ -137,14 +139,16 @@ def corallites(mb, tree, rng):
     # start the rows at the margin and work up to the crown, so the crown gets a full cell
     row, s, j = 0, 0.0, 0
     count = 0
+    ring_min = 9.0
     while s < acc[-1] - row_step * 0.45:
         while acc[j + 1] < s:
             j += 1
         p, q = fine[j], fine[j + 1]
         tan2 = (q - p).normalized()             # profile tangent in (r, z)
         nrm2 = Vector((tan2.y, -tan2.x))        # outward normal in (r, z)
-        if nrm2.y >= MIN_NZ and p.x > CELL * 0.4:
+        if nrm2.y >= MIN_NZ and p.x > CROWN_R:
             n = max(1, round(math.tau * p.x / CELL))
+            ring_min = min(ring_min, p.x)
             off = 0.5 * (row % 2) + rng.uniform(-0.1, 0.1)
             for k in range(n):
                 a = (k + off) / n * math.tau
@@ -157,9 +161,22 @@ def corallites(mb, tree, rng):
                 count += pit(mb, tree, c, nn, tu, tv, r, rng)
         row += 1
         s += row_step
-    # crown cell
-    c = surface(fine[-1], 0.0, top_z)
-    count += pit(mb, tree, c, Vector((0, 0, 1)), Vector((1, 0, 0)), Vector((0, 1, 0)), CELL * CELL_R * 0.9, rng)
+    # crown: a flat hex lattice seen from above, dropped onto the body (no pinched rows at the pole)
+    lean = LEAN
+    rows = int(ring_min / (CELL * 0.866)) + 2
+    for i in range(-rows, rows + 1):
+        for k in range(-rows, rows + 1):
+            x = (k + 0.5 * (i % 2)) * CELL + rng.uniform(-0.006, 0.006)
+            y = i * CELL * 0.866
+            if math.hypot(x, y) > ring_min - CELL * 0.80:
+                continue
+            hit, nn, _i, _d = tree.ray_cast(Vector((x, y, 0)) + lean + Vector((0, 0, 3.0)), Vector((0, 0, -1)))
+            if hit is None:
+                continue
+            tu = Vector((1, 0, 0)) - nn * nn.x
+            tu.normalize()
+            tv = nn.cross(tu).normalized()
+            count += pit(mb, tree, hit, nn, tu, tv, CELL * CELL_R * rng.uniform(0.95, 1.03), rng)
     return count
 
 
@@ -174,8 +191,7 @@ def pit(mb, tree, c, nn, tu, tv, r, rng):
                 for t in angles]
 
     rim = hexring(1.0, PROUD)
-    wall = hexring(WALL_IN, PROUD * 0.9)
-    deep = hexring(0.62, CENTRE_PROUD + (PROUD - CENTRE_PROUD) * 0.2)
+    deep = hexring(0.72, CENTRE_PROUD + (PROUD - CENTRE_PROUD) * 0.2)
     cpos = on_body(tree, c, nn, CENTRE_PROUD)
     ring = sum((v.co for v in deep), Vector()) / 6
     cpos += nn * max(0.0, (ring - cpos).dot(nn) - 0.001)
@@ -183,8 +199,7 @@ def pit(mb, tree, c, nn, tu, tv, r, rng):
     for i in range(6):
         j = (i + 1) % 6
         bm.faces.new([centre, deep[i], deep[j]])
-        bm.faces.new([deep[i], wall[i], wall[j], deep[j]])
-        bm.faces.new([wall[i], rim[i], rim[j], wall[j]])
+        bm.faces.new([deep[i], rim[i], rim[j], deep[j]])
     for f in bm.faces:
         f.normal_update()
         if f.normal.dot(nn) < 0:
@@ -193,7 +208,7 @@ def pit(mb, tree, c, nn, tu, tv, r, rng):
 
     def col(co, _n, c=c, r=r, tint=tint):
         t = (co - c).length / r
-        k = POLYP if t < 0.3 else (PIT if t < WALL_IN - 0.05 else RIM)
+        k = nh.lerp(POLYP, PIT, nh.smoothstep(0.15, 0.45, t)) if t < 0.74 else RIM
         return tuple(min(1.0, x * tint) for x in k)
 
     mb.add(bm, col)

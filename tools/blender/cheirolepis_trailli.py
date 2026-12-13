@@ -27,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_early_fish as ef  # noqa: E402
 import nh_dev_fish as df  # noqa: E402
+import titanichthys_agassizi as ta  # noqa: E402  (aerofoil fins: foil, crescent)
+from mathutils import Vector  # noqa: E402
 
 NAME = "Cheirolepis"
 
@@ -44,10 +46,11 @@ FIN_EDGE = (0.62, 0.66, 0.68)
 RAY = (0.14, 0.16, 0.20)
 
 PROF = ef.Profile([
-    (-0.80, 0.012, 0.030, 0.022, 0.000),
-    (-0.77, 0.045, 0.075, 0.065, 0.000),
-    (-0.68, 0.075, 0.120, 0.110, 0.000),
-    (-0.54, 0.092, 0.150, 0.140, 0.004),
+    (-0.80, 0.008, 0.012, 0.016, -0.004),
+    (-0.77, 0.030, 0.048, 0.050, -0.002),
+    (-0.70, 0.058, 0.090, 0.092, 0.000),
+    (-0.60, 0.080, 0.128, 0.126, 0.002),
+    (-0.48, 0.090, 0.148, 0.140, 0.004),
     (-0.36, 0.090, 0.150, 0.140, 0.008),
     (-0.14, 0.078, 0.130, 0.122, 0.012),
     (0.06, 0.060, 0.100, 0.094, 0.020),
@@ -58,7 +61,7 @@ PROF = ef.Profile([
     (0.80, 0.002, 0.003, 0.003, 0.215),
 ], power=2.1)
 
-Y_HEAD = -0.53
+Y_HEAD = -0.46
 
 
 def mouth_z(y):
@@ -81,29 +84,64 @@ def scale_color(co, u, v):
     return ef.countershade(v, BACK, FLANK, BELLY, co, BLOTCH, 0.2)
 
 
+def fins(mb):
+    """Early actinopterygian fin set (Pearson & Westoll 1979 reconstruction; Commons
+    "Cheirolepis.jpg", Miguasha C. canadensis fossil): one triangular dorsal far back, a
+    larger anal just behind it, long-based pelvics, pectorals low behind the operculum, and a
+    strongly heterocercal, forked tail - the scaled axis turns up into a slender upper lobe,
+    with a deep, back-swept lower lobe. All aerofoil sections (ta.foil)."""
+    rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
+    fpaint = lambda n: (lambda s_, c, co: rays(n)(c, s_, co))  # noqa: E731
+    up = Vector((0, 0, 1))
+    for y0, y1, h, sw, sgn in ((0.04, 0.20, 0.13, 0.20, 1), (0.10, 0.30, 0.13, 0.24, -1)):
+        z0 = PROF.top(y0) - 0.008 if sgn > 0 else PROF.bot(y0) + 0.008
+        z1 = PROF.top(y1) - 0.008 if sgn > 0 else PROF.bot(y1) + 0.008
+        lead, trail = ta.crescent(h, 0.025, 0.035, y1 - y0, sw)
+        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), up * sgn, lead, trail,
+                lambda q: 0.018 * (1 - q) + 0.003, fpaint(7), ns=9, nc=8)
+    # forked heterocercal tail: deep lower lobe (concave trailing edge), slim upper fringe
+    y0, y1 = 0.30, 0.66
+    z0, z1 = PROF.bot(y0) + 0.006, PROF.bot(y1) + 0.002
+    lead, trail = ta.crescent(0.25, 0.05, 0.08, y1 - y0, 0.40)
+    ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), Vector((0, 0.75, -1)), lead, trail,
+            lambda q: 0.020 * (1 - q) + 0.003, fpaint(11), ns=12, nc=12)
+    # narrow ventral fringe under the up-turned upper lobe
+    y0, y1 = 0.60, 0.79
+    z0, z1 = PROF.bot(y0) + 0.004, PROF.bot(y1) + 0.001
+    lead, trail = ta.crescent(0.04, 0.01, 0.0, y1 - y0, 0.17)
+    ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), Vector((0, 0.3, -1)), lead, trail,
+            lambda q: 0.010 * (1 - q) + 0.002, fpaint(6), ns=8, nc=10)
+    y1 = 0.79
+    y0 = 0.42
+    z0, z1 = PROF.top(y0) - 0.004, PROF.top(y1) - 0.001
+    lead, trail = ta.crescent(0.035, 0.01, 0.0, y1 - y0, 0.30)
+    ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), Vector((0, 0.4, 1)), lead, trail,
+            lambda q: 0.010 * (1 - q) + 0.002, fpaint(6), ns=8, nc=10)
+    for s in (1, -1):
+        # pectoral: low behind the operculum, pointed leaf, held out and back
+        root = PROF.point(-0.50, -0.80, -0.004)
+        root.x *= s
+        d = Vector((s * 0.65, 0.60, -0.45)).normalized()
+        lead, trail = ta.crescent(0.17, 0.02, 0.0, 0.08, 0.10)
+        ta.foil(mb, root, Vector((0, 1, 0)), d, lead, trail, lambda q: 0.012 * (1 - q) + 0.003, fpaint(6),
+                ns=9, nc=8)
+        # pelvic: long-based, low on the belly
+        root = PROF.point(-0.14, -1.30, -0.004)
+        root.x *= s
+        d = Vector((s * 0.45, 0.35, -0.82)).normalized()
+        lead, trail = ta.crescent(0.09, 0.01, 0.01, 0.15, 0.17)
+        ta.foil(mb, root, Vector((0, 1, 0.05)), d, lead, trail, lambda q: 0.010 * (1 - q) + 0.002, fpaint(7),
+                ns=8, nc=8)
+
+
 def build():
     mb = nh.MeshBuilder()
     ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=16, na=26, grow=0.004)
     ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 56, 24, scale_color, lift=0.002, shine=0.30,
                    fade_y=(0.45, 0.75))
-    rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
-    df.web(mb, PROF, 0.06, 0.22, lambda u: (0.08 * u + 0.05, 0.12 * df.bump(u, 0.5, 0.2) * (1 - 0.4 * u) + 0.006),
-           rays(6), side=1, n=ef.ray_cols(6), rows=2)
-    df.web(mb, PROF, 0.10, 0.26, lambda u: (0.08 * u + 0.05, -(0.10 * df.bump(u, 0.5, 0.2) * (1 - 0.4 * u) + 0.006)),
-           rays(6), side=-1, n=ef.ray_cols(6), rows=2)
-    # deep, forked heterocercal tail
-    df.web(mb, PROF, 0.34, 0.80, lambda u: (0.16 * u + 0.04 * u * u,
-                                            -(0.30 * df.bump(min(1.0, u * 1.6), 0.9) * (1 - 0.7 * u) + 0.08 * u + 0.004)),
-           rays(10), side=-1, n=ef.ray_cols(10), rows=3)
-    df.web(mb, PROF, 0.36, 0.80, lambda u: (0.02, 0.03 * df.bump(u, 0.6) + 0.003), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
-    for s in (1, -1):
-        ef.paired_fin(mb, PROF, s, -0.50, -0.44, -0.75, lambda u: 0.17 * (1 - u) ** 0.5 + 0.02,
-                      0.6, 0.55, 1.0, rays(5), cols=ef.ray_cols(5), rows=3)
-        ef.paired_fin(mb, PROF, s, -0.12, 0.04, -1.25, lambda u: 0.08 * (1 - u) ** 0.6 + 0.01,
-                      0.6, 0.6, 0.9, rays(5), cols=ef.ray_cols(5), rows=2)
-    ef.mouth_line(mb, PROF, -0.79, -0.60, mouth_z, MOUTH, grow=0.005)
-    df.teeth(mb, PROF, -0.78, -0.62, mouth_z, 8, 0.011, TOOTH)
+    fins(mb)
+    ef.mouth_line(mb, PROF, -0.79, -0.57, mouth_z, MOUTH, grow=0.005)
+    df.teeth(mb, PROF, -0.78, -0.59, mouth_z, 10, 0.011, TOOTH)
     ef.surface_eye(mb, PROF, -0.715, 0.30, 0.036, (0.95, -0.25, 0.15), iris=(0.82, 0.78, 0.55))
     return df.finish(mb, NAME)
 

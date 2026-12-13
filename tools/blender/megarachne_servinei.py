@@ -1,13 +1,18 @@
 """
-Procedural Megarachne servinei (Late Carboniferous of Argentina, a large freshwater
-eurypterid about 54 cm long, first misidentified as a giant spider) for map colonies
-(Swim style).
+Procedural Megarachne servinei (latest Carboniferous, Gzhelian, Bajo de Veliz Formation of
+San Luis, Argentina; a freshwater eurypterid about 54 cm long, described in 1980 as a giant
+spider and reinterpreted by Selden, Corronca & Hunicken 2005 as a mycteroptid eurypterid close
+to Woodwardopterus) for map colonies (Swim style).
 
-A broad, flat sea-scorpion of the sweep-feeding mycteroptid kind: a big, rounded head
-shield with small eyes near its centre, a wide, segmented, oval body tapering to a short
-tail spine, and long walking legs, the front pairs fringed with forward-raking spines for
-combing prey out of the mud. Dark chestnut-brown, the segments edged paler.
-Built with nh_car_arthropod. Faces -Y, pivot at the body centre.
+A broad sweep-feeding sea scorpion: a parabolic head shield (carapace) longer than wide with
+small trapezoidal eyes and a round median eye tubercle near its middle, a wide, vaulted
+opisthosoma whose large, round second tergite makes the broadest point of the body, a short
+narrow postabdomen and a hastate (spear-shaped) telson; the front three leg pairs fringed with
+forward-raking blades and spines for combing prey out of the mud, two long rear walking legs
+(no swimming paddle, as in all mycteroptids). Dark chestnut-brown cuticle with pale
+scale-like tubercles, the segments edged paler.
+Built with nh_sil_eurypterid (true elliptical, vaulted segments swapped in locally while this
+script runs). Faces -Y, pivot at the body centre.
 
 Usage:
   blender --background --python tools/blender/megarachne_servinei.py -- [--render out.png]
@@ -20,73 +25,72 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
-import nh_car_arthropod as ar  # noqa: E402
-from mathutils import Vector  # noqa: E402
+import nh_sil_eurypterid as eu  # noqa: E402
 
-NAME = "Megarachne"
-SHIELD = (0.30, 0.18, 0.10)
-SEG = (0.34, 0.21, 0.12)
-SEG_EDGE = (0.55, 0.40, 0.24)
-LEG = (0.36, 0.24, 0.14)
-SPINE = (0.20, 0.12, 0.07)
-EYE = (0.08, 0.06, 0.05)
+# Proportions (tools/dossiers/animals/megarachne_servinei.md), total length L ~1.3 units:
+# carapace ~0.3 L long and ~0.3 L wide, parabolic; opisthosoma broadest (~0.36 L) at the
+# round second tergite; postabdomen short; telson hastate ~0.18 L.
 
 
-def oval(cx, cy, rx, ry, n=24, square=0.35):
-    out = []
-    for k in range(n):
-        a = k / n * math.tau
-        c, s = math.cos(a), math.sin(a)
-        e = 1.0 / (1.0 + square)
-        out.append((cx + rx * math.copysign(abs(c) ** e, c), cy + ry * math.copysign(abs(s) ** e, s)))
-    return out
+def egg_segment(y0, y1, w0, w1, h0, h1, flat, rings=5, sides=20, flare=0.06, **_):
+    """Local swap for nh_sil_eurypterid.segment: elliptical (vaulted) cross-sections and only a
+    slight rear flare, so the opisthosoma reads round from the front and as a smooth oval, not
+    stacked tiers, from above."""
+    sides = max(sides, 24)
+    bm = bmesh.new()
+    loops = []
+    for i in range(rings + 1):
+        t = i / rings
+        y = y0 + (y1 - y0) * t
+        ww = w0 + (w1 - w0) * nh.smoothstep(0.0, 1.0, t)
+        hh = h0 + (h1 - h0) * t
+        if t > 0.8:
+            k = 1.0 + 0.4 * flare * math.sin((t - 0.8) / 0.2 * math.pi * 0.5)
+            ww *= k
+            hh *= k
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            c, sn = math.cos(a), math.sin(a)
+            ring.append(bm.verts.new((ww * c * (1.0 + 0.06 * sn), y, hh * sn * (1.0 if sn > 0 else flat))))
+        loops.append(ring)
+    for a, bb in zip(loops, loops[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], bb[j], bb[k]])
+    bm.faces.new(list(reversed(loops[0])))
+    bm.faces.new(loops[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+L = eu.LegSpec
+SPEC = eu.Spec(
+    name="Megarachne",
+    mode="swim",
+    y_front=-0.56, y_pro=-0.16, pro_wf=0.19, pro_wb=0.22, pro_round=0.32, pro_h=0.10,
+    pre_len=0.46, pre_w=[0.27, 0.31, 0.31, 0.29, 0.245, 0.175, 0.12], pre_h=0.13, seg_smooth=0.8,
+    post_len=0.18, post_w=[0.085, 0.072, 0.062], post_round=0.75,
+    telson="spike", telson_len=0.18, telson_w=0.08,
+    eye="kidney", eye_x=0.32, eye_y=0.42, eye_size=0.55, chelicera="small", tubercles=0.35,
+    legs=[L(0.12, 0.44, -62, 3, 0.05, 0.020), L(0.30, 0.50, -40, 3, 0.055, 0.022),
+          L(0.50, 0.55, -18, 3, 0.05, 0.024), L(0.70, 0.58, 22, 0, 0.03, 0.026),
+          L(0.90, 0.64, 48, 0, 0.03, 0.028)],
+    shell=(0.30, 0.18, 0.10), shell_dark=(0.16, 0.09, 0.05), rim=(0.56, 0.40, 0.24),
+    under=(0.46, 0.34, 0.22), leg=(0.36, 0.24, 0.14), leg_dark=(0.22, 0.14, 0.08), spine=(0.66, 0.52, 0.34),
+)
 
 
 def build():
-    parts = []
-    # head shield (prosoma): broad, rounded in front
-    parts.append((ar.plate(oval(0, -0.42, 0.24, 0.17, square=0.15), 0.06, 0.03, dome=0.05), SHIELD))
-    # opisthosoma: 11 overlapping tergites, widest near the front, tapering back
-    n = 11
-    for i in range(n):
-        t = i / (n - 1)
-        y = -0.25 + t * 0.62
-        w = 0.25 * (1 - t ** 2.0) ** 0.6 + 0.03
-        z = 0.06 + 0.012 * math.sin(math.pi * t)
-        parts.append((ar.plate(oval(0, y, w, 0.045, square=0.6), z, 0.03, dome=0.035 * (1 - 0.6 * t)),
-                      SEG if i % 2 else nh.lerp(SEG, SEG_EDGE, 0.25)))
-    # tail spine
-    parts.append((nh.tube([(0, 0.38, 0.06), (0, 0.5, 0.055), (0, 0.62, 0.05)], [0.03, 0.018, 0.0], sides=8), SHIELD))
-    # legs: 4 pairs from under the head shield
-    legs = []
-    for sx in (-1, 1):
-        for k, (yaw, L, spiny) in enumerate(((-55, 0.36, True), (-25, 0.40, True), (15, 0.42, False), (50, 0.46, False))):
-            root = Vector((sx * 0.12, -0.46 + k * 0.06, 0.03))
-            d = Vector((sx * math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0))
-            pts = ar.jointed(root, [L * 0.3, L * 0.35, L * 0.35], d + Vector((0, 0, 0.35)),
-                             [(0, 0), (sx * 8, -35), (sx * 8, -25)])
-            parts.append((ar.leg(pts, 0.022, 0.009), LEG))
-            legs.append((pts, spiny, sx))
-    fused = ar.fuse_parts(parts, voxel=0.007, max_tris=6500)
-    details = []
-    for pts, spiny, sx in legs:
-        if not spiny:
-            continue
-        for a, b in zip(pts[1:], pts[2:]):
-            for k in range(4):
-                p = a.lerp(b, (k + 0.5) / 4)
-                d = (b - a).normalized()
-                details.append((nh.tube([p, p + (Vector((0, -1, -0.3)) + d * 0.3).normalized() * 0.04],
-                                        [0.006, 0.0], sides=4), SPINE))
-    from mathutils.bvhtree import BVHTree
-    tree = BVHTree.FromBMesh(fused)
-    for sx in (-1, 1):
-        loc, nrm = ar.ray_down(tree, sx * 0.04, -0.43)
-        if loc is not None:
-            details.append(ar.eye(loc + nrm * 0.004, 0.016, (sx, -0.3, 0.6), iris=EYE))
-    return ar.finish(fused, details, NAME, ground=False)
+    old = eu.segment
+    eu.segment = egg_segment  # only while Megarachne builds: other eurypterids unchanged
+    try:
+        return eu.build(SPEC)
+    finally:
+        eu.segment = old
 
 
 if __name__ == "__main__":
-    nh.run(build, NAME, background=(0.10, 0.20, 0.20), views=((35, 35), (-90, 8), (0, 85)))
+    nh.run(build, SPEC.name, **eu.VIEWS)

@@ -26,9 +26,9 @@ import nh_pal_snake as sn  # noqa: E402
 
 SPEC = sn.Spec(
     name="NajashRionegrina",
-    length=2.4, girth=0.075, head_len=0.17, head_w=0.07, neck=0.62, tail=0.2,
+    length=2.4, girth=0.068, head_len=0.17, head_w=0.07, neck=0.62, tail=0.2,
     base=(0.66, 0.55, 0.38), saddle=(0.40, 0.31, 0.20), belly=(0.86, 0.80, 0.66),
-    saddles=18, saddle_w=0.35, side_spots=0.45, head_col=(0.52, 0.42, 0.28),
+    saddles=18, saddle_w=0.42, side_spots=0.35, blotch=0.55, head_col=(0.52, 0.42, 0.28),
 )
 LEG = (0.55, 0.45, 0.31)
 CLAW = (0.20, 0.17, 0.13)
@@ -64,6 +64,10 @@ def build(s):
             ph = (u + 0.25 * noise.noise(co * 6)) % 1.0
             top = nh.smoothstep(0.1, 0.6, nrm.z)
             dark = 1.0 - nh.smoothstep(s.saddle_w - 0.08, s.saddle_w + 0.08, ph)
+            # dorsal blotches, not rings: the edge sits lower at the blotch middle (nh_pal_snake blotch)
+            d = min(1.0, abs(ph - s.saddle_w * 0.5) / (s.saddle_w * 0.5))
+            zt = s.blotch + (0.97 - s.blotch) * d * d
+            top = nh.smoothstep(zt - 0.08, zt + 0.04, nrm.z)
             c = nh.lerp(c, s.saddle, dark * top * 0.8)
             side = nh.smoothstep(0.55, 0.15, abs(nrm.z)) * s.side_spots
             ph2 = (u + 0.5) % 1.0
@@ -75,9 +79,10 @@ def build(s):
     mb = nh.MeshBuilder()
     mb.add(fused, color=paint)
     for sx in (-1, 1):
-        e = Vector((sx * s.head_w * 0.8, hy - s.head_len * 0.12, hz + s.head_w * 0.25))
-        mb.add(nh.ellipsoid(tuple(e), (s.head_w * 0.17,) * 3, subdivisions=2), sn.EYE)
-        mb.add(nh.ellipsoid(tuple(e + Vector((sx * s.head_w * 0.1, 0, 0))), (s.head_w * 0.05, s.head_w * 0.1, s.head_w * 0.13),
+        # eyes set into the side of the head (not beads on top)
+        e = Vector((sx * s.head_w * 0.74, hy - s.head_len * 0.12, hz + s.head_w * 0.12))
+        mb.add(nh.ellipsoid(tuple(e), (s.head_w * 0.12, s.head_w * 0.14, s.head_w * 0.12), subdivisions=2), sn.EYE)
+        mb.add(nh.ellipsoid(tuple(e + Vector((sx * s.head_w * 0.08, 0, 0))), (s.head_w * 0.04, s.head_w * 0.08, s.head_w * 0.1),
                             subdivisions=1), sn.PUPIL)
 
     # the small hind legs beside the vent: thigh out from the flank, shin back and down, a clawed foot
@@ -85,13 +90,14 @@ def build(s):
     i = min(n, int(n * (1 - s.tail)))
     r = rr[i]
     for sx in (-1, 1):
-        hip = Vector((sx * r * 0.9, vy - 0.02, r * 0.55))
-        knee = hip + Vector((sx * r * 1.15, 0.05, -r * 0.3))
-        foot = knee + Vector((sx * r * 0.3, 0.11, -r * 0.4))
-        mb.add(nh.tube([tuple(hip), tuple(knee), tuple(foot)], [r * 0.3, r * 0.2, r * 0.13], sides=7), LEG)
+        # small external limb (femur + shin a little longer than the body radius), held back along the flank
+        hip = Vector((sx * r * 0.8, vy - 0.02, r * 0.45))
+        knee = hip + Vector((sx * r * 0.55, r * 0.35, -r * 0.3))
+        foot = knee + Vector((sx * r * 0.12, r * 0.7, -r * 0.2))
+        mb.add(nh.tube([tuple(hip), tuple(knee), tuple(foot)], [r * 0.26, r * 0.17, r * 0.11], sides=8), LEG)
         for k in (-1, 0, 1):
-            tip = foot + Vector((sx * r * 0.12 + k * r * 0.1, 0.07, -r * 0.05))
-            mb.add(nh.tube([tuple(foot), tuple(tip)], [r * 0.07, 0.0], sides=4), CLAW)
+            tip = foot + Vector((sx * r * 0.08 + k * r * 0.08, r * 0.35, -r * 0.05))
+            mb.add(nh.tube([tuple(foot), tuple(tip)], [r * 0.06, 0.0], sides=4), CLAW)
 
     tip = Vector((0, -s.length / 2 - s.head_len * 0.15, hz - s.head_w * 0.3))
     fork = tip + Vector((0, -s.head_len * 0.35, -s.head_w * 0.1))

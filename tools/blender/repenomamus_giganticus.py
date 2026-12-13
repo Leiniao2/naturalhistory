@@ -34,17 +34,19 @@ def make():
     s = dn.DinoSpec(
         name="Repenomamus",
         paint=dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=(0.32, 0.25, 0.18), head_y=-0.5),
-        hip_y=0.30, hip_z=0.25, body_len=0.65, torso_w=0.15, torso_h=0.14, belly=0.01, chest_dz=-0.01,
-        tail_len=0.55, tail_r=0.35, tail_droop=-0.12,
+        hip_y=0.28, hip_z=0.25, body_len=0.60, torso_w=0.14, torso_h=0.15, belly=0.035, chest_dz=-0.01,
+        tail_len=0.55, tail_r=0.45, tail_droop=-0.12,
         neck_len=0.08, neck_rise=0.03, neck_r=0.09, neck_s=0.0,
         head_rows=[(0.0, 0.0, 0.10, 0.09), (-0.08, -0.01, 0.10, 0.085), (-0.16, -0.025, 0.07, 0.06),
                    (-0.23, -0.04, 0.04, 0.035), (-0.26, -0.045, 0.0, 0.0)],
         head_len=0.26, head_h=0.09, head_w=0.10,
-        leg_type="column", leg_r=0.06, leg_x=0.03, toes=5, toe_len=0.04, toe_r=0.012, claw=0.02, stride=0.05,
+        leg_type="column", leg_r=0.065, leg_x=0.085, toes=5, toe_len=0.04, toe_r=0.012, claw=0.02, stride=0.05,
         fore="leg", fore_type="bent", arm_r=0.05, fore_toes=5, shoulder_dy=0.08,
         eye_r=0.013, eye_pos=(-0.13, 0.03, 0.78), eye_col=(0.05, 0.04, 0.03),
-        fuzz=0.008, scales=0.0, voxel=0.01, max_tris=11000,
+        fuzz=0.005, scales=0.0, voxel=0.01, max_tris=11000,
     )
+    # barrel-shaped ribcage: widest mid-trunk, narrowing to the shoulders and hips (not a box)
+    s.blobs.append(((0, s.hip_y - s.body_len * 0.55, s.hip_z - 0.03), (0.175, 0.26, 0.15), False))
     hb = s.head_base
 
     def crisp(mb, s):

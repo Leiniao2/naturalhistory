@@ -83,6 +83,9 @@ class Spec:
     under: tuple = (0.42, 0.32, 0.22)
     leg: tuple = (0.55, 0.40, 0.25)
     spine: tuple = None            # defaults to shell
+    pleural_flat: float = 0.55     # opt-in: pleural spine cross-section height/width (0.55 = old; ~0.28 broad flat lichid spines)
+    body_class: object = None      # opt-in: a Body subclass for a custom cephalon/relief (None = Body)
+    extras: object = None          # opt-in: callable(mb, body) adding species-specific parts before the mesh is made
 
 
 class Body:
@@ -304,7 +307,7 @@ def curved_spine(base, tip, r, bow, sides=8, flat=0.55, n=9):
 
 
 def build(s):
-    body = Body(s)
+    body = (s.body_class or Body)(s)
     sc = s.spine or s.shell
     mb = nh.MeshBuilder()
     mb.add(body.shell(), body.color)
@@ -332,10 +335,11 @@ def build(s):
                 base = Vector((sx * (w - 0.04), y, body.height(sx * (w - 0.04), y) * 0.5))
                 if s.pleural_curve > 0:
                     perp = Vector((sx * math.sin(a), -math.cos(a), 0.0))
-                    mb.add(curved_spine(base, base + d * L, s.pleural_r, perp * (s.pleural_curve * L)), sc)
+                    mb.add(curved_spine(base, base + d * L, s.pleural_r, perp * (s.pleural_curve * L),
+                                                flat=s.pleural_flat), sc)
                 else:
                     mb.add(spine(base, base + d * L, s.pleural_r,
-                                 bend=(0, 0.08 * L * (1 - s.pleural_back), 0)), sc)
+                                 bend=(0, 0.08 * L * (1 - s.pleural_back), 0), flat=s.pleural_flat), sc)
         # eyes
         if s.eye_size > 0:
             ex, ey = body.eyes()[0 if sx < 0 else 1]
@@ -388,6 +392,8 @@ def build(s):
         mb.add(spine((0, y0, z0 - 0.01), (0, y0 + s.occipital_spine, z0 + s.occipital_spine * 0.5),
                      0.03, flat=1.0), sc)
 
+    if s.extras:
+        s.extras(mb, body)
     obj = mb.to_object(s.name, roughness=0.5)
     vs = obj.data.vertices
     zs = [v.co.z for v in vs]

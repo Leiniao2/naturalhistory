@@ -383,7 +383,7 @@
     {"species": "volaticotherium_antiquum", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
     {"species": "castorocauda_lutrasimilis", "factions": ["cathaysia", "palearctic", "oriental", "laurasia"]},
     {"species": "cryptoclidus_eurymerus", "factions": ["avalonia", "euramerica", "palearctic", "laurasia", "pangaea", "tethys"]},
-    {"species": "metriorhynchus_superciliosus", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "tethys"]},
+    {"species": "thalattosuchus_superciliosus", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "tethys"]},
     {"species": "dakosaurus_maximus", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "tethys"]},
     {"species": "hybodus_hauffianus", "factions": ["palearctic", "euramerica", "laurasia", "pangaea", "tethys"]},
     {"species": "lepidotes_gigas", "factions": ["avalonia", "euramerica", "palearctic", "laurasia", "pangaea"]},

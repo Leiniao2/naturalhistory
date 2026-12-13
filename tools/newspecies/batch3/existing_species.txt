@@ -647,7 +647,7 @@ kayentachelys_aprix | Kayentachelys aprix | Kayentachelys | Stem turtle | Omnivo
 kayentatherium_wellesi | Kayentatherium wellesi | Kayentatherium | Cynodont therapsid | Herbivore | 100cm | Ground
 kentrosaurus_aethiopicus | Kentrosaurus aethiopicus | Kentrosaurus | Stegosaur | Herbivore | 450cm | Ground
 leedsichthys_problematicus | Leedsichthys problematicus | Leedsichthys | Pachycormid | Filter feeder | 1200cm | Swim
-lepidotes_gigas | Lepidotes gigas | Lepidotes | Bony fish | Carnivore | 100cm | Swim
+lepidotes_gigas | Lepidotes gigas | Lepidotes | Bony fish | Carnivore | 75cm | Swim
 leptolepis_coryphaenoides | Leptolepis coryphaenoides | Leptolepis | Early teleost | Filter feeder | 15cm | Swim
 lesothosaurus_diagnosticus | Lesothosaurus diagnosticus | Lesothosaurus | Early ornithischian | Herbivore | 100cm | Ground
 limusaurus_inextricabilis | Limusaurus inextricabilis | Limusaurus | Theropod dinosaur | Omnivore | 170cm | Ground
@@ -657,7 +657,7 @@ mamenchisaurus_hochuanensis | Mamenchisaurus hochuanensis | Mamenchisaurus | Sau
 massospondylus_carinatus | Massospondylus carinatus | Massospondylus | Sauropodomorph dinosaur | Herbivore | 500cm | Ground
 megalosaurus_bucklandii | Megalosaurus bucklandii | Megalosaurus | Theropod dinosaur | Carnivore | 700cm | Ground
 mesolimulus_walchi | Mesolimulus walchi | Mesolimulus | Horseshoe crab | Omnivore | 15cm | Swim
-metriorhynchus_superciliosus | Metriorhynchus superciliosus | Metriorhynchus | Thalattosuchian | Carnivore | 300cm | Swim
+thalattosuchus_superciliosus | Thalattosuchus superciliosus | Thalattosuchus | Thalattosuchian | Carnivore | 300cm | Swim
 nephila_jurassica | Nephila jurassica | Nephila jurassica | Orb-weaver spider | Carnivore | 2.5cm | Ground
 ophthalmosaurus_icenicus | Ophthalmosaurus icenicus | Ophthalmosaurus | Ichthyosaur | Carnivore | 450cm | Swim
 palaeocoma_egertoni | Palaeocoma egertoni | Palaeocoma | Brittle star | Detritivore | 12cm | Swim

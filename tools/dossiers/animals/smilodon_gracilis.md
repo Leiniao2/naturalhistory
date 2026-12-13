@@ -1,0 +1,61 @@
+# Smilodon gracilis (dossier)
+
+## 1. Identity
+Smilodon gracilis Cope, 1880. Felidae, Machairodontinae (Smilodontini). Earliest and smallest Smilodon,
+jaguar-sized sabre-toothed cat of North America (reaching northern South America). Closest living look-alike:
+jaguar / lion with a short bobbed tail, long thick neck and long flattened upper canines.
+
+## 2. Age
+PBDB (taxa/single S. gracilis, show=app): Zanclean - Late Pleistocene in PBDB occurrences; Wikipedia: ~2.5 Ma -
+0.5 Ma (early Blancan to Irvingtonian). Game: Neogene-Quaternary. OK.
+
+## 3. Size
+Wikipedia (Smilodon): 55-100 kg, "about the size of a jaguar"; late Irvingtonian specimens larger. No direct
+length/height published for gracilis; scaling S. fatalis (shoulder 100 cm, head-body 175 cm, 160-280 kg) by
+mass^(1/3) (~0.7) gives head-body ~120-130 cm, shoulder ~70 cm, plus a short tail ~25 cm. Game sizeCm 160
+(longest model side incl. head and tail) - consistent, unchanged.
+
+## 4. Sexes
+Weak size dimorphism in Smilodon (unlike Machairodus). Model = adult.
+
+## 5. Body plan (UCMP S. fatalis/californicus mount lateral; LACM Page Museum mount 3/4; Anton/Wikipedia head series)
+- head-body : shoulder height ~1.75 (fatalis 175/100). Model r4 ~1.8.
+- head length : nose-rump ~0.16-0.18 (UCMP mount skull ~0.20 incl. sabres). Model r1 ~0.22 -> r4 ~0.18.
+- long, thick, muscular neck; head carried about withers level a neck-length ahead of the shoulder (UCMP and
+  LACM mounts, "Powerful Thrust" cervical display). Model r1 head tucked on the chest -> r4 neck visible.
+- high scapula / withers above a lower croup; short lumbar region; short bobbed tail hanging down
+  (to roughly mid-thigh/hock-top). Robust forelimbs, relatively short feet; digitigrade, 4 toes visible.
+- belly clearance ~0.4 of withers height; model belly/height 0.34 (overall height incl. head).
+- upper canines long, laterally compressed, smaller and with more compressed base than in fatalis
+  (Wikipedia); tips reach below the chin flange. Long upper lip sheathing the roots (Anton restorations).
+- small low rounded ears, eyes forward-facing, broad nose.
+
+## 6. Surface
+Short fur; shoulder and haunch muscle masses in geometry, fur in the normal map (skin detail).
+
+## 7. Colour (inferred)
+Unknown. Restorations show plain tawny or faint spots (Wikipedia: both used). Kept plain tawny with darker back
+line, pale belly, throat and muzzle.
+
+## 8. Posture and movement
+Ambush predator, Ground/Run quadruped like the other cats in the game (mapLegs 2, mapGait Run). mapHip
+0.37 -> 0.34 (builder belly/height after the deeper trunk and raised head).
+
+## 9. Ecology
+Hypercarnivore on medium-large ungulates; open woodland/savanna. Matches species.json.
+
+## 10. References
+- side: commons "Smilodon stalking Palaeolama" (S. populator side, life restoration) - best side profile.
+- side skeleton: commons File:Smilodon_californicus_skeleton_UCMP.JPG (lateral mount).
+- three-quarter front: commons "Saber-toothed cat Smilodon fatalis reconstruction, Natural History Museum"
+  (life model); "Smilodon Populator1.JPG" (taxidermy-style model, side-3/4).
+- front / head-on: commons File:Smilodon_Walking_With_Beasts_puppet.jpg (face on).
+- skeleton second angle: commons File:Smilodon_fatalis_skeleton.jpg (LACM mount, 3/4 rear-top);
+  "Powerful Thrust" Page Museum neck display; Wikipedia head/skull series (Anton-style A-D).
+- gracilis material: commons ANSP 44.1 skull and mandibles (S. gracilis), Sao Paulo skull.
+- top view: no true dorsal view found (searched Commons "Smilodon skull dorsal" and Hartman's
+  skeletaldrawing.com, which has no Smilodon); inferred from the LACM 3/4-top mount and jaguar/lion dorsal
+  outline (neck narrower than shoulders, smooth barrel trunk).
+
+## 11. Data problems
+- mapHip 0.37 -> 0.34 (fixed). sizeCm, ages, description consistent with sources; no other changes.

@@ -20,16 +20,18 @@ import nh_car_serpent as sn  # noqa: E402
 
 SPEC = tp.Spec(
     name="Phlegethontia",
-    head_len=0.06, head_w=0.016, head_h=0.011, snout=0.35,
-    neck_len=0.02, neck_r=0.012,
+    head_len=0.066, head_w=0.0195, head_h=0.0105, snout=0.28,   # lanceolate skull, wider than the neck
+    neck_len=0.025, neck_r=0.0115,
     trunk_len=1.05, trunk_r=0.014, trunk_h=0.95,
     tail_len=0.35, tail_r=0.011, tail_curve=0.25,
     leg_r=0.002, front=(0.004, 0.004), hind=(0.004, 0.004), foot=0.0, toes=0, body_z=0.0145,
-    back=(0.24, 0.17, 0.10), flank=(0.38, 0.28, 0.17), belly=(0.86, 0.80, 0.62),
-    pattern="bands", pattern_col=(0.85, 0.74, 0.46), pattern_scale=1.2,
-    head_col=(0.28, 0.20, 0.12), iris=(0.80, 0.60, 0.15), eye_r=0.0055, eye_at=0.55, teeth=0,
+    # olive-brown with dark transverse bars (a Mazon Creek specimen shows dark bars and spots)
+    back=(0.34, 0.27, 0.16), flank=(0.46, 0.37, 0.24), belly=(0.80, 0.72, 0.54),
+    pattern="bands", pattern_col=(0.13, 0.10, 0.06), pattern_scale=0.9,
+    head_col=(0.28, 0.20, 0.12), iris=(0.80, 0.60, 0.15), eye_r=0.0048, eye_at=0.55, eye_up=0.40, teeth=0,
     voxel=0.0035, max_tris=6000,
 )
 
 if __name__ == "__main__":
+    tp.legs = lambda sp, spine: []   # aistopods have no trace of limbs (no leg stubs, no toes)
     sn.run(SPEC, amp=0.07, wavelength=0.5)

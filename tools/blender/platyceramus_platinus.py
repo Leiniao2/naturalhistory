@@ -26,17 +26,19 @@ NAME = "PlatyceramusPlatinus"
 SHELL = (0.88, 0.84, 0.74)
 TROUGH = (0.56, 0.50, 0.42)
 PEARL = (0.86, 0.84, 0.90)
-UMBO = (-0.10, 0.62)
-OUT = sh.outline_from_pts([(-0.10, 0.64), (-0.45, 0.56), (-0.72, 0.30), (-0.80, -0.05), (-0.68, -0.42), (-0.32, -0.66),
-                           (0.10, -0.70), (0.48, -0.52), (0.72, -0.18), (0.72, 0.18), (0.50, 0.46), (0.20, 0.62)])
+# umbo at the front end of a long straight hinge (dorsal edge, +v); a rounded-subquadrate disc
+UMBO = (0.45, 0.67)
+OUT = sh.outline_from_pts([(0.42, 0.68), (0.10, 0.665), (-0.25, 0.645), (-0.56, 0.58), (-0.78, 0.36), (-0.86, 0.0),
+                           (-0.79, -0.38), (-0.53, -0.64), (-0.12, -0.76), (0.28, -0.71), (0.58, -0.46), (0.69, -0.08),
+                           (0.67, 0.30), (0.57, 0.58)])
 
 
 def ruga(u, v):
-    return 0.5 + 0.5 * math.cos(sh.dist(u, v, UMBO) * 38 + 0.3 * noise.noise(Vector((u, v, 0)) * 3))
+    return 0.5 + 0.5 * math.cos(sh.dist(u, v, UMBO) * 60 + 0.3 * noise.noise(Vector((u, v, 0)) * 3))
 
 
 def sculpt(u, v, t):
-    return 0.035 * ruga(u, v) * nh.smoothstep(0.05, 0.3, t)
+    return 0.02 * ruga(u, v) * nh.smoothstep(0.05, 0.3, t)
 
 
 def col(p, n):
@@ -50,8 +52,8 @@ def col(p, n):
 def build():
     mb = nh.MeshBuilder()
     m = Matrix.Translation((0, 0.05, 0.05))
-    sh.clam(mb, m, OUT, 0.10, col, infl2=0.05, peak=(-0.08, 0.55), power=0.7, sculpt=sculpt, kind="lay",
-            gape=math.radians(5), hinge=(0.0, 0.62), n_r=26, n_a=48)
+    sh.clam(mb, m, OUT, 0.10, col, infl2=0.05, peak=(0.30, 0.45), power=0.7, sculpt=sculpt, kind="lay",
+            gape=math.radians(2.5), hinge=(0.0, 0.66), n_r=44, n_a=56)
     return sh.finish_fixed(mb, NAME, roughness=0.5)
 
 

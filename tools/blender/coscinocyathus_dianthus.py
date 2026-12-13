@@ -1,6 +1,6 @@
 """
 Procedural Coscinocyathus dianthus (early Cambrian regular archaeocyath, Sardinia) for the map:
-a small group of solitary, conical, double-walled cups.
+a small group of solitary, conical, double-walled cups, each cemented by a small lumpy holdfast.
 
 Coscinocyathus is the textbook "regular" archaeocyath: an inverted cone with a porous outer wall
 and a porous inner wall, the ring-shaped intervallum between them divided by straight, porous
@@ -220,12 +220,12 @@ def cup(c, rng):
 
 CUPS = [
     # front: the cut-away cup, wedge removed toward the viewer (-Y)
-    Cup(base=(0.02, -0.08), height=0.92, r_base=0.035, r_rim=0.30, lean=(0.0, -0.03),
-        sides=30, septa=18, rings=11, tabulae=(0.3, 0.5, 0.7, 0.9), cut=-math.pi / 2),
+    Cup(base=(0.02, -0.08), height=1.22, r_base=0.035, r_rim=0.30, lean=(0.0, -0.03),
+        sides=30, septa=18, rings=11, tabulae=(0.2, 0.31, 0.42, 0.53, 0.64, 0.75, 0.86, 0.95), cut=-math.pi / 2),
     # intact cups behind, rims tipped a little toward the viewer
-    Cup(base=(-0.34, 0.22), height=0.72, r_base=0.03, r_rim=0.24, lean=(-0.06, -0.02),
+    Cup(base=(-0.34, 0.22), height=0.96, r_base=0.03, r_rim=0.24, lean=(-0.06, -0.02),
         sides=26, septa=13, rings=10, tabulae=(0.88,)),
-    Cup(base=(0.33, 0.25), height=0.55, r_base=0.025, r_rim=0.19, lean=(0.05, -0.03),
+    Cup(base=(0.33, 0.25), height=0.74, r_base=0.025, r_rim=0.19, lean=(0.05, -0.03),
         sides=22, septa=11, rings=9, tabulae=(0.88,)),
 ]
 
@@ -234,6 +234,16 @@ def build():
     mb = nh.MeshBuilder()
     for c in CUPS:
         mb.add(cup(c, rng))
+    # small lumpy holdfasts: each pointed cup tip is cemented to the seabed
+    hold = nh.MeshBuilder()
+    for c in CUPS:
+        x, y = c.base
+        s = 1.5 * c.r_rim / 0.3
+        for dx, dy, rx in ((0, 0, 0.075), (0.05, 0.03, 0.045), (-0.045, 0.035, 0.04), (0.01, -0.05, 0.04)):
+            hold.add(nh.ellipsoid((x + dx * s, y + dy * s, 0.012), (rx * s, rx * s * 0.85, 0.035 * s), subdivisions=2),
+                     BODY_DARK)
+    mb.add(hold.fuse(voxel=0.012, smooth=5, max_tris=900),
+           lambda co, n: nh.lerp(BODY_DARK, BODY, 0.3 + 0.3 * noise.noise(co * 9 + nr.WARP)))
     return nr.finish(mb, "Coscinocyathus")
 
 

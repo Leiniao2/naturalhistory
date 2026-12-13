@@ -32,13 +32,13 @@ def make():
         name="Leaellynasaura",
         paint=dn.make_paint(BACK, FLANK, BELLY, stripe=BAND, freq=22.0, stripe_amt=0.6, y_range=(0.4, 2.0),
                             mottle=0.08),
-        hip_y=-0.10, hip_z=0.42, body_len=0.30, torso_w=0.08, torso_h=0.095, belly=0.02,
+        hip_y=-0.10, hip_z=0.42, body_len=0.30, torso_w=0.088, torso_h=0.118, belly=0.03,
         tail_len=1.35, tail_r=0.55, tail_droop=-0.02,
         neck_len=0.12, neck_rise=0.11, neck_r=0.03, neck_s=0.02,
         head_len=0.10, head_h=0.035, head_w=0.03, snout_h=0.45, snout_w=0.45, snout_drop=0.02,
-        leg_r=0.045, knee_fwd=0.09, toes=3, toe_len=0.06, toe_r=0.011, claw=0.012, stride=0.08,
+        leg_r=0.054, knee_fwd=0.09, toes=3, toe_len=0.06, toe_r=0.011, claw=0.012, stride=0.08,
         arm_len=0.10, arm_r=0.012, fingers=4, finger_len=0.02, hand_claw=0.006,
-        eye_r=0.014, eye_pos=(-0.035, 0.008, 0.9), eye_col=(0.25, 0.15, 0.06), eye_ring=(0.92, 0.90, 0.84),
+        eye_r=0.0125, eye_pos=(-0.035, 0.008, 0.9), eye_col=(0.25, 0.15, 0.06), eye_ring=(0.66, 0.58, 0.46),
         fuzz=0.004, scales=0.0, voxel=0.007, max_tris=10000,
     )
     hb = s.head_base

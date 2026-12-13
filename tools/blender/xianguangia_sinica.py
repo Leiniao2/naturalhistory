@@ -7,13 +7,13 @@ Described by Chen & Erdtmann (1991) and long reconstructed as a sea-anemone-like
 anthozoan; later work (Zhao et al. 2019, and a 2023 study of 88 specimens) argued it is instead
 a sessile, suspension-feeding relative of comb jellies, so its affinity is debated. The anatomy
 modelled here is the part both readings agree on:
-  * a bowl-shaped basal attachment disc, probably partly buried in the sediment (the sediment
-    is not modelled; each disc rests on z = 0);
+  * a large bowl-shaped calyx (about 0.3 of the body height, as wide as the column) with a
+    small basal pit (Zhao et al. 2023, fig. 5; fossil YKLP-13830); each rests on z = 0;
   * a cylindrical 'column', slightly widening upward, with eighteen longitudinal ridges: the
     2023 study found that the column is formed by the sheathed lower parts of the eighteen
     tentacles, so each ridge here runs up into one tentacle;
   * a crown of eighteen long, tapering tentacles, each fringed on both sides with fine, closely
-    spaced pinnules (short, three-sided cones angled toward the tip), giving them a feathery
+    spaced pinnules along their whole free length (short cones angled toward the tip), giving them a feathery
     look; the pinnules were probably ciliated and used to sieve micro-plankton from the water;
   * the tentacle complexes could splay out ("blooming") or close up into a column, so two of
     the polyps are shown open, tentacles arching out and drooping at the tips, and one closed,
@@ -42,12 +42,13 @@ import nh_model as nh  # noqa: E402
 SEED = 9
 TENTACLES = 18
 SIDES = 36            # column segments around (two per tentacle sheath)
-COL_H = 0.55          # column height above the basal disc
-COL_R0, COL_R1 = 0.075, 0.10   # column radius at the base and at the crown
-DISC_R = 0.14         # basal disc radius
-TENT_LEN = 0.52
+CALYX_H = 0.30        # bowl-shaped calyx (Zhao et al. 2023 fig. 5: ~0.3 of the body)
+COL_H = 0.72          # top of the tentacle-sheath column (calyx + ~0.42 of sheaths)
+COL_R0, COL_R1 = 0.088, 0.105   # column radius at the base and at the crown
+DISC_R = 0.11         # widest radius of the calyx bowl
+TENT_LEN = 0.42
 TENT_STEPS = 5
-PINNULES = 8          # per side, per tentacle
+PINNULES = 15          # per side, per tentacle
 # polyps: (x, y, scale, open?, lean azimuth deg, lean deg)
 POLYPS = [
     (0.00, 0.05, 1.00, True, 200, 6),
@@ -72,12 +73,12 @@ def ridge(a):
 
 def column():
     """Lathe from the basal disc up through the ridged column to a slightly domed oral disc."""
-    prof = [  # (radius, z)
-        (0.0, -0.035), (DISC_R * 0.85, -0.025), (DISC_R, 0.01),
-        (COL_R0 * 1.15, 0.06)]
-    for i in range(3):
-        t = (i + 1) / 3
-        prof.append((COL_R0 + (COL_R1 - COL_R0) * t ** 1.4, 0.06 + (COL_H - 0.06) * t))
+    prof = [  # (radius, z): rounded bowl calyx with a basal pit, then the sheath column
+        (0.0, 0.012), (DISC_R * 0.35, 0.0), (DISC_R * 0.72, 0.02), (DISC_R * 0.93, 0.07),
+        (DISC_R, 0.14), (DISC_R * 0.98, 0.21), (DISC_R * 0.92, CALYX_H - 0.02), (COL_R0 * 0.97, CALYX_H)]
+    for i in range(4):
+        t = (i + 1) / 4
+        prof.append((COL_R0 + (COL_R1 - COL_R0) * t ** 1.4, CALYX_H + (COL_H - CALYX_H) * t))
     prof += [(COL_R1 * 0.75, COL_H + 0.02), (COL_R1 * 0.35, COL_H + 0.03), (0.0, COL_H + 0.015)]
     bm = bmesh.new()
     rings = []
@@ -85,7 +86,7 @@ def column():
         if r <= 1e-6:
             rings.append([bm.verts.new((0, 0, z))])
             continue
-        on_col = 0.05 < z < COL_H + 0.001
+        on_col = CALYX_H - 0.005 < z < COL_H + 0.001
         ring = []
         for j in range(SIDES):
             a = j / SIDES * math.tau
@@ -111,9 +112,9 @@ def column():
         r = math.hypot(co.x, co.y)
         if z > COL_H + 0.005 and n.z > 0.4:
             return nh.lerp(ORAL, MOUTH, nh.smoothstep(0.05, 0.02, r))
-        if z < 0.06:
-            return DISC
-        c = nh.lerp(COLUMN_DARK, COLUMN, nh.smoothstep(0.05, 0.25, z))
+        if z < CALYX_H - 0.004:
+            return nh.lerp(DISC, COLUMN_DARK, nh.smoothstep(CALYX_H - 0.05, CALYX_H, z))
+        c = nh.lerp(COLUMN_DARK, COLUMN, nh.smoothstep(CALYX_H, CALYX_H + 0.15, z))
         return nh.lerp(COLUMN_DARK, c, 0.45 + 0.55 * ridge(math.atan2(co.y, co.x)))
     return bm, color
 
@@ -125,7 +126,7 @@ def tentacle_path(rng, a, opened):
     base = out * COL_R1 * 0.92 + Vector((0, 0, COL_H - 0.01))
     length = TENT_LEN * rng.uniform(0.9, 1.08)
     if opened:
-        e0, curl = rng.uniform(62, 76), rng.uniform(-95, -65)   # rise, then arch out and droop
+        e0, curl = rng.uniform(72, 82), rng.uniform(-70, -40)   # rise, then arch out and droop
         swirl = rng.uniform(-12, 12)
     else:
         e0, curl, swirl = 86, 0, 0
@@ -161,7 +162,7 @@ def tentacle(mb, rng, a, opened):
         return
     # pinnules: two rows of fine cones in the plane around the crown, swept toward the tip
     for i in range(PINNULES):
-        t = 0.12 + 0.84 * i / (PINNULES - 1)
+        t = 0.04 + 0.92 * i / (PINNULES - 1)
         f = t * TENT_STEPS
         k = min(TENT_STEPS - 1, int(f))
         u = f - k
@@ -169,7 +170,7 @@ def tentacle(mb, rng, a, opened):
         fwd = (pts[k + 1] - pts[k]).normalized()
         sd = (side - fwd * side.dot(fwd)).normalized()
         r = radii[k] + (radii[k + 1] - radii[k]) * u
-        length = 0.08 * (1.0 - 0.5 * t) * rng.uniform(0.9, 1.1)
+        length = 0.055 * (1.0 - 0.45 * t) * rng.uniform(0.9, 1.1)
         for s in (-1, 1):
             d = (sd * s * math.cos(math.radians(42)) + fwd * math.sin(math.radians(42))).normalized()
             q0 = p + sd * s * r * 0.6

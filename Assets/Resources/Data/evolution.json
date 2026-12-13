@@ -9743,7 +9743,7 @@
   },
   {
    "from": "terrestrisuchus_gracilis",
-   "to": "metriorhynchus_superciliosus",
+   "to": "thalattosuchus_superciliosus",
    "functions": [
     "upright_stance",
     "secondary_palate"
@@ -9756,7 +9756,7 @@
    "description": "Crocodylomorphs."
   },
   {
-   "from": "metriorhynchus_superciliosus",
+   "from": "thalattosuchus_superciliosus",
    "to": "dakosaurus_maximus",
    "functions": [
     "teeth",
@@ -9770,7 +9770,7 @@
    "description": "Crocodylomorphs."
   },
   {
-   "from": "metriorhynchus_superciliosus",
+   "from": "thalattosuchus_superciliosus",
    "to": "machimosaurus_hugii",
    "functions": [
     "upright_stance",
@@ -9812,7 +9812,7 @@
    "description": "Pterosaurs flew on wings of skin."
   },
   {
-   "from": "metriorhynchus_superciliosus",
+   "from": "thalattosuchus_superciliosus",
    "to": "protosuchus_richardsoni",
    "functions": [
     "dermal_armour",
@@ -11152,7 +11152,7 @@
    "description": "Short-tailed pterosaurs, some as big as giraffes."
   },
   {
-   "from": "metriorhynchus_superciliosus",
+   "from": "thalattosuchus_superciliosus",
    "to": "sarcosuchus_imperator",
    "functions": [
     "osteoderms",

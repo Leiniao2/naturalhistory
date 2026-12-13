@@ -28,7 +28,7 @@ MASK = (0.14, 0.10, 0.08)
 
 def markings(co, n, c):
     # dark mask band along the side of the head
-    if co.y < -1.0 and co.z > 1.25 and abs(n.x) > 0.4:
+    if co.y < -1.35 and co.z > 1.18 and abs(n.x) > 0.4:
         c = nh.lerp(c, MASK, 0.6)
     # fluffy streaks
     m = noise.noise((co.x * 30.0, co.y * 90.0, co.z * 30.0))
@@ -38,13 +38,16 @@ def markings(co, n, c):
 SPEC = th.Spec(
     name="Compsognathus",
     paint=kit.paint(back=(0.40, 0.22, 0.12), flank=(0.62, 0.40, 0.22), belly=(0.92, 0.86, 0.74),
-                    stripe=(0.18, 0.10, 0.06), freq=30.0, y_range=(0.4, 2.2), extra=markings),
-    body_len=0.42, body_hw=0.11, body_hh=0.16, tail_len=1.9, tail_lift=0.05,
-    neck_len=0.42, neck_angle=40, neck_r=0.05, head_len=0.3, head_h=0.1, head_w=0.06, snout_taper=0.55,
-    head_pitch=-4, jaw_h=0.035, jaw_open=6, teeth=8, tooth_len=0.012,
-    thigh_r=0.09, shin_r=0.04, meta_r=0.026, toe_len=0.14, stride=0.16,
-    arm_len=0.22, arm_r=0.025, fingers=2, finger_len=0.06,
-    eye_r=0.022, voxel=0.01, max_tris=9000,
+                    stripe=(0.18, 0.10, 0.06), freq=22.0, y_range=(0.4, 2.8), extra=markings),
+    # hip height = 1 (20 cm in the 0.7-0.89 m Munich specimen, 29 cm in the 1.25-1.4 m French one):
+    # length ~4.1 hip heights; skull ~0.09 of the length (Hartman skeletal) = 0.38 H, long low neck, head about level with the back,
+    # tail over half the length
+    body_len=0.7, body_hw=0.14, body_hh=0.19, tail_len=2.5, tail_lift=0.06,
+    neck_len=0.6, neck_angle=24, neck_r=0.06, head_len=0.38, head_h=0.14, head_w=0.08, snout_taper=0.6,
+    head_pitch=-6, jaw_h=0.05, jaw_open=6, teeth=10, tooth_len=0.016,
+    thigh_r=0.13, shin_r=0.058, meta_r=0.034, toe_len=0.2, stride=0.16,
+    arm_len=0.34, arm_r=0.035, fingers=2, finger_len=0.09,
+    eye_r=0.032, voxel=0.013, max_tris=10000,
 )
 
 if __name__ == "__main__":

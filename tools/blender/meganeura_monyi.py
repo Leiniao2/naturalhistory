@@ -43,12 +43,20 @@ HEAD = Vector((0.0, -0.425, 0.035))
 THORAX = Vector((0.0, -0.27, 0.03))
 ABD_START = Vector((0.0, -0.15, 0.02))
 ABD_LEN = 0.66
+# head/thorax shape knobs: defaults keep the shapes Meganeuropsis and Namurotypus import;
+# Meganeura's own run (__main__) sets its own values
+EYE_R = (0.048, 0.052, 0.052)
+EYE_C = (0.040, -0.004, 0.014)
+HEAD_R = (0.050, 0.044, 0.044)
+THORAX_R = (0.068, 0.100, 0.075)
+ABD_R = 0.027                    # abdomen radius behind the swollen base
+WINGS = ((0.80, 0.115, 0.115, 6, 22, 1), (0.76, 0.120, 0.200, 6, 22, 2))  # fore, hind build_wing args
 
 
 # ---------------------------------------------------------------- body
 
 def build_head(mb):
-    mb.add(nh.uv_ellipsoid(HEAD + Vector((0, 0.01, -0.01)), (0.050, 0.044, 0.044), 12, 8), BODY)
+    mb.add(nh.uv_ellipsoid(HEAD + Vector((0, 0.01, -0.01)), HEAD_R, 12, 8), BODY)
     # face / mandibles
     mb.add(nh.uv_ellipsoid(HEAD + Vector((0, -0.035, -0.03)), (0.028, 0.020, 0.022), 10, 6), STRIPE)
     for s in (-1, 1):
@@ -56,12 +64,12 @@ def build_head(mb):
                         HEAD + Vector((s * 0.006, -0.058, -0.055))], [0.008, 0.0], sides=4), BODY_DARK)
     # compound eyes: big domes wrapping the sides, touching on top
     for s in (-1, 1):
-        c = HEAD + Vector((s * 0.040, -0.004, 0.014))
+        c = HEAD + Vector((s * EYE_C[0], EYE_C[1], EYE_C[2]))
 
         def eye_col(co, n):
             return nh.lerp(EYE, EYE_SHEEN, max(0.0, n.z) * 0.7 + max(0.0, -n.y) * 0.2)
 
-        mb.add(nh.uv_ellipsoid(c, (0.048, 0.052, 0.052), 14, 10), eye_col)
+        mb.add(nh.uv_ellipsoid(c, EYE_R, 14, 10), eye_col)
     # short bristle antennae
     for s in (-1, 1):
         b = HEAD + Vector((s * 0.010, -0.040, 0.020))
@@ -83,7 +91,7 @@ def build_thorax(mb):
             c = STRIPE
         return c
 
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.068, 0.100, 0.075), 16, 12, deform=boxy)
+    bm = nh.uv_ellipsoid((0, 0, 0), THORAX_R, 16, 12, deform=boxy)
     nh.transform(bm, Matrix.Translation(THORAX) @ Matrix.Rotation(math.radians(-18), 4, "X"))
     mb.add(bm, col)
     # neck and prothorax
@@ -101,7 +109,7 @@ def build_abdomen(mb):
         phase = (t * n_seg) % 1.0
         pinch = 1.0 - 0.16 * (1.0 - min(phase, 1.0 - phase) * 2.0) ** 4
         # swollen base (segments 1-2), slender middle, slight club at the end
-        r = 0.027 + 0.024 * max(0.0, 1.0 - t / 0.14) + 0.004 * nh.smoothstep(0.75, 0.95, t)
+        r = ABD_R + 0.024 * max(0.0, 1.0 - t / 0.14) + 0.004 * nh.smoothstep(0.75, 0.95, t)
         radii.append(r * pinch)
     radii[-1] = 0.010
 
@@ -232,8 +240,8 @@ def build():
     build_thorax(mb)
     build_abdomen(mb)
     build_legs(mb)
-    fore = build_wing(0.80, 0.115, 0.115, 6, 22, 1)
-    hind = build_wing(0.76, 0.120, 0.200, 6, 22, 2)
+    fore = build_wing(*WINGS[0])
+    hind = build_wing(*WINGS[1])
     for mirror in (False, True):
         place([(bm.copy(), c, a) for bm, c, a in fore], mb, mirror,
               hinge=(0.025, -0.300, 0.095), sweep_deg=-5, dihedral_deg=4)
@@ -249,4 +257,13 @@ def build():
 
 
 if __name__ == "__main__":
+    # Meganeura: eyes a cap meeting on the crown (head about as wide as the thorax),
+    # not two goggles; a deeper, more robust synthorax (MUSE and Toulouse restorations)
+    EYE_R = (0.040, 0.044, 0.046)
+    EYE_C = (0.030, -0.002, 0.016)
+    HEAD_R = (0.046, 0.042, 0.042)
+    THORAX_R = (0.074, 0.104, 0.082)
+    # stouter abdomen; broader wings (Brongniart's wing figure: length/width about 5.5-6)
+    ABD_R = 0.031
+    WINGS = ((0.80, 0.135, 0.135, 6, 20, 1), (0.76, 0.140, 0.220, 6, 20, 2))
     nh.run(build, "Meganeura", background=(0.20, 0.28, 0.18), views=((35, 30), (0, 80), (-90, 8)))

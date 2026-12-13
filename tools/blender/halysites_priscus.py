@@ -30,21 +30,21 @@ COLONY = hl.Colony(
     seed=4,
     radius=0.56,
     outline_noise=0.10,
-    height=0.26,
-    edge_height=0.14,
-    dome_power=3.0,        # flat-topped cushion
-    cell=0.28,
-    jitter=0.22,
-    corallite=0.068,
+    height=0.30,
+    edge_height=0.10,
+    dome_power=1.6,        # low, flat-topped cushion
+    cell=0.155,            # many small rounded windows (corallites ~1.5 mm, windows a few mm)
+    jitter=0.36,
+    corallite=0.044,
     width_ratio=0.86,      # rounded corallites
     merge=0.0,             # small, evenly sized rounded-polygonal windows
-    polyp_frac=0.45,
+    polyp_frac=0.15,
     wall=(0.90, 0.83, 0.68),
     wall_dark=(0.62, 0.53, 0.40),
     rim=(0.96, 0.91, 0.79),
     calice=(0.32, 0.19, 0.12),
-    polyp=(0.88, 0.45, 0.32),
-    polyp_tip=(1.0, 0.80, 0.62),
+    polyp=(0.70, 0.46, 0.30),
+    polyp_tip=(0.95, 0.80, 0.60),
 )
 
 

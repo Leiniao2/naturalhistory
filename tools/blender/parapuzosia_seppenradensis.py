@@ -49,7 +49,7 @@ def radial(a):
 def section(phi):
     """(u, v) of the compressed, oval whorl section: u radial (+1 venter), v lateral."""
     c, s = math.cos(phi), math.sin(phi)
-    n = 2.2
+    n = 2.2 if c >= 0 else 4.0      # flat flanks down to a steep umbilical wall (involute), rounded venter
     u = math.copysign(abs(c) ** (2 / n), c)
     v = math.copysign(abs(s) ** (2 / n), s)
     return u, v
@@ -64,7 +64,7 @@ def shell():
         ro = outer(a)
         rd = outer(a - math.tau) * INVOLUTE
         rc, hh = (ro + rd) / 2, (ro - rd) / 2
-        hw = 0.42 * hh
+        hw = 0.6 * hh
         e = radial(a)
         rib = 1.0 if i % 2 == 0 else 0.0
         rib *= 1.0 - nh.smoothstep(0.93, 1.0, w)
@@ -75,8 +75,10 @@ def shell():
             u, v = section(phi)
             ap = abs(phi)
             flank = nh.smoothstep(0.3, 0.7, ap) * (1 - nh.smoothstep(2.2, 2.7, ap))
-            k = (1.0 + 0.025 * rib * flank - 0.05 * constr * flank) * (1.0 + 0.05 * nh.smoothstep(0.986, 1.0, w))
-            ring.append(e * (rc + u * hh * k) + Vector((v * hw * k, 0, 0)))
+            ribamp = 0.025 + 0.05 * (1 - nh.smoothstep(0.45, 0.75, w))      # strong ribs on the inner whorls only
+            k = (1.0 + ribamp * rib * flank - 0.05 * constr * flank) * (1.0 + 0.05 * nh.smoothstep(0.986, 1.0, w))
+            # thickest at the umbilical shoulder, narrowing to the venter (ovate section, steep umbilical wall)
+            ring.append(e * (rc + u * hh * k) + Vector((v * hw * k * (1.0 - 0.3 * u), 0, 0)))
             col = nh.lerp(CREAM, GREY, nh.smoothstep(0.3, 1.2, ap))
             col = nh.lerp(col, BAND, 0.55 * band * flank)
             col = nh.lerp(col, DORSUM, 0.7 * constr)

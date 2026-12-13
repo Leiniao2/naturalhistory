@@ -47,12 +47,12 @@ SPEC = th.Spec(
     name="Dryosaurus",
     paint=kit.paint(back=(0.24, 0.28, 0.20), flank=(0.42, 0.46, 0.34), belly=(0.86, 0.84, 0.70), extra=stripes,
                     stripe=(0.14, 0.17, 0.11), freq=18.0, y_range=(-0.5, 1.8), stripe_amt=0.6),
-    body_len=0.48, body_hw=0.13, body_hh=0.18, tail_len=1.7, tail_lift=0.1,
-    neck_len=0.34, neck_angle=40, neck_r=0.06, head_len=0.24, head_h=0.11, head_w=0.07, snout_taper=0.55,
-    head_pitch=-8, jaw_h=0.04, jaw_open=4, teeth=6, tooth_len=0.008, tooth_color=(0.86, 0.84, 0.74),
-    thigh_r=0.11, shin_r=0.045, meta_r=0.028, toe_len=0.14, stride=0.2,
+    body_len=0.56, body_hw=0.14, body_hh=0.22, tail_len=2.1, tail_lift=-0.04,
+    neck_len=0.38, neck_angle=20, neck_r=0.062, head_len=0.23, head_h=0.115, head_w=0.072, snout_taper=0.6,
+    head_pitch=-6, jaw_h=0.04, jaw_open=1, teeth=0, tooth_len=0.008, tooth_color=(0.86, 0.84, 0.74),
+    thigh_r=0.13, shin_r=0.05, meta_r=0.028, toe_len=0.14, stride=0.2,
     arm_len=0.2, arm_r=0.026, fingers=5, finger_len=0.035,
-    eye_r=0.028, eye_color=(0.70, 0.50, 0.15), voxel=0.01, max_tris=10000, detail=beak,
+    eye_r=0.025, eye_color=(0.70, 0.50, 0.15), voxel=0.01, max_tris=10000, detail=beak,
 )
 
 if __name__ == "__main__":

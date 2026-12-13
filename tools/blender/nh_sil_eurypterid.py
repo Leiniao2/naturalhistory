@@ -75,6 +75,7 @@ class Spec:
     legs: list = field(default_factory=list)
     leg_lift: float = 0.10        # ground mode: body underside height
     body_dark_line: bool = False  # trigonotarbid: median + lateral plate divisions
+    seg_smooth: float = 0.0       # opt-in 0..1: less step between body segments (no front pinch, smaller rear flare), so the body reads as a smooth oval from above; 0 = old
     tubercles: float = 0.0        # amount of light tubercle speckles
     # colours
     shell: tuple = (0.42, 0.17, 0.10)
@@ -179,7 +180,7 @@ def prosoma(b):
 
 # ---------------------------------------------------------------- opisthosoma
 
-def segment(y0, y1, w0, w1, h0, h1, flat, rings=5, sides=20):
+def segment(y0, y1, w0, w1, h0, h1, flat, rings=5, sides=20, flare=0.06):
     bm = bmesh.new()
     loops = []
     for i in range(rings + 1):
@@ -188,7 +189,7 @@ def segment(y0, y1, w0, w1, h0, h1, flat, rings=5, sides=20):
         ww = w0 + (w1 - w0) * nh.smoothstep(0.0, 1.0, t)
         hh = h0 + (h1 - h0) * t
         if t > 0.75:
-            k = 1.0 + 0.06 * math.sin((t - 0.75) / 0.25 * math.pi * 0.5)
+            k = 1.0 + flare * math.sin((t - 0.75) / 0.25 * math.pi * 0.5)
             ww *= k
             hh *= k
         ring = []
@@ -212,8 +213,8 @@ def segment(y0, y1, w0, w1, h0, h1, flat, rings=5, sides=20):
 def seg_color(s, y0, y1, w):
     def fn(co, n):
         t = (co.y - y0) / (y1 - y0)
-        c = nh.lerp(s.shell_dark, s.shell, nh.smoothstep(0.0, 0.35, t))
-        c = nh.lerp(c, s.rim, 0.8 * nh.smoothstep(0.78, 0.95, t))
+        c = nh.lerp(s.shell_dark, s.shell, max(nh.smoothstep(0.0, 0.35, t), 0.7 * s.seg_smooth))
+        c = nh.lerp(c, s.rim, 0.8 * (1.0 - 0.6 * s.seg_smooth) * nh.smoothstep(0.78, 0.95, t))
         c = nh.lerp(c, s.shell_dark, 0.25 * (0.5 + 0.5 * noise.noise(co * 10.0)))
         c = spotty(s, c, co, n)
         if s.body_dark_line:
@@ -235,7 +236,9 @@ def preabdomen(mb, b):
         y0 = s.y_pro + seg * i - 0.025
         y1 = s.y_pro + seg * (i + 1)
         h = s.pre_h * (1.0 - 0.06 * abs(i - n / 2))
-        mb.add(segment(y0, y1, prev * 0.95, wb, h * 0.9, h, 0.45, rings=5, sides=22), seg_color(s, y0, y1, wb))
+        sm = s.seg_smooth
+        mb.add(segment(y0, y1, prev * (0.95 + 0.05 * sm), wb, h * (0.9 + 0.1 * sm), h, 0.45, rings=5, sides=22,
+                       flare=0.06 * (1.0 - 0.75 * sm)), seg_color(s, y0, y1, wb))
         prev = wb
     return prev
 
@@ -252,7 +255,9 @@ def tail(b, prev):
             y0 = b.y_pre + seg * i - 0.02
             y1 = b.y_pre + seg * (i + 1)
             h = wb * s.post_round
-            tb.add(segment(y0, y1, prev * 0.88, wb, h * 0.9, h, 0.85, rings=4, sides=16), seg_color(s, y0, y1, wb))
+            sm = s.seg_smooth
+            tb.add(segment(y0, y1, prev * (0.88 + 0.12 * sm), wb, h * (0.9 + 0.1 * sm), h, 0.85, rings=4, sides=16,
+                           flare=0.06 * (1.0 - 0.75 * sm)), seg_color(s, y0, y1, wb))
             prev = wb
         y_end = b.y_post
     yT = y_end + s.telson_len

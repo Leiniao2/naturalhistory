@@ -458,7 +458,9 @@ def hymenopteran(name, p):
     (petiole) and a banded gaster, legs hanging below, two pairs of wings spread (forewing much
     larger, with a dark stigma). p: dict of the keys used below; for see-through wings with real
     veins: clear=True, fore_ven / hind_ven (nh_venation presets or keyword dicts, e.g. "sparse"),
-    vein (colour), vein_w (half width), and the forewing's stigma stays solid."""
+    vein (colour), vein_w (half width), and the forewing's stigma stays solid. Or a vein plan laid
+    by hand for either pair (fore_laid / hind_laid: apis_mellifera.build_wing's keywords, with its
+    outline and lines; the wing then takes the pair's length and sweep from fore / hind)."""
     mb = nh.MeshBuilder()
     head_r, th_r, g_r = p["head_r"], p["thorax_r"], p["gaster_r"]
     hy, ty = -0.30, -0.17
@@ -502,10 +504,18 @@ def hymenopteran(name, p):
         hkw = dict(kw, venation=p.get("hind_ven"), seed=2 + 2 * (s > 0), vein_w=p.get("vein_w", 0.0024) * 0.8 * hw[0] / 0.6)
         if p.get("clear"):
             fkw["opaque"] = lambda u, v: gauss(u, v, 0.62, 0.05, 0.07, 0.12) - 0.4  # the pigmented stigma
-        mb.add(wing((th_r * 0.6, ty - th_r * 0.55, th_r * 0.6), fw[0], round_chord(fw[1] * 0.3, fw[1], 0.5, 0.35),
-                    p["fore_col"], lead_fn=lambda u: fw[2] * u, nu=16, nv=5, sx=s, **fkw), smooth=False)
-        mb.add(wing((th_r * 0.6, ty + th_r * 0.35, th_r * 0.5), hw[0], round_chord(hw[1] * 0.3, hw[1], 0.5, 0.35),
-                    p["hind_col"], lead_fn=lambda u: hw[2] * u, nu=14, nv=4, sx=s, **hkw), smooth=False)
+        for key, w, root, col, wkw in (("fore_laid", fw, (th_r * 0.6, ty - th_r * 0.55, th_r * 0.6), p["fore_col"], fkw),
+                                       ("hind_laid", hw, (th_r * 0.6, ty + th_r * 0.35, th_r * 0.5), p["hind_col"], hkw)):
+            if p.get(key):  # the species' own vein plan laid by hand (apis_mellifera.build_wing): outline, lines, ...
+                import apis_mellifera as bee
+                laid = dict(p[key])
+                parts = bee.build_wing(w[0], laid.pop("outline"), laid.pop("lines"), wkw["seed"], **laid)
+                bee.place(parts, mb, s < 0, (root[0], root[1] + w[1] * 0.15, root[2]),
+                          math.degrees(math.atan2(w[2], w[0])), 2.0)
+                continue
+            mb.add(wing(root, w[0], round_chord(w[1] * 0.3, w[1], 0.5, 0.35), col, lead_fn=lambda u, w=w: w[2] * u,
+                        nu=16 if key == "fore_laid" else 14, nv=5 if key == "fore_laid" else 4, sx=s, **wkw),
+                   smooth=False)
     return finish_flier(mb, name, half_body=th_r * 1.2)
 
 

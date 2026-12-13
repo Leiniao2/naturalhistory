@@ -25,7 +25,7 @@ import nh_ichthyosaur as ich  # noqa: E402
 SPEC = ich.IchthyosaurSpec(
     name="Ichthyosaurus",
     voxel=0.014, max_tris=16000,
-    snout_len=0.34, snout_r=0.034, snout_tip_r=0.006,
+    snout_len=0.33, snout_r=0.04, snout_tip_r=0.008,
     eye_r=0.05, head_h=0.09, head_w=0.072,
     body_h=0.165, belly_k=1.05, body_w=0.135, y_max=-0.24, rear_k=0.6,
     y_ped=0.62, ped_h=0.028, ped_w=0.02,
@@ -36,7 +36,9 @@ SPEC = ich.IchthyosaurSpec(
     fluke_up=0.3, fluke_down=0.32, fluke_sweep=0.26, fluke_chord=0.09, fluke_lunate=0.13,
     back=(0.20, 0.17, 0.14), flank=(0.42, 0.38, 0.33), belly=(0.88, 0.85, 0.78),
     fin=(0.15, 0.13, 0.11), mottle=(0.28, 0.24, 0.20), mottle_k=0.3,
-    shade_line=-0.15, ring=(0.80, 0.74, 0.58), ring_plates=14,
+    shade_line=-0.15, ring=(0.34, 0.31, 0.27), ring_plates=14,
+    # rounded, dolphin-like elliptic trunk and aerofoil flippers/fluke (opt-in sleek build)
+    section_n=2.0, foil_fins=True,
 )
 
 if __name__ == "__main__":

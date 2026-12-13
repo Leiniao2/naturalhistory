@@ -1368,9 +1368,9 @@
   "sizeCm": 400
  },
  {
-  "id": "metriorhynchus_superciliosus",
-  "model": "Metriorhynchus",
-  "script": "metriorhynchus_superciliosus.py",
+  "id": "thalattosuchus_superciliosus",
+  "model": "Thalattosuchus",
+  "script": "thalattosuchus_superciliosus.py",
   "sizeCm": 300
  },
  {

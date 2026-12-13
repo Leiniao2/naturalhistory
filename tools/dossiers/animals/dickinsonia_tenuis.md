@@ -17,3 +17,6 @@
    - ediacaran.org/dickinsonia.html: tenuis is longer and narrower than costata, with >100 segments even in small specimens.
    - Side/front views: none found; inferred.
 11. **Data problems**: sizeCm 8 is probably too small (typical adults 15-20 cm, max >80 cm): open question for the user, suggested 20. The description's "narrow, elongated" is only relative to D. costata (L:W 1.3-2); left as is.
+
+## Data fix (2026-12-13, coordinator)
+sizeCm 8 -> 20 and description: Evans et al. 2023 (Palaeontology): D. tenuis averages larger than D. costata (15), max >800 mm; Glaessner & Wade largest ~20 cm. "narrow, elongated" removed (+9 tr).

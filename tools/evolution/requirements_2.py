@@ -123,9 +123,9 @@ REVIEWED = {
     "effigia_okeeffeae>desmatosuchus_spurensis": (["osteoderms", "upright_stance"], ["plant_feeding"], ["tail_weapons"], []),
     "effigia_okeeffeae>postosuchus_kirkpatricki": (["upright_stance", "teeth"], ["stalking"], [], []),
     "postosuchus_kirkpatricki>saurosuchus_galilei": (["upright_stance", "secondary_palate"], ["ambush_hunting"], [], []),
-    "postosuchus_kirkpatricki>metriorhynchus_superciliosus": (["salt_glands", "tail_fin"], ["pursuit_hunting"], [], []),
-    "metriorhynchus_superciliosus>dakosaurus_maximus": (["teeth", "salt_glands"], ["ambush_hunting"], [], []),
-    "metriorhynchus_superciliosus>sarcosuchus_imperator": (["osteoderms", "secondary_palate"], ["ambush_hunting"], [], []),
+    "postosuchus_kirkpatricki>thalattosuchus_superciliosus": (["salt_glands", "tail_fin"], ["pursuit_hunting"], [], []),
+    "thalattosuchus_superciliosus>dakosaurus_maximus": (["teeth", "salt_glands"], ["ambush_hunting"], [], []),
+    "thalattosuchus_superciliosus>sarcosuchus_imperator": (["osteoderms", "secondary_palate"], ["ambush_hunting"], [], []),
     "sarcosuchus_imperator>deinosuchus_riograndensis": (["osteoderms", "four_chambered_heart"], ["ambush_hunting"], [], ["egg_guarding"]),
     # --- Bird-line archosaurs: lagerpetids, pterosaurs ---
     "effigia_okeeffeae>lagerpeton_chanarensis": (["upright_stance", "hollow_bones"], ["pursuit_hunting"], [], []),

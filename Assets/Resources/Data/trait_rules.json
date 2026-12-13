@@ -15379,7 +15379,7 @@
    ]
   },
   {
-   "species": "metriorhynchus_superciliosus",
+   "species": "thalattosuchus_superciliosus",
    "functions": [],
    "behaviors": [
     "rafting"
@@ -25157,7 +25157,7 @@
    ]
   },
   {
-   "species": "metriorhynchus_superciliosus",
+   "species": "thalattosuchus_superciliosus",
    "functions": [
     "tail_fin"
    ],
