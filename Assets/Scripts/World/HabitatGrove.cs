@@ -165,6 +165,14 @@ namespace NaturalHistory.World
         {
             var own = cell.UnderPlants;
             var (main, second) = own.Count > 0 ? (own[0], own.Count > 1 ? own[1] : null) : plants.ChooseUnder(cell);
+            // a crust of microbes (stromatolites, thrombolites, mats) reads as a heap of bare rock,
+            // not a grove: the nearest algae and fronds make the bed instead (the reef in the
+            // middle still has the period's stromatolites)
+            if (Crust(main))
+            {
+                var growth = NearbyGrowth();
+                if (growth.Count > 0) (main, second) = (growth[0], growth.Count > 1 ? growth[1] : null);
+            }
             if (swayMaterial == null)
             {
                 swayMaterial = new Material(material) { name = "GroveSway", hideFlags = HideFlags.DontSave };
@@ -179,6 +187,31 @@ namespace NaturalHistory.World
                     Part(at, Track(MapFeatureMeshes.CreateEraDetail(rng, grid.CellSize, TerrainKind.MicrobialMat, age)), 60f * rng.Next(6) + 30f * i, Vector3.one * (1f - 0.3f * i));
             if (cell.Under == UnderKind.Seabed) BuildReef(at, rng, age, 0.75f);
             foreach (var rend in at.GetComponentsInChildren<MeshRenderer>()) grid.FitPropsToSeabed(cell, rend); // follow the floor's slope
+        }
+
+        private static bool Crust(PlantDefinition p) => p != null && p.form is "Stromatolite" or "Thrombolite" or "Mat";
+
+        // The first two plants other than crusts growing on the same kind of floor within three
+        // hexes, nearest first
+        private List<PlantDefinition> NearbyGrowth()
+        {
+            var found = new List<PlantDefinition>();
+            var seen = new HashSet<HexCell> { cell };
+            var ring = new List<HexCell> { cell };
+            for (int d = 0; d < 3; d++)
+            {
+                var next = new List<HexCell>();
+                foreach (var c in ring)
+                    foreach (var n in grid.GetNeighbors(c))
+                        if (n != null && seen.Add(n)) next.Add(n);
+                foreach (var n in next)
+                    if (n.Under == cell.Under)
+                        foreach (var p in n.UnderPlants)
+                            if (!Crust(p) && !found.Contains(p) && found.Count < 2) found.Add(p);
+                if (found.Count == 2) break;
+                ring = next;
+            }
+            return found;
         }
 
         // One prop of the grove (no collider: clicks pass through to the hex)
