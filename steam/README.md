@@ -31,7 +31,7 @@
   - `logo_horizontal`：徽记在左，两行字标在右，带宣传语；`_ink` 是浅色底用的深色版，`_notag` 不带宣传语
   - `logo_emblem`：只有徽记
 - 宣传语：Write the history of life. / 由你书写生命的历史。商店封面规定不能放宣传语，所以封面用 `logo_wordmark` 或 `logo_horizontal_notag`
-- 重新生成：`python3 tools/logo/build_logo.py steam/logo`（需要 `pip install fonttools`），再运行 `tools/logo/render_png.sh`（用本机的 Chrome 出图，同时更新库页面 logo、应用图标和游戏标题画面用的 `Assets/Resources/UI/Logo/main_menu_logo.png`）
+- 重新生成：`python3 tools/logo/build_logo.py steam/logo`（需要 `pip install fonttools`），再运行 `tools/logo/render_png.sh`（用本机的 Chrome 出图，同时更新库页面 logo、应用图标、社区图标、`client_icon.ico`、Unity 的游戏图标和游戏标题画面用的 `Assets/Resources/UI/Logo/main_menu_logo.png`）
 
 ## 素材清单
 
@@ -61,9 +61,9 @@
 
 | 状态 | 文件 | 尺寸 |
 |---|---|---|
-| ☐ | `icons/community_icon.jpg` | 184×184 |
-| ☐ | `icons/client_icon.ico` | 包含 16、32、48、256 四种尺寸 |
-| ☑ | `icons/app_icon_1024.png` | 1024×1024 源图，用来导出上面两个，也作为 Unity 的 Player Settings 图标（已生成，还没设进 Player Settings） |
+| ☑ | `icons/community_icon.jpg` | 184×184（方形，不带圆角：JPEG 没有透明） |
+| ☑ | `icons/client_icon.ico` | 包含 16、32、48、256 四种尺寸（256 是完整徽记；32、48 是加粗简化版 `app_icon_small`，16 只留螺旋 `app_icon_tiny`，原版缩到这么小会糊成一团） |
+| ☑ | `icons/app_icon_1024.png` | 1024×1024 源图，用来导出上面两个，也作为 Unity 的 Player Settings 图标（已设为 Player Settings 的默认图标：`Assets/Textures/AppIcon/app_icon.png`） |
 
 ### 文字（`text/`）
 

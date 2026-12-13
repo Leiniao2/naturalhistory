@@ -118,7 +118,7 @@ namespace NaturalHistory.UI
             "A new habitat center must be more than three tiles from every other one, anyone's.",
             "Your last animal can't settle down into a habitat center.",
             "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
-            "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+            "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
             "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
             "Cull removes a group for good and gives back the EP reproducing it would cost.",
             "Discoveries only come from moving: what is already in sight when a game begins brings nothing.",

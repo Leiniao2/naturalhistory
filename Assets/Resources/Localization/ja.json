@@ -33841,8 +33841,8 @@
    "v": "ライバルの動物があなたの生息地の中心に踏み込むと、その中心は奪われるか、更地にされる。しっかり守ろう。"
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "層ごとに別々の縄張りがある。群れは自分のマスを、自分のいる層でだけ領有する。生息地の中心は周囲のマスのすべての層を押さえ、築いた構造物は周囲6マスを築いた種の層で押さえる。野生の動物は縄張りに入ってこないが、ライバルは入ってくる。"
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "層ごとに別々の縄張りがある。群れは自分のマスを、自分のいる層でだけ領有する。生息地の中心は周囲のマスを自分の層でだけ押さえ、築いた構造物は周囲6マスを築いた種の層で押さえる。野生の動物は縄張りに入ってこないが、ライバルは入ってくる。"
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -34565,8 +34565,8 @@
    "v": "ベーリング陸橋"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "他プレイヤーがマップ上に持っている種を「再現」できる。"
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "他プレイヤーや野生がマップ上に持っている種を「再現」できる。ただし、この紀より前に現れた種に限る。"
   },
   {
    "k": "Endless Forms",
@@ -39249,8 +39249,8 @@
    "v": "（うち+{0}は{1}による）"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "縄張り：{1}の層で{0}マス、他の層で{2}（うち{3}はまだあなたのものではない）"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "縄張り：{1}層で{0}マス"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

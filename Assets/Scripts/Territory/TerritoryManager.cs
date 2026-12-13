@@ -39,9 +39,9 @@ namespace NaturalHistory.Territory
     //     A rival player's animal in a center's
     //     layer of its tile takes it over: it is the rival's center now, unless they raze it instead (Raze),
     //     which they can until that turn ends. The same goes for bioworks (Bioworks).
-    //   - A center's core is held in its own layer, and in the other layers too where no other
-    //     center's core is: it is the player's home, from the burrows to the sky (but for the layers
-    //     other sides' groups live in, as above).
+    //   - A center's core is held in its own layer only: a center founded on the surface holds
+    //     nothing of the sky above it or the burrows below (but for the tiles other sides' groups
+    //     live in, as above).
     //   - A player's bioworks (Bioworks) hold their tile and its 6 neighbours, in the layer their
     //     builder lives in (a reef the seabed, a nest the surface), and those tiles join the range of
     //     the center they were built in.
@@ -574,27 +574,20 @@ namespace NaturalHistory.Territory
         }
 
         // The territory a center `player` founded in `layer` of `cell` would hold, as RecomputeTerritory
-        // claims cores: its core's tiles in its own layer (own) and in the other layers (other, a tile
-        // once for each layer), but for the layers another side's group lives in and the tiles of
-        // other players' cores; and how many of those aren't the player's yet (fresh). For the Found button's tip.
-        public (int own, int other, int fresh) ClaimPreview(HexCell cell, MapLayer layer, Player player)
+        // claims cores: its core's tiles in its own layer, but for those another side's group lives in
+        // and those of another player's core in that layer. For the Found button's tip.
+        public int ClaimPreview(HexCell cell, MapLayer layer, Player player)
         {
-            if (cell == null || grid == null || player == null) return default;
-            int own = 0, other = 0, fresh = 0;
+            if (cell == null || grid == null || player == null) return 0;
+            int own = 0;
             foreach (var c in Held(player, cell, CoreOf(cell)))
             {
                 if (c == null) continue;
-                bool rivalCore = centers.Any(k => k.Owner.Index != player.Index && k.Core.Contains(c));
-                foreach (var l in Layers)
-                {
-                    if (colonies != null && colonies.HeldByOther(c, player, l)) continue;
-                    // a rival's core goes first in its own layer, and in the others for all but ours
-                    if (rivalCore && (l != layer || centers.Any(k => k.Owner.Index != player.Index && k.Layer == l && k.Core.Contains(c)))) continue;
-                    if (l == layer) own++; else other++;
-                    if (OwnerOf(c, l)?.Index != player.Index) fresh++;
-                }
+                if (colonies != null && colonies.HeldByOther(c, player, layer)) continue;
+                if (centers.Any(k => k.Owner.Index != player.Index && k.Layer == layer && k.Core.Contains(c))) continue; // a rival's core goes first
+                own++;
             }
-            return (own, other, fresh);
+            return own;
         }
 
         private static int Turn => TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0;
@@ -735,14 +728,9 @@ namespace NaturalHistory.Territory
             // a layer of a core tile that a wild group or another player's group lives in isn't the
             // center's: it stays neutral (wild) or goes to that player (2.-4. below)
             bool Free(HexCell c, Player owner, MapLayer layer) => colonies == null || !colonies.HeldByOther(c, owner, layer);
-            foreach (var center in centers)                       // 1. cores, in their own layer
+            foreach (var center in centers)                       // 1. cores, in their own layer only
                 foreach (var c in center.Core)
                     if (c != null && Free(c, center.Owner, center.Layer)) result[(int)center.Layer].TryAdd(c, center.Owner);
-            foreach (var center in centers)                       //    ... and in the other layers, where no core is
-                foreach (var c in center.Core)
-                    if (c != null)
-                        foreach (var layer in Layers)
-                            if (Free(c, center.Owner, layer)) result[(int)layer].TryAdd(c, center.Owner);
             foreach (var (player, set) in wanted)                 // 2. layers of hexes the player already held
                 foreach (var (c, layer) in set)
                     if (!result[(int)layer].ContainsKey(c) && owners[(int)layer].TryGetValue(c, out var prev) && prev?.Index == player.Index)

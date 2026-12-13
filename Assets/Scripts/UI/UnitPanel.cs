@@ -553,8 +553,7 @@ namespace NaturalHistory.UI
                    : Loc.F("+{0} EP each turn, for the {1} landforms around it ({2})", income + extra, landforms.Count, string.Join(", ", landforms.Select(Loc.T)));
             if (extra > 0) ep += " " + Loc.F("(+{0} of it from {1})", extra, RealmAbilities.Name(owner, RealmAbilities.GondwanaAssembly));
             lines.Add(ep);
-            var (own, other, fresh) = territory.ClaimPreview(g.Cell, g.HoldLayer, owner);
-            lines.Add(Loc.F("Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)", own, LayerName(g.HoldLayer), other, fresh));
+            lines.Add(Loc.F("Territory: {0} tiles in the {1} layer", territory.ClaimPreview(g.Cell, g.HoldLayer, owner), LayerName(g.HoldLayer)));
             if (plants > 0)
                 lines.Add(Loc.F("{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn", plants, Mathf.RoundToInt(heal * 100f)));
             lines.Add(Loc.T("On its tile every animal is fed and takes no harm from unsuited ground")); // Diets, TerrainStress

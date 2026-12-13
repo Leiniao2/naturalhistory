@@ -35777,8 +35777,8 @@
    "v": "对手的动物走上你的栖息地中心就会将其占领，或将其夷平。要守护好它们。"
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "每一层都有各自的势力范围：族群只占据自己所在的一格，而且只在它所处的那一层。栖息地中心占据周围各格的所有层；你建造的设施占据周围六格中建造者所在的那一层。野生动物不会进入你的势力范围，对手的动物则可以。"
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "每一层都有各自的势力范围：族群只占据自己所在的一格，而且只在它所处的那一层。栖息地中心只在自己所在的那一层占据周围各格；你建造的设施占据周围六格中建造者所在的那一层。野生动物不会进入你的势力范围，对手的动物则可以。"
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -36497,8 +36497,8 @@
    "v": "白令陆桥"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "你可以“再现”其他玩家在场上拥有的任何物种。"
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "你可以“再现”其他玩家或野生动物在场上已有的任何物种，但仅限本纪元以前出现的物种。"
   },
   {
    "k": "Endless Forms",
@@ -41273,8 +41273,8 @@
    "v": "（其中+{0}来自{1}）"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "领地：{1}层{0}格，其他层{2}格（其中{3}格尚不属于你）"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "领地：{1}层 {0} 格"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

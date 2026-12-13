@@ -443,7 +443,7 @@ namespace NaturalHistory.Evolution
 
         // None of it now, its period has come, and once had, or a (playable) key species or root of
         // the tree whose first period is over (one that has only just appeared can't be called back
-        // yet: it isn't gone), or another's (bering_land_bridge)
+        // yet: it isn't gone), or one of an earlier period another player or the wild has (bering_land_bridge)
         public bool CanReappear(string speciesId) =>
             GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def) && !HumanOwns(speciesId)
             && (EverOwned(speciesId) || ((KeyOfPast(def) || OthersHave(speciesId)) && def.playable && SpeciesColonies.HasModel(def)));
@@ -452,10 +452,13 @@ namespace NaturalHistory.Evolution
         private static bool KeyOfPast(SpeciesDefinition def) =>
             (EvolutionData.IsKeySpecies(def.id) || EvolutionData.IsRoot(def.id)) && HasAppeared(def, -1);
 
-        // bering_land_bridge: a species another player has on the map now
+        // bering_land_bridge: a species another player or the wild has on the map now, if it first
+        // appeared before the period the game is in (not one of this period's newcomers)
         private bool OthersHave(string speciesId) =>
             Human != null && RealmAbilities.Has(Human, RealmAbilities.OthersReappear)
-            && copies.Any(c => c.player != Human.Index && c.species == speciesId && c.group != null);
+            && GameDataLoader.GetSpecies(speciesId) is { } def && HasAppeared(def, -1)
+            && SpeciesColonies.Instance != null
+            && SpeciesColonies.Instance.Groups.Any(g => g != null && g.Owner != Human && g.Definition?.id == speciesId);
 
         // Where it would come back: on one of the human's habitat centers, whatever its habitat and
         // food (the center keeps it: ColonyGroup.CanSettleOnCenter), as long as it can be there at all

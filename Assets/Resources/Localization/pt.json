@@ -31153,8 +31153,8 @@
    "v": "Um animal rival que entre num dos teus centros de habitat toma-o, ou arrasa-o. Protege-os."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "Cada camada tem seu próprio território: um grupo reivindica só a própria casa, na camada em que vive. Os centros de habitat dominam todas as camadas das casas ao redor; as obras que você constrói, as seis ao redor na camada de quem as construiu. Animais selvagens ficam fora do seu território; rivais, não."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "Cada camada tem seu próprio território: um grupo reivindica só a própria casa, na camada em que vive. Os centros de habitat dominam as casas ao redor na própria camada; as obras que você constrói, as seis ao redor na camada de quem as construiu. Animais selvagens ficam fora do seu território; rivais, não."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -31885,8 +31885,8 @@
    "v": "Ponte terrestre de Bering"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "Podes fazer «reaparecer» qualquer espécie que outro jogador tenha no mapa."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "Podes fazer «reaparecer» qualquer espécie que outro jogador ou a fauna selvagem tenha no mapa, desde que tenha surgido antes deste período."
   },
   {
    "k": "Endless Forms",
@@ -36889,8 +36889,8 @@
    "v": "(+{0} disso por {1})"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "Território: {0} casas na camada {1} e {2} nas outras ({3} ainda não são tuas)"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "Território: {0} casas na camada {1}"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

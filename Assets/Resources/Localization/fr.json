@@ -31601,8 +31601,8 @@
    "v": "Un animal rival qui entre sur l'un de tes centres d'habitat s'en empare, ou le rase. Protège-les."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "Chaque couche a son propre territoire : un groupe ne revendique que sa propre case, dans la couche où il vit. Les centres d'habitat tiennent toutes les couches des cases autour d'eux ; les ouvrages que tu bâtis, les six autour d'eux dans la couche de leur bâtisseur. Les animaux sauvages évitent ton territoire, pas les rivaux."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "Chaque couche a son propre territoire : un groupe ne revendique que sa propre case, dans la couche où il vit. Les centres d'habitat tiennent les cases autour d'eux dans leur propre couche ; les ouvrages que tu bâtis, les six autour d'eux dans la couche de leur bâtisseur. Les animaux sauvages évitent ton territoire, pas les rivaux."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32329,8 +32329,8 @@
    "v": "Pont terrestre de Béring"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "Tu peux faire « réapparaître » toute espèce qu'un autre joueur a sur la carte."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "Tu peux faire « réapparaître » toute espèce qu'un autre joueur ou la faune sauvage a sur la carte, à condition qu'elle soit apparue avant cette période."
   },
   {
    "k": "Endless Forms",
@@ -37333,8 +37333,8 @@
    "v": "(dont +{0} grâce à {1})"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "Territoire : {0} cases au niveau {1} et {2} dans les autres ({3} pas encore à toi)"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "Territoire : {0} cases dans la couche {1}"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

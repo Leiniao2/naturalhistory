@@ -31717,8 +31717,8 @@
    "v": "Un animale rivale che entra in uno dei tuoi centri di habitat lo conquista, o lo rade al suolo. Proteggili."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "Ogni strato ha il suo territorio: un gruppo rivendica solo la propria casella, nello strato in cui vive. I centri di habitat tengono tutti gli strati delle caselle intorno; le opere che costruisci, le sei intorno nello strato del loro costruttore. Gli animali selvatici stanno fuori dal tuo territorio, i rivali no."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "Ogni strato ha il suo territorio: un gruppo rivendica solo la propria casella, nello strato in cui vive. I centri di habitat tengono le caselle intorno nel proprio strato; le opere che costruisci, le sei intorno nello strato del loro costruttore. Gli animali selvatici stanno fuori dal tuo territorio, i rivali no."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32445,8 +32445,8 @@
    "v": "Ponte di Beringia"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "Puoi far «ricomparire» qualsiasi specie che un altro giocatore ha sulla mappa."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "Puoi far «ricomparire» qualsiasi specie che un altro giocatore o la fauna selvatica ha sulla mappa, purché sia comparsa prima di questo periodo."
   },
   {
    "k": "Endless Forms",
@@ -37449,8 +37449,8 @@
    "v": "(di cui +{0} da {1})"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "Territorio: {0} caselle nello strato {1} e {2} negli altri ({3} non ancora tue)"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "Territorio: {0} caselle nello strato {1}"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

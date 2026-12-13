@@ -31505,8 +31505,8 @@
    "v": "Un animal rival que entre en uno de tus centros de hábitat se lo queda, o lo arrasa. Protégelos."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "Cada capa tiene su propio territorio: un grupo reclama solo su propia casilla, en la capa en la que vive. Los centros de hábitat dominan todas las capas de las casillas que los rodean; las obras que construyes, las seis de alrededor en la capa de quien las construyó. Los animales salvajes evitan tu territorio; los rivales, no."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "Cada capa tiene su propio territorio: un grupo reclama solo su propia casilla, en la capa en la que vive. Los centros de hábitat dominan las casillas que los rodean en su propia capa; las obras que construyes, las seis de alrededor en la capa de quien las construyó. Los animales salvajes evitan tu territorio; los rivales, no."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32237,8 +32237,8 @@
    "v": "Puente de Beringia"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "Puedes hacer «reaparecer» cualquier especie que otro jugador tenga en el mapa."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "Puedes hacer «reaparecer» cualquier especie que otro jugador o la fauna salvaje tenga en el mapa, siempre que apareciera antes de este periodo."
   },
   {
    "k": "Endless Forms",
@@ -37241,8 +37241,8 @@
    "v": "(+{0} de ello por {1})"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "Territorio: {0} casillas en la capa {1} y {2} en las demás ({3} aún no son tuyas)"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "Territorio: {0} casillas en la capa {1}"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

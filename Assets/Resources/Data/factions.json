@@ -129,7 +129,7 @@
         {
           "id": "bering_land_bridge",
           "name": "Bering Land Bridge",
-          "description": "You can Reappear any species another player has on the map.",
+          "description": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
           "early": false
         }
       ]

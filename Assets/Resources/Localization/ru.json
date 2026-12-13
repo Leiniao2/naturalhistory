@@ -32461,8 +32461,8 @@
    "v": "Животное соперника, вошедшее в ваш центр обитания, захватывает его или стирает с лица земли. Охраняйте их."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "У каждого слоя своя территория: группа занимает только свою клетку и только в своём слое. Центры обитания удерживают все слои клеток вокруг себя; твои постройки — шесть клеток вокруг в слое своего строителя. Дикие животные обходят твою территорию, соперники — нет."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "У каждого слоя своя территория: группа занимает только свою клетку и только в своём слое. Центры обитания удерживают клетки вокруг себя только в своём слое; твои постройки — шесть клеток вокруг в слое своего строителя. Дикие животные обходят твою территорию, соперники — нет."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -33189,8 +33189,8 @@
    "v": "Берингийский мост"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "Вы можете «вернуть» любой вид, который есть на карте у другого игрока."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "Вы можете «вернуть» любой вид, который есть на карте у другого игрока или в дикой природе, если он появился раньше этого периода."
   },
   {
    "k": "Endless Forms",
@@ -38193,8 +38193,8 @@
    "v": "(из них +{0} благодаря «{1}»)"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "Территория: {0} клеток на слое «{1}» и {2} на остальных (ещё не ваши: {3})"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "Территория: {0} клеток в слое «{1}»"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

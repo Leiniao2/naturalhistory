@@ -30809,8 +30809,8 @@
    "v": "Betritt ein Tier eines Rivalen eines deiner Lebensraumzentren, übernimmt es dieses oder macht es dem Erdboden gleich. Schütze sie."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "Jede Ebene hat ihr eigenes Gebiet: Eine Gruppe beansprucht nur ihr eigenes Feld, in der Ebene, in der sie lebt. Habitatzentren halten jede Ebene der Felder um sie herum; deine Bauwerke die sechs um sie herum in der Ebene ihres Erbauers. Wilde Tiere meiden dein Gebiet, Rivalen nicht."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "Jede Ebene hat ihr eigenes Gebiet: Eine Gruppe beansprucht nur ihr eigenes Feld, in der Ebene, in der sie lebt. Habitatzentren halten die Felder um sie herum in ihrer eigenen Ebene; deine Bauwerke die sechs um sie herum in der Ebene ihres Erbauers. Wilde Tiere meiden dein Gebiet, Rivalen nicht."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -31545,8 +31545,8 @@
    "v": "Bering-Landbrücke"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "Du kannst jede Art „wiedererscheinen“ lassen, die ein anderer Spieler auf der Karte hat."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "Du kannst jede Art „wiedererscheinen“ lassen, die ein anderer Spieler oder die Wildnis auf der Karte hat, sofern sie vor dieser Periode zum ersten Mal auftrat."
   },
   {
    "k": "Endless Forms",
@@ -36549,8 +36549,8 @@
    "v": "(davon +{0} durch {1})"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "Gebiet: {0} Felder in der Ebene {1} und {2} in den anderen ({3} noch nicht deine)"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "Gebiet: {0} Felder in der Ebene {1}"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

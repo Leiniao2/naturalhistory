@@ -32093,8 +32093,8 @@
    "v": "경쟁자의 동물이 내 서식지 중심에 들어오면 중심을 빼앗기거나 초토화된다. 잘 지키자."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold every layer of the tiles around them; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "층마다 영역이 따로 있다. 무리는 자기가 사는 층에서 자기 칸만 차지한다. 서식지 중심은 주변 칸의 모든 층을, 지은 구조물은 주변 여섯 칸을 지은 종의 층에서 차지한다. 야생 동물은 당신의 영역에 들어오지 않지만 경쟁자는 들어온다."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
+   "v": "층마다 영역이 따로 있다. 무리는 자기가 사는 층에서 자기 칸만 차지한다. 서식지 중심은 주변 칸을 자기 층에서만, 지은 구조물은 주변 여섯 칸을 지은 종의 층에서 차지한다. 야생 동물은 당신의 영역에 들어오지 않지만 경쟁자는 들어온다."
   },
   {
    "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
@@ -32817,8 +32817,8 @@
    "v": "베링 육교"
   },
   {
-   "k": "You can Reappear any species another player has on the map.",
-   "v": "다른 플레이어가 맵에 가진 어떤 종이든 '재현'할 수 있다."
+   "k": "You can Reappear any species another player or the wild has on the map, as long as it first appeared before this period.",
+   "v": "다른 플레이어나 야생이 맵에 가진 어떤 종이든 '재현'할 수 있다. 단, 이번 기 이전에 나타난 종에 한한다."
   },
   {
    "k": "Endless Forms",
@@ -37501,8 +37501,8 @@
    "v": "(그중 +{0}은 {1} 덕분)"
   },
   {
-   "k": "Territory: {0} tiles in the {1} layer and {2} in the others ({3} not yours yet)",
-   "v": "영역: {1} 층에서 {0}칸, 다른 층에서 {2}칸(그중 {3}칸은 아직 내 것이 아님)"
+   "k": "Territory: {0} tiles in the {1} layer",
+   "v": "영역: {1}층에서 {0}칸"
   },
   {
    "k": "{0} plant species: your stationed animals in its range heal {1}% more of their HP a turn",

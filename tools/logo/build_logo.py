@@ -200,10 +200,36 @@ def title(lines, font, size, tracking, stroke=0.0, color=GOLD):
         y += bottom - top + lead
     return svg(x + max(w for _, w, _, _ in rows) + pad, H, body, 'Natural History')
 
-def icon(size=1024):
-    r = size * 0.22
-    body = f'<rect width="{size}" height="{size}" rx="{r:.0f}" fill="#0D1719"/>' + emblem(size / 2, size / 2, size * 0.78, GOLD)
-    return svg(size, size, body, 'Natural History')
+def emblem_bold(cx, cy, d, color, ribs=True):
+    """The emblem pared down for tiny icons (32-48 px): a heavy ring, the spiral and a few ribs,
+    no period marks or inner ring, every line thick enough to survive the size; without ribs (16 px)
+    only a heavier spiral filling the tile, with no ring round it (two rings read as a target)."""
+    b = math.log(1.9) / (2 * math.pi); th_end = 3.1 * 2 * math.pi; R = 84
+    a = R / math.exp(b * th_end)
+    def pt(t):
+        r = a * math.exp(b * t)
+        return r * math.cos(t - math.pi / 2), r * math.sin(t - math.pi / 2)
+    sp = 'M' + ' L'.join('%.2f,%.2f' % pt(i / 200 * th_end) for i in range(30, 201))
+    lines = []
+    for i in range(9 if ribs else 0):
+        t = th_end - 2 * math.pi * i / 9
+        x1, y1 = pt(t); x0, y0 = pt(t - 2 * math.pi)
+        lines.append('M%.2f,%.2f L%.2f,%.2f' % (x0, y0, x1, y1))
+    s = d / (220 if ribs else 180)
+    rib_paths = f'<path d="{" ".join(lines)}" stroke-width="7"/>' if lines else ''
+    return (f'<g transform="translate({cx:.2f} {cy:.2f}) scale({s:.5f})" stroke="{color}" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            + (f'<circle r="102" stroke-width="12"/>' if ribs else '') +
+            f'<path d="{sp}" stroke-width="{13 if ribs else 20}"/>{rib_paths}</g>')
+
+def icon(size=1024, square=False, small=False, tiny=False):
+    """The app icon: the emblem in gold on a dark tile (rounded; square for the JPEG community
+    icon, which has no transparency); small (32-48 px) / tiny (16 px): the bold emblem, filling
+    more of the tile."""
+    r = 0 if square else size * (0.16 if small or tiny else 0.22)
+    tile = f'<rect width="{size}" height="{size}" rx="{r:.0f}" fill="#0D1719"/>'
+    mark = (emblem_bold(size / 2, size / 2, size * 0.9, GOLD, ribs=not tiny) if small or tiny
+            else emblem(size / 2, size / 2, size * 0.78, GOLD))
+    return svg(size, size, tile + mark, 'Natural History')
 
 os.makedirs(OUT, exist_ok=True)
 files = {
@@ -214,6 +240,9 @@ files = {
     'logo_horizontal_ink_src.svg': horizontal(INK, BRONZE, 'Write the history of life.', '#5E4A22'),
     'logo_horizontal_notag_src.svg': horizontal(GOLD, GOLD),
     'app_icon_src.svg': icon(),
+    'app_icon_square_src.svg': icon(square=True),
+    'app_icon_small_src.svg': icon(small=True),
+    'app_icon_tiny_src.svg': icon(tiny=True),
 }
 files.update({f'title_{code}_src.svg': title(*t) for code, t in TITLES.items()})
 for n, s in files.items():
