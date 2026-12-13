@@ -39,7 +39,7 @@ The score only says where to look first. Check two things before trusting it:
 
 Rules that live in data rather than code count too: `abilities.json`, `actions.json`, `ages.json`,
 `bioworks.json`, `genes.json`, `trait_rules.json`, `realms.json`, `evolution.json`, `factions.json`,
-the numbers in `morphology.json` / `ethology.json`, and `species.json` fields such as `mapScale`.
+the numbers in `morphology.json` / `ethology.json`, and `species.json` fields such as `colonySize`.
 Two copies of rules exist outside C#: `tools/balance-sim/engine.js` (combat, stats, food, terrain
 stress, niches) and `tools/ai-league/sim.js`. A copy is a finding of its own (see C6).
 

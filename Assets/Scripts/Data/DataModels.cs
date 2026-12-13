@@ -248,8 +248,6 @@ namespace NaturalHistory.Data
         public string mapStyle;       // ColonyStyle name: Drift, Fixed, Float, Ground, Soar, Swarm, Swim (default Drift)
         public string mapGait;        // Ground only: Walk (default), Hop, Slither or Run (gallops when travelling)
         public int colonySize;        // individuals shown on the map; 0 = the map style's default
-        public float mapScale;        // size multiplier on the map (e.g. a bird modelled on a tall perch); 0 = 1
-        public float mapBoost;        // drawn this much bigger after the soft size cap, never past MaxSpan (SpeciesColonies.Boost); 0 = 1
         public float wingBeat;        // wing/fin beats per second on the map; 0 = the model doesn't flap
         public float wingRoot;        // body half-width as a fraction of the model's half-span (what stays still); 0 = 0.15
         public float wingFlap;        // fin/wing beat amplitude in radians; 0 = the map style's default

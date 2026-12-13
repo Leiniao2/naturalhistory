@@ -68,7 +68,7 @@ Same schema as `Assets/Resources/Data/species.json` (read a few entries there fo
 - `sizeCm` (adult body length), `startingPopulation`, `playable`: true
 - `model`: "Models/Species/<PascalCaseName>" (matches your FBX file name)
 - `mapStyle`: Ground Swim Fixed Soar Drift Swarm Float; optional `mapGait` (Walk Hop Slither Run),
-  `mapLegs`, `mapHip`, `colonySize`, `mapScale`, `wingBeat`, `wingRoot`, `mapBackward`,
+  `mapLegs`, `mapHip`, `colonySize`, `wingBeat`, `wingRoot`, `mapBackward`,
   `mapUndulate`, `mapAttack` (Charge Bite Pounce Strike Dive Sting Ram Shock Snap Engulf Lash),
   `mapDefense` (Brace Rear Scatter Coil Hide Ink Tighten Mob Puff), as similar species do
 - `attack`, `defense`, `hp`, `moves`
