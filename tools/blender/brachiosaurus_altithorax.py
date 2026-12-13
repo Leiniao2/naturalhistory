@@ -1,20 +1,17 @@
 """
-Procedural Brachiosaurus altithorax for map colonies.
+Procedural Brachiosaurus altithorax (Late Jurassic, Kimmeridgian-Tithonian, Morrison
+Formation) for map colonies.
 
-The giraffe-like sauropod: long front legs and shorter hind legs, so the back
-slopes steeply down from the high shoulders to the hips; a very long neck held
-up at a steep angle with the small head high above the ground; a relatively
-short, thick tail held clear of the ground. The skull has the broad blunt
-snout and the arched nasal crest rising in front of the eyes, with the
-nostrils at its base. Pillar-like legs end in elephantine feet: the front feet
-with a single thumb claw, the hind feet with three claws.
-
-Torso, neck and tail are one continuous loft; legs, shoulder and thigh
-muscles, the head and its crest are fused with it into one surface, which is
-then sculpted with pebbly scales, skin folds at the neck base and the knees, and
-painted grey-green with a darker mottled back, a faint row of bands down the
-neck and tail, and a pale belly and throat. Eyes, nostrils and claws are crisp
-details.
+The giraffe-like sauropod, 18-22 m long and ~28-47 t (up to 56-58 t, Benson et al.). The
+forelimb is longer than the hind limb (humerus ~2.16 m, femur 2.03 m), so the back slopes
+down from the high withers (~6 m) to the hips; a ~9.5 m neck rises steeply (about 65 degrees
+here, an S-curve flattening toward the head) and carries a ~0.7-0.8 m head with a broad
+snout and the arched nasal crest in front of the eyes, the nostrils at its top. The tail is
+relatively long for a brachiosaurid (20-25 % longer than in Giraffatitan) and held clear of
+the ground. Pillar legs: a thumb claw on the hands, three outward claws on the feet.
+Grey-green with a darker mottled back, faint bands, a pale belly and throat and a warm flush
+on the crest (colour unknown).
+Built with nh_sauropod (dossier: tools/dossiers/animals/brachiosaurus.md).
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -24,312 +21,78 @@ Usage:
 Output: Assets/Resources/Models/Species/Brachiosaurus.fbx
 """
 
-import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy  # noqa: E402
-import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
-from mathutils import Vector, Matrix, noise  # noqa: E402
+import nh_sauropod as sp  # noqa: E402
 
-BACK = (0.30, 0.34, 0.26)       # grey-green
-FLANK = (0.45, 0.47, 0.36)
-BELLY = (0.78, 0.74, 0.60)      # pale cream
-BAND = (0.21, 0.24, 0.18)
 CREST = (0.55, 0.38, 0.26)      # warm flush on the nasal crest
-CLAW = (0.18, 0.16, 0.13)
-EYE = (0.75, 0.55, 0.15)
-PUPIL = (0.03, 0.02, 0.02)
 
-VOXEL = 0.011
-BODY_TRIS = 21000
-
-
-# ---------------------------------------------------------------- geometry helpers
-
-def loft(sections, sides=20, ref=Vector((0, 0, 1))):
-    """Skin elliptical rings along a path: (center, half width, half height) sections.
-    Zero width closes the end in a point."""
-    bm = bmesh.new()
-    pts = [Vector(s[0]) for s in sections]
-    rings = []
-    for i, (c, ra, rb) in enumerate(sections):
-        fwd = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-        side = fwd.cross(ref).normalized()
-        up = side.cross(fwd).normalized()
-        if ra <= 1e-6:
-            rings.append([bm.verts.new(Vector(c))])
-            continue
-        rings.append([bm.verts.new(Vector(c) + side * math.cos(k / sides * math.tau) * ra
-                                   + up * math.sin(k / sides * math.tau) * rb) for k in range(sides)])
-    for a, b in zip(rings, rings[1:]):
-        if len(a) == 1:
-            for k in range(sides):
-                bm.faces.new([a[0], b[k], b[(k + 1) % sides]])
-        elif len(b) == 1:
-            for k in range(sides):
-                bm.faces.new([a[k], a[(k + 1) % sides], b[0]])
-        else:
-            for k in range(sides):
-                j = (k + 1) % sides
-                bm.faces.new([a[k], a[j], b[j], b[k]])
-    if len(rings[0]) > 1:
-        bm.faces.new(list(reversed(rings[0])))
-    if len(rings[-1]) > 1:
-        bm.faces.new(rings[-1])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return bm
-
-
-def catmull(points, steps):
-    """Smooth Catmull-Rom resample of a polyline (any vector size)."""
-    pts = [Vector(p) for p in points]
-    out = []
-    for i in range(len(pts) - 1):
-        p0, p1, p2, p3 = pts[max(0, i - 1)], pts[i], pts[i + 1], pts[min(len(pts) - 1, i + 2)]
-        for k in range(steps):
-            t = k / steps
-            out.append(0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                              + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t))
-    out.append(pts[-1])
-    return out
-
-
-def smooth_loft(rows, steps=4, sides=20, ref=Vector((0, 0, 1))):
-    """rows: (x, y, z, half width, half height), resampled smoothly."""
-    pts = catmull(rows, steps)
-    return loft([(p[:3], max(0.0, p[3]), max(0.0, p[4])) for p in pts], sides=sides, ref=ref)
-
-
-def smooth_tube(points, radii, steps=4, sides=14, **kw):
-    pts = catmull([(*p, r) for p, r in zip(points, radii)], steps)
-    return nh.tube([p.xyz for p in pts], [max(0.0, p.w) for p in pts], sides=sides, **kw)
-
-
-def oriented(center, radii, pitch=0.0, yaw=0.0, roll=0.0, segments=20, rings=14):
-    bm = nh.uv_ellipsoid((0, 0, 0), radii, segments=segments, rings=rings)
-    rot = (Matrix.Rotation(math.radians(yaw), 4, "Z") @ Matrix.Rotation(math.radians(roll), 4, "Y")
-           @ Matrix.Rotation(math.radians(pitch), 4, "X"))
-    nh.transform(bm, rot)
-    nh.transform(bm, Matrix.Translation(Vector(center)))
-    return bm
-
-
-def decimate(bm, max_tris):
-    mesh = bpy.data.meshes.new("_dec")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new("_dec", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    n = sum(len(p.vertices) - 2 for p in mesh.polygons)
-    mod = obj.modifiers.new("dec", "DECIMATE")
-    mod.ratio = min(1.0, max_tris / max(n, 1))
-    dg = bpy.context.evaluated_depsgraph_get()
-    out = bmesh.new()
-    out.from_mesh(obj.evaluated_get(dg).to_mesh())
-    obj.evaluated_get(dg).to_mesh_clear()
-    bpy.data.objects.remove(obj)
-    bpy.data.meshes.remove(mesh)
-    return out
-
-
-class Parts(nh.MeshBuilder):
-    def add(self, src, color=BACK, smooth=True):
-        super().add(src, color, smooth)
-
-
-# ---------------------------------------------------------------- anatomy
-
-# tail tip -> hips -> high shoulders -> neck rising steeply -> back of the skull
+# (y, z, half width, half height above, half height below), metres / 10, tail tip -> skull
 SPINE = [
-    (0, 1.66, 0.50, 0.0, 0.0),
-    (0, 1.58, 0.52, 0.02, 0.022),
-    (0, 1.40, 0.58, 0.05, 0.055),
-    (0, 1.18, 0.66, 0.085, 0.09),
-    (0, 0.94, 0.75, 0.13, 0.14),
-    (0, 0.70, 0.84, 0.19, 0.20),
-    (0, 0.45, 0.92, 0.25, 0.26),   # tail base
-    (0, 0.25, 0.97, 0.30, 0.31),   # hips
-    (0, 0.02, 1.04, 0.33, 0.35),
-    (0, -0.20, 1.12, 0.34, 0.37),  # deep chest at the shoulders
-    (0, -0.40, 1.26, 0.28, 0.30),
-    (0, -0.53, 1.44, 0.19, 0.20),  # neck base
-    (0, -0.63, 1.68, 0.13, 0.14),
-    (0, -0.71, 1.94, 0.10, 0.105),
-    (0, -0.78, 2.20, 0.085, 0.09),
-    (0, -0.84, 2.44, 0.075, 0.08),
-    (0, -0.89, 2.64, 0.068, 0.072),
-    (0, -0.94, 2.78, 0.064, 0.068),
-    (0, -1.00, 2.86, 0.06, 0.064),  # into the back of the skull
+    (1.23, 0.17, 0.0, 0.0, 0.0),
+    (1.14, 0.21, 0.010, 0.010, 0.010),
+    (1.00, 0.28, 0.022, 0.024, 0.024),
+    (0.86, 0.34, 0.036, 0.040, 0.040),
+    (0.72, 0.39, 0.052, 0.058, 0.060),
+    (0.58, 0.42, 0.072, 0.076, 0.082),
+    (0.46, 0.425, 0.105, 0.090, 0.100),  # tail base
+    (0.33, 0.415, 0.170, 0.088, 0.120),   # hips
+    (0.24, 0.45, 0.175, 0.100, 0.165),
+    (0.14, 0.49, 0.185, 0.110, 0.185),   # the back rising to the withers
+    (0.04, 0.53, 0.180, 0.115, 0.190),   # shoulders, deep chest
+    (-0.08, 0.555, 0.155, 0.110, 0.170),
+    (-0.18, 0.60, 0.130, 0.100, 0.150),  # neck base
+    (-0.26, 0.66, 0.105, 0.088, 0.120),
+    (-0.33, 0.78, 0.088, 0.076, 0.100),
+    (-0.39, 0.91, 0.075, 0.066, 0.085),
+    (-0.44, 1.04, 0.065, 0.058, 0.072),
+    (-0.49, 1.16, 0.057, 0.051, 0.062),
+    (-0.54, 1.27, 0.050, 0.045, 0.054),
+    (-0.59, 1.35, 0.044, 0.040, 0.047),
+    (-0.64, 1.40, 0.036, 0.035, 0.040),
+    (-0.68, 1.42, 0.030, 0.032, 0.034),  # back of the skull
 ]
 
-HEAD = Vector((0, -1.04, 2.88))      # back of the skull
-
-LEGS = {  # name: (x, y, stride, top z, front)
-    "lf": (-0.20, -0.22, -0.10, 1.12, True), "rf": (0.20, -0.22, 0.07, 1.12, True),
-    "lh": (-0.21, 0.32, 0.06, 0.92, False), "rh": (0.21, 0.32, -0.09, 0.92, False),
-}
-
-
-def body(b):
-    b.add(smooth_loft(SPINE, steps=4, sides=24))
-    for s in (-1, 1):
-        b.add(oriented((s * 0.19, -0.24, 1.08), (0.15, 0.24, 0.30), pitch=-12))  # shoulder blade + muscle
-        b.add(oriented((s * 0.18, 0.32, 0.88), (0.16, 0.26, 0.30), pitch=8))     # thigh
-        b.add(oriented((s * 0.09, 0.60, 0.84), (0.11, 0.30, 0.14), pitch=12))    # tail-base muscle
-    b.add(oriented((0, 0.0, 0.80), (0.27, 0.42, 0.16)))                          # belly
+# brachiosaur skull: deep at the orbits, a long broad snout lower than the crest
+HEAD = [
+    (0.0, 0.0, 0.027, 0.030, 0.030),
+    (-0.015, 0.004, 0.030, 0.034, 0.030),
+    (-0.032, 0.004, 0.026, 0.026, 0.028),
+    (-0.050, -0.006, 0.024, 0.016, 0.022),
+    (-0.066, -0.010, 0.023, 0.012, 0.017),
+    (-0.074, -0.011, 0.017, 0.008, 0.012),
+    (-0.077, -0.011, 0.0, 0.0, 0.0),
+]
 
 
-def leg(b, name):
-    x, y, stride, top, front = LEGS[name]
-    if front:  # long straight column, elbow tucked back slightly
-        pts = [(x * 0.95, y, top), (x, y + 0.03, 0.78), (x, y + stride * 0.5 + 0.03, 0.50),
-               (x, y + stride * 0.9, 0.18), (x, y + stride, 0.06), (x, y + stride, 0.0)]
-        radii = [0.14, 0.11, 0.09, 0.085, 0.09, 0.095]
-    else:      # thick thigh, knee forward, shorter shin
-        pts = [(x * 0.95, y, top), (x, y - 0.02, 0.65), (x, y + stride * 0.5 - 0.04, 0.42),
-               (x, y + stride * 0.85, 0.18), (x, y + stride, 0.06), (x, y + stride, 0.0)]
-        radii = [0.17, 0.14, 0.105, 0.095, 0.10, 0.105]
-    b.add(smooth_tube(pts, radii, steps=3, sides=16))
-    f = Vector((x, y + stride, 0.045))
-    b.add(oriented(f + Vector((0, -0.015, 0)), (radii[-1] * 1.1, radii[-1] * 1.25, 0.045)))  # foot pad
+def make():
+    s = sp.Spec(
+        name="Brachiosaurus", spine=SPINE, head=HEAD, head_pitch=25,
+        head_extras=[(-0.028, 0.030, 0.016, 0.015, 0.024, -25)],   # the arched nasal crest
+        hind=sp.Leg(0.12, 0.33, [(0.0, 0.46, 0.092), (-0.02, 0.36, 0.078), (-0.035, 0.25, 0.062), (-0.02, 0.15, 0.050),
+                                 (0.0, 0.07, 0.047), (-0.02, 0.022, 0.054)],
+                    muscle=(-0.02, 0.0, 0.40, 0.055, 0.11, 0.11)),
+        fore=sp.Leg(0.12, 0.02, [(0.0, 0.56, 0.085), (0.01, 0.44, 0.070), (0.02, 0.33, 0.057), (0.01, 0.20, 0.048),
+                                 (0.0, 0.09, 0.044), (-0.005, 0.022, 0.049)],
+                    front=True, muscle=(-0.02, 0.0, 0.50, 0.05, 0.10, 0.12)),
+        stride=0.045, thumb_claw=True, claw_len=0.05,
+        eye=(0.27, 0.86, 0.25, 0.0058), nostril=(0.33, 0.35, 1.55, 0.006),
+        neck_base_y=-0.18, tubercle=0.0015,
+        back=(0.30, 0.34, 0.26), flank=(0.45, 0.47, 0.36), belly=(0.78, 0.74, 0.60), band=(0.21, 0.24, 0.18),
+        band_freq=16.0, band_amt=0.4, mottle=0.35,
+        voxel=0.0045, max_tris=20000,
+    )
+    crest = sp.Ctx(s).head_pt(0, -0.03, 0.05)
 
-
-HS = 1.35  # head scale
-
-
-def hp(x, y, z):
-    """Point on the head, relative to HEAD and scaled."""
-    return HEAD + Vector((x, y, z)) * HS
-
-
-def head(b):
-    def part(off, radii, **kw):
-        b.add(oriented(hp(*off), tuple(r * HS for r in radii), **kw))
-    # skull: deep at the back, the snout longer, lower and narrower
-    part((0, -0.03, 0.0), (0.07, 0.09, 0.068), pitch=8)
-    part((0, -0.15, -0.035), (0.052, 0.10, 0.042), pitch=6)
-    part((0, -0.225, -0.045), (0.046, 0.04, 0.036))
-    # the tall arched nasal crest rising in front of and above the eyes
-    part((0, -0.085, 0.065), (0.038, 0.06, 0.062), pitch=-30)
-    # lower jaw and throat
-    part((0, -0.13, -0.068), (0.048, 0.10, 0.026), pitch=6)
-    part((0, 0.0, -0.04), (0.06, 0.07, 0.06))
-    for s in (-1, 1):
-        part((s * 0.05, -0.04, 0.005), (0.035, 0.045, 0.04))  # cheeks / brow
-
-
-# ---------------------------------------------------------------- skin
-
-KNEES = []
-
-
-def displacement(co, n):
-    d = 0.0014 * (1.0 - nh.smoothstep(0.0, 0.5, noise.cell(co * 45.0)))         # pebbly scales
-    big = noise.voronoi(co * 14.0)[0]
-    d += 0.003 * nh.smoothstep(0.0, 0.08, big[1] - big[0])                       # larger tubercles
-    # folds at the neck base and around the knees/ankles
-    if -0.62 < co.y < -0.38 and 1.1 < co.z < 1.55:
-        d += 0.005 * math.sin((co.z - co.y * 0.6) * 90.0) * nh.smoothstep(0.2, 0.7, abs(n.x) + max(0.0, -n.z))
-    for k in KNEES:
-        r = (co - k).length
-        if r < 0.13:
-            d += 0.004 * math.sin(co.z * 120.0) * (1.0 - r / 0.13)
-    return d
-
-
-def sculpt(bm):
-    bm.normal_update()
-    offs = [(v, v.normal.copy() * displacement(v.co, v.normal)) for v in bm.verts]
-    for v, o in offs:
-        v.co += o
-    bm.normal_update()
-
-
-def skin(co, n):
-    c = nh.lerp(BELLY, FLANK, nh.smoothstep(-0.6, -0.1, n.z))
-    c = nh.lerp(c, BACK, nh.smoothstep(0.0, 0.7, n.z))
-    # pale throat along the underside of the neck
-    if 1.3 < co.z < HEAD.z - 0.02 and co.y < -0.5:
-        c = nh.lerp(c, BELLY, 0.7 * nh.smoothstep(0.4, 0.85, n.dot(Vector((0, -0.95, -0.3)))))
-    # faint bands down the neck, back and tail
-    t = co.z * 1.2 - co.y * 1.0
-    band = 0.5 + 0.5 * math.sin(t * 22.0 + noise.noise(co * 3.0) * 2.0)
-    c = nh.lerp(c, BAND, 0.45 * nh.smoothstep(0.7, 0.95, band) * nh.smoothstep(0.1, 0.7, n.z + 0.2))
-    # dark mottling over the back
-    m = noise.noise(co * 9.0)
-    c = nh.lerp(c, BAND, 0.35 * nh.smoothstep(0.2, 0.6, m) * nh.smoothstep(0.2, 0.8, n.z))
-    # warm flush on the crest
-    r = (co - hp(0, -0.085, 0.10)).length
-    if r < 0.12:
-        c = nh.lerp(c, CREST, 0.7 * nh.smoothstep(0.11, 0.03, r))
-    # nostril openings at the top of the crest
-    for s in (-1, 1):
-        if (co - hp(s * 0.025, -0.12, 0.10)).length < 0.018:
-            c = PUPIL
-    # darker lower legs
-    c = nh.lerp(c, nh.lerp(FLANK, BAND, 0.5), 0.5 * nh.smoothstep(0.45, 0.1, co.z))
-    cell = noise.cell(co * 45.0)
-    return tuple(max(0.0, v * (0.92 + 0.12 * (1.0 - nh.smoothstep(0.2, 0.7, cell)))) for v in c)
-
-
-# ---------------------------------------------------------------- details
-
-def details(mb):
-    for s in (-1, 1):
-        e = hp(s * 0.066, -0.075, 0.03)
-        mb.add(nh.ellipsoid(e, (0.018, 0.022, 0.017), subdivisions=2), EYE)
-        mb.add(nh.ellipsoid(e + Vector((s * 0.012, -0.005, 0)), (0.008, 0.01, 0.012), subdivisions=1), PUPIL)
-    for name, (x, y, stride, top, front) in LEGS.items():
-        f = Vector((x, y + stride, 0.0))
-        if front:  # single big thumb claw on the inner side
-            inner = -math.copysign(1, x)
-            base = f + Vector((inner * 0.05, -0.07, 0.05))
-            mb.add(nh.tube([base, base + Vector((inner * 0.02, -0.04, -0.03))], [0.016, 0.0], sides=6), CLAW)
-        else:      # three claws on the hind foot, angled outward
-            for k in range(3):
-                a = math.radians(-10 + k * 22) * math.copysign(1, x)
-                base = f + Vector((math.sin(a) * 0.07, -math.cos(a) * 0.08 - 0.01, 0.035))
-                tip = base + Vector((math.sin(a) * 0.04, -math.cos(a) * 0.035, -0.03))
-                mb.add(nh.tube([base, tip], [0.016, 0.0], sides=6), CLAW)
-
-
-def build():
-    KNEES.clear()
-    b = Parts()
-    body(b)
-    for name, (x, y, stride, top, front) in LEGS.items():
-        leg(b, name)
-        KNEES.append(Vector((x, y + stride * 0.5, 0.48 if front else 0.42)))
-    head(b)
-    fused = b.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
-    sculpt(fused)
-    fused = decimate(fused, BODY_TRIS)
-
-    mb = nh.MeshBuilder()
-    mb.add(fused, skin)
-    details(mb)
-    obj = mb.to_object("Brachiosaurus", roughness=0.75)
-    nh.ground_to_zero(obj)
-    return obj
-
-
-def render_head(path):
-    """Extra close-up of the head (after nh.run has set up the scene)."""
-    scene = bpy.context.scene
-    cam = scene.camera
-    target = hp(0, -0.08, 0.0)
-    cam.location = target + Vector((0.55, -0.6, 0.2))
-    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
-    out = Path(path)
-    scene.render.filepath = str(out.with_name(f"{out.stem}_head.png"))
-    bpy.ops.render.render(write_still=True)
+    def paint(co, n, c):
+        r = (co - crest).length
+        return nh.lerp(c, CREST, 0.7 * nh.smoothstep(0.03, 0.008, r)) if r < 0.03 else c
+    s.paint = paint
+    return s
 
 
 if __name__ == "__main__":
-    nh.run(build, "Brachiosaurus", ground=(0.36, 0.44, 0.26), views=((35, 22), (-90, 6), (20, 60), (0, 8)))
-    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    if "--render" in argv:
-        render_head(argv[argv.index("--render") + 1])
+    sp.run(make, "Brachiosaurus")

@@ -52,13 +52,18 @@ class Spec:
     eye_y: float = 0.45           # 0 = back of cephalon, 1 = front
     eye_h: float = 0.03           # palpebral lobe height
     eye_stalk: float = 0.0        # stalk height (Asaphus kowalewskii)
+    eye_stalk_style: str = "pole"  # opt-in "lean": thin stalk leaning forward/out with a socle and a capped visual surface (lean_stalk)
+    eye_stalk_lean: float = 20.0  # "lean" only: forward lean, degrees
+    eye_stalk_out: float = 12.0   # "lean" only: outward lean, degrees
     genal_spine: float = 0.0      # length (model units)
     genal_spread: float = 0.15    # outward lean of the genal spines (x per unit length)
     genal_r: float = 0.035
+    genal_curve: float = 0.0      # opt-in: smooth outward bow of the genal spines (fraction of length; 0 = old shape)
     pleural_spine: float = 0.0    # length of the pleural spines (0 = rounded tips)
     pleural_grow: float = 0.0     # extra length per segment towards the back (fraction)
     pleural_back: float = 0.6     # 0 = straight out, 1 = straight back
     pleural_r: float = 0.022
+    pleural_curve: float = 0.0    # opt-in: sickle curve, bowing forward so the tips sweep back (fraction of length; 0 = old shape)
     frontal_spine: float = 0.0    # glabellar spine forward (Ampyx)
     frontal_rise: float = 0.05
     occipital_spine: float = 0.0
@@ -271,6 +276,33 @@ def spine(base, tip, r, bend=(0.0, 0.0, 0.0), sides=6, flat=0.55):
     return nh.tube(pts, [r, r * 0.8, r * 0.6, r * 0.35, 0.0], sides=sides, scale_xy=(1.0, flat))
 
 
+def lean_stalk(mb, s, body, sx):
+    """Opt-in eye stalk (Spec.eye_stalk_style = "lean"): a long, thin stalk rising from the
+    palpebral area, leaning forward and out, ending in a small swollen cap whose dark visual
+    surface faces outward and forward (Asaphus kowalewskii)."""
+    ex, ey = body.eyes()[0 if sx < 0 else 1]
+    zb = body.height(ex, ey)
+    h = s.eye_stalk
+    d = Vector((sx * math.sin(math.radians(s.eye_stalk_out)), -math.sin(math.radians(s.eye_stalk_lean)), 1.0)).normalized()
+    base = Vector((ex, ey, zb - 0.01))
+    mb.add(nh.uv_ellipsoid(tuple(base + Vector((0, 0, 0.02))), (0.06, 0.07, 0.04), 10, 6), s.shell)  # socle
+    pts = [base + d * (h * t) for t in (0.0, 0.3, 0.6, 0.85, 1.0)]
+    pts[2] += Vector((0, 0.01, 0))   # a faint backward bow in the middle
+    mb.add(nh.tube(pts, [0.042, 0.028, 0.024, 0.026, 0.030], sides=10), s.shell)
+    top = pts[-1]
+    mb.add(nh.uv_ellipsoid(tuple(top + d * 0.012), (0.042, 0.042, 0.04), 12, 8),
+           lambda co, n: s.eye if (n.x * sx * 0.8 - n.y * 0.6) > 0.05 and abs(n.z) < 0.65 else s.shell_light)
+
+
+def curved_spine(base, tip, r, bow, sides=8, flat=0.55, n=9):
+    """Smooth quadratic-Bezier spine (opt-in curvature); bow is the control-point offset."""
+    b, t = Vector(base), Vector(tip)
+    c = (b + t) / 2 + Vector(bow) * 2.0
+    pts = [b * (1 - u) ** 2 + c * 2 * u * (1 - u) + t * u * u for u in (i / (n - 1) for i in range(n))]
+    radii = [r * (1.0 - 0.92 * (i / (n - 1)) ** 1.3) for i in range(n - 1)] + [0.0]
+    return nh.tube(pts, radii, sides=sides, scale_xy=(1.0, flat))
+
+
 def build(s):
     body = Body(s)
     sc = s.spine or s.shell
@@ -283,8 +315,12 @@ def build(s):
             yb = body.y_ceph - 0.06
             w = body.half_width(yb)
             tip = (sx * (w + s.genal_spread * s.genal_spine), body.y_ceph + s.genal_spine, -0.01)
-            mb.add(spine((sx * (w - 0.03), yb, 0.0), tip, s.genal_r,
-                         bend=(sx * 0.03 * s.genal_spine, 0, 0)), sc)
+            if s.genal_curve > 0:
+                mb.add(curved_spine((sx * (w - 0.03), yb, 0.0), tip, s.genal_r,
+                                    (sx * s.genal_curve * s.genal_spine, 0, 0)), sc)
+            else:
+                mb.add(spine((sx * (w - 0.03), yb, 0.0), tip, s.genal_r,
+                             bend=(sx * 0.03 * s.genal_spine, 0, 0)), sc)
         # pleural spines, one per thoracic segment
         if s.pleural_spine > 0:
             for k in range(s.segments):
@@ -294,13 +330,19 @@ def build(s):
                 a = math.radians(90 * s.pleural_back * (0.6 + 0.4 * k / max(1, s.segments - 1)))
                 d = Vector((sx * math.cos(a), math.sin(a), -0.05))
                 base = Vector((sx * (w - 0.04), y, body.height(sx * (w - 0.04), y) * 0.5))
-                mb.add(spine(base, base + d * L, s.pleural_r,
-                             bend=(0, 0.08 * L * (1 - s.pleural_back), 0)), sc)
+                if s.pleural_curve > 0:
+                    perp = Vector((sx * math.sin(a), -math.cos(a), 0.0))
+                    mb.add(curved_spine(base, base + d * L, s.pleural_r, perp * (s.pleural_curve * L)), sc)
+                else:
+                    mb.add(spine(base, base + d * L, s.pleural_r,
+                                 bend=(0, 0.08 * L * (1 - s.pleural_back), 0)), sc)
         # eyes
         if s.eye_size > 0:
             ex, ey = body.eyes()[0 if sx < 0 else 1]
             zb = body.height(ex, ey)
-            if s.eye_stalk > 0:
+            if s.eye_stalk > 0 and s.eye_stalk_style == "lean":
+                lean_stalk(mb, s, body, sx)
+            elif s.eye_stalk > 0:
                 top = Vector((ex + sx * 0.01, ey - 0.01, zb + s.eye_stalk))
                 mb.add(nh.tube([(ex, ey, zb - 0.01), (ex, ey, zb + s.eye_stalk * 0.5), top],
                                [0.04 * s.eye_size, 0.03 * s.eye_size, 0.028 * s.eye_size], sides=8), s.shell)

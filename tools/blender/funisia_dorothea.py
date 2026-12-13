@@ -27,33 +27,39 @@ HOLD = (0.62, 0.54, 0.40)
 
 
 def build():
+    """A dense, even-aged patch of near-upright tubes: each up to 30 cm tall and ~1 cm wide
+    (Droser & Gehling 2008), built of short serial units about as long as wide (beaded),
+    sub-parallel with a gentle sway; same size within the cluster."""
     rnd = random.Random(7)
     mb = nh.MeshBuilder()
-    n_tubes = 11
+    n_tubes = 13
     for i in range(n_tubes):
         a = i * 2.39996
-        rr = 0.06 * math.sqrt(i + 0.5)
+        rr = 0.016 * math.sqrt(i + 0.3)
         base = Vector((rr * math.cos(a), rr * math.sin(a), 0.0))
-        h = 1.0 + rnd.uniform(-0.12, 0.12)
-        lean = Vector((math.cos(a), math.sin(a), 0)) * (0.12 + 0.25 * rr) + \
-            Vector((rnd.uniform(-0.06, 0.06), rnd.uniform(-0.06, 0.06), 0))
-        units = 16
+        h = 0.30 * (1.0 + rnd.uniform(-0.08, 0.04))
+        out = Vector((math.cos(a), math.sin(a), 0)) * (0.010 + 0.25 * rr)
+        sway = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), 0)) * 0.012
+        ph = rnd.uniform(0, math.tau)
+        units = 36
+        r0 = 0.0052
         pts, radii = [], []
         for k in range(units * 2 + 1):
             t = k / (units * 2)
-            p = base + lean * (t * t) + Vector((0, 0, h * t))
+            wav = math.sin(t * math.pi * 1.5 + ph)
+            p = base + out * (t * t) + sway * wav * t + Vector((0, 0, h * t))
             pts.append(p)
-            radii.append(0.03 * (0.8 if k % 2 == 0 else 1.0) * (1 - 0.25 * t))
-        radii[-1] = 0.018
+            radii.append(r0 * (0.78 if k % 2 == 0 else 1.0) * (1 - 0.12 * t))
+        radii[0] = r0 * 1.15
+        radii[-1] = r0 * 0.55
 
         def col(co, n, h=h):
             t = co.z / h
-            ring = 0.5 + 0.5 * math.cos(co.z * math.tau * 16 / h)
-            c = nh.lerp(TUBE, RING, 0.6 * nh.smoothstep(0.7, 1.0, ring))
-            return nh.lerp(c, TIP, nh.smoothstep(0.8, 1.0, t))
+            c = nh.lerp(RING, TUBE, 0.55 + 0.45 * t)
+            return nh.lerp(c, TIP, nh.smoothstep(0.85, 1.0, t))
 
-        mb.add(nh.tube(pts, radii, sides=7), col)
-        mb.add(nh.ellipsoid(base, (0.05, 0.05, 0.02), subdivisions=1), HOLD)
+        mb.add(nh.tube(pts, radii, sides=6), col)
+        mb.add(nh.ellipsoid(base, (0.009, 0.009, 0.003), subdivisions=1), HOLD)
     return ec.ground(mb.to_object("Funisia", roughness=0.6))
 
 

@@ -40,6 +40,8 @@ class LegSpec:
     spine_len: float = 0.03
     r: float = 0.022
     paddle: float = 0.0       # > 0: swimming paddle of this length at the end
+    paddle_shape: str = "disc"  # opt-in "oar": swept aerofoil oar blade (nh_foil), broadest past mid-length, round tip
+    paddle_width: float = 0.45  # "oar" only: greatest chord as a fraction of the paddle length
 
 
 @dataclass
@@ -328,6 +330,22 @@ def jointed(mb, s, pts, radii, spines=0, spine_len=0.03, sides=7):
                    smooth=False)
 
 
+def oar(mb, s, L, root, dd):
+    """Opt-in eurypterid swimming paddle (Leg.paddle_shape = "oar"): podomeres 7-8 widened into a
+    swept oar blade, aerofoil in section (thick leading edge thinning to the trailing edge),
+    broadest a little past mid-length and ending in a small rounded tip (podomere 9)."""
+    import nh_foil
+    P, W = L.paddle, L.paddle * L.paddle_width
+    chord = Vector((0.0, 1.0, 0.0))  # leading edge forward, trailing edge towards the tail
+    st = [(0.0, -0.10 * W, 0.22 * W), (0.25 * P, -0.30 * W, 0.48 * W), (0.60 * P, -0.40 * W, 0.60 * W),
+          (0.85 * P, -0.36 * W, 0.52 * W), (0.96 * P, -0.20 * W, 0.30 * W), (P, -0.03 * W, 0.04 * W)]
+    bm = nh_foil.foil(root + Vector((0, 0, -0.005)), chord, dd, st, th=max(0.018, 0.09 * W), rows=14, nc=9)
+    c = root + dd * P * 0.5
+    mb.add(bm, lambda co, n: nh.lerp(s.leg, s.rim, 0.7 * nh.smoothstep(0.03, P * 0.5, (co - c).length)))
+    # the jointed axis along the blade's leading third, as on fossils
+    mb.add(nh.tube([root, root + dd * P * 0.6], [L.r * 0.75, L.r * 0.3], sides=7, scale_xy=(1.0, 0.6)), s.leg_dark)
+
+
 def legs(mb, b):
     s = b.s
     ground = s.mode == "ground"
@@ -354,6 +372,9 @@ def legs(mb, b):
                        base + d * L.length]
                 jointed(mb, s, pts, [L.r, L.r * 0.9, L.r * 0.8, L.r * 0.75], sides=8)
                 dd = (d + Vector((0, 1.0, 0))).normalized()
+                if L.paddle_shape == "oar":
+                    oar(mb, s, L, pts[-1], dd)
+                    continue
                 centre = pts[-1] + dd * L.paddle * 0.5
                 outl = []
                 for k in range(18):

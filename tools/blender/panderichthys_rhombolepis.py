@@ -28,6 +28,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_early_fish as ef  # noqa: E402
 import nh_dev_fish as df  # noqa: E402
+import titanichthys_agassizi as ta  # noqa: E402  (aerofoil fins: foil, crescent)
+from mathutils import Vector  # noqa: E402
 
 NAME = "Panderichthys"
 
@@ -51,14 +53,14 @@ PROF = ef.Profile([
     (-0.70, 0.120, 0.048, 0.040, 0.002),
     (-0.58, 0.155, 0.064, 0.052, 0.004),
     (-0.46, 0.165, 0.074, 0.062, 0.006),
-    (-0.30, 0.150, 0.086, 0.076, 0.006),
-    (-0.10, 0.120, 0.090, 0.080, 0.006),
-    (0.10, 0.086, 0.080, 0.070, 0.006),
-    (0.30, 0.056, 0.058, 0.052, 0.006),
+    (-0.30, 0.140, 0.096, 0.086, 0.006),
+    (-0.10, 0.116, 0.106, 0.094, 0.006),
+    (0.10, 0.088, 0.096, 0.084, 0.006),
+    (0.30, 0.058, 0.066, 0.058, 0.006),
     (0.50, 0.032, 0.036, 0.032, 0.006),
     (0.70, 0.014, 0.016, 0.014, 0.006),
     (0.80, 0.002, 0.003, 0.003, 0.006),
-], power=lambda y: 2.8 if y < -0.3 else 2.2)
+], power=lambda y: 2.8 if y < -0.42 else 2.05)
 
 Y_HEAD = -0.47
 
@@ -92,20 +94,38 @@ def build():
     ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=16, na=28, grow=0.004)
     ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 44, 22, scale_color, lift=0.004, fade_y=(0.45, 0.75))
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
-    # low tail fin fold, longer below than above
-    df.web(mb, PROF, 0.46, 0.80, lambda u: (0.06 * u, 0.05 * df.bump(u, 0.7, 0.05) + 0.004), rays(7),
-           side=1, n=ef.ray_cols(7), rows=2)
-    df.web(mb, PROF, 0.40, 0.80, lambda u: (0.06 * u, -(0.065 * df.bump(u, 0.7, 0.05) + 0.004)), rays(8),
-           side=-1, n=ef.ray_cols(8), rows=2)
+    fpaint = lambda n: (lambda s_, c, co: rays(n)(c, s_, co))  # noqa: E731
+    up = Vector((0, 0, 1))
+    # no dorsal or anal fins: a low, lens-shaped epichordal web over the last third of the
+    # tail and a longer, deeper hypochordal web below it, both running to a point
+    # (Vorobyeva & Schultze 1991; Tamura; Boisvert 2005)
+    for y0, h, sw, sgn in ((0.40, 0.070, 0.22, 1), (0.28, 0.100, 0.30, -1)):
+        y1 = 0.79
+        z0 = PROF.top(y0) - 0.006 if sgn > 0 else PROF.bot(y0) + 0.006
+        z1 = PROF.top(y1) if sgn > 0 else PROF.bot(y1)
+        lead, trail = ta.crescent(h, 0.0, -0.03, y1 - y0, sw)
+        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), up * sgn, lead, trail,
+                lambda q: 0.016 * (1 - q) + 0.003, fpaint(10), ns=10, nc=12)
     for s in (1, -1):
-        df.lobed_fin(mb, PROF, s, -0.42, -0.35, (0.8, 0.45, -0.35), 0.27, 0.036, lobe_paint, rays(5),
-                     web_w=0.055, cols=ef.ray_cols(5), lobe_frac=0.7)
-        df.lobed_fin(mb, PROF, s, 0.08, -0.6, (0.6, 0.7, -0.3), 0.13, 0.022, lobe_paint, rays(3),
-                     web_w=0.035, cols=ef.ray_cols(3))
+        # pectoral: stout scaled lobe (long humerus, radials) with a broad, leaf-shaped
+        # fin web angled down and back; pelvic much smaller
+        for y, ang, dv, lobe_l, r0, span, c0 in ((-0.42, -0.55, (0.45, 0.55, -0.70), 0.14, 0.040, 0.24, 0.125),
+                                                 (0.12, -0.80, (0.45, 0.75, -0.45), 0.055, 0.020, 0.11, 0.060)):
+            root = PROF.point(y, ang, -0.004)
+            root.x *= s
+            d = Vector((dv[0] * s, dv[1], dv[2])).normalized()
+            ef.lobe(mb, root, root + d * lobe_l, r0, lobe_paint, sides=10, flat=0.55)
+            lead, trail = ta.crescent(span, 0.035, -0.04, c0, c0 * 0.6)
+            ta.foil(mb, root + d * 0.015 - Vector((0, 0.015, 0)), Vector((0, 1, 0)), d, lead, trail,
+                    lambda q: 0.015 * (1 - q) + 0.003, fpaint(6), ns=10, nc=8)
     ef.mouth_line(mb, PROF, -0.795, -0.58, mouth_z, MOUTH, grow=0.005)
     df.teeth(mb, PROF, -0.78, -0.60, mouth_z, 6, 0.012, TOOTH)
-    # eyes on top of the flat head, close together
-    ef.surface_eye(mb, PROF, -0.62, 1.15, 0.024, (0.35, -0.2, 0.9), iris=(0.72, 0.58, 0.25))
+    # eyes on top of the flat head, close together, in low raised orbits
+    for s in (1, -1):
+        p = PROF.point(-0.62, 1.22)
+        p.x *= s
+        mb.add(nh.ellipsoid((p.x, p.y, p.z - 0.004), (0.032, 0.036, 0.020), 2), HEAD_TOP)
+    ef.surface_eye(mb, PROF, -0.62, 1.22, 0.023, (0.35, -0.2, 0.9), sink=0.05, iris=(0.72, 0.58, 0.25))
     return df.finish(mb, NAME)
 
 

@@ -8,8 +8,9 @@ lower hips, a long, low head with small rounded ears. The lower jaw (the
 mandibular symphysis) is drawn out into a long, broad, flat shovel, a shallow
 trough that widens toward the front and ends in two flat, wide, plate-like lower
 incisors set side by side as its cutting edge. The jaw angles well down from the
-face. A thick, slightly flattened trunk leaves the face, rests in the trough of
-the shovel and droops over its cutting edge. A pair of short upper tusks curve down beside it. A thin
+face. A free, muscular, ringed trunk leaves the face and hangs forward and down clear of
+the shovel, its curled tip in front of the cutting edge. A pair of slender, nearly straight upper
+tusks point forward and down beside it. A thin
 tail ends in a tuft of dark hair.
 
 Body, legs, head, lower jaw and trunk are built from overlapping parts and fused
@@ -48,7 +49,7 @@ EYE = (0.10, 0.06, 0.04)
 HAIR = (0.08, 0.06, 0.05)
 
 VOXEL = 0.012
-BODY_TRIS = 19000
+BODY_TRIS = 13500
 X = Vector((1, 0, 0))
 
 
@@ -163,9 +164,11 @@ def spow(v, e):
 # control point: (y, z, half-width, half-thickness, trough depth). It widens and flattens into a
 # spatulate shovel toward the tip.
 
-JAW = [(-0.70, 0.98, 0.16, 0.15, 0.00), (-0.85, 0.84, 0.15, 0.12, 0.02), (-0.99, 0.71, 0.155, 0.09, 0.03),
-       (-1.15, 0.58, 0.18, 0.072, 0.036), (-1.31, 0.47, 0.215, 0.056, 0.034), (-1.44, 0.395, 0.24, 0.05, 0.028),
-       (-1.485, 0.375, 0.235, 0.042, 0.02)]
+JAW = [(-0.70, 0.98, 0.16, 0.15, 0.00), (-0.85, 0.84, 0.13, 0.12, 0.02), (-0.99, 0.71, 0.105, 0.085, 0.03),
+       (-1.15, 0.58, 0.14, 0.068, 0.034), (-1.31, 0.47, 0.20, 0.054, 0.034), (-1.44, 0.395, 0.245, 0.048, 0.028),
+       (-1.485, 0.375, 0.245, 0.042, 0.02)]
+# the symphysis pinches to a narrow waist behind the spatulate shovel (tip ~2.3x the waist,
+# as wide as the skull: Hohhot mount, AMNH growth series)
 JAW_S = [Vector(p) for p in catmull([(0.0, *row) for row in JAW], 6)]  # (x, y, z, w, h, d)
 JAW_PATH = [s.to_3d() for s in JAW_S]
 JAW_F = frames(JAW_PATH)
@@ -181,34 +184,24 @@ def shovel_top(i):
 
 
 def trunk_path():
-    """The broad trunk: out of the face, down, then lying in the trough of the shovel."""
-    pts, radii = [Vector((0, -0.84, 1.17)), Vector((0, -0.94, 1.06)), Vector((0, -1.00, 0.95))], [0.115, 0.108, 0.10]
-    first = next(i for i, s in enumerate(JAW_S) if s[1] < -1.04)
-    last = next(i for i, s in enumerate(JAW_S) if s[1] < -1.32)
-    for i in range(first, last + 1, 3):
-        top, up = shovel_top(i)
-        r = 0.088 - 0.010 * (i - first) / max(1, last - first)
-        pts.append(top + up * (r * TRUNK_FLAT + TRUNK_GAP))
-        radii.append(r)
-    # past the cutting edge the trunk leaves the shovel and droops over it, the tip curling back
-    top, up = shovel_top(len(JAW_S) - 1)
-    fwd = JAW_F[-1][1]
-    r = radii[-1]
-    down = Vector((0, 0, -1))
-    lip = top + up * (r * TRUNK_FLAT + TRUNK_GAP + 0.02) + fwd * 0.06
-    pts += [lip, lip + fwd * 0.07 + down * 0.07, lip + fwd * 0.08 + down * 0.16, lip + fwd * 0.05 + down * 0.22]
-    radii += [r * 0.95, r * 0.88, r * 0.8, r * 0.6]
+    """A free, muscular elephant-like trunk (the modern reading: a well-developed trunk, not one
+    lying on the shovel). It leaves the face, runs forward and down well clear of the symphysis,
+    tapering, and hangs in front of and above the shovel's cutting edge with the tip curled back."""
+    pts = [(0, -0.84, 1.17), (0, -0.95, 1.09), (0, -1.07, 0.995), (0, -1.20, 0.895), (0, -1.33, 0.80),
+           (0, -1.45, 0.73), (0, -1.56, 0.67), (0, -1.645, 0.60), (0, -1.69, 0.53), (0, -1.69, 0.47),
+           (0, -1.665, 0.435), (0, -1.635, 0.43)]
+    radii = [0.118, 0.108, 0.098, 0.088, 0.079, 0.070, 0.062, 0.055, 0.049, 0.043, 0.036, 0.026]
     dense = catmull([(*p, r) for p, r in zip(pts, radii)], 3)
     return [d.xyz for d in dense], [d.w for d in dense]
 
 
-TRUNK_FLAT = 0.72  # thickness / width of the (slightly flattened) trunk
+TRUNK_FLAT = 0.86  # thickness / width of the (slightly oval) trunk
 TRUNK, TRUNK_R = trunk_path()
 
 FLOOR = -0.22  # the legs reach down to here (the body was first drawn on legs this much shorter)
 LEGS = {  # name: (x, y, stride) — walking: left-front and right-hind forward
     "lf": (-0.21, -0.30, -0.10), "rf": (0.21, -0.30, 0.06),
-    "lh": (-0.21, 0.50, 0.05), "rh": (0.21, 0.50, -0.10),
+    "lh": (-0.21, 0.64, 0.05), "rh": (0.21, 0.64, -0.10),
 }
 
 
@@ -216,15 +209,15 @@ def torso(b):
     def barrel(n):
         k = 1.0 + 0.07 * max(0.0, -n.z)              # sagging belly
         return k
-    b.add(oriented((0, 0.10, 0.95), (0.35, 0.66, 0.36), pitch=-8, segments=28, rings=20, deform=barrel))
+    b.add(oriented((0, 0.17, 0.95), (0.35, 0.73, 0.36), pitch=-7, segments=28, rings=20, deform=barrel))
     b.add(oriented((0, -0.26, 1.03), (0.34, 0.32, 0.36)))           # deep chest, high shoulders
     b.add(oriented((0, -0.24, 1.30), (0.15, 0.22, 0.09)))           # withers peak
-    b.add(oriented((0, 0.48, 0.90), (0.30, 0.28, 0.28)))            # rump, well below the shoulders
-    b.add(oriented((0, 0.50, 1.11), (0.13, 0.15, 0.06)))            # hip bones
-    b.add(oriented((0, 0.08, 0.62), (0.31, 0.48, 0.17)))            # belly, deep
+    b.add(oriented((0, 0.62, 0.90), (0.30, 0.28, 0.28)))            # rump, well below the shoulders
+    b.add(oriented((0, 0.64, 1.11), (0.13, 0.15, 0.06)))            # hip bones
+    b.add(oriented((0, 0.14, 0.62), (0.31, 0.55, 0.17)))            # belly, deep
     for s in (-1, 1):
         b.add(oriented((s * 0.21, -0.32, 1.00), (0.15, 0.23, 0.30), pitch=-10))  # shoulder
-        b.add(oriented((s * 0.20, 0.48, 0.90), (0.15, 0.25, 0.27), pitch=10))    # haunch
+        b.add(oriented((s * 0.20, 0.62, 0.90), (0.15, 0.25, 0.27), pitch=10))    # haunch
 
 
 def lz(z, top):
@@ -275,7 +268,7 @@ def head(b):
 
 
 def tail(b):
-    pts = [(0, 0.72, 1.02), (0, 0.80, 0.90), (0, 0.82, 0.74), (0.02, 0.81, 0.60)]
+    pts = [(0, 0.86, 1.02), (0, 0.94, 0.90), (0, 0.96, 0.74), (0.02, 0.95, 0.60)]
     b.add(smooth_tube(pts, [0.038, 0.024, 0.017, 0.013], steps=3, sides=8))
 
 
@@ -388,7 +381,7 @@ def ear(mb, s):
         v.co.z += 0.018 * math.sin(math.pi * min(1.0, u / 0.29)) - 0.02 * (u / 0.29) ** 3 + 0.006 * math.sin(w * 9.0)
     rot = Matrix(((0, 0, s), (1, 0, 0), (0, 1, 0))).to_4x4()  # local x=back, y=up, z=out -> world
     nh.transform(bm, rot)
-    nh.transform(bm, Matrix.Scale(1.2, 4))
+    nh.transform(bm, Matrix.Scale(1.35, 4))
     nh.transform(bm, Matrix.Rotation(math.radians(-12), 4, "X"))      # top tipped back
     nh.transform(bm, Matrix.Rotation(math.radians(-s * 14), 4, "Z"))  # laid back along the neck
     nh.transform(bm, Matrix.Translation(Vector((s * 0.215, -0.60, 1.14))))
@@ -404,11 +397,12 @@ def ear(mb, s):
 
 
 def upper_tusks(mb):
-    """Short, down-curving upper tusks either side of the trunk, tips beside the shovel's rims."""
+    """Slender, nearly straight upper tusks (male: >30 cm exposed, Wang et al. 2013) pointing forward
+    and down roughly parallel to the shovel, diverging a little, tips well short of its cutting edge."""
     for s in (-1, 1):
-        pts = [(s * 0.13, -0.86, 1.06), (s * 0.15, -0.93, 1.00), (s * 0.165, -0.98, 0.93),
-               (s * 0.17, -1.00, 0.87), (s * 0.165, -0.995, 0.84)]
-        rad = [0.036, 0.032, 0.026, 0.016, 0.0]
+        pts = [(s * 0.13, -0.86, 1.06), (s * 0.15, -0.94, 0.985), (s * 0.168, -1.02, 0.905),
+               (s * 0.183, -1.10, 0.83), (s * 0.19, -1.15, 0.785), (s * 0.19, -1.162, 0.772)]
+        rad = [0.038, 0.034, 0.029, 0.022, 0.013, 0.0]
         color = nh.horn_gradient(pts[0], pts[-1], nh.contrast(IVORY_BASE, SKIN, 0.3), IVORY, start=0.1)
         mb.add(smooth_tube(pts, rad, steps=4, sides=12), color, alpha=nh.IVORY_ALPHA)
 
@@ -499,7 +493,7 @@ def build():
             mb.add(oriented((cx, cy, FLOOR + 0.035), (0.036, 0.021, 0.027), yaw=math.degrees(a), segments=10, rings=6), NAIL)
     for k in range(7):  # tail tuft
         a = k / 7 * math.tau
-        base = Vector((0.02, 0.81, 0.62))
+        base = Vector((0.02, 0.95, 0.62))
         mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.022, math.sin(a) * 0.018, -0.10))],
                        [0.007, 0.0], sides=4), HAIR)
 

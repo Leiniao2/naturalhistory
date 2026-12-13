@@ -1,13 +1,20 @@
 """
-Procedural Odobenocetops peruvianus (Late Miocene - Pliocene of the Pisco
-Formation, Peru) for map colonies: a small toothed whale related to narwhals
+Procedural Odobenocetops peruvianus (Late Miocene of the Pisco Formation,
+Sacaco, Peru) for map colonies: a small toothed whale related to narwhals
 that converged on the walrus.
 
-About 3-4 m long, with a short, blunt, beakless head, a muscular upper lip for
-sucking molluscs from the sea floor, forward-facing eyes on top of the head,
-and two tusks that point backwards along the body - in males the right one is
-much longer than the left. Grey-brown with a paler belly.
-Built with nh_neo_whale.py. Faces -Y, pivot at the body centre.
+About 3-4 m long, beluga/narwhal-shaped body with a mobile neck, a short,
+blunt, beakless head with a high rounded cranium, large eyes set high on the
+face looking forward and up, a fleshy upper-lip pad for sucking molluscs, and
+two tusks that leave fleshy sheaths at the lower corners of the face and run
+back and down along the chest - in males the right one is the longer
+(about half a metre in O. peruvianus, ~3x the left). Paddle flippers, wide
+swept flukes, a low dorsal ridge. Grey-brown, paler belly, mottled (inferred
+from narwhal and the Nobu Tamura restoration).
+See tools/dossiers/animals/odobenocetops_peruvianus.md.
+
+Custom geometry (elliptical/egg lofted body, aerofoil flippers and flukes) built
+on nh_model helpers. Faces -Y, pivot at the body centre (swimmer).
 
 Usage:
   blender --background --python tools/blender/odobenocetops_peruvianus.py -- [--render out.png]
@@ -15,20 +22,188 @@ Usage:
 Output: Assets/Resources/Models/Species/OdobenocetopsPeruvianus.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_neo_whale as q  # noqa: E402
+import bmesh  # noqa: E402
+from mathutils import Vector, noise  # noqa: E402
 
-SPEC = q.Spec(
-    name="OdobenocetopsPeruvianus",
-    length=1.6, radius=0.25, head_blunt=0.6, head_frac=0.16, jaw_open=0.0,
-    flipper=0.24, fluke=0.50, dorsal=0.0, eye_fwd=1.0,
-    tusks=[dict(s=0.30, y=0.05, z=0.55, len=0.80, r=0.04, dir=(0.2, 0.6, -1), bend=(0, 0.3, 1.0)),
-           dict(s=-0.30, y=0.05, z=0.55, len=0.22, r=0.035, dir=(-0.2, 0.6, -1), bend=(0, 0.2, 0.4))],
-    back=(0.40, 0.36, 0.32), belly=(0.72, 0.68, 0.62),
-)
+import nh_model as nh  # noqa: E402
+
+NAME = "OdobenocetopsPeruvianus"
+L = 1.8                       # model length, snout to fluke notch
+BACK = (0.44, 0.41, 0.36)     # grey-brown
+BELLY = (0.70, 0.66, 0.60)
+SPOT = (0.22, 0.20, 0.17)
+TUSK_ROOT = (0.80, 0.72, 0.55)
+TUSK_TIP = (0.95, 0.92, 0.84)
+EYE_Y, EYE_Z = 0.060, 0.030          # ray origin inside the head (units of L)
+EYE_DIR = (0.70, -0.75, 0.55)        # out, forward and up: eyes high on the face
+EYE_R = 0.012
+
+# body stations along the axis, in units of L: t (0 snout), half-width, top half-height,
+# bottom half-height, centre height. Egg sections (fuller below at the chest).
+STATIONS = [
+    (0.004, 0.040, 0.040, 0.034, -0.030),
+    (0.015, 0.068, 0.062, 0.050, -0.022),
+    (0.035, 0.088, 0.080, 0.064, -0.010),
+    (0.060, 0.098, 0.096, 0.074, 0.000),
+    (0.090, 0.103, 0.104, 0.080, 0.004),   # cranium, widest part of the head
+    (0.120, 0.101, 0.098, 0.084, 0.002),
+    (0.150, 0.096, 0.090, 0.090, 0.000),   # neck crease
+    (0.185, 0.103, 0.096, 0.100, -0.002),
+    (0.240, 0.114, 0.106, 0.112, -0.004),
+    (0.320, 0.121, 0.113, 0.118, -0.004),
+    (0.400, 0.120, 0.112, 0.116, -0.004),
+    (0.480, 0.112, 0.106, 0.106, -0.002),
+    (0.560, 0.097, 0.096, 0.092, 0.000),
+    (0.640, 0.077, 0.083, 0.076, 0.003),
+    (0.720, 0.056, 0.069, 0.059, 0.005),
+    (0.790, 0.039, 0.056, 0.046, 0.006),
+    (0.850, 0.027, 0.045, 0.035, 0.006),   # tail stock: laterally compressed
+    (0.905, 0.019, 0.034, 0.026, 0.005),
+    (0.950, 0.014, 0.022, 0.017, 0.004),
+    (0.985, 0.010, 0.012, 0.010, 0.003),
+]
+
+
+def loft(stations, sides=28):
+    """Closed loft of egg-shaped rings along -Y..+Y (no flat panels: smooth ellipses)."""
+    bm = bmesh.new()
+    y0 = -L / 2
+    rings = []
+    for t, hw, ht, hb, zc in stations:
+        ring = []
+        for k in range(sides):
+            a = k / sides * math.tau
+            c, s = math.cos(a), math.sin(a)
+            h = ht if s > 0 else hb
+            ring.append(bm.verts.new((hw * L * c, y0 + t * L, (zc + h * s) * L)))
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for k in range(sides):
+            j = (k + 1) % sides
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    for ring, t in ((rings[0], stations[0]), (rings[-1], stations[-1])):
+        tip = bm.verts.new((0, y0 + (t[0] + (-0.004 if ring is rings[0] else 0.012)) * L, t[4] * L))
+        for k in range(sides):
+            bm.faces.new([ring[k], ring[(k + 1) % sides], tip])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def foil(root, span, chord, stations, n=14, thick=0.2):
+    """Aerofoil-section fin. root: root leading-edge point; span/chord: unit directions
+    (chord points leading -> trailing edge); stations: (u, lead offset along chord, chord
+    length, lift along the fin normal) with u = 0..1 along `span` scaled by its length.
+    Rounded leading edge, thin trailing edge, closed with a rounded tip."""
+    span_v, chord_v = Vector(span), Vector(chord).normalized()
+    length = span_v.length
+    span_u = span_v.normalized()
+    normal = span_u.cross(chord_v).normalized()
+    bm = bmesh.new()
+    xs = [(1 - math.cos(math.pi * i / n)) / 2 for i in range(n + 1)]
+
+    def half_t(x):
+        return 5 * thick * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1036 * x ** 4)
+
+    rings = []
+    for u, lead, c, lift in stations:
+        base = Vector(root) + span_u * (u * length) + chord_v * lead + normal * lift
+        ring = []
+        for x in xs:  # upper surface LE -> TE
+            ring.append(bm.verts.new(base + chord_v * (x * c) + normal * (half_t(x) * c)))
+        for x in reversed(xs[1:-1]):  # lower surface TE -> LE
+            ring.append(bm.verts.new(base + chord_v * (x * c) - normal * (half_t(x) * c)))
+        rings.append(ring)
+    m = len(rings[0])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(m):
+            j = (k + 1) % m
+            bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    last = stations[-1]
+    tip = bm.verts.new(Vector(root) + span_u * (length * (last[0] + 0.04)) + chord_v * (last[1] + last[2] * 0.35)
+                       + normal * last[3])
+    for k in range(m):
+        bm.faces.new([rings[-1][k], rings[-1][(k + 1) % m], tip])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def shade(co, n):
+    """Grey-brown back, pale belly, soft darker mottling on the back and flanks."""
+    c = nh.lerp(BACK, BELLY, nh.smoothstep(-0.05, -0.65, n.z))
+    m = noise.noise(Vector((co.x * 34, co.y * 26, co.z * 34)))
+    spots = nh.smoothstep(0.15, 0.40, m) * nh.smoothstep(-0.4, 0.3, n.z)
+    return nh.lerp(c, SPOT, 0.75 * spots)
+
+
+def build():
+    y0 = -L / 2
+    b = nh.MeshBuilder()
+    b.add(loft(STATIONS), BACK)
+    # walrus face: a broad fleshy upper-lip pad on the front-bottom of the blunt head
+    b.add(nh.ellipsoid((0, y0 + 0.026 * L, -0.042 * L), (0.088 * L, 0.046 * L, 0.056 * L)), BACK)
+    for sx in (-1, 1):  # the two halves of the lip pad (walrus-like moustache lobes)
+        b.add(nh.ellipsoid((sx * 0.040 * L, y0 + 0.012 * L, -0.050 * L), (0.048 * L, 0.036 * L, 0.044 * L)), BACK)
+    # tusk sheaths: fleshy alveolar processes at the lower corners of the face, angled back
+    for sx in (-1, 1):
+        b.add(nh.tube([(sx * 0.060 * L, y0 + 0.030 * L, -0.060 * L), (sx * 0.068 * L, y0 + 0.085 * L, -0.085 * L)],
+                      [0.024 * L, 0.020 * L], sides=10), BACK)
+    # low dorsal ridge (narwhal-like) on the rear back
+    b.add(nh.ellipsoid((0, y0 + 0.60 * L, 0.088 * L), (0.012 * L, 0.10 * L, 0.018 * L)), BACK)
+    fused = b.fuse(voxel=0.012, smooth=4, smooth_factor=0.5, max_tris=12000)
+
+    from mathutils.bvhtree import BVHTree
+    fused.normal_update()
+    tree = BVHTree.FromBMesh(fused)
+    eyes = []
+    for sx in (-1, 1):  # put the eyes on the skin: cast from inside the head outward
+        d = Vector(EYE_DIR) * Vector((sx, 1, 1))
+        hit, nrm, _i, _d = tree.ray_cast(Vector((sx * 0.01 * L, y0 + EYE_Y * L, EYE_Z * L)), d.normalized())
+        eyes.append((hit, nrm))
+    mb = nh.MeshBuilder()
+    mb.add(fused, shade)
+
+    # paddle flippers: broad, swept back, rounded tips, aerofoil section
+    for sx in (-1, 1):
+        root = Vector((sx * 0.085 * L, y0 + 0.205 * L, -0.065 * L))
+        span = Vector((sx * 0.130 * L, 0.060 * L, -0.105 * L))
+        st = [(0.0, 0.000, 0.080 * L, 0), (0.30, 0.008 * L, 0.090 * L, 0), (0.60, 0.022 * L, 0.082 * L, 0),
+              (0.85, 0.040 * L, 0.058 * L, 0), (1.0, 0.054 * L, 0.030 * L, 0)]
+        mb.add(foil(root, span, (0, 1, 0), st, thick=0.22), shade)
+    # flukes: wide, swept-back crescents with a median notch
+    for sx in (-1, 1):
+        root = Vector((sx * 0.006 * L, y0 + 0.905 * L, 0.004 * L))
+        span = Vector((sx * 0.160 * L, 0.045 * L, 0))
+        st = [(0.0, 0.000, 0.090 * L, 0), (0.25, 0.016 * L, 0.086 * L, 0), (0.55, 0.040 * L, 0.070 * L, 0),
+              (0.80, 0.064 * L, 0.048 * L, 0), (1.0, 0.082 * L, 0.024 * L, 0)]
+        mb.add(foil(root, span, (0, 1, 0), st, thick=0.16), shade)
+
+    # tusks: from the sheaths back and down along the chest; the animal's right (-X) is
+    # the long one (~0.16 L = ~55 cm at 3.5 m), the left ~1/3 of it
+    for sx, length, r in ((-1, 0.165 * L, 0.0125 * L), (1, 0.060 * L, 0.011 * L)):
+        root = Vector((sx * 0.068 * L, y0 + 0.070 * L, -0.092 * L))
+        d = Vector((sx * 0.10, 1.0, -0.40)).normalized()
+        pts, rr = [], []
+        p = root.copy()
+        for i in range(8):
+            pts.append(tuple(p))
+            rr.append(r * (1 - 0.75 * i / 7) if i < 7 else 0.002)
+            d = (d + Vector((0, 0, 0.05))).normalized()   # curves gently up toward the belly line
+            p = p + d * length / 7
+        mb.add(nh.tube(pts, rr, sides=10), nh.horn_gradient(root, Vector(pts[-1]), TUSK_ROOT, TUSK_TIP),
+               alpha=nh.IVORY_ALPHA)
+
+    # large eyes high on the face, looking forward and up (binocular)
+    for at, out in eyes:
+        if at is not None:
+            nh.eye(mb, at, out, EYE_R * L, BACK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0.35), lid=False)
+    return mb.to_object(NAME)
+
 
 if __name__ == "__main__":
-    q.main(SPEC)
+    nh.run(build, NAME, views=((40, 20), (-90, 5), (20, -25)))

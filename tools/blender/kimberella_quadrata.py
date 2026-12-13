@@ -26,10 +26,10 @@ import nh_fish as nf  # noqa: E402
 import bmesh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
-A, B = 0.36, 0.62       # half-width (X) and half-length (Y) of the body outline
+A, B = 0.295, 0.62      # half-width (X) and half-length (Y) of the body outline
 SHELL_R = 0.74          # where the stiff shell gives way to the soft margin zone
 SHELL_H = 0.20          # shell dome height
-FRILLS = 34             # crenulations around the margin
+FRILLS = 46             # crenulations around the margin
 SEGS = FRILLS * 3       # segments around (three per crenulation)
 SOLE_Z = -0.035
 
@@ -55,7 +55,7 @@ def outline(theta):
     """Unit outline (x, y) at angle theta (theta = -90 deg is the front, -Y): an egg, a little
     narrower at the front; the crenulated frill waves the outer edge in and out."""
     c, s = math.cos(theta), math.sin(theta)
-    narrow = 1.0 - 0.13 * max(0.0, -s)
+    narrow = 1.0 - 0.24 * max(0.0, -s) ** 1.5
     return c * A * narrow, s * B
 
 
@@ -78,7 +78,7 @@ def height(r, theta):
         return h
     t = (r - SHELL_R) / (1.0 - SHELL_R)            # 0 at the shell rim, 1 at the frill edge
     h = 0.035 * (1.0 - t) ** 1.3
-    h += 0.018 * frill_wave(theta) * nh.smoothstep(0.3, 1.0, t)   # crenulated ruffle
+    h += 0.012 * frill_wave(theta) * nh.smoothstep(0.3, 1.0, t)   # crenulated ruffle
     return h
 
 
@@ -116,7 +116,7 @@ def body():
             th = -math.pi / 2 + k / SEGS * math.tau
             ox, oy = outline(th)
             # the frill edge itself scallops in and out
-            rr = r * (1.0 + 0.018 * frill_wave(th) * nh.smoothstep(0.9, 1.0, r))
+            rr = r * (1.0 + 0.012 * frill_wave(th) * nh.smoothstep(0.9, 1.0, r))
             co = Vector((ox * rr, oy * rr, height(r, th)))
             v = bm.verts.new(co)
             vcol[v] = top_color(r, th, co)

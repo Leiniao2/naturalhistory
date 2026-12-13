@@ -51,8 +51,11 @@ SPEC = th.Spec(
     name="Allosaurus",
     paint=kit.paint(back=(0.42, 0.30, 0.18), flank=(0.62, 0.48, 0.30), belly=(0.90, 0.82, 0.64),
                     stripe=(0.20, 0.13, 0.08), freq=22.0, y_range=(-0.75, 1.6)),
-    body_len=0.62, body_hw=0.16, body_hh=0.25, tail_len=1.5,
-    neck_len=0.4, neck_angle=42, head_len=0.5, head_h=0.2, head_w=0.095, snout_taper=0.5,
+    # horizontal carriage (Hartman skeletal, mounts): head a little above the hips, skull
+    # ~0.12 of length (~0.85-1 m in 8.5 m), tail ~0.55 of length
+    body_len=0.62, body_hw=0.16, body_hh=0.25, tail_len=1.85,
+    neck_len=0.4, neck_angle=27, head_len=0.41, head_h=0.17, head_w=0.088, snout_taper=0.5,
+    jaw_open=8, tooth_len=0.028,
     arm_len=0.36, arm_r=0.045, fingers=3, finger_len=0.1,
     extras=extras,
 )

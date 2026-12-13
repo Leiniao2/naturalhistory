@@ -29,75 +29,112 @@ import nh_b2_ordovician_kit as kit  # noqa: E402
 NAME = "ColumnariaAlveolata"
 WALL = (0.86, 0.80, 0.66)
 SIDE = (0.62, 0.55, 0.42)
-CALICE = (0.48, 0.32, 0.20)
-SEPTA = (0.70, 0.58, 0.42)
+CALICE = (0.42, 0.28, 0.18)
 POLYP = (0.82, 0.58, 0.46)
 
-R = 0.62      # colony radius
-HT = 0.42     # colony height
-S = 0.075     # hexagon circumradius
+R = 0.62      # colony radius at the base
+HT = 0.50     # colony height (cushion / low dome, height ~0.4-0.5 x width in museum heads)
+S = 0.028     # hexagon circumradius of one corallite (~ 26 corallites across)
+PTS = []
 
 
-def dome(x, y):
-    r = math.hypot(x, y) / R
-    return 0.06 + HT * max(0.0, 1.0 - r ** 2.4) ** 0.55 + 0.02 * noise.noise(Vector((x * 3, y * 3, 0.5)))
+def _cap():
+    # spherical cap through (R, 0) and (0, HT), measured by arc length so cells keep their size
+    rs = (R * R + HT * HT) / (2 * HT)
+    tmax = math.acos((rs - HT) / rs)
+    return rs, tmax, rs * tmax
 
 
-def prism(mb, cx, cy, polyp):
-    top = dome(cx, cy)
-    bm = bmesh.new()
-    cl = bm.loops.layers.color.new("Col")
-    k = 0.995
-    outer = [Vector((cx + S * k * math.cos(a), cy + S * k * math.sin(a), 0)) for a in
-             [math.pi / 6 + i * math.pi / 3 for i in range(6)]]
-    bot = [bm.verts.new((p.x, p.y, 0.0)) for p in outer]
-    rim = [bm.verts.new((p.x, p.y, top)) for p in outer]
-    inner = [bm.verts.new((cx + (p.x - cx) * 0.62, cy + (p.y - cy) * 0.62, top - 0.01)) for p in outer]
-    c = bm.verts.new((cx, cy, top - 0.045))
+RS, TMAX, ARC = _cap()
 
-    def face(vs, colfn):
-        f = bm.faces.new(vs)
-        for l in f.loops:
-            col = colfn(l.vert.co)
-            l[cl] = (col[0], col[1], col[2], 1.0)
 
-    for i in range(6):
-        j = (i + 1) % 6
-        face([bot[i], bot[j], rim[j], rim[i]], lambda co: nh.lerp(SIDE, WALL, co.z / max(top, 1e-3) * 0.6))
-        face([rim[i], rim[j], inner[j], inner[i]], lambda co: WALL)
-        face([inner[i], inner[j], c], lambda co: CALICE)
-    face(list(reversed(bot)), lambda co: SIDE)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    mb.add(bm, None, smooth=False)
-    # septa: thin radial ridges in the calice
-    for i in range(12):
-        a = i / 12 * math.tau
-        p0 = Vector((cx + 0.012 * math.cos(a), cy + 0.012 * math.sin(a), top - 0.035))
-        p1 = Vector((cx + S * 0.55 * math.cos(a), cy + S * 0.55 * math.sin(a), top - 0.008))
-        mb.add(nh.tube([p0, p1], [0.004, 0.004], sides=3), SEPTA, smooth=False)
-    if polyp:
-        cz = top - 0.03
-        mb.add(nh.tube([(cx, cy, cz), (cx, cy, cz + 0.04)], [0.022, 0.02], sides=8), POLYP)
-        for i in range(10):
-            a = i / 10 * math.tau
-            b = Vector((cx + 0.018 * math.cos(a), cy + 0.018 * math.sin(a), cz + 0.04))
-            mb.add(nh.tube([b, b + Vector((math.cos(a) * 0.035, math.sin(a) * 0.035, 0.03))], [0.006, 0.0],
-                           sides=4), POLYP)
+def surf(px, py):
+    """Planar point (arc-length polar coords) -> point and normal on the dome."""
+    rho = math.hypot(px, py)
+    a = math.atan2(py, px)
+    wob = 1.0 + 0.05 * math.sin(a * 3 + 1) + 0.03 * math.sin(a * 5 + 2)
+    t = min(rho / (ARC * wob), 1.0) * TMAX
+    lump = 1.0 + 0.035 * noise.noise(Vector((px * 2.5, py * 2.5, 0.3)))
+    r = RS * math.sin(t) * wob * lump
+    z = (RS * math.cos(t) - (RS - HT)) * lump
+    # roll the lower edge slightly under (the heads sit on a narrower base)
+    k = nh.smoothstep(0.82, 1.0, t / TMAX)
+    r *= 1.0 - 0.06 * k
+    p = Vector((r * math.cos(a), r * math.sin(a), max(z, 0.0)))
+    n = Vector((math.sin(t) * math.cos(a), math.sin(t) * math.sin(a), math.cos(t) * 1.0)).normalized()
+    return p, n, rho / (ARC * wob)
 
 
 def build():
     mb = nh.MeshBuilder()
     rnd = kit.seeded(5)
+    bm = bmesh.new()
+    cl = bm.loops.layers.color.new("Col")
+    corner = {}
+
+    def cv(x, y):
+        key = (round(x, 4), round(y, 4))
+        if key not in corner:
+            # jitter shared corners so the cells are irregular polygons, not a perfect honeycomb
+            jx = 0.28 * S * noise.noise(Vector((x * 37.0, y * 37.0, 0.7)))
+            jy = 0.28 * S * noise.noise(Vector((x * 37.0, y * 37.0, 5.3)))
+            corner[key] = bm.verts.new(surf(x + jx, y + jy)[0])
+        return corner[key]
+
+    def face(vs, cols):
+        try:
+            f = bm.faces.new(vs)
+        except ValueError:
+            return
+        for l, c in zip(f.loops, cols):
+            l[cl] = (c[0], c[1], c[2], 1.0)
+
     w = S * math.sqrt(3)
-    n = int(R / w) + 2
+    n = int(ARC * 1.1 / w) + 2
+    polyps = []
     for q in range(-n, n + 1):
         for r in range(-n, n + 1):
-            x = w * (q + r / 2.0)
+            x = w * (q + r / 2.0) + 0.3 * S * noise.noise(Vector((q * 0.7, r * 0.7, 1.1)))
             y = S * 1.5 * r
-            a = math.atan2(y, x)
-            if math.hypot(x, y) > R * (1.0 + 0.06 * math.sin(a * 3 + 1)) - S * 0.5:
+            cp, cn, u = surf(x, y)
+            if u > 1.0:
                 continue
-            prism(mb, x, y, rnd.random() < 0.3)
+            angs = [math.pi / 6 + i * math.pi / 3 for i in range(6)]
+            # corners shared with neighbours (on the unperturbed lattice)
+            xc = w * (q + r / 2.0)
+            rim = [cv(xc + S * math.cos(a), y + S * math.sin(a)) for a in angs]
+            lip = nh.smoothstep(0.85, 1.0, u)
+            depth = 0.024 * (1.0 - 0.7 * lip)
+            c = bm.verts.new(cp - cn * depth)
+            wall = nh.lerp(WALL, SIDE, 0.6 * nh.smoothstep(0.7, 1.0, u))
+            cal = nh.lerp(CALICE, SIDE, 0.3 * lip)
+            for i in range(6):
+                j = (i + 1) % 6
+                face([rim[i], rim[j], c], [wall, wall, cal])
+            if u < 0.8 and rnd.random() < 0.05:
+                polyps.append((cp - cn * depth * 0.6, cn))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mb.add(bm, None, smooth=True)
+    # base plate closing the underside (sits on the sea floor)
+    base = bmesh.new()
+    vs = []
+    for i in range(48):
+        a = i / 48 * math.tau
+        p, _, _ = surf(math.cos(a) * ARC * 2, math.sin(a) * ARC * 2)
+        vs.append(base.verts.new((p.x * 0.97, p.y * 0.97, 0.004)))
+    base.faces.new(list(reversed(vs)))
+    mb.add(base, SIDE)
+    # a few extended polyps with short tentacle crowns
+    for cp, cn in polyps:
+        t1 = cp + cn * 0.035
+        mb.add(nh.tube([cp, t1], [0.014, 0.012], sides=6), POLYP)
+        side = cn.cross(Vector((0, 0, 1)) if abs(cn.z) < 0.9 else Vector((1, 0, 0))).normalized()
+        up = cn.cross(side)
+        for i in range(8):
+            a = i / 8 * math.tau
+            d = side * math.cos(a) + up * math.sin(a)
+            b = t1 + d * 0.011
+            mb.add(nh.tube([b, b + d * 0.026 + cn * 0.02], [0.004, 0.0], sides=3), POLYP)
     return kit.finish_fixed(mb, NAME)
 
 

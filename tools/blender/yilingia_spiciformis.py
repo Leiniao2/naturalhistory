@@ -21,43 +21,62 @@ import nh_model as nh  # noqa: E402
 import nh_edicam as ec  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-AXIS = (0.50, 0.44, 0.28)
-AXIS_DARK = (0.30, 0.25, 0.15)
-LOBE = (0.62, 0.54, 0.36)
-TIP = (0.86, 0.78, 0.58)
-BELLY = (0.74, 0.68, 0.54)
-Y0, Y1, SEG = -0.95, 0.95, 40
+AXIS = (0.62, 0.50, 0.42)
+AXIS_DARK = (0.40, 0.30, 0.25)
+LOBE = (0.72, 0.58, 0.50)
+TIP = (0.88, 0.76, 0.68)
+BELLY = (0.80, 0.70, 0.62)
+L = 0.27                      # up to 27 cm (Chen et al. 2019)
+Y0, Y1, SEG = -L / 2, L / 2, 50
+HALF_W = 0.0115               # total width incl. lateral lobes ~2.3 cm (fossils 1.5-3 cm)
 
 
 def wiggle(y):
-    return 0.06 * math.sin(y * 3.2)
+    return 0.006 * math.sin(y / L * math.tau * 0.9)
+
+
+def taper(t):
+    """Unit size along the body (t 0 front .. 1 back): smaller at both ends."""
+    return min(1.0, 0.45 + 0.55 * t / 0.12) * min(1.0, 0.3 + 0.7 * (1 - t) / 0.3)
 
 
 def width(t):
-    return 0.05 * (1 - 0.5 * max(0.0, t - 0.7) / 0.3) if t > 0.7 else 0.05
+    return 0.0050 * taper(t)
+
+
+def lobe_bm(ln, wd, th):
+    """Backward-pointing leaf-shaped lateral lobe along +X from x = 0: rounded root, pointed tip,
+    lens cross-section (not a slab)."""
+    def deform(n):
+        return 1.0
+    bm = nh.uv_ellipsoid((ln / 2, 0, 0), (ln / 2, wd / 2, th), segments=10, rings=5)
+    for v in bm.verts:
+        u = v.co.x / ln                       # 0 root .. 1 tip
+        v.co.y *= 1.0 - 0.55 * u * u          # narrows to a point
+        v.co.y += wd * 0.25 * u * u           # tip curls back (+Y)
+    return bm
 
 
 def build():
     mb = nh.MeshBuilder()
-    trunk = ec.segmented_trunk(Y0, Y1, SEG, width, flat=0.7, sides=8, tip=0.01, pinch=0.8)
+    trunk = ec.segmented_trunk(Y0, Y1, SEG, width, flat=0.95, sides=10, tip=0.0006, pinch=0.82)
     for v in trunk.verts:
         v.co.x += wiggle(v.co.y)
-    mb.add(trunk, ec.banded(AXIS, AXIS_DARK, BELLY, Y0, (Y1 - Y0) / SEG, amount=0.7))
-    head = nh.uv_ellipsoid((wiggle(Y0 - 0.04), Y0 - 0.04, 0), (0.1, 0.07, 0.035), segments=14, rings=7)
-    mb.add(head, lambda co, n: nh.lerp(BELLY, LOBE, nh.smoothstep(-0.5, 0.2, n.z)))
+    mb.add(trunk, ec.banded(AXIS, AXIS_DARK, BELLY, Y0, (Y1 - Y0) / SEG, amount=0.55))
     seg = (Y1 - Y0) / SEG
     for i in range(SEG):
-        t = i / (SEG - 1)
-        y = Y0 + (i + 0.3) * seg
-        ln = 0.1 * (1 - 0.6 * max(0.0, t - 0.6) / 0.4)
+        t = (i + 0.5) / SEG
+        y = Y0 + (i + 0.35) * seg
+        k = taper(t)
+        ln = (HALF_W - 0.0030) * k / math.cos(math.radians(38))
         for s in (-1, 1):
-            lobe = nh.flat_panel([(0, -seg * 0.45, 0), (ln * 0.6, -seg * 0.35, 0), (ln, seg * 0.9, 0),
-                                  (ln * 0.5, seg * 0.35, 0), (0, seg * 0.45, 0)], thickness=0.012)
-            nh.transform(lobe, Matrix.Rotation(math.radians(-6), 4, "Y"))
+            lobe = lobe_bm(ln, seg * 1.35 * k, 0.0017 * (0.5 + 0.5 * k))
+            nh.transform(lobe, Matrix.Rotation(math.radians(14), 4, "Y"))     # tips droop to the bed
+            nh.transform(lobe, Matrix.Rotation(math.radians(38), 4, "Z"))    # swept back (+Y)
             ec.mirror(lobe, s)
-            nh.transform(lobe, Matrix.Translation((wiggle(y) + s * 0.035, y, -0.005)))
-            mb.add(lobe, lambda co, n, y=y: nh.lerp(LOBE, TIP, nh.smoothstep(0.06, 0.13, abs(co.x - wiggle(y)))),
-                   smooth=False)
+            nh.transform(lobe, Matrix.Translation((wiggle(y) + s * width(t) * 0.6, y, 0.0012 * k)))
+            mb.add(lobe, lambda co, n, y=y: nh.lerp(nh.lerp(LOBE, TIP, nh.smoothstep(0.005, 0.011, abs(co.x - wiggle(y)))),
+                                                    BELLY, nh.smoothstep(0.0, -0.6, n.z)))
     return ec.centre(mb.to_object("Yilingia", roughness=0.6))
 
 

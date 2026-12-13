@@ -29,7 +29,7 @@ ORANGE = (0.95, 0.42, 0.05)
 GREY = (0.42, 0.42, 0.45)
 WHITE = (0.95, 0.95, 0.93)
 SOLE = (0.30, 0.28, 0.28)
-HW = 0.48
+HW = 0.42
 
 
 def rim_distance(t, xr):
@@ -44,35 +44,45 @@ def paint(t, xr, top):
     d = rim_distance(t, xr)
     if not top:
         return nh.lerp(SOLE, WHITE, 1 - nh.smoothstep(0.02, 0.04, d))
-    if d < 0.035:
+    # thin marginal bands (photos: together ~8-10 % of the half-width)
+    if d < 0.022:
         return WHITE
-    if d < 0.085:
+    if d < 0.05:
         return GREY
-    if d < 0.17:
+    if d < 0.09:
         return ORANGE
     return BLACK
 
 
-PROFILE = [(0.0, 0.12), (0.035, 0.46), (0.12, 0.84), (0.35, 1.0), (0.65, 0.97), (0.88, 0.75), (1.0, 0.18)]
+PROFILE = [(0.0, 0.12), (0.035, 0.50), (0.12, 0.86), (0.35, 1.0), (0.6, 0.96), (0.8, 0.78), (0.93, 0.42), (1.0, 0.10)]
 
 SPEC = fw.Spec(
     half_width=HW,
     profile=PROFILE,
-    top=0.10, belly=0.03, dome=2.0,
+    top=0.15, belly=0.03, dome=1.7,
     thick_profile=[(0.0, 0.5), (0.2, 1.0), (0.8, 1.0), (1.0, 0.6)],
     rings=100, sides_top=48, sides_belly=12, mottle=0.04,
-    ruffle_amp=0.05, ruffle_freq=7.5, ruffle_power=5.0,
+    ruffle_amp=0.0, ruffle_freq=7.5, ruffle_power=5.0,
     paint=paint,
-    deform=lambda t, xr, top, p: p + Vector((0, 0, 0.03 * math.sin(t * 17.0 + 1.3) * abs(xr) ** 6)),
+    deform=lambda t, xr, top, p: _ruffle(t, xr, p),
 )
 
 
+def _ruffle(t, xr, p):
+    """Many small ruffles, out of phase on the two sides, that also wave the outline in plan."""
+    ph = 1.3 if xr >= 0 else 2.9
+    e = abs(xr) ** 6 * nh.smoothstep(0.03, 0.12, t)
+    a = t * 11.0 * math.tau + ph + 0.8 * math.sin(t * 5.0)
+    return p + Vector((math.copysign(0.028, xr) * math.sin(a + 1.4) * e, 0, 0.032 * math.sin(a) * e))
+
+
 def pseudotentacle(f, sd):
-    base = f.point(0.045, sd * 0.62, True)
-    tip = base + Vector((sd * 0.05, -0.09, 0.11))
-    pts = [base + (tip - base) * k / 4 for k in range(5)]
-    rad = [0.055, 0.048, 0.036, 0.02, 0.0]
-    return nh.tube(pts, rad, sides=10)
+    """Ear-like fold of the front margin: a thin, upright, pointed flap."""
+    base = f.point(0.04, sd * 0.55, True) - Vector((0, 0, 0.01))
+    tip = base + Vector((sd * 0.05, -0.07, 0.14))
+    pts = [base + (tip - base) * k / 4 + Vector((0, -0.012 * math.sin(k / 4 * math.pi), 0)) for k in range(5)]
+    rad = [0.064, 0.058, 0.044, 0.024, 0.0]
+    return nh.tube(pts, rad, sides=12, scale_xy=(1.0, 0.30))
 
 
 def build():
@@ -82,7 +92,7 @@ def build():
     for sd in (-1, 1):
         tb = pseudotentacle(f, sd)
         base_z = f.point(0.035, sd * 0.55, True).z
-        mb.add(tb, lambda co, n, z0=base_z: nh.lerp(BLACK, WHITE, nh.smoothstep(0.05, 0.09, co.z - z0)))
+        mb.add(tb, lambda co, n, z0=base_z: nh.lerp(nh.lerp(BLACK, ORANGE, nh.smoothstep(0.07, 0.10, co.z - z0)), WHITE, nh.smoothstep(0.11, 0.135, co.z - z0)))
     return mb.to_object("HancocksFlatworm", roughness=0.85)
 
 

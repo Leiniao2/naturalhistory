@@ -26,10 +26,10 @@ SPEC = iso.Spec(
     name="IsotelusGigas",
     ceph_frac=0.35, pyg_frac=0.35,
     ceph_w=0.44, thorax_w=0.41, thorax_w_back=0.39, pyg_w=0.41,
-    ceph_p=1.3, ceph_q=1.7, pyg_p=1.3, pyg_q=1.7,
-    dome=0.075, axis_h=0.04, eye_h=0.025, eye_size=0.9, genal_angle=0.05,
-    shell=(0.50, 0.44, 0.34), shell_light=(0.70, 0.64, 0.52),
-    axis=(0.38, 0.33, 0.25), groove=(0.18, 0.15, 0.11), under=(0.40, 0.36, 0.29),
+    ceph_p=1.65, ceph_q=1.8, pyg_p=1.6, pyg_q=1.8,
+    dome=0.125, axis_h=0.05, eye_h=0.05, eye_size=0.95, genal_angle=0.05,
+    shell=(0.46, 0.33, 0.22), shell_light=(0.66, 0.52, 0.38),
+    axis=(0.36, 0.25, 0.16), groove=(0.17, 0.11, 0.07), under=(0.38, 0.30, 0.22),
     leg=(0.52, 0.44, 0.32),
 )
 

@@ -26,6 +26,7 @@ Shader "NaturalHistory/MapFeature"
         [HideInInspector] _StridePhase ("Leg cycle phase", Float) = 0
         [HideInInspector] _StrideLegs ("Hip height, leg length, leg z min, leg z max", Vector) = (0, 1, -1, 1)
         [HideInInspector] _StrideMode ("Leg pairs, all legs together, gallop, duty", Vector) = (2, 0, 0, 0)
+        [HideInInspector] _StrideLegPos ("Leg positions: hind z, front z (fractions of z range), blend half-width, on", Vector) = (0, 0, 0, 0)
         [HideInInspector] _Undulate ("Body wave amplitude (fraction of length)", Float) = 0
         [HideInInspector] _UndulatePhase ("Body wave phase", Float) = 0
         [HideInInspector] _UndulateBody ("Tail z, snout z, waves along the body, growth toward the tail", Vector) = (-1, 1, 1, 0.5)
@@ -75,6 +76,7 @@ Shader "NaturalHistory/MapFeature"
             UNITY_DEFINE_INSTANCED_PROP(float,  _StridePhase)
             UNITY_DEFINE_INSTANCED_PROP(float4, _StrideLegs)
             UNITY_DEFINE_INSTANCED_PROP(float4, _StrideMode)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _StrideLegPos)
             UNITY_DEFINE_INSTANCED_PROP(float,  _Undulate)
             UNITY_DEFINE_INSTANCED_PROP(float,  _UndulatePhase)
             UNITY_DEFINE_INSTANCED_PROP(float4, _UndulateBody)
@@ -106,6 +108,7 @@ Shader "NaturalHistory/MapFeature"
         #define _StridePhase    UNITY_ACCESS_INSTANCED_PROP(NHProps, _StridePhase)
         #define _StrideLegs     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideLegs)
         #define _StrideMode     UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideMode)
+        #define _StrideLegPos   UNITY_ACCESS_INSTANCED_PROP(NHProps, _StrideLegPos)
         #define _Undulate       UNITY_ACCESS_INSTANCED_PROP(NHProps, _Undulate)
         #define _UndulatePhase  UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulatePhase)
         #define _UndulateBody   UNITY_ACCESS_INSTANCED_PROP(NHProps, _UndulateBody)

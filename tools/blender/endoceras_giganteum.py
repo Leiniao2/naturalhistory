@@ -46,8 +46,8 @@ FLESH = (0.58, 0.30, 0.22)
 FLESH_LIGHT = (0.86, 0.64, 0.50)
 
 LENGTH = 1.95
-R_AP = 0.115
-R_APEX = 0.028
+R_AP = 0.060        # MCZ specimen: 280 mm -> 120 mm over 3 m; ~0.30 m at a 5.7 m aperture (L/D ~ 17-19)
+R_APEX = 0.010
 BODY = 0.30          # body chamber ~30% of the length (the assumption behind the 5.7 m estimate)
 ANNULI = 30          # annulations along the conch (spacing grows with the shell's diameter)
 DEPRESS = 0.90       # height / width of the cross section
@@ -93,8 +93,8 @@ def build():
             v.co.z *= k
         v.co.z *= DEPRESS
     mb.add(bm, None)
-    oc.soft_body(mb, 0.0, r * 0.97, FLESH, FLESH_LIGHT, arms=10, arm_len=2.0, arm_r=0.14,
-                 hood=False, eye_r=0.27, spot=(0.40, 0.20, 0.14), curl=0.25,
+    oc.soft_body(mb, 0.0, r * 0.97, FLESH, FLESH_LIGHT, arms=10, arm_len=4.2, arm_r=0.17,
+                 hood=False, eye_r=0.30, spot=(0.40, 0.20, 0.14), curl=0.25,
                  spread=0.45, droop=0.35)
     obj = mb.to_object("Endoceras", roughness=0.5)
     oc.centre(obj)

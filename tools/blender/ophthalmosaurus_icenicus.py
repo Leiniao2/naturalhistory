@@ -33,18 +33,21 @@ import nh_ichthyosaur as ich  # noqa: E402
 SPEC = ich.IchthyosaurSpec(
     name="Ophthalmosaurus",
     voxel=0.015, max_tris=20000,
-    snout_len=0.26, snout_r=0.046, snout_tip_r=0.006,
-    eye_r=0.072, head_h=0.115, head_w=0.088,
+    snout_len=0.34, snout_r=0.036, snout_tip_r=0.005,
+    # sclerotic ring ~22 cm across on a ~4.5 m animal (~5 % of length; Motani 1999)
+    eye_r=0.06, head_h=0.115, head_w=0.088,
     body_h=0.200, belly_k=1.10, body_w=0.160, y_max=-0.28, rear_k=0.62,
     y_ped=0.60, ped_h=0.030, ped_w=0.020,
     tail_bend=22.0, y_bend=0.48,
-    fore=(-0.44, 0.36, 0.14), fore_shape=0.40, fore_droop=30.0, fore_sweep=38.0,
+    fore=(-0.44, 0.40, 0.13), fore_shape=0.40, fore_droop=30.0, fore_sweep=38.0,
     hind=(0.10, 0.13, 0.07), hind_shape=0.30, hind_droop=34.0, hind_sweep=42.0,
     dorsal=(0.02, 0.17, 0.30), dorsal_rake=0.65,
     fluke_up=0.32, fluke_down=0.34, fluke_sweep=0.26, fluke_chord=0.08, fluke_lunate=0.14,
     back=(0.13, 0.14, 0.17), flank=(0.36, 0.38, 0.41), belly=(0.86, 0.85, 0.80),
     fin=(0.10, 0.11, 0.13), mottle=(0.22, 0.23, 0.26), mottle_k=0.30,
-    shade_line=-0.20, ring=(0.78, 0.72, 0.56), ring_plates=14,
+    shade_line=-0.20, ring=(0.40, 0.41, 0.43), ring_plates=14,
+    # rounded, dolphin-like elliptic trunk and aerofoil flippers/fluke (opt-in sleek build)
+    section_n=2.0, foil_fins=True,
 )
 
 

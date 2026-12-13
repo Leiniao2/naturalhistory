@@ -52,6 +52,7 @@ namespace NaturalHistory.World
                 "Clubmoss"  => p.shape is "Lateral" or "Pole" or "Leafy" or "" or null,
                 "Horsetail" => p.shape is "Branching" or "Jointed" or "Whorled" or "" or null,
                 "Moss"      => p.shape == "Capsule",
+                "Cycad"     => p.shape is "Bjuvia" or "Cycas" or "Ctenis", // one cone or seed tuft in the middle (PlantShapesSpecies.cs)
                 _ => false,
             };
 

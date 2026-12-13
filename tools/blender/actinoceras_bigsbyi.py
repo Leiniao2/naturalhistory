@@ -33,8 +33,8 @@ FLESH = (0.56, 0.30, 0.24)
 FLESH_LIGHT = (0.86, 0.62, 0.50)
 
 LENGTH = 1.7
-R_AP = 0.12
-R_APEX = 0.03
+R_AP = 0.088
+R_APEX = 0.02
 
 
 def paint(s, a, info):
@@ -54,12 +54,8 @@ def build():
     bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=170, sides=28, body_frac=0.22,
                      septum_spacing=0.30, siphuncle=0.0, sinus=0.25, growth=0.012, bulge=0.55)
     mb.add(bm, None)
-    # the beaded central siphuncle shows through the old, worn apical end as a row of knobs
-    for k in range(9):
-        s = 0.80 + 0.022 * k
-        y = s * LENGTH
-        mb.add(nh.ellipsoid((0.0, y, 0.0), (0.028, 0.02, 0.028), subdivisions=2), SIPHUNCLE)
-    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=12, arm_len=2.3, arm_r=0.16,
+    # (the beaded siphuncle is internal and ventral; it is not drawn on the outside)
+    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=10, arm_len=2.6, arm_r=0.19,
                  hood=True, hood_col=(0.44, 0.22, 0.16), eye_r=0.26, spot=(0.34, 0.16, 0.12),
                  curl=0.35, spread=0.5, droop=0.3)
     obj = mb.to_object("ActinocerasBigsbyi", roughness=0.5)

@@ -37,12 +37,15 @@ def make():
         hip_y=0.25, hip_z=0.14, body_len=0.52, torso_w=0.15, torso_h=0.09, belly=0.0,
         tail_len=0.85, tail_r=0.85, tail_droop=-0.03, tail_flat=0.45,
         neck_len=0.08, neck_rise=0.01, neck_r=0.06, neck_s=0.0,
-        head_rows=[(0.0, 0.0, 0.085, 0.05), (-0.08, -0.004, 0.065, 0.04), (-0.18, -0.008, 0.035, 0.024),
-                   (-0.34, -0.012, 0.028, 0.02), (-0.46, -0.012, 0.03, 0.02), (-0.52, -0.008, 0.042, 0.032),
-                   (-0.56, -0.01, 0.03, 0.025), (-0.58, -0.014, 0.0, 0.0)],
-        head_len=0.58, head_h=0.05, head_w=0.085, jaw=True, jaw_open=7, jaw_h=0.45, teeth=12, tooth_len=0.018,
-        leg_type="sprawl", leg_r=0.04, toes=4, toe_len=0.055, toe_r=0.012, claw=0.014, stride=-0.05,
-        fore="leg", fore_type="sprawl", arm_r=0.032, fore_toes=5, shoulder_dy=0.05,
+        # skull ~1.6-1.8 m on ~9.5 m (0.17 of length; Sereno et al. 2001; Commons skeletal "Sarcosuchus
+        # imperator" side + dorsal): broad at the back (~0.43 of its length), a long fairly narrow
+        # snout (~0.16) ending in the bulla (~0.22)
+        head_rows=[(0.0, 0.0, 0.069, 0.045), (-0.05, -0.003, 0.058, 0.038), (-0.11, -0.007, 0.034, 0.024),
+                   (-0.19, -0.010, 0.026, 0.019), (-0.26, -0.011, 0.025, 0.018), (-0.295, -0.009, 0.035, 0.026),
+                   (-0.315, -0.011, 0.026, 0.02), (-0.325, -0.013, 0.0, 0.0)],
+        head_len=0.325, head_h=0.045, head_w=0.069, jaw=True, jaw_open=7, jaw_h=0.45, teeth=10, tooth_len=0.016,
+        leg_type="sprawl", leg_r=0.05, toes=4, toe_len=0.055, toe_r=0.012, claw=0.014, stride=-0.05,
+        fore="leg", fore_type="sprawl", arm_r=0.038, fore_toes=5, shoulder_dy=0.05,
         eye_r=0.014, eye_pos=(-0.03, 0.04, 0.5), eye_col=(0.75, 0.62, 0.2), scales=0.003, voxel=0.0095,
         max_tris=13000,
     )

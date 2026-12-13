@@ -96,7 +96,7 @@ def cup(rng, pts, r0, r1, sides, wall=0.5, depth=0.5):
 
     def body(co):
         c = nh.lerp(BODY, BODY_DARK, nh.smoothstep(0.18, 0.0, co.z))
-        return nh.lerp(c, BODY_DARK, 0.2 * nh.smoothstep(-0.1, 0.6, noise.noise(co * 7 + seed)))
+        return nh.lerp(c, BODY_DARK, 0.12 * nh.smoothstep(0.0, 0.6, noise.noise(co * 7 + seed)))
 
     def row(cos, cols):
         vs = []
@@ -110,11 +110,11 @@ def cup(rng, pts, r0, r1, sides, wall=0.5, depth=0.5):
     for i in range(m):
         cos, cols = [], []
         for k in range(sides):
-            pore = 0 < i < m - 1 and rng.random() < 0.3
+            pore = 0 < i < m - 1 and rng.random() < 0.16
             r = rad(i, k) * (0.86 if pore else 1.0)
             co = at(i, k, r)
             cos.append(co)
-            cols.append(PORE if pore else body(co))
+            cols.append(nh.lerp(body(co), PORE, 0.55) if pore else body(co))
         row(cos, cols)
 
     # lip across the intervallum: an irregular network of ridges (taeniae) and pits
@@ -154,35 +154,46 @@ def cup(rng, pts, r0, r1, sides, wall=0.5, depth=0.5):
     return bm
 
 
-# primary cups: (base, direction, length, r_base, r_rim, sides, buds)
-# buds: (position along the parent 0..1, side angle (deg), length, r_base, r_rim)
+# primary cups: (base, direction, length, r_base, r_rim)
+# Slender crooked cups budding into a bush (branch diameter ~1/8-1/10 of clump height, as in
+# branching archaeocyathide reefs: Manzuk et al. 2023; Flinders Ranges outcrop photo).
 PRIMARY = [
-    ((0.0, 0.0, 0.0), (0.05, -0.1, 1.0), 0.95, 0.07, 0.15, 20,
-     [(0.45, 200, 0.42, 0.05, 0.10), (0.55, 40, 0.34, 0.045, 0.085)]),
-    ((-0.24, 0.1, 0.0), (-0.45, 0.15, 0.8), 0.62, 0.06, 0.12, 18,
-     [(0.55, 120, 0.3, 0.04, 0.08)]),
-    ((0.22, 0.08, 0.0), (0.8, 0.3, 0.45), 0.45, 0.08, 0.15, 18, []),   # low, sprawling
+    ((0.0, 0.0, 0.0), (0.05, -0.1, 1.0), 0.95, 0.045, 0.07),
+    ((-0.16, 0.08, 0.0), (-0.5, 0.2, 0.8), 0.7, 0.04, 0.062),
+    ((0.15, 0.06, 0.0), (0.6, 0.35, 0.7), 0.62, 0.042, 0.064),
+    ((0.04, 0.17, 0.0), (0.1, 0.8, 0.6), 0.5, 0.036, 0.056),
 ]
 
+
+def grow(rng, mb, pts, r0, r1, depth):
+    """Bud 1-2 daughter cups off the flanks of a cup, recursively (depth levels)."""
+    if depth <= 0:
+        return
+    fr = frames(pts)
+    n_buds = 2 if depth > 1 else rng.choice((1, 1, 2))
+    for b in range(n_buds):
+        pos = rng.uniform(0.3, 0.7)
+        i = int(round(pos * (len(pts) - 1)))
+        fwd, side, up = fr[i]
+        a = rng.uniform(0, math.tau) if b == 0 else a + math.pi + rng.uniform(-0.6, 0.6)
+        out = side * math.cos(a) + up * math.sin(a)
+        r_here = r0 + (r1 - r0) * pos
+        start = pts[i] + out * (r_here * 0.4)
+        bd = (out * 0.65 + Vector((0, 0, 1.0))).normalized()
+        blen = (pts[-1] - pts[0]).length * rng.uniform(0.45, 0.62)
+        br0, br1 = r_here * 0.62, r1 * rng.uniform(0.72, 0.85)
+        bpts = crooked_path(rng, start, bd, blen, 7, 0.18)
+        mb.add(cup(rng, bpts, br0, br1, 12))
+        grow(rng, mb, bpts, br0, br1, depth - 1)
 
 
 def build():
     rng = random.Random(SEED)
     mb = nh.MeshBuilder()
-    for base, d, length, r0, r1, sides, buds in PRIMARY:
+    for k, (base, d, length, r0, r1) in enumerate(PRIMARY):
         pts = crooked_path(rng, base, d, length, 10, 0.16)
-        mb.add(cup(rng, pts, r0, r1, sides))
-        fr = frames(pts)
-        for pos, ang, blen, br0, br1 in buds:
-            i = int(round(pos * (len(pts) - 1)))
-            fwd, side, up = fr[i]
-            a = math.radians(ang)
-            out = side * math.cos(a) + up * math.sin(a)
-            r_here = r0 + (r1 - r0) * pos
-            start = pts[i] + out * (r_here * 0.45)
-            bd = (out * 0.75 + Vector((0, 0, 1.0))).normalized()
-            bpts = crooked_path(rng, start, bd, blen, 8, 0.18)
-            mb.add(cup(rng, bpts, br0, br1, 16))
+        mb.add(cup(rng, pts, r0, r1, 16))
+        grow(rng, mb, pts, r0, r1, 2 if k < 2 else 1)
     return nr.finish(mb, "Protopharetra")
 
 

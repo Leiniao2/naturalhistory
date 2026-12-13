@@ -28,9 +28,11 @@ import nh_model as nh  # noqa: E402
 import streptelasma_corniculum as sc  # noqa: E402
 
 # horns: apex (x, y), heading (deg), length, rim radius, major septa, wall rings, polyp extended
+# slender horns: length / rim diameter ~3.3 (Commons Cincinnati specimens: 6-10 cm long,
+# rims 2-3 cm), many fine septa
 HORNS = [
-    ((-0.70, -0.30), 10, 1.30, 0.30, 22, 15, True),
-    ((0.62, 0.10), 150, 1.00, 0.24, 18, 13, False),
+    ((-0.80, -0.30), 10, 1.60, 0.24, 24, 17, True),
+    ((0.70, 0.25), 160, 1.20, 0.18, 20, 15, False),
 ]
 sc.EPITHECA = (0.66, 0.62, 0.54)
 sc.RUGA = (0.42, 0.38, 0.32)
@@ -47,6 +49,12 @@ sc.MINOR_REACH = 0.42
 CRUST = (0.86, 0.80, 0.66)
 
 
+def horn(apex, heading, length, rim_r, septa, rings, rng):
+    """sc.horn with a steadier taper: Grewingkia is a long, evenly widening cone, not a
+    quickly flaring cup on a thin tip (radius ~ t**0.9 instead of t**0.62)."""
+    return sc.horn(apex, heading, length, rim_r, septa, rings, rng, taper=0.9)
+
+
 def axial_boss(mb, frame, rim_r):
     p, fwd, side, up = frame
     c = p - fwd * rim_r * (sc.FLOOR - 0.12)
@@ -58,11 +66,11 @@ def crusts(mb, rng, horns):
     """Pale, low bryozoan patches stuck on the outer walls."""
     for apex, heading, length, rim_r, *_ in horns:
         h = Vector((math.cos(math.radians(heading)), math.sin(math.radians(heading)), 0))
-        for k in range(3):
-            t = rng.uniform(0.35, 0.7)
+        for k in range(2):
+            t = rng.uniform(0.45, 0.7)
             at = Vector((apex[0], apex[1], 0)) + h * length * t * 0.75 + Vector((0, 0, length * t * t * 0.45 + rim_r * 0.55))
             side = h.cross(Vector((0, 0, 1))).normalized() * rng.choice((-1, 1)) * rim_r * 0.4
-            mb.add(nh.ellipsoid(tuple(at + side), (rim_r * 0.35, rim_r * 0.3, rim_r * 0.12), subdivisions=2),
+            mb.add(nh.ellipsoid(tuple(at + side), (rim_r * 0.35, rim_r * 0.3, rim_r * 0.07), subdivisions=2),
                    lambda co, n: tuple(x * (0.9 + 0.15 * noise.noise(co * 40)) for x in CRUST))
 
 
@@ -70,7 +78,7 @@ def build():
     rng = random.Random(5)
     mb = nh.MeshBuilder()
     for apex, heading, length, rim_r, septa, rings, extended in HORNS:
-        bm, frame = sc.horn(apex, heading, length, rim_r, septa, rings, rng)
+        bm, frame = horn(apex, heading, length, rim_r, septa, rings, rng)
         mb.add(bm)
         axial_boss(mb, frame, rim_r)
         if extended:

@@ -1,11 +1,17 @@
 """
-Procedural low-poly Anomalocaris canadensis for map colonies (Swim style).
+Procedural Anomalocaris canadensis (Burgess Shale radiodont) for map colonies (Swim style).
 
-A long, flattened, segmented body with a row of overlapping swimming lobes down
-each side (rippling in a gentle wave), a tail fan of three pairs of upturned
-blades, a head with large stalked compound eyes, and a pair of big segmented,
-spiny frontal appendages curling down in front of the head. Reddish pink /
-orange with darker segment bands. Faces -Y, pivot at the body centre.
+Following Daley & Edgecombe 2014 and the Commons restorations (Jun, @ni075):
+a head with a laterally elongated oval dorsal shield (H-element), paired
+lateral P-elements and a ventral oral cone; large oval compound eyes on
+short stalks at the rear corners of the head; a pair of long frontal
+appendages of 14 podomeres held forward-down and curling at the tip, each
+distal podomere with a pair of ventral endites alternating long and short;
+3 pairs of small neck flaps and 13 pairs of overlapping, swept-back
+swimming flaps (airfoil cross-section) giving an oval, spindle-shaped top
+outline widest at the 3rd-5th flap; rows of dorsal setal blades; a tail fan
+of three pairs of long upturned blades and a small terminal lobe.
+Reddish pink with darker segment seams. Faces -Y, pivot at the body centre.
 
 Usage:
   blender --background --python tools/blender/anomalocaris.py -- [--render out.png]
@@ -17,190 +23,207 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
+import nh_edicam as ec  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-BODY = (0.86, 0.38, 0.26)       # reddish pink-orange
-BODY_DARK = (0.55, 0.18, 0.13)  # segment bands
-BELLY = (0.95, 0.66, 0.48)
-LOBE = (0.93, 0.50, 0.30)
-LOBE_EDGE = (0.62, 0.22, 0.14)
-APPENDAGE = (0.90, 0.48, 0.24)
-APPENDAGE_DARK = (0.58, 0.22, 0.10)
-SPINE = (1.0, 0.86, 0.62)
+BODY = (0.80, 0.36, 0.28)       # reddish pink-orange
+BODY_DARK = (0.50, 0.17, 0.14)  # segment seams
+BELLY = (0.94, 0.66, 0.52)
+FLAP = (0.86, 0.46, 0.34)
+FLAP_EDGE = (0.97, 0.74, 0.58)
+APP = (0.78, 0.34, 0.26)
+APP_DARK = (0.48, 0.16, 0.13)
+SPINE = (0.98, 0.84, 0.66)
 EYE = (0.05, 0.04, 0.05)
-EYE_STALK = (0.78, 0.36, 0.24)
+STALK = (0.74, 0.34, 0.26)
 
-SEGMENTS = 11
-BODY_FRONT = -0.55   # y where the trunk starts (head in front of it)
-BODY_BACK = 0.62     # y where the tail fan starts
-SEG_LEN = (BODY_BACK - BODY_FRONT) / SEGMENTS
+Y0, Y1, SEG = -0.55, 0.60, 13      # trunk start / end, 13 flap-bearing segments
+HEAD_Y = -0.66
 
 
-def body_width(y):
-    """Half-width of the trunk at y: widest just behind the head, tapering to the tail."""
-    t = (y - BODY_FRONT) / (BODY_BACK - BODY_FRONT)
-    return 0.14 * (1.0 - 0.6 * t ** 1.3) + 0.02
+def width(t):
+    """Trunk half-width, widest between the 3rd and 5th flap (t ~ 0.28)."""
+    return 0.035 + 0.10 * math.exp(-((t - 0.28) / 0.45) ** 2)
 
 
-def wave(y):
-    """Small vertical ripple travelling down the body (frozen swim pose)."""
-    return 0.03 * math.sin(y * 7.0)
+def flap_len(t):
+    return 0.10 + 0.18 * math.exp(-((t - 0.25) / 0.42) ** 2)
 
 
-def banded(light, dark, sharp=0.35):
-    def color(co, n):
-        t = ((co.y - BODY_FRONT) / SEG_LEN) % 1.0
-        band = 1.0 - nh.smoothstep(0.0, sharp, min(t, 1.0 - t))  # dark seam between segments
-        c = nh.lerp(light, dark, band * 0.85)
-        return nh.lerp(BELLY, c, nh.smoothstep(-0.6, 0.1, n.z))
-    return color
+def foil_flap(length, chord_w, thick, nu=6, nv=5, taper=0.7, sweep=0.0, tip_round=2.2, droop=0.0):
+    """Lobe-shaped flap in the XY plane, root at x = 0, tip at x = length, leading edge toward -Y,
+    airfoil cross-section (thick rounded leading edge, thin trailing edge), rounded tip."""
+    bm = bmesh.new()
 
+    def chord(u):
+        return chord_w * (taper + (1 - taper) * math.sin(math.pi * min(1.0, u * 1.25) * 0.5)) * \
+            max(0.0, 1 - u ** tip_round) ** 0.5
 
-def trunk():
-    """Flattened tube along Y, three rings per segment with a pinch at each seam."""
-    pts, radii = [], []
-    n = SEGMENTS * 3
-    for i in range(n + 1):
-        y = BODY_FRONT - 0.04 + (BODY_BACK + 0.06 - BODY_FRONT) * i / n
-        seam = (i % 3 == 0)
-        r = body_width(min(max(y, BODY_FRONT), BODY_BACK)) * (0.9 if seam else 1.0)
-        if i == n:
-            r = 0.0
-        pts.append((0, y, wave(y)))
-        radii.append(r)
-    return nh.tube(pts, radii, sides=12, scale_xy=(1.0, 0.36))
+    def prof(s):
+        return 2.6 * math.sqrt(max(s, 0.0)) * (1 - s) ** 1.1
 
-
-def lobe(y, side, length, width):
-    """One swimming flap: a rounded paddle sticking out sideways, angled slightly down."""
-    pts = []
-    n = 10
-    for i in range(n):
-        a = i / n * math.tau
-        # teardrop: narrower where it joins the body
-        u = math.cos(a) * 0.5 + 0.5
-        x = u * length
-        yy = math.sin(a) * width * (0.35 + 0.65 * u)
-        pts.append((x, yy, 0.0))
-    bm = nh.flat_panel(pts, thickness=0.01)
-    droop = Matrix.Rotation(math.radians(-10 + 12 * math.sin(y * 6.0 + 1.0)), 4, "Y")
-    sweep = Matrix.Rotation(math.radians(-12), 4, "Z")  # tips trail backwards
-    nh.transform(bm, sweep @ droop)
-    if side < 0:
-        nh.transform(bm, Matrix.Scale(-1, 4, (1, 0, 0)))
-        bmesh_flip(bm)
-    x0 = body_width(y) * 0.8 * side
-    nh.transform(bm, Matrix.Translation((x0, y, wave(y) - 0.01)))
+    top, bot = [], []
+    for i in range(nu + 1):
+        u = i / nu * 0.999
+        c = chord(u)
+        rt, rb = [], []
+        for j in range(nv + 1):
+            s = j / nv
+            x = u * length
+            y = (s - 0.4) * c + sweep * u * u
+            z0 = -droop * u * u
+            h = thick * prof(s) * (1 - 0.7 * u) * 0.5
+            if j in (0, nv):
+                v = bm.verts.new((x, y, z0))
+                rt.append(v)
+                rb.append(v)
+            else:
+                rt.append(bm.verts.new((x, y, z0 + h)))
+                rb.append(bm.verts.new((x, y, z0 - h * 0.8)))
+        top.append(rt)
+        bot.append(rb)
+    tipv = bm.verts.new((length, sweep, -droop))
+    for i in range(nu):
+        for j in range(nv):
+            for g, flip in ((top, False), (bot, True)):
+                q = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]]
+                q = [v for k, v in enumerate(q) if v not in q[:k]]
+                if len(q) < 3:
+                    continue
+                try:
+                    bm.faces.new(list(reversed(q)) if flip else q)
+                except ValueError:
+                    pass
+    for j in range(nv):
+        for g, flip in ((top, False), (bot, True)):
+            tri = [g[nu][j], tipv, g[nu][j + 1]]
+            if len(set(tri)) == 3:
+                try:
+                    bm.faces.new(list(reversed(tri)) if flip else tri)
+                except ValueError:
+                    pass
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return bm
 
 
-def bmesh_flip(bm):
-    import bmesh
-    bmesh.ops.reverse_faces(bm, faces=bm.faces)
+def kit_curve(p0, p1, p2, n=6):
+    return [p0 * (1 - i / n) ** 2 + p1 * 2 * (1 - i / n) * (i / n) + p2 * (i / n) ** 2 for i in range(n + 1)]
 
 
-def lobe_color(co, n):
-    d = abs(co.x)
-    edge = nh.smoothstep(0.2, 0.4, d)
-    return nh.lerp(LOBE, LOBE_EDGE, edge * 0.75)
+def appendage(mb, s):
+    """14 podomeres: reaches forward and down, the distal third curling down and back."""
+    n = 14
+    p = Vector((s * 0.05, HEAD_Y - 0.11, -0.04))
+    pts, rad, joints = [p.copy()], [0.036], []
+    for k in range(n):
+        u = (k + 1) / n
+        a = math.radians(-24 - 170 * u ** 3.2)      # pitch of this podomere (0 = straight forward)
+        d = Vector((s * 0.3 * (1 - 1.6 * u), -math.cos(a), math.sin(a))).normalized()
+        ln = 0.058 - 0.026 * u
+        r = 0.034 * (1 - 0.62 * u) + 0.004
+        mid = p + d * ln * 0.5
+        p = p + d * ln
+        pts += [mid, p]
+        rad += [r, r * 0.82]
+        joints.append((p - d * ln * 0.5, d, a, r, k))
+    rad[-1] = 0.0
 
-
-def tail_blade(side, k):
-    """Upturned tail-fan blade; k = 0..2 from inner to outer pair."""
-    length = 0.30 - 0.04 * k
-    pts = [(0, -0.025, 0), (length * 0.6, -0.04, 0), (length, 0.0, 0), (length * 0.6, 0.04, 0), (0, 0.025, 0)]
-    bm = nh.flat_panel(pts, thickness=0.014)
-    yaw = math.radians(90 - 22 - 24 * k)       # fan out from straight back
-    up = math.radians(28 + 6 * k)               # blades tilt upward
-    nh.transform(bm, Matrix.Rotation(-up, 4, "Y"))
-    nh.transform(bm, Matrix.Rotation(yaw, 4, "Z"))
-    if side < 0:
-        nh.transform(bm, Matrix.Scale(-1, 4, (1, 0, 0)))
-        bmesh_flip(bm)
-    nh.transform(bm, Matrix.Translation((0.015 * side, BODY_BACK + 0.04, wave(BODY_BACK) + 0.01)))
-    return bm
-
-
-def appendage_path(side):
-    """Frontal appendage: reaches forward from under the head, then curls down and back."""
-    pts = []
-    n = 12
-    for i in range(n + 1):
-        t = i / n
-        a = t * math.radians(230)
-        r = 0.24 * (1.0 - 0.45 * t)
-        y = -0.80 - math.sin(a) * r - 0.06 * t
-        z = -0.02 + (math.cos(a) - 1.0) * r * 0.85 + 0.06
-        x = side * (0.09 - 0.05 * t)
-        pts.append(Vector((x, y, z)))
-    return pts
-
-
-def appendage(mb, side):
-    pts = appendage_path(side)
-    n = len(pts) - 1
-    radii = [0.042 * (1.0 - 0.7 * i / n) + 0.006 for i in range(n + 1)]
-    radii[-1] = 0.0
-
-    def color(co, nrm):
-        # alternate light/dark per podomere along the arm
-        best = min(range(len(pts)), key=lambda i: (pts[i] - co).length)
-        return APPENDAGE if best % 2 == 0 else APPENDAGE_DARK
-
-    mb.add(nh.tube(pts, radii, sides=7, cap_start=True, cap_end=False), color)
-    # paired spines on the inner (concave) side of each segment
-    for i in range(1, n - 1):
-        p = pts[i]
-        fwd = (pts[i + 1] - pts[i - 1]).normalized()
-        centre = Vector((side * 0.09, -0.86, -0.08))
-        inward = (centre - p)
-        inward = (inward - fwd * inward.dot(fwd)).normalized()
-        for s in (-1, 1):
-            off = Vector((s * 0.015, 0, 0))
-            base = p + inward * radii[i] * 0.8 + off
-            tip = base + inward * (0.07 * (1.0 - 0.5 * i / n)) + fwd * 0.012
-            mb.add(nh.tube([base, tip], [radii[i] * 0.28, 0.0], sides=3, cap_start=False), SPINE, smooth=False)
-
-
-def eye(mb, side):
-    base = Vector((side * 0.08, -0.62, 0.05))
-    tip = Vector((side * 0.22, -0.70, 0.12))
-    mb.add(nh.tube([base, (base + tip) / 2 + Vector((0, 0, 0.02)), tip], [0.025, 0.02, 0.018], sides=6), EYE_STALK)
-    mb.add(nh.ellipsoid(tip + Vector((side * 0.03, -0.01, 0.01)), (0.055, 0.045, 0.045), subdivisions=2), EYE)
+    def col(co, nrm):
+        best = min(range(len(pts)), key=lambda i: (pts[i] - co).length_squared)
+        dark = best % 2 == 0
+        c = APP_DARK if dark else APP
+        return nh.lerp(nh.lerp(c, BELLY, 0.25), c, nh.smoothstep(-0.5, 0.3, nrm.z))
+    mb.add(nh.tube(pts, rad, sides=10, cap_start=True, cap_end=False), col)
+    # paired ventral endites on the concave side, long and short alternating, each long one
+    # with a small auxiliary spine
+    for c, d, a, r, k in joints[1:-1]:
+        inner = Vector((0, -math.cos(a - math.pi / 2), math.sin(a - math.pi / 2)))
+        ln = (0.1 if k % 2 == 1 else 0.05) * (1 - 0.45 * k / n)
+        for o in (-1, 1):
+            side = Vector((o * 0.32, 0, 0))
+            dd = (inner + side + d * 0.25).normalized()
+            base = c + dd * r * 0.8
+            tip = base + dd * ln
+            mb.add(ec.spike(base, tip, r=0.0065 if k % 2 else 0.005, sides=4), SPINE, smooth=False)
+            if k % 2 == 1:
+                m = base.lerp(tip, 0.55)
+                mb.add(ec.spike(m, m + (d * 0.7 + dd * 0.3).normalized() * ln * 0.28, r=0.0025, sides=3),
+                       SPINE, smooth=False)
 
 
 def build():
     mb = nh.MeshBuilder()
-    mb.add(trunk(), banded(BODY, BODY_DARK))
-    # head: rounded shield in front of the trunk
-    head = nh.uv_ellipsoid((0, -0.64, 0.0), (0.16, 0.15, 0.075), segments=16, rings=10)
-    mb.add(head, lambda co, n: nh.lerp(BELLY, BODY, nh.smoothstep(-0.6, 0.2, n.z)))
+    seg = (Y1 - Y0) / SEG
+    mb.add(ec.segmented_trunk(Y0 - 0.02, Y1, SEG, width, flat=0.5, sides=18, tip=0.02, pinch=0.9),
+           ec.banded(BODY, BODY_DARK, BELLY, Y0, seg, amount=0.6))
 
-    for i in range(SEGMENTS):
-        y = BODY_FRONT + (i + 0.5) * SEG_LEN
-        t = i / (SEGMENTS - 1)
-        length = 0.30 * (1.0 - 0.5 * t) + 0.08 if i > 0 else 0.24
-        width = SEG_LEN * 1.25  # overlap the next lobe back
-        for side in (-1, 1):
-            mb.add(lobe(y, side, length, width), lobe_color, smooth=False)
+    # head: rounded, wider than long; H-element shield on top, P-elements and oral cone below
+    mb.add(nh.uv_ellipsoid((0, HEAD_Y, -0.005), (0.11, 0.12, 0.06), segments=18, rings=10),
+           lambda co, n: nh.lerp(BELLY, BODY, nh.smoothstep(-0.5, 0.2, n.z)))
+    mb.add(nh.uv_ellipsoid((0, HEAD_Y - 0.06, 0.035), (0.095, 0.06, 0.025), segments=16, rings=8),
+           lambda co, n: nh.lerp(BODY, BODY_DARK, nh.smoothstep(0.75, 1.0, (co.x / 0.095) ** 2 + ((co.y - HEAD_Y + 0.06) / 0.06) ** 2)))
+    for s in (-1, 1):
+        mb.add(nh.uv_ellipsoid((s * 0.055, HEAD_Y - 0.06, -0.045), (0.032, 0.06, 0.016), segments=10, rings=6), BODY)
+    mb.add(nh.uv_ellipsoid((0, HEAD_Y + 0.0, -0.06), (0.042, 0.042, 0.014), segments=14, rings=5),
+           lambda co, n: nh.lerp(SPINE, BODY_DARK, nh.smoothstep(0.02, 0.04, (Vector((co.x, co.y - HEAD_Y, 0))).length)))
 
-    for side in (-1, 1):
+    # 3 pairs of small neck flaps under the head
+    for k in range(3):
+        for s in (-1, 1):
+            f = foil_flap(0.075 + 0.012 * k, 0.04, 0.008, nu=4, nv=4, taper=0.7, sweep=0.02)
+            nh.transform(f, Matrix.Rotation(math.radians(22), 4, "Z") @ Matrix.Rotation(math.radians(18), 4, "Y"))
+            ec.mirror(f, s)
+            nh.transform(f, Matrix.Translation((s * 0.08, HEAD_Y - 0.03 + k * 0.045, -0.035)))
+            mb.add(f, FLAP)
+
+    # 13 pairs of overlapping swimming flaps + dorsal setal blades
+    for i in range(SEG):
+        t = i / (SEG - 1)
+        y = Y0 + (i + 0.5) * seg
+        w = width(t)
+        ln = flap_len(t)
+        ripple = 6 * math.sin(i * 0.9)
+        for s in (-1, 1):
+            f = foil_flap(ln, seg * 1.9 * (1 - 0.2 * t), 0.018, nu=6, nv=5, taper=0.75,
+                          sweep=0.05 * ln / 0.28, droop=0.012)
+            nh.transform(f, Matrix.Rotation(math.radians(24 + 10 * t), 4, "Z") @
+                         Matrix.Rotation(math.radians(10 + ripple), 4, "Y"))
+            ec.mirror(f, s)
+            nh.transform(f, Matrix.Translation((s * w * 0.85, y, -0.012)))
+            mb.add(f, lambda co, n: nh.lerp(FLAP, FLAP_EDGE, nh.smoothstep(0.18, 0.38, abs(co.x))))
+            b = foil_flap(ln * 0.42, 0.02, 0.005, nu=4, nv=3, taper=0.8, sweep=0.04)
+            nh.transform(b, Matrix.Rotation(math.radians(48), 4, "Z") @ Matrix.Rotation(math.radians(-28), 4, "Y"))
+            ec.mirror(b, s)
+            nh.transform(b, Matrix.Translation((s * w * 0.4, y, w * 0.36)))
+            mb.add(b, nh.lerp(BODY, FLAP, 0.5))
+
+    # tail fan: three pairs of long blades spreading back and tilted up, small terminal lobe
+    for s in (-1, 1):
         for k in range(3):
-            mb.add(tail_blade(side, k), lambda co, n: nh.lerp(LOBE, LOBE_EDGE, nh.smoothstep(0.75, 0.95, co.y)), smooth=False)
-        appendage(mb, side)
-        eye(mb, side)
+            b = foil_flap(0.25 - 0.02 * k, 0.075, 0.012, nu=6, nv=4, taper=0.4, sweep=0.03)
+            nh.transform(b, Matrix.Rotation(math.radians(28 + 20 * k), 4, "Z") @ Matrix.Rotation(math.radians(-18 - 6 * k), 4, "Y"))
+            ec.mirror(b, s)
+            nh.transform(b, Matrix.Translation((s * 0.018, Y1 - 0.05 + 0.02 * k, 0.005)))
+            mb.add(b, lambda co, n: nh.lerp(FLAP, FLAP_EDGE, nh.smoothstep(Y1 + 0.05, Y1 + 0.2, co.y)))
+    t = foil_flap(0.08, 0.05, 0.01, nu=4, nv=4, taper=0.6)
+    nh.transform(t, Matrix.Rotation(math.radians(90), 4, "Z") @ Matrix.Rotation(math.radians(-15), 4, "Y"))
+    nh.transform(t, Matrix.Translation((0, Y1 - 0.01, 0.005)))
+    mb.add(t, FLAP)
 
-    obj = mb.to_object("Anomalocaris", roughness=0.5)
-    # pivot at the body centre
-    zs = [v.co.z for v in obj.data.vertices]
-    ys = [v.co.y for v in obj.data.vertices]
-    off = Vector((0, -(min(ys) + max(ys)) / 2, -(min(zs) + max(zs)) / 2))
-    for v in obj.data.vertices:
-        v.co += off
-    return obj
+    for s in (-1, 1):
+        appendage(mb, s)
+        # large oval eyes on short stalks at the rear corners of the head
+        e0 = Vector((s * 0.08, HEAD_Y + 0.05, 0.03))
+        e1 = e0 + Vector((s * 0.08, -0.015, 0.03))
+        mb.add(nh.tube([e0, e0.lerp(e1, 0.5) + Vector((0, 0, 0.008)), e1], [0.02, 0.017, 0.016], sides=8), STALK)
+        mb.add(nh.uv_ellipsoid(e1 + Vector((s * 0.03, -0.005, 0.004)), (0.036, 0.052, 0.034), segments=14, rings=8), EYE)
+
+    return ec.centre(mb.to_object("Anomalocaris", roughness=0.45))
 
 
 if __name__ == "__main__":
-    nh.run(build, "Anomalocaris", background=(0.05, 0.22, 0.30), views=((35, 30), (-90, 8), (0, 80)))
+    ec.export(build, "Anomalocaris")

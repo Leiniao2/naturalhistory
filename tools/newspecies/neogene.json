@@ -262,7 +262,7 @@
    "Hill"
   ],
   "diet": "Herbivore",
-  "sizeCm": 250,
+  "sizeCm": 280,
   "startingPopulation": 40,
   "playable": true,
   "model": "Models/Species/MegalochelysAtlas",
@@ -542,8 +542,8 @@
   "scientificName": "Carcharodon hastalis",
   "kingdom": "Animalia",
   "group": "Mackerel shark",
-  "firstAge": "Neogene",
-  "lastAge": "Neogene",
+  "firstAge": "Paleogene",
+  "lastAge": "Quaternary",
   "habitats": [
    "SaltWater"
   ],
@@ -583,7 +583,7 @@
     "expression": 0.6
    }
   ],
-  "description": "A large, mako-like shark of Miocene and Pliocene seas, up to about 6 m long, now thought to be the direct ancestor of the great white shark. Its broad, flat, smooth-edged teeth sliced through blubber and flesh, and fossil whale bones with its bite marks show that it hunted small baleen whales. Warm-bodied and streamlined, it was one of the fastest big predators in the sea, though far lighter than Megalodon."
+  "description": "A large, mako-like shark of seas from the late Oligocene to the early Pleistocene, up to about 6 m long, now thought to be the direct ancestor of the great white shark. Its broad, flat, smooth-edged teeth sliced through blubber and flesh, and fossil whale bones with its bite marks show that it hunted small baleen whales. Warm-bodied and streamlined, it was one of the fastest big predators in the sea, though far lighter than Megalodon."
  },
  {
   "id": "allodesmus_kernensis",
@@ -697,7 +697,7 @@
    "Wetland"
   ],
   "diet": "Filter feeder",
-  "sizeCm": 900,
+  "sizeCm": 500,
   "startingPopulation": 20,
   "playable": true,
   "model": "Models/Species/MourasuchusArendsi",
@@ -727,7 +727,7 @@
     "expression": 0.5
    }
   ],
-  "description": "A huge caiman of Late Miocene South American wetlands, perhaps 8 to 10 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth. Its weak jaws were poorly suited to fighting large prey, so it probably gulped mouthfuls of water and strained out fish and small animals, like a pelican. Its heavy armour of bony scutes and its great bulk still made it a hard target."
+  "description": "A huge caiman of Late Miocene South American wetlands, perhaps 4 to 5 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth. Its weak jaws were poorly suited to fighting large prey, so it probably gulped mouthfuls of water and strained out fish and small animals, like a pelican. Its heavy armour of bony scutes and its great bulk still made it a hard target."
  },
  {
   "id": "neivamyrmex_ectopus",

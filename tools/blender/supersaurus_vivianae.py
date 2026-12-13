@@ -1,12 +1,15 @@
 """
-Procedural Supersaurus vivianae (Late Jurassic Morrison Formation diplodocid sauropod,
+Procedural Supersaurus vivianae (Late Jurassic, Tithonian, Morrison Formation diplodocid,
 Colorado and Wyoming) for map colonies.
 
-One of the longest dinosaurs known, perhaps 33-35 m: a Diplodocus-like body plan pushed to
-the extreme, with an enormous, very long neck carried a little higher than in Diplodocus,
-a deep, bulky trunk, pillar legs and a long tail ending in a thin whiplash. A row of low
-keratinous spines along the back. Painted rusty red-brown with pale buff bands across the
-back, a darker spine and a cream belly (colour unknown). Built with nh_jur_quadruped.
+One of the longest dinosaurs: 33-36 m (WDC "Jimbo"), perhaps 39 m (BYU), 35-44 t (Woodruff
+et al. 2024). An apatosaurine-like diplodocid, less robust than Apatosaurus, with extremely
+long neck vertebrae (BYU 9024, 1.38 m): a short, deep trunk highest at the hips, shorter
+forelimbs, a very long neck carried rising at about 25 degrees, a small long-snouted head
+held angled down with the nostrils high, and an immensely long tail ending in a thin whiplash.
+A row of keratinous midline spines (known in diplodocids). Thumb claw on the manus, three
+outward claws on the hind foot. Painted rusty red-brown with darker bands, a cream belly
+(colour unknown). Built with nh_sauropod (dossier: tools/dossiers/animals/supersaurus_vivianae.md).
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -19,38 +22,66 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_model as nh  # noqa: E402
-import nh_jur_kit as kit  # noqa: E402
-import nh_jur_quadruped as qd  # noqa: E402
+import nh_sauropod as sp  # noqa: E402
 
-SPINE = (0.30, 0.18, 0.12)
+# (y, z, half width, half height above, half height below), metres / 10, tail tip -> skull
+SPINE = [
+    (2.05, 0.06, 0.0, 0.0, 0.0),
+    (1.95, 0.08, 0.004, 0.004, 0.004),   # whiplash
+    (1.80, 0.12, 0.007, 0.007, 0.007),
+    (1.62, 0.18, 0.012, 0.012, 0.012),
+    (1.42, 0.27, 0.027, 0.030, 0.030),
+    (1.22, 0.35, 0.045, 0.050, 0.052),
+    (1.04, 0.42, 0.064, 0.070, 0.075),
+    (0.88, 0.465, 0.083, 0.088, 0.094),
+    (0.74, 0.49, 0.100, 0.100, 0.108),
+    (0.62, 0.505, 0.115, 0.100, 0.120),  # tail base
+    (0.50, 0.50, 0.190, 0.090, 0.160),   # hips, the highest point of the back
+    (0.36, 0.48, 0.215, 0.100, 0.230),
+    (0.20, 0.46, 0.220, 0.110, 0.245),   # deep trunk
+    (0.05, 0.445, 0.190, 0.115, 0.210),  # shoulders
+    (-0.08, 0.44, 0.150, 0.100, 0.160),
+    (-0.20, 0.45, 0.110, 0.090, 0.125),  # neck base
+    (-0.34, 0.50, 0.085, 0.076, 0.096),
+    (-0.50, 0.58, 0.070, 0.063, 0.080),
+    (-0.68, 0.67, 0.060, 0.054, 0.067),
+    (-0.86, 0.77, 0.052, 0.047, 0.057),
+    (-1.04, 0.87, 0.045, 0.041, 0.049),
+    (-1.19, 0.95, 0.038, 0.036, 0.042),
+    (-1.31, 1.01, 0.030, 0.030, 0.034),
+    (-1.38, 1.04, 0.025, 0.027, 0.029),  # back of the skull
+]
+
+# diplodocid skull: long and low, the orbits and the nostrils high at the back, a square snout
+HEAD = [
+    (0.0, 0.0, 0.027, 0.031, 0.030),
+    (-0.016, 0.004, 0.029, 0.033, 0.028),
+    (-0.036, 0.0, 0.025, 0.022, 0.024),
+    (-0.056, -0.006, 0.023, 0.015, 0.020),
+    (-0.074, -0.009, 0.022, 0.011, 0.016),
+    (-0.082, -0.010, 0.017, 0.008, 0.012),
+    (-0.085, -0.010, 0.0, 0.0, 0.0),
+]
 
 
-def extras(ctx):
-    sp = ctx.spine
-    crisp = []
-    n = 70
-    for i in range(n):
-        s = 0.1 + 0.72 * i / (n - 1)
-        p, up = sp.top(s, inset=0.05)
-        c, tan, hw, hh = sp.at(s)
-        h = 0.02 + 0.22 * hh
-        crisp.append((kit.cone(p, p + up * h, h * 0.45, sides=4), SPINE))
-    return [], crisp
+def make():
+    return sp.Spec(
+        name="Supersaurus", spine=SPINE, head=HEAD, head_pitch=35,
+        head_extras=[(-0.02, 0.026, 0.02, 0.016, 0.010, 0)],     # the raised narial region over the eyes
+        hind=sp.Leg(0.13, 0.50, [(0.0, 0.52, 0.115), (-0.02, 0.40, 0.095), (-0.04, 0.27, 0.075), (-0.02, 0.17, 0.060),
+                                 (0.0, 0.075, 0.055), (-0.02, 0.022, 0.062)],
+                    muscle=(-0.02, 0.0, 0.44, 0.075, 0.15, 0.15)),
+        fore=sp.Leg(0.125, 0.03, [(0.0, 0.43, 0.095), (0.02, 0.34, 0.080), (0.03, 0.25, 0.064), (0.01, 0.16, 0.052),
+                                  (0.0, 0.075, 0.048), (-0.005, 0.02, 0.052)],
+                    front=True, muscle=(-0.02, 0.0, 0.40, 0.065, 0.13, 0.14)),
+        stride=0.05, thumb_claw=True, claw_len=0.055,
+        eye=(0.26, 0.86, 0.25, 0.0064), nostril=(0.2, 0.3, 0.95, 0.006),
+        spines=(-1.28, 1.85, 120, 0.010, 0.24, (0.30, 0.18, 0.12)), neck_base_y=-0.20,
+        back=(0.40, 0.24, 0.16), flank=(0.60, 0.40, 0.28), belly=(0.86, 0.78, 0.62), band=(0.30, 0.17, 0.11),
+        band_freq=12.0, band_amt=0.45, mottle=0.25, tubercle=0.0018,
+        voxel=0.0055, max_tris=20000,
+    )
 
-
-SPEC = qd.Spec(
-    name="Supersaurus",
-    paint=kit.paint(back=(0.40, 0.24, 0.16), flank=(0.60, 0.40, 0.28), belly=(0.86, 0.78, 0.62),
-                    stripe=(0.80, 0.68, 0.48), freq=6.0, y_range=(-3.0, 4.6), stripe_amt=0.5, mottle_scale=6.0),
-    hip_h=1.05, shoulder_h=1.0, body_len=1.4, body_hw=0.36, body_hh=0.4, belly_drop=0.08,
-    tail_len=4.2, tail_droop=0.6, tail_r=0.7, tail_exp=1.8,
-    neck=((0.0, -0.6, 0.3), (0.0, -1.35, 0.62), (0.0, -2.1, 0.85), (0.0, -2.75, 0.95)), neck_r=(0.24, 0.15, 0.1, 0.075),
-    head_len=0.22, head_h=0.06, head_w=0.06, head_pitch=35, snout_taper=0.2, head_power=2.6,
-    thigh_r=0.18, shin_r=0.12, foot_r=0.13, arm_r=0.15, forearm_r=0.105, hand_r=0.1,
-    front_nails=1, hind_nails=3, voxel=0.024, max_tris=17000, stride=0.18,
-    extras=extras,
-)
 
 if __name__ == "__main__":
-    nh.run(lambda: qd.build(SPEC), "Supersaurus", **qd.PREVIEW)
+    sp.run(make, "Supersaurus")

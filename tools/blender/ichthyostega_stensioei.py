@@ -35,13 +35,14 @@ from mathutils import Vector, Matrix, noise  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 NAME = "Ichthyostega"
-VOXEL = 0.0235
+VOXEL = 0.0245
 
 # Body profile along Y (snout at -Y): half-width, half-height, centre height.
+# Barrel chest ~0.17 of length deep (2018 skeletal reconstruction; Ahlberg 2005 restorations).
 KEY_Y = [-1.00, -0.97, -0.92, -0.84, -0.76, -0.68, -0.60, -0.50, -0.30, -0.05, 0.18, 0.34, 0.50, 0.68, 0.84, 1.00]
-KEY_W = [0.050, 0.080, 0.112, 0.150, 0.178, 0.190, 0.168, 0.198, 0.228, 0.222, 0.170, 0.115, 0.076, 0.048, 0.030, 0.010]
-KEY_H = [0.032, 0.040, 0.050, 0.058, 0.066, 0.074, 0.088, 0.112, 0.130, 0.124, 0.108, 0.094, 0.080, 0.062, 0.042, 0.012]
-KEY_Z = [0.170, 0.172, 0.176, 0.182, 0.190, 0.198, 0.205, 0.205, 0.185, 0.158, 0.132, 0.110, 0.088, 0.068, 0.056, 0.048]
+KEY_W = [0.050, 0.084, 0.120, 0.165, 0.198, 0.212, 0.192, 0.198, 0.228, 0.222, 0.170, 0.115, 0.076, 0.048, 0.030, 0.010]
+KEY_H = [0.032, 0.040, 0.050, 0.058, 0.066, 0.074, 0.096, 0.136, 0.162, 0.156, 0.128, 0.104, 0.080, 0.062, 0.042, 0.012]
+KEY_Z = [0.170, 0.172, 0.176, 0.182, 0.190, 0.198, 0.210, 0.218, 0.205, 0.180, 0.145, 0.115, 0.088, 0.068, 0.056, 0.048]
 SNOUT = -1.00
 HEAD_BACK = -0.66
 
@@ -153,12 +154,12 @@ PADDLES = []        # (ankle, side) of the hind paddles
 def limbs(body):
     for s in (-1, 1):
         # stout sprawling forelimb: humerus straight out, elbow bent, forearm down to a broad hand
-        sh = Vector((s * 0.17, -0.46, 0.17))
-        elbow = Vector((s * 0.34, -0.43, 0.15))
+        sh = Vector((s * 0.17, -0.46, 0.19))
+        elbow = Vector((s * 0.35, -0.43, 0.16))
         wrist = Vector((s * 0.35, -0.50, 0.045))
-        body.add(nh.tube([sh, elbow], [0.075, 0.06], sides=16), FLANK)
-        body.add(nh.ellipsoid(elbow, (0.06, 0.06, 0.06), subdivisions=2), FLANK)
-        body.add(nh.tube([elbow, wrist], [0.058, 0.048], sides=14), FLANK)
+        body.add(nh.tube([sh, elbow], [0.088, 0.070], sides=16), FLANK)
+        body.add(nh.ellipsoid(elbow, (0.07, 0.07, 0.07), subdivisions=2), FLANK)
+        body.add(nh.tube([elbow, wrist], [0.066, 0.052], sides=14), FLANK)
         body.add(nh.ellipsoid((s * 0.27, -0.45, 0.175), (0.08, 0.06, 0.055), subdivisions=3), FLANK)  # biceps
         hand = Vector((s * 0.37, -0.55, 0.022))
         body.add(nh.ellipsoid(hand, (0.065, 0.06, 0.024), subdivisions=3), FOOT)
@@ -226,7 +227,7 @@ def sculpt(bm):
         rib, edge = rib_field(co)
         coarse = noise.noise(co * 7.0 + Vector((2.3, 0.4, 1.1)))
         fine = noise.noise(co * 55.0)
-        d = 0.016 * rib - 0.004 * edge + 0.0018 * fine
+        d = 0.010 * rib - 0.003 * edge + 0.0018 * fine
         on_skull = y < HEAD_BACK and n.z > 0.5
         if on_skull:                                   # pitted dermal bone of the skull roof
             dist, _p = noise.voronoi(co * 40.0, distance_metric="DISTANCE")
@@ -240,8 +241,8 @@ def sculpt(bm):
         c = nh.lerp(FLANK, BACK, top)
         c = nh.lerp(c, BACK_LIGHT, 0.35 * max(0.0, noise.noise(co * 16.0)) * top)
         c = nh.lerp(c, BLOTCH, 0.6 * nh.smoothstep(0.15, 0.5, coarse) * top)
-        c = nh.lerp(c, RIB, 0.55 * nh.smoothstep(0.4, 0.9, rib))
-        c = nh.lerp(c, BLOTCH, 0.6 * edge)
+        c = nh.lerp(c, RIB, 0.35 * nh.smoothstep(0.4, 0.9, rib))
+        c = nh.lerp(c, BLOTCH, 0.4 * edge)
         if on_skull:
             c = nh.lerp(c, SKULL, 0.5)
         if ld < 1.0:
@@ -453,6 +454,9 @@ def render_extra(obj, path):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--views" in argv:  # named comparison views (model-iterate skill)
+        nh.run(build, NAME, ground=(0.36, 0.34, 0.25))
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()
     nh.export_fbx(obj, NAME)

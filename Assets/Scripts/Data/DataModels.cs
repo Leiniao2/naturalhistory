@@ -255,6 +255,9 @@ namespace NaturalHistory.Data
         public float wingAbove;       // optional: only what lies above this height beats, as a fraction of the model's height (wings over a back, not legs splayed beneath); 0 = all
         public int mapLegs;           // Ground walkers/hoppers: pairs of legs (1 = biped, 2 = quadruped, 3 = insect); 0 = 2
         public float mapHip;          // Ground walkers/hoppers: hip height as a fraction of the model's height; 0 = 0.45
+        public float mapLegFront;     // Ground walkers: where the front legs are, as a fraction of the model's length from the snout (0) to the tail (1), for long necks and tails (sauropods); 0 = the leg pairs evenly spaced over the length (a quadruped's at 0.25 / 0.75). Needs mapLegRear
+        public float mapLegRear;      // Ground walkers: where the hind legs are, the same way (greater than mapLegFront); 0 = evenly spaced
+        public float mapLegBand;      // with mapLegFront / mapLegRear: half-width of the blend from the hind to the front pair, as a share of the gap between them; 0 = 0.2
         public bool mapBackward;      // swims tail first (squid, ammonites jetting backwards)
         public bool mapUndulate;      // swims with a body wave instead of a tail wag (eels); Slither snakes always do
         public string mapSwim;        // Swim only, against its group's way (SpeciesColonies): "Tail" wags the tail, "Fins" beats the fins instead; empty = the group's

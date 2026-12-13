@@ -37,6 +37,7 @@ PROFILE = [(0.035, 0.0), (0.10, 0.14), (0.19, 0.45), (0.27, 0.85), (0.32, 1.18),
 PROFILE = [(r, z + LIFT) for r, z in PROFILE]
 CELLS_AROUND = 8
 ROOT_SPICULES = 16
+MARGINALIA = 44
 
 COLORS = {
     "RIB": (0.88, 0.86, 0.78),     # pale silica strands
@@ -66,6 +67,17 @@ def build():
         low = out * rng.uniform(0.09, 0.14) + twist * 2 + Vector((0, 0, LIFT * 0.1))
         tip = out * rng.uniform(0.2, 0.34) + twist * 3 + Vector((0, 0, rng.uniform(-0.005, 0.01)))
         nds.spicule(mb, [top, mid, low, tip], rng.uniform(0.008, 0.011), SPIC_BASE, SPIC_TIP)
+    # oscular marginalia: a fringe of long, thin, slightly flaring spicules round the rim
+    # (Walcott 1920 pl. / Commons "Diagoniella.jpg" drawing)
+    r_top, z_top = PROFILE[-1]
+    for k in range(MARGINALIA):
+        a = (k + rng.uniform(-0.25, 0.25)) / MARGINALIA * math.tau
+        out = Vector((math.cos(a), math.sin(a), 0.0))
+        base = out * (r_top - 0.012) + Vector((0, 0, z_top - 0.05))
+        ln = rng.uniform(0.12, 0.22)
+        mid = base + out * 0.012 + Vector((0, 0, ln * 0.5))
+        tip = base + out * rng.uniform(0.025, 0.05) + Vector((0, 0, ln))
+        nds.spicule(mb, [base, mid, tip], 0.0055, SPIC_BASE, SPIC_TIP)
     return nds.finish(mb, "Diagoniella", rng, mud=None)  # the sponge only, no mud lumps
 
 

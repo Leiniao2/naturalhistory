@@ -27,12 +27,12 @@ import nh_dickinsonid as dk  # noqa: E402
 
 SPEC = dk.Spec(
     name="DickinsoniaCostata",
-    half_length=0.80,
-    half_width=0.56,          # length / width about 1.45
+    half_length=0.15,         # built at 30 cm, scaled to sizeCm 15 in build()
+    half_width=0.13,          # length / width about 1.15: D. costata is near-round
     front_round=2.0,
     back_round=2.3,           # fuller, rounder back end
-    front_taper=0.10,
-    widest=0.12,
+    front_taper=0.05,
+    widest=0.06,
     isomers=36,
     rows_per=3,
     cols=8,
@@ -40,8 +40,8 @@ SPEC = dk.Spec(
     mid_front=0.90,
     mid_back=0.86,
     bow=0.05,
-    height=0.06,
-    thickness=0.03,
+    height=0.011,
+    thickness=0.0055,
     relief=0.45,
     seed=3,
     crest=(0.88, 0.68, 0.56),
@@ -54,7 +54,10 @@ SPEC = dk.Spec(
 
 
 def build():
-    return dk.build(SPEC)
+    from mathutils import Matrix
+    obj = dk.build(SPEC)
+    obj.data.transform(Matrix.Scale(0.5, 4))  # sizeCm 15: large adult (Evans et al. 2023: 3.6-167 mm, mean 27 mm)
+    return obj
 
 
 if __name__ == "__main__":

@@ -34,6 +34,8 @@ import nh_early_fish as ef  # noqa: E402
 import nh_dev_fish as df  # noqa: E402
 
 NAME = "AteleaspisTessellata"
+LENGTH_M = 0.20       # sizeCm 20
+SW = 0.82             # shield width factor: half-width 0.325 -> 0.27
 
 SHIELD = (0.36, 0.38, 0.30)
 SHIELD_DARK = (0.20, 0.22, 0.17)
@@ -49,12 +51,13 @@ FIN = (0.40, 0.32, 0.22)
 FIN_EDGE = (0.64, 0.54, 0.38)
 RAY = (0.22, 0.16, 0.10)
 
-HALF = [
+# horseshoe shield about as broad as long (Ritchie 1967 reconstruction; Tamura restoration)
+HALF = [(x * SW, y) for x, y in [
     (0.00, -0.80), (0.08, -0.79), (0.16, -0.76), (0.23, -0.71), (0.28, -0.64), (0.31, -0.56),
     (0.325, -0.48), (0.325, -0.40), (0.315, -0.33), (0.29, -0.28), (0.25, -0.255), (0.20, -0.26),
     (0.15, -0.28), (0.11, -0.29), (0.05, -0.29), (0.00, -0.29),
-]
-DOME = 0.08
+]]
+DOME = 0.11
 RIM = 0.12
 EYE_Y, EYE_X = -0.58, 0.040
 
@@ -94,11 +97,11 @@ def shield_color(p, d, top):
 
 
 TRUNK = ef.Profile([
-    (-0.36, 0.115, 0.070, 0.055, -0.004),
-    (-0.26, 0.110, 0.072, 0.055, -0.002),
-    (-0.05, 0.085, 0.066, 0.048, 0.004),
-    (0.20, 0.058, 0.050, 0.038, 0.014),
-    (0.42, 0.036, 0.034, 0.026, 0.030),
+    (-0.36, 0.115, 0.095, 0.060, -0.004),
+    (-0.26, 0.110, 0.098, 0.062, -0.002),
+    (-0.05, 0.096, 0.088, 0.055, 0.004),
+    (0.20, 0.072, 0.066, 0.044, 0.014),
+    (0.42, 0.046, 0.040, 0.030, 0.030),
     (0.62, 0.018, 0.018, 0.013, 0.060),
     (0.84, 0.002, 0.003, 0.002, 0.110),
 ], power=2.4)
@@ -132,7 +135,13 @@ def build():
     for s in (1, -1):
         ef.paired_fin(mb, TRUNK, s, -0.30, -0.14, -0.25, lambda u: 0.13 * (1 - u) ** 0.5 + 0.01,
                       1.0, 0.15, 0.7, rays(4), cols=ef.ray_cols(4), rows=2)
-    return df.finish(mb, NAME, roughness=0.5)
+    obj = df.finish(mb, NAME, roughness=0.5)
+    vs = obj.data.vertices
+    ys = [v.co.y for v in vs]
+    k = LENGTH_M / (max(ys) - min(ys))
+    for v in vs:
+        v.co *= k
+    return obj
 
 
 if __name__ == "__main__":

@@ -4949,18 +4949,18 @@
  {
   "id": "ceiba_in_seed",
   "commonName": "Silk-cotton tree in seed",
-  "scientificName": "Ceiba (bursting pods)",
+  "scientificName": "Ceiba pentandra",
   "group": "Flowering plant",
   "names": {
    "zh": "结籽的吉贝",
-   "ja": "綿毛をつけたキワタノキ",
-   "ko": "솜털 맺힌 목면",
+   "ja": "綿毛をつけたカポックノキ",
+   "ko": "솜털 맺힌 케이폭나무",
    "de": "Samentragender Kapokbaum",
    "fr": "Kapokier en graines",
    "es": "Ceiba en semilla",
-   "it": "Bombax in seme",
-   "pt": "Paineira com sementes",
-   "ru": "Плодоносящее хлопковое дерево"
+   "it": "Ceiba carica di semi",
+   "pt": "Sumaúma com sementes",
+   "ru": "Плодоносящая сейба"
   }
  },
  {

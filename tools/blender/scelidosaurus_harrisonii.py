@@ -37,7 +37,7 @@ def extras(ctx):
     sp = ctx.spine
     crisp = []
     # scute rows: (height on the flank, size)
-    rows = ((0.95, 0.05), (0.7, 0.042), (0.35, 0.034), (-0.05, 0.026))
+    rows = ((0.95, 0.07), (0.7, 0.05), (0.35, 0.038), (-0.05, 0.028))  # paramedian row largest (Norman 2020)
     n = 30
     for i in range(n):
         s = 0.06 + 0.82 * i / (n - 1)
@@ -62,11 +62,12 @@ def extras(ctx):
 SPEC = qd.Spec(
     name="Scelidosaurus",
     paint=kit.paint(back=(0.26, 0.23, 0.19), flank=(0.40, 0.35, 0.28), belly=(0.78, 0.70, 0.52)),
-    hip_h=0.62, shoulder_h=0.5, body_len=1.0, body_hw=0.22, body_hh=0.2, belly_drop=0.03,
+    # deep, broad barrel-shaped trunk (Norman 2020 reconstruction): depth ~0.6 of hip height
+    hip_h=0.62, shoulder_h=0.48, body_len=1.0, body_hw=0.27, body_hh=0.28, belly_drop=0.06,
     tail_len=1.9, tail_droop=0.18, tail_r=0.75,
     neck=((0.0, -0.18, 0.02), (0.0, -0.36, 0.04), (0.0, -0.5, 0.04)), neck_r=(0.12, 0.09, 0.07),
     head_len=0.22, head_h=0.07, head_w=0.075, head_pitch=14, snout_taper=0.55,
-    thigh_r=0.1, shin_r=0.065, foot_r=0.065, arm_r=0.075, forearm_r=0.055, hand_r=0.055,
+    thigh_r=0.13, shin_r=0.08, foot_r=0.075, arm_r=0.095, forearm_r=0.068, hand_r=0.062,
     front_nails=4, hind_nails=4, beak=(0.22, 0.20, 0.16), voxel=0.013, stride=0.14,
     extras=extras,
 )

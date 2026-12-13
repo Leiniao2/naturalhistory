@@ -139,7 +139,7 @@ namespace NaturalHistory.World
         static readonly Color FlameRed  = new(0.90f, 0.20f, 0.10f);
 
         // Trees grown few to a tile and big, each built in more detail (CreatePlantStand)
-        static bool BigTree(PlantDefinition p) => p.form == "Broadleaf" && p.shape is "Banyan" or "Flame";
+        static bool BigTree(PlantDefinition p) => p.form == "Broadleaf" && p.shape is "Banyan" or "Flame" or "BrazilNut" or "Kapok" or "Meranti" or "KapokSeed" or "Bombax";
 
         // A limb from `from` reaching out along `dir` (horizontal) by `reach`, rising `rise`, in
         // `segs` bends, sagging or lifting a little between them: the points along it

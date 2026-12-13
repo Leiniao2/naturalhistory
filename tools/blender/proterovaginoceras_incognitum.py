@@ -50,7 +50,7 @@ def build():
     bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=190, sides=26, body_frac=0.20,
                      septum_spacing=0.9, siphuncle=-math.pi / 2, sinus=0.22, growth=0.005, bulge=0.04)
     mb.add(bm, None)
-    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=20, arm_len=2.0, arm_r=0.11,
+    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=16, arm_len=3.0, arm_r=0.12,
                  hood=True, hood_col=(0.40, 0.28, 0.24), eye_r=0.27, spot=(0.30, 0.20, 0.18),
                  curl=0.25, spread=0.4, droop=0.4)
     obj = mb.to_object("ProterovaginocerasIncognitum", roughness=0.45)

@@ -36,7 +36,7 @@ CLAW = (0.14, 0.12, 0.10)
 EYE = (0.90, 0.60, 0.12)
 PUPIL = (0.03, 0.02, 0.02)
 
-LIFT = 0.12  # raises body/neck/head above the original layout so the legs get longer
+LIFT = 0.0  # was 0.12; hips now ~0.30 of length (Sue: ~3.7 m hips, 12.3 m long)
 
 
 # ---------------------------------------------------------------- geometry helpers
@@ -162,6 +162,12 @@ TORSO = lifted([
     ((0.0, -0.56, 1.12), 0.18, 0.19),
     ((0.0, -0.60, 1.16), 0.17, 0.17),
 ])
+
+
+# slimmer trunk: depth ~0.18 and width ~0.16 of length (Hutchinson 2011 Sue volumetric model);
+# the neck and tail keep their size
+TORSO = [((c[0], c[1], c[2]), a * (0.86 if -0.45 <= c[1] <= 0.6 else 1.0),
+          b * (0.86 if -0.45 <= c[1] <= 0.6 else 1.0)) for c, a, b in TORSO]
 
 
 def profile(rows):
@@ -462,9 +468,9 @@ def build():
     body.add(nh.ellipsoid((0, -0.50, 0.96 + LIFT), (0.15, 0.14, 0.12), subdivisions=3), BACK)
     for sx in (1, -1):
         # caudofemoralis: the huge tail-base muscle that powers the stride
-        body.add(nh.ellipsoid((sx * 0.13, 0.52, 0.92 + LIFT), (0.09, 0.32, 0.13), subdivisions=3), BACK)
+        body.add(nh.ellipsoid((sx * 0.11, 0.52, 0.93 + LIFT), (0.08, 0.32, 0.115), subdivisions=3), BACK)
         # pectoral / chest muscle mass
-        body.add(nh.ellipsoid((sx * 0.10, -0.33, 0.86 + LIFT), (0.13, 0.16, 0.17), subdivisions=3), BACK)
+        body.add(nh.ellipsoid((sx * 0.09, -0.33, 0.88 + LIFT), (0.11, 0.15, 0.145), subdivisions=3), BACK)
     for parts, claws, knee in legs:
         KNEES.append(knee)
         for part in parts:
@@ -499,8 +505,31 @@ def build():
             mb.add(cone(base, tip, r, sides=5), CLAW, alpha=nh.HORN_ALPHA)
 
     obj = mb.to_object("TyrannosaurusRex", roughness=0.7)
+    shrink_head(obj)
     nh.ground_to_zero(obj)
     return obj
+
+
+HEAD_K = 0.6     # skull ~0.14 of total length (Sue: 1.4 m skull, 12.3 m long); was ~0.21
+HEIGHT_K = 0.88  # with LIFT 0: hips ~0.30 of length
+
+
+def shrink_head(obj):
+    """Scales everything ahead of the neck (skull, jaw, teeth, eyes) toward the neck-skull joint,
+    blending over the throat so there is no seam, then lowers the whole animal slightly."""
+    y0, y1 = -0.42, -0.56             # blend from the throat (y0) to the back of the skull (y1)
+    pivot = Vector((0.0, -0.50, 1.10 + LIFT))
+    for v in obj.data.vertices:
+        co = v.co
+        if co.y < y0:
+            t = min(1.0, (y0 - co.y) / (y0 - y1))
+            t = t * t * (3 - 2 * t)
+            k = 1.0 - (1.0 - HEAD_K) * t
+            co.x *= k
+            co.y = pivot.y + (co.y - pivot.y) * k if co.y < pivot.y else co.y
+            co.z = pivot.z + (co.z - pivot.z) * k
+        co.z *= HEIGHT_K
+    obj.data.update()
 
 
 def render_head(path):

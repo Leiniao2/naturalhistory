@@ -1,6 +1,6 @@
 """
 Small shared kit for the combat-distinctive Ediacaran / Cambrian batch (auroralumina_attenboroughii.py,
-haootia_quadriformis.py, pambdelurion_whiteleggei.py, ...). Builds on nh_model.py and nh_edicam.py.
+haootia_quadriformis.py, pambdelurion_whittingtoni.py, ...). Builds on nh_model.py and nh_edicam.py.
 
   * curve(p0, p1, p2, n)            points along a quadratic Bezier
   * tentacle(root, dirn, length, r) tapering, curling tentacle tube

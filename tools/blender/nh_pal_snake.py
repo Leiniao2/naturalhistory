@@ -34,6 +34,8 @@ class Spec:
     saddles: int = 22
     saddle_w: float = 0.45       # 0-1 fraction of the period that is dark
     side_spots: float = 0.6
+    blotch: float = 0.0          # opt-in: >0 makes the saddles dorsal blotches whose edge sits at this
+                                 # normal-z at their middle and rises toward their ends (0 = full bands)
     head_col: tuple = None
     voxel: float = 0.014
     max_tris: int = 10000
@@ -68,6 +70,10 @@ def build(s):
             ph = (u + 0.15 * noise.noise(co * 6)) % 1.0
             top = nh.smoothstep(0.1, 0.6, nrm.z)
             dark = 1.0 - nh.smoothstep(s.saddle_w - 0.06, s.saddle_w + 0.06, ph)
+            if s.blotch > 0:
+                d = min(1.0, abs(ph - s.saddle_w * 0.5) / (s.saddle_w * 0.5))
+                zt = s.blotch + (0.97 - s.blotch) * d * d
+                top = nh.smoothstep(zt - 0.08, zt + 0.04, nrm.z)
             c = nh.lerp(c, s.saddle, dark * top)
             side = nh.smoothstep(0.55, 0.15, abs(nrm.z)) * s.side_spots
             ph2 = (u + 0.5) % 1.0

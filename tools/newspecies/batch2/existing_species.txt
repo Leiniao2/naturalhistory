@@ -90,7 +90,7 @@ nectocaris_pteryx | Nectocaris pteryx | Nectocaris | Problematic animal | Carniv
 olenoides_serratus | Olenoides serratus | Olenoides | Trilobite | Carnivore | 8cm | Swim
 opabinia | Opabinia regalis | Opabinia | Stem arthropod | Carnivore | 7cm | Swim
 ottoia_prolifica | Ottoia prolifica | Ottoia | Priapulid worm | Carnivore | 8cm | Swim
-pambdelurion_whiteleggei | Pambdelurion whiteleggei | Pambdelurion | Stem arthropod | Carnivore | 50cm | Swim
+pambdelurion_whittingtoni | Pambdelurion whittingtoni | Pambdelurion | Stem arthropod | Carnivore | 50cm | Swim
 physalia_physalis | Physalia physalis | Portuguese Man o' War | Siphonophore | Carnivore | 25cm | Float
 pikaia | Pikaia gracilens | Pikaia | Chordate | Filter feeder | 4cm | Swim
 plectronoceras_cambrense | Plectronoceras cambrense | Plectronoceras | Early cephalopod | Carnivore | 1cm | Swim
@@ -283,7 +283,7 @@ crassigyrinus_scoticus | Crassigyrinus scoticus | Crassigyrinus | Early tetrapod
 desmatodon_hesperis | Desmatodon hesperis | Desmatodon | Reptiliomorph | Herbivore | 150cm | Ground
 echinochimaera_meltoni | Echinochimaera meltoni | Echinochimaera | Chimaera | Carnivore | 15cm | Swim
 edestus_heinrichi | Edestus heinrichi | Edestus | Eugeneodont | Carnivore | 670cm | Swim
-eogyrinus_attheyi | Eogyrinus attheyi | Eogyrinus | Embolomere | Carnivore | 450cm | Swim
+pholiderpeton_attheyi | Pholiderpeton attheyi | Pholiderpeton | Embolomere | Carnivore | 400cm | Swim
 eophrynus_prestvicii | Eophrynus prestvicii | Eophrynus | Trigonotarbid | Carnivore | 2cm | Ground
 essexella_asherae | Essexella asherae | Essexella | Jellyfish | Carnivore | 12cm | Drift
 euproops_danae | Euproops danae | Euproops | Horseshoe crab | Carnivore | 4cm | Swim
@@ -399,7 +399,7 @@ nothosaurus_mirabilis | Nothosaurus mirabilis | Nothosaurus | Nothosaur | Carniv
 odontochelys_semitestacea | Odontochelys semitestacea | Odontochelys | Stem turtle | Carnivore | 40cm | Swim
 placerias_hesternus | Placerias hesternus | Placerias | Dicynodont therapsid | Herbivore | 350cm | Ground
 placodus_gigas | Placodus gigas | Placodus | Placodont | Carnivore | 200cm | Swim
-plateosaurus_engelhardti | Plateosaurus engelhardti | Plateosaurus | Sauropodomorph dinosaur | Herbivore | 800cm | Ground
+plateosaurus_trossingensis | Plateosaurus trossingensis | Plateosaurus | Sauropodomorph dinosaur | Herbivore | 800cm | Ground
 postosuchus_kirkpatricki | Postosuchus kirkpatricki | Postosuchus | Rauisuchian pseudosuchian | Carnivore | 450cm | Ground
 proganochelys_quenstedti | Proganochelys quenstedti | Proganochelys | Stem turtle | Omnivore | 100cm | Ground
 saurosuchus_galilei | Saurosuchus galilei | Saurosuchus | Rauisuchian pseudosuchian | Carnivore | 650cm | Ground
@@ -466,7 +466,7 @@ pterodactylus_antiquus | Pterodactylus antiquus | Pterodactylus | Pterosaur | Ca
 rhamphorhynchus_muensteri | Rhamphorhynchus muensteri | Rhamphorhynchus | Pterosaur | Carnivore | 120cm | Soar
 scelidosaurus_harrisonii | Scelidosaurus harrisonii | Scelidosaurus | Thyreophoran dinosaur | Herbivore | 400cm | Ground
 shunosaurus_lii | Shunosaurus lii | Shunosaurus | Sauropod dinosaur | Herbivore | 950cm | Ground
-stegosaurus_stenops | Stegosaurus stenops | Stegosaurus | Stegosaur | Herbivore | 900cm | Ground
+stegosaurus_stenops | Stegosaurus stenops | Stegosaurus | Stegosaur | Herbivore | 650cm | Ground
 supersaurus_vivianae | Supersaurus vivianae | Supersaurus | Sauropod dinosaur | Herbivore | 3300cm | Ground
 temnodontosaurus_platyodon | Temnodontosaurus platyodon | Temnodontosaurus | Ichthyosaur | Carnivore | 900cm | Swim
 torvosaurus_tanneri | Torvosaurus tanneri | Torvosaurus | Theropod dinosaur | Carnivore | 1000cm | Ground
@@ -499,7 +499,7 @@ hatzegopteryx_thambema | Hatzegopteryx thambema | Hatzegopteryx | Pterosaur | Ca
 hesperornis_regalis | Hesperornis regalis | Hesperornis | Avialan | Carnivore | 160cm | Swim
 ichthyornis_dispar | Ichthyornis dispar | Ichthyornis | Avialan | Carnivore | 30cm | Soar
 iguanodon_bernissartensis | Iguanodon bernissartensis | Iguanodon | Ornithopod dinosaur | Herbivore | 1000cm | Ground
-kaprosuchus_saharicus | Kaprosuchus saharicus | Kaprosuchus | Crocodyliform | Carnivore | 600cm | Ground
+kaprosuchus_saharicus | Kaprosuchus saharicus | Kaprosuchus | Crocodyliform | Carnivore | 380cm | Ground
 kronosaurus_queenslandicus | Kronosaurus queenslandicus | Kronosaurus | Plesiosaur | Carnivore | 1000cm | Swim
 leaellynasaura_amicagraphica | Leaellynasaura amicagraphica | Leaellynasaura | Ornithopod dinosaur | Herbivore | 200cm | Ground
 majungasaurus_crenatissimus | Majungasaurus crenatissimus | Majungasaurus | Theropod dinosaur | Carnivore | 700cm | Ground
@@ -594,7 +594,7 @@ titanoboa_cerrejonensis | Titanoboa cerrejonensis | Titanoboa | Boa | Carnivore 
 titanomyrma_gigantea | Titanomyrma gigantea | Titanomyrma | Ant | Omnivore | 5cm | Ground
 titanonarke_molini | Titanonarke molini | Titanonarke | Ray | Carnivore | 50cm | Swim
 uintatherium_anceps | Uintatherium anceps | Uintatherium | Dinocerate | Herbivore | 400cm | Ground
-urtinotherium_incisivum | Urtinotherium incisivum | Urtinotherium | Rhinocerotoid | Herbivore | 700cm | Ground
+urtinotherium_incisivum | Urtinotherium incisivum | Urtinotherium | Rhinocerotoid | Herbivore | 500cm | Ground
 
 ## Neogene (49)
 acinonyx_pardinensis | Acinonyx pardinensis | Giant Cheetah | Big cat | Carnivore | 180cm | Ground
@@ -608,7 +608,7 @@ australopithecus_afarensis | Australopithecus afarensis | Lucy's Species | Homin
 barbourofelis_fricki | Barbourofelis fricki | Barbourofelis | Nimravid | Carnivore | 190cm | Ground
 carcharodon_hastalis | Carcharodon hastalis | Broad-toothed Mako | Mackerel shark | Carnivore | 600cm | Swim
 ceratogaulus_hatcheri | Ceratogaulus hatcheri | Horned Gopher | Rodent | Herbivore | 30cm | Ground
-chalicotherium_grande | Chalicotherium grande | Chalicotherium | Chalicothere | Herbivore | 300cm | Ground
+anisodon_grande | Anisodon grande | Chalicotherium | Chalicothere | Herbivore | 300cm | Ground
 deinogalerix_koenigswaldi | Deinogalerix koenigswaldi | Giant Moonrat | Gymnure | Carnivore | 60cm | Ground
 deinotherium_giganteum | Deinotherium giganteum | Deinotherium | Proboscidean | Herbivore | 700cm | Ground
 desmostylus_hesperus | Desmostylus hesperus | Desmostylus | Desmostylian | Herbivore | 280cm | Ground

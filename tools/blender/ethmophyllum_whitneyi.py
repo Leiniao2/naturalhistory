@@ -32,9 +32,9 @@ SEED = 5
 # (cup, horn bend (dx, dy) of the rim relative to the tip; the bend is strongest near the tip)
 CUPS = [
     (na.Cup(base=(0.0, 0.0), height=1.55, radii=(0.012, 0.045, 0.08, 0.108, 0.128, 0.142, 0.15, 0.153),
-            wall=0.3, sides=40, septa=20, rings=26, depth=0.5), (-0.36, 0.1)),
+            wall=0.55, sides=40, septa=20, rings=26, depth=0.5), (-0.36, 0.1)),
     (na.Cup(base=(0.2, -0.12), height=0.5, radii=(0.008, 0.025, 0.042, 0.056, 0.066, 0.072, 0.076, 0.077),
-            wall=0.3, sides=24, septa=12, rings=12, depth=0.5), (0.1, -0.05)),
+            wall=0.55, sides=24, septa=12, rings=12, depth=0.5), (0.1, -0.05)),
 ]
 
 STYLE = na.Style(

@@ -47,7 +47,7 @@
     "mapStyle": "Swim", "colonySize": 1, "mapAttack": "Bite",
     "attack": 10, "defense": 5, "hp": 10, "moves": 2,
     "genes": [{"gene": "carnivory", "expression": 0.95}, {"gene": "swimming_speed", "expression": 0.5}, {"gene": "armor_thickness", "expression": 0.4}, {"gene": "vision_acuity", "expression": 0.6}],
-    "description": "A giant mosasaur about 12 metres long from the seas of the Netherlands about 67 million years ago. Its short, very deep and heavily built jaws were lined with thick, blunt-tipped teeth and extra teeth on the roof of the mouth, made for gripping and crushing hard prey. It cracked open sea turtles, ammonites and even other marine reptiles, and its skeletons carry healed wounds from fights."
+    "description": "A giant mosasaur about 10 metres long from the seas of the Netherlands about 67 million years ago. Its short, very deep and heavily built jaws were lined with thick, blunt-tipped teeth and extra teeth on the roof of the mouth, made for gripping and crushing hard prey. It cracked open sea turtles, ammonites and even other marine reptiles, and its skeletons carry healed wounds from fights."
   },
   {
     "id": "hatzegopteryx_thambema", "commonName": "Hatzegopteryx", "scientificName": "Hatzegopteryx thambema", "kingdom": "Animalia",
@@ -57,17 +57,17 @@
     "mapStyle": "Soar", "colonySize": 1, "wingBeat": 0.7, "wingRoot": 0.12, "mapAttack": "Strike",
     "attack": 8, "defense": 3, "hp": 8, "moves": 3,
     "genes": [{"gene": "flight_capability", "expression": 0.9}, {"gene": "carnivory", "expression": 0.85}, {"gene": "vision_acuity", "expression": 0.7}, {"gene": "land_speed", "expression": 0.4}],
-    "description": "A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 66 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull about 3 metres long and a thick, muscular neck. On an island without large predatory dinosaurs, it probably stalked the ground on all fours as the top predator, grabbing dwarf dinosaurs with its huge beak."
+    "description": "A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 70 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull perhaps 1.6-2.5 metres long and a thick, muscular neck. On an island without large predatory dinosaurs, it probably stalked the ground on all fours as the top predator, grabbing dwarf dinosaurs with its huge beak."
   },
   {
     "id": "kaprosuchus_saharicus", "commonName": "Kaprosuchus", "scientificName": "Kaprosuchus saharicus", "kingdom": "Animalia",
     "group": "Crocodyliform", "firstAge": "Cretaceous", "lastAge": "Cretaceous", "habitats": ["Plain", "Wetland"],
     "diet": "Carnivore", "prey": ["Theropod dinosaur", "Ornithopod dinosaur", "Small animals"],
-    "sizeCm": 600, "startingPopulation": 30, "playable": true, "model": "Models/Species/Kaprosuchus",
+    "sizeCm": 380, "startingPopulation": 30, "playable": true, "model": "Models/Species/Kaprosuchus",
     "mapStyle": "Ground", "mapLegs": 2, "mapHip": 0.5, "mapGait": "Run", "colonySize": 1, "mapAttack": "Charge",
     "attack": 8, "defense": 4, "hp": 7, "moves": 2,
     "genes": [{"gene": "carnivory", "expression": 0.9}, {"gene": "land_speed", "expression": 0.6}, {"gene": "armor_thickness", "expression": 0.5}, {"gene": "vision_acuity", "expression": 0.5}],
-    "description": "Nicknamed 'BoarCroc', a 6-metre crocodyliform from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming. Its long, upright legs and forward-facing eyes suggest it ran down prey on land, including small dinosaurs, rather than lurking in the water like a modern crocodile."
+    "description": "Nicknamed 'BoarCroc', a crocodyliform about 3-4 metres long from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming. Its long, upright legs and forward-facing eyes suggest it ran down prey on land, including small dinosaurs, rather than lurking in the water like a modern crocodile."
   },
   {
     "id": "euoplocephalus_tutus", "commonName": "Euoplocephalus", "scientificName": "Euoplocephalus tutus", "kingdom": "Animalia",
@@ -103,11 +103,11 @@
     "id": "patagotitan_mayorum", "commonName": "Patagotitan", "scientificName": "Patagotitan mayorum", "kingdom": "Animalia",
     "group": "Sauropod dinosaur", "firstAge": "Cretaceous", "lastAge": "Cretaceous", "habitats": ["Plain", "Savanna"],
     "diet": "Herbivore",
-    "sizeCm": 3700, "startingPopulation": 10, "playable": true, "model": "Models/Species/Patagotitan",
+    "sizeCm": 3100, "startingPopulation": 10, "playable": true, "model": "Models/Species/Patagotitan",
     "mapStyle": "Ground", "mapLegs": 2, "mapHip": 0.5, "colonySize": 1, "mapAttack": "Ram", "mapDefense": "Brace",
     "attack": 4, "defense": 5, "hp": 15, "moves": 1,
     "genes": [{"gene": "herbivory", "expression": 0.95}, {"gene": "heat_tolerance", "expression": 0.6}, {"gene": "clutch_size", "expression": 0.7}, {"gene": "land_speed", "expression": 0.1}],
-    "description": "One of the largest animals ever to walk the Earth, a titanosaur about 37 metres long and some 55-60 tonnes from Patagonia about 100 million years ago. It is known from the bones of at least six individuals, so its size is better established than that of most giant sauropods. Fully grown, it was simply too big for any predator to bring down, and its sheer bulk was its defence."
+    "description": "One of the largest animals ever to walk the Earth, a titanosaur about 31 metres long and some 50-57 tonnes from Patagonia about 100 million years ago. It is known from the bones of at least six individuals, so its size is better established than that of most giant sauropods. Fully grown, it was simply too big for any predator to bring down, and its sheer bulk was its defence."
   },
   {
     "id": "saltasaurus_loricatus", "commonName": "Saltasaurus", "scientificName": "Saltasaurus loricatus", "kingdom": "Animalia",
@@ -127,7 +127,7 @@
     "mapStyle": "Ground", "mapLegs": 2, "mapHip": 0.55, "colonySize": 2, "mapDefense": "Scatter",
     "attack": 3, "defense": 4, "hp": 14, "moves": 2,
     "genes": [{"gene": "herbivory", "expression": 0.95}, {"gene": "group_defense", "expression": 0.75}, {"gene": "chemoreception", "expression": 0.6}, {"gene": "land_speed", "expression": 0.3}],
-    "description": "The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China about 72 million years ago. It had a long, flat, crestless head with a broad duck-bill and some 1,500 grinding teeth. It lived in large herds, and its great size made adults hard for even tyrannosaurs to bring down."
+    "description": "The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China in the late Cretaceous (Campanian). It had a long, flat, crestless head with a broad duck-bill and some 1,500 grinding teeth. It lived in large herds, and its great size made adults hard for even tyrannosaurs to bring down."
   },
   {
     "id": "protostega_gigas", "commonName": "Protostega", "scientificName": "Protostega gigas", "kingdom": "Animalia",

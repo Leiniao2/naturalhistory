@@ -88,6 +88,14 @@ class IchthyosaurSpec:
     mouth: tuple = (0.08, 0.06, 0.06)
     ring_plates: int = 14
     extra: dict = field(default_factory=dict)
+    # ---- opt-in sleek build (defaults keep the old look; see build() and foil_shell())
+    section_n: float = 2.2              # cross-section superellipse power (2 = a true ellipse, no shoulders)
+    foil_fins: bool = False             # flippers and fluke as separate lofted foils (rounded leading edge,
+                                        # thin trailing edge, elliptical planform, rounded tips; a two-lobed
+                                        # crescent fluke) instead of flat slabs fused into the body
+    fin_thick: float = 0.17             # foil thickness / chord at the flipper root
+    fin_curve: float = 0.45             # how far the flipper tip trails back (fraction of root chord per length)
+    fin_res: tuple = (26, 12)           # foil stations along the span, points per foil side
 
 
 # ---------------------------------------------------------------- generic tools
@@ -189,6 +197,45 @@ def paddle_outline(length, chord, shape, n=12):
     return lead[:-1] + [tip] + list(reversed(trail[:-1]))
 
 
+def foil_y(x, t):
+    """Half-thickness of a symmetric NACA 00xx foil at chord fraction x (closed trailing edge)."""
+    return 5.0 * t * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x ** 2 + 0.2843 * x ** 3 - 0.1036 * x ** 4)
+
+
+def foil_shell(station, cdir, nrm, n_span=26, n_side=12, root_inset=None):
+    """Closed lofted wing: station(t) -> (leading-edge point, chord, thickness ratio) for t = 0
+    (root) .. 1 (tip); sections lie in the (cdir, nrm) plane, cosine-spaced so the leading edge
+    is round and the trailing edge thin. The root is capped flat (bury it in the body); the tip
+    closes to a point, rounded by the planform."""
+    bm = bmesh.new()
+    xs = [0.5 - 0.5 * math.cos(math.pi * k / n_side) for k in range(n_side + 1)]   # 0 .. 1
+    ring_x = xs + list(reversed(xs[1:-1]))
+    sides = [1] * (n_side + 1) + [-1] * (n_side - 1)
+    rings = []
+    for i in range(n_span + 1):
+        t = i / n_span
+        le, c, tr = station(min(t, 0.999))
+        if root_inset is not None and i == 0:
+            le = le + root_inset
+        if i == n_span or c < 1e-4:
+            rings.append([bm.verts.new(le + cdir * (c * 0.4))])
+            break
+        rings.append([bm.verts.new(le + cdir * (x * c) + nrm * (sd * foil_y(x, tr) * c))
+                      for x, sd in zip(ring_x, sides)])
+    m = len(rings[0])
+    for a, b in zip(rings, rings[1:]):
+        if len(b) == 1:
+            for k in range(m):
+                bm.faces.new([a[k], a[(k + 1) % m], b[0]])
+        else:
+            for k in range(m):
+                j = (k + 1) % m
+                bm.faces.new([a[k], a[j], b[j], b[k]])
+    bm.faces.new(list(reversed(rings[0])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
 def basis(u, v, n):
     """3x3 matrix whose columns are u, v, n (maps a local x/y/z shell into that frame)."""
     return Matrix((u, v, n)).transposed()
@@ -233,7 +280,8 @@ class Ichthyosaur:
             z -= math.tan(math.radians(s.tail_bend)) * d * nh.smoothstep(0.0, 0.08, d)
         return z
 
-    def section(self, y, a, n=2.2):
+    def section(self, y, a, n=None):
+        n = self.s.section_n if n is None else n
         c, s_ = math.cos(a), math.sin(a)
         x = self.w(y) * math.copysign(abs(c) ** (2.0 / n), c)
         hz = self.ht(y) if s_ >= 0 else self.hb(y)
@@ -260,6 +308,58 @@ class Ichthyosaur:
             lead = 1.0 if u < chord * 0.15 else 0.80
             th.append(max(0.040, chord * 0.42 * (1.0 - 0.6 * t) * lead))
         return fin_slab(pts, th, frame)
+
+    def flipper_frame(self, sign, root, droop, sweep):
+        y_root, length, chord = root
+        dr, sw = math.radians(droop), math.radians(sweep)
+        span = Vector((sign * math.cos(dr) * math.cos(sw), math.sin(sw), -math.sin(dr) * math.cos(sw))).normalized()
+        cdir = Vector((0.0, 1.0, 0.0))
+        cdir = (cdir - span * cdir.dot(span)).normalized()
+        nrm = cdir.cross(span).normalized()
+        yc = y_root + chord * 0.25
+        origin = Vector((sign * self.w(yc) * 0.55, y_root, self.zc(yc) - self.hb(yc) * 0.45))
+        return origin, span, cdir, nrm
+
+    def flipper_foil(self, sign, root, shape, droop, sweep):
+        """A long, narrow ichthyosaur flipper: elliptical planform that bulges a little behind the
+        root (shape), narrows to a rounded tip and trails back (fin_curve); NACA-style foil section.
+        The root ring is buried in the body."""
+        _y, length, chord = root
+        origin, span, cdir, nrm = self.flipper_frame(sign, root, droop, sweep)
+        s = self.s
+
+        def station(t):
+            c = chord * (1.0 + shape * math.sin(math.pi * min(1.0, t * 1.25))) * math.sqrt(max(0.0, 1.0 - t ** 2.2))
+            le = origin + span * (t * length) + cdir * (chord * s.fin_curve * t * t - c * 0.25)
+            return le, c, s.fin_thick * (1.0 - 0.35 * t)
+        return foil_shell(station, cdir, nrm, s.fin_res[0], s.fin_res[1], root_inset=span * (-0.02))
+
+    def fluke_foil(self):
+        """Crescent fluke from two lofted foil lobes in the vertical plane, swept back from the tail
+        stock; the leading edges are convex and the trailing edges meet in a notch, so the outline
+        is a crescent. Lower lobe longer (the tail axis turns down into it, as in ichthyosaurs)."""
+        s = self.s
+        y0 = s.y_ped - 0.03
+        root = Vector((0.0, y0, self.zc(y0)))
+        lift = (self.zc(s.y_bend) - root.z) * 0.55
+        shells = []
+        for up, L in ((1.0, s.fluke_up), (-1.0, s.fluke_down)):
+            tip = Vector((0.0, y0 + s.fluke_sweep, root.z + up * L + lift))
+            span = (tip - root)
+            Ls = span.length
+            span.normalize()
+            cdir = Vector((0.0, 1.0, 0.0))
+            cdir = (cdir - span * cdir.dot(span)).normalized()
+            nrm = Vector((1.0, 0.0, 0.0))
+            c0 = s.fluke_chord + 0.05
+
+            def station(t, span=span, cdir=cdir, Ls=Ls, c0=c0):
+                c = c0 * (1.0 - t ** 1.3) ** 0.85 + 0.003   # narrowing to a fairly sharp, swept tip
+                # leading edge bowed forward (convex) so the lobe curves back into a crescent
+                le = root + span * (t * Ls) - cdir * (c0 * 0.55 + s.fluke_lunate * Ls * math.sin(math.pi * t) * 0.6)
+                return le + cdir * (c0 * 0.55 - c * 0.55), c, 0.16 * (1.0 - 0.3 * t)
+            shells.append(foil_shell(station, cdir, nrm, s.fin_res[0], s.fin_res[1]))
+        return shells
 
     def dorsal(self):
         s = self.s
@@ -400,17 +500,25 @@ def build(spec):
     parts = nh.MeshBuilder()
     parts.add(loft(-1.0, spec.y_ped + 0.02, 140, 40, ich.section), grey)
     for sg in (-1, 1):
-        parts.add(ich.flipper(sg, spec.fore, spec.fore_shape, spec.fore_droop, spec.fore_sweep), grey)
-        parts.add(ich.flipper(sg, spec.hind, spec.hind_shape, spec.hind_droop, spec.hind_sweep), grey)
+        if not spec.foil_fins:
+            parts.add(ich.flipper(sg, spec.fore, spec.fore_shape, spec.fore_droop, spec.fore_sweep), grey)
+            parts.add(ich.flipper(sg, spec.hind, spec.hind_shape, spec.hind_droop, spec.hind_sweep), grey)
         parts.add(ich.orbit(sg), grey)
     if spec.dorsal:
         parts.add(ich.dorsal(), grey)
-    parts.add(ich.fluke(), grey)
+    if not spec.foil_fins:
+        parts.add(ich.fluke(), grey)
     fused = parts.fuse(voxel=spec.voxel, smooth=6, smooth_factor=0.5, max_tris=spec.max_tris)
     ich.groove_mouth(fused)
 
     mb = nh.MeshBuilder()
     mb.add(fused, ich.colour)
+    if spec.foil_fins:   # thin foils survive only as their own shells (a voxel remesh would fatten them)
+        for sg in (-1, 1):
+            mb.add(ich.flipper_foil(sg, spec.fore, spec.fore_shape, spec.fore_droop, spec.fore_sweep), spec.fin)
+            mb.add(ich.flipper_foil(sg, spec.hind, spec.hind_shape, spec.hind_droop, spec.hind_sweep), spec.fin)
+        for lobe in ich.fluke_foil():
+            mb.add(lobe, spec.fin)
     for sg in (-1, 1):
         ich.eye(mb, sg)
         ich.nostril(mb, sg)

@@ -19,6 +19,7 @@ Output: Assets/Resources/Models/Species/Tulerpeton.fbx (Ground: pivot on the gro
 facing -Y).
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -37,7 +38,7 @@ def tail_fins(sp, spine):
     out = []
     s0, s1 = spine.s_trunk + sp.tail_len * 0.15, spine.s_end * 0.995
     n = 24
-    for sign, hmax in ((1, 0.045), (-1, 0.028)):
+    for sign, hmax in ((1, 0.036), (-1, 0.024)):
         bm = bmesh.new()
         col = bm.loops.layers.color.new("Col")
         base, edge = [], []
@@ -66,20 +67,46 @@ def tail_fins(sp, spine):
     return out
 
 
+# Proportions after the Bogdanov restoration (Commons "Tulerpeton12DB") and the
+# Ichthyostega/Acanthostega-like body plan (Lebedev & Coates 1995): a stocky, round-bodied
+# trunk (depth ~0.13 of the length, width ~0.15), a broad, flat, round-snouted head with
+# eyes on top, short robust limbs with broad six-toed feet, and a deep tail with fin folds.
 SPEC = tp.Spec(
     name="Tulerpeton",
-    head_len=0.17, head_w=0.070, head_h=0.026, snout=0.50,
-    neck_len=0.03, neck_r=0.055,
-    trunk_len=0.42, trunk_r=0.072, trunk_h=0.72,
-    tail_len=0.55, tail_r=0.036, tail_fin=1.5, tail_curve=0.14,
-    leg_r=0.016, front=(0.075, 0.080), hind=(0.085, 0.085), foot=0.042, toes=6,
+    head_len=0.18, head_w=0.084, head_h=0.046, snout=0.62,
+    neck_len=0.03, neck_r=0.078,
+    trunk_len=0.42, trunk_r=0.090, trunk_h=0.84,
+    tail_len=0.55, tail_r=0.052, tail_fin=1.7, tail_curve=0.12, body_z=0.098,
+    leg_r=0.022, front=(0.072, 0.072), hind=(0.082, 0.076), foot=0.052, toes=6,
     back=(0.30, 0.29, 0.18), flank=(0.50, 0.48, 0.32), belly=(0.84, 0.78, 0.58),
-    pattern="blotches", pattern_col=(0.10, 0.10, 0.06), pattern_scale=0.8,
-    head_col=(0.33, 0.31, 0.20), iris=(0.80, 0.62, 0.18), eye_r=0.012, eye_at=0.58, eye_up=0.75,
-    teeth=9, tooth_len=0.006, lateral_line=True,
-    voxel=0.006, max_tris=6000,
+    pattern="blotches", pattern_col=(0.10, 0.10, 0.06), pattern_scale=1.3,
+    head_col=(0.33, 0.31, 0.20), iris=(0.80, 0.62, 0.18), eye_r=0.013, eye_at=0.55, eye_up=0.85,
+    teeth=9, tooth_len=0.004, lateral_line=False,
+    voxel=0.0055, max_tris=10000,
     extra=[tail_fins],
 )
 
+_rx0, _rz0 = tp.Spine.rx, tp.Spine.rz
+
+
+def _barrel(self, s):
+    """Trunk swells towards mid-body and narrows to the shoulders and hips, so the top
+    view is a rounded spindle, not a parallel-sided tube (Tulerpeton only)."""
+    p = self.sp
+    u = (s - self.s_neck) / p.trunk_len
+    if 0.0 < u < 1.0:
+        return 1.0 + 0.16 * math.sin(math.pi * u) ** 1.5 - 0.05
+    return 1.0
+
+
+def _rx(self, s):
+    return _rx0(self, s) * _barrel(self, s)
+
+
+def _rz(self, s):
+    return _rz0(self, s) * (1.0 + 0.6 * (_barrel(self, s) - 1.0))
+
+
 if __name__ == "__main__":
+    tp.Spine.rx, tp.Spine.rz = _rx, _rz  # local to this run
     tp.run(SPEC)

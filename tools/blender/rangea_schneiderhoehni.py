@@ -29,7 +29,7 @@ import nh_model as nh  # noqa: E402
 import nh_fish as nf  # noqa: E402
 
 VANES = 6             # vanes around the central axis
-HEIGHT = 1.6          # base to tip
+HEIGHT = 0.15         # base to tip (sizeCm 15; fossils centimetre- to decimetre-scale)
 PRIMARIES = 7         # primary branches per vane
 ROWS_PER = 5          # grid rows per primary branch (furrow, rise, crest, fall)
 SECONDARIES = 5       # secondary branches along each primary
@@ -70,7 +70,7 @@ def vane(length, width, thick, primaries, z0, off):
             v = (s + SLANT * (0.25 * u + 0.75 * u ** 2.2)) / primaries
             vc = max(0.0, min(1.0, v))
             w = vane_width(vc, width)
-            x = 0.018 + u * w
+            x = 0.011 * HEIGHT + u * w
             z = z0 + vc * length
             env = math.sqrt(max(0.0, 1.0 - u ** 2.0)) * (1.0 - 0.35 * u) * (w / width) ** 0.5
             prim = 0.5 - 0.5 * math.cos(p * math.tau)                  # 0 in the furrow, 1 on the crest
@@ -102,9 +102,10 @@ def vane(length, width, thick, primaries, z0, off):
                     bm.faces.new(list(dict.fromkeys(quad)))
                 except ValueError:
                     pass
-    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
-    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-6)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-7)
+    # the winding above already faces out (front -Y, back +Y); recalc_face_normals on this thin
+    # shell flipped patches of faces (dark blotches)
     vcol = {v: vcol.get(v, BLADE) for v in bm.verts}
     return bm, vcol
 
@@ -131,7 +132,7 @@ def build():
                            deform=lambda n: 1.0 + 0.06 * noise.noise(n * 3.0)), BASE)
     obj = mb.to_object("Rangea", roughness=0.7)
     for v in obj.data.vertices:  # flatten the buried underside of the base
-        v.co.z = max(v.co.z, -0.012)
+        v.co.z = max(v.co.z, -0.0012)
     nh.ground_to_zero(obj)
     return obj
 

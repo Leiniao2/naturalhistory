@@ -33,28 +33,40 @@ EYE = (0.05, 0.04, 0.03)
 def build():
     mb = nh.MeshBuilder()
     pts = [(0, -0.6 + 1.3 * i / 16, 0) for i in range(17)]
-    radii = [0.06, 0.075, 0.07, 0.065, 0.065, 0.066, 0.066, 0.065, 0.062, 0.058, 0.053, 0.047, 0.04, 0.033, 0.025, 0.015, 0.0]
-    mb.add(nh.tube(pts, radii, sides=12, scale_xy=(1.0, 0.85)),
+    radii = [0.055, 0.07, 0.09, 0.105, 0.113, 0.117, 0.117, 0.113, 0.106, 0.096, 0.084, 0.07, 0.056, 0.042, 0.029, 0.016, 0.0]
+    mb.add(nh.tube(pts, radii, sides=20, scale_xy=(1.0, 0.85)),
            lambda co, n: nh.lerp(GUT, BODY, nh.smoothstep(0.01, 0.035, abs(co.x)) * 0.6 + 0.4 * nh.smoothstep(-0.5, 0.5, n.z)))
-    mb.add(nh.uv_ellipsoid((0, -0.62, 0.0), (0.08, 0.07, 0.065), segments=14, rings=8), BODY)
-    # lateral fins and tail fin
+    mb.add(nh.uv_ellipsoid((0, -0.62, 0.0), (0.085, 0.075, 0.07), segments=18, rings=10), BODY)
+    # fins (not preserved; inferred from living arrow worms): one pair of thin, leaf-shaped
+    # lateral fins on the rear trunk and a rounded, spatulate tail fin round the tail tip
     for s in (-1, 1):
-        f = nh.flat_panel([(0, 0.15, 0), (0.1, 0.25, 0), (0.12, 0.38, 0), (0.0, 0.48, 0)], thickness=0.008)
+        out = []
+        for k in range(19):
+            u = k / 18
+            y = 0.12 + 0.36 * u
+            r = 0.09 - 0.05 * u                      # body radius there
+            out.append((r * 0.7 + 0.085 * math.sin(math.pi * u) ** 0.8 * (1.15 - 0.4 * u), y, 0))
+        for k in range(17, 0, -1):
+            u = k / 18
+            out.append((0.02, 0.12 + 0.36 * u, 0))
+        f = nh.flat_panel(out, thickness=0.006)
         ec.mirror(f, s)
-        nh.transform(f, Matrix.Translation((s * 0.03, 0, 0)))
-        mb.add(f, FIN, smooth=False)
-    tail = nh.flat_panel([(0, 0.62, 0), (-0.13, 0.72, 0), (-0.1, 0.84, 0), (0, 0.8, 0), (0.1, 0.84, 0), (0.13, 0.72, 0)], thickness=0.008)
-    mb.add(tail, FIN, smooth=False)
+        mb.add(f, lambda co, n: nh.lerp(FIN, GUT, 0.25 * nh.smoothstep(0.08, 0.14, abs(co.x))))
+    tail = []
+    for k in range(25):
+        a = math.radians(-70 + 320 * k / 24)
+        tail.append((0.085 * math.sin(a), 0.71 + 0.075 * math.cos(a) * (1 if math.cos(a) > 0 else 1.6), 0))
+    mb.add(nh.flat_panel(tail, thickness=0.006), FIN)
     # grasping spine crown: two fans curving forward and in
     for s in (-1, 1):
         for k in range(25):
-            a = math.radians(-80 + 160 * k / 24)
+            a = math.radians(-60 + 120 * k / 24)
             root = Vector((s * 0.05, -0.64, 0.0)) + Vector((0, 0, math.sin(a) * 0.05)) + Vector((s * 0.01 * math.cos(a), 0, 0))
-            out = Vector((s * math.cos(a) * 0.7, -0.35, math.sin(a) * 0.9)).normalized()
-            ln = 0.2 + 0.05 * math.cos(a)
-            tip = root + out * ln * 0.75 + Vector((-s * ln * 0.25, -ln * 0.45, -math.sin(a) * ln * 0.15))
+            out = Vector((s * math.cos(a) * 0.95, -0.4, math.sin(a) * 0.75)).normalized()
+            ln = 0.13 + 0.1 * math.cos(a * 1.3)
+            tip = root + out * ln * 0.75 + Vector((-s * ln * 0.3, -ln * 0.45, -math.sin(a) * ln * 0.25))
             mid = root + out * ln * 0.6
-            mb.add(nh.tube(kit.curve(root, mid, tip, 4), [0.008, 0.007, 0.005, 0.003, 0.0], sides=4),
+            mb.add(nh.tube(kit.curve(root, mid, tip, 4), [0.0065, 0.0055, 0.004, 0.0025, 0.0], sides=5),
                    lambda co, n, r=root, ln=ln: nh.lerp(SPINE, SPINE_TIP, nh.smoothstep(0.1, 0.25, (co - r).length)), smooth=False)
         mb.add(nh.ellipsoid((s * 0.035, -0.6, 0.055), (0.012, 0.012, 0.01), subdivisions=1), EYE)
     return ec.centre(mb.to_object("Capinatator", roughness=0.35))

@@ -29,13 +29,13 @@ MACRO = 2          # the third segment's spines are macropleural
 SPEC = tri.Spec(
     name="Olenellus",
     length=1.5, segments=PROTHORAX + 1, ceph_frac=0.37, pyg_frac=0.035,
-    ceph_w=0.62, thorax_w=0.53, thorax_w_back=0.24, pyg_w=0.06,
+    ceph_w=0.62, thorax_w=0.53, thorax_w_back=0.18, pyg_w=0.06,
     ceph_p=2.0, ceph_q=2.0, pyg_p=1.6, pyg_q=1.6,
     dome=0.07, axis_frac=0.24, axis_h=0.06, pyg_axis=0.8, pyg_ribs=0,
     glab_w=0.19, glab_front=1.7, glab_len=0.86, glab_h=0.13, glab_furrows=3,
     eye_size=1.0, eye_x=0.28, eye_y=0.40, eye_h=0.025,
     genal_spine=0.62, genal_spread=0.12, genal_r=0.038, border=0.12, antenna=0.17,
-    pleural_spine=0.2, pleural_grow=0.55, pleural_r=0.02,
+    pleural_spine=0.22, pleural_grow=0.12, pleural_r=0.02,
     rows_ceph=14, rows_seg=3, rows_pyg=4, cols=18,
     shell=(0.40, 0.38, 0.30), shell_light=(0.56, 0.53, 0.43),
     axis=(0.29, 0.26, 0.19), groove=(0.15, 0.14, 0.11), eye=(0.07, 0.07, 0.06),
@@ -135,15 +135,17 @@ def build(s):
             y = body.y_ceph + body.seg * (k + 0.5)
             w = body.half_width(y)
             f = k / (PROTHORAX - 1)
+            # chord leaves the pleura obliquely, then the spine bows forward-out so its tip
+            # hooks back parallel to the body (sickle, as on Olenellus fossils)
             if k == MACRO:
-                L, a = 0.74, math.radians(79)
+                L, a, bow = 0.74, math.radians(72), 0.12
             else:
-                L, a = s.pleural_spine * (1.0 + s.pleural_grow * f), math.radians(62 + 22 * f)
+                L, a, bow = s.pleural_spine * (1.0 + s.pleural_grow * f), math.radians(48 + 32 * f), 0.2
             d = Vector((sx * math.cos(a), math.sin(a), -0.04))
             base = Vector((sx * (w - 0.04), y, body.height(sx * (w - 0.04), y) * 0.5))
             r = s.pleural_r * (1.35 if k == MACRO else 1.0)
-            mb.add(tri.spine(base, base + d * L, r, bend=(sx * 0.03 * L, -0.07 * L, 0), sides=4), sc,
-                   smooth=False)
+            perp = Vector((sx * math.sin(a), -math.cos(a), 0.0))
+            mb.add(tri.curved_spine(base, base + d * L, r, perp * (bow * L), sides=5), sc)
 
         # long crescent eye lobes, from the frontal glabellar lobe back along the glabella
         ex, ey = body.eyes()[0 if sx < 0 else 1]

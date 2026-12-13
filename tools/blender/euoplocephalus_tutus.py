@@ -24,6 +24,24 @@ import nh_cre_core as cc  # noqa: E402
 import nh_cre_dino as dn  # noqa: E402
 import nh_cre_armour as ar  # noqa: E402
 
+# The builder's trunk is only three rows (hip, mid, chest) at one height: a flat-topped, slab-sided
+# box. This species script swaps in its own trunk rows (low arched back, egg-shaped section, a
+# broad oval from above, widest over the hips) when the spec carries `_trunk`; nh_cre_armour reads
+# the same rows, so the plates follow. Specs without `_trunk` are unaffected.
+_orig_rows = dn._axis_rows
+
+
+def _rows(s):
+    rows = _orig_rows(s)
+    tr = getattr(s, "_trunk", None)
+    if not tr:
+        return rows
+    return ([r for r in rows if r[0] > s.hip_y + 1e-6] + list(tr) +
+            [r for r in rows if r[0] < s.chest_y - 1e-6])
+
+
+dn._axis_rows = _rows
+
 BACK = (0.30, 0.28, 0.18)
 FLANK = (0.42, 0.38, 0.26)
 BELLY = (0.74, 0.68, 0.52)
@@ -38,21 +56,25 @@ def make():
     s = dn.DinoSpec(
         name="Euoplocephalus",
         paint=dn.make_paint(BACK, FLANK, BELLY, stripe=(0.20, 0.18, 0.12), freq=14.0, stripe_amt=0.5),
-        hip_y=0.28, hip_z=0.36, body_len=0.62, torso_w=0.30, torso_h=0.21, belly=0.0, chest_dz=-0.02,
-        tail_len=0.70, tail_r=0.42, tail_droop=-0.05, tail_flat=1.5,
-        neck_len=0.06, neck_rise=-0.02, neck_r=0.10, neck_s=0.0,
-        head_rows=[(0.0, 0.0, 0.11, 0.07), (-0.05, -0.005, 0.11, 0.07), (-0.11, -0.02, 0.085, 0.055),
-                   (-0.16, -0.04, 0.055, 0.04), (-0.18, -0.05, 0.0, 0.0)],
-        head_len=0.18, head_h=0.07, head_w=0.11,
+        hip_y=0.28, hip_z=0.33, body_len=0.62, torso_w=0.30, torso_h=0.21, belly=0.0, chest_dz=-0.02,
+        tail_len=0.80, tail_r=0.58, tail_droop=-0.05, tail_flat=1.5,
+        neck_len=0.10, neck_rise=0.0, neck_r=0.07, neck_s=0.035,
+        # skull 411 mm long x 478 mm wide (AMNH 5403, Wikipedia): ~0.08 L long, ~0.09 L wide
+        head_rows=[(0.0, 0.0, 0.078, 0.055), (-0.045, -0.005, 0.08, 0.053), (-0.09, -0.02, 0.066, 0.043),
+                   (-0.125, -0.032, 0.048, 0.032), (-0.14, -0.037, 0.0, 0.0)],
+        head_len=0.14, head_h=0.055, head_w=0.08,
         leg_r=0.08, leg_type="column", leg_x=0.04, toes=4, toe_len=0.04, toe_r=0.02, claw=0.01, stride=0.04,
         fore="leg", fore_type="bent", arm_r=0.06, fore_toes=5, shoulder_dy=0.06,
         eye_r=0.012, eye_pos=(-0.07, 0.025, 0.85), eye_col=(0.65, 0.45, 0.15), scales=0.002, voxel=0.01,
         max_tris=12000,
     )
+    # broad, flat, low-slung torso (Wikipedia: ~1.2-1.4 m high for 5.3 m)
+    s._trunk = [(0.28, 0.34, 0.27, 0.165), (0.16, 0.342, 0.31, 0.18), (0.02, 0.336, 0.31, 0.185),
+                (-0.12, 0.322, 0.28, 0.175), (-0.24, 0.305, 0.24, 0.16), (-0.34, 0.285, 0.19, 0.145)]
     # tail club: two big lateral knobs and a terminal one
     tip_c, _ = dn.tail_point(s, 0.9)
-    s.blobs.append(((0.05, tip_c.y - 0.01, tip_c.z), (0.065, 0.075, 0.045), True))
-    s.blobs.append(((0, tip_c.y + 0.05, tip_c.z), (0.04, 0.04, 0.035), False))
+    s.blobs.append(((0.05, tip_c.y - 0.01, tip_c.z), (0.075, 0.07, 0.034), True))
+    s.blobs.append(((0, tip_c.y + 0.05, tip_c.z), (0.045, 0.045, 0.03), False))
     hb = s.head_base
 
     def crisp(mb, s):
@@ -74,10 +96,10 @@ def make():
         dn.mark(mb, lambda f, c: f.calc_center_median().y > club_y + 0.03)
         # horn-like corners at the back of the skull and the beak
         for sx in (1, -1):
-            p = Vector((sx * 0.10, hb.y + 0.01, hb.z + 0.035))
+            p = Vector((sx * 0.072, hb.y + 0.01, hb.z + 0.028))
             tip = p + Vector((sx * 0.04, 0.03, 0.01))
             dn.horn(mb, cc.cone(p, tip, 0.018, sides=6), p, tip, SPIKE, SPIKE_TIP)
-        mb.add(nh.ellipsoid((0, hb.y - 0.165, hb.z - 0.045), (0.045, 0.025, 0.02), subdivisions=2), (0.2, 0.18, 0.15))
+        mb.add(nh.ellipsoid((0, hb.y - 0.132, hb.z - 0.034), (0.036, 0.02, 0.016), subdivisions=2), (0.2, 0.18, 0.15))
     s.crisp = crisp
     # club painted bone-coloured
     club_y = tip_c.y - 0.08

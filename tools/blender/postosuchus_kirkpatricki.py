@@ -51,7 +51,7 @@ CLAW = (0.10, 0.08, 0.06)
 EYE = (0.84, 0.58, 0.12)
 PUPIL = (0.02, 0.02, 0.02)
 
-LIFT = 0.10   # raises body/neck/head above the original layout so the legs get longer
+LIFT = -0.02  # lowers body/neck/head: the skeletal (TTUP 9000) stands only 0.255 L tall at the hips
 
 
 # ---------------------------------------------------------------- geometry helpers
@@ -163,10 +163,10 @@ TORSO = L([
     ((0.0, -0.60, 0.565), 0.072, 0.088),
     ((0.0, -0.54, 0.550), 0.085, 0.105),
     ((0.0, -0.47, 0.525), 0.105, 0.128),
-    ((0.0, -0.38, 0.495), 0.130, 0.165),
-    ((0.0, -0.25, 0.480), 0.150, 0.190),
-    ((0.0, -0.08, 0.485), 0.155, 0.190),
-    ((0.0, 0.08, 0.505), 0.145, 0.170),
+    ((0.0, -0.38, 0.505), 0.128, 0.150),
+    ((0.0, -0.25, 0.495), 0.145, 0.170),
+    ((0.0, -0.08, 0.500), 0.150, 0.170),
+    ((0.0, 0.08, 0.512), 0.142, 0.158),
     ((0.0, 0.22, 0.520), 0.132, 0.150),
     ((tail_x(0.36), 0.36, 0.510), 0.100, 0.115),
     ((tail_x(0.52), 0.52, 0.480), 0.076, 0.087),
@@ -226,10 +226,10 @@ def limbs(b):
     for s, ph in ((1, 1.0), (-1, -1.0)):
         # forelimb: shorter, columnar, straight under the shoulder
         sh = Vector((s * 0.115, -0.36, 0.43 + LIFT))
-        el = Vector((s * 0.150, -0.33 + 0.02 * ph, 0.28))
-        wr = Vector((s * 0.148, -0.38 - 0.05 * ph, 0.065))
+        el = Vector((s * 0.150, -0.33 + 0.02 * ph, 0.235))
+        wr = Vector((s * 0.148, -0.38 - 0.05 * ph, 0.06))
         b.add(oriented((s * 0.11, -0.35, 0.44 + LIFT), (0.075, 0.12, 0.13), pitch=-15), LEG)
-        b.add(nh.tube([sh, sh.lerp(el, 0.5), el], [0.074, 0.062, 0.050], sides=14), LEG)
+        b.add(nh.tube([sh, sh.lerp(el, 0.5), el], [0.066, 0.056, 0.046], sides=14), LEG)
         b.add(oriented(el, (0.048, 0.052, 0.050)), LEG)
         b.add(nh.tube([el, el.lerp(wr, 0.45), wr], [0.048, 0.042, 0.032], sides=12), LEG)
         hand = Vector((wr.x, wr.y - 0.035, 0.024))
@@ -238,10 +238,10 @@ def limbs(b):
         LEG_DATA.append((s, hand, (-28, -12, 2, 16, 30), (0.036, 0.046, 0.050, 0.044, 0.030), 0.012))
         # hind limb: long and strong, knee forward, ankle back
         hip = Vector((s * 0.120, 0.22, HIP_Z - 0.03))
-        kn = Vector((s * 0.160, 0.13 - 0.06 * ph, 0.34))
-        an = Vector((s * 0.158, 0.27 - 0.08 * ph, 0.095))
-        b.add(oriented((s * 0.115, 0.22, HIP_Z - 0.06), (0.090, 0.18, 0.17), pitch=25), LEG)  # thigh
-        b.add(nh.tube([hip, hip.lerp(kn, 0.5), kn], [0.090, 0.075, 0.056], sides=14), LEG)
+        kn = Vector((s * 0.160, 0.13 - 0.06 * ph, 0.28))
+        an = Vector((s * 0.158, 0.27 - 0.08 * ph, 0.085))
+        b.add(oriented((s * 0.115, 0.22, HIP_Z - 0.06), (0.085, 0.17, 0.15), pitch=25), LEG)  # thigh
+        b.add(nh.tube([hip, hip.lerp(kn, 0.5), kn], [0.082, 0.068, 0.052], sides=14), LEG)
         b.add(oriented(kn, (0.056, 0.058, 0.058)), LEG)
         b.add(nh.tube([kn, kn.lerp(an, 0.5), an], [0.056, 0.046, 0.034], sides=12), LEG)
         b.add(oriented(kn.lerp(an, 0.3) + Vector((0, 0.02, 0)), (0.048, 0.06, 0.08), pitch=-30), LEG)  # calf
@@ -255,14 +255,16 @@ def limbs(b):
 def toes(b):
     out = []
     for s, palm, angs, lens, r in LEG_DATA:
-        for ang, ln in zip(angs, lens):
+        hand = len(angs) == 5
+        for i, (ang, ln) in enumerate(zip(angs, lens)):
             a = math.radians(ang)
             d = Vector((s * math.sin(a), -math.cos(a), 0.0))
             base = palm + d * 0.03
             tip = base + d * ln + Vector((0, 0, -0.008))
             b.add(nh.tube([base, base + d * ln * 0.55 + Vector((0, 0, 0.004)), tip], [r, r * 0.85, r * 0.62],
                           sides=8), LEG)
-            out.append((tip, d, r))
+            if not hand or i == 0:   # only the first finger of the hand bore a claw
+                out.append((tip, d, r))
     return out
 
 
@@ -308,13 +310,13 @@ def sculpt(bm):
 def body_paint(co, n):
     c = nh.lerp(BELLY, FLANK, nh.smoothstep(-0.7, -0.15, n.z))
     c = nh.lerp(c, BACK, nh.smoothstep(0.2, 0.85, n.z))
-    if co.z < 0.30:
-        c = nh.lerp(LEG, c, nh.smoothstep(0.12, 0.30, co.z))
+    if co.z < 0.20:
+        c = nh.lerp(LEG, c, nh.smoothstep(0.08, 0.20, co.z))
     # faint dark bands across the flanks and tail
     if co.y > -0.5:
         wob = noise.noise(co * 5.0) * 1.2
         band = 0.5 + 0.5 * math.sin(co.y * 22.0 + wob)
-        side = nh.smoothstep(-0.35, 0.2, n.z) * nh.smoothstep(0.25, 0.40, co.z)
+        side = nh.smoothstep(-0.35, 0.2, n.z) * nh.smoothstep(0.15, 0.30, co.z)
         c = nh.lerp(c, STRIPE, 0.45 * nh.smoothstep(0.7, 0.92, band) * side)
     if co.y < -0.58:
         f = nh.smoothstep(-0.58, -0.75, co.y) * nh.smoothstep(-0.5, 0.2, n.z) * (1.0 - nh.smoothstep(0.4, 0.9, n.z))
@@ -422,6 +424,26 @@ def claws(mb, tips):
 
 # ---------------------------------------------------------------- build / preview
 
+HEAD_K = 0.85     # skull 0.13 L in the holotype skeletal (old model 0.175 L)
+HEAD_PIVOT = Vector((0.0, -0.56, 0.52 + LIFT))
+HEAD_DROP = 0.02
+TAIL_Y0, TAIL_K = 0.42, 1.45   # tail 0.53 L (acetabulum to tip) in the skeletal
+
+
+def warp(obj):
+    """Smooth whole-mesh warp: smaller head, longer tail (teeth, eyes and plates follow)."""
+    for v in obj.data.vertices:
+        co = v.co.copy()
+        w = nh.smoothstep(-0.44, -0.60, co.y)
+        k = 1.0 - (1.0 - HEAD_K) * w
+        co = HEAD_PIVOT + (co - HEAD_PIVOT) * k
+        co.z -= HEAD_DROP * w
+        if co.y > TAIL_Y0:
+            t = co.y - TAIL_Y0
+            co.y = TAIL_Y0 + t * TAIL_K
+        v.co = co
+    obj.data.update()
+
 def build():
     LEG_DATA.clear()
     b = nh.MeshBuilder()
@@ -431,7 +453,7 @@ def build():
     for sx in (1, -1):
         b.add(oriented((sx * 0.055, -0.605, 0.57 + LIFT), (0.04, 0.06, 0.06)), FLANK)     # jaw muscles
         b.add(oriented((sx * 0.052, EYE_Y, row_at(SKULL_ROWS, EYE_Y)[0] - 0.04), (0.026, 0.04, 0.022)), FLANK)  # brow
-        b.add(oriented((sx * 0.08, -0.33, 0.44 + LIFT), (0.09, 0.14, 0.15)), FLANK)       # chest
+        b.add(oriented((sx * 0.08, -0.33, 0.46 + LIFT), (0.085, 0.14, 0.125)), FLANK)       # chest
         b.add(oriented((sx * 0.08, 0.42, 0.50 + LIFT), (0.06, 0.20, 0.09)), FLANK)        # tail-base muscle
     limbs(b)
     claw_tips = toes(b)
@@ -453,6 +475,7 @@ def build():
     head_details(mb)
     claws(mb, claw_tips)
     obj = mb.to_object(NAME, roughness=0.65)
+    warp(obj)
     nh.ground_to_zero(obj)
     zs = [v.co.z for v in obj.data.vertices]
     print(f"  height {max(zs):.3f}, hip {HIP_Z:.3f} -> hip fraction {HIP_Z / max(zs):.2f}")
@@ -462,7 +485,7 @@ def build():
 def render_head(path):
     scene = bpy.context.scene
     cam = scene.camera
-    head = Vector((0.0, -0.78, 0.54 + LIFT))
+    head = Vector((0.0, -0.75, 0.50 + LIFT))   # after warp()
     out = Path(path)
     for i, off in enumerate((Vector((0.55, -0.55, 0.16)), Vector((-0.70, -0.12, 0.02)))):
         cam.location = head + off

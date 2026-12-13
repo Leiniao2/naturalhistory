@@ -23,17 +23,64 @@ import nh_car_tetrapod as tp  # noqa: E402
 import nh_b2_carboniferous_tetra as ct  # noqa: E402
 import nh_model as nh  # noqa: E402
 
+
+class Spine(tp.Spine):
+    """Local colosteid shape: a broad, flat, round-snouted head; a long trunk fullest at
+    mid-length (not a straight tube) and a gentle swimming S-wave along body and tail."""
+
+    WAVE = 0.035
+
+    def __init__(self, sp):
+        super().__init__(sp)
+        for i, s in enumerate(self.s):
+            if s > sp.head_len:
+                u = (s - sp.head_len) / (self.s_end - sp.head_len)
+                self.pts[i].x += self.WAVE * math.sin(u * 2.2 * math.pi - 0.3) * min(u * 4.0, 1.0) * (0.5 + 0.8 * u)
+
+    def rx(self, s):
+        p = self.sp
+        if s < p.head_len:
+            u = min(s / (p.head_len * 0.9), 1.0)
+            return p.head_w * (0.18 + 0.82 * math.sqrt(1.0 - (1.0 - u) ** 2.2))
+        if s < self.s_neck:
+            u = (s - p.head_len) / p.neck_len
+            return p.head_w + (p.neck_r - p.head_w) * u * u * (3 - 2 * u)
+        if s < self.s_trunk:
+            u = (s - self.s_neck) / p.trunk_len
+            k = 0.86 + 0.18 * math.sin(math.pi * min(max(u * 0.85 + 0.1, 0.0), 1.0))
+            r = p.trunk_r * k
+            if u < 0.08:
+                r = p.neck_r + (r - p.neck_r) * nh.smoothstep(0.0, 0.08, u)
+            return r
+        u = min((s - self.s_trunk) / p.tail_len, 1.0)
+        r0 = p.trunk_r * (0.86 + 0.18 * math.sin(math.pi * 0.95))
+        return max(0.002, (r0 + (p.tail_r - r0) * nh.smoothstep(0.0, 0.15, u)) * (1 - u) ** 0.9)
+
+    def rz(self, s):
+        p = self.sp
+        if s < p.head_len:
+            u = min(s / (p.head_len * 0.9), 1.0)
+            return p.head_h * (0.45 + 0.55 * u ** 0.8)
+        s1 = self.s_neck + p.trunk_len * 0.15     # neck blends smoothly from the flat skull
+        if s < s1:
+            u = (s - p.head_len) / (s1 - p.head_len)
+            return p.head_h + (super().rz(s1) - p.head_h) * u * u * (3 - 2 * u)
+        return super().rz(s)
+
+
+tp.Spine = Spine
+
 SPEC = tp.Spec(
     name="Greererpeton",
-    head_len=0.17, head_w=0.065, head_h=0.024, snout=0.6,
-    neck_len=0.03, neck_r=0.045,
-    trunk_len=0.85, trunk_r=0.047, trunk_h=0.85,
-    tail_len=0.5, tail_r=0.032, tail_fin=1.3, tail_curve=0.12,
-    leg_r=0.009, front=(0.03, 0.025), hind=(0.035, 0.03), foot=0.02, toes=5, swim=True,
+    head_len=0.20, head_w=0.064, head_h=0.028, snout=0.6,
+    neck_len=0.03, neck_r=0.056,
+    trunk_len=0.77, trunk_r=0.066, trunk_h=0.82,
+    tail_len=0.58, tail_r=0.042, tail_fin=1.35, tail_curve=0.12,
+    leg_r=0.011, front=(0.042, 0.036), hind=(0.046, 0.04), foot=0.026, toes=5, swim=True,
     back=(0.27, 0.29, 0.22), flank=(0.42, 0.43, 0.32), belly=(0.86, 0.76, 0.40),
     pattern="none", pattern_col=(0.18, 0.19, 0.14),
-    head_col=(0.29, 0.30, 0.23), eye_r=0.011, eye_at=0.5, eye_up=0.85, teeth=10, tooth_len=0.005,
-    lateral_line=True, voxel=0.006, max_tris=6500,
+    head_col=(0.29, 0.30, 0.23), eye_r=0.011, eye_at=0.45, eye_up=0.85, teeth=10, tooth_len=0.005,
+    lateral_line=True, voxel=0.0055, max_tris=9000,
 )
 
 
@@ -60,4 +107,4 @@ def head_grooves(base, sp, spine):
 
 
 if __name__ == "__main__":
-    ct.run(SPEC, fused=[ct.tail_fin(0.1, below=0.8, start=0.0, end=0.98, peak=0.35)], paint=[head_grooves])
+    ct.run(SPEC, fused=[ct.tail_fin(0.04, below=0.7, start=0.08, end=0.99, peak=0.5)], paint=[head_grooves])

@@ -29,14 +29,15 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_fish as nf  # noqa: E402
 
-STALK_H = 0.62        # stalk from the holdfast to the bottom of the frond
+STALK_H = 0.32        # stalk from the holdfast to the bottom of the frond (~22% of the height, Narbonne et al. 1997 drawing)
 LEAF_L = 1.15         # frond length
-ROWS_PER = 4          # grid rows per tube (groove, rise, crest, fall)
+ROWS_PER = 3          # grid rows per tube (groove, crest, fall)
 CURVE = 2.2           # how far (in tubes) a tube climbs from the midrib to the margin
 SEAMS = (0.38, 0.72)  # quilting seams, as fractions of the vane width
 CUP = 0.07            # the lateral vanes cup gently forward (-Y) toward their margins
 # (yaw degrees, mirror, half-width, tubes, columns, cup) for each vane; yaw 0 = the right vane
-VANES = [(0, False, 0.40, 18, 14, CUP), (0, True, 0.40, 18, 14, CUP), (90, False, 0.22, 15, 9, 0.0)]
+VANES = [(0, False, 0.40, 32, 10, CUP), (0, True, 0.40, 32, 10, CUP), (90, False, 0.22, 27, 7, 0.0)]
+SCALE = 0.1125         # the frond was drafted at 1.15 m; scaled so the frond is 0.13 m (sizeCm 15)
 
 CREST = (0.80, 0.68, 0.62)    # pinkish grey-tan tube crests
 TUBE = (0.66, 0.54, 0.48)
@@ -103,7 +104,7 @@ def vane(width, tubes, cols, thick, z0, cup):
                     pass
     bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-6)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # the winding above already faces out; recalc_face_normals on this thin shell flips patches
     vcol = {v: vcol.get(v, TUBE) for v in bm.verts}
     return bm, vcol
 
@@ -122,13 +123,14 @@ def build():
     top = STALK_H + LEAF_L * 0.96
     pts = [(0, 0, -0.01), (0, 0, STALK_H * 0.35), (0, 0, STALK_H * 0.75), (0, 0, STALK_H),
            (0, 0, STALK_H + LEAF_L * 0.35), (0, 0, STALK_H + LEAF_L * 0.7), (0, 0, top)]
-    mb.add(nh.tube(pts, [0.045, 0.036, 0.033, 0.034, 0.03, 0.022, 0.0], sides=10), STALK)
+    mb.add(nh.tube(pts, [0.058, 0.047, 0.043, 0.044, 0.036, 0.024, 0.0], sides=10), STALK)
     # small bulb holdfast
     mb.add(nh.uv_ellipsoid((0, 0, 0.0), (0.085, 0.085, 0.05), 14, 8,
                            deform=lambda n: 1.0 + 0.08 * noise.noise(n * 3.0)), HOLD)
     obj = mb.to_object("Swartpuntia", roughness=0.7)
+    obj.data.transform(Matrix.Scale(SCALE, 4))
     for v in obj.data.vertices:  # flatten the buried underside of the base
-        v.co.z = max(v.co.z, -0.012)
+        v.co.z = max(v.co.z, -0.0012)
     nh.ground_to_zero(obj)
     return obj
 

@@ -13,7 +13,7 @@ Usage:
   blender --background --python tools/blender/dawsonoceras_annulatum.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/DawsonocerasAnnulatum.fbx
-Pivot at the body centre, arms forward (-Y), back up (+Z). About 2 units long.
+Pivot at the body centre, arms forward (-Y), back up (+Z). 0.40 m long (sizeCm 40).
 """
 
 import math
@@ -32,9 +32,10 @@ FLESH = (0.58, 0.30, 0.26)
 FLESH_LIGHT = (0.86, 0.60, 0.50)
 
 LENGTH = 1.6
-R_AP = 0.12
-R_APEX = 0.025
-SPACING = 0.75        # annulation spacing in local shell radii
+R_AP = 0.10           # conch length : aperture diameter ~8 (slow taper, apical angle ~6 deg)
+R_APEX = 0.022
+TOTAL_M = 0.40        # sizeCm 40, shell + arms
+SPACING = 0.36        # annulation spacing in local shell radii: 5-6 annuli per shell diameter
 G = (R_AP - R_APEX) / LENGTH
 
 
@@ -48,13 +49,21 @@ def ring(y):
     return 0.5 + 0.5 * math.cos(math.tau * phase(y) + 1.0)
 
 
+def amp(y):
+    """Annulation strength: full on the adult conch, fading where the rings get too fine to mesh."""
+    r = max(R_AP - G * y, R_APEX)
+    return nh.smoothstep(0.03, 0.10, y) * nh.smoothstep(0.023, 0.036, r)
+
+
 def paint(s, a, info):
     dorsal = nh.smoothstep(-0.55, 0.45, math.sin(a))
     col = nh.lerp(BELLY, CREAM, dorsal)
-    col = nh.lerp(col, BACK_TINT, 0.35 * dorsal)
+    # broad longitudinal colour bands round the whole conch (Turek & Manda 2012, Gotland)
+    band = nh.smoothstep(0.25, 0.65, 0.5 + 0.5 * math.cos(a * 7))
+    col = nh.lerp(col, BACK_TINT, 0.20 + 0.45 * band * (0.5 + 0.5 * dorsal))
     y = s * LENGTH
     furrow = 1.0 - nh.smoothstep(0.15, 0.55, ring(y))
-    col = nh.lerp(col, FURROW, furrow * (0.35 + 0.5 * dorsal) * nh.smoothstep(0.0, 0.03, s))
+    col = nh.lerp(col, FURROW, furrow * (0.20 + 0.25 * dorsal) * amp(y))
     # fine longitudinal threads
     col = tuple(x * (0.94 + 0.06 * math.cos(a * 36)) for x in col)
     col = nh.lerp(col, (0.60, 0.48, 0.38), nh.smoothstep(0.8, 1.0, s) * 0.5)
@@ -63,14 +72,14 @@ def paint(s, a, info):
 
 def build():
     mb = nh.MeshBuilder()
-    bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=260, sides=18, body_frac=0.24,
+    bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=320, sides=14, body_frac=0.24,
                      septum_spacing=0.6, siphuncle=0.0, sinus=0.15, growth=0.0, bulge=0.0)
     # sculpt the annulations: push the outer surface out on each ring crest
     for v in bm.verts:
         y = v.co.y
         if y < 0.03:
             continue
-        k = 1.0 + 0.11 * ring(y) ** 1.5 * nh.smoothstep(0.03, 0.10, y)
+        k = 1.0 + 0.09 * ring(y) ** 2.0 * amp(y)
         v.co.x *= k
         v.co.z *= k
     mb.add(bm, None)
@@ -78,6 +87,11 @@ def build():
                  eye_r=0.26, spot=(0.46, 0.20, 0.16))
     obj = mb.to_object("DawsonocerasAnnulatum", roughness=0.45)
     oc.centre(obj)
+    # real size: built ~1.9 units long, scaled to sizeCm 40 (shell ~0.33 m, aperture ~4 cm across)
+    ys = [v.co.y for v in obj.data.vertices]
+    k = TOTAL_M / (max(ys) - min(ys))
+    for v in obj.data.vertices:
+        v.co *= k
     return obj
 
 

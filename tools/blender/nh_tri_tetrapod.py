@@ -1,6 +1,6 @@
 """
 Shared parametric builder for the Triassic reptile / synapsid / amphibian models
-(plateosaurus_engelhardti.py, coelophysis_bauri.py, desmatosuchus_spurensis.py,
+(plateosaurus_trossingensis.py, coelophysis_bauri.py, desmatosuchus_spurensis.py,
 nothosaurus_mirabilis.py, proganochelys_quenstedti.py ... see the tri_* species scripts).
 
 A TetrapodSpec describes one animal:

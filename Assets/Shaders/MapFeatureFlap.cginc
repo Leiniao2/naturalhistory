@@ -65,6 +65,11 @@ void ApplyJaw(inout float3 p, inout float3 n, float alpha, float2 hinge)
 // legs together (hoppers). _StrideMode.z blends toward a bounding gallop (running big cats): the
 // left and right legs of a pair land together and the hind pair follows the front pair.
 // _Stride = 0 leaves the mesh untouched.
+// By default the pairs are spaced evenly along the whole length (a quadruped's at 25 % and 75 %).
+// _StrideLegPos (hind z, front z as fractions of the z range from the tail, blend half-width, on)
+// puts the hindmost and foremost pairs where the model's legs really are, for long necks and tails
+// (sauropods: species.json mapLegFront / mapLegRear); what lies behind the hind legs moves with
+// them and what lies ahead of the front legs with those. With on = 0 nothing changes.
 
 // Where one leg is in its cycle: x = swing (-1 back .. 1 forward), y = lift
 float2 StrideFoot(float bucket, float side, float pairs)
@@ -101,10 +106,13 @@ void ApplyStride(inout float3 p)
 
     float pairs = max(_StrideMode.x, 1);
     float zt    = saturate((p.z - _StrideLegs.z) / max(_StrideLegs.w - _StrideLegs.z, 1e-4));
-    float f     = zt * pairs - 0.5;                            // pair centres at whole numbers
+    bool  placed = _StrideLegPos.w > 0.5 && pairs > 1.5;
+    float f     = placed ? (zt - _StrideLegPos.x) / max(_StrideLegPos.y - _StrideLegPos.x, 1e-4) * (pairs - 1)
+                         : zt * pairs - 0.5;                 // pair centres at whole numbers
     float b0    = clamp(floor(f), 0, pairs - 1);               // 0 = hindmost
     float b1    = min(b0 + 1, pairs - 1);
-    float bt    = smoothstep(0.3, 0.7, saturate(f - b0));      // across the gap between two pairs
+    float bt    = placed ? smoothstep(0.5 - _StrideLegPos.z, 0.5 + _StrideLegPos.z, saturate(f - b0))
+                         : smoothstep(0.3, 0.7, saturate(f - b0));      // across the gap between two pairs
     float lt    = smoothstep(-leg * 0.08, leg * 0.08, -p.x);   // 1 = left
 
     float2 foot = lerp(lerp(StrideFoot(b0, 0, pairs), StrideFoot(b0, 1, pairs), lt),

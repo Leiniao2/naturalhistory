@@ -25,28 +25,60 @@ from mathutils import Vector  # noqa: E402
 TUBE = (0.80, 0.62, 0.38)
 SEAM = (0.42, 0.28, 0.16)
 INSIDE = (0.22, 0.14, 0.08)
-TUBES = 24
-# (radius, z) profile of the sack: rounded base -> widest -> slightly narrower rim, flaring
-PROF = [(0.02, 0.0), (0.2, 0.03), (0.32, 0.12), (0.37, 0.26), (0.36, 0.42), (0.33, 0.58), (0.34, 0.68), (0.37, 0.72)]
+TUBES = 70          # ~70 tubular modules (Wikipedia, after Elliott et al. 2016), 35 per wall
+PER = 3             # vertices per module round the body
+RX, RY = 0.36, 0.25  # oval cross-section: two walls (+Y / -Y) joined along the long (X) axis
+# (scale, z) profile: a U/V-shaped sack widening up to a flaring frill like an upturned bell
+PROF = [(0.04, 0.0), (0.34, 0.02), (0.56, 0.07), (0.71, 0.15), (0.80, 0.26), (0.85, 0.38),
+        (0.86, 0.50), (0.87, 0.62), (0.91, 0.73), (0.98, 0.83), (1.06, 0.91), (1.15, 0.97), (1.22, 1.0)]
+
+
+def shape(a, sc, z):
+    """Body point for profile station (sc, z) at angle a. Above the sand the two walls open
+    outward like a pair of wings (the frill, an 'upturned bell', Gibson et al. 2019) and rise
+    higher in their middles than at the seams on the long axis."""
+    up = nh.smoothstep(0.55, 1.0, z)
+    sy = sc * (1.0 + 0.45 * up)
+    zz = z * (1.0 + 0.14 * math.sin(a) ** 2 * up)
+    return RX * sc, RY * sy, zz
+WALL = 0.035
+
+
+def module_phase(a):
+    """Position (0..1) inside a module at angle a. The two walls are offset by half a module,
+    so their tubes alternate along the zigzag median seam at the ends of the long axis."""
+    half = TUBES // 2
+    if math.sin(a) >= 0:
+        u = a / math.pi * half
+    else:
+        u = (a - math.pi) / math.pi * half + 0.5
+    return u % 1.0
 
 
 def build():
     mb = nh.MeshBuilder()
     bm = bmesh.new()
-    seg = 96
+    seg = TUBES * PER
     rows = []
-    for r, z in PROF:
+    for sc, z in PROF:
         ring = []
         for k in range(seg):
-            a = k / seg * math.tau
-            bump = 1.0 + 0.07 * abs(math.cos(a * TUBES / 2))
-            ring.append(bm.verts.new((math.cos(a) * r * bump, math.sin(a) * r * bump, z)))
+            a = (k + 0.5) / seg * math.tau
+            ph = module_phase(a)
+            # each module is a rounded tube: bulges in its middle, creased at the joins
+            bump = 1.0 + 0.035 * math.sin(ph * math.pi) * nh.smoothstep(0.0, 0.12, z)
+            rx, ry, zz = shape(a, sc, z)
+            ring.append(bm.verts.new((math.cos(a) * rx * bump, math.sin(a) * ry * bump, zz)))
         rows.append(ring)
-    # inner wall (slightly smaller, reversed) to give the open cup some thickness
+    # inner wall: the open cup inside the frill, down to a dark floor
     inner = []
-    for r, z in reversed(PROF[3:]):
-        inner.append([bm.verts.new((math.cos(k / seg * math.tau) * (r - 0.04), math.sin(k / seg * math.tau) * (r - 0.04), z - 0.02))
-                      for k in range(seg)])
+    for sc, z in reversed(PROF[6:]):
+        ring = []
+        for k in range(seg):
+            a = (k + 0.5) / seg * math.tau
+            rx, ry, zz = shape(a, sc, z)
+            ring.append(bm.verts.new((math.cos(a) * (rx - WALL), math.sin(a) * (ry - WALL), zz - 0.015)))
+        inner.append(ring)
     allrows = rows + inner
     for a, b in zip(allrows, allrows[1:]):
         for k in range(seg):
@@ -57,15 +89,18 @@ def build():
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     def col(co, n):
-        rr = math.hypot(co.x, co.y)
-        a = math.atan2(co.y, co.x)
-        edge = nh.smoothstep(0.85, 1.0, abs(math.cos(a * TUBES / 2)))
-        # zigzag seam round the lower body
-        zz = 0.2 + 0.05 * (abs(((a * TUBES / math.pi) % 2) - 1) * 2 - 1)
-        seam = 1 - nh.smoothstep(0.0, 0.02, abs(co.z - zz - 0.18))
-        c = nh.lerp(TUBE, SEAM, max(edge * 0.35, seam))
-        if co.z > 0.22 and rr < 0.318:
-            c = nh.lerp(INSIDE, SEAM, nh.smoothstep(0.55, 0.72, co.z) * 0.5)
+        a = math.atan2(co.y, co.x) % math.tau
+        ph = module_phase(a)
+        join = 1.0 - nh.smoothstep(0.0, 0.22, min(ph, 1.0 - ph))
+        # the median seam runs along the base and up both ends of the long axis
+        seam = math.exp(-(min(abs(math.sin(a)), 1.0) / 0.05) ** 2)
+        c = nh.lerp(TUBE, SEAM, max(join * 0.45, seam * 0.8))
+        c = nh.lerp(c, nh.lerp(TUBE, (0.92, 0.78, 0.56), 0.6), nh.smoothstep(0.85, 1.0, co.z) * 0.5)
+        # the sack lived buried in sand up to about the frill: stain the lower body sandy-grey
+        c = nh.lerp(c, (0.62, 0.56, 0.46), (1.0 - nh.smoothstep(0.40, 0.62, co.z)) * 0.45)
+        ex = (co.x / RX) ** 2 + (co.y / RY) ** 2
+        if co.z > 0.45 and n.z > 0.3 and ex < 0.70:
+            c = INSIDE
         return c
     mb.add(bm, col)
     return ec.ground(mb.to_object("Ernietta", roughness=0.7))

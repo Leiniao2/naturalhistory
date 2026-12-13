@@ -30,9 +30,9 @@ import nh_model as nh  # noqa: E402
 import nh_fish as nf  # noqa: E402
 
 SEED = 5
-PRIMARIES = 11        # primary branches per side (tallest frond)
-ROWS_PER = 4          # grid rows per primary branch (furrow, rise, crest, fall)
-SECONDARIES = 5       # secondary branches along each primary
+PRIMARIES = 18        # primary branches per side (tallest frond)
+ROWS_PER = 3          # grid rows per primary branch (furrow, rise, crest, fall)
+SECONDARIES = 4       # secondary branches along each primary
 SLANT = 2.4           # how far (in primaries) a branch climbs from the axis to the margin
 SHEAR = 0.6          # secondary furrows lean (rangeomorph units are inclined, not square)
 
@@ -45,14 +45,15 @@ DISC = (0.52, 0.40, 0.30)
 SAND = (0.66, 0.60, 0.46)
 
 # (x, y, height, yaw degrees, lean degrees) for each frond in the cluster
-FRONDS = [(0.0, 0.0, 1.55, 12, 3), (0.40, 0.26, 1.08, -48, 7), (-0.36, 0.24, 0.78, 62, 6)]
+FRONDS = [(0.0, 0.0, 0.30, 12, 3), (0.08, 0.05, 0.21, -48, 7), (-0.07, 0.05, 0.15, 62, 6)]
 
 
 def half_width(v, width):
     """Frond outline: narrow where it leaves the stalk, broadest a little below the middle,
     tapering to a rounded point."""
     v = max(0.0, min(1.0, v))
-    return width * (math.sin(math.pi * v ** 0.8) ** 0.75) * (1.0 - 0.15 * v)
+    # narrow base, long near-parallel sides, bluntly rounded tip (MUSE reconstruction)
+    return width * (0.12 + 0.88 * nh.smoothstep(0.0, 0.32, v) ** 0.7) * max(0.0, 1.0 - v ** 3.5) ** 0.5
 
 
 def half_blade(side, length, width, thick, primaries, z0):
@@ -76,7 +77,7 @@ def half_blade(side, length, width, thick, primaries, z0):
             v = (s + SLANT * (0.55 * u + 0.45 * u * u)) / primaries
             vc = max(0.0, min(1.0, v))
             w = half_width(vc, width)
-            x = side * (0.012 * (1.0 - vc) + u * w)
+            x = side * (0.04 * width * (1.0 - vc) + u * w)
             z = z0 + vc * length
             # thickness: domed across the blade, corrugated by the primary and secondary branches
             env = math.sqrt(max(0.0, 1.0 - u ** 2.2)) * (w / width) ** 0.6
@@ -126,11 +127,11 @@ def _nearest_col(bm, vcol):
 
 
 def frond(mb, height, rng):
-    stalk_h = height * 0.13
+    stalk_h = height * 0.04
     length = height - stalk_h
-    width = height * 0.17
+    width = height * 0.145
     thick = height * 0.020
-    primaries = max(9, round(PRIMARIES * (0.55 + 0.45 * height / 1.55)))
+    primaries = max(9, round(PRIMARIES * (0.55 + 0.45 * height / 0.30)))
     parts = []
     for side in (-1, 1):
         bm, vcol = half_blade(side, length, width, thick, primaries, stalk_h)
@@ -140,12 +141,12 @@ def frond(mb, height, rng):
     for k in range(12):
         t = k / 11
         pts.append((0.0, 0.0, stalk_h * 0.2 + (height * 0.95 - stalk_h * 0.2) * t))
-        rad.append(height * (0.022 * (1 - t) + 0.007 * t) if k < 11 else 0.0)
+        rad.append(height * (0.012 * (1 - t) + 0.005 * t) if k < 11 else 0.0)
     axis = nh.tube(pts, rad, sides=8, scale_xy=(0.8, 1.0))
     # short stalk flaring into the holdfast disc
     stalk = nh.tube([(0, 0, -0.01), (0, 0, stalk_h * 0.3), (0, 0, stalk_h * 0.8), (0, 0, stalk_h * 1.1)],
                     [height * 0.045, height * 0.032, height * 0.027, height * 0.022], sides=10)
-    disc_r = height * 0.13
+    disc_r = height * 0.09
     disc = nh.uv_ellipsoid((0, 0, 0.0), (disc_r, disc_r, disc_r * 0.22), 18, 8,
                            deform=lambda n: 1.0 + 0.05 * noise.noise(n * 3.0 + Vector((height, 0, 0))))
     return parts, axis, stalk, disc, disc_r
@@ -155,7 +156,7 @@ def disc_color(r_disc):
     def fn(co, n):
         r = math.hypot(co.x, co.y) / r_disc
         ring = 0.5 + 0.5 * math.cos(r * 5.5 * math.tau)       # concentric holdfast rings
-        c = nh.lerp(DISC, nh.lerp(DISC, SAND, 0.45), ring * 0.6)
+        c = nh.lerp(DISC, nh.lerp(DISC, (0.30, 0.22, 0.16), 0.45), ring * 0.6)  # the animal's own tissue, no sand
         return nh.lerp(c, STALK, nh.smoothstep(0.35, 0.0, r))
     return fn
 

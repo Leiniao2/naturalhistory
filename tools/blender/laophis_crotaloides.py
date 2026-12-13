@@ -1,17 +1,21 @@
 """
-Procedural Laophis crotaloides (Early Pliocene of northern Greece) for map
-colonies: a giant viper, estimated at 3-4 m long and up to ~26 kg, the largest
-viper known.
+Procedural Laophis crotaloides (Early Pliocene, MN 15, ~4.2-3.2 Ma, Megalo Emvolon near
+Thessaloniki, northern Greece) for map colonies: a giant viper known only from vertebrae,
+estimated at 3-4 m long and ~26 kg (Georgalis et al. 2016), the largest viper known.
 
-Built like an outsized Old World viper: a very heavy, thick body that narrows to a
-short, abruptly tapering tail and to a slim neck, and a broad, flat, triangular head
-far wider than the neck (the big venom glands behind the eyes), with a short
-rounded snout and raised brows over the eyes. Rough, keeled dorsal scales (a fine
-displaced diamond grain with ridges), broad belly plates. Colour pattern (unknown
-in life; viper-like): a dark brown zigzag band down the back on grey-brown, dark
-blotches along the flanks, a dark stripe from the eye to the jaw corner, pale belly.
-Straight along Y so the map shader can bend it (Slither gait). Crisp eyes with
-vertical pupils, nostrils and a forked tongue.
+Built like an outsized Macrovipera / Daboia (the large Old World vipers of the region):
+one continuous loft from snout to tail tip, so there are no fused blobs.
+  - 3.0 m long (sizeCm 300). Body peak 0.155 m wide x 0.115 m high (width/length 0.052),
+    which gives ~26-28 kg at snake density.
+  - Cross-section an egg: a rounded spine, sides that slope out to a broad, flat belly.
+  - Head a flat-topped spade from above, 0.16 m long and 0.132 m wide at the jaw corners
+    (the venom glands), short rounded snout, raised supraocular brows over side-set eyes
+    with vertical pupils; a slim neck (0.06 m) behind it.
+  - Short tail (12% of length) that tapers abruptly from the vent.
+Keeled scales are in the baked normal map. Colour pattern (unknown in life; Macrovipera /
+Vipera-like): a dark zigzag band down the back on grey-brown, dark flank blotches, a dark
+stripe from the eye to the jaw corner, a pale belly.
+Straight along Y so the map shader can bend it (Slither gait).
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -25,114 +29,174 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 BASE = (0.50, 0.45, 0.37)
 DARK = (0.20, 0.15, 0.11)
 BELLY = (0.78, 0.74, 0.62)
-EYE = (0.70, 0.50, 0.18)
+EYE = (0.62, 0.38, 0.17)
 PUPIL = (0.02, 0.02, 0.02)
-TONGUE = (0.12, 0.08, 0.09)
 
-LENGTH = 2.4
-GIRTH = 0.115
-HEAD_LEN = 0.23
-HEAD_W = 0.16
-NECK = 0.36
-TAIL = 0.10
+LENGTH = 3.0
+SIDES = 36
+
+# stations along the snake, s = distance from the snout tip (m):
+# (s, width, height, lift of the belly off the ground, superellipse exponent, belly flare)
+KEYS = [
+    (0.000, 0.000, 0.000, 0.022, 2.0, 0.0),
+    (0.004, 0.040, 0.026, 0.016, 2.2, 0.0),
+    (0.014, 0.058, 0.035, 0.011, 2.5, 0.0),
+    (0.040, 0.074, 0.045, 0.008, 2.7, 0.0),   # rounded snout
+    (0.080, 0.100, 0.056, 0.006, 2.8, 0.0),   # eyes
+    (0.125, 0.132, 0.066, 0.004, 2.8, 0.0),   # jaw corners, venom glands
+    (0.150, 0.112, 0.060, 0.003, 2.5, 0.0),
+    (0.180, 0.062, 0.052, 0.002, 2.2, 0.05),  # neck
+    (0.240, 0.062, 0.052, 0.001, 2.1, 0.08),
+    (0.450, 0.100, 0.078, 0.0, 2.0, 0.14),
+    (0.800, 0.145, 0.108, 0.0, 2.0, 0.16),
+    (1.200, 0.155, 0.115, 0.0, 2.0, 0.16),   # thickest through mid-body
+    (1.900, 0.150, 0.112, 0.0, 2.0, 0.16),
+    (2.400, 0.118, 0.090, 0.0, 2.0, 0.15),
+    (2.640, 0.084, 0.066, 0.0, 2.0, 0.12),   # vent: the tail starts here (12%)
+    (2.800, 0.044, 0.036, 0.0, 2.0, 0.08),
+    (2.940, 0.012, 0.012, 0.0, 2.0, 0.0),
+    (3.000, 0.000, 0.000, 0.004, 2.0, 0.0),
+]
+HEAD_END = 0.165
+EYE_S = 0.082
 
 
-def radius(t):
-    r = GIRTH * (NECK + (1 - NECK) * nh.smoothstep(0.0, 0.28, t))
-    r *= 1.0 - nh.smoothstep(1 - TAIL - 0.22, 1.0, t) ** 0.8 * 0.95
-    return r
+def station(s):
+    """Interpolated (w, h, lift, exponent, flare) at s (cosine between keys)."""
+    s = max(0.0, min(LENGTH, s))
+    for k0, k1 in zip(KEYS, KEYS[1:]):
+        if s <= k1[0]:
+            t = (s - k0[0]) / max(k1[0] - k0[0], 1e-9)
+            if k0[0] == 0.0 or k1[0] == LENGTH:  # elliptical caps at both ends
+                if k0[0] == 0.0:
+                    f = math.sqrt(max(0.0, 1 - (1 - t) ** 2))
+                else:
+                    f = math.sqrt(max(0.0, 1 - t ** 2))
+                lo, hi = (k0, k1) if k0[0] == 0.0 else (k1, k0)
+                w = hi[1] * f if k0[0] == 0.0 else k0[1] * f
+                h = hi[2] * f if k0[0] == 0.0 else k0[2] * f
+            else:
+                f = 0.5 - 0.5 * math.cos(t * math.pi)
+                w = k0[1] + (k1[1] - k0[1]) * f
+                h = k0[2] + (k1[2] - k0[2]) * f
+            f = 0.5 - 0.5 * math.cos(t * math.pi)
+            rest = [k0[i] + (k1[i] - k0[i]) * f for i in (3, 4, 5)]
+            return (w, h, *rest)
+    return KEYS[-1][1:]
+
+
+def section_point(s, a):
+    """Point on the surface at station s and angle a (0 = right side, pi/2 = spine)."""
+    w, h, lift, ex, flare = station(s)
+    ca, sa = math.cos(a), math.sin(a)
+    sx = math.copysign(abs(ca) ** (2.0 / ex), ca)
+    sz = math.copysign(abs(sa) ** (2.0 / ex), sa)
+    top, bot = 0.58 * h, 0.42 * h
+    x = 0.5 * w * sx * (1.0 + flare * max(0.0, -sa) - 0.10 * flare * max(0.0, sa))
+    z = lift + bot + (top * sz if sz > 0 else bot * sz)
+    if s < HEAD_END:  # head: raised brows over the eyes, a gentle canthus ridge
+        bump = math.exp(-((s - EYE_S + 0.006) / 0.022) ** 2) * math.exp(-((abs(a - math.pi / 2) - 0.75) / 0.28) ** 2)
+        x += math.copysign(0.006 * bump, ca)
+        z += 0.009 * bump
+    return Vector((x, s - LENGTH / 2, z))
+
+
+def stations():
+    ss, s = [], 0.0
+    while s < LENGTH:
+        ss.append(s)
+        if s < 0.03:
+            s += 0.003
+        elif s < 0.30:
+            s += 0.0055
+        elif s < 2.60:
+            s += 0.013
+        else:
+            s += 0.012
+    ss.append(LENGTH)
+    return ss
+
+
+def loft():
+    bm = bmesh.new()
+    ss = stations()
+    rings = []
+    for s in ss[1:-1]:
+        rings.append([bm.verts.new(section_point(s, k / SIDES * math.tau)) for k in range(SIDES)])
+    tip = bm.verts.new(Vector((0, -LENGTH / 2, 0.028)))
+    end = bm.verts.new(Vector((0, LENGTH / 2, station(LENGTH)[2] + 0.004)))
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(SIDES):
+            bm.faces.new((r0[k], r0[(k + 1) % SIDES], r1[(k + 1) % SIDES], r1[k]))
+    for k in range(SIDES):
+        bm.faces.new((tip, rings[0][(k + 1) % SIDES], rings[0][k]))
+        bm.faces.new((end, rings[-1][k], rings[-1][(k + 1) % SIDES]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def zig(u):
+    f = u % 1.0
+    return abs(f - 0.5) * 4 - 1
+
+
+def paint(co, nrm):
+    s = co.y + LENGTH / 2
+    w, h, lift, _ex, _fl = station(s)
+    zc = lift + 0.42 * h
+    ang = math.atan2(co.x, co.z - zc + 1e-5)  # 0 = spine, +-pi/2 = flanks
+    c = nh.lerp(BASE, (0.42, 0.38, 0.31), 0.5 + 0.5 * noise.noise(co * 12))
+    if s > HEAD_END + 0.02:
+        u = (s - HEAD_END) / 0.13
+        fade = nh.smoothstep(HEAD_END, HEAD_END + 0.12, s)
+        off = 0.45 * zig(u)
+        band = 1.0 - nh.smoothstep(0.30, 0.42, abs(ang - off))
+        c = nh.lerp(c, DARK, 0.9 * band * fade)
+        # rounded flank blotches, alternating with the zigzag peaks
+        ph = (u + (0.5 if ang > 0 else 0.0)) % 1.0
+        d = math.hypot((ph - 0.5) / 0.24, (abs(ang) - 1.45) / 0.32)
+        c = nh.lerp(c, DARK, 0.7 * fade * (1 - nh.smoothstep(0.65, 1.0, d)))
+    elif s <= HEAD_END:
+        # crown: a dark inverted V between and behind the eyes
+        crown = nh.smoothstep(0.55, 0.8, nrm.z) * (1 - nh.smoothstep(0.010, 0.018, abs(abs(co.x) - (s - 0.075) * 0.55)))
+        c = nh.lerp(c, DARK, 0.85 * crown * (s > 0.085))
+        # postocular stripe: from the eye back and down to the jaw corner
+        zs = zc + 0.18 * h - (s - EYE_S) * 0.35
+        stripe = (abs(nrm.z) < 0.6) * (1 - nh.smoothstep(0.004, 0.009, abs(co.z - zs))) * (s > EYE_S + 0.008)
+        c = nh.lerp(c, DARK, 0.9 * stripe)
+        # pale upper lip and a thin dark mouth line
+        lip = (abs(nrm.z) < 0.75) * (co.z < zc - 0.05 * h)
+        c = nh.lerp(c, BELLY, 0.6 * lip)
+        mouth = (1 - nh.smoothstep(0.0015, 0.003, abs(co.z - (zc - 0.12 * h - max(0.0, s - 0.10) * 0.25)))) \
+            * (abs(nrm.z) < 0.8) * (s < 0.14)
+        c = nh.lerp(c, DARK, 0.9 * mouth)
+    c = nh.lerp(c, BELLY, nh.smoothstep(-0.25, -0.6, nrm.z))
+    return c
 
 
 def build():
-    b = nh.MeshBuilder()
-    n = 60
-    y0 = -LENGTH / 2 + HEAD_LEN * 0.75
-    pts, rr = [], []
-    for i in range(n + 1):
-        t = i / n
-        y = y0 + (LENGTH / 2 - y0) * t
-        r = max(radius(t), 0.012)
-        pts.append((0, y, r * 0.85))
-        rr.append(r)
-    b.add(nh.tube(pts, rr, sides=18, scale_xy=(1.15, 0.85)), BASE)
-    hy = -LENGTH / 2 + HEAD_LEN * 0.5
-    hz = rr[0] * 0.75
-    # triangular head: wide jowls at the back, short blunt snout in front
-    b.add(nh.ellipsoid((0, hy + HEAD_LEN * 0.18, hz), (HEAD_W, HEAD_LEN * 0.36, HEAD_W * 0.48)), BASE)
-    b.add(nh.ellipsoid((0, hy - HEAD_LEN * 0.12, hz + 0.004), (HEAD_W * 0.62, HEAD_LEN * 0.34, HEAD_W * 0.42)), BASE)
-    b.add(nh.ellipsoid((0, hy - HEAD_LEN * 0.36, hz - 0.004), (HEAD_W * 0.34, HEAD_LEN * 0.18, HEAD_W * 0.32)), BASE)
-    for sx in (-1, 1):  # venom-gland jowls
-        b.add(nh.ellipsoid((sx * HEAD_W * 0.66, hy + HEAD_LEN * 0.24, hz - HEAD_W * 0.08),
-                           (HEAD_W * 0.40, HEAD_LEN * 0.24, HEAD_W * 0.32)), BASE)
-        b.add(nh.ellipsoid((sx * HEAD_W * 0.42, hy - HEAD_LEN * 0.08, hz + HEAD_W * 0.30),
-                           (HEAD_W * 0.18, HEAD_LEN * 0.12, HEAD_W * 0.10)), BASE)           # brow
-    fused = b.fuse(voxel=0.014, smooth=4, smooth_factor=0.5)
-    fused.normal_update()
-    head_end = -LENGTH / 2 + HEAD_LEN * 1.05
-    # keeled scales: diamond grain on the back and flanks
-    for v in fused.verts:
-        if v.co.y < head_end - 0.05 or v.normal.z < -0.35:
-            continue
-        u = v.co.y * 70.0
-        a = math.atan2(v.co.x, v.co.z - 0.05) * 9.0
-        du = abs((u + a) % 1.0 - 0.5) + abs((u - a) % 1.0 - 0.5)
-        keel = 1.0 - nh.smoothstep(0.0, 0.25, abs((a % 1.0) - 0.5))
-        v.co += v.normal * (0.0025 * nh.smoothstep(0.1, 0.5, du) + 0.0015 * keel)
-    fused.normal_update()
-    body_len = LENGTH / 2 - head_end
-
-    def zig(u):
-        f = u % 1.0
-        return (abs(f - 0.5) * 4 - 1)
-
-    def paint(co, nrm):
-        c = BASE
-        c = nh.lerp(c, (0.42, 0.38, 0.31), 0.5 + 0.5 * noise.noise(co * 12))
-        if co.y > head_end - 0.02:
-            t = (co.y - head_end) / body_len
-            r = max(radius(min(1.0, t * 0.92 + 0.05)), 0.02)
-            zc = r * 0.85
-            ang = math.atan2(co.x, co.z - zc + 0.0001)
-            u = (co.y - head_end) / 0.12
-            off = 0.48 * zig(u)
-            band = 1.0 - nh.smoothstep(0.30, 0.40, abs(ang - off))
-            c = nh.lerp(c, DARK, 0.92 * band)
-            # flank blotches, alternating with the zigzag peaks
-            side = nh.smoothstep(1.0, 1.25, abs(ang)) * (1 - nh.smoothstep(1.7, 1.95, abs(ang)))
-            ph = (u + (0.5 if ang > 0 else 0.0)) % 1.0
-            c = nh.lerp(c, DARK, 0.75 * side * (1 - nh.smoothstep(0.18, 0.28, abs(ph - 0.5))))
-        else:
-            # head: dark crown chevron and a dark stripe from the eye back to the jaw corner
-            dy = co.y - hy
-            crown = nh.smoothstep(0.5, 0.8, nrm.z) * (1 - nh.smoothstep(0.02, 0.035, abs(abs(co.x) * 1.2 - (dy + 0.10) * 0.55)))
-            c = nh.lerp(c, DARK, 0.85 * crown * (dy > -0.06))
-            stripe = (abs(nrm.z) < 0.55) * (1 - nh.smoothstep(0.008, 0.02, abs(co.z - (hz + 0.012) + dy * 0.18)))
-            c = nh.lerp(c, DARK, 0.9 * stripe * (dy > -0.05))
-        c = nh.lerp(c, BELLY, nh.smoothstep(-0.25, -0.6, nrm.z))
-        return c
-
     mb = nh.MeshBuilder()
-    mb.add(fused, color=paint)
+    mb.add(loft(), color=paint)
     for sx in (-1, 1):
-        e = Vector((sx * HEAD_W * 0.56, hy - HEAD_LEN * 0.08, hz + HEAD_W * 0.18))
-        mb.add(nh.ellipsoid(tuple(e), (HEAD_W * 0.11,) * 3, subdivisions=2), EYE)
-        mb.add(nh.ellipsoid(tuple(e + Vector((sx * HEAD_W * 0.08, 0, 0))), (HEAD_W * 0.035, HEAD_W * 0.025, HEAD_W * 0.09),
-                            subdivisions=1), PUPIL)
-        mb.add(nh.ellipsoid((sx * HEAD_W * 0.22, hy - HEAD_LEN * 0.52, hz + HEAD_W * 0.08), (HEAD_W * 0.04,) * 3,
-                            subdivisions=1), PUPIL)  # nostrils
-    tip = Vector((0, -LENGTH / 2 - HEAD_LEN * 0.02, hz - HEAD_W * 0.15))
-    fork = tip + Vector((0, -HEAD_LEN * 0.4, -HEAD_W * 0.08))
-    mb.add(nh.tube([tuple(tip + Vector((0, HEAD_LEN * 0.1, 0))), tuple(fork)], [HEAD_W * 0.035, HEAD_W * 0.03], sides=5),
-           TONGUE)
-    for sx in (-1, 1):
-        mb.add(nh.tube([tuple(fork), tuple(fork + Vector((sx * HEAD_W * 0.12, -HEAD_LEN * 0.12, 0)))],
-                       [HEAD_W * 0.025, 0.0], sides=5), TONGUE)
+        a = math.pi / 2 - sx * 1.0  # upper flank of the head, under the brow
+        p = section_point(EYE_S, a)
+        q = section_point(EYE_S, a + 0.02)
+        n = Vector((p.x, 0, p.z - (station(EYE_S)[2] + 0.42 * station(EYE_S)[1]))).normalized()
+        n = (n + Vector((sx * 0.6, 0, 0))).normalized()
+        e = p - n * 0.0035
+        mb.add(nh.ellipsoid(tuple(e), (0.0095, 0.0105, 0.0095), subdivisions=3), EYE)
+        mb.add(nh.ellipsoid(tuple(e + n * 0.0088), (0.0016, 0.0018, 0.0068), subdivisions=2), PUPIL)
+        del q
+        # nostril near the tip of the snout
+        nos = section_point(0.012, math.pi / 2 - sx * 0.7)
+        mb.add(nh.ellipsoid(tuple(nos + Vector((-sx * 0.002, 0, -0.001))), (0.0035, 0.003, 0.003), subdivisions=1), PUPIL)
     obj = mb.to_object("LaophisCrotaloides")
     nh.ground_to_zero(obj)
     return obj

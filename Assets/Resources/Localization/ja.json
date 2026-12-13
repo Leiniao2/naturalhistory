@@ -153,8 +153,8 @@
    "v": "エディアカラ紀の、幅広くキルトのような模様をもつ動物で、ロシア白海沿岸の約5億5500万年前の地層からよく知られ、南オーストラリアからも報告がある。平たく丸い体は約25センチに達し、多数の細かな体節に分かれていたが、左右の体節は対にならず互い違いにずれていた。微生物マットの上に横たわって腹面で消化し、少しずつ移動して摂食痕の列を残したらしい。痕跡の列の先に、それを残した本体の化石が残っている例もある。ディッキンソニアと同じく、子孫を残さず絶滅した初期動物のグループ、原体節動物に属すると考えられている。"
   },
   {
-   "k": "A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look. It glides on a carpet of cilia and feeds by pushing a tube-like pharynx out of the middle of its belly onto small worms and crustaceans. Cut into almost any piece, even a tiny fragment, it regrows a complete worm within about two weeks from stem cells spread all through its body, and one strain reproduces simply by tearing itself in two. Planarians leave no fossils, so it stands in for the flatworms that moved into fresh water alongside the Devonian fishes.",
-   "v": "西地中海周辺の小川や池にすむ体長約1cmの褐色の淡水プラナリアで、三角形の頭の両側にとがった耳葉があり、2つの眼点が寄り目のような顔つきを作る。繊毛のじゅうたんで滑るように進み、腹の中央から管状の咽頭を突き出して小さな虫や甲殻類にかぶせて食べる。ほとんどどんな断片に切っても、ごく小さなかけらからでさえ、全身に散らばる幹細胞によって約2週間で完全な個体に再生し、ある系統は自分の体を2つにちぎって増える。プラナリアは化石を残さないため、デボン紀の魚類とともに淡水へ進出した扁形動物の代役を務める。"
+   "k": "A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look. It glides on a carpet of cilia and feeds by pushing a tube-like pharynx out of the middle of its belly onto small worms and crustaceans. Cut into almost any piece, even a tiny fragment, it regrows a complete worm within about two weeks from stem cells spread all through its body, and one strain reproduces simply by tearing itself in two. Planarians leave no fossils.",
+   "v": "西地中海周辺の小川や池にすむ体長約1cmの褐色の淡水プラナリアで、三角形の頭の両側にとがった耳葉があり、2つの眼点が寄り目のような顔つきを作る。繊毛のじゅうたんで滑るように進み、腹の中央から管状の咽頭を突き出して小さな虫や甲殻類にかぶせて食べる。ほとんどどんな断片に切っても、ごく小さなかけらからでさえ、全身に散らばる幹細胞によって約2週間で完全な個体に再生し、ある系統は自分の体を2つにちぎって増える。プラナリアは化石を残さない。"
   },
   {
    "k": "A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found. Even the pattern of its wings survives: dark brown with pale spots and small eyespots near the edge of the hind wings. As an adult it drank nectar from flowers.",
@@ -417,8 +417,8 @@
    "v": "全長約4メートルの巨大なシーラカンスで、現生のシーラカンスの親戚。白亜紀のブラジルとアフリカの川や潟にすんでいた。重い体は厚い骨質のうろこにおおわれ、肉質の葉のようなひれを、歩く動物の脚のように左右交互に動かした。ゆっくりした待ち伏せ型のハンターで、大きな口を一気に開いて獲物を吸い込んだ。"
   },
   {
-   "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it walked rather than ran.",
-   "v": "後期中新世のオーストラリア中部にいた巨大な飛べない鳥で、身長約3メートル、体重は最大600キログラムに達し、史上最も重い鳥の一つ。巨大で分厚いくちばしを持つが、カモやガチョウの遠い親戚で、硬い葉や果実、種子を食べていたらしい。脚は太く翼はごく小さく、走るより歩く鳥だった。"
+   "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it was probably not a fast runner.",
+   "v": "後期中新世のオーストラリア中部にいた巨大な飛べない鳥で、身長約3メートル、体重は最大600キログラムに達し、史上最も重い鳥の一つ。巨大で分厚いくちばしを持つが、カモやガチョウの遠い親戚で、硬い葉や果実、種子を食べていたらしい。脚は太く翼はごく小さく、おそらく速く走る鳥ではなかった。"
   },
   {
    "k": "A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests. Its eggs, over 30 cm long and holding about 8 litres, were the largest eggs of any known animal. Its closest living relatives are the kiwis of New Zealand; it died out about 1000 years ago, after people settled the island.",
@@ -437,16 +437,16 @@
    "v": "バッタやコオロギの巨大な親戚で、後期三畳紀、約2億3000万年前のキルギスのマディゲンの湖岸にすみ、翅を広げると約30センチメートル以上になった。長くとげのある前脚は、ほかの昆虫を捕まえるためのものだった。各前翅にある筋状の部分は、こすり合わせて大きな鳴き声を出したり、ディスプレイとして見せたりするのに使われたと考えられ、昆虫の鳴き声の初期の例となっている。"
   },
   {
-   "k": "A giant relative of the gharials from the Miocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish. It was one of the largest crocodilians that ever lived.",
-   "v": "中新世のインドとパキスタンの川にいたガビアルの巨大な親戚で、体長8～11メートルに達したかもしれない。細長い吻には多くの鋭い歯が並んでいたが、現生のガビアルより太く、魚だけでなく大きな獲物も捕らえたらしい。史上最大級のワニの一つである。"
+   "k": "A giant relative of the gharials from the Miocene to Pliocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish. It was one of the largest crocodilians that ever lived.",
+   "v": "中新世から鮮新世のインドとパキスタンの川にいたガビアルの巨大な親戚で、体長8～11メートルに達したかもしれない。細長い吻には多くの鋭い歯が並んでいたが、現生のガビアルより太く、魚だけでなく大きな獲物も捕らえたらしい。史上最大級のワニの一つである。"
   },
   {
-   "k": "A giant sawfish-like ray up to about 7 metres long from the great rivers of mid-Cretaceous North Africa. Its long flat snout was lined with widely spaced, barbed teeth like harpoon points, which it swept sideways to stun and slash fish. It shared its rivers with Spinosaurus, which may have hunted it.",
-   "v": "全長約7メートルにもなる巨大なノコギリエイに似たエイで、白亜紀中ごろの北アフリカの大河にすんでいた。長く平たい吻には、銛の先のような返しのある歯が間隔を広くあけて並び、それを横に振って魚を気絶させたり切りつけたりした。同じ川にはスピノサウルスがすみ、この魚を狩っていたのかもしれない。"
+   "k": "A giant sawfish-like ray about 3-4 metres long from the great rivers of mid-Cretaceous North Africa. Its long flat snout was lined with widely spaced, barbed teeth like harpoon points, which it swept sideways to stun and slash fish. It shared its rivers with Spinosaurus, which may have hunted it.",
+   "v": "全長約3～4メートルの巨大なノコギリエイに似たエイで、白亜紀中ごろの北アフリカの大河にすんでいた。長く平たい吻には、銛の先のような返しのある歯が間隔を広くあけて並び、それを横に振って魚を気絶させたり切りつけたりした。同じ川にはスピノサウルスがすみ、この魚を狩っていたのかもしれない。"
   },
   {
-   "k": "A giant scorpion from the Late Silurian of England, estimated at about 90 cm long from a single, massive pincer finger, making it the largest scorpion that ever lived. Like other early scorpions it probably still lived in water. With its huge pincers and stinging tail it could tackle fish and other large prey.",
-   "v": "イングランドの後期シルル紀から知られる巨大なサソリ。巨大なはさみの指の化石1つから全長約90cmと推定され、史上最大のサソリとされる。ほかの初期のサソリと同様、おそらくまだ水中で暮らしていた。巨大なはさみと毒針のある尾で、魚やほかの大きな獲物にも立ち向かうことができた。"
+   "k": "A giant scorpion from the Early Devonian of England, now often placed in Praearcturus gigas, estimated at about 90 cm long from a single, massive pincer finger, making it the largest scorpion that ever lived. Like other early scorpions it probably still lived in water. With its huge pincers and stinging tail it could tackle fish and other large prey.",
+   "v": "イングランドの前期デボン紀から知られる巨大なサソリで、現在はしばしばPraearcturus gigasに含められる。巨大なはさみの指の化石1つから全長約90cmと推定され、史上最大のサソリとされる。ほかの初期のサソリと同様、おそらくまだ水中で暮らしていた。巨大なはさみと毒針のある尾で、魚やほかの大きな獲物にも立ち向かうことができた。"
   },
   {
    "k": "A giant sea spider with a leg span of up to 40 centimetres from the Early Devonian seas of the German Hunsrück, about 400 million years ago. Its thin body carried a long sucking proboscis, and its front legs were flattened into paddles, so it could probably swim. It fed on soft-bodied animals such as sea anemones and crinoids by sucking out their tissues.",
@@ -537,8 +537,8 @@
    "v": "北アメリカの太平洋岸にすむ巨大なウミウシの仲間で、長さ約40センチ、重さ数キロに達し、頭にある耳のような2本の触角から英語で「海のウサギ（シーヘア）」と呼ばれる。食べる紅藻のため赤褐色で、体の中に薄い殻が隠れているだけである。襲われると紫色の墨と不快な白い分泌物を吹き出す。非常に大きな神経細胞をもつため記憶の研究のモデル動物となり、その研究はノーベル賞を受けた。"
   },
   {
-   "k": "A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant arms with 2.4-metre-long clawed hands. Complete skeletons later revealed a hump-backed giant with a long, toothless, duck-like bill and broad feet for walking on soft ground. It waded in rivers, eating water plants and fish.",
-   "v": "全長約11メートルの巨大で奇妙なダチョウ恐竜で、何十年もの間、長さ2.4メートルのかぎ爪のある手を持つ巨大な腕だけが知られていた。のちに見つかった完全な骨格から、背中にこぶのある巨体に、長く歯のないカモのようなくちばしと、やわらかい地面を歩くための幅広い足を持っていたことがわかった。川を歩いて渡り、水草や魚を食べていた。"
+   "k": "A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant 2.4-metre-long arms with huge clawed hands. Complete skeletons later revealed a hump-backed giant with a long, toothless, duck-like bill and broad feet for walking on soft ground. It waded in rivers, eating water plants and fish.",
+   "v": "全長約11メートルの巨大で奇妙なダチョウ恐竜で、何十年もの間、大きなかぎ爪のある手を持つ長さ2.4メートルの巨大な腕だけが知られていた。のちに見つかった完全な骨格から、背中にこぶのある巨体に、長く歯のないカモのようなくちばしと、やわらかい地面を歩くための幅広い足を持っていたことがわかった。川を歩いて渡り、水草や魚を食べていた。"
   },
   {
    "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
@@ -557,8 +557,8 @@
    "v": "イリノイ州の後期石炭紀の沿岸の海から見つかった、体長数cmの顎をもつ多毛類。ほとんどの化石ゴカイ類はばらばらの顎しか知られていないが、この種は柔らかい体とともに、鉤状で歯のある顎一式が本来の位置のまま保存されている。現在のイソメ類の仲間で、おそらく泥の海底で小動物を狩ったり死骸をあさったりしていた。"
   },
   {
-   "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils, so it stands in for the flatworms that crept through the damp leaf litter of the Carboniferous coal forests.",
-   "v": "体長20〜30cmだが幅は約5mmしかない陸生プラナリアで、黄土色の背に数本の黒い縦すじがあり、半月形の頭を左右に振って地面の味を探る。ミミズを狩り、ねばねばの粘液で押さえ込み、咽頭を突き出して体の外で消化する。体の組織にはフグの神経毒であるテトロドトキシンを含む。東南アジアから鉢植えとともに広がり、今では世界中の庭や温室にすみ、主に尾の端をちぎって増え、ちぎれた尾から新しい頭が生える。陸生プラナリアは化石を残さないため、石炭紀の石炭林の湿った落ち葉の中を這っていた扁形動物の代役を務める。"
+   "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils.",
+   "v": "体長20〜30cmだが幅は約5mmしかない陸生プラナリアで、黄土色の背に数本の黒い縦すじがあり、半月形の頭を左右に振って地面の味を探る。ミミズを狩り、ねばねばの粘液で押さえ込み、咽頭を突き出して体の外で消化する。体の組織にはフグの神経毒であるテトロドトキシンを含む。東南アジアから鉢植えとともに広がり、今では世界中の庭や温室にすみ、主に尾の端をちぎって増え、ちぎれた尾から新しい頭が生える。陸生プラナリアは化石を残さない。"
   },
   {
    "k": "A land planarian 4-6 cm long from New Guinea, dark olive-brown to black with a thin pale stripe along its back and a pointed head that it lifts as it searches. It hunts land snails by following their slime trails, even up into trees, and digests them inside their own shells with its pharynx. Released on Pacific islands to control the Giant African Snail, it wiped out many native tree snails instead, and it is listed among the world's worst invasive species.",
@@ -641,8 +641,8 @@
    "v": "前期から中期三畳紀、約2億4500万年前の南アフリカから見つかった体長約3メートルの大型植物食動物で、哺乳類の遠い親戚。樽のような胴体、がっしりした脚、角質のくちばしで終わる長く高い吻、そして1対の短い牙を持っていた。くちばしで硬い植物を刈り取り、当時最大級の陸上動物の一つだった。"
   },
   {
-   "k": "A large predatory synapsid about 3 metres long from the Early Permian of New Mexico and Utah, around 295 million years ago, and a close relative of Dimetrodon. It had the same deep skull with long, stabbing canine teeth, but instead of a tall sail only a low crest of spines along its back. It was a top predator of its time, hunting other large four-legged animals.",
-   "v": "約2億9500万年前、ペルム紀前期のニューメキシコとユタにいた体長約3メートルの大型肉食単弓類で、ディメトロドンの近縁。同じように高い頭骨と突き刺す長い犬歯をもっていたが、背中には高い帆の代わりに低いとげの列があるだけだった。当時の頂点捕食者で、ほかの大型四足動物を狩った。"
+   "k": "A large predatory synapsid about 2 metres long from the Early Permian of New Mexico and Utah, around 295 million years ago, and a close relative of Dimetrodon. It had the same deep skull with long, stabbing canine teeth, but instead of a tall sail only a low crest of spines along its back. It was a top predator of its time, hunting other large four-legged animals.",
+   "v": "約2億9500万年前、ペルム紀前期のニューメキシコとユタにいた体長約2メートルの大型肉食単弓類で、ディメトロドンの近縁。同じように高い頭骨と突き刺す長い犬歯をもっていたが、背中には高い帆の代わりに低いとげの列があるだけだった。当時の頂点捕食者で、ほかの大型四足動物を狩った。"
   },
   {
    "k": "A large rhizodont, a fang-toothed lobe-finned fish probably about 1.8 metres long, from the Late Devonian rivers of Pennsylvania and New York, about 365 million years ago. Its huge pectoral fins were stiffened by eight finger-like bones, an independent experiment in building a limb. It lay in wait in the river and lunged at passing fish.",
@@ -837,8 +837,8 @@
    "v": "約5000年にわたって中国で野生のクワコから育種された、ずんぐりしたクリーム色のガ。幼虫のカイコはクワの葉だけを食べ、長さ900メートルにもなる1本の糸で繭を作り、これが絹のもとになる。成虫は飛ぶことも食べることもできず、もう野生では生きていない。雌はボンビコールで雄を引き寄せるが、これは初めて特定された昆虫のフェロモンである。"
   },
   {
-   "k": "A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water. It glides over the reef on cilia or swims in open water by rippling its frilly edges, and hunts small invertebrates such as colonial sea squirts, engulfing them with a pharynx pushed out from its belly. Like its relatives it is a hermaphrodite that mates by penis fencing: two worms duel to stab sperm into each other. Flatworms leave no fossils, so it stands in for the soft polyclads that probably lived on the first reefs of the Ordovician.",
-   "v": "インド太平洋のサンゴ礁にすむ体長5〜8cmの多岐腸類ヒラムシで、ビロードのような黒い背中の縁に、内側から鮮やかなオレンジ、半透明の灰色、細い白の縁取りがあり、前端の耳のような2つのひだで水の味を探る。繊毛で礁の上を滑るように進むほか、波打つ縁をはためかせて泳ぎ、群体性のホヤなどの小さな無脊椎動物を、腹から突き出した咽頭で包み込んで食べる。仲間と同じく雌雄同体で、2匹が互いに精子を刺し込もうと競う「ペニスフェンシング」で交尾する。扁形動物は化石を残さないため、オルドビス紀の最初の礁にすんでいたと考えられる柔らかなヒラムシ類の代役を務める。"
+   "k": "A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water. It glides over the reef on cilia or swims in open water by rippling its frilly edges, and hunts small invertebrates such as colonial sea squirts, engulfing them with a pharynx pushed out from its belly. Like its relatives it is a hermaphrodite that mates by penis fencing: two worms duel to stab sperm into each other. Flatworms leave no fossils.",
+   "v": "インド太平洋のサンゴ礁にすむ体長5〜8cmの多岐腸類ヒラムシで、ビロードのような黒い背中の縁に、内側から鮮やかなオレンジ、半透明の灰色、細い白の縁取りがあり、前端の耳のような2つのひだで水の味を探る。繊毛で礁の上を滑るように進むほか、波打つ縁をはためかせて泳ぎ、群体性のホヤなどの小さな無脊椎動物を、腹から突き出した咽頭で包み込んで食べる。仲間と同じく雌雄同体で、2匹が互いに精子を刺し込もうと競う「ペニスフェンシング」で交尾する。扁形動物は化石を残さない。"
   },
   {
    "k": "A praying mantis of the Southeast Asian rainforests that looks like a flower: white and pink, with broad petal-shaped lobes on its legs. Females grow to about 6-7 cm, males to less than half that. It waits on twigs and leaves, and pollinating insects such as bees and butterflies come to it as if to a blossom, to be snatched with its spiny forelegs.",
@@ -1021,8 +1021,8 @@
    "v": "体長数センチの細長い蠕虫で、鰓曳動物の親戚にあたる。体は多数の細かな環に分かれ、そこに小さな板がちりばめられていた。前端には小さな鉤が輪状に並ぶ吻があり、穴を掘るときにはそれを突き出して泥をつかんだ。やわらかい海底の中や表面で暮らしていた。"
   },
   {
-   "k": "A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate. It can regrow its whole body behind the eyes from a small piece, and its stem cells make it a laboratory model for the study of regeneration and ageing. Macrostomids branch off near the base of the flatworm tree, but soft worms this small leave no fossils, so it stands in for the tiny flatworms that probably crept through the sediments of the Cambrian sea floor.",
-   "v": "体長約1.5mmの細長くほとんど透明な扁形動物で、アドリア海北部の海岸の砂粒の間を滑るように進み、珪藻を食べ、へら状の尾板にある粘着腺で体を固定する。小さな断片から眼より後ろの体全体を再生でき、その幹細胞は再生と老化の研究のモデル生物として利用されている。大口類は扁形動物の系統樹の根元近くで分かれたが、これほど小さく柔らかい虫は化石を残さないため、カンブリア紀の海底堆積物の中を這っていたと考えられる微小な扁形動物の代役を務める。"
+   "k": "A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate. It can regrow its whole body behind the eyes from a small piece, and its stem cells make it a laboratory model for the study of regeneration and ageing. Macrostomids branch off near the base of the flatworm tree, but soft worms this small leave no fossils.",
+   "v": "体長約1.5mmの細長くほとんど透明な扁形動物で、アドリア海北部の海岸の砂粒の間を滑るように進み、珪藻を食べ、へら状の尾板にある粘着腺で体を固定する。小さな断片から眼より後ろの体全体を再生でき、その幹細胞は再生と老化の研究のモデル生物として利用されている。大口類は扁形動物の系統樹の根元近くで分かれたが、これほど小さく柔らかい虫は化石を残さない。"
   },
   {
    "k": "A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a long fin fold under its body and as many as 30 gill openings in a row. It fed on tiny particles and plankton and is one of the last of the anaspid-like fishes.",
@@ -1393,8 +1393,8 @@
    "v": "インド太平洋の目を引くサンゴ礁の魚(ツノダシ)で、東アフリカからハワイ、南北アメリカの太平洋岸まで分布し、体長は約22センチ。高く平たい体に、黒、白、黄色のくっきりした帯模様がある。管のような長い吻で岩の割れ目からカイメンなどの小さな無脊椎動物をついばみ、背びれからは曲がった白く長い糸状のひれがたなびく。ツノダシ科のただ1種の現生種で、ニザダイ類に近い。仔魚は定着するまで長いあいだ外洋を漂い、これが広大な分布の一因と考えられている。成魚はしばしばペアや小さな群れで泳ぐ。"
   },
   {
-   "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
-   "v": "層孔虫と呼ばれる礁をつくる海綿で、デボン紀中期から後期の海で、しばしば差し渡し50センチを超える層状の石のドームを築いた。骨格は小さな柱で結ばれた薄い層からなり、表面には水を吸い込む小さなこぶがあった。サンゴとともに地球史上最大の礁を築いたが、デボン紀後期の大量絶滅で姿を消した。"
+   "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was pumped out. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
+   "v": "層孔虫と呼ばれる礁をつくる海綿で、デボン紀中期から後期の海で、しばしば差し渡し50センチを超える層状の石のドームを築いた。骨格は小さな柱で結ばれた薄い層からなり、表面には水を吐き出す小さなこぶがあった。サンゴとともに地球史上最大の礁を築いたが、デボン紀後期の大量絶滅で姿を消した。"
   },
   {
    "k": "A superorganism is a colony so tightly integrated that it behaves like a single body, with workers acting as cells and queens as its reproductive organs; the American entomologist William Morton Wheeler used the image in 1911. Army ants show it vividly: Eciton burchellii colonies of hundreds of thousands sweep the forest floor in raids, then link their bodies into a living nest, the bivouac. Genetic studies suggest the army ant way of life arose in the Cretaceous, and colonies reproduce by splitting.",
@@ -1421,8 +1421,8 @@
    "v": "走性とは刺激に導かれた運動で、化学物質（走化性）、光（走光性）、熱、重力、水流に向かって、あるいはそれらから離れるように動く。細菌でさえこれを行い、条件が良くなるとまっすぐ泳ぎ、悪くなると転回して新しい方向へ向かう。小さな線虫カエノラブディティス・エレガンスはわずか302個のニューロンでにおいをたどる。微生物マットを食べ歩いたエディアカラ紀の動物の這い跡は、最初期の動物の一部がすでに方向性をもって動いていたことを示唆している。"
   },
   {
-   "k": "A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
-   "v": "体長約1メートルの分椎類の両生類で、約3億1500万年前のカナダ・ノバスコシア州の石炭林の地層から見つかり、その骨格は巨大なヒカゲノカズラ類の木の空洞になった切り株の中から発見された。大きな目のある平たく幅広い頭をもち、頭骨の後ろには鼓膜があったと思われる切れ込みがあり、がっしりした体と丈夫な脚をもっていた。林床で昆虫やヤスデ、より小さな動物を狩っていた。"
+   "k": "A temnospondyl amphibian about half a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
+   "v": "体長約50センチメートルの分椎類の両生類で、約3億1500万年前のカナダ・ノバスコシア州の石炭林の地層から見つかり、その骨格は巨大なヒカゲノカズラ類の木の空洞になった切り株の中から発見された。大きな目のある平たく幅広い頭をもち、頭骨の後ろには鼓膜があったと思われる切れ込みがあり、がっしりした体と丈夫な脚をもっていた。林床で昆虫やヤスデ、より小さな動物を狩っていた。"
   },
   {
    "k": "A territorial animal claims an area and keeps out rivals, usually because it holds food, shelter or a nest site worth the cost of defence. Songbirds such as the European robin announce ownership with song, damselfish guard algal gardens on coral reefs and chase off much larger grazers, and male dragonflies patrol stretches of pond shore. Territories are defended only where resources are rich and compact enough to pay; where food is scattered, animals tend to share ranges instead.",
@@ -1437,8 +1437,8 @@
    "v": "冷たい北大西洋にすむ、幅約10cmの厚く丸い二枚貝で、つやのある黒褐色の殻皮に覆われている。砂や泥の海底に潜り、短い水管だけを出してプランクトンをこし取り、きわめてゆっくり成長する。知られている中で最も長生きする動物で、「ミン」と名づけられた一つの殻には507本の年輪が刻まれていた。"
   },
   {
-   "k": "A thick, strongly ribbed clam about 5 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water. It was one of the commonest clams of the Late Ordovician seas of North America.",
-   "v": "高さ約5センチの、厚く強い肋をもつ二枚貝で、長さより高さがあり、前上方にとがった殻頂がある。殻の縁を下にして直立し、足糸の房で海底の貝殻などの硬いものに体を固定して、水中から餌をこし取っていた。北アメリカのオルドビス紀後期の海で最もありふれた二枚貝のひとつだった。"
+   "k": "A thick, strongly ribbed clam about 4 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water. It was one of the commonest clams of the Late Ordovician seas of North America.",
+   "v": "高さ約4センチの、厚く強い肋をもつ二枚貝で、長さより高さがあり、前上方にとがった殻頂がある。殻の縁を下にして直立し、足糸の房で海底の貝殻などの硬いものに体を固定して、水中から餌をこし取っていた。北アメリカのオルドビス紀後期の海で最もありふれた二枚貝のひとつだった。"
   },
   {
    "k": "A thick, three-cornered clam 5-7 cm long from the Middle Jurassic seas of Europe. Its flank was covered with strong, rounded concentric ribs ending at a sharp keel, behind which lay a flat area with fine radial ribs, and big grooved hinge teeth locked its valves firmly together. It dug quickly into clean, shifting sand with its strong foot. Trigoniids were long known only as fossils until living relatives, Neotrigonia, were found off Australia in 1802.",
@@ -1833,8 +1833,8 @@
    "v": "座ヒトデ類の一種で、海底の貝殻に貼りついて暮らした絶滅した棘皮動物。体は重なり合う板でできた硬貨ほどの大きさの低い円盤で、5本の食溝が中心から風車の羽根のように曲がりながらのびていた。食溝をおおう小さな板が開くと、管足が水中の餌を捕らえた。"
   },
   {
-   "k": "An egg- or boat-shaped animal up to about 20 cm long from the White Sea coast of Russia, about 555 million years old. Three lengthwise vanes, each divided into stacked tube-like chambers, gave its body three-fold symmetry. It probably stood half buried in the sand, its stiff chambered body hard to damage.",
-   "v": "ロシア白海沿岸で見つかった、長さ約20cmに達する卵形または舟形の動物で、約5億5500万年前に生きていた。縦に走る3枚の羽根がそれぞれ積み重なった管状の小室に分かれ、体は三放射相称だった。おそらく砂に半ば埋もれて立っており、硬い小室状の体は傷つきにくかった。"
+   "k": "An egg- or boat-shaped animal up to about 12 cm long from the White Sea coast of Russia, about 555 million years old. Three lengthwise vanes, each divided into stacked tube-like chambers, gave its body three-fold symmetry. It probably stood half buried in the sand, its stiff chambered body hard to damage.",
+   "v": "ロシア白海沿岸で見つかった、長さ約12cmに達する卵形または舟形の動物で、約5億5500万年前に生きていた。縦に走る3枚の羽根がそれぞれ積み重なった管状の小室に分かれ、体は三放射相称だった。おそらく砂に半ば埋もれて立っており、硬い小室状の体は傷つきにくかった。"
   },
   {
    "k": "An eocrinoid, an early stalked echinoderm, from the middle Cambrian of North America. Its small cup of plates sat on a short stalk, and from the top rose a few long feeding arms coiled in a spiral, which caught particles drifting by. Such animals were early relatives of the sea lilies and cystoids that came later. It is lightly protected and cannot fight back.",
@@ -4765,8 +4765,8 @@
    "v": "北アメリカ最大級のハチで、赤褐色に黄色の模様をもつほっそりしたヒメバチ。体長4〜5cmほどのメスは、体の約2倍もある髪の毛のように細い産卵管を後ろに引きずっている。枯れた木や弱った木の上を歩き回って、材の奥深くにいるキバチの幼虫を感じ取ると、産卵管を木にまっすぐ突き通して幼虫に卵を産みつけ、孵った幼虫は宿主を生きたまま食べる。恐ろしげな見た目に反して人を刺すことはできない。寄生バチ最大の科であるヒメバチ科は白亜紀にさかのぼる。"
   },
   {
-   "k": "One of the best-known animals of the Ediacaran, found in rocks about 558 to 550 million years old in South Australia and on the White Sea coast of Russia. Its body was a flat, ribbed oval, usually a few centimetres to about 20 cm long; the giant specimens of up to 1.4 m are usually placed in Dickinsonia rex. It had no known mouth or gut and probably digested the microbial mats it lay on through its underside, then moved on, leaving faint feeding prints. Long mistaken for a lichen or a giant single cell, it was shown to be an animal in 2018 by cholesterol-type fat molecules preserved in its fossils.",
-   "v": "エディアカラ紀を代表する動物のひとつで、南オーストラリアとロシアの白海沿岸にある約5億5800万〜5億5000万年前の地層から見つかる。体は平たく肋のある楕円形で、ふつうは数センチから約20センチほど。最大1.4メートルに達する巨大な標本は、ふつう別種のDickinsonia rexとされる。口や消化管は見つかっておらず、おそらく下にある微生物マットを腹面で消化しては移動し、かすかな摂食痕を残した。長く地衣類や巨大な単細胞生物と誤解されてきたが、2018年、化石に残ったコレステロール型の脂質分子から動物であることが示された。"
+   "k": "One of the best-known animals of the Ediacaran, found in rocks about 558 to 550 million years old in South Australia and on the White Sea coast of Russia. Its body was a flat, ribbed oval, usually a few centimetres and at most about 17 cm long; the giant specimens of up to 1.4 m are usually placed in Dickinsonia rex. It had no known mouth or gut and probably digested the microbial mats it lay on through its underside, then moved on, leaving faint feeding prints. Long mistaken for a lichen or a giant single cell, it was shown to be an animal in 2018 by cholesterol-type fat molecules preserved in its fossils.",
+   "v": "エディアカラ紀を代表する動物のひとつで、南オーストラリアとロシアの白海沿岸にある約5億5800万〜5億5000万年前の地層から見つかる。体は平たく肋のある楕円形で、ふつうは数センチで、最大でも約17センチほど。最大1.4メートルに達する巨大な標本は、ふつう別種のDickinsonia rexとされる。口や消化管は見つかっておらず、おそらく下にある微生物マットを腹面で消化しては移動し、かすかな摂食痕を残した。長く地衣類や巨大な単細胞生物と誤解されてきたが、2018年、化石に残ったコレステロール型の脂質分子から動物であることが示された。"
   },
   {
    "k": "One of the commonest arthropods of the Burgess Shale, about 5 cm long, with its head and front body enclosed in a two-halved, clam-like shell. Below the shell were pairs of walking legs, and behind it a segmented abdomen ended in a forked tail. It walked over the seabed stirring up the mud with its spiny limbs to pick out food. Its shell gives it some protection, but it has no real weapons.",
@@ -4889,8 +4889,8 @@
    "v": "ボルネオの熱帯雨林の林冠にすむ世界最長級の昆虫。雌の体長は約36センチ、前脚を伸ばすと56センチを超える。翅がなく鉛筆のように細く、小枝そっくりで、そよ風の中では小枝のように揺れる。高い木の葉を食べ、わずか数個体の標本から2008年に初めて記載された。"
   },
   {
-   "k": "One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 372 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail; its limbs are barely known but were probably short, with many toes. It hunted fish in shallow water and rarely, if ever, came onto land.",
-   "v": "初期の四肢動物の中でも特に魚に近いものの一つで、体長は約1.2メートル。約3億7200万年前、デボン紀後期のラトビアの潟湖にすんでいた。鋭い歯が並ぶ幅広く平たい頭と、ひれのふちどりのある尾を持っていた。四肢はほとんどわかっていないが、おそらく短く指が多かった。浅い水中で魚を狩り、陸に上がることはほとんどなかった。"
+   "k": "One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 365 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail; its limbs are barely known but were probably short, with many toes. It hunted fish in shallow water and rarely, if ever, came onto land.",
+   "v": "初期の四肢動物の中でも特に魚に近いものの一つで、体長は約1.2メートル。約3億6500万年前、デボン紀後期のラトビアの潟湖にすんでいた。鋭い歯が並ぶ幅広く平たい頭と、ひれのふちどりのある尾を持っていた。四肢はほとんどわかっていないが、おそらく短く指が多かった。浅い水中で魚を狩り、陸に上がることはほとんどなかった。"
   },
   {
    "k": "One of the most primitive osteostracans, jawless armoured fish about 20 cm long from the Silurian of Scotland and Norway. Its broad, horseshoe-shaped head shield was a mosaic of small bony tiles, with the eyes close together on top. Behind the shield it had a pair of flap-like pectoral fins, among the oldest true paired fins of any animal, the beginnings of our own arms. It grubbed for food on the sea floor.",
@@ -7665,8 +7665,8 @@
    "v": "約9900万〜9700万年前のパタゴニアに生息したカルカロドントサウルス類で、最大級の肉食恐竜の一つ。体長約12-13 m、体重はおそらく6-8トンで、ティラノサウルスに匹敵した。長く細い頭骨には薄い刃のような歯が並び、骨をかみ砕くよりも肉を切り裂くのに適していた。アンデサウルスなどの巨大なティタノサウルス類と同じ世界に暮らしていた。"
   },
   {
-   "k": "A cartilaginous fish from the Late Permian seas of East Greenland, around 258 million years ago, probably about 3 metres long and a relative of Helicoprion. Its name means 'flesh saw': the front of its lower jaw held a tall, curved whorl of big, blade-like triangular teeth that sliced against the upper jaw. Sleek and streamlined, it was a fast open-water hunter of fish and squid-like cephalopods. Like Helicoprion, it was more closely related to ratfishes than to true sharks.",
-   "v": "約2億5800万年前のペルム紀後期の東グリーンランドの海にいた軟骨魚類で、体長はおそらく約3メートル、ヘリコプリオンの仲間である。名前は「肉のこぎり」を意味し、下顎の前端には刃のような大きな三角形の歯が並ぶ、高く湾曲した歯の渦巻きがあり、上顎と噛み合って獲物を切り裂いた。流線形のしなやかな体で、魚やイカに似た頭足類を追う外洋の速い狩人だった。ヘリコプリオンと同様、本物のサメよりもギンザメに近い。"
+   "k": "A cartilaginous fish from the Late Permian seas of East Greenland, around 258 million years ago, and a relative of Helicoprion. Its skull and jaws were nearly 90 cm long, ending in a long, pointed snout, and the whole fish may have reached about 6 metres. Its name means 'flesh saw': the front of its lower jaw held a tall, curved whorl of big, blade-like triangular teeth that sliced against the upper jaw. Sleek and streamlined, it was a fast open-water hunter of fish and squid-like cephalopods. Like Helicoprion, it was more closely related to ratfishes than to true sharks.",
+   "v": "約2億5800万年前のペルム紀後期の東グリーンランドの海にいた軟骨魚類で、ヘリコプリオンの仲間である。頭骨と顎は長さ90cm近くあり、長く尖った吻で終わっていた。全長はおそらく約6メートルに達した。名前は「肉のこぎり」を意味し、下顎の前端には刃のような大きな三角形の歯が並ぶ、高く湾曲した歯の渦巻きがあり、上顎と噛み合って獲物を切り裂いた。流線形のしなやかな体で、魚やイカに似た頭足類を追う外洋の速い狩人だった。ヘリコプリオンと同様、本物のサメよりもギンザメに近い。"
   },
   {
    "k": "A caterpillar-like lobopodian from the Burgess Shale, a few centimetres long, with ten pairs of stubby, clawed legs and a pair of spiny grasping appendages beside its mouth. It is often found with sponges, and probably clung to them with its claws and fed on their soft tissue. It looks much like a velvet worm, but is now thought to be closer to the stem of the arthropods.",
@@ -7713,8 +7713,8 @@
    "v": "ネバダ州オーガスタ山地の2億4600万年前の地層から見つかり、2021年に記載された、体長約17 mの巨大な初期の魚竜。頭骨だけで約2 mあり、海で最初の巨大動物となった。最初の魚竜の出現から300万年もたたないうちに、クジラほどの大きさに達したのである。後の魚竜とは異なり、細長いウナギのような体で、高い背びれはなく尾びれもゆるやかなものだった。イカのような動物や魚、さらにはより小さな海生爬虫類を狩っていたかもしれない。"
   },
   {
-   "k": "A colossal early whale from the middle Eocene of Peru, about 17-20 m long and possibly the heaviest animal that ever lived. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor. Its sheer bulk made it almost impossible to kill, but it was a slow, gentle giant.",
-   "v": "ペルーの始新世中期にいた巨大な初期のクジラで、体長約17〜20m、史上最も重い動物だった可能性がある。肋骨と背骨は極端に太く密で、浅い沿岸の海でゆっくり暮らすための重りとなり、おそらく海底で餌をとっていた。その巨体のため倒すことはほぼ不可能だったが、動きの遅い穏やかな巨人だった。"
+   "k": "A colossal early whale from the middle Eocene of Peru, about 17-20 m long and one of the heaviest animals ever. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor. Its weight is disputed: first put at up to 340 tonnes, it has since been re-estimated at roughly 60-114 tonnes or less, probably below the blue whale. Its sheer bulk made it almost impossible to kill, but it was a slow, gentle giant.",
+   "v": "ペルーの始新世中期にいた巨大な初期のクジラで、体長約17〜20m、史上最も重い動物の一つ。肋骨と背骨は極端に太く密で、浅い沿岸の海でゆっくり暮らすための重りとなり、おそらく海底で餌をとっていた。体重には議論があり、当初は最大340トンと推定されたが、その後の再推定では約60〜114トンかそれ以下とされ、おそらくシロナガスクジラには及ばない。その巨体のため倒すことはほぼ不可能だったが、動きの遅い穏やかな巨人だった。"
   },
   {
    "k": "A compact kidney with many more filtering units (amniotes).",
@@ -7785,8 +7785,8 @@
    "v": "約1億2500万〜1億年前、モンゴルと中国の前期白亜紀に生きた、イヌほどの大きさで体長約2 mの初期の角竜類。数百もの標本がある最もよく知られた恐竜のひとつである。二足で歩き、丈の高いオウムのようなくちばしで植物をかじり取り、両頬にとがった角が1本ずつあった。皮膚が保存された標本からは、尾の上面に沿って長い剛毛が生え、上が暗く下が明るいカウンターシェーディングの体色だったことがわかり、薄暗い森の地面に適していた。"
   },
   {
-   "k": "A dolphin-shaped ichthyosaur about 4-6 metres long from the Jurassic seas of Europe, with a teardrop body, a crescent tail and a slender snout with small teeth. Its eyes, more than 20 cm across and supported by rings of bony plates, are among the largest relative to body size of any vertebrate, and it probably hunted squid-like prey in deep or dim water. Like other ichthyosaurs it gave birth to live young at sea.",
-   "v": "ヨーロッパのジュラ紀の海にすんでいた、体長約4〜6メートルのイルカ型の魚竜。涙滴形の体、三日月形の尾、小さな歯の並ぶ細い吻をもつ。骨板の輪で支えられた直径20 cmを超える眼は、体に対する大きさでは脊椎動物の中でも最大級で、おそらく深い海や薄暗い水中でイカのような獲物を狩っていた。他の魚竜と同様、海中で子を産んだ。"
+   "k": "A dolphin-shaped ichthyosaur about 4 metres long from the Jurassic seas of Europe, with a teardrop body, a crescent tail and a slender snout with small teeth. Its eyes, more than 20 cm across and supported by rings of bony plates, are among the largest relative to body size of any vertebrate, and it probably hunted squid-like prey in deep or dim water. Like other ichthyosaurs it gave birth to live young at sea.",
+   "v": "ヨーロッパのジュラ紀の海にすんでいた、体長約4メートルのイルカ型の魚竜。涙滴形の体、三日月形の尾、小さな歯の並ぶ細い吻をもつ。骨板の輪で支えられた直径20 cmを超える眼は、体に対する大きさでは脊椎動物の中でも最大級で、おそらく深い海や薄暗い水中でイカのような獲物を狩っていた。他の魚竜と同様、海中で子を産んだ。"
   },
   {
    "k": "A dolphin-shaped whale of the late Eocene, about 5 m long, best known from the fossil whale valley of Wadi Al-Hitan in Egypt. It swam with a tail fluke like modern whales but still had tiny hind legs, and it ate fish with large shearing teeth. Many juvenile skulls bear the bite marks of Basilosaurus.",
@@ -7833,8 +7833,8 @@
    "v": "オルドビス紀中期から後期のボヘミアとモロッコにいた、平たくとげの多いオドントプレウラ類の三葉虫で、体長は約10cm。胸部の各体節の先は後ろへ曲がる細長いとげになっており、頬や尾からも長いとげが伸びていたため、体の幅は長さとほぼ同じだった。とげは捕食者を寄せつけず、柔らかい泥の上で体重を分散させるのに役立ったのかもしれない。"
   },
   {
-   "k": "A flightless \"terror bird\" about 2.5 m tall from the Early and Middle Miocene of Patagonia, which gave the family Phorusrhacidae its name. It had long running legs, tiny wings and a huge head with a deep, hooked beak. It probably struck prey with rapid downward blows of the beak, like the seriema, its closest living relative.",
-   "v": "パタゴニアの前期〜中期中新世に生きた、身長約2.5 mの飛べない「恐鳥」で、フォルスラコス科の名の由来となった。走るための長い脚、小さな翼、深く鉤状に曲がったくちばしをもつ巨大な頭があった。最も近縁な現生種であるノガンモドキのように、くちばしをすばやく振り下ろして獲物を打ちつけていたと考えられる。"
+   "k": "A flightless \"terror bird\" up to about 2 m tall from the Early and Middle Miocene of Patagonia, which gave the family Phorusrhacidae its name. It had long running legs, tiny wings and a huge head with a deep, hooked beak. It probably struck prey with rapid downward blows of the beak, like the seriema, its closest living relative.",
+   "v": "パタゴニアの前期〜中期中新世に生きた、身長最大約2 mの飛べない「恐鳥」で、フォルスラコス科の名の由来となった。走るための長い脚、小さな翼、深く鉤状に曲がったくちばしをもつ巨大な頭があった。最も近縁な現生種であるノガンモドキのように、くちばしをすばやく振り下ろして獲物を打ちつけていたと考えられる。"
   },
   {
    "k": "A flightless diving bird up to about 1.8 metres long that hunted fish in the inland sea of North America about 86-80 million years ago. Its wings were reduced to tiny stubs, and it swam with powerful legs set far back on its body, ending in lobed toes like a grebe's. Its long beak still had small teeth set in a groove. On land it could probably only shuffle, so it likely came ashore just to breed.",
@@ -7897,16 +7897,16 @@
    "v": "カナダのバージェス頁岩から知られる長さ約 10 cm の巨大なヤムシで、現生のヤムシよりはるかに大きい。頭には約 50 本の曲がった捕獲用のとげが冠のように並び、獲物の上でぱちんと閉じた。細い体の後端にはひれがあり、水中をさっと突進した。恐ろしい一撃をもつ危険な待ち伏せ型の捕食者だが、攻撃されるとほとんど身を守れない。"
   },
   {
-   "k": "A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 66 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull about 3 metres long and a thick, muscular neck. On an island without large predatory dinosaurs, it probably stalked the ground on all fours as the top predator, grabbing dwarf dinosaurs with its huge beak.",
-   "v": "約6600万年前、現在のルーマニアにあったハツェグ島に生息していた巨大なアズダルコ科の翼竜で、翼開長は10〜12メートル。ほっそりした近縁種と違い、長さ約3メートルの短く非常に幅広い頭骨と、太く筋肉質の首を持っていた。大型の肉食恐竜がいない島で、四足で地上を歩き回り、巨大なくちばしで小型の恐竜を捕らえる頂点捕食者だったと考えられる。"
+   "k": "A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 70 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull perhaps 1.6-2.5 metres long and a thick, muscular neck. On an island without large predatory dinosaurs, it probably stalked the ground on all fours as the top predator, grabbing dwarf dinosaurs with its huge beak.",
+   "v": "約7000万年前、現在のルーマニアにあったハツェグ島に生息していた巨大なアズダルコ科の翼竜で、翼開長は10〜12メートル。ほっそりした近縁種と違い、長さ1.6〜2.5メートルほどの短く非常に幅広い頭骨と、太く筋肉質の首を持っていた。大型の肉食恐竜がいない島で、四足で地上を歩き回り、巨大なくちばしで小型の恐竜を捕らえる頂点捕食者だったと考えられる。"
   },
   {
    "k": "A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning perhaps 4-5 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes. It covered vast distances with ease, but its hollow bones made it fragile.",
    "v": "イングランドの始新世前期の海岸にいた巨大な骨質歯鳥類で、細長い翼を広げると4〜5mに達したかもしれない。巨大なアホウドリのように何日も外洋の上を滑空し、鋭い骨の突起が並ぶ長いくちばしで魚やイカを捕らえた。広大な距離を楽々と移動できたが、中空の骨のため体はもろかった。"
   },
   {
-   "k": "A giant caiman of the Late Miocene wetlands of the western Amazon, about 8 million years ago, probably 10-12 m long and weighing several tonnes, among the largest crocodylians ever. Its broad skull was about 1.4 m long and its bite was one of the strongest known. It could have taken almost any animal in its swamps, including giant turtles and large mammals.",
-   "v": "約800万年前の後期中新世のアマゾン西部の湿地に生息した巨大なカイマンで、全長はおそらく10-12m、体重は数トンに達し、史上最大級のワニ類である。幅広い頭骨は長さ約1.4mあり、そのかむ力は知られている中で最強クラスだった。巨大なカメや大型哺乳類を含め、湿地のほとんどどんな動物でも捕らえることができた。"
+   "k": "A giant caiman of the Late Miocene wetlands of the western Amazon, about 8 million years ago, probably 8-10 m long and weighing several tonnes, among the largest crocodylians ever. Its broad skull was about 1.4 m long and its bite was one of the strongest known. It could have taken almost any animal in its swamps, including giant turtles and large mammals.",
+   "v": "約800万年前の後期中新世のアマゾン西部の湿地に生息した巨大なカイマンで、全長はおそらく8-10m、体重は数トンに達し、史上最大級のワニ類である。幅広い頭骨は長さ約1.4mあり、そのかむ力は知られている中で最強クラスだった。巨大なカメや大型哺乳類を含め、湿地のほとんどどんな動物でも捕らえることができた。"
   },
   {
    "k": "A giant caseid synapsid about 4 metres long from the late Early Permian of Oklahoma and Texas, around 275 million years ago. Its enormous barrel-shaped body held a huge gut for fermenting tough plants, while its head was absurdly small, with a short, overhanging snout and large nostrils. Its short, powerful limbs ended in big claws, perhaps used to dig up or pull down plants. It was among the largest land animals of its time.",
@@ -7917,8 +7917,8 @@
    "v": "約4億4400万年前、オルドビス紀最末期（ヒルナンティアン）の南アフリカのスーム頁岩から見つかった巨大なコノドントで、体長は約40cmと推定される。コノドントはウナギのような初期の脊椎動物で、主に小さな歯のようなエレメントで知られる。プロミッスムの化石には大きな眼の筋肉やV字形の胴の筋節まで残っている。オルドビス紀末の氷河時代の冷たい海に暮らし、複雑な摂食器官で獲物をつかんで切り裂いていたと考えられる。"
   },
   {
-   "k": "A giant constricting snake from the late Eocene of Egypt's Fayum, estimated at 7-10 m long and long thought the largest snake until Titanoboa was found. It belonged to the madtsoiids, an ancient family of snakes unrelated to boas and pythons that survived in Australia until the Pleistocene. It probably ambushed large prey such as early relatives of elephants.",
-   "v": "エジプト・ファイユームの後期始新世に生息した巨大な絞め殺し型のヘビで、体長は7～10mと推定され、ティタノボアが見つかるまで長らく最大のヘビと考えられていた。ボアやニシキヘビとは無縁の古いヘビの科であるマツォイア科に属し、この科はオーストラリアで更新世まで生き残った。おそらくゾウの初期の親戚のような大型の獲物を待ち伏せしていた。"
+   "k": "A giant constricting snake from the late Eocene of Egypt's Fayum, now estimated at about 7 m long and long thought the largest snake until Titanoboa was found. It belonged to the madtsoiids, an ancient family of snakes unrelated to boas and pythons that survived in Australia until the Pleistocene. It probably ambushed large prey such as early relatives of elephants.",
+   "v": "エジプト・ファイユームの後期始新世に生息した巨大な絞め殺し型のヘビで、体長は現在約7mと推定され、ティタノボアが見つかるまで長らく最大のヘビと考えられていた。ボアやニシキヘビとは無縁の古いヘビの科であるマツォイア科に属し、この科はオーストラリアで更新世まで生き残った。おそらくゾウの初期の親戚のような大型の獲物を待ち伏せしていた。"
   },
   {
    "k": "A giant deer of Pleistocene Eurasia, standing about 2 m at the shoulder, whose males grew the largest antlers of any deer, up to 3.6 m across and 40 kg, shed and regrown each year. It was not an elk but a relative of the fallow deer, and is called Irish because so many skeletons were dug from Irish bogs. It survived in western Siberia until about 7,700 years ago.",
@@ -7961,8 +7961,8 @@
    "v": "内モンゴルの中期始新世に生息した巨大な哺乳類で、長さ83cmの頭骨1点のみで知られる。これは肉を食べる陸生哺乳類としては最大の頭骨である。長い間メソニクス類と考えられていたが、現在ではふつうエンテロドン類やカバの仲間とされ、指先には蹄があったと考えられる。大きく鈍い歯から、死肉や骨から貝や硬い植物まで、ほとんど何でも食べていたと考えられる。"
   },
   {
-   "k": "A giant mosasaur about 12 metres long from the seas of the Netherlands about 67 million years ago. Its short, very deep and heavily built jaws were lined with thick, blunt-tipped teeth and extra teeth on the roof of the mouth, made for gripping and crushing hard prey. It cracked open sea turtles, ammonites and even other marine reptiles, and its skeletons carry healed wounds from fights.",
-   "v": "約6700万年前、現在のオランダ周辺の海にいた全長約12メートルの巨大なモササウルス類。短くて非常に高く頑丈な顎には太く先の丸い歯が並び、口蓋にも歯があって、硬い獲物をつかんで噛み砕くのに適していた。ウミガメやアンモナイト、さらには他の海生爬虫類まで噛み砕き、骨格には戦いで負って治った傷が残っている。"
+   "k": "A giant mosasaur about 10 metres long from the seas of the Netherlands about 67 million years ago. Its short, very deep and heavily built jaws were lined with thick, blunt-tipped teeth and extra teeth on the roof of the mouth, made for gripping and crushing hard prey. It cracked open sea turtles, ammonites and even other marine reptiles, and its skeletons carry healed wounds from fights.",
+   "v": "約6700万年前、現在のオランダ周辺の海にいた全長約10メートルの巨大なモササウルス類。短くて非常に高く頑丈な顎には太く先の丸い歯が並び、口蓋にも歯があって、硬い獲物をつかんで噛み砕くのに適していた。ウミガメやアンモナイト、さらには他の海生爬虫類まで噛み砕き、骨格には戦いで負って治った傷が残っている。"
   },
   {
    "k": "A giant otter about the size of a lion, weighing perhaps 200 kg, from the Early Pliocene of Ethiopia some 3.5 million years ago. Its huge, rounded cheek teeth could crush shells, bones and turtle shells, and chemical traces in its teeth suggest it hunted on land as much as in the water. It was one of the largest members of the weasel family ever.",
@@ -8005,8 +8005,8 @@
    "v": "更新世に黒海からカザフスタン、モンゴルにかけてのステップに生息した巨大なサイで、体高約2m、体重は最大4トン。額にある巨大な骨のドームには、1本の長い角が生えていたと考えられている。硬い草を食べ、約39,000年前まで生き残った。"
   },
   {
-   "k": "A giant salamander up to about 2.3 m long from the Miocene and Pliocene rivers of North America, a close relative of today's Chinese and Japanese giant salamanders. It lay in wait on stream beds and snapped up fish, crayfish and frogs with a sudden gulp of its broad, flat head. Like its living relatives it breathed partly through its loose, wrinkled skin and could regrow lost toes and parts of limbs, which made it hard to wear down.",
-   "v": "北アメリカの中新世と鮮新世の川にいた全長約2.3メートルにもなるオオサンショウウオで、現在のチュウゴクオオサンショウウオやオオサンショウウオの近縁種。川底で待ち伏せし、平たく幅広い頭で突然吸い込むようにして魚やザリガニ、カエルを捕らえた。現生の仲間と同じく、たるんだしわだらけの皮膚で一部呼吸し、失った指や手足の一部を再生できたため、なかなか弱らなかった。"
+   "k": "A giant salamander up to about 2.3 m long from the early to middle Miocene rivers of North America, a close relative of today's Chinese and Japanese giant salamanders. It lay in wait on stream beds and snapped up fish, crayfish and frogs with a sudden gulp of its broad, flat head. Like its living relatives it breathed partly through its loose, wrinkled skin and could regrow lost toes and parts of limbs, which made it hard to wear down.",
+   "v": "北アメリカの中新世前期から中期の川にいた全長約2.3メートルにもなるオオサンショウウオで、現在のチュウゴクオオサンショウウオやオオサンショウウオの近縁種。川底で待ち伏せし、平たく幅広い頭で突然吸い込むようにして魚やザリガニ、カエルを捕らえた。現生の仲間と同じく、たるんだしわだらけの皮膚で一部呼吸し、失った指や手足の一部を再生できたため、なかなか弱らなかった。"
   },
   {
    "k": "A giant sauropod of Late Jurassic North America, about 22 metres long and weighing perhaps 40 tonnes. Unlike most sauropods its front legs were longer than its hind legs, so its back sloped down from the shoulders and its neck rose steeply, letting it browse treetops around 9 metres up. Its skull carried a tall arch of bone over the nostrils.",
@@ -8073,8 +8073,8 @@
    "v": "約7000万年前、モンゴルのネメグト層から見つかった体長約9～10mの巨大で腹の出た植物食の獣脚類。手には3本の巨大なかぎ爪があり、骨の芯だけで長さ50cmを超えた。これは獲物を殺すためではなく、枝を引き寄せたり身を守ったりするのに使われたと考えられる。長い首の先にくちばしのある小さな頭があり、4本指の短い脚で歩いた。1948年に見つかった最初の化石は巨大なカメのような爬虫類のものと考えられ、それが種小名の由来となった。"
   },
   {
-   "k": "A gilled lobopodian from the Sirius Passet biota of North Greenland, about 518 million years old and about 17 cm long. It swam with eleven pairs of broad body flaps, carried a pair of long spiny frontal appendages for catching prey and trailed two long tail spines. Small stubby legs under the flaps show it was a link between soft-legged lobopodians and radiodonts such as Anomalocaris; its name honours the philosopher Søren Kierkegaard.",
-   "v": "北グリーンランドのシリウス・パセット生物群から見つかった鰓をもつ葉足動物で、約5億1800万年前、体長約17 cm。11対の幅広い体のひれで泳ぎ、獲物を捕らえるための1対の長くとげのある前部付属肢をもち、2本の長い尾のとげを引きずっていた。ひれの下の短くずんぐりした脚は、柔らかい脚の葉足動物とアノマロカリスなどの放射歯類をつなぐ存在だったことを示す。名前は哲学者セーレン・キルケゴールにちなむ。"
+   "k": "A gilled lobopodian from the Sirius Passet biota of North Greenland, about 518 million years old and about 17 cm long. It swam with eleven pairs of broad body flaps, carried a pair of long spiny frontal appendages for catching prey and trailed a single long, stiff tail spine. Small stubby legs were once described under the flaps, but newer studies suggest it had none and that the flaps themselves evolved from legs; either way it links soft-legged lobopodians with radiodonts such as Anomalocaris. Its name honours the philosopher Søren Kierkegaard.",
+   "v": "北グリーンランドのシリウス・パセット生物群から見つかった鰓をもつ葉足動物で、約5億1800万年前、体長約17 cm。11対の幅広い体のひれで泳ぎ、獲物を捕らえるための1対の長くとげのある前部付属肢をもち、1本の長く硬い尾のとげを引きずっていた。かつてはひれの下に短くずんぐりした脚があるとされたが、新しい研究では脚はなく、ひれそのものが脚から進化したと考えられている。いずれにせよ、柔らかい脚の葉足動物とアノマロカリスなどの放射歯類をつなぐ存在である。名前は哲学者セーレン・キルケゴールにちなむ。"
   },
   {
    "k": "A giraffe-necked reptile up to about 6 metres long from the Middle Triassic of Monte San Giorgio on the Swiss-Italian border, about 242 million years ago. Its stiff neck, made of only 13 enormously long vertebrae, was longer than its body and tail together. With nostrils on top of its snout and long, interlocking fangs, it lived in shallow coastal water as an ambush hunter of fish and squid-like animals. The fossils of a smaller relative from the same rocks, Tanystropheus longobardicus, were long mistaken for its young.",
@@ -8161,8 +8161,8 @@
    "v": "奇妙に結ばれたような殻を持つ異常巻きアンモナイト。"
   },
   {
-   "k": "A hippo-like marine mammal of the Middle Miocene coasts of the North Pacific, from Japan to California. Desmostylians are the only order of marine mammals that has completely died out; its name means \"bundle of pillars\", from the shape of its molar teeth. It had forward-pointing tusks in both jaws and probably grazed seagrass and algae in shallow water.",
-   "v": "中期中新世の北太平洋沿岸、日本からカリフォルニアにかけてすんでいたカバに似た海生哺乳類。束柱類は完全に絶滅した唯一の海生哺乳類の目であり、名前は臼歯の形から「柱の束」を意味する。上下の顎に前向きの牙があり、浅い水中で海草や海藻を食べていたと考えられる。"
+   "k": "A hippo-like marine mammal of the Middle Miocene coasts of the North Pacific, from Japan to California. Desmostylians are the only order of marine mammals that has completely died out; its name means \"bundle of pillars\", from the shape of its molar teeth. It had forward-pointing tusks in both jaws and probably grazed seagrass in shallow water or, as newer isotope studies suggest, freshwater and estuarine plants.",
+   "v": "中期中新世の北太平洋沿岸、日本からカリフォルニアにかけてすんでいたカバに似た海生哺乳類。束柱類は完全に絶滅した唯一の海生哺乳類の目であり、名前は臼歯の形から「柱の束」を意味する。上下の顎に前向きの牙があり、浅い水中で海草を食べていたと考えられるが、新しい同位体研究は淡水や河口の植物を食べていた可能性を示している。"
   },
   {
    "k": "A hippo-like pantodont about 2.25 m long that lived around the swamps and rivers of Europe and North America in the latest Paleocene and early Eocene, reaching even the warm forests of the Arctic. It had stout, short legs, a heavy body and tusk-like canines, and it browsed soft water plants and leaves. It was one of the largest mammals of its time.",
@@ -8193,8 +8193,8 @@
    "v": "モンゴルの始新世後期にいた巨大なブロントテリウム類で、肩高は約2.5m。二股の角の代わりに、鼻骨が吻の上に高く幅広い一枚の骨の盾となってそびえ、破城槌のように使われた。巨体で皮膚も厚く、ほとんどの攻撃をはね返せたが、動きは遅く柔らかい植物しか食べなかった。"
   },
   {
-   "k": "A huge caiman of Late Miocene South American wetlands, perhaps 8 to 10 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth. Its weak jaws were poorly suited to fighting large prey, so it probably gulped mouthfuls of water and strained out fish and small animals, like a pelican. Its heavy armour of bony scutes and its great bulk still made it a hard target.",
-   "v": "南アメリカの後期中新世の湿地にいた巨大なカイマンで、全長はおそらく8〜10メートル。長く平たく幅広い「アヒルのくちばし」のような頭骨に、たくさんの小さな歯が並んでいた。顎の力は弱く大きな獲物と戦うのには向かなかったため、ペリカンのように水をがぶりと飲み込んで魚や小動物をこし取っていたと考えられる。それでも骨質の鱗板による重い鎧と巨体のため、手ごわい相手だった。"
+   "k": "A huge caiman of Late Miocene South American wetlands, perhaps 4 to 5 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth. Its weak jaws were poorly suited to fighting large prey, so it probably gulped mouthfuls of water and strained out fish and small animals, like a pelican. Its heavy armour of bony scutes and its great bulk still made it a hard target.",
+   "v": "南アメリカの後期中新世の湿地にいた巨大なカイマンで、全長はおそらく4〜5メートル。長く平たく幅広い「アヒルのくちばし」のような頭骨に、たくさんの小さな歯が並んでいた。顎の力は弱く大きな獲物と戦うのには向かなかったため、ペリカンのように水をがぶりと飲み込んで魚や小動物をこし取っていたと考えられる。それでも骨質の鱗板による重い鎧と巨体のため、手ごわい相手だった。"
   },
   {
    "k": "A huge land snail from East Africa whose conical shell can reach 20 cm long. Each snail is both male and female and can lay over a thousand eggs a year, and it feeds on hundreds of kinds of plants, crops and even the calcium of walls for its shell. Spread by people across the tropics, it is listed among the world's worst invasive species, and in dry weather it seals itself into its shell and waits for the rain.",
@@ -8257,8 +8257,8 @@
    "v": "現在のギンザメの仲間にあたるジュラ紀の大型種で、体長約1.5メートル、ヨーロッパの浅い海にすんでいた。くちばしのような歯板で、海底の二枚貝や巻貝、甲殻類を噛み砕いた。高い第1背びれの前には鋸歯のある長いとげが立っていた。現生のギンザメではこのとげに毒があり、捕食者にとって痛い獲物だった。"
   },
   {
-   "k": "A large anhanguerid pterosaur from the Early Cretaceous of north-eastern Brazil, about 110 million years ago, with a wingspan of around 8 metres, the largest known from the southern hemisphere at that time. Tall, rounded keel-like crests on the tips of its upper and lower jaws may have steadied its head as it dipped into the water, and a rosette of long interlocking teeth at the front of its jaws snatched fish.",
-   "v": "約1億1000万年前、白亜紀前期のブラジル北東部にいた大型のアンハングエラ類の翼竜で、翼開長は約8mと、当時の南半球で知られている最大のものだった。上下の顎の先端にある高く丸い竜骨状のとさかは、水に頭を突っ込むときに頭を安定させたのかもしれない。顎の先には長くかみ合う歯がロゼット状に並び、魚をすばやく捕らえた。"
+   "k": "A large anhanguerid pterosaur from the Early Cretaceous of north-eastern Brazil, about 110 million years ago, with a wingspan of around 8 metres, the largest known from the southern hemisphere at that time. Tall, rounded keel-like crests on the tips of its upper and lower jaws may have steadied its head as it dipped into the water, and long, interlocking front teeth snatched fish.",
+   "v": "約1億1000万年前、白亜紀前期のブラジル北東部にいた大型のアンハングエラ類の翼竜で、翼開長は約8mと、当時の南半球で知られている最大のものだった。上下の顎の先端にある高く丸い竜骨状のとさかは、水に頭を突っ込むときに頭を安定させたのかもしれない。顎の前部の長くかみ合う歯で、魚をすばやく捕らえた。"
   },
   {
    "k": "A large cartilaginous fish, perhaps 5 to 7 metres long, from Early Permian seas around 280 million years ago; its fossils come from the Ural Mountains and from western North America. It is famous for its tooth-whorl, a coiled spiral of well over a hundred serrated teeth set in the middle of the lower jaw. New teeth grew at the outside of the coil while the old ones rolled inward, and closing the jaw sliced and pulled soft prey such as squid-like cephalopods back into the mouth. It was more closely related to ratfishes than to true sharks.",
@@ -8353,8 +8353,8 @@
    "v": "体長約3メートルの胴の長い大型の炭竜類（エンボロメリ類）で、約3億1000万年前のスコットランドとイングランドの石炭紀後期の炭層湿地に生息していた。大きく高い頭骨には、初期四肢動物の中でも最大級の牙が顎と口蓋に並んでいた。長い胴と高い尾をウナギのようにくねらせて泳ぎ、砕き貫く咬みつきで魚や他の両生類を捕らえたが、細長く装甲の薄い体は自分が襲われると弱かった。"
   },
   {
-   "k": "A large, mako-like shark of Miocene and Pliocene seas, up to about 6 m long, now thought to be the direct ancestor of the great white shark. Its broad, flat, smooth-edged teeth sliced through blubber and flesh, and fossil whale bones with its bite marks show that it hunted small baleen whales. Warm-bodied and streamlined, it was one of the fastest big predators in the sea, though far lighter than Megalodon.",
-   "v": "中新世と鮮新世の海にいたアオザメに似た大型のサメで、全長は約6メートルに達し、現在ではホホジロザメの直接の祖先と考えられている。幅広く平らで縁の滑らかな歯は脂肪と肉を切り裂き、その噛み跡のあるクジラの骨の化石から、小型のヒゲクジラを狩っていたことがわかる。体温が高く流線型の体をもつ、海で最も速い大型捕食者の一つだったが、メガロドンよりはるかに軽かった。"
+   "k": "A large, mako-like shark of seas from the late Oligocene to the early Pleistocene, up to about 6 m long, now thought to be the direct ancestor of the great white shark. Its broad, flat, smooth-edged teeth sliced through blubber and flesh, and fossil whale bones with its bite marks show that it hunted small baleen whales. Warm-bodied and streamlined, it was one of the fastest big predators in the sea, though far lighter than Megalodon.",
+   "v": "後期漸新世から前期更新世の海にいたアオザメに似た大型のサメで、全長は約6メートルに達し、現在ではホホジロザメの直接の祖先と考えられている。幅広く平らで縁の滑らかな歯は脂肪と肉を切り裂き、その噛み跡のあるクジラの骨の化石から、小型のヒゲクジラを狩っていたことがわかる。体温が高く流線型の体をもつ、海で最も速い大型捕食者の一つだったが、メガロドンよりはるかに軽かった。"
   },
   {
    "k": "A large, smooth, oval brachiopod up to about 10 cm long from the early Silurian (Llandovery), about 435 million years ago. It formed dense shell banks across Britain, the Baltic and North America, the shells packed so tightly that they stood upright with their beaks sunk in the mud. Inside, a deep spoon-shaped plate supported by a septum held the muscles, which shows as a line on worn shells.",
@@ -8673,8 +8673,8 @@
    "v": "斜面を岩なだれが轟音とともに崩れ落ちる"
   },
   {
-   "k": "A round, many-ringed disc up to about 8 cm across, fringed with a crowd of short radiating tentacles, from the Ediacaran of South Australia. It was first taken for a floating colony like the living blue button Porpita, sailing with the currents and stinging small animals beneath it, though some think it was a polyp fixed to the seabed. Riding the water lets it spread quickly, but its soft body has no protection at all.",
-   "v": "直径約 8 cm までの、何重もの輪をもつ円盤で、縁には放射状に並ぶ短い触手が密生する。南オーストラリアのエディアカラ紀から知られる。当初は現生のギンカクラゲのような浮遊群体と考えられ、海流に乗って漂いながら下にいる小動物を刺したとされたが、海底に固着したポリプだったとする説もある。水に乗ってすばやく広がれるが、やわらかい体にはまったく守りがない。"
+   "k": "A round, many-ringed disc up to about 16 cm across, fringed with a crowd of short radiating tentacles, from the Ediacaran of South Australia. It was first taken for a floating colony like the living blue button Porpita, sailing with the currents and stinging small animals beneath it, though some think it was a polyp fixed to the seabed. Riding the water lets it spread quickly, but its soft body has no protection at all.",
+   "v": "直径約 16 cm までの、何重もの輪をもつ円盤で、縁には放射状に並ぶ短い触手が密生する。南オーストラリアのエディアカラ紀から知られる。当初は現生のギンカクラゲのような浮遊群体と考えられ、海流に乗って漂いながら下にいる小動物を刺したとされたが、海底に固着したポリプだったとする説もある。水に乗ってすばやく広がれるが、やわらかい体にはまったく守りがない。"
   },
   {
    "k": "A running rhinoceros from the late Eocene and Oligocene of North America, hornless and about the size of a pony. Its long, slender legs ended in three-toed hooves, built for speed across open plains. It escaped danger by outrunning it rather than fighting.",
@@ -8773,8 +8773,8 @@
    "v": "中国東北部・遼寧省の約1億6000万年前の地層から見つかった、体重15グラムほどのトガリネズミ大の哺乳類。2011年にほぼ完全な骨格から記載され、有胎盤類につながる系統である真獣類の最古の例とされた。これが正しければ、有袋類の系統との分岐はジュラ紀にさかのぼる。鋭い歯から昆虫を食べていたと考えられ、手の骨からは身軽な木登り上手だったことがうかがえる。"
   },
   {
-   "k": "A shrimp-like Burgess Shale arthropod up to about 8 cm long, with a two-valved carapace over its front half, stalked eyes, long antennae and a slender segmented abdomen ending in two paddle-like tail flaps. Some females carry clusters of eggs under the carapace, the oldest direct evidence of brood care in the fossil record. It probably swam and hunted small soft-bodied prey near the seafloor; it is named after Mount Wapta near the quarry.",
-   "v": "バージェス頁岩から見つかる体長最大約8cmのエビのような節足動物で、体の前半を二枚の殻からなる甲羅が覆い、柄のある眼、長い触角、そして2枚のパドル状の尾びれで終わる細い体節のある腹部をもつ。一部のメスは甲羅の下に卵の塊を抱えており、化石記録の中で最も古い子育ての直接的証拠となっている。おそらく海底付近を泳ぎ、小さな軟体の獲物を狩っていた。名前は採石場の近くにあるワプタ山にちなむ。"
+   "k": "A shrimp-like Burgess Shale arthropod up to about 7 cm long, with a two-valved carapace over its front half, stalked eyes, long antennae and a slender segmented abdomen ending in two paddle-like tail flaps. Some females carry clusters of eggs under the carapace, the oldest direct evidence of brood care in the fossil record. It probably swam and hunted small soft-bodied prey near the seafloor; it is named after Mount Wapta near the quarry.",
+   "v": "バージェス頁岩から見つかる体長最大約7cmのエビのような節足動物で、体の前半を二枚の殻からなる甲羅が覆い、柄のある眼、長い触角、そして2枚のパドル状の尾びれで終わる細い体節のある腹部をもつ。一部のメスは甲羅の下に卵の塊を抱えており、化石記録の中で最も古い子育ての直接的証拠となっている。おそらく海底付近を泳ぎ、小さな軟体の獲物を狩っていた。名前は採石場の近くにあるワプタ山にちなむ。"
   },
   {
    "k": "A shrimp-like crustacean up to about 20 cm long including its tail, from the Silurian of Scotland. A smooth, two-sided shell covered its head and front body, and a long, muscular abdomen ended in a dagger-like spine flanked by two shorter ones. By flicking this three-pronged tail it could shoot away from danger very fast; it probably fed on dead and small animals on the sea floor.",
@@ -8949,8 +8949,8 @@
    "v": "西オーストラリア州の後期デボン紀ゴーゴー礁から見つかった小型のプティクトドゥス類の板皮類で、約3億8000万年前のもの、デイヴィッド・アッテンボローにちなんで命名された。「母なる魚」と呼ばれるその化石には、へその緒でまだつながった胚が含まれており、脊椎動物における胎生の既知最古の証拠となっている。全長約25cmで、大きな眼、貝を砕くくちばし状の歯板、そして長い鞭のような尾をもっていた。"
   },
   {
-   "k": "A small radiodont about 6 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, its name meaning \"lyre-tailed predator with claw-like spines\". Its frontal limbs carried long, curved spines that worked like grasping claws, and some fossils even preserve its brain. Quick, sharp-eyed and armed with those claws, it struck hard for its size, but its small body could not take much punishment.",
-   "v": "中国雲南省の澄江動物群から知られる、約 5 億 1800 万年前の長さ約 6 cm の小さな放射歯類で、名前は「かぎ爪のようなとげをもつ竪琴の尾の捕食者」という意味。前部付属肢には長く曲がったとげがあり、つかむ爪のように働いた。脳まで保存された化石もある。すばやく目が鋭く、この爪で武装して体の割に強烈な一撃を加えたが、小さな体は大きなダメージに耐えられなかった。"
+   "k": "A small radiodont about 8 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, its name meaning \"lyre-tailed predator with claw-like spines\". Its frontal limbs carried long, curved spines that worked like grasping claws, and some fossils even preserve its brain. Quick, sharp-eyed and armed with those claws, it struck hard for its size, but its small body could not take much punishment.",
+   "v": "中国雲南省の澄江動物群から知られる、約 5 億 1800 万年前の長さ約 8 cm の小さな放射歯類で、名前は「かぎ爪のようなとげをもつ竪琴の尾の捕食者」という意味。前部付属肢には長く曲がったとげがあり、つかむ爪のように働いた。脳まで保存された化石もある。すばやく目が鋭く、この爪で武装して体の割に強烈な一撃を加えたが、小さな体は大きなダメージに耐えられなかった。"
   },
   {
    "k": "A small reddish-brown ant from the floodplains of central South America that has spread to the southern United States, Australia, China and elsewhere, mostly with shipped soil and plants. Colonies build loose earth mounds and swarm out to defend them, stinging repeatedly with a venom that leaves itchy pustules. During floods the workers link their bodies into living rafts that carry the queen and brood to dry land.",
@@ -9009,8 +9009,8 @@
    "v": "約7000万年前のアルゼンチンに生息した全長約12メートルの小型のティタノサウルス類で、体に装甲を持つことが初めて確認された竜脚類。背中には直径12センチほどの骨板が、小さな骨の粒のモザイクの中に散りばめられていた。雌は近くのアウカ・マウエボで見つかったような巨大な集団営巣地で卵を産んだのかもしれない。"
   },
   {
-   "k": "A small whale related to narwhals from the Late Miocene and Pliocene of Peru that evolved a walrus-like face. It had a blunt, beakless snout with a muscular upper lip for sucking clams from the sea floor, eyes facing forward and up, and two tusks pointing backwards along the body; in males the right tusk was much longer, over a metre.",
-   "v": "中新世後期から鮮新世のペルーにいた、イッカクに近縁の小型のクジラで、セイウチのような顔を進化させた。くちばしのない丸い吻には筋肉質の上唇があって海底の二枚貝を吸い取り、眼は前上方を向き、2本の牙は体に沿って後ろ向きに伸びていた。雄では右の牙がずっと長く、1mを超えた。"
+   "k": "A small whale related to narwhals from the Late Miocene of Peru that evolved a walrus-like face. It had a blunt, beakless snout with a muscular upper lip for sucking clams from the sea floor, eyes facing forward and up, and two tusks pointing backwards along the body; in males the right tusk was much longer, about half a metre.",
+   "v": "中新世後期のペルーにいた、イッカクに近縁の小型のクジラで、セイウチのような顔を進化させた。くちばしのない丸い吻には筋肉質の上唇があって海底の二枚貝を吸い取り、眼は前上方を向き、2本の牙は体に沿って後ろ向きに伸びていた。雄では右の牙がずっと長く、約50cmあった。"
   },
   {
    "k": "A small whip spider from the Middle Coal Measures of Coseley in England, about 315 million years old, long known as Graeophonus anglicus. Like modern amblypygids it had a flat body and used its enormously long, thin first legs as feelers while walking on the other three pairs. Scans of its fossils show the least specialised pedipalps of any whip spider, still moving up and down like walking legs, which it used to seize insects in the leaf litter of the coal forests.",
@@ -9237,8 +9237,8 @@
    "v": "約2億4500万年前、中国雲南省羅平の三畳紀中期の地層から見つかった体長約3mの奇妙な海生爬虫類で、知られている最古級の植物食の海生爬虫類の一つ。顎の先はハンマーヘッドのように左右に広がって、のみのような歯が並び、岩から藻をこそげ取るのに使われた。その奥には多数の細かな針のような歯があり、藻を水から濾し取った。2014年に初めて記載されたときはファスナーのように裂けた吻をもつとされたが、のちに見つかったよりよい頭骨からハンマーヘッドの形が明らかになった。"
   },
   {
-   "k": "A strange relative of horses and rhinos from the Middle Miocene of Europe, about 2.6 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp. It probably sat or stood up on its hind legs to pull down branches with its claws.",
-   "v": "ヨーロッパの中期中新世に生きた、ウマやサイの奇妙な親戚で、肩高約2.6 m。長い前肢と短い後肢のためゴリラのように背中が傾斜し、長い鉤爪を鋭く保つために指の関節をついて歩いた。座ったり後脚で立ち上がったりして、かぎ爪で枝を引き下ろしていたと考えられる。"
+   "k": "A strange relative of horses and rhinos from the Middle Miocene of Europe, formerly placed in Chalicotherium, about 1.5 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp. It probably sat or stood up on its hind legs to pull down branches with its claws.",
+   "v": "ヨーロッパの中期中新世に生きた、ウマやサイの奇妙な親戚で（かつてはカリコテリウム属とされた）、肩高約1.5 m。長い前肢と短い後肢のためゴリラのように背中が傾斜し、長い鉤爪を鋭く保つために指の関節をついて歩いた。座ったり後脚で立ち上がったりして、かぎ爪で枝を引き下ろしていたと考えられる。"
   },
   {
    "k": "A strange tree-climbing reptile about 50 centimetres long from the Late Triassic of Italy and New Mexico, about 210 million years ago. It had a bird-like head on a long neck, a humped back and an enormous claw on the second finger of each hand, probably used to tear open bark and rotten wood for insects. Its long tail ended in a bony hook that helped it grip branches.",
@@ -9265,8 +9265,8 @@
    "v": "ネコやイヌの小腸にすむ条虫で、吸盤ではなく2本の溝（吸溝）で体を固定し、各片節にはらせん状の子宮がある。生活環は淡水の小さなカイアシ類を経て、カエルやヘビなどの脊椎動物に入り、そこでプレロセルコイド（孤虫）と呼ばれる幼虫が白いリボンのように筋肉内をさまよう。カエルやヘビの肉を生で食べたり、カエルの肉を傷の湿布にしたりした人は孤虫症になる。"
   },
   {
-   "k": "A terror bird of the Middle Miocene of Patagonia, about 15 million years ago, with the largest bird skull known: 71 cm long, most of it a narrow, hooked beak. Its long, slender lower legs suggest it was a fast runner despite standing about 3 m tall. It is known from a single skull and leg bone found in 2006.",
-   "v": "約1500万年前の中期中新世のパタゴニアに生息した恐鳥類で、既知最大の鳥類の頭骨をもつ。その長さは71cmで、大部分は細く鉤状に曲がったくちばしである。細長い下肢から、身長約3mもありながら速く走れたと考えられる。2006年に見つかった頭骨1点と脚の骨1本のみで知られている。"
+   "k": "A terror bird of the Middle Miocene of Patagonia, about 15 million years ago, with the largest bird skull known: 71 cm long, most of it a narrow, hooked beak. Its long, slender lower legs suggest it was a fast runner despite standing about 3 m tall. It is known from a single skull and leg bone found around 2004.",
+   "v": "約1500万年前の中期中新世のパタゴニアに生息した恐鳥類で、既知最大の鳥類の頭骨をもつ。その長さは71cmで、大部分は細く鉤状に曲がったくちばしである。細長い下肢から、身長約3mもありながら速く走れたと考えられる。2004年頃に見つかった頭骨1点と脚の骨1本のみで知られている。"
   },
   {
    "k": "A thelodont, a jawless fish about 12 cm long, known from complete specimens from the Silurian of Lesmahagow, Scotland. Thelodonts were covered in thousands of tiny, tooth-like scales rather than bony plates. It had a broad, flattened head with flap-like pectoral fins and a deeply forked tail, and probably fed on small particles on or near the sea floor. Thelodont scales are some of the most common vertebrate fossils of the Silurian.",
@@ -11529,8 +11529,8 @@
    "v": "カリコテリウム類"
   },
   {
-   "k": "Chalicotherium",
-   "v": "カリコテリウム"
+   "k": "Anisodon",
+   "v": "アニソドン"
   },
   {
    "k": "Chaloneria",
@@ -17741,8 +17741,8 @@
    "v": "ニッチ："
   },
   {
-   "k": "Nicknamed 'BoarCroc', a 6-metre crocodyliform from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming. Its long, upright legs and forward-facing eyes suggest it ran down prey on land, including small dinosaurs, rather than lurking in the water like a modern crocodile.",
-   "v": "「ボアクロック（イノシシワニ）」の愛称を持つ全長6メートルのワニ形類で、約9500万年前の現在のニジェールのサハラに生息していた。上下の顎から三対の牙のような巨大な歯がイノシシのように突き出し、頭の後ろの骨の隆起は体当たりに使われたのかもしれない。長くまっすぐな脚と前向きの目から、現代のワニのように水中で待ち伏せるのではなく、陸上で小型恐竜などの獲物を追いかけていたと考えられる。"
+   "k": "Nicknamed 'BoarCroc', a crocodyliform about 3-4 metres long from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming. Its long, upright legs and forward-facing eyes suggest it ran down prey on land, including small dinosaurs, rather than lurking in the water like a modern crocodile.",
+   "v": "「ボアクロック（イノシシワニ）」の愛称を持つ全長約3〜4メートルのワニ形類で、約9500万年前の現在のニジェールのサハラに生息していた。上下の顎から三対の牙のような巨大な歯がイノシシのように突き出し、頭の後ろの骨の隆起は体当たりに使われたのかもしれない。長くまっすぐな脚と前向きの目から、現代のワニのように水中で待ち伏せるのではなく、陸上で小型恐竜などの獲物を追いかけていたと考えられる。"
   },
   {
    "k": "Nicknamed 'SuperCroc', one of the largest crocodile-like reptiles, about 9-9.5 metres long and some 8 tonnes, from the rivers of what is now the Sahara in Niger, about 112 million years ago. It was not a true crocodile but a pholidosaur, an extinct side branch. Its long, fairly narrow snout ended in a bulbous expansion of unknown purpose, and it probably ate large fish and any dinosaur that came too close to the water.",
@@ -18057,8 +18057,8 @@
    "v": "最古級の四肢をもつ脊椎動物の一つで、約3億6500万年前の後期デボン紀の東グリーンランドから見つかった、体長約60cmの動物である。各足に8本の指をもつ脚があったが、櫂のような形で弱く、陸上では体を支えて遠くまで歩けなかった。また内鰓と高い尾びれもまだもっていた。主に水草の茂る浅い川の水路で暮らしており、指のある四肢が最初は水中で進化したことを示している。"
   },
   {
-   "k": "One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, close in size to Paraceratherium. Long, pillar-like legs and a long neck let it browse treetops, and unlike its later relatives it kept a full set of front teeth. Its enormous size gave it huge stamina in a fight, but it had no horns and moved slowly.",
-   "v": "最初期の巨大なインドリコテリウム類の一つで、中国とモンゴルの始新世後期から漸新世前期にいた角のないサイの仲間。大きさはパラケラテリウムに近い。柱のような長い脚と長い首で木のこずえの葉を食べ、後の親戚とは違って前歯がすべてそろっていた。巨体のおかげで戦いでは非常にしぶとかったが、角はなく動きも遅かった。"
+   "k": "One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, about 5 metres long, some two-thirds the length of Paraceratherium. Long, pillar-like legs and a long neck let it browse treetops, and unlike its later relatives it kept a full set of front teeth. Its enormous size gave it huge stamina in a fight, but it had no horns and moved slowly.",
+   "v": "最初期の巨大なインドリコテリウム類の一つで、中国とモンゴルの始新世後期から漸新世前期にいた角のないサイの仲間。全長約5メートルで、パラケラテリウムの3分の2ほどの長さだった。柱のような長い脚と長い首で木のこずえの葉を食べ、後の親戚とは違って前歯がすべてそろっていた。巨体のおかげで戦いでは非常にしぶとかったが、角はなく動きも遅かった。"
   },
   {
    "k": "One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany, England and Madagascar, around 255 million years ago. It glided between trees on skin wings stretched over long, slender rods of bone that grew from its flanks, a structure unlike that of any living animal. The back of its skull bore a frill of spiky points. It probably hunted insects in the trees.",
@@ -18169,8 +18169,8 @@
    "v": "史上最大級の両生類のひとつで、体長は最大約5 m。約2億4000万年前、ドイツ南部の中期三畳紀の湖や三角州に生きていた。巨大で平たい三角形の頭骨は長さ1 mを超え、頭の上に目があり、下顎の2本の大きな牙の先端は鼻先の穴から上へ突き出していた。小さな四肢と平たい体で、巨大なサンショウウオのように水中で暮らし、魚やほかの動物を待ち伏せした。"
   },
   {
-   "k": "One of the largest animals ever to walk the Earth, a titanosaur about 37 metres long and some 55-60 tonnes from Patagonia about 100 million years ago. It is known from the bones of at least six individuals, so its size is better established than that of most giant sauropods. Fully grown, it was simply too big for any predator to bring down, and its sheer bulk was its defence.",
-   "v": "地上を歩いた最大級の動物の一つで、約1億年前のパタゴニアに生息した全長約37メートル、体重約55〜60トンのティタノサウルス類。少なくとも6個体の骨が見つかっているため、多くの巨大竜脚類よりも大きさが確かめられている。成体はどんな捕食者にも倒せないほど巨大で、その巨体そのものが防御だった。"
+   "k": "One of the largest animals ever to walk the Earth, a titanosaur about 31 metres long and some 50-57 tonnes from Patagonia about 100 million years ago. It is known from the bones of at least six individuals, so its size is better established than that of most giant sauropods. Fully grown, it was simply too big for any predator to bring down, and its sheer bulk was its defence.",
+   "v": "地上を歩いた最大級の動物の一つで、約1億年前のパタゴニアに生息した全長約31メートル、体重約50〜57トンのティタノサウルス類。少なくとも6個体の骨が見つかっているため、多くの巨大竜脚類よりも大きさが確かめられている。成体はどんな捕食者にも倒せないほど巨大で、その巨体そのものが防御だった。"
   },
   {
    "k": "One of the largest animals of its time, a radiodont about half a metre long from the Burgess Shale of Canada, whose head was covered by an enormous flattened shell. It swam low over the seabed, raking the mud with comb-like front limbs for small animals. Its sheer bulk and huge armoured head make it extremely hard to bring down, but it is a slow, clumsy swimmer and not a strong fighter.",
@@ -18197,8 +18197,8 @@
    "v": "史上最大級の飛ぶ動物で、翼開長は約10〜11メートル、立ったときの高さはキリンほど。おそらくたたんだ翼で跳び上がって離陸し、巨大なコウノトリのように地上を歩いて小動物を狙った。白亜紀後期の北米に生息。"
   },
   {
-   "k": "One of the largest flying birds known, from the Late Miocene of Argentina, with a wingspan of about 6-7 m and a weight of some 70 kg. A teratorn, related to New World vultures, it was too heavy to flap for long and must have soared on the strong westerly winds and thermals off the Andes. Its large, hooked bill suggests it swallowed small prey whole as well as scavenging.",
-   "v": "知られている中で最大級の飛ぶ鳥で、アルゼンチンの後期中新世に生息し、翼開長約6～7m、体重約70kgに達した。コンドルなど新世界のハゲワシ類に近縁なテラトルニス類で、羽ばたき続けるには重すぎたため、強い偏西風やアンデス山脈の上昇気流に乗って滑空していたにちがいない。大きく曲がったくちばしから、腐肉をあさるだけでなく、小さな獲物を丸のみにしていたと考えられる。"
+   "k": "One of the largest flying birds known, from the Late Miocene of Argentina, with a wingspan of about 5-6 m and a weight of some 70 kg. A teratorn, related to New World vultures, it was too heavy to flap for long and must have soared on the strong westerly winds and thermals off the Andes. Its large, hooked bill suggests it swallowed small prey whole as well as scavenging.",
+   "v": "知られている中で最大級の飛ぶ鳥で、アルゼンチンの後期中新世に生息し、翼開長約5～6m、体重約70kgに達した。コンドルなど新世界のハゲワシ類に近縁なテラトルニス類で、羽ばたき続けるには重すぎたため、強い偏西風やアンデス山脈の上昇気流に乗って滑空していたにちがいない。大きく曲がったくちばしから、腐肉をあさるだけでなく、小さな獲物を丸のみにしていたと考えられる。"
   },
   {
    "k": "One of the largest flying fish, up to about 40 cm long, feeding on plankton near the surface of warm seas. To escape tuna and dolphinfish it bursts out of the water, sculls along the surface with the long lower lobe of its tail, then glides on its wing-like pectoral and pelvic fins for 100 metres or more. Juveniles carry a pair of fringed chin barbels, which give the species its name.",
@@ -21877,8 +21877,8 @@
    "v": "北アメリカの中期〜後期中新世にいた「キリンラクダ」で、北アメリカはラクダが最初に進化した地である。こぶのないラクダで、非常に長くほっそりした脚と長い首をもち、小さな頭を地上約3mの高さに掲げてキリンのように木の葉を食べた。現生のラクダと同じく、肉球のある2本指の足で歩いた。"
   },
   {
-   "k": "The \"shovel-tusker\", an elephant relative of the Middle Miocene of China, Mongolia and Kazakhstan, about 3 m tall. Its very long lower jaw ended in two broad, flat incisors forming a scoop, and a broad trunk rested on top of it. Once thought to shovel water plants, it is now thought to have cut and stripped branches and bark with the sharp edge of its scoop.",
-   "v": "「シャベルの牙」をもつ、中国、モンゴル、カザフスタンの中期中新世にいたゾウの親戚で、高さ約3m。非常に長い下顎の先には2本の幅広く平たい切歯があってスコップのようになり、その上に幅広い鼻がのっていた。かつては水草をすくっていたと考えられたが、現在ではスコップの鋭い縁で枝を切ったり樹皮をはいだりしていたと考えられている。"
+   "k": "The \"shovel-tusker\", an elephant relative of the Middle Miocene of China, Mongolia and Kazakhstan, about 2.2 m tall. Its very long lower jaw ended in two broad, flat incisors forming a scoop, and a broad trunk rested on top of it. Once thought to shovel water plants, it is now thought to have cut and stripped branches and bark with the sharp edge of its scoop.",
+   "v": "「シャベルの牙」をもつ、中国、モンゴル、カザフスタンの中期中新世にいたゾウの親戚で、高さ約2.2m。非常に長い下顎の先には2本の幅広く平たい切歯があってスコップのようになり、その上に幅広い鼻がのっていた。かつては水草をすくっていたと考えられたが、現在ではスコップの鋭い縁で枝を切ったり樹皮をはいだりしていたと考えられている。"
   },
   {
    "k": "The \"walking swimming whale\" of the early Eocene of Pakistan, about 3 m long. It lived like a crocodile in estuaries and coastal rivers, with short legs, huge paddle-like hind feet and a long, powerful tail. It probably lurked in the shallows to ambush animals that came to drink, and could drink both fresh and salt water.",
@@ -21925,8 +21925,8 @@
    "v": "前期古生代に赤道にまたがっていた、北アメリカの古い中核。"
   },
   {
-   "k": "The best-known plated dinosaur, about 9 metres long, from the Late Jurassic Morrison Formation of North America, about 155-150 million years old. Two staggered rows of broad bony plates ran down its arched back, probably for display, and four long spikes at the end of its tail made a formidable weapon. Its hind legs were far longer than its front legs, so it carried its tiny, narrow head close to the ground. It cropped low plants with a horny beak.",
-   "v": "最もよく知られた骨板をもつ恐竜で、体長約9m、約1億5500万〜1億5000万年前の北アメリカの後期ジュラ紀モリソン層から見つかる。弓なりの背中には互い違いに並ぶ幅広い骨板が2列走り、これはおそらくディスプレイ用だった。尾の先の4本の長いスパイクは強力な武器となった。後ろ脚は前脚よりずっと長かったので、小さく細い頭を地面近くに下げていた。角質のくちばしで背の低い植物をついばんでいた。"
+   "k": "The best-known plated dinosaur, about 6.5 metres long, from the Late Jurassic Morrison Formation of North America, about 155-150 million years old. Two staggered rows of broad bony plates ran down its arched back, probably for display, and four long spikes at the end of its tail made a formidable weapon. Its hind legs were far longer than its front legs, so it carried its tiny, narrow head close to the ground. It cropped low plants with a horny beak.",
+   "v": "最もよく知られた骨板をもつ恐竜で、体長約6.5m、約1億5500万〜1億5000万年前の北アメリカの後期ジュラ紀モリソン層から見つかる。弓なりの背中には互い違いに並ぶ幅広い骨板が2列走り、これはおそらくディスプレイ用だった。尾の先の4本の長いスパイクは強力な武器となった。後ろ脚は前脚よりずっと長かったので、小さく細い頭を地面近くに下げていた。角質のくちばしで背の低い植物をついばんでいた。"
   },
   {
    "k": "The best-known sea scorpion, from the Late Silurian of New York and Ontario, about 420 million years ago, and the state fossil of New York. Most individuals were 10-20 cm long. It swam with a pair of broad, paddle-shaped hind legs, caught small prey with its spiny front legs and had a long, slender, spike-like tail. Thousands of specimens are known from the shallow, salty lagoons of the Bertie Group.",
@@ -21941,8 +21941,8 @@
    "v": "約5億800万年前のブリティッシュコロンビア州バージェス頁岩で最もありふれた動物で、数万点の標本が知られ、1909年にチャールズ・ウォルコットがそこで最初に採集した化石でもある。体長2cm未満で、小さな頭部の盾から2対の長いとげが体の上を後方へのび、1対の長い触角と1対の剛毛の生えた遊泳用触角をもっていた。26の体節にはそれぞれ脚と羽毛状のえら枝が1本ずつあり、泥のすぐ上を泳ぎながら食物の粒を拾っていたと考えられる。"
   },
   {
-   "k": "The commonest cephalopod of the Early and Middle Ordovician seas of Baltica, so abundant that a Scandinavian limestone was once named after it. An endocerid, it had a long, smooth, straight shell probably a metre or more long, with a wide tube along the belly filled with stacked cone-shaped deposits that acted as ballast. Big, heavily built and hard to kill, it cruised slowly over the sea floor hunting trilobites and other prey.",
-   "v": "オルドビス紀前期から中期のバルティカの海で最もありふれた頭足類で、あまりに多いためスカンジナビアのある石灰岩がその名で呼ばれたほどだった。エンドセラス類の一種で、長くなめらかでまっすぐな殻はおそらく1メートル以上あり、腹側を通る太い管には円錐形の沈着物が積み重なってバラストとなっていた。大きく頑丈で倒しにくく、海底の上をゆっくり巡りながら三葉虫などを狩った。"
+   "k": "The commonest cephalopod of the Early and Middle Ordovician seas of Baltica, so abundant that a Scandinavian limestone was once named after it. An endocerid, it had a long, smooth, straight shell probably up to about a metre long, with a wide tube along the belly filled with stacked cone-shaped deposits that acted as ballast. Big, heavily built and hard to kill, it cruised slowly over the sea floor hunting trilobites and other prey.",
+   "v": "オルドビス紀前期から中期のバルティカの海で最もありふれた頭足類で、あまりに多いためスカンジナビアのある石灰岩がその名で呼ばれたほどだった。エンドセラス類の一種で、長くなめらかでまっすぐな殻はおそらく1メートルほどまであり、腹側を通る太い管には円錐形の沈着物が積み重なってバラストとなっていた。大きく頑丈で倒しにくく、海底の上をゆっくり巡りながら三葉虫などを狩った。"
   },
   {
    "k": "The commonest large predator of the Late Jurassic Morrison Formation of the western United States, about 155-150 million years old. Adults reached about 8.5 metres, with a long, narrow skull bearing a short horn in front of each eye and a low ridge along each side of the snout. Rather than a crushing bite, it probably struck with its upper jaw like a hatchet, slicing with serrated teeth. Wounds on Stegosaurus and Allosaurus bones record fights between the two.",
@@ -22033,8 +22033,8 @@
    "v": "史上最大の腕足動物で、殻の幅は最大約30センチ。約3億3500万年前、ヨーロッパ、アジア、北アフリカの温暖で浅い石炭紀前期の海に生息していた。長さよりもずっと幅の広い、巨大で厚く強く湾曲した殻に入って海底に横たわり、殻の前縁の開いたすき間から水中の食物粒子をこし取って食べた。重厚な殻は捕食者にはほとんど壊せなかった。"
   },
   {
-   "k": "The largest carnivorous synapsid of the Permian, perhaps 5 to 6 metres long, from the Middle Permian Karoo of South Africa, about 265 million years ago. Its skull, up to 80 centimetres long, was thickened with bony bosses above the eyes and on the cheeks and bristled with big incisors and canines. Long thought to be a sluggish, semi-aquatic hunter, a 2023 study of its inner ear suggested it was agile and quick. It preyed on the big plant-eating dinocephalians around it, and vanished with them in the extinction at the end of the Middle Permian.",
-   "v": "約2億6500万年前、南アフリカのペルム紀中期のカルーにいた、ペルム紀最大の肉食性単弓類で、体長はおそらく5〜6メートル。長さ最大80センチメートルの頭骨は、眼の上と頬の骨のこぶで厚くなり、大きな切歯と犬歯がずらりと並んでいた。長らく動きの鈍い半水生の狩人と考えられてきたが、2023年の内耳の研究から、敏捷で素早かったことが示唆された。周囲にいた大型の植物食の恐頭類を捕食し、ペルム紀中期末の絶滅で彼らとともに姿を消した。"
+   "k": "The largest carnivorous synapsid of the Permian, perhaps 5 to 6 metres long, from the Middle Permian Karoo of South Africa, about 265 million years ago. Its skull, up to 80 centimetres long, was thickened with bony bosses above the eyes and on the cheeks and bristled with big incisors and canines. Long thought to be a sluggish, semi-aquatic hunter, a 2021 study of its inner ear suggested it was agile and quick. It preyed on the big plant-eating dinocephalians around it, and vanished with them in the extinction at the end of the Middle Permian.",
+   "v": "約2億6500万年前、南アフリカのペルム紀中期のカルーにいた、ペルム紀最大の肉食性単弓類で、体長はおそらく5〜6メートル。長さ最大80センチメートルの頭骨は、眼の上と頬の骨のこぶで厚くなり、大きな切歯と犬歯がずらりと並んでいた。長らく動きの鈍い半水生の狩人と考えられてきたが、2021年の内耳の研究から、敏捷で素早かったことが示唆された。周囲にいた大型の植物食の恐頭類を捕食し、ペルム紀中期末の絶滅で彼らとともに姿を消した。"
   },
   {
    "k": "The largest cat of the Americas, a stocky, solitary ambush hunter with the most powerful bite of any big cat for its size. Instead of a throat bite it often kills with a single bite through the skull or a turtle's shell, and it swims readily to hunt caimans, capybaras and fish. Unlike a leopard's, its rosettes usually enclose small black spots.",
@@ -22057,8 +22057,8 @@
    "v": "最大のグリプトドン類で、全長約3.6メートル、体重は最大1.5トン。更新世の南アメリカに生息し、約1万1000年前に絶滅した。骨板が癒合した高いドーム状の甲羅はほとんど噛み破れず、長い装甲の尾の先にはとげだらけの巨大な棍棒があった。他のドエディクルスの甲羅に残るひびから、ライバル同士がこの棍棒で殴り合っていたと考えられ、その一撃は捕食者の骨を砕くこともできた。"
   },
   {
-   "k": "The largest gorgonopsian, about 3.5 metres long, and the top predator of the Late Permian of Russia, with a long, low skull and sabre-like upper canines more than 12 centimetres long. Its legs were held more upright beneath the body than those of earlier synapsids. Fossils described from South Africa in 2023 show it also reached the Karoo shortly before the end-Permian mass extinction, which it did not survive.",
-   "v": "体長約3.5メートルの最大のゴルゴノプス類で、ペルム紀後期のロシアの頂点捕食者。長く低い頭骨と、長さ12センチメートルを超えるサーベルのような上顎の犬歯をもっていた。脚はそれ以前の単弓類よりも胴体の下にまっすぐ伸びていた。2023年に南アフリカから記載された化石により、ペルム紀末の大量絶滅の直前にはカルー地方にも到達していたことがわかったが、絶滅を生き延びることはできなかった。"
+   "k": "One of the largest gorgonopsians, about 3 metres long, and the top predator of the Late Permian of Russia, with a long, heavy skull and sabre-like upper canines more than 12 centimetres long. Its legs were held more upright beneath the body than those of earlier synapsids. A related species, I. africana, described from South Africa in 2023, shows the genus also reached the Karoo shortly before the end-Permian mass extinction, which it did not survive.",
+   "v": "体長約3メートル、最大級のゴルゴノプス類で、ペルム紀後期のロシアの頂点捕食者。長く重厚な頭骨と、長さ12センチメートルを超えるサーベルのような上顎の犬歯をもっていた。脚はそれ以前の単弓類よりも胴体の下にまっすぐ伸びていた。2023年に南アフリカから記載された近縁種 I. africana により、この属がペルム紀末の大量絶滅の直前にはカルー地方にも到達していたことがわかったが、絶滅を生き延びることはできなかった。"
   },
   {
    "k": "The largest hyena that ever lived, about lion-sized at up to 110 kg, ranging across Africa and Eurasia from the Late Pliocene to the Middle Pleistocene. Its short, broad muzzle and huge teeth gave it a bone-cracking bite, and it probably stole kills from sabre-toothed cats as well as hunting for itself. It lived and fought in clans.",
@@ -22073,20 +22073,20 @@
    "v": "北太平洋の冷たい海にすむ最大のタラバガニ類で、とげのある甲羅は幅最大28 cm、脚を広げると最大1.8 mになる。右のはさみは左より大きく、5番目の脚は小さく甲羅の下に隠れている。タラバガニ類は本当のカニではなく、ヤドカリのような祖先から進化した。1960年代にソ連の科学者によってバレンツ海に移入され、ロシアとノルウェーの沿岸に広がった。"
   },
   {
-   "k": "The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China about 72 million years ago. It had a long, flat, crestless head with a broad duck-bill and some 1,500 grinding teeth. It lived in large herds, and its great size made adults hard for even tyrannosaurs to bring down.",
-   "v": "知られている中で最大のハドロサウルス類で、鳥脚類全体でも最大。全長約15メートル、体重約13〜16トンで、約7200万年前の中国・山東省の氾濫原に生息していた。とさかのない長く平たい頭に幅広いカモのようなくちばしと約1500本のすりつぶすための歯を持っていた。大きな群れで暮らし、その巨体のため、成体はティラノサウルス類にとっても倒しにくい相手だった。"
+   "k": "The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China in the late Cretaceous (Campanian). It had a long, flat, crestless head with a broad duck-bill and some 1,500 grinding teeth. It lived in large herds, and its great size made adults hard for even tyrannosaurs to bring down.",
+   "v": "知られている中で最大のハドロサウルス類で、鳥脚類全体でも最大。全長約15メートル、体重約13〜16トンで、白亜紀後期（カンパニアン期）の中国・山東省の氾濫原に生息していた。とさかのない長く平たい頭に幅広いカモのようなくちばしと約1500本のすりつぶすための歯を持っていた。大きな群れで暮らし、その巨体のため、成体はティラノサウルス類にとっても倒しにくい相手だった。"
   },
   {
-   "k": "The largest known lobe-finned fish, a rhizodont from Early Carboniferous rivers and lagoons of Scotland, about 335 million years ago, estimated at up to about 7 metres long. Its jaws carried enormous fangs, some about 22 cm long, and it had big fleshy pectoral fins. It was the top predator of its waters and could probably catch large fish and even early tetrapods venturing into the shallows.",
-   "v": "知られている中で最大の肉鰭類で、約3億3500万年前、スコットランドの前期石炭紀の川や潟湖にすんでいたリゾドゥス類。体長は最大約7mと推定される。顎には長さ約22cmに達するものもある巨大な牙が並び、大きな肉質の胸びれをもっていた。水域の頂点捕食者で、大型の魚や、浅瀬に入り込んだ初期の四肢動物さえ捕らえることができたと考えられる。"
+   "k": "The largest known lobe-finned fish, a rhizodont from Early Carboniferous rivers and lagoons of Scotland, about 335 million years ago, estimated at about 5 to 6 metres long. Its jaws carried enormous fangs, some about 22 cm long, and it had big fleshy pectoral fins. It was the top predator of its waters and could probably catch large fish and even early tetrapods venturing into the shallows.",
+   "v": "知られている中で最大の肉鰭類で、約3億3500万年前、スコットランドの前期石炭紀の川や潟湖にすんでいたリゾドゥス類。体長は約5〜6mと推定される。顎には長さ約22cmに達するものもある巨大な牙が並び、大きな肉質の胸びれをもっていた。水域の頂点捕食者で、大型の魚や、浅瀬に入り込んだ初期の四肢動物さえ捕らえることができたと考えられる。"
   },
   {
    "k": "The largest known raptor, a feathered dromaeosaurid about 6 metres long and up to half a tonne, from Utah about 135 million years ago. Each foot carried a sickle claw some 24 cm long, and it was stockier and more powerful than its smaller relatives. A block of rock holding several Utahraptors of different ages suggests they may have hunted or gathered in groups.",
    "v": "知られている中で最大のラプトルで、全長約6メートル、体重は最大で約0.5トンに達する羽毛の生えたドロマエオサウルス類。約1億3500万年前のユタ州に生息していた。それぞれの足には長さ約24センチの鎌状の爪があり、小型の近縁種よりもずっとがっしりして力強かった。年齢の異なる複数のユタラプトルを含む岩塊が見つかっており、群れで狩りをしたり集まったりしていた可能性がある。"
   },
   {
-   "k": "The largest known relative of mammals that was not itself a mammal: an elephant-sized dicynodont about 4.5 metres long and weighing about 9 tonnes, from Poland about 210 million years ago. Unlike earlier dicynodonts it stood on straight, pillar-like legs, and it cropped plants with a toothless horny beak flanked by two short tusks. Its sheer bulk made it very hard for any predator to bring down.",
-   "v": "哺乳類ではない哺乳類の親戚として知られる中で最大のもので、約2億1000万年前のポーランドにいたゾウほどの大きさのディキノドン類。体長約4.5メートル、体重約9トン。それ以前のディキノドン類と違い、柱のようにまっすぐな脚で立ち、両側に短い牙をもつ歯のない角質のくちばしで植物を食べた。その巨体は、どんな捕食者にも倒すのが非常に難しかった。"
+   "k": "The largest known relative of mammals that was not itself a mammal: an elephant-sized dicynodont about 4.5 metres long and weighing roughly 5 to 9 tonnes, from Poland about 210 million years ago. Unlike earlier dicynodonts it stood on straight, pillar-like legs, and it cropped plants with a toothless horny beak flanked by two short, thick bony prongs instead of tusks. Its sheer bulk made it very hard for any predator to bring down.",
+   "v": "哺乳類ではない哺乳類の親戚として知られる中で最大のもので、約2億1000万年前のポーランドにいたゾウほどの大きさのディキノドン類。体長約4.5メートル、体重約5〜9トン。それ以前のディキノドン類と違い、柱のようにまっすぐな脚で立ち、両側に牙の代わりに短く太い骨の突起をもつ歯のない角質のくちばしで植物を食べた。その巨体は、どんな捕食者にも倒すのが非常に難しかった。"
   },
   {
    "k": "The largest land arthropod known, a millipede relative that grew to over two metres long and half a metre wide. It walked the open floors of Carboniferous coal forests on dozens of pairs of short legs, leaving trackways up to 50 centimetres across. It probably fed on plant matter and spores, and lived on into the earliest Permian.",
@@ -25257,8 +25257,8 @@
    "v": "フズリナ"
   },
   {
-   "k": "Eogyrinus",
-   "v": "エオギリヌス"
+   "k": "Pholiderpeton",
+   "v": "フォリデルペトン"
   },
   {
    "k": "Coseley Roachoid",
@@ -26685,8 +26685,8 @@
    "v": "古生代後期の海にすんだ巨大な単細胞の有孔虫であるフズリナ類の一種。長さ数mmの紡錘形で多数の室に分かれた方解石の殻の中に一つの細胞が収まり、殻は米粒のように長軸のまわりに巻いていた。約3億1000万年前の石炭紀後期の温暖な浅海に生息し、その殻だけで石灰岩の地層が丸ごとできるほど大量に繁栄した。糸状の仮足で餌を集め、現在の大型有孔虫と同様に細胞内に藻類を共生させていたと考えられる。"
   },
   {
-   "k": "A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old. It grew to perhaps four and a half metres, with a long, low skull lined with sharp teeth, small limbs and a long, deep, flattened tail. It probably lived much like a crocodile or a giant eel, swimming with side-to-side waves of its body and ambushing fish and smaller tetrapods in the swamp waters.",
-   "v": "イングランド北部の約3億1000万年前の石炭紀後期の炭層湿地堆積物から見つかった、大型のエンボロメリ類（初期四肢動物の近縁で胴の長いグループ）。全長は4.5mほどに達したと考えられ、鋭い歯が並ぶ長く低い頭骨、小さな四肢、そして長く高さのある平たい尾をもっていた。体を左右にくねらせて泳ぎ、湿地の水中で魚や小型の四肢動物を待ち伏せするなど、ワニや巨大なウナギのような暮らしをしていたと考えられる。"
+   "k": "A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old. It was long known as Eogyrinus, until that genus was merged into Pholiderpeton. It grew to about four metres, with a large, wedge-shaped skull lined with sharp teeth, small limbs and a long, deep, flattened tail. It probably lived much like a crocodile or a giant eel, swimming with side-to-side waves of its body and ambushing fish and smaller tetrapods in the swamp waters.",
+   "v": "イングランド北部の約3億1000万年前の石炭紀後期の炭層湿地堆積物から見つかった、大型のエンボロメリ類（初期四肢動物の近縁で胴の長いグループ）。長くエオギリヌスの名で知られていたが、この属はのちにフォリデルペトンに統合された。全長は約4mに達し、鋭い歯が並ぶ大きなくさび形の頭骨、小さな四肢、そして長く高さのある平たい尾をもっていた。体を左右にくねらせて泳ぎ、湿地の水中で魚や小型の四肢動物を待ち伏せするなど、ワニや巨大なウナギのような暮らしをしていたと考えられる。"
   },
   {
    "k": "A roachoid, an early cockroach relative, from the Late Carboniferous coal measures of the English Midlands, preserved in ironstone nodules at Coseley near Dudley. Its holotype has been digitally reconstructed in three dimensions with X-ray micro-tomography, showing the broad shield-like pronotum over the head, the leathery forewings folded flat over the back and the spiny legs. Like other roachoids it probably foraged through the leaf litter of the coal swamp forests.",
@@ -26797,8 +26797,8 @@
    "v": "ドイツ・ブンデンバッハの約4億700万年前のデボン紀前期フンスリュック粘板岩から見つかった、壺形あるいはフラスコ形のガラス海綿で、しばしば黄鉄鉱化して保存されている。体壁は束ねられた針状骨片が長方形に織り合わさり、その間に多数の微小な六放骨片が並ぶ構造で、プロトスポンギア型の骨格と後のガラス海綿の骨格との中間段階にあたる。このため1996年以降はキアトフィクス属（Cyathophycus）に分類されている。標本の高さは数cmである。"
   },
   {
-   "k": "One of the oldest undisputed corals, from early Cambrian (Botoman) reef rocks of the Moorowie Formation in the Flinders Ranges, South Australia. Its colonies were made of tightly packed, many-sided tubes (corallites) sharing their walls, with internal floors (tabulae) and short spines, and grew in mushroom- or pagoda-like shapes among archaeocyath sponges and microbial reef. It was first compared with tabulate corals, but whether it is related to them is still debated.",
-   "v": "疑いなくサンゴとされるものとしては最古級で、南オーストラリア州フリンダース山脈のムーロウィー層にあるカンブリア紀前期（ボトミアン期）の礁岩から見つかった。群体は壁を共有して密に詰まった多角形の管（サンゴ個体）からなり、内部には床板と短い棘があった。古杯類の海綿や微生物礁の間で、キノコ形や仏塔形に成長した。当初は床板サンゴと比較されたが、それらと類縁関係にあるかどうかは今も議論されている。"
+   "k": "One of the oldest undisputed corals, from early Cambrian (Botoman) reef rocks of the Moorowie Formation in the Flinders Ranges, South Australia. Its small colonies, the largest found about 12 cm long, were bundles of many-sided tubes (corallites) 3-4 mm wide sharing thick walls, with internal floors (tabulae) and short spines; they spread out like a cone or fan from a single first corallite and grew among archaeocyath sponges and microbial reef. It was first compared with tabulate corals, but whether it is related to them is still debated.",
+   "v": "疑いなくサンゴとされるものとしては最古級で、南オーストラリア州フリンダース山脈のムーロウィー層にあるカンブリア紀前期（ボトミアン期）の礁岩から見つかった。群体は小さく（見つかった最大のものでも長さ約12センチ）、厚い壁を共有する幅3〜4ミリの多角形の管（サンゴ個体）の束で、内部には床板と短い棘があった。最初の1個のサンゴ個体から円錐形や扇形に広がり、古杯類の海綿や微生物礁の間で成長した。当初は床板サンゴと比較されたが、それらと類縁関係にあるかどうかは今も議論されている。"
   },
   {
    "k": "A small, jellyfish-like animal, only a centimetre or two across, known from a single fossil from the roughly 520-million-year-old Chengjiang biota near Haikou, Yunnan, China. First described in 2007 as a comb jelly because of the dark strips on its bell, it was reinterpreted in 2016 as one of the earliest swimming jellyfish, with 16 lobes around the bell margin, 16 sense organs (rhopalia), 16 pairs of long tentacles and a central mouth tube. If it was a jellyfish it was a drifting predator, though its true identity is still debated.",
@@ -37309,8 +37309,8 @@
    "v": "フォエニコプシスはチェカノフスキア目（Czekanowskiales）の絶滅した種子植物で、イチョウ類と遠い類縁にあるこの仲間は、ジュラ紀から前期白亜紀の葉の化石で知られ、とりわけシベリア、中央アジア、中国に多い。数本の平行脈をもつ細い帯状の葉は、鱗片葉に包まれた短枝から房状に生え、カラマツのように毎年落葉した。種子はレプトストロブス（Leptostrobus）と呼ばれる2枚の殻からなる小さな蒴に入っていた。北アジアのジュラ紀の石炭層にはその葉がきわめて多く、地層の年代決定に役立っている。"
   },
   {
-   "k": "Ctenis is a fossil cycad leaf known from the Jurassic and Cretaceous of every continent, with classic finds in the Middle Jurassic of Yorkshire. Its stiff, feather-like fronds, sometimes over a metre long, bore broad leaflets set like the teeth of a comb, which is what its name means. Unusually for a cycad, the veins of each leaflet fork and rejoin to form long, narrow meshes, a feature that lets even fragments be recognised. Like living cycads it probably grew as a stout-trunked plant with a crown of leaves, its seeds borne on separate cones.",
-   "v": "クテニスはソテツ類の化石葉で、すべての大陸のジュラ紀と白亜紀から知られ、代表的な産地はヨークシャーの中期ジュラ系である。硬い羽状の葉はときに1メートルを超え、幅広い羽片が櫛の歯のように並んでおり、属名もまさに「櫛」の意味である。ソテツ類としては珍しく、各羽片の葉脈は分かれては再び合わさって細長い網目をつくり、この特徴のおかげで断片でも見分けられる。現生のソテツのように太い幹の先に葉を冠状につけ、種子は別の球花につけていたのだろう。"
+   "k": "Ctenis is a fossil cycad leaf known from the Late Triassic to the Eocene, most commonly from the Jurassic and Cretaceous of every continent, with classic finds in the Middle Jurassic of Yorkshire. Its stiff, feather-like fronds, sometimes over a metre long, bore broad leaflets set like the teeth of a comb, which is what its name means. Unusually for a cycad, the veins of each leaflet fork and rejoin to form long, narrow meshes, a feature that lets even fragments be recognised. Like living cycads it probably grew as a stout-trunked plant with a crown of leaves, its seeds borne on separate cones.",
+   "v": "クテニスはソテツ類の化石葉で、後期三畳紀から始新世まで知られ、とくにすべての大陸のジュラ紀と白亜紀に多く、代表的な産地はヨークシャーの中期ジュラ系である。硬い羽状の葉はときに1メートルを超え、幅広い羽片が櫛の歯のように並んでおり、属名もまさに「櫛」の意味である。ソテツ類としては珍しく、各羽片の葉脈は分かれては再び合わさって細長い網目をつくり、この特徴のおかげで断片でも見分けられる。現生のソテツのように太い幹の先に葉を冠状につけ、種子は別の球花につけていたのだろう。"
   },
   {
    "k": "Ptilophyllum is the leaf of a bennettitalean, one of an extinct group of seed plants with flower-like cones, found from the Jurassic to the Cretaceous on most continents and famously in the Early Cretaceous of the Rajmahal Hills in India. Its stiff, feathery leaves had narrow leaflets set close together and attached by their whole base, partly covering the upper side of the midrib. Thick cuticles and sunken pores suggest it grew in sunny, dry or salty coastal places. Its cones belong to the Williamsonia type.",

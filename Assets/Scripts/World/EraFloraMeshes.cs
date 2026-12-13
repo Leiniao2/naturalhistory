@@ -508,7 +508,7 @@ namespace NaturalHistory.World
                 case "Sigillaria":     AddSigillaria(b, rng, root, s); break;
                 case "Calamites":      AddCalamites(b, rng, root, s); break;
                 case "TreeFern":       AddTreeFern(b, rng, root, s); break;
-                case "Cycad":          AddCycad(b, rng, root, s * 1.4f); break;
+                case "Cycad":          AddShapedCycad(b, rng, root, s * 1.4f, plant.shape); break; // by shape (PlantShapesSpecies.cs)
                 case "Bennettitalean": AddBennettitalean(b, rng, root, s * 1.4f); break;
                 case "Araucaria":      AddAraucaria(b, rng, root, s); break;
                 case "Ginkgo":         AddGinkgo(b, rng, root, s); break;
@@ -573,7 +573,7 @@ namespace NaturalHistory.World
                     if (plant.shape == "Barrel") AddBarrelCactus(b, rng, root, size * 0.2f * m);
                     else AddRibbedCactus(b, rng, root, size * 0.42f * m);
                     break;
-                case "Cycad":          AddCycad(b, rng, root, size * 0.8f * m); break;
+                case "Cycad":          AddShapedCycad(b, rng, root, size * 0.8f * m, plant.shape); break; // by shape (PlantShapesSpecies.cs)
                 case "Bennettitalean": AddBennettitalean(b, rng, root, size * 0.8f * m); break;
                 default:               AddTuft(b, rng, root, size * m, L(Grass)); break;
             }

@@ -37,6 +37,8 @@ class Spec:
     around: int = 18
     head_back: float = -0.50          # end of the smooth head (scales start here)
     armour: tuple = None              # (y_back, [(y, phi) plate seeds])
+    armour_res: float = 1.0           # opt-in: head/armour mesh resolution multiplier (1 = old 18 x 28)
+    suture_width: float = 0.022       # plate suture line width (old default)
     tail: str = "hypo"
     tail_y0: float = 0.40
     tail_main: float = 0.22           # main lobe length (the one the axis runs into... web side)
@@ -95,9 +97,10 @@ def build(s):
             c = nh.lerp(s.bone, s.suture, 0.25 * nh.smoothstep(0.1, 0.9, v))
             c = nh.lerp(c, s.belly, 0.5 * nh.smoothstep(-0.3, -0.9, v))
             c = nh.lerp(c, s.suture, 0.25 * nh.smoothstep(0.25, 0.6, ef.mottle(co, 45.0)))
-            c = nh.lerp(c, s.suture, 0.85 * ef.plates(seeds, co.y, phi, sphi=0.10, width=0.022))
+            c = nh.lerp(c, s.suture, 0.85 * ef.plates(seeds, co.y, phi, sphi=0.10, width=s.suture_width))
             return c
-        ef.head_shell(mb, prof, head_end, armour_col, ny=18, na=28, grow=0.008)
+        ef.head_shell(mb, prof, head_end, armour_col, ny=int(round(18 * s.armour_res)),
+                      na=int(round(28 * s.armour_res)), grow=0.008)
     else:
         ef.head_shell(mb, prof, head_end, smooth_col, ny=14, na=24, grow=0.004)
 

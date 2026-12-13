@@ -204,7 +204,7 @@ bransonella_tridentata | Bransonella tridentata | Bransonella | Xenacanth shark 
 crassigyrinus_scoticus | Crassigyrinus scoticus | Crassigyrinus | Early tetrapod | Carnivore | 200cm | Swim
 echinochimaera_meltoni | Echinochimaera meltoni | Echinochimaera | Chimaera | Carnivore | 15cm | Swim
 edestus_heinrichi | Edestus heinrichi | Edestus | Eugeneodont | Carnivore | 670cm | Swim
-eogyrinus_attheyi | Eogyrinus attheyi | Eogyrinus | Embolomere | Carnivore | 450cm | Swim
+pholiderpeton_attheyi | Pholiderpeton attheyi | Pholiderpeton | Embolomere | Carnivore | 400cm | Swim
 euproops_danae | Euproops danae | Euproops | Horseshoe crab | Carnivore | 4cm | Swim
 falcatus_falcatus | Falcatus falcatus | Falcatus | Symmoriiform shark | Carnivore | 30cm | Swim
 fusulina_cylindrica | Fusulina cylindrica | Fusulina | Foraminifer | Filter feeder | 0.5cm | Drift
@@ -279,7 +279,7 @@ morganucodon_watsoni | Morganucodon watsoni | Morganucodon | Early mammaliaform 
 nothosaurus_mirabilis | Nothosaurus mirabilis | Nothosaurus | Nothosaur | Carnivore | 350cm | Swim
 placerias_hesternus | Placerias hesternus | Placerias | Dicynodont therapsid | Herbivore | 350cm | Ground
 placodus_gigas | Placodus gigas | Placodus | Placodont | Carnivore | 200cm | Swim
-plateosaurus_engelhardti | Plateosaurus engelhardti | Plateosaurus | Sauropodomorph dinosaur | Herbivore | 800cm | Ground
+plateosaurus_trossingensis | Plateosaurus trossingensis | Plateosaurus | Sauropodomorph dinosaur | Herbivore | 800cm | Ground
 postosuchus_kirkpatricki | Postosuchus kirkpatricki | Postosuchus | Rauisuchian pseudosuchian | Carnivore | 450cm | Ground
 proganochelys_quenstedti | Proganochelys quenstedti | Proganochelys | Stem turtle | Omnivore | 100cm | Ground
 saurosuchus_galilei | Saurosuchus galilei | Saurosuchus | Rauisuchian pseudosuchian | Carnivore | 650cm | Ground
@@ -326,7 +326,7 @@ plesiosaurus_dolichodeirus | Plesiosaurus dolichodeirus | Plesiosaurus | Plesios
 pterodactylus_antiquus | Pterodactylus antiquus | Pterodactylus | Pterosaur | Carnivore | 100cm | Soar
 rhamphorhynchus_muensteri | Rhamphorhynchus muensteri | Rhamphorhynchus | Pterosaur | Carnivore | 120cm | Soar
 scelidosaurus_harrisonii | Scelidosaurus harrisonii | Scelidosaurus | Thyreophoran dinosaur | Herbivore | 400cm | Ground
-stegosaurus_stenops | Stegosaurus stenops | Stegosaurus | Stegosaur | Herbivore | 900cm | Ground
+stegosaurus_stenops | Stegosaurus stenops | Stegosaurus | Stegosaur | Herbivore | 650cm | Ground
 volaticotherium_antiquum | Volaticotherium antiquum | Volaticotherium | Eutriconodont mammal | Carnivore | 30cm | Soar
 wyoteuthis_linsterorum | Wyoteuthis linsterorum | Wyoteuthis | Belemnite | Carnivore | 40cm | Swim
 yi_qi | Yi qi | Yi qi | Theropod dinosaur | Carnivore | 40cm | Soar
@@ -423,7 +423,7 @@ ardipithecus_ramidus | Ardipithecus ramidus | Ardipithecus | Hominin | Omnivore 
 argentavis_magnificens | Argentavis magnificens | Argentavis | Teratorn | Carnivore | 200cm | Soar
 australopithecus_afarensis | Australopithecus afarensis | Lucy's Species | Hominin | Omnivore | 120cm | Ground
 ceratogaulus_hatcheri | Ceratogaulus hatcheri | Horned Gopher | Rodent | Herbivore | 30cm | Ground
-chalicotherium_grande | Chalicotherium grande | Chalicotherium | Chalicothere | Herbivore | 300cm | Ground
+anisodon_grande | Anisodon grande | Chalicotherium | Chalicothere | Herbivore | 300cm | Ground
 deinogalerix_koenigswaldi | Deinogalerix koenigswaldi | Giant Moonrat | Gymnure | Carnivore | 60cm | Ground
 deinotherium_giganteum | Deinotherium giganteum | Deinotherium | Proboscidean | Herbivore | 700cm | Ground
 desmostylus_hesperus | Desmostylus hesperus | Desmostylus | Desmostylian | Herbivore | 280cm | Ground

@@ -58,9 +58,11 @@ SPEC = th.Spec(
     name="Ceratosaurus",
     paint=kit.paint(back=(0.24, 0.21, 0.18), flank=(0.45, 0.37, 0.27), belly=(0.86, 0.78, 0.62),
                     stripe=(0.68, 0.48, 0.20), freq=20.0, y_range=(-0.7, 1.6), stripe_amt=0.6),
-    body_len=0.6, body_hw=0.16, body_hh=0.25, tail_len=1.45,
-    neck_len=0.38, neck_angle=40, neck_r=0.09, head_len=0.5, head_h=0.22, head_w=0.095, snout_taper=0.45,
-    tooth_len=0.05, teeth=9,
+    # horizontal carriage (Gilmore 1920 / Madsen & Welles 2000 skeletals): head a little above the
+    # hips, skull ~0.15 of length, long deep tail ~0.55 of length
+    body_len=0.6, body_hw=0.16, body_hh=0.25, tail_len=1.85,
+    neck_len=0.38, neck_angle=26, neck_r=0.09, head_len=0.48, head_h=0.21, head_w=0.095, snout_taper=0.45,
+    jaw_open=8, tooth_len=0.042, teeth=9,
     arm_len=0.26, arm_r=0.042, fingers=4, finger_len=0.06,
     extras=extras,
 )

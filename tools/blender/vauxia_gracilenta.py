@@ -28,7 +28,7 @@ import nh_vauxia as nv  # noqa: E402
 from nh_vauxia import Branch  # noqa: E402
 
 SEED = 3
-MAX_TRIS = 4300
+MAX_TRIS = 7000
 
 PALETTE = {
     "body": (0.82, 0.60, 0.30),      # warm ochre
@@ -43,20 +43,20 @@ PALETTE = {
 # slim tubes: base radius -> rim radius, tall and nearly vertical
 BRANCHES = [
     Branch(-1, 0.0, 0, 4, 1.70, 0.058, 0.072, 0.4, start=(0.0, 0.0)),        # 0 main stem
-    Branch(0, 0.12, 200, 34, 1.15, 0.050, 0.064, 0.55),                    # 1
-    Branch(0, 0.22, 35, 30, 1.25, 0.050, 0.066, 0.5),                      # 2
-    Branch(0, 0.40, 300, 30, 0.90, 0.044, 0.058, 0.55),                    # 3
-    Branch(0, 0.52, 120, 28, 0.70, 0.040, 0.054, 0.6),                     # 4
-    Branch(1, 0.45, 150, 30, 0.55, 0.038, 0.050, 0.6),                     # 5
-    Branch(2, 0.50, 70, 28, 0.55, 0.038, 0.050, 0.6),                      # 6
-    Branch(-1, 0.0, 235, 14, 0.85, 0.050, 0.062, 0.4, start=(-0.10, -0.09)),  # 7 young sprout
+    Branch(0, 0.12, 200, 40, 1.15, 0.050, 0.064, 0.35),                    # 1
+    Branch(0, 0.22, 35, 38, 1.25, 0.050, 0.066, 0.32),                      # 2
+    Branch(0, 0.40, 300, 38, 0.90, 0.044, 0.058, 0.35),                    # 3
+    Branch(0, 0.52, 120, 36, 0.70, 0.040, 0.054, 0.4),                     # 4
+    Branch(1, 0.45, 150, 36, 0.55, 0.038, 0.050, 0.4),                     # 5
+    Branch(2, 0.50, 70, 34, 0.55, 0.038, 0.050, 0.4),                      # 6
+    Branch(-1, 0.0, 235, 22, 0.85, 0.050, 0.062, 0.4, start=(-0.10, -0.09)),  # 7 young sprout
 ]
 HOLDFAST = [((0.0, 0.0, 0.02), (0.13, 0.12, 0.06)), ((-0.07, -0.06, 0.015), (0.10, 0.09, 0.05)),
             ((0.06, 0.05, 0.01), (0.08, 0.08, 0.04))]
 
 
 def build():
-    return nv.build("VauxiaGracilenta", BRANCHES, HOLDFAST, PALETTE, wall=0.028, voxel=0.0105,
+    return nv.build("VauxiaGracilenta", BRANCHES, HOLDFAST, PALETTE, wall=0.028, voxel=0.0085,
                     max_tris=MAX_TRIS, net_freq=40.0, seed=SEED, mud=None)
 
 

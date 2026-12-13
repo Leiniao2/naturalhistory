@@ -34,13 +34,13 @@ def make():
     s = dn.DinoSpec(
         name="Therizinosaurus",
         paint=dn.make_paint(BACK, FLANK, BELLY, head=FACE, head_y=-0.62, mottle=0.15),
-        hip_y=0.30, hip_z=0.55, body_len=0.48, torso_w=0.19, torso_h=0.22, belly=0.06, chest_dz=0.22,
-        tail_len=0.45, tail_r=0.5, tail_droop=-0.05,
-        neck_len=0.32, neck_rise=0.30, neck_r=0.05, neck_s=0.04,
+        hip_y=0.30, hip_z=0.62, body_len=0.44, torso_w=0.16, torso_h=0.20, belly=0.06, chest_dz=0.14,
+        tail_len=0.72, tail_r=0.5, tail_droop=-0.06,
+        neck_len=0.36, neck_rise=0.30, neck_r=0.048, neck_s=0.04,
         head_len=0.14, head_h=0.045, head_w=0.04, snout_h=0.5, snout_w=0.5, snout_drop=0.02,
-        leg_r=0.085, knee_fwd=0.06, toes=4, toe_len=0.07, toe_r=0.022, claw=0.025, stride=0.03,
+        leg_r=0.11, knee_fwd=0.07, toes=4, toe_len=0.07, toe_r=0.022, claw=0.025, stride=0.03,
         arm_len=0.42, arm_r=0.045, arm_x=0.08, finger_r=0.02, fingers=3, finger_len=0.06, hand_claw=0.20,
-        hand_dir=(0, -0.6, -0.6), arm_lift=0.05,
+        hand_dir=(0, -0.25, -1.0), arm_lift=0.05,
         eye_r=0.011, eye_col=(0.6, 0.45, 0.2), fuzz=0.006, scales=0.0, voxel=0.011, max_tris=13000,
     )
     hb = s.head_base

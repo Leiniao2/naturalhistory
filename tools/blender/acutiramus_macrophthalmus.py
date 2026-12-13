@@ -25,10 +25,10 @@ import nh_sil_eurypterid as eu  # noqa: E402
 L = eu.LegSpec
 SPEC = eu.Spec(
     name="AcutiramusMacrophthalmus",
-    y_front=-0.80, y_pro=-0.48, pro_wf=0.17, pro_wb=0.20, pro_round=0.22, pro_h=0.055,
-    pre_len=0.74, pre_w=[0.21, 0.235, 0.25, 0.25, 0.235, 0.21, 0.17], pre_h=0.065,
-    post_len=0.44, post_w=[0.11, 0.095, 0.085, 0.078, 0.074], telson="paddle", telson_len=0.36, telson_w=0.105,
-    eye="marginal", eye_x=0.80, eye_y=0.12, eye_size=1.25, chelicera="giant", claw_len=0.40,
+    y_front=-0.80, y_pro=-0.48, pro_wf=0.15, pro_wb=0.17, pro_round=0.22, pro_h=0.055,
+    pre_len=0.74, pre_w=[0.175, 0.19, 0.20, 0.20, 0.19, 0.17, 0.14], pre_h=0.065,
+    post_len=0.44, post_w=[0.095, 0.085, 0.078, 0.072, 0.068], telson="paddle", telson_len=0.40, telson_w=0.095,
+    eye="marginal", eye_x=0.80, eye_y=0.12, eye_size=1.5, chelicera="giant", claw_len=0.40,
     legs=[L(0.15, 0.22, -45, 0, 0, 0.018), L(0.35, 0.25, -25, 0, 0, 0.019),
           L(0.55, 0.27, 0, 0, 0, 0.020), L(0.72, 0.29, 20, 0, 0, 0.021),
           L(0.90, 0.25, 5, 0, 0.0, 0.032, paddle=0.34)],

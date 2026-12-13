@@ -63,8 +63,14 @@ def build():
                      septum_spacing=0.75, siphuncle=0.0, sinus=0.25,
                      growth=0.014, bulge=0.03)
     mb.add(bm, None)
-    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=10, arm_len=2.6, arm_r=0.12,
-                 eye_r=0.24, spot=(0.48, 0.22, 0.18))
+    # the head sits well out of the aperture (restorations: head + arms ~0.25-0.3 of the
+    # shell length): a fleshy neck bridges the aperture to the head
+    ra = r * 0.98
+    y_head = -0.9 * ra
+    mb.add(nh.tube([(0, 0.03, 0), (0, -0.2 * ra, 0), (0, y_head + 0.5 * ra, -0.01 * ra)],
+                   [0.86 * ra, 0.88 * ra, 0.86 * ra], sides=14, scale_xy=(1.0, 0.92)), FLESH)
+    oc.soft_body(mb, y_head, ra, FLESH, FLESH_LIGHT, arms=10, arm_len=4.0, arm_r=0.15,
+                 eye_r=0.30, spot=(0.48, 0.22, 0.18), spread=0.45, droop=0.35)
     obj = mb.to_object("Orthoceras", roughness=0.45)
     oc.centre(obj)
     return obj

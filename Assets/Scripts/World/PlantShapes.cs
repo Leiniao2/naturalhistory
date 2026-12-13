@@ -112,6 +112,21 @@ namespace NaturalHistory.World
                     }
                     break;
                 }
+                case "BrazilNut": // Brazil nut: a long clean column forking into 3 limbs under an open dome (PlantShapesSpecies.cs)
+                    AddBrazilNut(b, rng, root, s);
+                    break;
+                case "Kapok": // kapok: huge plank buttresses, a smooth grey column, a flat tiered umbrella (PlantShapesSpecies.cs)
+                    AddKapok(b, rng, root, s, false);
+                    break;
+                case "Meranti": // dipterocarp: a tall clean bole on buttresses, a cauliflower crown (PlantShapesSpecies.cs)
+                    AddMeranti(b, rng, root, s);
+                    break;
+                case "KapokSeed": // kapok in seed: the same tree leafless, hung with bursting pods (PlantShapesSpecies.cs)
+                    AddKapok(b, rng, root, s, true);
+                    break;
+                case "Bombax": // red silk-cotton: whorled tiers of level limbs, bare and dotted with red cups (PlantShapesSpecies.cs)
+                    AddBombax(b, rng, root, s);
+                    break;
                 case "Emergent": // kapok, dipterocarps: towering straight trunk on buttresses, flat umbrella crown
                 {
                     float h = s * Range(rng, 1.0f, 1.15f);
@@ -197,6 +212,12 @@ namespace NaturalHistory.World
                 case "Larch": // airy: few, thin, widely spaced tiers with the trunk showing between them
                     Tiers(b, rng, root, s, h: s * Range(rng, 0.75f, 0.85f), tiers: rng.Next(5, 7), from: 0.2f, to: 0.85f,
                           r0: 0.13f, r1: 0.04f, depth: 0.09f, L(NeedleTip) * 1.1f, L(NeedleTip) * 1.25f, Shade(rng, Bark));
+                    break;
+                case "GiantSequoia": // giant sequoia: a vast flared red column under a lumpy dome (PlantShapesSpecies.cs)
+                    AddGiantSequoia(b, rng, root, s);
+                    break;
+                case "CoastRedwood": // coast redwood: a tall red column under a narrow, ragged cone (PlantShapesSpecies.cs)
+                    AddCoastRedwood(b, rng, root, s);
                     break;
                 case "Redwood": // very tall red trunk, a narrow crown only on its upper half
                     Tiers(b, rng, root, s, h: s * Range(rng, 1.2f, 1.4f), tiers: rng.Next(6, 9), from: 0.45f, to: 0.92f,

@@ -487,7 +487,45 @@ def render_head(path):
         bpy.ops.render.render(write_still=True)
 
 
+def _uralensis_shape():
+    """E. uralensis' own proportions (2026-12 model-iterate). Applied only when this script runs
+    itself: estemmenosuchus_mirabilis.py imports this module and must keep the shared parts.
+    - Brow horns about half as tall: short, stout, knobbed bosses rising up and out (the
+      Estemmenosuchus_uralensis.jpg and DB1 restorations; Wikipedia: one horn-like projection a
+      side). The old tall palmate "antlers" read as a deer.
+    - Deeper, longer barrel with the belly lower (belly clearance ~0.3 of back height in the
+      restorations, was ~0.38): heavy, hippo-like rather than leggy."""
+    global ANTLER, antler, ornament, body
+    ANTLER = [(u, 0.89 + (v - 0.89) * 0.5) for u, v in ANTLER]
+    _antler0 = antler
+
+    def antler_short(sx):
+        bm, _rib = _antler0(sx)
+        p = [(sx * 0.090, -0.700, 0.900), (sx * 0.125, -0.694, 0.965), (sx * 0.150, -0.690, 1.012)]
+        return [bm, nh.tube(p, [0.050, 0.044, 0.036], sides=12, scale_xy=(0.7, 1.0)),
+                oriented(p[-1], (0.040, 0.034, 0.030))]                       # knobbed tip
+    antler = antler_short
+    _orn0 = ornament
+
+    def ornament_short(co):
+        lc = local(co)
+        if -0.80 < lc.y < -0.56 and lc.z > 0.93:
+            return nh.smoothstep(0.94, 1.04, lc.z)
+        return _orn0(co)
+    ornament = ornament_short
+    _body0 = body
+
+    def body_heavy(b):
+        _body0(b)
+        b.add(oriented((0, 0.0, 0.495), (0.275, 0.48, 0.220), pitch=3, segments=28, rings=18), HIDE)  # belly
+        b.add(nh.tube([(0, 0.74, 0.48), (0, 0.88, 0.40), (0, 1.00, 0.33), (0, 1.07, 0.29)],
+                      [0.055, 0.040, 0.022, 0.0], sides=12), HIDE)                                  # tail tip
+        b.add(oriented((0, 0.30, 0.600), (0.235, 0.24, 0.225), pitch=-6), HIDE)                       # longer flank
+    body = body_heavy
+
+
 if __name__ == "__main__":
+    _uralensis_shape()
     nh.run(build, NAME, ground=(0.40, 0.38, 0.27), views=((35, 22), (-90, 6), (25, 65)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--render" in argv:

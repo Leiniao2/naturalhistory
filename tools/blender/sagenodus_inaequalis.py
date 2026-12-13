@@ -23,11 +23,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_car_fish as cf  # noqa: E402
 import nh_b2_carboniferous_fish as bf  # noqa: E402
+import nh_foil as nf  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
+cf.body = nf.egg_body(egg=-0.05)   # local: round egg sections instead of the squarish superellipse
+
 # (root on the right flank, axis direction, length, half width)
-PADDLES = [((0.07, -0.30, -0.055), (0.55, 1.0, -0.35), 0.24, 0.035),
-           ((0.05, 0.12, -0.06), (0.45, 1.0, -0.40), 0.20, 0.03)]
+PADDLES = [((0.065, -0.40, -0.045), (0.55, 1.0, -0.35), 0.22, 0.036),
+           ((0.04, 0.16, -0.05), (0.45, 1.0, -0.40), 0.17, 0.027)]
 
 
 def _frame(axis):
@@ -47,16 +50,12 @@ def paddles(sp):
             r = Vector((sx * root[0], root[1], root[2]))
             ax = Vector((sx * axis[0], axis[1], axis[2]))
             d, a = _frame(ax)
-            n = 10
-            left, right = [], []
-            for i in range(n + 1):
-                t = i / n
-                w = hw * math.sin(math.pi * min(1.0, t * 1.05)) ** 0.7 * (1.0 - 0.35 * t)
-                c = r + d * (L * t)
-                left.append(c + a * w)
-                right.append(c - a * w)
-            pts = left + list(reversed(right[1:-1]))
-            out.append(cf.panel(pts, d.cross(a), 0.010))
+            st = []
+            for i in range(9):            # leaf outline: widest a third out, pointed rounded tip
+                u = i / 8
+                w = hw * math.sin(math.pi * min(1.0, 0.08 + u * 0.97)) ** 0.8 * (1.0 - 0.3 * u)
+                st.append((L * u, -w, w))
+            out.append(nf.foil(r, a, d, st, 0.016, rows=14, nc=8, th_min=0.002))
             out.append(nh.tube([r - d * 0.02, r + d * (L * 0.35), r + d * (L * 0.75), r + d * L],
                                [0.024, 0.016, 0.008, 0.002], sides=8))
     return out
@@ -64,7 +63,7 @@ def paddles(sp):
 
 def details(sp, tree):
     return (bf.mouth_line(sp, tree, -0.598, -0.50, -0.03, -0.035, r=0.004)
-            + bf.dots(sp, tree, 40, (0.16, 0.14, 0.08), (-0.45, 0.45), (-0.2, 0.9), (0.016, 0.028),
+            + bf.dots(sp, tree, 30, (0.22, 0.20, 0.12), (-0.45, 0.45), (-0.2, 0.9), (0.016, 0.028),
                       flat=0.5))
 
 
@@ -72,14 +71,16 @@ SPEC = cf.Spec(
     name="Sagenodus",
     y1=0.66,
     mid=[(-0.6, 0.0), (0.66, 0.0)],
-    height=[(-0.6, 0.0), (-0.59, 0.035), (-0.52, 0.065), (-0.40, 0.085), (-0.15, 0.095), (0.15, 0.085),
-            (0.40, 0.055), (0.58, 0.02), (0.66, 0.0)],
-    width=[(-0.6, 0.0), (-0.59, 0.05), (-0.52, 0.085), (-0.40, 0.095), (-0.15, 0.085), (0.15, 0.07),
-           (0.40, 0.04), (0.58, 0.014), (0.66, 0.0)],
+    height=[(-0.6, 0.0), (-0.59, 0.03), (-0.52, 0.055), (-0.40, 0.068), (-0.15, 0.074), (0.15, 0.068),
+            (0.40, 0.045), (0.58, 0.018), (0.66, 0.0)],
+    width=[(-0.6, 0.0), (-0.59, 0.045), (-0.52, 0.074), (-0.40, 0.08), (-0.15, 0.074), (0.15, 0.06),
+           (0.40, 0.034), (0.58, 0.012), (0.66, 0.0)],
     fins=[
         # one continuous fringe: dorsal over the rear half, round the pointed tail, anal below
-        ("mid", [(-0.05, 0.08), (0.05, 0.13), (0.25, 0.155), (0.45, 0.12), (0.62, 0.05), (0.72, 0.0),
-                 (0.62, -0.05), (0.45, -0.11), (0.30, -0.12), (0.22, -0.07), (0.2, 0.0)]),
+        # low in front, tallest over the tail (Schultze & Chorn 1997 fig. 39), pointed tip
+        ("mid", [(-0.02, 0.07), (0.10, 0.105), (0.30, 0.125), (0.48, 0.12), (0.60, 0.09), (0.70, 0.05),
+                 (0.78, 0.015), (0.82, 0.0), (0.78, -0.013), (0.70, -0.04), (0.60, -0.07), (0.48, -0.09),
+                 (0.36, -0.085), (0.28, -0.05), (0.26, 0.0)]),
     ],
     fin_th=0.012,
     fused_extra=[paddles],

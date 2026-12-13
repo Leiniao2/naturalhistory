@@ -48,7 +48,7 @@ EYE = (0.10, 0.06, 0.04)
 HAIR = (0.06, 0.05, 0.05)
 
 VOXEL = 0.012
-BODY_TRIS = 19000
+BODY_TRIS = 13500
 
 
 # ---------------------------------------------------------------- helpers
@@ -116,7 +116,7 @@ def seg_param(path, p):
 
 # ---------------------------------------------------------------- anatomy
 
-FLOOR = -0.30     # the legs reach down to here (the body was first drawn on legs this much shorter)
+FLOOR = -0.24     # the legs reach down to here (the body was first drawn on legs this much shorter)
 JAW_HINGE = (-0.72, 0.80)
 JAW_DIP = math.radians(20)  # the long lower jaw angles this much further down than first drawn
 
@@ -136,11 +136,12 @@ def dip_trunk(pt):
 
 # the trunk leaves the face, lies along the top of the long lower jaw, runs out past the
 # lower tusks and droops down in front of them, the tip curling forward
+# (long-jawed gomphotheres: the trunk reached not much past the lower tusk tips, so they show)
 TRUNK = [(0, -0.96, 1.00), (0, -1.06, 0.91), (0, -1.18, 0.86), (0, -1.34, 0.83),
-         (0, -1.50, 0.81), (0, -1.62, 0.76), (0, -1.68, 0.63), (0, -1.68, 0.50),
-         (0, -1.70, 0.40), (0, -1.75, 0.36)]
+         (0, -1.50, 0.81), (0, -1.62, 0.795), (0, -1.72, 0.765), (0, -1.79, 0.715),
+         (0, -1.83, 0.655), (0, -1.85, 0.61)]
 TRUNK = [dip_trunk(q) for q in TRUNK]
-TRUNK_R = [0.11, 0.088, 0.072, 0.064, 0.060, 0.056, 0.051, 0.047, 0.044, 0.041]
+TRUNK_R = [0.11, 0.088, 0.074, 0.067, 0.063, 0.059, 0.055, 0.051, 0.047, 0.043]
 
 # the long lower jaw (mandibular symphysis): a deep jaw angle under the cheeks narrowing
 # into a forward spout that holds the lower tusks
@@ -150,24 +151,24 @@ JAW = [dip(q) for q in JAW]
 JAW_R = [0.16, 0.14, 0.12, 0.105, 0.09, 0.05]
 
 LEGS = {  # name: (x, y, stride) -- walking: left-front and right-hind forward
-    "lf": (-0.21, -0.38, -0.10), "rf": (0.21, -0.38, 0.06),
-    "lh": (-0.21, 0.58, 0.05), "rh": (0.21, 0.58, -0.10),
+    "lf": (-0.23, -0.38, -0.10), "rf": (0.23, -0.38, 0.06),
+    "lh": (-0.235, 0.58, 0.05), "rh": (0.235, 0.58, -0.10),
 }
 
 
 def torso(b):
     def barrel(n):
         return 1.0 + 0.06 * max(0.0, -n.z)              # sagging belly
-    b.add(oriented((0, 0.10, 0.86), (0.36, 0.76, 0.38), pitch=1, segments=28, rings=20, deform=barrel))
-    b.add(oriented((0, -0.34, 0.92), (0.35, 0.34, 0.39)))           # deep chest
+    b.add(oriented((0, 0.10, 0.86), (0.42, 0.76, 0.38), pitch=1, segments=28, rings=20, deform=barrel))
+    b.add(oriented((0, -0.34, 0.92), (0.38, 0.34, 0.39)))           # deep chest
     b.add(oriented((0, -0.30, 1.16), (0.17, 0.26, 0.10)))           # withers
     b.add(oriented((0, 0.14, 1.12), (0.18, 0.40, 0.08)))            # level back
-    b.add(oriented((0, 0.56, 0.90), (0.31, 0.30, 0.33)))            # rump
+    b.add(oriented((0, 0.56, 0.90), (0.35, 0.30, 0.33)))            # rump
     b.add(oriented((0, 0.56, 1.10), (0.15, 0.17, 0.09)))            # hip bones
-    b.add(oriented((0, 0.10, 0.56), (0.29, 0.54, 0.15)))            # belly
+    b.add(oriented((0, 0.10, 0.58), (0.35, 0.56, 0.16)))            # belly
     for s in (-1, 1):
-        b.add(oriented((s * 0.21, -0.40, 0.88), (0.15, 0.24, 0.30), pitch=-10))  # shoulder
-        b.add(oriented((s * 0.20, 0.58, 0.87), (0.15, 0.26, 0.30), pitch=10))    # haunch
+        b.add(oriented((s * 0.23, -0.40, 0.88), (0.16, 0.24, 0.30), pitch=-10))  # shoulder
+        b.add(oriented((s * 0.225, 0.58, 0.87), (0.16, 0.26, 0.30), pitch=10))    # haunch
 
 
 def lz(z, top):
@@ -180,7 +181,7 @@ def leg(b, name):
     front = y < 0
     top = 0.82 if front else 0.80
     knee_z = 0.42 if front else 0.44
-    r_top, r_knee, r_foot = (0.19, 0.14, 0.145) if front else (0.20, 0.135, 0.135)
+    r_top, r_knee, r_foot = (0.205, 0.152, 0.158) if front else (0.215, 0.147, 0.148)
     knee_y = y + stride * 0.5 + (0.0 if front else -0.03)
     pts = [(x * 0.95, y, top), (x, y + stride * 0.15, lz(0.62, top)), (x, knee_y, lz(knee_z, top)),
            (x, y + stride * 0.85, lz(0.21, top)), (x, y + stride, FLOOR + 0.065), (x, y + stride, FLOOR)]
@@ -210,8 +211,9 @@ def head(b):
 
 
 def tail(b):
-    pts = [(0, 0.84, 1.00), (0, 0.92, 0.86), (0, 0.94, 0.68), (0.02, 0.93, 0.54)]
-    b.add(smooth_tube(pts, [0.038, 0.024, 0.017, 0.013], steps=3, sides=8))
+    # gomphotheres had very short tails (G. steinheimense: 20 caudals; Larramendi 2016)
+    pts = [(0, 0.84, 1.00), (0, 0.92, 0.88), (0, 0.945, 0.76), (0.02, 0.945, 0.68)]
+    b.add(smooth_tube(pts, [0.040, 0.026, 0.019, 0.015], steps=3, sides=8))
 
 
 # ---------------------------------------------------------------- skin
@@ -314,14 +316,15 @@ def tusk(mb, pts, rad):
 def tusks(mb):
     for s in (-1, 1):
         # upper pair: long, down out of the face, then sweeping forward and up
-        tusk(mb, [(s * 0.14, -0.90, 0.92), (s * 0.16, -0.99, 0.80), (s * 0.17, -1.10, 0.70),
-                  (s * 0.175, -1.26, 0.615), (s * 0.175, -1.42, 0.565), (s * 0.17, -1.58, 0.545),
-                  (s * 0.16, -1.71, 0.55), (s * 0.155, -1.80, 0.57)],
+        # (G. angustidens: nearly straight, gently down-curved, spreading apart toward the tips)
+        tusk(mb, [(s * 0.14, -0.90, 0.92), (s * 0.155, -0.99, 0.81), (s * 0.168, -1.10, 0.715),
+                  (s * 0.182, -1.26, 0.625), (s * 0.197, -1.42, 0.565), (s * 0.212, -1.58, 0.53),
+                  (s * 0.224, -1.71, 0.515), (s * 0.232, -1.80, 0.51)],
              [0.052, 0.050, 0.047, 0.043, 0.037, 0.029, 0.018, 0.0])
         # lower pair: short and straight, side by side out of the tip of the long jaw
         tusk(mb, [dip(q) for q in [(s * 0.042, -1.30, 0.645), (s * 0.046, -1.46, 0.64), (s * 0.05, -1.60, 0.635),
                                     (s * 0.052, -1.68, 0.635)]],
-             [0.042, 0.041, 0.032, 0.0])
+             [0.048, 0.047, 0.038, 0.0])
 
 
 class Parts(nh.MeshBuilder):
@@ -353,7 +356,7 @@ def build():
     # toenails: 4 on the front feet, 3 on the hind feet
     for name, (x, y, stride) in LEGS.items():
         front = y < 0
-        r = 0.145 if front else 0.135
+        r = 0.158 if front else 0.148
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.12
@@ -361,8 +364,8 @@ def build():
     # tail tuft
     for k in range(7):
         a = k / 7 * math.tau
-        base = Vector((0.02, 0.93, 0.56))
-        mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.022, math.sin(a) * 0.018, -0.11))],
+        base = Vector((0.02, 0.945, 0.70))
+        mb.add(nh.tube([base, base + Vector((math.cos(a) * 0.022, math.sin(a) * 0.018, -0.09))],
                        [0.008, 0.0], sides=4), HAIR)
 
     obj = mb.to_object("GomphotheriumAngustidens", roughness=0.85)

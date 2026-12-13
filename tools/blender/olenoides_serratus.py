@@ -1,14 +1,16 @@
 """
-Procedural low-poly Olenoides serratus (Burgess Shale corynexochid trilobite).
+Procedural Olenoides serratus (Burgess Shale corynexochid trilobite, up to ~9 cm).
 
-Oval trilobite: semicircular cephalon with a large, parallel-sided raised
-glabella, crescent eyes and short genal spines; seven thoracic segments with a
-raised axis and pleurae ending in backswept spines; a semicircular pygidium
-fringed with five or six pairs of short marginal spines. Famous for its
-preserved soft parts, so shown with a pair of long curved antennae in front,
-a pair of tail cerci (antenna-like rear appendages) and leg tips peeking from
-under the shield. Dark brown-grey with a lighter axis.
-Faces -Y, pivot at the body centre (Swim, like Redlichia).
+Oval trilobite (width ~0.62 of length): semicircular cephalon (~1/3 of length) with a
+large, slightly forward-widening furrowed glabella reaching the front border, small
+eyes beside it and short genal spines; seven thoracic segments with a raised axis and
+pleurae ending in short backswept spines; a large semicircular pygidium (~1/3; head, thorax and tail about equal)
+fringed with six pairs of short marginal spines. Famous for preserved soft parts, so
+it carries a pair of long, outward-curving antennae (~0.8 body length) sweeping out to the sides, a pair of
+antenna-like tail cerci (~0.5 body length) and walking-leg tips peeking from under
+the shield. Dark grey-brown with a lighter axis.
+Built on nh_ord_trilobite.py (shell, spines, eyes, legs) plus species extras
+(marginal pygidial spines, long antennae, cerci). Faces -Y, pivot at the body centre.
 
 Output: Assets/Resources/Models/Species/Olenoides.fbx
 """
@@ -19,61 +21,79 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-import nh_edicam as ec  # noqa: E402
-from mathutils import Vector, Matrix  # noqa: E402
+import nh_ord_trilobite as tri  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
-SHELL = (0.40, 0.34, 0.30)
-SHELL_LIGHT = (0.62, 0.54, 0.44)
-AXIS = (0.56, 0.44, 0.34)
-SPINE = (0.30, 0.24, 0.20)
-LEG = (0.62, 0.46, 0.32)
-EYE = (0.08, 0.07, 0.06)
+SPEC = tri.Spec(
+    name="Olenoides",
+    length=1.6, segments=7, ceph_frac=0.32, pyg_frac=0.31,
+    ceph_w=0.55, thorax_w=0.53, thorax_w_back=0.46, pyg_w=0.43,
+    ceph_p=2.0, ceph_q=2.0, pyg_p=2.2, pyg_q=1.8,
+    dome=0.09, axis_frac=0.27, axis_h=0.10, pyg_axis=0.75, pyg_ribs=4,
+    glab_w=0.30, glab_front=1.3, glab_len=0.93, glab_h=0.15, glab_furrows=3,
+    eye_size=0.9, eye_x=0.5, eye_y=0.5, eye_h=0.04,
+    genal_spine=0.24, genal_spread=0.08, genal_r=0.03, genal_curve=0.03,
+    pleural_spine=0.16, pleural_grow=0.04, pleural_back=0.8, pleural_r=0.026, pleural_curve=0.12,
+    border=0.10, antenna=0.0, rows_seg=4, rows_ceph=18, rows_pyg=14, cols=30,
+    shell=(0.34, 0.29, 0.25), shell_light=(0.55, 0.47, 0.39),
+    axis=(0.50, 0.40, 0.31), groove=(0.17, 0.13, 0.11), under=(0.42, 0.34, 0.27),
+    leg=(0.58, 0.44, 0.31),
+)
+APP = (0.40, 0.31, 0.23)   # antennae and cerci
+
+
+def extras(mb):
+    s = SPEC
+    body = tri.Body(s)
+    plen = body.y_back - body.y_pyg
+    for sx in (-1, 1):
+        # six pairs of short marginal pygidial spines, pointing out and back
+        for k in range(6):
+            t = 0.12 + 0.15 * k
+            y = body.y_pyg + plen * t
+            w = body.half_width(y)
+            out = Vector((sx * (1.0 - 0.75 * t), 0.35 + 0.9 * t, 0.0)).normalized()
+            L = 0.10 + 0.03 * math.sin(math.pi * t)
+            base = Vector((sx * (w - 0.025), y, 0.0))
+            mb.add(tri.curved_spine(base, base + out * L + Vector((0, 0, -0.01)), 0.02,
+                                    (sx * 0.0, -0.01, 0), sides=6), s.shell)
+        # long antennae from under the front margin, curving outwards
+        a = [Vector((sx * 0.07, body.y_front + 0.10, -0.03))]
+        ang, step = math.radians(8), 0.09
+        for i in range(12):
+            ang += math.radians(6.0)
+            a.append(a[-1] + Vector((sx * math.sin(ang) * step, -math.cos(ang) * step, 0.004)))
+        mb.add(nh.tube(a, [0.016 * (1 - i / len(a)) ** 0.7 + 0.003 for i in range(len(a) - 1)] + [0.0],
+                       sides=6), APP)
+        # cerci: antenna-like rear appendages from under the pygidium
+        c = [Vector((sx * 0.05, body.y_back - 0.08, -0.03))]
+        ang = math.radians(6)
+        for i in range(8):
+            ang += math.radians(2.5)
+            c.append(c[-1] + Vector((sx * math.sin(ang) * 0.1, math.cos(ang) * 0.1, 0.002)))
+        mb.add(nh.tube(c, [0.013 * (1 - i / len(c)) ** 0.7 + 0.003 for i in range(len(c) - 1)] + [0.0],
+                       sides=6), APP)
+        # cephalic legs (3 pairs under the head) peeking out like the thoracic ones
+        for k in range(3):
+            y = body.y_ceph - 0.07 - 0.09 * k
+            w = body.half_width(y)
+            mb.add(nh.tube([(sx * (w - 0.08), y, -0.03), (sx * (w - 0.005), y + 0.01, -0.04),
+                            (sx * (w + 0.02), y + 0.02, -0.055)], [0.012, 0.009, 0.0], sides=4), s.leg)
 
 
 def build():
-    mb = nh.MeshBuilder()
-    # cephalon
-    mb.add(ec.plate(-0.34, 0.36, 0.2, 0.06, edge_droop=0.8),
-           lambda co, n: nh.lerp(SHELL_LIGHT, SHELL, nh.smoothstep(0.1, 0.3, abs(co.x))))
-    mb.add(nh.uv_ellipsoid((0, -0.36, 0.04), (0.08, 0.17, 0.05), segments=12, rings=7), AXIS)
-    for s in (-1, 1):
-        mb.add(ec.spike((s * 0.33, -0.25, -0.02), (s * 0.4, -0.06, -0.03), r=0.03, sides=5), SPINE)
-        mb.add(nh.uv_ellipsoid((s * 0.17, -0.31, 0.04), (0.03, 0.06, 0.03), segments=8, rings=5), EYE)
-    # thorax, 7 segments
-    for i in range(7):
-        y = -0.14 + i * 0.065
-        w = 0.33 - 0.015 * i
-        mb.add(ec.plate(y, w, 0.042, 0.05, edge_droop=0.8),
-               lambda co, n, w=w: nh.lerp(SHELL_LIGHT, SHELL, nh.smoothstep(0.08, 0.2, abs(co.x))))
-        mb.add(nh.uv_ellipsoid((0, y, 0.03), (0.075, 0.035, 0.04), segments=10, rings=5), AXIS)
-        for s in (-1, 1):
-            mb.add(ec.spike((s * (w - 0.03), y, -0.02), (s * (w + 0.06), y + 0.08, -0.03), r=0.02, sides=4),
-                   SPINE, smooth=False)
-    # pygidium
-    py = 0.42
-    mb.add(ec.plate(py, 0.22, 0.11, 0.045, edge_droop=0.8), SHELL)
-    mb.add(nh.uv_ellipsoid((0, py - 0.02, 0.025), (0.06, 0.09, 0.035), segments=10, rings=5), AXIS)
-    for k in range(6):
-        a = math.radians(15 + 13 * k)
-        for s in (-1, 1):
-            base = Vector((s * 0.2 * math.cos(a), py + 0.1 * math.sin(a), -0.01))
-            tip = base + Vector((s * 0.035 * math.cos(a), 0.07, -0.01))
-            mb.add(ec.spike(base, tip, r=0.015, sides=4), SPINE, smooth=False)
-    # antennae, cerci, legs
-    for s in (-1, 1):
-        a0 = Vector((s * 0.06, -0.52, -0.02))
-        mb.add(nh.tube([a0, a0 + Vector((s * 0.08, -0.2, 0)), a0 + Vector((s * 0.22, -0.36, 0)),
-                        a0 + Vector((s * 0.4, -0.42, -0.01))], [0.014, 0.011, 0.007, 0.0], sides=4), LEG)
-        c0 = Vector((s * 0.03, 0.52, -0.02))
-        mb.add(nh.tube([c0, c0 + Vector((s * 0.06, 0.15, 0)), c0 + Vector((s * 0.15, 0.28, 0))],
-                       [0.01, 0.007, 0.0], sides=4), LEG)
-        for i in range(8):
-            y = -0.25 + i * 0.075
-            r = Vector((s * 0.2, y, -0.03))
-            mb.add(ec.jointed_leg([r, r + Vector((s * 0.14, 0.0, -0.03)), r + Vector((s * 0.2, 0.03, -0.08))],
-                                  0.014, 0.006, sides=4), LEG)
-    return ec.centre(mb.to_object("Olenoides", roughness=0.5))
+    orig = nh.MeshBuilder.to_object
+
+    def to_object(self, name, **kw):
+        extras(self)
+        return orig(self, name, **kw)
+
+    nh.MeshBuilder.to_object = to_object
+    try:
+        return tri.build(SPEC)
+    finally:
+        nh.MeshBuilder.to_object = orig
 
 
 if __name__ == "__main__":
-    ec.export(build, "Olenoides")
+    nh.run(build, SPEC.name, **tri.VIEWS)

@@ -1,12 +1,17 @@
 """
-Procedural Titanophoneus potens (Middle Permian anteosaurid dinocephalian, ~2.5 m) for map
-colonies.
+Procedural Titanophoneus potens (Middle Permian anteosaurid dinocephalian) for map colonies.
 
-The "titanic murderer" from the Ural foreland of Russia: a big, heavy predator with a long,
-deep skull, a slightly raised, thickened skull roof, large interlocking front incisors for
-gripping and big canines, on a long, heavy body with sprawling, powerful limbs and a long,
-thick tail. Dark olive-brown above with faint darker mottling, paler underneath.
-Built with nh_per_tetra. Faces -Y, pivot on the ground.
+The "titanic murderer" from the Isheevo locality (Tatarstan, Russia), a smaller, lighter
+relative of Anteosaurus: a long, deep skull (adult ~50 cm) with a concave snout profile rising
+to an upturned premaxilla, big interlocking incisors and long canines, a thickened
+(pachyostotic) skull roof with low bosses over and behind the eyes, a small rounded jugal
+swelling (not the great lateral boss of Anteosaurus) and a boss on the angle of the lower jaw.
+The body is longer-legged and slimmer-chested than in Anteosaurus, with a long tail (~0.4 of
+the length) drooping towards the ground.
+Built on anteosaurus_magnificus.py (imported, not changed): its skull lofts, teeth, sculpt,
+paint and details are reused; the torso, bosses, limbs and colours are replaced here.
+Painted dull olive-brown with darker blotches over the back, paler underneath.
+Faces -Y, pivot on the ground.
 
 Usage:
   blender --background --python tools/blender/titanophoneus_potens.py -- [--render out.png]
@@ -18,56 +23,102 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nh_per_tetra as pt  # noqa: E402
+import nh_model as nh  # noqa: E402
+import anteosaurus_magnificus as base  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
-ROOF = (0.46, 0.40, 0.30)
+NAME = "Titanophoneus"
+base.NAME = NAME
+
+base.BACK = (0.27, 0.23, 0.15)      # dull olive-brown
+base.FLANK = (0.50, 0.44, 0.31)
+base.BELLY = (0.80, 0.75, 0.62)
+base.BLOTCH = (0.16, 0.13, 0.09)
+base.LEG = (0.40, 0.34, 0.24)
+base.BOSS = (0.58, 0.54, 0.46)
+
+P, R, oriented, tail_x = base.P, base.R, base.oriented, base.tail_x
+
+# slimmer chest and barrel than Anteosaurus, shoulders still high; long drooping tail
+base.TORSO = [
+    ((0.0, -0.70, 0.680), 0.120, 0.130),
+    ((0.0, -0.60, 0.660), 0.172, 0.180),
+    ((0.0, -0.45, 0.620), 0.222, 0.228),
+    ((0.0, -0.26, 0.590), 0.235, 0.230),
+    ((0.0, -0.06, 0.580), 0.232, 0.215),
+    ((0.0, 0.14, 0.575), 0.212, 0.192),
+    ((0.0, 0.30, 0.568), 0.175, 0.162),
+    ((tail_x(0.45), 0.45, 0.525), 0.122, 0.118),
+    ((tail_x(0.62), 0.62, 0.455), 0.080, 0.080),
+    ((tail_x(0.82), 0.82, 0.370), 0.054, 0.054),
+    ((tail_x(1.02), 1.02, 0.285), 0.039, 0.039),
+    ((tail_x(1.22), 1.22, 0.212), 0.028, 0.028),
+    ((tail_x(1.42), 1.42, 0.155), 0.020, 0.020),
+    ((tail_x(1.60), 1.60, 0.118), 0.010, 0.010),
+    ((tail_x(1.67), 1.67, 0.108), 0.0, 0.0),
+]
+
+# pachyostotic skull roof: lower, flatter bosses than in Anteosaurus
+base.BOSSES = []
+for _sx in (1, -1):
+    base.BOSSES += [
+        (P(_sx * 0.078, -0.825, 0.800), R((0.050, 0.074, 0.026))),   # above the eye
+        (P(_sx * 0.115, -0.765, 0.786), R((0.038, 0.046, 0.036))),   # postorbital
+        (P(_sx * 0.036, -0.935, 0.742), R((0.026, 0.050, 0.012))),   # nasal / prefrontal
+    ]
 
 
-def fused(b, spec):
-    b.add(pt.oriented((0, -0.56, 0.53), (0.065, 0.10, 0.04)), ROOF)        # thickened skull roof
-    b.add(pt.oriented((0, -0.38, 0.52), (0.12, 0.12, 0.06)), spec.back)     # shoulder
+def jugal_boss(sx):
+    """Only a small rounded swelling of the cheek below the eye, plus the angular boss on the
+    lower jaw behind it (Wikipedia: 'an angular boss')."""
+    return [oriented(P(sx * 0.118, -0.815, 0.640), R((0.040, 0.060, 0.040))),
+            oriented(P(sx * 0.112, -0.720, 0.530), R((0.032, 0.060, 0.040)))]
 
 
-SPEC = pt.Spec(
-    name="Titanophoneus",
-    torso=[
-        (-0.42, 0.44, 0.09, 0.10),
-        (-0.32, 0.44, 0.16, 0.15),
-        (-0.15, 0.43, 0.19, 0.16),
-        (0.05, 0.42, 0.18, 0.15),
-        (0.22, 0.40, 0.14, 0.12),
-        (0.34, 0.37, 0.10, 0.09),
-        (0.60, 0.28, 0.06, 0.055),
-        (0.90, 0.18, 0.03, 0.028),
-        (1.10, 0.12, 0.01, 0.01),
-        (1.15, 0.11, 0.0, 0.0),
-    ],
-    head=[
-        (-0.42, 0.50, 0.09, 0.09),
-        (-0.52, 0.50, 0.09, 0.095),
-        (-0.64, 0.48, 0.07, 0.08),
-        (-0.76, 0.45, 0.05, 0.065),
-        (-0.84, 0.43, 0.035, 0.05),
-        (-0.865, 0.42, 0.0, 0.0),
-    ],
-    head_power=2.5,
-    jaw=[
-        (-0.45, 0.385, 0.07, 0.032),
-        (-0.66, 0.37, 0.05, 0.028),
-        (-0.83, 0.37, 0.03, 0.022),
-        (-0.86, 0.37, 0.0, 0.0),
-    ],
-    teeth=[(-0.86, -0.80, 3, 0.04, 0.010, True), (-0.72, -0.58, 6, 0.016, 0.005, True)],
-    fangs=[(0.04, -0.76, 0.40, 0.08, 0.013, 0.008)],
-    fore=pt.Limb(y=-0.26, z=0.36, x=0.15, upper=0.17, lower=0.21, sprawl=0.55, r=0.065, muscle=1.2,
-                 foot=(0.05, 0.06, 0.018), toe_len=0.045, toe_r=0.012),
-    hind=pt.Limb(y=0.22, z=0.35, x=0.14, upper=0.17, lower=0.21, sprawl=0.45, r=0.07, muscle=1.2,
-                 foot=(0.05, 0.065, 0.018), toe_len=0.05, toe_r=0.013),
-    eye=(0.07, -0.62, 0.52, 0.018), nostril=(0.025, -0.85, 0.45),
-    back=(0.26, 0.24, 0.15), flank=(0.42, 0.38, 0.25), belly=(0.74, 0.68, 0.52), mark=(0.15, 0.13, 0.08),
-    pattern="mottle", pattern_freq=9.0, pattern_amount=0.45,
-    fused=fused, voxel=0.008, max_tris=12000,
-)
+def boss_weight(co):
+    w = 0.0
+    for c, r in base.BOSSES:
+        d = sum(((co[i] - c[i]) / r[i]) ** 2 for i in range(3)) ** 0.5
+        w = max(w, 1.0 - nh.smoothstep(0.75, 1.25, d))
+    return w
+
+
+def body(b):
+    b.add(base.loft(base.densify(base.TORSO, 4), sides=26, power=2.15), base.FLANK)
+    b.add(oriented((0, -0.36, 0.47), (0.15, 0.17, 0.13)), base.FLANK)               # brisket
+    b.add(oriented((0, 0.26, 0.59), (0.16, 0.15, 0.15), pitch=-6), base.FLANK)      # hips
+    b.add(oriented((0, -0.67, 0.565), (0.120, 0.10, 0.10)), base.FLANK)             # throat
+    for sx in (1, -1):
+        b.add(oriented((sx * 0.12, -0.42, 0.61), (0.10, 0.14, 0.16)), base.FLANK)   # shoulder
+        b.add(oriented(P(sx * 0.100, -0.69, 0.74), R((0.060, 0.08, 0.070))), base.FLANK)
+
+
+def limbs(b):
+    """Longer, more slender legs than Anteosaurus: forelimb semi-sprawling with the elbow out,
+    hind limb nearly upright under the hip (mounts in Moscow and Kazan, Bogdanov restorations)."""
+    leg = base.leg
+    for s in (-1, 1):
+        leg(b, [Vector((s * 0.21, -0.42, 0.57)), Vector((s * 0.35, -0.37, 0.35)), Vector((s * 0.34, -0.44, 0.10))],
+            [0.100, 0.074, 0.056], (s * 0.345, -0.485, 0.030), (0.060, 0.072, 0.030), s,
+            (-38, -17, 2, 21, 42), (0.044, 0.056, 0.060, 0.054, 0.040), 0.017)
+        b.add(oriented((s * 0.26, -0.41, 0.49), (0.095, 0.115, 0.145), roll=s * -30), base.LEG)  # upper arm
+        b.add(oriented((s * 0.345, -0.39, 0.25), (0.064, 0.066, 0.10)), base.LEG)              # forearm
+        leg(b, [Vector((s * 0.17, 0.26, 0.55)), Vector((s * 0.28, 0.15, 0.32)), Vector((s * 0.27, 0.30, 0.10))],
+            [0.110, 0.078, 0.058], (s * 0.275, 0.255, 0.030), (0.062, 0.078, 0.030), s,
+            (-32, -13, 4, 21, 38), (0.048, 0.060, 0.064, 0.058, 0.044), 0.018)
+        b.add(oriented((s * 0.19, 0.24, 0.48), (0.11, 0.17, 0.16), pitch=25), base.LEG)       # thigh
+        b.add(oriented((s * 0.275, 0.22, 0.22), (0.062, 0.076, 0.10), pitch=-25), base.LEG)  # calf
+
+
+base.jugal_boss = jugal_boss
+base.boss_weight = boss_weight
+base.body = body
+base.limbs = limbs
+
+build = base.build
 
 if __name__ == "__main__":
-    pt.main(SPEC)
+    nh.run(build, NAME, ground=(0.46, 0.40, 0.28), views=((35, 22), (-90, 6), (25, 65)))
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--render" in argv:
+        base.render_head(argv[argv.index("--render") + 1])

@@ -97,10 +97,37 @@ def prepare(obj, opts):
     bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.004, area_weight=0.0,
                              correct_aspect=True, scale_to_bounds=False)
     bpy.ops.object.mode_set(mode="OBJECT")
+    _detail_into_uv0(mesh)
     # channel 0 stays the jaw for rendering and export order
     mesh.uv_layers.active_index = len(mesh.uv_layers) - 1
     for i, layer in enumerate(mesh.uv_layers):
         layer.active_render = layer.name == "Detail"
+
+
+def _detail_into_uv0(mesh):
+    """Unity builds the tangents the detail normal map is read with (MikkTSpace on import) from
+    uv0, not from the detail UVs. With a constant uv0 (the zero "Pad", or the jaw hinge) every
+    triangle is degenerate and the tangent falls back to object X: the baked detail was read in a
+    frame unrelated to the bake, and on faces whose normal is +-X (sails, crests, whorls, any
+    flat part in the midline plane) the tangent lies along the normal, the shader's Gram-Schmidt
+    gives a zero vector and the face rendered black. So uv0 carries the detail UVs too, except on
+    the jaw (vertex alpha 0.45..0.995, the only vertices whose uv0 the shader reads as the hinge;
+    nh_model.jaw_hinge finds the hinge there)."""
+    uv0, detail = mesh.uv_layers[0], mesh.uv_layers.get("Detail")
+    if detail is None or uv0 == detail:
+        return
+    n = len(mesh.loops)
+    src = [0.0] * (2 * n)
+    dst = [0.0] * (2 * n)
+    detail.data.foreach_get("uv", src)
+    uv0.data.foreach_get("uv", dst)
+    col = mesh.color_attributes.get("Col")
+    jaw = uv0.name == "Jaw" and col is not None and col.domain == "CORNER"
+    for i in range(n):
+        if jaw and 0.44 <= col.data[i].color[3] <= 0.996:
+            continue
+        dst[2 * i], dst[2 * i + 1] = src[2 * i], src[2 * i + 1]
+    uv0.data.foreach_set("uv", dst)
 
 
 def _select_only(obj):
@@ -176,8 +203,87 @@ def _smoothstep(e0, e1, x):
     return t * t * (3 - 2 * t)
 
 
-def displace(obj, style):
-    """Pushes the (densely subdivided) bake source in and out along its normals."""
+# scales: cells per model size (each ~1/110 of the longest side), and how far the cell points
+# may wander from a regular lattice (1 = fully random, as noise.voronoi: cells of very mixed size)
+SCALE_FREQ = 110.0
+SCALE_JITTER = 0.55
+
+
+def _scale_heights(cos, size):
+    """Small, flat, even scales (numpy): a jittered-lattice Voronoi. Each scale is a flat plate
+    with a barely domed middle and rounded edges, divided by narrow grooves; no noise on top (the
+    old pattern, random Voronoi cells of mixed size with peaked domes plus fine noise, sampled
+    too sparsely by the bake mesh, read as warts in close-ups)."""
+    import numpy as np
+    p = np.asarray(cos, dtype=np.float64).reshape(-1, 3) / size * SCALE_FREQ
+    base = np.floor(p)
+    f1 = np.full(len(p), 9.0)
+    f2 = np.full(len(p), 9.0)
+    k = np.array([127.1, 311.7, 74.7])
+    for ox in (-1, 0, 1):
+        for oy in (-1, 0, 1):
+            for oz in (-1, 0, 1):
+                c = base + (ox, oy, oz)
+                h = np.stack([np.sin(c @ np.roll(k, r) + 17.0 * r) * 43758.5453 for r in range(3)], 1)
+                h -= np.floor(h)
+                d = np.linalg.norm(p - (c + 0.5 + SCALE_JITTER * (h - 0.5)), axis=1)
+                f2 = np.where(d < f1, f1, np.minimum(f2, d))
+                f1 = np.minimum(f1, d)
+    edge = f2 - f1                                   # 0 on the borders between scales
+    t = np.clip(edge / 0.24, 0.0, 1.0)
+    plate = t * t * (3 - 2 * t)                      # flat top, rounded rim, narrow groove
+    dome = 0.15 * (1.0 - np.clip(f1 / 0.8, 0.0, 1.0))
+    h = 0.75 * plate + dome
+    return h - h.mean()
+
+
+def _shell_masks(high, low, size):
+    """Where growth lines may show, per vertex of the bake source: 0 on thin or small parts
+    (arms, tentacles, legs, flaps, spines: thickness measured by a ray through the map model) and
+    on broad smooth carapace (low curvature), 1 on thick, curved shell. Also a thickness-only mask
+    for the fine pitting."""
+    from mathutils.bvhtree import BVHTree
+    from mathutils.kdtree import KDTree
+    lm = low.data
+    tree = BVHTree.FromPolygons([v.co for v in lm.vertices], [p.vertices for p in lm.polygons])
+    lim = size * 0.25
+    thick = []
+    for v in lm.vertices:
+        n = v.normal
+        loc, _n, _i, dist = tree.ray_cast(v.co - n * size * 1e-4, -n, lim)
+        thick.append(dist / size if loc is not None else 0.25)
+    # curvature: mean bend of the normal per unit length to the neighbours, in 1/size
+    bend = [0.0] * len(lm.vertices)
+    cnt = [0] * len(lm.vertices)
+    for e in lm.edges:
+        a, b = e.vertices
+        va, vb = lm.vertices[a], lm.vertices[b]
+        ln = (va.co - vb.co).length
+        if ln < 1e-9:
+            continue
+        k = math.acos(max(-1.0, min(1.0, va.normal.dot(vb.normal)))) / ln * size
+        bend[a] += k
+        bend[b] += k
+        cnt[a] += 1
+        cnt[b] += 1
+    curv = [b / c if c else 0.0 for b, c in zip(bend, cnt)]
+    kd = KDTree(len(lm.vertices))
+    for v in lm.vertices:
+        kd.insert(v.co, v.index)
+    kd.balance()
+    lines, pits = [], []
+    for v in high.data.vertices:
+        _co, i, _d = kd.find(v.co)
+        solid = _smoothstep(0.035, 0.09, thick[i])
+        curved = _smoothstep(4.0, 12.0, curv[i])
+        lines.append(solid * curved)
+        pits.append(solid)
+    return lines, pits
+
+
+def displace(obj, style, low=None):
+    """Pushes the (densely subdivided) bake source in and out along its normals. low: the map
+    model it was subdivided from (shell: measures thickness and curvature there)."""
     if style == "none":
         return
     mesh = obj.data
@@ -189,6 +295,12 @@ def displace(obj, style):
             soft.update(p.vertices)
     mesh.calc_loop_triangles()
     normals = [v.normal.copy() for v in mesh.vertices]
+    if style == "scales":
+        cos = [0.0] * (3 * len(mesh.vertices))
+        mesh.vertices.foreach_get("co", cos)
+        heights = _scale_heights(cos, size)
+    elif style == "shell":
+        line_w, pit_w = _shell_masks(obj, low if low is not None else obj, size)
     bare = set()  # wrinkle/fur: leave tusks and horns (vertex alpha < 0.2) smooth
     col = mesh.color_attributes.get("Col") if style in ("wrinkle", "fur") else None
     if col is not None and col.domain == "CORNER":
@@ -201,16 +313,15 @@ def displace(obj, style):
             continue
         p = v.co / size
         if style == "scales":
-            q = p * 70.0
-            d, _pts = noise.voronoi(q, distance_metric="DISTANCE", exponent=2.5)
-            border = _smoothstep(0.0, 0.18, d[1] - d[0])          # 0 in the grooves
-            h = border * (1.0 - 0.6 * min(d[0], 1.0)) - 0.5        # domed scales
-            h += 0.15 * noise.noise(p * 300.0)
+            h = 0.7 * heights[v.index]
         elif style == "shell":
-            rings = math.sin(p.y * 2 * math.pi * 55.0 + 2.0 * noise.noise(p * 8.0))
-            d, _pts = noise.voronoi(p * 160.0, distance_metric="DISTANCE", exponent=2.5)
-            pits = -_smoothstep(0.25, 0.0, d[0])
-            h = 0.45 * rings + 0.6 * pits
+            # faint, narrow growth lines (grooves, not broad sine bands) on thick curved shell
+            # only, over fine shallow pitting; nothing on thin soft parts or smooth carapace
+            ring = math.sin(p.y * 2 * math.pi * 40.0 + 2.0 * noise.noise(p * 8.0))
+            lines = -_smoothstep(0.55, 1.0, ring) * line_w[v.index]
+            d, _pts = noise.voronoi(p * 90.0, distance_metric="DISTANCE", exponent=2.0)
+            pits = -_smoothstep(0.3, 0.0, d[0]) * pit_w[v.index]
+            h = 0.16 * lines + 0.18 * pits + 0.05 * noise.noise(p * 30.0)
         elif style == "wrinkle":
             # elephant skin: a fine network of shallow cracks (small cells, thin grooves, fading in
             # smoother patches) over soft broad folds, crossed by wavy horizontal creases - the
@@ -267,6 +378,18 @@ def displace(obj, style):
 
 
 # ---------------------------------------------------------------- bake
+
+def _bake_levels(obj, style):
+    """Subdivision levels of the bake source: 2, or 3 for scales when 2 would leave fewer than
+    ~7 vertices across a scale (the grooves then alias into lumps), within ~1.6M triangles."""
+    if style != "scales" or tris(obj) * 64 > 1_600_000:
+        return 2
+    me = obj.data
+    edge = sum((me.vertices[e.vertices[0]].co - me.vertices[e.vertices[1]].co).length
+               for e in me.edges) / max(len(me.edges), 1)
+    cell = max(obj.dimensions) / SCALE_FREQ
+    return 3 if edge / 4.0 > cell / 7.0 else 2
+
 
 def bake_normal_map(low, high, path, size):
     scene = bpy.context.scene
@@ -369,8 +492,8 @@ def extras(obj, name, out_dir, opts, export_fbx):
 
     img = None
     if opts.bake:
-        high = subdivided(obj, name + "_High", 2)
-        displace(high, opts.detail)
+        high = subdivided(obj, name + "_High", _bake_levels(obj, opts.detail))
+        displace(high, opts.detail, obj)
         img = bake_normal_map(obj, high, Path(out_dir) / f"{name}_N.png", opts.map_size)
         report.append(f"normal map {opts.map_size}px ({opts.detail}) from {tris(high)} tris")
         bpy.data.objects.remove(high)

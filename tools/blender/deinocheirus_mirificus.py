@@ -36,10 +36,12 @@ def make():
         paint=dn.make_paint(BACK, FLANK, BELLY, mottle=0.1),
         hip_y=0.2, hip_z=0.58, body_len=0.46, torso_w=0.15, torso_h=0.19, belly=0.05, chest_dz=0.0,
         tail_len=0.62, tail_r=0.55, tail_droop=-0.05,
-        neck_len=0.32, neck_rise=0.30, neck_r=0.05, neck_s=0.05,
-        head_rows=[(0.0, 0.0, 0.04, 0.045), (-0.06, -0.005, 0.035, 0.04), (-0.13, -0.02, 0.025, 0.028),
-                   (-0.20, -0.035, 0.03, 0.02), (-0.25, -0.045, 0.04, 0.016), (-0.27, -0.048, 0.0, 0.0)],
-        head_len=0.27, head_h=0.045, head_w=0.04,
+        neck_len=0.32, neck_rise=0.15, neck_r=0.05, neck_s=0.06,
+        # skull ~1.0 m on 11 m (0.09 of length = 0.17 here): deep at the back, long low snout,
+        # broad flared spoon bill (Lee et al. 2014; KIGAM skull cast)
+        head_rows=[(0.0, 0.0, 0.032, 0.036), (-0.04, -0.008, 0.029, 0.032), (-0.085, -0.02, 0.02, 0.021),
+                   (-0.13, -0.03, 0.023, 0.014), (-0.16, -0.036, 0.03, 0.011), (-0.172, -0.038, 0.0, 0.0)],
+        head_len=0.172, head_h=0.036, head_w=0.032,
         leg_r=0.09, knee_fwd=0.11, ankle_back=0.05, toes=3, toe_len=0.08, toe_r=0.026, claw=0.012, stride=0.07,
         arm_len=0.42, arm_r=0.04, fingers=3, finger_len=0.14, hand_claw=0.07, finger_r=0.016, arm_x=0.05,
         hand_dir=(0, -0.5, -1.0), arm_lift=-0.06,
@@ -47,10 +49,10 @@ def make():
         voxel=0.01, max_tris=14000,
     )
     # the tall neural-spine hump over the back and hips
-    s.lofts.append(lambda: cc.limb([(0, s.chest_y + 0.06, s.hip_z + 0.05), (0, s.hip_y - 0.18, s.hip_z + 0.26),
-                                    (0, s.hip_y + 0.02, s.hip_z + 0.22), (0, s.hip_y + 0.18, s.hip_z + 0.04)],
-                                   [0.05, 0.06, 0.06, 0.04], flat=(0.7, 1.0)))
-    s.blobs.append(((0, s.hip_y - 0.12, s.hip_z + 0.12), (0.10, 0.20, 0.12), False))
+    s.lofts.append(lambda: cc.limb([(0, s.chest_y + 0.06, s.hip_z + 0.05), (0, s.hip_y - 0.18, s.hip_z + 0.12),
+                                    (0, s.hip_y + 0.02, s.hip_z + 0.11), (0, s.hip_y + 0.18, s.hip_z + 0.04)],
+                                   [0.06, 0.08, 0.08, 0.05], flat=(0.75, 1.0)))
+    s.blobs.append(((0, s.hip_y - 0.12, s.hip_z + 0.05), (0.11, 0.22, 0.09), False))
     hb = s.head_base
 
     def crisp(mb, s):
@@ -62,7 +64,7 @@ def make():
             d = Vector((0.5 * a, 1.0, 0.25)).normalized()
             mb.add(cc.cone(c, c + d * 0.16, 0.022, sides=5), PLUME)
         # the broad, flared bill
-        mb.add(nh.ellipsoid((0, hb.y - 0.245, hb.z - 0.05), (0.045, 0.035, 0.012), subdivisions=2), BILL)
+        mb.add(nh.ellipsoid((0, hb.y - 0.152, hb.z - 0.04), (0.032, 0.024, 0.009), subdivisions=2), BILL)
     s.crisp = crisp
     return s
 

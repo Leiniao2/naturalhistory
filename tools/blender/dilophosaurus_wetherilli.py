@@ -39,7 +39,7 @@ def extras(ctx):
         samples = [(0.12, 0.0), (0.2, 0.1), (0.32, 0.15), (0.46, 0.155), (0.6, 0.12), (0.74, 0.06), (0.84, 0.0)]
         for t, z in samples:
             top, bot, w = ctx.head_row(t)
-            p = ctx.head(t, z=top - 0.015 + z)
+            p = ctx.head(t, z=top - 0.015 + z * ctx.spec.head_len / 0.38)  # scales with the skull
             out.append((p.y, p.z))
         top, bot, w = ctx.head_row(0.45)
         bm = kit.blade(out, 0.008, x=sx * w * 0.32)
@@ -54,10 +54,13 @@ SPEC = th.Spec(
     name="Dilophosaurus",
     paint=kit.paint(back=(0.40, 0.31, 0.16), flank=(0.70, 0.58, 0.34), belly=(0.92, 0.86, 0.70),
                     stripe=(0.18, 0.13, 0.08), freq=26.0, y_range=(-0.8, 1.6), stripe_sharp=(0.55, 0.85)),
-    body_len=0.55, body_hw=0.13, body_hh=0.2, tail_len=1.55,
-    neck_len=0.5, neck_angle=46, neck_r=0.07, head_len=0.42, head_h=0.14, head_w=0.075, snout_taper=0.45,
+    # slender, long-tailed (tail ~0.57 of length), small skull (~53 cm in 7 m: ~0.1 of length)
+    # on a long S-neck raised ~30-35 deg (Marsh & Rowe 2020 skeletal, life restorations)
+    body_len=0.55, body_hw=0.13, body_hh=0.2, tail_len=1.8,
+    neck_len=0.5, neck_angle=33, neck_r=0.07, head_len=0.31, head_h=0.115, head_w=0.065, snout_taper=0.45,
+    jaw_open=7,
     thigh_r=0.12, shin_r=0.06, meta_r=0.038, toe_len=0.15,
-    tooth_len=0.03, teeth=11,
+    tooth_len=0.024, teeth=11,
     arm_len=0.34, arm_r=0.038, fingers=4, finger_len=0.08,
     extras=extras,
 )

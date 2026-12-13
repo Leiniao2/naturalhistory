@@ -25,7 +25,7 @@
       "detail": "shell"
     },
     "AcutiramusMacrophthalmus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Aeger": {
       "detail": "shell"
@@ -88,7 +88,8 @@
       "detail": "skin"
     },
     "AmphicyonIngens": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024
     },
     "Amplectobelua": {
       "detail": "shell"
@@ -141,7 +142,7 @@
       "detail": "skin"
     },
     "ArandaspisPrionotolepis": {
-      "detail": "shell"
+      "detail": "scales"
     },
     "Arborea": {
       "detail": "skin"
@@ -206,10 +207,10 @@
       "detail": "skin"
     },
     "AstraspisDesiderata": {
-      "detail": "shell"
+      "detail": "scales"
     },
     "AteleaspisTessellata": {
-      "detail": "shell"
+      "detail": "scales"
     },
     "Atopodentatus": {
       "detail": "scales",
@@ -308,7 +309,7 @@
       "detail": "skin"
     },
     "Bradgatia": {
-      "detail": "skin"
+      "detail": "none"
     },
     "BrainCoral": {
       "detail": "shell"
@@ -317,7 +318,7 @@
       "detail": "skin"
     },
     "BrontoscorpioAnglicus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "BrownRat": {
       "detail": "skin"
@@ -343,6 +344,9 @@
       "hero": true
     },
     "Cambroraster": {
+      "detail": "skin"
+    },
+    "Cameroceras": {
       "detail": "shell"
     },
     "CampanileGiganteum": {
@@ -374,12 +378,12 @@
       "hero": true
     },
     "CarcharodonHastalis": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
     "CarcinosomaNewlini": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Carnotaurus": {
       "detail": "scales",
@@ -405,7 +409,7 @@
       "detail": "shell"
     },
     "CeratiocarisPapilio": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Ceratodus": {
       "detail": "scales"
@@ -418,7 +422,7 @@
       "mapSize": 1024,
       "hero": true
     },
-    "ChalicotheriumGrande": {
+    "AnisodonGrande": {
       "detail": "skin",
       "mapSize": 1024,
       "hero": true
@@ -460,7 +464,7 @@
       "detail": "scales"
     },
     "Cladoselache": {
-      "detail": "skin"
+      "detail": "none"
     },
     "Clevosaurus": {
       "detail": "scales"
@@ -525,7 +529,7 @@
       "detail": "shell"
     },
     "CrotalocrinitesRugosus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Cryptoclidus": {
       "detail": "skin",
@@ -768,17 +772,21 @@
     "Encrinus": {
       "detail": "shell"
     },
+    "Endoceras": {
+      "detail": "shell"
+    },
     "EnhydraLutris": {
       "detail": "skin"
     },
     "EnhydriodonDikikae": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024
     },
     "EnsisSiliqua": {
       "detail": "shell"
     },
     "EntelognathusPrimordialis": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Eogyrinus": {
       "detail": "skin",
@@ -798,10 +806,10 @@
       "detail": "skin"
     },
     "ErettopterusBilobus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "EriptychiusAmericanus": {
-      "detail": "shell"
+      "detail": "scales"
     },
     "Eryon": {
       "detail": "shell"
@@ -826,7 +834,7 @@
       "detail": "skin"
     },
     "EucalyptocrinitesCrassus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Euchambersia": {
       "detail": "skin"
@@ -855,7 +863,7 @@
       "detail": "shell"
     },
     "EurypterusRemipes": {
-      "detail": "shell"
+      "detail": "none"
     },
     "EusarcanaObesa": {
       "detail": "shell"
@@ -885,7 +893,7 @@
       "detail": "skin"
     },
     "Fuxianhuia": {
-      "detail": "shell"
+      "detail": "skin"
     },
     "Gallimimus": {
       "detail": "scales",
@@ -954,7 +962,8 @@
       "hero": true
     },
     "GlyptotheriumTexanum": {
-      "detail": "shell"
+      "detail": "scales",
+      "mapSize": 1024
     },
     "Gnathorhiza": {
       "detail": "scales"
@@ -1019,7 +1028,7 @@
       "detail": "shell"
     },
     "Helicoprion": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1070,7 +1079,7 @@
       "detail": "scales"
     },
     "HungioidesBohemicus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Hupehsuchus": {
       "detail": "skin"
@@ -1150,16 +1159,16 @@
       "detail": "skin"
     },
     "IsotelusGigas": {
-      "detail": "shell"
+      "detail": "none"
     },
     "IsotelusMaximus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "IsotelusRex": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Jaekelopterus": {
-      "detail": "shell"
+      "detail": "hide"
     },
     "Jaguar": {
       "detail": "skin"
@@ -1234,7 +1243,8 @@
       "hero": true
     },
     "KubanochoerusGigas": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024
     },
     "KumimanuBiceae": {
       "detail": "skin"
@@ -1251,7 +1261,7 @@
       "detail": "scales"
     },
     "Leedsichthys": {
-      "detail": "scales",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1415,10 +1425,11 @@
       "mapSize": 1024
     },
     "MegalochelysAtlas": {
-      "detail": "scales"
+      "detail": "scales",
+      "mapSize": 1024
     },
     "Megalodon": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -1488,7 +1499,7 @@
       "detail": "scales"
     },
     "MetaxytheriumFloridanum": {
-      "detail": "skin",
+      "detail": "hide",
       "mapSize": 1024,
       "hero": true
     },
@@ -1516,7 +1527,7 @@
       "detail": "shell"
     },
     "MixopterusKiaeri": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Mixosaurus": {
       "detail": "skin"
@@ -1539,7 +1550,8 @@
       "hero": true
     },
     "Moschops": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024
     },
     "MourasuchusArendsi": {
       "detail": "scales",
@@ -1556,7 +1568,7 @@
       "detail": "scales"
     },
     "Namapoikia": {
-      "detail": "shell"
+      "detail": "hide"
     },
     "Namurotypus": {
       "detail": "shell"
@@ -1592,7 +1604,10 @@
       "detail": "scales"
     },
     "Odontogriphus": {
-      "detail": "shell"
+      "detail": "skin"
+    },
+    "Olenoides": {
+      "detail": "none"
     },
     "OliveBaboon": {
       "detail": "skin"
@@ -1603,13 +1618,13 @@
       "hero": true
     },
     "OncorhynchusRastrosus": {
-      "detail": "scales"
+      "detail": "skin"
     },
     "Onychodus": {
       "detail": "scales"
     },
     "OnychopterellaAugusti": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Ophiacodon": {
       "detail": "skin"
@@ -1683,7 +1698,7 @@
       "hero": true
     },
     "Paradoxides": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Parasaurolophus": {
       "detail": "scales",
@@ -1742,7 +1757,9 @@
       "detail": "skin"
     },
     "PhorusrhacosLongissimus": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024,
+      "hero": true
     },
     "PhysornisFortis": {
       "detail": "skin"
@@ -1811,7 +1828,7 @@
       "hero": true
     },
     "PorophoraspisCrenulata": {
-      "detail": "shell"
+      "detail": "scales"
     },
     "PortugueseManOWar": {
       "detail": "skin"
@@ -1893,7 +1910,7 @@
       "detail": "shell"
     },
     "Pteridinium": {
-      "detail": "skin"
+      "detail": "none"
     },
     "Pterodactylus": {
       "detail": "skin"
@@ -1902,7 +1919,7 @@
       "detail": "skin"
     },
     "PterygotusAnglicus": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Pulmonoscorpius": {
       "detail": "shell"
@@ -1921,7 +1938,7 @@
       "hero": true
     },
     "QilinyuRostrata": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Quetzalcoatlus": {
       "detail": "skin",
@@ -1981,7 +1998,7 @@
       "detail": "skin"
     },
     "SacabambaspisJanvieri": {
-      "detail": "shell"
+      "detail": "scales"
     },
     "Sagenodus": {
       "detail": "scales"
@@ -2048,7 +2065,7 @@
       "detail": "scales"
     },
     "ScyphocrinitesElegans": {
-      "detail": "shell"
+      "detail": "none"
     },
     "Secodontosaurus": {
       "detail": "skin"
@@ -2080,13 +2097,14 @@
       "hero": true
     },
     "Sidneyia": {
-      "detail": "shell"
+      "detail": "skin"
     },
     "Silesaurus": {
       "detail": "scales"
     },
     "SimbakubwaKutokaafrika": {
-      "detail": "skin"
+      "detail": "skin",
+      "mapSize": 1024
     },
     "Simosuchus": {
       "detail": "scales"
@@ -2109,7 +2127,7 @@
       "hero": true
     },
     "SlimoniaAcuminata": {
-      "detail": "shell"
+      "detail": "none"
     },
     "SmallGiantClam": {
       "detail": "shell"
@@ -2194,7 +2212,7 @@
       "hero": true
     },
     "Stylonurus": {
-      "detail": "shell"
+      "detail": "hide"
     },
     "Styracosaurus": {
       "detail": "scales",
@@ -2251,7 +2269,7 @@
       "hero": true
     },
     "Temnodontosaurus": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -2305,7 +2323,7 @@
       "detail": "scales"
     },
     "Titanichthys": {
-      "detail": "shell",
+      "detail": "skin",
       "mapSize": 1024,
       "hero": true
     },
@@ -2321,6 +2339,9 @@
       "detail": "skin"
     },
     "Titanophoneus": {
+      "detail": "skin"
+    },
+    "Tokummia": {
       "detail": "skin"
     },
     "Torvosaurus": {

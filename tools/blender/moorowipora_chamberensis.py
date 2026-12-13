@@ -1,20 +1,20 @@
 """
-Procedural Moorowipora chamberensis (early Cambrian colonial coral, Moorowie Formation, Mt
-Chambers Gorge area, Flinders Ranges, South Australia) for the map: a pagoda-like colony rising
-from a narrow foot in stacked, overhanging tiers and ending in a low dome.
+Procedural Moorowipora chamberensis (early Cambrian coral, Botoman Moorowie Formation,
+Flinders Ranges, South Australia) for the map.
 
-The colony is cerioid: its corallites are packed tightly together, each a polygonal tube sharing
-its walls with its neighbours (with tabulae inside and short septal spines in the real fossil).
-The colony body is a smooth lathe surface built from a Catmull-Rom (r, z) profile with
-overhanging ledges (fossil colonies in the reef grew 'mushroom-shaped' or pagoda-like), slightly
-lumpy and leaning so it isn't perfectly round, painted pale buff: that colour shows through as
-the shared corallite walls. The corallites themselves are little hexagonal cups laid on the
-surface in staggered (hex-packed) rows on every upward- and outward-facing surface: each is a
-hexagonal fan with one inner ring (18 triangles) snapped onto the body (rim a little proud, centre lower, so it is a shallow
-cup that follows the curvature), tan at the rim and ochre-brown at the centre where the polyp sat. The real corallites are only millimetres
-wide, so the cells are stylised (much larger) to read at map size. Downward-facing ledge
-undersides and the foot are left bare and a little darker. Colours are a living-coral guess.
-Fixed style: pivot at the base (z = 0).
+After Fuller & Jenkins 1994 (Trans. R. Soc. S. Aust. 118: 227-235, fig. 2) and Sorauf &
+Savarese 1995 (Palaeontology 38: 757-770, text-figs 4-5): a small colony (largest known
+corallum ~120 x 55 mm) shaped like a cone or fan, its corallites diverging upward from a
+single first corallite (protocorallite). The corallites are long, straight to slightly wavy,
+4-6-sided tubes 3-4 mm wide sharing thick walls (cerioid) low down; near the top some separate
+(subcerioid to fasciculate) and end in open, sediment-filled calices floored by tabulae.
+
+Built as a bundle of hexagonal tubes fanning out from a small encrusting foot: each tube is
+a slightly wavy hexagonal prism (growth annulations where the tabulae sit), widening upward,
+with a recessed calice (rim, sloping wall, tabula floor) at its top. Outer tubes lean outward
+and stand a little lower so the top is a low dome; the fan is wider in X than in Y. Corallites
+are drawn ~3x too wide (real 3-4 mm in a 12 cm colony) so they read at map size. Pale buff walls,
+ochre-brown polyp calices (living colour unknown). Fixed style: pivot on the seabed (z = 0).
 
 Usage:
   blender --background --python tools/blender/moorowipora_chamberensis.py -- [--render out.png]
@@ -30,175 +30,124 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bmesh  # noqa: E402
-from mathutils import Vector, noise  # noqa: E402
-from mathutils.bvhtree import BVHTree  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 import nh_model as nh  # noqa: E402
 
 SEED = 7
-SEGMENTS = 40         # around the colony body
-SAMPLES = 32          # along the profile
-CELL = 0.12           # corallite spacing (centre to centre)
-CELL_R = 0.52         # hexagon radius as a fraction of CELL (thin gaps between show the walls)
-PROUD = 0.011         # how far the cup rims sit above the body surface
-CENTRE_PROUD = 0.006  # ...and the cup centres (lower than the rims: a shallow cup)
-MIN_NZ = -0.35        # no corallites on surfaces facing further down than this
-# (r, z) profile from the foot to the crown; overhanging ledges make the pagoda tiers
-PROFILE = [
-    (0.00, 0.00), (0.17, 0.00), (0.15, 0.08), (0.17, 0.18), (0.27, 0.28), (0.44, 0.36),
-    (0.53, 0.41), (0.52, 0.46), (0.42, 0.48), (0.33, 0.51), (0.33, 0.57), (0.40, 0.64),
-    (0.45, 0.69), (0.43, 0.73), (0.33, 0.75), (0.26, 0.78), (0.27, 0.85), (0.30, 0.90),
-    (0.25, 0.97), (0.13, 1.02), (0.00, 1.04),
-]
-LEAN = Vector((0.06, -0.03, 0.0))   # crown offset at the top
+CELL = 0.105          # corallite spacing at the top (centre to centre)
+RX, RY = 0.46, 0.32   # half-extent of the top of the fan
+HEIGHT = 1.0
+FOOT = (0.15, 0.11)   # half-size of the bundle where it leaves the foot
 
-WALL = (0.92, 0.86, 0.70)      # pale buff corallite walls (the body colour)
-CUP = (0.78, 0.60, 0.38)       # cup rims
-POLYP = (0.50, 0.28, 0.15)     # ochre-brown polyp centres
-SHADE = (0.70, 0.60, 0.46)     # bare ledge undersides and foot
-
-WARP = Vector((2.3, 7.9, 4.4))
+WALL = (0.90, 0.84, 0.70)      # pale buff corallite walls
+WALL_DARK = (0.72, 0.64, 0.50)
+CUP = (0.80, 0.62, 0.40)       # calice walls
+POLYP = (0.50, 0.28, 0.15)     # ochre-brown polyp / tabula floor
+FOOT_C = (0.66, 0.58, 0.46)
 
 
-def catmull(points, n):
-    """Resamples a polyline with a Catmull-Rom spline to n points, evenly in arc length.
-    Returns (points, cumulative arc length per point)."""
-    pts = [Vector((p[0], p[1])) for p in points]
-    dense = []
-    for i in range(len(pts) - 1):
-        p0, p1, p2 = pts[max(i - 1, 0)], pts[i], pts[i + 1]
-        p3 = pts[min(i + 2, len(pts) - 1)]
-        for k in range(20):
-            t = k / 20
-            dense.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t
-                                + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
-    dense.append(pts[-1])
-    acc = [0.0]
-    for a, b in zip(dense, dense[1:]):
-        acc.append(acc[-1] + (b - a).length)
-    out, j = [], 0
-    for i in range(n):
-        s = acc[-1] * i / (n - 1)
-        while j < len(acc) - 2 and acc[j + 1] < s:
-            j += 1
-        t = (s - acc[j]) / max(1e-9, acc[j + 1] - acc[j])
-        out.append(dense[j].lerp(dense[j + 1], t))
-    return out
+def frame(axis):
+    ref = Vector((0, 1, 0)) if abs(axis.y) < 0.9 else Vector((1, 0, 0))
+    u = axis.cross(ref).normalized()
+    v = axis.cross(u).normalized()
+    return u, v
 
 
-def surface(p, a, top_z):
-    """Point on the (lumpy, leaning) colony body for profile point p at angle a."""
-    h = p.y / top_z
-    d = Vector((math.cos(a), math.sin(a), 0.0))
-    lump = 1.0 + 0.07 * noise.noise(d * 1.6 + Vector((0, 0, h * 2.5)) + WARP)
-    return d * p.x * lump + Vector((0, 0, p.y)) + LEAN * h * h
-
-
-def lathe(profile, segments):
-    """Closed surface of revolution; poles at the first and last profile points (r = 0)."""
-    top_z = profile[-1].y
+def corallite(mb, base, top, r0, r1, rng):
+    """Hexagonal tube from base to top, radius r0 -> r1, wavy (tabulae annulations), with a
+    recessed calice at the top."""
+    axis = (top - base).normalized()
+    u, v = frame(axis)
+    rot = rng.uniform(0, math.pi / 3)
+    length = (top - base).length
+    nr = max(4, int(length / 0.055))
+    phase = rng.uniform(0, math.tau)
+    bend = (u * rng.uniform(-1, 1) + v * rng.uniform(-1, 1)) * 0.025
     bm = bmesh.new()
-    bottom = bm.verts.new((0, 0, profile[0].y))
-    top = bm.verts.new(Vector((0, 0, top_z)) + LEAN)
-    rings = [[bm.verts.new(surface(p, k / segments * math.tau, top_z)) for k in range(segments)]
-             for p in profile[1:-1]]
-    for k in range(segments):
-        j = (k + 1) % segments
+    rings = []
+    for i in range(nr + 1):
+        t = i / nr
+        c = base.lerp(top, t) + bend * math.sin(math.pi * t)
+        r = r0 + (r1 - r0) * t ** 0.8
+        r *= 1.0 + 0.06 * math.sin(t * length / 0.05 * math.pi + phase)
+        rings.append([bm.verts.new(c + (u * math.cos(a) + v * math.sin(a)) * r)
+                      for a in (rot + k * math.pi / 3 for k in range(6))])
+    # calice: inner rim, sloping wall, tabula floor
+    inner = [bm.verts.new(top + (u * math.cos(a) + v * math.sin(a)) * r1 * 0.72 + axis * 0.004)
+             for a in (rot + k * math.pi / 3 for k in range(6))]
+    deep = [bm.verts.new(top + (u * math.cos(a) + v * math.sin(a)) * r1 * 0.6 - axis * r1 * 0.55)
+            for a in (rot + k * math.pi / 3 for k in range(6))]
+    floor = bm.verts.new(top - axis * r1 * 0.6)
+    bottom = bm.verts.new(base - axis * 0.01)
+    for k in range(6):
+        j = (k + 1) % 6
         bm.faces.new([bottom, rings[0][j], rings[0][k]])
-        bm.faces.new([top, rings[-1][k], rings[-1][j]])
-    for a, b in zip(rings, rings[1:]):
-        for k in range(segments):
-            j = (k + 1) % segments
+        for a, b in zip(rings, rings[1:]):
             bm.faces.new([a[k], a[j], b[j], b[k]])
+        top_ring = rings[-1]
+        bm.faces.new([top_ring[k], top_ring[j], inner[j], inner[k]])
+        bm.faces.new([inner[k], inner[j], deep[j], deep[k]])
+        bm.faces.new([deep[k], deep[j], floor])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return bm
+    # make sure the shell faces point away from the axis
+    for f in bm.faces:
+        c = f.calc_center_median()
+        rel = c - base
+        radial = rel - axis * rel.dot(axis)
+        if radial.length > r0 * 0.5 and f.normal.dot(radial) < -0.2 and (c - top).length > r1 * 0.8:
+            f.normal_flip()
+    tint = rng.uniform(0.93, 1.06)
 
-
-def on_body(tree, co, fallback_n, lift):
-    """Snaps co onto the body surface (nearest point) and lifts it along the surface normal."""
-    hit, n, _i, _d = tree.find_nearest(co)
-    if hit is None:
-        return co + fallback_n * lift
-    return hit + n * lift
-
-
-def corallites(mb, tree, rng):
-    """Hex-packed rows of shallow hexagonal cups over the body's upward/outward faces."""
-    fine = catmull(PROFILE, 400)
-    top_z = fine[-1].y
-    acc = [0.0]
-    for a, b in zip(fine, fine[1:]):
-        acc.append(acc[-1] + (b - a).length)
-    row_step = CELL * 0.866
-    row, s, j = 0, row_step * 1.2, 0
-    count = 0
-    while s < acc[-1] - row_step * 0.5:
-        while acc[j + 1] < s:
-            j += 1
-        p, q = fine[j], fine[j + 1]
-        tan2 = (q - p).normalized()             # profile tangent in (r, z)
-        nrm2 = Vector((tan2.y, -tan2.x))        # outward normal in (r, z)
-        if nrm2.y >= MIN_NZ and p.y > 0.12 and p.x > CELL * 0.6:
-            n = max(3, round(math.tau * p.x / CELL))
-            off = 0.5 * (row % 2) + rng.uniform(-0.1, 0.1)
-            for k in range(n):
-                a = (k + off) / n * math.tau
-                d = Vector((math.cos(a), math.sin(a), 0.0))
-                c = surface(p, a, top_z)
-                nn = (d * nrm2.x + Vector((0, 0, nrm2.y))).normalized()
-                tu = Vector((-d.y, d.x, 0.0))   # around the colony
-                tv = nn.cross(tu).normalized()  # along the profile
-                r = CELL * CELL_R * min(1.0, (math.tau * p.x / n) / CELL) * rng.uniform(0.92, 1.05)
-                bm = bmesh.new()
-                angles = [i / 6 * math.tau + math.pi / 6 for i in range(6)]
-                rim = [bm.verts.new(on_body(tree, c + (tu * math.cos(t) + tv * math.sin(t)) * r, nn, PROUD))
-                       for t in angles]
-                mid = [bm.verts.new(on_body(tree, c + (tu * math.cos(t) + tv * math.sin(t)) * r * 0.55, nn,
-                                            (PROUD + CENTRE_PROUD) * 0.5)) for t in angles]
-                # the centre never sinks below the inner ring (on sharply convex ledges it would
-                # otherwise dip under the body and let the pale wall colour show through)
-                cpos = on_body(tree, c, nn, CENTRE_PROUD)
-                ring = sum((v.co for v in mid), Vector()) / 6
-                cpos += nn * max(0.0, (ring - cpos).dot(nn) - 0.001)
-                centre = bm.verts.new(cpos)
-                for i in range(6):
-                    j = (i + 1) % 6
-                    bm.faces.new([centre, mid[i], mid[j]])
-                    bm.faces.new([mid[i], rim[i], rim[j], mid[j]])
-                bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-                # make the faces point outward (the fan is shallow, recalc can't tell)
-                for f in bm.faces:
-                    if f.normal.dot(nn) < 0:
-                        f.normal_flip()
-                tint = rng.uniform(0.9, 1.08)
-
-                def col(co, _n, c=c, r=r, tint=tint):
-                    t = nh.smoothstep(r * 0.15, r * 0.9, (co - c).length)
-                    return tuple(min(1.0, x * tint) for x in nh.lerp(POLYP, CUP, t))
-
-                mb.add(bm, col)
-                count += 1
-        row += 1
-        s += row_step
-    return count
+    def col(co, n, top=top, r1=r1, axis=axis, tint=tint):
+        d = (co - top)
+        along = d.dot(axis)
+        rad = (d - axis * along).length
+        if along > -r1 * 0.7 and rad < r1 * 0.75:
+            c = nh.lerp(POLYP, CUP, nh.smoothstep(r1 * 0.3, r1 * 0.72, rad))
+        else:
+            h = co.z / HEIGHT
+            c = nh.lerp(WALL_DARK, WALL, nh.smoothstep(0.05, 0.6, h))
+        return tuple(min(1.0, x * tint) for x in c)
+    mb.add(bm, col)
 
 
 def build():
     rng = random.Random(SEED)
-    profile = catmull(PROFILE, SAMPLES)
-    body = lathe(profile, SEGMENTS)
-    body.normal_update()
-    tree = BVHTree.FromBMesh(body)
-
-    def body_col(co, n):
-        c = nh.lerp(WALL, SHADE, nh.smoothstep(MIN_NZ + 0.1, MIN_NZ - 0.3, n.z))
-        c = nh.lerp(c, SHADE, nh.smoothstep(0.16, 0.06, co.z))
-        k = 0.95 + 0.1 * noise.noise(co * 3 + WARP)
-        return tuple(min(1.0, x * k) for x in c)
-
     mb = nh.MeshBuilder()
-    mb.add(body, body_col)
-    n = corallites(mb, tree, rng)
+    # hex grid of corallite tops inside the ellipse
+    tops = []
+    dy = CELL * 0.866
+    j = -int(RY / dy) - 1
+    while j * dy <= RY + 1e-6:
+        off = 0.5 * CELL * (j % 2)
+        i = -int(RX / CELL) - 1
+        while i * CELL + off <= RX + 1e-6:
+            x, y = i * CELL + off, j * dy
+            if (x / RX) ** 2 + (y / RY) ** 2 <= 1.0:
+                tops.append((x, y))
+            i += 1
+        j += 1
+    n = 0
+    for x, y in tops:
+        e = math.sqrt((x / RX) ** 2 + (y / RY) ** 2)
+        z = HEIGHT * (1.0 - 0.22 * e ** 2) + rng.uniform(-0.07, 0.05)
+        # outer corallites lean out and are a little more separate (subcerioid) at the top
+        spread = 1.0 + 0.12 * e ** 2
+        top = Vector((x * spread, y * spread, z))
+        base = Vector((x / RX * FOOT[0], y / RY * FOOT[1], 0.06 + 0.38 * e ** 1.5))
+        r1 = CELL * 0.5 / math.cos(math.pi / 6) * (0.97 - 0.1 * e ** 2) * rng.uniform(0.95, 1.03)
+        r0 = r1 * 0.45
+        corallite(mb, base, top, r0, r1, rng)
+        n += 1
+    # small encrusting foot around the protocorallite
+    foot = nh.uv_ellipsoid((0, 0, 0.03), (FOOT[0] * 1.6, FOOT[1] * 1.6, 0.05), segments=18, rings=8)
+    for vv in foot.verts:
+        a = math.atan2(vv.co.y, vv.co.x)
+        k = 1.0 + 0.18 * math.sin(3 * a + 1.0) + 0.1 * math.sin(5 * a)
+        vv.co.x *= k
+        vv.co.y *= k
+    mb.add(foot, FOOT_C)
     print(f"Moorowipora: {n} corallites")
     obj = mb.to_object("Moorowipora", roughness=0.85)
     nh.ground_to_zero(obj)

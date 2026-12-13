@@ -33,7 +33,7 @@ SPEC = eu.Spec(
     eye="marginal", eye_x=0.84, eye_y=0.12, eye_size=1.2, chelicera="giant", claw_len=0.30,
     legs=[L(0.15, 0.18, -45, 0, 0, 0.015), L(0.35, 0.20, -25, 0, 0, 0.016),
           L(0.55, 0.22, 0, 0, 0, 0.017), L(0.72, 0.24, 20, 0, 0, 0.018),
-          L(0.90, 0.26, 5, 0, 0.0, 0.036, paddle=0.44)],
+          L(0.90, 0.26, 5, 0, 0.0, 0.036, paddle=0.36)],
     shell=(0.58, 0.54, 0.44), shell_dark=(0.30, 0.27, 0.21), rim=(0.80, 0.76, 0.64), pattern="spots",
     under=(0.78, 0.74, 0.64), leg=(0.56, 0.50, 0.40), leg_dark=(0.34, 0.30, 0.23),
 )
@@ -42,8 +42,9 @@ SPEC = eu.Spec(
 def telson(mb):
     b = eu.Body(SPEC)
     y0 = b.y_post - 0.02
-    half = [(0.04, 0.0), (0.075, 0.06), (0.11, 0.14), (0.13, 0.22), (0.125, 0.29), (0.10, 0.34),
-            (0.07, 0.355), (0.045, 0.33), (0.02, 0.27), (0.0, 0.24)]
+    # oval blade with a shallow terminal notch (the "two lobes" of bilobus are low; Woodward pl. XV)
+    half = [(0.035, 0.0), (0.065, 0.05), (0.092, 0.12), (0.105, 0.20), (0.100, 0.27), (0.082, 0.325),
+            (0.055, 0.352), (0.030, 0.350), (0.012, 0.325), (0.0, 0.312)]
     outline = [(x, y0 + y, 0.0) for x, y in half] + [(-x, y0 + y, 0.0) for x, y in reversed(half[:-1])]
     s = SPEC
     mb.add(nh.flat_panel(outline, thickness=0.016),

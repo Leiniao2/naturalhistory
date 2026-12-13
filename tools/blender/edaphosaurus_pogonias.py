@@ -32,11 +32,12 @@ TORSO = [
     (0.10, 0.29, 0.20, 0.16),
     (0.25, 0.28, 0.13, 0.12),
     (0.40, 0.25, 0.08, 0.085),
-    (0.65, 0.18, 0.05, 0.055),
-    (0.90, 0.11, 0.03, 0.032),
-    (1.10, 0.065, 0.013, 0.014),
-    (1.18, 0.055, 0.0, 0.0),
-]
+    (0.65, 0.19, 0.055, 0.058),
+    (0.92, 0.13, 0.034, 0.036),
+    (1.18, 0.08, 0.016, 0.017),
+    (1.34, 0.055, 0.005, 0.005),
+    (1.38, 0.050, 0.0, 0.0),
+]   # tail ~0.48 of total length (Field Museum E. pogonias mount)
 HEAD = [
     (-0.52, 0.335, 0.072, 0.072),
     (-0.59, 0.335, 0.068, 0.066),
@@ -44,10 +45,10 @@ HEAD = [
     (-0.715, 0.295, 0.034, 0.034),
     (-0.74, 0.285, 0.0, 0.0),
 ]
-DROP = 0.04   # sit the sprawler a little lower
+DROP = 0.0    # the Field Museum mount carries the belly clear of the ground
 TORSO = [(y, z - DROP, w, h) for y, z, w, h in TORSO]
 HEAD = [(y, z - DROP, w, h) for y, z, w, h in HEAD]
-Y0, Y1, N = -0.44, 0.22, 20
+Y0, Y1, N = -0.56, 0.38, 24   # sail from just behind the head to over the hips (mount)
 SPINE, SAIL, SAIL_TOP = (0.22, 0.16, 0.10), (0.72, 0.60, 0.40), (0.88, 0.80, 0.62)
 
 
@@ -60,7 +61,13 @@ def sail_h(y):
     t = (y - Y0) / (Y1 - Y0)
     if t <= 0 or t >= 1:
         return 0.0
-    return 0.50 * math.sin(math.pi * t ** 0.9) ** 0.85
+    return 0.56 * math.sin(math.pi * t ** 0.95) ** 0.6   # full, rounded fan ~2x trunk depth above the back
+
+
+def lean(y, h):
+    """Spines fan out: the front ones lean forward, the back ones back (Field Museum mount)."""
+    t = (y - Y0) / (Y1 - Y0)
+    return (0.05 + 0.50 * (t - 0.5)) * h
 
 
 def crisp(mb, spec):
@@ -68,7 +75,7 @@ def crisp(mb, spec):
     top, low = [], []
     for i in range(41):
         y = Y0 + (Y1 - Y0) * i / 40
-        top.append(V((0, y + 0.05 * sail_h(y), back_z(y) + sail_h(y) * 0.96)))
+        top.append(V((0, y + lean(y, sail_h(y)), back_z(y) + sail_h(y) * 0.96)))
         low.append(V((0, y, back_z(y) - 0.03)))
     outline = low + top[::-1]
 
@@ -82,21 +89,21 @@ def crisp(mb, spec):
         y = Y0 + 0.01 + (Y1 - Y0 - 0.02) * i / (N - 1)
         h = sail_h(y)
         base = V((0, y, back_z(y) - 0.03))
-        tip = V((0, y + 0.05 * h, back_z(y) + h + 0.02))
+        tip = V((0, y + lean(y, h), back_z(y) + h + 0.02))
         mb.add(nh.tube([base, tip], [0.009, 0.004], sides=6), SPINE)
         k = 1
         while k * 0.06 < h - 0.04:
             p = base.lerp(tip, (k * 0.06 + 0.03) / (h + 0.05))
-            mb.add(nh.tube([p + V((-0.022, 0, 0)), p + V((0.022, 0, 0))], [0.004, 0.004], sides=5), SPINE)
+            mb.add(nh.tube([p + V((-0.016, 0, 0)), p + V((0.016, 0, 0))], [0.0045, 0.0035], sides=5), SPINE)  # short knobbed crossbars
             k += 1
 
 
 SPEC = pt.Spec(
     name="Edaphosaurus",
     torso=TORSO, head=HEAD,
-    fore=pt.Limb(y=-0.33, z=0.21, x=0.13, upper=0.17, lower=0.15, sprawl=0.85, r=0.05,
+    fore=pt.Limb(y=-0.33, z=0.22, x=0.13, upper=0.17, lower=0.17, sprawl=0.75, r=0.05,
                  foot=(0.040, 0.050, 0.018), toe_len=0.035, toe_r=0.010),
-    hind=pt.Limb(y=0.17, z=0.22, x=0.12, upper=0.19, lower=0.16, sprawl=0.8, r=0.06,
+    hind=pt.Limb(y=0.20, z=0.23, x=0.12, upper=0.19, lower=0.18, sprawl=0.72, r=0.06,
                  foot=(0.045, 0.060, 0.018), toe_len=0.045, toe_r=0.011),
     eye=(0.05, -0.62, 0.31, 0.016), nostril=(0.022, -0.72, 0.27),
     back=(0.30, 0.30, 0.18), flank=(0.42, 0.40, 0.26), belly=(0.76, 0.70, 0.52), mark=(0.80, 0.76, 0.58),

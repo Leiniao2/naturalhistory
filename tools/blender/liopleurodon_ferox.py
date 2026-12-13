@@ -89,13 +89,20 @@ JAW = [
     (-0.540, 0.180, -0.075, -0.135),
 ]
 
-FORE = ([(0.22, -0.26, -0.06), (0.36, -0.235, -0.075), (0.50, -0.175, -0.090), (0.62, -0.095, -0.098),
-         (0.71, -0.015, -0.098), (0.765, 0.045, -0.095)],
-        [0.095, 0.108, 0.096, 0.072, 0.042, 0.0])
-HIND = ([(0.20, 0.30, -0.05), (0.34, 0.335, -0.058), (0.48, 0.395, -0.064), (0.60, 0.475, -0.066),
-         (0.69, 0.555, -0.064), (0.745, 0.615, -0.060)],
-        [0.095, 0.112, 0.100, 0.076, 0.044, 0.0])
+def _swept(pts, k=1.4, dz=-0.03):
+    """Sweep a flipper further back (k scales the backward run) and let it droop a little."""
+    x0, y0, z0 = pts[0]
+    n = len(pts) - 1
+    return [(x, y0 + (y - y0) * k, z + dz * (i / n) ** 1.5) for i, (x, y, z) in enumerate(pts)]
 
+
+# long, swept-back, wing-like flippers, broadest at about a third of their length
+FORE = (_swept([(0.22, -0.26, -0.06), (0.36, -0.235, -0.075), (0.50, -0.175, -0.090), (0.62, -0.095, -0.098),
+                (0.71, -0.015, -0.098), (0.765, 0.045, -0.095)]),
+        [0.092, 0.114, 0.098, 0.068, 0.034, 0.0])
+HIND = (_swept([(0.20, 0.30, -0.05), (0.34, 0.335, -0.058), (0.48, 0.395, -0.064), (0.60, 0.475, -0.066),
+                (0.69, 0.555, -0.064), (0.745, 0.615, -0.060)]),
+        [0.092, 0.120, 0.104, 0.072, 0.036, 0.0])
 
 def section(y):
     for a, b in zip(SECTIONS, SECTIONS[1:]):
@@ -135,9 +142,8 @@ def loft(y0, y1, n_y, n_a, point):
 def body_point(y, a):
     w, ht, hb, zc = section(y)
     c, s = math.cos(a), math.sin(a)
-    # slightly squared-off cross-section (broad back, flat-ish belly)
-    cx = math.copysign(abs(c) ** 0.85, c)
-    sz = math.copysign(abs(s) ** 0.9, s)
+    # elliptic / egg cross-section (rounded back and flanks, no flat panels)
+    cx, sz = c, s
     return Vector((w * cx, y, zc + (ht if s > 0 else hb) * sz))
 
 
@@ -312,7 +318,14 @@ def main():
     nh.export_fbx(obj, "Liopleurodon")
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
-        nh.render_preview(obj, out, views=((35, 25), (90, 4), (20, 70), (200, -30)), background=(0.05, 0.18, 0.24))
+        views = ((35, 25), (90, 4), (20, 70), (200, -30))
+        if "--views" in argv:  # named views for the model-iterate skill
+            views = [nh.NAMED_VIEWS[v] for v in argv[argv.index("--views") + 1].split(",")]
+            img = bpy.data.images.get("Liopleurodon_N")
+            if img is not None:
+                import nh_quality
+                nh_quality.use_normal_map(obj, img)
+        nh.render_preview(obj, out, views=views, background=(0.05, 0.18, 0.24))
         closeup(out.with_name(f"{out.stem}_head.png"), (0.95, -1.75, 0.20), (0.0, -0.80, -0.05), lens=50)
 
 

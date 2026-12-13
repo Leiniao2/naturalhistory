@@ -68,7 +68,7 @@ REVIEWED = {
     "phenacodus_primaevus>archaeotherium_mortoni": (["hindgut_fermentation", "differentiated_teeth"], ["omnivory_node"], [], ["mud_wallowing"]),
     "phenacodus_primaevus>paraceratherium_transouralicum": (["hindgut_fermentation", "high_blood_pressure"], ["plant_feeding"], [], []),
     "phenacodus_primaevus>megacerops_coloradensis": (["horns", "hindgut_fermentation"], ["herding"], [], ["male_combat"]),
-    "phenacodus_primaevus>chalicotherium_grande": (["hindgut_fermentation", "cusped_molars"], ["plant_feeding"], [], []),
+    "phenacodus_primaevus>anisodon_grande": (["hindgut_fermentation", "cusped_molars"], ["plant_feeding"], [], []),
     "phenacodus_primaevus>macrauchenia_patachonica": (["hindgut_fermentation", "high_blood_pressure"], ["herding"], [], []),
     "phenacodus_primaevus>indohyus_indirae": (["diving_reflex", "hindgut_fermentation"], ["hiding"], [], ["freezing"]),
     # --- Whales: from the raoellid ---

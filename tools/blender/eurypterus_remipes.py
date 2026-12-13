@@ -25,15 +25,28 @@ L = eu.LegSpec
 SPEC = eu.Spec(
     name="EurypterusRemipes",
     y_front=-0.70, y_pro=-0.42, pro_wf=0.15, pro_wb=0.165, pro_round=0.35, pro_h=0.055,
-    pre_len=0.62, pre_w=[0.17, 0.19, 0.20, 0.20, 0.185, 0.16, 0.13], pre_h=0.055,
-    post_len=0.42, post_w=[0.085, 0.075, 0.068, 0.062, 0.058], telson="spike", telson_len=0.42, telson_w=0.028,
+    pre_len=0.62, pre_w=[0.18, 0.205, 0.22, 0.22, 0.205, 0.175, 0.14], pre_h=0.055,
+    post_len=0.42, post_w=[0.10, 0.085, 0.074, 0.066, 0.060], telson="spike", telson_len=0.42, telson_w=0.028,
     eye="kidney", eye_x=0.50, eye_y=0.36, eye_size=1.0, chelicera="small",
-    legs=[L(0.12, 0.16, -50, 2, 0.03, 0.018), L(0.30, 0.19, -30, 2, 0.035, 0.019),
-          L(0.50, 0.22, -5, 2, 0.035, 0.020), L(0.70, 0.27, 20, 1, 0.025, 0.021),
-          L(0.88, 0.18, 10, 0, 0.0, 0.028, paddle=0.30)],
+    legs=[L(0.12, 0.16, -50, 2, 0.022, 0.013), L(0.30, 0.19, -30, 2, 0.026, 0.014),
+          L(0.50, 0.22, -5, 2, 0.026, 0.015), L(0.70, 0.27, 20, 1, 0.018, 0.016),
+          L(0.88, 0.30, 25, 0, 0.0, 0.028, paddle=0.26, paddle_shape="oar")],
     shell=(0.40, 0.33, 0.18), shell_dark=(0.22, 0.18, 0.10), rim=(0.66, 0.56, 0.36),
     under=(0.64, 0.56, 0.40), leg=(0.48, 0.38, 0.22), leg_dark=(0.30, 0.24, 0.13), spine=(0.80, 0.70, 0.50),
 )
 
+LENGTH_M = 0.20   # sizeCm 20 (most adults 10-20 cm), chelicerae to telson tip
+
+
+def build():
+    obj = eu.build(SPEC)
+    vs = obj.data.vertices
+    ys = [v.co.y for v in vs]
+    k = LENGTH_M / (max(ys) - min(ys))
+    for v in vs:
+        v.co *= k
+    return obj
+
+
 if __name__ == "__main__":
-    nh.run(lambda: eu.build(SPEC), SPEC.name, **eu.VIEWS)
+    nh.run(build, SPEC.name, **eu.VIEWS)

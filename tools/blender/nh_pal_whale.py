@@ -46,10 +46,26 @@ class Spec:
     eye_r: float = 0.012
     voxel: float = 0.012
     max_tris: int = 14000
+    sides: int = 18              # body tube sides (more = rounder, no flat bands after fusing)
+    rings: int = 40              # body tube rings along the length
+    smooth_profile: bool = False  # Catmull-Rom through the profile points (False: smoothstep per segment,
+                                  # which flattens the outline at every control point)
 
 
 def radius(s, t):
     pts = s.profile
+    if s.smooth_profile:
+        for i, ((t0, r0), (t1, r1)) in enumerate(zip(pts, pts[1:])):
+            if t0 <= t <= t1:
+                u = (t - t0) / max(t1 - t0, 1e-6)
+                tp, rp = pts[max(0, i - 1)]
+                tn, rn = pts[min(len(pts) - 1, i + 2)]
+                m0 = (r1 - rp) / max(t1 - tp, 1e-6) * (t1 - t0)   # Catmull-Rom tangents (non-uniform)
+                m1 = (rn - r0) / max(tn - t0, 1e-6) * (t1 - t0)
+                h00, h10 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u
+                h01, h11 = -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+                return max(0.0, h00 * r0 + h10 * m0 + h01 * r1 + h11 * m1)
+        return pts[-1][1]
     for (t0, r0), (t1, r1) in zip(pts, pts[1:]):
         if t0 <= t <= t1:
             u = (t - t0) / max(t1 - t0, 1e-6)
@@ -67,11 +83,11 @@ def axis(s, t):
 
 def build(s, extra=None):
     b = nh.MeshBuilder()
-    n = 40
+    n = s.rings
     pts = [axis(s, i / n) for i in range(n + 1)]
     rr = [max(radius(s, i / n), s.voxel * 1.2) for i in range(n + 1)]
     rr[0] = s.voxel
-    b.add(nh.tube([tuple(p) for p in pts], rr, sides=18, scale_xy=(s.flat, 1.0)), s.back)
+    b.add(nh.tube([tuple(p) for p in pts], rr, sides=s.sides, scale_xy=(s.flat, 1.0)), s.back)
     # lower jaw: slim tube under the snout
     he = s.head_end
     j0, j1 = axis(s, 0.015), axis(s, he)

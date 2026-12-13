@@ -30,10 +30,10 @@ import nh_model as nh  # noqa: E402
 import nh_fish as nf  # noqa: E402
 
 SEED = 3
-RINGS = 9             # concentric ridges outside the boss
-RADIALS = 28          # faint radial grooves
+RINGS = 5             # concentric ridges outside the boss (Wikipedia: as many as five)
+RADIALS = 48          # fine radial grooves on the outer zone ("pineapple" pattern)
 # (x, y, radius, radial steps, angular steps) for each disc
-DISCS = [(-0.08, -0.04, 0.62, 28, 64), (0.62, 0.42, 0.22, 22, 40)]
+DISCS = [(-0.008, -0.004, 0.05, 28, 64), (0.050, 0.034, 0.018, 22, 40)]   # 10 cm and 3.6 cm across
 
 CREST = (0.82, 0.68, 0.48)    # ochre-tan ridge crests
 DISC = (0.66, 0.52, 0.36)
@@ -55,7 +55,7 @@ def profile(r, a, seed):
     ridge = 0.5 - 0.5 * math.cos(phase * math.tau)
     ring = (0.026 - 0.012 * t) * ridge * (re > 0.2)
     rad = 0.5 + 0.5 * math.cos(a * RADIALS + 0.6 * noise.noise(Vector((re * 4, a, seed))))
-    radial = -0.012 * rad ** 3 * nh.smoothstep(0.25, 0.5, re)               # faint radial grooves
+    radial = -0.018 * rad ** 3 * nh.smoothstep(0.25, 0.5, re)               # faint radial grooves
     edge = nh.smoothstep(0.88, 1.0, re)
     h = (boss + moat + dome + ring + radial) * (1.0 - edge) - 0.01 * edge
     return h, ridge * (re > 0.2), rad
@@ -65,7 +65,7 @@ def disc(cx, cy, radius, nr, na, seed):
     """Polar-grid disc: displaced top surface plus a flat, buried underside."""
     bm = bmesh.new()
     vcol = {}
-    z0 = 0.004                                            # sit on the sea floor
+    z0 = 0.015 * radius                                   # sit on the sea floor, nearly flush
     centre = bm.verts.new((cx, cy, z0 + profile(0.0, 0.0, seed)[0] * radius))
     vcol[centre] = BOSS
     rings = []
@@ -80,9 +80,9 @@ def disc(cx, cy, radius, nr, na, seed):
             c = nh.lerp(FURROW, DISC, nh.smoothstep(0.0, 0.45, ridge) if r > 0.2 else 1.0)
             c = nh.lerp(c, CREST, nh.smoothstep(0.6, 1.0, ridge) * 0.8)
             c = nh.lerp(c, BOSS, nh.smoothstep(0.2, 0.1, r))
-            c = nh.lerp(c, FURROW, 0.18 * rad ** 3 * (r > 0.25))
+            c = nh.lerp(c, FURROW, 0.30 * rad ** 3 * (r > 0.25))
             c = nh.lerp(c, MAT, nh.smoothstep(0.9, 1.0, r) * 0.5)
-            kk = 1.0 + 0.08 * noise.noise(v.co * 14.0)
+            kk = 1.0 + 0.08 * noise.noise(v.co * 170.0)
             vcol[v] = tuple(min(1.0, x * kk) for x in c)
             ring.append(v)
         rings.append(ring)
@@ -94,7 +94,7 @@ def disc(cx, cy, radius, nr, na, seed):
             bm.faces.new([a_[k], b_[k], b_[j], a_[j]])
     bottom = []
     for v in rings[-1]:
-        b = bm.verts.new((v.co.x, v.co.y, -0.03))
+        b = bm.verts.new((v.co.x, v.co.y, -0.5 * radius))
         vcol[b] = MAT
         bottom.append(b)
     for k in range(na):
@@ -113,7 +113,7 @@ def build():
         nf.add_colored(mb, bm, vcol)
     obj = mb.to_object("Cyclomedusa", roughness=0.75)
     for v in obj.data.vertices:  # flatten the buried undersides of the discs
-        v.co.z = max(v.co.z, -0.012)
+        v.co.z = max(v.co.z, -0.001)
     nh.ground_to_zero(obj)
     return obj
 

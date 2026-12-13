@@ -14,6 +14,7 @@ Usage:
 Output: Assets/Resources/Models/Species/Mawsonia.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -38,45 +39,73 @@ def paint_extra(co, n, c):
 
 
 def lobe_fin(mb, s, root, d, length, chord, color):
-    """A fleshy scaly stalk with a fan of fin rays at its end (a coelacanth lobe fin)."""
+    """A fleshy scaly stalk with a rounded fan of fin rays at its end (a coelacanth lobe fin):
+    the rays spread from the stalk tip into a leaf-shaped paddle, not a triangle."""
     root, d = Vector(root), Vector(d).normalized()
-    mid = root + d * length * 0.5
-    mb.add(nh.tube([root, mid, root + d * length * 0.62], [chord * 0.45, chord * 0.38, chord * 0.2], sides=8), LOBE)
-    side = d.cross(Vector((0, 0, 1)))
-    if side.length < 1e-3:
-        side = Vector((1, 0, 0))
-    side.normalize()
-    lead = [mid - side * chord * 0.5, root + d * length * 1.2]
-    trail = [mid + side * chord * 0.6 + Vector((0, chord * 0.4, 0)), root + d * length * 1.15 + Vector((0, chord * 0.6, 0))]
-    mb.add(cc.membrane(cc.polyline(lead, 8), cc.polyline(trail, 8), nv=4, thickness=0.01,
-                       normal_hint=d.cross(side)), color)
+    end = root + d * length * 0.5
+    mb.add(nh.tube([root, root + d * length * 0.3, end + d * length * 0.08],
+                   [chord * 0.45, chord * 0.38, chord * 0.22], sides=10), LOBE)
+    if abs(d.x) < 0.1:
+        # median fin (second dorsal, anal): the fan spreads in the body's mid-plane
+        side = d.cross(Vector((1, 0, 0))).normalized()
+        if side.y < 0:
+            side = -side   # +side = toward the tail
+    else:
+        side = d.cross(Vector((0, 0, 1)))
+        if side.length < 1e-3:
+            side = Vector((1, 0, 0))
+        side.normalize()
+        side = (side + Vector((0, 0.35, 0)) * (1 if side.y >= 0 else -1)).normalized()
+    # the ray fan starts low on the lobe and fans out mostly backward (swept, leaf-like)
+    fb = root + d * length * 0.18
+    n = 11
+    base = cc.polyline([fb - side * chord * 0.25, fb + side * chord * 0.40], n)
+    arc = []
+    for i in range(n):
+        t = i / (n - 1)
+        th = math.radians(-35 + 125 * t)
+        r = length * (0.78 - 0.30 * t ** 1.5) * (1.0 - 0.25 * (2 * t - 0.6) ** 2)
+        arc.append(fb + (d * math.cos(th) + side * math.sin(th) * 0.8) * r)
+    mb.add(cc.membrane(base, arc, nv=5, thickness=0.01, normal_hint=d.cross(side).normalized()), color)
 
 
 def make():
     axis = [(0.80, 0.0, 0.0, 0.0), (0.74, 0.0, 0.02, 0.035), (0.60, 0.0, 0.05, 0.08),
             (0.35, 0.0, 0.10, 0.17), (0.05, 0.0, 0.13, 0.22), (-0.25, 0.0, 0.13, 0.21),
-            (-0.45, -0.005, 0.12, 0.17), (-0.62, -0.02, 0.10, 0.12), (-0.72, -0.03, 0.07, 0.07),
-            (-0.77, -0.035, 0.0, 0.0)]
-    jaw = [(-0.45, -0.13, 0.10, 0.03), (-0.62, -0.10, 0.08, 0.025), (-0.74, -0.07, 0.04, 0.018),
-           (-0.78, -0.06, 0.0, 0.0)]
+            (-0.45, -0.005, 0.12, 0.175), (-0.64, -0.02, 0.105, 0.14), (-0.76, -0.03, 0.075, 0.09),
+            (-0.83, -0.035, 0.0, 0.0)]
+    jaw = [(-0.45, -0.14, 0.10, 0.032), (-0.64, -0.11, 0.085, 0.027), (-0.78, -0.075, 0.045, 0.02),
+           (-0.835, -0.06, 0.0, 0.0)]
     s = tp.Spec(name="Mawsonia", axis=axis, paint=mr.fish_paint(BACK, FLANK, BELLY, extra=paint_extra, mottle=0.1),
                 power=2.0, jaw=jaw, hinge=(-0.45, -0.10), jaw_open=8, pivot="centre",
-                eye=(0.09, -0.60, 0.04, 0.03), eye_col=(0.45, 0.55, 0.45), voxel=0.01, max_tris=11000,
+                eye=(0.095, -0.63, 0.045, 0.032), eye_col=(0.45, 0.55, 0.45), voxel=0.01, max_tris=11000,
                 disp=cc.scales_disp(0.004, 22.0))
 
     def crisp(mb, s):
-        # three-lobed tail: upper and lower lobes plus the small middle tuft
-        mr.fin(mb, [(0, 0.55, 0.07), (0, 0.76, 0.03)], [(0, 0.68, 0.30), (0, 0.84, 0.05)], FIN)
-        mr.fin(mb, [(0, 0.55, -0.07), (0, 0.76, -0.03)], [(0, 0.68, -0.30), (0, 0.84, -0.05)], FIN)
-        mr.fin(mb, [(0, 0.80, 0.02), (0, 0.80, -0.02)], [(0, 0.92, 0.05), (0, 0.92, -0.05)], FIN)
-        # spiny first dorsal
-        mr.fin(mb, [(0, -0.10, 0.21), (0, 0.06, 0.21)], [(0, -0.06, 0.38), (0, 0.10, 0.24)], FIN)
+        # diphycercal three-lobed tail: broad rounded upper and lower lobes with long bases
+        # along the back and belly (a spade-shaped paddle), plus the small middle tuft
+        for sz in (1, -1):
+            n = 12
+            base, tip = [], []
+            for i in range(n):
+                t = i / (n - 1)
+                yb = 0.50 + 0.30 * t
+                base.append((0, yb, sz * (0.085 - 0.065 * t)))
+                # outer edge: a backward-skewed rounded arc (rays lengthen to a peak ~60 % back)
+                yt = 0.52 + 0.38 * t ** 0.9
+                h = 0.08 + 0.19 * math.sin(math.pi * min(1.0, t ** 0.75)) ** 0.8
+                tip.append((0, yt, sz * (0.085 - 0.065 * t + h)))
+            mr.fin(mb, base, tip, FIN)
+        mr.fin(mb, [(0, 0.79, 0.03), (0, 0.79, -0.03)], [(0, 0.93, 0.045), (0, 0.93, -0.045)], FIN)
+        # first dorsal: a fan of stout spines, rounded
+        mr.fin(mb, [(0, -0.12, 0.21), (0, -0.04, 0.215), (0, 0.04, 0.215), (0, 0.09, 0.21)],
+               [(0, -0.09, 0.34), (0, -0.03, 0.385), (0, 0.06, 0.33), (0, 0.11, 0.24)], FIN)
         # lobed second dorsal and anal fins
-        lobe_fin(mb, s, (0, 0.32, 0.15), (0, 0.6, 1.0), 0.16, 0.10, FIN)
-        lobe_fin(mb, s, (0, 0.32, -0.15), (0, 0.6, -1.0), 0.16, 0.10, FIN)
+        lobe_fin(mb, s, (0, 0.30, 0.15), (0, 1.0, 0.85), 0.24, 0.12, FIN)
+        lobe_fin(mb, s, (0, 0.30, -0.15), (0, 1.0, -0.85), 0.24, 0.12, FIN)
         for sx in (1, -1):
-            lobe_fin(mb, s, (sx * 0.10, -0.32, -0.10), (sx * 0.8, 0.5, -0.5), 0.20, 0.10, FIN)   # pectoral
-            lobe_fin(mb, s, (sx * 0.08, 0.10, -0.18), (sx * 0.5, 0.6, -0.8), 0.15, 0.09, FIN)    # pelvic
+            lobe_fin(mb, s, (sx * 0.10, -0.32, -0.10), (sx * 0.6, 0.8, -0.45), 0.28, 0.12, FIN)   # pectoral
+            lobe_fin(mb, s, (sx * 0.08, 0.08, -0.18), (sx * 0.45, 0.8, -0.7), 0.22, 0.11, FIN)    # pelvic
     s.crisp = crisp
     return s
 

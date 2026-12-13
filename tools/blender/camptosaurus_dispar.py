@@ -36,10 +36,10 @@ SPEC = qd.Spec(
     paint=kit.paint(back=(0.30, 0.30, 0.18), flank=(0.48, 0.46, 0.30), belly=(0.86, 0.82, 0.64),
                     stripe=(0.72, 0.68, 0.48), freq=16.0, y_range=(-0.9, 0.6), stripe_amt=0.55, stripe_sharp=(0.7, 0.95)),
     hip_h=1.0, shoulder_h=0.62, body_len=0.85, body_hw=0.26, body_hh=0.32, belly_drop=0.06,
-    tail_len=1.9, tail_droop=0.25, tail_r=0.75, tail_exp=1.1,
+    tail_len=2.05, tail_droop=0.14, tail_r=0.75, tail_exp=1.3,
     neck=((0.0, -0.22, 0.12), (0.0, -0.42, 0.18), (0.0, -0.58, 0.18)), neck_r=(0.16, 0.12, 0.1),
     head_len=0.42, head_h=0.13, head_w=0.09, head_pitch=22, snout_taper=0.45, head_power=2.3,
-    thigh_r=0.17, shin_r=0.09, foot_r=0.085, arm_r=0.07, forearm_r=0.05, hand_r=0.05,
+    thigh_r=0.17, shin_r=0.078, foot_r=0.065, arm_r=0.062, forearm_r=0.044, hand_r=0.045,
     front_nails=3, hind_nails=3, voxel=0.016, max_tris=14000, stride=0.16, knee_bend=0.12,
     eye_r=0.024, beak=(0.18, 0.15, 0.12), extras=extras,
 )

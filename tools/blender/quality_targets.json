@@ -582,9 +582,9 @@
   "sizeCm": 15
  },
  {
-  "id": "eogyrinus_attheyi",
+  "id": "pholiderpeton_attheyi",
   "model": "Eogyrinus",
-  "script": "eogyrinus_attheyi.py",
+  "script": "pholiderpeton_attheyi.py",
   "sizeCm": 450
  },
  {
@@ -1164,9 +1164,9 @@
   "sizeCm": 500
  },
  {
-  "id": "plateosaurus_engelhardti",
+  "id": "plateosaurus_trossingensis",
   "model": "Plateosaurus",
-  "script": "plateosaurus_engelhardti.py",
+  "script": "plateosaurus_trossingensis.py",
   "sizeCm": 800
  },
  {
@@ -1830,9 +1830,9 @@
   "sizeCm": 600
  },
  {
-  "id": "chalicotherium_grande",
-  "model": "ChalicotheriumGrande",
-  "script": "chalicotherium_grande.py",
+  "id": "anisodon_grande",
+  "model": "AnisodonGrande",
+  "script": "anisodon_grande.py",
   "sizeCm": 300
  },
  {
@@ -2052,9 +2052,9 @@
   "sizeCm": 165
  },
  {
-  "id": "pambdelurion_whiteleggei",
+  "id": "pambdelurion_whittingtoni",
   "model": "Pambdelurion",
-  "script": "pambdelurion_whiteleggei.py",
+  "script": "pambdelurion_whittingtoni.py",
   "sizeCm": 50
  },
  {

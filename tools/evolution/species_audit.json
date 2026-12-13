@@ -3155,7 +3155,7 @@
    ]
   }
  },
- "chalicotherium_grande": {
+ "anisodon_grande": {
   "addInnate": {
    "behaviors": [
     "plant_feeding"
@@ -6099,7 +6099,7 @@
    ]
   }
  },
- "eogyrinus_attheyi": {
+ "pholiderpeton_attheyi": {
   "addInnate": {
    "behaviors": [
     "ambush_hunting"
@@ -12723,7 +12723,7 @@
    ]
   }
  },
- "pambdelurion_whiteleggei": {
+ "pambdelurion_whittingtoni": {
   "addInnate": {
    "behaviors": [
     "active_predation"
@@ -13580,7 +13580,7 @@
    ]
   }
  },
- "plateosaurus_engelhardti": {
+ "plateosaurus_trossingensis": {
   "addInnate": {
    "behaviors": [
     "plant_feeding"

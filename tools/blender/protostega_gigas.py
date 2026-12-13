@@ -21,6 +21,7 @@ import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import nh_cre_tetrapod as tp  # noqa: E402
 import nh_cre_marine as mr  # noqa: E402
+from archelon_ischyros import foil_flipper  # noqa: E402  (aerofoil flipper loft)
 
 SHELL = (0.30, 0.27, 0.22)
 RIDGE = (0.16, 0.14, 0.12)
@@ -44,27 +45,53 @@ def paint(co, n):
     return cc.mottle(c, co, 0.08)
 
 
+# fore flipper (right side): long swept wing-like ellipse with a rounded, swept-back tip;
+# span tip-to-tip ~0.9 of the total length (CMNH mount, Tellus mount)
+FORE = [  # (x, y_le, z, chord, thickness ratio)
+    (0.20, -0.32, -0.01, 0.15, 0.30),
+    (0.27, -0.34, -0.01, 0.17, 0.24),
+    (0.35, -0.335, -0.005, 0.17, 0.19),
+    (0.44, -0.30, 0.0, 0.15, 0.16),
+    (0.53, -0.25, 0.0, 0.12, 0.14),
+    (0.60, -0.19, 0.0, 0.085, 0.13),
+    (0.65, -0.14, 0.0, 0.052, 0.13),
+    (0.672, -0.11, 0.0, 0.026, 0.13),
+    (0.68, -0.09, 0.0, 0.0, 0.13),
+]
+# hind flipper: short broad rounded paddle
+HIND = [
+    (0.18, 0.40, -0.02, 0.09, 0.3),
+    (0.24, 0.42, -0.025, 0.12, 0.22),
+    (0.30, 0.45, -0.03, 0.125, 0.17),
+    (0.35, 0.485, -0.03, 0.10, 0.15),
+    (0.385, 0.525, -0.03, 0.065, 0.15),
+    (0.40, 0.56, -0.03, 0.0, 0.15),
+]
+
+
 def make():
+    # big, long skull (~1/4 of the carapace) on a short thick neck; short blunt beak
     axis = [(0.70, -0.02, 0.0, 0.0), (0.64, -0.02, 0.025, 0.02), (0.52, -0.01, 0.08, 0.045),
-            (0.25, 0.0, 0.16, 0.075), (-0.05, 0.0, 0.17, 0.08), (-0.32, 0.0, 0.10, 0.06),
-            (-0.44, 0.01, 0.07, 0.055), (-0.55, 0.02, 0.08, 0.07), (-0.68, 0.015, 0.07, 0.06),
-            (-0.77, 0.0, 0.04, 0.04), (-0.80, -0.02, 0.0, 0.0)]
+            (0.25, 0.0, 0.16, 0.075), (-0.05, 0.0, 0.17, 0.08), (-0.34, 0.0, 0.11, 0.065),
+            (-0.44, 0.005, 0.088, 0.066), (-0.52, 0.015, 0.098, 0.082), (-0.62, 0.02, 0.092, 0.086),
+            (-0.72, 0.01, 0.07, 0.072), (-0.80, -0.005, 0.045, 0.05), (-0.835, -0.02, 0.0, 0.0)]
     s = tp.Spec(name="Protostega", axis=axis, paint=paint, pivot="centre",
-                eye=(0.065, -0.65, 0.045, 0.013), eye_col=(0.1, 0.08, 0.05),
-                disp=cc.scales_disp(0.001, 40.0), voxel=0.012, max_tris=11000)
+                eye=(0.075, -0.64, 0.05, 0.014), eye_col=(0.1, 0.08, 0.05),
+                disp=cc.scales_disp(0.001, 40.0), voxel=0.011, max_tris=12000)
     # leathery teardrop carapace with five keels and a pointed rear
     s.blobs.append(((0, 0.05, 0.03), (0.36, 0.48, 0.11), False))
     s.blobs.append(((0, 0.50, 0.03), (0.12, 0.16, 0.06), False))
     for rx in KEELS:
         s.tubes.append(([(rx, -0.36, 0.08), (rx, 0.05, 0.14 - rx * 0.3), (rx, 0.55, 0.05)], [0.012, 0.016, 0.006], rx > 0))
     s.blobs.append(((0, 0.0, -0.03), (0.32, 0.42, 0.06), False))   # plastron
-    s.limbs = [mr.flipper([(0.26, -0.22, -0.01), (0.60, -0.20, -0.01), (1.00, -0.08, 0.0), (1.30, 0.10, 0.0)],
-                          [0.07, 0.08, 0.05, 0.01], flat=0.15),
-               mr.flipper([(0.26, 0.40, -0.02), (0.40, 0.50, -0.03), (0.50, 0.58, -0.03)],
-                          [0.06, 0.06, 0.02], flat=0.18)]
+    s.limbs = []   # flippers are aerofoil lofts added in crisp
 
     def crisp(mb, s):
-        mb.add(cc.curved_cone((0, -0.76, 0.0), (0, -0.82, -0.02), (0, -0.83, -0.05), 0.035, sides=8), BEAK)
+        # short beak, only slightly downturned (no Archelon hook)
+        mb.add(cc.curved_cone((0, -0.80, -0.005), (0, -0.85, -0.025), (0, -0.855, -0.06), 0.032, sides=10), BEAK)
+        for sx in (1, -1):
+            mb.add(foil_flipper(FORE, sx), paint)
+            mb.add(foil_flipper(HIND, sx), paint)
     s.crisp = crisp
     return s
 

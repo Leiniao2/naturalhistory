@@ -444,7 +444,73 @@ def render_head(path):
         bpy.ops.render.render(write_still=True)
 
 
+def _alexandri_shape():
+    """I. alexandri's own proportions (2026-12 model-iterate). Applied only when this script runs
+    itself: inostrancevia_latifrons.py and anteosaurus_magnificus.py import this module and must
+    keep the shared tables above unchanged.
+    - Tail ~0.29 of total length (side restorations and the PIN 2005/1578 mount; I. latifrons ~0.25),
+      was ~0.37: the old model read long, low and croc-like.
+    - Chest a little deeper; snout tip blunt and tall with a deep chin (skull PIN 2005/1578: the
+      snout ends in a near-vertical front, not a tapering croc point). Narrower than I. latifrons.
+    - Thigh and shoulder masses smaller and tucked in, so the haunches don't read as balls."""
+    global TORSO, SKULL_ROWS, JAW_ROWS, JAW_ROT, limbs
+    tail = [
+        ((tail_x(0.58), 0.58, 0.512), 0.080, 0.084),
+        ((tail_x(0.72), 0.72, 0.458), 0.053, 0.057),
+        ((tail_x(0.86), 0.86, 0.392), 0.031, 0.034),
+        ((tail_x(0.97), 0.97, 0.340), 0.014, 0.015),
+        ((tail_x(1.02), 1.02, 0.318), 0.0, 0.0),
+    ]
+    deep = lambda y: 1.0 + 0.10 * (1.0 - nh.smoothstep(0.05, 0.40, abs(y + 0.25)))
+    hump = lambda y: 0.022 * (1.0 - nh.smoothstep(0.0, 0.35, abs(y + 0.28)))   # shoulders a little higher
+    TORSO = [((c[0], c[1], c[2] + hump(c[1])), a, b * deep(c[1]) + hump(c[1]) * 0.5)
+             for c, a, b in TORSO if c[1] <= 0.44] + tail
+    # deep skull with a tall, blunt snout (PIN 2005/1578 skull: upper skull depth ~0.33 of skull
+    # length at the canine, ~0.45 at the back; lower jaw ~0.2 deep at the chin)
+    tops = {-0.56: 0.705, -0.62: 0.705, -0.68: 0.695, -0.74: 0.680, -0.80: 0.665, -0.86: 0.655,
+            -0.91: 0.648}
+    SKULL_ROWS = [(y, tops.get(y, t), l, w) for y, t, l, w in SKULL_ROWS if y > -0.95] + [
+        (-0.955, 0.640, 0.482, 0.058),
+        (-0.99, 0.625, 0.486, 0.052),
+        (-1.012, 0.600, 0.490, 0.042),
+        (-1.026, 0.565, 0.494, 0.026),
+        (-1.032, 0.530, 0.496, 0.010),
+    ]
+    JAW_ROWS = [r for r in JAW_ROWS if r[0] > -0.93] + [
+        (-0.94, 0.480, 0.400, 0.047),
+        (-0.985, 0.485, 0.392, 0.041),
+        (-1.008, 0.490, 0.405, 0.030),
+        (-1.022, 0.492, 0.440, 0.012),
+    ]
+    # lips meet: the skull's rounded lower edge rises at the sides, so lift the jaw's lip line into it
+    JAW_ROWS = [(y, t + 0.030, b, w * 1.06) for y, t, b, w in JAW_ROWS]
+    SKULL_ROWS = [(y, t, l - 0.014, w) for y, t, l, w in SKULL_ROWS]
+    # jaw nearly closed (mounts and restorations): the sabres hang outside it, no croc gape
+    JAW_ROT = Matrix.Translation(HINGE) @ Matrix.Rotation(math.radians(2), 4, "X") @ Matrix.Translation(-HINGE)
+    old_oriented = oriented
+
+    def limbs_alex(b):
+        # same skeleton; shrink the separate muscle ellipsoids (shoulder, thigh) that read as lumps
+        def slim(center, radii, **kw):
+            if radii[1] >= 0.12 and radii[2] >= 0.13:          # the shoulder / thigh masses
+                cx = center[0] * 0.85
+                radii = (radii[0] * 0.75, radii[1] * 0.92, radii[2] * 0.92)
+                center = (cx, center[1], center[2] + 0.01)
+            return old_oriented(center, radii, **kw)
+        globals()["oriented"] = slim
+        try:
+            _limbs_shared(b)
+        finally:
+            globals()["oriented"] = old_oriented
+
+    limbs = limbs_alex
+
+
+_limbs_shared = limbs
+
+
 if __name__ == "__main__":
+    _alexandri_shape()
     nh.run(build, NAME, ground=(0.44, 0.38, 0.27), views=((35, 22), (-90, 6), (25, 65)))
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--render" in argv:

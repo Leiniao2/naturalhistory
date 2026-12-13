@@ -22,10 +22,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_snake as sn  # noqa: E402
 
 SPEC = sn.Spec(
+    # body ~0.15 m across on 3.5 m (about 2/3 the 15 cm sauropod eggs it coiled round, Wilson
+    # et al. 2010 / ROM life sculpture); head distinct, longer than wide, broader than the neck
     name="Sanajeh",
-    length=2.4, girth=0.085, head_len=0.15, head_w=0.08, neck=0.7, tail=0.14,
-    base=(0.34, 0.30, 0.18), saddle=(0.52, 0.26, 0.12), belly=(0.86, 0.80, 0.62),
-    saddles=16, saddle_w=0.4, side_spots=0.55, head_col=(0.28, 0.24, 0.15),
+    length=2.4, girth=0.052, head_len=0.12, head_w=0.058, neck=0.68, tail=0.14,
+    base=(0.58, 0.50, 0.38), saddle=(0.24, 0.17, 0.11), belly=(0.86, 0.80, 0.64),
+    saddles=18, saddle_w=0.36, side_spots=0.45, blotch=0.42, head_col=(0.40, 0.33, 0.24),
+    voxel=0.011, max_tris=12000,
 )
 
 if __name__ == "__main__":

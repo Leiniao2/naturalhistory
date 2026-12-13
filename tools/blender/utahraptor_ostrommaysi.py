@@ -17,7 +17,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import math  # noqa: E402
+from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_cre_core as cc  # noqa: E402
 import nh_cre_dino as dn  # noqa: E402
 
 BACK = (0.36, 0.20, 0.11)
@@ -34,9 +37,9 @@ def make():
         paint=dn.make_paint(BACK, FLANK, BELLY, stripe=BAR, freq=20.0, stripe_amt=0.6,
                             head=(0.20, 0.16, 0.14), head_y=-0.60, y_range=(-0.60, 1.3)),
         hip_y=0.15, hip_z=0.50, body_len=0.47, torso_w=0.13, torso_h=0.16, belly=0.04,
-        tail_len=0.92, tail_r=0.62, tail_droop=0.0,
+        tail_len=1.02, tail_r=0.62, tail_droop=0.0,
         neck_len=0.19, neck_rise=0.16, neck_r=0.065, neck_s=0.03,
-        head_len=0.30, head_h=0.075, head_w=0.06, snout_h=0.6, snout_w=0.6, snout_drop=0.01,
+        head_len=0.24, head_h=0.075, head_w=0.062, snout_h=0.6, snout_w=0.6, snout_drop=0.01,
         jaw=True, jaw_open=16, teeth=7, tooth_len=0.018,
         leg_r=0.07, knee_fwd=0.11, toes=3, toe_len=0.08, toe_r=0.018, claw=0.022, sickle=0.12,
         arm_len=0.30, arm_r=0.026, fingers=3, finger_len=0.08, hand_claw=0.04,
@@ -46,7 +49,15 @@ def make():
     def crisp(mb, s):
         quill = lambda co, n: nh.lerp(QUILL, TIP, 0.8) if co.y > s.hip_y + s.tail_len * 0.93 else QUILL
         dn.arm_vanes(mb, s, lambda co, n: QUILL, length=0.15)
-        dn.tail_fan(mb, s, quill, u0=0.45, width=0.08)
+        # leaf-shaped frond of swept-back tail feathers (narrow at both ends, not a slab)
+        for sx in (1, -1):
+            pairs = []
+            for i in range(12):
+                t = i / 11
+                c, r = dn.tail_point(s, 0.45 + 0.55 * t)
+                w = 0.065 * math.sin(math.pi * (0.12 + 0.82 * t)) ** 0.8
+                pairs.append((c + Vector((sx * r * 0.5, 0, 0)), c + Vector((sx * (r + w), w * 0.7, -0.003))))
+            mb.add(cc.ribbon(pairs, 0.005, normal_hint=Vector((0, 0, 1))), quill)
     s.crisp = crisp
     # pale stripe behind the eye
     hb = s.head_base

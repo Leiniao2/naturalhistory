@@ -328,24 +328,24 @@ def limbs(b):
     for s in (-1, 1):
         # forelimb: humerus straight out sideways, elbow bent, forearm down to a broad hand
         sh = Vector((s * 0.12, -0.40, 0.29))
-        el = Vector((s * 0.33, -0.42, 0.24))
-        wr = Vector((s * 0.35, -0.47, 0.035))
+        el = Vector((s * 0.27, -0.42, 0.215))      # "high walk": humerus ~30 deg below horizontal
+        wr = Vector((s * 0.285, -0.47, 0.035))
         b.add(nh.tube([sh, el], [0.070, 0.052], sides=14), LEG)
-        b.add(oriented((s * 0.23, -0.41, 0.27), (0.085, 0.055, 0.055)), LEG)          # biceps / shoulder
+        b.add(oriented((s * 0.20, -0.41, 0.26), (0.075, 0.055, 0.055)), LEG)          # biceps / shoulder
         b.add(oriented(el, (0.050, 0.050, 0.052)), LEG)
         b.add(nh.tube([el, el.lerp(wr, 0.5) + Vector((s * 0.008, 0, 0)), wr], [0.050, 0.042, 0.032], sides=12), LEG)
-        hand = Vector((s * 0.36, -0.50, 0.022))
+        hand = Vector((s * 0.295, -0.50, 0.022))
         b.add(oriented(hand, (0.050, 0.060, 0.024)), LEG)
         LEG_DATA.append((s, hand, (-40, -18, 4, 26, 50), (0.050, 0.064, 0.070, 0.064, 0.046), 0.013))
         # hind limb: thigh out sideways, knee forward, shin down, long foot pointing forward-out
         hip = Vector((s * 0.11, 0.18, 0.29))
-        kn = Vector((s * 0.35, 0.12, 0.25))
-        an = Vector((s * 0.37, 0.20, 0.038))
+        kn = Vector((s * 0.28, 0.12, 0.215))
+        an = Vector((s * 0.30, 0.20, 0.038))
         b.add(nh.tube([hip, kn], [0.090, 0.058], sides=14), LEG)
-        b.add(oriented((s * 0.20, 0.17, 0.28), (0.10, 0.075, 0.070), yaw=-s * 8), LEG)  # thigh muscle
+        b.add(oriented((s * 0.18, 0.17, 0.27), (0.09, 0.075, 0.070), yaw=-s * 8), LEG)  # thigh muscle
         b.add(oriented(kn, (0.055, 0.055, 0.058)), LEG)
         b.add(nh.tube([kn, kn.lerp(an, 0.5), an], [0.055, 0.046, 0.034], sides=12), LEG)
-        foot = Vector((s * 0.38, 0.17, 0.022))
+        foot = Vector((s * 0.31, 0.17, 0.022))
         b.add(oriented(foot, (0.055, 0.070, 0.024), yaw=-s * 20), LEG)
         LEG_DATA.append((s, foot, (-28, -8, 12, 32, 58), (0.060, 0.080, 0.092, 0.084, 0.056), 0.014))
 

@@ -30,7 +30,7 @@ def cone(H, R):
         flat = 1.0 + 0.12 * math.cos(2 * th)          # slightly flattened, triangular in side view
         if v <= 0.8:
             t = v / 0.8
-            return (0.012 + R * t ** 0.9) * flat, H * t
+            return (0.008 * H + R * t ** 0.9) * flat, H * t
         if v <= 0.88:
             t = (v - 0.8) / 0.08
             return (R * (1 + 0.06 * math.sin(math.pi * t)) - R * 0.12 * t) * flat, H + H * 0.02 * math.sin(math.pi * t)
@@ -40,7 +40,7 @@ def cone(H, R):
     def color(u, v, co):
         if v > 0.86:
             return nh.lerp(RIM, INSIDE, nh.smoothstep(0.86, 0.92, v))
-        pore = noise.noise(Vector(co) * 40.0)
+        pore = noise.noise(Vector(co) * 400.0)
         c = nh.lerp(WALL, WALL_DARK, nh.smoothstep(0.2, 0.5, pore))
         c = nh.lerp(c, RIM, nh.smoothstep(0.74, 0.82, v) * 0.7)
         return nh.lerp(c, WALL_DARK, nh.smoothstep(0.15, 0.0, v))
@@ -50,9 +50,9 @@ def cone(H, R):
 
 def build():
     mb = nh.MeshBuilder()
-    for x, y, H, R, yaw, lean in [(0.0, 0.05, 1.5, 0.24, 0, 4), (0.3, -0.18, 1.0, 0.17, 30, -8), (-0.28, -0.12, 0.72, 0.13, 60, 10)]:
+    for x, y, H, R, yaw, lean in [(0.0, 0.005, 0.15, 0.026, 0, 4), (0.030, -0.018, 0.10, 0.018, 30, -8), (-0.028, -0.012, 0.072, 0.014, 60, 10)]:
         p = cone(H, R)
-        ep.place(p[0], x, y, yaw, lean, z=-0.05)
+        ep.place(p[0], x, y, yaw, lean, z=-0.005)   # apex pinned into the mat
         ep.add(mb, p)
     return ep.finish(mb, "Thectardis")
 

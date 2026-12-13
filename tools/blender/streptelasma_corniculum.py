@@ -89,8 +89,9 @@ def frames(pts):
     return out
 
 
-def horn(apex, heading, length, rim_r, septa, rings, rng):
-    """One horn coral as a closed bmesh with its own "Col" layer; returns (bm, rim frame)."""
+def horn(apex, heading, length, rim_r, septa, rings, rng, taper=0.62):
+    """One horn coral as a closed bmesh with its own "Col" layer; returns (bm, rim frame).
+    taper: wall radius ~ t ** taper along the horn (0.62 = quickly flaring cup; ~0.9 = even cone)."""
     h = Vector((math.cos(math.radians(heading)), math.sin(math.radians(heading)), 0))
     p0 = Vector((apex[0], apex[1], 0.02))
     p1 = p0 + h * length * 0.55
@@ -118,7 +119,7 @@ def horn(apex, heading, length, rim_r, septa, rings, rng):
     for i in range(1, rings):
         p, fwd, side, up = fr[i]
         t = ts[i]
-        r = rim_r * (0.06 + 0.94 * t ** 0.62)
+        r = rim_r * (0.06 + 0.94 * t ** taper)
         ruga = rng.uniform(-1, 1) if i < rings - 1 else 0.6
         r *= 1 + 0.035 * ruga
 

@@ -18,52 +18,78 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
-import nh_edicam as ec  # noqa: E402
-from mathutils import Vector, Matrix  # noqa: E402
+import nh_b2_ediacaran_plan as ep  # noqa: E402
 
-BRANCH = (0.86, 0.66, 0.56)
-BRANCH_DARK = (0.62, 0.42, 0.36)
-STALK = (0.56, 0.38, 0.30)
-DISC = (0.72, 0.62, 0.46)
-
-STEM_TOP = 0.45
-FROND_LEN = 0.95
-ROWS = 16
+CREST = (0.88, 0.70, 0.60)
+BLADE = (0.76, 0.56, 0.48)
+FURROW = (0.42, 0.27, 0.24)
+AXIS = (0.66, 0.46, 0.40)
+STALK = (0.58, 0.42, 0.36)
+DISC = (0.72, 0.62, 0.50)
 
 
-def half_width(t):
-    return 0.2 * math.sin(math.pi * min(1.0, 0.12 + t * 0.95)) ** 0.8
+def leaf(length, prim, nv=64, nu=36):
+    """Petalodium: lanceolate, ~0.34 as wide as long, pointed tip, a raised rachis and ~20
+    parallel, straight primary branches per side slanting up at ~45 deg from the axis
+    (Royal Tyrrell C. arboreus specimen; Dunn et al. 2022 reconstruction)."""
+    width = length * 0.17
+
+    def wfn(v):
+        return math.sin(math.pi * min(1.0, 0.10 + 0.90 * v)) ** 0.6 * (1.0 - 0.35 * v ** 2)
+
+    def stripes(s, v):
+        t = (v * prim - 1.3 * abs(s) ** 1.1 + (0.5 if s < 0 else 0)) % 1.0
+        return 1.0 - nh.smoothstep(0.0, 0.18, min(t, 1 - t))
+
+    def relief(s, v, front):
+        edge = 1.0 - nh.smoothstep(0.8, 1.0, abs(s))
+        return (0.016 * length * (1.0 - stripes(s, v)) * edge * (0.5 + 0.5 * abs(s))
+                + 0.03 * length * nh.smoothstep(0.09, 0.0, abs(s)))
+
+    def color(s, v, front):
+        c = nh.lerp(CREST, BLADE, 0.25 + 0.35 * abs(s))
+        c = nh.lerp(c, FURROW, stripes(s, v) * 0.8)
+        return nh.lerp(c, AXIS, nh.smoothstep(0.09, 0.0, abs(s)))
+
+    return ep.blade(length, width, wfn, relief, color, nv=nv, nu=nu, thick=0.05 * length,
+                    cup=0.10, bend=lambda v: -0.05 * length * v * v)
+
+
+def disc_height(r, th):
+    # bulbous, fluid-filled holdfast (Dunn et al. 2019): a high dome with faint rings
+    return 0.075 * (1 - r ** 2) ** 0.6 + 0.004 * math.cos(r * 4 * math.tau) + 0.004
+
+
+def disc_color(r, th, co):
+    ring = 0.5 + 0.5 * math.cos(r * 4 * math.tau)
+    c = nh.lerp(DISC, (0.55, 0.45, 0.36), ring * 0.4)
+    return ep.mottle(nh.lerp(c, STALK, nh.smoothstep(0.3, 0.0, r)), co)
+
+
+def frond(mb, x, y, h, yaw, prim=20, nv=64, nu=36):
+    stalk = h * 0.30
+    pts = [(0, 0, 0.0), (0, -0.01 * h, stalk * 0.5), (0, -0.02 * h, stalk + 0.02 * h)]
+    st = nh.tube(pts, [0.035 * h, 0.03 * h, 0.026 * h], sides=10)
+    mb.add(ep.place(st, x, y, yaw), STALK)
+    p = leaf(h - stalk, prim, nv, nu)
+    ep.place(p[0], 0, -0.02 * h, 0, 0, z=stalk)
+    ep.place(p[0], x, y, yaw)
+    ep.add(mb, p)
+    d = ep.polar_disc(0.12 * h, lambda r, th: disc_height(r, th) * h, disc_color, rings=10, segs=28)
+    ep.place(d[0], x, y)
+    ep.add(mb, d)
 
 
 def build():
     mb = nh.MeshBuilder()
-    mb.add(ec.frond_disc(0.17, 0.08, rings=3, segments=18),
-           lambda co, n: nh.lerp(DISC, STALK, 0.4 * nh.smoothstep(0.6, 1.0, 0.5 + 0.5 * math.cos(math.hypot(co.x, co.y) * 60))))
-    # bare stem, slightly curved, then the frond's central stalk
-    top = STEM_TOP + FROND_LEN
-    sway = lambda z: 0.04 * (z / top) ** 2
-    pts = [(0, sway(z), z) for z in [0.03 + (top - 0.03) * i / 12 for i in range(13)]]
-    radii = [0.035 - 0.022 * i / 12 for i in range(13)]
-    radii[-1] = 0.0
-    mb.add(nh.tube(pts, radii, sides=8), STALK)
-    for k in range(ROWS):
-        t = (k + 0.5) / ROWS
-        z = STEM_TOP + FROND_LEN * t
-        w = half_width(t)
-        h = FROND_LEN / ROWS * 1.15
-        for s in (-1, 1):
-            br = nh.uv_ellipsoid((0, 0, 0), (w * 0.52, 0.02, h * 0.5), segments=10, rings=6)
-            nh.transform(br, Matrix.Rotation(math.radians(-22) * s, 4, "Y"))
-            c = Vector((s * w * 0.5, sway(z) - 0.005, z + 0.02))
-            nh.transform(br, Matrix.Translation(c))
-
-            def col(co, n, c=c):
-                rib = 0.5 + 0.5 * math.cos((co.x - c.x) * math.tau / 0.03)
-                return nh.lerp(BRANCH, BRANCH_DARK, 0.5 * nh.smoothstep(0.6, 1.0, rib))
-
-            mb.add(br, col)
-    return ec.ground(mb.to_object("Arborea", roughness=0.6))
+    frond(mb, 0.0, 0.0, 0.25, 8)
+    frond(mb, 0.075, -0.035, 0.18, -30, 16, 50, 28)
+    frond(mb, -0.06, -0.03, 0.12, 40, 12, 38, 22)
+    obj = ep.finish(mb, "Arborea")
+    from mathutils import Matrix
+    obj.data.transform(Matrix.Scale(0.6, 4))  # sizeCm 15: frond blade ~10 cm (7.6-10.2 cm) on stalk + holdfast
+    return obj
 
 
 if __name__ == "__main__":
-    ec.export(build, "Arborea", fixed=True)
+    ep.export(build, "Arborea")

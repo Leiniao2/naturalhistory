@@ -31,40 +31,62 @@ SPIKE_TIP = (0.85, 0.80, 0.66)
 
 
 def sway(y):
-    s = max(0.0, (y - 0.3) / 0.7)
+    s = max(0.0, (y - 0.1) / 0.9)
     return 0.06 * s * s
 
 
+# Proportions from the Wikipedia scale silhouette (~2.5 m, Heckert et al. 2010 Badlands
+# Ranch / NMMNH P-56299 skeletons) and the life restoration: head + neck ~0.19 L, trunk
+# (shoulder-hip) ~0.31 L, tail ~0.49 L; height ~0.24 L under a high, arched carapace that is
+# almost as wide as the trunk is long; belly ~0.3 H.
 AXIS = [
-    (-1.00, 0.170, 0.026, 0.020),
-    (-0.965, 0.178, 0.034, 0.030),
-    (-0.90, 0.192, 0.040, 0.042),
-    (-0.83, 0.206, 0.048, 0.050),
-    (-0.77, 0.214, 0.050, 0.048),
-    (-0.71, 0.214, 0.064, 0.050),
-    (-0.62, 0.220, 0.140, 0.064),
-    (-0.48, 0.228, 0.250, 0.080),
-    (-0.30, 0.232, 0.300, 0.086),
-    (-0.10, 0.232, 0.300, 0.086),
-    (0.08, 0.228, 0.250, 0.078),
-    (0.22, 0.220, 0.140, 0.064),
-    (0.36, 0.205, 0.070, 0.048, sway(0.36)),
-    (0.56, 0.180, 0.044, 0.034, sway(0.56)),
-    (0.78, 0.155, 0.024, 0.020, sway(0.78)),
-    (0.98, 0.135, 0.004, 0.004, sway(0.98)),
+    (-1.00, 0.170, 0.024, 0.019),
+    (-0.965, 0.178, 0.032, 0.029),
+    (-0.91, 0.192, 0.038, 0.040),
+    (-0.85, 0.206, 0.045, 0.047),
+    (-0.79, 0.220, 0.055, 0.055),
+    (-0.72, 0.240, 0.105, 0.085),
+    (-0.60, 0.258, 0.180, 0.100),
+    (-0.45, 0.268, 0.235, 0.120),
+    (-0.30, 0.270, 0.245, 0.122),
+    (-0.15, 0.264, 0.225, 0.116),
+    (-0.02, 0.252, 0.165, 0.096),
+    (0.10, 0.242, 0.165, 0.090, sway(0.10)),
+    (0.20, 0.226, 0.120, 0.070, sway(0.20)),
+    (0.32, 0.204, 0.080, 0.052, sway(0.32)),
+    (0.52, 0.176, 0.040, 0.032, sway(0.52)),
+    (0.76, 0.150, 0.022, 0.018, sway(0.76)),
+    (0.98, 0.130, 0.004, 0.004, sway(0.98)),
 ]
 
-FORE = tt.Limb(pts=[(0.14, -0.50, 0.18), (0.21, -0.48, 0.11), (0.215, -0.52, 0.035), (0.22, -0.535, 0.012)],
-               radii=[0.050, 0.040, 0.031, 0.026], toes=5, toe_len=0.03, toe_r=0.011, toe_spread=60,
+# carapace: (centre y, z, half width, half length, top rise, under depth, plan power)
+CARA = (-0.30, 0.272, 0.300, 0.400, 0.185, 0.075, 2.25)
+
+FORE = tt.Limb(pts=[(0.15, -0.53, 0.20), (0.23, -0.51, 0.12), (0.235, -0.55, 0.035), (0.24, -0.565, 0.012)],
+               radii=[0.052, 0.042, 0.032, 0.027], toes=5, toe_len=0.03, toe_r=0.011, toe_spread=60,
                toe_yaw=15, stride=10, claw_len=0.014)
-HIND = tt.Limb(pts=[(0.14, 0.10, 0.18), (0.22, 0.06, 0.11), (0.225, 0.12, 0.035), (0.23, 0.10, 0.012)],
-               radii=[0.058, 0.045, 0.033, 0.027], toes=4, toe_len=0.04, toe_r=0.012, toe_spread=50,
+HIND = tt.Limb(pts=[(0.15, -0.06, 0.21), (0.21, -0.10, 0.12), (0.215, -0.04, 0.035), (0.22, -0.06, 0.012)],
+               radii=[0.062, 0.048, 0.035, 0.028], toes=4, toe_len=0.04, toe_r=0.012, toe_spread=50,
                toe_yaw=15, stride=-10, claw_len=0.016)
 
-# many paramedian plate rows across the broad carapace
-PLATES = [dict(xs=(x, -x), y0=-0.66, y1=0.95, step=0.06, size=0.032, wide=1.2, taper=0.5, shrink=0.3,
-               follow=sway, col=PLATE, keel_col=PLATE_RIM, height=0.5)
-          for x in (0.032, 0.105, 0.180)]
+# many paramedian plate rows across the broad carapace, two rows down the tail
+PLATES = [dict(xs=(x, -x), y0=-0.68, y1=0.06, step=0.052, size=0.029, wide=1.15, taper=0.15, shrink=0.0,
+               col=PLATE, keel_col=PLATE_RIM, height=0.45)
+          for x in (0.034, 0.100, 0.166, 0.228)]
+PLATES += [dict(xs=(x, -x), y0=0.11, y1=0.95, step=0.055, size=0.027, wide=1.1, taper=0.55, shrink=0.3,
+                follow=sway, col=PLATE, keel_col=PLATE_RIM, height=0.5)
+           for x in (0.026, 0.078)]
+
+
+def carapace(b, spec):
+    cy, cz, rx, ry, top, bot, pw = CARA
+    b.add(tt.dome((0.0, cy, cz), rx, ry, top, bot, power=pw, segments=48, rings=24), spec.flank)
+
+
+def rim_x(y):
+    cy, _cz, rx, ry, _t, _b, pw = CARA
+    u = abs(y - cy) / ry
+    return rx * max(0.0, 1.0 - u ** pw) ** (1.0 / pw) if u < 1 else 0.0
 
 
 def hw_at(y):
@@ -74,19 +96,28 @@ def hw_at(y):
     return 0.0
 
 
+def spike(mb, base, sx, ln):
+    d = Vector((sx * 0.75, 0.6, 0.15))
+    mb.add(tt.curved_spike(base, d, ln, ln * 0.33, bend=Vector((0, 0.6, 0))),
+           lambda co, nn, b=base, l=ln: nh.lerp(SPIKE, SPIKE_TIP, nh.smoothstep(0.2, 1.0, (co - b).length / l)))
+
+
 def spikes(mb, surf, spec):
-    y = -0.58
-    while y < 0.70:
+    cz = CARA[1]
+    y = -0.64
+    while y < 0.06:          # small backward-hooked spikes on the lateral carapace plates
+        x = rim_x(y)
+        for sx in (1, -1):
+            loc, _n = surf.nearest(Vector((sx * (x + 0.02), y, cz)))
+            spike(mb, loc - Vector((sx * 0.004, 0, 0)), sx, 0.034 if y < -0.5 else 0.026)
+        y += 0.052
+    y = 0.12
+    while y < 0.70:         # smaller ones down the tail
         w = hw_at(y)
         for sx in (1, -1):
-            loc, n = surf.hit((sx * (w * 0.92) + (sway(y) if y > 0.3 else 0), y, 2.0), (0, 0, -1))
-            if loc is None:
-                continue
-            ln = 0.030 if y < 0.25 else 0.022
-            d = Vector((sx * 0.7, 0.6, 0.35))
-            base = loc - Vector((0, 0, 0.004))
-            mb.add(tt.curved_spike(base, d, ln, 0.010, bend=Vector((0, 0.6, 0))),
-                   lambda co, nn, b=base, l=ln: nh.lerp(SPIKE, SPIKE_TIP, nh.smoothstep(0.2, 1.0, (co - b).length / l)))
+            loc, _n = surf.hit((sx * (w * 0.92) + sway(y), y, 2.0), (0, 0, -1))
+            if loc is not None:
+                spike(mb, loc - Vector((0, 0, 0.004)), sx, 0.020 * (1.0 - 0.5 * y))
         y += 0.06
 
 
@@ -105,6 +136,7 @@ SPEC = tt.TetrapodSpec(
     plates=PLATES,
     back=(0.36, 0.30, 0.20), flank=(0.60, 0.52, 0.36), belly=(0.82, 0.74, 0.56),
     paint_extra=snout,
+    pre=carapace,
     post=spikes,
 )
 

@@ -1679,7 +1679,7 @@
   },
   {
    "from": "opabinia",
-   "to": "pambdelurion_whiteleggei",
+   "to": "pambdelurion_whittingtoni",
    "functions": [
     "jointed_limbs",
     "haemocyanin"
@@ -6324,7 +6324,7 @@
   },
   {
    "from": "crassigyrinus_scoticus",
-   "to": "eogyrinus_attheyi",
+   "to": "pholiderpeton_attheyi",
    "functions": [
     "lateral_line_organ",
     "vertebral_column"
@@ -6393,7 +6393,7 @@
    "description": "Cockroaches, termites and mantises."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "westlothiana_lizziae",
    "functions": [
     "digits",
@@ -6407,7 +6407,7 @@
    "description": "The line of tetrapods leading to amniotes."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "proterogyrinus_scheelei",
    "functions": [
     "digits",
@@ -6421,7 +6421,7 @@
    "description": "The line of tetrapods leading to amniotes."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "anthracosaurus_russelli",
    "functions": [
     "jaws",
@@ -6435,7 +6435,7 @@
    "description": "The line of tetrapods leading to amniotes."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "desmatodon_hesperis",
    "functions": [
     "rib_breathing",
@@ -6551,7 +6551,7 @@
    "description": "Termites are social cockroaches."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "archaeothyris_florensis",
    "functions": [
     "amniotic_egg",
@@ -6579,7 +6579,7 @@
    "description": "Modern amphibians breathe partly through their skin."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "hylonomus_lyelli",
    "functions": [
     "amniotic_egg",
@@ -6883,7 +6883,7 @@
    "description": "Sea scorpions."
   },
   {
-   "from": "bipalium_kewense",
+   "from": "chancelloria_eros",
    "to": "gyrodactylus_salaris",
    "functions": [
     "budding",
@@ -6967,7 +6967,7 @@
    "description": "Winged insects: the first animals to fly."
   },
   {
-   "from": "eogyrinus_attheyi",
+   "from": "pholiderpeton_attheyi",
    "to": "seymouria_baylorensis",
    "functions": [
     "digits",
@@ -8857,7 +8857,7 @@
   },
   {
    "from": "eoraptor_lunensis",
-   "to": "plateosaurus_engelhardti",
+   "to": "plateosaurus_trossingensis",
    "functions": [
     "hindgut_fermentation",
     "air_sacs"
@@ -8888,7 +8888,7 @@
    "description": "Theropods were the hunting dinosaurs."
   },
   {
-   "from": "plateosaurus_engelhardti",
+   "from": "plateosaurus_trossingensis",
    "to": "riojasaurus_incertus",
    "functions": [
     "air_sacs",
@@ -9944,7 +9944,7 @@
    "description": "Theropods were the hunting dinosaurs."
   },
   {
-   "from": "plateosaurus_engelhardti",
+   "from": "plateosaurus_trossingensis",
    "to": "massospondylus_carinatus",
    "functions": [
     "air_sacs",
@@ -13380,7 +13380,7 @@
    "description": "Galeomorph sharks include the great hunters of the open sea."
   },
   {
-   "from": "otodus_megalodon",
+   "from": "striatolamia_macrota",
    "to": "carcharodon_hastalis",
    "functions": [
     "paired_fins",
@@ -13941,7 +13941,7 @@
   },
   {
    "from": "phenacodus_primaevus",
-   "to": "chalicotherium_grande",
+   "to": "anisodon_grande",
    "functions": [
     "hindgut_fermentation",
     "cusped_molars"
@@ -15280,7 +15280,7 @@
    "description": "Mites and ticks."
   },
   {
-   "from": "otodus_megalodon",
+   "from": "carcharodon_hastalis",
    "to": "carcharodon_carcharias",
    "functions": [
     "electroreceptors",

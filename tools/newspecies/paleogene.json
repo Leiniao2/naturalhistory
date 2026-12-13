@@ -298,7 +298,7 @@
         "expression": 0.6
       }
     ],
-    "description": "A colossal early whale from the middle Eocene of Peru, about 17-20 m long and possibly the heaviest animal that ever lived. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor. Its sheer bulk made it almost impossible to kill, but it was a slow, gentle giant."
+    "description": "A colossal early whale from the middle Eocene of Peru, about 17-20 m long and one of the heaviest animals ever. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor. Its weight is disputed: first put at up to 340 tonnes, it has since been re-estimated at roughly 60-114 tonnes or less, probably below the blue whale. Its sheer bulk made it almost impossible to kill, but it was a slow, gentle giant."
   },
   {
     "id": "carbonemys_cofrinii",
@@ -367,7 +367,7 @@
       "Savanna"
     ],
     "diet": "Herbivore",
-    "sizeCm": 700,
+    "sizeCm": 500,
     "startingPopulation": 10,
     "playable": true,
     "model": "Models/Species/UrtinotheriumIncisivum",
@@ -398,7 +398,7 @@
         "expression": 0.6
       }
     ],
-    "description": "One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, close in size to Paraceratherium. Long, pillar-like legs and a long neck let it browse treetops, and unlike its later relatives it kept a full set of front teeth. Its enormous size gave it huge stamina in a fight, but it had no horns and moved slowly."
+    "description": "One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, about 5 metres long, some two-thirds the length of Paraceratherium. Long, pillar-like legs and a long neck let it browse treetops, and unlike its later relatives it kept a full set of front teeth. Its enormous size gave it huge stamina in a fight, but it had no horns and moved slowly."
   },
   {
     "id": "dasornis_emuinus",

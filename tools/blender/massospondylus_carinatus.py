@@ -34,7 +34,7 @@ def extras(ctx):
         b = wr + Vector((-sx * 0.012, -0.01, -0.005))
         crisp.append((kit.cone(b, b + Vector((-sx * 0.025, -0.05, -0.035)), 0.013, sides=6), (0.14, 0.12, 0.10)))
     # gut: a deep belly
-    fused = [(nh.ellipsoid((0, -0.3, 0.86), (0.17, 0.3, 0.2), subdivisions=2), (0.5,) * 3)]
+    fused = [(nh.ellipsoid((0, -0.36, 0.84), (0.16, 0.36, 0.16), subdivisions=2), (0.5,) * 3)]
     return fused, crisp
 
 
@@ -42,8 +42,9 @@ SPEC = th.Spec(
     name="Massospondylus",
     paint=kit.paint(back=(0.42, 0.28, 0.16), flank=(0.66, 0.50, 0.32), belly=(0.92, 0.86, 0.70),
                     spots=(0.28, 0.17, 0.09), spot_scale=6.0, spot_amt=0.55),
-    body_len=0.6, body_hw=0.16, body_hh=0.22, tail_len=1.5, tail_lift=0.0,
-    neck_len=0.72, neck_angle=30, neck_r=0.06, head_len=0.18, head_h=0.09, head_w=0.055, snout_taper=0.4,
+    # Huene / Barrett skeletals, TD restoration: tail ~0.45-0.5 of length, long slender neck
+    body_len=0.74, body_hw=0.15, body_hh=0.2, tail_len=2.05, tail_lift=0.04,
+    neck_len=0.78, neck_angle=30, neck_r=0.052, head_len=0.18, head_h=0.09, head_w=0.055, snout_taper=0.4,
     head_pitch=-14, jaw_h=0.035, jaw_open=5, teeth=7, tooth_len=0.01, tooth_color=(0.9, 0.88, 0.78),
     thigh_r=0.15, shin_r=0.07, meta_r=0.04, toe_len=0.15, stride=0.12,
     arm_len=0.4, arm_r=0.04, fingers=4, finger_len=0.06,

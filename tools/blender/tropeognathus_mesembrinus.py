@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bmesh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
@@ -54,13 +55,36 @@ def make():
     f = fl.Flier(name="Tropeognathus", axis=axis, paint=body_paint, eye=(0.026, -0.27, 0.08, 0.009),
                  disp=cc.fuzz_disp(0.003, 60.0))
     f.blobs.append(((0.07, -0.06, 0.02), (0.06, 0.06, 0.04), True))
-    lead = [(0.06, -0.07, 0.02), (0.35, -0.13, 0.05), (0.60, -0.09, 0.06), (1.1, 0.0, 0.08), (1.7, 0.14, 0.12)]
-    trail = [(0.06, 0.15, 0.0), (0.30, 0.24, 0.02), (0.60, 0.22, 0.04), (1.1, 0.16, 0.07), (1.7, 0.15, 0.12)]
-    f.wings.append(fl.Wing(lead, trail, wing_col, thickness=0.014, nv=8, billow=0.02,
-                           bone=((0.36, 0.24, 0.16), 0.026)))
+    # long narrow soaring wing (8.3-8.7 m span, Kellner et al. 2013): leading edge forward to the
+    # wrist at ~0.35 of the half span, then the wing finger sweeps back to a pointed tip
+    lead = [(0.06, -0.07, 0.02), (0.35, -0.13, 0.05), (0.60, -0.10, 0.06), (1.05, -0.02, 0.08),
+            (1.42, 0.09, 0.10), (1.70, 0.24, 0.12)]
+    trail = [(0.06, 0.15, 0.0), (0.30, 0.24, 0.02), (0.60, 0.22, 0.04), (1.0, 0.20, 0.07),
+             (1.42, 0.22, 0.10), (1.70, 0.25, 0.12)]
+    wing = fl.Wing(lead, trail, wing_col, thickness=0.014, nv=8, billow=0.02,
+                   bone=((0.36, 0.24, 0.16), 0.026))
     f.tubes.append(([(0.06, 0.12, -0.01), (0.08, 0.24, -0.02), (0.08, 0.34, -0.02)], [0.024, 0.014, 0.009], True))
 
     def crisp(mb, f):
+        # wings added here rather than through f.wings: the membrane's top sheet is forced to
+        # face up (recalc_face_normals can turn this thin shell inside out) and it is
+        # flat-shaded so the bake displacement (~0.016, more than half the membrane's thickness)
+        # skips it instead of pushing the two sheets through each other (blotchy normal map)
+        for sx in (1, -1):
+            ld = cc.polyline([(sx * p[0], p[1], p[2]) for p in wing.lead], wing.n)
+            tr = cc.polyline([(sx * p[0], p[1], p[2]) for p in wing.trail], wing.n)
+            bm = cc.membrane(ld, tr, nv=wing.nv, thickness=wing.thickness, billow=wing.billow)
+            bm.normal_update()
+            # outward-facing check by signed volume (a plain sum of normal.z is ~0 for a thin
+            # two-sided sheet and picks a random sign): negative volume = inside out
+            if sum(fc.calc_center_median().dot(fc.normal) * fc.calc_area() for fc in bm.faces) < 0:
+                bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+            mb.add(bm, wing.color, smooth=False)
+            col, r = wing.bone
+            pts = cc.polyline([(sx * p[0], p[1], p[2]) for p in wing.lead], 16)
+            radii = [r * (1 - 0.8 * i / 15) for i in range(16)]
+            radii[-1] = 0.0
+            mb.add(nh.tube(pts, radii, sides=7), col)
         up = [((0, -0.42, 0.05), (0, -0.42, 0.06)), ((0, -0.48, 0.06), (0, -0.47, 0.11)),
               ((0, -0.54, 0.05), (0, -0.54, 0.10)), ((0, -0.59, 0.042), (0, -0.59, 0.05))]
         lo = [((0, -0.44, 0.03), (0, -0.44, 0.025)), ((0, -0.50, 0.028), (0, -0.50, -0.02)),

@@ -31,18 +31,20 @@ TOOTH = (0.94, 0.91, 0.80)
 SPEC = ich.IchthyosaurSpec(
     name="Temnodontosaurus",
     voxel=0.014, max_tris=20000,
-    snout_len=0.36, snout_r=0.040, snout_tip_r=0.010,
-    eye_r=0.062, head_h=0.095, head_w=0.078,
-    body_h=0.150, belly_k=1.05, body_w=0.125, y_max=-0.22, rear_k=0.70,
+    # skull ~0.2 of length with a long but robust rostrum; sclerotic ring ~25 cm across in a
+    # ~9 m animal (eye_r ~0.03 here), set in the skin rather than goggling out
+    snout_len=0.33, snout_r=0.054, snout_tip_r=0.016,
+    eye_r=0.042, head_h=0.10, head_w=0.08,
+    body_h=0.168, belly_k=1.05, body_w=0.125, y_max=-0.22, rear_k=0.70,
     y_ped=0.64, ped_h=0.028, ped_w=0.018,
     tail_bend=20.0, y_bend=0.52,
     fore=(-0.42, 0.30, 0.10), fore_shape=0.30, fore_droop=30.0, fore_sweep=40.0,
-    hind=(0.10, 0.24, 0.085), hind_shape=0.30, hind_droop=32.0, hind_sweep=42.0,
+    hind=(0.10, 0.28, 0.088), hind_shape=0.30, hind_droop=32.0, hind_sweep=42.0,
     dorsal=(0.02, 0.13, 0.26), dorsal_rake=0.6,
     fluke_up=0.30, fluke_down=0.32, fluke_sweep=0.28, fluke_chord=0.085, fluke_lunate=0.13,
     back=(0.11, 0.14, 0.20), flank=(0.32, 0.36, 0.42), belly=(0.86, 0.85, 0.80),
     fin=(0.09, 0.11, 0.15), mottle=(0.20, 0.23, 0.28), mottle_k=0.30, stripe=(0.12, 0.14, 0.18),
-    shade_line=-0.18, ring=(0.80, 0.74, 0.58), ring_plates=14,
+    shade_line=-0.18, ring=(0.42, 0.42, 0.40), ring_plates=14,
 )
 
 

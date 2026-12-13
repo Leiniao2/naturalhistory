@@ -48,9 +48,10 @@ def extras(ctx):
 SPEC = th.Spec(
     name="Torvosaurus",
     paint=paint,
-    body_len=0.66, body_hw=0.2, body_hh=0.28, tail_len=1.45,
-    neck_len=0.36, neck_angle=38, neck_r=0.105, head_len=0.56, head_h=0.2, head_w=0.11, snout_taper=0.38,
-    head_pitch=-6, jaw_h=0.085, jaw_open=16, teeth=11, tooth_len=0.045,
+    body_len=0.66, body_hw=0.2, body_hh=0.28, tail_len=1.85,
+    # horizontal megalosaurid carriage: head held a little above the hips, skull ~0.13 of length (1.2 m, "Elvis" CMC VP15575)
+    neck_len=0.36, neck_angle=22, neck_r=0.105, head_len=0.43, head_h=0.17, head_w=0.105, snout_taper=0.38,
+    head_pitch=-4, jaw_h=0.075, jaw_open=10, teeth=11, tooth_len=0.036,
     thigh_r=0.18, shin_r=0.09, meta_r=0.055, toe_len=0.18,
     arm_len=0.26, arm_r=0.06, fingers=3, finger_len=0.08,
     eye_color=(0.85, 0.45, 0.08), voxel=0.013,

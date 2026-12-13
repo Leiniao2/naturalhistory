@@ -31,11 +31,11 @@ def make():
     s = dn.DinoSpec(
         name="Gallimimus",
         paint=dn.make_paint(BACK, FLANK, BELLY, mottle=0.08),
-        hip_y=0.12, hip_z=0.66, body_len=0.36, torso_w=0.10, torso_h=0.12, belly=0.03, chest_dz=0.02,
-        tail_len=0.80, tail_r=0.55, tail_droop=-0.02,
-        neck_len=0.36, neck_rise=0.36, neck_r=0.032, neck_s=0.05,
-        head_len=0.14, head_h=0.035, head_w=0.03, snout_h=0.4, snout_w=0.45, snout_drop=0.02,
-        leg_r=0.06, knee_fwd=0.12, ankle_back=0.05, toes=3, toe_len=0.07, toe_r=0.014, claw=0.015, stride=0.10,
+        hip_y=0.12, hip_z=0.66, body_len=0.40, torso_w=0.10, torso_h=0.14, belly=0.04, chest_dz=0.02,
+        tail_len=1.06, tail_r=0.55, tail_droop=0.03,
+        neck_len=0.42, neck_rise=0.24, neck_r=0.032, neck_s=0.06,
+        head_len=0.12, head_h=0.035, head_w=0.03, snout_h=0.4, snout_w=0.45, snout_drop=0.02,
+        leg_r=0.075, knee_fwd=0.12, ankle_back=0.05, toes=3, toe_len=0.07, toe_r=0.014, claw=0.015, stride=0.10,
         arm_len=0.24, arm_r=0.016, fingers=3, finger_len=0.07, hand_claw=0.02,
         eye_r=0.012, eye_pos=(-0.035, 0.012, 0.9), eye_col=(0.30, 0.20, 0.08), fuzz=0.004, scales=0.0,
         voxel=0.008, max_tris=11000,
@@ -44,8 +44,7 @@ def make():
 
     def crisp(mb, s):
         dn.arm_vanes(mb, s, lambda co, n: WING, length=0.10, n=5)
-        dn.tail_fan(mb, s, lambda co, n: WING, u0=0.7, width=0.04)
-        mb.add(nh.ellipsoid((0, hb.y - 0.125, hb.z - 0.012), (0.014, 0.03, 0.012), subdivisions=2), BEAK)
+        mb.add(nh.ellipsoid((0, hb.y - 0.105, hb.z - 0.012), (0.014, 0.03, 0.012), subdivisions=2), BEAK)
     s.crisp = crisp
     return s
 

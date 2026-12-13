@@ -40,14 +40,15 @@ PER_SIDE = 6          # vertices along each face
 TENTACLES = 16
 
 
-def pyramid(height, r0, r1, rng):
-    """Four-sided tapering skeleton along +Z, apex at z = 0. Returns bmesh with its own colours."""
+def pyramid(height, r0, r1, rng, rings=RINGS, ribs=22):
+    """Four-sided tapering skeleton along +Z, apex at z = 0. Returns bmesh with its own colours.
+    `ribs` transverse ribs, each modelled by ~2 rings so they stand out in geometry."""
     bm = bmesh.new()
     col = bm.loops.layers.color.new("Col")
     n = PER_SIDE * 4
     rows, cols = [], []
-    for i in range(RINGS + 1):
-        t = i / RINGS
+    for i in range(rings + 1):
+        t = i / rings
         z = height * t
         r = r0 + (r1 - r0) * t ** 0.9
         ring, rc = [], []
@@ -59,8 +60,8 @@ def pyramid(height, r0, r1, rng):
             tan = Vector((-math.sin(a), math.cos(a), 0))
             # corners sunk in grooves, a faint groove down the face middle
             inset = 0.10 * math.exp(-((abs(u) - 1) / 0.12) ** 2) + 0.03 * math.exp(-(u / 0.08) ** 2)
-            rib = 0.5 + 0.5 * math.cos((z / height * 22 - abs(u) * 1.4) * math.pi)   # chevron ribs
-            k = 1.0 - inset + 0.015 * rib
+            rib = 0.5 + 0.5 * math.cos((z / height * ribs * 2 - abs(u) * 1.4) * math.pi)   # chevron ribs
+            k = 1.0 - inset + 0.03 * rib
             p = (nrm * r + tan * u * r) * k
             p.z = z
             ring.append(p)
@@ -72,7 +73,7 @@ def pyramid(height, r0, r1, rng):
         cols.append(rc)
     vs = [[bm.verts.new(p) for p in ring] for ring in rows]
     tip = bm.verts.new((0, 0, -r0 * 0.5))
-    for i in range(RINGS):
+    for i in range(rings):
         for j in range(n):
             jj = (j + 1) % n
             f = bm.faces.new([vs[i][j], vs[i][jj], vs[i + 1][jj], vs[i + 1][j]])
@@ -140,7 +141,10 @@ def build():
         m = Matrix.Translation(Vector((x, y, z))) @ Matrix.Rotation(math.radians(yaw), 4, "Z") \
             @ Matrix.Rotation(math.radians(tilt), 4, "X")
         r1 = 0.11 * h
-        bm = pyramid(h, 0.012, r1, rng)
+        # fine transverse ribs: ~35 per unit height (real: ~1 mm apart on 6-10 cm tests,
+        # Commons conulariid close-ups), 2 rings per rib
+        ribs = int(35 * h)
+        bm = pyramid(h, 0.012, r1, rng, rings=int(ribs * 2.0), ribs=ribs)
         nh.transform(bm, m)
         mb.add(bm, None)
         lappets(mb, m, h, r1, closed=not open_)

@@ -59,7 +59,7 @@ row_at, profile, Surface = ino.row_at, ino.profile, ino.Surface
 
 def tail_x(y):
     s = max(0.0, (y - 0.40) / 0.7)
-    return 0.07 * s * s
+    return 0.035 * s * s
 
 
 # short neck -> high shoulders, deep chest -> heavy barrel -> lower hips -> short thick tail
@@ -71,16 +71,20 @@ TORSO = [
     ((0.0, -0.06, 0.555), 0.252, 0.238),
     ((0.0, 0.14, 0.550), 0.230, 0.212),
     ((0.0, 0.30, 0.545), 0.192, 0.180),
-    ((tail_x(0.45), 0.45, 0.505), 0.142, 0.132),
-    ((tail_x(0.62), 0.62, 0.430), 0.092, 0.086),
-    ((tail_x(0.79), 0.79, 0.345), 0.058, 0.054),
-    ((tail_x(0.94), 0.94, 0.265), 0.032, 0.030),
-    ((tail_x(1.04), 1.04, 0.215), 0.014, 0.013),
-    ((tail_x(1.09), 1.09, 0.195), 0.0, 0.0),
+    # long, tapering tail (~0.4 of total length) drooping to near the ground (Benoit 3D model,
+    # D'Angelo lateral reconstruction)
+    ((tail_x(0.45), 0.45, 0.505), 0.142, 0.134),
+    ((tail_x(0.62), 0.62, 0.440), 0.092, 0.090),
+    ((tail_x(0.82), 0.82, 0.360), 0.062, 0.060),
+    ((tail_x(1.02), 1.02, 0.280), 0.044, 0.043),
+    ((tail_x(1.22), 1.22, 0.210), 0.031, 0.030),
+    ((tail_x(1.42), 1.42, 0.155), 0.023, 0.022),
+    ((tail_x(1.60), 1.60, 0.120), 0.011, 0.011),
+    ((tail_x(1.67), 1.67, 0.110), 0.0, 0.0),
 ]
 
 # The head is laid out at 1:1 below, then enlarged by HEAD_K about the back of the skull
-HEAD_K = 1.3
+HEAD_K = 1.15
 HEAD_PIVOT = Vector((0.0, -0.66, 0.66))
 
 
@@ -143,11 +147,12 @@ for _sx in (1, -1):
 
 def jugal_boss(sx):
     """The swollen jugal boss under the eye: bulges out sideways and curls up at its end."""
-    p = [P(sx * 0.105, -0.815, 0.640), P(sx * 0.165, -0.818, 0.648),
-         P(sx * 0.205, -0.814, 0.675), P(sx * 0.222, -0.806, 0.725)]
+    # a rounded lateral knob (skull photos, Benoit 3D model), not an upturned horn
+    p = [P(sx * 0.105, -0.815, 0.640), P(sx * 0.155, -0.818, 0.648),
+         P(sx * 0.185, -0.814, 0.662)]
     return [oriented(P(sx * 0.122, -0.815, 0.645), R((0.058, 0.070, 0.052))),
-            nh.tube(p, [0.052 * HEAD_K, 0.046 * HEAD_K, 0.037 * HEAD_K, 0.024 * HEAD_K], sides=16),
-            oriented(p[-1] + Vector((0, 0, 0.004)), R((0.028, 0.030, 0.028)))]
+            nh.tube(p, [0.052 * HEAD_K, 0.048 * HEAD_K, 0.040 * HEAD_K], sides=16),
+            oriented(p[-1], R((0.040, 0.046, 0.040)))]
 
 LEG_DATA = []   # (side, foot centre, toe angles, toe lengths, toe radius)
 
@@ -241,7 +246,7 @@ def sculpt(bm):
     for v in bm.verts:
         co, n = v.co, v.normal
         d = 0.0016 * (1.0 - nh.smoothstep(0.0, 0.5, noise.cell(co * 55.0)))
-        d += 0.0014 * noise.noise(co * 22.0)
+        d += 0.0007 * noise.noise(co * 22.0)
         bw = boss_weight(co)
         if bw > 0.0:                                     # rugose, pitted bone
             d += 0.004 * bw * (1.0 - nh.smoothstep(0.0, 0.45, noise.cell(co * 38.0)))
@@ -358,7 +363,7 @@ def build():
     claw_tips = toes(b)
     fused = b.fuse(voxel=0.0090, smooth=5, smooth_factor=0.5)
     sculpt(fused)
-    fused = decimate(fused, 20000)
+    fused = decimate(fused, 16500)
 
     jb = nh.MeshBuilder()
     jb.add(loft(densify(profile(JAW_ROWS, 0.95), 3), sides=18, power=2.3), FLANK)

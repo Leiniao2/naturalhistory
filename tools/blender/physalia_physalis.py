@@ -28,19 +28,19 @@ from mathutils import Matrix, Vector  # noqa: E402
 SEED = 11
 FLOAT_LENGTH = 1.0       # along Y
 FLOAT_RADII = (0.17, 0.15)  # x (width), z (height) at the fattest point
-TENTACLES = 9
-TENTACLE_LENGTH = (0.45, 0.85)
+TENTACLES = 10
+TENTACLE_LENGTH = (0.8, 1.38)
 
 FLOAT_LOW = (0.60, 0.72, 1.00)   # pale glassy blue near the water
 FLOAT_HIGH = (0.64, 0.40, 0.96)  # violet toward the crest
 FLOAT_SHINE = (0.90, 0.96, 1.00) # fake specular band along the upper flank
 CREST_BASE = (0.70, 0.55, 0.92)
 CREST_EDGE = (1.00, 0.38, 0.70)  # pink-magenta rim
-POLYP = (0.36, 0.42, 0.90)
+POLYP = (0.14, 0.22, 0.62)
 POLYP_TIP = (0.62, 0.45, 0.88)
-POLYP_TIPS = ((0.62, 0.45, 0.88), (0.86, 0.45, 0.80), (0.45, 0.62, 0.98))
-TENTACLE_ROOT = (0.25, 0.38, 0.90)
-TENTACLE_TIP = (0.55, 0.72, 0.98)
+POLYP_TIPS = ((0.30, 0.36, 0.85), (0.55, 0.35, 0.80), (0.20, 0.45, 0.90))
+TENTACLE_ROOT = (0.12, 0.28, 0.72)
+TENTACLE_TIP = (0.30, 0.62, 0.95)
 
 
 # ---------------------------------------------------------------- float shape
@@ -145,7 +145,7 @@ def make_crest(steps=34, thickness=0.012):
 
 def make_polyp(rng, root):
     """Short drooping polyp: a little tapered tube ending in a bulb."""
-    length = rng.uniform(0.06, 0.13)
+    length = rng.uniform(0.05, 0.16)
     lean = Vector((rng.uniform(-0.04, 0.04), rng.uniform(-0.04, 0.04), 0))
     pts = [root, root + lean * 0.4 + Vector((0, 0, -length * 0.5)), root + lean + Vector((0, 0, -length))]
     r = rng.uniform(0.014, 0.022)
@@ -167,18 +167,23 @@ def make_polyp(rng, root):
 
 
 def make_tentacle(rng, root):
+    """Fishing tentacle, contracted into a loose corkscrew (as in photos of stranded and
+    floating colonies) with bead-like nematocyst batteries along it."""
     length = rng.uniform(*TENTACLE_LENGTH)
-    n = 10
+    n = 44
     phase = rng.uniform(0, math.tau)
-    sway = rng.uniform(0.03, 0.06)
-    drift = Vector((rng.uniform(-0.12, 0.12), rng.uniform(0.0, 0.25), 0))  # trail back with the wind
+    coil = rng.uniform(0.025, 0.045)
+    turns = length / rng.uniform(0.09, 0.14)
+    drift = Vector((rng.uniform(-0.15, 0.15), rng.uniform(0.05, 0.35), 0))  # trail back with the wind
     pts, radii = [], []
     for i in range(n + 1):
         s = i / n
-        wave = math.sin(s * math.tau * 1.6 + phase) * sway * s
-        p = root + drift * s * s + Vector((wave, wave * 0.5, -length * s))
+        a = phase + s * turns * math.tau
+        r = coil * (0.4 + 0.6 * s)
+        p = root + drift * s * s + Vector((math.cos(a) * r, math.sin(a) * r, -length * s))
         pts.append(p)
-        radii.append(0.017 * (1.0 - s) ** 0.9 + 0.002 if i < n else 0.0)
+        bead = 1.0 + 0.45 * max(0.0, math.sin(s * turns * math.tau * 1.0 + phase)) ** 3
+        radii.append((0.014 * (1.0 - s) ** 0.7 + 0.004) * bead if i < n else 0.0)
     bm = nh.tube(pts, radii, sides=5, cap_end=False)
     top = root.z
 
@@ -194,16 +199,16 @@ def build():
 
     # underside: polyps clustered under the front two-thirds, tentacles from the same zone
     belly = []
-    for _ in range(32):
-        y = rng.uniform(-0.38, 0.18)
+    for _ in range(64):
+        y = rng.uniform(-0.36, 0.16)
         t = y / (FLOAT_LENGTH * 0.5)
         scale, drift, lift = _profile(t)
-        x = drift + rng.uniform(-0.6, 0.6) * FLOAT_RADII[0] * scale
+        x = drift + rng.uniform(-0.15, 0.75) * FLOAT_RADII[0] * scale   # zooids hang from one side
         belly.append(Vector((x, y, lift - FLOAT_RADII[1] * 0.75 * scale * 0.85)))
-    for root in belly[:24]:
+    for root in belly[:54]:
         parts.append(make_polyp(rng, root))
     for i in range(TENTACLES):
-        parts.append(make_tentacle(rng, belly[24 + i % 8]))
+        parts.append(make_tentacle(rng, belly[54 + i % 10]))
 
     # waterline: the float's underside sits at z = 0
     float_bm = parts[0][0]

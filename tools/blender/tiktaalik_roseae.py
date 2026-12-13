@@ -479,6 +479,9 @@ def render_extra(obj, path):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--views" in argv:  # named comparison views (model-iterate skill)
+        nh.run(build, NAME, ground=(0.36, 0.34, 0.26))
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()
     nh.export_fbx(obj, NAME)

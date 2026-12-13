@@ -31,7 +31,7 @@ RIB = (0.95, 0.93, 0.84)
 WINDOW = (0.52, 0.48, 0.38)
 INSIDE = (0.26, 0.22, 0.16)
 
-N_ARMS = 8
+N_ARMS = 9
 
 
 def lattice(co, n):
@@ -56,11 +56,12 @@ def build():
     for k in range(N_ARMS):
         a = k / N_ARMS * math.tau + 0.2
         d = Vector((math.cos(a), math.sin(a), 0))
-        L = 0.62 + 0.06 * math.sin(k * 2.3)
+        L = 0.74 + 0.07 * math.sin(k * 2.3)
         pts = [d * 0.12 + Vector((0, 0, zc)), d * 0.32 + Vector((0, 0, zc - 0.02)),
                d * (L * 0.80) + Vector((0, 0, zc - 0.10)), d * L + Vector((0, 0, 0.15)),
                d * (L + 0.04) + Vector((0, 0, 0.06))]
-        mb.add(nh.tube(pts, [0.15, 0.14, 0.12, 0.10, 0.08], sides=12), WALL)
+        # broad, flattened, blunt lobes (wider than deep, as in the Kentucky specimens)
+        mb.add(nh.tube(pts, [0.13, 0.13, 0.125, 0.12, 0.10], sides=14, scale_xy=(1.2, 0.8)), WALL)
     fused = mb.fuse(voxel=0.02, smooth=6, max_tris=9000)
     out = nh.MeshBuilder()
     out.add(fused, lattice)

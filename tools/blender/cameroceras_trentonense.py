@@ -39,8 +39,8 @@ FLESH_LIGHT = (0.80, 0.60, 0.48)
 HOOD = (0.42, 0.28, 0.20)
 
 LENGTH = 1.85
-R_AP = 0.15
-R_APEX = 0.045
+R_AP = 0.095       # L/D ~10: C. turrisoides ~2 m x 17 cm, C. hennepini ~1.2 m x 10 cm (L/D ~12)
+R_APEX = 0.020
 HALTS = (0.12, 0.31, 0.52)   # growth halts (shallow constrictions with darker lines)
 
 
@@ -78,8 +78,8 @@ def build():
         v.co.x *= k
         v.co.z *= k
     mb.add(bm, None)
-    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=24, arm_len=1.7, arm_r=0.11,
-                 hood=True, hood_col=HOOD, eye_r=0.24, spot=(0.36, 0.20, 0.15), curl=0.2,
+    oc.soft_body(mb, 0.0, r * 0.98, FLESH, FLESH_LIGHT, arms=10, arm_len=3.0, arm_r=0.17,
+                 hood=False, hood_col=HOOD, eye_r=0.30, spot=(0.36, 0.20, 0.15), curl=0.2,
                  spread=0.35, droop=0.45)
     obj = mb.to_object("Cameroceras", roughness=0.5)
     oc.centre(obj)

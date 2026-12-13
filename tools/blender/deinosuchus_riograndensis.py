@@ -36,10 +36,12 @@ def make():
         hip_y=0.25, hip_z=0.15, body_len=0.55, torso_w=0.17, torso_h=0.10, belly=0.0,
         tail_len=0.85, tail_r=0.85, tail_droop=-0.04, tail_flat=0.45,
         neck_len=0.10, neck_rise=0.01, neck_r=0.075, neck_s=0.0,
-        head_rows=[(0.0, 0.0, 0.10, 0.055), (-0.10, -0.005, 0.085, 0.045), (-0.22, -0.012, 0.06, 0.03),
-                   (-0.34, -0.015, 0.05, 0.024), (-0.42, -0.015, 0.058, 0.026), (-0.47, -0.017, 0.035, 0.018),
-                   (-0.49, -0.018, 0.0, 0.0)],
-        head_len=0.49, head_h=0.055, head_w=0.10, jaw=True, jaw_open=8, jaw_h=0.45, teeth=10, tooth_len=0.02,
+        # skull ~1.3-1.5 m on ~10 m (0.14-0.15 of length; Cossette & Brochu 2020), broad alligator-like
+        # snout (width ~0.5 of skull length at the back) ending in a bulbous premaxillary tip
+        head_rows=[(0.0, 0.0, 0.085, 0.052), (-0.06, -0.005, 0.075, 0.043), (-0.13, -0.012, 0.062, 0.031),
+                   (-0.20, -0.015, 0.052, 0.025), (-0.25, -0.015, 0.057, 0.026), (-0.285, -0.017, 0.042, 0.019),
+                   (-0.30, -0.018, 0.0, 0.0)],
+        head_len=0.30, head_h=0.052, head_w=0.085, jaw=True, jaw_open=8, jaw_h=0.45, teeth=8, tooth_len=0.02,
         leg_type="sprawl", leg_r=0.045, toes=4, toe_len=0.06, toe_r=0.013, claw=0.015, stride=0.05,
         fore="leg", fore_type="sprawl", arm_r=0.035, fore_toes=5, shoulder_dy=0.05,
         eye_r=0.015, eye_pos=(-0.04, 0.045, 0.5), eye_col=(0.75, 0.62, 0.2), scales=0.003, voxel=0.01,

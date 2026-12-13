@@ -31,6 +31,7 @@ from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_early_fish as ef  # noqa: E402
 import nh_dev_fish as df  # noqa: E402
+import titanichthys_agassizi as ta  # noqa: E402  (aerofoil fins: foil, crescent)
 
 NAME = "Eusthenopteron"
 
@@ -47,20 +48,22 @@ FIN = (0.40, 0.36, 0.22)
 FIN_EDGE = (0.66, 0.58, 0.38)
 RAY = (0.20, 0.18, 0.10)
 
+# Slender torpedo (Tamura restoration, AMNH and Miguasha models): depth ~0.14 of the
+# length, width ~0.85 of the depth, head ~0.21 of the length with a fairly pointed snout.
 PROF = ef.Profile([
-    (-0.80, 0.010, 0.018, 0.012, -0.010),
-    (-0.76, 0.050, 0.060, 0.048, -0.008),
-    (-0.68, 0.085, 0.095, 0.080, -0.004),
-    (-0.56, 0.110, 0.122, 0.108, 0.000),
-    (-0.40, 0.118, 0.135, 0.125, 0.004),
-    (-0.20, 0.108, 0.130, 0.120, 0.004),
-    (0.00, 0.090, 0.112, 0.102, 0.004),
-    (0.20, 0.064, 0.082, 0.074, 0.004),
-    (0.36, 0.042, 0.052, 0.048, 0.004),
-    (0.55, 0.024, 0.028, 0.026, 0.004),
-    (0.72, 0.012, 0.014, 0.013, 0.004),
-    (0.80, 0.002, 0.003, 0.003, 0.004),
-], power=lambda y: 2.4 if y < -0.45 else 2.1)
+    (-0.80, 0.008, 0.010, 0.008, -0.010),
+    (-0.77, 0.032, 0.030, 0.026, -0.009),
+    (-0.70, 0.058, 0.056, 0.050, -0.005),
+    (-0.58, 0.084, 0.088, 0.080, 0.000),
+    (-0.42, 0.094, 0.108, 0.100, 0.002),
+    (-0.22, 0.090, 0.110, 0.102, 0.002),
+    (0.00, 0.076, 0.094, 0.088, 0.002),
+    (0.20, 0.056, 0.068, 0.064, 0.002),
+    (0.36, 0.040, 0.048, 0.045, 0.002),
+    (0.55, 0.024, 0.028, 0.026, 0.002),
+    (0.72, 0.011, 0.013, 0.012, 0.002),
+    (0.80, 0.002, 0.003, 0.003, 0.002),
+], power=lambda y: 2.3 if y < -0.45 else 2.05)
 
 Y_HEAD = -0.46
 
@@ -92,36 +95,52 @@ def lobe_paint(t, co):
 
 
 def fins(mb):
+    """Tristichopterid fin set placed as in Eusthenopteron (Jarvik 1980; Tamura): first
+    dorsal above the pelvics at ~57-63 % of the length, second dorsal and anal opposite each
+    other at ~70-80 %, all pointed and swept; symmetrical three-lobed tail; pointed,
+    leaf-shaped lobed pectoral and pelvic fins. Aerofoil sections (ta.foil)."""
     rays = lambda n: ef.ray_color(FIN, RAY, FIN_EDGE, n)  # noqa: E731
-    # dorsal fins far back; anal fin opposite the second dorsal
-    df.web(mb, PROF, -0.04, 0.08, lambda u: (0.05 * u + 0.03, 0.075 * df.bump(u, 0.6, 0.15) + 0.006), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
-    df.web(mb, PROF, 0.20, 0.31, lambda u: (0.05 * u + 0.03, 0.09 * df.bump(u, 0.6, 0.15) + 0.006), rays(4),
-           side=1, n=ef.ray_cols(4), rows=2)
-    df.web(mb, PROF, 0.20, 0.31, lambda u: (0.05 * u + 0.03, -0.09 * df.bump(u, 0.6, 0.15) - 0.006), rays(4),
-           side=-1, n=ef.ray_cols(4), rows=2)
-    # three-lobed tail: equal upper and lower lobes, then a small central lobe
+    fpaint = lambda n: (lambda s_, c, co: rays(n)(c, s_, co))  # noqa: E731
+    up = Vector((0, 0, 1))
+    for y0, y1, h, sw, sgn in ((0.09, 0.21, 0.115, 0.17, 1), (0.29, 0.41, 0.125, 0.18, 1),
+                               (0.30, 0.42, 0.115, 0.17, -1)):
+        z0 = PROF.top(y0) - 0.010 if sgn > 0 else PROF.bot(y0) + 0.010
+        z1 = PROF.top(y1) - 0.010 if sgn > 0 else PROF.bot(y1) + 0.010
+        lead, trail = ta.crescent(h, 0.02, 0.035, y1 - y0, sw)
+        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), up * sgn, lead, trail,
+                lambda q: 0.020 * (1 - q) + 0.004, fpaint(5), ns=9, nc=8)
+    # tail: equal pointed, swept upper and lower lobes, the axis running on into a small
+    # central lobe (trifurcate tail)
+    for sgn in (1, -1):
+        y0, y1 = 0.44, 0.71
+        z0 = PROF.top(y0) - 0.006 if sgn > 0 else PROF.bot(y0) + 0.006
+        z1 = PROF.top(y1) - 0.003 if sgn > 0 else PROF.bot(y1) + 0.003
+        lead, trail = ta.crescent(0.190, 0.02, 0.06, y1 - y0, 0.37)
+        ta.foil(mb, Vector((0, y0, z0)), Vector((0, y1 - y0, z1 - z0)), up * sgn, lead, trail,
+                lambda q: 0.020 * (1 - q) + 0.004, fpaint(9), ns=10, nc=12)
     for side in (1, -1):
-        df.web(mb, PROF, 0.40, 0.66,
-               lambda u, s=side: (0.10 * u, s * (0.15 * df.bump(u, 0.9, 0.05) * (1 - 0.25 * u) + 0.005)), rays(8),
-               side=side, n=ef.ray_cols(8), rows=3)
-        df.web(mb, PROF, 0.645, 0.80, lambda u, s=side: (0.03, s * (0.05 * df.bump(u, 0.6) + 0.003)), rays(3),
-               side=side, n=ef.ray_cols(3), rows=2)
+        df.web(mb, PROF, 0.66, 0.80, lambda u, s=side: (0.03 * u, s * (0.040 * df.bump(u, 0.6, 0.1) + 0.003)),
+               rays(3), side=side, n=ef.ray_cols(3), rows=2)
     for s in (1, -1):
-        df.lobed_fin(mb, PROF, s, -0.42, -0.9, (0.55, 0.65, -0.45), 0.24, 0.032, lobe_paint, rays(5),
-                     web_w=0.06, cols=ef.ray_cols(5))
-        df.lobed_fin(mb, PROF, s, 0.00, -1.25, (0.45, 0.8, -0.4), 0.17, 0.024, lobe_paint, rays(4),
-                     web_w=0.045, cols=ef.ray_cols(4))
+        for y, ang, dv, lobe_l, r0, span, c0 in ((-0.43, -0.85, (0.62, 0.60, -0.38), 0.08, 0.026, 0.19, 0.09),
+                                                 (0.08, -1.25, (0.45, 0.72, -0.42), 0.06, 0.020, 0.15, 0.075)):
+            root = PROF.point(y, ang, -0.004)
+            root.x *= s
+            d = Vector((dv[0] * s, dv[1], dv[2])).normalized()
+            ef.lobe(mb, root, root + d * lobe_l, r0, lobe_paint, sides=8, flat=0.55)
+            lead, trail = ta.crescent(span, 0.02, -0.03, c0, c0 * 0.55)
+            ta.foil(mb, root + d * 0.012 - Vector((0, 0.012, 0)), Vector((0, 1, 0)), d, lead, trail,
+                    lambda q: 0.013 * (1 - q) + 0.003, fpaint(5), ns=9, nc=8)
 
 
 def build():
     mb = nh.MeshBuilder()
     ef.head_shell(mb, PROF, Y_HEAD, head_color, ny=16, na=26, grow=0.004)
-    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 44, 20, scale_color, lift=0.004, fade_y=(0.45, 0.75))
+    ef.scale_shell(mb, PROF, Y_HEAD - 0.02, 0.78, 48, 22, scale_color, lift=0.004, fade_y=(0.45, 0.75))
     fins(mb)
     ef.mouth_line(mb, PROF, -0.79, -0.58, mouth_z, MOUTH, grow=0.005)
     df.teeth(mb, PROF, -0.78, -0.62, mouth_z, 5, 0.014, TOOTH)
-    ef.surface_eye(mb, PROF, -0.66, 0.45, 0.028, (0.9, -0.3, 0.3), iris=(0.70, 0.55, 0.22))
+    ef.surface_eye(mb, PROF, -0.67, 0.50, 0.024, (0.9, -0.3, 0.3), iris=(0.70, 0.55, 0.22))
     return df.finish(mb, NAME)
 
 

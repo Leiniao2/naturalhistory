@@ -26,9 +26,9 @@ SPEC = sf.Spec(
     name="BirkeniaElegans",
     rows=[(-0.80, 0.010, 0.015, 0.015, 0.00), (-0.74, 0.045, 0.07, 0.06, 0.0), (-0.62, 0.07, 0.12, 0.10, 0.0),
           (-0.40, 0.08, 0.16, 0.13, 0.0), (-0.10, 0.075, 0.16, 0.13, -0.01), (0.20, 0.06, 0.12, 0.10, -0.03),
-          (0.40, 0.045, 0.08, 0.07, -0.06), (0.60, 0.025, 0.045, 0.04, -0.11), (0.80, 0.004, 0.006, 0.006, -0.19)],
+          (0.40, 0.045, 0.08, 0.07, -0.045), (0.60, 0.028, 0.055, 0.05, -0.08), (0.80, 0.004, 0.006, 0.006, -0.13)],
     power=2.0, skin="scales", stations=40, around=18, head_back=-0.60,
-    tail="hypo", tail_y0=0.36, tail_main=0.20, tail_minor=0.05,
+    tail="fork", tail_y0=0.46, tail_main=0.13, tail_minor=0.035,   # forked-looking hypocercal tail (Ritchie; Blom et al.)
     spines=[(0.10, -1.4, (0.02, 0.10, -0.06), 0.010)],
     scutes=(-0.45, 0.34, 11, 0.04), gills=(-0.56, -0.38, 8, -0.15, 0.012),
     eye_y=-0.68, eye_a=0.2, eye_r=0.028, mouth=(-0.80, -0.74, 0.0),
@@ -36,5 +36,18 @@ SPEC = sf.Spec(
     fin=(0.36, 0.38, 0.30), fin_edge=(0.62, 0.62, 0.52), ray=(0.20, 0.20, 0.15),
 )
 
+LENGTH_M = 0.10   # sizeCm 10
+
+
+def build():
+    obj = sf.build(SPEC)
+    vs = obj.data.vertices
+    ys = [v.co.y for v in vs]
+    k = LENGTH_M / (max(ys) - min(ys))
+    for v in vs:
+        v.co *= k
+    return obj
+
+
 if __name__ == "__main__":
-    nh.run(lambda: sf.build(SPEC), SPEC.name, **sf.PREVIEW)
+    nh.run(build, SPEC.name, **sf.PREVIEW)

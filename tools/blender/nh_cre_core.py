@@ -152,8 +152,7 @@ def ribbon(pairs, thickness=0.008, normal_hint=Vector((0, 0, 1))):
         bm.faces.new([top[i][1], top[i + 1][1], bot[i + 1][1], bot[i][1]])
     bm.faces.new([top[0][0], top[0][1], bot[0][1], bot[0][0]])
     bm.faces.new([top[-1][0], bot[-1][0], bot[-1][1], top[-1][1]])
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return bm
+    return nh.outward(bm)  # (recalc alone could turn this thin strip inside out: flipped bake)
 
 
 def membrane(lead, trail, nu=None, nv=8, thickness=0.012, billow=0.0, normal_hint=Vector((0, 0, 1))):
@@ -199,8 +198,7 @@ def membrane(lead, trail, nu=None, nv=8, thickness=0.012, billow=0.0, normal_hin
             bm.faces.new([grid["t", a[0], a[1]], grid["b", a[0], a[1]], grid["b", b[0], b[1]], grid["t", b[0], b[1]]])
         except ValueError:
             pass
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return bm
+    return nh.outward(bm)  # (recalc alone could turn this thin sheet inside out: flipped bake)
 
 
 def bezier_pts(p0, p1, p2, n):

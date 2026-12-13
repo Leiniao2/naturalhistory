@@ -156,6 +156,7 @@ namespace NaturalHistory.World
         private static readonly int FlapZoneId = Shader.PropertyToID("_FlapZone");
         private static readonly int StrideLegsId = Shader.PropertyToID("_StrideLegs");
         private static readonly int StrideModeId = Shader.PropertyToID("_StrideMode");
+        private static readonly int StrideLegPosId = Shader.PropertyToID("_StrideLegPos");
         public static readonly int CreatureId    = Shader.PropertyToID("_Creature");
 
         // MapFeature's _Creature for an animal's mesh: x 1 (its own shadow is softened), y / z 1 when
@@ -1280,6 +1281,12 @@ namespace NaturalHistory.World
                     float hip  = female && def.femaleMapHip > 0f ? def.femaleMapHip : def.mapHip;
                     float hipY = b.min.y + (hip > 0f ? hip : 0.45f) * b.size.y;
                     block.SetVector(StrideLegsId, new Vector4(hipY, hipY - b.min.y, b.min.z, b.max.z));
+                    // where the legs are along the body, for long necks and tails (mapLegFront / mapLegRear,
+                    // from the snout); the shader's z runs from the tail (min) to the snout (max). Unset: the
+                    // pairs stay evenly spaced over the whole length, as before
+                    block.SetVector(StrideLegPosId, def.mapLegFront > 0f && def.mapLegRear > def.mapLegFront
+                        ? new Vector4(1f - def.mapLegRear, 1f - def.mapLegFront, def.mapLegBand > 0f ? def.mapLegBand : 0.2f, 1f)
+                        : Vector4.zero);
                     block.SetVector(StrideModeId, new Vector4(def.mapLegs > 0 ? def.mapLegs : 2, gait == ColonyGait.Hop ? 1f : 0f, 0f, 0f));
                     member.strideAmplitude = gait == ColonyGait.Hop ? HopStride : WalkStride;
                     member.legPairs        = def.mapLegs > 0 ? def.mapLegs : 2;

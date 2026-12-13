@@ -29,7 +29,7 @@ SPEC = eu.Spec(
     y_front=-0.78, y_pro=-0.50, pro_wf=0.16, pro_wb=0.19, pro_round=0.25, pro_h=0.05,
     pre_len=0.76, pre_w=[0.20, 0.235, 0.255, 0.26, 0.245, 0.22, 0.18], pre_h=0.06,
     post_len=0.42, post_w=[0.12, 0.105, 0.095, 0.088, 0.084], telson="paddle", telson_len=0.42, telson_w=0.15,
-    eye="marginal", eye_x=0.82, eye_y=0.10, eye_size=1.15, chelicera="giant", claw_len=0.56,
+    eye="marginal", eye_x=0.82, eye_y=0.10, eye_size=1.15, chelicera="giant", claw_len=0.42,
     legs=[L(0.15, 0.20, -45, 0, 0, 0.017), L(0.35, 0.23, -25, 0, 0, 0.018),
           L(0.55, 0.25, 0, 0, 0, 0.019), L(0.72, 0.27, 20, 0, 0, 0.020),
           L(0.90, 0.24, 5, 0, 0.0, 0.034, paddle=0.40)],

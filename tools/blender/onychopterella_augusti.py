@@ -26,13 +26,18 @@ L = eu.LegSpec
 
 SPEC = eu.Spec(
     name="OnychopterellaAugusti",
-    y_front=-0.74, y_pro=-0.48, pro_wf=0.12, pro_wb=0.13, pro_round=0.30, pro_h=0.045,
-    pre_len=0.64, pre_w=[0.135, 0.15, 0.155, 0.15, 0.14, 0.12, 0.10], pre_h=0.05,
-    post_len=0.46, post_w=[0.07, 0.062, 0.056, 0.050, 0.046], telson="spike", telson_len=0.50, telson_w=0.024,
-    eye="kidney", eye_x=0.45, eye_y=0.42, eye_size=0.7, chelicera="small",
-    legs=[L(0.15, 0.20, -55, 3, 0.05, 0.016), L(0.32, 0.24, -35, 3, 0.05, 0.017),
-          L(0.50, 0.26, -12, 3, 0.05, 0.018), L(0.70, 0.36, 25, 0, 0.0, 0.018),
-          L(0.88, 0.22, 12, 0, 0.0, 0.026, paddle=0.36)],
+    # proportions from the Braddy et al. 1995 restoration (Wikipedia), fractions of the total
+    # length incl. telson: horseshoe prosoma ~0.24 long and about as wide; broad preabdomen
+    # (max width ~0.34 L); postabdomen ~0.21 L; short styliform telson ~0.16 L.
+    y_front=-0.78, y_pro=-0.36, pro_wf=0.21, pro_wb=0.25, pro_round=0.45, pro_h=0.06,
+    pre_len=0.64, pre_w=[0.26, 0.30, 0.32, 0.31, 0.28, 0.24, 0.20], pre_h=0.065,
+    post_len=0.40, post_w=[0.16, 0.14, 0.125, 0.11, 0.10], telson="spike", telson_len=0.30, telson_w=0.045,
+    eye="kidney", eye_x=0.55, eye_y=0.36, eye_size=0.9, chelicera="small",
+    # II-IV short and spiny (grasping), V a longer walking leg, VI a narrow swimming paddle
+    # tipped by a small claw-like distal podomere (the "clawed wing" of the name)
+    legs=[L(0.18, 0.22, -45, 3, 0.04, 0.020), L(0.36, 0.26, -25, 3, 0.04, 0.021),
+          L(0.54, 0.28, -5, 3, 0.04, 0.022), L(0.72, 0.40, 30, 1, 0.02, 0.022),
+          L(0.88, 0.40, 40, 0, 0.0, 0.030, paddle=0.30, paddle_shape="oar", paddle_width=0.26)],
     shell=(0.30, 0.28, 0.17), shell_dark=(0.16, 0.15, 0.09), rim=(0.56, 0.52, 0.34),
     under=(0.58, 0.54, 0.38), leg=(0.40, 0.36, 0.22), leg_dark=(0.24, 0.21, 0.12), spine=(0.76, 0.70, 0.50),
 )

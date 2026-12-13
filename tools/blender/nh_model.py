@@ -328,6 +328,19 @@ def tube(points, radii, sides=8, cap_start=True, cap_end=True, scale_xy=None):
     return bm
 
 
+def outward(bm):
+    """Turns a closed shell's faces to point outward. recalc_face_normals alone can turn a very
+    thin shell (wing and sail membranes, fins: thickness << size) inside out; the bake then hits
+    the far side and the normal map comes out flipped (dark or olive membranes). The signed
+    volume (sum of centre . normal * area over a closed shell) is positive when it faces out."""
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.normal_update()
+    if sum(f.calc_center_median().dot(f.normal) * f.calc_area() for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+        bm.normal_update()
+    return bm
+
+
 def flat_panel(outline, thickness=0.01):
     """Thin extruded slab from a closed XY outline (list of (x, y, z) points) - wings, fins."""
     bm = bmesh.new()
@@ -340,8 +353,7 @@ def flat_panel(outline, thickness=0.01):
         j = (i + 1) % n
         bm.faces.new([top[i], bot[i], bot[j], top[j]])
     bmesh.ops.triangulate(bm, faces=bm.faces)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return bm
+    return outward(bm)
 
 
 # ---------------------------------------------------------------- jaws
@@ -554,6 +566,17 @@ def render_preview(obj, path, background=(0.03, 0.12, 0.16), ground=None,
         bpy.ops.render.render(write_still=True)
 
 
+def _hinge_uv(mesh, uv):
+    """The hinge stored in the "Jaw" UVs. Once nh_quality has run, only the jaw's own loops
+    (vertex alpha 0.45..0.995) still hold it: the rest carry the detail UVs."""
+    col = mesh.color_attributes.get("Col")
+    if col is not None and col.domain == "CORNER":
+        for i, c in enumerate(col.data):
+            if 0.45 < c.color[3] < 0.995:
+                return tuple(uv.data[i].uv)
+    return tuple(uv.data[0].uv)
+
+
 def jaw_hinge(obj):
     """The marked jaw's hinge (mark_jaw) as a point on the object, or None."""
     mesh = obj.data
@@ -563,7 +586,7 @@ def jaw_hinge(obj):
     vs = [v.co for v in mesh.vertices]
     fwd = [-p.y for p in vs]
     zs = [p.z for p in vs]
-    hf, hu = uv.data[0].uv
+    hf, hu = _hinge_uv(mesh, uv)
     return Vector((0.0, -(min(fwd) + hf * (max(fwd) - min(fwd))), min(zs) + hu * (max(zs) - min(zs))))
 
 
@@ -578,7 +601,7 @@ def open_jaw_preview(obj, angle):
     vs = [v.co for v in mesh.vertices]
     fwd = [-p.y for p in vs]
     zs = [p.z for p in vs]
-    hf, hu = uv.data[0].uv
+    hf, hu = _hinge_uv(mesh, uv)
     hF = min(fwd) + hf * (max(fwd) - min(fwd))
     hz = min(zs) + hu * (max(zs) - min(zs))
     weight = {}

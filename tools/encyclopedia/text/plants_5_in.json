@@ -339,8 +339,8 @@
   "commonName": "Ctenis",
   "scientificName": "Ctenis",
   "group": "Cycad",
-  "firstAge": "Jurassic",
-  "lastAge": "Cretaceous",
+  "firstAge": "Triassic",
+  "lastAge": "Paleogene",
   "layer": "canopy",
   "terrains": [
    "Rainforest",

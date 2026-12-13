@@ -33,9 +33,9 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 
-VOXEL = 0.031           # body remesh resolution (sets the triangle budget)
-JAW_VOXEL = 0.022
-JAW_OPEN = math.radians(15)
+VOXEL = 0.021           # body remesh resolution (sets the triangle budget)
+JAW_VOXEL = 0.018
+JAW_OPEN = math.radians(10)
 
 BACK = (0.15, 0.19, 0.23)      # dark slate along the spine
 FLANK = (0.27, 0.32, 0.37)     # blue-grey flank
@@ -49,7 +49,7 @@ EYE = (0.03, 0.03, 0.04)
 GILL = (0.10, 0.12, 0.14)
 
 Y_TIP, Y_PED = -1.22, 0.80     # snout tip, end of the caudal peduncle
-Y_MOUTH, Y_HINGE = -1.04, -0.52
+Y_MOUTH, Y_HINGE = -1.10, -0.84   # jaw hinge at ~16% TL (Shimada 2025 / Cooper 2022 skeletals)
 
 
 # ---------------------------------------------------------------- body profile
@@ -84,18 +84,33 @@ def _interp(table, y):
     return vs[-1]
 
 
-HALF_W = [(-1.22, 0.02), (-1.16, 0.12), (-1.05, 0.21), (-0.85, 0.30), (-0.62, 0.35), (-0.35, 0.38),
-          (-0.05, 0.36), (0.20, 0.30), (0.42, 0.20), (0.62, 0.115), (0.80, 0.09)]
-HALF_H_TOP = [(-1.22, 0.02), (-1.16, 0.11), (-1.05, 0.19), (-0.85, 0.28), (-0.6, 0.37), (-0.32, 0.43),
-              (-0.05, 0.41), (0.20, 0.33), (0.42, 0.21), (0.62, 0.10), (0.80, 0.075)]
-HALF_H_BOT = [(-1.22, 0.02), (-1.16, 0.09), (-1.05, 0.17), (-0.85, 0.26), (-0.6, 0.34), (-0.32, 0.40),
-              (-0.05, 0.38), (0.20, 0.30), (0.42, 0.19), (0.62, 0.09), (0.80, 0.07)]
-CENTER_Z = [(-1.22, 0.03), (-0.9, 0.02), (-0.4, 0.0), (0.2, 0.0), (0.8, 0.02)]
+# Profile measured on two skeletal reconstructions (Cooper et al. 2022-style and Shimada et
+# al. 2025, Wikimedia), TL 2.42 units: max depth ~0.19-0.20 TL (TL:depth ~5.1), max width
+# ~0.19 TL just behind the head (head broader than deep), slender caudal peduncle.
+HALF_W = [(-1.22, 0.03), (-1.19, 0.070), (-1.13, 0.118), (-1.05, 0.160), (-0.94, 0.198), (-0.80, 0.222),
+          (-0.66, 0.236), (-0.50, 0.242), (-0.30, 0.236), (-0.10, 0.218), (0.10, 0.188), (0.30, 0.140),
+          (0.45, 0.100), (0.60, 0.070), (0.72, 0.050), (0.80, 0.042)]
+HALF_H_TOP = [(-1.22, 0.025), (-1.19, 0.058), (-1.13, 0.094), (-1.05, 0.126), (-0.94, 0.158), (-0.80, 0.186),
+              (-0.66, 0.212), (-0.50, 0.234), (-0.32, 0.246), (-0.12, 0.234), (0.10, 0.190), (0.30, 0.140),
+              (0.45, 0.090), (0.60, 0.055), (0.72, 0.036), (0.80, 0.032)]
+HALF_H_BOT = [(-1.22, 0.02), (-1.19, 0.050), (-1.13, 0.086), (-1.05, 0.118), (-0.94, 0.150), (-0.80, 0.176),
+              (-0.66, 0.200), (-0.50, 0.220), (-0.32, 0.228), (-0.12, 0.216), (0.10, 0.176), (0.30, 0.128),
+              (0.45, 0.085), (0.60, 0.052), (0.72, 0.034), (0.80, 0.030)]
+CENTER_Z = [(-1.22, 0.012), (-0.9, 0.006), (-0.4, 0.0), (0.2, 0.0), (0.8, 0.01)]
 
 
-def w(y): return _interp(HALF_W, y)
-def ht(y): return _interp(HALF_H_TOP, y)
-def hb(y): return _interp(HALF_H_BOT, y)
+# User decision: follow the slimmer Shimada et al. 2025 trunk (TL:depth ~5.6). The tables above
+# give ~5.2, so the trunk is slimmed behind the head; the blunt head keeps its bulk.
+SLIM_DEPTH, SLIM_WIDTH = 0.92, 0.95
+
+
+def _slim(y, k):
+    return 1.0 + (k - 1.0) * nh.smoothstep(-1.05, -0.75, y)
+
+
+def w(y): return _interp(HALF_W, y) * _slim(y, SLIM_WIDTH)
+def ht(y): return _interp(HALF_H_TOP, y) * _slim(y, SLIM_DEPTH)
+def hb(y): return _interp(HALF_H_BOT, y) * _slim(y, SLIM_DEPTH)
 def zc(y): return _interp(CENTER_Z, y)
 
 
@@ -104,7 +119,7 @@ def palate(y):
     return nh.smoothstep(Y_MOUTH - 0.03, Y_MOUTH + 0.05, y) * (1.0 - nh.smoothstep(Y_HINGE - 0.04, Y_HINGE + 0.08, y))
 
 
-PALATE_HB = 0.34  # fraction of the full belly depth left under the head where the jaw sits
+PALATE_HB = 0.48  # fraction of the full belly depth left under the head where the jaw sits
 
 
 def hb_head(y):
@@ -191,14 +206,31 @@ def midline_frame(u, v):  # u = y, v = z, fin in the x = 0 plane
     return Vector((0.0, u, v)), Vector((1.0, 0.0, 0.0))
 
 
+def aerofoil(pts, n_lead, t_lead, t_trail, root_v=None, tip_v=None, t_tip=None, axis=1):
+    """Per-point thickness for a fin outline: the first n_lead points (the leading edge) are thick,
+    the rest (the trailing edge) thin, so the remeshed fin has a rounded front and a tapered
+    back; optionally thinning toward the tip along `axis` as well."""
+    out = []
+    for i, p in enumerate(pts):
+        t = t_lead if i < n_lead else t_trail
+        if root_v is not None:
+            k = max(0.0, min(1.0, (abs(p[axis]) - root_v) / (tip_v - root_v)))
+            t = t + (min(t, t_tip) - t) * k
+        out.append(t)
+    return out
+
+
 def first_dorsal():
-    base_z = lambda y: zc(y) + ht(y) - 0.07  # noqa: E731
-    root_front, root_back = (-0.30, base_z(-0.30)), (0.14, base_z(0.14))
-    apex = (0.02, zc(-0.1) + ht(-0.1) + 0.56)
-    notch = (0.17, base_z(0.17) + 0.07)
-    pts = [root_front] + curve(root_front, apex, -0.10, 8) + curve(apex, notch, 0.10, 7) + [notch, root_back]
+    """Tall lamnid first dorsal (~0.10 TL above the back): convex leading edge, rounded apex near
+    the rear of the base, concave trailing edge ending in a short free rear tip."""
+    base_z = lambda y: zc(y) + ht(y) - 0.04  # noqa: E731
+    root_front, root_back = (-0.40, base_z(-0.40)), (-0.08, base_z(-0.08))
+    apex = (-0.15, zc(-0.22) + ht(-0.22) + 0.265)
+    notch = (-0.05, base_z(-0.05) + 0.035)
+    lead = [root_front] + curve(root_front, apex, -0.07, 10)
+    pts = lead + curve(apex, notch, 0.10, 8) + [notch, root_back]
     pts += curve(root_back, root_front, 0.0, 4)[1:]
-    th = taper(pts, base_z(-0.1) + 0.05, apex[1], 0.10, 0.055)
+    th = aerofoil(pts, len(lead), 0.060, 0.034, base_z(-0.2) + 0.03, apex[1], 0.030)
     return fin_slab(pts, th, midline_frame)
 
 
@@ -208,59 +240,79 @@ def small_fin(y0, y1, z_root, height, rake, up=True):
     a, b = (y0, z_root), (y1, z_root)
     apex = (y0 + (y1 - y0) * 0.45 + rake, z_root + s * height)
     trail = (y1 + rake * 0.6, z_root + s * height * 0.25)
-    pts = [a] + curve(a, apex, -0.12 * s, 4) + curve(apex, trail, 0.1 * s, 3) + [trail, b]
-    th = taper(pts, z_root, z_root + s * height, 0.07, 0.055)
+    lead = [a] + curve(a, apex, -0.12 * s, 4)
+    pts = lead + curve(apex, trail, 0.1 * s, 3) + [trail, b]
+    th = aerofoil(pts, len(lead), 0.034, 0.028)
     return fin_slab(pts, th, midline_frame)
 
 
 def caudal():
-    y_root = 0.66
-    top_root, bot_root = (y_root, zc(y_root) + 0.075), (y_root + 0.02, zc(y_root) - 0.07)
-    up_tip, lo_tip = (1.20, 0.70), (1.10, -0.52)
-    fork = (0.95, 0.02)
-    pts = ([top_root] + curve(top_root, up_tip, -0.09, 9) + curve(up_tip, fork, 0.13, 8)
-           + curve(fork, lo_tip, 0.13, 7) + curve(lo_tip, bot_root, -0.08, 8))
-    th = []
-    for (u, v) in pts:
-        k = (Vector((u, v)) - Vector((y_root, 0.0))).length / 0.75
-        th.append(0.11 + (0.068 - 0.11) * min(1.0, k))
-    return fin_slab(pts, th, midline_frame)
+    """Lunate (crescent) tail ~0.28 TL tall: upper lobe slightly longer, both lobes falcate.
+    Built as two overlapping lobe slabs (each nearly convex) so the triangulation stays clean."""
+    y_root = 0.70
+    top_root, bot_root = (y_root, zc(y_root) + 0.034), (y_root + 0.02, zc(y_root) - 0.032)
+    up_tip, lo_tip = (1.21, 0.42), (1.10, -0.33)
+    fork = (0.935, 0.012)
+    mid = (y_root + 0.01, zc(y_root))
+
+    def lobe(lead, trail, back):
+        pts = lead + trail + back
+        th = []
+        for i, (u, v) in enumerate(pts):
+            k = min(1.0, (Vector((u, v)) - Vector((y_root, 0.0))).length / 0.45)
+            t0 = 0.072 if i < len(lead) else 0.058
+            th.append(t0 + (0.042 - t0) * k)
+        return fin_slab(pts, th, midline_frame)
+
+    upper = lobe(curve(top_root, up_tip, -0.10, 10), curve(up_tip, fork, 0.14, 8),
+                 curve(fork, mid, 0.0, 4))
+    lower = lobe(curve(lo_tip, bot_root, -0.09, 9), curve(bot_root, mid, 0.0, 2) + curve(mid, fork, 0.0, 4),
+                 curve(fork, lo_tip, 0.14, 7))
+    me = bpy.data.meshes.new("_lobe")
+    lower.to_mesh(me)
+    upper.from_mesh(me)
+    bpy.data.meshes.remove(me)
+    lower.free()
+    return upper
 
 
 def pectoral(sign):
-    droop, sweep = math.radians(22), 0.42
-    y_front, y_back = -0.58, -0.30
+    """Long falcate pectoral (~0.17 TL) drooping ~25 deg, tip swept back, aerofoil section."""
+    droop, sweep = math.radians(25), 0.45
+    y_front, y_back = -0.50, -0.32
+
     def frame(u, v):
         y = u + v * sweep
-        z_root = zc(u) - hb(u) * 0.45
+        z_root = zc(u) - hb(u) * 0.50
         x = sign * (w(u) * 0.80 + v * math.cos(droop))
-        z = z_root - v * math.sin(droop) - 0.08 * v * v
+        z = z_root - v * math.sin(droop) - 0.10 * v * v
         n = Vector((sign * math.sin(droop), 0.0, math.cos(droop)))
         return Vector((x, y, z)), n
     root_a, root_b = (y_front, 0.0), (y_back, 0.0)
-    tip = (y_front + 0.10, 0.70)
-    pts = [root_a] + curve(root_a, tip, 0.12, 9) + curve(tip, root_b, 0.14, 8) + [root_b]
-    pts = [(u, v) for u, v in pts]
-    th = taper(pts, 0.0, 0.7, 0.12, 0.065)
+    tip = (y_front + 0.07, 0.50)
+    lead = [root_a] + curve(root_a, tip, 0.10, 10)
+    pts = lead + curve(tip, root_b, 0.16, 9) + [root_b]
+    th = aerofoil(pts, len(lead), 0.066, 0.036, 0.0, 0.50, 0.028)
     return fin_slab(pts, th, frame)
 
 
 def pelvic(sign):
     droop = math.radians(35)
+
     def frame(u, v):
         x = sign * (w(u) * 0.35 + v * math.cos(droop))
         z = zc(u) - hb(u) * 0.85 - v * math.sin(droop)
         return Vector((x, u + v * 0.35, z)), Vector((sign * math.sin(droop), 0.0, math.cos(droop)))
-    pts = [(0.30, 0.0), (0.33, 0.12), (0.40, 0.18), (0.46, 0.06), (0.44, 0.0)]
-    return fin_slab(pts, [0.07, 0.06, 0.055, 0.06, 0.07], frame)
+    pts = [(0.22, 0.0), (0.24, 0.07), (0.30, 0.13), (0.37, 0.05), (0.36, 0.0)]
+    return fin_slab(pts, [0.044, 0.040, 0.032, 0.032, 0.036], frame)
 
 
 def keel(sign):
     """Lateral keel on the caudal peduncle (a horizontal ridge)."""
     def frame(u, v):
         return Vector((sign * (w(u) * 0.85 + v), u, zc(u))), Vector((0.0, 0.0, 1.0))
-    pts = [(0.46, 0.0), (0.56, 0.035), (0.70, 0.05), (0.80, 0.03), (0.84, 0.0)]
-    return fin_slab(pts, [0.05, 0.055, 0.06, 0.055, 0.05], frame)
+    pts = [(0.56, 0.0), (0.64, 0.018), (0.74, 0.030), (0.84, 0.020), (0.90, 0.0)]
+    return fin_slab(pts, [0.032, 0.034, 0.036, 0.034, 0.030], frame)
 
 
 # ---------------------------------------------------------------- lower jaw
@@ -285,7 +337,7 @@ def lower_jaw_point(y, a):
     c, s = math.cos(a), math.sin(a)
     n = 2.2
     back = nh.smoothstep(Y_HINGE - 0.2, Y_HINGE + 0.06, y)
-    half_w = w(y) * 0.95 * _u_sin(y, RIM_FRONT - 0.05) ** 0.6 * (1.0 - 0.2 * back) + 0.004
+    half_w = w(y) * 0.97 * _u_sin(y, RIM_FRONT - 0.03) ** 0.5 * (1.0 - 0.2 * back) + 0.004
     x = half_w * math.copysign(abs(c) ** (2.0 / n), c)
     top = jaw_top(y) + 0.012
     depth = zc(y) - hb(y) * (1.0 - 0.12 * back) - 0.004
@@ -293,7 +345,7 @@ def lower_jaw_point(y, a):
     half = (top - depth) * 0.5
     z = mid + half * math.copysign(abs(s) ** (2.0 / n), s)
     if s > 0:  # mouth floor sinks between the lips
-        z -= 0.07 * max(0.0, 1.0 - (abs(x) / max(half_w * 0.72, 1e-4)) ** 2) * (1.0 - back)
+        z -= 0.025 * max(0.0, 1.0 - (abs(x) / max(half_w * 0.72, 1e-4)) ** 2) * (1.0 - back)
     return Vector((x, y, z))
 
 
@@ -308,7 +360,7 @@ def jaw_open_matrix():
 
 # ---------------------------------------------------------------- surface detail
 
-GILL_YS = [-0.70, -0.645, -0.59, -0.535, -0.48]
+GILL_YS = [-0.72, -0.675, -0.63, -0.585, -0.54]
 
 
 def gill_amount(p):
@@ -328,7 +380,7 @@ def gill_amount(p):
         cy = gy + 0.03 * (rel - 0.45) ** 2
         d = abs(y - cy)
         ends = nh.smoothstep(lo, lo + 0.12, rel) * (1.0 - nh.smoothstep(0.3, 0.45, rel))
-        best = max(best, (1.0 - nh.smoothstep(0.004, 0.016, d)) * ends)
+        best = max(best, (1.0 - nh.smoothstep(0.006, 0.019, d)) * ends)
     return best
 
 
@@ -370,14 +422,14 @@ def body_color(p, n):
         col = nh.lerp(col, (0.52, 0.56, 0.60), line * 0.6)
     # gill slits
     g = gill_amount(p)
-    col = nh.lerp(col, GILL, g * 0.85)
+    col = nh.lerp(col, GILL, g * 0.55)
     # roof of the mouth: gums along the tooth row, dark further in
     if palate(y) > 0.2 and n.z < -0.2 and p.z < jaw_top(y) + 0.04:
         inner = 1.0 - nh.smoothstep(0.62, 0.9, abs(p.x) / max(w(y), 1e-3))
         mouth = nh.lerp(GUM, THROAT, inner * 0.8)
         col = nh.lerp(col, mouth, nh.smoothstep(-0.2, -0.6, n.z) * palate(y))
     # a hint of the ampullae dots on the snout underside
-    if y < -0.9 and belly > 0.5:
+    if y < -1.0 and belly > 0.5:
         dots = noise.noise(p * 40.0)
         col = nh.lerp(col, (0.70, 0.71, 0.72), nh.smoothstep(0.45, 0.6, dots) * 0.5)
     return col
@@ -388,7 +440,7 @@ def jaw_color(p, n):
     col = body_color(p, n)
     if n.z > 0.2:
         q = jaw_open_matrix().inverted() @ p      # back to the closed pose to measure the lip
-        half_w = max(w(q.y) * 0.95 * _u_sin(q.y, RIM_FRONT - 0.05) ** 0.6, 1e-3)
+        half_w = max(w(q.y) * 0.97 * _u_sin(q.y, RIM_FRONT - 0.03) ** 0.5, 1e-3)
         inner = 1.0 - nh.smoothstep(0.55, 0.85, abs(q.x) / half_w)
         mouth = nh.lerp(GUM, THROAT, inner * 0.85)
         col = nh.lerp(col, mouth, nh.smoothstep(0.2, 0.55, n.z))
@@ -482,12 +534,14 @@ def add_teeth(mb, upper):
     else:
         z_of = lambda y: jaw_top(y) - 0.022  # noqa: E731  (on the lip, below the closed jaw line)
         down = Vector((0, 0, 1))
-    n_teeth = 26 if upper else 24
+    n_teeth = 22 if upper else 20
     rows = ((0.86, 1.0, 0.0), (0.74, 0.62, 0.55)) if upper else ((0.80, 0.9, 0.0), (0.68, 0.6, 0.55))
     for row, (inset, scale, tilt) in enumerate(rows):
         for p, tang, outward, s in rim_points(n_teeth - row * 4, inset, z_of, open_m):
+            if abs(s) > 0.9:  # the last ones would poke out past the mouth corners
+                continue
             front = 1.0 - abs(s)
-            h = (0.04 + 0.05 * front ** 1.5) * scale
+            h = (0.026 + 0.030 * front ** 1.5) * scale
             wdt = h * 0.85
             d = down if open_m is None else (open_m.to_3x3() @ down).normalized()
             # second row folds inward (backward into the mouth)
@@ -503,10 +557,10 @@ def add_teeth(mb, upper):
 def build_body():
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)  # everything is repainted after fusing
-    parts.add(loft(Y_TIP, Y_PED + 0.02, 90, 56, lambda y, a: section(y, a)), grey)
+    parts.add(loft(Y_TIP, Y_PED + 0.12, 96, 56, lambda y, a: section(y, a)), grey)
     parts.add(first_dorsal(), grey)
-    parts.add(small_fin(0.43, 0.52, zc(0.47) + ht(0.47) - 0.03, 0.10, 0.04), grey)
-    parts.add(small_fin(0.45, 0.54, zc(0.5) - hb(0.5) + 0.03, 0.09, 0.05, up=False), grey)
+    parts.add(small_fin(0.50, 0.57, zc(0.53) + ht(0.53) - 0.02, 0.050, 0.03), grey)
+    parts.add(small_fin(0.53, 0.60, zc(0.56) - hb(0.56) + 0.02, 0.048, 0.03, up=False), grey)
     parts.add(caudal(), grey)
     for sg in (-1, 1):
         parts.add(pectoral(sg), grey)
@@ -519,7 +573,7 @@ def build_body():
 
 def build_lower_jaw():
     parts = nh.MeshBuilder()
-    parts.add(loft(RIM_FRONT - 0.05, Y_HINGE + 0.06, 44, 48, lower_jaw_point), (0.5, 0.5, 0.5))
+    parts.add(loft(RIM_FRONT - 0.03, Y_HINGE + 0.06, 44, 48, lower_jaw_point), (0.5, 0.5, 0.5))
     fused = parts.fuse(voxel=JAW_VOXEL, smooth=4, smooth_factor=0.5)
     skin_detail(fused, with_gills=False)
     nh.transform(fused, jaw_open_matrix())
@@ -528,9 +582,9 @@ def build_lower_jaw():
 
 
 def eye(sign):
-    y = -0.86
-    z = zc(y) + ht(y) * 0.22
-    bm = nh.ellipsoid((0, 0, 0), (0.030, 0.034, 0.027), subdivisions=2)
+    y = -1.03                      # ~8% TL back, above the mouth corner line
+    z = zc(y) + ht(y) * 0.30
+    bm = nh.ellipsoid((0, 0, 0), (0.017, 0.020, 0.016), subdivisions=2)
     # place on the flank surface (pushed slightly in so it sits in a socket)
     x = sign * (w(y) * 0.93)
     nh.transform(bm, Matrix.Translation(Vector((x, y, z))))
@@ -569,14 +623,17 @@ def closeup(obj, path, cam_loc, target, lens=55):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--views" in argv:  # model-iterate renders: named views, --out/--quality via nh.export_fbx
+        nh.run(build, "Megalodon", background=(0.05, 0.18, 0.24))
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()
     nh.export_fbx(obj, "Megalodon")
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
         nh.render_preview(obj, out, views=((35, 25), (90, 4), (30, 62)), background=(0.05, 0.18, 0.24))
-        closeup(obj, out.with_name(f"{out.stem}_head.png"), (1.35, -2.45, 0.35), (0.0, -0.85, -0.1), lens=50)
-        closeup(obj, out.with_name(f"{out.stem}_mouth.png"), (0.75, -2.3, -0.30), (0.0, -0.9, -0.18), lens=60)
+        closeup(obj, out.with_name(f"{out.stem}_head.png"), (0.9, -1.9, 0.15), (0.0, -0.95, -0.05), lens=50)
+        closeup(obj, out.with_name(f"{out.stem}_mouth.png"), (0.5, -1.9, -0.20), (0.0, -1.0, -0.1), lens=60)
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ SPEC = iso.Spec(
     name="IsotelusMaximus",
     ceph_w=0.52, thorax_w=0.48, thorax_w_back=0.46, pyg_w=0.47,
     ceph_p=2.0, ceph_q=2.0, pyg_p=2.0, pyg_q=2.0,
-    dome=0.11, eye_h=0.04, genal_spine=0.36,
+    dome=0.13, axis_h=0.055, eye_h=0.055, eye_size=1.05, genal_spine=0.26,
     shell=(0.55, 0.37, 0.19), shell_light=(0.76, 0.57, 0.33),
     axis=(0.42, 0.26, 0.13), groove=(0.22, 0.13, 0.06),
 )

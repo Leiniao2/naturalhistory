@@ -44,24 +44,25 @@ import nh_fish as fish  # noqa: E402  (crisp gridded fins)
 P = dict(
     name="Leedsichthys",
     voxel=0.019, jaw_voxel=0.016,
-    y_tip=-1.00, y_ped=0.64, y_hinge=-0.64,
+    y_tip=-1.00, y_ped=0.64, y_hinge=-0.60,
     gape=math.radians(30),      # lower jaw dropped
     snout_up=math.radians(0),   # upper head tilted up about the hinge
     palate=0.30,                # fraction of the belly depth left under the upper head
     jaw_w=0.95,
-    half_w=[(-1.00, 0.03), (-0.96, 0.10), (-0.88, 0.155), (-0.74, 0.19), (-0.50, 0.205), (-0.20, 0.19),
-            (0.10, 0.15), (0.36, 0.095), (0.56, 0.05), (0.64, 0.04)],
-    half_top=[(-1.00, 0.03), (-0.96, 0.085), (-0.88, 0.135), (-0.74, 0.175), (-0.50, 0.21),
-              (-0.20, 0.205), (0.10, 0.16), (0.36, 0.10), (0.56, 0.055), (0.64, 0.045)],
-    half_bot=[(-1.00, 0.03), (-0.96, 0.08), (-0.88, 0.13), (-0.74, 0.17), (-0.50, 0.20),
-              (-0.20, 0.19), (0.10, 0.145), (0.36, 0.09), (0.56, 0.05), (0.64, 0.04)],
+    # deep, big-headed body (Liston / Tamura restorations: depth ~0.26 of length, head ~0.25)
+    half_w=[(-1.00, 0.035), (-0.96, 0.11), (-0.88, 0.165), (-0.74, 0.20), (-0.50, 0.215), (-0.20, 0.20),
+            (0.10, 0.155), (0.36, 0.095), (0.56, 0.05), (0.64, 0.04)],
+    half_top=[(-1.00, 0.035), (-0.96, 0.11), (-0.88, 0.175), (-0.74, 0.225), (-0.50, 0.265),
+              (-0.25, 0.27), (0.05, 0.215), (0.34, 0.12), (0.56, 0.057), (0.64, 0.045)],
+    half_bot=[(-1.00, 0.035), (-0.96, 0.10), (-0.88, 0.16), (-0.74, 0.21), (-0.50, 0.255),
+              (-0.25, 0.25), (0.05, 0.19), (0.34, 0.11), (0.56, 0.052), (0.64, 0.04)],
     center_z=[(-1.00, 0.0), (-0.6, 0.0), (0.0, 0.0), (0.64, 0.01)],
-    pect=dict(y_front=-0.50, chord=0.14, sweep=0.48, span=0.76, droop=14, lead=0.08, trail=0.50, th=0.030),
+    pect=dict(y_front=-0.50, chord=0.13, sweep=0.36, span=0.50, droop=18, lead=0.08, trail=0.50, th=0.030),
     dorsal=dict(y0=-0.10, y1=0.14, height=0.24, rake=0.16),
     anal=dict(y0=0.30, y1=0.40, height=0.10, rake=0.06),
-    caudal=dict(y_root=0.55, up=(1.02, 0.60), lo=(1.00, -0.56), fork=(0.79, 0.01), th=0.07),
-    eye=dict(y=-0.86, up=0.28, r=0.022),
-    opercle=0.08,               # opercular groove this far behind the hinge
+    caudal=dict(y_root=0.55, up=(1.00, 0.53), lo=(0.98, -0.50), fork=(0.80, 0.01), th=0.07),
+    eye=dict(y=-0.84, up=0.30, r=0.024),
+    opercle=0.10,               # opercular groove this far behind the hinge
     rakers=dict(cols=24, rows=12, r=0.0025),
     colors=dict(back=(0.17, 0.21, 0.25), flank=(0.42, 0.47, 0.50), belly=(0.83, 0.83, 0.80),
                 fin_edge=(0.12, 0.14, 0.17), mouth=(0.24, 0.12, 0.12), throat=(0.10, 0.06, 0.06),

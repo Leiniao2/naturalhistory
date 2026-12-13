@@ -18,32 +18,75 @@ import nh_model as nh  # noqa: E402
 import nh_edicam as ec  # noqa: E402
 from mathutils import Vector, Matrix  # noqa: E402
 
-TOP = (0.70, 0.56, 0.50)
-WRINKLE = (0.52, 0.40, 0.36)
-RIM = (0.86, 0.76, 0.68)
+TOP = (0.60, 0.45, 0.40)
+WRINKLE = (0.47, 0.34, 0.30)
+RIM = (0.72, 0.58, 0.52)
 FOOT = (0.90, 0.80, 0.74)
 MOUTH = (0.30, 0.18, 0.16)
 
 
+HL, HW, HT = 0.50, 0.22, 0.075   # half-length, half-width, dorsal dome height
+
+
+def half_w(y):
+    """stadium outline: parallel sides, semicircular ends (Caron et al. 2006)"""
+    d = abs(y) - (HL - HW)
+    if d <= 0:
+        return HW
+    return HW * math.sqrt(max(0.0, 1 - (d / HW) ** 2))
+
+
+def body():
+    ys = []
+    for k in range(13):                       # rounded front cap
+        a = (k / 12) * math.pi / 2
+        ys.append(-(HL - HW) - HW * math.cos(a))
+    for k in range(1, 24):
+        ys.append(-(HL - HW) + 2 * (HL - HW) * k / 24)
+    for k in range(13):                       # rounded rear cap
+        a = (1 - k / 12) * math.pi / 2
+        ys.append((HL - HW) + HW * math.cos(a))
+    pts = [(0.0, y, 0.0) for y in ys]
+    radii = [1.0] * len(ys)
+    radii[0] = radii[-1] = 0.0
+    bm = nh.tube(pts, radii, sides=36)
+    for v in bm.verts:
+        y = v.co.y
+        w = half_w(y)
+        f = w / HW
+        x, z = v.co.x, v.co.z
+        v.co.x = x * w
+        if z > 0:
+            # low, broad dome; broad straight transverse wrinkles across the mid-body
+            wr = 0.006 * math.cos(y * 38) * (1 - nh.smoothstep(0.12, 0.28, abs(y))) * (1 - abs(x) ** 2)
+            v.co.z = HT * math.sqrt(f) * (z ** 0.7) + wr
+        else:
+            v.co.z = 0.022 * z * math.sqrt(f)
+    return bm
+
+
+def col(co, n):
+    y = co.y
+    w = max(half_w(y), 1e-3)
+    e = abs(co.x) / w
+    wr = (0.5 + 0.5 * math.cos(y * 38)) * (1 - nh.smoothstep(0.12, 0.28, abs(y)))
+    c = nh.lerp(TOP, WRINKLE, 0.5 * wr)
+    c = nh.lerp(c, RIM, nh.smoothstep(0.8, 1.0, max(e, abs(y) / HL)))
+    return nh.lerp(FOOT, c, nh.smoothstep(-0.7, -0.2, n.z))
+
+
 def build():
     mb = nh.MeshBuilder()
-    W, L = 0.3, 0.62
-    b = nh.uv_ellipsoid((0, 0, 0), (W, L, 0.12), segments=32, rings=16)
-    for v in b.verts:
-        if v.co.z < 0:
-            v.co.z *= 0.3
-        else:
-            v.co.z *= 1.0 + 0.06 * math.cos(v.co.y * 60)
-    def col(co, n):
-        e = (co.x / W) ** 2 + (co.y / L) ** 2
-        w = 0.5 + 0.5 * math.cos(co.y * 60)
-        c = nh.lerp(TOP, WRINKLE, 0.45 * w)
-        c = nh.lerp(c, RIM, nh.smoothstep(0.7, 0.95, e))
-        return nh.lerp(FOOT, c, nh.smoothstep(-0.5, 0.2, n.z))
-    mb.add(b, col)
-    mb.add(nh.uv_ellipsoid((0, -0.5, -0.03), (0.06, 0.04, 0.02), segments=10, rings=5), MOUTH)
+    mb.add(body(), col)
+    # muscular U-shaped foot (sole) on the underside, ~0.55 of the body width
+    sole = nh.uv_ellipsoid((0, 0.04, -0.022), (0.12, 0.38, 0.012), segments=20, rings=8)
+    mb.add(sole, FOOT)
+    # ventral mouth with the radula ~15% of the length from the front, flanked by
+    # the paired circular (salivary?) structures
+    yf = -HL + 0.15
+    mb.add(nh.uv_ellipsoid((0, yf, -0.026), (0.035, 0.028, 0.01), segments=12, rings=5), MOUTH)
     for s in (-1, 1):
-        mb.add(nh.uv_ellipsoid((s * 0.09, -0.56, -0.02), (0.05, 0.035, 0.018), segments=10, rings=5), RIM)
+        mb.add(nh.uv_ellipsoid((s * 0.065, yf - 0.01, -0.024), (0.022, 0.022, 0.008), segments=10, rings=5), WRINKLE)
     return ec.centre(mb.to_object("Odontogriphus", roughness=0.6))
 
 

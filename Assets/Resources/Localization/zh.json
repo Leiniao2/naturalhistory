@@ -153,8 +153,8 @@
    "v": "埃迪卡拉纪一种宽阔、带绗缝状纹路的动物，最著名的化石来自俄罗斯白海沿岸约5.55亿年前的岩层，南澳大利亚也有报道。它扁平圆润的身体可达约25厘米，分成许多细小的体节，左右两侧的体节相互错开而非成对排列。它似乎平躺在微生物席上，用腹面消化微生物席，然后挪动位置，留下一串串取食印痕；有些化石的痕迹末端还保留着留下它们的动物本身。和狄更逊水母一样，它被认为属于原关节动物，这是一个没有现生后代的早期动物灭绝类群。"
   },
   {
-   "k": "A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look. It glides on a carpet of cilia and feeds by pushing a tube-like pharynx out of the middle of its belly onto small worms and crustaceans. Cut into almost any piece, even a tiny fragment, it regrows a complete worm within about two weeks from stem cells spread all through its body, and one strain reproduces simply by tearing itself in two. Planarians leave no fossils, so it stands in for the flatworms that moved into fresh water alongside the Devonian fishes.",
-   "v": "一种褐色的淡水涡虫，体长约1厘米，生活在地中海西部周围的溪流和池塘中，头部呈三角形，两侧有尖尖的耳突，两个眼点让它看起来像斗鸡眼。它靠一层纤毛滑行，进食时把管状的咽从腹部中央伸出，套在小型蠕虫和甲壳动物上。几乎把它切成任何碎块，哪怕是极小的一片，它都能靠遍布全身的干细胞在大约两周内长回一条完整的虫；它的一个品系干脆靠把自己撕成两半来繁殖。涡虫不会留下化石，因此它代表了随泥盆纪鱼类一起进入淡水的扁虫。"
+   "k": "A brown freshwater planarian about a centimetre long from streams and ponds around the western Mediterranean, with a triangular head, two pointed auricles and two eye cups that give it a cross-eyed look. It glides on a carpet of cilia and feeds by pushing a tube-like pharynx out of the middle of its belly onto small worms and crustaceans. Cut into almost any piece, even a tiny fragment, it regrows a complete worm within about two weeks from stem cells spread all through its body, and one strain reproduces simply by tearing itself in two. Planarians leave no fossils.",
+   "v": "一种褐色的淡水涡虫，体长约1厘米，生活在地中海西部周围的溪流和池塘中，头部呈三角形，两侧有尖尖的耳突，两个眼点让它看起来像斗鸡眼。它靠一层纤毛滑行，进食时把管状的咽从腹部中央伸出，套在小型蠕虫和甲壳动物上。几乎把它切成任何碎块，哪怕是极小的一片，它都能靠遍布全身的干细胞在大约两周内长回一条完整的虫；它的一个品系干脆靠把自己撕成两半来繁殖。涡虫不会留下化石。"
   },
   {
    "k": "A brush-footed butterfly with a wingspan of about 5 cm from the late Eocene lake beds of Florissant, Colorado, one of the finest fossil butterflies ever found. Even the pattern of its wings survives: dark brown with pale spots and small eyespots near the edge of the hind wings. As an adult it drank nectar from flowers.",
@@ -417,8 +417,8 @@
    "v": "一种长约4米的巨型腔棘鱼，是现生腔棘鱼的近亲，生活在白垩纪巴西和非洲的河流与潟湖中。它沉重的身体覆盖着厚厚的骨质鳞片，成对的肉质叶状鳍摆动的方式很像行走动物的四肢。它是一种行动缓慢的伏击型猎手，宽大的嘴一张一合，便将猎物吸入口中。"
   },
   {
-   "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it walked rather than ran.",
-   "v": "澳大利亚中部晚中新世的一种巨型不会飞的鸟，身高约3米，体重可达600千克，是史上最重的鸟类之一。尽管长着巨大而厚实的喙，它却是鸭和鹅的远亲，很可能以坚韧的树叶、果实和种子为食。它腿脚粗壮、翅膀极小，善于行走而非奔跑。"
+   "k": "A giant flightless bird from the Late Miocene of central Australia, about 3 metres tall and up to 600 kilograms, among the heaviest birds ever. Despite its huge, deep beak it was a distant relative of ducks and geese, and it most likely ate tough leaves, fruit and seeds. Its legs were stout and its wings tiny, so it was probably not a fast runner.",
+   "v": "澳大利亚中部晚中新世的一种巨型不会飞的鸟，身高约3米，体重可达600千克，是史上最重的鸟类之一。尽管长着巨大而厚实的喙，它却是鸭和鹅的远亲，很可能以坚韧的树叶、果实和种子为食。它腿脚粗壮、翅膀极小，大概跑得并不快。"
   },
   {
    "k": "A giant flightless bird of Madagascar, about 3 m tall and among the heaviest birds that ever lived, at several hundred kilograms. It had massive pillar-like legs, vestigial wings and a small head, and browsed on leaves and fruit in the island's forests. Its eggs, over 30 cm long and holding about 8 litres, were the largest eggs of any known animal. Its closest living relatives are the kiwis of New Zealand; it died out about 1000 years ago, after people settled the island.",
@@ -437,16 +437,16 @@
    "v": "蝗虫和蟋蟀的巨型亲戚，生活在约2.3亿年前晚三叠世吉尔吉斯斯坦马迪根的湖岸，翼展约30厘米或更大。它长而多刺的前足专用来捕捉其他昆虫。每片前翅上有一块带肋纹的区域，可能通过摩擦发出响亮的鸣声，或用来展示炫耀，是昆虫鸣唱的早期实例。"
   },
   {
-   "k": "A giant relative of the gharials from the Miocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish. It was one of the largest crocodilians that ever lived.",
-   "v": "印度和巴基斯坦中新世河流中一种巨型的长吻鳄亲戚，体长可能达8到11米。它细长的吻部布满尖牙，但比现生长吻鳄更粗壮，因此除了鱼，可能还捕食更大的猎物。它是史上最大的鳄类之一。"
+   "k": "A giant relative of the gharials from the Miocene to Pliocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish. It was one of the largest crocodilians that ever lived.",
+   "v": "印度和巴基斯坦中新世至上新世河流中一种巨型的长吻鳄亲戚，体长可能达8到11米。它细长的吻部布满尖牙，但比现生长吻鳄更粗壮，因此除了鱼，可能还捕食更大的猎物。它是史上最大的鳄类之一。"
   },
   {
-   "k": "A giant sawfish-like ray up to about 7 metres long from the great rivers of mid-Cretaceous North Africa. Its long flat snout was lined with widely spaced, barbed teeth like harpoon points, which it swept sideways to stun and slash fish. It shared its rivers with Spinosaurus, which may have hunted it.",
-   "v": "一种巨大的似锯鳐的鳐类，体长可达约7米，生活在白垩纪中期北非的大河中。它扁长的吻部两侧排列着间距很宽、像鱼叉尖一样带倒钩的牙齿，它左右挥动吻部来击晕和划伤鱼类。它与棘龙共享河流，棘龙可能会捕食它。"
+   "k": "A giant sawfish-like ray about 3-4 metres long from the great rivers of mid-Cretaceous North Africa. Its long flat snout was lined with widely spaced, barbed teeth like harpoon points, which it swept sideways to stun and slash fish. It shared its rivers with Spinosaurus, which may have hunted it.",
+   "v": "一种巨大的似锯鳐的鳐类，体长约3至4米，生活在白垩纪中期北非的大河中。它扁长的吻部两侧排列着间距很宽、像鱼叉尖一样带倒钩的牙齿，它左右挥动吻部来击晕和划伤鱼类。它与棘龙共享河流，棘龙可能会捕食它。"
   },
   {
-   "k": "A giant scorpion from the Late Silurian of England, estimated at about 90 cm long from a single, massive pincer finger, making it the largest scorpion that ever lived. Like other early scorpions it probably still lived in water. With its huge pincers and stinging tail it could tackle fish and other large prey.",
-   "v": "一种巨型蝎子，生活于晚志留世，发现于英格兰。根据一根巨大的螯指化石估计，它体长约90厘米，是有史以来最大的蝎子。和其他早期蝎子一样，它可能仍生活在水中。凭借巨大的螯和带刺的尾巴，它能对付鱼类和其他大型猎物。"
+   "k": "A giant scorpion from the Early Devonian of England, now often placed in Praearcturus gigas, estimated at about 90 cm long from a single, massive pincer finger, making it the largest scorpion that ever lived. Like other early scorpions it probably still lived in water. With its huge pincers and stinging tail it could tackle fish and other large prey.",
+   "v": "一种巨型蝎子，生活于早泥盆世，发现于英格兰，如今常被归入 Praearcturus gigas。根据一根巨大的螯指化石估计，它体长约90厘米，是有史以来最大的蝎子。和其他早期蝎子一样，它可能仍生活在水中。凭借巨大的螯和带刺的尾巴，它能对付鱼类和其他大型猎物。"
   },
   {
    "k": "A giant sea spider with a leg span of up to 40 centimetres from the Early Devonian seas of the German Hunsrück, about 400 million years ago. Its thin body carried a long sucking proboscis, and its front legs were flattened into paddles, so it could probably swim. It fed on soft-bodied animals such as sea anemones and crinoids by sucking out their tissues.",
@@ -537,8 +537,8 @@
    "v": "一种生活在北美太平洋沿岸的巨型海蛞蝓，长可达约40厘米，重达数公斤，因头上两只耳朵般的触角而得名“海兔”。它因吃红藻而呈红褐色，只在体内藏着一片薄壳，受到攻击时会喷出紫色墨汁和一种难闻的白色分泌物。它巨大的神经细胞使它成为研究记忆的模式动物，这项研究曾获得诺贝尔奖。"
   },
   {
-   "k": "A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant arms with 2.4-metre-long clawed hands. Complete skeletons later revealed a hump-backed giant with a long, toothless, duck-like bill and broad feet for walking on soft ground. It waded in rivers, eating water plants and fish.",
-   "v": "一种长约11米、形态奇特的巨型似鸟龙类，几十年来人们只知道它那长着2.4米长带爪巨手的前肢。后来发现的完整骨架显示，它是一个背上有隆起的巨兽，长着长而无齿、像鸭嘴一样的喙，宽大的脚适合在松软的地面上行走。它在河中涉水，吃水生植物和鱼类。"
+   "k": "A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant 2.4-metre-long arms with huge clawed hands. Complete skeletons later revealed a hump-backed giant with a long, toothless, duck-like bill and broad feet for walking on soft ground. It waded in rivers, eating water plants and fish.",
+   "v": "一种长约11米、形态奇特的巨型似鸟龙类，几十年来人们只知道它那长2.4米、带有巨爪的前肢。后来发现的完整骨架显示，它是一个背上有隆起的巨兽，长着长而无齿、像鸭嘴一样的喙，宽大的脚适合在松软的地面上行走。它在河中涉水，吃水生植物和鱼类。"
   },
   {
    "k": "A huge, flat, olive-brown true bug up to 8 cm long, of ponds and rice fields in South and Southeast Asia. It lies in wait among water plants, seizes fish, frogs and tadpoles with its hooked front legs and stabs them with its beak, injecting saliva that paralyses the prey and dissolves its flesh. The male guards the eggs laid on a stem above the water. It is eaten as a delicacy in Thailand.",
@@ -557,8 +557,8 @@
    "v": "一种长几厘米、有颚的多毛类蠕虫，来自伊利诺伊州石炭纪晚期的近岸水域。大多数蠕虫化石只留下零散的颚，而它却保存了柔软的身体以及原位完整的一整套带钩、带齿的颚。它是现今矶沙蚕类的近亲，可能在泥泞的海底捕食或觅食小动物的尸体。"
   },
   {
-   "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils, so it stands in for the flatworms that crept through the damp leaf litter of the Carboniferous coal forests.",
-   "v": "一种陆生涡虫，体长20至30厘米，宽却只有约5毫米，背面赭黄色，有几条深色纵纹，头部呈半月形，它左右扫动头部来“品尝”地面。它捕食蚯蚓，用黏液把猎物黏住，再伸出咽在体外消化它们；它的组织中含有河豚毒素，也就是河豚的神经毒素。它随盆栽植物从东南亚传播出去，如今已遍布世界各地的花园和温室，主要靠掐断尾端来繁殖，断下的尾端会长出新的头。陆生涡虫不会留下化石，因此它代表了在石炭纪煤炭森林潮湿的落叶层中爬行的扁虫。"
+   "k": "A land planarian 20-30 cm long but only about 5 mm wide, ochre-yellow with dark stripes along its back and a half-moon-shaped head that it sweeps from side to side to taste the ground. It hunts earthworms, pinning them down with sticky slime and pushing out its pharynx to digest them outside its body, and its tissues hold tetrodotoxin, the nerve poison of pufferfish. Spread from Southeast Asia with potted plants, it now lives in gardens and greenhouses around the world, mostly reproducing by pinching off its tail end, which grows a new head. Land planarians leave no fossils.",
+   "v": "一种陆生涡虫，体长20至30厘米，宽却只有约5毫米，背面赭黄色，有几条深色纵纹，头部呈半月形，它左右扫动头部来“品尝”地面。它捕食蚯蚓，用黏液把猎物黏住，再伸出咽在体外消化它们；它的组织中含有河豚毒素，也就是河豚的神经毒素。它随盆栽植物从东南亚传播出去，如今已遍布世界各地的花园和温室，主要靠掐断尾端来繁殖，断下的尾端会长出新的头。陆生涡虫不会留下化石。"
   },
   {
    "k": "A land planarian 4-6 cm long from New Guinea, dark olive-brown to black with a thin pale stripe along its back and a pointed head that it lifts as it searches. It hunts land snails by following their slime trails, even up into trees, and digests them inside their own shells with its pharynx. Released on Pacific islands to control the Giant African Snail, it wiped out many native tree snails instead, and it is listed among the world's worst invasive species.",
@@ -641,8 +641,8 @@
    "v": "一种体长约3米的大型植食动物，来自约2.45亿年前南非的早至中三叠世，是哺乳动物的远亲。它身体呈桶状，四肢粗壮，长而高的吻部末端是角质喙，还有一对短獠牙。它用喙切断坚韧的植物，是当时体型最大的陆地动物之一。"
   },
   {
-   "k": "A large predatory synapsid about 3 metres long from the Early Permian of New Mexico and Utah, around 295 million years ago, and a close relative of Dimetrodon. It had the same deep skull with long, stabbing canine teeth, but instead of a tall sail only a low crest of spines along its back. It was a top predator of its time, hunting other large four-legged animals.",
-   "v": "一种大型掠食性合弓动物，体长约3米，生活在约2.95亿年前二叠纪早期的新墨西哥和犹他，是异齿龙的近亲。它有同样高深的头骨和长长的刺击型犬齿，但背上没有高帆，只有一道低矮的棘刺脊。它是当时的顶级掠食者，捕食其他大型四足动物。"
+   "k": "A large predatory synapsid about 2 metres long from the Early Permian of New Mexico and Utah, around 295 million years ago, and a close relative of Dimetrodon. It had the same deep skull with long, stabbing canine teeth, but instead of a tall sail only a low crest of spines along its back. It was a top predator of its time, hunting other large four-legged animals.",
+   "v": "一种大型掠食性合弓动物，体长约2米，生活在约2.95亿年前二叠纪早期的新墨西哥和犹他，是异齿龙的近亲。它有同样高深的头骨和长长的刺击型犬齿，但背上没有高帆，只有一道低矮的棘刺脊。它是当时的顶级掠食者，捕食其他大型四足动物。"
   },
   {
    "k": "A large rhizodont, a fang-toothed lobe-finned fish probably about 1.8 metres long, from the Late Devonian rivers of Pennsylvania and New York, about 365 million years ago. Its huge pectoral fins were stiffened by eight finger-like bones, an independent experiment in building a limb. It lay in wait in the river and lunged at passing fish.",
@@ -837,8 +837,8 @@
    "v": "一种肥胖、乳白色的蛾，约5000年来由中国人从野蚕培育而成。它的幼虫“蚕”只吃桑叶，吐出由一根长达900米的丝构成的茧，这就是蚕丝的来源。成虫不会飞也不进食，野外已不再有它们生存；雌蛾用蚕蛾醇吸引雄蛾，这是人类鉴定出的第一种昆虫信息素。"
   },
   {
-   "k": "A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water. It glides over the reef on cilia or swims in open water by rippling its frilly edges, and hunts small invertebrates such as colonial sea squirts, engulfing them with a pharynx pushed out from its belly. Like its relatives it is a hermaphrodite that mates by penis fencing: two worms duel to stab sperm into each other. Flatworms leave no fossils, so it stands in for the soft polyclads that probably lived on the first reefs of the Ordovician.",
-   "v": "一种生活在印度—太平洋珊瑚礁上的多肠目扁虫，体长5至8厘米，背面呈天鹅绒般的黑色，边缘依次有鲜橙色、半透明灰色和一圈细白边，前端有两个耳状褶，用来“品尝”海水。它靠纤毛在礁石上滑行，或在开阔水中摆动褶边游泳，捕食群体海鞘等小型无脊椎动物，用从腹部伸出的咽将其吞没。和近亲一样，它是雌雄同体，以“阴茎击剑”的方式交配：两条虫互相刺击，把精子注入对方体内。扁虫不会留下化石，因此它代表了可能生活在奥陶纪最早的礁石上的软体多肠类。"
+   "k": "A polyclad flatworm 5-8 cm long of Indo-Pacific coral reefs, velvety black with a margin of bright orange, translucent grey and a fine white rim, and two ear-like folds at the front with which it tastes the water. It glides over the reef on cilia or swims in open water by rippling its frilly edges, and hunts small invertebrates such as colonial sea squirts, engulfing them with a pharynx pushed out from its belly. Like its relatives it is a hermaphrodite that mates by penis fencing: two worms duel to stab sperm into each other. Flatworms leave no fossils.",
+   "v": "一种生活在印度—太平洋珊瑚礁上的多肠目扁虫，体长5至8厘米，背面呈天鹅绒般的黑色，边缘依次有鲜橙色、半透明灰色和一圈细白边，前端有两个耳状褶，用来“品尝”海水。它靠纤毛在礁石上滑行，或在开阔水中摆动褶边游泳，捕食群体海鞘等小型无脊椎动物，用从腹部伸出的咽将其吞没。和近亲一样，它是雌雄同体，以“阴茎击剑”的方式交配：两条虫互相刺击，把精子注入对方体内。扁虫不会留下化石。"
   },
   {
    "k": "A praying mantis of the Southeast Asian rainforests that looks like a flower: white and pink, with broad petal-shaped lobes on its legs. Females grow to about 6-7 cm, males to less than half that. It waits on twigs and leaves, and pollinating insects such as bees and butterflies come to it as if to a blossom, to be snatched with its spiny forelegs.",
@@ -1021,8 +1021,8 @@
    "v": "一种长几厘米的细长蠕虫，是鳃曳动物的近亲，身体分成许多细小的环节，上面布满微小的骨片。它的前端有一个环生小钩的吻，钻穴时可以迅速伸出抓住泥土。它生活在柔软的海底之中和表面。"
   },
   {
-   "k": "A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate. It can regrow its whole body behind the eyes from a small piece, and its stem cells make it a laboratory model for the study of regeneration and ageing. Macrostomids branch off near the base of the flatworm tree, but soft worms this small leave no fossils, so it stands in for the tiny flatworms that probably crept through the sediments of the Cambrian sea floor.",
-   "v": "一种细长、近乎透明的扁虫，体长约1.5毫米，在亚得里亚海北部海岸的沙粒间滑行，以硅藻为食，靠铲形尾板上的黏腺附着。它能从一小块身体再生出眼睛以后的整个身体，其干细胞使它成为研究再生和衰老的实验模式动物。大口涡虫类在扁虫进化树的基部附近分出，但这么小的软体蠕虫不会留下化石，因此它代表了可能在寒武纪海底沉积物中爬行的微小扁虫。"
+   "k": "A slender, almost transparent flatworm about 1.5 mm long that glides between the sand grains of the northern Adriatic shore, grazing on diatoms and holding on with sticky glands in its spatula-shaped tail plate. It can regrow its whole body behind the eyes from a small piece, and its stem cells make it a laboratory model for the study of regeneration and ageing. Macrostomids branch off near the base of the flatworm tree, but soft worms this small leave no fossils.",
+   "v": "一种细长、近乎透明的扁虫，体长约1.5毫米，在亚得里亚海北部海岸的沙粒间滑行，以硅藻为食，靠铲形尾板上的黏腺附着。它能从一小块身体再生出眼睛以后的整个身体，其干细胞使它成为研究再生和衰老的实验模式动物。大口涡虫类在扁虫进化树的基部附近分出，但这么小的软体蠕虫不会留下化石。"
   },
   {
    "k": "A slender, eel-like jawless fish about 12 centimetres long from the Late Devonian of Miguasha in Quebec, about 380 million years ago. It had no armour, a long fin fold under its body and as many as 30 gill openings in a row. It fed on tiny particles and plankton and is one of the last of the anaspid-like fishes.",
@@ -1393,8 +1393,8 @@
    "v": "一种引人注目的印度—太平洋珊瑚礁鱼类（镰鱼），分布从东非一直延伸到夏威夷和美洲的太平洋沿岸，体长约22厘米，高而扁的身体上有醒目的黑、白、黄三色宽带。它用管状的长吻从岩缝中啄食海绵和其他小型无脊椎动物，背鳍后方拖着一条弯曲的白色长丝。它是镰鱼科唯一的现生成员，与刺尾鱼亲缘关系很近。它的仔鱼在定居前会在开阔大洋中漂流很长时间，这有助于解释它为何分布如此广泛；成鱼常成对或结成小群游动。"
   },
   {
-   "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was drawn in. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
-   "v": "一种层孔虫，是一种造礁海绵，在中、晚泥盆世的海洋中长成层层叠叠的石质穹丘，直径常超过半米。它的骨骼由细小支柱连接的薄层构成，表面有吸水用的小突起。它与珊瑚一起建造了地球史上最大的礁体，直到晚泥盆世大灭绝将它们摧毁。"
+   "k": "A stromatoporoid, a reef-building sponge that grew layered stony domes often more than half a metre across in Middle and Late Devonian seas. Its skeleton was built of thin layers joined by tiny pillars, with small bumps on the surface where water was pumped out. Together with corals it built the largest reefs the world has ever seen, until the Late Devonian extinction wiped them out.",
+   "v": "一种层孔虫，是一种造礁海绵，在中、晚泥盆世的海洋中长成层层叠叠的石质穹丘，直径常超过半米。它的骨骼由细小支柱连接的薄层构成，表面有排水用的小突起。它与珊瑚一起建造了地球史上最大的礁体，直到晚泥盆世大灭绝将它们摧毁。"
   },
   {
    "k": "A superorganism is a colony so tightly integrated that it behaves like a single body, with workers acting as cells and queens as its reproductive organs; the American entomologist William Morton Wheeler used the image in 1911. Army ants show it vividly: Eciton burchellii colonies of hundreds of thousands sweep the forest floor in raids, then link their bodies into a living nest, the bivouac. Genetic studies suggest the army ant way of life arose in the Cretaceous, and colonies reproduce by splitting.",
@@ -1421,8 +1421,8 @@
    "v": "趋性是受刺激引导的运动：趋向或远离化学物质（趋化性）、光（趋光性）、热、重力或水流。连细菌都会这样做：条件变好时就直线游动，变差时就翻滚换个方向；小小的秀丽隐杆线虫只用302个神经元就能追踪气味。埃迪卡拉纪动物在微生物席上啃食留下的痕迹表明，一些最早的动物已经能有方向地移动。"
   },
   {
-   "k": "A temnospondyl amphibian about a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
-   "v": "一种离片椎类两栖动物，长约1米，发现于加拿大新斯科舍省约3.15亿年前的煤炭森林岩层，其骨骼是在巨大石松树的空心树桩里找到的。它的头部宽而扁，有一双大眼睛，头骨后部有一个缺口，可能用来容纳鼓膜；它身体粗壮，四肢强健。它在森林地面上捕食昆虫、马陆和较小的动物。"
+   "k": "A temnospondyl amphibian about half a metre long from the coal-forest rocks of Nova Scotia, about 315 million years old, whose skeletons were found inside the hollow stumps of giant club-moss trees. It had a broad, flat head with large eyes and a notch at the back of the skull that probably held an eardrum, a stout body and strong legs. It hunted insects, millipedes and smaller animals on the forest floor.",
+   "v": "一种离片椎类两栖动物，长约50厘米，发现于加拿大新斯科舍省约3.15亿年前的煤炭森林岩层，其骨骼是在巨大石松树的空心树桩里找到的。它的头部宽而扁，有一双大眼睛，头骨后部有一个缺口，可能用来容纳鼓膜；它身体粗壮，四肢强健。它在森林地面上捕食昆虫、马陆和较小的动物。"
   },
   {
    "k": "A territorial animal claims an area and keeps out rivals, usually because it holds food, shelter or a nest site worth the cost of defence. Songbirds such as the European robin announce ownership with song, damselfish guard algal gardens on coral reefs and chase off much larger grazers, and male dragonflies patrol stretches of pond shore. Territories are defended only where resources are rich and compact enough to pay; where food is scattered, animals tend to share ranges instead.",
@@ -1437,8 +1437,8 @@
    "v": "一种厚实的圆形蛤类，宽约10厘米，生活在寒冷的北大西洋，外面覆盖着一层光亮的黑褐色壳皮。它埋在沙质和泥质海底，只露出短短的水管滤食浮游生物，生长极其缓慢。它是已知寿命最长的动物：一枚昵称为“明”的贝壳上留下了507圈年轮。"
   },
   {
-   "k": "A thick, strongly ribbed clam about 5 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water. It was one of the commonest clams of the Late Ordovician seas of North America.",
-   "v": "一种外壳厚实、放射肋粗壮的蛤类，高约5厘米，高大于长，前上方有一个尖尖的壳顶。它以壳缘直立，用一簇足丝固着在海底的贝壳和其他硬物上，从水中滤取食物。它是北美奥陶纪晚期海洋中最常见的蛤类之一。"
+   "k": "A thick, strongly ribbed clam about 4 cm tall, taller than long, with a pointed beak at the top front. It stood upright on its edge, anchored to shells and other hard bits on the sea floor by a tuft of threads, filtering food from the water. It was one of the commonest clams of the Late Ordovician seas of North America.",
+   "v": "一种外壳厚实、放射肋粗壮的蛤类，高约4厘米，高大于长，前上方有一个尖尖的壳顶。它以壳缘直立，用一簇足丝固着在海底的贝壳和其他硬物上，从水中滤取食物。它是北美奥陶纪晚期海洋中最常见的蛤类之一。"
   },
   {
    "k": "A thick, three-cornered clam 5-7 cm long from the Middle Jurassic seas of Europe. Its flank was covered with strong, rounded concentric ribs ending at a sharp keel, behind which lay a flat area with fine radial ribs, and big grooved hinge teeth locked its valves firmly together. It dug quickly into clean, shifting sand with its strong foot. Trigoniids were long known only as fossils until living relatives, Neotrigonia, were found off Australia in 1802.",
@@ -1833,8 +1833,8 @@
    "v": "一种海座星类，属于已灭绝的棘皮动物，附着在海底的贝壳上生活。它的身体是一个由叠覆骨板组成的低矮圆盘，大小如硬币，五条食物沟像风车叶片一样从中心弯曲伸出。覆盖在食物沟上的小骨板可以打开，让管足从水中捕捉食物。"
   },
   {
-   "k": "An egg- or boat-shaped animal up to about 20 cm long from the White Sea coast of Russia, about 555 million years old. Three lengthwise vanes, each divided into stacked tube-like chambers, gave its body three-fold symmetry. It probably stood half buried in the sand, its stiff chambered body hard to damage.",
-   "v": "一种呈卵形或船形的动物，长可达约20厘米，发现于俄罗斯白海沿岸，生活在约5.55亿年前。三片纵向的叶瓣各自分成一节节管状小室，使身体呈三辐对称。它可能半埋在沙中直立，坚硬的分室身体不易受损。"
+   "k": "An egg- or boat-shaped animal up to about 12 cm long from the White Sea coast of Russia, about 555 million years old. Three lengthwise vanes, each divided into stacked tube-like chambers, gave its body three-fold symmetry. It probably stood half buried in the sand, its stiff chambered body hard to damage.",
+   "v": "一种呈卵形或船形的动物，长可达约12厘米，发现于俄罗斯白海沿岸，生活在约5.55亿年前。三片纵向的叶瓣各自分成一节节管状小室，使身体呈三辐对称。它可能半埋在沙中直立，坚硬的分室身体不易受损。"
   },
   {
    "k": "An eocrinoid, an early stalked echinoderm, from the middle Cambrian of North America. Its small cup of plates sat on a short stalk, and from the top rose a few long feeding arms coiled in a spiral, which caught particles drifting by. Such animals were early relatives of the sea lilies and cystoids that came later. It is lightly protected and cannot fight back.",
@@ -4765,8 +4765,8 @@
    "v": "北美最大的胡蜂类昆虫之一：一种红褐色带黄斑的纤细姬蜂，雌蜂体长约4–5厘米，身后拖着一根细如发丝、约为体长两倍的产卵器。她在枯死或濒死的树上爬行，感知藏在木头深处的树蜂幼虫，然后把产卵器笔直钻进木头，在幼虫身上产下一枚卵，她的幼虫随后会把寄主活活吃掉。尽管样子吓人，它却不能蜇人。姬蜂科是寄生蜂中最大的科，可追溯到白垩纪。"
   },
   {
-   "k": "One of the best-known animals of the Ediacaran, found in rocks about 558 to 550 million years old in South Australia and on the White Sea coast of Russia. Its body was a flat, ribbed oval, usually a few centimetres to about 20 cm long; the giant specimens of up to 1.4 m are usually placed in Dickinsonia rex. It had no known mouth or gut and probably digested the microbial mats it lay on through its underside, then moved on, leaving faint feeding prints. Long mistaken for a lichen or a giant single cell, it was shown to be an animal in 2018 by cholesterol-type fat molecules preserved in its fossils.",
-   "v": "埃迪卡拉纪最著名的动物之一，发现于南澳大利亚和俄罗斯白海沿岸约5.58亿至5.5亿年前的岩层中。它的身体是扁平、带肋纹的椭圆形，通常长几厘米到约20厘米；长达1.4米的巨型标本通常被归入另一个种 Dickinsonia rex。人们没有发现它的口或肠道，它很可能用腹面消化身下的微生物席，然后移到别处，留下模糊的取食印痕。它曾长期被误认为地衣或巨大的单细胞生物，直到2018年，化石中保存的胆固醇类脂肪分子才证明它是一种动物。"
+   "k": "One of the best-known animals of the Ediacaran, found in rocks about 558 to 550 million years old in South Australia and on the White Sea coast of Russia. Its body was a flat, ribbed oval, usually a few centimetres and at most about 17 cm long; the giant specimens of up to 1.4 m are usually placed in Dickinsonia rex. It had no known mouth or gut and probably digested the microbial mats it lay on through its underside, then moved on, leaving faint feeding prints. Long mistaken for a lichen or a giant single cell, it was shown to be an animal in 2018 by cholesterol-type fat molecules preserved in its fossils.",
+   "v": "埃迪卡拉纪最著名的动物之一，发现于南澳大利亚和俄罗斯白海沿岸约5.58亿至5.5亿年前的岩层中。它的身体是扁平、带肋纹的椭圆形，通常长几厘米，最大约17厘米；长达1.4米的巨型标本通常被归入另一个种 Dickinsonia rex。人们没有发现它的口或肠道，它很可能用腹面消化身下的微生物席，然后移到别处，留下模糊的取食印痕。它曾长期被误认为地衣或巨大的单细胞生物，直到2018年，化石中保存的胆固醇类脂肪分子才证明它是一种动物。"
   },
   {
    "k": "One of the commonest arthropods of the Burgess Shale, about 5 cm long, with its head and front body enclosed in a two-halved, clam-like shell. Below the shell were pairs of walking legs, and behind it a segmented abdomen ended in a forked tail. It walked over the seabed stirring up the mud with its spiny limbs to pick out food. Its shell gives it some protection, but it has no real weapons.",
@@ -4889,8 +4889,8 @@
    "v": "世界上最长的昆虫之一，来自婆罗洲雨林的树冠层：雌虫身体长约36厘米，前足伸直时超过56厘米。它无翅，细如铅笔，看起来和一根小树枝一模一样，还会像树枝一样在微风中摇摆。它取食高处树上的叶子，直到2008年才根据少数几件标本被描述。"
   },
   {
-   "k": "One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 372 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail; its limbs are barely known but were probably short, with many toes. It hunted fish in shallow water and rarely, if ever, came onto land.",
-   "v": "最像鱼的早期四足动物之一，体长约1.2米，生活在约3.72亿年前晚泥盆世拉脱维亚的潟湖中。它有宽而扁、长满利齿的头和带鳍条的尾巴；它的四肢几乎不为人知，但可能短而多趾。它在浅水中捕鱼，即使上岸也极少。"
+   "k": "One of the most fish-like of the early four-limbed animals, about 1.2 metres long, from the Late Devonian lagoons of Latvia some 365 million years ago. It had a broad, flat head full of sharp teeth and a fin-fringed tail; its limbs are barely known but were probably short, with many toes. It hunted fish in shallow water and rarely, if ever, came onto land.",
+   "v": "最像鱼的早期四足动物之一，体长约1.2米，生活在约3.65亿年前晚泥盆世拉脱维亚的潟湖中。它有宽而扁、长满利齿的头和带鳍条的尾巴；它的四肢几乎不为人知，但可能短而多趾。它在浅水中捕鱼，即使上岸也极少。"
   },
   {
    "k": "One of the most primitive osteostracans, jawless armoured fish about 20 cm long from the Silurian of Scotland and Norway. Its broad, horseshoe-shaped head shield was a mosaic of small bony tiles, with the eyes close together on top. Behind the shield it had a pair of flap-like pectoral fins, among the oldest true paired fins of any animal, the beginnings of our own arms. It grubbed for food on the sea floor.",
@@ -7641,8 +7641,8 @@
    "v": "一种来自巴塔哥尼亚的鲨齿龙类，生活在约9900万至9700万年前，是体型最大的肉食恐龙之一，长约12-13米，体重或达6-8吨，足以与霸王龙匹敌。它狭长的头骨上长着薄刃状的牙齿，适合切割肌肉而非咬碎骨头。与它共享世界的有安第斯龙等巨型泰坦巨龙类。"
   },
   {
-   "k": "A cartilaginous fish from the Late Permian seas of East Greenland, around 258 million years ago, probably about 3 metres long and a relative of Helicoprion. Its name means 'flesh saw': the front of its lower jaw held a tall, curved whorl of big, blade-like triangular teeth that sliced against the upper jaw. Sleek and streamlined, it was a fast open-water hunter of fish and squid-like cephalopods. Like Helicoprion, it was more closely related to ratfishes than to true sharks.",
-   "v": "一种软骨鱼，生活在约 2.58 亿年前二叠纪晚期东格陵兰的海洋中，体长可能约 3 米，是旋齿鲨的近亲。它的名字意为“肉锯”：下颌前端长有一个高大弯曲的齿旋，由巨大的刀片状三角形牙齿组成，可与上颌相互切割。它体形流线、身姿矫健，是开阔水域中快速猎食鱼类和枪乌贼状头足类的猎手。与旋齿鲨一样，它与银鲛的亲缘关系比与真正的鲨鱼更近。"
+   "k": "A cartilaginous fish from the Late Permian seas of East Greenland, around 258 million years ago, and a relative of Helicoprion. Its skull and jaws were nearly 90 cm long, ending in a long, pointed snout, and the whole fish may have reached about 6 metres. Its name means 'flesh saw': the front of its lower jaw held a tall, curved whorl of big, blade-like triangular teeth that sliced against the upper jaw. Sleek and streamlined, it was a fast open-water hunter of fish and squid-like cephalopods. Like Helicoprion, it was more closely related to ratfishes than to true sharks.",
+   "v": "一种软骨鱼，生活在约 2.58 亿年前二叠纪晚期东格陵兰的海洋中，是旋齿鲨的近亲。它的头骨和颌部长近 90 厘米，前端是又长又尖的吻部，整条鱼体长可能达到约 6 米。它的名字意为“肉锯”：下颌前端长有一个高大弯曲的齿旋，由巨大的刀片状三角形牙齿组成，可与上颌相互切割。它体形流线、身姿矫健，是开阔水域中快速猎食鱼类和枪乌贼状头足类的猎手。与旋齿鲨一样，它与银鲛的亲缘关系比与真正的鲨鱼更近。"
   },
   {
    "k": "A caterpillar-like lobopodian from the Burgess Shale, a few centimetres long, with ten pairs of stubby, clawed legs and a pair of spiny grasping appendages beside its mouth. It is often found with sponges, and probably clung to them with its claws and fed on their soft tissue. It looks much like a velvet worm, but is now thought to be closer to the stem of the arthropods.",
@@ -7673,8 +7673,8 @@
    "v": "一种体长约17米的巨型早期鱼龙，来自美国内华达州奥古斯塔山脉2.46亿年前的岩层，于2021年命名。仅头骨就长约2米，使它成为海洋中第一种巨型动物——在最早的鱼龙出现后不到三百万年，它就达到了鲸类般的体型。与后来的鱼龙不同，它身体细长如鳗，没有高大的背鳍，尾鳍也只是略微隆起；它捕食类似鱿鱼的动物、鱼类，或许还有较小的海生爬行动物。"
   },
   {
-   "k": "A colossal early whale from the middle Eocene of Peru, about 17-20 m long and possibly the heaviest animal that ever lived. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor. Its sheer bulk made it almost impossible to kill, but it was a slow, gentle giant.",
-   "v": "一种来自秘鲁中始新世的巨型早期鲸类，体长约17至20米，可能是有史以来最重的动物。它的肋骨和脊椎极度增厚、致密，就像压舱物一样，适应在浅海沿岸缓慢生活，它很可能在海底觅食。庞大的身躯使它几乎无法被杀死，但它是一个行动缓慢、性情温和的巨人。"
+   "k": "A colossal early whale from the middle Eocene of Peru, about 17-20 m long and one of the heaviest animals ever. Its ribs and backbone were enormously thickened and dense, ballast for a slow life in shallow coastal water, where it probably fed on the sea floor. Its weight is disputed: first put at up to 340 tonnes, it has since been re-estimated at roughly 60-114 tonnes or less, probably below the blue whale. Its sheer bulk made it almost impossible to kill, but it was a slow, gentle giant.",
+   "v": "一种来自秘鲁中始新世的巨型早期鲸类，体长约17至20米，是有史以来最重的动物之一。它的肋骨和脊椎极度增厚、致密，就像压舱物一样，适应在浅海沿岸缓慢生活，它很可能在海底觅食。它的体重存在争议：最初估计可达340吨，后来的重新估算约为60至114吨甚至更低，很可能不及蓝鲸。庞大的身躯使它几乎无法被杀死，但它是一个行动缓慢、性情温和的巨人。"
   },
   {
    "k": "A cone snail of Indo-Pacific coral reefs, up to about 15 cm long, with a thin shell marked with a fine net pattern. At night it spreads its mouth like a net over small fish and stabs them with a hollow, harpoon-like tooth that injects a venom made of hundreds of different toxins, paralysing them almost instantly. It is the most dangerous cone snail to humans and has killed dozens of people who picked one up.",
@@ -7757,8 +7757,8 @@
    "v": "一种扁平多刺的齿肋虫类三叶虫，生活在中、晚奥陶世的波希米亚和摩洛哥，体长约10厘米。它胸部的每一节末端都有一根向后弯曲的细长棘刺，颊部和尾部也拖着长刺，使它的宽度几乎与体长相当。这些棘刺可能有助于吓退捕食者，并在松软的泥地上分散体重。"
   },
   {
-   "k": "A flightless \"terror bird\" about 2.5 m tall from the Early and Middle Miocene of Patagonia, which gave the family Phorusrhacidae its name. It had long running legs, tiny wings and a huge head with a deep, hooked beak. It probably struck prey with rapid downward blows of the beak, like the seriema, its closest living relative.",
-   "v": "一种身高约2.5米、不会飞的“恐怖鸟”，来自巴塔哥尼亚的中新世早中期，恐鹤科即以它命名。它有善于奔跑的长腿、微小的翅膀和一个巨大的头，长着高而带钩的喙。它可能像现存近亲叫鹤一样，用喙快速向下猛击来攻击猎物。"
+   "k": "A flightless \"terror bird\" up to about 2 m tall from the Early and Middle Miocene of Patagonia, which gave the family Phorusrhacidae its name. It had long running legs, tiny wings and a huge head with a deep, hooked beak. It probably struck prey with rapid downward blows of the beak, like the seriema, its closest living relative.",
+   "v": "一种身高可达约2米、不会飞的“恐怖鸟”，来自巴塔哥尼亚的中新世早中期，恐鹤科即以它命名。它有善于奔跑的长腿、微小的翅膀和一个巨大的头，长着高而带钩的喙。它可能像现存近亲叫鹤一样，用喙快速向下猛击来攻击猎物。"
   },
   {
    "k": "A flightless diving bird up to about 1.8 metres long that hunted fish in the inland sea of North America about 86-80 million years ago. Its wings were reduced to tiny stubs, and it swam with powerful legs set far back on its body, ending in lobed toes like a grebe's. Its long beak still had small teeth set in a groove. On land it could probably only shuffle, so it likely came ashore just to breed.",
@@ -7801,16 +7801,16 @@
    "v": "一种体长约 10 厘米的巨型箭虫，来自加拿大的伯吉斯页岩，比现生箭虫大得多。它的头部长着一圈约 50 根弯曲的抓握刺，能猛地合拢罩住猎物，细长的身体末端有鳍，可在水中疾冲。它是咬合可怕的致命伏击者，但遭到攻击时几乎毫无防护。"
   },
   {
-   "k": "A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 66 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull about 3 metres long and a thick, muscular neck. On an island without large predatory dinosaurs, it probably stalked the ground on all fours as the top predator, grabbing dwarf dinosaurs with its huge beak.",
-   "v": "一种巨型神龙翼龙，约6600万年前生活在今罗马尼亚的哈采格岛上，翼展10至12米。与纤细的亲戚不同，它的头骨短而极宽，长约3米，脖子粗壮多肉。在一个没有大型掠食性恐龙的岛上，它很可能用四肢在地面上潜行，作为顶级掠食者用巨喙捕捉侏儒恐龙。"
+   "k": "A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 70 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull perhaps 1.6-2.5 metres long and a thick, muscular neck. On an island without large predatory dinosaurs, it probably stalked the ground on all fours as the top predator, grabbing dwarf dinosaurs with its huge beak.",
+   "v": "一种巨型神龙翼龙，约7000万年前生活在今罗马尼亚的哈采格岛上，翼展10至12米。与纤细的亲戚不同，它的头骨短而极宽，长约1.6至2.5米，脖子粗壮多肉。在一个没有大型掠食性恐龙的岛上，它很可能用四肢在地面上潜行，作为顶级掠食者用巨喙捕捉侏儒恐龙。"
   },
   {
    "k": "A giant bony-toothed bird from the early Eocene coasts of England, with long, narrow wings spanning perhaps 4-5 m. Like a huge albatross it glided for days over the open sea, snatching fish and squid with a long bill lined with sharp bony spikes. It covered vast distances with ease, but its hollow bones made it fragile.",
    "v": "一种来自英格兰早始新世海岸的巨型伪齿鸟，修长狭窄的翅膀展开可能达4至5米。它像一只巨大的信天翁一样在开阔的海面上连续滑翔数日，用长长的、排列着尖锐骨质刺突的喙捕捉鱼和乌贼。它能轻松飞越极远的距离，但中空的骨骼使它十分脆弱。"
   },
   {
-   "k": "A giant caiman of the Late Miocene wetlands of the western Amazon, about 8 million years ago, probably 10-12 m long and weighing several tonnes, among the largest crocodylians ever. Its broad skull was about 1.4 m long and its bite was one of the strongest known. It could have taken almost any animal in its swamps, including giant turtles and large mammals.",
-   "v": "一种来自亚马孙西部晚中新世湿地的巨型凯门鳄，距今约800万年，体长可能达10-12米，体重数吨，是有史以来最大的鳄类之一。它宽阔的头骨长约1.4米，咬合力是已知最强的之一。它几乎能捕食沼泽中的任何动物，包括巨型龟类和大型哺乳动物。"
+   "k": "A giant caiman of the Late Miocene wetlands of the western Amazon, about 8 million years ago, probably 8-10 m long and weighing several tonnes, among the largest crocodylians ever. Its broad skull was about 1.4 m long and its bite was one of the strongest known. It could have taken almost any animal in its swamps, including giant turtles and large mammals.",
+   "v": "一种来自亚马孙西部晚中新世湿地的巨型凯门鳄，距今约800万年，体长可能达8-10米，体重数吨，是有史以来最大的鳄类之一。它宽阔的头骨长约1.4米，咬合力是已知最强的之一。它几乎能捕食沼泽中的任何动物，包括巨型龟类和大型哺乳动物。"
   },
   {
    "k": "A giant caseid synapsid about 4 metres long from the late Early Permian of Oklahoma and Texas, around 275 million years ago. Its enormous barrel-shaped body held a huge gut for fermenting tough plants, while its head was absurdly small, with a short, overhanging snout and large nostrils. Its short, powerful limbs ended in big claws, perhaps used to dig up or pull down plants. It was among the largest land animals of its time.",
@@ -7821,8 +7821,8 @@
    "v": "一种巨型牙形动物，出自南非最晚奥陶世（赫南特期）的苏姆页岩，距今约4.44亿年，估计体长约40厘米。牙形动物是形似鳗鱼的早期脊椎动物，主要通过其微小的牙齿状分子为人所知；而Promissum的化石还保存了它大眼睛的肌肉和V形的躯干肌节。它生活在奥陶纪末冰期的冷水中，可能用复杂的摄食器抓住并切割猎物。"
   },
   {
-   "k": "A giant constricting snake from the late Eocene of Egypt's Fayum, estimated at 7-10 m long and long thought the largest snake until Titanoboa was found. It belonged to the madtsoiids, an ancient family of snakes unrelated to boas and pythons that survived in Australia until the Pleistocene. It probably ambushed large prey such as early relatives of elephants.",
-   "v": "一种巨型绞杀蛇类，生活在晚始新世埃及的法尤姆，估计体长7至10米，在泰坦巨蟒被发现之前长期被认为是最大的蛇。它属于马氏蛇科，这是一个与蟒蛇和蚺无亲缘关系的古老蛇类家族，在澳大利亚一直存活到更新世。它可能伏击大型猎物，例如大象的早期近亲。"
+   "k": "A giant constricting snake from the late Eocene of Egypt's Fayum, now estimated at about 7 m long and long thought the largest snake until Titanoboa was found. It belonged to the madtsoiids, an ancient family of snakes unrelated to boas and pythons that survived in Australia until the Pleistocene. It probably ambushed large prey such as early relatives of elephants.",
+   "v": "一种巨型绞杀蛇类，生活在晚始新世埃及的法尤姆，现估计体长约7米，在泰坦巨蟒被发现之前长期被认为是最大的蛇。它属于马氏蛇科，这是一个与蟒蛇和蚺无亲缘关系的古老蛇类家族，在澳大利亚一直存活到更新世。它可能伏击大型猎物，例如大象的早期近亲。"
   },
   {
    "k": "A giant deer of Pleistocene Eurasia, standing about 2 m at the shoulder, whose males grew the largest antlers of any deer, up to 3.6 m across and 40 kg, shed and regrown each year. It was not an elk but a relative of the fallow deer, and is called Irish because so many skeletons were dug from Irish bogs. It survived in western Siberia until about 7,700 years ago.",
@@ -7861,8 +7861,8 @@
    "v": "一种来自内蒙古中始新世的巨型哺乳动物，仅凭一个长83厘米的头骨为人所知，这是所有陆生食肉哺乳动物中最大的头骨。它长期被认为是中爪兽类，如今通常被视为巨猪类和河马的亲属，因此它的趾端可能长有蹄。它巨大的钝齿表明它几乎什么都吃，从腐肉、骨头到贝类和坚韧的植物。"
   },
   {
-   "k": "A giant mosasaur about 12 metres long from the seas of the Netherlands about 67 million years ago. Its short, very deep and heavily built jaws were lined with thick, blunt-tipped teeth and extra teeth on the roof of the mouth, made for gripping and crushing hard prey. It cracked open sea turtles, ammonites and even other marine reptiles, and its skeletons carry healed wounds from fights.",
-   "v": "一种体长约12米的巨型沧龙，约6700万年前生活在今荷兰一带的海洋中。它短而极深、异常粗壮的颌部长满粗大的钝尖牙齿，上颚还有额外的牙齿，专门用来咬住并压碎坚硬的猎物。它能咬开海龟、菊石甚至其他海生爬行动物，它的骨骼上还留有打斗后愈合的伤痕。"
+   "k": "A giant mosasaur about 10 metres long from the seas of the Netherlands about 67 million years ago. Its short, very deep and heavily built jaws were lined with thick, blunt-tipped teeth and extra teeth on the roof of the mouth, made for gripping and crushing hard prey. It cracked open sea turtles, ammonites and even other marine reptiles, and its skeletons carry healed wounds from fights.",
+   "v": "一种体长约10米的巨型沧龙，约6700万年前生活在今荷兰一带的海洋中。它短而极深、异常粗壮的颌部长满粗大的钝尖牙齿，上颚还有额外的牙齿，专门用来咬住并压碎坚硬的猎物。它能咬开海龟、菊石甚至其他海生爬行动物，它的骨骼上还留有打斗后愈合的伤痕。"
   },
   {
    "k": "A giant otter about the size of a lion, weighing perhaps 200 kg, from the Early Pliocene of Ethiopia some 3.5 million years ago. Its huge, rounded cheek teeth could crush shells, bones and turtle shells, and chemical traces in its teeth suggest it hunted on land as much as in the water. It was one of the largest members of the weasel family ever.",
@@ -7905,8 +7905,8 @@
    "v": "一种巨型犀牛，生活在更新世从黑海到哈萨克斯坦和蒙古的草原上，身高约2米，体重可达4吨。它前额上巨大的骨质穹隆据认为曾支撑着一只长长的独角。它啃食坚韧的禾草，一直存活到约39,000年前。"
   },
   {
-   "k": "A giant salamander up to about 2.3 m long from the Miocene and Pliocene rivers of North America, a close relative of today's Chinese and Japanese giant salamanders. It lay in wait on stream beds and snapped up fish, crayfish and frogs with a sudden gulp of its broad, flat head. Like its living relatives it breathed partly through its loose, wrinkled skin and could regrow lost toes and parts of limbs, which made it hard to wear down.",
-   "v": "北美洲中新世和上新世河流中的一种巨型蝾螈，体长可达约2.3米，是今天中国大鲵和日本大鲵的近亲。它潜伏在溪床上，宽扁的头部一张一吸，就能吞下鱼、螯虾和蛙类。和现生的亲戚一样，它部分依靠松弛多皱的皮肤呼吸，还能再生失去的脚趾和部分肢体，因此很难被拖垮。"
+   "k": "A giant salamander up to about 2.3 m long from the early to middle Miocene rivers of North America, a close relative of today's Chinese and Japanese giant salamanders. It lay in wait on stream beds and snapped up fish, crayfish and frogs with a sudden gulp of its broad, flat head. Like its living relatives it breathed partly through its loose, wrinkled skin and could regrow lost toes and parts of limbs, which made it hard to wear down.",
+   "v": "北美洲中新世早期至中期河流中的一种巨型蝾螈，体长可达约2.3米，是今天中国大鲵和日本大鲵的近亲。它潜伏在溪床上，宽扁的头部一张一吸，就能吞下鱼、螯虾和蛙类。和现生的亲戚一样，它部分依靠松弛多皱的皮肤呼吸，还能再生失去的脚趾和部分肢体，因此很难被拖垮。"
   },
   {
    "k": "A giant sea lily from the very end of the Silurian and the start of the Devonian, found worldwide. Instead of anchoring to the sea floor, its stem, up to a few metres long, ended in a large, chambered bulb that probably worked as a float, so the animal hung upside down from the sea surface with its big, feathery crown of branching arms below. Its huge size and its ability to regrow lost arms made it very hard to kill, though it could barely move.",
@@ -7961,8 +7961,8 @@
    "v": "一种大腹便便的巨型植食性兽脚类恐龙，体长约9至10米，产自约7000万年前蒙古的耐梅盖特组。它的手上长着三枚巨爪，仅骨质爪芯就长逾半米，它可能用这些爪子拉下树枝和自卫，而非用来杀戮。它长脖子上顶着一个带喙的小脑袋，用长有四趾的短腿行走。1948年发现的首批化石曾被认为属于一种类似龟的巨型爬行动物，其种名由此而来。"
   },
   {
-   "k": "A gilled lobopodian from the Sirius Passet biota of North Greenland, about 518 million years old and about 17 cm long. It swam with eleven pairs of broad body flaps, carried a pair of long spiny frontal appendages for catching prey and trailed two long tail spines. Small stubby legs under the flaps show it was a link between soft-legged lobopodians and radiodonts such as Anomalocaris; its name honours the philosopher Søren Kierkegaard.",
-   "v": "一种来自格陵兰北部天狼星乘客生物群的有鳃叶足动物，距今约5.18亿年，长约17厘米。它靠十一对宽阔的身体叶片游泳，长着一对用于捕捉猎物的多刺长前附肢，身后拖着两根长长的尾刺。叶片下方短粗的小腿表明，它是软足的叶足动物与奇虾等放射齿目之间的过渡环节；它的名字是为纪念哲学家索伦·克尔凯郭尔。"
+   "k": "A gilled lobopodian from the Sirius Passet biota of North Greenland, about 518 million years old and about 17 cm long. It swam with eleven pairs of broad body flaps, carried a pair of long spiny frontal appendages for catching prey and trailed a single long, stiff tail spine. Small stubby legs were once described under the flaps, but newer studies suggest it had none and that the flaps themselves evolved from legs; either way it links soft-legged lobopodians with radiodonts such as Anomalocaris. Its name honours the philosopher Søren Kierkegaard.",
+   "v": "一种来自格陵兰北部天狼星乘客生物群的有鳃叶足动物，距今约5.18亿年，长约17厘米。它靠十一对宽阔的身体叶片游泳，长着一对用于捕捉猎物的多刺长前附肢，身后拖着一根又长又硬的尾刺。过去曾认为叶片下方长有短粗的小腿，但较新的研究认为它并没有腿，叶片本身就是由腿演化而来；无论如何，它都是软足的叶足动物与奇虾等放射齿目之间的过渡环节。它的名字是为纪念哲学家索伦·克尔凯郭尔。"
   },
   {
    "k": "A giraffe-necked reptile up to about 6 metres long from the Middle Triassic of Monte San Giorgio on the Swiss-Italian border, about 242 million years ago. Its stiff neck, made of only 13 enormously long vertebrae, was longer than its body and tail together. With nostrils on top of its snout and long, interlocking fangs, it lived in shallow coastal water as an ambush hunter of fish and squid-like animals. The fossils of a smaller relative from the same rocks, Tanystropheus longobardicus, were long mistaken for its young.",
@@ -8017,8 +8017,8 @@
    "v": "一种笨重、形似鳄鱼的早期四足动物，体长约1.5至2米，生活在约3.1亿年前英格兰的晚石炭世煤沼中。它的名字意为“大头”：宽而扁、骨骼厚重的头骨长约三分之一米，排列着巨大的獠牙。它用短而结实的腿伏在水边守候，猛扑鱼类和两栖动物；巨大的头骨和体型使它很难受伤。"
   },
   {
-   "k": "A hippo-like marine mammal of the Middle Miocene coasts of the North Pacific, from Japan to California. Desmostylians are the only order of marine mammals that has completely died out; its name means \"bundle of pillars\", from the shape of its molar teeth. It had forward-pointing tusks in both jaws and probably grazed seagrass and algae in shallow water.",
-   "v": "一种形似河马的海洋哺乳动物，生活在中中新世北太平洋沿岸，分布从日本一直到加利福尼亚。束柱类是唯一完全灭绝的海洋哺乳动物目；它的名字意为“一束柱子”，源于其臼齿的形状。它上下颌都有向前伸出的獠牙，很可能在浅水中啃食海草和藻类。"
+   "k": "A hippo-like marine mammal of the Middle Miocene coasts of the North Pacific, from Japan to California. Desmostylians are the only order of marine mammals that has completely died out; its name means \"bundle of pillars\", from the shape of its molar teeth. It had forward-pointing tusks in both jaws and probably grazed seagrass in shallow water or, as newer isotope studies suggest, freshwater and estuarine plants.",
+   "v": "一种形似河马的海洋哺乳动物，生活在中中新世北太平洋沿岸，分布从日本一直到加利福尼亚。束柱类是唯一完全灭绝的海洋哺乳动物目；它的名字意为“一束柱子”，源于其臼齿的形状。它上下颌都有向前伸出的獠牙，很可能在浅水中啃食海草；不过较新的同位素研究认为，它也可能以淡水和河口植物为食。"
   },
   {
    "k": "A hippo-like pantodont about 2.25 m long that lived around the swamps and rivers of Europe and North America in the latest Paleocene and early Eocene, reaching even the warm forests of the Arctic. It had stout, short legs, a heavy body and tusk-like canines, and it browsed soft water plants and leaves. It was one of the largest mammals of its time.",
@@ -8045,8 +8045,8 @@
    "v": "一种来自蒙古晚始新世的巨型雷兽，肩高约2.5米。它没有分叉的角，而是由鼻骨向上长成一块高大宽阔的骨质盾板，竖立在吻部上方，像攻城槌一样使用。它身躯庞大、皮肤厚实，能承受大多数攻击，但行动缓慢，只吃柔软的植物。"
   },
   {
-   "k": "A huge caiman of Late Miocene South American wetlands, perhaps 8 to 10 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth. Its weak jaws were poorly suited to fighting large prey, so it probably gulped mouthfuls of water and strained out fish and small animals, like a pelican. Its heavy armour of bony scutes and its great bulk still made it a hard target.",
-   "v": "南美洲晚中新世湿地中的一种巨型凯门鳄，体长或许达8到10米，长着又长又扁又宽的“鸭嘴”状头骨，上面排列着许多细小的牙齿。它的颌部无力，不适合与大型猎物搏斗，因此很可能像鹈鹕一样大口吞水，滤食鱼类和小动物。即便如此，厚重的骨质鳞甲和庞大的身躯仍让它很难对付。"
+   "k": "A huge caiman of Late Miocene South American wetlands, perhaps 4 to 5 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth. Its weak jaws were poorly suited to fighting large prey, so it probably gulped mouthfuls of water and strained out fish and small animals, like a pelican. Its heavy armour of bony scutes and its great bulk still made it a hard target.",
+   "v": "南美洲晚中新世湿地中的一种巨型凯门鳄，体长或许达4到5米，长着又长又扁又宽的“鸭嘴”状头骨，上面排列着许多细小的牙齿。它的颌部无力，不适合与大型猎物搏斗，因此很可能像鹈鹕一样大口吞水，滤食鱼类和小动物。即便如此，厚重的骨质鳞甲和庞大的身躯仍让它很难对付。"
   },
   {
    "k": "A huge mosasaur up to about 13 metres long from the inland sea of North America, about 86-80 million years ago. The front of its snout was a long, toothless, bony rostrum that it may have used to ram prey or rivals. Stomach contents show it ate almost anything: fish, sharks, diving birds such as Hesperornis, plesiosaurs and other mosasaurs.",
@@ -8101,8 +8101,8 @@
    "v": "一种体型较大的侏罗纪银鲛，是今天银鲛的近亲，体长约1.5米，生活在欧洲的浅海中。喙状的齿板让它能在海底压碎蛤蜊、螺类和甲壳动物。在高高的第一背鳍前方竖着一根带锯齿的长棘；现生银鲛的这种棘带有毒液，使它成为掠食者难以下咽的一口。"
   },
   {
-   "k": "A large anhanguerid pterosaur from the Early Cretaceous of north-eastern Brazil, about 110 million years ago, with a wingspan of around 8 metres, the largest known from the southern hemisphere at that time. Tall, rounded keel-like crests on the tips of its upper and lower jaws may have steadied its head as it dipped into the water, and a rosette of long interlocking teeth at the front of its jaws snatched fish.",
-   "v": "一种大型古魔翼龙类翼龙，生活在约1.1亿年前早白垩世的巴西东北部，翼展约8米，是当时南半球已知最大的翼龙。它上下颌尖端都长着高而圆的龙骨状脊冠，可能在它把头探入水中时起稳定作用；颌部前端一圈相互交错的长牙组成“玫瑰花环”，用来叼鱼。"
+   "k": "A large anhanguerid pterosaur from the Early Cretaceous of north-eastern Brazil, about 110 million years ago, with a wingspan of around 8 metres, the largest known from the southern hemisphere at that time. Tall, rounded keel-like crests on the tips of its upper and lower jaws may have steadied its head as it dipped into the water, and long, interlocking front teeth snatched fish.",
+   "v": "一种大型古魔翼龙类翼龙，生活在约1.1亿年前早白垩世的巴西东北部，翼展约8米，是当时南半球已知最大的翼龙。它上下颌尖端都长着高而圆的龙骨状脊冠，可能在它把头探入水中时起稳定作用；颌部前端相互交错的长牙用来叼鱼。"
   },
   {
    "k": "A large cartilaginous fish, perhaps 5 to 7 metres long, from Early Permian seas around 280 million years ago; its fossils come from the Ural Mountains and from western North America. It is famous for its tooth-whorl, a coiled spiral of well over a hundred serrated teeth set in the middle of the lower jaw. New teeth grew at the outside of the coil while the old ones rolled inward, and closing the jaw sliced and pulled soft prey such as squid-like cephalopods back into the mouth. It was more closely related to ratfishes than to true sharks.",
@@ -8173,8 +8173,8 @@
    "v": "一种体长约3米、身体细长的大型石炭蜥类（坚椎类），生活在约3.1亿年前苏格兰和英格兰的晚石炭世煤沼中。它又大又高的头骨上长着早期四足动物中最大的獠牙之一，分布在上下颌和口腔顶部。它靠长长的身体和高高的尾巴像鳗鱼一样波动游泳，用能压碎和刺穿猎物的咬合捕捉鱼类和其他两栖动物，但它细长、缺乏护甲的身体在自己遭到攻击时却很脆弱。"
   },
   {
-   "k": "A large, mako-like shark of Miocene and Pliocene seas, up to about 6 m long, now thought to be the direct ancestor of the great white shark. Its broad, flat, smooth-edged teeth sliced through blubber and flesh, and fossil whale bones with its bite marks show that it hunted small baleen whales. Warm-bodied and streamlined, it was one of the fastest big predators in the sea, though far lighter than Megalodon.",
-   "v": "中新世和上新世海洋中一种形似尖吻鲭鲨的大型鲨鱼，体长可达约6米，如今被认为是噬人鲨的直接祖先。它宽而扁平、边缘光滑的牙齿能切开鲸脂和肌肉，留有其咬痕的鲸骨化石表明它猎杀小型须鲸。它体温较高、身形流线，是海洋中速度最快的大型捕食者之一，但比巨齿鲨轻巧得多。"
+   "k": "A large, mako-like shark of seas from the late Oligocene to the early Pleistocene, up to about 6 m long, now thought to be the direct ancestor of the great white shark. Its broad, flat, smooth-edged teeth sliced through blubber and flesh, and fossil whale bones with its bite marks show that it hunted small baleen whales. Warm-bodied and streamlined, it was one of the fastest big predators in the sea, though far lighter than Megalodon.",
+   "v": "晚渐新世至早更新世海洋中一种形似尖吻鲭鲨的大型鲨鱼，体长可达约6米，如今被认为是噬人鲨的直接祖先。它宽而扁平、边缘光滑的牙齿能切开鲸脂和肌肉，留有其咬痕的鲸骨化石表明它猎杀小型须鲸。它体温较高、身形流线，是海洋中速度最快的大型捕食者之一，但比巨齿鲨轻巧得多。"
   },
   {
    "k": "A large, smooth, oval brachiopod up to about 10 cm long from the early Silurian (Llandovery), about 435 million years ago. It formed dense shell banks across Britain, the Baltic and North America, the shells packed so tightly that they stood upright with their beaks sunk in the mud. Inside, a deep spoon-shaped plate supported by a septum held the muscles, which shows as a line on worn shells.",
@@ -8321,8 +8321,8 @@
    "v": "弥散的神经元网络，就像水母那样。"
   },
   {
-   "k": "A dolphin-shaped ichthyosaur about 4-6 metres long from the Jurassic seas of Europe, with a teardrop body, a crescent tail and a slender snout with small teeth. Its eyes, more than 20 cm across and supported by rings of bony plates, are among the largest relative to body size of any vertebrate, and it probably hunted squid-like prey in deep or dim water. Like other ichthyosaurs it gave birth to live young at sea.",
-   "v": "一种形似海豚的鱼龙，体长约4-6米，生活在欧洲的侏罗纪海洋中，身体呈泪滴形，尾鳍呈新月形，吻部细长，长有小牙。它的眼睛直径超过20厘米，由环状骨板支撑，相对体型而言是所有脊椎动物中最大的之一，它可能在深暗的水中捕食类似鱿鱼的猎物。与其他鱼龙一样，它在海中直接产下幼仔。"
+   "k": "A dolphin-shaped ichthyosaur about 4 metres long from the Jurassic seas of Europe, with a teardrop body, a crescent tail and a slender snout with small teeth. Its eyes, more than 20 cm across and supported by rings of bony plates, are among the largest relative to body size of any vertebrate, and it probably hunted squid-like prey in deep or dim water. Like other ichthyosaurs it gave birth to live young at sea.",
+   "v": "一种形似海豚的鱼龙，体长约4米，生活在欧洲的侏罗纪海洋中，身体呈泪滴形，尾鳍呈新月形，吻部细长，长有小牙。它的眼睛直径超过20厘米，由环状骨板支撑，相对体型而言是所有脊椎动物中最大的之一，它可能在深暗的水中捕食类似鱿鱼的猎物。与其他鱼龙一样，它在海中直接产下幼仔。"
   },
   {
    "k": "A fast-growing Indo-Pacific reef coral that spreads into broad flat tables, shading the reef below. Like all reef-building corals it lives in partnership with photosynthetic algae in its tissues, which also give it its colour. Acropora corals appear in the fossil record in the Paleogene.",
@@ -8705,8 +8705,8 @@
    "v": "岩石轰然滚落山坡"
   },
   {
-   "k": "A round, many-ringed disc up to about 8 cm across, fringed with a crowd of short radiating tentacles, from the Ediacaran of South Australia. It was first taken for a floating colony like the living blue button Porpita, sailing with the currents and stinging small animals beneath it, though some think it was a polyp fixed to the seabed. Riding the water lets it spread quickly, but its soft body has no protection at all.",
-   "v": "一种多环的圆盘，直径可达约 8 厘米，边缘环绕着一圈密集的放射状短触手，发现于南澳大利亚的埃迪卡拉纪地层。它最初被认为是一种像现生银币水母那样的漂浮群体，随洋流漂行并蛰刺下方的小动物，不过也有人认为它是固着在海底的水螅体。随水漂流让它能迅速扩散，但它柔软的身体毫无防护。"
+   "k": "A round, many-ringed disc up to about 16 cm across, fringed with a crowd of short radiating tentacles, from the Ediacaran of South Australia. It was first taken for a floating colony like the living blue button Porpita, sailing with the currents and stinging small animals beneath it, though some think it was a polyp fixed to the seabed. Riding the water lets it spread quickly, but its soft body has no protection at all.",
+   "v": "一种多环的圆盘，直径可达约 16 厘米，边缘环绕着一圈密集的放射状短触手，发现于南澳大利亚的埃迪卡拉纪地层。它最初被认为是一种像现生银币水母那样的漂浮群体，随洋流漂行并蛰刺下方的小动物，不过也有人认为它是固着在海底的水螅体。随水漂流让它能迅速扩散，但它柔软的身体毫无防护。"
   },
   {
    "k": "A running rhinoceros from the late Eocene and Oligocene of North America, hornless and about the size of a pony. Its long, slender legs ended in three-toed hooves, built for speed across open plains. It escaped danger by outrunning it rather than fighting.",
@@ -8805,8 +8805,8 @@
    "v": "一种鼩鼱大小的哺乳动物，体重约15克，出自中国东北辽宁约1.6亿年前的岩层。2011年根据一具近乎完整的骨骼描述，被认为是已知最早的真兽类——通向胎盘哺乳动物的支系，这意味着它们与有袋类支系的分化发生在侏罗纪。它锋利的牙齿表明其以昆虫为食，手骨则显示它是敏捷的攀爬者。"
   },
   {
-   "k": "A shrimp-like Burgess Shale arthropod up to about 8 cm long, with a two-valved carapace over its front half, stalked eyes, long antennae and a slender segmented abdomen ending in two paddle-like tail flaps. Some females carry clusters of eggs under the carapace, the oldest direct evidence of brood care in the fossil record. It probably swam and hunted small soft-bodied prey near the seafloor; it is named after Mount Wapta near the quarry.",
-   "v": "一种外形似虾的布尔吉斯页岩节肢动物，体长可达约8厘米，身体前半部覆盖着双瓣背甲，具有带柄的眼、长长的触角，以及纤细分节、末端有两片桨状尾叶的腹部。一些雌性在背甲下携带成团的卵，这是化石记录中最古老的育幼直接证据。它可能在海底附近游泳并捕食小型软体猎物；其名称来自化石采石场附近的瓦普塔山。"
+   "k": "A shrimp-like Burgess Shale arthropod up to about 7 cm long, with a two-valved carapace over its front half, stalked eyes, long antennae and a slender segmented abdomen ending in two paddle-like tail flaps. Some females carry clusters of eggs under the carapace, the oldest direct evidence of brood care in the fossil record. It probably swam and hunted small soft-bodied prey near the seafloor; it is named after Mount Wapta near the quarry.",
+   "v": "一种外形似虾的布尔吉斯页岩节肢动物，体长可达约7厘米，身体前半部覆盖着双瓣背甲，具有带柄的眼、长长的触角，以及纤细分节、末端有两片桨状尾叶的腹部。一些雌性在背甲下携带成团的卵，这是化石记录中最古老的育幼直接证据。它可能在海底附近游泳并捕食小型软体猎物；其名称来自化石采石场附近的瓦普塔山。"
   },
   {
    "k": "A shrimp-like crustacean up to about 20 cm long including its tail, from the Silurian of Scotland. A smooth, two-sided shell covered its head and front body, and a long, muscular abdomen ended in a dagger-like spine flanked by two shorter ones. By flicking this three-pronged tail it could shoot away from danger very fast; it probably fed on dead and small animals on the sea floor.",
@@ -8997,8 +8997,8 @@
    "v": "一种小型褶齿鱼类盾皮鱼，来自西澳大利亚晚泥盆世的戈戈礁，距今约3.8亿年，以大卫·爱登堡的名字命名。它的化石被称为\"母鱼\"，体内有一个仍以脐带相连的胚胎，这是所有脊椎动物中已知最古老的胎生证据。它体长约25厘米，眼睛很大，有用于压碎贝类的喙状齿板，还有一条长长的鞭状尾巴。"
   },
   {
-   "k": "A small radiodont about 6 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, its name meaning \"lyre-tailed predator with claw-like spines\". Its frontal limbs carried long, curved spines that worked like grasping claws, and some fossils even preserve its brain. Quick, sharp-eyed and armed with those claws, it struck hard for its size, but its small body could not take much punishment.",
-   "v": "一种体长约 6 厘米的小型放射齿目动物，来自约 5.18 亿年前中国云南的澄江生物群，学名意为“长着爪状刺的琴尾掠食者”。它的前附肢上长着又长又弯的刺，像抓握的利爪，有些化石甚至保存了它的大脑。它敏捷、目光锐利，又有这些利爪，以体型而论攻击力很强，但小小的身体经不起重创。"
+   "k": "A small radiodont about 8 cm long from the Chengjiang biota of Yunnan, China, about 518 million years old, its name meaning \"lyre-tailed predator with claw-like spines\". Its frontal limbs carried long, curved spines that worked like grasping claws, and some fossils even preserve its brain. Quick, sharp-eyed and armed with those claws, it struck hard for its size, but its small body could not take much punishment.",
+   "v": "一种体长约 8 厘米的小型放射齿目动物，来自约 5.18 亿年前中国云南的澄江生物群，学名意为“长着爪状刺的琴尾掠食者”。它的前附肢上长着又长又弯的刺，像抓握的利爪，有些化石甚至保存了它的大脑。它敏捷、目光锐利，又有这些利爪，以体型而论攻击力很强，但小小的身体经不起重创。"
   },
   {
    "k": "A small reddish-brown ant from the floodplains of central South America that has spread to the southern United States, Australia, China and elsewhere, mostly with shipped soil and plants. Colonies build loose earth mounds and swarm out to defend them, stinging repeatedly with a venom that leaves itchy pustules. During floods the workers link their bodies into living rafts that carry the queen and brood to dry land.",
@@ -9061,8 +9061,8 @@
    "v": "一种体长约12米的小型泰坦巨龙，约7000万年前生活在阿根廷，是第一种被发现长有体甲的蜥脚类恐龙。它的背部点缀着直径可达12厘米的骨板，镶嵌在由小骨结组成的马赛克中。雌性可能在巨大的筑巢地集体产卵，就像在附近奥卡马韦沃发现的那样。"
   },
   {
-   "k": "A small whale related to narwhals from the Late Miocene and Pliocene of Peru that evolved a walrus-like face. It had a blunt, beakless snout with a muscular upper lip for sucking clams from the sea floor, eyes facing forward and up, and two tusks pointing backwards along the body; in males the right tusk was much longer, over a metre.",
-   "v": "一种与一角鲸有亲缘关系的小型鲸类，出自秘鲁晚中新世和上新世地层，进化出了类似海象的面部。它的吻部钝圆无喙，有肌肉发达的上唇，用来从海底吸食蛤蜊；双眼朝前上方；两根獠牙沿身体向后伸；雄性的右侧獠牙要长得多，超过1米。"
+   "k": "A small whale related to narwhals from the Late Miocene of Peru that evolved a walrus-like face. It had a blunt, beakless snout with a muscular upper lip for sucking clams from the sea floor, eyes facing forward and up, and two tusks pointing backwards along the body; in males the right tusk was much longer, about half a metre.",
+   "v": "一种与一角鲸有亲缘关系的小型鲸类，出自秘鲁晚中新世地层，进化出了类似海象的面部。它的吻部钝圆无喙，有肌肉发达的上唇，用来从海底吸食蛤蜊；双眼朝前上方；两根獠牙沿身体向后伸；雄性的右侧獠牙要长得多，约半米。"
   },
   {
    "k": "A small whip spider from the Middle Coal Measures of Coseley in England, about 315 million years old, long known as Graeophonus anglicus. Like modern amblypygids it had a flat body and used its enormously long, thin first legs as feelers while walking on the other three pairs. Scans of its fossils show the least specialised pedipalps of any whip spider, still moving up and down like walking legs, which it used to seize insects in the leaf litter of the coal forests.",
@@ -9297,8 +9297,8 @@
    "v": "一种奇特的海生爬行动物，体长约3米，出自中国云南罗平的中三叠世地层，距今约2.45亿年，是已知最早的植食性海生爬行动物之一。它的颌部前端扩展成锤头状，排列着凿子般的牙齿，用来从岩石上刮下藻类；后面还有许多细小的针状牙齿，用来把藻类从水中滤出。它于2014年首次被描述时被认为具有拉链状开裂的吻部；后来发现的更完整头骨揭示了它的锤头形状。"
   },
   {
-   "k": "A strange relative of horses and rhinos from the Middle Miocene of Europe, about 2.6 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp. It probably sat or stood up on its hind legs to pull down branches with its claws.",
-   "v": "一种来自欧洲中中新世、与马和犀牛有亲缘关系的奇特动物，肩高约2.6米。它前肢长、后肢短，背部像大猩猩一样向后倾斜；它用指关节行走，以保持长长的钩爪锋利。它可能坐着或用后肢站立，用爪子把树枝拉下来。"
+   "k": "A strange relative of horses and rhinos from the Middle Miocene of Europe, formerly placed in Chalicotherium, about 1.5 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp. It probably sat or stood up on its hind legs to pull down branches with its claws.",
+   "v": "一种来自欧洲中中新世、与马和犀牛有亲缘关系的奇特动物（旧归入爪兽属 Chalicotherium），肩高约1.5米。它前肢长、后肢短，背部像大猩猩一样向后倾斜；它用指关节行走，以保持长长的钩爪锋利。它可能坐着或用后肢站立，用爪子把树枝拉下来。"
   },
   {
    "k": "A strange tree-climbing reptile about 50 centimetres long from the Late Triassic of Italy and New Mexico, about 210 million years ago. It had a bird-like head on a long neck, a humped back and an enormous claw on the second finger of each hand, probably used to tear open bark and rotten wood for insects. Its long tail ended in a bony hook that helped it grip branches.",
@@ -9325,8 +9325,8 @@
    "v": "一种寄生于猫狗小肠的绦虫，不用吸盘，而是靠两条裂缝状的吸槽附着，每个节片中都有一个盘曲的子宫。它的生活史先经过淡水中的微小桡足类，再进入蛙、蛇等脊椎动物体内，其幼虫称为裂头蚴，以白色带状游走于肌肉之间。人因生食蛙肉、蛇肉或用蛙肉敷贴伤口而感染，会患上裂头蚴病。"
   },
   {
-   "k": "A terror bird of the Middle Miocene of Patagonia, about 15 million years ago, with the largest bird skull known: 71 cm long, most of it a narrow, hooked beak. Its long, slender lower legs suggest it was a fast runner despite standing about 3 m tall. It is known from a single skull and leg bone found in 2006.",
-   "v": "一种来自巴塔哥尼亚中中新世的恐鹤，距今约1500万年，拥有已知最大的鸟类头骨：长71厘米，其中大部分是狭窄的钩状喙。它细长的小腿表明，尽管它身高约3米，却是一名快速的奔跑者。它仅凭2006年发现的一个头骨和一根腿骨为人所知。"
+   "k": "A terror bird of the Middle Miocene of Patagonia, about 15 million years ago, with the largest bird skull known: 71 cm long, most of it a narrow, hooked beak. Its long, slender lower legs suggest it was a fast runner despite standing about 3 m tall. It is known from a single skull and leg bone found around 2004.",
+   "v": "一种来自巴塔哥尼亚中中新世的恐鹤，距今约1500万年，拥有已知最大的鸟类头骨：长71厘米，其中大部分是狭窄的钩状喙。它细长的小腿表明，尽管它身高约3米，却是一名快速的奔跑者。它仅凭约2004年发现的一个头骨和一根腿骨为人所知。"
   },
   {
    "k": "A thelodont, a jawless fish about 12 cm long, known from complete specimens from the Silurian of Lesmahagow, Scotland. Thelodonts were covered in thousands of tiny, tooth-like scales rather than bony plates. It had a broad, flattened head with flap-like pectoral fins and a deeply forked tail, and probably fed on small particles on or near the sea floor. Thelodont scales are some of the most common vertebrate fossils of the Silurian.",
@@ -11397,8 +11397,8 @@
    "v": "爪兽类"
   },
   {
-   "k": "Chalicotherium",
-   "v": "爪兽"
+   "k": "Anisodon",
+   "v": "异齿爪兽"
   },
   {
    "k": "Chancelloria",
@@ -17893,8 +17893,8 @@
    "v": "生态位："
   },
   {
-   "k": "Nicknamed 'BoarCroc', a 6-metre crocodyliform from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming. Its long, upright legs and forward-facing eyes suggest it ran down prey on land, including small dinosaurs, rather than lurking in the water like a modern crocodile.",
-   "v": "绰号“野猪鳄”，一种体长6米的鳄形类，约9500万年前生活在今尼日尔的撒哈拉地区。它的上下颌各伸出三对獠牙般的巨齿，好像野猪一样，头后部的骨脊可能用来冲撞。它修长直立的四肢和朝前的眼睛表明，它会在陆地上追捕猎物，包括小型恐龙，而不是像现代鳄鱼那样潜伏在水中。"
+   "k": "Nicknamed 'BoarCroc', a crocodyliform about 3-4 metres long from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming. Its long, upright legs and forward-facing eyes suggest it ran down prey on land, including small dinosaurs, rather than lurking in the water like a modern crocodile.",
+   "v": "绰号“野猪鳄”，一种体长约3-4米的鳄形类，约9500万年前生活在今尼日尔的撒哈拉地区。它的上下颌各伸出三对獠牙般的巨齿，好像野猪一样，头后部的骨脊可能用来冲撞。它修长直立的四肢和朝前的眼睛表明，它会在陆地上追捕猎物，包括小型恐龙，而不是像现代鳄鱼那样潜伏在水中。"
   },
   {
    "k": "Nicknamed 'SuperCroc', one of the largest crocodile-like reptiles, about 9-9.5 metres long and some 8 tonnes, from the rivers of what is now the Sahara in Niger, about 112 million years ago. It was not a true crocodile but a pholidosaur, an extinct side branch. Its long, fairly narrow snout ended in a bulbous expansion of unknown purpose, and it probably ate large fish and any dinosaur that came too close to the water.",
@@ -18213,8 +18213,8 @@
    "v": "最早的四肢脊椎动物之一，来自东格陵兰的晚泥盆世，距今约3.65亿年，体长约60厘米。它的四肢每只脚上有八个趾，但这些肢呈桨状，过于孱弱，无法在陆地上支撑它走远；它还保留着内鳃和高大的尾鳍。它主要生活在水草丛生的浅河道中，表明带趾的四肢最初是在水中进化出来的。"
   },
   {
-   "k": "One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, close in size to Paraceratherium. Long, pillar-like legs and a long neck let it browse treetops, and unlike its later relatives it kept a full set of front teeth. Its enormous size gave it huge stamina in a fight, but it had no horns and moved slowly.",
-   "v": "最早的巨犀类之一，是一种来自中国和蒙古晚始新世至早渐新世的无角犀类，体型接近巨犀。修长如柱的四肢和长长的脖子使它能啃食树冠，而且与后来的亲戚不同，它仍保留着一整套前牙。巨大的体型让它在战斗中极其耐打，但它没有角，行动缓慢。"
+   "k": "One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, about 5 metres long, some two-thirds the length of Paraceratherium. Long, pillar-like legs and a long neck let it browse treetops, and unlike its later relatives it kept a full set of front teeth. Its enormous size gave it huge stamina in a fight, but it had no horns and moved slowly.",
+   "v": "最早的巨犀类之一，是一种来自中国和蒙古晚始新世至早渐新世的无角犀类，体长约5米，约为巨犀的三分之二。修长如柱的四肢和长长的脖子使它能啃食树冠，而且与后来的亲戚不同，它仍保留着一整套前牙。巨大的体型让它在战斗中极其耐打，但它没有角，行动缓慢。"
   },
   {
    "k": "One of the earliest gliding vertebrates, a lizard-like reptile about 40 cm long from the Late Permian of Germany, England and Madagascar, around 255 million years ago. It glided between trees on skin wings stretched over long, slender rods of bone that grew from its flanks, a structure unlike that of any living animal. The back of its skull bore a frill of spiky points. It probably hunted insects in the trees.",
@@ -18325,8 +18325,8 @@
    "v": "有史以来最大的两栖动物之一，体长可达约5米，来自德国南部中三叠世的湖泊和三角洲，距今约2.4亿年。它巨大、扁平的三角形头骨长逾1米，眼睛长在头顶，下颌有两颗大獠牙，其尖端从吻部的孔中向上穿出。它四肢短小、身体扁平，像巨型蝾螈一样生活在水中，伏击鱼类和其他动物。"
   },
   {
-   "k": "One of the largest animals ever to walk the Earth, a titanosaur about 37 metres long and some 55-60 tonnes from Patagonia about 100 million years ago. It is known from the bones of at least six individuals, so its size is better established than that of most giant sauropods. Fully grown, it was simply too big for any predator to bring down, and its sheer bulk was its defence.",
-   "v": "有史以来在地球上行走的最大动物之一，一种体长约37米、重约55至60吨的泰坦巨龙，约1亿年前生活在巴塔哥尼亚。它至少有六个个体的骨骼被发现，因此它的体型比大多数巨型蜥脚类更确切。完全长成后，它体型大到任何掠食者都无法将其撂倒，庞大的身躯就是它的防御。"
+   "k": "One of the largest animals ever to walk the Earth, a titanosaur about 31 metres long and some 50-57 tonnes from Patagonia about 100 million years ago. It is known from the bones of at least six individuals, so its size is better established than that of most giant sauropods. Fully grown, it was simply too big for any predator to bring down, and its sheer bulk was its defence.",
+   "v": "有史以来在地球上行走的最大动物之一，一种体长约31米、重约50至57吨的泰坦巨龙，约1亿年前生活在巴塔哥尼亚。它至少有六个个体的骨骼被发现，因此它的体型比大多数巨型蜥脚类更确切。完全长成后，它体型大到任何掠食者都无法将其撂倒，庞大的身躯就是它的防御。"
   },
   {
    "k": "One of the largest animals of its time, a radiodont about half a metre long from the Burgess Shale of Canada, whose head was covered by an enormous flattened shell. It swam low over the seabed, raking the mud with comb-like front limbs for small animals. Its sheer bulk and huge armoured head make it extremely hard to bring down, but it is a slow, clumsy swimmer and not a strong fighter.",
@@ -18353,8 +18353,8 @@
    "v": "有史以来最大的飞行动物之一，翼展约10-11米，站立时与长颈鹿一样高。它可能靠折叠的翅膀撑地跃起起飞，并像巨型鹳一样徒步追踪小动物。生活于北美洲晚白垩世。"
   },
   {
-   "k": "One of the largest flying birds known, from the Late Miocene of Argentina, with a wingspan of about 6-7 m and a weight of some 70 kg. A teratorn, related to New World vultures, it was too heavy to flap for long and must have soared on the strong westerly winds and thermals off the Andes. Its large, hooked bill suggests it swallowed small prey whole as well as scavenging.",
-   "v": "已知最大的飞鸟之一，生活在阿根廷的晚中新世，翼展约6至7米，体重约70千克。它属于畸鸟类，是新大陆秃鹫的近亲，体重太大，无法长时间扇动翅膀，只能借助强劲的西风和安第斯山脉的上升热气流翱翔。它巨大的钩状喙表明，它除了食腐，还会把小型猎物整个吞下。"
+   "k": "One of the largest flying birds known, from the Late Miocene of Argentina, with a wingspan of about 5-6 m and a weight of some 70 kg. A teratorn, related to New World vultures, it was too heavy to flap for long and must have soared on the strong westerly winds and thermals off the Andes. Its large, hooked bill suggests it swallowed small prey whole as well as scavenging.",
+   "v": "已知最大的飞鸟之一，生活在阿根廷的晚中新世，翼展约5至6米，体重约70千克。它属于畸鸟类，是新大陆秃鹫的近亲，体重太大，无法长时间扇动翅膀，只能借助强劲的西风和安第斯山脉的上升热气流翱翔。它巨大的钩状喙表明，它除了食腐，还会把小型猎物整个吞下。"
   },
   {
    "k": "One of the largest flying fish, up to about 40 cm long, feeding on plankton near the surface of warm seas. To escape tuna and dolphinfish it bursts out of the water, sculls along the surface with the long lower lobe of its tail, then glides on its wing-like pectoral and pelvic fins for 100 metres or more. Juveniles carry a pair of fringed chin barbels, which give the species its name.",
@@ -18489,8 +18489,8 @@
    "v": "最早拥有完整龟壳的龟类之一，体长约1米，来自约2.1亿年前德国的晚三叠世。它高高隆起的龟壳边缘镶着尖刺状骨板，但它无法把头缩进壳里，所以颈部由骨质棘刺保护，尾巴末端还有一个带刺的棒槌。它长着无牙的喙，但口腔顶部仍长有小牙齿，这是从祖先那里遗留下来的特征。"
   },
   {
-   "k": "One of the oldest undisputed corals, from early Cambrian (Botoman) reef rocks of the Moorowie Formation in the Flinders Ranges, South Australia. Its colonies were made of tightly packed, many-sided tubes (corallites) sharing their walls, with internal floors (tabulae) and short spines, and grew in mushroom- or pagoda-like shapes among archaeocyath sponges and microbial reef. It was first compared with tabulate corals, but whether it is related to them is still debated.",
-   "v": "最古老的确证珊瑚之一，产自南澳大利亚弗林德斯山脉穆罗维组的早寒武世（波托米期）礁岩中。它的群体由紧密排列、彼此共用壁的多边形管状珊瑚个体组成，内有横板和短刺，在古杯类海绵和微生物礁之间长成蘑菇状或宝塔状。它最初被比作床板珊瑚，但两者是否有亲缘关系至今仍有争议。"
+   "k": "One of the oldest undisputed corals, from early Cambrian (Botoman) reef rocks of the Moorowie Formation in the Flinders Ranges, South Australia. Its small colonies, the largest found about 12 cm long, were bundles of many-sided tubes (corallites) 3-4 mm wide sharing thick walls, with internal floors (tabulae) and short spines; they spread out like a cone or fan from a single first corallite and grew among archaeocyath sponges and microbial reef. It was first compared with tabulate corals, but whether it is related to them is still debated.",
+   "v": "最古老的确证珊瑚之一，产自南澳大利亚弗林德斯山脉穆罗维组的早寒武世（波托米期）礁岩中。它的群体很小，已发现最大的长约12厘米，由彼此共用厚壁、宽3至4毫米的多边形管状珊瑚个体成束组成，内有横板和短刺；群体从单个初始珊瑚个体向上呈锥形或扇形展开，生长在古杯类海绵和微生物礁之间。它最初被比作床板珊瑚，但两者是否有亲缘关系至今仍有争议。"
   },
   {
    "k": "One of the oldest well-preserved bats, from the early Eocene lake beds of Wyoming's Green River Formation, about 14 cm long with a 37 cm wingspan. It already flew and probably echolocated like living insect-eating bats, but kept a claw on its index finger and a long tail. Moth scales have been found in its stomach.",
@@ -22045,8 +22045,8 @@
    "v": "“长颈鹿骆驼”，生活在北美的中、晚中新世，而北美正是骆驼最早进化的地方。它是一种没有驼峰的骆驼，腿非常修长，脖子很长，小小的头部离地约3米，能像长颈鹿一样啃食树叶。和现代骆驼一样，它用带肉垫的双趾足行走。"
   },
   {
-   "k": "The \"shovel-tusker\", an elephant relative of the Middle Miocene of China, Mongolia and Kazakhstan, about 3 m tall. Its very long lower jaw ended in two broad, flat incisors forming a scoop, and a broad trunk rested on top of it. Once thought to shovel water plants, it is now thought to have cut and stripped branches and bark with the sharp edge of its scoop.",
-   "v": "“铲齿象”，一种来自中国、蒙古和哈萨克斯坦中中新世的象类近亲，身高约3米。它极长的下颌末端有两颗宽而扁平的门齿，组成一把铲子，宽阔的鼻子就搭在上面。人们曾认为它用来铲食水生植物，如今则认为它用铲子的锋利边缘切断树枝、剥下树皮。"
+   "k": "The \"shovel-tusker\", an elephant relative of the Middle Miocene of China, Mongolia and Kazakhstan, about 2.2 m tall. Its very long lower jaw ended in two broad, flat incisors forming a scoop, and a broad trunk rested on top of it. Once thought to shovel water plants, it is now thought to have cut and stripped branches and bark with the sharp edge of its scoop.",
+   "v": "“铲齿象”，一种来自中国、蒙古和哈萨克斯坦中中新世的象类近亲，身高约2.2米。它极长的下颌末端有两颗宽而扁平的门齿，组成一把铲子，宽阔的鼻子就搭在上面。人们曾认为它用来铲食水生植物，如今则认为它用铲子的锋利边缘切断树枝、剥下树皮。"
   },
   {
    "k": "The \"walking swimming whale\" of the early Eocene of Pakistan, about 3 m long. It lived like a crocodile in estuaries and coastal rivers, with short legs, huge paddle-like hind feet and a long, powerful tail. It probably lurked in the shallows to ambush animals that came to drink, and could drink both fresh and salt water.",
@@ -22069,8 +22069,8 @@
    "v": "霸王龙的亚洲近亲，体长约10米、重约5吨，约7000万年前称霸蒙古的河流平原。它巨大的头骨长着香蕉般大小的牙齿，咬合力足以咬碎骨头，而它的前肢相对身体而言是所有暴龙类中最小的。它捕食与它生活在一起的巨型蜥脚类和鸭嘴龙。"
   },
   {
-   "k": "The best-known plated dinosaur, about 9 metres long, from the Late Jurassic Morrison Formation of North America, about 155-150 million years old. Two staggered rows of broad bony plates ran down its arched back, probably for display, and four long spikes at the end of its tail made a formidable weapon. Its hind legs were far longer than its front legs, so it carried its tiny, narrow head close to the ground. It cropped low plants with a horny beak.",
-   "v": "最著名的有板恐龙，体长约9米，来自约1.55亿-1.5亿年前北美的晚侏罗世莫里森组。两列交错排列的宽大骨板沿着它拱起的背部延伸，很可能用于展示；尾巴末端的四根长刺则构成了令人生畏的武器。它的后腿远长于前腿，因此细小狭窄的头部贴近地面。它用角质喙啃食低矮的植物。"
+   "k": "The best-known plated dinosaur, about 6.5 metres long, from the Late Jurassic Morrison Formation of North America, about 155-150 million years old. Two staggered rows of broad bony plates ran down its arched back, probably for display, and four long spikes at the end of its tail made a formidable weapon. Its hind legs were far longer than its front legs, so it carried its tiny, narrow head close to the ground. It cropped low plants with a horny beak.",
+   "v": "最著名的有板恐龙，体长约6.5米，来自约1.55亿-1.5亿年前北美的晚侏罗世莫里森组。两列交错排列的宽大骨板沿着它拱起的背部延伸，很可能用于展示；尾巴末端的四根长刺则构成了令人生畏的武器。它的后腿远长于前腿，因此细小狭窄的头部贴近地面。它用角质喙啃食低矮的植物。"
   },
   {
    "k": "The best-known sea scorpion, from the Late Silurian of New York and Ontario, about 420 million years ago, and the state fossil of New York. Most individuals were 10-20 cm long. It swam with a pair of broad, paddle-shaped hind legs, caught small prey with its spiny front legs and had a long, slender, spike-like tail. Thousands of specimens are known from the shallow, salty lagoons of the Bertie Group.",
@@ -22089,8 +22089,8 @@
    "v": "不列颠哥伦比亚省伯吉斯页岩中最常见的动物，距今约5.08亿年，已知标本达数万件，也是查尔斯·沃尔科特1909年在那里采集的第一件化石。它体长不到2厘米，有一块小小的头盾，头盾上两对长刺向后掠过身体，还有一对长触角和一对长有刚毛的游泳触角。它的26个体节各有一条腿和一根羽状鳃枝，它很可能在泥面上方游动，拾取食物颗粒。"
   },
   {
-   "k": "The commonest cephalopod of the Early and Middle Ordovician seas of Baltica, so abundant that a Scandinavian limestone was once named after it. An endocerid, it had a long, smooth, straight shell probably a metre or more long, with a wide tube along the belly filled with stacked cone-shaped deposits that acted as ballast. Big, heavily built and hard to kill, it cruised slowly over the sea floor hunting trilobites and other prey.",
-   "v": "奥陶纪早中期波罗的古陆海洋中最常见的头足类，数量之多，以至于斯堪的纳维亚的一种石灰岩曾以它命名。它属于内角石类，长而光滑的直壳可能长达一米或更长，腹侧有一条宽管，里面叠满锥状沉积物，起到压舱作用。它体形庞大、结构厚重、极难杀死，在海底上方缓缓巡游，捕食三叶虫等猎物。"
+   "k": "The commonest cephalopod of the Early and Middle Ordovician seas of Baltica, so abundant that a Scandinavian limestone was once named after it. An endocerid, it had a long, smooth, straight shell probably up to about a metre long, with a wide tube along the belly filled with stacked cone-shaped deposits that acted as ballast. Big, heavily built and hard to kill, it cruised slowly over the sea floor hunting trilobites and other prey.",
+   "v": "奥陶纪早中期波罗的古陆海洋中最常见的头足类，数量之多，以至于斯堪的纳维亚的一种石灰岩曾以它命名。它属于内角石类，长而光滑的直壳可能长达约一米，腹侧有一条宽管，里面叠满锥状沉积物，起到压舱作用。它体形庞大、结构厚重、极难杀死，在海底上方缓缓巡游，捕食三叶虫等猎物。"
   },
   {
    "k": "The commonest large predator of the Late Jurassic Morrison Formation of the western United States, about 155-150 million years old. Adults reached about 8.5 metres, with a long, narrow skull bearing a short horn in front of each eye and a low ridge along each side of the snout. Rather than a crushing bite, it probably struck with its upper jaw like a hatchet, slicing with serrated teeth. Wounds on Stegosaurus and Allosaurus bones record fights between the two.",
@@ -22157,20 +22157,20 @@
    "v": "已知最大的昆虫，一种翼展约71厘米的巨脉蜻蜓，生活在约2.75亿年前早二叠世的堪萨斯和俄克拉何马。与石炭纪的近亲巨脉蜻蜓属一样，它是现代蜻蜓的巨型远亲，用多刺的足在飞行中捕捉其他昆虫。它的身体比巨脉蜻蜓属略长，翅膀更窄。它能长得如此之大，可能是因为当时空气中的氧气比今天更丰富。"
   },
   {
-   "k": "The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China about 72 million years ago. It had a long, flat, crestless head with a broad duck-bill and some 1,500 grinding teeth. It lived in large herds, and its great size made adults hard for even tyrannosaurs to bring down.",
-   "v": "已知最大的鸭嘴龙，也是所有鸟脚类中最大的，体长约15米、重约13至16吨，约7200万年前生活在中国山东的泛滥平原上。它长着又长又平、没有头冠的脑袋，宽阔的鸭嘴后面有约1500颗研磨用的牙齿。它们成大群生活，巨大的体型让即使是暴龙也很难撂倒成年个体。"
+   "k": "The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China in the late Cretaceous (Campanian). It had a long, flat, crestless head with a broad duck-bill and some 1,500 grinding teeth. It lived in large herds, and its great size made adults hard for even tyrannosaurs to bring down.",
+   "v": "已知最大的鸭嘴龙，也是所有鸟脚类中最大的，体长约15米、重约13至16吨，白垩纪晚期（坎潘期）生活在中国山东的泛滥平原上。它长着又长又平、没有头冠的脑袋，宽阔的鸭嘴后面有约1500颗研磨用的牙齿。它们成大群生活，巨大的体型让即使是暴龙也很难撂倒成年个体。"
   },
   {
-   "k": "The largest known lobe-finned fish, a rhizodont from Early Carboniferous rivers and lagoons of Scotland, about 335 million years ago, estimated at up to about 7 metres long. Its jaws carried enormous fangs, some about 22 cm long, and it had big fleshy pectoral fins. It was the top predator of its waters and could probably catch large fish and even early tetrapods venturing into the shallows.",
-   "v": "已知最大的肉鳍鱼，是一种根齿鱼类，生活在约3.35亿年前苏格兰早石炭世的河流和潟湖中，估计体长可达约7米。它的颌部长着巨大的獠牙，有的长约22厘米，还有肉质发达的大胸鳍。它是所在水域的顶级掠食者，很可能能够捕捉大型鱼类，甚至是闯入浅水的早期四足动物。"
+   "k": "The largest known lobe-finned fish, a rhizodont from Early Carboniferous rivers and lagoons of Scotland, about 335 million years ago, estimated at about 5 to 6 metres long. Its jaws carried enormous fangs, some about 22 cm long, and it had big fleshy pectoral fins. It was the top predator of its waters and could probably catch large fish and even early tetrapods venturing into the shallows.",
+   "v": "已知最大的肉鳍鱼，是一种根齿鱼类，生活在约3.35亿年前苏格兰早石炭世的河流和潟湖中，估计体长约5至6米。它的颌部长着巨大的獠牙，有的长约22厘米，还有肉质发达的大胸鳍。它是所在水域的顶级掠食者，很可能能够捕捉大型鱼类，甚至是闯入浅水的早期四足动物。"
   },
   {
    "k": "The largest known raptor, a feathered dromaeosaurid about 6 metres long and up to half a tonne, from Utah about 135 million years ago. Each foot carried a sickle claw some 24 cm long, and it was stockier and more powerful than its smaller relatives. A block of rock holding several Utahraptors of different ages suggests they may have hunted or gathered in groups.",
    "v": "已知最大的驰龙类，一种长有羽毛的恐龙，体长约6米、重可达半吨，生活在约1.35亿年前的犹他州。每只脚上都有一个长约24厘米的镰刀状爪，体格比它的小型亲戚粗壮有力得多。一块保存着多只不同年龄犹他盗龙的岩块表明，它们可能成群狩猎或聚集。"
   },
   {
-   "k": "The largest known relative of mammals that was not itself a mammal: an elephant-sized dicynodont about 4.5 metres long and weighing about 9 tonnes, from Poland about 210 million years ago. Unlike earlier dicynodonts it stood on straight, pillar-like legs, and it cropped plants with a toothless horny beak flanked by two short tusks. Its sheer bulk made it very hard for any predator to bring down.",
-   "v": "已知最大的非哺乳类哺乳动物亲戚：一种大象般大小的二齿兽，体长约4.5米，体重约9吨，约2.1亿年前生活在波兰。与早期二齿兽不同，它用笔直如柱的四肢站立，用两侧长着短獠牙的无齿角质喙啃食植物。庞大的体型让任何掠食者都很难将它击倒。"
+   "k": "The largest known relative of mammals that was not itself a mammal: an elephant-sized dicynodont about 4.5 metres long and weighing roughly 5 to 9 tonnes, from Poland about 210 million years ago. Unlike earlier dicynodonts it stood on straight, pillar-like legs, and it cropped plants with a toothless horny beak flanked by two short, thick bony prongs instead of tusks. Its sheer bulk made it very hard for any predator to bring down.",
+   "v": "已知最大的非哺乳类哺乳动物亲戚：一种大象般大小的二齿兽，体长约4.5米，体重约5至9吨，约2.1亿年前生活在波兰。与早期二齿兽不同，它用笔直如柱的四肢站立，用两侧长着短粗骨突（而非獠牙）的无齿角质喙啃食植物。庞大的体型让任何掠食者都很难将它击倒。"
   },
   {
    "k": "The largest land tortoise known, with a shell about 2 metres long, living from Pakistan and India to Southeast Asia from the Late Miocene to the Pleistocene. It plodded on elephant-like legs, browsing low plants, and when threatened it could draw its scaly limbs and head in under a domed shell that almost no predator could break. It was extremely slow.",
@@ -22309,8 +22309,8 @@
    "v": "最大的甲龙类恐龙，体长可达约8米，低矮宽阔的背部覆盖着嵌在皮肤中的骨质鳞甲。僵直的尾巴末端有一个沉重的骨质尾锤，可以挥向捕食者的腿。它生活在白垩纪末期的北美洲西部，与霸王龙和三角龙为伴。"
   },
   {
-   "k": "The largest carnivorous synapsid of the Permian, perhaps 5 to 6 metres long, from the Middle Permian Karoo of South Africa, about 265 million years ago. Its skull, up to 80 centimetres long, was thickened with bony bosses above the eyes and on the cheeks and bristled with big incisors and canines. Long thought to be a sluggish, semi-aquatic hunter, a 2023 study of its inner ear suggested it was agile and quick. It preyed on the big plant-eating dinocephalians around it, and vanished with them in the extinction at the end of the Middle Permian.",
-   "v": "二叠纪最大的肉食性合弓纲动物，体长可能达5至6米，出自约2.65亿年前南非中二叠世的卡鲁地区。它的头骨长达80厘米，眼睛上方和脸颊上有增厚的骨质隆突，还布满粗大的门齿和犬齿。它长期被认为是一种行动迟缓的半水生猎手，但2023年对其内耳的研究表明它敏捷而迅速。它捕食周围的大型植食性恐头兽，并在中二叠世末的灭绝事件中与它们一同消失。"
+   "k": "The largest carnivorous synapsid of the Permian, perhaps 5 to 6 metres long, from the Middle Permian Karoo of South Africa, about 265 million years ago. Its skull, up to 80 centimetres long, was thickened with bony bosses above the eyes and on the cheeks and bristled with big incisors and canines. Long thought to be a sluggish, semi-aquatic hunter, a 2021 study of its inner ear suggested it was agile and quick. It preyed on the big plant-eating dinocephalians around it, and vanished with them in the extinction at the end of the Middle Permian.",
+   "v": "二叠纪最大的肉食性合弓纲动物，体长可能达5至6米，出自约2.65亿年前南非中二叠世的卡鲁地区。它的头骨长达80厘米，眼睛上方和脸颊上有增厚的骨质隆突，还布满粗大的门齿和犬齿。它长期被认为是一种行动迟缓的半水生猎手，但2021年对其内耳的研究表明它敏捷而迅速。它捕食周围的大型植食性恐头兽，并在中二叠世末的灭绝事件中与它们一同消失。"
   },
   {
    "k": "The largest cat of the Americas, a stocky, solitary ambush hunter with the most powerful bite of any big cat for its size. Instead of a throat bite it often kills with a single bite through the skull or a turtle's shell, and it swims readily to hunt caimans, capybaras and fish. Unlike a leopard's, its rosettes usually enclose small black spots.",
@@ -22325,8 +22325,8 @@
    "v": "已知最大的鹰，以恐鸟为猎物。"
   },
   {
-   "k": "The largest gorgonopsian, about 3.5 metres long, and the top predator of the Late Permian of Russia, with a long, low skull and sabre-like upper canines more than 12 centimetres long. Its legs were held more upright beneath the body than those of earlier synapsids. Fossils described from South Africa in 2023 show it also reached the Karoo shortly before the end-Permian mass extinction, which it did not survive.",
-   "v": "最大的丽齿兽，体长约3.5米，是晚二叠世俄罗斯的顶级掠食者，头骨长而低，上犬齿如军刀，长逾12厘米。它的四肢比早期合弓纲动物更直立于身体下方。2023年描述的南非化石表明，它在二叠纪末大灭绝前不久也到达了卡鲁地区，但未能熬过那场灭绝。"
+   "k": "One of the largest gorgonopsians, about 3 metres long, and the top predator of the Late Permian of Russia, with a long, heavy skull and sabre-like upper canines more than 12 centimetres long. Its legs were held more upright beneath the body than those of earlier synapsids. A related species, I. africana, described from South Africa in 2023, shows the genus also reached the Karoo shortly before the end-Permian mass extinction, which it did not survive.",
+   "v": "最大的丽齿兽之一，体长约3米，是晚二叠世俄罗斯的顶级掠食者，头骨长而厚重，上犬齿如军刀，长逾12厘米。它的四肢比早期合弓纲动物更直立于身体下方。2023年在南非描述的近缘种 I. africana 表明，该属在二叠纪末大灭绝前不久也到达了卡鲁地区，但未能熬过那场灭绝。"
   },
   {
    "k": "The largest king crab of the North Pacific's cold seas, with a spiny shell up to 28 cm across and legs spanning up to 1.8 m; its right claw is bigger than the left and the fifth pair of legs is tiny and hidden under the shell. King crabs descend from hermit crab-like ancestors rather than true crabs. Introduced to the Barents Sea by Soviet scientists in the 1960s, it has spread along the coasts of Russia and Norway.",
@@ -25645,8 +25645,8 @@
    "v": "纺锤䗴"
   },
   {
-   "k": "Eogyrinus",
-   "v": "始螈"
+   "k": "Pholiderpeton",
+   "v": "鳞爬螈"
   },
   {
    "k": "Coseley Roachoid",
@@ -26909,8 +26909,8 @@
    "v": "一种䗴类，即晚古生代海洋中的巨型单细胞有孔虫：一个活细胞住在长仅数毫米、纺锤形、分室的方解石壳内，壳体像米粒一样绕长轴卷曲。它生活在约3.1亿年前晚石炭世温暖的浅海中，数量极多，其壳体堆积成整层的石灰岩。它可能用丝状伪足收集食物，并且像现代的大型有孔虫一样，细胞内可能共生着藻类。"
   },
   {
-   "k": "A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old. It grew to perhaps four and a half metres, with a long, low skull lined with sharp teeth, small limbs and a long, deep, flattened tail. It probably lived much like a crocodile or a giant eel, swimming with side-to-side waves of its body and ambushing fish and smaller tetrapods in the swamp waters.",
-   "v": "一种大型石炭螈类，是早期四足动物的长身亲缘类群，发现于英格兰北部约3.1亿年前的晚石炭世煤沼沉积中。它可能长达约4.5米，头骨长而低平，布满尖齿，四肢短小，尾巴长、高且侧扁。它的生活方式大概与鳄鱼或巨型鳗鱼相似，靠身体左右波动游泳，在沼泽水域中伏击鱼类和较小的四足动物。"
+   "k": "A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old. It was long known as Eogyrinus, until that genus was merged into Pholiderpeton. It grew to about four metres, with a large, wedge-shaped skull lined with sharp teeth, small limbs and a long, deep, flattened tail. It probably lived much like a crocodile or a giant eel, swimming with side-to-side waves of its body and ambushing fish and smaller tetrapods in the swamp waters.",
+   "v": "一种大型石炭螈类，是早期四足动物的长身亲缘类群，发现于英格兰北部约3.1亿年前的晚石炭世煤沼沉积中。它长期被称为始螈（Eogyrinus），后来该属被并入鳞爬螈属（Pholiderpeton）。它长约4米，头骨大而呈楔形，布满尖齿，四肢短小，尾巴长、高且侧扁。它的生活方式大概与鳄鱼或巨型鳗鱼相似，靠身体左右波动游泳，在沼泽水域中伏击鱼类和较小的四足动物。"
   },
   {
    "k": "A roachoid, an early cockroach relative, from the Late Carboniferous coal measures of the English Midlands, preserved in ironstone nodules at Coseley near Dudley. Its holotype has been digitally reconstructed in three dimensions with X-ray micro-tomography, showing the broad shield-like pronotum over the head, the leathery forewings folded flat over the back and the spiny legs. Like other roachoids it probably foraged through the leaf litter of the coal swamp forests.",
@@ -39325,8 +39325,8 @@
    "v": "拟刺葵是茨康目（Czekanowskiales）的一种已灭绝种子植物，这个类群与银杏有较远的亲缘关系，以侏罗纪和早白垩世的叶片化石为人所知，尤以西伯利亚、中亚和中国为多。它狭长的带状叶片各有数条平行脉，从包着鳞叶的短枝上簇生而出，并像落叶松那样每年脱落。种子着生在称为薄果穗（Leptostrobus）的两瓣小蒴中。它的叶片在亚洲北部侏罗纪煤层中极为丰富，可用来帮助确定地层年代。"
   },
   {
-   "k": "Ctenis is a fossil cycad leaf known from the Jurassic and Cretaceous of every continent, with classic finds in the Middle Jurassic of Yorkshire. Its stiff, feather-like fronds, sometimes over a metre long, bore broad leaflets set like the teeth of a comb, which is what its name means. Unusually for a cycad, the veins of each leaflet fork and rejoin to form long, narrow meshes, a feature that lets even fragments be recognised. Like living cycads it probably grew as a stout-trunked plant with a crown of leaves, its seeds borne on separate cones.",
-   "v": "篦羽叶是一种苏铁类化石叶片，见于各大洲的侏罗纪和白垩纪地层，经典产地是英国约克郡的中侏罗统。它坚硬的羽状叶有时长逾一米，宽阔的羽片排列如梳齿，属名即“梳子”之意。与一般苏铁不同，每枚羽片的叶脉会分叉后再汇合，形成狭长的网眼，凭这一特征即使是碎片也能辨认。它很可能像现生苏铁一样，有粗壮的树干和一冠叶片，种子生于单独的球花上。"
+   "k": "Ctenis is a fossil cycad leaf known from the Late Triassic to the Eocene, most commonly from the Jurassic and Cretaceous of every continent, with classic finds in the Middle Jurassic of Yorkshire. Its stiff, feather-like fronds, sometimes over a metre long, bore broad leaflets set like the teeth of a comb, which is what its name means. Unusually for a cycad, the veins of each leaflet fork and rejoin to form long, narrow meshes, a feature that lets even fragments be recognised. Like living cycads it probably grew as a stout-trunked plant with a crown of leaves, its seeds borne on separate cones.",
+   "v": "篦羽叶是一种苏铁类化石叶片，从晚三叠世到始新世都有发现，以各大洲的侏罗纪和白垩纪地层最为常见，经典产地是英国约克郡的中侏罗统。它坚硬的羽状叶有时长逾一米，宽阔的羽片排列如梳齿，属名即“梳子”之意。与一般苏铁不同，每枚羽片的叶脉会分叉后再汇合，形成狭长的网眼，凭这一特征即使是碎片也能辨认。它很可能像现生苏铁一样，有粗壮的树干和一冠叶片，种子生于单独的球花上。"
   },
   {
    "k": "Ptilophyllum is the leaf of a bennettitalean, one of an extinct group of seed plants with flower-like cones, found from the Jurassic to the Cretaceous on most continents and famously in the Early Cretaceous of the Rajmahal Hills in India. Its stiff, feathery leaves had narrow leaflets set close together and attached by their whole base, partly covering the upper side of the midrib. Thick cuticles and sunken pores suggest it grew in sunny, dry or salty coastal places. Its cones belong to the Williamsonia type.",

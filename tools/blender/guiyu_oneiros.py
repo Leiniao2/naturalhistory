@@ -22,7 +22,7 @@ Usage:
   blender --background --python tools/blender/guiyu_oneiros.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/Guiyu.fbx (map style Swim: pivot at the body
-centre, facing -Y, dorsal fins up). About 1.6 units long.
+centre, facing -Y, dorsal fins up). 0.33 m long.
 """
 
 import math
@@ -37,6 +37,7 @@ import nh_model as nh  # noqa: E402
 import nh_early_fish as ef  # noqa: E402
 
 NAME = "Guiyu"
+LENGTH_M = 0.33
 
 BACK = (0.26, 0.25, 0.17)
 FLANK = (0.52, 0.45, 0.30)
@@ -52,20 +53,22 @@ RAY = (0.24, 0.20, 0.13)
 SPINE = (0.66, 0.60, 0.46)
 SPINE_RIDGE = (0.36, 0.31, 0.22)
 
+# Deep-bodied (max depth ~0.24 of total length at the shoulder, Zhu et al. 2009 / Choo 2017
+# reconstructions), blunt rounded snout, deep caudal peduncle (~0.085 L) - as Megamastax.
 PROF = ef.Profile([
-    (-0.80, 0.010, 0.012, 0.012, -0.010),
-    (-0.775, 0.050, 0.055, 0.045, -0.002),
-    (-0.72, 0.090, 0.095, 0.075, 0.008),
-    (-0.62, 0.122, 0.128, 0.105, 0.014),
-    (-0.48, 0.140, 0.152, 0.128, 0.018),
-    (-0.30, 0.136, 0.158, 0.134, 0.020),
-    (-0.10, 0.118, 0.138, 0.118, 0.022),
-    (0.10, 0.090, 0.108, 0.094, 0.030),
-    (0.30, 0.058, 0.072, 0.062, 0.048),
-    (0.42, 0.042, 0.052, 0.044, 0.070),
-    (0.60, 0.024, 0.030, 0.024, 0.128),
+    (-0.80, 0.010, 0.012, 0.012, -0.012),
+    (-0.775, 0.050, 0.058, 0.050, -0.004),
+    (-0.72, 0.092, 0.110, 0.090, 0.006),
+    (-0.62, 0.126, 0.150, 0.125, 0.012),
+    (-0.48, 0.144, 0.185, 0.160, 0.016),
+    (-0.30, 0.140, 0.200, 0.175, 0.020),
+    (-0.10, 0.124, 0.185, 0.160, 0.022),
+    (0.10, 0.102, 0.150, 0.130, 0.030),
+    (0.30, 0.072, 0.105, 0.090, 0.046),
+    (0.42, 0.054, 0.075, 0.064, 0.066),
+    (0.60, 0.028, 0.038, 0.032, 0.124),
     (0.80, 0.004, 0.006, 0.005, 0.215),
-], power=lambda y: 2.5 if y < -0.5 else 2.15)
+], power=lambda y: 2.4 if y < -0.5 else 2.1)
 
 Y_HEAD = -0.455
 EYE_Y = -0.665
@@ -109,19 +112,21 @@ def fins(mb):
                   rays(5), sweep=0.8, cols=ef.ray_cols(5), rows=2)
     ef.median_fin(mb, PROF, 0.22, 0.36, lambda u: 0.09 * math.sin(math.pi * (0.25 + 0.75 * u)) ** 0.7 + 0.008,
                   rays(4), sign=-1, sweep=0.8, cols=ef.ray_cols(4), rows=2)
-    # heterocercal tail: web below the upturned scaled axis, a narrow fringe above it
+    # forked heterocercal tail (as Megamastax): a large hypochordal lobe below the upturned
+    # scaled axis and a real, pointed upper lobe above it
     axis, edge, axis_t, edge_t = [], [], [], []
     n = ef.ray_cols(9)
     for i in range(n):
         u = i / (n - 1)
-        y = 0.38 + 0.42 * u
+        y = 0.40 + 0.40 * u
         axis.append((0.0, y, PROF.bot(y) + 0.006))
-        L = 0.22 * math.sin(math.pi * min(1.0, u * 1.05) ** 0.75) ** 1.2 * (1 - 0.35 * u) + 0.004
-        edge.append((0.0, y + 0.55 * L, PROF.bot(y) - L))
+        L = 0.24 * math.sin(math.pi * min(1.0, u * 1.15) ** 0.7) ** 1.1 * (1 - 0.25 * u) + 0.004
+        edge.append((0.0, y + 0.70 * L, PROF.bot(y) - L))
         axis_t.append((0.0, y, PROF.top(y) - 0.004))
-        edge_t.append((0.0, y + 0.02, PROF.top(y) + 0.028 * math.sin(math.pi * u) + 0.003))
+        Lt = 0.15 * math.sin(math.pi * min(1.0, u * 1.15) ** 0.7) ** 1.1 * (1 - 0.2 * u) + 0.004
+        edge_t.append((0.0, y + 0.75 * Lt, PROF.top(y) + Lt))
     ef.caudal_web(mb, axis, edge, rays(9), rows=3)
-    ef.caudal_web(mb, axis_t[::3], edge_t[::3], ef.ray_color(FIN, RAY, FIN_EDGE, 1, rays=False), rows=1)
+    ef.caudal_web(mb, axis_t, edge_t, rays(9), rows=3)
 
     for s in (1, -1):
         # pectoral fin: short fleshy scaled lobe with a fin web, spine in front
@@ -172,6 +177,10 @@ def build():
     off = Vector((0, -(min(ys) + max(ys)) / 2, -(min(zs) + max(zs)) / 2))
     for v in vs:
         v.co += off
+    # real size: sizeCm 33 (Zhu et al. 2009: ~33 cm total length)
+    k = LENGTH_M / (max(ys) - min(ys))
+    for v in vs:
+        v.co *= k
     return obj
 
 

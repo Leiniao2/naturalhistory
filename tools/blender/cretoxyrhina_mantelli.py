@@ -41,17 +41,31 @@ def make():
             (-0.60, 0.0, 0.09, 0.09), (-0.75, 0.01, 0.055, 0.05), (-0.84, 0.02, 0.0, 0.0)]
     jaw = [(-0.52, -0.08, 0.08, 0.025), (-0.64, -0.075, 0.06, 0.02), (-0.72, -0.07, 0.0, 0.0)]
     s = tp.Spec(name="Cretoxyrhina", axis=axis, paint=paint, power=2.0, jaw=jaw, hinge=(-0.52, -0.06),
-                jaw_open=12, pivot="centre", eye=(0.065, -0.66, 0.035, 0.012), eye_col=(0.03, 0.03, 0.04),
+                jaw_open=12, pivot="centre", eye=(0.066, -0.66, 0.035, 0.017), eye_col=(0.03, 0.03, 0.04),
                 voxel=0.01, max_tris=10000)
     s.blobs.append(((0.05, 0.72, 0.0), (0.02, 0.08, 0.015), True))   # caudal keels
 
     def crisp(mb, s):
-        mr.tail_lobes(mb, 0.76, 0.0, (1.00, 0.30), (0.96, -0.26), FLANK, thickness=0.02, chord=0.09)
-        mr.fin(mb, [(0, -0.15, 0.15), (0, 0.10, 0.12)], [(0, 0.02, 0.40), (0, 0.10, 0.14)], BACK, thickness=0.02)
+        # fins as swept aerofoils: a convex leading edge and a concave trailing edge meeting in a
+        # narrow rounded tip (cc.membrane is thick at the leading edge, thin at the trailing)
+        def foil(lead, trail, col, th, hint):
+            mb.add(cc.membrane(cc.polyline(lead, 14), cc.polyline(trail, 14), nv=6, thickness=th,
+                               normal_hint=Vector(hint)), col)
+        # lunate (crescent) caudal fin, lobes nearly equal as in lamnids
+        foil([(0, 0.72, 0.04), (0, 0.80, 0.12), (0, 0.90, 0.22), (0, 1.00, 0.32)],
+             [(0, 0.84, 0.0), (0, 0.89, 0.09), (0, 0.95, 0.20), (0, 1.005, 0.315)], FLANK, 0.026, (1, 0, 0))
+        foil([(0, 0.72, -0.03), (0, 0.80, -0.11), (0, 0.88, -0.19), (0, 0.96, -0.27)],
+             [(0, 0.84, 0.0), (0, 0.88, -0.08), (0, 0.92, -0.17), (0, 0.965, -0.265)], FLANK, 0.026, (1, 0, 0))
+        # tall falcate first dorsal
+        foil([(0, -0.16, 0.15), (0, -0.09, 0.27), (0, -0.02, 0.36), (0, 0.04, 0.40)],
+             [(0, 0.10, 0.12), (0, 0.06, 0.20), (0, 0.04, 0.30), (0, 0.05, 0.395)], BACK, 0.024, (1, 0, 0))
         mr.fin(mb, [(0, 0.52, 0.06), (0, 0.58, 0.05)], [(0, 0.56, 0.11), (0, 0.60, 0.05)], BACK)
         for sx in (1, -1):
-            mr.fin(mb, [(sx * 0.11, -0.32, -0.08), (sx * 0.11, -0.18, -0.09)],
-                   [(sx * 0.42, -0.05, -0.20), (sx * 0.40, -0.02, -0.20)], FLANK, thickness=0.018, side=1)
+            # long, broad-based, swept-back pectorals (~0.2 of length), angled down
+            foil([(sx * 0.11, -0.34, -0.08), (sx * 0.22, -0.27, -0.13), (sx * 0.32, -0.13, -0.18),
+                  (sx * 0.37, -0.01, -0.21)],
+                 [(sx * 0.11, -0.16, -0.10), (sx * 0.20, -0.12, -0.14), (sx * 0.30, -0.06, -0.18),
+                  (sx * 0.36, -0.005, -0.205)], FLANK, 0.024, (0, 0, 1))
             for k in range(7):
                 p = Vector((sx * (0.13 - 0.005 * k), -0.36 - 0.015 * k, 0.02 + 0.004 * k))
                 mb.add(nh.ellipsoid(p, (0.003, 0.004, 0.035), subdivisions=1), (0.18, 0.2, 0.22))

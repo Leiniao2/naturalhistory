@@ -1451,12 +1451,14 @@
    "layer": "canopy",
    "terrains": [
     "Rainforest",
-    "FernPrairie"
+    "FernPrairie",
+    "Wetland"
    ],
    "forests": [
     "Jungle"
    ],
    "form": "Cycad",
+   "shape": "Bjuvia",
    "fruit": "#D08A3A",
    "fruitForm": "Strobilus",
    "tall": 1.1,
@@ -1899,18 +1901,17 @@
    "commonName": "Cycad",
    "scientificName": "Cycas",
    "group": "Cycad",
-   "firstAge": "Jurassic",
+   "firstAge": "Paleogene",
    "lastAge": "",
-   "layer": "canopy",
+   "layer": "ground",
    "terrains": [
     "Rainforest",
     "FernPrairie",
     "Savanna"
    ],
-   "forests": [
-    "Jungle"
-   ],
+   "forests": [],
    "form": "Cycad",
+   "shape": "Cycas",
    "fruit": "#E08A30",
    "fruitForm": "Strobilus",
    "tall": 1.0,
@@ -2139,7 +2140,6 @@
    "terrains": [
     "FernPrairie",
     "Hill",
-    "Wetland",
     "Plain"
    ],
    "forests": [
@@ -2148,7 +2148,7 @@
    "form": "Conifer",
    "fruit": "#7A4A30",
    "fruitForm": "Cone",
-   "shape": "Redwood",
+   "shape": "CoastRedwood",
    "tall": 1.15,
    "wide": 0.85,
    "lookBasis": "known",
@@ -2990,10 +2990,9 @@
     "Jungle"
    ],
    "form": "Broadleaf",
-   "blossom": "#F0B8C8",
    "fruit": "#7A6A40",
    "fruitForm": "Pod",
-   "shape": "Emergent",
+   "shape": "Kapok",
    "tall": 1.15,
    "wide": 1.2,
    "lookBasis": "known",
@@ -3020,7 +3019,7 @@
    "blossom": "#F0E0C0",
    "fruit": "#B05030",
    "fruitForm": "Samara",
-   "shape": "Emergent",
+   "shape": "Meranti",
    "tall": 1.3,
    "wide": 0.85,
    "lookBasis": "known",
@@ -7633,7 +7632,7 @@
   {
    "id": "ceiba_in_seed",
    "commonName": "Silk-cotton tree in seed",
-   "scientificName": "Ceiba (bursting pods)",
+   "scientificName": "Ceiba pentandra",
    "group": "Flowering plant",
    "firstAge": "Neogene",
    "lastAge": "",
@@ -7645,11 +7644,9 @@
     "Jungle"
    ],
    "form": "Broadleaf",
-   "shape": "Emergent",
+   "shape": "KapokSeed",
    "rarity": 1.0,
    "crown": "#F2F0E8",
-   "fruit": "#F4F2EA",
-   "fruitForm": "Pod",
    "tall": 1.2,
    "wide": 1.05,
    "lookBasis": "known",
@@ -7841,17 +7838,17 @@
    "lastAge": "",
    "layer": "canopy",
    "terrains": [
-    "Rainforest",
+    "Plain",
+    "Hill",
     "Savanna"
    ],
    "forests": [
-    "Jungle"
+    "Broadleaf"
    ],
    "form": "Broadleaf",
-   "shape": "Emergent",
+   "shape": "Bombax",
    "rarity": 1.0,
    "crown": "#D8302A",
-   "blossom": "#E02A24",
    "tall": 1.15,
    "wide": 0.95,
    "lookBasis": "known",
@@ -12966,8 +12963,8 @@
    "commonName": "Ctenis",
    "scientificName": "Ctenis",
    "group": "Cycad",
-   "firstAge": "Jurassic",
-   "lastAge": "Cretaceous",
+   "firstAge": "Triassic",
+   "lastAge": "Paleogene",
    "layer": "canopy",
    "terrains": [
     "Rainforest",
@@ -12977,6 +12974,7 @@
     "Jungle"
    ],
    "form": "Cycad",
+   "shape": "Ctenis",
    "fruit": "#E08A30",
    "fruitForm": "Strobilus",
    "tall": 1.0,
@@ -12984,7 +12982,7 @@
    "lookBasis": "inferred",
    "tint": "#B0D898",
    "size": 1.2,
-   "description": "Ctenis is a fossil cycad leaf known from the Jurassic and Cretaceous of every continent, with classic finds in the Middle Jurassic of Yorkshire. Its stiff, feather-like fronds, sometimes over a metre long, bore broad leaflets set like the teeth of a comb, which is what its name means. Unusually for a cycad, the veins of each leaflet fork and rejoin to form long, narrow meshes, a feature that lets even fragments be recognised. Like living cycads it probably grew as a stout-trunked plant with a crown of leaves, its seeds borne on separate cones."
+   "description": "Ctenis is a fossil cycad leaf known from the Late Triassic to the Eocene, most commonly from the Jurassic and Cretaceous of every continent, with classic finds in the Middle Jurassic of Yorkshire. Its stiff, feather-like fronds, sometimes over a metre long, bore broad leaflets set like the teeth of a comb, which is what its name means. Unusually for a cycad, the veins of each leaflet fork and rejoin to form long, narrow meshes, a feature that lets even fragments be recognised. Like living cycads it probably grew as a stout-trunked plant with a crown of leaves, its seeds borne on separate cones."
   },
   {
    "id": "ptilophyllum",
@@ -15518,13 +15516,13 @@
     "Conifer"
    ],
    "form": "Conifer",
-   "shape": "Redwood",
+   "shape": "GiantSequoia",
    "fruit": "#7A5A30",
    "fruitForm": "Cone",
    "tall": 0.95,
    "wide": 1.15,
    "lookBasis": "known",
-   "accent": "#985A40",
+   "accent": "#B06440",
    "tint": "#A8C890",
    "size": 1.4,
    "description": "Sequoiadendron giganteum, the giant sequoia, is a conifer of the cypress family that grows wild only in about 70 groves on the western slopes of the Sierra Nevada in California, between about 1,400 and 2,000 metres up. It is the most massive tree on Earth: the General Sherman tree is about 84 metres tall and holds nearly 1,500 cubic metres of wood. Its spongy, fire-resistant bark can be over half a metre thick, and low fires help its cones open and clear the ground for seedlings. Some trees are more than 3,000 years old. Fossil relatives are known from the Miocene of western North America."
@@ -15760,10 +15758,10 @@
     "Jungle"
    ],
    "form": "Broadleaf",
-   "shape": "Emergent",
-   "blossom": "#F0E890",
+   "shape": "BrazilNut",
+   "blossom": "#F2EAC0",
    "fruit": "#6A4A2A",
-   "fruitForm": "Coconut",
+   "fruitForm": "Ball",
    "tall": 1.35,
    "wide": 0.9,
    "lookBasis": "known",

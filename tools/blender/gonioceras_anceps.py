@@ -36,9 +36,9 @@ FLESH = (0.52, 0.44, 0.32)
 FLESH_LIGHT = (0.80, 0.72, 0.58)
 
 LENGTH = 1.5
-R_AP = 0.13
+R_AP = 0.125
 R_APEX = 0.014
-WIDE = 2.6       # half-width / radius
+WIDE = 3.0       # half-width / radius
 TOP = 0.55       # back height / radius
 FLAT = 0.18      # belly depth / radius
 
@@ -73,12 +73,12 @@ def squash(bm, top=TOP, flat=FLAT, wide=WIDE, y_from=None):
 def build():
     mb = nh.MeshBuilder()
     bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=150, sides=32, body_frac=0.24,
-                     septum_spacing=0.22, siphuncle=0.0, sinus=0.12, growth=0.008, bulge=0.12)
+                     septum_spacing=0.22, siphuncle=0.0, sinus=0.12, growth=0.008, bulge=0.36)
     squash(bm)
     mb.add(bm, None)
     head = nh.MeshBuilder()
     oc.soft_body(head, 0.0, r * 0.9, FLESH, FLESH_LIGHT, arms=10, arm_len=1.8, arm_r=0.14,
-                 hood=False, eye_r=0.24, spot=(0.36, 0.30, 0.20), curl=0.5, spread=0.8, droop=0.05)
+                 hood=False, eye_r=0.24, spot=(0.36, 0.30, 0.20), curl=0.75, spread=0.5, droop=0.05)
     hb = head.bm
     head.bm = None
     for v in hb.verts:

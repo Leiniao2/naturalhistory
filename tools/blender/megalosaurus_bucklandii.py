@@ -35,9 +35,11 @@ SPEC = th.Spec(
     name="Megalosaurus",
     paint=kit.paint(back=(0.36, 0.33, 0.20), flank=(0.56, 0.50, 0.32), belly=(0.86, 0.80, 0.62),
                     spots=(0.20, 0.18, 0.10), spot_scale=7.0, spot_amt=0.65, mottle=0.16),
-    body_len=0.66, body_hw=0.19, body_hh=0.28, tail_len=1.4,
-    neck_len=0.36, neck_angle=36, neck_r=0.1, head_len=0.52, head_h=0.18, head_w=0.095, snout_taper=0.45,
-    jaw_open=14, teeth=12, tooth_len=0.04,
+    # horizontal carriage (Hartman / Benson 2010 skeletal): head a little above the hips, skull
+    # ~0.14 of length, tail ~0.5 of length, hip height ~0.3 of length
+    body_len=0.66, body_hw=0.19, body_hh=0.27, tail_len=1.75,
+    neck_len=0.36, neck_angle=24, neck_r=0.1, head_len=0.47, head_h=0.17, head_w=0.095, snout_taper=0.45,
+    jaw_open=7, teeth=12, tooth_len=0.03,
     thigh_r=0.17, shin_r=0.085, meta_r=0.05,
     arm_len=0.3, arm_r=0.055, fingers=3, finger_len=0.1,
     extras=extras,

@@ -47,18 +47,19 @@ Y_TIP, Y_END = -1.0, 0.92       # snout tip, tail tip
 Y_EYE = -0.925
 Y_JAW = -0.865                  # back of the gape
 
-# body profile: small head, long neck, broad flat trunk, short tail
+# body profile: small head, very long neck (~0.37 of length, longer than the trunk: Storrs 1997,
+# Penny Magazine / MUSE / NHM skeletons), broad flat teardrop trunk, tail ~0.24
 HALF_W = [(-1.0, 0.008), (-0.975, 0.020), (-0.94, 0.032), (-0.90, 0.044), (-0.87, 0.048), (-0.845, 0.038),
-          (-0.70, 0.040), (-0.52, 0.054), (-0.40, 0.085), (-0.28, 0.170), (-0.10, 0.235), (0.08, 0.240),
-          (0.24, 0.195), (0.38, 0.100), (0.48, 0.050), (0.66, 0.030), (0.82, 0.013), (0.92, 0.007)]
+          (-0.70, 0.036), (-0.50, 0.042), (-0.32, 0.060), (-0.20, 0.100), (-0.08, 0.190), (0.08, 0.235),
+          (0.22, 0.235), (0.36, 0.170), (0.48, 0.085), (0.60, 0.045), (0.76, 0.025), (0.86, 0.012), (0.92, 0.007)]
 HALF_H_TOP = [(-1.0, 0.006), (-0.975, 0.014), (-0.94, 0.022), (-0.90, 0.032), (-0.87, 0.036), (-0.845, 0.033),
-              (-0.70, 0.036), (-0.52, 0.048), (-0.40, 0.068), (-0.28, 0.100), (-0.10, 0.122), (0.08, 0.120),
-              (0.24, 0.100), (0.38, 0.068), (0.50, 0.045), (0.70, 0.030), (0.83, 0.014), (0.92, 0.007)]
+              (-0.70, 0.034), (-0.50, 0.038), (-0.32, 0.050), (-0.20, 0.075), (-0.08, 0.105), (0.08, 0.122),
+              (0.22, 0.120), (0.36, 0.095), (0.48, 0.062), (0.60, 0.040), (0.76, 0.024), (0.86, 0.012), (0.92, 0.007)]
 HALF_H_BOT = [(-1.0, 0.006), (-0.975, 0.014), (-0.94, 0.020), (-0.90, 0.026), (-0.87, 0.030), (-0.845, 0.031),
-              (-0.70, 0.034), (-0.52, 0.045), (-0.40, 0.060), (-0.28, 0.085), (-0.10, 0.098), (0.08, 0.096),
-              (0.24, 0.080), (0.38, 0.055), (0.50, 0.040), (0.70, 0.026), (0.83, 0.012), (0.92, 0.007)]
-CENTER_Z = [(-1.0, 0.090), (-0.88, 0.094), (-0.70, 0.075), (-0.50, 0.040), (-0.32, 0.008), (-0.1, 0.0),
-            (0.4, 0.0), (0.92, -0.03)]
+              (-0.70, 0.032), (-0.50, 0.036), (-0.32, 0.045), (-0.20, 0.065), (-0.08, 0.088), (0.08, 0.098),
+              (0.22, 0.096), (0.36, 0.075), (0.48, 0.050), (0.60, 0.034), (0.76, 0.020), (0.86, 0.011), (0.92, 0.007)]
+CENTER_Z = [(-1.0, 0.090), (-0.88, 0.094), (-0.60, 0.070), (-0.35, 0.035), (-0.15, 0.008), (0.0, 0.0),
+            (0.5, 0.0), (0.92, -0.03)]
 
 
 def w(y): return ich.interp(HALF_W, y)
@@ -69,7 +70,7 @@ def zc(y): return ich.interp(CENTER_Z, y)
 
 def section(y, a):
     c, s = math.cos(a), math.sin(a)
-    n = 2.0 + 0.6 * nh.smoothstep(-0.42, -0.2, y) * nh.smoothstep(0.5, 0.3, y)   # trunk flatter, boxier
+    n = 2.0 + 0.2 * nh.smoothstep(-0.2, 0.0, y) * nh.smoothstep(0.5, 0.3, y)   # trunk an ellipse (not boxy)
     x = w(y) * math.copysign(abs(c) ** (2.0 / n), c)
     hz = ht(y) if s >= 0 else hb(y)
     return Vector((x, y, zc(y) + hz * math.copysign(abs(s) ** (2.0 / n), s)))
@@ -77,8 +78,8 @@ def section(y, a):
 
 # ---------------------------------------------------------------- flippers
 
-FORE = dict(y=-0.24, length=0.58, chord=0.19, sweep=24.0, droop=6.0, tilt=-4.0)
-HIND = dict(y=0.20, length=0.52, chord=0.175, sweep=30.0, droop=8.0, tilt=-4.0)
+FORE = dict(y=-0.02, length=0.6, chord=0.15, sweep=24.0, droop=6.0, tilt=-4.0)
+HIND = dict(y=0.34, length=0.56, chord=0.14, sweep=30.0, droop=8.0, tilt=-4.0)
 
 
 def wing_outline(length, chord, n=14):
@@ -97,6 +98,10 @@ def wing_outline(length, chord, n=14):
 
 
 def flipper(sign, spec):
+    """Lofted aerofoil flipper (nh_ichthyosaur.foil_shell): the wing_outline planform - gently
+    convex leading edge, trailing edge swelling behind the root, narrowing to a pointed tip that
+    curls back - with a NACA-style section (round thick leading edge, thin trailing edge).
+    Kept as its own shell (a voxel remesh would fatten it); the root is buried in the trunk."""
     sw, dr = math.radians(spec["sweep"]), math.radians(spec["droop"])
     span = Vector((sign * math.cos(sw) * math.cos(dr), math.sin(sw), -math.sin(dr))).normalized()
     cdir = Vector((0.0, 1.0, math.sin(math.radians(spec["tilt"]))))
@@ -105,14 +110,14 @@ def flipper(sign, spec):
     if nrm.z < 0:
         nrm = -nrm
     y = spec["y"]
-    origin = Vector((sign * w(y) * 0.78, y - spec["chord"] * 0.2, zc(y) - hb(y) * 0.35))
-    pts = wing_outline(spec["length"], spec["chord"])
-    th = []
-    for u, v in pts:
-        t = min(1.0, v / spec["length"])
-        lead = 1.0 if u < spec["chord"] * 0.2 + 0.14 * spec["length"] * t ** 2.4 else 0.7
-        th.append(max(0.028, 0.065 * (1.0 - 0.65 * t) * lead))
-    return ich.fin_slab(pts, th, lambda u, v: (origin + cdir * u + span * v, nrm))
+    L, ch = spec["length"], spec["chord"]
+    origin = Vector((sign * w(y) * 0.62, y - ch * 0.2, zc(y) - hb(y) * 0.3))
+
+    def station(t):
+        c = ch * (1.0 + 0.30 * math.sin(math.pi * min(1.0, t * 1.4))) * max(0.0, 1.0 - t ** 1.8) ** 0.62
+        le = origin + span * (t * L) + cdir * (0.14 * L * t ** 2.4 - c * 0.28 + ch * 0.28)
+        return le, max(c, 0.003), 0.20 * (1.0 - 0.4 * t)
+    return ich.foil_shell(station, cdir, nrm, 24, 10)
 
 
 # ---------------------------------------------------------------- colour
@@ -188,14 +193,14 @@ def build():
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)
     parts.add(ich.loft(Y_TIP, Y_END, 170, 36, section), grey)
-    for sg in (-1, 1):
-        parts.add(flipper(sg, FORE), grey)
-        parts.add(flipper(sg, HIND), grey)
-    fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5, max_tris=19000)
+    fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5, max_tris=16000)
     skin_detail(fused)
 
     mb = nh.MeshBuilder()
     mb.add(fused, body_color)
+    for sg in (-1, 1):
+        mb.add(flipper(sg, FORE), body_color)
+        mb.add(flipper(sg, HIND), body_color)
     for sg in (-1, 1):
         # eyes set high on the skull, looking out and a little up
         c = Vector((sg * w(Y_EYE) * 0.80, Y_EYE, zc(Y_EYE) + ht(Y_EYE) * 0.50))

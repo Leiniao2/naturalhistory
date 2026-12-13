@@ -232,6 +232,13 @@ def dorsal_sail(s0, s1, height, n=20, spine_r=0.0045, spine_col=(0.18, 0.11, 0.0
                     bm.faces.new([prev[j][0], col[j][0], col[j + 1][0], prev[j + 1][0]])
                     bm.faces.new([prev[j][1], prev[j + 1][1], col[j + 1][1], col[j][1]])
             prev = col
+        # each sheet must face away from the midline (its own side): an inside-out web made the
+        # bake hit the opposite sheet and the normal map came out flipped (a dark web)
+        bm.normal_update()
+        f0 = next(iter(bm.faces), None)  # the first face is on the +side sheet
+        if f0 is not None and f0.normal.dot(tops[1][3]) < 0:
+            bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+            bm.normal_update()
         zs = [t[0].z for t in tops]
         z0 = min(zs)
         hmax = max(t[2] for t in tops)

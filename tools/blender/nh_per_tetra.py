@@ -162,8 +162,7 @@ def membrane(outline, thickness=0.006):
         j = (i + 1) % n
         bm.faces.new([top[i], bot[i], bot[j], top[j]])
     bmesh.ops.triangulate(bm, faces=bm.faces)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return bm
+    return nh.outward(bm)  # (recalc alone could turn this thin slab inside out: flipped bake)
 
 
 # ---------------------------------------------------------------- spec

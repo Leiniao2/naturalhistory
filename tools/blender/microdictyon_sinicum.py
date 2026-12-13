@@ -29,30 +29,58 @@ CLAW = (0.30, 0.20, 0.14)
 
 def net(cx, cy):
     def c(co, n):
-        u, v = (co.x - cx) * 60, (co.y - cy) * 60
+        u, v = (co.z) * 140, (co.y - cy) * 140
         a = math.cos(u) * math.cos(v * 0.866 + u * 0.5) * math.cos(v * 0.866 - u * 0.5)
         return nh.lerp(PLATE, MESH, nh.smoothstep(0.25, 0.5, abs(a)))
     return c
 
 
+# After the Junnn11 diagrammatic reconstruction (dorsal + lateral, Commons 2021) and the
+# Chengjiang fossils (Commons "Microdictyon sinicum from the early Cambrian Chengjiang
+# Lagerstatte"): slender tube, diameter ~0.06 of length; a long legless tapering anterior
+# (~1/5 of the length); 10 pairs of long, slender annulated lobopods (~3-4x body depth)
+# splaying out and down, the last pair trailing back; 9 pairs of oval net-like plates on
+# the flanks above the leg bases (the first smaller).
+Y0, Y1, R = -0.70, 0.70, 0.04
+
+
+def zline(y):
+    return 0.03 * nh.smoothstep(-0.4, -0.7, y)          # front raised a little
+
+
 def build():
     mb = nh.MeshBuilder()
-    pts = [(0, y, 0.02 * math.sin(y * 6)) for y in [-0.7 + 0.07 * i for i in range(21)]]
-    radii = [0.05 + 0.025 * math.sin(math.pi * min(1, i / 20 * 1.1)) for i in range(21)]
-    radii[0], radii[-1] = 0.04, 0.0
-    mb.add(nh.tube(pts, radii, sides=10), kit.ringed(BODY, BODY_DARK, period=0.035, axis=1))
-    mb.add(nh.uv_ellipsoid((0, -0.72, 0.01), (0.045, 0.05, 0.04), segments=10, rings=6), BODY)
-    for s in (-1, 1):
-        mb.add(kit.tentacle((s * 0.02, -0.75, 0.01), (s * 0.4, -1, 0.1), 0.12, 0.012, curl=(0, 0, -0.2)), BODY_DARK)
-    for i in range(10):
-        y = -0.55 + i * 0.12
-        for s in (-1, 1):
-            kit.lobopod(mb, (s * 0.04, y, -0.02), (s * 0.5, 0, -1), 0.13, 0.024, BODY, claw=CLAW, rings=3)
-            d = nh.uv_ellipsoid((0, 0, 0), (0.045, 0.045, 0.008), segments=14, rings=6)
-            nh.transform(d, Matrix.Rotation(math.radians(s * 70), 4, "Y"))
-            c = (s * 0.075, y, 0.03)
-            nh.transform(d, Matrix.Translation(c))
-            mb.add(d, net(c[0], c[1]))
+    pts, radii = [], []
+    n = 56
+    for i in range(n + 1):
+        y = Y0 + (Y1 - Y0) * i / n
+        pts.append((0, y, zline(y)))
+        f = nh.smoothstep(-0.70, -0.36, y)               # anterior taper
+        r = R * (0.35 + 0.65 * f) * (0.93 if i % 2 else 1.0)
+        radii.append(r)
+    radii[0], radii[-1] = R * 0.25, R * 0.4
+    mb.add(nh.tube(pts, radii, sides=12), kit.ringed(BODY, BODY_DARK, period=0.025, axis=1))
+    mb.add(nh.uv_ellipsoid((0, Y1, 0.0), (R * 0.75, R * 0.6, R * 0.7), segments=10, rings=6), BODY)
+    nleg = 10
+    for i in range(nleg):
+        y = -0.36 + i * 0.112
+        last = i == nleg - 1
+        for sd in (-1, 1):
+            d = (sd * (0.75 if not last else 0.45), 0.65 if last else 0.06 * (i - 4) / 5, -0.85)
+            kit.lobopod(mb, (sd * R * 0.7, y, -R * 0.4), d, 0.22 if not last else 0.17, 0.016, BODY,
+                        claw=CLAW, rings=7)
+            if i < 9:
+                pr = 0.028 if i == 0 else 0.042
+                pl = nh.uv_ellipsoid((0, 0, 0), (0.007, pr * 1.15, pr * 0.85), segments=18, rings=8)
+                for v in pl.verts:
+                    if v.co.x > 0:
+                        v.co.x *= 2.2                     # domed outer face
+                nh.transform(pl, Matrix.Rotation(math.radians(-25), 4, "Y"))
+                if sd < 0:
+                    ec.mirror(pl, -1)
+                c = (sd * R * 0.95, y, R * 0.55)
+                nh.transform(pl, Matrix.Translation(c))
+                mb.add(pl, net(c[0], c[1]))
     return ec.centre(mb.to_object("Microdictyon", roughness=0.55))
 
 

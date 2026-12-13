@@ -47,8 +47,8 @@ Y_PRO = -0.44       # prosoma / opisthosoma boundary
 Y_PRE = 0.30        # preabdomen / postabdomen boundary
 Y_POST = 0.74       # end of the postabdomen (telson base)
 Y_TELSON = 1.10     # telson tip
-PRE_W = [0.205, 0.235, 0.25, 0.248, 0.232, 0.205, 0.165]   # preabdomen half-widths (segments 1-7)
-POST_W = [0.105, 0.092, 0.083, 0.076, 0.072]               # postabdomen half-widths (segments 8-12)
+PRE_W = [0.245, 0.29, 0.315, 0.32, 0.30, 0.26, 0.20]     # preabdomen half-widths (segments 1-7)
+POST_W = [0.13, 0.11, 0.096, 0.086, 0.080]                  # postabdomen half-widths (segments 8-12)
 
 
 # ---------------------------------------------------------------- prosoma
@@ -68,7 +68,7 @@ def pro_height(x, y):
     w = pro_half_width(y)
     u = min(1.0, abs(x) / w)
     t = (y - Y_FRONT) / (Y_PRO - Y_FRONT)
-    h = 0.065 * (1.0 - u ** 2) ** 0.8 * (0.6 + 0.4 * math.sin(min(1.0, max(0.0, t)) * math.pi * 0.8))
+    h = 0.085 * (1.0 - u ** 2) ** 0.7 * (0.6 + 0.4 * math.sin(min(1.0, max(0.0, t)) * math.pi * 0.8))
     h += 0.008 * nh.smoothstep(0.80, 0.93, u) * (1.0 - nh.smoothstep(0.93, 1.0, u))   # marginal rim
     for ex, ey in EYES:
         d = math.hypot((x - ex) / 0.035, (y - ey) / 0.05)
@@ -136,15 +136,15 @@ def segment(y0, y1, w0, w1, h0, h1, flat, z=0.0, rings=6, sides=20):
         ww = w0 + (w1 - w0) * nh.smoothstep(0.0, 1.0, t)
         hh = h0 + (h1 - h0) * t
         if t > 0.75:   # rear margin flares out a little, overlapping the next segment
-            k = 1.0 + 0.06 * math.sin((t - 0.75) / 0.25 * math.pi * 0.5)
+            k = 1.0 + 0.03 * math.sin((t - 0.75) / 0.25 * math.pi * 0.5)
             ww *= k
             hh *= k
         ring = []
         for k in range(sides):
             a = k / sides * math.tau
             c, s = math.cos(a), math.sin(a)
-            x = ww * math.copysign(abs(c) ** 0.7, c)
-            zz = hh * math.copysign(abs(s) ** 0.9, s) * (1.0 if s > 0 else flat)
+            x = ww * math.copysign(abs(c) ** 0.92, c)
+            zz = hh * math.copysign(abs(s) ** 0.95, s) * (1.0 if s > 0 else flat)
             ring.append(bm.verts.new((x, y, z + zz)))
         loops.append(ring)
     for a, b in zip(loops, loops[1:]):
@@ -160,8 +160,8 @@ def segment(y0, y1, w0, w1, h0, h1, flat, z=0.0, rings=6, sides=20):
 def seg_color(y0, y1):
     def fn(co, n):
         t = (co.y - y0) / (y1 - y0)
-        c = nh.lerp(SHELL_DARK, SHELL, nh.smoothstep(0.0, 0.35, t))
-        c = nh.lerp(c, RIM, 0.8 * nh.smoothstep(0.78, 0.95, t))
+        c = nh.lerp(nh.lerp(SHELL_DARK, SHELL, 0.7), SHELL, nh.smoothstep(0.0, 0.2, t))
+        c = nh.lerp(c, RIM, 0.55 * nh.smoothstep(0.86, 0.97, t))
         c = nh.lerp(c, SHELL_DARK, 0.25 * (0.5 + 0.5 * noise.noise(co * 10.0)))
         if noise.noise(co * 60.0) > 0.42:
             c = nh.lerp(c, RIM, 0.3)
@@ -175,10 +175,10 @@ def opisthosoma(mb):
     seg = (Y_PRE - Y_PRO) / 7
     prev = pro_half_width(Y_PRO - 0.01) * 0.98
     for i, wb in enumerate(PRE_W):
-        y0 = Y_PRO + seg * i - 0.025
+        y0 = Y_PRO + seg * i - 0.035
         y1 = Y_PRO + seg * (i + 1)
-        h = 0.068 - 0.005 * abs(i - 3)
-        mb.add(segment(y0, y1, prev * 0.95, wb, h * 0.9, h, 0.45, rings=6, sides=24), seg_color(y0, y1))
+        h = 0.110 - 0.008 * abs(i - 3)
+        mb.add(segment(y0, y1, prev * 0.99, wb, h * 0.9, h, 0.55, rings=6, sides=24), seg_color(y0, y1))
         prev = wb
     seg = (Y_POST - Y_PRE) / 5
     for i, wb in enumerate(POST_W):
@@ -202,11 +202,11 @@ def telson(mb):
         t = k / n
         y = Y_POST - 0.01 + (Y_TELSON - Y_POST + 0.01) * t
         # spade: widens quickly, widest at ~40 %, then tapers to a point
-        wv = 0.105 * math.sin(math.pi * min(1.0, t ** 0.8)) ** 0.7 * (1.0 - 0.15 * t) + 0.035 * (1 - t) ** 3
+        wv = 0.16 * math.sin(math.pi * min(1.0, t ** 0.75)) ** 0.5 * (1.0 - 0.10 * t) + 0.035 * (1 - t) ** 3
         pts.append((wv, y))
     outline = [(x, y, 0.0) for x, y in pts] + [(-x, y, 0.0) for x, y in reversed(pts[1:-1])]
-    bm = nh.flat_panel(outline, thickness=0.018)
-    mb.add(bm, lambda co, nn: nh.lerp(SHELL, RIM, 0.6 * nh.smoothstep(0.06, 0.1, abs(co.x)))
+    bm = nh.flat_panel(outline, thickness=0.020)
+    mb.add(bm, lambda co, nn: nh.lerp(SHELL, RIM, 0.6 * nh.smoothstep(0.10, 0.15, abs(co.x)))
            if nn.z > -0.3 else UNDER, smooth=False)
     mb.add(nh.tube([(0, Y_POST, 0.006), (0, Y_POST + 0.12, 0.008), (0, Y_TELSON - 0.1, 0.004),
                     (0, Y_TELSON - 0.04, 0.0)], [0.018, 0.014, 0.007, 0.0], sides=6, scale_xy=(1.0, 0.5)),

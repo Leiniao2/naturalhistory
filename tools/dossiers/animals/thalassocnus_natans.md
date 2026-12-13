@@ -1,0 +1,55 @@
+# Thalassocnus natans (Aquatic Sloth)
+
+## 1. Identity
+- *Thalassocnus natans* de Muizon & McDonald 1995; "aquatic / marine sloth". Xenarthra, Folivora, Nothrotheriidae (Thalassocninae).
+- A ground sloth of the Pacific coast of Peru that grazed seagrass/seaweed in shallow water.
+- Closest living look-alikes: none really; body like a long-tailed ground sloth, head tapir-like; for coat, living sloths / anteaters.
+
+## 2. Age
+- Late Miocene, ~6 Ma (Montemar horizon, Pisco Formation, Peru); cf. natans also Bahia Inglesa Fm, Chile (Wikipedia; Commons file 08).
+- Game: firstAge/lastAge Neogene - OK.
+
+## 3. Size
+- Snout to tail 2.55 m (Wikipedia, Thalassocnus). Mass not published (a few hundred kg inferred).
+- NHM LA size chart (Thalassocnus_size.png): natans ~2.5 m vs a 1.8 m human, between littoralis (2.1 m) and yuacensis (3.3 m).
+- Game sizeCm 250 - OK.
+
+## 4. Sexes and life stages
+- No known dimorphism. Modelled adult.
+
+## 5. Body plan and proportions
+Measured on restoration 07 (T. carolomartini, Commons, standing) and NHM dorsal silhouette (natans); checked against the MNHN Paris mount (01) and Commons natans restoration (06).
+- height/length (snout-tail) ~0.43 (07); model 0.42.
+- trunk width/length ~0.27 (NHM dorsal silhouette, natans); model 0.24 (total width incl. legs 0.68 / 2.82).
+- belly clearance ~0.40-0.45 of height (07, Boersma); model 0.42 (mapHip).
+- head ~14% of total length; skull long and low with a deep jugal flange and deep mandible; premaxillae long, snout tip downturned and broadened (spatulate) for cropping (skull photos 02/04/05, 03).
+- neck moderate (~ head length), carried forward and up ~20 deg; head at about back height.
+- tail long and very thick at base, ~30-35% of total, tapering to a point (07, 06, mount 01).
+- back highest over the broad hips, sloping down to the shoulders (07, mount 01).
+- forelimbs strong, hands with 3 long curved claws, walking on knuckles/side of hand; hind feet large, pedolateral in early species, more plantigrade in later ones (Wikipedia; NHM LA).
+- eyes small, high on the side of the skull; small round ears.
+
+## 6. Surface
+- Fur of unknown length; restorations vary from short hair (06, 07) to shaggy (Boersma). Modelled short coat (normal-map detail, low shag).
+
+## 7. Colour (inferred)
+- Medium grey-brown/brown; slightly paler belly. Claws dark horn.
+
+## 8. Posture and movement
+- Quadrupedal walker on land; bottom-walking and paddling in water (no high-power swimming adaptations; dense bones as ballast; long tail as ballast/rudder). mapStyle Ground, mapLegs 2, mapHip 0.42 OK.
+
+## 9. Physiology and ecology
+- Herbivore: seagrass and seaweed grazer on a desert coast; osteosclerotic bones (Amson et al. 2014).
+
+## 10. References
+- refs/01 Thalassocnus.jpg (Commons, CC BY-SA 3.0) - mounted skeleton, MNHN Paris, side (swimming pose). Skeleton, side.
+- refs/07 Thalassocnus_carolomartini_Restoration.png (Commons, CC BY 4.0) - best side profile, standing.
+- refs/06 Thalassocnus_natans.jpg (Commons, CC BY-SA 3.0) - three-quarter front, swimming.
+- https://nhm.org/stories/dive-weird-miocene-world-aquatic-sloths - Alex Boersma painting (front/three-quarter standing, lying) and Thalassocnus_size.png (DORSAL silhouettes of three species incl. natans).
+- refs/02, 04, 05 skull photos (Commons) - lateral skull.
+- refs/03 Thalassocnus skeleton.jpg (Commons) - skull and forelimb close-up of the mount.
+- https://en.wikipedia.org/wiki/Thalassocnus - size, age, locomotion.
+- Viewpoints: side (07, 01), front/three-quarter (Boersma, 06), top (NHM dorsal silhouette), skeleton second angle: only lateral mount found; dorsal skeleton not found (Wikimedia rate-limited; Amson papers paywalled/blocked) - dorsal width taken from the NHM silhouette.
+
+## 11. Data problems
+- None found. sizeCm 250, Neogene, mapHip 0.42 and the description agree with the sources.

@@ -49,6 +49,9 @@ LEADING_EDGE = [(0.10, -0.12), (0.45, -0.32), (0.95, -0.26), (1.45, -0.16), (1.9
 # trailing edge: body flank -> ankle -> concave sweep to the narrow tip
 TRAILING_EDGE = [(0.10, 0.30), (0.22, 0.58), (0.55, 0.52), (1.00, 0.40), (1.50, 0.27), (2.00, 0.21), (2.40, 0.25), (2.80, 0.38)]
 WRIST_X = 0.95
+# head offset: the neck is ~3 m (Q. lawsoni neck ~1.5-1.7 m at 4.5-5 m span, scaled x2.2 to
+# the 10-11 m span of Q. northropi; 1 unit = 1.9 m), the skull ~2 m (lawsoni 0.95 m x 2.2)
+HDY, HDZ = -0.66, 0.08
 
 
 def interp(table, x):
@@ -62,7 +65,7 @@ def interp(table, x):
 def wing_z(x):
     """Wing height along the span: gentle dihedral, then the tips curl up."""
     ax = abs(x)
-    return 0.10 * ax - 0.018 * ax * ax + 0.22 * nh.smoothstep(2.1, 2.8, ax) ** 2
+    return 0.10 * ax - 0.018 * ax * ax + 0.12 * nh.smoothstep(2.1, 2.8, ax) ** 2
 
 
 # ---------------------------------------------------------------- wings
@@ -87,6 +90,7 @@ def wing_membrane(sx, nu=64, nv=14, thickness=0.014):
                 ripple = 0.006 * math.sin(x * 26.0 + v * 2.0) * v
                 z = wing_z(x) + camber + billow + ripple + dz * thickness * taper
                 grid[side, i, j] = bm.verts.new((sx * x, y, z))
+    top_verts = {grid["top", i, j] for i in range(nu + 1) for j in range(nv + 1)}
     for i in range(nu):
         for j in range(nv):
             bm.faces.new([grid["top", i, j], grid["top", i + 1, j], grid["top", i + 1, j + 1], grid["top", i, j + 1]])
@@ -99,6 +103,14 @@ def wing_membrane(sx, nu=64, nv=14, thickness=0.014):
         except ValueError:
             pass
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    # recalc can turn a shell this thin inside out (the bake then hit the far side and the normal
+    # map went olive/teal on the wings): outward-facing check by signed volume (a plain sum of
+    # normal.z is ~0 for a thin two-sided sheet and picks a random sign): negative = inside out
+    bm.normal_update()
+    top = [f for f in bm.faces if len(f.verts) == 4 and all(v in top_verts for v in f.verts)]
+    if sum(f.calc_center_median().dot(f.normal) * f.calc_area() for f in bm.faces) < 0:
+        bmesh.ops.reverse_faces(bm, faces=list(bm.faces))
+    print("membrane", sx, "top up:", sum(f.normal.z for f in top) >= 0)
 
     def color(co, normal):
         x = abs(co.x)
@@ -149,19 +161,21 @@ def body_shells():
     s.append(nh.tube([(0, 0.28, -0.01), (0, 0.40, -0.02), (0, 0.46, -0.03)], [0.06, 0.03, 0.012], sides=10))
 
     # neck: long and stiff, rising slightly, with vertebral swellings
-    n = 16
-    a, b = Vector((0, -0.18, 0.04)), Vector((0, -1.12, 0.19))
+    n = 22
+    a, b = Vector((0, -0.18, 0.04)), Vector((0, -1.12 + HDY, 0.19 + HDZ))
     pts = [a.lerp(b, k / n) for k in range(n + 1)]
-    radii = [(0.070 - 0.025 * (k / n)) * (1.0 + 0.10 * math.cos(k * math.pi)) for k in range(n + 1)]
+    radii = [(0.072 - 0.030 * (k / n)) * (1.0 + 0.08 * math.cos(k * math.pi)) for k in range(n + 1)]
     s.append(nh.tube(pts, radii, sides=12))
     s.append(nh.uv_ellipsoid((0, -0.26, 0.03), (0.07, 0.12, 0.07), segments=12, rings=8))  # neck base
 
     # skull: rounded braincase, huge tapered beak, tall crest tilted back (partly visible from above)
-    s.append(nh.uv_ellipsoid((0, -1.14, 0.21), (0.065, 0.11, 0.075), segments=14, rings=10))
-    beak = [(0, -1.12, 0.20), (0, -1.30, 0.18), (0, -1.55, 0.12), (0, -1.80, 0.05), (0, -1.98, 0.00)]
+    s.append(nh.uv_ellipsoid((0, -1.14 + HDY, 0.21 + HDZ), (0.06, 0.11, 0.075), segments=14, rings=10))
+    beak = [(0, y + HDY, z + HDZ) for y, z in ((-1.12, 0.20), (-1.30, 0.18), (-1.55, 0.12), (-1.80, 0.05), (-1.98, 0.00))]
     s.append(nh.tube(beak, [0.085, 0.072, 0.052, 0.034, 0.022], sides=12, scale_xy=(0.72, 1.0)))
-    crest = nh.uv_ellipsoid((0, 0, 0), (0.05, 0.19, 0.13), segments=16, rings=10)
-    nh.transform(crest, Matrix.Translation((0, -1.04, 0.32)) @ Matrix.Rotation(math.radians(-48), 4, "X"))
+    # thin semicircular sagittal crest over the rear half of the skull (Q. lawsoni, Andres &
+    # Langston 2021), not a ball
+    crest = nh.uv_ellipsoid((0, 0, 0), (0.016, 0.22, 0.15), segments=20, rings=12)
+    nh.transform(crest, Matrix.Translation((0, -1.28 + HDY, 0.23 + HDZ)) @ Matrix.Rotation(math.radians(6), 4, "X"))
     s.append(crest)
 
     # arms: muscular humerus out to the elbow, forearm forward to the wrist, wrist knob
@@ -183,13 +197,13 @@ def body_color(co, normal):
     mottle = noise.noise(co * 18.0)
     fuzz = noise.noise(co * 60.0)
     # beak and head
-    if y < -1.0 and abs(x) < 0.12:
-        if z > 0.25 or (z > 0.21 and y > -1.12):           # crest
-            edge = nh.smoothstep(0.38, 0.46, z + (-y - 1.0) * 0.15)
+    if y < -1.04 + HDY and abs(x) < 0.12:
+        if z > 0.262 + HDZ - 0.12 * max(0.0, -1.3 - HDY - y) and abs(x) < 0.03:   # crest
+            edge = nh.smoothstep(0.30, 0.34, z - HDZ)
             return nh.lerp(CREST, CREST_EDGE, edge * 0.7 + max(0.0, mottle) * 0.2)
-        if y < -1.22:                                    # beak
-            return nh.lerp(BEAK_BASE, BEAK_TIP, nh.smoothstep(-1.3, -1.9, y))
-        return nh.lerp(HEAD, CREST, nh.smoothstep(0.22, 0.28, z) * 0.6)
+        if y < -1.22 + HDY:                              # beak
+            return nh.lerp(BEAK_BASE, BEAK_TIP, nh.smoothstep(-1.3 + HDY, -1.9 + HDY, y))
+        return HEAD
     # arms and legs: dark, leathery
     if abs(x) > 0.2 or (y > 0.3 and z < -0.01 and abs(x) > 0.05):
         return nh.lerp(ARM, FUR_DARK, 0.4 + 0.3 * mottle)
@@ -204,7 +218,7 @@ def fuzz(bm, amount=0.004):
     """Pycnofibre 'fuzz': tiny normal displacement on the torso and neck only."""
     bm.normal_update()
     for v in bm.verts:
-        if v.co.y > -1.0 and abs(v.co.x) < 0.2:
+        if v.co.y > -1.04 + HDY and abs(v.co.x) < 0.2:
             v.co += v.normal * noise.noise(v.co * 70.0) * amount
     bm.normal_update()
 
@@ -222,15 +236,18 @@ def build():
     mb.add(body, body_color)
 
     # sharp beak tip (thinner than the fuse resolution keeps)
-    mb.add(nh.tube([(0, -1.90, 0.02), (0, -2.06, -0.025), (0, -2.22, -0.05)], [0.026, 0.014, 0.0],
+    mb.add(nh.tube([(0, -1.90 + HDY, 0.02 + HDZ), (0, -2.06 + HDY, -0.025 + HDZ), (0, -2.22 + HDY, -0.05 + HDZ)], [0.026, 0.014, 0.0],
                    sides=8, scale_xy=(0.72, 1.0)), BEAK_TIP)
     # eyes with a pale ring
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.058, -1.18, 0.225), (0.02, 0.026, 0.02), subdivisions=2), EYE_RING)
-        mb.add(nh.ellipsoid((sx * 0.07, -1.18, 0.226), (0.013, 0.016, 0.013), subdivisions=2), EYE)
+        mb.add(nh.ellipsoid((sx * 0.054, -1.18 + HDY, 0.225 + HDZ), (0.02, 0.026, 0.02), subdivisions=2), EYE_RING)
+        mb.add(nh.ellipsoid((sx * 0.066, -1.18 + HDY, 0.226 + HDZ), (0.013, 0.016, 0.013), subdivisions=2), EYE)
 
     for sx in (-1, 1):
-        mb.add(*wing_membrane(sx))
+        # flat-shaded so the bake's skin displacement (which skips flat faces) can't push the
+        # two sides of the thin membrane through each other (it broke the normal map)
+        bm, col = wing_membrane(sx)
+        mb.add(bm, col, smooth=False)
         for shell, col in wing_finger(sx):
             mb.add(shell, col)
         # three small clawed fingers folded at the wrist

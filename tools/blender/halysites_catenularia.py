@@ -33,25 +33,35 @@ COLONY = hl.Colony(
     height=0.55,
     edge_height=0.13,
     dome_power=1.3,
-    cell=0.31,
+    cell=0.175,             # many smaller windows (Gotland / NMW colonies: dozens across a 20-cm dome)
     jitter=0.30,
-    corallite=0.086,
+    corallite=0.054,
     width_ratio=0.62,      # subelliptical
-    merge=0.7,
+    merge=0.95,
     merge_dir=0.0,
-    max_merge=3,           # windows of one to three lattice cells
-    polyp_frac=0.3,
-    wall=(0.92, 0.87, 0.74),
-    wall_dark=(0.64, 0.56, 0.43),
-    rim=(0.97, 0.94, 0.84),
+    max_merge=4,           # windows of one to four lattice cells, long and uneven
+    polyp_frac=0.12,
+    wall=(0.84, 0.77, 0.63),
+    wall_dark=(0.54, 0.46, 0.34),
+    rim=(0.92, 0.87, 0.75),
     calice=(0.28, 0.20, 0.12),
     polyp=(0.42, 0.52, 0.22),
     polyp_tip=(0.86, 0.90, 0.56),
 )
 
 
+WIDTH_M = 0.20    # sizeCm 20: colony diameter
+hl.SIDES = 6      # this script only: lighter tubes so ~3x more corallites fit the budget
+
+
 def build():
-    return hl.build_colony(COLONY)
+    obj = hl.build_colony(COLONY)
+    vs = obj.data.vertices
+    xs = [v.co.x for v in vs]
+    k = WIDTH_M / (max(xs) - min(xs))
+    for v in vs:
+        v.co *= k
+    return obj
 
 
 if __name__ == "__main__":

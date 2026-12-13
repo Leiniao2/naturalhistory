@@ -21,41 +21,77 @@ LOBE = (0.88, 0.70, 0.56)
 BODY = (0.74, 0.55, 0.42)
 FURROW = (0.42, 0.28, 0.20)
 CORE = (0.92, 0.80, 0.64)
-RINGS = [(0.30, 8), (0.48, 12), (0.66, 16), (0.85, 22)]
+# inner rings of small round bosses that grow larger outward: (radius fraction, count)
+RINGS = [(0.24, 9), (0.34, 12), (0.45, 15)]
+OUTER = 13            # large, irregular, radially elongate peripheral lobes
 
 
-def lobes(r, th):
-    """0..1 lobe bump field and furrow strength."""
-    best = 0.0
+def jit(i, k):
+    """Fixed pseudo-random 0..1 per (i, k) so the lobes are irregular but repeatable."""
+    return (math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1.0
+
+
+def field(r, th):
+    """(boss 0..1, cleft 0..1, ring groove 0..1) at polar (r fraction, th)."""
+    boss = 0.0
     for i, (rc, n) in enumerate(RINGS):
-        w = 0.08 + 0.015 * i
-        radial = math.exp(-((r - rc) / w) ** 2)
-        ang = 0.5 + 0.5 * math.cos(th * n + i * 0.7)
-        best = max(best, radial * ang ** 0.6)
-    return best
+        w = 0.035 + 0.012 * i
+        k = round((th * n / math.tau) - i * 0.3)
+        a = (k + i * 0.3) * math.tau / n + (jit(i, k) - 0.5) * 0.25
+        d = math.atan2(math.sin(th - a), math.cos(th - a)) * r
+        rr = rc + (jit(k, i) - 0.5) * 0.03
+        boss = max(boss, math.exp(-((r - rr) / w) ** 2 - (d / (w * 1.1)) ** 2))
+    # peripheral zone: big, irregular, radially elongate lobes (teardrops widening outward)
+    # separated by deep clefts
+    k = round(th * OUTER / math.tau)
+    kk = k % OUTER
+    a = k * math.tau / OUTER + (jit(7, kk) - 0.5) * 0.22
+    r0 = 0.50 + 0.10 * jit(kk, 1)
+    r1 = 0.90 + 0.08 * jit(kk, 2)
+    t = (r - r0) / (r1 - r0)
+    half = math.pi / OUTER * (0.85 + 0.35 * max(0.0, min(1.0, t))) * (0.9 + 0.25 * jit(kk, 3))
+    d = abs(math.atan2(math.sin(th - a), math.cos(th - a))) / half
+    rad = math.sin(math.pi * max(0.0, min(1.0, t))) ** 0.7 if 0.0 < t < 1.0 else 0.0
+    lobe = rad * max(0.0, 1.0 - d * d) * (0.75 + 0.25 * jit(kk, 5))
+    zone = nh.smoothstep(0.48, 0.58, r)
+    cleft = zone * nh.smoothstep(0.80, 1.0, d) * nh.smoothstep(1.5, 1.1, d) * rad
+    boss = max(boss, lobe)
+    groove = math.exp(-((r - 0.155) / 0.02) ** 2)        # annular groove round the centre
+    return boss, cleft, groove
 
 
 def height(r, th):
-    h = 0.10 * (1 - r * r) ** 0.5 + 0.02
-    h += 0.10 * math.exp(-(r / 0.18) ** 2)
-    h += 0.05 * lobes(r, th) * nh.smoothstep(0.15, 0.25, r)
-    return h
+    boss, cleft, groove = field(r, th)
+    h = 0.075 * (1 - r * r) ** 0.6 + 0.008                      # low dome (fractions of R)
+    h += 0.10 * math.exp(-(r / 0.13) ** 1.4)                    # steeply conical centre
+    h += 0.008 * math.cos(r * 2 * math.pi / 0.045) * nh.smoothstep(0.14, 0.05, r)  # fine rings on the cone
+    h += 0.045 * boss - 0.02 * cleft - 0.025 * groove
+    h -= 0.008 * (0.5 + 0.5 * math.cos(th * 34)) * nh.smoothstep(0.5, 0.7, r)  # radial furrows, outer half
+    return h * R_DISC
 
 
 def color(r, th, co):
-    b = lobes(r, th) * nh.smoothstep(0.15, 0.25, r)
-    c = nh.lerp(FURROW, LOBE, nh.smoothstep(0.15, 0.7, b))
-    c = nh.lerp(c, CORE, math.exp(-(r / 0.18) ** 2))
-    return ep.mottle(c, co, 0.06)
+    boss, cleft, groove = field(r, th)
+    c = nh.lerp(FURROW, LOBE, nh.smoothstep(0.1, 0.7, boss))
+    c = nh.lerp(c, BODY, 0.3 * (1 - boss))
+    c = nh.lerp(c, CORE, math.exp(-(r / 0.13) ** 2))
+    c = nh.lerp(c, FURROW, max(cleft * 0.8, groove * 0.7))
+    return ep.mottle(c, co, 0.06, scale=140.0)
+
+
+R_DISC = 0.062        # 12.4 cm across (sizeCm 12)
 
 
 def build():
+    global R_DISC
     mb = nh.MeshBuilder()
-    d = ep.polar_disc(0.62, height, color, rings=36, segs=110)
-    ep.place(d[0], -0.1, 0.05)
+    R_DISC = 0.062
+    d = ep.polar_disc(R_DISC, height, color, rings=36, segs=100)
+    ep.place(d[0], -0.010, 0.005)
     ep.add(mb, d)
-    d = ep.polar_disc(0.22, lambda r, th: height(r, th) * 0.5, color, rings=20, segs=60)
-    ep.place(d[0], 0.6, -0.4, 40)
+    R_DISC = 0.030                                           # a younger, smaller one nearby
+    d = ep.polar_disc(R_DISC, height, color, rings=22, segs=64)
+    ep.place(d[0], 0.070, -0.045, 40)
     ep.add(mb, d)
     return ep.finish(mb, "Mawsonites")
 

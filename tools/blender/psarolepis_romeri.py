@@ -21,7 +21,7 @@ Usage:
   blender --background --python tools/blender/psarolepis_romeri.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/Psarolepis.fbx (map style Swim: pivot at the
-body centre, facing -Y, dorsal fins up). About 1.55 units long.
+body centre, facing -Y, dorsal fins up). 0.25 m long.
 """
 
 import math
@@ -36,13 +36,14 @@ import nh_model as nh  # noqa: E402
 import nh_early_fish as ef  # noqa: E402
 
 NAME = "Psarolepis"
+LENGTH_M = 0.25
 
 BACK = (0.20, 0.22, 0.22)
 FLANK = (0.42, 0.42, 0.38)
 BELLY = (0.78, 0.76, 0.68)
 BLOTCH = (0.15, 0.16, 0.16)
-COSMINE = (0.70, 0.66, 0.56)
-COSMINE_TOP = (0.46, 0.44, 0.38)
+COSMINE = (0.58, 0.56, 0.50)
+COSMINE_TOP = (0.30, 0.31, 0.30)
 PORE = (0.20, 0.18, 0.15)
 MOUTH = (0.10, 0.07, 0.06)
 TOOTH = (0.90, 0.86, 0.74)
@@ -53,20 +54,23 @@ SPINE = (0.72, 0.68, 0.56)
 SPINE_RIDGE = (0.38, 0.35, 0.28)
 
 # humped snout: the head is tall at the front, the jaw line low
+# Slender, shark-like body (depth ~0.17 L, Tamura / Zhu restorations), head ~0.22 L with a
+# humped, tapering snout; deep peduncle and a forked heterocercal tail.
 PROF = ef.Profile([
-    (-0.78, 0.012, 0.030, 0.012, -0.040),
-    (-0.765, 0.055, 0.115, 0.040, -0.040),
-    (-0.72, 0.092, 0.162, 0.070, -0.030),
-    (-0.64, 0.122, 0.168, 0.100, -0.015),
-    (-0.52, 0.140, 0.165, 0.128, 0.006),
-    (-0.36, 0.140, 0.162, 0.136, 0.016),
-    (-0.14, 0.122, 0.142, 0.120, 0.020),
-    (0.08, 0.092, 0.110, 0.096, 0.030),
-    (0.28, 0.060, 0.074, 0.064, 0.048),
-    (0.40, 0.043, 0.053, 0.045, 0.070),
-    (0.58, 0.024, 0.030, 0.024, 0.128),
-    (0.78, 0.004, 0.006, 0.005, 0.212),
-], power=lambda y: 2.6 if y < -0.5 else 2.15)
+    (-0.78, 0.010, 0.020, 0.010, -0.035),
+    (-0.765, 0.030, 0.052, 0.026, -0.036),
+    (-0.73, 0.056, 0.092, 0.046, -0.030),
+    (-0.68, 0.080, 0.124, 0.068, -0.020),
+    (-0.62, 0.096, 0.142, 0.090, -0.008),
+    (-0.52, 0.108, 0.146, 0.112, 0.004),
+    (-0.36, 0.110, 0.145, 0.120, 0.012),
+    (-0.14, 0.104, 0.135, 0.115, 0.016),
+    (0.08, 0.090, 0.115, 0.100, 0.024),
+    (0.28, 0.068, 0.088, 0.076, 0.040),
+    (0.40, 0.052, 0.068, 0.058, 0.058),
+    (0.58, 0.028, 0.036, 0.030, 0.118),
+    (0.78, 0.004, 0.006, 0.005, 0.205),
+], power=lambda y: 2.4 if y < -0.5 else 2.1)
 
 Y_HEAD = -0.47
 EYE_Y = -0.655
@@ -108,19 +112,20 @@ def fins(mb):
                   rays(5), sweep=0.8, cols=ef.ray_cols(5), rows=2)
     ef.median_fin(mb, PROF, 0.20, 0.34, lambda u: 0.09 * math.sin(math.pi * (0.25 + 0.75 * u)) ** 0.7 + 0.008,
                   rays(4), sign=-1, sweep=0.8, cols=ef.ray_cols(4), rows=2)
-    # heterocercal tail
+    # forked heterocercal tail: hypochordal lobe below the upturned axis, pointed upper lobe
     axis, edge, axis_t, edge_t = [], [], [], []
     n = ef.ray_cols(9)
     for i in range(n):
         u = i / (n - 1)
-        y = 0.36 + 0.42 * u
+        y = 0.38 + 0.40 * u
         axis.append((0.0, y, PROF.bot(y) + 0.006))
-        L = 0.21 * math.sin(math.pi * min(1.0, u * 1.05) ** 0.75) ** 1.2 * (1 - 0.35 * u) + 0.004
-        edge.append((0.0, y + 0.55 * L, PROF.bot(y) - L))
+        L = 0.22 * math.sin(math.pi * min(1.0, u * 1.15) ** 0.7) ** 1.1 * (1 - 0.25 * u) + 0.004
+        edge.append((0.0, y + 0.70 * L, PROF.bot(y) - L))
         axis_t.append((0.0, y, PROF.top(y) - 0.004))
-        edge_t.append((0.0, y + 0.02, PROF.top(y) + 0.028 * math.sin(math.pi * u) + 0.003))
+        Lt = 0.14 * math.sin(math.pi * min(1.0, u * 1.15) ** 0.7) ** 1.1 * (1 - 0.2 * u) + 0.004
+        edge_t.append((0.0, y + 0.75 * Lt, PROF.top(y) + Lt))
     ef.caudal_web(mb, axis, edge, rays(9), rows=3)
-    ef.caudal_web(mb, axis_t[::3], edge_t[::3], plain, rows=1)
+    ef.caudal_web(mb, axis_t, edge_t, rays(9), rows=3)
 
     for s in (1, -1):
         # pectoral fin behind the huge shoulder-girdle spine
@@ -171,6 +176,10 @@ def build():
     off = Vector((0, -(min(ys) + max(ys)) / 2, -(min(zs) + max(zs)) / 2))
     for v in vs:
         v.co += off
+    # real size: sizeCm 25 (estimates ~21-25 cm total length)
+    k = LENGTH_M / (max(ys) - min(ys))
+    for v in vs:
+        v.co *= k
     return obj
 
 

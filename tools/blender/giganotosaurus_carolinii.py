@@ -30,14 +30,18 @@ def make():
         name="Giganotosaurus",
         paint=dn.make_paint(BACK, FLANK, BELLY, stripe=BAND, freq=18.0, stripe_amt=0.75,
                             head=(0.42, 0.32, 0.26), head_y=-0.75, y_range=(-0.75, 1.3)),
-        hip_y=0.2, hip_z=0.56, body_len=0.55, torso_w=0.15, torso_h=0.19, belly=0.04,
+        hip_y=0.2, hip_z=0.64, body_len=0.55, torso_w=0.14, torso_h=0.175, belly=0.04,
         tail_len=0.95, tail_r=0.65, tail_droop=-0.03,
-        neck_len=0.16, neck_rise=0.13, neck_r=0.085, neck_s=0.02,
-        head_len=0.38, head_h=0.085, head_w=0.065, snout_h=0.62, snout_w=0.55, snout_drop=0.02,
+        neck_len=0.20, neck_rise=0.15, neck_r=0.072, neck_s=0.035,
+        head_len=0.30, head_h=0.085, head_w=0.06, snout_h=0.62, snout_w=0.55, snout_drop=0.028,
+        # carcharodontosaurid skull ~0.14 of length: deep, narrow, tapering to a squared snout
+        head_rows=[(0.00, 0.0, 0.060, 0.085), (-0.06, 0.0, 0.058, 0.086), (-0.13, -0.005, 0.046, 0.076),
+                   (-0.20, -0.012, 0.036, 0.063), (-0.26, -0.020, 0.030, 0.052), (-0.29, -0.025, 0.024, 0.040),
+                   (-0.30, -0.028, 0.0, 0.0)],
         jaw=True, jaw_open=13, teeth=9, tooth_len=0.022,
-        leg_r=0.085, knee_fwd=0.13, toes=3, toe_len=0.10, toe_r=0.022, claw=0.028, stride=0.06,
-        arm_len=0.14, arm_r=0.022, fingers=3, finger_len=0.035, hand_claw=0.022,
-        eye_r=0.014, eye_col=(0.80, 0.50, 0.10), scales=0.002, voxel=0.01, max_tris=14000,
+        leg_r=0.11, knee_fwd=0.13, toes=3, toe_len=0.10, toe_r=0.026, claw=0.028, stride=0.06,
+        arm_len=0.15, arm_r=0.028, fingers=3, finger_len=0.035, hand_claw=0.022,
+        eye_r=0.014, eye_col=(0.80, 0.50, 0.10), scales=0.0008, voxel=0.0095, max_tris=14000,
     )
     # low bumpy ridges along the top of the snout and a brow boss
     for k in range(5):

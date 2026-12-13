@@ -50,10 +50,21 @@ def _heavier(sections, wk, hk):
 
 
 # broader everywhere, deepest gain over the chest and haunches; the tail stays close to the original
+# A shorter tail than the base model: gorgonopsian tails are short, ~0.25 of total length
+# (Inostrancevia_latifrons_scale.png; MUSE and Melbourne mounts), so the animal reads tall and compact.
+_TAIL = [
+    ((base.tail_x(0.58), 0.58, 0.505), 0.080, 0.084),
+    ((base.tail_x(0.70), 0.70, 0.445), 0.052, 0.056),
+    ((base.tail_x(0.81), 0.81, 0.375), 0.030, 0.033),
+    ((base.tail_x(0.89), 0.89, 0.325), 0.013, 0.014),
+    ((base.tail_x(0.93), 0.93, 0.305), 0.0, 0.0),
+]
+base.TORSO = [r for r in base.TORSO if r[0][1] <= 0.44] + _TAIL
+# broader everywhere; much deeper over the chest (chest depth ~0.25 of length in the scale drawing)
 base.TORSO = _heavier(
     base.TORSO,
     lambda y: 1.0 + 0.20 * (1.0 - nh.smoothstep(0.5, 0.95, y)),
-    lambda y: 1.0 + 0.10 * (1.0 - nh.smoothstep(0.5, 0.95, y)),
+    lambda y: 1.0 + 0.10 * (1.0 - nh.smoothstep(0.5, 0.95, y)) + 0.16 * (1.0 - nh.smoothstep(0.05, 0.40, abs(y + 0.25))),
 )
 
 
@@ -62,7 +73,7 @@ def _skull(rows):
     out = []
     for y, top, lip, w in rows:
         snout = nh.smoothstep(-0.70, -0.86, y)              # 0 at the back of the skull, 1 on the snout
-        top = lip + (top - lip) * (0.97 - 0.17 * snout)     # lower, flat-topped snout
+        top = lip + (top - lip) * (1.10 - 0.08 * snout)     # deep skull (mounts, scale drawing), snout a little lower
         wk = 1.42 - 0.20 * snout                            # broad forehead / parietal region
         out.append((y, top, lip, w * wk))
     return out
@@ -205,7 +216,7 @@ def build():
     claw_tips = base.toes(b)
     fused = b.fuse(voxel=0.0075, smooth=5, smooth_factor=0.5)
     base.sculpt(fused)
-    fused = base.decimate(fused, 20000)
+    fused = base.decimate(fused, 17000)
 
     jb = nh.MeshBuilder()
     jb.add(loft(densify(profile(base.JAW_ROWS, 0.95), 3), sides=18, power=2.5), FLANK)

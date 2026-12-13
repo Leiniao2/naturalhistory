@@ -34,8 +34,10 @@ PALE = (0.62, 0.68, 0.74)
 GROOVE = (0.20, 0.24, 0.30)
 
 # long slender body; the head broad and flat on top, the throat deep
-dd.HALF_W = [(-1.0, 0.03), (-0.97, 0.065), (-0.90, 0.095), (-0.78, 0.115), (-0.60, 0.125), (-0.40, 0.13),
-             (-0.15, 0.125), (0.10, 0.105), (0.35, 0.075), (0.55, 0.045), (0.70, 0.028), (0.80, 0.024)]
+# top view: a broad, flat U-shaped rostrum (nearly parallel-sided back to the blowholes), the
+# body widest at the flippers, a long narrow tail stock
+dd.HALF_W = [(-1.0, 0.045), (-0.985, 0.072), (-0.95, 0.092), (-0.88, 0.106), (-0.78, 0.116), (-0.62, 0.126),
+             (-0.45, 0.13), (-0.15, 0.124), (0.10, 0.103), (0.35, 0.072), (0.55, 0.042), (0.70, 0.026), (0.80, 0.022)]
 dd.HALF_H_TOP = [(-1.0, 0.012), (-0.97, 0.025), (-0.90, 0.040), (-0.78, 0.060), (-0.62, 0.085), (-0.40, 0.11),
                  (-0.15, 0.115), (0.10, 0.105), (0.35, 0.08), (0.55, 0.06), (0.70, 0.04), (0.80, 0.026)]
 dd.HALF_H_BOT = [(-1.0, 0.015), (-0.97, 0.035), (-0.90, 0.06), (-0.78, 0.09), (-0.62, 0.115), (-0.40, 0.12),
@@ -80,9 +82,9 @@ def flukes():
 
 def body_color(p, n):
     y = p.y
-    mott = noise.noise(p * 18.0)
+    mott = noise.noise(p * 42.0)
     base = nh.lerp(BLUE, PALE, 0.5 * nh.smoothstep(0.2, 0.7, mott))
-    base = nh.lerp(base, DARK, 0.4 * nh.smoothstep(0.0, -0.6, noise.noise(p * 7.0 + Vector((3, 1, 2)))))
+    base = nh.lerp(base, DARK, 0.4 * nh.smoothstep(0.0, -0.6, noise.noise(p * 15.0 + Vector((3, 1, 2)))))
     if dd.outside(p) > 0.008 or y > dd.Y_PED + 0.02:
         return nh.lerp(base, PALE, 0.5) if n.z < -0.3 else DARK
     r = dd.rel_z(p)
@@ -93,37 +95,75 @@ def body_color(p, n):
         g = 0.5 + 0.5 * math.cos(xx * 34.0)
         col = nh.lerp(col, GROOVE, 0.55 * nh.smoothstep(0.75, 0.95, g) * nh.smoothstep(-0.10, -0.25, y))
     # dark lip line
-    col = nh.lerp(col, (0.10, 0.12, 0.16), 1.0 - nh.smoothstep(0.02, 0.07, abs(r + 0.25 + 0.0 * y)) if y < -0.72 else 0.0)
+    col = nh.lerp(col, (0.10, 0.12, 0.16), 1.0 - nh.smoothstep(0.02, 0.07, abs(r + 0.25 + 0.0 * y)) if y < -0.64 else 0.0)
     return col
 
 
-def details(mb):
-    # splash-guard ridge and the paired blowholes on top of the head
-    for k in range(10):
-        y = -0.97 + k * 0.025
-        mb.add(nh.ellipsoid((0, y, dd.zc(y) + dd.ht(y) - 0.002), (0.010, 0.014, 0.007), subdivisions=1), DARK)
+def sculpt(bm):
+    """Geometry that shows at map size: the ventral throat pleats from the chin to the navel,
+    the median rostral ridge from the snout tip to the splash guard in front of the
+    blowholes, and a faint ripple on the flanks."""
+    bm.normal_update()
+    offs = []
+    for v in bm.verts:
+        p, n = v.co, v.normal
+        d = noise.noise(p * 30.0) * 0.0008
+        y = max(min(p.y, dd.Y_PED), dd.Y_TIP)
+        r = dd.rel_z(p)
+        if -0.98 < p.y < -0.12 and r < -0.28 and dd.outside(p) < 0.01:
+            xx = p.x / max(dd.w(y), 1e-3)
+            g = 0.5 + 0.5 * math.cos(xx * 34.0)
+            fade = nh.smoothstep(-0.98, -0.9, p.y) * nh.smoothstep(-0.12, -0.25, p.y) * nh.smoothstep(-0.28, -0.45, r)
+            d -= 0.0032 * nh.smoothstep(0.72, 0.95, g) * fade
+        if -0.985 < p.y < -0.70 and r > 0.6:
+            ridge = 1.0 - nh.smoothstep(0.004, 0.012, abs(p.x))
+            d += 0.0035 * ridge * nh.smoothstep(-0.985, -0.95, p.y)
+        if -0.76 < p.y < -0.70 and r > 0.6:   # the raised splash guard round the front of the blowholes
+            d += 0.006 * (1.0 - nh.smoothstep(0.0, 0.03, abs(p.x))) * (1.0 - nh.smoothstep(0.0, 0.03, abs(p.y + 0.735)))
+        offs.append((v, n * d))
+    for v, o in offs:
+        v.co += o
+    bm.normal_update()
+
+
+def details(mb, tree):
+    # paired blowholes: dark slits sunk behind the splash guard
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.012, -0.72, dd.zc(-0.72) + dd.ht(-0.72)), (0.008, 0.016, 0.005), subdivisions=1),
+        y = -0.705
+        mb.add(nh.ellipsoid((sx * 0.011, y, dd.zc(y) + dd.ht(y) - 0.0015), (0.006, 0.016, 0.0035), subdivisions=1),
                (0.05, 0.06, 0.08))
-
-
+    # small eyes just above and behind the corner of the mouth, set in a socket
+    for sx in (-1, 1):
+        y = -0.625
+        z = dd.zc(y) - dd.hb(y) * 0.18
+        at = Vector((sx * dd.w(y) * 1.2, y, z))
+        out = Vector((sx, 0.0, 0.1)).normalized()
+        hit = tree.ray_cast(at + out * 0.05, -out, 0.3)
+        if hit[0] is not None:
+            at = hit[0]
+        nh.eye(mb, at, out, 0.0075, DARK, iris=(0.12, 0.08, 0.05), forward=(0, -1, 0))
 dd.dorsal, dd.flipper, dd.flukes, dd.body_color = dorsal, flipper, flukes, body_color
 
 
 def build():
-    obj = dd.build()
-    import nh_b2_quaternary_kit  # noqa: F401  (keeps the batch's helpers on the path)
-    import bpy
+    import nh_cre_core as cc
+    from mathutils.bvhtree import BVHTree
+    parts = nh.MeshBuilder()
+    grey = (0.5, 0.5, 0.5)   # repainted after fusing
+    parts.add(dd.loft(dd.Y_TIP, dd.Y_PED + 0.02, 170, 56, dd.section), grey)
+    parts.add(dd.dorsal(), grey)
+    parts.add(dd.flukes(), grey)
+    for sg in (-1, 1):
+        parts.add(dd.flipper(sg), grey)
+    fused = parts.fuse(voxel=0.007, smooth=6, smooth_factor=0.5)
+    sculpt(fused)
+    fused = cc.decimate(fused, 16000)
+    tree = BVHTree.FromBMesh(fused)
     mb = nh.MeshBuilder()
-    details(mb)
-    extra = mb.to_object("ridge")
-    bpy.ops.object.select_all(action="DESELECT")
-    extra.select_set(True)
-    obj.select_set(True)
-    bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.join()
-    obj.name = "BalaenopteraMusculus"
-    return obj
+    mb.add(fused.copy(), body_color)
+    details(mb, tree)
+    fused.free()
+    return mb.to_object("BalaenopteraMusculus", roughness=0.35)
 
 
 if __name__ == "__main__":

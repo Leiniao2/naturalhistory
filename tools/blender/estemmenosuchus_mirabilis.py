@@ -45,41 +45,73 @@ base.EYE = (0.66, 0.42, 0.12)
 oriented = base.oriented
 
 
+def _knob(c, r):
+    return oriented(c, (r, r * 0.95, r * 0.9))
+
+
 def antler(sx):
-    """Skull-roof horn: rises nearly straight up from far out on the roof, shorter than in
-    E. uralensis, with a small forward tine and a knobbed tip."""
-    p = [Vector((sx * 0.118, -0.700, 0.905)), Vector((sx * 0.140, -0.698, 0.985)),
-         Vector((sx * 0.158, -0.700, 1.050)), Vector((sx * 0.168, -0.708, 1.100))]
-    parts = [nh.tube(p, [0.050, 0.039, 0.031, 0.026], sides=14, scale_xy=(0.85, 1.0)),
-             oriented(p[-1] + Vector((0, 0, 0.006)), (0.032, 0.030, 0.028))]          # knobbed tip
-    t0 = p[1].lerp(p[2], 0.4)
-    tine = [t0, t0 + Vector((sx * 0.030, -0.040, 0.036)), t0 + Vector((sx * 0.050, -0.060, 0.062))]
-    parts.append(nh.tube(tine, [0.022, 0.018, 0.014], sides=10))
-    parts.append(oriented(tine[-1], (0.019, 0.019, 0.018)))
+    """Skull-roof horn: a tall, branching, antler-like horn rising up and a little outward from
+    far out on the roof (E. mirabilis skull, Dinosauria Museum casts): a stout beam, flattened
+    front-to-back, carrying a forward tine low down and a crown of three knobbed tines (outer,
+    upper and rear) at the top."""
+    p = [Vector((sx * 0.112, -0.700, 0.900)), Vector((sx * 0.134, -0.704, 0.990)),
+         Vector((sx * 0.160, -0.710, 1.055)), Vector((sx * 0.182, -0.716, 1.102))]
+    parts = [nh.tube(p, [0.068, 0.052, 0.041, 0.035], sides=16, scale_xy=(0.72, 1.0)),
+             _knob(p[-1], 0.036)]
+    top = p[-1]
+    for d, r in ((Vector((0.072, -0.008, 0.022)), 0.025),     # outer tine, spreading sideways
+                 (Vector((-0.004, -0.018, 0.070)), 0.024),    # upper tine
+                 (Vector((0.022, 0.050, 0.046)), 0.021)):     # rear tine
+        tip = top + Vector((sx * d.x, d.y, d.z))
+        parts.append(nh.tube([top, top.lerp(tip, 0.5), tip], [r * 1.25, r * 1.0, r * 0.85], sides=10))
+        parts.append(_knob(tip, r * 1.05))
+    t0 = p[1].lerp(p[2], 0.3)                                  # low forward tine
+    tine = [t0, t0 + Vector((sx * 0.030, -0.042, 0.030)), t0 + Vector((sx * 0.048, -0.072, 0.050))]
+    parts.append(nh.tube(tine, [0.026, 0.021, 0.017], sides=10))
+    parts.append(_knob(tine[-1], 0.021))
     return parts
 
 
 def cheek_flange(sx):
-    """Cheek (jugal) horn: a stout, slightly flattened horn sticking straight out sideways."""
-    p = [Vector((sx * 0.110, -0.760, 0.740)), Vector((sx * 0.195, -0.758, 0.738)),
-         Vector((sx * 0.265, -0.752, 0.742)), Vector((sx * 0.318, -0.745, 0.750))]
-    return [oriented((sx * 0.13, -0.76, 0.735), (0.060, 0.062, 0.052)),
-            nh.tube(p, [0.052, 0.040, 0.030, 0.022], sides=14, scale_xy=(1.0, 0.8)),
-            oriented(p[-1] + Vector((sx * 0.004, 0, 0)), (0.026, 0.026, 0.022))]
+    """Cheek (jugal) horn: a thick, knobbly lobe jutting out sideways and a little forward and
+    down below the eye, ending in a bulbous knob (about 0.6 of the skull half-width beyond the
+    cheek in the cast skull's front view)."""
+    p = [Vector((sx * 0.115, -0.755, 0.738)), Vector((sx * 0.170, -0.764, 0.730)),
+         Vector((sx * 0.212, -0.772, 0.722)), Vector((sx * 0.236, -0.776, 0.718))]
+    end = p[-1] + Vector((sx * 0.006, 0, 0))
+    return [oriented((sx * 0.13, -0.76, 0.735), (0.066, 0.064, 0.064)),
+            nh.tube(p, [0.064, 0.058, 0.054, 0.050], sides=16, scale_xy=(0.72, 1.25)),   # deep, thin lobe
+            oriented(end, (0.040, 0.044, 0.066)),
+            _knob(end + Vector((sx * 0.006, -0.010, 0.052)), 0.030),       # lumpy top and bottom of the end
+            _knob(end + Vector((sx * 0.010, 0.006, -0.050)), 0.028)]
 
 
 def ornament(co):
     co = base.local(co)
     ax = abs(co.x)
     t_ant = 0.0
-    if -0.80 < co.y < -0.60 and co.z > 0.94 and ax > 0.06:
-        t_ant = nh.smoothstep(0.97, 1.11, co.z)
+    if -0.82 < co.y < -0.60 and co.z > 0.94 and ax > 0.06:
+        t_ant = nh.smoothstep(0.98, 1.16, co.z)
     t_chk = 0.0
-    if -0.82 < co.y < -0.68 and 0.66 < co.z < 0.82 and ax > 0.16:
-        t_chk = nh.smoothstep(0.19, 0.33, ax)
+    if -0.84 < co.y < -0.70 and 0.64 < co.z < 0.80 and ax > 0.16:
+        t_chk = nh.smoothstep(0.18, 0.30, ax)
     return max(t_ant, t_chk)
 
 
+_body0 = base.body
+
+
+def body_heavy(b):
+    """Deeper, longer barrel with the belly lower and a thin tail tip, as in the reworked
+    E. uralensis (belly clearance ~0.3 of back height in the restorations)."""
+    _body0(b)
+    b.add(oriented((0, 0.0, 0.495), (0.275, 0.48, 0.220), pitch=3, segments=28, rings=18), base.HIDE)
+    b.add(nh.tube([(0, 0.74, 0.48), (0, 0.88, 0.40), (0, 1.00, 0.33), (0, 1.07, 0.29)],
+                  [0.055, 0.040, 0.022, 0.0], sides=12), base.HIDE)
+    b.add(oriented((0, 0.30, 0.600), (0.235, 0.24, 0.225), pitch=-6), base.HIDE)
+
+
+base.body = body_heavy
 base.antler = antler
 base.cheek_flange = cheek_flange
 base.ornament = ornament

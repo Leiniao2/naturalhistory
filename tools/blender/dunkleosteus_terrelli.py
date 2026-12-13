@@ -38,15 +38,16 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
+import titanichthys_agassizi as ta  # noqa: E402  (aerofoil fin helpers foil/crescent)
 
 NAME = "Dunkleosteus"
 VOXEL = 0.024
 JAW_VOXEL = 0.018
 JAW_OPEN = math.radians(19)
 
-ARMOUR = (0.58, 0.52, 0.42)        # weathered bone-brown
-ARMOUR_DARK = (0.36, 0.32, 0.27)   # back of the shields
-ARMOUR_LIGHT = (0.76, 0.70, 0.58)
+ARMOUR = (0.48, 0.47, 0.43)        # grey bone, close to the skin's tone (restorations)
+ARMOUR_DARK = (0.27, 0.28, 0.28)   # back of the shields
+ARMOUR_LIGHT = (0.66, 0.64, 0.58)
 SUTURE = (0.11, 0.09, 0.08)
 SKIN_BACK = (0.17, 0.20, 0.22)
 SKIN_FLANK = (0.34, 0.37, 0.38)
@@ -129,7 +130,7 @@ def hb_head(y):
 def section(y, a, n=None):
     """Superellipse cross-section point at angle a (0 = +x, pi/2 = up)."""
     if n is None:  # boxier head and thorax, rounder rear body
-        n = 2.4 + 0.5 * (1.0 - nh.smoothstep(-0.4, 0.0, y))
+        n = 2.2 + 0.4 * (1.0 - nh.smoothstep(-0.4, 0.0, y))
     c, s = math.cos(a), math.sin(a)
     x = w(y) * math.copysign(abs(c) ** (2.0 / n), c)
     hz = ht(y) if s >= 0 else hb_head(y)
@@ -436,7 +437,7 @@ def sculpt(bm):
         skin = nh.lerp(skin, FIN_TIP, nh.smoothstep(0.08, 0.28, fin_distance(p)) * 0.8)
         c = nh.lerp(skin, bone, arm)
         c = nh.lerp(c, BELLY, 0.4 * arm * nh.smoothstep(0.0, -0.7, n.z))
-        c = nh.lerp(c, SUTURE, 0.85 * min(1.0, groove + gap))
+        c = nh.lerp(c, SUTURE, 0.65 * min(1.0, groove + gap))
         c = nh.lerp(c, (0.08, 0.07, 0.07), orb * 0.9)
         # mouth roof: dark between the upper blades
         if palate(y) > 0.3 and n.z < -0.3 and p.z < jaw_top(y) + 0.03 and abs(p.x) < w(y) * 0.8:
@@ -587,19 +588,68 @@ def add_eyes(mb, surf):
                    RING if k % 2 == 0 else RING_DARK)
 
 
+# ---------------------------------------------------------------- aerofoil fins
+
+def fin_paint(under=True):
+    def fn(s, c, co):
+        col = nh.lerp(SKIN_BACK, FIN_TIP, 0.85 * nh.smoothstep(0.35, 1.0, max(s, c * 0.8)))
+        if under:
+            col = nh.lerp(col, nh.lerp(BELLY, SKIN_FLANK, 0.5), 0.45 * nh.smoothstep(0.3, 0.0, s)
+                          * nh.smoothstep(0.0, -0.3, co.z))
+        return col
+    return fn
+
+
+def add_fins(mb):
+    """Shark-like fins (Engelman 2023-2024 restorations): a tall swept dorsal, long scythe
+    pectorals behind the thoracic armour, small pelvic and anal fins, and a heterocercal
+    tail with a strong lower lobe. Aerofoil sections, swept tapered outlines (ta.foil)."""
+    up = Vector((0, 0, 1))
+    paint = fin_paint(False)
+    # dorsal
+    y0, y1 = -0.12, 0.20
+    r = Vector((0, y0, zc(y0) + ht(y0) - 0.035))
+    e1 = Vector((0, y1 - y0, (zc(y1) + ht(y1)) - (zc(y0) + ht(y0))))
+    lead, trail = ta.crescent(0.34, 0.05, 0.10, y1 - y0, 0.38)
+    ta.foil(mb, r, e1, up, lead, trail, lambda q: 0.075 * (1 - q) ** 1.1 + 0.008, paint, ns=12, nc=9)
+    # anal
+    y0, y1 = 0.34, 0.47
+    r = Vector((0, y0, zc(y0) - hb(y0) + 0.02))
+    lead, trail = ta.crescent(0.10, 0.015, 0.02, y1 - y0, 0.12)
+    ta.foil(mb, r, Vector((0, 1, 0.12)), -up, lead, trail, lambda q: 0.035 * (1 - q) + 0.006, paint, ns=6, nc=6)
+    # caudal: upper lobe along the upturned axis, strong lower lobe
+    yr = 0.52
+    r = Vector((0, yr, zc(yr) + ht(yr) - 0.03))
+    lead, trail = ta.crescent(0.50, 0.05, 0.14, 0.34, 0.50)
+    ta.foil(mb, r, Vector((0, 1, 0.12)), Vector((0, 0.70, 1)), lead, trail,
+            lambda q: 0.085 * (1 - q) ** 1.3 + 0.008, paint, ns=14, nc=9)
+    yr = 0.56
+    r = Vector((0, yr, zc(yr) - hb(yr) + 0.02))
+    lead, trail = ta.crescent(0.34, 0.04, 0.10, 0.26, 0.34)
+    ta.foil(mb, r, Vector((0, 1, -0.10)), Vector((0, 0.60, -1)), lead, trail,
+            lambda q: 0.07 * (1 - q) ** 1.3 + 0.007, paint, ns=12, nc=9)
+    for s in (1, -1):
+        # pectoral: from the notch behind the anterior lateral plate, low on the flank
+        y = -0.27
+        r = Vector((s * w(y) * 0.86, y, zc(y) - hb(y) * 0.40))
+        lead, trail = ta.crescent(0.52, 0.06, 0.10, 0.21, 0.36)
+        ta.foil(mb, r, Vector((s * 0.12, 1, 0.08)), Vector((s * 0.80, 0.45, -0.45)), lead, trail,
+                lambda q: 0.075 * (1 - q) ** 1.2 + 0.008, fin_paint(True), ns=14, nc=9)
+        # pelvic
+        y = 0.13
+        r = Vector((s * w(y) * 0.45, y, zc(y) - hb(y) * 0.85))
+        lead, trail = ta.crescent(0.14, 0.02, 0.03, 0.11, 0.14)
+        ta.foil(mb, r, Vector((s * 0.1, 1, 0.0)), Vector((s * 0.7, 0.5, -0.7)), lead, trail,
+                lambda q: 0.035 * (1 - q) + 0.006, fin_paint(True), ns=7, nc=6)
+
+
 # ---------------------------------------------------------------- build
 
 def build_body():
     parts = nh.MeshBuilder()
     grey = (0.5, 0.5, 0.5)
     parts.add(loft(Y_TIP, Y_PED + 0.02, 100, 60, lambda y, a: section(y, a)), grey)
-    parts.add(dorsal_fin(), grey)
-    parts.add(anal_fin(), grey)
-    parts.add(caudal(), grey)
-    parts.add(tail_stock(), grey)
-    for sg in (-1, 1):
-        parts.add(pectoral(sg), grey)
-        parts.add(pelvic(sg), grey)
+    # the fins are separate aerofoils (add_fins): voxel-fused slabs came out with serrated edges
     fused = parts.fuse(voxel=VOXEL, smooth=6, smooth_factor=0.5)
     return sculpt(fused)
 
@@ -622,6 +672,7 @@ def build():
     mb.add(build_lower_jaw())
     add_blades(mb)
     add_eyes(mb, surf)
+    add_fins(mb)
     obj = mb.to_object(NAME, roughness=0.6)
     # pivot at the body centre
     vs = obj.data.vertices
@@ -645,6 +696,9 @@ def closeup(path, cam_loc, target, lens=55):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if "--views" in argv:  # named comparison views (model-iterate skill)
+        nh.run(build, NAME, background=(0.05, 0.18, 0.24))
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()
     nh.export_fbx(obj, NAME)

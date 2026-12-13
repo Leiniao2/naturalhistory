@@ -27,13 +27,13 @@ import nh_model as nh  # noqa: E402
 import nh_b2_ordovician_kit as kit  # noqa: E402
 
 NAME = "VillebrunasterThorali"
-BODY = (0.78, 0.42, 0.22)
-GROOVE = (0.46, 0.20, 0.10)
-RIB = (0.96, 0.78, 0.54)
-AXIS = (0.62, 0.30, 0.16)
+BODY = (0.74, 0.44, 0.26)
+GROOVE = (0.52, 0.27, 0.15)
+RIB = (0.86, 0.64, 0.44)
+AXIS = (0.60, 0.32, 0.18)
 
 R = 0.78
-Z0 = 0.03
+Z0 = 0.008
 
 
 def arm_frame(co):
@@ -53,14 +53,15 @@ def arm_frame(co):
 
 def width(along):
     t = max(0.0, min(1.0, along / R))
-    return 0.24 * (1 - t ** 1.6) ** 0.8 + 0.02
+    # lanceolate petal: broad near the disc, tapering to a pointed tip (MNHN A47188)
+    return 0.20 * (1 - t ** 1.4) ** 0.9 * (1 - 0.25 * t) + 0.008
 
 
 def h(x, y):
     k, along, lat = arm_frame(Vector((x, y, 0)))
     w = width(along)
     u = min(1.0, abs(lat) / w)
-    hh = 0.07 * (1 - u ** 2) ** 0.6 * (1 - 0.5 * min(1.0, along / R))
+    hh = 0.095 * (1 - u ** 2) ** 1.1 * (1 - 0.5 * min(1.0, along / R))
     return Z0 + max(0.0, hh)
 
 
@@ -74,7 +75,7 @@ def col(co, n):
     if along > 0.12:
         # virgals: oblique rows running out and forward from the axis (herringbone)
         s = 0.5 + 0.5 * math.cos((along - abs(lat) * 0.7) * 70)
-        c = nh.lerp(GROOVE, RIB, nh.smoothstep(0.35, 0.8, s))
+        c = nh.lerp(nh.lerp(BODY, GROOVE, 0.6), RIB, nh.smoothstep(0.35, 0.8, s))
         c = nh.lerp(c, AXIS, 1 - nh.smoothstep(0.08, 0.16, u))
     c = nh.lerp(c, GROOVE, nh.smoothstep(0.88, 1.0, u))
     if math.hypot(co.x, co.y) < 0.05:

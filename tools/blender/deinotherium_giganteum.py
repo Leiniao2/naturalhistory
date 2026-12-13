@@ -48,7 +48,7 @@ EYE = (0.09, 0.06, 0.04)
 HAIR = (0.07, 0.06, 0.05)
 
 VOXEL = 0.014
-BODY_TRIS = 19000
+BODY_TRIS = 15500
 
 
 # ---------------------------------------------------------------- helpers
@@ -156,13 +156,14 @@ def torso(b):
     # animal is tall; the back falls gently from the withers to the rump
     b.add(oriented((0, 0.02, 1.32), (0.50, 0.74, 0.52), pitch=-2, segments=32, rings=24, deform=barrel))
     b.add(oriented((0, -0.40, 1.34), (0.47, 0.40, 0.50)))             # deep chest
-    b.add(oriented((0, -0.40, 1.68), (0.28, 0.38, 0.16)))             # withers, the high point
-    b.add(oriented((0, 0.46, 1.34), (0.45, 0.36, 0.44)))              # rump
-    b.add(oriented((0, 0.46, 1.58), (0.30, 0.32, 0.16)))              # croup, a little lower
+    # one long, smooth back from the withers (the high point) to a slightly lower croup, so the
+    # top view is one egg-shaped body with no lobes or waist
+    b.add(oriented((0, 0.0, 1.60), (0.34, 0.86, 0.22), pitch=3, segments=28, rings=18))
+    b.add(oriented((0, 0.40, 1.34), (0.485, 0.46, 0.45)))             # rump, blending into the barrel
     b.add(oriented((0, 0.0, 0.96), (0.40, 0.52, 0.18)))               # belly, low and full
     for s in (-1, 1):
         b.add(oriented((s * 0.28, -0.48, 1.26), (0.16, 0.28, 0.38), pitch=-8))   # shoulder blade
-        b.add(oriented((s * 0.27, 0.52, 1.24), (0.17, 0.30, 0.40), pitch=10))    # haunch
+        b.add(oriented((s * 0.26, 0.50, 1.24), (0.17, 0.32, 0.40), pitch=10))    # haunch
     # the nape: one smooth slope from the withers down onto the low-slung head (no step or collar)
     b.add(oriented((0, -0.70, 1.54), (0.27, 0.26, 0.18), pitch=14))
 
@@ -358,7 +359,7 @@ def build():
         for k in range(4 if front else 3):
             a = math.radians((-45 + k * 30) if front else (-35 + k * 35))
             cx, cy = x + math.sin(a) * r * 1.08, y + stride - 0.01 - math.cos(a) * r * 1.15
-            mb.add(oriented((cx, cy, 0.035), (0.036, 0.022, 0.028), yaw=math.degrees(a), segments=10, rings=6), NAIL)
+            mb.add(oriented((cx, cy, 0.035), (0.036, 0.022, 0.028), yaw=math.degrees(a), segments=8, rings=5), NAIL)
     # tail tuft
     for k in range(7):
         a = k / 7 * math.tau

@@ -45,10 +45,10 @@ PUPIL = (0.03, 0.02, 0.02)
 
 # frill frame: origin where the frill meets the back of the skull, leaning back over the neck
 FRILL_ORIGIN = Vector((0.0, -0.57, 0.79))
-FRILL_LEAN = math.radians(54)
+FRILL_LEAN = math.radians(62)   # continues the skull roof line back over the neck
 FRILL_UP = Vector((0.0, math.sin(FRILL_LEAN), math.cos(FRILL_LEAN)))
 FRILL_N = Vector((0.0, -math.cos(FRILL_LEAN), math.sin(FRILL_LEAN)))  # front face normal
-FRILL_C, FRILL_A, FRILL_B = 0.25, 0.37, 0.31   # centre along FRILL_UP, half width, half height
+FRILL_C, FRILL_A, FRILL_B = 0.24, 0.31, 0.28   # short solid frill about as wide as the chest   # centre along FRILL_UP, half width, half height
 
 # the whole head (skull, frill, horns, beak) is built at 1:1 then enlarged and tipped down about the occiput
 HEAD_PIVOT = Vector((0.0, -0.52, 0.72))
@@ -266,9 +266,10 @@ def build():
     b.add(oriented((0, 0.08, 0.70), (0.34, 0.53, 0.33), pitch=-4, segments=32, rings=22, deform=barrel), HIDE)
     b.add(oriented((0, 0.32, 0.82), (0.27, 0.30, 0.22), pitch=8), HIDE)      # hips / sacrum
     b.add(oriented((0, -0.30, 0.70), (0.30, 0.30, 0.28)), HIDE)              # shoulders and chest
-    # tail: short, thick, held off the ground
-    b.add(nh.tube([(0, 0.50, 0.82), (0, 0.75, 0.74), (0, 0.98, 0.60), (0, 1.16, 0.46)],
-                  [0.17, 0.12, 0.07, 0.0], sides=16), HIDE)
+    # tail: ~0.3 of the length (skeletal diagrams, mounts), thick at the base, tapering
+    # gradually and held off the ground
+    b.add(nh.tube([(0, 0.50, 0.82), (0, 0.78, 0.77), (0, 1.05, 0.66), (0, 1.28, 0.53), (0, 1.46, 0.43)],
+                  [0.17, 0.135, 0.095, 0.055, 0.0], sides=16), HIDE)
     # neck under the frill
     b.add(nh.tube([(0, -0.30, 0.78), (0, -0.48, 0.74), (0, -0.60, 0.70)], [0.24, 0.22, 0.2], sides=16), HIDE)
 

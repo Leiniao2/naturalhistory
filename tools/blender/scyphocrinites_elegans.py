@@ -37,37 +37,56 @@ CUP_DARK = (0.40, 0.22, 0.18)
 ARM = (0.74, 0.46, 0.38)
 ARM_TIP = (0.94, 0.76, 0.62)
 
-STEM_L = 1.25
+STEM_L = 1.05
+LOB_R = 0.13     # lobolith radius (10-20 cm diameter on a ~3 m animal; drawn a little large to read on the map)
 
 
 def float_col(co, n):
-    # lobolith: lobes of plates; dark seams between chambers
+    # lobolith: four chambered lobes of small plates; dark seams between the lobes
     a = math.atan2(co.y, co.x)
-    seam = nh.smoothstep(0.85, 0.98, abs(math.cos(a * 2.5)))
-    plate = 0.5 + 0.5 * math.sin(co.x * 60) * math.sin(co.y * 60) * math.sin(co.z * 60)
-    c = nh.lerp(FLOAT, FLOAT_DARK, 0.25 * plate + 0.6 * seam)
-    return c
+    seam = nh.smoothstep(0.80, 0.97, abs(math.cos(a * 2.0)))
+    d = noise.voronoi(co * 60.0, distance_metric="DISTANCE", exponent=2.5)[0]
+    plate = nh.smoothstep(0.0, 0.2, d[1] - d[0])
+    c = nh.lerp(FLOAT_DARK, FLOAT, 0.35 + 0.65 * plate)
+    return nh.lerp(c, FLOAT_DARK, 0.7 * seam)
+
+
+def calyx_col(co, n):
+    d = noise.voronoi(co * 75.0, distance_metric="DISTANCE", exponent=2.5)[0]
+    return nh.lerp(CUP_DARK, CUP, nh.smoothstep(0.0, 0.25, d[1] - d[0]))
 
 
 def build():
     rng = random.Random(11)
     mb = nh.MeshBuilder()
-    # lobolith float: a five-lobed, chambered bulb, mostly under water
-    mb.add(nh.uv_ellipsoid((0, 0, -0.06), (0.24, 0.24, 0.17), 30, 16,
-                           deform=lambda v: 1.0 + 0.12 * math.cos(5 * math.atan2(v.y, v.x)) * (1 - abs(v.z))),
-           float_col)
+    # lobolith: a bulbous, four-lobed chambered float, mostly under water
+    def lob(v):
+        a = math.atan2(v.y, v.x)
+        return (1.0 + 0.16 * abs(math.cos(2 * a)) ** 0.6 * (1 - abs(v.z)) - 0.10 * max(0.0, -v.z) ** 3)
+    mb.add(nh.uv_ellipsoid((0, 0, -LOB_R * 0.45), (LOB_R, LOB_R, LOB_R * 0.9), 32, 18, deform=lob), float_col)
     # stem hanging down, slightly swaying, with dark columnal joints
-    n = 16
-    pts = [Vector((0.05 * math.sin(t * 2.0) * t, 0.03 * math.sin(t * 3.1) * t, -0.18 - STEM_L * t))
+    n = 18
+    z0 = -LOB_R * 1.25
+    pts = [Vector((0.06 * math.sin(t * 2.0) * t, 0.04 * math.sin(t * 3.1) * t, z0 - STEM_L * t))
            for t in [i / n for i in range(n + 1)]]
-    mb.add(nh.tube(pts, [0.032 - 0.006 * i / n for i in range(n + 1)], sides=8),
-           lambda co, nn: STEM_DARK if math.cos(co.z * 150.0) > 0.7 else STEM)
+    mb.add(nh.tube(pts, [0.024 - 0.006 * i / n for i in range(n + 1)], sides=8),
+           lambda co, nn: STEM_DARK if math.cos(co.z * 160.0) > 0.7 else STEM)
     c = pts[-1]
-    # crown: cup opening downward
-    mb.add(nh.tube([c + Vector((0, 0, 0.02)), c + Vector((0, 0, -0.08)), c + Vector((0, 0, -0.16))],
-                   [0.035, 0.10, 0.14], sides=10),
-           lambda co, nn: CUP_DARK if math.cos(math.atan2(co.y, co.x) * 10) > 0.8 else CUP)
-    base = c + Vector((0, 0, -0.15))
+    # calyx: a big, knobbly cup of many small plates (~10 cm high), widening downward from the
+    # stem into the fixed lower arm divisions (camerate: they are built into the cup wall)
+    ring = [0.0, 0.03, 0.06, 0.09, 0.12, 0.14]
+    rad = [0.026, 0.045, 0.070, 0.088, 0.098, 0.095]
+    cb = nh.tube([c + Vector((0, 0, 0.01 - z)) for z in ring], rad, sides=20)
+    for v in cb.verts:
+        a = math.atan2(v.co.y - c.y, v.co.x - c.x)
+        k = 1.0 + 0.07 * max(0.0, math.cos(10 * a)) + 0.035 * noise.noise(v.co * 60.0)
+        v.co.x = c.x + (v.co.x - c.x) * k
+        v.co.y = c.y + (v.co.y - c.y) * k
+    mb.add(cb, calyx_col)
+    base = c + Vector((0, 0, -0.13))
+
+    def col(co, nn):
+        return nh.lerp(ARM, ARM_TIP, nh.smoothstep(0.08, 0.40, (co - base).length))
 
     def arm(p, d, L, r, level):
         steps = 3
@@ -75,35 +94,37 @@ def build():
         dd = Vector(d)
         path = [q.copy()]
         for _ in range(steps):
-            dd = (dd + Vector((0, 0, -0.18))).normalized()
+            dd = (dd + Vector((0, 0, -0.10))).normalized()
             q = q + dd * (L / steps)
             path.append(q.copy())
-
-        def col(co, nn):
-            return nh.lerp(ARM, ARM_TIP, nh.smoothstep(0.1, 0.6, (co - base).length))
-        mb.add(kit.limb(path, [r, r * 0.85, r * 0.7, r * 0.55 if level < 2 else 0.0], sides=4, steps=2), col)
-        # pinnules
+        last = level == 2
+        mb.add(kit.limb(path, [r, r * 0.9, r * 0.8, r * 0.6 if not last else 0.0], sides=5, steps=1), col)
+        # dense pinnules: a fringe on both sides of every free arm branch
         side = dd.cross(Vector((0, 0, 1)))
         if side.length > 1e-4:
             side.normalize()
-            for k in range(1, steps + 1):
-                b = path[k - 1].lerp(path[k], 0.5)
+            m = 4 if level == 0 else 7
+            for k in range(m):
+                t = (k + 0.5) / m
+                b = path[0].lerp(path[-1], t)
                 for sg in (-1, 1):
-                    mb.add(nh.tube([b, b + (side * sg + dd * 0.5).normalized() * L * 0.18], [r * 0.45, 0.0], sides=3),
-                           col, smooth=False)
+                    tip = b + (side * sg * 0.8 + dd * 0.6 + Vector((0, 0, -0.1))).normalized() * L * 0.32
+                    mb.add(nh.tube([b, tip], [r * 0.5, 0.0], sides=3), col, smooth=False)
         if level < 2:
             perp = dd.cross(Vector((0, 0, 1)))
             if perp.length < 1e-4:
                 perp = Vector((1, 0, 0))
             perp.normalize()
             for sg in (-1, 1):
-                nd = (dd + perp * sg * 0.35 + Vector((rng.uniform(-0.05, 0.05),) * 3)).normalized()
-                arm(q, nd, L * 0.75, r * 0.75, level + 1)
+                nd = (dd + perp * sg * 0.16 + Vector((rng.uniform(-0.04, 0.04),) * 3)).normalized()
+                arm(q, nd, L * (1.8 if level == 0 else 0.9), r * 0.8, level + 1)
 
+    # ten arms, fixed into the calyx for their first two divisions, then free and pinnulate,
+    # spread into a deep funnel (feeding posture)
     for k in range(10):
-        a = k / 10 * math.tau
+        a = k / 10 * math.tau + rng.uniform(-0.05, 0.05)
         out = Vector((math.cos(a), math.sin(a), 0))
-        arm(base + out * 0.12, (out * 0.75 + Vector((0, 0, -0.7))).normalized(), 0.32, 0.022, 0)
+        arm(base + out * 0.085, (out * 0.42 + Vector((0, 0, -0.9))).normalized(), 0.08, 0.020, 0)
     obj = kit.finish(mb, NAME, pivot="none", roughness=0.6)
     return obj
 

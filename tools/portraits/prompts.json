@@ -779,7 +779,7 @@
   {
    "id": "ophthalmosaurus_icenicus",
    "name": "Ophthalmosaurus",
-   "prompt": "Ophthalmosaurus (Ophthalmosaurus icenicus), an ichthyosaur, about 4.5 m long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A dolphin-shaped ichthyosaur about 4-6 metres long from the Jurassic seas of Europe, with a teardrop body, a crescent tail and a slender snout with small teeth."
+   "prompt": "Ophthalmosaurus (Ophthalmosaurus icenicus), an ichthyosaur, about 4.5 m long, in a bright sunlit sea with deep cobalt-blue water, Jurassic. Appearance: A dolphin-shaped ichthyosaur about 4 metres long from the Jurassic seas of Europe, with a teardrop body, a crescent tail and a slender snout with small teeth."
   },
   {
    "id": "juramaia_sinensis",
@@ -1007,9 +1007,9 @@
    "prompt": "Gümbel's Schwagerina (Schwagerina guembeli), a foraminifer, drifting in the water, about 6 mm long, in a magnified view inside a drop of green tinted sea water, with soft out-of-focus particles. Appearance: A slender, elongate fusulinid a few millimetres long from the Early Permian of the Glass Mountains of West Texas, about 285 million years ago, named in honour of the German geologist Carl Wilhelm von Gümbel."
   },
   {
-   "id": "eogyrinus_attheyi",
-   "name": "Eogyrinus",
-   "prompt": "Eogyrinus (Eogyrinus attheyi), an embolomere, about 4.5 m long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old."
+   "id": "pholiderpeton_attheyi",
+   "name": "Pholiderpeton",
+   "prompt": "Pholiderpeton (Pholiderpeton attheyi), an embolomere, about 4 m long, in a lush green swamp with clear shallow water (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: A large embolomere, a long-bodied relative of early tetrapods, from Late Carboniferous coal-swamp deposits of northern England about 310 million years old."
   },
   {
    "id": "archimylacris_eggintoni",
@@ -1982,9 +1982,9 @@
    "prompt": "Herrerasaurus (Herrerasaurus ischigualastensis), an early dinosaur, about 5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: One of the earliest large meat-eating dinosaurs, a biped up to about 6 metres long from the roughly 231-million-year-old Ischigualasto Formation of north-western Argentina."
   },
   {
-   "id": "plateosaurus_engelhardti",
+   "id": "plateosaurus_trossingensis",
    "name": "Plateosaurus",
-   "prompt": "Plateosaurus (Plateosaurus engelhardti), a sauropodomorph dinosaur, about 8 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A large early long-necked plant-eater from the Late Triassic of central Europe, about 214 to 204 million years ago, reaching 5 to 10 metres long."
+   "prompt": "Plateosaurus (Plateosaurus trossingensis), a sauropodomorph dinosaur, about 8 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Triassic. Appearance: A large early long-necked plant-eater from the Late Triassic of central Europe, about 214 to 204 million years ago, reaching 5 to 10 metres long."
   },
   {
    "id": "effigia_okeeffeae",
@@ -2109,7 +2109,7 @@
   {
    "id": "stegosaurus_stenops",
    "name": "Stegosaurus",
-   "prompt": "Stegosaurus (Stegosaurus stenops), a stegosaur, about 9 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The best-known plated dinosaur, about 9 metres long, from the Late Jurassic Morrison Formation of North America, about 155-150 million years old."
+   "prompt": "Stegosaurus (Stegosaurus stenops), a stegosaur, about 6.5 m long, in open green plains under a crisp blue sky (only ferns, horsetails, cycads and conifers; no grass or flowers), Jurassic. Appearance: The best-known plated dinosaur, about 6.5 metres long, from the Late Jurassic Morrison Formation of North America, about 155-150 million years old."
   },
   {
    "id": "kentrosaurus_aethiopicus",
@@ -2474,7 +2474,7 @@
   {
    "id": "gigantophis_garstini",
    "name": "Gigantophis",
-   "prompt": "Gigantophis (Gigantophis garstini), a madtsoiid snake, about 9 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: A giant constricting snake from the late Eocene of Egypt's Fayum, estimated at 7-10 m long and long thought the largest snake until Titanoboa was found."
+   "prompt": "Gigantophis (Gigantophis garstini), a madtsoiid snake, about 7 m long, in a lush green swamp with clear shallow water, Paleogene. Appearance: A giant constricting snake from the late Eocene of Egypt's Fayum, now estimated at about 7 m long and long thought the largest snake until Titanoboa was found."
   },
   {
    "id": "najash_rionegrina",
@@ -2582,9 +2582,9 @@
    "prompt": "Gomphotherium (Gomphotherium angustidens), a proboscidean, about 6 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A widespread elephant relative of the Middle Miocene of Europe, about 3 m at the shoulder. It had four tusks: two long upper tusks curving down and forward, and two shorter, straight lower tusks on a long lower jaw."
   },
   {
-   "id": "chalicotherium_grande",
-   "name": "Chalicotherium",
-   "prompt": "Chalicotherium (Chalicotherium grande), a chalicothere, about 3 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A strange relative of horses and rhinos from the Middle Miocene of Europe, about 2.6 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp."
+   "id": "anisodon_grande",
+   "name": "Anisodon",
+   "prompt": "Anisodon (Anisodon grande), a chalicothere, about 2.2 m long, in open green plains under a crisp blue sky, Neogene. Appearance: A strange relative of horses and rhinos from the Middle Miocene of Europe, formerly placed in Chalicotherium, about 1.5 m tall at the shoulder. Its long forelimbs and short hind legs gave it a gorilla-like sloping back, and it walked on its knuckles to keep its long hooked claws sharp."
   },
   {
    "id": "hipparion_mediterraneum",
@@ -2679,7 +2679,7 @@
   {
    "id": "purussaurus_brasiliensis",
    "name": "Purussaurus",
-   "prompt": "Purussaurus (Purussaurus brasiliensis), a crocodilian, about 10.5 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant caiman of the Late Miocene wetlands of the western Amazon, about 8 million years ago, probably 10-12 m long and weighing several tonnes, among the largest crocodylians ever."
+   "prompt": "Purussaurus (Purussaurus brasiliensis), a crocodilian, about 9 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant caiman of the Late Miocene wetlands of the western Amazon, about 8 million years ago, probably 8-10 m long and weighing several tonnes, among the largest crocodylians ever."
   },
   {
    "id": "stupendemys_geographicus",
@@ -2767,9 +2767,9 @@
    "prompt": "Neanderthal (Homo neanderthalensis), a hominin, about 1.65 m long, in a wide grassy steppe under a blue sky, Pleistocene-to-present. Appearance: Our closest extinct relatives, who lived in Europe and western Asia from about 400,000 to 40,000 years ago."
   },
   {
-   "id": "pambdelurion_whiteleggei",
+   "id": "pambdelurion_whittingtoni",
    "name": "Pambdelurion",
-   "prompt": "Pambdelurion (Pambdelurion whiteleggei), a stem arthropod, about 50 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: A huge, soft-bodied relative of the arthropods up to about half a metre long from Sirius Passet in northern Greenland, about 518 million years old."
+   "prompt": "Pambdelurion (Pambdelurion whittingtoni), a stem arthropod, about 50 cm long, in a bright shallow sea floor with emerald-green water (microbial mats, no fish or modern plants), Cambrian. Appearance: A huge, soft-bodied relative of the arthropods up to about half a metre long from Sirius Passet in northern Greenland, about 518 million years old."
   },
   {
    "id": "lyrarapax_unguispinus",
@@ -2944,17 +2944,17 @@
   {
    "id": "prognathodon_saturator",
    "name": "Prognathodon",
-   "prompt": "Prognathodon (Prognathodon saturator), a mosasaur, about 12 m long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A giant mosasaur about 12 metres long from the seas of the Netherlands about 67 million years ago."
+   "prompt": "Prognathodon (Prognathodon saturator), a mosasaur, about 10 m long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A giant mosasaur about 10 metres long from the seas of the Netherlands about 67 million years ago."
   },
   {
    "id": "hatzegopteryx_thambema",
    "name": "Hatzegopteryx",
-   "prompt": "Hatzegopteryx (Hatzegopteryx thambema), a pterosaur, in flight, wings spread, about 11 m long, in green rolling hills under a blue sky, Cretaceous. Appearance: A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 66 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull about 3 metres long and a thick, muscular neck."
+   "prompt": "Hatzegopteryx (Hatzegopteryx thambema), a pterosaur, in flight, wings spread, about 11 m long, in green rolling hills under a blue sky, Cretaceous. Appearance: A giant azhdarchid pterosaur from Hateg Island in what is now Romania, about 70 million years ago, with a wingspan of 10-12 metres. Unlike its slender relatives it had a short, very wide skull perhaps 1.6-2.5 metres long and a thick, muscular neck."
   },
   {
    "id": "kaprosuchus_saharicus",
    "name": "Kaprosuchus",
-   "prompt": "Kaprosuchus (Kaprosuchus saharicus), a crocodyliform, about 6 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: Nicknamed 'BoarCroc', a 6-metre crocodyliform from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming."
+   "prompt": "Kaprosuchus (Kaprosuchus saharicus), a crocodyliform, about 3.8 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: Nicknamed 'BoarCroc', a crocodyliform about 3-4 metres long from the Sahara of Niger about 95 million years ago. Three pairs of huge tusk-like teeth stuck out above and below its jaws like a boar's, and a bony ridge at the back of its head may have been used for ramming."
   },
   {
    "id": "euoplocephalus_tutus",
@@ -2974,7 +2974,7 @@
   {
    "id": "patagotitan_mayorum",
    "name": "Patagotitan",
-   "prompt": "Patagotitan (Patagotitan mayorum), a sauropod dinosaur, about 37 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: One of the largest animals ever to walk the Earth, a titanosaur about 37 metres long and some 55-60 tonnes from Patagonia about 100 million years ago."
+   "prompt": "Patagotitan (Patagotitan mayorum), a sauropod dinosaur, about 31 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: One of the largest animals ever to walk the Earth, a titanosaur about 31 metres long and some 50-57 tonnes from Patagonia about 100 million years ago."
   },
   {
    "id": "saltasaurus_loricatus",
@@ -2984,7 +2984,7 @@
   {
    "id": "shantungosaurus_giganteus",
    "name": "Shantungosaurus",
-   "prompt": "Shantungosaurus (Shantungosaurus giganteus), an ornithopod dinosaur, about 15 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China about 72 million years ago."
+   "prompt": "Shantungosaurus (Shantungosaurus giganteus), an ornithopod dinosaur, about 15 m long, in open green plains under a crisp blue sky, Cretaceous. Appearance: The largest known hadrosaur and the biggest ornithopod of all, about 15 metres long and some 13-16 tonnes, from the floodplains of Shandong in China in the late Cretaceous (Campanian)."
   },
   {
    "id": "protostega_gigas",
@@ -3269,7 +3269,7 @@
   {
    "id": "megalochelys_atlas",
    "name": "Atlas Tortoise",
-   "prompt": "Atlas Tortoise (Megalochelys atlas), a tortoise, about 2.5 m long, in open green plains under a crisp blue sky, Neogene. Appearance: The largest land tortoise known, with a shell about 2 metres long, living from Pakistan and India to Southeast Asia from the Late Miocene to the Pleistocene."
+   "prompt": "Atlas Tortoise (Megalochelys atlas), a tortoise, about 2.8 m long, in open green plains under a crisp blue sky, Neogene. Appearance: The largest land tortoise known, with a shell about 2 metres long, living from Pakistan and India to Southeast Asia from the Late Miocene to the Pleistocene."
   },
   {
    "id": "glyptotherium_texanum",
@@ -3299,7 +3299,7 @@
   {
    "id": "carcharodon_hastalis",
    "name": "Broad-toothed Mako",
-   "prompt": "Broad-toothed Mako (Carcharodon hastalis), a mackerel shark, about 6 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: A large, mako-like shark of Miocene and Pliocene seas, up to about 6 m long, now thought to be the direct ancestor of the great white shark."
+   "prompt": "Broad-toothed Mako (Carcharodon hastalis), a mackerel shark, about 6 m long, in a bright sunlit sea with violet dusk-lit water, Neogene. Appearance: A large, mako-like shark of seas from the late Oligocene to the early Pleistocene, up to about 6 m long, now thought to be the direct ancestor of the great white shark."
   },
   {
    "id": "allodesmus_kernensis",
@@ -3314,7 +3314,7 @@
   {
    "id": "mourasuchus_arendsi",
    "name": "Mourasuchus",
-   "prompt": "Mourasuchus (Mourasuchus arendsi), a crocodilian, about 9 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A huge caiman of Late Miocene South American wetlands, perhaps 8 to 10 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth."
+   "prompt": "Mourasuchus (Mourasuchus arendsi), a crocodilian, about 5 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A huge caiman of Late Miocene South American wetlands, perhaps 4 to 5 m long, with a long, flat, broad 'duck-billed' skull lined with many small teeth."
   },
   {
    "id": "neivamyrmex_ectopus",
@@ -3439,7 +3439,7 @@
   {
    "id": "urtinotherium_incisivum",
    "name": "Urtinotherium",
-   "prompt": "Urtinotherium (Urtinotherium incisivum), a rhinocerotoid, about 7 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, close in size to Paraceratherium."
+   "prompt": "Urtinotherium (Urtinotherium incisivum), a rhinocerotoid, about 5 m long, in open green plains under a crisp blue sky, Paleogene. Appearance: One of the earliest giant indricotheres, a hornless rhinoceros from the late Eocene and early Oligocene of China and Mongolia, about 5 metres long, some two-thirds the length of Paraceratherium."
   },
   {
    "id": "dasornis_emuinus",
@@ -4039,7 +4039,7 @@
   {
    "id": "onchopristis_numidus",
    "name": "Onchopristis",
-   "prompt": "Onchopristis (Onchopristis numidus), a ray, about 7 m long, in a clear river or lake with teal water and green plants, Cretaceous. Appearance: A giant sawfish-like ray up to about 7 metres long from the great rivers of mid-Cretaceous North Africa. Its long flat snout was lined with widely spaced, barbed teeth like harpoon points, which it swept sideways to stun and slash fish."
+   "prompt": "Onchopristis (Onchopristis numidus), a ray, about 4 m long, in a clear river or lake with teal water and green plants, Cretaceous. Appearance: A giant sawfish-like ray about 3-4 metres long from the great rivers of mid-Cretaceous North Africa. Its long flat snout was lined with widely spaced, barbed teeth like harpoon points, which it swept sideways to stun and slash fish."
   },
   {
    "id": "mawsonia_gigas",
@@ -4084,7 +4084,7 @@
   {
    "id": "deinocheirus_mirificus",
    "name": "Deinocheirus",
-   "prompt": "Deinocheirus (Deinocheirus mirificus), a theropod dinosaur, about 11 m long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant arms with 2.4-metre-long clawed hands."
+   "prompt": "Deinocheirus (Deinocheirus mirificus), a theropod dinosaur, about 11 m long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: A huge, bizarre ostrich-dinosaur about 11 metres long, known for decades only from its giant 2.4-metre-long arms with huge clawed hands."
   },
   {
    "id": "nigersaurus_taqueti",
@@ -4559,7 +4559,7 @@
   {
    "id": "rhamphosuchus_crassidens",
    "name": "Rhamphosuchus",
-   "prompt": "Rhamphosuchus (Rhamphosuchus crassidens), a crocodilian, about 9 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant relative of the gharials from the Miocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish."
+   "prompt": "Rhamphosuchus (Rhamphosuchus crassidens), a crocodilian, about 9 m long, in a clear river or lake with teal water and green plants, Neogene. Appearance: A giant relative of the gharials from the Miocene to Pliocene rivers of India and Pakistan, perhaps 8 to 11 metres long. Its long, narrow snout was lined with many sharp teeth, but it was stouter than a living gharial's, so it may have taken larger prey as well as fish."
   },
   {
    "id": "hoplitomeryx_matthei",

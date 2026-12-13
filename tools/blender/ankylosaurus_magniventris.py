@@ -45,7 +45,18 @@ EYE = (0.60, 0.40, 0.12)
 PUPIL = (0.03, 0.02, 0.02)
 
 BODY_C = Vector((0.0, 0.04, 0.40))
-BODY_R = Vector((0.46, 0.60, 0.21))
+
+# the head is modelled at its old size and scaled down about the occiput: skull ~0.75 m long and
+# ~0.75 m wide on a ~7 m animal (CMN 8880: 64.5 x 74.5 cm; Carpenter 2004, Arbour & Mallon
+# 2017), drawn ~1.1x so it reads at map size; the unscaled head was ~2x too big
+HEAD_PIVOT = Vector((0.0, -0.50, 0.38))
+HEAD_M = (Matrix.Translation(HEAD_PIVOT) @ Matrix.Diagonal((0.62, 0.52, 0.65, 1.0))
+          @ Matrix.Translation(-HEAD_PIVOT))
+
+
+def H(bm):
+    return nh.transform(bm, HEAD_M)
+BODY_R = Vector((0.39, 0.60, 0.21))   # ~2.3 m wide without the spikes (was 2.7 m)
 
 
 # ---------------------------------------------------------------- helpers
@@ -244,14 +255,14 @@ def armour():
             out.append((scute(Vector((sx * r, y, z + r * 0.62)), Vector((sx * 1.2, 0, 1)), 0.026, keel=1.2), "plate"))
     # head horns: squamosal (back corners) and quadratojugal (below and behind the eyes)
     for sx in (-1, 1):
-        out.append((spike(Vector((sx * 0.20, -0.56, 0.47)), Vector((sx * 0.9, 0.6, 0.1)), 0.06, 0.16, flat=0.8), "spike"))
-        out.append((spike(Vector((sx * 0.20, -0.64, 0.31)), Vector((sx * 0.6, 0.25, -0.75)), 0.04, 0.10, flat=0.75), "spike"))
+        out.append((H(spike(Vector((sx * 0.20, -0.56, 0.47)), Vector((sx * 0.9, 0.6, 0.1)), 0.06, 0.16, flat=0.8)), "spike"))
+        out.append((H(spike(Vector((sx * 0.20, -0.64, 0.31)), Vector((sx * 0.6, 0.25, -0.75)), 0.04, 0.10, flat=0.75)), "spike"))
     # knobbly skull roof
     for y, x, r in ((-0.58, 0.0, 0.04), (-0.58, 0.09, 0.034), (-0.58, -0.09, 0.034), (-0.67, 0.05, 0.036),
                     (-0.67, -0.05, 0.036), (-0.75, 0.0, 0.034), (-0.75, 0.1, 0.026), (-0.75, -0.1, 0.026),
                     (-0.82, 0.0, 0.028)):
         t, bt, w = row_at(SKULL_ROWS, y)
-        out.append((scute(Vector((x, y, t - 0.005)), Vector((x * 2.0, -0.2, 1.0)), r, length=1.0, keel=0.4), "plate"))
+        out.append((H(scute(Vector((x, y, t - 0.005)), Vector((x * 2.0, -0.2, 1.0)), r, length=1.0, keel=0.4)), "plate"))
     return out
 
 
@@ -280,8 +291,8 @@ def build():
     b.add(nh.uv_ellipsoid(tuple(BODY_C), tuple(BODY_R), segments=40, rings=24, deform=flat_top), HIDE)
     b.add(oriented((0, -0.36, 0.40), (0.24, 0.16, 0.16)), HIDE)                     # shoulders
     b.add(nh.tube([(0, -0.30, 0.42), (0, -0.44, 0.41), (0, -0.54, 0.39)], [0.19, 0.17, 0.15], sides=16), HIDE)  # neck
-    b.add(skull(), HIDE)
-    b.add(oriented((0, -0.75, 0.29), (0.11, 0.16, 0.035)), HIDE)                    # lower jaw
+    b.add(H(skull()), HIDE)
+    b.add(H(oriented((0, -0.75, 0.29), (0.11, 0.16, 0.035))), HIDE)                 # lower jaw
     b.add(nh.tube(TAIL, TAIL_R, sides=16, scale_xy=(1.0, 0.75)), HIDE)
     # tail club: two big lateral knobs and a smaller terminal one
     for sx in (-1, 1):
@@ -313,11 +324,11 @@ def build():
     for sx in (-1, 1):
         t, bt, w = row_at(SKULL_ROWS, -0.74)
         e = Vector((sx * (w - 0.01), -0.74, 0.40))
-        mb.add(nh.ellipsoid(e, (0.018, 0.02, 0.014), subdivisions=2), EYE)
-        mb.add(nh.ellipsoid(e + Vector((sx * 0.01, -0.004, 0)), (0.007, 0.008, 0.009), subdivisions=1), PUPIL)
-        mb.add(nh.ellipsoid((sx * 0.035, -0.935, 0.36), (0.012, 0.012, 0.014), subdivisions=1), PUPIL)  # nostril
-    mb.add(nh.tube([(0, -0.90, 0.33), (0, -0.95, 0.32), (0, -0.975, 0.30)], [0.05, 0.035, 0.0], sides=10,
-                   scale_xy=(1.0, 0.6)), BEAK)
+        mb.add(H(nh.ellipsoid(e, (0.022, 0.024, 0.017), subdivisions=2)), EYE)
+        mb.add(H(nh.ellipsoid(e + Vector((sx * 0.012, -0.004, 0)), (0.008, 0.009, 0.011), subdivisions=1)), PUPIL)
+        mb.add(H(nh.ellipsoid((sx * 0.035, -0.935, 0.36), (0.012, 0.012, 0.014), subdivisions=1)), PUPIL)  # nostril
+    mb.add(H(nh.tube([(0, -0.90, 0.33), (0, -0.95, 0.32), (0, -0.975, 0.30)], [0.05, 0.035, 0.0], sides=10,
+                     scale_xy=(1.0, 0.6))), BEAK)
     for p in hooves:
         mb.add(oriented(tuple(p), (0.034, 0.034, 0.026), segments=10, rings=6,
                         deform=lambda n: 1.0 - 0.3 * max(0.0, -n.z)), HOOF)

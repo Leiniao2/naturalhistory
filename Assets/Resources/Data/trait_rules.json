@@ -11861,7 +11861,7 @@
    ]
   },
   {
-   "species": "chalicotherium_grande",
+   "species": "anisodon_grande",
    "functions": [
     "mimicry",
     "spines",
@@ -16168,7 +16168,7 @@
    "behaviors": []
   },
   {
-   "species": "pambdelurion_whiteleggei",
+   "species": "pambdelurion_whittingtoni",
    "functions": [],
    "behaviors": [
     "antenna_grooming",
@@ -16522,7 +16522,7 @@
    ]
   },
   {
-   "species": "plateosaurus_engelhardti",
+   "species": "plateosaurus_trossingensis",
    "functions": [],
    "behaviors": [
     "food_stealing",
@@ -19239,7 +19239,7 @@
    "behaviors": []
   },
   {
-   "species": "eogyrinus_attheyi",
+   "species": "pholiderpeton_attheyi",
    "functions": [
     "aquatic_larvae"
    ],
@@ -19627,7 +19627,7 @@
    "behaviors": []
   },
   {
-   "species": "pambdelurion_whiteleggei",
+   "species": "pambdelurion_whittingtoni",
    "functions": [
     "exoskeleton",
     "jointed_limbs"
@@ -21473,7 +21473,7 @@
    "behaviors": []
   },
   {
-   "species": "chalicotherium_grande",
+   "species": "anisodon_grande",
    "functions": [
     "antimicrobial_peptides",
     "bilateral_body",
@@ -22758,7 +22758,7 @@
    ]
   },
   {
-   "species": "eogyrinus_attheyi",
+   "species": "pholiderpeton_attheyi",
    "functions": [
     "tail_fin",
     "three_chambered_heart"
@@ -25687,7 +25687,7 @@
    "behaviors": []
   },
   {
-   "species": "pambdelurion_whiteleggei",
+   "species": "pambdelurion_whittingtoni",
    "functions": [
     "antimicrobial_peptides",
     "bilateral_body",
@@ -26078,7 +26078,7 @@
    ]
   },
   {
-   "species": "plateosaurus_engelhardti",
+   "species": "plateosaurus_trossingensis",
    "functions": [
     "tooth_replacement"
    ],
@@ -29903,7 +29903,7 @@
    "behaviors": []
   },
   {
-   "species": "pambdelurion_whiteleggei",
+   "species": "pambdelurion_whittingtoni",
    "functions": [
     "book_gills",
     "exoskeleton",
