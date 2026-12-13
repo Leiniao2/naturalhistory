@@ -19,7 +19,8 @@ namespace NaturalHistory.World
     // earthquakes the animals underground and in the soil. A wildfire has no worst tile: every group
     // on the tiles it burns loses half. Some layers are out of reach (Spared): animals on the wing
     // only feel the winds, meteors and eruptions; the winds don't reach under the ground or the sea,
-    // nor fire under the ground. A group at 0 HP is wiped out.
+    // nor fire under the ground; a rockslide or avalanche only what lives on land (not the sea next
+    // to the slope, nor the seabed or the ground beneath). A group at 0 HP is wiped out.
     //
     // Hard times drive evolution: for each of its groups that lives through the event, a player
     // gains EP (SurvivorPoints, up to MaxPointsPerEvent an event), the human through
@@ -54,23 +55,27 @@ namespace NaturalHistory.World
         }
 
         // Whether `kind` can't reach `g` where it lives: animals on the wing only feel the winds,
-        // meteors and eruptions; the winds don't reach under the ground or the sea, nor fire under the ground
+        // meteors and eruptions; the winds don't reach under the ground or the sea, nor fire under the
+        // ground; slides (rockslides, avalanches) only the land's surface, not the water or below
         public static bool Spared(Phenomenon kind, ColonyGroup g)
         {
             bool winds = kind is Phenomenon.Tornado or Phenomenon.Sandstorm or Phenomenon.Blizzard;
             if (g.Niche == Niche.Air) return !(winds || kind is Phenomenon.Meteor or Phenomenon.Eruption);
+            if (Slide(kind)) return g.Cell == null || g.Cell.IsWater || Niches.LayerOf(g.Niche) == MapLayer.Under;
             return (winds || kind == Phenomenon.Wildfire) && Niches.LayerOf(g.Niche) == MapLayer.Under;
         }
 
+        private static bool Slide(Phenomenon kind) => kind is Phenomenon.Rockslide or Phenomenon.Avalanche;
+
         // Whether `kind` reaches any animal in `layer` (as Spared): the sky only the winds, meteors and
-        // eruptions; under the ground or the sea everything but the winds and fire
+        // eruptions; under the ground or the sea everything but the winds, fire and slides
         public static bool Reaches(Phenomenon kind, MapLayer layer)
         {
             bool winds = kind is Phenomenon.Tornado or Phenomenon.Sandstorm or Phenomenon.Blizzard;
             return layer switch
             {
                 MapLayer.Sky   => winds || kind is Phenomenon.Meteor or Phenomenon.Eruption,
-                MapLayer.Under => !(winds || kind == Phenomenon.Wildfire),
+                MapLayer.Under => !(winds || kind == Phenomenon.Wildfire || Slide(kind)),
                 _              => true,
             };
         }
