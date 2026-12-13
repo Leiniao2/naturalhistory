@@ -14,7 +14,11 @@ namespace NaturalHistory.EditorTools
     // model sized by its span can still be a speck if it is mostly thin arms, fronds or legs (a
     // brittle star, a sea lily). For each model it fills the triangles' silhouette from above, the
     // side and the front on a grid, and keeps the largest: the side of a square that big over the
-    // model's longest dimension (about 0.6 for a compact body, much less for a spidery one).
+    // model's longest dimension (about 0.6 for a compact body, much less for a spidery one). It
+    // also measures the body without the thin parts sticking out of it, for SpeciesColonies.MeshSpan
+    // (Body): along each axis the middle BodyKeep of the surface area, widened back by 1/BodyKeep
+    // (exact for a sphere or a box), so a long antenna, flagellum, tail tip, tentacle or thin legs,
+    // with little surface for their length, fall outside it.
     // Writes Resources/Data/model_visibility.json and Temp/nh_visibility.txt, a list of the species
     // drawn too thin before and how much they are enlarged now (smallest first).
     // Natural History > Measure Model Visibility, or a file Temp/nh_visibility.request (any content).
@@ -36,7 +40,8 @@ namespace NaturalHistory.EditorTools
             catch (System.Exception e) { File.WriteAllText(Report, e.ToString()); }
         }
 
-        [System.Serializable] private class Entry { public string model; public float share; }
+        [System.Serializable] private class Entry { public string model; public float share; public float body; }
+        private const float BodyKeep = 0.8f;
         [System.Serializable] private class FileData { public List<Entry> entries = new(); }
 
         [MenuItem("Natural History/Measure Model Visibility")]
@@ -52,7 +57,7 @@ namespace NaturalHistory.EditorTools
                 if (mesh == null) continue;
                 float share = Share(mesh);
                 shares[model] = share;
-                file.entries.Add(new Entry { model = model, share = Mathf.Round(share * 1000f) / 1000f });
+                file.entries.Add(new Entry { model = model, share = Mathf.Round(share * 1000f) / 1000f, body = Mathf.Round(Body(mesh) * 1000f) / 1000f });
             }
             File.WriteAllText(DataPath, JsonUtility.ToJson(file, true));
             AssetDatabase.ImportAsset(DataPath);
@@ -70,7 +75,7 @@ namespace NaturalHistory.EditorTools
                 int count = 3;
                 float span = SpeciesColonies.MemberSpan(def, mesh, style, age, ref count, out float boost);
                 var size = mesh.bounds.size;
-                float meshSpan = style is ColonyStyle.Drift or ColonyStyle.Swarm ? Mathf.Max(size.x, size.y, size.z) : Mathf.Max(size.x, size.z);
+                float meshSpan = SpeciesColonies.MeshSpan(def, mesh);
                 float longest = Mathf.Max(size.x, size.y, size.z);
                 float visible = span * shares[def.model] * longest / Mathf.Max(meshSpan, 1e-6f);
                 rows.Add((visible / boost, $"{def.id,-36} {style,-6} share {shares[def.model]:0.00}  span {span / boost:0.00} -> {span:0.00}  silhouette {visible / boost:0.00} -> {visible:0.00} cells" + (boost > 1f ? $"  (x{boost:0.0})" : "")));
@@ -80,6 +85,43 @@ namespace NaturalHistory.EditorTools
             foreach (var r in rows.OrderBy(r => r.visible)) sb.AppendLine(r.line);
             File.WriteAllText(Report, sb.ToString());
             Debug.Log($"[ModelVisibility] Measured {shares.Count} models → {DataPath}; report in {Report}");
+        }
+
+        // The longest side of the body without thin parts sticking out (see above), over the longest
+        // dimension
+        public static float Body(Mesh mesh)
+        {
+            var verts = mesh.vertices;
+            var tris = mesh.triangles;
+            var size = mesh.bounds.size;
+            float longest = Mathf.Max(size.x, size.y, size.z);
+            if (longest <= 0f || tris.Length == 0) return 1f;
+            var items = new List<(Vector3 c, float a)>(tris.Length / 3);
+            float total = 0f;
+            for (int t = 0; t < tris.Length; t += 3)
+            {
+                Vector3 a = verts[tris[t]], b = verts[tris[t + 1]], c = verts[tris[t + 2]];
+                float area = Vector3.Cross(b - a, c - a).magnitude * 0.5f;
+                if (area <= 0f) continue;
+                items.Add(((a + b + c) / 3f, area));
+                total += area;
+            }
+            if (total <= 0f) return 1f;
+            float cut = (1f - BodyKeep) * 0.5f * total, best = 0f;
+            for (int axis = 0; axis < 3; axis++)
+            {
+                items.Sort((p, q) => p.c[axis].CompareTo(q.c[axis]));
+                float run = 0f, lo = items[0].c[axis], hi = items[^1].c[axis];
+                bool loSet = false;
+                foreach (var (c, a) in items)
+                {
+                    run += a;
+                    if (!loSet && run >= cut) { lo = c[axis]; loSet = true; }
+                    if (run >= total - cut) { hi = c[axis]; break; }
+                }
+                best = Mathf.Max(best, Mathf.Min((hi - lo) / BodyKeep, size[axis]));
+            }
+            return Mathf.Clamp01(best / longest);
         }
 
         // The largest of the three silhouettes, as the side of a square of that area, over the

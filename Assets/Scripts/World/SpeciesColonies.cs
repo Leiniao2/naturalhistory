@@ -103,7 +103,7 @@ namespace NaturalHistory.World
         // Cambrian trilobite reads clearly next to Anomalocaris, and the zoom shrinks smoothly over
         // all thirteen periods, from EarlyAgeZoom in the Ediacaran to LateAgeZoom in the Quaternary
         // (AgeZoom). Zoomed-in groups show fewer members.
-        private const float EarlyAgeZoom         = 5f;
+        private const float EarlyAgeZoom         = 2.5f;
         private const float LateAgeZoom          = 1f;
         private const GeologicalAge ZoomFadeFrom = GeologicalAge.Ediacaran;
         private const GeologicalAge ZoomFadeTo   = GeologicalAge.Quaternary;
@@ -174,7 +174,7 @@ namespace NaturalHistory.World
         private const float EelWave   = 0.55f;
         private const float ThrashWave = 0.75f; // nematodes (Drift with mapUndulate)
         // A resting snake's coil (fractions of its length): inner radius, ring spacing, head held up
-        private static readonly Vector4 SnakeCoil = new(1f, 0.06f, 0.055f, 0.07f);
+        public static readonly Vector4 SnakeCoil = new(1f, 0.06f, 0.055f, 0.07f);
 
         // Swimmers driven by the tail (fish, sharks, ichthyosaurs, mosasaurs...): the same body wave,
         // but under one wavelength long and growing steeply toward the tail (_UndulateBody.w > 1), so
@@ -852,7 +852,7 @@ namespace NaturalHistory.World
 
         // A protist's mesh with its flagella and cilia marked so they beat, a cephalopod's with its
         // arms and tentacles marked so they writhe (FlagellaMeshes)
-        private static Mesh LoadMesh(SpeciesDefinition def) => LoadMesh(def, def.model);
+        public static Mesh LoadMesh(SpeciesDefinition def) => LoadMesh(def, def.model);
 
         // ...its female's (species.json femaleModel), prepared the same way; null if it has none
         private static Mesh FemaleMesh(SpeciesDefinition def) =>
@@ -982,11 +982,16 @@ namespace NaturalHistory.World
             if (flier && def.sizeCm >= LargeFlierCm) count = 1;
             float zoom = AgeZoom(age);
             count = Mathf.Max(1, Mathf.RoundToInt(count / Mathf.Sqrt(zoom))); // bigger members, fewer of them
-            float memberSpan = LengthSpan(def) * zoom;
+            // a snake (or worm) by its resting coil: the coil is sized as an animal as long as the coil
+            // is wide, and the snake drawn as long as that coil takes (not a snail, slithering too)
+            bool coiled = Coils(def, style) && Elongated(mesh);
+            float coilShare = coiled ? CoilShare : 1f;
+            float memberSpan = LengthSpan(def, coilShare) * zoom;
             memberSpan = Mathf.Min(memberSpan, MaxSpan);
             // wider than a tile: fewer of them, so the group doesn't pile up
             if (memberSpan > TileSpan) count = Mathf.Max(1, Mathf.RoundToInt(count * TileSpan / memberSpan));
             memberSpan = Mathf.Max(memberSpan, MinSpan);
+            if (coiled) { boost = 1f; return memberSpan / coilShare; } // the coil reads as it is
             // slender bodies: enlarged until their silhouette reads (fewer members for it, as above)
             boost = Slender(def, mesh) ? VisibleBoost(def, mesh, style, memberSpan, MinVisibleSpan) : 1f;
             if (boost > 1f)
@@ -1002,14 +1007,21 @@ namespace NaturalHistory.World
         // Map size from real length before the age's zoom: the cube root of length, anything under
         // MinLengthCm (microbes, mites, tiny worms) counted as that long
         private const float MinLengthCm = 1f;
-        private static float LengthSpan(SpeciesDefinition def) =>
-            SizeSpanPerMetre * Mathf.Pow(Mathf.Max(def.sizeCm, MinLengthCm) / 100f, 1f / 3f);
+        // (`share`: of its length, a coiled snake's coil)
+        private static float LengthSpan(SpeciesDefinition def, float share = 1f) =>
+            SizeSpanPerMetre * Mathf.Pow(Mathf.Max(def.sizeCm * share, MinLengthCm) / 100f, 1f / 3f);
 
         // Whether `def` is slender enough to be enlarged for its silhouette (SlenderElongation)
         private static bool Slender(SpeciesDefinition def, Mesh mesh)
         {
             if (string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase)) return true;
             if (def.mapUndulate && !Evolution.EvolutionData.TagsOf(def).Contains("Vertebrate")) return true;
+            return Elongated(mesh);
+        }
+
+        // Whether a model is long and thin: its longest side SlenderElongation times its middle one
+        private static bool Elongated(Mesh mesh)
+        {
             if (mesh == null) return false;
             var size = mesh.bounds.size;
             float a = size.x, b = size.y, c = size.z;
@@ -1024,39 +1036,63 @@ namespace NaturalHistory.World
         {
             if (mesh == null || !Visibility.TryGetValue(def.model ?? "", out float share) || share <= 0f) return 1f;
             var size = mesh.bounds.size;
-            float meshSpan = MeshSpan(def, size, style is ColonyStyle.Drift or ColonyStyle.Swarm);
+            float meshSpan = MeshSpan(def, mesh);
             float longest = Mathf.Max(size.x, size.y, size.z);
             if (meshSpan <= 0f) return 1f;
             float visible = span * share * longest / meshSpan;
             return visible >= least ? 1f : Mathf.Min(least / visible, MaxVisibleBoost);
         }
 
-        // What of a model's size is the species' sizeCm: the longest side for microbes and swarms,
-        // the footprint for the rest, but the height for animals standing upright (mapUpright: a
-        // person's size is their height, and their footprint, a shoulder's width, made them giants)
-        private static float MeshSpan(SpeciesDefinition def, Vector3 size, bool anyAxis) =>
-            anyAxis ? Mathf.Max(size.x, size.y, size.z) : def.mapUpright ? size.y : Mathf.Max(size.x, size.z);
+        // What of a model's size is the species' sizeCm: the longest side of its body, the height
+        // where it stands taller than it is long (a person, a sea pen, a tall tube), so tall models
+        // aren't blown up to a giant height; the body without thin parts sticking out (Model
+        // Visibility's body share: antennae, tails, tentacles, splayed legs), a protist's cell without
+        // its flagella and cilia (FlagellaMeshes.CellSize), which would otherwise take most of the
+        // length and leave the body a speck
+        public static float MeshSpan(SpeciesDefinition def, Mesh mesh)
+        {
+            var cell = FlagellaMeshes.CellSize(mesh);
+            if (cell != Vector3.zero) return Mathf.Max(cell.x, cell.y, cell.z);
+            var size = mesh.bounds.size;
+            float longest = Mathf.Max(size.x, size.y, size.z);
+            return def != null && BodyShares.TryGetValue(def.model ?? "", out float body) ? longest * Mathf.Min(body, 1f) : longest;
+        }
+
+        // A snake rests coiled up (ColonyGroup, the shader's flat spiral of SnakeCoil): how wide the
+        // coil is, as a share of its length (the spiral's outer diameter)
+        private static float CoilShare => 2f * Mathf.Sqrt(SnakeCoil.y * SnakeCoil.y + SnakeCoil.z / Mathf.PI);
+        public static bool Coils(SpeciesDefinition def, ColonyStyle style) =>
+            style == ColonyStyle.Ground && string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase);
 
         // Data/model_visibility.json: per model, the side of a square as big as its largest
-        // silhouette (from above, the side or the front) over its longest dimension
-        [System.Serializable] private class VisibilityEntry { public string model; public float share; }
+        // silhouette (from above, the side or the front) over its longest dimension (share), and the
+        // longest side of its body without thin parts sticking out (antennae, tails, tentacles, legs
+        // splayed wide) over its longest dimension (body; MeshSpan)
+        [System.Serializable] private class VisibilityEntry { public string model; public float share; public float body; }
         [System.Serializable] private class VisibilityFile { public List<VisibilityEntry> entries = new(); }
-        private static Dictionary<string, float> visibility;
+        private static Dictionary<string, float> visibility, bodyShares;
         private static Dictionary<string, float> Visibility
         {
             get
             {
                 if (visibility != null) return visibility;
                 visibility = new Dictionary<string, float>();
+                bodyShares = new Dictionary<string, float>();
                 foreach (var file in ContentPacks.Layers<VisibilityFile>("Data/model_visibility")) // the base game's, then the packs'
                 {
                     var before = new HashSet<string>(visibility.Keys);
-                    foreach (var e in file.entries ?? new List<VisibilityEntry>()) if (!before.Contains(e.model)) visibility[e.model] = e.share;
+                    foreach (var e in file.entries ?? new List<VisibilityEntry>())
+                    {
+                        if (before.Contains(e.model)) continue;
+                        visibility[e.model] = e.share;
+                        if (e.body > 0f) bodyShares[e.model] = e.body;
+                    }
                 }
                 return visibility;
             }
         }
-        public static void ForgetVisibility() => visibility = null; // after the scan rewrites the file
+        private static Dictionary<string, float> BodyShares { get { _ = Visibility; return bodyShares; } }
+        public static void ForgetVisibility() => visibility = bodyShares = null; // after the scan rewrites the file
 
         // Returns the size of one member on its tile (in cells), before any enlarging for its silhouette.
         private float BuildColony(HexCell cell, SpeciesDefinition def, Mesh mesh, ColonyStyle style, System.Random rng, Players.Player owner = null)
@@ -1065,8 +1101,8 @@ namespace NaturalHistory.World
             var (count, memberSpan, colonyRadius) = Layouts[style];
             memberSpan = MemberSpan(def, mesh, style, grid.DisplayedAge, ref count, out float boost);
             // a snake rests coiled up (see ColonyGroup), so it takes the room of its coil, not its length
-            bool coiled = style == ColonyStyle.Ground && string.Equals(def.mapGait, "Slither", System.StringComparison.OrdinalIgnoreCase);
-            float footprint = coiled ? memberSpan * 0.3f : memberSpan;
+            bool coiled = Coils(def, style);
+            float footprint = coiled ? memberSpan * CoilShare : memberSpan;
             colonyRadius = Mathf.Max(colonyRadius, footprint * 0.7f); // big animals need room
             var root = new GameObject($"Colony_{def.id}").transform;
             root.SetParent(cell.transform, false);
@@ -1078,12 +1114,9 @@ namespace NaturalHistory.World
             groups.Add(group);
             Occupy(group);
 
-            // Microbes and swarms are sized by their longest dimension; everything else by its
-            // footprint, so hanging tentacles or tall poses don't shrink the animal; upright ones by
-            // their height (MeshSpan).
+            // Sized by the model's longest side (protists by their cell alone: MeshSpan)
             var size = mesh.bounds.size;
-            bool anyAxis = style is ColonyStyle.Drift or ColonyStyle.Swarm;
-            float meshSpan = MeshSpan(def, size, anyAxis);
+            float meshSpan = MeshSpan(def, mesh);
             float schoolSpeed = rng.NextDouble() < 0.5 ? 0.18f : -0.18f; // Swim: radians per second
             float halfSpan = Mathf.Max(-mesh.bounds.min.x, mesh.bounds.max.x);
             // a flier modelled sitting on its perch (a kingfisher on its stump, a beetle on the ground

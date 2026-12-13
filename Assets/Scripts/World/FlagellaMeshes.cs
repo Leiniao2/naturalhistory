@@ -37,6 +37,7 @@ namespace NaturalHistory.World
         private static readonly Dictionary<Mesh, Mesh> cache = new(), armCache = new();
         private static readonly Dictionary<Mesh, float> rates = new();
         private static readonly Dictionary<Mesh, Vector3> ways = new();
+        private static readonly Dictionary<Mesh, Vector3> cells = new();
 
         public static bool Beats(Mesh mesh) => Rate(mesh) > 0f;
 
@@ -48,6 +49,11 @@ namespace NaturalHistory.World
         // swims along it, flagella first or (pushed, as a choanoflagellate) flagella behind
         // (ColonyGroup.Microbes)
         public static Vector3 Way(Mesh mesh) => mesh != null && ways.TryGetValue(mesh, out var w) ? w : Vector3.zero;
+
+        // How big the cell is without its flagella and cilia (object space; everything but the beating
+        // parts), for sizing it on the map by its body (SpeciesColonies.MeshSpan); zero for a mesh
+        // with nothing marked, or a cephalopod's
+        public static Vector3 CellSize(Mesh mesh) => mesh != null && cells.TryGetValue(mesh, out var s) ? s : Vector3.zero;
 
         // The mesh with its flagella marked, or the mesh itself if it has none (or can't be read)
         public static Mesh For(Mesh source) => Marked(source, cache, false);
@@ -191,6 +197,17 @@ namespace NaturalHistory.World
             var way = Vector3.zero;
             if (!coat) foreach (var l in limbs) way += l.axis * l.length;
             ways[mesh] = way.sqrMagnitude > 1e-8f ? way.normalized : lengthwise;
+            if (!arms)
+            {
+                bool any = false;
+                var rest = new Bounds();
+                for (int i = 0; i < n; i++)
+                {
+                    if (flex[i].z > 0f || side[i] != Vector3.zero) continue; // a flagellum or cilium
+                    if (!any) { rest = new Bounds(verts[i], Vector3.zero); any = true; } else rest.Encapsulate(verts[i]);
+                }
+                if (any) cells[mesh] = rest.size;
+            }
             return mesh;
         }
     }

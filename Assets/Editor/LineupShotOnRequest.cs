@@ -56,7 +56,7 @@ namespace NaturalHistory.EditorTools
                 foreach (var id in args.Skip(1))
                 {
                     var d = GameDataLoader.GetSpecies(id);
-                    var m = d != null ? Resources.Load<GameObject>(d.model)?.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;
+                    var m = d != null ? SpeciesColonies.LoadMesh(d) : null;
                     if (m == null || !System.Enum.TryParse(d.mapStyle, true, out ColonyStyle s)) continue;
                     int c = 3;
                     step = Mathf.Max(step, SpeciesColonies.MemberSpan(d, m, s, age, ref c) * 1.3f);
@@ -79,15 +79,13 @@ namespace NaturalHistory.EditorTools
                 t.AddComponent<MeshRenderer>().sharedMaterial = material;
 
                 var def = GameDataLoader.GetSpecies(args[i + 1]);
-                var mesh = def != null ? Resources.Load<GameObject>(def.model)?.GetComponentInChildren<MeshFilter>()?.sharedMesh : null;
+                var mesh = def != null ? SpeciesColonies.LoadMesh(def) : null;
                 if (mesh == null) { log.WriteLine($"  {args[i + 1]}: no species or mesh"); continue; }
                 if (!System.Enum.TryParse(def.mapStyle, true, out ColonyStyle style)) style = ColonyStyle.Drift;
                 int count = 3;
                 float span = SpeciesColonies.MemberSpan(def, mesh, style, age, ref count);
                 var size = mesh.bounds.size;
-                // as SpeciesColonies.MeshSpan
-                float meshSpan = style is ColonyStyle.Drift or ColonyStyle.Swarm ? Mathf.Max(size.x, size.y, size.z)
-                               : def.mapUpright ? size.y : Mathf.Max(size.x, size.z);
+                float meshSpan = SpeciesColonies.MeshSpan(def, mesh);
                 float scale = span / Mathf.Max(meshSpan, 1e-5f);
                 var go = new GameObject(def.id) { hideFlags = HideFlags.DontSave };
                 go.transform.SetParent(root.transform, false);
@@ -100,6 +98,11 @@ namespace NaturalHistory.EditorTools
                 var block = new MaterialPropertyBlock();
                 block.SetVector("_Creature", SpeciesColonies.CreatureFlags(mesh));
                 SpeciesDetail.ApplyNormalMap(block, def, SpeciesDetail.Strength(def));
+                if (SpeciesColonies.Coils(def, style)) // a snake in its resting coil, as on the map
+                {
+                    block.SetVector("_Coil", SpeciesColonies.SnakeCoil);
+                    block.SetVector("_UndulateBody", new Vector4(mesh.bounds.min.z, mesh.bounds.max.z, 1.5f, 0.2f));
+                }
                 mr.SetPropertyBlock(block);
                 tallest = Mathf.Max(tallest, size.y * scale);
                 log.WriteLine(string.Format(CultureInfo.InvariantCulture, "  {0} ({1}, {2} cm, {3}): {4:F2} cells, {5} in a group",

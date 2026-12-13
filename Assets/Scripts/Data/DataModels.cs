@@ -243,7 +243,6 @@ namespace NaturalHistory.Data
         public string femaleFlightModel; // optional: the female's flightModel
         public float femaleMapHip;    // the female's mapHip, where her model's height differs from the male's in shape (no train, no antlers); 0 = mapHip
         public float mapRear;         // snakes: the share of the body reared straight up while resting (cobras; MapFeatureFlap.cginc); 0 = head barely raised
-        public bool mapUpright;       // stands upright (hominins): sizeCm is its height, and the model is sized by it (SpeciesColonies.MeshSpan)
         public bool mapGlide;         // Ground fliers that only glide (Coelurosauravus, Draco-like lizards): walk on level ground and uphill, glide down to lower tiles, never beat their wings
         public string mapStyle;       // ColonyStyle name: Drift, Fixed, Float, Ground, Soar, Swarm, Swim (default Drift)
         public string mapGait;        // Ground only: Walk (default), Hop, Slither or Run (gallops when travelling)
