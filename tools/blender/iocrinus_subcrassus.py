@@ -19,4 +19,4 @@ import nh_model as nh  # noqa: E402
 import nh_ord_echino as ec  # noqa: E402
 
 if __name__ == "__main__":
-    nh.run(lambda: ec.crinoid("IocrinusSubcrassus", forks=2, stem_h=0.9, stem_r=0.045, arm_len=0.85, spread=0.75, cup_h=0.15), "IocrinusSubcrassus", **ec.VIEWS)
+    nh.run(lambda: ec.crinoid("IocrinusSubcrassus", forks=2, stem_h=0.9, stem_r=0.045, arm_len=0.85, spread=0.75, cup_h=0.15, mud=None), "IocrinusSubcrassus", **ec.VIEWS)

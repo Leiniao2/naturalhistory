@@ -47,7 +47,7 @@ def raisin(rng, L):
 def build():
     rng = random.Random(12)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.7)
+    # the animals only: no mat or sand patch under them
     spots = []
     while len(spots) < 8:
         a, rr = rng.uniform(0, math.tau), rng.uniform(0, 0.5)

@@ -52,7 +52,8 @@ def mud_patch(mb, radius, colors, seed=3):
 def cystoid(name, radius=0.5, plate=(0.84, 0.60, 0.34), plate_dark=(0.62, 0.40, 0.20),
             suture=(0.36, 0.22, 0.12), rhomb=(0.30, 0.18, 0.10), mud=((0.36, 0.34, 0.30), (0.50, 0.47, 0.41))):
     mb = nh.MeshBuilder()
-    mud_patch(mb, radius * 1.5, mud)
+    if mud:  # mud=None leaves out the sediment patch (the animal only)
+        mud_patch(mb, radius * 1.5, mud)
     rnd = random.Random(7)
     seeds = []
     sb = bmesh.new()

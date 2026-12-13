@@ -66,7 +66,7 @@ def build():
         low = out * rng.uniform(0.09, 0.14) + twist * 2 + Vector((0, 0, LIFT * 0.1))
         tip = out * rng.uniform(0.2, 0.34) + twist * 3 + Vector((0, 0, rng.uniform(-0.005, 0.01)))
         nds.spicule(mb, [top, mid, low, tip], rng.uniform(0.008, 0.011), SPIC_BASE, SPIC_TIP)
-    return nds.finish(mb, "Diagoniella", rng, mud=(0.28, 0.5), mud_count=6)
+    return nds.finish(mb, "Diagoniella", rng, mud=None)  # the sponge only, no mud lumps
 
 
 if __name__ == "__main__":

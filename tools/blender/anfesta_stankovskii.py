@@ -49,7 +49,7 @@ def color(r, th, co):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.75)
+    # the animals only: no mat or sand patch under them
     for x, y, R, yaw in [(-0.1, 0.05, 0.38, 0), (0.42, -0.28, 0.22, 50), (-0.45, -0.38, 0.17, 100)]:
         d = ep.polar_disc(R, lambda r, th, R=R: height(r, th) * R / 0.38, color, rings=22, segs=72)
         ep.place(d[0], x, y, yaw)

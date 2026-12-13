@@ -20,4 +20,4 @@ import nh_model as nh  # noqa: E402
 import nh_ord_echino as ec  # noqa: E402
 
 if __name__ == "__main__":
-    nh.run(lambda: ec.cystoid("EchinosphaeritesAurantium"), "EchinosphaeritesAurantium", **ec.VIEWS)
+    nh.run(lambda: ec.cystoid("EchinosphaeritesAurantium", mud=None), "EchinosphaeritesAurantium", **ec.VIEWS)

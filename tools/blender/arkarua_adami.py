@@ -44,7 +44,7 @@ def color(r, th, co):
 def build():
     rng = random.Random(2)
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.7)
+    # the animals only: no mat or sand patch under them
     for x, y, R in [(0, 0, 0.22), (0.4, 0.15, 0.16), (-0.36, 0.2, 0.15), (0.12, -0.42, 0.14), (-0.3, -0.32, 0.12)]:
         d = ep.polar_disc(R, lambda r, th, R=R: height(r, th) * R, color, rings=18, segs=60)
         ep.place(d[0], x, y, rng.uniform(0, 72))

@@ -57,7 +57,7 @@ def pyramid(H, R):
 
 def build():
     mb = nh.MeshBuilder()
-    ep.mat(mb, 0.6)
+    # the animals only: no mat or sand patch under them
     for x, y, H, R, yaw, lean in [(0, 0.05, 1.2, 0.28, 0, 5), (0.36, -0.2, 0.8, 0.19, 20, -10), (-0.33, -0.15, 0.6, 0.14, 40, 12)]:
         p = pyramid(H, R)
         ep.place(p[0], x, y, yaw, lean, z=-0.04)
