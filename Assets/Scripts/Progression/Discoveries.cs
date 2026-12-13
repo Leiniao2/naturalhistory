@@ -131,9 +131,14 @@ namespace NaturalHistory.Progression
             if (g == null || g.Owner != human || human == null || g.Cell == null || from == null || grid == null || SpeciesColonies.SafariMode) return;
             if (baselineDue || Time.unscaledTime < baselineUntil) return; // still the opening
             if (TurnManager.Restoring) return; // a save being put back: nothing is found by it
-            int bonus = Abilities.VisionBonus(g) + TraitBonuses.Effects(g).vision; // as FogOfWar.Vision(g), so only the new ring counts
-            var before = new HashSet<HexCell>(grid.GetCellsInRange(from, FogOfWar.Vision(g.Definition, from, !g.CanMove) + bonus));
-            var fresh = grid.GetCellsInRange(g.Cell, FogOfWar.Vision(g)).Where(c => c != null && !before.Contains(c)).ToList();
+            // the sight's radius as FogOfWar.Refresh draws it (Vision - 1), so only the new ring counts and
+            // nothing is found beyond what the fog shows; the fog brought up to date first, and only tiles
+            // it shows count (not those under ink)
+            int bonus = Abilities.VisionBonus(g) + TraitBonuses.Effects(g).vision; // as FogOfWar.Vision(g)
+            var before = new HashSet<HexCell>(grid.GetCellsInRange(from, FogOfWar.Vision(g.Definition, from, !g.CanMove) + bonus - 1));
+            FogOfWar.Instance?.Refresh(grid);
+            var fresh = grid.GetCellsInRange(g.Cell, FogOfWar.Vision(g) - 1)
+                .Where(c => c != null && !before.Contains(c) && FogOfWar.IsVisible(c)).ToList();
             if (fresh.Count > 0) Scan(g, fresh);
         }
 
