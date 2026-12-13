@@ -37779,6 +37779,26 @@
   {
    "k": "Plankton",
    "v": "Plancton"
+  },
+  {
+   "k": "Turn log",
+   "v": "Journal du tour"
+  },
+  {
+   "k": "Nothing has happened yet",
+   "v": "Rien ne s'est encore passé"
+  },
+  {
+   "k": "Your {0} acquired {1}",
+   "v": "Votre {0} a acquis {1}"
+  },
+  {
+   "k": "Discovered: {0}",
+   "v": "Découverte : {0}"
+  },
+  {
+   "k": "The {0} begins",
+   "v": "Le {0} commence"
   }
  ]
 }

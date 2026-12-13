@@ -95,6 +95,7 @@ namespace NaturalHistory.World
 
         // A work built, taken or lost, for the human player to hear about (the message and where)
         public static event Action<string, HexCell> Reported;
+        public static event Action<Biowork> Built; // any player's (the turn log)
         public event Action Changed;
 
         private const float MaxShelter = 0.6f;
@@ -355,9 +356,11 @@ namespace NaturalHistory.World
                 if (owner != null) EvolutionManager.Instance?.RemoveCopy(group);
                 SpeciesColonies.Instance?.DespawnColony(group);
             }
-            Add(new Biowork(def, col, row) { Cell = cell, Owner = owner, Builder = group.Definition });
+            var work = new Biowork(def, col, row) { Cell = cell, Owner = owner, Builder = group.Definition };
+            Add(work);
             Territory.TerritoryManager.Instance?.Refresh();
             Changed?.Invoke();
+            Built?.Invoke(work);
             message = owner != null && owner.IsHuman ? Loc.F("{0} built: {1}", Loc.T(def.name), Effects(def)) : null;
             return true;
         }
@@ -534,7 +537,7 @@ namespace NaturalHistory.World
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() { all = null; bySpecies.Clear(); Reported = null; }
+        private static void ResetStatics() { all = null; bySpecies.Clear(); Reported = null; Built = null; }
 
         private void Awake() => Instance = this;
 

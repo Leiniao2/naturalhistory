@@ -3392,3 +3392,114 @@
     height: 223px;
     -unity-background-scale-mode: scale-to-fit;
 }
+
+/* ---------- Turn log (TurnLogPanel): under the faction list, one line per event with a picture ---------- */
+
+.turn-log {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 320px;
+    padding: 8px 8px 8px 10px;
+    background-image: url("Frames/hud.png");
+    -unity-slice-left: 20;
+    -unity-slice-right: 20;
+    -unity-slice-top: 20;
+    -unity-slice-bottom: 20;
+    -unity-slice-scale: 0.5px;
+}
+
+.turn-log-head {
+    margin: 0;
+    padding: 0 2px 4px 2px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+    color: rgb(242, 226, 178);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.turn-log-head:hover {
+    color: rgb(255, 240, 200);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.turn-log-list {
+    max-height: 360px;
+}
+
+.turn-log-turn {
+    margin: 6px 0 3px 2px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(222, 192, 124);
+}
+
+.turn-log-row {
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 4px 0;
+    padding: 3px 4px;
+    border-radius: 5px;
+    background-color: rgba(28, 36, 30, 0.55);
+    border-left-width: 2px;
+    border-left-color: rgba(110, 130, 100, 0.6);
+}
+
+.turn-log-row.mine {
+    border-left-color: rgb(240, 210, 110);
+}
+
+.turn-log-row-place:hover {
+    background-color: rgba(52, 70, 54, 0.9);
+}
+
+.turn-log-pic {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    margin-right: 8px;
+    border-radius: 5px;
+    background-color: rgba(10, 14, 12, 0.8);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.turn-log-text {
+    flex-shrink: 1;
+    flex-grow: 1;
+    white-space: normal;
+    font-size: 13px;
+    color: rgb(235, 232, 220);
+}
+
+.turn-log-empty {
+    margin: 4px 2px;
+    font-size: 13px;
+    -unity-font-style: italic;
+    color: rgb(170, 185, 165);
+}
+
+/* folded (the usual state): just a button like a faction chip */
+.turn-log.folded {
+    width: auto;
+    padding: 0;
+    background-image: none;
+}
+
+.turn-log.folded .turn-log-head {
+    height: 34px;
+    padding: 0 14px 0 12px;
+    font-size: 15px;
+    background-image: url("Frames/hud.png");
+    -unity-slice-left: 20;
+    -unity-slice-right: 20;
+    -unity-slice-top: 20;
+    -unity-slice-bottom: 20;
+    -unity-slice-scale: 0.5px;
+}
+
+.turn-log.folded .turn-log-head:hover {
+    background-image: url("Frames/hud-hover.png");
+}

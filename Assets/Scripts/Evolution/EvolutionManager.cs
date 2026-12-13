@@ -69,6 +69,7 @@ namespace NaturalHistory.Evolution
 
         // Copies, items or focus changed
         public event Action Changed;
+        public static event Action<Player, SpeciesDefinition, SpeciesDefinition, HexCell> Evolved; // any player's: owner, from, into, where (the turn log)
 
         public string FocusSpecies { get; private set; } // whose trees the Functions / Behaviors panels show
         public IReadOnlyList<OwnedCopy> Copies => copies;
@@ -802,6 +803,7 @@ namespace NaturalHistory.Evolution
             Focus(link.to);
             TerritoryManager.Instance?.Refresh();
             Debug.Log($"[Evolution] {owner?.Name}: a {origin.commonName} evolved into a {target.commonName}");
+            Evolved?.Invoke(owner, origin, target, cell);
             message = Loc.F("Your {0} evolved into a {1}", Loc.T(origin.commonName), Loc.T(target.commonName));
             var left = leftF.Select(id => ItemName(true, id)).Concat(leftB.Select(id => ItemName(false, id))).ToList();
             if (left.Count > 0)

@@ -48,6 +48,8 @@ namespace NaturalHistory.World
 
         public static event Action<string, HexCell> Reported; // what happened, for the toast (fights the human player's animals are in)
         public static event Action Fought;                     // any fight or loss (health changed)
+        public static event Action<string, HexCell, SpeciesDefinition> Logged; // just before Reported, with the other animal in it, or your own lost one (the turn log's picture)
+        private static ColonyGroup about; // that animal, for the fight or loss being reported
 
         private static float Size(ColonyGroup g) => Mathf.Max(g?.Definition?.sizeCm ?? 1f, 0.0001f);
 
@@ -313,6 +315,7 @@ namespace NaturalHistory.World
             bool roll = AnimalActions.TakeRoll(attacker); // a death roll (AnimalActions)
             AnimalActions.Reveal(attacker); // attacking gives a camouflaged animal away
             if (attacker == null || defender == null) return;
+            about = attacker.Owner != null && attacker.Owner.IsHuman ? defender : attacker;
             defender.LastAttacker = attacker; // it remembers (wild groups strike back)
             defender.LastAttackedTurn = Core.TurnManager.Instance != null ? Core.TurnManager.Instance.CurrentTurn : 0;
             string A = Loc.T(attacker.Definition.commonName), D = Loc.T(defender.Definition.commonName);
@@ -552,13 +555,15 @@ namespace NaturalHistory.World
         {
             Debug.Log($"[Combat] {message}");
             Fought?.Invoke();
+            if (shown) Logged?.Invoke(message, cell, about?.Definition); // first: the turn log notes its picture before the toast's copy of it
             if (shown) Reported?.Invoke(message, cell);
+            about = null;
         }
 
         // A loss outside a fight (unsuited ground, TerrainStress), for the toast if it is the human's animal
         public static void ReportFor(ColonyGroup g, string message)
         {
-            if (g?.Owner != null && g.Owner.IsHuman) Report(message, g.Cell);
+            if (g?.Owner != null && g.Owner.IsHuman) { about = g; Report(message, g.Cell); }
             else Fought?.Invoke();
         }
 
@@ -648,6 +653,7 @@ namespace NaturalHistory.World
                 var cell = g.Cell;
                 bool yours = g.Owner != null && g.Owner.IsHuman;
                 Destroy(g);
+                about = g;
                 if (yours) Report(fed && poisoned ? Loc.F("Your {0} died of poison", name)
                                 : fed && unsuited > 0f ? Loc.F("Your {0} died on ground it isn't made for", name)
                                 : fed && stung > 0f && by != null ? Loc.F("Your {0} was caught in a {1}", name, Loc.T(by.Definition.name))

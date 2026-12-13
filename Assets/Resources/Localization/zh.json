@@ -41955,6 +41955,26 @@
   {
    "k": "Plankton",
    "v": "浮游生物"
+  },
+  {
+   "k": "Turn log",
+   "v": "回合日志"
+  },
+  {
+   "k": "Nothing has happened yet",
+   "v": "还没有发生任何事"
+  },
+  {
+   "k": "Your {0} acquired {1}",
+   "v": "你的{0}获得了{1}"
+  },
+  {
+   "k": "Discovered: {0}",
+   "v": "发现：{0}"
+  },
+  {
+   "k": "The {0} begins",
+   "v": "{0}开始了"
   }
  ]
 }

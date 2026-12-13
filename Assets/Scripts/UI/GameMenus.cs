@@ -42,6 +42,7 @@ namespace NaturalHistory.UI
         private MiniMap miniMap;
         private MainMenu mainMenu;
         private IntroVideo intro;
+        private TurnLogPanel turnLog;
         private bool slotsAreForSaving;
         private bool turnEnded;          // the turn just begun follows End Turn, not a load
         private int autosaveFrame = -1;  // frame to autosave on, once the new turn has settled
@@ -121,11 +122,17 @@ namespace NaturalHistory.UI
             agePanel     = new AgePanel(root);
             climateHud   = new ClimateHud(root);
             playersPanel = new PlayersPanel(root);
+            turnLog      = new TurnLogPanel(root, () => mainMenu != null && mainMenu.InGame,
+                                            cell => { if (cameraController != null && cell != null) cameraController.CenterOn(cell.transform.position); });
             adminPanel   = new AdminPanel(root);
             unitPanel    = new UnitPanel(root);
             attackPreview = new AttackPreview(root);
             // over a redraw within a period the notice goes on the screen covering it, else in a toast
-            climateNotice = new ClimateNotice(m => { if (loading.Covering) loading.Describe(m, climateNotice.Picture); else ShowToast(m, 8f); },
+            climateNotice = new ClimateNotice(m =>
+                                              {
+                                                  turnLog.Note(string.IsNullOrEmpty(climateNotice.Picture) ? null : Resources.Load<Texture2D>("UI/Changes/" + climateNotice.Picture));
+                                                  if (loading.Covering) { turnLog.Add(m); loading.Describe(m, climateNotice.Picture); } else Notify(m, 8f);
+                                              },
                                               () => loading != null && loading.IsOpen && !loading.Covering);
             unitCycle    = new UnitCycle(root);
             animalPanel  = new AnimalPanel(root);
@@ -148,8 +155,8 @@ namespace NaturalHistory.UI
             MovePathView.MapCovered = () => AnyModalOpen() || PointerOverUI(); // no map hover tips through the panels
             unitPanel.OpenTree   += tree => { CloseSidePanels(); treePanel.Open(tree); };
             unitPanel.OpenEvolve += copy => { CloseSidePanels(); zoologyPanel.Open(copy); };
-            unitPanel.Message    += ShowToast;
-            zoologyPanel.Message += ShowToast;
+            unitPanel.Message    += Notify;
+            zoologyPanel.Message += Notify;
             zoologyPanel.OpenEncyclopedia += id => { CloseSidePanels(); encyclopedia.Open(id); };
             encyclopedia.InGame          = () => mainMenu.InGame;
             encyclopedia.OpenTree         += id => { CloseSidePanels(); zoologyPanel.Open(start: id); };
@@ -217,7 +224,7 @@ namespace NaturalHistory.UI
             cameraController = FindAnyObjectByType<CameraController>();
 
             if (Progression != null) Progression.Changed += OnProgressionChanged;
-            if (Progression != null) Progression.Earned += ShowToast;
+            if (Progression != null) Progression.Earned += Notify;
             if (EvolutionManager.Instance != null) EvolutionManager.Instance.Changed += OnProgressionChanged;
             if (ClimateSystem.Instance != null) ClimateSystem.Instance.Updated += OnClimateUpdated;
             if (AgeManager.Instance != null) AgeManager.Instance.OnAgeTransition += OnAgeTransition;
@@ -269,7 +276,7 @@ namespace NaturalHistory.UI
             if (!mainMenu.IsOpen) pauseOverlay.RemoveFromClassList("hidden");
         }
 
-        private void OnPhenomenon(string message, HexCell cell) => ShowToast(message);
+        private void OnPhenomenon(string message, HexCell cell) => Notify(message);
 
         // The layer switch over the minimap: sky, surface, underground; the one shown is lit
         private (Button button, MapLayer layer)[] layerButtons;
@@ -295,6 +302,7 @@ namespace NaturalHistory.UI
             newGameOptions.Refresh();
             OnUnderViewChanged();
             playersPanel.RefreshBar();
+            turnLog.Refresh();
             OnProgressionChanged();
             OnClimateUpdated();
             if (IsOpen(slotsOverlay)) OpenSlots(slotsAreForSaving);
@@ -315,7 +323,8 @@ namespace NaturalHistory.UI
             Territory.TerritoryManager.Reported -= OnPhenomenon;
             World.Bioworks.Reported -= OnPhenomenon;
             if (Progression != null) Progression.Changed -= OnProgressionChanged;
-            if (Progression != null) Progression.Earned -= ShowToast;
+            if (Progression != null) Progression.Earned -= Notify;
+            turnLog?.Dispose();
             if (EvolutionManager.Instance != null) EvolutionManager.Instance.Changed -= OnProgressionChanged;
             if (ClimateSystem.Instance != null) ClimateSystem.Instance.Updated -= OnClimateUpdated;
             if (AgeManager.Instance != null) AgeManager.Instance.OnAgeTransition -= OnAgeTransition;
@@ -334,8 +343,9 @@ namespace NaturalHistory.UI
         private void OnAnimalActivated(Player player, IconicAnimalDefinition animal)
         {
             if (!player.IsHuman) return;
+            turnLog.NoteIconic(player, animal);
             var bonus = animal.bonusEvolutionPoints > 0 ? Loc.F(" (+{0} EP)", animal.bonusEvolutionPoints) : "";
-            ShowToast(Loc.F("{0}: {1} appears{2}", Loc.T(player.Name), Loc.T(animal.name), bonus));
+            Notify(Loc.F("{0}: {1} appears{2}", Loc.T(player.Name), Loc.T(animal.name), bonus));
         }
 
         // Fires after every turn (date → climate) and after loading
@@ -390,6 +400,7 @@ namespace NaturalHistory.UI
             attackPreview.Update();
             climateNotice.Update();
             HookTakeovers();
+            turnLog.Hook();
             unitCycle.Update(AnyModalOpen());
             animalPanel.Update();
             miniMap.Update();
@@ -625,9 +636,24 @@ namespace NaturalHistory.UI
         {
             string B = Loc.T(big.Definition.commonName), S = Loc.T(small.Definition.commonName);
             if (big.Owner != null && big.Owner.IsHuman)
-                ShowToast(Loc.F("Your {0} took the tile: the {1} there are yours now", B, S));
+            {
+                turnLog.Note(small.Definition, big.Cell);
+                Notify(Loc.F("Your {0} took the tile: the {1} there are yours now", B, S));
+            }
             else if (was != null && was.IsHuman)
-                ShowToast(Loc.F("A {0} took the tile of your {1}: they are no longer yours", B, S));
+            {
+                turnLog.Note(big.Definition, big.Cell);
+                Notify(Loc.F("A {0} took the tile of your {1}: they are no longer yours", B, S));
+            }
+        }
+
+        // A hint about the game: on the toast, and kept in the turn log (with the picture noted for it, TurnLogPanel.Note)
+        private void Notify(string message) => Notify(message, 2.5f);
+
+        private void Notify(string message, float seconds)
+        {
+            turnLog.Add(message);
+            ShowToast(message, seconds);
         }
 
         private void ShowToast(string message) => ShowToast(message, 2.5f);
