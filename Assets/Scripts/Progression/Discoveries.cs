@@ -217,6 +217,7 @@ namespace NaturalHistory.Progression
                 foreach (var g in colonies.GroupsAt(cell))
                 {
                     if (g?.Definition == null || g.Owner == human) continue;
+                    if (!FogOfWar.Reveals(g)) continue; // hidden from you (camouflaged, cloaked): not drawn, so not found either
                     var layer = Niches.LayerOf(g.Niche);
                     if (layer == MapLayer.Under ? !seesUnder : !seesSurface) continue; // in a layer it can't see
                     var def = g.Definition;

@@ -1,7 +1,7 @@
 // Fog of war over the map camera's image (FogOfWarFeature, on cameras with FogOfWarEffect on;
 // FogOfWar). Each pixel's ground point comes from the depth buffer; the pointy-top hex under it (odd
 // rows shifted right, the map wrapping east–west) is looked up in _NHFogTex: R in sight, G explored.
-// Seven taps around the point soften the tile edges. Unexplored: drifting cloud with a pale rim
+// Seven taps around the point soften the tile edges (outside the tiles in sight only). Unexplored: drifting cloud with a pale rim
 // where it meets explored land; explored but out of sight: dimmed, greyed colours; in sight: untouched.
 Shader "Hidden/NH/FogOfWar"
 {
@@ -81,7 +81,10 @@ Shader "Hidden/NH/FogOfWar"
                     s += TileState(world.xz + float2(cos(a), sin(a)) * rad);
                 }
                 s /= 8.0;
-                float seen = s.x, known = s.y;
+                // a tile in sight is shown whole, its animals too: the soft edge falls on the tiles
+                // beyond it, so what is drawn clear is exactly what can be found (Discoveries)
+                float here = TileState(world.xz).x;
+                float seen = max(s.x, here), known = max(s.y, here);
 
                 // explored but out of sight: greyed and dimmed
                 float lum = dot(col.rgb, float3(0.3, 0.59, 0.11));
