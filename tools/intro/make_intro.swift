@@ -21,44 +21,66 @@ let subsPath = opts["subs"] ?? scriptDir.appendingPathComponent("subtitles_en.js
 // T1–T5 are bridge shots generated with both a first frame (the previous clip's frame at 7.96 s) and a
 // last frame (the next era's style frame), so every junction is one continuous take. T5 starts on the
 // Jurassic style frame, so it replaces the old 06b_Jurassic_J2.
-let clips = ["01_Prologue_P1-P2", "T1_prologue_to_cambrian", "02_Cambrian_Cnew",
-             "03_Ordovician-Silurian_O1-O2", "T3_ordovician_to_devonian", "04_Devonian_D1-D2",
-             "T4_devonian_to_carboniferous", "05_Carboniferous-Permian_K1-K3_v2", "06a_Triassic_J1",
+let allClips = ["01_Prologue_P1", "T1_prologue_to_cambrian", "02_Cambrian_C7",
+             "03_Ordovician_O1_eurypterid", "T3_ordovician_to_devonian", "04_Devonian_D1",
+             "T4_devonian_to_carboniferous", "05_Carboniferous-Permian_K1-K3_v2", "05b_Permian_ash", "06a_Triassic_J1",
              "T5_jurassic_to_cretaceous", "07_Cretaceous_R1-R2_v2",
-             "08a_Cenozoic_Q1", "08b_IceAge_Q2-Q3", "09a_Museum_E1", "09b_Museum_E2-E3"]
+             "08a_Cenozoic_Q1", "08b_IceAge_Q2-Q3", "09_Museum_M5"]
+// A clip not made yet is left out (with a warning), so the rest can still be previewed.
+let clips = allClips.filter { c in
+    let ok = FileManager.default.fileExists(atPath: clipsDir.appendingPathComponent(c + ".mp4").path)
+    if !ok { print("   MISSING \(c).mp4 — left out") }
+    return ok
+}
 let voCues: [(line: String, clip: String, offset: Double)] = [
-    ("V1", "01_Prologue_P1-P2", 0.5),                   // runs on into the dive under the sea
-    ("V2", "02_Cambrian_Cnew", 0.5),
-    ("V3", "03_Ordovician-Silurian_O1-O2", 5.0),        // "toward the land" as the camera surfaces
-    ("V4", "04_Devonian_D1-D2", 4.0),                   // "one bold fish" on the lobe-finned fish
+    ("V1", "01_Prologue_P1", 0.2),                      // runs on into the dive under the sea
+    ("V2", "03_Ordovician_O1_eurypterid", -3.1),        // "To hunt" (4.7 s into the line) as the sea scorpion seizes its prey
+    ("V3", "T3_ordovician_to_devonian", 0.3),           // "toward the land" as the camera surfaces
+    ("V4", "04_Devonian_D1", 4.0),                      // "one bold fish" on the lobe-finned fish
     ("V5", "05_Carboniferous-Permian_K1-K3_v2", 13.0),     // "the world burned" on the eruptions (~19 s)
     ("V6", "06a_Triassic_J1", 1.5),
     ("V7", "07_Cretaceous_R1-R2_v2", 5.5),                 // "until the sky fell" on the fireball (~10 s)
     ("V8", "08b_IceAge_Q2-Q3", 4.5),                    // "passed into the stone" while sinking
-    ("V9", "09a_Museum_E1", 3.0),
+    ("V9", "09_Museum_M5", -1.2),        // starts under the last of the strata, 0.9 s after V8
 ]
 // Seconds cut from the start of a clip (the prologue starts on the volcanic coast, not in orbit).
-var trimStart: [String: Double] = ["01_Prologue_P1-P2": 5.9]
-for c in clips where c.hasPrefix("T") { trimStart[c] = 1.0 / 24 }   // first frame repeats the previous clip's last
-// The Cambrian→Ordovician stretch is one take (Cambrian style frame → Ordovician style frame); it
-// replaced 02_Cambrian_C1-C2 + T2, whose Anomalocaris changed shape and whose nautiloids faced both ways.
-trimStart["02_Cambrian_Cnew"] = 1.0 / 24   // starts on T1's last frame
-// The Triassic clip opens on its own ash column (made for an older Permian ending); the Permian clip
-// now ends in ash filling the frame, so start where the forest shows and dissolve longer into it.
-trimStart["06a_Triassic_J1"] = 1.1
-let longDissolve: [String: Double] = ["06a_Triassic_J1": 1.0, "08a_Cenozoic_Q1": 0.4, "07_Cretaceous_R1-R2_v2": 0.4,
-                                            // the bridge ends with the Anomalocaris tilted head-down, the next take starts with it level
-                                            "02_Cambrian_Cnew": 0.3]
+var trimStart: [String: Double] = ["01_Prologue_P1": 5.9]
+// A clip whose first frame is the previous clip's last frame skips it (1/24 s); one that starts on the
+// frame at 7.96 s, which `keepUntil` leaves out of the previous clip, starts at 0.
+for c in clips where c.hasPrefix("T") { trimStart[c] = 1.0 / 24 }
+trimStart["T1_prologue_to_cambrian"] = 0; trimStart["T4_devonian_to_carboniferous"] = 0
+// The takes after the bridges start on the era style frame the bridge ends on.
+for c in ["04_Devonian_D1", "05_Carboniferous-Permian_K1-K3_v2", "07_Cretaceous_R1-R2_v2"] { trimStart[c] = 1.0 / 24 }
+// T1 is cut at 6.0 s, before its Anomalocaris turns into the spiny one of the Cambrian style frame:
+// the Cambrian take starts on that frame, the Anomalocaris swims off unchanged and the nautiloids swim
+// in from the left over the same reef; it ends on the frame the sea scorpion take starts from, which
+// ends on the frame T3 starts from. They replaced 02_Cambrian_Cnew + 03_Ordovician-Silurian_O1-O2,
+// whose reef faded into a crinoid meadow and whose nautiloids turned round to swim tentacles first.
+trimStart["02_Cambrian_C7"] = 0   // its first frame is T1 at 6.0 s, the frame after T1's last
+trimStart["03_Ordovician_O1_eurypterid"] = 1.0 / 24
+// The museum (M5, one 10 s take, 1080p): gloved hands open the box and lift out the mammoth molar, he
+// turns and walks to the exhibits with it while the camera pulls back, the box staying on the table.
+// The Permian ash take starts on the eruptions' last frame and rolls the ash forward until it fills the
+// frame, ending on the Triassic clip's first frame (full ash), which clears into the forest: one
+// continuous take, no dissolve, at the clips' own speed (calmEnds). Both clips are cropped to 1920×1048
+// and scaled back: the Triassic clip's first second has 16 px letterbox bars, which Flow carried into
+// the bridge.
+trimStart["05b_Permian_ash"] = 1.0 / 24
+trimStart["06a_Triassic_J1"] = 1.0 / 24
+// The Cretaceous take starts a little closer in than T5 ends: no dissolve there (it double-exposes the
+// T. rex); smooth_joins.py morphs across that join instead.
+let longDissolve: [String: Double] = ["08a_Cenozoic_Q1": 0.4,
+                                            // the strata end dark but not black: soften the cut into the specimen box
+                                            "09_Museum_M5": 0.5]
 // The asteroid's white flash: hold the last (white) frame of the Cretaceous clip this long, and cover
 // flash, hold and the start of the next clip with a full white layer.
 let flashClip = "07_Cretaceous_R1-R2_v2", flashAt = 14.45, whiteHold = 0.0
 // Seconds kept from the start of a clip: the bridge that follows begins on the frame at 7.96 s.
-let keepUntil: [String: Double] = ["01_Prologue_P1-P2": 7.96, 
-                                   "03_Ordovician-Silurian_O1-O2": 7.96, "04_Devonian_D1-D2": 7.96,
-                                   "09b_Museum_E2-E3": 12.0]   // the museum ends ~4 s after the last line
+let keepUntil: [String: Double] = ["01_Prologue_P1": 7.96, "T1_prologue_to_cambrian": 6.0, "04_Devonian_D1": 7.96]
 // Ending: the museum fades to black over its last `fadeToBlack` seconds; the logo fades in from
-// `logoIn` seconds before the video ends and holds on black for `endCard` seconds after it.
-let fadeToBlack = 3.0, logoIn = 1.5, endCard = 7.0
+// `logoIn` seconds before the video ends (over `logoFadeIn` seconds) and holds on black for `endCard`
+// seconds after it, fading out over the last `logoFadeOut`.
+let fadeToBlack = 3.0, logoIn = 1.0, logoFadeIn = 3.5, logoFadeOut = 2.0, endCard = 10.0
 // A clip's ambient sound can be replaced by <clip>.ambient.m4a next to it (e.g. birdsong filtered out:
 // there were no birds in the Carboniferous).
 let ambient: Float = 0.30, ambientUnderVO: Float = 0.12, ramp = 0.6
@@ -95,10 +117,18 @@ func frameMotion(_ asset: AVURLAsset) async throws -> [(Double, Double)] {
 // so the camera keeps moving and still lands exactly on the next shot's first frame. Above ~2× the
 // frame skipping shows, so the speed-up is capped. Flow extensions also hold the picture for a few
 // frames at their seams (a freeze, then a jump): frames that barely differ from the one before are dropped.
-let slowBelow = 0.5, targetMotion = 0.65, maxSpeedUp = 1.8, frozenBelow = 0.2, rampStep = 0.25, maxTailMatch = 3.0, minSlow = 1.0
+// Speed-ups only with the 120 fps interpolated pictures (interp120/): there a factor in halves steps a
+// whole number of frames per 60 fps output frame, so the speed changes smoothly. Without them
+// (interp=off) every clip plays at its own speed: at 24 fps a speed-up drops frames and reads as a jump.
+let interpOn = opts["interp"] != "off"
+let slowBelow = 0.5, targetMotion = 0.65, maxSpeedUp = interpOn ? 1.8 : 1.0, frozenBelow = 0.2, rampStep = 0.25,
+    maxTailMatch = interpOn ? 2.5 : 1.0, minSlow = 1.0
 // Clips whose head/tail are slow on purpose (white flash, museum fade); their 8 s extension seams are still checked.
-let calmEnds: Set<String> = ["07_Cretaceous_R1-R2_v2", "09b_Museum_E2-E3"]
-let hurry: [String: [(Double, Double, Double)]] = ["02_Cambrian_Cnew": [(2.75, 3.5, 2.5)]]
+let calmEnds: Set<String> = ["07_Cretaceous_R1-R2_v2", "05b_Permian_ash", "06a_Triassic_J1", "09_Museum_M5"]
+let hurry: [String: [(Double, Double, Double)]] = [:]
+// Stretches to play slowed down (source seconds, factor < 1): the museum take is 10 s but the last line
+// runs 13 s from 1.2 s before it: from the lift it plays at 0.9 and the line ends as the logo comes in.
+let linger: [String: [(Double, Double, Double)]] = ["09_Museum_M5": [(3.0, 10.0, 0.9)]]
 var lastTailOut = 0.0   // motion of the last half second after retiming, set by `pieces`
 // `nextHead`: mean motion of the next clip's first half second. Flow's clips coast to a stop at the end
 // while the next one starts at full speed, so the tail is sped up until its motion meets the next head.
@@ -162,6 +192,10 @@ func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, n
     for i in 1..<hw.count { hw[i] = max(hw[i], hw[i - 1] - 0.6) }
     for i in stride(from: hw.count - 2, through: 0, by: -1) { hw[i] = max(hw[i], hw[i + 1] - 0.6) }
     for i in 0..<used.count { want[i] = max(want[i], hw[i]) }
+    var exact = [Bool](repeating: false, count: used.count)
+    for (a, b, f) in linger[name] ?? [] {
+        for i in 0..<used.count where Double(lo + i) * 0.25 >= a && Double(lo + i) * 0.25 < b { want[i] = f; exact[i] = true }
+    }
     // Ease-in: a head moving faster than the previous clip's tail starts in slow motion and reaches
     // normal speed over about a second. Off (minSlow = 1): RIFE's in-between frames for these clips are
     // not evenly spaced in time (two short steps, two long), so ×0.5 alternates short and long steps.
@@ -174,17 +208,21 @@ func pieces(_ name: String, _ asset: AVURLAsset, from s: Double, to e: Double, n
     var out: [(Double, Double, Double)] = []
     for i in 0..<used.count {
         let a = i == 0 ? s : Double(lo + i) * 0.25, b = i == used.count - 1 ? e : Double(lo + i + 1) * 0.25
-        // With 96 fps pictures a factor in quarters steps a whole number of frames per output frame
-        // (×1.25 = 5 frames); anything else alternates uneven steps, a visible judder.
-        let f = interpolated ? (want[i] * 4).rounded() / 4 : (want[i] * 20).rounded() / 20
+        // With 120 fps pictures and 60 fps output a factor in halves steps a whole number of frames per
+        // output frame (×1.5 = 3 frames); quarters (×1.25, ×0.75) alternate 2 and 3 frames, too fine to see
+        // at 60 fps, and let the speed change in gentler steps.
+        // A `linger` factor is kept as given (e.g. ×0.9: 1.8 frames per output frame, steps of 2,2,2,2,1).
+        let f = exact[i] ? want[i] : interpolated ? (want[i] * 4).rounded() / 4 : (want[i] * 20).rounded() / 20
         if let last = out.last, abs(last.2 - f) < 0.001, abs(last.1 - a) < 0.001 { out[out.count - 1].1 = b }
         else { out.append((a, b, f)) }
     }
     // Cut frozen frames out of every piece: a frame shown at time ft that barely differs from the
     // previous one is skipped (its range [ft, ft + 1/fps) is left out).
     let ds = frames.map { $0.1 }.sorted(), frameMed = ds.isEmpty ? 0 : ds[ds.count / 2]
-    let keepFrom = handoff < used.count ? Double(lo + handoff) * 0.25 : .infinity
-    let frozen = frames.filter { $0.1 < frameMed * frozenBelow && $0.0 < keepFrom }.map { $0.0 }
+    // Frozen frames go everywhere, the hand-off too: a bridge often ends with a second of nearly still
+    // frames (it brakes onto the next clip's first frame) and even sped up they read as a stop; being
+    // all but identical to the last frame, leaving them out does not jump.
+    let frozen = frames.filter { $0.1 < frameMed * frozenBelow }.map { $0.0 }
     let fd = 1.0 / 24
     var cut: [(Double, Double, Double)] = []
     for (ps, pe, f) in out {
@@ -236,10 +274,10 @@ for (i, name) in clips.enumerated() {
     let (asset, full) = try await load(clipsDir.appendingPathComponent(file + ".mp4"))
     let skip = CMTime(seconds: trimStart[name] ?? 0, preferredTimescale: 600)
     let end = keepUntil[name].map { CMTime(seconds: $0, preferredTimescale: 600) } ?? full
-    // Picture from the RIFE-interpolated 96 fps copy when there is one (clips/interp96/, made by
+    // Picture from the RIFE-interpolated 120 fps copy when there is one (clips/interp120/, made by
     // tools/intro/interpolate.sh): sped-up stretches then sample evenly spaced in-between frames
     // instead of dropping whole frames unevenly. Timing, sound and motion analysis use the original.
-    let interp = clipsDir.appendingPathComponent("interp96/" + file + ".mp4")
+    let interp = clipsDir.appendingPathComponent("interp120/" + file + ".mp4")
     let useInterp = opts["interp"] != "off" && FileManager.default.fileExists(atPath: interp.path)
     let picture = useInterp ? AVURLAsset(url: interp) : asset
     keepAlive.append(picture)   // a track does not keep its asset alive, and inserting from a freed one fails
@@ -278,7 +316,7 @@ for (i, name) in clips.enumerated() {
         cursor = cursor + hold
     }
     spans.append((i % 2, start, cursor))
-    if !useInterp && opts["interp"] != "off" { print("   (no interp96 copy for \(file), using the 24 fps original)") }
+    if !useInterp && opts["interp"] != "off" { print("   (no interp120 copy for \(file), using the 24 fps original)") }
     print(String(format: "%-34@ %6.2f s  at %6.2f  %@", name as NSString, (cursor - start).seconds, start.seconds,
                  notes.isEmpty ? "" : "sped up " + notes.joined(separator: ", ")))
 }
@@ -350,7 +388,9 @@ let firstV = try await AVURLAsset(url: clipsDir.appendingPathComponent(clips[0] 
 let size = try await firstV.load(.naturalSize)
 let fps = try await firstV.load(.nominalFrameRate)
 let vc = AVMutableVideoComposition()
-vc.renderSize = size; vc.frameDuration = CMTime(value: 1, timescale: CMTimeScale(fps.rounded()))
+// 60 fps from the 120 fps interpolated pictures (the clips themselves are 24 fps)
+// fps=120 shows every interpolated picture (default 60).
+vc.renderSize = size; vc.frameDuration = CMTime(value: 1, timescale: opts["interp"] == "off" ? CMTimeScale(fps.rounded()) : CMTimeScale(opts["fps"] ?? "60") ?? 60)
 // One instruction per clip body, plus a crossfade instruction for each overlap.
 var instrs: [AVMutableVideoCompositionInstruction] = []
 func instruction(_ range: CMTimeRange, _ layers: [AVMutableVideoCompositionLayerInstruction]) {
@@ -476,7 +516,7 @@ if let logoPath = opts["logo"], let img = NSImage(contentsOfFile: logoPath) {
     logoLayer.frame.origin = CGPoint(x: (size.width - logoLayer.frame.width) / 2, y: (size.height - logoLayer.frame.height) / 2)
     print("logo: placeholder text (pass logo=<png> for the real logo)")
 }
-fade(logoLayer, from: videoEnd.seconds - logoIn, to: total.seconds, inDur: 2.0, outDur: 1.2)
+fade(logoLayer, from: videoEnd.seconds - logoIn, to: total.seconds, inDur: logoFadeIn, outDur: logoFadeOut)
 parent.addSublayer(logoLayer)
 vc.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer: videoLayer, in: parent)
 
