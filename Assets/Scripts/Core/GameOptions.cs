@@ -33,7 +33,7 @@ namespace NaturalHistory.Core
 
         // Map size: columns × rows of hexes, and how many players it suits (a suggestion, not a limit)
         public static readonly string[]     MapSizeNames = SizeNames; // saves naming "Standard" (now Medium) fall back to the default tier, the same one
-        public static readonly Vector2Int[] MapSizes     = { new(30, 18), new(40, 24), new(50, 30), new(62, 38), new(76, 46) };
+        public static readonly Vector2Int[] MapSizes     = { new(44, 26), new(56, 34), new(68, 42), new(84, 50), new(100, 60) };
         public static readonly int[]        MapPlayers   = { 4, 6, 8, 12, 16 };
         public const int DefaultMapSize = 2;
 
