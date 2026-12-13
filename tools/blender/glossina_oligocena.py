@@ -7,7 +7,7 @@ back one on top of the other like closed scissors (shown just parted, as in take
 faintly brown see-through membranes (nh_model.WING_ALPHA) with a tsetse's fine veins - the
 costa round the front to the tip, long radial veins, and the medial vein's sharp forward bend
 that gives the discal cell its butcher's-cleaver ("hatchet") shape, the mark of Glossina
-(laid out with apis_mellifera.vein_parts).
+(laid out with apis_mellifera.vein_parts); the halteres behind the wing bases.
 Faces -Y, pivot at the body centre (Swarm).
 
 Usage:
@@ -143,6 +143,11 @@ def build(flight=False):
             return place @ Vector((sx * (outer + (inner - outer) * v), t * L, 0.0))
         for vbm, col in bee.vein_parts(pos, VEINS, 41 + sx, 0.0021, VEIN, VEIN_PALE, thickness=0.007):
             mb.add(vbm, col, smooth=False)
+    for sx in (-1, 1):  # halteres: the hindwings, small knobbed stalks behind the wing bases
+        base = THX + Vector((sx * 0.08, 0.12, 0.01))
+        tip = base + Vector((sx * 0.03, 0.03, -0.005))
+        mb.add(nh.tube([base, tip], [0.006, 0.004], sides=4), WING_ROOT)
+        mb.add(nh.uv_ellipsoid(tip, (0.011, 0.011, 0.010), segments=6, rings=4), WING_ROOT)
     if flight:
         nh.transform(mb.bm, Matrix.Rotation(math.radians(-8), 4, "X"))  # a little nose up
     obj = mb.to_object("GlossinaOligocenaFlight" if flight else "GlossinaOligocena", roughness=0.4)

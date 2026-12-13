@@ -3,7 +3,7 @@ Procedural Florinemestrius pulcherrimus (Early Cretaceous tangle-veined fly, Lia
 hovering, for map swarms. A stout, bee-like fly: broad head with big eyes, a long, straight,
 needle-thin proboscis held forward and down for sipping from deep flowers and cones, a hairy
 thorax, a short banded abdomen and long, narrow glassy wings with the slanting 'tangled' veins
-of its family. Faces -Y, pivot at the body centre (flier).
+of its family, and the halteres behind them. Faces -Y, pivot at the body centre (flier).
 
 Usage:
   blender --background --python tools/blender/florinemestrius_pulcherrimus.py -- [--render out.png]
@@ -72,6 +72,11 @@ def build():
                                       nu=16, nv=5, veins=diag, vein_col=VEIN, vein_w=0.0022, clear=True,
                                       venation=dict(preset="sparse", n_long=5, cross=0.2, samples=40), seed=9),
                   hinge=(0.08, -0.10, 0.06), sweep=24, lift=10)
+    for s in (-1, 1):  # halteres: the hindwings, small knobbed stalks behind the wings
+        base = Vector((s * 0.07, 0.03, 0.03))
+        tip = base + Vector((s * 0.03, 0.025, -0.01))
+        mb.add(nh.tube([base, tip], [0.006, 0.004], sides=4), LEG)
+        mb.add(nh.uv_ellipsoid(tip, (0.011, 0.011, 0.010), 6, 4), LEG)
     return ik.flier_finish(mb, "Florinemestrius", roughness=0.5)
 
 

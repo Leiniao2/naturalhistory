@@ -6,7 +6,9 @@ Megasecopterans were beaked plant-sucking insects related to the palaeodictyopte
 head with a piercing-sucking beak and long antennae, two pairs of slender, narrow-based wings
 held straight out (they could not fold them), a slim ringed abdomen and very long cerci. As
 the name says, Mischoptera's wings were dark, almost black, with paler patches near the tips:
-here a see-through, dark smoky membrane with a dense, irregular vein net.
+here a see-through, dark smoky membrane. Unlike the palaeodictyopterans' dense archaic net, a
+megasecopteran wing has few crossveins: long, little-branched veins with a sparse, uneven ladder
+of crossveins between them and no small cells.
 Built with nh_car_palaeodicty (the prothoracic winglets of palaeodictyopterans are shrunk to
 nothing here). Faces -Y, pivot at the body centre (flier).
 
@@ -29,7 +31,7 @@ SPEC = pd.Spec(
     wing=(0.13, 0.12, 0.12), wing_root=(0.16, 0.12, 0.10), mark=(0.72, 0.70, 0.64),
     pattern="spots", bands=(0.78, 0.9), vein=(0.03, 0.03, 0.03), eye=(0.40, 0.14, 0.08),
     clear=True, max_cross=180,
-    venation=dict(preset="net", n_long=8, forks=0.8, cross=0.034, open_cells=2.6, depth=2),
+    venation=dict(preset="net", n_long=9, forks=0.5, cross=0.075, open_cells=99.0, depth=0),
 )
 
 if __name__ == "__main__":

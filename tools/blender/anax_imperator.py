@@ -5,7 +5,8 @@ One of Europe's largest hawker dragonflies, about 8 cm long with a wingspan of a
 Huge blue-green compound eyes meet on top of the head; the thorax is bright apple green;
 the long slender abdomen of the male is sky blue with a black line down the back, held
 straight (it often droops a little in flight). Four long, clear, finely veined wings with a
-yellowish-brown pterostigma near each tip are held out flat, the hindwings broader at the base.
+yellowish-brown pterostigma near each tip are held out flat, the hindwings broader at the base;
+each with a nodus part-way along the leading edge, and an arculus and triangle near the root.
 Faces -Y, pivot at the body centre (flier).
 
 Usage:
@@ -59,6 +60,22 @@ def stigma(u, v):
 # clear membranes (see-through) under a dense irregular net of fine dark veins
 FORE_VEINS = dict(preset="odonata", cross=0.036, max_cross=600)
 HIND_VEINS = dict(preset="odonata", n_long=11, cross=0.037, max_cross=600)
+# the landmarks of a dragonfly wing, laid by hand over the net in the wing's (u, v): the subcosta
+# ending at the nodus, the stout crossvein at the kink of the leading edge part-way out; the
+# arculus near the root and, just beyond it, the triangle (discoidal cell) - long along the span
+# in the forewing, short and across the chord in the hindwing
+FORE_MARKS = [
+    [(0.0, 0.10), (0.25, 0.055), (0.47, 0.0)],                      # Sc, to the nodus
+    [(0.47, 0.0), (0.47, 0.09), (0.475, 0.18)],                      # nodus
+    [(0.17, 0.12), (0.17, 0.27), (0.17, 0.42)],                      # arculus
+    [(0.20, 0.40), (0.33, 0.46), (0.21, 0.60), (0.20, 0.40)],        # triangle
+]
+HIND_MARKS = [
+    [(0.0, 0.08), (0.20, 0.050), (0.40, 0.0)],                      # Sc, to the nodus
+    [(0.40, 0.0), (0.40, 0.07), (0.405, 0.14)],                      # nodus
+    [(0.15, 0.10), (0.15, 0.20), (0.15, 0.30)],                      # arculus
+    [(0.17, 0.30), (0.24, 0.33), (0.19, 0.50), (0.17, 0.30)],        # triangle
+]
 
 
 def build():
@@ -79,11 +96,11 @@ def build():
     mb.add(nh.uv_ellipsoid((0, -0.355, -0.01), (0.04, 0.02, 0.03), 8, 6), (0.75, 0.80, 0.30))  # pale face
     ik.place_wing(mb, lambda: ik.wing(0.62, ik.ellipse_chord(0.13, offset=0.2, tip_round=0.2, root=0.5), wing_col,
                                       nu=36, nv=8, vein_col=VEIN, vein_w=0.0016, clear=True, solid=stigma,
-                                      venation=FORE_VEINS, seed=11),
+                                      venation=FORE_VEINS, veins=FORE_MARKS, seed=11),
                   hinge=(0.035, -0.19, 0.05), sweep=-6, lift=4)
     ik.place_wing(mb, lambda: ik.wing(0.60, ik.ellipse_chord(0.17, offset=0.15, tip_round=0.2, root=0.9), wing_col,
                                       nu=36, nv=8, vein_col=VEIN, vein_w=0.0016, clear=True, solid=stigma,
-                                      venation=HIND_VEINS, seed=12),
+                                      venation=HIND_VEINS, veins=HIND_MARKS, seed=12),
                   hinge=(0.035, -0.11, 0.045), sweep=6, lift=3)
     return ik.flier_finish(mb, "EmperorDragonfly", roughness=0.4)
 
