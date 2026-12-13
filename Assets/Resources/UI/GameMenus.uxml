@@ -74,7 +74,6 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label name="animal-stats" class="info-stats" text="" />
-                    <ui:Label name="animal-description" class="info-note" text="" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="tile-panel" class="info-panel tile-panel hidden">

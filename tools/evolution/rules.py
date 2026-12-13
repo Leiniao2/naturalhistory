@@ -147,7 +147,7 @@ groups = {
  "Arthropod":ART+["Marine arthropod"], "Trilobite":ART+["Marine arthropod"],
  "King crab":ART+["Crustacean"], "Spiny lobster":ART+["Crustacean"],
  "Eurypterid":ART+["Chelicerate","Marine arthropod"],
- "Scorpion":ART+["Chelicerate","Terrestrial arthropod"], "Orb-weaver spider":ART+["Chelicerate","Terrestrial arthropod"],
+ "Scorpion":ART+["Chelicerate","Terrestrial arthropod"], "Orb-weaver spider":ART+["Chelicerate","Terrestrial arthropod","Spider"],
  "Myriapod":ART+["Myriapod","Terrestrial arthropod"],
  **{g:ART+["Insect","Terrestrial arthropod"] for g in ["Beetle","Fly","Butterfly","Griffinfly","Roachoid"]},
  "Termite":ART+["Insect","Terrestrial arthropod","Social insect"], "Bee":ART+["Insect","Terrestrial arthropod","Social insect"],
@@ -298,12 +298,12 @@ groups = {
  "Gamebird":BIRD,
  "Hoatzin":BIRD,
  # arachnids batch: spiders and close relatives
- "Mesothele spider":ART+['Chelicerate','Terrestrial arthropod'],
- "Pelican spider":ART+['Chelicerate','Terrestrial arthropod'],
- "Tarantula":ART+['Chelicerate','Terrestrial arthropod'],
- "Cobweb spider":ART+['Chelicerate','Terrestrial arthropod'],
- "Jumping spider":ART+['Chelicerate','Terrestrial arthropod'],
- "Diving bell spider":ART+['Chelicerate','Terrestrial arthropod'],
+ "Mesothele spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
+ "Pelican spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
+ "Tarantula":ART+['Chelicerate','Terrestrial arthropod','Spider'],
+ "Cobweb spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
+ "Jumping spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
+ "Diving bell spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
  "Camel spider":ART+['Chelicerate','Terrestrial arthropod'],
  "Vinegaroon":ART+['Chelicerate','Terrestrial arthropod'],
  # added with the 10 new bivalves
@@ -521,7 +521,8 @@ F = {
  "electric_organs":["Fish"],
 }
 E = {
- "silk_traps":["Chelicerate"],"nectar_feeding_node":["Insect","Bird","Bat","Theropod"],
+ "silk_traps":["Spider"],  # webs and trip-lines: true spiders (glowworm by species_audit)
+ "nectar_feeding_node":["Insect","Bird","Bat","Theropod"],
  "fruit_eating":["Amniote","Insect"],"food_caching":["Mammal","Bird","Insect"],
  "fungus_farming":["Insect"],"grass_grazing":["Mammal","Dinosaur"],"tool_use":["Mammal","Bird","Cephalopod"],
  "persistence_hunting":["Mammal"],"pack_hunting":["Vertebrate"],"stalking":["Vertebrate","Chelicerate","Cephalopod"],
@@ -546,9 +547,11 @@ E = {
  "duets":["Bird","Primate"],"referential_calls":["Mammal","Bird"],"infrasound":["Mammal","Dinosaur"],
  "whale_song":["Mammal"],"gestures":["Primate"],"language":["Primate"],"vocal_communication":["Tetrapod"],
  "alarm_calls":["Vertebrate"],
- "ballooning":["Chelicerate"],"star_navigation":["Bird","Theropod"],
+ "ballooning":["Spider"],  # true spiders only (spiderlings balloon on silk); spider mites by species_audit
+ "star_navigation":["Bird","Theropod"],
  "nomadic_herds":["Mammal","Dinosaur"],
- "silk_shelters":["Chelicerate","Insect"],"provisioned_cells":["Insect"],"woven_nests":["Bird","Theropod"],
+ "silk_shelters":["Spider"],  # other genuine silk-spinners (spider mites, uraraneids, cocoon-spinning insects) by species_audit
+ "provisioned_cells":["Insect"],"woven_nests":["Bird","Theropod"],
  "mud_nests":["Bird","Insect"],"paper_nests":["Insect"],"termite_mounds":["Insect"],"wax_combs":["Insect"],
  "bubble_nests":["Fish","Amphibian"],"bowers":["Bird"],"dam_building":["Mammal"],
  "reef_building":["Cnidarian","Worm","Sponge","Mollusc","Bryozoan"],"incubation":["Bird","Dinosaur","Reptile"],

@@ -755,7 +755,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -1027,7 +1028,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -2141,7 +2143,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -2573,7 +2576,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -2868,7 +2872,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -3192,7 +3197,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -4560,7 +4566,8 @@
     "Ecdysozoan",
     "Arthropod",
     "Chelicerate",
-    "Terrestrial arthropod"
+    "Terrestrial arthropod",
+    "Spider"
    ]
   },
   {
@@ -6563,7 +6570,7 @@
   {
    "item": "silk_traps",
    "tags": [
-    "Chelicerate"
+    "Spider"
    ]
   },
   {
@@ -7011,7 +7018,7 @@
   {
    "item": "ballooning",
    "tags": [
-    "Chelicerate"
+    "Spider"
    ]
   },
   {
@@ -7032,8 +7039,7 @@
   {
    "item": "silk_shelters",
    "tags": [
-    "Chelicerate",
-    "Insect"
+    "Spider"
    ]
   },
   {
@@ -14518,6 +14524,14 @@
    ]
   },
   {
+   "species": "jurarchaea_zherikhini",
+   "functions": [],
+   "behaviors": [
+    "ballooning",
+    "silk_traps"
+   ]
+  },
+  {
    "species": "kalligramma_haeckeli",
    "functions": [],
    "behaviors": [
@@ -16158,6 +16172,13 @@
    "behaviors": [
     "antenna_grooming",
     "mass_dispersal"
+   ]
+  },
+  {
+   "species": "palaeothele_montceauensis",
+   "functions": [],
+   "behaviors": [
+    "ballooning"
    ]
   },
   {
@@ -18125,6 +18146,13 @@
    ]
   },
   {
+   "species": "theraphosa_blondi",
+   "functions": [],
+   "behaviors": [
+    "silk_traps"
+   ]
+  },
+  {
    "species": "therizinosaurus_cheloniformis",
    "functions": [],
    "behaviors": [
@@ -18929,6 +18957,14 @@
    ]
   },
   {
+   "species": "arachnocampa_luminosa",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters",
+    "silk_traps"
+   ]
+  },
+  {
    "species": "archaeolepis_mane",
    "functions": [],
    "behaviors": [
@@ -18993,6 +19029,20 @@
    "behaviors": []
   },
   {
+   "species": "attacus_atlas",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
+   "species": "attercopus_fimbriunguis",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "australopithecus_afarensis",
    "functions": [],
    "behaviors": [
@@ -19004,6 +19054,20 @@
    "functions": [],
    "behaviors": [
     "burrowing_escape"
+   ]
+  },
+  {
+   "species": "bombus_terrestris",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
+   "species": "bombyx_mori",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
    ]
   },
   {
@@ -19091,6 +19155,13 @@
    ]
   },
   {
+   "species": "chimerarachne_yingi",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "choloepus_didactylus",
    "functions": [
     "osteoderms"
@@ -19106,6 +19177,13 @@
    ]
   },
   {
+   "species": "chrysopa_pallens",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "citipati_osmolskae",
    "functions": [
     "beak"
@@ -19118,6 +19196,13 @@
     "claspers"
    ],
    "behaviors": []
+  },
+  {
+   "species": "colobopsis_explodens",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
   },
   {
    "species": "common_kingfisher",
@@ -19152,6 +19237,20 @@
     "eardrums"
    ],
    "behaviors": []
+  },
+  {
+   "species": "ctenocephalides_canis",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
+   "species": "ctenocephalides_felis",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
   },
   {
    "species": "cymbospondylus_youngorum",
@@ -19218,6 +19317,13 @@
    "behaviors": []
   },
   {
+   "species": "eciton_burchellii",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "edaphosaurus_pogonias",
    "functions": [
     "eardrums"
@@ -19237,6 +19343,20 @@
     "chromatophores"
    ],
    "behaviors": []
+  },
+  {
+   "species": "euroleon_nostras",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
+   "species": "neivamyrmex_ectopus",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
   },
   {
    "species": "pholiderpeton_attheyi",
@@ -19680,6 +19800,13 @@
    "behaviors": []
   },
   {
+   "species": "phryganea_grandis",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "phrynosoma_cornutum",
    "functions": [
     "chemical_spray"
@@ -19904,6 +20031,14 @@
    "behaviors": []
   },
   {
+   "species": "tetranychus_urticae",
+   "functions": [],
+   "behaviors": [
+    "ballooning",
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "therizinosaurus_cheloniformis",
    "functions": [
     "beak"
@@ -19962,10 +20097,24 @@
    ]
   },
   {
+   "species": "vespa_mandarinia",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
+  {
    "species": "whitmania_pigra",
    "functions": [],
    "behaviors": [
     "burrow_systems"
+   ]
+  },
+  {
+   "species": "xenopsylla_cheopis",
+   "functions": [],
+   "behaviors": [
+    "silk_shelters"
    ]
   }
  ],

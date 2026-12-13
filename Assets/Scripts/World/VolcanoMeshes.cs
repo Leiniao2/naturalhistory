@@ -73,6 +73,7 @@ namespace NaturalHistory.World
             public float ridge = 0.22f, jitter = 0.05f, profile = 1.7f, rough = 1f;
             public Crater crater = Crater.Lava;
             public float craterDepth = 0.12f, craterInset = 0.6f;
+            public float lakeInset = 1f;        // how much of a crater lake's floor the water covers (1: all; less leaves a rocky shore)
             public int streams;
             public float streamReach = 0.4f;    // how far down the slope lava streams run (0..1)
             public float snowline = 2f;         // height (0..1) above which steep-enough faces are snow
@@ -182,13 +183,32 @@ namespace NaturalHistory.World
             }
             var fill = c.crater switch { Crater.Lava => Lava, Crater.Water => CraterLake, _ => c.ash * 0.75f };
             var mid = new Vector3(c.at.x, floorY, c.at.z);
+            // a lake smaller than the floor: an uneven shoreline, the water a little below a shelf
+            // of scree and rock that slopes gently down to it
+            bool shore = c.crater == Crater.Water && c.lakeInset < 1f;
+            var water = floor;
+            if (shore)
+            {
+                water = new Vector3[sides];
+                float waterY = floorY - 0.03f * c.craterDepth * h;
+                for (int i = 0; i < sides; i++)
+                {
+                    float a = i / (float)sides * Mathf.PI * 2f;
+                    float k = c.lakeInset * (1f + (Mathf.PerlinNoise(seed * 0.9f + Mathf.Cos(a) * 1.4f, seed + Mathf.Sin(a) * 1.4f) - 0.5f) * 0.45f);
+                    water[i] = new Vector3(c.at.x + (floor[i].x - c.at.x) * k, waterY, c.at.z + (floor[i].z - c.at.z) * k);
+                }
+                mid.y = waterY;
+            }
             for (int i = 0; i < sides; i++)
             {
                 int j = (i + 1) % sides;
                 var outside = (g[rings, i] + g[rings, j]) * 0.5f;
                 outside = new Vector3(c.at.x + (outside.x - c.at.x) * 3f, floorY, c.at.z + (outside.z - c.at.z) * 3f);
                 b.AddQuad(g[rings, i], g[rings, j], floor[j], floor[i], Shade(rng, c.rock * 0.7f, 0.04f), outside);
-                b.AddTri(mid, floor[i], floor[j], fill * Range(rng, 0.9f, 1.08f), mid + Vector3.down);
+                if (shore)
+                    b.AddQuad(floor[i], floor[j], water[j], water[i],
+                              Shade(rng, Color.Lerp(c.rock, c.ash, Mathf.PerlinNoise(seed + i * 0.3f, seed * 0.5f)) * 0.85f, 0.05f), mid + Vector3.down);
+                b.AddTri(mid, water[i], water[j], fill * Range(rng, 0.9f, 1.08f), mid + Vector3.down);
             }
 
             // lava streams follow the deepest gullies from the rim partway down the slope
@@ -339,18 +359,19 @@ namespace NaturalHistory.World
 
                 case VolcanoForm.Caldera:
                 {
-                    // the rim: a broad, low, jagged ring; its "crater" is the caldera, flooded
+                    // the rim: a broad, jagged cone with its top cut off; its "crater" is the caldera, its
+                    // walls sloping in to a rocky floor with a lake in the middle, well inside the rim
                     var floorVent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        radius = 0.78f * size, height = h * 0.42f, top = 0.46f * size, sides = 48, profile = 1.25f, ridge = 0.28f,
-                        jitter = 0.07f, crater = lake, craterDepth = 0.5f, craterInset = 0.93f, blocks = 10,
+                        radius = 0.78f * size, height = h * 0.5f, top = 0.36f * size, sides = 48, profile = 1.25f, ridge = 0.28f,
+                        jitter = 0.07f, crater = lake, craterDepth = 0.4f, craterInset = 0.78f, lakeInset = 0.62f, blocks = 10,
                         ash = Color.Lerp(Ash, OldSlope, underwater ? 0f : 0.35f),
                     }, groundAt);
                     // a young cone rising out of the lake
                     vent = AddVolcanoCone(b, rng, size, new Cone
                     {
-                        at = floorVent + Along(Range(rng, -0.12f, 0.12f), Range(rng, -0.12f, 0.12f)) - Vector3.up * 0.01f,
-                        radius = 0.15f * size, height = h * 0.3f, top = 0.045f * size, sides = 16, rings = 5, profile = 1.2f,
+                        at = floorVent + Along(Range(rng, -0.04f, 0.04f), Range(rng, -0.04f, 0.04f)) - Vector3.up * 0.01f,
+                        radius = 0.085f * size, height = h * 0.15f, top = 0.03f * size, sides = 16, rings = 5, profile = 1.2f,
                         ridge = 0.1f, rough = 0.5f, crater = Crater.Dry, craterDepth = 0.15f, blocks = 2,
                     }, null);
                     boulders = false;

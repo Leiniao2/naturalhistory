@@ -5876,7 +5876,7 @@
     "exoskeleton"
    ],
    "behaviors": [
-    "silk_traps"
+    "ambush_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6060,7 +6060,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "silk_traps"
+    "pursuit_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6144,7 +6144,7 @@
     "uric_acid"
    ],
    "behaviors": [
-    "silk_traps"
+    "burrow_systems"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -6300,7 +6300,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "silk_traps"
+    "burrow_systems"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -7908,7 +7908,7 @@
     "blood_clotting"
    ],
    "behaviors": [
-    "ballooning"
+    "burrow_systems"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -9256,7 +9256,7 @@
     "venom_glands"
    ],
    "behaviors": [
-    "silk_traps"
+    "ambush_hunting"
    ],
    "grantFunctions": [],
    "grantBehaviors": [
@@ -15245,7 +15245,7 @@
     "chitin_cuticle"
    ],
    "behaviors": [
-    "silk_shelters"
+    "aggregation"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],
@@ -15495,7 +15495,7 @@
     "waterproof_cuticle"
    ],
    "behaviors": [
-    "ballooning"
+    "taxis"
    ],
    "grantFunctions": [],
    "grantBehaviors": [],

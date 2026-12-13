@@ -9,13 +9,14 @@ using UnityEngine.UIElements;
 namespace NaturalHistory.UI
 {
     // Right side, above the tile panel: the animals on the selected tile in the current layer. One
-    // card at a time — portrait, names, period, diet, size, niche, owner, description — with a tab
+    // card at a time — portrait, names, period, diet, size, niche, owner (the description is the
+    // encyclopedia's, not the card's: it took too much room) — with a tab
     // per group along its top edge when the tile holds more than one, biggest first. The card is
     // the animal the tile shows (UnderView.Focus): Tab, clicking the tile again or a tab moves on.
     public class AnimalPanel
     {
         private readonly VisualElement panel, tabs, portrait;
-        private readonly Label nameLabel, metaLabel, statsLabel, descriptionLabel;
+        private readonly Label nameLabel, metaLabel, statsLabel;
 
         private HexCell shownCell;
         private readonly List<ColonyGroup> shownGroups = new();
@@ -30,7 +31,6 @@ namespace NaturalHistory.UI
             nameLabel        = root.Q<Label>("animal-name");
             metaLabel        = root.Q<Label>("animal-meta");
             statsLabel       = root.Q<Label>("animal-stats");
-            descriptionLabel = root.Q<Label>("animal-description");
             Loc.Changed += () => dirty = true;
             Combat.Fought += () => dirty = true; // HP changed
         }
@@ -115,7 +115,6 @@ namespace NaturalHistory.UI
             var abilities = Abilities.Describe(def, g.Owner != null);
             if (abilities.Length > 0) lines.Add(abilities);
             statsLabel.text = string.Join("\n", lines);
-            descriptionLabel.text = Loc.T(def.description);
         }
 
         // Habitat entries are TerrainKind names; shown the way the tile panel names terrain

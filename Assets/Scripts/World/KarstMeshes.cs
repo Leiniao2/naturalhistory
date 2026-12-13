@@ -117,11 +117,16 @@ namespace NaturalHistory.World
 
         static float Sq(float x) => x * x;
 
-        // Lowest ground under a footprint, so a tower never floats on a slope
+        // Lowest ground under a footprint, so a tower never floats on a slope. Its base ring reaches past
+        // r where the face wobbles, bulges and stretches (AddSpire, up to ~1.35 r), so that is sampled too
         static float FootY(System.Func<Vector2, float> ground, Vector2 at, float r)
         {
             float y = ground(at);
-            for (int i = 0; i < 6; i++) y = Mathf.Min(y, ground(at + new Vector2(Mathf.Sin(i * 1.0472f), Mathf.Cos(i * 1.0472f)) * r));
+            for (int i = 0; i < 6; i++)
+            {
+                var d = new Vector2(Mathf.Sin(i * 1.0472f), Mathf.Cos(i * 1.0472f));
+                y = Mathf.Min(y, Mathf.Min(ground(at + d * r), ground(at + d * r * 1.35f)));
+            }
             return y;
         }
 
@@ -273,7 +278,9 @@ namespace NaturalHistory.World
                     g[k, i] = Surf(ty[k], i * Mathf.PI * 2f / S) + Vector3.up * jy;
                 }
             }
-            for (int i = 0; i < S; i++) g[0, i].y -= 0.02f * size; // sunk into the ground
+            // the base ring is sunk well into the ground, so the foot never shows a seam or a floating lip
+            // where the floor or a slope runs up against it (the visible tower above is unchanged)
+            for (int i = 0; i < S; i++) g[0, i].y -= 0.045f * size;
 
             Color Green() => Shade(rng, KarstJungle[rng.Next(KarstJungle.Length)], 0.08f);
             Color Rock(int i, float t)
@@ -519,7 +526,7 @@ namespace NaturalHistory.World
                 {
                     float a = i * Mathf.PI * 2f / S;
                     float wob = 1f + 0.18f * (Mathf.PerlinNoise(seed + Mathf.Cos(a) * 1.2f, seed + Mathf.Sin(a) * 1.2f + k * 0.15f) - 0.5f);
-                    g[k, i] = center + new Vector3(Mathf.Sin(a) * u * r * wob, k == 0 ? -0.015f * size : y, Mathf.Cos(a) * u * r * wob);
+                    g[k, i] = center + new Vector3(Mathf.Sin(a) * u * r * wob, k == 0 ? -0.03f * size : y, Mathf.Cos(a) * u * r * wob);
                 }
             }
             var apex = center + Vector3.up * h;

@@ -1143,6 +1143,12 @@
     "complete_metamorphosis",
     "compound_eyes"
    ]
+  },
+  "allow": {
+   "behaviors": [
+    "silk_shelters",
+    "silk_traps"
+   ]
   }
  },
  "arandaspis_prionotolepis": {
@@ -1745,6 +1751,13 @@
    ]
   }
  },
+ "attacus_atlas": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  }
+ },
  "attercopus_fimbriunguis": {
   "addInnate": {
    "behaviors": [
@@ -1752,6 +1765,11 @@
    ],
    "functions": [
     "book_lungs"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   },
   "deny": {
@@ -2187,6 +2205,20 @@
    ],
    "functions": [
     "toxic_skin"
+   ]
+  }
+ },
+ "bombus_terrestris": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  }
+ },
+ "bombyx_mori": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   }
  },
@@ -3395,6 +3427,13 @@
    ]
   }
  },
+ "chimerarachne_yingi": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  }
+ },
  "chironex_fleckeri": {
   "addInnate": {
    "behaviors": [
@@ -3512,6 +3551,11 @@
    ],
    "functions": [
     "complete_metamorphosis"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   }
  },
@@ -3760,6 +3804,11 @@
    "functions": [
     "chemical_spray",
     "complete_metamorphosis"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   },
   "deny": {
@@ -4153,6 +4202,11 @@
     "complete_metamorphosis"
    ]
   },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
   "deny": {
    "behaviors": [
     "altitudinal_migration",
@@ -4211,6 +4265,11 @@
    ],
    "functions": [
     "complete_metamorphosis"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   },
   "deny": {
@@ -5746,6 +5805,13 @@
    ]
   }
  },
+ "eciton_burchellii": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  }
+ },
  "ecphora_gardnerae": {
   "addInnate": {
    "behaviors": [
@@ -6611,6 +6677,13 @@
     "silk_shelters",
     "silk_traps",
     "tube_building"
+   ]
+  }
+ },
+ "euroleon_nostras": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   }
  },
@@ -8998,6 +9071,14 @@
   "addInnate": {
    "functions": [
     "internal_fertilisation"
+   ]
+  }
+ },
+ "jurarchaea_zherikhini": {
+  "deny": {
+   "behaviors": [
+    "ballooning",
+    "silk_traps"
    ]
   }
  },
@@ -11738,6 +11819,11 @@
     "venom_glands"
    ]
   },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  },
   "deny": {
    "behaviors": [
     "wax_combs"
@@ -12711,6 +12797,13 @@
    ]
   }
  },
+ "palaeothele_montceauensis": {
+  "deny": {
+   "behaviors": [
+    "ballooning"
+   ]
+  }
+ },
  "palmatolepis_gigas": {
   "addInnate": {
    "functions": [
@@ -13441,6 +13534,13 @@
   "removeInnate": {
    "functions": [
     "chromatophores"
+   ]
+  }
+ },
+ "phryganea_grandis": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   }
  },
@@ -16814,6 +16914,12 @@
     "tracheae"
    ]
   },
+  "allow": {
+   "behaviors": [
+    "ballooning",
+    "silk_shelters"
+   ]
+  },
   "deny": {
    "behaviors": [
     "antenna_grooming",
@@ -16927,6 +17033,13 @@
     "egg_sites",
     "foraging",
     "hiding"
+   ]
+  }
+ },
+ "theraphosa_blondi": {
+  "deny": {
+   "behaviors": [
+    "silk_traps"
    ]
   }
  },
@@ -17989,6 +18102,13 @@
    ]
   }
  },
+ "vespa_mandarinia": {
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
+   ]
+  }
+ },
  "vetulicola_cuneata": {
   "addInnate": {
    "functions": [
@@ -18337,6 +18457,11 @@
    ],
    "functions": [
     "complete_metamorphosis"
+   ]
+  },
+  "allow": {
+   "behaviors": [
+    "silk_shelters"
    ]
   },
   "deny": {

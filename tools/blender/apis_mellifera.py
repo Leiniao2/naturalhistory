@@ -37,9 +37,10 @@ PALE_BAND = (0.88, 0.70, 0.40)
 LEG = (0.20, 0.13, 0.07)
 LEG_JOINT = (0.13, 0.085, 0.045)
 POLLEN = (0.98, 0.58, 0.08)
-MEMBRANE = (0.70, 0.70, 0.67)    # clear, faintly smoky grey (see-through: nh_model.WING_ALPHA)
-VEIN = (0.24, 0.18, 0.12)        # main veins: dark brown
-VEIN_PALE = (0.40, 0.35, 0.29)   # crossveins: finer and greyer
+MEMBRANE = (0.66, 0.63, 0.57)    # clear, faintly smoky (see-through: nh_model.WING_ALPHA)
+VEIN = (0.12, 0.075, 0.04)       # veins: dark brown, crisp
+VEIN_FINE = (0.20, 0.14, 0.08)   # the fading vein ends: a shade lighter
+STIGMA = (0.09, 0.055, 0.03)     # pterostigma: darker still
 
 HEAD = Vector((0.0, -0.36, 0.02))
 THORAX = Vector((0.0, -0.17, 0.04))
@@ -203,19 +204,6 @@ def build_legs(mb):
 
 # ---------------------------------------------------------------- wings
 
-def wing_outline(length, width, n=12):
-    """Rounded oval wing, root at the origin, x outward, -y forward (leading edge fairly straight)."""
-    lead, trail = [], []
-    for i in range(n + 1):
-        t = math.sin(i / n * math.pi / 2)
-        x = 0.01 + t * length
-        w = width * (0.35 + 0.65 * nh.smoothstep(0.0, 0.45, t)) * math.sqrt(max(0.0, 1 - ((t - 0.7) / 0.3) ** 2)
-                                                                            if t > 0.7 else 1.0)
-        lead.append((x, -w * 0.30))
-        trail.append((x, w * 0.70))
-    return lead + trail[-2::-1]
-
-
 # Shared by the other bee, wasp, ant and fly models (melittosphex_burmensis, titanomyrma_gigantea,
 # glossina_oligocena, mosquito): their few-celled wings follow their own real vein plan, which
 # nh_venation's generic networks don't give, so the veins are laid out by hand in the wing's
@@ -282,63 +270,91 @@ def vein_parts(pos, lines, seed, half_width, col, col_fine, thickness=0.006, nor
     return parts
 
 
-# Honey bee venation (Apis): the thick costa and subcosta+radius running to the dark stigma, the
-# long narrow marginal cell along the front to near the tip, three submarginal cells under it
-# (the third bounded by a curved vein), the median and cubital veins with two discoidal cells,
-# the anal vein; the outer third of the wing is free of veins.
+# Honey bee venation (Apis mellifera), drawn to scale in wing lengths: x from the root (0) to the
+# tip (1), y back from the leading edge. Forewing: the costa and subcosta+radius run close along
+# the front to a small dark pterostigma; past it the long, narrow marginal cell reaches nearly to
+# the tip, its rounded end clear of the edge. Under it three submarginal cells (the first large,
+# the second small and narrowed in front, the third long and oblique with a curved outer vein),
+# under those the discoidal cells (the two recurrent veins meeting the 2nd and 3rd submarginals),
+# and the medial and cubital cells at the base. The outer third is bare: M and Cu fade out well
+# short of the margin. Hindwing: a few veins, and a row of hamuli (hooks) on the leading edge
+# that catch the forewing in flight.
+APIS_FORE_OUTLINE = [
+    (0.0, 0.035), (0.10, 0.020), (0.30, 0.008), (0.50, 0.0), (0.70, 0.0), (0.85, 0.012), (0.93, 0.035),
+    (0.975, 0.070), (0.995, 0.110), (0.985, 0.150), (0.95, 0.200), (0.88, 0.250), (0.78, 0.290),
+    (0.66, 0.312), (0.54, 0.312), (0.42, 0.292), (0.30, 0.252), (0.20, 0.205), (0.12, 0.160),
+    (0.06, 0.120), (0.02, 0.090), (0.0, 0.065),
+]
 APIS_FORE = [
-    ([(0.0, 0.0), (0.25, 0.0), (0.46, 0.0)], 1.3),                               # costa
-    ([(0.01, 0.06), (0.20, 0.08), (0.42, 0.05), (0.47, 0.01)], 1.1),               # Sc + R
-    ([(0.44, 0.012), (0.51, 0.015)], 1.6),                                         # stigma
-    ([(0.50, 0.012), (0.70, 0.018), (0.87, 0.05)], 0.7),                           # R1 (marginal cell)
-    ([(0.40, 0.06), (0.52, 0.11), (0.66, 0.13), (0.78, 0.11), (0.87, 0.05)], 0.75),  # Rs
-    ([(0.01, 0.12), (0.16, 0.25), (0.31, 0.37)], 0.9),                             # M + Cu
-    ([(0.31, 0.37), (0.35, 0.22), (0.40, 0.06)], 0.85),                            # basal vein
-    ([(0.31, 0.37), (0.47, 0.385), (0.62, 0.40), (0.75, 0.40)], 0.7),              # M
-    ([(0.75, 0.40), (0.88, 0.44)], 0.3),                                           # M fading out
-    ([(0.52, 0.11), (0.55, 0.25), (0.535, 0.385)], 0.55),                          # 1rs-m
-    ([(0.64, 0.13), (0.645, 0.27), (0.655, 0.40)], 0.55),                          # 2rs-m
-    ([(0.77, 0.115), (0.72, 0.26), (0.75, 0.40)], 0.55),                           # 3rs-m (curved)
-    ([(0.31, 0.37), (0.45, 0.52), (0.60, 0.60), (0.70, 0.64)], 0.7),               # Cu
-    ([(0.70, 0.64), (0.81, 0.71)], 0.3),                                           # Cu fading out
-    ([(0.49, 0.385), (0.515, 0.555)], 0.5),                                        # 1m-cu
-    ([(0.655, 0.40), (0.675, 0.625)], 0.5),                                        # 2m-cu
-    ([(0.03, 0.24), (0.18, 0.50), (0.34, 0.74)], 0.6),                             # anal vein
-    ([(0.21, 0.30), (0.25, 0.55)], 0.45),                                          # cu-a
+    ([(0.0, 0.035), (0.15, 0.017), (0.30, 0.008), (0.42, 0.004)], 1.5),             # costa
+    ([(0.01, 0.050), (0.15, 0.036), (0.30, 0.025), (0.40, 0.016), (0.43, 0.008)], 1.2),  # Sc + R
+    ([(0.48, 0.004), (0.62, 0.003), (0.76, 0.007), (0.86, 0.016), (0.905, 0.032)], 0.8),  # R1 (marginal cell, front)
+    ([(0.46, 0.021), (0.555, 0.051), (0.66, 0.064), (0.78, 0.066), (0.87, 0.056), (0.905, 0.032)], 0.8),  # Rs
+    ([(0.015, 0.075), (0.12, 0.110), (0.24, 0.150)], 1.1),                           # M + Cu
+    ([(0.24, 0.150), (0.27, 0.115), (0.30, 0.085)], 0.9),                            # basal vein
+    ([(0.30, 0.085), (0.32, 0.050), (0.335, 0.024)], 0.8),                           # Rs, 1st part
+    ([(0.30, 0.085), (0.42, 0.107), (0.53, 0.122)], 0.8),                            # Rs + M
+    ([(0.53, 0.122), (0.62, 0.140), (0.78, 0.165)], 0.75),                           # M
+    ([(0.78, 0.165), (0.86, 0.188)], 0.3),                                           # M fading out
+    ([(0.555, 0.051), (0.54, 0.088), (0.53, 0.122)], 0.6),                           # 1rs-m
+    ([(0.615, 0.062), (0.615, 0.100), (0.62, 0.140)], 0.6),                          # 2rs-m
+    ([(0.80, 0.065), (0.765, 0.098), (0.755, 0.130), (0.78, 0.165)], 0.6),           # 3rs-m (curved)
+    ([(0.24, 0.150), (0.33, 0.200), (0.44, 0.226), (0.58, 0.250), (0.68, 0.264)], 0.75),  # Cu
+    ([(0.68, 0.264), (0.745, 0.274)], 0.3),                                          # Cu fading out
+    ([(0.585, 0.131), (0.575, 0.190), (0.565, 0.248)], 0.55),                        # 1m-cu (1st recurrent)
+    ([(0.70, 0.153), (0.685, 0.210), (0.68, 0.264)], 0.55),                          # 2m-cu (2nd recurrent)
+    ([(0.03, 0.095), (0.15, 0.150), (0.275, 0.216)], 0.7),                           # anal vein
+    ([(0.29, 0.177), (0.275, 0.216)], 0.6),                                          # cu-a
+    ([(0.275, 0.216), (0.39, 0.255), (0.49, 0.282)], 0.3),                           # Cu2 + A fading out
+    ([(0.44, 0.226), (0.47, 0.262)], 0.3),                                           # stub under the 1st discoidal
+]
+# the small dark pterostigma where the subcosta+radius meets the costa
+APIS_STIGMA = [(0.400, 0.007), (0.445, 0.001), (0.490, 0.002), (0.494, 0.012), (0.466, 0.026), (0.420, 0.020)]
+APIS_HIND_OUTLINE = [
+    (0.0, 0.030), (0.20, 0.016), (0.40, 0.006), (0.60, 0.0), (0.78, 0.010), (0.90, 0.035), (0.965, 0.075),
+    (0.99, 0.110), (0.965, 0.160), (0.88, 0.210), (0.75, 0.250), (0.60, 0.270), (0.45, 0.265),
+    (0.33, 0.250), (0.275, 0.236), (0.245, 0.212), (0.20, 0.216), (0.12, 0.196), (0.05, 0.155),
+    (0.012, 0.100), (0.0, 0.060),
 ]
 APIS_HIND = [
-    ([(0.0, 0.02), (0.30, 0.03), (0.52, 0.0)], 1.0),                               # C + Sc + R
-    ([(0.30, 0.04), (0.55, 0.12), (0.80, 0.15)], 0.6),                             # Rs
-    ([(0.01, 0.12), (0.20, 0.30), (0.36, 0.42)], 0.85),                            # M + Cu
-    ([(0.36, 0.42), (0.55, 0.46), (0.74, 0.53)], 0.55),                            # M
-    ([(0.36, 0.42), (0.53, 0.62), (0.66, 0.73)], 0.5),                             # Cu
-    ([(0.40, 0.075), (0.40, 0.25), (0.36, 0.42)], 0.55),                           # rs-m
-    ([(0.03, 0.26), (0.17, 0.55), (0.28, 0.72)], 0.45),                            # anal vein
-    ([(0.19, 0.30), (0.22, 0.51)], 0.4),                                           # cu-a
+    ([(0.0, 0.034), (0.20, 0.024), (0.40, 0.012), (0.52, 0.004)], 1.0),              # C + Sc + R
+    ([(0.34, 0.017), (0.50, 0.048), (0.66, 0.060), (0.76, 0.062)], 0.6),             # Rs
+    ([(0.76, 0.062), (0.84, 0.066)], 0.3),                                           # Rs fading out
+    ([(0.012, 0.068), (0.15, 0.098), (0.30, 0.128)], 0.85),                          # M + Cu
+    ([(0.30, 0.128), (0.32, 0.075), (0.34, 0.017)], 0.6),                            # basal vein
+    ([(0.30, 0.128), (0.45, 0.150), (0.60, 0.170)], 0.55),                           # M
+    ([(0.60, 0.170), (0.71, 0.190)], 0.3),                                           # M fading out
+    ([(0.47, 0.152), (0.485, 0.100), (0.50, 0.048)], 0.5),                           # rs-m
+    ([(0.30, 0.128), (0.40, 0.178), (0.50, 0.208)], 0.55),                           # Cu
+    ([(0.50, 0.208), (0.58, 0.232)], 0.3),                                           # Cu fading out
+    ([(0.03, 0.090), (0.13, 0.150), (0.22, 0.188)], 0.5),                            # anal vein
+    ([(0.235, 0.140), (0.22, 0.188)], 0.4),                                          # cu-a
 ]
+APIS_HAMULI = (0.47, 0.62, 20)   # along the hindwing's leading edge: from, to (x), count
 
 
-def build_wing(length, width, lines, seed):
-    """[(bmesh, colour, alpha)] for one right wing: a clear, faintly smoky membrane
-    (nh_model.WING_ALPHA, see-through in game) under the fine brown veins `lines`."""
-    outline = wing_outline(length, width)
-    n = len(outline) // 2
-    lead, trail = outline[:n + 1], outline[n:][::-1]
+def build_wing(length, outline, lines, seed, stigma=None, hamuli=None):
+    """[(bmesh, colour, alpha)] for one right wing, root at the origin, x outward, -y forward:
+    a clear, faintly smoky membrane (nh_model.WING_ALPHA, see-through in game) under crisp dark
+    veins `lines` (laid_veins, in wing lengths), plus an optional filled pterostigma and a row of
+    hamuli (from, to, count) on the leading edge."""
+    y0 = 0.05  # the root's middle sits on the hinge
 
-    def at(edge, x):
-        for (x0, y0), (x1, y1) in zip(edge, edge[1:]):
-            if x <= x1:
-                t = 0.0 if x1 - x0 < 1e-9 else max(0.0, min(1.0, (x - x0) / (x1 - x0)))
-                return y0 + (y1 - y0) * t
-        return edge[-1][1]
+    def pos(x, y):
+        return Vector((x * length, (y - y0) * length, 0.0))
 
-    def pos(u, v):
-        x = lead[0][0] + u * (lead[-1][0] - lead[0][0]) * 0.98
-        f, b = at(lead, x), at(trail, x)
-        return Vector((x, f + (b - f) * v, 0.0))
-
-    parts = [(nh.flat_panel([(x, y, 0) for x, y in outline], 0.004), MEMBRANE, nh.WING_ALPHA)]
-    parts += [(bm, c, 1.0) for bm, c in vein_parts(pos, lines, seed, 0.0020, VEIN, VEIN_PALE)]
+    parts = [(nh.flat_panel([pos(x, y) for x, y in outline], 0.004), MEMBRANE, nh.WING_ALPHA)]
+    # a barely bent layout: the Apis wing is very regular, so the shared warp is kept small
+    parts += [(bm, c, 1.0) for bm, c in vein_parts(pos, lines, seed, 0.0050 * length, VEIN, VEIN_FINE,
+                                                     amp=(0.006, 0.004))]
+    if stigma:
+        parts.append((nh.flat_panel([pos(x, y) for x, y in stigma], 0.0062), STIGMA, 1.0))
+    if hamuli:
+        x0, x1, count = hamuli
+        for i in range(count):
+            x = x0 + (x1 - x0) * i / (count - 1)
+            hook = [pos(x, 0.004), pos(x + 0.002, -0.008), pos(x + 0.009, -0.011)]  # forward, then bent outward
+            parts.append((vein_ribbon(hook, 0.0016 * length, 0.0009 * length, 0.005), VEIN, 1.0))
     return parts
 
 
@@ -362,9 +378,9 @@ def build():
     build_abdomen(mb)
     build_legs(mb)
     for mirror in (False, True):
-        place(build_wing(0.50, 0.17, APIS_FORE, 11 + mirror), mb, mirror,
+        place(build_wing(0.50, APIS_FORE_OUTLINE, APIS_FORE, 11 + mirror, stigma=APIS_STIGMA), mb, mirror,
               hinge=(0.06, -0.19, 0.13), sweep_deg=28, lift_deg=32)
-        place(build_wing(0.34, 0.12, APIS_HIND, 13 + mirror), mb, mirror,
+        place(build_wing(0.34, APIS_HIND_OUTLINE, APIS_HIND, 13 + mirror, hamuli=APIS_HAMULI), mb, mirror,
               hinge=(0.06, -0.12, 0.12), sweep_deg=40, lift_deg=26)
     obj = mb.to_object("HoneyBee", roughness=0.5)
     centre = Vector((0.0, -0.08, 0.02))

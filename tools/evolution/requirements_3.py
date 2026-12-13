@@ -130,10 +130,10 @@ REVIEWED = {
  "dermatophagoides_farinae>demodex_folliculorum": (["chitin_cuticle","malpighian_tubules"],["shelter_resting"],[],[]),
  "dermatophagoides_farinae>otodectes_cynotis": (["chitin_cuticle","chemoreceptors"],["scavenging"],[],[]),
  "dermatophagoides_farinae>ornithonyssus_bacoti": (["chemoreceptors","waterproof_cuticle"],["foraging"],[],[]),
- "dermatophagoides_farinae>tetranychus_urticae": (["waterproof_cuticle","chitin_cuticle"],["silk_shelters"],[],[]),
+ "dermatophagoides_farinae>tetranychus_urticae": (["waterproof_cuticle","chitin_cuticle"],["aggregation"],[],[]),  # dust mites spin no silk; spider mites live in dense colonies
  "dermatophagoides_farinae>phytoseiulus_persimilis": (["chemoreceptors","jointed_limbs"],["active_predation"],[],[]),
  "dermatophagoides_farinae>leptotrombidium_deliense": (["chemoreceptors","waterproof_cuticle"],["ambush_hunting"],[],[]),
- "dermatophagoides_farinae>ixodes_scapularis": (["chemoreceptors","waterproof_cuticle"],["ambush_hunting"],[],[]),
+ "dermatophagoides_farinae>ixodes_scapularis": (["chemoreceptors","waterproof_cuticle"],["taxis"],[],[]),  # ticks home in on CO2 and warmth
  "ixodes_scapularis>amblyomma_americanum": (["chemoreceptors","waterproof_cuticle"],["pursuit_hunting"],[],[]),
  "ixodes_scapularis>haemaphysalis_longicornis": (["parthenogenesis","chemoreceptors"],["ambush_hunting"],[],[]),
  # --- Insects ---

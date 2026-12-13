@@ -1202,8 +1202,14 @@
     flex-direction: row;
 }
 
-/* the less used actions (Skip turn, Station, Cull): a second row */
+/* the less used actions (an animal's special actions, Skip turn, Station, Cull): a second row,
+   five buttons at most (5 x (136 + 6) px), the rest wrapping onto more rows below */
 .unit-actions-minor {
+    flex-wrap: wrap;
+    max-width: 710px;
+}
+
+.unit-actions-minor .unit-button {
     margin-top: 6px;
 }
 
