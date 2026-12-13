@@ -629,8 +629,10 @@ namespace NaturalHistory.World
         }
 
         // endless_forms: a new animal of the player's (founded, born, evolved, brought back, taken
-        // over or tamed) gives its species one Function and one Behavior it can have now, at random, free
-        public static void NewIndividual(Player player, string speciesId)
+        // over or tamed) gives its species one Function and one Behavior it can have now, at random, free.
+        // `announce` false: quietly, for the animals the game itself places (the founders a game begins
+        // with), so a new game or a save of its first turn doesn't open on a string of these messages
+        public static void NewIndividual(Player player, string speciesId, bool announce = true)
         {
             if (!Has(player, RandomTraits)) return;
             if (TurnManager.Restoring) return; // a save being put back: its animals are no new ones (their items are the save's)
@@ -649,7 +651,8 @@ namespace NaturalHistory.World
             progression.ItemsAcquired(); // the species' items are everyone's (EvolutionManager.TraitsOf): its groups' effects change
             if (!player.IsHuman) return;
             progression.AddPoints(0);
-            progression.Notify(Loc.F("{0}: your {1} gains {2}", Loc.T(NameOf(player, RandomTraits)), Loc.T(def.commonName), string.Join(", ", got)));
+            if (announce) Debug.Log($"[RealmAbilities] endless_forms: {speciesId} gains {string.Join(", ", got)} (turn {CurrentTurn}, frame {Time.frameCount})\n{System.Environment.StackTrace}"); // (tracing a stray message after loads)
+            if (announce) progression.Notify(Loc.F("{0}: your {1} gains {2}", Loc.T(NameOf(player, RandomTraits)), Loc.T(def.commonName), string.Join(", ", got)));
         }
 
         // seaway_exchange: the first time a player's species is next to another player's group, for

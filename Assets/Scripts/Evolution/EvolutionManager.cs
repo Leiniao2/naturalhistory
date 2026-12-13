@@ -311,8 +311,9 @@ namespace NaturalHistory.Evolution
             if (to != null) RegisterFounder(to, group);
         }
 
-        // A player's first copy, founded by TerritoryManager
-        public void RegisterFounder(Player player, ColonyGroup group)
+        // A player's first copy, founded by TerritoryManager (`announce` false: placed by the game
+        // itself, so its endless_forms items come without a message)
+        public void RegisterFounder(Player player, ColonyGroup group, bool announce = true)
         {
             if (player == null || group == null || group.Definition == null) return;
             var copy = new OwnedCopy { player = player.Index, species = group.Definition.id, group = group, cell = group.Cell };
@@ -327,7 +328,7 @@ namespace NaturalHistory.Evolution
                 legacyTraits = null;
             }
             if (player.IsHuman && FocusSpecies == null) Focus(copy.species);
-            RealmAbilities.NewIndividual(player, copy.species);
+            RealmAbilities.NewIndividual(player, copy.species, announce);
             Changed?.Invoke();
         }
 

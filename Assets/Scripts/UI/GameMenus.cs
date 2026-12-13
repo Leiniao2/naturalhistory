@@ -170,7 +170,7 @@ namespace NaturalHistory.UI
             Territory.TerritoryManager.Reported += OnPhenomenon;
             World.Bioworks.Reported += OnPhenomenon;
             // the title screen goes first, so the new period's panel can show over the new game
-            playersPanel.Loading = work => loading.Run("Creating the world…", work);
+            playersPanel.Loading = work => { heldToasts.Clear(); loading.Run("Creating the world…", work); }; // (the last game's held messages aren't this one's)
             playersPanel.NewGameStarting += () => { mainMenu.InGame = true; mainMenu.Hide(); };
             playersPanel.NewGameStarted += () => { RequestAutosave(); SetPauseOpen(false); ShowToast(Loc.T("New game started")); };
             playersPanel.SetupClosed    += BackToMenu;
@@ -604,7 +604,11 @@ namespace NaturalHistory.UI
             else RebuildSlots();
         }
 
-        private void LoadFrom(string file) => loading.Run("Loading the game…", () => LoadNow(file));
+        private void LoadFrom(string file)
+        {
+            heldToasts.Clear(); // the game being left's held messages aren't the loaded one's
+            loading.Run("Loading the game…", () => LoadNow(file));
+        }
 
         private System.Collections.IEnumerator LoadNow(string file)
         {

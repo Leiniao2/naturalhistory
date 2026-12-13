@@ -269,7 +269,7 @@ namespace NaturalHistory.Territory
                 lastColonyCell[player.Index]    = cell;
                 lastColonySpecies[player.Index] = def.id;
                 Watch(group);
-                evolution?.RegisterFounder(player, group);
+                evolution?.RegisterFounder(player, group, announce: false);
                 return;
             }
             Debug.Log($"[TerritoryManager] No species fits the habitat center of {player.Name}; it starts without a colony.");
@@ -325,7 +325,7 @@ namespace NaturalHistory.Territory
                 if (group == null) continue;
                 if (hungry) FeedStarter(def, cell, player, rng);
                 Watch(group);
-                evolution?.RegisterFounder(player, group);
+                evolution?.RegisterFounder(player, group, announce: false);
                 if (first != null) continue;
                 first = group;
                 playerColonies[player.Index]    = group;
