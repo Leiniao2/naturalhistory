@@ -28,8 +28,20 @@ namespace NaturalHistory.World
 
         private static Dictionary<TerrainKind, TerrainType> terrainCache;
 
+        // The generator's version, kept in saves (SaveData.mapGenerator) because a saved map is made
+        // again from its seed: 1 joins the seas (ConnectSeas). Loading sets NextVersion to the save's,
+        // so an older save gets its map back unchanged; Generate uses it once, and LastVersion is the
+        // version of the map on show (what a save then records).
+        public const int Version = 1;
+        public static int? NextVersion;
+        public static int LastVersion { get; private set; } = Version;
+
         public static void Generate(HexCell[,] cells, int width, int height, int seed)
         {
+            int version = NextVersion ?? Version;
+            NextVersion = null;
+            LastVersion = version;
+
             var terrains = new Dictionary<TerrainKind, TerrainType>();
             foreach (var t in Resources.LoadAll<TerrainType>("Terrains"))
                 terrains[t.kind] = t;
@@ -84,6 +96,7 @@ namespace NaturalHistory.World
             var f = Rank(rawF, all);
 
             var c = Rank(rawC, all);
+            if (version >= 1) ConnectSeas(e, width, height);
 
             var land = all.FindAll(i => e[i] >= WaterThreshold);
             var coast = CoastDistance(e, width, height);
@@ -202,6 +215,102 @@ namespace NaturalHistory.World
         const float TropicalTemp = 0.68f; // warmer than this is the tropical belt
         const float PolarCapTemp = 0.2f;  // colder than this the polar sea freezes into an ice cap
         const float CliffCoastShare = 0.15f; // share of the map where highland may meet the sea
+
+        // ---------- One world ocean ----------
+
+        // The lowest sea of the whole history (EarthHistory: the −125 m of the ice ages, at
+        // 0.00035 of the map per metre, ≈ −0.044 of the map), so the seas stay joined at every date
+        const float LowestSea = -0.05f;
+        const int MinBasin = 3; // seas of fewer tiles may stay apart (lagoons, crater lakes)
+
+        // However much of the map is land, the open seas form one ocean: every sea of MinBasin tiles
+        // or more, at the lowest sea level of the history, is joined to the largest by a strait cut
+        // through the lowest land between them (cheapest path: short, and over low ground rather than
+        // through mountains). The strait's tiles are lowered just under that sea level, so it stays
+        // open at every date; the rest of the map is untouched.
+        static void ConnectSeas(float[] e, int width, int height)
+        {
+            float sea = SaltWaterThreshold + LowestSea;
+            int n = width * height;
+            var comp = new int[n];
+            for (int pass = 0; pass < 200; pass++)
+            {
+                // the seas, as connected bodies of water
+                var sizes = new List<int>();
+                for (int i = 0; i < n; i++) comp[i] = -1;
+                var queue = new Queue<int>();
+                for (int i = 0; i < n; i++)
+                {
+                    if (e[i] >= sea || comp[i] >= 0) continue;
+                    int id = sizes.Count, size = 0;
+                    comp[i] = id;
+                    queue.Enqueue(i);
+                    while (queue.Count > 0)
+                    {
+                        int k = queue.Dequeue();
+                        size++;
+                        foreach (int j in Neighbours(k, width, height))
+                            if (e[j] < sea && comp[j] < 0) { comp[j] = id; queue.Enqueue(j); }
+                    }
+                    sizes.Add(size);
+                }
+                if (sizes.Count < 2) return;
+                int main = 0, apart = -1;
+                for (int k = 1; k < sizes.Count; k++) if (sizes[k] > sizes[main]) main = k;
+                for (int k = 0; k < sizes.Count; k++)
+                    if (k != main && sizes[k] >= MinBasin && (apart < 0 || sizes[k] > sizes[apart])) apart = k;
+                if (apart < 0) return;
+
+                // the cheapest way from that sea to the ocean (Dijkstra): a step onto land costs 1 and
+                // more the higher the land
+                var cost = new float[n];
+                var from = new int[n];
+                for (int i = 0; i < n; i++) { cost[i] = float.MaxValue; from[i] = -1; }
+                var open = new SortedSet<(float cost, int i)>();
+                for (int i = 0; i < n; i++)
+                    if (comp[i] == apart) { cost[i] = 0f; open.Add((0f, i)); }
+                int reached = -1;
+                while (open.Count > 0)
+                {
+                    var (cd, k) = open.Min;
+                    open.Remove(open.Min);
+                    if (comp[k] == main) { reached = k; break; }
+                    foreach (int j in Neighbours(k, width, height))
+                    {
+                        float step = e[j] < sea ? 0.05f : 1f + 20f * (e[j] - sea);
+                        if (cd + step >= cost[j]) continue;
+                        if (cost[j] < float.MaxValue) open.Remove((cost[j], j));
+                        cost[j] = cd + step;
+                        from[j] = k;
+                        open.Add((cost[j], j));
+                    }
+                }
+                if (reached < 0) return;
+                // the strait: just under the lowest sea
+                for (int k = from[reached]; k >= 0 && comp[k] != apart; k = from[k])
+                    if (e[k] >= sea) e[k] = sea - 0.004f;
+            }
+        }
+
+        static IEnumerable<int> Neighbours(int i, int width, int height)
+        {
+            int q = i % width, r = i / width, shift = r & 1;
+            for (int k = 0; k < 6; k++)
+            {
+                int nq, nr;
+                switch (k)
+                {
+                    case 0:  nq = q - 1; nr = r; break;
+                    case 1:  nq = q + 1; nr = r; break;
+                    case 2:  nq = q - 1 + shift; nr = r - 1; break;
+                    case 3:  nq = q + shift;     nr = r - 1; break;
+                    case 4:  nq = q - 1 + shift; nr = r + 1; break;
+                    default: nq = q + shift;     nr = r + 1; break;
+                }
+                if (nr < 0 || nr >= height) continue;
+                yield return nr * width + ((nq % width) + width) % width;
+            }
+        }
 
         // Hex steps from each land cell to the nearest water (1 = on the coast); 0 for water.
         // Odd rows are shifted right (offset coordinates); columns wrap, rows don't.

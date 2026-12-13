@@ -25,6 +25,7 @@ namespace NaturalHistory.Save
         public int mapWidth;
         public int mapHeight;
         public int worldSeed;
+        public int mapGenerator;           // WorldGenerator.Version the map was made with (0: older saves, seas not joined)
         public float mapMillionYearsAgo = -1f; // the date the map's climate was drawn for (-1: older saves)
 
         public int playerCol = -1;         // human player's unit
@@ -272,6 +273,7 @@ namespace NaturalHistory.Save
                 mapWidth   = grid.Width,
                 mapHeight  = grid.Height,
                 worldSeed  = grid.WorldSeed,
+                mapGenerator = WorldGenerator.LastVersion,
                 mapMillionYearsAgo = grid.DisplayedMillionYearsAgo,
                 turn       = TurnManager.Instance != null ? TurnManager.Instance.CurrentTurn : 0,
                 age        = AgeManager.Instance != null ? AgeManager.Instance.CurrentAge.ToString() : "",
@@ -323,7 +325,9 @@ namespace NaturalHistory.Save
             grid?.PinDate(Enum.TryParse(data.age, true, out GeologicalAge savedAge) ? savedAge : GeologicalAge.Ediacaran, Enum.TryParse(data.age, true, out GeologicalAge _) ? data.mapMillionYearsAgo : -1f);
             if (grid != null)
             {
-                // Generated listeners (PlayerBall, camera) run inside this call
+                // Generated listeners (PlayerBall, camera) run inside this call; the map as the save's
+                // generator made it
+                WorldGenerator.NextVersion = data.mapGenerator;
                 var generate = grid.GenerateSteps(data.mapWidth, data.mapHeight, data.worldSeed, budget);
                 while (generate.MoveNext()) yield return generate.Current;
 
