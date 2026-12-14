@@ -638,6 +638,8 @@ namespace NaturalHistory.World
                 under = Part(root.transform, "Under", grid.UnderSurface(cell), underMesh);
             }
             GrowPlantsRound(work, surface, under, sea ? null : surfaceMesh, underMesh, new System.Random(seed + 2));
+            if (surfaceMesh != null) Destroy(surfaceMesh); // shown by its near and far versions (Part)
+            if (underMesh != null) Destroy(underMesh);
             if (under != null) foreach (var rend in under.GetComponentsInChildren<MeshRenderer>()) grid.FitPropsToSeabed(cell, rend);
             // no name on the map: what it is and does shows in the tile details (ClimateHud)
             ShowLayer(work);
@@ -706,14 +708,33 @@ namespace NaturalHistory.World
             go.transform.SetParent(parent, false);
             go.transform.localPosition = Vector3.up * height;
             if (mesh == null) return go;
-            mesh.hideFlags = HideFlags.DontSave;
-            var part = new GameObject(mesh.name);
-            part.transform.SetParent(go.transform, false);
-            part.AddComponent<MeshFilter>().sharedMesh = mesh;
-            part.AddComponent<MeshRenderer>().sharedMaterial = material;
-            part.AddComponent<MeshCleanup>().mesh = mesh;
+            // shown as two light copies of the model (MeshCluster): near, corners within NearCell of the
+            // tile's size merged, which can't be told from the whole even zoomed right in; and from
+            // farther off, FarCell (LODGroup, by how much of the screen's height the work takes)
+            float size = grid.CellSize;
+            var near = MeshCluster.Simplify(mesh, NearCell * size, mesh.name);
+            var far = MeshCluster.Simplify(mesh, FarCell * size, mesh.name + "_Far");
+            var renderers = new Renderer[2];
+            int k = 0;
+            foreach (var m in new[] { near, far })
+            {
+                m.hideFlags = HideFlags.DontSave;
+                var part = new GameObject(m.name);
+                part.transform.SetParent(go.transform, false);
+                part.AddComponent<MeshFilter>().sharedMesh = m;
+                renderers[k] = part.AddComponent<MeshRenderer>();
+                renderers[k++].sharedMaterial = material;
+                part.AddComponent<MeshCleanup>().mesh = m;
+            }
+            var lods = go.AddComponent<LODGroup>();
+            lods.SetLODs(new[] { new LOD(NearScreen, new[] { renderers[0] }), new LOD(0f, new[] { renderers[1] }) });
+            lods.RecalculateBounds();
             return go;
         }
+
+        private const float NearCell = 0.02f, FarCell = 0.05f; // of the tile's size (centre to corner)
+        private const float NearScreen = 0.12f; // the near version while the work takes more of the screen's height
+                                                // than this (about 0.3 at the closest zoom)
 
         private void ShowLayers() { foreach (var w in works) ShowLayer(w); }
 
