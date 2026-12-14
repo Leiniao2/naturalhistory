@@ -208,6 +208,18 @@ namespace NaturalHistory.Players
                 for (int q = 0; q < grid.Width; q++)
                     if (grid.GetCell(q, r) is { IsMountain: false } c) candidates.Add(c);
 
+            // A sea start out in the open ocean, not in a corner (a bay, a strait, a nook of the
+            // coast): only the most open stretches if there are enough of them, and openness weighs
+            // in the choice with the spread
+            var open = new Dictionary<HexCell, float>();
+            if (sea)
+            {
+                foreach (var cell in candidates) open[cell] = Openness(cell, ocean);
+                var wide = candidates.Where(c => open[c] >= OpenOcean).ToList();
+                if (wide.Count >= MinStartCandidates * Mathf.Max(1, players.Count)) candidates = wide;
+            }
+            float Open(HexCell c) => open.TryGetValue(c, out float o) ? o : 0f;
+
             var rng = new System.Random(grid.WorldSeed);
             var chosen = result.Where(c => c != null).ToList();
             for (int i = 0; i < result.Length; i++)
@@ -218,7 +230,8 @@ namespace NaturalHistory.Players
                 foreach (var cell in candidates)
                 {
                     if (chosen.Contains(cell)) continue;
-                    float score = chosen.Count == 0 ? (float)rng.NextDouble() : chosen.Min(c => WrappedDistance(c, cell)) + (float)rng.NextDouble() * 0.5f;
+                    float score = (chosen.Count == 0 ? (float)rng.NextDouble() : chosen.Min(c => WrappedDistance(c, cell)) + (float)rng.NextDouble() * 0.5f)
+                                + OpenWeight * Open(cell);
                     if (score > bestScore) { bestScore = score; best = cell; }
                 }
                 result[i] = best;
@@ -251,6 +264,16 @@ namespace NaturalHistory.Players
         private const int MinStartCandidates = 4; // per player: fewer open-core tiles than that, and any open start will do
 
         private const int MinSeabed = 24; // shallow seabed tiles a sea start should have joined to it
+        private const int OpenReach = 3;         // tiles around a sea start looked at for its openness
+        private const float OpenOcean = 0.8f;    // open ocean: at least this share of them in the world ocean
+        private const float OpenWeight = 8f;     // openness against spread (hex steps between players)
+
+        // Share of the tiles within OpenReach of `cell` that are the world ocean (1: open sea all round)
+        private float Openness(HexCell cell, HashSet<HexCell> ocean)
+        {
+            var around = grid.GetCellsInRange(cell, OpenReach);
+            return around.Count == 0 ? 0f : around.Count(ocean.Contains) / (float)around.Count;
+        }
 
         // Each connected stretch of tiles passing `inside`
         private List<HashSet<HexCell>> Regions(Func<HexCell, bool> inside)
