@@ -34,7 +34,7 @@ RATE = {
 }
 HUNTER = {"attack": 0.9, "kill": 0.25}          # carnivores and omnivores attack and kill more
 FIXED = {"attack": 0.1, "kill": 0.02, "defend": 0.5}  # animals fixed in place
-ONCE_TURNS = {"burrow": 2, "kin": 2, "behavior": 3}   # had as soon as it is so
+ONCE_TURNS = {"burrow": 2, "kin": 2, "behavior": 3, "light": 6}   # had as soon as it is so (light: dim and bright, a few moves apart)
 GROUP_TURNS = 1.5                                      # turns per group for "have n groups at once"
 WATER = {"SaltWater", "FreshWater"}
 

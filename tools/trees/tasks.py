@@ -50,6 +50,8 @@ KIND = {
     # where its groups are, what it has (once is enough): a group underground, on the seabed or on
     # high ground; a group next to another of its species; a Behaviors item beyond the free roots
     "burrow": 0.0, "kin": 0.0, "behavior": 0.0,
+    # having lived in both dim light and bright light: the count is the two
+    "light": 0.0,
 }
 ONCE = {"burrow", "kin", "behavior"}
 AT_FACTOR = 0.6  # a moment that has to happen somewhere, or some way, is rarer
@@ -209,7 +211,7 @@ T = {
     "panting": ("escape", "dry"), "anting": "eat", "mud_wallowing": ("use", ["wallow"], "heal"),  # anting: picking up ants
     "dust_bathing": "kin", "bathing": ("heal", "fresh"),  # dust baths are taken together
     # migration
-    "light_following": "escape", "home_range": "found", "facing_current": ("eat", "place", ["River"]),
+    "light_following": "light", "home_range": "found", "facing_current": ("eat", "place", ["River"]),
     "vertical_migration": ("escape", "water"), "land_excursions": "cross", "seasonal_migration": ("famine", "away"),
     "sun_compass": ("item", ["compound_eyes", "camera_eyes"], "range"), "landmark_maps": ("eat", "away"),  # finding the way back from a far foraging trip
     "mass_dispersal": "groups", "natal_homing": ("reproduce", "place", ["River"]), "path_integration": ("found", "away"),
@@ -255,6 +257,8 @@ T = {
 def count(kind, cost, at):
     if kind == "groups":
         return 3 + round(cost / 4)  # groups alive at once: 4 for the first items, up to 8
+    if kind == "light":
+        return 2
     if kind in ONCE:
         return 1
     return max(1, round(cost * KIND[kind] * (AT_FACTOR if at else 1.0)))

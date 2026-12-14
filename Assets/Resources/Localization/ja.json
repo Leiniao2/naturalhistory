@@ -39663,6 +39663,14 @@
   {
    "k": "Ammonoid",
    "v": "アンモナイト類"
+  },
+  {
+   "k": "Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+   "v": "暗い環境（地下、海底、森、山地やその近く）と明るい環境（空、開けた陸地と水面、海底火山と熱水噴出孔）の両方で暮らす"
+  },
+  {
+   "k": "Dim and bright light",
+   "v": "暗い環境と明るい環境"
   }
  ]
 }

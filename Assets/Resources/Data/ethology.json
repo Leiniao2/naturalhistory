@@ -2603,7 +2603,7 @@
       "description": "Moving toward or away from light.",
       "lore": "Phototaxis, steering towards or away from light, is one of the oldest uses of vision. The larva of the marine worm Platynereis has an eyespot of just two cells, a light-sensitive cell and a pigment cell, wired straight to its ring of beating cilia, and this simple circuit is thought to resemble the first animal eyes. Many marine larvae swim towards light when young and away from it when ready to settle, while woodlice and cockroaches hurry from light into dark crevices.",
       "task": {
-        "kind": "escape",
+        "kind": "light",
         "count": 2
       },
       "effects": {

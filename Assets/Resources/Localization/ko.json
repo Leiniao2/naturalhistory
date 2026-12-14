@@ -37915,6 +37915,14 @@
   {
    "k": "Ammonoid",
    "v": "암모나이트류"
+  },
+  {
+   "k": "Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+   "v": "어두운 환경(지하, 해저, 숲, 산지와 그 주변)과 밝은 환경(하늘, 트인 땅과 수면, 해저 화산과 열수 분출공) 모두에서 살기"
+  },
+  {
+   "k": "Dim and bright light",
+   "v": "어두운 환경과 밝은 환경"
   }
  ]
 }

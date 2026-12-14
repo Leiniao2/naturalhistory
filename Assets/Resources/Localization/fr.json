@@ -37859,6 +37859,14 @@
   {
    "k": "Ammonoid",
    "v": "Ammonoïde"
+  },
+  {
+   "k": "Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+   "v": "Vivre à la fois dans la pénombre (sous terre, sur le fond marin, en forêt, sur ou près des montagnes) et en pleine lumière (le ciel, les terres et eaux ouvertes, les volcans sous-marins et les sources hydrothermales)"
+  },
+  {
+   "k": "Dim and bright light",
+   "v": "Pénombre et pleine lumière"
   }
  ]
 }

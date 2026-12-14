@@ -102,6 +102,10 @@ namespace NaturalHistory.Progression
             // where its groups are, or what it has, looked at each turn and as groups move (Stand)
             ["burrow"]     = new("Have a group underground, on the seabed, or on a hill or mountain", "Groups underground or on high ground", "escape", CanBurrow),
             ["kin"]        = new("Have a group next to another group of its species", "Groups next to their own kind"),
+            // dim: underground, on the seabed or lakebed, in forest, on or next to mountains; bright: the
+            // sky, open land and water, the glow of undersea volcanoes and vents (Dim); the count is the two
+            ["light"]      = new("Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+                                 "Dim and bright light"),
             ["behavior"]   = new("Acquire a Behaviors item",                         "Behaviors acquired"),
             // with what (TreeTask.what: {1} below), each giving way to its TreeTask.or
             ["item"]       = new("Acquire {1}",                                      "{1}"),
@@ -450,7 +454,8 @@ namespace NaturalHistory.Progression
             Flush();
         }
 
-        // Where a species' groups are and what it has, kept as the most at once: its groups under
+        // Where a species' groups are and what it has, kept as the most at once (or once seen): whether
+        // they have lived in dim light and in bright light ("light", Dim), its groups under
         // the ground or on the seabed or lakebed (not swimming in the water) or on a hill or mountain ("burrow"), its groups
         // on or next to the tile of another group of its species, anyone's or wild ("kin"), and the
         // Behaviors items it has beyond the free roots, innate ones too ("behavior")
@@ -459,6 +464,7 @@ namespace NaturalHistory.Progression
             var colonies = SpeciesColonies.Instance;
             if (colonies == null) return;
             int burrowed = 0, kin = 0;
+            bool dim = false, bright = false;
             bool kinDone = Have(key.player, key.species, "kin") > 0;
             foreach (var g in colonies.Groups)
             {
@@ -466,15 +472,34 @@ namespace NaturalHistory.Progression
                 if (g.Owner.Index != key.player || g.Definition.id != key.species) continue;
                 if (Bottom(g) || Rough(g.Cell)) burrowed++;
                 if (!kinDone && KinNear(g)) kin++;
+                if (Dim(g)) dim = true; else bright = true;
             }
             Peak(key, "burrow", burrowed);
             if (!kinDone) Peak(key, "kin", kin);
+            if (dim) Peak(key, "light@dim", 1);
+            if (bright) Peak(key, "light@bright", 1);
+            Peak(key, "light", Have(key.player, key.species, "light@dim") + Have(key.player, key.species, "light@bright"));
             Peak(key, "behavior", Behaviors(key.player, key.species));
         }
 
         // On the seabed or lakebed or in the soil: not the open water of the under layer (plankton, swimmers)
         private static bool Bottom(ColonyGroup g) =>
             g.Niche is Niche.Underground or Niche.Benthic or Niche.Grazer || (g.Niche == Niche.FilterFeeder && Niches.OnSeabed(g.Definition));
+
+        // Whether g lives in dim light ("light"): under the ground or on the seabed or lakebed, but for
+        // the glow of an undersea volcano or vents; on land in forest or swamp forest, or on or next to
+        // mountains. Anywhere else is bright: the sky, open land, the water's surface
+        private static bool Dim(ColonyGroup g)
+        {
+            var c = g.Cell;
+            switch (g.Layer)
+            {
+                case MapLayer.Sky:   return false;
+                case MapLayer.Under: return c.UnderFeature == UnderFeature.None;
+                default:             return !c.IsWater && (c.IsForest || KindOf(c) is TerrainKind.Rainforest or TerrainKind.CoalSwamp
+                                                           || Near(c).Any(n => n.IsMountain || KindOf(n) == TerrainKind.Mountain));
+            }
+        }
 
         private static bool KinNear(ColonyGroup g) =>
             Near(g.Cell).Any(c => SpeciesColonies.Instance.GroupsAt(c).Any(o => o != null && o != g && o.Definition != null && o.Definition.id == g.Definition.id));
@@ -525,7 +550,7 @@ namespace NaturalHistory.Progression
                 at = null;
                 count = Mathf.CeilToInt(count / 0.6f); // anywhere: more of it (tasks.py AT_FACTOR)
             }
-            return (kind, at, Discounted(count, def, player));
+            return (kind, at, kind == "light" ? 2 : Discounted(count, def, player)); // both lights, however cheap
         }
 
         private static int Discounted(int count, SpeciesDefinition def, int player)

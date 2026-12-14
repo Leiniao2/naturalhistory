@@ -42035,6 +42035,14 @@
   {
    "k": "Ammonoid",
    "v": "菊石类"
+  },
+  {
+   "k": "Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+   "v": "同时在暗光环境（地下、海底、森林、山脉或其附近）和明光环境（天空、开阔的陆地与水面、海底火山与热泉）中生活过"
+  },
+  {
+   "k": "Dim and bright light",
+   "v": "暗光与明光环境"
   }
  ]
 }

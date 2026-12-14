@@ -37075,6 +37075,14 @@
   {
    "k": "Ammonoid",
    "v": "Ammonoidee"
+  },
+  {
+   "k": "Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+   "v": "Sowohl im Dämmerlicht (unter der Erde, am Meeresboden, im Wald, auf oder bei Gebirgen) als auch im hellen Licht (Himmel, offenes Land und Wasser, Unterseevulkane und Hydrothermalquellen) leben"
+  },
+  {
+   "k": "Dim and bright light",
+   "v": "Dämmerlicht und helles Licht"
   }
  ]
 }

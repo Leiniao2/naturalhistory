@@ -38607,6 +38607,14 @@
   {
    "k": "Ammonoid",
    "v": "Аммоноидея"
+  },
+  {
+   "k": "Live both in dim light (underground, on the seabed, in forest, on or by mountains) and in bright light (the sky, open land and water, undersea volcanoes and vents)",
+   "v": "Пожить и в полумраке (под землёй, на морском дне, в лесу, в горах или рядом с ними), и при ярком свете (в небе, на открытой суше и воде, у подводных вулканов и гидротермальных источников)"
+  },
+  {
+   "k": "Dim and bright light",
+   "v": "Полумрак и яркий свет"
   }
  ]
 }
