@@ -1633,7 +1633,7 @@ namespace NaturalHistory.World
             int from = b.VertexCount;
             var off = NestOffset(rng);
             if (look.Is("joro_spider")) SpiderGoldenOrb(b, rng, size, off, look, false);
-            else if (look.Is("nephila_jurassica")) SpiderGoldenOrb(b, rng, size, off, look, true);
+            else if (look.Is("mongolarachne_jurassica")) SpiderGoldenOrb(b, rng, size, off, look, true);
             else if (look.Is("attercopus_fimbriunguis", "Uraraneid")) SpiderSilkBurrows(b, rng, size, off, look);
             else SpiderGardenOrb(b, rng, size, off);
             NestPreview(b, from);
