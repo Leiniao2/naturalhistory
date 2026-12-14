@@ -27105,8 +27105,8 @@
    "v": "팁"
   },
   {
-   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
-   "v": "주둔한 동물만 회복한다. '주둔'을 눌러 한 턴을 쉬게 하면 체력의 일부를 되찾는다."
+   "k": "Animals heal by resting: press Station and let the animal sit a turn out to recover part of its HP.",
+   "v": "동물은 쉬면서 회복한다. '주둔'을 눌러 한 턴을 쉬게 하면 체력의 일부를 되찾는다."
   },
   {
    "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
@@ -27117,12 +27117,12 @@
    "v": "서로 다른 진영의 무리는 한 칸의 같은 층을 함께 쓰지 않는다. 비슷한 크기의 적에게서 빼앗으려면 싸워야 한다. 그 아래나 위는 또 다른 이야기다."
   },
   {
-   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
-   "v": "진화 계통수의 각 단계에는 필요한 기능과 행동이 나와 있다. 그것을 갖춘 뒤, 새 종이 살 수 있는 곳에서 진화하자."
+   "k": "Each species in the Evolution Tree lists what it needs: Functions and Behaviors of the species it comes from, its period, EP, and a tile on or next to your animal where it can live.",
+   "v": "진화 계통수의 각 종에는 필요한 것이 나와 있다. 조상 종의 기능과 행동, 그 종의 시대, EP, 그리고 내 동물이 있는 칸이나 옆 칸 중 그 종이 살 수 있는 칸이다."
   },
   {
-   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
-   "v": "새 칸으로 이동하면 발견이 생긴다. 새로운 지형, 식물, 동물마다 보상이 따른다."
+   "k": "Moving your animals brings discoveries: a new kind of ground, a notable plant or animal, or a rival that comes into their sight brings a reward.",
+   "v": "동물을 움직이면 발견이 생긴다. 새로운 지형, 눈에 띄는 식물이나 동물, 시야에 들어온 경쟁자는 보상을 가져다준다."
   },
   {
    "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
@@ -27141,8 +27141,8 @@
    "v": "Enter는 명령을 기다리는 다음 동물로 넘어가고, 없으면 턴을 끝낸다. Shift+Enter는 바로 턴을 끝낸다. Tab은 같은 칸의 다음 동물을 고른다."
   },
   {
-   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
-   "v": "새 야생 동물은 시야 밖에서만 나타나며, 후기 시대일수록 그 수가 줄어든다."
+   "k": "New wild animals turn up out of your sight and off every player's territory, and each new period brings a burst of them.",
+   "v": "새 야생 동물은 내 시야 밖, 어느 플레이어의 영토도 아닌 곳에 나타나며, 새 시대가 올 때마다 한꺼번에 많이 나타난다."
   },
   {
    "k": "Cull",
@@ -31781,7 +31781,7 @@
    "v": "(남기고 간 형질: {0})"
   },
   {
-   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it rests three turns. Point at a greyed-out button to see what is missing.",
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it can't reproduce again for three turns. Point at a greyed-out button to see what is missing.",
    "v": "번식에는 행동 1회, EP, 그리고 옆에 알맞은 빈칸이 필요하며, 그 뒤 3턴 동안은 다시 번식할 수 없다. 회색 버튼에 마우스를 올리면 무엇이 부족한지 알 수 있다."
   },
   {
@@ -31793,28 +31793,28 @@
    "v": "포식자가 잡을 수 있는 먹이의 크기에는 한계가 있다. 물고기는 자기 몸길이의 절반까지, 포유류는 1.5배까지, 그 밖의 대부분의 먹이는 자기 몸길이까지다. 무리 사냥, 독, 거미줄이 있으면 더 큰 먹이도 잡을 수 있고, 산호처럼 한곳에 붙어 사는 동물은 크기와 상관없이 뜯어 먹을 수 있다."
   },
   {
-   "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",
-   "v": "모든 무리를 잃은 종은 진화 계통수의 '재현'으로 EP를 들여 내 서식지 중심 중 한 곳에 되살릴 수 있다."
+   "k": "A species you have lost every group of, or a key species of the tree whose first period is over, can be brought back from the Evolution Tree with Reappear, for EP, on or near one of your habitat centers.",
+   "v": "모든 무리를 잃은 종이나 첫 시대가 끝난 진화 계통수의 핵심 종은, 진화 계통수의 '재현'으로 EP를 들여 내 서식지 중심 중 한 곳이나 그 근처에 되살릴 수 있다."
   },
   {
-   "k": "Animals more than ten times apart in size can't fight, unless one is the other's prey. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
-   "v": "크기가 10배 넘게 차이 나는 동물끼리는 한쪽이 다른 쪽의 먹이가 아니면 싸울 수 없다. 큰 쪽이 작은 쪽의 칸에 들어가면 그 칸을 차지하고, 그곳의 작은 동물은 그 진영에 들어간다."
+   "k": "Animals more than ten times apart in size can't fight, unless the smaller is prey the bigger can swallow, or the attacker is a swarm, blood feeder or parasite. When the bigger one comes into the smaller one's layer of a tile, it takes it and the smaller animals there join its side.",
+   "v": "크기가 10배 넘게 차이 나는 동물끼리는 싸울 수 없다. 단, 작은 쪽이 큰 쪽이 삼킬 수 있는 먹이이거나, 공격자가 떼·흡혈·기생 동물이면 예외다. 큰 쪽이 칸에서 작은 쪽이 있는 층에 들어가면 그곳을 차지하고, 그곳의 작은 동물은 그 진영에 들어간다."
   },
   {
-   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, and the tile it left goes dark until the end of the next turn.",
-   "v": "먹물을 뿜는 동물은 공격받으면 옆의 빈칸으로 달아나고, 떠난 칸은 다음 턴이 끝날 때까지 어둠에 덮인다."
+   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, once a turn, and the tile it left goes dark until the end of the next turn.",
+   "v": "먹물을 뿜는 동물은 공격받으면 한 턴에 한 번 옆의 빈칸으로 달아나고, 떠난 칸은 다음 턴이 끝날 때까지 어둠에 덮인다."
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them.",
    "v": "기생자는 숙주를 잡아먹지 않는다. 숙주의 체력 일부를 빼앗고, 숙주는 반격할 수 없다."
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
-   "v": "유닛 패널의 금테 버튼은 그 동물만의 행동이다. 각각 한 턴에 한 번, 행동 1회를 들여 쓸 수 있다. 마우스를 올리면 효과를 볼 수 있다."
+   "k": "The buttons with gold lettering in the unit panel are the animal's own actions: each can be used once a turn, for an action or, for some, its attack. Point at one to see what it does.",
+   "v": "유닛 패널의 금색 글자 버튼은 그 동물만의 행동이다. 각각 한 턴에 한 번, 행동 1회를(일부는 공격을) 들여 쓸 수 있다. 마우스를 올리면 효과를 볼 수 있다."
   },
   {
-   "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
-   "v": "어떤 동물은 '짓기'를 할 수 있다. 산호초, 흙더미, 둥지, 거미줄, 연못은 주인에게 EP와 영토를 주고, 그 위의 동물을 보호한다."
+   "k": "Some animals can build a reef, mound, nest, web, pond or other biowork in the range of one of your habitat centers, and the group is used up in it. Most works bring you EP, hold territory and shelter or heal your animals on them.",
+   "v": "어떤 동물은 내 서식지 중심 중 한 곳의 범위 안에 산호초, 흙더미, 둥지, 거미줄, 연못 같은 생물 건축물을 지을 수 있으며, 지은 무리는 그것으로 소모된다. 대부분의 건축물은 EP를 주고, 영토를 차지하며, 그 위의 내 동물을 보호하거나 회복시킨다."
   },
   {
    "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
@@ -31869,8 +31869,8 @@
    "v": "하늘을 나는 동물은 어떤 지형 위든 피해 없이 지나간다."
   },
   {
-   "k": "Mountains are out of reach for all but mountain animals; walkers can't enter water, and swimmers can't go on land.",
-   "v": "산지에는 산지 동물만 들어갈 수 있다. 걷는 동물은 물에 들어갈 수 없고, 헤엄치는 동물은 육지로 올라갈 수 없다."
+   "k": "Mountains are out of reach for all but mountain animals and fliers up in the sky; walkers can't enter water, and swimmers can't go on land.",
+   "v": "산지에는 산지 동물과 하늘을 나는 비행 동물만 들어갈 수 있다. 걷는 동물은 물에 들어갈 수 없고, 헤엄치는 동물은 육지로 올라갈 수 없다."
   },
   {
    "k": "Each tile has niches, and a niche holds one group: herbivores, carnivores, scavengers and microbes can share a land tile.",
@@ -31901,8 +31901,8 @@
    "v": "무리는 한 턴에 최대 한 번 공격할 수 있으며, 공격하면 남은 행동을 모두 쓴다."
   },
   {
-   "k": "Point at a tile beyond this turn's reach to give a longer order: the group carries on along the way at the start of each turn.",
-   "v": "이번 턴에 닿지 않는 칸을 가리키면 장거리 명령을 내릴 수 있다. 무리는 매 턴 시작 시 그 경로를 따라 계속 나아간다."
+   "k": "Click a tile beyond this turn's reach to give a longer order: the group goes as far as it can now and carries on along the way at the start of each turn.",
+   "v": "이번 턴에 닿지 않는 칸을 클릭하면 장거리 명령을 내릴 수 있다. 무리는 지금 갈 수 있는 데까지 간 뒤, 매 턴 시작 시 그 경로를 따라 계속 나아간다."
   },
   {
    "k": "A gold marker on a long path shows where each turn's move will end.",
@@ -31913,8 +31913,8 @@
    "v": "장거리 명령을 수행 중인 무리에게는 명령 차례가 오지 않는다. 경로를 바꾸려면 새 명령을 내린다."
   },
   {
-   "k": "Sessile and drifting life acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more.",
-   "v": "고착 생물과 떠다니는 생물은 한 턴에 한 번, 걷는 동물과 헤엄치는 동물은 두 번, 높이 나는 비행 동물은 세 번 행동한다. 빠른 동물은 한 번 더 행동한다."
+   "k": "Sessile and drifting life mostly acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more and slow ones one fewer. The unit panel shows how many actions an animal has.",
+   "v": "고착 생물과 떠다니는 생물은 대개 한 턴에 한 번, 걷는 동물과 헤엄치는 동물은 두 번, 높이 나는 비행 동물은 세 번 행동한다. 빠른 동물은 한 번 더, 느린 동물은 한 번 덜 행동한다. 유닛 패널에서 동물의 행동 횟수를 볼 수 있다."
   },
   {
    "k": "Damage grows with the attacker's attack over the defender's defense, and with the attacker's size over the defender's.",
@@ -31925,8 +31925,8 @@
    "v": "살아남은 방어자는 반격하며, 그 피해는 자신의 방어와 내 공격, 자신의 크기와 내 크기를 비교해 정해진다."
   },
   {
-   "k": "The biggest group on a tile defends first; the next only once it is wiped out.",
-   "v": "칸에서 가장 큰 무리가 먼저 방어하고, 다음 무리는 그 무리가 전멸한 뒤에야 방어한다."
+   "k": "The biggest foreign group in the attacker's layer of a tile defends first; the next only once it is wiped out.",
+   "v": "칸에서 공격자가 있는 층의 다른 세력 무리 중 가장 큰 무리가 먼저 방어하고, 다음 무리는 그 무리가 전멸한 뒤에야 방어한다."
   },
   {
    "k": "Wiping out a foreign group earns EP, more for a stronger one.",
@@ -31945,8 +31945,8 @@
    "v": "진화한 종은 진화하기 전의 종보다 언제나 최소 10분의 1 더 강하므로, 진화해서 약해지는 일은 없다."
   },
   {
-   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
-   "v": "독은 맞은 상대를 중독시킨다. 턴이 끝날 때 상대는 체력의 5분의 1을 한 번 잃는다. 그 전에 다시 중독돼도 잃는 것은 한 번뿐이다."
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its maximum HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "독은 맞은 상대를 중독시킨다. 턴이 끝날 때 상대는 최대 체력의 5분의 1을 한 번 잃는다. 그 전에 다시 중독돼도 잃는 것은 한 번뿐이다."
   },
   {
    "k": "A poisoned group doesn't heal until the poison has worked.",
@@ -31973,8 +31973,8 @@
    "v": "무리나 떼를 이루는 동물은 옆에 동료가 있으면 받는 피해가 줄어든다."
   },
   {
-   "k": "An ambusher that hasn't moved this turn strikes without a counterattack, unless the target is vigilant.",
-   "v": "이번 턴에 움직이지 않은 매복 동물은 반격을 받지 않고 공격한다. 단, 목표가 경계 중이면 예외다."
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes without a counterattack, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "이번 턴에 아직 움직이거나 행동하지 않은 매복 동물은 반격을 받지 않고 공격한다. 단, 목표가 경계 중이면 예외다. 위장한 동물도 매복할 수 있다."
   },
   {
    "k": "A charger hits harder after it has moved that turn.",
@@ -31989,8 +31989,8 @@
    "v": "자절할 수 있는 동물은 치명적인 일격을 한 번 체력 1로 버틴다."
   },
   {
-   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
-   "v": "반향정위와 전기 감각은 한 칸 더 멀리 보고 위장한 동물을 찾아낸다. 전기 감각은 굴에 숨은 동물도 찾아낸다."
+   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; a burrow gives no protection against electroreception.",
+   "v": "반향정위와 전기 감각은 한 칸 더 멀리 보고 위장한 동물을 찾아낸다. 굴은 전기 감각을 막아 주지 못한다."
   },
   {
    "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
@@ -32009,8 +32009,8 @@
    "v": "떼 공격과 흡혈을 하는 동물은 자기보다 큰 어떤 크기의 동물이라도 공격할 수 있다."
   },
   {
-   "k": "Special actions can't kill: they leave a foe at 1 HP at least. Only a normal attack finishes it off.",
-   "v": "특수 행동으로는 죽일 수 없으며, 적의 체력이 최소 1은 남는다. 마무리는 일반 공격으로만 할 수 있다."
+   "k": "Special actions don't kill: they leave a foe at 1 HP at least. The lunge feed and the bubble net are the exceptions, swallowing small prey whole.",
+   "v": "특수 행동으로는 죽이지 않으며, 적의 체력이 최소 1은 남는다. 예외는 '돌진 섭식'과 '거품 그물'로, 작은 먹이를 통째로 삼킨다."
   },
   {
    "k": "Wild animals and computer players use special actions too, when the moment suits them.",
@@ -32029,16 +32029,16 @@
    "v": "초식동물의 사냥감처럼 종이 겪을 수 없는 순간은 다른 순간으로 바뀌고, 결코 닿지 못하는 장소 조건은 빠집니다."
   },
   {
-   "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
-   "v": "새로 진화한 종은 과제를 처음부터 시작하지만, 물려받은 기능과 행동은 모두 유지한다."
+   "k": "A newly evolved species starts its tasks from nothing, and keeps its ancestor's Functions and Behaviors, except any its new body can't have.",
+   "v": "새로 진화한 종은 과제를 처음부터 시작하며, 조상의 기능과 행동을 유지한다. 단, 새 몸으로 가질 수 없는 것은 제외된다."
   },
   {
    "k": "Each Function and Behavior helps your groups of that species: healing, less damage, cheaper breeding, cheaper evolving, more EP and more.",
    "v": "각 기능과 행동은 그 종의 내 무리에게 도움이 된다. 회복, 피해 감소, 번식 비용 감소, 진화 비용 감소, EP 증가 등이 있다."
   },
   {
-   "k": "Wild animals fight with their species' base numbers: Functions and Behaviors are only for players' animals.",
-   "v": "야생 동물은 종의 기본 수치로 싸운다. 기능과 행동은 플레이어의 동물에게만 있다."
+   "k": "Wild animals have their species' Functions and Behaviors too: an item any player acquires for a species goes to every group of it on the map, though the wild never acquires items itself.",
+   "v": "야생 동물도 그 종의 기능과 행동을 가진다. 어느 플레이어든 한 종을 위해 얻은 항목은 지도 위 그 종의 모든 무리에 적용되지만, 야생 동물이 스스로 항목을 얻지는 않는다."
   },
   {
    "k": "Some abilities need a Function or Behavior before your groups can use them; wild animals always have theirs.",
@@ -32069,8 +32069,8 @@
    "v": "새끼와 막 진화한 무리는 다음 턴까지 행동할 수 없다."
   },
   {
-   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
-   "v": "진화에는 EP가 들며, 가격은 시대가 지날수록 오른다. 번식 비용은 어느 시대든 같으며, 동물이 얼마나 강한지에 따라 정해진다."
+   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs EP by how strong the animal is, at about the same share of your income in every period.",
+   "v": "진화에는 EP가 들며, 가격은 시대가 지날수록 오른다. 번식에 드는 EP는 동물이 얼마나 강한지에 따라 정해지며, 어느 시대든 수입에서 차지하는 비율이 거의 같다."
   },
   {
    "k": "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
@@ -32085,24 +32085,24 @@
    "v": "'서식 중심지 건설'은 무리를 정착시켜 새 서식지 중심으로 만든다. 무리는 사라지고, 중심은 매 턴 EP를 번다."
   },
   {
-   "k": "A new habitat center must be more than three tiles from every other one, anyone's.",
-   "v": "새 서식지 중심은 누구의 것이든 다른 모든 중심에서 세 칸보다 멀리 떨어져 있어야 한다."
+   "k": "A new habitat center must be more than three tiles from every other one in the same layer, anyone's; a burrow's center can lie right under a surface one.",
+   "v": "새 서식지 중심은 누구의 것이든 같은 층의 다른 모든 중심에서 세 칸보다 멀리 떨어져 있어야 한다. 굴 속의 중심은 지표 중심 바로 아래에 있어도 된다."
   },
   {
    "k": "Your last animal can't settle down into a habitat center.",
    "v": "마지막 남은 동물은 정착해 서식지 중심이 될 수 없다."
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
-   "v": "경쟁자의 동물이 내 서식지 중심에 들어오면 중심을 빼앗기거나 초토화된다. 잘 지키자."
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead. Guard them.",
+   "v": "경쟁자의 동물이 내 서식지 중심에 그 중심이 있는 층으로 들어오면 중심을 빼앗기며, 그 턴에 대신 초토화될 수도 있다. 잘 지키자."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "층마다 영역이 따로 있다. 무리는 자기가 사는 층에서 자기 칸만 차지한다. 서식지 중심은 주변 칸을 자기 층에서만, 지은 구조물은 주변 여섯 칸을 지은 종의 층에서 차지한다. 야생 동물은 당신의 영역에 들어오지 않지만 경쟁자는 들어온다."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer, bioworks you build their tile and the six around it in their builder's layer; wild animals keep out of your territory, rivals don't.",
+   "v": "층마다 영역이 따로 있다. 무리는 자기가 사는 층에서 자기 칸만 차지한다. 서식지 중심은 주변 칸을 자기 층에서, 내가 지은 생물 건축물은 그 칸과 주변 여섯 칸을 지은 종의 층에서 차지한다. 야생 동물은 당신의 영역에 들어오지 않지만 경쟁자는 들어온다."
   },
   {
-   "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
-   "v": "영토는 동물을 따라간다. 더 이상 어떤 동물도 차지하지 않은 칸은 주인 없는 칸으로 돌아간다."
+   "k": "Territory follows your animals: tiles that no animal, center or biowork of yours holds any more fall back to unclaimed.",
+   "v": "영토는 동물을 따라간다. 내 동물, 중심, 생물 건축물 중 어느 것도 더 이상 차지하지 않은 칸은 주인 없는 칸으로 돌아간다."
   },
   {
    "k": "Cull removes a group for good and gives back the EP reproducing it would cost.",
@@ -32113,16 +32113,16 @@
    "v": "발견은 이동해야만 얻는다. 게임 시작 때부터 이미 보이는 것으로는 아무것도 얻지 못한다."
   },
   {
-   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action, or another birth at once.",
-   "v": "발견을 하면 EP, 무료 기능이나 행동, 회복, 새 무리, 무료로 키운 새끼, 추가 행동 1회, 또는 즉시 한 번 더 번식 중 하나를 얻을 수 있다."
+   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action for every group, or the chance to reproduce again at once.",
+   "v": "발견을 하면 EP, 무료 기능이나 행동, 회복, 새 무리, 무료로 키운 새끼, 모든 무리의 추가 행동 1회, 또는 즉시 한 번 더 번식할 기회 중 하나를 얻을 수 있다."
   },
   {
-   "k": "Meeting a wild animal for the first time brings a first-encounter card, and meeting a rival's animals and centers brings rewards too.",
-   "v": "야생 동물을 처음 만나면 첫 만남 카드를 얻고, 경쟁자의 동물과 중심을 만나도 보상을 얻는다."
+   "k": "The first wild group you ever meet brings a first-encounter card and a reward; so do the first animal of each rival player and each of their habitat centers you find.",
+   "v": "처음 만난 야생 무리는 첫 만남 카드와 보상을 준다. 각 경쟁 플레이어의 첫 동물과, 내가 찾아낸 그들의 서식지 중심 하나하나도 마찬가지다."
   },
   {
-   "k": "You see three tiles round each of your groups, counting its own, and all of your territory.",
-   "v": "각 무리의 주변 세 칸(자기 칸 포함)과 내 영토 전체를 볼 수 있다."
+   "k": "Each of your groups sees its tile and two rings round it, more for big animals and fliers, and all your territory is in sight. The surface and the sky share one sight, the layer under sea level has its own.",
+   "v": "각 무리는 자기 칸과 그 주변 두 겹을 볼 수 있고, 큰 동물과 비행 동물은 더 멀리 본다. 내 영토도 모두 보인다. 지표와 하늘은 시야를 함께 쓰고, 해수면 아래 층은 시야가 따로 있다."
   },
   {
    "k": "Tiles you have seen but can't see now are dimmed, and their animals are hidden.",
@@ -32137,8 +32137,8 @@
    "v": "때때로 자연재해가 닥친다. 토네이도, 모래폭풍, 눈보라, 홍수, 분화, 쓰나미, 지진이 있다."
   },
   {
-   "k": "A natural event takes half the HP of every group it hits, and up to three quarters from the layer it hits hardest.",
-   "v": "자연재해는 휩쓴 모든 무리의 체력을 절반 앗아 가며, 가장 크게 덮친 층에서는 최대 4분의 3까지 앗아 간다."
+   "k": "A natural event wipes out every group on the tile it strikes hardest, and takes half the maximum HP of the others it hits, three quarters in the layer it hits hardest.",
+   "v": "자연재해는 가장 크게 덮친 칸의 모든 무리를 전멸시키고, 휩쓴 다른 무리에게서는 최대 체력의 절반을, 가장 크게 덮친 층에서는 4분의 3을 앗아 간다."
   },
   {
    "k": "Storms hit fliers in the sky hardest, tsunamis what lives in the water, earthquakes what lives underground.",
@@ -32169,8 +32169,8 @@
    "v": "야생 동물은 진화하지 않으며, 각 종은 몇 무리까지만 번식한다."
   },
   {
-   "k": "New wild animals are close relatives of your own species, cousins that will compete with you for food and space.",
-   "v": "야생 동물은 내 종의 가까운 친척으로 태어난다. 먹이와 공간을 두고 나와 경쟁할 사촌들이다."
+   "k": "Many new wild animals are the players' species or their close relatives, cousins that compete with you for food and space; the rest are other animals of the period.",
+   "v": "새 야생 동물 중 상당수는 플레이어들의 종이거나 그 가까운 친척으로, 먹이와 공간을 두고 나와 경쟁하는 사촌들이다. 나머지는 그 시대의 다른 동물이다."
   },
   {
    "k": "In the Ediacaran and Cambrian, new wild animals appear only on the sea floor.",
@@ -32185,12 +32185,12 @@
    "v": "경쟁 플레이어의 동물이 내 생물 건축물에 올라서면 그것을 빼앗으며, 건설자를 사냥하는 포식자는 산호초, 둥지, 거미줄을 부술 수 있다."
   },
   {
-   "k": "Bioworks of the same kind side by side help each other: reefs grow into barrier reefs.",
-   "v": "같은 종류의 생물 건축물이 나란히 있으면 서로 돕는다. 산호초는 자라서 보초가 된다."
+   "k": "Bioworks of the same kind and owner side by side change each other's EP and shelter: reefs grow into barrier reefs, but ant nests, termite mounds and webs compete.",
+   "v": "같은 주인의 같은 종류 생물 건축물이 나란히 있으면 서로의 EP와 보호 효과가 달라진다. 산호초는 자라서 보초가 되지만, 개미집, 흰개미 둔덕, 거미줄은 서로 경쟁한다."
   },
   {
-   "k": "A spider web stops other animals entering its tile for the turn.",
-   "v": "거미줄은 그 턴 동안 다른 동물이 그 칸에 들어오지 못하게 한다."
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn, wild ones too.",
+   "v": "거미줄은 그 칸에 들어온 다른 동물을, 야생 동물까지 포함해, 그 턴이 끝날 때까지 붙잡아 둔다."
   },
   {
    "k": "Any diet a biowork feeds finds food on its tile and next to it, for anyone's animals.",
@@ -32201,16 +32201,16 @@
    "v": "기후가 견딜 수 있는 범위를 벗어나면 생물 건축물은 죽는다. 바다가 너무 뜨거우면 산호가 백화한다."
   },
   {
-   "k": "Wild animals build too: a wild biowork draws wild animals, and any of yours on it claims it.",
-   "v": "야생 동물도 짓는다. 야생 생물 건축물은 야생 동물을 끌어들이며, 내 동물이 그 위에 올라서면 차지한다."
+   "k": "Wild animals don't build, but a wild biowork from an older game still draws wild animals, and any of your animals on it claims it.",
+   "v": "야생 동물은 짓지 않지만, 예전 게임에서 남은 야생 생물 건축물은 여전히 야생 동물을 끌어들이며, 내 동물이 그 위에 올라서면 차지한다."
   },
   {
-   "k": "Your realm's abilities work where your animals stand: in the cold, by rivers, on coasts, in your territory and more.",
-   "v": "생물구의 능력은 추운 곳, 강가, 해안, 내 영토 등 내 동물이 있는 곳에서 작동한다."
+   "k": "Most realm abilities work where your animals stand: in the cold, in salt water, by rivers, on coasts or in your own territory. Others bring EP or change a rule of the game.",
+   "v": "대부분의 생물구 능력은 추운 곳, 짠물, 강가, 해안, 내 영토 등 내 동물이 있는 곳에서 작동한다. 나머지는 EP를 주거나 게임 규칙 하나를 바꾼다."
   },
   {
-   "k": "Each realm has iconic animals; look for them on the realm cards when you choose your realm.",
-   "v": "각 생물구에는 대표 동물이 있다. 생물구를 고를 때 생물구 카드에서 찾아보자."
+   "k": "Each realm has iconic animals, each bringing EP when its period begins; see them in the Encyclopedia's realms, or click a player in the faction list.",
+   "v": "각 생물구에는 대표 동물이 있으며, 각 동물은 그 시대가 시작될 때 EP를 준다. 백과사전의 생물구 항목에서 보거나, 세력 목록에서 플레이어를 클릭하자."
   },
   {
    "k": "Every game starts with three animals; in the Ediacaran they are the three founding protists.",
@@ -32221,8 +32221,8 @@
    "v": "후기 시대에서 시작하면 그 시대 계통수의 뿌리에 가장 가까운 동물을 고를 수 있다."
   },
   {
-   "k": "Starters that feed themselves off their habitat, like grazers and filter feeders, are easier than hunters, which need prey nearby.",
-   "v": "조류 섭식 동물이나 여과섭식 동물처럼 서식지에서 스스로 먹이를 얻는 시작 동물은, 근처에 먹잇감이 필요한 포식자보다 다루기 쉽다."
+   "k": "From the Cambrian on, only animals that feed themselves off their habitat, such as grazers, filter feeders and detritivores, are offered as starters: hunters would need prey nearby.",
+   "v": "캄브리아기부터는 조류 섭식 동물, 여과섭식 동물, 부식성 동물처럼 서식지에서 스스로 먹이를 얻는 동물만 시작 동물로 제시된다. 포식자는 근처에 먹잇감이 있어야 하기 때문이다."
   },
   {
    "k": "Drag the map with any mouse button, or pan with WASD, the arrow keys or the screen edges; the scroll wheel zooms.",
@@ -32261,8 +32261,8 @@
    "v": "각 주요 무리의 첫 종과 디킨소니아, 할루키게니아 같은 몇몇 상징적인 동물은 핵심 종이다. 처음 나타난 시대가 지나면 한 번도 가진 적이 없어도 '재현'으로 되살릴 수 있다."
   },
   {
-   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "서식지 중심 칸에서는 누구의 중심이든 어떤 동물도 굶지 않는다. 내 중심 위의 내 동물은 맞지 않는 지형의 피해도 받지 않는다. 다만 수생 동물은 물, 육상 동물은 땅이 필요하다."
+   "k": "No animal goes hungry or suffers from unsuited ground on a habitat center's tile, whoever's it is, though swimmers still need water and walkers land.",
+   "v": "서식지 중심 칸에서는 누구의 중심이든 어떤 동물도 굶지 않고, 맞지 않는 지형의 피해도 받지 않는다. 다만 수생 동물은 물, 육상 동물은 땅이 필요하다."
   },
   {
    "k": "Write the history of life.",
@@ -36917,8 +36917,8 @@
    "v": "무리는 주둔하면 매 턴 체력의 10분의 1을 회복한다. 내 서식지 중심의 범위 안에서는 더 많이(식물 종이 많을수록 더), 내 구조물 위에서도 더 빨리 회복한다."
   },
   {
-   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it.",
-   "v": "서식지 중심은 매 턴 EP를 벌며, 범위 안의 서로 다른 지형마다 더 많이 번다(얕은 바다, 심해, 호수, 평원, 구릉, 강, 동굴, 초, 화산…). 또한 그 칸과 주변 여섯 칸을 차지한다."
+   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it in its own layer only.",
+   "v": "서식지 중심은 매 턴 EP를 벌며, 범위 안의 서로 다른 지형마다 더 많이 번다(얕은 바다, 심해, 호수, 평원, 구릉, 강, 동굴, 초, 화산…). 또한 그 칸과 주변 여섯 칸을 자기 층에서만 차지한다."
   },
   {
    "k": "Pick where to found a habitat center: varied land earns it more EP, and many plant species heal your animals faster in its range.",

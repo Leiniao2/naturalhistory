@@ -27229,8 +27229,8 @@
    "v": "提示"
   },
   {
-   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
-   "v": "只有停驻的动物才会回血：点“停驻”，让它原地休息一回合，就能恢复一部分生命。"
+   "k": "Animals heal by resting: press Station and let the animal sit a turn out to recover part of its HP.",
+   "v": "动物靠休息回血：点“停驻”，让它原地休息一回合，就能恢复一部分生命。"
   },
   {
    "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
@@ -27241,12 +27241,12 @@
    "v": "不同阵营的动物不能共用一格中的同一层：想从体型相近的敌人手里夺下它，就得打一仗。它的地下或上空则另当别论。"
   },
   {
-   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
-   "v": "进化树里的每一步都列出了所需的形态和行为。先为这个物种获得它们，再到新物种能生活的地方进化。"
+   "k": "Each species in the Evolution Tree lists what it needs: Functions and Behaviors of the species it comes from, its period, EP, and a tile on or next to your animal where it can live.",
+   "v": "进化树里的每个物种都列出了所需条件：它所源自的物种需具备的形态和行为、它所属的时代、EP，以及你的动物所在格或相邻格中一块它能生活的格子。"
   },
   {
-   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
-   "v": "走进新的格子会带来发现：每遇到一种新的地形、植物或动物，都会得到奖励。"
+   "k": "Moving your animals brings discoveries: a new kind of ground, a notable plant or animal, or a rival that comes into their sight brings a reward.",
+   "v": "移动你的动物会带来发现：新的地形、值得注意的植物或动物，或是进入它们视野的对手，都会带来奖励。"
   },
   {
    "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
@@ -27265,8 +27265,8 @@
    "v": "按 Enter 跳到下一只等待命令的动物，没有了就结束回合；Shift+Enter 直接结束回合。按 Tab 切换同一格里的下一只动物。"
   },
   {
-   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
-   "v": "新的野生动物只会在你的视野之外出现，到了后期时代数量也会更少。"
+   "k": "New wild animals turn up out of your sight and off every player's territory, and each new period brings a burst of them.",
+   "v": "新的野生动物只会在你的视野之外、所有玩家的领土之外出现，每个新时代开始时都会涌现一大批。"
   },
   {
    "k": "Cull",
@@ -35465,8 +35465,8 @@
    "v": "（遗留：{0}）"
   },
   {
-   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it rests three turns. Point at a greyed-out button to see what is missing.",
-   "v": "繁殖需要一次行动、足够的 EP，以及旁边一块适合它的空地，之后要隔三回合才能再繁殖。鼠标移到变灰的按钮上，可以看到还缺什么。"
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it can't reproduce again for three turns. Point at a greyed-out button to see what is missing.",
+   "v": "繁殖需要一次行动、足够的 EP，以及旁边一块适合它的空地，之后三回合内不能再繁殖。鼠标移到变灰的按钮上，可以看到还缺什么。"
   },
   {
    "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
@@ -35477,28 +35477,28 @@
    "v": "猎食者只能对付一定大小的猎物：鱼最多是自身体长的一半，哺乳动物最多一倍半，其他大多数猎物最多和自己一样长。群体狩猎、毒液和蛛网能对付更大的猎物；珊瑚等固着不动的动物不论多大都能啃食。"
   },
   {
-   "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",
-   "v": "失去了全部族群的物种，可以在进化树中点“再现”，花费 EP 让它在你的一个栖息地中心重新出现。"
+   "k": "A species you have lost every group of, or a key species of the tree whose first period is over, can be brought back from the Evolution Tree with Reappear, for EP, on or near one of your habitat centers.",
+   "v": "失去了全部族群的物种，或首个时代已经过去的进化树关键物种，可以在进化树中点“再现”，花费 EP 让它在你的某个栖息地中心上或附近重新出现。"
   },
   {
-   "k": "Animals more than ten times apart in size can't fight, unless one is the other's prey. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
-   "v": "体型相差十倍以上的动物无法互相攻击，除非一方是另一方的猎物。大的一方走进小的一方所在的格子时，会占领这一格，那里的小动物也会归入它的阵营。"
+   "k": "Animals more than ten times apart in size can't fight, unless the smaller is prey the bigger can swallow, or the attacker is a swarm, blood feeder or parasite. When the bigger one comes into the smaller one's layer of a tile, it takes it and the smaller animals there join its side.",
+   "v": "体型相差十倍以上的动物无法互相攻击，除非小的一方是大的一方能吞下的猎物，或者攻击者是虫群、吸血者或寄生者。大的一方进入某一格中小的一方所在的那一层时，会占领那里，那里的小动物也会归入它的阵营。"
   },
   {
-   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, and the tile it left goes dark until the end of the next turn.",
-   "v": "会喷墨的动物被攻击时会逃到旁边的空格，它离开的那一格会被墨汁遮蔽，直到下一回合结束。"
+   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, once a turn, and the tile it left goes dark until the end of the next turn.",
+   "v": "会喷墨的动物被攻击时会逃到旁边的空格（每回合一次），它离开的那一格会被墨汁遮蔽，直到下一回合结束。"
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them.",
    "v": "寄生者从不吃掉宿主：它们会吸走宿主一部分生命值，而宿主无法反击。"
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
-   "v": "单位面板里金边的按钮是这种动物特有的技能：每个技能每回合可用一次，消耗一次行动。鼠标移上去可以看到它的作用。"
+   "k": "The buttons with gold lettering in the unit panel are the animal's own actions: each can be used once a turn, for an action or, for some, its attack. Point at one to see what it does.",
+   "v": "单位面板里金色文字的按钮是这种动物特有的技能：每个技能每回合可用一次，消耗一次行动，有些则消耗它的攻击。鼠标移上去可以看到它的作用。"
   },
   {
-   "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
-   "v": "有些动物可以“建造”：礁、土丘、巢、网和池塘能给主人带来 EP 和领土，并庇护上面的动物。"
+   "k": "Some animals can build a reef, mound, nest, web, pond or other biowork in the range of one of your habitat centers, and the group is used up in it. Most works bring you EP, hold territory and shelter or heal your animals on them.",
+   "v": "有些动物可以在你的某个栖息地中心范围内建造礁、土丘、巢、网、池塘或其他生物建筑，建造会耗尽这个族群。大多数建筑能给你带来 EP、占据领土，并庇护或治疗上面你的动物。"
   },
   {
    "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
@@ -35553,8 +35553,8 @@
    "v": "在天空中飞行的动物飞越任何地形都不会受伤。"
   },
   {
-   "k": "Mountains are out of reach for all but mountain animals; walkers can't enter water, and swimmers can't go on land.",
-   "v": "除了山地动物，谁都上不了山；步行动物不能下水，游泳动物不能上岸。"
+   "k": "Mountains are out of reach for all but mountain animals and fliers up in the sky; walkers can't enter water, and swimmers can't go on land.",
+   "v": "除了山地动物和飞在天空中的飞行动物，谁都上不了山；步行动物不能下水，游泳动物不能上岸。"
   },
   {
    "k": "Each tile has niches, and a niche holds one group: herbivores, carnivores, scavengers and microbes can share a land tile.",
@@ -35585,8 +35585,8 @@
    "v": "族群每回合最多攻击一次，攻击后会用掉剩余的全部行动。"
   },
   {
-   "k": "Point at a tile beyond this turn's reach to give a longer order: the group carries on along the way at the start of each turn.",
-   "v": "指向本回合到不了的格子，可以下达长途命令：族群会在每回合开始时沿路继续前进。"
+   "k": "Click a tile beyond this turn's reach to give a longer order: the group goes as far as it can now and carries on along the way at the start of each turn.",
+   "v": "点击本回合到不了的格子，可以下达长途命令：族群会先走到现在能到的最远处，之后每回合开始时沿路继续前进。"
   },
   {
    "k": "A gold marker on a long path shows where each turn's move will end.",
@@ -35597,8 +35597,8 @@
    "v": "执行长途命令的族群不会轮到等待命令；给它下达新命令即可改变路线。"
   },
   {
-   "k": "Sessile and drifting life acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more.",
-   "v": "固着和漂流的生物每回合行动一次，步行和游泳的动物两次，翱翔的飞行动物三次；速度快的动物再多一次。"
+   "k": "Sessile and drifting life mostly acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more and slow ones one fewer. The unit panel shows how many actions an animal has.",
+   "v": "固着和漂流的生物大多每回合行动一次，步行和游泳的动物两次，翱翔的飞行动物三次；速度快的动物多一次，速度慢的少一次。单位面板会显示动物有几次行动。"
   },
   {
    "k": "Damage grows with the attacker's attack over the defender's defense, and with the attacker's size over the defender's.",
@@ -35609,8 +35609,8 @@
    "v": "存活下来的防御方会反击，伤害取决于它的防御与你的攻击之比，以及它与你的体型之比。"
   },
   {
-   "k": "The biggest group on a tile defends first; the next only once it is wiped out.",
-   "v": "格子里最大的族群最先防御；只有它被消灭后，才轮到下一个。"
+   "k": "The biggest foreign group in the attacker's layer of a tile defends first; the next only once it is wiped out.",
+   "v": "在格子中攻击者所在的那一层，最大的非己方族群最先防御；只有它被消灭后，才轮到下一个。"
   },
   {
    "k": "Wiping out a foreign group earns EP, more for a stronger one.",
@@ -35629,8 +35629,8 @@
    "v": "进化后的物种总是比它的祖先物种至少强十分之一，所以进化绝不会让你变弱。"
   },
   {
-   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
-   "v": "毒液会让被击中的目标中毒：回合结束时受害者损失五分之一生命值，只此一次。在那之前再次中毒，也只算这一次。"
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its maximum HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "毒液会让被击中的目标中毒：回合结束时受害者损失最大生命值的五分之一，只此一次。在那之前再次中毒，也只算这一次。"
   },
   {
    "k": "A poisoned group doesn't heal until the poison has worked.",
@@ -35657,8 +35657,8 @@
    "v": "兽群和鱼群旁边有同伴时，受到的伤害更少。"
   },
   {
-   "k": "An ambusher that hasn't moved this turn strikes without a counterattack, unless the target is vigilant.",
-   "v": "本回合没有移动过的伏击者发动攻击时不会遭到反击，除非目标有警戒。"
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes without a counterattack, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "本回合还没有移动或行动过的伏击者发动攻击时不会遭到反击，除非目标有警戒；伪装的动物也能伏击。"
   },
   {
    "k": "A charger hits harder after it has moved that turn.",
@@ -35673,8 +35673,8 @@
    "v": "能断肢逃生的动物遭受致命一击时，会以 1 点生命值存活一次。"
   },
   {
-   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
-   "v": "回声定位和电感受能多看一格，并能发现伪装的动物；电感受还能发现穴居动物。"
+   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; a burrow gives no protection against electroreception.",
+   "v": "回声定位和电感受能多看一格，并能发现伪装的动物；洞穴挡不住电感受。"
   },
   {
    "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
@@ -35693,8 +35693,8 @@
    "v": "虫群和吸血动物可以攻击任何体型更大的动物。"
   },
   {
-   "k": "Special actions can't kill: they leave a foe at 1 HP at least. Only a normal attack finishes it off.",
-   "v": "特殊技能杀不死对手：至少会给敌人留下 1 点生命值。只有普通攻击才能将其消灭。"
+   "k": "Special actions don't kill: they leave a foe at 1 HP at least. The lunge feed and the bubble net are the exceptions, swallowing small prey whole.",
+   "v": "特殊技能不会杀死对手：至少会给敌人留下 1 点生命值。“突进摄食”和“气泡网”是例外，它们会把小猎物整个吞下。"
   },
   {
    "k": "Wild animals and computer players use special actions too, when the moment suits them.",
@@ -35713,16 +35713,16 @@
    "v": "物种无法经历的时刻（例如食草动物的猎物）会换成另一个，永远去不了的地点条件则会去掉。"
   },
   {
-   "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
-   "v": "新进化出的物种任务从零开始，但会保留继承来的所有形态和行为。"
+   "k": "A newly evolved species starts its tasks from nothing, and keeps its ancestor's Functions and Behaviors, except any its new body can't have.",
+   "v": "新进化出的物种任务从零开始，并保留祖先的形态和行为，但新身体无法拥有的除外。"
   },
   {
    "k": "Each Function and Behavior helps your groups of that species: healing, less damage, cheaper breeding, cheaper evolving, more EP and more.",
    "v": "每个形态和行为都会帮助你这个物种的族群：回血、减少伤害、降低繁殖花费、降低进化花费、获得更多 EP 等等。"
   },
   {
-   "k": "Wild animals fight with their species' base numbers: Functions and Behaviors are only for players' animals.",
-   "v": "野生动物以物种的基础数值作战：形态和行为只属于玩家的动物。"
+   "k": "Wild animals have their species' Functions and Behaviors too: an item any player acquires for a species goes to every group of it on the map, though the wild never acquires items itself.",
+   "v": "野生动物也拥有其物种的形态和行为：任何玩家为某个物种获得的项目，都会作用于地图上该物种的每个族群，不过野生动物自己从不获得项目。"
   },
   {
    "k": "Some abilities need a Function or Behavior before your groups can use them; wild animals always have theirs.",
@@ -35753,8 +35753,8 @@
    "v": "幼体和刚刚进化的族群要到下一回合才能行动。"
   },
   {
-   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
-   "v": "进化需要花费 EP，价格随时代上涨；繁殖的花费在各个时代都一样，取决于动物有多强。"
+   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs EP by how strong the animal is, at about the same share of your income in every period.",
+   "v": "进化需要花费 EP，价格随时代上涨；繁殖花费的 EP 取决于动物有多强，在各个时代大约占你收入的相同比例。"
   },
   {
    "k": "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
@@ -35769,24 +35769,24 @@
    "v": "“建立栖息中心”会让族群定居下来，成为一个新的栖息地中心：这个族群会消失，而中心每回合都能获得 EP。"
   },
   {
-   "k": "A new habitat center must be more than three tiles from every other one, anyone's.",
-   "v": "新的栖息地中心必须与其他所有栖息地中心（不论属于谁）相距三格以上。"
+   "k": "A new habitat center must be more than three tiles from every other one in the same layer, anyone's; a burrow's center can lie right under a surface one.",
+   "v": "新的栖息地中心必须与同一层的其他所有栖息地中心（不论属于谁）相距三格以上；洞穴里的中心可以就在地表中心的正下方。"
   },
   {
    "k": "Your last animal can't settle down into a habitat center.",
    "v": "你的最后一只动物不能定居成为栖息地中心。"
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
-   "v": "对手的动物走上你的栖息地中心就会将其占领，或将其夷平。要守护好它们。"
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead. Guard them.",
+   "v": "对手的动物只要在你的栖息地中心所在的那一层到达它，就会将其占领，也可能在当回合改为将其夷平。要守护好它们。"
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "每一层都有各自的势力范围：族群只占据自己所在的一格，而且只在它所处的那一层。栖息地中心只在自己所在的那一层占据周围各格；你建造的设施占据周围六格中建造者所在的那一层。野生动物不会进入你的势力范围，对手的动物则可以。"
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer, bioworks you build their tile and the six around it in their builder's layer; wild animals keep out of your territory, rivals don't.",
+   "v": "每一层都有各自的势力范围：族群只占据自己所在的一格，而且只在它所处的那一层。栖息地中心在自己所在的那一层占据周围各格，你建造的生物建筑则在建造者所在的那一层占据所在格及周围六格；野生动物不会进入你的势力范围，对手的动物则可以。"
   },
   {
-   "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
-   "v": "领土跟着你的动物走：不再有你的动物占据的格子会变回无主之地。"
+   "k": "Territory follows your animals: tiles that no animal, center or biowork of yours holds any more fall back to unclaimed.",
+   "v": "领土跟着你的动物走：不再有你的动物、中心或生物建筑占据的格子会变回无主之地。"
   },
   {
    "k": "Cull removes a group for good and gives back the EP reproducing it would cost.",
@@ -35797,16 +35797,16 @@
    "v": "发现只来自移动：游戏开始时就已在视野中的东西不会带来任何奖励。"
   },
   {
-   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action, or another birth at once.",
-   "v": "一次发现可能带来 EP、一个免费的形态或行为、回血、一个新族群、免费养育的幼体、一次额外行动，或立即再繁殖一次。"
+   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action for every group, or the chance to reproduce again at once.",
+   "v": "一次发现可能带来 EP、一个免费的形态或行为、回血、一个新族群、免费养育的幼体、所有族群各一次额外行动，或立即再繁殖一次的机会。"
   },
   {
-   "k": "Meeting a wild animal for the first time brings a first-encounter card, and meeting a rival's animals and centers brings rewards too.",
-   "v": "第一次遇到某种野生动物会获得一张初遇卡片，遇到对手的动物和中心也会获得奖励。"
+   "k": "The first wild group you ever meet brings a first-encounter card and a reward; so do the first animal of each rival player and each of their habitat centers you find.",
+   "v": "你遇到的第一个野生族群会带来一张初遇卡片和一份奖励；每个对手玩家的第一只动物，以及你发现的他们的每个栖息地中心，也是如此。"
   },
   {
-   "k": "You see three tiles round each of your groups, counting its own, and all of your territory.",
-   "v": "你能看到每个族群周围三格（包括它自己所在的格子）以及你的全部领土。"
+   "k": "Each of your groups sees its tile and two rings round it, more for big animals and fliers, and all your territory is in sight. The surface and the sky share one sight, the layer under sea level has its own.",
+   "v": "你的每个族群能看到自己所在的格子和周围两圈，大型动物和飞行动物看得更远，你的全部领土也都在视野之内。地表和天空共享同一片视野，海平面以下的那一层则有自己的视野。"
   },
   {
    "k": "Tiles you have seen but can't see now are dimmed, and their animals are hidden.",
@@ -35821,8 +35821,8 @@
    "v": "自然灾害时有发生：龙卷风、沙尘暴、暴风雪、洪水、火山爆发、海啸、地震。"
   },
   {
-   "k": "A natural event takes half the HP of every group it hits, and up to three quarters from the layer it hits hardest.",
-   "v": "自然灾害会让波及的每个族群损失一半生命值，受冲击最重的那一层最多损失四分之三。"
+   "k": "A natural event wipes out every group on the tile it strikes hardest, and takes half the maximum HP of the others it hits, three quarters in the layer it hits hardest.",
+   "v": "自然灾害会消灭受冲击最重的那一格上的所有族群，并让波及的其他族群损失最大生命值的一半，在受冲击最重的那一层则损失四分之三。"
   },
   {
    "k": "Storms hit fliers in the sky hardest, tsunamis what lives in the water, earthquakes what lives underground.",
@@ -35853,8 +35853,8 @@
    "v": "野生动物不会进化，而且每个物种最多只会繁殖到几个族群。"
   },
   {
-   "k": "New wild animals are close relatives of your own species, cousins that will compete with you for food and space.",
-   "v": "野生动物生来就是你的物种的近亲：它们会与你争夺食物和空间。"
+   "k": "Many new wild animals are the players' species or their close relatives, cousins that compete with you for food and space; the rest are other animals of the period.",
+   "v": "许多新出现的野生动物就是玩家们的物种或其近亲，它们会与你争夺食物和空间；其余的则是这个时代的其他动物。"
   },
   {
    "k": "In the Ediacaran and Cambrian, new wild animals appear only on the sea floor.",
@@ -35869,12 +35869,12 @@
    "v": "对手玩家的动物走上你的生物建筑就会将其占领，而以建造者为猎物的猎食者可以摧毁礁、巢或网。"
   },
   {
-   "k": "Bioworks of the same kind side by side help each other: reefs grow into barrier reefs.",
-   "v": "同类生物建筑相邻时会互相促进：礁会长成堡礁。"
+   "k": "Bioworks of the same kind and owner side by side change each other's EP and shelter: reefs grow into barrier reefs, but ant nests, termite mounds and webs compete.",
+   "v": "同类且属于同一主人的生物建筑相邻时会改变彼此的 EP 和庇护效果：礁会长成堡礁，但蚁巢、白蚁丘和蛛网会互相竞争。"
   },
   {
-   "k": "A spider web stops other animals entering its tile for the turn.",
-   "v": "蛛网会阻止其他动物在当回合进入它所在的格子。"
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn, wild ones too.",
+   "v": "蛛网会把进入它所在格子的其他任何动物困在那里，直到本回合结束，野生动物也不例外。"
   },
   {
    "k": "Any diet a biowork feeds finds food on its tile and next to it, for anyone's animals.",
@@ -35885,16 +35885,16 @@
    "v": "气候超出生物建筑的适应范围时，它就会死亡：海水太热时珊瑚会白化。"
   },
   {
-   "k": "Wild animals build too: a wild biowork draws wild animals, and any of yours on it claims it.",
-   "v": "野生动物也会建造：野生的生物建筑会吸引野生动物，而你的任何动物站上去就能占领它。"
+   "k": "Wild animals don't build, but a wild biowork from an older game still draws wild animals, and any of your animals on it claims it.",
+   "v": "野生动物不会建造，但旧存档里的野生生物建筑仍会吸引野生动物，而你的任何动物站上去就能占领它。"
   },
   {
-   "k": "Your realm's abilities work where your animals stand: in the cold, by rivers, on coasts, in your territory and more.",
-   "v": "你的生物区能力在你的动物所在之处生效：寒冷地带、河边、海岸、你的领土等等。"
+   "k": "Most realm abilities work where your animals stand: in the cold, in salt water, by rivers, on coasts or in your own territory. Others bring EP or change a rule of the game.",
+   "v": "大多数生物区能力在你的动物所在之处生效：寒冷地带、咸水中、河边、海岸或你自己的领土。其余的能力则带来 EP，或改变一条游戏规则。"
   },
   {
-   "k": "Each realm has iconic animals; look for them on the realm cards when you choose your realm.",
-   "v": "每个生物区都有标志性动物；选择生物区时，可以在生物区卡片上找到它们。"
+   "k": "Each realm has iconic animals, each bringing EP when its period begins; see them in the Encyclopedia's realms, or click a player in the faction list.",
+   "v": "每个生物区都有标志性动物，每种都会在它的时代开始时带来 EP；可以在百科的生物区中查看，或在阵营列表中点击一名玩家。"
   },
   {
    "k": "Every game starts with three animals; in the Ediacaran they are the three founding protists.",
@@ -35905,8 +35905,8 @@
    "v": "从较晚的时代开局时，可选的是该时代最接近进化树根部的动物。"
   },
   {
-   "k": "Starters that feed themselves off their habitat, like grazers and filter feeders, are easier than hunters, which need prey nearby.",
-   "v": "像啃食动物和滤食动物这样靠栖息地自给自足的初始动物，比需要附近有猎物的猎食者更容易上手。"
+   "k": "From the Cambrian on, only animals that feed themselves off their habitat, such as grazers, filter feeders and detritivores, are offered as starters: hunters would need prey nearby.",
+   "v": "从寒武纪起，只有靠栖息地自给自足的动物，比如啃食动物、滤食动物和食碎屑动物，才会作为初始动物供你选择：猎食者需要附近有猎物。"
   },
   {
    "k": "Drag the map with any mouse button, or pan with WASD, the arrow keys or the screen edges; the scroll wheel zooms.",
@@ -35945,8 +35945,8 @@
    "v": "每个大类群的第一个物种，以及狄更逊水母、怪诞虫等几种标志性动物，都是关键物种：等它们首次出现的时代过去后，即使你从未拥有过它们，也能用“再现”把它们带回来。"
   },
   {
-   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "任何动物站在栖息地中心的格子上都不会挨饿，不管那是谁的中心。在你自己的中心上，你的动物还不受不适宜地形的伤害；但水生动物仍需在水中，陆生动物仍需在陆地上。"
+   "k": "No animal goes hungry or suffers from unsuited ground on a habitat center's tile, whoever's it is, though swimmers still need water and walkers land.",
+   "v": "在栖息地中心的格子上，不管那是谁的中心，任何动物都不会挨饿，也不受不适宜地形的伤害；但水生动物仍需在水中，陆生动物仍需在陆地上。"
   },
   {
    "k": "Write the history of life.",
@@ -40689,8 +40689,8 @@
    "v": "族群停驻时每回合恢复十分之一的生命值，在你的栖息地中心范围内更多（那里的植物种类越多越多），在你的生物建造上也会更快。"
   },
   {
-   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it.",
-   "v": "每个栖息地中心每回合获得EP，其范围内每多一种不同的地貌就更多（浅海、深海、湖泊、平原、丘陵、河流、洞穴、礁、火山……），并占据其所在格及周围六格。"
+   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it in its own layer only.",
+   "v": "每个栖息地中心每回合获得EP，其范围内每多一种不同的地貌就更多（浅海、深海、湖泊、平原、丘陵、河流、洞穴、礁、火山……），并只在自己所在的那一层占据其所在格及周围六格。"
   },
   {
    "k": "Pick where to found a habitat center: varied land earns it more EP, and many plant species heal your animals faster in its range.",

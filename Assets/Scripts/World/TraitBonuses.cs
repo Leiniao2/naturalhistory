@@ -21,8 +21,8 @@ namespace NaturalHistory.World
     //  - flat stats (TreeNodeDefinition.bonus, a few items: +1 attack, +1 defence, +2 HP or +1 action
     //    a turn). Like the base stats they grow with the era factor of the species
     //    (CombatStats.Era), so an item is worth the same share of a later species' strength.
-    // Only players' groups get them (the items are a player's, EvolutionManager.TraitsOf); wild
-    // groups fight with their base stats. A group's effects also hold its player's realm abilities
+    // A species has one set of items on the whole map (EvolutionManager.TraitsOf), so wild groups
+    // get them too (EvolutionManager.WildPlayer). A group's effects also hold its player's realm abilities
     // where it stands (RealmAbilities.For), to the same caps. Version changes whenever items may
     // have changed, and ColonyGroup.Stats works its bonus out again then.
     public static class TraitBonuses

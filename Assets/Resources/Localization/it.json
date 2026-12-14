@@ -26793,8 +26793,8 @@
    "v": "Suggerimento"
   },
   {
-   "k": "Only stationed animals heal: press Station and let it sit a turn out to recover part of its HP.",
-   "v": "Solo gli animali che stazionano guariscono: premi «Stazionare» e lascialo riposare un turno per recuperare parte dei PV."
+   "k": "Animals heal by resting: press Station and let the animal sit a turn out to recover part of its HP.",
+   "v": "Gli animali guariscono riposando: premi «Stazionare» e lascia riposare l'animale un turno per recuperare parte dei PV."
   },
   {
    "k": "Point at a foe you can attack to see the damage both sides can expect, and how the fight should end, before you strike.",
@@ -26805,12 +26805,12 @@
    "v": "Gruppi di schieramenti diversi non condividono mai uno strato di una casella: per toglierlo a un nemico della tua taglia devi combattere. Sotto o sopra è un'altra storia."
   },
   {
-   "k": "Each step in the Evolution Tree lists the Functions and Behaviors it needs. Get them for the species, then evolve where the new species can live.",
-   "v": "Ogni passo dell'Albero evolutivo elenca le Funzioni e i Comportamenti necessari. Ottienili per la specie, poi evolvi dove la nuova può vivere."
+   "k": "Each species in the Evolution Tree lists what it needs: Functions and Behaviors of the species it comes from, its period, EP, and a tile on or next to your animal where it can live.",
+   "v": "Ogni specie dell'Albero evolutivo elenca ciò che le serve: Funzioni e Comportamenti della specie da cui deriva, il suo periodo, EP e una casella, quella del tuo animale o una accanto, dove possa vivere."
   },
   {
-   "k": "Moving into new tiles brings discoveries: each new kind of ground, plant or animal comes with a reward.",
-   "v": "Entrare in nuove caselle porta scoperte: ogni nuovo tipo di suolo, pianta o animale dà una ricompensa."
+   "k": "Moving your animals brings discoveries: a new kind of ground, a notable plant or animal, or a rival that comes into their sight brings a reward.",
+   "v": "Muovere i tuoi animali porta scoperte: un nuovo tipo di suolo, una pianta o un animale notevole, o un rivale che entra nella loro vista danno una ricompensa."
   },
   {
    "k": "Wild animals strike back at whoever attacked them, hunters go after their prey, and a strong wild animal may drive off a weak neighbour of yours.",
@@ -26829,8 +26829,8 @@
    "v": "Invio passa al prossimo animale in attesa di ordini o chiude il turno se non ce ne sono; Maiusc+Invio lo chiude subito. Tab sceglie il prossimo animale di una casella."
   },
   {
-   "k": "New wild animals only appear out of your sight, and fewer of them in the later periods.",
-   "v": "I nuovi animali selvatici compaiono solo fuori dalla tua vista, e sono meno nei periodi tardi."
+   "k": "New wild animals turn up out of your sight and off every player's territory, and each new period brings a burst of them.",
+   "v": "I nuovi animali selvatici compaiono fuori dalla tua vista e fuori dal territorio di ogni giocatore, e ogni nuovo periodo ne porta un'ondata."
   },
   {
    "k": "Cull",
@@ -31405,8 +31405,8 @@
    "v": "(lasciato indietro: {0})"
   },
   {
-   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it rests three turns. Point at a greyed-out button to see what is missing.",
-   "v": "Riprodursi richiede un'azione, EP e una casella libera adatta accanto, poi l'animale riposa tre turni. Punta un pulsante grigio per vedere cosa manca."
+   "k": "Reproducing needs an action, EP and a free tile next to the animal that suits it, and then it can't reproduce again for three turns. Point at a greyed-out button to see what is missing.",
+   "v": "Riprodursi richiede un'azione, EP e una casella libera adatta accanto, poi l'animale non può riprodursi di nuovo per tre turni. Punta un pulsante grigio per vedere cosa manca."
   },
   {
    "k": "Hunters swallow prey they can take whole and heal by the HP it had left, unless spines, a shell or rolling up stop them; prey too big for them is fought like any other animal.",
@@ -31417,28 +31417,28 @@
    "v": "Un cacciatore sopraffà solo prede di una certa taglia: pesci fino a metà della sua lunghezza, mammiferi fino a una volta e mezza, la maggior parte delle altre prede fino alla sua stessa lunghezza. La caccia in branco, il veleno e le ragnatele arrivano più lontano, e coralli e altri animali fissi vengono brucati qualunque sia la loro taglia."
   },
   {
-   "k": "A species you have lost every group of can be brought back from the Evolution Tree with Reappear, for EP, on one of your habitat centers.",
-   "v": "Una specie di cui hai perso tutti i gruppi può tornare dall'Albero evolutivo con «Ricomparsa», spendendo EP, su uno dei tuoi centri di habitat."
+   "k": "A species you have lost every group of, or a key species of the tree whose first period is over, can be brought back from the Evolution Tree with Reappear, for EP, on or near one of your habitat centers.",
+   "v": "Una specie di cui hai perso tutti i gruppi, o una specie chiave dell'albero il cui primo periodo è finito, può tornare dall'Albero evolutivo con «Ricomparsa», spendendo EP, su uno dei tuoi centri di habitat o vicino a esso."
   },
   {
-   "k": "Animals more than ten times apart in size can't fight, unless one is the other's prey. When the bigger one comes onto the smaller one's tile, it takes the tile and the smaller animals there join its side.",
-   "v": "Animali di taglia diversa di oltre dieci volte non possono combattere, a meno che uno sia preda dell'altro. Se il più grande entra nella casella del più piccolo, la prende e i piccoli animali lì passano dalla sua parte."
+   "k": "Animals more than ten times apart in size can't fight, unless the smaller is prey the bigger can swallow, or the attacker is a swarm, blood feeder or parasite. When the bigger one comes into the smaller one's layer of a tile, it takes it and the smaller animals there join its side.",
+   "v": "Animali di taglia diversa di oltre dieci volte non possono combattere, a meno che il più piccolo sia una preda che il più grande può inghiottire, o che l'attaccante sia uno sciame, un ematofago o un parassita. Se il più grande entra nello strato di una casella in cui si trova il più piccolo, lo prende e i piccoli animali lì passano dalla sua parte."
   },
   {
-   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, and the tile it left goes dark until the end of the next turn.",
-   "v": "Un animale con la nube d'inchiostro, se attaccato, sfugge in una casella vicina libera, e quella che lascia resta al buio fino alla fine del turno successivo."
+   "k": "An animal with an ink cloud slips away to a free neighbouring tile when attacked, once a turn, and the tile it left goes dark until the end of the next turn.",
+   "v": "Un animale con la nube d'inchiostro, se attaccato, sfugge in una casella vicina libera, una volta per turno, e quella che lascia resta al buio fino alla fine del turno successivo."
   },
   {
    "k": "Parasites never eat their hosts: they take a share of the host's HP, and the host can't strike back at them.",
    "v": "I parassiti non mangiano mai i loro ospiti: ne prendono una parte dei PV, e l'ospite non può contrattaccare."
   },
   {
-   "k": "The gold-edged buttons in the unit panel are the animal's own actions: each can be used once a turn, for an action. Point at one to see what it does.",
-   "v": "I pulsanti dal bordo dorato nel pannello dell'unità sono le azioni proprie dell'animale: ciascuna si usa una volta a turno, per un'azione. Puntane uno per vedere cosa fa."
+   "k": "The buttons with gold lettering in the unit panel are the animal's own actions: each can be used once a turn, for an action or, for some, its attack. Point at one to see what it does.",
+   "v": "I pulsanti con la scritta dorata nel pannello dell'unità sono le azioni proprie dell'animale: ciascuna si usa una volta a turno, per un'azione o, per alcune, per il suo attacco. Puntane uno per vedere cosa fa."
   },
   {
-   "k": "Some animals can Build: reefs, mounds, nests, webs and ponds give their owner EP and territory, and shelter the animals on them.",
-   "v": "Alcuni animali possono costruire: barriere, termitai, nidi, ragnatele e stagni danno al proprietario EP e territorio, e proteggono gli animali che vi stanno."
+   "k": "Some animals can build a reef, mound, nest, web, pond or other biowork in the range of one of your habitat centers, and the group is used up in it. Most works bring you EP, hold territory and shelter or heal your animals on them.",
+   "v": "Alcuni animali possono costruire una barriera, un termitaio, un nido, una ragnatela, uno stagno o un'altra biocostruzione nell'area di uno dei tuoi centri di habitat, e il gruppo vi si esaurisce. La maggior parte delle opere ti dà EP, tiene territorio e protegge o cura i tuoi animali che vi stanno."
   },
   {
    "k": "Fliers, burrowers and air-breathers are in one layer at a time: Rise and Sink switch it, for an action, and only into a layer of the tile no foe holds.",
@@ -31493,8 +31493,8 @@
    "v": "I volatori in cielo passano sopra qualsiasi terreno senza danni."
   },
   {
-   "k": "Mountains are out of reach for all but mountain animals; walkers can't enter water, and swimmers can't go on land.",
-   "v": "Le montagne sono inaccessibili a tutti tranne agli animali di montagna; chi cammina non può entrare in acqua, e chi nuota non può andare sulla terraferma."
+   "k": "Mountains are out of reach for all but mountain animals and fliers up in the sky; walkers can't enter water, and swimmers can't go on land.",
+   "v": "Le montagne sono inaccessibili a tutti tranne agli animali di montagna e ai volatori in cielo; chi cammina non può entrare in acqua, e chi nuota non può andare sulla terraferma."
   },
   {
    "k": "Each tile has niches, and a niche holds one group: herbivores, carnivores, scavengers and microbes can share a land tile.",
@@ -31525,8 +31525,8 @@
    "v": "Un gruppo attacca al massimo una volta per turno, e attaccare consuma le azioni che gli restano."
   },
   {
-   "k": "Point at a tile beyond this turn's reach to give a longer order: the group carries on along the way at the start of each turn.",
-   "v": "Punta una casella oltre la portata di questo turno per dare un ordine più lungo: il gruppo prosegue lungo il percorso all'inizio di ogni turno."
+   "k": "Click a tile beyond this turn's reach to give a longer order: the group goes as far as it can now and carries on along the way at the start of each turn.",
+   "v": "Clicca una casella oltre la portata di questo turno per dare un ordine più lungo: il gruppo va subito il più lontano possibile e prosegue lungo il percorso all'inizio di ogni turno."
   },
   {
    "k": "A gold marker on a long path shows where each turn's move will end.",
@@ -31537,8 +31537,8 @@
    "v": "Un gruppo con un ordine lungo non viene proposto per nuovi ordini; dagliene uno nuovo per cambiare rotta."
   },
   {
-   "k": "Sessile and drifting life acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more.",
-   "v": "Gli organismi sessili e alla deriva agiscono una volta per turno, chi cammina o nuota due volte, i volatori che planano tre volte; gli animali veloci hanno un'azione in più."
+   "k": "Sessile and drifting life mostly acts once a turn, walkers and swimmers twice, soaring fliers three times; fast animals get one more and slow ones one fewer. The unit panel shows how many actions an animal has.",
+   "v": "Gli organismi sessili e alla deriva agiscono per lo più una volta per turno, chi cammina o nuota due volte, i volatori che planano tre volte; gli animali veloci hanno un'azione in più e quelli lenti una in meno. Il pannello dell'unità mostra quante azioni ha un animale."
   },
   {
    "k": "Damage grows with the attacker's attack over the defender's defense, and with the attacker's size over the defender's.",
@@ -31549,8 +31549,8 @@
    "v": "Un difensore che sopravvive contrattacca, in base al rapporto tra la sua difesa e il tuo attacco e tra la sua taglia e la tua."
   },
   {
-   "k": "The biggest group on a tile defends first; the next only once it is wiped out.",
-   "v": "Il gruppo più grande di una casella difende per primo; il successivo solo quando il primo è annientato."
+   "k": "The biggest foreign group in the attacker's layer of a tile defends first; the next only once it is wiped out.",
+   "v": "Il gruppo estraneo più grande nello strato dell'attaccante di una casella difende per primo; il successivo solo quando il primo è annientato."
   },
   {
    "k": "Wiping out a foreign group earns EP, more for a stronger one.",
@@ -31569,8 +31569,8 @@
    "v": "Una specie evoluta è sempre almeno un decimo più forte di quella da cui deriva, quindi evolvere non ti indebolisce mai."
   },
   {
-   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its HP, once. Poisoned again before then, it is still the one loss.",
-   "v": "Il veleno avvelena ciò che colpisce: a fine turno la vittima perde un quinto dei PV, una volta sola. Avvelenata di nuovo prima di allora, la perdita resta una."
+   "k": "Venom poisons what it hits: when the turn ends the victim loses a fifth of its maximum HP, once. Poisoned again before then, it is still the one loss.",
+   "v": "Il veleno avvelena ciò che colpisce: a fine turno la vittima perde un quinto dei PV massimi, una volta sola. Avvelenata di nuovo prima di allora, la perdita resta una."
   },
   {
    "k": "A poisoned group doesn't heal until the poison has worked.",
@@ -31597,8 +31597,8 @@
    "v": "Branchi e banchi subiscono meno danni con un alleato accanto."
   },
   {
-   "k": "An ambusher that hasn't moved this turn strikes without a counterattack, unless the target is vigilant.",
-   "v": "Chi tende un'imboscata senza essersi mosso in questo turno colpisce senza subire contrattacco, a meno che il bersaglio non sia vigile."
+   "k": "An ambusher that hasn't yet moved or acted this turn strikes without a counterattack, unless the target is vigilant; a camouflaged animal ambushes too.",
+   "v": "Chi tende un'imboscata senza essersi ancora mosso né aver agito in questo turno colpisce senza subire contrattacco, a meno che il bersaglio non sia vigile; anche un animale mimetizzato tende imboscate."
   },
   {
    "k": "A charger hits harder after it has moved that turn.",
@@ -31613,8 +31613,8 @@
    "v": "Un animale che può perdere un arto sopravvive a un colpo mortale con 1 PV."
   },
   {
-   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; electroreception finds burrowers too.",
-   "v": "Ecolocalizzazione ed elettrorecezione fanno vedere una casella più lontano e scovano gli animali mimetizzati; l'elettrorecezione scova anche quelli nelle tane."
+   "k": "Echolocation and electroreception see a tile further and find camouflaged animals; a burrow gives no protection against electroreception.",
+   "v": "Ecolocalizzazione ed elettrorecezione fanno vedere una casella più lontano e scovano gli animali mimetizzati; una tana non protegge dall'elettrorecezione."
   },
   {
    "k": "Camouflage hides an animal from its enemies in its own habitats; burrowing and a shell to retreat into mean less damage taken.",
@@ -31633,8 +31633,8 @@
    "v": "Sciami e animali che si nutrono di sangue possono attaccare animali di qualsiasi taglia più grande."
   },
   {
-   "k": "Special actions can't kill: they leave a foe at 1 HP at least. Only a normal attack finishes it off.",
-   "v": "Le azioni speciali non possono uccidere: lasciano l'avversario con almeno 1 PV. Solo un attacco normale lo finisce."
+   "k": "Special actions don't kill: they leave a foe at 1 HP at least. The lunge feed and the bubble net are the exceptions, swallowing small prey whole.",
+   "v": "Le azioni speciali non uccidono: lasciano l'avversario con almeno 1 PV. «Assalto vorace» e «Rete di bolle» fanno eccezione, inghiottendo intere le prede piccole."
   },
   {
    "k": "Wild animals and computer players use special actions too, when the moment suits them.",
@@ -31653,16 +31653,16 @@
    "v": "Un momento che una specie non può vivere, come una preda per un erbivoro, lascia il posto a un altro, e un luogo che non raggiunge mai viene tolto."
   },
   {
-   "k": "A newly evolved species starts its tasks from nothing, but keeps every Function and Behavior it inherited.",
-   "v": "Una specie appena evoluta inizia i suoi compiti da zero, ma conserva ogni Funzione e Comportamento ereditato."
+   "k": "A newly evolved species starts its tasks from nothing, and keeps its ancestor's Functions and Behaviors, except any its new body can't have.",
+   "v": "Una specie appena evoluta inizia i suoi compiti da zero, e conserva le Funzioni e i Comportamenti del suo antenato, tranne quelli che il nuovo corpo non può avere."
   },
   {
    "k": "Each Function and Behavior helps your groups of that species: healing, less damage, cheaper breeding, cheaper evolving, more EP and more.",
    "v": "Ogni Funzione e Comportamento aiuta i tuoi gruppi di quella specie: guarigione, meno danni, riproduzione più economica, evoluzione più economica, più EP e altro ancora."
   },
   {
-   "k": "Wild animals fight with their species' base numbers: Functions and Behaviors are only for players' animals.",
-   "v": "Gli animali selvatici combattono con i valori base della loro specie: Funzioni e Comportamenti sono solo per gli animali dei giocatori."
+   "k": "Wild animals have their species' Functions and Behaviors too: an item any player acquires for a species goes to every group of it on the map, though the wild never acquires items itself.",
+   "v": "Anche gli animali selvatici hanno le Funzioni e i Comportamenti della loro specie: ciò che un giocatore acquisisce per una specie vale per tutti i suoi gruppi sulla mappa, ma i selvatici non acquisiscono mai nulla da soli."
   },
   {
    "k": "Some abilities need a Function or Behavior before your groups can use them; wild animals always have theirs.",
@@ -31693,8 +31693,8 @@
    "v": "I piccoli e un gruppo appena evoluto non possono agire fino al turno successivo."
   },
   {
-   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs the same in every period, by how strong the animal is.",
-   "v": "Evolvere costa EP, e i prezzi crescono con i periodi; riprodursi costa lo stesso in ogni periodo, in base a quanto è forte l'animale."
+   "k": "Evolving costs EP, and prices grow with the periods; reproducing costs EP by how strong the animal is, at about the same share of your income in every period.",
+   "v": "Evolvere costa EP, e i prezzi crescono con i periodi; riprodursi costa EP in base a quanto è forte l'animale, circa la stessa quota delle tue entrate in ogni periodo."
   },
   {
    "k": "The Encyclopedia, in the pause menu and the Evolution Tree, has every species of the game, with its period, diet, size, habitats and food web.",
@@ -31709,24 +31709,24 @@
    "v": "«Fonda centro» stabilisce un gruppo in un nuovo centro di habitat: il gruppo scompare e il centro frutta EP ogni turno."
   },
   {
-   "k": "A new habitat center must be more than three tiles from every other one, anyone's.",
-   "v": "Un nuovo centro di habitat deve distare più di tre caselle da ogni altro, di chiunque sia."
+   "k": "A new habitat center must be more than three tiles from every other one in the same layer, anyone's; a burrow's center can lie right under a surface one.",
+   "v": "Un nuovo centro di habitat deve distare più di tre caselle da ogni altro nello stesso strato, di chiunque sia; il centro di una tana può trovarsi proprio sotto uno di superficie."
   },
   {
    "k": "Your last animal can't settle down into a habitat center.",
    "v": "Il tuo ultimo animale non può stabilirsi in un centro di habitat."
   },
   {
-   "k": "A rival's animal walking onto one of your habitat centers takes it over, or razes it. Guard them.",
-   "v": "Un animale rivale che entra in uno dei tuoi centri di habitat lo conquista, o lo rade al suolo. Proteggili."
+   "k": "A rival's animal that reaches one of your habitat centers in the center's own layer takes it over, and may raze it that turn instead. Guard them.",
+   "v": "Un animale rivale che raggiunge uno dei tuoi centri di habitat nello strato del centro lo conquista, o in quel turno può invece raderlo al suolo. Proteggili."
   },
   {
-   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer; works you build, the six around them in their builder's layer. Wild animals keep out of your territory, rivals don't.",
-   "v": "Ogni strato ha il suo territorio: un gruppo rivendica solo la propria casella, nello strato in cui vive. I centri di habitat tengono le caselle intorno nel proprio strato; le opere che costruisci, le sei intorno nello strato del loro costruttore. Gli animali selvatici stanno fuori dal tuo territorio, i rivali no."
+   "k": "Each layer has a territory of its own: a group claims only its own tile, in the layer it lives in. Habitat centers hold the tiles around them in their own layer, bioworks you build their tile and the six around it in their builder's layer; wild animals keep out of your territory, rivals don't.",
+   "v": "Ogni strato ha il suo territorio: un gruppo rivendica solo la propria casella, nello strato in cui vive. I centri di habitat tengono le caselle intorno nel proprio strato, le biocostruzioni che costruisci la loro casella e le sei intorno nello strato del loro costruttore; gli animali selvatici stanno fuori dal tuo territorio, i rivali no."
   },
   {
-   "k": "Territory follows your animals: tiles none of them holds any more fall back to unclaimed.",
-   "v": "Il territorio segue i tuoi animali: le caselle che nessuno di loro tiene più tornano senza padrone."
+   "k": "Territory follows your animals: tiles that no animal, center or biowork of yours holds any more fall back to unclaimed.",
+   "v": "Il territorio segue i tuoi animali: le caselle che nessun tuo animale, centro o biocostruzione tiene più tornano senza padrone."
   },
   {
    "k": "Cull removes a group for good and gives back the EP reproducing it would cost.",
@@ -31737,16 +31737,16 @@
    "v": "Le scoperte arrivano solo muovendosi: ciò che è già in vista all'inizio della partita non dà nulla."
   },
   {
-   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action, or another birth at once.",
-   "v": "Una scoperta può dare EP, una Funzione o un Comportamento gratis, guarigione, un nuovo gruppo, piccoli allevati gratis, un'azione in più o un'altra nascita immediata."
+   "k": "A discovery may bring EP, a free Function or Behavior, healing, a new group, young raised for free, an extra action for every group, or the chance to reproduce again at once.",
+   "v": "Una scoperta può dare EP, una Funzione o un Comportamento gratis, guarigione, un nuovo gruppo, piccoli allevati gratis, un'azione in più per ogni gruppo o la possibilità di riprodursi subito di nuovo."
   },
   {
-   "k": "Meeting a wild animal for the first time brings a first-encounter card, and meeting a rival's animals and centers brings rewards too.",
-   "v": "Incontrare un animale selvatico per la prima volta dà una scheda di primo incontro, e anche incontrare animali e centri di un rivale porta ricompense."
+   "k": "The first wild group you ever meet brings a first-encounter card and a reward; so do the first animal of each rival player and each of their habitat centers you find.",
+   "v": "Il primo gruppo selvatico che incontri dà una scheda di primo incontro e una ricompensa; così anche il primo animale di ogni giocatore rivale e ciascuno dei suoi centri di habitat che trovi."
   },
   {
-   "k": "You see three tiles round each of your groups, counting its own, and all of your territory.",
-   "v": "Vedi tre caselle attorno a ciascuno dei tuoi gruppi, contando la sua, e tutto il tuo territorio."
+   "k": "Each of your groups sees its tile and two rings round it, more for big animals and fliers, and all your territory is in sight. The surface and the sky share one sight, the layer under sea level has its own.",
+   "v": "Ciascuno dei tuoi gruppi vede la sua casella e due anelli intorno, di più gli animali grandi e i volatori, e tutto il tuo territorio è in vista. Superficie e cielo condividono una sola vista, lo strato sotto il livello del mare ha la sua."
   },
   {
    "k": "Tiles you have seen but can't see now are dimmed, and their animals are hidden.",
@@ -31761,8 +31761,8 @@
    "v": "Di tanto in tanto colpisce un evento naturale: tornado, tempeste di sabbia, bufere di neve, alluvioni, eruzioni, tsunami, terremoti."
   },
   {
-   "k": "A natural event takes half the HP of every group it hits, and up to three quarters from the layer it hits hardest.",
-   "v": "Un evento naturale toglie metà dei PV a ogni gruppo che colpisce, e fino a tre quarti nello strato che colpisce più duramente."
+   "k": "A natural event wipes out every group on the tile it strikes hardest, and takes half the maximum HP of the others it hits, three quarters in the layer it hits hardest.",
+   "v": "Un evento naturale annienta ogni gruppo sulla casella che colpisce più duramente, e toglie metà dei PV massimi agli altri gruppi che colpisce, tre quarti nello strato che colpisce più duramente."
   },
   {
    "k": "Storms hit fliers in the sky hardest, tsunamis what lives in the water, earthquakes what lives underground.",
@@ -31793,8 +31793,8 @@
    "v": "Gli animali selvatici non si evolvono, e ogni specie si riproduce solo fino a pochi gruppi."
   },
   {
-   "k": "New wild animals are close relatives of your own species, cousins that will compete with you for food and space.",
-   "v": "Gli animali selvatici nascono come parenti stretti delle tue specie: cugini che ti contenderanno cibo e spazio."
+   "k": "Many new wild animals are the players' species or their close relatives, cousins that compete with you for food and space; the rest are other animals of the period.",
+   "v": "Molti nuovi animali selvatici sono specie dei giocatori o loro parenti stretti, cugini che ti contendono cibo e spazio; gli altri sono altri animali del periodo."
   },
   {
    "k": "In the Ediacaran and Cambrian, new wild animals appear only on the sea floor.",
@@ -31809,12 +31809,12 @@
    "v": "Un animale di un giocatore rivale su una delle tue biocostruzioni se ne impadronisce, e un cacciatore dei suoi costruttori può distruggere una scogliera, un nido o una ragnatela."
   },
   {
-   "k": "Bioworks of the same kind side by side help each other: reefs grow into barrier reefs.",
-   "v": "Biocostruzioni dello stesso tipo affiancate si aiutano a vicenda: le scogliere crescono fino a diventare barriere coralline."
+   "k": "Bioworks of the same kind and owner side by side change each other's EP and shelter: reefs grow into barrier reefs, but ant nests, termite mounds and webs compete.",
+   "v": "Biocostruzioni dello stesso tipo e proprietario affiancate modificano a vicenda EP e riparo: le scogliere crescono fino a diventare barriere coralline, ma formicai, termitai e ragnatele si fanno concorrenza."
   },
   {
-   "k": "A spider web stops other animals entering its tile for the turn.",
-   "v": "Una ragnatela impedisce agli altri animali di entrare nella sua casella per quel turno."
+   "k": "A spider web holds any other animal that enters its tile there for the rest of the turn, wild ones too.",
+   "v": "Una ragnatela trattiene nella sua casella qualsiasi altro animale che vi entri per il resto del turno, anche quelli selvatici."
   },
   {
    "k": "Any diet a biowork feeds finds food on its tile and next to it, for anyone's animals.",
@@ -31825,16 +31825,16 @@
    "v": "Le biocostruzioni muoiono quando il clima esce dal loro intervallo: i coralli sbiancano nei mari troppo caldi."
   },
   {
-   "k": "Wild animals build too: a wild biowork draws wild animals, and any of yours on it claims it.",
-   "v": "Anche gli animali selvatici costruiscono: una biocostruzione selvatica attira animali selvatici, e qualsiasi tuo animale che vi si trovi la rivendica."
+   "k": "Wild animals don't build, but a wild biowork from an older game still draws wild animals, and any of your animals on it claims it.",
+   "v": "Gli animali selvatici non costruiscono, ma una biocostruzione selvatica di una partita più vecchia attira ancora animali selvatici, e qualsiasi tuo animale che vi si trovi la rivendica."
   },
   {
-   "k": "Your realm's abilities work where your animals stand: in the cold, by rivers, on coasts, in your territory and more.",
-   "v": "Le abilità del tuo regno funzionano dove si trovano i tuoi animali: al freddo, lungo i fiumi, sulle coste, nel tuo territorio e altrove."
+   "k": "Most realm abilities work where your animals stand: in the cold, in salt water, by rivers, on coasts or in your own territory. Others bring EP or change a rule of the game.",
+   "v": "La maggior parte delle abilità dei regni funziona dove si trovano i tuoi animali: al freddo, in acqua salata, lungo i fiumi, sulle coste o nel tuo territorio. Altre danno EP o cambiano una regola del gioco."
   },
   {
-   "k": "Each realm has iconic animals; look for them on the realm cards when you choose your realm.",
-   "v": "Ogni regno ha i suoi animali iconici; cercali sulle schede dei regni quando scegli il tuo."
+   "k": "Each realm has iconic animals, each bringing EP when its period begins; see them in the Encyclopedia's realms, or click a player in the faction list.",
+   "v": "Ogni regno ha i suoi animali iconici, ognuno dei quali dà EP quando inizia il suo periodo; li trovi tra i regni dell'Enciclopedia, o cliccando un giocatore nell'elenco delle fazioni."
   },
   {
    "k": "Every game starts with three animals; in the Ediacaran they are the three founding protists.",
@@ -31845,8 +31845,8 @@
    "v": "Iniziare in un periodo successivo offre gli animali più vicini alla radice dell'albero per quel periodo."
   },
   {
-   "k": "Starters that feed themselves off their habitat, like grazers and filter feeders, are easier than hunters, which need prey nearby.",
-   "v": "Gli animali iniziali che si nutrono del loro habitat, come brucatori e filtratori, sono più facili dei cacciatori, che hanno bisogno di prede vicine."
+   "k": "From the Cambrian on, only animals that feed themselves off their habitat, such as grazers, filter feeders and detritivores, are offered as starters: hunters would need prey nearby.",
+   "v": "Dal Cambriano in poi, come animali iniziali vengono proposti solo quelli che si nutrono del loro habitat, come brucatori, filtratori e detritivori: i cacciatori avrebbero bisogno di prede vicine."
   },
   {
    "k": "Drag the map with any mouse button, or pan with WASD, the arrow keys or the screen edges; the scroll wheel zooms.",
@@ -31885,8 +31885,8 @@
    "v": "La prima specie di ogni grande gruppo, e alcuni animali simbolo come Dickinsonia e Hallucigenia, sono specie chiave: finito il loro primo periodo, puoi riportarle con «Ricomparsa» anche se non le hai mai avute."
   },
   {
-   "k": "No animal goes hungry on a habitat center's tile, whoever's it is. Your own animals there are also spared unsuited ground, though swimmers still need water and walkers land.",
-   "v": "Nessun animale soffre la fame sulla casella di un centro di habitat, di chiunque sia. I tuoi animali lì sono anche riparati dal terreno inadatto; i nuotatori però hanno bisogno d'acqua e i camminatori di terra."
+   "k": "No animal goes hungry or suffers from unsuited ground on a habitat center's tile, whoever's it is, though swimmers still need water and walkers land.",
+   "v": "Nessun animale soffre la fame né il terreno inadatto sulla casella di un centro di habitat, di chiunque sia; i nuotatori però hanno bisogno d'acqua e i camminatori di terra."
   },
   {
    "k": "Write the history of life.",
@@ -36865,8 +36865,8 @@
    "v": "Un gruppo in stazione recupera un decimo dei PV a turno, di più nell'area di uno dei tuoi centri di habitat (tanto più quante più specie di piante vi crescono) e più in fretta su una delle tue opere."
   },
   {
-   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it.",
-   "v": "Ogni centro di habitat dà EP a ogni turno, di più per ogni diversa forma del terreno nella sua area (mare, mare profondo, lago, pianura, colline, fiumi, grotte, scogliere, vulcani...), e tiene la sua casella e le sei intorno."
+   "k": "Each habitat center earns EP every turn, more for every different landform in its range (sea, deep sea, lake, plain, hills, rivers, caves, reefs, volcanoes...), and holds its tile and the six around it in its own layer only.",
+   "v": "Ogni centro di habitat dà EP a ogni turno, di più per ogni diversa forma del terreno nella sua area (mare, mare profondo, lago, pianura, colline, fiumi, grotte, scogliere, vulcani...), e tiene la sua casella e le sei intorno, solo nel proprio strato."
   },
   {
    "k": "Pick where to found a habitat center: varied land earns it more EP, and many plant species heal your animals faster in its range.",
