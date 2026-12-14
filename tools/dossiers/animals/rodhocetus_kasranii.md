@@ -23,6 +23,7 @@
 - Fluke: no evidence. The 1994 reconstruction gave it one; Gingerich et al. 2001 (complete
   hands and feet) restored a paddling hind-foot swimmer without a fluke. Followed here.
 - No top view found; inferred from the size chart and protocetid skeletons.
+- **Face landmarks (2026-12-14):** Face (protocetid skulls; Maiacetus/Rodhocetus restorations): long narrow toothed rostrum; slit nostrils on top a third of the way back; forehead rising to the cranium; eyes high on the side under a supraorbital shelf above the mouth corner; long gape; small external ears (still amphibious).
 
 ## 6. Surface
 - Probably short fur rather than blubber (Wikipedia). Smooth skin with normal map.
@@ -51,3 +52,5 @@
   5-toed webbed hands, long hind legs with very long 4-toed webbed feet trailing back; smooth
   28-sided body (nh_pal_whale opt-in sides/rings/smooth_profile), thicker muscular tail.
   No fluke (sources). Verdict good; unverified in-game.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes moved up under a brow shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line, small cupped ears.

@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mathutils import Matrix  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_b3_gastropods_shell as gs  # noqa: E402
 
@@ -37,9 +38,13 @@ def ang(a):
 
 def orn(u, th, a):
     d = ang(a)
-    k = -0.10 * math.exp(-(d / 0.5) ** 2)                  # hollow whorl side
-    k += 0.12 * math.exp(-((abs(d) - 1.25) / 0.25) ** 2)   # sutural ridges above and below
-    return k
+    # flat, slightly hollow outer face (no rounded tyre), raised band at each suture
+    m = 0.0
+    if abs(d) < 1.35:
+        m = min(0.30, 1.0 / max(0.2, math.cos(d)) - 1.0)
+    m -= 0.05 * math.exp(-(d / 0.45) ** 2)
+    m += 0.06 * math.exp(-((abs(d) - 1.05) / 0.16) ** 2)
+    return m
 
 
 def shell_col(u, th, a, p):
@@ -52,12 +57,15 @@ def shell_col(u, th, a, p):
 
 def build():
     mb = nh.MeshBuilder()
-    bm, info = gs.coil(turns=22.0, W=1.12, T=8.0, S=0.50, sides=24, steps=26, r_end=0.15,
+    bm, info = gs.coil(turns=24.0, W=1.12, T=19.0, S=0.50, sides=18, steps=12, r_end=0.075, flat=2.0,
                        color=shell_col, orn=orn, aperture_col=(0.34, 0.26, 0.20))
-    gs.orient(bm, info, at=(0.0, -0.30, 0.12), down=(0.3, 0.2, -1.0), axis=(0.0, 1.0, 0.2))
+    gs.orient(bm, info, at=(0.0, -0.22, 0.09), down=(0.3, 0.2, -1.0), axis=(0.0, 1.0, 0.10))
+    # lower the spire so the long shell trails almost flat on the sea floor
+    piv = Matrix.Translation((0.0, -0.22, 0.09))
+    nh.transform(bm, piv @ Matrix.Rotation(math.radians(-15.0), 4, "X") @ piv.inverted())
     mb.add(bm)
-    gs.snail_body(mb, length=0.70, width=0.26, y0=-0.05, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
-                  tentacles=2, tent_len=0.14, head_r=0.07)
+    gs.snail_body(mb, length=0.46, width=0.17, y0=-0.05, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
+                  tentacles=2, tent_len=0.08, head_r=0.045)
     obj = mb.to_object("NerineaSyriaca", roughness=0.55)
     nh.ground_to_zero(obj)
     return obj

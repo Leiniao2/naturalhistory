@@ -20,6 +20,7 @@ Unknown. Modelled: adult.
   hoofed toes (digitigrade/unguligrade), belly ~0.4 of height, short neck.
 - Head ~0.24 of length: long snout, very wide zygomatic arches, big blunt teeth.
 - small ears, eyes mid-side behind the snout.
+- **Face landmarks:** very long low skull (83 cm) with a straight top line from brow to nose, the muzzle deep to its end and tapering; small rounded nose bulb with comma nostrils (not a pig disc); long smiling mouth line to below the eye; cheek pad behind the mouth corner; small high eyes; fairly large round ears; refs: AMNH skull, portrait restoration (Wikimedia 'Portrait of Andrewsarchus')
 
 ## 6. Surface
 Short sparse hair inferred.
@@ -42,3 +43,7 @@ Omnivore: carrion, bones, shellfish, tough plants (dentition).
 
 ## 11. Data problems
 - mapHip 0.35 -> 0.40; added mapLegFront 0.43 / mapLegRear 0.83.
+
+## Model log
+- 2026-12-13 face rework: eyes set in carved orbits with lids under a brow, cheeks, nose pad with nostrils, long mouth line, cupped round ears; face 0/0 -> 1/1, nose pad too big/piggy against the portrait restoration
+- 2026-12-14 face pass 2: nose pad 0.8 -> 0.6 with small side nostrils (was a big pig disc), tapering muzzle (tip radius .24 -> .2, narrower), straight bridge, deep lower jaw, cheek pads, ears .14 -> .2; face 1 -> 2

@@ -36,6 +36,11 @@ SPEC = q.Spec(
     tail_len=0.12, tail_r=0.04, tail_angle=-20,
     coat=(0.60, 0.53, 0.42), back=(0.48, 0.42, 0.33), pale=(0.74, 0.68, 0.56), pale_amt=0.6,
     voxel=0.01, max_tris=9000, ground=(0.62, 0.55, 0.40),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): golden-mole face (Chrysochloridae as the
+    # living look-alike): leathery shovel nose pad with forward nostrils, tiny set-in eyes almost lost
+    # in the fur, the small mouth hidden under the snout, no external ears
+    eye_style="set", eye_sink=0.4, lid=0.2, iris=(0.07, 0.05, 0.04),
+    nose_pad=0.9, nostrils=0.25, nostril_style="front", face_res=1,
 )
 
 

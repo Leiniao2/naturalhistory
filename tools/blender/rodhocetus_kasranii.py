@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_pal_whale as w  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 import nh_model as nh  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
@@ -66,6 +67,26 @@ def limbs(b, s):
         b.add(nh.tube([tuple(root), tuple(knee), tuple(ankle)], [0.055, 0.034, 0.022], sides=12), c)
         paddle(b, s, ankle, Vector((sx * 0.3, 1, 0.05)), Vector((sx, 0, 0)), 0.26, 0.12, 4, c)
 
+
+# Face (2026-12 face rework, nh_face_post), model units (pivot at the body centre). Archaeocete
+# skull (mounts and skulls; restorations): a long narrow toothed rostrum whose top rises behind
+# the slit-like nostrils (set back about a third of the way to the eyes) to a broad forehead;
+# eyes high on the side of the skull under a supraorbital shelf, just above the back of the long
+# gape; a deep lower jaw at the back; Rodhocetus, still amphibious, keeps small external ears.
+FACE = dict(
+    drop=[((0.067, -0.6965, 0.048), 0.03)],
+    eye=dict(at=(0.055, -0.70, 0.085), out=(1, -0.1, 0.55), r=0.013, sink=0.45, lid=0.2, brow=0.55, bulge=0.1,
+             iris=(0.12, 0.09, 0.06), skin=(0.30, 0.28, 0.25)),
+    sculpt=[((0.0, -0.76, 0.11), (0.045, 0.1, 0.035), 0.006, (0, 0, 1)),       # forehead
+            ((0.03, -0.88, 0.03), (0.018, 0.08, 0.03), -0.004, (1, 0, 0)),     # narrow rostrum
+            ((0.045, -0.71, -0.035), (0.035, 0.08, 0.03), 0.005, (0.3, 0, -1))],  # deep lower jaw
+    nostrils=dict(at=(0.008, -0.91, 0.066), out=(0.3, -0.4, 1), r=0.005, depth=0.9, world=True, shape=(0.5, 1.4, 0.5)),
+    lip=dict(path=[(-0.996, 0.03), (-0.95, 0.02), (-0.89, 0.012), (-0.82, 0.004), (-0.74, -0.005), (-0.69, -0.012)],
+             width=0.004, depth=0.004, x_min=0.004, col=(0.12, 0.10, 0.09)),
+    ears=[dict(base=(0.062, -0.632, 0.095), up=(0.5, 0.4, 1), open=(1, -0.5, 0.2), length=0.02, width=0.011,
+               cup=0.6, shape="round", coat=(0.26, 0.24, 0.21), inner=(0.40, 0.33, 0.30))],
+)
+fp.hook(FACE)
 
 if __name__ == "__main__":
     w.main(SPEC, extra=limbs)

@@ -2776,6 +2776,18 @@
    ]
   },
   {
+   "group": "Mygalomorph spider",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Chelicerate",
+    "Terrestrial arthropod",
+    "Spider"
+   ]
+  },
+  {
    "group": "Myriapod",
    "tags": [
     "Animal",
@@ -8905,6 +8917,13 @@
   },
   {
    "key": "Tarantula",
+   "functions": [],
+   "behaviors": [
+    "ambush_hunting"
+   ]
+  },
+  {
+   "key": "Mygalomorph spider",
    "functions": [],
    "behaviors": [
     "ambush_hunting"

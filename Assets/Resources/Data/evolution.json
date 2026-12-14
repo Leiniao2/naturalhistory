@@ -11027,7 +11027,7 @@
   },
   {
    "from": "repenomamus_giganticus",
-   "to": "sinodelphys_szalayi",
+   "to": "didelphodon_vorax",
    "functions": [
     "mammary_glands",
     "pouch"
@@ -11037,21 +11037,21 @@
    "grantBehaviors": [
     "nocturnal_refuge"
    ],
-   "description": "Therian mammals give birth to live young."
+   "description": "Metatherians, the marsupial line, give birth to tiny young."
   },
   {
-   "from": "sinodelphys_szalayi",
-   "to": "didelphodon_vorax",
+   "from": "juramaia_sinensis",
+   "to": "sinodelphys_szalayi",
    "functions": [
-    "fur_and_glands",
-    "pouch"
+    "placenta",
+    "cusped_molars"
    ],
-   "behaviors": [
-    "alarm_calls"
-   ],
+   "behaviors": [],
    "grantFunctions": [],
-   "grantBehaviors": [],
-   "description": "Metatherians, the marsupial line, give birth to tiny young."
+   "grantBehaviors": [
+    "nocturnal_refuge"
+   ],
+   "description": "Eutherians: the line of placental mammals."
   },
   {
    "from": "juramaia_sinensis",
@@ -13594,7 +13594,7 @@
    "description": "Cryptodires pull their head straight back into the shell."
   },
   {
-   "from": "sinodelphys_szalayi",
+   "from": "didelphodon_vorax",
    "to": "thylacosmilus_atrox",
    "functions": [
     "pouch",

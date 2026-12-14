@@ -51,9 +51,8 @@ def ant_col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    # head raised as if lunging out of its burrow, the long body in loose curves behind
-    ctrl = [(0, -0.8, 0.16), (0.0, -0.62, 0.08), (0.12, -0.42, 0), (-0.12, -0.12, 0), (0.12, 0.18, 0),
-            (-0.1, 0.46, 0), (0.05, 0.74, 0)]
+    # lying straight, head just off the ground (the map's wriggle bends it)
+    ctrl = [(0, -0.8, 0.02), (0, -0.62, 0.01), (0, -0.42, 0), (0, -0.12, 0), (0, 0.18, 0), (0, 0.46, 0), (0, 0.74, 0)]  # straight at rest: the map's wriggle bends it (mapUndulate)
     body = aw.worm_body(mb, ctrl, lambda t: 0.034 * (1 - 0.45 * t ** 1.5), SEG, color, flat=(1.0, 0.8),
                         pinch=0.1)
     aw.parapodia(mb, body, PARA, CHAETA, t0=0.08, t1=0.99, length=0.5, chaetae=3, chaeta_len=0.8,

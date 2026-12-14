@@ -598,7 +598,7 @@ thalattoarchon_saurophagis | Thalattoarchon saurophagis | Thalattoarchon | Ichth
 italopterus_magnificus | Italopterus magnificus | Italopterus | Bony fish | Carnivore | 9cm | Swim
 thrinaxodon_liorhinus | Thrinaxodon liorhinus | Thrinaxodon | Cynodont therapsid | Carnivore | 45cm | Ground
 triadobatrachus_massinoti | Triadobatrachus massinoti | Triadobatrachus | Proto-frog | Carnivore | 10cm | Ground
-triamyxa_coprolithica | Triamyxa coprolithica | Triamyxa | Early beetle | Herbivore | 0.15cm | Ground
+triamyxa_coprolithica | Triamyxa coprolithica | Triamyxa | Beetle | Herbivore | 0.15cm | Ground
 trilophosaurus_buettneri | Trilophosaurus buettneri | Trilophosaurus | Archosauromorph | Herbivore | 250cm | Ground
 trucidocynodon_riograndensis | Trucidocynodon riograndensis | Trucidocynodon | Cynodont therapsid | Carnivore | 120cm | Ground
 typothorax_coccinarum | Typothorax coccinarum | Typothorax | Aetosaur | Herbivore | 350cm | Ground
@@ -612,7 +612,7 @@ anurognathus_ammoni | Anurognathus ammoni | Anurognathus | Pterosaur | Carnivore
 archaeolepis_mane | Archaeolepis mane | Archaeolepis | Moth | Herbivore | 1cm | Swarm
 archaeopteryx_lithographica | Archaeopteryx lithographica | Archaeopteryx | Avialan | Carnivore | 50cm | Soar
 aspidorhynchus_acutirostris | Aspidorhynchus acutirostris | Aspidorhynchus | Bony fish | Carnivore | 60cm | Swim
-asteroceras | Asteroceras obtusum | Asteroceras | Ammonoid | Carnivore | 20cm | Swim
+asteroceras | Asteroceras obtusum | Asteroceras | Ammonoid | Carnivore | 14cm | Swim
 brachiosaurus | Brachiosaurus altithorax | Brachiosaurus | Sauropod dinosaur | Herbivore | 2200cm | Ground
 camarasaurus_supremus | Camarasaurus supremus | Camarasaurus | Sauropod dinosaur | Herbivore | 1800cm | Ground
 camptosaurus_dispar | Camptosaurus dispar | Camptosaurus | Ornithopod dinosaur | Herbivore | 600cm | Ground
@@ -629,7 +629,7 @@ dimorphodon_macronyx | Dimorphodon macronyx | Dimorphodon | Pterosaur | Carnivor
 diplodocus_carnegii | Diplodocus carnegii | Diplodocus | Sauropod dinosaur | Herbivore | 2500cm | Ground
 docofossor_brachydactylus | Docofossor brachydactylus | Docofossor | Early mammaliaform | Carnivore | 9cm | Ground
 dryosaurus_altus | Dryosaurus altus | Dryosaurus | Ornithopod dinosaur | Herbivore | 300cm | Ground
-eryon_arctiformis | Eryon arctiformis | Eryon | Lobster | Scavenger | 12cm | Swim
+eryon_arctiformis | Eryon arctiformis | Eryon | Lobster | Scavenger | 10cm | Swim
 euglypha_tuberculata | Euglypha tuberculata | Euglypha | Testate amoeba | Omnivore | 0.008cm | Drift
 gargoyleosaurus_parkpinorum | Gargoyleosaurus parkpinorum | Gargoyleosaurus | Ankylosaur | Herbivore | 350cm | Ground
 gigantspinosaurus_sichuanensis | Gigantspinosaurus sichuanensis | Gigantspinosaurus | Stegosaur | Herbivore | 420cm | Ground
@@ -717,11 +717,11 @@ halszkaraptor_escuilliei | Halszkaraptor escuilliei | Halszkaraptor | Theropod d
 hatzegopteryx_thambema | Hatzegopteryx thambema | Hatzegopteryx | Pterosaur | Carnivore | 1100cm | Soar
 hesperornis_regalis | Hesperornis regalis | Hesperornis | Avialan | Carnivore | 160cm | Swim
 hippurites_radiosus | Hippurites radiosus | Hippurites | Rudist | Filter feeder | 30cm | Fixed
-ichthyornis_dispar | Ichthyornis dispar | Ichthyornis | Avialan | Carnivore | 30cm | Soar
+ichthyornis_dispar | Ichthyornis dispar | Ichthyornis | Avialan | Carnivore | 60cm | Soar
 iguanodon_bernissartensis | Iguanodon bernissartensis | Iguanodon | Ornithopod dinosaur | Herbivore | 1000cm | Ground
 kaprosuchus_saharicus | Kaprosuchus saharicus | Kaprosuchus | Crocodyliform | Carnivore | 380cm | Ground
 kronosaurus_queenslandicus | Kronosaurus queenslandicus | Kronosaurus | Plesiosaur | Carnivore | 1000cm | Swim
-kryptobaatar_dashzevegi | Kryptobaatar dashzevegi | Kryptobaatar | Multituberculate | Omnivore | 10cm | Ground
+kryptobaatar_dashzevegi | Kryptobaatar dashzevegi | Kryptobaatar | Multituberculate | Omnivore | 15cm | Ground
 leaellynasaura_amicagraphica | Leaellynasaura amicagraphica | Leaellynasaura | Ornithopod dinosaur | Herbivore | 200cm | Ground
 maiasaura_peeblesorum | Maiasaura peeblesorum | Maiasaura | Ornithopod dinosaur | Herbivore | 900cm | Ground
 majungasaurus_crenatissimus | Majungasaurus crenatissimus | Majungasaurus | Theropod dinosaur | Carnivore | 700cm | Ground
@@ -755,7 +755,7 @@ sanajeh_indicus | Sanajeh indicus | Sanajeh | Early snake | Carnivore | 350cm | 
 sarcosuchus_imperator | Sarcosuchus imperator | Sarcosuchus | Crocodyliform | Carnivore | 940cm | Ground
 shantungosaurus_giganteus | Shantungosaurus giganteus | Shantungosaurus | Ornithopod dinosaur | Herbivore | 1500cm | Ground
 simosuchus_clarki | Simosuchus clarki | Simosuchus | Crocodyliform | Herbivore | 75cm | Ground
-sinodelphys_szalayi | Sinodelphys szalayi | Sinodelphys | Early metatherian | Carnivore | 15cm | Ground
+sinodelphys_szalayi | Sinodelphys szalayi | Sinodelphys | Eutherian mammal | Carnivore | 15cm | Ground
 sinosauropteryx_prima | Sinosauropteryx prima | Sinosauropteryx | Theropod dinosaur | Carnivore | 100cm | Ground
 spinosaurus_aegyptiacus | Spinosaurus aegyptiacus | Spinosaurus | Theropod dinosaur | Carnivore | 1400cm | Ground
 squalicorax_falcatus | Squalicorax falcatus | Squalicorax | Mackerel shark | Scavenger | 250cm | Swim

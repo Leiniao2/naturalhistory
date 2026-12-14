@@ -434,7 +434,7 @@
   {
    "id": "asteroceras",
    "name": "Asteroceras",
-   "prompt": "Asteroceras (Asteroceras obtusum), an ammonite, about 20 cm long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: The 'star ammonite' of the Early Jurassic seas, about 195 million years ago. Its loosely coiled shell, up to 20 cm across, has bold straight ribs and a sharp keel flanked by two grooves."
+   "prompt": "Asteroceras (Asteroceras obtusum), an ammonite, about 20 cm long, in a bright sunlit sea with vivid turquoise and teal water, Jurassic. Appearance: The 'star ammonite' of the Early Jurassic seas, about 195 million years ago. Its loosely coiled shell, usually about 14 cm and up to 20 cm across, has bold straight ribs and a sharp keel flanked by two grooves."
   },
   {
    "id": "nipponites_mirabilis",
@@ -789,7 +789,7 @@
   {
    "id": "sinodelphys_szalayi",
    "name": "Sinodelphys",
-   "prompt": "Sinodelphys (Sinodelphys szalayi), an early metatherian, about 15 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A mouse-sized climber from the 125-million-year-old Yixian Formation of Liaoning, China, about 15 cm long with its tail, preserved with traces of fur."
+   "prompt": "Sinodelphys (Sinodelphys szalayi), an early eutherian mammal, about 15 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A mouse-sized climber from the 125-million-year-old Yixian Formation of Liaoning, China, about 15 cm long with its tail, preserved with traces of fur."
   },
   {
    "id": "trichonympha_campanula",
@@ -3004,7 +3004,7 @@
   {
    "id": "ichthyornis_dispar",
    "name": "Ichthyornis",
-   "prompt": "Ichthyornis (Ichthyornis dispar), an avialan, in flight, wings spread, about 30 cm long, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A gull-sized seabird about 30 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago."
+   "prompt": "Ichthyornis (Ichthyornis dispar), an avialan, in flight, wings spread, about 24 cm long, 60 cm wingspan, in a bright sunlit sea with deep cobalt-blue water, Cretaceous. Appearance: A gull-sized seabird about 24 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago."
   },
   {
    "id": "leaellynasaura_amicagraphica",
@@ -4109,7 +4109,7 @@
   {
    "id": "kryptobaatar_dashzevegi",
    "name": "Kryptobaatar",
-   "prompt": "Kryptobaatar (Kryptobaatar dashzevegi), a multituberculate, about 10 cm long, in a bright desert with blue sky, Cretaceous. Appearance: A mouse-sized multituberculate about 10 centimetres long from the Late Cretaceous deserts of Mongolia. Multituberculates were the rodents of the dinosaur age, with gnawing front teeth and cheek teeth carrying rows of little cusps for grinding seeds and plants."
+   "prompt": "Kryptobaatar (Kryptobaatar dashzevegi), a multituberculate, about 15 cm long, in a bright desert with blue sky, Cretaceous. Appearance: A mouse-sized multituberculate about 15 centimetres long from the Late Cretaceous deserts of Mongolia. Multituberculates were the rodents of the dinosaur age, with gnawing front teeth and cheek teeth carrying rows of little cusps for grinding seeds and plants."
   },
   {
    "id": "champsosaurus_laramiensis",
@@ -4449,7 +4449,7 @@
   {
    "id": "eryon_arctiformis",
    "name": "Eryon",
-   "prompt": "Eryon (Eryon arctiformis), a lobster, about 12 cm long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: A flat, broad lobster about 10-15 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of today's blind deep-sea lobsters."
+   "prompt": "Eryon (Eryon arctiformis), a lobster, about 10 cm long, in a bright sunlit sea with emerald-green water, Jurassic. Appearance: A flat, broad lobster about 10 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of today's blind deep-sea lobsters."
   },
   {
    "id": "thecosmilia_trichotoma",
@@ -5504,7 +5504,7 @@
   {
    "id": "dendropupa_vetusta",
    "name": "Dendropupa",
-   "prompt": "Dendropupa (Dendropupa vetusta), a land snail, about 1 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: The oldest known land snail, from the coal-swamp forests of Joggins, Nova Scotia, about 310 million years ago. Its barrel-shaped shell was only about a centimetre tall, with seven rounded whorls crossed by fine ribs."
+   "prompt": "Dendropupa (Dendropupa vetusta), a land snail, about 1 cm long, in a lush emerald-green forest (only ferns, horsetails, cycads and conifers; no grass or flowers), Carboniferous. Appearance: The oldest known land snail, from the coal-swamp forests of Joggins, Nova Scotia, about 310 million years ago. Its barrel-shaped shell was only about a centimetre tall, with up to nine rounded whorls crossed by fine ribs."
   },
   {
    "id": "pleurotomaria_anglica",
@@ -5879,7 +5879,7 @@
   {
    "id": "longipteryx_chaoyangensis",
    "name": "Longipteryx",
-   "prompt": "Longipteryx (Longipteryx chaoyangensis), an avialan, in flight, wings spread, about 15 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs."
+   "prompt": "Longipteryx (Longipteryx chaoyangensis), an avialan, in flight, wings spread, about 46 cm wingspan, in a lush emerald-green forest, Cretaceous. Appearance: A small enantiornithine, one of the 'opposite birds' that were the most common birds of the Cretaceous and died out with the dinosaurs."
   },
   {
    "id": "yanornis_martini",
@@ -6119,7 +6119,7 @@
   {
    "id": "satanas_gigas",
    "name": "Giant Robber Fly",
-   "prompt": "Giant Robber Fly (Satanas gigas), a fly, in flight, about 5.5 cm long, in a wide grassy steppe under a blue sky, Cretaceous. Appearance: One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands."
+   "prompt": "Giant Robber Fly (Satanas gigas), a fly, in flight, about 4.5 cm long, in a wide grassy steppe under a blue sky, Cretaceous. Appearance: One of the largest robber flies in the world, about 3-5 cm long: a grey-dusted, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands."
   },
   {
    "id": "bombus_terrestris",

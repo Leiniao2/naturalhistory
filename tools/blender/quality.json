@@ -21,6 +21,9 @@
     "PhacopsLatifrons": {
       "detail": "shell"
     },
+    "Phillipsia": {
+      "detail": "shell"
+    },
     "BellerophonVasulites": {
       "detail": "shell"
     },
@@ -2588,7 +2591,8 @@
       "detail": "scales"
     },
     "UrsusMaritimus": {
-      "detail": "skin"
+      "detail": "fur",
+      "mapSize": 1024
     },
     "UrtinotheriumIncisivum": {
       "detail": "hide",

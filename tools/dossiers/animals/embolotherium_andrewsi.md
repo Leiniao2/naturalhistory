@@ -22,6 +22,7 @@ Dimorphism in ram size likely as in other brontotheres (unknown). Modelled: adul
 - Body as Megacerops: shoulder/length ~0.55, belly clearance ~0.38-0.4 of height, withers hump, back sloping to hips,
   columnar legs, 4 front / 3 hind toes (brontothere).
 - Small ears; eyes mid-side behind the ram base.
+- **Face landmarks:** dished face rising into the tall nasal shield; nostrils in a notch under the shield root; short broad upper lip in front, lower lip set back; wide cheekbones; small eyes mid-side behind the ram base; small ears; refs: Osborn 1929 skull (side + front), AMNH skull, life reconstruction (Wikimedia)
 
 ## 6. Surface
 Thick, nearly hairless hide (inferred); ram skin-covered bone, not keratin.
@@ -47,3 +48,6 @@ resonating nasal chamber / display and shoving.
 ## 11. Data problems
 - mapHip 0.24 -> 0.37 (measured: belly 0.540 / height 1.467); added mapLegFront 0.45 / mapLegRear 0.86.
 - Description ("single tall, broad bony shield above the snout") fine.
+
+## Model log
+- 2026-12-14 face pass: eyes set in orbits with lids (were beads), carved nostril notch under the shield, upper/lower lip, cheekbones, cupped ears raised out of the neck; smoother forehead slope into the shield; face 0/1 -> 2

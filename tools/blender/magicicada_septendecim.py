@@ -122,13 +122,19 @@ def wing(length, hind, seed):
                           patches=[(FORE_COSTA, ORANGE), (FORE_BASAL, ORANGE)] + [(w, DARK) for w in FORE_W])
 
 
+BODY_FLIGHT = [(0, -0.33, 0.0, 0.0, 0.0), (0, -0.32, 0.0, 0.08, 0.05), (0, -0.27, 0.01, 0.13, 0.07),
+               (0, -0.20, 0.02, 0.14, 0.10), (0, -0.05, 0.02, 0.13, 0.11), (0, 0.10, 0.0, 0.11, 0.09),
+               (0, 0.24, -0.02, 0.07, 0.06), (0, 0.31, -0.03, 0.02, 0.02), (0, 0.32, -0.03, 0.0, 0.0)]
+# at rest the abdomen tucks down under the wing roof (the thorax stays broad and humped in front)
+BODY_REST = [(0, -0.33, 0.0, 0.0, 0.0), (0, -0.32, 0.0, 0.08, 0.05), (0, -0.27, 0.01, 0.13, 0.07),
+             (0, -0.20, 0.02, 0.14, 0.10), (0, -0.08, 0.01, 0.125, 0.10), (0, 0.06, -0.02, 0.095, 0.075),
+             (0, 0.20, -0.04, 0.06, 0.05), (0, 0.29, -0.05, 0.02, 0.02), (0, 0.30, -0.05, 0.0, 0.0)]
+
+
 def build_body(mb, rest=False):
     """Body, head, eyes, ocelli and legs (rest: standing on its six orange legs; else tucked for flight)."""
     blk = ik.shade(BLACK, gloss=0.55, under=0.3, power=10)
-    mb.add(ik.body([(0, -0.33, 0.0, 0.0, 0.0), (0, -0.32, 0.0, 0.08, 0.05), (0, -0.27, 0.01, 0.13, 0.07),
-                    (0, -0.20, 0.02, 0.14, 0.10), (0, -0.05, 0.02, 0.13, 0.11), (0, 0.10, 0.0, 0.11, 0.09),
-                    (0, 0.24, -0.02, 0.07, 0.06), (0, 0.31, -0.03, 0.02, 0.02), (0, 0.32, -0.03, 0.0, 0.0)],
-                   sides=18, power=2.0),
+    mb.add(ik.body(BODY_REST if rest else BODY_FLIGHT, sides=18, power=2.0),
            lambda co, n: nh.lerp(blk(co, n), ORANGE, 0.6) if co.y > 0.02 and (co.y * 22) % 1.0 < 0.12 and n.z < 0 else blk(co, n))
     mb.add(nh.uv_ellipsoid((0, -0.29, 0.02), (0.125, 0.05, 0.075), 16, 10), blk)          # broad short head
     mb.add(nh.uv_ellipsoid((0, -0.33, -0.01), (0.05, 0.03, 0.06), 10, 8), blk)            # ridged clypeus
@@ -163,7 +169,7 @@ def place_folded(parts, mb, mirror, hinge, roll_deg, droop_deg):
     m = (Matrix.Translation(Vector(hinge))
          @ Matrix.Rotation(math.radians(-droop_deg), 4, "X")   # tips a little down
          @ Matrix.Rotation(math.radians(roll_deg), 4, "Y")     # trailing edge up toward the mid-line
-         @ Matrix.Rotation(math.radians(90.0), 4, "Z"))        # swept right back
+         @ Matrix.Rotation(math.radians(92.5), 4, "Z"))        # swept right back, tips converging a little
     if mirror:
         m = Matrix.Scale(-1, 4, Vector((1, 0, 0))) @ m
     for bm, col, alpha in parts:
@@ -179,8 +185,8 @@ def build():
     mb = nh.MeshBuilder()
     build_body(mb, rest=True)
     for mirror in (False, True):
-        place_folded(wing(0.50, True, 43 + mirror), mb, mirror, hinge=(0.140, -0.12, 0.005), roll_deg=48, droop_deg=7)
-        place_folded(wing(0.78, False, 41 + mirror), mb, mirror, hinge=(0.155, -0.17, 0.020), roll_deg=50 + 2 * mirror,
+        place_folded(wing(0.50, True, 43 + mirror), mb, mirror, hinge=(0.135, -0.12, 0.015), roll_deg=44, droop_deg=7)
+        place_folded(wing(0.78, False, 41 + mirror), mb, mirror, hinge=(0.150, -0.17, 0.030), roll_deg=46 + 2 * mirror,
                      droop_deg=9)
     return ik.ground_finish(mb, "PeriodicalCicada", hip=-0.06, roughness=0.45)
 

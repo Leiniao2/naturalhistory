@@ -6,8 +6,8 @@ The "lizard-eating sea ruler" from the Fossil Hill Member of Nevada, about 244 m
 years ago, the first ocean predator able to take prey as large as itself. A robust,
 fairly long-bodied early ichthyosaur with a big, deep skull, a shorter, stouter snout than
 most ichthyosaurs, and big, blade-like cutting teeth with sharp front and back edges for
-slicing other marine reptiles; moderate flippers, a low dorsal fin and an early,
-only weakly crescent-shaped tail fluke. Built with the shared ichthyosaur recipe
+slicing other marine reptiles; long pointed foreflippers, no known dorsal fin and an early,
+only weakly crescent-shaped tail fin. Built with the shared ichthyosaur recipe
 (nh_ichthyosaur.py) plus a row of crisp blade teeth along the jaws. Countershaded slate
 grey with darker mottling (speculative). Pivot at the body centre, faces -Y.
 
@@ -29,21 +29,29 @@ from mathutils import Vector  # noqa: E402
 
 TOOTH = (0.94, 0.91, 0.82)
 
+# Sleek build (2026-12-13, model-iterate "Not boxy"; the recipe of shonisaurus_sikanniensis.py through
+# nh_ichthyosaur's opt-in fields): elliptical sections (section_n=2), foil flippers and fluke lobes
+# (foil_fins, built in build() below). Thalattoarchon shape (Froebisch et al. 2013; Bogdanov and
+# R. Martin restorations): a huge, deep skull (~0.18 of length, nearly twice Cymbospondylus' relative
+# size) with a stout snout and big orbit (29 cm); a deep trunk (depth/length ~0.16) tapering into a
+# long tail with a weak, low two-lobed fin; long pointed foreflippers, smaller hind ones; no dorsal fin
+# (none known; neither restoration shows one).
 SPEC = ich.IchthyosaurSpec(
     name="Thalattoarchon",
-    voxel=0.012, max_tris=16000,
-    snout_len=0.22, snout_r=0.046, snout_tip_r=0.014,
-    eye_r=0.036, head_h=0.090, head_w=0.078,
-    body_h=0.125, belly_k=1.08, body_w=0.110, y_max=-0.30, rear_k=0.75,
-    y_ped=0.74, ped_h=0.026, ped_w=0.018,
-    tail_bend=10.0, y_bend=0.64,
-    fore=(-0.45, 0.20, 0.09), fore_shape=0.30, fore_droop=32.0, fore_sweep=42.0,
-    hind=(0.02, 0.14, 0.065), hind_shape=0.25, hind_droop=36.0, hind_sweep=46.0,
-    dorsal=(-0.02, 0.07, 0.26), dorsal_rake=0.5,
-    fluke_up=0.09, fluke_down=0.17, fluke_sweep=0.17, fluke_chord=0.10, fluke_lunate=0.03,
+    voxel=0.010, max_tris=16000,
+    snout_len=0.24, snout_r=0.054, snout_tip_r=0.012,
+    eye_r=0.036, head_h=0.118, head_w=0.094,
+    body_h=0.150, belly_k=1.28, body_w=0.132, y_max=-0.32, rear_k=0.50,
+    y_ped=0.78, ped_h=0.024, ped_w=0.017,
+    tail_bend=10.0, y_bend=0.66,
+    fore=(-0.42, 0.34, 0.088), fore_shape=0.24, fore_droop=44.0, fore_sweep=42.0,
+    hind=(0.05, 0.19, 0.066), hind_shape=0.24, hind_droop=46.0, hind_sweep=46.0,
+    dorsal=None,
+    fluke_up=0.07, fluke_down=0.14, fluke_sweep=0.17, fluke_chord=0.05, fluke_lunate=0.04,
     back=(0.15, 0.17, 0.20), flank=(0.38, 0.40, 0.43), belly=(0.88, 0.86, 0.80),
     fin=(0.11, 0.12, 0.15), mottle=(0.22, 0.24, 0.28), mottle_k=0.45,
     shade_line=-0.20, ring=(0.72, 0.66, 0.52), ring_plates=13,
+    section_n=2.0, foil_fins=True, fin_thick=0.18, fin_curve=0.5, fin_res=(20, 10),
 )
 
 
@@ -78,16 +86,17 @@ def build():
     parts = nh.MeshBuilder()
     parts.add(ich.loft(-1.0, SPEC.y_ped + 0.02, 140, 40, shape.section), grey)
     for sg in (-1, 1):
-        parts.add(shape.flipper(sg, SPEC.fore, SPEC.fore_shape, SPEC.fore_droop, SPEC.fore_sweep), grey)
-        parts.add(shape.flipper(sg, SPEC.hind, SPEC.hind_shape, SPEC.hind_droop, SPEC.hind_sweep), grey)
         parts.add(shape.orbit(sg), grey)
-    parts.add(shape.dorsal(), grey)
-    parts.add(shape.fluke(), grey)
     fused = parts.fuse(voxel=SPEC.voxel, smooth=6, smooth_factor=0.5, max_tris=SPEC.max_tris)
     shape.groove_mouth(fused)
     mb = nh.MeshBuilder()
     teeth(mb, fused, shape)
     mb.add(fused, shape.colour)
+    for sg in (-1, 1):   # thin foils as their own shells (a voxel remesh would fatten them)
+        mb.add(shape.flipper_foil(sg, SPEC.fore, SPEC.fore_shape, SPEC.fore_droop, SPEC.fore_sweep), SPEC.fin)
+        mb.add(shape.flipper_foil(sg, SPEC.hind, SPEC.hind_shape, SPEC.hind_droop, SPEC.hind_sweep), SPEC.fin)
+    for lobe in shape.fluke_foil():
+        mb.add(lobe, SPEC.fin)
     for sg in (-1, 1):
         shape.eye(mb, sg)
         shape.nostril(mb, sg)
@@ -97,4 +106,4 @@ def build():
 
 
 if __name__ == "__main__":
-    nh.run(build, "Thalattoarchon", background=(0.05, 0.18, 0.24), views=((35, 25), (-90, 4), (30, 62)))
+    nh.run(build, "Thalattoarchon", background=(0.05, 0.18, 0.24), views=((35, 25), (-90, 4), (90, 4), (30, 62), (180, -40)))

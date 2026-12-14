@@ -29,6 +29,7 @@
   long pillar legs, three-toed feet.
 - Full front dentition: three elongated, dagger-like incisors per jaw (crowns 4.9 cm), unlike
   the reduced set of Paraceratherium; shown as short tusk-like upper incisors.
+- **Face landmarks:** known only from jaws and teeth: face inferred from Paraceratherium (closest relative): long low hornless head, nasal overhang above a retracted notch with the nostril, heavy prehensile upper lip over a short lower lip, full set of incisors under it, deep cheeks, small eyes far back, mid-sized ears; refs: Paraceratherium skull and Bogdanov restoration, rhino head mount
 
 ## 6. Surface
 - Nearly hairless rhino skin (inferred), big folds in geometry, wrinkles in the normal map.
@@ -57,3 +58,4 @@
 - 2026-12-12: same fixes as Paraceratherium: trunk 0.95 -> 1.1, deeper chest, columnar hind
   legs, smooth shoulder/haunch-to-leg fill (no knee groove), smaller ears, tufted tail, voxel
   0.016 -> 0.012. Tris 15.4k -> 20.4k. Verdict improved, 2 rounds.
+- 2026-12-14 face pass: Paraceratherium face ported (set eyes with lids, nasal overhang + notch + set-back nostrils, hooked upper lip, lower lip, cheeks, cupped ears); max_tris 20000 -> 16000; face 0/1 -> 2

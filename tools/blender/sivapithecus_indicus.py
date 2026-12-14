@@ -40,7 +40,9 @@ FUR_SHEEN = (0.58, 0.31, 0.13)
 SKIN = (0.30, 0.26, 0.24)         # bare dark grey face, palms and soles
 SKIN_DARK = (0.19, 0.16, 0.15)
 LIP = (0.36, 0.30, 0.28)
-EYE = (0.20, 0.11, 0.05)
+EYE = (0.36, 0.20, 0.07)          # brown iris
+EYE_WHITE = (0.06, 0.042, 0.032)    # dark sclera, as in orangutans
+MOUTH = (0.09, 0.07, 0.065)
 PUPIL = (0.02, 0.015, 0.01)
 NOSTRIL = (0.06, 0.05, 0.05)
 NAIL = (0.30, 0.26, 0.22)
@@ -48,8 +50,8 @@ NAIL = (0.30, 0.26, 0.22)
 TAG_FUR = (0.0, 0.0, 0.0)
 TAG_SKIN = (1.0, 0.0, 0.0)
 
-VOXEL = 0.0105
-MAX_TRIS = 11000
+VOXEL = 0.0065
+MAX_TRIS = 11500
 
 HEAD_C = Vector((0.0, -0.60, 0.69))
 HEAD_S = 1.12
@@ -90,32 +92,91 @@ def body_parts():
 
 
 def head_parts():
+    """Orangutan-type face (dished, tall, close-set orbits, flaring cheekbones, a broad
+    projecting lip/muzzle mass with a wide straight mouth; deep mandible, receding chin).
+    Head-local units (h/hr), -y forward. Orbits, nose and lip crease are carved after the fuse."""
     p = []
-    # rounded cranium, highest behind the orbits (no brow torus, as in orangutans)
-    p.append((nh.ellipsoid(h(0, 0.04, 0.035), hr(0.085, 0.10, 0.085), subdivisions=3), TAG_FUR))
-    # tall, narrow, slightly dished bare face
-    p.append((nh.ellipsoid(h(0, -0.055, 0.0), hr(0.068, 0.05, 0.085), subdivisions=3), TAG_SKIN))
-    # low supraorbital rims (thin, not a shelf)
-    p.append((nh.tube([h(-0.055, -0.07, 0.048), h(-0.026, -0.093, 0.056), h(0, -0.088, 0.05),
-                       h(0.026, -0.093, 0.056), h(0.055, -0.07, 0.048)],
-                      [0.013, 0.016, 0.012, 0.016, 0.013], sides=8, scale_xy=(1.0, 0.8)), TAG_SKIN))
-    # big flaring cheekbones
+    # rounded cranium, highest behind the orbits, hair-covered
+    p.append((nh.ellipsoid(h(0, 0.035, 0.04), hr(0.074, 0.088, 0.072), subdivisions=4), TAG_FUR))
+    # bare upper face: forehead to cheeks, flat-fronted (orbits are carved into it)
+    p.append((nh.ellipsoid(h(0, -0.035, 0.018), hr(0.056, 0.050, 0.074), subdivisions=4), TAG_SKIN))
+    # bare forehead patch below the hairline
+    p.append((nh.ellipsoid(h(0, -0.04, 0.05), hr(0.046, 0.04, 0.03), subdivisions=3), TAG_SKIN))
+    # low, thin supraorbital rims (no torus) arching over each orbit
     for sx in (-1, 1):
-        p.append((nh.ellipsoid(h(sx * 0.058, -0.055, -0.03), hr(0.032, 0.04, 0.035), subdivisions=2), TAG_SKIN))
-    # projecting, slightly down-tilted muzzle (prognathic, concave above)
-    p.append((nh.ellipsoid(h(0, -0.14, -0.068), hr(0.068, 0.085, 0.064), subdivisions=3,
-                           rotation=Matrix.Rotation(math.radians(-12), 4, "X")), TAG_SKIN))
-    p.append((nh.ellipsoid(h(0, -0.192, -0.082), hr(0.058, 0.042, 0.05), subdivisions=3), TAG_SKIN))
-    # deep mandible / chin
-    p.append((nh.ellipsoid(h(0, -0.15, -0.118), hr(0.052, 0.07, 0.034), subdivisions=3), TAG_SKIN))
-    # hair fringe on the cheeks and jaw
+        p.append((nh.tube([h(sx * 0.006, -0.084, 0.044), h(sx * 0.022, -0.087, 0.050), h(sx * 0.040, -0.079, 0.045),
+                           h(sx * 0.050, -0.068, 0.036)],
+                          [0.006, 0.0075, 0.0065, 0.004], sides=10, scale_xy=(1.0, 0.8)), TAG_SKIN))
+    # big flaring zygomatics below and beside the orbits
     for sx in (-1, 1):
-        p.append((nh.ellipsoid(h(sx * 0.07, -0.01, -0.06), hr(0.035, 0.05, 0.05), subdivisions=2), TAG_FUR))
-        ear = nh.ellipsoid((0, 0, 0), hr(0.010, 0.022, 0.026), subdivisions=2)
-        nh.transform(ear, Matrix.Rotation(math.radians(sx * -20), 4, "Z"))
-        nh.transform(ear, Matrix.Translation(h(sx * 0.083, 0.035, 0.015)))
+        p.append((nh.ellipsoid(h(sx * 0.046, -0.058, -0.004), hr(0.022, 0.026, 0.017), subdivisions=3,
+                               rotation=Matrix.Rotation(math.radians(sx * 25), 4, "Z")), TAG_SKIN))
+    # maxillae: fill from the cheekbones down into the sides of the muzzle (no pinch)
+    for sx in (-1, 1):
+        p.append((nh.ellipsoid(h(sx * 0.032, -0.074, -0.036), hr(0.022, 0.030, 0.030), subdivisions=3,
+                               rotation=Matrix.Rotation(math.radians(sx * -15), 4, "Y")), TAG_SKIN))
+    # flat nasal strip down the dished midface
+    p.append((nh.ellipsoid(h(0, -0.078, -0.008), hr(0.016, 0.014, 0.034), subdivisions=3), TAG_SKIN))
+    # broad, low nose pad at the top of the muzzle
+    p.append((nh.ellipsoid(h(0, -0.118, -0.036), hr(0.020, 0.016, 0.012), subdivisions=3), TAG_SKIN))
+    # muzzle: broad prognathic upper-lip mass, narrower than the cheeks, flat-ish front
+    p.append((nh.ellipsoid(h(0, -0.098, -0.062), hr(0.040, 0.058, 0.038), subdivisions=4,
+                           rotation=Matrix.Rotation(math.radians(-10), 4, "X")), TAG_SKIN))
+    p.append((nh.ellipsoid(h(0, -0.128, -0.062), hr(0.036, 0.030, 0.025), subdivisions=3), TAG_SKIN))  # upper lip
+    # lower lip and receding chin
+    p.append((nh.ellipsoid(h(0, -0.118, -0.088), hr(0.040, 0.030, 0.018), subdivisions=3), TAG_SKIN))
+    p.append((nh.ellipsoid(h(0, -0.090, -0.094), hr(0.036, 0.030, 0.017), subdivisions=3), TAG_SKIN))
+    # deep mandible back to the throat
+    p.append((nh.ellipsoid(h(0, -0.062, -0.080), hr(0.048, 0.048, 0.028), subdivisions=3), TAG_SKIN))
+    # furred throat and jaw angles running back from the chin into the neck
+    p.append((nh.ellipsoid(h(0, 0.005, -0.052), hr(0.054, 0.075, 0.040), subdivisions=3,
+                           rotation=Matrix.Rotation(math.radians(-18), 4, "X")), TAG_FUR))
+    for sx in (-1, 1):
+        # small ears flat against the side of the head, a little above eye level
+        ear = nh.ellipsoid((0, 0, 0), hr(0.007, 0.017, 0.021), subdivisions=3)
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * -12), 4, "Z"))
+        nh.transform(ear, Matrix.Translation(h(sx * 0.073, 0.035, 0.022)))
         p.append((ear, TAG_SKIN))
     return p
+
+
+EYE_L = (0.024, -0.076, 0.024)   # eye centre, head-local (x mirrored)
+
+
+def carve(bm):
+    """Sculpts the face on the fused surface: deep tall orbits, the dished nasal area,
+    slit nostrils, the lip crease and a philtrum groove."""
+    def local(co):
+        return (co - HEAD_C) / HEAD_S
+
+    for v in bm.verts:
+        q = local(v.co)
+        if q.y > -0.02 or abs(q.x) > 0.09:
+            continue
+        d = 0.0
+        # orbits: tall ovals sunk into the face under the rims
+        for sx in (-1, 1):
+            ex, ey, ez = sx * EYE_L[0], EYE_L[1], EYE_L[2]
+            r2 = ((q.x - ex) / 0.017) ** 2 + ((q.z - ez) / 0.021) ** 2
+            if r2 < 1.0 and q.y < -0.055:
+                d = max(d, 0.010 * (1.0 - r2) ** 1.5)
+        # nostrils: two small slanted pits on top of the muzzle
+        for sx in (-1, 1):
+            r2 = ((q.x - sx * 0.008) / 0.0055) ** 2 + ((q.z + 0.039) / 0.0045) ** 2
+            if r2 < 1.0 and q.y < -0.09:
+                d = max(d, 0.004 * (1.0 - r2))
+        # lip crease: a wide, nearly straight mouth line low on the muzzle
+        if q.y < -0.08 and abs(q.x) < 0.050:
+            zc = -0.078 - 0.007 * (q.x / 0.050) ** 2
+            t = abs(q.z - zc) / 0.0045
+            if t < 1.0:
+                d = max(d, 0.0045 * (1.0 - t * t) * (1.0 - (abs(q.x) / 0.050) ** 4))
+        # shallow philtrum
+        if q.y < -0.11 and abs(q.x) < 0.007 and -0.072 < q.z < -0.045:
+            d = max(d, 0.0015 * (1.0 - (q.x / 0.007) ** 2))
+        if d > 0:
+            v.co -= v.normal * d * HEAD_S
+    bm.normal_update()
 
 
 def arm(sx):
@@ -194,9 +255,13 @@ def paint(bm, w):
             hair = nh.lerp(hair, FUR_SHEEN, 0.2 * max(0.0, n.z))
             hair = nh.lerp(hair, FUR_DARK, 0.5 * max(0.0, -n.z) + 0.4 * nh.smoothstep(0.30, 0.08, co.z))
             skin = nh.lerp(SKIN, SKIN_DARK, 0.25 + 0.25 * noise.noise(co * 40.0))
-            rel = co - HEAD_C
-            if rel.length < 0.2 and rel.z < -0.04 and rel.y < -0.08:
-                skin = nh.lerp(skin, LIP, 0.4)  # paler muzzle
+            q = (co - HEAD_C) / HEAD_S
+            if q.length < 0.2 and q.y < -0.03:
+                # paler, warmer lip/muzzle and eyelid skin; darker deep orbits (orangutan-like)
+                skin = nh.lerp(skin, LIP, 0.55 * nh.smoothstep(-0.03, -0.06, q.z) * nh.smoothstep(-0.07, -0.10, q.y))
+                for sx in (-1, 1):
+                    r = math.hypot((q.x - sx * EYE_L[0]) / 0.02, (q.z - EYE_L[2]) / 0.024)
+                    skin = nh.lerp(skin, SKIN_DARK, 0.6 * (1.0 - nh.smoothstep(0.6, 1.0, r)))
             c = nh.lerp(hair, skin, s)
             l[col] = (c[0], c[1], c[2], 1.0)
 
@@ -211,18 +276,27 @@ def details(tree):
         return hit, normal
 
     for sx in (-1, 1):
-        # eyes close together, in tall orbits under the thin rim
-        hit, n = snap(h(sx * 0.024, -0.12, 0.022))
-        e = hit - n * 0.003
-        out.append((nh.ellipsoid(e, hr(0.012, 0.009, 0.014), subdivisions=2), EYE))
-        out.append((nh.ellipsoid(e + n * 0.008, (0.006, 0.004, 0.006), subdivisions=1), PUPIL))
-        hit, n = snap(h(sx * 0.012, -0.245, -0.045))
-        out.append((nh.ellipsoid(hit + n * 0.002, (0.006, 0.004, 0.005), subdivisions=1), NOSTRIL))
+        # dark eyeball sitting deep in the orbit; brown iris and black pupil facing forward
+        c = h(sx * EYE_L[0], EYE_L[1] + 0.004, EYE_L[2])
+        # almond eye: wider than tall, dark-brown sclera, amber iris, black pupil
+        out.append((nh.ellipsoid(c, hr(0.0105, 0.008, 0.0068), subdivisions=3), EYE_WHITE))
+        out.append((nh.ellipsoid(c + Vector((0, -0.0068 * HEAD_S, 0)), hr(0.0050, 0.0022, 0.0050), subdivisions=2), EYE))
+        out.append((nh.ellipsoid(c + Vector((0, -0.0083 * HEAD_S, 0)), hr(0.0026, 0.0012, 0.0026), subdivisions=2), PUPIL))
+        # heavy upper lid fold over the eye
+        lid = [h(sx * (EYE_L[0] - 0.0105), EYE_L[1] + 0.001, EYE_L[2] + 0.001),
+               h(sx * EYE_L[0], EYE_L[1] - 0.004, EYE_L[2] + 0.0065),
+               h(sx * (EYE_L[0] + 0.0105), EYE_L[1] + 0.001, EYE_L[2] + 0.001)]
+        out.append((nh.tube(lid, [0.0015, 0.0022, 0.0015], sides=6), SKIN_DARK))
+        hit, n = snap(h(sx * 0.008, -0.15, -0.039))
+        nos = nh.ellipsoid((0, 0, 0), (0.0055, 0.003, 0.0034), subdivisions=2)
+        nh.transform(nos, Matrix.Rotation(math.radians(sx * 30), 4, "Y"))
+        nh.transform(nos, Matrix.Translation(hit - n * 0.0005))
+        out.append((nos, NOSTRIL))
     line = []
-    for t in (-1, -0.5, 0, 0.5, 1):
-        hit, n = snap(h(t * 0.042, -0.25, -0.098 + 0.01 * t * t))
-        line.append(hit + n * 0.002)
-    out.append((nh.tube(line, [0.003, 0.0045, 0.005, 0.0045, 0.003], sides=5), (0.10, 0.08, 0.07)))
+    for t in (-1, -0.66, -0.33, 0, 0.33, 0.66, 1):
+        hit, n = snap(h(t * 0.037, -0.16, -0.078 - 0.005 * t * t))
+        line.append(hit - n * 0.001)
+    out.append((nh.tube(line, [0.0018, 0.0026, 0.003, 0.003, 0.003, 0.0026, 0.0018], sides=6), MOUTH))
     for sx in (-1, 1):
         hit, n = snap((sx * 0.11 * 1.32 - sx * 0.068, 0.072, 0.02))
         out.append((nh.ellipsoid(hit + n * 0.002, (0.008, 0.008, 0.004), subdivisions=1), NAIL))
@@ -235,7 +309,12 @@ def build():
         body.add(bm, tag)
     fused = body.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5, max_tris=MAX_TRIS)
     fused.normal_update()
+    carve(fused)
     w = skin_weight(fused)
+    for v in fused.verts:  # hair on the sides and back of the head: the bare skin is the face only
+        q = (v.co - HEAD_C) / HEAD_S
+        if q.length < 0.2 and w[v] > 0:
+            w[v] *= nh.smoothstep(-0.015, -0.045, q.y + 0.25 * max(0.0, abs(q.x) - 0.03))
     shaggy(fused, w)
     paint(fused, w)
     tree = BVHTree.FromBMesh(fused)
@@ -250,3 +329,7 @@ def build():
 
 if __name__ == "__main__":
     nh.run(build, NAME, ground=(0.40, 0.48, 0.28), views=((35, 20), (-90, 8), (10, 10), (20, 60)))
+    if "--headshot" in sys.argv:  # face close-ups (front, side, quarter) for checking against photos
+        import bpy
+        nh.render_preview(bpy.data.objects[NAME], sys.argv[sys.argv.index("--headshot") + 1],
+                          focus=(h(0, -0.04, -0.01), 0.19), views=((0, 4), (-90, 4), (-35, 8)))

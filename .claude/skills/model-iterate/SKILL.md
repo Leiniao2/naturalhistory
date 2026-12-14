@@ -85,7 +85,10 @@ scoring, have at least:
 - a top or dorsal view (the map shows this one);
 - a three-quarter view;
 - for extinct animals, a skeletal diagram or a mount from a second angle (dorsal or front), as
-  well as the lateral one.
+  well as the lateral one;
+- **for mammals: face close-ups**, a head-on face photo and a side-profile head photo (for
+  extinct mammals: the skull from the front and the side, plus the closest living relative's
+  face). See "Mammal faces" in B.
 
 Take them from **at least two independent sources** (different photographers, artists or
 papers). Check each key proportion on two of them. If they disagree, say which one you follow
@@ -120,7 +123,8 @@ Dossier sections. Write measured numbers, not impressions, and give a source for
    - limb posture (sprawling, semi-erect, erect; plantigrade, digitigrade, unguligrade);
    - number of toes and fingers;
    - eye size and position;
-   - ears, horns, crests, tusks and fins.
+   - ears, horns, crests, tusks and fins;
+   - for mammals, the face landmarks from "Mammal faces" in B, measured on the face photos.
    For plants: growth form, trunk or stem count and shape, branching pattern, leaf shape, size
    and arrangement, crown shape, roots shown above ground, flowers, fruit and cones (shape,
    colour, position, season).
@@ -179,6 +183,7 @@ real trunk is 1/5 as thick as tall with a swollen foot". Items:
 | Size and proportions | the ratios from dossier section 5 against measure.py's |
 | Silhouette | the outline from the side, from the front and from above (above is how the map shows it); no boxy body or fins: see "Not boxy" in C |
 | Major anatomy | head, eyes, limbs and feet, tail, horns, crests, fins, wings; for plants, trunk, branching, leaves, flowers and fruit |
+| Face (mammals) | front face and side face against the face photos: see "Mammal faces" below |
 | Posture | stance, head and tail carriage, limb posture; for plants, growth habit |
 | Surface | geometry-level folds, plates, scales and bark versus normal-map detail |
 | Colour | regions and pattern |
@@ -193,6 +198,33 @@ real trunk is 1/5 as thick as tall with a swollen foot". Items:
 - it still reads as its kind: a conifer looks like a conifer, an ichthyosaur like a sleek
   dolphin-shaped reptile. A model that fits the measured ratios but has lost its group's
   look fails, even if every number matches.
+
+- **for mammals, the face scores 2**: the front face and the side face each look strongly like
+  the animal's face photos.
+
+**Mammal faces.** Players read a mammal by its face first: a monkey, an elephant or a bear is
+wrong if its face is wrong, however good the body is. For every mammal:
+- **Render head close-ups**: front and side, the camera framed on the head only. Use Blender, or
+  `Temp/nh_species_head.png` in Unity. Put them on a sheet next to the front-face and side-face
+  photos, at the same framing.
+- **Compare these landmarks**, and measure them where you can:
+  - eye position, size and spacing, and how deep the eyes sit;
+  - brow ridge and forehead;
+  - muzzle or snout length and shape, and where the nose sits (nostrils, trunk base);
+  - mouth line and lips;
+  - cheeks and jowls;
+  - ears: position, size, shape and angle;
+  - horns, tusks, ossicones, whiskers and facial colour pattern.
+- **Common failures to look for**: beads for eyes, eyes on top of the head, a tube or box snout,
+  no brow or cheek modelling, ears stuck on as discs, the wrong face type (a dog face on a
+  primate, a tapir face on a bear).
+- **Primates**: a flat face, a forward-facing orbit pair under a brow, a short muzzle (or the
+  real one), a visible nose and lips.
+- **Proboscideans**: the domed forehead, a trunk base sitting low between the tusks, small deep
+  eyes, and ear shape by species.
+- Fix the face as its own round if needed: give the head more geometry (it may take a large share
+  of the triangle budget). A face that only matches loosely scores at most 1, and the model
+  doesn't pass.
 
 **A large gap** is any 0, or two or more 1s among the first three items: rebuild that part,
 don't tweak it.

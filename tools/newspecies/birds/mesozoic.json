@@ -114,7 +114,7 @@
       "Insect",
       "Dragonfly"
     ],
-    "sizeCm": 15,
+    "sizeCm": 46,
     "startingPopulation": 800,
     "playable": true,
     "model": "Models/Species/LongipteryxChaoyangensis",

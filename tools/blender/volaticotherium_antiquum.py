@@ -27,6 +27,7 @@ import nh_model as nh  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_jur_flyer as fl  # noqa: E402
 import nh_tri_tetrapod as tt  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 FUR = (0.40, 0.34, 0.27)
@@ -64,6 +65,25 @@ SPEC = fl.Spec(
     legs=[(0.03, 0.06, -0.005), (0.16, 0.11, 0.0), (0.26, 0.15, 0.0)], leg_r=[0.018, 0.011, 0.007],
     eye=(0.024, -0.222, 0.029), eye_r=0.0085, eye_color=(0.08, 0.06, 0.05),
     extras=extras,
+)
+
+# Face (2026-12 face rework), walking model, model units after grounding (snout tip y -0.300,
+# z 0.12; skull top z 0.157). Life restorations show a squirrel-like eutriconodont face; the living
+# look-alike is a flying squirrel: big dark eyes set in the side under a soft brow, small rounded
+# cupped ears, a small pinkish-brown nose pad with side nostrils, a lip line, a paler chin and whiskers.
+FACE_WALK = dict(
+    eye=dict(at=(0.03, -0.222, 0.142), out=(1, -0.2, 0.35), r=0.0088, sink=0.45, lid=0.18, brow=0.3,
+             bulge=0.2, iris=(0.05, 0.035, 0.03), skin=FUR),
+    sculpt=[((0.022, -0.262, 0.118), (0.014, 0.03, 0.014), 0.0025, (1, 0, 0)),   # whisker pads
+            ((0.03, -0.19, 0.11), (0.018, 0.03, 0.02), 0.002, (1, 0, 0))],     # cheeks
+    nostrils=dict(at=(0.0042, -0.299, 0.124), out=(0.5, -1, 0.3), r=0.0022, depth=0.8),
+    lip=dict(path=[(-0.25, 0.104), (-0.27, 0.108), (-0.288, 0.113), (-0.302, 0.117)], width=0.0018, depth=0.0014,
+             col=(0.14, 0.10, 0.08)),
+    paint=[((0.0, -0.298, 0.122), (0.011, 0.008, 0.009), (0.30, 0.21, 0.19)),
+           ((0.0, -0.255, 0.103), (0.03, 0.05, 0.01), (0.80, 0.74, 0.64), 1.0)],
+    whiskers=[dict(at=(0.014, -0.278, 0.12), n=5, length=0.032, r=0.0005, col=(0.25, 0.2, 0.17), fan=0.8, droop=0.15)],
+    ears=[dict(base=(0.03, -0.19, 0.152), up=(0.5, 0.3, 1), open=(1, -0.6, 0.1), length=0.022, width=0.0105,
+               cup=0.55, coat=FUR, inner=(0.55, 0.40, 0.35))],
 )
 
 WALK = "--walk" in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
@@ -140,15 +160,11 @@ def build_walk():
         # sagging a little between them
         fused.append((kit.limb([(x * sx, y, z) for x, y, z in FOLD], [0.009, 0.017, 0.020, 0.017, 0.009], sides=8),
                       (0.5,) * 3))
-    ef, _ec = extras(spine)
-    for bm, col in ef:  # ears, raised with the head
-        nh.transform(bm, Matrix.Translation((0, 0, LIFT + head_lift(-0.2))))
-    fused += ef
+    # ears: cupped shells from the face pass (FACE_WALK), no fused blobs
     body = kit.fuse_parts(fused, SPEC.voxel, SPEC.max_tris, smooth=4)
     mb = nh.MeshBuilder()
     mb.add(body, walk_paint)
-    ex, ey, ez = SPEC.eye
-    kit.eyes(mb, (ex, ey, ez + LIFT + head_lift(ey)), SPEC.eye_r, iris=SPEC.eye_color, out=0.4)
+    # eyes, nose, mouth, ears, whiskers: FACE_WALK (nh_face_post) after grounding
     kit.claws(mb, [(b, t, r * 0.6) for b, t, r in claws])
     for sx in (1, -1):
         mb.add(fold_edge(sx), lambda co, n: tuple(v * (0.85 + 0.3 * noise.noise((0, co.y * 150, 0))) for v in EDGE),
@@ -157,7 +173,7 @@ def build_walk():
     zs = [v.co.z for v in obj.data.vertices]
     print(f"VolaticotheriumWalk: height {max(zs) - min(zs):.3f}, mapHip {(WALK_HIP - min(zs)) / (max(zs) - min(zs)):.3f}")
     nh.ground_to_zero(obj)
-    return obj
+    return fp.apply(obj, FACE_WALK)
 
 
 if __name__ == "__main__":

@@ -295,7 +295,7 @@ aeger_tipularius | Aeger tipularius | Aeger | Prawn | Carnivore | 15cm | Swim
 allosaurus_fragilis | Allosaurus fragilis | Allosaurus | Theropod dinosaur | Carnivore | 850cm | Ground
 anchiornis_huxleyi | Anchiornis huxleyi | Anchiornis | Avialan | Carnivore | 40cm | Soar
 archaeopteryx_lithographica | Archaeopteryx lithographica | Archaeopteryx | Avialan | Carnivore | 50cm | Soar
-asteroceras | Asteroceras obtusum | Asteroceras | Ammonoid | Carnivore | 20cm | Swim
+asteroceras | Asteroceras obtusum | Asteroceras | Ammonoid | Carnivore | 14cm | Swim
 brachiosaurus | Brachiosaurus altithorax | Brachiosaurus | Sauropod dinosaur | Herbivore | 2200cm | Ground
 castorocauda_lutrasimilis | Castorocauda lutrasimilis | Castorocauda | Early mammaliaform | Carnivore | 45cm | Ground
 ceratosaurus_nasicornis | Ceratosaurus nasicornis | Ceratosaurus | Theropod dinosaur | Carnivore | 600cm | Ground
@@ -363,7 +363,7 @@ quetzalcoatlus | Quetzalcoatlus northropi | Quetzalcoatlus | Pterosaur | Carnivo
 repenomamus_giganticus | Repenomamus giganticus | Repenomamus | Gobiconodont mammal | Carnivore | 100cm | Ground
 rhinconichthys_taylori | Rhinconichthys taylori | Rhinconichthys | Pachycormid | Filter feeder | 250cm | Swim
 sarcosuchus_imperator | Sarcosuchus imperator | Sarcosuchus | Crocodyliform | Carnivore | 940cm | Ground
-sinodelphys_szalayi | Sinodelphys szalayi | Sinodelphys | Early metatherian | Carnivore | 15cm | Ground
+sinodelphys_szalayi | Sinodelphys szalayi | Sinodelphys | Eutherian mammal | Carnivore | 15cm | Ground
 sinosauropteryx_prima | Sinosauropteryx prima | Sinosauropteryx | Theropod dinosaur | Carnivore | 100cm | Ground
 spinosaurus_aegyptiacus | Spinosaurus aegyptiacus | Spinosaurus | Theropod dinosaur | Carnivore | 1400cm | Ground
 therizinosaurus_cheloniformis | Therizinosaurus cheloniformis | Therizinosaurus | Theropod dinosaur | Herbivore | 950cm | Ground

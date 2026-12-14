@@ -63,7 +63,8 @@ def oriented(center, radii, pitch=0.0, yaw=0.0, roll=0.0, segments=20, rings=14,
     return bm
 
 
-def decimate(bm, max_tris):
+def decimate(bm, max_tris, keep=None):
+    """Collapse-decimate to about max_tris; keep(co) -> 0..1 spares those vertices (the face)."""
     mesh = bpy.data.meshes.new("_dec")
     bm.to_mesh(mesh)
     bm.free()
@@ -72,6 +73,12 @@ def decimate(bm, max_tris):
     n = sum(len(p.vertices) - 2 for p in mesh.polygons)
     mod = obj.modifiers.new("dec", "DECIMATE")
     mod.ratio = min(1.0, max_tris / max(n, 1))
+    if keep is not None:
+        g = obj.vertex_groups.new(name="keep")
+        for v in mesh.vertices:
+            g.add([v.index], 1.0 - 0.9 * keep(v.co), "REPLACE")
+        mod.vertex_group = "keep"
+        mod.vertex_group_factor = 1.0
     dg = bpy.context.evaluated_depsgraph_get()
     out = bmesh.new()
     out.from_mesh(obj.evaluated_get(dg).to_mesh())
@@ -116,15 +123,16 @@ def seg_param(p, path):
 
 # ---------------------------------------------------------------- anatomy
 
-# thick, muscular trunk, shorter than an elephant's: hangs from the end of the long snout in
-# front of the chin down to about the height of the tusk tips, the tip turned a little forward
-TRUNK = [(0, -1.23, 1.47), (0, -1.31, 1.385), (0, -1.345, 1.26), (0, -1.355, 1.12),
-         (0, -1.355, 0.98), (0, -1.36, 0.85), (0, -1.375, 0.74), (0, -1.41, 0.665)]
-TRUNK_R = [0.16, 0.14, 0.122, 0.108, 0.097, 0.088, 0.080, 0.073]
+# muscular trunk, shorter than an elephant's and slimmer than the head: it leaves the end of the
+# long flat rostrum, hangs almost straight in front of the chin and ends a little below the tusk
+# bend, the tip turned slightly forward
+TRUNK = [(0, -1.27, 1.43), (0, -1.325, 1.31), (0, -1.345, 1.17), (0, -1.35, 1.03),
+         (0, -1.35, 0.91), (0, -1.36, 0.80), (0, -1.385, 0.715), (0, -1.425, 0.665)]
+TRUNK_R = [0.112, 0.102, 0.093, 0.085, 0.078, 0.071, 0.065, 0.058]
 
-# the front of the lower jaw: the symphysis, bending sharply down into the chin
-JAW = [(0, -0.98, 1.27), (0, -1.06, 1.23), (0, -1.11, 1.15), (0, -1.12, 1.08)]
-JAW_R = [0.125, 0.12, 0.11, 0.10]
+# the front of the lower jaw: the symphysis, bending sharply down into a long narrow chin
+JAW = [(0, -1.00, 1.27), (0, -1.08, 1.23), (0, -1.13, 1.15), (0, -1.15, 1.07)]
+JAW_R = [0.115, 0.105, 0.095, 0.085]
 
 LEGS = {  # name: (x, y, stride) - walking: left-front and right-hind forward
     "lf": (-0.27, -0.50, -0.11), "rf": (0.27, -0.50, 0.07),
@@ -194,26 +202,108 @@ def leg(b, name):
 
 def head(b):
     b = Shifted(b)
-    # long, low, flat skull carried below the back line, with no forehead dome
+    # a long, low, flat skull (skull photos: about 2.5x as long as the cranium is high) carried
+    # below the back line: no forehead dome, the top one gently falling line from the nape to the
+    # trunk root at the end of a long rostrum
     def flat_top(n):
-        return 1.0 - 0.12 * max(0.0, n.z) ** 2
-    b.add(oriented((0, -0.80, 1.46), (0.28, 0.29, 0.28), pitch=-6, segments=24, rings=16, deform=flat_top))  # cranium
-    b.add(oriented((0, -1.03, 1.50), (0.20, 0.30, 0.135), pitch=-4, deform=flat_top))      # long flat forehead
-    b.add(oriented((0, -1.20, 1.45), (0.165, 0.12, 0.13), pitch=-25))                     # snout, trunk base
+        return 1.0 - 0.26 * max(0.0, n.z) ** 2
+    b.add(oriented((0, -0.83, 1.47), (0.285, 0.27, 0.225), pitch=-4, segments=28, rings=20, deform=flat_top))  # cranium
+    b.add(oriented((0, -1.06, 1.50), (0.215, 0.30, 0.115), pitch=-5, segments=24, rings=16, deform=flat_top))  # flat forehead and rostrum
+    b.add(oriented((0, -1.02, 1.40), (0.185, 0.26, 0.12), pitch=-8, segments=24, rings=16))                  # face sides under it
     for s in (-1, 1):
-        b.add(oriented((s * 0.17, -0.90, 1.36), (0.09, 0.17, 0.10), pitch=-10))           # cheeks
-        b.add(oriented((s * 0.22, -0.72, 1.45), (0.08, 0.11, 0.15)))                       # jaw muscle / temple
-    # lower jaw, bending down at its tip
+        b.add(oriented((s * 0.18, -0.95, 1.33), (0.08, 0.20, 0.085), pitch=-6))       # cheek over the zygomatic arch
+        b.add(oriented((s * 0.20, -0.73, 1.46), (0.085, 0.12, 0.14)))                  # temple, jaw muscle
+        b.add(oriented((s * 0.09, -1.10, 1.285), (0.07, 0.11, 0.06), pitch=-10))      # lips filling cheek to mouth
+    # trunk root: broad and a little flattened, carrying the rostrum line down into the trunk
+    b.add(smooth_tube([(0, -1.10, 1.50), (0, -1.20, 1.47), (0, -1.27, 1.40), (0, -1.31, 1.30)],
+                      [0.10, 0.115, 0.11, 0.10], steps=3, sides=20, scale_xy=(1.18, 0.85)))
+    b.add(oriented((0, -1.21, 1.30), (0.11, 0.09, 0.07), pitch=-20))                       # upper lip under the trunk root
     # short, deep mandible under the head; its front (the symphysis) bends sharply down into a
-    # solid chin, and the tusks leave it right below the mouth
-    b.add(oriented((0, -0.88, 1.27), (0.17, 0.20, 0.13), pitch=-8))                        # mandible body
-    b.add(smooth_tube(JAW, JAW_R, steps=3, sides=16, scale_xy=(1.2, 1.0)))                 # down-turned symphysis
-    b.add(oriented((0, -1.11, 1.10), (0.11, 0.08, 0.075)))                                 # tusk sockets at the chin
+    # long narrow chin, and the tusks leave its tip
+    b.add(oriented((0, -0.88, 1.27), (0.17, 0.22, 0.12), pitch=-6))                       # mandible body
+    b.add(smooth_tube(JAW, JAW_R, steps=3, sides=18, scale_xy=(1.15, 0.9)))               # down-turned symphysis
+    b.add(oriented((0, -1.13, 1.245), (0.08, 0.07, 0.045), pitch=10))                     # lower lip at the bend
+    b.add(oriented((0, -1.14, 1.08), (0.10, 0.07, 0.07)))                                 # tusk sockets at the chin
     # thick short neck joining the head to the chest
     b.add(smooth_tube([(0, -0.48, 1.55), (0, -0.66, 1.50)], [0.29, 0.26], steps=1, sides=18, scale_xy=(0.95, 1.0)))
-    b.add(smooth_tube(TRUNK, TRUNK_R, steps=4, sides=16, scale_xy=(1.08, 1.0)))
+    b.add(smooth_tube(TRUNK, TRUNK_R, steps=4, sides=18, scale_xy=(1.05, 0.92)))
     # nostril pad at the tip
-    b.add(oriented((0, -1.42, 0.665), (0.072, 0.035, 0.066), pitch=35))
+    b.add(oriented((0, -1.435, 0.66), (0.058, 0.03, 0.055), pitch=35))
+
+
+EYE_AT = (0.20, -0.95, 1.41)       # (half spacing, y, z) before the head shift; snapped onto the skin
+MOUTH_AT = (0.12, -1.10, 1.245)    # the mouth corner
+
+
+def snap(tree, s, at, inward=0.5):
+    """Point on the fused skin seen from the side at (s*x, y, z) (head-shifted), and its normal."""
+    x, y, z = at
+    hit, n, _i, _d = tree.ray_cast(Vector((s * (x + inward), y + HEAD_DY, z + HEAD_DZ)), Vector((-s, 0, 0)))
+    return hit, n
+
+
+def groove(x, sharp=0.8):
+    return nh.smoothstep(sharp, 0.99, 0.5 + 0.5 * math.sin(x))
+
+
+def carve_face(bm):
+    """Sinks small eye sockets under a brow into the fused head, rings them with lid folds and
+    cuts the mouth line back from the lip. Returns the two eye spots."""
+    from mathutils.bvhtree import BVHTree
+    bm.normal_update()
+    tree = BVHTree.FromBMesh(bm)
+    spots, dents = [], []
+    for s in (-1, 1):
+        e, en = snap(tree, s, EYE_AT)
+        spots.append((e, en))
+        dents.append((e, 0.034, 0.010))
+        for k in range(6):   # the mouth line runs back and a little up from the lip
+            m = snap(tree, s, (MOUTH_AT[0] + 0.012 * k, MOUTH_AT[1] + 0.03 * k, MOUTH_AT[2] + 0.006 * k), 0.4)[0]
+            if m is not None:
+                dents.append((m, 0.02, 0.009))
+    offs = []
+    for v in bm.verts:
+        if v.co.y > -0.7 or v.co.z < 1.0:
+            continue
+        d = 0.0
+        for c, r, depth in dents:
+            q = (v.co - c).length
+            if q < 2.2 * r:
+                d += depth * math.exp(-(q / r) ** 2)
+        for e, _n in spots:
+            rel = v.co - e
+            q = math.sqrt(rel.y ** 2 + (rel.z * 1.6) ** 2 + rel.x ** 2)
+            if q < 0.10:
+                upper = nh.smoothstep(-0.005, 0.015, rel.z)
+                d -= (0.005 + 0.008 * upper) * math.exp(-((q - 0.026 + 0.006 * upper) / 0.010) ** 2)
+                d += 0.003 * groove(q * math.tau * 45.0, 0.6) * nh.smoothstep(0.09, 0.045, q)
+            # a soft bony ridge over the eye
+            if 0.01 < rel.z < 0.07 and abs(rel.y) < 0.07:
+                d -= 0.010 * math.exp(-((rel.z - 0.042) / 0.016) ** 2) * math.exp(-(rel.y / 0.045) ** 2)
+        if d:
+            offs.append((v, -v.normal * d))
+    for v, o in offs:
+        v.co += o
+    bm.normal_update()
+    return spots
+
+
+def eyes(mb, spots):
+    """Small dark eyes deep in their sockets under a heavy upper lid."""
+    for (e, n), s in zip(spots, (-1, 1)):
+        n = Vector((n.x, n.y * 0.6, 0.0)).normalized()
+        yaw = math.degrees(math.atan2(-n.y, abs(n.x))) * s
+        c = e - n * 0.009
+        mb.add(oriented(c, (0.012, 0.021, 0.010), yaw=yaw, segments=14, rings=10), SKIN_DARK)
+        mb.add(oriented(c + n * 0.004 - Vector((0, 0, 0.002)), (0.010, 0.013, 0.0088), yaw=yaw, segments=12, rings=8), EYE)
+
+
+def face_zone(co):
+    """1 on the face (rostrum, eyes, trunk root, lips), half on the trunk."""
+    face = nh.smoothstep(-0.78, -0.92, co.y) * nh.smoothstep(1.05, 1.20, co.z)
+    if co.y < -1.25 and abs(co.x) < 0.2:
+        face = max(face, 0.5)
+    return face
 
 
 def tail(b):
@@ -233,7 +323,7 @@ def wrinkles(p, n):
     """0..1 crease depth at p."""
     w = 0.0
     d, s = seg_param(p, TRUNK_S)
-    if d < 0.15 and p.y < -1.2 + HEAD_DY:
+    if d < 0.13 and p.y < -1.28 + HEAD_DY:
         # fewer, softer rings than an elephant's trunk: thick and muscular
         ring = 0.5 + 0.5 * math.sin(s * 85.0 + noise.noise(p * 8.0) * 1.5)
         w = max(w, 0.85 * nh.smoothstep(0.72, 0.98, ring) * nh.smoothstep(0.06, 0.2, s))
@@ -296,12 +386,12 @@ def ear(mb, s):
     for v in bm.verts:  # cupped, the rim curling in
         u, w = v.co.x, v.co.y
         v.co.z += 0.022 * math.sin(math.pi * min(1.0, u / 0.29)) - 0.012 * (u / 0.29) ** 3 + 0.006 * math.sin(w * 9.0)
-    nh.transform(bm, Matrix.Scale(1.35, 4))
+    nh.transform(bm, Matrix.Scale(1.5, 4))
     rot = Matrix(((0, 0, s), (1, 0, 0), (0, 1, 0))).to_4x4()   # local x=back, y=up, z=out -> world
     nh.transform(bm, rot)
     nh.transform(bm, Matrix.Rotation(math.radians(-15), 4, "X"))      # top tipped back
-    nh.transform(bm, Matrix.Rotation(math.radians(-s * 8), 4, "Z"))   # laid back, close against the head
-    nh.transform(bm, Matrix.Translation(Vector((s * 0.27, -0.70 + HEAD_DY, 1.49 + HEAD_DZ))))
+    nh.transform(bm, Matrix.Rotation(math.radians(-s * 18), 4, "Z"))   # back edge held a little off the neck
+    nh.transform(bm, Matrix.Translation(Vector((s * 0.27, -0.70 + HEAD_DY, 1.455 + HEAD_DZ))))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     def color(co, n):
@@ -313,9 +403,9 @@ def ear(mb, s):
     mb.add(oriented((s * 0.25, -0.70 + HEAD_DY, 1.46 + HEAD_DZ), (0.04, 0.05, 0.10), yaw=-s * 20, segments=12, rings=8), skin_color)
 
 
-TUSK_PATH = [(0.05, -1.12, 1.13), (0.07, -1.15, 1.01), (0.10, -1.14, 0.89), (0.13, -1.09, 0.78),
-             (0.16, -1.00, 0.70), (0.18, -0.90, 0.67), (0.19, -0.81, 0.695)]
-TUSK_R = [0.068, 0.067, 0.063, 0.056, 0.046, 0.032, 0.0]
+TUSK_PATH = [(0.055, -1.15, 1.10), (0.07, -1.175, 0.98), (0.09, -1.17, 0.865), (0.115, -1.12, 0.765),
+             (0.135, -1.04, 0.695), (0.15, -0.95, 0.67), (0.155, -0.865, 0.69)]
+TUSK_R = [0.062, 0.061, 0.058, 0.052, 0.043, 0.030, 0.0]
 
 
 def tusks(mb):
@@ -341,16 +431,15 @@ def build():
     head(b)
     tail(b)
     fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.5)
+    spots = carve_face(fused)
     sculpt(fused)
-    fused = decimate(fused, BODY_TRIS)
+    fused = decimate(fused, BODY_TRIS, keep=face_zone)
 
     mb = nh.MeshBuilder()
     mb.add(fused, skin_color)
     for s in (-1, 1):
         ear(mb, s)
-        # small eyes far back on the long head, with a wrinkled lid ring
-        mb.add(oriented((s * 0.232, -0.93 + HEAD_DY, 1.47 + HEAD_DZ), (0.022, 0.03, 0.022), yaw=s * 25), SKIN_DARK)
-        mb.add(oriented((s * 0.241, -0.938 + HEAD_DY, 1.47 + HEAD_DZ), (0.014, 0.02, 0.016), yaw=s * 25), EYE)
+    eyes(mb, spots)
     tusks(mb)
     # toenails: 4 on the front feet, 3 on the hind feet
     for name, (x, y, stride) in LEGS.items():

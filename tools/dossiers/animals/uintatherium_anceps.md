@@ -20,6 +20,7 @@ Males: long sabre upper canines and large lower-jaw flanges; females smaller can
   canine gap, in front of the eyes), parietal (largest, back of the skull).
 - columnar limbs, 5 fingers / 4 + 1 toes on padded feet; legs held straight.
 - small brain, small eyes; short tail.
+- **Face landmarks:** long, flat-topped skull dished between raised rims joining the parietal, maxillary and nasal knob pairs; long nasal shelf overhanging the nostrils and a broad upper lip (deep notch under it, Marsh's Dinoceras skull); heavy cheekbones; small eyes; sabre canines in a flanged jaw; round ears; refs: Dinoceras mirabile skull (MNHN), Horsfall 1913 restoration (Uintatherium pair), U. anceps skeleton
 
 ## 6. Surface
 Thick nearly hairless hide (inferred); knobs skin covered (no keratin, Wikipedia).
@@ -42,3 +43,7 @@ Browser in wet forest / lakeshore of the Uinta and Bridger basins.
 ## 11. Data problems
 - mapHip 0.29 -> 0.38; added mapLegFront 0.38 / mapLegRear 0.85.
 - sizeCm 400 vs 3.29 m mount average: sources differ (popular 4 m); left as is, flagged.
+
+## Model log
+- 2026-12-13 face rework: small eyes set in carved orbits with lids under a heavy brow, side nostrils, upper-lip roll and mouth line, cupped round ears; ossicones and sabres unchanged; face 1/0 -> 1/1, the face itself is still a plain tube between the knobs
+- 2026-12-14 face pass 2: broad flat head (snout_flat 1.2), knob rims with a dished roof between them, nasal shelf overhanging a carved nostril notch, broad upper lip, cheeks; face 1 -> 2

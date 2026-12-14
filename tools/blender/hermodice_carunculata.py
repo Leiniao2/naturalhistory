@@ -44,7 +44,7 @@ def color(t, s, up):
 
 def build():
     mb = nh.MeshBuilder()
-    ctrl = [(0, -0.62, 0), (0.06, -0.35, 0), (-0.06, -0.05, 0), (0.06, 0.25, 0), (-0.03, 0.5, 0), (0.0, 0.64, 0)]
+    ctrl = [(0, -0.62, 0), (0, -0.35, 0), (0, -0.05, 0), (0, 0.25, 0), (0, 0.5, 0), (0, 0.64, 0)]  # straight at rest: the map's wriggle bends it (mapUndulate)
     body = aw.worm_body(mb, ctrl, lambda t: 0.05 * (1 - 0.5 * t ** 2) * (0.75 + 0.25 * min(1, t * 10)),
                         SEG, color, flat=(1.0, 0.55), pinch=0.12)
     aw.parapodia(mb, body, PARA, BRISTLE, t0=0.03, t1=0.99, length=0.7, chaetae=7, chaeta_len=1.6,

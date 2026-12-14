@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_pal_quad as q  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
@@ -28,14 +29,31 @@ SPEC = q.Spec(
     length=0.38, shoulder=0.25, hip=0.28, width=0.095, depth=0.1, arch=0.03,
     fore_r=0.028, hind_r=0.04, shin=0.6, foot="paw", foot_r=0.025, toes=5, hock=0.4, stride=0.05,
     neck_len=0.08, neck_angle=30, neck_r=0.075,
-    head_len=0.17, head_w=0.44, head_h=0.42, snout=0.45, snout_r=(0.3, 0.2), snout_tilt=20, jaw=0.6, jaw_r=0.16,
-    ear=0.2, ear_shape="round", ear_angle=25, eye=0.1, eye_pos=(0.32, -0.2, 0.14), nose_col=(0.15, 0.1, 0.09),
+    head_len=0.17, head_w=0.44, head_h=0.42, snout=0.36, snout_r=(0.3, 0.22), snout_tilt=25, jaw=0.6, jaw_r=0.16,
+    ear=0.3, ear_shape="round", ear_angle=25, eye_pos=(0.32, -0.2, 0.14), nose_col=(0.15, 0.1, 0.09),
     tail_len=0.0,  # the bushy tail is drawn by bushy_tail() below
-    horns=[Horn(base=(0.035, -0.62, -0.25), direction=(0, -0.2, -1), length=0.14, radius=0.035, flat=0.7,
+    horns=[Horn(base=(0.035, -0.54, -0.27), direction=(0, -0.2, -1), length=0.14, radius=0.035, flat=0.7,
                 color=(0.85, 0.55, 0.20), tip_color=(0.92, 0.66, 0.34))],
     coat=(0.55, 0.36, 0.22), back=(0.40, 0.26, 0.16), pale=(0.85, 0.78, 0.62), pale_amt=0.85,
     voxel=0.006, max_tris=9000, ground=(0.32, 0.40, 0.24),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): squirrel face (Sciurus as the living
+    # look-alike): big dark eyes set in high on the side under a soft brow, short blunt muzzle with a
+    # small nose pad and side nostrils, a short lip line over the incisors, rounded cupped ears upright
+    eye=0.12, eye_style="set", eye_fwd=0.3, eye_sink=0.4, lid=0.15, iris=(0.06, 0.045, 0.035), brow=0.35,
+    nose_pad=0.7, nostrils=0.2, nostril_style="side", lip=0.006, lip_corner=0.0, face_res=1, cheek=0.1,
+    ear_cup=0.6, ear_w=0.4, ear_turn=30,
 )
+
+L = q.Layout(SPEC)
+k = SPEC.head_len
+# squirrel face pattern: pale eye ring, pale lips and chin; long dark whiskers (nh_face_post)
+FACE = dict(
+    paint=[(L.h(0.31, -0.2, 0.14), (0.1 * k, 0.15 * k, 0.14 * k), (0.80, 0.66, 0.48), 0.55),     # pale eye ring
+           (L.h(0.08, -0.52, -0.32), (0.12 * k, 0.16 * k, 0.1 * k), (0.88, 0.82, 0.68), 0.9)],       # pale lips / chin
+    whiskers=[dict(at=L.h(0.12, -0.52, -0.18), n=5, length=0.55 * k, r=0.0008, col=(0.12, 0.1, 0.08),
+                   fan=0.8, droop=0.1)],
+)
+fp.hook(FACE)
 
 TAIL_LEN = 0.78
 TAIL_COL = (0.48, 0.32, 0.20)

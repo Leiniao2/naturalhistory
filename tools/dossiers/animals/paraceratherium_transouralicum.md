@@ -25,6 +25,7 @@
 - Ears: small in most restorations; large elephant-like ears proposed (controversial). Model
   uses moderate pointed ears.
 - Tail short, to about the hocks.
+- **Face landmarks:** long low hornless skull, small eyes far back; straight nasal bridge ending in a blunt overhang above a deep retracted nasal notch with the nostril in it; heavy prehensile upper lip hanging over a short, set-back lower lip, pointed in the middle; deep rounded cheeks; downward tusk-like incisors; mid-sized rhino ears; refs: Bogdanov 'Indricotherium11' head, AMNH skull (Granger & Gregory), rhino head mount
 
 ## 6. Surface
 - Thick, nearly hairless rhino-like skin with folds behind the shoulder and in front of the
@@ -57,3 +58,5 @@
   thicker haunch, more columnar hind legs (hock 0.15 -> 0.06), smooth fill from shoulder and
   haunch into the legs (removed the groove at knee/elbow), smaller ears, thicker tufted tail,
   lighter folds, voxel 0.016 -> 0.012. Tris 14.4k -> 20.4k. Verdict improved, 6 rounds.
+- 2026-12-13 face rework: small eyes set in carved orbits with lid caps under a brow, side nostrils on the snout tip, fused prehensile upper-lip roll and mouth line, cupped pointed ears; still reads generic (face 0/1 -> 1/1): long rhinocerotoid face lacks the deep nasal notch and the overhanging lip mass of restorations
+- 2026-12-14 face pass 2: nasal overhang + notch carved round the set-back nostril (new nostril_back), heavy hooked upper lip over a set-back lower lip, deep cheeks, incisors moved under the lip; max_tris 20000 -> 16000 (LOD0 23.1k -> ~19.8k); face 1 -> 2

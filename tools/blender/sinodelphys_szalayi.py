@@ -22,15 +22,21 @@ import nh_pal_quad as q  # noqa: E402
 
 SPEC = q.Spec(
     name="Sinodelphys",
-    length=0.42, shoulder=0.3, hip=0.34, width=0.09, depth=0.1, arch=0.03,
+    length=0.42, shoulder=0.25, hip=0.28, width=0.10, depth=0.105, arch=0.04,
     fore_r=0.03, hind_r=0.042, shin=0.6, foot="paw", foot_r=0.03, toes=5, hock=0.3, stride=0.06,
     neck_len=0.08, neck_angle=25, neck_r=0.065,
     head_len=0.19, head_w=0.38, head_h=0.36, snout=0.95, snout_r=(0.24, 0.07), snout_tilt=14, jaw=0.85, jaw_r=0.12,
-    ear=0.22, ear_shape="round", eye=0.085, eye_pos=(0.3, -0.3, 0.13), nose_col=(0.82, 0.55, 0.55),
-    tail_len=0.85, tail_r=0.032, tail_angle=10, tail_curl=-110,
+    ear=0.27, ear_shape="round", eye=0.12, eye_pos=(0.3, -0.3, 0.13), nose_col=(0.82, 0.55, 0.55),
+    tail_len=0.85, tail_r=0.032, tail_angle=12, tail_curl=-45,
     coat=(0.52, 0.50, 0.47), back=(0.32, 0.30, 0.28), pale=(0.88, 0.85, 0.78), pale_amt=0.9,
     muzzle_col=(0.86, 0.82, 0.76), dark_legs=0.5,
     voxel=0.0085, max_tris=10000, ground=(0.30, 0.36, 0.22),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face fields): opossum-like metatherian face (Sinodelphys / Eomaia
+    # restorations; Virginia opossum as the face analogue): large dark set eyes, a long pointed snout with a
+    # pink rhinarium, thin cupped round ears
+    eye_style="set", eye_fwd=0.3, eye_sink=0.3, lid=0.12, iris=(0.07, 0.05, 0.04), brow=0.35,
+    nose_pad=0.8, nostrils=0.22, nostril_style="side", lip=0.004, lip_corner=0.0, lip_col=(0.37, 0.36, 0.34), face_res=1,
+    ear_cup=0.6, ear_w=0.5, ear_turn=30,
 )
 
 

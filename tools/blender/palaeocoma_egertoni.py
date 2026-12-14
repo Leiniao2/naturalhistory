@@ -32,13 +32,13 @@ ARM = (0.66, 0.52, 0.34)
 JOINT = (0.42, 0.30, 0.18)
 SPINE = (0.94, 0.88, 0.74)
 
-R = 0.85          # arm reach from the centre
-R_DISC = 0.17
-ARM_W = 0.034
+R = 0.95          # arm reach from the centre (arms ~5x the disc diameter, fossils)
+R_DISC = 0.095
+ARM_W = 0.026
 Z0 = 0.0
 
 # per-arm sinuous bend (amplitude, phase) so the star looks caught mid-crawl
-BENDS = [(-0.45, 0.6), (0.5, 1.8), (-0.3, 2.4), (0.65, 0.1), (-0.55, 1.4)]
+BENDS = [(-0.75, 0.6), (0.85, 1.8), (-0.6, 2.4), (0.95, 0.1), (-0.8, 1.4)]
 
 
 def arm_path(a0, amp, ph, n=28):
@@ -58,7 +58,7 @@ def arm_path(a0, amp, ph, n=28):
 def build():
     mb = nh.MeshBuilder()
     # disc: low, slightly pentagonal dome
-    h = 0.05
+    h = 0.035
     mb.add(nh.ellipsoid((0, 0, Z0 + h * 0.55), (R_DISC, R_DISC, h), subdivisions=3,
                         deform=lambda v: 1.0 + 0.08 * math.cos(5 * math.atan2(v.y, v.x) + math.pi / 2) * (1 - abs(v.z))),
            lambda co, n: nh.lerp(DISC, DISC_DARK, 0.5 * nh.smoothstep(-0.2, 0.6, noise.noise(co * 40))
@@ -67,7 +67,7 @@ def build():
         a = k / 5 * math.tau - math.pi / 2 + math.pi / 5
         for da in (-0.17, 0.17):
             c = Vector((math.cos(a + da), math.sin(a + da), 0)) * R_DISC * 0.68 + Vector((0, 0, Z0 + h * 0.85))
-            mb.add(nh.ellipsoid(c, (0.035, 0.035, 0.012), subdivisions=2), SPINE)
+            mb.add(nh.ellipsoid(c, (0.021, 0.021, 0.008), subdivisions=2), SPINE)
     for k in range(5):
         a0 = k / 5 * math.tau - math.pi / 2 + math.pi / 5  # no arm pointing straight forward
         amp, ph = BENDS[k]
@@ -98,8 +98,8 @@ def build():
             r = radii[i]
             for sg in (-1, 1):
                 b = centre[i] + side * sg * r * 0.85
-                tip = b + (side * sg * 0.8 + d * 0.5 + Vector((0, 0, 0.25))).normalized() * (r * 1.3 + 0.02)
-                mb.add(nh.tube([b, tip], [0.006 * (1 - i / n) + 0.003, 0.0], sides=4), SPINE)
+                tip = b + (side * sg * 0.8 + d * 0.5 + Vector((0, 0, 0.25))).normalized() * (r * 1.0 + 0.008)
+                mb.add(nh.tube([b, tip], [0.004 * (1 - i / n) + 0.002, 0.0], sides=4), SPINE)
     obj = mb.to_object(NAME, roughness=0.55)
     vs = obj.data.vertices
     xs, ys, zs = [v.co.x for v in vs], [v.co.y for v in vs], [v.co.z for v in vs]

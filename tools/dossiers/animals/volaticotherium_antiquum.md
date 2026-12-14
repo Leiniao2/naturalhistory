@@ -17,3 +17,8 @@
 - r1: tail carried level behind (stabiliser), body lower (LIFT 0.115 -> 0.096) with crouched legs and 5-fingered hands, patagium fold enlarged, eyes sunk, snout shortened.
 - r2: rounder trunk (hh 0.04 -> 0.05) and arched back.
 - r3: thicker furred tail, larger ears. Verdict good. tris walk 7855 -> 7872, glide 8216.
+
+## 5b. Face landmarks
+- **Face landmarks (2026-12-14):** Face (restorations; flying squirrel as look-alike): squirrel-like eutriconodont head; big dark eyes mid-side, ~0.11 of head length, under a soft brow; small rounded ears just behind the eye; short pointed muzzle with a small pinkish nose pad and side nostrils; lip line; pale chin; whiskers.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes with lids/brow, cupped round ears (fused blobs removed), nose pad + nostrils, lip line, pale chin, whiskers (walk model; nh_face_post).

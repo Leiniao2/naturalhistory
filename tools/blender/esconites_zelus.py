@@ -68,7 +68,7 @@ def anal_cirri(mb, body):
 
 def build():
     mb = nh.MeshBuilder()
-    ctrl = [(0, -0.55, 0.02), (-0.06, -0.3, 0), (0.05, 0.0, 0), (-0.05, 0.3, 0), (0.02, 0.56, 0)]
+    ctrl = [(0, -0.55, 0.02), (0, -0.3, 0), (0, 0.0, 0), (0, 0.3, 0), (0, 0.56, 0)]  # straight at rest: the map's wriggle bends it (mapUndulate)
     # near-constant girth, only the last quarter tapering (eunicid; Auler fig. 7A.4 dorsal view)
     body = aw.worm_body(mb, ctrl, lambda t: 0.042 * (1 - 0.65 * nh.smoothstep(0.72, 1.0, t)), SEG, color,
                         sides=12, flat=(1.0, 0.85), pinch=0.12)

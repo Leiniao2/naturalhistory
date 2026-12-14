@@ -55,12 +55,14 @@ def paint(t, xr, top):
 
 SPEC = fw.Spec(
     half_width=0.20,
-    profile=[(0.0, 0.95), (0.02, 1.0), (0.05, 0.62), (0.12, 0.58), (0.30, 0.85), (0.55, 1.0),
-             (0.76, 0.78), (0.83, 0.45), (0.87, 0.95), (0.92, 1.25), (0.97, 1.05), (1.0, 0.2)],
-    top=0.45, belly=0.30, dome=2.0, rings=110, mottle=0.03, paint=paint,
+    # fusiform (SEM, Commons 'Gyrodactylus salaris.png'): two cephalic lobes, a short neck,
+    # widest at mid-body around the embryo, a narrow peduncle, then the round opisthaptor
+    profile=[(0.0, 0.80), (0.03, 0.95), (0.07, 0.55), (0.12, 0.52), (0.30, 0.85), (0.50, 1.10),
+             (0.66, 0.95), (0.79, 0.55), (0.84, 0.42), (0.865, 0.72), (0.89, 1.02), (0.93, 1.18), (0.965, 1.02), (0.985, 0.70), (1.0, 0.25)],
+    top=0.70, belly=0.45, dome=2.0, rings=110, mottle=0.03, paint=paint,
     thick_profile=[(0.0, 0.5), (0.1, 0.9), (0.5, 1.0), (0.85, 0.7), (0.9, 0.35), (1.0, 0.3)],
     # split the head into two cephalic lobes: pull the midline of the front edge back
-    deform=lambda t, xr, top, p: p + Vector((0, 0.13 * (1 - nh.smoothstep(0.0, 0.45, abs(xr))) * (1 - nh.smoothstep(0.0, 0.05, t)), 0)),
+    deform=lambda t, xr, top, p: p + Vector((0, 0.13 * (1 - nh.smoothstep(0.0, 0.45, abs(xr))) * (1 - nh.smoothstep(0.0, 0.07, t)) * 1.5, 0)),
 )
 
 
@@ -73,10 +75,11 @@ def build():
     zc = f.hb(0.93) * -1.0 - 0.004
     for sd in (-1, 1):
         base = Vector((sd * 0.05, yc - 0.06, zc))
-        pts = [base, base + Vector((sd * 0.03, 0.06, -0.01)), base + Vector((sd * 0.02, 0.12, -0.03)),
-               base + Vector((sd * -0.02, 0.14, -0.05))]
-        mb.add(nh.tube(pts, [0.016, 0.013, 0.010, 0.0], sides=6), HOOK)
-    mb.add(nh.tube([Vector((-0.05, yc - 0.05, zc)), Vector((0.05, yc - 0.05, zc))], [0.008, 0.008], sides=5), HOOK)
+        # big hamuli (~0.14 of body length): shaft forward, then hooked back and down
+        pts = [base, base + Vector((sd * 0.05, 0.10, -0.015)), base + Vector((sd * 0.035, 0.21, -0.05)),
+               base + Vector((sd * -0.03, 0.25, -0.09))]
+        mb.add(nh.tube(pts, [0.022, 0.018, 0.013, 0.0], sides=6), HOOK)
+    mb.add(nh.tube([Vector((-0.05, yc - 0.05, zc)), Vector((0.05, yc - 0.05, zc))], [0.011, 0.011], sides=5), HOOK)
     R = f.w(0.93) * 0.92
     for k in range(16):
         a = k / 16 * math.tau

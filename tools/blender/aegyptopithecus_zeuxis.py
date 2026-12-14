@@ -27,12 +27,18 @@ SPEC = q.Spec(
     length=0.5, shoulder=0.6, hip=0.6, width=0.12, depth=0.13,
     fore_r=0.04, hind_r=0.05, shin=0.7, foot="hand", foot_r=0.038, toes=5, hock=0.1, stride=0.07,
     neck_len=0.1, neck_angle=30, neck_r=0.075,
-    head_len=0.19, head_w=0.56, head_h=0.52, snout=0.28, snout_r=(0.33, 0.26), snout_flat=1.15, snout_tilt=26, jaw=0.9, jaw_r=0.26,
-    ear=0.14, ear_shape="round", ear_angle=45, eye=0.12, eye_pos=(0.21, -0.5, 0.06), nose_col=None,
+    head_len=0.19, head_w=0.56, head_h=0.52, snout=0.44, snout_r=(0.3, 0.19), snout_flat=1.2, snout_tilt=18, jaw=0.9, jaw_r=0.22,
+    ear=0.2, ear_shape="primate", ear_angle=12, eye=0.105, eye_pos=(0.17, -0.5, 0.12), nose_col=None,
+    # face rework (2026-12-13): catarrhine face - flat facial plate, large forward orbits under a
+    # supraorbital bar (Fayum skulls), moderately projecting muzzle, haplorhine nose (no rhinarium,
+    # small forward nostrils), lips, small cupped C-shaped ears low on the side of the head
+    face="primate", eye_style="set", eye_fwd=0.85, eye_sink=0.5, lid=0.18, iris=(0.22, 0.13, 0.06),
+    orbit_rim=0.3, brow=0.6, brow_bar=True, nostrils=0.13, nostril_z=0.4, nostril_spread=0.55, lip=0.012, lip_r=0.035,
+    lip_corner=0.2, face_col=(0.62, 0.42, 0.38), face_res=1,
+    ear_cup=0.5, ear_turn=25, ear_pos=(0.48, 0.1, 0.12),
     tail_len=0.8, tail_r=0.032, tail_angle=-60, tail_curl=45,
     # grey-brown coat and a bare pinkish face as in the N. Tamura restoration (inferred)
     coat=(0.42, 0.38, 0.34), back=(0.30, 0.27, 0.24), pale=(0.66, 0.62, 0.56), pale_amt=0.6,
-    muzzle_col=(0.62, 0.42, 0.38),
     voxel=0.0095, max_tris=10000, ground=(0.32, 0.40, 0.24),
 )
 

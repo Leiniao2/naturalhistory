@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402,F401
 import nh_pal_quad as q  # noqa: E402
 import nh_pal_pillar as P  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 from nh_pal_quad import Horn  # noqa: E402,F401
 from mathutils import Vector  # noqa: E402,F401
 
@@ -30,18 +31,37 @@ SPEC = q.Spec(
     fore_r=0.05, hind_r=0.058, shin=0.7, foot="paw", foot_r=0.045, toes=5, hock=0.2, stride=0.06,
     neck_len=0.1, neck_angle=20, neck_r=0.15,
     head_len=0.31, head_w=0.58, head_h=0.54, snout=0.45, snout_r=(0.38, 0.3), snout_tilt=14, jaw=0.7, jaw_r=0.24,
-    ear=0.14, ear_shape="round", ear_angle=30, eye=0.065, eye_pos=(0.38, -0.25, 0.1), nose_col=(0.26, 0.19, 0.14),
+    ear=0.2, ear_shape="round", ear_angle=30, eye=0.075, eye_pos=(0.38, -0.25, 0.1), nose_col=(0.26, 0.19, 0.14),
     tail_len=0.45, tail_r=0.042, tail_angle=-18, tail_curl=8,
     horns=[Horn(base=(0.06, -0.8, -0.3), direction=(0, -0.35, -1), length=0.17, radius=0.05, flat=0.8,
                 bend=0.3, bend_dir=(0, 1, 0), color=(0.86, 0.62, 0.30), tip_color=(0.94, 0.74, 0.44))],
     coat=(0.50, 0.37, 0.24), back=(0.36, 0.26, 0.17), pale=(0.66, 0.54, 0.40), pale_amt=0.7,
     voxel=0.01, max_tris=11000, ground=(0.36, 0.42, 0.28),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): blunt rodent-like face (Taeniolabis
+    # skull: deep, short and broad, huge zygomatic arches; beaver / marmot as the face analogue):
+    # small dark eyes set in under a brow, broad cheeks, a blunt nose pad with side nostrils, a split
+    # upper lip over the big incisors, small rounded cupped ears
+    eye_style="set", eye_fwd=0.15, eye_sink=0.45, lid=0.2, iris=(0.07, 0.05, 0.04), brow=0.4,
+    nose_pad=0.75, nostrils=0.2, nostril_style="side", lip=0.008, lip_corner=0.0, face_res=1, cheek=0.14,
+    ear_cup=0.5, ear_w=0.5, ear_turn=25,
 )
+
+L = q.Layout(SPEC)
+k = SPEC.head_len
+# whiskers from the broad whisker pads (nh_face_post)
+FACE = dict(
+    whiskers=[dict(at=L.h(0.2, -0.66, -0.2), n=5, length=0.4 * k, r=0.0015, col=(0.2, 0.16, 0.12), fan=0.8,
+                   droop=0.15)],
+)
+fp.hook(FACE)
 
 def extra(b, L):
     """Solid, smooth legs under the heavy body (the stock legs read as stubs with grooves)."""
     P.neck_fill(b, L)
     P.pillar_legs(b, L, thick=0.9)
+    h, k = L.h, L.s.head_len
+    for sx in (-1, 1):   # puffy whisker pads either side of the blunt muzzle, over the incisors
+        b.add(q.nh.ellipsoid(h(sx * 0.15, -0.62, -0.2), (0.14 * k, 0.14 * k, 0.13 * k)), L.s.coat)
 
 
 if __name__ == "__main__":

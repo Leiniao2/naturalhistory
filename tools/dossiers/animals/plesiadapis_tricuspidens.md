@@ -16,6 +16,7 @@
 ## 5. Body plan and proportions (Menat specimen with fur outline; restorations)
 - Squirrel-like: short robust limbs with curved claws, long bushy tail, long snout with large
   procumbent gnawing incisors, laterally facing eyes, small ears.
+- **Face landmarks:** long rodent-like snout with big procumbent incisors, eyes lateral without a postorbital bar, low brow, small nose leather, small rounded ears; refs: NT and MUSE restorations
 
 ## 6. Surface
 - Fur; bushy tail (geometry thickness).
@@ -35,3 +36,6 @@
 ## 11. Data problems
 - None. Model log: 2026-12-13 r0 already passes (squirrel body, incisors, lateral eyes,
   bushy tail): good after one round.
+
+## Model log
+- 2026-12-13 face rework: squirrel/rodent-like plesiadapiform face: dark eyes set in carved side orbits with lids under a low brow, nose leather with side nostrils, fine mouth line, cupped round ears; incisors kept; face 1/0 -> 2/2; tris 8.9k -> 12.9k

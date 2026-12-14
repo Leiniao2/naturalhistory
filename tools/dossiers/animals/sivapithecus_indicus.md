@@ -55,3 +55,17 @@
 
 ## 11. Data problems
 - mapHip 0.45 -> 0.52 (model change). sizeCm kept 90. Description: fine (genus age range quoted for the genus).
+
+## Face (rework 2026-12-13)
+- References: front = restoration bust (Commons "Reconstruction of Sivapithecus indicus ...") and unflanged female
+  orangutan photos (iNaturalist research-grade *Pongo*, Commons zoo photos); side = AMNH Sivapithecus skull cast
+  (side) and the ICP S. sivalensis recon. No unflanged orangutan true-profile photo downloaded (Commons 429s).
+  Cheek flanges are a male-orangutan trait and are NOT modelled (not known for Sivapithecus).
+- Old head: a round balloon muzzle wider than the face (snout reaching 0.245 head units ahead of the cranium centre),
+  bead eyes with pupils, smiley mouth on the balloon, skin on the whole side of the head.
+- New head (head-local units, x1.12): close-set almond eyes (centres +-0.024) sunk in carved tall orbits under thin
+  arched rims, dark-brown sclera and amber iris; dished, flat nasal strip; flaring zygomatics filled down into the
+  muzzle by maxillae; broad prognathic muzzle 0.080 wide, upper lip ~0.16 ahead of the cranium centre (was 0.245),
+  low nose pad with slanted nostrils; wide straight mouth crease (0.074); receding chin, deep mandible; hair on
+  the sides/back of the head and throat, bare skin on the face only; small ears hidden in the hair.
+- Fuse voxel 0.0105 -> 0.0065 for facial detail; LOD0 11326 -> 12804 tris.

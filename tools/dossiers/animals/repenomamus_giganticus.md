@@ -21,6 +21,7 @@
 - Short limbs, sprawling-to-semi-erect, plantigrade five-toed feet ("sprawling posture as in
   most small to medium living therians", Wikipedia); hip height ~0.15 of length.
 - Small external ears (inferred), strong jaws.
+- **Face landmarks (2026-12-14):** Face (restorations 02, 04; badger / Tasmanian devil as look-alike): broad blunt muzzle with a dark nose pad and side nostrils; small eyes on the side under a heavy brow; strong cheeks; lip line above the chin; small rounded ears; whiskers.
 
 ## 6. Surface
 - Fur (inferred, mammal). Geometry: body, ears, nose, claws.
@@ -52,3 +53,5 @@
   lower belly, feet set wider (semi-sprawl; a full lizard sprawl was tried in r4 and rejected),
   slimmer tapering tail, finer fur displacement (0.008 -> 0.005). 7 rounds. Verdict good;
   unverified in-game (Editor shows old mesh).
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes + brow, dark nose pad mound + nostrils, cheeks and whisker pads, lip line, pale chin, cupped ears, whiskers (bead eyes, ball nose, disc ears removed).

@@ -817,5 +817,288 @@ namespace NaturalHistory.World
                 Bead(b, top + up * r * 0.9f + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * r * 0.35f * k,
                      new Vector3(r * 0.5f, r * 0.95f, r * 0.5f), Sporangium * Range(rng, 0.85f, 1f), up, 1);
         }
+    
+        // ---- Species drawn by plant id (canopy layer) ----
+
+        // Called first for every canopy plant (EraFloraMeshes.cs AddCanopyPlant): draws the species
+        // with its own builder and returns true, or returns false to leave it to its form's shape.
+        // The builders draw before the species' tall/wide stretch and WoodyStretch, so they aim at
+        // the final proportions through Aspect().
+        static bool AddSpeciesCanopy(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant)
+        {
+            var lyco = LycoSpecFor(plant.id);
+            if (lyco != null) { AddScaleTree(b, rng, root, s, plant, lyco); return true; }
+            return false;
+        }
+
+        // How much taller than wide a builder's shape comes out after the species' stretch
+        static float Aspect(PlantDefinition p) => 1.2f * (p.tall > 0f ? p.tall : 1f) / (p.wide > 0f ? p.wide : 1f);
+        static float TallOf(PlantDefinition p) => 1.2f * (p.tall > 0f ? p.tall : 1f);
+        static float WideOf(PlantDefinition p) => p.wide > 0f ? p.wide : 1f;
+    
+        // ---- Arborescent lycopsids (scale trees) ----
+        // One builder, set per species from its dossier (tools/dossiers/plants/<id>.md): a tall
+        // unbranched pole clad in leaf cushions on a four-armed stigmarian root, ending in a crown of
+        // repeated equal forks (each pair at right angles to the last) with grassy leaves along the
+        // young shoots and spore cones at their tips; or a pole with two rows of short, cone-bearing
+        // side branches (and their round scars), or an unbranched pole with a brush of leaves.
+
+        sealed class LycoSpec
+        {
+            public float H = 0.85f;        // height, × s (before the species' stretch)
+            public float slender = 22f;    // final height : basal diameter (above the flare)
+            public float crownAt = 0.75f;  // where the trunk first forks, × height
+            public float width = 0.3f;     // final crown width : final height
+            public int forks = 5;          // levels of equal forking in the crown
+            public float forkDeg = 30f;    // each fork's angle off its parent
+            public float droop = 0.3f;     // how far the outer shoots arch over (0 .. 1)
+            public float leaf = 0.04f;     // leaf length, × height
+            public int bark;               // 0 diamond cushions, 1 wide transverse cushions, 2 vertical ribs, 3 fine dotted
+            public float flare = 0.7f;     // how much the foot swells
+            public int roots = 4;          // stigmarian arms
+            public int laterals;           // short two-ranked side branches below the crown
+            public bool scars;             // big round scars of shed side branches in two rows
+            public bool brush;             // no crown of forks: one (or two) brush(es) of leaves at the top
+            public float coneP = 0.35f;    // chance a crown shoot ends in a cone
+            public bool coneRing;          // a ring of stalked cones just under the leaf brush
+            public float coneLen = 0.05f;  // cone length × height
+            public Color barkCol = new(0.36f, 0.38f, 0.28f);
+        }
+
+        static LycoSpec LycoSpecFor(string id) => id switch
+        {
+            "lepidodendron" => new LycoSpec { slender = 17f, width = 0.42f, crownAt = 0.78f, forks = 4, forkDeg = 30f, droop = 0.35f, leaf = 0.08f },
+            _ => null,
+        };
+
+        struct LycoSeg { public Vector3 a, b; public float ra, rb; public int depth; }
+
+        static void AddScaleTree(Builder b, System.Random rng, Vector3 root, float s, PlantDefinition plant, LycoSpec q)
+        {
+            var up = Vector3.up;
+            float H = s * q.H * Range(rng, 0.9f, 1.1f);
+            float tallK = TallOf(plant), wideK = WideOf(plant);
+            // the trunk radius that comes out at the wanted slenderness after the stretch
+            float rb = H * tallK / q.slender / wideK * 0.5f;
+            var bark = Shade(rng, q.barkCol, 0.06f);
+            var lean = new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * 0.012f * H;
+            float topT = q.brush ? 0.94f : q.crownAt;
+            var top = root + up * H * topT + lean;
+            // the trunk: rings of leaf cushions
+            int rings = q.bark == 1 ? 26 : q.bark == 2 ? 16 : 20;
+            var pts = new System.Collections.Generic.List<Vector3>(); var radii = new System.Collections.Generic.List<float>();
+            for (int i = 0; i <= rings; i++)
+            {
+                float t = i / (float)rings;
+                pts.Add(Vector3.Lerp(root - up * 0.01f * H, top, t) + lean * (t * t - t));
+                float taper = Mathf.Lerp(1f, q.brush ? 0.75f : 0.62f, t);
+                radii.Add(rb * taper * (1f + q.flare * Mathf.Pow(1f - t, 10f)));
+            }
+            switch (q.bark)
+            {
+                case 1: // Lepidophloios: wide, low cushions overlapping like roof tiles
+                    Tube(b, pts, radii, bark, 8, ring => ring % 2 == 0 ? 1.18f : 0.66f, null, halfTwist: true, mottle: 0.15f);
+                    break;
+                case 2: // Sigillaria: straight vertical ribs, a row of scars along each
+                    Tube(b, pts, radii, bark, 12, ring => ring % 2 == 0 ? 1f : 0.88f, side => side % 2 == 0 ? 1.07f : 0.9f,
+                         paint: (ring, side) => side % 2 == 1 ? 0.7f : (ring % 2 == 0 ? 0.62f : 1.12f));
+                    break;
+                case 3: // small, sparse dot scars on smoothish bark
+                    Tube(b, pts, radii, bark, 8, ring => ring % 3 == 0 ? 0.86f : 1.04f, null, halfTwist: true, mottle: 0.12f);
+                    break;
+                default: // Lepidodendron: spindle-shaped cushions in a tight diamond lattice
+                    Tube(b, pts, radii, bark, 8, ring => ring % 2 == 0 ? 1.15f : 0.72f, null, halfTwist: true);
+                    break;
+            }
+            // the stigmarian root: arms spreading flat from the foot, each forking
+            for (int i = 0; i < q.roots; i++)
+            {
+                float a = (i + Range(rng, -0.15f, 0.15f)) * Mathf.PI * 2f / q.roots;
+                var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                var p0 = root + d * rb * 0.6f + up * rb * 0.2f;
+                var p1 = root + d * rb * 3.2f - up * rb * 0.15f;
+                Tube(b, new System.Collections.Generic.List<Vector3> { p0, p1 }, new[] { rb * 0.42f, rb * 0.3f }, bark * 0.88f, 4);
+                for (int k = -1; k <= 1; k += 2)
+                {
+                    var d2 = (d + new Vector3(-d.z, 0f, d.x) * k * 0.45f).normalized;
+                    Tube(b, new System.Collections.Generic.List<Vector3> { p1, p1 + d2 * rb * 3.2f - up * rb * 0.3f }, new[] { rb * 0.26f, rb * 0.1f }, bark * 0.88f, 3);
+                }
+            }
+            var leaf = L(LycopsidLeaf);
+            float leafLen = q.leaf * H;
+            float yaw0 = Range(rng, 0f, Mathf.PI * 2f);
+            // two rows of short side branches below the crown (cone-bearing), and the round scars
+            // left where older ones fell
+            if (q.laterals > 0 || q.scars)
+            {
+                float lo = q.brush ? 0.55f : Mathf.Max(0.3f, q.crownAt - 0.3f), hi = topT - 0.02f;
+                if (q.scars)
+                    for (int i = 0, n = rng.Next(5, 8); i < n; i++)
+                        for (int k = 0; k < 2; k++)
+                        {
+                            float t = Mathf.Lerp(0.2f, lo, (i + 0.5f) / n);
+                            float a = yaw0 + k * Mathf.PI;
+                            var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                            float rr = rb * Mathf.Lerp(1f, 0.7f, t);
+                            Bead(b, root + up * H * t + lean * t * t + d * rr * 0.98f, new Vector3(rr * 0.55f, rr * 0.12f, rr * 0.55f),
+                                 bark * 0.62f, d, 1);
+                        }
+                for (int i = 0; i < q.laterals; i++)
+                    for (int k = 0; k < 2; k++)
+                    {
+                        float t = Mathf.Lerp(lo, hi, (i + 0.5f * k + 0.25f) / q.laterals);
+                        float a = yaw0 + k * Mathf.PI + Range(rng, -0.25f, 0.25f);
+                        var d = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                        var from = root + up * H * t + lean * t * t;
+                        float len = H * Range(rng, 0.07f, 0.1f);
+                        var dir = (d + up * 0.9f).normalized;
+                        var tip = from + dir * len;
+                        Tube(b, new System.Collections.Generic.List<Vector3> { from, tip }, new[] { rb * 0.3f, rb * 0.16f }, bark, 5);
+                        for (int f = -1; f <= 1; f += 2)
+                        {
+                            var fd = (dir + new Vector3(-d.z, 0f, d.x) * f * 0.55f).normalized;
+                            var ft = tip + fd * len * 0.6f;
+                            Tube(b, new System.Collections.Generic.List<Vector3> { tip, ft }, new[] { rb * 0.14f, rb * 0.08f }, bark, 4);
+                            LycoLeaves(b, rng, tip, fd, len * 0.55f, leafLen * 0.8f, 12, Shade(rng, leaf));
+                            // the cone hanging from the shoot's end
+                            Strobilus(b, rng, ft, (fd + Vector3.down * 1.4f).normalized, q.coneLen * H, q.coneLen * H * 0.22f, Shade(rng, Sporangium, 0.08f));
+                        }
+                    }
+            }
+            if (q.brush)
+            {
+                // one brush, or now and then a single fork into two
+                if (q.forks > 0 && rng.NextDouble() < 0.4)
+                {
+                    var axis = new Vector3(Mathf.Cos(yaw0), 0f, Mathf.Sin(yaw0));
+                    for (int k = -1; k <= 1; k += 2)
+                    {
+                        var tip = top + up * 0.07f * H + axis * (k * 0.045f * H);
+                        Tube(b, Curve(top, top + up * 0.03f * H + axis * k * 0.01f * H, tip, 2), new[] { rb * 0.75f, rb * 0.7f, rb * 0.65f }, bark, 8);
+                        LycoBrush(b, rng, tip, H, leafLen, leaf, q);
+                    }
+                }
+                else LycoBrush(b, rng, top, H, leafLen, leaf, q);
+                return;
+            }
+            // the crown: equal forks, built in unit space, then fitted to the wanted width and depth
+            var segs = new System.Collections.Generic.List<LycoSeg>();
+            LycoFork(rng, segs, Vector3.zero, up, 1f, 1f, q.forks, yaw0, q.forkDeg * Mathf.Deg2Rad, q.droop);
+            float maxR = 1e-4f, maxY = 1e-4f;
+            foreach (var g in segs)
+            {
+                maxR = Mathf.Max(maxR, new Vector2(g.b.x, g.b.z).magnitude);
+                maxY = Mathf.Max(maxY, g.b.y);
+            }
+            float crownH = H * (1f - q.crownAt);
+            float wantR = q.width * H * tallK / wideK * 0.5f;
+            float kx = wantR / maxR, ky = crownH / maxY;
+            Vector3 Fit(Vector3 p) => top + new Vector3(p.x * kx, p.y * ky, p.z * kx);
+            float r0 = rb * 0.62f;
+            foreach (var g in segs)
+            {
+                var a = Fit(g.a); var e = Fit(g.b);
+                int sides = g.depth >= q.forks - 1 ? 6 : g.depth >= q.forks - 2 ? 4 : 3;
+                Tube(b, new System.Collections.Generic.List<Vector3> { a, e }, new[] { r0 * g.ra, r0 * g.rb }, bark, sides);
+                int fromTip = g.depth;              // 1 = the last forks
+                if (fromTip <= 3)
+                {
+                    var dir = (e - a).normalized;
+                    float len = (e - a).magnitude;
+                    // leaves all along the young shoots, longest at their ends
+                    var col = Shade(rng, leaf) * (fromTip == 1 ? 1.08f : 0.95f);
+                    LycoLeaves(b, rng, a, dir, len, leafLen * (fromTip == 1 ? 1f : fromTip == 2 ? 0.85f : 0.65f), fromTip == 1 ? 30 : fromTip == 2 ? 18 : 8, col, q.droop * 1.2f);
+                    if (fromTip == 1)
+                    {
+                        LycoLeaves(b, rng, e, dir, leafLen * 0.5f, leafLen, 14, col * 1.05f, q.droop); // the tuft past the tip
+                        if (rng.NextDouble() < (showCones ? Mathf.Min(1f, q.coneP * 1.7f) : q.coneP))
+                            Strobilus(b, rng, e + dir * leafLen * 0.3f, (dir + Vector3.down * 0.5f).normalized, q.coneLen * H, q.coneLen * H * 0.2f,
+                                      Shade(rng, Sporangium, 0.08f));
+                    }
+                }
+            }
+        }
+
+        // Forks `depth` more times: two equal branches `ang` either side of `dir`, in the plane at
+        // `yaw`, the next pair at right angles; the outer shoots arch over by `droop`
+        static void LycoFork(System.Random rng, System.Collections.Generic.List<LycoSeg> segs, Vector3 from, Vector3 dir, float len, float r,
+                             int depth, float yaw, float ang, float droop)
+        {
+            var axis = new Vector3(Mathf.Cos(yaw), 0f, Mathf.Sin(yaw));
+            axis = (axis - dir * Vector3.Dot(axis, dir)).normalized;
+            if (axis.sqrMagnitude < 1e-6f) axis = Vector3.right;
+            for (int k = -1; k <= 1; k += 2)
+            {
+                float a = ang * Range(rng, 0.85f, 1.15f);
+                var d = (dir * Mathf.Cos(a) + axis * (k * Mathf.Sin(a))).normalized;
+                if (depth <= 1) d = (d + Vector3.down * droop * 0.6f).normalized;
+                var to = from + d * len * Range(rng, 0.88f, 1.08f);
+                segs.Add(new LycoSeg { a = from, b = to, ra = r, rb = r * 0.8f, depth = depth });
+                if (depth > 1) LycoFork(rng, segs, to, d, len * 0.8f, r * 0.7f, depth - 1, yaw + Mathf.PI * 0.5f + Range(rng, -0.2f, 0.2f), ang, droop);
+            }
+        }
+
+        // Grass-like leaves standing out from a shoot, curving out and arching down at the ends
+        // (a loose bottle brush): each a long thin two-sided spike, 2 triangles
+        static void LycoLeaves(Builder b, System.Random rng, Vector3 from, Vector3 dir, float along, float length, int n, Color c, float sag = 0.35f)
+        {
+            var (u, v) = Across(dir);
+            float a0 = Range(rng, 0f, Mathf.PI * 2f);
+            for (int i = 0; i < n; i++)
+            {
+                float t = (i + 0.5f) / n;
+                float a = a0 + i * 2.39996f;
+                var at = from + dir * along * t;
+                var o = ((u * Mathf.Cos(a) + v * Mathf.Sin(a)) * 1.1f + dir * 0.6f).normalized;
+                float l = length * Range(rng, 0.8f, 1.15f);
+                var tip = at + o * l + Vector3.down * sag * l;
+                Spike(b, at, tip, 0.12f * l, c * Range(rng, 0.88f, 1.1f));
+            }
+        }
+
+        // A thin leaf from `from` to `to`, `width` wide at its foot: one triangle a side, turned
+        // toward the sky
+        static void Spike(Builder b, Vector3 from, Vector3 to, float width, Color c)
+        {
+            var d = to - from;
+            var side = Vector3.Cross(d, Vector3.up);
+            if (side.sqrMagnitude < 1e-10f) side = Vector3.Cross(d, Vector3.right);
+            side = side.normalized * width * 0.5f;
+            var n = Vector3.Cross(d, side).normalized;
+            if (n.y < 0f) n = -n;
+            c.a = 1f;
+            var back = c * 0.78f; back.a = 1f;
+            b.AddTri(from - side, from + side, to, c, from - n * width);
+            b.AddTri(from + side, from - side, to, back, from + n * width);
+        }
+
+        // A brush of long grassy leaves at the top of an unbranched pole, drooping at the outside,
+        // and (coneRing) a ring of stalked cones just below it
+        static void LycoBrush(Builder b, System.Random rng, Vector3 top, float H, float leafLen, Color leaf, LycoSpec q)
+        {
+            int n = rng.Next(40, 52);
+            for (int i = 0; i < n; i++)
+            {
+                float a = i * 2.39996f, e = Mathf.Lerp(1.4f, -0.1f, (i + 0.5f) / n);
+                var d = new Vector3(Mathf.Cos(a) * Mathf.Cos(e), Mathf.Sin(e), Mathf.Sin(a) * Mathf.Cos(e));
+                float len = leafLen * Range(rng, 0.85f, 1.15f);
+                var at = top - Vector3.up * leafLen * 0.25f * (1f - e / 1.4f);
+                var mid = at + d * len * 0.55f;
+                var tip = mid + (d - Vector3.up * 0.6f).normalized * len * 0.5f;
+                var col = Shade(rng, Color.Lerp(leaf, leaf * 1.2f, Mathf.Clamp01(e / 1.4f)));
+                Sliver(b, at, mid, 0.09f * len, col);
+                Sliver(b, mid, tip, 0.07f * len, col * 1.05f);
+            }
+            if (!q.coneRing) return;
+            for (int i = 0, m = rng.Next(8, 12); i < m; i++)
+            {
+                float a = (i + Range(rng, -0.2f, 0.2f)) * Mathf.PI * 2f / m;
+                var o = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                var at = top - Vector3.up * leafLen * 0.55f + o * leafLen * 0.18f;
+                var stalkEnd = at + (o - Vector3.up * 0.3f).normalized * leafLen * 0.15f;
+                Stick(b, at, stalkEnd, 0.004f * H, q.barkCol);
+                Strobilus(b, rng, stalkEnd, (o - Vector3.up * 0.8f).normalized, q.coneLen * H, q.coneLen * H * 0.24f, Shade(rng, Sporangium, 0.08f));
+            }
+        }
     }
 }

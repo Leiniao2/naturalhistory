@@ -330,7 +330,7 @@ namespace NaturalHistory.World
             if (Fungal(plant.form)) m *= FungusScale; // mushrooms, brackets, moulds... were too small to see
             leafTint = plant.Tint;
             int from = b.VertexCount;
-            switch (plant.form)
+            if (!AddUnderSpeciesShape(b, rng, root, size, plant, m)) switch (plant.form) // species with their own shape first (PlantShapesUnder.cs)
             {
                 case "Seagrass":     AddSeagrass(b, rng, root, size * 0.09f * m, plant.id); break;
                 case "Kelp":         AddKelp(b, rng, root, size * 0.35f * m, plant.id); break;

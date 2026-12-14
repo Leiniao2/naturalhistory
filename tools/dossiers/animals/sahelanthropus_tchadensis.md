@@ -28,6 +28,21 @@
   (fingertips at the knees), deep pot-bellied ape trunk, short legs, grasping abducted big toe, short neck with the head
   carried forward. Eyes forward under the torus.
 
+## Face (rework 2026-12-14)
+- Refs: TM 266 casts front (BMNH IMG_5597/5602, Chieti) and lateral (6-view plate), restoration
+  File:SahelanthropusCL.png (three-quarter), chimp faces front (File:Chimpanzee_Portrait.jpg, Kibale/Uganda
+  portraits, Twycross) and side (The chordates 1950 plate). No gorilla photo needed: chimp is the closer face model.
+- Landmarks (units of head radius hr = 0.108 m; eye level z = -0.28): massive continuous brow torus ±0.62 wide,
+  r 0.16-0.18 over the orbits, front 0.20 hr ahead of the eyes, ends turning down into lateral orbital pillars;
+  shallow post-toral hollow, low receding forehead; eyes r 0.10, centres ±0.27 (wide interorbital), deep under the
+  torus; low narrow nasal bridge; flat broad nose pad with flared nostrils at z -0.57; long chimp upper lip
+  (nose-to-mouth 0.43 hr), mouth line ±0.23 wide at z -1.0; moderate subnasal prognathism (lips 0.2 hr ahead of
+  the brow line, "short rostrum" per Zollikofer 2005), receding chin; broad cheekbones + zygomatic arches; large
+  cupped chimp ears (0.58 hr tall) at eye level, standing out. Bare grey-pink face, hair down to the torus and as
+  sideburns along the jaw (restoration).
+- Old head failed: ball-shaped balloon muzzle with no nose or lips, brow a separate sausage bar wider than the
+  head, small sunk ears, tunnel under the jaw. Rebuilt in face_shells/face_details/face_paint of the species script.
+
 ## 6. Surface
 - Hair all over (inferred), bare face, palms and soles. Fur detail in the normal map; silhouette smooth.
 

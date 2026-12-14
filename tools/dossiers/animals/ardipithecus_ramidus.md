@@ -53,3 +53,20 @@
 
 ## 11. Data problems
 - None found: sizeCm 120, ages, mapHip 0.47, description all consistent with sources.
+
+## Face (face rework, 2026-12-14)
+- References: front face, a chimpanzee at Karlsruhe Zoo (commons File:Pan_troglodytes_Karlsruhe_Zoo.jpg); side profile, a
+  chimpanzee head plate in "The chordates" (1950, commons); the Ardi skull (ARA-VP-6/500 casts: MGL 96730 front, Royal Tyrrell
+  2016.003.0002, BoneClones); Australian Museum: moderate prognathism (less than a chimp), small brow unlike a chimp's, small face
+  without the large cheeks of Australopithecus. Bonobo photos used for the softer face. No clean Matternes bust image could be
+  fetched (Wikimedia rate limit), so the soft tissue follows *Pan*.
+- Landmarks (in head radii hr, face to -Y): small, low vault with the forehead sloping back; a small brow arch over each orbit,
+  dipping at the glabella and curving down round the outer orbit corners; forward-facing eyes (r 0.105 hr, centres +-0.25 hr)
+  deep under the brow; flat nasal bridge recessed between the orbits; flat nose high on the muzzle with broad flaring nostrils;
+  long convex upper lip, mouth line at -0.69 hr, protrusible lower lip, no chin; cheekbones and jowls; big round ears with a
+  rolled rim, set behind the eye at about brow-to-eye level and standing out. Bare grey-brown face from the brow to the lips,
+  hair framing it from behind the cheeks.
+- Old model: one ball muzzle with no nose, lips or mouth line, a straight bar of brow, disc ears; face scored 0-1.
+- Build: the head uses a finer fuse in the species script (voxel 3.2 mm, light smoothing on the head, the body smoothed as
+  before) and the decimation keeps ~6.5k of the 12.5k skin triangles in the head; nostrils and the mouth line are dark inlays
+  cast onto the skin. LOD0 13.9k tris (was 11.0k).

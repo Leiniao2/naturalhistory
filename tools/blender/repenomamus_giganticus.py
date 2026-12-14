@@ -23,6 +23,7 @@ from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import nh_cre_dino as dn  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 
 FUR = (0.25, 0.18, 0.12)
 FUR_LIGHT = (0.45, 0.36, 0.26)
@@ -50,12 +51,32 @@ def make():
     hb = s.head_base
 
     def crisp(mb, s):
-        for sx in (1, -1):
-            mb.add(nh.ellipsoid((sx * 0.07, hb.y + 0.02, hb.z + 0.08), (0.025, 0.01, 0.03), subdivisions=2), FUR)
-        mb.add(nh.ellipsoid((0, hb.y - 0.255, hb.z - 0.035), (0.02, 0.012, 0.015), subdivisions=2), NOSE)
+        return  # ears, eyes and nose: FACE_PASS below
     s.crisp = crisp
     return s
 
+
+# Face (2026-12 face rework), model units after the build. Restorations show a stout, badger- or
+# Tasmanian-devil-like face (closest look-alike, not a relative): a broad blunt muzzle with a
+# dark nose pad and side nostrils, small dark eyes set in the side under a heavy brow, strong
+# cheeks, a lip line above the chin, small rounded ears and whiskers. Old bead eyes are dropped.
+FACE_PASS = dict(
+    drop=[((0.0634, -0.57, 0.3025), 0.026)],
+    eye=dict(at=(0.066, -0.57, 0.305), out=(1, -0.35, 0.4), r=0.013, sink=0.5, lid=0.22, brow=0.5, bulge=0.1,
+             iris=(0.06, 0.04, 0.03), skin=(0.32, 0.25, 0.18)),
+    sculpt=[((0.0, -0.684, 0.262), (0.036, 0.022, 0.03), 0.005),                # nose pad mound
+            ((0.095, -0.5, 0.27), (0.03, 0.055, 0.035), 0.005, (1, 0, 0)),     # cheeks
+            ((0.045, -0.64, 0.25), (0.02, 0.04, 0.02), 0.003, (1, 0, 0))],     # whisker pads
+    nostrils=dict(at=(0.012, -0.694, 0.265), out=(0.6, -1, 0.2), r=0.0055, depth=0.8),
+    lip=dict(path=[(-0.53, 0.222), (-0.58, 0.226), (-0.63, 0.232), (-0.67, 0.238), (-0.696, 0.243)], width=0.004,
+             depth=0.003, x_min=0.01, col=(0.10, 0.07, 0.05)),
+    paint=[((0.0, -0.69, 0.258), (0.036, 0.022, 0.03), NOSE),
+           ((0.0, -0.6, 0.212), (0.05, 0.08, 0.015), (0.55, 0.46, 0.36), 0.8)],
+    whiskers=[dict(at=(0.035, -0.66, 0.248), n=5, length=0.055, r=0.0009, col=(0.12, 0.10, 0.09), fan=0.8, droop=0.12)],
+    ears=[dict(base=(0.07, -0.41, 0.368), up=(0.6, 0.3, 1), open=(1, -0.5, 0.1), length=0.042, width=0.021,
+               cup=0.5, shape="round", coat=FUR, inner=(0.40, 0.30, 0.25))],
+)
+fp.hook(FACE_PASS)
 
 if __name__ == "__main__":
     dn.run(make, "Repenomamus")

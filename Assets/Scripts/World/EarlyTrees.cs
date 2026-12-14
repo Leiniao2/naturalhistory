@@ -45,6 +45,7 @@ namespace NaturalHistory.World
         // Forms that draw the plant's spore sacs or cones themselves, where they really grow, rather
         // than having them dotted over the leaves (AddFruitAndBlossom)
         static bool DrawsOwnSpores(PlantDefinition p) =>
+            GroundDrawsOwn.Contains(p.id) || // ground species with their own (PlantShapesGround.cs)
             p.fruitForm is "Sporangia" or "Strobilus" && p.form switch
             {
                 "Lycopsid" or "Sigillaria" or "Calamites" or "Archaeopteris" or "Wattieza" => true,

@@ -65,7 +65,8 @@ def oriented(center, radii, pitch=0.0, yaw=0.0, roll=0.0, segments=20, rings=14,
     return bm
 
 
-def decimate(bm, max_tris):
+def decimate(bm, max_tris, keep=None):
+    """Collapse-decimate to about max_tris; keep(co) -> 0..1 spares those vertices (the face)."""
     mesh = bpy.data.meshes.new("_dec")
     bm.to_mesh(mesh)
     bm.free()
@@ -76,6 +77,12 @@ def decimate(bm, max_tris):
     mod.ratio = min(1.0, max_tris / max(n, 1))
     mod.use_symmetry = True
     mod.symmetry_axis = "X"
+    if keep is not None:
+        g = obj.vertex_groups.new(name="keep")
+        for v in mesh.vertices:  # the group says where to decimate: everywhere but the face
+            g.add([v.index], 1.0 - 0.9 * keep(v.co), "REPLACE")
+        mod.vertex_group = "keep"
+        mod.vertex_group_factor = 1.0
     dg = bpy.context.evaluated_depsgraph_get()
     out = bmesh.new()
     out.from_mesh(obj.evaluated_get(dg).to_mesh())
@@ -243,14 +250,22 @@ def leg(b, name):
 
 
 def head(b):
-    # a long, low skull (no tall elephant dome), held forward
-    b.add(oriented((0, -0.67, 1.18), (0.24, 0.30, 0.22), pitch=-18, segments=24, rings=16))  # cranium
-    b.add(oriented((0, -0.84, 1.17), (0.16, 0.15, 0.13), pitch=-35))                         # face, trunk base
+    # a long, low skull held forward: a low rounded crown, the forehead sloping straight forward
+    # into a broad trunk root that runs out along the long tusk-bearing rostrum (NNHM, Hezheng skulls)
+    b.add(oriented((0, -0.65, 1.20), (0.235, 0.28, 0.215), pitch=-14, segments=28, rings=20))  # cranium
+    b.add(oriented((0, -0.69, 1.27), (0.20, 0.19, 0.11), pitch=-16, segments=24, rings=16))    # low crown
+    b.add(oriented((0, -0.80, 1.26), (0.185, 0.12, 0.15), pitch=-40, segments=24, rings=16))   # sloping forehead
     for s in (-1, 1):
-        b.add(oriented((s * 0.08, -0.77, 1.27), (0.10, 0.12, 0.075), pitch=-25))  # forehead bulges
-        b.add(oriented((s * 0.13, -0.84, 1.07), (0.07, 0.09, 0.07)))            # upper-tusk sheaths
-        b.add(oriented((s * 0.15, -0.72, 0.98), (0.07, 0.15, 0.09), pitch=-25))  # cheeks / jaw muscles
-    b.add(smooth_tube([(0, -0.48, 1.08), (0, -0.64, 1.16)], [0.27, 0.25], steps=1, sides=18))  # neck
+        b.add(oriented((s * 0.075, -0.84, 1.25), (0.075, 0.07, 0.075), pitch=-35))         # bosses over the trunk root
+        b.add(oriented((s * 0.125, -0.80, 1.12), (0.085, 0.11, 0.12), pitch=-25))         # face side into the trunk root
+        b.add(smooth_tube([(s * 0.115, -0.82, 1.11), (s * 0.135, -0.88, 1.045), (s * 0.15, -0.925, 1.0)],
+                          [0.058, 0.054, 0.047], steps=2, sides=14))                     # tusk sheath, round the tusk
+        b.add(oriented((s * 0.145, -0.69, 1.03), (0.075, 0.14, 0.085), pitch=-20))        # cheek over the jaw muscles
+        b.add(oriented((s * 0.15, -0.775, 1.225), (0.05, 0.06, 0.03), pitch=-10, yaw=s * 15))  # brow hooding the eye
+    b.add(smooth_tube([(0, -0.48, 1.08), (0, -0.62, 1.15)], [0.27, 0.25], steps=1, sides=18, scale_xy=(0.9, 1.0)))  # neck
+    # trunk root: wide and flat-fronted, carrying the forehead line down into the trunk
+    b.add(smooth_tube([(0, -0.74, 1.34), (0, -0.82, 1.26), (0, -0.88, 1.19), (0, -0.95, 1.10), (0, -1.02, 1.03)],
+                      [0.10, 0.14, 0.14, 0.125, 0.11], steps=3, sides=20, scale_xy=(1.12, 0.8)))
 
     # the lower jaw: deep at the back, drawn out into the long flat shovel
     def section(i, a):
@@ -263,8 +278,76 @@ def head(b):
         return x, z
     b.add(loft(JAW_PATH, section, sides=32))
     b.add(oriented((0, -0.76, 0.98), (0.16, 0.18, 0.13), pitch=-20))  # chin, under the gape
-    # the broad flat trunk
+    b.add(oriented((0, -0.86, 1.05), (0.075, 0.08, 0.05), pitch=-30))  # upper lip under the trunk root
+    # the free, muscular trunk
     b.add(nh.tube(TRUNK, TRUNK_R, sides=20, scale_xy=(1.0, TRUNK_FLAT)))
+
+
+EYE_AT = (0.16, -0.79, 1.185)     # small eye high on the side of the face, behind the trunk root
+HOLLOW_AT = (0.18, -0.67, 1.24)    # the temporal hollow behind and above it
+
+
+def snap(tree, s, at, inward=0.5):
+    """Point on the fused skin seen from the side at (s*x, y, z), and its normal."""
+    x, y, z = at
+    hit, n, _i, _d = tree.ray_cast(Vector((s * (x + inward), y, z)), Vector((-s, 0, 0)))
+    return hit, n
+
+
+def carve_face(bm):
+    """Sinks the eye sockets and the temporal hollows into the head, rings the eyes with lid
+    folds and cuts the mouth line (geometry, so they shade at map size). Returns the eye spots."""
+    from mathutils.bvhtree import BVHTree
+    bm.normal_update()
+    tree = BVHTree.FromBMesh(bm)
+    spots, dents = [], []
+    for s in (-1, 1):
+        e, en = snap(tree, s, EYE_AT)
+        h, _hn = snap(tree, s, HOLLOW_AT)
+        spots.append((e, en))
+        dents += [(e, 0.042, 0.020), (h, 0.075, 0.024)]
+        mouth = [snap(tree, s, (0.13, -0.74 - 0.03 * k, 1.03 + 0.006 * k), 0.4)[0] for k in range(5)]
+        dents += [(m, 0.02, 0.009) for m in mouth if m is not None]     # mouth line under the cheek
+    offs = []
+    for v in bm.verts:
+        if v.co.y > -0.5 or v.co.z < 0.9:
+            continue
+        d = 0.0
+        for c, r, depth in dents:
+            q = (v.co - c).length
+            if q < 2.2 * r:
+                d += depth * math.exp(-(q / r) ** 2)
+        for e, _n in spots:
+            rel = v.co - e
+            q = math.sqrt(rel.y ** 2 + (rel.z * 1.6) ** 2 + rel.x ** 2)   # almond: wider than tall
+            if q < 0.12:
+                upper = nh.smoothstep(-0.005, 0.015, rel.z)                    # the upper lid hoods the eye
+                d -= (0.007 + 0.009 * upper) * math.exp(-((q - 0.028 + 0.004 * upper) / 0.010) ** 2)
+                d += 0.004 * math.exp(-((q - 0.052) / 0.007) ** 2)            # the fold round the lids
+        if d:
+            offs.append((v, -v.normal * d))
+    for v, o in offs:
+        v.co += o
+    bm.normal_update()
+    return spots
+
+
+EYE_RIM = (0.30, 0.19, 0.16)   # the bare, pinkish-dark lid margin
+
+
+def eyes(mb, spots):
+    """Small dark eyes deep in their sockets under a heavy upper lid."""
+    for (e, n), s in zip(spots, (-1, 1)):
+        n = Vector((n.x, n.y * 0.6, 0.0)).normalized()     # look sideways and a little forward
+        yaw = math.degrees(math.atan2(-n.y, abs(n.x))) * s
+        c = e - n * 0.028
+        mb.add(oriented(c, (0.013, 0.025, 0.012), yaw=yaw, segments=14, rings=10), EYE_RIM)
+        mb.add(oriented(c + n * 0.004 - Vector((0, 0, 0.002)), (0.011, 0.016, 0.0105), yaw=yaw, segments=12, rings=8), EYE)
+
+
+def face_zone(co):
+    """1 round the eyes (lids, socket, wrinkles), so the decimation keeps them; 0 elsewhere."""
+    return max((math.exp(-((co - e).length / 0.07) ** 2) for e in EYE_SPOTS), default=0.0)
 
 
 def tail(b):
@@ -319,7 +402,7 @@ def wrinkles(p, n):
     trunk, s = on_trunk(p) if p.y < -0.82 else (False, 0.0)
     if trunk:
         ring = 0.5 + 0.5 * math.sin(s * 120.0 + noise.noise(p * 8.0) * 1.5)
-        w = max(w, nh.smoothstep(0.72, 0.98, ring) * nh.smoothstep(0.04, 0.16, s))
+        w = max(w, nh.smoothstep(0.72, 0.98, ring) * nh.smoothstep(0.06, 0.26, s))  # rings fade out into the root
     w = max(w, 0.55 * cracks(p, 9.0, 0.06), 0.4 * cracks(p, 24.0, 0.06))
     if p.z < 0.42:  # horizontal folds round the knees and ankles (the knees sit near z=0.25)
         for x, y, stride in LEGS.values():
@@ -344,6 +427,9 @@ def sculpt(bm):
     bm.normal_update()
 
 
+EYE_SPOTS = []
+
+
 def skin_color(p, n):
     c = nh.lerp(SKIN, SKIN_DUST, 0.45 * nh.smoothstep(0.5, 0.95, n.z) * nh.smoothstep(1.0, 1.3, p.z))
     c = nh.lerp(c, SKIN_DARK, 0.45 * nh.smoothstep(-0.3, -0.85, n.z))
@@ -355,6 +441,11 @@ def skin_color(p, n):
         top = nh.smoothstep(0.0, 0.6, n.dot(JAW_F[i][2]))
         c = nh.lerp(c, LIP, 0.55 * top * nh.smoothstep(-0.95, -1.15, p.y))
         c = nh.lerp(c, SKIN_DUST, 0.4 * nh.smoothstep(-1.40, -1.55, p.y))
+    for e in EYE_SPOTS:  # darker, wrinkled skin round the eye
+        q = (p - e).length
+        c = nh.lerp(c, SKIN_DARK, 0.55 * math.exp(-(q / 0.05) ** 2))
+        ring = nh.smoothstep(0.7, 0.95, 0.5 + 0.5 * math.sin(q * 260.0 + noise.noise(p * 30.0) * 2.0))
+        c = nh.lerp(c, SKIN_DARK, 0.7 * ring * nh.smoothstep(0.08, 0.035, q) * nh.smoothstep(0.022, 0.03, q))
     m = noise.noise(p * 5.0)
     return tuple(max(0.0, v * (1.0 + 0.08 * m)) for v in c)
 
@@ -374,18 +465,34 @@ def ear_outline():
     return [tuple(p) for p in pts]
 
 
-def ear(mb, s):
-    bm = nh.flat_panel(ear_outline(), thickness=0.018)
-    for v in bm.verts:  # cupped, the back rim curling in
-        u, w = v.co.x, v.co.y
-        v.co.z += 0.018 * math.sin(math.pi * min(1.0, u / 0.29)) - 0.02 * (u / 0.29) ** 3 + 0.006 * math.sin(w * 9.0)
+def ear_cup(u, w):
+    """Out-of-plane offset of the ear at (back, up): cupped, swinging out over the shoulder
+    toward the back edge, which curls in a little."""
+    t = max(0.0, min(1.0, u / 0.29))
+    return 0.018 * math.sin(math.pi * t) + 0.075 * t ** 1.5 - 0.02 * t ** 4 + 0.006 * math.sin(w * 9.0)
+
+
+def place_ear(bm, s):
     rot = Matrix(((0, 0, s), (1, 0, 0), (0, 1, 0))).to_4x4()  # local x=back, y=up, z=out -> world
     nh.transform(bm, rot)
-    nh.transform(bm, Matrix.Scale(1.35, 4))
+    nh.transform(bm, Matrix.Scale(1.12, 4))
     nh.transform(bm, Matrix.Rotation(math.radians(-12), 4, "X"))      # top tipped back
-    nh.transform(bm, Matrix.Rotation(math.radians(-s * 14), 4, "Z"))  # laid back along the neck
-    nh.transform(bm, Matrix.Translation(Vector((s * 0.215, -0.60, 1.14))))
+    nh.transform(bm, Matrix.Rotation(math.radians(-s * 24), 4, "Z"))  # flared out from the head
+    nh.transform(bm, Matrix.Translation(Vector((s * 0.212, -0.655, 1.17))))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+
+def ear(mb, s):
+    bm = nh.flat_panel(ear_outline(), thickness=0.018)
+    for v in bm.verts:
+        v.co.z += ear_cup(v.co.x, v.co.y)
+    place_ear(bm, s)
+    # the thick upper rim folded over forward and out (Asian elephant), thinning down the back edge
+    edge = [p for p in ear_outline() if p[1] > -0.02 and p[0] > 0.005]
+    n = len(edge)
+    rim = smooth_tube([(u, w, ear_cup(u, w) + 0.006) for u, w, _z in edge],
+                      [0.010 * (1.0 - 0.7 * k / (n - 1)) for k in range(n)], steps=1, sides=8)
+    place_ear(rim, s)
 
     def color(co, n):
         inner = nh.smoothstep(-0.1, -0.5, n.x * s)
@@ -393,7 +500,8 @@ def ear(mb, s):
         vein = 1.0 - nh.smoothstep(0.0, 0.12, noise.cell(co * 16.0))
         return nh.lerp(c, SKIN_DARK, 0.45 * vein)
     mb.add(bm, color)
-    mb.add(oriented((s * 0.185, -0.595, 1.14), (0.04, 0.05, 0.10), yaw=-s * 20, segments=12, rings=8), skin_color)
+    mb.add(rim, skin_color)
+    mb.add(oriented((s * 0.195, -0.645, 1.16), (0.045, 0.05, 0.10), yaw=-s * 24, segments=12, rings=8), skin_color)
 
 
 def upper_tusks(mb):
@@ -473,15 +581,15 @@ def build():
     tail(b)
     fused = b.fuse(voxel=VOXEL, smooth=14, smooth_factor=0.5)
     sculpt(fused)
-    fused = relax_folds(decimate(fused, BODY_TRIS))
+    spots = carve_face(fused)
+    EYE_SPOTS[:] = [e for e, _n in spots]
+    fused = relax_folds(decimate(fused, BODY_TRIS, keep=face_zone))
 
     mb = nh.MeshBuilder()
     mb.add(fused, skin_color)
     for s in (-1, 1):
         ear(mb, s)
-        # small eyes high on the long face, with a wrinkled lid ring
-        mb.add(oriented((s * 0.163, -0.82, 1.165), (0.02, 0.028, 0.02), yaw=s * 30), SKIN_DARK)
-        mb.add(oriented((s * 0.171, -0.827, 1.165), (0.013, 0.018, 0.014), yaw=s * 30), EYE)
+    eyes(mb, spots)
     upper_tusks(mb)
     incisors(mb)
     for name, (x, y, stride) in LEGS.items():  # toenails: 4 on the front feet, 3 on the hind feet

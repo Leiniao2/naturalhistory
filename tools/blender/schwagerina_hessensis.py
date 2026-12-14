@@ -22,11 +22,14 @@ import nh_schwagerina as sch  # noqa: E402
 
 SPEC = sch.Spec(
     name="SchwagerinaHessensis",
-    tests=[((0.0, 0.0, 0.0), 0, 0, 0, 0.82, 0.40, False),
-           ((0.64, 0.48, 0.06), 60, 14, 70, 0.60, 0.29, True),
-           ((-0.62, 0.44, -0.10), -40, -12, 140, 0.52, 0.25, False)],
-    prof_p=1.8, prof_q=0.68, pole_point=0.3, septa=22, furrow=0.065, flute=0.07,
-    whorls=5.0, loose=1.6, wall=0.15, wall_out=0.25, rim=0.05,
+    # elongate fusiform, ~7.5 x 2.5 mm (form ratio ~3; Ross 1959: S. pugunculus 'similar in
+    # size to S. hessensis', which has an 'elongate form', thick walls, closely spaced dense
+    # septa, inflated early whorls), pointed poles
+    tests=[((0.0, 0.0, 0.0), 0, 0, 0, 0.84, 0.28, False),
+           ((0.50, 0.44, 0.06), 60, 14, 70, 0.62, 0.21, True),
+           ((-0.48, 0.40, -0.10), -40, -12, 140, 0.54, 0.18, False)],
+    prof_p=1.8, prof_q=0.68, pole_point=0.3, septa=24, furrow=0.065, flute=0.07,
+    whorls=5.5, loose=1.4, wall=0.22, wall_out=0.32, rim=0.08,
     test=(0.95, 0.89, 0.74), test_tan=(0.82, 0.70, 0.52), furrow_col=(0.62, 0.50, 0.35),
     suture=(0.48, 0.37, 0.24), wall_col=(0.45, 0.35, 0.24), kerio=(0.74, 0.63, 0.47),
     chamber=(0.98, 0.94, 0.84),)

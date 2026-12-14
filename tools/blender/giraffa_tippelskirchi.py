@@ -41,13 +41,17 @@ PATCH_WARM = (0.52, 0.30, 0.13)    # some patches are more chestnut
 MANE = (0.30, 0.17, 0.08)
 HOOF = (0.10, 0.08, 0.07)
 TUFT = (0.06, 0.05, 0.04)
-OSSICONE = (0.60, 0.43, 0.25)      # skin-covered bone: warm tan, set off from the cream lines
-OSSICONE_TIP = (0.18, 0.11, 0.06)  # dark, hair-worn skin under the tuft
+OSSICONE = (0.76, 0.48, 0.24)      # hair-covered ossicones: orange-tan (face photos)
+FACE_TAN = (0.80, 0.56, 0.32)      # plain orange-tan forehead and nasal bridge
+NOSE_DARK = (0.38, 0.28, 0.22)     # dark skin round the nostrils
+LIP = (0.86, 0.66, 0.42)           # orange-tan prehensile lips
+EAR_DARK = (0.28, 0.22, 0.18)      # dark hair inside the ear cup
 EYE = (0.03, 0.02, 0.02)
-NOSE = (0.22, 0.15, 0.12)
+NOSE = (0.10, 0.07, 0.06)          # nostril openings
 
 VOXEL = 0.0075
-BODY_TRIS = 18500
+HEAD_VOXEL = 0.0045    # the head is fused finer, so the orbits, lips and nostril rims keep their shape
+BODY_TRIS = 19000
 
 
 # ---------------------------------------------------------------- helpers
@@ -80,7 +84,8 @@ def smooth_tube(points, radii, steps=4, sides=14, **kw):
     return nh.tube([p.xyz for p in pts], [max(0.0, p.w) for p in pts], sides=sides, **kw)
 
 
-def decimate(bm, max_tris):
+def decimate(bm, max_tris, keep=None):
+    """Collapse-decimate to about max_tris; keep(co) -> True marks vertices to spare (the head)."""
     mesh = bpy.data.meshes.new("_dec")
     bm.to_mesh(mesh)
     bm.free()
@@ -89,6 +94,12 @@ def decimate(bm, max_tris):
     n = sum(len(p.vertices) - 2 for p in mesh.polygons)
     mod = obj.modifiers.new("dec", "DECIMATE")
     mod.ratio = min(1.0, max_tris / max(n, 1))
+    if keep is not None:
+        vg = obj.vertex_groups.new(name="body")
+        vg.add([v.index for v in mesh.vertices if not keep(v.co)], 1.0, "REPLACE")
+        vg.add([v.index for v in mesh.vertices if keep(v.co)], 0.0, "REPLACE")
+        mod.vertex_group = "body"
+        mod.vertex_group_factor = 1000.0
     dg = bpy.context.evaluated_depsgraph_get()
     out = bmesh.new()
     out.from_mesh(obj.evaluated_get(dg).to_mesh())
@@ -109,7 +120,6 @@ LEGS = {  # name: (x, y, stride) — pacing: both left legs forward, both right 
     "lf": (-0.085, -0.28, -0.09), "lh": (-0.085, 0.30, -0.07),
     "rf": (0.085, -0.28, 0.07), "rh": (0.085, 0.30, 0.08),
 }
-HEAD = Vector((0, -0.66, 2.06))   # back of the skull
 NECK = [(0, -0.25, 1.28), (0, -0.345, 1.48), (0, -0.43, 1.70), (0, -0.54, 1.90), (0, -0.62, 2.03)]
 NECK_R = [0.15, 0.112, 0.083, 0.066, 0.058]
 
@@ -147,15 +157,114 @@ def leg(b, name):
     b.add(oriented((x, y + stride * 0.95, 0.09), (0.028, 0.03, 0.032)))  # fetlock
 
 
+# ---------------------------------------------------------------- head
+# The head is lofted from measured rows (side and head-on face photos, Amboseli + Cleveland Zoo):
+# a long wedge, deepest at the cheeks/jaw angle under the eye (depth 0.45 of its length), the
+# nasal bridge falling to a blunt, slightly bulbous nose (depth 0.22); widest at the protruding
+# eyes (0.4 of its length), the muzzle half as wide. Big lateral eyes in a raised orbit, a third
+# of the way down from the forehead; two thick ossicones close together on the poll, diverging,
+# with black hair tufts; large cupped ears out-and-back below them.
+HEAD_O = Vector((0, -0.635, 2.075))      # the poll (occiput), in the unshortened layout
+HEAD_L = 0.26                            # poll to nose tip, ~0.135 of the standing height
+_PITCH = math.radians(32)                # the face points ~32 deg below horizontal
+HF = Vector((0, -math.cos(_PITCH), -math.sin(_PITCH)))   # along the face, towards the nose
+HU = Vector((0, -math.sin(_PITCH), math.cos(_PITCH)))    # up, out of the forehead
+# (station along the head, top above the axis, bottom below it, half-width), fractions of HEAD_L
+HEAD_ROWS = [
+    (-0.04, 0.0, 0.0, 0.0),
+    (0.00, 0.10, 0.13, 0.12),
+    (0.06, 0.165, 0.20, 0.155),
+    (0.15, 0.195, 0.245, 0.175),
+    (0.25, 0.195, 0.245, 0.175),
+    (0.35, 0.18, 0.21, 0.158),
+    (0.45, 0.158, 0.172, 0.128),
+    (0.55, 0.135, 0.142, 0.104),
+    (0.65, 0.117, 0.122, 0.090),
+    (0.75, 0.105, 0.113, 0.086),
+    (0.85, 0.100, 0.112, 0.092),
+    (0.92, 0.096, 0.108, 0.094),
+    (0.97, 0.072, 0.082, 0.074),
+    (1.00, 0.0, 0.0, 0.0),
+]
+EYE_S, EYE_U = 0.36, 0.06                # eye station and height above the axis (fractions)
+
+
+def hp(s, x=0.0, u=0.0):
+    """A point in head coordinates: s along the head (0 poll, 1 nose), x sideways, u up (model units)."""
+    return HEAD_O + HF * (s * HEAD_L) + Vector((x, 0, 0)) + HU * u
+
+
+def head_local(p):
+    d = p - HEAD_O
+    return d.dot(HF) / HEAD_L, d.x, d.dot(HU)
+
+
+def head_row(s):
+    """(top, bottom, half-width) of the head at station s, in model units."""
+    rows = HEAD_ROWS
+    if s <= rows[0][0] or s >= rows[-1][0]:
+        return 0.0, 0.0, 0.0
+    for r0, r1 in zip(rows, rows[1:]):
+        if r0[0] <= s <= r1[0]:
+            t = nh.smoothstep(r0[0], r1[0], s)
+            return tuple(HEAD_L * (r0[k] + (r1[k] - r0[k]) * t) for k in (1, 2, 3))
+    return 0.0, 0.0, 0.0
+
+
+def head_loft(sides=32, steps=5):
+    rows = catmull([Vector(r) for r in HEAD_ROWS], steps)
+    bm = bmesh.new()
+    rings = []
+    for r in rows:
+        s, a, b, w = r[0], max(0.0, r[1]) * HEAD_L, max(0.0, r[2]) * HEAD_L, max(0.0, r[3]) * HEAD_L
+        c = hp(s)
+        if w < 1e-5:
+            rings.append([bm.verts.new(c)])
+            continue
+        ring = []
+        for k in range(sides):
+            t = k / sides * math.tau
+            cx, cy = math.cos(t), math.sin(t)
+            ex = math.copysign(abs(cx) ** 0.82, cx)       # fuller, rounded-square-free sides
+            ey = math.copysign(abs(cy) ** 0.92, cy)
+            ring.append(bm.verts.new(c + Vector((w * ex, 0, 0)) + HU * ((a if cy > 0 else b) * ey)))
+        rings.append(ring)
+    for r0, r1 in zip(rings, rings[1:]):
+        if len(r0) == 1:
+            for k in range(len(r1)):
+                bm.faces.new((r0[0], r1[k], r1[(k + 1) % len(r1)]))
+        elif len(r1) == 1:
+            for k in range(len(r0)):
+                bm.faces.new((r0[k], r0[(k + 1) % len(r0)], r1[0]))
+        else:
+            n = len(r0)
+            for k in range(n):
+                bm.faces.new((r0[k], r0[(k + 1) % n], r1[(k + 1) % n], r1[k]))
+    return bm
+
+
+def ossicone_axis(s):
+    """Base and top of an ossicone: close together on the poll, diverging ~15 deg, upright."""
+    a, _, _ = head_row(0.11)
+    base = hp(0.11, s * 0.072 * HEAD_L, a * 0.55)
+    d = Vector((s * 0.27, 0.10, 1.0)).normalized()
+    return base, base + d * (0.47 * HEAD_L)
+
+
 def head(b):
-    h = HEAD
-    b.add(oriented(h + Vector((0, -0.03, 0.0)), (0.055, 0.07, 0.06), pitch=-30))           # skull
-    b.add(smooth_tube([h + Vector((0, -0.04, -0.01)), h + Vector((0, -0.135, -0.065)),
-                       h + Vector((0, -0.215, -0.108)), h + Vector((0, -0.245, -0.123))],
-                      [0.052, 0.042, 0.033, 0.023], steps=3, sides=16))                       # long muzzle
-    b.add(oriented(h + Vector((0, -0.228, -0.133)), (0.031, 0.032, 0.023)))                   # soft lips
-    b.add(oriented(h + Vector((0, -0.09, 0.025)), (0.02, 0.03, 0.022), pitch=-30))         # median bump
-    b.add(oriented(h + Vector((0, -0.065, -0.065)), (0.036, 0.07, 0.035), pitch=-30))        # jaw
+    L = HEAD_L
+    b.add(head_loft())
+    a, _, _ = head_row(0.30)
+    b.add(oriented(hp(0.30, 0, a - 0.012), (0.06 * L, 0.11 * L, 0.04 * L), pitch=32))      # median boss
+    for s in (-1, 1):
+        b.add(oriented(hp(EYE_S, s * 0.148 * L, EYE_U * L), (0.058 * L, 0.095 * L, 0.07 * L), pitch=32))  # orbit
+        b.add(oriented(hp(0.22, s * 0.11 * L, -0.11 * L), (0.07 * L, 0.13 * L, 0.11 * L), pitch=32))      # cheek
+        b.add(oriented(hp(0.925, s * 0.045 * L, 0.055 * L), (0.045 * L, 0.06 * L, 0.04 * L), pitch=32))  # nostril rim
+        base, top = ossicone_axis(s)
+        b.add(smooth_tube([base - (top - base) * 0.15, base, base.lerp(top, 0.45), top],
+                          [0.10 * L, 0.085 * L, 0.05 * L, 0.055 * L], steps=3, sides=14))
+    b.add(oriented(hp(0.955, 0, 0.0), (0.085 * L, 0.06 * L, 0.075 * L), pitch=32))          # prehensile upper lip
+    b.add(oriented(hp(0.86, 0, -0.075 * L), (0.07 * L, 0.09 * L, 0.05 * L), pitch=32))      # lower lip / chin
 
 
 def tail(b):
@@ -165,10 +274,10 @@ def tail(b):
 
 # ---------------------------------------------------------------- coat
 
-def patch_field(p):
+def patch_field(p, mult=1.0):
     """(lineness 0..1, cell point) of the jagged patch pattern at p."""
     # patches are smaller on the head, neck top and lower legs
-    scale = 10.5
+    scale = 10.5 * mult
     if p.z < 0.9:
         scale *= 1.0 + 0.9 * nh.smoothstep(0.9, 0.3, p.z)
     if p.z > 1.95:
@@ -198,13 +307,53 @@ def coat_color(p, n):
             if abs(p.y - y - stride * 0.5) < 0.12 and abs(p.x - x) < 0.07:
                 inner = max(inner, nh.smoothstep(0.2, 0.7, -n.x * math.copysign(1, x)))
         pale = max(pale, 0.7 * inner)
-    # muzzle is pale and plain
-    if p.z > 1.9 and p.y < HEAD.y - 0.13:
-        pale = max(pale, 0.7 * nh.smoothstep(HEAD.y - 0.13, HEAD.y - 0.17, p.y))
     ground = nh.lerp(ground, CREAM_PALE, pale * 0.8)
     patch = 1.0 - line
+    hs, hx, hu = head_local(p)
+    if hs > -0.08 and p.z > 1.75:
+        return head_color(p, n, hs, hx, hu, nh.lerp(ground, c, patch * (1.0 - pale)))
     c = nh.lerp(ground, c, patch * (1.0 - pale))
     return c
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+    return (p - (a + ab * t)).length, t
+
+
+def head_color(p, n, hs, hx, hu, neck_col):
+    """The face (photos): plain orange-tan forehead and nasal bridge, pale cheeks and eye rings with
+    small brown spots behind and below the eyes, a pale plain muzzle, dark skin round the nostrils,
+    orange-tan lips; orange-tan ossicones."""
+    L = HEAD_L
+    for s in (-1, 1):
+        base, top = ossicone_axis(s)
+        d, t = _seg_dist(p, base, top)
+        if d < 0.13 * L and (p - base).dot(top - base) > -0.02 * L:
+            return nh.lerp(OSSICONE, nh.lerp(OSSICONE, PATCH, 0.35), t)
+    on_head = nh.smoothstep(-0.06, 0.06, hs)
+    # small, sparse spots on the cheeks and behind the eyes
+    line, cell = patch_field(p, 1.9)
+    v = noise.noise(cell * 0.37 + Vector((0.3, 0.7, 0.1)))
+    spot_col = nh.lerp(PATCH, PATCH_WARM, nh.smoothstep(-0.2, 0.5, v))
+    spot = (1.0 - line) * nh.smoothstep(0.05, 0.25, noise.noise(cell * 1.3 + Vector((4, 1, 2))) + 0.15)
+    c = nh.lerp(CREAM_PALE, spot_col, spot * nh.smoothstep(0.62, 0.45, hs))
+    up = n.dot(HU)
+    # tan blaze over the forehead and nasal bridge, fading on the sides
+    blaze = nh.smoothstep(0.25, 0.7, up) * nh.smoothstep(0.08, 0.2, hs) * nh.smoothstep(0.98, 0.86, hs)
+    blaze = max(blaze, nh.smoothstep(0.55, 0.85, up) * nh.smoothstep(-0.02, 0.1, hs) * nh.smoothstep(0.98, 0.9, hs))
+    c = nh.lerp(c, FACE_TAN, 0.9 * blaze)
+    # pale ring round each eye
+    for s in (-1, 1):
+        de = (p - hp(EYE_S, s * 0.19 * L, EYE_U * L)).length
+        c = nh.lerp(c, CREAM_PALE, 0.85 * nh.smoothstep(0.13 * L, 0.08 * L, de))
+    # dark nose round the nostrils, orange-tan lips below
+    nose = nh.smoothstep(0.82, 0.88, hs) * nh.smoothstep(-0.01 * L, 0.03 * L, hu) * nh.smoothstep(0.12 * L, 0.06 * L, abs(hx))
+    c = nh.lerp(c, NOSE_DARK, 0.8 * nose)
+    lip = nh.smoothstep(0.86, 0.95, hs) * nh.smoothstep(0.0, -0.03 * L, hu)
+    c = nh.lerp(c, LIP, 0.75 * lip)
+    return nh.lerp(neck_col, c, on_head)
 
 
 def paint_faces(bm):
@@ -226,40 +375,122 @@ def fur_displace(bm, amount=0.0018, freq=60.0):
 
 # ---------------------------------------------------------------- details
 
-def ossicone(mb, s):
-    base = HEAD + Vector((s * 0.03, 0.0, 0.04))
-    top = base + Vector((s * 0.012, 0.008, 0.075))
-    color = nh.horn_gradient(base, top, nh.contrast(OSSICONE, CREAM, 0.25), OSSICONE_TIP, start=0.3)
-    mb.add(smooth_tube([base, base.lerp(top, 0.5), top], [0.019, 0.016, 0.017], steps=2, sides=10), color,
-           alpha=nh.IVORY_ALPHA)
-    mb.add(oriented(top + Vector((0, 0, 0.004)), (0.018, 0.018, 0.013), segments=10, rings=6), TUFT)  # hair tuft
+def ossicone_tuft(mb, s):
+    """The black hair tuft on top of each (fused) ossicone: a bushy cap of short bristles."""
+    L = HEAD_L
+    base, top = ossicone_axis(s)
+    d = (top - base).normalized()
+    c = top + d * (0.01 * L)
+    mb.add(oriented(c, (0.068 * L, 0.068 * L, 0.05 * L), roll=s * 15, segments=12, rings=8), TUFT)
+    for k in range(16):
+        a = k / 16 * math.tau
+        out = (d * (0.55 + 0.25 * (k % 2)) + Vector((math.cos(a), math.sin(a), 0)) * 0.8).normalized()
+        mb.add(nh.tube([c - d * (0.02 * L), c + out * ((0.085 + 0.025 * (k % 3)) * L)], [0.026 * L, 0.0],
+                       sides=5), TUFT)
+
+
+def ear_frame(s):
+    L = HEAD_L
+    base = hp(0.05, s * 0.10 * L, 0.10 * L)
+    out = Vector((s * 0.78, 0.40, 0.48)).normalized()        # out, back and up
+    n0 = Vector((s * 0.35, -1.0, 0.1))
+    nrm = (n0 - out * n0.dot(out)).normalized()             # the cup opens forward and out
+    wid = out.cross(nrm).normalized()
+    return base, out, nrm, wid
+
+
+def ear_half_width(u):
+    half = 0.135 * HEAD_L
+    u = min(max(u, 0.0), 1.0)
+    return half * (0.85 * math.sin(math.pi * u ** 0.85) ** 0.7 + 0.35 * (1.0 - u) ** 3)
 
 
 def ear(mb, s):
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.05, 0.013, 0.018), segments=12, rings=8)
-    for v in bm.verts:   # leaf shape: pointed at the tip
-        t = (v.co.x + 0.05) / 0.1
-        v.co.z *= 0.5 + 0.8 * math.sin(math.pi * min(1.0, t * 0.9 + 0.1))
-        v.co.x += 0.05
-    nh.transform(bm, Matrix.Rotation(math.radians(-15), 4, "Y") @ Matrix.Rotation(math.radians(20), 4, "Z"))
-    if s < 0:
-        nh.transform(bm, Matrix.Scale(-1, 4, Vector((1, 0, 0))))
-        bmesh.ops.reverse_faces(bm, faces=bm.faces)
-    nh.transform(bm, Matrix.Translation(HEAD + Vector((s * 0.05, 0.015, 0.02))))
+    """A large leaf-shaped ear, cupped forward, with a white rim and dark hair inside."""
+    L = HEAD_L
+    length = 0.37 * L
+    base, out, nrm, wid = ear_frame(s)
+    nu, nv = 14, 11
+    bm = bmesh.new()
+    sheets = []
+    for side in (1, -1):
+        grid = []
+        for i in range(nu + 1):
+            u = i / nu * 0.985
+            hw = ear_half_width(u)
+            th = 0.012 * L * (1.6 - u)
+            row = []
+            for j in range(nv):
+                v = -1.0 + 2.0 * j / (nv - 1)
+                cup = 0.5 * (1.0 - v * v) * hw * min(1.0, u * 3.0)
+                pnt = base + out * (u * length) + wid * (v * hw) - nrm * cup + nrm * (side * th * 0.5)
+                row.append(bm.verts.new(pnt))
+            grid.append(row)
+        sheets.append(grid)
+    f, bk = sheets
+    for i in range(nu):
+        for j in range(nv - 1):
+            bm.faces.new((f[i][j], f[i + 1][j], f[i + 1][j + 1], f[i][j + 1]))
+            bm.faces.new((bk[i][j + 1], bk[i + 1][j + 1], bk[i + 1][j], bk[i][j]))
+        for j in (0, nv - 1):
+            q = (f[i][j], bk[i][j], bk[i + 1][j], f[i + 1][j])
+            bm.faces.new(q if j == 0 else q[::-1])
+    for i in (0, nu):
+        for j in range(nv - 1):
+            q = (f[i][j], f[i][j + 1], bk[i][j + 1], bk[i][j])
+            bm.faces.new(q if i == 0 else q[::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     def color(co, n):
-        return nh.lerp(CREAM, CREAM_PALE, nh.smoothstep(0.0, -0.7, n.y))
+        d = co - base
+        u = d.dot(out) / length
+        v = d.dot(wid) / max(ear_half_width(u * 0.985), 1e-4)
+        if n.dot(nrm) > 0.0:   # inside the cup
+            dark = nh.smoothstep(0.75, 0.35, abs(v)) * nh.smoothstep(0.05, 0.2, u) * nh.smoothstep(0.8, 0.55, u)
+            return nh.lerp((0.97, 0.95, 0.90), EAR_DARK, 0.85 * dark)
+        return nh.lerp(CREAM, CREAM_PALE, nh.smoothstep(0.3, 0.9, abs(v)))
     mb.add(bm, color)
+
+
+def eye(mb, s):
+    """A big dark almond eye bulging from the raised orbit, with a dark lash line on the upper lid."""
+    L = HEAD_L
+    ec = hp(EYE_S, s * 0.19 * L, EYE_U * L)
+    side = Vector((s, 0, 0))
+    mb.add(oriented(ec, (0.03 * L, 0.05 * L, 0.033 * L), pitch=32, segments=16, rings=10), EYE)
+    lash = []
+    for k in range(9):
+        t = -1.0 + 2.0 * k / 8
+        r = math.sqrt(max(0.0, 1.0 - t * t))
+        lash.append(ec + HF * (t * 0.058 * L) + HU * (0.034 * L * r + 0.006 * L) + side * (0.012 * L * r + 0.004 * L))
+    mb.add(nh.tube(lash, [0.006 * L] + [0.01 * L] * 7 + [0.006 * L], sides=6), TUFT)
+
+
+def nose_and_mouth(mb):
+    L = HEAD_L
+    for s in (-1, 1):   # comma-shaped nostrils on the front-top of the nose
+        mb.add(oriented(hp(0.975, s * 0.046 * L, 0.06 * L), (0.022 * L, 0.035 * L, 0.012 * L), pitch=62,
+                        yaw=s * 18, segments=10, rings=6), NOSE)
+    # the mouth line under the overhanging upper lip, round the front
+    pts = []
+    for s_ in (-1, 1):
+        side = []
+        for st in (0.70, 0.78, 0.86, 0.93):
+            _, _, w = head_row(st)
+            side.append(hp(st, s_ * w * 0.97, -0.065 * L))
+        side.append(hp(0.985, s_ * 0.055 * L, -0.07 * L))
+        pts += side if s_ < 0 else side[::-1]
+        if s_ < 0:
+            pts.append(hp(1.01, 0, -0.07 * L))
+    mb.add(nh.tube(pts, [0.006 * L] * len(pts), sides=6), NOSE)
 
 
 def details(mb):
     for s in (-1, 1):
-        ossicone(mb, s)
+        ossicone_tuft(mb, s)
         ear(mb, s)
-        e = HEAD + Vector((s * 0.045, -0.075, -0.005))
-        mb.add(oriented(e, (0.012, 0.016, 0.011), yaw=s * 20, segments=10, rings=6), EYE)
-        mb.add(oriented(HEAD + Vector((s * 0.015, -0.252, -0.106)), (0.004, 0.008, 0.003), pitch=-30,
-                        segments=8, rings=4), NOSE)
+        eye(mb, s)
+    nose_and_mouth(mb)
     for name, (x, y, stride) in LEGS.items():
         hy = y + stride
         for half in (-1, 1):  # cloven hooves
@@ -289,6 +520,10 @@ def shorten_legs(z):
     return LEG_FOOT + (z - LEG_FOOT) * (LEG_TOP - LEG_DROP - LEG_FOOT) / (LEG_TOP - LEG_FOOT)
 
 
+def in_head(co):
+    return co.z > 1.8 and head_local(co)[0] > -0.06
+
+
 def build():
     b = Parts()
     torso(b)
@@ -296,9 +531,10 @@ def build():
         leg(b, name)
     head(b)
     tail(b)
-    fused = b.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5)
+    fused = b.fuse(voxel=HEAD_VOXEL, smooth=5, smooth_factor=0.5)
     fur_displace(fused)
-    fused = decimate(fused, BODY_TRIS)
+    fused = decimate(fused, BODY_TRIS, keep=in_head)
+    print("HEAD_TRIS", sum(len(f.verts) - 2 for f in fused.faces if in_head(f.calc_center_median())))
     # keep the dark mane (tagged before fusing), repaint the rest of the coat
     col = fused.loops.layers.color["Col"]
     mane = {f for f in fused.faces if sum(l[col][0] for l in f.loops) / len(f.loops) < 0.5}
@@ -320,7 +556,7 @@ def build():
 def render_head(path):
     scene = bpy.context.scene
     cam = scene.camera
-    target = HEAD + Vector((0, -0.08, -0.03 - LEG_DROP))
+    target = hp(0.4) - Vector((0, 0, LEG_DROP))
     cam.location = target + Vector((0.45, -0.5, 0.15))
     cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
     out = Path(path)

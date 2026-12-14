@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
 SKIN = (0.29, 0.24, 0.205)       # dark brownish grey
@@ -415,6 +416,16 @@ def build():
     nh.ground_to_zero(obj)
     return obj
 
+
+# Face (2026-12 face rework, nh_face_post): the face was already modelled (brow, lips, slit
+# nostrils on top, cupped ears, tusks); only the bead eye is replaced by a small, deep-set eye
+# with heavy upper and lower lids under the brow (sculpture restorations; hippo-like face).
+FACE = dict(
+    drop=[((0.108, -0.986, 0.59), 0.045)],
+    eye=dict(at=(0.11, -0.988, 0.592), out=(1, -0.25, 0.3), r=0.0155, sink=0.5, lid=0.25, brow=0.35, bulge=0.1,
+             iris=(0.14, 0.09, 0.05), skin=(0.30, 0.24, 0.21)),
+)
+fp.hook(FACE)
 
 if __name__ == "__main__":
     nh.run(build, "MoeritheriumLyonsi", ground=(0.40, 0.38, 0.27), views=((35, 22), (-90, 6), (20, 60), (0, 8)))

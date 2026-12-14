@@ -19,6 +19,7 @@ Unknown dimorphism. Adult.
 - Digitigrade, 4-5 toes with claws; legs moderately long (cursorial).
 - Long tail (~0.45-0.5 of head+body), carried low with an upturned end in restorations.
 - Ears medium, upright, pointed-rounded.
+- **Face landmarks:** long, deep, blunt-ended muzzle with flat sides, nose leather as its front-most point, lips covering the lower jaw with the upper canines showing; zygomatic cheeks behind the eyes; eyes mid-skull, a little forward; pointed ears; living analog wolf; refs: H. horridus skull, Bogdanov H. gigas restoration, wolf portraits
 
 ## 6. Surface
 Short fur; no geometry-level features; skin bake.
@@ -41,3 +42,7 @@ Hypercarnivore with three pairs of shearing carnassials; hunted horses, oreodont
 
 ## 11. Data problems
 None. mapHip/leg fields updated.
+
+## Model log
+- 2026-12-13 face rework: dog-like face: eyes set in carved orbits with lids under a brow, nose leather with side nostrils, long lip line, cupped pointed ears turned forward; face 1/0 -> 1.5/1.5
+- 2026-12-14 face pass 2: deeper, narrower muzzle staying deep to a blunt end, flews set behind the nose, mild carved stop, cheeks, larger more forward eyes, canines visible below the lip; face 1.5 -> 2

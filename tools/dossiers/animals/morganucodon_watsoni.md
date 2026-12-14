@@ -45,3 +45,9 @@ Insectivore (sharp triconodont teeth), probably endothermic; lived on islands of
 - Group, ages, map fields: OK.
 
 - 2026-12-13: sizeCm 10 kept (head-and-body length; the tail is only partly known, total maybe ~15 cm) - coordinator decision.
+
+## Face (Mammal faces rule, 2026-12-13)
+References: Morganucodon.svg (skull lateral + dorsal, Commons), Restored_skull_of_Morganucodon_oehleri.jpg (CT skull, dorsal/lateral), Wikipedia life restoration (side); living analogues Suncus etruscus (Commons Suncus_etruscus.jpg, head-on) and Crocidura russula (Commons Crocidura_russula_2601.jpg, front three-quarter).
+Landmarks (skull/shrews): long, low skull; rostrum ~half the skull length, narrow and tapering in dorsal view with a gently sloping nasal line; premaxilla/nose pad overhangs the dentary tip slightly; dentary long and slender reaching nearly to the tip (chin set back a few mm); orbit at mid-skull, eye small (inferred ~2 mm), just behind the base of the snout; zygomatic arches flare behind the orbit; external ear small, rounded, low behind the eye and largely in the fur (inferred from shrews); long vibrissae from whisker pads on the sides of the snout; small pink rhinarium with lateral nostrils; mouth line low on the side of the snout from below the eye to behind the nose pad.
+Old model face scored 1: big round pink ears standing up (rat-like), ball nose pad, tube snout with no chin or lip line, bead eyes.
+Face round 1 (2 after): head fused separately at a finer voxel (0.0060 vs body 0.0105) with a rostrum that slopes and tapers to an overhanging tip (nose pad front y -0.343), a slimmer lower jaw ending ~0.021 behind it, whisker pads, a lip groove + dark lip line; flush nose pad 0.0042x0.0028x0.0038 with two side nostrils (was a 0.0048 ball); eyes r 0.0034 via nh.eye (black iris, catchlight, sunk, no lid); ears 0.0095x0.0105 lying low and back against the head (were 0.012 discs standing up); 8 whiskers per side in three rows (were 5).

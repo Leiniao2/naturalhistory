@@ -2212,7 +2212,7 @@
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
       "prey": ["Crustacean", "Foraminifer"],
-      "sizeCm": 20,
+      "sizeCm": 14,
       "startingPopulation": 200,
       "playable": true,
       "model": "Models/Species/Asteroceras",
@@ -2224,7 +2224,7 @@
         { "gene": "vision_acuity", "expression": 0.6 },
         { "gene": "carnivory", "expression": 0.6 }
       ],
-      "description": "The 'star ammonite' of the Early Jurassic seas, about 195 million years ago. Its loosely coiled shell, up to 20 cm across, has bold straight ribs and a sharp keel flanked by two grooves. Gas-filled chambers kept it buoyant while the animal hunted small prey with its arms. Its fossils are so common at Lyme Regis that a whole rock zone is named after it."
+      "description": "The 'star ammonite' of the Early Jurassic seas, about 195 million years ago. Its loosely coiled shell, usually about 14 cm and up to 20 cm across, has bold straight ribs and a sharp keel flanked by two grooves. Gas-filled chambers kept it buoyant while the animal hunted small prey with its arms. Its fossils are so common at Lyme Regis that a whole rock zone is named after it."
     },
     {
       "id": "nipponites_mirabilis",
@@ -3769,7 +3769,7 @@
         { "gene": "carnivory", "expression": 0.8 },
         { "gene": "vision_acuity", "expression": 0.6 }
       ],
-      "description": "A giant ichthyosaur of the Late Triassic, about 15 metres long, with a deep, rounded body, a long narrow snout and four long, narrow flippers. Dozens of skeletons lie together in Nevada's Berlin-Ichthyosaur State Park, and it is Nevada's state fossil. Unlike later, dolphin-shaped ichthyosaurs it had only a gentle bend in its tail, and adults seem to have had few or no teeth."
+      "description": "A giant ichthyosaur of the Late Triassic, about 15 metres long, with a deep, rounded body, a long narrow snout and four long, narrow flippers. Dozens of skeletons lie together in Nevada's Berlin-Ichthyosaur State Park, and it is Nevada's state fossil. Unlike later, dolphin-shaped ichthyosaurs it had only a gentle bend in its tail, and finds from 2022 show that even adults had large cutting teeth for tackling big prey."
     },
     {
       "id": "shonisaurus_sikanniensis",
@@ -3805,7 +3805,7 @@
       "lastAge": "Jurassic",
       "habitats": ["Plain", "Hill", "Wetland"],
       "diet": "Carnivore",
-      "prey": ["Early beetle", "Beetle", "Cockroach", "Bristletail", "Silverfish", "Scorpionfly", "Earwig"],
+      "prey": ["Early beetle", "Beetle", "Cockroach", "Bristletail", "Silverfish", "Scorpionfly", "Earwig", "triamyxa_coprolithica"],
       "sizeCm": 10,
       "startingPopulation": 2000,
       "playable": true,
@@ -4068,7 +4068,7 @@
       "commonName": "Sinodelphys",
       "scientificName": "Sinodelphys szalayi",
       "kingdom": "Animalia",
-      "group": "Early metatherian",
+      "group": "Eutherian mammal",
       "firstAge": "Cretaceous",
       "lastAge": "Cretaceous",
       "habitats": [
@@ -4104,7 +4104,7 @@
           "expression": 0.7
         }
       ],
-      "description": "A mouse-sized climber from the 125-million-year-old Yixian Formation of Liaoning, China, about 15 cm long with its tail, preserved with traces of fur. Its ankle and foot bones are those of a tree-climber, and its teeth mark it as one of the earliest metatherians, the line that leads to opossums, kangaroos and the other marsupials. It probably hunted insects among the branches."
+      "description": "A mouse-sized climber from the 125-million-year-old Yixian Formation of Liaoning, China, about 15 cm long with its tail, preserved with traces of fur. Its ankle and foot bones are those of a tree-climber. It was first described as one of the earliest metatherians, the line that leads to the marsupials, but a 2018 study showed it to be an early eutherian, on the side of the placental mammals. It probably hunted insects among the branches."
     },
     {
       "id": "trichonympha_campanula",
@@ -5160,7 +5160,7 @@
         { "gene": "reproduction_rate", "expression": 0.7 },
         { "gene": "heat_tolerance", "expression": 0.5 }
       ],
-      "description": "A large fusulinid from the Early Permian, about 285 million years ago, described in 1937 from the Glass Mountains of West Texas. Its chambered calcite test, about a centimetre long, is a long, nearly cylindrical spindle with a straight middle and blunt ends, and its septa are folded into deep, regular flutes. This single-celled foraminifer lived on warm, shallow sea floors, probably with algae in its cell; today it is often placed in the genus Chalaroschwagerina."
+      "description": "A large fusulinid from the Early Permian, about 285 million years ago, described in 1937 from the Glass Mountains of West Texas. Its chambered calcite test, about a centimetre long, is a large, inflated spindle with convex sides and bluntly rounded ends, and its septa are folded into deep, regular flutes. This single-celled foraminifer lived on warm, shallow sea floors, probably with algae in its cell; today it is often placed in the genus Chalaroschwagerina."
     },
     {
       "id": "schwagerina_hessensis",
@@ -5186,7 +5186,7 @@
         { "gene": "reproduction_rate", "expression": 0.7 },
         { "gene": "heat_tolerance", "expression": 0.5 }
       ],
-      "description": "A fusulinid named after the Hess Limestone of the Glass Mountains, West Texas, where its shells crowd Early Permian beds about 285 million years old. Its inflated, spindle-shaped test is under a centimetre long, with more pointed ends than its relatives and a thick, honeycomb-textured wall. Like other schwagerinids it is an index fossil: geologists use it to date and correlate Permian rocks across the American Southwest."
+      "description": "A fusulinid named after the Hess Limestone of the Glass Mountains, West Texas, where its shells crowd Early Permian beds about 285 million years old. Its elongate, spindle-shaped test is under a centimetre long, with more pointed ends than its relatives and a thick, honeycomb-textured wall. Like other schwagerinids it is an index fossil: geologists use it to date and correlate Permian rocks across the American Southwest."
     },
     {
       "id": "schwagerina_crassitectoria",
@@ -5404,7 +5404,7 @@
       "mapStyle": "Ground",
       "mapDefense": "Scatter",
       "mapLegs": 3,
-      "mapHip": 0.39,
+      "mapHip": 0.27,
       "colonySize": 3,
       "genes": [
         { "gene": "decomposition", "expression": 0.7 },
@@ -6553,7 +6553,7 @@
       "model": "Models/Species/SmilodonPopulator",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.34,
+      "mapHip": 0.37,
       "mapGait": "Run",
       "colonySize": 1,
       "genes": [
@@ -7475,6 +7475,7 @@
       "playable": true,
       "model": "Models/Species/Burgessochaeta",
       "mapStyle": "Swim",
+      "mapUndulate": true,
       "colonySize": 4,
       "genes": [
         { "gene": "burrowing", "expression": 0.4 },
@@ -9544,7 +9545,7 @@
       "habitats": ["Rainforest", "Wetland"],
       "diet": "Carnivore",
       "prey": ["Roachoid", "Silverfish", "Early holometabolan", "Bristletail"],
-      "sizeCm": 1.5,
+      "sizeCm": 1.2,
       "startingPopulation": 8000,
       "playable": true,
       "model": "Models/Species/Weygoldtina",
@@ -14311,7 +14312,9 @@
       "mapStyle": "Ground",
       "mapGait": "Run",
       "mapLegs": 2,
-      "mapHip": 0.47,
+      "mapHip": 0.38,
+      "mapLegFront": 0.4,
+      "mapLegRear": 0.87,
       "colonySize": 2,
       "genes": [
         { "gene": "herbivory", "expression": 0.85 },
@@ -14336,7 +14339,7 @@
       "model": "Models/Species/ToxodonPlatensis",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.38,
+      "mapHip": 0.34,
       "colonySize": 1,
       "genes": [
         { "gene": "herbivory", "expression": 0.9 },
@@ -15851,7 +15854,7 @@
       "habitats": ["SaltWater"],
       "diet": "Carnivore",
       "prey": ["Crustacean", "Belemnite", "nipponites_mirabilis"],
-      "sizeCm": 30,
+      "sizeCm": 60,
       "startingPopulation": 400,
       "playable": true,
       "model": "Models/Species/Ichthyornis",
@@ -15871,7 +15874,7 @@
         { "gene": "vision_acuity", "expression": 0.75 },
         { "gene": "swimming_speed", "expression": 0.4 }
       ],
-      "description": "A gull-sized seabird about 30 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago. It looked much like a tern but still had sharp, curved teeth in its jaws, a mix of ancient and modern features that made it a key link between dinosaurs and modern birds. A strong, fast flier, it nested in colonies and dived for fish."
+      "description": "A gull-sized seabird about 24 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago. It looked much like a tern but still had sharp, curved teeth in its jaws, a mix of ancient and modern features that made it a key link between dinosaurs and modern birds. A strong, fast flier, it nested in colonies and dived for fish."
     },
     {
       "id": "leaellynasaura_amicagraphica",
@@ -21467,7 +21470,7 @@
         { "gene": "reproduction_rate", "expression": 0.6 },
         { "gene": "decomposition", "expression": 0.4 }
       ],
-      "description": "One of the last trilobites, from the Early Carboniferous seas of Europe about 340 million years ago, when only a single family of these once dominant arthropods survived. It was a small, oval trilobite about 3 centimetres long with a bulging central head lobe, large crescent-shaped eyes, nine body segments and a broad, rounded tail shield. It crawled over muddy sea floors picking up food particles, and could roll up into a ball when threatened."
+      "description": "One of the last trilobites, from the Early Carboniferous seas of Europe about 340 million years ago, when only a single order of these once dominant arthropods, the Proetida, survived. It was a small, oval trilobite about 3 centimetres long with a bulging central head lobe, large crescent-shaped eyes, nine body segments and a broad, rounded tail shield. It crawled over muddy sea floors picking up food particles, and could roll up into a ball when threatened."
     },
     {
       "id": "bojophlebia_prokopi",
@@ -21564,7 +21567,7 @@
         { "gene": "toxin_production", "expression": 0.6 },
         { "gene": "vision_acuity", "expression": 0.4 }
       ],
-      "description": "One of the oldest known centipedes, an early relative of today's long-legged house centipedes, from the Mazon Creek fossil beds of Illinois, about 309 million years old. About 4 centimetres long, it had a short body on fifteen pairs of very long, slender legs, long antennae and a pair of venomous fangs under its head. It ran swiftly over the forest floor and ambushed insects and other small invertebrates."
+      "description": "A Carboniferous centipede, an early relative of today's long-legged house centipedes, from the Mazon Creek fossil beds of Illinois, about 309 million years old. About 4 centimetres long, it had a short body on fifteen pairs of very long, slender legs, long antennae and a pair of venomous fangs under its head. It ran swiftly over the forest floor and ambushed insects and other small invertebrates."
     },
     {
       "id": "acanthotelson_stimpsoni",
@@ -22714,7 +22717,7 @@
       "prey": ["Insect"],
       "tags": ["Burrower"],
       "mainDiet": "Herbivore",
-      "sizeCm": 10,
+      "sizeCm": 15,
       "startingPopulation": 6000,
       "playable": true,
       "model": "Models/Species/Kryptobaatar",
@@ -22733,7 +22736,7 @@
         { "gene": "reproduction_rate", "expression": 0.8 },
         { "gene": "chemoreception", "expression": 0.6 }
       ],
-      "description": "A mouse-sized multituberculate about 10 centimetres long from the Late Cretaceous deserts of Mongolia. Multituberculates were the rodents of the dinosaur age, with gnawing front teeth and cheek teeth carrying rows of little cusps for grinding seeds and plants. Kryptobaatar probably sheltered in burrows from the heat and from predators."
+      "description": "A mouse-sized multituberculate about 15 centimetres long from the Late Cretaceous deserts of Mongolia. Multituberculates were the rodents of the dinosaur age, with gnawing front teeth and cheek teeth carrying rows of little cusps for grinding seeds and plants. Kryptobaatar probably sheltered in burrows from the heat and from predators."
     },
     {
       "id": "champsosaurus_laramiensis",
@@ -24742,7 +24745,7 @@
       "lastAge": "Jurassic",
       "habitats": ["SaltWater"],
       "diet": "Scavenger",
-      "sizeCm": 12,
+      "sizeCm": 10,
       "startingPopulation": 1500,
       "playable": true,
       "model": "Models/Species/Eryon",
@@ -24760,7 +24763,7 @@
         { "gene": "decomposition", "expression": 0.5 },
         { "gene": "burrowing", "expression": 0.3 }
       ],
-      "description": "A flat, broad lobster about 10-15 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of today's blind deep-sea lobsters. Its wide, almost rectangular shell had saw-toothed edges, and all its walking legs ended in pincers, the first pair long and slender. It crawled over the soft lagoon floor feeding on carcasses and small animals, and its tracks are sometimes found leading to its body."
+      "description": "A flat, broad lobster about 10 cm long from the Late Jurassic lagoons of southern Germany, about 150 million years ago, a relative of today's blind deep-sea lobsters. Its wide, almost rectangular shell had saw-toothed edges, and all its walking legs ended in pincers, the first pair long and slender. It crawled over the soft lagoon floor feeding on carcasses and small animals, and its tracks are sometimes found leading to its body."
     },
     {
       "id": "thecosmilia_trichotoma",
@@ -27293,7 +27296,7 @@
       "habitats": ["FreshWater", "Wetland", "Rainforest"],
       "diet": "Detritivore",
       "tags": ["Flyer"],
-      "sizeCm": 2,
+      "sizeCm": 4,
       "startingPopulation": 6000,
       "playable": true,
       "model": "Models/Species/Protereisma",
@@ -27714,7 +27717,7 @@
       "model": "Models/Species/UrsusMaritimus",
       "mapStyle": "Ground",
       "mapLegs": 2,
-      "mapHip": 0.41,
+      "mapHip": 0.36,
       "colonySize": 1,
       "mapAttack": "Pounce",
       "mapDefense": "Rear",
@@ -27906,7 +27909,7 @@
       "model": "Models/Species/StruthioCamelus",
       "mapStyle": "Ground",
       "mapLegs": 1,
-      "mapHip": 0.44,
+      "mapHip": 0.31,
       "colonySize": 3,
       "mapAttack": "Strike",
       "mapDefense": "Scatter",
@@ -28993,6 +28996,7 @@
       "playable": true,
       "model": "Models/Species/KenostrychusClementsi",
       "mapStyle": "Swim",
+      "mapUndulate": true,
       "colonySize": 4,
       "mapDefense": "Scatter",
       "attack": 2,
@@ -29189,7 +29193,7 @@
       "commonName": "Triamyxa",
       "scientificName": "Triamyxa coprolithica",
       "kingdom": "Animalia",
-      "group": "Early beetle",
+      "group": "Beetle",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["Wetland", "Rainforest"],
@@ -29202,7 +29206,7 @@
       "mapStyle": "Ground",
       "mapDefense": "Hide",
       "mapLegs": 3,
-      "mapHip": 0.16,
+      "mapHip": 0.18,
       "colonySize": 5,
       "attack": 1,
       "defense": 2,
@@ -29214,7 +29218,7 @@
         { "gene": "armor_thickness", "expression": 0.4 },
         { "gene": "chemoreception", "expression": 0.4 }
       ],
-      "description": "A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago. It was found perfectly preserved inside a fossil dropping, probably from the small dinosaur relative Silesaurus, which swallowed it by accident with its food. Short, very rounded and shiny, it probably grazed on algae on wet ground at the water's edge, like its living relatives."
+      "description": "A tiny beetle, under 2 millimetres long, from the Late Triassic of Poland, about 230 million years ago. It was found perfectly preserved inside a fossil dropping, probably from the small dinosaur relative Silesaurus, which swallowed it by accident with its food. Slender and spindle-shaped, tapering to a point behind, it probably grazed on algae on wet ground at the water's edge, like its living relatives."
     },
     {
       "id": "saurichthys_curionii",
@@ -31176,7 +31180,7 @@
         { "gene": "armor_thickness", "expression": 0.4 },
         { "gene": "hibernation", "expression": 0.4 }
       ],
-      "description": "The oldest known land snail, from the coal-swamp forests of Joggins, Nova Scotia, about 310 million years ago. Its barrel-shaped shell was only about a centimetre tall, with seven rounded whorls crossed by fine ribs. Its shells turn up inside the hollow stumps of fallen giant club-moss trees, together with early reptiles and millipedes, and Charles Darwin cited it as proof that the coal forests grew on dry land."
+      "description": "The oldest known land snail, from the coal-swamp forests of Joggins, Nova Scotia, about 310 million years ago. Its barrel-shaped shell was only about a centimetre tall, with up to nine rounded whorls crossed by fine ribs. Its shells turn up inside the hollow stumps of fallen giant club-moss trees, together with early reptiles and millipedes, and Charles Darwin cited it as proof that the coal forests grew on dry land."
     },
     {
       "id": "pleurotomaria_anglica",
@@ -32166,10 +32170,11 @@
       "habitats": ["Plain", "Hill"],
       "diet": "Herbivore",
       "tags": ["Flyer", "Burrower"],
-      "sizeCm": 3.5,
+      "sizeCm": 3,
       "startingPopulation": 1000000,
       "playable": true,
       "model": "Models/Species/PeriodicalCicada",
+      "flightModel": "Models/Species/PeriodicalCicadaFlight",
       "mapStyle": "Swarm",
       "colonySize": 10,
       "wingBeat": 10,
@@ -32186,7 +32191,7 @@
         { "gene": "group_defense", "expression": 0.7 },
         { "gene": "flight_capability", "expression": 0.6 }
       ],
-      "description": "A black, red-eyed cicada of the forests of eastern North America, about 3.5 cm long, with orange-veined wings. Its nymphs live underground for exactly 17 years, sucking sap from tree roots, then crawl out together in the same spring by the million. The males' deafening chorus fills the woods for a few weeks; predators gorge themselves but cannot eat them all, and the next generation goes underground for another 17 years."
+      "description": "A black, red-eyed cicada of the forests of eastern North America, about 3 cm long, with orange-veined wings. Its nymphs live underground for exactly 17 years, sucking sap from tree roots, then crawl out together in the same spring by the million. The males' deafening chorus fills the woods for a few weeks; predators gorge themselves but cannot eat them all, and the next generation goes underground for another 17 years."
     },
     {
       "id": "lucanus_cervus",
@@ -33147,7 +33152,7 @@
       "commonName": "Rosamygale",
       "scientificName": "Rosamygale grauvogeli",
       "kingdom": "Animalia",
-      "group": "Tarantula",
+      "group": "Mygalomorph spider",
       "firstAge": "Triassic",
       "lastAge": "Triassic",
       "habitats": ["Wetland", "Plain", "Steppe"],
@@ -33160,7 +33165,7 @@
       "model": "Models/Species/RosamygaleGrauvogeli",
       "mapStyle": "Ground",
       "mapLegs": 4,
-      "mapHip": 0.26,
+      "mapHip": 0.22,
       "colonySize": 3,
       "mapAttack": "Strike",
       "mapDefense": "Rear",
@@ -33390,7 +33395,7 @@
       "lastAge": "",
       "habitats": ["Desert", "Steppe", "Savanna"],
       "diet": "Carnivore",
-      "prey": ["Roachoid", "Cockroach", "Silverfish", "Bristletail", "Early holometabolan", "Early insect", "Holometabolous", "Termite", "Grasshopper", "Cricket", "Mantis", "True bug", "Cicada", "Stonefly", "Earwig", "Trigonotarbid", "Whip spider", "Mesothele spider", "Tarantula", "Cobweb spider", "Jumping spider", "Orb-weaver spider", "leiurus_quinquestriatus", "latzelia_primordialis", "phrynosoma_cornutum", "xianglong_zhaoi", "megachirella_wachtleri", "Titanopteran", "protereisma_permianum"],
+      "prey": ["Roachoid", "Cockroach", "Silverfish", "Bristletail", "Early holometabolan", "Early insect", "Holometabolous", "Termite", "Grasshopper", "Cricket", "Mantis", "True bug", "Cicada", "Stonefly", "Earwig", "Trigonotarbid", "Whip spider", "Mesothele spider", "Tarantula", "Cobweb spider", "Jumping spider", "Orb-weaver spider", "leiurus_quinquestriatus", "latzelia_primordialis", "phrynosoma_cornutum", "xianglong_zhaoi", "megachirella_wachtleri", "Titanopteran", "protereisma_permianum", "Mygalomorph spider"],
       "sizeCm": 6,
       "startingPopulation": 3000,
       "playable": true,
@@ -33424,7 +33429,7 @@
       "lastAge": "",
       "habitats": ["Desert", "Steppe", "Plain"],
       "diet": "Carnivore",
-      "prey": ["Roachoid", "Cockroach", "Silverfish", "Bristletail", "Early holometabolan", "Early insect", "Holometabolous", "Termite", "Grasshopper", "Cricket", "Mantis", "True bug", "Cicada", "Stonefly", "Earwig", "Trigonotarbid", "Whip spider", "Mesothele spider", "Tarantula", "Cobweb spider", "Jumping spider", "Orb-weaver spider", "leiurus_quinquestriatus", "latzelia_primordialis", "Titanopteran", "protereisma_permianum"],
+      "prey": ["Roachoid", "Cockroach", "Silverfish", "Bristletail", "Early holometabolan", "Early insect", "Holometabolous", "Termite", "Grasshopper", "Cricket", "Mantis", "True bug", "Cicada", "Stonefly", "Earwig", "Trigonotarbid", "Whip spider", "Mesothele spider", "Tarantula", "Cobweb spider", "Jumping spider", "Orb-weaver spider", "leiurus_quinquestriatus", "latzelia_primordialis", "Titanopteran", "protereisma_permianum", "Mygalomorph spider"],
       "tags": ["Burrower"],
       "sizeCm": 6,
       "startingPopulation": 3000,
@@ -33558,7 +33563,7 @@
       "habitats": ["Rainforest", "Wetland", "FreshWater"],
       "diet": "Carnivore",
       "prey": ["Insect", "Dragonfly"],
-      "sizeCm": 15,
+      "sizeCm": 46,
       "startingPopulation": 800,
       "playable": true,
       "model": "Models/Species/LongipteryxChaoyangensis",
@@ -34472,7 +34477,7 @@
         { "gene": "climbing", "expression": 0.5 },
         { "gene": "chemoreception", "expression": 0.5 }
       ],
-      "description": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. Its lineage survived the great Permian extinction into the Triassic."
+      "description": "A slender wingless insect of the coal forests, up to 3 cm long with a single long tail filament and no side tails. Like a bristletail it had a humped back and long feelers next to its mouth, but it still carried small leg-like stubs under every segment of its abdomen, a relic of its many-legged ancestors. It probably climbed among horsetails and ferns nibbling spores and plant debris. The genus Dasyleptus survived the great Permian extinction into the Triassic."
     },
     {
       "id": "lepisma_saccharinum",
@@ -34917,6 +34922,7 @@
       "startingPopulation": 200000,
       "playable": true,
       "model": "Models/Species/GreatRedSedge",
+      "flightModel": "Models/Species/GreatRedSedgeFlight",
       "mapStyle": "Swarm",
       "colonySize": 8,
       "wingBeat": 8,
@@ -35115,7 +35121,7 @@
       "diet": "Carnivore",
       "prey": ["Bee", "Social wasp", "Fly", "Grasshopper"],
       "tags": ["Flyer"],
-      "sizeCm": 5.5,
+      "sizeCm": 4.5,
       "startingPopulation": 5000,
       "playable": true,
       "model": "Models/Species/GiantRobberFly",
@@ -35135,7 +35141,7 @@
         { "gene": "flight_capability", "expression": 0.9 },
         { "gene": "toxin_production", "expression": 0.6 }
       ],
-      "description": "One of the largest robber flies in the world, about 5-6 cm long: a black, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous."
+      "description": "One of the largest robber flies in the world, about 3-5 cm long: a grey-dusted, bristly fly with huge eyes, a beard of stiff bristles and strong spiny legs, living in the dry steppes and semi-deserts of Central Asia and nearby lands. It waits on a perch, darts out to snatch big insects such as grasshoppers, dragonflies, wasps and bees in mid-air, and stabs them with its short beak, injecting saliva that paralyses them and dissolves their insides. Robber flies have hunted on the wing since the Cretaceous."
     },
     {
       "id": "bombus_terrestris",

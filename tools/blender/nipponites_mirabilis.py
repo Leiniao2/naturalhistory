@@ -29,14 +29,14 @@ IVORY = (0.88, 0.82, 0.68)
 RIB_DARK = (0.60, 0.47, 0.33)
 RUST = (0.62, 0.34, 0.17)
 
-SIDES = 8
-CORE_TURNS = 2.0
-CORE_R0, CORE_R1 = 0.04, 0.28   # open planispiral, radius per turn grows faster than the tube
-BALL_R0, BALL_R1 = 0.38, 0.56   # meander distance from the centre
+SIDES = 12
+CORE_TURNS = 1.6
+CORE_R0, CORE_R1 = 0.025, 0.12   # open planispiral, radius per turn grows faster than the tube
+BALL_R0, BALL_R1 = 0.24, 0.36   # meander distance from the centre
 HALF_ARMS = 7.5                 # ends half-way through an arm, at the apex of a bottom bend
 LAT = math.radians(50)          # how far the arms swing toward the poles
 ARM_STEP = 0.62                 # azimuth advance per arm (radians)
-TUBE_R0, TUBE_R1 = 0.012, 0.092
+TUBE_R0, TUBE_R1 = 0.03, 0.15
 TILT = math.radians(55)         # the meander's axis rolls over as it grows, so later bends cross earlier ones
 
 
@@ -80,7 +80,7 @@ def resample(pts):
         tan = (pts[j + 1] - pts[j]).normalized()
         r = TUBE_R0 + (TUBE_R1 - TUBE_R0) * (s / total) ** 0.85
         out.append((p, tan, r, s / total))
-        s += 0.011 + 0.33 * r
+        s += 0.005 + 0.11 * r
     p, tan = pts[-1], (pts[-1] - pts[-2]).normalized()
     out.append((p, tan, TUBE_R1, 1.0))
     return out
@@ -96,7 +96,7 @@ def shell():
         side = (side - tan * side.dot(tan)).normalized()   # parallel transport, no twist
         up = side.cross(tan)
         rib = i % 2 == 0 and w < 0.985
-        k = (1.05 if rib else 1.0) * (1.0 + 0.08 * nh.smoothstep(0.988, 1.0, w))
+        k = (1.09 if rib else 0.97) * (1.0 + 0.08 * nh.smoothstep(0.988, 1.0, w))
         band = nh.smoothstep(0.6, 0.95, math.sin(w * 70.0))
         base = nh.lerp(IVORY, RUST, 0.55 * band)
         ring, cols = [], []

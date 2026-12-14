@@ -22,6 +22,7 @@ from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import nh_cre_dino as dn  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 
 FUR = (0.20, 0.14, 0.10)
 FUR_LIGHT = (0.40, 0.31, 0.22)
@@ -51,14 +52,33 @@ def make():
 
     def crisp(mb, s):
         for sx in (1, -1):
-            mb.add(nh.ellipsoid((sx * 0.075, hb.y + 0.02, hb.z + 0.075), (0.022, 0.01, 0.026), subdivisions=2), FUR)
+            # (ears, eyes and nose: FACE_PASS below)
             # big blunt canines
             p = Vector((sx * 0.028, hb.y - 0.168, hb.z - 0.05))
             mb.add(cc.curved_cone(p, p + Vector((0, -0.004, -0.02)), p + Vector((0, 0.0, -0.035)), 0.008), cc.TOOTH)
-        mb.add(nh.ellipsoid((0, hb.y - 0.197, hb.z - 0.033), (0.022, 0.012, 0.016), subdivisions=2), NOSE)
     s.crisp = crisp
     return s
 
+
+# Face (2026-12 face rework), model units after the build. Restorations show an opossum-like,
+# short-snouted, robust face; closest living relative's face: the Virginia opossum (pointed
+# pinkish nose pad with side nostrils, dark-ringed eyes set in the side under a low brow, thin
+# rounded dark ears, a pale face, long whiskers). Old bead eyes are dropped.
+FACE_PASS = dict(
+    drop=[((0.058, -0.52, 0.298), 0.026)],
+    eye=dict(at=(0.06, -0.52, 0.30), out=(1, -0.3, 0.4), r=0.0125, sink=0.45, lid=0.2, brow=0.4, bulge=0.15,
+             iris=(0.05, 0.035, 0.03), skin=FACE, ring=(0.22, 0.16, 0.12), ring_r=2.6),
+    sculpt=[((0.0, -0.588, 0.262), (0.032, 0.022, 0.026), 0.004),               # nose pad mound
+            ((0.09, -0.45, 0.255), (0.03, 0.05, 0.035), 0.004, (1, 0, 0))],    # cheeks
+    nostrils=dict(at=(0.017, -0.595, 0.266), out=(0.7, -1, 0.2), r=0.006, depth=0.8),
+    lip=dict(path=[(-0.45, 0.214), (-0.5, 0.217), (-0.55, 0.223), (-0.585, 0.231), (-0.6, 0.236)], width=0.0035,
+             depth=0.0025, x_min=0.012, col=(0.12, 0.08, 0.07)),
+    paint=[((0.0, -0.594, 0.26), (0.03, 0.02, 0.026), (0.42, 0.27, 0.27))],
+    whiskers=[dict(at=(0.035, -0.565, 0.245), n=5, length=0.055, r=0.0009, col=(0.12, 0.10, 0.09), fan=0.8, droop=0.12)],
+    ears=[dict(base=(0.072, -0.385, 0.348), up=(0.6, 0.3, 1), open=(1, -0.5, 0.1), length=0.05, width=0.024,
+               cup=0.5, shape="round", coat=(0.12, 0.10, 0.09), inner=(0.32, 0.22, 0.22))],
+)
+fp.hook(FACE_PASS)
 
 if __name__ == "__main__":
     dn.run(make, "Didelphodon")

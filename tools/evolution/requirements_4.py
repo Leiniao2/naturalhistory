@@ -56,9 +56,11 @@ REVIEWED = {
     "vegavis_iaai>american_avocet": (["feathered_wings", "salt_glands"], ["patch_foraging"], [], ["distraction_display"]),
     "vegavis_iaai>phoenicopterus_roseus": (["filter_apparatus", "salt_glands"], ["colonial_nesting"], [], ["courtship_dance"]),
     "vegavis_iaai>metallura_tyrianthina": (["torpor", "structural_colour"], ["nectar_feeding_node"], [], ["leks"]),
-    # --- Mammals: the first metatherian ---
-    "repenomamus_giganticus>sinodelphys_szalayi": (["mammary_glands", "pouch"], [], [], ["nocturnal_refuge"]),
-    "sinodelphys_szalayi>thylacosmilus_atrox": (["pouch", "differentiated_teeth"], ["ambush_hunting"], [], ["stalking"]),
+    # --- Mammals: the first metatherian (Didelphodon, a stagodontid; Sinodelphys is now an early
+    # eutherian after Bi et al. 2018, linked from Juramaia) ---
+    "repenomamus_giganticus>didelphodon_vorax": (["mammary_glands", "pouch"], [], [], ["nocturnal_refuge"]),
+    "didelphodon_vorax>thylacosmilus_atrox": (["pouch", "differentiated_teeth"], ["ambush_hunting"], [], ["stalking"]),
+    "juramaia_sinensis>sinodelphys_szalayi": (["placenta", "cusped_molars"], [], [], ["nocturnal_refuge"]),
     # --- Placentals: the first placental and the stems of its orders ---
     "juramaia_sinensis>protungulatum_donnae": (["placenta", "cusped_molars"], ["omnivory_node"], [], []),
     "protungulatum_donnae>purgatorius_unio": (["placenta", "large_brain"], ["fruit_eating"], [], ["nocturnal_refuge"]),

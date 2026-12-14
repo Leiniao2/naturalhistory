@@ -33,6 +33,10 @@ SPEC = q.Spec(
                 color=(0.85, 0.72, 0.45))],
     coat=(0.47, 0.42, 0.36), back=(0.35, 0.31, 0.27), pale=(0.85, 0.82, 0.75), pale_amt=0.9,
     voxel=0.0085, max_tris=10000, ground=(0.32, 0.40, 0.24),
+    # face rework 2026-12-13 (nh_pal_quad opt-in face params): squirrel-like face, side eyes set in with lids, nose leather
+    eye_style="set", eye_fwd=0.15, eye_sink=0.45, lid=0.2, brow=0.4, iris=(0.07, 0.05, 0.04),
+    nose_pad=0.75, nostrils=0.2, nostril_style="side", lip=0.006, lip_corner=0.0, face_res=1,
+    ear_cup=0.6, ear_turn=30,
 )
 
 

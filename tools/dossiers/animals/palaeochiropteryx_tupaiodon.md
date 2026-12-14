@@ -20,6 +20,7 @@
 - Tail moderate, enclosed in a tail membrane; enlarged cochlea (echolocation).
 - Top view: Messel fossils (dorsal/ventral, wings partly spread). Side/front: inferred from
   living vespertilionids.
+- **Face landmarks (2026-12-14):** Face (Messel fossils and restorations; Myotis as look-alike): as Icaronycteris: simple pointed muzzle, dark bare nose, small eyes, tall oval ears with tragus.
 
 ## 6. Surface
 - Fur on body; naked membranes. Geometry: body, ears, membrane, finger bones.
@@ -45,3 +46,5 @@
 - r0: span/length 2.07 (real ~2.6-3), no index claw.
 - r1: half-span 0.8->1.06, chord 0.46->0.52 (stays short and broad), index_claw=True
   (opt-in in nh_pal_bat). Span/length 2.55. Tris 10452->10500.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes, muzzle blended into the brow, lip glands, dark nose + nostrils, lip line, tall cupped ears with tragus (builder cone ears shrunk away, bead eyes removed).

@@ -20,6 +20,7 @@
   elephant proportions); belly low. Head long and low, no trunk (tapir-like mobile upper lip),
   short tusks: upper pair pointing down, lower pair spade-like forward. Eyes and ears high on
   the head. Short tapering tail.
+- **Face landmarks (2026-12-14):** Face (sculpture restoration; skull; hippo/tapir-like): long low head, overhanging fleshy upper lip with slit nostrils on top, small eyes high under a low brow, small rounded ears high, short tusks.
 
 ## 6. Surface
 - Sleek, lightly wrinkled skin (inferred; normal map).
@@ -49,3 +50,5 @@
   high eyes and ears). No change. 12280 tris.
 
 - 2026-12-13: sizeCm 200 -> 230 (Wikipedia, typical M. lyonsi length); portrait prompt and newspecies copies updated.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): bead eye replaced by a small deep-set eye with upper and lower lids under the brow (rest already matched).

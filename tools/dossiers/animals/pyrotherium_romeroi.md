@@ -23,6 +23,7 @@
 - Small eyes, small rounded ears, short tail.
 - No top view found; width inferred from the barrel-bodied restoration and elephant/tapir
   relatives (width/length ~0.3).
+- **Face landmarks:** proboscidean-like face (convergent): domed forehead, small deep eyes under a heavy brow, a short drooping proboscis ending in a flared disc with front nostrils, upper flattened tusks forward and lower tusks below, lips under the trunk base, small rounded ears; refs: Bogdanov restoration, Deseado Formation restoration, P. macfaddeni skull reconstruction, MEF and Beneski skulls
 
 ## 6. Surface
 - Hairless, thick wrinkled skin (inferred). Normal-map skin; no geometry folds needed.
@@ -52,3 +53,4 @@
   change), longer lower head (head_len .42->.46, snout .45->.6, tilt +8), drooping short trunk,
   bigger flattened tusks moved out in front of the trunk (0.34/0.28 -> 0.42/0.32), skin noise
   0.7 -> 0.25. Verdict good; Unity showed an ambiguous image, so unverified in-game.
+- 2026-12-14 face pass: eyes set in orbits with lids under a brow (were beads), domed forehead, trunk tip turned forward-down with a disc and two nostrils, mouth line and lips, chin between the tusks, cupped round ears; face 0/1 -> 2

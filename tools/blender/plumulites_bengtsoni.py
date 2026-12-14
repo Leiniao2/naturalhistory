@@ -37,9 +37,9 @@ R = 0.20
 
 
 def axis(t):
-    """Body axis: y from front (-) to back (+), a gentle S-curve sideways."""
+    """Body axis: y from front (-) to back (+), straight at rest (the map's wriggle bends it)."""
     y = -LENGTH / 2 + LENGTH * t
-    return Vector((0.05 * math.sin(t * math.pi * 1.6), y, 0.0))
+    return Vector((0.0, y, 0.0))
 
 
 def width(t):

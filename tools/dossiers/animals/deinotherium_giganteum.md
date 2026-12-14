@@ -54,3 +54,18 @@ Browser (bilophodont teeth, refs/04); open woodland and forest edges; tusks prob
 
 ## 11. Data problems
 None found. sizeCm 700, ages, map fields and description agree with the sources.
+
+## Face
+Face rework 2026-12-14 (3 rounds). References: skull front (Commons "Deinotherium_giganteum_front.jpg": wide flat
+cranium, the two lower tusks hanging close together and nearly parallel), skull side (Commons "Deinotherium_giganteum_skull.JPG",
+"Deinotherium_skull.jpg": cranium ~2.5x as long as high, flat top, the mandibular symphysis bent ~90 deg down, tusks curving
+back), J. Gamazo restoration (side: long low head, small eye, trunk from the end of the rostrum) and an African elephant
+face portrait (front, skin and eye detail; closest living relative). Old head: a domed lump with a squared corner where a
+very fat trunk (base width ~0.39 of a ~0.56 wide head) started, bead eyes stuck on, no brow or mouth line; from the front
+the trunk hid the whole face and the tusks. New head: long low flat skull (cranium 0.57 wide x 0.45 high, flat-topped,
+one falling line nape -> rostrum), trunk root at the end of the rostrum, trunk slimmer than the face (radius 0.112 ->
+0.058 vs old 0.16 -> 0.073) and still short (tip just below the tusk bend), eyes carved into sockets under a soft brow
+ridge with lid rings (snapped onto the fused skin), mouth line cut back from the lip, upper and lower lip at the jaw bend,
+down-turned narrow chin carrying the tusks (bases 0.11 apart, tips 0.31 apart so both show beside the trunk from the
+front), ears a little larger (x1.5) and held off the neck so they read from the front. Face keeps extra triangles
+(decimation spares the face). Trunk length remains inferred.

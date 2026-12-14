@@ -38,11 +38,11 @@ SEGMENTS = 48             # lathe segments round the axis (before fusing)
 
 # Outer profile (y, r): fundus at +Y down the body, into the neck, flared lip; then the lip
 # rolls into the aperture and the cell surface closes the solid a little way inside.
-PROFILE = [
-    (0.66, 0.0), (0.645, 0.10), (0.60, 0.21), (0.52, 0.30), (0.40, 0.37), (0.24, 0.405),
-    (0.06, 0.40), (-0.12, 0.36), (-0.28, 0.29), (-0.42, 0.215), (-0.55, 0.165), (-0.66, 0.145),
-    (-0.75, 0.14), (-0.80, 0.16), (-0.825, 0.155), (-0.835, 0.135), (-0.825, 0.112),
-    (-0.80, 0.105), (-0.76, 0.10), (-0.745, 0.07), (-0.74, 0.035), (-0.738, 0.0),
+PROFILE = [   # pyriform: an oblong body tapering gradually into a broad neck (aperture ~0.45 of the width)
+    (0.66, 0.0), (0.645, 0.095), (0.60, 0.195), (0.52, 0.28), (0.40, 0.34), (0.24, 0.37),
+    (0.06, 0.37), (-0.12, 0.345), (-0.28, 0.30), (-0.42, 0.25), (-0.55, 0.208), (-0.66, 0.183),
+    (-0.75, 0.172), (-0.80, 0.186), (-0.825, 0.18), (-0.835, 0.16), (-0.825, 0.137),
+    (-0.80, 0.13), (-0.76, 0.125), (-0.745, 0.09), (-0.74, 0.045), (-0.738, 0.0),
 ]
 CELL_Y = -0.75            # profile points nearer the aperture than this (and inside) are cell
 

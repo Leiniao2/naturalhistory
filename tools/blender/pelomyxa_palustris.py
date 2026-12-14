@@ -3,10 +3,11 @@ Procedural low-poly Pelomyxa palustris, the giant mud amoeba (Amoebozoa, Archamo
 
 One big, plump, club-shaped cell that flows forward as a single mass (monopodial: no separate
 finger pseudopods). It lies on the mud, flattened underneath, broad and rounded in front and
-narrowing to a wrinkled, warty trailing uroid with small villi-like knobs. The leading end is a
+narrowing a little to a wrinkled trailing uroid that ends in a tuft of fine, non-motile
+hair-like villi. The leading end is a
 smooth, clear hyaline cap; the rest is dark grey-brown and opaque, crammed with swallowed sand and
-mud grains (angular, tan to near-black), many small pale nuclei and white glycogen bodies that
-show through the upper surface. Colour is in vertex colours (see nh_model).
+mud grains (dark specks), many small pale nuclei and glycogen bodies that show through the
+translucent grey-olive surface (colour only, nothing pokes through the membrane). Colour is in vertex colours (see nh_model).
 
 Usage:
   blender --background --python tools/blender/pelomyxa_palustris.py -- [--render out.png]
@@ -32,13 +33,13 @@ SEED = 7
 LENGTH = 1.0           # half-length along Y
 TOP = 0.36             # height of the dome above the centre
 BOTTOM = 0.17          # depth of the flattened underside below the centre
-TARGET_TRIS = 950      # the cell surface is decimated to about this
+TARGET_TRIS = 3200     # the cell surface is decimated to about this (fine enough for the speckled inclusions)
 
-BODY = (0.30, 0.26, 0.21)
-BODY_DARK = (0.17, 0.14, 0.11)
-MUD = (0.33, 0.27, 0.19)
-HYALINE = (0.80, 0.86, 0.84)
-UROID = (0.20, 0.16, 0.12)
+BODY = (0.46, 0.44, 0.33)
+BODY_DARK = (0.27, 0.25, 0.18)
+MUD = (0.40, 0.33, 0.21)
+HYALINE = (0.70, 0.76, 0.70)
+UROID = (0.30, 0.27, 0.19)
 NUCLEUS = (0.78, 0.76, 0.64)
 GLYCOGEN = (0.95, 0.94, 0.90)
 GRAINS = [(0.62, 0.53, 0.38), (0.48, 0.44, 0.38), (0.08, 0.07, 0.06), (0.40, 0.30, 0.18), (0.70, 0.66, 0.58)]
@@ -47,7 +48,7 @@ GRAINS = [(0.62, 0.53, 0.38), (0.48, 0.44, 0.38), (0.08, 0.07, 0.06), (0.40, 0.3
 def half_width(y):
     """Half-width of the club at y (-1 front .. +1 back): fat in front, tapering behind."""
     t = (y / LENGTH + 1.0) * 0.5  # 0 front, 1 back
-    return 0.46 + 0.05 * math.sin(t * math.pi) - 0.20 * t ** 1.6
+    return 0.42 + 0.04 * math.sin(t * math.pi) - 0.11 * t ** 1.6   # near-cylindrical (photo)
 
 
 def cap(y):
@@ -90,9 +91,14 @@ def make_cell():
         mud = noise.noise(co * 6.0 + Vector((3.0, 8.0, 1.0)))
         c = nh.lerp(c, MUD, max(0.0, mud) * 0.6)
         c = nh.lerp(c, UROID, rear(co.y) * 0.6)
+        # inclusions seen through the cell: dark sand grains, pale nuclei / glycogen bodies
+        sp = noise.noise(co * 38.0 + Vector((7.0, 2.0, 5.0)))
+        c = nh.lerp(c, (0.10, 0.09, 0.07), nh.smoothstep(0.38, 0.55, sp) * 0.8)
+        lt = noise.noise(co * 30.0 + Vector((1.0, 9.0, 3.0)))
+        c = nh.lerp(c, NUCLEUS, nh.smoothstep(0.42, 0.58, lt) * 0.7)
         # the clear hyaline front, with a hazy lighter band where it meets the granular mass
-        c = nh.lerp(c, nh.lerp(BODY, HYALINE, 0.35), (1.0 - nh.smoothstep(-0.62, -0.48, co.y)) * 0.6)
-        return nh.lerp(c, HYALINE, cap(co.y))
+        c = nh.lerp(c, nh.lerp(BODY, HYALINE, 0.35), (1.0 - nh.smoothstep(-0.70, -0.55, co.y)) * 0.5)
+        return nh.lerp(c, HYALINE, cap(co.y) * 0.85)
 
     return bm, color
 
@@ -134,46 +140,23 @@ def build():
                 return co, n
         return None
 
-    # villi-like knobs on the trailing uroid
-    for _ in range(18):
-        s = pick(0.60, 1.1, -0.3, 0.07)
-        if s is None:
+    # the uroid: a few low knobs, then a tuft of fine, non-motile hair-like villi at the rear tip
+    for _ in range(10):
+        sp_ = pick(0.55, 0.9, -0.3, 0.08)
+        if sp_ is None:
             continue
-        co, n = s
-        r = rng.uniform(0.028, 0.045)
-        mb.add(nh.uv_ellipsoid(tuple(co - n * r * 0.25), (r, r, r), segments=6, rings=4),
+        co, n = sp_
+        r = rng.uniform(0.022, 0.035)
+        mb.add(nh.uv_ellipsoid(tuple(co - n * r * 0.3), (r, r, r), segments=6, rings=4),
                nh.lerp(UROID, MUD, rng.random() * 0.6))
-
-    # swallowed sand and mud grains: angular, faceted, poking through the skin
-    for _ in range(24):
-        s = pick(-0.55, 0.75, 0.0, 0.08)
-        if s is None:
-            continue
-        co, n = s
-        r = rng.uniform(0.030, 0.060)
-        g = nh.ellipsoid((0, 0, 0), (r, r * rng.uniform(0.6, 1.0), r * rng.uniform(0.5, 0.8)), subdivisions=0)
-        nh.transform(g, Matrix.Translation(co - n * r * 0.35)
-                     @ Matrix.Rotation(rng.uniform(0, math.tau), 4, "Z")
-                     @ Matrix.Rotation(rng.uniform(0, math.tau), 4, "X"))
-        mb.add(g, rng.choice(GRAINS), smooth=False)
-
-    # many small pale nuclei
-    for _ in range(14):
-        s = pick(-0.55, 0.65, 0.2, 0.07)
-        if s is None:
-            continue
-        co, n = s
-        r = rng.uniform(0.032, 0.040)
-        mb.add(nh.uv_ellipsoid(tuple(co - n * r * 0.45), (r, r, r * 0.8), segments=7, rings=4), NUCLEUS)
-
-    # white glycogen bodies
-    for _ in range(18):
-        s = pick(-0.6, 0.7, 0.0, 0.05)
-        if s is None:
-            continue
-        co, n = s
-        r = rng.uniform(0.018, 0.026)
-        mb.add(nh.ellipsoid(tuple(co - n * r * 0.3), (r, r, r), subdivisions=0), GLYCOGEN)
+    tip = [(co, n) for co, n in surf if co.y > 0.86]
+    for _ in range(46):
+        co, n = rng.choice(tip)
+        d = (n + Vector((0, 0.8, 0))).normalized()
+        L = rng.uniform(0.05, 0.11)
+        bend = Vector((rng.uniform(-1, 1), 0, rng.uniform(-1, 1))) * 0.25
+        mb.add(nh.tube([co - n * 0.004, co + d * L * 0.5, co + (d + bend).normalized() * L],
+                       [0.007, 0.005, 0.0015], sides=4), nh.lerp(HYALINE, UROID, 0.3))
 
     return mb.to_object("Pelomyxa", roughness=0.45)
 

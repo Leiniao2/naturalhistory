@@ -19,7 +19,7 @@
 - Arboreal quadruped: legs long (shoulder height ~0.9-1.0 of trunk length), digits grasping.
 - Snout longer than later monkeys but short against other mammals; round braincase; forward
   orbits with postorbital closure; small round ears. Tail long, not prehensile (inferred).
-
+- **Face landmarks:** large forward-facing orbits with raised rims and a postorbital closure, a supraorbital bar (sagittal crest behind), moderately projecting muzzle (more than later catarrhines), narrow nasal aperture with small close nostrils, lips; small rounded ears low on the side of the head (living analog: macaque/howler); bare face assumed (N. Tamura restoration). Photos: Paris skull (front), NT restoration (side).
 ## 6. Surface
 - Fur (normal map only).
 
@@ -41,3 +41,6 @@
 ## 11. Data problems
 - None clear. Model log: 2026-12-13 rebuilt from a rodent/mustelid look to a monkey (legs +25 %,
   snout 0.6 -> 0.28 head units, forward eyes, round ears, hanging tail); good.
+
+## Model log
+- 2026-12-13 face rework: nh_pal_quad primate face (flat facial plate, short projecting muzzle, chin), eyes set in carved forward orbits with lid caps and rim under a supraorbital bar, small close forward nostrils, lip roll + mouth line, bare pinkish face, cupped C-shaped ears low on the head; face 0/0 -> 2/2; tris 8.6k -> 12.7k

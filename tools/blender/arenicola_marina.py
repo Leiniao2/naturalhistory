@@ -52,7 +52,7 @@ def color(t, s, up):
 
 def build():
     mb = nh.MeshBuilder()
-    ctrl = [(0, -0.6, 0), (0.05, -0.3, 0), (-0.04, 0.05, 0), (0.06, 0.35, 0), (0.0, 0.62, 0)]
+    ctrl = [(0, -0.6, 0), (0, -0.3, 0), (0, 0.05, 0), (0, 0.35, 0), (0, 0.62, 0)]  # straight at rest: the map's wriggle bends it (mapUndulate)
     body = aw.worm_body(mb, ctrl, radius,
                         SEG, color, sides=14, flat=(1.0, 0.92), pinch=0.08, per_seg=4)
     # rings: extra annuli are painted by the segment colours; parapodia + gills on the trunk

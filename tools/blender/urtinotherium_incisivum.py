@@ -33,18 +33,44 @@ SPEC = q.Spec(
     ear=0.28, ear_angle=18, eye=0.06, eye_pos=(0.28, -0.22, 0.08),
     tail_len=0.52, tail_r=0.045, tail_angle=-78, tail_tuft=0.03,
     # the full set of front teeth: tusk-like upper incisors under the overhanging lip
-    horns=[Horn(base=(0.06, -1.05, -0.43), direction=(0.05, -0.25, -1), length=0.19, radius=0.038,
+    horns=[Horn(base=(0.06, -1.1, -0.54), direction=(0.05, -0.25, -1), length=0.17, radius=0.038,
                 color=(0.88, 0.84, 0.72))],
     coat=(0.55, 0.45, 0.36), back=(0.43, 0.35, 0.28), pale=(0.68, 0.60, 0.50), pale_amt=0.6, skin=0.6, fur=0.3,
-    dark_legs=0.25, voxel=0.012, max_tris=20000, ground=(0.54, 0.50, 0.34),
+    dark_legs=0.25, voxel=0.012, max_tris=16000, ground=(0.54, 0.50, 0.34),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): rhino face, small eyes set in under a brow, side nostrils, prehensile upper lip, cupped pointed ears
+    eye_style="set", eye_sink=0.5, lid=0.25, iris=(0.12, 0.08, 0.05), nostril_style="side",
+    nostril_spread=1.7, nostril_z=0.55, nostril_back=0.2, lip=0.015, lip_corner=0.1,
+    lip_path=[(-0.33, -0.23), (-0.6, -0.33), (-0.85, -0.45), (-1.0, -0.53), (-1.12, -0.6), (-1.21, -0.62)], face_res=1, brow=0.6, nostrils=0.3,
+    lip_r=0.07, ear_cup=0.5, ear_shape="point", ear_turn=30,
 )
+
+
+def face(b, L):
+    """Rhinocerotoid face, inferred from Paraceratherium (Bogdanov restoration, AMNH skull): a straight nasal bridge ending in a
+    blunt overhang above the retracted nasal notch, a heavy prehensile upper lip hanging down in
+    front of the short lower lip with a pointed middle, and deep rounded cheeks over the jaw."""
+    c, h, k = L.s.coat, L.h, L.s.head_len
+    E = q.nh.ellipsoid
+    # nasal bridge: flat-topped, running straight from the forehead to the overhanging nasal tip
+    b.add(q.nh.tube([h(0, -0.36, 0.11), h(0, -0.65, 0.03), h(0, -0.93, -0.08)],
+                    [0.15 * k, 0.12 * k, 0.085 * k], sides=14, scale_xy=(1.15, 0.8)), c)
+    b.add(E(h(0, -1.0, -0.1), (0.12 * k, 0.1 * k, 0.075 * k)), c)
+    # the prehensile upper lip: a broad, deep mass in front of and below the notch, its middle
+    # drawn down into a blunt point over the lower lip
+    b.add(E(h(0, -1.08, -0.38), (0.18 * k, 0.15 * k, 0.17 * k)), c)
+    b.add(E(h(0, -0.98, -0.47), (0.16 * k, 0.15 * k, 0.1 * k)), c)
+    b.add(E(h(0, -1.2, -0.55), (0.07 * k, 0.08 * k, 0.1 * k)), c)
+    # the short lower lip, set back under the overhanging upper lip
+    b.add(E(h(0, -0.97, -0.63), (0.1 * k, 0.13 * k, 0.07 * k)), c)
+    # deep rounded cheeks over the jaw, behind and below the eye
+    for sx in (-1, 1):
+        b.add(E(h(sx * 0.17, -0.12, -0.27), (0.14 * k, 0.26 * k, 0.19 * k)), c)
 
 
 def extra(b, L):
     """The mobile, overhanging upper lip (a short prehensile muzzle) and the deep base of the neck."""
     s, c, h, k = L.s, L.s.coat, L.h, L.s.head_len
-    tip = L.snout_pt(1.0)
-    b.add(q.nh.ellipsoid(h(tip.x, tip.y - 0.06, tip.z - 0.05), (0.17 * k, 0.15 * k, 0.15 * k)), c)
+    face(b, L)
     # the neck is deep (dorsoventrally) at the base: a throat line running from the chest to the jaw
     d = s.depth
     p0 = L.sh + q.Vector((0, -d * 0.7, d * 0.1))
@@ -88,8 +114,12 @@ def extra(b, L):
 
 def surface(bm, L):
     """Heavy hide folds: neck-shoulder, girth (behind the elbow), flank (before the thigh),
-    neck wrinkles (leg wrinkles are left to the normal map)."""
+    neck wrinkles (leg wrinkles are left to the normal map). Face: the nasal notch."""
     s = L.s
+    # nasal notch: a deep hollow on each side under the nasal overhang, round the nostril, running
+    # back as a groove; the upper lip mass bulges below it
+    q.sculpt(bm, L, (0.18, -0.94, -0.2), (0.11, 0.16, 0.085), -0.08, axis=(1, 0, 0), res=1)
+    q.sculpt(bm, L, (0.18, -0.76, -0.21), (0.08, 0.17, 0.05), -0.035, axis=(1, 0, 0))
     sy, hy = L.sh.y, L.hp.y
     big, w = 0.02, 0.03
     q.skin_fold(bm, [(sy - 0.2, 1.54), (sy - 0.27, 1.24), (sy - 0.26, 0.95), (sy - 0.2, 0.82)], big, w, x_min=0.05)

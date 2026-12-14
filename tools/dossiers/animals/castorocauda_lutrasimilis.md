@@ -14,3 +14,8 @@
 
 ### Model result (4 rounds)
 r0: body stilted (belly clearance 0.20 of height), legs long, tail a constant-thickness slab joined by a thin neck. r1-r3: spine lowered 0.115 -> 0.095 with more sprawled elbows (clearance 0.11), trunk 12% wider/plumper, furred tail root fused into the hips, paddle rebuilt as a lens-section tube (thickness 0.24 of width) widening to half-width 0.098 (~body width at the hips) with a rounded tip. Tris 10.4k -> 10.1k.
+
+## 5b. Face landmarks
+- **Face landmarks (2026-12-14):** Face (Tamura restoration; river otter as look-alike): long tapering, slightly flattened muzzle; small eyes high on the side; tiny rounded ears low behind the eyes; broad dark nose pad with side nostrils; pale lips and chin; whiskers.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes under a low brow, dark nose pad + nostrils, lip line, pale chin, whisker pads + whiskers, cupped round ears (old ball eyes/nose/ear blobs removed).

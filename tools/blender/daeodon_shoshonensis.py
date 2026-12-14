@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_neo_quad as q  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 
 def head_extra(b, L):
     """Entelodont head: a deep lower jaw with small chin knobs, wide zygomatic arches with the
@@ -67,12 +68,31 @@ SPEC = q.Spec(
     leg_r=(0.085, 0.08), leg_taper=0.66, foot="hoof", stride=0.12,
     neck_len=0.3, neck_angle=-38, neck_r=(0.25, 0.21),
     head_len=0.7, head_r=(0.16, 0.23), snout_r=(0.065, 0.1), head_pitch=32, jaw=0.75, eye_u=0.45,
-    ears="point", ear_size=0.065, eye_t=0.3,
+    ears="none", ear_size=0.065, eye_t=0.3,   # ears: cupped shells from FACE
     tail_len=0.32, tail_r=0.025, tail_tuft=0.03, tail_droop=0.9,
     mane=0.0, extra=head_extra,
     coat=(0.30, 0.24, 0.19), dark=(0.16, 0.12, 0.10), pale=(0.48, 0.40, 0.32),
     mane_col=(0.14, 0.11, 0.09), shag=0.008, voxel=0.016, max_tris=7600,  # x2.6 in nh_neo_quad: ~20k LOD0
 )
+
+# Face (2026-12 face rework, nh_face_post; nh_neo_quad untouched), model units after the build.
+# Entelodont skull and restorations (Harder, Knight) with the wild boar as the living look-alike:
+# a long deep snout ending in a flat dark nose disc with forward nostrils, a long lip line
+# rising back to the cheek flanges, small deep-set eyes high on the skull under a heavy brow, and
+# erect pointed cupped ears. The builder's bead eyes and lids are dropped.
+FACE = dict(
+    drop=[((0.117, -0.958, 1.151), 0.075)],
+    eye=dict(at=(0.11, -0.96, 1.16), out=(1, -0.35, 0.3), r=0.026, sink=0.55, lid=0.25, brow=0.65, bulge=0.05,
+             iris=(0.14, 0.09, 0.05), skin=(0.30, 0.24, 0.19)),
+    sculpt=[((0.0, -1.385, 0.80), (0.05, 0.03, 0.065), 0.008)],                # nose disc rim
+    nostrils=dict(at=(0.02, -1.395, 0.80), out=(0.3, -1, -0.1), r=0.012, depth=0.8, shape=(0.8, 0.5, 0.65)),
+    lip=dict(path=[(-1.39, 0.775), (-1.33, 0.775), (-1.26, 0.78), (-1.19, 0.80), (-1.12, 0.83), (-1.06, 0.87)],
+             width=0.008, depth=0.008, x_min=0.03, col=(0.12, 0.09, 0.07)),
+    paint=[((0.0, -1.392, 0.80), (0.05, 0.02, 0.065), (0.12, 0.09, 0.08))],
+    ears=[dict(base=(0.12, -0.80, 1.40), up=(0.4, 0.25, 1), open=(1, -0.6, 0.1), length=0.11, width=0.04,
+               cup=0.5, shape="point", coat=(0.22, 0.17, 0.13), inner=(0.40, 0.30, 0.26))],
+)
+fp.hook(FACE)
 
 if __name__ == "__main__":
     q.main(SPEC)

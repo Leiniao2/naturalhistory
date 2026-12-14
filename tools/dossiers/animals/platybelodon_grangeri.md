@@ -74,3 +74,16 @@ dredging water plants. Habitats plains, steppe, wetland margins.
 - sizeCm 600 -> 380 (fixed; see 3).
 - Description "about 3 m tall" -> "about 2.2 m tall" (male shoulder height), + 9 translations (fixed).
 - Model shared by no other species id.
+
+## Face
+Refs: Platybelodon restoration (Commons "Platybelodon NT small.jpg", side/three-quarter), skulls (Commons
+"Platybelodon Skull.jpg", "Platybelodon NNHM.jpg", Hezheng Paleozoological Museum), Asian elephant face
+(Commons "Knie's Kinderzoo Rapperswil Elephas maximus", front). The skulls show a long, low cranium with the orbit
+above and behind the long tusk-bearing rostrum and the nasal opening high on the face, so the trunk root runs from
+the forehead down along the rostrum. Face rework (2026-12-14): low rounded crown and a forehead sloping straight
+into a broad, flat-fronted trunk root (no ledge; trunk rings fade out into the root); small almond eyes sunk in
+carved sockets under a hooded brow, with lid folds and darker wrinkled skin round them (EYE_AT y -0.79, ~1/3 down
+the head side, above and behind the tusk root); fleshy tusk sheaths round the upper tusks; cheeks over the jaw
+muscles and a mouth line; medium, rounded ears (scale 1.35 -> 1.12, root moved forward 5.5 cm) that flare out
+from the head (yaw 14 -> 24 deg) and swing out over the shoulder, with a rolled upper rim, so they show from the
+front as in Asian elephants. Free trunk and shovel jaw unchanged. Inferred: soft-tissue ear size/shape and eye.

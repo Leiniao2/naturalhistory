@@ -199,7 +199,7 @@ def fold_wing(mb, length, width, side, root, roof, venation, seed, offset=0.22, 
     """One wing folded roof-like along the back: its span runs back along +Y, its chord slopes
     from the midline ridge (the hind margin) down and out to the costal edge, `roof` degrees
     below the horizontal."""
-    chord = ik.ellipse_chord(width, offset=offset, tip_round=0.45, root=0.42, skew=0.05)
+    chord = ik.ellipse_chord(width, offset=offset, tip_round=0.6, root=0.18, skew=0.05)
     bm = ik.wing(length, chord, wing_col, nu=20, nv=7, vein_col=VEIN, vein_w=0.0019, clear=True,
                  venation=venation, seed=seed,
                  bend=lambda u, v: -bend * v * (1 - v) * math.sin(math.pi * min(1.0, u * 1.4)))
@@ -224,10 +224,11 @@ def build():
     # hind wings first, tucked under the forewings; forewings on top, their hind margins meeting
     # along the ridge over the back, the tips well past the abdomen
     for side in (1, -1):
-        fold_wing(mb, 0.54, 0.2, side, (side * 0.006, -0.09, zc + 0.075), 36, HIND_VEINS_FOLDED, 22 + side,
-                  offset=0.18, bend=0.02)
-        fold_wing(mb, 0.6, 0.18, side, (side * 0.004, -0.11, zc + 0.088), 40, FORE_VEINS, 21 + side,
-                  bend=0.02)
+        # a low roof (photos: wings held nearly flat, slightly tectiform), broad oval wings
+        fold_wing(mb, 0.54, 0.215, side, (side * 0.006, -0.09, zc + 0.072), 20, HIND_VEINS_FOLDED, 22 + side,
+                  offset=0.7, bend=0.02)
+        fold_wing(mb, 0.6, 0.205, side, (side * 0.004, -0.11, zc + 0.084), 24, FORE_VEINS, 21 + side,
+                  offset=0.75, bend=0.02)
     obj = mb.to_object("EasternDobsonfly", roughness=0.55)
     nh.ground_to_zero(obj)
     return obj

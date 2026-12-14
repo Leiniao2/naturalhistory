@@ -20,6 +20,7 @@
 - Trunk deepest over the thorax ~0.35 back; depth ~0.17-0.18 of length (mass check: 1.5 t at
   5 m gives ~0.175); long tail, narrow stock, fluke inferred from the ball vertebra.
 - Flattened forelimb flippers (steering); tiny hind limbs; no evidence for a dorsal fin.
+- **Face landmarks (2026-12-14):** Face (Dorudon skulls and mounts; restorations): as Basilosaurus: narrow toothed rostrum, nares set back on top, rising forehead, eyes high on the side under a shelf above the long gape, no external ears.
 
 ## 6. Surface
 - Smooth skin (inferred). Geometry: body, jaw, teeth, flippers, hind limbs, fluke.
@@ -49,3 +50,5 @@
 - 2026-12-12: depth 0.20 -> 0.17 of length (trunk deepest at 0.35), head 0.2 -> 0.17 with a
   narrower rostrum, smooth profile, 32 sides x 80 rings (nh_pal_whale opt-ins), voxel 0.012 ->
   0.010. Tris 12.3k -> 14.3k. Verdict improved, 2 rounds.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes raised under a supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line.

@@ -4,7 +4,7 @@ Procedural Protacarus crani (Early Devonian mite, Rhynie chert, Scotland) for ma
 One of the oldest known mites, under half a millimetre long, a soil-dwelling relative of
 today's primitive endeostigmatid mites that lived among the first land plants. A soft,
 egg-shaped, slightly flattened body with a shallow furrow behind the front shield, a small
-gnathosoma with chelicerae and palps in front, four pairs of fairly long, slender legs with
+gnathosoma with large chelicerae and palps in front, four pairs of short, stout legs with
 tiny claws, and a scatter of fine bristles. Modelled amber to rust-brown with darker leg
 joints. Built with nh_mite.py.
 
@@ -37,8 +37,8 @@ CHELICERA = (0.40, 0.20, 0.10)
 CLAW = (0.20, 0.10, 0.05)
 SETA = (0.92, 0.82, 0.66)
 
-HALF_LEN, WIDTH, HEIGHT = 0.5, 0.33, 0.21
-BODY_Z = 0.24
+HALF_LEN, WIDTH, HEIGHT = 0.5, 0.29, 0.24
+BODY_Z = 0.20
 FURROW_T = -0.34
 GLOSSY = mite.glossy(BODY, BODY_DARK, (0.95, 0.80, 0.62), amount=0.5)
 
@@ -66,24 +66,27 @@ def build():
                                          dz=lambda t: 0.02 * math.cos(t * 1.4)),
                      center_z=BODY_Z, belly=0.6, deform=deform)
     legs = [
-        mite.Leg(t=-0.72, length=0.48, angle=60, lift=0.22, radius=0.042, taper=0.4, tip_size=0.028),
-        mite.Leg(t=-0.48, length=0.42, angle=26, lift=0.20, radius=0.042, taper=0.4, tip_size=0.028),
-        mite.Leg(t=0.0, length=0.42, angle=-26, lift=0.19, radius=0.040, taper=0.4, tip_size=0.028, phi=-0.55),
-        mite.Leg(t=0.22, length=0.48, angle=-56, lift=0.18, radius=0.040, taper=0.4, tip_size=0.028, phi=-0.6),
+        # short, stout, six-segmented legs under the body (Hirst 1923 / Dunlop reconstructions);
+        # leg I reaches forward beside the gnathosoma like a feeler
+        mite.Leg(t=-0.70, length=0.42, angle=72, lift=0.10, radius=0.050, taper=0.45, tip_size=0.026, phi=-0.55, sides=7),
+        mite.Leg(t=-0.46, length=0.33, angle=30, lift=0.06, radius=0.052, taper=0.4, tip_size=0.026, phi=-0.75, sides=7),
+        mite.Leg(t=-0.05, length=0.33, angle=-28, lift=0.06, radius=0.050, taper=0.4, tip_size=0.026, phi=-0.8, sides=7),
+        mite.Leg(t=0.18, length=0.37, angle=-62, lift=0.06, radius=0.048, taper=0.4, tip_size=0.026, phi=-0.8, sides=7),
     ]
     back = Vector((0, 1, -0.05))
     setae = [
-        (0.92, 0.30, 0.40, (0.25, 1.0, 0.1), Vector((0, 0, -0.4))),
-        (0.85, 0.70, 0.32, (0.4, 1.0, 0.25), None),
-        (0.20, 0.20, 0.22, (1.0, 0.3, 0.2), None),
-        (-0.55, 1.05, 0.18, (0.4, 0.4, 0.8), back),
-        (0.0, 1.15, 0.14, None, back),
-        (0.45, 1.10, 0.14, None, back),
+        # fine, short dorsal setae (fan-like in the fossil); a few longer ones at the rear
+        (0.92, 0.30, 0.20, (0.25, 1.0, 0.1), Vector((0, 0, -0.4))),
+        (0.85, 0.70, 0.16, (0.4, 1.0, 0.25), None),
+        (0.20, 0.20, 0.10, (1.0, 0.3, 0.2), None),
+        (-0.55, 1.05, 0.09, (0.4, 0.4, 0.8), back),
+        (0.0, 1.15, 0.08, None, back),
+        (0.45, 1.10, 0.08, None, back),
     ]
     spec = mite.Spec(
         body=body, body_color=body_color, legs=legs,
         leg_color=LEG, leg_joint=LEG_JOINT, claw_color=CLAW,
-        body_res=(36, 24), gnatho_size=0.16,
+        body_res=(40, 28), gnatho_size=0.21,
         gnatho_colors=(MOUTH, CHELICERA, MOUTH), gnatho_kw=dict(palp_len=1.0, down=0.3),
         setae=setae, seta_color=SETA, seta_radius=0.006,
     )

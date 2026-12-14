@@ -54,3 +54,17 @@ Mixed diet: hard seeds plus leaves (dental microwear); woodland/savanna mosaics 
 
 ## 11. Data problems
 - mapHip 0.54 -> 0.53 (new model's belly line). No other errors; sizeCm 45 kept.
+
+## Face
+Living analogue: grey langurs (Semnopithecus). Front: Commons "Southern plains grey langur (Semnopithecus dussumieri)
+female head" and "Northern plains gray langur (Semnopithecus entellus) head Udaipur"; side: Commons "Hanuman Langur
+(Semnopithecus entellus) side view"; three-quarter: "Face of monkey Sri Lanka". Measured landmarks (head width ~0.10
+model units): eyes 0.27 head width apart, eye diameter ~0.09 head width, mostly dark-brown iris, set in shallow
+orbits under a straight brow ridge with dark brow hairs; nose 0.016 below and ~0.027 ahead of the eyes, small with
+down-and-out slit nostrils; mouth 0.034 and chin 0.046 below the eyes, a nearly straight mouth line, pouting lower
+lip and receding chin; bare dark face a rounded shield from brow to chin framed by pale cheek fringe and pale crown;
+ears small, dark, tall-oval, a little above eye level ~0.057 behind the eye.
+Face rework (2026-12-13): the old head was a dark ball snout with bead eyes, no brow, mouth or nostrils and disc ears.
+Rebuilt as a flat face plate, brow bar, cheekbones, short rounded muzzle with nose pad, lips and chin, carved orbits,
+nostrils and mouth line, langur eyes with upper lids, tall cup ears; the head is fused finer (voxel 0.0024, head kept
+at ~5.7k tris by a head-weighted decimation in the species script). Body unchanged.

@@ -1,7 +1,8 @@
 """
 Procedural low-poly Burgessochaeta setigera (Burgess Shale polychaete worm).
 
-A slim bristle worm of about two dozen segments in a gentle wave; each segment
+A slim, straight bristle worm of about two dozen segments (the map bends it as it
+wriggles: mapUndulate); each segment
 carries a pair of fleshy parapodia with two fan-shaped bundles of long, fine
 chaetae (bristles) in narrow broom-like tufts swept slightly back; a small rounded head lobe
 with a pair of long, thin tentacles held forward, close together. Ochre-pink body, pale golden bristles.
@@ -29,7 +30,7 @@ Y0, Y1, SEG = -0.5, 0.55, 24
 
 
 def wave_x(y):
-    return 0.085 * math.sin(y * 5.5)
+    return 0.0  # straight at rest: the bend comes from the wriggle on the map (mapUndulate)
 
 
 def build():
@@ -50,7 +51,7 @@ def build():
         y = Y0 + (Y1 - Y0) * t
         r = 0.035 * (1 - 0.6 * t ** 2)
         x0 = wave_x(y)
-        dx = 0.085 * 5.5 * math.cos(y * 5.5)  # body direction (slope of the wave)
+        dx = 0.0  # body direction (straight)
         for s in (-1, 1):
             root = Vector((x0 + s * r * 0.8, y, 0.0))
             tip = root + Vector((s * 0.045, 0.0, 0.0))

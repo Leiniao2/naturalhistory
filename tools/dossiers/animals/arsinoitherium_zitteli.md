@@ -19,6 +19,7 @@ Both sexes horned; some dimorphism in horn size/shape. Modelled: adult.
 - two huge conical hollow horns side by side over the nose, fused at the root, rising forward-up about a
   skull length (to >0.7 m); a small knob pair over the eyes.
 - small ears, eyes mid-side; short tail.
+- **Face landmarks:** short, deep, blunt muzzle dropping below the huge paired horn roots; nostrils at the sides of the muzzle front; a heavy rounded mobile upper lip over a set-back lower lip; deep cheeks over the jaw; small eyes low behind the horn root, under the small knob pair; small pointed ears behind; refs: Anton restoration, Teylers and NHM skulls (Lankester 1903 front view)
 
 ## 6. Surface
 Hairless hide (inferred). Horns hollow bone, probably keratin-sheathed like bovid horns (Wikipedia;
@@ -41,3 +42,6 @@ Browser of tough leaves in coastal swamp forests (Fayum).
 ## 11. Data problems
 - mapHip 0.27 -> 0.36; added mapLegFront 0.41 / mapLegRear 0.83.
 - Description says "hollow conical horns": fine.
+
+## Model log
+- 2026-12-14 face pass: eyes set in orbits with lids under a brow (were beads), side nostrils, bulbous upper lip + lower lip, deep cheeks, mouth line, cupped ears raised out of the shoulder mass; muzzle shorter/deeper (snout .8 -> .72, tilt 14 -> 22); face 0/1 -> 2

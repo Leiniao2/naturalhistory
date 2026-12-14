@@ -301,7 +301,7 @@ groups = {
  # arachnids batch: spiders and close relatives
  "Mesothele spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
  "Pelican spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
- "Tarantula":ART+['Chelicerate','Terrestrial arthropod','Spider'],
+ "Tarantula":ART+['Chelicerate','Terrestrial arthropod','Spider'], "Mygalomorph spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
  "Cobweb spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
  "Jumping spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
  "Diving bell spider":ART+['Chelicerate','Terrestrial arthropod','Spider'],
@@ -917,6 +917,7 @@ INNATE = {
  "Pelican spider": ([], ["ambush_hunting"]),
  "Mesothele spider": ([], ["ambush_hunting"]),
  "Tarantula":    ([], ["ambush_hunting"]),
+ "Mygalomorph spider": ([], ["ambush_hunting"]),
  "Camel spider": ([], ["pursuit_hunting"]),
  "Beetle":       (["insect_wings"], []),
  "Fly":          (["insect_wings"], []),

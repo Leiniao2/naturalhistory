@@ -26,15 +26,33 @@ SPEC = q.Spec(
     fore_r=0.085, hind_r=0.115, shin=0.78, foot="pad", foot_r=0.07, hock=0.0, stride=0.07,
     neck_len=0.2, neck_angle=20, neck_r=0.13,
     head_len=0.27, head_w=0.4, head_h=0.38, snout=0.6, snout_r=(0.3, 0.24), snout_tilt=18, jaw=0.85, jaw_r=0.22,
-    ear=0.16, ear_shape="round", eye=0.06, eye_pos=(0.32, -0.25, 0.12), nose_col=(0.18, 0.15, 0.12),
+    ear=0.2, ear_shape="round", ear_angle=45, eye=0.08, eye_pos=(0.32, -0.25, 0.14), nose_col=(0.18, 0.15, 0.12),
     tail_len=0.78, tail_r=0.11, tail_angle=-28, tail_curl=-8,
     coat=(0.42, 0.38, 0.28), back=(0.32, 0.29, 0.21), pale=(0.62, 0.57, 0.46), pale_amt=0.7, fur=0.8,
     voxel=0.014, max_tris=13000, ground=(0.40, 0.44, 0.28),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face fields + face() below): pantodont face (FMNH skull and
+    # mount, restorations; tapir / pig-like muzzle as the analogue): small set eyes under a brow, a deep
+    # blunt muzzle with a moist nose and upper-lip mass, deep jaw, small rounded ears
+    eye_style="set", eye_sink=0.45, lid=0.2, iris=(0.15, 0.1, 0.06), brow=0.6, cheek=0.12,
+    nose_pad=0.7, nostrils=0.32, nostril_style="slit", nostril_spread=1.2, nostril_z=0.15,
+    lip=0.008, lip_r=0.04, lip_corner=0.1, lip_col=(0.3, 0.27, 0.2), face_res=1, ear_cup=0.5, ear_turn=30, ear_pos=(0.33, 0.18, 0.2),
 )
 
 
+def face(b, L):
+    """Deep muzzle: upper-lip mass hanging over the jaw toward the blunt nose, masseter jowls, a
+    deep lower jaw."""
+    c, h, k = L.s.coat, L.h, L.s.head_len
+    E = q.nh.ellipsoid
+    tip = q.Vector(L.snout_pt(1.0))
+    for sx in (-1, 1):
+        b.add(E(h(sx * 0.2, -0.22, -0.24), (0.13 * k, 0.3 * k, 0.2 * k)), c)          # jowl
+        b.add(E(h(sx * 0.11, tip.y + 0.2, tip.z - 0.1), (0.12 * k, 0.3 * k, 0.13 * k)), c)  # upper lip
+
+
 def smooth_legs(b, L):
-    """Heavy plantigrade legs: one smooth tube per leg over the builder's joints (no knee lumps)."""
+    """Heavy plantigrade legs: one smooth tube per leg over the builder's joints (no knee lumps); the face."""
+    face(b, L)
     s, c, d = L.s, L.s.coat, L.s.depth
     V = q.Vector
     w0 = s.width * 0.78

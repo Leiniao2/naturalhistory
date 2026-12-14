@@ -43,7 +43,7 @@ EYE = (0.05, 0.03, 0.02)
 EYE_SHINE = (0.80, 0.80, 0.80)
 
 FRONT_X, HIND_X = 0.085, 0.09
-MAX_TRIS = 6000    # before the stripe refinement and cuts, which add roughly 3x more
+MAX_TRIS = 1000    # before the stripe refinement and cuts, which add roughly 2.5x more
 NECK_AXIS = Vector((0.0, -0.55, 0.835)).normalized()   # along the neck, withers -> poll
 HEAD_AXIS = Vector((0.0, -0.62, -0.78)).normalized()   # along the face, forehead -> muzzle
 POLL = Vector((0.0, -0.545, 1.27))
@@ -127,6 +127,7 @@ def crest_line(steps=12):
 
 # stripe periods (one black + one white band), model units
 P_BODY, P_HAUNCH, P_NECK, P_LEG, P_HEAD = 0.08, 0.10, 0.085, 0.052, 0.045
+P_FORE = 0.026
 HAUNCH_Y = 0.19                         # centre of the barrel -> haunch transition
 NECK_ANCHOR = Vector((0.0, -0.32, 0.92))
 HEAD_ANCHOR = Vector((0.0, -0.55, 1.20))
@@ -140,6 +141,10 @@ def phase_upper(p):
     s_h = -(p.z - 0.85) * 1.1 + (p.y - HAUNCH_Y) * 0.35
     haunch = HAUNCH_Y / P_BODY + s_h / P_HAUNCH
     k = nh.smoothstep(HAUNCH_Y - 0.11, HAUNCH_Y + 0.11, p.y)
+    # top of the croup: narrow transverse bands either side of the dorsal line (the "gridiron"),
+    # bending into the broad haunch bands down the sides
+    top = nh.smoothstep(0.86, 0.95, p.z)
+    k *= 1.0 - top * (1.0 - nh.smoothstep(0.03, 0.12, abs(p.x)))
     ph = body * (1.0 - k) + haunch * k
     # neck: bands perpendicular to the neck axis, continuing onto the chest
     neck = NECK_ANCHOR.y / P_BODY + (p - NECK_ANCHOR).dot(NECK_AXIS) / P_NECK
@@ -151,6 +156,15 @@ def phase_upper(p):
         head = n_a + (p - HEAD_ANCHOR).dot(HEAD_AXIS) / P_HEAD
         k = nh.smoothstep(-0.52, -0.58, p.y)
         ph = ph * (1.0 - k) + head * k
+        # forehead: narrow stripes running down the face either side of the midline, fanning out
+        # over the brows into the cross-bands of the cheeks (the zebra's arched forehead pattern)
+        r = p - HEAD_START
+        along, up = r.dot(HEAD_AXIS) / HEAD_L, r.dot(HEAD_DORSAL) / HEAD_L
+        k = (nh.smoothstep(0.10, 0.19, up) * nh.smoothstep(0.62, 0.42, along) * nh.smoothstep(0.0, 0.08, along)
+             * nh.smoothstep(-0.5, -0.56, p.y))
+        if k > 0.0:
+            fore = 0.25 + abs(p.x) / P_FORE + (along - 0.3) * 0.8
+            ph = ph * (1.0 - k) + fore * k
     return ph
 
 
@@ -170,7 +184,7 @@ def stripe_cycles(co, n=None):
         ph = ph * (1.0 - k) + leg * k
     else:
         k = 0.0
-    warp = 0.9 * noise.noise(p * 3.5) + 0.25 * noise.noise(p * 11.0)
+    warp = 0.9 * noise.noise(p * 3.5) + 0.06 * noise.noise(p * 11.0)
     shadow = nh.smoothstep(HAUNCH_Y - 0.05, HAUNCH_Y + 0.1, p.y) * (1.0 - k)
     return ph + warp / math.tau, shadow
 
@@ -211,7 +225,7 @@ def zebra_paint(co, n, black=None):
     return c
 
 
-def mane_brush(steps=44, thickness=0.014):
+def mane_brush(steps=52, thickness=0.014):
     """Crisp upright brush of stiff hair along the crest, striped hair-column by hair-column with
     dark tips; sits over the fused mane base. Faces are painted individually so bands stay sharp."""
     crest = crest_line(steps)
@@ -242,10 +256,11 @@ def mane_brush(steps=44, thickness=0.014):
     col = bm.loops.layers.color.new("Col")
     for f in bm.faces:
         m = f.calc_center_median()
-        black = stripe_field(m)[0] > 0.0
+        # each hair column carries the neck stripe at its root: vertical bands, no stair-steps
+        i = min(range(len(crest)), key=lambda j: (crest[j][0] - m).length)
+        black = stripe_field(crest[i][0])[0] > 0.0
         c = BLACK if black else WHITE
         # dark tips: the upper third of the brush is black-brown
-        i = min(range(len(crest)), key=lambda j: (crest[j][0] - m).length)
         hgt = (m - crest[i][0]).dot(crest[i][1])
         if hgt > 0.04 + 0.03 * math.sin(math.pi * min(1.0, i / (len(crest) - 1) * 1.08)):
             c = nh.lerp(c, BLACK, 0.85)
@@ -260,15 +275,21 @@ def tail_paint(co, n):
     return nh.lerp(c, BLACK, nh.smoothstep(0.72, 0.65, co.z))
 
 
+REFINE_PASSES, REFINE_CYCLES = 2, 0.6
+HEAD_EDGE = 0.032    # head edges longer than this are split and snapped back onto the fine surface
+HEAD_FINE = 0.8     # the face's narrow stripes get a finer refinement (fraction of REFINE_CYCLES)
+
+
 def cut_stripes(bm):
     """Splits the mesh along the stripe boundaries (zero isoline of stripe_field) so every face
     lies wholly on a black or a white stripe, then paints per face: crisp stripes at a low
     triangle count instead of vertex-colour blur."""
     # refine edges that span too much of a stripe cycle for a linear cut to follow
-    for _ in range(1):
+    for _ in range(REFINE_PASSES):
         bm.normal_update()
         cyc = {v: stripe_cycles(v.co)[0] for v in bm.verts}
-        long_edges = [e for e in bm.edges if abs(cyc[e.verts[0]] - cyc[e.verts[1]]) > 0.6]
+        long_edges = [e for e in bm.edges if abs(cyc[e.verts[0]] - cyc[e.verts[1]])
+                      > REFINE_CYCLES * (HEAD_FINE if e.verts[0].co.y < -0.5 and e.verts[0].co.z > 1.0 else 1.0)]
         if not long_edges:
             break
         bmesh.ops.subdivide_edges(bm, edges=long_edges, cuts=1, use_grid_fill=False)
@@ -281,14 +302,40 @@ def cut_stripes(bm):
         fa, fb = val[a], val[b]
         if fa * fb < 0.0:
             t = fa / (fa - fb)
+            lo, hi = 0.0, 1.0          # bisect for the true zero (the field is not linear along an edge)
+            for _ in range(10):
+                fm = stripe_field(a.co.lerp(b.co, t))[0]
+                if fm * fa > 0.0:
+                    lo = t
+                else:
+                    hi = t
+                t = 0.5 * (lo + hi)
             if t < 0.02 or t > 0.98:  # snap to the nearer vertex instead of a sliver
-                zero.add(a if t < 0.5 else b)
+                sv = a if t < 0.5 else b
+                val[sv] = 0.0
+                zero.add(sv)
                 continue
             _e, nv = bmesh.utils.edge_split(e, a, t)
             val[nv] = 0.0
             zero.add(nv)
     for f in list(bm.faces):
-        zs = [v for v in f.verts if v in zero]
+        fv = list(f.verts)
+        sg = [0 if v in zero else (1 if val[v] > 0.0 else -1) for v in fv]
+        if all(x == 0 for x in sg):
+            continue
+        zs = []
+        nfv = len(fv)
+        for i, v in enumerate(fv):     # keep only zeros where the sign really changes (not touch points)
+            if sg[i] != 0:
+                continue
+            j = (i - 1) % nfv
+            while sg[j] == 0:
+                j = (j - 1) % nfv
+            k = (i + 1) % nfv
+            while sg[k] == 0:
+                k = (k + 1) % nfv
+            if sg[j] != sg[k]:
+                zs.append(v)
         if len(zs) == 2:
             pairs = [zs]
         elif len(zs) == 4:  # two boundaries through one face: pair the zeros that are closest
@@ -307,7 +354,10 @@ def cut_stripes(bm):
     bm.normal_update()
     col = bm.loops.layers.color.get("Col") or bm.loops.layers.color.new("Col")
     for f in bm.faces:
-        side = stripe_field(f.calc_center_median())[0]
+        sv = [val.get(v, 0.0) for v in f.verts]
+        side = max(sv, key=abs)        # the side its off-boundary corners lie on
+        if abs(side) < 1e-9:
+            side = stripe_field(f.calc_center_median())[0]
         black = 1.0 if side > 0.0 else 0.0
         for l in f.loops:
             c = zebra_paint(l.vert.co, l.vert.normal, black)
@@ -331,6 +381,92 @@ def decimate(bm, max_tris):
     bpy.data.objects.remove(obj)
     bpy.data.meshes.remove(mesh)
     return out
+
+
+# ---------------------------------------------------------------- proportions
+
+# The parts above are laid out on a foal-like frame (legs long, barrel short, head high). A smooth
+# warp, applied to every vertex after painting (stripes follow it), brings it to the measured adult
+# proportions: barrel stretched (body length ~1.12 x withers height), cannon/forearm shortened
+# (belly clearance ~0.47 x withers), neck tilted forward/down (poll ~1.18 x withers).
+NECK_PIVOT = Vector((0.0, -0.24, 0.90))
+NECK_TILT = 16.0            # degrees, head and neck forward/down
+BODY_Y0, BODY_STRETCH = 0.22, 1.30
+LEG_Z = ((0.0, 0.0), (0.10, 0.10), (0.60, 0.47))   # (old z, new z) knots below the belly
+BODY_ZSCALE = 1.06
+
+
+def warp(co):
+    p = Vector(co)
+    # 1. neck bend, weighted along the neck so the root bends smoothly
+    d = (p - NECK_PIVOT).dot(NECK_AXIS)
+    w = nh.smoothstep(0.02, 0.22, d) * nh.smoothstep(-0.12, -0.26, p.y)
+    if w > 0.0:
+        a = math.radians(NECK_TILT) * w
+        r = p - NECK_PIVOT
+        ry = r.y * math.cos(a) - r.z * math.sin(a)
+        rz = r.y * math.sin(a) + r.z * math.cos(a)
+        p = NECK_PIVOT + Vector((r.x, ry, rz))
+    # 2. longer barrel: stretch the middle, shift the ends
+    if abs(p.y) < BODY_Y0:
+        y = p.y * BODY_STRETCH
+    else:
+        y = p.y + math.copysign((BODY_STRETCH - 1.0) * BODY_Y0, p.y)
+    # 3. shorter legs, slightly deeper body
+    z = p.z
+    (z0, n0), (z1, n1), (z2, n2) = LEG_Z
+    if z <= z1:
+        nz = z
+    elif z <= z2:
+        nz = n1 + (z - z1) * (n2 - n1) / (z2 - z1)
+    else:
+        nz = n2 + (z - z2) * BODY_ZSCALE
+    return Vector((p.x, y, nz))
+
+
+def in_head(co):
+    return co.y < -0.48 and co.z > 1.0
+
+
+def refine_head(bm, fine, passes=2):
+    """The decimation leaves the head as a few big facets; split its long edges and snap the new
+    points back onto the undecimated surface, so the face, jowls and muzzle stay round."""
+    for _ in range(passes):
+        edges = [e for e in bm.edges if in_head(e.verts[0].co) and e.calc_length() > HEAD_EDGE]
+        if not edges:
+            break
+        res = bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=False)
+        for v in [g for g in res["geom_inner"] if isinstance(g, bmesh.types.BMVert)]:
+            hit = fine.find_nearest(v.co)
+            if hit[0] is not None:
+                v.co = hit[0]
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+
+
+# ---------------------------------------------------------------- head
+
+HEAD_START = Vector((0.0, -0.555, 1.255))   # behind the poll
+HEAD_L = 0.36
+HEAD_PITCH = 51.5                            # local -Y along HEAD_AXIS
+HEAD_DORSAL = Vector((0.0, -0.78, 0.62))     # forehead / nasal side, normal to HEAD_AXIS
+EYE_T = 0.27
+# (t along the head, half-width, half-depth, offset toward the forehead), in head lengths
+HEAD_PROFILE = [(0.00, 0.18, 0.18, 0.00), (0.12, 0.225, 0.22, -0.02), (0.25, 0.235, 0.25, -0.05),
+                (0.36, 0.20, 0.24, -0.06), (0.48, 0.13, 0.17, -0.01), (0.62, 0.105, 0.14, 0.01),
+                (0.76, 0.11, 0.14, 0.0), (0.86, 0.13, 0.15, -0.01), (0.95, 0.115, 0.12, 0.0),
+                (1.00, 0.07, 0.07, 0.0)]
+
+
+def head_section(t):
+    for (t0, *a), (t1, *b) in zip(HEAD_PROFILE, HEAD_PROFILE[1:]):
+        if t <= t1:
+            f = nh.smoothstep(t0, t1, t)
+            return tuple(x + (y - x) * f for x, y in zip(a, b))
+    return tuple(HEAD_PROFILE[-1][1:])
+
+
+def head_point(t, off):
+    return HEAD_START + HEAD_AXIS * (t * HEAD_L) + HEAD_DORSAL * (off * HEAD_L)
 
 
 # ---------------------------------------------------------------- build
@@ -367,38 +503,56 @@ def build():
     crest = [c + up * 0.012 for c, up in crest_line()[1:]]
     body.add(nh.tube(crest, [0.022] * len(crest), sides=8), WHITE)             # thick crest the mane grows from
 
-    # head: long, carried at about 45 degrees, broad jowls, slim nose, soft muzzle
-    body.add(oriented((0, -0.575, 1.23), (0.075, 0.08, 0.075), pitch=-35), WHITE)             # cranium
-    body.add(oriented((0, -0.585, 1.15), (0.065, 0.07, 0.085), pitch=-35), WHITE)             # jowls
-    body.add(nh.tube([(0, -0.57, 1.24), (0, -0.64, 1.16), (0, -0.70, 1.08), (0, -0.755, 1.01), (0, -0.78, 0.975)],
-                     [0.068, 0.058, 0.047, 0.042, 0.03], sides=18, scale_xy=(0.85, 1.0)), WHITE)
-    body.add(oriented((0, -0.762, 0.995), (0.046, 0.045, 0.042), pitch=-40), WHITE)            # muzzle
-    body.add(oriented((0, -0.735, 0.965), (0.036, 0.04, 0.022), pitch=-40), WHITE)             # lower lip
+    # head: long, carried at about 50 degrees; lofted from cross-sections measured on profile and
+    # front face photos (in head lengths): deep rounded jowls (depth 0.45 L), broad flat forehead
+    # (width ~0.42 L at the orbits), narrow nasal bridge, then a deep, broad, soft muzzle and chin.
+    for t in [i / 40 for i in range(0, 39)]:
+        w, d, off = head_section(t)
+        body.add(oriented(head_point(t, off), (w * HEAD_L, 0.07 * HEAD_L, d * HEAD_L), pitch=HEAD_PITCH,
+                          segments=18, rings=10), WHITE)
     for sx in (-1, 1):
-        body.add(oriented((sx * 0.052, -0.605, 1.225), (0.022, 0.035, 0.022), pitch=-35), WHITE)  # brow
+        # bony orbital rim over and behind the eye
+        c = head_point(EYE_T - 0.02, 0.11) + Vector((sx * (head_section(EYE_T)[0] - 0.03) * HEAD_L, 0, 0))
+        body.add(oriented(c, (0.035 * HEAD_L * 1.4, 0.09 * HEAD_L, 0.06 * HEAD_L), pitch=HEAD_PITCH), WHITE)
+        # masseter: the big flat cheek muscle over the jowl
+        c = head_point(0.30, -0.10) + Vector((sx * 0.13 * HEAD_L, 0, 0))
+        body.add(oriented(c, (0.07 * HEAD_L, 0.16 * HEAD_L, 0.15 * HEAD_L), pitch=HEAD_PITCH), WHITE)
+        # flared nostril wings
+        c = head_point(0.90, 0.07) + Vector((sx * 0.085 * HEAD_L, 0, 0))
+        body.add(oriented(c, (0.045 * HEAD_L, 0.07 * HEAD_L, 0.06 * HEAD_L), pitch=HEAD_PITCH), WHITE)
+    body.add(oriented(head_point(0.84, -0.12), (0.10 * HEAD_L, 0.10 * HEAD_L, 0.07 * HEAD_L), pitch=HEAD_PITCH), WHITE)  # chin
 
     fused = body.fuse(voxel=0.0105, smooth=4, smooth_factor=0.5)
     fused.normal_update()
     for v in fused.verts:
         v.co += v.normal * noise.noise(v.co * 40.0) * 0.0015
-    fused = cut_stripes(decimate(fused, MAX_TRIS))
+    from mathutils.bvhtree import BVHTree
+    fine = BVHTree.FromBMesh(fused)
+    fused = decimate(fused, MAX_TRIS)
+    refine_head(fused, fine)
+    fused = cut_stripes(fused)
     mb = nh.MeshBuilder()
     mb.add(fused)
 
     # ---- crisp details
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid((sx * 0.066, -0.612, 1.205), (0.012, 0.022, 0.017), subdivisions=2), EYE)
-        mb.add(nh.ellipsoid((sx * 0.074, -0.62, 1.21), (0.003, 0.004, 0.003), subdivisions=1), EYE_SHINE)
-        mb.add(oriented((sx * 0.03, -0.795, 1.005), (0.008, 0.012, 0.018), pitch=-40, roll=sx * 20,
-                        segments=8, rings=6), (0.01, 0.01, 0.01))                                  # nostrils
+        # eye: set into the side of the head under the orbital rim, looking out and a little forward
+        w_eye = head_section(EYE_T)[0] * HEAD_L
+        ec = head_point(EYE_T, 0.10) + Vector((sx * (w_eye - 0.006), 0, 0))
+        mb.add(oriented(ec, (0.012, 0.021, 0.016), pitch=HEAD_PITCH, yaw=sx * 12, segments=12, rings=8), EYE)
+        mb.add(nh.ellipsoid(ec + Vector((sx * 0.010, -0.008, 0.005)), (0.0025, 0.003, 0.0025), subdivisions=1), EYE_SHINE)
+        # nostrils: comma-shaped slits on the front of the muzzle
+        nc = head_point(0.93, 0.08) + Vector((sx * 0.075 * HEAD_L, 0, 0))
+        mb.add(oriented(nc, (0.007, 0.010, 0.017), pitch=HEAD_PITCH - 20, roll=sx * 20,
+                        segments=8, rings=6), (0.01, 0.01, 0.01))
 
         def ear_color(co, n):
             inner = nh.smoothstep(-0.4, -0.8, n.y)
-            tip = nh.smoothstep(1.38, 1.42, co.z)
-            band = nh.smoothstep(0.012, 0.0, abs(co.z - 1.33))
+            tip = nh.smoothstep(1.395, 1.435, co.z)
+            band = nh.smoothstep(0.012, 0.0, abs(co.z - 1.34))
             c = nh.lerp(WHITE, BLACK, max(tip, band * (1.0 - inner)))
             return nh.lerp(c, nh.lerp(WHITE, (0.75, 0.70, 0.66), 0.5), inner * (1.0 - tip))
-        mb.add(cup_ear((sx * 0.045, -0.535, 1.29), 0.125, 0.04, 0.024, tilt_x=12, splay=sx * 24), ear_color)
+        mb.add(cup_ear((sx * 0.05, -0.53, 1.29), 0.14, 0.045, 0.026, tilt_x=12, splay=sx * 22), ear_color)
 
         for lx, ly in ((FRONT_X, -0.345), (HIND_X, 0.36)):
             hx = sx * lx * 0.96
@@ -412,6 +566,8 @@ def build():
                    [0.03, 0.024, 0.018, 0.016], sides=10), tail_paint)
     mb.add(oriented((0, 0.525, 0.60), (0.03, 0.026, 0.11), deform=lambda v: 1.0 + 0.2 * noise.noise(v * 5.0)), BLACK)
 
+    for v in mb.bm.verts:
+        v.co = warp(v.co)
     obj = mb.to_object("PlainsZebra")
     nh.ground_to_zero(obj)
     return obj
@@ -420,4 +576,4 @@ def build():
 if __name__ == "__main__":
     nh.run(build, "PlainsZebra", ground=(0.55, 0.50, 0.30), views=((35, 25), (-90, 8), (20, 65), (200, 20)))
     if "--render" in sys.argv:
-        render_closeups(sys.argv[sys.argv.index("--render") + 1], (0, -0.62, 1.15), 0.7, ((30, 10), (-80, 5)))
+        render_closeups(sys.argv[sys.argv.index("--render") + 1], warp((0, -0.62, 1.15)), 0.7, ((30, 10), (-80, 5)))

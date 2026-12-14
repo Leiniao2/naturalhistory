@@ -23,6 +23,7 @@
 - Retracted nares with strong muscle scars -> a short trunk (Wikipedia).
 - Small rounded ears; thin tail with tuft.
 - No top view found; width from the museum model 3/4 view.
+- **Face landmarks (2026-12-14):** Face (1/8 museum model; AMNH skull; elephants as relatives): domed forehead; small deep-set eyes forward of the ears; short trunk with forward nostrils low between the down-curved upper tusks over the long shovel-tusked jaw; rounded elephant-like ears of modest size.
 
 ## 6. Surface
 - Hairless wrinkled skin (inferred); geometry folds at knees/neck, cracks in the normal map.
@@ -51,3 +52,5 @@
 - 2026-12-13: r0 already meets the pass bar (proportions, short trunk, both tusk pairs, pillar
   legs match the museum model). Re-exported with --quality only. Verdict good after one round;
   unverified in-game.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set small deep eyes with heavy lids/brow, trunk-tip nostrils, cupped rounded elephant ears (flat panel ears and bead eyes removed).

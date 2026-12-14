@@ -52,3 +52,19 @@
 
 ## 11. Data problems
 - mapHip 0.49 -> 0.45 (model change). sizeCm 70 kept. Description accurate.
+
+## Face (face rework, 2026-12-13)
+- References: front = chimpanzee face (Commons "Pan troglodytes Karlsruhe Zoo") + Proconsul skull front (Commons
+  "Proconsul skull face (University of Zurich)"); side = Nobu Tamura restoration ("Proconsul NT"), the
+  "Proconsul africanus.jpg" drawing, and the skull sides ("Proconsul skull side left (University of Zurich)",
+  "Proconsul heseloni Tubingen"). No usable living chimp side-profile photo downloaded (rate limits); the side
+  follows the two restorations + skulls.
+- Landmarks: big forward-facing orbits under a thin continuous supraorbital bar (no torus), narrow interorbital,
+  flat upper face, narrow nasal bridge, flat catarrhine nose at the top of the muzzle, moderately prognathic
+  muzzle (skull side) with a convex upper lip and thin lips, receding chin, deep mandible, round ears at eye
+  level close behind the face (restorations), bare dark face, fur on vault.
+- Old head: hippo-like bulbous snout, goggle eyes on the face surface, horn-like brow corners, no cheeks or jaw,
+  ears invisible. New head (species script only): rebuilt from vault, upper face, brow bar, cheekbones, nasal
+  bridge, muzzle, lips, mandible + ramus, cheek fill, cupped ears with rolled rim; orbits carved after the fuse
+  (eyes sit in sockets, visible in profile); mouth slit and nostrils on the surface. Fine remesh (voxel 0.0042)
+  with the body decimated harder than the head (custom fuse in the script); body unchanged. Tris 11286 -> 13718.

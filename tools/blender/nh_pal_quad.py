@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 
 import bmesh
 import bpy
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 import nh_model as nh
@@ -134,6 +134,57 @@ class Spec:
     voxel: float = 0.016
     max_tris: int = 14000
     ground: tuple = (0.45, 0.45, 0.32)
+    # ---- opt-in face detail (the "Mammal faces" rule). Every default below leaves the old head
+    # unchanged; a species opts in field by field. Head-local units as above (x right, -y forward,
+    # z up, multiplied by head_len); "eye radii" = multiples of eye * head_len. Example values per
+    # face type (primate, rhino, proboscidean, carnivore, ungulate, rodent): the species scripts that
+    # set face= / eye_style= (aegyptopithecus_zeuxis, darwinius_masillae, paraceratherium_transouralicum,
+    # hyaenodon_horridus, sarkastodon_mongoliensis, purgatorius_unio ...).
+    face: str = "default"        # "primate": flat face instead of the round_muzzle wedge: a broad flat facial
+                                 # plate in front of the cranium, the snout (snout / snout_r) as a short muzzle
+                                 # under it and a rounded chin; pair with eye_fwd ~0.8, brow_bar, ear_cup
+    eye_style: str = "bead"      # "set": eye set into the carved orbit (dark socket ring, iris-coloured eyeball,
+                                 # pupil, catchlight, an upper-lid cap of skin) instead of the bead on the surface
+    eye_fwd: float = 0.0         # 0 = eye found by casting from the side (old); 1 = from straight ahead
+                                 # (forward-facing primate orbits); 0.2-0.4 for carnivores
+    eye_sink: float = 0.0        # orbit depth carved into the fused skin, in eye radii (0.6-1.0 typical)
+    lid: float = 0.0             # > 0 (eye_style "set"): add a lower lid this thick (eye radii, ~0.3) under the
+                                 # upper hood
+    iris: tuple = None           # iris colour for eye_style "set" (None = nh.eye's brown)
+    orbit_rim: float = 0.0       # raised bony/skin rim round the orbit, tube radius in eye radii (primates,
+                                 # 0.25-0.4); fused
+    brow: float = 0.0            # brow ridge over each eye, bulge height in eye radii (0.5-1.2); fused
+    brow_bar: bool = False       # join the two brows across the glabella (primate supraorbital bar)
+    cheek: float = 0.0           # cheek / zygomatic bulge radius under and behind each eye (head units, 0.1-0.2)
+    nose_pad: float = 0.0        # fused nose pad (rhinarium / nose leather / rhino-tapir snout disc) at the
+                                 # snout tip, size as a fraction of snout_r[1] (0.6-1.0); painted nose_col
+    nostrils: float = 0.0        # nostril radius as a fraction of snout_r[1] (0.15-0.35): a carved pit plus a
+                                 # dark inner shell on each side of the tip
+    nostril_style: str = "front" # "front": oval openings facing forward (primate, pig, rhino, tapir);
+                                 # "slit": opt-in (2026-12-14) a flush comma slit oriented to the skin,
+                                 # tall and narrow, facing forward-outward (horse, tapir-like ungulates)
+                                 # "side": comma slits turned out to the sides (dog, cat, horse, cattle)
+    nostril_spread: float = 1.0  # nostril spacing multiplier (1 = 0.35 * snout tip width each side)
+    nostril_z: float = 0.0       # nostril height on the tip, in snout_r[1] (+ up)
+    nostril_back: float = 0.0    # nostrils moved back from the tip along the snout (head units), e.g. into
+                                 # a rhinocerotoid / brontothere nasal notch under the nasal bones (0.1-0.25)
+    lip: float = 0.0             # mouth line: groove depth carved along the lips (head units, 0.01-0.03)
+    lip_r: float = 0.0           # upper-lip roll fused along the mouth line (head units radius, 0.03-0.08)
+    lip_corner: float = -0.1     # where the mouth corner sits along the snout (snout_pt f; < 0 = behind the
+                                 # snout root, long carnivore gape)
+    lip_z: float = 0.55          # mouth-line height below the snout axis, in local snout radii
+    lip_path: list = None        # optional explicit mouth line [(y, z), ...] head-local, corner -> front
+    lip_col: tuple = None        # lip line colour (None = darker coat)
+    face_col: tuple = None       # bare facial skin colour (primate face, around the eyes and muzzle)
+    face_res: int = 0            # subdivide the fused skin round the carve sites (orbits, nostrils, mouth line)
+                                 # this many times (1-2) before carving, so they hold their shape
+    ear_cup: float = 0.0         # > 0: ears become crisp cupped shells (bowl depth, fraction of ear width,
+                                 # 0.3-0.8) with an inner colour, instead of the fused solid ears
+    ear_w: float = 0.0           # cupped ear half-width as a fraction of ear length (0 = by shape:
+                                 # point 0.32, round 0.45, primate 0.42)
+    ear_turn: float = 0.0        # cupped ear opening turned forward from sideways (degrees; 30-60 alert ears)
+    ear_inner: tuple = None      # cupped ear inner colour (None = paler, pinker coat)
+    ear_pos: tuple = None        # cupped ear base, head-local (x magnitude) (None = the old ear base)
 
 
 # ---------------------------------------------------------------- layout
@@ -161,6 +212,12 @@ class Layout:
         """Head-local direction -> model space (unit)."""
         c, sn = math.cos(self.pitch), math.sin(self.pitch)
         return Vector((x, y * c + z * sn, -y * sn + z * c)).normalized()
+
+    def local(self, p):
+        """Model space -> head-local (head units); the inverse of h()."""
+        d = (Vector(p) - self.head_c) / self.s.head_len
+        c, sn = math.cos(self.pitch), math.sin(self.pitch)
+        return Vector((d.x, d.y * c - d.z * sn, d.y * sn + d.z * c))
 
     def snout_dir(self):
         t = math.radians(self.s.snout_tilt)
@@ -265,11 +322,31 @@ def head(b, L):
     s, c, h = L.s, L.s.coat, L.h
     k = s.head_len
     b.add(nh.ellipsoid(h(0, 0, 0), (s.head_w * k, 0.42 * k, s.head_h * k), subdivisions=4), c)   # cranium
-    if s.muzzle == "carnivore":
+    if s.face == "primate":
+        primate_muzzle(b, L)
+    elif s.muzzle == "carnivore":
         carnivore_muzzle(b, L)
     else:
         round_muzzle(b, L)
     head_parts(b, L)
+
+
+def primate_muzzle(b, L):
+    """Opt-in (Spec.face = "primate"): a flat face. A broad, shallow facial plate in front of the
+    cranium carries the orbits; the snout (snout, snout_r, snout_flat, snout_tilt) is a short
+    rounded muzzle under it, with a rounded chin (jaw, jaw_r) below."""
+    s, c, h = L.s, L.s.coat, L.h
+    k = s.head_len
+    sr0, sr1 = s.snout_r
+    b.add(nh.ellipsoid(h(0, -0.26, 0.0), (s.head_w * 0.86 * k, 0.24 * k, s.head_h * 0.8 * k), subdivisions=4), c)
+    m0 = Vector(L.snout_pt(0.15))
+    b.add(nh.ellipsoid(h(*m0), (sr0 * s.snout_flat * k, (0.12 + s.snout * 0.35) * k, sr0 * k), subdivisions=4), c)
+    m1 = Vector(L.snout_pt(0.85))
+    b.add(nh.ellipsoid(h(*m1), (sr1 * s.snout_flat * k, sr1 * 0.85 * k, sr1 * 0.9 * k), subdivisions=3), c)
+    if s.jaw > 0:
+        ch = Vector(L.snout_pt(s.jaw * 0.6)) + Vector((0, 0.06, -sr0 * 0.75))
+        b.add(nh.ellipsoid(h(*ch), (s.jaw_r * s.snout_flat * k, (0.1 + s.snout * 0.35) * k, s.jaw_r * 0.75 * k),
+                           subdivisions=3), c)
 
 
 def carnivore_muzzle(b, L):
@@ -322,7 +399,7 @@ def round_muzzle(b, L):
 def head_parts(b, L):
     s, c, h = L.s, L.s.coat, L.h
     k = s.head_len
-    if s.ear > 0:
+    if s.ear > 0 and s.ear_cup <= 0:
         for sx in (-1, 1):
             base = Vector((sx * s.head_w * 0.6, 0.18, s.head_h * 0.75))
             a = math.radians(s.ear_angle)
@@ -465,10 +542,30 @@ class Painter:
             dz = abs(p.z - ey.z) / s.head_len
             if dz < 0.12 and p.y < L.head_c.y + 0.1 * s.head_len:
                 c = nh.lerp(c, s.mask, 0.75 * (1 - nh.smoothstep(0.06, 0.12, dz)))
+        if s.face_col is not None and q.length < s.head_len * (1.0 + s.snout):
+            ql = L.local(p)
+            ez = s.eye_pos[2]
+            wf = nh.smoothstep(-0.12, -0.32, ql.y) * (1 - nh.smoothstep(ez + 0.12, ez + 0.28, ql.z))
+            wf *= 1 - nh.smoothstep(s.head_w * 0.75, s.head_w * 0.95, abs(ql.x))
+            c = nh.lerp(c, s.face_col, wf)
         if s.muzzle_col is not None:
             tip = Vector(L.h(*L.snout_pt(1.0)))
             dd = (Vector(p) - tip).length / s.head_len
             c = nh.lerp(c, s.muzzle_col, 1 - nh.smoothstep(0.15, 0.35, dd))
+        if (s.nose_pad > 0 or s.lip > 0 or s.lip_r > 0) and q.length < s.head_len * (1.2 + s.snout):
+            ql = L.local(p)
+            if s.nose_pad > 0:
+                sr1 = s.snout_r[1] * s.nose_pad
+                dn = (ql - nose_tip(L))
+                dn = Vector((dn.x / max(s.snout_flat, 0.3), dn.y * 1.6, dn.z / 0.85)).length / max(sr1, 1e-4)
+                c = nh.lerp(c, s.nose_col or NOSE, 1 - nh.smoothstep(0.9, 1.15, dn))
+            if s.lip > 0 or s.lip_r > 0:
+                lp = lip_points(L)
+                if ql.y < lp[0].x + 0.05:
+                    w = max(0.02, s.lip * 1.2, s.lip_r * 0.5)
+                    dd = _seg_dist(Vector((ql.y, ql.z)), lp)
+                    lc = s.lip_col or tuple(x * 0.55 for x in s.coat)
+                    c = nh.lerp(c, lc, 0.8 * (1 - nh.smoothstep(w * 0.25, w * 0.7, dd)))
         # mottling
         c = nh.lerp(c, self.back, 0.12 * max(0.0, noise.noise(p * 7.0)))
         return c
@@ -530,9 +627,362 @@ class Surface:
         return loc, normal
 
 
+# ---------------------------------------------------------------- opt-in face detail
+
+def face_on(s):
+    """True when the Spec opts into any of the face fields (else the old head is built untouched)."""
+    return bool(s.face != "default" or s.eye_style != "bead" or s.eye_sink or s.orbit_rim or s.brow
+                or s.cheek or s.nose_pad or s.nostrils or s.lip or s.lip_r or s.face_res or s.ear_cup
+                or s.face_col is not None)
+
+
+def eye_frame(n, up):
+    """(across, up) unit axes in the plane of an eye looking along n."""
+    a = n.cross(up)
+    a = a.normalized() if a.length > 1e-6 else Vector((1, 0, 0))
+    u2 = a.cross(n).normalized()
+    return a, (u2 if u2.dot(up) >= 0 else -u2)
+
+
+def eye_cast(L, surf, sx):
+    """(point, normal) where the eye sits on `surf`: cast toward eye_pos from the side (eye_fwd 0)
+    or from straight ahead (eye_fwd 1), in the head's frame."""
+    s = L.s
+    ex, ey, ez = s.eye_pos
+    f = max(0.0, min(1.0, s.eye_fwd))
+    target = Vector(L.h(sx * ex * (0.3 + 0.7 * f), ey, ez))
+    out = L.hv(sx * (1.0 - f) + 1e-4 * sx, -f, 0.6 if s.eye_up else 0.0)
+    return surf.hit(target + out * 2.0, -out)
+
+
+def _snout_r_at(s, f):
+    sr0, sr1 = s.snout_r
+    return sr0 + (sr1 - sr0) * max(0.0, min(1.0, f))
+
+
+def lip_points(L):
+    """The mouth line, head-local [(y, z)] from the corner to the front of the snout tip."""
+    s = L.s
+    if s.lip_path:
+        return [Vector(p) for p in s.lip_path]
+    pts = []
+    n = 6
+    for i in range(n + 1):
+        f = s.lip_corner + (1.0 - s.lip_corner) * i / n
+        p = Vector(L.snout_pt(f)) + Vector((0, 0, -_snout_r_at(s, f) * s.lip_z))
+        pts.append(Vector((p.y, p.z)))
+    sr1 = s.snout_r[1]
+    tip = Vector(L.snout_pt(1.0)) + Vector(L.snout_dir()) * sr1 * 0.85 + Vector((0, 0, -sr1 * s.lip_z))
+    pts.append(Vector((tip.y, tip.z)))
+    return pts
+
+
+def _seg_dist(q, pts):
+    best = 1e9
+    for a, b in zip(pts, pts[1:]):
+        ab = b - a
+        t = max(0.0, min(1.0, (q - a).dot(ab) / max(ab.length_squared, 1e-12)))
+        best = min(best, (q - (a + ab * t)).length)
+    return best
+
+
+def nose_tip(L):
+    """Head-local centre of the nose pad (front of the snout tip)."""
+    s = L.s
+    return Vector(L.snout_pt(1.0)) + Vector(L.snout_dir()) * s.snout_r[1] * 0.55
+
+
+def face_shells(b, L):
+    """Fused face parts (before fuse()): brow ridges / supraorbital bar, orbit rims, cheeks, the
+    nose pad and the upper-lip rolls. The eye positions come from casting onto the unfused shells."""
+    s, c = L.s, L.s.coat
+    k = s.head_len
+    r = s.eye * k
+    up, fwd = L.hv(0, 0, 1), L.hv(0, -1, 0)
+    surf = Surface(b.bm)
+    eyes = [(sx,) + tuple(eye_cast(L, surf, sx)) for sx in (-1, 1)]
+    for sx, p, n in eyes:
+        if s.brow > 0:
+            # oriented to the eye: long across it, short along its gaze, brow-high (no shelf)
+            a, u2 = eye_frame(n, up)
+            b.add(nh.ellipsoid(tuple(p + u2 * r * 1.0 - n * r * 0.2), (r * 1.5, r * 0.8, r * s.brow * 0.6),
+                               subdivisions=3, rotation=Matrix((a, n, u2)).transposed()), c)
+        if s.orbit_rim > 0:
+            a = n.cross(up)
+            a = a.normalized() if a.length > 1e-6 else Vector((1, 0, 0))
+            bb = a.cross(n).normalized()
+            ring = [p + (a * math.cos(t * math.tau / 14) + bb * math.sin(t * math.tau / 14)) * r * 1.3
+                    for t in range(15)]
+            b.add(nh.tube([tuple(q) for q in ring], [r * s.orbit_rim] * len(ring), sides=8), c)
+        if s.cheek > 0:
+            cc = p - up * r * 1.5 - n * r * 0.2 - fwd * r * 0.6
+            b.add(nh.ellipsoid(tuple(cc), (s.cheek * k, s.cheek * 1.2 * k, s.cheek * 0.8 * k), subdivisions=3), c)
+    if s.brow > 0 and s.brow_bar:
+        (_, pl, _nl), (_, pr, _nr) = eyes
+        gl = (pl + pr) * 0.5 + up * r * 0.85 + fwd * r * 0.45
+        b.add(nh.tube([tuple(pl + up * r * 1.0), tuple(gl), tuple(pr + up * r * 1.0)],
+                      [r * s.brow * 0.5, r * s.brow * 0.45, r * s.brow * 0.5], sides=12), c)
+    sr1 = s.snout_r[1]
+    if s.nose_pad > 0:
+        b.add(nh.ellipsoid(L.h(*nose_tip(L)), (sr1 * s.nose_pad * s.snout_flat * k, sr1 * 0.5 * s.nose_pad * k,
+                                               sr1 * s.nose_pad * 0.85 * k), subdivisions=3), c)
+    if s.lip_r > 0:
+        lp = lip_points(L)
+        for sx in (-1, 1):
+            pts, rr = [], []
+            for i, q in enumerate(lp[:-1]):
+                f = s.lip_corner + (1.0 - s.lip_corner) * i / (len(lp) - 2)
+                x = _snout_r_at(s, f) * s.snout_flat * 0.78
+                pts.append(L.h(sx * x, q.x, q.y + s.lip_r * 0.4))
+                rr.append(s.lip_r * k * (0.6 + 0.4 * i / (len(lp) - 2)))
+            b.add(nh.tube(pts, rr, sides=10), c)
+        q = lp[-1]
+        b.add(nh.ellipsoid(L.h(0, q.x + sr1 * 0.35, q.y + s.lip_r * 0.4),
+                           (sr1 * s.snout_flat * 0.75 * k, s.lip_r * 1.2 * k, s.lip_r * 1.1 * k)), c)
+
+
+def subdivide_head(bm, L, times):
+    """More vertices where the face is carved (round the orbits and nostrils, along the mouth
+    line) so the carving holds its shape without spending triangles on the rest of the head."""
+    s = L.s
+    k = s.head_len
+    surf = Surface(bm)
+    sites = [(p, s.eye * k * 2.6) for _sx, p, _n in (((sx,) + tuple(eye_cast(L, surf, sx))) for sx in (-1, 1))]
+    if s.nostrils > 0:
+        rn = s.nostrils * s.snout_r[1] * k
+        sites += [(p, rn * 3.0 + s.snout_r[1] * k * 0.3) for _sx, p, _n in
+                  (((sx,) + tuple(nostril_anchor(L, surf, sx))) for sx in (-1, 1))]
+    lp = lip_points(L) if (s.lip > 0 or s.lip_r > 0) else None
+    lw = max(0.02, s.lip * 1.2) * 3.0
+    R = k * (0.6 + 0.8 * s.snout)
+
+    def near(co):
+        if (co - L.head_c).length > R:
+            return False
+        if any((co - p).length < rad for p, rad in sites):
+            return True
+        if lp is not None:
+            q = L.local(co)
+            return q.y < lp[0].x + lw and _seg_dist(Vector((q.y, q.z)), lp) < lw
+        return False
+
+    for _ in range(times):
+        edges = [e for e in bm.edges if near(e.verts[0].co) and near(e.verts[1].co)]
+        if not edges:
+            return
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True, smooth=0.0)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    # relax the finer patches so the old facets don't show as ridges
+    hv = [v for v in bm.verts if near(v.co)]
+    for _ in range(3):
+        bmesh.ops.smooth_vert(bm, verts=hv, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bm.normal_update()
+
+
+def nostril_anchor(L, surf, sx):
+    s = L.s
+    sr1 = s.snout_r[1]
+    t = nose_tip(L) + Vector((sx * sr1 * 0.35 * s.snout_flat * s.nostril_spread, 0, sr1 * s.nostril_z))
+    d = Vector(L.snout_dir())
+    if s.nostril_back:
+        t = t - d * s.nostril_back
+    if s.nostril_style == "side":
+        out = L.hv(sx * 0.75, d.y * 0.65, d.z * 0.65)
+    elif s.nostril_style == "slit":
+        out = L.hv(sx * 0.45, d.y * 0.9, d.z * 0.9)
+    else:
+        out = L.hv(sx * 0.15, d.y, d.z)
+    target = Vector(L.h(*t))
+    return surf.hit(target + out * 1.5, -out)
+
+
+def face_sculpt(bm, L):
+    """After fuse(): optional head subdivision, then carve the orbits, nostril pits and mouth line.
+    Stores L.face_eyes [(side, point, normal)] and L.face_nostrils for face_details()."""
+    s = L.s
+    k = s.head_len
+    if s.face_res > 0:
+        subdivide_head(bm, L, s.face_res)
+    bm.normal_update()
+    surf = Surface(bm)
+    r = s.eye * k
+    L.face_eyes = [(sx,) + tuple(eye_cast(L, surf, sx)) for sx in (-1, 1)]
+    L.face_nostrils = [(sx,) + tuple(nostril_anchor(L, surf, sx)) for sx in (-1, 1)] if s.nostrils > 0 else []
+    R = s.head_len * (0.95 + s.snout)
+    head_v = [v for v in bm.verts if (v.co - L.head_c).length < R]
+    if s.eye_sink > 0:
+        for _sx, p, n in L.face_eyes:
+            rad, depth = r * 1.35, r * s.eye_sink
+            for v in head_v:
+                d = (v.co - p).length
+                if d < rad:
+                    v.co -= n * depth * (1 - (d / rad) ** 2) ** 2
+    rn = s.nostrils * s.snout_r[1] * k
+    for _sx, p, n in L.face_nostrils:
+        rad = rn * 1.5
+        for v in head_v:
+            d = (v.co - p).length
+            if d < rad:
+                v.co -= n * rn * 0.7 * (1 - (d / rad) ** 2) ** 2
+    if s.lip > 0:
+        lp = lip_points(L)
+        w = max(0.02, s.lip * 1.2)
+        y_back = lp[0].x + w * 2
+        for v in head_v:
+            q = L.local(v.co)
+            if q.y > y_back:
+                continue
+            dd = _seg_dist(Vector((q.y, q.z)), lp)
+            if dd < w * 2.5:
+                v.co -= v.normal * s.lip * k * math.exp(-(dd / w) ** 2)
+    bm.normal_update()
+
+
+def sculpt(bm, L, c, r, d, mirror=True, axis=None, res=0):
+    """Species helper for surface(bm, L) (not called by the builder): push the fused skin inside the
+    head-local ellipsoid centre c, radii r (head units) by d head units with a smooth falloff, along
+    each vertex normal (axis None) or along axis, the head-local outward direction of that patch (e.g.
+    (1, 0, 0) for the side of the +x snout, (0, 0, 1) for the top); + out, - in. mirror: also at -x.
+    res: first subdivide (and relax) the skin inside 1.3x the ellipsoid this many times, so a sharp
+    hollow holds its shape. Use it to shape a species' snout (nasal notch, dished face, muzzle planes)."""
+    k = L.s.head_len
+    cs = [Vector(c)] + ([Vector((-c[0], c[1], c[2]))] if mirror and abs(c[0]) > 1e-6 else [])
+    R = (max(r) + 0.01) * k
+
+    def inside(co, cc, grow):
+        q = L.local(co) - cc
+        return (q.x / r[0]) ** 2 + (q.y / r[1]) ** 2 + (q.z / r[2]) ** 2 < grow
+
+    for _ in range(res):
+        edges = [e for e in bm.edges if any(inside(e.verts[0].co, cc, 1.7) and inside(e.verts[1].co, cc, 1.7)
+                                            for cc in cs)]
+        if edges:
+            bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True, smooth=0.0)
+            bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 3])
+    if res:
+        hv = [v for v in bm.verts if any(inside(v.co, cc, 1.7) for cc in cs)]
+        for _ in range(2):
+            bmesh.ops.smooth_vert(bm, verts=hv, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        bm.normal_update()
+    for cc in cs:
+        cw = Vector(L.h(*cc))
+        ax = None
+        if axis is not None:
+            a = Vector(axis)
+            if cc.x * c[0] < 0:
+                a.x = -a.x
+            ax = L.hv(*a)
+        for v in bm.verts:
+            if (v.co - cw).length > R:
+                continue
+            q = L.local(v.co) - cc
+            t = (q.x / r[0]) ** 2 + (q.y / r[1]) ** 2 + (q.z / r[2]) ** 2
+            if t < 1.0:
+                v.co += (ax if ax is not None else v.normal) * d * k * (1.0 - t) ** 2
+    bm.normal_update()
+
+
+def cup_ear(mb, L, sx):
+    """A crisp cupped ear: a thin bowl (ear_cup deep) opening sideways / turned forward (ear_turn),
+    its base sunk into the head; the concave side painted ear_inner."""
+    s = L.s
+    E = s.ear
+    Lh = E * 0.5
+    wdef = {"point": 0.32, "round": 0.45, "primate": 0.42}.get(s.ear_shape, 0.4)
+    W = E * (s.ear_w or wdef)
+    T = W * 0.14
+    base = (Vector((sx * s.ear_pos[0], s.ear_pos[1], s.ear_pos[2])) if s.ear_pos
+            else Vector((sx * s.head_w * 0.6, 0.18, s.head_h * 0.75)))
+    a = math.radians(s.ear_angle)
+    u = Vector((sx * math.sin(a), 0.25, math.cos(a))).normalized()
+    tr = math.radians(s.ear_turn)
+    t = Vector((sx * math.cos(tr), -math.sin(tr), 0))
+    t = (t - u * t.dot(u)).normalized()
+    wa = u.cross(t).normalized()
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+    for v in bm.verts:
+        nx, ny, nz = v.co.normalized()
+        s01 = (nz + 1) * 0.5
+        if s.ear_shape == "point":
+            wf = 1.25 * (1.0 - 0.8 * s01 ** 1.3)
+        elif s.ear_shape == "primate":
+            wf = 1.0 + 0.15 * (1 - s01)          # C-shaped, a little broader below
+        else:
+            wf = 1.0
+        X = nx * W * wf
+        U = nz * Lh
+        Tt = ny * T + s.ear_cup * W * (nx * wf) ** 2 * (0.6 + 0.4 * s01)
+        q = base + u * (Lh * 0.72 + U) + wa * X + t * Tt
+        v.co = Vector(L.h(*q))
+    tm = L.hv(*t)
+    inner = s.ear_inner or nh.lerp(s.coat, (0.78, 0.55, 0.50), 0.45)
+    mb.add(bm, lambda co, n: inner if n.dot(tm) > 0.3 else s.coat)
+
+
+def lid_cap(at, n, side, rad, cut):
+    """An eyelid: the part of a sphere (centre at, radius rad) whose direction d has
+    d.side > cut and faces forward (d.n > -0.1), as an open skin cap over the eyeball."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+    gone = [v for v in bm.verts if v.co.normalized().dot(side) < cut or v.co.normalized().dot(n) < -0.1]
+    bmesh.ops.delete(bm, geom=gone, context="VERTS")
+    for v in bm.verts:
+        v.co = Vector(at) + v.co.normalized() * rad
+    return bm
+
+
+def face_details(mb, L, surf):
+    """Crisp face parts after fuse(): eyes set in the carved orbits (eye_style "set"), lower lids,
+    nostril openings and cupped ears."""
+    s = L.s
+    k = s.head_len
+    r = s.eye * k
+    up, fwd = L.hv(0, 0, 1), L.hv(0, -1, 0)
+    skin = s.face_col or s.coat
+    if s.eye_style == "set":
+        for _sx, p, n in L.face_eyes:
+            at = p - n * r * (0.75 + 0.4 * s.eye_sink)     # eyeball front about flush with the old skin
+            a, u2 = eye_frame(n, up)
+            rot = Matrix((a, n, u2)).transposed()
+            # eyeball (iris colour), black pupil, catchlight, and a thin dark socket ring behind it
+            mb.add(nh.ellipsoid(tuple(at - n * r * 0.35), (r * 1.3, r * 0.4, r * 1.15), subdivisions=2, rotation=rot),
+                   tuple(c * 0.5 for c in skin))
+            mb.add(nh.ellipsoid(tuple(at), (r, r * 0.9, r), subdivisions=3, rotation=rot), s.iris or (0.30, 0.19, 0.09))
+            mb.add(nh.ellipsoid(tuple(at + n * r * 0.62), (r * 0.42, r * 0.3, r * 0.42), subdivisions=2, rotation=rot),
+                   (0.01, 0.01, 0.01))
+            mb.add(nh.ellipsoid(tuple(at + (n * 0.85 + u2 * 0.4 + fwd * 0.15).normalized() * r * 0.92), (r * 0.15,) * 3,
+                                subdivisions=1), (0.95, 0.95, 0.92))
+            # lids: caps of skin hugging the eyeball (concentric, a little larger), the upper one
+            # hooding its top third, the lower one (lid > 0) its bottom edge
+            lidc = tuple(c * 0.85 for c in skin)
+            mb.add(lid_cap(at, n, u2, r * 1.08, 0.3), lidc)
+            if s.lid > 0:
+                mb.add(lid_cap(at, n, -u2, r * 1.06, 1.0 - s.lid * 1.6), lidc)
+    rn = s.nostrils * s.snout_r[1] * k
+    for sx, p, n in L.face_nostrils:
+        if s.nostril_style == "slit":
+            a, u2 = eye_frame(n, up)
+            tw = Matrix.Rotation(sx * 0.35, 3, n)          # top of the slit leaning outward
+            rot = (tw @ Matrix((a, n, u2)).transposed())
+            mb.add(nh.ellipsoid(tuple(p - n * rn * 0.75), (rn * 0.42, rn * 0.28, rn * 1.0), subdivisions=2,
+                                rotation=rot), (0.03, 0.02, 0.02))
+            continue
+        if s.nostril_style == "side":
+            rad = (rn * 0.45, rn * 1.1, rn * 0.6)
+        else:
+            rad = (rn * 0.8, rn * 0.5, rn * 0.65)
+        mb.add(nh.ellipsoid(tuple(p - n * rn * 0.55), rad, subdivisions=2), (0.03, 0.02, 0.02))
+    if s.ear > 0 and s.ear_cup > 0:
+        for sx in (-1, 1):
+            cup_ear(mb, L, sx)
+
+
 def details(mb, L, surf):
     s, k = L.s, L.s.head_len
-    for sx in (-1, 1):
+    if face_on(s):
+        face_details(mb, L, surf)
+    for sx in ((-1, 1) if s.eye_style == "bead" else ()):
         ex, ey, ez = s.eye_pos
         target = Vector(L.h(sx * ex * 0.3, ey, ez))
         origin = target + Vector((sx * 2.0, 0, 0.6 if s.eye_up else 0.0))
@@ -541,7 +991,7 @@ def details(mb, L, surf):
         mb.add(nh.ellipsoid(tuple(p - n * r * 0.5), (r, r, r * 0.85), subdivisions=2), EYE)
         mb.add(nh.ellipsoid(tuple(p + n * r * 0.45 + Vector((0, -r * 0.2, r * 0.25))), (r * 0.25,) * 3,
                             subdivisions=1), EYE_SHINE)
-    if s.nose_col is not None:
+    if s.nose_col is not None and s.nose_pad <= 0:
         tip = Vector(L.h(*(L.snout_pt(1.0) + Vector(L.snout_dir()) * 1.0)))
         p, n = surf.hit(tip, Vector(L.h(*L.snout_pt(0.6))) - tip)
         r = s.snout_r[1] * k
@@ -569,8 +1019,12 @@ def build(s, extra=None, more=None, surface=None):
     tail_pts = tail(b, L)
     if extra:
         extra(b, L)
+    if face_on(s):
+        face_shells(b, L)
     fused = b.fuse(voxel=s.voxel, smooth=5, smooth_factor=0.5, max_tris=s.max_tris)
     displace(fused, s)
+    if face_on(s):
+        face_sculpt(fused, L)
     if surface:  # species-specific sculpting of the fused skin (folds, creases): surface(bm, L)
         surface(fused, L)
         fused.normal_update()

@@ -34,7 +34,7 @@ K = math.log(W) / math.tau
 WHORLS = 4.0
 A_END = -math.pi / 2           # aperture at the bottom of the coil
 # Cross-section samples, denser at the venter for the keel and its grooves.
-PHI = [0.0, 0.13, 0.3, 0.5, 0.95, 1.6, 2.3]
+PHI = [0.0, 0.13, 0.3, 0.5, 0.75, 1.0, 1.3, 1.6, 1.95, 2.3, 2.7]
 PHI = PHI + [math.pi] + [-p for p in reversed(PHI[1:])]
 
 
@@ -77,7 +77,7 @@ def shell():
             u, v = section(phi)
             ap = abs(phi)
             flank = nh.smoothstep(0.35, 0.6, ap) * (1 - nh.smoothstep(1.9, 2.5, ap))
-            k = (1.0 + 0.10 * rib * flank) * (1.0 + 0.07 * nh.smoothstep(0.986, 1.0, w))  # flared rim
+            k = (1.0 + 0.19 * rib * flank) * (1.0 + 0.07 * nh.smoothstep(0.986, 1.0, w))  # flared rim
             ring.append(e * (rc + u * hh * k) + Vector((v * hw * k, 0, 0)))
             col = nh.lerp(CREAM, TAN, nh.smoothstep(0.2, 0.9, ap))
             col = nh.lerp(col, BAND, 0.7 * band * (0.35 + 0.65 * flank))
@@ -88,7 +88,7 @@ def shell():
         colors.append(cols)
         if a >= A_END - 1e-6:
             break
-        ribs = 11 + 17 * w                                   # ribs per whorl, more as it grows
+        ribs = 17 + 8 * w                                    # ribs per whorl: ~17 inner, ~25 outer (Lyme Regis specimens)
         a = min(A_END, a + math.tau / (2 * ribs))
         i += 1
     return am.grid_mesh(rings, colors), radial(A_END) * (outer(A_END) + outer(A_END - math.tau) * 0.96) / 2, \
@@ -99,7 +99,7 @@ def build():
     mb = nh.MeshBuilder()
     bm, aperture, hh = shell()
     mb.add(bm, None)
-    am.soft_body(mb, aperture, (0, -1, 0), (0, 0, 1), hh * 0.9, arm_len=1.9, droop=0.45)
+    am.soft_body(mb, aperture, (0, -1, 0), (0, 0, 1), hh * 0.6, arm_len=2.4, droop=0.45)  # head sits inside the aperture
     obj = mb.to_object("Asteroceras", roughness=0.45)
     corners = [Vector(c) for c in obj.bound_box]
     centre = sum(corners, Vector()) / 8

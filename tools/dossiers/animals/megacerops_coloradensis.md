@@ -21,6 +21,7 @@ Males larger with longer, more elaborate horns (up to 43 cm). Modelled: adult ma
 - horns: Y-shaped pair at the FRONT of the co-ossified nasals, blunt, flattened, diverging up/outward.
 - columnar limbs, longer than rhino's; manus 4 toes, pes 3; padded feet.
 - eyes mid-side, forward of the zygomatic arch; small ears; short tail.
+- **Face landmarks:** concave (dished) profile: skull roof high at the occiput, dipping over the orbits and rising into the forked nasal horn; nostrils in a deep notch under the horn root; very wide flaring cheekbones; small eyes in front of the horn base; broad rhino-like upper lip; rhino-like ears; refs: Brontotherium skull, Megacerops models/mounts, Bogdanov restoration
 
 ## 6. Surface
 Nearly hairless thick hide (inferred from rhinos); folds at shoulders/flank in normal map. Horns skin-covered (no keratin).
@@ -45,3 +46,7 @@ Browser of soft leaves; plains/woodland of the Great Plains; probably herding.
 ## 11. Data problems
 - mapHip 0.31 -> 0.41 (measured on rebuilt mesh, belly 0.557 / height 1.344); added mapLegFront 0.40 / mapLegRear 0.84 (FBX ground contacts).
 - Description fine.
+
+## Model log
+- 2026-12-13 face rework: small eyes set in carved orbits with lids under a brow, side nostrils, upper-lip roll and mouth line, cupped pointed ears; Y-horn unchanged; face 1/0 -> 1/1, snout still a plain tube
+- 2026-12-14 face pass 2: raised occiput + carved dish rising to the horn root, nostril notch under the horn, flaring cheekbones, broad upper lip and set-back lower lip; face 1 -> 2

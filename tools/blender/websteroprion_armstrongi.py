@@ -71,7 +71,7 @@ def antennae(mb, body):
 
 def build():
     mb = nh.MeshBuilder()
-    ctrl = [(0, -0.75, 0.04), (0.08, -0.5, 0), (-0.1, -0.2, 0), (0.1, 0.12, 0), (-0.08, 0.42, 0), (0.04, 0.7, 0)]
+    ctrl = [(0, -0.75, 0.04), (0, -0.5, 0), (0, -0.2, 0), (0, 0.12, 0), (0, 0.42, 0), (0, 0.7, 0)]  # straight at rest: the map's wriggle bends it (mapUndulate)
     # near-constant girth, only the last fifth tapering (bobbit worm), slightly flat below
     body = aw.worm_body(mb, ctrl, lambda t: 0.040 * (1 - 0.6 * nh.smoothstep(0.7, 1.0, t)), SEG, color,
                         sides=12, flat=(1.0, 0.82), pinch=0.12)

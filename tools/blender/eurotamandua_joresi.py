@@ -32,11 +32,17 @@ SPEC = q.Spec(
     length=0.6, shoulder=0.43, hip=0.46, width=0.15, depth=0.14, arch=0.03,
     fore_r=0.058, hind_r=0.062, shin=0.7, foot="paw", foot_r=0.04, toes=3, hock=0.2, stride=0.06,
     neck_len=0.14, neck_angle=10, neck_r=0.07,
-    head_len=0.2, head_w=0.32, head_h=0.32, snout=1.15, snout_r=(0.22, 0.1), snout_tilt=8, jaw=0.0,
-    ear=0.14, ear_shape="round", ear_angle=30, eye=0.06, eye_pos=(0.28, -0.22, 0.1), nose_col=(0.1, 0.08, 0.07),
+    head_len=0.2, head_w=0.32, head_h=0.32, snout=1.15, snout_r=(0.22, 0.1), snout_tilt=12, jaw=0.0,
+    ear=0.24, ear_shape="round", ear_angle=30, eye=0.05, eye_pos=(0.28, -0.22, 0.1), nose_col=(0.1, 0.08, 0.07),
     tail_len=0.72, tail_r=0.085, tail_angle=-28, tail_curl=-12,
     coat=(0.70, 0.60, 0.42), back=(0.22, 0.18, 0.15), pale=(0.80, 0.72, 0.56), pale_amt=0.5, dark_legs=0.2,
     voxel=0.009, max_tris=11000, ground=(0.32, 0.40, 0.24),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): tamandua face (the closest living
+    # look-alike): long, slightly down-curved tube snout (kept), small dark eyes set in, a small nose
+    # pad with forward nostrils, a tiny mouth at the tip, upright rounded cupped ears
+    eye_style="set", eye_sink=0.45, lid=0.2, iris=(0.07, 0.05, 0.04), brow=0.3,
+    nose_pad=0.6, nostrils=0.25, nostril_style="front", lip=0.005, lip_corner=0.85, face_res=1,
+    ear_cup=0.5, ear_w=0.42, ear_turn=20,
 )
 
 

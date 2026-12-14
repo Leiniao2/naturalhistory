@@ -34,7 +34,7 @@ LEG_DARK = (0.08, 0.05, 0.04)
 HAIR = (0.34, 0.24, 0.17)
 FANG = (0.05, 0.03, 0.02)
 
-BASE = 0.10
+BASE = 0.075
 
 
 def build():
@@ -46,8 +46,8 @@ def build():
     sp.chelicerae(mb, c, cr, CARAPACE, FANG, style="forward", size=1.35)
     sp.palps(mb, c, cr, LEG, length=1.2, r=0.02)
     # abdomen: velvety oval with a faint chevron pattern
-    ac = Vector((0, 0.15, BASE + 0.085))
-    ar_ = (0.15, 0.20, 0.11)
+    ac = Vector((0, 0.17, BASE + 0.10))
+    ar_ = (0.17, 0.23, 0.125)
 
     def abd(co, n):
         v = (co.y - ac.y) / ar_[1]
@@ -68,12 +68,22 @@ def build():
                r0 + Vector((s * 0.055, 0.17, 0.06))]
         sp.ar.jointed(mb, pts, [0.016, 0.013, 0.010, 0.006], sp.glossy(ABDOMEN), ABD_DARK, sides=5)
     sp.legs(mb, c, cr, BASE,
-            ((-0.85, -0.36, 0.48, 0.21), (-0.35, -0.14, 0.55, 0.23),
-             (0.15, 0.10, 0.52, 0.21), (0.65, 0.40, 0.50, 0.24)),
-            0.026, LEG, LEG_DARK, light_frac=0.3, bands=(1, 1, 1),
+            ((-0.85, -0.36, 0.48, 0.17), (-0.35, -0.14, 0.55, 0.19),
+             (0.15, 0.10, 0.52, 0.17), (0.65, 0.42, 0.50, 0.20)),
+            0.033, LEG, LEG_DARK, light_frac=0.3, bands=(1, 1, 1),
             hairs=12, hair_len=0.03, hair_col=HAIR, seed=5)
     return sp.finish(mb, NAME, BASE)
 
 
+_tube = nh.tube
+
+
+def round_tube(pts, radii, sides=8, **kw):
+    """Rounder leg and chelicera segments (the kit's 6-sided tubes read as boxy close up); hairs
+    (3-sided) stay as they are. Swapped in only while this script runs."""
+    return _tube(pts, radii, sides=max(sides, 12) if sides >= 5 else sides, **kw)
+
+
 if __name__ == "__main__":
+    nh.tube = round_tube
     sp.run(build, NAME)

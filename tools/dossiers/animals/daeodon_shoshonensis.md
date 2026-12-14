@@ -19,6 +19,7 @@ Dimorphism in jaw tubercles/flanges likely (entelodonts); unknown in detail. Mod
 - long slender limbs, two toes per foot, no dewclaws (cursorial), fused forearm bones.
 - huge long head on a short, light neck; small cheek (jugal) flanges and small chin tubercles in Daeodon.
 - eyes high, set back; small pointed ears.
+- **Face landmarks (2026-12-14):** Face (entelodont skulls; Harder/Knight restorations; wild boar as look-alike): long deep snout ending in a flat dark nose disc with forward nostrils; long lip line rising to the cheek flanges; small eyes high under a heavy brow; erect pointed ears.
 
 ## 6. Surface
 Short sparse bristly hair inferred (pig-like); normal-map level.
@@ -44,3 +45,5 @@ Omnivore/scavenger; open woodland to grassland of North America.
 
 ## Follow-up 2026-12-13
 - Added a deep, laterally flattened snout (taller than wide) and a broader hump base in head_extra. Side view snout now deep; head-on it still reads somewhat tubular because the head is pitched 32 deg down; top view still shows a crease along the withers (nh_neo_quad hump is a narrow ridge). Leg positions unchanged (front 0.39, rear 0.85 from FBX).
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set small eyes under a heavy brow, nose disc + nostrils, lip line, cupped pointed ears (builder ears 'none', bead eyes/lids removed; nh_neo_quad untouched).

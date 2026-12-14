@@ -31,6 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy  # noqa: E402
 import bmesh  # noqa: E402
 import nh_model as nh  # noqa: E402
+import nh_face_post as fp  # noqa: E402
 from mathutils import Vector, Matrix, noise  # noqa: E402
 
 SKIN = (0.45, 0.39, 0.33)        # greyish brown
@@ -392,6 +393,22 @@ def build():
     nh.ground_to_zero(obj)
     return obj
 
+
+# Face (2026-12 face rework, nh_face_post), model units after the build. Phiomia skulls, the
+# AMNH and museum models (closest living relatives: elephants): a domed forehead, small deep-set
+# eyes with heavy lids high and forward of the ears, a short trunk (fused upper lip and nose)
+# ending in forward nostrils, sitting low between the down-curved upper tusks over the long
+# shovel-tusked lower jaw, and rounded, cupped, elephant-like ears of modest size. The old bead
+# eyes and the flat panel ears are dropped.
+FACE = dict(
+    drop=[((0.172, -1.135, 0.963), 0.045), ((0.2074, -0.7917, 0.9767), 0.17)],
+    eye=dict(at=(0.17, -1.135, 0.965), out=(0.85, -0.35, 0.25), r=0.017, sink=0.6, lid=0.25, brow=0.8, bulge=0.05,
+             iris=(0.15, 0.10, 0.06), skin=(0.42, 0.37, 0.31)),
+    nostrils=dict(at=(0.026, -1.705, 0.665), out=(0.2, -1, 0.0), r=0.016, depth=0.8, shape=(0.8, 0.5, 0.65)),
+    ears=[dict(base=(0.215, -0.87, 0.96), up=(0.7, 0.55, 0.45), open=(1, -0.7, 0.0), length=0.22, width=0.12,
+               cup=0.3, thick=0.1, shape="round", coat=(0.42, 0.37, 0.31), inner=(0.50, 0.41, 0.37))],
+)
+fp.hook(FACE)
 
 if __name__ == "__main__":
     nh.run(build, "PhiomiaSerridens", ground=(0.55, 0.48, 0.32), views=((35, 22), (-90, 6), (20, 60), (0, 8)))

@@ -25,11 +25,18 @@ SPEC = q.Spec(
     length=0.74, shoulder=0.8, hip=0.83, width=0.17, depth=0.2, arch=0.01, belly=1.05,
     fore_r=0.054, hind_r=0.07, shin=0.5, foot="hoof", foot_r=0.03, hock=0.75, stride=0.12,
     neck_len=0.36, neck_angle=40, neck_r=0.095,
-    head_len=0.32, head_w=0.32, head_h=0.37, snout=0.85, snout_r=(0.31, 0.2), snout_tilt=26, muzzle="carnivore", jaw=0.85, jaw_r=0.22,
-    ear=0.26, ear_angle=12, eye=0.065, eye_pos=(0.3, -0.18, 0.13),
+    head_len=0.32, head_w=0.32, head_h=0.37, snout=0.85, snout_r=(0.34, 0.16), snout_tilt=26, muzzle="carnivore", jaw=0.85, jaw_r=0.22,
+    ear=0.34, ear_angle=12, eye=0.065, eye_pos=(0.3, -0.18, 0.13),
     tail_len=0.38, tail_r=0.028, tail_angle=-62, tail_tuft=0.022,
     coat=(0.60, 0.47, 0.32), back=(0.42, 0.32, 0.22), pale=(0.86, 0.79, 0.66), dark_legs=0.45,
     muzzle_col=(0.30, 0.24, 0.19), skin=0.3, voxel=0.011, max_tris=12000, ground=(0.50, 0.48, 0.32),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): horse-like face (Hyracodon skull, Knight /
+    # Wikipedia restorations; horse as the face analogue): eyes high and far back under a brow, big
+    # masseter jowls, a long straight face, slit nostrils on a soft muzzle with a fused upper lip,
+    # short gape, cupped pointed ears
+    eye_style="set", eye_fwd=0.1, eye_sink=0.45, lid=0.2, iris=(0.12, 0.08, 0.05), brow=0.5,
+    nostrils=0.4, nostril_style="slit", nostril_spread=1.3, nostril_z=0.15, lip=0.012, lip_r=0.04, lip_corner=0.2,
+    face_res=1, ear_cup=0.6, ear_shape="point", ear_w=0.3, ear_turn=30,
 )
 
 
@@ -46,6 +53,17 @@ def extra(b, L):
     b.add(q.nh.tube([tuple(n0), tuple(n0 * 0.5 + n2 * 0.5), tuple(n2)],
                     [s.neck_r * 0.8, s.neck_r * 0.7, s.neck_r * 0.55], sides=12), c)
     P.brisket(b, L, drop=0.1, size=0.75)
+    face(b, L)
+
+
+def face(b, L):
+    """Horse-like head: big rounded masseter jowls under and behind the eyes, a flat-sided face that
+    narrows to a soft, deep, rounded muzzle (the lips) at the front."""
+    c, h, k = L.s.coat, L.h, L.s.head_len
+    E = q.nh.ellipsoid
+    for sx in (-1, 1):
+        b.add(E(h(sx * 0.19, -0.02, -0.28), (0.13 * k, 0.28 * k, 0.26 * k)), c)     # jowl / masseter
+    b.add(E(h(0, -0.98, -0.42), (0.17 * k, 0.17 * k, 0.17 * k)), L.s.muzzle_col or c)   # soft muzzle
 
 
 def surface(bm, L):

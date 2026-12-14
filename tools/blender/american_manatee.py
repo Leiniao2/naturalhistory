@@ -29,8 +29,8 @@ SKIN_DARK = (0.27, 0.26, 0.23)   # crease shadows / mottling
 BELLY = (0.55, 0.53, 0.48)       # paler underside
 ALGAE = (0.34, 0.42, 0.22)       # green film on the back
 SCAR = (0.56, 0.54, 0.50)        # healed scars
-LIP = (0.46, 0.42, 0.37)
-BRISTLE = (0.58, 0.55, 0.49)     # short greyish stiff bristles
+LIP = (0.27, 0.27, 0.26)        # muzzle reads darker in the face photos
+BRISTLE = (0.50, 0.48, 0.44)     # short greyish stiff bristles
 DARK = (0.08, 0.07, 0.06)
 NAIL = (0.60, 0.57, 0.50)
 EYE = (0.02, 0.02, 0.02)
@@ -74,6 +74,14 @@ def displace(co, n):
     # cleft between the two lobes of the split upper lip
     if co.y < -0.66 and co.z < 0.0:
         d -= 0.016 * math.exp(-(co.x / 0.014) ** 2) * nh.smoothstep(-0.66, -0.72, co.y)
+    # shallow saddle between forehead and the raised nostril pad (side profile photos)
+    if -0.60 < co.y < -0.46 and n.z > 0.4:
+        d -= 0.010 * math.exp(-((co.y + 0.535) / 0.035) ** 2) * nh.smoothstep(0.4, 0.8, n.z)
+    # deep radial folds on the muzzle front and lip pads (face photos)
+    if co.y < -0.56:
+        ang = math.atan2(co.x, co.z + 0.12)
+        d -= 0.008 * (1.0 - abs(math.sin(ang * 7.0 + 0.6 * noise.noise(co * 6.0)))) ** 3 \
+            * nh.smoothstep(-0.56, -0.64, co.y)
     return d
 
 
@@ -90,8 +98,8 @@ def skin(co, n):
     s = scar_amount(co, n)
     if s > 0:
         c = nh.lerp(c, SCAR, s * 0.7)
-    if co.y < -0.62:  # muzzle a touch browner
-        c = nh.lerp(c, LIP, 0.5)
+    if co.y < -0.54:  # muzzle darker, fading in from the face
+        c = nh.lerp(c, LIP, 0.6 * nh.smoothstep(-0.54, -0.64, co.y))
     return c
 
 
@@ -101,7 +109,8 @@ def torso():
     # snout (-Y) to tail stock (+Y), smooth profile resampled densely
     # no neck pinch: from above the head tapers smoothly into the body (drone photos), widest
     # just behind the flippers; the tail stock stays thick (~0.45 of max width) into the paddle
-    prof = [(-0.58, 0.12, -0.05), (-0.50, 0.175, -0.04), (-0.42, 0.215, -0.03), (-0.32, 0.25, -0.02),
+    # face rework: the snout is deflected DOWN (trichechid rostrum), so the front rows drop
+    prof = [(-0.58, 0.14, -0.10), (-0.50, 0.185, -0.07), (-0.42, 0.22, -0.045), (-0.32, 0.25, -0.02),
             (-0.18, 0.31, 0.0), (0.0, 0.345, 0.0), (0.22, 0.335, 0.0), (0.42, 0.28, -0.01),
             (0.60, 0.215, -0.02), (0.76, 0.165, -0.02), (0.92, 0.13, -0.02), (1.02, 0.11, -0.02)]
     pts, rs = [], []
@@ -122,11 +131,14 @@ def torso():
 
 def muzzle():
     """Square-ish snout with the two big fleshy lobes of the split upper lip, chin below."""
-    parts = [nh.uv_ellipsoid((0, -0.60, -0.06), (0.125, 0.09, 0.10), segments=24, rings=14)]
+    # face rework: a broad, deep, downturned muzzle (~0.75 of head width from the front), the
+    # horseshoe upper-lip pads hanging below it and a small lower lip set back underneath
+    parts = [nh.uv_ellipsoid((0, -0.605, -0.11), (0.142, 0.10, 0.11), segments=28, rings=16)]
     for sx in (1, -1):
-        parts.append(nh.uv_ellipsoid((sx * 0.058, -0.675, -0.085), (0.068, 0.06, 0.07),
-                                     segments=20, rings=12))
-    parts.append(nh.uv_ellipsoid((0, -0.635, -0.15), (0.07, 0.06, 0.035), segments=16, rings=8))  # chin
+        parts.append(nh.uv_ellipsoid((sx * 0.064, -0.665, -0.145), (0.078, 0.066, 0.082),
+                                     segments=22, rings=14))
+    parts.append(nh.uv_ellipsoid((0, -0.615, -0.225), (0.075, 0.055, 0.035), segments=18, rings=8))  # lower lip
+    parts.append(nh.uv_ellipsoid((0, -0.655, -0.04), (0.095, 0.06, 0.05), segments=20, rings=10))  # nostril pad
     return parts
 
 
@@ -191,10 +203,13 @@ def bristles(surf):
                 u = i / 12.0 + (0.5 / 12.0 if j % 2 else 0.0)
                 v = j / 5.0
                 ang = math.radians(-70 + 140 * u)
-                p = (sx * (0.058 + 0.06 * math.sin(ang) * 0.9 + 0.012),
-                     -0.675 - 0.06 * math.cos(ang) * 0.95,
-                     -0.05 - 0.07 * v)
-                base, nrm = surf.snap(p)
+                p = (sx * (0.064 + 0.07 * math.sin(ang) * 0.9 + 0.012),
+                     -0.665 - 0.066 * math.cos(ang) * 0.95,
+                     -0.09 - 0.12 * v)
+                jit = Vector((noise.noise(Vector((i * 1.7, j * 2.3, sx))),
+                              noise.noise(Vector((j * 1.9, i * 1.3, 5.0))),
+                              noise.noise(Vector((i * 2.9, sx * 3.0, j * 1.1))))) * 0.012
+                base, nrm = surf.snap(Vector(p) + jit)
                 if base.y > -0.64:  # keep them on the front/sides of the pads
                     continue
                 tip = base + (nrm * 0.8 + Vector((0, 0, -0.4))).normalized() * 0.0045
@@ -205,13 +220,13 @@ def bristles(surf):
 def nostrils(surf):
     parts = []
     for sx in (1, -1):
-        base, nrm = surf.snap((sx * 0.034, -0.70, 0.0))
+        base, nrm = surf.snap((sx * 0.031, -0.69, 0.01))
         # a large rounded valve set into the top of the snout tip
-        bm = nh.uv_ellipsoid((0, 0, 0), (0.016, 0.013, 0.003), segments=12, rings=6)
+        bm = nh.uv_ellipsoid((0, 0, 0), (0.018, 0.015, 0.006), segments=14, rings=6)
         nh.transform(bm, Matrix.Rotation(math.radians(sx * 25), 4, "Z"))
         rot = Vector((0, 0, 1)).rotation_difference(nrm).to_matrix().to_4x4()
         nh.transform(bm, rot)
-        nh.transform(bm, Matrix.Translation(base))
+        nh.transform(bm, Matrix.Translation(base - nrm * 0.0052))  # set flush into the pad
         parts.append(bm)
     return parts
 
@@ -219,8 +234,14 @@ def nostrils(surf):
 def eyes(surf):
     parts = []
     for sx in (1, -1):
-        base, nrm = surf.snap((sx * 0.16, -0.50, 0.03))
-        parts.append((nh.ellipsoid(base - nrm * 0.004, (0.009, 0.009, 0.009), subdivisions=2), EYE))
+        base, nrm = surf.snap((sx * 0.165, -0.47, 0.005))
+        parts.append((nh.ellipsoid(base - nrm * 0.003, (0.008, 0.008, 0.008), subdivisions=2), EYE))
+        # puckered lid ring around the tiny eye (sphincter-like lids)
+        ring = nh.uv_ellipsoid((0, 0, 0), (0.016, 0.014, 0.004), segments=16, rings=8)
+        q = Vector((0, 0, 1)).rotation_difference(nrm).to_matrix().to_4x4()
+        nh.transform(ring, q)
+        nh.transform(ring, Matrix.Translation(base - nrm * 0.002))
+        parts.append((ring, SKIN_DARK))
     return parts
 
 
@@ -263,9 +284,11 @@ def build():
     details += [(b, DARK) for b in nostrils(surf)]
     details += eyes(surf)
     details += [(b, NAIL) for b in nails(surf)]
-    # mouth split between the lip pads
-    details.append((nh.uv_ellipsoid(surf.snap((0, -0.73, -0.11))[0], (0.002, 0.006, 0.018),
-                                    segments=8, rings=6), SKIN_DARK))
+    # mouth: a dark crescent gap between the hanging upper-lip pads and the small lower lip
+    for k in range(-8, 9):
+        x = k * 0.0075
+        c, _n = surf.snap((x, -0.665 + 0.0004 * k * k, -0.205 - 0.00012 * k * k))
+        details.append((nh.uv_ellipsoid(c, (0.009, 0.005, 0.0022), segments=8, rings=5), DARK))
     mb.add(fused, color=skin)
     for bm, col in details:
         mb.add(bm, col)

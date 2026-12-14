@@ -53,3 +53,7 @@
 
 ## 11. Data problems
 - None found. sizeCm 600, ages, map fields consistent.
+
+## Face
+- References: Paris G. angustidens skull (front: upper tusks leave broad sockets either side of the nasal opening and diverge; lower tusks side by side between them), Royal Tyrrell Gomphotherium skull (side: rounded cranium, forehead sloping forward-down onto the long tusk sockets, orbit above the back of the sockets), R. B. Horsfall's head restoration (side: thick trunk growing straight out of the forehead and lying over the long lower jaw, eye mid-height behind the trunk root, ear laid back), Asian elephant face photos (skin, eye, ear).
+- Face rework (2026-12-14, 5 rounds): rounded crown 2.5 cm lower and wider cranium (half width 0.245 -> 0.27 model units); forehead runs in one line into a wide, flat-fronted trunk root (1.22 x 0.82 elliptical, no step) between broad tusk sockets that carry the upper tusks; trunk thicker at the root (radius 0.11 -> 0.125); small deep-set almond eyes carved into the fused head with hooded upper lids, wrinkle rings and a dark tear streak (were beads hidden in the cheek); temporal hollows and a mouth line under the trunk; ears 24% larger, flatter, laid back against the neck (yaw 30 -> 14 deg) instead of sticking out edge-on; face and lower jaw spared by the decimation. LOD0 20.1k -> 18.9k tris.

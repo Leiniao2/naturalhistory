@@ -21,6 +21,7 @@
 - Limbs moderately long, plantigrade, five digits; back arched over the loins.
 - Tail length unknown (cast restored with a short tail); modelled medium (~40%).
 - Semi-aquatic (isotopes, tarsals): otter-like stream forager.
+- **Face landmarks (2026-12-14):** Face (restoration 05; Virginia opossum as closest living relative): short robust opossum face; pinkish nose pad with side nostrils; dark-ringed eyes set in the side; pale face; thin rounded dark ears; long whiskers; big canines.
 
 ## 6. Surface
 - Fur (inferred): normal map; geometry only the silhouette, ears, canines, nose.
@@ -45,3 +46,5 @@
 ## 11. Data problems
 - sizeCm 60 "including tail" may be short (opossum-sized: 60-90 cm); no sourced total
   length exists, so kept and listed for the user.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes with dark eye patches, pink nose pad + nostrils, cheeks, lip line, dark cupped ears, whiskers (bead eyes, ball nose, disc ears removed).

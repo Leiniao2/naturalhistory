@@ -163,11 +163,11 @@
     "id": "ichthyornis_dispar", "commonName": "Ichthyornis", "scientificName": "Ichthyornis dispar", "kingdom": "Animalia",
     "group": "Avialan", "firstAge": "Cretaceous", "lastAge": "Cretaceous", "habitats": ["SaltWater"],
     "diet": "Carnivore", "prey": ["Small animals"],
-    "sizeCm": 30, "startingPopulation": 400, "playable": true, "model": "Models/Species/Ichthyornis",
+    "sizeCm": 60, "startingPopulation": 400, "playable": true, "model": "Models/Species/Ichthyornis",
     "mapStyle": "Soar", "colonySize": 3, "wingBeat": 3.0, "wingRoot": 0.1, "mapAttack": "Dive", "mapDefense": "Scatter",
     "attack": 3, "defense": 1, "hp": 3, "moves": 4,
     "genes": [{"gene": "flight_capability", "expression": 0.95}, {"gene": "carnivory", "expression": 0.7}, {"gene": "vision_acuity", "expression": 0.75}, {"gene": "swimming_speed", "expression": 0.4}],
-    "description": "A gull-sized seabird about 30 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago. It looked much like a tern but still had sharp, curved teeth in its jaws, a mix of ancient and modern features that made it a key link between dinosaurs and modern birds. A strong, fast flier, it nested in colonies and dived for fish."
+    "description": "A gull-sized seabird about 24 cm long with a 60 cm wingspan that flew over the inland sea of North America about 95-83 million years ago. It looked much like a tern but still had sharp, curved teeth in its jaws, a mix of ancient and modern features that made it a key link between dinosaurs and modern birds. A strong, fast flier, it nested in colonies and dived for fish."
   },
   {
     "id": "leaellynasaura_amicagraphica", "commonName": "Leaellynasaura", "scientificName": "Leaellynasaura amicagraphica", "kingdom": "Animalia",

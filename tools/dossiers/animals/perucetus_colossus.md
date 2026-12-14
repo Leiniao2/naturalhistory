@@ -22,6 +22,7 @@
 - Small head (~0.08-0.1 of length), the trunk deepest about 35-40 % back, depth ~0.22-0.24 of
   length, a long tail tapering to a narrow stock; small pectoral flippers; vestigial hind
   limbs; a fluke (inferred).
+- **Face landmarks (2026-12-14):** Face: skull unknown (vertebrae, ribs, pelvis only); modelled on basilosaurids: rostrum with nares set back on top, eyes high under a supraorbital shelf above the gape, no external ears (inferred).
 
 ## 6. Surface
 - Smooth skin (inferred). Geometry: body, flippers, fluke only.
@@ -53,3 +54,5 @@
 ## Model log
 - 2026-12-12: smooth profile and 40-sided body (new opt-in nh_pal_whale parameters), small
   head, deeper trunk set 40 % back, no speculative teeth. Verdict good, unverified in-game.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes raised under a brow shelf with lids, forehead/rostrum sculpt, dorsal slit nostrils, lip line (inferred basilosaurid face).

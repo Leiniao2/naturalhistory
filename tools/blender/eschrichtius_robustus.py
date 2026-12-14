@@ -57,7 +57,7 @@ KNUCKLES = 9                  # row of knuckles from behind the hump to the fluk
 
 # ---------------------------------------------------------------- body profile
 
-HALF_W = [(-1.0, 0.018), (-0.975, 0.045), (-0.92, 0.068), (-0.84, 0.094), (-0.74, 0.120),
+HALF_W = [(-1.0, 0.016), (-0.975, 0.040), (-0.92, 0.060), (-0.84, 0.084), (-0.74, 0.112),
           (-0.64, 0.145), (-0.50, 0.166), (-0.30, 0.178), (-0.08, 0.175), (0.12, 0.156),
           (0.32, 0.118), (0.50, 0.072), (0.64, 0.040), (0.74, 0.028), (0.80, 0.026)]
 # depth ~0.15 of total length (NOAA side plate: 127 px deep / 840 px snout-fluke tip)
@@ -67,7 +67,10 @@ HALF_H_TOP = [(-1.0, 0.012), (-0.975, 0.030), (-0.92, 0.047), (-0.84, 0.064), (-
 HALF_H_BOT = [(-1.0, 0.014), (-0.975, 0.035), (-0.92, 0.058), (-0.84, 0.082), (-0.74, 0.101),
               (-0.62, 0.125), (-0.45, 0.146), (-0.22, 0.155), (0.02, 0.148), (0.20, 0.129),
               (0.38, 0.099), (0.54, 0.072), (0.66, 0.055), (0.74, 0.042), (0.80, 0.032)]
-CENTER_Z = [(-1.0, -0.035), (-0.86, -0.025), (-0.62, -0.005), (-0.3, 0.0), (0.5, 0.0), (0.8, 0.008)]
+# the head's top line runs almost straight on from the back to a high, blunt snout tip, while
+# the chin and throat slope up to it from below (NOAA plate, spyhop photos)
+CENTER_Z = [(-1.0, 0.060), (-0.975, 0.053), (-0.92, 0.046), (-0.84, 0.036), (-0.74, 0.024),
+            (-0.66, 0.012), (-0.54, -0.003), (-0.3, 0.0), (0.5, 0.0), (0.8, 0.008)]
 
 
 def w(y): return dd._interp(HALF_W, y)
@@ -93,13 +96,38 @@ def keel(y):
     return 0.012 * nh.smoothstep(0.38, 0.55, y) * (1.0 - nh.smoothstep(0.70, 0.80, y))
 
 
+# face: share of the head depth (from the top) at which the mouth line runs. NOAA plate and
+# spyhop photos: low near the blunt tip (thin lower lip, deep rostrum), arching up to ~0.40
+# along the jaw, then dropping to the corner just below the eye.
+MOUTH_F = [(-1.0, 0.70), (-0.97, 0.58), (-0.92, 0.47), (-0.84, 0.41), (-0.77, 0.44), (-0.72, 0.51), (-0.70, 0.58)]
+ROSTRUM_NARROW = 0.42   # the rostrum is a narrow ridge above the broader lower jaws (front view)
+LIP_FLARE = 0.13        # the lower-jaw lip bulges out past the rostrum just below the mouth line
+
+
+def head_w(y):
+    """1 over the head, fading out behind the mouth corner."""
+    return 1.0 - nh.smoothstep(Y_CORNER - 0.02, Y_CORNER + 0.16, y)
+
+
 def section(y, a, n=2.2):
     """Superellipse cross-section point at angle a (0 = +x, pi/2 = up), with a sharp
-    dorsal ridge (hump, tail-stock ridge) and a ventral keel on the narrowing tail stock."""
+    dorsal ridge (hump, tail-stock ridge) and a ventral keel on the narrowing tail stock.
+    On the head the upper half narrows into the rostrum ridge and the lower-jaw lip flares
+    out just below the mouth line, so the head reads as a narrow arch from the front."""
     c, s = math.cos(a), math.sin(a)
     x = w(y) * math.copysign(abs(c) ** (2.0 / n), c)
     hz = ht(y) if s >= 0 else hb(y)
     z = zc(y) + hz * math.copysign(abs(s) ** (2.0 / n), s)
+    hw = head_w(y)
+    if hw > 0.0:
+        top, bot = zc(y) + ht(y), zc(y) - hb(y)
+        f = (top - z) / max(top - bot, 1e-4)              # 0 at the crown, 1 at the throat
+        fm = dd._interp(MOUTH_F, max(y, -1.0)) if y < Y_CORNER + 0.02 else 0.52
+        up = max(0.0, 1.0 - f / max(fm, 1e-3))             # 1 at the crown .. 0 at the mouth line
+        x *= 1.0 - hw * ROSTRUM_NARROW * up ** 1.3
+        d = (f - fm) / 0.16                                # just below the mouth line
+        if d > 0.0:
+            x *= 1.0 + hw * LIP_FLARE * d * math.exp(1.0 - d)
     if s > 0:
         z += ridge(y) * s ** 8
     else:
@@ -162,9 +190,10 @@ def outside(p):
 
 
 def mouth_z(y):
-    """Slightly arched mouth line from the snout tip back to the corner."""
-    t = max(0.0, min(1.0, (y - Y_TIP) / (Y_CORNER - Y_TIP)))
-    return zc(y) - hb(y) * 0.05 + 0.020 * math.sin(t * math.pi) - 0.012 * t
+    """Arched mouth line from the snout tip back to the corner (MOUTH_F)."""
+    y = max(min(y, Y_CORNER), Y_TIP)
+    top, bot = zc(y) + ht(y), zc(y) - hb(y)
+    return top - dd._interp(MOUTH_F, y) * (top - bot)
 
 
 def mouth_amount(p):
@@ -173,7 +202,8 @@ def mouth_amount(p):
         return 0.0
     d = abs(p.z - mouth_z(y))
     fade = 1.0 - nh.smoothstep(Y_CORNER - 0.01, Y_CORNER + 0.01, y)
-    return (1.0 - nh.smoothstep(0.003, 0.008, d)) * fade
+    fade *= nh.smoothstep(Y_TIP, Y_TIP + 0.02, y)
+    return (1.0 - nh.smoothstep(0.002, 0.009, d)) * fade
 
 
 GROOVES = [(-0.042, -0.86, -0.74), (-0.088, -0.84, -0.735), (0.042, -0.86, -0.74), (0.088, -0.84, -0.735)]
@@ -209,7 +239,7 @@ def barnacle_density(p):
     back = nh.smoothstep(-0.1, 0.4, r) * (1.0 - nh.smoothstep(0.55, 0.72, y))
     hump = math.exp(-((y - Y_HUMP) / 0.15) ** 2) * nh.smoothstep(0.0, 0.5, r)
     blob = noise.noise(p * 3.0 + Vector((5.0, 1.0, 3.0))) * 0.5 + 0.5
-    d = 0.08 + 0.75 * head * nh.smoothstep(-0.6, 0.2, r) + 0.45 * back + 0.35 * hump
+    d = 0.08 + 0.75 * head * nh.smoothstep(-0.1, 0.6, r) + 0.45 * back + 0.35 * hump
     return min(1.0, d * (0.45 + 0.9 * blob))
 
 
@@ -220,6 +250,8 @@ def barnacle_amount(p):
         dens = 0.3 if p.y < 0.0 else 0.0
     else:
         dens = barnacle_density(p)
+    if p.y < Y_CORNER + 0.03:   # the lips stay clear, so the mouth line reads unbroken
+        dens *= nh.smoothstep(0.012, 0.035, abs(p.z - mouth_z(p.y)))
     if dens <= 0.0:
         return 0.0
     m = noise.fractal(p * 8.0 + Vector((2.0, 5.0, 9.0)), 0.6, 2.2, 3)
@@ -267,8 +299,13 @@ def body_color(p, n):
         crust = tuple(max(0.0, c - grain) for c in crust)
         col = nh.lerp(col, crust, b)
 
+    # dark lids around the small eye
+    if abs(p.y - EYE_Y) < 0.04 and abs(p.z - EYE_Z) < 0.04:
+        de = math.hypot((p.y - EYE_Y) / 1.3, p.z - EYE_Z)
+        col = nh.lerp(col, SLATE_DARK, (1.0 - nh.smoothstep(0.008, 0.017, de)) * 0.8)
+
     # mouth line, throat grooves
-    col = nh.lerp(col, MOUTH, mouth_amount(p) * 0.9)
+    col = nh.lerp(col, MOUTH, mouth_amount(p) * 0.8)
     col = nh.lerp(col, GROOVE, groove_amount(p) * 0.8)
     return col
 
@@ -281,11 +318,48 @@ def skin_detail(bm):
         d = noise.noise(p * 30.0) * 0.0008
         d += barnacle_amount(p) * (0.006 + noise.noise(p * 120.0) * 0.002)
         d -= groove_amount(p) * 0.006
-        d -= mouth_amount(p) * 0.005
+        d -= mouth_amount(p) * 0.009
         v.co = p + v.normal * d
 
 
 # ---------------------------------------------------------------- build
+
+EYE_Y = Y_CORNER + 0.016
+EYE_Z = None   # set below, once mouth_z is defined
+
+
+def surface_x(y, z):
+    """Half-width of the body surface at height z of section y."""
+    best = None
+    for i in range(181):
+        a = -math.pi / 2 + math.pi * i / 180
+        q = section(y, a)
+        if best is None or abs(q.z - z) < abs(best.z - z):
+            best = q
+    return abs(best.x)
+
+
+def refine_face(bm):
+    """Halves the voxel spacing around the mouth line and the eye, so the lip groove and the
+    eye mound are crisp in close-up instead of a dashed smear."""
+    import bmesh
+    def near(v):
+        p = v.co
+        return Y_TIP - 0.01 < p.y < Y_CORNER + 0.06 and abs(p.z - mouth_z(p.y)) < 0.032
+    edges = [e for e in bm.edges if near(e.verts[0]) and near(e.verts[1])]
+    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    def lip(v):   # a second, narrower pass right on the lips
+        p = v.co
+        return Y_TIP < p.y < Y_CORNER + 0.03 and abs(p.z - mouth_z(p.y)) < 0.014
+    edges = [e for e in bm.edges if lip(e.verts[0]) and lip(e.verts[1])]
+    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    face_vs = [v for v in bm.verts if near(v)]
+    for _ in range(3):   # relax the new vertices so the groove runs smooth, not toothed
+        bmesh.ops.smooth_vert(bm, verts=face_vs, factor=0.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+
+
 
 def blowhole(sign):
     """One of the paired blowhole slits; together they form a V on top of the head."""
@@ -294,6 +368,9 @@ def blowhole(sign):
     nh.transform(bm, Matrix.Rotation(sign * math.radians(-18), 4, "Z"))
     nh.transform(bm, Matrix.Translation(Vector((sign * 0.012, y, zc(y) + ht(y) - 0.001))))
     return bm
+
+
+EYE_Z = mouth_z(Y_CORNER) + 0.011
 
 
 def build():
@@ -305,15 +382,18 @@ def build():
         parts.add(kn, grey)
     for sg in (-1, 1):
         parts.add(flipper(sg), grey)
+        # the eye sits in a low mound just behind and above the mouth corner
+        parts.add(nh.ellipsoid((sg * (surface_x(EYE_Y, EYE_Z) - 0.006), EYE_Y + 0.004, EYE_Z),
+                               (0.016, 0.030, 0.019), subdivisions=2), grey)
     fused = parts.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5, max_tris=MAX_TRIS)
+    refine_face(fused)
     skin_detail(fused)
 
     mb = nh.MeshBuilder()
     mb.add(fused, body_color)
     for sg in (-1, 1):
-        y = Y_CORNER + 0.012
-        z = mouth_z(Y_CORNER) + 0.022
-        mb.add(nh.ellipsoid((sg * w(y) * 0.95, y, z), (0.008, 0.011, 0.008), subdivisions=2), EYE)
+        y, z = EYE_Y, EYE_Z
+        mb.add(nh.ellipsoid((sg * (surface_x(y, z) + 0.004), y, z), (0.0045, 0.0085, 0.005), subdivisions=2), EYE)
         mb.add(blowhole(sg), BLOW)
 
     return mb.to_object("GreyWhale", roughness=0.55)
@@ -332,7 +412,10 @@ def closeup(path, cam_loc, target, lens=55):
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--views" in argv or "--quality" in argv:   # named views / quality export (model-iterate skill)
-        nh.run(build, "GreyWhale", background=(0.05, 0.18, 0.24))
+        kw = dict(background=(0.05, 0.18, 0.24))
+        if "--face" in argv:   # head close-up (front, side) for comparing with face photos
+            kw["focus"] = (Vector((0.0, -0.78, -0.02)), 0.24)
+        nh.run(build, "GreyWhale", **kw)
         return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     obj = build()

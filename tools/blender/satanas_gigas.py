@@ -1,9 +1,10 @@
 """
 Procedural Satanas gigas (giant robber fly, Central Asia and the Caucasus) in flight, for map
-swarms. One of the largest robber flies, about 5-6 cm long: a humped, bristly thorax, a big
+swarms. One of the largest robber flies, 3-5 cm long: a humped, bristly thorax, a big
 head with widely separated bulging eyes and a dense moustache of bristles over a short, stout
 stabbing beak, strong spiny legs held forward like a basket for snatching prey in the air, a
-long tapering abdomen and smoky brown wings, with halteres behind them. Black with grey dusting.
+long, nearly cylindrical abdomen and clear wings, with halteres behind them. The whole body is
+grey-dusted (pollinose) over black, with black and white hairs; dark legs with black bristles.
 The wing follows the robber-fly vein plan, laid by hand like the honey bee's (apis_mellifera).
 Faces -Y, pivot at the body centre (flier).
 
@@ -24,10 +25,11 @@ import apis_mellifera as bee  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 BLACK = (0.07, 0.06, 0.06)
-GREY = (0.42, 0.40, 0.36)
-LEG = (0.10, 0.08, 0.07)
+GREY = (0.52, 0.51, 0.47)        # the grey dusting (pollinosity) that covers the whole body
+GREY_DARK = (0.30, 0.29, 0.27)
+LEG = (0.40, 0.39, 0.36)        # grey-dusted legs; the bristles stay black
 EYE = (0.20, 0.16, 0.10)
-WING = (0.44, 0.35, 0.25)        # smoky brown, see-through (nh_model.WING_ALPHA)
+WING = (0.62, 0.60, 0.55)        # clear, faintly smoky, see-through (nh_model.WING_ALPHA)
 VEIN = (0.15, 0.10, 0.06)
 VEIN_FINE = (0.22, 0.16, 0.10)
 
@@ -74,12 +76,13 @@ def wing(seed):
     """The right wing (apis_mellifera.build_wing), smoky, with the vein plan above."""
     return bee.build_wing(0.55, OUTLINE, VEINS, seed, membrane=WING, vein=VEIN, vein_fine=VEIN_FINE, vein_w=0.0042,
                           amp=(0.008, 0.006))
-A0, A1 = 0.02, 0.48
+A0, A1 = -0.03, 0.60
 
 
 def abd_col(co, n):
     t = (co.y - A0) / (A1 - A0)
-    c = GREY if (t * 7) % 1.0 < 0.2 and n.z > -0.3 else BLACK
+    c = GREY_DARK if (t * 8) % 1.0 < 0.22 and n.z > -0.3 else GREY
+    c = nh.lerp(c, BLACK, nh.smoothstep(0.78, 0.9, t))          # the shiny black tip (genitalia)
     c = nh.lerp(c, ik.darker(c, 0.6), max(0.0, -n.z) * 0.4)
     return nh.lerp(c, (0.9, 0.9, 0.85), max(0.0, n.dot(ik.LIGHT_DIR)) ** 10 * 0.35)
 
@@ -87,18 +90,21 @@ def abd_col(co, n):
 def build():
     mb = nh.MeshBuilder()
     blk = ik.shade(BLACK, 0.4)
-    # humped thorax with grey dusting on top
+    # humped thorax, grey-dusted, with a dark median stripe
+    gry = ik.shade(GREY, 0.3)
     mb.add(nh.uv_ellipsoid((0, -0.10, 0.02), (0.075, 0.12, 0.085), 16, 10),
-           lambda co, n: ik.shade(GREY, 0.3)(co, n) if n.z > 0.6 and abs(co.x) > 0.015 else blk(co, n))
+           lambda co, n: ik.shade(GREY_DARK, 0.3)(co, n) if n.z > 0.6 and abs(co.x) < 0.012 else gry(co, n))
     for k in range(6):  # thorax bristles
         for s in (-1, 1):
             b = Vector((s * 0.05, -0.16 + 0.03 * k, 0.07))
             mb.add(kit.cone(b, b + Vector((s * 0.02, 0.03, 0.04)), 0.005, sides=4), BLACK, smooth=False)
     # long tapering abdomen
-    mb.add(ik.body([(0, A0, 0.0, 0.0, 0.0), (0, A0 + 0.01, 0.0, 0.05, 0.05), (0, 0.10, -0.01, 0.06, 0.055),
-                    (0, 0.25, -0.02, 0.05, 0.045), (0, 0.40, -0.03, 0.03, 0.03), (0, A1, -0.035, 0.0, 0.0)], sides=12), abd_col)
+    # broadly joined to the thorax (no wasp waist), long and nearly cylindrical
+    mb.add(ik.body([(0, A0, 0.005, 0.0, 0.0), (0, A0 + 0.02, 0.005, 0.05, 0.052), (0, 0.08, -0.01, 0.052, 0.05),
+                    (0, 0.25, -0.02, 0.044, 0.042), (0, 0.42, -0.03, 0.036, 0.034), (0, 0.53, -0.035, 0.026, 0.024),
+                    (0, A1, -0.04, 0.0, 0.0)], sides=14), abd_col)
     # head with bulging eyes, bearded face, short stout beak
-    mb.add(nh.uv_ellipsoid((0, -0.25, 0.0), (0.07, 0.04, 0.06), 12, 8), blk)
+    mb.add(nh.uv_ellipsoid((0, -0.25, 0.0), (0.07, 0.04, 0.06), 12, 8), gry)
     for s in (-1, 1):
         ik.compound_eye(mb, (s * 0.055, -0.26, 0.015), (0.035, 0.035, 0.05), EYE)
         ik.antenna(mb, [(s * 0.008, -0.285, 0.055), (s * 0.015, -0.32, 0.08)], 0.006, 0.004, BLACK, segs=3)
@@ -111,10 +117,10 @@ def build():
     for s in (-1, 1):
         for y, d, fwd in ((-0.16, -0.08, -0.06), (-0.10, 0.0, 0.0), (-0.04, 0.08, 0.06)):
             h = Vector((s * 0.045, y, -0.05))
-            k = h + Vector((s * 0.06, d, -0.03))
-            a = k + Vector((s * 0.01, fwd, -0.07))
-            ik.leg(mb, [h, k, a, a + Vector((0, fwd * 0.6 - 0.01, 0.02))], [0.013, 0.012, 0.009, 0.004], LEG, tarsi=4,
-                   claw=True, spines=3)
+            k = h + Vector((s * 0.085, d * 1.3, -0.035))          # long, strong legs, held down in a basket
+            a = k + Vector((s * 0.015, fwd * 1.3, -0.11))
+            ik.leg(mb, [h, k, a, a + Vector((0, fwd * 0.8 - 0.015, 0.03))], [0.015, 0.013, 0.01, 0.0045], LEG, tarsi=5,
+                   claw=True, spines=5, spine_col=BLACK)
     for mirror in (False, True):
         bee.place(wing(91 + mirror), mb, mirror, hinge=(0.06, -0.12, 0.06), sweep_deg=22, lift_deg=12)
     for s in (-1, 1):  # halteres: the hindwings, small knobbed stalks behind the wings

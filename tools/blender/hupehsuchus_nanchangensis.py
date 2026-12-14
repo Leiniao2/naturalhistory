@@ -17,12 +17,15 @@ Usage:
 Output: Assets/Resources/Models/Species/Hupehsuchus.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_tri_tetrapod as tt  # noqa: E402
+import nh_ichthyosaur as ich  # noqa: E402  (foil_shell only)
+from mathutils import Vector  # noqa: E402
 
 
 def sway(y):
@@ -30,28 +33,57 @@ def sway(y):
     return 0.10 * s * s
 
 
+# 2026-12-13 model-iterate ("Not boxy", "reads as its kind"): a hupehsuchian, not a dolphin-shaped
+# ichthyosaur. BMNHC mount, holotype WGSC 26004 and the Wikipedia restoration: a long, flat,
+# toothless snout; a short neck; a DEEP, rounded trunk (depth ~0.18-0.20 of length with the dorsal
+# armour; deeper than wide) roofed by a row of plates; a long tapering tail with no fin; short limbs
+# ending in broad polydactyl paddles. Sections are true ellipses (power 2, 32 sides), the paddles are
+# separate aerofoil shells (ich.foil_shell) added after the fuse so they stay thin.
 AXIS = [
     (-1.00, -0.004, 0.024, 0.008),
-    (-0.94, -0.002, 0.034, 0.012),
-    (-0.84, 0.000, 0.040, 0.018),
-    (-0.74, 0.004, 0.044, 0.026),
-    (-0.66, 0.008, 0.050, 0.038),
-    (-0.58, 0.012, 0.050, 0.044),
-    (-0.48, 0.016, 0.070, 0.062),
-    (-0.32, 0.020, 0.100, 0.086),
-    (-0.12, 0.020, 0.108, 0.092),
-    (0.06, 0.016, 0.090, 0.078),
-    (0.22, 0.010, 0.056, 0.054),
-    (0.42, 0.004, 0.032, 0.040, sway(0.42)),
-    (0.64, 0.000, 0.018, 0.028, sway(0.64)),
-    (0.84, -0.002, 0.008, 0.016, sway(0.84)),
+    (-0.94, -0.002, 0.032, 0.012),
+    (-0.84, 0.000, 0.038, 0.018),
+    (-0.74, 0.004, 0.044, 0.028),
+    (-0.66, 0.006, 0.052, 0.042),
+    (-0.58, 0.000, 0.054, 0.050),
+    (-0.48, -0.010, 0.080, 0.090),
+    (-0.34, -0.020, 0.108, 0.134),
+    (-0.18, -0.022, 0.116, 0.148),
+    (-0.02, -0.018, 0.104, 0.130),
+    (0.14, -0.010, 0.076, 0.092),
+    (0.30, 0.000, 0.048, 0.058, sway(0.30)),
+    (0.50, 0.000, 0.030, 0.036, sway(0.50)),
+    (0.70, -0.002, 0.018, 0.022, sway(0.70)),
+    (0.88, -0.002, 0.008, 0.010, sway(0.88)),
     (1.00, -0.002, 0.002, 0.003, sway(1.00)),
 ]
 
-FORE = tt.Limb(pts=[(0.07, -0.36, -0.04), (0.14, -0.36, -0.07), (0.18, -0.34, -0.08)],
-               radii=[0.026, 0.021, 0.017], paddle=(0.070, 0.034, 125, -10))
-HIND = tt.Limb(pts=[(0.06, 0.10, -0.03), (0.12, 0.14, -0.06), (0.15, 0.17, -0.065)],
-               radii=[0.024, 0.019, 0.016], paddle=(0.055, 0.030, 145, -10))
+FORE = tt.Limb(pts=[(0.07, -0.37, -0.08), (0.14, -0.36, -0.13), (0.19, -0.33, -0.17)],
+               radii=[0.028, 0.022, 0.018], toes=0, claws=False)
+HIND = tt.Limb(pts=[(0.05, 0.08, -0.06), (0.11, 0.12, -0.10), (0.15, 0.16, -0.125)],
+               radii=[0.024, 0.019, 0.015], toes=0, claws=False)
+# paddle per limb: (length, root chord, max chord, outward-back-down direction)
+PADDLES = [(FORE, 0.17, 0.050, 0.115, (0.55, 0.62, -0.55)),
+           (HIND, 0.13, 0.042, 0.090, (0.50, 0.70, -0.50))]
+FIN_COL = (0.30, 0.28, 0.25)
+
+
+def paddles(mb, surf, spec):
+    """Broad polydactyl paddles: elliptical-fan aerofoils widening past the wrist, rounded tip."""
+    for limb, ln, c0, cmax, d in PADDLES:
+        for side in (1, -1):
+            pts = tt.limb_chain(limb, side)
+            span = Vector((d[0] * side, d[1], d[2])).normalized()
+            cdir = Vector((0.0, 1.0, 0.0))
+            cdir = (cdir - span * cdir.dot(span)).normalized()
+            nrm = cdir.cross(span).normalized()
+            o = pts[-1] - span * 0.02
+
+            def station(t, o=o, span=span, cdir=cdir):
+                c = (c0 + (cmax - c0) * math.sin(math.pi * min(1.0, t * 0.85))) * math.sqrt(max(0.0, 1.0 - t ** 3))
+                le = o + span * (t * ln) + cdir * (-c * 0.35 + 0.02 * t * t)
+                return le, c, 0.20 * (1.0 - 0.4 * t)
+            mb.add(ich.foil_shell(station, cdir, nrm, 16, 9), FIN_COL)
 
 
 def throat(co, n, c, spec):
@@ -63,10 +95,10 @@ def throat(co, n, c, spec):
 
 SPEC = tt.TetrapodSpec(
     name="Hupehsuchus",
-    axis=AXIS, power=2.4,
-    blobs=[((0.0, -0.68, -0.030), (0.040, 0.13, 0.030), 4)],     # gular pouch
+    axis=AXIS, power=2.0, sides=32,
+    blobs=[((0.0, -0.70, -0.026), (0.040, 0.13, 0.028), 4)],     # gular pouch
     limbs=[FORE, HIND],
-    voxel=0.008, max_tris=9000,
+    voxel=0.008, max_tris=7000,
     pivot="centre",
     mouth=(-1.0, -0.62, -0.004, 0.006, 0.004), mouth_min_x=0.2,
     eyes=(-0.62, 0.032, 0.014, (0.75, 0.60, 0.25)),
@@ -78,7 +110,8 @@ SPEC = tt.TetrapodSpec(
     back=(0.26, 0.24, 0.22), flank=(0.48, 0.45, 0.40), belly=(0.86, 0.84, 0.78),
     pattern=("mottle", (0.32, 0.29, 0.25), 9.0, 0.35),
     paint_extra=throat,
+    post=paddles,
 )
 
 if __name__ == "__main__":
-    tt.run(SPEC)
+    tt.run(SPEC, views=((35, 25), (-90, 4), (90, 4), (30, 62), (180, -40)))

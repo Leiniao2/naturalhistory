@@ -33,7 +33,7 @@ SPEC = q.Spec(
     fore_r=0.042, hind_r=0.056, shin=0.5, foot="hoof", foot_r=0.025, hock=0.75, stride=0.08,
     neck_len=0.25, neck_angle=38, neck_r=0.08,
     head_len=0.25, head_w=0.34, head_h=0.36, snout=0.85, snout_r=(0.26, 0.15), snout_tilt=25, jaw=0.85, jaw_r=0.15,
-    ear=0.26, ear_angle=35, eye=0.075, eye_pos=(0.3, -0.14, 0.07), nose_col=(0.12, 0.09, 0.08),
+    ear=0.26, ear_angle=35, eye=0.085, eye_pos=(0.3, -0.14, 0.07), nose_col=(0.12, 0.09, 0.08),
     tail_len=0.18, tail_r=0.03, tail_angle=-50,
     horns=[
         # snout-tip plates
@@ -53,6 +53,13 @@ SPEC = q.Spec(
     ],
     coat=(0.62, 0.48, 0.32), back=(0.48, 0.36, 0.24), pale=(0.88, 0.82, 0.70), pale_amt=0.85, dark_legs=0.3,
     voxel=0.009, max_tris=12000, ground=(0.45, 0.45, 0.32),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face params): deer-like face (Protoceras skull, Knight
+    # and Wikipedia restorations; muntjac / roe deer as the face analogue): big dark eyes set in high
+    # under a brow, a small dark nose pad with side nostrils, a short lip line far forward, large
+    # pointed cupped ears; the bony knobs stay in horns
+    eye_style="set", eye_fwd=0.1, eye_sink=0.45, lid=0.2, iris=(0.07, 0.05, 0.04), brow=0.45,
+    nose_pad=0.7, nostrils=0.28, nostril_style="side", nostril_spread=1.2, lip=0.01, lip_r=0.03, lip_corner=0.2,
+    face_res=1, ear_cup=0.6, ear_shape="point", ear_w=0.34, ear_turn=30,
 )
 
 def extra(b, L):

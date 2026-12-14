@@ -49,8 +49,10 @@ NAIL = (0.28, 0.24, 0.20)
 TAG_FUR = (0.0, 0.0, 0.0)
 TAG_SKIN = (1.0, 0.0, 0.0)
 
-VOXEL = 0.0095
-MAX_TRIS = 11000
+VOXEL = 0.0095        # body resolution (smoothing is matched to it)
+FACE_VOXEL = 0.0042   # remesh resolution; the head keeps it, the body is decimated harder
+MAX_TRIS = 12800
+FACE_KEEP = 0.17      # share of the fine remesh kept on the face
 
 HEAD_C = Vector((0.0, -0.51, 0.565))
 HEAD_S = 1.05
@@ -91,29 +93,59 @@ def body_parts():
 
 
 def head_parts():
+    """Chimp-like early-ape face after the Zurich/Tubingen skulls (KNM-RU 7290 casts) and the
+    restorations: rounded vault, a wide flat upper face with big forward-facing orbits under a
+    thin continuous brow bar (no torus), narrow nasal bridge, a moderately projecting muzzle
+    with a convex upper lip, a flat nose at the top of the muzzle, a deep jaw, and round ears
+    at eye level on the side of the head."""
     p = []
-    # rounded, fairly large cranial vault, no brow torus
-    p.append((nh.ellipsoid(h(0, 0.03, 0.04), hr(0.074, 0.088, 0.088), subdivisions=3), TAG_FUR))
-    # bare face, a little narrower than the vault
-    p.append((nh.ellipsoid(h(0, -0.05, 0.0), hr(0.052, 0.05, 0.068), subdivisions=3), TAG_SKIN))
-    # thin supraorbital rims over round orbits
-    p.append((nh.tube([h(-0.055, -0.065, 0.042), h(-0.026, -0.088, 0.05), h(0, -0.083, 0.045),
-                       h(0.026, -0.088, 0.05), h(0.055, -0.065, 0.042)],
-                      [0.011, 0.014, 0.010, 0.014, 0.011], sides=8, scale_xy=(1.0, 0.8)), TAG_SKIN))
+    rx = lambda d: Matrix.Rotation(math.radians(d), 4, "X")  # noqa: E731
+    # rounded cranial vault, low behind
+    p.append((nh.ellipsoid(h(0, 0.035, 0.028), hr(0.068, 0.084, 0.07), subdivisions=4), TAG_FUR))
+    p.append((nh.ellipsoid(h(0, -0.012, 0.042), hr(0.06, 0.062, 0.052), subdivisions=3), TAG_FUR))  # forehead dome
+    # wide, flattish upper face carrying the orbits
+    p.append((nh.ellipsoid(h(0, -0.046, 0.006), hr(0.063, 0.036, 0.042), subdivisions=4), TAG_SKIN))
+    # thin continuous supraorbital bar
+    p.append((nh.tube([h(-0.056, -0.05, 0.024), h(-0.042, -0.067, 0.037), h(-0.02, -0.076, 0.041),
+                       h(0, -0.074, 0.037), h(0.02, -0.076, 0.041), h(0.042, -0.067, 0.037),
+                       h(0.056, -0.05, 0.024)],
+                      [0.004, 0.008, 0.0095, 0.008, 0.0095, 0.008, 0.004], sides=10, scale_xy=(1.0, 0.65)), TAG_SKIN))
+    # cheekbones under and outside the orbits
     for sx in (-1, 1):
-        p.append((nh.ellipsoid(h(sx * 0.043, -0.05, -0.028), hr(0.022, 0.032, 0.026), subdivisions=2), TAG_SKIN))
-    # moderately projecting muzzle (monkey/chimp-like, shorter than a baboon's)
-    p.append((nh.ellipsoid(h(0, -0.105, -0.055), hr(0.047, 0.065, 0.05), subdivisions=3,
-                           rotation=Matrix.Rotation(math.radians(-8), 4, "X")), TAG_SKIN))
-    p.append((nh.ellipsoid(h(0, -0.148, -0.064), hr(0.038, 0.032, 0.036), subdivisions=3), TAG_SKIN))
-    # jaw / chin
-    p.append((nh.ellipsoid(h(0, -0.105, -0.092), hr(0.04, 0.058, 0.028), subdivisions=3), TAG_SKIN))
+        p.append((nh.ellipsoid(h(sx * 0.04, -0.058, -0.016), hr(0.015, 0.017, 0.011), subdivisions=3), TAG_SKIN))
+    # narrow nasal bridge sloping down to the nose
+    p.append((nh.tube([h(0, -0.081, 0.02), h(0, -0.098, -0.004), h(0, -0.118, -0.026)],
+                      [0.011, 0.013, 0.017], sides=10, scale_xy=(1.15, 0.9)), TAG_SKIN))
+    # moderately projecting muzzle, rounded, narrower than the upper face
+    p.append((nh.ellipsoid(h(0, -0.096, -0.046), hr(0.045, 0.05, 0.036), subdivisions=4, rotation=rx(-6)), TAG_SKIN))
+    # convex upper lip (chimp-like), meeting the lower lip at the mouth line
+    p.append((nh.ellipsoid(h(0, -0.124, -0.06), hr(0.04, 0.03, 0.019), subdivisions=3), TAG_SKIN))
+    # lower lip and receding chin
+    p.append((nh.ellipsoid(h(0, -0.112, -0.083), hr(0.034, 0.03, 0.015), subdivisions=3), TAG_SKIN))
+    # deep mandible
+    p.append((nh.ellipsoid(h(0, -0.078, -0.072), hr(0.04, 0.045, 0.026), subdivisions=3), TAG_SKIN))
+    for sx in (-1, 1):  # mandible body back to the jaw angle, then the ramus up under the ear
+        p.append((nh.tube([h(sx * 0.02, -0.098, -0.082), h(sx * 0.036, -0.055, -0.072),
+                           h(sx * 0.041, -0.018, -0.058), h(sx * 0.045, 0.0, -0.022)],
+                          [0.014, 0.016, 0.017, 0.015], sides=10, scale_xy=(0.8, 1.0)), TAG_SKIN))
+        # the side of the face between cheekbone, jaw and ear (bare, as in the restorations)
+        p.append((nh.ellipsoid(h(sx * 0.026, -0.036, -0.042), hr(0.027, 0.052, 0.04), subdivisions=3), TAG_SKIN))
+    # flat catarrhine nose pad at the top front of the muzzle
+    p.append((nh.ellipsoid(h(0, -0.128, -0.025), hr(0.017, 0.011, 0.013), subdivisions=3), TAG_SKIN))
     for sx in (-1, 1):
-        # small rounded ears
-        ear = nh.ellipsoid((0, 0, 0), hr(0.009, 0.017, 0.02), subdivisions=2)
-        nh.transform(ear, Matrix.Rotation(math.radians(sx * -20), 4, "Z"))
-        nh.transform(ear, Matrix.Translation(h(sx * 0.078, 0.035, 0.015)))
+        # round ears: a thin cupped plate with a rolled rim, at eye level behind the face
+        c = h(sx * 0.071, 0.004, 0.022)
+        rot = Matrix.Rotation(math.radians(sx * -28), 4, "Z") @ Matrix.Rotation(math.radians(sx * 8), 4, "Y")
+        ear = nh.ellipsoid((0, 0, 0), hr(0.005, 0.019, 0.023), subdivisions=3)
+        nh.transform(ear, rot)
+        nh.transform(ear, Matrix.Translation(c))
         p.append((ear, TAG_SKIN))
+        rim = []
+        for k in range(11):
+            a = math.radians(-60 + k * 30)  # from the lower front, over the top, to the lower back
+            rim.append(Vector((0.005 * sx, -math.cos(a) * 0.018, math.sin(a) * 0.021)) * HEAD_S)
+        rim = [c + (rot @ v) for v in rim]
+        p.append((nh.tube(rim, [0.0035] + [0.0055] * 9 + [0.0035], sides=6), TAG_SKIN))
     return p
 
 
@@ -205,6 +237,121 @@ def paint(bm, w):
 
 # ---------------------------------------------------------------- crisp details
 
+EYE_R = 0.0115 * HEAD_S
+
+
+def eye_spot(sx):
+    return h(sx * 0.0285, -0.076, 0.02)
+
+
+def head_weight(co):
+    """1 on the head and face, fading to 0 down the neck: where the fine mesh is kept."""
+    return 1.0 - nh.smoothstep(0.13, 0.19, (co - (HEAD_C + Vector((0, -0.04, 0)))).length)
+
+
+def fuse_fine(builder, voxel, coarse, smooth=5, smooth_factor=0.5, max_tris=None):
+    """nh MeshBuilder.fuse adapted: remesh everything at the fine (face) voxel, smooth the body
+    more than the face, and decimate the body harder than the head (vertex-group weighted), so
+    the face keeps its detail within the triangle budget."""
+    import bmesh
+    import bpy
+    src = builder.bm
+    src.normal_update()
+    bmesh.ops.triangulate(src, faces=src.faces)
+    col = builder.col
+    src.faces.ensure_lookup_table()
+    tree = BVHTree.FromBMesh(src)
+    mesh = bpy.data.meshes.new("_fuse_src")
+    src.to_mesh(mesh)
+    obj = bpy.data.objects.new("_fuse_src", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    rem = obj.modifiers.new("remesh", "REMESH")
+    rem.mode, rem.voxel_size, rem.adaptivity = "VOXEL", voxel, 0.0
+    bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.modifier_apply(modifier="remesh")
+    vg = obj.vertex_groups.new(name="head")
+    body = obj.vertex_groups.new(name="body")
+    for v in obj.data.vertices:
+        w = head_weight(v.co)
+        vg.add([v.index], w, "REPLACE")
+        body.add([v.index], 1.0 - w, "REPLACE")
+    # body: as smooth as the old coarse fuse (scaled to the finer voxel); face: light smoothing
+    sm = obj.modifiers.new("smooth_body", "SMOOTH")
+    sm.factor, sm.iterations, sm.vertex_group = smooth_factor, int(smooth * (coarse / voxel) ** 2 * 0.45), "body"
+    sm2 = obj.modifiers.new("smooth_all", "SMOOTH")
+    sm2.factor, sm2.iterations = smooth_factor, smooth
+    for m in ("smooth_body", "smooth_all"):
+        bpy.ops.object.modifier_apply(modifier=m)
+    if max_tris:
+        # 1) uniform pass: the face keeps about FACE_KEEP of the fine remesh
+        d1 = obj.modifiers.new("dec_all", "DECIMATE")
+        d1.decimate_type, d1.ratio = "COLLAPSE", FACE_KEEP
+        bpy.ops.object.modifier_apply(modifier="dec_all")
+        n = sum(len(p.vertices) - 2 for p in obj.data.polygons)
+        # 2) body-only pass (the head group is protected) down to the budget
+        dec = obj.modifiers.new("decimate", "DECIMATE")
+        dec.decimate_type = "COLLAPSE"
+        dec.vertex_group = "head"
+        dec.invert_vertex_group = True
+        lo, hi = 0.05, 1.0
+        dg = bpy.context.evaluated_depsgraph_get()
+        for _ in range(10):
+            dec.ratio = (lo + hi) / 2
+            dg.update()
+            m = sum(len(p.vertices) - 2 for p in obj.evaluated_get(dg).data.polygons)
+            lo, hi = (dec.ratio, hi) if m < max_tris else (lo, dec.ratio)
+        dec.ratio = lo
+        dg.update()
+        print("fuse_fine:", n, "->", sum(len(p.vertices) - 2 for p in obj.evaluated_get(dg).data.polygons))
+    dg = bpy.context.evaluated_depsgraph_get()
+    out = bmesh.new()
+    out.from_mesh(obj.evaluated_get(dg).to_mesh())
+    obj.evaluated_get(dg).to_mesh_clear()
+    bpy.data.objects.remove(obj)
+    bpy.data.meshes.remove(mesh)
+    vert_col = {}
+    for v in out.verts:
+        hit, _n, idx, _d = tree.find_nearest(v.co)
+        if idx is None:
+            vert_col[v] = (0.5, 0.5, 0.5)
+            continue
+        f = src.faces[idx]
+        ls = f.loops
+        w = nh._barycentric(hit, *(l.vert.co for l in ls))
+        vert_col[v] = tuple(sum(w[k] * ls[k][col][i] for k in range(3)) for i in range(3))
+    out_col = out.loops.layers.color.new("Col")
+    for f in out.faces:
+        f.smooth = True
+        for l in f.loops:
+            c = vert_col[l.vert]
+            l[out_col] = (c[0], c[1], c[2], 1.0)
+    src.free()
+    return out
+
+
+def sculpt_face(bm):
+    """Carves what a voxel union cannot: deep orbits under the brow bar and the mouth slit."""
+    for v in bm.verts:
+        co = v.co
+        d = 0.0
+        for sx in (-1, 1):
+            e = eye_spot(sx)
+            rel = co - e
+            if rel.y > 0.02 * HEAD_S:
+                continue
+            rxo = 1.35 if rel.x * sx > 0 else 1.0  # the orbit opens to the side, so the eye shows in profile
+            r = math.sqrt((rel.x / rxo) ** 2 + (rel.z / 0.85) ** 2)
+            d += 0.0072 * HEAD_S * (1.0 - nh.smoothstep(0.005, 0.019, r / HEAD_S))
+        # mouth slit between the lips: a shallow groove along the lip seam
+        m = co - h(0, -0.13, -0.072)
+        if m.y < 0.03 * HEAD_S and abs(m.x) < 0.04 * HEAD_S:
+            seam = h(0, -0.13, -0.072).z + 0.0
+            d += 0.003 * HEAD_S * (1.0 - nh.smoothstep(0.0, 0.005 * HEAD_S, abs(co.z - seam)))
+        if d:
+            v.co += Vector((0, d, 0))
+    bm.normal_update()
+
+
 def details(tree):
     out = []
 
@@ -212,18 +359,31 @@ def details(tree):
         hit, normal, _i, _d = tree.find_nearest(Vector(p))
         return hit, normal
 
+    def ray(p):
+        hit, normal, _i, _d = tree.ray_cast(Vector(p) + Vector((0, -0.2, 0)), Vector((0, 1, 0)))
+        return hit, normal
+
     for sx in (-1, 1):
-        hit, n = snap(h(sx * 0.024, -0.11, 0.02))
-        e = hit - n * 0.003
-        out.append((nh.ellipsoid(e, hr(0.012, 0.009, 0.012), subdivisions=2), EYE))
-        out.append((nh.ellipsoid(e + n * 0.007, (0.0055, 0.004, 0.0055), subdivisions=1), PUPIL))
-        hit, n = snap(h(sx * 0.010, -0.19, -0.045))
-        out.append((nh.ellipsoid(hit + n * 0.002, (0.0055, 0.004, 0.0045), subdivisions=1), NOSTRIL))
+        e = eye_spot(sx)
+        hit, n = ray(e)
+        # the eyeball sits in the carved orbit, its front just proud of the socket floor
+        c = Vector((e.x, hit.y + EYE_R - 0.0045, e.z))
+        look = Vector((sx * 0.3, -1.0, 0.0)).normalized()
+        out.append((nh.ellipsoid(c, (EYE_R, EYE_R, EYE_R), subdivisions=3), EYE))
+        out.append((nh.ellipsoid(c + look * EYE_R * 0.72, (EYE_R * 0.42,) * 3, subdivisions=2), PUPIL))
+        out.append((nh.ellipsoid(c + (look + Vector((0.25 * sx, 0, 0.55))).normalized() * EYE_R * 0.97,
+                                 (EYE_R * 0.13,) * 3, subdivisions=1), (0.85, 0.85, 0.82)))
+        # nostrils: short forward-down slits on the flat nose pad
+        hit, n = ray(h(sx * 0.0075, -0.13, -0.03))
+        out.append((nh.ellipsoid(hit + n * 0.0008, hr(0.0045, 0.003, 0.0032), subdivisions=1,
+                                 rotation=Matrix.Rotation(math.radians(sx * 25), 4, "Y")), NOSTRIL))
     line = []
-    for t in (-1, -0.5, 0, 0.5, 1):
-        hit, n = snap(h(t * 0.03, -0.18, -0.083 + 0.01 * t * t))
-        line.append(hit + n * 0.002)
-    out.append((nh.tube(line, [0.0028, 0.004, 0.0045, 0.004, 0.0028], sides=5), (0.09, 0.07, 0.06)))
+    for t in (-1, -0.66, -0.33, 0, 0.33, 0.66, 1):
+        x = t * 0.035
+        hit, n = ray(h(x, 0, -0.072 + 0.006 * t * t))
+        line.append(hit + n * 0.0006)
+    out.append((nh.tube(line, [0.0016, 0.0022, 0.0026, 0.0026, 0.0026, 0.0022, 0.0016], sides=5),
+                (0.07, 0.055, 0.05)))
     return out
 
 
@@ -231,8 +391,8 @@ def build():
     body = nh.MeshBuilder()
     for bm, tag in body_parts():
         body.add(bm, tag)
-    fused = body.fuse(voxel=VOXEL, smooth=5, smooth_factor=0.5, max_tris=MAX_TRIS)
-    fused.normal_update()
+    fused = fuse_fine(body, voxel=FACE_VOXEL, coarse=VOXEL, smooth=5, smooth_factor=0.5, max_tris=MAX_TRIS)
+    sculpt_face(fused)
     w = skin_weight(fused)
     furry(fused, w)
     paint(fused, w)

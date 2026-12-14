@@ -22,6 +22,7 @@
   pointed snout (~0.25-0.3 of head+body), low crouched body, short legs (belly clearance
   ~0.15 of height), tail about head+body length, furred, slightly fuller at the tip.
 - Eyes lateral, small rounded ears; plantigrade grasping five-toed hands and feet.
+- **Face landmarks:** pointed shrew-like snout, large lateral-forward eyes, small rounded ears, nose leather; living analog treeshrew (Tupaia belangeri); refs: BW restoration, treeshrew photos
 
 ## 6. Surface
 - Fur; normal map only.
@@ -53,3 +54,4 @@
 - r2: shoulder 0.3->0.245, hip 0.36->0.285 (h/l 0.45->0.34, clearance 0.23->0.18); snout
   0.58->0.85 head units, tip r 0.12->0.08; tail len 0.8->0.6, r 0.045->0.038, bush 0.9->0.6 +
   tip tuft. Tris 10280 both.
+- 2026-12-13 face rework: treeshrew-like face (analog Tupaia): large dark eyes set in carved orbits with lids, low brow, nose leather with side nostrils, fine mouth line, cupped round ears; face 1/0 -> 2/2; tris 8.5k -> 12.9k

@@ -21,6 +21,7 @@
 ## 5. Body plan and proportions (mounted skeleton, side; Knight painting, quarter; head restoration)
 - Long low body, short robust limbs, plantigrade-ish big paws; long tail (~0.5-0.6 of head-body);
   short skull with long flat blade canines reaching past the chin flange; small ears.
+- **Face landmarks (2026-12-14):** Face (Knight painting; H. mentalis head restoration; cougar / clouded leopard as look-alike): cat face, amber eyes set forward in orbits under a brow; moderate pale whisker pads; triangular dark-pink nose leather; low rounded ears; sabres below the lip; deep chin flange.
 
 ## 6. Surface
 - Short fur (normal map).
@@ -46,3 +47,5 @@
 ## Model (2026-12-13)
 - r0 passes: long low cat body, short legs, sabres + chin flange, long tail; 20.4k tris. Re-exported
   with --quality only.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set amber eyes with lids/brow, pads and cheek balls pushed in, nose leather mound + nostrils, cupped ears (bead eyes, ball nose removed; nh_sabretooth untouched).

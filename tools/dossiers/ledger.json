@@ -98,6 +98,24 @@
   "note": "Body narrowed to L/W 4.65 (was 3.7; pre_w max 0.25->0.20), telson longer 0.36->0.40, eyes 1.25->1.5; bake detail shell->none (removed fake growth rings). No side/front ref found.",
   "dossier": "tools/dossiers/animals/acutiramus_macrophthalmus.md"
  },
+ "acyrthosiphon_pisum": {
+  "kind": "animal",
+  "model": "PeaAphid",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Slimmer spindle body (L/W 1.85->2.3), long slender pale siphunculi pointing back (0.10->0.21) with dark tips only, long finger cauda, longer thinner legs (r 0.014->0.011, span +25%), paler green with segment lines. Ages untouched (living). Unverified in-game (old mesh shown).",
+  "dossier": "tools/dossiers/animals/acyrthosiphon_pisum.md"
+ },
+ "aeger_tipularius": {
+  "kind": "animal",
+  "model": "Aeger",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Body laterally compressed with 6 segment swellings arching down; flat diamond tail replaced by aerofoil telson + 2 uropod pairs; antennae lengthened to ~1.6x body",
+  "dossier": "tools/dossiers/animals/aeger_tipularius.md"
+ },
  "aegirocassis_benmoulai": {
   "kind": "animal",
   "model": "AegirocassisBenmoulai",
@@ -111,9 +129,9 @@
   "kind": "animal",
   "model": "AegyptopithecusZeuxis",
   "verdict": "good",
-  "rounds": 5,
-  "date": "2026-12-13",
-  "note": "Rodent-like quadruped -> monkey: legs +25% (mapHip .41->.52), snout 0.6->0.28, forward eyes, round ears, grey coat with pink face (NT restoration). Unity unverified.",
+  "rounds": 15,
+  "date": "2026-12-14",
+  "note": "face rework: nh_pal_quad primate face (flat facial plate, short projecting muzzle, chin), eyes set in carved forward orbits with lid caps and rim under a supraorbital bar, small close forward nostrils, lip roll + mouth line, bare pinkish face, cupped C-shaped ears low on the head; face 0/0 -> 2/2; tris 8.6k -> 12.7k",
   "dossier": "tools/dossiers/animals/aegyptopithecus_zeuxis.md"
  },
  "aepycamelus_giraffinus": {
@@ -138,9 +156,9 @@
   "kind": "animal",
   "model": "AfricanElephant",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "sizeCm kept 650 (total length). Model fixed: trunk swung forward reaching ahead at knee height (tip y -1.21->-1.86), tail swinging back; longest side 2.29->2.95, H/L 0.686->0.533 -> shoulder 4.41->3.43 m at 650. BODY_TRIS 19000->13000: LOD0 26950->20948 tris. Unverified in-game (editor showed old mesh).",
+  "rounds": 12,
+  "date": "2026-12-14",
+  "note": "face rework: forehead now runs flush into a wide flat-fronted trunk root (no trunk-cap ledge), twin bosses, flatter broader crown (top 1.51); small almond eyes snapped low on the head side at trunk-root level, sunk in carved sockets with hooded lids, wrinkle rings and a dark tear streak; temporal hollows carved above/behind the eyes; tusk sheaths flank the trunk root, tusks leave from under them; pointed lower lip, lower jaw, mouth line; ears lowered 0.08 and opened 28->36 deg, root moved to just behind the eye; face kept from decimation (vertex-group decimate), voxel .012->.010. Length 2.949/shoulder 3.43 m at 650 unchanged. LOD0 20948->19878. Unverified in-game (editor showed old mesh).",
   "dossier": "tools/dossiers/animals/african_elephant.md"
  },
  "agnostus_pisiformis": {
@@ -255,9 +273,9 @@
   "kind": "animal",
   "model": "AmericanManatee",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-13",
-  "note": "Removed neck pinch (smooth head taper, top W/L 0.33 vs drone 0.34); tail stock thicker and spade paddle 0.8 of body width (was wider than body on thin stalk); flippers rebuilt as broad aerofoil paddles hanging down/back (were sticking out sideways); shorter grey bristles, large round nostrils; body deeper. 16.9k->18.2k tris. Unverified in-game (editor showed old mesh, not reimported).",
+  "rounds": 12,
+  "date": "2026-12-14",
+  "note": "face rework: snout now droops (tip z -0.05 -> -0.10), broad muzzle ~0.75 head width with horseshoe lip pads, cleft, radial folds and lower lip; nostrils on a raised pad at the snout top front (were mid-face); lid rings; mouth crescent replaces vertical shard; darker muzzle, jittered bristles. 18.2k->19.9k tris. Verified in-game (Unity head shot shows new mesh).",
   "dossier": "tools/dossiers/animals/american_manatee.md"
  },
  "ammodiscus_incertus": {
@@ -345,9 +363,9 @@
   "kind": "animal",
   "model": "AndrewsarchusMongoliensis",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-13",
-  "note": "Body restored after entelodonts (only the 83 cm skull is known; body INFERRED): legs lengthened (shoulder/length 0.33->0.45, belly/height 0.35->0.40), withers hump, deeper wider trunk, thicker legs, head held low, wide zygomatic arches (56 cm); mapHip 0.35->0.40, legs 0.43/0.83. Editor showed old mesh: unverified in-game.",
+  "rounds": 11,
+  "date": "2026-12-14",
+  "note": "face rework 2: small nose bulb with side nostrils instead of the pig disc, tapering deep muzzle with a straight top line, deep jaw, cheek pads, bigger round ears (portrait restoration); face 1 -> 2",
   "dossier": "tools/dossiers/animals/andrewsarchus_mongoliensis.md"
  },
  "andrias_matthewi": {
@@ -575,6 +593,24 @@
   "note": "Flat dinner-plate whorls on a Christmas-tree taper -> steep upward-opening funnel whorls (~55 deg, rise 0.24) overlapping like the NPS restoration, column taper 0.62->0.28, frilled rims (11 lobes/turn), blotchy net paint replaced by radiating branches + window rows. 15868->15628 tris, tangent check 0. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/archimedes_wortheni.md"
  },
+ "archimylacris_acadica": {
+  "kind": "animal",
+  "model": "Archimylacris",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "custom script rewritten on nh_roachoid Spec: tegmina 2.6x long/wide per Schneider et al. 2026 (24x12, 29x10 mm), closed low roof over a deeper abdomen (wing_arch/wing_roof/abd_hh), pectinate Sc to 63%; 4978->7574 tris; unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/archimylacris_acadica.md"
+ },
+ "archimylacris_eggintoni": {
+  "kind": "animal",
+  "model": "ArchimylacrisEggintoni",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "matched Garwood & Sutton 2010 uCT: bell-shaped smaller pronotum, head protruding in front of it, broad tegmina closed as a low roof (W/L 0.6), deeper abdomen; 6162->6326 tris; unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/archimylacris_eggintoni.md"
+ },
  "architeuthis_dux": {
   "kind": "animal",
   "model": "ArchiteuthisDux",
@@ -615,9 +651,9 @@
   "kind": "animal",
   "model": "ArdipithecusRamidus",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-13",
-  "note": "Custom body in species script (builder untouched): elliptical pot-bellied ape trunk, muscled limbs, curled long-fingered hands at knee level, flat feet with splayed big toe, chimp-like face with brow and sunk eyes, stooped bent-knee stance, fur normal map; 24.6k -> 11.0k tris. Colour slightly uniform dark. Unverified in-game (editor showed old mesh, not reimported).",
+  "rounds": 15,
+  "date": "2026-12-14",
+  "note": "face rework: new chimp/Ardi-skull face in species script (arched small brow, deep forward eyes, recessed nasal bridge, flat nose with flared nostrils, long convex upper lip, mouth line, protrusible lower lip, no chin, cheekbones/jowls, big rimmed ears); finer head-weighted fuse, head ~6.5k of 12.5k tris; LOD0 11.0k -> 13.9k. Body unchanged. Unverified in-game (editor showed old mesh, not reimported).",
   "dossier": "tools/dossiers/animals/ardipithecus_ramidus.md"
  },
  "argentavis_magnificens": {
@@ -660,9 +696,9 @@
   "kind": "animal",
   "model": "ArsinoitheriumZitteli",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Legs lengthened to the 1.75 m / 3 m proportions (belly/height 0.27->0.36, shoulder/length ~0.5), trunk shortened/deepened/widened, pillar fill legs + 5 toes; horn pair rebuilt as huge, broad-based, blunt-tipped keratin-coloured cones leaning forward (were pale thin spikes); mapHip 0.27->0.36, legs 0.41/0.83. Editor showed old mesh: unverified in-game.",
+  "rounds": 6,
+  "date": "2026-12-14",
+  "note": "face rework: set eyes with lids under a brow (were beads), side nostrils, bulbous upper lip + lower lip, deep cheeks, mouth line, cupped ears raised into view; shorter deeper muzzle (Anton restoration); face 0.5 -> 2",
   "dossier": "tools/dossiers/animals/arsinoitherium_zitteli.md"
  },
  "arthropleura_armata": {
@@ -727,6 +763,15 @@
   "date": "2026-12-13",
   "note": "Torso widened 0.15->0.19 (W/L 0.37->0.46), slimmer thighs, bare tarsus below 0.40; egg wing -> flat covert shield + 4 folded primaries; spiky cone tail -> 7-feather soft fan. Open: 'quail-sized' vs 394 g (partridge-sized). 10091->10832 tris. Unverified in-game.",
   "dossier": "tools/dossiers/animals/asteriornis_maastrichtensis.md"
+ },
+ "asteroceras": {
+  "kind": "animal",
+  "model": "Asteroceras",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Ribs strengthened and spread over the whole flank (amp 0.10->0.19, 7->11 section samples, 17-25 ribs/whorl as in Lyme Regis specimens); soft body scaled into the aperture (0.9->0.6 whorl half-height)",
+  "dossier": "tools/dossiers/animals/asteroceras.md"
  },
  "astraeospongium_meniscum": {
   "kind": "animal",
@@ -840,9 +885,9 @@
   "kind": "animal",
   "model": "AustralopithecusAfarensis",
   "verdict": "improved",
-  "rounds": 9,
-  "date": "2026-12-13",
-  "note": "Rebuilt as custom geometry in species script (no longer nh_neo_hominin): bell-shaped egg-section trunk with flaring hips and pot belly, sloping shoulders, short neck, larger prognathic chimp-like head with brow/lips/nose, long arms with curved fingers, short valgus legs, arched feet; bare tan face/hands/feet vs dark hair. 24560 -> 11660 tris. Left: front torso still slightly slab-sided between arms, lips faint, fur only shag+normal map. Verified in-game.",
+  "rounds": 19,
+  "date": "2026-12-14",
+  "note": "face rework: head rebuilt as its own smooth metaball surface (5200 tris): straight brow bar over deep forward eyes ~1 eye-width apart, flat broad nose with flared nostrils, convex prognathic upper lip with lips ~1.5 cm ahead of nose, thin upper/fuller lower lip, chinless jaw, flaring cheekbones, large tilted ears; lighter bare face. Body unchanged (body budget 10500->7000). 11660 -> 13360 tris. Unverified in-game (editor showed old mesh, not reimported).",
   "dossier": "tools/dossiers/animals/australopithecus_afarensis.md"
  },
  "austriadactylus_cristatus": {
@@ -947,10 +992,10 @@
  "basilosaurus_cetoides": {
   "kind": "animal",
   "model": "BasilosaurusCetoides",
-  "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-12",
-  "note": "smooth 32-sided body (nh_pal_whale opt-ins), head 0.075->0.085 with narrow rostrum, thorax deepest at 0.3 (h/l 0.077->0.084), larger teeth; no top view found",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-14",
+  "note": "face rework: eyes raised under supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line, no ears",
   "dossier": "tools/dossiers/animals/basilosaurus_cetoides.md"
  },
  "beelzebufo_ampinga": {
@@ -1105,6 +1150,15 @@
   "date": "2026-12-13",
   "note": "Box trunk replaced by species-local arched egg-section trunk rows (oval from above, back highest over hips), tail 0.70->0.86 (0.46 L) and thicker base, parascapular spines turned out/back/up, broader wedge head with blunt snout, neck 0.08->0.14. Unverified in-game (old mesh).",
   "dossier": "tools/dossiers/animals/borealopelta_markmitchelli.md"
+ },
+ "boreus_hyemalis": {
+  "kind": "animal",
+  "model": "SnowScorpionfly",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "rebuilt: elongate segmented abdomen (was beetle-like dome) with pale pleural band, narrow thorax, long downward yellow rostrum, big eyes, long antennae, very long thin legs, male genital bulb + hooked wing bristles; ages untouched (living). Unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/boreus_hyemalis.md"
  },
  "bothriocidaris_pahleni": {
   "kind": "animal",
@@ -1439,6 +1493,15 @@
   "note": "After McCormick & Fortey diagram: thorax taper 0.44->0.26 reduced to 0.42->0.36, long sickle genal spines (0.22->0.62, curve 0.14), upcurved pygidial axial spine added, huge eyes moved to the cephalic front corners wrapping the sides and bulging below the margin. 6644->7114 tris. Unverified in-game (stale).",
   "dossier": "tools/dossiers/animals/carolinites_genacinaca.md"
  },
+ "cartorhynchus_lenticarpus": {
+  "kind": "animal",
+  "model": "Cartorhynchus",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Rebuilt from tetrapod stick limbs + disc paddles to the sleek ichthyosaur recipe without fluke: elliptical stout trunk (depth/L ~0.14), big eye (eye_r 0.050), short blunt snout, large foil flippers fore 0.37 / hind 0.27 units, tail tapering to a point. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/cartorhynchus_lenticarpus.md"
+ },
  "caryocaris_wrightii": {
   "kind": "animal",
   "model": "CaryocarisWrightii",
@@ -1470,9 +1533,9 @@
   "kind": "animal",
   "model": "Castorocauda",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-13",
-  "note": "Lower sprawling stance (belly clearance 0.20->0.11), plumper trunk, furred tail root and lens-section beaver paddle as wide as the hips (fur outline 50% wider than pelvis).",
+  "rounds": 8,
+  "date": "2026-12-14",
+  "note": "face rework: set eyes under low brow, dark otter nose pad + nostrils, lip line, pale chin, whisker pads + whiskers, cupped ears (ball eyes/nose/ear blobs removed)",
   "dossier": "tools/dossiers/animals/castorocauda_lutrasimilis.md"
  },
  "ceiba": {
@@ -1889,6 +1952,15 @@
   "note": "Rebuilt the tube: L:W 4.7 -> 15 (half-width 0.14 -> 0.04, per Pacheco et al. 2015 and the reconstruction), 22 flaring cup rings -> 64 fine rings, rounded-square four-faced section with face-midline grooves, gentle S-bend, smaller polyp crown. Tris 3312->8712. Unverified in-game (Unity shot stale).",
   "dossier": "tools/dossiers/animals/corumbella_werneri.md"
  },
+ "corydalus_cornutus": {
+  "kind": "animal",
+  "model": "EasternDobsonfly",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "wings lowered from a steep 36-40 deg roof to a low 20-24 deg roof, broader, with rounded costal shoulders and tips: top view now the broad oval of resting photos; body, male mandibles, legs, antennae unchanged",
+  "dossier": "tools/dossiers/animals/corydalus_cornutus.md"
+ },
  "coryphodon_eocaenus": {
   "kind": "animal",
   "model": "CoryphodonEocaenus",
@@ -2051,6 +2123,15 @@
   "note": "rebuilt as turbiniform top-shell in species script (shared snail_shell made a low helicoid with gaps between whorls): whorls touch the axis, oval section 1.15, spire 1.5->2.6, 3.4 whorls x2.15/turn, shell H/W ~1.0 (photos 0.95-1.1), 10 spiral cords as ridges, soft body fills aperture; 7200->13380 tris; unverified in-game (Unity shot stale)",
   "dossier": "tools/dossiers/animals/cyclonema_bilix.md"
  },
+ "cymbospondylus_youngorum": {
+  "kind": "animal",
+  "model": "Cymbospondylus",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "Sleek rebuild (section_n 2, foil flippers/fin): spindle trunk depth/length ~0.12 deepest between flippers, long tapering weak-bend tail with low two-lobed fin, small foil paddles 0.24/0.17, no dorsal, skull ~0.13. Unity shot still showed old mesh (not reimported).",
+  "dossier": "tools/dossiers/animals/cymbospondylus_youngorum.md"
+ },
  "cynognathus_crateronotus": {
   "kind": "animal",
   "model": "Cynognathus",
@@ -2063,10 +2144,10 @@
  "daeodon_shoshonensis": {
   "kind": "animal",
   "model": "DaeodonShoshonensis",
-  "verdict": "improved",
-  "rounds": 31,
-  "date": "2026-12-13",
-  "note": "Deeper laterally flattened snout and broader hump base added; head-on snout still somewhat tubular (head pitched down) and top view keeps a crease at the withers (nh_neo_quad narrow hump). Unity unverified.",
+  "verdict": "good",
+  "rounds": 33,
+  "date": "2026-12-14",
+  "note": "face rework: small set eyes under heavy brow, flat nose disc + nostrils, lip line, cupped pointed ears (ears none in builder; nh_neo_quad untouched)",
   "dossier": "tools/dossiers/animals/daeodon_shoshonensis.md"
  },
  "dakosaurus_maximus": {
@@ -2109,9 +2190,9 @@
   "kind": "animal",
   "model": "DarwiniusMasillae",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Ferret-like -> lemur-like adapiform: longer legs with hind higher (mapHip .42->.45), snout .45->.36, larger forward eyes, tail 1.0 held out. Only fossil slabs/skull as photos. Unity unverified.",
+  "rounds": 8,
+  "date": "2026-12-14",
+  "note": "face rework: lemur-like face (closest living analog Lemur catta; Messel skull): nh_pal_quad primate face with a longer pointed muzzle, big forward orange-brown eyes set in rimmed orbits with lids, light brow, dark rhinarium with side nostrils, mouth line, cupped round ears; face 0/0 -> 2/1.5; tris 8.8k -> 13.0k",
   "dossier": "tools/dossiers/animals/darwinius_masillae.md"
  },
  "darwinopterus_modularis": {
@@ -2131,6 +2212,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt on pelagornis_chilensis.py: lofted aerofoil wings with swept pointed hands instead of flat rectangular slabs, egg-section body, toothed bill, span/length 2.65->3.46 (mounts, ~5 m span); Dasornis brown-grey colours; tris 6512->15040. Unverified in-game.",
   "dossier": "tools/dossiers/animals/dasornis_emuinus.md"
+ },
+ "dasyleptus_lucasi": {
+  "kind": "animal",
+  "model": "Dasyleptus",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "rebuilt after Sharov's reconstruction: strongly arched cylindrical body, short legs bunched under the front, big leg-like palps, short antennae, spike styli, segmented median filament 1.2x body (was 0.4x); 4768->6632 tris; open: lastAge Triassic is the genus range, sizeCm 3 is the genus max; unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/dasyleptus_lucasi.md"
  },
  "dawsonoceras_annulatum": {
   "kind": "animal",
@@ -2190,9 +2280,9 @@
   "kind": "animal",
   "model": "DeinotheriumGiganteum",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-12",
-  "note": "Top view de-lobed: withers/croup bumps replaced by one long back ellipsoid, rump widened and blended (smooth egg outline from above); LOD0 24878->20874 tris. Trunk length is inferred (restorations disagree).",
+  "rounds": 6,
+  "date": "2026-12-14",
+  "note": "face rework: long low flat skull, slimmer short trunk from the rostrum end (base r 0.16->0.112), carved small eyes under a brow with lids, mouth line + lips, narrow down-turned chin with tusks visible either side of the trunk from the front, ears x1.5 held off the neck; LOD0 20874->19634 tris. Unverified in-game (editor showed old mesh, not reimported). Trunk length inferred.",
   "dossier": "tools/dossiers/animals/deinotherium_giganteum.md"
  },
  "deiphon_forbesi": {
@@ -2221,6 +2311,15 @@
   "date": "2026-12-13",
   "note": "Local Spine swap: broad parabolic skull with rounded snout (plan width ~0.95 of skull length incl. cheeks, was a square block), low deeper-snouted side profile instead of croc beak, egg trunk fullest mid-length, robust longer legs, 4-finger hands, smaller sunk eyes, fake otic-disc 'second eyes' removed (painted notch kept), gentle S-bend. 7212->9902 tris. sizeCm 100 disputed (35 cm skeleton, ~50 cm from skull). Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/dendrerpeton_acadianum.md"
+ },
+ "dendropupa_vetusta": {
+  "kind": "animal",
+  "model": "DendropupaVetusta",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "Shell rebuilt with a local pupiform coil (Solem & Yochelson 1979, Dawson): tall cylindrical H/D ~3.5 with abruptly conical apex, 9 whorls, flared lip, fine ribs (was a 25k-tri logarithmic cone H/D ~2); tris 25140->10404. Description '7 whorls'->'up to 9' (en + 9 loc). Left: shell carried slightly steep, ribs faint. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/dendropupa_vetusta.md"
  },
  "desmatodon_hesperis": {
   "kind": "animal",
@@ -2334,9 +2433,9 @@
   "kind": "animal",
   "model": "Didelphodon",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-13",
-  "note": "legs longer (hip .20->.28, leg/len .11->.16), arched back, thinner shorter tail (.70->.56, r .55->.42), shorter massive skull (.235->.20), smoother fur; open: sizeCm 60 may be short (no sourced length)",
+  "rounds": 6,
+  "date": "2026-12-14",
+  "note": "face rework: opossum-like: set eyes with dark eye patches, pink nose pad + nostrils, cheeks, lip line, dark cupped ears, whiskers",
   "dossier": "tools/dossiers/animals/didelphodon_vorax.md"
  },
  "didymograptellus_eobifidus": {
@@ -2347,6 +2446,15 @@
   "date": "2026-12-13",
   "note": "tuning fork narrowed (splay 13->5.5 deg/stipe, width/height .52->.28), 15 chunky -> 28 fine thecae, slimmer stipes; edge/top views inferred; unverified in-game",
   "dossier": "tools/dossiers/animals/didymograptellus_eobifidus.md"
+ },
+ "difflugia_oblonga": {
+  "kind": "animal",
+  "model": "Difflugia",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "Test reshaped from a light-bulb with a narrow stalk neck to a pyriform test tapering gradually into a broad neck (neck 0.145->0.183, max r 0.405->0.37, L/W 1.84->2.0). Ages untouched (living). Unverified in-game (old mesh shown).",
+  "dossier": "tools/dossiers/animals/difflugia_oblonga.md"
  },
  "diictodon_feliceps": {
   "kind": "animal",
@@ -2486,10 +2594,10 @@
  "dorudon_atrox": {
   "kind": "animal",
   "model": "DorudonAtrox",
-  "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-12",
-  "note": "depth 0.20->0.17 of length (mass-based, thorax deepest at 0.35), head 0.2->0.17 (skull 85 cm/5 m) with narrower rostrum, smooth 32-sided body (nh_pal_whale opt-ins)",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "face rework: eyes raised under supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line, no ears",
   "dossier": "tools/dossiers/animals/dorudon_atrox.md"
  },
  "drepanaspis_gemuendenensis": {
@@ -2730,9 +2838,9 @@
   "kind": "animal",
   "model": "EmbolotheriumAndrewsi",
   "verdict": "good",
-  "rounds": 8,
-  "date": "2026-12-13",
-  "note": "Nasal ram rebuilt after Osborn 1929 skull: one tall paddle rising from the snout front, widening to a U-shaped top (~0.65 skull length), skin-coloured (was pale mitten-shaped blob); legs lengthened (belly/height 0.23->0.37), trunk widened/deepened, columnar fill legs + toes, long head carried low; mapHip 0.24->0.37, legs 0.45/0.86. Editor showed old mesh: unverified in-game.",
+  "rounds": 10,
+  "date": "2026-12-14",
+  "note": "face rework: set eyes with lids (were beads), carved nostril notch under the shield root, lips, cheekbones, cupped ears raised into view, smoother forehead slope into the shield; face 0.5 -> 2",
   "dossier": "tools/dossiers/animals/embolotherium_andrewsi.md"
  },
  "enchodus_petrosus": {
@@ -2861,6 +2969,15 @@
   "note": "Body round lens disc -> waistless oval 0.26x0.42 with carapace shield, 6 tergite ridges, ocularium + inferred lateral eyes (Tetrophthalmi); 3-segment stick legs -> 6-segment legs with high knees and arching tarsi, leg II longest. Open: sizeRange [0.6,0.6] excludes sizeCm 0.5 and small males. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/eophalangium_sheari.md"
  },
+ "eophrynus_prestvicii": {
+  "kind": "animal",
+  "model": "Eophrynus",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-13",
+  "note": "Rebuilt from nh_sil_eurypterid stack to nh_dev_arthro trigonotarbid after Dunlop & Garwood 2014 XMT: lobed sub-triangular carapace with clypeus point, domed broad oval opisthosoma (W/L 0.78) of 9 tergites with 6 large tubercles each, upward spines t5-7, 2 pairs terminal spines, short palps + 4 long low legs. Colour inferred. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/eophrynus_prestvicii.md"
+ },
  "eophyllium_messelensis": {
   "kind": "animal",
   "model": "Eophyllium",
@@ -2924,6 +3041,15 @@
   "note": "Removed squared neck hump (flat-capped neck tube r0.15->0.11, fore_r 0.07->0.052) + smooth trunk egg; trunk 0.72->0.58, shoulder/hip 0.42->0.33/0.35, tail 0.18->0.12: golden-mole silhouette. No Epoicotherium photos exist; golden-mole proxies. Unverified in-game.",
   "dossier": "tools/dossiers/animals/epoicotherium_unicum.md"
  },
+ "equus_quagga": {
+  "kind": "animal",
+  "model": "PlainsZebra",
+  "verdict": "improved",
+  "rounds": 20,
+  "date": "2026-12-13",
+  "note": "Proportions fixed by warp (body/withers 0.84->~1.05, belly clearance 0.54->0.44, poll/withers 1.31->1.10, longest side now length); head rebuilt from measured sections (jowls, orbits, muzzle, forehead arch stripes); crisp stripe cuts; croup gridiron. LOD0 25.0k->20.4k. Left: mane is a thin slab, leg stripe tangles at the forearm. Unverified in-game (editor not reimported).",
+  "dossier": "tools/dossiers/animals/equus_quagga.md"
+ },
  "erettopterus_bilobus": {
   "kind": "animal",
   "model": "ErettopterusBilobus",
@@ -2950,6 +3076,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt: round flower-pot (24 ribs) -> oval bilateral sack of 70 tubular modules with the two walls offset along a zigzag median seam, U-shaped base, frill flaring like wings (Gibson et al. 2019); height:width 0.9 -> 1.25. Tris 2492->8396. Unverified in-game (stale).",
   "dossier": "tools/dossiers/animals/ernietta_plateauensis.md"
+ },
+ "eryon_arctiformis": {
+  "kind": "animal",
+  "model": "Eryon",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "rebuilt: box slab -> low domed subcircular carapace with concave front/rear, 5 forward marginal spines a side, carinae; flat 6-segment abdomen with pleura; telson+uropod fan; sickle first chelae; sizeCm 12->10 (Wikipedia ~10 cm, specimens 6-11.5 cm)",
+  "dossier": "tools/dossiers/animals/eryon_arctiformis.md"
  },
  "eryops_megacephalus": {
   "kind": "animal",
@@ -3122,6 +3257,15 @@
   "note": "Single long ventral fin fold replaced by paired fan-shaped aerofoil anal fins (Sansom et al. 2013; chord 0.30, span 0.084, 45 deg down-out), visible from above now. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/euphanerops_longaevus.md"
  },
+ "euproops_danae": {
+  "kind": "animal",
+  "model": "Euproops",
+  "verdict": "improved",
+  "rounds": 8,
+  "date": "2026-12-13",
+  "note": "Rebuilt as belinurid (Austrolimulus-style): horseshoe prosoma w/l 2.4 with median+ophthalmic ridges and ophthalmic spines, flat-blade genal spines continuing the margin to the body rear, rounded thoracetron (2/3 prosoma width) with 7 long marginal spines per side, axial knobs + rear spine, long telson. tangent_check 0. Colour inferred. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/euproops_danae.md"
+ },
  "eurotamandua_joresi": {
   "kind": "animal",
   "model": "EurotamanduaJoresi",
@@ -3256,6 +3400,15 @@
   "date": "2026-12-13",
   "note": "Disc/span 0.15->0.085, arm width 0.040->0.024 (reach 0.8->1.0), snake-like S-curved arms with curled tips (bend x1.6-2.3, 44 segments), finer side spines. Colour inferred. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/furcaster_palaeozoicus.md"
+ },
+ "fusulina_cylindrica": {
+  "kind": "animal",
+  "model": "Fusulina",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "Already matches (L/D ~3 spindle tests with septal furrows, spiral suture, a broken test showing the spiral section); no geometry change, re-exported --quality.",
+  "dossier": "tools/dossiers/animals/fusulina_cylindrica.md"
  },
  "fuxianhuia_protensa": {
   "kind": "animal",
@@ -3477,9 +3630,9 @@
   "kind": "animal",
   "model": "GomphotheriumAngustidens",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-12",
-  "note": "Legs 8% shorter (belly 0.45->0.43 H) and thicker, body widened to mastodont proportions (belly width/height 0.45->0.54), upper tusks straight-down-curved and diverging instead of elephant upturn, trunk shortened so the four tusks read, short tail; 25.6k->20.1k tris. Left: front head slightly domed.",
+  "rounds": 8,
+  "date": "2026-12-14",
+  "note": "face rework: wider rounded cranium, forehead flowing into a wide trunk root between broad tusk sockets (no ledge), carved deep-set eyes with lids (were hidden beads), temporal hollows, mouth line, larger flat ears laid back (yaw 30->14 deg), jaw spared from decimation; 20.1k->18.9k tris; verified in Unity",
   "dossier": "tools/dossiers/animals/gomphotherium_angustidens.md"
  },
  "goniatites_crenistria": {
@@ -3580,6 +3733,15 @@
   "date": "2026-12-13",
   "note": "Rescaled 1.62 -> 0.33 m (sizeCm 33); body deepened (shoulder depth 0.18 -> 0.23 L, peduncle 0.085 L) per Zhu 2009/Choo reconstructions; single trailing caudal flag -> forked hemi-heterocercal tail (upper lobe 0.15, lower 0.24) like Megamastax. 4640 -> 4888 tris. Colour inferred. Unity shot stale (old bounds): unverified in-game.",
   "dossier": "tools/dossiers/animals/guiyu_oneiros.md"
+ },
+ "gyrodactylus_salaris": {
+  "kind": "animal",
+  "model": "Gyrodactylus",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "fusiform outline (widest mid-body, neck, peduncle) instead of a parallel ribbon, thicker body h/L 0.088->0.15, rounder opisthaptor, deeper cephalic cleft, hamuli 1.8x longer; ages untouched (living). Unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/gyrodactylus_salaris.md"
  },
  "haikouichthys": {
   "kind": "animal",
@@ -3716,6 +3878,15 @@
   "note": "r1 already passes: flattened palmate fan-cup with lobed margin, radial spicule tracts and marginal needles matches the flattened fossils; colour unknown (tan inferred); restorations showing tubes not followed. No change, 4044 tris, not re-exported.",
   "dossier": "tools/dossiers/animals/hazelia_palmata.md"
  },
+ "helenodora_inopinata": {
+  "kind": "animal",
+  "model": "Helenodora",
+  "verdict": "improved",
+  "rounds": 8,
+  "date": "2026-12-13",
+  "note": "Lobopodian/velvet-worm body per Murdock 2016: 16 -> 20 stubby conical lobopod pairs, plumper trunk (h/l .11 -> .17), limbless tapering posterior extension, short antennae (20% -> 9% of length), geometry annuli. Group Velvet worm disputed (Murdock 2016 basal lobopodian vs Knecht 2025 onychophoran). Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/helenodora_inopinata.md"
+ },
  "helianthaster_rhenanus": {
   "kind": "animal",
   "model": "Helianthaster",
@@ -3824,6 +3995,15 @@
   "note": "Removed back grooves (barrel/rump and withers saddle) with a lofted egg-section back so the top view is one smooth barrel; head pitch 50->40 deg (walking carriage); LOD0 30072->20452 tris. Unverified in-game (Unity shot may show old mesh).",
   "dossier": "tools/dossiers/animals/hippopotamus_amphibius.md"
  },
+ "hippurites_radiosus": {
+  "kind": "animal",
+  "model": "Hippurites",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Horns now blunt-apexed, buried and curved, with fine ribs, growth lamellae, 3 shallow furrows, porous lid; 4-horn clump. 7530->13104 tris",
+  "dossier": "tools/dossiers/animals/hippurites_radiosus.md"
+ },
  "holoptychius_nobilissimus": {
   "kind": "animal",
   "model": "Holoptychius",
@@ -3846,9 +4026,9 @@
   "kind": "animal",
   "model": "HoplophoneusPrimaevus",
   "verdict": "good",
-  "rounds": 1,
-  "date": "2026-12-13",
-  "note": "r0 already passes (long low nimravid body, short legs, sabres with chin flange); re-exported with the new bake. Data: description 'leopard-sized' -> 'lynx-sized' (15-19.5 kg, 48 cm shoulder, Wikipedia) + 9 translations + portrait prompt. Unverified in-game.",
+  "rounds": 5,
+  "date": "2026-12-14",
+  "note": "face rework: set amber eyes with lids/brow, balloon pads and cheek balls pushed in, nose leather mound + nostrils, cupped ears (nh_sabretooth untouched)",
   "dossier": "tools/dossiers/animals/hoplophoneus_primaevus.md"
  },
  "hovasaurus_boulei": {
@@ -3878,6 +4058,15 @@
   "note": "Matched to the Sa et al. 2021 Canelas specimen: pygidium longer/tapering (0.34->0.36 L, 9 ribs, 3 pairs of rear marginal spines instead of 1 side pair), pleural spikes removed (rounded pleurae), glabella lengthened to the front border, shell-bake stripes off (detail none); 5058->4506 tris. Only one reference image found (top), side/front inferred. Unverified in-game.",
   "dossier": "tools/dossiers/animals/hungioides_bohemicus.md"
  },
+ "hupehsuchus_nanchangensis": {
+  "kind": "animal",
+  "model": "Hupehsuchus",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Deep elliptical trunk (power 2.4->2.0, trunk half-height 0.092->0.148; h/L 0.114->0.19) under the dorsal plate row, short neck waist, stick limbs + disc paddles replaced by broad foil polydactyl paddles (fore 0.17x0.115, hind 0.13x0.090); keeps flat toothless snout, no fluke. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/hupehsuchus_nanchangensis.md"
+ },
  "hurdia_victoria": {
   "kind": "animal",
   "model": "Hurdia",
@@ -3891,9 +4080,9 @@
   "kind": "animal",
   "model": "HyaenodonHorridus",
   "verdict": "good",
-  "rounds": 6,
-  "date": "2026-12-13",
-  "note": "Legs/body fixed (shoulder 0.66->0.80, width 0.13->0.18, deep brisket + neck fill), tapir-like round muzzle replaced by the new opt-in nh_pal_quad muzzle='carnivore' wedge (long deep skull, blunt nose, tight jaw), bigger head (head_len 0.40), upright pointed ears, long low tail with upturned end, faint back stripes. mapHip 0.40, mapLegFront 0.32, mapLegRear 0.67 from FBX. 12516 tris (same). Unverified in-game.",
+  "rounds": 14,
+  "date": "2026-12-14",
+  "note": "face rework 2: deep narrow muzzle to a blunt end with the nose in front, flews behind it, mild stop, cheeks, larger forward eyes, canines visible; face 1.5 -> 2",
   "dossier": "tools/dossiers/animals/hyaenodon_horridus.md"
  },
  "hybodus_hauffianus": {
@@ -3913,6 +4102,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt on nh_car_tetrapod (hand-built stick body with spider legs replaced): head 0.12 of length with big orbit and 9 small teeth, lizard-wide egg trunk, tail 0.53, sprawling legs (Anthracodromeus _legs). 4384->8908 tris. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/hylonomus_lyelli.md"
+ },
+ "hymenopus_coronatus": {
+  "kind": "animal",
+  "model": "OrchidMantis",
+  "verdict": "good",
+  "rounds": 5,
+  "date": "2026-12-14",
+  "note": "triangular face with conical violet-tipped eyes and vertex process (was bead eyes + pink nose), raptorial forelegs with long coxa/spined femur/folded tibia, tegmina covering the abdomen, larger petal lobes, creamy white with faint pink; 3924->4536 tris; Editor shows old mesh (unverified in-game)",
+  "dossier": "tools/dossiers/animals/hymenopus_coronatus.md"
  },
  "hyneria_lindae": {
   "kind": "animal",
@@ -3963,9 +4161,9 @@
   "kind": "animal",
   "model": "IcaronycterisIndex",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Span widened (half 0.95->1.3, span/length 2.29->2.62 vs 2.64 real), tail 0.34->0.50 and mostly free (membrane 0.4->0.15), clawed index finger added (new opt-in nh_pal_bat index_claw). Unverified in-game.",
+  "rounds": 5,
+  "date": "2026-12-14",
+  "note": "face rework: Myotis-like face: set eyes, muzzle blended into brow, lip glands, dark nose + nostrils, lip line, tall cupped ears with tragus (cone ears shrunk away)",
   "dossier": "tools/dossiers/animals/icaronycteris_index.md"
  },
  "icarosaurus_siefkeri": {
@@ -3976,6 +4174,15 @@
   "date": "2026-12-13",
   "note": "Both models (Icarosaurus glide + IcarosaurusWalk): tail lengthened to ~1.9x SVL (length/SVL per Colbert 1970), wider triangular head and trunk, long slender limbs (walk hip raised .052->.072), wings broad and squarish with root chord shoulder-to-hip, span/length 0.64->0.63 at new length. sizeCm 20->33 + description fixed. tangent_check 0. Wingspan disputed (19-27 cm).",
   "dossier": "tools/dossiers/animals/icarosaurus_siefkeri.md"
+ },
+ "ichthyornis_dispar": {
+  "kind": "animal",
+  "model": "Ichthyornis",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-13",
+  "note": "Slab wings -> feather fan + 9 separate primaries (pointed tern tip); longer toothed skull; goggle smudge removed; sizeCm 30->60 (wingspan), desc length 30->24 cm. 10652->11036 tris",
+  "dossier": "tools/dossiers/animals/ichthyornis_dispar.md"
  },
  "ichthyosaurus_communis": {
   "kind": "animal",
@@ -4220,6 +4427,15 @@
   "note": "Skull 0.33->0.24 (0.18->0.14 of length, per skeletal), deeper broad rear skull, blunt tall snout, tusks re-placed, bigger back-swept horns. Size contested (6 m Sereno vs 2.4-3.8 m Gayford 2024): sizeCm kept 600, flagged. Unverified in-game (old mesh).",
   "dossier": "tools/dossiers/animals/kaprosuchus_saharicus.md"
  },
+ "karaurus_sharovi": {
+  "kind": "animal",
+  "model": "Karaurus",
+  "verdict": "good",
+  "rounds": 6,
+  "date": "2026-12-13",
+  "note": "Skull made broad, flat and semicircular in plan as in the holotype (half-width 0.085->0.125, ~2x trunk width); species Spine override removes the hump behind the head",
+  "dossier": "tools/dossiers/animals/karaurus_sharovi.md"
+ },
  "kayentachelys_aprix": {
   "kind": "animal",
   "model": "Kayentachelys",
@@ -4328,6 +4544,15 @@
   "note": "skull 0.32 -> 0.23 of length (2.2 m), broad skull back on short thick neck; rod flippers -> swept hydrofoil paddles; no full-body top view found",
   "dossier": "tools/dossiers/animals/kronosaurus_queenslandicus.md"
  },
+ "kryptobaatar_dashzevegi": {
+  "kind": "animal",
+  "model": "Kryptobaatar",
+  "verdict": "good",
+  "rounds": 7,
+  "date": "2026-12-13",
+  "note": "rebuilt on nh_pal_quad: rodent-like body raised on semi-sprawled legs (belly/height .15->.27) instead of spider-sprawl, broad blunt head, dark eyes set in, cupped round ears, small nose, paired incisors, thin tail; sizeCm 10->15 (AMNH; skull 3 cm); Editor shows old mesh (unverified in-game)",
+  "dossier": "tools/dossiers/animals/kryptobaatar_dashzevegi.md"
+ },
  "kubanochoerus_gigas": {
   "kind": "animal",
   "model": "KubanochoerusGigas",
@@ -4390,6 +4615,15 @@
   "date": "2026-12-13",
   "note": "Red hourglass restricted to the venter (two triangles, narrow waist) - it wrapped up the front/sides; dorsal spinneret spot kept. 3548 tris. In-game verified.",
   "dossier": "tools/dossiers/animals/latrodectus_mactans.md"
+ },
+ "latzelia_primordialis": {
+  "kind": "animal",
+  "model": "Latzelia",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "rebuilt: 7 overlapping tergites (was 8 bead balls), 15 leg pairs on smooth curves radiating as a fan with high knees and long curved tarsi, hind legs 1.35x body, long trailing last pair, longer antennae; 2624->10268 tris; description 'oldest centipede' fixed; unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/latzelia_primordialis.md"
  },
  "leaellynasaura_amicagraphica": {
   "kind": "animal",
@@ -4454,6 +4688,15 @@
   "note": "Body slimmed to depth/SL 0.26 (was 0.32; L. gigas ~4x as long as deep); all fins rebuilt as aerofoil cc.membrane with rounded tips; single-web shallowly forked hemi-heterocercal caudal. sizeCm 100->75 (+desc, 9 translations). Unity Editor still showed the old mesh: unverified in-game.",
   "dossier": "tools/dossiers/animals/lepidotes_gigas.md"
  },
+ "lepisma_saccharinum": {
+  "kind": "animal",
+  "model": "Silverfish",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Body slimmed to a true carrot (W/L 0.34->0.26, egg section, widest at thorax), darker metallic grey-brown instead of pale blue-grey, antennae/tails lengthened (~0.9x/0.7x body), legs tucked. Ages untouched (living). Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/lepisma_saccharinum.md"
+ },
  "leptictidium_nasutum": {
   "kind": "animal",
   "model": "LeptictidiumNasutum",
@@ -4472,6 +4715,15 @@
   "note": "Shell rebuilt: broad ovate valve (width/length 0.4->~1.0) instead of pointed canoe, flat dish with rim, median ridge + 13 bowed septa a side, dorsal valve as broad lobes between the septa (no floating bones/mantle blob); quality.json detail shell added. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/leptodus_americanus.md"
  },
+ "leptolepis_coryphaenoides": {
+  "kind": "animal",
+  "model": "Leptolepis",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "All slab fins rebuilt as nh_foil aerofoils (swept, rounded); deeply forked tail lobes 0.38 span; eyes set flush at the head surface instead of goggles",
+  "dossier": "tools/dossiers/animals/leptolepis_coryphaenoides.md"
+ },
  "leptomitus_zitteli": {
   "kind": "animal",
   "model": "LeptomitusZitteli",
@@ -4489,6 +4741,15 @@
   "date": "2026-12-13",
   "note": "Legs/length 0.40->0.30 (body .42->.74, tail 1.6->1.95); neck 38->24 deg; skull short+deep with big orbit (h .1->.175); arms .17->.45; mapHip 0.55->0.74. Editor showed old mesh: unverified in-game.",
   "dossier": "tools/dossiers/animals/lesothosaurus_diagnosticus.md"
+ },
+ "lethocerus_indicus": {
+  "kind": "animal",
+  "model": "GiantWaterBug",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "rebuilt: elongate oval L:W 1.7->2.6 tapering behind, triangular head, pronotum/scutellum/clavus/membrane seams, jackknife raptorial forelegs with hook claws, long flattened fringed mid/hind legs with claws; 1966->5418 tris; Editor shows old mesh (unverified in-game)",
+  "dossier": "tools/dossiers/animals/lethocerus_indicus.md"
  },
  "liliensternus_liliensterni": {
   "kind": "animal",
@@ -4598,6 +4859,15 @@
   "note": "Flattened, broad-fronted thelodont: head/trunk half-width 0.17->0.22 and flatter, pectoral flaps 0.12->0.20 long so the top view is the broad-front, narrow-tail outline of the NMS model (width/L 0.34->0.47); browner colour (inferred). 4036 tris. Unverified in-game (Editor shows stale model).",
   "dossier": "tools/dossiers/animals/loganellia_scotica.md"
  },
+ "longipteryx_chaoyangensis": {
+  "kind": "animal",
+  "model": "LongipteryxChaoyangensis",
+  "verdict": "good",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Slab wings -> feather fan + 9 separate primaries; tail fan cut to short pygostyle tuft (no rectrices known); sizeCm 15->46 (wingspan). 10888->9024 tris",
+  "dossier": "tools/dossiers/animals/longipteryx_chaoyangensis.md"
+ },
  "longisquama_insignis": {
   "kind": "animal",
   "model": "Longisquama",
@@ -4706,6 +4976,15 @@
   "note": "Rebuilt shell in species script: D-section whorls with flat base (life position flat side down), lens profile h/d ~0.3, 3.8 whorls x2.2/turn as in basal photo, flush thick operculum plug on the closed snail, lid carried on the foot of the open one. Left: central dish slightly deeper than the real shallow umbilicus; colours conjectural. Unverified in-game (Editor showed the stale model).",
   "dossier": "tools/dossiers/animals/maclurites_magnus.md"
  },
+ "macrauchenia_patachonica": {
+  "kind": "animal",
+  "model": "MacraucheniaPatachonica",
+  "verdict": "improved",
+  "rounds": 7,
+  "date": "2026-12-13",
+  "note": "Rebuilt proportions from Iofrida 2023 skeletal + AMNH/MACN mounts: h/l 1.03->0.66 (ref 0.64), real-scale stout body (girth .20/.25->.33/.42), neck 55->33deg forward, short deep head with short trunk, thicker legs; tris 29760->20920. mapHip .47->.38, +mapLegFront .40/.Rear .87. Left: slightly lumpy skin/bulbous thighs, colour inferred, no top view found. Unverified in-game (editor had not reimported).",
+  "dossier": "tools/dossiers/animals/macrauchenia_patachonica.md"
+ },
  "macrotermes_bellicosus": {
   "kind": "animal",
   "model": "FungusTermite",
@@ -4714,6 +4993,15 @@
   "date": "2026-12-13",
   "note": "Major soldier already matches photos (orange head ~35% of length, black crossed mandibles, beaded antennae, pale abdomen). Re-exported with --quality. 3624 tris. In-game verified.",
   "dossier": "tools/dossiers/animals/macrotermes_bellicosus.md"
+ },
+ "magicicada_septendecim": {
+  "kind": "animal",
+  "model": "PeriodicalCicada",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "New at-rest model (PeriodicalCicada): wings folded into a tent-like roof meeting on the mid-line behind the black thorax, slimmer rest abdomen, standing orange legs; old flight pose kept as PeriodicalCicadaFlight (species.json flightModel added, perched Swarm like the ladybird). Forewing 0.62->0.78 (1.2x body), hind 0.40->0.50, amber membranes. 5.8k tris each. Orange thoracic side patch not modelled.",
+  "dossier": "tools/dossiers/animals/magicicada_septendecim.md"
  },
  "maiasaura_peeblesorum": {
   "kind": "animal",
@@ -4881,9 +5169,9 @@
   "kind": "animal",
   "model": "MegaceropsColoradensis",
   "verdict": "good",
-  "rounds": 8,
-  "date": "2026-12-13",
-  "note": "Legs lengthened (belly/height 0.31->0.415, shoulder/length ~0.54), trunk widened/deepened (width .25->.30), columnar fill legs + toes, head long and carried low (Abel 1919 skeletal), Y-shaped skin-covered horns moved to nasal tip (was pale rabbit-ear spikes); mapHip 0.31->0.41. Editor still showed old mesh: unverified in-game.",
+  "rounds": 15,
+  "date": "2026-12-14",
+  "note": "face rework 2: high occiput + carved dish rising to the horn root, nostril notch under the horn, flaring cheekbones, broad upper lip; face 1 -> 2",
   "dossier": "tools/dossiers/animals/megacerops_coloradensis.md"
  },
  "megachirella_wachtleri": {
@@ -5048,6 +5336,15 @@
   "note": "Legs thickened (fore_r 0.05->0.06, hind 0.066->0.075), trunk wider (w/l 0.20->0.23), straight-profile horse head instead of bulbous muzzle, bushy tail instead of ball tuft, neck lowered 50->36 deg as mount/Knight; mapHip 0.43, legs 0.37/0.83. Unverified in-game.",
   "dossier": "tools/dossiers/animals/mesohippus_bairdi.md"
  },
+ "mesolimulus_walchi": {
+  "kind": "animal",
+  "model": "Mesolimulus",
+  "verdict": "good",
+  "rounds": 6,
+  "date": "2026-12-13",
+  "note": "Blob ellipsoid shields rebuilt: horseshoe prosoma (low dome on flat flange, median + eye ridges, genal spines), hexagonal notched opisthosoma with 6 spines a side; telson 0.68 -> 0.55 (~0.75x shields as in the fossil); legs tucked under",
+  "dossier": "tools/dossiers/animals/mesolimulus_walchi.md"
+ },
  "mesonyx_obtusidens": {
   "kind": "animal",
   "model": "MesonyxObtusidens",
@@ -5060,10 +5357,10 @@
  "mesopithecus_pentelicus": {
   "kind": "animal",
   "model": "MesopithecusPentelicus",
-  "verdict": "improved",
-  "rounds": 5,
+  "verdict": "good",
+  "rounds": 13,
   "date": "2026-12-13",
-  "note": "Rebuilt as custom langur-like primate in species script (was nh_neo_quad dog-like body/muzzle, sideways eyes): egg trunk, long slim limbs, digitigrade hands, round head with short dark face and forward eyes, pale cheek fringe, arched long tail; 22120->10080 tris; mapHip 0.54->0.53; detail fur. Colour inferred. Unverified in-game (editor not yet reimported).",
+  "note": "face rework: langur face rebuilt (flat face plate, brow bar, carved orbits with lidded brown eyes 0.27 head-width apart, short muzzle with nose pad/nostrils/lips/receding chin, mouth line, tall dark cup ears moved forward to 0.057 behind eye, flatter cheek fringe); head fused finer with head-weighted decimation; body unchanged; 10080->10646 tris. Unverified in-game (editor not yet reimported).",
   "dossier": "tools/dossiers/animals/mesopithecus_pentelicus.md"
  },
  "mesosaurus_tenuidens": {
@@ -5128,6 +5425,15 @@
   "date": "2026-12-13",
   "note": "carnivore wedge muzzle (was anteater tube), bushy tapering tail held level (was sausage dragging); mapHip 0.38->0.42, mapLegFront 0.17, mapLegRear 0.54",
   "dossier": "tools/dossiers/animals/miacis_parvivorus.md"
+ },
+ "micraster_coranguinum": {
+  "kind": "animal",
+  "model": "Micraster",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "heart test highest behind the apex with truncated rear, frontal groove apex->notch, four narrow sunken petals in an X (front ambulacrum in the groove, was a fifth petal), petals no longer reach the margin, spines scattered instead of in rings; 4188->9316 tris; Editor shows old mesh (unverified in-game); only 2 dorsal/oral photos (photo row repeats them)",
+  "dossier": "tools/dossiers/animals/micraster_coranguinum.md"
  },
  "microdictyon_sinicum": {
   "kind": "animal",
@@ -5201,6 +5507,15 @@
   "note": "Appendages II-III rebuilt as the catching basket: 7-podomere arcs 0.62/0.68 (were straight 0.46/0.48 splayed out) bending 135-140 deg inward with paired inward spines up to 0.15 (were 0.09); bake shell->none. Unity shot likely stale: unverified in-game.",
   "dossier": "tools/dossiers/animals/mixopterus_kiaeri.md"
  },
+ "mixosaurus_cornalianus": {
+  "kind": "animal",
+  "model": "Mixosaurus",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Sleek rebuild (elliptical sections, foil flippers): long tail (y_ped 0.66->0.84) ending in a LOW fin (upper 0.08/lower 0.12 instead of a 0.12/0.26 crescent), larger forefin 0.33 / hind 0.20, tall raked dorsal 0.18. Colours speculative; no front/top body view found (inferred).",
+  "dossier": "tools/dossiers/animals/mixosaurus_cornalianus.md"
+ },
  "mobula_alfredi": {
   "kind": "animal",
   "model": "MantaRay",
@@ -5214,9 +5529,9 @@
   "kind": "animal",
   "model": "MoeritheriumLyonsi",
   "verdict": "good",
-  "rounds": 1,
-  "date": "2026-12-13",
-  "note": "Triage: already matches (shoulder/length 0.29 vs 0.30, long low barrel, short legs, tapir-like lip, small tusks); no change. sizeCm 200 vs Wikipedia 230 listed for the user",
+  "rounds": 2,
+  "date": "2026-12-14",
+  "note": "face rework: bead eye replaced by small deep-set eye with upper/lower lids under the brow (rest already matched)",
   "dossier": "tools/dossiers/animals/moeritherium_lyonsi.md"
  },
  "mollisonia_plenovenatrix": {
@@ -5259,9 +5574,9 @@
   "kind": "animal",
   "model": "Morganucodon",
   "verdict": "improved",
-  "rounds": 3,
+  "rounds": 4,
   "date": "2026-12-13",
-  "note": "Deeper shrew body raised on longer legs (belly clearance 0.15->0.22 of height, back highest over loins), tail shortened 0.78->0.6 of presacral and lifted with upturned tip, smaller sunk eyes and nose, dark brown back/cream belly; open: sizeCm 10 = presacral length, total with tail unknown (~15 cm)",
+  "note": "face rework: separate finer head (voxel 0.006): tapered sloping rostrum overhanging a set-back lower jaw, lip line, flush nose pad with side nostrils (was a ball), sunk dark eyes r0.0034, small low ears 0.0095 (were 0.012 upright discs), 8 whiskers/side; 7232->10110 tris; in-Unity unverified (Editor hadn't reimported)",
   "dossier": "tools/dossiers/animals/morganucodon_watsoni.md"
  },
  "mosasaurus_hoffmannii": {
@@ -5417,6 +5732,15 @@
   "note": "Rebuilt as a Neivamyrmex worker: subrectangular deep head with concave occiput (was long oval), short mandibles 1.45->0.80 (were Eciton sickles), gaster shrunk 0.19->0.096 half-length and unbanded, 12-seg antennae, flat mesosoma, larger waist nodes; 4210->4250 tris. Unverified in-game (editor showed old mesh).",
   "dossier": "tools/dossiers/animals/neivamyrmex_ectopus.md"
  },
+ "nerinea_syriaca": {
+  "kind": "animal",
+  "model": "NerineaSyriaca",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Fat stacked-tyre cone -> needle-like spire (L/W ~2.7->5) of flat, slightly hollow whorls with sutural ridges, trailing almost flat. 31408->14332 tris",
+  "dossier": "tools/dossiers/animals/nerinea_syriaca.md"
+ },
  "nesodon_imbricatus": {
   "kind": "animal",
   "model": "NesodonImbricatus",
@@ -5434,6 +5758,15 @@
   "date": "2026-12-13",
   "note": "Head rebuilt from tapir-like trunk to short wombat/koala face (head 0.25 L, broad cheeks, bulbous narrow rostrum, black nose pad); forelimbs longer than hind (IMI 119) so back slopes to low rump; hump removed; big recurved hand claws; rufous coat with cream chest; fur normal map; 29.9k->10.7k tris. No whole-body top/front ref (skull dorsal used). Unverified in-game (editor still shows old mesh).",
   "dossier": "tools/dossiers/animals/nimbadon_lavarackorum.md"
+ },
+ "nipponites_mirabilis": {
+  "kind": "animal",
+  "model": "NipponitesMirabilis",
+  "verdict": "good",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "compact knot of U-bends like the museum specimens: ball R .38-.56 -> .24-.36, tube R .012-.092 -> .03-.15 (~1/3 knot width), core 2 turns R.28 -> 1.6 turns R.12, 8 -> 12 sides, dense raised ribs; few bend apices still smooth; Editor shows old mesh (unverified in-game)",
+  "dossier": "tools/dossiers/animals/nipponites_mirabilis.md"
  },
  "nothosaurus_mirabilis": {
   "kind": "animal",
@@ -5691,10 +6024,19 @@
   "kind": "animal",
   "model": "PalaeochiropteryxTupaiodon",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-13",
-  "note": "Wings widened (half-span 0.8->1.06, chord 0.46->0.52; span/length 2.07->2.55, matching the reconstruction), clawed index finger added (opt-in index_claw). Unverified in-game.",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "face rework: Myotis-like face: set eyes, muzzle blended into brow, lip glands, dark nose + nostrils, lip line, tall cupped ears with tragus (cone ears shrunk away)",
   "dossier": "tools/dossiers/animals/palaeochiropteryx_tupaiodon.md"
+ },
+ "palaeocoma_egertoni": {
+  "kind": "animal",
+  "model": "Palaeocoma",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "disc radius 0.17->0.095 so arms are ~5x the disc diameter like the fossils; arms thinner and more sinuous, radial shields and arm spines scaled down",
+  "dossier": "tools/dossiers/animals/palaeocoma_egertoni.md"
  },
  "palaeoisopus_problematicus": {
   "kind": "animal",
@@ -5713,6 +6055,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt dog-like stilt body into crouched rabbit: trunk 0.36->0.30, shoulder/hip 0.27/0.33->0.205/0.265, long flat hind feet, short neck, blunt snout, bigger eyes, smooth egg back; ears 0.72 head units (shorter than modern). In-game unverified (Editor shows stale FBX).",
   "dossier": "tools/dossiers/animals/palaeolagus_haydeni.md"
+ },
+ "palaeonema_phyticum": {
+  "kind": "animal",
+  "model": "Palaeonema",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Rebuilt as slender enoplid roundworm: length/diameter 8 -> ~24, S-bend, blunt head, conical pointed tail, fine striation, gut tone. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/palaeonema_phyticum.md"
  },
  "palaeoniscum_freieslebeni": {
   "kind": "animal",
@@ -5794,6 +6145,15 @@
   "date": "2026-12-13",
   "note": "body outline after Dunlop 1996: carapace 0.36->0.44 of length, broad rounded opisthosoma (W/L ~0.67), smooth tergites, rounded hind end (was pointed stepped barrel); sizeCm 0.4->0.135 + description/9 translations; unverified in-game",
   "dossier": "tools/dossiers/animals/palaeotarbus_jerami.md"
+ },
+ "palaeothele_montceauensis": {
+  "kind": "animal",
+  "model": "PalaeotheleMontceauensis",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Abdomen rebuilt locally as a soft egg-shaped opisthosoma with 10 thin dorsal tergite plates moulded on (was a stack of 8 separate discs), pedicel, spinnerets mid-underside; legs lower (knee 0.21->0.135) and stouter (r 0.022->0.032), Liphistius-like. No fossil image/size found (sizeCm 1 unverified). Verified in Unity.",
+  "dossier": "tools/dossiers/animals/palaeothele_montceauensis.md"
  },
  "palaeovespa_florissantia": {
   "kind": "animal",
@@ -5879,10 +6239,10 @@
  "paraceratherium_transouralicum": {
   "kind": "animal",
   "model": "ParaceratheriumTransouralicum",
-  "verdict": "improved",
-  "rounds": 6,
-  "date": "2026-12-12",
-  "note": "trunk 0.92->1.15 (withers-rump ~1.25x shoulder), deeper chest, columnar hind legs, smooth shoulder/haunch-to-leg fill (no knee groove), smaller ears, tufted tail, voxel 0.012; mapLegFront 0.42/mapLegRear 0.84 added",
+  "verdict": "good",
+  "rounds": 16,
+  "date": "2026-12-14",
+  "note": "face rework 2: nasal overhang + carved nasal notch with set-back nostrils (nh_pal_quad nostril_back), heavy hooked prehensile upper lip over a set-back lower lip, deep cheeks; LOD0 23.1k -> 19.8k; face 1 -> 2",
   "dossier": "tools/dossiers/animals/paraceratherium_transouralicum.md"
  },
  "paradoxides_davidis": {
@@ -5975,6 +6335,15 @@
   "note": "Rebuilt off nh_neo_soar: lofted aerofoil albatross wings (span/len 2.89->3.6, swept pointed hand, dark upper/white underwing w/ dark margins), smooth fused body, long neck, 0.37 bill (34% of length) with hook and 19 alternating pseudo-teeth per jaw side, slight gape, webbed feet. 6480->15040 tris. No Pelagornis front view found (albatross used). Unverified in-game (editor showed old mesh).",
   "dossier": "tools/dossiers/animals/pelagornis_chilensis.md"
  },
+ "pelomyxa_palustris": {
+  "kind": "animal",
+  "model": "Pelomyxa",
+  "verdict": "improved",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "Removed the external sand/nucleus beads (now internal colour speckles), translucent grey-olive instead of opaque dark brown, near-cylindrical monopodial body, softer hyaline cap, uroid tuft of fine non-motile villi; cell 950->3200 tris (total 3026->4480). Ages untouched (living). sizeCm 0.5 = max size (typical 0.05-0.3 cm) flagged. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/pelomyxa_palustris.md"
+ },
  "peltephilus_ferox": {
   "kind": "animal",
   "model": "PeltephilusFerox",
@@ -6033,9 +6402,9 @@
   "kind": "animal",
   "model": "PerucetusColossus",
   "verdict": "good",
-  "rounds": 2,
-  "date": "2026-12-12",
-  "note": "Smooth 40-sided body, Catmull-Rom profile (opt-in nh_pal_whale params), small head, no speculative teeth; description now 'one of the heaviest... re-estimated 60-114 t' in all languages. Unverified in-game.",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "face rework: basilosaurid face (skull unknown): eyes raised under brow shelf with lids, forehead/rostrum sculpt, dorsal slit nostrils, lip line",
   "dossier": "tools/dossiers/animals/perucetus_colossus.md"
  },
  "petrolacosaurus_kansensis": {
@@ -6092,6 +6461,15 @@
   "note": "Bushy club tail -> long heavy tapering tail; trunk deepened 0.16->0.21 and widened 0.14->0.18 with an arched back (arch 0.06), deep brisket and neck fill, thicker legs, short thick neck, blunt wedge head (carnivore-wedge muzzle, snout 0.62) - matches the Harder and Horsfall restorations. mapHip 0.40->0.32, mapLegFront 0.23, mapLegRear 0.62 from FBX. 12280 tris (same). Unverified in-game; only 2 refs (Commons rate-limited).",
   "dossier": "tools/dossiers/animals/phenacodus_primaevus.md"
  },
+ "phillipsia_gemmulifera": {
+  "kind": "animal",
+  "model": "Phillipsia",
+  "verdict": "improved",
+  "rounds": 8,
+  "date": "2026-12-13",
+  "note": "rebuilt on nh_dev_trilobite with a local Phillipsia body: oval L/W 1.74, parallel-sided glabella, smooth crescent eyes, raised border, short genal spines, 9 segments, big ringed pygidium (34% of length); detail shell; description 'single family'->'single order (Proetida)' fixed; 4770->8914 tris; unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/phillipsia_gemmulifera.md"
+ },
  "philodina_roseola": {
   "kind": "animal",
   "model": "BdelloidRotifer",
@@ -6105,9 +6483,9 @@
   "kind": "animal",
   "model": "PhiomiaSerridens",
   "verdict": "good",
-  "rounds": 1,
-  "date": "2026-12-13",
-  "note": "Already matched references (pillar legs, short trunk, blade upper and spoon lower tusks); re-exported with the new bake only",
+  "rounds": 3,
+  "date": "2026-12-14",
+  "note": "face rework: set small deep eyes with heavy lids/brow, trunk-tip nostrils, cupped rounded elephant ears (flat panel ears, bead eyes removed)",
   "dossier": "tools/dossiers/animals/phiomia_serridens.md"
  },
  "phlebolepis_elegans": {
@@ -6163,6 +6541,15 @@
   "date": "2026-12-13",
   "note": "Shell rebuilt from a gentle 110-degree downward horn into the strongly curved (235 deg, log-spiral), rapidly expanding, laterally compressed phragmoceratid shell with a pinched aperture (0.62) and a vertical slit open at both ends; tilted aperture forward-down with the phragmocone above. Left: only one photo source (fossil side view); front/top and life orientation inferred. 2970->3864 tris. Unverified in-game (Editor shows stale model).",
   "dossier": "tools/dossiers/animals/phragmoceras_ventricosum.md"
+ },
+ "phryganea_grandis": {
+  "kind": "animal",
+  "model": "GreatRedSedge",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "New rest model with forewings folded as a steep roof (costa low on flank, roll 63), standing on spurred legs, antennae forward; old flight pose kept as GreatRedSedgeFlight (species.json flightModel); wings 0.62/0.52 -> 0.80/0.66; mottled hairy forewings with pale flecks and female stripe. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/phryganea_grandis.md"
  },
  "physalia_physalis": {
   "kind": "animal",
@@ -6222,9 +6609,9 @@
   "kind": "animal",
   "model": "PlatybelodonGrangeri",
   "verdict": "improved",
-  "rounds": 8,
-  "date": "2026-12-13",
-  "note": "Free elephant-like trunk (user decision): muscular, ringed, tapering 0.118->0.026, hangs forward clear of the shovel with the tip curled in front of and above the cutting edge (no longer resting in the trough). Earlier: body lengthened (chest-rump/shoulder 0.86->0.96), shovel pinched to a narrow waist (tip/waist 1.55->2.3), long straight upper tusks (0.24->0.38), LOD0 25.2k->19.9k. sizeCm 600->380, description 3 m->2.2 m + 9 translations. Unverified in-game (editor had not reimported the new FBX).",
+  "rounds": 17,
+  "date": "2026-12-14",
+  "note": "face rework: low crown + forehead sloping into a broad trunk root (no ledge, rings fade into root), sunk almond eyes under hooded brow with lid folds/wrinkles (were invisible), tusk sheaths, cheeks + mouth line, rounded ears smaller (x1.35->1.12), forward and flared 24 deg over the shoulder with rolled rim (visible from front); eye-weighted decimate. Free trunk and shovel kept. Face front 2 / side 2. LOD0 19850->19146 tris. Unverified in-game (editor had not reimported, shot shows old mesh).",
   "dossier": "tools/dossiers/animals/platybelodon_grangeri.md"
  },
  "platyceramus_platinus": {
@@ -6276,9 +6663,9 @@
   "kind": "animal",
   "model": "PlesiadapisTricuspidens",
   "verdict": "good",
-  "rounds": 1,
-  "date": "2026-12-13",
-  "note": "r0 passes: squirrel-like plesiadapiform body, gnawing incisors, lateral eyes, bushy tail, claws (matches MUSE model and NT restoration). Re-exported with --quality, no geometry change. Unity unverified.",
+  "rounds": 6,
+  "date": "2026-12-14",
+  "note": "face rework: squirrel/rodent-like plesiadapiform face: dark eyes set in carved side orbits with lids under a low brow, nose leather with side nostrils, fine mouth line, cupped round ears; incisors kept; face 1/0 -> 2/2; tris 8.9k -> 12.9k",
   "dossier": "tools/dossiers/animals/plesiadapis_tricuspidens.md"
  },
  "plesiosaurus_dolichodeirus": {
@@ -6429,9 +6816,9 @@
   "kind": "animal",
   "model": "ProconsulAfricanus",
   "verdict": "good",
-  "rounds": 12,
+  "rounds": 25,
   "date": "2026-12-13",
-  "note": "Rebuilt as custom fused ape body in species script (was nh_neo_quad with capybara-like head on stilt legs): monkey-like pronograde palmigrade quadruped, level back, deep chest, h/l 0.85->0.69, belly clearance/height 0.32->0.44, round vault without brow ridge, moderate muzzle, small ears, flat palms, grasping feet with set-apart big toe, no tail, dark grey-brown fur (inferred); 24720->11286 tris; detail skin->fur; mapHip 0.49->0.45. No top view found (inferred). Unverified in-game (editor showed old mesh, not reimported).",
+  "note": "face rework: head rebuilt chimp-like after Zurich/Tubingen skulls + restorations (brow bar, carved forward orbits, nose pad, prognathic muzzle with lips, mandible/ramus, round rimmed ears near the face); old bulbous hippo snout + goggle eyes gone; head-weighted fine fuse, body unchanged; 11286->13718 tris. Unverified in-game (editor showed old mesh, not reimported)",
   "dossier": "tools/dossiers/animals/proconsul_africanus.md"
  },
  "procynosuchus_delaharpeae": {
@@ -6506,6 +6893,15 @@
   "note": "Pedipalps from short forward hooks (0.30) to scorpion-style chelipeds (0.42, femur out sideways, slender swollen hands); legs lengthened 0.30-0.38 -> 0.36-0.48; carapace slightly bigger. Unverified in-game.",
   "dossier": "tools/dossiers/animals/proscorpius_osborni.md"
  },
+ "protacarus_crani": {
+  "kind": "animal",
+  "model": "Protacarus",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Endeostigmatid mite per Hirst reconstructions: short stout legs (len .42-.48 -> .33-.42, r .04 -> .05) carried under a lower body (belly/height .27 -> .19), leg I forward, narrower deeper idiosoma (W .33->.29, H .21->.24), larger chelicerae, setae halved. Colour inferred. Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/protacarus_crani.md"
+ },
  "protasterina_flexuosa": {
   "kind": "animal",
   "model": "ProtasterinaFlexuosa",
@@ -6514,6 +6910,15 @@
   "date": "2026-12-13",
   "note": "From Glass 2006 (lectotype disc ~12 mm, arm base ~2.6 mm): disc enlarged and flattened (r .17->.21, round not pentagonal-puffy); arms now a beaded chain of paired ambulacrals (48 rings, 30 beads) instead of smooth tubes; lateral spines kept. 2150->4750 tris. Unverified in-game (stale).",
   "dossier": "tools/dossiers/animals/protasterina_flexuosa.md"
+ },
+ "protereisma_permianum": {
+  "kind": "animal",
+  "model": "Protereisma",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "smooth tapering abdomen (was beaded balls), long slender 4-joint legs, cerci +20%, local wing outline with rounded apex near costa (tangent check 0 degenerate, old FBX was fully degenerate); sizeCm 2->4 (wingspan; P. permianum apical half-wing 10 mm). Unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/protereisma_permianum.md"
  },
  "proterogyrinus_scheelei": {
   "kind": "animal",
@@ -6735,9 +7140,9 @@
   "kind": "animal",
   "model": "Purgatorius",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Legs lowered (shoulder 0.3->0.245, hip 0.36->0.285), snout lengthened 0.58->0.85 and pointed, tail shortened 0.8->0.6 and slimmed with tip tuft; now treeshrew-like per restorations. Unverified in-game.",
+  "rounds": 8,
+  "date": "2026-12-14",
+  "note": "face rework: treeshrew-like face (analog Tupaia): large dark eyes set in carved orbits with lids, low brow, nose leather with side nostrils, fine mouth line, cupped round ears; face 1/0 -> 2/2; tris 8.5k -> 12.9k",
   "dossier": "tools/dossiers/animals/purgatorius_unio.md"
  },
  "purussaurus_brasiliensis": {
@@ -6753,9 +7158,9 @@
   "kind": "animal",
   "model": "PyrotheriumRomeroi",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Smooth columnar legs, longer low head with short drooping trunk, larger flattened tusk pairs in front, less lumpy skin",
+  "rounds": 5,
+  "date": "2026-12-14",
+  "note": "face rework: set eyes with lids under a brow (were beads), domed forehead, trunk tip turned forward-down with a disc and two nostrils, mouth line and lips, chin between the tusks, cupped round ears; face 0.5 -> 2",
   "dossier": "tools/dossiers/animals/pyrotherium_romeroi.md"
  },
  "qilinyu_rostrata": {
@@ -6807,9 +7212,9 @@
   "kind": "animal",
   "model": "Repenomamus",
   "verdict": "good",
-  "rounds": 7,
-  "date": "2026-12-13",
-  "note": "barrel ribcage instead of straight-sided box trunk, semi-sprawled wider feet, slimmer tapering tail, less lumpy fur; unverified in-game (Editor shows old mesh)",
+  "rounds": 9,
+  "date": "2026-12-14",
+  "note": "face rework: set eyes + heavy brow, dark nose pad mound + nostrils, cheeks/whisker pads, lip line, pale chin, cupped ears, whiskers",
   "dossier": "tools/dossiers/animals/repenomamus_giganticus.md"
  },
  "retiophyllia_frechi": {
@@ -6906,10 +7311,19 @@
   "kind": "animal",
   "model": "RodhocetusKasranii",
   "verdict": "good",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Webbed long hind-foot paddles and webbed hands (species-script limbs), smooth 28-sided body, thicker tail; no fluke per Gingerich 2001",
+  "rounds": 5,
+  "date": "2026-12-14",
+  "note": "face rework: eyes raised under supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line, small cupped ears",
   "dossier": "tools/dossiers/animals/rodhocetus_kasranii.md"
+ },
+ "rosamygale_grauvogeli": {
+  "kind": "animal",
+  "model": "RosamygaleGrauvogeli",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Lower mygalomorph stance (knees 0.21-0.24 -> 0.17-0.20), thicker legs r 0.026->0.033, larger abdomen, rounder 12-sided leg/chelicera tubes (local wrapper); mapHip 0.26->0.22. Group 'Tarantula' too specific (not a theraphosid) - reported. Unverified in-game (old mesh shown).",
+  "dossier": "tools/dossiers/animals/rosamygale_grauvogeli.md"
  },
  "rubidgea_atrox": {
   "kind": "animal",
@@ -6919,6 +7333,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt on inostrancevia_alexandri helpers: short deep skull (0.20 L) with cheek flare (half-width 0.176 vs 0.09 snout), supraorbital/postorbital/jugal/dentary bosses, closed fused jaw, 4 incisors + 2 postcanines, tail 0.35->0.29 L, h/L 0.38. Left: surface detail only normal map; in-Unity not yet verified (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/rubidgea_atrox.md"
+ },
+ "rugosodon_eurasiaticus": {
+  "kind": "animal",
+  "model": "Rugosodon",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "face rework: rat-like: set eyes, pink nose pad + nostrils, whisker pads, cleft lip line, pale chin, cupped ears, whiskers (disc ears removed)",
+  "dossier": "tools/dossiers/animals/rugosodon_eurasiaticus.md"
  },
  "sabellidites_cambriensis": {
   "kind": "animal",
@@ -6951,9 +7374,9 @@
   "kind": "animal",
   "model": "SahelanthropusTchadensis",
   "verdict": "improved",
-  "rounds": 5,
-  "date": "2026-12-13",
-  "note": "Rebuilt: custom ape body (from Ardipithecus script: elliptical trunk, muscled limbs, real hands, grasping feet) replaces boxy nh_neo_hominin body; new Toumai head with massive continuous brow torus, long low vault, nuchal crest, flat mid-face, moderate muzzle; 24560->11040 tris; detail skin->fur; mapHip 0.46->0.47. Body proportions inferred (no postcranial skeleton). Unverified in-game (editor still shows old mesh, no reimport).",
+  "rounds": 16,
+  "date": "2026-12-14",
+  "note": "face rework: balloon muzzle + sausage brow bar replaced by Toumai face from TM 266 casts, SahelanthropusCL restoration and chimp photos: brow ledge with orbital pillars, deep wide-set eyes, flat nose pad + nostrils, long upper lip, separate lips + mouth line, cheekbones, receding chin, large cupped ears, throat fill (no tunnel under jaw); face 2 front/side; 11040->11792 tris (body max_tris 3800->3400). Unverified in-game (editor still shows old mesh, no reimport).",
   "dossier": "tools/dossiers/animals/sahelanthropus_tchadensis.md"
  },
  "samotherium_boissieri": {
@@ -7023,10 +7446,19 @@
   "kind": "animal",
   "model": "SarkastodonMongoliensis",
   "verdict": "good",
-  "rounds": 22,
-  "date": "2026-12-13",
-  "note": "Carnivore wedge muzzle (short, broad, straight top line, dark nose) replaces hippo-like round snout; restored belly/hump params; mapLegFront .19->.21, mapHip .39->.38. Unity unverified.",
+  "rounds": 29,
+  "date": "2026-12-14",
+  "note": "face rework 2: broad blunt bear muzzle, forehead stop, zygomatic cheeks, upper-lip flews, smaller nose leather, bigger forward-turned round ears; face 1.5 -> 2",
   "dossier": "tools/dossiers/animals/sarkastodon_mongoliensis.md"
+ },
+ "satanas_gigas": {
+  "kind": "animal",
+  "model": "GiantRobberFly",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-14",
+  "note": "recoloured to the real grey-pollinose body with clear wings (was black with smoky brown wings), long slim abdomen broadly joined with black tip, grey legs 30% longer with black bristles; sizeCm 5.5->4.5 (28-51 mm ru.wiki, 35-50 mm Lehr/Plazi); 4464->4832 tris; Editor shows old mesh (unverified in-game)",
+  "dossier": "tools/dossiers/animals/satanas_gigas.md"
  },
  "saurichthys_curionii": {
   "kind": "animal",
@@ -7099,6 +7531,42 @@
   "date": "2026-12-13",
   "note": "Dugesia-like arrow head with neck and pointed auricles/tail -> S. mediterranea's blunt triangular head with low rounded auricles, almost no neck, widest behind mid-body, rounded tail; body thicker (back 0.28->0.42 of half-width, h/w 0.18->0.27); small eyes in cream patches instead of white goggles. 7128 tris (unchanged). Ages untouched (living). Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/schmidtea_mediterranea.md"
+ },
+ "schwagerina_crassitectoria": {
+  "kind": "animal",
+  "model": "SchwagerinaCrassitectoria",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "stout swollen test matches Ross 1959 comparisons; no change, re-exported --quality; verified in Unity",
+  "dossier": "tools/dossiers/animals/schwagerina_crassitectoria.md"
+ },
+ "schwagerina_guembeli": {
+  "kind": "animal",
+  "model": "SchwagerinaGuembeli",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "slender fusiform distinct from relatives; no change, re-exported --quality; verified in Unity. Genus often Praeskinnerella",
+  "dossier": "tools/dossiers/animals/schwagerina_guembeli.md"
+ },
+ "schwagerina_hawkinsi": {
+  "kind": "animal",
+  "model": "SchwagerinaHawkinsi",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "reshaped from a long subcylinder (FR 3.3) to a large inflated fusiform test (FR 2, convex slopes, blunt poles, loose outer whorls) per Ross 1959 'more globose throughout'; description fixed (EN + 9 langs). Unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/schwagerina_hawkinsi.md"
+ },
+ "schwagerina_hessensis": {
+  "kind": "animal",
+  "model": "SchwagerinaHessensis",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "FR 2.05 -> 3 (elongate, ~7.5x2.5 mm per Ross 1959), denser septa (24), thicker wall; description 'inflated' -> 'elongate' (EN + 9 langs). Unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/schwagerina_hessensis.md"
  },
  "scutosaurus_karpinskii": {
   "kind": "animal",
@@ -7217,6 +7685,15 @@
   "note": "Rebuilt after Isozaki & Aljinovic 2017 (19 specimens): bamboo-leaf shell (w/l 0.21, was a 1.5x-wide boomerang), raised crest over the front third (0.125 L), upturned front wings, long thin posterior flange; subtle growth lines; adult + younger shell. Description fixed (shape, >1 m long, opaque shell -> chemosymbiosis not algae) in species.json + 9 locales. tangent_check 0. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/shikamaia_akasakaensis.md"
  },
+ "shonisaurus_popularis": {
+  "kind": "animal",
+  "model": "ShonisaurusPopularis",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-13",
+  "note": "review round: trunk deeper and kept deep to the hips (body_h 0.18->0.20, rear_k 0.66->0.84, y_max -0.20->-0.14; trunk ~0.19->~0.21 L), flippers longer and hanging steeply (fore 0.38->0.48, hind 0.34->0.43 units, ~0.24/0.22 L; droop 50), snout 0.31->0.34; sleek elliptical sections and foil flippers kept. Teeth not modelled, colours speculative.",
+  "dossier": "tools/dossiers/animals/shonisaurus_popularis.md"
+ },
  "shonisaurus_sikanniensis": {
   "kind": "animal",
   "model": "ShonisaurusSikanniensis",
@@ -7280,6 +7757,15 @@
   "note": "8-row dorsal shield with raised scutes, tail .55->.40 (34%), broader trunk (w/l .26->.38), distinct deep pug head, bent forelegs, erect stance kept (hip .30)",
   "dossier": "tools/dossiers/animals/simosuchus_clarki.md"
  },
+ "sinodelphys_szalayi": {
+  "kind": "animal",
+  "model": "Sinodelphys",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Lower scansorial stance (shoulder 0.30->0.25, hip 0.34->0.28), wider torso, tail lifted off the ground; group Early metatherian -> Eutherian mammal (Bi et al. 2018) with description fix. Evolution edges (pouch) left for user. 10280 tris",
+  "dossier": "tools/dossiers/animals/sinodelphys_szalayi.md"
+ },
  "sinosauropteryx_prima": {
   "kind": "animal",
   "model": "Sinosauropteryx",
@@ -7311,9 +7797,9 @@
   "kind": "animal",
   "model": "SivapithecusIndicus",
   "verdict": "good",
-  "rounds": 12,
+  "rounds": 23,
   "date": "2026-12-13",
-  "note": "Rebuilt as custom fused ape body in species script (was nh_neo_quad capybara-like head on stilt legs): pronograde palmigrade quadruped per humeri, level back, belly clearance/height 0.38->0.55, narrow monkey-like chest with waist taper, orangutan-like dished face with deep prognathic muzzle and close-set eyes, flat palms, grasping feet, no tail, reddish shaggy hair, dark grey face; 24700->11326 tris; detail skin->fur; mapHip 0.45->0.52. Colour inferred. Unverified in-game (editor showed old mesh, not reimported).",
+  "note": "face rework: balloon muzzle (0.245 ahead of cranium) -> orangutan-type face: carved tall close-set orbits with almond eyes (dark sclera, amber iris), thin arched rims, dished nasal strip, flaring zygomatics filled into a broad prognathic muzzle (upper lip 0.16 ahead), low nose pad + slanted nostrils, wide straight mouth, receding chin, hair on head sides/throat; voxel 0.0065; 11326->12804 tris; body unchanged. Unverified in-game (editor showed old mesh, not reimported)",
   "dossier": "tools/dossiers/animals/sivapithecus_indicus.md"
  },
  "sivatherium_giganteum": {
@@ -7342,6 +7828,15 @@
   "date": "2026-12-13",
   "note": "Head 1.14->0.90 (head/nose-rump 0.22->0.18) carried a neck-length forward (0.17) and higher; longer face, single flat upper lip instead of puffed pads; sabre 0.20->0.245; continuous barrel trunk (no beaded top view), girth 0.90->1.04, withers/croup 0.86/0.74->0.89/0.76; longer hanging bobtail. mapHip 0.37->0.34. Left: slightly lumpy fused surface (shared builder); coat inferred plain.",
   "dossier": "tools/dossiers/animals/smilodon_gracilis.md"
+ },
+ "smilodon_populator": {
+  "kind": "animal",
+  "model": "SmilodonPopulator",
+  "verdict": "improved",
+  "rounds": 7,
+  "date": "2026-12-13",
+  "note": "Neck-length forward head (0.17) at withers level, head 1.22->1.10; withers/croup 0.90/0.74->0.98/0.82, length 0.94 (nose-rump/withers 1.85->1.6, belly 0.34->0.37); continuous barrel trunk (no beaded top); face rebuilt: one upper lip, flat whisker pads, jowl/cheek fill (no lip-jaw hole), broad forehead, wider forward eyes; sabre 0.20; longer hanging bobtail. mapHip 0.34->0.37. Left: lumpy fused surface (shared builder), coat inferred. Unverified in-game (editor showed old mesh, not reimported).",
+  "dossier": "tools/dossiers/animals/smilodon_populator.md"
  },
  "smilosuchus_gregorii": {
   "kind": "animal",
@@ -7406,6 +7901,15 @@
   "note": "Tail fin from a full-length slab (0.09, from the hips) to a tapering paddle (0.045, deepest at 0.3 of the tail); araeoscelid proportions: neck 0.05->0.08, tail 0.70->0.62, long slender limbs (hind 0.06/0.055->0.09/0.085) tucked back in a swimming pose (local legs override); bands kept off limbs. Colour inferred. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/spinoaequalis_schultzei.md"
  },
+ "spinochordodes_tellinii": {
+  "kind": "animal",
+  "model": "HorsehairWorm",
+  "verdict": "good",
+  "rounds": 4,
+  "date": "2026-12-13",
+  "note": "Artificial torus-knot rosette -> single thin worm (r 0.017->0.012) in loose irregular curls and loops, flat swim pose, head -Y. 6248 tris",
+  "dossier": "tools/dossiers/animals/spinochordodes_tellinii.md"
+ },
  "spinoloricus_cinziae": {
   "kind": "animal",
   "model": "Spinoloricus",
@@ -7459,6 +7963,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt on delphinid loft: long slender beak 17%, low sloping melon, separate marked lower jaw (4deg gape) with 11/10 spaced teeth per side (procumbent front, triangular cheek), falcate dorsal ~52%, rounded flippers, crescent notched flukes (span 25%), trunk depth ~18%. Colour inferred. Unverified in-game (editor had not reimported the FBX).",
   "dossier": "tools/dossiers/animals/squalodon_calvertensis.md"
+ },
+ "srokalarva_berthei": {
+  "kind": "animal",
+  "model": "Srokalarva",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Rebuilt after Haug et al. 2015: slender 3+10-segment trunk (W/L ~0.15) with tergite plates, prognathous head with long filiform antennae and mandibles, robust thoracic legs, slender clawless leglets on A1-A8, cercus-like pair on A9 (was a fat 12-ring grub with stub prolegs). Colour inferred. Verified in Unity.",
+  "dossier": "tools/dossiers/animals/srokalarva_berthei.md"
  },
  "stanleycaris_hirpex": {
   "kind": "animal",
@@ -7522,6 +8035,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt to the Garrouste et al. 2012 interpretation (measured at 1 mm = 0.16 u): small head (was a big ball) with large eyes, expanded pronotum disc, broad meso/metathorax as the widest part (2.5 mm), smooth tapering 10-segment flat abdomen + rounded apical structure, long antennae (~5.5 mm) with thick scape/pedicel, long thin legs. 4592->5608 tris. Description + 9 translations now say its insect identity is disputed (Hoernschemeyer et al. 2013). Group 'Early insect' disputed: left for user. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/strudiella_devonica.md"
+ },
+ "struthio_camelus": {
+  "kind": "animal",
+  "model": "StruthioCamelus",
+  "verdict": "improved",
+  "rounds": 6,
+  "date": "2026-12-13",
+  "note": "Own build() in species script: body enlarged to 1.44x0.76 m (length/height 0.42->0.72), two toes (big clawed III, small IV, no hallux) instead of 3+hallux, thick feathered neck base, bare pink thighs on flank, white wing-plume crescent + raised tail. mapHip 0.44->0.31. Unverified in-game (Unity shows old mesh, not reimported).",
+  "dossier": "tools/dossiers/animals/struthio_camelus.md"
  },
  "stupendemys_geographicus": {
   "kind": "animal",
@@ -7595,6 +8117,15 @@
   "note": "Rebuilt proportions to Anton skeletal (legs 66%->50% of withers, deeper barrel, trunk 1.25x withers), smooth egg-section trunk, skull-length rostral horn with transverse Y fork, swept crescent postorbital horns; 30.5k->14.1k tris; mapHip 0.53->0.38. Left: builder hock low/pillar thigh, no dark face mask, female not modelled. Unverified in-game (editor shows old mesh, no reimport).",
   "dossier": "tools/dossiers/animals/synthetoceras_tricornatus.md"
  },
+ "sysciophlebia_praepilata": {
+  "kind": "animal",
+  "model": "Sysciophlebia",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "narrow tegmina 3.35x (genus 22.3x6.8 mm), closed low roof, colour pattern changed from continuous stripes to separate maculae along veins (S. praepilata diagnosis), smaller pronotum; 5778->6338 tris; unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/sysciophlebia_praepilata.md"
+ },
  "taenia_saginata": {
   "kind": "animal",
   "model": "BeefTapeworm",
@@ -7603,6 +8134,15 @@
   "date": "2026-12-13",
   "note": "Good after one round, model unchanged (6548 tris): top view matches CDC specimen, unarmed 4-sucker scolex, neck, immature->square->long gravid proglottids, ivory. Minor: scolex is a ball (real quadrate), only visible in close-up. Map: folded ribbon is 5.7x its longest side, logged in notes/map_size_body_share.md. Verified in-game.",
   "dossier": "tools/dossiers/animals/taenia_saginata.md"
+ },
+ "taenia_solium": {
+  "kind": "animal",
+  "model": "PorkTapeworm",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "Good after one round, model unchanged (5908 tris): top view matches classic whole-worm plates (long runs, broad U-folds), armed scolex (4 suckers + amber hook crown, cf. CDC 5262 / Weisker model), thin neck, wide->square->longer gravid proglottids (L:W 1.7 vs ~2), cream. Minor: scolex faceted at close-up. Map: folded ribbon shorter than its length on the longest side (see notes/map_size_body_share.md). Verified in-game.",
+  "dossier": "tools/dossiers/animals/taenia_solium.md"
  },
  "taeniolabis_taoensis": {
   "kind": "animal",
@@ -7711,6 +8251,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt from anteater-like tube to ground sloth: wider barrel trunk (w/l 0.19->0.24, NHM dorsal silhouette), back highest over broad hips, longer legs (belly 0.42 of height), deep skull with jugal flange, deep jaw and downturned spatulate snout, thick tapering tail ~1/3 length, long curved fore claws, neck raised 20 deg; tris 29.9k->19.1k. Unverified in-game (editor still shows old mesh).",
   "dossier": "tools/dossiers/animals/thalassocnus_natans.md"
+ },
+ "thalattoarchon_saurophagis": {
+  "kind": "animal",
+  "model": "Thalattoarchon",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "Sleek rebuild (section_n 2, foil flippers + fluke lobes in species build(), blade teeth kept): deep trunk depth/length ~0.17, big deep head (~0.18 of length), long pointed forefins 0.34, dorsal fin removed (none known), weak low tail fin. Unity shot still showed old mesh (not reimported).",
+  "dossier": "tools/dossiers/animals/thalattoarchon_saurophagis.md"
  },
  "thalattosuchus_superciliosus": {
   "kind": "animal",
@@ -7883,6 +8432,15 @@
   "note": "horizontal carriage (neck 38->22 deg, h/l 0.48->0.41), skull 0.19->0.13 of length, tail 0.48->0.56 of length, smaller teeth; colour inferred",
   "dossier": "tools/dossiers/animals/torvosaurus_tanneri.md"
  },
+ "toxodon_platensis": {
+  "kind": "animal",
+  "model": "ToxodonPlatensis",
+  "verdict": "improved",
+  "rounds": 4,
+  "date": "2026-12-13",
+  "note": "Rebuilt head as deep, broad toxodont head (was tapir snout), carried low on thick neck; barrel body W/L 0.32->0.335, H/L 0.60->0.50, belly 0.29; removed neck/rump seams; tail longer. LOD0 29.8k->12.9k. mapHip 0.38->0.34. No body top view in sources (inferred). Unverified in-game (shot showed old mesh, editor not reimported).",
+  "dossier": "tools/dossiers/animals/toxodon_platensis.md"
+ },
  "tremaglaspis_unite": {
   "kind": "animal",
   "model": "TremaglaspisUnite",
@@ -7919,6 +8477,15 @@
   "note": "Eyes rebuilt as large ellipsoids wrapping the head sides (were two separate goggle balls); wings already matched triadophlebiomorph fossils (w/l 0.15, long petiole). sizeCm 7.5 wingspan unverifiable (T. madygenica wing length not in open sources; relatives 55-110 mm wings).",
   "dossier": "tools/dossiers/animals/triadophlebia_madygenica.md"
  },
+ "triamyxa_coprolithica": {
+  "kind": "animal",
+  "model": "Triamyxa",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Rebuilt from a broad round oval (L/W 1.42) into the published spindle (L/W ~2.3): parallel-sided tapering elytra, trapezoid pronotum, prognathous head with big eyes, exposed pointed abdominal tip, 3-seg antennal club, slender legs; 1636->4632 tris. Description fixed (en+9), mapHip 0.16->0.18. Group 'Early beetle' vs crown Myxophaga reported. Unverified in-game.",
+  "dossier": "tools/dossiers/animals/triamyxa_coprolithica.md"
+ },
  "triarthrus_eatoni": {
   "kind": "animal",
   "model": "TriarthrusEatoni",
@@ -7927,6 +8494,15 @@
   "date": "2026-12-13",
   "note": "ovate taper (thorax back .30 -> .19, pygidium .16 -> .11), antennae forward and close, biramous legs protruding past the margin, grey-brown life colour instead of pyrite gold; unverified in-game",
   "dossier": "tools/dossiers/animals/triarthrus_eatoni.md"
+ },
+ "triassoxyela_foveolata": {
+  "kind": "animal",
+  "model": "Triassoxyela",
+  "verdict": "improved",
+  "rounds": 3,
+  "date": "2026-12-13",
+  "note": "Wings to xyelid proportions (fore 0.62->0.82, hind 0.50->0.66), broad blunt sawfly abdomen instead of a tapering wasp cone (local abdomen/antenna wrappers), xyelid antenna with thick 3rd segment, ovipositor 0.07->0.15, softer bands. Colour inferred. Unverified in-game (old mesh shown).",
+  "dossier": "tools/dossiers/animals/triassoxyela_foveolata.md"
  },
  "tribrachidium_heraldicum": {
   "kind": "animal",
@@ -8027,6 +8603,15 @@
   "note": "Long, low croc-like head (0.21 L) rebuilt short and deep to the UFRGS PV-1051-T skull (0.165 L, depth ~0.6 skull length, tall temporal region, jaw-muscle bulge), bigger canines; body and upper limb joints lowered 0.05 (belly clearance 0.55->0.51 of height, long cursorial legs kept); mapHip 0.55->0.67. 10120->10032 tris. Colour speculative; no front/top view found. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/trucidocynodon_riograndensis.md"
  },
+ "tshekardocoleus_magnus": {
+  "kind": "animal",
+  "model": "Tshekardocoleus",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "rebuilt per Ponomarenko 2000: convex closed elytra (h/L 0.106->0.19, sub-cylindrical) with 8x26 window-cell pits, short legs (femora inside body outline), 1.8x transverse pronotum with raised disc, shorter antennae; mapHip 0.39->0.27. Unverified in-game (Editor hadn't reimported)",
+  "dossier": "tools/dossiers/animals/tshekardocoleus_magnus.md"
+ },
  "tulerpeton_curtum": {
   "kind": "animal",
   "model": "Tulerpeton",
@@ -8112,9 +8697,9 @@
   "kind": "animal",
   "model": "UintatheriumAnceps",
   "verdict": "good",
-  "rounds": 5,
-  "date": "2026-12-13",
-  "note": "Legs lengthened to the mounted skeleton (belly/height 0.29->0.375), trunk widened (0.25->0.30) and deepened, columnar fill legs + toes; the three knob pairs made blunt and skin-coloured with larger parietal/maxillary pairs (were pale spikes), lower-jaw flanges added beside the sabre canines; mapHip 0.29->0.38, legs 0.38/0.85. Only 2 ref images (mount, skull). Editor showed old mesh: unverified in-game.",
+  "rounds": 12,
+  "date": "2026-12-14",
+  "note": "face rework 2: broad flat head, knob rims with a dished roof between them, nasal shelf overhanging a carved nostril notch, broad upper lip, cheeks; face 1 -> 2",
   "dossier": "tools/dossiers/animals/uintatherium_anceps.md"
  },
  "uncus_dzaugisi": {
@@ -8135,13 +8720,22 @@
   "note": "All fins rebuilt as aerofoil paddles (lobed stalked fins, fan dorsal, broad 3-lobed tail), flush dark eye, body 12% deeper, head ~1/4 length. sizeCm 50 vs 25 cm Wikipedia specimen left for user.",
   "dossier": "tools/dossiers/animals/undina_penicillata.md"
  },
+ "ursus_maritimus": {
+  "kind": "animal",
+  "model": "UrsusMaritimus",
+  "verdict": "improved",
+  "rounds": 6,
+  "date": "2026-12-13",
+  "note": "Shorter legs + deeper/wider trunk (belly 0.41->0.36 of height), pear-shaped dorsal outline, 5 claws per foot, warmer cream coat, smaller nose, fur normal map 1024; LOD0 30000->19640 tris; mapHip 0.41->0.36. Verified in-game.",
+  "dossier": "tools/dossiers/animals/ursus_maritimus.md"
+ },
  "urtinotherium_incisivum": {
   "kind": "animal",
   "model": "UrtinotheriumIncisivum",
-  "verdict": "improved",
-  "rounds": 2,
-  "date": "2026-12-12",
-  "note": "Paraceratherium fixes: trunk 0.95->1.1, deeper chest, columnar hind legs, smooth leg fill (no knee groove), smaller ears, tufted tail, voxel 0.012; mapLegFront 0.43/Rear 0.84; body inferred (jaws only), no images found; sizeCm 700 maybe generous",
+  "verdict": "good",
+  "rounds": 3,
+  "date": "2026-12-14",
+  "note": "face rework: Paraceratherium face ported (inferred; only jaws known): set eyes, nasal overhang + notch + set-back nostrils, hooked upper lip, lower lip, cheeks, cupped ears; face 0.5 -> 2",
   "dossier": "tools/dossiers/animals/urtinotherium_incisivum.md"
  },
  "utahraptor_ostrommaysi": {
@@ -8170,6 +8764,15 @@
   "date": "2026-12-13",
   "note": "Monitor-lizard build: trunk wider and deeper (half-width 0.10->0.122, w/L 0.27->0.34), shorter deep skull triangular from above (snout -0.71->-0.655), sprawling limbs set out (x 0.07->0.11) with longer toes, reddish-tan with dark cross-bands. Left: colour inferred; unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/varanops_brevirostris.md"
+ },
+ "varanus_komodoensis": {
+  "kind": "animal",
+  "model": "KomodoDragon",
+  "verdict": "improved",
+  "rounds": 5,
+  "date": "2026-12-13",
+  "note": "Legs 20-35% thicker and less splayed (front foot span 2.1x->1.8x body width), head deeper/shorter with broader snout, sunk eye with pale lid ring, less blotchy skin; 23.8k->19.3k tris. Left: decimation facets in head close-up. Unverified in-game (editor not reimported).",
+  "dossier": "tools/dossiers/animals/varanus_komodoensis.md"
  },
  "vauxia_gracilenta": {
   "kind": "animal",
@@ -8283,9 +8886,9 @@
   "kind": "animal",
   "model": "VolaticotheriumWalk",
   "verdict": "good",
-  "rounds": 4,
-  "date": "2026-12-13",
-  "note": "walk model: tail carried level as a stabiliser (was arched straight up), crouched stance with shorter legs, rounder arched trunk, bigger patagium fold along the flanks, sunk eyes, shorter snout, larger ears, thicker tail; mapHip 0.18->0.33. In-game unverified (editor not reimporting).",
+  "rounds": 6,
+  "date": "2026-12-14",
+  "note": "face rework: walk model: set eyes with lids/brow, cupped round ears (fused blobs removed), pink nose pad + nostrils, lip line, pale chin, whiskers (nh_face_post)",
   "dossier": "tools/dossiers/animals/volaticotherium_antiquum.md"
  },
  "vulcanops_jennyworthyae": {
@@ -8378,6 +8981,15 @@
   "note": "Thin straight tube rebuilt: broad blunt triangular head (half-width 0.051), egg-sectioned long trunk (half-width 0.045, was 0.03), forelimb ~half hindlimb, deepened tail (z/x 1.45), gentle walking S-bend (local spine), grey-brown banded. Description + 9 translations and group (Reptiliomorph -> Early tetrapod) updated after Igielman et al. 2026 (stem tetrapod with internal gills). 5800->8904 tris. Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/westlothiana_lizziae.md"
  },
+ "weygoldtina_anglica": {
+  "kind": "animal",
+  "model": "Weygoldtina",
+  "verdict": "improved",
+  "rounds": 2,
+  "date": "2026-12-13",
+  "note": "Rebuilt as a lofted flat amblypygid after Garwood et al. 2017: reniform carapace wider than long with eyes/grooves, oval flattened 11-tergite opisthosoma (L/W 1.75, 60% of body; was a stepped pagoda of boxy plates), short vertical spiny palps, long whip legs, banded splayed legs. sizeCm 1.5->1.2 (11.5 mm). Unverified in-game (Editor hadn't reimported).",
+  "dossier": "tools/dossiers/animals/weygoldtina_anglica.md"
+ },
  "whiteia_woodwardi": {
   "kind": "animal",
   "model": "Whiteia",
@@ -8400,9 +9012,9 @@
   "kind": "animal",
   "model": "WoollyMammoth",
   "verdict": "improved",
-  "rounds": 3,
-  "date": "2026-12-13",
-  "note": "Top view was a rounded box (rump as wide as chest, squared corners, superellipse sections, inverted skirt sections at rump, hind legs outside the body). Now elliptical sections, hips taper (half-width 0.30->0.25 at mid-rump), hind legs under body; LOD0 23058->20058 tris. Unverified in-game (reimport not confirmed).",
+  "rounds": 11,
+  "date": "2026-12-14",
+  "note": "face rework: trunk now grows from a wide forehead/trunk root (no ledge), single high peak with neck dip, carved deep-set eyes with lids, tusk sheaths wrap the tusks, small furry ears, finger+mitten trunk tip; height kept 1.748; LOD0 20058->20698 tris. Unverified in-game (editor not yet reimported, shot showed old mesh).",
   "dossier": "tools/dossiers/animals/woolly_mammoth.md"
  },
  "wyoteuthis_linsterorum": {
@@ -8422,6 +9034,15 @@
   "date": "2026-12-13",
   "note": "Rebuilt on orthacanthus_compressus parts (imported, file untouched): egg-section eel-like trunk (depth 0.13 L, head 0.17 L), ribbon dorsal from 0.33 L round the tail into a lower caudal lobe (diphycercal), 2 anal fins, aerofoil paddle pectorals/pelvics replacing rectangular plates, barbed straight occipital spine, 7 fine gill slits. 7674->13822 tris. Colour inferred; sizeCm 70 kept (Wikipedia 1 m = max). Unverified in-game (Editor hadn't reimported).",
   "dossier": "tools/dossiers/animals/xenacanthus_decheni.md"
+ },
+ "xianglong_zhaoi": {
+  "kind": "animal",
+  "model": "XianglongWalk",
+  "verdict": "good",
+  "rounds": 1,
+  "date": "2026-12-13",
+  "note": "r0 passes: Draco-like folded-wing lizard, 8 ribs, tail 58% (real 61%), sizes match; re-exported with --quality",
+  "dossier": "tools/dossiers/animals/xianglong_zhaoi.md"
  },
  "xianguangia_sinica": {
   "kind": "animal",
@@ -8521,6 +9142,15 @@
   "date": "2026-12-13",
   "note": "skull 0.17->0.11 of length (long low narrow), neck level (rise 0.15->0.09), tail 0.95->1.06, slimmer trunk; unverified in-game",
   "dossier": "tools/dossiers/animals/yutyrannus_huali.md"
+ },
+ "zalambdalestes_lechei": {
+  "kind": "animal",
+  "model": "Zalambdalestes",
+  "verdict": "good",
+  "rounds": 8,
+  "date": "2026-12-14",
+  "note": "face rework: sengi-like: set eyes with pale eye ring, nose tip + nostrils, lip line, large cupped round ears, whiskers",
+  "dossier": "tools/dossiers/animals/zalambdalestes_lechei.md"
  },
  "zhongjianichthys_rostratus": {
   "kind": "animal",

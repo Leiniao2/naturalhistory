@@ -23,6 +23,7 @@
 - Skull short and broad (length/width 0.92), deep mandible, large canines; cat-like short muzzle.
 - Plantigrade/semi-plantigrade five-toed feet, stout limbs.
 - No top or front view found; width inferred from the broad skull and bear-like build.
+- **Face landmarks:** short broad bear-like skull (35 cm long, 38 cm across the cheekbones): wide flaring cheeks behind the eyes, a forehead stop, a broad blunt parallel-sided muzzle with a large nose leather, heavy upper lips over the canines; small forward-ish eyes; round ears high on the head corners; living analog brown bear; refs: AMNH skull figure, Bogdanov restoration, brown bear portraits
 
 ## 6. Surface
 - Fur (inferred); short coat, normal-map only.
@@ -58,3 +59,5 @@
 ## Follow-up 2026-12-13
 - Muzzle rebuilt with nh_pal_quad muzzle="carnivore": short broad wedge (snout 0.36 head units, root/tip half-height 0.28/0.14, flat 1.0, tilt 12), dark nose; reads as a bear-like oxyaenid head from front and quarter (skull 35 x 38 cm, broad and short). Restored belly=1.05 / hump=0.04 that a stray comment had disabled.
 - From the exported FBX: mapLegFront 0.19 -> 0.21, mapHip 0.39 -> 0.38.
+- 2026-12-13 face rework: bear-like face: eyes set in carved orbits with lids under a brow, nose leather with side nostrils, lip line, cupped round ears turned forward; face 1/0 -> 1.5/1
+- 2026-12-14 face pass 2: broad blunt muzzle (tip radius .14 -> .18), forehead stop, zygomatic cheeks, upper-lip flews, smaller nose leather, larger forward-turned round ears; face 1.5/1 -> 2

@@ -1,11 +1,13 @@
 """
 Procedural Kryptobaatar dashzevegi (Late Cretaceous multituberculate, Djadokhta Formation,
-Mongolia).
+Mongolia). Built with nh_pal_quad.py.
 
-A mouse-sized multituberculate, the "rodents" of the dinosaur age: a short, broad head
-with a blunt muzzle, big gnawing front incisors, round ears and dark eyes, a plump body on
-short, sprawling legs with clawed feet for digging, and a long, tapering tail. Warm
-grey-brown fur with a buff belly and a darker dorsal stripe (colours conjectural).
+A mouse-sized multituberculate (djadochtatheriid), the "rodents" of the dinosaur age: about
+15 cm long with the tail, skull about 3 cm. A short, broad, wedge-shaped head with wide cheek
+arches, a blunt muzzle, a pair of procumbent gnawing incisors, small round ears and dark eyes
+set high on the side; a compact body on semi-sprawling legs, big clawed hind feet (thought
+to bound like a jerboa) and a long, thin, tapering tail. Warm grey-brown fur with a buff
+belly (colours conjectural).
 Faces -Y, pivot on the ground.
 
 Usage:
@@ -18,46 +20,68 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mathutils import Vector  # noqa: E402
-import nh_model as nh  # noqa: E402
-import nh_cre_core as cc  # noqa: E402
-import nh_cre_dino as dn  # noqa: E402
+import nh_model as nh  # noqa: E402,F401
+import nh_pal_quad as q  # noqa: E402
+import nh_pal_pillar as P  # noqa: E402
+from nh_pal_quad import Horn  # noqa: E402
+from mathutils import Euler, Vector  # noqa: E402
 
-FUR = (0.32, 0.27, 0.22)
-FUR_LIGHT = (0.55, 0.47, 0.37)
-BELLY = (0.88, 0.80, 0.64)
-STRIPE = (0.16, 0.13, 0.10)
-NOSE = (0.40, 0.24, 0.22)
-INCISOR = (0.90, 0.70, 0.35)
+SPEC = q.Spec(
+    name="Kryptobaatar",
+    length=0.30, shoulder=0.22, hip=0.255, width=0.085, depth=0.08, belly=1.05, arch=0.03,
+    fore_r=0.024, hind_r=0.036, shin=0.6, foot="paw", foot_r=0.024, toes=5, hock=0.45, stride=0.04,
+    neck_len=0.05, neck_angle=20, neck_r=0.07,
+    head_len=0.20, head_w=0.50, head_h=0.40, snout=0.36, snout_r=(0.36, 0.21), snout_tilt=10,
+    jaw=0.6, jaw_r=0.18,
+    ear=0.0, eye=0.0, eye_pos=(0.36, -0.14, 0.17),
+    tail_len=0.42, tail_r=0.018, tail_angle=-12, tail_curl=6,
+    horns=[Horn(base=(0.022, -0.74, -0.22), direction=(0, -0.3, -1), length=0.11, radius=0.024, flat=0.7,
+                color=(0.86, 0.62, 0.30), tip_color=(0.93, 0.74, 0.44))],
+    coat=(0.50, 0.42, 0.33), back=(0.36, 0.29, 0.22), pale=(0.86, 0.78, 0.62), pale_amt=0.85,
+    voxel=0.0055, max_tris=9000, ground=(0.62, 0.52, 0.38),
+)
+
+EAR_IN = (0.42, 0.28, 0.26)
+EAR = dict(x=0.30, y=0.10, z=0.34, r=0.21)     # head-local base and size of the round pinna
 
 
-def make():
-    s = dn.DinoSpec(
-        name="Kryptobaatar",
-        paint=dn.make_paint(FUR, FUR_LIGHT, BELLY, mottle=0.18,
-                            extra=lambda co, n, c: nh.lerp(c, STRIPE, 0.7 * nh.smoothstep(0.85, 0.97, n.z))),
-        hip_y=0.22, hip_z=0.20, body_len=0.48, torso_w=0.15, torso_h=0.14, belly=0.0, chest_dz=0.0,
-        tail_len=0.75, tail_r=0.25, tail_droop=-0.08,
-        neck_len=0.05, neck_rise=0.03, neck_r=0.09, neck_s=0.0,
-        head_rows=[(0.0, 0.0, 0.10, 0.09), (-0.07, -0.01, 0.095, 0.08), (-0.14, -0.03, 0.06, 0.055),
-                   (-0.18, -0.045, 0.035, 0.035), (-0.195, -0.05, 0.0, 0.0)],
-        head_len=0.195, head_h=0.09, head_w=0.10,
-        leg_type="sprawl", leg_r=0.045, toes=5, toe_len=0.035, toe_r=0.009, claw=0.014, stride=0.05,
-        fore="leg", fore_type="sprawl", arm_r=0.04, fore_toes=5, shoulder_dy=0.06,
-        eye_r=0.016, eye_pos=(-0.08, 0.03, 0.8), eye_col=(0.04, 0.03, 0.03),
-        fuzz=0.006, scales=0.0, voxel=0.008, max_tris=9000,
-    )
-    hb = s.head_base
+def _ear_rot(sx):
+    # pinna stands up and back, its open face turned forward and out
+    return Euler((0.35, 0.0, sx * -0.55), "XYZ").to_matrix()
 
-    def crisp(mb, s):
-        for sx in (1, -1):
-            mb.add(nh.ellipsoid((sx * 0.07, hb.y + 0.02, hb.z + 0.08), (0.03, 0.012, 0.032), subdivisions=2), NOSE)
-            p = Vector((sx * 0.01, hb.y - 0.18, hb.z - 0.05))
-            mb.add(cc.curved_cone(p, p + Vector((0, -0.01, -0.015)), p + Vector((0, -0.012, -0.03)), 0.008), INCISOR)
-        mb.add(nh.ellipsoid((0, hb.y - 0.195, hb.z - 0.04), (0.016, 0.01, 0.012), subdivisions=2), NOSE)
-    s.crisp = crisp
-    return s
+
+def extra(b, L):
+    """Neck fill (no crease) and two small, upright, round pinnae (rodent-like)."""
+    P.neck_fill(b, L)
+    k = L.s.head_len
+    for sx in (-1, 1):
+        c = Vector(L.h(sx * EAR["x"], EAR["y"], EAR["z"] + EAR["r"] * 0.6))
+        b.add(nh.ellipsoid(tuple(c), (EAR["r"] * 0.62 * k, EAR["r"] * 0.16 * k, EAR["r"] * 0.7 * k),
+                           rotation=_ear_rot(sx)), L.s.coat)
+
+
+def more(mb, L, surf):
+    """Darker hollow on the front of each pinna, so the ear reads as a cup, not a disc."""
+    k = L.s.head_len
+    for sx in (-1, 1):
+        c = Vector(L.h(sx * EAR["x"], EAR["y"], EAR["z"] + EAR["r"] * 0.6))
+        n = _ear_rot(sx) @ Vector((0, -1, 0))
+        mb.add(nh.ellipsoid(tuple(c + n * EAR["r"] * 0.13 * k + Vector((0, 0, EAR["r"] * 0.06 * k))),
+                            (EAR["r"] * 0.45 * k, EAR["r"] * 0.05 * k, EAR["r"] * 0.52 * k),
+                            rotation=_ear_rot(sx)), EAR_IN)
+    # eyes: dark, set into the skin under a lid, high on the side of the broad skull
+    for sx in (-1, 1):
+        tgt = Vector(L.h(sx * 0.1, -0.20, 0.20))
+        org = tgt + Vector((sx * 2.0, 0, 0.5))
+        at, n = surf.hit(org, tgt - org)
+        nh.eye(mb, at - n * 0.045 * k, n, 0.125 * k, L.s.coat, iris=(0.06, 0.04, 0.03), lid=False)
+    # small, dark nose with nostrils at the tip of the blunt muzzle
+    tip = Vector(L.h(*(L.snout_pt(1.0) + Vector(L.snout_dir()) * 1.0)))
+    at, n = surf.hit(tip, Vector(L.h(*L.snout_pt(0.5))) - tip)
+    r = L.s.snout_r[1] * k
+    mb.add(nh.ellipsoid(tuple(at + Vector((0, 0, r * 0.15))), (r * 0.42, r * 0.16, r * 0.26), subdivisions=2),
+           (0.30, 0.20, 0.18))
 
 
 if __name__ == "__main__":
-    dn.run(make, "Kryptobaatar")
+    q.main(SPEC, extra=extra, more=more)

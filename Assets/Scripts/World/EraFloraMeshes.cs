@@ -502,7 +502,7 @@ namespace NaturalHistory.World
             leafTint = plant.Tint;
             SetSpores(plant);                           // its spore sacs' and cones' colour (EarlyTrees.cs)
             hasCrown = TryColor(plant.crown, out crownColor); // all-pink, red or purple crowns (PlantShapes.cs)
-            switch (plant.form)
+            if (!AddSpeciesCanopy(b, rng, root, s, plant)) switch (plant.form) // species with their own builder first (PlantShapesSpecies.cs)
             {
                 case "Lycopsid":       AddLepidodendron(b, rng, root, s); break;
                 case "Sigillaria":     AddSigillaria(b, rng, root, s); break;
@@ -552,7 +552,7 @@ namespace NaturalHistory.World
             int from = b.VertexCount;
             leafTint = plant.form == "Flower" ? Color.white : plant.Tint; // flowers: the tint is the petal colour
             SetSpores(plant);
-            switch (plant.form)
+            if (!AddGroundSpecies(b, rng, root, size, m, plant)) switch (plant.form) // species with their own shape first (PlantShapesGround.cs)
             {
                 case "GroundFern":     AddShapedGroundFern(b, rng, root, size * 0.09f * m, plant.shape); break;
                 case "Horsetail":      AddShapedHorsetail(b, rng, root, size * 0.09f * m, plant.shape, L(Horsetail)); break; // by shape (EarlyPlantShapes.cs)

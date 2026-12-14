@@ -25,6 +25,7 @@
 - Small paddle-like pectoral flippers (elbow still flexible); tiny hind limbs ~35 cm on a 16 m
   B. isis (~0.02 of length) near the start of the tail; probably a small fluke.
 - No dorsal fin evidence (none modelled).
+- **Face landmarks (2026-12-14):** Face (B. isis/cetoides skulls; restorations): long toothed rostrum; nares about a third back on top; eyes high on the side behind the rostrum under a broad supraorbital shelf, just above the end of the gape; deep lower jaw; no external ears.
 
 ## 6. Surface
 - Smooth whale skin (inferred). Geometry: body, jaw, teeth, flippers, hind limbs, fluke.
@@ -59,3 +60,5 @@
 - 2026-12-12: smooth profile, 32 sides x 100 rings (nh_pal_whale opt-ins), head 0.075 -> 0.085
   with a narrower rostrum, thorax deepest at 0.3 (height/length 0.077 -> 0.084), 8 larger teeth.
   Verdict improved, 2 rounds.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): eyes raised under a supraorbital shelf with lids, forehead/rostrum/jaw sculpt, dorsal slit nostrils, long lip line.

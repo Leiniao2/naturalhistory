@@ -50,3 +50,9 @@ Skeleton (Manatee skeleton display; manatee skeleton with calf): confirms short 
 
 ## Model notes (2026-12-13)
 - Round 1 problems: flippers stuck out sideways like arms (span ~1.4x body width in front view), neck pinch behind the head (seal look from above), tail paddle wider than body on a thin stalk (lollipop), long pale bristles. Fixed: smooth head taper, thicker tail stock (r 0.13 vs 0.10), paddle 0.56 wide (0.8 body width), broad aerofoil flippers hanging down/back, smaller grey bristles, large round nostrils, body depth up (z 0.82 -> 0.88).
+
+## Face (2026-12-14)
+- Face photos: front = underwater head-on (Manatee trichechus manatus latirostris close up underwater, PD) and Captiva Island 7 (CC BY 2.0, head-on from above); side = Trichechus manatus NOAA (PD) and Manatee animal close up head (PD).
+- Landmarks: snout deflected DOWN (trichechid rostrum), broad deep muzzle ~0.75 of head width, horseshoe upper-lip pads hanging below it with a central cleft and radial folds, small lower lip set back underneath, two large nostrils on a raised pad at the top front of the snout, tiny eyes on the side of the head with puckered lids, no ear flaps, muzzle darker than the body.
+- Old model: snout tilted up (underline rising to the tip), muzzle narrower and shelf-like, nostrils mid-face, a vertical dark "mouth" shard, rows of white bristle dots. Face scored 1 (front 1, side 0-1).
+- Rework (head only): front profile rows dropped (z -0.05 -> -0.10 at the tip), muzzle 0.142 x 0.11 centred lower, bigger lip pads (0.078 x 0.082), lower lip, nostril pad with flush nostrils at its top front, forehead saddle, radial muzzle folds, darker muzzle, lid rings, mouth as a dark crescent under the pads, jittered darker bristles. Face now 2 front and side. LOD0 18.2k -> 19.9k tris.

@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_b3_insects_fossil_kit as k  # noqa: E402
 import apis_mellifera as bee  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 VEIN, VEIN_FINE = (0.24, 0.16, 0.09), (0.36, 0.27, 0.16)
 # Xyelid forewing (Xyelidae), in wing lengths as apis_mellifera's: the most complete venation of
@@ -68,11 +69,11 @@ HIND = [  # hindwing: the same plan, simpler; its veins also reach the margin
 ]
 
 P = dict(
-    head_r=0.055, thorax_r=0.065, gaster_r=0.07, gaster_len=0.40, g_start=1.0, rings=7,
-    head=(0.14, 0.10, 0.07), thorax=(0.62, 0.38, 0.16), gaster=(0.55, 0.33, 0.14), band=(0.20, 0.13, 0.08),
-    antenna=(0.12, 0.09, 0.06), ant_len=0.30, ant_curl=0.25, ant_beads=True, mandibles=True,
-    leg=(0.62, 0.48, 0.25), ovipositor=0.07,
-    fore=(0.62, 0.20, -0.08), hind=(0.50, 0.15, 0.16),
+    head_r=0.058, thorax_r=0.068, gaster_r=0.088, gaster_len=0.36, g_start=1.0, rings=7,
+    head=(0.30, 0.18, 0.09), thorax=(0.62, 0.38, 0.16), gaster=(0.58, 0.36, 0.15), band=(0.36, 0.22, 0.11),
+    antenna=(0.30, 0.20, 0.10), ant_len=0.34, ant_curl=0.25, ant_beads=False, mandibles=True,
+    leg=(0.62, 0.48, 0.25), ovipositor=0.15,
+    fore=(0.82, 0.26, -0.08), hind=(0.66, 0.20, 0.16),
     fore_col=k.hymen_wing((0.66, 0.62, 0.50), (0.35, 0.25, 0.14), (0.12, 0.08, 0.05)),
     hind_col=k.hymen_wing((0.72, 0.68, 0.56), (0.35, 0.25, 0.14), (0.72, 0.68, 0.56)),
     clear=True, vein=VEIN, vein_w=0.0020,
@@ -82,6 +83,29 @@ P = dict(
                    vein=VEIN, vein_fine=VEIN_FINE, vein_w=0.0045),
 )
 
+_thread_antenna = k.antenna
+
+
+def xyelid_antenna(mb, root, direction, length, r, col, **kw):
+    """A xyelid's antenna: the third segment long and thick (about 0.4 of the antenna), then a
+    thin many-segmented flagellum. Swapped into the kit only while this script runs."""
+    _thread_antenna(mb, root, direction, length, r, col, **kw)
+    root, d = Vector(root), Vector(direction).normalized()
+    curl = kw.get("curl", 0.25)
+    pts = [root + d * length * t + Vector((0, 0, curl * length * t * t)) for t in (0.0, 0.06, 0.10, 0.25, 0.40, 0.42)]
+    mb.add(nh.tube(pts, [r * 1.3, r * 1.1, r * 1.5, r * 1.7, r * 1.4, r * 0.6], sides=6), col)
+
+
+_tapered_abdomen = k.abdomen
+
+
+def blunt_abdomen(y0, y1, r0, r1, *a, **kw):
+    """A sawfly's abdomen: a broad cylinder that rounds off bluntly (not a wasp's tapering cone)."""
+    return _tapered_abdomen(y0, y1, r0, max(r1, r0 * 0.62), *a, **kw)
+
+
 if __name__ == "__main__":
+    k.antenna = xyelid_antenna
+    k.abdomen = blunt_abdomen
     nh.run(lambda: k.hymenopteran("Triassoxyela", P), "Triassoxyela", background=(0.20, 0.28, 0.18),
            views=((35, 30), (0, 80), (-90, 8)))

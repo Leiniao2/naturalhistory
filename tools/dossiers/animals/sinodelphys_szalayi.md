@@ -1,0 +1,29 @@
+# Sinodelphys szalayi (dossier)
+
+1. **Identity**: *Sinodelphys szalayi* Luo et al., 2003. Described as the oldest metatherian, but **Bi et al. 2018
+   (Nature 558: 390) reinterpreted it as an early eutherian**, close to Eomaia/Ambolestes (Wikipedia follows this).
+   Look-alike: small opossum / tree shrew.
+2. **Age**: ~125 Ma, Early Cretaceous (Barremian-Aptian), Yixian Fm., Liaoning. Game Cretaceous OK.
+3. **Size**: ~15 cm total, ~30 g (Wikipedia). sizeCm 15 OK.
+4. **Sexes**: unknown (single specimen CAGS00-IG03).
+5. **Body plan**: long low body, head ~1/4 of head-body with a pointed snout; short limbs with scansorial (climbing)
+   hands/feet and curved claws (Luo et al. 2003; refs/05-06 ZooKeys foot/hand drawings); tail long (~head-body,
+   from the fur/tail impression; Eomaia comparison); small rounded ears (inferred).
+6. **Surface**: fur halo preserved (refs/01-04).
+7. **Colour**: unknown; fur impression brownish (preservation). Model grey with paler belly (inferred, as Eomaia
+   restorations).
+8. **Posture/movement**: scansorial quadruped. mapStyle Ground, mapLegs 2, mapHip 0.28 OK.
+9. **Ecology**: insectivore in Jehol forests.
+10. **References** ($S/sinodelphys_szalayi/refs, refs_eomaia): refs/01-04 holotype slabs and MNHN cast (dorsolateral,
+    fur outline); refs/05-06 ZooKeys 465 foot and wrist drawings (skeleton detail); refs_eomaia/01 Eomaia life
+    restoration (side, independent artist); refs_eomaia/04 Eomaia outline drawing (side); refs_eomaia/02,03,05,06
+    Eomaia fossils (second angle). No front or top life view found; inferred.
+11. **Data problems**: group "Early metatherian" -> **"Eutherian mammal"** (fixed; Bi et al. 2018); description
+    sentence on metatherian teeth rewritten (en + 9 langs), portrait prompt, newspecies copies.
+    **Open**: evolution.json still routes the metatherian line through it (repenomamus -> sinodelphys grants "pouch";
+    sinodelphys -> didelphodon_vorax and -> thylacosmilus_atrox), and tools/evolution/requirements_4.py has the same
+    edges. Re-rooting the metatherian line (e.g. via didelphodon_vorax) is a design change left to the user.
+
+## Model notes (2026-12-13)
+r0: leggy (belly clearance 0.50 of height), tail hooked down into the ground. r2: shoulder 0.30->0.25, hip
+0.34->0.28, wider/deeper torso, tail raised (angle 12, curl -45), slightly larger ears. 10280 tris (unchanged).

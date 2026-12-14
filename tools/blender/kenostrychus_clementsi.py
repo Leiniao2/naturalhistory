@@ -39,7 +39,7 @@ R0 = 0.052
 
 
 def wave_x(y):
-    return 0.07 * math.sin(y * 6.0)
+    return 0.0  # straight at rest: the bend comes from the wriggle on the map (mapUndulate)
 
 
 def build():

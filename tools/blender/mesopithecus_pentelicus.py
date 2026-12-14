@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 import bmesh
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -48,7 +48,8 @@ NAIL = (0.10, 0.09, 0.09)
 # key points (model units ~ metres for a 50 cm head-body animal)
 SHOULDER_Y, HIP_Y = -0.13, 0.14
 HEAD_C = Vector((0, -0.245, 0.375))   # cranium centre
-FACE_Y = -0.288                       # the flat face plane
+MAX_TRIS = 9000
+HEAD_TRIS = 4000
 
 
 def egg_trunk():
@@ -140,21 +141,127 @@ def leg_hind(b, x, stride, nails):
     b.add(nh.tube([tuple(t0), tuple(t1)], [0.006, 0.005], sides=6), HAND)
 
 
+def h(x, y, z):
+    """Head-local point (origin HEAD_C, -y forward) to model space."""
+    return (HEAD_C.x + x, HEAD_C.y + y, HEAD_C.z + z)
+
+
+# Langur face landmarks, head-local, measured on grey langur photos (front: Udaipur head and
+# S. dussumieri female; side: "Hanuman Langur side view") scaled to a 0.10 head width:
+# eyes 0.27 head-width apart, eye diameter 0.09 head width; nose 0.016 below the eyes and
+# 0.027 ahead of them; mouth 0.034 and chin 0.046 below the eyes; ear centre 0.057 behind.
+EYE = Vector((0.0145, -0.041, -0.002))
+EYE_R = 0.0068
+
+
 def head(b):
-    c = HEAD_C
-    b.add(nh.tube([(0, -0.170, 0.330), (0, -0.200, 0.348), (0, -0.228, 0.362)], [0.040, 0.037, 0.036], sides=14,
+    b.add(nh.tube([(0, -0.170, 0.330), (0, -0.200, 0.348), (0, -0.228, 0.360)], [0.040, 0.037, 0.035], sides=14,
                   scale_xy=(1.0, 0.95)), COAT)                                                        # short neck
-    b.add(nh.ellipsoid(tuple(c), (0.046, 0.050, 0.047), subdivisions=4), COAT)                       # round cranium
-    b.add(nh.ellipsoid((0, -0.268, 0.352), (0.040, 0.030, 0.034), subdivisions=3), COAT)             # cheeks / jaws
-    b.add(nh.ellipsoid((0, -0.290, 0.350), (0.024, 0.018, 0.022), subdivisions=3), FACE)             # short muzzle
-    b.add(nh.ellipsoid((0, -0.305, 0.352), (0.014, 0.010, 0.012), subdivisions=2), FACE)             # nose / lips
-    b.add(nh.ellipsoid((0, -0.290, 0.332), (0.018, 0.016, 0.011), subdivisions=2), FACE)             # chin
-    b.add(nh.tube([(-0.030, -0.280, 0.384), (0, -0.292, 0.387), (0.030, -0.280, 0.384)], [0.0075, 0.0085, 0.0075],
-                  sides=8), FACE)                                                                     # brow ridge
-    b.add(nh.ellipsoid((0, -0.283, 0.371), (0.031, 0.010, 0.014), subdivisions=3), FACE)             # eye area
+    # rounded braincase, a little longer than wide, highest above the ears
+    b.add(nh.ellipsoid(h(0, 0.006, 0.006), (0.043, 0.050, 0.039), subdivisions=4), COAT)
+    # low crown crest of fur swept back (langur cap)
+    b.add(nh.ellipsoid(h(0, 0.010, 0.036), (0.026, 0.040, 0.016), subdivisions=3), COAT)
+    # flat face plate: forehead to upper lip, a forward-facing shield
+    b.add(nh.ellipsoid(h(0, -0.026, -0.010), (0.029, 0.020, 0.036), subdivisions=4), FACE)
+    # brow ridge: a bar over both orbits, overhanging the eyes, highest at the middle
+    b.add(nh.tube([h(-0.027, -0.036, 0.006), h(-0.013, -0.045, 0.011), h(0, -0.0455, 0.010),
+                   h(0.013, -0.045, 0.011), h(0.027, -0.036, 0.006)],
+                  [0.004, 0.0062, 0.0058, 0.0062, 0.004], sides=10, scale_xy=(1.0, 0.75)), FACE)
+    # short, rounded muzzle: the snout from below the eyes to the nose and upper lip
+    b.add(nh.ellipsoid(h(0, -0.044, -0.026), (0.0150, 0.0155, 0.0145), subdivisions=3), FACE)
+    b.add(nh.ellipsoid(h(0, -0.059, -0.022), (0.0075, 0.005, 0.0050), subdivisions=3), FACE)        # nose pad
+    b.add(nh.ellipsoid(h(0, -0.057, -0.030), (0.0145, 0.008, 0.0058), subdivisions=3), FACE)        # upper lip
+    b.add(nh.ellipsoid(h(0, -0.052, -0.038), (0.0130, 0.0085, 0.0062), subdivisions=3), FACE)        # lower lip
+    b.add(nh.ellipsoid(h(0, -0.039, -0.045), (0.013, 0.012, 0.0085), subdivisions=3), FACE)         # receding chin
+    # jaws and furred throat back into the neck (pale beard under the chin)
+    b.add(nh.ellipsoid(h(0, -0.016, -0.036), (0.032, 0.034, 0.022), subdivisions=3), COAT)
     for sx in (-1, 1):
-        b.add(nh.ellipsoid((sx * 0.040, -0.268, 0.352), (0.016, 0.020, 0.026), subdivisions=2), PALE)   # cheek fringe
-        b.add(nh.ellipsoid((sx * 0.049, -0.236, 0.381), (0.0065, 0.012, 0.015), subdivisions=2), FACE)  # small ears
+        # cheekbones under the eyes, then the pale cheek fringe sweeping back and out
+        b.add(nh.ellipsoid(h(sx * 0.020, -0.035, -0.016), (0.012, 0.012, 0.013), subdivisions=3), FACE)
+        b.add(nh.ellipsoid(h(sx * 0.032, -0.006, -0.021), (0.0125, 0.030, 0.019), subdivisions=3), PALE)
+        # small dark ears, upright on the side of the head, a little above eye level
+        ear = nh.ellipsoid((0, 0, 0), (0.0050, 0.0105, 0.0155), subdivisions=3)
+        nh.transform(ear, Matrix.Rotation(math.radians(sx * 32), 4, "Z"))
+        nh.transform(ear, Matrix.Translation(Vector(h(sx * 0.042, 0.007, 0.009))))
+        b.add(ear, FACE)
+
+
+def carve(bm):
+    """Sculpts the face on the fused surface: orbits sunk under the brow, nostrils, the mouth line."""
+    for v in bm.verts:
+        q = v.co - HEAD_C
+        if q.y > -0.02 or abs(q.x) > 0.05 or abs(q.z) > 0.06:
+            continue
+        d = 0.0
+        for sx in (-1, 1):
+            r2 = ((q.x - sx * EYE.x) / 0.0108) ** 2 + ((q.z - EYE.z) / 0.0098) ** 2
+            if r2 < 1.0 and q.y < -0.030:
+                d = max(d, 0.0042 * (1.0 - r2) ** 1.3)
+        for sx in (-1, 1):
+            r2 = ((q.x - sx * 0.0042) / 0.0030) ** 2 + ((q.z + 0.0235) / 0.0024) ** 2
+            if r2 < 1.0 and q.y < -0.055:
+                d = max(d, 0.0022 * (1.0 - r2))
+        if q.y < -0.045 and abs(q.x) < 0.016:
+            zc = -0.0340 - 0.0055 * (q.x / 0.016) ** 2
+            t = abs(q.z - zc) / 0.0018
+            if t < 1.0:
+                d = max(d, 0.0022 * (1.0 - t * t) * (1.0 - (abs(q.x) / 0.016) ** 4))
+        if d > 0:
+            v.co -= v.normal * d
+    bm.normal_update()
+
+
+def fuse_fine(b, voxel, smooth, max_tris, head_tris, keep=0.065):
+    """Like MeshBuilder.fuse, but the decimation spares the head (within `keep` of HEAD_C) so the
+    face keeps its detail while the body is thinned. Colours are repainted later, so none are kept."""
+    import bpy
+    src = b.bm
+    mesh = bpy.data.meshes.new("_ff_src")
+    src.to_mesh(mesh)
+    obj = bpy.data.objects.new("_ff_src", mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    rem = obj.modifiers.new("remesh", "REMESH")
+    rem.mode, rem.voxel_size, rem.adaptivity = "VOXEL", voxel, 0.0
+    sm = obj.modifiers.new("smooth", "SMOOTH")
+    sm.factor, sm.iterations = 0.5, smooth
+    dg = bpy.context.evaluated_depsgraph_get()
+    m2 = bpy.data.meshes.new_from_object(obj.evaluated_get(dg))
+    o2 = bpy.data.objects.new("_ff_dec", m2)
+    bpy.context.scene.collection.objects.link(o2)
+    vg = o2.vertex_groups.new(name="head")
+    for v in m2.vertices:
+        d = (v.co - HEAD_C).length
+        vg.add([v.index], 1.0 - nh.smoothstep(keep * 0.75, keep, d), "REPLACE")
+    n = sum(len(p.vertices) - 2 for p in m2.polygons)
+    nhead = sum(len(p.vertices) - 2 for p in m2.polygons
+                if (m2.vertices[p.vertices[0]].co - HEAD_C).length < keep * 0.85)
+    # pass 1 thins everything evenly so the head keeps about head_tris; pass 2 thins the rest
+    # of the body (the head is spared by the vertex group) down to the whole budget
+    r1 = min(1.0, head_tris / max(nhead, 1))
+    d1 = o2.modifiers.new("dec1", "DECIMATE")
+    d1.decimate_type, d1.ratio = "COLLAPSE", r1
+    d2 = o2.modifiers.new("dec2", "DECIMATE")
+    d2.decimate_type = "COLLAPSE"
+    d2.vertex_group, d2.invert_vertex_group, d2.vertex_group_factor = "head", True, 1.0
+    d2.ratio = min(1.0, max_tris / max(n * r1, 1))
+    dg.update()
+    ev = o2.evaluated_get(dg).data
+    nh2 = sum(len(p.vertices) - 2 for p in ev.polygons
+              if (ev.vertices[p.vertices[0]].co - HEAD_C).length < keep * 0.85)
+    print(f"fuse_fine: remeshed {n} tris, head {nhead} -> {nh2}, total {sum(len(p.vertices) - 2 for p in ev.polygons)}")
+    out = bmesh.new()
+    out.from_mesh(o2.evaluated_get(dg).to_mesh())
+    o2.evaluated_get(dg).to_mesh_clear()
+    for o, me in ((o2, m2), (obj, mesh)):
+        bpy.data.objects.remove(o)
+        bpy.data.meshes.remove(me)
+    out.loops.layers.color.new("Col")
+    for f in out.faces:
+        f.smooth = True
+    src.free()
+    b.bm = bmesh.new()
+    b.col = b.bm.loops.layers.color.new("Col")
+    return out
 
 
 def tail(b):
@@ -180,20 +287,61 @@ def paint(co, n):
         c = nh.lerp(c, TAIL_TIP, nh.smoothstep(0.30, 0.62, co.y) * 0.8)
     # dark hands and feet
     c = nh.lerp(c, HAND, 1.0 - nh.smoothstep(0.045, 0.085, co.z))
-    # head: paler grey crown and a pale fringe framing a large dark bare face (brows to chin)
-    d = Vector(co) - HEAD_C
-    if co.y < -0.19 and d.length < 0.095 and co.z > 0.30:
-        c = nh.lerp(c, PALE, 0.18 * nh.smoothstep(-0.19, -0.22, co.y))
-        r = math.hypot(co.x * 0.95, (co.z - 0.364) * 0.9)
-        fringe = nh.smoothstep(0.026, 0.036, r) * nh.smoothstep(-0.245, -0.27, co.y)
-        c = nh.lerp(c, PALE, 0.45 * fringe)
-        face = (1.0 - nh.smoothstep(0.031, 0.038, r)) * nh.smoothstep(-0.258, -0.272, co.y)
-        c = nh.lerp(c, FACE, face)
-    # ears: bare dark skin
-    if abs(co.x) > 0.046 and -0.25 < co.y < -0.222 and co.z > 0.366:
-        c = nh.lerp(c, FACE, 0.85)
+    # head: paler crown and a pale fringe framing a dark bare face (brow to chin), dark ears
+    q = Vector(co) - HEAD_C
+    if q.length < 0.075 and q.y < 0.045 and co.z > 0.30:
+        c = nh.lerp(c, PALE, 0.30 * nh.smoothstep(0.01, 0.04, q.z) * nh.smoothstep(0.04, 0.0, q.y))
+        fr = nh.smoothstep(-0.005, -0.030, q.y) * (1.0 - nh.smoothstep(0.02, 0.04, q.z))
+        c = nh.lerp(c, PALE, 0.55 * fr)
+        hw = 0.0255 - 0.010 * nh.smoothstep(-0.012, -0.046, q.z)
+        top = 0.0135 - 0.012 * (q.x / 0.026) ** 2
+        r = max(abs(q.x) / hw, (q.z - top) / 0.003 + 1.0 if q.z > top - 0.003 else 0.0,
+                (-0.051 - q.z) / 0.004 + 1.0 if q.z < -0.047 else 0.0)
+        bare = (1.0 - nh.smoothstep(0.85, 1.05, r)) * nh.smoothstep(-0.024, -0.032, q.y)
+        c = nh.lerp(c, FACE, bare)
+        # dark brow hairs just above the brow ridge, fading into the pale crown
+        brow = nh.smoothstep(0.030, 0.020, abs(q.x)) * nh.smoothstep(-0.028, -0.040, q.y) * \
+            nh.smoothstep(0.024, 0.014, q.z) * nh.smoothstep(0.008, 0.013, q.z)
+        c = nh.lerp(c, BACK, 0.75 * brow)
+        er = math.hypot((q.y - 0.007) / 0.0115, (q.z - 0.009) / 0.0165)
+        if abs(q.x) > 0.039 and er < 1.0:
+            c = nh.lerp(c, FACE, 0.9 * (1.0 - nh.smoothstep(0.75, 1.0, er)))
     g = noise.noise(Vector(co) * 90.0)
     return nh.lerp(c, PALE if g > 0 else BACK, min(0.18, abs(g) * 0.25))
+
+
+def face_details(mb, tree):
+    """Eyes set in the orbits (mostly brown iris, as in langurs), upper lids, nostrils, mouth line."""
+    for sx in (-1, 1):
+        c = Vector(h(sx * EYE.x, EYE.y, EYE.z))
+        loc, _n, _i, _d = tree.ray_cast(c + Vector((0, 0.02, 0)), Vector((0, -1, 0)))
+        if loc is not None:
+            c.y = loc.y + EYE_R * 0.58
+        look = Vector((sx * 0.12, -1, 0.02)).normalized()
+        mb.add(nh.ellipsoid(tuple(c), (EYE_R, EYE_R * 0.9, EYE_R * 0.86), subdivisions=3), (0.07, 0.05, 0.04))
+        mb.add(nh.ellipsoid(tuple(c + look * EYE_R * 0.62), (EYE_R * 0.78, EYE_R * 0.42, EYE_R * 0.74),
+                            subdivisions=2), (0.25, 0.12, 0.05))                                       # iris
+        mb.add(nh.ellipsoid(tuple(c + look * EYE_R * 0.86), (EYE_R * 0.30, EYE_R * 0.2, EYE_R * 0.30),
+                            subdivisions=2), (0.01, 0.01, 0.01))                                       # pupil
+        mb.add(nh.ellipsoid(tuple(c + look * EYE_R * 0.92 + Vector((sx * 0.0012, 0, 0.0017))),
+                            (EYE_R * 0.13,) * 3, subdivisions=1), (0.95, 0.95, 0.92))                # catchlight
+        lid = [Vector(h(sx * (EYE.x - EYE_R * 1.05), 0, EYE.z + 0.0012)),
+               Vector(h(sx * EYE.x, 0, EYE.z + EYE_R * 0.74)),
+               Vector(h(sx * (EYE.x + EYE_R * 1.05), 0, EYE.z + 0.0008))]
+        for p in lid:
+            p.y = c.y - EYE_R * 0.60
+        mb.add(nh.tube([tuple(p) for p in lid], [0.0012, 0.0022, 0.0012], sides=8), FACE)
+        # nostrils: small dark slits on the front of the nose pad, angled down and out
+        hit, n, _i, _d = tree.find_nearest(Vector(h(sx * 0.0042, -0.066, -0.0235)))
+        nos = nh.ellipsoid((0, 0, 0), (0.0020, 0.0010, 0.0013), subdivisions=2)
+        nh.transform(nos, Matrix.Rotation(math.radians(sx * 35), 4, "Y"))
+        nh.transform(nos, Matrix.Translation(hit - n * 0.0003))
+        mb.add(nos, (0.02, 0.02, 0.02))
+    line = []
+    for t in (-1, -0.6, -0.25, 0, 0.25, 0.6, 1):
+        hit, n, _i, _d = tree.find_nearest(Vector(h(t * 0.0145, -0.065, -0.0340 - 0.0055 * t * t)))
+        line.append(tuple(hit - n * 0.0004))
+    mb.add(nh.tube(line, [0.0006, 0.0009, 0.0011, 0.0011, 0.0011, 0.0009, 0.0006], sides=6), (0.03, 0.025, 0.025))
 
 
 def build():
@@ -209,18 +357,13 @@ def build():
     leg_hind(b, x, -0.040, nails)
     head(b)
     tail(b)
-    fused = b.fuse(voxel=0.0032, smooth=8, smooth_factor=0.5, max_tris=8600)
+    fused = fuse_fine(b, voxel=0.0024, smooth=6, max_tris=MAX_TRIS, head_tris=HEAD_TRIS)
     fused.normal_update()
+    carve(fused)
     tree = BVHTree.FromBMesh(fused)
     mb = nh.MeshBuilder()
     mb.add(fused, paint)
-    # forward-facing eyes set into the flat face under the brow
-    for sx in (-1, 1):
-        o = Vector((sx * 0.016, -0.25, 0.372))
-        loc, nrm, _i, _d = tree.ray_cast(o, Vector((sx * 0.25, -1, 0.05)).normalized())
-        if loc is None:
-            loc, nrm, _i, _d = tree.find_nearest(o)
-        nh.eye(mb, loc, nrm, 0.0072, FACE, iris=(0.36, 0.22, 0.08), forward=(0, -1, 0))
+    face_details(mb, tree)
     for tip, d in nails:
         mb.add(nh.ellipsoid(tuple(tip + d * 0.002 + Vector((0, 0, 0.002))), (0.0035, 0.004, 0.0018), subdivisions=1),
                NAIL, alpha=nh.HORN_ALPHA)

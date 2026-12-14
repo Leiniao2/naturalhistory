@@ -2478,7 +2478,7 @@
         {
             "model": "Models/Species/GreatRedSedge",
             "share": 0.5040000081062317,
-            "body": 0.8059999942779541
+            "body": 0.497
         },
         {
             "model": "Models/Species/GreenIguana",
@@ -4228,7 +4228,7 @@
         {
             "model": "Models/Species/PeaAphid",
             "share": 0.5699999928474426,
-            "body": 0.8270000219345093
+            "body": 0.737
         },
         {
             "model": "Models/Species/PectenMaximus",
@@ -5663,7 +5663,7 @@
         {
             "model": "Models/Species/Triamyxa",
             "share": 0.628000020980835,
-            "body": 0.8159999847412109
+            "body": 0.748
         },
         {
             "model": "Models/Species/TriarthrusEatoni",
@@ -5673,7 +5673,7 @@
         {
             "model": "Models/Species/Triassoxyela",
             "share": 0.4729999899864197,
-            "body": 0.8370000123977661
+            "body": 0.784
         },
         {
             "model": "Models/Species/Tribrachidium",

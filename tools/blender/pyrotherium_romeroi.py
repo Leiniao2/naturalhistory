@@ -14,6 +14,7 @@ Usage:
 Output: Assets/Resources/Models/Species/PyrotheriumRomeroi.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -31,7 +32,7 @@ SPEC = q.Spec(
     fore_r=0.09, hind_r=0.1, shin=0.85, foot="pad", foot_r=0.09, hock=0.0, stride=0.07,
     neck_len=0.14, neck_angle=12, neck_r=0.18,
     head_len=0.46, head_w=0.36, head_h=0.42, snout=0.6, snout_r=(0.3, 0.2), snout_tilt=24, head_tilt=8, jaw=1.0, jaw_r=0.18,
-    ear=0.14, ear_shape="round", ear_angle=40, eye=0.05, eye_pos=(0.34, -0.2, 0.14),
+    ear=0.17, ear_shape="round", ear_angle=40, eye=0.045, eye_pos=(0.34, -0.2, 0.14),
     tail_len=0.25, tail_r=0.035, tail_angle=-65, tail_tuft=0.03,
     horns=[
         Horn(base=(0.09, -0.8, -0.4), direction=(0.06, -1, -0.6), length=0.42, radius=0.06, flat=1.7, color=IVORY),
@@ -39,6 +40,12 @@ SPEC = q.Spec(
     ],
     coat=(0.48, 0.46, 0.43), back=(0.38, 0.36, 0.34), pale=(0.58, 0.55, 0.51), pale_amt=0.6, skin=0.25, fur=0.2,
     voxel=0.015, max_tris=15000, ground=(0.50, 0.47, 0.32),
+    # face pass 2026-12-14 (nh_pal_quad opt-in face params; Bogdanov and Deseado restorations, skulls;
+    # proboscidean-like face): small deep eyes under a heavy brow on a domed forehead, a short
+    # drooping proboscis with a disc tip and front nostrils (species script), lips under it, cupped
+    # round ears
+    eye_style="set", eye_sink=0.45, lid=0.25, iris=(0.15, 0.1, 0.06), brow=0.7, cheek=0.1,
+    lip=0.012, lip_r=0.05, lip_corner=0.0, face_res=1, ear_cup=0.35, ear_w=0.6, ear_turn=15,
 )
 
 
@@ -46,10 +53,36 @@ def trunk(b, L):
     k = SPEC.head_len
     p0 = L.h(*Vector(L.snout_pt(0.7)))
     tip = Vector(L.snout_pt(1.0))
-    pts = [p0, L.h(tip.x, tip.y - 0.12, tip.z + 0.0), L.h(tip.x, tip.y - 0.2, tip.z - 0.2),
-           L.h(tip.x, tip.y - 0.2, tip.z - 0.34)]
+    pts = [p0, L.h(tip.x, tip.y - 0.12, tip.z + 0.0), L.h(tip.x, tip.y - 0.2, tip.z - 0.18),
+           L.h(tip.x, tip.y - 0.3, tip.z - 0.3)]
     b.add(nh.tube(pts, [0.17 * k, 0.13 * k, 0.11 * k, 0.1 * k], sides=14), SPEC.coat)   # short drooping trunk
+    # face: the trunk ends in a flared disc facing forward-down; domed forehead; chin between the tusks
+    t = trunk_tip(L)
+    b.add(nh.ellipsoid(L.h(*t), (0.12 * k, 0.07 * k, 0.11 * k), rotation=_tip_rot()), SPEC.coat)
+    b.add(nh.ellipsoid(L.h(0, -0.08, 0.26), (0.3 * k, 0.3 * k, 0.14 * k)), SPEC.coat)
+    b.add(nh.ellipsoid(L.h(0, -0.7, -0.55), (0.1 * k, 0.12 * k, 0.08 * k)), SPEC.coat)
     columnar_legs(b, L)
+
+
+def trunk_tip(L):
+    """Head-local centre of the trunk's tip disc."""
+    tip = Vector(L.snout_pt(1.0))
+    return Vector((0, tip.y - 0.34, tip.z - 0.34))
+
+
+def _tip_rot():
+    """The tip disc faces forward and down at 45 degrees (head-local, before the head pitch)."""
+    from mathutils import Matrix
+    return Matrix.Rotation(math.radians(-45), 3, "X")
+
+
+def nostrils(mb, L, surf):
+    """Two dark nostril openings on the face of the trunk's tip disc."""
+    k = SPEC.head_len
+    n = Vector((0, -0.707, -0.707))
+    for sx in (-1, 1):
+        p = trunk_tip(L) + n * 0.065 + Vector((sx * 0.045, 0, 0))
+        mb.add(nh.ellipsoid(L.h(*p), (0.025 * k, 0.025 * k, 0.03 * k)), (0.04, 0.03, 0.03))
 
 
 def columnar_legs(b, L):
@@ -71,4 +104,4 @@ def columnar_legs(b, L):
 
 
 if __name__ == "__main__":
-    q.main(SPEC, extra=trunk)
+    q.main(SPEC, extra=trunk, more=nostrils)

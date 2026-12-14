@@ -32,15 +32,17 @@ SPEC = q.Spec(
     fore_r=0.052, hind_r=0.064, shin=0.8, foot="web", foot_r=0.055, hock=0.15, stride=0.08,
     neck_len=0.22, neck_angle=8, neck_r=0.11,
     head_len=0.34, head_w=0.32, head_h=0.27, snout=1.3, snout_r=(0.23, 0.14), snout_flat=1.05, snout_tilt=0,
-    jaw=0.95, jaw_r=0.16, ear=0.06, ear_shape="round", eye=0.06, eye_pos=(0.22, -0.2, 0.26), eye_up=True,
+    jaw=0.95, jaw_r=0.16, ear=0.06, ear_shape="round", eye=0.095, eye_pos=(0.2, -0.22, 0.24), eye_up=True,
     nose_col=(0.12, 0.1, 0.09),
     tail_len=0.9, tail_r=0.09, tail_angle=-6, tail_curl=-6,
-    horns=[Horn(base=(0.13, -1.1, -0.18), direction=(0.1, -0.1, -1), length=0.08, radius=0.022,
-                color=(0.9, 0.86, 0.75)),
-           Horn(base=(0.13, -1.45, -0.15), direction=(0.1, -0.1, -1), length=0.07, radius=0.02,
-                color=(0.9, 0.86, 0.75))],
     coat=(0.33, 0.30, 0.25), back=(0.22, 0.21, 0.18), pale=(0.58, 0.53, 0.44), pale_amt=0.8, skin=0.3, fur=0.5,
     voxel=0.012, max_tris=12000, ground=(0.36, 0.42, 0.28),
+    # face rework 2026-12-14 (nh_pal_quad opt-in face fields + teeth() below): archaeocete face (Ambulocetus
+    # skull / Melbourne mount, Thewissen restorations; crocodile-like ambusher): a long toothed snout with
+    # an interlocking tooth row, eyes high on the head under a brow, tiny ears, nostrils at the tip
+    eye_style="set", eye_sink=0.35, lid=0.15, iris=(0.12, 0.09, 0.05), brow=0.9,
+    nose_pad=0.5, nostrils=0.3, nostril_style="slit", nostril_z=0.35, nostril_spread=0.9,
+    lip=0.01, lip_corner=-0.25, lip_col=(0.23, 0.21, 0.17), face_res=1, ear_cup=0.4, ear_turn=10,
 )
 
 
@@ -63,5 +65,27 @@ def extra(b, L):
             b.add(q.nh.ellipsoid((tx, ty, 0.026), (0.026, 0.08, 0.026), rotation=Matrix.Rotation(-a, 3, "Z")), c)
 
 
+def teeth(mb, L, surf, n=7, size=0.045, f0=0.25):
+    """A row of conical teeth along each side of the mouth line (archaeocete snout): cones hanging
+    from the upper lip edge, placed on the skin by casting inward from the side."""
+    s, k = L.s, L.s.head_len
+    lp = q.lip_points(L)
+    for i in range(n):
+        f = f0 + (0.97 - f0) * i / (n - 1)
+        p = q.Vector(L.snout_pt(f)) + q.Vector((0, 0, -q._snout_r_at(s, f) * s.lip_z))
+        for sx in (-1, 1):
+            out = L.hv(sx, 0, -0.25)
+            tgt = q.Vector(L.h(sx * q._snout_r_at(s, f) * s.snout_flat * 0.5, p.y, p.z))
+            hit, n_ = surf.hit(tgt + out * 1.0, -out)
+            ln = size * k * (1.25 if i in (n - 2,) else 1.0)
+            base = hit - n_ * ln * 0.25 + L.hv(0, 0, 1) * ln * 0.1
+            tip = base + L.hv(sx * 0.15, 0, -1) * ln
+            mb.add(q.nh.tube([tuple(base), tuple(tip)], [ln * 0.32, 0.0], sides=6), (0.9, 0.86, 0.75))
+
+
+def more(mb, L, surf):
+    teeth(mb, L, surf, 9, 0.05, 0.2)
+
+
 if __name__ == "__main__":
-    q.main(SPEC, extra=extra)
+    q.main(SPEC, extra=extra, more=more)

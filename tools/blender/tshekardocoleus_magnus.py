@@ -36,109 +36,132 @@ LEG = (0.40, 0.24, 0.12)
 LEG_DARK = (0.20, 0.11, 0.05)
 EYE = (0.04, 0.03, 0.03)
 
-BASE = 0.05                       # underside of the body above the ground
-EL_Y0, EL_LEN, EL_W = -0.17, 0.76, 0.165
-EL_Z = BASE + 0.05
+BASE = 0.045                      # underside of the body above the ground
+EL_Y0, EL_LEN, EL_W = -0.20, 0.80, 0.17
+EL_ZB, EL_H = BASE + 0.085, 0.105     # elytral shell: centre line height, crown height above it
+CELLS_X, CELLS_Y = 8, 26              # window cells per elytron: rows across, cells along
+SUB = 2                               # grid vertices per cell (centre one sunk = a window pit)
+
+
+def _el_r(t):        # half-width of one elytron along its length: long, parallel, pointed tip
+    return EL_W * max(0.05, 1.0 - t ** 2.6) ** 0.55 * (0.93 + 0.07 * math.sin(math.pi * min(1.0, t * 1.8)))
+
+
+def _el_h(t):
+    return EL_H * max(0.10, 1.0 - t ** 3.0) ** 0.5 * (0.90 + 0.10 * math.sin(math.pi * min(1.0, t * 1.5)))
+
+
+def _gap(t):         # elytra meet at the suture, a narrow gap opening only toward the tips
+    return 0.003 + 0.014 * t ** 3
+
+
+def _el_pos(side, t, f, sink=0.0):
+    """Point on one convex elytron: f 0 at the suture .. 1 at the lateral edge, wrapping down
+    over the flank (epipleuron). sink pushes the point into the shell (window pits)."""
+    th = math.radians(2 + 104 * f)
+    r, h = _el_r(t) * (1 - sink), _el_h(t) * (1 - sink)
+    return Vector((side * (_gap(t) + r * math.sin(th)), EL_Y0 + EL_LEN * t, EL_ZB + h * math.cos(th)))
 
 
 def elytron(side):
-    """One elytron: a flat slab, its inner edge on the midline at the base and drifting
-    outward toward the tip (the elytra don't close), plus rows of cells: raised ribs
-    along it with dark pits between."""
-    parts = []
-    n = 24
-
-    def inner(t):              # x of the inner margin along the elytron (t 0 base .. 1 tip)
-        return 0.004 + 0.035 * t * t
-
-    def outer(t):
-        return inner(t) + EL_W * max(0.0, 1.0 - t ** 5) ** 0.5 * (0.88 + 0.12 * math.sin(math.pi * min(1.0, t * 1.6))) + 0.002
-
-    outline = []
-    for k in range(n + 1):
-        t = k / n
-        outline.append((side * outer(t), EL_Y0 + EL_LEN * t, 0.0))
-    for k in range(n, -1, -1):
-        t = k / n
-        outline.append((side * inner(t), EL_Y0 + EL_LEN * t, 0.0))
-    slab = nh.flat_panel(outline, 0.008)
-    for v in slab.verts:
-        u = abs(v.co.x) / (EL_W + 0.04)
-        v.co.z += EL_Z - 0.02 * u * u                # flat, bending down to the outer edge
-    parts.append((slab, ELYTRON))
-
-    # ribs and pits: 5 rows of cells
-    rows = 5
-    for r in range(rows + 1):
-        f = r / rows
-        pts = []
-        for k in range(14):
-            t = 0.03 + 0.92 * k / 13
-            x = inner(t) + (outer(t) - inner(t)) * (0.08 + 0.84 * f)
-            u = x / (EL_W + 0.04)
-            pts.append(Vector((side * x, EL_Y0 + EL_LEN * t, EL_Z + 0.006 - 0.02 * u * u)))
-        parts.append((nh.tube(pts, [0.006] * len(pts), sides=4, scale_xy=(1.0, 0.5)), RIB))
-    for r in range(rows):
-        f = (r + 0.5) / rows
-        for k in range(12):
-            t = 0.07 + 0.86 * k / 11
-            x = inner(t) + (outer(t) - inner(t)) * (0.08 + 0.84 * f)
-            u = x / (EL_W + 0.04)
-            parts.append((nh.uv_ellipsoid((side * x, EL_Y0 + EL_LEN * t, EL_Z + 0.004 - 0.02 * u * u),
-                                          (0.009, 0.020, 0.003), 6, 3), PIT))
-    return parts
+    """One elytron as a curved, solid shell (sub-cylindrical body, Ponomarenko 2000) with a
+    grid of window punctures: CELLS_X x CELLS_Y cells whose centres are sunk and dark, the
+    cell walls raised and paler."""
+    bm = bmesh.new()
+    col = bm.loops.layers.color.new("Col")
+    nu, nv = CELLS_Y * SUB, CELLS_X * SUB
+    grid, cols = [], {}
+    for i in range(nu + 1):
+        row = []
+        for j in range(nv + 1):
+            t, f = i / nu, j / nv
+            pit = (i % SUB == 1) and (j % SUB == 1) and 0 < i < nu and 0 < j < nv
+            v = bm.verts.new(_el_pos(side, t, f, 0.05 if pit else 0.0))
+            cols[v] = PIT if pit else (RIB if (i % SUB == 0 or j % SUB == 0) else ELYTRON)
+            row.append(v)
+        grid.append(row)
+    # close each elytron into a solid half-lens (outer pitted surface + a straight chord surface
+    # from suture to lateral edge underneath, both ends capped): no thin shell for the bake to
+    # see through
+    chord = []
+    for i in range(nu + 1):
+        a0, a1 = grid[i][0].co, grid[i][nv].co
+        chord.append([grid[i][0]] + [bm.verts.new(a0.lerp(a1, k / nv) + Vector((0, 0, -0.01 * math.sin(math.pi * k / nv))))
+                                     for k in range(1, nv)] + [grid[i][nv]])
+        for v in chord[i][1:-1]:
+            cols[v] = BODY
+    faces = []
+    for i in range(nu):
+        for j in range(nv):
+            faces.append([grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]])
+            faces.append([chord[i][j + 1], chord[i + 1][j + 1], chord[i + 1][j], chord[i][j]])
+    for i, rev in ((0, False), (nu, True)):
+        ring = grid[i][:] + chord[i][-2:0:-1]
+        faces.append(list(reversed(ring)) if rev else ring)
+    for q in faces:
+        f = bm.faces.new(q)
+        for l in f.loops:
+            c = cols[l.vert]
+            l[col] = (c[0], c[1], c[2], 1.0)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    return nh.outward(bm)          # closed solid: faces point out
 
 
 def leg(mb, s, hip, knee, foot):
-    tarsus = foot + Vector((s * 0.035, (foot - knee).normalized().y * 0.05, 0.0))
-    mb.add(nh.tube([hip, hip.lerp(knee, 0.5) + Vector((0, 0, 0.008)), knee], [0.015, 0.018, 0.012], sides=5,
+    tarsus = foot + Vector((s * 0.03, (foot - knee).normalized().y * 0.045, 0.0))
+    mb.add(nh.tube([hip, hip.lerp(knee, 0.5) + Vector((0, 0, 0.006)), knee], [0.018, 0.020, 0.013], sides=6,
                    scale_xy=(1.0, 0.6)), LEG)
-    mb.add(nh.tube([knee, foot], [0.010, 0.007], sides=4), LEG)
-    mb.add(nh.tube([foot, tarsus], [0.006, 0.003], sides=4), LEG_DARK)
+    mb.add(nh.tube([knee, foot], [0.012, 0.008], sides=5), LEG)
+    mb.add(nh.tube([foot, tarsus], [0.007, 0.003], sides=4), LEG_DARK)
 
 
 def build():
     mb = nh.MeshBuilder()
-    # abdomen under the elytra (slightly shorter than they are), thorax
-    mb.add(nh.uv_ellipsoid((0, 0.18, BASE + 0.02), (0.13, 0.32, 0.022), 14, 8), BODY)
-    mb.add(nh.uv_ellipsoid((0, -0.17, BASE + 0.025), (0.11, 0.10, 0.03), 12, 6), BODY)
-    # pronotum: broad, flat, with paler flanged sides
-    pc = Vector((0, -0.30, BASE + 0.045))
+    # sub-cylindrical body under the shell: abdomen (ends a quarter short of the elytral tips),
+    # meso/metathorax
+    body = nh.MeshBuilder()
+    body.add(nh.uv_ellipsoid((0, 0.14, EL_ZB), (0.15, 0.30, 0.07), 16, 10), BODY)
+    body.add(nh.uv_ellipsoid((0, -0.17, EL_ZB + 0.01), (0.13, 0.09, 0.08), 14, 8), BODY)
+    mb.add(body.fuse(voxel=0.012, smooth=3, max_tris=1400))
+    # pronotum: transverse (1.8x as broad as long), widest in its hind third, the disc raised
+    # over broad flat paranotal flanges
+    pc = Vector((0, -0.30, EL_ZB + 0.03))
+    PW, PL = 0.175, 0.097
     outline = []
-    for k in range(28):
-        a = k / 28 * math.tau
-        outline.append((pc.x + math.cos(a) * 0.15 * (1.0 - 0.12 * math.sin(a)), pc.y + math.sin(a) * 0.10, 0.0))
-    pro = nh.flat_panel(outline, 0.02)
+    for k in range(40):
+        a = k / 40 * math.tau
+        outline.append((pc.x + math.cos(a) * PW * (1.0 + 0.10 * math.sin(a)), pc.y + math.sin(a) * PL, 0.0))
+    pro = nh.flat_panel(outline, 0.016)
+    bmesh.ops.subdivide_edges(pro, edges=pro.edges[:], cuts=2, use_grid_fill=True)
     for v in pro.verts:
-        r = math.hypot(v.co.x / 0.15, (v.co.y - pc.y) / 0.10)
-        v.co.z += pc.z + 0.02 * (1.0 - r * r)
-    mb.add(pro, lambda co, n: nh.lerp(PRONOTUM, FLANGE, nh.smoothstep(0.7, 0.95, math.hypot(co.x / 0.15, (co.y - pc.y) / 0.10))))
-    # head pointing forward, big eyes, short beaded antennae
-    hc = Vector((0, -0.45, BASE + 0.035))
-    mb.add(nh.uv_ellipsoid(hc, (0.075, 0.07, 0.032), 12, 8), PRONOTUM)
+        r = math.hypot(v.co.x / PW, (v.co.y - pc.y) / PL)
+        v.co.z += pc.z + 0.055 * max(0.0, 1.0 - (r / 0.75) ** 2) ** 0.7 - 0.012 * r * r
+    mb.add(pro, lambda co, n: nh.lerp(PRONOTUM, FLANGE, nh.smoothstep(0.68, 0.95, math.hypot(co.x / PW, (co.y - pc.y) / PL))))
+    # small head (length ~ width), big eyes set high on its sides, filiform beaded antennae
+    hc = Vector((0, -0.44, EL_ZB - 0.005))
+    mb.add(nh.uv_ellipsoid(hc, (0.068, 0.07, 0.045), 14, 9), PRONOTUM)
     for s in (-1, 1):
-        mb.add(nh.uv_ellipsoid(hc + Vector((s * 0.062, 0.0, 0.008)), (0.022, 0.03, 0.02), 8, 5), EYE)
-        mb.add(nh.tube([hc + Vector((s * 0.025, -0.06, -0.01)), hc + Vector((s * 0.04, -0.10, -0.02))],
-                       [0.010, 0.003], sides=4), LEG_DARK)
-        a0 = hc + Vector((s * 0.04, -0.05, 0.01))
-        pts = [a0 + Vector((s * 0.06 * t + s * 0.05 * t * t, -0.24 * t, 0.03 * math.sin(t * math.pi))) for t in (k / 8 for k in range(9))]
-        mb.add(nh.tube(pts, [0.009 - 0.004 * k / 8 for k in range(9)], sides=4), LEG_DARK)
-        for p in pts[1:-1]:
-            mb.add(nh.ellipsoid(p, (0.010,) * 3, 1), LEG_DARK)
-    # six legs, splayed
-    legs = [(-0.24, (0.18, -0.05), (0.24, -0.15)), (-0.14, (0.22, 0.02), (0.33, 0.06)),
-            (-0.04, (0.22, 0.12), (0.33, 0.30))]
+        mb.add(nh.uv_ellipsoid(hc + Vector((s * 0.055, -0.005, 0.018)), (0.024, 0.032, 0.026), 10, 6), EYE)
+        mb.add(nh.tube([hc + Vector((s * 0.022, -0.06, -0.015)), hc + Vector((s * 0.035, -0.10, -0.03))],
+                       [0.011, 0.003], sides=4), LEG_DARK)
+        a0 = hc + Vector((s * 0.045, -0.045, 0.012))
+        pts = [a0 + Vector((s * 0.06 * t + s * 0.05 * t * t, -0.20 * t, 0.03 * math.sin(t * math.pi))) for t in (k / 12 for k in range(13))]
+        mb.add(nh.tube(pts, [0.008 + 0.002 * (k == 12) for k in range(13)], sides=5), LEG_DARK)
+        for p in pts[1:]:
+            mb.add(nh.ellipsoid(p, (0.0105,) * 3, 1), LEG_DARK)
+    # six SHORT legs (mid and hind femora don't reach past the body outline)
+    legs = [(-0.27, (0.15, -0.03), (0.21, -0.10)), (-0.15, (0.16, 0.02), (0.22, 0.05)),
+            (-0.03, (0.15, 0.06), (0.22, 0.17))]
     for s in (-1, 1):
         for y, (kx, kdy), (fx, fdy) in legs:
-            leg(mb, s, Vector((s * 0.06, y, BASE + 0.005)), Vector((s * kx, y + kdy, BASE + 0.03)), Vector((s * fx, y + fdy, 0.0)))
+            leg(mb, s, Vector((s * 0.07, y, BASE + 0.02)), Vector((s * kx, y + kdy, BASE + 0.035)), Vector((s * fx, y + fdy, 0.0)))
     # the elytra
     for s in (-1, 1):
-        for bm, col in elytron(s):
-            mb.add(bm, col, smooth=False)
+        mb.add(elytron(s), smooth=True)
     obj = mb.to_object("Tshekardocoleus", roughness=0.45)
     nh.ground_to_zero(obj)
     zs = [v.co.z for v in obj.data.vertices]
-    print(f"height {max(zs):.3f}, hip {BASE + 0.005:.3f} -> mapHip {(BASE + 0.005) / max(zs):.2f}")
+    print(f"height {max(zs):.3f}, hip {BASE + 0.02:.3f} -> mapHip {(BASE + 0.02) / max(zs):.2f}")
     return obj
 
 

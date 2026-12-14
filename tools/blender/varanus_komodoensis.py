@@ -35,7 +35,7 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 
 NAME = "KomodoDragon"
 VOXEL = 0.016
-MAX_TRIS = 22000
+MAX_TRIS = 17500
 
 BASE = (0.47, 0.42, 0.34)        # earthy grey-brown
 BACK = (0.37, 0.33, 0.27)
@@ -49,13 +49,13 @@ LIP = (0.66, 0.60, 0.48)
 TONGUE = (0.93, 0.78, 0.22)
 TONGUE_TIP = (0.85, 0.62, 0.16)
 EYE = (0.05, 0.04, 0.03)
-EYE_RIM = (0.30, 0.26, 0.20)
+EYE_RIM = (0.58, 0.52, 0.40)
 NOSTRIL = (0.06, 0.05, 0.04)
 TOE = (0.42, 0.38, 0.31)
 CLAW = (0.10, 0.09, 0.08)
 CLAW_TIP = (0.30, 0.28, 0.24)
 
-SNOUT_Y = -1.20
+SNOUT_Y = -1.18
 MOUTH_Z = 0.302
 NECK_Y0, NECK_Y1 = -0.90, -0.60
 BODY_Z = 0.37
@@ -108,12 +108,12 @@ LEGS = []   # (side, front?, shoulder, elbow, wrist, palm, forward)
 def legs():
     for sx in (1, -1):
         LEGS.append((sx, True,
-                     Vector((sx * 0.14, -0.56, 0.29)), Vector((sx * 0.33, -0.53, 0.215)),
-                     Vector((sx * 0.40, -0.62, 0.065)), Vector((sx * 0.42, -0.67, 0.022)),
+                     Vector((sx * 0.14, -0.56, 0.29)), Vector((sx * 0.29, -0.53, 0.225)),
+                     Vector((sx * 0.33, -0.61, 0.07)), Vector((sx * 0.35, -0.66, 0.026)),
                      Vector((sx * 0.40, -1.0, 0)).normalized()))
         LEGS.append((sx, False,
-                     Vector((sx * 0.14, 0.12, 0.29)), Vector((sx * 0.37, 0.05, 0.25)),
-                     Vector((sx * 0.44, 0.17, 0.068)), Vector((sx * 0.47, 0.23, 0.022)),
+                     Vector((sx * 0.14, 0.12, 0.29)), Vector((sx * 0.32, 0.05, 0.25)),
+                     Vector((sx * 0.37, 0.16, 0.072)), Vector((sx * 0.39, 0.22, 0.026)),
                      Vector((sx * 0.55, -0.8, 0)).normalized()))
 
 
@@ -127,27 +127,27 @@ def body_parts():
     # heavy sagging belly between the legs
     parts.append(nh.uv_ellipsoid((0, -0.22, 0.24), (0.175, 0.34, 0.085), 20, 12))
     # long flat head, rounded snout, bulging jaw muscles and brows
-    parts.append(nh.uv_ellipsoid((0, -1.00, 0.322), (0.076, 0.175, 0.050), 20, 12,
+    parts.append(nh.uv_ellipsoid((0, -0.995, 0.326), (0.084, 0.170, 0.062), 20, 12,
                                  deform=lambda v: 1.0 - 0.18 * max(0.0, v.z) ** 2))
-    parts.append(nh.uv_ellipsoid((0, -1.115, 0.306), (0.050, 0.088, 0.033), 16, 10))
+    parts.append(nh.uv_ellipsoid((0, -1.100, 0.310), (0.058, 0.080, 0.042), 16, 10))
     for sx in (1, -1):
         parts.append(nh.uv_ellipsoid((sx * 0.050, -0.90, 0.300), (0.052, 0.090, 0.052), 14, 10))
-        parts.append(nh.uv_ellipsoid((sx * 0.044, -1.025, 0.350), (0.024, 0.050, 0.012), 12, 8))
+        parts.append(nh.uv_ellipsoid((sx * 0.046, -0.985, 0.352), (0.026, 0.055, 0.014), 12, 8))
     # loose throat pouch and the folds under the neck
     parts.append(nh.uv_ellipsoid((0, -0.86, 0.250), (0.085, 0.14, 0.055), 16, 10))
     # sprawled, heavily muscled legs
     legs()
     for sx, front, sh, el, wr, palm, fwd in LEGS:
-        r0, r1, r2 = (0.085, 0.068, 0.052) if front else (0.10, 0.078, 0.056)
+        r0, r1, r2 = (0.100, 0.084, 0.068) if front else (0.120, 0.092, 0.070)
         parts.append(nh.tube([sh, sh.lerp(el, 0.5) + Vector((0, 0, 0.01)), el, el.lerp(wr, 0.5), wr],
                              [r0, r0 * 0.92, r1, r1 * 0.85, r2], sides=14))
         mid = sh.lerp(el, 0.55)
         if front:
-            parts.append(nh.uv_ellipsoid(mid, (0.09, 0.075, 0.075), 14, 10))
+            parts.append(nh.uv_ellipsoid(mid, (0.10, 0.085, 0.085), 14, 10))
         else:
-            parts.append(nh.uv_ellipsoid(mid + Vector((-sx * 0.03, 0.02, 0.0)), (0.13, 0.10, 0.095), 14, 10))
-        parts.append(nh.uv_ellipsoid(el.lerp(wr, 0.3), (0.06, 0.06, 0.07), 12, 8))
-        parts.append(nh.uv_ellipsoid(palm, (0.062, 0.070, 0.026), 12, 8))
+            parts.append(nh.uv_ellipsoid(mid + Vector((-sx * 0.03, 0.02, 0.0)), (0.14, 0.115, 0.105), 14, 10))
+        parts.append(nh.uv_ellipsoid(el.lerp(wr, 0.3), (0.075, 0.072, 0.08), 12, 8))
+        parts.append(nh.uv_ellipsoid(palm, (0.070, 0.078, 0.030), 12, 8))
     # long, thick, muscular tail, laterally flattened toward the tip
     rad = [tail_radius(s) for s in TAIL_LEN]
     parts.append(nh.tube(TAIL, rad, sides=20, scale_xy=(0.82, 0.92)))
@@ -195,8 +195,7 @@ def sculpt(bm):
         y = co.y
         d = 0.0
         # fine net of wrinkles everywhere and pebbly bead scales
-        d -= 0.0045 * ridged(co, 11.0)
-        d += 0.0016 * noise.noise(co * 70.0)
+        d -= 0.0022 * ridged(co, 9.0)
         # transverse folds across the neck and throat, deepest underneath
         if NECK_Y0 - 0.05 < y < NECK_Y1 + 0.05:
             w = nh.smoothstep(NECK_Y0 - 0.05, NECK_Y0 + 0.04, y) * nh.smoothstep(NECK_Y1 + 0.05, NECK_Y1 - 0.04, y)
@@ -244,10 +243,10 @@ def sculpt(bm):
         # bead-like scales: light and dark speckles, dark in the creases
         sp = noise.noise(co * 95.0)
         if sp > 0.35:
-            c = nh.lerp(c, LIGHT, 0.45)
+            c = nh.lerp(c, LIGHT, 0.2)
         elif sp < -0.4:
-            c = nh.lerp(c, CREASE, 0.3)
-        c = nh.lerp(c, CREASE, 0.55 * min(1.0, -d / 0.009) if d < 0 else 0.0)
+            c = nh.lerp(c, CREASE, 0.12)
+        c = nh.lerp(c, CREASE, 0.35 * min(1.0, -d / 0.009) if d < 0 else 0.0)
         paint[v] = c
 
     for v, dv in disp.items():
@@ -303,11 +302,11 @@ class Surface:
 def tongue(mb):
     """Long forked tongue flicking out of the front of the closed mouth."""
     base = Vector((0, SNOUT_Y + 0.03, MOUTH_Z - 0.006))
-    fork = Vector((0, SNOUT_Y - 0.09, MOUTH_Z - 0.022))
-    mb.add(nh.tube([base, Vector((0, SNOUT_Y - 0.04, MOUTH_Z - 0.016)), fork],
-                   [0.011, 0.0095, 0.008], sides=8, scale_xy=(1.0, 0.6)), TONGUE)
+    fork = Vector((0, SNOUT_Y - 0.07, MOUTH_Z - 0.020))
+    mb.add(nh.tube([base, Vector((0, SNOUT_Y - 0.03, MOUTH_Z - 0.014)), fork],
+                   [0.009, 0.008, 0.007], sides=8, scale_xy=(1.0, 0.6)), TONGUE)
     for sx in (1, -1):
-        tip = fork + Vector((sx * 0.030, -0.06, -0.008 + 0.012 * sx))
+        tip = fork + Vector((sx * 0.026, -0.045, -0.008 + 0.010 * sx))
         mid = fork.lerp(tip, 0.5) + Vector((sx * 0.004, 0, 0))
         mb.add(nh.tube([fork, mid, tip], [0.0075, 0.0055, 0.0], sides=6, scale_xy=(1.0, 0.6)),
                lambda co, n, f=fork: nh.lerp(TONGUE, TONGUE_TIP, nh.smoothstep(0.03, 0.08, (co - f).length)))
@@ -316,11 +315,11 @@ def tongue(mb):
 def eyes(mb, surf):
     for sx in (1, -1):
         look = Vector((sx, -0.3, 0.25)).normalized()
-        hit, nrm = surf.ray(Vector((sx * 0.3, -1.045, 0.336)), Vector((-sx, 0, 0)))
+        hit, nrm = surf.ray(Vector((sx * 0.3, -0.995, 0.338)), Vector((-sx, 0, 0)))
         if hit is None:
             continue
-        mb.add(nh.ellipsoid(hit - nrm * 0.008, (0.016, 0.014, 0.011), subdivisions=2), EYE_RIM)
-        mb.add(nh.ellipsoid(hit - nrm * 0.002, (0.010, 0.0095, 0.0085), subdivisions=2),
+        mb.add(nh.ellipsoid(hit - nrm * 0.011, (0.018, 0.015, 0.012), subdivisions=2), EYE_RIM)
+        mb.add(nh.ellipsoid(hit - nrm * 0.0055, (0.0105, 0.0100, 0.0088), subdivisions=2),
                lambda co, n, lk=look, h=hit: (0.40, 0.28, 0.10) if (co - h).normalized().dot(lk) < 0.75 else EYE)
 
 

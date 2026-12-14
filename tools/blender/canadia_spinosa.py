@@ -37,7 +37,7 @@ SEG = 23
 
 def build():
     mb = nh.MeshBuilder()
-    ctrl = [(0, -0.55, 0), (0.04, -0.3, 0), (-0.04, 0.0, 0), (0.04, 0.3, 0), (0.0, 0.58, 0)]
+    ctrl = [(0, -0.55, 0), (0, -0.3, 0), (0, 0.0, 0), (0, 0.3, 0), (0, 0.58, 0)]  # straight at rest: the map's wriggle bends it (mapUndulate)
     body = aw.worm_body(mb, ctrl, lambda t: 0.05 * (1 - 0.6 * t ** 2.2) * (0.75 + 0.25 * min(1, t * 8)),
                         SEG, lambda t, s, up: nh.lerp(BELLY, BODY, nh.smoothstep(-0.5, 0.2, up)),
                         flat=(1.0, 0.7))

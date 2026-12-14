@@ -44,3 +44,8 @@ Herbivore (grazer/browser), savanna, woodland, semi-desert. Ear flapping for coo
 
 ## 11. Data problems
 - sizeCm 650 kept (total length); the model's proportions were fixed instead (see 3). Description "up to 4 metres at the shoulder" matches the 3.96 m record; left.
+
+## Face (face rework, 2026-12-14)
+Face photos: front bull close-up (Commons "Elephant portrait, Etosha National Park, Namibia"), side profile (Commons "Elephant Profile"), eye close-up (Commons "Elephant in Sauvti (close up) - Botswana"), front/three-quarter bulls (Commons "African Bush Elephant (cropped)", "African Bull elephant walking towards camera in August 2013").
+Landmarks: forehead nearly vertical with two low bosses, running without a step into a wide, flat-fronted trunk root (trunk at the tusk lips ~40% of head width at the eyes); eyes small (~4 cm), on the head side ~45-50% down from crown to lip, at the level where the trunk root narrows, just behind the face plane, under a heavy wrinkled upper lid with a dark tear streak; temporal hollow above and behind the eye; ear root directly behind it, the ear top at crown level and the lobe to the belly line; tusks leave fleshy sheaths beside the trunk root, under the lip; short pointed lower lip.
+Old model: trunk began as a cylinder cap stuck on the face (a ledge at eye level), bead eyes on the surface, a domed ball cranium, a big cheek ball, no temporal hollow. New model (loxodonta_africana.py head/carve_face/eyes): all of the above in the geometry; eyes snapped onto the fused skin and sunk into carved sockets; the face is spared from decimation. Front and side face now score 2.

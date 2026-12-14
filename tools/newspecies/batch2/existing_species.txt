@@ -423,7 +423,7 @@ allosaurus_fragilis | Allosaurus fragilis | Allosaurus | Theropod dinosaur | Car
 anchiornis_huxleyi | Anchiornis huxleyi | Anchiornis | Avialan | Carnivore | 40cm | Soar
 anurognathus_ammoni | Anurognathus ammoni | Anurognathus | Pterosaur | Carnivore | 35cm | Soar
 archaeopteryx_lithographica | Archaeopteryx lithographica | Archaeopteryx | Avialan | Carnivore | 50cm | Soar
-asteroceras | Asteroceras obtusum | Asteroceras | Ammonoid | Carnivore | 20cm | Swim
+asteroceras | Asteroceras obtusum | Asteroceras | Ammonoid | Carnivore | 14cm | Swim
 brachiosaurus | Brachiosaurus altithorax | Brachiosaurus | Sauropod dinosaur | Herbivore | 2200cm | Ground
 castorocauda_lutrasimilis | Castorocauda lutrasimilis | Castorocauda | Early mammaliaform | Carnivore | 45cm | Ground
 ceratosaurus_nasicornis | Ceratosaurus nasicornis | Ceratosaurus | Theropod dinosaur | Carnivore | 600cm | Ground
@@ -497,7 +497,7 @@ giganotosaurus_carolinii | Giganotosaurus carolinii | Giganotosaurus | Theropod 
 halszkaraptor_escuilliei | Halszkaraptor escuilliei | Halszkaraptor | Theropod dinosaur | Carnivore | 60cm | Ground
 hatzegopteryx_thambema | Hatzegopteryx thambema | Hatzegopteryx | Pterosaur | Carnivore | 1100cm | Soar
 hesperornis_regalis | Hesperornis regalis | Hesperornis | Avialan | Carnivore | 160cm | Swim
-ichthyornis_dispar | Ichthyornis dispar | Ichthyornis | Avialan | Carnivore | 30cm | Soar
+ichthyornis_dispar | Ichthyornis dispar | Ichthyornis | Avialan | Carnivore | 60cm | Soar
 iguanodon_bernissartensis | Iguanodon bernissartensis | Iguanodon | Ornithopod dinosaur | Herbivore | 1000cm | Ground
 kaprosuchus_saharicus | Kaprosuchus saharicus | Kaprosuchus | Crocodyliform | Carnivore | 380cm | Ground
 kronosaurus_queenslandicus | Kronosaurus queenslandicus | Kronosaurus | Plesiosaur | Carnivore | 1000cm | Swim
@@ -524,7 +524,7 @@ rhinconichthys_taylori | Rhinconichthys taylori | Rhinconichthys | Pachycormid |
 saltasaurus_loricatus | Saltasaurus loricatus | Saltasaurus | Sauropod dinosaur | Herbivore | 1200cm | Ground
 sarcosuchus_imperator | Sarcosuchus imperator | Sarcosuchus | Crocodyliform | Carnivore | 940cm | Ground
 shantungosaurus_giganteus | Shantungosaurus giganteus | Shantungosaurus | Ornithopod dinosaur | Herbivore | 1500cm | Ground
-sinodelphys_szalayi | Sinodelphys szalayi | Sinodelphys | Early metatherian | Carnivore | 15cm | Ground
+sinodelphys_szalayi | Sinodelphys szalayi | Sinodelphys | Eutherian mammal | Carnivore | 15cm | Ground
 sinosauropteryx_prima | Sinosauropteryx prima | Sinosauropteryx | Theropod dinosaur | Carnivore | 100cm | Ground
 spinosaurus_aegyptiacus | Spinosaurus aegyptiacus | Spinosaurus | Theropod dinosaur | Carnivore | 1400cm | Ground
 squalicorax_falcatus | Squalicorax falcatus | Squalicorax | Mackerel shark | Scavenger | 250cm | Swim

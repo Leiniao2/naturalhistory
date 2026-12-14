@@ -511,6 +511,7 @@ GROUPS = {
     "Mesothele spider": ARACH + '/Tetrapulmonata/Araneae/Mesothelae',
     "Pelican spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Palpimanoidea',
     "Tarantula": ARACH + '/Tetrapulmonata/Araneae/Mygalomorphae',
+    "Mygalomorph spider": ARACH + '/Tetrapulmonata/Araneae/Mygalomorphae',
     "Cobweb spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Theridiidae',
     "Jumping spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Salticidae',
     "Diving bell spider": ARACH + '/Tetrapulmonata/Araneae/Araneomorphae/Dictynidae',

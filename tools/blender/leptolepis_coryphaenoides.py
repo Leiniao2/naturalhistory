@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_fish as fh  # noqa: E402
+import nh_foil  # noqa: E402
 
 BACK = (0.22, 0.30, 0.40)
 SILVER = (0.82, 0.85, 0.88)
@@ -60,24 +61,28 @@ def color(co):
 def build():
     mb = nh.MeshBuilder()
     fh.body(mb, top, bot, width, Y0, Y1, color, stations=40, ring=24)
-    fc = lambda u, v, p: nh.lerp(FIN, BACK, 0.2 * (1 - v))
-    # symmetrical forked tail
-    base = [(0, Y1 - 0.04, top(Y1 - 0.04) - 0.005), (0, Y1, 0.0), (0, Y1 - 0.04, bot(Y1 - 0.04) + 0.005)]
-    edge = [(0, Y1 + 0.30, 0.22), (0, Y1 + 0.09, 0.0), (0, Y1 + 0.30, -0.22)]
-    fh.fin(mb, base, edge, fc, th0=0.01, th1=0.003)
-    # single dorsal fin mid-back
-    ys = [-0.10, -0.03, 0.04]
-    fh.fin(mb, [(0, y, top(y) - 0.01) for y in ys], [(0, -0.05, top(-0.10) + 0.11), (0, 0.02, top(-0.03) + 0.08),
-                                                    (0, 0.08, top(0.04) + 0.02)], fc)
-    # anal fin, pelvic and pectoral fins
-    ys = [0.26, 0.32, 0.38]
-    fh.fin(mb, [(0, y, bot(y) + 0.008) for y in ys], [(0, y + 0.05, bot(y) - 0.05 + (y - 0.26) * 0.3) for y in ys], fc)
+    fc = lambda co, n: nh.lerp(FIN, BACK, 0.25 * nh.smoothstep(0.0, 0.15, co.z))
+    # fins are aerofoil sections (nh_foil): round leading edge, thin trailing edge, rounded tips
+    # deeply forked, symmetrical (homocercal) tail with pointed lobes
+    lobe = [(0.0, -0.06, 0.07), (0.1, -0.02, 0.09), (0.2, 0.04, 0.12), (0.3, 0.11, 0.155), (0.38, 0.19, 0.205)]
+    for d in ((0, 0.8, 1), (0, 0.8, -1)):
+        mb.add(nh_foil.foil((0, Y1 - 0.02, 0.0), (0, 1, 0), d, lobe, 0.009, rows=12, nc=6), fc)
+    # single dorsal fin mid-back, over the pelvics
+    mb.add(nh_foil.foil((0, -0.11, top(-0.11) - 0.012), (0, 1, 0), (0, 0.35, 1),
+                        [(0.0, 0.0, 0.16), (0.06, 0.03, 0.15), (0.12, 0.08, 0.14), (0.15, 0.12, 0.135)], 0.009, rows=8, nc=6), fc)
+    # anal fin well back, short-based
+    mb.add(nh_foil.foil((0, 0.25, bot(0.25) + 0.01), (0, 1, 0), (0, 0.4, -1),
+                        [(0.0, 0.0, 0.12), (0.04, 0.025, 0.11), (0.065, 0.05, 0.095)], 0.008, rows=6, nc=5), fc)
     for sx in (-1, 1):
-        fh.fin(mb, [(sx * 0.03, -0.02, bot(-0.02) + 0.025), (sx * 0.03, 0.03, bot(0.03) + 0.025)],
-               [(sx * 0.07, 0.09, bot(-0.02) - 0.03), (sx * 0.06, 0.11, bot(0.03) - 0.0)], fc)
-        fh.fin(mb, [(sx * 0.055, -0.50, -0.06), (sx * 0.055, -0.46, -0.08)],
-               [(sx * 0.10, -0.36, -0.12), (sx * 0.09, -0.35, -0.13)], fc)
-    fh.eyes(mb, -0.64, 0.02, width(-0.64) * 0.95, 0.034, EYE_RING)
+        # pelvic fins on the belly under the dorsal
+        mb.add(nh_foil.foil((sx * 0.025, -0.04, bot(-0.04) + 0.02), (0, 1, 0), (sx * 0.4, 0.3, -0.85),
+                            [(0.0, 0.0, 0.055), (0.04, 0.02, 0.065), (0.075, 0.05, 0.065)], 0.007, rows=6, nc=5), fc)
+        # pectoral fins low behind the gill cover, swept back
+        mb.add(nh_foil.foil((sx * 0.05, -0.5, -0.07), (0, 1, 0), (sx * 0.5, 0.35, -0.75),
+                            [(0.0, 0.0, 0.05), (0.05, 0.02, 0.065), (0.10, 0.055, 0.08), (0.125, 0.08, 0.09)], 0.008, rows=6, nc=5), fc)
+    # large eyes set flush into the head (not goggles)
+    ex = fh.surface_x(top, bot, width, -0.64, 0.02)
+    fh.eyes(mb, -0.64, 0.02, ex - 0.034 * 0.3, 0.034, EYE_RING)
     obj = mb.to_object("Leptolepis")
     vs = obj.data.vertices
     zc = (min(v.co.z for v in vs) + max(v.co.z for v in vs)) / 2

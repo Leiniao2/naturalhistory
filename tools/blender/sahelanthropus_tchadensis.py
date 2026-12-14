@@ -39,7 +39,7 @@ SPEC = q.Spec(
     stature=1.20, leg=0.43, arm=0.54, shoulder=0.116, hip=0.097, chest=0.088,
     head=0.09, muzzle=0.5, brow=1.35, stoop=19, toe_splay=1.0, fur=1.0,
     hair=(0.16, 0.115, 0.085), skin=(0.46, 0.35, 0.32), shag=0.0, stride=0.11,
-    voxel=0.012, max_tris=3800,
+    voxel=0.012, max_tris=3400,
 )
 HEAD = {}
 CHEST_SKIN = 0.45   # the chest is thinly haired: skin shows through (Uchytel, Matternes)
@@ -68,6 +68,109 @@ def loft(rings, sides=24):
     bm.faces.new(loops[-1])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return bm
+
+
+FACE = (0.40, 0.31, 0.29)      # bare face: grey-brown with a pink cast (SahelanthropusCL, chimp faces)
+NOSE = (0.20, 0.15, 0.14)
+LIP = (0.33, 0.22, 0.21)
+DARK = (0.05, 0.035, 0.03)
+
+
+def _hp(hc, hr, x, y, z):
+    return hc + Vector((x, y, z)) * hr
+
+
+def face_shells(b, hc, hr, tag):
+    """The fused part of Toumai's face (units of hr; -Y forward, eye level z = -0.22), measured on the
+    TM 266 casts (front/lateral) and the SahelanthropusCL restoration: a massive continuous brow torus
+    jutting over the orbits with a hollow behind it, a tall broad flat mid-face, big cheekbones, a
+    short (not snouty) subnasal muzzle and a receding chin."""
+    P = lambda x, y, z: tuple(_hp(hc, hr, x, y, z))
+    # brow torus: thickest over each orbit, slightly thinner at glabella, swept back at the ends and
+    # turning down into the lateral orbital pillars, so it reads as one bony ledge, not a bar
+    xs = (-0.62, -0.48, -0.27, 0.0, 0.27, 0.48, 0.62)
+    rs = (0.12, 0.165, 0.18, 0.16, 0.18, 0.165, 0.12)
+    b.add(nh.tube([P(x, -1.00 + 0.28 * (abs(x) / 0.62) ** 2.2, 0.05 - 0.07 * (abs(x) / 0.62) ** 2) for x in xs],
+                  [r * hr for r in rs], sides=16), tag)
+    # the ledge's upper back: fills up to the low receding forehead (a shallow post-toral hollow only)
+    b.add(nh.tube([P(x, -0.80 + 0.24 * (abs(x) / 0.56) ** 2.2, 0.16) for x in (-0.56, -0.3, 0.0, 0.3, 0.56)],
+                  [hr * 0.12] * 5, sides=12), tag)
+    for sx in (-1, 1):   # lateral orbital pillars: torus ends down into the cheekbones
+        b.add(nh.tube([P(sx * 0.60, -0.70, -0.04), P(sx * 0.58, -0.64, -0.24), P(sx * 0.52, -0.58, -0.42)],
+                      [hr * 0.11, hr * 0.10, hr * 0.12], sides=12), tag)
+    # mid-face block behind the eyes, between brow and muzzle (flat, tall, broad)
+    b.add(nh.ellipsoid(P(0, -0.50, -0.42), (hr * 0.62, hr * 0.30, hr * 0.50)), tag)
+    # nasal bridge: low and narrow between the orbits, widening to the nose
+    b.add(nh.tube([P(0, -0.78, -0.12), P(0, -0.84, -0.34), P(0, -0.88, -0.50)], [hr * 0.08, hr * 0.10, hr * 0.13],
+                  sides=12), tag)
+    for sx in (-1, 1):
+        # cheeks under the eyes (infraorbital plates + zygomatic bodies): broad and flat-fronted
+        b.add(nh.ellipsoid(P(sx * 0.34, -0.64, -0.52), (hr * 0.22, hr * 0.17, hr * 0.17)), tag)
+        b.add(nh.ellipsoid(P(sx * 0.55, -0.42, -0.42), (hr * 0.14, hr * 0.26, hr * 0.13)), tag)   # arch
+        b.add(nh.ellipsoid(P(sx * 0.60, 0.04, -0.36), (hr * 0.14, hr * 0.16, hr * 0.20)), tag)    # ear base
+        # jaw: from the muzzle back and up to below the ear
+        b.add(nh.tube([P(sx * 0.26, -0.72, -1.00), P(sx * 0.40, -0.40, -0.92), P(sx * 0.44, -0.15, -0.72)],
+                      [hr * 0.15, hr * 0.18, hr * 0.17], sides=12), tag)
+    # muzzle: the moderate subnasal prognathism - a broad rounded-square upper jaw, not a ball
+    for sx in (-1, 1):
+        b.add(nh.ellipsoid(P(sx * 0.13, -0.80, -0.84), (hr * 0.27, hr * 0.27, hr * 0.27)), tag)
+    # throat and jaw angle: fill under the jaw back to the neck (no tunnel between jaw and neck)
+    b.add(nh.ellipsoid(P(0, -0.28, -0.88), (hr * 0.46, hr * 0.42, hr * 0.32)), tag)
+    for sx in (-1, 1):
+        b.add(nh.ellipsoid(P(sx * 0.40, -0.12, -0.62), (hr * 0.18, hr * 0.24, hr * 0.26)), tag)
+    # chin and lower jaw: smaller than the upper, receding
+    b.add(nh.ellipsoid(P(0, -0.70, -1.12), (hr * 0.33, hr * 0.26, hr * 0.17)), tag)
+
+
+def face_details(mb, hc, hr, skin):
+    """Crisp face parts added after fusing (the smoothing would melt them): nose pad with flared
+    nostrils, protruding upper and lower lips with a dark mouth line, large cupped ears, eyes."""
+    P = lambda x, y, z: tuple(_hp(hc, hr, x, y, z))
+    mb.add(nh.ellipsoid(P(0, -0.91, -0.57), (hr * 0.16, hr * 0.065, hr * 0.10), subdivisions=2), NOSE)
+    for sx in (-1, 1):
+        mb.add(nh.ellipsoid(P(sx * 0.07, -0.955, -0.62), (hr * 0.045, hr * 0.025, hr * 0.03), subdivisions=2), DARK)
+    mb.add(nh.ellipsoid(P(0, -1.00, -0.94), (hr * 0.25, hr * 0.085, hr * 0.075), subdivisions=3), LIP)   # upper lip
+    mb.add(nh.ellipsoid(P(0, -0.96, -1.07), (hr * 0.21, hr * 0.085, hr * 0.07), subdivisions=3), LIP)    # lower lip
+    mb.add(nh.ellipsoid(P(0, -1.01, -1.005), (hr * 0.23, hr * 0.06, hr * 0.012), subdivisions=2), DARK)  # mouth line
+    from mathutils import Euler
+    for sx in (-1, 1):
+        rot = Euler((0.0, sx * 0.15, -sx * 0.65)).to_matrix()
+        c = _hp(hc, hr, sx * 0.74, 0.04, -0.24)
+        # a chimp-like ear: a thin, tall, cupped shell standing out from the head, its rim
+        # rolled and its bowl a little darker (the cup is a dent: the bowl sits inside the shell)
+        mb.add(nh.ellipsoid(tuple(c), (hr * 0.05, hr * 0.21, hr * 0.29), rotation=rot, subdivisions=2), skin)
+        n = rot @ Vector((sx, 0, 0))
+        mb.add(nh.tube([tuple(c + rot @ Vector((sx * 0.03, 0.20 * math.sin(a), 0.28 * math.cos(a))) * hr)
+                        for a in [k * 0.4 - 2.4 for k in range(13)]], [hr * 0.03] * 13, sides=10), skin)  # rim
+        mb.add(nh.ellipsoid(tuple(c + n * hr * 0.035), (hr * 0.025, hr * 0.12, hr * 0.18), rotation=rot, subdivisions=2),
+               tuple(v * 0.85 for v in skin))   # the bowl
+        e = _hp(hc, hr, sx * 0.27, -0.80, -0.28)
+        nh.eye(mb, e, Vector((sx * 0.3, -1, 0.05)).normalized(), hr * 0.10, skin, forward=(0, -1, 0))
+
+
+def face_paint(p, hc, hr, c, skin, hair):
+    """Bare face and the hair round it (crown down to the brow, sides behind the cheekbones,
+    sideburns down the jaw as in the restoration); darker round the eyes."""
+    X, Y, Z = ((p - hc) / hr)
+    if (p - hc).length > hr * 1.6:
+        return c
+    w = 0.0
+    if Z > 0.10 and Y > -0.92:
+        w = 1.0                                   # crown, above the torus
+    if Y > -0.40 and Z > -1.0:
+        w = 1.0                                   # sides and back of the head
+    if abs(X) > 0.42 and Z < -0.40:
+        w = max(w, min(1.0, (abs(X) - 0.42) / 0.12))   # sideburns / beard down the jaw
+    if Z < -1.18:
+        w = max(w, 0.6)                           # chin hair
+    if Z < -1.06 and Y > -0.7:
+        w = 1.0                                   # under the jaw
+    col = nh.lerp(FACE, hair, w)
+    for sx in (-1, 1):
+        d = (Vector((X, Y, Z)) - Vector((sx * 0.27, -0.80, -0.28))).length
+        if d < 0.30:
+            col = nh.lerp(col, nh.lerp(FACE, (0, 0, 0), 0.3), 1.0 - d / 0.30)   # deep, dark-ringed orbits
+    return col
 
 
 def build(s):
@@ -107,24 +210,9 @@ def build(s):
     hc = neck_top + Vector((0, -hr * 0.3, hr * 0.55))
     HEAD["c"], HEAD["r"] = hc.copy(), hr
     # braincase: small, long and low (TM 266 is elongated, flat-topped, with a nuchal crest behind)
-    b.add(nh.ellipsoid(tuple(hc + Vector((0, hr * 0.14, -hr * 0.04))), (hr * 0.74, hr * 0.98, hr * 0.64)), HAIR)
+    b.add(nh.ellipsoid(tuple(hc + Vector((0, hr * 0.20, -hr * 0.02))), (hr * 0.74, hr * 0.96, hr * 0.60)), HAIR)
     b.add(nh.ellipsoid(tuple(hc + Vector((0, hr * 0.78, -hr * 0.30))), (hr * 0.58, hr * 0.30, hr * 0.34)), HAIR)  # nuchal crest
-    # face: a fairly flat, broad, tall mid-face under the brow (flatter than a chimp's), then a
-    # moderate lower-face muzzle (subnasal prognathism) - broad and flat-fronted, not a ball
-    b.add(nh.ellipsoid(tuple(hc + Vector((0, -hr * 0.52, -hr * 0.34))), (hr * 0.66, hr * 0.36, hr * 0.58)), SKIN)
-    face_c = hc + Vector((0, -hr * (0.66 + 0.38 * s.muzzle), -hr * 0.78))
-    b.add(nh.ellipsoid(tuple(face_c), (hr * 0.50, hr * (0.26 + 0.2 * s.muzzle), hr * 0.34)), SKIN)
-    b.add(nh.ellipsoid(tuple(face_c + Vector((0, -hr * 0.08, -hr * 0.04))), (hr * 0.42, hr * 0.14, hr * 0.21)), SKIN)
-    # lower jaw and chin: the muzzle's underside
-    b.add(nh.ellipsoid(tuple(face_c + Vector((0, hr * 0.15, -hr * 0.22))), (hr * 0.46, hr * 0.40, hr * 0.25)), SKIN)
-    # brow torus: Toumai's signature - a massive continuous bar that juts forward over both eyes and
-    # wraps round the sides, with a low receding forehead (a post-torus hollow) behind it
-    br = hr * 0.16 * s.brow
-    b.add(nh.tube([tuple(hc + Vector((sx * hr * 0.42, -hr * (0.96 - 0.13 * abs(sx) ** 2), hr * (0.02 - 0.03 * abs(sx)))))
-                   for sx in (-1.55, -1.0, -0.45, 0, 0.45, 1.0, 1.55)],
-                  [br * 0.55, br * 0.95, br, br * 0.9, br, br * 0.95, br * 0.55], sides=14), SKIN)
-    for sx in (-1, 1):  # ears: round, low on the side of the head
-        b.add(nh.ellipsoid(tuple(hc + Vector((sx * hr * 0.80, hr * 0.12, -hr * 0.20))), (hr * 0.09, hr * 0.2, hr * 0.24)), SKIN)
+    face_shells(b, hc, hr, SKIN)
     # arms (right arm forward), long: fingertips at the knees
     L = S * s.arm
     for sx, sw in ((-1, -1), (1, 1)):
@@ -183,19 +271,16 @@ def build(s):
             p = l.vert.co
             hair_w = t[0] * s.fur + t[2] * (1.0 - CHEST_SKIN)
             qv = p - hc
-            if qv.length < hr * 1.3 and qv.z > -hr * 0.2 and qv.y > -hr * 0.72:
-                hair_w = max(hair_w, 1.0)   # head hair over the crown, back and sides of the head
             c = nh.lerp(s.skin, s.hair, min(1.0, hair_w))
+            if qv.length < hr * 1.6 and qv.z > -hr * 1.4:
+                c = face_paint(p, hc, hr, c, s.skin, s.hair)
             if t[1] > 0.5 and p.z < zh * 0.8 and qv.length > hr * 2:   # hands and feet: darker, greyer
                 c = nh.lerp(c, PALM, 0.6)
             c = nh.lerp(c, nh.lerp(c, (0, 0, 0), 0.3), 0.3 * max(0.0, noise.noise(p * 25)))
             l[col] = (c[0], c[1], c[2], 1.0)
     mb = nh.MeshBuilder()
     mb.add(fused)
-    for sx in (-1, 1):
-        e = hc + Vector((sx * hr * 0.28, -hr * 0.83, -hr * 0.27))
-        out = Vector((sx * 0.35, -1, 0)).normalized()
-        nh.eye(mb, e, out, hr * 0.14, s.skin, forward=(0, -1, 0))
+    face_details(mb, hc, hr, FACE)
     obj = mb.to_object(s.name)
     nh.ground_to_zero(obj)
     top = max(v.co.z for v in obj.data.vertices)

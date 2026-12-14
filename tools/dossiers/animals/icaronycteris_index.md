@@ -20,6 +20,7 @@
 - Claw on the index finger (digit II) as well as the thumb (Wikipedia; Jepsen 1966).
 - Wings relatively short and broad compared with modern bats; long hind legs; shrew-like teeth.
 - Side/front views: no fossil; inferred from living vespertilionids. Top view = the fossils.
+- **Face landmarks (2026-12-14):** Face (fossils show a simple-nosed vespertilionid-like skull; Myotis as living look-alike): short pointed muzzle with a bare dark nose and side nostrils; puffy lip glands; small eyes in fur; tall oval ears with a tragus set on the side of the head.
 
 ## 6. Surface
 - Fur on body, naked membranes. Geometry: body, ears, membrane, finger bones.
@@ -49,3 +50,5 @@
 - r2: half-span 0.95->1.3 (span/length 2.62), tail 0.34->0.50 (~half the length), tail
   membrane 0.4->0.15 (tail mostly free), index finger with claw (new opt-in
   nh_pal_bat.Spec.index_claw). Tris 9968->10428.
+
+- 2026-12-14 face rework (tools/blender/nh_face_post.py via the species script): set eyes, muzzle blended into the brow, lip glands, dark nose + nostrils, lip line, tall cupped ears with tragus (builder cone ears shrunk away, bead eyes removed).
