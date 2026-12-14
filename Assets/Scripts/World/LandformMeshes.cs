@@ -616,7 +616,7 @@ namespace NaturalHistory.World
             foreach (var c in HexScatter(rng, rng.Next(12, 16), a * 0.7f, 0.14f * size, new List<Vector2>()))
             {
                 float central = 1f - c.magnitude / a; // taller toward the middle
-                hills.Add((c, size * Range(rng, 0.15f, 0.24f) * (0.7f + 0.6f * central), size * Range(rng, 0.22f, 0.32f),
+                hills.Add((c, size * Range(rng, 0.23f, 0.36f) * (0.7f + 0.6f * central), size * Range(rng, 0.22f, 0.32f),
                            Range(rng, 1.4f, 2.1f), rng.Next(7, 11), Range(rng, 0f, 1f)));
             }
             float top = 0f;
@@ -668,7 +668,7 @@ namespace NaturalHistory.World
         static void AddRedCliffs(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
         {
             float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
-            float tall = size * Range(rng, 0.28f, 0.36f), ledge = Range(rng, 0.5f, 0.7f);
+            float tall = size * Range(rng, 0.42f, 0.54f), ledge = Range(rng, 0.5f, 0.7f);
             float gAng = Range(rng, 0f, Mathf.PI);
             var gDir = new Vector2(Mathf.Sin(gAng), Mathf.Cos(gAng));
             var gSide = new Vector2(gDir.y, -gDir.x);
@@ -757,7 +757,7 @@ namespace NaturalHistory.World
             }
             float sink = 0.015f * size;
             var feet = new List<(Vector2 p, float r)>();
-            float tallest = size * Range(rng, 0.4f, 0.52f);
+            float tallest = size * Range(rng, 0.55f, 0.7f);
             for (float u = -reach * 0.85f; u < reach * 0.85f && feet.Count < 18; u += size * Range(rng, 0.05f, 0.09f))
             {
                 // the tallest toward the ridge's middle
@@ -825,7 +825,7 @@ namespace NaturalHistory.World
                     var dir = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang));
                     if (InHex(p, a * 0.74f) && !feet.Exists(f => (f.p - p).magnitude < (f.r + r) * 0.55f))
                     {
-                        float h = r * Range(rng, 1.1f, 1.8f), round = Range(rng, 2f, 3.2f);
+                        float h = r * Range(rng, 1.6f, 2.6f), round = Range(rng, 2f, 3.2f);
                         AddDanxiaLathe(b, rng, size, p, FootY(ground, p, r), h, r, t => Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow(t, round)), 0.5f),
                                        10, 11, Ring, seed + feet.Count * 2.3f, steps: 0.05f,
                                        lean: new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)) * r * 0.15f, squeeze: Range(rng, 0.05f, 0.3f), squeezeDir: new Vector2(dir.y, -dir.x));
