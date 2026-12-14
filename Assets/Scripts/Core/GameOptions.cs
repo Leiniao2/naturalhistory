@@ -14,8 +14,9 @@ namespace NaturalHistory.Core
         public string mapSize;    // GameOptions.MapSizeNames
         public string difficulty; // GameOptions.DifficultyNames
         public string disasters;  // GameOptions.DisasterNames
+        public int lengthTable;   // 1: lengthTier on today's table; 0: saves from before (GameOptions.FromSave)
 
-        public static GameSettings Default => new() { landTier = 3, lengthTier = 1, startAge = nameof(GeologicalAge.Ediacaran),
+        public static GameSettings Default => new() { landTier = 3, lengthTier = 2, lengthTable = 1, startAge = nameof(GeologicalAge.Ediacaran),
                                                       mapSize = "Medium", difficulty = "Normal", disasters = "Normal" };
     }
 
@@ -27,9 +28,12 @@ namespace NaturalHistory.Core
         public static readonly string[] LandNames   = SizeNames;
         public static readonly float[]  LandShares  = { 0.2f, 0.3f, 0.4f, 0.5f, 0.6f }; // share of the map that is land today
 
-        // Turns per period × this; tier 2 ("Fast") is the base table in ages.json
+        // Turns per period × this; Standard is the base table in ages.json (237 turns in all; Very fast
+        // 142, Fast 200, Long 358, Epic 474). The sixth factor, with no name, is the old Epic (×3),
+        // kept for saves made with it (FromSave)
         public static readonly string[] LengthNames   = { "Very fast", "Fast", "Standard", "Long", "Epic" };
-        public static readonly float[]  LengthFactors = { 0.6f, 1f, 1.5f, 2f, 3f };
+        public static readonly float[]  LengthFactors = { 0.6f, 0.85f, 1f, 1.5f, 2f, 3f };
+        public const int DefaultLength = 2;
 
         // Map size: columns × rows of hexes, and how many players it suits (a suggestion, not a limit)
         public static readonly string[]     MapSizeNames = SizeNames; // saves naming "Standard" (now Medium) fall back to the default tier, the same one
@@ -79,8 +83,19 @@ namespace NaturalHistory.Core
         // can be shown from the Silurian on, see UnderView.SurfaceOpen.)
         public static bool StartsUnderSea(GeologicalAge age) => age < GeologicalAge.Devonian;
 
-        // Saves from before these settings existed: the defaults (Large land, Fast)
-        public static GameSettings FromSave(GameSettings saved, bool present) =>
-            present ? saved : new GameSettings { landTier = 3, lengthTier = 1, startAge = nameof(GeologicalAge.Ediacaran) };
+        // Saves from before these settings existed: the defaults (Large land, the base table). Saves
+        // from before today's length table: their tier moved to the one with the same factor (the old
+        // Fast ×1 is now Standard, Standard ×1.5 Long, Long ×2 Epic, the old Epic ×3 the unnamed tier),
+        // so the game keeps its periods
+        public static GameSettings FromSave(GameSettings saved, bool present)
+        {
+            if (!present) return new GameSettings { landTier = 3, lengthTier = DefaultLength, lengthTable = 1, startAge = nameof(GeologicalAge.Ediacaran) };
+            if (saved.lengthTable < 1)
+            {
+                saved.lengthTier = saved.lengthTier switch { 0 => 0, 1 => 2, 2 => 3, 3 => 4, _ => 5 };
+                saved.lengthTable = 1;
+            }
+            return saved;
+        }
     }
 }

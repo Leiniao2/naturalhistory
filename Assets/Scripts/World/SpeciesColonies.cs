@@ -392,6 +392,15 @@ namespace NaturalHistory.World
             if (onChosen != null) MovePathView.ShowPlaces(offered);
         }
 
+        // Stops choosing (the Reproduce button, now Cancel): nothing is placed, the group back to its orders
+        public void CancelChoosing()
+        {
+            if (!IsChoosingTile) return;
+            var group = selected;
+            EndChoosing();
+            Select(group != null && group.CanAttack && !group.IsBusy ? group : null);
+        }
+
         private void EndChoosing()
         {
             if (offered.Count > 0) MovePathView.Hide();
@@ -833,15 +842,15 @@ namespace NaturalHistory.World
             return true;
         }
 
-        // How much the age's animals are enlarged: EarlyAgeZoom at ZoomFadeFrom, easing smoothly
-        // (smoothstep over the periods) down to LateAgeZoom at ZoomFadeTo, every period a little less
-        // than the one before. (Following each age's biggest animal jumped from about 2.3 in the
+        // How much the age's animals are enlarged: EarlyAgeZoom at ZoomFadeFrom down to LateAgeZoom
+        // at ZoomFadeTo in a geometric series, each period the same share smaller than the one before
+        // (2.5, 2.32, 2.14, 1.98… ×0.93 a period). (Following each age's biggest animal jumped from about 2.3 in the
         // Cambrian to 1 in the Ordovician. In the Quaternary a rabbit is about 0.6 cells, a wolf 0.9,
         // an elephant 1.5 and a blue whale 2.3.)
         private static float AgeZoom(GeologicalAge age)
         {
             float t = Mathf.InverseLerp((float)ZoomFadeFrom, (float)ZoomFadeTo, (float)age);
-            return Mathf.Lerp(EarlyAgeZoom, LateAgeZoom, Mathf.SmoothStep(0f, 1f, t));
+            return EarlyAgeZoom * Mathf.Pow(LateAgeZoom / EarlyAgeZoom, t);
         }
 
         private static Mesh LoadMesh(string path)

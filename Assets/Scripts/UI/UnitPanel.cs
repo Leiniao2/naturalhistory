@@ -413,7 +413,11 @@ namespace NaturalHistory.UI
             if (Bioworks.Instance?.At(Copy.group.Cell) is Biowork here && here.Owner != null && here.Owner.Index == Copy.group.Owner.Index)
                 detailLabel.text += "\n" + Loc.F("On your {0}: {1}", Loc.T(here.Definition.name), Bioworks.Effects(here.Definition));
 
-            reproduceButton.SetEnabled(breedBlocker == null);
+            // while its young wait for a tile, the button cancels instead
+            bool placing = choosingFor == Copy && SpeciesColonies.Instance != null && SpeciesColonies.Instance.IsChoosingTile;
+            if (!placing) choosingFor = null;
+            reproduceButton.text = Loc.T(placing ? "Cancel" : "Reproduce");
+            reproduceButton.SetEnabled(placing || breedBlocker == null);
             evolveButton.EnableInClassList("ready", ready > 0);
             evolveButton.SetEnabled(total > 0);
             skipButton.SetEnabled(UnitCycle.Instance != null && UnitCycle.Instance.Awaits(Copy.group));
@@ -582,10 +586,17 @@ namespace NaturalHistory.UI
         }
 
         // The young go where the player says: the free neighbouring tiles are marked, and clicking
-        // one of them places them there (any other click cancels)
+        // one of them places them there (any other click, or the button again, cancels)
+        private OwnedCopy choosingFor; // the copy whose young are waiting for a tile
         private void OnReproduce()
         {
             if (Copy == null || SpeciesColonies.Instance == null) return;
+            if (choosingFor == Copy && SpeciesColonies.Instance.IsChoosingTile)
+            {
+                SpeciesColonies.Instance.CancelChoosing();
+                choosingFor = null;
+                return;
+            }
             var copy  = Copy;
             var cells = Evolution.ReproduceCells(copy);
             if (cells.Count == 0 || Evolution.TurnsUntilReproduce(copy) > 0)
@@ -596,9 +607,11 @@ namespace NaturalHistory.UI
             }
             SpeciesColonies.Instance.ChooseTile(cells, cell =>
             {
+                choosingFor = null;
                 Evolution.Reproduce(copy, out var message, cell);
                 if (message != null) Message?.Invoke(message);
             });
+            if (SpeciesColonies.Instance.IsChoosingTile) choosingFor = copy;
             Message?.Invoke(Loc.T("Click a marked tile to place the young"));
         }
     }

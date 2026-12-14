@@ -129,13 +129,15 @@ namespace NaturalHistory.UI
             }
             dealt.text = Loc.F("Expected damage dealt: {0} ({1} → {2} HP)", Hp(f.dealt), Hp(d.Hp), Hp(Mathf.Max(0f, d.Hp - f.dealt)));
             dealt.style.color = Good;
+            bool kills = f.Kills(d), dies = !f.ambush && f.back >= a.Hp;
+            // a counterattack it can't survive: just that, not the damage
             back.text = f.ambush ? Loc.T("An ambush: no counterattack")
+                      : dies ? Loc.T("Expected: your animal dies of the counterattack")
                       : Loc.F("Expected damage taken: {0} ({1} → {2} HP)", Hp(f.back), Hp(a.Hp), Hp(Mathf.Max(0f, a.Hp - f.back)));
             back.style.color = f.back > 0f ? Bad : Good;
-            bool kills = f.Kills(d), dies = f.back >= a.Hp;
             outcome.text = kills && dies ? Loc.T("Expected: both are wiped out")
                          : kills ? Loc.T("Expected: the foe is wiped out")
-                         : dies ? Loc.T("Expected: your animal dies of the counterattack")
+                         : dies ? ""
                          : Loc.T("Expected: both survive");
             outcome.style.color = dies ? Bad : kills ? Good : Dim;
         }
