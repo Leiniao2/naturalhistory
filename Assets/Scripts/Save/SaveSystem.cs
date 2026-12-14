@@ -53,7 +53,8 @@ namespace NaturalHistory.Save
         public List<string> everOwned;          // species the human player has ever had (EvolutionManager: Reappear); null in older saves
         public List<int> aiPoints;
         public List<string> discoveries;        // grounds, plants and animals the human player has discovered (Progression/Discoveries); null in older saves              // each AI player's EP, by player index (Players/AiPlayers); null in older saves
-        public string explored;                 // tiles the human player has explored, a bit per tile (FogOfWar); null in older saves
+        public string explored;                 // tiles the human player has explored on the surface and in the sky, a bit per tile (FogOfWar); null in older saves
+        public string exploredUnder;            // ... and in the layer under sea level (FogOfWar); null in older saves, which explored both at once
         public List<BioworkSave> bioworks;      // reefs, mounds, nests… built (World/Bioworks); null in older saves
         public List<BurntSave> burnt;           // land a wildfire has burnt, and the turns until it grows back (World/BurntLand); null in older saves
         public List<StormTraceSave> stormTraces; // snow or dust a storm left on the plants, and the turns it stays (World/StormTraces); null in older saves
@@ -301,6 +302,7 @@ namespace NaturalHistory.Save
             data.discoveries = Discoveries.Instance?.Capture();
             WildBirths.Instance?.Capture(data);
             data.explored = FogOfWar.Instance?.CaptureExplored();
+            data.exploredUnder = FogOfWar.Instance?.CaptureExploredUnder();
             data.bioworks = Bioworks.Instance?.Capture();
             data.burnt = BurntLand.Instance?.Capture();
             data.stormTraces = StormTraces.Instance?.Capture();
@@ -352,7 +354,7 @@ namespace NaturalHistory.Save
             BurntLand.Instance?.Restore(data.burnt);   // and the burnt land
             StormTraces.Instance?.Restore(data.stormTraces); // and the snow or dust storms left on the plants
             MeteorCraters.Instance?.Restore(data.craters); // and the meteor craters
-            FogOfWar.Instance?.RestoreExplored(data.explored);
+            FogOfWar.Instance?.RestoreExplored(data.explored, data.exploredUnder);
             TreeTasks.Instance?.Restore(data.treeTasks, data.turn); // the turn's own counts were in the save
         }
     }

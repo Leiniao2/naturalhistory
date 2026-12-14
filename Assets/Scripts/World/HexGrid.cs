@@ -429,7 +429,9 @@ namespace NaturalHistory.World
                         mesh = Track(MapFeatureMeshes.CreateCanyon(rng, cellSize, p => LocalGround(cell, p), RiverCenterlines(cell),
                                                                    cell.HasRiver ? RiverWidth(cell.RiverFlow, RiverStyle(cell.RiverSystem).Item1) : 0f));
                         unique = true; others++; break;
-                    case TerrainFeature.Danxia:  mesh = Track(MapFeatureMeshes.CreateDanxia(rng, cellSize, p => LocalGround(cell, p)));  unique = true; others++; break;
+                    case TerrainFeature.Danxia:  // its form by the country: forested red cliffs, towers or domes in wet hills, rainbow ridges in desert
+                        mesh = Track(MapFeatureMeshes.CreateDanxia(rng, cellSize, p => LocalGround(cell, p), cell.Moisture, cell.Terrain.kind));
+                        unique = true; others++; break;
                     case TerrainFeature.Karst: // drowned towers rise from a sea floor below the water (surface at 0, as for fjords)
                         mesh = Track(cell.IsWater ? MapFeatureMeshes.CreateKarst(rng, cellSize, _ => -0.05f * cellSize, true)
                                                   : MapFeatureMeshes.CreateKarst(rng, cellSize, p => LocalGround(cell, p), false, cell.Moisture, cell.Terrain.kind));
@@ -840,8 +842,10 @@ namespace NaturalHistory.World
                 return TerrainFeature.WhiteCliffs;
             if (!dry || sea > 0) return TerrainFeature.None;
             // canyons are cut by rivers: only where a river crosses dry upland
+            // red Danxia cliffs, towers and domes in warm, wet hill country (Danxiashan, Langshan), forest on and round them
+            if (kind == TerrainKind.Hill && !dry && sea == 0 && lat < 0.45f && TileRoll(q, r, 10) < 0.025f) return TerrainFeature.Danxia;
             if (cell.Elevation >= 2 && cell.HasRiver && cell.RiverOut >= 0 && TileRoll(q, r, 4) < 0.35f) return TerrainFeature.Canyon;
-            if (kind == TerrainKind.Desert && TileRoll(q, r, 6) < 0.035f) return TerrainFeature.Danxia; // rainbow hills: arid desert only (Zhangye)
+            if (kind == TerrainKind.Desert && TileRoll(q, r, 6) < 0.035f) return TerrainFeature.Danxia; // in desert: mostly rainbow ridges (Zhangye), else bare towers or domes
             if (cell.Elevation <= 2 && TileRoll(q, r, 7) < 0.05f)
                 return TileRoll(q, r, 8) < 0.5f ? TerrainFeature.PinkSaltLake : TerrainFeature.SaltLake;
             return TerrainFeature.None;

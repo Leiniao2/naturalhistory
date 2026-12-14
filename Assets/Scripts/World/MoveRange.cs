@@ -129,8 +129,8 @@ namespace NaturalHistory.World
                 {
                     if (n == null || range.AttackFrom.ContainsKey(n)) continue;
                     if (!(group.CanEnter(n) || !group.CanMove)) continue; // fixed colonies strike in place
-                    if (!FogOfWar.IsVisible(n)) continue; // no striking at what can't be seen (fog of war)
-                    if (SpeciesColonies.Attackable(group, n) != null) range.AttackFrom[n] = c;
+                    var target = SpeciesColonies.Attackable(group, n);
+                    if (target != null && FogOfWar.InSight(target)) range.AttackFrom[n] = c; // no striking at what can't be seen (fog of war, in the target's layer)
                 }
             }
             return range;

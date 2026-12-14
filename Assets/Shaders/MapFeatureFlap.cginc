@@ -70,14 +70,16 @@ void ApplyJaw(inout float3 p, inout float3 n, float alpha, float2 hinge)
 // puts the hindmost and foremost pairs where the model's legs really are, for long necks and tails
 // (sauropods: species.json mapLegFront / mapLegRear); what lies behind the hind legs moves with
 // them and what lies ahead of the front legs with those. With on = 0 nothing changes.
+// With on = 2 the legs are marked one by one in the mesh instead (World/LimbMeshes.ForWalker:
+// insects, whose thin legs sprawl out to the sides, the knees above the back, so the hip height
+// can't tell them from the body): only the marked legs move, each swinging fore and aft from its
+// base as a whole and lifted on the way forward, in the phase the mesh gives it (a tripod); the
+// body, head and antennae stay still. The foot sweeps as far as a leg of the hip height would
+// (_StrideLegs.y), so the feet keep pace with the ground (ColonyGroup.Locomote).
 
-// Where one leg is in its cycle: x = swing (-1 back .. 1 forward), y = lift
-float2 StrideFoot(float bucket, float side, float pairs)
+// Where one leg is in its cycle, `offset` cycles behind the first: x = swing (-1 back .. 1 forward), y = lift
+float2 StrideCycle(float offset)
 {
-    float walk   = abs(pairs - 2) < 0.5 ? (1 - side) * 0.5 + bucket * 0.25 : fmod(bucket + side, 2) * 0.5;
-    float bound  = bucket * 0.35;
-    float offset = _StrideMode.y > 0.5 ? 0 : lerp(walk, bound, saturate(_StrideMode.z));
-
     float duty = _StrideMode.w;
     if (duty <= 0 || _StrideMode.y > 0.5)
     {
@@ -91,14 +93,34 @@ float2 StrideFoot(float bucket, float side, float pairs)
     return float2(1 - 2 * (u - air) / duty, 0);
 }
 
+// ...one leg of a pair along the body: neighbouring pairs and the two sides out of step (see above)
+float2 StrideFoot(float bucket, float side, float pairs)
+{
+    float walk   = abs(pairs - 2) < 0.5 ? (1 - side) * 0.5 + bucket * 0.25 : fmod(bucket + side, 2) * 0.5;
+    float bound  = bucket * 0.35;
+    return StrideCycle(_StrideMode.y > 0.5 ? 0 : lerp(walk, bound, saturate(_StrideMode.z)));
+}
+
+// Legs marked in the mesh (_StrideLegPos.w = 2): lash = uv3 as LimbMeshes writes it (y 2 = a leg,
+// z how far out along it, w its phase)
+void ApplyMarkedStride(inout float3 p, float4 lash)
+{
+    if (lash.y < 1.5 || lash.z <= 0.001) return;
+    float2 foot = StrideCycle(_StrideMode.y > 0.5 ? 0 : lash.w / 6.2831853);
+    float reach = _StrideLegs.y * tan(min(_Stride, 1.2));
+    p.z += reach * foot.x * lash.z;
+    p.y += reach * 0.5 * foot.y * lash.z;
+}
+
 // The legs are not separate pieces: the belly between them, the crotch and the skin from one pair
 // to the next are the same surface. So the left and right legs' motions blend across the midline
 // (within _StrideLegs.y * 0.08 of it: the inside of the thighs), and neighbouring pairs' across the
 // boundary between them, instead of switching from one vertex to the next, which tore the skin
 // open; the middle of the belly, where opposite legs' swings cancel, stays put.
-void ApplyStride(inout float3 p)
+void ApplyStride(inout float3 p, float4 lash)
 {
     if (_Stride == 0) return;
+    if (_StrideLegPos.w > 1.5) { ApplyMarkedStride(p, lash); return; }
     float hip   = _StrideLegs.x;
     float leg   = max(_StrideLegs.y, 1e-4);
     float below = hip - p.y;

@@ -144,7 +144,7 @@ namespace NaturalHistory.Progression
             foreach (var g in colonies.Groups)
             {
                 if (g == null || g.Definition == null || g.Cell == null || g.Owner == human) continue;
-                if (discovered.Contains(g.Definition.id) || !FogOfWar.IsVisible(g.Cell)) continue;
+                if (discovered.Contains(g.Definition.id) || !FogOfWar.InSight(g)) continue; // in sight in its own layer
                 if (evolution != null && evolution.HumanOwns(g.Definition.id)) continue;
                 discovered.Add(g.Definition.id);
                 found.Add(g.Definition);
@@ -170,7 +170,7 @@ namespace NaturalHistory.Progression
                     if (!g.Cell.Terrain.IsWater && discovered.Add("#land"))
                         Reward(Mathf.RoundToInt(LandfallReward * World.RealmAbilities.LandfallShare(human)), "Your animals set foot on land (+{0} EP)");
                 }
-                else if (g.Owner != null && FogOfWar.IsVisible(g.Cell) && discovered.Add("#met:" + g.Owner.Index))
+                else if (g.Owner != null && FogOfWar.InSight(g) && discovered.Add("#met:" + g.Owner.Index))
                     Reward(Mathf.RoundToInt(ContactReward * World.RealmAbilities.ContactShare(human)), "Met {1} (+{0} EP)", Loc.T(g.Owner.Name));
             }
         }

@@ -18,6 +18,8 @@ namespace NaturalHistory.World
     // millipedes and crustaceans), the left legs half a cycle behind the right. The MapFeature
     // shader (ApplyLash) moves them; ColonyGroup.Limbs keeps the cycle's phase in _Lash. Other
     // meshes are left as they are. The models must be readable (Read/Write in their import settings).
+    // Six-legged walkers on land (insects: ForWalker) are marked the same way but step in a tripod
+    // (BuildWalker), and the shader's ApplyStride, not ApplyLash, moves their legs with the stride.
     public static class LimbMeshes
     {
         public const float Beats      = 1.3f;  // leg cycles per second at span 1 (ColonyGroup.Limbs)
@@ -30,8 +32,44 @@ namespace NaturalHistory.World
         private static readonly HashSet<Mesh> marked = new();
         private static readonly Dictionary<Mesh[], Mesh[]> lodCache = new();
 
+        private static readonly Dictionary<Mesh, Mesh> walkCache = new();
+        private static readonly HashSet<Mesh> walking = new();
+        private static readonly Dictionary<Mesh[], Mesh[]> walkLodCache = new();
+        public static readonly Dictionary<Mesh, string> Notes = new(); // what BuildWalker found, by source mesh (SpeciesPoseShots)
+
         // Whether the mesh has legs or antennae marked (from For)
         public static bool Crawls(Mesh mesh) => mesh != null && marked.Contains(mesh);
+
+        // Whether the mesh has a walker's legs marked (from ForWalker)
+        public static bool Walks(Mesh mesh) => mesh != null && walking.Contains(mesh);
+
+        // A six-legged walker's mesh with each leg marked, or the mesh itself if its legs can't be
+        // told apart (fused into the body, or not readable): it then walks the old way, everything
+        // below the hips swinging (MapFeatureFlap.cginc ApplyStride)
+        public static Mesh ForWalker(Mesh source)
+        {
+            if (source == null) return null;
+            if (walkCache.TryGetValue(source, out var result)) return result;
+            result = BuildWalker(source) ?? source;
+            walkCache[source] = result;
+            if (result != source) walking.Add(result);
+            return result;
+        }
+
+        // { LOD0, LOD1, LOD2 } for a walker, as For: a level whose legs can't be found takes the one above
+        public static Mesh[] ForWalker(Mesh[] lods)
+        {
+            if (lods == null) return null;
+            if (walkLodCache.TryGetValue(lods, out var result)) return result;
+            result = new Mesh[lods.Length];
+            for (int i = 0; i < lods.Length; i++)
+            {
+                result[i] = Walks(lods[i]) ? lods[i] : ForWalker(lods[i]);
+                if (i > 0 && Walks(result[i - 1]) && !Walks(result[i])) result[i] = result[i - 1];
+            }
+            walkLodCache[lods] = result;
+            return result;
+        }
 
         // The mesh with its legs and antennae marked, or the mesh itself if it has none (or can't be read)
         public static Mesh For(Mesh source, bool fusedLegs)
@@ -258,6 +296,220 @@ namespace NaturalHistory.World
                 }
             }
             return legVerts.Count;
+        }
+
+        // A walker's legs. Each leg is grown from its foot (a slender part or a small bit reaching the
+        // ground) up through the parts touching it (tarsus, tibia, femur, coxa) until it meets the
+        // trunk, so a jointed leg built of several pieces moves as one, knee and all, and nothing
+        // else does: the trunk, the head and antennae, wings, and legs held off the ground (a
+        // mantis's raptorial forelegs) stay still. A leg swings from its base, where it meets the
+        // trunk (uv3.z: how far out along it from there, 0..1). Each side's legs
+        // are counted from the front and step in a tripod, the left fore, right middle and left hind
+        // legs together and the other three half a cycle later (uv3.w: 0 or pi). uv0 holds the
+        // swing at the tip as For's legs do (for ApplyLash); elsewhere it keeps the model's own
+        // uv0 (a jaw's hinge, ApplyJaw).
+        private static Mesh BuildWalker(Mesh source)
+        {
+            if (!source.isReadable) { Debug.LogWarning($"[LimbMeshes] {source.name} isn't readable: its legs can't step one by one."); return null; }
+            var verts = source.vertices;
+            int n = verts.Length;
+            if (n == 0) return null;
+            var parts = LooseParts(source, verts);
+            if (parts.Count < 5) return null;
+
+            var bounds = source.bounds;
+            float length = Mathf.Max(bounds.size.z, 1e-4f), height = Mathf.Max(bounds.size.y, 1e-4f);
+            float back = bounds.min.z, front = bounds.max.z;
+            int Bin(float z) => Mathf.Clamp((int)((z - back) / length * Bins), 0, Bins - 1);
+
+            // the trunk: the parts crossing the midline; its centre line the median height per slice
+            float eps = 0.01f * length;
+            var isBody = new bool[parts.Count];
+            var heights = new List<float>[Bins];
+            for (int k = 0; k < Bins; k++) heights[k] = new List<float>();
+            for (int p = 0; p < parts.Count; p++)
+            {
+                float minX = float.MaxValue, maxX = float.MinValue;
+                foreach (var i in parts[p]) { minX = Mathf.Min(minX, verts[i].x); maxX = Mathf.Max(maxX, verts[i].x); }
+                if (minX >= -eps || maxX <= eps) continue;
+                isBody[p] = true;
+                foreach (var i in parts[p]) heights[Bin(verts[i].z)].Add(verts[i].y);
+            }
+            var centre = FillGaps(Medians(heights));
+            float Centre(Vector3 v) => centre[Bin(v.z)];
+            float Inward(Vector3 v) => v.x * v.x + Sq(v.y - Centre(v));
+
+            // what a leg can be made of: slender segments and small bits (tarsi, claws, spines) that
+            // reach below the centre line somewhere; not the trunk, nor wings and plates, nor the
+            // veins of wings folded over the back
+            var limb = new bool[parts.Count];
+            for (int p = 0; p < parts.Count; p++)
+            {
+                if (isBody[p]) continue;
+                var part = parts[p];
+                int low = part[0];
+                foreach (var i in part) if (verts[i].y - Centre(verts[i]) < verts[low].y - Centre(verts[low])) low = i;
+                if (verts[low].y > Centre(verts[low]) + 0.02f * length) continue;
+                if (SizeOf(part, verts) < 0.08f * length) { limb[p] = true; continue; }
+                int a = part[0], b = part[0];
+                foreach (var i in part) if ((verts[i] - verts[a]).sqrMagnitude > (verts[b] - verts[a]).sqrMagnitude) b = i;
+                foreach (var i in part) if ((verts[i] - verts[b]).sqrMagnitude > (verts[a] - verts[b]).sqrMagnitude) a = i;
+                float len = (verts[b] - verts[a]).magnitude;
+                if (len < 1e-6f) continue;
+                // its girth slice by slice along it, so a leg bent at the knee in one piece is still slender
+                var axis = (verts[b] - verts[a]) / len;
+                const int Slices = 8;
+                var sum = new Vector3[Slices];
+                var count = new int[Slices];
+                int Slice(Vector3 v) => Mathf.Clamp((int)(Vector3.Dot(v - verts[a], axis) / len * Slices), 0, Slices - 1);
+                foreach (var i in part) { sum[Slice(verts[i])] += verts[i]; count[Slice(verts[i])]++; }
+                float girth = 1e-6f;
+                foreach (var i in part)
+                {
+                    int k = Slice(verts[i]);
+                    girth = Mathf.Max(girth, (verts[i] - sum[k] / count[k]).magnitude);
+                }
+                limb[p] = len >= 4f * girth;
+            }
+
+            // which of those touch each other, and which the trunk: a hash of their vertices in cells
+            // of the touching distance
+            float touch = 0.015f * length;
+            var cells = new Dictionary<Vector3Int, List<int>>();
+            Vector3Int Cell(Vector3 v) => new(Mathf.FloorToInt(v.x / touch), Mathf.FloorToInt(v.y / touch), Mathf.FloorToInt(v.z / touch));
+            for (int p = 0; p < parts.Count; p++)
+            {
+                if (!limb[p] && !isBody[p]) continue;
+                foreach (var i in parts[p])
+                {
+                    var c = Cell(verts[i]);
+                    if (!cells.TryGetValue(c, out var list)) cells[c] = list = new List<int>();
+                    if (list.Count == 0 || list[list.Count - 1] != p) list.Add(p);
+                }
+            }
+            var touching = new HashSet<int>[parts.Count];
+            var onTrunk = new bool[parts.Count];
+            foreach (var kv in cells)
+                for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    if (!cells.TryGetValue(kv.Key + new Vector3Int(dx, dy, dz), out var other)) continue;
+                    foreach (var p in kv.Value)
+                    {
+                        if (!limb[p]) continue;
+                        foreach (var q in other)
+                            if (isBody[q]) onTrunk[p] = true;
+                            else if (p != q) (touching[p] ??= new HashSet<int>()).Add(q);
+                    }
+                }
+
+            // feet: limb parts down on the ground; those touching each other are one foot
+            float ground = bounds.min.y + 0.08f * height;
+            var leg = new int[parts.Count];
+            for (int p = 0; p < parts.Count; p++) leg[p] = -1;
+            var queue = new Queue<int>();
+            int legs = 0;
+            for (int p = 0; p < parts.Count; p++)
+            {
+                if (!limb[p] || leg[p] >= 0) continue;
+                bool down = false;
+                foreach (var i in parts[p]) if (verts[i].y < ground) { down = true; break; }
+                if (!down) continue;
+                var foot = new Stack<int>();
+                foot.Push(p);
+                leg[p] = legs;
+                while (foot.Count > 0)
+                {
+                    int f = foot.Pop();
+                    queue.Enqueue(f);
+                    if (touching[f] == null) continue;
+                    foreach (var q in touching[f])
+                    {
+                        if (leg[q] >= 0 || !limb[q]) continue;
+                        bool qDown = false;
+                        foreach (var i in parts[q]) if (verts[i].y < ground) { qDown = true; break; }
+                        if (qDown) { leg[q] = legs; foot.Push(q); }
+                    }
+                }
+                legs++;
+            }
+            // ...and each leg grows up from its foot, all of them at once, so where two legs touch
+            // (coxae under the thorax) the parts go to the nearer; it ends at the parts that meet
+            // the trunk, so it doesn't run on into what else touches it there (a locust's hind
+            // femur lies against the folded wings)
+            while (queue.Count > 0)
+            {
+                int p = queue.Dequeue();
+                if (touching[p] == null || onTrunk[p]) continue;
+                foreach (var q in touching[p])
+                    if (limb[q] && leg[q] < 0) { leg[q] = leg[p]; queue.Enqueue(q); }
+            }
+
+            // a leg's base, reach and side. Its base is the point nearest the centre line of the
+            // parts where it meets the trunk (not of the whole leg: a stick insect's hind femur
+            // lies along the abdomen). Not a leg: one rooted high up on the head (antennae down on
+            // the ground; a flea's fore legs, rooted low under its head, are legs) or at the tip of
+            // the abdomen (cerci, an ovipositor); wings folded over the back and down to the ground
+            // (reaching across to the other side, or a whole network of veins: a leg, spines and
+            // all, is a few dozen pieces at most); a stub
+            var found = new List<(List<int> members, Vector3 b, float len, float side)>();
+            for (int l = 0; l < legs; l++)
+            {
+                var members = new List<int>();
+                for (int p = 0; p < parts.Count; p++) if (leg[p] == l) members.Add(p);
+                bool rooted = members.Exists(p => onTrunk[p]);
+                int b = parts[members[0]][0];
+                float meanX = 0f;
+                foreach (var p in members)
+                    foreach (var i in parts[p])
+                    {
+                        meanX += verts[i].x;
+                        if ((onTrunk[p] || !rooted) && Inward(verts[i]) < Inward(verts[b])) b = i;
+                    }
+                float side = meanX >= 0f ? 1f : -1f;
+                int tip = b;
+                bool across = false;
+                foreach (var p in members)
+                    foreach (var i in parts[p])
+                    {
+                        if ((verts[i] - verts[b]).sqrMagnitude > (verts[tip] - verts[b]).sqrMagnitude) tip = i;
+                        if (verts[i].x * side < -0.03f * length) across = true;
+                    }
+                float len = (verts[tip] - verts[b]).magnitude;
+                bool head = verts[b].z > front - 0.12f * length && verts[b].y > Centre(verts[b]);
+                bool ok = len >= 0.1f * length && !head && verts[b].z >= back + 0.12f * length && !across && members.Count <= 40;
+                if (ok) found.Add((members, verts[b], len, side));
+            }
+            Notes[source] = $"{parts.Count} parts, {legs} feet, {found.Count} legs";
+            if (found.Count < 4) return null;
+
+            var swing = new List<Vector3>();
+            source.GetUVs(0, swing);
+            if (swing.Count != n) { swing.Clear(); for (int i = 0; i < n; i++) swing.Add(Vector3.zero); }
+            var lash = new Vector4[n];
+            foreach (float s in new[] { -1f, 1f })
+            {
+                var row = found.FindAll(x => x.side == s);
+                row.Sort((x, y) => y.b.z.CompareTo(x.b.z)); // from the front
+                for (int k = 0; k < row.Count; k++)
+                {
+                    float phase = (k + (s < 0f ? 1 : 0)) % 2 == 1 ? Mathf.PI : 0f;
+                    var l = row[k];
+                    foreach (var p in l.members)
+                        foreach (var i in parts[p])
+                        {
+                            swing[i] = Vector3.forward * (l.len * LegSwing);
+                            lash[i] = new Vector4(0f, 2f, Mathf.Clamp01((verts[i] - l.b).magnitude / l.len), phase);
+                        }
+                }
+            }
+
+            var mesh = Object.Instantiate(source);
+            mesh.name = source.name + " (walking)";
+            mesh.SetUVs(0, swing);
+            mesh.SetUVs(3, lash);
+            return mesh;
         }
 
         // Vertices joined by triangles, or sharing a position (split for flat shading)

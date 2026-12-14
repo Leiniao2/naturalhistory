@@ -110,15 +110,19 @@ namespace NaturalHistory.Progression
             for (int q = 0; q < grid.Width; q++)
             {
                 var cell = grid.GetCell(q, r);
-                if (cell?.Terrain == null || !FogOfWar.IsVisible(cell)) continue;
-                known.Add("terrain:" + cell.Terrain.kind);
-                known.Add("feature:" + cell.Feature);
-                known.Add("under:" + cell.UnderFeature);
-                if (grid.ShowsStromatoliteFloor(cell)) known.Add("floor:stromatolites");
-                foreach (var p in cell.Plants.Concat(cell.UnderPlants))
+                if (cell?.Terrain == null) continue;
+                // each layer's sight shows that layer's things (as Scan): the surface's from the
+                // surface and the sky, the seabed's and underground's from below, open water from both
+                bool top = FogOfWar.IsVisible(cell, MapLayer.Surface), below = FogOfWar.IsVisible(cell, MapLayer.Under);
+                if (!top && !below) continue;
+                if (top || cell.IsWater) known.Add("terrain:" + cell.Terrain.kind);
+                if (top) known.Add("feature:" + cell.Feature);
+                if (below) known.Add("under:" + cell.UnderFeature);
+                if (below && grid.ShowsStromatoliteFloor(cell)) known.Add("floor:stromatolites");
+                foreach (var p in (top ? cell.Plants : Enumerable.Empty<PlantDefinition>()).Concat(below ? cell.UnderPlants : Enumerable.Empty<PlantDefinition>()))
                     if (p != null) { known.Add("plant:" + p.id); known.Add("plants:" + p.group); }
                 foreach (var g in colonies.GroupsAt(cell))
-                    if (g?.Definition != null && g.Owner != human) { known.Add("species:" + g.Definition.id); known.Add("group:" + g.Definition.group); }
+                    if (g?.Definition != null && g.Owner != human && FogOfWar.InSight(g)) { known.Add("species:" + g.Definition.id); known.Add("group:" + g.Definition.group); }
             }
         }
 
@@ -138,7 +142,7 @@ namespace NaturalHistory.Progression
             var before = new HashSet<HexCell>(grid.GetCellsInRange(from, FogOfWar.Vision(g.Definition, from, !g.CanMove) + bonus - 1));
             FogOfWar.Instance?.Refresh(grid);
             var fresh = grid.GetCellsInRange(g.Cell, FogOfWar.Vision(g) - 1)
-                .Where(c => c != null && !before.Contains(c) && FogOfWar.IsVisible(c)).ToList();
+                .Where(c => c != null && !before.Contains(c) && FogOfWar.IsVisible(c, g.Layer)).ToList(); // in its own layer's sight
             if (fresh.Count > 0) Scan(g, fresh);
         }
 

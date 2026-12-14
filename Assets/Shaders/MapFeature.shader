@@ -213,7 +213,7 @@ Shader "NaturalHistory/MapFeature"
             ApplyArms(positionOS, normalOS);
             ApplyFlap(positionOS, normalOS);
             ApplyUndulate(positionOS, normalOS);
-            ApplyStride(positionOS);
+            ApplyStride(positionOS, flex);
             ApplyLash(positionOS, lashSide, flex);
             ApplyGroundFit(positionOS);
             float bend = band.y > 0.5 ? 0 : flex.x;

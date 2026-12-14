@@ -113,12 +113,14 @@ namespace NaturalHistory.World
             Cloaked(g) && !SeesThrough(attacker) && !(attacker.Owner != null && attacker.Owner.IsHuman && FogOfWar.Reveals(g));
 
         // Whether a group of the human's with echolocation or electroreception is within `reach` of `cell`
-        public static bool HumanSensesNear(HexCell cell, int reach = 2)
+        // (and, given a layer, sees into it: FogOfWar.SameSight)
+        public static bool HumanSensesNear(HexCell cell, int reach = 2, MapLayer? layer = null)
         {
             var colonies = SpeciesColonies.Instance;
             if (colonies == null || cell == null) return false;
             foreach (var g in colonies.Groups)
-                if (g?.Owner != null && g.Owner.IsHuman && g.Cell != null && g.Cell.Coordinates.DistanceTo(cell.Coordinates) <= reach && SeesThrough(g))
+                if (g?.Owner != null && g.Owner.IsHuman && g.Cell != null && g.Cell.Coordinates.DistanceTo(cell.Coordinates) <= reach && SeesThrough(g)
+                    && (layer == null || FogOfWar.SameSight(g.Layer, layer.Value)))
                     return true;
             return false;
         }

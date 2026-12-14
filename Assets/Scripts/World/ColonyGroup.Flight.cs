@@ -130,6 +130,13 @@ namespace NaturalHistory.World
             {
                 m.filter.sharedMesh = fly ? m.flightMesh : m.restMesh;
                 m.showingFlight = fly;
+                // which uv channels the shader may read: an insect's resting mesh has its legs
+                // marked in uv3 (LimbMeshes.ForWalker), its flight model none
+                if (m.block != null && m.renderer != null)
+                {
+                    m.block.SetVector(SpeciesColonies.CreatureId, SpeciesColonies.CreatureFlags(m.filter.sharedMesh));
+                    m.renderer.SetPropertyBlock(m.block);
+                }
             }
             if (!fly) return;
             float open = Mathf.SmoothStep(0f, 1f, (air - SwapAt) / UnfoldTime);

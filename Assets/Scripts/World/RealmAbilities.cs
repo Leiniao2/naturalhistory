@@ -554,7 +554,7 @@ namespace NaturalHistory.World
                 foreach (var other in colonies.Groups)
                 {
                     if (other == null || other.Cell == null || other.Owner == null || other.Owner.Index == p.Index) continue;
-                    if (!mine.Any(g => territory.Distance(g.Cell, other.Cell) < FogOfWar.Vision(g))) continue;
+                    if (!mine.Any(g => FogOfWar.SameSight(g.Layer, other.Layer) && territory.Distance(g.Cell, other.Cell) < FogOfWar.Vision(g))) continue; // (in a layer it sees)
                     if (progression.FirstTime($"#ai-met:{p.Index}:{other.Owner.Index}"))
                         Give(p, EpCosts.Of(Mathf.RoundToInt(ProgressionManager.ContactReward * 2f * contact)), "burgess_shale");
                 }

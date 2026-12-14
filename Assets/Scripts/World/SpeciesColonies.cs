@@ -864,8 +864,14 @@ namespace NaturalHistory.World
             var mesh = LoadMesh(model);
             if (mesh == null) return null;
             return def.kingdom == "Protista" ? FlagellaMeshes.For(mesh) : IsCephalopod(def) ? FlagellaMeshes.ForArms(mesh)
-                 : Crawls(def) ? LimbMeshes.For(mesh, FusedLegs(def)) : mesh;
+                 : Crawls(def) ? LimbMeshes.For(mesh, FusedLegs(def))
+                 : StepsInTripod(def) ? LimbMeshes.ForWalker(mesh) : mesh;
         }
+
+        // Six-legged walkers (insects): each leg marked in the mesh, so they step one by one in a
+        // tripod instead of everything below the hips swinging (LimbMeshes.ForWalker, ApplyStride)
+        public static bool StepsInTripod(SpeciesDefinition def) =>
+            def != null && def.mapStyle == "Ground" && def.mapLegs == 3 && def.mapGait != "Slither";
 
         // Arthropods and lobopodians of the seabed, which swim on the map but would walk and wave
         // their antennae: their legs step in a wave along the body (LimbMeshes). Those that already
@@ -1283,8 +1289,10 @@ namespace NaturalHistory.World
                     block.SetVector(StrideLegsId, new Vector4(hipY, hipY - b.min.y, b.min.z, b.max.z));
                     // where the legs are along the body, for long necks and tails (mapLegFront / mapLegRear,
                     // from the snout); the shader's z runs from the tail (min) to the snout (max). Unset: the
-                    // pairs stay evenly spaced over the whole length, as before
-                    block.SetVector(StrideLegPosId, def.mapLegFront > 0f && def.mapLegRear > def.mapLegFront
+                    // pairs stay evenly spaced over the whole length, as before. An insect's legs are
+                    // marked one by one in its mesh instead (on = 2: LimbMeshes.ForWalker)
+                    block.SetVector(StrideLegPosId, LimbMeshes.Walks(body) ? new Vector4(0f, 0f, 0f, 2f)
+                        : def.mapLegFront > 0f && def.mapLegRear > def.mapLegFront
                         ? new Vector4(1f - def.mapLegRear, 1f - def.mapLegFront, def.mapLegBand > 0f ? def.mapLegBand : 0.2f, 1f)
                         : Vector4.zero);
                     block.SetVector(StrideModeId, new Vector4(def.mapLegs > 0 ? def.mapLegs : 2, gait == ColonyGait.Hop ? 1f : 0f, 0f, 0f));
@@ -1372,6 +1380,7 @@ namespace NaturalHistory.World
                 member.block     = block;
                 member.lodMeshes = SpeciesDetail.Lods(def, body, female ? def.femaleModel : null);
                 if (member.limbRate > 0f) member.lodMeshes = LimbMeshes.For(member.lodMeshes, FusedLegs(def));
+                else if (LimbMeshes.Walks(body)) member.lodMeshes = LimbMeshes.ForWalker(member.lodMeshes);
                 group.AddMember(member);
             }
             return footprint / boost; // (a thin body enlarged for its silhouette doesn't crowd its neighbours)

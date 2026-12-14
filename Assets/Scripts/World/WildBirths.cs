@@ -203,9 +203,9 @@ namespace NaturalHistory.World
                 var cell = blind[k];
                 blind[k] = blind[blind.Count - 1];
                 blind.RemoveAt(blind.Count - 1);
-                var fits = rng.NextDouble() < KinShare ? kin.Where(d => CanBeBornAt(d, cell)).ToList() : null;
-                if (fits == null || fits.Count == 0) fits = fauna.Where(d => CanBeBornAt(d, cell)).ToList();
-                if (fits.Count == 0) fits = kin.Where(d => CanBeBornAt(d, cell)).ToList();
+                var fits = rng.NextDouble() < KinShare ? kin.Where(d => Unseen(d, cell) && CanBeBornAt(d, cell)).ToList() : null;
+                if (fits == null || fits.Count == 0) fits = fauna.Where(d => Unseen(d, cell) && CanBeBornAt(d, cell)).ToList();
+                if (fits.Count == 0) fits = kin.Where(d => Unseen(d, cell) && CanBeBornAt(d, cell)).ToList();
                 if (fits.Count == 0) continue;
                 var def = Rarest(fits, count, rng);
                 if (colonies.SpawnColony(def, cell, null, rng.Next()) == null) continue;
@@ -231,7 +231,8 @@ namespace NaturalHistory.World
             GameDataLoader.Species.Where(d => d != null && !string.IsNullOrEmpty(d.model) && colonies.IsAliveNow(d) && !FromLongAgo(d, AgeNow));
 
         // Tiles a wild group can be born on unseen: not players' territory in every layer (CanBeBornAt
-        // checks the layer it would live in) and out of what the human sees right now (the computer players don't mind animals turning up by them)
+        // checks the layer it would live in) and out of what the human sees right now in some layer
+        // (Unseen checks the one it would live in; the computer players don't mind animals turning up by them)
         private List<HexCell> BlindCells()
         {
             var territory = Territory.TerritoryManager.Instance;
@@ -241,11 +242,15 @@ namespace NaturalHistory.World
             {
                 var cell = grid.GetCell(q, r);
                 if (cell == null || (territory != null && Territory.TerritoryManager.Layers.All(l => territory.OwnerOf(cell, l) != null))) continue;
-                if (FogOfWar.Active && FogOfWar.IsVisible(cell)) continue;
+                if (FogOfWar.Active && FogOfWar.IsVisible(cell, MapLayer.Surface) && FogOfWar.IsVisible(cell, MapLayer.Under)) continue;
                 blind.Add(cell);
             }
             return blind;
         }
+
+        // Whether `def` born on `cell` would be out of the human's sight, in the layer it would live in
+        private static bool Unseen(SpeciesDefinition def, HexCell cell) =>
+            !FogOfWar.Active || !FogOfWar.IsVisible(cell, Niches.HoldLayer(def, cell));
 
         // Ediacaran and Cambrian: only sea-floor life (no wild animals on land or at the sea surface yet)
         private static bool EarlyPeriod =>
@@ -324,7 +329,7 @@ namespace NaturalHistory.World
                 var cell = grid.GetCell(q, r);
                 if (cell == null || !CanBeBornAt(def, cell)) continue;
                 if (centers.Any(c => Distance(c, cell) < FarFromCenters)) continue;
-                if (FogOfWar.Active && FogOfWar.IsVisible(cell)) continue; // never in the human's sight
+                if (!Unseen(def, cell)) continue; // never in the human's sight
                 result.Add(cell);
             }
             return result;

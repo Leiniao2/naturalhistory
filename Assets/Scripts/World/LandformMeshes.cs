@@ -24,9 +24,10 @@ namespace NaturalHistory.World
         static readonly Color GorgeRiver  = new(0.26f, 0.50f, 0.56f);
         static readonly Color[] DanxiaBands = System.Array.ConvertAll(new Color[]
         {
-            new(0.74f, 0.30f, 0.22f), new(0.86f, 0.56f, 0.30f), new(0.90f, 0.80f, 0.56f), new(0.82f, 0.46f, 0.40f),
-            new(0.92f, 0.70f, 0.36f), new(0.62f, 0.36f, 0.40f), new(0.80f, 0.40f, 0.26f), new(0.88f, 0.86f, 0.70f),
-        }, c => Muted(c));
+            // Zhangye's beds: brick red, orange, salmon, cream, rust, ochre, red and grey-green
+            new(0.74f, 0.28f, 0.17f), new(0.88f, 0.48f, 0.24f), new(0.82f, 0.42f, 0.26f), new(0.82f, 0.71f, 0.52f),
+            new(0.62f, 0.25f, 0.17f), new(0.86f, 0.62f, 0.32f), new(0.80f, 0.34f, 0.20f), new(0.58f, 0.55f, 0.40f),
+        }, c => Color.Lerp(c, Muted(c), 0.5f)); // half the muting: the beds are bare and vivid
 
         // Red-rock landforms (Danxia, mesas, canyons) were too saturated: their colours are pulled
         // this far toward grey of the same brightness
@@ -554,44 +555,376 @@ namespace NaturalHistory.World
             return b.ToMesh(pink ? "PinkSaltLake" : "SaltLake");
         }
 
-        // ---- Danxia: rounded ridges of sandstone striped in bands of red, orange, cream and
-        //      lilac, the stripes tilted with the beds (Zhangye's rainbow mountains)
+        // ---- Danxia: red beds of sandstone and conglomerate, carved into one of four forms picked
+        //      by the country (PickDanxiaForm). Wet: forested red cliffs and mesas cut by a gorge
+        //      (Danxiashan), lone red towers and pillars (Langshan) or bald bee-hive domes
+        //      (Longhushan, the Bungle Bungle). Dry: Zhangye's bare rainbow ridges, or bare towers
+        //      and domes (Binggou).
 
-        public static Mesh CreateDanxia(System.Random rng, float size, System.Func<Vector2, float> ground)
+        public enum DanxiaForm { RainbowRidges, RedCliffs, RedTowers, BeehiveDomes }
+
+        static readonly Color DanxiaForest = new(0.24f, 0.37f, 0.17f);
+        static readonly Color DanxiaScrub  = new(0.47f, 0.48f, 0.32f);
+        static readonly Color DanxiaCap    = Muted(new Color(0.40f, 0.35f, 0.27f)); // the dark grit capping Zhangye's highest hills
+        // Bare red-brown rock of cliffs, towers and wet domes; the dry domes' orange beds and the
+        // dark crust of cyanobacteria between them (the Bungle Bungle)
+        static readonly Color DanxiaRock = Color.Lerp(new Color(0.60f, 0.27f, 0.17f), Muted(new Color(0.60f, 0.27f, 0.17f)), 0.5f);
+        static readonly Color DomeOrange = Color.Lerp(new Color(0.84f, 0.50f, 0.26f), Muted(new Color(0.84f, 0.50f, 0.26f)), 0.5f);
+        static readonly Color DomeCrust  = new(0.30f, 0.29f, 0.27f);
+
+        // moisture 0..1 and kind: the tile's (wet country gets forested cliffs, towers and domes, dry
+        // country bare ridges, towers and domes). form: this one, not a random one.
+        public static Mesh CreateDanxia(System.Random rng, float size, System.Func<Vector2, float> ground,
+                                        float moisture = 0.1f, TerrainKind kind = TerrainKind.Desert, DanxiaForm? form = null)
         {
             var b = new Builder();
-            float seed = Range(rng, 0f, 100f);
+            bool dry = kind is TerrainKind.Desert or TerrainKind.Steppe or TerrainKind.Barren || moisture < 0.3f;
+            var f = form ?? PickDanxiaForm(rng, dry);
+            // the rock's foot lies a little below the ground, so it rises out of it along a natural
+            // contour instead of ending in a ragged rim on top of it
+            float sink = 0.015f * size;
+            float Sunk(Vector2 p) => ground(p) - sink;
+            switch (f)
+            {
+                case DanxiaForm.RedCliffs:    AddRedCliffs(b, rng, size, Sunk); break;
+                case DanxiaForm.RedTowers:    AddRedTowers(b, rng, size, ground, dry); break;
+                case DanxiaForm.BeehiveDomes: AddBeehiveDomes(b, rng, size, ground, dry); break;
+                default:                      AddRainbowRidges(b, rng, size, Sunk); break;
+            }
+            return b.ToMesh("Danxia" + f);
+        }
+
+        static DanxiaForm PickDanxiaForm(System.Random rng, bool dry)
+        {
+            float[] w = dry ? new[] { 0.65f, 0f, 0.15f, 0.2f } : new[] { 0f, 0.45f, 0.3f, 0.25f }; // in DanxiaForm order
+            float roll = Range(rng, 0f, 1f);
+            for (int i = 0; i < w.Length; i++) { roll -= w[i]; if (roll < 0f) return (DanxiaForm)i; }
+            return dry ? DanxiaForm.RainbowRidges : DanxiaForm.RedCliffs;
+        }
+
+        // Zhangye: a crowd of steep, sharp-crested hills drawn out along the strike, their flanks
+        // fluted into spurs and V-gullies running down from the crests, bare and striped in red,
+        // orange, cream, ochre and grey-green along beds tilted across them; the highest sometimes
+        // capped in dark grit. Flat floors of the tile's own ground between them.
+        static void AddRainbowRidges(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
+        {
+            float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
             float dirA = Range(rng, 0f, Mathf.PI);
             var along = new Vector2(Mathf.Sin(dirA), Mathf.Cos(dirA));
             var across = new Vector2(along.y, -along.x);
-            int ridges = rng.Next(4, 7);
-            var offsets = new float[ridges]; var heights = new float[ridges]; var widths = new float[ridges];
-            for (int i = 0; i < ridges; i++)
+            var hills = new List<(Vector2 c, float h, float r, float stretch, int gullies, float phase)>();
+            foreach (var c in HexScatter(rng, rng.Next(12, 16), a * 0.7f, 0.14f * size, new List<Vector2>()))
             {
-                offsets[i] = Mathf.Lerp(-0.62f, 0.62f, (i + Range(rng, 0.2f, 0.8f)) / ridges) * size;
-                heights[i] = size * Range(rng, 0.1f, 0.2f);
-                widths[i]  = size * Range(rng, 0.1f, 0.15f);
+                float central = 1f - c.magnitude / a; // taller toward the middle
+                hills.Add((c, size * Range(rng, 0.15f, 0.24f) * (0.7f + 0.6f * central), size * Range(rng, 0.22f, 0.32f),
+                           Range(rng, 1.4f, 2.1f), rng.Next(7, 11), Range(rng, 0f, 1f)));
             }
+            float top = 0f;
+            foreach (var hill in hills) top = Mathf.Max(top, hill.h);
             float Height(Vector2 p)
             {
-                float x = Vector2.Dot(p, across), y = Vector2.Dot(p, along);
-                float h = 0f;
-                for (int i = 0; i < ridges; i++)
+                float best = 0f;
+                foreach (var (c, h, r, stretch, gullies, phase) in hills)
                 {
-                    float off = offsets[i] + Mathf.Sin(y / size * 4f + i * 1.7f + seed) * 0.05f * size;
-                    float d = (x - off) / widths[i];
-                    float crest = heights[i] * (0.75f + 0.25f * Mathf.Sin(y / size * 6f + i));
-                    h = Mathf.Max(h, crest * Mathf.Exp(-d * d * 1.6f));
+                    var d = p - c;
+                    float x = Vector2.Dot(d, across), y = Vector2.Dot(d, along) / stretch;
+                    float dist = Mathf.Sqrt(x * x + y * y) / r;
+                    if (dist >= 1.4f) continue;
+                    // spurs and gullies: a triangle wave round the hill, wandering a little, cutting
+                    // V-shaped channels that deepen downhill from just below the crest
+                    float th = Mathf.Atan2(x, y);
+                    float wander = (Mathf.PerlinNoise(seed + c.x * 5f + Mathf.Cos(th) * 1.1f + dist * 1.5f, c.y * 5f + Mathf.Sin(th) * 1.1f) - 0.5f) * 1.3f;
+                    float s = th / (Mathf.PI * 2f) * gullies + phase + wander;
+                    float gully = Mathf.Abs((s - Mathf.Floor(s)) * 2f - 1f); // 1 in a gully's axis, 0 on a spur's
+                    float t = 1f - dist * (1f + 0.4f * gully * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.06f, 0.4f, dist)));
+                    if (t > 0f) best = Mathf.Max(best, h * Mathf.Pow(t, 1.15f));
                 }
+                return best * RimFade(p, size);
+            }
+            // the beds dip at an angle to the ridges, so their stripes cross the flanks slantwise
+            float dipA = dirA + Range(rng, 0.3f, 0.7f) * (rng.NextDouble() < 0.5 ? -1f : 1f);
+            var dip = new Vector2(Mathf.Sin(dipA), Mathf.Cos(dipA));
+            float tilt = Range(rng, 0.45f, 0.75f) * (rng.NextDouble() < 0.5 ? -1f : 1f);
+            bool capped = rng.NextDouble() < 0.6;
+            float capAt = top * 0.8f;
+            // the stripes are coloured per pixel by the shader (BandColor), so their edges are smooth
+            // curves over the hills rather than following the triangles
+            AddHeightField(b, size, 36, Height, ground,
+                (m, h, nrm) => capped && h > capAt ? Shade(rng, DanxiaCap, 0.06f) * Mathf.Lerp(0.8f, 1.05f, nrm.y)
+                                                   : Banded(Range(rng, 0.95f, 1.04f) * Mathf.Lerp(0.84f, 1.04f, nrm.y)),
+                band: (p, h) =>
+                {
+                    float k = (h + Vector2.Dot(new Vector2(p.x, p.z), dip) * tilt) / size * 52f + Mathf.PerlinNoise(p.x * 4f + seed, p.z * 4f) * 1.2f;
+                    return k + 0.45f * Mathf.Sin(k * 1.3f + seed); // beds of uneven thickness
+                },
+                bandPalette: 1f);
+        }
+
+        // Danxiashan: flat-topped blocks of red conglomerate with sheer walls taller than the blocks
+        // are wide in places, split by a narrow gorge, a ledge part way up the broader walls; forest
+        // on the tops, the ledges and the scree at the foot. The walls are bare rock of one deep
+        // red-brown (grain and joints from the shader's rock detail), darker toward the foot and in
+        // the streaks where water runs down.
+        static void AddRedCliffs(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground)
+        {
+            float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
+            float tall = size * Range(rng, 0.28f, 0.36f), ledge = Range(rng, 0.5f, 0.7f);
+            float gAng = Range(rng, 0f, Mathf.PI);
+            var gDir = new Vector2(Mathf.Sin(gAng), Mathf.Cos(gAng));
+            var gSide = new Vector2(gDir.y, -gDir.x);
+            float gOff = Range(rng, -0.15f, 0.15f) * size, gWide = Range(rng, 0.035f, 0.05f) * size;
+            float Block(Vector2 p) // > 0 inside the rock, rising inward
+            {
+                float m = Mathf.PerlinNoise(seed + p.x * 2.2f, seed * 0.7f + p.y * 2.2f) * 0.75f
+                        + Mathf.PerlinNoise(seed + p.x * 6f, p.y * 6f - seed) * 0.25f
+                        + 0.32f * (1f - p.magnitude / a); // gathered toward the middle
+                // the gorge: a gently winding slot across the tile
+                float side = Vector2.Dot(p, gSide) - gOff - Mathf.Sin(Vector2.Dot(p, gDir) / size * 5f + seed) * 0.06f * size;
+                m -= 0.6f * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Abs(side) / (gWide * 2.2f)));
+                return m - 0.57f;
+            }
+            static Vector2 Ring6(int k) => new(Mathf.Sin(k * 1.0471976f), Mathf.Cos(k * 1.0471976f));
+            float Height(Vector2 p)
+            {
+                // opened (the most round about of the least round about): slivers and knobs too
+                // narrow to stand as a block, which would come out as spikes at this resolution, are
+                // worn away, while broad blocks keep their outline
+                float e = 0.04f * size;
+                float Worn(Vector2 q)
+                {
+                    float w = Block(q);
+                    for (int k = 0; k < 6; k++) w = Mathf.Min(w, Block(q + Ring6(k) * e));
+                    return w;
+                }
+                float m = Worn(p);
+                for (int k = 0; k < 6; k++) m = Mathf.Max(m, Worn(p + Ring6(k) * e));
+                // a sheer wall within a few hundredths of the edge, a second one further in (the ledge
+                // between), a slightly domed top, and a scree slope round the foot
+                float wall = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f, 0.012f, m));
+                float upper = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.07f, 0.085f, m));
+                float h = tall * (wall * ledge + upper * (1f - ledge)) + tall * 0.08f * Mathf.Clamp01(m * 3f)
+                        + size * 0.045f * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(-0.1f, 0f, m));
                 return h * RimFade(p, size);
             }
-            float tilt = Range(rng, -0.35f, 0.35f);
-            // stripes follow the tilted beds; coloured per pixel by the shader (BandColor), so their
-            // edges are smooth curves over the ridges rather than following the triangles
-            AddHeightField(b, size, 32, Height, ground, (m, h, nrm) => Banded(Range(rng, 0.97f, 1.03f) * Mathf.Lerp(0.88f, 1.04f, nrm.y)),
-                band: (p, h) => (h + Vector2.Dot(new Vector2(p.x, p.z), along) * tilt) / size * 34f + Mathf.PerlinNoise(p.x * 3f, p.z * 3f) * 0.8f,
-                bandPalette: 1f);
-            return b.ToMesh("Danxia");
+            int from = b.VertexCount;
+            AddHeightField(b, size, 34, Height, ground, (m, h, nrm) =>
+            {
+                if (nrm.y > 0.62f) return Shade(rng, DanxiaForest * Mathf.Lerp(0.8f, 1.15f, Mathf.PerlinNoise(m.x * 14f + seed, m.z * 14f)), 0.1f);
+                float streak = Mathf.PerlinNoise(m.x * 30f + seed, m.z * 30f) > 0.6f ? Range(rng, 0.62f, 0.75f) : 1f;
+                var c = DanxiaRock * (Range(rng, 0.95f, 1.04f) * streak);
+                c.a = 0f; // bare rock: grain per pixel (palette 3)
+                return c;
+            }, band: (p, h) => 1f, bandPalette: 3f);
+            // the walls darken toward their foot (damp, in the shade of the gorge and the forest)
+            for (int v = from; v < b.VertexCount; v++)
+                if (b.Normal(v).y < 0.62f)
+                {
+                    var q = b.Vertex(v);
+                    b.SetVertexColor(v, b.VertexColor(v) * Mathf.Lerp(0.72f, 1.04f, Mathf.Clamp01((q.y - ground(new Vector2(q.x, q.z))) / tall)));
+                }
+            // tree crowns on the tops, the ledges and the foot slopes
+            int crowns = 0;
+            foreach (var p in HexScatter(rng, 140, a * 0.86f, 0.03f * size, new List<Vector2>()))
+            {
+                float h = Height(p), e = 0.02f * size;
+                bool top = h > tall * 0.4f, foot = h > 0.012f * size && h < 0.055f * size;
+                if (!top && !foot) continue;
+                if (Mathf.Abs(Height(p + new Vector2(e, 0f)) - h) + Mathf.Abs(Height(p + new Vector2(0f, e)) - h) > 0.03f * size) continue; // the walls
+                float r = size * Range(rng, 0.018f, 0.028f);
+                AddBlob(b, rng, new Vector3(p.x, ground(p) + h + r * 0.3f, p.y), r, 0.7f, 0, Shade(rng, DanxiaForest * 0.8f, 0.15f));
+                if (++crowns >= 60) break;
+            }
+        }
+
+        // Langshan, Binggou: towers and pillars of red sandstone strung along a low ridge of their
+        // own scree: tapering, leaning a little, blocky and fluted down their joints, some grown
+        // together at the foot, flat-topped or rounded, of all heights. Bare red-brown rock; in wet
+        // country tufts of trees on their tops and forest on the ridge, in dry country bare grit.
+        static void AddRedTowers(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground, bool dry)
+        {
+            float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
+            float ang = Range(rng, 0f, Mathf.PI);
+            var dir = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang));
+            var side = new Vector2(dir.y, -dir.x);
+            float off = Range(rng, -0.12f, 0.12f) * size, wide = size * Range(rng, 0.15f, 0.2f), reach = a * 0.72f;
+            float Across(Vector2 p) => Vector2.Dot(p, side) - off - Mathf.Sin(Vector2.Dot(p, dir) / size * 4f + seed) * 0.08f * size;
+            float Ridge(Vector2 p)
+            {
+                float d = Mathf.Abs(Across(p)) / wide, u = Mathf.Abs(Vector2.Dot(p, dir));
+                if (d >= 1f) return 0f;
+                return size * 0.085f * Mathf.SmoothStep(0f, 1f, 1f - d) * Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(reach, reach * 0.6f, u))
+                       * (0.75f + 0.5f * Mathf.PerlinNoise(p.x * 8f + seed, p.y * 8f)) * RimFade(p, size);
+            }
+            float sink = 0.015f * size;
+            var feet = new List<(Vector2 p, float r)>();
+            float tallest = size * Range(rng, 0.4f, 0.52f);
+            for (float u = -reach * 0.85f; u < reach * 0.85f && feet.Count < 18; u += size * Range(rng, 0.05f, 0.09f))
+            {
+                // the tallest toward the ridge's middle
+                float mid = 1f - Mathf.Abs(u) / reach;
+                var along = dir * u;
+                var p = along + side * (off + Mathf.Sin(u / size * 4f + seed) * 0.08f * size + Range(rng, -0.6f, 0.6f) * wide);
+                int group = rng.NextDouble() < 0.35 ? 2 : 1; // now and then two grown together at the foot
+                for (int g = 0; g < group; g++)
+                {
+                    float r = size * Range(rng, 0.028f, 0.05f);
+                    var q = g == 0 ? p : p + new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)).normalized * r * 1.3f;
+                    if (!InHex(q, a * 0.82f) || feet.Exists(f => (f.p - q).magnitude < (f.r + r) * (g == 0 ? 1.15f : 0.6f))) continue;
+                    float h = Mathf.Max(tallest * Mathf.Lerp(0.35f, 1f, mid) * Range(rng, 0.55f, 1.05f), r * 3f);
+                    bool round = rng.NextDouble() < 0.5;
+                    float taper = Range(rng, 0.2f, 0.45f), dome = round ? Range(rng, 0.12f, 0.22f) : 0.05f;
+                    float Profile(float t)
+                    {
+                        float w = 1f - taper * t;
+                        if (t < 1f - dome) return w;
+                        float s = (t - (1f - dome)) / dome;
+                        return w * Mathf.Sqrt(Mathf.Max(0f, 1f - s * s * (round ? 0.9f : 0.3f)));
+                    }
+                    float la = Range(rng, 0f, Mathf.PI * 2f);
+                    var lean = new Vector2(Mathf.Sin(la), Mathf.Cos(la)) * h * Range(rng, 0f, 0.1f);
+                    float foot = FootY(ground, q, r) + Ridge(q) - sink;
+                    var rock = DanxiaRock * Range(rng, 0.92f, 1.06f);
+                    var top = AddDanxiaLathe(b, rng, size, q, foot, h, r, Profile, 7, 7, (ring, t) => rock, seed + feet.Count * 3.1f,
+                                             steps: 0.14f, lean: lean, squeeze: Range(rng, 0f, 0.35f));
+                    feet.Add((q, r));
+                    if (!dry) // a tuft of trees on the top
+                        for (int k = rng.Next(1, 4); k > 0; k--)
+                        {
+                            float s = r * Range(rng, 0.3f, 0.45f) * (1f - taper * 0.5f);
+                            var at = top + new Vector3(Range(rng, -1f, 1f), 0f, Range(rng, -1f, 1f)) * r * 0.35f;
+                            AddBlob(b, rng, at + Vector3.up * s * 0.2f, s, 0.8f, 0, Shade(rng, DanxiaForest * 0.85f, 0.12f));
+                        }
+                }
+            }
+            var screeColour = Muted(new Color(0.74f, 0.46f, 0.30f));
+            AddHeightField(b, size, 22, Ridge, p => ground(p) - sink,
+                (m, h, nrm) => Shade(rng, dry ? screeColour : DanxiaForest * Mathf.Lerp(0.8f, 1.1f, Mathf.PerlinNoise(m.x * 14f + seed, m.z * 14f)), 0.08f)
+                               * Mathf.Lerp(0.85f, 1.03f, nrm.y));
+            AddFootPlants(b, rng, size, p => ground(p) + Ridge(p) - sink, feet, dry, 3);
+        }
+
+        // Bee-hive domes (the Bungle Bungle's banded sandstone; Danxia's bald domes): rounded domes
+        // of all sizes, steep-sided, strung in rows that merge into lumpy ridges, deep narrow clefts
+        // between the rows. Dry: banded in orange and the dark grey-black of a crust of
+        // cyanobacteria, level all round; wet: plain red rock, green in the clefts and at the feet.
+        static void AddBeehiveDomes(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground, bool dry)
+        {
+            float seed = Range(rng, 0f, 100f), a = size * 0.8660254f;
+            var feet = new List<(Vector2 p, float r)>();
+            float bandOffset = Range(rng, 0f, 1f);
+            // dry: beds two or three rings thick, alternately orange and crusted dark
+            Color Ring(int ring, float t) => !dry ? DanxiaRock * (1.02f - 0.1f * t)
+                : (Mathf.FloorToInt(t * 5.5f + bandOffset) % 2 == 0 ? DomeOrange : DomeCrust);
+            foreach (var start in HexScatter(rng, rng.Next(4, 7), a * 0.55f, 0.17f * size, new List<Vector2>()))
+            {
+                float ang = Range(rng, 0f, Mathf.PI * 2f), turn = Range(rng, -0.6f, 0.6f);
+                var p = start;
+                float r = size * Range(rng, 0.06f, 0.12f);
+                for (int k = rng.Next(3, 7); k > 0 && feet.Count < 26; k--)
+                {
+                    var dir = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang));
+                    if (InHex(p, a * 0.74f) && !feet.Exists(f => (f.p - p).magnitude < (f.r + r) * 0.55f))
+                    {
+                        float h = r * Range(rng, 1.1f, 1.8f), round = Range(rng, 2f, 3.2f);
+                        AddDanxiaLathe(b, rng, size, p, FootY(ground, p, r), h, r, t => Mathf.Pow(Mathf.Max(0f, 1f - Mathf.Pow(t, round)), 0.5f),
+                                       10, 11, Ring, seed + feet.Count * 2.3f, steps: 0.05f,
+                                       lean: new Vector2(Range(rng, -1f, 1f), Range(rng, -1f, 1f)) * r * 0.15f, squeeze: Range(rng, 0.05f, 0.3f), squeezeDir: new Vector2(dir.y, -dir.x));
+                        feet.Add((p, r));
+                    }
+                    // the next one along the row, close enough that they grow together
+                    float next = size * Range(rng, 0.05f, 0.12f);
+                    p += dir * (r + next) * Range(rng, 0.6f, 0.8f);
+                    r = next;
+                    ang += turn * Range(rng, 0.3f, 1f);
+                }
+            }
+            AddFootPlants(b, rng, size, ground, feet, dry, 4);
+        }
+
+        // Trees (or, dry, scrub) round the feet of towers and domes, clear of the rock
+        static void AddFootPlants(Builder b, System.Random rng, float size, System.Func<Vector2, float> ground, List<(Vector2 p, float r)> feet, bool dry, int most = 5)
+        {
+            float a = size * 0.8660254f;
+            foreach (var (p, r) in feet)
+                for (int k = dry ? rng.Next(0, 3) : rng.Next(most - 2, most + 1); k > 0; k--)
+                {
+                    float ang = Range(rng, 0f, Mathf.PI * 2f);
+                    var q = p + new Vector2(Mathf.Sin(ang), Mathf.Cos(ang)) * r * Range(rng, 1.1f, 1.5f);
+                    if (!InHex(q, a * 0.85f) || feet.Exists(f => (f.p - q).magnitude < f.r * 1.05f)) continue;
+                    float s = size * (dry ? Range(rng, 0.01f, 0.016f) : Range(rng, 0.018f, 0.028f));
+                    AddBlob(b, rng, new Vector3(q.x, ground(q) + s * 0.4f, q.y), s, dry ? 0.6f : 0.8f, 0, Shade(rng, dry ? DanxiaScrub : DanxiaForest, 0.14f));
+                }
+        }
+
+        // A lathe of red rock round an axis rising from p: rings from below the ground (footY) to the
+        // top, radius r × profile(t) for t 0..1 up its height (0 at the top closes it in a point);
+        // the axis leans by `lean` at the top and the section is squeezed by `squeeze` across
+        // squeezeDir (random if zero). Each side's radius wobbles the same way all the way up, so
+        // joints run down it as flutes, and some sides are darker where water streaks down; steps:
+        // how far a ring may be hollowed in (beds of differing hardness). colour(ring, t) per ring
+        // row, so beds show as level bands. Bare rock: grain per pixel (palette 3). Returns the
+        // middle of the top.
+        static Vector3 AddDanxiaLathe(Builder b, System.Random rng, float size, Vector2 p, float footY, float height, float r,
+                                      System.Func<float, float> profile, int sides, int rings, System.Func<int, float, Color> colour, float seed,
+                                      float steps = 0f, Vector2 lean = default, float squeeze = 0f, Vector2 squeezeDir = default)
+        {
+            float bottom = footY - 0.03f * size, turn = Range(rng, 0f, Mathf.PI * 2f);
+            if (squeezeDir == Vector2.zero) { float sa = Range(rng, 0f, Mathf.PI); squeezeDir = new Vector2(Mathf.Sin(sa), Mathf.Cos(sa)); }
+            var wobble = new float[sides]; var shade = new float[sides];
+            for (int s = 0; s < sides; s++)
+            {
+                wobble[s] = Range(rng, 0.8f, 1.12f);
+                shade[s] = rng.NextDouble() < 0.25 ? Range(rng, 0.7f, 0.82f) : Range(rng, 0.95f, 1.04f);
+            }
+            var pts = new Vector3[rings + 1, sides];
+            var axis = new Vector3[rings + 1];
+            var bed = new float[rings];
+            for (int i = 0; i < rings; i++) bed[i] = Range(rng, 0.94f, 1.05f); // faint bedding
+            for (int i = 0; i <= rings; i++)
+            {
+                float t = 1f - Mathf.Pow(1f - (float)i / rings, 1.3f), y = Mathf.Lerp(bottom, footY + height, t);
+                float w = profile(t) * (i == 0 || i == rings ? 1f : 1f - steps * (float)rng.NextDouble()); // harder beds stand out, softer ones are hollowed
+                var c = p + lean * Mathf.Pow(Mathf.Max(0f, t), 1.5f);
+                axis[i] = new Vector3(c.x, y, c.y);
+                for (int s = 0; s < sides; s++)
+                {
+                    float ang = turn + s * Mathf.PI * 2f / sides;
+                    var d = new Vector2(Mathf.Sin(ang), Mathf.Cos(ang));
+                    float along = Vector2.Dot(d, squeezeDir);
+                    float rr = r * w * wobble[s] * (1f - squeeze * along * along) * (1f + 0.1f * (Mathf.PerlinNoise(seed + s * 0.9f, t * 3f) - 0.5f));
+                    pts[i, s] = new Vector3(c.x + d.x * rr, y, c.y + d.y * rr);
+                }
+            }
+            void Bare(int from) { for (int v = from; v < b.VertexCount; v++) b.SetBand(v, 1f, 3f); }
+            for (int i = 0; i < rings; i++)
+            {
+                var ringCol = colour(i, (float)i / rings) * bed[i];
+                for (int s = 0; s < sides; s++)
+                {
+                    int s1 = (s + 1) % sides;
+                    Vector3 a0 = pts[i, s], a1 = pts[i, s1], c0 = pts[i + 1, s], c1 = pts[i + 1, s1];
+                    var inside = (axis[i] + axis[i + 1]) * 0.5f;
+                    var col = ringCol * (shade[s] * Range(rng, 0.97f, 1.03f));
+                    col.a = 1f;
+                    int from = b.VertexCount;
+                    if ((c0 - c1).sqrMagnitude < 1e-12f) b.AddTri(a0, a1, c0, col, inside);
+                    else b.AddQuad(a0, a1, c1, c0, col, inside);
+                    Bare(from);
+                }
+            }
+            if (profile(1f) > 0.01f) // a flat top
+            {
+                var centre = axis[rings];
+                var col = colour(rings - 1, 1f) * Range(rng, 1f, 1.06f);
+                col.a = 1f;
+                for (int s = 0; s < sides; s++)
+                {
+                    int from = b.VertexCount;
+                    b.AddTri(centre, pts[rings, s], pts[rings, (s + 1) % sides], col, centre - Vector3.up * r);
+                    Bare(from);
+                }
+            }
+            return axis[rings];
         }
     }
 }
