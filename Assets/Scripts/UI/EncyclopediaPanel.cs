@@ -14,8 +14,8 @@ namespace NaturalHistory.UI
 {
     // The game's reference, from the main menu, the pause menu or the Evolution Tree. Tabs along
     // the top switch between what it covers: the animals (species.json), the Functions and
-    // Behaviors items (morphology.json, ethology.json), the game's concepts (TutorialHints.Topics
-    // and the loading screen's tips), the geological periods (ages.json), the realms players
+    // Behaviors items (morphology.json, ethology.json), the game's concepts (GameConcepts, and
+    // the loading screen's tips), the geological periods (ages.json), the realms players
     // choose (factions.json: their abilities and iconic animals), the bioworks (bioworks.json),
     // the natural disasters (NaturalEvents), the ground (Grounds) and the plants (PlantCatalog).
     // Each is a list with a search box over names; where the entries belong to periods (animals,
@@ -246,15 +246,19 @@ namespace NaturalHistory.UI
             return string.Join("\n", lines);
         }
 
-        // The tutorial's topics, then the loading screen's tips together
+        // How the game works (GameConcepts), by category, then the loading screen's tips together
         private static List<Entry> Concepts()
         {
-            var list = TutorialHints.Topics
-                .Select(t => new Entry { name = Loc.T(t.title), english = t.title, description = Loc.T(t.text) })
+            var list = GameConcepts.Entries
+                .Select(c => new Entry
+                {
+                    name = Loc.T(c.title), english = c.title, sub = Loc.T(c.category), category = Loc.T(c.category),
+                    description = string.Join("\n\n", c.text.Select(Loc.T)),
+                })
                 .ToList();
             list.Add(new Entry
             {
-                name = Loc.T("Tips"), english = "Tips",
+                name = Loc.T("Tips"), english = "Tips", sub = Loc.T("Tips"), category = Loc.T("Tips"),
                 description = string.Join("\n\n", LoadingScreen.Tips.Select(t => "•  " + Loc.T(t))),
             });
             return list;

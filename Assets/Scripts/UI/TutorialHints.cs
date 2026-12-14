@@ -60,7 +60,7 @@ namespace NaturalHistory.UI
 
         // ---------- The tips, in the order they come up ----------
 
-        // The tips' titles and texts, in the order they come up (also the encyclopedia's game concepts)
+        // The tips' titles and texts, in the order they come up (the Encyclopedia's game concepts, GameConcepts, say more)
         public static readonly (string id, string title, string text)[] Topics =
         {
             ("tree", "The Evolution Tree",
