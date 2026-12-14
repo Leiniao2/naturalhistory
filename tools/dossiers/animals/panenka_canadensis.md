@@ -50,3 +50,6 @@
 
 ## 11. Data problems
 - None found. sizeCm 7 kept (no species-level measurement found).
+
+## Classification note (2026-12-13)
+- Group "Early bivalve" -> "Praecardiid bivalve" (Praecardiidae, Praecardiida) (coordinator decision: catch-all replaced where the order is firmly known). Same tags; contemporaneous predators that took it as "Early bivalve" were given the new group token.

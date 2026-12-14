@@ -61,7 +61,7 @@
       "Hill"
     ],
     "diet": "Herbivore",
-    "sizeCm": 35,
+    "sizeCm": 88,
     "startingPopulation": 300,
     "playable": true,
     "model": "Models/Species/SapeornisChaoyangensis",
@@ -161,7 +161,7 @@
       "FreshWater",
       "Rainforest"
     ],
-    "diet": "Omnivore",
+    "diet": "Carnivore",
     "prey": [
       "Bony fish",
       "Early teleost",
@@ -169,7 +169,7 @@
       "Crustacean"
     ],
     "mainDiet": "Carnivore",
-    "sizeCm": 35,
+    "sizeCm": 70,
     "startingPopulation": 400,
     "playable": true,
     "model": "Models/Species/YanornisMartini",
@@ -205,7 +205,7 @@
         "expression": 0.25
       }
     ],
-    "description": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Some skeletons have fish in the stomach, while others hold many small stones swallowed to grind plant food, which suggests it changed its diet with the seasons."
+    "description": "An early relative of modern birds from the lakes of north-eastern China, about 120 million years ago, with a long, low snout lined with many small teeth and a modern fan of tail feathers. Several skeletons have fish in the stomach and crop, so it was mainly a fish-eater; stones in one specimen, once taken for a plant-grinding gizzard, are now read as sand swallowed with its prey."
   },
   {
     "id": "eocypselus_rowei",

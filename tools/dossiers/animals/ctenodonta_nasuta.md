@@ -13,3 +13,6 @@
 11. **Data problems**: none found.
 
 Model notes (2026-12-13): posterior made blunter/rounder (outline rebuilt), inflation peak moved to mid-valve (power 0.55 -> 0.42) for a fuller, less spindle-shaped shell; growth bands finer and less wavy.
+
+## Classification note (2026-12-13)
+- Group "Early bivalve" -> "Protobranch bivalve" (Ctenodontidae, Protobranchia) (coordinator decision: catch-all replaced where the order is firmly known). Same tags; contemporaneous predators that took it as "Early bivalve" were given the new group token.

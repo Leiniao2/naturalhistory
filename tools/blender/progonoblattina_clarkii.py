@@ -29,7 +29,7 @@ from nh_roachoid import Vein  # noqa: E402
 SPEC = rc.Spec(
     name="Progonoblattina",
     wing_y0=-0.20, wing_len=1.00, wing_w=0.30, wing_cx=0.40, wing_narrow=0.35, wing_tip=2.5,
-    wing_apex=0.03, wing_droop=0.055, wing_spread=2.0,
+    wing_apex=0.03, wing_droop=0.055, wing_arch=0.05, wing_roof=0.022,
     veins=[
         Vein((0.03, 0.84), 10, 5, -64, -4, 0.15, 0.85, bow=0.02, width=0.0036),    # Sc
         Vein((0.03, 0.68), 78, 6, 16, 68, 0.35, 0.92, bow=0.01, width=0.0040, twig=3.5),   # R
@@ -46,12 +46,12 @@ SPEC = rc.Spec(
     pron_y=-0.29, pron_rx=0.180, pron_ry=0.115, pron_dome=0.034, pron_front=2.0, pron_hind=2.4,
     pron_col=(0.55, 0.40, 0.22), pron_rim=(0.78, 0.66, 0.46), pron_rim_at=0.80,
     pron_mark="bar", pron_mark_col=(0.24, 0.14, 0.07),
-    body_col=(0.30, 0.20, 0.10), abd_len=0.58, body_rx=0.14,
+    body_col=(0.30, 0.20, 0.10), abd_len=0.62, body_rx=0.15, abd_hh=0.034,
     antenna_len=0.70, antenna_curl=0.16,
     legs=((-0.24, (0.19, -0.06), (0.25, -0.17)),
           (-0.13, (0.23, 0.03), (0.35, 0.09)),
           (-0.02, (0.24, 0.16), (0.36, 0.40))),
-    leg_col=(0.50, 0.34, 0.18), leg_dark=(0.26, 0.16, 0.08), leg_thick=0.9,
+    leg_col=(0.50, 0.34, 0.18), leg_dark=(0.26, 0.16, 0.08), leg_thick=1.25,
     cerci_len=0.16,
 )
 

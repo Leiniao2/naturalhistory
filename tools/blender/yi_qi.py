@@ -31,7 +31,7 @@ import nh_tri_tetrapod as tt  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
 
 FUZZ = (0.20, 0.15, 0.12)
-MEM = (0.55, 0.42, 0.30)
+MEM = (0.40, 0.30, 0.22)
 BONE = (0.24, 0.18, 0.14)
 
 WRIST = (0.22, -0.1, 0.0)
@@ -54,45 +54,52 @@ def extras(spine):
             crisp.append((nh.tube([a, b], [0.006, 0.0025], sides=5), BONE))
     # small forward teeth
     for sx in (1, -1):
-        b = Vector((sx * 0.01, -0.33, 0.0))
-        crisp.append((kit.cone(b, b + Vector((0, -0.006, -0.01)), 0.003, sides=4), kit.TOOTH))
+        b = Vector((sx * 0.009, -0.27, -0.004))
+        crisp.append((kit.cone(b, b + Vector((0, -0.003, -0.006)), 0.0022, sides=4), kit.TOOTH))
     return fused, crisp
 
 
 SPEC = fl.Spec(
     name="YiQi",
-    rows=[(0, 0.26, 0.0, 0, 0), (0, 0.2, 0.0, 0.012, 0.012), (0, 0.1, 0.0, 0.035, 0.035),
-          (0, 0.0, 0.0, 0.055, 0.05), (0, -0.1, 0.008, 0.05, 0.048), (0, -0.18, 0.02, 0.03, 0.03),
-          (0, -0.23, 0.03, 0.036, 0.036), (0, -0.28, 0.028, 0.04, 0.038), (0, -0.33, 0.015, 0.022, 0.02), (0, -0.355, 0.01, 0, 0)],
+    # short, fuzzy tail; thick feathered neck; a short, deep, blunt skull (scansoriopterygid)
+    rows=[(0, 0.21, 0.004, 0, 0), (0, 0.17, 0.004, 0.012, 0.011), (0, 0.09, 0.002, 0.033, 0.032),
+          (0, 0.0, 0.0, 0.056, 0.052), (0, -0.1, 0.008, 0.052, 0.05), (0, -0.15, 0.014, 0.038, 0.04),
+          (0, -0.188, 0.024, 0.032, 0.036), (0, -0.218, 0.032, 0.034, 0.042), (0, -0.242, 0.026, 0.027, 0.036),
+          (0, -0.262, 0.014, 0.016, 0.026), (0, -0.276, 0.004, 0.009, 0.016), (0, -0.29, -0.004, 0, 0)],
     paint=kit.paint(back=FUZZ, flank=(0.30, 0.23, 0.18), belly=(0.55, 0.46, 0.38), extra=fuzz, mottle=0.0),
-    wing=[(0.03, -0.09), (0.12, -0.1), (0.22, -0.1), (0.5, -0.12), (0.44, -0.03), (0.42, 0.02), (0.34, 0.07), (0.3, 0.12), (0.15, 0.08), (0.04, 0.05)],
+    # leading edge along the arm to the long third finger, then a scalloped (bat-like) trailing
+    # edge sagging between the finger tips, the styliform rod and the flank
+    wing=[(0.03, -0.09), (0.12, -0.1), (0.22, -0.1), (0.36, -0.115), (0.5, -0.12), (0.455, -0.075),
+          (0.43, -0.035), (0.42, 0.02), (0.37, 0.035), (0.33, 0.07), (0.3, 0.12), (0.22, 0.085),
+          (0.15, 0.065), (0.09, 0.06), (0.04, 0.05)],
     wing_color=lambda co, n: nh.lerp(MEM, (0.40, 0.30, 0.22), nh.smoothstep(0.2, 0.5, abs(co.x))),
     arm=[(0.02, -0.08, 0.0), (0.12, -0.1, 0.0), (0.22, -0.1, 0.0)], arm_r=[0.02, 0.012, 0.008],
     legs=[(0.03, 0.04, -0.015), (0.07, 0.11, -0.025), (0.09, 0.17, -0.025)], leg_r=[0.018, 0.01, 0.006],
-    eye=(0.024, -0.285, 0.045), eye_r=0.012,
+    eye=(0.025, -0.232, 0.044), eye_r=0.0105, eye_color=(0.30, 0.20, 0.10),
     extras=extras,
 )
 
 WALK = "--walk" in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
-LIFT = 0.122        # body axis height above the ground at the hips in the walking pose
-WALK_HIP = 0.068    # below this height only the legs reach: the shader's hips
+LIFT = 0.185        # body axis height above the ground at the hips in the walking pose
+WALK_HIP = 0.11    # below this height only the legs reach: the shader's hips
 
 
 def walk_lift(y):
     """Body axis height in the walking pose: level at the hips, the neck rising to a raised
     head, the short tail tilted a little up."""
-    return LIFT + 0.065 * nh.smoothstep(-0.12, -0.26, y) + 0.03 * nh.smoothstep(0.05, 0.26, y)
+    return (LIFT + 0.05 * nh.smoothstep(-0.11, -0.22, y) + 0.03 * nh.smoothstep(0.05, 0.26, y)
+            + 0.02 * nh.smoothstep(0.05, -0.12, y))  # chest carried a little high, bird-like
 
 
 def walk_arm(sx):
     """Shoulder, elbow, wrist of the tucked arm (right side for sx = 1)."""
     return (Vector((sx * 0.03, -0.085, walk_lift(-0.085) + 0.004)), Vector((sx * 0.068, 0.0, LIFT - 0.002)),
-            Vector((sx * 0.074, -0.085, walk_lift(-0.085) + 0.012)))
+            Vector((sx * 0.066, -0.085, walk_lift(-0.085) + 0.012)))
 
 
 # the folded fingers / styliform rod: (length as in the glide, offset of the tip from the wrist
 # direction: outward, up), front to back of the furled wing
-FOLDED = ((0.28, 0.010, 0.022), (0.23, 0.016, 0.004), (0.235, 0.012, -0.018))
+FOLDED = ((0.25, -0.10, 0.012), (0.21, -0.09, 0.0), (0.215, -0.11, -0.012))
 
 
 def build_walk():
@@ -102,11 +109,12 @@ def build_walk():
     claws = []
     for sx in (1, -1):
         # hind leg: thigh forward to the knee, shin back to the ankle, foot down to the toes
-        leg = [(sx * 0.034, 0.04, LIFT - 0.012), (sx * 0.045, -0.002, 0.072), (sx * 0.046, 0.058, 0.036),
-               (sx * 0.046, 0.032, 0.006)]
+        # long, slender hind legs (Headden skeletal: hip at about half the standing height)
+        leg = [(sx * 0.034, 0.04, LIFT - 0.012), (sx * 0.046, -0.012, 0.118), (sx * 0.047, 0.07, 0.056),
+               (sx * 0.047, 0.036, 0.006)]
         fused.append((kit.limb(leg, [0.022, 0.013, 0.0075, 0.0065], sides=8, steps=2), (0.5,) * 3))
         fused.append((nh.ellipsoid(leg[1], (0.012,) * 3, subdivisions=2), (0.5,) * 3))  # knee
-        toes, cl = kit.bird_foot((sx * 0.046, 0.032, 0.006), sx, 0.028, 0.005, spread=0.45)
+        toes, cl = kit.bird_foot((sx * 0.047, 0.036, 0.006), sx, 0.03, 0.005, spread=0.45)
         fused += [(t, (0.5,) * 3) for t in toes]
         claws += cl
         sh, el, wr = walk_arm(sx)
@@ -118,8 +126,8 @@ def build_walk():
     kit.eyes(mb, (ex, ey, ez + walk_lift(ey)), SPEC.eye_r, iris=SPEC.eye_color)
     kit.claws(mb, claws)
     for sx in (1, -1):
-        b = Vector((sx * 0.01, -0.33, walk_lift(-0.33)))
-        mb.add(kit.cone(b, b + Vector((0, -0.006, -0.01)), 0.003, sides=4), kit.TOOTH, smooth=False)
+        b = Vector((sx * 0.009, -0.268, walk_lift(-0.268) - 0.002))
+        mb.add(kit.cone(b, b + Vector((0, -0.003, -0.006)), 0.0022, sides=4), kit.TOOTH, smooth=False)
         sh, el, wr = walk_arm(sx)
         tips = []
         for ln, out, up in FOLDED:
@@ -128,7 +136,7 @@ def build_walk():
             mb.add(nh.tube([wr, tips[-1]], [0.005, 0.002], sides=5), BONE, smooth=False)
         # the furled membrane: narrow pleats between the folded bones, and from the rearmost
         # (the styliform rod) in to the flank behind the elbow
-        flank = Vector((sx * 0.05, 0.07, LIFT + 0.004))
+        flank = Vector((sx * 0.05, 0.06, LIFT - 0.03))  # membrane hangs below the folded arm
         pieces = [[wr, tips[0], tips[1]], [wr, tips[1], tips[2]], [el, wr, tips[2], flank]]
         for pts in pieces:
             mb.add(tt.panel(pts if sx > 0 else list(reversed(pts)), 0.003), SPEC.wing_color, smooth=False)

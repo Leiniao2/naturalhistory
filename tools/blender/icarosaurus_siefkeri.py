@@ -1,10 +1,13 @@
 """
-Procedural Icarosaurus siefkeri (Late Triassic kuehneosaurid, ~10 cm body) for map
-colonies, gliding with its wings spread.
+Procedural Icarosaurus siefkeri (Late Triassic kuehneosaurid, ~9.5 cm snout to hip, ~33 cm
+with the long tail, Colbert 1970) for map colonies, gliding with its wings spread.
+Rework 2026-12-13: tail ~1.9x snout-vent length, wider head and trunk, longer slender limbs,
+broad squarish rib-wings with the root chord from shoulder to hip (span/length ~0.63, between
+the Commons size chart ~19/31 cm and Colbert's 27.2/33.1 cm).
 
 A small lizard-like gliding reptile from New Jersey, about 220 million years ago. Like the
 living flying lizard Draco, its "wings" were skin membranes stretched over very long,
-thin ribs sticking out sideways from its trunk, giving a wingspan of about 17 cm; it
+thin ribs sticking out sideways from its trunk, giving a wingspan of about 20-27 cm; it
 glided from tree to tree and ate insects. Small pointed head, slender limbs and a long
 tail. Built with the Jurassic flier/glider recipe (nh_jur_flyer.py): lizard body loft,
 four short legs and a rounded rib-wing on each side, painted with dark rib struts.
@@ -36,24 +39,26 @@ MEM = (0.86, 0.52, 0.16)
 MEM_EDGE = (0.95, 0.78, 0.40)
 RIB = (0.22, 0.14, 0.08)
 WING_ROOT_Y = -0.03    # centre of the rib fan on the body
+WING_R = 0.68          # rib-fan radius: span/length ~0.62 (Commons size chart ~19/31 cm; Colbert 1970 27.2/33.1)
+CHORD = 0.62 * 0.44 / WING_R   # keeps the membrane chord shoulder-to-hip while the span grows
 
 
 def wing_color(co, n):
     ax = abs(co.x)
     a = math.atan2(co.y - WING_ROOT_Y, max(ax, 1e-4))
     k = abs(math.sin(a * 9.0))
-    c = nh.lerp(MEM, MEM_EDGE, nh.smoothstep(0.30, 0.46, math.hypot(ax, co.y - WING_ROOT_Y)))
+    c = nh.lerp(MEM, MEM_EDGE, nh.smoothstep(0.68 * WING_R, 1.05 * WING_R, math.hypot(ax, co.y - WING_ROOT_Y)))
     return nh.lerp(c, RIB, 0.25 * (1.0 - nh.smoothstep(0.0, 0.25, k)) * nh.smoothstep(0.04, 0.08, ax))
 
 
 def wing_outline():
-    pts = [(0.05, -0.16)]
+    pts = [(0.05, -0.22)]   # root chord ~shoulder to hip, as in the restorations
     for i in range(13):
         t = i / 12
         a = math.radians(-58 + 112 * t)
-        r = 0.44 * (0.88 + 0.12 * math.sin(math.pi * t))
-        pts.append((0.05 + r * math.cos(a), WING_ROOT_Y + r * math.sin(a) * 0.62))
-    pts.append((0.05, 0.13))
+        r = WING_R * (0.86 + 0.06 * math.sin(math.pi * t)) * (1.0 + 0.16 * math.sin(a) ** 2)   # squarish tips, as restored
+        pts.append((0.05 + r * math.cos(a), WING_ROOT_Y + r * math.sin(a) * CHORD))
+    pts.append((0.05, 0.15))
     return pts
 
 
@@ -62,11 +67,11 @@ def extras(spine):
     crisp = []
     for sx in (1, -1):
         # forelegs reaching forward under the wing, hind legs back
-        fused.append((kit.limb([(sx * 0.030, -0.22, -0.008), (sx * 0.075, -0.25, -0.018), (sx * 0.09, -0.30, -0.02)],
-                               [0.011, 0.008, 0.006], sides=8), (0.5,) * 3))
-        fused.append((kit.limb([(sx * 0.030, 0.16, -0.008), (sx * 0.085, 0.20, -0.02), (sx * 0.10, 0.27, -0.022)],
-                               [0.013, 0.009, 0.006], sides=8), (0.5,) * 3))
-        for tip in ((sx * 0.09, -0.30, -0.02), (sx * 0.10, 0.27, -0.022)):
+        fused.append((kit.limb([(sx * 0.030, -0.24, -0.008), (sx * 0.105, -0.27, -0.016), (sx * 0.14, -0.37, -0.02)],
+                               [0.012, 0.008, 0.006], sides=8), (0.5,) * 3))
+        fused.append((kit.limb([(sx * 0.030, 0.16, -0.008), (sx * 0.120, 0.18, -0.018), (sx * 0.15, 0.30, -0.022)],
+                               [0.015, 0.010, 0.006], sides=8), (0.5,) * 3))
+        for tip in ((sx * 0.14, -0.37, -0.02), (sx * 0.15, 0.30, -0.022)):
             t = Vector(tip)
             for k in (-1, 0, 1):
                 crisp.append((kit.cone(t, t + Vector((sx * 0.012 + k * 0.006, 0.004 if tip[1] > 0 else -0.014, -0.002)),
@@ -76,7 +81,7 @@ def extras(spine):
     for sx in (1, -1):
         for i in range(1, len(outline) - 1):
             ex, ey = outline[i]
-            root = Vector((0.045, -0.12 + 0.22 * (i - 1) / (len(outline) - 3), 0.0))
+            root = Vector((0.045, -0.19 + 0.31 * (i - 1) / (len(outline) - 3), 0.0))
             tip = Vector((ex * 0.97, ey * 0.97 + WING_ROOT_Y * 0.03, 0.0))
             pts = [root.lerp(tip, t) for t in (0.0, 0.5, 1.0)]
             pts = [Vector((sx * p.x, p.y, 0.004 + abs(p.x) * 0.05 + 0.0035)) for p in pts]
@@ -86,7 +91,7 @@ def extras(spine):
 
 # ---------------------------------------------------------------- walking (--walk)
 
-WALK_H = 0.052        # body axis height above the ground when standing
+WALK_H = 0.072        # body axis height above the ground when standing
 
 
 def _spine_at(rows, y):
@@ -125,10 +130,10 @@ def _walk_ribs(rows):
     for i in range(1, len(outline) - 1):
         ex, ey = outline[i]
         j = (i - 1) / (n - 1)                        # 0 = front rib, 1 = rear rib
-        root = Vector((0.045, -0.12 + 0.22 * j, 0.0))
+        root = Vector((0.045, -0.19 + 0.31 * j, 0.0))
         tip = Vector((ex * 0.97, ey * 0.97 + WING_ROOT_Y * 0.03, 0.0))
         spread.append((root, tip))
-        length = (tip - root).length * 0.80          # the furled membrane pulls the ribs in a little
+        length = (tip - root).length * 0.80 * 0.44 / WING_R          # the furled membrane pulls the ribs in a little
         y0 = root.y
         pts = []
         for k in range(9):
@@ -152,8 +157,8 @@ def build_walk(sp):
     for sx in (1, -1):
         # sprawling legs: upper limb out sideways, lower limb down to the ground
         legs = (
-            ([(0.028, -0.22, H - 0.010), (0.070, -0.228, H - 0.008), (0.082, -0.245, 0.010)], [0.011, 0.008, 0.006], -1),
-            ([(0.028, 0.16, H - 0.012), (0.080, 0.150, H - 0.012), (0.094, 0.180, 0.010)], [0.013, 0.009, 0.006], 1),
+            ([(0.028, -0.22, H - 0.010), (0.095, -0.215, H + 0.004), (0.112, -0.250, 0.010)], [0.012, 0.008, 0.006], -1),
+            ([(0.028, 0.16, H - 0.012), (0.118, 0.140, H + 0.006), (0.130, 0.200, 0.010)], [0.015, 0.010, 0.006], 1),
         )
         for pts, radii, fb in legs:
             fused.append((kit.limb([(sx * x, y, z) for x, y, z in pts], radii, sides=8), (0.5,) * 3))
@@ -190,18 +195,18 @@ def build_walk(sp):
 
 SPEC = fl.Spec(
     name="Icarosaurus",
-    rows=[(0, 0.95, 0.0, 0, 0), (0, 0.80, 0.0, 0.004, 0.004), (0, 0.55, 0.0, 0.009, 0.008), (0, 0.30, 0.0, 0.017, 0.015),
-          (0, 0.16, 0.0, 0.030, 0.024), (0, 0.02, 0.002, 0.048, 0.030), (0, -0.12, 0.004, 0.046, 0.030),
-          (0, -0.24, 0.006, 0.032, 0.026), (0, -0.32, 0.010, 0.026, 0.024), (0, -0.38, 0.012, 0.030, 0.026),
-          (0, -0.45, 0.010, 0.026, 0.021), (0, -0.52, 0.006, 0.016, 0.012), (0, -0.57, 0.003, 0.006, 0.005),
+    rows=[(0, 1.55, 0.0, 0, 0), (0, 1.25, 0.0, 0.004, 0.004), (0, 0.85, 0.0, 0.009, 0.008), (0, 0.42, 0.0, 0.017, 0.015),
+          (0, 0.16, 0.0, 0.036, 0.026), (0, 0.02, 0.002, 0.060, 0.032), (0, -0.12, 0.004, 0.058, 0.032),
+          (0, -0.24, 0.006, 0.040, 0.027), (0, -0.31, 0.010, 0.033, 0.024), (0, -0.37, 0.012, 0.046, 0.028),
+          (0, -0.44, 0.010, 0.040, 0.022), (0, -0.51, 0.006, 0.026, 0.014), (0, -0.57, 0.003, 0.008, 0.006),
           (0, -0.585, 0.002, 0, 0)],
     paint=kit.paint(back=(0.28, 0.30, 0.16), flank=(0.42, 0.42, 0.24), belly=(0.82, 0.80, 0.62),
                     spots=(0.80, 0.78, 0.55), spot_scale=26.0, spot_amt=0.5),
     wing=wing_outline(),
     wing_color=wing_color,
     wing_z=0.004, wing_thick=0.006, dihedral=0.05,
-    eye=(0.024, -0.43, 0.022), eye_r=0.010,
-    voxel=0.005, max_tris=6000,
+    eye=(0.035, -0.425, 0.024), eye_r=0.012,
+    voxel=0.005, max_tris=7000,
     extras=extras,
 )
 

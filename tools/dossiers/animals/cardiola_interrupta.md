@@ -11,3 +11,6 @@
 9. **Ecology**: suspension feeder in dysoxic muddy-graptolitic facies.
 10. **References**: refs_web/2.jpg Meyers Konversations-Lexikon 4th ed. plate "Silurische Formation" (Cardiola interrupta, two valve views, side); refs_web/1.png Barrande 1881 Cardiola consanguis (congener; side, oblique, beak views). Top/front view: inferred from beak views of the congener (inflated, heart-shaped).
 11. **Data problems**: none.
+
+## Classification note (2026-12-13)
+- Group "Early bivalve" -> "Praecardiid bivalve" (Cardiolidae, Praecardiida) (coordinator decision: catch-all replaced where the order is firmly known). Same tags; contemporaneous predators that took it as "Early bivalve" were given the new group token.

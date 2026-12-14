@@ -52,3 +52,4 @@
 
 ## Classification note (2026-12-13)
 - Group "Prawn" -> "Lobster" (same tags): Jones et al. 2018 place it as sister to Polychelida (lobster-like reptants), not a shrimp/prawn. Description "lobster-like shrimp" -> "early lobster, related to the polychelid lobsters", 9 translations. No contemporaneous predator listed "Prawn", so no prey change.
+- 2026-12-13: C# group lists (SpeciesColonies CrawlerGroups/BodyFlex, Niches SeafloorDwellers) now include "Lobster" so it keeps the seabed-crawling behaviour it had as a Prawn (needs a Unity recompile; also applies to Eryon).

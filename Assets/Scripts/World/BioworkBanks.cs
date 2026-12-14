@@ -1895,7 +1895,7 @@ namespace NaturalHistory.World
                 : look.Is("Polychaete") ? "ambush"
                 : look.Is("brachydectes_newberryi", "gnathorhiza_serrata") ? "aestivate"
                 : look.Is("palingenia_longicauda", "Mayfly") ? "mayfly"
-                : look.Is("Early bivalve", "Heterodont clam", "Freshwater mussel", "Shipworm", "Mussel", "Oyster", "Scallop") ? "clam"
+                : look.Is("Early bivalve", "Pteriomorph bivalve", "Trigoniid bivalve", "Protobranch bivalve", "Praecardiid bivalve", "Heterodont clam", "Freshwater mussel", "Shipworm", "Mussel", "Oyster", "Scallop") ? "clam"
                 : "mixed";
             float Wander(List<Vector2> path, Vector2 p, float heading, int steps, float step, float wander, float turn = 0f)
             {

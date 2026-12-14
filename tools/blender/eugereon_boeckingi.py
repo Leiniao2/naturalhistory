@@ -12,6 +12,7 @@ Faces -Y, pivot at the body centre (flier).
 Output: Assets/Resources/Models/Species/Eugereon.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -34,6 +35,21 @@ def wcol(u, v):
     return nh.lerp(c, TIP, nh.smoothstep(0.72, 0.95, u) * 0.7)
 
 
+def _tip_chord(c0, cmax, peak):
+    """Chord: c0 at the root, cmax at `peak`, then an elliptical fall to a near-point at the tip."""
+    def fn(u):
+        if u < peak:
+            return c0 + (cmax - c0) * math.sin(u / peak * math.pi / 2)
+        t = (u - peak) / (1 - peak)
+        return cmax * max(0.05, math.sqrt(max(0.0, 1 - t ** 2.4)))
+    return fn
+
+
+def _tip_lead(chord, cmax, sweep):
+    """Leading edge: swept back by `sweep` at the tip and curving back to meet the trailing edge."""
+    return lambda u: sweep * u + (cmax - chord(u)) * 0.42 * (u > 0.5)
+
+
 def build():
     mb = nh.MeshBuilder()
     r = 0.05
@@ -45,8 +61,10 @@ def build():
     k.segs(mb, parts, voxel=0.008, max_tris=3000)
     k.eyes(mb, 0.03, -0.31, 0.012, 0.016)
     # the long beak: from under the head, down and back between the legs
-    k.tube_col(mb, [(0, -0.33, -0.02), (0, -0.36, -0.08), (0, -0.37, -0.15), (0, -0.35, -0.22), (0, -0.31, -0.27)],
-               [0.016, 0.014, 0.012, 0.009, 0.0], k.shade(BEAK, 0.5), sides=6)
+    # (over 3 cm: ~0.5 of the body length), slightly curved, straw-thin toward the tip
+    k.tube_col(mb, [(0, -0.335, -0.025), (0, -0.345, -0.10), (0, -0.33, -0.19), (0, -0.30, -0.28), (0, -0.26, -0.36),
+                    (0, -0.235, -0.40)],
+               [0.015, 0.013, 0.011, 0.009, 0.006, 0.0], k.shade(BEAK, 0.5), sides=8)
     for s in (-1, 1):
         k.antenna(mb, (s * 0.015, -0.33, 0.02), (s * 0.3, -1.0, 0.25), 0.30, 0.005, BODY, curl=0.1)
         # cerci
@@ -61,10 +79,14 @@ def build():
         # wings: forewing narrower, hind wing broader at the base
         veined = dict(clear=True, venation=VENATION, vein_col=VEIN, vein_w=0.0014, th=0.0035, max_cross=130, nu=20,
                       nv=5)
-        mb.add(k.wing((0.04, -0.215, 0.015), 0.95, k.round_chord(0.06, 0.15, 0.4, 0.35), wcol,
-                      lead_fn=lambda u: 0.015 * u, sx=s, seed=1 + 2 * (s > 0), **veined), smooth=False)
-        mb.add(k.wing((0.04, -0.14, 0.01), 0.88, k.round_chord(0.10, 0.18, 0.3, 0.35), wcol,
-                      lead_fn=lambda u: 0.05 * u, sx=s, seed=2 + 2 * (s > 0), **veined), smooth=False)
+        # long, slender wings (Brauckmann: not short and broad as once drawn) with elliptically
+        # rounded tips: both edges converge on the tip instead of a truncated end
+        fc = _tip_chord(0.06, 0.15, 0.40)
+        mb.add(k.wing((0.04, -0.215, 0.015), 0.95, fc, wcol, lead_fn=_tip_lead(fc, 0.15, 0.02), sx=s,
+                      seed=1 + 2 * (s > 0), **veined), smooth=False)
+        hc = _tip_chord(0.10, 0.175, 0.30)
+        mb.add(k.wing((0.04, -0.13, 0.01), 0.88, hc, wcol, lead_fn=_tip_lead(hc, 0.175, 0.07), sx=s,
+                      seed=2 + 2 * (s > 0), **veined), smooth=False)
         # small prothoracic winglet
         mb.add(k.wing((0.03, -0.265, 0.02), 0.09, lambda u: 0.045 * (1 - 0.5 * u), lambda u, v: ROOT, nu=3, nv=2,
                       lead_fn=lambda u: 0.02 * u, sx=s), smooth=False)

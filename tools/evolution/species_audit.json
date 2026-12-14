@@ -14356,7 +14356,7 @@
    ]
   }
  },
- "protospongia_rhenana": {
+ "cyathophycus_rhenanus": {
   "deny": {
    "behaviors": [
     "aggression",
@@ -17078,7 +17078,7 @@
    ]
   }
  },
- "thoracopterus_magnificus": {
+ "italopterus_magnificus": {
   "addInnate": {
    "behaviors": [
     "active_predation",

@@ -15,10 +15,12 @@ Usage:
 Output: Assets/Resources/Models/Species/JeholornisPrima.fbx
 """
 
+import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mathutils import Vector  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
 import nh_cre_flier as fl  # noqa: E402
@@ -48,17 +50,41 @@ def make():
             (-0.345, 0.048, 0.010, 0.012), (-0.36, 0.044, 0.0, 0.0)]
     f = fl.Flier(name="JeholornisPrima", axis=axis, paint=body_paint, eye=(0.033, -0.25, 0.083, 0.010),
                  eye_col=(0.25, 0.15, 0.06), disp=cc.fuzz_disp(0.003, 60.0), voxel=0.008, max_tris=9000)
-    lead = [(0.05, -0.09, 0.03), (0.22, -0.125, 0.05), (0.42, -0.13, 0.06), (0.60, -0.07, 0.08),
-            (0.66, -0.01, 0.085)]
-    trail = [(0.05, 0.08, 0.02), (0.25, 0.17, 0.04), (0.45, 0.16, 0.06), (0.60, 0.09, 0.075),
-             (0.66, 0.02, 0.085)]
     wing_col = mf.barred(BROWN, DARK, BUFF, tip_x=(0.42, 0.62), bars=0.12, bar_freq=45.0)
-    f.wings.append(fl.Wing(lead, mf.notch(trail, start=0.3, depth=0.018), wing_col, thickness=0.009, nv=6, n=56))
+    up = Vector((0, 0, 1))
+
+    def wing(mb, sx):
+        # coverts + secondaries: a ragged fan trailing from shoulder, forearm and hand
+        arm = cc.polyline([(sx * 0.05, -0.09, 0.03), (sx * 0.22, -0.125, 0.05), (sx * 0.40, -0.13, 0.06)], 30)
+        pairs = []
+        for i, p in enumerate(arm):
+            t = i / (len(arm) - 1)
+            d = Vector((sx * (0.04 + 0.3 * t * t), 1.0, 0.0)).normalized()
+            k = 0.19 + 0.08 * math.sin(math.pi * min(1.0, 0.25 + 0.6 * t)) ** 0.8
+            k *= 1.0 if i % 2 == 0 else 0.93
+            pairs.append((p, p + d * k + up * (-0.05 * k)))
+        mb.add(cc.ribbon(pairs, 0.007, normal_hint=up), wing_col)
+        # primaries: separate long feathers from the hand, slotted at the tip
+        for j in range(9):
+            u = j / 8
+            root = Vector((sx * (0.37 + 0.14 * u), -0.13 + 0.02 * u, 0.06 + 0.01 * u))
+            d = Vector((sx * (0.35 + 1.3 * u), 1.0 - 0.6 * u, 0.02)).normalized()
+            L = 0.27 - 0.06 * u ** 2
+            side = d.cross(up).normalized()
+            pr = []
+            for q in range(6):
+                v = q / 5
+                c = root + d * L * v
+                w = (0.026 - 0.006 * u) * (0.6 + 0.4 * math.sin(math.pi * min(1.0, 0.2 + 0.85 * v))) * (1 - 0.6 * v ** 3)
+                pr.append((c - side * w * 0.35, c + side * w))
+            mb.add(cc.ribbon(pr, 0.004, normal_hint=up), wing_col)
     f.tubes += mf.tucked_legs((0.04, 0.04, -0.03), 0.12, 0.012)
 
     def crisp(mb, f):
+        for sx in (1, -1):
+            wing(mb, sx)
         tail = [(0, 0.26 + 0.05 * k, 0.038 - 0.0007 * k) for k in range(11)]
-        mf.frond(mb, tail, 0.12, 0.045, mf.barred(TAILF, DARK, TAILF, bars=0.0), angle=50.0, start=0.3, per_seg=2)
+        mf.frond(mb, tail, 0.15, 0.04, mf.barred(TAILF, DARK, TAILF, bars=0.0), angle=62.0, start=0.3, per_seg=2)
         # the proximal fan at the base of the tail, tilted up
         mf.fan(mb, (0, 0.15, 0.045), 0.085, 120.0, 7, 0.026, nh.lerp(BROWN, DARK, 0.4), z_tilt=0.35)
         mf.wrist_claws(mb, (0.24, -0.13, 0.05), n=2, length=0.028, r=0.005)

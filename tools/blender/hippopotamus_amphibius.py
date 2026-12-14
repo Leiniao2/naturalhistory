@@ -48,8 +48,15 @@ def hippo_extra(b, L):
     gy, gz = s.girth
     c = s.coat
     # barrel and low belly
-    b.add(nh.ellipsoid((0, -0.04, L.axis_z(0) + gz * 0.06), (gy * 1.12, s.length * 0.80, gz * 1.03), subdivisions=3), c)
-    b.add(nh.ellipsoid((0, L.yh - 0.05, L.zh + gz * 0.02), (gy * 1.02, 0.42, gz * 1.0), subdivisions=3), c)   # rump, no groove
+    # one long egg-shaped barrel from chest to rump (a separate rump ball left a groove across the back)
+    b.add(nh.ellipsoid((0, 0.02, L.axis_z(0) + gz * 0.06), (gy * 1.10, s.length * 0.86, gz * 1.03), subdivisions=4), c)
+    b.add(nh.ellipsoid((0, L.yh - 0.06, L.zh + gz * 0.04), (gy * 1.02, 0.44, gz * 0.98), subdivisions=3), c)   # rump, blended
+    # a smooth lofted back from the withers to the loins, high-res and slightly egg-shaped, that
+    # bridges the joins of the barrel, rump and neck so the back is one line from the side and above
+    ys_ = [L.ys - 0.12, L.ys + 0.10, -0.15, 0.15, L.yh - 0.10, L.yh + 0.12]
+    rr = [0.86, 0.97, 1.02, 1.02, 0.98, 0.88]
+    b.add(nh.tube([(0, y, L.axis_z(y) + gz * 0.05) for y in ys_], [gz * k for k in rr], sides=24,
+                  scale_xy=(gy * 1.06 / gz, 1.0)), c)
     b.add(nh.ellipsoid((0, 0.05, L.axis_z(0) - gz * 0.35), (gy * 0.95, s.length * 0.5, gz * 0.75), subdivisions=3), c)
     # muzzle: a broad squared box (flat top, square front), wider than the skull, with the
     # upper-lip pads flaring out and down at its sides and the nostril mounds on top at the front
@@ -72,6 +79,8 @@ def hippo_extra(b, L):
     # the short, immensely thick neck, as rounded masses (a wide tube's end cap would stick out flat)
     n0, n1 = L.neck0, L.head0
     b.add(nh.ellipsoid(tuple(n0.lerp(n1, 0.4) - Vector((0, 0, gz * 0.35))), (gy * 0.95, 0.24, gz * 0.80), subdivisions=3), c)
+    # the nape: a broad mass at full height bridging the back of the skull into the shoulders (no crease from above)
+    b.add(nh.ellipsoid(tuple(n0.lerp(n1, 0.55) - Vector((0, 0, gz * 0.12))), (gy * 0.88, 0.26, gz * 0.70), subdivisions=3), c)
     # throat rolls
     n0, n1 = L.neck0, L.head0
     for k, t in enumerate((0.25, 0.7)):
@@ -105,13 +114,13 @@ SPEC = q.Spec(
     leg_f=0.29, leg_h=0.30, length=1.05, girth=(0.38, 0.37), belly=1.15,
     leg_r=(0.105, 0.115), leg_taper=0.85, foot="pillar", foot_r=1.0, stride=0.07,
     neck_len=0.14, neck_angle=-15, neck_r=(0.24, 0.26),
-    head_len=0.56, head_r=(0.23, 0.21), snout_r=(0.17, 0.13), head_pitch=50, cranium=1.0, jaw=1.3,
+    head_len=0.56, head_r=(0.23, 0.21), snout_r=(0.17, 0.13), head_pitch=40, cranium=1.0, jaw=1.3,
     eye_t=0.36, eye_u=0.6, eye_r=0.042,
     ears="none",
     tail_len=0.16, tail_r=0.04, tail_droop=0.85, tail_tuft=0.025,
     coat=(0.42, 0.36, 0.37), dark=(0.30, 0.26, 0.28), pale=(0.70, 0.55, 0.52), countershade=0.5,
     pattern=pink, extra=hippo_extra, extra_details=hippo_details,
-    shag=0.0, voxel=0.022,
+    shag=0.0, voxel=0.022, max_tris=7300,
 )
 
 if __name__ == "__main__":

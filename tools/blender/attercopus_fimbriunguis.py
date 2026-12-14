@@ -29,54 +29,70 @@ from mathutils import Vector  # noqa: E402
 
 import nh_model as nh  # noqa: E402
 import nh_dev_arthro as ar  # noqa: E402
+import nh_ar_fossil_spider as sp  # noqa: E402
 
 NAME = "Attercopus"
 
-BODY = (0.20, 0.17, 0.14)
-DARK = (0.06, 0.05, 0.04)
-RIM = (0.46, 0.38, 0.28)
-LEG = (0.26, 0.22, 0.17)
-LEG_TIP = (0.44, 0.36, 0.26)
-FANG = (0.10, 0.06, 0.04)
-EYE = (0.72, 0.70, 0.62)
-SILK = (0.86, 0.84, 0.78)
+# Colours are unknown (cuticle fragments only): a warm brown like the published restoration.
+CARAPACE = (0.40, 0.24, 0.14)
+GROOVE = (0.20, 0.11, 0.06)
+TERGITE = (0.36, 0.21, 0.12)
+SOFT = (0.58, 0.44, 0.30)
+RIM = (0.70, 0.54, 0.36)
+LEG = (0.50, 0.32, 0.18)
+LEG_DARK = (0.30, 0.18, 0.10)
+FANG = (0.08, 0.05, 0.03)
+SILK = (0.80, 0.72, 0.58)
 
-BASE = 0.11
+BASE = 0.10
 
 
 def build():
     mb = nh.MeshBuilder()
-    c = Vector((0, -0.28, BASE + 0.045))
-    mb.add(nh.uv_ellipsoid(c, (0.13, 0.15, 0.06), 16, 8, deform=lambda n: 0.7 if n.z < 0 else 1.0), ar.glossy(BODY))
-    for s in (-1, 1):
-        for k in range(3):
-            mb.add(nh.ellipsoid(c + Vector((s * (0.018 + 0.02 * k), -0.11 + 0.012 * k, 0.045 - 0.008 * k)),
-                                (0.010,) * 3, 1), EYE)
-        # chelicerae with fangs
-        ch = c + Vector((s * 0.035, -0.15, -0.02))
-        mb.add(nh.uv_ellipsoid(ch, (0.030, 0.035, 0.035), 8, 5), ar.glossy(BODY))
-        mb.add(nh.tube([ch + Vector((0, -0.02, -0.02)), ch + Vector((-s * 0.015, -0.03, -0.06))], [0.010, 0.0],
-                       sides=5), FANG)
-    # segmented opisthosoma
-    for i in range(8):
-        y = -0.12 + i * 0.055
-        w = 0.15 * (1.0 - ((i - 2.5) / 6.0) ** 2)
-        ar.plate(mb, (0, y, BASE + 0.05 - i * 0.004), (w, 0.04, 0.05), ar.glossy(nh.lerp(BODY, RIM, 0.15 * (i % 2))),
-                 12, 6)
-    # silk spigot plates underneath
+    # prosoma: a broad, rounded carapace about 0.4 of the body length
+    cr = (0.15, 0.17, 0.065)
+    c = Vector((0, -0.36, BASE + cr[2]))
+    top = sp.cephalothorax(mb, c, cr, CARAPACE, tubercle=0.0, grooves=GROOVE, front_narrow=0.22)
+    sp.eyes(mb, top, 0.020, 0.0065, n_pairs=3)
+    # chelicerae with naked fangs (fang tip with a venom-duct hole), held down and forward
+    sp.chelicerae(mb, c, cr, CARAPACE, FANG, style="forward", size=0.75)
+    sp.palps(mb, c, cr, LEG, length=1.15, r=0.015, lift=0.05)
+    # segmented opisthosoma: an oval under ~10 tergite plates
+    ac = Vector((0, 0.03, BASE + 0.07))
+    ab = (0.185, 0.24, 0.085)
+    sp.abdomen_segmented(mb, ac, ab, 10, TERGITE, SOFT, rim_col=RIM, under_col=SOFT, overlap=1.6)
+    mb.add(nh.tube([c + Vector((0, cr[1] * 0.85, -0.01)), ac - Vector((0, ab[1] * 0.9, 0.0))], [0.035, 0.035],
+                   sides=8), sp.glossy(CARAPACE))
+    # silk spigots: two rows on the rear edges of two ventral plates (no spinnerets)
     for k in range(2):
-        mb.add(nh.uv_ellipsoid((0, 0.06 + 0.06 * k, BASE + 0.005), (0.05, 0.02, 0.008), 8, 4), SILK)
-    # flagellum: jointed whip tail curving up and back
-    pts = [Vector((0, 0.30 + 0.06 * k, BASE + 0.04 + 0.02 * k - 0.003 * k * k)) for k in range(10)]
-    ar.jointed(mb, pts, [0.020 - 0.0018 * k for k in range(10)], ar.glossy(BODY), RIM, sides=5)
-    for s in (-1, 1):
-        root = Vector((s * 0.06, -0.40, BASE + 0.02))
-        ar.jointed(mb, [root, root + Vector((s * 0.08, -0.06, 0.05)), root + Vector((s * 0.06, -0.16, 0.0))],
-                   [0.018, 0.016, 0.010], ar.glossy(LEG), RIM)
-        for hy, reach, splay in ((-0.36, -0.36, 0.48), (-0.31, -0.14, 0.58), (-0.25, 0.10, 0.58), (-0.19, 0.34, 0.50)):
-            ar.leg(mb, s, (0.10, hy, BASE + 0.02), reach, splay, BASE + 0.18, 0.016, ar.glossy(LEG), RIM, LEG_TIP)
-    return ar.finish_ground(mb, NAME, BASE + 0.02)
+        y = ac.y - 0.02 + 0.09 * k
+        mb.add(nh.uv_ellipsoid((0, y, ac.z - ab[2] * 0.80), (0.075, 0.035, 0.010), 10, 4), sp.glossy(SOFT))
+        for j in range(7):
+            x = (j - 3) * 0.018
+            p = Vector((x, y + 0.030, ac.z - ab[2] * 0.86))
+            mb.add(nh.tube([p, p + Vector((0, 0.008, -0.012))], [0.004, 0.0015], sides=4), SILK)
+    # flagellum: 12 short, collared articles and a long terminal one, held out behind and slightly up
+    root = ac + Vector((0, ab[1] * 0.97, 0.0))
+    pts = [root]
+    for k in range(12):
+        pts.append(pts[-1] + Vector((0, 0.042, 0.010 - 0.0009 * k)))
+    pts.append(pts[-1] + Vector((0, 0.11, -0.004)))
+    radii = [0.020 * (1.0 - 0.6 * k / 13) for k in range(14)]
+    radii[-1] = 0.004
+    ar.jointed(mb, pts, radii, sp.glossy(TERGITE), RIM, sides=6)
+    # setae on the collars
+    for k in range(1, 13):
+        for a in (-1, 1):
+            p = pts[k] + Vector((a * radii[k], 0, 0))
+            mb.add(nh.tube([p, p + Vector((a * 0.018, 0.016, 0.006))], [0.0025, 0.0], sides=3), LEG_DARK)
+    # four pairs of fairly stout, bristly legs (fimbriate claws)
+    sp.legs(mb, c, cr, BASE,
+            ((-0.80, -0.30, 0.44, 0.19), (-0.30, -0.10, 0.50, 0.21),
+             (0.25, 0.10, 0.49, 0.20), (0.75, 0.34, 0.44, 0.21)),
+            0.025, LEG, LEG_DARK, light_frac=0.55, bands=(2, 2, 2), knob=RIM,
+            hairs=7, hair_len=0.035, hair_col=LEG_DARK, seed=7)
+    return sp.finish(mb, NAME, BASE)
 
 
 if __name__ == "__main__":
-    nh.run(build, NAME, **ar.GROUND_VIEWS)
+    sp.run(build, NAME)

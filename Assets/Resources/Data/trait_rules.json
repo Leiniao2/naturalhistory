@@ -57,7 +57,7 @@
    ]
   },
   {
-   "group": "Ammonite",
+   "group": "Ammonoid",
    "tags": [
     "Animal",
     "Bilaterian",
@@ -3527,6 +3527,15 @@
    ]
   },
   {
+   "group": "Praecardiid bivalve",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
+   ]
+  },
+  {
    "group": "Prawn",
    "tags": [
     "Animal",
@@ -3646,6 +3655,15 @@
    ]
   },
   {
+   "group": "Protobranch bivalve",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
+   ]
+  },
+  {
    "group": "Protoceratid",
    "tags": [
     "Animal",
@@ -3660,6 +3678,15 @@
     "Placental",
     "Ungulate",
     "Horned"
+   ]
+  },
+  {
+   "group": "Pteriomorph bivalve",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -4802,6 +4829,17 @@
    ]
   },
   {
+   "group": "Titanopteran",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Ecdysozoan",
+    "Arthropod",
+    "Insect",
+    "Terrestrial arthropod"
+   ]
+  },
+  {
    "group": "Toothed whale",
    "tags": [
     "Animal",
@@ -4876,6 +4914,15 @@
     "Mammal",
     "Placental",
     "Xenarthran"
+   ]
+  },
+  {
+   "group": "Trigoniid bivalve",
+   "tags": [
+    "Animal",
+    "Bilaterian",
+    "Mollusc",
+    "Bivalve"
    ]
   },
   {
@@ -8895,6 +8942,13 @@
   },
   {
    "key": "Mayfly",
+   "functions": [
+    "insect_wings"
+   ],
+   "behaviors": []
+  },
+  {
+   "key": "Titanopteran",
    "functions": [
     "insect_wings"
    ],
@@ -16967,7 +17021,7 @@
    ]
   },
   {
-   "species": "protospongia_rhenana",
+   "species": "cyathophycus_rhenanus",
    "functions": [],
    "behaviors": [
     "aggression",
@@ -27774,7 +27828,7 @@
    ]
   },
   {
-   "species": "thoracopterus_magnificus",
+   "species": "italopterus_magnificus",
    "functions": [
     "gliding"
    ],

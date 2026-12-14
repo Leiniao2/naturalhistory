@@ -6,11 +6,47 @@
     "hero": false
   },
   "models": {
+    "Icarosaurus": {
+      "detail": "scales"
+    },
+    "IcarosaurusWalk": {
+      "detail": "scales"
+    },
     "Climatius": {
       "detail": "scales"
     },
     "Walliserops": {
       "detail": "shell"
+    },
+    "PhacopsLatifrons": {
+      "detail": "shell"
+    },
+    "BellerophonVasulites": {
+      "detail": "shell"
+    },
+    "Palmatolepis": {
+      "detail": "skin"
+    },
+    "Platyceras": {
+      "detail": "shell"
+    },
+    "Ceratites": {
+      "detail": "shell"
+    },
+    "HissingCockroach": {
+      "detail": "shell"
+    },
+    "Acanthotelson": {
+      "detail": "shell"
+    },
+    "Archaeocidaris": {
+      "detail": "shell"
+    },
+    "EsconitesZelus": {
+      "detail": "skin"
+    },
+    "CamelSpider": {
+      "detail": "skin"
     },
     "Eoarthropleura": {
       "detail": "shell"
@@ -28,6 +64,12 @@
       "detail": "shell"
     },
     "MyalinaSubquadrata": {
+      "detail": "shell"
+    },
+    "CarbonicolaCommunis": {
+      "detail": "shell"
+    },
+    "Goniatites": {
       "detail": "shell"
     },
     "Pentremites": {
@@ -78,6 +120,10 @@
     "AenocyonDirus": {
       "detail": "skin"
     },
+    "AepyornisMaximus": {
+      "detail": "fur",
+      "mapSize": 1024
+    },
     "AepycamelusGiraffinus": {
       "detail": "skin",
       "mapSize": 1024,
@@ -89,6 +135,12 @@
       "hero": true
     },
     "Agoniatites": {
+      "detail": "shell"
+    },
+    "Perrinites": {
+      "detail": "shell"
+    },
+    "Deltoblastus": {
       "detail": "shell"
     },
     "AiluravusMacrurus": {
@@ -227,7 +279,7 @@
       "detail": "shell"
     },
     "ArctodusSimus": {
-      "detail": "skin",
+      "detail": "fur",
       "mapSize": 1024,
       "hero": true
     },
@@ -753,7 +805,7 @@
       "detail": "scales"
     },
     "DoedicurusClavicaudatus": {
-      "detail": "shell",
+      "detail": "scales",
       "mapSize": 1024,
       "hero": true
     },
@@ -932,6 +984,9 @@
     "Eudimorphodon": {
       "detail": "skin"
     },
+    "Eugereon": {
+      "detail": "shell"
+    },
     "Euoplocephalus": {
       "detail": "scales",
       "mapSize": 1024,
@@ -1053,7 +1108,7 @@
       "detail": "shell"
     },
     "GlyptodonClavipes": {
-      "detail": "shell",
+      "detail": "scales",
       "mapSize": 1024,
       "hero": true
     },
@@ -1373,6 +1428,9 @@
     "LeptictidiumNasutum": {
       "detail": "skin"
     },
+    "Leptodus": {
+      "detail": "shell"
+    },
     "Leptolepis": {
       "detail": "scales"
     },
@@ -1472,7 +1530,7 @@
       "detail": "scales"
     },
     "MantaRay": {
-      "detail": "skin",
+      "detail": "none",
       "mapSize": 1024,
       "hero": true
     },
@@ -2429,6 +2487,9 @@
     },
     "Tiktaalik": {
       "detail": "scales"
+    },
+    "TiszaMayfly": {
+      "detail": "shell"
     },
     "Titanichthys": {
       "detail": "skin",

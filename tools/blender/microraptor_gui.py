@@ -43,32 +43,83 @@ def make():
     axis = [(0.80, 0.0, 0.0, 0.0), (0.70, 0.0, 0.008, 0.008), (0.45, 0.0, 0.015, 0.014),
             (0.20, 0.0, 0.03, 0.028), (0.08, 0.0, 0.06, 0.06), (-0.06, 0.0, 0.07, 0.07),
             (-0.17, 0.01, 0.055, 0.06), (-0.24, 0.04, 0.03, 0.03), (-0.30, 0.06, 0.03, 0.03),
-            (-0.35, 0.07, 0.035, 0.035), (-0.42, 0.065, 0.025, 0.025), (-0.50, 0.055, 0.012, 0.012),
-            (-0.53, 0.05, 0.0, 0.0)]
+            (-0.35, 0.07, 0.036, 0.040), (-0.42, 0.064, 0.028, 0.033), (-0.48, 0.057, 0.019, 0.024),
+            (-0.52, 0.052, 0.010, 0.014), (-0.54, 0.05, 0.0, 0.0)]
     f = fl.Flier(name="Microraptor", axis=axis, paint=gloss, eye=(0.025, -0.38, 0.08, 0.009),
                  eye_col=(0.75, 0.55, 0.15), disp=cc.fuzz_disp(0.003, 60.0), voxel=0.008)
     # arms spread
     f.tubes.append(([(0.03, -0.12, 0.01), (0.22, -0.08, 0.03), (0.42, -0.14, 0.04), (0.55, -0.16, 0.04)],
                     [0.025, 0.018, 0.012, 0.006], True))
     # legs held out back and to the side
-    f.tubes.append(([(0.04, 0.08, -0.02), (0.14, 0.16, -0.04), (0.24, 0.26, -0.05), (0.30, 0.34, -0.05)],
+    f.tubes.append(([(0.04, 0.08, -0.02), (0.14, 0.13, -0.04), (0.26, 0.18, -0.05), (0.34, 0.22, -0.05)],
                     [0.03, 0.018, 0.01, 0.006], True))
-    fore_lead = [(0.03, -0.12, 0.01), (0.22, -0.09, 0.03), (0.42, -0.14, 0.04), (0.80, -0.10, 0.06)]
-    fore_trail = [(0.04, 0.04, 0.0), (0.25, 0.14, 0.02), (0.50, 0.12, 0.04), (0.82, -0.04, 0.06)]
-    f.wings.append(fl.Wing(fore_lead, fore_trail, feather_col, thickness=0.008, nv=6))
-    hind_lead = [(0.06, 0.10, -0.02), (0.18, 0.16, -0.04), (0.30, 0.30, -0.05), (0.36, 0.38, -0.05)]
-    hind_trail = [(0.03, 0.22, -0.02), (0.12, 0.34, -0.04), (0.22, 0.44, -0.05), (0.34, 0.44, -0.05)]
-    f.wings.append(fl.Wing(hind_lead, hind_trail, feather_col, thickness=0.007, nv=5))
+    def vane(mb, root, tip, w, hint, col=None):
+        """one flight feather: a narrow leaf-shaped vane along its rachis (not a slab)"""
+        root, tip = Vector(root), Vector(tip)
+        ax = tip - root
+        side = ax.cross(hint).normalized()
+        pairs = []
+        for i in range(6):
+            t = i / 5
+            c = root + ax * t + hint * (-0.04 * ax.length * math.sin(math.pi * t))  # slight camber
+            hw = w * (0.55 + 0.45 * math.sin(math.pi * min(1.0, 0.2 + 0.85 * t))) * (1 - 0.65 * t ** 3)
+            pairs.append((c - side * hw * 0.35, c + side * hw))
+        mb.add(cc.ribbon(pairs, 0.004, normal_hint=hint), col or feather_col)
+
+    def fan(mb, pts, dirs, lens, hint, rag=0.93):
+        """ragged fan of overlapping feathers trailing from a limb (wing or leg)"""
+        pairs = []
+        for i, (p, d, k) in enumerate(zip(pts, dirs, lens)):
+            k *= 1.0 if i % 2 == 0 else rag
+            pairs.append((p, p + d.normalized() * k + hint * (-0.06 * k)))
+        mb.add(cc.ribbon(pairs, 0.006, normal_hint=hint), feather_col)
+
+    up = Vector((0, 0, 1))
 
     def crisp(mb, f):
-        # diamond tail fan around the distal tail
-        pts = []
-        for i in range(8):
-            u = i / 7
-            y = 0.45 + 0.42 * u
-            w = 0.075 * math.sin(math.pi * min(1.0, u * 1.05)) + 0.005
-            pts.append(((-w, y, 0.0), (w, y, 0.0)))
-        mb.add(cc.ribbon(pts, 0.006, normal_hint=Vector((0, 0, 1))), feather_col)
+        for sx in (1, -1):
+            # forewing: coverts + secondaries along the arm, longest at the wrist (10-20 cm)
+            arm = cc.polyline([(sx * 0.03, -0.12, 0.012), (sx * 0.22, -0.085, 0.03), (sx * 0.42, -0.14, 0.04),
+                               (sx * 0.55, -0.16, 0.04)], 34)
+            dirs, lens = [], []
+            for i, p in enumerate(arm):
+                t = i / (len(arm) - 1)
+                dirs.append(Vector((sx * (0.05 + 1.3 * max(0.0, t - 0.55) ** 1.2), 1.0, 0.0)))
+                lens.append(0.17 + 0.10 * math.sin(math.pi * min(1.0, t * 0.9)) ** 0.8)
+            fan(mb, arm, dirs, lens, up)
+            # primaries: separate long feathers fanning from the hand, slotted tips
+            for j in range(7):
+                u = j / 6
+                root = Vector((sx * (0.40 + 0.15 * u), -0.135 - 0.025 * u, 0.04))
+                d = Vector((sx * (0.35 + 1.4 * u), 1.0 - 0.75 * u, 0.0)).normalized()
+                L = 0.30 - 0.05 * u ** 2
+                vane(mb, root, root + d * L, 0.028 - 0.006 * u, up)
+            # hindwing: long feathers on the tibia and metatarsus (11-15 cm), legs held out and back
+            leg = cc.polyline([(sx * 0.06, 0.09, -0.02), (sx * 0.14, 0.13, -0.04), (sx * 0.26, 0.18, -0.05),
+                               (sx * 0.34, 0.22, -0.05)], 22)
+            dirs, lens = [], []
+            for i, p in enumerate(leg):
+                t = i / (len(leg) - 1)
+                dirs.append(Vector((sx * (0.05 + 0.35 * t), 1.0, 0.0)))
+                lens.append(0.09 + 0.12 * t)
+            fan(mb, leg, dirs, lens, up)
+            for j in range(4):
+                u = j / 3
+                root = Vector((sx * (0.25 + 0.09 * u), 0.175 + 0.045 * u, -0.05))
+                d = Vector((sx * (0.12 + 0.5 * u), 1.0, 0.0)).normalized()
+                vane(mb, root, root + d * (0.25 - 0.03 * u), 0.026, up)
+            # tail frond: diamond fan over the distal half of the tail
+            pairs = []
+            for i in range(26):
+                t = i / 25
+                y = 0.40 + 0.40 * t
+                w = 0.10 * math.sin(math.pi * min(1.0, 0.06 + 1.0 * t ** 1.25)) ** 0.8 + 0.006
+                w *= 1.0 if i % 2 == 0 else 0.93
+                pairs.append(((sx * 0.006, y, 0.0), (sx * w, y + w * 0.9, -0.004)))
+            mb.add(cc.ribbon(pairs, 0.005, normal_hint=up), feather_col)
+        # pair of long, narrow central tail feathers
+        for sx in (1, -1):
+            vane(mb, (sx * 0.008, 0.70, 0.0), (sx * 0.03, 0.96, -0.004), 0.016, up)
         for sx in (1, -1):
             for k in range(3):
                 base = Vector((sx * 0.55, -0.16 + 0.01 * k, 0.04))

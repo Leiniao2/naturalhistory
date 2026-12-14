@@ -17,6 +17,7 @@ Output: Assets/Resources/Models/Species/Eophalangium.fbx (Ground: pivot on the g
 facing -Y).
 """
 
+import math
 import sys
 from pathlib import Path
 
@@ -51,46 +52,64 @@ def body_color(co, n):
 
 
 def long_leg(mb, s, hip, foot, knee_h, r):
-    """Harvestman leg: up from the hip to a high knee, then down a long shank to the foot."""
+    """Harvestman leg: coxa/trochanter out from the body, femur steeply up to a high knee,
+    then patella-tibia, metatarsus and a flexible tarsus arching down to the foot."""
     h = Vector((s * hip[0], hip[1], hip[2]))
     f = Vector((s * foot[0], foot[1], 0.0))
-    knee = h.lerp(f, 0.32)
+    troch = h + (Vector((f.x, f.y, h.z)) - h).normalized() * 0.035
+    knee = h.lerp(f, 0.30)
     knee.z = knee_h
-    mid = knee.lerp(f, 0.55)
-    mid.z = knee_h * 0.55
-    pts = [h, knee, mid, f]
-    radii = [r, r * 0.85, r * 0.65, r * 0.35]
-    for i in range(3):
-        mb.add(nh.tube([pts[i], pts[i + 1]], [radii[i], radii[i + 1]], sides=5), ar.glossy(LEG))
-    for p, rr in ((knee, r * 1.25), (mid, r * 0.95)):
+    tib = h.lerp(f, 0.58)
+    tib.z = knee_h * 0.80
+    meta = h.lerp(f, 0.84)
+    meta.z = knee_h * 0.38
+    tars = h.lerp(f, 0.95)
+    tars.z = knee_h * 0.10
+    pts = [h, troch, knee, tib, meta, tars, f]
+    radii = [r * 1.5, r * 1.25, r * 1.0, r * 0.85, r * 0.65, r * 0.42, r * 0.25]
+    for i in range(len(pts) - 1):
+        mb.add(nh.tube([pts[i], pts[i + 1]], [radii[i], radii[i + 1]], sides=6), ar.glossy(LEG))
+    for p, rr in ((troch, r * 1.35), (knee, r * 1.15), (tib, r * 0.95), (meta, r * 0.72)):
         mb.add(nh.ellipsoid(p, (rr,) * 3, 1), BAND)
-    # pale band rings along the shank
-    for t in (0.3, 0.7):
-        mb.add(nh.ellipsoid(mid.lerp(f, t), (r * 0.7,) * 3, 1), BAND)
 
 
 def build():
     mb = nh.MeshBuilder()
-    c = Vector((0, 0.0, BASE))
-    mb.add(nh.uv_ellipsoid(c, (0.15, 0.20, 0.085), 16, 9, deform=lambda n: 0.75 if n.z < 0 else 1.0), body_color)
-    # eye tubercle with two eyes facing sideways
-    t = c + Vector((0, -0.11, 0.075))
-    mb.add(nh.uv_ellipsoid(t, (0.028, 0.026, 0.032), 8, 5), ar.glossy(BODY))
+    # one compact oval body (no waist): prosoma and opisthosoma broadly joined
+    c = Vector((0, 0.01, BASE))
+    br = (0.13, 0.21, 0.085)
+    mb.add(nh.uv_ellipsoid(c, br, 20, 12,
+                           deform=lambda n: (0.72 if n.z < 0 else 1.0) * (1.0 - 0.10 * max(0.0, -n.y))),
+           body_color)
+    # carapace shield over the front third and tergite ridges over the opisthosoma
+    ar.plate(mb, c + Vector((0, -0.10, 0.030)), (0.115, 0.085, 0.055), ar.glossy(BODY), 16, 7)
+    for k in range(6):
+        y = c.y - 0.01 + k * 0.034
+        w = br[0] * math.sqrt(max(0.05, 1.0 - ((y - c.y) / br[1]) ** 2)) * 0.86
+        z = c.z + br[2] * math.sqrt(max(0.0, 1.0 - ((y - c.y) / br[1]) ** 2)) * 0.80
+        ar.plate(mb, (0, y, z - 0.012), (w, 0.022, 0.018), ar.glossy(nh.lerp(SADDLE, BODY, 0.35 * (k % 2))),
+                 14, 5)
+    # ocularium: a raised median eye tubercle near the front, eyes facing sideways
+    t = c + Vector((0, -0.12, 0.085))
+    mb.add(nh.uv_ellipsoid(t, (0.030, 0.026, 0.034), 10, 6), ar.glossy(BODY))
     for s in (-1, 1):
-        mb.add(nh.ellipsoid(t + Vector((s * 0.022, -0.004, 0.010)), (0.011,) * 3, 1), EYE)
-    # chelicerae and pedipalps
+        mb.add(nh.ellipsoid(t + Vector((s * 0.024, -0.004, 0.012)), (0.011,) * 3, 1), EYE)
+        # small lateral eyes at the carapace edge (Tetrophthalmi; inferred)
+        mb.add(nh.ellipsoid(c + Vector((s * 0.085, -0.16, 0.030)), (0.007,) * 3, 1), EYE)
+    # chelicerae and short pedipalps
     for s in (-1, 1):
-        root = Vector((s * 0.03, -0.19, BASE - 0.02))
-        ar.jointed(mb, [root, root + Vector((0, -0.05, -0.02)), root + Vector((s * -0.01, -0.07, -0.05))],
-                   [0.016, 0.013, 0.006], ar.glossy(BODY))
-        root = Vector((s * 0.07, -0.17, BASE - 0.03))
-        ar.jointed(mb, [root, root + Vector((s * 0.05, -0.08, 0.04)), root + Vector((s * 0.04, -0.15, -0.03)),
-                        root + Vector((s * 0.03, -0.18, -0.14))], [0.014, 0.012, 0.010, 0.006], ar.glossy(LEG), BAND)
-    # four pairs of very long legs; the second pair longest
-    legs = [((0.10, -0.12, BASE - 0.02), (0.62, -0.62), 0.50, 0.014),
-            ((0.12, -0.05, BASE - 0.02), (0.84, -0.18), 0.58, 0.015),
-            ((0.12, 0.02, BASE - 0.02), (0.70, 0.30), 0.52, 0.014),
-            ((0.10, 0.08, BASE - 0.02), (0.56, 0.72), 0.50, 0.010)]
+        root = Vector((s * 0.03, -0.19, BASE - 0.01))
+        ar.jointed(mb, [root, root + Vector((0, -0.045, 0.01)), root + Vector((s * -0.008, -0.065, -0.05))],
+                   [0.020, 0.016, 0.006], ar.glossy(BODY))
+        root = Vector((s * 0.06, -0.17, BASE - 0.03))
+        ar.jointed(mb, [root, root + Vector((s * 0.04, -0.07, 0.05)), root + Vector((s * 0.035, -0.13, 0.0)),
+                        root + Vector((s * 0.025, -0.16, -0.10))], [0.015, 0.013, 0.011, 0.007],
+                   ar.glossy(LEG), BAND)
+    # four pairs of very long legs; the second pair longest, the first shortest
+    legs = [((0.07, -0.12, BASE - 0.03), (0.58, -0.66), 0.58, 0.011),
+            ((0.08, -0.07, BASE - 0.03), (0.90, -0.26), 0.66, 0.012),
+            ((0.08, -0.02, BASE - 0.03), (0.74, 0.30), 0.58, 0.011),
+            ((0.07, 0.03, BASE - 0.03), (0.62, 0.74), 0.60, 0.011)]
     for s in (-1, 1):
         for hip, foot, kh, r in legs:
             long_leg(mb, s, hip, foot, kh, r)

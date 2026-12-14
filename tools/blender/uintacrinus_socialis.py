@@ -38,36 +38,44 @@ def cup_col(co, n):
 
 def build():
     mb = nh.MeshBuilder()
-    R = 0.16
-    mb.add(nh.ellipsoid((0, 0, 0.05), (R, R, R * 0.92), subdivisions=4), cup_col)
-    mb.add(nh.ellipsoid((0, 0, 0.05 + R * 0.85), (R * 0.55, R * 0.55, R * 0.25), subdivisions=3), SUTURE)  # oral disc
+    # calyx 6-7.5 cm across vs arms ~1 m (Springer 1901); drawn ~2.3x for map legibility
+    R = 0.08
+    mb.add(nh.ellipsoid((0, 0, 0.05), (R, R, R * 0.85), subdivisions=4), cup_col)
+    mb.add(nh.ellipsoid((0, 0, 0.05 + R * 0.72), (R * 0.62, R * 0.62, R * 0.22), subdivisions=3), SUTURE)  # tegmen
     L = 1.0
     for i in range(10):
-        a = (i + 0.5) / 10 * math.tau + (0.08 if i % 2 else -0.08)
+        # five rays, each forking at the cup into a close pair of arms
+        ray = i // 2
+        a = (ray + 0.5) / 5 * math.tau + (0.16 if i % 2 else -0.16)
         out = Vector((math.cos(a), math.sin(a), 0))
-        base = Vector((0, 0, 0.05)) + out * R * 0.85 + Vector((0, 0, R * 0.25))
-        n = 22
+        side = out.cross(Vector((0, 0, 1))).normalized()
+        base = Vector((0, 0, 0.05)) + out * R * 0.8 + Vector((0, 0, R * 0.35))
+        n = 40
+        ln = L * (0.88 + 0.12 * math.sin(i * 1.7))
+        curl = 0.10 * (1 if i % 3 else -1)
         pts, radii = [], []
         for k in range(n + 1):
             t = k / n
-            d = out * (L * t) * (0.9 + 0.1 * math.sin(i * 1.7))
-            z = 0.06 * math.sin(t * math.pi * 1.5 + i) - 0.22 * t * t
-            pts.append(base + d * 1.0 + Vector((0, 0, z)) + out.cross(Vector((0, 0, 1))) * 0.06 * math.sin(t * 5 + i))
-            radii.append(0.014 * (1 - t) + 0.004)
+            d = out * (ln * (t - 0.10 * max(0.0, t - 0.82) / 0.18 * (t - 0.82)))
+            z = 0.03 * math.sin(t * math.pi * 1.3 + i) - 0.20 * t * t + 0.04 * t + 0.35 * max(0.0, t - 0.85) ** 2
+            sway = curl * math.sin(t * 2.4 + i * 0.7) * t + (0.025 if i % 2 else -0.025) * min(1.0, t * 6)
+            pts.append(base + d + Vector((0, 0, z)) + side * sway)
+            radii.append(0.014 * (1 - t) ** 0.7 + 0.003)
         radii[-1] = 0.0
 
         def arm_col(co, n, base=base):
             t = min(1.0, (Vector(co) - base).length / L)
             return nh.lerp(ARM, ARM_TIP, nh.smoothstep(0.3, 1.0, t))
         mb.add(nh.tube(pts, radii, sides=6), arm_col)
-        side = out.cross(Vector((0, 0, 1))).normalized()
-        for k in range(1, n):
+        for k in range(2, n):
             p = pts[k]
             t = k / n
             fwd = (pts[k + 1] - pts[k - 1]).normalized()
+            sd = fwd.cross(Vector((0, 0, 1))).normalized()
             for sg in (-1, 1):
-                tip = p + (side * sg * 0.8 + fwd * 0.45 + Vector((0, 0, -0.1))).normalized() * (0.11 * (1 - 0.6 * t))
-                mb.add(cc.cone(p, tip, 0.006 * (1 - 0.5 * t), sides=3), arm_col(p, None), smooth=False)
+                ln_p = 0.07 * (1 - 0.55 * t)
+                tip = p + (sd * sg * 0.85 + fwd * 0.5 + Vector((0, 0, 0.12 - 0.3 * t))).normalized() * ln_p
+                mb.add(cc.cone(p, tip, 0.0055 * (1 - 0.5 * t), sides=3), arm_col(p, None), smooth=False)
     obj = mb.to_object("Uintacrinus", roughness=0.6)
     cc.centre(obj)
     cc.bounds_report(obj)

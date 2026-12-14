@@ -30,9 +30,9 @@ BELLY = (0.55, 0.53, 0.48)       # paler underside
 ALGAE = (0.34, 0.42, 0.22)       # green film on the back
 SCAR = (0.56, 0.54, 0.50)        # healed scars
 LIP = (0.46, 0.42, 0.37)
-BRISTLE = (0.86, 0.82, 0.72)     # pale stiff bristles
+BRISTLE = (0.58, 0.55, 0.49)     # short greyish stiff bristles
 DARK = (0.08, 0.07, 0.06)
-NAIL = (0.80, 0.76, 0.66)
+NAIL = (0.60, 0.57, 0.50)
 EYE = (0.02, 0.02, 0.02)
 
 # a few healed scars on the back: (start, end) in XY, painted and slightly sunk
@@ -99,9 +99,11 @@ def skin(co, n):
 
 def torso():
     # snout (-Y) to tail stock (+Y), smooth profile resampled densely
-    prof = [(-0.56, 0.12, -0.05), (-0.48, 0.18, -0.04), (-0.40, 0.205, -0.03), (-0.34, 0.215, -0.02),
-            (-0.20, 0.29, 0.0), (0.0, 0.33, 0.0), (0.22, 0.31, 0.0), (0.42, 0.24, -0.01),
-            (0.60, 0.19, -0.02), (0.76, 0.14, -0.02), (0.90, 0.10, -0.02)]
+    # no neck pinch: from above the head tapers smoothly into the body (drone photos), widest
+    # just behind the flippers; the tail stock stays thick (~0.45 of max width) into the paddle
+    prof = [(-0.58, 0.12, -0.05), (-0.50, 0.175, -0.04), (-0.42, 0.215, -0.03), (-0.32, 0.25, -0.02),
+            (-0.18, 0.31, 0.0), (0.0, 0.345, 0.0), (0.22, 0.335, 0.0), (0.42, 0.28, -0.01),
+            (0.60, 0.215, -0.02), (0.76, 0.165, -0.02), (0.92, 0.13, -0.02), (1.02, 0.11, -0.02)]
     pts, rs = [], []
     for (y0, r0, z0), (y1, r1, z1) in zip(prof, prof[1:]):
         for k in range(4):
@@ -111,7 +113,7 @@ def torso():
             rs.append(r0 + (r1 - r0) * ts)
     pts.append((0, prof[-1][0], prof[-1][2]))
     rs.append(prof[-1][1])
-    bm = nh.tube(pts, rs, sides=28, scale_xy=(1.0, 0.82))
+    bm = nh.tube(pts, rs, sides=28, scale_xy=(1.0, 0.88))
     for v in bm.verts:
         if v.co.z < 0:
             v.co.z *= 0.9  # flatter belly
@@ -129,14 +131,15 @@ def muzzle():
 
 
 def tail():
-    """Large rounded paddle that thins out toward its edge."""
-    bm = nh.uv_ellipsoid((0, 0, 0), (0.37, 0.31, 0.05), segments=40, rings=16)
+    """Rounded spatulate paddle, ~0.8 of the body's width and ~1/4 of total length (drone
+    photos), thinning to its edge."""
+    bm = nh.uv_ellipsoid((0, 0, 0), (0.28, 0.26, 0.05), segments=40, rings=16)
     for v in bm.verts:
-        t = nh.smoothstep(0.31, -0.31, v.co.y)          # 1 at the root
-        rad = math.hypot(v.co.x / 0.37, v.co.y / 0.31)  # 0 centre .. 1 rim
-        v.co.x *= 1.0 - 0.4 * t ** 2
-        v.co.z *= (1.0 + 0.9 * t) * (1.0 - 0.4 * rad ** 2)
-    nh.transform(bm, Matrix.Translation(Vector((0, 1.10, -0.02))))
+        t = nh.smoothstep(0.26, -0.26, v.co.y)          # 1 at the root
+        rad = math.hypot(v.co.x / 0.28, v.co.y / 0.26)  # 0 centre .. 1 rim
+        v.co.x *= 1.0 - 0.15 * t ** 2
+        v.co.z *= (1.0 + 1.1 * t) * (1.0 - 0.5 * rad ** 2)
+    nh.transform(bm, Matrix.Translation(Vector((0, 1.15, -0.02))))
     return bm
 
 
@@ -144,14 +147,26 @@ FLIPPER_TIPS = {}
 
 
 def flipper(sx):
-    """Paddle flipper flowing out of the chest, angled back and down."""
-    root = Vector((sx * 0.20, -0.30, -0.08))
-    a = Vector((sx * 0.31, -0.30, -0.14))
-    b = Vector((sx * 0.40, -0.26, -0.19))
-    tip = Vector((sx * 0.47, -0.21, -0.215))
-    FLIPPER_TIPS[sx] = (b, tip)
-    return nh.tube([root, a, b, tip, tip + Vector((sx * 0.025, 0.02, -0.005))],
-                   [0.09, 0.065, 0.058, 0.045, 0.0], sides=14, scale_xy=(1.0, 0.42))
+    """Broad paddle flipper (~1/6 of total length) hanging down and back from the chest, its flat
+    face turned outward; aerofoil section (thick leading edge), rounded tip."""
+    L, W, T = 0.20, 0.085, 0.042          # half-length, half-width, half-thickness
+
+    bm = nh.uv_ellipsoid((0, 0, 0), (T, W, L), segments=20, rings=14)
+    for v in bm.verts:
+        u = (L - v.co.z) / (2 * L)          # 0 at the root (top) .. 1 at the tip
+        v.co.y *= 0.85 + 0.35 * math.sin(math.pi * min(1.0, u * 1.1))  # widest past mid: a paddle
+        lead = nh.smoothstep(0.0, -W, v.co.y)   # front edge thicker, trailing edge thin
+        v.co.x *= (0.6 + 0.6 * lead) * (1.0 - 0.3 * u)
+    # tilt: tip down, back (+Y) and a little out
+    rot = (Matrix.Rotation(sx * math.radians(-22), 4, "Y") @
+           Matrix.Rotation(math.radians(32), 4, "X"))
+    nh.transform(bm, rot)
+    root = Vector((sx * 0.235, -0.30, -0.10))
+    top = rot @ Vector((0, 0, L))
+    nh.transform(bm, Matrix.Translation(root - top))
+    tip = root - top + rot @ Vector((0, 0, -L))
+    FLIPPER_TIPS[sx] = (root, tip, rot)
+    return bm
 
 
 # ---------------------------------------------------------------- crisp details
@@ -182,17 +197,17 @@ def bristles(surf):
                 base, nrm = surf.snap(p)
                 if base.y > -0.64:  # keep them on the front/sides of the pads
                     continue
-                tip = base + (nrm * 0.8 + Vector((0, 0, -0.4))).normalized() * 0.008
-                parts.append(nh.tube([base - nrm * 0.002, tip], [0.0022, 0.0], sides=3))
+                tip = base + (nrm * 0.8 + Vector((0, 0, -0.4))).normalized() * 0.0045
+                parts.append(nh.tube([base - nrm * 0.002, tip], [0.0016, 0.0], sides=3))
     return parts
 
 
 def nostrils(surf):
     parts = []
     for sx in (1, -1):
-        base, nrm = surf.snap((sx * 0.028, -0.70, 0.0))
-        # a crescent slit: flattened dark ellipsoid set into the top of the snout
-        bm = nh.uv_ellipsoid((0, 0, 0), (0.010, 0.0055, 0.003), segments=10, rings=6)
+        base, nrm = surf.snap((sx * 0.034, -0.70, 0.0))
+        # a large rounded valve set into the top of the snout tip
+        bm = nh.uv_ellipsoid((0, 0, 0), (0.016, 0.013, 0.003), segments=12, rings=6)
         nh.transform(bm, Matrix.Rotation(math.radians(sx * 25), 4, "Z"))
         rot = Vector((0, 0, 1)).rotation_difference(nrm).to_matrix().to_4x4()
         nh.transform(bm, rot)
@@ -210,16 +225,17 @@ def eyes(surf):
 
 
 def nails(surf):
+    """Three to four flat pale nails near the tip of each flipper, on the outer face."""
     parts = []
     for sx in (1, -1):
-        b, tip = FLIPPER_TIPS[sx]
+        root, tip, rot = FLIPPER_TIPS[sx]
         for k in range(4):
-            t = 0.25 + 0.17 * k
-            p = b.lerp(tip, 0.55) + Vector((0, (t - 0.5) * 0.09, 0.03))
+            off = rot @ Vector((sx * 0.03, (k - 1.5) * 0.03, 0.0))
+            p = root.lerp(tip, 0.78) + off
             base, nrm = surf.snap(p)
-            bm = nh.uv_ellipsoid((0, 0, 0), (0.011, 0.013, 0.005), segments=10, rings=6)
-            rot = Vector((0, 0, 1)).rotation_difference(nrm).to_matrix().to_4x4()
-            nh.transform(bm, rot)
+            bm = nh.uv_ellipsoid((0, 0, 0), (0.008, 0.010, 0.0025), segments=10, rings=6)
+            q = Vector((0, 0, 1)).rotation_difference(nrm).to_matrix().to_4x4()
+            nh.transform(bm, q)
             nh.transform(bm, Matrix.Translation(base + nrm * 0.001))
             parts.append(bm)
     return parts
@@ -248,7 +264,7 @@ def build():
     details += eyes(surf)
     details += [(b, NAIL) for b in nails(surf)]
     # mouth split between the lip pads
-    details.append((nh.uv_ellipsoid(surf.snap((0, -0.73, -0.09))[0], (0.003, 0.008, 0.03),
+    details.append((nh.uv_ellipsoid(surf.snap((0, -0.73, -0.11))[0], (0.002, 0.006, 0.018),
                                     segments=8, rings=6), SKIN_DARK))
     mb.add(fused, color=skin)
     for bm, col in details:

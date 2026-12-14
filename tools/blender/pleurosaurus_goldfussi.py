@@ -23,11 +23,11 @@ import nh_car_tetrapod as tp  # noqa: E402
 
 SPEC = tp.Spec(
     name="Pleurosaurus",
-    head_len=0.12, head_w=0.026, head_h=0.018, snout=0.25,
+    head_len=0.10, head_w=0.025, head_h=0.018, snout=0.25,
     neck_len=0.05, neck_r=0.022,
-    trunk_len=0.42, trunk_r=0.032, trunk_h=0.8,
-    tail_len=0.85, tail_r=0.024, tail_fin=1.9, tail_curve=0.18,
-    leg_r=0.008, front=(0.025, 0.025), hind=(0.03, 0.03), foot=0.022, toes=5,
+    trunk_len=0.42, trunk_r=0.032, trunk_h=0.95,
+    tail_len=0.85, tail_r=0.025, tail_fin=1.3, tail_curve=0.18,
+    leg_r=0.008, front=(0.02, 0.018), hind=(0.036, 0.034), foot=0.03, toes=5,
     swim=True,
     back=(0.20, 0.25, 0.22), flank=(0.36, 0.42, 0.36), belly=(0.86, 0.84, 0.74),
     pattern="spots", pattern_col=(0.12, 0.15, 0.12), pattern_scale=0.8, lateral_line=True,

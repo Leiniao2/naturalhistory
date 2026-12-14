@@ -22,12 +22,12 @@ import nh_neo_bigbird as q  # noqa: E402
 
 SPEC = q.Spec(
     name="AepyornisMaximus",
-    hip=0.95, body=(0.42, 0.58, 0.48), body_tilt=6, leg_r=0.13,
-    neck=((0, -0.45, 0.32), (0, -0.62, 0.70), (0, -0.72, 0.98)), neck_r=(0.18, 0.11, 0.075),
-    head_r=0.075, beak_len=0.15, beak_h=0.075, hook=0.0, wing=0.0, tail=0.10,
+    hip=1.12, body=(0.40, 0.58, 0.46), body_tilt=8, leg_r=0.125,
+    neck=((0, -0.42, 0.34), (0, -0.58, 0.72), (0, -0.66, 1.00)), neck_r=(0.14, 0.085, 0.065),
+    head_r=0.08, beak_len=0.20, beak_h=0.10, hook=0.0, wing=0.0, tail=0.10,
     feather=(0.40, 0.29, 0.18), dark=(0.24, 0.16, 0.09), pale=(0.55, 0.44, 0.31),
-    beak_col=(0.55, 0.50, 0.40), leg_col=(0.40, 0.36, 0.30), eye_col=(0.15, 0.10, 0.06), stride=0.0,
-    shag=0.03, hair=1.0, hair_len=0.20, max_tris=12000, voxel=0.016,
+    beak_col=(0.42, 0.38, 0.31), leg_col=(0.40, 0.36, 0.30), eye_col=(0.15, 0.10, 0.06), stride=0.0,
+    shag=0.03, hair=1.0, hair_len=0.17, max_tris=12000, voxel=0.016,
 )
 
 if __name__ == "__main__":

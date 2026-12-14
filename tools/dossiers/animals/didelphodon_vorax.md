@@ -1,0 +1,47 @@
+# Didelphodon vorax
+
+## 1. Identity
+- Didelphodon vorax Marsh 1889; Metatheria, Stagodontidae. Opossum-sized, durophagous
+  early relative of marsupials. Look-alike: Virginia opossum / Tasmanian devil / otter.
+
+## 2. Age
+- Hell Creek, Lance, Frenchman, Horseshoe Canyon, Scollard formations; late Maastrichtian
+  ~69-66 Ma. Game Cretaceous: OK.
+
+## 3. Size
+- Skull 12.2 cm; mass ~5.2 kg (Wilson et al. 2016, Wikipedia); "Virginia opossum-sized".
+  No published total length. By opossum proportions (skull ~0.25 of head-body) head-body
+  ~45-50 cm, tail ~25-40 cm. sizeCm 60 kept (see 11).
+
+## 4. Sexes and life stages
+- Unknown. Model: adult.
+
+## 5. Body plan and proportions (RMDRC skeleton cast, skull casts)
+- Short, very broad skull, wide zygomatic arches, massive bulbous premolars, big canines.
+- Limbs moderately long, plantigrade, five digits; back arched over the loins.
+- Tail length unknown (cast restored with a short tail); modelled medium (~40%).
+- Semi-aquatic (isotopes, tarsals): otter-like stream forager.
+
+## 6. Surface
+- Fur (inferred): normal map; geometry only the silhouette, ears, canines, nose.
+
+## 7. Colour
+- Unknown (inferred): dark brown with grizzled back, pale face and throat.
+
+## 8. Posture and movement
+- Quadruped walker and swimmer. mapStyle Ground, mapLegs 2, mapHip .55: OK.
+
+## 9. Physiology and ecology
+- Highest bite-force quotient of any known mammal of its size; ate snails, bones, small
+  vertebrates, carrion.
+
+## 10. References
+- https://en.wikipedia.org/wiki/Didelphodon
+- Commons: Didelphodon_Clean.png (skeleton cast, side), Didelphodon_vorax_skull dorsal /
+  caudal / left & right lateral (museum casts), Didelphodon_Skull_Clean.png, Children's
+  Museum of Indianapolis mandible.
+- No life restoration fetched; no front/top life view (skull dorsal used for width).
+
+## 11. Data problems
+- sizeCm 60 "including tail" may be short (opossum-sized: 60-90 cm); no sourced total
+  length exists, so kept and listed for the user.

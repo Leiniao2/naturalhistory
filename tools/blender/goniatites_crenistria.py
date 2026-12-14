@@ -41,7 +41,7 @@ WHORLS = 2.6
 A_END = -math.pi / 2
 INNER = 0.20                 # dorsum dips this far into the previous whorl (involute)
 WIDTH = 1.4                  # whorl width / whorl height: globular
-NPHI = 26
+NPHI = 32
 PHI = [-math.pi + (i + 0.5) / NPHI * math.tau for i in range(NPHI)]
 
 
@@ -60,8 +60,10 @@ def whorl(a):
 
 
 def section(phi):
+    """Rounded, depressed whorl section (no flat flanks): an ellipse, a little fuller toward the
+    umbilical side (widest below mid-flank) and evenly rounded over the venter."""
     c, s = math.cos(phi), math.sin(phi)
-    return math.copysign(abs(c) ** 0.85, c), math.copysign(abs(s) ** 0.85, s)
+    return c, s * (1.0 - 0.10 * c)
 
 
 def point(a, phi, lift=0.0):

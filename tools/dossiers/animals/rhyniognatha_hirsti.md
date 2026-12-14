@@ -1,0 +1,14 @@
+# Rhyniognatha hirsti (dossier)
+
+1. **Identity**: Rhyniognatha hirsti Tillyard 1928 (specimen first noted by Hirst & Maulik 1926 as a "supposed larval insect"). **Affinity disputed**: Engel & Grimaldi 2004 (Nature 427:627) read the dicondylic, triangular, toothed mandibles as those of a pterygote (winged) insect, making it the oldest insect; Haug & Haug 2017 (PeerJ 5:e3402) re-examined the specimen and found a myriapod, specifically a scutigeromorph centipede, better supported (insect not fully excluded). No consensus (Wikipedia: "arthropod of disputed placement"). Game group "Early insect" follows the insect reading - reported to the user, not changed. Look-alike used for the model: a bristletail (Archaeognatha, Machilidae).
+2. **Age**: Early Devonian (Pragian, ~410-407 Ma), Rhynie chert. Game Devonian-Devonian: OK.
+3. **Size**: only a partial head; head capsule a few hundred µm across (specimen photo scale 70 µm). Body length unknown; sizeCm 0.3 (sizeRange 0.3-0.7) kept as a plausible guess (uncertain).
+4. **Sexes/stages**: unknown (originally thought larval).
+5. **Body plan**: known: partial head with mandibles (triangular, toothed, dicondylic per Engel & Grimaldi; re-read by Haug & Haug), possible palps, and an elongate structure (es) in the specimen. Everything else is inferred: modelled as a generic primitive insect - head with compound eyes, long antennae, short maxillary palps, three-segment thorax with 6 legs, 10 tapering abdominal segments, long cerci (bristletail-like, wingless, since no wings are preserved).
+6. **Surface**: sclerotised segment rings (geometry steps), fine cuticle in normal map.
+7. **Colour**: unknown; dark bronze with pale intersegmental membranes, reddish mandibles (inferred).
+8. **Movement**: running on the ground (inferred); mapStyle Ground, mapLegs 3, mapHip 0.42 OK.
+9. **Ecology**: herbivore/detritivore if an insect (game); a scutigeromorph would be a predator - depends on the disputed affinity.
+10. **References**: Commons Rhyniognatha_specimen.png (specimen, head, dorsal/ventral, Haug & Haug 2017); Partial_restorations_of_Rhyniognatha_as_myriapod.jpg (Haug & Haug 2017 restorations: mandibles old vs new reading, centipede head); Machilidae_Margone_02.jpg (bristletail side), Machilidae_in_japan.jpg (bristletail, three-quarter); Wikipedia Rhyniognatha. No top or front view of a whole animal exists (body unknown).
+11. **Data problems**: description stated "One of the oldest insects known" as fact - rewritten to say its identity is disputed (insect vs centipede) in species.json and all 9 Localization files. Group "Early insect" vs disputed affinity: reported to the user. Diet Herbivore depends on the insect reading (not changed).
+- 2026-12-13: group Early insect and diet Herbivore kept (coordinator); the herbivore diet follows the insect reading of the head (Engel & Grimaldi 2004); if it is a centipede (Haug & Haug 2017) it would be a predator.

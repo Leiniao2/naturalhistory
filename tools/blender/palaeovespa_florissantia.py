@@ -22,9 +22,9 @@ import nh_b3_insects_fossil_kit as k  # noqa: E402
 import vespa_mandarinia as vm  # noqa: E402
 
 P = dict(
-    head_r=0.06, thorax_r=0.07, gaster_r=0.085, gaster_len=0.36, g_start=0.55, rings=6, waist=0.05,
+    head_r=0.066, thorax_r=0.08, gaster_r=0.13, gaster_len=0.30, g_start=0.75, rings=6, waist=0.035,
     head=(0.14, 0.11, 0.08), thorax=(0.12, 0.09, 0.07), gaster=(0.10, 0.08, 0.06), band=(0.86, 0.66, 0.16),
-    eye=(0.28, 0.16, 0.08), antenna=(0.10, 0.08, 0.06), ant_len=0.26, ant_curl=0.35, mandibles=True,
+    eye=(0.28, 0.16, 0.08), antenna=(0.10, 0.08, 0.06), ant_len=0.19, ant_curl=-0.9, mandibles=True,
     leg=(0.62, 0.42, 0.14), leg_r=0.009,
     fore=(0.66, 0.17, -0.06), hind=(0.52, 0.13, 0.12),
     fore_col=k.hymen_wing((0.64, 0.52, 0.32), (0.30, 0.20, 0.10), (0.18, 0.10, 0.05), smoke=0.3),

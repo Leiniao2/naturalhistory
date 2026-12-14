@@ -54,12 +54,12 @@ def petiolate(cmax):
 def build():
     mb = nh.MeshBuilder()
     parts = [
-        (nh.ellipsoid((0, -0.335, 0.01), (0.060, 0.045, 0.050), 2), BODY),                     # head
+        (nh.ellipsoid((0, -0.352, 0.0), (0.050, 0.036, 0.042), 2), BODY),                      # head (face/frons; eyes wrap its sides)
         (nh.uv_ellipsoid((0, -0.22, 0.0), (0.050, 0.085, 0.060), 14, 10), k.shade(BODY)),       # thorax
     ] + k.abdomen(-0.14, 0.62, 0.032, 0.018, n=11, flat=1.0, cols=(BODY, BAND))
     k.segs(mb, parts, voxel=0.006, max_tris=3500)
     for s in (-1, 1):
-        mb.add(nh.ellipsoid((s * 0.045, -0.345, 0.025), (0.040, 0.042, 0.042), 3), k.shade(EYE, 0.6, 6))
+        mb.add(nh.ellipsoid((s * 0.034, -0.335, 0.024), (0.036, 0.048, 0.046), 3), k.shade(EYE, 0.6, 6))  # big eyes, nearly meeting on top
         k.tube_col(mb, [(s * 0.012, 0.62, 0.0), (s * 0.03, 0.68, 0.01)], [0.008, 0.0], DARK, sides=4)  # appendages
     k.tucked_legs(mb, (-0.27, -0.23, -0.19), 0.025, -0.04, 0.05, 0.007, DARK, back=-0.03)
     for s in (-1, 1):

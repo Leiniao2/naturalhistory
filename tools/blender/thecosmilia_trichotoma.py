@@ -38,14 +38,14 @@ def branch(mb, rng, base, d, length, r, depth):
 
     def ribbed(co, n):
         a = math.atan2(n.y, n.x)
-        return RIB if math.sin(a * 12) > 0.4 else SKEL
-    mb.add(nh.tube([base, mid, tip], [r * 0.9, r, r * 1.08], sides=14), ribbed)
-    if depth > 0 and length > 0.12:
-        k = 2 if depth > 1 else rng.choice((2, 3))
+        return RIB if math.sin(a * 22) > 0.35 else SKEL  # fine longitudinal costae
+    mb.add(nh.tube([base, mid, base.lerp(tip, 0.85), tip], [r * 0.92, r, r * 1.08, r * (1.3 if depth == 0 else 1.08)], sides=16), ribbed)
+    if depth > 0:
+        k = rng.choice((2, 3))  # 'trichotoma': forks two or three ways
         for i in range(k):
             a = rng.uniform(0, math.tau) + i * math.tau / k
-            nd = (d + Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.35, 0.6)).normalized()
-            branch(mb, rng, tip - d * r * 0.5, nd, length * rng.uniform(0.75, 0.95), r * 0.95, depth - 1)
+            nd = (d + Vector((math.cos(a), math.sin(a), 0)) * rng.uniform(0.25, 0.42) + Vector((0, 0, 0.35))).normalized()  # turn upward: subparallel
+            branch(mb, rng, tip - d * r * 0.5, nd, length * rng.uniform(0.7, 0.9), r * 0.97, depth - 1)
         return
     # the cup and its polyp: a rim, a disc of septa, and a ring of short tentacles
     side = d.cross(Vector((0, 0, 1)))
@@ -53,18 +53,18 @@ def branch(mb, rng, base, d, length, r, depth):
         side = Vector((1, 0, 0))
     side.normalize()
     up = side.cross(d).normalized()
-    R = r * 1.15
-    rim = nh.tube([tip - d * 0.004, tip + d * 0.01], [R, R], sides=16)
+    R = r * 1.4  # the cup flares wider than its branch
+    rim = nh.tube([tip - d * 0.004, tip + d * 0.01], [R * 0.97, R], sides=20)
     mb.add(rim, SKEL)
-    mb.add(nh.ellipsoid(tuple(tip + d * 0.012), (R * 0.95, R * 0.95, R * 0.35), subdivisions=2,
+    mb.add(nh.ellipsoid(tuple(tip + d * 0.012), (R * 0.95, R * 0.95, R * 0.35), subdivisions=1,
                         rotation=Vector((0, 0, 1)).rotation_difference(d).to_matrix()), DISC)
-    for k in range(14):
-        a = k / 14 * math.tau
+    for k in range(13):
+        a = k / 13 * math.tau
         o = (side * math.cos(a) + up * math.sin(a))
         b = tip + d * 0.012 + o * R * 0.75
-        t = b + (o * 0.6 + d).normalized() * R * 0.9
-        mb.add(nh.tube([b, t], [R * 0.13, R * 0.05], sides=4), POLYP)
-        mb.add(nh.ellipsoid(tuple(t), (R * 0.07,) * 3, subdivisions=1), TIP)
+        t = b + (o * 0.7 + d).normalized() * R * 0.7
+        mb.add(nh.tube([b, b.lerp(t, 0.6), t], [R * 0.12, R * 0.09, R * 0.04], sides=3),
+               lambda co, n, b=b, t=t: nh.lerp(POLYP, TIP, nh.smoothstep(0.4, 1.0, (co - b).length / max((t - b).length, 1e-6))))
 
 
 def build():
@@ -73,10 +73,13 @@ def build():
     # no rubble (only the colony is modelled); still draw it into a throwaway builder so the
     # random stream, and with it the colony's shape, stays as before
     coral.rubble(nh.MeshBuilder(), rng, 0.05, 0.55, count=10)
-    for i in range(3):
-        a = i / 3 * math.tau + 0.4
-        d = Vector((math.cos(a) * 0.35, math.sin(a) * 0.35, 1.0)).normalized()
-        branch(mb, rng, Vector((math.cos(a) * 0.04, math.sin(a) * 0.04, 0.0)), d, 0.3, 0.05, 2)
+    # a dense, bushy (phaceloid) dome of many slender, subparallel branches forking two or
+    # three ways: corallites 1-2 cm wide in a colony up to ~50 cm across
+    for i in range(5):
+        a = i / 5 * math.tau + 0.4
+        tilt = 0.6 if i % 2 else 0.35
+        d = Vector((math.cos(a) * tilt, math.sin(a) * tilt, 1.0)).normalized()
+        branch(mb, rng, Vector((math.cos(a) * 0.03, math.sin(a) * 0.03, 0.0)), d, 0.2, 0.03, 2)
     obj = mb.to_object("Thecosmilia", roughness=0.6)
     nh.ground_to_zero(obj)
     return obj

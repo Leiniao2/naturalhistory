@@ -27,7 +27,7 @@ BROWN = (0.30, 0.17, 0.08)
 DARK = (0.16, 0.08, 0.04)
 PALE = (0.55, 0.40, 0.26)
 SOLE = (0.62, 0.55, 0.48)
-WHITE = (0.92, 0.88, 0.80)
+WHITE = (0.80, 0.72, 0.60)   # small unpigmented patches, not bright goggles
 
 
 def paint(t, xr, top):
@@ -48,9 +48,11 @@ def paint(t, xr, top):
 
 SPEC = fw.Spec(
     half_width=0.22,
-    profile=[(0.0, 0.03), (0.04, 0.42), (0.085, 0.80), (0.10, 0.98), (0.115, 0.66), (0.16, 0.58),
-             (0.26, 0.86), (0.45, 1.0), (0.70, 0.95), (0.88, 0.62), (1.0, 0.04)],
-    top=0.28, belly=0.08, thick_profile=[(0.0, 0.5), (0.15, 0.8), (0.3, 1.0)], dome=2.4, mottle=0.08, paint=paint,
+    # S. mediterranea photos: a bluntly triangular head with only low, rounded auricles and hardly
+    # any neck, widest behind mid-body, a bluntly rounded tail (not the pointed Dugesia arrow-head)
+    profile=[(0.0, 0.10), (0.03, 0.46), (0.07, 0.76), (0.10, 0.86), (0.14, 0.80), (0.22, 0.86), (0.45, 0.97),
+             (0.65, 1.0), (0.84, 0.84), (0.94, 0.56), (1.0, 0.10)],
+    top=0.42, belly=0.11, thick_profile=[(0.0, 0.5), (0.15, 0.8), (0.3, 1.0)], dome=2.1, mottle=0.08, paint=paint,
 )
 
 
@@ -59,7 +61,7 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(f.body(), None)
     for sd in (-1, 1):
-        fw.add_all(mb, f.eye_spot(0.085, sd * 0.22, 0.017, white=WHITE, white_r=2.0))
+        fw.add_all(mb, f.eye_spot(0.075, sd * 0.24, 0.014, white=WHITE, white_r=1.6))
     return mb.to_object("SchmidteaPlanarian")
 
 

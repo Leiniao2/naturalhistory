@@ -76,7 +76,7 @@ EXTRA_PREY = {
     "manipulator_modificaputis": ["Insect"],
     "bipalium_kewense": ["Gastropod", "Insect"],
     "mesosaurus_tenuidens": ["Bony fish"],
-    "thoracopterus_magnificus": ["Bony fish", "Worm"],
+    "italopterus_magnificus": ["Bony fish", "Worm"],
     "pleurotomaria_anglica": ["Bryozoan", "Cnidarian"],
 }
 

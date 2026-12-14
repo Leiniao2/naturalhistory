@@ -517,7 +517,7 @@ def femur_P(hip, knee, s_):
 # hind leg joints (right side; x is mirrored): in flight trailing folded along the abdomen, at
 # rest cocked for the jump, the femur raised behind and the tibia folded down to the ground
 HIND_FLIGHT = ((0.050, -0.115, -0.040), (0.112, 0.262, -0.040), (0.102, -0.015, -0.090), (0.098, 0.075, -0.108))
-HIND_REST = ((0.050, -0.115, -0.040), (0.118, 0.228, 0.078), (0.128, 0.050, -0.152), (0.126, 0.140, -0.166))
+HIND_REST = ((0.050, -0.115, -0.040), (0.116, 0.200, 0.150), (0.126, 0.010, -0.150), (0.124, 0.100, -0.166))  # knee cocked high above the wing roof
 
 
 def build_hind_leg(mb, s, joints=HIND_FLIGHT):

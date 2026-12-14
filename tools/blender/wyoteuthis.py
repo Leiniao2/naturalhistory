@@ -53,8 +53,9 @@ def _interp(table, y):
 
 
 # mantle radius: full in front, tapering, then the fat guard makes a blunt barrel at the rear
-MANTLE_R = [(-0.38, 0.150), (-0.30, 0.172), (-0.10, 0.185), (0.15, 0.172), (0.40, 0.145),
-            (0.62, 0.125), (0.78, 0.115), (0.88, 0.095), (0.95, 0.055), (0.985, 0.012)]
+# (chunky: the guard is ~6 cm across in a ~60 cm animal, so the mantle is stout and barrel-like)
+MANTLE_R = [(-0.38, 0.165), (-0.30, 0.192), (-0.10, 0.208), (0.15, 0.198), (0.40, 0.172),
+            (0.62, 0.150), (0.78, 0.138), (0.88, 0.118), (0.95, 0.072), (0.985, 0.016)]
 
 
 def mr(y): return _interp(MANTLE_R, y)
@@ -106,23 +107,18 @@ def body_color(p, n):
 
 
 def fin(sign):
-    """Rhombic fin on the side of the rear mantle."""
-    pts = []
-    root = [(0.0, 0.30), (0.0, 0.84)]
-    outline = [(0.0, 0.84), (0.10, 0.78), (0.20, 0.64), (0.235, 0.56), (0.21, 0.48),
-               (0.14, 0.40), (0.06, 0.33), (0.0, 0.30)]
-    for u, y in outline:
-        x = sign * (mr(y) * 0.80 + u)
-        z = 0.012 * u / 0.235 - 0.01
-        pts.append((x, y, z))
-    if sign < 0:
-        pts.reverse()
-    bm = nh.flat_panel(pts, thickness=0.014)
-    return bm
+    """Rhombic fin on the side of the rear mantle: an aerofoil (thick rounded leading edge,
+    thin trailing edge) with a rounded outer corner, not a flat panel."""
+    import nh_foil
+    root_x = mr(0.56) * 0.78
+    st = [(0.0, 0.30, 0.86), (0.06, 0.34, 0.83), (0.12, 0.41, 0.78), (0.17, 0.47, 0.73),
+          (0.205, 0.52, 0.68), (0.225, 0.56, 0.64), (0.235, 0.59, 0.615)]
+    return nh_foil.foil((sign * root_x, 0.0, -0.005), (0, 1, 0), (sign, 0, 0.04), st,
+                        th=0.034, rows=12, nc=9)
 
 
 def fin_color(co, n):
-    u = abs(co.x) - mr(co.y) * 0.8
+    u = abs(co.x) - mr(0.56) * 0.78
     col = nh.lerp(FIN, FIN_EDGE, nh.smoothstep(0.12, 0.23, u))
     sp = noise.noise(co * 30.0)
     return nh.lerp(col, SPOT, nh.smoothstep(0.35, 0.55, sp) * 0.5 * nh.smoothstep(0.1, 0.0, u - 0.05))
@@ -173,10 +169,10 @@ def build():
     grey = (0.5, 0.5, 0.5)
     parts.add(mantle(), grey)
     # head: a little narrower than the mantle, with bulging eye sockets
-    parts.add(nh.ellipsoid(center=(0, -0.48, 0.0), radii=(0.135, 0.17, 0.115), subdivisions=3), grey)
+    parts.add(nh.ellipsoid(center=(0, -0.48, 0.0), radii=(0.145, 0.17, 0.122), subdivisions=3), grey)
     for s in (-1, 1):
         parts.add(nh.ellipsoid(center=(s * 0.095, -0.47, 0.025), radii=(0.07, 0.08, 0.07), subdivisions=3), grey)
-    parts.add(nh.ellipsoid(center=(0, -0.385, 0.0), radii=(0.14, 0.06, 0.12), subdivisions=3), grey)  # neck
+    parts.add(nh.ellipsoid(center=(0, -0.385, 0.0), radii=(0.152, 0.06, 0.128), subdivisions=3), grey)  # neck
     # funnel under the head
     parts.add(nh.tube([(0, -0.30, -0.10), (0, -0.42, -0.12), (0, -0.50, -0.105)], [0.04, 0.032, 0.022], sides=10), grey)
     # arm crown base
@@ -186,8 +182,8 @@ def build():
     mb = nh.MeshBuilder()
     mb.add(fused, color=body_color)
     for s in (-1, 1):
-        mb.add(fin(s), color=fin_color, smooth=False)
-        c = Vector((s * 0.148, -0.475, 0.035))
+        mb.add(fin(s), color=fin_color)
+        c = Vector((s * 0.132, -0.475, 0.035))
         mb.add(nh.ellipsoid(center=c, radii=(0.035, 0.05, 0.045), subdivisions=2),
                color=lambda co, n, s=s: EYE if n.x * s > 0.5 else IRIS)
     for k in range(10):

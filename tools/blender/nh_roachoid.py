@@ -90,6 +90,8 @@ class Spec:
     wing_tip: float = 2.0         # tip superellipse exponent (2 = round, >2 blunter, <2 pointed)
     wing_droop: float = 0.045     # outer margin bends down by this much
     wing_spread: float = 0.0      # degrees the tegmina splay apart behind
+    wing_arch: float = 0.0        # opt-in: tegmina bend down toward the apex by this much (follow the abdomen)
+    wing_roof: float = 0.0        # opt-in: inner (sutural) margin raised by this much over the outer one (a low roof)
     veins: list = field(default_factory=default_veins)
     decals: list = field(default_factory=list)   # ("region", u0, u1, v0, v1, col) | ("stripe", [(u, v)...], w0, w1, col) | ("spot", (u, v), r, col)
     vein_scale: float = 1.0
@@ -118,6 +120,7 @@ class Spec:
     body_band_col: tuple = None   # pale hind edges of the abdominal segments (seen from the side)
     abd_len: float = 0.68         # abdomen length as a fraction of the wing length
     body_rx: float = 0.15
+    abd_hh: float = 0.024         # abdomen half height (opt-in deeper, rounder abdomen)
     head_col: tuple = None
     antenna_len: float = 0.62
     antenna_curl: float = 0.20
@@ -394,6 +397,9 @@ def place_wing(mb, s, parts, mirror, lift):
                 v.co.y = piv.y - p.x * math.sin(spread) + p.y * math.cos(spread)
             u = max(0.0, v.co.x) / s.wing_w
             v.co.z += s.base + 0.062 - s.wing_droop * u * u + lift
+            if s.wing_arch or s.wing_roof:
+                t = max(0.0, (v.co.y - s.wing_y0) / s.wing_len - 0.3) / 0.7
+                v.co.z += s.wing_roof * (1.0 - min(1.0, u)) * (1.0 - 0.6 * t) - s.wing_arch * t * t
             if mirror:
                 v.co.x = -v.co.x
         if mirror:
@@ -418,7 +424,8 @@ def build_body(mb, s):
             return s.body_col
         ph = ((co.y - (abd_c - abd_ry)) / (abd_ry * 2 / 8)) % 1.0
         return band if ph > 0.78 and n.z < 0.6 else s.body_col
-    mb.add(nh.uv_ellipsoid((0, abd_c, B + 0.022), (s.body_rx, abd_ry, 0.024), 14, 8), abd_col)
+    mb.add(nh.uv_ellipsoid((0, abd_c, B + 0.022 + (s.abd_hh - 0.024) * 0.5), (s.body_rx, abd_ry, s.abd_hh),
+                           14 if s.abd_hh == 0.024 else 20, 8 if s.abd_hh == 0.024 else 12), abd_col)
     mb.add(nh.uv_ellipsoid((0, s.wing_y0 + 0.04, B + 0.03), (s.body_rx * 0.87, 0.12, 0.035), 12, 6), s.body_col)
     hc = head_centre(s)
     head = s.head_col or s.pron_col

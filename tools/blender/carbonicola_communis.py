@@ -30,21 +30,35 @@ SIPHON = (0.66, 0.54, 0.38)
 STEM = (0.34, 0.36, 0.18)
 NODE = (0.22, 0.24, 0.12)
 
-UMBO = (-0.30, 0.24)
-OUT = sh.outline_from_pts([(-0.46, 0.10), (-0.36, 0.22), (-0.10, 0.25), (0.25, 0.20), (0.52, 0.06), (0.52, -0.08),
-                           (0.25, -0.18), (-0.15, -0.20), (-0.42, -0.10)])
+# Trueman & Weir / Eagar: subovate-oblong valves, H/L ~0.55, swollen, the low beaks at ~1/4 of the
+# length from the short rounded front, an arched dorsal margin, a long rounded hind end and a
+# gently convex ventral margin; smooth but for fine concentric growth lines.
+# u = length (front -u), v = height (hinge +v).
+UMBO = (-0.25, 0.28)
+OUT = sh.outline_from_pts([(-0.49, 0.03), (-0.44, 0.17), (-0.33, 0.26), (-0.18, 0.29), (0.05, 0.27),
+                           (0.28, 0.20), (0.45, 0.08), (0.50, -0.04), (0.40, -0.16), (0.12, -0.24),
+                           (-0.20, -0.24), (-0.40, -0.16)])
+
+
+def sculpt(u, v, t):
+    """Fine concentric growth lines, a few stronger growth halts toward the margin."""
+    x = sh.dist(u, v, UMBO) * 26 + 0.2 * noise.noise(Vector((u, v, 0)) * 5)
+    fine = 0.0035 * (1.0 - (x - math.floor(x)))
+    y = sh.dist(u, v, UMBO) * 6
+    halt = 0.006 * nh.smoothstep(0.85, 1.0, y - math.floor(y))
+    return (fine + halt) * nh.smoothstep(0.25, 0.6, t)
 
 
 def col(p, n):
     d = sh.dist(p.y, p.z, UMBO)
-    g = 0.5 + 0.5 * math.sin(d * 55 + noise.noise(p * 5))
-    c = nh.lerp(OLIVE, DARK, 0.6 * nh.smoothstep(0.5, 1.0, g) + 0.2 * nh.smoothstep(0.3, 0.7, d))
+    g = 0.5 + 0.5 * math.sin(d * 70 + noise.noise(p * 5))
+    c = nh.lerp(OLIVE, DARK, 0.25 * nh.smoothstep(0.8, 1.0, g) + 0.3 * nh.smoothstep(0.3, 0.7, d))
     c = nh.lerp(c, PALE, 0.6 * nh.smoothstep(0.12, 0.03, d))
     return nh.lerp(c, DARK, nh.smoothstep(0.02, 0.008, abs(p.x)))
 
 
 def shell(mb, m, siphon=True):
-    sh.clam(mb, m, OUT, 0.12, col, peak=(-0.18, 0.12), power=0.5, n_r=12, n_a=30, inner=False)
+    sh.clam(mb, m, OUT, 0.15, col, peak=(-0.20, 0.14), power=0.55, sculpt=sculpt, n_r=13, n_a=44, inner=False)
     if siphon:
         s = m.to_scale().x
         sh.siphons(mb, m @ Vector((0, 0.46, 0.0)), (m.to_3x3() @ Vector((0, 1, 0.2))).normalized(), 0.12 * s,
@@ -61,9 +75,11 @@ def stem(mb, a, b, r):
 def build():
     mb = nh.MeshBuilder()
     sh.mud(mb, 0.95, ((0.26, 0.26, 0.24), (0.36, 0.35, 0.32)))
-    for x, y, yaw, k in ((-0.30, -0.10, 15, 0.9), (0.15, 0.25, -30, 0.8), (0.35, -0.25, 60, 0.75), (-0.25, 0.40, 120, 0.7)):
-        m = (Matrix.Translation((x, y, -0.02)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
-             Matrix.Rotation(math.radians(62), 4, "X") @ Matrix.Scale(k, 4))
+    # upright in the mud, front end down, the swollen hind half and the short siphons out
+    for x, y, z, yaw, tilt, k in ((-0.30, -0.10, 0.10, 15, 42, 0.9), (0.18, 0.25, 0.08, -30, 48, 0.8),
+                                  (0.36, -0.22, 0.07, 60, 45, 0.75), (-0.25, 0.40, 0.06, 120, 50, 0.7)):
+        m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
+             Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Scale(k, 4))
         shell(mb, m)
     m = (Matrix.Translation((-0.05, -0.45, 0.06)) @ Matrix.Rotation(math.radians(-25), 4, "Z") @
          Matrix.Rotation(math.radians(-80), 4, "Y") @ Matrix.Scale(0.65, 4))

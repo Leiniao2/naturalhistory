@@ -16,9 +16,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
+from mathutils import Vector  # noqa: E402
 import nh_fish as fish  # noqa: E402
 import nh_jur_kit as kit  # noqa: E402
 import nh_jur_fish as jf  # noqa: E402
+import nh_foil  # noqa: E402
 
 
 BACK = (0.10, 0.16, 0.30)
@@ -52,18 +54,37 @@ def fin_col(u, v, co):
 def build():
     mb = nh.MeshBuilder()
     OUT.body(mb, skin, stations=70, ring=24)
-    # huge pectoral "wings", spread out and swept back
-    jf.pairfin(mb, [(0.04, -0.34, -0.02), (0.04, -0.30, -0.025), (0.04, -0.26, -0.03), (0.04, -0.23, -0.03)],
-               [(0.36, -0.26, 0.03), (0.62, -0.12, 0.03), (0.58, 0.02, 0.02), (0.36, 0.06, 0.0)], wing_col,
-               th0=0.010, th1=0.003)
-    # smaller pelvic wings
-    jf.pairfin(mb, [(0.03, 0.02, -0.05), (0.03, 0.05, -0.048), (0.03, 0.08, -0.045)],
-               [(0.18, 0.06, -0.05), (0.26, 0.15, -0.05), (0.16, 0.20, -0.05)], wing_col, th0=0.008, th1=0.003)
-    # small dorsal, deeply forked tail with the lower lobe longer
+    # Fins are aerofoils (nh_foil): round leading edge, thin trailing edge, swept and tapered
+    # outlines with rounded tips (Italopterus/Thoracopterus fossils: long narrow pectoral fans of
+    # ~0.45 SL reaching mid-body, smaller pelvic wings, hypocercal forked tail).
+    for sx in (1, -1):
+        root = Vector((sx * 0.050, -0.30, -0.012))
+
+        def ray_col(co, n, root=root):
+            d = Vector((co.x, co.y, 0)) - Vector((root.x, root.y, 0))
+            ang = math.atan2(d.y, abs(d.x))
+            c = nh.lerp(FIN, FIN_EDGE, nh.smoothstep(0.12, 0.42, d.length))
+            return nh.lerp(c, FIN_EDGE, 0.35 * (0.5 + 0.5 * math.sin(ang * 70.0)))
+        # huge pectoral "wings": spread almost flat with a slight dihedral, swept back
+        mb.add(nh.outward(nh_foil.foil(root, (0, 1, 0), (sx * 1.0, 0.62, 0.07),
+                                       [(0.0, 0.0, 0.08), (0.08, -0.005, 0.12), (0.20, 0.005, 0.14),
+                                        (0.34, 0.03, 0.13), (0.44, 0.06, 0.095), (0.50, 0.085, 0.03)],
+                                       0.010, rows=16, nc=9)), ray_col)
+        # pelvic wings, smaller, on the belly
+        proot = Vector((sx * 0.030, 0.03, OUT.bot(0.03) + 0.012))
+        mb.add(nh.outward(nh_foil.foil(proot, (0, 1, 0), (sx * 1.0, 0.45, -0.12),
+                                       [(0.0, 0.0, 0.06), (0.07, 0.005, 0.078), (0.14, 0.025, 0.065),
+                                        (0.19, 0.05, 0.022)], 0.007, rows=10, nc=8)),
+               lambda co, n, r=proot: ray_col(co, n, r))
+    # small dorsal fin
     jf.midfin(mb, [(0.12, OUT.top(0.12) - 0.004), (0.22, OUT.top(0.22) - 0.004)],
               [(0.18, OUT.top(0.12) + 0.05), (0.25, OUT.top(0.22) + 0.01)], fin_col, th0=0.010)
-    jf.midfin(mb, [(0.36, 0.022), (0.37, -0.002), (0.36, -0.026)], [(0.62, 0.16), (0.44, -0.004), (0.70, -0.24)],
-              fin_col, th0=0.010)
+    # deeply forked tail, lower lobe longer (hypocercal, used to scull at the surface)
+    tc = lambda co, n: nh.lerp(FIN, FIN_EDGE, nh.smoothstep(0.42, 0.62, co.y) * 0.8)
+    for d, L in (((0, 0.78, 0.62), 0.24), ((0, 0.60, -0.80), 0.33)):
+        lobe = [(0.0, -0.025, 0.085), (0.25 * L, 0.0, 0.075), (0.55 * L, 0.025, 0.06), (0.85 * L, 0.045, 0.035),
+                (L, 0.055, 0.012)]
+        mb.add(nh.outward(nh_foil.foil((0, 0.355, -0.002), (0, 1, 0), d, lobe, 0.010, rows=12, nc=8)), tc)
     fish.eyes(mb, -0.40, 0.02, fish.surface_x(OUT.top, OUT.bot, OUT.width, -0.40, 0.02), 0.026, (0.85, 0.85, 0.80))
     return kit.finish(mb, "Thoracopterus", pivot="center", roughness=0.3)
 

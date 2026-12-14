@@ -128,7 +128,7 @@ groups = {
  "Lagerpetid":ARCH, "Squamate":REP+["Squamate"],
  # transitional species added to join up the tree of life (tools/evolution/phylogeny.py)
  "Early cephalopod":B+["Mollusc","Cephalopod"], "Bactritid":B+["Mollusc","Cephalopod"],
- "Early bivalve":B+["Mollusc","Bivalve"], "Stem chelicerate":ART+["Chelicerate","Marine arthropod"],
+ "Early bivalve":B+["Mollusc","Bivalve"], "Pteriomorph bivalve":B+["Mollusc","Bivalve"], "Trigoniid bivalve":B+["Mollusc","Bivalve"], "Protobranch bivalve":B+["Mollusc","Bivalve"], "Praecardiid bivalve":B+["Mollusc","Bivalve"], "Stem chelicerate":ART+["Chelicerate","Marine arthropod"],
  "Early beetle":ART+["Insect","Terrestrial arthropod"], "Acanthodian":JAW+["Cartilaginous"],
  "Early teleost":JAW+["Bony fish"], "Proto-frog":TET+["Amphibian"], "Early snake":REP+["Squamate"],
  "Early ornithischian":DINO, "Early crown bird":BIRD, "Early metatherian":MAM+["Metatherian"],
@@ -151,7 +151,7 @@ groups = {
  "Myriapod":ART+["Myriapod","Terrestrial arthropod"],
  **{g:ART+["Insect","Terrestrial arthropod"] for g in ["Beetle","Fly","Butterfly","Griffinfly","Roachoid"]},
  "Termite":ART+["Insect","Terrestrial arthropod","Social insect"], "Bee":ART+["Insect","Terrestrial arthropod","Social insect"],
- **{g:B+["Mollusc","Cephalopod"] for g in ["Nautiloid cephalopod","Belemnite","Ammonite","Heteromorph ammonite"]},
+ **{g:B+["Mollusc","Cephalopod"] for g in ["Nautiloid cephalopod","Belemnite","Ammonoid","Heteromorph ammonite"]},
  "Land snail":B+["Mollusc","Gastropod"],
  "Chordate":B+["Chordate"],
  "Jawless vertebrate":FISH,
@@ -179,7 +179,7 @@ groups = {
  "Productid brachiopod":B+['Brachiopod'],
  "Megasecopteran":ART+['Insect','Terrestrial arthropod'],
  "Horned frog":TET+['Amphibian'],
- "Early insect":ART+['Insect','Terrestrial arthropod'],
+ "Early insect":ART+['Insect','Terrestrial arthropod'], "Titanopteran":ART+['Insect','Terrestrial arthropod'],
  "Harvestman":ART+['Chelicerate','Terrestrial arthropod'],
  "Brittle star":B+['Echinoderm'],
  "Early cnidarian":['Animal','Cnidarian'],
@@ -922,6 +922,7 @@ INNATE = {
  "Fly":          (["insect_wings"], []),
  "Griffinfly":   (["insect_wings"], ["pursuit_hunting"]),
  "Mayfly":       (["insect_wings"], []),
+ "Titanopteran": (["insect_wings"], []),
  "Scorpion":     (["venom_glands","book_lungs"], ["ambush_hunting"]),
 }
 # gene (species.json "genes") at this expression or more → items; "one": only the first it can have

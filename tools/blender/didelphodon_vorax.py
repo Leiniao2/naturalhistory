@@ -34,28 +34,28 @@ def make():
     s = dn.DinoSpec(
         name="Didelphodon",
         paint=dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=FACE, head_y=None),
-        hip_y=0.28, hip_z=0.20, body_len=0.62, torso_w=0.13, torso_h=0.12, belly=0.0, chest_dz=-0.01,
-        tail_len=0.70, tail_r=0.55, tail_droop=-0.10, tail_flat=1.1,
+        hip_y=0.28, hip_z=0.28, body_len=0.58, torso_w=0.135, torso_h=0.13, belly=0.0, chest_dz=-0.035,
+        tail_len=0.56, tail_r=0.42, tail_droop=-0.12, tail_flat=1.0,
         neck_len=0.06, neck_rise=0.03, neck_r=0.09, neck_s=0.0,
-        head_rows=[(0.0, 0.0, 0.11, 0.09), (-0.07, -0.005, 0.11, 0.085), (-0.15, -0.02, 0.07, 0.06),
-                   (-0.21, -0.035, 0.045, 0.04), (-0.235, -0.04, 0.0, 0.0)],
-        head_len=0.235, head_h=0.09, head_w=0.11,
-        jaw=True, jaw_open=10, jaw_h=0.35,
+        head_rows=[(0.0, 0.0, 0.115, 0.092), (-0.06, -0.005, 0.11, 0.088), (-0.125, -0.02, 0.074, 0.064),
+                   (-0.175, -0.033, 0.05, 0.044), (-0.20, -0.038, 0.0, 0.0)],
+        head_len=0.20, head_h=0.09, head_w=0.11,
+        jaw=True, jaw_open=6, jaw_h=0.35,
         leg_type="column", leg_r=0.05, leg_x=0.04, toes=5, toe_len=0.035, toe_r=0.010, claw=0.014, stride=0.05,
         fore="leg", fore_type="bent", arm_r=0.045, fore_toes=5, shoulder_dy=0.07,
         eye_r=0.012, eye_pos=(-0.12, 0.03, 0.75), eye_col=(0.05, 0.04, 0.03),
-        fuzz=0.008, scales=0.0, voxel=0.009, max_tris=11000,
+        fuzz=0.005, scales=0.0, voxel=0.009, max_tris=11000,
     )
     hb = s.head_base
-    s.paint = dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=FACE, head_y=hb.y - 0.12)
+    s.paint = dn.make_paint(FUR, FUR_LIGHT, CHEST, mottle=0.25, head=FACE, head_y=hb.y - 0.10)
 
     def crisp(mb, s):
         for sx in (1, -1):
             mb.add(nh.ellipsoid((sx * 0.075, hb.y + 0.02, hb.z + 0.075), (0.022, 0.01, 0.026), subdivisions=2), FUR)
             # big blunt canines
-            p = Vector((sx * 0.028, hb.y - 0.20, hb.z - 0.05))
+            p = Vector((sx * 0.028, hb.y - 0.168, hb.z - 0.05))
             mb.add(cc.curved_cone(p, p + Vector((0, -0.004, -0.02)), p + Vector((0, 0.0, -0.035)), 0.008), cc.TOOTH)
-        mb.add(nh.ellipsoid((0, hb.y - 0.232, hb.z - 0.035), (0.022, 0.012, 0.016), subdivisions=2), NOSE)
+        mb.add(nh.ellipsoid((0, hb.y - 0.197, hb.z - 0.033), (0.022, 0.012, 0.016), subdivisions=2), NOSE)
     s.crisp = crisp
     return s
 

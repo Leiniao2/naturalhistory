@@ -51,7 +51,7 @@ namespace NaturalHistory.World
         private static readonly HashSet<string> SeafloorDwellers = new(StringComparer.OrdinalIgnoreCase)
         {
             "Trilobite", "Arthropod", "Lobopodian", "Proarticulate", "Stem mollusc", "Rangeomorph", "Trilobozoan", "Tubular animal",
-            "Parvancorinomorph", "King crab", "Spiny lobster", "Horseshoe crab", "Prawn",
+            "Parvancorinomorph", "King crab", "Spiny lobster", "Horseshoe crab", "Prawn", "Lobster",
         };
 
         private const float MicrobeCm = 1f;

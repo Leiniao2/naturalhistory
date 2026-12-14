@@ -4330,7 +4330,7 @@
   },
   {
    "from": "astraeospongium_meniscum",
-   "to": "protospongia_rhenana",
+   "to": "cyathophycus_rhenanus",
    "functions": [
     "colonial_living",
     "budding"
@@ -4343,7 +4343,7 @@
    "description": "Sponges pump water through their bodies and strain it with collar cells, much as their single-celled ancestors fed."
   },
   {
-   "from": "protospongia_rhenana",
+   "from": "cyathophycus_rhenanus",
    "to": "actinostroma_clathratum",
    "functions": [
     "colonial_living",
@@ -6651,7 +6651,7 @@
    "description": "Diapsids have two openings behind the eye."
   },
   {
-   "from": "protospongia_rhenana",
+   "from": "cyathophycus_rhenanus",
    "to": "gigantospongia_discoforma",
    "functions": [
     "budding",
@@ -7804,7 +7804,7 @@
   },
   {
    "from": "saurichthys_curionii",
-   "to": "thoracopterus_magnificus",
+   "to": "italopterus_magnificus",
    "functions": [
     "swim_bladder",
     "paired_fins"

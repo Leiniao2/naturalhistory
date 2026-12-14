@@ -32,14 +32,14 @@ GREY = (0.38, 0.36, 0.33)
 PALE = (0.62, 0.60, 0.56)
 WHITE = (0.93, 0.92, 0.89)
 BILL = (0.16, 0.15, 0.14)
-EYE = (0.45, 0.08, 0.06)
+EYE = (0.12, 0.07, 0.05)
 FEET = (0.30, 0.30, 0.32)
 UNDERWING = (0.80, 0.79, 0.76)
 
 BODY_C = Vector((0.0, 0.02, 0.02))
 BODY_R = (0.085, 0.24, 0.06)
-HEAD = Vector((0.0, -0.3, 0.165))
-HEAD_R = (0.032, 0.045, 0.034)
+HEAD = Vector((0.0, -0.305, 0.2))
+HEAD_R = (0.031, 0.046, 0.034)
 
 
 def body_deform(v):
@@ -72,10 +72,13 @@ def head_color(co, n):
 
 def add_head(mb, at):
     mb.add(nh.ellipsoid(at, HEAD_R, subdivisions=3), head_color)
+    # eyes set into the head side (lids flush), not beads
     for sx in (-1, 1):
-        mb.add(nh.ellipsoid(at + Vector((sx * 0.026, -0.018, 0.008)), (0.007, 0.007, 0.007), subdivisions=1), EYE)
-    bill = [at + Vector((0, -0.035, -0.004)), at + Vector((0, -0.06, -0.008)), at + Vector((0, -0.085, -0.012))]
-    mb.add(nh.tube(bill, [0.013, 0.008, 0.0], sides=6, scale_xy=(0.9, 0.7)), BILL)
+        mb.add(nh.ellipsoid(at + Vector((sx * 0.0235, -0.02, 0.009)), (0.0045, 0.0065, 0.0055), subdivisions=2), EYE)
+    # long, spear-shaped loon/grebe bill (skull ~0.13 of body length, Torres et al. 2025)
+    bill = [at + Vector((0, -0.03, -0.006)), at + Vector((0, -0.06, -0.01)), at + Vector((0, -0.09, -0.014)),
+            at + Vector((0, -0.115, -0.017)), at + Vector((0, -0.125, -0.018))]
+    mb.add(nh.tube(bill, [0.017, 0.011, 0.007, 0.003, 0.0], sides=10, scale_xy=(0.75, 1.0)), BILL)
 
 
 def build():
@@ -99,8 +102,8 @@ def build():
                lambda co, n: nh.lerp(DARK, PALE, (0.5 + 0.5 * math.sin(co.y * 120.0)) * 0.3))
 
     # Longish neck rising from the breast, held in a gentle curve
-    neck = [(0, -0.18, 0.03), (0, -0.23, 0.07), (0, -0.265, 0.115), (0, -0.285, 0.15)]
-    mb.add(nh.tube(neck, [0.045, 0.034, 0.028, 0.027], sides=12, cap_start=False), neck_color)
+    neck = [(0, -0.18, 0.03), (0, -0.235, 0.075), (0, -0.27, 0.13), (0, -0.285, 0.18)]
+    mb.add(nh.tube(neck, [0.047, 0.035, 0.029, 0.028], sides=14, cap_start=False), neck_color)
     add_head(mb, HEAD)
 
     # Big webbed feet set far back, just under the water behind the body

@@ -40,3 +40,6 @@ Suspension feeder; nearshore, quiet, possibly brackish to marine mud-bottoms ("M
 ## 11. Data problems
 - Description said "thick, pointed, slightly twisted shell": wrong for this species (quadrate, nearly acline, untwisted). Fixed in species.json and the 9 Localization files.
 - Classification: group "Early bivalve" (with Ambonychia, also a pteriomorph): consistent. Myalina is not a true mussel (Mytilidae), so "Mussel" would be wrong; no change needed.
+
+## Classification note (2026-12-13)
+- Group "Early bivalve" -> "Pteriomorph bivalve" (Myalinidae, Myalinida) (coordinator decision: catch-all replaced where the order is firmly known). Same tags; contemporaneous predators that took it as "Early bivalve" were given the new group token.

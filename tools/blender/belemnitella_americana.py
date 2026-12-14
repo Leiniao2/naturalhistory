@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_cre_core as cc  # noqa: E402
+import nh_foil  # noqa: E402
 
 PALE = (0.90, 0.76, 0.70)
 BACK = (0.55, 0.24, 0.16)
@@ -39,36 +40,44 @@ def body_paint(co, n):
 
 def build():
     # mantle: pointed guard tip at +Y, open collar at the head end
-    rows = [(1.00, 0.02, 0.0, 0.0), (0.94, 0.02, 0.025, 0.025), (0.80, 0.015, 0.06, 0.06),
-            (0.50, 0.0, 0.095, 0.095), (0.15, 0.0, 0.11, 0.105), (-0.10, 0.0, 0.11, 0.10),
-            (-0.20, 0.0, 0.10, 0.09), (-0.26, 0.0, 0.085, 0.08), (-0.36, 0.0, 0.09, 0.085),
-            (-0.44, 0.0, 0.07, 0.065), (-0.50, -0.005, 0.0, 0.0)]
-    parts = [cc.axis(rows, sides=18, power=2.0)]
+    rows = [(1.00, 0.02, 0.0, 0.0), (0.95, 0.02, 0.03, 0.03), (0.82, 0.015, 0.075, 0.07),
+            (0.50, 0.0, 0.115, 0.108), (0.15, 0.0, 0.13, 0.12), (-0.10, 0.0, 0.128, 0.118),
+            (-0.20, 0.0, 0.115, 0.105), (-0.26, 0.0, 0.092, 0.086), (-0.36, 0.0, 0.10, 0.092),
+            (-0.44, 0.0, 0.075, 0.07), (-0.50, -0.005, 0.0, 0.0)]
+    parts = [cc.axis(rows, sides=24, power=2.0)]
     parts.append(nh.tube([(0, -0.18, -0.07), (0, -0.30, -0.08)], [0.03, 0.02], sides=8))   # funnel
     body = cc.fuse(parts, voxel=0.01, smooth=4, max_tris=5000)
     mb = nh.MeshBuilder()
     mb.add(body, body_paint)
     # rhombic fins near the rear
+    # rounded rhombic fins of aerofoil section (thick leading edge, thin trailing edge)
     for sx in (1, -1):
-        mb.add(cc.membrane([(sx * 0.07, 0.55, 0.0), (sx * 0.06, 0.80, 0.01)],
-                           [(sx * 0.30, 0.68, 0.0), (sx * 0.10, 0.95, 0.01)], nv=4, thickness=0.012,
-                           normal_hint=Vector((0, 0, 1))), FIN)
+        st = [(0.0, 0.48, 0.95), (0.05, 0.57, 0.945), (0.10, 0.66, 0.915), (0.14, 0.73, 0.875),
+              (0.17, 0.775, 0.84), (0.185, 0.80, 0.82)]
+        mb.add(nh_foil.foil((sx * 0.05, 0.0, 0.005), (0, 1, 0), (sx, 0, 0), st, 0.022, rows=14, nc=10,
+                            th_min=0.003), FIN)
     # big eyes
     for sx in (1, -1):
-        c = Vector((sx * 0.08, -0.36, 0.02))
-        mb.add(nh.ellipsoid(tuple(c), (0.035, 0.045, 0.045), subdivisions=2), (0.85, 0.75, 0.40))
-        mb.add(nh.ellipsoid(tuple(c + Vector((sx * 0.02, -0.005, 0))), (0.02, 0.03, 0.03), subdivisions=2), (0.03, 0.02, 0.02))
+        # large eyes set flush into the head (a silvery ring round a dark lens), not goggles
+        c = Vector((sx * 0.072, -0.36, 0.02))
+        mb.add(nh.ellipsoid(tuple(c), (0.028, 0.042, 0.04), subdivisions=3), (0.62, 0.60, 0.55))
+        mb.add(nh.ellipsoid(tuple(c + Vector((sx * 0.012, -0.003, 0))), (0.02, 0.028, 0.027), subdivisions=3), (0.03, 0.02, 0.02))
     # ten arms with hook rows
     for i in range(10):
         a = (i + 0.5) / 10 * math.tau
         ca, sa = math.cos(a), math.sin(a)
         base = Vector((0.045 * ca, -0.47, 0.04 * sa))
-        d = Vector((0.28 * ca, -1.0, 0.22 * sa - 0.08)).normalized()
-        L = 0.42
-        pts = [base + d * (L * t) + Vector((0, 0, -0.05 * t * t)) for t in (0, 0.25, 0.5, 0.75, 1.0)]
-        mb.add(nh.tube(pts, [0.018, 0.014, 0.010, 0.006, 0.0], sides=6), ARM)
-        for t in (0.3, 0.5, 0.7):
-            p = base + d * (L * t) + Vector((0, 0, -0.05 * t * t))
+        d = Vector((0.22 * ca, -1.0, 0.18 * sa - 0.06)).normalized()
+        L = 0.40
+        bend = Vector((ca, 0, sa)) * 0.06  # arms splay then curl gently back in toward the tips
+
+        def at(t):
+            return base + d * (L * t) + bend * math.sin(math.pi * t) * 0.6 - Vector((ca, 0, sa)) * 0.04 * t ** 3 \
+                + Vector((0, 0, -0.04 * t * t))
+        pts = [at(t) for t in (0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0)]
+        mb.add(nh.tube(pts, [0.022, 0.019, 0.016, 0.013, 0.010, 0.007, 0.004, 0.0], sides=8), ARM)
+        for t in (0.3, 0.45, 0.6, 0.75):
+            p = at(t)
             inward = -Vector((ca, 0, sa)) * 0.012
             mb.add(cc.cone(p, p + inward + Vector((0, 0.004, 0)), 0.004, sides=3), HOOK, smooth=False)
     obj = mb.to_object("Belemnitella", roughness=0.45)

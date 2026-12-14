@@ -1,18 +1,19 @@
 """
-Procedural Magicicada septendecim (17-year periodical cicada, eastern North America) in
-flight, for map swarms.
+Procedural Magicicada septendecim (17-year periodical cicada, eastern North America) for map
+swarms: perched at rest with its wings folded like a roof (PeriodicalCicada, the sitting swarm)
+and in flight (--flight: PeriodicalCicadaFlight, swapped in when it flies).
 
 A stout cicada about 3-4 cm long: a black body and a broad, blunt head with widely set,
 bulging bright red eyes and three tiny ocelli; clear glassy wings longer than the body with
 bright orange veins and leading edges, the forewing tip marked with a small dark "W";
 orange legs. Males sing with drum-like tymbals at the base of the abdomen.
 The wings follow the real cicada vein plan, laid by hand like the honey bee's (apis_mellifera).
-Faces -Y, pivot at the body centre (flier).
+Faces -Y; at rest the pivot is on the ground, in flight at the body centre.
 
 Usage:
-  blender --background --python tools/blender/magicicada_septendecim.py -- [--render out.png]
+  blender --background --python tools/blender/magicicada_septendecim.py -- [--flight] [--render out.png]
 
-Output: Assets/Resources/Models/Species/PeriodicalCicada.fbx
+Output: Assets/Resources/Models/Species/PeriodicalCicada.fbx (PeriodicalCicadaFlight.fbx with --flight)
 """
 
 import sys
@@ -22,12 +23,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nh_model as nh  # noqa: E402
 import nh_b3_insects_living_kit as ik  # noqa: E402
 import apis_mellifera as bee  # noqa: E402
-from mathutils import Vector  # noqa: E402
+import math  # noqa: E402
+import bmesh  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 BLACK = (0.04, 0.035, 0.03)
 RED = (0.85, 0.10, 0.04)
 ORANGE = (0.95, 0.48, 0.08)
-MEMBRANE = (0.78, 0.80, 0.77)
+MEMBRANE = (0.84, 0.78, 0.62)    # glassy with a faint amber tint
 
 
 DARK = (0.16, 0.08, 0.04)
@@ -119,8 +122,8 @@ def wing(length, hind, seed):
                           patches=[(FORE_COSTA, ORANGE), (FORE_BASAL, ORANGE)] + [(w, DARK) for w in FORE_W])
 
 
-def build():
-    mb = nh.MeshBuilder()
+def build_body(mb, rest=False):
+    """Body, head, eyes, ocelli and legs (rest: standing on its six orange legs; else tucked for flight)."""
     blk = ik.shade(BLACK, gloss=0.55, under=0.3, power=10)
     mb.add(ik.body([(0, -0.33, 0.0, 0.0, 0.0), (0, -0.32, 0.0, 0.08, 0.05), (0, -0.27, 0.01, 0.13, 0.07),
                     (0, -0.20, 0.02, 0.14, 0.10), (0, -0.05, 0.02, 0.13, 0.11), (0, 0.10, 0.0, 0.11, 0.09),
@@ -134,18 +137,65 @@ def build():
     for s in (-1, 1):
         ik.compound_eye(mb, (s * 0.135, -0.27, 0.025), (0.04, 0.04, 0.04), RED, (1.0, 0.6, 0.5))
         ik.antenna(mb, [(s * 0.05, -0.33, 0.02), (s * 0.08, -0.36, 0.03)], 0.006, 0.003, BLACK, segs=4)
-        for y, d in ((-0.22, -0.05), (-0.14, 0.02), (-0.06, 0.08)):
-            h = Vector((s * 0.05, y, -0.06))
-            k = h + Vector((s * 0.06, d, -0.03))
-            a = k + Vector((s * 0.01, 0.05, -0.04))
-            ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.011, 0.01, 0.007, 0.004], ORANGE, tarsi=2, claw=False)
+        if rest:
+            # standing: front legs reaching forward, middle out to the side, hind legs back
+            for y, kn, ft in ((-0.22, (0.12, -0.27, -0.08), (0.15, -0.33, -0.17)),
+                              (-0.14, (0.15, -0.13, -0.08), (0.20, -0.10, -0.17)),
+                              (-0.06, (0.14, 0.02, -0.09), (0.19, 0.12, -0.17))):
+                h = Vector((s * 0.05, y, -0.06))
+                k = Vector((s * kn[0], kn[1], kn[2]))
+                a = Vector((s * ft[0], ft[1], ft[2] + 0.01))
+                ik.leg(mb, [h, k, a, a + (a - k).normalized() * 0.03 + Vector((0, 0, -0.01))],
+                       [0.012, 0.010, 0.007, 0.004], ORANGE, tarsi=2, claw=False)
+        else:
+            for y, d in ((-0.22, -0.05), (-0.14, 0.02), (-0.06, 0.08)):
+                h = Vector((s * 0.05, y, -0.06))
+                k = h + Vector((s * 0.06, d, -0.03))
+                a = k + Vector((s * 0.01, 0.05, -0.04))
+                ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.011, 0.01, 0.007, 0.004], ORANGE, tarsi=2, claw=False)
     for x, y in ((0, -0.26), (-0.02, -0.24), (0.02, -0.24)):
         mb.add(nh.uv_ellipsoid((x, y + 0.01, 0.095), (0.008, 0.008, 0.006), 6, 4), RED)
+
+
+def place_folded(parts, mb, mirror, hinge, roll_deg, droop_deg):
+    """A wing folded back along the body (tip toward +y), rolled so its trailing edge rises to the
+    mid-line and its orange leading edge runs down the flank: the cicada's tent-like roof."""
+    m = (Matrix.Translation(Vector(hinge))
+         @ Matrix.Rotation(math.radians(-droop_deg), 4, "X")   # tips a little down
+         @ Matrix.Rotation(math.radians(roll_deg), 4, "Y")     # trailing edge up toward the mid-line
+         @ Matrix.Rotation(math.radians(90.0), 4, "Z"))        # swept right back
+    if mirror:
+        m = Matrix.Scale(-1, 4, Vector((1, 0, 0))) @ m
+    for bm, col, alpha in parts:
+        nh.transform(bm, m)
+        if mirror:
+            bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        mb.add(bm, col, smooth=False, alpha=alpha)
+
+
+def build():
+    """At rest (perched, the map's sitting swarm): the clear orange-veined wings folded back over
+    the abdomen like a steep roof, reaching well past its tip."""
+    mb = nh.MeshBuilder()
+    build_body(mb, rest=True)
     for mirror in (False, True):
-        bee.place(wing(0.62, False, 41 + mirror), mb, mirror, hinge=(0.09, -0.15, 0.08), sweep_deg=8, lift_deg=10)
-        bee.place(wing(0.40, True, 43 + mirror), mb, mirror, hinge=(0.08, -0.05, 0.06), sweep_deg=25, lift_deg=6)
-    return ik.flier_finish(mb, "PeriodicalCicada", roughness=0.45)
+        place_folded(wing(0.50, True, 43 + mirror), mb, mirror, hinge=(0.140, -0.12, 0.005), roll_deg=48, droop_deg=7)
+        place_folded(wing(0.78, False, 41 + mirror), mb, mirror, hinge=(0.155, -0.17, 0.020), roll_deg=50 + 2 * mirror,
+                     droop_deg=9)
+    return ik.ground_finish(mb, "PeriodicalCicada", hip=-0.06, roughness=0.45)
+
+
+def build_flight():
+    mb = nh.MeshBuilder()
+    build_body(mb)
+    for mirror in (False, True):
+        bee.place(wing(0.78, False, 41 + mirror), mb, mirror, hinge=(0.09, -0.15, 0.08), sweep_deg=8, lift_deg=10)
+        bee.place(wing(0.50, True, 43 + mirror), mb, mirror, hinge=(0.08, -0.05, 0.06), sweep_deg=25, lift_deg=6)
+    return ik.flier_finish(mb, "PeriodicalCicadaFlight", roughness=0.45)
 
 
 if __name__ == "__main__":
-    nh.run(build, "PeriodicalCicada", **ik.FLIER_VIEWS)
+    if "--flight" in sys.argv:
+        nh.run(build_flight, "PeriodicalCicadaFlight", **ik.FLIER_VIEWS)
+    else:
+        nh.run(build, "PeriodicalCicada", **ik.GROUND_VIEWS)

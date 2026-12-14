@@ -193,11 +193,11 @@
     "id": "beelzebufo_ampinga", "commonName": "Beelzebufo", "scientificName": "Beelzebufo ampinga", "kingdom": "Animalia",
     "group": "Horned frog", "firstAge": "Cretaceous", "lastAge": "Cretaceous", "habitats": ["Wetland", "Savanna"],
     "diet": "Carnivore", "prey": ["Small animals"],
-    "sizeCm": 40, "startingPopulation": 300, "playable": true, "model": "Models/Species/Beelzebufo",
+    "sizeCm": 23, "startingPopulation": 300, "playable": true, "model": "Models/Species/Beelzebufo",
     "mapStyle": "Ground", "mapHip": 0.4, "mapGait": "Hop", "colonySize": 2, "mapAttack": "Engulf", "mapDefense": "Hide",
     "attack": 7, "defense": 3, "hp": 5, "moves": 1,
     "genes": [{"gene": "carnivory", "expression": 0.85}, {"gene": "camouflage", "expression": 0.8}, {"gene": "armor_thickness", "expression": 0.4}, {"gene": "reproduction_rate", "expression": 0.7}],
-    "description": "Nicknamed the 'devil frog', one of the largest frogs ever, about 40 cm long and up to 4.5 kg, from Madagascar about 70 million years ago. Related to the modern South American horned frogs, it had a huge, wide mouth, powerful jaws and a bony shield on its skull. It was a sit-and-wait ambusher that could swallow lizards, small crocodiles and probably hatchling dinosaurs whole."
+    "description": "Nicknamed the 'devil frog', one of the largest frogs ever, at least 23 cm from snout to vent, about the size of an African bullfrog, from Madagascar about 70 million years ago. Related to the modern South American horned frogs, it had a huge, wide mouth, powerful jaws and a bony shield on its skull. It was a sit-and-wait ambusher that could swallow lizards, small crocodiles and probably hatchling dinosaurs whole."
   },
   {
     "id": "halszkaraptor_escuilliei", "commonName": "Halszkaraptor", "scientificName": "Halszkaraptor escuilliei", "kingdom": "Animalia",

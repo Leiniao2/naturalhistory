@@ -31,7 +31,7 @@ FLESH = (0.66, 0.40, 0.32)
 FLESH_LIGHT = (0.88, 0.70, 0.60)
 
 LENGTH = 1.9
-R_AP = 0.075
+R_AP = 0.062
 R_APEX = 0.012
 
 
@@ -52,11 +52,14 @@ def paint(s, a, info):
 
 def build():
     mb = nh.MeshBuilder()
-    bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=140, sides=16, body_frac=0.30,
+    bm, r = oc.conch(LENGTH, R_AP, R_APEX, paint, rings=140, sides=24, body_frac=0.30,
                      septum_spacing=0.9, siphuncle=-math.pi / 2, sinus=0.3, growth=0.01, bulge=0.02)
+    # B. compressus: laterally compressed, oval whorl section (width ~0.72 of height)
+    for v in bm.verts:
+        v.co.x *= 0.72
     mb.add(bm, None)
-    oc.soft_body(mb, 0.0, r * 0.97, FLESH, FLESH_LIGHT, arms=10, arm_len=1.6, arm_r=0.11,
-                 eye_r=0.22, spot=(0.5, 0.25, 0.2))
+    oc.soft_body(mb, 0.0, r * 0.97, FLESH, FLESH_LIGHT, arms=10, arm_len=2.2, arm_r=0.11,
+                 eye_r=0.22, spot=(0.5, 0.25, 0.2), spread=0.22, curl=0.15, droop=0.1)
     obj = mb.to_object("Baculites", roughness=0.4)
     oc.centre(obj)
     return obj

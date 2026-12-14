@@ -32,10 +32,10 @@ from mathutils.bvhtree import BVHTree  # noqa: E402
 
 NAME = "Morganucodon"
 
-FUR = (0.38, 0.29, 0.20)         # warm grey-brown back
+FUR = (0.28, 0.20, 0.14)         # dark warm brown back (restorations)
 FUR_DARK = (0.19, 0.14, 0.10)    # dark guard-hair tips
-FUR_FLANK = (0.54, 0.46, 0.36)   # buff-grey flanks
-BELLY = (0.76, 0.70, 0.60)       # pale belly
+FUR_FLANK = (0.44, 0.35, 0.26)   # browner flanks
+BELLY = (0.80, 0.76, 0.68)       # pale cream belly and throat
 SKIN = (0.82, 0.60, 0.54)        # pink feet, snout tip
 TAIL = (0.36, 0.28, 0.20)
 TAIL_UNDER = (0.56, 0.48, 0.38)
@@ -47,24 +47,25 @@ WHISKER = (0.16, 0.14, 0.12)
 CLAW = (0.86, 0.82, 0.76)
 
 TOES = []        # (base, direction, length) of every finger and toe
-HIP_Z = 0.075
+LIFT = 0.012     # torso raised on longer legs (round 1)
+HIP_Z = 0.075 + LIFT
 
 
 # ---------------------------------------------------------------- surface paint / fur
 
 def snout(co):
     """1 on the short-haired, pointed tip of the snout."""
-    return nh.smoothstep(-0.322, -0.345, co.y)
+    return nh.smoothstep(-0.302, -0.325, co.y)
 
 
 def fur(co, n):
     c = nh.lerp(FUR_FLANK, FUR, nh.smoothstep(-0.2, 0.6, n.z))
     c = nh.lerp(c, FUR_DARK, 0.5 * nh.smoothstep(0.1, 0.5, noise.noise(co * 80.0)))   # guard hairs
     c = nh.lerp(c, FUR_FLANK, 0.2 * max(0.0, noise.noise(co * 20.0)))
-    c = nh.lerp(c, BELLY, nh.smoothstep(-0.15, -0.55, n.z + 0.1 * noise.noise(co * 25.0)))
+    c = nh.lerp(c, BELLY, nh.smoothstep(-0.05, -0.45, n.z + 0.1 * noise.noise(co * 25.0)))
     c = nh.lerp(c, SKIN, 0.8 * snout(co))
-    if co.z < 0.016:                                         # pink feet
-        c = nh.lerp(c, SKIN, nh.smoothstep(0.016, 0.008, co.z))
+    if co.z < 0.014:                                         # pink feet
+        c = nh.lerp(c, SKIN, nh.smoothstep(0.014, 0.007, co.z))
     return c
 
 
@@ -78,40 +79,44 @@ def fur_displace(co, n):
 # ---------------------------------------------------------------- fused body parts
 
 def body_parts():
+    # Restorations (Wikipedia life restoration, Silhouette.png): a deeper, compact shrew body with
+    # the back arched highest over the loins, legs visible under the body (belly ~1/4 of the
+    # height off the ground), head ~1/4 of presacral length.
+    L = LIFT
     parts = [
-        nh.uv_ellipsoid((0, -0.09, 0.075), (0.052, 0.10, 0.050), 22, 14),        # chest
-        nh.uv_ellipsoid((0, 0.04, 0.084), (0.064, 0.13, 0.060), 24, 16),         # long, slightly arched body
-        nh.uv_ellipsoid((0, 0.14, 0.076), (0.058, 0.07, 0.054), 22, 14),         # hips
-        nh.tube([(0, -0.13, 0.078), (0, -0.18, 0.083), (0, -0.215, 0.086)], [0.044, 0.038, 0.034], sides=18),  # neck
-        nh.uv_ellipsoid((0, -0.225, 0.088), (0.034, 0.052, 0.032), 20, 12),      # braincase
-        nh.tube([(0, -0.25, 0.085), (0, -0.285, 0.077), (0, -0.315, 0.069), (0, -0.338, 0.063)],
+        nh.uv_ellipsoid((0, -0.09, 0.075 + L), (0.054, 0.10, 0.054), 24, 16),        # chest
+        nh.uv_ellipsoid((0, 0.03, 0.088 + L), (0.066, 0.13, 0.064), 26, 18),         # deep, arched body
+        nh.uv_ellipsoid((0, 0.125, 0.088 + L), (0.060, 0.075, 0.060), 24, 16),       # loins/hips: highest point
+        nh.tube([(0, -0.13, 0.080 + L), (0, -0.175, 0.085 + L), (0, -0.205, 0.088 + L)], [0.046, 0.040, 0.035], sides=18),  # neck
+        nh.uv_ellipsoid((0, -0.215, 0.090 + L), (0.035, 0.050, 0.033), 20, 12),      # braincase
+        nh.tube([(0, -0.24, 0.087 + L), (0, -0.27, 0.079 + L), (0, -0.297, 0.071 + L), (0, -0.318, 0.065 + L)],
                 [0.029, 0.021, 0.0145, 0.0095], sides=16, scale_xy=(1.0, 0.85)),   # long pointed snout
     ]
     for sx in (1, -1):
-        parts.append(nh.uv_ellipsoid((sx * 0.022, -0.235, 0.078), (0.022, 0.035, 0.022), 12, 8))   # cheeks
-        # front legs: short, elbows bent out to the side
-        parts.append(nh.uv_ellipsoid((sx * 0.040, -0.10, 0.065), (0.026, 0.035, 0.030), 12, 8))     # shoulder
-        parts.append(nh.tube([(sx * 0.042, -0.10, 0.062), (sx * 0.066, -0.105, 0.036), (sx * 0.062, -0.125, 0.014),
-                              (sx * 0.060, -0.135, 0.006)], [0.020, 0.013, 0.009, 0.007], sides=12))
-        parts.append(nh.uv_ellipsoid((sx * 0.062, -0.142, 0.006), (0.011, 0.013, 0.006), 10, 6))    # hand
-        # hind legs: haunch, knee bent out, shin back to the heel, foot flat on the ground
-        parts.append(nh.uv_ellipsoid((sx * 0.046, 0.13, 0.066), (0.032, 0.05, 0.042), 16, 10))
-        parts.append(nh.tube([(sx * 0.052, 0.11, 0.055), (sx * 0.078, 0.10, 0.030), (sx * 0.070, 0.15, 0.010)],
-                             [0.020, 0.012, 0.008], sides=12))
-        parts.append(nh.tube([(sx * 0.070, 0.155, 0.006), (sx * 0.070, 0.125, 0.005), (sx * 0.069, 0.100, 0.005)],
+        parts.append(nh.uv_ellipsoid((sx * 0.022, -0.225, 0.080 + L), (0.022, 0.034, 0.022), 12, 8))   # cheeks
+        # front legs: elbows bent out a little, forearm down to the hand
+        parts.append(nh.uv_ellipsoid((sx * 0.040, -0.10, 0.066 + L), (0.026, 0.036, 0.032), 12, 8))     # shoulder
+        parts.append(nh.tube([(sx * 0.042, -0.10, 0.064 + L), (sx * 0.062, -0.098, 0.040), (sx * 0.060, -0.122, 0.016),
+                              (sx * 0.058, -0.133, 0.006)], [0.022, 0.015, 0.010, 0.0075], sides=12))
+        parts.append(nh.uv_ellipsoid((sx * 0.060, -0.140, 0.006), (0.011, 0.013, 0.006), 10, 6))    # hand
+        # hind legs: haunch, knee forward and out, shin back to the heel, foot flat on the ground
+        parts.append(nh.uv_ellipsoid((sx * 0.050, 0.115, 0.066 + L), (0.034, 0.058, 0.050), 16, 10))   # thigh
+        parts.append(nh.tube([(sx * 0.054, 0.10, 0.060 + L), (sx * 0.074, 0.085, 0.036), (sx * 0.068, 0.145, 0.011)],
+                             [0.023, 0.015, 0.009], sides=12))
+        parts.append(nh.tube([(sx * 0.068, 0.150, 0.006), (sx * 0.068, 0.120, 0.005), (sx * 0.067, 0.095, 0.005)],
                              [0.009, 0.010, 0.009], sides=10, scale_xy=(1.0, 0.75)))
         for a in (-0.7, -0.35, 0.0, 0.35, 0.7):
             d = Vector((math.sin(a) + sx * 0.25, -math.cos(a), 0)).normalized()
-            for base, L in ((Vector((sx * 0.063, -0.150, 0.004)), 0.012), (Vector((sx * 0.069, 0.093, 0.004)), 0.014)):
-                TOES.append((base, d, L * (0.75 if abs(a) > 0.6 else 1.0)))
+            for base, Ln in ((Vector((sx * 0.061, -0.148, 0.004)), 0.012), (Vector((sx * 0.067, 0.088, 0.004)), 0.014)):
+                TOES.append((base, d, Ln * (0.75 if abs(a) > 0.6 else 1.0)))
     return parts
 
 
 # ---------------------------------------------------------------- tail
 
-TAIL_PTS = [Vector(p) for p in ((0, 0.18, 0.068), (0.006, 0.23, 0.045), (0.022, 0.28, 0.022), (0.05, 0.33, 0.011),
-                                (0.09, 0.38, 0.008), (0.12, 0.43, 0.007), (0.13, 0.48, 0.007), (0.115, 0.53, 0.006))]
-TAIL_R = [0.017, 0.012, 0.0095, 0.0080, 0.0068, 0.0056, 0.0045, 0.003]
+TAIL_PTS = [Vector(p) for p in ((0, 0.18, 0.085), (0.004, 0.22, 0.062), (0.012, 0.26, 0.040), (0.025, 0.30, 0.026),
+                                (0.042, 0.34, 0.020), (0.058, 0.375, 0.022), (0.066, 0.40, 0.032))]
+TAIL_R = [0.019, 0.0135, 0.0105, 0.0085, 0.0068, 0.0050, 0.003]
 
 
 def tail():
@@ -153,14 +158,14 @@ def oriented(bm, normal, pos, spin=0.0):
 
 def details(surf):
     out = []
-    p, n = surf.snap((0, -0.36, 0.064))
-    out.append((nh.uv_ellipsoid(p - n * 0.0025, (0.0065, 0.004, 0.0052), 10, 6), NOSE))
+    p, n = surf.snap((0, -0.34, 0.066 + LIFT))
+    out.append((nh.uv_ellipsoid(p - n * 0.0022, (0.0048, 0.003, 0.0040), 10, 6), NOSE))
     for sx in (1, -1):
         # small black bead eyes
-        p, n = surf.snap((sx * 0.03, -0.26, 0.098))
-        out.append((nh.uv_ellipsoid(p - n * 0.002, (0.0055, 0.0055, 0.005), 10, 8), EYE))
+        p, n = surf.snap((sx * 0.03, -0.25, 0.099 + LIFT))
+        out.append((nh.uv_ellipsoid(p - n * 0.0032, (0.0050, 0.0055, 0.0045), 10, 8), EYE))   # set into the head
         # small rounded ears
-        p, n = surf.snap((sx * 0.026, -0.205, 0.118))
+        p, n = surf.snap((sx * 0.026, -0.195, 0.120 + LIFT))
         ear = nh.uv_ellipsoid((0, 0, 0), (0.012, 0.012, 0.0035), 12, 6)
         for v in ear.verts:                      # cup it: rim bends forward
             v.co.z += 0.004 * (v.co.x / 0.012) ** 2
@@ -169,7 +174,7 @@ def details(surf):
         # whiskers fanning from the snout
         for k in range(5):
             u = k / 4.0
-            p, n = surf.snap((sx * 0.02, -0.318 + 0.012 * u, 0.070 - 0.006 * u))
+            p, n = surf.snap((sx * 0.02, -0.298 + 0.012 * u, 0.072 + LIFT - 0.006 * u))
             d = (n * 0.4 + Vector((sx * 0.9, 0.25 + 0.2 * u, 0.12 - 0.25 * u))).normalized()
             out.append((nh.tube([p - n * 0.002, p + d * 0.03, p + d * 0.055 + Vector((0, 0, -0.006))],
                                 [0.0006, 0.0004, 0.0], sides=3), WHISKER))
@@ -225,4 +230,4 @@ if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
-        closeup(out.with_name(out.stem + "_head.png"), (0, -0.27, 0.08), 0.26, 35, 15)
+        closeup(out.with_name(out.stem + "_head.png"), (0, -0.26, 0.09), 0.26, 35, 15)

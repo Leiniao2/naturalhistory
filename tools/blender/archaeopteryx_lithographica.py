@@ -355,7 +355,14 @@ def build():
         for shell, col in finger_claws(side):
             mb.add(shell, col)
 
-    return mb.to_object("Archaeopteryx", roughness=0.85)
+    obj = mb.to_object("Archaeopteryx", roughness=0.85)
+    # span : length ~1.4 (Wikipedia: 50 cm long, 70 cm span; 25-60 cm span elsewhere):
+    # shorten the wings outboard of the root without touching body, legs or tail
+    for v in obj.data.vertices:
+        ax = abs(v.co.x)
+        if ax > WING_ROOT:
+            v.co.x = math.copysign(WING_ROOT + (ax - WING_ROOT) * 0.85, v.co.x)
+    return obj
 
 
 def main():
@@ -365,8 +372,10 @@ def main():
     nh.export_fbx(obj, "Archaeopteryx")
     if "--render" in argv:
         out = Path(argv[argv.index("--render") + 1])
-        nh.render_preview(obj, out, background=(0.62, 0.72, 0.80),
-                          views=((35, 25), (20, 70), (0, 89), (180, -35)))
+        views = ((35, 25), (20, 70), (0, 89), (180, -35))
+        if "--views" in argv:  # named views for model-iterate comparisons
+            views = [nh.NAMED_VIEWS[v] for v in argv[argv.index("--views") + 1].split(",")]
+        nh.render_preview(obj, out, background=(0.62, 0.72, 0.80), views=views)
         # head and hand close-up: teeth and finger claws
         cam = bpy.context.scene.camera
         cam.data.lens = 50

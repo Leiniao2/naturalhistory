@@ -111,7 +111,7 @@ namespace NaturalHistory.World
         // swaying a little, rather than circling or wandering about the tile
         private static readonly HashSet<string> StillGroups = new()
         {
-            "Ammonite", "Heteromorph ammonite", "Nautiloid cephalopod", "Bactritid", "Early cephalopod",
+            "Ammonoid", "Ammonite", "Heteromorph ammonite", "Nautiloid cephalopod", "Bactritid", "Early cephalopod",
             "Sea snail", "Land snail", "Abalone",
         };
         private static bool RestsStill(SpeciesDefinition def) => def != null && StillGroups.Contains(def.group ?? "");
@@ -874,7 +874,7 @@ namespace NaturalHistory.World
         {
             "Lobopodian", "Arthropod", "Trilobite", "Stem arthropod", "Stem chelicerate", "Synziphosurine",
             "Horseshoe crab", "Aglaspidid", "Chasmataspidid", "Sea spider", "Scorpion", "Phyllocarid", "Prawn",
-            "Ostracod", "Eurypterid",
+            "Lobster", "Ostracod", "Eurypterid",
         };
         private static readonly HashSet<string> FusedLegGroups = new() { "Lobopodian" }; // legs remeshed into the body (Aysheaia, Hallucigenia)
         public static bool FusedLegs(SpeciesDefinition def) => FusedLegGroups.Contains(def?.group ?? "");
@@ -886,7 +886,7 @@ namespace NaturalHistory.World
         // flex a little. Shields and carapaces (trilobites, horseshoe crabs, ostracods) stay stiff.
         private static readonly Dictionary<string, float> BodyFlex = new()
         {
-            ["Lobopodian"] = 0.3f, ["Stem arthropod"] = 0.15f, ["Phyllocarid"] = 0.12f, ["Prawn"] = 0.12f, ["Scorpion"] = 0.12f,
+            ["Lobopodian"] = 0.3f, ["Stem arthropod"] = 0.15f, ["Phyllocarid"] = 0.12f, ["Prawn"] = 0.12f, ["Lobster"] = 0.12f, ["Scorpion"] = 0.12f,
             // single species in groups that otherwise keep stiff set mapFlex in species.json
             // (Fuxianhuia, Waptia, Leanchoilia, Kylinxia, Tokummia, Marrella)
         };
@@ -896,7 +896,7 @@ namespace NaturalHistory.World
             return flex > 0f || BodyFlex.TryGetValue(def.group ?? "", out flex);
         }
 
-        private static readonly string[] CephalopodGroups = { "cephalopod", "Ammonite", "ammonite", "Belemnite", "Bactritid", "Vampyropod", "Squid", "Octopus", "Cuttlefish", "Nautil" };
+        private static readonly string[] CephalopodGroups = { "cephalopod", "Ammonoid", "Ammonite", "ammonite", "Belemnite", "Bactritid", "Vampyropod", "Squid", "Octopus", "Cuttlefish", "Nautil" };
         public static bool IsCephalopod(SpeciesDefinition def) =>
             def?.group != null && System.Array.Exists(CephalopodGroups, g => def.group.Contains(g));
 

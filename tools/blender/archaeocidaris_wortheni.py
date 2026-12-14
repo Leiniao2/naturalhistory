@@ -67,60 +67,68 @@ def build():
     # apical disc
     mb.add(nh.ellipsoid((0, 0, TZ + R * FLAT), (0.06, 0.06, 0.015), 2), AMBUL)
 
-    # large plates: 5 interambulacra x 2 columns x rows of latitudes
-    lats = [math.radians(a) for a in (62, 36, 10, -16, -42)]
+    # large plates: each interambulacrum has FOUR columns at the ambitus (the Archaeocidaris
+    # diagnostic), fewer towards the poles; every plate carries one primary tubercle (a sunken
+    # scrobicule ring round a boss) with one long, slender, thorny spine
+    rows = [(64, 2, 0.50), (45, 3, 0.62), (25, 4, 0.68), (6, 4, 0.70), (-13, 4, 0.64),
+            (-32, 3, 0.36), (-52, 2, 0.15)]
+    half = math.radians(29)                      # half width of an interambulacrum
     for ia in range(5):
         centre = (ia + 0.5) * math.tau / 5 + math.radians(90)
-        for col in (-1, 1):
-            for ri, lat in enumerate(lats):
-                lon = centre + col * math.radians(15 if ri else 11) + (math.radians(7) if ri % 2 else 0)
+        for ri, (latd, ncol, Lbase) in enumerate(rows):
+            lat = math.radians(latd)
+            stag = (0.5 if ri % 2 else 0.0)
+            for ci in range(ncol):
+                f = (ci + 0.5) / ncol - 0.5        # -0.5 .. 0.5 across the area
+                lon = centre + f * 2 * half * (0.9 if ncol < 4 else 1.0) + stag * math.radians(3)
                 d = direction(lon, lat)
                 p = tp(d)
                 nrm = Vector((d.x, d.y, d.z / FLAT)).normalized()
-                # tubercle: a scrobicule ring and a boss
-                mb.add(nh.ellipsoid(tuple(p), (0.045, 0.045, 0.045), 2), TUBERCLE)
-                mb.add(nh.ellipsoid(tuple(p + nrm * 0.03), (0.022, 0.022, 0.022), 2), (0.86, 0.74, 0.64))
-                if lat < math.radians(-30):
-                    # short stubby lower spines (the urchin rests on them)
-                    L = 0.16
-                    out = (nrm + Vector((0, 0, -0.5))).normalized()
+                # scrobicule: a low pale ring, then the boss and mamelon
+                mb.add(nh.uv_ellipsoid(tuple(p - nrm * 0.004), (0.036, 0.036, 0.036), 8, 4),
+                       lambda co, n: nh.lerp(TEST_MID, TUBERCLE, 0.45))
+                mb.add(nh.uv_ellipsoid(tuple(p + nrm * 0.018), (0.016, 0.016, 0.016), 6, 4), TUBERCLE)
+                if latd < -40:
+                    L = Lbase * rng.uniform(0.9, 1.1)          # short stubs it rests on
+                    out = (nrm + Vector((0, 0, -0.6))).normalized()
                 else:
-                    L = (0.62 if lat < 0.9 else 0.48) * rng.uniform(0.9, 1.08)
-                    out = (nrm + Vector((0, 0, 0.18)) + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)) * 0.08).normalized()
-                base = p + nrm * 0.04
-                tip = base + out * L
-                r0 = 0.026
+                    L = Lbase * rng.uniform(0.85, 1.12)
+                    out = (nrm + Vector((0, 0, 0.12 if latd > -20 else -0.1))
+                           + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.16).normalized()
+                base = p + nrm * 0.026
+                r0 = 0.014 if L > 0.3 else 0.016
 
                 def spine_col(co, n, b=base, L=L):
                     t = (co - b).length / L
                     band = (t * 6.0) % 1.0
-                    c = nh.lerp(SPINE_A, SPINE_B, 0.75 if band < 0.32 else 0.0)
-                    return c
-                pts = [base] + [base + out * (0.03 + (L - 0.03) * k / 8) for k in range(9)]
-                rads = [r0 * 0.7] + [r0 * (1 - 0.8 * (k / 8) ** 1.4) for k in range(8)] + [0.004]
+                    c = nh.lerp(SPINE_A, SPINE_B, 0.6 if band < 0.25 else 0.0)
+                    return nh.lerp(c, (0.95, 0.88, 0.70), max(0.0, n.dot(Vector((-0.4, -0.5, 0.75)))) ** 12 * 0.35)
+                # milled collar, then a nearly cylindrical shaft tapering only near the tip
+                pts = [base, base + out * 0.012, base + out * 0.03] + [base + out * (0.03 + (L - 0.03) * k / 4) for k in range(1, 5)]
+                rads = [r0 * 0.75, r0 * 1.25, r0 * 1.0] + [r0 * 0.95, r0 * 0.85, r0 * 0.5, 0.002]
                 mb.add(nh.tube(pts, rads, sides=5), spine_col)
-                # thorns along the spine
-                side = out.cross(Vector((0, 0, 1)))
-                if side.length < 1e-3:
-                    side = Vector((1, 0, 0))
-                side.normalize()
-                up = side.cross(out).normalized()
-                nth = int(L / 0.06)
-                for t in range(1, nth):
-                    q = base + out * (L * t / nth)
-                    a = t * 2.1 + ri
-                    dd = (side * math.cos(a) + up * math.sin(a)).normalized()
-                    rr = r0 * (1 - 0.6 * t / nth)
-                    mb.add(nh.tube([q + dd * rr * 0.6, q + dd * (rr + 0.03) + out * 0.012], [0.008, 0.0], sides=3), THORN)
+                if L > 0.3:
+                    # rows of small backward thorns along the shaft
+                    side = out.cross(Vector((0, 0, 1)))
+                    if side.length < 1e-3:
+                        side = Vector((1, 0, 0))
+                    side.normalize()
+                    up = side.cross(out).normalized()
+                    nth = int(L / 0.09)
+                    for t in range(1, nth):
+                        q = base + out * (0.05 + (L - 0.08) * t / nth)
+                        a = t * 2.4 + ci
+                        dd = (side * math.cos(a) + up * math.sin(a)).normalized()
+                        mb.add(nh.tube([q + dd * r0 * 0.6, q + dd * (r0 + 0.016) - out * 0.010], [0.005, 0.0], sides=3), THORN)
 
     # small ambulacral spines / tube feet
     for ia in range(5):
         lon = ia * math.tau / 5 + math.radians(90)
-        for lat in range(-50, 75, 12):
+        for lat in range(-50, 75, 8):
             d = direction(lon, math.radians(lat))
             p = tp(d)
             nrm = Vector((d.x, d.y, d.z / FLAT)).normalized()
-            mb.add(nh.tube([p, p + nrm * 0.05], [0.008, 0.0], sides=4), (0.70, 0.50, 0.46))
+            mb.add(nh.tube([p, p + nrm * 0.04], [0.006, 0.0], sides=4), (0.70, 0.50, 0.46))
 
     obj = mb.to_object(NAME, roughness=0.65)
     nh.ground_to_zero(obj)

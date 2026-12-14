@@ -43,9 +43,9 @@ def tail_col(co, n):
 
 
 def build():
-    H = 0.115
-    rows = [(0, 0.32, H, 0.035, 0.03), (0, 0.22, H + 0.01, 0.09, 0.075), (0, 0.05, H + 0.02, 0.11, 0.09),
-            (0, -0.12, H + 0.02, 0.1, 0.085), (0, -0.25, H + 0.03, 0.065, 0.06), (0, -0.33, H + 0.035, 0.06, 0.05),
+    H = 0.095   # low-slung: short sprawling limbs, belly close to the ground
+    rows = [(0, 0.32, H, 0.035, 0.03), (0, 0.22, H + 0.01, 0.1, 0.078), (0, 0.05, H + 0.02, 0.125, 0.093),
+            (0, -0.12, H + 0.02, 0.113, 0.088), (0, -0.25, H + 0.03, 0.065, 0.06), (0, -0.33, H + 0.035, 0.06, 0.05),
             (0, -0.42, H + 0.025, 0.04, 0.035), (0, -0.49, H + 0.015, 0.02, 0.018), (0, -0.51, H + 0.012, 0, 0)]
     spine = kit.Spine(rows)
     fused = [spine.mesh(sides=18)]
@@ -53,9 +53,9 @@ def build():
     for sx in (1, -1):
         for y, st in ((-0.18, 0.04 * sx), (0.18, -0.04 * sx)):
             top = Vector((sx * 0.07, y, H))
-            el = Vector((sx * 0.16, y + st, H * 0.75))
-            ft = Vector((sx * 0.19, y + st - 0.03, 0.015))
-            fused.append(kit.limb([top, el, ft], [0.04, 0.028, 0.02], sides=8))
+            el = Vector((sx * 0.17, y + st, H * 0.62))
+            ft = Vector((sx * 0.2, y + st - 0.03, 0.012))
+            fused.append(kit.limb([top, el, ft], [0.04, 0.026, 0.018], sides=8))
             # webbed paddle foot
             fused.append(nh.ellipsoid((ft.x + sx * 0.01, ft.y - 0.035, 0.01), (0.035, 0.045, 0.01), subdivisions=2))
             for k in range(5):
@@ -63,29 +63,18 @@ def build():
                 d = Vector((math.sin(a) * sx * 0.6, -math.cos(a), 0)).normalized()
                 b = Vector((ft.x + sx * 0.01, ft.y - 0.035, 0.012)) + d * 0.04
                 claws.append((b, b + d * 0.015, 0.004))
+    fused.append(nh.tube([(0, 0.2, H + 0.01), (0, 0.3, H - 0.005), (0, 0.38, H - 0.018)], [0.07, 0.045, 0.028], sides=14, scale_xy=(1.0, 0.75)))
     body = kit.fuse_parts(fused, 0.008, 9000)
     mb = nh.MeshBuilder()
     mb.add(body, fur)
-    # broad flat tail
-    out = []
-    for i in range(13):
-        t = i / 12
-        out.append((0.075 * math.sin(t * math.pi) ** 0.7 + 0.025, 0.28 + 0.42 * t, H - 0.005 - 0.07 * t))
-    pts = out + [(-x, y, z) for x, y, z in reversed(out)]
-    tail = nh.tube([(0, y, z) for _, y, z in out], [max(0.004, x * 0.0) for x, _, _ in out], sides=4)
-    tail.free()
-    slab = bmesh.new()
-    top = [slab.verts.new((x, y, z + 0.012)) for x, y, z in pts]
-    bot = [slab.verts.new((x, y, z - 0.012)) for x, y, z in pts]
-    slab.faces.new(top)
-    slab.faces.new(list(reversed(bot)))
-    for i in range(len(pts)):
-        j = (i + 1) % len(pts)
-        slab.faces.new([top[i], bot[i], bot[j], top[j]])
-    bmesh.ops.triangulate(slab, faces=slab.faces[:])
-    bmesh.ops.subdivide_edges(slab, edges=slab.edges[:], cuts=2, use_grid_fill=True)
-    bmesh.ops.recalc_face_normals(slab, faces=slab.faces[:])
-    mb.add(slab, tail_col)
+    # broad, flat, beaver-like tail: a lens-section paddle (thick along the midline, thin at
+    # the rim), broadest past its middle with a rounded tip, scaly toward the tip
+    ys, ws = [], []
+    for i in range(15):
+        t = i / 14
+        ys.append((0.0, 0.27 + 0.45 * t, H - 0.012 - 0.05 * t))
+        ws.append(0.03 + 0.068 * math.sin(min(t / 0.62, 1.0) * math.pi * 0.5) * (1 - nh.smoothstep(0.7, 1.0, t) * 0.75) if t < 0.999 else 0.0)
+    mb.add(nh.tube(ys, ws, sides=20, scale_xy=(1.0, 0.24)), tail_col)
     kit.eyes(mb, (0.034, -0.4, H + 0.045), 0.009, iris=(0.05, 0.04, 0.04))
     mb.add(nh.ellipsoid((0, -0.505, H + 0.016), (0.012, 0.008, 0.009), subdivisions=1), NOSE)
     for sx in (1, -1):

@@ -25,3 +25,7 @@ Also: Architeuthis dux (2026-12-13) - sizeCm 1200 is the sourced total length in
 Also: Taenia saginata (2026-12-13) - sizeCm 600 is the ribbon length, but the model (like every specimen photo) lays the ribbon in folds: ribbon 12.2 units vs longest side 2.13 (x5.7), so the drawn worm stands for ~34 m of ribbon. A straight ribbon would be an unreadable hairline. Other long tapeworms (T. solium, Diphyllobothrium) are probably affected the same way; sizeCm kept.
 
 Also: Maasai giraffe (2026-12-13) - the longest side of the model is its height (head up), not its length, so sizeCm 420 (head-body length) draws the animal about 4.2 m tall instead of the real 5.5-5.8 m. Tall animals whose height exceeds their length (giraffes, possibly Sivatherium/Aepycamelus) are affected the same way; sizeCm kept.
+
+Also: Archaeocidaris wortheni (2026-12-13) - sizeCm 6 is the test diameter (the standard echinoid measure), but the ~105 long spines spread about 3.3x the test, so the longest side is the spine span and the test draws at about 1.8 cm. Long-spined sea urchins (cidaroids) are probably affected the same way.
+
+Also: Palingenia longicauda (2026-12-13) - sizeCm 4 is the body length (insect rule, cerci excluded), but the two tail filaments take the model to ~12 cm, so the longest side is the filaments and the body draws at about a third of its size.

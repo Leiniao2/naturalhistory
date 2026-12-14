@@ -41,16 +41,20 @@ def shell_col(u, th, a, p):
 
 
 def orn(u, th, a):
-    return 0.06 * dorsal(a) + 0.35 * nh.smoothstep(0.93, 1.0, u)
+    return 0.05 * dorsal(a) + 0.14 * nh.smoothstep(0.95, 1.0, u)
 
 
 def build():
     mb = nh.MeshBuilder()
-    bm, info = gs.coil(turns=3.0, W=5.0, T=0.0, S=0.95, sides=32, steps=60, r_end=0.3, flat=1.15,
+    bm, info = gs.coil(turns=3.5, W=2.3, T=0.0, S=1.0, sides=32, steps=44, r_end=0.25, flat=1.2,
                        color=shell_col, orn=orn, aperture_col=(0.35, 0.26, 0.20))
-    gs.orient(bm, info, at=(0.0, -0.10, 0.16), down=(0.0, -0.45, -1.0), axis=(1.0, 0.0, 0.0))
+    gs.orient(bm, info, at=(0.0, -0.08, 0.16), down=(0.0, -0.5, -1.0), axis=(1.0, 0.0, 0.0))
     mb.add(bm)
-    gs.snail_body(mb, length=0.95, width=0.42, y0=0.35, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
+    # soft body (mantle and visceral mass) filling the aperture, so the shell is not an empty cup
+    rt = info["radius"]
+    mb.add(nh.ellipsoid((0.0, -0.04, 0.13), (rt * 1.2 * 0.86, rt * 0.95, rt * 0.55), subdivisions=3),
+           gs.mottle(FOOT_DARK, FOOT, 18, 0.5))
+    gs.snail_body(mb, length=0.78, width=0.46, y0=0.30, col=gs.mottle(FOOT, FOOT_DARK, 25, 0.6),
                   tentacles=2, tent_len=0.17, head_r=0.09)
     obj = mb.to_object("BellerophonVasulites", roughness=0.55)
     nh.ground_to_zero(obj)

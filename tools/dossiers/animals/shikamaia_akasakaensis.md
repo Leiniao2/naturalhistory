@@ -52,3 +52,6 @@ NMNS (dorsal), Wikipedia Alatoconchidae text.)
 - Description fixed (English + 9 translations): "boomerang ... up to a metre across" ->
   bamboo-leaf shell >1 m long; "may have kept sun-loving algae" -> opaque shell, possible
   chemosymbiotic bacteria; "reef lagoons" -> carbonate platforms.
+
+## Classification note (2026-12-13)
+- Group "Early bivalve" -> "Pteriomorph bivalve" (Alatoconchidae, Myalinida) (coordinator decision: catch-all replaced where the order is firmly known). Same tags; contemporaneous predators that took it as "Early bivalve" were given the new group token.

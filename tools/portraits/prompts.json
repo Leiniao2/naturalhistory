@@ -429,7 +429,7 @@
   {
    "id": "wyoteuthis_linsterorum",
    "name": "Wyoteuthis",
-   "prompt": "Wyoteuthis (Wyoteuthis linsterorum), a belemnite, about 40 cm long, in a bright sunlit sea with dark indigo-blue water, Jurassic. Appearance: A squid-like belemnite that hunted with ten hooked arms in the shallow Sundance Sea of Wyoming about 160 million years ago."
+   "prompt": "Wyoteuthis (Wyoteuthis linsterorum), a belemnite, about 60 cm long, in a bright sunlit sea with dark indigo-blue water, Jurassic. Appearance: A squid-like belemnite that hunted with ten hooked arms in the shallow Sundance Sea of Wyoming about 160 million years ago."
   },
   {
    "id": "asteroceras",
@@ -1157,9 +1157,9 @@
    "prompt": "Bohemian Protospongia (Protospongia novaki), a sponge, growing in place, about 2 cm long, in a bright shallow sea floor with dark indigo-blue water (microbial mats, no fish or modern plants), Ordovician. Appearance: An Early Ordovician glass sponge from the Klabava Formation of the Prague Basin in Bohemia, Czech Republic, described by Philipp Počta in 1898."
   },
   {
-   "id": "protospongia_rhenana",
+   "id": "cyathophycus_rhenanus",
    "name": "Hunsrück Protospongia",
-   "prompt": "Hunsrück Protospongia (Protospongia rhenana), a sponge, growing in place, about 4 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: A vase- or flask-shaped glass sponge from the Early Devonian Hunsrück Slate of Bundenbach, Germany, about 407 million years old, often preserved in pyrite."
+   "prompt": "Hunsrück Cyathophycus (Cyathophycus rhenanus), a sponge, growing in place, about 4 cm long, in a bright sunlit sea with vivid turquoise and teal water, Devonian. Appearance: A vase- or flask-shaped glass sponge from the Early Devonian Hunsrück Slate of Bundenbach, Germany, about 407 million years old, often preserved in pyrite."
   },
   {
    "id": "moorowipora_chamberensis",
@@ -2354,7 +2354,7 @@
   {
    "id": "confuciusornis_sanctus",
    "name": "Confuciusornis",
-   "prompt": "Confuciusornis (Confuciusornis sanctus), an avialan, in flight, wings spread, about 30 cm long, in a lush emerald-green forest, Cretaceous. Appearance: A crow-sized early bird from the Jehol forests and lakes of north-eastern China, about 125-120 million years ago, and the oldest known bird with a toothless horny beak."
+   "prompt": "Confuciusornis (Confuciusornis sanctus), an avialan, in flight, wings spread, about 70 cm across the wings, in a lush emerald-green forest, Cretaceous. Appearance: A crow-sized early bird from the Jehol forests and lakes of north-eastern China, about 125-120 million years ago, and the oldest known bird with a toothless horny beak."
   },
   {
    "id": "repenomamus_giganticus",
@@ -3019,7 +3019,7 @@
   {
    "id": "beelzebufo_ampinga",
    "name": "Beelzebufo",
-   "prompt": "Beelzebufo (Beelzebufo ampinga), a horned frog, about 40 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: Nicknamed the 'devil frog', one of the largest frogs ever, about 40 cm long and up to 4.5 kg, from Madagascar about 70 million years ago. Related to the modern South American horned frogs, it had a huge, wide mouth, powerful jaws and a bony shield on its skull."
+   "prompt": "Beelzebufo (Beelzebufo ampinga), a horned frog, about 23 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: Nicknamed the 'devil frog', one of the largest frogs ever, at least 23 cm from snout to vent, about the size of an African bullfrog, from Madagascar about 70 million years ago. Related to the modern South American horned frogs, it had a huge, wide mouth, powerful jaws and a bony shield on its skull."
   },
   {
    "id": "halszkaraptor_escuilliei",
@@ -4094,7 +4094,7 @@
   {
    "id": "asteriornis_maastrichtensis",
    "name": "Asteriornis",
-   "prompt": "Asteriornis (Asteriornis maastrichtensis), an early crown bird, about 35 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: A quail-sized bird from the very end of the Cretaceous in Belgium, nicknamed the Wonderchicken. It is one of the oldest modern birds known, an early relative of both chickens and ducks, with long legs for wading along the shore."
+   "prompt": "Asteriornis (Asteriornis maastrichtensis), an early crown bird, about 35 cm long, in a lush green swamp with clear shallow water, Cretaceous. Appearance: A partridge-sized bird (about 400 g) from the very end of the Cretaceous in Belgium, nicknamed the Wonderchicken. It is one of the oldest modern birds known, an early relative of both chickens and ducks, with long legs for wading along the shore."
   },
   {
    "id": "didelphodon_vorax",
@@ -5187,9 +5187,9 @@
    "prompt": "Saurichthys (Saurichthys curionii), a bony fish, about 50 cm long, in a bright sunlit sea with violet dusk-lit water, Triassic. Appearance: A slim, fast ambush hunter of the Middle Triassic seas, about 240 million years ago, shaped much like a modern garfish or barracuda."
   },
   {
-   "id": "thoracopterus_magnificus",
+   "id": "italopterus_magnificus",
    "name": "Thoracopterus",
-   "prompt": "Thoracopterus (Thoracopterus magnificus), a bony fish, about 9 cm long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: One of the oldest gliding fishes, from the Late Triassic seas of the Alps, more than 200 million years before modern flying fish."
+   "prompt": "Italopterus (Italopterus magnificus), a bony fish, about 9 cm long, in a bright sunlit sea with deep cobalt-blue water, Triassic. Appearance: One of the oldest gliding fishes, from the Late Triassic seas of the Alps, more than 200 million years before modern flying fish."
   },
   {
    "id": "ceratodus_sturii",
@@ -5629,7 +5629,7 @@
   {
    "id": "palaeovespa_florissantia",
    "name": "Palaeovespa",
-   "prompt": "Palaeovespa (Palaeovespa florissantia), a social wasp, in flight, about 2.5 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A large paper wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets."
+   "prompt": "Palaeovespa (Palaeovespa florissantia), a social wasp, in flight, about 2.5 cm long, in open green plains under a crisp blue sky, Paleogene. Appearance: A large social wasp from the late Eocene lake beds of Florissant, Colorado, about 34 million years old, related to today's paper wasps, yellowjackets and hornets."
   },
   {
    "id": "proplebeia_dominicana",

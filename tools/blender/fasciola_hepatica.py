@@ -25,8 +25,8 @@ from mathutils import Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 import nh_b3_flatworms_flat as fw  # noqa: E402
 
-BASE = (0.62, 0.50, 0.40)
-CAECA = (0.30, 0.20, 0.13)
+BASE = (0.70, 0.58, 0.50)
+CAECA = (0.42, 0.32, 0.26)
 UTERUS = (0.36, 0.20, 0.12)
 SUCKER = (0.72, 0.60, 0.50)
 SOLE = (0.66, 0.56, 0.47)
@@ -37,13 +37,13 @@ def paint(t, xr, top):
     ax = abs(xr)
     if 0.18 < t < 0.96:
         # main caeca down each side, with side branches sloping back toward the margin
-        main = fw.band(ax, 0.30, 0.05, 0.03)
+        main = 0.5 * fw.band(ax, 0.30, 0.05, 0.03)
         ph = (t - 0.22 * (ax - 0.3)) * 19.0 + 0.6 * noise.noise(Vector((t * 9, ax * 6, 1.0)))
         side = (1 - nh.smoothstep(0.12, 0.25, abs(ph - round(ph)))) * nh.smoothstep(0.30, 0.38, ax) * (1 - nh.smoothstep(0.82, 0.92, ax))
         # branched testes in the middle
         ph2 = (t + 0.15 * ax) * 15.0 + 0.5 * noise.noise(Vector((t * 7, ax * 9, 4.0)))
         mid = (1 - nh.smoothstep(0.15, 0.3, abs(ph2 - round(ph2)))) * (1 - nh.smoothstep(0.18, 0.24, ax)) * fw.band(t, 0.60, 0.25, 0.05)
-        c = nh.lerp(c, CAECA, max(main, side * 0.85, mid * 0.6) * (0.85 if top else 0.5))
+        c = nh.lerp(c, CAECA, max(main, side * 0.7, mid * 0.4) * (0.6 if top else 0.35))
     # coiled uterus rosette behind the ventral sucker
     d = math.hypot((t - 0.24) / 0.05, xr / 0.25)
     c = nh.lerp(c, UTERUS, (1 - nh.smoothstep(0.7, 1.0, d)) * (0.6 + 0.4 * math.sin(d * 12)))

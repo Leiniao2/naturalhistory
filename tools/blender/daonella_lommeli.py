@@ -23,7 +23,7 @@ import nh_model as nh  # noqa: E402
 import nh_b3_bivalves_shell as sh  # noqa: E402
 
 NAME = "DaonellaLommeli"
-SHELL = (0.80, 0.76, 0.66)
+SHELL = (0.78, 0.72, 0.60)
 GROOVE = (0.46, 0.42, 0.36)
 BEAK = (0.62, 0.56, 0.46)
 
@@ -34,13 +34,16 @@ OUT = sh.outline_from_pts([(0.0, 0.31), (-0.30, 0.31), (-0.52, 0.29), (-0.60, 0.
 
 def rib(u, v):
     a = math.atan2(u - UMBO[0], -(v - UMBO[1]))
-    fine = 0.5 + 0.5 * math.cos(a * 70)
-    bundle = 0.5 + 0.5 * math.cos(a * 14)
-    return fine * (0.4 + 0.6 * bundle)
+    # ~18 low radial rib bundles across the fan, each a flat-topped ridge split by a narrow
+    # furrow (the fine riblets within a bundle are below mesh resolution: n_a=100 samples)
+    k = 0.5 + 0.5 * math.cos(a * 36)
+    return k ** 0.6 * (1.0 - 0.35 * math.exp(-((math.cos(a * 18) * 3.0) ** 2)))
 
 
 def sculpt(u, v, t):
-    return 0.008 * rib(u, v) * nh.smoothstep(0.1, 0.5, t)
+    d = sh.dist(u, v, UMBO)
+    growth = 0.0015 * (0.5 + 0.5 * math.sin(d * 60)) * nh.smoothstep(0.35, 0.05, d)   # concentric wrinkles near the beak
+    return 0.0045 * rib(u, v) * nh.smoothstep(0.1, 0.5, t) + growth
 
 
 def col(p, n):
@@ -54,12 +57,12 @@ def col(p, n):
 def build():
     mb = nh.MeshBuilder()
     spots = [(0.0, -0.05, 0.030, 0, 0, 1.0), (-0.45, 0.28, 0.036, 50, 4, 0.75), (0.45, 0.30, 0.040, -40, -5, 0.8),
-             (-0.40, -0.40, 0.030, -15, 3, 0.6), (0.42, -0.38, 0.034, 30, 6, 0.65), (0.05, 0.52, 0.045, 160, -4, 0.6)]
+             (-0.40, -0.40, 0.030, -15, 3, 0.6), (0.42, -0.38, 0.034, 30, 6, 0.65)]
     for x, y, z, yaw, tilt, k in spots:
         m = (Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z") @
              Matrix.Rotation(math.radians(tilt), 4, "X") @ Matrix.Scale(k * 0.8, 4))
         sh.clam(mb, m, OUT, 0.035, col, infl2=0.012, peak=(0.0, 0.29), power=0.8, sculpt=sculpt, kind="lay",
-                n_r=7, n_a=72, inner=False)
+                n_r=7, n_a=100, inner=False)
     return sh.finish_buried(mb, NAME, roughness=0.6)
 
 

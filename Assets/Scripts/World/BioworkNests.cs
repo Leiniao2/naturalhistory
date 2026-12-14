@@ -1625,7 +1625,7 @@ namespace NaturalHistory.World
         // ---------- Spider web ----------
 
         // The builder's own: the golden orb-weavers' huge golden webs (the Joro's between shrubs, with
-        // a second web and barrier threads; Nephila jurassica's among horsetails and ferns); Attercopus,
+        // a second web and barrier threads; Mongolarachne's among horsetails and ferns); Attercopus,
         // before webs, a bank of silk-lined burrows; others (and none) the generic garden spider's orb
         // and funnel-weavers' sheets
         static void FineSpiderWeb(Builder b, System.Random rng, float size, BioworkLook look)

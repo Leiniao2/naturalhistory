@@ -138,7 +138,7 @@ REVIEWED = {
     "proscorpius_osborni>palaeotarbus_jerami": (["book_lungs", "terrestrial_legs"], ["land_excursions"], [], []),
     # Devonian
     "guiyu_oneiros>panderichthys_rhombolepis": (["lobe_fins", "lungs"], ["ambush_hunting"], [], []),
-    "protospongia_novaki>protospongia_rhenana": (["spines"], ["settling"], [], []),
+    "protospongia_novaki>cyathophycus_rhenanus": (["spines"], ["settling"], [], []),
     "sacabambaspis_janvieri>pteraspis_rostrata": (["dermal_armour", "lateral_line_organ"], ["foraging"], [], []),
     "pteraspis_rostrata>drepanaspis_gemuendenensis": (["dermal_armour"], ["foraging"], [], []),
     "haikouichthys>cephalaspis_lyelli": (["dermal_armour", "paired_fins"], ["foraging"], [], []),

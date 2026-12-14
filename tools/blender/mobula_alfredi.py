@@ -42,10 +42,13 @@ EYE_SOCKET = (0.20, 0.21, 0.24)
 FIN_INNER = (0.70, 0.72, 0.74)
 
 # Half outline (x >= 0), front (-Y) to back (+Y); mirrored for the left side.
+# Falcate wings (Ifremer 00761-87303 dorsal specimen, RLS field photos): gently convex leading
+# edge, pointed tip swept back to ~60% of the disc length, deeply concave trailing edge.
 HALF_OUTLINE = [
-    (0.00, -0.38), (0.15, -0.39), (0.32, -0.34), (0.52, -0.26), (0.72, -0.13),
-    (0.89, 0.00), (1.02, 0.11), (0.95, 0.14), (0.78, 0.13), (0.56, 0.15),
-    (0.36, 0.22), (0.22, 0.32), (0.10, 0.40), (0.00, 0.42),
+    (0.00, -0.38), (0.14, -0.385), (0.30, -0.35), (0.50, -0.28), (0.69, -0.17),
+    (0.85, -0.04), (0.96, 0.07), (1.025, 0.15), (1.035, 0.165), (1.00, 0.16),
+    (0.88, 0.11), (0.72, 0.085), (0.56, 0.10), (0.42, 0.15), (0.30, 0.23),
+    (0.19, 0.32), (0.09, 0.39), (0.00, 0.41),
 ]
 
 RINGS = 30
@@ -151,28 +154,38 @@ def sd_triangle(p, a, b, c):
     return -d if inside else d
 
 
-# Shoulder patch: a rounded triangle behind the head - straight front edge running out
-# toward the wing, inner edge parallel to the dark midline, tapering back toward the ridge.
-PATCH_A = Vector((0.075, -0.255))
-PATCH_B = Vector((0.47, -0.165))
-PATCH_C = Vector((0.10, 0.03))
-PATCH_ROUND = 0.035
-EDGE = 0.008  # half-width of the anti-aliased boundary
+# Shoulder patch of the reef manta: the anterior margin starts just behind the spiracle and runs
+# back and in toward the midline, so the dark ground between the two patches forms a "Y"
+# (arms out to the spiracles, stem down the back); the posterior margin fades out gradually
+# (the oceanic manta's patches are crisp and leave a "T").
+PATCH_POLY = [Vector(p) for p in ((0.20, -0.29), (0.36, -0.225), (0.44, -0.15), (0.30, -0.03),
+                                  (0.10, 0.01), (0.045, -0.09))]
+PATCH_ROUND = 0.02
+
+
+def sd_polygon(p, poly):
+    d = min(sd_segment(p, poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly)))
+    inside = False
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        if (a.y > p.y) != (b.y > p.y) and p.x < a.x + (p.y - a.y) * (b.x - a.x) / (b.y - a.y):
+            inside = not inside
+    return -d if inside else d
 
 
 def patch_mask(x, y):
     p = Vector((abs(x), y))
-    d = sd_triangle(p, PATCH_A, PATCH_B, PATCH_C) - PATCH_ROUND
-    # soft concave bite out of the back edge, like the real crescent shape
-    bite = (p - Vector((0.30, 0.07))).length - 0.16
-    d = max(d, -bite)
-    return 1.0 - nh.smoothstep(-EDGE, EDGE, d)
+    d = sd_polygon(p, PATCH_POLY) - PATCH_ROUND
+    # crisp-ish front and inner edges, a broad gradient toward the back and the wing
+    soft = 0.01 + 0.05 * nh.smoothstep(-0.16, 0.02, y) + 0.03 * nh.smoothstep(0.3, 0.5, p.x)
+    return (1.0 - nh.smoothstep(-soft, soft, d)) * 0.95
 
 
 rng = random.Random(11)
 BELLY_SPOTS = []
 while len(BELLY_SPOTS) < 9:
-    sx, sy = rng.uniform(-0.17, 0.17), rng.uniform(-0.02, 0.28)
+    # reef manta: belly spots mostly between the gill slits and just behind them
+    sx, sy = rng.uniform(-0.17, 0.17), rng.uniform(-0.22, 0.14)
     if all((Vector((sx, sy)) - Vector(s[:2])).length > 0.07 for s in BELLY_SPOTS):
         BELLY_SPOTS.append((sx, sy, rng.uniform(0.012, 0.026)))
 
@@ -194,17 +207,27 @@ def gill_slit(x, y):
 
 def disc_color(co, n):
     x, y = co.x, co.y
-    r_out = abs(x) / 1.02
-    if -0.45 < n.z < 0.25 and r_out > 0.3:
-        return BACK_EDGE
-    if n.z >= -0.05:
-        c = nh.lerp(BACK, RIDGE, math.exp(-(x / 0.06) ** 2) * 0.8)
-        c = nh.lerp(c, PATCH, patch_mask(x, y))
-        return nh.lerp(c, BACK_EDGE, nh.smoothstep(0.8, 1.0, r_out) * 0.6)
+    r_out = abs(x) / 1.035
+    # Upper or lower skin by height above the wing's mid-surface, not by the normal: the
+    # normal flips noisily along the thin rim and left saw-toothed white dashes on the edge.
+    up = nh.smoothstep(-0.006, 0.006, co.z - flap(x, y) - 0.1 * thickness(x, y))
+    top = nh.lerp(BACK, RIDGE, math.exp(-(x / 0.06) ** 2) * 0.8)
+    top = nh.lerp(top, PATCH, patch_mask(x, y))
+    top = nh.lerp(top, BACK_EDGE, nh.smoothstep(0.8, 1.0, r_out) * 0.6)
+    return nh.lerp(belly_color(x, y, r_out), top, up)
+
+
+RIM_POLY = None
+
+
+def belly_color(x, y, r_out):
     c = BELLY
-    # dark trailing margin and wingtips on the underside
-    trailing = nh.smoothstep(0.0, 0.05, y - 0.05 - 0.06 * abs(x)) * nh.smoothstep(0.3, 0.55, abs(x))
-    c = nh.lerp(c, BELLY_MARGIN, max(trailing * 0.85, nh.smoothstep(0.82, 0.97, r_out)))
+    # dark margin all round the wing underside: a thin line on the leading edge, a broad grey
+    # band along the trailing edge, dark wingtips (field photos, pone.0046170 fig. 2A)
+    d_edge = sd_polygon(Vector((x, y)), RIM_POLY)
+    band = 0.018 + 0.055 * nh.smoothstep(0.0, 0.08, y) + 0.05 * nh.smoothstep(0.8, 1.0, r_out)
+    margin = (1.0 - nh.smoothstep(-band, -band + 0.025, d_edge)) * nh.smoothstep(0.22, 0.4, abs(x))
+    c = nh.lerp(c, BELLY_MARGIN, margin * 0.9)
     for sx, sy, sr in BELLY_SPOTS:
         d = math.hypot(x - sx, y - sy) - sr
         c = nh.lerp(c, SPOT, (1.0 - nh.smoothstep(-0.004, 0.004, d)) * 0.85)
@@ -280,10 +303,10 @@ def mouth():
     """Open, wide terminal mouth: a dark gape set into the front edge, with pale gill rakers
     showing as vertical stripes inside."""
     z = flap(0, -0.39)
-    bm = nh.uv_ellipsoid((0, -0.375, z), (0.105, 0.045, 0.026), segments=32, rings=12)
+    bm = nh.uv_ellipsoid((0, -0.372, z - 0.004), (0.125, 0.05, 0.036), segments=32, rings=12)
 
     def color(co, n):
-        if n.y < -0.35 and abs(co.x) < 0.085:
+        if n.y < -0.35 and abs(co.x) < 0.10 and abs(co.z - z + 0.004) < 0.026:
             f = (co.x / 0.011) % 1.0
             if f < 0.4:
                 return RAKER
@@ -311,8 +334,9 @@ def build():
         mb.add(cephalic_fin(side), cephalic_color(side))
         eye(mb, side)
     mb.add(*mouth())
-    tail = nh.tube([(0, 0.46, flap(0, 0.46) + 0.008), (0, 0.6, 0.03), (0, 0.74, 0.045), (0, 0.88, 0.06)],
-                   [0.02, 0.011, 0.006, 0.0], sides=6)
+    # whip tail about 0.8 x disc length, no spine (Wikipedia, RLS photos)
+    tail = nh.tube([(0, 0.46, flap(0, 0.46) + 0.008), (0, 0.62, 0.028), (0, 0.80, 0.042), (0, 0.97, 0.052),
+                    (0, 1.10, 0.058)], [0.018, 0.009, 0.0055, 0.0035, 0.0], sides=6)
     mb.add(tail, BACK)
 
     obj = mb.to_object("MantaRay", roughness=0.45)
@@ -325,6 +349,8 @@ def build():
         v.co += off
     return obj
 
+
+RIM_POLY = outline()
 
 if __name__ == "__main__":
     nh.run(build, "MantaRay", background=(0.05, 0.22, 0.30), views=((35, 30), (-90, 6), (0, 80), (20, -40)))

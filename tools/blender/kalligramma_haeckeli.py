@@ -43,11 +43,12 @@ def wing(mb, outline, sx, z, spot, seed):
     def at_z(x):
         return z + abs(x) * 0.05
 
+    outline = smooth_outline(outline)
     pts = [(sx * x, y, at_z(x)) for x, y in outline]
     if sx < 0:
         pts = list(reversed(pts))
     bm = nh.flat_panel(pts, thickness=0.006)
-    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
+    bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=1, use_grid_fill=True)
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     mb.add(bm, lambda co, n: nh.lerp(WING, WING_OUTER, nh.smoothstep(0.4, 0.6, abs(co.x))), smooth=False,
            alpha=nh.WING_ALPHA)
@@ -83,22 +84,42 @@ def wing(mb, outline, sx, z, spot, seed):
                nh.lerp(VEIN_FINE, VEIN, min(1.0, w)), smooth=False)
 
 
-FORE = [(0.03, -0.1), (0.2, -0.16), (0.42, -0.15), (0.6, -0.08), (0.62, 0.0), (0.5, 0.06), (0.3, 0.06), (0.1, 0.0), (0.03, -0.04)]
-HIND = [(0.03, -0.02), (0.15, 0.0), (0.35, 0.03), (0.52, 0.1), (0.52, 0.2), (0.38, 0.26), (0.2, 0.22), (0.07, 0.12), (0.03, 0.04)]
+def smooth_outline(pts, n=2):
+    """Chaikin corner-cutting of the closed wing outline: rounded tips and edges, no polygon corners."""
+    for _ in range(n):
+        out = []
+        for i in range(len(pts)):
+            (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % len(pts)]
+            out += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
+        pts = out
+    return pts
+
+
+# Solnhofen K. haeckeli: forewing ca. 115 x 51 mm (broad, triangular-oval, rounded apex), hind wing
+# ca. 100 x 69 mm (broader, rounded); body > 50 mm; proboscis 11-25 mm (kalligrammatids).
+FORE = [(0.03, -0.06), (0.12, -0.12), (0.25, -0.16), (0.40, -0.18), (0.52, -0.17), (0.59, -0.13), (0.61, -0.07),
+        (0.58, 0.0), (0.48, 0.06), (0.34, 0.075), (0.20, 0.05), (0.09, 0.02), (0.03, -0.01)]
+HIND = [(0.03, 0.0), (0.12, 0.01), (0.25, 0.02), (0.38, 0.05), (0.47, 0.10), (0.51, 0.17),
+        (0.48, 0.25), (0.38, 0.31), (0.26, 0.32), (0.15, 0.27), (0.07, 0.16), (0.03, 0.05)]
+OLD_FORE = [(0.03, -0.1), (0.2, -0.16), (0.42, -0.15), (0.6, -0.08), (0.62, 0.0), (0.5, 0.06), (0.3, 0.06), (0.1, 0.0), (0.03, -0.04)]
+OLD_HIND = [(0.03, -0.02), (0.15, 0.0), (0.35, 0.03), (0.52, 0.1), (0.52, 0.2), (0.38, 0.26), (0.2, 0.22), (0.07, 0.12), (0.03, 0.04)]
 
 
 def build():
     mb = nh.MeshBuilder()
     for sx in (1, -1):
-        wing(mb, FORE, sx, 0.0, (0.4, -0.05), 3 + sx)
-        wing(mb, HIND, sx, -0.006, (0.33, 0.13), 7 + sx)
-    rows = [(0, 0.42, 0.0, 0, 0), (0, 0.3, 0.0, 0.025, 0.025), (0, 0.05, 0.0, 0.035, 0.035), (0, -0.08, 0.0, 0.045, 0.04),
-            (0, -0.15, 0.0, 0.03, 0.03), (0, -0.2, 0.0, 0.035, 0.03), (0, -0.23, 0.0, 0, 0)]
-    mb.add(kit.Spine(rows).mesh(sides=10), BODY)
-    kit.eyes(mb, (0.03, -0.2, 0.005), 0.014, iris=(0.25, 0.25, 0.18), pupil=(0.05, 0.05, 0.04))
+        wing(mb, FORE, sx, 0.0, (0.36, -0.05), 3 + sx)
+        wing(mb, HIND, sx, -0.006, (0.29, 0.16), 7 + sx)
+    # body ~0.5 x forewing length: head, thorax, tapering abdomen
+    rows = [(0, 0.21, 0.0, 0, 0), (0, 0.16, 0.0, 0.016, 0.016), (0, 0.06, 0.0, 0.026, 0.026), (0, -0.03, 0.0, 0.036, 0.034),
+            (0, -0.09, 0.0, 0.03, 0.03), (0, -0.115, 0.0, 0.028, 0.026), (0, -0.14, 0.0, 0, 0)]
+    mb.add(kit.Spine(rows).mesh(sides=12), BODY)
+    kit.eyes(mb, (0.024, -0.12, 0.006), 0.012, iris=(0.25, 0.25, 0.18), pupil=(0.05, 0.05, 0.04))
+    # siphonate proboscis, curled down under the head
+    mb.add(nh.tube([(0, -0.138, -0.008), (0, -0.17, -0.03), (0, -0.18, -0.06), (0, -0.17, -0.08)], [0.004, 0.0035, 0.003, 0.002], sides=6), BODY)
     for sx in (1, -1):
-        mb.add(nh.tube([(sx * 0.01, -0.22, 0.01), (sx * 0.06, -0.38, 0.03), (sx * 0.1, -0.45, 0.03)], [0.003, 0.002, 0.001], sides=4), BODY)
-        for y in (-0.12, -0.08, -0.04):
+        mb.add(nh.tube([(sx * 0.01, -0.135, 0.012), (sx * 0.05, -0.26, 0.03), (sx * 0.085, -0.34, 0.03)], [0.003, 0.002, 0.001], sides=4), BODY)
+        for y in (-0.09, -0.06, -0.03):
             mb.add(nh.tube([(sx * 0.03, y, -0.02), (sx * 0.1, y - 0.02, -0.06), (sx * 0.12, y, -0.1)], [0.004, 0.003, 0.002], sides=4), BODY)
     return kit.finish(mb, "Kalligramma", pivot="center", roughness=0.6)
 

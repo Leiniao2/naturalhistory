@@ -25,19 +25,32 @@ from mathutils import Vector  # noqa: E402
 
 BLACK = (0.05, 0.04, 0.03)
 YELLOW = (0.85, 0.66, 0.15)
-RED = (0.75, 0.18, 0.06)
+HEAD = (0.70, 0.40, 0.12)        # orange-brown head and beak
+RED = (0.82, 0.30, 0.08)         # the orange-red genital bulb
+TAILSEG = (0.55, 0.25, 0.08)
 MEMBRANE = (0.80, 0.80, 0.75)    # clear, see-through (nh_model.WING_ALPHA); the spots opaque
 VEIN = (0.14, 0.11, 0.08)
 SPOT = (0.08, 0.06, 0.05)
 
+# Panorpa communis forewing pattern (u along the span 0 root .. 1 tip, v across the chord
+# 0 front .. 1 hind): a few small basal spots, a broken band across the middle, the dark
+# pterostigma band forking toward the hind margin, and a broad dark apical band with a
+# clear tip spot
+SPOTS = [(0.18, 0.25, 0.035, 0.12), (0.22, 0.75, 0.03, 0.10), (0.42, 0.20, 0.035, 0.16),
+         (0.46, 0.62, 0.03, 0.14), (0.40, 0.92, 0.03, 0.08)]
+
 
 def wing_col(u, v):
-    for b, w in ((0.30, 0.04), (0.55, 0.06)):
-        if abs(u - b - 0.08 * v) < w:
-            return SPOT                                  # cross bands
-    if u > 0.86:
-        return SPOT                                      # dark tip
-    if abs(u - 0.15) < 0.03 and v < 0.5:
+    for cu, cv, ru, rv in SPOTS:
+        if ((u - cu) / ru) ** 2 + ((v - cv) / rv) ** 2 < 1.0:
+            return SPOT
+    # pterostigma band, slanting back and forking
+    if abs(u - 0.64 - 0.06 * v) < 0.045:
+        return SPOT
+    if v > 0.45 and abs(u - 0.70 - 0.16 * (v - 0.45)) < 0.03:
+        return SPOT
+    # apical band with a pale spot near the very tip
+    if 0.80 < u < 0.93 and not (u > 0.86 and 0.3 < v < 0.6):
         return SPOT
     return MEMBRANE
 
@@ -54,39 +67,53 @@ HIND_VEINS = dict(FORE_VEINS, n_long=6)
 def build():
     mb = nh.MeshBuilder()
     blk = ik.shade(BLACK, 0.6, power=12)
+    yel = ik.shade(YELLOW, 0.3)
 
     def body_col(co, n):
-        if abs(n.x) > 0.7 and co.y < 0.15:
-            return ik.shade(YELLOW, 0.3)(co, n)
+        if co.y < -0.06:                                   # thorax: yellow, black down the back
+            return blk(co, n) if (n.z > 0.6 and abs(co.x) < 0.018) else yel(co, n)
+        if n.z < 0.2 or (co.y * 30.0) % 1.0 < 0.18:       # abdomen: black above, yellow sides, seams
+            return yel(co, n)
         return blk(co, n)
-    mb.add(ik.body([(0, -0.20, 0.02, 0.0, 0.0), (0, -0.19, 0.02, 0.03, 0.035), (0, -0.12, 0.02, 0.045, 0.05),
-                    (0, -0.02, 0.01, 0.04, 0.045), (0, 0.12, 0.0, 0.035, 0.035), (0, 0.22, 0.01, 0.03, 0.03),
-                    (0, 0.27, 0.03, 0.022, 0.022)], sides=12), body_col)
-    # scorpion-like upturned tail with a red bulb
-    tail = [Vector((0, 0.26, 0.03)), Vector((0, 0.32, 0.08)), Vector((0, 0.30, 0.15)), Vector((0, 0.24, 0.18))]
-    mb.add(kit.limb(tail, [0.022, 0.016, 0.014, 0.014], sides=8), blk)
-    mb.add(nh.uv_ellipsoid((0, 0.22, 0.185), (0.03, 0.035, 0.028), 10, 8), ik.shade(RED, 0.5))
-    mb.add(kit.cone((0, 0.19, 0.19), (0, 0.16, 0.175), 0.01, sides=5), RED)
-    # head with a long downward beak
-    mb.add(nh.uv_ellipsoid((0, -0.22, 0.02), (0.035, 0.03, 0.035), 10, 8), blk)
-    beak = [Vector((0, -0.24, 0.0)), Vector((0, -0.28, -0.04)), Vector((0, -0.30, -0.10))]
-    mb.add(kit.limb(beak, [0.022, 0.016, 0.01], sides=8), ik.shade((0.70, 0.45, 0.15), 0.35))
+    mb.add(ik.body([(0, -0.20, 0.02, 0.0, 0.0), (0, -0.19, 0.02, 0.026, 0.032), (0, -0.12, 0.02, 0.04, 0.046),
+                    (0, -0.04, 0.012, 0.036, 0.04), (0, 0.08, 0.004, 0.032, 0.032), (0, 0.18, 0.012, 0.026, 0.026),
+                    (0, 0.24, 0.026, 0.018, 0.018)], sides=16), body_col)
+    # the male's upturned tail: segments 6-8 slender, curving up and forward over the back,
+    # ending in the big swollen orange-red genital bulb with its small hooked claspers
+    tail = [Vector((0, 0.23, 0.026)), Vector((0, 0.275, 0.042)), Vector((0, 0.31, 0.072)),
+            Vector((0, 0.325, 0.105))]
+    mb.add(kit.limb(tail, [0.018, 0.015, 0.0135, 0.014], sides=10), ik.shade(TAILSEG, 0.4))
+    bulb_c = Vector((0, 0.318, 0.142))
+    mb.add(nh.uv_ellipsoid(bulb_c, (0.034, 0.042, 0.046), 16, 10), ik.shade(RED, 0.5))
     for s in (-1, 1):
-        ik.compound_eye(mb, (s * 0.032, -0.225, 0.03), (0.02, 0.02, 0.022), (0.10, 0.08, 0.06))
-        ik.antenna(mb, [(s * 0.012, -0.25, 0.05), (s * 0.05, -0.34, 0.10), (s * 0.10, -0.45, 0.12)], 0.004, 0.003, BLACK, segs=14)
-        for y, d in ((-0.13, -0.04), (-0.08, 0.02), (-0.03, 0.07)):
-            h = Vector((s * 0.03, y, -0.03))
-            k = h + Vector((s * 0.05, d, -0.04))
-            a = k + Vector((s * 0.01, 0.05, -0.05))
-            ik.leg(mb, [h, k, a, a + Vector((0, 0.03, -0.01))], [0.007, 0.006, 0.005, 0.003], YELLOW, tarsi=3, claw=False)
-    ik.place_wing(mb, lambda: ik.wing(0.42, ik.ellipse_chord(0.10, offset=0.3, tip_round=0.3, root=0.4), wing_col,
-                                      nu=30, nv=6, thickness=0.004, clear=True, solid=spot, vein_col=VEIN,
+        mb.add(kit.limb([bulb_c + Vector((s * 0.01, -0.03, 0.02)), bulb_c + Vector((s * 0.012, -0.055, 0.012)),
+                         bulb_c + Vector((s * 0.006, -0.06, -0.005))], [0.006, 0.004, 0.001], sides=5), TAILSEG)
+    # head: orange-brown, big dark eyes, drawn down into a long beak with jaws at the tip
+    hd = ik.shade(HEAD, 0.35)
+    mb.add(nh.uv_ellipsoid((0, -0.22, 0.02), (0.032, 0.028, 0.034), 14, 10), hd)
+    beak = [Vector((0, -0.235, 0.0)), Vector((0, -0.255, -0.05)), Vector((0, -0.27, -0.11)), Vector((0, -0.272, -0.15))]
+    mb.add(kit.limb(beak, [0.02, 0.015, 0.012, 0.009], sides=10), ik.shade((0.78, 0.50, 0.18), 0.35))
+    for s in (-1, 1):
+        mb.add(kit.cone((s * 0.005, -0.272, -0.148), (-s * 0.004, -0.28, -0.168), 0.005, sides=5), BLACK)  # mandibles
+        ik.compound_eye(mb, (s * 0.03, -0.225, 0.03), (0.019, 0.021, 0.024), (0.12, 0.09, 0.07))
+        # long thread antennae, about as long as the body
+        ik.antenna(mb, [(s * 0.01, -0.245, 0.05), (s * 0.05, -0.34, 0.11), (s * 0.11, -0.46, 0.15),
+                        (s * 0.17, -0.58, 0.15)], 0.0045, 0.0025, BLACK, segs=20)
+        # long, slender yellow legs hanging down and back in flight
+        for y, d, L in ((-0.15, -0.02, 0.9), (-0.10, 0.03, 1.0), (-0.05, 0.08, 1.15)):
+            h = Vector((s * 0.026, y, -0.025))
+            k = h + Vector((s * 0.05, d * L, -0.06 * L))
+            a = k + Vector((s * 0.012, 0.08 * L, -0.07 * L))
+            ik.leg(mb, [h, k, a, a + Vector((0, 0.05 * L, -0.015))], [0.0065, 0.0055, 0.0045, 0.0025], YELLOW,
+                   tarsi=5, claw=True)
+    ik.place_wing(mb, lambda: ik.wing(0.42, ik.ellipse_chord(0.10, offset=0.3, tip_round=0.35, root=0.4), wing_col,
+                                      nu=36, nv=7, thickness=0.004, clear=True, solid=spot, vein_col=VEIN,
                                       vein_w=0.0016, venation=FORE_VEINS, seed=121),
-                  hinge=(0.03, -0.10, 0.04), sweep=-2, lift=8)
-    ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.095, offset=0.3, tip_round=0.3, root=0.4), wing_col,
-                                      nu=30, nv=6, thickness=0.004, clear=True, solid=spot, vein_col=VEIN,
+                  hinge=(0.025, -0.11, 0.04), sweep=-2, lift=8)
+    ik.place_wing(mb, lambda: ik.wing(0.40, ik.ellipse_chord(0.095, offset=0.3, tip_round=0.35, root=0.4), wing_col,
+                                      nu=36, nv=7, thickness=0.004, clear=True, solid=spot, vein_col=VEIN,
                                       vein_w=0.0016, venation=HIND_VEINS, seed=122),
-                  hinge=(0.03, -0.03, 0.035), sweep=16, lift=6)
+                  hinge=(0.025, -0.04, 0.035), sweep=16, lift=6)
     return ik.flier_finish(mb, "CommonScorpionfly", roughness=0.45)
 
 

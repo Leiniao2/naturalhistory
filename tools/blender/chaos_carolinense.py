@@ -30,7 +30,7 @@ import bmesh  # noqa: E402
 from mathutils import Matrix, Vector, noise  # noqa: E402
 
 SEED = 23
-TARGET_TRIS = 1350  # the cell surface; inclusions bring the total to ~3000
+TARGET_TRIS = 2000  # the cell surface; inclusions bring the total to ~3000
 
 BODY_RADII = Vector((0.38, 0.35, 0.18))
 BLEND = 0.11  # smooth-union radius between body and pseudopods (broad, webbed bases)
@@ -38,21 +38,21 @@ BLEND = 0.11  # smooth-union radius between body and pseudopods (broad, webbed b
 # Pseudopods as top-down polylines of (x, y, radius); the cell crawls toward -Y.
 # Wider and more numerous than Amoeba proteus', several forking into blunt twin lobes.
 PSEUDOPODS = [
-    [(0.02, -0.20, 0.18), (-0.04, -0.50, 0.16), (-0.16, -0.74, 0.155), (-0.20, -0.90, 0.15)],  # broad leading lobe
-    [(-0.05, -0.50, 0.13), (0.16, -0.68, 0.125), (0.24, -0.86, 0.125)],                     # its fork
-    [(0.20, -0.16, 0.16), (0.46, -0.30, 0.14), (0.62, -0.50, 0.13), (0.66, -0.64, 0.13)],
-    [(0.52, -0.38, 0.11), (0.76, -0.30, 0.10), (0.88, -0.36, 0.10)],                        # fork off the right lobe
-    [(-0.22, -0.12, 0.16), (-0.46, -0.30, 0.14), (-0.64, -0.40, 0.13), (-0.90, -0.34, 0.12)],
-    [(-0.58, -0.38, 0.10), (-0.62, -0.62, 0.10)],                                            # stubby fork
-    [(-0.28, 0.10, 0.15), (-0.56, 0.16, 0.14), (-0.74, 0.32, 0.13)],
-    [(-0.66, 0.26, 0.11), (-0.92, 0.22, 0.10)],                                              # fork off the left lobe
-    [(0.26, 0.10, 0.17), (0.54, 0.16, 0.15), (0.78, 0.30, 0.14)],                           # wide, short right lobe
-    [(0.04, 0.24, 0.17), (0.16, 0.50, 0.15), (0.12, 0.74, 0.14)],                           # trailing lobe
-    [(0.14, 0.52, 0.11), (-0.16, 0.62, 0.11), (-0.36, 0.76, 0.10)],                         # its curling fork
+    # long, cylindrical, round-tipped pseudopods (2-4x as long as wide), unevenly spaced, the
+    # longest ones leading toward -Y; a knobbly uroid trails behind.
+    [(0.02, -0.18, 0.15), (-0.06, -0.55, 0.12), (-0.15, -0.92, 0.11), (-0.20, -1.14, 0.105)],  # leading lobe
+    [(-0.06, -0.55, 0.10), (0.12, -0.80, 0.09), (0.22, -1.00, 0.085)],                      # its fork
+    [(0.20, -0.10, 0.13), (0.54, -0.30, 0.105), (0.84, -0.52, 0.09), (1.00, -0.72, 0.085)],  # long right lobe
+    [(0.62, -0.36, 0.08), (0.80, -0.20, 0.07), (0.94, -0.16, 0.065)],                       # side branch
+    [(-0.22, -0.10, 0.13), (-0.56, -0.30, 0.105), (-0.88, -0.42, 0.09), (-1.04, -0.40, 0.085)],
+    [(-0.30, 0.12, 0.12), (-0.58, 0.22, 0.10), (-0.70, 0.30, 0.09)],                        # short left lobe
+    [(0.28, 0.12, 0.12), (0.58, 0.30, 0.10), (0.74, 0.56, 0.09)],                           # right rear lobe
+    [(0.04, 0.24, 0.15), (0.06, 0.48, 0.13), (0.02, 0.60, 0.13)],                           # trailing uroid
 ]
 
 # extra lumps that make the central mass irregular (x, y, radius)
-LUMPS = [(-0.22, 0.26, 0.16), (0.30, -0.06, 0.15), (-0.10, -0.24, 0.15), (0.40, 0.40, 0.10)]
+LUMPS = [(-0.22, 0.26, 0.16), (0.30, -0.06, 0.15), (-0.10, -0.24, 0.15), (0.40, 0.30, 0.10),
+         (0.02, 0.62, 0.06), (-0.06, 0.66, 0.05), (0.10, 0.66, 0.05)]  # uroid knobs at the end
 
 
 
@@ -68,8 +68,8 @@ CRYSTAL = [(0.92, 0.92, 0.88), (0.44, 0.45, 0.46)]
 
 # (x, y) of the food vacuoles with swallowed ciliates, the rotifer, and digesting remains
 CILIATE_AT = [(-0.22, -0.30), (0.30, -0.06), (-0.42, 0.10), (0.12, 0.38), (-0.04, -0.60)]
-ROTIFER_AT = (0.34, -0.40)
-DIGEST_AT = [(0.08, -0.12), (-0.18, 0.30), (0.46, 0.18), (-0.50, -0.30), (0.22, 0.60)]
+ROTIFER_AT = (0.36, -0.20)
+DIGEST_AT = [(0.08, -0.12), (-0.18, 0.30), (0.46, 0.18), (-0.50, -0.30), (-0.04, 0.52)]
 
 
 def smin(a, b, k):

@@ -48,6 +48,9 @@ P.update(
     colors=dict(pg.P["colors"], back=(0.36, 0.34, 0.29), flank=(0.52, 0.49, 0.42), belly=(0.76, 0.73, 0.64),
                 skull=(0.68, 0.63, 0.52), ring=(0.25, 0.23, 0.19), fin=(0.70, 0.67, 0.57),
                 ray=(0.40, 0.37, 0.30), cirri=(0.74, 0.69, 0.56)),
+    # vertebral centra are internal cartilage: only faint banding through the skin (opt-in params of
+    # palaeospondylus_gunni; the defaults cut deep grooves that read as a ringed worm)
+    ring_depth=0.0012, ring_tint=0.26,
 )
 
 

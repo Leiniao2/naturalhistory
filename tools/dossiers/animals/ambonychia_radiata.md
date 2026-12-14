@@ -41,3 +41,6 @@ Suspension feeder on soft carbonate mud with shell debris.
 ## 11. Data problems
 - sizeCm 5 -> 4 (atlas: height to 35 mm, length rarely >40 mm). Fixed.
 - Description says it "stood upright on its edge, anchored to shells and other hard bits on the sea floor" - acceptable (byssate), but the model follows the endobyssate beak-down interpretation.
+
+## Classification note (2026-12-13)
+- Group "Early bivalve" -> "Pteriomorph bivalve" (Ambonychiidae, Myalinida) (coordinator decision: catch-all replaced where the order is firmly known). Same tags; contemporaneous predators that took it as "Early bivalve" were given the new group token.

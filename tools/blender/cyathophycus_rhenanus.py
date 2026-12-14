@@ -12,7 +12,7 @@ Protospongia models: many strands, slightly taller than wide, no separate second
 Pale golden-ivory strands over ochre windows. Fixed style: pivot at the base (z = 0).
 
 Usage:
-  blender --background --python tools/blender/protospongia_rhenana.py -- [--render out.png]
+  blender --background --python tools/blender/cyathophycus_rhenanus.py -- [--render out.png]
 
 Output: Assets/Resources/Models/Species/ProtospongiaRhenana.fbx
 """
@@ -26,7 +26,7 @@ import nh_model as nh  # noqa: E402
 import nh_protospongia as npr  # noqa: E402
 
 SEED = 31
-CELLS_AROUND = 11      # vertical strands of bundled diactines
+CELLS_AROUND = 22      # vertical strands of bundled diactines (mesh cells ~6-7.5 mm on a ~20 cm sponge)
 # (radius, height) from the attachment base up to the rim: vase / flask with a neck
 PROFILE = [(0.05, 0.0), (0.2, 0.15), (0.36, 0.5), (0.38, 0.85), (0.3, 1.2), (0.21, 1.48), (0.22, 1.66),
            (0.28, 1.78)]
@@ -43,10 +43,11 @@ COLORS = {
 
 
 def build():
-    return npr.build_sponge("ProtospongiaRhenana", PROFILE, CELLS_AROUND, ribs=(0.022, 0.0),
-                            rib_width=(0.12, 0.1), secondary=False, wall=0.035, colors=COLORS,
+    return npr.build_sponge("ProtospongiaRhenana", PROFILE, CELLS_AROUND, ribs=(0.016, 0.0),
+                            rib_width=(0.16, 0.1), secondary=False, wall=0.035, colors=COLORS,
                             seed=SEED, knot=0.15, row_scale=0.9, flare=FLARE,
-                            inner_rings=8, inner_bottom=0.55)
+                            inner_rings=8, inner_bottom=0.55,
+                            cell_samples=(0.0, 0.17, 0.83))   # 3 samples per cell keeps the dense mesh ~9k tris
 
 
 if __name__ == "__main__":

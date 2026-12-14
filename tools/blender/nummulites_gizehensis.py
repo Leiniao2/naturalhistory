@@ -31,7 +31,7 @@ from mathutils import Matrix, Vector, noise  # noqa: E402
 import nh_model as nh  # noqa: E402
 
 SEPT = 0.22           # septum width as a fraction of a chamber's angular width
-CURVE = 0.10          # backward curve of the septa (radians at mid-whorl)
+CURVE = 0.30          # backward curve of the septa (radians at mid-whorl)
 
 STONE = (0.88, 0.80, 0.62)       # cream-buff calcite
 STONE_DEEP = (0.76, 0.66, 0.47)
@@ -43,9 +43,11 @@ CHAMBER = (0.66, 0.54, 0.36)     # sediment-filled chambers in section
 CHAMBER_DEEP = (0.52, 0.41, 0.26)
 
 # (radius, half-thickness, whorls, spokes per whorl)
-BIG = (0.56, 0.105, 5.0, 36)
-MEDIUM = (0.36, 0.07, 4.0, 26)
-SPLIT = (0.34, 0.07, 4.5, 30)
+# N. gizehensis: a thick lens (diameter:thickness about 3:1), about 9-12 tight whorls with 30-40
+# chambers each in the outer whorls
+BIG = (0.56, 0.17, 9.0, 72)
+MEDIUM = (0.36, 0.11, 7.0, 60)
+SPLIT = (0.34, 0.10, 9.0, 70)
 
 
 def lens_z(rho, R, H):
@@ -109,11 +111,13 @@ def spiral_face(R, H, W, S, section=False, seed=0.0):
                     c = CHAMBER_DEEP if rho > 0.035 else WALL
             else:
                 c = nh.lerp(STONE, STONE_DEEP, nh.smoothstep(0.55, 1.0, rho) * 0.6)
-                c = nh.lerp(c, STONE_DEEP, 0.12 * (0.5 + 0.5 * noise.noise(c3 * 9.0 + Vector((seed, 0, 0)))))
+                c = nh.lerp(c, STONE_DEEP, 0.30 * (0.5 + 0.5 * noise.noise(c3 * 14.0 + Vector((seed, 0, 0)))))  # granular, weathered
+                # the test is involute: outside, only the sinuous septal filaments show, the
+                # spiral itself is hidden but for a faint trace
                 if septum:
-                    c = nh.lerp(c, SEPTUM, 0.75)
+                    c = nh.lerp(c, SEPTUM, 0.32)
                 if wall:
-                    c = SUTURE if whorl > 0.3 else c
+                    c = nh.lerp(c, SUTURE, 0.25) if whorl > 0.3 else c
                 c = nh.lerp(c, BOSS, nh.smoothstep(0.16, 0.05, rho))
             for loop in f.loops:
                 loop[col] = (c[0], c[1], c[2], 1.0)
@@ -161,10 +165,10 @@ def plain_face(R, H, segments, rings=4, seed=0.0):
 def test(spec, seed, split=False):
     R, H, W, S = spec
     if split:
-        parts = [spiral_face(R, H, W, S, section=True, seed=seed), plain_face(R, H, S, seed=seed)]
+        parts = [spiral_face(R, H, W, S, section=True, seed=seed), plain_face(R, H, S // 2, rings=8, seed=seed)]
         # the split test keeps its lower half: section on top (z = 0), dome below
     else:
-        parts = [spiral_face(R, H, W, S, seed=seed), plain_face(R, H, S, seed=seed)]
+        parts = [spiral_face(R, H, W, S, seed=seed), plain_face(R, H, S // 2, rings=8, seed=seed)]
     return parts
 
 

@@ -1987,17 +1987,17 @@ namespace NaturalHistory.World
             var tone = ReefTone(look, ReefGlassSponge);
             bool lying = look.Is("choia_carteri", "choia_hindei", "astraeospongium_meniscum", "brachiospongia_digitata");
             bool tubes = look.Is("leptomitus_zitteli"), branching = look.Is("vauxia_gracilenta", "vauxia_pregracilenta");
-            bool lattice = look.Is("protospongia_fenestrata", "protospongia_hicksi", "protospongia_novaki", "protospongia_rhenana", "diagoniella_cyathiformis",
+            bool lattice = look.Is("protospongia_fenestrata", "protospongia_hicksi", "protospongia_novaki", "cyathophycus_rhenanus", "diagoniella_cyathiformis",
                                    "triticispongia_diagonata", "takakkawia_lineata");
             // its own bottom: the Burgess Shale's dark mud, the Hunsrück Slate, the paler lime muds of later seas
-            var mud = look.Is("protospongia_rhenana") ? ReefSlate : look.Builder.firstAge == "Cambrian" ? ReefBurgessMud : ReefLimeMud;
+            var mud = look.Is("cyathophycus_rhenanus") ? ReefSlate : look.Builder.firstAge == "Cambrian" ? ReefBurgessMud : ReefLimeMud;
             var H = ReefDebrisBed(b, rng, s, mud * 0.9f, mud * 1.15f);
             Vector3 On(Vector2 p, float sink = 0.003f) => new(p.x, H(p.x, p.y) - sink * s, p.y);
             // sizes: small Triticispongia and P. novaki, tall Leptomitus, broad lying discs
             float min = 0.2f, max = 0.28f;
             if (look.Is("triticispongia_diagonata", "protospongia_novaki")) { min = 0.14f; max = 0.2f; }
             else if (tubes) { min = 0.28f; max = 0.4f; }
-            else if (branching || look.Is("protospongia_rhenana", "diagoniella_cyathiformis", "takakkawia_lineata")) { min = 0.24f; max = 0.34f; }
+            else if (branching || look.Is("cyathophycus_rhenanus", "diagoniella_cyathiformis", "takakkawia_lineata")) { min = 0.24f; max = 0.34f; }
             else if (lying) { min = 0.18f; max = 0.28f; }
             int copies = ReefCopies(look, SpongeBudget, 26);
             var members = new List<ReefMember>();

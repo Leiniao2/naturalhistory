@@ -46,7 +46,7 @@ def build():
     mb.add(nh.uv_ellipsoid(head, (0.095, 0.085, 0.070), 12, 8), ar.glossy(BODY, gloss=0.3))
     for s in (-1, 1):
         # compound eyes
-        mb.add(nh.uv_ellipsoid(head + Vector((s * 0.075, -0.01, 0.030)), (0.030, 0.040, 0.030), 8, 5),
+        mb.add(nh.uv_ellipsoid(head + Vector((s * 0.075, -0.01, 0.030)), (0.024, 0.032, 0.026), 8, 5),
                ar.glossy(DARK, gloss=0.6))
         # long antennae
         root = head + Vector((s * 0.035, -0.075, 0.04))
@@ -62,22 +62,35 @@ def build():
         p = head + Vector((s * 0.06, -0.05, -0.05))
         ar.jointed(mb, [p, p + Vector((s * 0.04, -0.05, -0.02)), p + Vector((s * 0.05, -0.09, -0.05))],
                    [0.010, 0.008, 0.005], ar.glossy(LEG), sides=5)
-    # thorax (3) and abdomen (10) segments, tapering
-    ys = [-0.32, -0.23, -0.14]
-    ys += [-0.06 + i * 0.058 for i in range(10)]
-    for i, y in enumerate(ys):
-        r = 0.090 if i < 3 else 0.088 * (1.0 - 0.07 * (i - 3))
+    # one continuous trunk: 3 thoracic segments (pronotum smaller) then 10 tapering abdominal
+    # segments, each a slightly overlapping sclerite ring (radius steps at the joints)
+    segs = [(0.075, 0.070), (0.090, 0.086), (0.090, 0.088)]
+    segs += [(0.058, 0.086 * (1.0 - 0.075 * i)) for i in range(10)]
+    y = -0.37
+    pts, radii, joints = [], [], []
+    for i, (ln, r) in enumerate(segs):
+        z = BASE + 0.06 - 0.003 * max(0, i - 3)
+        for t, k in ((0.0, 0.86), (0.25, 0.97), (0.7, 1.0), (0.98, 0.99)):
+            pts.append(Vector((0, y + ln * t, z)))
+            radii.append(r * k)
+        joints.append(y)
+        y += ln
+    pts.append(Vector((0, y + 0.01, BASE + 0.03)))
+    radii.append(0.0)
+    body = ar.glossy(BODY, gloss=0.3)
 
-        def col(co, n, y=y):
-            c = ar.glossy(BODY, gloss=0.3)(co, n)
-            return nh.lerp(c, PALE, 0.5 * nh.smoothstep(0.022, 0.034, abs(co.y - y)))
-        ry = 0.058 if i < 3 else 0.045
-        mb.add(nh.uv_ellipsoid((0, y, BASE + 0.06 - 0.002 * max(0, i - 3)), (r, ry, r * 0.65), 12, 6), col)
+    def trunk_col(co, n):
+        c = body(co, n)
+        d = min(abs(co.y - j) for j in joints)
+        c = nh.lerp(c, PALE, 0.45 * (1.0 - nh.smoothstep(0.004, 0.014, d)))   # pale intersegmental membrane
+        return nh.lerp(c, DARK, 0.25 * nh.smoothstep(0.3, 0.9, n.z) * (1.0 - nh.smoothstep(0.0, 0.03, abs(co.x))))
+    mb.add(nh.tube(pts, radii, sides=14, scale_xy=(1.0, 0.68)), trunk_col)
+    ys = [-0.33, -0.25, -0.16]
     for s in (-1, 1):
         for hy, reach, splay in ((-0.32, -0.10, 0.24), (-0.23, 0.02, 0.27), (-0.14, 0.14, 0.27)):
             ar.leg(mb, s, (0.07, hy, BASE + 0.03), reach, splay, BASE + 0.08, 0.016, ar.glossy(LEG), PALE)
         # a pair of long cerci at the tail
-        t = Vector((s * 0.015, ys[-1] + 0.02, BASE + 0.06))
+        t = Vector((s * 0.012, y - 0.01, BASE + 0.04))
         ar.jointed(mb, [t, t + Vector((s * 0.05, 0.12, 0.02)), t + Vector((s * 0.11, 0.26, 0.03)),
                         t + Vector((s * 0.16, 0.38, 0.02))], [0.010, 0.008, 0.005, 0.002], ar.glossy(BODY), PALE,
                    sides=5)

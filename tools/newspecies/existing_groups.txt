@@ -250,10 +250,14 @@ Giant clam :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilate
 Nautiloid cephalopod :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda
 Early cephalopod :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda
 Bactritid :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda/Neocephalopoda
-Ammonite :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda/Neocephalopoda/Ammonoidea
+Ammonoid :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda/Neocephalopoda/Ammonoidea
 Heteromorph ammonite :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda/Neocephalopoda/Ammonoidea
 Belemnite :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Cephalopoda/Neocephalopoda/Coleoidea
 Early bivalve :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Bivalvia
+Pteriomorph bivalve :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Bivalvia
+Trigoniid bivalve :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Bivalvia
+Protobranch bivalve :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Bivalvia
+Praecardiid bivalve :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Spiralia/Lophotrochozoa/Mollusca/Conchifera/Bivalvia
 Stem chelicerate :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Ecdysozoa/Panarthropoda/Arthropoda/Euarthropoda/Chelicerata
 Early beetle :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Protostomia/Ecdysozoa/Panarthropoda/Arthropoda/Euarthropoda/Mandibulata/Pancrustacea/Hexapoda/Insecta/Pterygota/Neoptera/Holometabola/Coleoptera
 Acanthodian :: Eukaryota/Amorphea/Opisthokonta/Choanozoa/Metazoa/Eumetazoa/Bilateria/Deuterostomia/Chordata/Vertebrata/Gnathostomata/Eugnathostomata/Chondrichthyes

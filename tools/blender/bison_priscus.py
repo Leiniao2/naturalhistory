@@ -43,11 +43,11 @@ def ridge_profile(L):
     """(y, top z, half-width) of the withers ridge: rising steeply from the poll to its peak above
     the forelegs (tall spines of the thoracic vertebrae), then falling in a long slope to the low,
     narrow rump."""
-    ys, zf = L.ys, L.zf
+    ys, zf, k = L.ys, L.zf, L.s.length
     return [(ys - 0.26, zf + 0.08, 0.13), (ys - 0.15, zf + 0.30, 0.17), (ys - 0.04, zf + 0.47, 0.19),
-            (ys + 0.08, zf + 0.56, 0.20), (ys + 0.20, zf + 0.56, 0.20), (ys + 0.34, zf + 0.49, 0.19),
-            (ys + 0.50, zf + 0.40, 0.18), (ys + 0.66, zf + 0.33, 0.16), (ys + 0.84, zf + 0.27, 0.13),
-            (ys + 1.00, zf + 0.20, 0.08)]
+            (ys + 0.08, zf + 0.56, 0.20), (ys + 0.20 * k, zf + 0.56, 0.20), (ys + 0.34 * k, zf + 0.49, 0.19),
+            (ys + 0.50 * k, zf + 0.40, 0.18), (ys + 0.66 * k, zf + 0.33, 0.16), (ys + 0.84 * k, zf + 0.27, 0.13),
+            (ys + 1.00 * k, zf + 0.20, 0.08)]
 
 
 def _catmull(pts, t):
@@ -104,7 +104,7 @@ def bison_extra(b, L):
     # withers ridge: one smooth loft rising out of the trunk
     b.add(ridge(L), CAPE)
     # cape: the forequarters broader and deeper than the barrel behind them
-    b.add(nh.ellipsoid((0, ys - 0.06, L.zf + 0.06), (gy * 1.50, 0.42, gz * 1.12), subdivisions=3), CAPE)
+    b.add(nh.ellipsoid((0, ys + 0.04, L.zf + 0.08), (gy * 1.45, 0.38, gz * 1.10), subdivisions=3), CAPE)
     # flank filler: the barrel runs straight into the haunch without a groove
     b.add(nh.ellipsoid((0, L.yh - 0.12, L.zh + gz * 0.05), (gy * 1.0, 0.36, gz * 0.98), subdivisions=3), BODY)
     # neck: thick and deep, no gap between the hump and the head
@@ -113,7 +113,7 @@ def bison_extra(b, L):
     # head hair: a bonnet of curly wool over the skull and between the horns, cheek tufts
     HL = s.head_len
     hr = s.head_r
-    b.add(nh.ellipsoid(L.h(0.16, 0, 0.06), (hr[0] * 1.75, HL * 0.30, HL * 0.36), subdivisions=3), DARK)
+    b.add(nh.ellipsoid(L.h(0.16, 0, 0.06), (hr[0] * 1.40, HL * 0.30, HL * 0.30), subdivisions=3), DARK)
     for sx in (-1, 1):
         b.add(nh.ellipsoid(L.h(0.36, sx * hr[0] / HL * 0.75, -0.08), (hr[0] * 0.55, HL * 0.22, HL * 0.28)), DARK)
     # beard and throat hair hanging below the jaw and neck
@@ -136,7 +136,7 @@ def bison_extra(b, L):
         stifle = Vector((x * 1.02, L.yh - r * 1.0, zt * 0.72))
         hock = Vector((x, L.yh + r * 0.9 + st * 0.5, zt * 0.36))
         b.add(nh.tube([tuple(stifle + Vector((0, -r * 0.2, r * 0.6))), tuple(stifle.lerp(hock, 0.5)), tuple(hock)],
-                      [r * 1.45, r * 1.15, r * 0.78], sides=12), BODY)
+                      [r * 1.45, r * 1.2, r * 0.95], sides=12), BODY)
 
 
 def coat(co, n, c, s):
@@ -171,21 +171,21 @@ def nose(mb, L, surf, size=0.022, col=(0.05, 0.04, 0.04)):
 
 SPEC = q.Spec(
     name="BisonPriscus",
-    leg_f=0.58, leg_h=0.56, length=1.00, girth=(0.23, 0.29), belly=1.04,
+    leg_f=0.54, leg_h=0.53, length=1.20, girth=(0.26, 0.29), belly=1.04,
     hump=0.0,
     leg_r=(0.082, 0.062), leg_taper=0.70, foot="hoof", foot_r=1.1, stride=0.12,
-    neck_len=0.17, neck_angle=-22, neck_r=(0.25, 0.23),
+    neck_len=0.22, neck_angle=-22, neck_r=(0.25, 0.23),
     head_len=0.40, head_r=(0.16, 0.17), snout_r=(0.12, 0.095), head_pitch=68, cranium=1.1,
     eye_t=0.34, eye_u=0.35,
     ears="point", ear_size=0.045, mane=0.0, beard=0.0,
     tail_len=0.42, tail_r=0.028, tail_tuft=0.05, tail_droop=0.95,
-    horns=[dict(t=0.17, s=sx * 0.42, u=0.02, len=0.50, r=0.066, tip=0.008, dir=(sx * 1, -0.1, -0.30),
+    horns=[dict(t=0.17, s=sx * 0.42, u=0.02, len=0.56, r=0.066, tip=0.008, dir=(sx * 1, -0.15, -0.40),
                 bend=(-sx * 1.5, -0.45, 2.0), color=(0.40, 0.36, 0.30), tip_color=(0.07, 0.06, 0.05),
                 surface=False) for sx in (-1, 1)],
     coat=BODY, dark=(0.12, 0.08, 0.05), pale=(0.26, 0.18, 0.12), countershade=0.35,
     mane_col=DARK, leg_col=DARK,
     pattern=coat, extra=bison_extra, extra_details=lambda mb, L, surf: nose(mb, L, surf, 0.022),
-    shag=0.022, shag_mask=shag, voxel=0.018,
+    shag=0.022, shag_mask=shag, voxel=0.018, max_tris=7000,
 )
 
 if __name__ == "__main__":

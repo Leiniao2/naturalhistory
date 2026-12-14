@@ -1,6 +1,6 @@
 """
 Shared body for the Protospongia models (protospongia_fenestrata.py, protospongia_hicksi.py,
-protospongia_novaki.py, protospongia_rhenana.py): early reticulosan glass sponges, thin-walled
+protospongia_novaki.py, cyathophycus_rhenanus.py): early reticulosan glass sponges, thin-walled
 sacs whose single-layer skeleton is a square lattice of cross-shaped spicules (stauracts).
 
 The sponge is a surface of revolution around Z: a closed profile runs from a small attachment

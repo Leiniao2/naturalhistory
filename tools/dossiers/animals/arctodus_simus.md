@@ -1,0 +1,65 @@
+# Arctodus simus - giant short-faced bear
+
+## 1. Identity
+Arctodus simus (giant short-faced bear), Ursidae: Tremarctinae. Game group "Bear" (correct).
+Largest Pleistocene North American bear. Closest living look-alike: spectacled bear (Tremarctos ornatus),
+its closest living relative; overall bulk like a large grizzly.
+
+## 2. Age
+~1.9 Ma to ~12,800 cal yr BP (Wikipedia "Arctodus"); game Quaternary-Quaternary: correct.
+Description says "died out about 11,000 years ago": that is the uncalibrated radiocarbon age (~11,000 14C BP
+= ~12,800 cal BP); left as is (not a clear error), flagged to the user.
+
+## 3. Size
+Shoulder height on all fours 1.0-1.67 m (typ. ~1.6 m large males); standing 2.4-3.4 m. Body length ~2.4-3.0 m
+(Illinois State Museum / a-z-animals). Mass mean ~625 kg, max 957 kg; males ~800 kg, females <=500 kg
+(Figueirido et al. 2010 via Wikipedia). sizeCm 300 = upper typical total length: kept.
+
+## 4. Sexes
+Strongly dimorphic (males up to 2x mass). Modelled the adult male.
+
+## 5. Body plan and proportions (measured)
+Measured on the FMNH P 24880 skeletal (side, scaled) and Sergio De la Rosa's restoration (side), checked on the
+Page Museum and FMNH mounts (three-quarter, front-quarter):
+- shoulder height : snout-rump length = 0.66 (skeletal 250/380 px; restoration 310/470 px).
+- hip height ~0.88-0.9 of shoulder height; back slopes from a shoulder hump down to the hips.
+- shoulder-hip joint spacing ~0.5 of length (short back).
+- belly clearance ~0.34 (restoration, with fur) - 0.5 (bone) of shoulder height.
+- head (fleshed) ~0.2-0.22 of length; skull broad, short deep rostrum; head carried about level with the back.
+- neck short and thick; tail a stub. Plantigrade, 5 toes, non-retractile claws.
+- eyes small, forward-set; ears small and round.
+Front view: no Arctodus front photo; used Tremarctos (Duisburg zoo, front) and Ursus arctos (Kuterevo, front):
+broad round face, muzzle ~half head width, body wider than head, legs set apart.
+Top view: no top view found (searched Commons and web); inferred from bears: oval trunk, width ~0.35-0.4 of length.
+
+## 6. Surface
+Shaggy fur; recovered hair black, curly, coarse, ~5 cm (Wikipedia). Fur in normal map (detail "fur"),
+shag displacement in geometry.
+
+## 7. Colour
+Dark brown-black (hair black: known for at least some individuals); paler tan muzzle inferred from
+tremarctine relatives and restorations. Black nose pad, dark claws.
+
+## 8. Posture and movement
+Efficient moderate-speed pacing gait, top speed estimates 40-45 km/h. Solitary. mapStyle Ground, mapLegs 2 (pairs),
+colonySize 1: fine. mapHip 0.5 left (model belly/height 0.34, hip joint ~0.5).
+
+## 9. Physiology and ecology
+Omnivore with much plant matter plus scavenging/predation (Wikipedia; isotopes). Open and wooded habitats.
+
+## 10. References
+- refs_dl/01.png - Commons "Arctodus simus skeletal.png" (FMNH P 24880, side, scaled) - best side.
+- refs_dl/03.png - Commons "Arctodus on a white background Sergiodlarosa.png" (life restoration, side).
+- refs_dl/07.jpg, 08.jpg, 13.jpg - Commons "ArctodusSimusSkeleton.jpg", "Arctodus simus.jpg", Page Museum mount (three-quarter/front-quarter).
+- refs_dl/05.jpg, 06.jpg - FMNH mount (rearing; skull).
+- refs_dl/04.jpg - Commons "Arctodus simus model.jpg" (museum diorama, front-quarter).
+- refs_dl/11.jpg, 12.jpg, 14.jpg - Mammoth Site / Cleveland mounts and skull.
+- refs_dl2/01-05 - Tremarctos ornatus, Duisburg zoo and Houston zoo (front, three-quarter).
+- refs_dl2/06-10 - Ursus arctos, Kuterevo and Yellowstone (side, front, three-quarter).
+- https://en.wikipedia.org/wiki/Arctodus ; https://iceage.museum.state.il.us/node/39
+- Top view: none found (two sources searched), inferred.
+
+## 11. Data problems
+- quality.json detail "skin" -> "fur" (furred bear).
+- Description "died out about 11,000 years ago" = radiocarbon years; calibrated ~12,800 yr. Not changed (open question).
+- mainDiet Carnivore vs isotopic evidence of a largely omnivorous/herbivorous diet: not changed (diet fields off-limits).
